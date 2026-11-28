@@ -1,0 +1,280 @@
+{
+ "detail": {
+  "M1": {
+   "S-BG-7669": [
+    {
+     "all_in": 40.2761,
+     "all_in_rt": 80.5522,
+     "flat": 39.6,
+     "notional_usd": 1000.0,
+     "paper_minus_all_in": -34.0761,
+     "paper_minus_rate": 5.5239,
+     "rate": 0.6761,
+     "schedule": "FX_CHFSGD_IBKR_INTERIM_UNMEASURED@3"
+    },
+    {
+     "all_in": 16.2761,
+     "all_in_rt": 32.5522,
+     "flat": 15.6,
+     "notional_usd": 2500.0,
+     "paper_minus_all_in": -10.0761,
+     "paper_minus_rate": 5.5239,
+     "rate": 0.6761,
+     "schedule": "FX_CHFSGD_IBKR_INTERIM_UNMEASURED@3"
+    },
+    {
+     "all_in": 8.2761,
+     "all_in_rt": 16.5522,
+     "flat": 7.6,
+     "notional_usd": 5000.0,
+     "paper_minus_all_in": -2.0760999999999994,
+     "paper_minus_rate": 5.5239,
+     "rate": 0.6761,
+     "schedule": "FX_CHFSGD_IBKR_INTERIM_UNMEASURED@3"
+    },
+    {
+     "all_in": 4.2761,
+     "all_in_rt": 8.5522,
+     "flat": 3.6,
+     "notional_usd": 10000.0,
+     "paper_minus_all_in": 1.9239000000000006,
+     "paper_minus_rate": 5.5239,
+     "rate": 0.6761,
+     "schedule": "FX_CHFSGD_IBKR_INTERIM_UNMEASURED@3"
+    },
+    {
+     "all_in": 0.6761,
+     "all_in_rt": 1.3522,
+     "flat": 0.0,
+     "notional_usd": 100000.0,
+     "paper_minus_all_in": 5.5239,
+     "paper_minus_rate": 5.5239,
+     "rate": 0.6761,
+     "schedule": "FX_CHFSGD_IBKR_INTERIM_UNMEASURED@3"
+    },
+    {
+     "all_in": 8.694015850304202,
+     "all_in_rt": 17.388031700608405,
+     "deployed": true,
+     "flat": 8.01791585,
+     "notional_usd": 4751.77,
+     "paper_minus_all_in": -2.4940158503042023,
+     "paper_minus_rate": 5.5239,
+     "rate": 0.6761,
+     "schedule": "FX_CHFSGD_IBKR_INTERIM_UNMEASURED@3"
+    }
+   ],
+   "S-BG-7685": [
+    {
+     "all_in": 20.6545,
+     "all_in_rt": 41.309,
+     "flat": 19.8,
+     "notional_usd": 1000.0,
+     "paper_minus_all_in": -14.4545,
+     "paper_minus_rate": 5.3455,
+     "rate": 0.8545,
+     "schedule": "FX_CHFZAR_IBKR_INTERIM_UNMEASURED@3"
+    },
+    {
+     "all_in": 8.6545,
+     "all_in_rt": 17.309,
+     "flat": 7.8,
+     "notional_usd": 2500.0,
+     "paper_minus_all_in": -2.4545000000000003,
+     "paper_minus_rate": 5.3455,
+     "rate": 0.8545,
+     "schedule": "FX_CHFZAR_IBKR_INTERIM_UNMEASURED@3"
+    },
+    {
+     "all_in": 4.6545,
+     "all_in_rt": 9.309,
+     "flat": 3.8,
+     "notional_usd": 5000.0,
+     "paper_minus_all_in": 1.5455000000000005,
+     "paper_minus_rate": 5.3455,
+     "rate": 0.8545,
+     "schedule": "FX_CHFZAR_IBKR_INTERIM_UNMEASURED@3"
+    },
+    {
+     "all_in": 2.6545,
+     "all_in_rt": 5.309,
+     "flat": 1.8,
+     "notional_usd": 10000.0,
+     "paper_minus_all_in": 3.5455,
+     "paper_minus_rate": 5.3455,
+     "rate": 0.8545,
+     "schedule": "FX_CHFZAR_IBKR_INTERIM_UNMEASURED@3"
+    },
+    {
+     "all_in": 0.8545,
+     "all_in_rt": 1.709,
+     "flat": 0.0,
+     "notional_usd": 100000.0,
+     "paper_minus_all_in": 5.3455,
+     "paper_minus_rate": 5.3455,
+     "rate": 0.8545,
+     "schedule": "FX_CHFZAR_IBKR_INTERIM_UNMEASURED@3"
+    },
+    {
+     "all_in": 10.691184080313548,
+     "all_in_rt": 21.382368160627095,
+     "deployed": true,
+     "flat": 9.83668408,
+     "notional_usd": 1992.69,
+     "paper_minus_all_in": -4.491184080313547,
+     "paper_minus_rate": 5.3455,
+     "rate": 0.8545,
+     "schedule": "FX_CHFZAR_IBKR_INTERIM_UNMEASURED@3"
+    }
+   ]
+  },
+  "M2": [
+   {
+    "class_form_side": 6.2,
+    "instrument": "MXNZAR.FOREX",
+    "ruling_r2_side": 3.2,
+    "version": "3"
+   },
+   {
+    "class_form_side": 1.5999999999999999,
+    "instrument": "EURUSD.FOREX",
+    "ruling_r2_side": 0.8999999999999999,
+    "version": "1"
+   },
+   {
+    "class_form_side": 1.509,
+    "instrument": "CHFZAR.FOREX",
+    "ruling_r2_side": 0.8545,
+    "version": "3"
+   },
+   {
+    "class_form_side": 0.9522,
+    "instrument": "CHFSGD.FOREX",
+    "ruling_r2_side": 0.6761,
+    "version": "3"
+   }
+  ],
+  "M3": {
+   "S-BG-7669": {
+    "deployed_usd": 4751.77,
+    "factor_CL332": 1.0019266459726246,
+    "factor_G10": 1.0023481017054343,
+    "fills": [
+     {
+      "charge_bps": 29.450000000000003,
+      "date": "2026-09-13",
+      "decision": 1.5511,
+      "fill": 1.5560691675,
+      "side": "entry"
+     },
+     {
+      "charge_bps": 6.2,
+      "date": "2026-10-15",
+      "decision": 1.5362809896469,
+      "fill": 1.5425429766273118,
+      "side": "exit"
+     }
+    ]
+   },
+   "S-BG-7685": {
+    "deployed_usd": 1992.69,
+    "factor_CL332": 1.0009009916153557,
+    "factor_G10": 1.0019045221537433,
+    "fills": [
+     {
+      "charge_bps": 29.450000000000003,
+      "date": "2026-09-28",
+      "decision": 19.660400390625,
+      "fill": 19.788506113700645,
+      "side": "entry"
+     },
+     {
+      "charge_bps": 6.2,
+      "date": "2026-10-02",
+      "decision": 19.647792816162,
+      "fill": 20.085239544945207,
+      "side": "exit"
+     }
+    ]
+   }
+  },
+  "M4": {
+   "S-BG-7669": {
+    "fills": 2,
+    "flat_per_fill_bps": 8.0179,
+    "note": "evidence_sizing reads paper returns, which carry no flat term under either design"
+   },
+   "S-BG-7685": {
+    "fills": 2,
+    "flat_per_fill_bps": 9.8367,
+    "note": "evidence_sizing reads paper returns, which carry no flat term under either design"
+   }
+  },
+  "W1": true,
+  "W1_detail": {
+   "S-BG-7669": {
+    "added": 8.017900000000001,
+    "all_in_per_side": 8.694015850304202,
+    "deployed_usd": 4751.77,
+    "flat_per_side": 8.01791585,
+    "ok": true,
+    "restated_per_fill": 14.2179
+   },
+   "S-BG-7685": {
+    "added": 9.8367,
+    "all_in_per_side": 10.691184080313548,
+    "deployed_usd": 1992.69,
+    "flat_per_side": 9.83668408,
+    "ok": true,
+    "restated_per_fill": 16.0367
+   }
+  },
+  "W2": true,
+  "W3": true,
+  "W3_detail": {
+   "binding_worlds": 2000,
+   "cl332_failed_there": 1696,
+   "contained": {
+    "CL332": 304,
+    "CURRENT": 756,
+    "G10": 2000
+   },
+   "flat_gt_rate_worlds": 1696,
+   "margin": 0.5,
+   "worlds": 2000
+  },
+  "W4": false,
+  "W5": true,
+  "as_of": "2026-10-20",
+  "identity": {
+   "W4": false,
+   "W5": true,
+   "abs_err": 0.0016271006185040182,
+   "equity_a": 0.978522511139681,
+   "equity_b": 0.9823134009172951,
+   "equity_b_replayed": 0.9806863002987911,
+   "trades": 7
+  },
+  "live": {
+   "S-BG-7669": "CHFSGD.FOREX",
+   "S-BG-7685": "CHFZAR.FOREX"
+  },
+  "paper_fx_side_bps": 6.2,
+  "void_by_ruling": {
+   "S-BG-7900": "MXNZAR.FOREX",
+   "S-BG-7903": "MXNZAR.FOREX"
+  }
+ },
+ "gate": "mc_f95_paper_fx_notional",
+ "head": "c22fb988eb434c104d00159d39064e691f381961",
+ "plant": "identity_no_exit_charge",
+ "prereg_sha1": "ca1a0d0262d810c3d9e1fb0be6dd5b942d06b0a5",
+ "seed": 20261020,
+ "verdicts": {
+  "W1": "GREEN",
+  "W2": "GREEN",
+  "W3": "GREEN",
+  "W4": "RED",
+  "W5": "GREEN"
+ }
+}

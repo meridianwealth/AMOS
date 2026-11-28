@@ -1,0 +1,347 @@
+{
+ "A2_live": {
+  "false_pooling": 4,
+  "poolings_true": 6,
+  "releases": 339,
+  "right": 335
+ },
+ "R24": {
+  "green": [
+   "A1 admits 0 session poolings and 0 unreferenced ones and refuses 0 valid ones; B1 writes 0 hands of a pooled cluster over every route; C7 prints 0 finished hands as work, hides 0 open joined rows, equals C1 wherever every joined row is open, and leaves 0 open dispatched hands off the lines."
+  ],
+  "red": [
+   "A5 (a session may pool by citing a ruling) admits session poolings (> 0); A2's regex misreads the live board's real release texts (> 0); B2 (only the pick skips a pooled cluster) writes typed hands of pooled clusters (> 0); B5 lets a non-session process end a pooling uncited (> 0); C1 prints submitted hands whose joined rows are all built as YOUR NEXT CLUSTER (> 0); C6 hides open joined rows (> 0)."
+  ],
+  "same_path": "One drawn script per world on one scratch board through the shipped writers, pick_next and start_lines; the unbuilt options are counterfactual readings of the same acts and the same printed lines.",
+  "seeds": {
+   "fixed": [
+    20261121,
+    20261122,
+    20261123,
+    20261124,
+    20261125,
+    20261126,
+    20261127,
+    20261128,
+    20261129,
+    20261130,
+    20261131,
+    20261132,
+    20261133,
+    20261134,
+    20261135,
+    20261136,
+    20261137,
+    20261138,
+    20261139,
+    20261140
+   ],
+   "fresh": "one per run, drawn from the OS and printed; or --seed"
+  }
+ },
+ "checks": {
+  "K1_C7": true,
+  "K1_plant_C1": true,
+  "K2_C7": true,
+  "K2_plant_C6": true,
+  "K3_C7_equals_C1": true,
+  "K4_C7_nothing_hidden": true,
+  "K5_shipped": true,
+  "P1_A1": true,
+  "P1_plant_A5": true,
+  "P2_A2_misreads": true,
+  "Q1_B1_no_pooled_hand": true,
+  "Q1_plant_B2": true,
+  "Q2_B5_uncited_end": true
+ },
+ "counts": {
+  "K1_C1": 978,
+  "K2_C6": 3654,
+  "K2_open_joined_rows": 3654,
+  "K3_compared": 3004,
+  "K4_readings": 58576,
+  "K_submitted_joined_readings": 4248,
+  "P1_A5_session_admitted": 1508,
+  "P1_session_attempts": 1508,
+  "Q1_B1_refused_pooled": 159,
+  "Q1_B2_would_write": 156,
+  "Q2_B5_uncited_end_by_a_process": 38,
+  "Q2_B5_would_end": 74,
+  "Q3_nothing_handed_no_pooling": 375,
+  "Q3_nothing_handed_with_a_pooling": 1231,
+  "Q3_stall_only_the_pooling_explains": 1214,
+  "hands_dispatcher": 4185,
+  "hands_typed": 475,
+  "typed_attempts_assistant": 655,
+  "typed_attempts_process": 243,
+  "typed_attempts_terminal": 342
+ },
+ "fresh": {
+  "checks": {
+   "K1_C7": true,
+   "K1_plant_C1": true,
+   "K2_C7": true,
+   "K2_plant_C6": true,
+   "K3_C7_equals_C1": true,
+   "K4_C7_nothing_hidden": true,
+   "K5_shipped": true,
+   "P1_A1": true,
+   "P1_plant_A5": true,
+   "P2_A2_misreads": true,
+   "Q1_B1_no_pooled_hand": true,
+   "Q1_plant_B2": true,
+   "Q2_B5_uncited_end": true
+  },
+  "counts": {
+   "K1_C1": 55,
+   "K2_C6": 193,
+   "K2_open_joined_rows": 193,
+   "K3_compared": 156,
+   "K4_readings": 2742,
+   "K_submitted_joined_readings": 223,
+   "P1_A5_session_admitted": 70,
+   "P1_session_attempts": 70,
+   "Q1_B1_refused_pooled": 10,
+   "Q1_B2_would_write": 10,
+   "Q2_B5_uncited_end_by_a_process": 2,
+   "Q2_B5_would_end": 4,
+   "Q3_nothing_handed_no_pooling": 8,
+   "Q3_nothing_handed_with_a_pooling": 79,
+   "Q3_stall_only_the_pooling_explains": 78,
+   "hands_dispatcher": 194,
+   "hands_typed": 27,
+   "typed_attempts_assistant": 35,
+   "typed_attempts_process": 19,
+   "typed_attempts_terminal": 20
+  },
+  "seed": 132956016,
+  "verdict": "GREEN"
+ },
+ "gate": "mc_cl911_897_redo",
+ "per_seed": {
+  "20261121": {
+   "K1_C1": 70,
+   "K1_C7": 0,
+   "K2_C6": 153,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 82,
+   "Q1_B1": 0
+  },
+  "20261122": {
+   "K1_C1": 51,
+   "K1_C7": 0,
+   "K2_C6": 180,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 73,
+   "Q1_B1": 0
+  },
+  "20261123": {
+   "K1_C1": 38,
+   "K1_C7": 0,
+   "K2_C6": 125,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 74,
+   "Q1_B1": 0
+  },
+  "20261124": {
+   "K1_C1": 36,
+   "K1_C7": 0,
+   "K2_C6": 127,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 82,
+   "Q1_B1": 0
+  },
+  "20261125": {
+   "K1_C1": 55,
+   "K1_C7": 0,
+   "K2_C6": 212,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 73,
+   "Q1_B1": 0
+  },
+  "20261126": {
+   "K1_C1": 26,
+   "K1_C7": 0,
+   "K2_C6": 137,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 83,
+   "Q1_B1": 0
+  },
+  "20261127": {
+   "K1_C1": 42,
+   "K1_C7": 0,
+   "K2_C6": 153,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 67,
+   "Q1_B1": 0
+  },
+  "20261128": {
+   "K1_C1": 36,
+   "K1_C7": 0,
+   "K2_C6": 191,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 82,
+   "Q1_B1": 0
+  },
+  "20261129": {
+   "K1_C1": 19,
+   "K1_C7": 0,
+   "K2_C6": 163,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 83,
+   "Q1_B1": 0
+  },
+  "20261130": {
+   "K1_C1": 69,
+   "K1_C7": 0,
+   "K2_C6": 229,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 74,
+   "Q1_B1": 0
+  },
+  "20261131": {
+   "K1_C1": 62,
+   "K1_C7": 0,
+   "K2_C6": 156,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 84,
+   "Q1_B1": 0
+  },
+  "20261132": {
+   "K1_C1": 20,
+   "K1_C7": 0,
+   "K2_C6": 151,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 67,
+   "Q1_B1": 0
+  },
+  "20261133": {
+   "K1_C1": 17,
+   "K1_C7": 0,
+   "K2_C6": 277,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 66,
+   "Q1_B1": 0
+  },
+  "20261134": {
+   "K1_C1": 70,
+   "K1_C7": 0,
+   "K2_C6": 168,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 79,
+   "Q1_B1": 0
+  },
+  "20261135": {
+   "K1_C1": 48,
+   "K1_C7": 0,
+   "K2_C6": 137,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 86,
+   "Q1_B1": 0
+  },
+  "20261136": {
+   "K1_C1": 59,
+   "K1_C7": 0,
+   "K2_C6": 228,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 72,
+   "Q1_B1": 0
+  },
+  "20261137": {
+   "K1_C1": 63,
+   "K1_C7": 0,
+   "K2_C6": 235,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 86,
+   "Q1_B1": 0
+  },
+  "20261138": {
+   "K1_C1": 50,
+   "K1_C7": 0,
+   "K2_C6": 190,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 75,
+   "Q1_B1": 0
+  },
+  "20261139": {
+   "K1_C1": 109,
+   "K1_C7": 0,
+   "K2_C6": 228,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 46,
+   "Q1_B1": 0
+  },
+  "20261140": {
+   "K1_C1": 38,
+   "K1_C7": 0,
+   "K2_C6": 214,
+   "K2_C7": 0,
+   "K3_C7_differs": 0,
+   "K4_C7_missing": 0,
+   "P1_A5_session_admitted": 74,
+   "Q1_B1": 0
+  }
+ },
+ "seeds": [
+  20261121,
+  20261122,
+  20261123,
+  20261124,
+  20261125,
+  20261126,
+  20261127,
+  20261128,
+  20261129,
+  20261130,
+  20261131,
+  20261132,
+  20261133,
+  20261134,
+  20261135,
+  20261136,
+  20261137,
+  20261138,
+  20261139,
+  20261140
+ ],
+ "verdict": "GREEN",
+ "worlds_per_seed": 25
+}

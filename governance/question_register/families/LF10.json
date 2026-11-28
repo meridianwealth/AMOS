@@ -1,0 +1,60 @@
+{
+ "id": "LF10",
+ "name": "Rejected-candidate shadowing — what we filtered out",
+ "lens": "Trading — opportunity recall",
+ "state": "ACTIVE",
+ "why": "Gates can be too strict. Shadowing rejected candidates shows whether we are throwing away evidence and edge — both slow the milestone.",
+ "prerequisite": "Rejection log (partially exists); shadow tracking (not built).",
+ "trigger": "When admission rate is low; when a gate is changed; monthly.",
+ "criteria_moved": [
+  "S1-3",
+  "S1-4",
+  "S1-2"
+ ],
+ "expected_answer": "Per gate: rejection count, false-rejection rate, false-admission rate, recommended threshold.",
+ "acceptance_check": "Shadow outcomes measured on the same PIT data and cost model as admitted strategies.",
+ "stop_rule": "Stop when each major gate has a measured error rate.",
+ "spawns_toward": "LF05 throughput, LF06 threshold integrity, LF03 slot competition.",
+ "questions": [
+  {
+   "id": "LF10.01",
+   "role": "Seed (open)",
+   "text": "Of everything our gates rejected, what would have worked — and what does that say about the gates?"
+  },
+  {
+   "id": "LF10.02",
+   "role": "Alternate framing",
+   "text": "Which gate rejects the most, and how often is it right?"
+  },
+  {
+   "id": "LF10.03",
+   "role": "Alternate framing",
+   "text": "If we had admitted everything for a month in shadow, what would we have learned?"
+  },
+  {
+   "id": "LF10.04",
+   "role": "Probe (open)",
+   "text": "Is the rejection reason stored for every candidate?"
+  },
+  {
+   "id": "LF10.05",
+   "role": "Probe (open)",
+   "text": "Which gates have never been tested against what happened afterwards?"
+  },
+  {
+   "id": "LF10.06",
+   "role": "Probe (open)",
+   "text": "Are some rejections legitimate (no opportunity) and correctly treated as non-events?"
+  },
+  {
+   "id": "LF10.07",
+   "role": "Probe (open)",
+   "text": "Would relaxing one gate raise evidence rate without lowering quality?"
+  },
+  {
+   "id": "LF10.08",
+   "role": "Double-down (converge)",
+   "text": "Shadow-track a sample of rejected candidates (no capital) for one evaluation window; compute false-rejection and false-admission rates per gate."
+  }
+ ]
+}

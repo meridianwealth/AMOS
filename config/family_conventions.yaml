@@ -1,0 +1,15 @@
+# The family convention record (F17 / CL-50, R-CL50-1, ledger addendum 1075).
+#
+# Version 1 of every family is the book: `scripts/run_specifications.py` GRIDS, the one
+# copy of those values, deliberately not repeated here. A later version exists ONLY as
+# a hand-written entry below, naming Hussain's ruling on that one convention. Nothing
+# in code writes this file, and adaptive_apex/research/family_convention.py refuses an
+# entry with no ruling. No convention is ever applied automatically, at any bar.
+#
+# versions:
+#   <family>:
+#     - {version: 2, candidate: {...}, grid: [{...}, ...], ruling: ADD-n, effective: YYYY-MM-DD}
+# decided: a proposal he has answered either way, so it stops paging.
+#   - {proposal_id: CONVENTION-PROPOSAL-..., ruling: ADD-n, decision: adopted | declined}
+versions: {}
+decided: []

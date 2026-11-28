@@ -1,0 +1,318 @@
+{
+ "as_of": "2026-11-20",
+ "book": [
+  "ts_momentum",
+  "stretch_reversion",
+  "rsi_reversion",
+  "breakout",
+  "ma_cross",
+  "ma_crossover",
+  "stoch_rsi",
+  "bollinger_squeeze",
+  "macd",
+  "hull_ma",
+  "log_corridor",
+  "vcp",
+  "divergence",
+  "dead_cat"
+ ],
+ "breadth": {
+  "bar": 0.5,
+  "deltas": [
+   {
+    "after": 6.1367,
+    "bars": 3300,
+    "before": 5.7033,
+    "book": [
+     "bollinger_squeeze",
+     "breakout",
+     "divergence",
+     "hull_ma",
+     "log_corridor",
+     "ma_cross",
+     "ma_crossover",
+     "macd",
+     "rsi_reversion",
+     "stoch_rsi",
+     "stretch_reversion",
+     "ts_momentum",
+     "vcp"
+    ],
+    "delta": 0.4334,
+    "excluded": {
+     "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+    },
+    "instrument": "CHFZAR.FOREX"
+   },
+   {
+    "after": 6.683,
+    "bars": 3300,
+    "before": 6.0725,
+    "book": [
+     "bollinger_squeeze",
+     "breakout",
+     "divergence",
+     "hull_ma",
+     "log_corridor",
+     "ma_cross",
+     "ma_crossover",
+     "macd",
+     "rsi_reversion",
+     "stoch_rsi",
+     "stretch_reversion",
+     "ts_momentum",
+     "vcp"
+    ],
+    "delta": 0.6105,
+    "excluded": {
+     "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+    },
+    "instrument": "EURUSD.FOREX"
+   },
+   {
+    "after": 6.9701,
+    "bars": 3300,
+    "before": 6.2904,
+    "book": [
+     "bollinger_squeeze",
+     "breakout",
+     "divergence",
+     "hull_ma",
+     "log_corridor",
+     "ma_cross",
+     "ma_crossover",
+     "macd",
+     "rsi_reversion",
+     "stoch_rsi",
+     "stretch_reversion",
+     "ts_momentum",
+     "vcp"
+    ],
+    "delta": 0.6797,
+    "excluded": {
+     "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+    },
+    "instrument": "GBPUSD.FOREX"
+   },
+   {
+    "after": 6.3955,
+    "bars": 3300,
+    "before": 5.6853,
+    "book": [
+     "bollinger_squeeze",
+     "breakout",
+     "divergence",
+     "hull_ma",
+     "log_corridor",
+     "ma_cross",
+     "ma_crossover",
+     "macd",
+     "rsi_reversion",
+     "stoch_rsi",
+     "stretch_reversion",
+     "ts_momentum",
+     "vcp"
+    ],
+    "delta": 0.7102,
+    "excluded": {
+     "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+    },
+    "instrument": "USDJPY.FOREX"
+   }
+  ],
+  "family": "abnormal_rise_fx",
+  "median_delta": 0.6451,
+  "reason": "breadth clears (+0.645); the screen leg is unmeasured: abnormal_rise_fx has no screen look on record",
+  "screen": {
+   "bhy_state": "UNMEASURED",
+   "deferred": 0,
+   "finding": "R2's screen conjunct is NOT load-bearing as worded: 'passed on at least one cell' at 5% per cell admits a null family 65% of the time at 20 cells and 95% at 60 (scripts/mc_f13_breadth.py I1, 4,000 reps); the BHY reading holds nulls under 5% but reached power 0.49 at 10% edge cells over 60, under its pre-registered 0.50, and was dropped",
+   "literal_state": "UNMEASURED",
+   "looks": 0,
+   "measured": 0,
+   "measurement": "measured at estate scale for addendum 1006 (scripts/mc_cl246_screen_leg.py, artifacts/cl246_screen_leg_2026-11-13/, seeds 20261113 and 20261114): the ruled any-look pass at 5% admits 0.998-1.000 of null families at about 198 looks a week; BHY at 0.05 admits 0.003-0.012 and misses 0.01-0.04 of real families at the as-passed edge but 0.80-0.87 at half of it; no bar is adopted \u2014 both are Hussain's",
+   "q": 0.15,
+   "reason": "abnormal_rise_fx has no screen look on record",
+   "state": "UNMEASURED",
+   "survivors": []
+  },
+  "state": "UNMEASURED",
+  "window": 3300
+ },
+ "causal": {
+  "checked": 226,
+  "moved": 0
+ },
+ "family": "abnormal_rise_fx",
+ "instruments": {
+  "CHFZAR.FOREX": {
+   "annual_vol": 0.1264,
+   "cost_sharpe": 0.696,
+   "mechanics": {
+    "bars": 4520,
+    "exposure": 0.0976,
+    "mean_hold_bars": 3.42,
+    "trades": 129,
+    "trades_per_year": 22.33,
+    "turnover_per_bar": 0.05708,
+    "years": 5.78
+   },
+   "phi": {
+    "bollinger_squeeze": 0.071,
+    "breakout": 0.164,
+    "dead_cat": null,
+    "divergence": -0.154,
+    "hull_ma": 0.217,
+    "log_corridor": 0.048,
+    "ma_cross": 0.038,
+    "ma_crossover": -0.045,
+    "macd": 0.185,
+    "rsi_reversion": -0.059,
+    "stoch_rsi": -0.136,
+    "stretch_reversion": -0.148,
+    "ts_momentum": -0.024,
+    "vcp": 0.048
+   },
+   "phi_with_its_own_daily_form": 0.088,
+   "round_trip_basis": "CHFZAR.FOREX",
+   "round_trip_bps": 12.31
+  },
+  "EURUSD.FOREX": {
+   "annual_vol": 0.0749,
+   "cost_sharpe": 1.158,
+   "mechanics": {
+    "bars": 4518,
+    "exposure": 0.091,
+    "mean_hold_bars": 3.37,
+    "trades": 122,
+    "trades_per_year": 21.09,
+    "turnover_per_bar": 0.05401,
+    "years": 5.79
+   },
+   "phi": {
+    "bollinger_squeeze": 0.079,
+    "breakout": 0.161,
+    "dead_cat": null,
+    "divergence": -0.108,
+    "hull_ma": 0.243,
+    "log_corridor": 0.033,
+    "ma_cross": 0.035,
+    "ma_crossover": -0.036,
+    "macd": 0.196,
+    "rsi_reversion": -0.021,
+    "stoch_rsi": -0.182,
+    "stretch_reversion": -0.115,
+    "ts_momentum": 0.023,
+    "vcp": 0.018
+   },
+   "phi_with_its_own_daily_form": 0.376,
+   "round_trip_basis": "EURUSD.FOREX",
+   "round_trip_bps": 12.4
+  },
+  "GBPUSD.FOREX": {
+   "annual_vol": 0.0837,
+   "cost_sharpe": 1.033,
+   "mechanics": {
+    "bars": 4520,
+    "exposure": 0.0799,
+    "mean_hold_bars": 3.17,
+    "trades": 114,
+    "trades_per_year": 19.71,
+    "turnover_per_bar": 0.05044,
+    "years": 5.79
+   },
+   "phi": {
+    "bollinger_squeeze": 0.051,
+    "breakout": 0.068,
+    "dead_cat": null,
+    "divergence": -0.069,
+    "hull_ma": 0.177,
+    "log_corridor": 0.034,
+    "ma_cross": -0.042,
+    "ma_crossover": -0.071,
+    "macd": 0.15,
+    "rsi_reversion": 0.048,
+    "stoch_rsi": -0.117,
+    "stretch_reversion": -0.065,
+    "ts_momentum": -0.009,
+    "vcp": 0.064
+   },
+   "phi_with_its_own_daily_form": 0.422,
+   "round_trip_basis": "EURUSD.FOREX (for GBPUSD.FOREX)",
+   "round_trip_bps": 12.4
+  },
+  "USDJPY.FOREX": {
+   "annual_vol": 0.0966,
+   "cost_sharpe": 0.778,
+   "mechanics": {
+    "bars": 4518,
+    "exposure": 0.0602,
+    "mean_hold_bars": 3.16,
+    "trades": 86,
+    "trades_per_year": 14.87,
+    "turnover_per_bar": 0.03807,
+    "years": 5.79
+   },
+   "phi": {
+    "bollinger_squeeze": -0.019,
+    "breakout": 0.077,
+    "dead_cat": null,
+    "divergence": -0.044,
+    "hull_ma": 0.115,
+    "log_corridor": -0.052,
+    "ma_cross": 0.009,
+    "ma_crossover": -0.006,
+    "macd": 0.107,
+    "rsi_reversion": 0.029,
+    "stoch_rsi": -0.068,
+    "stretch_reversion": -0.002,
+    "ts_momentum": 0.024,
+    "vcp": -0.007
+   },
+   "phi_with_its_own_daily_form": 0.482,
+   "round_trip_basis": "EURUSD.FOREX (for USDJPY.FOREX)",
+   "round_trip_bps": 12.4
+  }
+ },
+ "interval": "8h",
+ "market": "fx",
+ "max_excess_phi": 0.147,
+ "median_cost_sharpe": 0.905,
+ "median_phi": {
+  "bollinger_squeeze": 0.061,
+  "breakout": 0.119,
+  "divergence": -0.089,
+  "hull_ma": 0.197,
+  "log_corridor": 0.033,
+  "ma_cross": 0.022,
+  "ma_crossover": -0.041,
+  "macd": 0.167,
+  "rsi_reversion": 0.004,
+  "stoch_rsi": -0.126,
+  "stretch_reversion": -0.09,
+  "ts_momentum": 0.007,
+  "vcp": 0.033
+ },
+ "median_phi_with_its_own_daily_form": 0.399,
+ "median_trades_per_year": 20.4,
+ "nearest": "hull_ma",
+ "needs_range": false,
+ "null_phi": {
+  "bollinger_squeeze": 0.006,
+  "breakout": 0.027,
+  "divergence": -0.027,
+  "hull_ma": 0.05,
+  "log_corridor": 0.022,
+  "ma_cross": 0.005,
+  "ma_crossover": -0.024,
+  "macd": 0.043,
+  "rsi_reversion": 0.011,
+  "stoch_rsi": -0.04,
+  "stretch_reversion": -0.027,
+  "ts_momentum": -0.012,
+  "vcp": 0.013
+ },
+ "reason": "breadth +0.645, door clears, cost Sharpe 0.91",
+ "verdict": "ADMIT",
+ "with_trades_on": 4
+}

@@ -1,0 +1,15 @@
+{
+ "direct_in_worktree": "CACHE_FILES 1",
+ "direct_rc": 0,
+ "copy_verdict": "NO_SIGNAL",
+ "copy_tail": "",
+ "live_marks_written": {
+  "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\governance\\plant_cl605_e2e.txt": false,
+  "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\artifacts\\plant_cl605_e2e.txt": false
+ },
+ "live_refs_unchanged": true,
+ "copy_removed": true,
+ "seconds": 71.6,
+ "snapshot": "79dff0c85fe79472e82c34d46524e78d4ffefa38",
+ "verdict": "RED"
+}

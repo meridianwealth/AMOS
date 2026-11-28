@@ -1,0 +1,66 @@
+{
+ "options": {
+  "A_ratify_pass": {
+   "contradictions_with_eligibility": [],
+   "eligibility_records": 4,
+   "fail_instruments": 42,
+   "isus_verdict": "PASS",
+   "pool_not_pass": [],
+   "pool_status_counts": {
+    "PASS": 49
+   }
+  },
+  "B_ratify_lookthrough": {
+   "contradictions_with_eligibility": [
+    [
+     "ISUS",
+     "ibkr",
+     "CONDITIONAL",
+     "NEEDS_LOOKTHROUGH"
+    ]
+   ],
+   "eligibility_records": 4,
+   "fail_instruments": 42,
+   "isus_verdict": "NEEDS_LOOKTHROUGH",
+   "pool_not_pass": [
+    [
+     "BH-ISUS-001",
+     "ISUS",
+     "NEEDS_LOOKTHROUGH",
+     "register"
+    ]
+   ],
+   "pool_status_counts": {
+    "NEEDS_LOOKTHROUGH": 1,
+    "PASS": 48
+   }
+  },
+  "C_status_quo": {
+   "contradictions_with_eligibility": [
+    [
+     "ISUS",
+     "ibkr",
+     "CONDITIONAL",
+     "FAIL"
+    ]
+   ],
+   "eligibility_records": 4,
+   "fail_instruments": 43,
+   "isus_verdict": "FAIL",
+   "pool_not_pass": [
+    [
+     "BH-ISUS-001",
+     "ISUS",
+     "FAIL",
+     "register"
+    ]
+   ],
+   "pool_status_counts": {
+    "FAIL": 1,
+    "PASS": 48
+   }
+  }
+ },
+ "pool": 49,
+ "register_rows": 187
+}

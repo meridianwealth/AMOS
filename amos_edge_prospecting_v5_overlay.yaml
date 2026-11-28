@@ -1,0 +1,42 @@
+# AMOS — Edge Prospecting Fabric — AMENDMENT OVERLAY v5 (2026-09-03)
+# Merge into the on-disk amos_edge_prospecting_v4.yaml (Claude Code applies; anchors show where).
+# Harmony simulation record (2026-09-03, harmony3.py, seeds 0-59): matured learning +6% genuine passes vs none; chasing x4.6 false passes; coverage quota 91% vs 39% family coverage; pilot capacity non-binding; budget scales linearly.
+# Purpose: constant register growth (instruments AND families), condition-stamped passing, bucket
+# construction, and the two learning loops. Ratified set: P-R37–P-R40 (+P-R33/35/36 in force; P-R34 pending).
+
+anchor_universe_layer:
+  family_coverage_matrix:   # canonical: fabric.family_coverage
+    what: "(family x bucket) matrix from the trial registry: tried / passed / never tried"
+    quota: "P-R37 — at least one spawn per untried family per phase, inside the UU/KU share of the tier budget and inside the evidence-density floor; ranked by presence odds where measured, documented-effect priors where not; a floor that shrinks as coverage fills"
+    basis: "bandit initialisation — every arm sampled once before its index means anything (grade A)"
+  register_growth: "P-R36 in force — background pre-screener on banked sub-reserve budget; equities join when the fundamentals feed (B1) exists"
+
+anchor_targeting_table:
+  condition_stamps:   # canonical: fabric.condition_stamps (P-R38)
+    fields: [vol_regime_label (filtered, never revised backward), liquidity_tier (Amihud + volume, vetted venues only), movement (ATR/range as share of price), spread_tier, timeframe_labels (P-R34)]
+    refresh: daily
+    use: "priors and routing hints for family x bar selection by the spawner (R-CL-30); NEVER gates; the judge has no access; a stamp used as a filter anywhere is a defect"
+
+anchor_bucket_construction_screens:
+  edge_family_buckets: "P-R33 in force — decisive-only Hamming (0.8/0.2), exact match, min overlap 2, weight k/(k+2); membership recomputed at boundaries; decayed member -> weight 0"
+  timeframe_labels: "P-R34 PENDING Hussain — conditional labels (cost/vol per bar, noise floor, persistence-capacity), vetted volume, hysteresis"
+  performance_ranking_prohibition: "P-R35 in force"
+
+anchor_return_router:
+  bucket_learning_loop:   # canonical: fabric.bucket_vindication (P-R39)
+    metric: "bucket vindication = multis from the bucket that passed the simplicity gate (R-CL-28) / multi attempts from the bucket; matured per M-R1; hierarchical EB shrinkage across buckets"
+    timing: "consumes simplicity-gate outcomes only after the producing batch has closed (held-out rolled into in-sample)"
+    effect: "P-R33 parameters re-ruled at phase boundaries only; frozen within a phase"
+  passing_learning_loop:   # canonical: fabric.passing_vindication (P-R40)
+    metric: "targeting-table vindication = passes + matured shortfall-adjusted live contribution per row handed down, vs the shadow slice counterfactual, per stamp class and per level"
+    effect: "index and stamp weights move one step per phase at boundaries, shrunk toward initial (M-R3 pattern); a row class below the shadow slice for two phases drops one attention level"
+
+anchor_return_router_timing:
+  credit_timing_note: "P-R41 WITHDRAWN 2026-09-03: proposed credit-timing rule (skip or discount credits when maturation exceeds a family's rotation half-life) showed no measurable gain in the extensive harmony simulation (hard skip -1 genuine pass, discount +/-1, within noise; seeds 0-59, 24 phases). Staleness is already handled by credit decay and P-R14's derived forgetting rate. No timing switch is added."
+
+anchor_self_resolved_rulings:
+  P-R41: "WITHDRAWN — see anchor_return_router_timing.credit_timing_note"
+  P-R37: {value: "family-coverage quota per phase", basis: "UCB initialisation; coverage defect invisible to the index"}
+  P-R38: {value: "condition stamps on every targeting row; priors never gates", basis: "limits-to-arbitrage location of edge (A); filtered-labels rule"}
+  P-R39: {value: "bucket vindication with hierarchical shrinkage; parameters re-ruled at boundaries", basis: "hierarchical EB (A); anti-chasing cadence"}
+  P-R40: {value: "passing vindication vs shadow slice; one-step-shrunk weight moves", basis: "shadow slice as counterfactual (P-R5); M-R3"}

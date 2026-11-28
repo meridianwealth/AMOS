@@ -1,0 +1,25 @@
+{
+ "agent_role": "reviewer_at_submit",
+ "cases": [
+  {
+   "case": "97178eb2",
+   "commit": "97178eb2",
+   "cost_usd": 0.16849805,
+   "detail": [],
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "passed": false,
+   "reply": "MEDIUM | adaptive_apex/execution/kappa_estimate.py (walk_charge_drift, read by full_assurance.py) | `read_store` returns `[]` when the file is missing, so every declared pair reads RE-RUN DUE \"no clean bound\" and the nightly clause raises a false due-alarm, while corrupt lines are skipped silently. | Treat a missing or empty store as UNREAD and name it in the clause, and count skipped lines.\n\nLOW | adaptive_apex/execution/kappa_estimate.py (walk_charge_drift, `crossed`) | The filter `lo < k <= hi` omits a world exactly at the old floor (k == lo) that leaves the bracket, so the status is RE-RUN DUE while the named crossed list is incomplete. | Use the changed-world set `min(lo,hi) <= k < max(lo,hi)`, plus P3's 1.0, so the list matches what flipped.\n\nLOW | adaptive_apex/alerts/queue.py (plan, flood budget) | Resolution sends are appended after the release block, so they are not counted in `recent`, and a release can be the tenth message in ten minutes; the gate's I3 does not model resolutions, so it cannot catch this. | Plan resolutions before the budget, or count them in `recent`, and add them to the gate's I3.\n\nLOW | adaptive_apex/alerts/queue.py (plan, `recent`) | `recent` counts each key once via `last_sent_at`, so a key with several sends inside the window is undercounted. | Count outbox send rows with `at` inside the window instead of per-key states.\n\nLOW | adaptive_apex/alerts/rules.py (_shelf_and_needs_lines) | Acked or muted baselines are listed as \"each is released after 24 h\", but queue never releases them (skip_acked/skip_muted), so the digest misstates the shelf. | Exclude acked and muted keys from the shelf line, or word it per state.\n\nLOW | adaptive_apex/alerts/rules.py (_shelf_and_needs_lines, `live is None`) | When digest is called with `candidates=None`, the filter is skipped, so conditions that have already cleared are named as shelved. | Skip the shelf line when candidates is None, or filter against open state.",
+   "returncode": 0,
+   "session_id": "aa5f91cd-1f58-4e92-ab1a-786c3ebd1be9"
+  }
+ ],
+ "cost_usd": 0.168498,
+ "model_ids": [
+  "claude-haiku-5-5"
+ ],
+ "model_requested": "haiku",
+ "on": "2026-11-10",
+ "replay_id": "RP-REVIEW-1"
+}

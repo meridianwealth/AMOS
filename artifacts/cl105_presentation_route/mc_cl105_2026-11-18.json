@@ -1,0 +1,108 @@
+{
+ "green": {
+  "a": 0,
+  "b": 0,
+  "c": 0,
+  "d": 0,
+  "e": 0,
+  "f": 0
+ },
+ "n_per_seed": 300,
+ "plants": {
+  "bare_claim_admitted": {
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 376,
+    "d": 0,
+    "e": 0,
+    "f": 297
+   },
+   "result": "RED"
+  },
+  "blanket_unread": {
+   "fails": {
+    "a": 0,
+    "b": 371,
+    "c": 0,
+    "d": 112,
+    "e": 371,
+    "f": 242
+   },
+   "result": "RED"
+  },
+  "in_force_dropped": {
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "d": 0,
+    "e": 675,
+    "f": 675
+   },
+   "result": "RED"
+  },
+  "negation_ignored": {
+   "fails": {
+    "a": 725,
+    "b": 0,
+    "c": 0,
+    "d": 0,
+    "e": 725,
+    "f": 725
+   },
+   "result": "RED"
+  },
+  "newly_asked": {
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "d": 554,
+    "e": 0,
+    "f": 0
+   },
+   "result": "RED"
+  },
+  "standing_ignored": {
+   "fails": {
+    "a": 0,
+    "b": 0,
+    "c": 793,
+    "d": 332,
+    "e": 0,
+    "f": 675
+   },
+   "result": "RED"
+  }
+ },
+ "r24": {
+  "green": [
+   "made_provisional, standing, blanket_bounds, ledger_provisionals and assess in adaptive_apex/health/governance_interval.py; _ledger_items, queue, provisionals and presentation_list in adaptive_apex/alerts/rulings.py, as shipped"
+  ],
+  "red": [
+   "the negation ignored: any making word reads as a provisional (a)",
+   "a bare 'break-tested' claim admitted as a named break test (c, d)",
+   "an IN_FORCE provisional dropped from the presentation list, so in no reader (e, f)",
+   "a blanket ratification (722, 1096) not read, so ratified provisionals still wait (b, e)",
+   "a provisional the old reader did not ask is NEWLY asked on the phone (d)",
+   "the standing ignored by the queue, so an IN_FORCE provisional is still asked (c, d)"
+  ],
+  "same_path": "one scorer over the shipped functions; a plant replaces exactly one module attribute for the duration of its run and nothing else",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the ordinal of --run-on"
+  }
+ },
+ "run_on": "2026-11-18",
+ "seeds": [
+  7,
+  11,
+  739938
+ ],
+ "verdict": "GREEN \u2014 6 of 6 plants RED; shipped fails {'a': 0, 'b': 0, 'c': 0, 'd': 0, 'e': 0, 'f': 0} over 900 worlds",
+ "worlds": 900
+}

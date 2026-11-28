@@ -1,0 +1,90 @@
+{
+ "count": 7,
+ "use": "Part 2 view of the seven criteria",
+ "items": [
+  {
+   "ID": "S1-1",
+   "Src ID": "S1-1",
+   "Label": "Principal value proposition",
+   "Historical locator": "§41/42",
+   "Historical observation": "UNMEASURED/NO_INSTRUMENT",
+   "Evidence procedure / acceptance": "Owner-approved matched actual decision-value comparison; current signed instrument unavailable",
+   "Source status": "UNKNOWN",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-014",
+   "Register": "STAGE1_SEVEN_CURRENT_UNKNOWN_REGISTER.json"
+  },
+  {
+   "ID": "S1-2",
+   "Src ID": "S1-2",
+   "Label": "Complete prediction/PRL evidence trail",
+   "Historical locator": "§41/25",
+   "Historical observation": "UNMEASURED/AWAITING_HORIZON",
+   "Evidence procedure / acceptance": "Pre-outcome registered predictions and true mature independent prospective resolutions",
+   "Source status": "UNKNOWN",
+   "Element (atlas code)": "EDGE-01",
+   "Latest version": "EXEC-014",
+   "Register": "STAGE1_SEVEN_CURRENT_UNKNOWN_REGISTER.json"
+  },
+  {
+   "ID": "S1-3",
+   "Src ID": "S1-3",
+   "Label": "Repeatable paper outcome",
+   "Historical locator": "§41/T-R3/T-R7/T-R12",
+   "Historical observation": "UNMEASURED/BELOW_FLOOR",
+   "Evidence procedure / acceptance": "True later paper results with cost, parity, eligible sample and actual ratified effective-N reader",
+   "Source status": "UNKNOWN",
+   "Element (atlas code)": "EXEC-01",
+   "Latest version": "EXEC-014",
+   "Register": "STAGE1_SEVEN_CURRENT_UNKNOWN_REGISTER.json"
+  },
+  {
+   "ID": "S1-4",
+   "Src ID": "S1-4",
+   "Label": "Precision and value-weighted recall",
+   "Historical locator": "§46/M14",
+   "Historical observation": "NOT_MET (historical independent test)",
+   "Evidence procedure / acceptance": "Qualified positive population, scenario floors, fresh data, real independent oracle",
+   "Source status": "UNKNOWN",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-014",
+   "Register": "STAGE1_SEVEN_CURRENT_UNKNOWN_REGISTER.json"
+  },
+  {
+   "ID": "S1-5",
+   "Src ID": "S1-5",
+   "Label": "Principal reliance/adoption",
+   "Historical locator": "§41/42",
+   "Historical observation": "UNMEASURED/NO_INSTRUMENT",
+   "Evidence procedure / acceptance": "Owner-ratified prospective evidence-aware reliance test and accepted score",
+   "Source status": "UNKNOWN",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-014",
+   "Register": "STAGE1_SEVEN_CURRENT_UNKNOWN_REGISTER.json"
+  },
+  {
+   "ID": "S1-6",
+   "Src ID": "S1-6",
+   "Label": "Continuation economics",
+   "Historical locator": "§41/42",
+   "Historical observation": "UNMEASURED/NO_INSTRUMENT",
+   "Evidence procedure / acceptance": "Signed full-cost continuation economic test, actual resource bill and independent reader",
+   "Source status": "UNKNOWN",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-014",
+   "Register": "STAGE1_SEVEN_CURRENT_UNKNOWN_REGISTER.json"
+  },
+  {
+   "ID": "S1-7",
+   "Src ID": "S1-7",
+   "Label": "Scored adaptation proposals",
+   "Historical locator": "§41/D7",
+   "Historical observation": "UNMEASURED/AWAITING_HORIZON",
+   "Evidence procedure / acceptance": "Evidence-scored proposals in each required ratified D7 class with mature accepted independent results",
+   "Source status": "UNKNOWN",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-014",
+   "Register": "STAGE1_SEVEN_CURRENT_UNKNOWN_REGISTER.json"
+  }
+ ]
+}

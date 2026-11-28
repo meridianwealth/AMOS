@@ -1,0 +1,380 @@
+{
+ "cells_run": 37,
+ "corpus": "8b758efc78b1e700c5981ab957dd4b3ec82aa526",
+ "fails": [],
+ "limits_not_gated": {
+  "far_twin@0.05": "0/200",
+  "far_twin@0.1": "0/200",
+  "far_twin@0.2": "0/200",
+  "far_twin@0.3": "0/200",
+  "far_twin@0.5": "0/200",
+  "rewrapped@0.05": "98/200",
+  "rewrapped@0.1": "75/200",
+  "rewrapped@0.2": "58/200",
+  "rewrapped@0.3": "37/200",
+  "rewrapped@0.5": "3/200"
+ },
+ "plant": null,
+ "planted_leg": {
+  "exact_repeat@0.0": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "far_twin@0.05": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 200,
+   "unexplained_unnamed": 0
+  },
+  "far_twin@0.1": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 200,
+   "unexplained_unnamed": 0
+  },
+  "far_twin@0.2": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 200,
+   "unexplained_unnamed": 0
+  },
+  "far_twin@0.3": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 200,
+   "unexplained_unnamed": 0
+  },
+  "far_twin@0.5": {
+   "explained_miss": 148,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 52,
+   "unexplained_unnamed": 0
+  },
+  "long_note_recap@0.0": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "new_addendum@0.0": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "note_end@0.0": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "note_files@0.0": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "note_quote@0.0": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "replace@0.05": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 397,
+   "replaced_named": 396,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "replace@0.1": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 394,
+   "replaced_named": 390,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "replace@0.2": {
+   "explained_miss": 0,
+   "hit": 1,
+   "n": 200,
+   "replaced_due": 397,
+   "replaced_named": 392,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "replace@0.3": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 385,
+   "replaced_named": 382,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "replace@0.5": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 393,
+   "replaced_named": 60,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "restore_after@0.05": {
+   "explained_miss": 1,
+   "hit": 199,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "restore_after@0.1": {
+   "explained_miss": 0,
+   "hit": 200,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "restore_after@0.2": {
+   "explained_miss": 0,
+   "hit": 200,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "restore_after@0.3": {
+   "explained_miss": 0,
+   "hit": 200,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "restore_after@0.5": {
+   "explained_miss": 159,
+   "hit": 32,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 9,
+   "unexplained_unnamed": 0
+  },
+  "restore_before@0.05": {
+   "explained_miss": 1,
+   "hit": 199,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "restore_before@0.1": {
+   "explained_miss": 0,
+   "hit": 200,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "restore_before@0.2": {
+   "explained_miss": 0,
+   "hit": 200,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "restore_before@0.3": {
+   "explained_miss": 0,
+   "hit": 200,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "restore_before@0.5": {
+   "explained_miss": 164,
+   "hit": 22,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 14,
+   "unexplained_unnamed": 0
+  },
+  "rewrapped@0.05": {
+   "explained_miss": 0,
+   "hit": 98,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 102,
+   "unexplained_unnamed": 0
+  },
+  "rewrapped@0.1": {
+   "explained_miss": 1,
+   "hit": 75,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 124,
+   "unexplained_unnamed": 0
+  },
+  "rewrapped@0.2": {
+   "explained_miss": 0,
+   "hit": 58,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 142,
+   "unexplained_unnamed": 0
+  },
+  "rewrapped@0.3": {
+   "explained_miss": 0,
+   "hit": 37,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 163,
+   "unexplained_unnamed": 0
+  },
+  "rewrapped@0.5": {
+   "explained_miss": 148,
+   "hit": 3,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 49,
+   "unexplained_unnamed": 0
+  },
+  "strike_in_place@0.0": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "struck_twin@0.05": {
+   "explained_miss": 0,
+   "hit": 200,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "struck_twin@0.1": {
+   "explained_miss": 0,
+   "hit": 200,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "struck_twin@0.2": {
+   "explained_miss": 0,
+   "hit": 200,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "struck_twin@0.3": {
+   "explained_miss": 0,
+   "hit": 200,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "struck_twin@0.5": {
+   "explained_miss": 0,
+   "hit": 200,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  }
+ },
+ "real": {
+  "bd78883_refused": true,
+  "bd78883_twins": 4,
+  "pre_restore_replaced_named": 3,
+  "recent_false_merged": [],
+  "recent_pairs": 40
+ },
+ "recall": {
+  "restore_after@0.05": "199/200",
+  "restore_after@0.1": "200/200",
+  "restore_after@0.2": "200/200",
+  "restore_after@0.3": "200/200",
+  "restore_after@0.5": "32/200",
+  "restore_before@0.05": "199/200",
+  "restore_before@0.1": "200/200",
+  "restore_before@0.2": "200/200",
+  "restore_before@0.3": "200/200",
+  "restore_before@0.5": "22/200",
+  "struck_twin@0.05": "200/200",
+  "struck_twin@0.1": "200/200",
+  "struck_twin@0.2": "200/200",
+  "struck_twin@0.3": "200/200",
+  "struck_twin@0.5": "200/200"
+ },
+ "seed": 20261008,
+ "verdict": "GREEN",
+ "worlds_per_cell": 200
+}

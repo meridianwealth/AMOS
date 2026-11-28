@@ -1,0 +1,340 @@
+"""Per-strategy recommended budget range — floor from costs, ceiling
+from capacity, recommendation from ruled sizing. Operator request
+2026-09-03 (addendum 185).
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** The estate can say a strategy
+is live-ready (the T2 gate) but not WHAT MONEY it deserves: the ruled
+sizing machinery (quarter-Kelly, drawdown melt, ES budget —
+dynamic_envelope, all in force) yields a FRACTION, while the venue's
+flat fees set a floor and the market's depth sets a ceiling that no
+fraction sees. What the system does in its absence: the operator picks
+a notional by feel — the one number in the ladder with no basis.
+
+THE RANGE, BOUND BY BOUND (every constant R1-tagged)
+=====================================================
+* **Floor — where costs stop eating the edge.** A flat per-side fee is
+  a RATE that explodes as notional shrinks (the ISUS lesson, ledger
+  §32: GBP3/side at GBP77 notional = 390bps against a 5.51bps model).
+  Floor = the notional where the flat fee equals the declared bps cost
+  (effective cost <= 2x model; the 1x tolerance is a priori, grade E),
+  never below the venue minimum. IBKR's GBP3/side flat -> floor
+  ~GBP5,400 for equities; percentage-fee venues (Kraken) floor at the
+  venue minimum.
+* **Ceiling — capacity.** 1% participation of median daily dollar
+  volume (the SAME a-priori convention the fabric's P-R27 term uses —
+  one number, two consumers), and never above the operator's capital.
+* **Recommendation — the ruled fraction, reused not rebuilt.**
+  quarter-Kelly from FORWARD evidence only x the Grossman-Zhou
+  drawdown multiplier (both `dynamic_envelope`'s, no fourth copy),
+  applied to the operator's capital and clipped into [floor, ceiling].
+  Below the forward floor the recommendation is UNMEASURED and says so
+  — the range then reads "pilot only", never a guessed size.
+* **NOT VIABLE is a real verdict:** when the floor exceeds the ceiling
+  (thin market, fat flat fees, small capital), the honest answer is
+  that no budget trades this strategy well at this venue — reported,
+  never clamped away.
+
+DETERMINISM: pure function of supplied evidence; no clock, no fetch.
+
+Dated note, 2026-09-19 (build order line 13, item 11): the recommendation
+is now the EVIDENCE-SHRUNK quarter-Kelly (`testing/evidence_sizing.py`:
+0.25 x t^2/(1+t^2) x Kelly on the INFORMATIVE forward observations,
+Baker & McHale 2013) x Grossman-Zhou, and every estimate — viable or
+not, sized or not — carries its `evidence` record and the 2x-Kelly
+`bound` statement, so the T2 status row shows evidence ACCUMULATING
+before a size exists. PROVISIONAL until the ruling on the growth trade
+the MC gate measured (addendum 322).
+*(Dated note, 2026-11-13, F122 / CL-466, session A8: the ruling is given,
+R-CL466-1 in ledger addendum 1008 — the trade is item 11's intent and the
+30 floor stands. The label is off; every sized basis cites
+`evidence_sizing.RULED_BASIS` instead.)*
+
+Dated note, 2026-10-13 (F68 / CL-209): THE FLOOR FROM THE REGISTRY
+==================================================================
+`cost_floor_gbp` priced the floor from `FLAT_FEE_PER_SIDE_GBP` and
+`VENUE_MINIMUM_GBP` — two undated constants beside the cost registry, R-002's
+shape — and the T2 station wrote it into every status row. One flat fee per
+venue cannot express the registry's schedules: US equities are priced PER
+SHARE (USD 0.35 minimum a ORDER, so the minimum stops binding at 100 shares,
+a notional that moves with the share price), the fx crosses carry a USD 2
+minimum, ISUS a GBP 1 minimum. On 2026-10-13 it floored AMD at GBP 33,626 and
+read NOT VIABLE from GBP 1 over a 0.297 bps rate. `registry_cost_floor_gbp`
+is the same rule — the notional where the flat fee stops exceeding the rate,
+i.e. effective cost <= 2x the rate model (the a-priori 1x tolerance, grade E,
+unchanged) — with BOTH sides read from `testing/cost_dial.resolve_cost_dial`
+at each size, round trip, as of the cycle day. The fixed-cost literature
+says why the fee function and not a constant: "a fixed cost corresponds to a
+larger proportional cost if rebalancing trades are small" (Altarovici,
+Muhle-Karbe & Soner 2015). `estimate_budget` takes the result as `floor`;
+`cost_floor_gbp` stays for its legacy callers and is read by no live path.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Optional, Sequence, Tuple
+
+from adaptive_apex.testing.dynamic_envelope import drawdown_multiplier
+from adaptive_apex.testing.evidence_sizing import (
+    NON_POSITIVE, RULED_BASIS, SIZED, evidence_sizing)
+
+#: Flat per-side fee by venue, GBP — R1: ibkr GBP3/side is §32's
+#: documented interim (one real fill, flat commission dominating);
+#: kraken's schedule is percentage-only (registry v2), flat 0.
+#: 2026-09-21: the IBKR account moved to the TIERED plan (Hussain, in
+#: session) — the flat leg is now the published GBP 1.00 per-order minimum
+#: (cost_registry.ISUS_TIERED_MIN_USD, effective 2026-09-22), not the fixed
+#: plan's GBP 3.00. This constant is UNDATED (the same date-blindness as
+#: config/system.yaml's round_trip scalar, stated): it matches the current
+#: plan only; a budget for a pre-switch date would be re-derived by hand.
+FLAT_FEE_PER_SIDE_GBP = {"ibkr": 1.0, "kraken": 0.0}
+
+#: Venue minimum order, GBP — a priori stand-ins, grade E: the pilot
+#: envelope's GBP25 doubles as the smallest order either venue accepts
+#: at current prices; re-ruled when venue minima are measured.
+VENUE_MINIMUM_GBP = {"ibkr": 25.0, "kraken": 25.0}
+
+#: Capacity participation of median daily dollar volume — the SAME 1%
+#: a-priori the fabric's P-R27 capacity term uses. One number, two
+#: consumers, no drift.
+CAPACITY_PARTICIPATION = 0.01
+
+
+class BudgetMisuse(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class BudgetEstimate:
+    strategy_id: str
+    viable: bool
+    floor_gbp: float
+    ceiling_gbp: float
+    recommended_gbp: Optional[Tuple[float, float]]
+    sizing_fraction: Optional[float]
+    basis: str
+    evidence: Optional[dict] = None      # evidence_sizing record (item 11)
+    bound: str = ""                      # the 2x-Kelly bound, in words
+
+
+def cost_floor_gbp(*, venue: str, declared_side_cost_bps: float) -> float:
+    """The notional where the flat fee equals the declared bps cost —
+    below it the effective rate more than doubles the model."""
+    flat = FLAT_FEE_PER_SIDE_GBP.get(venue)
+    minimum = VENUE_MINIMUM_GBP.get(venue)
+    if flat is None or minimum is None:
+        raise BudgetMisuse(f"venue {venue!r}: no fee/minimum record — a "
+                           "floor from a guessed fee is a guessed floor")
+    if declared_side_cost_bps <= 0:
+        raise BudgetMisuse("a non-positive declared cost cannot set a floor")
+    if flat == 0.0:
+        return minimum
+    return max(minimum, flat / (declared_side_cost_bps / 1e4))
+
+
+#: Grid for the registry floor search: multiplicative step, then refined by
+#: bisection to GBP 1. A priori: the answer is a notional to the pound.
+_FLOOR_STEP = 1.25
+_FLOOR_TOP_GBP = 10_000_000.0
+
+
+def registry_cost_floor_gbp(*, instrument: str, on, venue: str,
+                            gbp_usd: float,
+                            share_price_usd: Optional[float] = None,
+                            registry=None) -> dict:
+    """The smallest notional (GBP) at which the registry's flat round trip at
+    that size is no more than its rate round trip, never below the venue
+    minimum. Returns {"floor_gbp", "basis"} or {"floor_gbp": None, "why"} —
+    never a constant in the registry's place."""
+    from adaptive_apex.execution.cost_registry import build_default_registry
+    from adaptive_apex.testing.cost_dial import CostDial, resolve_cost_dial
+    reg = registry or build_default_registry()
+    minimum = VENUE_MINIMUM_GBP.get(venue)
+    if minimum is None:
+        return {"floor_gbp": None, "why": f"venue {venue!r}: no minimum order on record"}
+
+    def flat_over_rate(gbp: float):
+        d = resolve_cost_dial(instrument=instrument, on=on,
+                              notional_usd=gbp * gbp_usd, registry=reg,
+                              share_price_usd=share_price_usd)
+        if not isinstance(d, CostDial):
+            return None, d.reason
+        return d.at_notional["flat_round_trip_bps"] - d.dial_bps, d
+
+    grid = [minimum]
+    while grid[-1] < _FLOOR_TOP_GBP:
+        grid.append(grid[-1] * _FLOOR_STEP)
+    vals = []
+    for g in grid:
+        v, d = flat_over_rate(g)
+        if v is None:
+            return {"floor_gbp": None, "why": f"cost dial ABSENT: {str(d)[:160]}"}
+        vals.append((g, v, d))
+    # the first grid point from which flat <= rate holds at every larger one
+    first = None
+    for i in range(len(vals)):
+        if all(v <= 1e-9 for _, v, _ in vals[i:]):
+            first = i
+            break
+    if first is None:
+        return {"floor_gbp": None,
+                "why": f"flat fee exceeds the rate at every size to GBP {_FLOOR_TOP_GBP:,.0f}"}
+    if first == 0:
+        floor = minimum
+    else:
+        # integer bisection: `hi` always passes and `lo` always fails, so the
+        # floor is tight to the pound (a float tolerance then a ceiling left it
+        # up to GBP 1 high — found by the F68 gate's leg B, 2026-10-13)
+        lo, hi = int(math.floor(vals[first - 1][0])), int(math.ceil(vals[first][0]))
+        if flat_over_rate(float(lo))[0] <= 1e-9:      # the grid point rounded down
+            lo = lo - 1
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if flat_over_rate(float(mid))[0] <= 1e-9:
+                hi = mid
+            else:
+                lo = mid
+        floor = float(hi)
+    d = flat_over_rate(floor)[1]
+    return {"floor_gbp": floor,
+            "basis": (f"registry {d.schedule_id}@{d.schedule_version} as of "
+                      f"{d.as_of}: at GBP {floor:,.0f} the flat round trip "
+                      f"{d.at_notional['flat_round_trip_bps']:.2f} bps <= the rate "
+                      f"round trip {d.dial_bps:.2f} bps (effective <= 2x model, "
+                      f"a priori); venue minimum GBP {minimum:,.0f} "
+                      "(VENUE_MINIMUM_GBP, grade E, an order-size bound, not a cost)")}
+
+
+def estimate_budget(*, strategy_id: str, venue: str,
+                    declared_side_cost_bps: float,
+                    median_dollar_volume: Optional[float],
+                    capital_gbp: float,
+                    forward_returns: Sequence[float],
+                    current_drawdown: float,
+                    ruled_dd_limit: float,
+                    exposure_now: Optional[str] = None,
+                    kelly_cap: Optional[float] = None,
+                    framework_notional_gbp: Optional[float] = None,
+                    book_multiplier: Optional[float] = None,
+                    floor: Optional[dict] = None,
+                    fixed_fees: Optional[Sequence[float]] = None
+                    ) -> BudgetEstimate:
+    # `fixed_fees` (F101 / CL-346, RULED addendum 837): the deployed size's
+    # per-fill fixed fee per return step, netted by `evidence_sizing` before
+    # sizing; None keeps the record exactly as it was.
+    # `exposure_now` (L12, 2026-10-07, CL-63): passed to `evidence_sizing`
+    # so the evidence block says whether evidence is accruing at all.
+    if capital_gbp <= 0:
+        raise BudgetMisuse("no capital, no budget question")
+    # F68 / CL-209: a caller holding the registry's floor passes it; the
+    # flat-fee table is the legacy route for callers that do not.
+    if floor is not None:
+        if floor.get("floor_gbp") is None:
+            raise BudgetMisuse(f"registry floor UNMEASURED: {floor.get('why')}")
+        floor_basis = floor["basis"]
+        floor = float(floor["floor_gbp"])
+    else:
+        floor = cost_floor_gbp(venue=venue,
+                               declared_side_cost_bps=declared_side_cost_bps)
+        floor_basis = (f"flat fee vs {declared_side_cost_bps}bps model at "
+                       f"{venue} (FLAT_FEE_PER_SIDE_GBP, undated)")
+    caps = [capital_gbp]
+    gaps = []
+    if median_dollar_volume and median_dollar_volume > 0:
+        caps.append(CAPACITY_PARTICIPATION * median_dollar_volume)
+    else:
+        gaps.append("capacity unmeasured (no dollar volume) — ceiling "
+                    "falls back to capital alone")
+    ceiling = min(caps)
+    # Item 11: the evidence is computed FIRST and rides on every branch,
+    # so a NOT VIABLE or below-floor row still shows what has been
+    # measured — evidence accumulates on the record before a size exists.
+    es = evidence_sizing(list(forward_returns), exposure_now=exposure_now,
+                         fixed_fees=fixed_fees)
+    ev, bound = es.as_record(), es.bound_statement
+
+    if floor > ceiling:
+        return BudgetEstimate(
+            strategy_id=strategy_id, viable=False,
+            floor_gbp=round(floor, 2), ceiling_gbp=round(ceiling, 2),
+            recommended_gbp=None, sizing_fraction=None,
+            basis=(f"NOT VIABLE: cost floor GBP{floor:,.0f} ({floor_basis}) exceeds "
+                   f"the ceiling GBP{ceiling:,.0f} "
+                   f"(min of capital and {CAPACITY_PARTICIPATION:.0%} ADV)"
+                   + ("; " + "; ".join(gaps) if gaps else "")),
+            evidence=ev, bound=bound)
+
+    if es.status == NON_POSITIVE:
+        return BudgetEstimate(
+            strategy_id=strategy_id, viable=True,
+            floor_gbp=round(floor, 2), ceiling_gbp=round(ceiling, 2),
+            recommended_gbp=None, sizing_fraction=0.0,
+            basis=(f"range [GBP{floor:,.0f}, GBP{ceiling:,.0f}] is "
+                   f"viable but the evidence is AGAINST: {es.basis}"
+                   + ("; " + "; ".join(gaps) if gaps else "")),
+            evidence=ev, bound=bound)
+
+    if es.status != SIZED:
+        return BudgetEstimate(
+            strategy_id=strategy_id, viable=True,
+            floor_gbp=round(floor, 2), ceiling_gbp=round(ceiling, 2),
+            recommended_gbp=None, sizing_fraction=None,
+            basis=(f"range [GBP{floor:,.0f}, GBP{ceiling:,.0f}] is "
+                   "viable but the SIZE inside it is UNMEASURED: forward "
+                   f"evidence below the ruled floor ({es.n_informative} "
+                   f"informative of {es.n} steps) — pilot only until fills "
+                   "accumulate (quarter-Kelly needs forward observations, "
+                   f"Samuelson's point made operational); {es.basis}"
+                   + ("; " + "; ".join(gaps) if gaps else "")),
+            evidence=ev, bound=bound)
+
+    fraction = es.sized_fraction * drawdown_multiplier(
+        current_drawdown=current_drawdown, ruled_limit=ruled_dd_limit)
+    # F02 (2026-10-12, CL-65 decision 1, addendum 665): the framework's
+    # Kelly is min(1/4, c(L)) — "which can only reduce size against addendum
+    # 151's quarter". `evidence_sizing` is linear in its ruled quarter, so
+    # the cap applies as the ratio. The framework's own deployed size, times
+    # the BOOK ladder's multiplier, is an upper bound on the point: the two
+    # sizing routes are combined by MIN, the conservative direction
+    # (R-F02-5, self-resolved). None leaves each step as it was.
+    framework = []
+    if kelly_cap is not None:
+        from adaptive_apex.testing.dynamic_envelope import KELLY_FRACTION
+        fraction *= min(1.0, float(kelly_cap) / KELLY_FRACTION)
+        framework.append(f"Kelly capped at min(1/4, c(L)) = {kelly_cap:.3f}")
+    point = fraction * capital_gbp
+    if framework_notional_gbp is not None:
+        bound_gbp = float(framework_notional_gbp) * (
+            1.0 if book_multiplier is None else float(book_multiplier))
+        if bound_gbp < point:
+            point = bound_gbp
+            fraction = point / capital_gbp
+        framework.append(
+            f"framework deployed size GBP{float(framework_notional_gbp):,.0f}"
+            + ("" if book_multiplier is None else
+               f" x book ladder {float(book_multiplier):.3f}")
+            + " bounds the point")
+    if framework:
+        gaps.append("capital framework (addendum 665): " + "; ".join(framework))
+    lo = max(floor, 0.5 * point)
+    hi = min(ceiling, max(1.5 * point, floor))
+    if lo > hi:
+        lo = hi
+    return BudgetEstimate(
+        strategy_id=strategy_id, viable=True,
+        floor_gbp=round(floor, 2), ceiling_gbp=round(ceiling, 2),
+        recommended_gbp=(round(lo, 2), round(hi, 2)),
+        sizing_fraction=round(fraction, 4),
+        basis=(f"quarter-Kelly x evidence shrink {es.shrink:.3f} "
+               f"(t^2={es.t_squared:.2f} on {es.n_informative} informative "
+               f"of {es.n} steps) x Grossman-Zhou = {fraction:.3f} of "
+               f"GBP{capital_gbp:,.0f} -> GBP{point:,.0f} point estimate; "
+               f"range = +-50% (a priori, grade E) clipped to "
+               f"[cost floor GBP{floor:,.0f}, "
+               f"min(capital, {CAPACITY_PARTICIPATION:.0%} ADV) "
+               f"GBP{ceiling:,.0f}]; the book-level ES budget still "
+               f"clamps at allocation (dynamic_envelope layer 1); {bound}; "
+               f"{RULED_BASIS}"
+               + ("; " + "; ".join(gaps) if gaps else "")),
+        evidence=ev, bound=bound)

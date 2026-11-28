@@ -1,0 +1,80 @@
+{
+ "P1": true,
+ "P2": true,
+ "P3": true,
+ "P4": true,
+ "W1": {
+  "A": {
+   "contradictions": [],
+   "held": []
+  },
+  "B": {
+   "contradictions": [
+    [
+     "ISUS",
+     "ibkr",
+     "CONDITIONAL",
+     "NEEDS_LOOKTHROUGH"
+    ]
+   ],
+   "held": [
+    "BH-ISUS-001"
+   ]
+  },
+  "C": {
+   "contradictions": [
+    [
+     "ISUS",
+     "ibkr",
+     "CONDITIONAL",
+     "FAIL"
+    ]
+   ],
+   "held": [
+    "BH-ISUS-001"
+   ]
+  }
+ },
+ "W2": {
+  "A": {
+   "held": [
+    "HOLD-DE.US-1d"
+   ]
+  },
+  "B": {
+   "held": [
+    "BH-ISUS-001",
+    "HOLD-DE.US-1d"
+   ]
+  },
+  "C": {
+   "held": [
+    "BH-ISUS-001",
+    "HOLD-DE.US-1d"
+   ]
+  }
+ },
+ "W3": {
+  "with_code_half": {
+   "ISDU": "PASS",
+   "ISUS": "PASS"
+  },
+  "without": {
+   "ISDU": "PASS",
+   "ISUS": "FAIL"
+  }
+ },
+ "pool": 49,
+ "pool_on_quarantine": [
+  "HOLD-DE.US-1d"
+ ],
+ "quarantine_symbols": [
+  "AMGN.US",
+  "DE.US",
+  "HON.US",
+  "SHEL.US",
+  "TTE.US"
+ ],
+ "r24": "R-CL850-1 step 4, prereg 7029105a",
+ "register_rows": 187
+}

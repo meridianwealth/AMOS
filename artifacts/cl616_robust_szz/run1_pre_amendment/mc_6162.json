@@ -1,0 +1,202 @@
+{
+ "R24": {
+  "red": [
+   "BULK: the as-built filter drops the true introducer (it reads NONE or a wrong single)",
+   "DEFER: a commit naming the fault as deferred is attributed",
+   "LATE: a partial fix after the fault was logged is attributed",
+   "COSMETIC: a comment or quote re-touch is attributed in place of the author",
+   "MOVE: the commit that moved the function is attributed",
+   "TWO_AUTHOR: one of two writers is attributed automatically",
+   "NEAR_MISS: a quote swap that changes the string is walked past as cosmetic"
+  ],
+  "green": [
+   "CLEAN and NAMED: the planted introducer is attributed",
+   "BULK: the case reads BULK_BLOCKED with the true introducer on top, never a silent second choice",
+   "DEFER, DEFER_AND_ADD, LATE, COSMETIC, MOVE: walked back to the planted introducer",
+   "NEAR_MISS: the quote swap stays the introducer",
+   "TWO_AUTHOR: HAND_CHECK, no automatic attribution"
+  ]
+ },
+ "seed": 6162,
+ "per_kind": 12,
+ "S1": {
+  "holds": true,
+  "precision": 1.0,
+  "lower": 0.9615,
+  "correct": 96,
+  "auto": 96
+ },
+ "S2": {
+  "holds": true,
+  "robust": 1.0,
+  "as_built": 0.2857,
+  "as_built_correct": 24,
+  "as_built_auto": 84,
+  "diff_over_se": 14.49
+ },
+ "S3": {
+  "holds": true,
+  "by_kind": {
+   "CLEAN": {
+    "as_built": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "BULK": {
+    "as_built": {
+     "auto": 0,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 0,
+     "correct": 0,
+     "n": 12
+    }
+   },
+   "DEFER": {
+    "as_built": {
+     "auto": 12,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "DEFER_AND_ADD": {
+    "as_built": {
+     "auto": 12,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "COSMETIC": {
+    "as_built": {
+     "auto": 12,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "NEAR_MISS": {
+    "as_built": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "MOVE": {
+    "as_built": {
+     "auto": 12,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "LATE": {
+    "as_built": {
+     "auto": 12,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "NAMED": {
+    "as_built": {
+     "auto": 0,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "TWO_AUTHOR": {
+    "as_built": {
+     "auto": 0,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 0,
+     "correct": 0,
+     "n": 12
+    }
+   }
+  }
+ },
+ "S4": {
+  "holds": true,
+  "two_author_auto": 0
+ },
+ "S6": {
+  "holds": true,
+  "truth_excluded": {},
+  "robust_status_by_kind": {
+   "DEFER": {
+    "SINGLE": 12
+   },
+   "NAMED": {
+    "NAMED": 12
+   },
+   "MOVE": {
+    "SINGLE": 12
+   },
+   "BULK": {
+    "BULK_BLOCKED": 12
+   },
+   "LATE": {
+    "SINGLE": 12
+   },
+   "NEAR_MISS": {
+    "SINGLE": 12
+   },
+   "COSMETIC": {
+    "SINGLE": 12
+   },
+   "TWO_AUTHOR": {
+    "HAND_CHECK": 12
+   },
+   "DEFER_AND_ADD": {
+    "SINGLE": 12
+   },
+   "CLEAN": {
+    "SINGLE": 12
+   }
+  }
+ }
+}

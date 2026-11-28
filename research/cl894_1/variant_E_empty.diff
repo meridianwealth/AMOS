@@ -1,0 +1,11 @@
+--- scripts/mc_loop_stage_noop.py	2026-11-20 12:40:41.072768900 +0000
++++ research/cl894_1/variant_E_empty.py	2026-11-20 14:22:31.748924400 +0000
+@@ -565,7 +565,7 @@
+                     "min_capture_toll_multiple": 1.0,
+                     "max_trips_per_year": 400,
+                     "reask_min_new_bars": 21}), encoding="utf-8")
+-    plant_data_cache(root, seed)
++    (root / "data" / "cache").mkdir(parents=True, exist_ok=True)   # VARIANT E: nothing planted
+     return {"root": root, "seed": seed, "universe": universe}
+ 
+ 

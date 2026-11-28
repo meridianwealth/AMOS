@@ -1,0 +1,704 @@
+{
+ "R24": {
+  "green": [
+   "the chosen rule: ratchet inside RATCHET_BAND on unchanged and stale worlds, power at N = 1 at least POWER_FLOOR on material worlds, and no more arms per UNCHANGED world than A, on every seed; lowest after_absorb on stale worlds among admissible rules"
+  ],
+  "red": [
+   "A (whole history, the rule on HEAD): on STALE worlds it must open an arm AFTER the labeller has absorbed the decline (after_absorb) on at least half the worlds on every seed, and the chosen rule's after_absorb must be lower on every seed. VERSION 2: version 1's plant compared the FIRST proposal, which every window makes while the drift is still running (note section 0.1)"
+  ],
+  "same_path": "every rule runs on the SAME cached labels of the SAME worlds and feeds the SAME computed arm; they differ only in which bars the occasion and the restoring value read",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the run day's ordinal"
+  }
+ },
+ "constants": {
+  "C": 3767,
+  "D": 1008,
+  "W": 3767,
+  "operating": 7786,
+  "power_floor": 0.7434314575050762,
+  "ratchet_band": 0.08082207001484489
+ },
+ "decision": {
+  "admissible": [
+   "A",
+   "C",
+   "E"
+  ],
+  "chosen": "E",
+  "stale_after_absorb_worst_seed": {
+   "A": 0.575,
+   "C": 0.345,
+   "E": 0.055
+  },
+  "stale_arms_worst_seed": {
+   "A": 1.575,
+   "C": 1.345,
+   "E": 1.045
+  },
+  "why": "lowest worst-seed after_absorb on stale worlds; ties to fewer stale arms, then B, C, E"
+ },
+ "gate": "GREEN",
+ "per_seed": {
+  "11": {
+   "admissible": {
+    "A": {
+     "no_more_false_arms_than_A": true,
+     "power_material": true,
+     "ratchet_stale": true,
+     "ratchet_unchanged": true
+    },
+    "B": {
+     "no_more_false_arms_than_A": false,
+     "power_material": true,
+     "ratchet_stale": true,
+     "ratchet_unchanged": true
+    },
+    "C": {
+     "no_more_false_arms_than_A": true,
+     "power_material": true,
+     "ratchet_stale": true,
+     "ratchet_unchanged": true
+    },
+    "E": {
+     "no_more_false_arms_than_A": true,
+     "power_material": true,
+     "ratchet_stale": true,
+     "ratchet_unchanged": true
+    }
+   },
+   "summary": {
+    "btc_sized": {
+     "A": {
+      "after_absorb": 0.89,
+      "arms_mean": 1.86,
+      "first_err_median": 0.03,
+      "kept_first_toward": 0.99,
+      "latency_median": 0,
+      "raised_any": 0.995,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "B": {
+      "after_absorb": 0.57,
+      "arms_mean": 1.54,
+      "first_err_median": 0.02,
+      "kept_first_toward": 1.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "C": {
+      "after_absorb": 0.585,
+      "arms_mean": 1.555,
+      "first_err_median": 0.02,
+      "kept_first_toward": 1.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "E": {
+      "after_absorb": 0.56,
+      "arms_mean": 1.53,
+      "first_err_median": 0.02,
+      "kept_first_toward": 1.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "_world": {
+      "checks_ok": true,
+      "truth_q_median": 0.51
+     }
+    },
+    "material": {
+     "A": {
+      "after_absorb": 0.695,
+      "arms_mean": 1.59,
+      "first_err_median": 0.025,
+      "kept_first_toward": 0.96,
+      "latency_median": 52.5,
+      "raised_any": 1.0,
+      "ratchet": 0.035,
+      "worlds": 200
+     },
+     "B": {
+      "after_absorb": 0.43,
+      "arms_mean": 1.375,
+      "first_err_median": 0.03,
+      "kept_first_toward": 0.885,
+      "latency_median": 84.0,
+      "raised_any": 1.0,
+      "ratchet": 0.11,
+      "worlds": 200
+     },
+     "C": {
+      "after_absorb": 0.67,
+      "arms_mean": 1.565,
+      "first_err_median": 0.04,
+      "kept_first_toward": 0.905,
+      "latency_median": 94.5,
+      "raised_any": 1.0,
+      "ratchet": 0.09,
+      "worlds": 200
+     },
+     "E": {
+      "after_absorb": 0.39,
+      "arms_mean": 1.225,
+      "first_err_median": 0.03,
+      "kept_first_toward": 0.88,
+      "latency_median": 336.0,
+      "raised_any": 1.0,
+      "ratchet": 0.115,
+      "worlds": 200
+     },
+     "_world": {
+      "checks_ok": true,
+      "truth_q_median": 0.6
+     }
+    },
+    "stale": {
+     "A": {
+      "after_absorb": 0.555,
+      "arms_mean": 1.555,
+      "first_err_median": 0.17,
+      "kept_first_toward": 0.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.045,
+      "worlds": 200
+     },
+     "B": {
+      "after_absorb": 0.065,
+      "arms_mean": 1.06,
+      "first_err_median": 0.19,
+      "kept_first_toward": 0.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.035,
+      "worlds": 200
+     },
+     "C": {
+      "after_absorb": 0.345,
+      "arms_mean": 1.345,
+      "first_err_median": 0.19,
+      "kept_first_toward": 0.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.035,
+      "worlds": 200
+     },
+     "E": {
+      "after_absorb": 0.05,
+      "arms_mean": 1.04,
+      "first_err_median": 0.19,
+      "kept_first_toward": 0.0,
+      "latency_median": 0,
+      "raised_any": 0.995,
+      "ratchet": 0.035,
+      "worlds": 200
+     },
+     "_world": {
+      "checks_ok": true,
+      "truth_q_median": 0.7
+     }
+    },
+    "unchanged": {
+     "A": {
+      "after_absorb": 0.0,
+      "arms_mean": 0.015,
+      "first_err_median": 0.09,
+      "kept_first_toward": 0.0,
+      "latency_median": 609,
+      "raised_any": 0.015,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "B": {
+      "after_absorb": 0.535,
+      "arms_mean": 0.725,
+      "first_err_median": 0.1,
+      "kept_first_toward": 0.0,
+      "latency_median": 3024,
+      "raised_any": 0.715,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "C": {
+      "after_absorb": 0.0,
+      "arms_mean": 0.015,
+      "first_err_median": 0.09,
+      "kept_first_toward": 0.0,
+      "latency_median": 609,
+      "raised_any": 0.015,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "E": {
+      "after_absorb": 0.005,
+      "arms_mean": 0.01,
+      "first_err_median": 0.145,
+      "kept_first_toward": 0.0,
+      "latency_median": 1060.5,
+      "raised_any": 0.01,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "_world": {
+      "checks_ok": true,
+      "truth_q_median": 0.7
+     }
+    }
+   }
+  },
+  "7": {
+   "admissible": {
+    "A": {
+     "no_more_false_arms_than_A": true,
+     "power_material": true,
+     "ratchet_stale": true,
+     "ratchet_unchanged": true
+    },
+    "B": {
+     "no_more_false_arms_than_A": false,
+     "power_material": true,
+     "ratchet_stale": true,
+     "ratchet_unchanged": true
+    },
+    "C": {
+     "no_more_false_arms_than_A": true,
+     "power_material": true,
+     "ratchet_stale": true,
+     "ratchet_unchanged": true
+    },
+    "E": {
+     "no_more_false_arms_than_A": true,
+     "power_material": true,
+     "ratchet_stale": true,
+     "ratchet_unchanged": true
+    }
+   },
+   "summary": {
+    "btc_sized": {
+     "A": {
+      "after_absorb": 0.885,
+      "arms_mean": 1.835,
+      "first_err_median": 0.03,
+      "kept_first_toward": 0.99,
+      "latency_median": 0,
+      "raised_any": 0.995,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "B": {
+      "after_absorb": 0.565,
+      "arms_mean": 1.55,
+      "first_err_median": 0.02,
+      "kept_first_toward": 1.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "C": {
+      "after_absorb": 0.6,
+      "arms_mean": 1.585,
+      "first_err_median": 0.02,
+      "kept_first_toward": 1.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "E": {
+      "after_absorb": 0.555,
+      "arms_mean": 1.54,
+      "first_err_median": 0.02,
+      "kept_first_toward": 1.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "_world": {
+      "checks_ok": true,
+      "truth_q_median": 0.51
+     }
+    },
+    "material": {
+     "A": {
+      "after_absorb": 0.72,
+      "arms_mean": 1.63,
+      "first_err_median": 0.02,
+      "kept_first_toward": 0.975,
+      "latency_median": 21.0,
+      "raised_any": 1.0,
+      "ratchet": 0.025,
+      "worlds": 200
+     },
+     "B": {
+      "after_absorb": 0.43,
+      "arms_mean": 1.37,
+      "first_err_median": 0.03,
+      "kept_first_toward": 0.92,
+      "latency_median": 42.0,
+      "raised_any": 1.0,
+      "ratchet": 0.08,
+      "worlds": 200
+     },
+     "C": {
+      "after_absorb": 0.705,
+      "arms_mean": 1.61,
+      "first_err_median": 0.04,
+      "kept_first_toward": 0.905,
+      "latency_median": 42.0,
+      "raised_any": 1.0,
+      "ratchet": 0.095,
+      "worlds": 200
+     },
+     "E": {
+      "after_absorb": 0.435,
+      "arms_mean": 1.275,
+      "first_err_median": 0.03,
+      "kept_first_toward": 0.9,
+      "latency_median": 346.5,
+      "raised_any": 1.0,
+      "ratchet": 0.1,
+      "worlds": 200
+     },
+     "_world": {
+      "checks_ok": true,
+      "truth_q_median": 0.6
+     }
+    },
+    "stale": {
+     "A": {
+      "after_absorb": 0.575,
+      "arms_mean": 1.575,
+      "first_err_median": 0.17,
+      "kept_first_toward": 0.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.035,
+      "worlds": 200
+     },
+     "B": {
+      "after_absorb": 0.03,
+      "arms_mean": 1.01,
+      "first_err_median": 0.19,
+      "kept_first_toward": 0.0,
+      "latency_median": 0,
+      "raised_any": 0.985,
+      "ratchet": 0.04,
+      "worlds": 200
+     },
+     "C": {
+      "after_absorb": 0.32,
+      "arms_mean": 1.32,
+      "first_err_median": 0.19,
+      "kept_first_toward": 0.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.03,
+      "worlds": 200
+     },
+     "E": {
+      "after_absorb": 0.02,
+      "arms_mean": 1.0,
+      "first_err_median": 0.19,
+      "kept_first_toward": 0.0,
+      "latency_median": 0,
+      "raised_any": 0.985,
+      "ratchet": 0.03,
+      "worlds": 200
+     },
+     "_world": {
+      "checks_ok": true,
+      "truth_q_median": 0.7
+     }
+    },
+    "unchanged": {
+     "A": {
+      "after_absorb": 0.0,
+      "arms_mean": 0.01,
+      "first_err_median": 0.055,
+      "kept_first_toward": 0.0,
+      "latency_median": 157.5,
+      "raised_any": 0.01,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "B": {
+      "after_absorb": 0.515,
+      "arms_mean": 0.715,
+      "first_err_median": 0.11,
+      "kept_first_toward": 0.0,
+      "latency_median": 2814.0,
+      "raised_any": 0.71,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "C": {
+      "after_absorb": 0.0,
+      "arms_mean": 0.01,
+      "first_err_median": 0.03,
+      "kept_first_toward": 0.0,
+      "latency_median": 157.5,
+      "raised_any": 0.01,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "E": {
+      "after_absorb": 0.0,
+      "arms_mean": 0.0,
+      "first_err_median": null,
+      "kept_first_toward": 0.0,
+      "latency_median": null,
+      "raised_any": 0.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "_world": {
+      "checks_ok": true,
+      "truth_q_median": 0.7
+     }
+    }
+   }
+  },
+  "739933": {
+   "admissible": {
+    "A": {
+     "no_more_false_arms_than_A": true,
+     "power_material": true,
+     "ratchet_stale": true,
+     "ratchet_unchanged": true
+    },
+    "B": {
+     "no_more_false_arms_than_A": false,
+     "power_material": true,
+     "ratchet_stale": true,
+     "ratchet_unchanged": true
+    },
+    "C": {
+     "no_more_false_arms_than_A": true,
+     "power_material": true,
+     "ratchet_stale": true,
+     "ratchet_unchanged": true
+    },
+    "E": {
+     "no_more_false_arms_than_A": true,
+     "power_material": true,
+     "ratchet_stale": true,
+     "ratchet_unchanged": true
+    }
+   },
+   "summary": {
+    "btc_sized": {
+     "A": {
+      "after_absorb": 0.88,
+      "arms_mean": 1.84,
+      "first_err_median": 0.03,
+      "kept_first_toward": 0.99,
+      "latency_median": 0,
+      "raised_any": 0.995,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "B": {
+      "after_absorb": 0.57,
+      "arms_mean": 1.55,
+      "first_err_median": 0.02,
+      "kept_first_toward": 1.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "C": {
+      "after_absorb": 0.58,
+      "arms_mean": 1.56,
+      "first_err_median": 0.02,
+      "kept_first_toward": 1.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "E": {
+      "after_absorb": 0.565,
+      "arms_mean": 1.545,
+      "first_err_median": 0.02,
+      "kept_first_toward": 1.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "_world": {
+      "checks_ok": true,
+      "truth_q_median": 0.51
+     }
+    },
+    "material": {
+     "A": {
+      "after_absorb": 0.765,
+      "arms_mean": 1.68,
+      "first_err_median": 0.03,
+      "kept_first_toward": 0.985,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.015,
+      "worlds": 200
+     },
+     "B": {
+      "after_absorb": 0.46,
+      "arms_mean": 1.405,
+      "first_err_median": 0.02,
+      "kept_first_toward": 0.935,
+      "latency_median": 94.5,
+      "raised_any": 1.0,
+      "ratchet": 0.065,
+      "worlds": 200
+     },
+     "C": {
+      "after_absorb": 0.73,
+      "arms_mean": 1.645,
+      "first_err_median": 0.03,
+      "kept_first_toward": 0.935,
+      "latency_median": 42.0,
+      "raised_any": 1.0,
+      "ratchet": 0.065,
+      "worlds": 200
+     },
+     "E": {
+      "after_absorb": 0.455,
+      "arms_mean": 1.31,
+      "first_err_median": 0.02,
+      "kept_first_toward": 0.915,
+      "latency_median": 294.0,
+      "raised_any": 1.0,
+      "ratchet": 0.085,
+      "worlds": 200
+     },
+     "_world": {
+      "checks_ok": true,
+      "truth_q_median": 0.6
+     }
+    },
+    "stale": {
+     "A": {
+      "after_absorb": 0.56,
+      "arms_mean": 1.55,
+      "first_err_median": 0.16,
+      "kept_first_toward": 0.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.065,
+      "worlds": 200
+     },
+     "B": {
+      "after_absorb": 0.07,
+      "arms_mean": 1.06,
+      "first_err_median": 0.18,
+      "kept_first_toward": 0.0,
+      "latency_median": 0,
+      "raised_any": 0.995,
+      "ratchet": 0.06,
+      "worlds": 200
+     },
+     "C": {
+      "after_absorb": 0.325,
+      "arms_mean": 1.325,
+      "first_err_median": 0.18,
+      "kept_first_toward": 0.0,
+      "latency_median": 0.0,
+      "raised_any": 1.0,
+      "ratchet": 0.06,
+      "worlds": 200
+     },
+     "E": {
+      "after_absorb": 0.055,
+      "arms_mean": 1.045,
+      "first_err_median": 0.18,
+      "kept_first_toward": 0.0,
+      "latency_median": 0,
+      "raised_any": 0.995,
+      "ratchet": 0.06,
+      "worlds": 200
+     },
+     "_world": {
+      "checks_ok": true,
+      "truth_q_median": 0.7
+     }
+    },
+    "unchanged": {
+     "A": {
+      "after_absorb": 0.005,
+      "arms_mean": 0.055,
+      "first_err_median": 0.1,
+      "kept_first_toward": 0.0,
+      "latency_median": 42,
+      "raised_any": 0.055,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "B": {
+      "after_absorb": 0.485,
+      "arms_mean": 0.7,
+      "first_err_median": 0.11,
+      "kept_first_toward": 0.0,
+      "latency_median": 2667,
+      "raised_any": 0.695,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "C": {
+      "after_absorb": 0.005,
+      "arms_mean": 0.055,
+      "first_err_median": 0.1,
+      "kept_first_toward": 0.0,
+      "latency_median": 42,
+      "raised_any": 0.055,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "E": {
+      "after_absorb": 0.0,
+      "arms_mean": 0.02,
+      "first_err_median": 0.125,
+      "kept_first_toward": 0.0,
+      "latency_median": 147.0,
+      "raised_any": 0.02,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "_world": {
+      "checks_ok": true,
+      "truth_q_median": 0.7
+     }
+    }
+   }
+  }
+ },
+ "run_on": "2026-11-13",
+ "seeds": [
+  7,
+  11,
+  739933
+ ],
+ "verdicts": {
+  "checks_ok": true,
+  "chosen_exists": true,
+  "chosen_quiets_stale_after_absorb": true,
+  "plant_fires_A_stale_after_absorb": true
+ },
+ "version": 2,
+ "worlds_per_cell": 200
+}

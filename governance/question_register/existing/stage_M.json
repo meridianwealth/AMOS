@@ -1,0 +1,175 @@
+{
+ "group": "stage_M",
+ "count": 10,
+ "questions": [
+  {
+   "id": "CQ-M01",
+   "source": "Part 1",
+   "family": "M Fault, health & learning",
+   "text": "What is the existing fault-register interface/schema and owner; do matching fault IDs exist for this causal signature; was the finding acknowledged, owner/scope assigned, and is it IN_BUILD / OUT_OF_BUILD / CROSS_CUTTING / PROTECTED_EMERGENCY?",
+   "required_answer_form": "Interface + match + ACK ID",
+   "trigger": "MANDATORY_WHEN_CLAIMING_HANDOFF",
+   "framing": {
+    "form": "OPEN",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "I01 Apex↔Trading interface: who decides, handoffs",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-M02",
+   "source": "Part 1",
+   "family": "M Fault, health & learning",
+   "text": "What is the current health classification, observed failure event, causal diagnosis, blast radius and freshness of a component?",
+   "required_answer_form": "Health record",
+   "trigger": "MANDATORY_WHEN_CLAIMING_HANDOFF",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O02 Self-repair / health / work orders",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q11 | Does the health checker actually detect and change the consumer where it says it does?",
+   "part2_variants_merged": 3
+  },
+  {
+   "id": "CQ-M03",
+   "source": "Part 1",
+   "family": "M Fault, health & learning",
+   "text": "Are closure stages kept separate (diagnosis, patch, adopted runtime, recurrence test); did the fault close without protected regression; what closes this question vs keeps the milestone open?",
+   "required_answer_form": "Stage states",
+   "trigger": "MANDATORY_WHEN_CLAIMING_HANDOFF",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O06 Release / deployment truth",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q11 Which current health fixes reached the production consumer and moved a jointly binding criterion?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-M04",
+   "source": "Part 1",
+   "family": "M Fault, health & learning",
+   "text": "Before a build/change, was a qualified prior-fault lookup performed — does the change reintroduce a corrected causal signature in the current context?",
+   "required_answer_form": "Lookup event + matching prior faults",
+   "trigger": "MANDATORY_WHEN_CLAIMING_PREVENTION",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-M05",
+   "source": "Part 1",
+   "family": "M Fault, health & learning",
+   "text": "Is the regression fixture for each accepted fault active in the adopted release (protected and near-neighbour cases executed) and reused on later cases?",
+   "required_answer_form": "Fixture ID + last passing release",
+   "trigger": "MANDATORY_WHEN_CLAIMING_PREVENTION; MANDATORY_WHEN_CLAIMING_REPAIR",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O06 Release / deployment truth",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-M06",
+   "source": "Part 1",
+   "family": "M Fault, health & learning",
+   "text": "Did the lesson change a future decision in a different context — deployed consumer event, unseen comparable case, negative-neighbour and negative-transfer results, applicability boundary, invalidators and expiry?",
+   "required_answer_form": "Transfer evidence",
+   "trigger": "CONDITIONAL_MODEL; MANDATORY_WHEN_CLAIMING_PREVENTION; MANDATORY_WHEN_RECOVERY",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O03 Learning loop / memory / lesson reuse",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-M07",
+   "source": "Part 1",
+   "family": "M Fault, health & learning",
+   "text": "For each human rescue, what was the cause, delay and the recurrence fixture now preventing it?",
+   "required_answer_form": "Rescue record",
+   "trigger": "MANDATORY_WHEN_RESERVED",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T23 Behavioural / operator override / human factors",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-M08",
+   "source": "Part 1",
+   "family": "M Fault, health & learning",
+   "text": "Does autonomous repair stay within scope without introducing regressions?",
+   "required_answer_form": "Regression evidence",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O02 Self-repair / health / work orders",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Current runtime auto-repair agent/daemon and its qualified scope",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-M09",
+   "source": "Part 1",
+   "family": "M Fault, health & learning",
+   "text": "What observation would disprove the suspected fault, including a simple or no-action alternative?",
+   "required_answer_form": "Falsifier",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-M10",
+   "source": "Part 2",
+   "family": "M Fault, health & learning",
+   "text": "Since the dated historical survey (22 Oct 2026), which reported defects — F102, missing cost schedules, health false-greens, release divergence, paper observation scarcity, missing §42 instruments — are fixed in the adopted runtime with receipts, which persist, and what else has genuinely changed?",
+   "required_answer_form": "Per-defect state: FIXED_WITH_RECEIPT / PERSISTS / UNKNOWN + locator",
+   "trigger": "At B0 / first read-only intake; before reusing any historical finding",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null
+  }
+ ]
+}

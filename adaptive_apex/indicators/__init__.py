@@ -1,0 +1,1 @@
+# Indicator computation layer — owns rolling bar state for FeatureEngine.

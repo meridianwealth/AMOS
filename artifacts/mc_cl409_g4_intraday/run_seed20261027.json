@@ -1,0 +1,676 @@
+{
+ "decision": {
+  "D1_A2_over_A1": false,
+  "D2_A3_over_A2": true,
+  "D3_A2h_over_A2": true,
+  "D4_A2_over_A2d": true,
+  "D5_A2_over_A2g": false,
+  "D6_A3m_delivers_A3": true,
+  "adopted": "A3",
+  "build_matches_decision": true,
+  "gap_rule": "bounded",
+  "join": "member-interval",
+  "per_seed": {
+   "409": {
+    "A1_perm": [
+     85,
+     597
+    ],
+    "A2_perm": [
+     113,
+     797
+    ],
+    "D2_mean_abs_gain": 0.050167557354750765,
+    "D4_mean_abs_gain": 0.12940224832550562,
+    "D5_mean_abs_gain": -0.0017335353791155127,
+    "D6_mean_abs_excess": 0.0
+   },
+   "4090": {
+    "A1_perm": [
+     95,
+     601
+    ],
+    "A2_perm": [
+     130,
+     801
+    ],
+    "D2_mean_abs_gain": 0.05121322248294057,
+    "D4_mean_abs_gain": 0.12404293136285545,
+    "D5_mean_abs_gain": -0.003088627380354764,
+    "D6_mean_abs_excess": 0.0
+   },
+   "20261027": {
+    "A1_perm": [
+     84,
+     600
+    ],
+    "A2_perm": [
+     118,
+     800
+    ],
+    "D2_mean_abs_gain": 0.051069783665074794,
+    "D4_mean_abs_gain": 0.13206746871956773,
+    "D5_mean_abs_gain": -0.0017475218734026429,
+    "D6_mean_abs_excess": 0.0
+   }
+  },
+  "shipped": "A3m"
+ },
+ "decision_b": {
+  "B1_HOLD_over_END": true,
+  "B2_SPLIT_over_winner": false,
+  "BP_plant_red": true,
+  "adopted": "B-HOLD",
+  "build_matches_decision": true
+ },
+ "decision_d": {
+  "D7_ALIGN_adopted": true,
+  "build_matches_decision": true
+ },
+ "experiment_b": {
+  "accounted": true,
+  "by_k": {
+   "4": {
+    "B-END": {
+     "abs": 35.96764897728168,
+     "mean_abs": 0.03603972843414998,
+     "measured": 998,
+     "permissive": 70,
+     "rate": 0.07014028056112225,
+     "scored": 998
+    },
+    "B-HOLD": {
+     "abs": 1.0193790256352031e-12,
+     "mean_abs": 4.177782891947554e-15,
+     "measured": 244,
+     "permissive": 0,
+     "rate": 0.0,
+     "scored": 244
+    },
+    "B-PLANT": {
+     "abs": 35.96764897728168,
+     "mean_abs": 0.03603972843414998,
+     "measured": 998,
+     "permissive": 70,
+     "rate": 0.07014028056112225,
+     "scored": 998
+    },
+    "B-SPLIT": {
+     "abs": 26.478955602783603,
+     "mean_abs": 0.026505461063847453,
+     "measured": 999,
+     "permissive": 14,
+     "rate": 0.014014014014014014,
+     "scored": 999
+    }
+   },
+   "8": {
+    "B-END": {
+     "abs": 60.87052328334346,
+     "mean_abs": 0.06204946308189955,
+     "measured": 981,
+     "permissive": 192,
+     "rate": 0.19571865443425077,
+     "scored": 981
+    },
+    "B-HOLD": {
+     "abs": 4.989481050543532e-13,
+     "mean_abs": 3.898032070737134e-15,
+     "measured": 128,
+     "permissive": 0,
+     "rate": 0.0,
+     "scored": 128
+    },
+    "B-PLANT": {
+     "abs": 60.87052328334346,
+     "mean_abs": 0.06204946308189955,
+     "measured": 981,
+     "permissive": 192,
+     "rate": 0.19571865443425077,
+     "scored": 981
+    },
+    "B-SPLIT": {
+     "abs": 38.16520130665425,
+     "mean_abs": 0.038203404711365616,
+     "measured": 999,
+     "permissive": 55,
+     "rate": 0.055055055055055056,
+     "scored": 999
+    }
+   }
+  },
+  "twin": true
+ },
+ "experiment_d": {
+  "DP_red": true,
+  "align_fxoff_perm": 0,
+  "align_fxoff_scored": 200,
+  "fxoff_cells": 200,
+  "head_fxoff_wrong": 200,
+  "long": {
+   "align_perm": 0,
+   "align_scored": 4,
+   "head_perm": 4,
+   "head_scored": 4
+  },
+  "twin": true,
+  "unrel_held": true
+ },
+ "head_commit": "6f199556",
+ "part_c": {
+  "C1": true,
+  "CP1_red": true,
+  "CP2_red": true,
+  "blocks": 36640
+ },
+ "prereg_sha1": "7bfc55719932466bbb73d7de0a38650c18a0e4db",
+ "r24": {
+  "green": [
+   "D7: the daily join through the reader is right on the day-late file, unchanged elsewhere",
+   "C1: a SINGLE rule's 4h/8h P&L splits exactly into hourly P&L",
+   "BI: blocks ending on the member's own closes, B-HOLD cuts nothing and equals B-END",
+   "I4: a daily candidate's record equals HEAD's on every HEAD field",
+   "I5: a gap-free aligned 00:00 member, the build equals the oracle exactly",
+   "I1-I3, I6, I7 under the shipped arm on every seed"
+  ],
+  "red": [
+   "DP: an unrelated member read aligned is paired by the daily join (I2's test)",
+   "CP1: positions shifted one block refuse the split",
+   "CP2: another series' hourly closes under the same keys refuse the split",
+   "BP: the B-HOLD with a resampled block's span read as native reproduces B-END",
+   "P-stamped: M-fxoff paired as stamped breaks I7 (on 16,000-day worlds)",
+   "P-unrel: the reader returning M-unrel as aligned breaks I2",
+   "P-silent: an absent or raising reader treated as aligned breaks I3",
+   "P-edge: a bar starting AT a close folded into the earlier window breaks I6"
+  ],
+  "same_path": "judge.g4_correlation_to_book with one member a call; each plant patches one helper of the build or feeds the reader a false state",
+  "seeds": {
+   "fixed": [
+    20261027,
+    409
+   ],
+   "fresh": "4090, fixed in the pre-registration"
+  }
+ },
+ "result": {
+  "a0_all_calendar": true,
+  "invariants": {
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I5": true,
+   "I6": true,
+   "I7": true,
+   "deterministic": true
+  },
+  "p_stamped_permissive_of_measured": [
+   6,
+   6
+  ],
+  "plants_red": {
+   "P-edge": true,
+   "P-silent": true,
+   "P-stamped": true,
+   "P-unrel": true
+  },
+  "seed": 20261027,
+  "summary": {
+   "A1": {
+    "M-au": {
+     "bias": -0.12256710690651135,
+     "bias_ci99": [
+      -0.17719199398619268,
+      -0.06794221982683002
+     ],
+     "cells": 200,
+     "mean_abs": 0.12256710690651135,
+     "measured": 2,
+     "permissive": 1,
+     "scored": 2
+    },
+    "M-crypto": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": -0.038306171637972994,
+     "bias_ci99": [
+      -0.05138221208590145,
+      -0.02623509833681287
+     ],
+     "cells": 200,
+     "mean_abs": 0.05800345664785917,
+     "measured": 200,
+     "permissive": 27,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": null,
+     "bias_ci99": null,
+     "cells": 200,
+     "mean_abs": null,
+     "measured": 0,
+     "permissive": 0,
+     "scored": 0
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": -0.05881409045834318,
+     "bias_ci99": [
+      -0.07669073387213285,
+      -0.04251815279883541
+     ],
+     "cells": 200,
+     "mean_abs": 0.08453742171864051,
+     "measured": 198,
+     "permissive": 56,
+     "scored": 198
+    }
+   },
+   "A2": {
+    "M-au": {
+     "bias": -0.12256710690651135,
+     "bias_ci99": [
+      -0.17719199398619268,
+      -0.06794221982683002
+     ],
+     "cells": 200,
+     "mean_abs": 0.12256710690651135,
+     "measured": 2,
+     "permissive": 1,
+     "scored": 2
+    },
+    "M-crypto": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": -0.038306171637972994,
+     "bias_ci99": [
+      -0.05138221208590145,
+      -0.02623509833681287
+     ],
+     "cells": 200,
+     "mean_abs": 0.05800345664785917,
+     "measured": 200,
+     "permissive": 27,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": -0.03218577691613708,
+     "bias_ci99": [
+      -0.045107502170982784,
+      -0.019248917915223037
+     ],
+     "cells": 200,
+     "mean_abs": 0.06135795944192079,
+     "measured": 200,
+     "permissive": 34,
+     "scored": 200
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": -0.05881409045834318,
+     "bias_ci99": [
+      -0.07669073387213285,
+      -0.04251815279883541
+     ],
+     "cells": 200,
+     "mean_abs": 0.08453742171864051,
+     "measured": 198,
+     "permissive": 56,
+     "scored": 198
+    }
+   },
+   "A2d": {
+    "M-au": {
+     "bias": null,
+     "bias_ci99": null,
+     "cells": 200,
+     "mean_abs": null,
+     "measured": 0,
+     "permissive": 0,
+     "scored": 0
+    },
+    "M-crypto": {
+     "bias": 3.9412917374193055e-17,
+     "bias_ci99": [
+      -6.357414594759803e-16,
+      7.11375403028569e-16
+     ],
+     "cells": 200,
+     "mean_abs": 2.9262703371557565e-15,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": -0.16384877170988385,
+     "bias_ci99": [
+      -0.1954398256182019,
+      -0.13123765478398278
+     ],
+     "cells": 200,
+     "mean_abs": 0.19071997931752183,
+     "measured": 159,
+     "permissive": 104,
+     "scored": 159
+    },
+    "M-fxoff": {
+     "bias": -0.15921557257029226,
+     "bias_ci99": [
+      -0.1895983617084877,
+      -0.12976024389566493
+     ],
+     "cells": 200,
+     "mean_abs": 0.18461053556094,
+     "measured": 161,
+     "permissive": 109,
+     "scored": 161
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": -0.19903723085837324,
+     "bias_ci99": [
+      -0.24419486258745118,
+      -0.15035212196685166
+     ],
+     "cells": 200,
+     "mean_abs": 0.22580127309052694,
+     "measured": 81,
+     "permissive": 59,
+     "scored": 81
+    }
+   },
+   "A2g": {
+    "M-au": {
+     "bias": -0.03577983189812216,
+     "bias_ci99": [
+      -0.1105305466346123,
+      0.08835016349682243
+     ],
+     "cells": 200,
+     "mean_abs": 0.1059782980271217,
+     "measured": 4,
+     "permissive": 2,
+     "scored": 4
+    },
+    "M-crypto": {
+     "bias": -0.00512425152051017,
+     "bias_ci99": [
+      -0.00805569171529946,
+      -0.002593296678212338
+     ],
+     "cells": 200,
+     "mean_abs": 0.009660654100974986,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": -0.04076651511285479,
+     "bias_ci99": [
+      -0.05329399816449523,
+      -0.028920180795558068
+     ],
+     "cells": 200,
+     "mean_abs": 0.06057750191673242,
+     "measured": 200,
+     "permissive": 30,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": -0.036577102847066396,
+     "bias_ci99": [
+      -0.04958672993808717,
+      -0.02331441536401343
+     ],
+     "cells": 200,
+     "mean_abs": 0.06465073202549966,
+     "measured": 200,
+     "permissive": 37,
+     "scored": 200
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": -0.055391962293559575,
+     "bias_ci99": [
+      -0.07016127762887771,
+      -0.04081949797584242
+     ],
+     "cells": 200,
+     "mean_abs": 0.07449959204559091,
+     "measured": 199,
+     "permissive": 54,
+     "scored": 199
+    }
+   },
+   "A2h": {
+    "M-au": {
+     "bias": -0.12256710690651135,
+     "bias_ci99": [
+      -0.17719199398619268,
+      -0.06794221982683002
+     ],
+     "cells": 200,
+     "mean_abs": 0.12256710690651135,
+     "measured": 2,
+     "permissive": 1,
+     "scored": 2
+    },
+    "M-crypto": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": -0.038306171637972994,
+     "bias_ci99": [
+      -0.05138221208590145,
+      -0.02623509833681287
+     ],
+     "cells": 200,
+     "mean_abs": 0.05800345664785917,
+     "measured": 200,
+     "permissive": 27,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": null,
+     "bias_ci99": null,
+     "cells": 200,
+     "mean_abs": null,
+     "measured": 0,
+     "permissive": 0,
+     "scored": 0
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": -0.05881409045834318,
+     "bias_ci99": [
+      -0.07669073387213285,
+      -0.04251815279883541
+     ],
+     "cells": 200,
+     "mean_abs": 0.08453742171864051,
+     "measured": 198,
+     "permissive": 56,
+     "scored": 198
+    }
+   },
+   "A3": {
+    "M-au": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-crypto": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    }
+   },
+   "A3m": {
+    "M-au": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-crypto": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    }
+   }
+  },
+  "worlds": 200
+ },
+ "verdict": "GREEN"
+}

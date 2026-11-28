@@ -1,0 +1,111 @@
+{
+ "group": "stage_D",
+ "count": 6,
+ "questions": [
+  {
+   "id": "CQ-D01",
+   "source": "Part 1",
+   "family": "D Data & time",
+   "text": "At the specified venue×asset×horizon, does Apex receive a complete, LIVE (not delayed), legally usable feed before signal computation — last event/arrival times, max accepted age, stale threshold and fallback?",
+   "required_answer_form": "YES/NO/UNKNOWN + channel + timestamps + gaps",
+   "trigger": "MANDATORY_WHEN_USING_DATA",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T04 Timeframe / holding period / signal decay",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Actual broker/feed access, rights, clock accuracy and economics",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-D02",
+   "source": "Part 1",
+   "family": "D Data & time",
+   "text": "What licence/entitlement, permitted uses (research, storage, execution, training), restrictions and expiry apply to each data source/tool, and are legal/market-conduct/data-rights restrictions executable?",
+   "required_answer_form": "Entitlement ID + permitted uses",
+   "trigger": "CONDITIONAL_MATERIAL; CONDITIONAL_MODEL; MANDATORY_WHEN_TRADING; MANDATORY_WHEN_USING_DATA",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09",
+   "part2_extension": null,
+   "part2_variant_example": "Q14 Which potential dataset rights/retention/privacy restrictions apply?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-D03",
+   "source": "Part 1",
+   "family": "D Data & time",
+   "text": "Was every feature/field known before the decision timestamp (max input known-at vs decision time), and did the signal/decision precede the scoring market event?",
+   "required_answer_form": "YES/NO + time lineage",
+   "trigger": "CONDITIONAL_MODEL; MANDATORY_WHEN_USING_DATA",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-D04",
+   "source": "Part 1",
+   "family": "D Data & time",
+   "text": "Are revisions, missing intervals, provider transitions, drift, duplicates, omissions and staleness detected and lineaged?",
+   "required_answer_form": "Lineage + missing-event IDs + imputation rule",
+   "trigger": "MANDATORY_WHEN_USING_DATA",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-D05",
+   "source": "Part 1",
+   "family": "D Data & time",
+   "text": "Is the data sufficient for this specific claim — real/legal, known-at, representative, independently checkable, enough signal, value survives realism, and would more data change the decision? (claim-specific, not a file-size or trade-count target)",
+   "required_answer_form": "Sufficiency record per claim",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T07 Position sizing / Kelly / leverage",
+   "related_lf": "LF08",
+   "part2_extension": null,
+   "part2_variant_example": "Insufficient data or observation time?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-D06",
+   "source": "Part 1",
+   "family": "D Data & time",
+   "text": "Are train/validation/holdout boundaries, embargo/purge and holdout seal respected — or do reported wins depend on future-known data or reused holdouts?",
+   "required_answer_form": "Split boundaries + seal timestamp + access log",
+   "trigger": "CONDITIONAL_ECONOMIC; CONDITIONAL_MODEL",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T13 Overfitting / multiple testing / holdout",
+   "related_lf": "LF06"
+  }
+ ]
+}

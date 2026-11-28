@@ -1,0 +1,57 @@
+{
+ "after_run": {
+  "rc": 0,
+  "seconds": 383.3,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 386.7,
+  "stderr_tail": ""
+ },
+ "appeared": [],
+ "base": "HEAD",
+ "base_sha": "f8d0f18c",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the working tree",
+ "before_run": {
+  "rc": 0,
+  "seconds": 414.1,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/governance/assignments.py",
+  "adaptive_apex/governance/cluster_numbers.py (untracked)",
+  "adaptive_apex/governance/fault_intake.py",
+  "scripts/mc_cl939_move_number_space.py (untracked)",
+  "tests/test_cl939_move_number_space.py (untracked)"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.MILESTONE_LEDGER.md",
+  "ARCH.append_only.bg_parked.jsonl",
+  "ARCH.append_only.checker_events.jsonl",
+  "ARCH.append_only.closure_chain.jsonl",
+  "ARCH.append_only.findings.jsonl",
+  "ARCH.append_only.freeze_board_history.jsonl",
+  "ARCH.append_only.harness_runs.jsonl",
+  "ARCH.append_only.harness_runs_sources.jsonl",
+  "ARCH.append_only.loop_stage_snapshots.jsonl",
+  "ARCH.append_only.milestone_scores.jsonl",
+  "ARCH.append_only.opportunity_traces.jsonl",
+  "ARCH.append_only.refresh_log.jsonl",
+  "ARCH.append_only.repo_watch.jsonl",
+  "ARCH.append_only.task_results.jsonl",
+  "ARCH.append_only.work_orders.jsonl",
+  "HC.blank_field",
+  "HC.repeat_failure",
+  "HC.structure",
+  "Q17.C1",
+  "Q50.G1"
+ ],
+ "questions_after": 271,
+ "questions_before": 271,
+ "run_on": "2026-11-20",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}

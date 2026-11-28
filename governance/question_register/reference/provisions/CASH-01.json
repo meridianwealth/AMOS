@@ -1,0 +1,92 @@
+{
+ "element": "CASH-01",
+ "count": 8,
+ "items": [
+  {
+   "id": "PV-136",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Rule",
+   "element": "CASH-01",
+   "statement": "Only separately authorised live execution with external broker/custodian/bank reconciliation and a durable positive after-cost cash outcome establishes realised cash; paper is prospective economic evidence, not settled income.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-616",
+   "part": 1,
+   "concept": "Cash path",
+   "type": "Procedure",
+   "element": "CASH-01",
+   "statement": "Path to cash, separate stages: (a) real-data research; (b) prospective reconciled paper net edge; (c) repeatability/capacity/survival/NO_TRADE; (d) legal/Sharia/security/operational qualification for the specific live instrument; (e) individually approved restricted real-capital canary; (f) real orders with external settlement net of fees/FX/taxes; (g) repeatable retained positive cash after full business costs; (h) scaling only via separate qualification and human capital authority. No automatic amount or $10k→$100k ladder is ratified. Other commercial cash routes need separate customer-to-cash evidence.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1209",
+   "part": 1,
+   "concept": "Claims about estate",
+   "type": "Claim (unverified)",
+   "element": "CASH-01",
+   "statement": "R4's USD 10,000 starting tranche and USD 500,000 ambition are illustrative proposed objectives, not present balances or permissions; no automatic tranche leap. (Later versions reference a $10k→$100k ladder from source v1.2 — also not ratified.)",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1401",
+   "part": 1,
+   "concept": "Capital ladder",
+   "type": "Parameter",
+   "element": "CASH-01",
+   "statement": "Illustrative (non-executable) capital ladder: RESEARCH/PAPER → 10,000 → 25,000 → 50,000 → 100,000 → 250,000 → 500,000 USD; each step is a fresh independently adjudicated capital decision (smaller/unchanged/reduced allowed); default on weakening qualification is demotion; never assume proportional economics at 50× scale. CapitalTranchePassport fields (tranche, capital, authority, qualification lease, context, net-edge distribution & lower bound, calibration, prospective sample, oracle, capacity headroom, impact curve, concentration, tail risk, recovery, liquidity, alternatives, operating costs, survival budget, promotion/demotion predicates, invalidators, expiry, owner, rollback, verdict, external cash). Example: 2% gross on $10k consumed by 2.5% costs fails regardless of win rate.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1536",
+   "part": 1,
+   "concept": "Commercial bodies",
+   "type": "Rule",
+   "element": "CASH-01",
+   "statement": "Commercial portfolio (when activated) uses a shared intelligence core with mandate-specific products and stakeholder lenses; separate customer-to-settled-cash evidence; P-C cannot displace Apex proof without authorised allocation.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2039",
+   "part": 2,
+   "concept": "Economic goal & cash separation",
+   "type": "Definition",
+   "element": "CASH-01",
+   "statement": "Ultimate economic goal: repeated, lawful, risk-survivable, after-trading- and after-operating-cost, broker/ledger-reconciled net cash contribution; deposits, transfers and principal never count as income. Keep four ledgers separate: (a) strategy after-cost paper/expected outcomes, (b) broker-native funded realised P&L with fees/FX, (c) settled withdrawable cash and bank movements, (d) fully attributed operating cost. Stage-1 evidence is not funded trading proof. Funded micro/canary proof and capacity-limited scaling come only through separately ratified milestones.",
+   "relation": "Extends PV-614 (four separate cash ledgers)",
+   "nearest": "PV-614 (0.51), PV-136 (0.38)",
+   "latest_version": "AMOS-1.2 chat",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2070",
+   "part": 2,
+   "concept": "Cash-flow proof model (not yet built)",
+   "type": "Reference",
+   "element": "CASH-01",
+   "statement": "Proposed full cash-flow proof, integrated only after safe read-only B0 and qualified actual cash/fees, and before any cash business case or capital-scale proposal: event source hash; signed broker execution/order ID; direction and settled quantity; fees, FX, spread/shortfall; cost basis and realised/unrealised split; dividends/withholding; corporate actions; account and tax-year tags; after-tax only under a competent current tax rule.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-614 (0.31), PV-1530 (0.3)",
+   "latest_version": "ATP-031-050",
+   "build_if_adopted": "Build if adopted: canonical economic ledger entries (Tier 4 gated)"
+  },
+  {
+   "id": "PV-2083",
+   "part": 2,
+   "concept": "Conviction-to-cash coherence",
+   "type": "Rule",
+   "element": "CASH-01",
+   "statement": "Opportunity discovery, calibrated conviction, executable decision/risk eligibility, execution/reconciliation, repeatability/economic qualification and adaptation share one immutable decision identity and must each improve their downstream consumer (e.g. better Brier score is not success unless higher conviction predicts higher conditional net value). An Economic Coherence Monitor (logical view, not a new engine) finds the first economically consequential divergence. Recovery: detect (vs noise) → attribute → cheapest separating test → smallest qualified correction → verify independently of the actor's self-report.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1506 (0.31), PV-1202 (0.28)",
+   "latest_version": "AMOS-1.2 chat",
+   "build_if_adopted": "None (reference/decision rule)"
+  }
+ ]
+}

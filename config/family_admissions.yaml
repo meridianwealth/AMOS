@@ -1,0 +1,75 @@
+# THE ADMISSION REGISTER — every family the creation loop hunts, and on what basis
+# it entered. Read by `adaptive_apex/research/breadth_admission.py`
+# (`load_admissions`); `tests/test_f13_breadth_and_theme.py` refuses an `EFFECTS`
+# family with no entry here, and an entry that hunts nothing.
+#
+# RULED: addendum 533 R2 (CL-35), RATIFIED by Hussain 2026-10-03 ("taking your
+# recommendation on all"): "a family is admitted only when it has passed CL-76's
+# screen on at least one cell AND raises the book's effective rank ... by at
+# least 0.5". From that date a family enters `EFFECTS` only by:
+#   basis: r2      — the measurement (`tools/breadth.py admit`), its verdict
+#                    artifact named in `evidence`, reading ADMIT; or
+#   basis: ruling  — a LATER dated ruling that admits the family by name.
+# A family that entered before 2026-10-03 is `pre_ruling`, dated by the commit
+# that added it. Its R2 reading is RECORDED (artifacts/f13_breadth_2026-10-13/),
+# never a reason to remove it: removal from `EFFECTS` is a governance act.
+#
+# Editing this file is a governance act with a ledger record, never a tuning knob.
+
+admissions:
+  # ---- the first six (commit 4aed63c, 2026-08-30) ---------------------------
+  - {family: ts_momentum, basis: pre_ruling, dated: "2026-08-30", authority: "commit 4aed63c (the daemon's first EFFECTS)"}
+  - {family: stretch_reversion, basis: pre_ruling, dated: "2026-08-30", authority: "commit 4aed63c (the daemon's first EFFECTS)"}
+  - {family: seasonality, basis: pre_ruling, dated: "2026-08-30", authority: "commit 4aed63c (the daemon's first EFFECTS)"}
+  - {family: rsi_reversion, basis: pre_ruling, dated: "2026-08-30", authority: "commit 4aed63c (the daemon's first EFFECTS)"}
+  - {family: breakout, basis: pre_ruling, dated: "2026-08-30", authority: "commit 4aed63c (the daemon's first EFFECTS)"}
+  - {family: ma_cross, basis: pre_ruling, dated: "2026-08-30", authority: "commit 4aed63c (the daemon's first EFFECTS)"}
+  # ---- the widening (commit 8529976, 2026-09-01; operator: "widen families,
+  #      not lower bars") ------------------------------------------------------
+  - {family: ma_crossover, basis: pre_ruling, dated: "2026-09-01", authority: "commit 8529976 (the 2026-09-01 widening)"}
+  - {family: stoch_rsi, basis: pre_ruling, dated: "2026-09-01", authority: "commit 8529976 (the 2026-09-01 widening)"}
+  - {family: bollinger_squeeze, basis: pre_ruling, dated: "2026-09-01", authority: "commit 8529976 (the 2026-09-01 widening)"}
+  - {family: macd, basis: pre_ruling, dated: "2026-09-01", authority: "commit 8529976 (the 2026-09-01 widening)"}
+  - {family: hull_ma, basis: pre_ruling, dated: "2026-09-01", authority: "commit 8529976 (the 2026-09-01 widening)"}
+  - {family: log_corridor, basis: pre_ruling, dated: "2026-09-01", authority: "commit 8529976 (the 2026-09-01 widening)"}
+  - {family: vcp, basis: pre_ruling, dated: "2026-09-01", authority: "commit 8529976 (the 2026-09-01 widening)"}
+  - {family: divergence, basis: pre_ruling, dated: "2026-09-01", authority: "commit 8529976 (the 2026-09-01 widening)"}
+  - {family: dead_cat, basis: pre_ruling, dated: "2026-09-01", authority: "commit 8529976 (the 2026-09-01 widening)"}
+  - {family: martingale_dca, basis: pre_ruling, dated: "2026-09-01", authority: "commit 8529976 (the 2026-09-01 widening)"}
+  # ---- F04 (2026-10-13), each by a LATER dated ruling that names it ----------
+  # CL-11 (ruled 2026-10-12, ledger addendum 665): the four implemented
+  # non-price families, "each tried only where its mechanism applies and its
+  # data exists". CL-23 (same sitting): the VRP and low volatility. Both rulings
+  # post-date R2 and admit by name; their R2 readings are RECORDED beside them
+  # in the F13 artifact, which is what R2 asks a later admission to carry.
+  - {family: aux_trend, basis: ruling, dated: "2026-10-12", authority: "CL-11, ledger addendum 665 dated note (rulings sitting)"}
+  - {family: lead_lag, basis: ruling, dated: "2026-10-12", authority: "CL-11, ledger addendum 665 dated note (rulings sitting)"}
+  - {family: aux_extreme, basis: ruling, dated: "2026-10-12", authority: "CL-11, ledger addendum 665 dated note (rulings sitting)"}
+  - {family: volume_spike, basis: ruling, dated: "2026-10-12", authority: "CL-11, ledger addendum 665 dated note (rulings sitting)"}
+  - {family: vrp_timing, basis: ruling, dated: "2026-10-12", authority: "CL-23, ledger addendum 665 dated note (rulings sitting)"}
+  - {family: low_vol_rank, basis: ruling, dated: "2026-10-12", authority: "CL-23, ledger addendum 665 dated note (rulings sitting)"}
+  # ---- CL-473 (2026-11-02): the swing horizon, by a later dated ruling that
+  #      names the family (R-CL473-1, self-resolved and PROVISIONAL under
+  #      Hussain's delegation of 2026-11-02; IN FORCE, AWAITING PRESENTATION).
+  #      R2's own measurement is RECORDED beside it (breadth +0.520 against the
+  #      ruled 0.5; the screen leg UNMEASURED, no look yet; research/R-CL473-
+  #      swing-horizon.md). Double 7s read +0.182 and was NOT admitted.
+  - {family: rsi2_trend, basis: ruling, dated: "2026-11-02", authority: "R-CL473-1 (CL-473), ledger addendum 1018"}
+  # ---- CL-517 (2026-11-03): the first sub-day family, by a later dated ruling
+  #      that names it (R-CL517-3, self-resolved and PROVISIONAL; IN FORCE,
+  #      AWAITING PRESENTATION). R2's own measurement is RECORDED beside it
+  #      (breadth +0.862 on the reference instruments' 15m streams against the
+  #      ruled 0.5; the screen leg UNMEASURED, no look yet;
+  #      artifacts/cl517_intraday_2026-11-03/r2_breadth_intraday_momentum.json).
+  - {family: intraday_momentum, basis: ruling, dated: "2026-11-03", authority: "R-CL517-3 (CL-517), ledger addendum of 2026-11-03 (session prod-e0)"}
+  # ---- CL-577 (2026-11-06): the rule programme's first admissions. Rule entry is engineering's by R-CL577-1
+  #      (ledger addendum 1091), which names no family, so each entry here cites its bench verdict and R2's
+  #      breadth reading. The screen leg is UNMEASURED, no look yet, as at CL-473 and CL-517.
+  - {family: opex_week, basis: ruling, dated: "2026-11-06", authority: "R-CL577-1, addendum 1091; bench breadth +0.606, artifacts/rule_programme_2026-11-06/bench/opex_week__equity__1d.json"}
+  - {family: nr7_close, basis: ruling, dated: "2026-11-06", authority: "R-CL577-1, addendum 1091; bench breadth +0.584, artifacts/rule_programme_2026-11-06/bench/nr7_close__equity__1d.json; venue_nr7_close.json 4.5%"}
+  - {family: abnormal_drop, basis: ruling, dated: "2026-11-06", authority: "R-CL577-1, addendum 1091; bench breadth +0.554, artifacts/rule_programme_2026-11-06/bench/abnormal_drop__crypto__1d.json"}
+  # CL-777 (2026-11-18, session A3): wave 3, by the same route as CL-577.
+  - {family: abnormal_fall_fx, basis: ruling, dated: "2026-11-18", authority: "R-CL577-1, addendum 1091; bench breadth +0.763 at fx 1d and +0.627 at fx 8h, artifacts/rule_programme_wave3_2026-11-18/bench/abnormal_fall_fx__fx__1d.json and __8h.json"}
+  # CL-777 wave 4 (2026-11-20, session A3, F216): by the same route as CL-577.
+  - {family: abnormal_rise_fx, basis: ruling, dated: "2026-11-20", authority: "R-CL577-1, addendum 1091; bench breadth +0.783 at fx 1d and +0.645 at fx 8h, artifacts/rule_programme_wave4_2026-11-20/bench/abnormal_rise_fx__fx__1d.json and __8h.json"}
+  - {family: abnormal_day_momentum, basis: ruling, dated: "2026-11-20", authority: "R-CL577-1, addendum 1091; bench breadth +0.756 at fx 8h, artifacts/rule_programme_wave4_2026-11-20/bench/abnormal_day_momentum__fx__8h.json; its duplicate door read by artifacts/rule_programme_wave4_2026-11-20/overlap_abnormal_day_momentum.json (amendment 1)"}

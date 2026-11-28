@@ -1,0 +1,127 @@
+{
+ "CL-101": {
+  "new_errors": 0,
+  "old_errors": 30,
+  "per_event": {
+   "DELETE_SAME_DAY": {
+    "n": 6,
+    "new_verified": 0,
+    "old_verified": 6,
+    "truth": false
+   },
+   "HAND_REVERT_TRIVIAL_LEFT": {
+    "n": 6,
+    "new_verified": 0,
+    "old_verified": 6,
+    "truth": false
+   },
+   "MOVE_IN_FILE": {
+    "n": 6,
+    "new_verified": 6,
+    "old_verified": 6,
+    "truth": true
+   },
+   "REVERT_NEXT_DAY": {
+    "n": 6,
+    "new_verified": 0,
+    "old_verified": 6,
+    "truth": false
+   },
+   "REVERT_SAME_DAY": {
+    "n": 6,
+    "new_verified": 0,
+    "old_verified": 6,
+    "truth": false
+   },
+   "REWRITE_ALL": {
+    "n": 6,
+    "new_verified": 0,
+    "old_verified": 6,
+    "truth": false
+   },
+   "UNRELATED_LATER": {
+    "n": 6,
+    "new_verified": 6,
+    "old_verified": 6,
+    "truth": true
+   },
+   "WHITESPACE": {
+    "n": 6,
+    "new_verified": 6,
+    "old_verified": 6,
+    "truth": true
+   }
+  },
+  "real_e0eef19": {
+   "f21_credits": null,
+   "f21_not_surviving": [
+    "a01186d",
+    "e0eef19"
+   ],
+   "pre_f21_credits": [
+    "a01186d"
+   ]
+  }
+ },
+ "CL-103": {
+  "by_event": {
+   "NEW_DUPLICATE": {
+    "f21_ok": 0,
+    "n": 217
+   },
+   "NONE": {
+    "f21_ok": 185,
+    "n": 185
+   },
+   "PEER_MID_WRITE": {
+    "f21_ok": 0,
+    "n": 209
+   },
+   "SILENT_REWRITE": {
+    "f21_ok": 0,
+    "n": 209
+   },
+   "STRUCK_CORRECTION": {
+    "f21_ok": 180,
+    "n": 180
+   }
+  },
+  "f21_errors": 0,
+  "pre_f21_peer_addenda_dropped": 1995,
+  "real_pairs": 59,
+  "real_pairs_refused_on_loss_or_duplicate": [],
+  "worlds": 1000
+ },
+ "CL-111": {
+  "live_disagreements": [
+   [
+    "CR-PILOT-TRADE-UNIT",
+    "OPEN"
+   ],
+   [
+    "CR-PIT-REPLAY",
+    "OPEN"
+   ],
+   [
+    "CL-93",
+    "OPEN"
+   ],
+   [
+    "CL-95",
+    "RECORD"
+   ]
+  ],
+  "live_rows": 383,
+  "new_errors": 0,
+  "old_errors": 1545,
+  "worlds": 4000
+ },
+ "errors": {
+  "CL-101": 0,
+  "CL-103": 0,
+  "CL-111": 0
+ },
+ "planted": false,
+ "seed": 20261006,
+ "verdict": "GREEN"
+}

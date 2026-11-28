@@ -1,0 +1,1 @@
+7bfc55719932466bbb73d7de0a38650c18a0e4db  preregistration.md (LF-normalised): version 3 + amendments 1-7 (2026-10-27); v1 93ffabbf, v2 447c56c4, v3 4b4f1fd4, +A1 a3d0c733, +A2 c5cf404a, +A3 db133774, +A4 20fd0b01, +A5 2dcf11d5, +A6 0f98c95f

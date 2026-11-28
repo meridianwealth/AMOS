@@ -1,0 +1,150 @@
+{
+  "J5_hermetic": true,
+  "J5_outside": [],
+  "gate": "mc_cl490_whole_window",
+  "plants": {
+    "P1": {
+      "rates": {
+        "a0_fpr": 0.0,
+        "a0_tpr": 0.0,
+        "a2_fpr": 0.0,
+        "a2_tpr": 0.0,
+        "old_a0_miss_rate": 1.0,
+        "old_a2_miss": 20,
+        "w6_a2_alarm_rate_no_cl482": null
+      },
+      "red": true,
+      "target": "J2"
+    },
+    "P2": {
+      "rates": {
+        "a0_fpr": 0.0,
+        "a0_tpr": 0.0,
+        "a2_fpr": 0.0,
+        "a2_tpr": 0.0,
+        "old_a0_miss_rate": 1.0,
+        "old_a2_miss": 20,
+        "w6_a2_alarm_rate_no_cl482": null
+      },
+      "red": true,
+      "target": "J2"
+    },
+    "P3": {
+      "rates": {
+        "a0_fpr": 0.0,
+        "a0_tpr": 0.0,
+        "a2_fpr": 0.0,
+        "a2_tpr": 0.0,
+        "old_a0_miss_rate": 1.0,
+        "old_a2_miss": 20,
+        "w6_a2_alarm_rate_no_cl482": null
+      },
+      "red": true,
+      "target": "J2"
+    }
+  },
+  "runs": [
+    {
+      "counts": {
+        "a0_fp": 0,
+        "a0_tp": 4,
+        "a2_fp": 0,
+        "a2_tp": 4,
+        "below": 0,
+        "imm": 154,
+        "mat": 59,
+        "old": 40,
+        "old_a0_miss": 40,
+        "old_a2_miss": 0,
+        "out_of_domain": 73,
+        "w6_a2_alarm": 0,
+        "w6_imm": 0
+      },
+      "invariants": {
+        "J1": true,
+        "J2": true,
+        "J4": true
+      },
+      "rates": {
+        "a0_fpr": 0.0,
+        "a0_tpr": 0.06779661016949153,
+        "a2_fpr": 0.0,
+        "a2_tpr": 0.06779661016949153,
+        "old_a0_miss_rate": 1.0,
+        "old_a2_miss": 0,
+        "w6_a2_alarm_rate_no_cl482": null
+      },
+      "seed": 2026110302
+    },
+    {
+      "counts": {
+        "a0_fp": 0,
+        "a0_tp": 4,
+        "a2_fp": 0,
+        "a2_tp": 4,
+        "below": 0,
+        "imm": 171,
+        "mat": 67,
+        "old": 40,
+        "old_a0_miss": 40,
+        "old_a2_miss": 0,
+        "out_of_domain": 47,
+        "w6_a2_alarm": 0,
+        "w6_imm": 0
+      },
+      "invariants": {
+        "J1": true,
+        "J2": true,
+        "J4": true
+      },
+      "rates": {
+        "a0_fpr": 0.0,
+        "a0_tpr": 0.05970149253731343,
+        "a2_fpr": 0.0,
+        "a2_tpr": 0.05970149253731343,
+        "old_a0_miss_rate": 1.0,
+        "old_a2_miss": 0,
+        "w6_a2_alarm_rate_no_cl482": null
+      },
+      "seed": 2026110303
+    },
+    {
+      "counts": {
+        "a0_fp": 0,
+        "a0_tp": 6,
+        "a2_fp": 0,
+        "a2_tp": 6,
+        "below": 0,
+        "imm": 164,
+        "mat": 69,
+        "old": 40,
+        "old_a0_miss": 40,
+        "old_a2_miss": 0,
+        "out_of_domain": 56,
+        "w6_a2_alarm": 0,
+        "w6_imm": 0
+      },
+      "invariants": {
+        "J1": true,
+        "J2": true,
+        "J4": true
+      },
+      "rates": {
+        "a0_fpr": 0.0,
+        "a0_tpr": 0.08695652173913043,
+        "a2_fpr": 0.0,
+        "a2_tpr": 0.08695652173913043,
+        "old_a0_miss_rate": 1.0,
+        "old_a2_miss": 0,
+        "w6_a2_alarm_rate_no_cl482": null
+      },
+      "seed": 2026110304
+    }
+  ],
+  "seeds": [
+    2026110302,
+    2026110303,
+    2026110304
+  ],
+  "verdict": "GREEN \u2014 3 seed(s), 3 plant(s) run"
+}

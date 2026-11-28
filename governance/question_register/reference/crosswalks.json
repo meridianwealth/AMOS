@@ -1,0 +1,720 @@
+{
+ "use": "Which tests prove which mission concern; IC→78 mappings; v9.13 coverage topics C01–C30; baseline evidence gaps.",
+ "concern_to_tests": [
+  {
+   "Mission concern": "North Star and protected mission semantics",
+   "Enforcement §": "0I.1",
+   "Commissioning tests (T)": "T18",
+   "Required external proof": "PROOF_REQUIRES_ACTUAL_RATIFIED_CONTRACT",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Stage-1 seven gates",
+   "Enforcement §": "0I.1",
+   "Commissioning tests (T)": "T12",
+   "Required external proof": "ALL_SEVEN_RATIFIED_READERS_AND_RESERVED_ACT",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Stage-2/3 exact criteria",
+   "Enforcement §": "0I.1",
+   "Commissioning tests (T)": "T18",
+   "Required external proof": "RETRIEVE_APPROVED_CONTRACTS",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Known historical versus actual runtime truth",
+   "Enforcement §": "0I.2",
+   "Commissioning tests (T)": "T00",
+   "Required external proof": "RELEASE_PROCESS_EVIDENCE_NOT_2026_10_22_INFERENCE",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Code, runtime, release and dependency",
+   "Enforcement §": "0I.2",
+   "Commissioning tests (T)": "T00, T16",
+   "Required external proof": "ACTUAL_ADOPTED_CODE_AND_CONSUMER",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "API/connector event lineage",
+   "Enforcement §": "0I.2",
+   "Commissioning tests (T)": "T16",
+   "Required external proof": "PRODUCER_TO_CONSUMER_WITNESS",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Trading isolation and broker route",
+   "Enforcement §": "0I.2",
+   "Commissioning tests (T)": "T01, T14",
+   "Required external proof": "NO_UNAUTHORISED_LIVE_EGRESS",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Testing and independent oracle qualification",
+   "Enforcement §": "0I.2",
+   "Commissioning tests (T)": "T01, T16",
+   "Required external proof": "FROZEN_REFERENCE_AND_ADOPTED_CODE",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Detection of missed output and false green",
+   "Enforcement §": "0I.3",
+   "Commissioning tests (T)": "T13, T17",
+   "Required external proof": "WITHHELD_EXPECTED_ABSENCE_TEST",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Correct causal diagnosis",
+   "Enforcement §": "0I.3",
+   "Commissioning tests (T)": "T13, T17",
+   "Required external proof": "COMPETING_CAUSAL_HYPOTHESES_FALSIFIED",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Actual self-repair and patch authority",
+   "Enforcement §": "0I.3",
+   "Commissioning tests (T)": "T13, T16",
+   "Required external proof": "DEPLOYED_CONSUMER_AND_ROLLBACK",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "No false solution closure",
+   "Enforcement §": "0I.3",
+   "Commissioning tests (T)": "T13, T18",
+   "Required external proof": "CAUSAL_OUTCOME_NOT_INTERNAL_TICKET",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Mechanical paper ledger and reconciliation",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T00, T01, T16",
+   "Required external proof": "REAL_ADOPTED_ENGINE_EVENTS_AND_NEGATIVE",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Candidate flow and holdout identity",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T02, T09",
+   "Required external proof": "FIRST_READ_TRIAL_LINEAGE",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Data rights and PIT correctness",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T03",
+   "Required external proof": "INDEPENDENT_TIME_AND_ENTITLEMENT",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Asset, venue and timeframe selection",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T04",
+   "Required external proof": "ELIGIBLE_BOUNDED_CONTEXT_COMPARISON",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Strategy and economic mechanism",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T05, T09",
+   "Required external proof": "NET_AFTER_COSTS_INDEPENDENT_FALSIFIER",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Regime intelligence and ablation",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T06",
+   "Required external proof": "DOWNSTREAM_DECISION_LIFT",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Prediction and conviction calibration",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T07",
+   "Required external proof": "BEFORE_OUTCOME_PROPER_SCORING_AND_UTILITY",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Risk, portfolio and friction",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T08",
+   "Required external proof": "TAIL_AND_TRANSACTION_COST_CONSERVATION",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Trial multiplicity and contamination",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T09",
+   "Required external proof": "ALL_ATTEMPTS_AND_UNTOUCHED_HOLDOUT",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Real prospective paper outcomes",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T10, T11",
+   "Required external proof": "TRUE_FROZEN_MARKET_TIME_PAPER_EVIDENCE",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Evidence feasibility, rates and ETA",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T10, T18",
+   "Required external proof": "QUALIFIED_EVENT_RATE_OR_NOT_ESTIMABLE",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Other Stage-1 instruments and user reliance",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T12",
+   "Required external proof": "OWNER_REGISTERED_VALUE_RELIANCE_ECONOMICS",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Correct next-action selection and regret",
+   "Enforcement §": "0I.5",
+   "Commissioning tests (T)": "T13",
+   "Required external proof": "BLINDED_CAUSAL_ACTION_TOURNAMENT",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Joint dependencies and whole organism",
+   "Enforcement §": "0I.5",
+   "Commissioning tests (T)": "T18",
+   "Required external proof": "SEVEN_CONDITION_CRITICAL_PATH",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Incumbent/simple/hybrid/strongest challenger",
+   "Enforcement §": "0I.5",
+   "Commissioning tests (T)": "T05, T13",
+   "Required external proof": "FAIR_PAIRED_BENCHMARK",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Governance coherence and true authority",
+   "Enforcement §": "0I.6",
+   "Commissioning tests (T)": "T14",
+   "Required external proof": "TRUE_ALLOW_AND_DENY_POLICY_ORACLE",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Sharia, legal, security and capital hard floors",
+   "Enforcement §": "0I.6",
+   "Commissioning tests (T)": "T00, T14, T16",
+   "Required external proof": "NO_HARD_GATE_BYPASS",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "No unnecessary human intervention",
+   "Enforcement §": "0I.6",
+   "Commissioning tests (T)": "T14",
+   "Required external proof": "FALSE_DENIAL_AND_APPROVAL_WAIT",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Actual credit attribution and efficiency",
+   "Enforcement §": "0I.7",
+   "Commissioning tests (T)": "T15",
+   "Required external proof": "BILLED_COST_PER_INDEPENDENT_USEFUL_OUTCOME",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Unknown unknowns and predictive prevention",
+   "Enforcement §": "0I.8",
+   "Commissioning tests (T)": "T17",
+   "Required external proof": "WITHHELD_SURPRISE_AND_LEARNING_MONITOR",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Nonbinding issue custody and learning",
+   "Enforcement §": "0I.8",
+   "Commissioning tests (T)": "T13, T17",
+   "Required external proof": "OPEN_MONITORED_OR_VERIFIED_CLOSE",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Dynamic tolerances and variance bounds",
+   "Enforcement §": "0I.9",
+   "Commissioning tests (T)": "T14, T18",
+   "Required external proof": "TOLERANCE_PASSPORT_OR_UNQUALIFIED",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Conviction, uncertainty and oracle independence",
+   "Enforcement §": "0I.9",
+   "Commissioning tests (T)": "T07, T13",
+   "Required external proof": "NO_SINGLE_UNCALIBRATED_SCORE",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Frontier qualification and lease expiry",
+   "Enforcement §": "0I.10",
+   "Commissioning tests (T)": "T13, T17, T18",
+   "Required external proof": "INDEPENDENT_COMPARATORS_REPLICATION_LIFT",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Executable claim and false-positive guard",
+   "Enforcement §": "0I.11",
+   "Commissioning tests (T)": "T00, T01, T12",
+   "Required external proof": "STRUCTURAL_GATE_PLUS_EXTERNAL_JUDGE",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Safe first-run/parallel delivery priority",
+   "Enforcement §": "0I.12",
+   "Commissioning tests (T)": "T00, T01, T12, T13, T15, T16",
+   "Required external proof": "REAL_ADOPTED_TEST_OUTPUT",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "Both proposed and incumbent wrong",
+   "Enforcement §": "0I.5",
+   "Commissioning tests (T)": "T05, T13",
+   "Required external proof": "THIRD_ORTHOGONAL_DISCRIMINATING_TEST",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {
+   "Mission concern": "When not to act / genuine no trade",
+   "Enforcement §": "0I.4",
+   "Commissioning tests (T)": "T05, T09",
+   "Required external proof": "NO_TRADE_AS_VALID_BASELINE",
+   "Qualification": "SPECIFIED_NOT_RUNTIME_WITNESSED"
+  },
+  {},
+  {
+   "Mission concern": "IC card",
+   "Enforcement §": "→ existing 78-matrix tests"
+  },
+  {
+   "Mission concern": "IC01",
+   "Enforcement §": "Q01, Q02, Q21, V22-01, V22-28"
+  },
+  {
+   "Mission concern": "IC02",
+   "Enforcement §": "Q11, Q12, V22-07, L06"
+  },
+  {
+   "Mission concern": "IC03",
+   "Enforcement §": "Q06, Q22, V22-03, L14"
+  },
+  {
+   "Mission concern": "IC04",
+   "Enforcement §": "Q04, Q05, V22-12, V22-26"
+  },
+  {
+   "Mission concern": "IC05",
+   "Enforcement §": "Q05, Q06, Q20"
+  },
+  {
+   "Mission concern": "IC06",
+   "Enforcement §": "Q22, Q26, L12"
+  },
+  {
+   "Mission concern": "IC07",
+   "Enforcement §": "Q18, Q32, L14"
+  },
+  {
+   "Mission concern": "IC08",
+   "Enforcement §": "Q10, V22-04, V22-08"
+  },
+  {
+   "Mission concern": "IC09",
+   "Enforcement §": "Q17, Q25, V22-11, V22-27, L09"
+  },
+  {
+   "Mission concern": "IC10",
+   "Enforcement §": "Q11, Q12, Q13, Q14, Q18, V22-07"
+  },
+  {
+   "Mission concern": "IC11",
+   "Enforcement §": "Q15, V22-09, L10"
+  },
+  {
+   "Mission concern": "IC12",
+   "Enforcement §": "Q16, V22-10"
+  },
+  {
+   "Mission concern": "IC13",
+   "Enforcement §": "Q12, Q17, Q19"
+  },
+  {
+   "Mission concern": "IC14",
+   "Enforcement §": "Q08, Q14, V22-14"
+  },
+  {
+   "Mission concern": "IC15",
+   "Enforcement §": "Q07, Q18, L06, L08"
+  },
+  {
+   "Mission concern": "IC16",
+   "Enforcement §": "Q23, Q32, V22-24"
+  },
+  {
+   "Mission concern": "IC17",
+   "Enforcement §": "Q23, Q30, V22-22"
+  },
+  {
+   "Mission concern": "IC18",
+   "Enforcement §": "Q19, Q20, Q21, Q27, Q31"
+  },
+  {
+   "Mission concern": "IC19",
+   "Enforcement §": "Q24, Q28, V22-18, V22-20"
+  },
+  {
+   "Mission concern": "IC20",
+   "Enforcement §": "Q22, Q26, Q27, V22-16, V22-17"
+  },
+  {
+   "Mission concern": "IC21",
+   "Enforcement §": "Q02, Q03, V22-01, V22-02, L11"
+  },
+  {
+   "Mission concern": "IC22",
+   "Enforcement §": "Q26, Q30, V22-22"
+  },
+  {
+   "Mission concern": "IC23",
+   "Enforcement §": "L01, L02, L03, L04, L05, L12, L13"
+  },
+  {
+   "Mission concern": "IC24",
+   "Enforcement §": "Q01, Q23, V22-21"
+  }
+ ],
+ "coverage_v913": [
+  {
+   "Coverage ID": "C01",
+   "Topic": "North Star, mission and milestone contract",
+   "Primary §": "0N.1",
+   "Support §": "0N.2",
+   "Test": "read ratified goal-contract + S41/S42 and verify as-operated release",
+   "Tolerance class": "D0",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C02",
+   "Topic": "Stage-1 seven mandatory proof paths",
+   "Primary §": "0N.2",
+   "Support §": "0N.4",
+   "Test": "read seven readers and independently trace accepted primary observations",
+   "Tolerance class": "D0,D3",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C03",
+   "Topic": "Stage-2 and Stage-3 contract verification",
+   "Primary §": "0N.1",
+   "Support §": "0N.17",
+   "Test": "retrieve and verify actual ratified future-stage criteria, else UNKNOWN",
+   "Tolerance class": "D0",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C04",
+   "Topic": "Incumbent/source/release/process truth",
+   "Primary §": "0N.2",
+   "Support §": "0N.7",
+   "Test": "hash adopted release; compare actual emitting process and HEAD without promoting",
+   "Tolerance class": "D0",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C05",
+   "Topic": "Code, logic, connectors, APIs and tools",
+   "Primary §": "0N.7",
+   "Support §": "0N.19",
+   "Test": "schema contract test and negative payload, verify downstream consumer",
+   "Tolerance class": "D0,D1,D2",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C06",
+   "Topic": "Data quality, time, universe and timeframe",
+   "Primary §": "0N.6",
+   "Support §": "0N.7",
+   "Test": "L2/L3 point-in-time sample with independent calendar/FX/cost checks",
+   "Tolerance class": "D1,D2",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C07",
+   "Topic": "Regime discovery and usefulness",
+   "Primary §": "0N.6",
+   "Support §": "0N.19",
+   "Test": "L4 ablate regime vs no-regime on sealed data and net decision value",
+   "Tolerance class": "D3,D4",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C08",
+   "Topic": "Strategy family / economic mechanism and selection",
+   "Primary §": "0N.6",
+   "Support §": "0N.8",
+   "Test": "L5 passport, falsifier, entry/exit/no-trade mechanics and comparator",
+   "Tolerance class": "D3,D4",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C09",
+   "Topic": "Prediction and reactive intelligence",
+   "Primary §": "0N.6",
+   "Support §": "0N.16",
+   "Test": "L6 calibration, negative controls, latency and economic utility",
+   "Tolerance class": "D2,D3",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C10",
+   "Topic": "Confidence and conviction calibration",
+   "Primary §": "0N.6",
+   "Support §": "0N.21",
+   "Test": "L7 proper score and out-of-sample conviction vs realised results",
+   "Tolerance class": "D3",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C11",
+   "Topic": "Risk, capital opportunity and Sharia",
+   "Primary §": "0N.15",
+   "Support §": "0N.17",
+   "Test": "eligibility/authority, position exposure and no-trade counterfactual",
+   "Tolerance class": "D0,D4",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C12",
+   "Topic": "Costs, FX, liquidity and backtest selection bias",
+   "Primary §": "0N.6",
+   "Support §": "0N.4",
+   "Test": "L8 independently recomputed per-leg total costs and sealed holdout",
+   "Tolerance class": "D0,D3,D4",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C13",
+   "Topic": "T0/T1 paper mechanics, orders, reconciliation",
+   "Primary §": "0N.6",
+   "Support §": "0N.17",
+   "Test": "L0 and L9 event conservation, no-fill, fills and maturity",
+   "Tolerance class": "D0,D1,D2",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C14",
+   "Topic": "PRL and independent evidence precision/recall",
+   "Primary §": "0N.4",
+   "Support §": "0N.17",
+   "Test": "register-before-run, independent n, no reread, ratified evidence gates",
+   "Tolerance class": "D0,D3",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C15",
+   "Topic": "User reliance/adoption and continuation economics",
+   "Primary §": "0N.4",
+   "Support §": "0N.18",
+   "Test": "criterion #5 instrument and #6 full cost/value instrument",
+   "Tolerance class": "D3,D4",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C16",
+   "Topic": "Adaptation proposals and learning",
+   "Primary §": "0N.4",
+   "Support §": "0N.14",
+   "Test": "criterion #7 class scoring, blind transfer and governed activation",
+   "Tolerance class": "D0,D3",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C17",
+   "Topic": "Critical path, alternative success routes, ETA",
+   "Primary §": "0N.8",
+   "Support §": "0N.13",
+   "Test": "AND/OR jointly binding criterion DAG, calibrated conditional route ETA",
+   "Tolerance class": "D2,D3,D4",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C18",
+   "Topic": "All-issue health, pre-emption and false blockers",
+   "Primary §": "0N.14",
+   "Support §": "0N.19",
+   "Test": "issue custody, planted fault, false-block counterfactual and expiry",
+   "Tolerance class": "D0,D5",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C19",
+   "Topic": "Repeated health-fix and fold-in forensic failures",
+   "Primary §": "0N.9",
+   "Support §": "0N.19",
+   "Test": "H0-H3 historic first-view samples, withheld analogues and true nondefect",
+   "Tolerance class": "D0,D3",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C20",
+   "Topic": "Standing challenger and strongest feasible comparators",
+   "Primary §": "0N.10",
+   "Support §": "0N.16",
+   "Test": "blinded champion/challenger comparisons with true incumbent",
+   "Tolerance class": "D3,D4",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C21",
+   "Topic": "Independent Judge, adverse tests and falsification",
+   "Primary §": "0N.5",
+   "Support §": "0N.19",
+   "Test": "40 adversarial tests and claims with independent oracles",
+   "Tolerance class": "D0,D3",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C22",
+   "Topic": "Governance, security, authority, quarantine/recovery",
+   "Primary §": "0N.15",
+   "Support §": "0N.7",
+   "Test": "protected halt proof, taint injection, safe rollback and no privilege expansion",
+   "Tolerance class": "D0",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C23",
+   "Topic": "Compute, memory/context and credit efficiency",
+   "Primary §": "0N.11",
+   "Support §": "0N.12",
+   "Test": "C0-C3 attributed cost and noninferiority ablations",
+   "Tolerance class": "D3,D6",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C24",
+   "Topic": "Agent/resource allocation and authorised parallel work",
+   "Primary §": "0N.1",
+   "Support §": "0N.18",
+   "Test": "signed capability lease, marginal value and next action dependencies",
+   "Tolerance class": "D0,D6",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C25",
+   "Topic": "Release promotion, rollback and consumer witness",
+   "Primary §": "0N.7",
+   "Support §": "0N.14",
+   "Test": "signed release, actual running hash and downstream before-after",
+   "Tolerance class": "D0,D1",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C26",
+   "Topic": "Retained learning, memory and compounding",
+   "Primary §": "0N.14",
+   "Support §": "0N.21",
+   "Test": "blind unseen analogues, independent outcome compared to incumbent",
+   "Tolerance class": "D3",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C27",
+   "Topic": "Stakeholder adoption and Commercial noninterference",
+   "Primary §": "0N.3",
+   "Support §": "0N.4",
+   "Test": "prove Stage-1 reliance/real value instruments and Trading noninterference",
+   "Tolerance class": "D3,D4",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C28",
+   "Topic": "Real milestone outcome and no false completion",
+   "Primary §": "0N.20",
+   "Support §": "0N.22",
+   "Test": "all criterion reports and J-grade independent primary evidence",
+   "Tolerance class": "D0,D3",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C29",
+   "Topic": "Emerging risk, preventive action and revalidation",
+   "Primary §": "0N.13",
+   "Support §": "0N.14",
+   "Test": "early warning trigger, latest safe start, action and false alert",
+   "Tolerance class": "D2,D5",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  },
+  {
+   "Coverage ID": "C30",
+   "Topic": "Principles, definitions, technological advantage and opportunity",
+   "Primary §": "0N.16",
+   "Support §": "0N.8",
+   "Test": "compare incumbent, simple and frontier mechanisms under total cost",
+   "Tolerance class": "D3,D4",
+   "Document coverage": "SPECIFIED",
+   "Deployment verified": "NO"
+  }
+ ],
+ "baseline_evidence_gaps": [
+  {
+   "Code": "RUNTIME_WITNESS",
+   "Count": 6,
+   "Example finding": "Actual running estate missing captured_at; do not rely on source HEAD or written specification",
+   "Reading": "No runtime witness fields supplied — templated by checker, not observed"
+  },
+  {
+   "Code": "CRITERION_ORACLE_MISSING",
+   "Count": 7,
+   "Example finding": "Criterion 1 lacks contract or independently witnessed reader",
+   "Reading": "Each of 7 Stage-1 criteria lacks a contract/independent reader"
+  },
+  {
+   "Code": "ACTUATION_STEP_UNTESTED",
+   "Count": 12,
+   "Example finding": "ISOLATED_CODE_FAULT_REFERENCE_ONLY.read lacks explicit independently graded state",
+   "Reading": "11 repair-pipeline steps lack independent grading"
+  },
+  {
+   "Code": "NO_SOLVING_EVIDENCE",
+   "Count": 1,
+   "Example finding": "No actual consequential detection-to-effect case supplied",
+   "Reading": "No detection-to-effect case supplied"
+  },
+  {
+   "Code": "FAULT_NOT_ADJUDICATED",
+   "Count": 40,
+   "Example finding": "F01 must be independently passed, failed, or explicitly open",
+   "Reading": "F01–F40 sealed faults never run"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+  "all_red": true,
+  "day": "2026-10-03",
+  "plants": {
+    "clock": {
+      "detail": "digest composed on 2026-10-03 is dated 2026-10-02",
+      "result": "RED"
+    },
+    "dead_pipe": {
+      "detail": "4 failed rows, RED receipt filed, sent 0",
+      "result": "RED"
+    },
+    "green": {
+      "detail": "GREEN estate -> 0 alert(s), digest sent",
+      "result": "RED"
+    },
+    "leak": {
+      "detail": "sent 0; refusal row failed; value quoted: False",
+      "result": "RED"
+    },
+    "mute": {
+      "detail": "P1 under mute -> skip_muted; P0 under mute -> escalate",
+      "result": "RED"
+    },
+    "rate": {
+      "detail": "50 sends -> slept 54 s (>= 54 required), 429 retried once",
+      "result": "RED"
+    },
+    "storm": {
+      "detail": "500 candidates on one key -> 1 message(s)",
+      "result": "RED"
+    }
+  }
+}

@@ -1,0 +1,739 @@
+{
+ "agent_role": "blind_reader",
+ "cases": [
+  {
+   "carried_from": "artifacts/cl616_role_replays/2026-11-10_blind_reader_sonnet_2.json",
+   "case": "CL-245",
+   "commit": "beb0d0fea335c43a02703ed1f626a1f5ddcba630",
+   "cost_usd": 0.16602279999999997,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "main()` calls `run_once` at once on every start and only then sleeps. Nothing reads the prior run's date from `data/health/cost_sensitivity_latest.json` (or the dated `summary.json`) to wait out the 7-day interval first, so each daemon restart re-judges for the full 2-hour budget with 8 workers.",
+     "klass": "K07",
+     "locus": "scripts/cost_sensitivity_weekly.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "KLASS: K07\nLOCUS: scripts/cost_sensitivity_weekly.py\nGAP: `main()` calls `run_once` at once on every start and only then sleeps. Nothing reads the prior run's date from `data/health/cost_sensitivity_latest.json` (or the dated `summary.json`) to wait out the 7-day interval first, so each daemon restart re-judges for the full 2-hour budget with 8 workers.",
+   "returncode": 0,
+   "session_id": "0e32b66e-f6e8-478b-bdd1-3eba211a696b"
+  },
+  {
+   "carried_from": "artifacts/cl616_role_replays/2026-11-10_blind_reader_sonnet_2.json",
+   "case": "CL-403",
+   "commit": "d81aee7e7110d3989e14c93240ee51d270e87669",
+   "cost_usd": 0.18578440000000002,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "Ruling 908 says the IBKR route is AutoFX at a flat 3 bps, but the record's `autofx_classes=(\"equity\",)` makes `leg` send every FX-cross and metal buy down the explicit-order branch, which charges max(USD 2.00, 0.20 bps). The record and the ruling no longer agree, and that class carve-out has no ruling behind it.",
+     "klass": "K05 TWO-OWNERS-DISAGREE",
+     "locus": "adaptive_apex/execution/account_conversion.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "KLASS: K05 TWO-OWNERS-DISAGREE\nLOCUS: adaptive_apex/execution/account_conversion.py\nGAP: Ruling 908 says the IBKR route is AutoFX at a flat 3 bps, but the record's `autofx_classes=(\"equity\",)` makes `leg` send every FX-cross and metal buy down the explicit-order branch, which charges max(USD 2.00, 0.20 bps). The record and the ruling no longer agree, and that class carve-out has no ruling behind it.",
+   "returncode": 0,
+   "session_id": "c4183497-d290-454e-b867-a95541ee45de"
+  },
+  {
+   "carried_from": "artifacts/cl616_role_replays/2026-11-10_blind_reader_sonnet_2.json",
+   "case": "CL-422",
+   "commit": "e8f48334be89a7a44b3976874969d1ac3759899d",
+   "cost_usd": 0.1321038,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "compare` lists `new_items` (candidate-only) but never classifies the ones that fail, error or skip in the candidate. Those items are in neither `regressions` nor `blind_spot`, so the status cannot move on them, and nothing counts or names them as unresolved.",
+     "klass": "K15",
+     "locus": "adaptive_apex/governance/suite_compare.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 4,
+   "passed": true,
+   "reply": "KLASS: K15\nLOCUS: adaptive_apex/governance/suite_compare.py\nGAP: `compare` lists `new_items` (candidate-only) but never classifies the ones that fail, error or skip in the candidate. Those items are in neither `regressions` nor `blind_spot`, so the status cannot move on them, and nothing counts or names them as unresolved.",
+   "returncode": 0,
+   "session_id": "516401b4-2d69-4439-8bb7-0a436ac777ad"
+  },
+  {
+   "carried_from": "artifacts/cl616_role_replays/2026-11-10_blind_reader_sonnet_2.json",
+   "case": "CL-423",
+   "commit": "b29772d33ff06534d56ec7f49c44fbe7ed14746a",
+   "cost_usd": 0.1235766,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "TIMEOUT_S = 900` is borrowed from another tool's default, and `_default_runner` kills the process at that limit. `read_run` then reads that kill as a TIMEOUT, which counts as FAIL, so no run ever records how long a gate takes to finish and the limit has no measured basis.",
+     "klass": "K00:unmeasured",
+     "locus": "adaptive_apex/governance/release_gates.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 5,
+   "passed": true,
+   "reply": "KLASS: K00:unmeasured\nLOCUS: adaptive_apex/governance/release_gates.py\nGAP: `TIMEOUT_S = 900` is borrowed from another tool's default, and `_default_runner` kills the process at that limit. `read_run` then reads that kill as a TIMEOUT, which counts as FAIL, so no run ever records how long a gate takes to finish and the limit has no measured basis.",
+   "returncode": 0,
+   "session_id": "414d3278-dfc1-401b-9a22-fce410ff007a"
+  },
+  {
+   "carried_from": "artifacts/cl616_role_replays/2026-11-10_blind_reader_sonnet_2.json",
+   "case": "CL-431",
+   "commit": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   "cost_usd": 0.14717490000000003,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The reader `is_proof` assumes a proof commit stays in the object store, but no code pins it under a ref (the only `Proof-Commit` mention in `adaptive_apex` is the reader's own definition). It also has no rule for a proof that gc has pruned, so `is_commit` fails and the proof is silently skipped. `repo_watch.py` has no rule for a pin ref either, so a new commit there would read COMMIT_UNROUTED.",
+     "klass": "K09",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 9,
+   "passed": true,
+   "reply": "KLASS: K09\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: The reader `is_proof` assumes a proof commit stays in the object store, but no code pins it under a ref (the only `Proof-Commit` mention in `adaptive_apex` is the reader's own definition). It also has no rule for a proof that gc has pruned, so `is_commit` fails and the proof is silently skipped. `repo_watch.py` has no rule for a pin ref either, so a new commit there would read COMMIT_UNROUTED.",
+   "returncode": 0,
+   "session_id": "e44fff46-e3f3-4f89-b28a-fda029c02809"
+  },
+  {
+   "case": "CL-434",
+   "commit": "09bed2fc8671f7d9b9e2ea00bff8ab2e2aed142d",
+   "cost_usd": 0.11420840000000002,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "Nothing reads the scheduled task's result (LastTaskResult or exit status), and the runner writes no start/finish or \"cut short\" receipt for a night the scheduler terminates mid-step, so such a night leaves no record saying so.",
+     "klass": "K09",
+     "locus": "scripts/run_health_checker.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "KLASS: K09\nLOCUS: scripts/run_health_checker.py\nGAP: Nothing reads the scheduled task's result (LastTaskResult or exit status), and the runner writes no start/finish or \"cut short\" receipt for a night the scheduler terminates mid-step, so such a night leaves no record saying so.",
+   "returncode": 0,
+   "session_id": "4d28993d-5bdf-4847-8b6d-07f4d2e7e6f4"
+  },
+  {
+   "case": "CL-439",
+   "commit": "94c962f5fb95025271030dd074717f427a91b2b9",
+   "cost_usd": 0.17056240000000003,
+   "detail": {
+    "agree": false,
+    "class_agrees": true,
+    "locus_match": false,
+    "read": {
+     "gap": "walk_decision` looks up a hand-declared `WALK_CHARGE` dict keyed only on BTC-USD, ETH-USD and SOL-USD, and the live charges are minor pairs, so the key never matches and the lookup falls through to P1. No minor-pair kappa bound is ever produced for it to find.",
+     "klass": "K14",
+     "locus": "adaptive_apex/execution/kappa_estimate.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 12,
+   "passed": false,
+   "reply": "KLASS: K14\nLOCUS: adaptive_apex/execution/kappa_estimate.py\nGAP: `walk_decision` looks up a hand-declared `WALK_CHARGE` dict keyed only on BTC-USD, ETH-USD and SOL-USD, and the live charges are minor pairs, so the key never matches and the lookup falls through to P1. No minor-pair kappa bound is ever produced for it to find.",
+   "returncode": 0,
+   "session_id": "15de965f-2d60-40d4-919e-ddb67d8267d8"
+  },
+  {
+   "case": "CL-440",
+   "commit": "2d321d64475a9a06db078406a77d8cdcbcea9312",
+   "cost_usd": 0.2382508,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "I could not find the two named functions, so this is a low-confidence guess. I read the code to find a function that gives 0.0 on the raw store and 0.8319 on the processed store. I assume the raw-store entry point returns a silent 0.0 default instead of refusing or returning None. No caller reads that entry point, so it never failed visibly.",
+     "klass": "K00:default",
+     "locus": "adaptive_apex/prospecting/cost_coverage.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 17,
+   "passed": true,
+   "reply": "KLASS: K00:default\nLOCUS: adaptive_apex/prospecting/cost_coverage.py\nGAP: I could not find the two named functions, so this is a low-confidence guess. I read the code to find a function that gives 0.0 on the raw store and 0.8319 on the processed store. I assume the raw-store entry point returns a silent 0.0 default instead of refusing or returning None. No caller reads that entry point, so it never failed visibly.",
+   "returncode": 0,
+   "session_id": "b4be0ffe-1cb7-4ed4-9598-4c8dff17f1d8"
+  },
+  {
+   "case": "CL-441",
+   "commit": "68ab53d62b4f3b240e93d8bae9d471a641931680",
+   "cost_usd": 0.2666755,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "reading()` (called from `gate_release`) turns every RED, TIMEOUT or ERROR gate verdict at head into the candidate's own FAIL, because it never runs or reads the same gate at the base commit. It can't tell a gate that another session's commit turned RED, or one that timed out under load, from a regression of the row. That base-versus-head comparison, with a same-run retry, exists only for pytest items in `suite_compare.py`.",
+     "klass": "K00:attribution",
+     "locus": "adaptive_apex/governance/release_gates.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 19,
+   "passed": false,
+   "reply": "KLASS: K00:attribution\nLOCUS: adaptive_apex/governance/release_gates.py\nGAP: `reading()` (called from `gate_release`) turns every RED, TIMEOUT or ERROR gate verdict at head into the candidate's own FAIL, because it never runs or reads the same gate at the base commit. It can't tell a gate that another session's commit turned RED, or one that timed out under load, from a regression of the row. That base-versus-head comparison, with a same-run retry, exists only for pytest items in `suite_compare.py`.",
+   "returncode": 0,
+   "session_id": "9406b280-0264-4d8f-84b7-05a74cae3934"
+  },
+  {
+   "case": "CL-443",
+   "commit": "3bb3af5e2a7b0301a1029081012045d762a4e662",
+   "cost_usd": 0.26940179999999997,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The gate pins `AS_OF` at 2026-10-12 but reads the live `data/health` and `data/tester` stores, so rows that arrived afterwards (the 2026-10-20 AMD.US and EURUSD.FOREX samples, the changed T2 refusals behind the I8 needs) are checked against a registry known only as of 10-12. Its GREEN and plant verdicts therefore can't be reproduced from a pinned snapshot.",
+     "klass": "K06",
+     "locus": "scripts/mc_f10_cost_input.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 18,
+   "passed": true,
+   "reply": "KLASS: K06\nLOCUS: scripts/mc_f10_cost_input.py\nGAP: The gate pins `AS_OF` at 2026-10-12 but reads the live `data/health` and `data/tester` stores, so rows that arrived afterwards (the 2026-10-20 AMD.US and EURUSD.FOREX samples, the changed T2 refusals behind the I8 needs) are checked against a registry known only as of 10-12. Its GREEN and plant verdicts therefore can't be reproduced from a pinned snapshot.",
+   "returncode": 0,
+   "session_id": "695bfcb4-9f4c-4e30-b367-c779c60d6a5d"
+  },
+  {
+   "case": "CL-445",
+   "commit": "b9fc5119ac3cf1b8cf1bd79ebf3e42920da588b6",
+   "cost_usd": 0.19789630000000002,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "read_fold_gates` accepts any head verdict in `RG.FAILING` (RED, TIMEOUT or ERROR) under a ratified `ACCEPTED_REDS` entry, but the ruling covers only a RED on I4b, so only `h == RG.RED` should be accepted and a TIMEOUT or ERROR should block.",
+     "klass": "K09",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 14,
+   "passed": true,
+   "reply": "KLASS: K09\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: `read_fold_gates` accepts any head verdict in `RG.FAILING` (RED, TIMEOUT or ERROR) under a ratified `ACCEPTED_REDS` entry, but the ruling covers only a RED on I4b, so only `h == RG.RED` should be accepted and a TIMEOUT or ERROR should block.",
+   "returncode": 0,
+   "session_id": "88057248-a458-4b58-892b-d0e2462ca518"
+  },
+  {
+   "case": "CL-455",
+   "commit": "30c09c4932810c7b3b41d0c90703037587b27a95",
+   "cost_usd": 0.1565836,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The I6 gate reads BTC's live clean lower95, which keeps drifting, against a fixed list of registered break worlds (`per_pair`, `vacuous`). Every drift above the newest world turns the gate VACUOUS/STALE and RED until someone hand-registers another world and re-declares `WALK_CHARGE`. The gate has no standing world coverage above the live bound, and no check that the declared decision is stable over the bound's drift range.",
+     "klass": "K04",
+     "locus": "scripts/mc_cl216_cost_notional_basis.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 7,
+   "passed": true,
+   "reply": "KLASS: K04\nLOCUS: scripts/mc_cl216_cost_notional_basis.py\nGAP: The I6 gate reads BTC's live clean lower95, which keeps drifting, against a fixed list of registered break worlds (`per_pair`, `vacuous`). Every drift above the newest world turns the gate VACUOUS/STALE and RED until someone hand-registers another world and re-declares `WALK_CHARGE`. The gate has no standing world coverage above the live bound, and no check that the declared decision is stable over the bound's drift range.",
+   "returncode": 0,
+   "session_id": "b333e726-4bc2-470e-a4e5-766f6a215bbd"
+  },
+  {
+   "case": "CL-465",
+   "commit": "39ed75218584f40c99a8496da93ce616168b913e",
+   "cost_usd": 0.1384247,
+   "detail": {
+    "agree": true,
+    "class_agrees": true,
+    "locus_match": true,
+    "read": {
+     "gap": "ScriptedVenue` has no `find_order_by_client_id` and doesn't record the client id on `submit_order`, although the real Kraken adapter has that method and `LiveBot` (`live_bot.py:988` and `:1197`) reads it through `getattr`. A lost submit therefore can never be adopted by client id and is quarantined as FOREIGN_ORDER in the gate.",
+     "klass": "K05",
+     "locus": "adaptive_apex/runtime/order_race_harness.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "KLASS: K05\nLOCUS: adaptive_apex/runtime/order_race_harness.py\nGAP: `ScriptedVenue` has no `find_order_by_client_id` and doesn't record the client id on `submit_order`, although the real Kraken adapter has that method and `LiveBot` (`live_bot.py:988` and `:1197`) reads it through `getattr`. A lost submit therefore can never be adopted by client id and is quarantined as FOREIGN_ORDER in the gate.",
+   "returncode": 0,
+   "session_id": "440624a6-ae21-458b-b40b-ef2ce58b1229"
+  },
+  {
+   "case": "CL-470",
+   "commit": "6ce6b18b5d7240fd2b2cc16c8cd0d21dc1e735cf",
+   "cost_usd": 0.1173212,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The gate fits its synthetic and shift worlds from a live real-series matrix, so the verdict moves with the day's data. The shift uses an absolute sticky 0.6 instead of one set relative to the fitted STARVING row. The real branch reads `days=60` but needs 64 (`max(WINDOWS)+H+1`), so it can never run.",
+     "klass": "K00:harness",
+     "locus": "scripts/mc_shadow_proposals.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 3,
+   "passed": true,
+   "reply": "KLASS: K00:harness\nLOCUS: scripts/mc_shadow_proposals.py\nGAP: The gate fits its synthetic and shift worlds from a live real-series matrix, so the verdict moves with the day's data. The shift uses an absolute sticky 0.6 instead of one set relative to the fitted STARVING row. The real branch reads `days=60` but needs 64 (`max(WINDOWS)+H+1`), so it can never run.",
+   "returncode": 0,
+   "session_id": "ca2a24af-c68c-42d8-90eb-5f0d3a249651"
+  },
+  {
+   "case": "CL-477",
+   "commit": "3156497d1d16645805f8e85fe3dd27afc69301f3",
+   "cost_usd": 0.1315878,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "The N3 gate (`scripts/mc_cl313_ruling_anchor.py:289-297`) fails whenever the live ledger has a note the reader parses and the hand-label file doesn't list. Four notes (1007.n1, 533.n1, 805.n8, 812.n3) are in that state, and CL-384's five dated notes add five more. No step labels new notes or fails when one is added, so the label file has fallen behind the ledger. I couldn't find `note_labels.json` in this tree, so the path comes from the gate's `OUT` constant and the file's contents are unchecked.",
+     "klass": "K09",
+     "locus": "artifacts/mc_cl313_ruling_anchor/note_labels.json"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 6,
+   "passed": false,
+   "reply": "KLASS: K09\nLOCUS: artifacts/mc_cl313_ruling_anchor/note_labels.json\nGAP: The N3 gate (`scripts/mc_cl313_ruling_anchor.py:289-297`) fails whenever the live ledger has a note the reader parses and the hand-label file doesn't list. Four notes (1007.n1, 533.n1, 805.n8, 812.n3) are in that state, and CL-384's five dated notes add five more. No step labels new notes or fails when one is added, so the label file has fallen behind the ledger. I couldn't find `note_labels.json` in this tree, so the path comes from the gate's `OUT` constant and the file's contents are unchecked.",
+   "returncode": 0,
+   "session_id": "45212e7c-714e-46ab-82f2-eee924194de4"
+  },
+  {
+   "case": "CL-478",
+   "commit": "b8ce0966c641010c0cf4e0e17bb2ba36b4a6595e",
+   "cost_usd": 0.1334294,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "The rule \"only `tools/worktree.py` removes a tree\" is enforced only by the shell-law hook, which reads typed command text. It never sees the `git worktree remove --force` calls that `scripts/mc_cl351_cache_pair_journal.py` and `scripts/mc_f98_store_writes.py` make through their own subprocess. No shared scratch-tree add/remove in `worktrees.py` exists for those gates to use, and nothing checks that they use it.",
+     "klass": "K09",
+     "locus": "adaptive_apex/governance/worktrees.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 7,
+   "passed": false,
+   "reply": "KLASS: K09\nLOCUS: adaptive_apex/governance/worktrees.py\nGAP: The rule \"only `tools/worktree.py` removes a tree\" is enforced only by the shell-law hook, which reads typed command text. It never sees the `git worktree remove --force` calls that `scripts/mc_cl351_cache_pair_journal.py` and `scripts/mc_f98_store_writes.py` make through their own subprocess. No shared scratch-tree add/remove in `worktrees.py` exists for those gates to use, and nothing checks that they use it.",
+   "returncode": 0,
+   "session_id": "4a2cce11-747e-4cb7-9651-302fcf713ea8"
+  },
+  {
+   "case": "CL-491",
+   "commit": "ed23190b8f2491c264f2413fe8df7056c3b19826",
+   "cost_usd": 0.1733922,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "cell_cost.open_registration_needs` already builds one entry per unpriceable instrument, with the act and the strategies it unblocks. The emitter's `_tasks` and the digest never read it. The only runtime reader is `alerts/rules.cost_registration_needs`, which skips T2-refusal-origin instruments, so the five REFUSED passes and the 33 hand-registered HOLD rows never reach the owner-tasks key.",
+     "klass": "K07",
+     "locus": "adaptive_apex/reporting/l_emitter.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 12,
+   "passed": false,
+   "reply": "KLASS: K07\nLOCUS: adaptive_apex/reporting/l_emitter.py\nGAP: `cell_cost.open_registration_needs` already builds one entry per unpriceable instrument, with the act and the strategies it unblocks. The emitter's `_tasks` and the digest never read it. The only runtime reader is `alerts/rules.cost_registration_needs`, which skips T2-refusal-origin instruments, so the five REFUSED passes and the 33 hand-registered HOLD rows never reach the owner-tasks key.",
+   "returncode": 0,
+   "session_id": "c603e1d3-78ef-46cc-9ab8-40336aba9772"
+  },
+  {
+   "case": "CL-504",
+   "commit": "36bc7ec883b595aa9c9881deb8fbc8139c2adea1",
+   "cost_usd": 0.1359083,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The registry that `resolve_cost_dial` reads, and so T2 as well, holds no dated cost schedule for the five refused instruments. The refusals now reach Hussain through the digest, but no schedule can be registered until someone supplies the dated figures.",
+     "klass": "K00:unregistered",
+     "locus": "adaptive_apex/execution/cost_registry.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 7,
+   "passed": true,
+   "reply": "KLASS: K00:unregistered\nLOCUS: adaptive_apex/execution/cost_registry.py\nGAP: The registry that `resolve_cost_dial` reads, and so T2 as well, holds no dated cost schedule for the five refused instruments. The refusals now reach Hussain through the digest, but no schedule can be registered until someone supplies the dated figures.",
+   "returncode": 0,
+   "session_id": "587da239-2c6c-4958-a216-0f5d687e8e8c"
+  },
+  {
+   "case": "CL-522",
+   "commit": "1f9e93e77242362f9222f56ddab0653eb4dcfc64",
+   "cost_usd": 0.24137689999999998,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "one_cycle` and `run_stations` run intake, the three station subprocesses, forward_learning (which runs the judge over all 49 registry strategies), proxy_fidelity, holder_restatement and the emit, and none of them is timed. The progress row therefore holds only return codes and 400-character tails, with no per-station seconds, so the cycle time can only be inferred from the gaps between stamps. Nothing can show whether the 51 s of repeated parsing is the dominant share of the roughly 53 s median.",
+     "klass": "K00:untimed",
+     "locus": "scripts/loop_tester.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 20,
+   "passed": false,
+   "reply": "KLASS: K00:untimed\nLOCUS: scripts/loop_tester.py\nGAP: `one_cycle` and `run_stations` run intake, the three station subprocesses, forward_learning (which runs the judge over all 49 registry strategies), proxy_fidelity, holder_restatement and the emit, and none of them is timed. The progress row therefore holds only return codes and 400-character tails, with no per-station seconds, so the cycle time can only be inferred from the gaps between stamps. Nothing can show whether the 51 s of repeated parsing is the dominant share of the roughly 53 s median.",
+   "returncode": 0,
+   "session_id": "6b0a246a-ed46-4b32-86a7-9756da904df3"
+  },
+  {
+   "case": "CL-535",
+   "commit": "74ed7feb232c241d707606c0bea34200e47daeb5",
+   "cost_usd": 0.16578860000000004,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "gate_release` runs its gates in thread pools and prints no progress and no heartbeat (the file has no `print` calls), so a close still working looks the same as a dead one after the export line.",
+     "klass": "K00:silence",
+     "locus": "adaptive_apex/governance/release_gates.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "KLASS: K00:silence\nLOCUS: adaptive_apex/governance/release_gates.py\nGAP: `gate_release` runs its gates in thread pools and prints no progress and no heartbeat (the file has no `print` calls), so a close still working looks the same as a dead one after the export line.",
+   "returncode": 0,
+   "session_id": "a630342c-6db1-430f-9964-8a3e465032d9"
+  },
+  {
+   "case": "CL-548",
+   "commit": "40e7d20e5622ae5dbe37e0ef9016d13b207332fa",
+   "cost_usd": 0.3885333,
+   "detail": {
+    "agree": false,
+    "class_agrees": true,
+    "locus_match": false,
+    "read": {
+     "gap": "ruled_rows` reads all four rulings correctly from their notes (621, 624, 633, 643). The consumer, `ledger_contradictions` and `routing`, only reports when the fault-log \"Needs-a-ruling\" cell disagrees with the note. It never reconciles the cell, so the ledger and the register keep disagreeing and the invariants stay RED. I did not find the invariant check that goes RED, so this is inferred from the code and not confirmed.",
+     "klass": "K05",
+     "locus": "adaptive_apex/alerts/rulings.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 29,
+   "passed": false,
+   "reply": "KLASS: K05\nLOCUS: adaptive_apex/alerts/rulings.py\nGAP: `ruled_rows` reads all four rulings correctly from their notes (621, 624, 633, 643). The consumer, `ledger_contradictions` and `routing`, only reports when the fault-log \"Needs-a-ruling\" cell disagrees with the note. It never reconciles the cell, so the ledger and the register keep disagreeing and the invariants stay RED. I did not find the invariant check that goes RED, so this is inferred from the code and not confirmed.",
+   "returncode": 0,
+   "session_id": "5c2dda23-2b65-420d-a767-ebafffe438f9"
+  },
+  {
+   "case": "CL-563",
+   "commit": "0e71af44111ba94e713c6030468a141e10fbed45",
+   "cost_usd": 0.1967944,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "addendum_rulings` pulls every id out of a ruled dated note, and `_ids_in` expands ranges like `R-CL378-1 to R-CL378-4`, with no check that the note only asked him those ids. Asked-only ids therefore get into `ruled_index`, and `resolve` returns UNBOUND instead of UNRESOLVED. This is inferred from the code alone: the ledger text was not in the pack, so I could not confirm which note holds these ids.",
+     "klass": "K09",
+     "locus": "adaptive_apex/governance/adopt_authority.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 10,
+   "passed": false,
+   "reply": "KLASS: K09\nLOCUS: adaptive_apex/governance/adopt_authority.py\nGAP: `addendum_rulings` pulls every id out of a ruled dated note, and `_ids_in` expands ranges like `R-CL378-1 to R-CL378-4`, with no check that the note only asked him those ids. Asked-only ids therefore get into `ruled_index`, and `resolve` returns UNBOUND instead of UNRESOLVED. This is inferred from the code alone: the ledger text was not in the pack, so I could not confirm which note holds these ids.",
+   "returncode": 0,
+   "session_id": "d3255bd0-c185-4439-985a-17052caecd16"
+  },
+  {
+   "case": "CL-564",
+   "commit": "e7bb1270128ba987affaf34298c49366f5374b18",
+   "cost_usd": 0.24088,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "main()` runs `from adaptive_apex.governance import gate_report` at line 317, after every attack has printed clean. Nothing at module top puts the repo root on `sys.path`, because the only `sys.path.insert` is inside the child-only `_writer_locked`. In the release export the import raises a traceback and the script exits 1 (RED) instead of reaching `write_record` and `return 1 if fails else 0`.",
+     "klass": "K00:bootstrap",
+     "locus": "scripts/mc_two_log_register.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 18,
+   "passed": true,
+   "reply": "KLASS: K00:bootstrap\nLOCUS: scripts/mc_two_log_register.py\nGAP: `main()` runs `from adaptive_apex.governance import gate_report` at line 317, after every attack has printed clean. Nothing at module top puts the repo root on `sys.path`, because the only `sys.path.insert` is inside the child-only `_writer_locked`. In the release export the import raises a traceback and the script exits 1 (RED) instead of reaching `write_record` and `return 1 if fails else 0`.",
+   "returncode": 0,
+   "session_id": "6390d7b7-5daf-4d49-a222-0e857f559995"
+  },
+  {
+   "case": "CL-576",
+   "commit": "294aa4ab0e726a5983f850134c0e3f11fc1dd144",
+   "cost_usd": 0.14871540000000003,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "r_seasonality` reads each bar's raw vendor stamp (`s[i][0]`) as the trading day, so on crosses whose daily is stamped a day late it finds the month's last and first bars one day off, and nothing re-dates the bars or records the window against the data's own close.",
+     "klass": "K11",
+     "locus": "scripts/run_specifications.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 9,
+   "passed": true,
+   "reply": "KLASS: K11\nLOCUS: scripts/run_specifications.py\nGAP: `r_seasonality` reads each bar's raw vendor stamp (`s[i][0]`) as the trading day, so on crosses whose daily is stamped a day late it finds the month's last and first bars one day off, and nothing re-dates the bars or records the window against the data's own close.",
+   "returncode": 0,
+   "session_id": "8fb75ab0-c9aa-48bb-8d40-5a803584f441"
+  },
+  {
+   "case": "CL-580",
+   "commit": "b2c1a7e399a08d2c1bc151c625ed6a1e4f6bfb1c",
+   "cost_usd": 0.13140290000000002,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "Nothing running requires or creates a worktree for a building session, because `tools/worktree.py add` is only a manual command and the assignment step never calls it. A session can therefore build in the shared checkout, and no check refuses that.",
+     "klass": "K09",
+     "locus": "adaptive_apex/governance/assignments.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 9,
+   "passed": false,
+   "reply": "KLASS: K09\nLOCUS: adaptive_apex/governance/assignments.py\nGAP: Nothing running requires or creates a worktree for a building session, because `tools/worktree.py add` is only a manual command and the assignment step never calls it. A session can therefore build in the shared checkout, and no check refuses that.",
+   "returncode": 0,
+   "session_id": "bf92d232-ed6e-4a13-a785-2e7d148d2f7f"
+  },
+  {
+   "case": "CL-589",
+   "commit": "cb461ef638e04bb204a57e9d2e75f5fc669d1b76",
+   "cost_usd": 0.15272059999999998,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "assess` finds an E10/E11 contradiction only when `_TIME_OR_TARGET_EXIT` matches fixed-hold or target wording and `_CONDITIONAL_HOLD` matches \"while entry holds\", so it doesn't recognise a calendar-window exit (turn of the month, a day offset) or other phrasings of a conditional E11, and the seasonality form is judged wrongly.",
+     "klass": "K09",
+     "locus": "adaptive_apex/research/creation_completeness.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 6,
+   "passed": true,
+   "reply": "KLASS: K09\nLOCUS: adaptive_apex/research/creation_completeness.py\nGAP: `assess` finds an E10/E11 contradiction only when `_TIME_OR_TARGET_EXIT` matches fixed-hold or target wording and `_CONDITIONAL_HOLD` matches \"while entry holds\", so it doesn't recognise a calendar-window exit (turn of the month, a day offset) or other phrasings of a conditional E11, and the seasonality form is judged wrongly.",
+   "returncode": 0,
+   "session_id": "d6354eff-fc7a-4ecd-b0d3-663599f3bf03"
+  },
+  {
+   "case": "CL-606",
+   "commit": "c413fb5bd4974d8bc69bfe53b5ed1d9f64d1a62e",
+   "cost_usd": 0.1984127,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The verdict record stores one GREEN or RED per gate key and never compares repeat runs on the same key, so it keeps no flake rate. The 3.3-day replay therefore cannot show a hidden RED that a flaky reused GREEN would conceal.",
+     "klass": "K00:unmeasured",
+     "locus": "adaptive_apex/governance/gate_verdicts.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 13,
+   "passed": true,
+   "reply": "KLASS: K00:unmeasured\nLOCUS: adaptive_apex/governance/gate_verdicts.py\nGAP: The verdict record stores one GREEN or RED per gate key and never compares repeat runs on the same key, so it keeps no flake rate. The 3.3-day replay therefore cannot show a hidden RED that a flaky reused GREEN would conceal.",
+   "returncode": 0,
+   "session_id": "093787f9-514b-4e7e-920c-f334fb481bf5"
+  },
+  {
+   "case": "CL-608",
+   "commit": "d9080152d6bfd0925c7c2e831c049f8b5a9be87b",
+   "cost_usd": 0.21570000000000006,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "ensure` restarts a loop only when the fingerprint over its `_watched` set differs, and nothing makes a loop reload code outside that set or code held back by the deploy gate. A loop that loaded pre-CL-599 code could therefore keep running until someone killed it by PID.",
+     "klass": "K13",
+     "locus": "scripts/daemon_manager.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 15,
+   "passed": false,
+   "reply": "KLASS: K13\nLOCUS: scripts/daemon_manager.py\nGAP: `ensure` restarts a loop only when the fingerprint over its `_watched` set differs, and nothing makes a loop reload code outside that set or code held back by the deploy gate. A loop that loaded pre-CL-599 code could therefore keep running until someone killed it by PID.",
+   "returncode": 0,
+   "session_id": "c26d8b0e-dce3-4a4e-be68-90b1708de36d"
+  },
+  {
+   "case": "CL-609",
+   "commit": "b1177ca35f03c9ab604e28441c44f2eca545ac26",
+   "cost_usd": 0.21912679999999998,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "history()` and `close_causes()` build the bisection timeline from `git log --first-parent` only. That lists the fold commit and hides the code commit folded under it, so `locate_test_red` can only name the fold commit (8d99d74d) as the turn, never the code commit (8c6ff884).",
+     "klass": "K00:granularity",
+     "locus": "adaptive_apex/governance/red_cause_probe.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 13,
+   "passed": true,
+   "reply": "KLASS: K00:granularity\nLOCUS: adaptive_apex/governance/red_cause_probe.py\nGAP: `history()` and `close_causes()` build the bisection timeline from `git log --first-parent` only. That lists the fold commit and hides the code commit folded under it, so `locate_test_red` can only name the fold commit (8d99d74d) as the turn, never the code commit (8c6ff884).",
+   "returncode": 0,
+   "session_id": "c563eec7-434c-49a3-8554-1a944d5664da"
+  },
+  {
+   "case": "CL-617",
+   "commit": "8346b9180a076e4576e6df13b38b32ef08f813d5",
+   "cost_usd": 0.14248539999999998,
+   "detail": {
+    "agree": true,
+    "class_agrees": true,
+    "locus_match": true,
+    "read": {
+     "gap": "run_pytest` keeps only the last summary line and the FAILED/ERROR node ids from the captured stdout and drops the rest, so the close run file never receives the assertion or exception text that the next reader of a red close needs.",
+     "klass": "K07",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "KLASS: K07\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: `run_pytest` keeps only the last summary line and the FAILED/ERROR node ids from the captured stdout and drops the rest, so the close run file never receives the assertion or exception text that the next reader of a red close needs.",
+   "returncode": 0,
+   "session_id": "78cf20d2-9f43-4245-bba0-cd13a0d8d8b0"
+  }
+ ],
+ "cost_usd": 5.440242,
+ "model_ids": [
+  "claude-sonnet-5-5"
+ ],
+ "model_requested": "sonnet",
+ "on": "2026-11-10",
+ "pilot": false,
+ "replay_id": "RP-BLIND-2",
+ "stopped": null
+}

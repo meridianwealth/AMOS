@@ -1,0 +1,189 @@
+{
+ "seed": 11,
+ "plant": null,
+ "worlds": 60,
+ "years": 30,
+ "anchor": "2026-10-13",
+ "grace": 1,
+ "measured": {
+  "worlds": 60,
+  "periods": 1740,
+  "missed": 0,
+  "doubles": 0,
+  "outside": 0,
+  "lateness_mean": 0.025,
+  "lateness_p99": 1,
+  "lateness_max": 2,
+  "false_red_per_100_periods": 0.0,
+  "red_nights": 0
+ },
+ "stressed": {
+  "worlds": 60,
+  "periods": 1740,
+  "missed": 0,
+  "doubles": 0,
+  "outside": 0,
+  "lateness_mean": 0.647,
+  "lateness_p99": 14,
+  "lateness_max": 34,
+  "false_red_per_100_periods": 0.287,
+  "red_nights": 5
+ },
+ "broken": {
+  "worlds": 60,
+  "periods": 1740,
+  "missed": 1740,
+  "doubles": 0,
+  "outside": 0,
+  "lateness_mean": null,
+  "lateness_p99": null,
+  "lateness_max": null,
+  "false_red_per_100_periods": 0.0,
+  "red_nights": 616134,
+  "broken_periods": 1740,
+  "first_error_max": 1,
+  "first_red_max": 3,
+  "red_reached": 1740,
+  "red_in_bound": true,
+  "max_miss_streak": 3
+ },
+ "salami": {
+  "worlds": 60,
+  "periods": 1740,
+  "missed": 0,
+  "doubles": 0,
+  "outside": 0,
+  "lateness_mean": 0.033,
+  "lateness_p99": 1,
+  "lateness_max": 1,
+  "false_red_per_100_periods": 0.0,
+  "red_nights": 0,
+  "nf_comparisons": 1740,
+  "nf_fall_share": 0.9747
+ },
+ "grace_sweep": {
+  "1": {
+   "measured": 0.0,
+   "stressed": 0.287
+  },
+  "3": {
+   "measured": 0.0,
+   "stressed": 0.287
+  },
+  "7": {
+   "measured": 0.0,
+   "stressed": 0.115
+  },
+  "14": {
+   "measured": 0.0,
+   "stressed": 0.0
+  },
+  "30": {
+   "measured": 0.0,
+   "stressed": 0.0
+  }
+ },
+ "grace_pick": 1,
+ "guards": {
+  "copy_took": false,
+  "past_took": false,
+  "past_outcome": "SKIPPED",
+  "shadow_took": true,
+  "shadow_red_capped": true
+ },
+ "wiring": {
+  "nights": 954,
+  "mismatches": 0,
+  "rng": true
+ },
+ "invariants": {
+  "I1_ONCE": true,
+  "I2_ANCHORED": true,
+  "I3_TAKEN": true,
+  "I4_GRACE": true,
+  "I5_DETECTS": true,
+  "I6_NEVER_FALL": true,
+  "I7_GUARDS": true,
+  "I8_WIRING": true,
+  "I9_DETERMINISTIC": true
+ },
+ "plants": {
+  "chained": {
+   "failed": [
+    "I1_ONCE",
+    "I2_ANCHORED",
+    "I3_TAKEN"
+   ],
+   "measured_lateness_max": 365,
+   "measured_lateness_mean": 343.978
+  },
+  "no-grace": {
+   "failed": [
+    "I4_GRACE"
+   ],
+   "measured_lateness_max": 2,
+   "measured_lateness_mean": 0.025
+  },
+  "manual-baseline": {
+   "failed": [
+    "I6_NEVER_FALL"
+   ],
+   "measured_lateness_max": 2,
+   "measured_lateness_mean": 0.025
+  },
+  "manual-scheduled": {
+   "failed": [
+    "I1_ONCE",
+    "I2_ANCHORED",
+    "I6_NEVER_FALL"
+   ],
+   "measured_lateness_max": 2,
+   "measured_lateness_mean": 0.025
+  },
+  "weekly-only": {
+   "failed": [
+    "I4_GRACE"
+   ],
+   "measured_lateness_max": 20,
+   "measured_lateness_mean": 3.264
+  },
+  "no-red": {
+   "failed": [
+    "I5_DETECTS"
+   ],
+   "measured_lateness_max": 2,
+   "measured_lateness_mean": 0.025
+  },
+  "take-in-copy": {
+   "failed": [
+    "I7_GUARDS"
+   ],
+   "measured_lateness_max": 2,
+   "measured_lateness_mean": 0.025
+  },
+  "backdated": {
+   "failed": [
+    "I7_GUARDS"
+   ],
+   "measured_lateness_max": 2,
+   "measured_lateness_mean": 0.025
+  },
+  "shadow-blocks": {
+   "failed": [
+    "I7_GUARDS"
+   ],
+   "measured_lateness_max": 2,
+   "measured_lateness_mean": 0.025
+  }
+ },
+ "plants_red": {
+  "chained": true,
+  "manual-baseline": true,
+  "no-red": true,
+  "manual-scheduled": true,
+  "take-in-copy": true,
+  "backdated": true,
+  "shadow-blocks": true
+ },
+ "verdict": "GREEN: 9 of 9 invariants hold; 7 of 7 plants RED on their invariant (9 switches run; weekly-only and no-grace reported as alternatives, not plants)"
+}

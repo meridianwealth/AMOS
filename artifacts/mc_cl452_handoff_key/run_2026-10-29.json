@@ -1,0 +1,159 @@
+{
+  "K5": true,
+  "board_keys": 119,
+  "gate": "mc_cl452_handoff_key",
+  "live_orphans": [
+    {
+      "cluster": "F95-PAPER-FX-NOTIONAL-FREE#2",
+      "nearest": [
+        "F95-PAPER-FX-NOTIONAL-FREE"
+      ],
+      "on": "2026-10-20",
+      "session": "adaptive-apex-oneclick-prod-07"
+    },
+    {
+      "cluster": "F02",
+      "nearest": [
+        "F02-GATES-THAT-CANNOT-FAIL"
+      ],
+      "on": "2026-10-28",
+      "session": "adaptive-apex-oneclick-prod-49"
+    },
+    {
+      "cluster": "F75",
+      "nearest": [
+        "F75-WEEKLY-JOB-RERUNS-ON-RESTART"
+      ],
+      "on": "2026-10-28",
+      "session": "adaptive-apex-oneclick-prod-c5"
+    }
+  ],
+  "pre_fold": "f111f46e02b20cd86efc793d62833827617c0329",
+  "r24": {
+    "green": [
+      "the build records every full key and no other (K2)",
+      "a short or numbered key's refusal names the true key (K3)",
+      "a mistyped key's refusal names the true key (K4)",
+      "the live record's orphans are named with their full keys (K5)"
+    ],
+    "red": [
+      "the pre-fold writer records a report under a key the close cannot find (K1)"
+    ],
+    "same_path": "plant and twin get the same temporary ledger, keys and report; only record_handoff differs",
+    "seeds": {
+      "fixed": [
+        20261029,
+        7
+      ],
+      "fresh": "--seed N, any integer"
+    }
+  },
+  "runs": [
+    {
+      "invariants": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true
+      },
+      "seed": 20261029,
+      "tally": {
+        "FULL": {
+          "named_true": 0,
+          "plant_recorded": 106,
+          "twin_recorded": 106,
+          "worlds": 106
+        },
+        "NUMBER": {
+          "named_true": 108,
+          "plant_recorded": 108,
+          "twin_recorded": 0,
+          "worlds": 108
+        },
+        "SHORT": {
+          "named_true": 80,
+          "plant_recorded": 80,
+          "twin_recorded": 0,
+          "worlds": 80
+        },
+        "TYPO": {
+          "named_true": 106,
+          "plant_recorded": 106,
+          "twin_recorded": 0,
+          "worlds": 106
+        }
+      }
+    },
+    {
+      "invariants": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true
+      },
+      "seed": 7,
+      "tally": {
+        "FULL": {
+          "named_true": 0,
+          "plant_recorded": 100,
+          "twin_recorded": 100,
+          "worlds": 100
+        },
+        "NUMBER": {
+          "named_true": 105,
+          "plant_recorded": 105,
+          "twin_recorded": 0,
+          "worlds": 105
+        },
+        "SHORT": {
+          "named_true": 94,
+          "plant_recorded": 94,
+          "twin_recorded": 0,
+          "worlds": 94
+        },
+        "TYPO": {
+          "named_true": 101,
+          "plant_recorded": 101,
+          "twin_recorded": 0,
+          "worlds": 101
+        }
+      }
+    },
+    {
+      "invariants": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true
+      },
+      "seed": 4242,
+      "tally": {
+        "FULL": {
+          "named_true": 0,
+          "plant_recorded": 94,
+          "twin_recorded": 94,
+          "worlds": 94
+        },
+        "NUMBER": {
+          "named_true": 98,
+          "plant_recorded": 98,
+          "twin_recorded": 0,
+          "worlds": 98
+        },
+        "SHORT": {
+          "named_true": 101,
+          "plant_recorded": 101,
+          "twin_recorded": 0,
+          "worlds": 101
+        },
+        "TYPO": {
+          "named_true": 107,
+          "plant_recorded": 107,
+          "twin_recorded": 0,
+          "worlds": 107
+        }
+      }
+    }
+  ],
+  "verdict": "GREEN"
+}

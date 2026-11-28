@@ -1,0 +1,53 @@
+{
+ "R24": {
+  "red": [
+   "--plant-none: the guard never fires, the shipped state before CL-800 - a kraken instrument beside an ibkr event is judged on one venue and priced on the other",
+   "--plant-casefold: the guard compares case-folded - KRX beside krx passes, and the registries downstream key on the exact string",
+   "--plant-cost-only: the guard sits before cost alone, the register row's literal locus - the session calendar has already read a venue compliance never judged"
+  ],
+  "green": [
+   "I1 every disagreeing world (unequal, absent or empty on either side) is SKIPPED at VENUE_IDENTITY with NO_TRADE, a reason naming both venues, and nothing judged or priced; none raises",
+   "I2 every agreeing world ends exactly where the guardless twin ends: the same stage, status, action and reasons, or the same exception",
+   "I3 the draw is not vacuous: each disagreement kind is drawn, and the agreeing worlds reach at least three distinct ends, and at least one is judged by compliance and returned"
+  ],
+  "same_path": "plants and twins run the same RuntimePipeline on the same world; each plant changes only _venue_identity_halt, and cost-only also where its answer is applied",
+  "seeds": {
+   "fixed": [
+    800,
+    4472
+   ],
+   "fresh": "the run day"
+  }
+ },
+ "seed": 800,
+ "reps": 400,
+ "plant": null,
+ "verdict": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "green": true
+ },
+ "kinds": {
+  "agree": 209,
+  "unequal_registered": 29,
+  "unregistered_event": 27,
+  "case_only": 27,
+  "missing_key": 39,
+  "absent_side": 45,
+  "both_absent": 24
+ },
+ "agreeing_ends": {
+  "COMPLETE": 50,
+  "RAISE:EligibilityAbsent": 61,
+  "RAISE:SessionCalendarMisuse": 39,
+  "SESSION": 45,
+  "RAISE:CostScheduleAbsent": 12,
+  "RAISE:EligibilityNotYetAssessed": 2
+ },
+ "I1_breaks": [],
+ "I2_breaks": [],
+ "past_compliance": 50,
+ "I1_break_count": 0,
+ "I2_break_count": 0
+}

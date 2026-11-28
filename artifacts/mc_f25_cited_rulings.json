@@ -1,0 +1,11 @@
+{
+ "seed": 20261007,
+ "worlds": 20,
+ "repeats": 2,
+ "checks_run": 22,
+ "red": 0,
+ "planted": [],
+ "stable_across_repeats": true,
+ "first": null,
+ "scope_files_live": 883
+}

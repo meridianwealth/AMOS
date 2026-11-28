@@ -1,0 +1,127 @@
+{
+ "detail": {
+  "A1": true,
+  "A1_detail": {
+   "expect": {
+    "ADD-99101": "RULING_ID_ROW",
+    "ADD-99102": "REGISTER",
+    "ADD-99103": "UNRESOLVED",
+    "ADD-99104": "UNANCHORED",
+    "ADD-99105": "ITEM",
+    "ADD-99106": "RULING_ID_CLUSTER",
+    "ADD-99107": "ROW"
+   },
+   "got": {
+    "ADD-99101": "RULING_ID_ROW",
+    "ADD-99102": "REGISTER",
+    "ADD-99103": "UNRESOLVED",
+    "ADD-99104": "UNANCHORED",
+    "ADD-99105": "ITEM",
+    "ADD-99106": "RULING_ID_CLUSTER",
+    "ADD-99107": "ROW"
+   },
+   "unanchored": [
+    "ADD-99103",
+    "ADD-99104"
+   ]
+  },
+  "A2": true,
+  "A2_detail": {
+   "after_other": [
+    "ADD-99103",
+    "ADD-99104"
+   ],
+   "after_own": [
+    "ADD-99104"
+   ]
+  },
+  "D1": true,
+  "D1_detail": {
+   "codes": [
+    "CLUSTER_UNKNOWN",
+    "OWNER_UNNAMED",
+    "WHERE_NO_PATH"
+   ],
+   "conforms_filled": true,
+   "filled_codes": [],
+   "refused_as_composed": true,
+   "tail": ""
+  },
+  "L1": true,
+  "L1_detail": {
+   "board_has_section": true,
+   "board_lists": [
+    "ADD-99103",
+    "ADD-99104"
+   ],
+   "tickets_lists": [
+    "ADD-99103",
+    "ADD-99104"
+   ]
+  },
+  "N1": true,
+  "N1_detail": [
+   "CL-51"
+  ],
+  "N2": false,
+  "N3": false,
+  "N3_detail": {
+   "false_positive": [],
+   "labelled_whole": 14,
+   "missed": [],
+   "precision": 0.5,
+   "read": 14,
+   "recall": 0.5,
+   "unlabelled_read": [],
+   "wrong_rows": [
+    "665.n24",
+    "665.n28",
+    "665.n31",
+    "665.n39",
+    "665.n40",
+    "665.n41",
+    "665.n42"
+   ]
+  },
+  "W6": true,
+  "W6_detail": {
+   "changed": [
+    "CL-48"
+   ],
+   "head_has_note": true,
+   "trailer": true,
+   "wc_unchanged": true
+  },
+  "W7": false,
+  "W7_detail": {
+   "refused": "addendum 99141's RULINGS line does not rule CL-247 (segments: none)"
+  },
+  "plant": "substring_id",
+  "rows": [
+   "CL-48",
+   "CL-247",
+   "CL-51",
+   "CL-22",
+   "CL-62",
+   "CL-52"
+  ],
+  "seed": 7
+ },
+ "gate": "mc_cl313_ruling_anchor",
+ "labels_sha1": "307e02b1dc9c6d6e19318f2470d5fb382b1c1df3",
+ "plant": "substring_id",
+ "prereg_sha1": "f739de44c480ba25bc9164a081ba85864e5914c9",
+ "seed": 7,
+ "vault_head": "ac72d03e9498914f5a03c48f813650b84924255c",
+ "verdicts": {
+  "A1": "GREEN",
+  "A2": "GREEN",
+  "D1": "GREEN",
+  "L1": "GREEN",
+  "N1": "GREEN",
+  "N2": "RED",
+  "N3": "RED",
+  "W6": "GREEN",
+  "W7": "RED"
+ }
+}

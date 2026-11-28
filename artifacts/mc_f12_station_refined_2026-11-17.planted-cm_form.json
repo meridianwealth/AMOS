@@ -1,0 +1,167 @@
+{
+ "R24": {
+  "green": [
+   "the same cells, no flag: I1, I2, I4 OK, exit 0; R8 as the data says."
+  ],
+  "red": [
+   "--plant-cm-form: the constant mix carries a spurious term non-zero at p in {0,1}. I1 RED.",
+   "--plant-skip-small: J drops orders below 0.30. I2 RED.",
+   "--plant-double-min: the decomposed cost charges F twice. R8 reads FAIL."
+  ],
+  "same_path": "plants set one module-level flag each.",
+  "seeds": {
+   "fixed": "none: no randomness (section 7.4)",
+   "fresh": "none"
+  }
+ },
+ "planted": [
+  "cm_form"
+ ],
+ "pre_registration": "research/R-F12-station-four-step.md section 7 (1883c458)",
+ "record": {
+  "M10_J_minus_T_bp": {
+   "iqr": [
+    -53.291,
+    32.495
+   ],
+   "median": 0.299,
+   "n": 108
+  },
+  "M1_J": {
+   "J": {
+    "lenient": 21,
+    "median_shortfall_bp": 29.925,
+    "of": 108,
+    "pass": 35,
+    "strict": 0
+   },
+   "Jd": {
+    "lenient": 21,
+    "median_shortfall_bp": 29.927,
+    "of": 108,
+    "pass": 36,
+    "strict": 0
+   },
+   "T": {
+    "lenient": 8,
+    "median_shortfall_bp": 0.0,
+    "of": 108,
+    "pass": 56,
+    "strict": 1
+   }
+  },
+  "M6": {
+   "cells": 135,
+   "cm": {
+    "biased": 19,
+    "median_bias_bp": 0.0
+   },
+   "cm_closer": 114,
+   "today": {
+    "biased": 62,
+    "median_bias_bp": -7.753
+   }
+  },
+  "M7": {
+   "1000|J": {
+    "median_abs_shortfall_bp": 28.132,
+    "of": 71,
+    "pass": 21,
+    "share": 0.296
+   },
+   "1000|Jd": {
+    "median_abs_shortfall_bp": 27.488,
+    "of": 71,
+    "pass": 21,
+    "share": 0.296
+   },
+   "12500|J": {
+    "median_abs_shortfall_bp": 17.729,
+    "of": 108,
+    "pass": 56,
+    "share": 0.519
+   },
+   "12500|Jd": {
+    "median_abs_shortfall_bp": 17.287,
+    "of": 108,
+    "pass": 56,
+    "share": 0.519
+   },
+   "2500|J": {
+    "median_abs_shortfall_bp": 21.091,
+    "of": 84,
+    "pass": 32,
+    "share": 0.381
+   },
+   "2500|Jd": {
+    "median_abs_shortfall_bp": 21.22,
+    "of": 84,
+    "pass": 32,
+    "share": 0.381
+   },
+   "5000|J": {
+    "median_abs_shortfall_bp": 26.648,
+    "of": 104,
+    "pass": 35,
+    "share": 0.337
+   },
+   "5000|Jd": {
+    "median_abs_shortfall_bp": 26.477,
+    "of": 104,
+    "pass": 36,
+    "share": 0.346
+   }
+  },
+  "M8": {
+   "AMD": {
+    "at_order_usd": 10000.0,
+    "max_gap_usd": 0.068478,
+    "orders": 115216
+   },
+   "EURUSD": {
+    "at_order_usd": 555.56,
+    "max_gap_usd": 3.1e-05,
+    "orders": 112188
+   },
+   "SPY": {
+    "at_order_usd": 10000.0,
+    "max_gap_usd": 0.068478,
+    "orders": 108908
+   },
+   "XAUUSD": {
+    "at_order_usd": 250.0,
+    "max_gap_usd": 2.3e-05,
+    "orders": 122304
+   }
+  },
+  "M9_ruined_by_size": {
+   "1000": 37,
+   "2500": 24,
+   "5000": 4,
+   "12500": 0
+  },
+  "cells": 135,
+  "decisions": {
+   "R362": "a",
+   "R7_exact_at_told_size": {
+    "1000": false,
+    "2500": false,
+    "5000": false,
+    "12500": false
+   },
+   "R8_decomposition_sound": false,
+   "RJ": "refined set does not clear today's"
+  },
+  "failed": [
+   "I1"
+  ],
+  "ibkr_cells": 108,
+  "invariants": {
+   "I1": 108,
+   "I2": 0
+  },
+  "skipped": []
+ },
+ "run_on": "2026-11-17",
+ "verdict": "RED"
+}

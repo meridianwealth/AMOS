@@ -1,0 +1,1031 @@
+{
+ "EURUSD": {
+  "broker_days": 1000,
+  "broker_first": "2022-12-29",
+  "broker_last": "2026-11-06",
+  "A_own_1m_candle": {
+   "days": 970,
+   "first": "2022-12-29",
+   "last": "2026-10-16",
+   "close_gap_bps": {
+    "median": 0.56,
+    "p95": 3.69
+   },
+   "high_gap_bps": {
+    "median": 0.19,
+    "p95": 3.39
+   },
+   "low_gap_bps": {
+    "median": 0.44,
+    "p95": 7.59
+   },
+   "range_over_broker": {
+    "median": 1.002,
+    "p05": 0.979,
+    "p95": 1.184
+   },
+   "by_year": {
+    "2023": {
+     "days": 252,
+     "median_high_gap_bps": 0.18,
+     "median_low_gap_bps": 1.21,
+     "median_close_gap_bps": 1.19
+    },
+    "2024": {
+     "days": 254,
+     "median_high_gap_bps": 0.19,
+     "median_low_gap_bps": 1.12,
+     "median_close_gap_bps": 0.74
+    },
+    "2025": {
+     "days": 258,
+     "median_high_gap_bps": 0.18,
+     "median_low_gap_bps": 0.19,
+     "median_close_gap_bps": 0.26
+    },
+    "2026": {
+     "days": 204,
+     "median_high_gap_bps": 0.18,
+     "median_low_gap_bps": 0.17,
+     "median_close_gap_bps": 0.27
+    }
+   },
+   "rules": {
+    "close: 20-day closing high": {
+     "differ": 11,
+     "broker_entry_days": 109,
+     "share": 0.101
+    },
+    "close: three down closes": {
+     "differ": 18,
+     "broker_entry_days": 123,
+     "share": 0.146
+    },
+    "range: close above mean + 1.5 ATR": {
+     "differ": 13,
+     "broker_entry_days": 158,
+     "share": 0.082
+    },
+    "range: close in bottom fifth of the day": {
+     "differ": 33,
+     "broker_entry_days": 219,
+     "share": 0.151
+    },
+    "range: narrowest of 7, up close": {
+     "differ": 23,
+     "broker_entry_days": 78,
+     "share": 0.295
+    }
+   }
+  },
+  "B_15m_closes_candle": {
+   "days": 997,
+   "first": "2022-12-29",
+   "last": "2026-11-05",
+   "close_gap_bps": {
+    "median": 2.83,
+    "p95": 7.13
+   },
+   "high_gap_bps": {
+    "median": 1.49,
+    "p95": 6.9
+   },
+   "low_gap_bps": {
+    "median": 5.13,
+    "p95": 12.32
+   },
+   "range_over_broker": {
+    "median": 0.906,
+    "p05": 0.742,
+    "p95": 0.979
+   },
+   "by_year": {
+    "2023": {
+     "days": 258,
+     "median_high_gap_bps": 1.42,
+     "median_low_gap_bps": 5.36,
+     "median_close_gap_bps": 2.8
+    },
+    "2024": {
+     "days": 260,
+     "median_high_gap_bps": 1.49,
+     "median_low_gap_bps": 4.87,
+     "median_close_gap_bps": 2.56
+    },
+    "2025": {
+     "days": 259,
+     "median_high_gap_bps": 1.49,
+     "median_low_gap_bps": 5.66,
+     "median_close_gap_bps": 3.15
+    },
+    "2026": {
+     "days": 218,
+     "median_high_gap_bps": 1.49,
+     "median_low_gap_bps": 4.78,
+     "median_close_gap_bps": 2.83
+    }
+   },
+   "rules": {
+    "close: 20-day closing high": {
+     "differ": 11,
+     "broker_entry_days": 109,
+     "share": 0.101
+    },
+    "close: three down closes": {
+     "differ": 22,
+     "broker_entry_days": 125,
+     "share": 0.176
+    },
+    "range: close above mean + 1.5 ATR": {
+     "differ": 26,
+     "broker_entry_days": 161,
+     "share": 0.161
+    },
+    "range: close in bottom fifth of the day": {
+     "differ": 60,
+     "broker_entry_days": 221,
+     "share": 0.271
+    },
+    "range: narrowest of 7, up close": {
+     "differ": 26,
+     "broker_entry_days": 80,
+     "share": 0.325
+    }
+   }
+  },
+  "15m_closes_outside_broker_range_days_by_year": {
+   "2022": "1/2",
+   "2023": "84/258",
+   "2024": "101/260",
+   "2025": "93/259",
+   "2026": "87/218"
+  },
+  "15m_closes_outside_by_size_bps": {
+   "1-3": 548,
+   "3-10": 25
+  },
+  "15m_level_gap_bps_last_two_weeks": {
+   "bars": 395,
+   "median": 2.85,
+   "p95": 7.18
+  }
+ },
+ "USDCHF": {
+  "broker_days": 1000,
+  "broker_first": "2022-12-29",
+  "broker_last": "2026-11-06",
+  "A_own_1m_candle": {
+   "days": 958,
+   "first": "2022-12-29",
+   "last": "2026-10-16",
+   "close_gap_bps": {
+    "median": 2.19,
+    "p95": 9.6
+   },
+   "high_gap_bps": {
+    "median": 0.33,
+    "p95": 3.12
+   },
+   "low_gap_bps": {
+    "median": 1.13,
+    "p95": 13.38
+   },
+   "range_over_broker": {
+    "median": 1.007,
+    "p05": 0.967,
+    "p95": 1.257
+   },
+   "by_year": {
+    "2023": {
+     "days": 252,
+     "median_high_gap_bps": 0.44,
+     "median_low_gap_bps": 3.14,
+     "median_close_gap_bps": 2.56
+    },
+    "2024": {
+     "days": 251,
+     "median_high_gap_bps": 0.34,
+     "median_low_gap_bps": 2.55,
+     "median_close_gap_bps": 1.89
+    },
+    "2025": {
+     "days": 258,
+     "median_high_gap_bps": 0.25,
+     "median_low_gap_bps": 0.25,
+     "median_close_gap_bps": 3.91
+    },
+    "2026": {
+     "days": 195,
+     "median_high_gap_bps": 0.25,
+     "median_low_gap_bps": 0.37,
+     "median_close_gap_bps": 1.12
+    }
+   },
+   "rules": {
+    "close: 20-day closing high": {
+     "differ": 7,
+     "broker_entry_days": 124,
+     "share": 0.056
+    },
+    "close: three down closes": {
+     "differ": 21,
+     "broker_entry_days": 74,
+     "share": 0.284
+    },
+    "range: close above mean + 1.5 ATR": {
+     "differ": 35,
+     "broker_entry_days": 155,
+     "share": 0.226
+    },
+    "range: close in bottom fifth of the day": {
+     "differ": 40,
+     "broker_entry_days": 181,
+     "share": 0.221
+    },
+    "range: narrowest of 7, up close": {
+     "differ": 32,
+     "broker_entry_days": 83,
+     "share": 0.386
+    }
+   }
+  },
+  "B_15m_closes_candle": {
+   "days": 998,
+   "first": "2022-12-29",
+   "last": "2026-11-05",
+   "close_gap_bps": {
+    "median": 2.17,
+    "p95": 9.17
+   },
+   "high_gap_bps": {
+    "median": 3.22,
+    "p95": 11.81
+   },
+   "low_gap_bps": {
+    "median": 2.57,
+    "p95": 11.09
+   },
+   "range_over_broker": {
+    "median": 0.904,
+    "p05": 0.721,
+    "p95": 0.989
+   },
+   "by_year": {
+    "2023": {
+     "days": 258,
+     "median_high_gap_bps": 3.82,
+     "median_low_gap_bps": 2.68,
+     "median_close_gap_bps": 2.1
+    },
+    "2024": {
+     "days": 260,
+     "median_high_gap_bps": 2.95,
+     "median_low_gap_bps": 2.37,
+     "median_close_gap_bps": 1.63
+    },
+    "2025": {
+     "days": 259,
+     "median_high_gap_bps": 3.38,
+     "median_low_gap_bps": 2.65,
+     "median_close_gap_bps": 2.98
+    },
+    "2026": {
+     "days": 219,
+     "median_high_gap_bps": 2.64,
+     "median_low_gap_bps": 2.59,
+     "median_close_gap_bps": 1.97
+    }
+   },
+   "rules": {
+    "close: 20-day closing high": {
+     "differ": 12,
+     "broker_entry_days": 127,
+     "share": 0.094
+    },
+    "close: three down closes": {
+     "differ": 15,
+     "broker_entry_days": 78,
+     "share": 0.192
+    },
+    "range: close above mean + 1.5 ATR": {
+     "differ": 24,
+     "broker_entry_days": 156,
+     "share": 0.154
+    },
+    "range: close in bottom fifth of the day": {
+     "differ": 65,
+     "broker_entry_days": 192,
+     "share": 0.339
+    },
+    "range: narrowest of 7, up close": {
+     "differ": 45,
+     "broker_entry_days": 84,
+     "share": 0.536
+    }
+   }
+  },
+  "15m_closes_outside_broker_range_days_by_year": {
+   "2022": "0/2",
+   "2023": "4/258",
+   "2024": "3/260",
+   "2025": "11/259",
+   "2026": "8/219"
+  },
+  "15m_closes_outside_by_size_bps": {
+   "3-10": 12,
+   "1-3": 16
+  },
+  "15m_level_gap_bps_last_two_weeks": {
+   "bars": 187,
+   "median": 2.3,
+   "p95": 8.82
+  }
+ },
+ "USDMXN": {
+  "broker_days": 1000,
+  "broker_first": "2022-12-29",
+  "broker_last": "2026-11-06",
+  "A_own_1m_candle": {
+   "days": 966,
+   "first": "2022-12-29",
+   "last": "2026-10-16",
+   "close_gap_bps": {
+    "median": 4.03,
+    "p95": 13.22
+   },
+   "high_gap_bps": {
+    "median": 1.12,
+    "p95": 4.59
+   },
+   "low_gap_bps": {
+    "median": 2.9,
+    "p95": 13.65
+   },
+   "range_over_broker": {
+    "median": 1.027,
+    "p05": 0.969,
+    "p95": 1.21
+   },
+   "by_year": {
+    "2023": {
+     "days": 252,
+     "median_high_gap_bps": 1.52,
+     "median_low_gap_bps": 8.48,
+     "median_close_gap_bps": 8.31
+    },
+    "2024": {
+     "days": 254,
+     "median_high_gap_bps": 1.36,
+     "median_low_gap_bps": 7.59,
+     "median_close_gap_bps": 5.71
+    },
+    "2025": {
+     "days": 256,
+     "median_high_gap_bps": 0.63,
+     "median_low_gap_bps": 2.23,
+     "median_close_gap_bps": 3.08
+    },
+    "2026": {
+     "days": 202,
+     "median_high_gap_bps": 0.61,
+     "median_low_gap_bps": 0.61,
+     "median_close_gap_bps": 0.98
+    }
+   },
+   "rules": {
+    "close: 20-day closing high": {
+     "differ": 9,
+     "broker_entry_days": 79,
+     "share": 0.114
+    },
+    "close: three down closes": {
+     "differ": 30,
+     "broker_entry_days": 140,
+     "share": 0.214
+    },
+    "range: close above mean + 1.5 ATR": {
+     "differ": 5,
+     "broker_entry_days": 106,
+     "share": 0.047
+    },
+    "range: close in bottom fifth of the day": {
+     "differ": 54,
+     "broker_entry_days": 247,
+     "share": 0.219
+    },
+    "range: narrowest of 7, up close": {
+     "differ": 23,
+     "broker_entry_days": 61,
+     "share": 0.377
+    }
+   }
+  },
+  "B_15m_closes_candle": {
+   "days": 997,
+   "first": "2022-12-29",
+   "last": "2026-11-05",
+   "close_gap_bps": {
+    "median": 4.14,
+    "p95": 13.36
+   },
+   "high_gap_bps": {
+    "median": 6.76,
+    "p95": 20.28
+   },
+   "low_gap_bps": {
+    "median": 2.19,
+    "p95": 13.05
+   },
+   "range_over_broker": {
+    "median": 0.904,
+    "p05": 0.756,
+    "p95": 0.996
+   },
+   "by_year": {
+    "2023": {
+     "days": 258,
+     "median_high_gap_bps": 7.73,
+     "median_low_gap_bps": 2.09,
+     "median_close_gap_bps": 4.54
+    },
+    "2024": {
+     "days": 260,
+     "median_high_gap_bps": 7.66,
+     "median_low_gap_bps": 2.3,
+     "median_close_gap_bps": 4.64
+    },
+    "2025": {
+     "days": 259,
+     "median_high_gap_bps": 6.1,
+     "median_low_gap_bps": 2.31,
+     "median_close_gap_bps": 3.86
+    },
+    "2026": {
+     "days": 218,
+     "median_high_gap_bps": 5.4,
+     "median_low_gap_bps": 2.1,
+     "median_close_gap_bps": 3.11
+    }
+   },
+   "rules": {
+    "close: 20-day closing high": {
+     "differ": 7,
+     "broker_entry_days": 84,
+     "share": 0.083
+    },
+    "close: three down closes": {
+     "differ": 40,
+     "broker_entry_days": 145,
+     "share": 0.276
+    },
+    "range: close above mean + 1.5 ATR": {
+     "differ": 24,
+     "broker_entry_days": 114,
+     "share": 0.211
+    },
+    "range: close in bottom fifth of the day": {
+     "differ": 97,
+     "broker_entry_days": 255,
+     "share": 0.38
+    },
+    "range: narrowest of 7, up close": {
+     "differ": 30,
+     "broker_entry_days": 62,
+     "share": 0.484
+    }
+   }
+  },
+  "15m_closes_outside_broker_range_days_by_year": {
+   "2022": "0/2",
+   "2023": "53/258",
+   "2024": "40/260",
+   "2025": "85/259",
+   "2026": "79/218"
+  },
+  "15m_closes_outside_by_size_bps": {
+   "1-3": 339,
+   "3-10": 85,
+   "10+": 5
+  },
+  "15m_level_gap_bps_last_two_weeks": {
+   "bars": 356,
+   "median": 3.75,
+   "p95": 12.42
+  }
+ },
+ "USDSGD": {
+  "broker_days": 1000,
+  "broker_first": "2022-12-29",
+  "broker_last": "2026-11-06",
+  "A_own_1m_candle": {
+   "days": 966,
+   "first": "2022-12-29",
+   "last": "2026-10-16",
+   "close_gap_bps": {
+    "median": 2.82,
+    "p95": 9.2
+   },
+   "high_gap_bps": {
+    "median": 0.39,
+    "p95": 3.54
+   },
+   "low_gap_bps": {
+    "median": 1.55,
+    "p95": 17.7
+   },
+   "range_over_broker": {
+    "median": 1.025,
+    "p05": 0.952,
+    "p95": 1.522
+   },
+   "by_year": {
+    "2023": {
+     "days": 252,
+     "median_high_gap_bps": 0.52,
+     "median_low_gap_bps": 4.73,
+     "median_close_gap_bps": 3.92
+    },
+    "2024": {
+     "days": 253,
+     "median_high_gap_bps": 0.41,
+     "median_low_gap_bps": 3.87,
+     "median_close_gap_bps": 2.3
+    },
+    "2025": {
+     "days": 257,
+     "median_high_gap_bps": 0.31,
+     "median_low_gap_bps": 0.77,
+     "median_close_gap_bps": 2.81
+    },
+    "2026": {
+     "days": 202,
+     "median_high_gap_bps": 0.31,
+     "median_low_gap_bps": 0.39,
+     "median_close_gap_bps": 1.29
+    }
+   },
+   "rules": {
+    "close: 20-day closing high": {
+     "differ": 12,
+     "broker_entry_days": 115,
+     "share": 0.104
+    },
+    "close: three down closes": {
+     "differ": 24,
+     "broker_entry_days": 92,
+     "share": 0.261
+    },
+    "range: close above mean + 1.5 ATR": {
+     "differ": 30,
+     "broker_entry_days": 148,
+     "share": 0.203
+    },
+    "range: close in bottom fifth of the day": {
+     "differ": 53,
+     "broker_entry_days": 172,
+     "share": 0.308
+    },
+    "range: narrowest of 7, up close": {
+     "differ": 39,
+     "broker_entry_days": 79,
+     "share": 0.494
+    }
+   }
+  },
+  "B_15m_closes_candle": {
+   "days": 998,
+   "first": "2022-12-29",
+   "last": "2026-11-05",
+   "close_gap_bps": {
+    "median": 1.94,
+    "p95": 8.73
+   },
+   "high_gap_bps": {
+    "median": 2.46,
+    "p95": 8.76
+   },
+   "low_gap_bps": {
+    "median": 0.94,
+    "p95": 6.88
+   },
+   "range_over_broker": {
+    "median": 0.911,
+    "p05": 0.718,
+    "p95": 1.014
+   },
+   "by_year": {
+    "2023": {
+     "days": 258,
+     "median_high_gap_bps": 2.49,
+     "median_low_gap_bps": 0.9,
+     "median_close_gap_bps": 1.54
+    },
+    "2024": {
+     "days": 260,
+     "median_high_gap_bps": 2.29,
+     "median_low_gap_bps": 0.79,
+     "median_close_gap_bps": 1.51
+    },
+    "2025": {
+     "days": 259,
+     "median_high_gap_bps": 3.09,
+     "median_low_gap_bps": 0.96,
+     "median_close_gap_bps": 3.27
+    },
+    "2026": {
+     "days": 219,
+     "median_high_gap_bps": 2.13,
+     "median_low_gap_bps": 1.03,
+     "median_close_gap_bps": 2.58
+    }
+   },
+   "rules": {
+    "close: 20-day closing high": {
+     "differ": 16,
+     "broker_entry_days": 116,
+     "share": 0.138
+    },
+    "close: three down closes": {
+     "differ": 42,
+     "broker_entry_days": 97,
+     "share": 0.433
+    },
+    "range: close above mean + 1.5 ATR": {
+     "differ": 25,
+     "broker_entry_days": 145,
+     "share": 0.172
+    },
+    "range: close in bottom fifth of the day": {
+     "differ": 80,
+     "broker_entry_days": 180,
+     "share": 0.444
+    },
+    "range: narrowest of 7, up close": {
+     "differ": 49,
+     "broker_entry_days": 82,
+     "share": 0.598
+    }
+   }
+  },
+  "15m_closes_outside_broker_range_days_by_year": {
+   "2022": "0/2",
+   "2023": "4/258",
+   "2024": "14/260",
+   "2025": "16/259",
+   "2026": "29/219"
+  },
+  "15m_closes_outside_by_size_bps": {
+   "1-3": 60,
+   "3-10": 19
+  },
+  "15m_level_gap_bps_last_two_weeks": {
+   "bars": 488,
+   "median": 0.95,
+   "p95": 3.44
+  }
+ },
+ "USDZAR": {
+  "broker_days": 1000,
+  "broker_first": "2022-12-29",
+  "broker_last": "2026-11-06",
+  "A_own_1m_candle": {
+   "days": 951,
+   "first": "2022-12-29",
+   "last": "2026-10-16",
+   "close_gap_bps": {
+    "median": 7.46,
+    "p95": 128.76
+   },
+   "high_gap_bps": {
+    "median": 1.22,
+    "p95": 7.22
+   },
+   "low_gap_bps": {
+    "median": 4.97,
+    "p95": 285.62
+   },
+   "range_over_broker": {
+    "median": 1.04,
+    "p05": 0.963,
+    "p95": 3.566
+   },
+   "by_year": {
+    "2023": {
+     "days": 252,
+     "median_high_gap_bps": 1.63,
+     "median_low_gap_bps": 49.5,
+     "median_close_gap_bps": 15.01
+    },
+    "2024": {
+     "days": 247,
+     "median_high_gap_bps": 1.57,
+     "median_low_gap_bps": 8.38,
+     "median_close_gap_bps": 8.55
+    },
+    "2025": {
+     "days": 256,
+     "median_high_gap_bps": 0.86,
+     "median_low_gap_bps": 3.19,
+     "median_close_gap_bps": 5.39
+    },
+    "2026": {
+     "days": 194,
+     "median_high_gap_bps": 0.82,
+     "median_low_gap_bps": 0.86,
+     "median_close_gap_bps": 2.68
+    }
+   },
+   "rules": {
+    "close: 20-day closing high": {
+     "differ": 23,
+     "broker_entry_days": 85,
+     "share": 0.271
+    },
+    "close: three down closes": {
+     "differ": 51,
+     "broker_entry_days": 124,
+     "share": 0.411
+    },
+    "range: close above mean + 1.5 ATR": {
+     "differ": 60,
+     "broker_entry_days": 101,
+     "share": 0.594
+    },
+    "range: close in bottom fifth of the day": {
+     "differ": 114,
+     "broker_entry_days": 196,
+     "share": 0.582
+    },
+    "range: narrowest of 7, up close": {
+     "differ": 42,
+     "broker_entry_days": 64,
+     "share": 0.656
+    }
+   }
+  },
+  "B_15m_closes_candle": {
+   "days": 998,
+   "first": "2022-12-29",
+   "last": "2026-11-05",
+   "close_gap_bps": {
+    "median": 5.43,
+    "p95": 20.47
+   },
+   "high_gap_bps": {
+    "median": 7.1,
+    "p95": 22.98
+   },
+   "low_gap_bps": {
+    "median": 2.89,
+    "p95": 14.48
+   },
+   "range_over_broker": {
+    "median": 0.907,
+    "p05": 0.734,
+    "p95": 0.997
+   },
+   "by_year": {
+    "2023": {
+     "days": 258,
+     "median_high_gap_bps": 7.99,
+     "median_low_gap_bps": 3.31,
+     "median_close_gap_bps": 5.06
+    },
+    "2024": {
+     "days": 260,
+     "median_high_gap_bps": 6.97,
+     "median_low_gap_bps": 2.99,
+     "median_close_gap_bps": 5.73
+    },
+    "2025": {
+     "days": 259,
+     "median_high_gap_bps": 6.7,
+     "median_low_gap_bps": 2.26,
+     "median_close_gap_bps": 6.21
+    },
+    "2026": {
+     "days": 219,
+     "median_high_gap_bps": 6.61,
+     "median_low_gap_bps": 3.01,
+     "median_close_gap_bps": 4.45
+    }
+   },
+   "rules": {
+    "close: 20-day closing high": {
+     "differ": 12,
+     "broker_entry_days": 89,
+     "share": 0.135
+    },
+    "close: three down closes": {
+     "differ": 32,
+     "broker_entry_days": 135,
+     "share": 0.237
+    },
+    "range: close above mean + 1.5 ATR": {
+     "differ": 22,
+     "broker_entry_days": 103,
+     "share": 0.214
+    },
+    "range: close in bottom fifth of the day": {
+     "differ": 103,
+     "broker_entry_days": 205,
+     "share": 0.502
+    },
+    "range: narrowest of 7, up close": {
+     "differ": 46,
+     "broker_entry_days": 68,
+     "share": 0.676
+    }
+   }
+  },
+  "15m_closes_outside_broker_range_days_by_year": {
+   "2022": "1/2",
+   "2023": "38/258",
+   "2024": "50/260",
+   "2025": "63/259",
+   "2026": "35/219"
+  },
+  "15m_closes_outside_by_size_bps": {
+   "1-3": 235,
+   "3-10": 126,
+   "10+": 8
+  },
+  "15m_level_gap_bps_last_two_weeks": {
+   "bars": 0,
+   "median": null,
+   "p95": null
+  }
+ },
+ "CHFZAR": {
+  "broker_days": 1000,
+  "broker_first": "2022-12-29",
+  "broker_last": "2026-11-06",
+  "A_own_1m_candle": {
+   "days": 809,
+   "first": "2022-12-29",
+   "last": "2026-10-16",
+   "close_gap_bps": {
+    "median": 4.49,
+    "p95": 24.06
+   },
+   "high_gap_bps": {
+    "median": 1.17,
+    "p95": 14.21
+   },
+   "low_gap_bps": {
+    "median": 1.32,
+    "p95": 49.6
+   },
+   "range_over_broker": {
+    "median": 1.003,
+    "p05": 0.913,
+    "p95": 1.42
+   },
+   "by_year": {
+    "2023": {
+     "days": 228,
+     "median_high_gap_bps": 2.41,
+     "median_low_gap_bps": 22.94,
+     "median_close_gap_bps": 5.88
+    },
+    "2024": {
+     "days": 119,
+     "median_high_gap_bps": 0.76,
+     "median_low_gap_bps": 0.93,
+     "median_close_gap_bps": 5.7
+    },
+    "2025": {
+     "days": 258,
+     "median_high_gap_bps": 0.61,
+     "median_low_gap_bps": 0.77,
+     "median_close_gap_bps": 4.36
+    },
+    "2026": {
+     "days": 202,
+     "median_high_gap_bps": 0.53,
+     "median_low_gap_bps": 0.42,
+     "median_close_gap_bps": 2.76
+    }
+   },
+   "rules": {
+    "close: 20-day closing high": {
+     "differ": 12,
+     "broker_entry_days": 81,
+     "share": 0.148
+    },
+    "close: three down closes": {
+     "differ": 48,
+     "broker_entry_days": 126,
+     "share": 0.381
+    },
+    "range: close above mean + 1.5 ATR": {
+     "differ": 20,
+     "broker_entry_days": 87,
+     "share": 0.23
+    },
+    "range: close in bottom fifth of the day": {
+     "differ": 73,
+     "broker_entry_days": 185,
+     "share": 0.395
+    },
+    "range: narrowest of 7, up close": {
+     "differ": 36,
+     "broker_entry_days": 50,
+     "share": 0.72
+    }
+   }
+  },
+  "B_15m_closes_candle": {
+   "days": 997,
+   "first": "2022-12-29",
+   "last": "2026-11-04",
+   "close_gap_bps": {
+    "median": 6.19,
+    "p95": 26.53
+   },
+   "high_gap_bps": {
+    "median": 7.27,
+    "p95": 24.37
+   },
+   "low_gap_bps": {
+    "median": 3.32,
+    "p95": 17.23
+   },
+   "range_over_broker": {
+    "median": 0.892,
+    "p05": 0.697,
+    "p95": 0.989
+   },
+   "by_year": {
+    "2023": {
+     "days": 258,
+     "median_high_gap_bps": 7.78,
+     "median_low_gap_bps": 3.83,
+     "median_close_gap_bps": 6.31
+    },
+    "2024": {
+     "days": 260,
+     "median_high_gap_bps": 7.44,
+     "median_low_gap_bps": 2.72,
+     "median_close_gap_bps": 6.54
+    },
+    "2025": {
+     "days": 259,
+     "median_high_gap_bps": 7.18,
+     "median_low_gap_bps": 2.79,
+     "median_close_gap_bps": 6.81
+    },
+    "2026": {
+     "days": 218,
+     "median_high_gap_bps": 5.61,
+     "median_low_gap_bps": 4.57,
+     "median_close_gap_bps": 5.01
+    }
+   },
+   "rules": {
+    "close: 20-day closing high": {
+     "differ": 22,
+     "broker_entry_days": 109,
+     "share": 0.202
+    },
+    "close: three down closes": {
+     "differ": 61,
+     "broker_entry_days": 152,
+     "share": 0.401
+    },
+    "range: close above mean + 1.5 ATR": {
+     "differ": 25,
+     "broker_entry_days": 110,
+     "share": 0.227
+    },
+    "range: close in bottom fifth of the day": {
+     "differ": 119,
+     "broker_entry_days": 224,
+     "share": 0.531
+    },
+    "range: narrowest of 7, up close": {
+     "differ": 46,
+     "broker_entry_days": 66,
+     "share": 0.697
+    }
+   }
+  },
+  "15m_closes_outside_broker_range_days_by_year": {
+   "2022": "1/2",
+   "2023": "43/258",
+   "2024": "44/260",
+   "2025": "36/259",
+   "2026": "7/218"
+  },
+  "15m_closes_outside_by_size_bps": {
+   "1-3": 136,
+   "3-10": 71,
+   "10+": 22
+  },
+  "15m_level_gap_bps_last_two_weeks": {
+   "bars": 550,
+   "median": 2.77,
+   "p95": 11.42
+  }
+ }
+}

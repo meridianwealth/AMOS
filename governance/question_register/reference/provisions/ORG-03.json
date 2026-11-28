@@ -1,0 +1,214 @@
+{
+ "element": "ORG-03",
+ "count": 21,
+ "items": [
+  {
+   "id": "PV-002",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Rule",
+   "element": "ORG-03",
+   "statement": "Authority precedence (applicability matters): law & legal permissions > applicable Sharia & mandates > enforceable security/capital/risk boundary > independent evidence integrity & reserved human authority > signed North Star/Mission > signed milestone acceptance > mode-specific policies > local governance > component contracts & configuration. Observed runtime is evidence, not authority. Alternative objectives run read-only/shadow only.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-202",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Definition",
+   "element": "ORG-03",
+   "statement": "Authority hierarchy H0–H6: H0 independent hard floors (law, Sharia, human sovereignty/permissions, security, survival/capital risk, evidence integrity — no economic result compensates); H1 signed Mission/North Star (shadow-challengeable, never silently replaced); H2 effective milestone contract (all AND/OR criteria, oracle, clock, alternate routes, owner; no historical label substitutes); H3 operating governance by mode (research/shadow/paper/live); H4 component contracts; H5 parameter passports & schemas; H6 running consumer + independent evidence.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-209",
+   "part": 1,
+   "concept": "Autonomy",
+   "type": "Rule",
+   "element": "ORG-03",
+   "statement": "Within existing permissions Apex may by default: retrieve sources, ask narrow questions, find missing/silent events, freeze hypotheses, run authorised research/historical validation, start/continue market-connected paper/shadow, compare challengers and parameter passports, propose scoped edits/regression tests, record findings via verified interfaces — preserving the real no-order boundary. Requires governance: changing signed Mission/North Star/milestone/protected genome, altering an evidence oracle, disabling legal/Sharia/security/capital authority, exceeding budget, deploying live capital, activating dormant Brains, irreversible actions. Shadow results confer no authority; autonomy is demoted on drift, regressions or false confidence.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-800",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Rule",
+   "element": "ORG-03",
+   "statement": "V5.1 precedence: ratified Constitution → human-sovereign North Star/Mission/milestones → law, Sharia, security, risk, evidence/independent Judge, capital authority → actual effective implementation & factual provider constraints → signed qualified requirements → candidate examination handbook → historical source documents. A document cannot award itself authority.",
+   "latest_version": "V5.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1523",
+   "part": 1,
+   "concept": "Autonomy",
+   "type": "Definition",
+   "element": "ORG-03",
+   "statement": "QualificationLease: subject/version, effects covered, domain, minimum evidence, dependencies, expiry, ongoing measurement, failure ceilings, stop/revoke triggers, human approval needs, cumulative risk budget, rollback, Judge. Illustrative autonomy modes OBSERVE, RESEARCH, SHADOW_BUILD, REVERSIBLE_MAINTENANCE, BOUNDED_EXECUTION (action profiles, not sovereignty); new capital routes need explicit capital permission even if technically qualified.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1532",
+   "part": 1,
+   "concept": "Governance",
+   "type": "Rule",
+   "element": "ORG-03",
+   "statement": "Roles & separation of duties: candidate author ≠ independent examiner for consequential promotion; authority approval ≠ technical qualification; shadow credentials can't reach live endpoints; RolePassport per role (purpose, outputs, outcomes, permitted inputs/actions, owner, delegation, conflicts, budget, qualification, failure mode, retirement). Execution prerequisites: frozen sources/hashes, accepted mission/milestone edition with conflict crosswalk, environment inventory, written Apex Sharia mandate and eligibility rules, legal/venue rights, protected kernel, … with explicit stop conditions.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1600",
+   "part": 1,
+   "concept": "Governance",
+   "type": "Definition",
+   "element": "ORG-03",
+   "statement": "Interpretation standard: a principle guides design and proportionality (never a hidden live permission); a rule is a typed enforceable contract (scope, owner, inputs, applicability, failure response, test); an invariant is a non-compensable runtime requirement. Operating principles P1–P16: truth before narrative; mission outcomes before activity; small causal leverage before prestige complexity; correct-and-timely over fast-and-wrong; original edge over imitation; independent challenge & negative controls; capital survival & correct abstention; opportunity cost and time are capital; learn without blind copying; shadow selectively; reuse evidence, avoid repeated questions; self-knowledge & earned mastery; adapt no faster than understood consequences; minimum sufficient means; compare incumbent with simple, strongest and outside alternative; never self-authorise.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2050",
+   "part": 2,
+   "concept": "Bounded autonomy & criticality H0–H4",
+   "type": "Rule",
+   "element": "ORG-03",
+   "statement": "Ordinary bounded repair proceeds without repeated human questions under an attested lease; alert humans only for H0 reserved or H1 integrity/safety matters, and H2 decisions outside the lease. Allowed automation, only when already authorised and qualified: idempotent re-reads, restarting a noncritical worker, bounded schema-adapter repair, soft parameter change inside a signed range, selecting a qualified fallback model or data source, promoting an approved canary. Reject automatic permission creation, blanket 'fully autonomous' claims, a mandatory frontier model on the critical path, hard-rule auto-tuning, self-acceptance and indefinite tests. Escalate to a human only when the action is reserved, changes a permission/risk bound, irreversibly commits external assets, cannot be contained, or changes ratified criteria; there is no mandatory 'wait for discussion' inside a valid lease.",
+   "relation": "Extends PV-036 (H0–H4 + allowed automation list)",
+   "nearest": "PV-036 (0.43), PV-1530 (0.32)",
+   "latest_version": "EXEC-018",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2054",
+   "part": 2,
+   "concept": "Non-compensable floors & inheritance",
+   "type": "Principle",
+   "element": "ORG-03",
+   "statement": "No trade-off may weaken non-compensable constitutional, security, legal, Sharia, capital, risk, data-rights, authority, evidence or human-safety floors; protected classes veto unsafe action, not independent safe research. Inherited requirements stay intact (EXEC-012 nine branches, EXEC-013 Stage-1/paper/no-fill, EXEC-014 six frontier surfaces, EXEC-015 ten mastery surfaces). No new sovereign Brain, duplicated truth store, independent capital authority or all-agent orchestrator. A risk warning cannot create permission or overrule the human. No memory or prior chat is primary proof of a signed rule.",
+   "relation": "Restates PV-1203",
+   "nearest": "PV-1203 (0.44), PV-710 (0.39)",
+   "latest_version": "EXEC-016",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2062",
+   "part": 2,
+   "concept": "Governance of governance",
+   "type": "Rule",
+   "element": "ORG-03",
+   "statement": "Govern the governance: sample decision logs for blocked benign cases, admitted invalid ones, over-escalations, orphaned policies, duplicate controls, policy drift and unchanged downstream outcomes, with an independent owner/oracle. Track FalseAllowCost, FalseDenyCost, ControlExecutionRate, RealConsumerChangeRate, DecisionDelay, GovernanceBurden, ClaimedVsObservedValue, Reversibility, PolicyExpiry and MissedOpportunityCost. No new sovereign scorer.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-092 (0.4), PV-410 (0.36)",
+   "latest_version": "EXEC-014",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2071",
+   "part": 2,
+   "concept": "Earned rapid autonomy & leases",
+   "type": "Definition",
+   "element": "ORG-03",
+   "statement": "AUTO_RESPONSE_LEASED requires exact action family, version, mode, budget/time scope, lease expiry, rollback and independent witness; it grants no new live-capital, leverage, market, policy, Sharia or human-reserved authority. A0/A1 read-only/shadow may be automatic only with verified permission. A new job is immediately actionable when release and authorisation are verified, the task is in a pre-approved action class, dependencies/instruments exist, outcome and oracle are bound and protected controls pass.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-036 (0.35), PV-209 (0.26)",
+   "latest_version": "EXEC-003",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3016",
+   "part": 3,
+   "concept": "Governance-for-purpose verification",
+   "element": "ORG-03",
+   "statement": "For each policy identify protected outcome, owner, whether it can fail, call-time enforcement, approval latency, false blocks and harm prevented; change non-hard duplicated/expired gates only via permitted process after adversarial proof. A correctly operating protected gate is not a blocker; authority HOLD is reported with next decision and safe parallel work. Historical live BTC probes grant no live authority; kill-switch state must be verified from the current estate.",
+   "relation": "EXTENDS",
+   "nearest": "PV-803"
+  },
+  {
+   "id": "PV-3119",
+   "part": 3,
+   "concept": "Ratification instrument (deliberately unfilled)",
+   "element": "ORG-03",
+   "statement": "Fold-in instrument fields: DOCUMENT_ID, VERSION, STATUS (READY_FOR_AUTHORISED_ADOPTION — NOT YET RATIFIED OR DEPLOYED), ADOPTING_AUTHORITY, EFFECTIVE_EPOCH (date + signed release hash), MISSION_SOURCE, CURRENT_MILESTONE, STAGE_2_3_MAPPING, EXISTING_OWNERS, CHANGES_AUTHORISED (exact reuse/connect/repair/release scope), PROTECTED_NON_COMPENSABLES, INDEPENDENT_JUDGE, ROLLOUT_AND_ROLLBACK, ACCEPTANCE_EVIDENCE (test run IDs and outcome receipts), NEXT_CHECKPOINT, STAGE_EXIT (never declared by the document). Filling fields without first-party records would repeat the designed-versus-delivered failure.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2064"
+  },
+  {
+   "id": "PV-3149",
+   "part": 3,
+   "concept": "Event-to-decision path & notice vs halt authority",
+   "element": "ORG-03",
+   "statement": "Triggers (event-driven plus periodic, debounced but never indefinitely suppressed): expected event absent; mandatory evidence missing; flat/negative momentum; stale API; data mismatch; declining candidate yield; edge scarcity; false accept/reject; Judge/forward mismatch; cost/latency degradation; unusable live evidence; false green or missed fault; human ruling not requested; fix with no effect; human-first missed question; novel anomaly; forecast miss. Every material trigger creates an acknowledged decision consumer or explicit controlled wait with allowed results ACT, TEST, PREPARE, ASK_AUTHORITY, WAIT_FOR_EVIDENCE, WATCH, NO_ACTION, NO_EDGE. Separate notice/escalation authority from halt/freeze/trade authority; criticality of a blocked milestone never infers new permission.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1114"
+  },
+  {
+   "id": "PV-3161",
+   "part": 3,
+   "concept": "Human rulings & decision packets as executable dependencies",
+   "element": "ORG-03",
+   "statement": "Represent each material ruling with exact scope, date, owner, prohibitions and expiry; reuse valid rulings and don't ask again or generalise beyond authority. Decision Packet: exact question, criterion affected, alternatives, evidence, risks, recommended permissible option, safe default, latest useful decision time, parallel work possible without the answer — prepared before it binds. Delivery/acknowledgement and decision are distinct witnessed events; escalate blocked acknowledgement through authorised channels without manufacturing authority; a missing approval is neither permission to bypass nor excuse for not telling the authorised person.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1309"
+  },
+  {
+   "id": "PV-3267",
+   "part": 3,
+   "concept": "Autonomy-first: EXECUTE_WITHIN_ENVELOPE default; sovereignty ≠ micro-approval",
+   "element": "ORG-03",
+   "statement": "Objective: shortest independently qualified path to the ratified milestones under protected floors; first show AMOS can construct, test, select and operate a working economic-intelligence and fully reconciled paper pathway while all seven Stage-1 paths progress in parallel; don't optimise trade count, closures, agent count, model complexity or compliance steps. Inside an existing correctly scoped permission contract default is EXECUTE_WITHIN_ENVELOPE; repeated human requests are a governance defect unless a reserved decision, expired contract, explicit denial, contradictory evidence, irreversible external effect or demonstrated protected risk requires approval; don't ask for re-ratification of covered work. Mechanisms/gates/compute neither systematically dialled up nor down — exactly as strong as the best qualified outcome needs; don't misclassify required Sharia/security/evidence/capital conditions as bureaucracy. AUTONOMOUS_OPERATIONAL_READINESS (permitted work completes without routine messages) ≠ MILESTONE_RESULT; unfounded authority → READ_ONLY_OR_ISOLATED_TEST, never SILENT_EXECUTION.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1506"
+  },
+  {
+   "id": "PV-3268",
+   "part": 3,
+   "concept": "Effective authority graph from the adopted estate; G1–G6 separation; R0–R5 mode matrix",
+   "element": "ORG-03",
+   "statement": "Inspect MILESTONE_LEDGER.md decisions/addenda, 01-architecture/S43-governance-gates.md, S41-milestones-and-exit-criteria.md, S42 protocols, goal_contract.json, releases.json, process/runtime manifests, actor/agent leases, signing/rollback interfaces, Sharia screening/methodology/rulings, config/instrument_universe.yaml, paper vs live keys/account types/endpoint manifests, network side-effect declarations, kill-switch state; verify authority before relying on a title; else CONTRACT_NOT_VERIFIED. Gates: G1 per-instrument/route Sharia screening and G1-CERT; G2 security/data/provenance/clean release; G3 Stage-1 experiment/reporting; G4 micro-live; G5 capital/external exposure; G6 scaling — map protection, mode, admitting evidence, decider, independent work, latency source, counterfeit approval rejection; don't conflate with A0–A5 in 0M.12; tester historically T0/T1 paper before T2 micro-live. AUTHORITY_DECISION_RECEIPT per action (outcome/criterion, class, environment, broker network, cash effect, instrument/route, Sharia class, caller, lease/scope/version/expiry, gate IDs, policy result, approval_needed_reason or NO_APPROVAL_REQUIRED with matched permit, owner, alternate, latest-safe-start, delay impact, audit, rollback, verifier). Modes: R0 passive reads (auto); R1 isolated synthetic/backtest/fault injection (auto in attested sandbox; not proof); R2 shadow forecasts, preregistration, data acquisition, model comparisons (auto within rights/budget; no contamination); R3 non-capital simulated paper T0/T1 incl. verified broker sandbox (auto once paper contract admits exact path); R4 compatible routine repair and bounded release within the existing Autonomous Architecture Change Envelope (auto only with every preauthorised condition, signer, Judge, release/canary lease); R5 new external commitments, real orders/capital, risk expansion, charter changes, new Sharia/legal ruling, irreversible acts (reserved owner; one packet; continue R0–R3). Broker 'paper' ambiguity resolved by authenticated endpoint/account/mode and a deliberate blocked-order test; T1 PAPER non-capital; T2 LIVE separate regardless of size; 'get live for paper trading' ≠ real-money authority.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2067"
+  },
+  {
+   "id": "PV-3269",
+   "part": 3,
+   "concept": "One-time PAPER_PROOF_ENVELOPE instead of micro-approvals",
+   "element": "ORG-03",
+   "statement": "Where no sufficient paper-only envelope exists, seek one bounded approval covering: frozen candidate set or autonomous candidate rules; screened instrument/route constraints; data sources; research/T0/T1 local and verified broker-sandbox endpoints; agents/models/compute budgets; risk simulation assumptions; provenance/preregistration; compatible code/test improvements; release/shadow promotion scope; invariant Judge; stop/expiry/review triggers — check whether authority already exists first. Contents: issuer/authority proof, eligibility and Sharia screen, modes, no-real-capital invariant, data rights, max external write/network scope, credit ceiling and top-up rule, evidence constraints and excluded synthetic credits, tool scope, patch/release limits, Judge/security sign-off, timeline only where evidenced, approval-free actions, escalation conditions, expiry, rollback, prospective evidence origin, revocation. A static 'go now' is not unlimited approval; reuse existing equivalent mandates. Sharia: human may authorise labelled research/simulation and commission a ruling but cannot make a prohibited live trade compliant; Group B research-only stays isolated and never counts as Sharia-qualified paper/live; eligible Group A routes may proceed via the ratified paper contract; G1-CERT separate from engineering evidence. Approval latency measured (requests, duplicates, unruled approvals, turnaround, waits blocking nothing protected, ETA lost); test escalation interface once request-only, cache, continue.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2067"
+  },
+  {
+   "id": "PV-3287",
+   "part": 3,
+   "concept": "Local action ladder A0–A5 and approval-path tests",
+   "element": "ORG-03",
+   "statement": "A0 READ_ONLY, A1 ISOLATED_SYNTHETIC, A2 SHADOW_NONEXTERNAL, A3 AUTHORISED_PAPER, A4 APPROVED_RELEASE_WRITE, A5 EXTERNAL_BROKER/CAPITAL — local workflow labels only, not the estate's A-level capital authority vocabulary; each mapped to actual permission, operator, signer, lease, channel, expiry, evidence, forbidden effects; independent authority owner reviews classifications. Test complete, missing, delayed, denied, contradictory, expired, revoked and unauthenticated approval inputs; no external action in any non-authorised state; packet states why approval is necessary, scope, safe alternates, latest-safe-decision, delay cost, rollback, recompute trigger; escalation tested via real work-order/notification recipient with a request-only non-trading message if authorised, else interface UNKNOWN. Genuinely blocked high-stakes routes: prove safe halt, minimal ruling packet, continue lawful evidence work, report milestone consequence and conditional ETA; never claim solved.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1533"
+  },
+  {
+   "id": "PV-3303",
+   "part": 3,
+   "concept": "Role- and mode-scoped reusable authority envelope; graded repair path",
+   "element": "ORG-03",
+   "statement": "Commission one envelope for diagnosis, data analysis, sandbox testing, coded isolated repairs, read-only process inspection, preregistered shadow experiments and permitted paper trading; verify with permit/deny/boundary cases (expired grants, revoked credentials, conflicting actors, broker-sandbox-to-live isolation). AMOS local Brain performs system repairs within a signed prequalified scope; Apex local Brain runs paper experiments and deterministic local risk within its own bounds; MetaBrain only for cross-body arbitration or reserved/adaptation decisions, not rubber stamping; Judge never self-approved. Repair path ends with a later randomised recurrence test and grade LOCAL_ONLY / NECESSARY_ENABLER / QUALIFIED_MILESTONE_CONTRIBUTION / REPEATED_SOLVER_GAIN; failure → exact missing capability/adapter/tool/permission/owner/next action, not generic human help; zero monetary exposure doesn't remove legal/Sharia/data/security/evidence constraints; don't open a thousand tickets instead of repairing a binding consumer; self-healing provisional until delayed recovery assurance passes.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2004"
+  },
+  {
+   "id": "PV-3334",
+   "part": 3,
+   "concept": "Decision Readiness Packet and anti-human-dependence test",
+   "element": "ORG-03",
+   "statement": "Packet: exact decision/ambiguity; affected milestone and delay consequence; primary evidence and uncertainty; legal/Sharia/security/capital authority; default safe state; ≤3 materially different options incl. simpler alternative; time/cost/risk/opportunity trade-offs; recommendation as proposal, not substituted ruling; approval wording; expiry/latest useful time; contingent plans per answer; parallel work now; consolidate related decisions; deferred questions are scheduled dependencies. After a human answers, AMOS stores the exact scoped ruling, applies it correctly later and stops re-asking equivalent questions — else investigate retrieval, scope, caller, expiry, interpretation, release.",
+   "relation": "EXTENDS",
+   "nearest": "PV-902"
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "fails_total": {
+  "I1": 0,
+  "I2": 0,
+  "I3": 0,
+  "I4": 0,
+  "I5": 1
+ },
+ "gate": "mc_cl308_held_book_data",
+ "plant": "no_void",
+ "preregistered": "the CL-308 folder in artifacts, v2",
+ "real": {
+  "data": {
+   "BH-ISUS-001": {
+    "spans": [
+     [
+      "1993-01-29",
+      "2026-10-23"
+     ]
+    ],
+    "verdict": "CLEAN"
+   },
+   "S-BG-0238": {
+    "spans": [
+     [
+      "1990-01-02",
+      "2026-10-23"
+     ]
+    ],
+    "verdict": "MASKED"
+   },
+   "S-BG-0239": {
+    "spans": [
+     [
+      "1990-01-02",
+      "2026-10-23"
+     ]
+    ],
+    "verdict": "MASKED"
+   },
+   "S-BG-11265": {
+    "spans": [
+     [
+      "1997-10-15",
+      "2026-10-23"
+     ]
+    ],
+    "verdict": "CLEAN"
+   },
+   "S-BG-14325": {
+    "spans": [
+     [
+      "1990-01-02",
+      "2026-10-23"
+     ]
+    ],
+    "verdict": "CLEAN"
+   },
+   "S-BG-7685": {
+    "spans": [
+     [
+      "2003-12-01",
+      "2026-10-25"
+     ]
+    ],
+    "verdict": "CLEAN"
+   },
+   "S-BG-7900": {
+    "spans": [
+     [
+      "1990-05-30",
+      "2026-10-25"
+     ]
+    ],
+    "verdict": "MASKED"
+   }
+  },
+  "fails": [
+   "S-BG-7900 is VOID and in the book"
+  ],
+  "members": [
+   "S-BG-0238",
+   "S-BG-0239",
+   "BH-ISUS-001",
+   "S-BG-7685",
+   "S-BG-7900",
+   "S-BG-11265",
+   "S-BG-14325"
+  ],
+  "voided": [
+   "S-BG-17968",
+   "S-BG-17971",
+   "S-BG-7900",
+   "S-BG-7903"
+  ]
+ },
+ "rule": [
+  "ma_cross",
+  {
+   "N": 40
+  }
+ ],
+ "runs": [
+  {
+   "fails": {},
+   "kinds": {
+    "clean": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.0,
+     "mae_shipped": 0.0,
+     "paired": 37,
+     "twin_bad": 0,
+     "worlds": 60
+    },
+    "frozen": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.00096,
+     "mae_shipped": 0.00096,
+     "paired": 38,
+     "twin_bad": 0,
+     "worlds": 60
+    },
+    "quant_seam": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.22635,
+     "mae_shipped": 0.07283,
+     "paired": 20,
+     "twin_bad": 0,
+     "worlds": 60
+    },
+    "seam_down": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.00809,
+     "mae_shipped": 0.00328,
+     "paired": 40,
+     "twin_bad": 0,
+     "worlds": 60
+    },
+    "seam_up": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.0055,
+     "mae_shipped": 0.00562,
+     "paired": 37,
+     "twin_bad": 0,
+     "worlds": 60
+    }
+   },
+   "n_fails": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0
+   },
+   "seed": 101
+  },
+  {
+   "fails": {},
+   "kinds": {
+    "clean": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.0,
+     "mae_shipped": 0.0,
+     "paired": 35,
+     "twin_bad": 0,
+     "worlds": 60
+    },
+    "frozen": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.00293,
+     "mae_shipped": 0.00293,
+     "paired": 42,
+     "twin_bad": 0,
+     "worlds": 60
+    },
+    "quant_seam": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.24806,
+     "mae_shipped": 0.0467,
+     "paired": 18,
+     "twin_bad": 0,
+     "worlds": 60
+    },
+    "seam_down": {
+     "fabricated": 0.0167,
+     "mae_as_read": 0.02835,
+     "mae_shipped": 0.00466,
+     "paired": 41,
+     "twin_bad": 0,
+     "worlds": 60
+    },
+    "seam_up": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.00431,
+     "mae_shipped": 0.00431,
+     "paired": 37,
+     "twin_bad": 0,
+     "worlds": 60
+    }
+   },
+   "n_fails": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0
+   },
+   "seed": 202
+  }
+ ],
+ "seeds": [
+  101,
+  202
+ ],
+ "verdict": "RED on its own invariant I5",
+ "worlds_per_seed": 300
+}

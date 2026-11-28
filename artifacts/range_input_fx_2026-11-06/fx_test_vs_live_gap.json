@@ -1,0 +1,38 @@
+{
+ "close: 20-day closing high": {
+  "entries": 222,
+  "mean_test_minus_broker_bps": -0.01,
+  "t": -0.01,
+  "mean_abs_bps": 6.71
+ },
+ "close: three down closes (buy the dip)": {
+  "entries": 324,
+  "mean_test_minus_broker_bps": -0.21,
+  "t": -0.33,
+  "mean_abs_bps": 4.76
+ },
+ "range: close above mean + 1.5 ATR": {
+  "entries": 242,
+  "mean_test_minus_broker_bps": -0.25,
+  "t": -0.27,
+  "mean_abs_bps": 5.99
+ },
+ "range: close in bottom fifth (buy the dip)": {
+  "entries": 619,
+  "mean_test_minus_broker_bps": 1.94,
+  "t": 2.17,
+  "mean_abs_bps": 6.03
+ },
+ "range: close in top fifth (buy strength)": {
+  "entries": 451,
+  "mean_test_minus_broker_bps": -0.75,
+  "t": -1.49,
+  "mean_abs_bps": 4.89
+ },
+ "range: narrowest of 7, up close": {
+  "entries": 188,
+  "mean_test_minus_broker_bps": -0.6,
+  "t": -0.98,
+  "mean_abs_bps": 4.41
+ }
+}

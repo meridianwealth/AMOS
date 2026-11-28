@@ -1,0 +1,397 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Apex answer record",
+ "type": "object",
+ "required": [
+  "record_id",
+  "question_id",
+  "asked_utc",
+  "snapshot",
+  "result",
+  "evidence",
+  "criteria_moved",
+  "decision_changed",
+  "next_action",
+  "prediction",
+  "scope",
+  "register_status"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "record_id": {
+   "type": "string"
+  },
+  "question_id": {
+   "type": "string",
+   "description": "ID from question_register.json"
+  },
+  "asked_utc": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "framing_used": {
+   "type": "string",
+   "description": "seed / alternate framing id / probe / double-down"
+  },
+  "snapshot": {
+   "type": "object",
+   "required": [
+    "git_head",
+    "adopted_release"
+   ],
+   "properties": {
+    "git_head": {
+     "type": "string",
+     "minLength": 7
+    },
+    "adopted_release": {
+     "type": "string",
+     "minLength": 1
+    },
+    "release_diff_from": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "result": {
+   "enum": [
+    "PASS",
+    "FAIL",
+    "INCONCLUSIVE",
+    "NOT_RUN",
+    "UNAVAILABLE",
+    "PROTECTED_STOP",
+    "UNKNOWN",
+    "CONFIRMED",
+    "DISPROVEN",
+    "UNTESTED",
+    "CONTRADICTORY"
+   ]
+  },
+  "answer": {
+   "type": "string",
+   "description": "Plain-English finding"
+  },
+  "evidence": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "source",
+     "as_of_utc",
+     "grade"
+    ],
+    "properties": {
+     "source": {
+      "type": "string",
+      "minLength": 3,
+      "not": {
+       "pattern": "(?i)^(tbd|todo|n/?a|none|unknown)$"
+      }
+     },
+     "sha256": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "as_of_utc": {
+      "type": "string"
+     },
+     "value": {},
+     "unit": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "comparator": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "grade": {
+      "enum": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ]
+     }
+    }
+   }
+  },
+  "gap": {
+   "enum": [
+    "MET",
+    "PARTIAL",
+    "MISSING",
+    "UNKNOWN",
+    null
+   ]
+  },
+  "criteria_moved": {
+   "type": "array",
+   "items": {
+    "pattern": "^S1-[1-7]$"
+   }
+  },
+  "decision_changed": {
+   "type": "boolean"
+  },
+  "follow_ups": {
+   "type": "array",
+   "maxItems": 3,
+   "items": {
+    "type": "object",
+    "required": [
+     "text",
+     "decision_it_could_change"
+    ],
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "decision_it_could_change": {
+      "type": "string"
+     },
+     "expected_days_saved": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "duplicate_of": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "adjacent_lens_pointer": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "next_action": {
+   "type": "object",
+   "required": [
+    "action",
+    "owner"
+   ],
+   "properties": {
+    "action": {
+     "type": "string"
+    },
+    "owner": {
+     "enum": [
+      "APEX",
+      "HUMAN",
+      "AGENT"
+     ]
+    },
+    "blocking": {
+     "type": "boolean",
+     "default": false
+    },
+    "needs_build": {
+     "type": "boolean"
+    }
+   }
+  },
+  "prediction": {
+   "type": "object",
+   "required": [
+    "expected_change",
+    "metric"
+   ],
+   "properties": {
+    "expected_change": {
+     "type": "string"
+    },
+    "metric": {
+     "type": "string"
+    },
+    "magnitude": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "by_date": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "outcome": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "Filled later: actual change, calibration score, regret note"
+  },
+  "scope": {
+   "enum": [
+    "ADOPTED_RELEASE",
+    "WORKING_COPY",
+    "BOTH"
+   ],
+   "description": "Which version the answer describes"
+  },
+  "register_status": {
+   "enum": [
+    "NEW",
+    "ALREADY_LOGGED",
+    "LOGGED_BUT_MISDIAGNOSED",
+    "FIXED_IN_WORKING_COPY_NOT_RELEASED",
+    "REGRESSED",
+    "NOT_A_GAP"
+   ],
+   "description": "Relation to the open-items register"
+  },
+  "open_item_ref": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "ID in the open-items register"
+  },
+  "release_vs_working_copy": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "What differs between adopted release and working copy for this question"
+  },
+  "question_text": {
+   "type": "string",
+   "minLength": 15,
+   "description": "Required for NEW- questions: the question as asked"
+  },
+  "parent_question_id": {
+   "type": "string",
+   "description": "Question whose answer exposed the gap"
+  },
+  "lens": {
+   "type": "string",
+   "description": "Lens from index.json lens_coverage"
+  },
+  "proposed_family": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Family the NEW question should join (LF/stage) or NEW_FAMILY"
+  },
+  "gap_not_covered_because": {
+   "type": "string",
+   "minLength": 15,
+   "description": "Why no existing question covers this (what was searched)"
+  },
+  "depth": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 3
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "result": {
+      "const": "PASS"
+     }
+    },
+    "required": [
+     "result"
+    ]
+   },
+   "then": {
+    "properties": {
+     "evidence": {
+      "minItems": 1
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "register_status": {
+      "enum": [
+       "ALREADY_LOGGED",
+       "LOGGED_BUT_MISDIAGNOSED",
+       "FIXED_IN_WORKING_COPY_NOT_RELEASED",
+       "REGRESSED"
+      ]
+     }
+    },
+    "required": [
+     "register_status"
+    ]
+   },
+   "then": {
+    "required": [
+     "open_item_ref"
+    ],
+    "properties": {
+     "open_item_ref": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "register_status": {
+      "const": "FIXED_IN_WORKING_COPY_NOT_RELEASED"
+     }
+    },
+    "required": [
+     "register_status"
+    ]
+   },
+   "then": {
+    "properties": {
+     "scope": {
+      "const": "BOTH"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "question_id": {
+      "pattern": "^NEW-"
+     }
+    },
+    "required": [
+     "question_id"
+    ]
+   },
+   "then": {
+    "required": [
+     "question_text",
+     "parent_question_id",
+     "lens",
+     "gap_not_covered_because",
+     "depth"
+    ]
+   }
+  }
+ ]
+}

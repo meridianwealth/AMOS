@@ -1,0 +1,17 @@
+T1 period rows: 7342 keys: {'shape': 7342, 'strategy_id': 7342, 'period_end': 7342, 'stage': 7342, 'running_score': 7342, 'cusum_state': 7342, 'dials_vs_f28': 7342, 'capacity_signal': 7342, 'counterparty_act': 7342, 'learning': 5272}
+  S-BG-0238    period_end 2026-10-01 running_score 0.4191    state rows 782  distinct bar-dates 17   <-- score published on <20 bar-dates  n-like fields on the score row: []
+  S-BG-0239    period_end 2026-10-01 running_score 0.5070    state rows 781  distinct bar-dates 17   <-- score published on <20 bar-dates  n-like fields on the score row: []
+  BH-ISUS-001  period_end 2026-10-01 running_score 0.0563    state rows 780  distinct bar-dates 17   <-- score published on <20 bar-dates  n-like fields on the score row: []
+  S-BG-8878    period_end 2026-10-01 running_score 0.2508    state rows 556  distinct bar-dates 14   <-- score published on <20 bar-dates  n-like fields on the score row: []
+  S-BG-7669    period_end 2026-10-01 running_score -0.4705   state rows 555  distinct bar-dates 16   <-- score published on <20 bar-dates  n-like fields on the score row: []
+  S-BG-7685    period_end 2026-10-01 running_score 0.2435    state rows 555  distinct bar-dates 16   <-- score published on <20 bar-dates  n-like fields on the score row: []
+  S-BG-7900    period_end 2026-10-01 running_score -0.6420   state rows 555  distinct bar-dates 18   <-- score published on <20 bar-dates  n-like fields on the score row: []
+  S-BG-7903    period_end 2026-10-01 running_score -0.6984   state rows 555  distinct bar-dates 18   <-- score published on <20 bar-dates  n-like fields on the score row: []
+  S-BG-10385   period_end 2026-10-01 running_score 0.3728    state rows 378  distinct bar-dates 7    <-- score published on <20 bar-dates  n-like fields on the score row: []
+  S-BG-10696   period_end 2026-10-01 running_score refused   state rows 376  distinct bar-dates 9    n-like fields on the score row: []
+  S-BG-10924   period_end 2026-10-01 running_score 0.4465    state rows 374  distinct bar-dates 9    <-- score published on <20 bar-dates  n-like fields on the score row: []
+  S-BG-11265   period_end 2026-09-30 running_score refused   state rows 366  distinct bar-dates 8    n-like fields on the score row: []
+  S-BG-12567   period_end 2026-10-01 running_score 0.1660    state rows 297  distinct bar-dates 8    <-- score published on <20 bar-dates  n-like fields on the score row: []
+  S-BG-14325   period_end 2026-10-01 running_score 0.3455    state rows 233  distinct bar-dates 6    <-- score published on <20 bar-dates  n-like fields on the score row: []
+  S-BG-15164   period_end 2026-10-01 running_score refused   state rows 200  distinct bar-dates 4    n-like fields on the score row: []
+strategies whose latest published score rests on <20 distinct bar-dates: 12 of 15

@@ -1,0 +1,1005 @@
+{
+ "script": "research/measure_f199_cl851_options.py",
+ "seed": 851,
+ "ticker": "SPY",
+ "real_bars": 2500,
+ "real_span": [
+  "2016-09-09",
+  "2026-08-20"
+ ],
+ "cuts": 20,
+ "prefix_bars": 1200,
+ "warmup": 252,
+ "families": {
+  "abnormal_drop": {
+   "params": {
+    "n": 63,
+    "k": 1.5,
+    "hold": 3
+   },
+   "census_real": {
+    "checked": 21,
+    "of_decision_bars": 669,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.649
+   },
+   "census_syn": {
+    "checked": 21,
+    "of_decision_bars": 764,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.61
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0224,
+    "prefix_s": 0.0233,
+    "ratio": 1.0,
+    "decision_changes": 108
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "abnormal_fall_fx": {
+   "params": {
+    "n_days": 63,
+    "k": 2.0,
+    "hold_days": 1
+   },
+   "census_real": {
+    "checked": 21,
+    "of_decision_bars": 324,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.239
+   },
+   "census_syn": {
+    "checked": 21,
+    "of_decision_bars": 221,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.226
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.009,
+    "prefix_s": 0.0092,
+    "ratio": 1.0,
+    "decision_changes": 50
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "aux_extreme": {
+   "params": {
+    "series": "trin",
+    "look": 756,
+    "pct": 0.95
+   },
+   "census_real": {
+    "checked": 29,
+    "of_decision_bars": 29,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 14.059
+   },
+   "census_syn": {
+    "checked": 0,
+    "of_decision_bars": 0,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.293
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.1199,
+    "prefix_s": 0.1317,
+    "ratio": 1.1,
+    "decision_changes": 0
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "aux_trend": {
+   "params": {
+    "series": "hash-rate",
+    "N": 126
+   },
+   "census_real": {
+    "checked": 21,
+    "of_decision_bars": 490,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 3.292
+   },
+   "census_syn": {
+    "checked": 8,
+    "of_decision_bars": 8,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 10.373
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.568,
+    "prefix_s": 0.5857,
+    "ratio": 1.0,
+    "decision_changes": 0
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "bollinger_squeeze": {
+   "params": {
+    "N": 20,
+    "k": 2.0,
+    "pct": 0.2
+   },
+   "census_real": {
+    "checked": 24,
+    "of_decision_bars": 119,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 35.784
+   },
+   "census_syn": {
+    "checked": 21,
+    "of_decision_bars": 83,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 23.788
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 1.1772,
+    "prefix_s": 1.1794,
+    "ratio": 1.0,
+    "decision_changes": 16
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "breakout": {
+   "params": {
+    "N": 20,
+    "M": 10
+   },
+   "census_real": {
+    "checked": 22,
+    "of_decision_bars": 316,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.034
+   },
+   "census_syn": {
+    "checked": 21,
+    "of_decision_bars": 307,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.034
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0011,
+    "prefix_s": 0.0024,
+    "ratio": 2.2,
+    "decision_changes": 41
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "dead_cat": {
+   "params": {
+    "N": 20,
+    "drop": 0.15,
+    "bounce": 0.5
+   },
+   "census_real": {
+    "checked": 0,
+    "of_decision_bars": 0,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.006
+   },
+   "census_syn": {
+    "checked": 0,
+    "of_decision_bars": 0,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.006
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0026,
+    "prefix_s": 0.0039,
+    "ratio": 1.5,
+    "decision_changes": 0
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "divergence": {
+   "params": {
+    "N": 20,
+    "vol_window": 21
+   },
+   "census_real": {
+    "checked": 23,
+    "of_decision_bars": 177,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.248
+   },
+   "census_syn": {
+    "checked": 22,
+    "of_decision_bars": 232,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.265
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0084,
+    "prefix_s": 0.0096,
+    "ratio": 1.1,
+    "decision_changes": 22
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "hull_ma": {
+   "params": {
+    "N": 20
+   },
+   "census_real": {
+    "checked": 21,
+    "of_decision_bars": 671,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 1.165
+   },
+   "census_syn": {
+    "checked": 21,
+    "of_decision_bars": 686,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 1.03
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0426,
+    "prefix_s": 0.0435,
+    "ratio": 1.0,
+    "decision_changes": 112
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "intraday_momentum": {
+   "params": {
+    "open_min": 30,
+    "hold_min": 30,
+    "confirm": 0
+   },
+   "census_real": {
+    "checked": 0,
+    "of_decision_bars": 0,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.003
+   },
+   "census_syn": {
+    "checked": 0,
+    "of_decision_bars": 0,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.001
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0004,
+    "prefix_s": 0.0018,
+    "ratio": 4.5,
+    "decision_changes": 0
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "lead_lag": {
+   "params": {
+    "leader": "BTC-USD",
+    "N": 10,
+    "threshold": 0.05
+   },
+   "census_real": {
+    "checked": 21,
+    "of_decision_bars": 456,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 3.057
+   },
+   "census_syn": {
+    "checked": 0,
+    "of_decision_bars": 0,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.283
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.1162,
+    "prefix_s": 0.1185,
+    "ratio": 1.0,
+    "decision_changes": 0
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "log_corridor": {
+   "params": {
+    "N": 504,
+    "k": 2.0
+   },
+   "census_real": {
+    "checked": 15,
+    "of_decision_bars": 15,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 2.453
+   },
+   "census_syn": {
+    "checked": 18,
+    "of_decision_bars": 18,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 2.415
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0795,
+    "prefix_s": 0.0803,
+    "ratio": 1.0,
+    "decision_changes": 2
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "low_vol_rank": {
+   "params": {
+    "ticker": "",
+    "N": 252,
+    "q": 0.2
+   },
+   "census_real": {
+    "checked": 0,
+    "of_decision_bars": 0,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.008
+   },
+   "census_syn": {
+    "checked": 0,
+    "of_decision_bars": 0,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.007
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0031,
+    "prefix_s": 0.0037,
+    "ratio": 1.2,
+    "decision_changes": 0
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "ma_cross": {
+   "params": {
+    "N": 200
+   },
+   "census_real": {
+    "checked": 20,
+    "of_decision_bars": 120,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.11
+   },
+   "census_syn": {
+    "checked": 21,
+    "of_decision_bars": 285,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.13
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0047,
+    "prefix_s": 0.0052,
+    "ratio": 1.1,
+    "decision_changes": 48
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "ma_crossover": {
+   "params": {
+    "fast": 50,
+    "slow": 200,
+    "mode": "sma"
+   },
+   "census_real": {
+    "checked": 26,
+    "of_decision_bars": 26,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.181
+   },
+   "census_syn": {
+    "checked": 26,
+    "of_decision_bars": 51,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.227
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0075,
+    "prefix_s": 0.007,
+    "ratio": 0.9,
+    "decision_changes": 6
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "macd": {
+   "params": {
+    "fast": 12,
+    "slow": 26,
+    "signal": 9
+   },
+   "census_real": {
+    "checked": 21,
+    "of_decision_bars": 570,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.126
+   },
+   "census_syn": {
+    "checked": 21,
+    "of_decision_bars": 558,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.121
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0044,
+    "prefix_s": 0.0785,
+    "ratio": 18.0,
+    "decision_changes": 80
+   },
+   "view": {
+    "refused": true,
+    "first": "len() at bar 252"
+   }
+  },
+  "martingale_dca": {
+   "params": {
+    "step": 0.05,
+    "take": 0.1,
+    "look": 63
+   },
+   "census_real": {
+    "checked": 21,
+    "of_decision_bars": 907,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.044
+   },
+   "census_syn": {
+    "checked": 20,
+    "of_decision_bars": 780,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.041
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0014,
+    "prefix_s": 0.0022,
+    "ratio": 1.6,
+    "decision_changes": 270
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "nr7_close": {
+   "params": {
+    "n": 7
+   },
+   "census_real": {
+    "checked": 0,
+    "of_decision_bars": 0,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.002
+   },
+   "census_syn": {
+    "checked": 0,
+    "of_decision_bars": 0,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.001
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0003,
+    "prefix_s": 0.0012,
+    "ratio": 3.5,
+    "decision_changes": 0
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "opex_week": {
+   "params": {
+    "exit_offset": 0
+   },
+   "census_real": {
+    "checked": 21,
+    "of_decision_bars": 644,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.028
+   },
+   "census_syn": {
+    "checked": 21,
+    "of_decision_bars": 618,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.024
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0008,
+    "prefix_s": 0.0016,
+    "ratio": 2.1,
+    "decision_changes": 86
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "rsi2_trend": {
+   "params": {
+    "trend": 200,
+    "entry": 10,
+    "exit_ma": 5
+   },
+   "census_real": {
+    "checked": 21,
+    "of_decision_bars": 417,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.474
+   },
+   "census_syn": {
+    "checked": 21,
+    "of_decision_bars": 306,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.482
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0166,
+    "prefix_s": 0.0174,
+    "ratio": 1.1,
+    "decision_changes": 52
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "rsi_reversion": {
+   "params": {
+    "n": 14,
+    "lower": 30,
+    "upper": 70
+   },
+   "census_real": {
+    "checked": 22,
+    "of_decision_bars": 132,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.038
+   },
+   "census_syn": {
+    "checked": 21,
+    "of_decision_bars": 141,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.038
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0013,
+    "prefix_s": 0.0022,
+    "ratio": 1.7,
+    "decision_changes": 19
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "seasonality": {
+   "params": {
+    "d": 3
+   },
+   "census_real": {
+    "checked": 21,
+    "of_decision_bars": 642,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.043
+   },
+   "census_syn": {
+    "checked": 20,
+    "of_decision_bars": 620,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.039
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0015,
+    "prefix_s": 0.0024,
+    "ratio": 1.6,
+    "decision_changes": 88
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "stoch_rsi": {
+   "params": {
+    "n": 14,
+    "lower": 0.2,
+    "upper": 0.8
+   },
+   "census_real": {
+    "checked": 21,
+    "of_decision_bars": 458,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.497
+   },
+   "census_syn": {
+    "checked": 21,
+    "of_decision_bars": 499,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.49
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0189,
+    "prefix_s": 0.0197,
+    "ratio": 1.0,
+    "decision_changes": 78
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "stretch_reversion": {
+   "params": {
+    "N": 20,
+    "k": 2.0
+   },
+   "census_real": {
+    "checked": 21,
+    "of_decision_bars": 229,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.059
+   },
+   "census_syn": {
+    "checked": 20,
+    "of_decision_bars": 260,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.055
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.002,
+    "prefix_s": 0.0029,
+    "ratio": 1.4,
+    "decision_changes": 28
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "ts_momentum": {
+   "params": {
+    "N": 252
+   },
+   "census_real": {
+    "checked": 27,
+    "of_decision_bars": 53,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.004
+   },
+   "census_syn": {
+    "checked": 22,
+    "of_decision_bars": 216,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.003
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0001,
+    "prefix_s": 0.0008,
+    "ratio": 11.5,
+    "decision_changes": 25
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "vcp": {
+   "params": {
+    "N": 20,
+    "contractions": 3
+   },
+   "census_real": {
+    "checked": 22,
+    "of_decision_bars": 217,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.086
+   },
+   "census_syn": {
+    "checked": 24,
+    "of_decision_bars": 95,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.081
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0031,
+    "prefix_s": 0.0039,
+    "ratio": 1.3,
+    "decision_changes": 20
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "volume_spike": {
+   "params": {
+    "mult": 3.0,
+    "look": 63,
+    "hold": 10,
+    "ticker": "SPY"
+   },
+   "census_real": {
+    "checked": 24,
+    "of_decision_bars": 24,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 1.779
+   },
+   "census_syn": {
+    "checked": 12,
+    "of_decision_bars": 12,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 1.541
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0647,
+    "prefix_s": 0.06,
+    "ratio": 0.9,
+    "decision_changes": 0
+   },
+   "view": {
+    "refused": false,
+    "first": null
+   }
+  },
+  "vrp_timing": {
+   "params": {
+    "look": 252,
+    "hold": 63
+   },
+   "census_real": {
+    "checked": 0,
+    "of_decision_bars": 0,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.001
+   },
+   "census_syn": {
+    "checked": 0,
+    "of_decision_bars": 0,
+    "moved": 0,
+    "first_moved": [],
+    "error": null,
+    "seconds": 0.001
+   },
+   "prefix": {
+    "bars": 948,
+    "differ": 0,
+    "error": null,
+    "whole_s": 0.0006,
+    "prefix_s": 0.2014,
+    "ratio": 365.0,
+    "decision_changes": 0
+   },
+   "view": {
+    "refused": true,
+    "first": "len() at bar 252"
+   }
+  }
+ }
+}

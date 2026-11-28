@@ -1,0 +1,152 @@
+{
+ "census": {
+  "live_findings": 0,
+  "live_shared": 33,
+  "live_stale": 0,
+  "prefold_examples": [
+   "adaptive_apex/data_vendors/freshness.py::scan",
+   "adaptive_apex/data_vendors/market_data.py::read_sidecar",
+   "adaptive_apex/data_vendors/split_records.py::records_for",
+   "adaptive_apex/health/data_need.py::scan",
+   "adaptive_apex/health/forward_lane.py::_series_dates",
+   "adaptive_apex/prospecting/emission.py::provide",
+   "adaptive_apex/research/cell_cost.py::_read_window",
+   "adaptive_apex/research/creation_gate.py::_sidecar",
+   "adaptive_apex/research/creation_gate.py::fields_held",
+   "adaptive_apex/research/family_scope.py::read_closes",
+   "adaptive_apex/research/family_scope.py::read_volume",
+   "adaptive_apex/series/cache_provenance.py::rows_in"
+  ],
+  "prefold_findings": 24
+ },
+ "contend_build": {
+  "deferred": 10,
+  "door_behind": 0,
+  "door_reads": 33,
+  "door_torn": 0,
+  "fell_back": 0,
+  "final_recovery": "CLEAN",
+  "mode": "defer",
+  "outside_errors": 22,
+  "outside_lag_total": 5810,
+  "outside_reads": 5344,
+  "publishes": 12,
+  "refused": 0
+ },
+ "contend_plant": {
+  "deferred": 0,
+  "door_behind": 0,
+  "door_reads": 78,
+  "door_torn": 0,
+  "fell_back": 29,
+  "mode": "in_place",
+  "outside_errors": 64,
+  "outside_lag_total": 0,
+  "outside_reads": 4978,
+  "publishes": 30,
+  "refused": 0
+ },
+ "door": {
+  "plant_mixed": "MISS",
+  "twin_newer_agreeing": "1.0"
+ },
+ "invariants": {
+  "J1": true,
+  "J2": true,
+  "J3": true,
+  "J4": true,
+  "J5": true,
+  "J6": true,
+  "J7": true
+ },
+ "journal": {
+  "20261022": {
+   "after_open": {
+    "raw": "OLD",
+    "recovered": "OLD"
+   },
+   "post_apply": {
+    "raw": "MISMATCH",
+    "recovered": "NEW"
+   },
+   "post_apply2": {
+    "raw": "NEW",
+    "recovered": "NEW"
+   },
+   "post_stage": {
+    "raw": "OLD",
+    "recovered": "OLD"
+   },
+   "post_stage2": {
+    "raw": "OLD",
+    "recovered": "NEW"
+   },
+   "pre_apply": {
+    "raw": "OLD",
+    "recovered": "NEW"
+   },
+   "pre_apply2": {
+    "raw": "MISMATCH",
+    "recovered": "NEW"
+   },
+   "pre_stage": {
+    "raw": "OLD",
+    "recovered": "OLD"
+   },
+   "pre_stage2": {
+    "raw": "OLD",
+    "recovered": "OLD"
+   }
+  },
+  "7": {
+   "after_open": {
+    "raw": "OLD",
+    "recovered": "OLD"
+   },
+   "post_apply": {
+    "raw": "MISMATCH",
+    "recovered": "NEW"
+   },
+   "post_apply2": {
+    "raw": "NEW",
+    "recovered": "NEW"
+   },
+   "post_stage": {
+    "raw": "OLD",
+    "recovered": "OLD"
+   },
+   "post_stage2": {
+    "raw": "OLD",
+    "recovered": "NEW"
+   },
+   "pre_apply": {
+    "raw": "OLD",
+    "recovered": "NEW"
+   },
+   "pre_apply2": {
+    "raw": "MISMATCH",
+    "recovered": "NEW"
+   },
+   "pre_stage": {
+    "raw": "OLD",
+    "recovered": "OLD"
+   },
+   "pre_stage2": {
+    "raw": "OLD",
+    "recovered": "OLD"
+   }
+  }
+ },
+ "plants_run": 3,
+ "seeds": [
+  20261022,
+  7
+ ],
+ "shared": {
+  "deferred": 0,
+  "errors": 0,
+  "publishes": 177,
+  "reads": 6684
+ },
+ "verdict": "GREEN (7 of 7 invariants; 3 plants run, each RED as required)"
+}

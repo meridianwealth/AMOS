@@ -1,0 +1,128 @@
+{
+ "gate": "mc_cl727_g4_acknowledged",
+ "seeds": [
+  20261116,
+  727,
+  739936
+ ],
+ "R24": {
+  "red": [
+   "an unlisted hit refuses in every world (I2)",
+   "the listed text in another commit or on another line refuses (I2)",
+   "a matcher by path and kind only, and one by value hash only, each turn I2 RED (I4)"
+  ],
+  "green": [
+   "each planted hit is located at its exact commit, path and line (I1)",
+   "exactly the listed hits are skipped (I2)",
+   "the real history loses exactly the two ruled entries and nothing else (I3)"
+  ],
+  "same_path": "plants and twins run the one scan_patch_hits and acknowledged_by on the same seeded world; only the planted line or the matcher differs",
+  "seeds": {
+   "fixed": [
+    20261116,
+    727
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "I1 seed 20261116": true,
+  "I2 seed 20261116": true,
+  "I4 path_kind turns I2 RED, seed 20261116": true,
+  "I4 value_only turns I2 RED, seed 20261116": true,
+  "I1 seed 727": true,
+  "I2 seed 727": true,
+  "I4 path_kind turns I2 RED, seed 727": true,
+  "I4 value_only turns I2 RED, seed 727": true,
+  "I1 seed 739936": true,
+  "I2 seed 739936": true,
+  "I4 path_kind turns I2 RED, seed 739936": true,
+  "I4 value_only turns I2 RED, seed 739936": true,
+  "I3 real history": true
+ },
+ "detail": {
+  "I1 20261116": 3148,
+  "I2 20261116": {
+   "hits": 3024,
+   "listed": 990,
+   "unlisted_refused": 2034,
+   "replants_refused": 990,
+   "replants": 990
+  },
+  "I4 path_kind 20261116": {
+   "hits": 3024,
+   "listed": 2113,
+   "unlisted_refused": 911,
+   "replants_refused": 0,
+   "replants": 990
+  },
+  "I4 value_only 20261116": {
+   "hits": 3024,
+   "listed": 990,
+   "unlisted_refused": 2034,
+   "replants_refused": 0,
+   "replants": 990
+  },
+  "I1 727": 3037,
+  "I2 727": {
+   "hits": 2985,
+   "listed": 983,
+   "unlisted_refused": 2002,
+   "replants_refused": 983,
+   "replants": 983
+  },
+  "I4 path_kind 727": {
+   "hits": 2985,
+   "listed": 2045,
+   "unlisted_refused": 940,
+   "replants_refused": 0,
+   "replants": 983
+  },
+  "I4 value_only 727": {
+   "hits": 2985,
+   "listed": 983,
+   "unlisted_refused": 2002,
+   "replants_refused": 0,
+   "replants": 983
+  },
+  "I1 739936": 3008,
+  "I2 739936": {
+   "hits": 2849,
+   "listed": 931,
+   "unlisted_refused": 1918,
+   "replants_refused": 931,
+   "replants": 931
+  },
+  "I4 path_kind 739936": {
+   "hits": 2849,
+   "listed": 2010,
+   "unlisted_refused": 839,
+   "replants_refused": 0,
+   "replants": 931
+  },
+  "I4 value_only 739936": {
+   "hits": 2849,
+   "listed": 931,
+   "unlisted_refused": 1918,
+   "replants_refused": 0,
+   "replants": 931
+  },
+  "I3": {
+   "history_hits": 5,
+   "after_list": 3,
+   "dropped": [
+    [
+     "76dbb59a39",
+     "tests/test_backup.py",
+     127
+    ],
+    [
+     "84fdda0e9e",
+     "adaptive_apex/governance/role_adapters.py",
+     34
+    ]
+   ]
+  }
+ },
+ "verdict": "GREEN (13 of 13 invariants)"
+}

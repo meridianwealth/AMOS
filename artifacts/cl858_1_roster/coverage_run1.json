@@ -1,0 +1,11 @@
+{
+ "fresh_unserved_not_frozen": [],
+ "frozen_unserved_not_fresh": [
+  "CDAY"
+ ],
+ "member_months_unserved": {
+  "f": 89,
+  "fresh": 60,
+  "frozen": 89
+ }
+}

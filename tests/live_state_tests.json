@@ -1,0 +1,1078 @@
+{
+ "measured": "CL-378, 2026-10-23, session adaptive-apex-oneclick-prod-18: the suite at a77951a run twice on tracked fixtures (sealed export) and twice on a scrubbed copy of live data/ and artifacts/; an entry is a test whose outcome differed between the roots in BOTH samples (120 of 10,167). reads: the untracked store paths the test opened, recorded by an audit hook (basis measured) or, where the hook lost the open, read from the test's own code (basis read). reason: the test's outcome without live content. Research note research/R-CL378-sealed-suite.md.",
+ "named_not_declared": {
+  "tests/test_f48_cited_evidence_unstaged.py::test_heads_own_debt_is_named_and_a_re_citation_of_it_is_not_refused": "differed in one sample only (a git add inside a scratch repository failed once): a flake, not live state"
+ },
+ "tests": {
+  "tests/test_account_fee_state.py::test_the_live_ledger_has_a_measured_rung_and_it_is_the_registered_rate": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no measured rung yet; the fee arm may not have run here"
+  },
+  "tests/test_account_fee_state.py::test_the_live_ledger_now_spans_two_dates_and_the_read_is_dated_on_real_data": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: the live ledger has not yet spanned two measurement dates"
+  },
+  "tests/test_activity_stamps.py::test_the_real_fabric_ledger_measures_as_a_decoy_not_a_stamp": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/fabric_ledger.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: fabric ledger absent"
+  },
+  "tests/test_allocator_counterfactual.py::test_the_live_store_still_carries_no_alloc_batch": {
+   "basis": "measured",
+   "reads": [
+    "data/tester/telemetry.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: telemetry store absent"
+  },
+  "tests/test_asset_class_authority.py::test_the_paper_book_was_undercharging_its_fx_crosses_by_5_3x": {
+   "basis": "measured",
+   "reads": [
+    "data/tester/registry.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no tester registry on this machine"
+  },
+  "tests/test_availability_verdict.py::test_the_live_corpus_is_mostly_silent_and_the_basis_says_so": {
+   "basis": "measured",
+   "reads": [
+    "data/loop_state/bg_progress.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no progress ledger in this environment"
+  },
+  "tests/test_band_bound_is_declared.py::test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE": {
+   "basis": "measured",
+   "reads": [
+    "data/health/per_instrument_cost.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no per-instrument cost store in this environment"
+  },
+  "tests/test_cl118_rejudge_spawn_ids.py::test_spawn_and_respawn_ids_are_distinct_over_the_real_population": {
+   "basis": "measured",
+   "reads": [
+    "data/loop_state/bg_failures.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-Adaptive-Apex-On"
+  },
+  "tests/test_cl123_regime_loop_lifecycle.py::test_the_census_actually_sees_the_moved_store[cross_asset_regime_calls.jsonl]": {
+   "basis": "measured",
+   "reads": [
+    "data/"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: cross_asset_regime_calls.jsonl is not in the derived census; moving it bought nothing assert 'store:data/loop_state/cross_as"
+  },
+  "tests/test_cl123_regime_loop_lifecycle.py::test_the_census_actually_sees_the_moved_store[regime_loop_calls.jsonl]": {
+   "basis": "measured",
+   "reads": [
+    "data/"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: regime_loop_calls.jsonl is not in the derived census; moving it bought nothing assert 'store:data/loop_state/regime_loop_cal"
+  },
+  "tests/test_cl123_regime_loop_lifecycle.py::test_the_frozen_originals_are_still_there_and_are_not_the_live_path": {
+   "basis": "read",
+   "reads": [
+    "artifacts/regime_loop_calls.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: regime_loop_calls.jsonl's frozen original is not in this tree"
+  },
+  "tests/test_cl140_holdout_discipline.py::test_the_recorded_book_carries_no_fail_to_pass_flip_for_the_clamp_to_undo": {
+   "basis": "measured",
+   "reads": [
+    "data/loop_state/bg_passes.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no creation-loop stores in this tree"
+  },
+  "tests/test_cl243_split_window.py::test_telwy_5_to_1_is_never_served_raw_in_its_window": {
+   "basis": "read",
+   "reads": [
+    "data/cache/"
+   ],
+   "reason": "without live content it reads SKIPPED: TELWY.US is not cached on this machine"
+  },
+  "tests/test_cl243_split_window.py::test_vwdrys_real_stale_print_is_deleted": {
+   "basis": "read",
+   "reads": [
+    "data/cache/",
+    "data/cache/splits/"
+   ],
+   "reason": "without live content it reads SKIPPED: VWDRY.US 1h or its split records are not cached"
+  },
+  "tests/test_cl279_money_path_source.py::test_both_readers_return_the_resolvers_rows_for_a_declared_proxy": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/spy_us_daily.csv",
+    "data/cache/spy_us_daily.provenance.json"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: no cached series for 'ISUS' under ('_ohlcv.csv', '_daily.csv')"
+  },
+  "tests/test_cl279_money_path_source.py::test_the_held_book_report_names_each_members_file": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/",
+    "data/tester/"
+   ],
+   "reason": "without live content it reads FAILED: assert ([])"
+  },
+  "tests/test_cl279_money_path_source.py::test_the_live_cache_reads_one_series_per_instrument_and_the_kept_stems_are_byte_identical": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/",
+    "data/cache",
+    "data/tester/registry.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: assert 0 >= 1 + where 0 = len({})"
+  },
+  "tests/test_cl577_rule_programme.py::test_scope_is_the_admitted_cells[nr7_close-SPY.US-1d-True]": {
+   "basis": "read",
+   "reads": [
+    "data/cache/catalogue_us_listing.json"
+   ],
+   "reason": "F142 (cluster owner; declared by F118, 2026-11-09, session adaptive-apex-oneclick-prod-21, on amos-assistant's word): without live content it FAILS: adaptive_apex/series/range_input.py reads the US listing record data/cache/catalogue_us_listing.json (written by scripts/fetch_us_listing_venues.py), untracked, so SPY.US reads 'no listing record' and the cell is out of scope (hermetic lane of promotion 694423ee; reproduced in a worktree at 82d9c8cd)"
+  },
+  "tests/test_claude_md_makes_no_stale_claims.py::test_a_every_file_path_mentioned_exists": {
+   "basis": "read",
+   "reads": [
+    "data/ (the live paths CLAUDE.md names, e.g. data/alerts/outbox.jsonl)"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: CLAUDE.md names paths that do not exist: data/alerts/outbox.jsonl, data/forward/lesson_resolutions.jsonl, data/health/full_a"
+  },
+  "tests/test_cost_abstain.py::test_every_shipped_row_answers_r6_exactly_when_it_has_a_width": {
+   "basis": "measured",
+   "reads": [
+    "data/health/per_instrument_cost.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no per-instrument cost store on this machine"
+  },
+  "tests/test_cost_band_registration.py::test_addendum_370s_bound_is_refuted_on_its_own_figures_and_across_runs": {
+   "basis": "measured",
+   "reads": [
+    "data/health/impact_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'data/health/impact_measurements.jsonl'"
+  },
+  "tests/test_cost_band_registration.py::test_impact_is_SIZE_STRUCTURED_in_the_record_so_a_scalar_cannot_carry_it": {
+   "basis": "measured",
+   "reads": [
+    "data/health/impact_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no impact measurements in this environment"
+  },
+  "tests/test_cost_band_registration.py::test_the_impact_band_rests_on_the_SAMPLED_measurement_not_a_single_walk": {
+   "basis": "read",
+   "reads": [
+    "data/health/impact_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'data/health/impact_measurements.jsonl'"
+  },
+  "tests/test_cost_band_registration.py::test_the_sqrt_law_the_point_uses_is_outside_its_validated_domain_here": {
+   "basis": "measured",
+   "reads": [
+    "data/health/impact_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no impact measurements in this environment"
+  },
+  "tests/test_cost_band_registration.py::test_the_two_runs_disagree_at_the_SAME_size_which_is_why_it_stays_provisional": {
+   "basis": "measured",
+   "reads": [
+    "data/health/impact_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no impact measurements in this environment"
+  },
+  "tests/test_cost_block_symbol_namespace.py::test_the_two_routes_together_span_the_whole_published_block_set": {
+   "basis": "measured",
+   "reads": [
+    "data/health/per_instrument_cost.jsonl",
+    "data/prospecting/instrument_universe_discovered.yaml",
+    "data/prospecting/instrument_universe_synced.yaml",
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-"
+  },
+  "tests/test_cost_coverage.py::test_the_gap_is_reported_by_asset_class_so_it_can_be_ordered": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads SKIPPED: no targeting table on this machine"
+  },
+  "tests/test_cost_coverage.py::test_the_targeted_and_registered_universes_are_DISJOINT": {
+   "basis": "read",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads SKIPPED: no targeting table on this machine"
+  },
+  "tests/test_cost_coverage.py::test_zero_of_the_targeted_rows_is_priceable_and_the_line_says_so": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads SKIPPED: no targeting table on this machine"
+  },
+  "tests/test_cost_dial.py::test_resolve_book_splits_the_live_registry_rows_honestly": {
+   "basis": "measured",
+   "reads": [
+    "data/tester/registry.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-Adaptive-Apex-On"
+  },
+  "tests/test_cost_registry_corrections.py::test_the_ladder_rung_measured_later_is_declared_not_applied_to_v1": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert 'outside' in 'DECLARED rung 40.0 bps, not a measurement: no measured rung as of 2026-10-09 (no measured rung for krak"
+  },
+  "tests/test_cost_registry_fx_conformance.py::test_a_single_window_registration_is_REFUSED": {
+   "basis": "measured",
+   "reads": [
+    "data/health/ibkr_quote_spreads.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no quote-spread store in this environment"
+  },
+  "tests/test_cost_registry_fx_conformance.py::test_the_registered_figure_is_what_the_window_module_computes": {
+   "basis": "measured",
+   "reads": [
+    "data/health/ibkr_quote_spreads.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no quote-spread store in this environment"
+  },
+  "tests/test_cost_surface.py::test_the_live_rung_agrees_with_the_registered_commission": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no measured rung on this machine"
+  },
+  "tests/test_creation_cost_block_as_of.py::test_a_date_is_the_baseline_and_loads_the_published_blocks": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError on data/prospecting/targeting_table.json, a live store since it left git on 2026-10-12 (F58 / CL-167); measured 2026-10-27 (CL-411, F106) in both of two sealed hermetic samples, passed in the live tree"
+  },
+  "tests/test_creation_cost_block_as_of.py::test_every_run_on_shape_the_loop_can_pass_loads_without_error": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError on data/prospecting/targeting_table.json, a live store since it left git on 2026-10-12 (F58 / CL-167); measured 2026-10-27 (CL-411, F106) in both of two sealed hermetic samples, passed in the live tree"
+  },
+  "tests/test_creation_cost_block_as_of.py::test_the_sentinel_is_never_returned_as_an_instrument_for_any_shape": {
+   "basis": "measured",
+   "reads": [
+    "data/health/per_instrument_cost.jsonl",
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: sentinel present for '2026-10-03' assert '__error__' not in {'__error__': {'reason': \"FileNotFoundError: [Errno 2] No such f"
+  },
+  "tests/test_creation_reads_cost_block.py::test_a_measured_instrument_resolves_DEARER_than_the_flat_constant": {
+   "basis": "measured",
+   "reads": [
+    "data/health/per_instrument_cost.jsonl",
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads SKIPPED: no measured blocks in this environment"
+  },
+  "tests/test_creation_reads_cost_block.py::test_the_error_sentinel_can_never_be_read_as_an_instrument": {
+   "basis": "measured",
+   "reads": [
+    "data/health/per_instrument_cost.jsonl",
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: assert '__error__' not in {'__error__': {'reason': \"FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\\\\\Users\\\\\\\\info\\\\\\\\AppData\\"
+  },
+  "tests/test_creation_reads_cost_block.py::test_the_loader_actually_loads_and_reports_no_error": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError on data/prospecting/targeting_table.json, a live store since it left git on 2026-10-12 (F58 / CL-167); measured 2026-10-27 (CL-411, F106) in both of two sealed hermetic samples, passed in the live tree"
+  },
+  "tests/test_creation_universe_bridge.py::test_q1c2_fires_on_the_real_repo_until_the_first_sync_runs": {
+   "basis": "measured",
+   "reads": [
+    "data/health/",
+    "data/prospecting/"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert 'SKIPPED' in ('GREEN', 'RED') + where 'SKIPPED' = MonitorResult(qid='Q1.C2', outcome='SKIPPED', detail='UNMEASURED \u2014 "
+  },
+  "tests/test_data_need.py::test_a_state_is_never_invented": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/",
+    "data/cache"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: the live cache should hold sidecars assert []"
+  },
+  "tests/test_data_need.py::test_the_live_cache_carries_short_and_unreadable_rows": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/",
+    "data/cache"
+   ],
+   "reason": "without live content it reads FAILED: assert 0 > 0"
+  },
+  "tests/test_data_profile.py::test_most_but_not_all_synced_rows_have_a_sidecar": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/",
+    "data/cache/splits/",
+    "data/cache/binance_ohlcv/",
+    "data/cache/presample/",
+    "data/cache/fx_candles/",
+    "data/cache"
+   ],
+   "reason": "without live content it reads SKIPPED: no synced universe or cache in this environment"
+  },
+  "tests/test_data_profile.py::test_the_synced_universe_carries_no_profile_today": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/instrument_universe_synced.yaml"
+   ],
+   "reason": "without live content it reads SKIPPED: no synced universe in this environment"
+  },
+  "tests/test_f02_wiring.py::test_the_seam_guard_refuses_a_unit_change_and_not_an_ordinary_series": {
+   "basis": "read",
+   "reads": [
+    "data/cache/"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert 'MXNZAR.FOREX' in {}"
+  },
+  "tests/test_f40_cross_asset_scales.py::test_on_the_real_panel_no_term_is_a_step_or_a_constant_any_more": {
+   "basis": "measured",
+   "reads": [
+    "data/loop_state/cross_asset_panel.json"
+   ],
+   "reason": "without live content it reads SKIPPED: live PANEL-I1 not on this machine"
+  },
+  "tests/test_f43_trusted_prefix.py::test_the_live_cache_excludes_at_most_one_bar_anywhere": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/",
+    "data/cache"
+   ],
+   "reason": "without live content it reads SKIPPED: data/cache is gitignored and disposable"
+  },
+  "tests/test_f43_trusted_prefix.py::test_the_resolver_names_the_file_get_bars_actually_reads": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/amd_us_daily.csv",
+    "data/cache/btc-usd_cc_15m.csv",
+    "data/cache/btc-usd_cc_1h.csv",
+    "data/cache/btc-usd_cc_daily.csv"
+   ],
+   "reason": "without live content it reads SKIPPED: data/cache is gitignored and disposable (addendum 132); skipped by absence only"
+  },
+  "tests/test_f47_held_book_series.py::test_no_member_already_in_the_book_moves": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/",
+    "data/tester/",
+    "data/cache/chrw_us_dailytests/test_data_profile.py::test_most_but_not_all_synced_rows_have_a_sidecar (call)\tdata/cache/atlky_us_1h.provenance.json"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-Adaptive-Apex-On"
+  },
+  "tests/test_f47_held_book_series.py::test_the_live_book_admits_every_declared_cached_member": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/",
+    "data/tester/"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-Adaptive-Apex-On"
+  },
+  "tests/test_f55_order_admission.py::test_the_live_store_holds_one_live_order_per_condition": {
+   "basis": "measured",
+   "reads": [
+    "data/health/work_orders.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-Adaptive-Apex-On"
+  },
+  "tests/test_f58_live_stores.py::test_the_estates_default_monitor_keeps_its_baseline_out_of_the_tree": {
+   "basis": "measured",
+   "reads": [
+    "the LIVE tree's git common dir (live_stores.home, via architecture.AppendOnlyMonitor)"
+   ],
+   "reason": "outside the live tree it reads FAILED: an estate copy keeps its append-only baseline in its own tree by design (AppendOnlyMonitor._out_of_tree_baseline returns None when live_stores.is_live_tree is False), so the baseline is not under the copy's git dir. Measured 2026-10-27 (CL-411, F106) once the sealed hermetic export carried its own history; before that it passed VACUOUSLY there (no .git: an empty common dir made the export root itself the prefix). In the sealed live lane it FAILS (measured twice at the proof commit d9e2930f): that lane's stamp names the live tree, so the monitor puts its baseline under the LIVE git dir while the test asks the export's. It passes only in the working tree itself; stated, not fixed here"
+  },
+  "tests/test_fee_ladder.py::test_a_calendar_a_year_ahead_still_reads_the_fallback": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'data/health\\\\venue_fee_measurements.jsonl'"
+  },
+  "tests/test_fee_ladder.py::test_a_ladder_disagreeing_with_a_measured_fee_raises_addendum_360s_shape": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: Failed: DID NOT RAISE <class 'adaptive_apex.execution.fee_ladder.LadderContradiction'>"
+  },
+  "tests/test_fee_ladder.py::test_a_same_day_measurement_is_a_point_because_the_venue_said_so": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert 'declared' == 'measured' #x1B[0m#x1B[91m- measured#x1B[39;49;00m#x1B[90m#x1B[39;49;00m #x1B[92m+ declared#x1B[39;49;0"
+  },
+  "tests/test_fee_ladder.py::test_inside_the_window_the_bound_is_the_ladders_own_and_is_one_sided": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: ValueError: max() iterable argument is empty"
+  },
+  "tests/test_fee_ladder.py::test_no_measurement_at_all_is_declared_and_says_which_earliest_exists": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert 'declared' == 'measured' #x1B[0m#x1B[91m- measured#x1B[39;49;00m#x1B[90m#x1B[39;49;00m #x1B[92m+ declared#x1B[39;49;0"
+  },
+  "tests/test_fee_ladder.py::test_no_worst_case_moves_while_the_rung_is_the_ceiling": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: ValueError: max() iterable argument is empty"
+  },
+  "tests/test_fee_ladder.py::test_past_the_window_it_falls_back_and_NAMES_the_fallback": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: ValueError: max() iterable argument is empty"
+  },
+  "tests/test_fee_ladder.py::test_the_committed_ladder_matches_the_venues_own_response": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: the 2026-09-26 BTC-USD TradeVolume row is the ladder's source assert []"
+  },
+  "tests/test_fee_ladder.py::test_the_fixed_date_the_test_first_used_goes_red_once_the_ledger_catches_up": {
+   "basis": "read",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'data/health\\\\venue_fee_measurements.jsonl'"
+  },
+  "tests/test_fee_ladder.py::test_the_laddered_pairs_come_from_the_ledger_not_a_list": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert ('kraken', 'BTC-USD', 'retail_spot') in []"
+  },
+  "tests/test_fee_ladder.py::test_the_past_the_window_date_is_one_day_past_the_newest_measurements_window": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'data/health\\\\venue_fee_measurements.jsonl'"
+  },
+  "tests/test_fee_ladder.py::test_the_tier_line_appears_in_the_summary_and_the_raw_line_is_qualified": {
+   "basis": "measured",
+   "reads": [
+    "data/health/venue_fee_measurements.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert 'TIER (measured)' in 'BTC-USD/kraken @ USD 1,000 BUY: 80.00 +/- 2.26 bps [77.74, 82.26]\\n schedule KRAKEN_BTC_USD_SPO"
+  },
+  "tests/test_frozen_stores.py::test_the_emitter_reads_nothing_of_data_past_the_freeze": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_fx_per_pair_cost.py::test_a_priced_fx_block_yields_a_band_so_R6_can_abstain": {
+   "basis": "measured",
+   "reads": [
+    "data/health/per_instrument_cost.jsonl",
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads SKIPPED: no priced fx block on this machine"
+  },
+  "tests/test_fx_per_pair_cost.py::test_an_fx_failure_does_not_cost_the_crypto_blocks": {
+   "basis": "measured",
+   "reads": [
+    "data/health/per_instrument_cost.jsonl",
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: no non-fx block to protect: the relation is vacuous assert {}"
+  },
+  "tests/test_fx_per_pair_cost.py::test_an_unidentified_pair_carries_no_cost_and_says_why": {
+   "basis": "measured",
+   "reads": [
+    "data/health/per_instrument_cost.jsonl",
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads SKIPPED: no fx cost blocks on this machine"
+  },
+  "tests/test_fx_per_pair_cost.py::test_the_judge_reads_a_per_pair_fx_cost_and_not_the_class_constant": {
+   "basis": "read",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-"
+  },
+  "tests/test_fx_per_pair_cost.py::test_the_measurement_publishes_a_figure_only_where_roll_identifies": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/audjpy_forex_15m.csv",
+    "data/cache/eurusd_forex_15m.csv",
+    "data/cache/usdjpy_forex_15m.csv",
+    "data/cache/usdmxn_forex_15m.csv"
+   ],
+   "reason": "without live content it reads SKIPPED: the fx 15m cache is not present on this machine"
+  },
+  "tests/test_fx_per_pair_cost.py::test_the_measurement_refuses_to_read_the_future": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/eurusd_forex_15m.csv"
+   ],
+   "reason": "without live content it reads SKIPPED: no cached EURUSD series"
+  },
+  "tests/test_fx_per_pair_cost.py::test_the_measurement_threads_its_date_and_reads_no_clock": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/eurusd_forex_15m.csv"
+   ],
+   "reason": "without live content it reads SKIPPED: no cached EURUSD series"
+  },
+  "tests/test_health_baseline_integrity.py::test_the_live_baselines_hold_only_observations_of_the_estate": {
+   "basis": "measured",
+   "reads": [
+    "data/health/",
+    "data/tester/",
+    "data/compliance/review_queue.jsonl",
+    "data/prospecting",
+    "data/prospecting/fabric_ledger.jsonl",
+    "data/trials/kc4_pool.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-Adaptive-Apex-On"
+  },
+  "tests/test_health_false_alarms.py::test_the_fault_log_is_on_the_h63_ledger_and_the_self_detected_one_is_not": {
+   "basis": "measured",
+   "reads": [
+    "data/health/external_discoveries.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-Adaptive-Apex-On"
+  },
+  "tests/test_health_grounded_live.py::test_the_nightly_grounds_the_live_emitters_not_a_constant": {
+   "basis": "measured",
+   "reads": [
+    "data/loop_state/bg_passes.jsonl",
+    "data/prospecting/screen_buckets.json",
+    "data/tester/registry.jsonl",
+    "data/trials/kc4_pool.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert {'creation.pa...ter.registry'} == {'creation.pa...ter.registry'} Extra items in the right set: #x1B[0m#x1B[33m'#x1B[3"
+  },
+  "tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other": {
+   "basis": "measured",
+   "reads": [
+    "data/",
+    "data/governance/register_snapshots/",
+    "data/health/",
+    "data/governance/",
+    "data/compliance/dossiers",
+    "data/live/locks"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert 'data/loop_state/bg_predictions.jsonl' in {'data/loop_state/bg_data_gate.json': ['scripts/loop_background.py'], 'data"
+  },
+  "tests/test_health_mechanical_checkers.py::test_real_store_resolver_grounds_a_true_screening_claim": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/screen_buckets.json"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert 'RED' == 'GREEN' #x1B[0m#x1B[91m- GREEN#x1B[39;49;00m#x1B[90m#x1B[39;49;00m #x1B[92m+ RED#x1B[39;49;00m#x1B[90m#x1B[3"
+  },
+  "tests/test_health_monitors.py::test_absent_store_monitor_judges_the_absence": {
+   "basis": "measured",
+   "reads": [
+    "data/forward/fills_unattributed.jsonl",
+    "data/tester/t2_status.json"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert ('SKIPPED' == 'GREEN' #x1B[0m#x1B[91m- GREEN#x1B[39;49;00m#x1B[90m#x1B[39;49;00m #x1B[92m+ SKIPPED#x1B[39;49;00m#x1B["
+  },
+  "tests/test_health_monitors.py::test_alive_monitors_record_into_measuring_baselines": {
+   "basis": "read",
+   "reads": [
+    "data/health/screen_buckets.json"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert 'recorded' in 'UNMEASURED \u2014 waiting on: screen_buckets' + where 'UNMEASURED \u2014 waiting on: screen_buckets' = MonitorRe"
+  },
+  "tests/test_health_monitors.py::test_condition_stamps_monitor_reads_real_targeting_rows": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert 'SKIPPED' in ('GREEN', 'RED') + where 'SKIPPED' = MonitorResult(qid='Q14.C1', outcome='SKIPPED', detail='UNMEASURED \u2014"
+  },
+  "tests/test_health_monitors.py::test_every_waiting_monitor_names_its_input": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/",
+    "data/tester/",
+    "data/loop_state/",
+    "data/forward/",
+    "data/",
+    "data/compliance/review_queue.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: Q41.C1 skipped without naming its input: 10 construction cases: all agree with the ruled table; the verdict ledger is absent"
+  },
+  "tests/test_health_monitors.py::test_harness_self_check_reads_its_own_ladder": {
+   "basis": "measured",
+   "reads": [
+    "data/health/"
+   ],
+   "reason": "without live content it reads FAILED: assert 'SKIPPED' in ('GREEN', 'AMBER', 'RED') + where 'SKIPPED' = MonitorResult(qid='Q50.C1', outcome='SKIPPED', detail=\"UNMEASURED \u2014 waitin"
+  },
+  "tests/test_health_monitors.py::test_run_all_no_unnamed_skips_and_real_evaluation_happens": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/",
+    "data/tester/",
+    "data/loop_state/",
+    "data/forward/",
+    "data/",
+    "data/compliance/review_queue.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: ['Q41.C1'] assert 1 == 0"
+  },
+  "tests/test_health_monitors.py::test_screen_gate_monitor_checks_validity_windows": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/screen_buckets.json"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert 'SKIPPED' in ('GREEN', 'AMBER', 'RED') + where 'SKIPPED' = MonitorResult(qid='Q2.C1', outcome='SKIPPED', detail='UNME"
+  },
+  "tests/test_health_monitors.py::test_trial_registry_monitor_evaluates_the_real_kc4_pool": {
+   "basis": "measured",
+   "reads": [
+    "data/trials/kc4_pool.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert 'SKIPPED' in ('GREEN', 'RED') + where 'SKIPPED' = MonitorResult(qid='Q23.C1', outcome='SKIPPED', detail='UNMEASURED \u2014"
+  },
+  "tests/test_health_second_sweep.py::test_second_sweep_raises_real_evaluation_count": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/",
+    "data/tester/",
+    "data/loop_state/",
+    "data/forward/",
+    "data/",
+    "data/compliance/review_queue.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: assert 1 == 0"
+  },
+  "tests/test_health_third_sweep.py::test_all_200_evaluate_on_the_real_repo": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/",
+    "data/tester/",
+    "data/health/",
+    "data/loop_state/",
+    "data/forward/",
+    "data/"
+   ],
+   "reason": "without live content it reads FAILED: assert 1 == 0"
+  },
+  "tests/test_health_third_sweep.py::test_t2_not_reached_verdict_from_real_repo": {
+   "basis": "measured",
+   "reads": [
+    "data/forward/fills_unattributed.jsonl",
+    "data/tester/t2_status.json"
+   ],
+   "reason": "without live content it reads FAILED: assert (None is False)"
+  },
+  "tests/test_health_write_boundary.py::test_reading_the_live_store_is_allowed": {
+   "basis": "measured",
+   "reads": [
+    "data/health/authority_ladder.json"
+   ],
+   "reason": "without live content it reads SKIPPED: no live ladder on this machine"
+  },
+  "tests/test_held_book.py::test_replay_reproduces_the_measurement_scripts_net_for_a_real_strategy": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/",
+    "data/tester/t0_frozen.jsonl"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-Adaptive-Apex-On"
+  },
+  "tests/test_held_book.py::test_the_live_held_book_loads_and_names_what_it_excluded": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/",
+    "data/tester/"
+   ],
+   "reason": "without live content it reads FAILED: assert 0 >= 8"
+  },
+  "tests/test_hold_selection.py::test_the_live_pass_ledger_holds_every_hold_pass_written_before_this_fold": {
+   "basis": "read",
+   "reads": [
+    "data/loop_state/bg_passes.jsonl",
+    "data/prospecting/universe_u-*.json"
+   ],
+   "reason": "without live content it reads SKIPPED: no live pass ledger in this tree (CL-481, session adaptive-apex-oneclick-prod-8a, 2026-11-02)"
+  },
+  "tests/test_hunt_floor_interval_aware.py::test_the_fix_EXCLUDES_a_large_share_of_what_the_bare_floor_admitted": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/",
+    "data/cache"
+   ],
+   "reason": "without live content it reads SKIPPED: too few cached 15m series in this environment"
+  },
+  "tests/test_hunt_floor_interval_aware.py::test_the_six_majors_are_ADMITTED_at_15m[ADA]": {
+   "basis": "measured",
+   "reads": [
+    "data/cache",
+    "data/cache/ada-*_15m.csv",
+    "data/cache/ada-usd_cc_15m.csv"
+   ],
+   "reason": "without live content it reads SKIPPED: no cached 15m series for ADA in this environment"
+  },
+  "tests/test_hunt_floor_interval_aware.py::test_the_six_majors_are_ADMITTED_at_15m[BTC]": {
+   "basis": "measured",
+   "reads": [
+    "data/cache",
+    "data/cache/btc-usd_cc_15m.csv"
+   ],
+   "reason": "without live content it reads SKIPPED: no cached 15m series for BTC in this environment"
+  },
+  "tests/test_hunt_floor_interval_aware.py::test_the_six_majors_are_ADMITTED_at_15m[ETH]": {
+   "basis": "measured",
+   "reads": [
+    "data/cache",
+    "data/cache/eth-*_15m.csv",
+    "data/cache/eth-usd_cc_15m.csv"
+   ],
+   "reason": "without live content it reads SKIPPED: no cached 15m series for ETH in this environment"
+  },
+  "tests/test_hunt_floor_interval_aware.py::test_the_six_majors_are_ADMITTED_at_15m[LINK]": {
+   "basis": "measured",
+   "reads": [
+    "data/cache",
+    "data/cache/link-*_15m.csv",
+    "data/cache/link-usd_cc_15m.csv"
+   ],
+   "reason": "without live content it reads SKIPPED: no cached 15m series for LINK in this environment"
+  },
+  "tests/test_hunt_floor_interval_aware.py::test_the_six_majors_are_ADMITTED_at_15m[SOL]": {
+   "basis": "measured",
+   "reads": [
+    "data/cache",
+    "data/cache/sol-*_15m.csv",
+    "data/cache/sol-usd_cc_15m.csv"
+   ],
+   "reason": "without live content it reads SKIPPED: no cached 15m series for SOL in this environment"
+  },
+  "tests/test_hunt_floor_interval_aware.py::test_the_six_majors_are_ADMITTED_at_15m[XRP]": {
+   "basis": "measured",
+   "reads": [
+    "data/cache",
+    "data/cache/xrp-*_15m.csv",
+    "data/cache/xrp-usd_cc_15m.csv"
+   ],
+   "reason": "without live content it reads SKIPPED: no cached 15m series for XRP in this environment"
+  },
+  "tests/test_kraken_listing_feed.py::test_first_contact_with_cached_real_payload_when_present": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/kraken_asset_pairs.json"
+   ],
+   "reason": "without live content it reads SKIPPED: no cached Kraken payload yet (feed not run live)"
+  },
+  "tests/test_l_emitter.py::test_emits_exactly_the_eleven_keys_plus_meta": {
+   "basis": "measured",
+   "reads": [
+    "data/health/",
+    "data/tester/",
+    "data/loop_state/",
+    "data/prospecting/",
+    "data/forward/",
+    "data/compliance/dossiers"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert {'alive', 'ap...changes', ...} == {'alive', 'al...'attest', ...} Extra items in the right set: #x1B[0m#x1B[33m'#x1B[3"
+  },
+  "tests/test_l_emitter.py::test_joints_median_is_derived_not_invented": {
+   "basis": "measured",
+   "reads": [
+    "data/health/",
+    "data/tester/",
+    "data/loop_state/",
+    "data/prospecting/",
+    "data/forward/",
+    "data/compliance/dossiers"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: Look \u2192 Make neither shows a derived median nor gates honestly assert ('no cadence' in 'store absent \u2014 not reporting' or 'not"
+  },
+  "tests/test_l_emitter.py::test_write_is_atomic_and_valid_json": {
+   "basis": "measured",
+   "reads": [
+    "data/health/",
+    "data/tester/",
+    "data/loop_state/",
+    "data/prospecting/",
+    "data/forward/",
+    "data/compliance/dossiers"
+   ],
+   "reason": "without live content it reads FAILED: AssertionError: assert {'alive', 'ap...changes', ...} == {'alive', 'al...'attest', ...} Extra items in the right set: #x1B[0m#x1B[33m'#x1B[3"
+  },
+  "tests/test_l_emitter_chaos.py::test_all_stores_dead_is_still_an_honest_emit": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_l_emitter_chaos.py::test_every_builder_key_declares_its_sources": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_l_emitter_lessons.py::test_lessons_on_the_live_emit_with_declared_sources": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_l_emitter_ui_keys.py::test_meta_carries_the_cycle_that_left_asof": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_l_metamorphic.py::test_a_loop_writing_between_the_two_builds_cannot_move_a_key": {
+   "basis": "read",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None without the charter sibling (no contract version). CL-587 (F118, session A7, 2026-11-17): it no longer reads or writes data/health/watcher_cadence.jsonl; its perturbation goes to a cadence store of the test's own under tmp_path, so the only live input left is the charter"
+  },
+  "tests/test_l_metamorphic.py::test_cl587_plant_without_the_freeze_the_same_write_moves_alive": {
+   "basis": "read",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None without the charter sibling (no contract version); CL-587's plant for the test above, on the same estate of its own (session A7, 2026-11-17, read from the test's code)"
+  },
+  "tests/test_l_metamorphic.py::test_one_extra_fill_moves_exactly_fills_and_recon": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_opportunity_disposition.py::test_all_twenty_two_ruled_opportunities_are_traced": {
+   "basis": "measured",
+   "reads": [
+    "data/health/opportunity_traces.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no opportunity records in this environment"
+  },
+  "tests/test_opportunity_disposition.py::test_the_frozen_history_names_the_two_that_fell_out_of_the_table": {
+   "basis": "measured",
+   "reads": [
+    "data/health/opportunity_traces.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no replay traces in this environment"
+  },
+  "tests/test_opportunity_disposition.py::test_the_live_replay_still_supports_g03s_conclusion": {
+   "basis": "measured",
+   "reads": [
+    "data/health/opportunity_traces.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no replay traces in this environment"
+  },
+  "tests/test_opportunity_disposition.py::test_the_replay_g03_measured_shows_fifteen_at_detection_not_twenty_two": {
+   "basis": "measured",
+   "reads": [
+    "data/health/opportunity_traces.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no replay traces in this environment"
+  },
+  "tests/test_overlay_adoption_2026_09_03.py::test_the_live_table_carries_stamps_without_ranking_by_them": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-Adaptive-Apex-On"
+  },
+  "tests/test_pending_expiry.py::test_every_carried_decision_in_the_live_state_was_handled_by_the_guards_own_rule": {
+   "basis": "read",
+   "reads": [
+    "data/tester/t1_state.jsonl",
+    "data/tester/registry.jsonl",
+    "data/cache/"
+   ],
+   "reason": "without live content it reads SKIPPED: no t1 state on this machine (CL-412, 2026-10-27: replaces the fired tripwire test_gaps_longer_than_one_day_exist_although_none_has_carried_a_decision; reads are from the reader's own code, adaptive_apex/testing/pending_carry.py live_report)"
+  },
+  "tests/test_per_instrument_sample_dispersion.py::test_the_shipped_rows_show_the_samples_never_moved": {
+   "basis": "read",
+   "reads": [
+    "data/health/per_instrument_cost.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no per-instrument cost store on this machine"
+  },
+  "tests/test_plan_projection.py::test_the_emit_carries_plan_with_declared_sources": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_pool_witness.py::test_the_marker_is_a_token_and_the_live_pool_carries_none_of_it": {
+   "basis": "measured",
+   "reads": [
+    "data/trials/kc4_pool.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no live pool in this checkout"
+  },
+  "tests/test_presence_records.py::test_the_live_targeting_table_carries_no_performance_ranking": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-Adaptive-Apex-On"
+  },
+  "tests/test_quote_windows.py::test_the_live_store_yields_exactly_the_registered_chfzar_windows": {
+   "basis": "measured",
+   "reads": [
+    "data/health/ibkr_quote_spreads.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no quote-spread store in this environment"
+  },
+  "tests/test_quote_windows.py::test_the_measurement_refutes_the_registered_v1_figure": {
+   "basis": "measured",
+   "reads": [
+    "data/health/ibkr_quote_spreads.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no quote-spread store in this environment"
+  },
+  "tests/test_roll_identification.py::test_the_live_fx_universe_discriminates_on_real_series": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/"
+   ],
+   "reason": "without live content it reads SKIPPED: the fx 15m cache is not present on this machine"
+  },
+  "tests/test_series_freshness.py::test_the_scan_finds_the_estates_own_stale_series": {
+   "basis": "measured",
+   "reads": [
+    "data/cache/",
+    "data/cache"
+   ],
+   "reason": "without live content it reads SKIPPED: no cache sidecars present in this environment"
+  },
+  "tests/test_stopout_distance.py::test_stopouts_in_the_slice_with_sources_and_on_the_live_emit": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_tester_asset_access.py::test_end_to_end_intraday_crypto_through_t0_and_t1": {
+   "basis": "read",
+   "reads": [
+    "data/cache/"
+   ],
+   "reason": "without live content it reads SKIPPED: no Binance 1h cache on this machine \u2014 e2e path verified live per addendum 182"
+  },
+  "tests/test_universe_departures.py::test_the_live_ledger_has_never_recorded_a_departure": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/",
+    "data/prospecting"
+   ],
+   "reason": "without live content it reads SKIPPED: no snapshot history in this environment"
+  },
+  "tests/test_zero_impact_ceiling.py::test_a_non_positive_size_is_refused": {
+   "basis": "measured",
+   "reads": [
+    "data/health/impact_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no impact measurement store in this environment"
+  },
+  "tests/test_zero_impact_ceiling.py::test_the_CONFIG_placeholder_notional_is_also_OUTSIDE_the_bound": {
+   "basis": "measured",
+   "reads": [
+    "data/health/impact_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no impact measurement store in this environment"
+  },
+  "tests/test_zero_impact_ceiling.py::test_the_PILOT_CEILING_is_OUTSIDE_the_bound_which_refutes_a_blanket_zero": {
+   "basis": "measured",
+   "reads": [
+    "data/health/impact_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no impact measurement store in this environment"
+  },
+  "tests/test_zero_impact_ceiling.py::test_the_basis_NAMES_the_day_and_instrument_of_the_worst_observation": {
+   "basis": "measured",
+   "reads": [
+    "data/health/impact_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no impact measurement store in this environment"
+  },
+  "tests/test_zero_impact_ceiling.py::test_the_basis_states_the_SPREAD_so_the_variability_is_visible": {
+   "basis": "measured",
+   "reads": [
+    "data/health/impact_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no impact measurement store in this environment"
+  },
+  "tests/test_zero_impact_ceiling.py::test_the_ratified_order_size_is_INSIDE_the_bound": {
+   "basis": "measured",
+   "reads": [
+    "data/health/impact_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no impact measurement store in this environment"
+  },
+  "tests/test_zero_impact_ceiling.py::test_the_verdict_carries_the_MARGIN_and_not_just_a_boolean": {
+   "basis": "measured",
+   "reads": [
+    "data/health/impact_measurements.jsonl"
+   ],
+   "reason": "without live content it reads SKIPPED: no impact measurement store in this environment"
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "R24": {
+  "green": [
+   "I1-I4 as built: 3 fixed seeds x 30 worlds, every world"
+  ],
+  "red": [
+   "--plant-mixin-horizon: the node_exporter mixin's own horizons (24 h warning, 4 h critical) in place of 7 days and 24 h (I1)",
+   "RETIRED after run 2: --plant-window-6h (the mixin's 6 h window, I3) did not fire once the envelope was built; the envelope, not the window, quiets churn",
+   "RETIRED after run 3: --plant-no-gate (Red Hat 1632762's defect, I4) did not fire: a fit that sees the cleanup's jump turns upward at once, so the gate is kept for S1's form (a disk above 40 % never pages) and is NOT shown load-bearing here",
+   "--plant-no-envelope: the first build, a fit of the raw samples over 3 h or more with no churn depth (I3 or I2), added after run 1 found it RED"
+  ],
+  "same_path": "the shipped health/disk_watch.assess on rows shaped as observe writes them; each plant changes module constants only",
+  "seeds": {
+   "fixed": [
+    20261113,
+    717,
+    182
+   ],
+   "fresh": "--seed, the run day"
+  }
+ },
+ "failing_worlds": [],
+ "fill_lead_h_min": 110.19999999999999,
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true
+ },
+ "plant": null,
+ "seconds": 7.0,
+ "seeds": [
+  20261113,
+  717,
+  182
+ ],
+ "worlds": 30
+}

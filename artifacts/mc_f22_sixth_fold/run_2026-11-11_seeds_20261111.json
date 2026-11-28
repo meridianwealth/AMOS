@@ -1,0 +1,179 @@
+{
+ "verdict": "GREEN",
+ "invariant_fails": {
+  "I1": 0,
+  "I2": 0,
+  "I3": 0,
+  "I4": 0,
+  "I5": 0,
+  "I6": 0
+ },
+ "seeds": [
+  20261111
+ ],
+ "tally": {
+  "20261111": {
+   "A546": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 19,
+    "planted": 19
+   },
+   "A644": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 24,
+    "planted": 24
+   },
+   "A659": {
+    "worlds": 6,
+    "fold_green": 6,
+    "pre_red": 6,
+    "planted": 6
+   },
+   "A661": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 24,
+    "planted": 24
+   }
+  }
+ },
+ "r24": {
+  "red": [
+   "A546 pre-fold: an absent paper registry or T2 status reads as the count 0",
+   "A644 pre-fold: an injected git fault reads UNMEASURED with no cause, and an inherited GIT_DIR names a decoy repository's HEAD",
+   "A659 pre-fold: the freeze holds each store whole, plus a decoded copy per text open",
+   "A661 pre-fold: the driver leaves its loop scratch in the temp folder"
+  ],
+  "green": [
+   "A546 twin: present records, the empty registry a true 0",
+   "A644 twin: healthy repositories read their true verdict",
+   "A659 twin: LF stores read their first state through the freeze",
+   "A661 fold: no scratch left and the module restored, the run raising or not"
+  ],
+  "same_path": "each world runs the same module function twice, once from this tree and once from commit cfd9aad6's copy of the same file; the plant worlds differ from their twins only by the row's fault (an absent record, a git fault or decoy, a large store, a run's scratch)",
+  "seeds": {
+   "fixed": [
+    546,
+    644,
+    659,
+    661
+   ],
+   "fresh": "--seed N (the gate's run takes the run day's integer)"
+  }
+ },
+ "pre_fold": "cfd9aad6",
+ "a659_peaks": [
+  {
+   "mb": 11.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.215,
+   "pre_peak_over_size": 6.001
+  },
+  {
+   "mb": 18.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.131,
+   "pre_peak_over_size": 6.001
+  },
+  {
+   "mb": 18.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.131,
+   "pre_peak_over_size": 6.001
+  },
+  {
+   "mb": 35.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.068,
+   "pre_peak_over_size": 1.004
+  },
+  {
+   "mb": 20.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.118,
+   "pre_peak_over_size": 6.0
+  },
+  {
+   "mb": 10.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.237,
+   "pre_peak_over_size": 1.015
+  }
+ ],
+ "a644_modes": [
+  {
+   "mode": "git-error",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  },
+  {
+   "mode": "cannot-start",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not compare 3bb09bb..863f154 for ['f1.py:8', 'f0.py:2']"
+  },
+  {
+   "mode": "timeout",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  },
+  {
+   "mode": "timeout",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not compare c0f1024..685f9bc for ['f0.py:4', 'f1.py:3']"
+  },
+  {
+   "mode": "git-error",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  },
+  {
+   "mode": "timeout",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  },
+  {
+   "mode": "cannot-start",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  },
+  {
+   "mode": "timeout",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not compare 45865ff..203e6d3 for ['f0.py:7', 'f2.py:6', 'f3.py:8']"
+  },
+  {
+   "mode": "cannot-start",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  },
+  {
+   "mode": "cannot-start",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not compare 997b334..da222d3 for ['f0.py:7', 'f1.py:7', 'f2.py:1']"
+  },
+  {
+   "mode": "timeout",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  },
+  {
+   "mode": "cannot-start",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  }
+ ]
+}

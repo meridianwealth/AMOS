@@ -1,0 +1,84 @@
+{
+ "id": "LF09",
+ "name": "Paper fill realism & paper-to-live parity",
+ "lens": "Trading — execution",
+ "state": "ACTIVE",
+ "why": "Stage-1 is judged on paper. If paper fills are kinder than live fills, the milestone is reached on a fiction and fails at Stage-2.",
+ "prerequisite": "Paper engine, cost schedule (exist); live comparison (not available).",
+ "trigger": "Before paper results count toward S1-3; whenever cost schedules or order types change.",
+ "criteria_moved": [
+  "S1-3",
+  "S1-6"
+ ],
+ "expected_answer": "Per instrument/session: modelled vs realistic cost, slippage gap, parity ratio research→paper.",
+ "acceptance_check": "Independent re-pricing of a random sample; gap must sit inside an agreed tolerance or paper evidence is adjusted.",
+ "stop_rule": "Stop when the parity gap is known per instrument and applied to paper evidence.",
+ "spawns_toward": "LF01 timestamps, LF02 exits, LF16 live readiness.",
+ "questions": [
+  {
+   "id": "LF09.01",
+   "role": "Seed (open)",
+   "text": "Where does our paper trading assume a better fill, price or timing than a real broker would give us?"
+  },
+  {
+   "id": "LF09.02",
+   "role": "Alternate framing",
+   "text": "If we replayed every paper trade through the broker's real quotes, how many would change?"
+  },
+  {
+   "id": "LF09.03",
+   "role": "Alternate framing",
+   "text": "Which costs exist in live trading that paper trading never charges?"
+  },
+  {
+   "id": "LF09.04",
+   "role": "Probe (open)",
+   "text": "Are fills at mid, last, or the near side of the spread?"
+  },
+  {
+   "id": "LF09.05",
+   "role": "Probe (open)",
+   "text": "How are partial fills, no-fills and queue position modelled?"
+  },
+  {
+   "id": "LF09.06",
+   "role": "Probe (open)",
+   "text": "Are financing, swap, FX conversion and minimum-ticket costs charged?"
+  },
+  {
+   "id": "LF09.07",
+   "role": "Probe (open)",
+   "text": "Do fills happen at prices that were actually tradeable at that time and size?"
+  },
+  {
+   "id": "LF09.08",
+   "role": "Probe (open)",
+   "text": "How large is the gap between research, T0 and T1 results for the same signals?"
+  },
+  {
+   "id": "LF09.09",
+   "role": "Probe (open)",
+   "text": "How large is the drop from in-sample to walk-forward to paper for each strategy?"
+  },
+  {
+   "id": "LF09.10",
+   "role": "Probe (open)",
+   "text": "Are walk-forward windows chosen before seeing results?"
+  },
+  {
+   "id": "LF09.11",
+   "role": "Probe (open)",
+   "text": "Is any walk-forward or out-of-sample window reused after results were seen?"
+  },
+  {
+   "id": "LF09.12",
+   "role": "Probe (open)",
+   "text": "For each strategy, what share of the backtest edge survives into T0 and T1 paper?"
+  },
+  {
+   "id": "LF09.13",
+   "role": "Double-down (converge)",
+   "text": "Re-price a sample of paper fills against recorded bid/ask, spreads and realistic latency; measure the slippage gap per instrument and session."
+  }
+ ]
+}

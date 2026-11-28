@@ -1,0 +1,907 @@
+{
+ "basis": "daily returns since 2018-01-01, cross vs 1/USD-base legs; class by which lag correlates > 0.7 (a priori)",
+ "counts": {
+  "aligned": 68,
+  "early_by_1": 0,
+  "late_by_1": 32,
+  "unclear": 28
+ },
+ "crosses": [
+  {
+   "class": "aligned",
+   "lag0": 0.898,
+   "lag_minus1": -0.021,
+   "lag_plus1": 0.077,
+   "symbol": "AUDCAD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.998,
+   "lag_minus1": -0.046,
+   "lag_plus1": -0.044,
+   "symbol": "AUDCHF.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.6,
+   "lag_minus1": 0.082,
+   "lag_plus1": -0.073,
+   "symbol": "AUDEUR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.998,
+   "lag_minus1": -0.031,
+   "lag_plus1": -0.031,
+   "symbol": "AUDGBP.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 1.0,
+   "lag_minus1": -0.016,
+   "lag_plus1": -0.016,
+   "symbol": "AUDJPY.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.035,
+   "lag_minus1": -0.022,
+   "lag_plus1": 0.921,
+   "symbol": "AUDMXN.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.863,
+   "lag_minus1": -0.05,
+   "lag_plus1": 0.057,
+   "symbol": "AUDNOK.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.976,
+   "lag_minus1": -0.002,
+   "lag_plus1": -0.007,
+   "symbol": "AUDNZD.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.024,
+   "lag_minus1": 0.032,
+   "lag_plus1": 0.695,
+   "symbol": "AUDSEK.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.994,
+   "lag_minus1": 0.018,
+   "lag_plus1": 0.013,
+   "symbol": "AUDSGD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": -0.01,
+   "lag_minus1": -0.012,
+   "lag_plus1": 0.767,
+   "symbol": "AUDZAR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.992,
+   "lag_minus1": -0.016,
+   "lag_plus1": -0.02,
+   "symbol": "CADAUD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.999,
+   "lag_minus1": -0.056,
+   "lag_plus1": -0.056,
+   "symbol": "CADCHF.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.33,
+   "lag_minus1": 0.398,
+   "lag_plus1": -0.098,
+   "symbol": "CADEUR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.999,
+   "lag_minus1": -0.033,
+   "lag_plus1": -0.034,
+   "symbol": "CADGBP.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 1.0,
+   "lag_minus1": -0.044,
+   "lag_plus1": -0.044,
+   "symbol": "CADJPY.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.017,
+   "lag_minus1": 0.004,
+   "lag_plus1": 0.923,
+   "symbol": "CADMXN.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.885,
+   "lag_minus1": -0.012,
+   "lag_plus1": 0.076,
+   "symbol": "CADNOK.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.998,
+   "lag_minus1": -0.018,
+   "lag_plus1": -0.019,
+   "symbol": "CADNZD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.009,
+   "lag_minus1": 0.005,
+   "lag_plus1": 0.939,
+   "symbol": "CADSEK.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.036,
+   "lag_minus1": -0.065,
+   "lag_plus1": 0.926,
+   "symbol": "CADSGD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.018,
+   "lag_minus1": -0.006,
+   "lag_plus1": 0.945,
+   "symbol": "CADZAR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.996,
+   "lag_minus1": -0.042,
+   "lag_plus1": -0.043,
+   "symbol": "CHFAUD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.995,
+   "lag_minus1": -0.053,
+   "lag_plus1": -0.055,
+   "symbol": "CHFCAD.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.238,
+   "lag_minus1": 0.176,
+   "lag_plus1": 0.038,
+   "symbol": "CHFEUR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.995,
+   "lag_minus1": -0.013,
+   "lag_plus1": -0.015,
+   "symbol": "CHFGBP.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 1.0,
+   "lag_minus1": -0.044,
+   "lag_plus1": -0.045,
+   "symbol": "CHFJPY.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.044,
+   "lag_minus1": -0.022,
+   "lag_plus1": 0.903,
+   "symbol": "CHFMXN.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.92,
+   "lag_minus1": -0.038,
+   "lag_plus1": 0.027,
+   "symbol": "CHFNOK.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.99,
+   "lag_minus1": -0.052,
+   "lag_plus1": -0.047,
+   "symbol": "CHFNZD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": -0.011,
+   "lag_minus1": -0.001,
+   "lag_plus1": 0.931,
+   "symbol": "CHFSEK.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": -0.009,
+   "lag_minus1": -0.001,
+   "lag_plus1": 0.929,
+   "symbol": "CHFSGD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.007,
+   "lag_minus1": -0.013,
+   "lag_plus1": 0.934,
+   "symbol": "CHFZAR.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.59,
+   "lag_minus1": 0.089,
+   "lag_plus1": -0.065,
+   "symbol": "EURAUD.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.331,
+   "lag_minus1": 0.397,
+   "lag_plus1": -0.097,
+   "symbol": "EURCAD.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.246,
+   "lag_minus1": -0.012,
+   "lag_plus1": 0.224,
+   "symbol": "EURCHF.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": NaN,
+   "lag_minus1": NaN,
+   "lag_plus1": NaN,
+   "symbol": "EUREUR.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.444,
+   "lag_minus1": 0.133,
+   "lag_plus1": -0.023,
+   "symbol": "EURGBP.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.51,
+   "lag_minus1": 0.191,
+   "lag_plus1": -0.002,
+   "symbol": "EURJPY.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.171,
+   "lag_minus1": -0.058,
+   "lag_plus1": 0.641,
+   "symbol": "EURMXN.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.7,
+   "lag_minus1": -0.032,
+   "lag_plus1": -0.06,
+   "symbol": "EURNOK.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.57,
+   "lag_minus1": 0.063,
+   "lag_plus1": -0.049,
+   "symbol": "EURNZD.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.614,
+   "lag_minus1": -0.096,
+   "lag_plus1": -0.069,
+   "symbol": "EURSEK.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": -0.078,
+   "lag_minus1": 0.641,
+   "lag_plus1": -0.08,
+   "symbol": "EURSGD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.046,
+   "lag_minus1": -0.044,
+   "lag_plus1": 0.728,
+   "symbol": "EURZAR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.999,
+   "lag_minus1": -0.032,
+   "lag_plus1": -0.032,
+   "symbol": "GBPAUD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.998,
+   "lag_minus1": -0.037,
+   "lag_plus1": -0.036,
+   "symbol": "GBPCAD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.998,
+   "lag_minus1": -0.022,
+   "lag_plus1": -0.018,
+   "symbol": "GBPCHF.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.445,
+   "lag_minus1": 0.131,
+   "lag_plus1": -0.023,
+   "symbol": "GBPEUR.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": NaN,
+   "lag_minus1": NaN,
+   "lag_plus1": NaN,
+   "symbol": "GBPGBP.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 1.0,
+   "lag_minus1": 0.028,
+   "lag_plus1": 0.029,
+   "symbol": "GBPJPY.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.03,
+   "lag_minus1": -0.036,
+   "lag_plus1": 0.906,
+   "symbol": "GBPMXN.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.993,
+   "lag_minus1": -0.095,
+   "lag_plus1": -0.099,
+   "symbol": "GBPNOK.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.993,
+   "lag_minus1": -0.055,
+   "lag_plus1": -0.047,
+   "symbol": "GBPNZD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.997,
+   "lag_minus1": -0.06,
+   "lag_plus1": -0.061,
+   "symbol": "GBPSEK.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.044,
+   "lag_minus1": -0.009,
+   "lag_plus1": 0.933,
+   "symbol": "GBPSGD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.032,
+   "lag_minus1": -0.032,
+   "lag_plus1": 0.935,
+   "symbol": "GBPZAR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.884,
+   "lag_minus1": 0.005,
+   "lag_plus1": -0.015,
+   "symbol": "JPYAUD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.849,
+   "lag_minus1": -0.032,
+   "lag_plus1": -0.045,
+   "symbol": "JPYCAD.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.658,
+   "lag_minus1": -0.053,
+   "lag_plus1": -0.002,
+   "symbol": "JPYCHF.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.37,
+   "lag_minus1": 0.119,
+   "lag_plus1": -0.028,
+   "symbol": "JPYEUR.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.683,
+   "lag_minus1": 0.012,
+   "lag_plus1": 0.025,
+   "symbol": "JPYGBP.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.999,
+   "lag_minus1": -0.03,
+   "lag_plus1": -0.031,
+   "symbol": "JPYMXN.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.994,
+   "lag_minus1": -0.047,
+   "lag_plus1": -0.055,
+   "symbol": "JPYNOK.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.889,
+   "lag_minus1": -0.006,
+   "lag_plus1": -0.009,
+   "symbol": "JPYNZD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.996,
+   "lag_minus1": -0.053,
+   "lag_plus1": -0.048,
+   "symbol": "JPYSEK.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.784,
+   "lag_minus1": -0.057,
+   "lag_plus1": -0.025,
+   "symbol": "JPYSGD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.015,
+   "lag_minus1": 0.015,
+   "lag_plus1": 0.923,
+   "symbol": "JPYZAR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.996,
+   "lag_minus1": -0.012,
+   "lag_plus1": -0.011,
+   "symbol": "MXNAUD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.995,
+   "lag_minus1": -0.017,
+   "lag_plus1": -0.021,
+   "symbol": "MXNCAD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.994,
+   "lag_minus1": -0.031,
+   "lag_plus1": -0.03,
+   "symbol": "MXNCHF.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.714,
+   "lag_minus1": 0.119,
+   "lag_plus1": -0.071,
+   "symbol": "MXNEUR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.989,
+   "lag_minus1": -0.028,
+   "lag_plus1": -0.031,
+   "symbol": "MXNGBP.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.054,
+   "lag_minus1": 0.014,
+   "lag_plus1": 0.892,
+   "symbol": "MXNJPY.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.995,
+   "lag_minus1": 0.014,
+   "lag_plus1": 0.01,
+   "symbol": "MXNSGD.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.025,
+   "lag_minus1": -0.028,
+   "lag_plus1": 0.005,
+   "symbol": "MXNZAR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.957,
+   "lag_minus1": -0.03,
+   "lag_plus1": -0.039,
+   "symbol": "NOKAUD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.967,
+   "lag_minus1": -0.007,
+   "lag_plus1": -0.005,
+   "symbol": "NOKCAD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.983,
+   "lag_minus1": -0.04,
+   "lag_plus1": -0.04,
+   "symbol": "NOKCHF.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.637,
+   "lag_minus1": -0.014,
+   "lag_plus1": -0.041,
+   "symbol": "NOKEUR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.905,
+   "lag_minus1": -0.085,
+   "lag_plus1": -0.011,
+   "symbol": "NOKGBP.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.93,
+   "lag_minus1": -0.049,
+   "lag_plus1": 0.014,
+   "symbol": "NOKJPY.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.574,
+   "lag_minus1": -0.027,
+   "lag_plus1": -0.025,
+   "symbol": "NOKNZD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.976,
+   "lag_minus1": -0.071,
+   "lag_plus1": -0.075,
+   "symbol": "NOKSEK.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.967,
+   "lag_minus1": 0.012,
+   "lag_plus1": 0.018,
+   "symbol": "NOKSGD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.845,
+   "lag_minus1": -0.015,
+   "lag_plus1": 0.108,
+   "symbol": "NOKZAR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.982,
+   "lag_minus1": -0.002,
+   "lag_plus1": -0.002,
+   "symbol": "NZDAUD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.997,
+   "lag_minus1": -0.019,
+   "lag_plus1": -0.017,
+   "symbol": "NZDCAD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.996,
+   "lag_minus1": -0.053,
+   "lag_plus1": -0.052,
+   "symbol": "NZDCHF.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.571,
+   "lag_minus1": 0.061,
+   "lag_plus1": -0.051,
+   "symbol": "NZDEUR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.991,
+   "lag_minus1": -0.053,
+   "lag_plus1": -0.047,
+   "symbol": "NZDGBP.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 1.0,
+   "lag_minus1": -0.008,
+   "lag_plus1": -0.007,
+   "symbol": "NZDJPY.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.988,
+   "lag_minus1": -0.006,
+   "lag_plus1": 0.001,
+   "symbol": "NZDMXN.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.96,
+   "lag_minus1": -0.026,
+   "lag_plus1": -0.033,
+   "symbol": "NZDNOK.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.907,
+   "lag_minus1": -0.044,
+   "lag_plus1": 0.024,
+   "symbol": "NZDSEK.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.047,
+   "lag_minus1": -0.021,
+   "lag_plus1": 0.904,
+   "symbol": "NZDSGD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.046,
+   "lag_minus1": -0.031,
+   "lag_plus1": 0.821,
+   "symbol": "NZDZAR.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.021,
+   "lag_minus1": 0.02,
+   "lag_plus1": 0.897,
+   "symbol": "SEKAUD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": -0.01,
+   "lag_minus1": 0.012,
+   "lag_plus1": 0.903,
+   "symbol": "SEKCAD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.984,
+   "lag_minus1": -0.06,
+   "lag_plus1": -0.055,
+   "symbol": "SEKCHF.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.588,
+   "lag_minus1": -0.094,
+   "lag_plus1": -0.059,
+   "symbol": "SEKEUR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.963,
+   "lag_minus1": -0.042,
+   "lag_plus1": -0.045,
+   "symbol": "SEKGBP.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.917,
+   "lag_minus1": -0.044,
+   "lag_plus1": 0.03,
+   "symbol": "SEKJPY.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.981,
+   "lag_minus1": -0.073,
+   "lag_plus1": -0.078,
+   "symbol": "SEKNOK.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.968,
+   "lag_minus1": -0.01,
+   "lag_plus1": -0.011,
+   "symbol": "SEKSGD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.873,
+   "lag_minus1": 0.002,
+   "lag_plus1": 0.114,
+   "symbol": "SEKZAR.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.053,
+   "lag_minus1": -0.022,
+   "lag_plus1": 0.92,
+   "symbol": "SGDAUD.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.995,
+   "lag_minus1": -0.035,
+   "lag_plus1": -0.034,
+   "symbol": "SGDCAD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": -0.007,
+   "lag_minus1": -0.006,
+   "lag_plus1": 0.935,
+   "symbol": "SGDCHF.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": -0.078,
+   "lag_minus1": 0.641,
+   "lag_plus1": -0.08,
+   "symbol": "SGDEUR.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.998,
+   "lag_minus1": 0.005,
+   "lag_plus1": 0.004,
+   "symbol": "SGDGBP.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 1.0,
+   "lag_minus1": -0.066,
+   "lag_plus1": -0.065,
+   "symbol": "SGDJPY.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.065,
+   "lag_minus1": -0.02,
+   "lag_plus1": 0.901,
+   "symbol": "SGDMXN.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.537,
+   "lag_minus1": 0.014,
+   "lag_plus1": 0.441,
+   "symbol": "SGDNOK.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.051,
+   "lag_minus1": -0.021,
+   "lag_plus1": 0.898,
+   "symbol": "SGDNZD.FOREX"
+  },
+  {
+   "class": "unclear",
+   "lag0": 0.009,
+   "lag_minus1": 0.024,
+   "lag_plus1": 0.691,
+   "symbol": "SGDSEK.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.037,
+   "lag_minus1": -0.027,
+   "lag_plus1": 0.821,
+   "symbol": "SGDZAR.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.024,
+   "lag_minus1": -0.025,
+   "lag_plus1": 0.924,
+   "symbol": "ZARAUD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.023,
+   "lag_minus1": -0.003,
+   "lag_plus1": 0.935,
+   "symbol": "ZARCAD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.01,
+   "lag_minus1": -0.013,
+   "lag_plus1": 0.925,
+   "symbol": "ZARCHF.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.777,
+   "lag_minus1": 0.002,
+   "lag_plus1": -0.057,
+   "symbol": "ZAREUR.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.033,
+   "lag_minus1": -0.03,
+   "lag_plus1": 0.926,
+   "symbol": "ZARGBP.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.998,
+   "lag_minus1": -0.062,
+   "lag_plus1": -0.061,
+   "symbol": "ZARJPY.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.983,
+   "lag_minus1": 0.047,
+   "lag_plus1": 0.04,
+   "symbol": "ZARMXN.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.037,
+   "lag_minus1": 0.002,
+   "lag_plus1": 0.912,
+   "symbol": "ZARNOK.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.037,
+   "lag_minus1": -0.024,
+   "lag_plus1": 0.924,
+   "symbol": "ZARNZD.FOREX"
+  },
+  {
+   "class": "late_by_1",
+   "lag0": 0.031,
+   "lag_minus1": -0.001,
+   "lag_plus1": 0.919,
+   "symbol": "ZARSEK.FOREX"
+  },
+  {
+   "class": "aligned",
+   "lag0": 0.994,
+   "lag_minus1": -0.023,
+   "lag_plus1": -0.024,
+   "symbol": "ZARSGD.FOREX"
+  }
+ ]
+}

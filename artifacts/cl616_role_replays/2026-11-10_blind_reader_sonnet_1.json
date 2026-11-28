@@ -1,0 +1,56 @@
+{
+ "agent_role": "blind_reader",
+ "cases": [
+  {
+   "case": "CL-506",
+   "commit": "dbb7c0685dd09ecaf91d72c67f16f7f0a96b7c07",
+   "cost_usd": 0.4126977,
+   "detail": {
+    "agree": false,
+    "locus_match": true,
+    "read": {
+     "gap": "WALK_GATE` ends in a literal `\"mc_cl216_cost_notional_basis.py\"`, which `import_closure` reads as a RUN edge, so the nightly cost-drift code pulls a gate script and its whole import tree into the loops' closure; it needs to name the gate without a `.py`-ending string constant.",
+     "klass": "K00:edge",
+     "locus": "adaptive_apex/execution/kappa_estimate.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "reply": "KLASS: K00:edge\nLOCUS: adaptive_apex/execution/kappa_estimate.py\nGAP: `WALK_GATE` ends in a literal `\"mc_cl216_cost_notional_basis.py\"`, which `import_closure` reads as a RUN edge, so the nightly cost-drift code pulls a gate script and its whole import tree into the loops' closure; it needs to name the gate without a `.py`-ending string constant.",
+   "returncode": 0,
+   "session_id": "401cefc9-4e84-4232-ae31-6c3214869dba"
+  },
+  {
+   "case": "CL-600",
+   "commit": "929e33d6c6a715fca41a7b7f9775a3165378c6ab",
+   "cost_usd": 0.4734368,
+   "detail": {
+    "agree": false,
+    "locus_match": true,
+    "read": {
+     "gap": "With `run_tests=False`, `verify` now calls `_tests_static`, and its `with_head_blobs` pass runs `files_at_head` over every selected test file. That costs two or more git subprocesses per test, so each cluster's cost grows with its selection size, and nothing batches or caches those calls for `real_record`'s board-wide sweep.",
+     "klass": "K00:cost",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "reply": "KLASS: K00:cost\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: With `run_tests=False`, `verify` now calls `_tests_static`, and its `with_head_blobs` pass runs `files_at_head` over every selected test file. That costs two or more git subprocesses per test, so each cluster's cost grows with its selection size, and nothing batches or caches those calls for `real_record`'s board-wide sweep.",
+   "returncode": 0,
+   "session_id": "5a8e8ed0-5fa2-4445-8061-35cc4c347312"
+  }
+ ],
+ "cost_usd": 0.886135,
+ "model_ids": [
+  "claude-sonnet-5-5"
+ ],
+ "model_requested": "sonnet",
+ "on": "2026-11-10",
+ "replay_id": "RP-BLIND-1"
+}

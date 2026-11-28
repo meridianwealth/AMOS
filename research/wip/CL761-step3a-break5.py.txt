@@ -1,0 +1,61 @@
+"""F195 / CL-761 step 3a, continued: D9 (replay rates scaled down by the forward book's own
+calibration) and D10's second leg (the cumulative deficit: chance of seeing this few trades
+in the whole forward record under the replay rates), each alone on the live stores."""
+import json, sys, collections, datetime as dt, math, os
+WT = r"C:\dev\AdaptiveApex\wt-A5"
+LIVE = r"C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod"
+sys.path.insert(0, WT)
+from adaptive_apex.testing import forward_exposure as fe
+from adaptive_apex.reporting.trading_headline import HOLD_LEG_PREFIXES
+BOUND = 0.05
+met = json.load(open(os.path.join(LIVE, r"data\tester\strategy_metrics.json"), encoding="utf-8"))
+rate = {s: min(0.99, 2.0 * v["trades"] / v["n_bars"]) for s, v in met["metrics"].items() if v.get("n_bars")}
+seen = {}; nights = set()
+with open(os.path.join(LIVE, r"data\tester\telemetry.jsonl"), encoding="utf-8", errors="replace") as fh:
+    for raw in fh:
+        if '"period"' not in raw:
+            continue
+        try:
+            r = json.loads(raw)
+        except ValueError:
+            continue
+        e = r.get("exposure")
+        if not (r.get("shape") == "period" and isinstance(e, dict) and e.get("as_of") and e.get("status")):
+            continue
+        a, sid, pe, w = str(e["as_of"])[:10], str(r["strategy_id"]), str(r["period_end"])[:10], e["status"]
+        nights.add(a)
+        if str(sid).startswith(HOLD_LEG_PREFIXES) or w not in fe.EXPOSED:
+            continue
+        cur = seen.setdefault((sid, pe), [None, a]); cur[1] = min(cur[1], a)
+        if w == fe.ACTIVE and (cur[0] is None or a < cur[0]):
+            cur[0] = a
+nights = sorted(nights)
+
+def pois_le(x, mu):
+    return sum(math.exp(-mu) * mu ** i / math.factorial(i) for i in range(x + 1))
+
+def run_night(night, strip=False):
+    k = sorted((pe, sid, (not strip) and act is not None and act <= night) for (sid, pe), (act, exp) in seen.items() if exp <= night)
+    a = sum(1 for x in k if x[2]); E = sum(rate[s] for _, s, _ in k)
+    act_days = [pe for pe, _, x in k if x]
+    run = [s for pe, s, _ in k if not act_days or pe > max(act_days)]
+    c = min(1.0, (a + 1) / (E + 1))
+    d9 = math.exp(sum(math.log(1 - c * rate[s]) for s in run)) if run else 1.0
+    d8 = math.exp(sum(math.log(1 - rate[s]) for s in run)) if run else 1.0
+    return a, E, c, d8, d9, pois_le(a, E)
+
+for strip in (False, True):
+    lab = "every trade removed" if strip else "the store as it is"
+    n9 = n8 = ncum = 0; mn9 = 1.0; mncum = (1.0, None); firstcum = None
+    for n in nights:
+        a, E, c, d8, d9, cum = run_night(n, strip)
+        n8 += d8 < BOUND; n9 += d9 < BOUND; ncum += cum < BOUND
+        mn9 = min(mn9, d9)
+        if cum < mncum[0]:
+            mncum = (cum, (n, a, round(E, 1)))
+        if cum < BOUND and firstcum is None:
+            firstcum = n
+    print(f"{lab}: D8 AMBER nights {n8}; D9 AMBER nights {n9} (smallest chance {mn9:.3f}); "
+          f"cumulative-deficit leg AMBER nights {ncum}, first {firstcum}, smallest {mncum[0]:.3f} at {mncum[1]}")
+a, E, c, d8, d9, cum = run_night(nights[-1])
+print(f"tonight: trades {a}, expected {E:.1f}, calibration c {c:.2f}, P(X<=a) {cum:.3f}")

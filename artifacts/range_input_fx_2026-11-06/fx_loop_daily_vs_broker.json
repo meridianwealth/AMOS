@@ -1,0 +1,76 @@
+{
+ "EURUSD": {
+  "best_label_shift": 0,
+  "days": 521,
+  "median_close_gap_bps": 2.14,
+  "rules": {
+   "20-day high": "9/55",
+   "above 20-day mean": "9/242",
+   "three down": "20/60"
+  }
+ },
+ "USDCHF": {
+  "best_label_shift": 0,
+  "days": 522,
+  "median_close_gap_bps": 1.5,
+  "rules": {
+   "20-day high": "3/45",
+   "above 20-day mean": "4/213",
+   "three down": "13/33"
+  }
+ },
+ "USDMXN": {
+  "best_label_shift": 0,
+  "days": 522,
+  "median_close_gap_bps": 1.41,
+  "rules": {
+   "20-day high": "1/32",
+   "above 20-day mean": "2/165",
+   "three down": "13/75"
+  }
+ },
+ "USDSGD": {
+  "best_label_shift": 0,
+  "days": 522,
+  "median_close_gap_bps": 1.08,
+  "rules": {
+   "20-day high": "2/38",
+   "above 20-day mean": "13/204",
+   "three down": "12/42"
+  }
+ },
+ "USDZAR": {
+  "best_label_shift": 0,
+  "days": 522,
+  "median_close_gap_bps": 2.32,
+  "rules": {
+   "20-day high": "2/26",
+   "above 20-day mean": "4/168",
+   "three down": "16/64"
+  }
+ },
+ "CHFZAR": {
+  "best_label_shift": -1,
+  "days": 520,
+  "median_close_gap_bps": 9.08,
+  "rules": {
+   "20-day high": "13/40",
+   "above 20-day mean": "21/192",
+   "three down": "39/71"
+  }
+ },
+ "pooled": {
+  "three down": {
+   "differ": 113,
+   "broker_entry_days": 345
+  },
+  "above 20-day mean": {
+   "differ": 53,
+   "broker_entry_days": 1184
+  },
+  "20-day high": {
+   "differ": 30,
+   "broker_entry_days": 236
+  }
+ }
+}

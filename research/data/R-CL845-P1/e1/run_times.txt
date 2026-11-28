@@ -1,0 +1,19 @@
+A1 rc=0 17:20:29
+B1 rc=0 17:27:26 O5' read: 109 instruments, pass 139 s -> C:/t/a8e1/B1.jsonl
+A2 rc=0 17:34:18
+B2 rc=0 17:41:11 O5' read: 109 instruments, pass 137 s -> C:/t/a8e1/B2.jsonl
+A3 rc=0 17:48:05
+B3 rc=0 17:54:58 O5' read: 109 instruments, pass 137 s -> C:/t/a8e1/B3.jsonl
+A4 rc=0 18:01:51
+B4 rc=0 18:08:45 O5' read: 109 instruments, pass 138 s -> C:/t/a8e1/B4.jsonl
+    109 C:/t/a8e1/A1.jsonl
+    109 C:/t/a8e1/A2.jsonl
+    109 C:/t/a8e1/A3.jsonl
+    109 C:/t/a8e1/A4.jsonl
+    109 C:/t/a8e1/B1.jsonl
+    109 C:/t/a8e1/B2.jsonl
+    109 C:/t/a8e1/B3.jsonl
+    109 C:/t/a8e1/B4.jsonl
+    872 total
+
+[exited with code 0]

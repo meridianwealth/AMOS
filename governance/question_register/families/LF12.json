@@ -1,0 +1,68 @@
+{
+ "id": "LF12",
+ "name": "Sharia compliance — tested, proportionate",
+ "lens": "Constraint — Sharia",
+ "state": "ACTIVE",
+ "why": "Your direction: proportionate during paper research, simple-tested before any funds are deployed. Untested screens either block eligible opportunities or let ineligible ones through.",
+ "prerequisite": "Sharia screen (exists).",
+ "trigger": "Before universe changes; before any capital deployment; on screen-methodology change.",
+ "criteria_moved": [
+  "S1-3"
+ ],
+ "expected_answer": "Screen methodology, misclassification results, boundary list, mechanics needing ruling.",
+ "acceptance_check": "Known-case test set: zero false admissions; false exclusions measured.",
+ "stop_rule": "Stop when the test set passes and boundary cases are ruled.",
+ "spawns_toward": "LF05 throughput (universe size), LF16 Stage-2 (live funds).",
+ "questions": [
+  {
+   "id": "LF12.01",
+   "role": "Seed (open)",
+   "text": "Where could our Sharia screen be wrong in either direction — excluding something permissible or admitting something that is not?"
+  },
+  {
+   "id": "LF12.02",
+   "role": "Alternate framing",
+   "text": "Which instruments sit closest to the screen boundary, and what would move them?"
+  },
+  {
+   "id": "LF12.03",
+   "role": "Alternate framing",
+   "text": "Which strategy mechanics (short selling, leverage, financing, holding over interest periods) need a ruling rather than a screen?"
+  },
+  {
+   "id": "LF12.04",
+   "role": "Probe (open)",
+   "text": "Which screening methodology and thresholds are used, and when were they last reviewed?"
+  },
+  {
+   "id": "LF12.05",
+   "role": "Probe (open)",
+   "text": "How are financing, swap and interest-bearing costs treated?"
+  },
+  {
+   "id": "LF12.06",
+   "role": "Probe (open)",
+   "text": "How often does an instrument's status change, and does the system know when?"
+  },
+  {
+   "id": "LF12.07",
+   "role": "Probe (open)",
+   "text": "Which opportunities are excluded only by the screen, and what is their cost to the evidence rate?"
+  },
+  {
+   "id": "LF12.08",
+   "role": "Probe (open)",
+   "text": "Which instruments changed Sharia status in the last year, and when did the system learn of it?"
+  },
+  {
+   "id": "LF12.09",
+   "role": "Probe (open)",
+   "text": "Is the purification or cleansing treatment of any income defined?"
+  },
+  {
+   "id": "LF12.10",
+   "role": "Double-down (converge)",
+   "text": "Run a simple test set of known-permissible and known-impermissible instruments and mechanics through the screen; record misclassifications."
+  }
+ ]
+}

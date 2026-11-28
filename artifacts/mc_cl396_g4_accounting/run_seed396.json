@@ -1,0 +1,151 @@
+{
+ "head_commit": "a40c895d",
+ "live_leg": {
+  "holds": true,
+  "intraday": {
+   "book_size": 6,
+   "causes": [
+    "calendar"
+   ],
+   "holds": true,
+   "series": "005930_KO_1h.csv (last 800 bars)",
+   "share": 1.0,
+   "unmeasured": 6
+  },
+  "leave_one_out": {
+   "BH-ISUS-001": {
+    "book_size": 5,
+    "measured": 4,
+    "share": 0.245812,
+    "unmeasured": [
+     [
+      "S-BG-7685",
+      "thin_tail"
+     ]
+    ]
+   },
+   "S-BG-0238": {
+    "book_size": 5,
+    "measured": 5,
+    "share": 0.0,
+    "unmeasured": []
+   },
+   "S-BG-0239": {
+    "book_size": 5,
+    "measured": 5,
+    "share": 0.0,
+    "unmeasured": []
+   },
+   "S-BG-11265": {
+    "book_size": 5,
+    "measured": 4,
+    "share": 0.287431,
+    "unmeasured": [
+     [
+      "S-BG-7685",
+      "thin_tail"
+     ]
+    ]
+   },
+   "S-BG-14325": {
+    "book_size": 5,
+    "measured": 4,
+    "share": 0.330853,
+    "unmeasured": [
+     [
+      "S-BG-7685",
+      "thin_tail"
+     ]
+    ]
+   },
+   "S-BG-7685": {
+    "book_size": 5,
+    "measured": 2,
+    "share": 0.544556,
+    "unmeasured": [
+     [
+      "BH-ISUS-001",
+      "thin_tail"
+     ],
+     [
+      "S-BG-11265",
+      "thin_tail"
+     ],
+     [
+      "S-BG-14325",
+      "thin_tail"
+     ]
+    ]
+   }
+  },
+  "members": 6,
+  "state": "RAN"
+ },
+ "prereg_sha1": "123971e93471d714412e3e94a82dbafaa83886df",
+ "result": {
+  "I7_deterministic": true,
+  "S1": {
+   "D0_worlds_with_gap": 257,
+   "I1_failures": 0,
+   "I2_failures": 0,
+   "I3_failures": 0,
+   "contrary": {
+    "D3_minus_D0_95ci": [
+     -0.038041,
+     -0.015811
+    ],
+    "material": true,
+    "rmse_D0_point": 0.09935,
+    "rmse_D3_point": 0.072649,
+    "worlds": 300
+   }
+  },
+  "S2": {
+   "D0_worlds_with_gap": 263,
+   "I1_failures": 0,
+   "I2_failures": 0,
+   "I3_failures": 0,
+   "I5": {
+    "holds": true,
+    "perm_p_one_sided": 0.0005,
+    "spearman_share_vs_abs_error": 0.735009
+   },
+   "contrary": {
+    "D3_minus_D0_95ci": [
+     -0.085673,
+     -0.050337
+    ],
+    "material": true,
+    "rmse_D0_point": 0.12602,
+    "rmse_D3_point": 0.057527,
+    "worlds": 298
+   }
+  },
+  "S3": {
+   "D0_worlds_with_gap": 300,
+   "I1_failures": 0,
+   "I2_failures": 0,
+   "I3_failures": 0,
+   "I4_causes_correct": [
+    900,
+    900
+   ]
+  },
+  "invariants": {
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true
+  },
+  "plants_red": {
+   "P-collision": true,
+   "P-countshare": true,
+   "P-drop": true,
+   "P-onecause": true
+  },
+  "seed": 396,
+  "twin_green": true,
+  "worlds_per_scenario": 300
+ },
+ "verdict": "GREEN"
+}

@@ -1,0 +1,224 @@
+{
+ "backward_extension_overlap": {
+  "N2000_M1260": {
+   "old_dev_bars_now_holdout": 315,
+   "share_of_new_holdout": 0.387
+  },
+  "N2000_M252": {
+   "old_dev_bars_now_holdout": 63,
+   "share_of_new_holdout": 0.112
+  },
+  "N2000_M2520": {
+   "old_dev_bars_now_holdout": 630,
+   "share_of_new_holdout": 0.558
+  },
+  "N5000_M1260": {
+   "old_dev_bars_now_holdout": 315,
+   "share_of_new_holdout": 0.201
+  },
+  "N5000_M252": {
+   "old_dev_bars_now_holdout": 63,
+   "share_of_new_holdout": 0.048
+  },
+  "N5000_M2520": {
+   "old_dev_bars_now_holdout": 630,
+   "share_of_new_holdout": 0.335
+  },
+  "N9000_M1260": {
+   "old_dev_bars_now_holdout": 315,
+   "share_of_new_holdout": 0.123
+  },
+  "N9000_M252": {
+   "old_dev_bars_now_holdout": 63,
+   "share_of_new_holdout": 0.027
+  },
+  "N9000_M2520": {
+   "old_dev_bars_now_holdout": 630,
+   "share_of_new_holdout": 0.219
+  }
+ },
+ "distinct_instrument_family": 2694,
+ "effective_trials_distribution": {
+  "2": 4013,
+  "3": 1069,
+  "4": 330,
+  "5": 45,
+  "6": 2,
+  "8": 4
+ },
+ "instrument_family_judged_at_more_than_one_interval": 249,
+ "judged_rows": 5463,
+ "passes_siblings": {
+  "009150.KO|breakout": {
+   "effective_trials_recorded": [
+    2
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 217,
+   "judged_cells_same_instrument_any_family": 7
+  },
+  "ABBN.SW|ma_cross": {
+   "effective_trials_recorded": [
+    2
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 180,
+   "judged_cells_same_instrument_any_family": 9
+  },
+  "AIQUY.US|divergence": {
+   "effective_trials_recorded": [
+    2
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 300,
+   "judged_cells_same_instrument_any_family": 4
+  },
+  "AMD.US|breakout": {
+   "effective_trials_recorded": [
+    2
+   ],
+   "intervals_judged_this_pair": [
+    "1d",
+    "4h"
+   ],
+   "judged_cells_same_family_any_instrument": 217,
+   "judged_cells_same_instrument_any_family": 15
+  },
+  "AMD.US|ma_cross": {
+   "effective_trials_recorded": [
+    2
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 180,
+   "judged_cells_same_instrument_any_family": 15
+  },
+  "ATEYY.US|macd": {
+   "effective_trials_recorded": [
+    2
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 167,
+   "judged_cells_same_instrument_any_family": 8
+  },
+  "CHFSGD.FOREX|stretch_reversion": {
+   "effective_trials_recorded": [
+    4,
+    5
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 309,
+   "judged_cells_same_instrument_any_family": 4
+  },
+  "CHFZAR.FOREX|stretch_reversion": {
+   "effective_trials_recorded": [
+    2,
+    5
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 309,
+   "judged_cells_same_instrument_any_family": 5
+  },
+  "CHRW.US|rsi_reversion": {
+   "effective_trials_recorded": [
+    2
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 292,
+   "judged_cells_same_instrument_any_family": 2
+  },
+  "DPLM.LSE|ma_crossover": {
+   "effective_trials_recorded": [
+    2
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 256,
+   "judged_cells_same_instrument_any_family": 5
+  },
+  "MCK.US|stoch_rsi": {
+   "effective_trials_recorded": [
+    2
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 260,
+   "judged_cells_same_instrument_any_family": 3
+  },
+  "MXNZAR.FOREX|stoch_rsi": {
+   "effective_trials_recorded": [
+    2
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 260,
+   "judged_cells_same_instrument_any_family": 2
+  },
+  "MXNZAR.FOREX|stretch_reversion": {
+   "effective_trials_recorded": [
+    2
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 309,
+   "judged_cells_same_instrument_any_family": 2
+  },
+  "PSO.US|stretch_reversion": {
+   "effective_trials_recorded": [
+    4
+   ],
+   "intervals_judged_this_pair": [
+    "1d"
+   ],
+   "judged_cells_same_family_any_instrument": 309,
+   "judged_cells_same_instrument_any_family": 3
+  }
+ },
+ "progress_outcomes": {
+  "gate: 1447 bars < 1512": 733,
+  "gate: 1448 bars < 1512": 1158,
+  "gate: 1449 bars < 1512": 837,
+  "gate: 1450 bars < 1512": 642,
+  "gate: 1451 bars < 1512": 501,
+  "gate: 2895 bars < 3024": 383,
+  "gate: 2896 bars < 3024": 553,
+  "gate: 2897 bars < 3024": 604,
+  "gate: 2898 bars < 3024": 466,
+  "gate: identity mismatc": 1107,
+  "gate: stale series \u2014 l": 12755,
+  "infeasible window ex a": 15379,
+  "judged: FAILED": 5848,
+  "no data: HTTPError": 18191,
+  "no data: HTTPError: HT": 32899,
+  "no data: MalformedVend": 8544,
+  "no data: MarketDataMis": 1231,
+  "pilot: killed": 3492,
+  "pilot: refused": 1614,
+  "screen: absent": 4063,
+  "seeded: legacy cell cr": 539,
+  "toll gate: 0.0bps/trip": 1595,
+  "vendor-blocked: XAGUSD": 498,
+  "vendor-blocked: XAUUSD": 449,
+  "vendor-blocked: XPTUSD": 410
+ },
+ "progress_total": 236451
+}

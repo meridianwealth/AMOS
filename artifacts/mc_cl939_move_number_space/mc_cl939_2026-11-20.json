@@ -1,0 +1,55 @@
+{
+ "plant": null,
+ "rows": 1732,
+ "issuing_refused": [
+  {
+   "i": 843,
+   "event": "handed",
+   "key": "F156-SERIAL-TEST-UNGATED",
+   "why": "F156 is taken by F156-DISCOVERED-BASIS-MISATTRIBUTED: a cluster number is issued once (CL-657, CL-939); name the new key F157-<NAME>, the next free number"
+  },
+  {
+   "i": 850,
+   "event": "handed",
+   "key": "F158-S28F-OBSERVED-REFUSALS",
+   "why": "F158 is taken by F158-VRP-PATH-CACHE-KEY: a cluster number is issued once (CL-657, CL-939); name the new key F159-<NAME>, the next free number"
+  },
+  {
+   "i": 973,
+   "event": "row_moved",
+   "key": "F165-M11-HARNESS-PAPER-TEST-LOG",
+   "why": "F165 is taken by F165-RESEARCH-CARRY: a cluster number is issued once (CL-657, CL-939); name the new key F166-<NAME>, the next free number"
+  },
+  {
+   "i": 1420,
+   "event": "row_moved",
+   "key": "F208-ATTENTION-INDEX-SURROGATE",
+   "why": "F208 is taken by F208-REGIME-STALL-UNGRADED: a cluster number is issued once (CL-657, CL-939); name the new key F214-<NAME>, the next free number"
+  },
+  {
+   "i": 1669,
+   "event": "row_moved",
+   "key": "F253-MOVED-REFUSAL-OUTSIDE-TURN",
+   "why": "F253 is taken by F253-RUNTIME-ATTRIBUTION-DEAD-IMPORT: a cluster number is issued once (CL-657, CL-939); name the new key F254-<NAME>, the next free number"
+  }
+ ],
+ "shared_numbers": [
+  156,
+  158,
+  165,
+  208,
+  253
+ ],
+ "N1": true,
+ "N1_caught": [
+  "F156-SERIAL-TEST-UNGATED",
+  "F158-S28F-OBSERVED-REFUSALS",
+  "F165-M11-HARNESS-PAPER-TEST-LOG",
+  "F208-ATTENTION-INDEX-SURROGATE",
+  "F253-MOVED-REFUSAL-OUTSIDE-TURN"
+ ],
+ "N1_missed": [],
+ "N2_wrong": [],
+ "N3_passed_issued": 361,
+ "verdict": "GREEN"
+}

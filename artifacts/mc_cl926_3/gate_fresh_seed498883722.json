@@ -1,0 +1,571 @@
+[
+ {
+  "seed": 498883722,
+  "worlds": 500,
+  "plant": null,
+  "fails": [],
+  "verdict": "PASS",
+  "I5_smallest_m_K_reaches_T30_usd": {
+   "0.05": null,
+   "0.1": null,
+   "0.2": null
+  },
+  "grid": {
+   "r=0.05 m=0.0": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 32.3,
+     "delay_p90": 143.9,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 6.5,
+     "delay_p90": 13.1,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 11.4,
+     "delay_p90": 24.6,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 17.7,
+     "delay_p90": 45.1,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "K": {
+     "usd_week": 6.85,
+     "delay_p50": 16.4,
+     "delay_p90": 19.2,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    }
+   },
+   "r=0.05 m=0.1": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 31.9,
+     "delay_p90": 146.6,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 7.4,
+     "delay_p90": 14.4,
+     "false_wakes": 1447,
+     "worlds_with_false": 471
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 12.3,
+     "delay_p90": 27.2,
+     "false_wakes": 1270,
+     "worlds_with_false": 464
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 18.8,
+     "delay_p90": 47.4,
+     "false_wakes": 1054,
+     "worlds_with_false": 447
+    },
+    "K": {
+     "usd_week": 18.44,
+     "delay_p50": 16.7,
+     "delay_p90": 19.7,
+     "false_wakes": 1168,
+     "worlds_with_false": 448
+    }
+   },
+   "r=0.05 m=0.2": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 33.0,
+     "delay_p90": 141.1,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 8.5,
+     "delay_p90": 39.0,
+     "false_wakes": 2971,
+     "worlds_with_false": 497
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 13.4,
+     "delay_p90": 39.0,
+     "false_wakes": 2628,
+     "worlds_with_false": 494
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 19.6,
+     "delay_p90": 55.0,
+     "false_wakes": 2225,
+     "worlds_with_false": 491
+    },
+    "K": {
+     "usd_week": 28.21,
+     "delay_p50": 16.9,
+     "delay_p90": 39.0,
+     "false_wakes": 2465,
+     "worlds_with_false": 494
+    }
+   },
+   "r=0.05 m=0.3": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 32.5,
+     "delay_p90": 153.2,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 8.8,
+     "delay_p90": 50.4,
+     "false_wakes": 4501,
+     "worlds_with_false": 500
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 14.0,
+     "delay_p90": 50.4,
+     "false_wakes": 3996,
+     "worlds_with_false": 500
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 20.9,
+     "delay_p90": 56.9,
+     "false_wakes": 3369,
+     "worlds_with_false": 500
+    },
+    "K": {
+     "usd_week": 37.07,
+     "delay_p50": 17.2,
+     "delay_p90": 50.4,
+     "false_wakes": 3694,
+     "worlds_with_false": 500
+    }
+   },
+   "r=0.05 m=0.5": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 31.6,
+     "delay_p90": 141.9,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 11.6,
+     "delay_p90": 88.4,
+     "false_wakes": 7192,
+     "worlds_with_false": 500
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 17.4,
+     "delay_p90": 88.4,
+     "false_wakes": 6341,
+     "worlds_with_false": 500
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 23.4,
+     "delay_p90": 88.4,
+     "false_wakes": 5356,
+     "worlds_with_false": 500
+    },
+    "K": {
+     "usd_week": 52.02,
+     "delay_p50": 17.9,
+     "delay_p90": 88.4,
+     "false_wakes": 5883,
+     "worlds_with_false": 500
+    }
+   },
+   "r=0.1 m=0.0": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 31.3,
+     "delay_p90": 144.7,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 6.5,
+     "delay_p90": 12.9,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 11.3,
+     "delay_p90": 24.8,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 17.2,
+     "delay_p90": 45.2,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "K": {
+     "usd_week": 12.86,
+     "delay_p50": 16.4,
+     "delay_p90": 19.3,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    }
+   },
+   "r=0.1 m=0.1": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 31.7,
+     "delay_p90": 148.5,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 7.2,
+     "delay_p90": 14.4,
+     "false_wakes": 1525,
+     "worlds_with_false": 481
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 12.6,
+     "delay_p90": 27.3,
+     "false_wakes": 1368,
+     "worlds_with_false": 473
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 18.5,
+     "delay_p90": 49.2,
+     "false_wakes": 1155,
+     "worlds_with_false": 453
+    },
+    "K": {
+     "usd_week": 23.93,
+     "delay_p50": 16.6,
+     "delay_p90": 19.7,
+     "false_wakes": 1264,
+     "worlds_with_false": 465
+    }
+   },
+   "r=0.1 m=0.2": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 33.0,
+     "delay_p90": 151.9,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 8.1,
+     "delay_p90": 33.2,
+     "false_wakes": 2912,
+     "worlds_with_false": 499
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 13.0,
+     "delay_p90": 33.2,
+     "false_wakes": 2591,
+     "worlds_with_false": 498
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 19.2,
+     "delay_p90": 52.7,
+     "false_wakes": 2177,
+     "worlds_with_false": 494
+    },
+    "K": {
+     "usd_week": 32.67,
+     "delay_p50": 16.8,
+     "delay_p90": 33.2,
+     "false_wakes": 2425,
+     "worlds_with_false": 497
+    }
+   },
+   "r=0.1 m=0.3": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 32.4,
+     "delay_p90": 143.6,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 9.1,
+     "delay_p90": 53.7,
+     "false_wakes": 4416,
+     "worlds_with_false": 500
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 14.6,
+     "delay_p90": 53.7,
+     "false_wakes": 3927,
+     "worlds_with_false": 500
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 20.1,
+     "delay_p90": 58.4,
+     "false_wakes": 3308,
+     "worlds_with_false": 500
+    },
+    "K": {
+     "usd_week": 40.52,
+     "delay_p50": 17.1,
+     "delay_p90": 53.7,
+     "false_wakes": 3646,
+     "worlds_with_false": 500
+    }
+   },
+   "r=0.1 m=0.5": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 32.1,
+     "delay_p90": 143.1,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 11.3,
+     "delay_p90": 88.6,
+     "false_wakes": 7304,
+     "worlds_with_false": 500
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 17.8,
+     "delay_p90": 88.6,
+     "false_wakes": 6420,
+     "worlds_with_false": 500
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 23.0,
+     "delay_p90": 88.6,
+     "false_wakes": 5397,
+     "worlds_with_false": 500
+    },
+    "K": {
+     "usd_week": 54.86,
+     "delay_p50": 17.9,
+     "delay_p90": 88.6,
+     "false_wakes": 5967,
+     "worlds_with_false": 500
+    }
+   },
+   "r=0.2 m=0.0": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 32.5,
+     "delay_p90": 150.7,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 6.6,
+     "delay_p90": 13.0,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 11.4,
+     "delay_p90": 25.0,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 17.1,
+     "delay_p90": 45.1,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "K": {
+     "usd_week": 24.62,
+     "delay_p50": 16.5,
+     "delay_p90": 19.2,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    }
+   },
+   "r=0.2 m=0.1": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 32.2,
+     "delay_p90": 146.9,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 7.3,
+     "delay_p90": 14.4,
+     "false_wakes": 1520,
+     "worlds_with_false": 475
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 12.1,
+     "delay_p90": 27.5,
+     "false_wakes": 1327,
+     "worlds_with_false": 466
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 17.7,
+     "delay_p90": 49.2,
+     "false_wakes": 1117,
+     "worlds_with_false": 449
+    },
+    "K": {
+     "usd_week": 32.49,
+     "delay_p50": 16.6,
+     "delay_p90": 19.7,
+     "false_wakes": 1220,
+     "worlds_with_false": 459
+    }
+   },
+   "r=0.2 m=0.2": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 31.9,
+     "delay_p90": 148.3,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 8.0,
+     "delay_p90": 31.9,
+     "false_wakes": 2944,
+     "worlds_with_false": 498
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 13.2,
+     "delay_p90": 31.9,
+     "false_wakes": 2617,
+     "worlds_with_false": 497
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 18.6,
+     "delay_p90": 52.6,
+     "false_wakes": 2192,
+     "worlds_with_false": 492
+    },
+    "K": {
+     "usd_week": 40.34,
+     "delay_p50": 16.8,
+     "delay_p90": 31.9,
+     "false_wakes": 2420,
+     "worlds_with_false": 494
+    }
+   },
+   "r=0.2 m=0.3": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 31.9,
+     "delay_p90": 146.2,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 8.9,
+     "delay_p90": 51.6,
+     "false_wakes": 4436,
+     "worlds_with_false": 500
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 14.2,
+     "delay_p90": 51.6,
+     "false_wakes": 3907,
+     "worlds_with_false": 500
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 19.5,
+     "delay_p90": 57.2,
+     "false_wakes": 3275,
+     "worlds_with_false": 500
+    },
+    "K": {
+     "usd_week": 46.79,
+     "delay_p50": 17.0,
+     "delay_p90": 51.6,
+     "false_wakes": 3641,
+     "worlds_with_false": 500
+    }
+   },
+   "r=0.2 m=0.5": {
+    "D": {
+     "usd_week": 0.0,
+     "delay_p50": 32.3,
+     "delay_p90": 143.0,
+     "false_wakes": 0,
+     "worlds_with_false": 0
+    },
+    "T15": {
+     "usd_week": 119.83,
+     "delay_p50": 11.4,
+     "delay_p90": 84.4,
+     "false_wakes": 7294,
+     "worlds_with_false": 500
+    },
+    "T30": {
+     "usd_week": 62.04,
+     "delay_p50": 17.0,
+     "delay_p90": 84.4,
+     "false_wakes": 6465,
+     "worlds_with_false": 500
+    },
+    "T60": {
+     "usd_week": 364.34,
+     "delay_p50": 22.6,
+     "delay_p90": 84.4,
+     "false_wakes": 5489,
+     "worlds_with_false": 500
+    },
+    "K": {
+     "usd_week": 57.33,
+     "delay_p50": 17.8,
+     "delay_p90": 84.4,
+     "false_wakes": 5989,
+     "worlds_with_false": 500
+    }
+   }
+  }
+ }
+]

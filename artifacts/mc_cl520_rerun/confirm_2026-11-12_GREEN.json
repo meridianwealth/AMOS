@@ -1,0 +1,774 @@
+{
+ "verdict": {
+  "verdict": "GREEN",
+  "checks": {
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "P1_red": true
+  },
+  "detail": {
+   "I2_rows": [
+    {
+     "of": "S-BG-23186",
+     "doors_equal": true,
+     "sharpe_kind": [
+      "g2",
+      "g2"
+     ],
+     "sharpe_rerun": 0.0452141179620733,
+     "sharpe_orig": 0.0452141179620733,
+     "sharpe_equal": true,
+     "doors_rerun": {
+      "sample_sufficiency": [
+       "FAILED",
+       690.0
+      ],
+      "parameter_plateau": [
+       "PASSED",
+       null
+      ],
+      "regime_lag": [
+       "PASSED",
+       0.0
+      ],
+      "cost_speed_limit": [
+       "FAILED",
+       0.38225944424078656
+      ],
+      "kc1_risk_gate": [
+       "PASSED",
+       1.118060235129075
+      ],
+      "kc2_return_floor": [
+       "FAILED",
+       0.3426973002322895
+      ],
+      "kc3_fragility": [
+       "FAILED",
+       0.7546611121148619
+      ]
+     },
+     "doors_orig": {
+      "sample_sufficiency": [
+       "FAILED",
+       690.0
+      ],
+      "parameter_plateau": [
+       "PASSED",
+       null
+      ],
+      "regime_lag": [
+       "PASSED",
+       0.0
+      ],
+      "cost_speed_limit": [
+       "FAILED",
+       0.38225944424078656
+      ],
+      "kc1_risk_gate": [
+       "PASSED",
+       1.118060235129075
+      ],
+      "kc2_return_floor": [
+       "FAILED",
+       0.3426973002322895
+      ],
+      "kc3_fragility": [
+       "FAILED",
+       0.7546611121148619
+      ]
+     },
+     "kc4_rerun": false,
+     "kc4_orig": false
+    },
+    {
+     "of": "S-BG-23232",
+     "doors_equal": true,
+     "sharpe_kind": [
+      "g2",
+      "g2"
+     ],
+     "sharpe_rerun": 0.02992411478933875,
+     "sharpe_orig": 0.02992411478933875,
+     "sharpe_equal": true,
+     "doors_rerun": {
+      "sample_sufficiency": [
+       "FAILED",
+       690.0
+      ],
+      "parameter_plateau": [
+       "PASSED",
+       null
+      ],
+      "regime_lag": [
+       "PASSED",
+       0.0
+      ],
+      "cost_speed_limit": [
+       "FAILED",
+       0.20463742575608068
+      ],
+      "kc1_risk_gate": [
+       "FAILED",
+       0.540875697094639
+      ],
+      "kc2_return_floor": [
+       "FAILED",
+       0.19359443224320574
+      ],
+      "kc3_fragility": [
+       "FAILED",
+       0.4259472954311182
+      ]
+     },
+     "doors_orig": {
+      "sample_sufficiency": [
+       "FAILED",
+       690.0
+      ],
+      "parameter_plateau": [
+       "PASSED",
+       null
+      ],
+      "regime_lag": [
+       "PASSED",
+       0.0
+      ],
+      "cost_speed_limit": [
+       "FAILED",
+       0.20463742575608068
+      ],
+      "kc1_risk_gate": [
+       "FAILED",
+       0.540875697094639
+      ],
+      "kc2_return_floor": [
+       "FAILED",
+       0.19359443224320574
+      ],
+      "kc3_fragility": [
+       "FAILED",
+       0.4259472954311182
+      ]
+     },
+     "kc4_rerun": false,
+     "kc4_orig": false
+    },
+    {
+     "of": "S-BG-23247",
+     "doors_equal": true,
+     "sharpe_kind": [
+      "g2",
+      "g2"
+     ],
+     "sharpe_rerun": 0.02588165763742515,
+     "sharpe_orig": 0.02588165763742515,
+     "sharpe_equal": true,
+     "doors_rerun": {
+      "sample_sufficiency": [
+       "FAILED",
+       691.0
+      ],
+      "parameter_plateau": [
+       "PASSED",
+       null
+      ],
+      "regime_lag": [
+       "PASSED",
+       0.0
+      ],
+      "cost_speed_limit": [
+       "PASSED",
+       0.3417741643627478
+      ],
+      "kc1_risk_gate": [
+       "PASSED",
+       1.1741936310120886
+      ],
+      "kc2_return_floor": [
+       "PASSED",
+       0.6374584595352424
+      ],
+      "kc3_fragility": [
+       "PASSED",
+       11.004199120622346
+      ]
+     },
+     "doors_orig": {
+      "sample_sufficiency": [
+       "FAILED",
+       691.0
+      ],
+      "parameter_plateau": [
+       "PASSED",
+       null
+      ],
+      "regime_lag": [
+       "PASSED",
+       0.0
+      ],
+      "cost_speed_limit": [
+       "PASSED",
+       0.3417741643627478
+      ],
+      "kc1_risk_gate": [
+       "PASSED",
+       1.1741936310120886
+      ],
+      "kc2_return_floor": [
+       "PASSED",
+       0.6374584595352424
+      ],
+      "kc3_fragility": [
+       "PASSED",
+       11.004199120622346
+      ]
+     },
+     "kc4_rerun": true,
+     "kc4_orig": true
+    },
+    {
+     "of": "S-BG-23402",
+     "doors_equal": true,
+     "sharpe_kind": [
+      "g2",
+      "g2"
+     ],
+     "sharpe_rerun": -0.02659478515809005,
+     "sharpe_orig": -0.02659478515809005,
+     "sharpe_equal": true,
+     "doors_rerun": {
+      "sample_sufficiency": [
+       "FAILED",
+       2462.0
+      ],
+      "parameter_plateau": [
+       "PASSED",
+       null
+      ],
+      "regime_lag": [
+       "PASSED",
+       0.0
+      ],
+      "cost_speed_limit": [
+       "FAILED",
+       1.1989750036792195
+      ],
+      "kc1_risk_gate": [
+       "FAILED",
+       0.33224001195746455
+      ],
+      "kc2_return_floor": [
+       "FAILED",
+       0.24801332487506048
+      ],
+      "kc3_fragility": [
+       "FAILED",
+       1.9481999717345413
+      ]
+     },
+     "doors_orig": {
+      "sample_sufficiency": [
+       "FAILED",
+       2462.0
+      ],
+      "parameter_plateau": [
+       "PASSED",
+       null
+      ],
+      "regime_lag": [
+       "PASSED",
+       0.0
+      ],
+      "cost_speed_limit": [
+       "FAILED",
+       1.1989750036792195
+      ],
+      "kc1_risk_gate": [
+       "FAILED",
+       0.33224001195746455
+      ],
+      "kc2_return_floor": [
+       "FAILED",
+       0.24801332487506048
+      ],
+      "kc3_fragility": [
+       "FAILED",
+       1.9481999717345413
+      ]
+     },
+     "kc4_rerun": true,
+     "kc4_orig": true
+    }
+   ],
+   "I3_verify": [],
+   "computed_pass": []
+  },
+  "pre_registered": "R24 in this file's docstring, 2026-11-12"
+ },
+ "worlds": {
+  "null": {
+   "results": [
+    {
+     "key": "S-BG-23186|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3660 s; n 150; ln-sd 0.0500",
+     "strategy_id": "S-BG-23186",
+     "kind": "T1_REENTRY",
+     "outcome": "STAYS_FAILED",
+     "rejudged_as": "S-BG-23186-RB",
+     "final_pass": false,
+     "computed_pass": false
+    },
+    {
+     "key": "S-BG-23232|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3660 s; n 150; ln-sd 0.0500",
+     "strategy_id": "S-BG-23232",
+     "kind": "T1_REENTRY",
+     "outcome": "STAYS_FAILED",
+     "rejudged_as": "S-BG-23232-RB",
+     "final_pass": false,
+     "computed_pass": false
+    },
+    {
+     "key": "S-BG-23247|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3660 s; n 150; ln-sd 0.0500",
+     "strategy_id": "S-BG-23247",
+     "kind": "T1_REENTRY",
+     "outcome": "STAYS_FAILED",
+     "rejudged_as": "S-BG-23247-RB",
+     "final_pass": false,
+     "computed_pass": false
+    },
+    {
+     "key": "S-BG-23402|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3600 s; n 150; ln-sd 0.0500",
+     "strategy_id": "S-BG-23402",
+     "kind": "T1_REENTRY",
+     "outcome": "STAYS_FAILED",
+     "rejudged_as": "S-BG-23402-RB",
+     "final_pass": false,
+     "computed_pass": false
+    }
+   ],
+   "episodes_added": 4,
+   "pool_added": 44,
+   "admissions": [],
+   "store": [
+    {
+     "key": "S-BG-23186|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3660 s; n 150; ln-sd 0.0500",
+     "kind": "T1_REENTRY",
+     "strategy_id": "S-BG-23186",
+     "instrument": "CSCO.US",
+     "interval": "4h",
+     "family": "stretch_reversion",
+     "run_on": "2026-11-12",
+     "ruling": "CL-520 (note under addendum 1148)",
+     "version": "rejudge-bound-1",
+     "outcome": "STAYS_FAILED",
+     "before": {
+      "passed": false,
+      "latency_s": 3660.0,
+      "latency_basis": "A PRIORI BOUND (R-CL517-2, dated 2026-11-03): 3660 s for ibkr, the live loop's measured poll interval 3,600 s plus an a-priori 60 s IBKR accept-to-fill (no IBKR probe has filled) (measured: execution delay not measured: ibkr ENTRY unbounded (UNMEASURED, record as of 2026-11-03))"
+     },
+     "figure": {
+      "seconds": 3660.0,
+      "kind": "DERIVED",
+      "n": 150,
+      "ln_sd": 0.05,
+      "basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3660 s; n 150; ln-sd 0.0500"
+     },
+     "rejudged_as": "S-BG-23186-RB",
+     "final_pass": false,
+     "computed_pass": false,
+     "after": {
+      "latency_s": 3660.0,
+      "latency_basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3660 s; n 150; ln-sd 0.0500 (measured: no execution-delay record)"
+     },
+     "doors": {
+      "sample_sufficiency": "FAILED",
+      "parameter_plateau": "PASSED",
+      "regime_lag": "PASSED",
+      "cost_speed_limit": "FAILED",
+      "kc1_risk_gate": "PASSED",
+      "kc2_return_floor": "FAILED",
+      "kc3_fragility": "FAILED"
+     },
+     "kc4_pass": false
+    },
+    {
+     "key": "S-BG-23232|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3660 s; n 150; ln-sd 0.0500",
+     "kind": "T1_REENTRY",
+     "strategy_id": "S-BG-23232",
+     "instrument": "LRCX.US",
+     "interval": "4h",
+     "family": "stretch_reversion",
+     "run_on": "2026-11-12",
+     "ruling": "CL-520 (note under addendum 1148)",
+     "version": "rejudge-bound-1",
+     "outcome": "STAYS_FAILED",
+     "before": {
+      "passed": false,
+      "latency_s": 3660.0,
+      "latency_basis": "A PRIORI BOUND (R-CL517-2, dated 2026-11-03): 3660 s for ibkr, the live loop's measured poll interval 3,600 s plus an a-priori 60 s IBKR accept-to-fill (no IBKR probe has filled) (measured: execution delay not measured: ibkr ENTRY unbounded (UNMEASURED, record as of 2026-11-03))"
+     },
+     "figure": {
+      "seconds": 3660.0,
+      "kind": "DERIVED",
+      "n": 150,
+      "ln_sd": 0.05,
+      "basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3660 s; n 150; ln-sd 0.0500"
+     },
+     "rejudged_as": "S-BG-23232-RB",
+     "final_pass": false,
+     "computed_pass": false,
+     "after": {
+      "latency_s": 3660.0,
+      "latency_basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3660 s; n 150; ln-sd 0.0500 (measured: no execution-delay record)"
+     },
+     "doors": {
+      "sample_sufficiency": "FAILED",
+      "parameter_plateau": "PASSED",
+      "regime_lag": "PASSED",
+      "cost_speed_limit": "FAILED",
+      "kc1_risk_gate": "FAILED",
+      "kc2_return_floor": "FAILED",
+      "kc3_fragility": "FAILED"
+     },
+     "kc4_pass": false
+    },
+    {
+     "key": "S-BG-23247|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3660 s; n 150; ln-sd 0.0500",
+     "kind": "T1_REENTRY",
+     "strategy_id": "S-BG-23247",
+     "instrument": "PANW.US",
+     "interval": "4h",
+     "family": "rsi_reversion",
+     "run_on": "2026-11-12",
+     "ruling": "CL-520 (note under addendum 1148)",
+     "version": "rejudge-bound-1",
+     "outcome": "STAYS_FAILED",
+     "before": {
+      "passed": false,
+      "latency_s": 3660.0,
+      "latency_basis": "A PRIORI BOUND (R-CL517-2, dated 2026-11-03): 3660 s for ibkr, the live loop's measured poll interval 3,600 s plus an a-priori 60 s IBKR accept-to-fill (no IBKR probe has filled) (measured: execution delay not measured: ibkr ENTRY unbounded (UNMEASURED, record as of 2026-11-03))"
+     },
+     "figure": {
+      "seconds": 3660.0,
+      "kind": "DERIVED",
+      "n": 150,
+      "ln_sd": 0.05,
+      "basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3660 s; n 150; ln-sd 0.0500"
+     },
+     "rejudged_as": "S-BG-23247-RB",
+     "final_pass": false,
+     "computed_pass": false,
+     "after": {
+      "latency_s": 3660.0,
+      "latency_basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3660 s; n 150; ln-sd 0.0500 (measured: no execution-delay record)"
+     },
+     "doors": {
+      "sample_sufficiency": "FAILED",
+      "parameter_plateau": "PASSED",
+      "regime_lag": "PASSED",
+      "cost_speed_limit": "PASSED",
+      "kc1_risk_gate": "PASSED",
+      "kc2_return_floor": "PASSED",
+      "kc3_fragility": "PASSED"
+     },
+     "kc4_pass": true
+    },
+    {
+     "key": "S-BG-23402|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3600 s; n 150; ln-sd 0.0500",
+     "kind": "T1_REENTRY",
+     "strategy_id": "S-BG-23402",
+     "instrument": "BTC-USD.CC",
+     "interval": "8h",
+     "family": "breakout",
+     "run_on": "2026-11-12",
+     "ruling": "CL-520 (note under addendum 1148)",
+     "version": "rejudge-bound-1",
+     "outcome": "STAYS_FAILED",
+     "before": {
+      "passed": false,
+      "latency_s": 3600.0,
+      "latency_basis": "A PRIORI BOUND (R-CL517-2, dated 2026-11-03): 3600 s for kraken, the live loop's measured poll interval 3,600 s plus the Kraken probes' measured 0.0 s accept-to-fill (measured: execution delay not measured: kraken ENTRY unbounded (UNMEASURED, record as of 2026-11-03))"
+     },
+     "figure": {
+      "seconds": 3600.0,
+      "kind": "DERIVED",
+      "n": 150,
+      "ln_sd": 0.05,
+      "basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3600 s; n 150; ln-sd 0.0500"
+     },
+     "rejudged_as": "S-BG-23402-RB",
+     "final_pass": false,
+     "computed_pass": false,
+     "after": {
+      "latency_s": 3600.0,
+      "latency_basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (null), 3600 s; n 150; ln-sd 0.0500 (measured: no execution-delay record)"
+     },
+     "doors": {
+      "sample_sufficiency": "FAILED",
+      "parameter_plateau": "PASSED",
+      "regime_lag": "PASSED",
+      "cost_speed_limit": "FAILED",
+      "kc1_risk_gate": "FAILED",
+      "kc2_return_floor": "FAILED",
+      "kc3_fragility": "FAILED"
+     },
+     "kc4_pass": true
+    }
+   ]
+  },
+  "fast": {
+   "results": [
+    {
+     "key": "S-BG-23186|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500",
+     "strategy_id": "S-BG-23186",
+     "kind": "T1_REENTRY",
+     "outcome": "STAYS_FAILED",
+     "rejudged_as": "S-BG-23186-RB",
+     "final_pass": false,
+     "computed_pass": false
+    },
+    {
+     "key": "S-BG-23232|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500",
+     "strategy_id": "S-BG-23232",
+     "kind": "T1_REENTRY",
+     "outcome": "STAYS_FAILED",
+     "rejudged_as": "S-BG-23232-RB",
+     "final_pass": false,
+     "computed_pass": false
+    },
+    {
+     "key": "S-BG-23247|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500",
+     "strategy_id": "S-BG-23247",
+     "kind": "T1_REENTRY",
+     "outcome": "STAYS_FAILED",
+     "rejudged_as": "S-BG-23247-RB",
+     "final_pass": false,
+     "computed_pass": false
+    },
+    {
+     "key": "S-BG-23402|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500",
+     "strategy_id": "S-BG-23402",
+     "kind": "T1_REENTRY",
+     "outcome": "STAYS_FAILED",
+     "rejudged_as": "S-BG-23402-RB",
+     "final_pass": false,
+     "computed_pass": false
+    }
+   ],
+   "episodes_added": 4,
+   "pool_added": 44,
+   "admissions": [],
+   "store": [
+    {
+     "key": "S-BG-23186|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500",
+     "kind": "T1_REENTRY",
+     "strategy_id": "S-BG-23186",
+     "instrument": "CSCO.US",
+     "interval": "4h",
+     "family": "stretch_reversion",
+     "run_on": "2026-11-12",
+     "ruling": "CL-520 (note under addendum 1148)",
+     "version": "rejudge-bound-1",
+     "outcome": "STAYS_FAILED",
+     "before": {
+      "passed": false,
+      "latency_s": 3660.0,
+      "latency_basis": "A PRIORI BOUND (R-CL517-2, dated 2026-11-03): 3660 s for ibkr, the live loop's measured poll interval 3,600 s plus an a-priori 60 s IBKR accept-to-fill (no IBKR probe has filled) (measured: execution delay not measured: ibkr ENTRY unbounded (UNMEASURED, record as of 2026-11-03))"
+     },
+     "figure": {
+      "seconds": 60.0,
+      "kind": "DERIVED",
+      "n": 150,
+      "ln_sd": 0.05,
+      "basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500"
+     },
+     "rejudged_as": "S-BG-23186-RB",
+     "final_pass": false,
+     "computed_pass": false,
+     "after": {
+      "latency_s": 60.0,
+      "latency_basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500 (measured: no execution-delay record)"
+     },
+     "doors": {
+      "sample_sufficiency": "FAILED",
+      "parameter_plateau": "PASSED",
+      "regime_lag": "PASSED",
+      "cost_speed_limit": "FAILED",
+      "kc1_risk_gate": "PASSED",
+      "kc2_return_floor": "FAILED",
+      "kc3_fragility": "FAILED"
+     },
+     "kc4_pass": false
+    },
+    {
+     "key": "S-BG-23232|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500",
+     "kind": "T1_REENTRY",
+     "strategy_id": "S-BG-23232",
+     "instrument": "LRCX.US",
+     "interval": "4h",
+     "family": "stretch_reversion",
+     "run_on": "2026-11-12",
+     "ruling": "CL-520 (note under addendum 1148)",
+     "version": "rejudge-bound-1",
+     "outcome": "STAYS_FAILED",
+     "before": {
+      "passed": false,
+      "latency_s": 3660.0,
+      "latency_basis": "A PRIORI BOUND (R-CL517-2, dated 2026-11-03): 3660 s for ibkr, the live loop's measured poll interval 3,600 s plus an a-priori 60 s IBKR accept-to-fill (no IBKR probe has filled) (measured: execution delay not measured: ibkr ENTRY unbounded (UNMEASURED, record as of 2026-11-03))"
+     },
+     "figure": {
+      "seconds": 60.0,
+      "kind": "DERIVED",
+      "n": 150,
+      "ln_sd": 0.05,
+      "basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500"
+     },
+     "rejudged_as": "S-BG-23232-RB",
+     "final_pass": false,
+     "computed_pass": false,
+     "after": {
+      "latency_s": 60.0,
+      "latency_basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500 (measured: no execution-delay record)"
+     },
+     "doors": {
+      "sample_sufficiency": "FAILED",
+      "parameter_plateau": "PASSED",
+      "regime_lag": "PASSED",
+      "cost_speed_limit": "FAILED",
+      "kc1_risk_gate": "FAILED",
+      "kc2_return_floor": "FAILED",
+      "kc3_fragility": "FAILED"
+     },
+     "kc4_pass": false
+    },
+    {
+     "key": "S-BG-23247|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500",
+     "kind": "T1_REENTRY",
+     "strategy_id": "S-BG-23247",
+     "instrument": "PANW.US",
+     "interval": "4h",
+     "family": "rsi_reversion",
+     "run_on": "2026-11-12",
+     "ruling": "CL-520 (note under addendum 1148)",
+     "version": "rejudge-bound-1",
+     "outcome": "STAYS_FAILED",
+     "before": {
+      "passed": false,
+      "latency_s": 3660.0,
+      "latency_basis": "A PRIORI BOUND (R-CL517-2, dated 2026-11-03): 3660 s for ibkr, the live loop's measured poll interval 3,600 s plus an a-priori 60 s IBKR accept-to-fill (no IBKR probe has filled) (measured: execution delay not measured: ibkr ENTRY unbounded (UNMEASURED, record as of 2026-11-03))"
+     },
+     "figure": {
+      "seconds": 60.0,
+      "kind": "DERIVED",
+      "n": 150,
+      "ln_sd": 0.05,
+      "basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500"
+     },
+     "rejudged_as": "S-BG-23247-RB",
+     "final_pass": false,
+     "computed_pass": false,
+     "after": {
+      "latency_s": 60.0,
+      "latency_basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500 (measured: no execution-delay record)"
+     },
+     "doors": {
+      "sample_sufficiency": "FAILED",
+      "parameter_plateau": "PASSED",
+      "regime_lag": "PASSED",
+      "cost_speed_limit": "PASSED",
+      "kc1_risk_gate": "PASSED",
+      "kc2_return_floor": "PASSED",
+      "kc3_fragility": "PASSED"
+     },
+     "kc4_pass": true
+    },
+    {
+     "key": "S-BG-23402|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500",
+     "kind": "T1_REENTRY",
+     "strategy_id": "S-BG-23402",
+     "instrument": "BTC-USD.CC",
+     "interval": "8h",
+     "family": "breakout",
+     "run_on": "2026-11-12",
+     "ruling": "CL-520 (note under addendum 1148)",
+     "version": "rejudge-bound-1",
+     "outcome": "STAYS_FAILED",
+     "before": {
+      "passed": false,
+      "latency_s": 3600.0,
+      "latency_basis": "A PRIORI BOUND (R-CL517-2, dated 2026-11-03): 3600 s for kraken, the live loop's measured poll interval 3,600 s plus the Kraken probes' measured 0.0 s accept-to-fill (measured: execution delay not measured: kraken ENTRY unbounded (UNMEASURED, record as of 2026-11-03))"
+     },
+     "figure": {
+      "seconds": 60.0,
+      "kind": "DERIVED",
+      "n": 150,
+      "ln_sd": 0.05,
+      "basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500"
+     },
+     "rejudged_as": "S-BG-23402-RB",
+     "final_pass": false,
+     "computed_pass": false,
+     "after": {
+      "latency_s": 60.0,
+      "latency_basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (fast), 60 s; n 150; ln-sd 0.0500 (measured: no execution-delay record)"
+     },
+     "doors": {
+      "sample_sufficiency": "FAILED",
+      "parameter_plateau": "PASSED",
+      "regime_lag": "PASSED",
+      "cost_speed_limit": "FAILED",
+      "kc1_risk_gate": "FAILED",
+      "kc2_return_floor": "FAILED",
+      "kc3_fragility": "FAILED"
+     },
+     "kc4_pass": true
+    }
+   ]
+  },
+  "plant_restated": {
+   "results": [
+    {
+     "key": "S-BG-23186|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (plant_restated), 60 s; n 150; ln-sd 0.0500",
+     "strategy_id": "S-BG-23186",
+     "kind": "T1_REENTRY",
+     "outcome": "REFUSED",
+     "refusal": "RESTATED",
+     "why": "the bars from 2020-10-12 no longer reproduce the consumed digest 7bde1e4df67a841a (read 4781c1e2ea395bf7, 3031 of 3031 bars): the vendor restated or the series respanned"
+    }
+   ],
+   "episodes_added": 0,
+   "pool_added": 0,
+   "admissions": [],
+   "store": [
+    {
+     "key": "S-BG-23186|T1_REENTRY|DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (plant_restated), 60 s; n 150; ln-sd 0.0500",
+     "kind": "T1_REENTRY",
+     "strategy_id": "S-BG-23186",
+     "instrument": "CSCO.US",
+     "interval": "4h",
+     "family": "stretch_reversion",
+     "run_on": "2026-11-12",
+     "ruling": "CL-520 (note under addendum 1148)",
+     "version": "rejudge-bound-1",
+     "outcome": "REFUSED",
+     "before": {
+      "passed": false,
+      "latency_s": 3660.0,
+      "latency_basis": "A PRIORI BOUND (R-CL517-2, dated 2026-11-03): 3660 s for ibkr, the live loop's measured poll interval 3,600 s plus an a-priori 60 s IBKR accept-to-fill (no IBKR probe has filled) (measured: execution delay not measured: ibkr ENTRY unbounded (UNMEASURED, record as of 2026-11-03))"
+     },
+     "figure": {
+      "seconds": 60.0,
+      "kind": "DERIVED",
+      "n": 150,
+      "ln_sd": 0.05,
+      "basis": "DERIVED BOUND (R-CL629-1 (iii)): PLANTED by mc_cl520_rerun (plant_restated), 60 s; n 150; ln-sd 0.0500"
+     },
+     "refusal": "RESTATED",
+     "why": "the bars from 2020-10-12 no longer reproduce the consumed digest 7bde1e4df67a841a (read 4781c1e2ea395bf7, 3031 of 3031 bars): the vendor restated or the series respanned"
+    }
+   ]
+  }
+ }
+}

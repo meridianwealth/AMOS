@@ -1,0 +1,25 @@
+{
+ "group": "stage_S",
+ "count": 1,
+ "questions": [
+  {
+   "id": "CQ-S01",
+   "source": "Part 1",
+   "family": "S Commercial bodies",
+   "text": "For commercial Bodies: authorised offer terms, external payment receipts/refunds, delivered customer value, acquisition→payment→delivery→retention events, retained net contribution, lawful basis for customer data, and a separate low-friction cash route?",
+   "required_answer_form": "Commercial evidence set",
+   "trigger": "CONDITIONAL_COMMERCIAL_BODY",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "I02 Brain contribution to P&L attribution",
+   "related_lf": "LF18",
+   "part2_extension": null,
+   "part2_variant_example": "Commercial alternate path verified demand/contribution and switching costs",
+   "part2_variants_merged": 1
+  }
+ ]
+}

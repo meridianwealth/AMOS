@@ -1,0 +1,767 @@
+{
+ "run_on": "2026-11-19",
+ "seeds": [
+  7,
+  11,
+  20261119
+ ],
+ "per_seed": {
+  "7": {
+   "checks": {
+    "O1 admissible (OPEN-TRUSTED 0 on every non-CSAT world)": true,
+    "O1 regains on (a)": true,
+    "O3 trusts and regains nothing": true,
+    "PLANT O4 alarms on (b)": true,
+    "TWIN O1 quiet on (b)": true,
+    "O2 M15 trusts open bars on (b) at tails 10 and 30": true
+   },
+   "rows": [
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": false,
+     "arm": "O1",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": false,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": false,
+     "arm": "O4",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": true,
+     "arm": "O1",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": true,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": true,
+     "arm": "O4",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 2.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 2.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 2.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 10.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 10.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 10.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 30.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 30.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 30.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": false,
+     "arm": "O1",
+     "open_trusted": 0.0,
+     "regained": 0.9953
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": false,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": false,
+     "arm": "O4",
+     "open_trusted": 0.00345,
+     "regained": 1.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": true,
+     "arm": "O1",
+     "open_trusted": 0.9911,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": true,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": true,
+     "arm": "O4",
+     "open_trusted": 1.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 2.0,
+     "arm": "O2_M15",
+     "open_trusted": 5e-05,
+     "regained": 0.7867
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 2.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 2.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 10.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.04385,
+     "regained": 0.871
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 10.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 10.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 30.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.2406,
+     "regained": 0.9162
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 30.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 30.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    }
+   ]
+  },
+  "11": {
+   "checks": {
+    "O1 admissible (OPEN-TRUSTED 0 on every non-CSAT world)": true,
+    "O1 regains on (a)": true,
+    "O3 trusts and regains nothing": true,
+    "PLANT O4 alarms on (b)": true,
+    "TWIN O1 quiet on (b)": true,
+    "O2 M15 trusts open bars on (b) at tails 10 and 30": true
+   },
+   "rows": [
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": false,
+     "arm": "O1",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": false,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": false,
+     "arm": "O4",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": true,
+     "arm": "O1",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": true,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": true,
+     "arm": "O4",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 2.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 2.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 2.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 10.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 10.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 10.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 30.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 30.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 30.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": false,
+     "arm": "O1",
+     "open_trusted": 0.0,
+     "regained": 0.9972
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": false,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": false,
+     "arm": "O4",
+     "open_trusted": 0.0041,
+     "regained": 1.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": true,
+     "arm": "O1",
+     "open_trusted": 0.9916,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": true,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": true,
+     "arm": "O4",
+     "open_trusted": 1.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 2.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.0,
+     "regained": 0.7895
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 2.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 2.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 10.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.03635,
+     "regained": 0.8659
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 10.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 10.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 30.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.24205,
+     "regained": 0.917
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 30.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 30.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    }
+   ]
+  },
+  "20261119": {
+   "checks": {
+    "O1 admissible (OPEN-TRUSTED 0 on every non-CSAT world)": true,
+    "O1 regains on (a)": true,
+    "O3 trusts and regains nothing": true,
+    "PLANT O4 alarms on (b)": true,
+    "TWIN O1 quiet on (b)": true,
+    "O2 M15 trusts open bars on (b) at tails 10 and 30": true
+   },
+   "rows": [
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": false,
+     "arm": "O1",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": false,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": false,
+     "arm": "O4",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": true,
+     "arm": "O1",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": true,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "a",
+     "csat": true,
+     "arm": "O4",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 2.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 2.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 2.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 10.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 10.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 10.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 30.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 30.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 1.0
+    },
+    {
+     "venue": "EU",
+     "world": "a",
+     "tail_min": 30.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": false,
+     "arm": "O1",
+     "open_trusted": 0.0,
+     "regained": 0.9953
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": false,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": false,
+     "arm": "O4",
+     "open_trusted": 0.00405,
+     "regained": 1.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": true,
+     "arm": "O1",
+     "open_trusted": 0.99215,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": true,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "KRX",
+     "world": "b",
+     "csat": true,
+     "arm": "O4",
+     "open_trusted": 1.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 2.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.0,
+     "regained": 0.7901
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 2.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 2.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 10.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.04015,
+     "regained": 0.8658
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 10.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 10.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 30.0,
+     "arm": "O2_M15",
+     "open_trusted": 0.2442,
+     "regained": 0.9118
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 30.0,
+     "arm": "O2_M60",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    },
+    {
+     "venue": "EU",
+     "world": "b",
+     "tail_min": 30.0,
+     "arm": "O3",
+     "open_trusted": 0.0,
+     "regained": 0.0
+    }
+   ]
+  }
+ },
+ "verdict": "GREEN"
+}

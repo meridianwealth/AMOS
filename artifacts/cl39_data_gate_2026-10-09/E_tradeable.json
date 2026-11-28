@@ -1,0 +1,58 @@
+{
+ "eligibility_registry_records": 4,
+ "judged_instruments_by_screening_state": {
+  "FAIL": 19,
+  "NEEDS_LOOKTHROUGH": 23,
+  "NO_RECORD": 11,
+  "PASS": 679,
+  "UNREVIEWED_ADMITTED": 43
+ },
+ "merged_total": 1276,
+ "merged_universe_by_class": {
+  "commodities": {
+   "PASS": 17
+  },
+  "crypto": {
+   "FAIL": 26,
+   "NEEDS_LOOKTHROUGH": 74,
+   "OTHER": 2,
+   "PASS": 166,
+   "UNREVIEWED_ADMITTED": 284
+  },
+  "equities_research_proxies": {
+   "FAIL": 4
+  },
+  "equities_screened": {
+   "PASS": 5
+  },
+  "equities_singles": {
+   "PASS": 655
+  },
+  "fixed_income": {
+   "FAIL": 1,
+   "PASS": 1
+  },
+  "forex": {
+   "PASS": 28
+  },
+  "real_estate": {
+   "FAIL": 1,
+   "PASS": 1
+  },
+  "research_only": {
+   "NO_RECORD": 11
+  }
+ },
+ "screening_register_instruments": 177,
+ "screening_register_latest_by_suffix": {
+  "CC|FAIL": 15,
+  "CC|NEEDS_LOOKTHROUGH": 9,
+  "CC|PASS": 44,
+  "FOREX|PASS": 10,
+  "US|FAIL": 22,
+  "US|NEEDS_LOOKTHROUGH": 7,
+  "US|PASS": 59,
+  "bare|FAIL": 6,
+  "bare|PASS": 5
+ }
+}

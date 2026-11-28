@@ -1,0 +1,196 @@
+# R-CL769 — the four-step readiness of a ruling ask, read from its own commits (F197-ASK-FOUR-STEP-UNCHECKED, CL-769)
+
+Session A6, worktree wt-A6, 2026-11-19. Build: `adaptive_apex/governance/ask_readiness.py`, `tools/ask_readiness.py`,
+the print in `tools/assignments.py report`, plants `tests/test_cl769_ask_readiness.py`.
+
+## Route (R4)
+
+The claim: *nothing checks that a ruling ask went through the four steps in order before it reaches Hussain.*
+The row (vault `05-build/open-items.md`, CL-769) quotes it: *"No tool reads the commit times of each step, whether
+every option was broken alone before the first simulation commit, whether step 2 quotes a fetched source, or
+whether the results artifact cites the pre-registration hash."*
+
+1. Own cached data: the notes themselves carry the order. Each four-step commit message names its step
+   (`efc881b4 "CL-743 four-step redo, STEP 1"`, `b1dec7ef "STEP 4 PRE-REGISTRATION (committed before the script
+   is written"`), and each note heads its steps `## Step k`. The order is on the record. Nothing reads it.
+2. Docstrings: `tools/r24_conformance.py` (CL-863) reads a note's LEGS and a declared `Four-step: step k of 4`
+   marker. It reads text, not commit order, and it says so: *"a note declaring a four-step step 1-3 is admitted"*.
+3. Provenance: the method is ruled (2026-11-14, tightened 2026-11-17, 2026-11-18, and 2026-11-19 on R-CL79-1).
+4. Consumer: amos-assistant, before presenting. `tools/assignments.py report` is where a hand-off's RULINGS
+   and PROVISIONALS reach it on the record.
+5. Store: git history.
+6. Ledger: the row is logged at Hussain's word, *"log it as a fault that builders arent following proper
+   discipline to solve rulings"*.
+The defect claim survives step 2: `capability_inventory.py --check ask_readiness` finds no module. `--check four_step` finds
+only r24_conformance and per-ask `mc_` gates. `--check pre_registration` finds no module.
+
+## Differential
+
+- **G-a, no reader of the order.** The order is in git, and no tool reads it. *Separating evidence:* CL-758's
+  break-test `2d7229bf` (13:18Z) landed after its results `04e61359` (13:15Z), and git shows it in one
+  `git log`. A reader would have printed it. The assistant read it by hand and missed it.
+- **G-b, the steps are not marked, so no reader is possible.** *Separated by:* 49 of the 329 notes that
+  pre-register name every step in a heading (measured below). Recent asks are readable. Older ones are not,
+  and that is a separate cost which the fail-closed rule carries.
+- **G-c, the discipline itself (builders skip steps).** This is real, but a reader is what makes a skip
+  visible before Hussain spends attention on it. The row's scope is the check, not the builders.
+Chosen: **G-a**, with G-b handled by failing closed.
+
+## Gap (R3)
+
+**Missing:** a mechanism that reads, from a note's commits, whether steps 1, 2 and 3 each landed in their own
+commit before the pre-registration, whether the gate as run was committed alone after the pre-registration and
+before the results, whether the results cite the pre-registration, whether step 2 quotes a source and marks
+abstract-only reads NOT USED, and whether step 3 states a recommendation.
+**Today, in its absence:** the assistant reads commit times by hand, and the row shows that this fails.
+
+**What the mechanism does that the check does not require:** it reads ORDER from git rather than from the
+note's own claims, so a note that says *"committed before any code"* is believed only if the graph agrees.
+It judges the gate AS RUN (its newest commit by the results), so a gate re-committed for a second
+registration is read correctly. It names each failing obligation with its commits. It runs where provisionals
+reach the assistant on the record, not only when someone remembers to run it.
+
+## Classification
+
+The fix moves no money, venue order, universe or compliance item. It is no §51 or §46.3 amendment and no
+append-only rewrite. It sends nothing outside, and it puts **no new number in a decision path**. A minimum
+minutes-between-steps was considered and REJECTED for that reason: the row's 61 s and 1m47s gaps are evidence
+of a missing gate commit, and G1 carries that. The verdict refuses nothing, because holding an ask stays the
+assistant's act. The engineering readings of the ruled method are self-resolved under addendum 718 as
+**R-CL769-1 (PROVISIONAL)**, below.
+
+## Pre-mortem — "this failed in a month: why?"
+
+1. **Gamed.** Steps are committed in the right order but written after the fact (Yamada's "PARKing"). The order
+   is right and the substance is staged. *Mitigation:* none in this tool. It reads form, says so, and leaves
+   substance to the assistant.
+2. **Ignored.** Everything reads NOT READY (the census: 328 of 329), so the verdict becomes noise.
+   *Mitigation:* the census is dominated by notes written before the step headings. Recent four-step notes
+   fail on 1 to 3 named obligations each, every one an act the builder can fix (cite the sha, commit the gate
+   alone). An ask from today should pass.
+3. **Brittle reader.** A heading form not foreseen is classed wrongly. This was seen in measurement twice and
+   fixed (below). *Mitigation:* fail closed, with the heading form named in the finding.
+4. **Wrong tree.** The assistant's tree has not received a session's commits, so the note reads "no committed
+   history". *Mitigation:* the finding says so. Run it after landing.
+
+## Research, graded (source grades: A peer-reviewed and replicated · B practitioner, seller named · C anecdote · E pre-register)
+
+Fetched by a research leg on 2026-11-19. Where a reading was abstract-only, the row says so. A source used
+only at abstract depth is marked NOT USED for any claim beyond its abstract.
+
+| Grade | Source | Depth | Quote | Bears on |
+|---|---|---|---|---|
+| A | (peer-reviewed; replication not checked) Claesen, Gomes, Tuerlinckx & Vanpaemel, "Comparing dream to reality", *R. Soc. Open Sci.* 8:211037 (2021) | full text (Europe PMC XML) | *"Two out of 27 preregistered studies contained no deviations from the preregistration plan."* and §4.1: *"Vague preregistration plans allow for too much wiggle room and do not contribute to transparency."* | Unchecked adherence fails even among volunteers. A vague plan is not checkable, which supports failing closed on unreadable steps |
+| A | (peer-reviewed; replication not checked) Goldacre et al., "COMPare", *Trials* 20:118 (2019) | full text (first 100k of 128k chars) | *"365 novel outcomes were reported without declaration in total, a mean of 5.4 per trial."* | Results that do not tie back to their registration drift silently. Supports C1, the results citing the registration. It audits content against the registry, not order |
+| A | (peer-reviewed position paper, no measurement) Nosek, Ebersole, DeHaven & Mellor, "The preregistration revolution", *PNAS* 115:2600 (2018) | ABSTRACT ONLY, NOT USED beyond the abstract | *"define the research questions and analysis plan before observing the research outcomes"* | The plan precedes the outcome. Supports O4 and G1's "after the pre-registration, before the results" |
+| C | (opinion, no measurement; **argues the other way**) Yamada, "How to crack pre-registration", *Front. Psychol.* 9:1831 (2018) | full text | *"the time stamps of uploaded data files can easily be forged or tampered with in various ways"* | An order check can be satisfied by a staged sequence. Pre-mortem 1. Git's graph is harder to forge than a file time, but a builder can still commit steps written after the fact |
+| A | (peer-reviewed critical review; **argues the other way**) Rubin, "Does preregistration improve the credibility of research findings?", *TQMP* 16:376 (2020) | ABSTRACT ONLY, NOT USED beyond the abstract | *"preregistration's historical transparency does not facilitate judgments about the credibility of research findings"* | Order is not credibility. The tool's LIMITS say it reads form, never substance |
+| A | (a pair; the second **argues the other way**) Haynes et al., *NEJM* 360:491 (2009); Urbach et al., *NEJM* 370:1029 (2014) | ABSTRACT ONLY, NOT USED beyond the abstracts | Urbach: implementation *"was not associated with significant reductions in operative mortality or complications."* | A checklist that works in a study can show no effect when mandated. This is why the verdict is printed beside the receipt, for the assistant's reading, and refuses nothing |
+| E | none found: how often an internal research note's step order is staged after the fact | — | — | Worth pre-registering once the verdicts accumulate: the share of READY asks later sent back on substance |
+
+Szollosi et al. 2020 (*TiCS*) was CITED, NOT READ. The full text was unreachable, and it is not used.
+
+## Reconciliation (code · vault · research)
+
+- **Code** (what runs): `r24_conformance` reads a note's legs and a declared step marker. `fold_claim.py` checks
+  that a ruling exists. Nothing reads step order.
+- **Vault** (what was ruled): strict order, each step its own commit, sources from full text or marked NOT
+  USED, the recommendation in step 3, the gate committed ALONE after the pre-registration and before any scored
+  run, and results citing the pre-registration. The row adds *"results artifact cites the pre-registration
+  hash"*.
+- **Research:** registration before outcomes (Nosek) and results traceable to the registration (COMPare) are
+  what adherence audits measure. The literature's own audits (Claesen, COMPare) are done by hand, on content.
+  None reads order mechanically. The sources arguing the other way say an order check confers no credibility
+  and can be gamed.
+- **Where they disagree, and why:** the vault rules order. The research says order is necessary and not
+  sufficient. The reconciled build reads order, states that it does not read substance, and leaves substance to
+  the assistant. A second disagreement is between **code** and **practice**. The assistant ACCEPTED asks this
+  reader marks NOT READY: the CL-743 redo cites its gate pin, not its pre-registration, and its last gate
+  commit carries results. CL-762 cites the gate commit `9a147b8f`, not `85981ce2`. Cause: the gate-alone rule
+  is dated 2026-11-19, after several of those asks, and "cite the pre-registration" was read loosely by hand.
+  This is a **stale reading, not a wrong rule**, and is surfaced as R-CL769-1.
+
+## Own measurement (derived from data: this tree's git history at f8d54510)
+
+Every `research/R-*.md` whose text mentions a pre-registration: **329 notes**.
+`scratchpad census.py` runs `ask_readiness.check` on each.
+- **READY: 1**, `research/R-F14-lookahead-latency.md` (A11, four steps complete, pre-registration e8fe8ef3,
+  results c46a07b5).
+- **NOT READY: 328.** Findings by obligation, as counts of notes: UNREADABLE 280 (no step or results heading;
+  mostly pre-method notes), G1 46, O1 37, C1 34, O3 17, O4 2, Q1 2, O2 1, Q2 1.
+- **The labelled send-backs the row records, all NOT READY (6 of 6):**
+  - CL-758: the newest round's gate landed in its results commit.
+  - CL-729: step 1 landed between the pre-registration and the results (O4), and the results cite no
+    pre-registration.
+  - CL-743 (A4's first note): steps unreadable, and the gate was committed with its pre-registration.
+  - F12 station: unreadable steps, and the gate in the results commit.
+  - CL-697: no readable results.
+  - R-CL79-1: the gate landed in the results commit `00771e76`, the reason the assistant gave for the send-back.
+- **The reader's own defects found while measuring, and fixed before the plants:**
+  - (1) A heading that mentions "step 1" mid-text (*"What the full texts change against step 1"*) was classed
+    as step 1. The fix: the step must lead the heading.
+  - (2) A results heading naming its pre-registration (*"RESULTS ... against the pre-registration at 7dc858f4"*)
+    was classed as a pre-registration. The fix: the first word decides.
+  - (3) A prose line explaining "abstract-only" was read as a source. The fix: only table rows and list items.
+  - (4) A pre-registration citing an older gate as context (F168 names CL-683's) made that gate the one under
+    test. The fix: the gate is the one both the pre-registration and the results name.
+  - (5) The healthy twin found a sha cited in the results HEADING unread. The fix: the heading is read.
+
+## Simulation leg
+
+**No figure, threshold or policy in a decision path moves**, so no `mc_` gate is owed (drill step 13). The
+verdict is advisory and adds no number. The leg that stands in for it is the plant set, which replays the
+row's own labelled cases. In `tests/test_cl769_ask_readiness.py`:
+- 9 RED plants, one per send-back shape: break after the run (CL-758), steps in one commit (CL-697), results not
+  citing the pre-registration (CL-743), gate in the pre-registration commit (CL-762), gate with its results
+  (R-CL79-1), gate not alone, abstract-only unmarked, no recommendation, late option after the recommendation;
+  plus unreadable steps.
+- One GREEN twin on the same path, run in order.
+- 6 heading-class cases, the report wiring, and the citation reader.
+On HEAD f8d54510 the module does not exist, so all 19 fail at import. After the build: 19 collected, 19 passed.
+The real-history measurement above is the out-of-sample leg: 6 of 6 labelled send-backs read NOT READY, and the one note
+known complete reads READY.
+*Scenarios the research covered that this misses:* staged-after-the-fact steps (Yamada) and content
+mismatch with the registration (COMPare's outcome switching). Both are substance, outside a form reader, and
+stated in the module's LIMITS.
+
+## Break-test before adopting (the seven items)
+
+- **Reused holdout:** the labelled cases were read to write the reader, and five reader defects were fixed on
+  them. The independent check is the 329-note census, run after, and its one READY is a note written by another
+  session that was never read while building.
+- **Hindsight labels:** the send-back labels come from the row (logged 2026-11-17), not chosen by this build.
+- **Small N per cell:** 6 labelled send-backs and 1 known-complete note. Stated, not generalised. Precision on
+  future asks is the E row.
+- **Uncounted trials:** the reader was run 5 times on the 12-note set while fixing defects 1 to 4, and twice on
+  the census. All counted here.
+- **Cost differences:** none. No trading figure.
+- **A settled ruling it re-opens:** none. Every obligation cites a ruled form. Strictness about the readings is
+  R-CL769-1.
+- **An existing module it duplicates:** `r24_conformance` reads legs, and a step marker the note DECLARES. This
+  reads order from git. It does not import or replace r24. Both are run on different questions.
+
+## Triangulation
+
+**Agreement:** the code (no order reader), the vault (strict order, ruled) and the research (registration before
+outcome, results traceable to it) agree that the gap is real and that order is checkable. They DISAGREE on
+sufficiency: research says order is not credibility, and the assistant's practice accepted asks the strict
+reading refuses. The build takes the vault's order, states the research's limit, and surfaces the practice gap
+as R-CL769-1 rather than resolving it.
+
+## R-CL769-1 (PROVISIONAL, self-resolved under addendum 718; for Hussain's confirm via amos-assistant)
+
+Three readings of the ruled method that the reader makes strictly:
+- (a) a step whose heading does not name it is UNREADABLE and NOT READY;
+- (b) results must cite the pre-registration's own commit; a gate or pin commit is not enough;
+- (c) the gate as run must sit in a commit of gate scripts alone.
+**Recommendation: keep all three strict.** Each costs a builder one rename, one citation or one separate commit.
+The alternative costs Hussain a decision on an ask the reader could not vouch for. **Break-test:** under (b)
+and (c), the accepted CL-743 and CL-762 asks would have been held for one more commit each. Neither recommendation would
+have changed. Nothing is refused either way, because the verdict is printed.
+
+## Contract
+
+Goes quiet: an ask presented while its note reads NOT READY, once the assistant reads the printed verdict.
+Must not move: `tools/assignments.py report`'s recording (the verdict prints after REPORT RECORDED, and refuses
+nothing), and r24_conformance. By 2026-11-26.

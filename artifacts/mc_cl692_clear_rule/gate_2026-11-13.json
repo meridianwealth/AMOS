@@ -1,0 +1,11 @@
+{
+ "window": [
+  "2026-11-09T00:00:00Z",
+  "2026-11-13T10:00:00Z"
+ ],
+ "contexts": 62,
+ "plant": false,
+ "fails": [],
+ "verdict": "GREEN",
+ "read_on": "2026-11-13"
+}

@@ -1,0 +1,24 @@
+# THE OPEN ITEM THAT OWNS EACH DISTINCT MISSING DATA INPUT.
+#
+# Read by `adaptive_apex/research/data_gaps.py` `load_items`. One entry per
+# kind in `data_gaps.KINDS`; a kind with parked cells and no entry reads OPEN
+# ITEM OWED in `data/loop_state/bg_data_gap_state.json`, and
+# `tools/data_gaps.py --draft DIR` writes its door draft. The opportunity cost
+# lives in the gap state, refreshed every sweep — never restated here.
+#
+# Logged 2026-10-12 through the door (`tools/log_fault.py`), cluster
+# F70-DATA-GAP-OPEN-ITEMS, under CL-39 sub-ruling 7 and CL-41 (i) (addendum
+# 665). FIELD_VOLUME and FIELD_OHLC have no parked cell yet (no hunted
+# family reads a field beyond close); their items are filed when the first
+# cell parks on one.
+
+items:
+  MORE_HISTORY:
+    open_item: CL-212
+  CLEAN_SERIES:
+    open_item: CL-213
+  # F04 (2026-10-13): the open item for AUX_FEED, logged through the door into
+  # cluster F14-VENDOR-FETCH-AND-TIME (a producer is a fetch problem; agreed
+  # with the F70 session).
+  AUX_FEED:
+    open_item: CL-214

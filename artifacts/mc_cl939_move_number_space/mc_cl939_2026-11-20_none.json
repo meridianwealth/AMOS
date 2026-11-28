@@ -1,0 +1,24 @@
+{
+ "plant": "none",
+ "rows": 1732,
+ "issuing_refused": [],
+ "shared_numbers": [
+  156,
+  158,
+  165,
+  208,
+  253
+ ],
+ "N1": false,
+ "N1_caught": [],
+ "N1_missed": [
+  "F156-SERIAL-TEST-UNGATED",
+  "F158-S28F-OBSERVED-REFUSALS",
+  "F165-M11-HARNESS-PAPER-TEST-LOG",
+  "F208-ATTENTION-INDEX-SURROGATE",
+  "F253-MOVED-REFUSAL-OUTSIDE-TURN"
+ ],
+ "N2_wrong": [],
+ "N3_passed_issued": 361,
+ "verdict": "RED"
+}

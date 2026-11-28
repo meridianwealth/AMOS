@@ -1,0 +1,44 @@
+{
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true
+ },
+ "seeds": [
+  20261104,
+  518,
+  7,
+  91234
+ ],
+ "selection": {
+  "adopt_session": true,
+  "median_gain": 0.444,
+  "per_series": {
+   "AMD.US": {
+    "positional": 0.353,
+    "session": 0.991,
+    "utc_grid": 0.657
+   },
+   "BHP.AU": {
+    "positional": 0.253,
+    "session": 0.993,
+    "utc_grid": 0.308
+   },
+   "ISUS.LSE": {
+    "positional": 0.204,
+    "session": 0.726,
+    "utc_grid": 0.437
+   },
+   "SPY.US": {
+    "positional": 0.377,
+    "session": 0.991,
+    "utc_grid": 0.657
+   }
+  },
+  "read": true
+ }
+}

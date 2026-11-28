@@ -1,0 +1,1881 @@
+{
+ "any_max": 0.3232,
+ "bars_needed": {
+  "ANY": 92.82178217821783,
+  "MED": 1637.1077762619373,
+  "PF": {
+   "abnormal_day_momentum": 5769.2307692307695,
+   "abnormal_drop": 661.521499448732,
+   "abnormal_fall_fx": 1050.7880910683014,
+   "abnormal_rise_fx": 1169.5906432748538,
+   "bollinger_squeeze": 3921.5686274509803,
+   "breakout": 2214.0221402214024,
+   "dead_cat": 7142.857142857143,
+   "divergence": 1796.4071856287426,
+   "hull_ma": 556.0704355885078,
+   "intraday_momentum": 1503.7593984962407,
+   "log_corridor": 25000.000000000004,
+   "ma_cross": 2714.9321266968323,
+   "ma_crossover": 11111.111111111111,
+   "macd": 725.5139056831923,
+   "martingale_dca": 92.82178217821783,
+   "nr7_close": 456.6210045662101,
+   "opex_week": 629.5907660020987,
+   "rsi2_trend": 1071.4285714285713,
+   "rsi_reversion": 4800.0,
+   "seasonality": 1242.2360248447205,
+   "stoch_rsi": 807.5370121130551,
+   "stretch_reversion": 2898.550724637681,
+   "ts_momentum": 3409.090909090909,
+   "vcp": 2790.697674418605
+  },
+  "SQ": 25000.000000000004
+ },
+ "basket": [
+  "AAPL.US",
+  "AMD.US",
+  "BTC-USD.CC",
+  "ETH-USD.CC",
+  "EURUSD.FOREX",
+  "ISUS.LSE",
+  "MSFT.US",
+  "SPY.US",
+  "XOM.US",
+  "XRP-USD.CC"
+ ],
+ "daily_basket": {
+  "cells": 30,
+  "cells_every_family_can_test_in_truth": 0,
+  "cells_no_family_can_test_in_truth": 0,
+  "cells_where_families_DISAGREE_in_truth": 30,
+  "errors": {},
+  "instruments_read": 10,
+  "per_cell": [
+   {
+    "bars": 6381,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "AAPL.US"
+   },
+   {
+    "bars": 1243,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 9,
+    "instrument": "AAPL.US"
+   },
+   {
+    "bars": 1394,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 12,
+    "instrument": "AAPL.US"
+   },
+   {
+    "bars": 6248,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 19,
+    "instrument": "AMD.US"
+   },
+   {
+    "bars": 1436,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 11,
+    "instrument": "AMD.US"
+   },
+   {
+    "bars": 1333,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 11,
+    "instrument": "AMD.US"
+   },
+   {
+    "bars": 4419,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 17,
+    "instrument": "BTC-USD.CC"
+   },
+   {
+    "bars": 614,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 2,
+    "instrument": "BTC-USD.CC"
+   },
+   {
+    "bars": 670,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 6,
+    "instrument": "BTC-USD.CC"
+   },
+   {
+    "bars": 2987,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 15,
+    "instrument": "ETH-USD.CC"
+   },
+   {
+    "bars": 379,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "ETH-USD.CC"
+   },
+   {
+    "bars": 486,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "ETH-USD.CC"
+   },
+   {
+    "bars": 6844,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "EURUSD.FOREX"
+   },
+   {
+    "bars": 1203,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "EURUSD.FOREX"
+   },
+   {
+    "bars": 1413,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "EURUSD.FOREX"
+   },
+   {
+    "bars": 2193,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 14,
+    "instrument": "ISUS.LSE"
+   },
+   {
+    "bars": 249,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "ISUS.LSE"
+   },
+   {
+    "bars": 340,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "ISUS.LSE"
+   },
+   {
+    "bars": 6300,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "MSFT.US"
+   },
+   {
+    "bars": 1317,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "MSFT.US"
+   },
+   {
+    "bars": 1401,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 12,
+    "instrument": "MSFT.US"
+   },
+   {
+    "bars": 5458,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 17,
+    "instrument": "SPY.US"
+   },
+   {
+    "bars": 1303,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 9,
+    "instrument": "SPY.US"
+   },
+   {
+    "bars": 1478,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 13,
+    "instrument": "SPY.US"
+   },
+   {
+    "bars": 6124,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "XOM.US"
+   },
+   {
+    "bars": 1524,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 12,
+    "instrument": "XOM.US"
+   },
+   {
+    "bars": 1370,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 12,
+    "instrument": "XOM.US"
+   },
+   {
+    "bars": 3384,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "XRP-USD.CC"
+   },
+   {
+    "bars": 687,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 4,
+    "instrument": "XRP-USD.CC"
+   },
+   {
+    "bars": 512,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "XRP-USD.CC"
+   }
+  ],
+  "per_instrument": {
+   "AAPL.US": {
+    "bars": 9290,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 6381,
+     "VOLATILE_ADVANCE": 1243,
+     "VOLATILE_DRAWDOWN": 1394
+    },
+    "labelled": 9018,
+    "seconds": 15.0
+   },
+   "AMD.US": {
+    "bars": 9289,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 6248,
+     "VOLATILE_ADVANCE": 1436,
+     "VOLATILE_DRAWDOWN": 1333
+    },
+    "labelled": 9017,
+    "seconds": 16.4
+   },
+   "BTC-USD.CC": {
+    "bars": 5975,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 4419,
+     "VOLATILE_ADVANCE": 614,
+     "VOLATILE_DRAWDOWN": 670
+    },
+    "labelled": 5703,
+    "seconds": 9.6
+   },
+   "ETH-USD.CC": {
+    "bars": 4124,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 2987,
+     "VOLATILE_ADVANCE": 379,
+     "VOLATILE_DRAWDOWN": 486
+    },
+    "labelled": 3852,
+    "seconds": 6.4
+   },
+   "EURUSD.FOREX": {
+    "bars": 9732,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 6844,
+     "VOLATILE_ADVANCE": 1203,
+     "VOLATILE_DRAWDOWN": 1413
+    },
+    "labelled": 9460,
+    "seconds": 16.4
+   },
+   "ISUS.LSE": {
+    "bars": 3054,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 2193,
+     "VOLATILE_ADVANCE": 249,
+     "VOLATILE_DRAWDOWN": 340
+    },
+    "labelled": 2782,
+    "seconds": 4.7
+   },
+   "MSFT.US": {
+    "bars": 9290,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 6300,
+     "VOLATILE_ADVANCE": 1317,
+     "VOLATILE_DRAWDOWN": 1401
+    },
+    "labelled": 9018,
+    "seconds": 15.7
+   },
+   "SPY.US": {
+    "bars": 8511,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 5458,
+     "VOLATILE_ADVANCE": 1303,
+     "VOLATILE_DRAWDOWN": 1478
+    },
+    "labelled": 8239,
+    "seconds": 16.0
+   },
+   "XOM.US": {
+    "bars": 9290,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 6124,
+     "VOLATILE_ADVANCE": 1524,
+     "VOLATILE_DRAWDOWN": 1370
+    },
+    "labelled": 9018,
+    "seconds": 16.2
+   },
+   "XRP-USD.CC": {
+    "bars": 4855,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 3384,
+     "VOLATILE_ADVANCE": 687,
+     "VOLATILE_DRAWDOWN": 512
+    },
+    "labelled": 4583,
+    "seconds": 8.4
+   }
+  },
+  "rows": 720,
+  "scored": {
+   "ANY": {
+    "FP": 400,
+    "TP": 320,
+    "accuracy": 0.4444444444444444,
+    "false_testable_share_of_truly_untestable": 1.0,
+    "missed_share_of_truly_testable": 0.0,
+    "n": 720,
+    "reads_testable_share": 1.0
+   },
+   "MED": {
+    "FN": 148,
+    "FP": 68,
+    "TN": 332,
+    "TP": 172,
+    "accuracy": 0.7,
+    "false_testable_share_of_truly_untestable": 0.17,
+    "missed_share_of_truly_testable": 0.4625,
+    "n": 720,
+    "reads_testable_share": 0.3333333333333333
+   },
+   "NONE": {
+    "accuracy": null,
+    "false_testable_share_of_truly_untestable": null,
+    "missed_share_of_truly_testable": null,
+    "n": 0,
+    "no_answer": 720,
+    "reads_testable_share": null
+   },
+   "PF": {
+    "FN": 37,
+    "FP": 60,
+    "TN": 340,
+    "TP": 283,
+    "accuracy": 0.8652777777777778,
+    "false_testable_share_of_truly_untestable": 0.15,
+    "missed_share_of_truly_testable": 0.115625,
+    "n": 720,
+    "reads_testable_share": 0.47638888888888886
+   },
+   "SQ": {
+    "FN": 320,
+    "TN": 400,
+    "accuracy": 0.5555555555555556,
+    "false_testable_share_of_truly_untestable": 0.0,
+    "missed_share_of_truly_testable": 1.0,
+    "n": 720,
+    "reads_testable_share": 0.0
+   }
+  }
+ },
+ "daily_records_in_store_outside_basket": 992,
+ "daily_sample": {
+  "cells": 90,
+  "cells_every_family_can_test_in_truth": 0,
+  "cells_no_family_can_test_in_truth": 6,
+  "cells_where_families_DISAGREE_in_truth": 84,
+  "errors": {},
+  "instruments_read": 30,
+  "per_cell": [
+   {
+    "bars": 1920,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 13,
+    "instrument": "ARPA-USD.CC"
+   },
+   {
+    "bars": 285,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "ARPA-USD.CC"
+   },
+   {
+    "bars": 207,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "ARPA-USD.CC"
+   },
+   {
+    "bars": 1473,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 9,
+    "instrument": "AUCTION-USD.CC"
+   },
+   {
+    "bars": 196,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "AUCTION-USD.CC"
+   },
+   {
+    "bars": 152,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "AUCTION-USD.CC"
+   },
+   {
+    "bars": 1659,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 11,
+    "instrument": "AXS-USD.CC"
+   },
+   {
+    "bars": 138,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "AXS-USD.CC"
+   },
+   {
+    "bars": 138,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "AXS-USD.CC"
+   },
+   {
+    "bars": 1056,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 8,
+    "instrument": "BAR.US"
+   },
+   {
+    "bars": 495,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 5,
+    "instrument": "BAR.US"
+   },
+   {
+    "bars": 478,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "BAR.US"
+   },
+   {
+    "bars": 1643,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 13,
+    "instrument": "BDRFY.US"
+   },
+   {
+    "bars": 266,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "BDRFY.US"
+   },
+   {
+    "bars": 333,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 0,
+    "instrument": "BDRFY.US"
+   },
+   {
+    "bars": 1163,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 7,
+    "instrument": "BOBA-USD.CC"
+   },
+   {
+    "bars": 161,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "BOBA-USD.CC"
+   },
+   {
+    "bars": 230,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "BOBA-USD.CC"
+   },
+   {
+    "bars": 6867,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "CHFUSD.FOREX"
+   },
+   {
+    "bars": 1377,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 12,
+    "instrument": "CHFUSD.FOREX"
+   },
+   {
+    "bars": 1173,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "CHFUSD.FOREX"
+   },
+   {
+    "bars": 4947,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "CHRW.US"
+   },
+   {
+    "bars": 994,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "CHRW.US"
+   },
+   {
+    "bars": 1107,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "CHRW.US"
+   },
+   {
+    "bars": 4994,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "EBAY.US"
+   },
+   {
+    "bars": 832,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 9,
+    "instrument": "EBAY.US"
+   },
+   {
+    "bars": 985,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 8,
+    "instrument": "EBAY.US"
+   },
+   {
+    "bars": 4351,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "EFA.US"
+   },
+   {
+    "bars": 777,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 6,
+    "instrument": "EFA.US"
+   },
+   {
+    "bars": 952,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 9,
+    "instrument": "EFA.US"
+   },
+   {
+    "bars": 2451,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 13,
+    "instrument": "EOS-USD.CC"
+   },
+   {
+    "bars": 241,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "EOS-USD.CC"
+   },
+   {
+    "bars": 464,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "EOS-USD.CC"
+   },
+   {
+    "bars": 6850,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "EURZAR.FOREX"
+   },
+   {
+    "bars": 1887,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 12,
+    "instrument": "EURZAR.FOREX"
+   },
+   {
+    "bars": 1156,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 12,
+    "instrument": "EURZAR.FOREX"
+   },
+   {
+    "bars": 6874,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "GBPCAD.FOREX"
+   },
+   {
+    "bars": 1236,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "GBPCAD.FOREX"
+   },
+   {
+    "bars": 1313,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "GBPCAD.FOREX"
+   },
+   {
+    "bars": 1134,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 7,
+    "instrument": "GLMR-USD.CC"
+   },
+   {
+    "bars": 165,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "GLMR-USD.CC"
+   },
+   {
+    "bars": 203,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "GLMR-USD.CC"
+   },
+   {
+    "bars": 3464,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "HOCPY.US"
+   },
+   {
+    "bars": 790,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 9,
+    "instrument": "HOCPY.US"
+   },
+   {
+    "bars": 804,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 8,
+    "instrument": "HOCPY.US"
+   },
+   {
+    "bars": 1834,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 14,
+    "instrument": "HXGBY.US"
+   },
+   {
+    "bars": 425,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "HXGBY.US"
+   },
+   {
+    "bars": 466,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 3,
+    "instrument": "HXGBY.US"
+   },
+   {
+    "bars": 2449,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 13,
+    "instrument": "IOTA-USD.CC"
+   },
+   {
+    "bars": 350,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "IOTA-USD.CC"
+   },
+   {
+    "bars": 376,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "IOTA-USD.CC"
+   },
+   {
+    "bars": 7034,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "JPYSEK.FOREX"
+   },
+   {
+    "bars": 1456,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 12,
+    "instrument": "JPYSEK.FOREX"
+   },
+   {
+    "bars": 932,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "JPYSEK.FOREX"
+   },
+   {
+    "bars": 772,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 5,
+    "instrument": "LSRCY.US"
+   },
+   {
+    "bars": 252,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "LSRCY.US"
+   },
+   {
+    "bars": 260,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "LSRCY.US"
+   },
+   {
+    "bars": 376,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 2,
+    "instrument": "MON-USD.CC"
+   },
+   {
+    "bars": 179,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "MON-USD.CC"
+   },
+   {
+    "bars": 150,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "MON-USD.CC"
+   },
+   {
+    "bars": 7018,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 19,
+    "instrument": "NOKAUD.FOREX"
+   },
+   {
+    "bars": 1286,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 12,
+    "instrument": "NOKAUD.FOREX"
+   },
+   {
+    "bars": 1199,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "NOKAUD.FOREX"
+   },
+   {
+    "bars": 6597,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 17,
+    "instrument": "NOKCHF.FOREX"
+   },
+   {
+    "bars": 1096,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "NOKCHF.FOREX"
+   },
+   {
+    "bars": 1730,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 11,
+    "instrument": "NOKCHF.FOREX"
+   },
+   {
+    "bars": 344,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "PLUME-USD.CC"
+   },
+   {
+    "bars": 11,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 0,
+    "instrument": "PLUME-USD.CC"
+   },
+   {
+    "bars": 41,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 0,
+    "instrument": "PLUME-USD.CC"
+   },
+   {
+    "bars": 2379,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 16,
+    "instrument": "RPL-USD.CC"
+   },
+   {
+    "bars": 171,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "RPL-USD.CC"
+   },
+   {
+    "bars": 179,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "RPL-USD.CC"
+   },
+   {
+    "bars": 131,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "SAGA-USD.CC"
+   },
+   {
+    "bars": 251,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "SAGA-USD.CC"
+   },
+   {
+    "bars": 200,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "SAGA-USD.CC"
+   },
+   {
+    "bars": 5957,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "TTE.US"
+   },
+   {
+    "bars": 1296,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 9,
+    "instrument": "TTE.US"
+   },
+   {
+    "bars": 1305,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 12,
+    "instrument": "TTE.US"
+   },
+   {
+    "bars": 6155,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "UL.US"
+   },
+   {
+    "bars": 1455,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "UL.US"
+   },
+   {
+    "bars": 1408,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 13,
+    "instrument": "UL.US"
+   },
+   {
+    "bars": 637,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "VANRY-USD.CC"
+   },
+   {
+    "bars": 90,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "VANRY-USD.CC"
+   },
+   {
+    "bars": 106,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 0,
+    "instrument": "VANRY-USD.CC"
+   },
+   {
+    "bars": 756,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 4,
+    "instrument": "WLD-USD.CC"
+   },
+   {
+    "bars": 113,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "WLD-USD.CC"
+   },
+   {
+    "bars": 73,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 0,
+    "instrument": "WLD-USD.CC"
+   },
+   {
+    "bars": 541,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 2,
+    "instrument": "ZBCN-USD.CC"
+   },
+   {
+    "bars": 87,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 1,
+    "instrument": "ZBCN-USD.CC"
+   },
+   {
+    "bars": 59,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 0,
+    "instrument": "ZBCN-USD.CC"
+   }
+  ],
+  "per_instrument": {
+   "ARPA-USD.CC": {
+    "bars": 2684,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 1920,
+     "VOLATILE_ADVANCE": 285,
+     "VOLATILE_DRAWDOWN": 207
+    },
+    "labelled": 2412,
+    "seconds": 4.5
+   },
+   "AUCTION-USD.CC": {
+    "bars": 2093,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 1473,
+     "VOLATILE_ADVANCE": 196,
+     "VOLATILE_DRAWDOWN": 152
+    },
+    "labelled": 1821,
+    "seconds": 3.5
+   },
+   "AXS-USD.CC": {
+    "bars": 2207,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 1659,
+     "VOLATILE_ADVANCE": 138,
+     "VOLATILE_DRAWDOWN": 138
+    },
+    "labelled": 1935,
+    "seconds": 4.2
+   },
+   "BAR.US": {
+    "bars": 2301,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 1056,
+     "VOLATILE_ADVANCE": 495,
+     "VOLATILE_DRAWDOWN": 478
+    },
+    "labelled": 2029,
+    "seconds": 3.7
+   },
+   "BDRFY.US": {
+    "bars": 2514,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 1643,
+     "VOLATILE_ADVANCE": 266,
+     "VOLATILE_DRAWDOWN": 333
+    },
+    "labelled": 2242,
+    "seconds": 4.1
+   },
+   "BOBA-USD.CC": {
+    "bars": 1826,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 1163,
+     "VOLATILE_ADVANCE": 161,
+     "VOLATILE_DRAWDOWN": 230
+    },
+    "labelled": 1554,
+    "seconds": 2.8
+   },
+   "CHFUSD.FOREX": {
+    "bars": 9689,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 6867,
+     "VOLATILE_ADVANCE": 1377,
+     "VOLATILE_DRAWDOWN": 1173
+    },
+    "labelled": 9417,
+    "seconds": 18.1
+   },
+   "CHRW.US": {
+    "bars": 7320,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 4947,
+     "VOLATILE_ADVANCE": 994,
+     "VOLATILE_DRAWDOWN": 1107
+    },
+    "labelled": 7048,
+    "seconds": 13.5
+   },
+   "EBAY.US": {
+    "bars": 7083,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 4994,
+     "VOLATILE_ADVANCE": 832,
+     "VOLATILE_DRAWDOWN": 985
+    },
+    "labelled": 6811,
+    "seconds": 11.9
+   },
+   "EFA.US": {
+    "bars": 6352,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 4351,
+     "VOLATILE_ADVANCE": 777,
+     "VOLATILE_DRAWDOWN": 952
+    },
+    "labelled": 6080,
+    "seconds": 10.4
+   },
+   "EOS-USD.CC": {
+    "bars": 3428,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 2451,
+     "VOLATILE_ADVANCE": 241,
+     "VOLATILE_DRAWDOWN": 464
+    },
+    "labelled": 3156,
+    "seconds": 5.6
+   },
+   "EURZAR.FOREX": {
+    "bars": 10165,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 6850,
+     "VOLATILE_ADVANCE": 1887,
+     "VOLATILE_DRAWDOWN": 1156
+    },
+    "labelled": 9893,
+    "seconds": 16.9
+   },
+   "GBPCAD.FOREX": {
+    "bars": 9695,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 6874,
+     "VOLATILE_ADVANCE": 1236,
+     "VOLATILE_DRAWDOWN": 1313
+    },
+    "labelled": 9423,
+    "seconds": 15.6
+   },
+   "GLMR-USD.CC": {
+    "bars": 1774,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 1134,
+     "VOLATILE_ADVANCE": 165,
+     "VOLATILE_DRAWDOWN": 203
+    },
+    "labelled": 1502,
+    "seconds": 2.7
+   },
+   "HOCPY.US": {
+    "bars": 5330,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 3464,
+     "VOLATILE_ADVANCE": 790,
+     "VOLATILE_DRAWDOWN": 804
+    },
+    "labelled": 5058,
+    "seconds": 10.5
+   },
+   "HXGBY.US": {
+    "bars": 2997,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 1834,
+     "VOLATILE_ADVANCE": 425,
+     "VOLATILE_DRAWDOWN": 466
+    },
+    "labelled": 2725,
+    "seconds": 5.3
+   },
+   "IOTA-USD.CC": {
+    "bars": 3447,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 2449,
+     "VOLATILE_ADVANCE": 350,
+     "VOLATILE_DRAWDOWN": 376
+    },
+    "labelled": 3175,
+    "seconds": 5.8
+   },
+   "JPYSEK.FOREX": {
+    "bars": 9694,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 7034,
+     "VOLATILE_ADVANCE": 1456,
+     "VOLATILE_DRAWDOWN": 932
+    },
+    "labelled": 9422,
+    "seconds": 17.1
+   },
+   "LSRCY.US": {
+    "bars": 1556,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 772,
+     "VOLATILE_ADVANCE": 252,
+     "VOLATILE_DRAWDOWN": 260
+    },
+    "labelled": 1284,
+    "seconds": 2.6
+   },
+   "MON-USD.CC": {
+    "bars": 977,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 376,
+     "VOLATILE_ADVANCE": 179,
+     "VOLATILE_DRAWDOWN": 150
+    },
+    "labelled": 705,
+    "seconds": 1.4
+   },
+   "NOKAUD.FOREX": {
+    "bars": 9775,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 7018,
+     "VOLATILE_ADVANCE": 1286,
+     "VOLATILE_DRAWDOWN": 1199
+    },
+    "labelled": 9503,
+    "seconds": 16.7
+   },
+   "NOKCHF.FOREX": {
+    "bars": 9695,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 6597,
+     "VOLATILE_ADVANCE": 1096,
+     "VOLATILE_DRAWDOWN": 1730
+    },
+    "labelled": 9423,
+    "seconds": 16.6
+   },
+   "PLUME-USD.CC": {
+    "bars": 668,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 344,
+     "VOLATILE_ADVANCE": 11,
+     "VOLATILE_DRAWDOWN": 41
+    },
+    "labelled": 396,
+    "seconds": 0.7
+   },
+   "RPL-USD.CC": {
+    "bars": 3001,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 2379,
+     "VOLATILE_ADVANCE": 171,
+     "VOLATILE_DRAWDOWN": 179
+    },
+    "labelled": 2729,
+    "seconds": 5.4
+   },
+   "SAGA-USD.CC": {
+    "bars": 854,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 131,
+     "VOLATILE_ADVANCE": 251,
+     "VOLATILE_DRAWDOWN": 200
+    },
+    "labelled": 582,
+    "seconds": 1.0
+   },
+   "TTE.US": {
+    "bars": 8830,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 5957,
+     "VOLATILE_ADVANCE": 1296,
+     "VOLATILE_DRAWDOWN": 1305
+    },
+    "labelled": 8558,
+    "seconds": 15.6
+   },
+   "UL.US": {
+    "bars": 9290,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 6155,
+     "VOLATILE_ADVANCE": 1455,
+     "VOLATILE_DRAWDOWN": 1408
+    },
+    "labelled": 9018,
+    "seconds": 16.3
+   },
+   "VANRY-USD.CC": {
+    "bars": 1105,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 637,
+     "VOLATILE_ADVANCE": 90,
+     "VOLATILE_DRAWDOWN": 106
+    },
+    "labelled": 833,
+    "seconds": 1.5
+   },
+   "WLD-USD.CC": {
+    "bars": 1214,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 756,
+     "VOLATILE_ADVANCE": 113,
+     "VOLATILE_DRAWDOWN": 73
+    },
+    "labelled": 942,
+    "seconds": 1.7
+   },
+   "ZBCN-USD.CC": {
+    "bars": 959,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 541,
+     "VOLATILE_ADVANCE": 87,
+     "VOLATILE_DRAWDOWN": 59
+    },
+    "labelled": 687,
+    "seconds": 1.2
+   }
+  },
+  "rows": 2160,
+  "scored": {
+   "ANY": {
+    "FN": 2,
+    "FP": 1382,
+    "TN": 142,
+    "TP": 634,
+    "accuracy": 0.3592592592592593,
+    "false_testable_share_of_truly_untestable": 0.9068241469816273,
+    "missed_share_of_truly_testable": 0.0031446540880503146,
+    "n": 2160,
+    "reads_testable_share": 0.9333333333333333
+   },
+   "MED": {
+    "FN": 304,
+    "FP": 172,
+    "TN": 1352,
+    "TP": 332,
+    "accuracy": 0.7796296296296297,
+    "false_testable_share_of_truly_untestable": 0.11286089238845144,
+    "missed_share_of_truly_testable": 0.4779874213836478,
+    "n": 2160,
+    "reads_testable_share": 0.23333333333333334
+   },
+   "NONE": {
+    "accuracy": null,
+    "false_testable_share_of_truly_untestable": null,
+    "missed_share_of_truly_testable": null,
+    "n": 0,
+    "no_answer": 2160,
+    "reads_testable_share": null
+   },
+   "PF": {
+    "FN": 109,
+    "FP": 125,
+    "TN": 1399,
+    "TP": 527,
+    "accuracy": 0.8916666666666667,
+    "false_testable_share_of_truly_untestable": 0.08202099737532809,
+    "missed_share_of_truly_testable": 0.17138364779874213,
+    "n": 2160,
+    "reads_testable_share": 0.30185185185185187
+   },
+   "SQ": {
+    "FN": 636,
+    "TN": 1524,
+    "accuracy": 0.7055555555555556,
+    "false_testable_share_of_truly_untestable": 0.0,
+    "missed_share_of_truly_testable": 1.0,
+    "n": 2160,
+    "reads_testable_share": 0.0
+   }
+  }
+ },
+ "families": [
+  "abnormal_day_momentum",
+  "abnormal_drop",
+  "abnormal_fall_fx",
+  "abnormal_rise_fx",
+  "bollinger_squeeze",
+  "breakout",
+  "dead_cat",
+  "divergence",
+  "hull_ma",
+  "intraday_momentum",
+  "log_corridor",
+  "ma_cross",
+  "ma_crossover",
+  "macd",
+  "martingale_dca",
+  "nr7_close",
+  "opex_week",
+  "rsi2_trend",
+  "rsi_reversion",
+  "seasonality",
+  "stoch_rsi",
+  "stretch_reversion",
+  "ts_momentum",
+  "vcp"
+ ],
+ "hourly_basket": {
+  "cells": 30,
+  "cells_every_family_can_test_in_truth": 0,
+  "cells_no_family_can_test_in_truth": 0,
+  "cells_where_families_DISAGREE_in_truth": 30,
+  "errors": {},
+  "instruments_read": 10,
+  "per_cell": [
+   {
+    "bars": 8059,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "AAPL.US"
+   },
+   {
+    "bars": 1747,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 9,
+    "instrument": "AAPL.US"
+   },
+   {
+    "bars": 1772,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "AAPL.US"
+   },
+   {
+    "bars": 7885,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "AMD.US"
+   },
+   {
+    "bars": 2032,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "AMD.US"
+   },
+   {
+    "bars": 1668,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 11,
+    "instrument": "AMD.US"
+   },
+   {
+    "bars": 56745,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 20,
+    "instrument": "BTC-USD.CC"
+   },
+   {
+    "bars": 11891,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 14,
+    "instrument": "BTC-USD.CC"
+   },
+   {
+    "bars": 12136,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 14,
+    "instrument": "BTC-USD.CC"
+   },
+   {
+    "bars": 56373,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 20,
+    "instrument": "ETH-USD.CC"
+   },
+   {
+    "bars": 11856,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 14,
+    "instrument": "ETH-USD.CC"
+   },
+   {
+    "bars": 12543,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 14,
+    "instrument": "ETH-USD.CC"
+   },
+   {
+    "bars": 26181,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "EURUSD.FOREX"
+   },
+   {
+    "bars": 5433,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 13,
+    "instrument": "EURUSD.FOREX"
+   },
+   {
+    "bars": 5759,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 12,
+    "instrument": "EURUSD.FOREX"
+   },
+   {
+    "bars": 8507,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 18,
+    "instrument": "ISUS.LSE"
+   },
+   {
+    "bars": 1850,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 9,
+    "instrument": "ISUS.LSE"
+   },
+   {
+    "bars": 1795,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "ISUS.LSE"
+   },
+   {
+    "bars": 7950,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 19,
+    "instrument": "MSFT.US"
+   },
+   {
+    "bars": 1790,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 11,
+    "instrument": "MSFT.US"
+   },
+   {
+    "bars": 1848,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 9,
+    "instrument": "MSFT.US"
+   },
+   {
+    "bars": 8137,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 17,
+    "instrument": "SPY.US"
+   },
+   {
+    "bars": 1539,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 8,
+    "instrument": "SPY.US"
+   },
+   {
+    "bars": 1914,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "SPY.US"
+   },
+   {
+    "bars": 8304,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 19,
+    "instrument": "XOM.US"
+   },
+   {
+    "bars": 1591,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 11,
+    "instrument": "XOM.US"
+   },
+   {
+    "bars": 1687,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 10,
+    "instrument": "XOM.US"
+   },
+   {
+    "bars": 52390,
+    "cell": "LOW_VOLATILITY_RANGE",
+    "families": 24,
+    "families_truly_testable": 20,
+    "instrument": "XRP-USD.CC"
+   },
+   {
+    "bars": 11209,
+    "cell": "VOLATILE_ADVANCE",
+    "families": 24,
+    "families_truly_testable": 14,
+    "instrument": "XRP-USD.CC"
+   },
+   {
+    "bars": 10969,
+    "cell": "VOLATILE_DRAWDOWN",
+    "families": 24,
+    "families_truly_testable": 14,
+    "instrument": "XRP-USD.CC"
+   }
+  ],
+  "per_instrument": {
+   "AAPL.US": {
+    "bars": 11850,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 8059,
+     "VOLATILE_ADVANCE": 1747,
+     "VOLATILE_DRAWDOWN": 1772
+    },
+    "labelled": 11578,
+    "seconds": 20.1
+   },
+   "AMD.US": {
+    "bars": 11857,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 7885,
+     "VOLATILE_ADVANCE": 2032,
+     "VOLATILE_DRAWDOWN": 1668
+    },
+    "labelled": 11585,
+    "seconds": 20.3
+   },
+   "BTC-USD.CC": {
+    "bars": 81044,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 56745,
+     "VOLATILE_ADVANCE": 11891,
+     "VOLATILE_DRAWDOWN": 12136
+    },
+    "labelled": 80772,
+    "seconds": 136.4
+   },
+   "ETH-USD.CC": {
+    "bars": 81044,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 56373,
+     "VOLATILE_ADVANCE": 11856,
+     "VOLATILE_DRAWDOWN": 12543
+    },
+    "labelled": 80772,
+    "seconds": 132.8
+   },
+   "EURUSD.FOREX": {
+    "bars": 37648,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 26181,
+     "VOLATILE_ADVANCE": 5433,
+     "VOLATILE_DRAWDOWN": 5759
+    },
+    "labelled": 37373,
+    "seconds": 60.1
+   },
+   "ISUS.LSE": {
+    "bars": 12424,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 8507,
+     "VOLATILE_ADVANCE": 1850,
+     "VOLATILE_DRAWDOWN": 1795
+    },
+    "labelled": 12152,
+    "seconds": 20.0
+   },
+   "MSFT.US": {
+    "bars": 11860,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 7950,
+     "VOLATILE_ADVANCE": 1790,
+     "VOLATILE_DRAWDOWN": 1848
+    },
+    "labelled": 11588,
+    "seconds": 18.2
+   },
+   "SPY.US": {
+    "bars": 11862,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 8137,
+     "VOLATILE_ADVANCE": 1539,
+     "VOLATILE_DRAWDOWN": 1914
+    },
+    "labelled": 11590,
+    "seconds": 20.2
+   },
+   "XOM.US": {
+    "bars": 11854,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 8304,
+     "VOLATILE_ADVANCE": 1591,
+     "VOLATILE_DRAWDOWN": 1687
+    },
+    "labelled": 11582,
+    "seconds": 21.7
+   },
+   "XRP-USD.CC": {
+    "bars": 74840,
+    "cells": {
+     "LOW_VOLATILITY_RANGE": 52390,
+     "VOLATILE_ADVANCE": 11209,
+     "VOLATILE_DRAWDOWN": 10969
+    },
+    "labelled": 74568,
+    "seconds": 152.2
+   }
+  },
+  "rows": 720,
+  "scored": {
+   "ANY": {
+    "FP": 306,
+    "TP": 414,
+    "accuracy": 0.575,
+    "false_testable_share_of_truly_untestable": 1.0,
+    "missed_share_of_truly_testable": 0.0,
+    "n": 720,
+    "reads_testable_share": 1.0
+   },
+   "MED": {
+    "FN": 19,
+    "FP": 277,
+    "TN": 29,
+    "TP": 395,
+    "accuracy": 0.5888888888888889,
+    "false_testable_share_of_truly_untestable": 0.9052287581699346,
+    "missed_share_of_truly_testable": 0.04589371980676329,
+    "n": 720,
+    "reads_testable_share": 0.9333333333333333
+   },
+   "NONE": {
+    "accuracy": null,
+    "false_testable_share_of_truly_untestable": null,
+    "missed_share_of_truly_testable": null,
+    "n": 0,
+    "no_answer": 720,
+    "reads_testable_share": null
+   },
+   "PF": {
+    "FN": 38,
+    "FP": 177,
+    "TN": 129,
+    "TP": 376,
+    "accuracy": 0.7013888888888888,
+    "false_testable_share_of_truly_untestable": 0.5784313725490197,
+    "missed_share_of_truly_testable": 0.09178743961352658,
+    "n": 720,
+    "reads_testable_share": 0.7680555555555556
+   },
+   "SQ": {
+    "FN": 336,
+    "FP": 18,
+    "TN": 288,
+    "TP": 78,
+    "accuracy": 0.5083333333333333,
+    "false_testable_share_of_truly_untestable": 0.058823529411764705,
+    "missed_share_of_truly_testable": 0.8115942028985508,
+    "n": 720,
+    "reads_testable_share": 0.13333333333333333
+   }
+  }
+ },
+ "measured_on": "2026-11-20",
+ "med": 0.018325,
+ "min_trades": 30,
+ "pf_completed_trips_per_bar": {
+  "abnormal_day_momentum": 0.0052,
+  "abnormal_drop": 0.04535,
+  "abnormal_fall_fx": 0.02855,
+  "abnormal_rise_fx": 0.02565,
+  "bollinger_squeeze": 0.00765,
+  "breakout": 0.01355,
+  "dead_cat": 0.0042,
+  "divergence": 0.0167,
+  "hull_ma": 0.05395,
+  "intraday_momentum": 0.01995,
+  "log_corridor": 0.0012,
+  "ma_cross": 0.01105,
+  "ma_crossover": 0.0027,
+  "macd": 0.04135,
+  "martingale_dca": 0.3232,
+  "nr7_close": 0.0657,
+  "opex_week": 0.04765,
+  "rsi2_trend": 0.028,
+  "rsi_reversion": 0.00625,
+  "seasonality": 0.02415,
+  "stoch_rsi": 0.03715,
+  "stretch_reversion": 0.01035,
+  "ts_momentum": 0.0088,
+  "vcp": 0.01075
+ },
+ "sample": [
+  "ARPA-USD.CC",
+  "AUCTION-USD.CC",
+  "AXS-USD.CC",
+  "BAR.US",
+  "BDRFY.US",
+  "BOBA-USD.CC",
+  "CHFUSD.FOREX",
+  "CHRW.US",
+  "EBAY.US",
+  "EFA.US",
+  "EOS-USD.CC",
+  "EURZAR.FOREX",
+  "GBPCAD.FOREX",
+  "GLMR-USD.CC",
+  "HOCPY.US",
+  "HXGBY.US",
+  "IOTA-USD.CC",
+  "JPYSEK.FOREX",
+  "LSRCY.US",
+  "MON-USD.CC",
+  "NOKAUD.FOREX",
+  "NOKCHF.FOREX",
+  "PLUME-USD.CC",
+  "RPL-USD.CC",
+  "SAGA-USD.CC",
+  "TTE.US",
+  "UL.US",
+  "VANRY-USD.CC",
+  "WLD-USD.CC",
+  "ZBCN-USD.CC"
+ ],
+ "sample_size": 30,
+ "script": "research/measure_cl949_cell_planning_value.py",
+ "seed": 20261120,
+ "sq": 0.0012
+}

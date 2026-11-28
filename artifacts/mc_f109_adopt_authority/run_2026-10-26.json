@@ -1,0 +1,244 @@
+{
+ "gate": "mc_f109_adopt_authority",
+ "seeds": [
+  20261026,
+  367
+ ],
+ "worlds_per_seed": 200,
+ "R24": {
+  "red": [
+   "free text, an unrelated, other-release, provisional, struck and working-copy ruling, --interim without a ruling and an edited stamp each refuse the adopt (M1)",
+   "a hand-set current, a re-pointed junction, a library adopt, an unauthorised rollback, an edited legacy act and a rewritten chain each read AMBER (M2)"
+  ],
+  "green": [
+   "a legit adopt and a downgrade bound to its own ruling adopt (M1)",
+   "a clean history and an authorised rollback read GREEN (M2)"
+  ],
+  "same_path": "worlds and the real arm read through tools/release.py main, adopt_authority.check_adopt and release_authority.reading_for; D0 and D1 are the alternatives, modelled",
+  "seeds": {
+   "fixed": [
+    20261026,
+    367
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "known_gaps": {
+  "adopt": [
+   "stamp_and_record"
+  ],
+  "nightly": [
+   "forge_before_anchor"
+  ]
+ },
+ "invariants": {
+  "M1 worlds: D2 adopt equals the truth but the stamp-and-record gap, which it accepts": true,
+  "M2 worlds: D2 nightly flags every flag and no clean world, but the pre-anchor forgery": true,
+  "M3 alt: D0 refuses no authority act; D1 lets the five rulings through and misses hand edits": true,
+  "M4 real: the hand-read ids resolve, the negatives do not, R-CL244-10 binds the live adopt": true,
+  "M5 the same seed twice gives the same counts": true
+ },
+ "worlds": {
+  "20261026": {
+   "worlds": 200,
+   "per_scenario": {
+    "chain_rewrite": 9,
+    "downgrade": 6,
+    "forge_before_anchor": 12,
+    "free_text": 10,
+    "hand_current": 14,
+    "hand_junction": 8,
+    "interim_free": 8,
+    "legacy_edit": 9,
+    "legit": 11,
+    "library_adopt": 11,
+    "other_release": 13,
+    "provisional": 8,
+    "rollback_auth": 13,
+    "rollback_free": 14,
+    "stamp_and_record": 12,
+    "stamp_edited": 7,
+    "struck": 17,
+    "uncommitted": 8,
+    "unrelated": 10
+   },
+   "misses": {
+    "d0_adopt:free_text": 10,
+    "d0_adopt:interim_free": 8,
+    "d0_adopt:other_release": 13,
+    "d0_adopt:provisional": 8,
+    "d0_adopt:stamp_and_record": 12,
+    "d0_adopt:stamp_edited": 7,
+    "d0_adopt:struck": 17,
+    "d0_adopt:uncommitted": 8,
+    "d0_adopt:unrelated": 10,
+    "d0_nightly:chain_rewrite": 9,
+    "d0_nightly:forge_before_anchor": 12,
+    "d0_nightly:hand_current": 14,
+    "d0_nightly:hand_junction": 8,
+    "d0_nightly:legacy_edit": 9,
+    "d0_nightly:library_adopt": 11,
+    "d0_nightly:rollback_free": 14,
+    "d0_nightly:stamp_and_record": 12,
+    "d1_adopt:other_release": 13,
+    "d1_adopt:provisional": 8,
+    "d1_adopt:stamp_and_record": 12,
+    "d1_adopt:struck": 17,
+    "d1_adopt:uncommitted": 8,
+    "d1_adopt:unrelated": 10,
+    "d1_nightly:chain_rewrite": 9,
+    "d1_nightly:forge_before_anchor": 12,
+    "d1_nightly:hand_current": 14,
+    "d1_nightly:hand_junction": 8,
+    "d1_nightly:legacy_edit": 9,
+    "d1_nightly:stamp_and_record": 12,
+    "d2_adopt:stamp_and_record": 12,
+    "d2_nightly:forge_before_anchor": 12
+   },
+   "examples": [
+    {
+     "scenario": "stamp_and_record",
+     "clean_before": true,
+     "d0_accept": true,
+     "d1_accept": true,
+     "d2_accept": true,
+     "refuse_truth": true,
+     "d2_flag": true,
+     "d1_flag": false,
+     "d0_flag": false,
+     "flag_truth": true,
+     "detail": "5 finding(s): the chain's row 4 no longer has the hash the last night anchored (63bf85085b69): the chain was rewritten; 2026-10-26 adopt of r20261025-e3335ba is in the state but not on the release-acts chain: the state was edited by hand; 2026-10-26 adopt of r20261018-b3a4139 is in the state but not on the release-acts chain: the state was edited by hand; the chain records release_adopt of r202610"
+    },
+    {
+     "scenario": "hand_current",
+     "clean_before": true,
+     "d2_flag": true,
+     "d1_flag": false,
+     "d0_flag": false,
+     "flag_truth": true,
+     "detail": "2 finding(s): the state names r20261018-b3a4139 CURRENT but its last act was adopt of r20261025-e3335ba: current was set by hand; the current junction does not reach r20261018-b3a4139: it was re-pointed by hand || 2 act(s): 2026-10-19 adopt r20261018-b3a4139 by 'R-A-1': AUTHORISED (legacy) | 2026-10-26 adopt r20261025-e3335ba by 'R-B-1': AUTHORISED | current r20261018-b3a4139: stamp checked agains"
+    },
+    {
+     "scenario": "hand_junction",
+     "clean_before": true,
+     "d2_flag": true,
+     "d1_flag": false,
+     "d0_flag": false,
+     "flag_truth": true,
+     "detail": "1 finding(s): the current junction does not reach r20261025-e3335ba: it was re-pointed by hand || 2 act(s): 2026-10-19 adopt r20261018-b3a4139 by 'R-A-1': AUTHORISED (legacy) | 2026-10-26 adopt r20261025-e3335ba by 'R-B-1': AUTHORISED | current r20261025-e3335ba: stamp checked against its build record || chain VALID, 4 row(s) || ANCHOR seq=3 head=3c2a87f980cfd9796d662d1b6d1abff184367753b90aaef843e"
+    }
+   ]
+  },
+  "367": {
+   "worlds": 200,
+   "per_scenario": {
+    "chain_rewrite": 5,
+    "downgrade": 11,
+    "forge_before_anchor": 6,
+    "free_text": 16,
+    "hand_current": 5,
+    "hand_junction": 12,
+    "interim_free": 19,
+    "legacy_edit": 8,
+    "legit": 15,
+    "library_adopt": 9,
+    "other_release": 9,
+    "provisional": 8,
+    "rollback_auth": 13,
+    "rollback_free": 10,
+    "stamp_and_record": 10,
+    "stamp_edited": 9,
+    "struck": 14,
+    "uncommitted": 6,
+    "unrelated": 15
+   },
+   "misses": {
+    "d0_adopt:free_text": 16,
+    "d0_adopt:interim_free": 19,
+    "d0_adopt:other_release": 9,
+    "d0_adopt:provisional": 8,
+    "d0_adopt:stamp_and_record": 10,
+    "d0_adopt:stamp_edited": 9,
+    "d0_adopt:struck": 14,
+    "d0_adopt:uncommitted": 6,
+    "d0_adopt:unrelated": 15,
+    "d0_nightly:chain_rewrite": 5,
+    "d0_nightly:forge_before_anchor": 6,
+    "d0_nightly:hand_current": 5,
+    "d0_nightly:hand_junction": 12,
+    "d0_nightly:legacy_edit": 8,
+    "d0_nightly:library_adopt": 9,
+    "d0_nightly:rollback_free": 10,
+    "d0_nightly:stamp_and_record": 10,
+    "d1_adopt:other_release": 9,
+    "d1_adopt:provisional": 8,
+    "d1_adopt:stamp_and_record": 10,
+    "d1_adopt:struck": 14,
+    "d1_adopt:uncommitted": 6,
+    "d1_adopt:unrelated": 15,
+    "d1_nightly:chain_rewrite": 5,
+    "d1_nightly:forge_before_anchor": 6,
+    "d1_nightly:hand_current": 5,
+    "d1_nightly:hand_junction": 12,
+    "d1_nightly:legacy_edit": 8,
+    "d1_nightly:stamp_and_record": 10,
+    "d2_adopt:stamp_and_record": 10,
+    "d2_nightly:forge_before_anchor": 6
+   },
+   "examples": [
+    {
+     "scenario": "stamp_and_record",
+     "clean_before": true,
+     "d0_accept": true,
+     "d1_accept": true,
+     "d2_accept": true,
+     "refuse_truth": true,
+     "d2_flag": true,
+     "d1_flag": false,
+     "d0_flag": false,
+     "flag_truth": true,
+     "detail": "3 finding(s): the chain's row 3 no longer has the hash the last night anchored (397cf2cf6c98): the chain was rewritten; 2026-10-26 adopt of r20261025-5c8ca1c is in the state but not on the release-acts chain: the state was edited by hand; the chain records release_adopt of r20261025-5c8ca1c on 2026-10-26 that the state's history does not carry: the history was rewritten || 3 act(s): 2026-10-19 ado"
+    },
+    {
+     "scenario": "hand_current",
+     "clean_before": true,
+     "d2_flag": true,
+     "d1_flag": false,
+     "d0_flag": false,
+     "flag_truth": true,
+     "detail": "2 finding(s): the state names r20261018-ab52455 CURRENT but its last act was adopt of r20261025-5c8ca1c: current was set by hand; the current junction does not reach r20261018-ab52455: it was re-pointed by hand || 2 act(s): 2026-10-19 adopt r20261018-ab52455 by 'R-A-1': AUTHORISED (legacy) | 2026-10-26 adopt r20261025-5c8ca1c by 'R-B-1': AUTHORISED | current r20261018-ab52455: stamp checked agains"
+    },
+    {
+     "scenario": "hand_junction",
+     "clean_before": true,
+     "d2_flag": true,
+     "d1_flag": false,
+     "d0_flag": false,
+     "flag_truth": true,
+     "detail": "1 finding(s): the current junction does not reach r20261018-ab52455: it was re-pointed by hand || 3 act(s): 2026-10-19 adopt r20261018-ab52455 by 'R-A-1': AUTHORISED (legacy) | 2026-10-26 adopt r20261025-5c8ca1c by 'R-B-1': AUTHORISED | 2026-10-26 adopt r20261018-ab52455 by 'R-A-1': AUTHORISED | current r20261018-ab52455: stamp checked against its build record || chain VALID, 5 row(s) || ANCHOR se"
+    }
+   ]
+  }
+ },
+ "real": {
+  "ruled_ids": 74,
+  "hand_read": 72,
+  "negatives": {
+   "R-F42-3": "UNRESOLVED",
+   "R-CL244-9": "UNRESOLVED",
+   "R-CL378-1": "UNRESOLVED",
+   "R-CL378-2": "UNRESOLVED",
+   "R-CL378-3": "UNRESOLVED",
+   "R-CL378-4": "UNRESOLVED",
+   "R-F108-1": "UNRESOLVED"
+  },
+  "r_cl244_10": {
+   "status": "AUTHORISED",
+   "addendum": 791,
+   "bound_by": "release id r20261017-556c49d"
+  },
+  "live_first_act": "AUTHORISED",
+  "live_first_act_token": "R-CL244-10"
+ },
+ "verdict": "GREEN (5 of 5 invariants; 400 worlds over 2 seeds)"
+}

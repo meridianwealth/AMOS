@@ -1,0 +1,146 @@
+{
+ "n": 2000,
+ "seed": 20261026,
+ "totals": {
+  "D0": {
+   "U": 205,
+   "L": 2153,
+   "L_held": 0,
+   "M": 4,
+   "M_agree": 4,
+   "M_silent": 0
+  },
+  "D1": {
+   "U": 13,
+   "L": 2264,
+   "L_held": 111,
+   "M": 118,
+   "M_agree": 87,
+   "M_silent": 31
+  },
+  "D2": {
+   "U": 0,
+   "L": 2153,
+   "L_held": 0,
+   "M": 1,
+   "M_agree": 1,
+   "M_silent": 0
+  }
+ },
+ "shapes": {
+  "moves_recorded": 964,
+  "mistakes": 285
+ },
+ "mutants": {
+  "no_move_event": {
+   "U": 1,
+   "L": 2153,
+   "L_held": 0,
+   "M": 2,
+   "M_agree": 2,
+   "M_silent": 0
+  },
+  "no_moved_in": {
+   "U": 0,
+   "L": 2153,
+   "L_held": 0,
+   "M": 1,
+   "M_agree": 1,
+   "M_silent": 0
+  },
+  "no_receiving_note": {
+   "U": 12,
+   "L": 2153,
+   "L_held": 0,
+   "M": 1,
+   "M_agree": 1,
+   "M_silent": 0
+  },
+  "no_moved_unheld": {
+   "U": 0,
+   "L": 2197,
+   "L_held": 44,
+   "M": 1,
+   "M_agree": 1,
+   "M_silent": 0
+  }
+ },
+ "scenarios": {
+  "": {
+   "S1_recorded_move_releases_source": true,
+   "S2_unrecorded_move_named": true,
+   "S3_second_error_after_move_named": true,
+   "S4_move_to_unheld_named": true,
+   "S5_move_back_restores": true,
+   "S6_receiving_end_named": true
+  },
+  "no_move_event": {
+   "S1_recorded_move_releases_source": false,
+   "S2_unrecorded_move_named": true,
+   "S3_second_error_after_move_named": false,
+   "S4_move_to_unheld_named": true,
+   "S5_move_back_restores": true,
+   "S6_receiving_end_named": true
+  },
+  "no_moved_in": {
+   "S1_recorded_move_releases_source": true,
+   "S2_unrecorded_move_named": true,
+   "S3_second_error_after_move_named": false,
+   "S4_move_to_unheld_named": true,
+   "S5_move_back_restores": true,
+   "S6_receiving_end_named": true
+  },
+  "no_receiving_note": {
+   "S1_recorded_move_releases_source": true,
+   "S2_unrecorded_move_named": true,
+   "S3_second_error_after_move_named": true,
+   "S4_move_to_unheld_named": true,
+   "S5_move_back_restores": true,
+   "S6_receiving_end_named": false
+  },
+  "no_moved_unheld": {
+   "S1_recorded_move_releases_source": true,
+   "S2_unrecorded_move_named": true,
+   "S3_second_error_after_move_named": true,
+   "S4_move_to_unheld_named": false,
+   "S5_move_back_restores": true,
+   "S6_receiving_end_named": true
+  }
+ },
+ "mutants_caught_by": {
+  "no_move_event": [
+   "S1_recorded_move_releases_source",
+   "S3_second_error_after_move_named",
+   "U"
+  ],
+  "no_moved_in": [
+   "S3_second_error_after_move_named"
+  ],
+  "no_receiving_note": [
+   "S6_receiving_end_named",
+   "U"
+  ],
+  "no_moved_unheld": [
+   "L_held",
+   "S4_move_to_unheld_named"
+  ]
+ },
+ "predictions_addendum13": {
+  "D2_all_zero": false,
+  "D0_U_positive": true,
+  "D1_L_positive": true,
+  "D1_M_positive": true
+ },
+ "predictions": {
+  "D2_U_Lheld_Msilent_zero": true,
+  "D0_U_positive": true,
+  "D1_Lheld_positive": true,
+  "D1_Msilent_positive": true,
+  "D2_every_scenario": true,
+  "every_mutant_caught": true
+ },
+ "verdict_addendum13": "RED",
+ "verdict": "GREEN",
+ "prereg_addendum13_sha1": "dac900d80c8f17fb11f805baf25384d78b46215d",
+ "prereg_addendum14_sha1": "d4e0cf158da5c8adea39859279923d4c7a451362"
+}

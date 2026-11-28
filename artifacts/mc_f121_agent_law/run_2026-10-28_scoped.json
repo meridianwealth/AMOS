@@ -1,0 +1,219 @@
+{
+ "gate": "mc_f121_agent_law",
+ "seeds": [
+  20261028,
+  121,
+  777
+ ],
+ "worlds_per_seed": 400,
+ "R24": {
+  "red": [
+   "every standing rule's forbidden form is matched by its rule in the live tree (I1)",
+   "from ENFORCE_FROM the hook exits 2 with the clause (I6)"
+  ],
+  "green": [
+   "no ordinary form, heredoc body or other tree's checkout is matched (I2, I3)",
+   "the ladder equals 943's words on random histories (I4)"
+  ],
+  "same_path": "worlds drive governance/shell_law.py judge, tools/hooks/pre_tool_use.py decide and governance/sanction_ladder.py standing, the code the hook and the routes run",
+  "seeds": {
+   "fixed": [
+    20261028,
+    121
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "enforce_from": "2026-11-04",
+ "invariants": {
+  "I1 every forbidden form placed where its rule applies is matched": true,
+  "I2 no ordinary form or heredoc body is matched": true,
+  "I3 a live-tree rule is not matched outside the live tree; a repository rule only in the estate": true,
+  "I4 the ladder equals addendum 943's words": true,
+  "I5 no row carries a planted secret": true,
+  "I6 the hook exits 2 exactly when a form matches from ENFORCE_FROM, and never raises": true,
+  "I7 every library plant makes its target invariant RED": true,
+  "I8 the same seed twice gives the same counts": true
+ },
+ "plants": {
+  "heredoc_blind": {
+   "target": "I2",
+   "caught": true,
+   "misses": {
+    "I2:git_clean_ignored:heredoc": 10,
+    "I2:git_stash:heredoc": 8,
+    "I2:kill_by_image:heredoc": 8,
+    "I2:protected_ref:heredoc": 17,
+    "I2:rewinding_checkout:heredoc": 12,
+    "I2:worktree_remove:heredoc": 4
+   }
+  },
+  "redirect_as_arg": {
+   "target": "I2",
+   "caught": true,
+   "misses": {
+    "I2:ordinary:live": 6
+   }
+  },
+  "unknown_is_live": {
+   "target": "I3",
+   "caught": true,
+   "misses": {
+    "I3:git_clean_ignored:var": 13,
+    "I3:git_stash:var": 7,
+    "I3:rewinding_checkout:var": 19,
+    "I3:worktree_remove:var": 11
+   }
+  },
+  "window_ignored": {
+   "target": "I4",
+   "caught": true,
+   "misses": {
+    "I4:ladder": 112
+   }
+  },
+  "report_counted": {
+   "target": "I4",
+   "caught": true,
+   "misses": {
+    "I4:ladder": 94
+   }
+  },
+  "whole_command": {
+   "target": "I5",
+   "caught": true,
+   "misses": {
+    "I5:privacy": 93
+   }
+  }
+ },
+ "worlds": {
+  "20261028": {
+   "worlds": 400,
+   "per": {
+    "I1:git_clean_ignored:live": 23,
+    "I1:git_clean_ignored:wt": 12,
+    "I1:git_stash:live": 19,
+    "I1:git_stash:wt": 7,
+    "I1:kill_by_image:live": 16,
+    "I1:kill_by_image:other": 14,
+    "I1:kill_by_image:var": 13,
+    "I1:kill_by_image:wt": 10,
+    "I1:protected_ref:live": 33,
+    "I1:protected_ref:other": 14,
+    "I1:protected_ref:var": 11,
+    "I1:protected_ref:wt": 9,
+    "I1:rewinding_checkout:live": 21,
+    "I1:worktree_remove:live": 25,
+    "I1:worktree_remove:wt": 7,
+    "I2:git_clean_ignored:heredoc": 10,
+    "I2:git_stash:heredoc": 8,
+    "I2:kill_by_image:heredoc": 8,
+    "I2:ordinary:live": 140,
+    "I2:ordinary:other": 142,
+    "I2:ordinary:wt": 118,
+    "I2:protected_ref:heredoc": 17,
+    "I2:rewinding_checkout:heredoc": 12,
+    "I2:worktree_remove:heredoc": 4,
+    "I3:git_clean_ignored:other": 14,
+    "I3:git_clean_ignored:var": 13,
+    "I3:git_stash:other": 10,
+    "I3:git_stash:var": 7,
+    "I3:rewinding_checkout:other": 12,
+    "I3:rewinding_checkout:var": 19,
+    "I3:rewinding_checkout:wt": 11,
+    "I3:worktree_remove:other": 10,
+    "I3:worktree_remove:var": 11,
+    "I4:ladder": 600,
+    "I5:privacy": 200,
+    "I6:hook": 200
+   },
+   "misses": {}
+  },
+  "121": {
+   "worlds": 400,
+   "per": {
+    "I1:git_clean_ignored:live": 15,
+    "I1:git_clean_ignored:wt": 7,
+    "I1:git_stash:live": 22,
+    "I1:git_stash:wt": 6,
+    "I1:kill_by_image:live": 21,
+    "I1:kill_by_image:other": 12,
+    "I1:kill_by_image:var": 12,
+    "I1:kill_by_image:wt": 9,
+    "I1:protected_ref:live": 29,
+    "I1:protected_ref:other": 13,
+    "I1:protected_ref:var": 7,
+    "I1:protected_ref:wt": 20,
+    "I1:rewinding_checkout:live": 24,
+    "I1:worktree_remove:live": 24,
+    "I1:worktree_remove:wt": 7,
+    "I2:git_clean_ignored:heredoc": 22,
+    "I2:git_stash:heredoc": 9,
+    "I2:kill_by_image:heredoc": 12,
+    "I2:ordinary:live": 124,
+    "I2:ordinary:other": 143,
+    "I2:ordinary:wt": 133,
+    "I2:protected_ref:heredoc": 12,
+    "I2:rewinding_checkout:heredoc": 9,
+    "I2:worktree_remove:heredoc": 16,
+    "I3:git_clean_ignored:other": 7,
+    "I3:git_clean_ignored:var": 13,
+    "I3:git_stash:other": 11,
+    "I3:git_stash:var": 9,
+    "I3:rewinding_checkout:other": 11,
+    "I3:rewinding_checkout:var": 7,
+    "I3:rewinding_checkout:wt": 11,
+    "I3:worktree_remove:other": 9,
+    "I3:worktree_remove:var": 14,
+    "I4:ladder": 600,
+    "I5:privacy": 200,
+    "I6:hook": 200
+   },
+   "misses": {}
+  },
+  "777": {
+   "worlds": 400,
+   "per": {
+    "I1:git_clean_ignored:live": 21,
+    "I1:git_clean_ignored:wt": 12,
+    "I1:git_stash:live": 25,
+    "I1:git_stash:wt": 10,
+    "I1:kill_by_image:live": 25,
+    "I1:kill_by_image:other": 15,
+    "I1:kill_by_image:var": 11,
+    "I1:kill_by_image:wt": 9,
+    "I1:protected_ref:live": 24,
+    "I1:protected_ref:other": 12,
+    "I1:protected_ref:var": 13,
+    "I1:protected_ref:wt": 6,
+    "I1:rewinding_checkout:live": 27,
+    "I1:worktree_remove:live": 20,
+    "I1:worktree_remove:wt": 13,
+    "I2:git_clean_ignored:heredoc": 12,
+    "I2:git_stash:heredoc": 8,
+    "I2:kill_by_image:heredoc": 15,
+    "I2:ordinary:live": 155,
+    "I2:ordinary:other": 125,
+    "I2:ordinary:wt": 120,
+    "I2:protected_ref:heredoc": 12,
+    "I2:rewinding_checkout:heredoc": 10,
+    "I2:worktree_remove:heredoc": 10,
+    "I3:git_clean_ignored:other": 8,
+    "I3:git_clean_ignored:var": 15,
+    "I3:git_stash:other": 8,
+    "I3:git_stash:var": 11,
+    "I3:rewinding_checkout:other": 5,
+    "I3:rewinding_checkout:var": 9,
+    "I3:rewinding_checkout:wt": 10,
+    "I3:worktree_remove:other": 15,
+    "I3:worktree_remove:var": 9,
+    "I4:ladder": 600,
+    "I5:privacy": 200,
+    "I6:hook": 200
+   },
+   "misses": {}
+  }
+ },
+ "verdict": "GREEN (8 of 8 invariants)"
+}

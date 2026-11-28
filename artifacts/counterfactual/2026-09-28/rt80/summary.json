@@ -1,0 +1,26 @@
+{
+ "tag": "2026-09-28/rt80",
+ "cost_rt_bps": 80.0,
+ "run_on": "2026-09-28",
+ "workers": 8,
+ "tally": {
+  "cells": 20,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 3,
+  "screen_absent": 0,
+  "pilot_refused": 0,
+  "pilot_killed": 4,
+  "judged_fail": 13,
+  "final_pass": 0,
+  "errors": 0,
+  "judged": 13
+ },
+ "passes": [],
+ "elapsed_s": 366.6,
+ "candidate_population": 1230,
+ "limit": 20,
+ "sample_seed": 20260916,
+ "sampling": "seeded random sample"
+}

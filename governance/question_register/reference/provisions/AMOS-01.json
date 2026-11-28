@@ -1,0 +1,163 @@
+{
+ "element": "AMOS-01",
+ "count": 16,
+ "items": [
+  {
+   "id": "PV-070",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Rule",
+   "element": "AMOS-01",
+   "statement": "Earned activation: Apex is the active economic owner. AMOS only after a material Apex engineering/interoperability failure cannot be resolved locally more cheaply; MetaBrain only for genuine cross-organism Mission trade-offs or sovereign allocation — never to approve paper tests; Front End only as the minimum human decision/receipt surface, never a second Judge. Shadow every proposed activation against Apex-only operation; escalation must include tested alternative, scope, exit/return-to-Apex and a measured integration premium.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-204",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Definition",
+   "element": "AMOS-01",
+   "statement": "Ownership map: Apex ACTIVE (market/venue, data/clocks/rights, opportunity & missed events, regime, signal maths, edge creation, strategy/entry/exit, sizing/risk, venue-local paper execution, costs/cash/reconciliation, Judge, health/fault/learning, compute, protection). AMOS DORMANT unless necessary (reusable engineering, integration, Foundry handoff, code/schema migration, reliability, shared services). MetaBrain DORMANT (ratified mission route, cross-organism conflict, resource allocation, transfer learning, integration premium; never routine trades). Front End DORMANT/minimal (critical exceptions, reserved decisions, concise status; never extra approvals or a second truth). Strands index existing owners — never create one folder/Brain/policy per name.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-309",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Rule",
+   "element": "AMOS-01",
+   "statement": "AMOS escalation passport must prove: an unresolved system-level capability/implementation defect, cheaper local attempts, the exact missing interface/authority/capability and expected incremental milestone value; AMOS delivers only the bounded reusable repair, returns control to Apex and creates no second edge brain, Judge or fault registry. No Front End dashboard programme before Apex's first paper evidence.",
+   "latest_version": "V5.9",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-410",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Definition",
+   "element": "AMOS-01",
+   "statement": "What NOT to introduce yet — Apex: new sovereign Brain, second Judge, exhaustive tests, generic refactor, unearned HFT complexity, full live-capital certification before paper, duplicate stores/questions. AMOS: parallel strategy factory, blanket orchestration, second evidence/fault system, speculative rebuild. MetaBrain: routine strategy selection, supervision of paper orders, new sovereign tiers, duplicate governance. Front End: dashboard rebuild, manual approval of routine paper research, replaying the whole handbook per interaction. Escalation order Apex-local → targeted AMOS → MetaBrain → human sovereign (protected emergencies go straight to the authorised owner); escalation never creates autonomous power.",
+   "latest_version": "V5.7",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1023",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Output contract",
+   "element": "AMOS-01",
+   "statement": "Escalation packet: exact unresolved obligation, first causal evidence, local attempts/alternatives, proof local owner can't deliver, minimum new capability requested, cost/latency, permissible authority, independent return-to-Apex test, time constraint, fallback. Activation is not permission to trade, amend mandate or approve itself; don't wake Brains as a substitute for specialist tests.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1223",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Procedure",
+   "element": "AMOS-01",
+   "statement": "Failure-of-all-routes protocol: a missing profitable strategy alone does not activate AMOS; reserved human/Sharia/legal/security decisions go directly to their owner, not behind dormant Brains. If Apex → AMOS → MetaBrain finds no compliant path: hold the affected route, preserve evidence, classify the constraint (technical / economic / external / authority / physical-evidence horizon), compare alternatives, produce a reserved decision packet CONTINUE / REPLAN / PAUSE / PIVOT / STOP; no endless cycling, no universal retry counts.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1407",
+   "part": 1,
+   "concept": "External adoption",
+   "type": "Rule",
+   "element": "AMOS-01",
+   "statement": "External platforms (LEAN, Freqtrade, Qlib, TradingAgents, Palantir, Celonis, LangGraph) are comparison/candidate sources, not default dependencies; record the useful mechanism and its AMOS-native owner; dispositions DO_NOT_USE, OBSERVE_ONLY, MECHANISM_DOCUMENT_ONLY, REUSE_EXISTING, SIMPLIFY_OR_DELETE, INTERNAL_REIMPLEMENT, ADAPT, AMEND, ENHANCE, BOUNDED_SHADOW, COMPONENT_ADOPT, ARCHITECTURE_TRANSPLANT, LICENSE_PARTNER, QUARANTINE, RETIRE. Architecture tournament: NO_CHANGE, DELETE/SIMPLIFY, native, simplest deterministic external, specialist, hybrid, original challenger, selective full product — e.g. a missing fee parameter needs a typed field + reconciliation assertion + test + owner, not an enterprise ontology.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2041",
+   "part": 2,
+   "concept": "Read-only B0 intake",
+   "type": "Procedure",
+   "element": "AMOS-01",
+   "statement": "First action, owned by AMOS release/evidence with an independent witness: read-only B0 of the signed Stage-1 contract, exact OS process path, source and executable hashes, seven scorer records, rights and safe scopes, broker data type (real vs delayed), qualified universe and prices, fee schedule, source-to-paper release IDs, compute/LLM/engineering burn and the cash ledger. Store it under the existing evidence spine without overwriting the 22-Oct audit. Mark unavailable fields UNKNOWN (output NEEDS_ATTESTATION) and do not block unrelated valid R0 work. Never request credentials or secrets.",
+   "relation": "New in Part 2",
+   "nearest": "PV-110 (0.28), PV-004 (0.26)",
+   "latest_version": "EXEC-019",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2074",
+   "part": 2,
+   "concept": "Ownership: local first",
+   "type": "Rule",
+   "element": "AMOS-01",
+   "statement": "Ownership is local first, systems second, MetaBrain selective: Apex owns point-in-time opportunity discovery, regime/strategy, execution economics, cash/no-trade, capacity, cost, risk and paper/forward results; AMOS owns release/evidence, deterministic event-driven monitoring and local retrieval (small local model for bounded diagnosis, external models only for valuable exceptions). Implement each requirement in one place; reuse existing mission/trajectory/capital/scope/resource/learning/TEVV owners and stores.",
+   "relation": "New in Part 2",
+   "nearest": "PV-204 (0.28), PV-911 (0.28)",
+   "latest_version": "EXEC-005",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3002",
+   "part": 3,
+   "concept": "Day-zero G0–G6 startup procedure",
+   "element": "AMOS-01",
+   "statement": "G0 read-only (release manifest data/governance/releases.json, daemon status only, code/config hashes, process provenance, telemetry release; goal_contract.json; milestone_scores.jsonl; MILESTONE_LEDGER.md; S41/S42; health assurance report; capability_inventory.py --check) — no restart/broker login/holdout rerun/config mutation; G1 as_operated_manifest (bitemporal, hashes, owner, gaps, confidence; tolerate partial JSONL tails; never merge production/shadow/research/synthetic/reread/prospective/live); G2 CriterionExecutionCard per Stage-1 criterion with reverse and forward reachability; G3 three independent first views (code/consumer lineage; trading/economic; health/history); G4 smallest initial experiment T01 in isolated clone with independently proven reference oracle; G5 first correction loop instead of more integration documents; G6 recompute binding paths after each event.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2015"
+  },
+  {
+   "id": "PV-3026",
+   "part": 3,
+   "concept": "R0 reconstruction outcome tree",
+   "element": "AMOS-01",
+   "statement": "R0 read-only reconstruction ends in one of: (A) sufficient and consistent → start test cards; (B) conflicting releases/lineage → prove the emitting runtime first, quarantine claims; (C) missing source → cheapest acquisition, continue unaffected cards; (D) missing owner-ratified criteria → exact ruling packet, never guess acceptance; (E) no safe current access → historical snapshot for provisional offline challenge, return CURRENT_UNVERIFIED. State labels: OBSERVED_2026-10-22, OBSERVED_CURRENT, INFERRED, CONFLICTED, ABSENT, UNVERIFIED. DAG edges OBSERVED/BROKEN/CONTRADICTED/DORMANT/UNKNOWN/NOT_REQUIRED. Output START_STATE_AND_PERSISTENT_FAILURE_RECEIPT / MISSION_STATE_RECEIPT. Do not re-run write-capable scorers or heldout-cell judges to inspect.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1310"
+  },
+  {
+   "id": "PV-3040",
+   "part": 3,
+   "concept": "First adoption run outputs A–H",
+   "element": "AMOS-01",
+   "statement": "After authorised adoption: (A) current/historical evidence manifest and signed seven-criterion status; (B) T01/T02 fixture and first-divergence trace; (C) verified funnel/paper count basis and first missing event; (D) one explicit H1/no-trade asset/timeframe/regime/cost hypothesis with falsifier; (E) repeated-failure root-cause candidates with repair-to-release evidence; (F) measured credit baseline and largest waste candidates; (G) parallel action portfolio and human decision packets; (H) calibrated or scenario-bounded ETA. After first change, a ChangeEffectPacket; no FIXED from commit alone. Final path may be to keep most of the incumbent and correct one root seam, change economic mechanism, avoid trading in a no-edge regime, or simplify compute.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-514"
+  },
+  {
+   "id": "PV-3074",
+   "part": 3,
+   "concept": "First runtime cut deliverables A–E",
+   "element": "AMOS-01",
+   "statement": "A source-of-truth reconciliation vs 22-Oct audit with dated differences; B seven positive success-path receipts (required proof, actual proof, generator, production rate, next falsifying test, earliest maturity, options, owner/consumer/authority); C observed acceptance graph tracing one event universe → data → regime → edge → intent → prediction/conviction → Judge → paper → fills/costs → reconciliation → forward observation → evaluator → score consumer → MetaBrain action → learned change, proving the decision consumer receives health/score outputs; D incumbent-neutral next-best portfolio with monitored records for non-selected issues; E replay of historical misses (release lag, scoring disconnect, work-order progression, paper scarcity, false-green health, governance false-block, cost/API gaps) on withheld variants.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2041"
+  },
+  {
+   "id": "PV-3104",
+   "part": 3,
+   "concept": "Intended, observed and required organism",
+   "element": "AMOS-01",
+   "statement": "Reconstruct three pictures: intended organism (ratified mission, milestone, ARCH-06, approved design, Body contracts, authority); observed organism (signed release/runtime, data epochs, processes, consumer events, health, rulings, orders, paper, economics); required next organism (minimum sufficient proof routes, real constraints, strongest comparator). Compute discrepancies both ways, incl. expected events with no record and observed events with no justified design or permission. Per mechanism six verdicts (objective validity, design validity, implementation fidelity, runtime truth/accuracy, outcome adequacy/excellence, authority/protection) — PASS/FAIL/UNVERIFIED/INCONCLUSIVE/NOT_APPLICABLE_WITH_REASON, plus WAITING_EVIDENCE_HORIZON or HUMAN_AUTHORITY_REQUIRED instead of manufactured failures.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1506"
+  },
+  {
+   "id": "PV-3120",
+   "part": 3,
+   "concept": "Estate reconstruction with incomplete access",
+   "element": "AMOS-01",
+   "statement": "Read-first EstateReconstructionAdapter inside the existing owner (reuse if it exists) producing an ObservedStateSnapshot that distinguishes observed, inferred, stale, contradicted, inaccessible and unknowable objects. Order: authority/source version → adopted release and process → inputs/timestamps/owners/schemas → outcome/evidence/health stores and consumers → observed event graph → compare with intent → lowest-risk discriminating read → quarantine contradictions → plan change (not a global pause). Per fact: claim_id, source, record key/line, source and observed time, release, validity interval, evidence class, hash, confidence basis, contradictions, needs_revalidation. Missing file = NOT_OBSERVED, not absent mechanism; stale PID ≠ stopped daemon; import or registry membership ≠ call site; HEAD/candidate/adopted mismatch is a first-class divergence. No privileged access → AccessGapPacket (missing permission, who can supply, minimum non-secret artefact, decision unlocked, risk, delay) and continue other work.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1108"
+  },
+  {
+   "id": "PV-3125",
+   "part": 3,
+   "concept": "Historical observations to replay (ten) with verdict classes",
+   "element": "AMOS-01",
+   "statement": "Replay each against the adopted estate with timestamped yes/no/unknown causal verdict: (1) 0 MET / 6 UNMEASURED / 1 NOT_MET and three missing §42 instruments; (2) paper pool 4 vs 30 — discriminate no opportunities, low frequency, mis-aggregation, rejected cost schedule, creation→T1 loss, invalid forward semantics, genuine maturity; (3) zero recent final passes with KC3 fragility and sample-sufficiency doors — test economics before weakening gates; (4) shadow-only milestone score path — trace event → consumer → decision → dispatch → effect; (5) release 148 commits behind HEAD — prove which fixes are developed, released, activated, effective; (6) 150 open work orders, CORRECT/GROUNDED failing; (7) 8 of 50 spec components with no implementing module and conflicting 'deployment scheduler' readings — verify necessity before building; (8) recall failure from 8 August — freshness and protocol; (9) F12/F102 averaged-position vs single-grid; (10) no verified Stage-2/3 mapping. Classes: CONFIRMED_CAUSAL, CONFIRMED_SYMPTOM_CAUSE_UNRESOLVED, FALSIFIED, NO_LONGER_CURRENT, WAITING_EVIDENCE, REQUIRES_HUMAN_RULING, REAL_WORLD_HORIZON, UNKNOWN. A user correction or prior assistant claim is evidence to investigate, not proof.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2066"
+  }
+ ]
+}

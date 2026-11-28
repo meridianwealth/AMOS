@@ -1,0 +1,35 @@
+{
+ "prereg": "research/R-CL966-fx-weekend-bars.md Step 4a (40ac4ddf)",
+ "r24": {
+  "green": [
+   "FOLD: the weekend-stamped return compounded into the next weekday; F1 no worse than RAW in every seed, F2 identical to RAW with no weekend bars in every world."
+  ],
+  "red": [
+   "DROP: the weekend-stamped return is discarded, losing the Friday-to-weekend price move; P needs its mean error ABOVE FOLD's in every seed."
+  ],
+  "same_path": "One world, three arms, each joined by stats/alignment.aligned_observations.",
+  "seeds": {
+   "fixed": [
+    9661,
+    96612
+   ],
+   "fresh": "202611209, run once after the fixed seeds"
+  }
+ },
+ "runs": [
+  {
+   "F1": true,
+   "F2": true,
+   "GATE_SOUND": true,
+   "PASS": true,
+   "P_plant_red": true,
+   "mean_error": {
+    "DROP": 0.000511155654805188,
+    "FOLD": 0.00015987469089204147,
+    "RAW": 0.000988642287471064
+   },
+   "seed": 202611209,
+   "worlds": 400
+  }
+ ]
+}

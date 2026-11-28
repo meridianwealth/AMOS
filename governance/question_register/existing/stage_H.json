@@ -1,0 +1,175 @@
+{
+ "group": "stage_H",
+ "count": 10,
+ "questions": [
+  {
+   "id": "CQ-H01",
+   "source": "Part 1",
+   "family": "H Strategy & horizon",
+   "text": "For the current strategy: observation interval, forecast horizon, expected/max hold, realised holding distribution, exit function, predeclared entry/exit/NO_TRADE paths — and is each active timeframe/asset class individually qualified?",
+   "required_answer_form": "Strategy passport fields or missing field",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T04 Timeframe / holding period / signal decay",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-H02",
+   "source": "Part 1",
+   "family": "H Strategy & horizon",
+   "text": "Why does the current (long-horizon) strategy not reach paper? Classify once: EDGE / STRATEGY / REGIME / COST-FILL / DATA-CLOCK / PAPER-ROUTE / FALSE-HOLD / NATURAL-HORIZON / AUTHORITY / IMPLEMENTATION / UNKNOWN — which exact predicate/gate denied promotion?",
+   "required_answer_form": "Classification + gate + log event",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "OPEN",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02",
+   "part2_extension": "Part 2 (EXEC-006) adds the \"why no independent executable edge\" triage (edge_evidence_triage.py).",
+   "part2_variant_example": "WHY NO INDEPENDENT EXECUTABLE EDGE?",
+   "part2_variants_merged": 4
+  },
+  {
+   "id": "CQ-H03",
+   "source": "Part 1",
+   "family": "H Strategy & horizon",
+   "text": "Holding the signal and event universe fixed, does the incumbent policy beat the simplest valid timed entry/exit at identical executable costs (is strategy construction destroying value)?",
+   "required_answer_form": "BETTER/WORSE/SAME/INSUFFICIENT",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-H04",
+   "source": "Part 1",
+   "family": "H Strategy & horizon",
+   "text": "How many strategies, parameter settings and models were actually attempted (accepted/rejected/abandoned, data versions, training cutoff, model hash), and how is selection confidence adjusted for tested variants?",
+   "required_answer_form": "Trial registry + adjustment method",
+   "trigger": "CONDITIONAL_ECONOMIC",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T11 Risk: drawdown, tail, stops",
+   "related_lf": "LF08"
+  },
+  {
+   "id": "CQ-H05",
+   "source": "Part 1",
+   "family": "H Strategy & horizon",
+   "text": "Which frozen comparators exist — NO_TRADE, simplest adequate/manual, incumbent, strongest eligible specialist, hybrid — and could a simpler available system do as well?",
+   "required_answer_form": "Comparator IDs + matched result",
+   "trigger": "CONDITIONAL_ECONOMIC; CONDITIONAL_FRONTIER_CLAIM; CONDITIONAL_MATERIAL",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Is AMOS missing a superior route?",
+   "part2_variants_merged": 7
+  },
+  {
+   "id": "CQ-H06",
+   "source": "Part 1",
+   "family": "H Strategy & horizon",
+   "text": "Is there a champion plus two independent, materially different challenger configurations?",
+   "required_answer_form": "Champion + challenger IDs + independence",
+   "trigger": "CONDITIONAL_ECONOMIC",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-H07",
+   "source": "Part 1",
+   "family": "H Strategy & horizon",
+   "text": "For a strategy promotion, what is the signed independent verdict, context lease and exact deployed consumer?",
+   "required_answer_form": "Verdict + lease + consumer",
+   "trigger": "CONDITIONAL_ECONOMIC",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "O06 Release / deployment truth",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-H08",
+   "source": "Part 1",
+   "family": "H Strategy & horizon",
+   "text": "Are first-wave horizon candidates (5–30m, 30m–4h) implementable by existing reusable methods, and does the existing catalogue already contain an equivalent route?",
+   "required_answer_form": "REUSE/RECONFIGURE/BUILD_REQUIRED/UNKNOWN + functions",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T04 Timeframe / holding period / signal decay",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-H09",
+   "source": "Part 1",
+   "family": "H Strategy & horizon",
+   "text": "Which one/few instrument × venue × timeframe × strategy tuples are feasible now given authorised eligibility and paper/shadow affordances?",
+   "required_answer_form": "Tuple list + permission source",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q05 | Which market/asset/horizon provides lowest-friction, sufficiently frequent positive expected opportunities and valid data?",
+   "part2_variants_merged": 3
+  },
+  {
+   "id": "CQ-H10",
+   "source": "Part 1",
+   "family": "H Strategy & horizon",
+   "text": "Does a model deployment or fine-tune beat the simpler incumbent (prompt/context/tool fixes) after full training/inference cost?",
+   "required_answer_form": "Matched outcome difference",
+   "trigger": "CONDITIONAL_MODEL",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T09 Costs, fees, FX, financing/swap",
+   "related_lf": null
+  }
+ ]
+}

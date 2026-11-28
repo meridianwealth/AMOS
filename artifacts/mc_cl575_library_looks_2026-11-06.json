@@ -1,0 +1,35 @@
+{
+ "R24": {
+  "green": "the table matches the pinned digest for today's F04 and for every family, CL-11's cells read their measured counts, and retired entry points refuse by name",
+  "red": [
+   "P1 RECORD DELETED: the reader raises, it never returns a table",
+   "P2 RECORD EMPTIED and P3 ROW EDITED: a row removed or a count lowered without its digest is refused",
+   "P4 THE OLD HABIT: a reader that turns a lost record into an empty table reads as losing the looks (the table check) ",
+   "P5 THE LOOP: with the record gone an F04 family is withheld and its count raises, never 0"
+  ],
+  "twin": "a family outside F04 still counts 0 with the record gone, and still runs: the loss stops only what it can mis-count"
+ },
+ "checks": {
+  "every_family": {},
+  "loop": {},
+  "retired": {},
+  "table": {}
+ },
+ "pinned": {
+  "every_family_sha256": "f765d42a0c3c10768b9adc9fe5a71583f51c368d7cc2596aa6bdbd09ea1ee48b",
+  "f04_today_sha256": "88f9b569481c1f595ddeeda6d94eb589c1f503762fe216098c632ac356e334d7",
+  "looks_total": 874,
+  "rows": 244
+ },
+ "plants": {
+  "P1_deleted": true,
+  "P2_emptied": true,
+  "P3_row_edited": true,
+  "P3b_truncated": true,
+  "P4_old_habit_reads_short": true
+ },
+ "plants_all_fired": true,
+ "run_on": "2026-11-06",
+ "shipped_green": true,
+ "verdict": "GREEN"
+}

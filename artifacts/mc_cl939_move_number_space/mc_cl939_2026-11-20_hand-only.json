@@ -1,0 +1,38 @@
+{
+ "plant": "hand-only",
+ "rows": 1732,
+ "issuing_refused": [
+  {
+   "i": 843,
+   "event": "handed",
+   "key": "F156-SERIAL-TEST-UNGATED",
+   "why": "F156 is taken by F156-DISCOVERED-BASIS-MISATTRIBUTED: a cluster number is issued once (CL-657, CL-939); name the new key F157-<NAME>, the next free number"
+  },
+  {
+   "i": 850,
+   "event": "handed",
+   "key": "F158-S28F-OBSERVED-REFUSALS",
+   "why": "F158 is taken by F158-VRP-PATH-CACHE-KEY: a cluster number is issued once (CL-657, CL-939); name the new key F159-<NAME>, the next free number"
+  }
+ ],
+ "shared_numbers": [
+  156,
+  158,
+  165,
+  208,
+  253
+ ],
+ "N1": false,
+ "N1_caught": [
+  "F156-SERIAL-TEST-UNGATED",
+  "F158-S28F-OBSERVED-REFUSALS"
+ ],
+ "N1_missed": [
+  "F165-M11-HARNESS-PAPER-TEST-LOG",
+  "F208-ATTENTION-INDEX-SURROGATE",
+  "F253-MOVED-REFUSAL-OUTSIDE-TURN"
+ ],
+ "N2_wrong": [],
+ "N3_passed_issued": 361,
+ "verdict": "RED"
+}

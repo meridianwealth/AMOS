@@ -1,0 +1,27 @@
+prereg sha1 2e612ab8fd7f68f9b4a865cac84cd55434722232
+  ok  P1_half_finished_reported_done           expect (False, ['B', 'R'], True, 'OPEN') got (False, ['B', 'R'], True, 'OPEN')
+  ok  P1_twin_all_done_closes                  expect (True, 'CLOSED') got (True, 'CLOSED')
+  ok  P2_orphan_in_closed_cluster              expect ['ORPHAN'] got ['ORPHAN']
+  ok  P2_twin_owner_named_no_orphan            expect [] got []
+  ok  P3_closed_then_test_fails_reopens        expect ('OPEN', ['REOPENED']) got ('OPEN', ['REOPENED'])
+  ok  P3_twin_test_passes_stays_closed         expect ('CLOSED', []) got ('CLOSED', [])
+  ok  P4_door_no_owner_refused                 expect ['OWNER_UNNAMED'] got ['OWNER_UNNAMED']
+  ok  P4_twin_open_assignment_inherits         expect [] got []
+  ok  P5_stall                                 expect ['STALL'] got ['STALL']
+  ok  P5_twin_recent_progress                  expect [] got []
+  ok  P6_released_with_rows_open               expect ['RELEASED_OPEN'] got ['RELEASED_OPEN']
+  ok  P6_twin_released_after_close             expect [] got []
+  ok  P7_untagged_leftovers                    expect False got False
+  ok  P7_twin_tagged                           expect True got True
+  ok  P8_cited_commit_off_head                 expect False got False
+  ok  P8_twin_cited_commit_at_head             expect True got True
+  ok  P9_no_handoff_record                     expect False got False
+  ok  P9_twin_handoff_recorded                 expect True got True
+  mutant R: caught by P1_half_finished_reported_done
+  mutant B: caught by P1_half_finished_reported_done
+  mutant T: caught by P3_closed_then_test_fails_reopens
+  mutant A: caught by P8_cited_commit_off_head
+  mutant L: caught by P7_untagged_leftovers
+  mutant H: caught by P9_no_handoff_record
+  real record: {'F05-SPAWN-ROUTE-AND-EDGE-MAP': {'session': 'adaptive-apex-oneclick-prod-2f', 'state': 'OPEN', 'passes_without_tests': False, 'missing': ['R', 'B', 'T', 'A', 'L', 'H']}, 'F07-HUNT-ALLOCATOR-LEARNER': {'session': 'adaptive-apex-oneclick-prod-8a', 'state': 'OPEN', 'passes_without_tests': False, 'missing': ['R', 'B', 'T', 'A', 'L', 'H']}, 'F10-LOOP-COST-INPUT': {'session': 'adaptive-apex-oneclick-prod-07', 'state': 'OPEN', 'passes_without_tests': False, 'missing': ['T', 'A', 'H']}, 'F21-GOVERNANCE-TOOLING': {'session': 'adaptive-apex-oneclick-prod-49', 'state': 'OPEN', 'passes_without_tests': False, 'missing': ['T', 'H']}, 'F22-HARNESS-HYGIENE': {'session': 'adaptive-apex-oneclick-prod-c5', 'state': 'OPEN', 'passes_without_tests': False, 'missing': ['T', 'L', 'H']}, 'F35-SITTING-RULING-ROUTE': {'session': 'adaptive-apex-oneclick-prod-f7', 'state': 'OPEN', 'passes_without_tests': False, 'missing': ['R', 'B', 'T', 'L', 'H']}, 'F47-HELD-BOOK-SERIES-KEY': {'session': 'adaptive-apex-oneclick-prod-e0', 'state': 'OPEN', 'passes_without_tests': False, 'missing': ['T', 'A', 'H']}, 'F91-SESSION-ACCOUNTABILITY': {'session': 'adaptive-apex-oneclick-prod-18', 'state': 'OPEN', 'passes_without_tests': False, 'missing': ['R', 'B', 'T', 'A', 'L', 'H']}}; predictions {'two_open': True, 'none_verifies': True}
+VERDICT GREEN

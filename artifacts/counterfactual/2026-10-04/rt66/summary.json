@@ -1,0 +1,26 @@
+{
+ "tag": "2026-10-04/rt66",
+ "cost_rt_bps": 66.0,
+ "run_on": "2026-10-04",
+ "workers": 8,
+ "tally": {
+  "cells": 20,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 3,
+  "screen_absent": 0,
+  "pilot_refused": 1,
+  "pilot_killed": 2,
+  "judged_fail": 0,
+  "final_pass": 0,
+  "errors": 14,
+  "judged": 0
+ },
+ "passes": [],
+ "elapsed_s": 558.2,
+ "candidate_population": 1416,
+ "limit": 20,
+ "sample_seed": 20260916,
+ "sampling": "seeded random sample"
+}

@@ -1,0 +1,14 @@
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 793: invalid start byte
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A3\scripts\mc_cl894_world_inputs.py", line 128, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A3\scripts\mc_cl894_world_inputs.py", line 108, in main
+    P = run_option("P", seed, ["--all-plants"], plant)
+  File "C:\dev\AdaptiveApex\wt-A3\scripts\mc_cl894_world_inputs.py", line 87, in run_option
+    out = [l for l in (r.stdout + "\n" + r.stderr).splitlines() if not l.startswith("2026-09-30")]
+                       ~~~~~~~~~~~~~~~~^~~~~~~~~~
+TypeError: can only concatenate str (not "NoneType") to str

@@ -1,0 +1,92 @@
+{
+ "group": "stage_E",
+ "count": 5,
+ "questions": [
+  {
+   "id": "CQ-E01",
+   "source": "Part 1",
+   "family": "E Eligibility & opportunity",
+   "text": "Was the asset/venue/horizon eligible under the effective mandate at decision time (permitted venues, hours, constraints), and which eligibility rule excluded an event?",
+   "required_answer_form": "YES/NO + rule/version",
+   "trigger": "MANDATORY_WHEN_TRADING",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-E02",
+   "source": "Part 1",
+   "family": "E Eligibility & opportunity",
+   "text": "Is Sharia eligibility enforced for the current Apex mandate, with valid current instrument/issuer/transaction/venue rulings?",
+   "required_answer_form": "Ruling reference + enforcement evidence",
+   "trigger": "MANDATORY_WHEN_SAFETY",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q6 Exact Sharia/legal/research/paper/funded scopes for each intended asset?",
+   "part2_variants_merged": 2
+  },
+  {
+   "id": "CQ-E03",
+   "source": "Part 1",
+   "family": "E Eligibility & opportunity",
+   "text": "Is a scanner currently executing over the eligible universe that records, for each event, admission/exclusion reason, frozen ranking, chosen action and NO_TRADE reason?",
+   "required_answer_form": "YES/NO/UNKNOWN + decision event IDs",
+   "trigger": "CONDITIONAL_ECONOMIC",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-E04",
+   "source": "Part 1",
+   "family": "E Eligibility & opportunity",
+   "text": "What fraction of independently observed eligible events were missed or falsely filtered (numerator/denominator, independent sentinel, ground-truth labels), and were the misses ex-ante feasible?",
+   "required_answer_form": "Miss rate + event IDs, or NOT_MEASURABLE",
+   "trigger": "CONDITIONAL_ECONOMIC; CONDITIONAL_INFORMATION_VALUE",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Current qualified strategies, opportunities and normal no-trade denominators",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-E05",
+   "source": "Part 1",
+   "family": "E Eligibility & opportunity",
+   "text": "Which eligible feasible opportunity is most valuable now/next, and does the scout's captured value beat the strongest feasible baseline after full cost?",
+   "required_answer_form": "Ranked candidate + baseline comparison",
+   "trigger": "CONDITIONAL_ECONOMIC",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null
+  }
+ ]
+}

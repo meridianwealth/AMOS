@@ -1,0 +1,475 @@
+{
+ "summary": {
+  "names": 63,
+  "days": 90967,
+  "days_outside": 1673,
+  "share": 0.0184,
+  "median_range_over_close_range": 1.297,
+  "p95_range_over_close_range": 2.056,
+  "worst": [
+   [
+    0.8152,
+    "SONY"
+   ],
+   [
+    0.2804,
+    "UL"
+   ],
+   [
+    0.0435,
+    "AZN"
+   ],
+   [
+    0.0007,
+    "TTE"
+   ],
+   [
+    0.0007,
+    "SHEL"
+   ]
+  ]
+ },
+ "per_name": {
+  "AAPL": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.323
+  },
+  "ABBV": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.353
+  },
+  "ADBE": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.332
+  },
+  "AIQUY": {
+   "days": 639,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.197
+  },
+  "AMAT": {
+   "days": 1508,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.311
+  },
+  "AMD": {
+   "days": 1512,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.334
+  },
+  "AMGN": {
+   "days": 1510,
+   "days_outside": 1,
+   "share": 0.0007,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.338
+  },
+  "ASML": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.243
+  },
+  "AVGO": {
+   "days": 1512,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.305
+  },
+  "AZN": {
+   "days": 207,
+   "days_outside": 9,
+   "share": 0.0435,
+   "zero_range_days": 3,
+   "median_range_over_close_range": 1.282
+  },
+  "CAT": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.319
+  },
+  "CHRW": {
+   "days": 1509,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.305
+  },
+  "CL": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.327
+  },
+  "COP": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.32
+  },
+  "COST": {
+   "days": 1512,
+   "days_outside": 1,
+   "share": 0.0007,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.301
+  },
+  "CRM": {
+   "days": 1509,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.342
+  },
+  "CVX": {
+   "days": 1513,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.33
+  },
+  "DE": {
+   "days": 1508,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.321
+  },
+  "EFA": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.216
+  },
+  "FCX": {
+   "days": 1508,
+   "days_outside": 1,
+   "share": 0.0007,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.324
+  },
+  "GLD": {
+   "days": 1510,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.262
+  },
+  "GOOGL": {
+   "days": 1509,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.33
+  },
+  "GSG": {
+   "days": 1500,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.188
+  },
+  "HD": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.341
+  },
+  "HON": {
+   "days": 1510,
+   "days_outside": 1,
+   "share": 0.0007,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.315
+  },
+  "IEF": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.213
+  },
+  "INFY": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.333
+  },
+  "ISRG": {
+   "days": 1510,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.309
+  },
+  "JNJ": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.36
+  },
+  "KO": {
+   "days": 1510,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.317
+  },
+  "LIN": {
+   "days": 1509,
+   "days_outside": 1,
+   "share": 0.0007,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.291
+  },
+  "LLY": {
+   "days": 1510,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.362
+  },
+  "LRLCY": {
+   "days": 416,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.176
+  },
+  "META": {
+   "days": 1510,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.328
+  },
+  "MRK": {
+   "days": 1509,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.35
+  },
+  "MSFT": {
+   "days": 1513,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.326
+  },
+  "NKE": {
+   "days": 1512,
+   "days_outside": 1,
+   "share": 0.0007,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.311
+  },
+  "NTDOY": {
+   "days": 1252,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.75
+  },
+  "NVDA": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.331
+  },
+  "NVO": {
+   "days": 1512,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.273
+  },
+  "NVS": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.252
+  },
+  "PEP": {
+   "days": 1510,
+   "days_outside": 1,
+   "share": 0.0007,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.333
+  },
+  "PG": {
+   "days": 1509,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.32
+  },
+  "QCOM": {
+   "days": 1512,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.314
+  },
+  "QQQ": {
+   "days": 1512,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.247
+  },
+  "SAP": {
+   "days": 1512,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.224
+  },
+  "SHEL": {
+   "days": 1508,
+   "days_outside": 1,
+   "share": 0.0007,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.255
+  },
+  "SIEGY": {
+   "days": 894,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.211
+  },
+  "SLV": {
+   "days": 1513,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.278
+  },
+  "SONY": {
+   "days": 1510,
+   "days_outside": 1231,
+   "share": 0.8152,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.268
+  },
+  "SPY": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.239
+  },
+  "TJX": {
+   "days": 1509,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.32
+  },
+  "TMO": {
+   "days": 1509,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.349
+  },
+  "TM": {
+   "days": 1509,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.283
+  },
+  "TSLA": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.327
+  },
+  "TSM": {
+   "days": 1509,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.336
+  },
+  "TTE": {
+   "days": 1470,
+   "days_outside": 1,
+   "share": 0.0007,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.234
+  },
+  "TXN": {
+   "days": 1509,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.298
+  },
+  "UL": {
+   "days": 1512,
+   "days_outside": 424,
+   "share": 0.2804,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.24
+  },
+  "USO": {
+   "days": 1513,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.219
+  },
+  "VNQ": {
+   "days": 1512,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.269
+  },
+  "WIT": {
+   "days": 1509,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.375
+  },
+  "XOM": {
+   "days": 1511,
+   "days_outside": 0,
+   "share": 0.0,
+   "zero_range_days": 0,
+   "median_range_over_close_range": 1.316
+  }
+ }
+}

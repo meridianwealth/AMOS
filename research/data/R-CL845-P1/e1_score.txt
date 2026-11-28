@@ -1,0 +1,4 @@
+minors read in all 8 runs: 106
+pair-set 1: A median 6.56 p90 50.85 >10 43 | B median 4.52 p90 26.92 >10 34 | p90 B/A 0.529
+pair-set 2: A median 3.96 p90 50.08 >10 37 | B median 3.11 p90 48.85 >10 36 | p90 B/A 0.975
+E1 VERDICT (registered bar, 226a6213): FAIL

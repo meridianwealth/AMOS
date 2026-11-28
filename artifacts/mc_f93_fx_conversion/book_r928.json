@@ -1,0 +1,137 @@
+{
+ "about": "F118 / CL-586 (session A7, 2026-11-16): the T2 book mc_f93 prices, FROZEN. The 13 non-GBP strategies and their sizes are copied from the gate's own GREEN record artifacts/mc_f93_fx_conversion/run_r928_seed20261026.json (decision.strategies, commit 4791ffc8, 2026-10-28), the book its oracle judged as of KNOWN 2026-10-26. trades_yr is not in that record: it is derived from data, data/tester/strategy_metrics.json in the live tree read 2026-11-16, and feeds only the descriptive drag figure, never the verdict. The live book is LISTED against this one, never priced (the CL-460 pin). Replacing this file is a re-point by R-F118-2's route.",
+ "known_by": "2026-10-26",
+ "source_record": "artifacts/mc_f93_fx_conversion/run_r928_seed20261026.json",
+ "strategies": [
+  {
+   "ccy": "USD",
+   "hi": 10000.0,
+   "id": "S-BG-0238",
+   "instrument": "AMD.US",
+   "kind": "equity",
+   "lo": 721.0,
+   "size_assumed": false,
+   "trades_yr": 5.115502
+  },
+  {
+   "ccy": "USD",
+   "hi": 10000.0,
+   "id": "S-BG-0239",
+   "instrument": "AMD.US",
+   "kind": "equity",
+   "lo": 721.0,
+   "size_assumed": false,
+   "trades_yr": 2.981763
+  },
+  {
+   "ccy": "KRW",
+   "hi": 1000.0,
+   "id": "S-BG-10385",
+   "instrument": "009150.KO",
+   "kind": "equity",
+   "lo": 1000.0,
+   "size_assumed": true,
+   "trades_yr": 5.035331
+  },
+  {
+   "ccy": "USD",
+   "hi": 9181.37,
+   "id": "S-BG-10696",
+   "instrument": "AIQUY.US",
+   "kind": "equity",
+   "lo": 343.0,
+   "size_assumed": false,
+   "trades_yr": 4.35309
+  },
+  {
+   "ccy": "USD",
+   "hi": 6806.88,
+   "id": "S-BG-10924",
+   "instrument": "ATEYY.US",
+   "kind": "equity",
+   "lo": 123.0,
+   "size_assumed": false,
+   "trades_yr": 9.416441
+  },
+  {
+   "ccy": "USD",
+   "hi": 10000.0,
+   "id": "S-BG-11265",
+   "instrument": "CHRW.US",
+   "kind": "equity",
+   "lo": 395.0,
+   "size_assumed": false,
+   "trades_yr": 2.997925
+  },
+  {
+   "ccy": "USD",
+   "hi": 1000.0,
+   "id": "S-BG-14325",
+   "instrument": "MCK.US",
+   "kind": "equity",
+   "lo": 1000.0,
+   "size_assumed": true,
+   "trades_yr": 9.472652
+  },
+  {
+   "ccy": "USD",
+   "hi": 1000.0,
+   "id": "S-BG-15164",
+   "instrument": "PSO.US",
+   "kind": "equity",
+   "lo": 1000.0,
+   "size_assumed": true,
+   "trades_yr": 5.115891
+  },
+  {
+   "ccy": "SGD",
+   "hi": 10000.0,
+   "id": "S-BG-7669",
+   "instrument": "CHFSGD.FOREX",
+   "kind": "fx",
+   "lo": 10000.0,
+   "size_assumed": false,
+   "trades_yr": 4.991803
+  },
+  {
+   "ccy": "ZAR",
+   "hi": 10000.0,
+   "id": "S-BG-7685",
+   "instrument": "CHFZAR.FOREX",
+   "kind": "fx",
+   "lo": 10000.0,
+   "size_assumed": false,
+   "trades_yr": 5.394862
+  },
+  {
+   "ccy": "ZAR",
+   "hi": 1000.0,
+   "id": "S-BG-7900",
+   "instrument": "MXNZAR.FOREX",
+   "kind": "fx",
+   "lo": 1000.0,
+   "size_assumed": false,
+   "trades_yr": 2.022514
+  },
+  {
+   "ccy": "ZAR",
+   "hi": 1000.0,
+   "id": "S-BG-7903",
+   "instrument": "MXNZAR.FOREX",
+   "kind": "fx",
+   "lo": 1000.0,
+   "size_assumed": false,
+   "trades_yr": 4.570356
+  },
+  {
+   "ccy": "CHF",
+   "hi": 1000.0,
+   "id": "S-BG-8878",
+   "instrument": "ABBN.SW",
+   "kind": "equity",
+   "lo": 1000.0,
+   "size_assumed": true,
+   "trades_yr": 3.031432
+  }
+ ]
+}

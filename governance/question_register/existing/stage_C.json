@@ -1,0 +1,130 @@
+{
+ "group": "stage_C",
+ "count": 7,
+ "questions": [
+  {
+   "id": "CQ-C01",
+   "source": "Part 1",
+   "family": "C Runtime & code truth",
+   "text": "Which deployed release (hash, config ID, service, boot entrypoint) actually consumed a given event/strategy configuration, and which exact function/branch/line executed (not the source default)? When was a code path last invoked?",
+   "required_answer_form": "Release hash + consumer + file:function:line + event, or NEVER_OBSERVED",
+   "trigger": "CONDITIONAL_MATERIAL; MANDATORY_WHEN_CLAIMING_DEPLOYMENT",
+   "framing": {
+    "form": "OPEN",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O06 Release / deployment truth",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "What is the current actual adopted code, process hash, venue, connected data/API, Sharia/authority state, approved paper scope, current billing/runway and all seven ratified Stage-1 scorer versions?",
+   "part2_variants_merged": 7
+  },
+  {
+   "id": "CQ-C02",
+   "source": "Part 1",
+   "family": "C Runtime & code truth",
+   "text": "For a change/correction, is it only described, committed, merged, deployed or consumer-observed — with source commit, approved review, test receipt, artifact hash = running hash, and approver?",
+   "required_answer_form": "Lifecycle state + receipts",
+   "trigger": "MANDATORY_WHEN_CLAIMING_DEPLOYMENT; MANDATORY_WHEN_CLAIMING_REPAIR",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null,
+   "part2_extension": "Part 2 (EXEC-010) extends the closure ladder with three more rungs: independent must-fail/benign tests, improved precommitted decision vs real alternative, and continuous observation/reversibility within authority.",
+   "part2_variant_example": "Is it in the actual signed governing source? If not: proposed/unknown.",
+   "part2_variants_merged": 8
+  },
+  {
+   "id": "CQ-C03",
+   "source": "Part 1",
+   "family": "C Runtime & code truth",
+   "text": "Does each authoritative state class have exactly one authorised writer, and can two writers create irreconcilable truth during partition/restart?",
+   "required_answer_form": "Writer set + leases + conflict test",
+   "trigger": "MANDATORY_WHEN_CLAIMING_DEPLOYMENT",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "O08 Resilience: backup, DR, restart",
+   "related_lf": "LF15"
+  },
+  {
+   "id": "CQ-C04",
+   "source": "Part 1",
+   "family": "C Runtime & code truth",
+   "text": "For each requirement/term: canonical definition key and version, implementing symbol, consuming runtime, applicability predicate, authorising purpose for each active function, and is every protected term precise enough to test?",
+   "required_answer_form": "Traceability tuple or NONE",
+   "trigger": "CONDITIONAL_MATERIAL",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-C05",
+   "source": "Part 1",
+   "family": "C Runtime & code truth",
+   "text": "Do producer/consumer schemas, payload types, units, timezones, nullability, ordering/dedup/replay invariants and config transfers match across interfaces — and where does a failing interface first fail?",
+   "required_answer_form": "Schema hashes + compatibility/validation receipts + first failing side",
+   "trigger": "CONDITIONAL_MATERIAL; MANDATORY_WHEN_PARAMETER_AFFECTS_DECISION",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T11 Risk: drawdown, tail, stops",
+   "related_lf": "LF08",
+   "part2_extension": null,
+   "part2_variant_example": "Q07 | Is the historically reported ensemble-average→point order mismatch present in the CURRENT adopted release?",
+   "part2_variants_merged": 3
+  },
+  {
+   "id": "CQ-C06",
+   "source": "Part 1",
+   "family": "C Runtime & code truth",
+   "text": "For each decision-affecting parameter: deployed effective value, type, unit, source path, reader, HARD_PROTECTED vs CALIBRATED_TUNABLE class, validated range/default, regime contexts, approved changes with rollback record, shadow-challenger values, and how many valid events a guard parameter rejected?",
+   "required_answer_form": "Parameter passport record",
+   "trigger": "CONDITIONAL_TRADING; MANDATORY_WHEN_EXPOSURE; MANDATORY_WHEN_PARAMETER_AFFECTS_DECISION",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T05 Regime",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Actual soft/hard parameter inventory, champion/fallback and units",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-C07",
+   "source": "Part 1",
+   "family": "C Runtime & code truth",
+   "text": "Can the system/candidate be rebuilt reproducibly from evidence in a clean environment?",
+   "required_answer_form": "PASS/FAIL + rebuild receipt",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  }
+ ]
+}

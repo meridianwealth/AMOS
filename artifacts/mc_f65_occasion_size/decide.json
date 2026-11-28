@@ -1,0 +1,221 @@
+{
+ "cells": {
+  "AR0.97/FILTERED-1/+0.0000": {
+   "A0": 0.14,
+   "A1": 0.05,
+   "A1_minus_A0_se": 0.0215,
+   "A1_sd_median": 0.0497,
+   "A2": 0.055,
+   "A2_minus_A0_se": 0.021,
+   "A2_sd_median": 0.0488,
+   "mean_share": 0.3051,
+   "share_sd": 0.0562,
+   "worlds": 200
+  },
+  "AR0.97/live/+0.0000": {
+   "A0": 0.015,
+   "A1": 0.07,
+   "A1_minus_A0_se": 0.0162,
+   "A1_sd_median": 0.0306,
+   "A2": 0.075,
+   "A2_minus_A0_se": 0.0168,
+   "A2_sd_median": 0.0302,
+   "mean_share": 0.3055,
+   "share_sd": 0.0349,
+   "worlds": 200
+  },
+  "AR0.985/FILTERED-1/+0.0000": {
+   "A0": 0.22,
+   "A1": 0.085,
+   "A1_minus_A0_se": 0.0242,
+   "A1_sd_median": 0.0643,
+   "A2": 0.085,
+   "A2_minus_A0_se": 0.0252,
+   "A2_sd_median": 0.0646,
+   "mean_share": 0.311,
+   "share_sd": 0.0771,
+   "worlds": 200
+  },
+  "AR0.985/live/+0.0000": {
+   "A0": 0.05,
+   "A1": 0.09,
+   "A1_minus_A0_se": 0.0139,
+   "A1_sd_median": 0.0392,
+   "A2": 0.095,
+   "A2_minus_A0_se": 0.0147,
+   "A2_sd_median": 0.0401,
+   "mean_share": 0.3121,
+   "share_sd": 0.0492,
+   "worlds": 200
+  },
+  "AR0.985/live/-0.0001": {
+   "A0": 0.05,
+   "A1": 0.085,
+   "A1_minus_A0_se": 0.013,
+   "A1_sd_median": 0.04,
+   "A2": 0.085,
+   "A2_minus_A0_se": 0.013,
+   "A2_sd_median": 0.0409,
+   "mean_share": 0.2874,
+   "share_sd": 0.0478,
+   "worlds": 200
+  },
+  "AR0.985/live/-0.0002": {
+   "A0": 0.1,
+   "A1": 0.16,
+   "A1_minus_A0_se": 0.0168,
+   "A1_sd_median": 0.0417,
+   "A2": 0.145,
+   "A2_minus_A0_se": 0.0191,
+   "A2_sd_median": 0.0429,
+   "mean_share": 0.2635,
+   "share_sd": 0.0466,
+   "worlds": 200
+  },
+  "AR0.985/live/-0.0004": {
+   "A0": 0.35,
+   "A1": 0.4,
+   "A1_minus_A0_se": 0.021,
+   "A1_sd_median": 0.0468,
+   "A2": 0.36,
+   "A2_minus_A0_se": 0.0224,
+   "A2_sd_median": 0.0488,
+   "mean_share": 0.2203,
+   "share_sd": 0.0441,
+   "worlds": 200
+  },
+  "FD0.35/FILTERED-1/+0.0000": {
+   "A0": 0.275,
+   "A1": 0.17,
+   "A1_minus_A0_se": 0.0217,
+   "A1_sd_median": 0.0487,
+   "A2": 0.165,
+   "A2_minus_A0_se": 0.0222,
+   "A2_sd_median": 0.049,
+   "mean_share": 0.3067,
+   "share_sd": 0.0719,
+   "worlds": 200
+  },
+  "FD0.35/live/+0.0000": {
+   "A0": 0.04,
+   "A1": 0.125,
+   "A1_minus_A0_se": 0.021,
+   "A1_sd_median": 0.0299,
+   "A2": 0.13,
+   "A2_minus_A0_se": 0.0215,
+   "A2_sd_median": 0.0303,
+   "mean_share": 0.3064,
+   "share_sd": 0.0398,
+   "worlds": 200
+  },
+  "MARKOV/FILTERED-1/+0.0000": {
+   "A0": 0.065,
+   "A1": 0.07,
+   "A1_minus_A0_se": 0.015,
+   "A1_sd_median": 0.0365,
+   "A2": 0.065,
+   "A2_minus_A0_se": 0.0142,
+   "A2_sd_median": 0.0361,
+   "mean_share": 0.3028,
+   "share_sd": 0.041,
+   "worlds": 200
+  },
+  "MARKOV/live/+0.0000": {
+   "A0": 0.0,
+   "A1": 0.07,
+   "A1_minus_A0_se": 0.0181,
+   "A1_sd_median": 0.0228,
+   "A2": 0.07,
+   "A2_minus_A0_se": 0.0181,
+   "A2_sd_median": 0.0222,
+   "mean_share": 0.3043,
+   "share_sd": 0.0251,
+   "worlds": 200
+  },
+  "MARKOV/live/-0.0001": {
+   "A0": 0.125,
+   "A1": 0.335,
+   "A1_minus_A0_se": 0.0297,
+   "A1_sd_median": 0.0267,
+   "A2": 0.335,
+   "A2_minus_A0_se": 0.0306,
+   "A2_sd_median": 0.0274,
+   "mean_share": 0.2564,
+   "share_sd": 0.0251,
+   "worlds": 200
+  },
+  "MARKOV/live/-0.0002": {
+   "A0": 0.815,
+   "A1": 0.87,
+   "A1_minus_A0_se": 0.0215,
+   "A1_sd_median": 0.0357,
+   "A2": 0.82,
+   "A2_minus_A0_se": 0.024,
+   "A2_sd_median": 0.0368,
+   "mean_share": 0.2091,
+   "share_sd": 0.0246,
+   "worlds": 200
+  },
+  "MARKOV/live/-0.0004": {
+   "A0": 1.0,
+   "A1": 1.0,
+   "A1_minus_A0_se": 0.0,
+   "A1_sd_median": 0.0486,
+   "A2": 0.995,
+   "A2_minus_A0_se": 0.005,
+   "A2_sd_median": 0.053,
+   "mean_share": 0.1249,
+   "share_sd": 0.0242,
+   "worlds": 200
+  }
+ },
+ "decision": {
+  "arms": {
+   "A0": {
+    "in_band": false,
+    "passes": false,
+    "pooled": 0.0263,
+    "pooled_ok": true,
+    "power_ok": true,
+    "rates": [
+     0.0,
+     0.015,
+     0.05,
+     0.04
+    ],
+    "worst_distance": 0.05
+   },
+   "A1": {
+    "in_band": false,
+    "passes": false,
+    "pooled": 0.0887,
+    "pooled_ok": false,
+    "power_ok": true,
+    "rates": [
+     0.07,
+     0.07,
+     0.09,
+     0.125
+    ],
+    "worst_distance": 0.075
+   },
+   "A2": {
+    "in_band": false,
+    "passes": false,
+    "pooled": 0.0925,
+    "pooled_ok": false,
+    "power_ok": true,
+    "rates": [
+     0.07,
+     0.075,
+     0.095,
+     0.13
+    ],
+    "worst_distance": 0.08
+   }
+  },
+  "chosen": "A0",
+  "why": "A0 fails and no arm passes: A0 stands, and the finding is the limit"
+ },
+ "prereg_sha1": "31852add6c5c7fc3e5be707f12742529e17b1c8e"
+}

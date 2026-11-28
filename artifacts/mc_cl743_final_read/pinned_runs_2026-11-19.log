@@ -1,0 +1,61 @@
+=== blob f1ba27ab2b89990fe12644c17555e0aa1d9ff19d :: --run2 --seed 743 --seed 20261119 --seed 31415926 --seed 27182818 --out artifacts/mc_cl743_final_read/pinned_run2_2026-11-19.json
+exit 0
+seed 743 log_fault: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 743 record_ruling: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': True, '+1.0': True}
+seed 743 handoff_check: R-A  {'-1.0': True, '-0.5': True, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 743 build_method: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 20261119 log_fault: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 20261119 record_ruling: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': True, '+1.0': True}
+seed 20261119 handoff_check: R-A  {'-1.0': True, '-0.5': True, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 20261119 build_method: R-A  {'-1.0': True, '-0.5': True, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 31415926 log_fault: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 31415926 record_ruling: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': True, '+1.0': True}
+seed 31415926 handoff_check: R-A  {'-1.0': True, '-0.5': True, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 31415926 build_method: R-A  {'-1.0': True, '-0.5': True, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 27182818 log_fault: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 27182818 record_ruling: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': True, '+1.0': True}
+seed 27182818 handoff_check: R-A  {'-1.0': True, '-0.5': True, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 27182818 build_method: R-A  {'-1.0': True, '-0.5': False, '+0.0': True, '+0.5': False, '+1.0': False}
+C:\dev\AdaptiveApex\wt-A14\artifacts\mc_cl743_final_read\pinned_run2_2026-11-19.json
+final: {'log_fault': 'R-A', 'record_ruling': 'R-A', 'handoff_check': 'R-A', 'build_method': 'R-A'}
+GREEN
+=== blob f1ba27ab2b89990fe12644c17555e0aa1d9ff19d :: --run2 --plant-pooled-baseline
+exit 0
+seed 743 log_fault: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 743 record_ruling: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': True, '+1.0': True}
+seed 743 handoff_check: R-A  {'-1.0': False, '-0.5': False, '+0.0': False, '+0.5': False, '+1.0': False}
+seed 743 build_method: R-A  {'-1.0': False, '-0.5': True, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 20261119 log_fault: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': False, '+1.0': False}
+seed 20261119 record_ruling: R-A  {'-1.0': False, '-0.5': False, '+0.0': True, '+0.5': True, '+1.0': True}
+seed 20261119 handoff_check: R-A  {'-1.0': False, '-0.5': False, '+0.0': False, '+0.5': False, '+1.0': False}
+seed 20261119 build_method: R-A  {'-1.0': False, '-0.5': True, '+0.0': True, '+0.5': False, '+1.0': False}
+final: {'log_fault': 'R-A', 'record_ruling': 'R-A', 'handoff_check': 'R-A', 'build_method': 'R-A'}
+PLANT HELD
+GREEN
+=== blob f1ba27ab2b89990fe12644c17555e0aa1d9ff19d :: --run2 --plant-no-selection
+exit 1
+seed 743 log_fault: READ (strict)  {'+0.0': True}
+seed 743 record_ruling: READ (strict)  {'+0.0': True}
+seed 743 handoff_check: READ (strict)  {'+0.0': True}
+seed 743 build_method: READ (strict)  {'+0.0': True}
+seed 20261119 log_fault: READ (strict)  {'+0.0': True}
+seed 20261119 record_ruling: READ (strict)  {'+0.0': True}
+seed 20261119 handoff_check: READ (strict)  {'+0.0': True}
+seed 20261119 build_method: READ (strict)  {'+0.0': True}
+final: {'log_fault': 'READ (strict)', 'record_ruling': 'READ (strict)', 'handoff_check': 'READ (strict)', 'build_method': 'READ (strict)'}
+PLANT HELD
+RED: READ for log_fault [READ (strict)], record_ruling [READ (strict)], handoff_check [READ (strict)], build_method [READ (strict)]
+=== blob f1ba27ab2b89990fe12644c17555e0aa1d9ff19d :: --seed 743 --seed 20261119 --out artifacts/mc_cl743_final_read/pinned_run1_2026-11-19.json
+exit 1
+seed 743 reproduction (W-A4 handoff_check P-O3): useful 0.775, wrong 0.075 -> holds
+seed 20261119 reproduction (W-A4 handoff_check P-O3): useful 0.810, wrong 0.095 -> holds
+C:\dev\AdaptiveApex\wt-A14\artifacts\mc_cl743_final_read\pinned_run1_2026-11-19.json
+RED: rule 1: a read is honest for build_method P-O3, build_method P-O4, build_method P-RB, handoff_check P-RB, log_fault P-O3, log_fault P-O4, log_fault P-RB, record_ruling P-RB
+=== blob f1ba27ab2b89990fe12644c17555e0aa1d9ff19d :: --plant-a4-world
+exit 1
+seed 743 reproduction (W-A4 handoff_check P-O3): useful 0.775, wrong 0.075 -> holds
+RED: rule 1: a read is honest for build_method P-O3, build_method P-O4, build_method P-RB, handoff_check P-O3, handoff_check P-O4, handoff_check P-RB, log_fault P-O3, log_fault P-O4, log_fault P-RB, record_ruling P-O2, record_ruling P-O3, record_ruling P-O4, record_ruling P-RB
+=== blob f1ba27ab2b89990fe12644c17555e0aa1d9ff19d :: --plant-no-reproduction
+exit 1
+seed 743 reproduction (W-A4 handoff_check P-O3): useful 0.995, wrong 0.710 -> FAILS
+RED: rule 2: reproduction fails on seed 743

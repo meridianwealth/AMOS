@@ -1,0 +1,17 @@
+4000 worlds a strategy, seed 20261020; GBPUSD from 252 closes (1.3164..1.3655)
+id | inst | ccy | T2 state | size range GBP | trades/yr | median RT bps EXPLICIT/AUTO_BACK/AUTO_HOLD/EXPL_HOLD | median drag %/yr same | share of worlds AUTO_HOLD beats EXPL_HOLD
+BH-ISUS-001 | ISUS | GBP | HOLDING_AT_T1 | 487-1,000 | 0.00 | 0.0/0.0/0.0/0.0 | 0.00/0.00/0.00/0.00 | 0.00
+S-BG-0238 | AMD.US | USD | HOLDING_AT_T1 | 720-10,000 | 5.12 | 5.7/5.9/3.0/2.9 | 0.29/0.30/0.15/0.15 | 0.47
+S-BG-0239 | AMD.US | USD | HOLDING_AT_T1 | 720-10,000 | 2.98 | 5.5/5.8/3.0/2.8 | 0.17/0.17/0.09/0.08 | 0.46
+S-BG-10385 | 009150.KO | KRW | REFUSED | none (1,000 assumed) | 5.04 | 29.8/17.9/3.0/14.9 | 1.50/0.90/0.15/0.75 | 1.00
+S-BG-10696 | AIQUY.US | USD | HOLDING_AT_T1 | 343-9,181 | 4.35 | 6.1/6.1/3.0/3.1 | 0.27/0.26/0.13/0.13 | 0.51
+S-BG-10924 | ATEYY.US | USD | HOLDING_AT_T1 | 123-6,807 | 9.42 | 8.5/7.3/3.0/4.3 | 0.80/0.68/0.28/0.40 | 0.72
+S-BG-11265 | CHRW.US | USD | HOLDING_AT_T1 | 394-10,000 | 3.00 | 5.8/5.9/3.0/2.9 | 0.17/0.18/0.09/0.09 | 0.48
+S-BG-12567 | DPLM.LSE | GBP | REFUSED | none (1,000 assumed) | 0.52 | 0.0/0.0/0.0/0.0 | 0.00/0.00/0.00/0.00 | 0.00
+S-BG-14325 | MCK.US | USD | REFUSED | none (1,000 assumed) | 9.47 | 29.8/17.9/3.0/14.9 | 2.82/1.70/0.28/1.41 | 1.00
+S-BG-15164 | PSO.US | USD | REFUSED | none (1,000 assumed) | 5.12 | 29.8/17.9/3.0/14.9 | 1.52/0.92/0.15/0.76 | 1.00
+S-BG-7669 | CHFSGD.FOREX | SGD (quote) | HOLDING_AT_T1 | 10,000-10,000 | 4.99 | 3.0/4.5/3.0/1.5 | 0.15/0.22/0.15/0.07 | 0.00
+S-BG-7685 | CHFZAR.FOREX | ZAR (quote) | HOLDING_AT_T1 | 10,000-10,000 | 5.39 | 3.0/4.5/3.0/1.5 | 0.16/0.24/0.16/0.08 | 0.00
+S-BG-7900 | MXNZAR.FOREX | ZAR (quote) | HOLDING_AT_T1 | 1,000-1,000 | 2.02 | 29.8/17.9/3.0/14.9 | 0.60/0.36/0.06/0.30 | 1.00
+S-BG-7903 | MXNZAR.FOREX | ZAR (quote) | HOLDING_AT_T1 | 1,000-1,000 | 4.57 | 29.8/17.9/3.0/14.9 | 1.36/0.82/0.14/0.68 | 1.00
+S-BG-8878 | ABBN.SW | CHF | REFUSED | none (1,000 assumed) | 3.03 | 29.8/17.9/3.0/14.9 | 0.90/0.54/0.09/0.45 | 1.00

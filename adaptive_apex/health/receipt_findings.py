@@ -1,0 +1,320 @@
+"""Receipts from the mechanical checkers become findings (R-HC-VIS, fix 2).
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** The only finding factory in the
+package was `capability.capability_finding`, lens hard-coded CAPABILITY.
+CORRECT / ALIVE / GROUNDED / PRODUCTIVE / ARCHITECTURE / HARMONY /
+DOUBLE_LOOP produced receipts only. So a CORRECT RED that fired every
+night from 2026-09-13 ("4/43 parity rows not PARITY_OK") was re-measured
+nightly and never became a work order: 259/259 findings on disk were
+CAPABILITY.
+
+**What the estate did in its absence:** measured, appended, forgot.
+
+WHAT THIS MODULE DOES THAT NO CHECK REQUIRES
+=============================================
+- **Ids are keyed on the DEFECT, not the day.** A standing RED files ONE
+  finding and ONE order, however many nights it fires; the CAPABILITY
+  path's date-stamped ids would cut a new order every night.
+- **One condition is one finding.** The same XmR station is wired to
+  several components (`telemetry_rows` sits under four component numbers,
+  `fabric_looks` under four). Grouping by the station's metric name turns
+  four identical excursions into one finding that lists all four question
+  ids — measured 2026-09-17: 22 per-component AMBERs collapse to 11
+  conditions.
+- **AMBER needs persistence.** An XmR excursion on one night is, by the
+  chart's own definition, a point to WATCH. It files only after
+  `AMBER_PERSISTENCE_DAYS` distinct run days (= the watcher's STALL_DAYS,
+  chosen a priori: one day is a pause, two a coincidence). RED and ERROR
+  file at once. Without this rule one night's AMBERs would bury the RED.
+- **CAPABILITY is excluded here** — it has its own inlet with gap classes
+  and decisions the record layer demands; routing it through this path
+  would produce malformed findings by construction.
+- **The runbook is cited, not invented.** Runbook entry 11 ("Harness red
+  overnight") is the estate's own diagnosis for a mechanical RED; its
+  fix classes are the ones written there. Vindication stays unmeasured
+  until closures measure it (H15).
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
+
+from .finding import REQUIRED_VERIFICATION, Finding
+from .ledger import CheckReceipt
+from .question_bank import COMPONENTS
+
+#: Chosen a priori — the same figure as watcher.STALL_DAYS, for the same
+#: reason: one day is a pause, two a coincidence, three a condition.
+AMBER_PERSISTENCE_DAYS = 3
+
+#: Outcomes that file at once (the harness itself breaking is a RED).
+IMMEDIATE = ("RED", "ERROR")
+
+#: Item 14 part 1b (build order line 10, 2026-09-18): SKIPPED must be able
+#: to file. This module's own docstring named the defect ("measured,
+#: appended, forgot") and fixed it for two of five outcomes; a lens that
+#: cannot grade itself for this many distinct run days files, the same
+#: persistence figure as AMBER and for the same reason. A SILENT lens — a
+#: checker with receipts on record and NONE on the last SILENT_LENS_DAYS
+#: run days — files too: DOUBLE_LOOP wrote 26 receipts, none after
+#: 2026-09-13, and the report read "not graded" five nights running with
+#: no consequence.
+SKIP_PERSISTENCE_DAYS = AMBER_PERSISTENCE_DAYS
+SILENT_LENS_DAYS = AMBER_PERSISTENCE_DAYS
+_RUNBOOK_SKIP = ("a lens that cannot measure is not a pass — the input it "
+                 "waits on is named in its own detail; supply it or retire "
+                 "the question (H27: an unmeasured question is a work order, "
+                 "not a silence)")
+
+#: Runbook entry 11, verbatim from runbooks.RUNBOOK: "Harness red
+#: overnight" — likely cause "Real break or flaky suite", fix "R
+#: (quarantine) / C". Persistence across nights is what separates the
+#: two; a first-night RED still files because RED is not an XmR point.
+_RUNBOOK_11 = ("runbook 11 (Harness red overnight): real break or flaky "
+               "suite — vindication unmeasured (H15)")
+
+_ID_SAFE = re.compile(r"[^A-Za-z0-9._-]+")
+#: A productive chart detail opens "cNN.<metric>: ..." (monitors.chart_point).
+_STATION = re.compile(r"^c\d{2}\.([A-Za-z0-9_]+):")
+
+
+def defect_key(receipt: CheckReceipt) -> Tuple[str, str]:
+    """What a receipt is ABOUT. For an XmR station the metric name (so the
+    same series under several component numbers is one condition); for
+    everything else the question id."""
+    m = _STATION.match(receipt.detail or "")
+    if receipt.checker == "PRODUCTIVE" and m:
+        return receipt.checker, f"station.{m.group(1)}"
+    return receipt.checker, receipt.question_id
+
+
+def finding_id_for(receipt: CheckReceipt) -> str:
+    checker, what = defect_key(receipt)
+    return f"F-MECH-{checker}-{_ID_SAFE.sub('_', what)[:60]}"
+
+
+def _loop_of(component_no: int) -> str:
+    entry = COMPONENTS.get(component_no)
+    return entry[1] if entry else "CROSS-CUTTING"
+
+
+def finding_from_receipts(group: Sequence[CheckReceipt], days: Sequence[str]
+                          ) -> Finding:
+    """One finding for one standing defect. ``group`` is tonight's
+    receipts sharing a defect key (lowest component first); ``days`` are
+    the distinct run days on which the key was RED/AMBER/ERROR, oldest
+    first — they are the evidence, and their count is the persistence."""
+    lead = group[0]
+    n = len(days)
+    worst = ("RED" if any(r.outcome == "RED" for r in group) else
+             "ERROR" if any(r.outcome == "ERROR" for r in group) else
+             "AMBER" if any(r.outcome == "AMBER" for r in group) else
+             "SKIPPED")
+    if worst in IMMEDIATE:
+        fix_class = "C"       # runbook 11: "/ C" — a break to investigate
+        cause = (f"{_RUNBOOK_11}; {worst} on {n} run day(s) "
+                 f"({days[0]} → {days[-1]})")
+    else:
+        fix_class = "R"       # runbook 11: "R (quarantine)" — a drift
+        cause = (f"{_RUNBOOK_11}; AMBER persisted {n} run day(s) "
+                 f"({days[0]} → {days[-1]}) ≥ {AMBER_PERSISTENCE_DAYS}, "
+                 "so this is a condition, not a chart point")
+    if worst == "SKIPPED":
+        fix_class = "D"       # the DATA the question waits on is what is owed
+        cause = (f"{_RUNBOOK_SKIP}; SKIPPED on {n} run day(s) "
+                 f"({days[0]} → {days[-1]}) ≥ {SKIP_PERSISTENCE_DAYS}")
+    qids = sorted({r.question_id for r in group})
+    evidence = [f"harness_ledger {d} {lead.checker} {'/'.join(qids)}"
+                for d in days]
+    evidence.append(f"latest: {lead.run_on} {worst} — {lead.inputs_note}")
+    symptom = lead.detail[:300]
+    if len(group) > 1:
+        symptom += (f" (same condition under {len(group)} components: "
+                    f"{', '.join(qids)})")
+    return Finding(
+        finding_id=finding_id_for(lead),
+        #: HC-39a: the count this function already computed, now a FIELD.
+        #: It was spent inside `likely_cause`'s prose and nowhere else, so
+        #: 39b's escalation would have had to parse English to read it.
+        persistence=n,
+        run_on=days[0],
+        seed=lead.seed,
+        component_no=lead.component_no,
+        component_label=lead.component_label,
+        loop=_loop_of(lead.component_no),
+        lens=lead.checker,
+        symptom=symptom,
+        question_ids=qids,
+        evidence=evidence,
+        likely_cause=cause,
+        fix_class=fix_class,
+        safe_change_envelope=("the component named; never the check, the "
+                              "threshold or the scenario (R3)"),
+        verification_required=sorted(REQUIRED_VERIFICATION),
+        do_not=["do not change the check to accommodate the build (R3)",
+                "do not treat a green re-run as closure without the "
+                "full verification set (H28)"],
+        # I24: an H41 escalation rides the CAPABILITY lens and names its
+        # gap class in the question id (H41.L3.G7) — H35's class, read
+        # from the receipt, never defaulted.
+        gap_class=(lead.question_id.split(".")[2]
+                   if lead.checker == "CAPABILITY"
+                   and lead.question_id.startswith("H41.")
+                   and lead.question_id.count(".") >= 2 else None),
+        # and its H43 decision is the one the receipt IS: escalate — the
+        # what/why/how are the receipt's own words, the next test that the
+        # class stops recurring. Nothing invented here.
+        decision=({"choice": "escalate",
+                   "what": lead.detail[:200],
+                   "why": f"the class recurred past the limit ({lead.inputs_note[:120]})",
+                   "how": f"open the review the level names ({lead.question_id})",
+                   "next_test": "no H41 receipt on this class within the recurrence window"}
+                  if lead.checker == "CAPABILITY" and lead.question_id.startswith("H41.")
+                  else None),
+    )
+
+
+def mechanical_findings(tonight: Sequence[CheckReceipt],
+                        history: Iterable[CheckReceipt],
+                        persistence_days: int = AMBER_PERSISTENCE_DAYS,
+                        effective: Optional[Dict[str, dict]] = None,
+                        ) -> Tuple[List[Finding], Dict[str, int]]:
+    """Findings owed by tonight's receipts. ``history`` is every earlier
+    receipt (the ledger); it supplies the persistence count for AMBER.
+    Returns (findings, tally) where the tally says what was filed and
+    what was deliberately withheld — a withheld AMBER is a decision, and
+    the report prints it.
+
+    I26 HC-AUTHORITY (2026-10-03): ``effective`` is the authority gate's
+    pass (`authority_gate.effective_outcomes`), question id -> the word
+    that ACTS. With it, a RED files at once only when its effective word
+    is RED — a RED from a suite that has not earned RED_TRIGGER files on
+    persistence like any AMBER, and an AMBER escalated on three
+    consecutive run days files as a RED would. Without it (callers that
+    predate the gate, and the tests that plant receipts directly) the raw
+    word acts, as before. ERROR is not a verdict and always files at
+    once."""
+    bad = ("RED", "AMBER", "ERROR")
+    history = list(history)
+    # I24 HC-WORK-ORDERS (2026-10-03): CAPABILITY receipts are excluded
+    # (the 700-finding disclaimer storm), EXCEPT the H41 escalations that
+    # ride that lens — "a review is a work order", and seven L3/L4
+    # receipts had never become one.
+    from .order_freshness import mechanical_receipt_keeps
+    tonight_all = [r for r in tonight if mechanical_receipt_keeps(r)]
+    tonight = [r for r in tonight_all if r.outcome in bad]
+    skipped = [r for r in tonight_all if r.outcome == "SKIPPED"]
+    bad_days: Dict[Tuple[str, str], Set[str]] = defaultdict(set)
+    skip_days: Dict[Tuple[str, str], Set[str]] = defaultdict(set)
+    for r in history:
+        if not mechanical_receipt_keeps(r):
+            continue
+        if r.outcome in bad:
+            bad_days[defect_key(r)].add(r.run_on)
+        elif r.outcome == "SKIPPED":
+            skip_days[defect_key(r)].add(r.run_on)
+    groups: Dict[Tuple[str, str], List[CheckReceipt]] = defaultdict(list)
+    for r in tonight:
+        key = defect_key(r)
+        bad_days[key].add(r.run_on)
+        groups[key].append(r)
+    skip_groups: Dict[Tuple[str, str], List[CheckReceipt]] = defaultdict(list)
+    for r in skipped:
+        key = defect_key(r)
+        if key in groups:          # graded RED/AMBER under another component tonight
+            continue
+        skip_days[key].add(r.run_on)
+        skip_groups[key].append(r)
+
+    tally = {"red_filed": 0, "amber_filed": 0, "amber_withheld": 0,
+             "skipped_filed": 0, "skipped_withheld": 0, "silent_filed": 0,
+             "conditions": len(groups) + len(skip_groups)}
+    out: List[Finding] = []
+    for key in sorted(groups):
+        group = sorted(groups[key], key=lambda r: (r.component_no,
+                                                   r.question_id))
+        days = sorted(bad_days[key])
+        if effective is None:
+            immediate = any(r.outcome in IMMEDIATE for r in group)
+        else:
+            immediate = any(
+                r.outcome == "ERROR"
+                or effective.get(r.question_id, {}).get("effective") == "RED"
+                for r in group)
+            if any(r.outcome == "RED" for r in group) and not immediate:
+                tally["red_downgraded"] = tally.get("red_downgraded", 0) + 1
+        if immediate:
+            tally["red_filed"] += 1
+        elif len(days) >= persistence_days:
+            tally["amber_filed"] += 1
+        else:
+            tally["amber_withheld"] += 1
+            continue
+        out.append(finding_from_receipts(group, days))
+    # Part 1b: a question SKIPPED for SKIP_PERSISTENCE_DAYS distinct run
+    # days is a work order — the input it waits on is owed.
+    for key in sorted(skip_groups):
+        group = sorted(skip_groups[key], key=lambda r: (r.component_no,
+                                                        r.question_id))
+        days = sorted(skip_days[key])
+        if len(days) >= SKIP_PERSISTENCE_DAYS:
+            tally["skipped_filed"] += 1
+            out.append(finding_from_receipts(group, days))
+        else:
+            tally["skipped_withheld"] += 1
+    # Part 1b: a SILENT lens. A checker with receipts on record and none
+    # on the last SILENT_LENS_DAYS run days (tonight included) files —
+    # "not graded" for a week is a condition, not a silence.
+    run_days = sorted({r.run_on for r in history} | {r.run_on for r in tonight_all})
+    if tonight_all:
+        run_days = sorted(set(run_days) | {tonight_all[0].run_on})
+    seen_by: Dict[str, Set[str]] = defaultdict(set)
+    for r in history:
+        seen_by[r.checker].add(r.run_on)
+    for r in tonight_all:
+        seen_by[r.checker].add(r.run_on)
+    recent = run_days[-SILENT_LENS_DAYS:]
+    if len(recent) >= SILENT_LENS_DAYS:
+        for checker in sorted(seen_by):
+            if checker == "CAPABILITY":
+                continue
+            missing = [d for d in recent if d not in seen_by[checker]]
+            if len(missing) == len(recent):
+                last = max(seen_by[checker])
+                tally["silent_filed"] += 1
+                out.append(silent_lens_finding(checker, last_seen=last,
+                                               missing_days=missing))
+    return out, tally
+
+
+def silent_lens_finding(checker: str, *, last_seen: str,
+                        missing_days: Sequence[str]) -> Finding:
+    """One finding per silent lens, keyed on the lens (idempotent across
+    nights); the evidence is the run days it wrote nothing on."""
+    return Finding(
+        finding_id=f"F-MECH-{checker}-lens.silent",
+        run_on=missing_days[0],
+        seed=None,
+        component_no=50,
+        component_label="Harness itself",
+        loop="CROSS-CUTTING",
+        lens=checker,
+        symptom=(f"the {checker} lens wrote NO receipt on the last "
+                 f"{len(missing_days)} run day(s) ({missing_days[0]} → "
+                 f"{missing_days[-1]}); last receipt {last_seen}. The report's "
+                 "'not graded' here means nothing ran for it — and nothing filed"),
+        question_ids=[f"{checker}.lens"],
+        evidence=[f"harness_ledger: no {checker} receipt on {d}" for d in missing_days]
+        + [f"harness_ledger: last {checker} receipt {last_seen}"],
+        likely_cause=("the lens runs in a tier the nightly does not reach (the "
+                      "Sunday heavy tier), or its runner raised inside a guard; "
+                      "either way the estate is ungraded on this lens"),
+        fix_class="C",
+        safe_change_envelope=("the runner tier or the guard; never the lens's "
+                              "own questions (R3)"),
+        verification_required=sorted(REQUIRED_VERIFICATION),
+        do_not=["do not mark the lens GREEN to silence this — a receipt "
+                "with a measurement is the only closure"],
+    )

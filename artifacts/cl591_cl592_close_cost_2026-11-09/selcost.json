@@ -1,0 +1,90 @@
+{
+ "F140": {
+  "changed": 157,
+  "legacy": 178,
+  "imports": 314,
+  "wide": 320,
+  "of": 361,
+  "legacy_not_in_imports": [],
+  "f12": true,
+  "f102": true,
+  "s": 17.9
+ },
+ "F04#2": {
+  "changed": 36,
+  "legacy": 155,
+  "imports": 313,
+  "wide": 319,
+  "of": 361,
+  "legacy_not_in_imports": [],
+  "f12": true,
+  "f102": true,
+  "s": 17.4
+ },
+ "F89#3": {
+  "changed": 53,
+  "legacy": 101,
+  "imports": 197,
+  "wide": 223,
+  "of": 362,
+  "legacy_not_in_imports": [],
+  "f12": true,
+  "f102": true,
+  "s": 16.6
+ },
+ "F102": {
+  "changed": 1199,
+  "legacy": 298,
+  "imports": 323,
+  "wide": 329,
+  "of": 363,
+  "legacy_not_in_imports": [],
+  "f12": true,
+  "f102": true,
+  "s": 16.2
+ },
+ "F103": {
+  "changed": 639,
+  "legacy": 294,
+  "imports": 321,
+  "wide": 327,
+  "of": 363,
+  "legacy_not_in_imports": [],
+  "f12": true,
+  "f102": true,
+  "s": 13.7
+ },
+ "F89#6": {
+  "changed": 112,
+  "legacy": 111,
+  "imports": 201,
+  "wide": 226,
+  "of": 363,
+  "legacy_not_in_imports": [],
+  "f12": true,
+  "f102": true,
+  "s": 16.5
+ },
+ "F04#7": {
+  "changed": 130,
+  "legacy": 170,
+  "imports": 316,
+  "wide": 322,
+  "of": 363,
+  "legacy_not_in_imports": [],
+  "f12": true,
+  "f102": true,
+  "s": 13.7
+ },
+ "F142": {
+  "changed": 69,
+  "legacy": 86,
+  "imports": 191,
+  "wide": 217,
+  "of": 363,
+  "legacy_not_in_imports": [],
+  "f12": true,
+  "f102": true,
+  "s": 16.2
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "root": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+ "rows": [
+  {
+   "strategy_id": "S-BG-13075-PRE",
+   "instrument": "FUJIY.US",
+   "family": "rsi_reversion",
+   "store": "bg_failures.jsonl",
+   "final_pass": false,
+   "handed_trips_per_bar": 0.02871467639015497,
+   "dev_unit": {
+    "bars": 1630,
+    "flips": 51,
+    "round_trips_opened": 26,
+    "round_trips_completed": 25,
+    "trips_per_bar": 0.015337423312883436,
+    "unit": "trips_per_bar is COMPLETED round trips per bar; flips are position changes, size changes included"
+   },
+   "dev_n": 1630,
+   "ratio_handed_over_dev_rt": 1.872196900638104,
+   "cost_door_recorded": "PASSED",
+   "cost_sr_recorded": 0.030986550155480193,
+   "ceiling": 0.24499174453835101,
+   "cost_sr_corrected": 0.016550903457280053,
+   "cost_door_corrected": "PASSED",
+   "other_failed_doors": [
+    "kc1_risk_gate",
+    "kc2_return_floor",
+    "kc3_fragility",
+    "sample_sufficiency"
+   ]
+  },
+  {
+   "strategy_id": "S-BG-15616-PRE",
+   "instrument": "SKFRY.US",
+   "family": "stoch_rsi",
+   "store": "bg_failures.jsonl",
+   "final_pass": false,
+   "handed_trips_per_bar": 0.07591240875912408,
+   "dev_unit": {
+    "bars": 498,
+    "flips": 35,
+    "round_trips_opened": 17,
+    "round_trips_completed": 18,
+    "trips_per_bar": 0.03614457831325301,
+    "unit": "trips_per_bar is COMPLETED round trips per bar; flips are position changes, size changes included"
+   },
+   "dev_n": 498,
+   "ratio_handed_over_dev_rt": 2.1002433090024333,
+   "cost_door_recorded": "FAILED",
+   "cost_sr_recorded": 0.09124948287620317,
+   "ceiling": 0.029385028221525028,
+   "cost_sr_corrected": 0.04344710085973066,
+   "cost_door_corrected": "FAILED",
+   "other_failed_doors": [
+    "kc1_risk_gate",
+    "kc2_return_floor",
+    "kc3_fragility",
+    "sample_sufficiency"
+   ]
+  },
+  {
+   "strategy_id": "S-BG-13077-PRE",
+   "instrument": "FUJIY.US",
+   "family": "stoch_rsi",
+   "store": "bg_failures.jsonl",
+   "final_pass": false,
+   "handed_trips_per_bar": 0.07429352780309936,
+   "dev_unit": {
+    "bars": 1630,
+    "flips": 123,
+    "round_trips_opened": 62,
+    "round_trips_completed": 61,
+    "trips_per_bar": 0.03742331288343558,
+    "unit": "trips_per_bar is COMPLETED round trips per bar; flips are position changes, size changes included"
+   },
+   "dev_n": 1630,
+   "ratio_handed_over_dev_rt": 1.9852204970336387,
+   "cost_door_recorded": "PASSED",
+   "cost_sr_recorded": 0.07703465261962639,
+   "ceiling": 0.08933591447888123,
+   "cost_sr_corrected": 0.038804078808743564,
+   "cost_door_corrected": "PASSED",
+   "other_failed_doors": [
+    "kc1_risk_gate",
+    "kc2_return_floor",
+    "kc3_fragility",
+    "sample_sufficiency"
+   ]
+  },
+  {
+   "strategy_id": "S-BG-12075-PRE",
+   "instrument": "CTAS.US",
+   "family": "stoch_rsi",
+   "store": "bg_failures.jsonl",
+   "final_pass": false,
+   "handed_trips_per_bar": 0.0759027266028003,
+   "dev_unit": {
+    "bars": 1002,
+    "flips": 73,
+    "round_trips_opened": 36,
+    "round_trips_completed": 37,
+    "trips_per_bar": 0.036926147704590816,
+    "unit": "trips_per_bar is COMPLETED round trips per bar; flips are position changes, size changes included"
+   },
+   "dev_n": 1002,
+   "ratio_handed_over_dev_rt": 2.055527893405565,
+   "cost_door_recorded": "FAILED",
+   "cost_sr_recorded": 0.10901235128021022,
+   "ceiling": 0.09510313220800609,
+   "cost_sr_corrected": 0.053033749447009615,
+   "cost_door_corrected": "PASSED",
+   "other_failed_doors": [
+    "kc1_risk_gate",
+    "kc2_return_floor",
+    "kc3_fragility",
+    "sample_sufficiency"
+   ]
+  }
+ ]
+}

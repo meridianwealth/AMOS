@@ -1,0 +1,62 @@
+[
+ {
+  "seed": 20261006,
+  "worlds": 200,
+  "plants": {
+   "confounds": true,
+   "all_past_floor": false
+  },
+  "results": {
+   "NEW": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "flagged": 461
+   },
+   "OLD": {
+    "precision": 0.075,
+    "recall": 1.0,
+    "flagged": 6118
+   }
+  }
+ },
+ {
+  "seed": 20261006,
+  "worlds": 200,
+  "plants": {
+   "confounds": false,
+   "all_past_floor": false
+  },
+  "results": {
+   "NEW": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "flagged": 461
+   },
+   "OLD": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "flagged": 461
+   }
+  }
+ },
+ {
+  "seed": 20261006,
+  "worlds": 200,
+  "plants": {
+   "confounds": true,
+   "all_past_floor": true
+  },
+  "results": {
+   "NEW": {
+    "precision": null,
+    "recall": null,
+    "flagged": 0
+   },
+   "OLD": {
+    "precision": 0.0,
+    "recall": null,
+    "flagged": 6118
+   }
+  }
+ }
+]

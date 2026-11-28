@@ -1,0 +1,4783 @@
+{
+ "measured_on": "2026-10-05",
+ "method": "scripts/measure_pilot_trade_unit.py (this file's docstring)",
+ "min_trades": 30,
+ "min_trades_basis": "chosen a priori: the 30-trade CLT rule of thumb (loop_background.MIN_TRADES)",
+ "class_cost": {
+  "crypto": 0.016,
+  "forex": 0.0004
+ },
+ "default_cost": 0.001102,
+ "cells": [
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 227,
+   "trips_per_bar_flips": 0.025273,
+   "trips_per_bar_true": 0.012636,
+   "need_bars_today": 1188,
+   "need_bars_unit_corrected": 2375,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 35,
+    "true_opened": 19,
+    "true_done": 18,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 49,
+    "true_opened": 33,
+    "true_done": 32,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 226,
+    "true_opened": 114,
+    "true_done": 113,
+    "ratio_counted_over_true": 1.982,
+    "flat_bars_inside_a_position": 161
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "breakout",
+   "candidate": {
+    "N": 20,
+    "M": 10
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 372,
+   "trips_per_bar_flips": 0.041416,
+   "trips_per_bar_true": 0.020708,
+   "need_bars_today": 725,
+   "need_bars_unit_corrected": 1449,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 28,
+    "true_opened": 13,
+    "true_done": 12,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 60,
+    "true_opened": 29,
+    "true_done": 28,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 307,
+    "true_opened": 186,
+    "true_done": 186,
+    "ratio_counted_over_true": 1.651,
+    "flat_bars_inside_a_position": 134
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "stretch_reversion",
+   "candidate": {
+    "N": 20,
+    "k": 2.0
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 346,
+   "trips_per_bar_flips": 0.038521,
+   "trips_per_bar_true": 0.019261,
+   "need_bars_today": 779,
+   "need_bars_unit_corrected": 1558,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 28,
+    "true_opened": 17,
+    "true_done": 17,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 56,
+    "true_opened": 36,
+    "true_done": 37,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 240,
+    "true_opened": 173,
+    "true_done": 173,
+    "ratio_counted_over_true": 1.387,
+    "flat_bars_inside_a_position": 73
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "rsi_reversion",
+   "candidate": {
+    "n": 14,
+    "lower": 30,
+    "upper": 70
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 215,
+   "trips_per_bar_flips": 0.023937,
+   "trips_per_bar_true": 0.011968,
+   "need_bars_today": 1254,
+   "need_bars_unit_corrected": 2507,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 45,
+    "true_opened": 17,
+    "true_done": 17,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 72,
+    "true_opened": 32,
+    "true_done": 31,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 232,
+    "true_opened": 108,
+    "true_done": 107,
+    "ratio_counted_over_true": 2.148,
+    "flat_bars_inside_a_position": 135
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "aux_extreme",
+   "candidate": {
+    "series": "trin",
+    "look": 756,
+    "pct": 0.95
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 104,
+   "trips_per_bar_flips": 0.011579,
+   "trips_per_bar_true": 0.005789,
+   "need_bars_today": 2591,
+   "need_bars_unit_corrected": 5182,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 44,
+    "true_opened": 45,
+    "true_done": 45,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 44,
+    "true_opened": 45,
+    "true_done": 45,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 51,
+    "true_opened": 52,
+    "true_done": 52,
+    "ratio_counted_over_true": 0.981,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "aux_trend",
+   "candidate": {
+    "series": "hash-rate",
+    "N": 126
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 296,
+   "trips_per_bar_flips": 0.032955,
+   "trips_per_bar_true": 0.016477,
+   "need_bars_today": 911,
+   "need_bars_unit_corrected": 1821,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 44,
+    "true_opened": 6,
+    "true_done": 6,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 77,
+    "true_opened": 16,
+    "true_done": 16,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 148,
+    "true_opened": 148,
+    "true_done": 148,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 84
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "bollinger_squeeze",
+   "candidate": {
+    "N": 20,
+    "k": 2.0,
+    "pct": 0.2
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 132,
+   "trips_per_bar_flips": 0.014696,
+   "trips_per_bar_true": 0.007348,
+   "need_bars_today": 2042,
+   "need_bars_unit_corrected": 4083,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 27,
+    "true_opened": 16,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 46,
+    "true_opened": 33,
+    "true_done": 32,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 97,
+    "true_opened": 66,
+    "true_done": 66,
+    "ratio_counted_over_true": 1.47,
+    "flat_bars_inside_a_position": 34
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "dead_cat",
+   "candidate": {
+    "N": 20,
+    "drop": 0.15,
+    "bounce": 0.5
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 120,
+   "trips_per_bar_flips": 0.01336,
+   "trips_per_bar_true": 0.00668,
+   "need_bars_today": 2246,
+   "need_bars_unit_corrected": 4491,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 41,
+    "true_opened": 17,
+    "true_done": 17,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 64,
+    "true_opened": 35,
+    "true_done": 36,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 105,
+    "true_opened": 60,
+    "true_done": 60,
+    "ratio_counted_over_true": 1.75,
+    "flat_bars_inside_a_position": 53
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "divergence",
+   "candidate": {
+    "N": 20,
+    "vol_window": 21
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 342,
+   "trips_per_bar_flips": 0.038076,
+   "trips_per_bar_true": 0.019038,
+   "need_bars_today": 788,
+   "need_bars_unit_corrected": 1576,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 23,
+    "true_opened": 16,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 45,
+    "true_opened": 31,
+    "true_done": 32,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 226,
+    "true_opened": 171,
+    "true_done": 171,
+    "ratio_counted_over_true": 1.322,
+    "flat_bars_inside_a_position": 63
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "hull_ma",
+   "candidate": {
+    "N": 20
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 962,
+   "trips_per_bar_flips": 0.107103,
+   "trips_per_bar_true": 0.053552,
+   "need_bars_today": 281,
+   "need_bars_unit_corrected": 561,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 17,
+    "true_opened": 17,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 38,
+    "true_opened": 31,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 586,
+    "true_opened": 481,
+    "true_done": 481,
+    "ratio_counted_over_true": 1.218,
+    "flat_bars_inside_a_position": 145
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "lead_lag",
+   "candidate": {
+    "leader": "BTC-USD",
+    "N": 10,
+    "threshold": 0.05
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 297,
+   "trips_per_bar_flips": 0.033066,
+   "trips_per_bar_true": 0.016533,
+   "need_bars_today": 908,
+   "need_bars_unit_corrected": 1815,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 42,
+    "true_opened": 29,
+    "true_done": 29,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 90,
+    "true_opened": 65,
+    "true_done": 65,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 170,
+    "true_opened": 149,
+    "true_done": 148,
+    "ratio_counted_over_true": 1.141,
+    "flat_bars_inside_a_position": 35
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "log_corridor",
+   "candidate": {
+    "N": 504,
+    "k": 2.0
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 22,
+   "trips_per_bar_flips": 0.002449,
+   "trips_per_bar_true": 0.001225,
+   "need_bars_today": 12249,
+   "need_bars_unit_corrected": 24497,
+   "dev_n": 6736,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 183,
+    "true_opened": 9,
+    "true_done": 8,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 183,
+    "true_opened": 9,
+    "true_done": 8,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 190,
+    "true_opened": 11,
+    "true_done": 11,
+    "ratio_counted_over_true": 17.273,
+    "flat_bars_inside_a_position": 194
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 225,
+   "trips_per_bar_flips": 0.02505,
+   "trips_per_bar_true": 0.012525,
+   "need_bars_today": 1198,
+   "need_bars_unit_corrected": 2396,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 35,
+    "true_opened": 14,
+    "true_done": 13,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 56,
+    "true_opened": 26,
+    "true_done": 25,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 234,
+    "true_opened": 113,
+    "true_done": 112,
+    "ratio_counted_over_true": 2.071,
+    "flat_bars_inside_a_position": 162
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "ma_crossover",
+   "candidate": {
+    "fast": 50,
+    "slow": 200,
+    "mode": "sma"
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 49,
+   "trips_per_bar_flips": 0.005455,
+   "trips_per_bar_true": 0.002728,
+   "need_bars_today": 5500,
+   "need_bars_unit_corrected": 10999,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 79,
+    "true_opened": 16,
+    "true_done": 15,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 167,
+    "true_opened": 21,
+    "true_done": 20,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 176,
+    "true_opened": 25,
+    "true_done": 24,
+    "ratio_counted_over_true": 7.04,
+    "flat_bars_inside_a_position": 159
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "macd",
+   "candidate": {
+    "fast": 12,
+    "slow": 26,
+    "signal": 9
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 746,
+   "trips_per_bar_flips": 0.083055,
+   "trips_per_bar_true": 0.041527,
+   "need_bars_today": 362,
+   "need_bars_unit_corrected": 723,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 22,
+    "true_opened": 21,
+    "true_done": 20,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 51,
+    "true_opened": 32,
+    "true_done": 32,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 492,
+    "true_opened": 373,
+    "true_done": 373,
+    "ratio_counted_over_true": 1.319,
+    "flat_bars_inside_a_position": 160
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "martingale_dca",
+   "candidate": {
+    "step": 0.05,
+    "take": 0.1,
+    "look": 63
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 6465,
+   "trips_per_bar_flips": 0.719773,
+   "trips_per_bar_true": 0.359886,
+   "need_bars_today": 42,
+   "need_bars_unit_corrected": 84,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 1,
+    "true_opened": 17,
+    "true_done": 18,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 1,
+    "true_opened": 36,
+    "true_done": 37,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 90,
+    "true_opened": 3233,
+    "true_done": 3232,
+    "ratio_counted_over_true": 0.028,
+    "flat_bars_inside_a_position": 97
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "seasonality",
+   "candidate": {
+    "d": 3
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 857,
+   "trips_per_bar_flips": 0.095413,
+   "trips_per_bar_true": 0.047707,
+   "need_bars_today": 315,
+   "need_bars_unit_corrected": 629,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 16,
+    "true_opened": 15,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 35,
+    "true_opened": 30,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 463,
+    "true_opened": 429,
+    "true_done": 428,
+    "ratio_counted_over_true": 1.079,
+    "flat_bars_inside_a_position": 35
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "stoch_rsi",
+   "candidate": {
+    "n": 14,
+    "lower": 0.2,
+    "upper": 0.8
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 669,
+   "trips_per_bar_flips": 0.074482,
+   "trips_per_bar_true": 0.037241,
+   "need_bars_today": 403,
+   "need_bars_unit_corrected": 806,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 21,
+    "true_opened": 15,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 51,
+    "true_opened": 31,
+    "true_done": 31,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 468,
+    "true_opened": 335,
+    "true_done": 334,
+    "ratio_counted_over_true": 1.397,
+    "flat_bars_inside_a_position": 146
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "vcp",
+   "candidate": {
+    "N": 20,
+    "contractions": 3
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 168,
+   "trips_per_bar_flips": 0.018704,
+   "trips_per_bar_true": 0.009352,
+   "need_bars_today": 1604,
+   "need_bars_unit_corrected": 3208,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 14,
+    "true_opened": 11,
+    "true_done": 11,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 36,
+    "true_opened": 33,
+    "true_done": 33,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 91,
+    "true_opened": 84,
+    "true_done": 84,
+    "ratio_counted_over_true": 1.083,
+    "flat_bars_inside_a_position": 8
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "AMD.US",
+   "class": "equity",
+   "family": "volume_spike",
+   "candidate": {
+    "mult": 3.0,
+    "look": 63,
+    "hold": 10,
+    "ticker": "SPY"
+   },
+   "bars": 9234,
+   "positioned_bars": 8982,
+   "flips": 77,
+   "trips_per_bar_flips": 0.008573,
+   "trips_per_bar_true": 0.004286,
+   "need_bars_today": 3500,
+   "need_bars_unit_corrected": 6999,
+   "dev_n": 6736,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 3,
+    "true_opened": 3,
+    "true_done": 3,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 3,
+    "true_opened": 3,
+    "true_done": 3,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 7,
+    "true_opened": 7,
+    "true_done": 7,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 97,
+   "trips_per_bar_flips": 0.011793,
+   "trips_per_bar_true": 0.005897,
+   "need_bars_today": 2544,
+   "need_bars_unit_corrected": 5088,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 23,
+    "true_opened": 23,
+    "true_done": 22,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 46,
+    "true_opened": 34,
+    "true_done": 34,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 81,
+    "true_opened": 49,
+    "true_done": 48,
+    "ratio_counted_over_true": 1.653,
+    "flat_bars_inside_a_position": 42
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "breakout",
+   "candidate": {
+    "N": 20,
+    "M": 10
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 393,
+   "trips_per_bar_flips": 0.047781,
+   "trips_per_bar_true": 0.023891,
+   "need_bars_today": 628,
+   "need_bars_unit_corrected": 1256,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 18,
+    "true_opened": 16,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 36,
+    "true_opened": 34,
+    "true_done": 34,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 221,
+    "true_opened": 197,
+    "true_done": 196,
+    "ratio_counted_over_true": 1.122,
+    "flat_bars_inside_a_position": 26
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "stretch_reversion",
+   "candidate": {
+    "N": 20,
+    "k": 2.0
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 326,
+   "trips_per_bar_flips": 0.039635,
+   "trips_per_bar_true": 0.019818,
+   "need_bars_today": 757,
+   "need_bars_unit_corrected": 1514,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 17,
+    "true_opened": 19,
+    "true_done": 19,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 33,
+    "true_opened": 34,
+    "true_done": 34,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 167,
+    "true_opened": 163,
+    "true_done": 163,
+    "ratio_counted_over_true": 1.025,
+    "flat_bars_inside_a_position": 8
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "rsi_reversion",
+   "candidate": {
+    "n": 14,
+    "lower": 30,
+    "upper": 70
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 156,
+   "trips_per_bar_flips": 0.018967,
+   "trips_per_bar_true": 0.009483,
+   "need_bars_today": 1582,
+   "need_bars_unit_corrected": 3164,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 19,
+    "true_opened": 17,
+    "true_done": 17,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 32,
+    "true_opened": 30,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 85,
+    "true_opened": 78,
+    "true_done": 78,
+    "ratio_counted_over_true": 1.09,
+    "flat_bars_inside_a_position": 7
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "aux_extreme",
+   "candidate": {
+    "series": "trin",
+    "look": 756,
+    "pct": 0.95
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 104,
+   "trips_per_bar_flips": 0.012644,
+   "trips_per_bar_true": 0.006322,
+   "need_bars_today": 2373,
+   "need_bars_unit_corrected": 4746,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 45,
+    "true_opened": 46,
+    "true_done": 46,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 45,
+    "true_opened": 46,
+    "true_done": 46,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 51,
+    "true_opened": 52,
+    "true_done": 52,
+    "ratio_counted_over_true": 0.981,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "aux_trend",
+   "candidate": {
+    "series": "hash-rate",
+    "N": 126
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 300,
+   "trips_per_bar_flips": 0.036474,
+   "trips_per_bar_true": 0.018237,
+   "need_bars_today": 823,
+   "need_bars_unit_corrected": 1645,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 4,
+    "true_opened": 6,
+    "true_done": 6,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 11,
+    "true_opened": 16,
+    "true_done": 15,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 80,
+    "true_opened": 150,
+    "true_done": 150,
+    "ratio_counted_over_true": 0.533,
+    "flat_bars_inside_a_position": 9
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "bollinger_squeeze",
+   "candidate": {
+    "N": 20,
+    "k": 2.0,
+    "pct": 0.2
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 140,
+   "trips_per_bar_flips": 0.017021,
+   "trips_per_bar_true": 0.008511,
+   "need_bars_today": 1763,
+   "need_bars_unit_corrected": 3525,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 19,
+    "true_opened": 17,
+    "true_done": 17,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 37,
+    "true_opened": 35,
+    "true_done": 35,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 78,
+    "true_opened": 70,
+    "true_done": 70,
+    "ratio_counted_over_true": 1.114,
+    "flat_bars_inside_a_position": 9
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "divergence",
+   "candidate": {
+    "N": 20,
+    "vol_window": 21
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 272,
+   "trips_per_bar_flips": 0.03307,
+   "trips_per_bar_true": 0.016535,
+   "need_bars_today": 908,
+   "need_bars_unit_corrected": 1815,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 15,
+    "true_opened": 14,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 35,
+    "true_opened": 34,
+    "true_done": 34,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 141,
+    "true_opened": 136,
+    "true_done": 136,
+    "ratio_counted_over_true": 1.037,
+    "flat_bars_inside_a_position": 7
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "hull_ma",
+   "candidate": {
+    "N": 20
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 922,
+   "trips_per_bar_flips": 0.112097,
+   "trips_per_bar_true": 0.056049,
+   "need_bars_today": 268,
+   "need_bars_unit_corrected": 536,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 12,
+    "true_opened": 12,
+    "true_done": 11,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 29,
+    "true_opened": 29,
+    "true_done": 29,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 452,
+    "true_opened": 461,
+    "true_done": 461,
+    "ratio_counted_over_true": 0.98,
+    "flat_bars_inside_a_position": 24
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "lead_lag",
+   "candidate": {
+    "leader": "BTC-USD",
+    "N": 10,
+    "threshold": 0.05
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 297,
+   "trips_per_bar_flips": 0.036109,
+   "trips_per_bar_true": 0.018055,
+   "need_bars_today": 831,
+   "need_bars_unit_corrected": 1662,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 25,
+    "true_opened": 26,
+    "true_done": 25,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 53,
+    "true_opened": 53,
+    "true_done": 53,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 139,
+    "true_opened": 149,
+    "true_done": 148,
+    "ratio_counted_over_true": 0.933,
+    "flat_bars_inside_a_position": 3
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "log_corridor",
+   "candidate": {
+    "N": 504,
+    "k": 2.0
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 19,
+   "trips_per_bar_flips": 0.00231,
+   "trips_per_bar_true": 0.001155,
+   "need_bars_today": 12987,
+   "need_bars_unit_corrected": 25974,
+   "dev_n": 6168,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 23,
+    "true_opened": 8,
+    "true_done": 7,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 23,
+    "true_opened": 8,
+    "true_done": 7,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 27,
+    "true_opened": 10,
+    "true_done": 9,
+    "ratio_counted_over_true": 2.7,
+    "flat_bars_inside_a_position": 17
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 203,
+   "trips_per_bar_flips": 0.024681,
+   "trips_per_bar_true": 0.01234,
+   "need_bars_today": 1216,
+   "need_bars_unit_corrected": 2432,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 10,
+    "true_opened": 7,
+    "true_done": 7,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 25,
+    "true_opened": 21,
+    "true_done": 20,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 115,
+    "true_opened": 102,
+    "true_done": 101,
+    "ratio_counted_over_true": 1.127,
+    "flat_bars_inside_a_position": 39
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "ma_crossover",
+   "candidate": {
+    "fast": 50,
+    "slow": 200,
+    "mode": "sma"
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 31,
+   "trips_per_bar_flips": 0.003769,
+   "trips_per_bar_true": 0.001884,
+   "need_bars_today": 7960,
+   "need_bars_unit_corrected": 15920,
+   "dev_n": 6168,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 47,
+    "true_opened": 12,
+    "true_done": 11,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 47,
+    "true_opened": 12,
+    "true_done": 11,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 53,
+    "true_opened": 16,
+    "true_done": 15,
+    "ratio_counted_over_true": 3.312,
+    "flat_bars_inside_a_position": 38
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "macd",
+   "candidate": {
+    "fast": 12,
+    "slow": 26,
+    "signal": 9
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 742,
+   "trips_per_bar_flips": 0.090213,
+   "trips_per_bar_true": 0.045106,
+   "need_bars_today": 333,
+   "need_bars_unit_corrected": 666,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 14,
+    "true_opened": 14,
+    "true_done": 13,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 27,
+    "true_opened": 26,
+    "true_done": 25,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 366,
+    "true_opened": 371,
+    "true_done": 371,
+    "ratio_counted_over_true": 0.987,
+    "flat_bars_inside_a_position": 23
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "martingale_dca",
+   "candidate": {
+    "step": 0.05,
+    "take": 0.1,
+    "look": 63
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 2599,
+   "trips_per_bar_flips": 0.315988,
+   "trips_per_bar_true": 0.157994,
+   "need_bars_today": 95,
+   "need_bars_unit_corrected": 190,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 2,
+    "true_opened": 0,
+    "true_done": 0,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 2,
+    "true_opened": 6,
+    "true_done": 6,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 32,
+    "true_opened": 1300,
+    "true_done": 1299,
+    "ratio_counted_over_true": 0.025,
+    "flat_bars_inside_a_position": 32
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "seasonality",
+   "candidate": {
+    "d": 3
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 785,
+   "trips_per_bar_flips": 0.095441,
+   "trips_per_bar_true": 0.04772,
+   "need_bars_today": 315,
+   "need_bars_unit_corrected": 629,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 15,
+    "true_opened": 15,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 30,
+    "true_opened": 30,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 399,
+    "true_opened": 393,
+    "true_done": 392,
+    "ratio_counted_over_true": 1.015,
+    "flat_bars_inside_a_position": 6
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "stoch_rsi",
+   "candidate": {
+    "n": 14,
+    "lower": 0.2,
+    "upper": 0.8
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 598,
+   "trips_per_bar_flips": 0.072705,
+   "trips_per_bar_true": 0.036353,
+   "need_bars_today": 413,
+   "need_bars_unit_corrected": 826,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 16,
+    "true_opened": 15,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 32,
+    "true_opened": 30,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 316,
+    "true_opened": 299,
+    "true_done": 299,
+    "ratio_counted_over_true": 1.057,
+    "flat_bars_inside_a_position": 23
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "vcp",
+   "candidate": {
+    "N": 20,
+    "contractions": 3
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 240,
+   "trips_per_bar_flips": 0.029179,
+   "trips_per_bar_true": 0.01459,
+   "need_bars_today": 1029,
+   "need_bars_unit_corrected": 2057,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 17,
+    "true_opened": 16,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 33,
+    "true_opened": 32,
+    "true_done": 32,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 120,
+    "true_opened": 120,
+    "true_done": 120,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 2
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "SPY.US",
+   "class": "equity",
+   "family": "volume_spike",
+   "candidate": {
+    "mult": 3.0,
+    "look": 63,
+    "hold": 10,
+    "ticker": "SPY"
+   },
+   "bars": 8477,
+   "positioned_bars": 8225,
+   "flips": 55,
+   "trips_per_bar_flips": 0.006687,
+   "trips_per_bar_true": 0.003343,
+   "need_bars_today": 4487,
+   "need_bars_unit_corrected": 8973,
+   "dev_n": 6168,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 2,
+    "true_opened": 2,
+    "true_done": 2,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 2,
+    "true_opened": 2,
+    "true_done": 2,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 5,
+    "true_opened": 5,
+    "true_done": 5,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 232,
+   "trips_per_bar_flips": 0.024592,
+   "trips_per_bar_true": 0.012296,
+   "need_bars_today": 1220,
+   "need_bars_unit_corrected": 2440,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 16,
+    "true_opened": 20,
+    "true_done": 20,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 32,
+    "true_opened": 46,
+    "true_done": 45,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 102,
+    "true_opened": 116,
+    "true_done": 116,
+    "ratio_counted_over_true": 0.879,
+    "flat_bars_inside_a_position": 29
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "breakout",
+   "candidate": {
+    "N": 20,
+    "M": 10
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 388,
+   "trips_per_bar_flips": 0.041128,
+   "trips_per_bar_true": 0.020564,
+   "need_bars_today": 730,
+   "need_bars_unit_corrected": 1459,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 19,
+    "true_opened": 16,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 37,
+    "true_opened": 32,
+    "true_done": 32,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 223,
+    "true_opened": 194,
+    "true_done": 194,
+    "ratio_counted_over_true": 1.149,
+    "flat_bars_inside_a_position": 32
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "stretch_reversion",
+   "candidate": {
+    "N": 20,
+    "k": 2.0
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 361,
+   "trips_per_bar_flips": 0.038266,
+   "trips_per_bar_true": 0.019133,
+   "need_bars_today": 784,
+   "need_bars_unit_corrected": 1568,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 15,
+    "true_opened": 14,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 31,
+    "true_opened": 30,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 191,
+    "true_opened": 181,
+    "true_done": 180,
+    "ratio_counted_over_true": 1.055,
+    "flat_bars_inside_a_position": 13
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "rsi_reversion",
+   "candidate": {
+    "n": 14,
+    "lower": 30,
+    "upper": 70
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 199,
+   "trips_per_bar_flips": 0.021094,
+   "trips_per_bar_true": 0.010547,
+   "need_bars_today": 1423,
+   "need_bars_unit_corrected": 2845,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 21,
+    "true_opened": 17,
+    "true_done": 17,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 35,
+    "true_opened": 28,
+    "true_done": 28,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 122,
+    "true_opened": 100,
+    "true_done": 99,
+    "ratio_counted_over_true": 1.22,
+    "flat_bars_inside_a_position": 22
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "aux_extreme",
+   "candidate": {
+    "series": "trin",
+    "look": 756,
+    "pct": 0.95
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 104,
+   "trips_per_bar_flips": 0.011024,
+   "trips_per_bar_true": 0.005512,
+   "need_bars_today": 2722,
+   "need_bars_unit_corrected": 5443,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 44,
+    "true_opened": 45,
+    "true_done": 45,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 44,
+    "true_opened": 45,
+    "true_done": 45,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 51,
+    "true_opened": 52,
+    "true_done": 52,
+    "ratio_counted_over_true": 0.981,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "aux_trend",
+   "candidate": {
+    "series": "hash-rate",
+    "N": 126
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 374,
+   "trips_per_bar_flips": 0.039644,
+   "trips_per_bar_true": 0.019822,
+   "need_bars_today": 757,
+   "need_bars_unit_corrected": 1514,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 5,
+    "true_opened": 7,
+    "true_done": 7,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 12,
+    "true_opened": 9,
+    "true_done": 8,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 96,
+    "true_opened": 187,
+    "true_done": 187,
+    "ratio_counted_over_true": 0.513,
+    "flat_bars_inside_a_position": 22
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "bollinger_squeeze",
+   "candidate": {
+    "N": 20,
+    "k": 2.0,
+    "pct": 0.2
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 136,
+   "trips_per_bar_flips": 0.014416,
+   "trips_per_bar_true": 0.007208,
+   "need_bars_today": 2082,
+   "need_bars_unit_corrected": 4163,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 21,
+    "true_opened": 19,
+    "true_done": 19,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 42,
+    "true_opened": 39,
+    "true_done": 39,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 76,
+    "true_opened": 68,
+    "true_done": 68,
+    "ratio_counted_over_true": 1.118,
+    "flat_bars_inside_a_position": 8
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "divergence",
+   "candidate": {
+    "N": 20,
+    "vol_window": 21
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 365,
+   "trips_per_bar_flips": 0.03869,
+   "trips_per_bar_true": 0.019345,
+   "need_bars_today": 776,
+   "need_bars_unit_corrected": 1551,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 12,
+    "true_opened": 12,
+    "true_done": 12,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 30,
+    "true_opened": 29,
+    "true_done": 29,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 191,
+    "true_opened": 183,
+    "true_done": 182,
+    "ratio_counted_over_true": 1.044,
+    "flat_bars_inside_a_position": 12
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "hull_ma",
+   "candidate": {
+    "N": 20
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 1030,
+   "trips_per_bar_flips": 0.10918,
+   "trips_per_bar_true": 0.05459,
+   "need_bars_today": 275,
+   "need_bars_unit_corrected": 550,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 13,
+    "true_opened": 13,
+    "true_done": 14,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 29,
+    "true_opened": 30,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 503,
+    "true_opened": 515,
+    "true_done": 515,
+    "ratio_counted_over_true": 0.977,
+    "flat_bars_inside_a_position": 32
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "lead_lag",
+   "candidate": {
+    "leader": "BTC-USD",
+    "N": 10,
+    "threshold": 0.05
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 307,
+   "trips_per_bar_flips": 0.032542,
+   "trips_per_bar_true": 0.016271,
+   "need_bars_today": 922,
+   "need_bars_unit_corrected": 1844,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 27,
+    "true_opened": 28,
+    "true_done": 28,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 56,
+    "true_opened": 58,
+    "true_done": 59,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 148,
+    "true_opened": 154,
+    "true_done": 153,
+    "ratio_counted_over_true": 0.961,
+    "flat_bars_inside_a_position": 5
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "log_corridor",
+   "candidate": {
+    "N": 504,
+    "k": 2.0
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 25,
+   "trips_per_bar_flips": 0.00265,
+   "trips_per_bar_true": 0.001325,
+   "need_bars_today": 11321,
+   "need_bars_unit_corrected": 22642,
+   "dev_n": 7075,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 34,
+    "true_opened": 8,
+    "true_done": 8,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 34,
+    "true_opened": 8,
+    "true_done": 8,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 42,
+    "true_opened": 13,
+    "true_done": 12,
+    "ratio_counted_over_true": 3.231,
+    "flat_bars_inside_a_position": 29
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 294,
+   "trips_per_bar_flips": 0.031164,
+   "trips_per_bar_true": 0.015582,
+   "need_bars_today": 963,
+   "need_bars_unit_corrected": 1926,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 14,
+    "true_opened": 14,
+    "true_done": 13,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 28,
+    "true_opened": 31,
+    "true_done": 31,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 129,
+    "true_opened": 147,
+    "true_done": 147,
+    "ratio_counted_over_true": 0.878,
+    "flat_bars_inside_a_position": 35
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "ma_crossover",
+   "candidate": {
+    "fast": 50,
+    "slow": 200,
+    "mode": "sma"
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 58,
+   "trips_per_bar_flips": 0.006148,
+   "trips_per_bar_true": 0.003074,
+   "need_bars_today": 4880,
+   "need_bars_unit_corrected": 9760,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 25,
+    "true_opened": 13,
+    "true_done": 12,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 44,
+    "true_opened": 21,
+    "true_done": 20,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 60,
+    "true_opened": 29,
+    "true_done": 29,
+    "ratio_counted_over_true": 2.069,
+    "flat_bars_inside_a_position": 32
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "macd",
+   "candidate": {
+    "fast": 12,
+    "slow": 26,
+    "signal": 9
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 828,
+   "trips_per_bar_flips": 0.087768,
+   "trips_per_bar_true": 0.043884,
+   "need_bars_today": 342,
+   "need_bars_unit_corrected": 684,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 13,
+    "true_opened": 15,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 31,
+    "true_opened": 32,
+    "true_done": 32,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 417,
+    "true_opened": 414,
+    "true_done": 414,
+    "ratio_counted_over_true": 1.007,
+    "flat_bars_inside_a_position": 36
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "martingale_dca",
+   "candidate": {
+    "step": 0.05,
+    "take": 0.1,
+    "look": 63
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 369,
+   "trips_per_bar_flips": 0.039114,
+   "trips_per_bar_true": 0.019557,
+   "need_bars_today": 767,
+   "need_bars_unit_corrected": 1534,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 5,
+    "true_opened": 0,
+    "true_done": 0,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 12,
+    "true_opened": 0,
+    "true_done": 0,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 57,
+    "true_opened": 185,
+    "true_done": 184,
+    "ratio_counted_over_true": 0.308,
+    "flat_bars_inside_a_position": 58
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "seasonality",
+   "candidate": {
+    "d": 3
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 860,
+   "trips_per_bar_flips": 0.09116,
+   "trips_per_bar_true": 0.04558,
+   "need_bars_today": 330,
+   "need_bars_unit_corrected": 659,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 15,
+    "true_opened": 15,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 32,
+    "true_opened": 30,
+    "true_done": 31,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 438,
+    "true_opened": 430,
+    "true_done": 430,
+    "ratio_counted_over_true": 1.019,
+    "flat_bars_inside_a_position": 8
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "stoch_rsi",
+   "candidate": {
+    "n": 14,
+    "lower": 0.2,
+    "upper": 0.8
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 681,
+   "trips_per_bar_flips": 0.072186,
+   "trips_per_bar_true": 0.036093,
+   "need_bars_today": 416,
+   "need_bars_unit_corrected": 832,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 17,
+    "true_opened": 16,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 31,
+    "true_opened": 32,
+    "true_done": 31,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 360,
+    "true_opened": 341,
+    "true_done": 340,
+    "ratio_counted_over_true": 1.056,
+    "flat_bars_inside_a_position": 25
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "vcp",
+   "candidate": {
+    "N": 20,
+    "contractions": 3
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 156,
+   "trips_per_bar_flips": 0.016536,
+   "trips_per_bar_true": 0.008268,
+   "need_bars_today": 1815,
+   "need_bars_unit_corrected": 3629,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 19,
+    "true_opened": 18,
+    "true_done": 18,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 40,
+    "true_opened": 39,
+    "true_done": 39,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 78,
+    "true_opened": 78,
+    "true_done": 78,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 2
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "EURUSD.FOREX",
+   "class": "forex",
+   "family": "volume_spike",
+   "candidate": {
+    "mult": 3.0,
+    "look": 63,
+    "hold": 10,
+    "ticker": "SPY"
+   },
+   "bars": 9686,
+   "positioned_bars": 9434,
+   "flips": 99,
+   "trips_per_bar_flips": 0.010494,
+   "trips_per_bar_true": 0.005247,
+   "need_bars_today": 2859,
+   "need_bars_unit_corrected": 5718,
+   "dev_n": 7075,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 5,
+    "true_opened": 4,
+    "true_done": 5,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 5,
+    "true_opened": 5,
+    "true_done": 5,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 9,
+    "true_opened": 9,
+    "true_done": 9,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.0004
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 52,
+   "trips_per_bar_flips": 0.009213,
+   "trips_per_bar_true": 0.004607,
+   "need_bars_today": 3257,
+   "need_bars_unit_corrected": 6513,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 15,
+    "true_opened": 20,
+    "true_done": 21,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 20,
+    "true_opened": 24,
+    "true_done": 24,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 21,
+    "true_opened": 26,
+    "true_done": 26,
+    "ratio_counted_over_true": 0.808,
+    "flat_bars_inside_a_position": 3
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "breakout",
+   "candidate": {
+    "N": 20,
+    "M": 10
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 197,
+   "trips_per_bar_flips": 0.034904,
+   "trips_per_bar_true": 0.017452,
+   "need_bars_today": 860,
+   "need_bars_unit_corrected": 1719,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 19,
+    "true_opened": 19,
+    "true_done": 18,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 36,
+    "true_opened": 36,
+    "true_done": 35,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 102,
+    "true_opened": 99,
+    "true_done": 98,
+    "ratio_counted_over_true": 1.03,
+    "flat_bars_inside_a_position": 3
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "stretch_reversion",
+   "candidate": {
+    "N": 20,
+    "k": 2.0
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 168,
+   "trips_per_bar_flips": 0.029766,
+   "trips_per_bar_true": 0.014883,
+   "need_bars_today": 1008,
+   "need_bars_unit_corrected": 2016,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 15,
+    "true_opened": 16,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 29,
+    "true_opened": 30,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 83,
+    "true_opened": 84,
+    "true_done": 84,
+    "ratio_counted_over_true": 0.988,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "rsi_reversion",
+   "candidate": {
+    "n": 14,
+    "lower": 30,
+    "upper": 70
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 118,
+   "trips_per_bar_flips": 0.020907,
+   "trips_per_bar_true": 0.010454,
+   "need_bars_today": 1435,
+   "need_bars_unit_corrected": 2870,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 12,
+    "true_opened": 11,
+    "true_done": 11,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 30,
+    "true_opened": 29,
+    "true_done": 29,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 59,
+    "true_opened": 59,
+    "true_done": 59,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "aux_extreme",
+   "candidate": {
+    "series": "trin",
+    "look": 756,
+    "pct": 0.95
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 74,
+   "trips_per_bar_flips": 0.013111,
+   "trips_per_bar_true": 0.006556,
+   "need_bars_today": 2289,
+   "need_bars_unit_corrected": 4577,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 7,
+    "true_opened": 7,
+    "true_done": 7,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 34,
+    "true_opened": 35,
+    "true_done": 35,
+    "feasible": false,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 36,
+    "true_opened": 37,
+    "true_done": 37,
+    "ratio_counted_over_true": 0.973,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "aux_trend",
+   "candidate": {
+    "series": "hash-rate",
+    "N": 126
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 637,
+   "trips_per_bar_flips": 0.112863,
+   "trips_per_bar_true": 0.056432,
+   "need_bars_today": 266,
+   "need_bars_unit_corrected": 532,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 14,
+    "true_opened": 30,
+    "true_done": 30,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 21,
+    "true_opened": 44,
+    "true_done": 44,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 116,
+    "true_opened": 319,
+    "true_done": 318,
+    "ratio_counted_over_true": 0.364,
+    "flat_bars_inside_a_position": 3
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "bollinger_squeeze",
+   "candidate": {
+    "N": 20,
+    "k": 2.0,
+    "pct": 0.2
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 84,
+   "trips_per_bar_flips": 0.014883,
+   "trips_per_bar_true": 0.007442,
+   "need_bars_today": 2016,
+   "need_bars_unit_corrected": 4032,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 14,
+    "true_opened": 14,
+    "true_done": 14,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 28,
+    "true_opened": 27,
+    "true_done": 27,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 43,
+    "true_opened": 42,
+    "true_done": 42,
+    "ratio_counted_over_true": 1.024,
+    "flat_bars_inside_a_position": 1
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "dead_cat",
+   "candidate": {
+    "N": 20,
+    "drop": 0.15,
+    "bounce": 0.5
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 62,
+   "trips_per_bar_flips": 0.010985,
+   "trips_per_bar_true": 0.005493,
+   "need_bars_today": 2731,
+   "need_bars_unit_corrected": 5462,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 16,
+    "true_opened": 19,
+    "true_done": 19,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 23,
+    "true_opened": 26,
+    "true_done": 26,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 28,
+    "true_opened": 31,
+    "true_done": 31,
+    "ratio_counted_over_true": 0.903,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "divergence",
+   "candidate": {
+    "N": 20,
+    "vol_window": 21
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 178,
+   "trips_per_bar_flips": 0.031538,
+   "trips_per_bar_true": 0.015769,
+   "need_bars_today": 952,
+   "need_bars_unit_corrected": 1903,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 17,
+    "true_opened": 17,
+    "true_done": 18,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 32,
+    "true_opened": 33,
+    "true_done": 33,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 87,
+    "true_opened": 89,
+    "true_done": 89,
+    "ratio_counted_over_true": 0.978,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "hull_ma",
+   "candidate": {
+    "N": 20
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 550,
+   "trips_per_bar_flips": 0.097449,
+   "trips_per_bar_true": 0.048724,
+   "need_bars_today": 308,
+   "need_bars_unit_corrected": 616,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 18,
+    "true_opened": 19,
+    "true_done": 19,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 34,
+    "true_opened": 35,
+    "true_done": 36,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 259,
+    "true_opened": 275,
+    "true_done": 275,
+    "ratio_counted_over_true": 0.942,
+    "flat_bars_inside_a_position": 3
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "lead_lag",
+   "candidate": {
+    "leader": "BTC-USD",
+    "N": 10,
+    "threshold": 0.05
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 395,
+   "trips_per_bar_flips": 0.069986,
+   "trips_per_bar_true": 0.034993,
+   "need_bars_today": 429,
+   "need_bars_unit_corrected": 858,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 17,
+    "true_opened": 16,
+    "true_done": 17,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 32,
+    "true_opened": 32,
+    "true_done": 32,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 197,
+    "true_opened": 198,
+    "true_done": 197,
+    "ratio_counted_over_true": 0.995,
+    "flat_bars_inside_a_position": 3
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "log_corridor",
+   "candidate": {
+    "N": 504,
+    "k": 2.0
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 11,
+   "trips_per_bar_flips": 0.001949,
+   "trips_per_bar_true": 0.000974,
+   "need_bars_today": 15393,
+   "need_bars_unit_corrected": 30786,
+   "dev_n": 4233,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 5,
+    "true_opened": 5,
+    "true_done": 4,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 5,
+    "true_opened": 5,
+    "true_done": 4,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 6,
+    "true_opened": 6,
+    "true_done": 5,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 99,
+   "trips_per_bar_flips": 0.017541,
+   "trips_per_bar_true": 0.00877,
+   "need_bars_today": 1711,
+   "need_bars_unit_corrected": 3421,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 11,
+    "true_opened": 16,
+    "true_done": 17,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 21,
+    "true_opened": 26,
+    "true_done": 27,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 37,
+    "true_opened": 50,
+    "true_done": 49,
+    "ratio_counted_over_true": 0.74,
+    "flat_bars_inside_a_position": 3
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "ma_crossover",
+   "candidate": {
+    "fast": 50,
+    "slow": 200,
+    "mode": "sma"
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 26,
+   "trips_per_bar_flips": 0.004607,
+   "trips_per_bar_true": 0.002303,
+   "need_bars_today": 6513,
+   "need_bars_unit_corrected": 13025,
+   "dev_n": 4233,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 12,
+    "true_opened": 9,
+    "true_done": 9,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 12,
+    "true_opened": 9,
+    "true_done": 9,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 16,
+    "true_opened": 13,
+    "true_done": 13,
+    "ratio_counted_over_true": 1.231,
+    "flat_bars_inside_a_position": 3
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "macd",
+   "candidate": {
+    "fast": 12,
+    "slow": 26,
+    "signal": 9
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 416,
+   "trips_per_bar_flips": 0.073707,
+   "trips_per_bar_true": 0.036853,
+   "need_bars_today": 408,
+   "need_bars_unit_corrected": 815,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 17,
+    "true_opened": 17,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 30,
+    "true_opened": 30,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 201,
+    "true_opened": 208,
+    "true_done": 208,
+    "ratio_counted_over_true": 0.966,
+    "flat_bars_inside_a_position": 3
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "martingale_dca",
+   "candidate": {
+    "step": 0.05,
+    "take": 0.1,
+    "look": 63
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 4162,
+   "trips_per_bar_flips": 0.73742,
+   "trips_per_bar_true": 0.36871,
+   "need_bars_today": 41,
+   "need_bars_unit_corrected": 82,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 1,
+    "true_opened": 1,
+    "true_done": 0,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 1,
+    "true_opened": 14,
+    "true_done": 13,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 1,
+    "true_opened": 2081,
+    "true_done": 2081,
+    "ratio_counted_over_true": 0.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "seasonality",
+   "candidate": {
+    "d": 3
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 371,
+   "trips_per_bar_flips": 0.065734,
+   "trips_per_bar_true": 0.032867,
+   "need_bars_today": 457,
+   "need_bars_unit_corrected": 913,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 15,
+    "true_opened": 15,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 30,
+    "true_opened": 30,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 186,
+    "true_opened": 186,
+    "true_done": 185,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "stoch_rsi",
+   "candidate": {
+    "n": 14,
+    "lower": 0.2,
+    "upper": 0.8
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 419,
+   "trips_per_bar_flips": 0.074238,
+   "trips_per_bar_true": 0.037119,
+   "need_bars_today": 405,
+   "need_bars_unit_corrected": 809,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 15,
+    "true_opened": 14,
+    "true_done": 14,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 27,
+    "true_opened": 28,
+    "true_done": 27,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 206,
+    "true_opened": 210,
+    "true_done": 209,
+    "ratio_counted_over_true": 0.981,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "vcp",
+   "candidate": {
+    "N": 20,
+    "contractions": 3
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 120,
+   "trips_per_bar_flips": 0.021262,
+   "trips_per_bar_true": 0.010631,
+   "need_bars_today": 1411,
+   "need_bars_unit_corrected": 2822,
+   "dev_n": 4233,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 15,
+    "true_opened": 15,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 32,
+    "true_opened": 33,
+    "true_done": 33,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 59,
+    "true_opened": 60,
+    "true_done": 60,
+    "ratio_counted_over_true": 0.983,
+    "flat_bars_inside_a_position": 1
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "BTC-USD.CC",
+   "class": "crypto",
+   "family": "volume_spike",
+   "candidate": {
+    "mult": 3.0,
+    "look": 63,
+    "hold": 10,
+    "ticker": "SPY"
+   },
+   "bars": 5896,
+   "positioned_bars": 5644,
+   "flips": 33,
+   "trips_per_bar_flips": 0.005847,
+   "trips_per_bar_true": 0.002923,
+   "need_bars_today": 5131,
+   "need_bars_unit_corrected": 10262,
+   "dev_n": 4233,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 2,
+    "true_opened": 2,
+    "true_done": 2,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 2,
+    "true_opened": 2,
+    "true_done": 2,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 3,
+    "true_opened": 3,
+    "true_done": 3,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 89,
+   "trips_per_bar_flips": 0.02576,
+   "trips_per_bar_true": 0.01288,
+   "need_bars_today": 1165,
+   "need_bars_unit_corrected": 2330,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 26,
+    "true_opened": 23,
+    "true_done": 23,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 52,
+    "true_opened": 37,
+    "true_done": 37,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 78,
+    "true_opened": 45,
+    "true_done": 44,
+    "ratio_counted_over_true": 1.733,
+    "flat_bars_inside_a_position": 64
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "breakout",
+   "candidate": {
+    "N": 20,
+    "M": 10
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 177,
+   "trips_per_bar_flips": 0.05123,
+   "trips_per_bar_true": 0.025615,
+   "need_bars_today": 586,
+   "need_bars_unit_corrected": 1172,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 16,
+    "true_opened": 15,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 36,
+    "true_opened": 33,
+    "true_done": 33,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 112,
+    "true_opened": 89,
+    "true_done": 88,
+    "ratio_counted_over_true": 1.258,
+    "flat_bars_inside_a_position": 36
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "stretch_reversion",
+   "candidate": {
+    "N": 20,
+    "k": 2.0
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 140,
+   "trips_per_bar_flips": 0.040521,
+   "trips_per_bar_true": 0.02026,
+   "need_bars_today": 741,
+   "need_bars_unit_corrected": 1481,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 16,
+    "true_opened": 17,
+    "true_done": 17,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 34,
+    "true_opened": 32,
+    "true_done": 32,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 81,
+    "true_opened": 70,
+    "true_done": 70,
+    "ratio_counted_over_true": 1.157,
+    "flat_bars_inside_a_position": 12
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "rsi_reversion",
+   "candidate": {
+    "n": 14,
+    "lower": 30,
+    "upper": 70
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 70,
+   "trips_per_bar_flips": 0.02026,
+   "trips_per_bar_true": 0.01013,
+   "need_bars_today": 1481,
+   "need_bars_unit_corrected": 2962,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 20,
+    "true_opened": 13,
+    "true_done": 14,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 41,
+    "true_opened": 25,
+    "true_done": 25,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 52,
+    "true_opened": 35,
+    "true_done": 35,
+    "ratio_counted_over_true": 1.486,
+    "flat_bars_inside_a_position": 17
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "aux_extreme",
+   "candidate": {
+    "series": "trin",
+    "look": 756,
+    "pct": 0.95
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 40,
+   "trips_per_bar_flips": 0.011577,
+   "trips_per_bar_true": 0.005789,
+   "need_bars_today": 2592,
+   "need_bars_unit_corrected": 5183,
+   "dev_n": 2591,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 18,
+    "true_opened": 18,
+    "true_done": 18,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 18,
+    "true_opened": 18,
+    "true_done": 18,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 20,
+    "true_opened": 20,
+    "true_done": 20,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "aux_trend",
+   "candidate": {
+    "series": "hash-rate",
+    "N": 126
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 294,
+   "trips_per_bar_flips": 0.085094,
+   "trips_per_bar_true": 0.042547,
+   "need_bars_today": 353,
+   "need_bars_unit_corrected": 706,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 7,
+    "true_opened": 22,
+    "true_done": 22,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 17,
+    "true_opened": 49,
+    "true_done": 49,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 113,
+    "true_opened": 147,
+    "true_done": 147,
+    "ratio_counted_over_true": 0.769,
+    "flat_bars_inside_a_position": 68
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "bollinger_squeeze",
+   "candidate": {
+    "N": 20,
+    "k": 2.0,
+    "pct": 0.2
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 50,
+   "trips_per_bar_flips": 0.014472,
+   "trips_per_bar_true": 0.007236,
+   "need_bars_today": 2073,
+   "need_bars_unit_corrected": 4146,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 13,
+    "true_opened": 13,
+    "true_done": 13,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 25,
+    "true_opened": 19,
+    "true_done": 19,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 31,
+    "true_opened": 25,
+    "true_done": 25,
+    "ratio_counted_over_true": 1.24,
+    "flat_bars_inside_a_position": 9
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "divergence",
+   "candidate": {
+    "N": 20,
+    "vol_window": 21
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 124,
+   "trips_per_bar_flips": 0.03589,
+   "trips_per_bar_true": 0.017945,
+   "need_bars_today": 836,
+   "need_bars_unit_corrected": 1672,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 14,
+    "true_opened": 16,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 30,
+    "true_opened": 31,
+    "true_done": 31,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 68,
+    "true_opened": 62,
+    "true_done": 62,
+    "ratio_counted_over_true": 1.097,
+    "flat_bars_inside_a_position": 8
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "hull_ma",
+   "candidate": {
+    "N": 20
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 371,
+   "trips_per_bar_flips": 0.107381,
+   "trips_per_bar_true": 0.05369,
+   "need_bars_today": 280,
+   "need_bars_unit_corrected": 559,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 17,
+    "true_opened": 16,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 27,
+    "true_opened": 30,
+    "true_done": 29,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 202,
+    "true_opened": 186,
+    "true_done": 185,
+    "ratio_counted_over_true": 1.086,
+    "flat_bars_inside_a_position": 41
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "lead_lag",
+   "candidate": {
+    "leader": "BTC-USD",
+    "N": 10,
+    "threshold": 0.05
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 243,
+   "trips_per_bar_flips": 0.070333,
+   "trips_per_bar_true": 0.035166,
+   "need_bars_today": 427,
+   "need_bars_unit_corrected": 854,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 19,
+    "true_opened": 17,
+    "true_done": 17,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 36,
+    "true_opened": 36,
+    "true_done": 35,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 149,
+    "true_opened": 122,
+    "true_done": 121,
+    "ratio_counted_over_true": 1.221,
+    "flat_bars_inside_a_position": 50
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "log_corridor",
+   "candidate": {
+    "N": 504,
+    "k": 2.0
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 8,
+   "trips_per_bar_flips": 0.002315,
+   "trips_per_bar_true": 0.001158,
+   "need_bars_today": 12957,
+   "need_bars_unit_corrected": 25913,
+   "dev_n": 2591,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 19,
+    "true_opened": 3,
+    "true_done": 2,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 19,
+    "true_opened": 3,
+    "true_done": 2,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 22,
+    "true_opened": 4,
+    "true_done": 4,
+    "ratio_counted_over_true": 5.5,
+    "flat_bars_inside_a_position": 18
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 121,
+   "trips_per_bar_flips": 0.035022,
+   "trips_per_bar_true": 0.017511,
+   "need_bars_today": 857,
+   "need_bars_unit_corrected": 1714,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 18,
+    "true_opened": 21,
+    "true_done": 21,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 43,
+    "true_opened": 45,
+    "true_done": 45,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 88,
+    "true_opened": 61,
+    "true_done": 60,
+    "ratio_counted_over_true": 1.443,
+    "flat_bars_inside_a_position": 62
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "ma_crossover",
+   "candidate": {
+    "fast": 50,
+    "slow": 200,
+    "mode": "sma"
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 21,
+   "trips_per_bar_flips": 0.006078,
+   "trips_per_bar_true": 0.003039,
+   "need_bars_today": 4936,
+   "need_bars_unit_corrected": 9872,
+   "dev_n": 2591,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 57,
+    "true_opened": 9,
+    "true_done": 8,
+    "kill_today": false
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 57,
+    "true_opened": 9,
+    "true_done": 8,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 60,
+    "true_opened": 11,
+    "true_done": 10,
+    "ratio_counted_over_true": 5.455,
+    "flat_bars_inside_a_position": 64
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "macd",
+   "candidate": {
+    "fast": 12,
+    "slow": 26,
+    "signal": 9
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 296,
+   "trips_per_bar_flips": 0.085673,
+   "trips_per_bar_true": 0.042836,
+   "need_bars_today": 351,
+   "need_bars_unit_corrected": 701,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 13,
+    "true_opened": 13,
+    "true_done": 12,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 27,
+    "true_opened": 27,
+    "true_done": 27,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 170,
+    "true_opened": 148,
+    "true_done": 148,
+    "ratio_counted_over_true": 1.149,
+    "flat_bars_inside_a_position": 35
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "martingale_dca",
+   "candidate": {
+    "step": 0.05,
+    "take": 0.1,
+    "look": 63
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 805,
+   "trips_per_bar_flips": 0.232996,
+   "trips_per_bar_true": 0.116498,
+   "need_bars_today": 129,
+   "need_bars_unit_corrected": 258,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 1,
+    "true_opened": 2,
+    "true_done": 2,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 2,
+    "true_opened": 25,
+    "true_done": 25,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 46,
+    "true_opened": 403,
+    "true_done": 402,
+    "ratio_counted_over_true": 0.114,
+    "flat_bars_inside_a_position": 60
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "seasonality",
+   "candidate": {
+    "d": 3
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 338,
+   "trips_per_bar_flips": 0.097829,
+   "trips_per_bar_true": 0.048915,
+   "need_bars_today": 307,
+   "need_bars_unit_corrected": 614,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 15,
+    "true_opened": 15,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 29,
+    "true_opened": 29,
+    "true_done": 29,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 178,
+    "true_opened": 169,
+    "true_done": 169,
+    "ratio_counted_over_true": 1.053,
+    "flat_bars_inside_a_position": 11
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "stoch_rsi",
+   "candidate": {
+    "n": 14,
+    "lower": 0.2,
+    "upper": 0.8
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 258,
+   "trips_per_bar_flips": 0.074674,
+   "trips_per_bar_true": 0.037337,
+   "need_bars_today": 402,
+   "need_bars_unit_corrected": 804,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 14,
+    "true_opened": 14,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 30,
+    "true_opened": 29,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 151,
+    "true_opened": 129,
+    "true_done": 129,
+    "ratio_counted_over_true": 1.171,
+    "flat_bars_inside_a_position": 32
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "vcp",
+   "candidate": {
+    "N": 20,
+    "contractions": 3
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 90,
+   "trips_per_bar_flips": 0.026049,
+   "trips_per_bar_true": 0.013025,
+   "need_bars_today": 1152,
+   "need_bars_unit_corrected": 2304,
+   "dev_n": 2591,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 14,
+    "true_opened": 13,
+    "true_done": 13,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 35,
+    "true_opened": 34,
+    "true_done": 33,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 47,
+    "true_opened": 45,
+    "true_done": 45,
+    "ratio_counted_over_true": 1.044,
+    "flat_bars_inside_a_position": 2
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "ISUS.LSE",
+   "class": "equity",
+   "family": "volume_spike",
+   "candidate": {
+    "mult": 3.0,
+    "look": 63,
+    "hold": 10,
+    "ticker": "SPY"
+   },
+   "bars": 3707,
+   "positioned_bars": 3455,
+   "flips": 33,
+   "trips_per_bar_flips": 0.009551,
+   "trips_per_bar_true": 0.004776,
+   "need_bars_today": 3141,
+   "need_bars_unit_corrected": 6282,
+   "dev_n": 2591,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 3,
+    "true_opened": 3,
+    "true_done": 3,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 3,
+    "true_opened": 3,
+    "true_done": 3,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 3,
+    "true_opened": 3,
+    "true_done": 3,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.001102
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "ts_momentum",
+   "candidate": {
+    "N": 252
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 150,
+   "trips_per_bar_flips": 0.033156,
+   "trips_per_bar_true": 0.016578,
+   "need_bars_today": 905,
+   "need_bars_unit_corrected": 1810,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 8,
+    "true_opened": 13,
+    "true_done": 13,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 15,
+    "true_opened": 22,
+    "true_done": 22,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 55,
+    "true_opened": 75,
+    "true_done": 75,
+    "ratio_counted_over_true": 0.733,
+    "flat_bars_inside_a_position": 1
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "breakout",
+   "candidate": {
+    "N": 20,
+    "M": 10
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 160,
+   "trips_per_bar_flips": 0.035367,
+   "trips_per_bar_true": 0.017683,
+   "need_bars_today": 849,
+   "need_bars_unit_corrected": 1697,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 16,
+    "true_opened": 15,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 34,
+    "true_opened": 34,
+    "true_done": 34,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 80,
+    "true_opened": 80,
+    "true_done": 80,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 1
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "stretch_reversion",
+   "candidate": {
+    "N": 20,
+    "k": 2.0
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 166,
+   "trips_per_bar_flips": 0.036693,
+   "trips_per_bar_true": 0.018347,
+   "need_bars_today": 818,
+   "need_bars_unit_corrected": 1636,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 14,
+    "true_opened": 14,
+    "true_done": 14,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 26,
+    "true_opened": 26,
+    "true_done": 26,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 83,
+    "true_opened": 83,
+    "true_done": 83,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "rsi_reversion",
+   "candidate": {
+    "n": 14,
+    "lower": 30,
+    "upper": 70
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 110,
+   "trips_per_bar_flips": 0.024315,
+   "trips_per_bar_true": 0.012157,
+   "need_bars_today": 1234,
+   "need_bars_unit_corrected": 2468,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 15,
+    "true_opened": 14,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 30,
+    "true_opened": 30,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 55,
+    "true_opened": 55,
+    "true_done": 55,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "aux_extreme",
+   "candidate": {
+    "series": "trin",
+    "look": 756,
+    "pct": 0.95
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 28,
+   "trips_per_bar_flips": 0.006189,
+   "trips_per_bar_true": 0.003095,
+   "need_bars_today": 4848,
+   "need_bars_unit_corrected": 9695,
+   "dev_n": 3393,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 13,
+    "true_opened": 13,
+    "true_done": 13,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 13,
+    "true_opened": 13,
+    "true_done": 13,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 14,
+    "true_opened": 14,
+    "true_done": 14,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "aux_trend",
+   "candidate": {
+    "series": "hash-rate",
+    "N": 126
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 588,
+   "trips_per_bar_flips": 0.129973,
+   "trips_per_bar_true": 0.064987,
+   "need_bars_today": 231,
+   "need_bars_unit_corrected": 462,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 4,
+    "true_opened": 13,
+    "true_done": 14,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 17,
+    "true_opened": 43,
+    "true_done": 44,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 106,
+    "true_opened": 294,
+    "true_done": 294,
+    "ratio_counted_over_true": 0.361,
+    "flat_bars_inside_a_position": 1
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "bollinger_squeeze",
+   "candidate": {
+    "N": 20,
+    "k": 2.0,
+    "pct": 0.2
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 68,
+   "trips_per_bar_flips": 0.015031,
+   "trips_per_bar_true": 0.007515,
+   "need_bars_today": 1996,
+   "need_bars_unit_corrected": 3992,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 17,
+    "true_opened": 17,
+    "true_done": 17,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 27,
+    "true_opened": 26,
+    "true_done": 26,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 35,
+    "true_opened": 34,
+    "true_done": 34,
+    "ratio_counted_over_true": 1.029,
+    "flat_bars_inside_a_position": 1
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "dead_cat",
+   "candidate": {
+    "N": 20,
+    "drop": 0.15,
+    "bounce": 0.5
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 76,
+   "trips_per_bar_flips": 0.016799,
+   "trips_per_bar_true": 0.0084,
+   "need_bars_today": 1786,
+   "need_bars_unit_corrected": 3572,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 14,
+    "true_opened": 16,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 28,
+    "true_opened": 34,
+    "true_done": 34,
+    "feasible": false,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 31,
+    "true_opened": 38,
+    "true_done": 38,
+    "ratio_counted_over_true": 0.816,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "divergence",
+   "candidate": {
+    "N": 20,
+    "vol_window": 21
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 194,
+   "trips_per_bar_flips": 0.042882,
+   "trips_per_bar_true": 0.021441,
+   "need_bars_today": 700,
+   "need_bars_unit_corrected": 1400,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 16,
+    "true_opened": 16,
+    "true_done": 16,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 29,
+    "true_opened": 29,
+    "true_done": 29,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 97,
+    "true_opened": 97,
+    "true_done": 97,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "hull_ma",
+   "candidate": {
+    "N": 20
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 454,
+   "trips_per_bar_flips": 0.100354,
+   "trips_per_bar_true": 0.050177,
+   "need_bars_today": 299,
+   "need_bars_unit_corrected": 598,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 17,
+    "true_opened": 18,
+    "true_done": 18,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 35,
+    "true_opened": 36,
+    "true_done": 36,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 212,
+    "true_opened": 227,
+    "true_done": 227,
+    "ratio_counted_over_true": 0.934,
+    "flat_bars_inside_a_position": 1
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "lead_lag",
+   "candidate": {
+    "leader": "BTC-USD",
+    "N": 10,
+    "threshold": 0.05
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 323,
+   "trips_per_bar_flips": 0.071397,
+   "trips_per_bar_true": 0.035698,
+   "need_bars_today": 421,
+   "need_bars_unit_corrected": 841,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 17,
+    "true_opened": 17,
+    "true_done": 17,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 33,
+    "true_opened": 32,
+    "true_done": 33,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 161,
+    "true_opened": 162,
+    "true_done": 161,
+    "ratio_counted_over_true": 0.994,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "log_corridor",
+   "candidate": {
+    "N": 504,
+    "k": 2.0
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 9,
+   "trips_per_bar_flips": 0.001989,
+   "trips_per_bar_true": 0.000995,
+   "need_bars_today": 15080,
+   "need_bars_unit_corrected": 30160,
+   "dev_n": 3393,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 3,
+    "true_opened": 3,
+    "true_done": 3,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 3,
+    "true_opened": 3,
+    "true_done": 3,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 5,
+    "true_opened": 5,
+    "true_done": 4,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "ma_cross",
+   "candidate": {
+    "N": 200
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 161,
+   "trips_per_bar_flips": 0.035588,
+   "trips_per_bar_true": 0.017794,
+   "need_bars_today": 843,
+   "need_bars_unit_corrected": 1686,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 16,
+    "true_opened": 22,
+    "true_done": 22,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 21,
+    "true_opened": 29,
+    "true_done": 28,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 62,
+    "true_opened": 81,
+    "true_done": 80,
+    "ratio_counted_over_true": 0.765,
+    "flat_bars_inside_a_position": 1
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "ma_crossover",
+   "candidate": {
+    "fast": 50,
+    "slow": 200,
+    "mode": "sma"
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 32,
+   "trips_per_bar_flips": 0.007073,
+   "trips_per_bar_true": 0.003537,
+   "need_bars_today": 4242,
+   "need_bars_unit_corrected": 8483,
+   "dev_n": 3393,
+   "window_feasible_today": false,
+   "window_today": {
+    "counted": 13,
+    "true_opened": 12,
+    "true_done": 11,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 13,
+    "true_opened": 12,
+    "true_done": 11,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 17,
+    "true_opened": 16,
+    "true_done": 16,
+    "ratio_counted_over_true": 1.062,
+    "flat_bars_inside_a_position": 1
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "macd",
+   "candidate": {
+    "fast": 12,
+    "slow": 26,
+    "signal": 9
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 378,
+   "trips_per_bar_flips": 0.083554,
+   "trips_per_bar_true": 0.041777,
+   "need_bars_today": 360,
+   "need_bars_unit_corrected": 719,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 12,
+    "true_opened": 16,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 25,
+    "true_opened": 32,
+    "true_done": 31,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 174,
+    "true_opened": 189,
+    "true_done": 189,
+    "ratio_counted_over_true": 0.921,
+    "flat_bars_inside_a_position": 1
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "martingale_dca",
+   "candidate": {
+    "step": 0.05,
+    "take": 0.1,
+    "look": 63
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 3035,
+   "trips_per_bar_flips": 0.670866,
+   "trips_per_bar_true": 0.335433,
+   "need_bars_today": 45,
+   "need_bars_unit_corrected": 90,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 1,
+    "true_opened": 23,
+    "true_done": 22,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 1,
+    "true_opened": 44,
+    "true_done": 44,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 1,
+    "true_opened": 1518,
+    "true_done": 1517,
+    "ratio_counted_over_true": 0.001,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "seasonality",
+   "candidate": {
+    "d": 3
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 297,
+   "trips_per_bar_flips": 0.06565,
+   "trips_per_bar_true": 0.032825,
+   "need_bars_today": 457,
+   "need_bars_unit_corrected": 914,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 15,
+    "true_opened": 15,
+    "true_done": 15,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 30,
+    "true_opened": 30,
+    "true_done": 30,
+    "feasible": true,
+    "kill_corrected": false
+   },
+   "full_series": {
+    "counted": 149,
+    "true_opened": 149,
+    "true_done": 148,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "stoch_rsi",
+   "candidate": {
+    "n": 14,
+    "lower": 0.2,
+    "upper": 0.8
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 342,
+   "trips_per_bar_flips": 0.075597,
+   "trips_per_bar_true": 0.037798,
+   "need_bars_today": 397,
+   "need_bars_unit_corrected": 794,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 13,
+    "true_opened": 13,
+    "true_done": 12,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 28,
+    "true_opened": 27,
+    "true_done": 27,
+    "feasible": true,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 166,
+    "true_opened": 171,
+    "true_done": 171,
+    "ratio_counted_over_true": 0.971,
+    "flat_bars_inside_a_position": 1
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "vcp",
+   "candidate": {
+    "N": 20,
+    "contractions": 3
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 72,
+   "trips_per_bar_flips": 0.015915,
+   "trips_per_bar_true": 0.007958,
+   "need_bars_today": 1885,
+   "need_bars_unit_corrected": 3770,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 19,
+    "true_opened": 19,
+    "true_done": 19,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 24,
+    "true_opened": 24,
+    "true_done": 24,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 35,
+    "true_opened": 36,
+    "true_done": 36,
+    "ratio_counted_over_true": 0.972,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  },
+  {
+   "instrument": "XRP-USD.CC",
+   "class": "crypto",
+   "family": "volume_spike",
+   "candidate": {
+    "mult": 3.0,
+    "look": 63,
+    "hold": 10,
+    "ticker": "SPY"
+   },
+   "bars": 4776,
+   "positioned_bars": 4524,
+   "flips": 55,
+   "trips_per_bar_flips": 0.012157,
+   "trips_per_bar_true": 0.006079,
+   "need_bars_today": 2468,
+   "need_bars_unit_corrected": 4936,
+   "dev_n": 3393,
+   "window_feasible_today": true,
+   "window_today": {
+    "counted": 2,
+    "true_opened": 2,
+    "true_done": 2,
+    "kill_today": true
+   },
+   "window_unit_corrected": {
+    "counted_by_runs": 4,
+    "true_opened": 4,
+    "true_done": 4,
+    "feasible": false,
+    "kill_corrected": true
+   },
+   "full_series": {
+    "counted": 5,
+    "true_opened": 5,
+    "true_done": 5,
+    "ratio_counted_over_true": 1.0,
+    "flat_bars_inside_a_position": 0
+   },
+   "cost_round_trip": 0.016
+  }
+ ],
+ "skipped": [
+  [
+   "SPY.US/dead_cat",
+   "no positions / no flips"
+  ],
+  [
+   "EURUSD.FOREX/dead_cat",
+   "no positions / no flips"
+  ],
+  [
+   "ISUS.LSE/dead_cat",
+   "no positions / no flips"
+  ]
+ ],
+ "pool": {
+  "kills_on_minimum": 23360,
+  "continues": 5808,
+  "forms": {
+   "pilot kill:": 11679,
+   "kill:": 11681
+  },
+  "by_month": {
+   "2022-01": [
+    24,
+    9
+   ],
+   "2022-02": [
+    8,
+    1
+   ],
+   "2022-03": [
+    6,
+    0
+   ],
+   "2022-05": [
+    6,
+    1
+   ],
+   "2022-06": [
+    18,
+    1
+   ],
+   "2022-07": [
+    2,
+    1
+   ],
+   "2022-08": [
+    8,
+    0
+   ],
+   "2022-09": [
+    6,
+    1
+   ],
+   "2022-10": [
+    15,
+    3
+   ],
+   "2023-01": [
+    2,
+    1
+   ],
+   "2023-05": [
+    1,
+    0
+   ],
+   "2023-06": [
+    17,
+    3
+   ],
+   "2023-09": [
+    3,
+    1
+   ],
+   "2023-10": [
+    3,
+    0
+   ],
+   "2024-02": [
+    1,
+    2
+   ],
+   "2024-09": [
+    4,
+    1
+   ],
+   "2024-10": [
+    11,
+    1
+   ],
+   "2024-11": [
+    1,
+    0
+   ],
+   "2024-12": [
+    16,
+    7
+   ],
+   "2025-03": [
+    3,
+    1
+   ],
+   "2025-04": [
+    17,
+    5
+   ],
+   "2025-06": [
+    1,
+    0
+   ],
+   "2025-07": [
+    1,
+    1
+   ],
+   "2025-10": [
+    2,
+    0
+   ],
+   "2025-11": [
+    16,
+    1
+   ],
+   "2025-12": [
+    1,
+    2
+   ],
+   "2026-03": [
+    1,
+    1
+   ],
+   "2026-04": [
+    16,
+    13
+   ],
+   "2026-05": [
+    0,
+    1
+   ],
+   "2026-08": [
+    1982,
+    840
+   ],
+   "2026-09": [
+    19566,
+    4557
+   ],
+   "2026-10": [
+    1602,
+    353
+   ]
+  },
+  "n_over_m_bands": {
+   "n/m < 0.5": 6363,
+   "0.5 <= n/m < 1 (a 2x window plausibly clears)": 16997
+  },
+  "median_n_over_m": 0.5666666666666667
+ },
+ "summary": {
+  "named_cells": 24,
+  "true_done_in_window_min": 11,
+  "true_done_in_window_max": 23,
+  "named_cells_reaching_minimum_today": 0,
+  "full_ratio_min": 0.733,
+  "full_ratio_max": 2.148,
+  "kills_today": 103,
+  "kills_unit_corrected": 52,
+  "cells": 117
+ }
+}

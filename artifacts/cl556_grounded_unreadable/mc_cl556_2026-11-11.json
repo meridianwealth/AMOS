@@ -1,0 +1,40 @@
+{
+  "gate": "mc_cl556_grounded_unreadable",
+  "plant": null,
+  "seeds": [
+    20261111,
+    556,
+    7,
+    1111
+  ],
+  "worlds": 800,
+  "worlds_by_damage": {
+    "torn_tail": 198,
+    "none": 202,
+    "nul_tail": 174,
+    "garbled": 199,
+    "torn_screen": 27
+  },
+  "violations": {},
+  "examples": [],
+  "verdict": "GREEN",
+  "R24": {
+    "red": [
+      "--plant-raise: the pre-fold resolver, json.loads on every line unguarded (I1)",
+      "--plant-silent: unreadable lines dropped in silence and no downgrade (I2, I5)",
+      "--plant-no-guard: the nightly calls grounded_receipts bare (I1 on a torn screen)"
+    ],
+    "green": [
+      "I1-I6 as built: 3 fixed seeds x 200 worlds, damage drawn per world"
+    ],
+    "same_path": "the real grounded_live.grounded_step over real files in a temp estate; each plant replaces one reader or the step's guard",
+    "seeds": {
+      "fixed": [
+        20261111,
+        556,
+        7
+      ],
+      "fresh": "--seed, the run day"
+    }
+  }
+}

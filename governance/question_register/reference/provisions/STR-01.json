@@ -1,0 +1,130 @@
+{
+ "element": "STR-01",
+ "count": 13,
+ "items": [
+  {
+   "id": "PV-131",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Procedure",
+   "element": "STR-01",
+   "statement": "Find/create/reuse order: existing edge family/scanner, regime filter, signal model, strategy, route, feed first; if a verified signal loses as a strategy, compare simpler entries/exits and latency before inventing a new signal; if no signal works, try a bounded second family, alternative horizon or venue; original causal features only when prior and qualified alternatives fail.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-317",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Procedure",
+   "element": "STR-01",
+   "statement": "Verdict routing table: no events/poor PIT → repair/replace minimum licensed feed or another candidate; scanner misses eligible events → repair coverage/filter/threshold; signal fails null → reject/adapt mechanism, differentiated candidate, count trials; signal predicts, strategy loses → simplest same-signal entry/exit, regime ablation; gross works, net fails → costs/horizon/venue/order method/latency/fills or NO_TRADE; paper path missing → reuse broker-paper or non-executing shadow, no live orders; paper profitable without reconciliation → PAPER_UNVERIFIED only; too few outcomes → keep clock running, consider faster valid horizon; rule falsely blocks paper → necessity + counterfactual + downstream test then remove optional burden via authority; recurring fault → existing fault/learning loop; already superior → REUSE/NO_CHANGE.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-501",
+   "part": 1,
+   "concept": "Strategy passport",
+   "type": "Definition",
+   "element": "STR-01",
+   "statement": "Strategy timing passport — separate fields: observation_resolution; signal_decision_frequency; prediction_target & horizon; expected/max holding duration & observed distribution; re-entry/cooldown, entry deadline, exit trigger, stop/invalidation, NO_TRADE; instrument, venue, mode, session, currency, entitlements; research span, effective independent observations, prospective evidence start, maturity, selection trials; round-trip spread/fees/slippage/impact/funding, partial/non-fill rules, capacity; hold reason with exact gate, event, test and runtime receipt. Never infer durations from bar size, title or default.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-613",
+   "part": 1,
+   "concept": "Strategy passport",
+   "type": "Output contract",
+   "element": "STR-01",
+   "statement": "Minimal immutable strategy passport: id/version | asset/venue/timeframe/regime | causal mechanism | PIT features & availability | target & horizon | entry/exit/NO_TRADE | order type & sizing | liquidity/cost assumptions | risk stress context | invalidation & expiry | baseline/challenger | trials & split | paper route | independent evaluator | signed criterion served. Test vs NO_TRADE, strongest existing champion, simple transparent baseline and one differentiated challenger; advanced maths (Bayesian transitions, point processes, nonlinear ranking, robust optimisation, queue models, online learning) only if it beats simpler candidates on unseen decisions.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2044",
+   "part": 2,
+   "concept": "Trading-principles disposition method",
+   "type": "Procedure",
+   "element": "STR-01",
+   "statement": "Trading principles enter only by clause-level disposition (ADOPT / ENHANCE / ADAPT / AMEND / REJECT) recording existing coverage, controlling interpretation and a falsification test. Credit progress only from adopted source → actual consumer → independently qualified effect. Preserve prior dispositions 31/32/44–50 and ratified authority. The full clause list (EX14–RK15, ST17–ST26, OP17–CP24) is in the Implementation_Items table.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-141 (0.32), PV-1221 (0.31)",
+   "latest_version": "ATP-001-026",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3032",
+   "part": 3,
+   "concept": "Mechanical and economic branches run in parallel",
+   "element": "STR-01",
+   "statement": "Two independent branches tested in parallel: mechanical (can a frozen strategy produce the right deterministic signal through T0/T1, fill/no-fill, exit and reconciliation — failure is a wiring/contract/timing defect, not evidence of no edge) and economic (can AMOS find an eligible instrument, timeframe and positive-net strategy from a pre-registered mechanism — failure is an absent capability even when software is healthy). They join at a versioned strategy-intent contract; prospective paper starts only after admissibility and authority gates.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2085"
+  },
+  {
+   "id": "PV-3046",
+   "part": 3,
+   "concept": "Repair precedence & four effect levels",
+   "element": "STR-01",
+   "statement": "Mechanical repair precedence: fix wiring/invariants before changing a strategy's objective or promotion gate. Economic repair precedence: if mechanics pass but edge fails, change mechanism/asset/regime/timeframe/route, not instrumentation. Soft controls change only with measured false blocks, harm prevented and opportunity cost. Four effect levels never conflated: (1) mechanically correct (fixture matches oracle; no economic credit); (2) decision useful (improves OOS action selection vs comparator; may stay shadow); (3) economically credible (pre-registered net effect under realistic costs); (4) milestone admissible (prospective paper + other criteria, Judge-validated; only the human declares exit). Better-than-incumbent is not enough: a challenger must beat the incumbent AND meet absolute milestone conditions.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2002"
+  },
+  {
+   "id": "PV-3123",
+   "part": 3,
+   "concept": "StrategyIntentPassport & intent-to-outcome test",
+   "element": "STR-01",
+   "statement": "Passport from contemporaneous records (never post-hoc): market/instrument/venue/universe; Sharia/eligibility; regime assumptions; causal edge and economic counterpart; entry and no-entry; prediction target/horizon/uncertainty; holding period; sizing and confidence/conviction roles (conviction never expands authority); profit/exit/stop/no-trade/rotation; conditional-order semantics; costs/FX/slippage/partial fill/capacity; data freshness and bar-close boundary; preregistration/holdout ID; baseline and falsifier; expected observation rate; required sample/horizon; owner and deployed consumer. Intent-to-outcome test reproduces a frozen signal instance through the paper/forward engine and compares action, sizing, price, order type, ordering, fills, reconciliation, guards and evidence recording — any difference in return units, position aggregation, conditional activation, fill semantics, denominator or venue must be fixed before results count; a profitable simulation can be invalid if paper trades a different object. Correct answers: TRADE_IN_ALLOWED_MODE, NO_TRADE_ECONOMICALLY, NO_TRADE_EVIDENCE_INSUFFICIENT, HOLD_BY_CONTROL, NEED_BETTER_DATA, NO_QUALIFIED_EDGE, REPAIR_LOGIC, SEEK_RULING.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1011"
+  },
+  {
+   "id": "PV-3147",
+   "part": 3,
+   "concept": "Dependency network & trading interrogations",
+   "element": "STR-01",
+   "statement": "Compile a necessary-outcomes DAG and a runtime interaction graph (AND, OR, temporal, conditional, shared resource, hard prohibition, inferred, correlated evidence) traced backward from exit, forward from the snapshot, and laterally (cost tables, clocks, FX, identity keys, rights, release, evidence writer/reader, consumers, probability/conviction, risk, permissions, health, memory, human queue, comparators). Minimum interrogations with no assumed answer: asset/universe opportunity cost of exclusions; regime basis, timeliness, use in routing and UNKNOWN handling; mechanism and net edge vs buy/hold, no-trade, simple, human, frontier; hypothesis diversity defined before looking; data/API rights and fallback; prediction/confidence/conviction separation; Judge symmetry and costed missed opportunity; cost/latency vs edge lifetime; paper traceability incl. blocked orders and no-trades; health/learning/governance/release; investor/user proof. Benchmarks kept separate: backtest alpha ≠ tradable alpha ≠ forward/paper evidence ≠ live net economics ≠ Stage-1 exit.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-090"
+  },
+  {
+   "id": "PV-3222",
+   "part": 3,
+   "concept": "Dual-fallibility route search and Double Diamond as process comparator",
+   "element": "STR-01",
+   "statement": "Incumbent is a baseline, not presumed correct: compare user-selected, assistant-recommended, selective hybrid, no-action, simplest sufficient and strongest permissible external routes on identical inputs and oracles. If incumbent and hybrid both fail, challenge objective interpretation, data, opportunity, mechanism, execution, gate decision-space and oracle before more local patches; budget a genuinely different strategy/asset/timeframe/risk hypothesis. Double Diamond = process-quality comparator (diverge on causes/assets/mechanisms/routes → converge on smallest supported root cause; diverge on repairs/routes/tech → converge via controlled implementation and withheld qualification), compared on same-resource accuracy, time, false progress, cost, milestone effect vs incumbent, hybrid and lean single-hypothesis baseline. An unsourced named benchmark stays BENCHMARK_ID_UNVERIFIED.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1014"
+  },
+  {
+   "id": "PV-3253",
+   "part": 3,
+   "concept": "Selective hybrid candidate set I/S/H/C/N/W; BEST_AVAILABLE vs MILESTONE_ADEQUATE",
+   "element": "STR-01",
+   "statement": "I adopted incumbent unchanged; S smallest corrective implementation inside I; H I plus qualified incremental mechanisms; C strongest permissible external/internal comparator; N no change/abstain; W one bounded wildcard (shadow-only by default). At most one active primary and one serious challenger; identical evidence, safety/cost assumptions, sealed verdict, resource accounting, evaluation horizon. Logic: protect hard constraints → eliminate failed alternatives → find jointly binding requirements and shortest proof paths → compare lower-bound improvement after full costs → least complex adequate path → keep uncertainty if unpowered → re-evaluate. BEST_AVAILABLE (relative) ≠ MILESTONE_ADEQUATE (absolute); I can be best yet inadequate; don't promote H for I's inadequacy without demonstrated better capability. A correct but unprofitable engine is MECHANICALLY_CORRECT_ECONOMICALLY_UNPROVEN.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2072"
+  },
+  {
+   "id": "PV-3289",
+   "part": 3,
+   "concept": "Route beyond current AMOS and ROUTE_INADEQUACY_CASE",
+   "element": "STR-01",
+   "statement": "Route search not limited to incumbent architecture: map missing causal function (missing feature, data coverage, forecast calibration, known-by information, regime utility, trade-intent formation, broker/paper adapter, market opportunity, independent oracle, permission, viable cost envelope, consumer activation); bounded portfolio: transparent baseline, best incumbent, best hybrid, lawful external technology, narrow component replacement, alternative instrument/timeframe/venue, alternative mechanism, clean-room isolated implementation, correct no-action/wait — each with mechanism, minimum test, disproof, time/cost, deployment route; no frontier model purchase, extra agents or MetaBrain rewrite without showing cheaper discriminating solutions inadequate. ROUTE_INADEQUACY_CASE: criterion, insufficiency in tested context only, route inventory, authority/data limits, missing observations, what would change the verdict, latest safe decision, reassessment trigger, conditional ETA; NO_FEASIBLE_ROUTE_YET ≠ IMPOSSIBLE_FOREVER; North Star/stage changes only via anchor-validity process.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1201"
+  },
+  {
+   "id": "PV-3356",
+   "part": 3,
+   "concept": "Benchmark taxonomy and comparison freeze list",
+   "element": "STR-01",
+   "statement": "NO_TRADE/CASH (justifies risk and cost incl. foregone opportunity); BUY_HOLD_MATCHED_ASSET (matched dates/costs; trap: different risk/exposure); INDEX/SECTOR (S&P 500, Sharia-screened broad proxy, crypto market — S&P 500 not universal for crypto or a constrained Sharia mandate); BTC/ETH or market-cap weights (leverage/derivative mismatch trap); SIMPLE_TREND, SIMPLE_MEAN_REVERSION, RISK_FILTER, RANDOM/NULL (trap: tuning baseline on same holdout, uncontrolled trials); REGIME_AGNOSTIC, REGIME_LAGGED, NO_FORECAST, NO_CONVICTION ablations (trap: regime-label leakage); MOVER/WINNER/LOSER (ranked on information available at observation time; trap: post-close selection); STRONGEST_FEASIBLE_EXTERNAL (matched permissions/costs/time/data; trap: strawman or copied labels). Freeze universe, capital, risk/vol/downside limits, horizon, gross/net exposure, venue, currency, data/latency, fees, slippage, sizing, liquidity, borrow/margin, rebalance/reentry, overnight gaps, tax, capacity, omitted fills and abstention, sample selection, first-read evaluation; report risk-adjusted value and tail loss; Sharpe only when data justify; no eligible instrument → INAPPLICABLE. Mover detection: opening snapshot, bar-time as-of watchlists, previous close, gaps, relative volume, time-of-day baseline, vol-adjusted momentum, multi-horizon strength, breakdown/reversal, frictions; audit winners/losers afterwards only to test discoverable precursors; downtrends as avoidance/exit insight even without shorting.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-1410"
+  }
+ ]
+}

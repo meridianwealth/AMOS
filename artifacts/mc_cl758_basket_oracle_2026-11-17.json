@@ -1,0 +1,296 @@
+{
+ "pre_registration": "research/R-CL758-basket-regime-label.md, second (b2e167f7)",
+ "record": {
+  "11|0.3": {
+   "fwer": {
+    "MODE": 0.38333333333333336,
+    "ORACLE": 0.06333333333333334,
+    "POOLED-mean": 0.06333333333333334,
+    "POOLED-sum": 0.06333333333333334
+   },
+   "i1_bad_trials": 0,
+   "i3_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 1.935483870967742,
+    "POOLED-mean": 1.0,
+    "POOLED-sum": 1.0
+   },
+   "vs_oracle": {
+    "MODE": {
+     "b": 96,
+     "c": 0,
+     "excess": 0.32,
+     "pass": false,
+     "se_paired": 0.0269
+    },
+    "POOLED-mean": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "pass": true,
+     "se_paired": 0.0
+    },
+    "POOLED-sum": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "pass": true,
+     "se_paired": 0.0
+    }
+   },
+   "worlds": 300
+  },
+  "11|0.8": {
+   "fwer": {
+    "MODE": 0.06666666666666667,
+    "ORACLE": 0.056666666666666664,
+    "POOLED-mean": 0.06,
+    "POOLED-sum": 0.056666666666666664
+   },
+   "i1_bad_trials": 0,
+   "i3_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 1.1111111111111112,
+    "POOLED-mean": 1.0344827586206897,
+    "POOLED-sum": 1.0
+   },
+   "vs_oracle": {
+    "MODE": {
+     "b": 3,
+     "c": 0,
+     "excess": 0.01,
+     "pass": true,
+     "se_paired": 0.0057
+    },
+    "POOLED-mean": {
+     "b": 1,
+     "c": 0,
+     "excess": 0.0033,
+     "pass": true,
+     "se_paired": 0.0033
+    },
+    "POOLED-sum": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "pass": true,
+     "se_paired": 0.0
+    }
+   },
+   "worlds": 300
+  },
+  "4242|0.3": {
+   "fwer": {
+    "MODE": 0.4066666666666667,
+    "ORACLE": 0.05,
+    "POOLED-mean": 0.05,
+    "POOLED-sum": 0.05
+   },
+   "i1_bad_trials": 0,
+   "i3_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 2.4,
+    "POOLED-mean": 1.0,
+    "POOLED-sum": 1.0
+   },
+   "vs_oracle": {
+    "MODE": {
+     "b": 107,
+     "c": 0,
+     "excess": 0.3567,
+     "pass": false,
+     "se_paired": 0.0277
+    },
+    "POOLED-mean": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "pass": true,
+     "se_paired": 0.0
+    },
+    "POOLED-sum": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "pass": true,
+     "se_paired": 0.0
+    }
+   },
+   "worlds": 300
+  },
+  "4242|0.8": {
+   "fwer": {
+    "MODE": 0.043333333333333335,
+    "ORACLE": 0.03333333333333333,
+    "POOLED-mean": 0.04,
+    "POOLED-sum": 0.03333333333333333
+   },
+   "i1_bad_trials": 0,
+   "i3_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 1.1111111111111112,
+    "POOLED-mean": 1.0526315789473684,
+    "POOLED-sum": 1.0
+   },
+   "vs_oracle": {
+    "MODE": {
+     "b": 3,
+     "c": 0,
+     "excess": 0.01,
+     "pass": true,
+     "se_paired": 0.0057
+    },
+    "POOLED-mean": {
+     "b": 2,
+     "c": 0,
+     "excess": 0.0067,
+     "pass": true,
+     "se_paired": 0.0047
+    },
+    "POOLED-sum": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "pass": true,
+     "se_paired": 0.0
+    }
+   },
+   "worlds": 300
+  },
+  "7|0.3": {
+   "fwer": {
+    "MODE": 0.38333333333333336,
+    "ORACLE": 0.07666666666666666,
+    "POOLED-mean": 0.07666666666666666,
+    "POOLED-sum": 0.07666666666666666
+   },
+   "i1_bad_trials": 0,
+   "i3_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 1.875,
+    "POOLED-mean": 1.0,
+    "POOLED-sum": 1.0
+   },
+   "vs_oracle": {
+    "MODE": {
+     "b": 92,
+     "c": 0,
+     "excess": 0.3067,
+     "pass": false,
+     "se_paired": 0.0266
+    },
+    "POOLED-mean": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "pass": true,
+     "se_paired": 0.0
+    },
+    "POOLED-sum": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "pass": true,
+     "se_paired": 0.0
+    }
+   },
+   "worlds": 300
+  },
+  "7|0.8": {
+   "fwer": {
+    "MODE": 0.07666666666666666,
+    "ORACLE": 0.06,
+    "POOLED-mean": 0.06666666666666667,
+    "POOLED-sum": 0.06
+   },
+   "i1_bad_trials": 0,
+   "i3_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 1.1111111111111112,
+    "POOLED-mean": 1.0344827586206897,
+    "POOLED-sum": 1.0
+   },
+   "vs_oracle": {
+    "MODE": {
+     "b": 5,
+     "c": 0,
+     "excess": 0.0167,
+     "pass": false,
+     "se_paired": 0.0074
+    },
+    "POOLED-mean": {
+     "b": 2,
+     "c": 0,
+     "excess": 0.0067,
+     "pass": true,
+     "se_paired": 0.0047
+    },
+    "POOLED-sum": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "pass": true,
+     "se_paired": 0.0
+    }
+   },
+   "worlds": 300
+  },
+  "I1_joint_twin": {
+   "fwer": {
+    "MODE": 0.1,
+    "ORACLE": 0.1,
+    "POOLED-mean": 0.1,
+    "POOLED-sum": 0.1
+   },
+   "i1_bad_trials": 0,
+   "i3_bad_trials": 0,
+   "looks_per_counted_look_median": {
+    "MODE": 1.1121593291404612,
+    "POOLED-mean": 1.1121593291404612,
+    "POOLED-sum": 1.0
+   },
+   "vs_oracle": {
+    "MODE": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "pass": true,
+     "se_paired": 0.0
+    },
+    "POOLED-mean": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "pass": true,
+     "se_paired": 0.0
+    },
+    "POOLED-sum": {
+     "b": 0,
+     "c": 0,
+     "excess": 0.0,
+     "pass": true,
+     "se_paired": 0.0
+    }
+   },
+   "worlds": 20
+  },
+  "decision": {
+   "MODE_plant_red": true,
+   "bar": 0.0752,
+   "failed_invariants": [],
+   "finding": "both pass: the choice between POOLED-mean and POOLED-sum goes to Hussain with the undercount figures",
+   "oracle_over_bar_cases": [
+    "7|0.3"
+   ],
+   "passes_vs_oracle": {
+    "MODE": false,
+    "POOLED-mean": true,
+    "POOLED-sum": true
+   },
+   "reader_door_row_owed": true,
+   "void": false
+  }
+ },
+ "run_on": "2026-11-17",
+ "verdict": "GREEN"
+}

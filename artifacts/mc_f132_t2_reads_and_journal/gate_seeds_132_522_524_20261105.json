@@ -1,0 +1,46 @@
+{
+ "failing_worlds": {
+  "J1": 0,
+  "J2": 0,
+  "J3": 0,
+  "J4": 0,
+  "J5": 0,
+  "J6": 0,
+  "J7": 0,
+  "R1": 0,
+  "R2": 0,
+  "R3": 0
+ },
+ "gate": "mc_f132_t2_reads_and_journal",
+ "invariants": {
+  "J1": true,
+  "J2": true,
+  "J3": true,
+  "J4": true,
+  "J5": true,
+  "J6": true,
+  "J7": true,
+  "R1": true,
+  "R2": true,
+  "R3": true
+ },
+ "order_outcomes": {
+  "ambiguous": 81,
+  "fill-in-submit": 75,
+  "fill-on-status": 87,
+  "permanent": 70,
+  "settle-later": 79,
+  "transient": 88
+ },
+ "plant": null,
+ "seeds": [
+  132,
+  522,
+  524,
+  20261105
+ ],
+ "worlds": {
+  "order": 480,
+  "read": 240
+ }
+}

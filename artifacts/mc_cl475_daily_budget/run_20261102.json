@@ -1,0 +1,181 @@
+{
+ "plants": {
+  "no_carry": {
+   "result": {
+    "ok": false,
+    "unmeasured": 3006,
+    "worlds": 120,
+    "wrong_gated_on": 4456,
+    "wrong_state": 0
+   },
+   "target": "I1",
+   "target_red": true
+  },
+  "per_arm_only": {
+   "result": {
+    "arms_over_capacity": [],
+    "charged": 4192,
+    "day_budget": 1337,
+    "ok": false,
+    "sweeps": 7
+   },
+   "target": "I3",
+   "target_red": true
+  },
+  "skip_daily": {
+   "result": {
+    "daily_instruments_skipped": 5018,
+    "ok": false,
+    "worlds": 150,
+    "worlds_where_runs_differ": 0
+   },
+   "target": "I4",
+   "target_red": true
+  },
+  "skip_quota": {
+   "result": {
+    "daily_instruments_skipped": 0,
+    "ok": false,
+    "worlds": 150,
+    "worlds_where_runs_differ": 88
+   },
+   "target": "I4",
+   "target_red": true
+  },
+  "stale_wins": {
+   "result": {
+    "ok": true,
+    "unmeasured": 0,
+    "worlds": 120,
+    "wrong_gated_on": 0,
+    "wrong_state": 0
+   },
+   "target": "I1",
+   "target_red": false
+  },
+  "sweep_mode": {
+   "result": {
+    "distinct_budgets": [
+     20,
+     83,
+     190,
+     737
+    ],
+    "ok": false
+   },
+   "target": "I2",
+   "target_red": true
+  }
+ },
+ "seeds": {
+  "11": {
+   "I1": {
+    "ok": true,
+    "unmeasured": 0,
+    "worlds": 120,
+    "wrong_gated_on": 0,
+    "wrong_state": 0
+   },
+   "I2": {
+    "distinct_budgets": [
+     1337
+    ],
+    "ok": true
+   },
+   "I3": {
+    "arms_over_capacity": [],
+    "charged": 1337,
+    "day_budget": 1337,
+    "ok": true,
+    "sweeps": 4
+   },
+   "I4": {
+    "daily_instruments_skipped": 0,
+    "ok": true,
+    "worlds": 150,
+    "worlds_where_runs_differ": 0
+   },
+   "I5": {
+    "intraday_queued": 5104,
+    "ok": true,
+    "prepared_with_skip": 1294,
+    "prepared_without_skip": 6380,
+    "queued": 6380,
+    "share_saved": 0.7972
+   }
+  },
+  "20261024": {
+   "I1": {
+    "ok": true,
+    "unmeasured": 0,
+    "worlds": 120,
+    "wrong_gated_on": 0,
+    "wrong_state": 0
+   },
+   "I2": {
+    "distinct_budgets": [
+     1337
+    ],
+    "ok": true
+   },
+   "I3": {
+    "arms_over_capacity": [],
+    "charged": 1331,
+    "day_budget": 1337,
+    "ok": true,
+    "sweeps": 7
+   },
+   "I4": {
+    "daily_instruments_skipped": 0,
+    "ok": true,
+    "worlds": 150,
+    "worlds_where_runs_differ": 0
+   },
+   "I5": {
+    "intraday_queued": 5104,
+    "ok": true,
+    "prepared_with_skip": 1290,
+    "prepared_without_skip": 6380,
+    "queued": 6380,
+    "share_saved": 0.7978
+   }
+  },
+  "20261102": {
+   "I1": {
+    "ok": true,
+    "unmeasured": 0,
+    "worlds": 120,
+    "wrong_gated_on": 0,
+    "wrong_state": 0
+   },
+   "I2": {
+    "distinct_budgets": [
+     1337
+    ],
+    "ok": true
+   },
+   "I3": {
+    "arms_over_capacity": [],
+    "charged": 1333,
+    "day_budget": 1337,
+    "ok": true,
+    "sweeps": 8
+   },
+   "I4": {
+    "daily_instruments_skipped": 0,
+    "ok": true,
+    "worlds": 150,
+    "worlds_where_runs_differ": 0
+   },
+   "I5": {
+    "intraday_queued": 5104,
+    "ok": true,
+    "prepared_with_skip": 1293,
+    "prepared_without_skip": 6380,
+    "queued": 6380,
+    "share_saved": 0.7973
+   }
+  }
+ },
+ "verdict": "RED"
+}

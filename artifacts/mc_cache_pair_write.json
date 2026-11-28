@@ -1,0 +1,454 @@
+{
+ "R24": {
+  "red": [
+   "--plant-unlocked-reader: the reader stops taking the pair lock while the writer keeps it (arm F's discipline under arm D's name); I2 RED with thousands of short reads. THE DESIGN TRAP: locking the writer alone fixes nothing.",
+   "--plant-replace-instead: the writer publishes with tmp + os.replace instead of holding the lock across the write; I3 RED on this platform (99%+ write failures) -- the remedy the fault row prescribes.",
+   "--plant-no-lock: the lock removed from both sides, which is HEAD; I2 RED. The fault itself, as a plant.",
+   "--plant-lock-per-directory: one lock for the whole cache instead of one per pair; I7 RED -- correct and useless, which a tearing check alone cannot tell from correct and usable. It went GREEN on the first fixture, which had ONE pair, where the two scopes are the same thing."
+  ],
+  "green": [
+   "the same arms, the same durations, no flag: I1-I6 OK and exit 0."
+  ],
+  "same_path": "`locked_append.pair_lock` is the shipped lock and `market_data`'s four leaf functions are the shipped callers; an arm selects a DISCIPLINE (how the writer publishes, whether the reader locks) and every arm drives the same writer and reader bodies over the same row count.",
+  "seeds": {
+   "fixed": [
+    20261005
+   ],
+   "fresh": "--seconds"
+  }
+ },
+ "runs": {
+  "clean": {
+   "planted": null,
+   "arms": {
+    "A_unprotected": {
+     "arm": "A  write_text, no lock (HEAD)",
+     "publish": "locked",
+     "writer_lock": "none",
+     "reader_lock": "none",
+     "elapsed": 3.11,
+     "writes": 1484,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": 395,
+     "ok": 234,
+     "short": 1981,
+     "zero": 28,
+     "parse_err": 1390,
+     "missing": 0,
+     "skew": 1823
+    },
+    "B_replace": {
+     "arm": "B  tmp + os.replace, no lock (the row's remedy)",
+     "publish": "replace",
+     "writer_lock": "none",
+     "reader_lock": "none",
+     "elapsed": 3.11,
+     "writes": 8,
+     "write_failures": 1434,
+     "first_write_error": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_lfgzs1sz\\\\series.csv.tmp' -> 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_lfgzs1sz\\\\series.csv'",
+     "first_read_error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_lfgzs1sz\\\\series.csv'",
+     "shortest_short_read": null,
+     "ok": 2028,
+     "short": 0,
+     "zero": 0,
+     "parse_err": 0,
+     "missing": 0,
+     "skew": 0
+    },
+    "D_design": {
+     "arm": "D  THE DESIGN: pair lock on read AND write",
+     "publish": "locked",
+     "writer_lock": "pair",
+     "reader_lock": "pair",
+     "elapsed": 3.12,
+     "writes": 185,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": null,
+     "ok": 589,
+     "short": 0,
+     "zero": 0,
+     "parse_err": 0,
+     "missing": 0,
+     "skew": 0
+    },
+    "F_write_only": {
+     "arm": "F  pair lock on the WRITE only",
+     "publish": "locked",
+     "writer_lock": "pair",
+     "reader_lock": "none",
+     "elapsed": 3.11,
+     "writes": 1318,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": 395,
+     "ok": 244,
+     "short": 1633,
+     "zero": 20,
+     "parse_err": 1640,
+     "missing": 0,
+     "skew": 1535
+    }
+   },
+   "scope": {
+    "design_scope": "pair",
+    "distinct_lock_files_for_3_pairs": 3,
+    "design_writes_3_pairs": 1310,
+    "directory_writes_3_pairs": 587
+   },
+   "breaches": {}
+  },
+  "unlocked-reader": {
+   "planted": "unlocked-reader",
+   "arms": {
+    "A_unprotected": {
+     "arm": "A  write_text, no lock (HEAD)",
+     "publish": "locked",
+     "writer_lock": "none",
+     "reader_lock": "none",
+     "elapsed": 3.12,
+     "writes": 1592,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": 395,
+     "ok": 284,
+     "short": 2073,
+     "zero": 20,
+     "parse_err": 1462,
+     "missing": 0,
+     "skew": 1985
+    },
+    "B_replace": {
+     "arm": "B  tmp + os.replace, no lock (the row's remedy)",
+     "publish": "replace",
+     "writer_lock": "none",
+     "reader_lock": "none",
+     "elapsed": 3.1,
+     "writes": 9,
+     "write_failures": 1493,
+     "first_write_error": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_59o0koji\\\\series.csv.tmp' -> 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_59o0koji\\\\series.csv'",
+     "first_read_error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_59o0koji\\\\series.csv'",
+     "shortest_short_read": null,
+     "ok": 2069,
+     "short": 0,
+     "zero": 0,
+     "parse_err": 0,
+     "missing": 0,
+     "skew": 0
+    },
+    "D_design": {
+     "arm": "D  THE DESIGN: pair lock on read AND write",
+     "publish": "locked",
+     "writer_lock": "pair",
+     "reader_lock": "none",
+     "elapsed": 3.1,
+     "writes": 1396,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": 395,
+     "ok": 350,
+     "short": 1722,
+     "zero": 17,
+     "parse_err": 1624,
+     "missing": 0,
+     "skew": 1637
+    },
+    "F_write_only": {
+     "arm": "F  pair lock on the WRITE only",
+     "publish": "locked",
+     "writer_lock": "pair",
+     "reader_lock": "none",
+     "elapsed": 3.11,
+     "writes": 1398,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": 395,
+     "ok": 408,
+     "short": 1710,
+     "zero": 23,
+     "parse_err": 1540,
+     "missing": 0,
+     "skew": 1626
+    }
+   },
+   "scope": {
+    "design_scope": "pair",
+    "distinct_lock_files_for_3_pairs": 3,
+    "design_writes_3_pairs": 1422,
+    "directory_writes_3_pairs": 586
+   },
+   "breaches": {
+    "I2": "the design arm TORE: short=1722 zero=17 parse=1624 skew=1637"
+   }
+  },
+  "replace-instead": {
+   "planted": "replace-instead",
+   "arms": {
+    "A_unprotected": {
+     "arm": "A  write_text, no lock (HEAD)",
+     "publish": "locked",
+     "writer_lock": "none",
+     "reader_lock": "none",
+     "elapsed": 3.1,
+     "writes": 1613,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": 395,
+     "ok": 284,
+     "short": 2116,
+     "zero": 30,
+     "parse_err": 1439,
+     "missing": 0,
+     "skew": 1999
+    },
+    "B_replace": {
+     "arm": "B  tmp + os.replace, no lock (the row's remedy)",
+     "publish": "replace",
+     "writer_lock": "none",
+     "reader_lock": "none",
+     "elapsed": 3.11,
+     "writes": 10,
+     "write_failures": 1443,
+     "first_write_error": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_ojvqv8bp\\\\series.csv.tmp' -> 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_ojvqv8bp\\\\series.csv'",
+     "first_read_error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_ojvqv8bp\\\\series.csv'",
+     "shortest_short_read": null,
+     "ok": 2049,
+     "short": 0,
+     "zero": 0,
+     "parse_err": 0,
+     "missing": 0,
+     "skew": 0
+    },
+    "D_design": {
+     "arm": "D  THE DESIGN: pair lock on read AND write",
+     "publish": "replace",
+     "writer_lock": "pair",
+     "reader_lock": "pair",
+     "elapsed": 3.11,
+     "writes": 256,
+     "write_failures": 1302,
+     "first_write_error": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_v870kx9p\\\\series.csv.tmp' -> 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_v870kx9p\\\\series.csv'",
+     "first_read_error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_v870kx9p\\\\series.csv'",
+     "shortest_short_read": null,
+     "ok": 654,
+     "short": 0,
+     "zero": 0,
+     "parse_err": 0,
+     "missing": 0,
+     "skew": 0
+    },
+    "F_write_only": {
+     "arm": "F  pair lock on the WRITE only",
+     "publish": "locked",
+     "writer_lock": "pair",
+     "reader_lock": "none",
+     "elapsed": 3.11,
+     "writes": 1323,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": 785,
+     "ok": 375,
+     "short": 1722,
+     "zero": 22,
+     "parse_err": 1370,
+     "missing": 0,
+     "skew": 1628
+    }
+   },
+   "scope": {
+    "design_scope": "pair",
+    "distinct_lock_files_for_3_pairs": 3,
+    "design_writes_3_pairs": 1329,
+    "directory_writes_3_pairs": 668
+   },
+   "breaches": {
+    "I3": "the design arm failed 1302 write(s): PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_v870kx9p\\\\series.csv.tmp' -> 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_v870kx9p\\\\series.csv'"
+   }
+  },
+  "no-lock": {
+   "planted": "no-lock",
+   "arms": {
+    "A_unprotected": {
+     "arm": "A  write_text, no lock (HEAD)",
+     "publish": "locked",
+     "writer_lock": "none",
+     "reader_lock": "none",
+     "elapsed": 3.1,
+     "writes": 1620,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": 395,
+     "ok": 294,
+     "short": 2114,
+     "zero": 15,
+     "parse_err": 1511,
+     "missing": 0,
+     "skew": 1973
+    },
+    "B_replace": {
+     "arm": "B  tmp + os.replace, no lock (the row's remedy)",
+     "publish": "replace",
+     "writer_lock": "none",
+     "reader_lock": "none",
+     "elapsed": 3.11,
+     "writes": 16,
+     "write_failures": 1450,
+     "first_write_error": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_5efy00m2\\\\series.csv.tmp' -> 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_5efy00m2\\\\series.csv'",
+     "first_read_error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_5efy00m2\\\\series.csv'",
+     "shortest_short_read": null,
+     "ok": 2112,
+     "short": 0,
+     "zero": 0,
+     "parse_err": 0,
+     "missing": 0,
+     "skew": 0
+    },
+    "D_design": {
+     "arm": "D  THE DESIGN: pair lock on read AND write",
+     "publish": "locked",
+     "writer_lock": "none",
+     "reader_lock": "none",
+     "elapsed": 3.1,
+     "writes": 1633,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": 395,
+     "ok": 278,
+     "short": 2146,
+     "zero": 18,
+     "parse_err": 1477,
+     "missing": 0,
+     "skew": 1997
+    },
+    "F_write_only": {
+     "arm": "F  pair lock on the WRITE only",
+     "publish": "locked",
+     "writer_lock": "pair",
+     "reader_lock": "none",
+     "elapsed": 3.1,
+     "writes": 1366,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": 395,
+     "ok": 399,
+     "short": 1881,
+     "zero": 16,
+     "parse_err": 1246,
+     "missing": 0,
+     "skew": 1771
+    }
+   },
+   "scope": {
+    "design_scope": "none",
+    "distinct_lock_files_for_3_pairs": 0,
+    "design_writes_3_pairs": 4507,
+    "directory_writes_3_pairs": 634
+   },
+   "breaches": {
+    "I2": "the design arm TORE: short=2146 zero=18 parse=1477 skew=1997",
+    "I7": "three independent cache pairs took 0 distinct lock file(s), not 3 \u2014 the scope is not the pair, so work on one instrument waits on another"
+   }
+  },
+  "lock-per-directory": {
+   "planted": "lock-per-directory",
+   "arms": {
+    "A_unprotected": {
+     "arm": "A  write_text, no lock (HEAD)",
+     "publish": "locked",
+     "writer_lock": "none",
+     "reader_lock": "none",
+     "elapsed": 3.11,
+     "writes": 1596,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": 395,
+     "ok": 277,
+     "short": 2176,
+     "zero": 20,
+     "parse_err": 1415,
+     "missing": 0,
+     "skew": 2040
+    },
+    "B_replace": {
+     "arm": "B  tmp + os.replace, no lock (the row's remedy)",
+     "publish": "replace",
+     "writer_lock": "none",
+     "reader_lock": "none",
+     "elapsed": 3.11,
+     "writes": 16,
+     "write_failures": 1379,
+     "first_write_error": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_aidytyw5\\\\series.csv.tmp' -> 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_aidytyw5\\\\series.csv'",
+     "first_read_error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl61_aidytyw5\\\\series.csv'",
+     "shortest_short_read": null,
+     "ok": 1981,
+     "short": 0,
+     "zero": 0,
+     "parse_err": 0,
+     "missing": 0,
+     "skew": 0
+    },
+    "D_design": {
+     "arm": "D  THE DESIGN: pair lock on read AND write",
+     "publish": "locked",
+     "writer_lock": "directory",
+     "reader_lock": "directory",
+     "elapsed": 3.1,
+     "writes": 206,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": null,
+     "ok": 620,
+     "short": 0,
+     "zero": 0,
+     "parse_err": 0,
+     "missing": 0,
+     "skew": 0
+    },
+    "F_write_only": {
+     "arm": "F  pair lock on the WRITE only",
+     "publish": "locked",
+     "writer_lock": "pair",
+     "reader_lock": "none",
+     "elapsed": 3.1,
+     "writes": 1373,
+     "write_failures": 0,
+     "first_write_error": null,
+     "first_read_error": null,
+     "shortest_short_read": 395,
+     "ok": 315,
+     "short": 1852,
+     "zero": 14,
+     "parse_err": 1524,
+     "missing": 0,
+     "skew": 1770
+    }
+   },
+   "scope": {
+    "design_scope": "directory",
+    "distinct_lock_files_for_3_pairs": 1,
+    "design_writes_3_pairs": 600,
+    "directory_writes_3_pairs": 649
+   },
+   "breaches": {
+    "I7": "three independent cache pairs took 1 distinct lock file(s), not 3 \u2014 the scope is not the pair, so work on one instrument waits on another"
+   }
+  }
+ },
+ "verdict": "GREEN with every plant RED (4 of 4)",
+ "seconds": 3.0,
+ "rows": 6000
+}

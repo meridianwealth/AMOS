@@ -1,0 +1,49 @@
+{
+ "arm": "built",
+ "failing_worlds": {
+  "U1": 0,
+  "U2": 0,
+  "U3": 0,
+  "U4": 0,
+  "U5": 0
+ },
+ "first_send_refused_before_venue": 0,
+ "gate": "mc_cl536_t2_unknown_order",
+ "held_at_horizon": 12,
+ "invariants": {
+  "U1": true,
+  "U2": true,
+  "U3": true,
+  "U4": true,
+  "U5": true
+ },
+ "plant": null,
+ "runs_to_verdict": {
+  "ibkr|none": {
+   "in_one_run": 112,
+   "max_runs": 11,
+   "median_runs": 3,
+   "n": 251
+  },
+  "kraken|deadline": {
+   "in_one_run": 209,
+   "max_runs": 2,
+   "median_runs": 1,
+   "n": 221
+  },
+  "kraken|none": {
+   "in_one_run": 13,
+   "max_runs": 5,
+   "median_runs": 3,
+   "n": 74
+  }
+ },
+ "seeds": [
+  135,
+  536,
+  1135,
+  20261111
+ ],
+ "unresolvable_worlds": 7,
+ "worlds": 600
+}

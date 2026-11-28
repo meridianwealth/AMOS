@@ -1,0 +1,965 @@
+{
+ "what": "F149 CL-616: the reviewer's cases re-derived by the robust SZZ (research/R-CL616-robust-szz.md)",
+ "recorded_on": "2026-11-12",
+ "gate_seed": 6161,
+ "spot_seed": 61612,
+ "counts": {
+  "ADMITTED": 41,
+  "HELD": 43,
+  "OUT": 9
+ },
+ "admitted_auto": 37,
+ "admitted_hand_agrees": 4,
+ "reviewer_set": [
+  [
+   "01da31213fe9950b5c7a9df650968e135aa29186",
+   [
+    "CL-472"
+   ]
+  ],
+  [
+   "03d039c9e15e308ed33ba562ac4875fb07bc3237",
+   [
+    "CL-439"
+   ]
+  ],
+  [
+   "03faa2959c39f45937445bdfeb8c58adf6b77171",
+   [
+    "CL-470"
+   ]
+  ],
+  [
+   "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+   [
+    "CL-423"
+   ]
+  ],
+  [
+   "110bc40064e70deb2773500fd174ae917133a2e7",
+   [
+    "CL-589"
+   ]
+  ],
+  [
+   "31e98fc11d3c79669e4799bfff66c0db703e1902",
+   [
+    "CL-497"
+   ]
+  ],
+  [
+   "35e0f1c564467b10c3b6f65a8bbfb667a0e70fa3",
+   [
+    "CL-471"
+   ]
+  ],
+  [
+   "3ac1d958bccab5c0b69860151312f37c4b035ef8",
+   [
+    "CL-432"
+   ]
+  ],
+  [
+   "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+   [
+    "CL-600",
+    "CL-608"
+   ]
+  ],
+  [
+   "4ad53b4cb463855bd4c3d6e691c2f005b1d0c292",
+   [
+    "CL-455"
+   ]
+  ],
+  [
+   "4e8d8a12f440524ed9e240c9bbaa12edc57e60aa",
+   [
+    "CL-618"
+   ]
+  ],
+  [
+   "650adf9e47ee365cb14a78228cb8522a10773014",
+   [
+    "CL-583"
+   ]
+  ],
+  [
+   "6c3e754c3ebc5bc5eaba0b664fb871675c355b73",
+   [
+    "CL-465"
+   ]
+  ],
+  [
+   "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+   [
+    "CL-594",
+    "CL-598",
+    "CL-605"
+   ]
+  ],
+  [
+   "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   [
+    "CL-613"
+   ]
+  ],
+  [
+   "724987ffc91c0fce4fc669f5aed295f72fe69517",
+   [
+    "CL-461"
+   ]
+  ],
+  [
+   "734b0932105c4f0424b6374efbdc8230fc2d0b76",
+   [
+    "CL-563"
+   ]
+  ],
+  [
+   "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+   [
+    "CL-436",
+    "CL-441",
+    "CL-444"
+   ]
+  ],
+  [
+   "7419415da8d17a2653f5b1d052e39f0943a6961a",
+   [
+    "CL-549"
+   ]
+  ],
+  [
+   "83ce489cee333ad94624a5100a6180adb15bc86c",
+   [
+    "CL-435"
+   ]
+  ],
+  [
+   "8c6ff8845be47843fd52e99754fe2b0888190b65",
+   [
+    "CL-601",
+    "CL-609",
+    "CL-610"
+   ]
+  ],
+  [
+   "911d81a8a3284848a5266de6cd507ff8de712a3f",
+   [
+    "CL-515"
+   ]
+  ],
+  [
+   "97178eb2902a99b0b29916babaef8703580b3391",
+   [
+    "CL-506"
+   ]
+  ],
+  [
+   "98c35a96d8a83e5bc4b3ce61baf95956cc10bd85",
+   [
+    "CL-542"
+   ]
+  ],
+  [
+   "aa26f86db30b49a46e64ef8a33edeb6325dae412",
+   [
+    "CL-603"
+   ]
+  ],
+  [
+   "aa920f55dfb570aba170eca671cf3028f281d622",
+   [
+    "CL-431"
+   ]
+  ],
+  [
+   "afe2474faf3303755d81237b20635a3178d48dc3",
+   [
+    "CL-567"
+   ]
+  ],
+  [
+   "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   [
+    "CL-623"
+   ]
+  ],
+  [
+   "b35997a38890b711aa2daf48920e83feb3bb52f5",
+   [
+    "CL-437"
+   ]
+  ],
+  [
+   "b7ff7f9207c2e8bba2826a875da251d937379be6",
+   [
+    "CL-245"
+   ]
+  ],
+  [
+   "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+   [
+    "CL-445"
+   ]
+  ],
+  [
+   "db2b1727e81abf1353d2f1e6aacd65a95a77ee5e",
+   [
+    "CL-504"
+   ]
+  ],
+  [
+   "dff146e480e1c7400c13d62d08b87eb750c26169",
+   [
+    "CL-590"
+   ]
+  ],
+  [
+   "fe77e6060729a498804c40d40c966fce6853df98",
+   [
+    "CL-526"
+   ]
+  ]
+ ],
+ "cases": {
+  "CL-245": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "b7ff7f9207c2e8bba2826a875da251d937379be6"
+  },
+  "CL-359": {
+   "state": "HELD",
+   "commit": "599f5217f25827dae51e21736d46e4632bf23964",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check named 8020622a, not the robust top candidate"
+  },
+  "CL-384": {
+   "state": "HELD",
+   "commit": "d86eb2c680d56926038c964f5c22eaa24887ba29",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-403": {
+   "state": "HELD",
+   "commit": "6763ef7bf3b8e0d7a1f57ae50a2f30eedd1bcf85",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check named edd65fbd, not the robust top candidate"
+  },
+  "CL-420": {
+   "state": "HELD",
+   "commit": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-421": {
+   "state": "HELD",
+   "commit": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-423": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "0f2d6e1d61bccfcc77679f33897bbb475d42deda"
+  },
+  "CL-424": {
+   "state": "HELD",
+   "commit": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-431": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "aa920f55dfb570aba170eca671cf3028f281d622"
+  },
+  "CL-432": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "3ac1d958bccab5c0b69860151312f37c4b035ef8"
+  },
+  "CL-435": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "83ce489cee333ad94624a5100a6180adb15bc86c"
+  },
+  "CL-436": {
+   "state": "ADMITTED",
+   "how": "hand_agrees",
+   "commit": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+   "status": "HAND_CHECK"
+  },
+  "CL-437": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "b35997a38890b711aa2daf48920e83feb3bb52f5"
+  },
+  "CL-439": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "03d039c9e15e308ed33ba562ac4875fb07bc3237"
+  },
+  "CL-440": {
+   "state": "HELD",
+   "commit": "b1624f6f9f53d39b11d50c266d309df21e4743d2",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-441": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "7372335b30b5f28173ba7e84802cae9d41dd27cc"
+  },
+  "CL-442": {
+   "state": "HELD",
+   "commit": "03d039c9e15e308ed33ba562ac4875fb07bc3237",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-443": {
+   "state": "HELD",
+   "commit": "9f8f39e246369ca11942acf3f2b44076e4c6f227",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-444": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "7372335b30b5f28173ba7e84802cae9d41dd27cc"
+  },
+  "CL-445": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1"
+  },
+  "CL-449": {
+   "state": "HELD",
+   "commit": "6fea98bb6e07f9767c3c9fee6fe62dee00405711",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-450": {
+   "state": "HELD",
+   "commit": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-452": {
+   "state": "HELD",
+   "commit": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-455": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "4ad53b4cb463855bd4c3d6e691c2f005b1d0c292"
+  },
+  "CL-456": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-457": {
+   "state": "HELD",
+   "commit": "599f5217f25827dae51e21736d46e4632bf23964",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-461": {
+   "state": "ADMITTED",
+   "how": "hand_agrees",
+   "commit": "724987ffc91c0fce4fc669f5aed295f72fe69517",
+   "status": "HAND_CHECK"
+  },
+  "CL-465": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "6c3e754c3ebc5bc5eaba0b664fb871675c355b73"
+  },
+  "CL-468": {
+   "state": "HELD",
+   "commit": "860f57a21d961a27651d78b10a4722b1b36a2217",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-470": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "03faa2959c39f45937445bdfeb8c58adf6b77171"
+  },
+  "CL-471": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "35e0f1c564467b10c3b6f65a8bbfb667a0e70fa3"
+  },
+  "CL-472": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "01da31213fe9950b5c7a9df650968e135aa29186"
+  },
+  "CL-474": {
+   "state": "HELD",
+   "commit": "7f45746b034e76ae53e9de28f201e16e863d90f9",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-477": {
+   "state": "HELD",
+   "commit": "d86eb2c680d56926038c964f5c22eaa24887ba29",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-478": {
+   "state": "HELD",
+   "commit": "b2eace5866a2d8d1cb13d04cb21ae716bd5c7ae8",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-479": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-491": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-492": {
+   "state": "HELD",
+   "commit": "2b56a7602faa7d2345b112dee872e2410dbb7a2a",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-493": {
+   "state": "HELD",
+   "commit": "0c887a5d54578608c2652fd3ae1d780a9cfc2be2",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-497": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "31e98fc11d3c79669e4799bfff66c0db703e1902"
+  },
+  "CL-503": {
+   "state": "HELD",
+   "commit": "98b81884ec34526127033e92a180fc8bc7842df6",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-504": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "db2b1727e81abf1353d2f1e6aacd65a95a77ee5e"
+  },
+  "CL-506": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "97178eb2902a99b0b29916babaef8703580b3391"
+  },
+  "CL-515": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "911d81a8a3284848a5266de6cd507ff8de712a3f"
+  },
+  "CL-522": {
+   "state": "HELD",
+   "commit": "d580002ebe07033b4a2abcc060c5136d3f0d6762",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-524": {
+   "state": "HELD",
+   "commit": "d580002ebe07033b4a2abcc060c5136d3f0d6762",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-526": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "fe77e6060729a498804c40d40c966fce6853df98"
+  },
+  "CL-529": {
+   "state": "HELD",
+   "commit": "25cbd04e0aa814a9d0460a5ef6b45763a5cdc70f",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-531": {
+   "state": "HELD",
+   "commit": "7cad5741b7805dc11e14fad8d0c946ab309771c7",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check named 25cbd04e, not the robust top candidate"
+  },
+  "CL-535": {
+   "state": "HELD",
+   "commit": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-542": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "98c35a96d8a83e5bc4b3ce61baf95956cc10bd85"
+  },
+  "CL-543": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-548": {
+   "state": "HELD",
+   "commit": "22618f24217d2e00f5bef5a8478e8dc278321eb4",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-549": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "7419415da8d17a2653f5b1d052e39f0943a6961a"
+  },
+  "CL-553": {
+   "state": "HELD",
+   "commit": "521e6f1b63413f6bf4e8938a4a8fa0a6dd5066d4",
+   "why": "a prior hand-check rejected the case; the robust reading attributes it"
+  },
+  "CL-560": {
+   "state": "HELD",
+   "commit": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   "why": "a prior hand-check rejected the case; the robust reading attributes it"
+  },
+  "CL-561": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-563": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "734b0932105c4f0424b6374efbdc8230fc2d0b76"
+  },
+  "CL-567": {
+   "state": "ADMITTED",
+   "how": "hand_agrees",
+   "commit": "afe2474faf3303755d81237b20635a3178d48dc3",
+   "status": "HAND_CHECK"
+  },
+  "CL-570": {
+   "state": "HELD",
+   "commit": "9a1816b0a9829a20de5c93386b16ea6cb51b3e87",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-571": {
+   "state": "HELD",
+   "commit": "9a1816b0a9829a20de5c93386b16ea6cb51b3e87",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-574": {
+   "state": "HELD",
+   "commit": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   "why": "a prior hand-check rejected the case; the robust reading attributes it"
+  },
+  "CL-576": {
+   "state": "HELD",
+   "commit": "9486f3cc5b2e3659fa0dda4054b4df29367373a3",
+   "why": "a prior hand-check rejected the case; the robust reading attributes it"
+  },
+  "CL-577": {
+   "state": "HELD",
+   "commit": "9486f3cc5b2e3659fa0dda4054b4df29367373a3",
+   "why": "a prior hand-check rejected the case; the robust reading attributes it"
+  },
+  "CL-579": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-583": {
+   "state": "ADMITTED",
+   "how": "hand_agrees",
+   "commit": "650adf9e47ee365cb14a78228cb8522a10773014",
+   "status": "HAND_CHECK"
+  },
+  "CL-584": {
+   "state": "HELD",
+   "commit": "4c2c6d8de1332e71be52afcf455d982bdaa5ed40",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-589": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "110bc40064e70deb2773500fd174ae917133a2e7"
+  },
+  "CL-590": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "dff146e480e1c7400c13d62d08b87eb750c26169"
+  },
+  "CL-591": {
+   "state": "HELD",
+   "commit": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-592": {
+   "state": "HELD",
+   "commit": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-593": {
+   "state": "HELD",
+   "commit": "ece0ecc43821eb1b10b5585b83316e0a8bb289b8",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-594": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "6ce09c4180130c0a90fc27ecc9553463dcd338b1"
+  },
+  "CL-598": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "6ce09c4180130c0a90fc27ecc9553463dcd338b1"
+  },
+  "CL-599": {
+   "state": "HELD",
+   "commit": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-600": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7"
+  },
+  "CL-601": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "8c6ff8845be47843fd52e99754fe2b0888190b65"
+  },
+  "CL-603": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "aa26f86db30b49a46e64ef8a33edeb6325dae412"
+  },
+  "CL-604": {
+   "state": "OUT",
+   "why": "every blamed line leads to an excluded commit or no author"
+  },
+  "CL-605": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "6ce09c4180130c0a90fc27ecc9553463dcd338b1"
+  },
+  "CL-608": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7"
+  },
+  "CL-609": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "8c6ff8845be47843fd52e99754fe2b0888190b65"
+  },
+  "CL-610": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "8c6ff8845be47843fd52e99754fe2b0888190b65"
+  },
+  "CL-611": {
+   "state": "HELD",
+   "commit": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-613": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd"
+  },
+  "CL-615": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-617": {
+   "state": "HELD",
+   "commit": "7cf7e00ec7ab2efb8cb706cb87d42b2c401b9b10",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check named b282d31b, not the robust top candidate"
+  },
+  "CL-618": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "4e8d8a12f440524ed9e240c9bbaa12edc57e60aa"
+  },
+  "CL-620": {
+   "state": "HELD",
+   "commit": "078c18798d8e702112aea1157d002f2447b22902",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-621": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-623": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9"
+  },
+  "CL-625": {
+   "state": "HELD",
+   "commit": "72a699875d3e3feca24bb83b9df59ec9cbf99b81",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-628": {
+   "state": "HELD",
+   "commit": "6fea98bb6e07f9767c3c9fee6fe62dee00405711",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  }
+ },
+ "spot_check": {
+  "seed": 61612,
+  "sample": [
+   "CL-542",
+   "CL-590",
+   "CL-435",
+   "CL-245",
+   "CL-471",
+   "CL-431",
+   "CL-436",
+   "CL-583"
+  ],
+  "show": {
+   "CL-542": {
+    "commit": "98c35a96d8a83e5bc4b3ce61baf95956cc10bd85",
+    "how": "auto",
+    "robust": {
+     "cl": "CL-542",
+     "fix_commit": "78e15506",
+     "parent": "703c8f74a543d1a8387210b0a286fd70e13f1a22",
+     "status": "SINGLE",
+     "attributed": "98c35a96d8a83e5bc4b3ce61baf95956cc10bd85",
+     "candidates": [
+      {
+       "sha": "98c35a96d8a83e5bc4b3ce61baf95956cc10bd85",
+       "lines": 1,
+       "files": 9,
+       "date": "2026-10-05T01:41:21+01:00",
+       "bulk": false,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": ""
+    }
+   },
+   "CL-590": {
+    "commit": "dff146e480e1c7400c13d62d08b87eb750c26169",
+    "how": "auto",
+    "robust": {
+     "cl": "CL-590",
+     "fix_commit": "117b3378",
+     "parent": "cb461ef638e04bb204a57e9d2e75f5fc669d1b76",
+     "status": "SINGLE",
+     "attributed": "dff146e480e1c7400c13d62d08b87eb750c26169",
+     "candidates": [
+      {
+       "sha": "dff146e480e1c7400c13d62d08b87eb750c26169",
+       "lines": 1,
+       "files": 8,
+       "date": "2026-11-04T17:18:11Z",
+       "bulk": false,
+       "named": true,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": "the fault row also names it"
+    }
+   },
+   "CL-435": {
+    "commit": "83ce489cee333ad94624a5100a6180adb15bc86c",
+    "how": "auto",
+    "robust": {
+     "cl": "CL-435",
+     "fix_commit": "7eaab0dc",
+     "parent": "660e9866d78373ccaea7c201a20e89e1de4cf25a",
+     "status": "SINGLE",
+     "attributed": "83ce489cee333ad94624a5100a6180adb15bc86c",
+     "candidates": [
+      {
+       "sha": "83ce489cee333ad94624a5100a6180adb15bc86c",
+       "lines": 8,
+       "files": 15,
+       "date": "2026-10-27T14:55:16Z",
+       "bulk": false,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": ""
+    }
+   },
+   "CL-245": {
+    "commit": "b7ff7f9207c2e8bba2826a875da251d937379be6",
+    "how": "auto",
+    "robust": {
+     "cl": "CL-245",
+     "fix_commit": "7df092f8",
+     "parent": "beb0d0fea335c43a02703ed1f626a1f5ddcba630",
+     "status": "SINGLE",
+     "attributed": "b7ff7f9207c2e8bba2826a875da251d937379be6",
+     "candidates": [
+      {
+       "sha": "b7ff7f9207c2e8bba2826a875da251d937379be6",
+       "lines": 1,
+       "files": 2,
+       "date": "2026-09-17T16:51:23+01:00",
+       "bulk": false,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [
+      {
+       "sha": "56a62aea43fdf7f5bbeaef31c29f16184e871cdd",
+       "reason": "LATE"
+      }
+     ],
+     "walked": 1,
+     "why": ""
+    }
+   },
+   "CL-471": {
+    "commit": "35e0f1c564467b10c3b6f65a8bbfb667a0e70fa3",
+    "how": "auto",
+    "robust": {
+     "cl": "CL-471",
+     "fix_commit": "b8ce0966",
+     "parent": "d55b2fd8d199d5ff5fba02ee2b823958db546967",
+     "status": "SINGLE",
+     "attributed": "35e0f1c564467b10c3b6f65a8bbfb667a0e70fa3",
+     "candidates": [
+      {
+       "sha": "35e0f1c564467b10c3b6f65a8bbfb667a0e70fa3",
+       "lines": 2,
+       "files": 11,
+       "date": "2026-10-08T18:10:54+01:00",
+       "bulk": false,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": ""
+    }
+   },
+   "CL-431": {
+    "commit": "aa920f55dfb570aba170eca671cf3028f281d622",
+    "how": "auto",
+    "robust": {
+     "cl": "CL-431",
+     "fix_commit": "d6ba1c5d",
+     "parent": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+     "status": "SINGLE",
+     "attributed": "aa920f55dfb570aba170eca671cf3028f281d622",
+     "candidates": [
+      {
+       "sha": "aa920f55dfb570aba170eca671cf3028f281d622",
+       "lines": 22,
+       "files": 3,
+       "date": "2026-10-28T12:47:03Z",
+       "bulk": false,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": ""
+    }
+   },
+   "CL-436": {
+    "commit": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+    "how": "hand_agrees",
+    "robust": {
+     "cl": "CL-436",
+     "fix_commit": "c10a9752",
+     "parent": "691f0e93c7eeff8e574c6f032fae2c41c6298fd5",
+     "status": "HAND_CHECK",
+     "attributed": null,
+     "candidates": [
+      {
+       "sha": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+       "lines": 7,
+       "files": 4,
+       "date": "2026-10-28T14:03:19Z",
+       "bulk": false,
+       "named": true,
+       "line_match": true
+      },
+      {
+       "sha": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+       "lines": 1,
+       "files": 25,
+       "date": "2026-10-17T16:11:35+01:00",
+       "bulk": true,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": "2 candidates: a person names the introducer; the fault row names the first"
+    }
+   },
+   "CL-583": {
+    "commit": "650adf9e47ee365cb14a78228cb8522a10773014",
+    "how": "hand_agrees",
+    "robust": {
+     "cl": "CL-583",
+     "fix_commit": "cb461ef6",
+     "parent": "2f3403c09964d68a285fe436a2e563b0ae5be5cf",
+     "status": "HAND_CHECK",
+     "attributed": null,
+     "candidates": [
+      {
+       "sha": "650adf9e47ee365cb14a78228cb8522a10773014",
+       "lines": 14,
+       "files": 12,
+       "date": "2026-10-19T15:37:40+01:00",
+       "bulk": false,
+       "named": false,
+       "line_match": true
+      },
+      {
+       "sha": "bb3e26035e8e9d9ac071b7c77b839c6a2ad6224d",
+       "lines": 2,
+       "files": 6,
+       "date": "2026-10-29T14:31:11Z",
+       "bulk": false,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": "2 candidates: a person names the introducer"
+    }
+   }
+  },
+  "result": null
+ }
+}

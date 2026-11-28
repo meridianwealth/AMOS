@@ -1,0 +1,33 @@
+{
+ "seed": 591592,
+ "plant": null,
+ "verdict": "GREEN",
+ "I1_SELECT_REACH": {
+  "ok": true,
+  "misses": 0,
+  "e.g.": []
+ },
+ "I2_REUSE_SAFE": {
+  "ok": true,
+  "hidden_green": 0,
+  "false_base": 0,
+  "runs": 951,
+  "read": 729,
+  "read_share": 0.434
+ },
+ "I3_SHIPPED_TREE": {
+  "ok": true,
+  "why": []
+ },
+ "I4_FAIL_FAST": {
+  "ok": true,
+  "why": []
+ },
+ "LIMIT_hidden_dependency_world": {
+  "hidden_green": 12,
+  "false_base": 0,
+  "runs": 991,
+  "read": 689,
+  "read_share": 0.41
+ }
+}

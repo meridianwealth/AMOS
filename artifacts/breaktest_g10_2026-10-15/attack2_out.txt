@@ -1,0 +1,5 @@
+S-BG-0238 AMD.US n_inf 24 would-fraction 0.6113 bootstrap 90% 0.0 - 0.8902 recharge shift -0.38%
+S-BG-0239 AMD.US n_inf 24 would-fraction 0.7286 bootstrap 90% 0.0015 - 0.9056 recharge shift -0.00%
+S-BG-10924 ATEYY.US n_inf 15 would-fraction 0.6067 bootstrap 90% 0.0 - 0.8946 recharge shift -1.45%
+S-BG-11265 CHRW.US n_inf 5 would-fraction 0.1244 bootstrap 90% 0.0 - 0.7855 recharge shift +0.90%
+S-BG-7685 CHFZAR.FOREX n_inf 5 would-fraction 0.6311 bootstrap 90% 0.0 - 0.9219 recharge shift +5.47%

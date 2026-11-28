@@ -1,0 +1,219 @@
+# SUPERSEDED 2026-09-04 by amos_health_checker_v7.yaml (consolidated single file, no overlay/merge; carries H1-H33 + S-R5, the question bank, 18 runbooks, and build order 1-14). Kept for its correction history; do not build from this file.
+# AMOS — HEALTH CHECKER, AMENDMENT OVERLAY v6 (2026-09-04) — REVIEW COPY rev 4 — Claude Code's skews fixed (seven checkers; lenses = checkers + ledger), build steps 10–14 adopted into the master; extensively simulated (design_sims/checker_v6_ext.py: ablation, adversarial, scale, horizon). Scope: DIAGNOSE AND REPORT everything. Seven independent checkers, one ledger, light nightly + heavy weekly, runbooks with fix classes, gap register as a reporting surface. Out of scope (parked in amos_institutional_assurance_v1_overlay.yaml): independent reviewer, shadow phase, buy-vs-build.
+# Merge into the on-disk amos_loop_health_harness_v1.yaml (Claude Code applies; anchors show where).
+# Companion: APEX_HEALTH_CHECKER_DESIGN_AND_QUESTION_BANK_v1.md (question bank, runbooks, break-test) ·
+# chart: amos_health_checker_placement_v1.svg. Goal: diagnostics without Claude Code >= 80% of the time.
+
+anchor_meta:
+  scope: "all built loops — prospecting, creation, testing — plus the shared truth layer and the two-lane cadence: 50 components, one tester each (the 16-for-16 rule generalised)"
+  checkers: [CORRECT (safety invariants), ALIVE (bounded liveness), GROUNDED (every output cites a real record), PRODUCTIVE (yield vs control charts), ARCHITECTURE (spec↔code↔governance conformance), DOUBLE_LOOP (goal clarity), HARMONY (the joints)]
+  ledger: "ATTESTED is not a checker — it is the one append-only harness ledger every checker writes to; every check leaves a receipt"
+  score: "per component = minimum across lenses, 0–4 bands (ML Test Score rule); the Crew page shows the word — fine / watch / not graded — and the failing lens"
+  posture: "read-only over every loop's traces and ledgers; sandbox planted worlds (zero KC4); writes only its own harness ledger"
+
+anchor_modular_structure:   # from checkersim.py (seeds 0–59): segmentation and cadence decided by simulation
+  structure: "SEVEN INDEPENDENT CHECKERS — Correct, Alive, Grounded, Productive, Architecture, Double-loop, HARMONY — each its own process with its own cadence, detection record and earned freeze authority; all write to ONE harness ledger; a checker's own failure stalls only itself (monolith coupling froze the estate 55 false-freeze days in 24 weeks vs 11 segmented)"
+  freeze_scope: "authority scoped to the loop whose station was flagged; cross-loop only via shared fact types; STORM MODE (H31) suspends all freeze authority while the estate-wide false-alarm budget is exceeded"
+  basis: "checkersim.py: segmentation by lens cut false-freeze days 5x; tiering by lens (whole lens weekly) cost 7x more in undetected-fault damage than tiering by check cost"
+
+anchor_cadence:   # H11 (REVISED by simulation) — tier by CHECK COST, not by lens
+  rule: "EVERY checker runs a LIGHT probe nightly and a HEAVY suite weekly (monthly where measured detection holds); no lens is ever entirely weekly"
+  rotation: "H29 — each night a random seventh of components ALSO gets its heavy suite; no component goes more than ~7 days without a heavy look and evasive faults cannot time the schedule"
+  light_nightly: {Correct: "invariants, cheap metamorphic relations, smoke planted cases", Alive: "heartbeats, time-in-stage deadlines, queue ages, repeat-action detector", Grounded: "deterministic record checks on money/ruling outputs + sample", Productive: "control-chart points", Architecture: "traceability diff on the day's commits, orphan-citation scan", Double_loop: "attribution of the day's work to goal lines"}
+  heavy_weekly: {Correct: "full planted-world suites from design_sims, mutation drills", Alive: "loop-detection over the week's traces", Grounded: "full atomic-claim pass", Productive: "constraint finder, drift tests", Architecture: "full reflexion model, governance conformance table, chaos drills", Double_loop: "vision-drift classification, compounding check"}
+  quarterly_or_on_change: [coverage (SBC n=1000) for every quoted quantile, replication of published effects, architecture benchmark (archsim), blockers ranking]
+  measured: "checkersim.py: light-nightly + heavy-weekly reached 0.6-day detection and fault cost 9 at 40% of the compute of everything-nightly (0.2 days, cost 3); tiering by lens gave 3.3 days and cost 66"
+
+anchor_freeze_policy:   # H12 + per-loop scoping
+  authority: "only suites with 100% mutation recall AND false-alarm rate under the ruled floor may raise RED; all others AMBER-only until they earn it (authority ladder)"
+  scope: "RED in a fabric station freezes fabric level-moves; RED in a creation station freezes spawn and judge; RED in a testing station freezes promotions; cross-loop freeze only when a shared fact type (targeting table, scorecard) is affected"
+
+anchor_groundedness:   # H13, H17
+  deterministic_first: "record id exists · cited field matches · record timestamp precedes the output; any failure = hallucination class defect, emitter halted"
+  llm_assist: "atomic-claim extraction by an LLM is AMBER-only, never a red trigger"
+  coverage: "full check on outputs that move money or change a ruling; sampled elsewhere with the sample rate on its own control chart"
+
+anchor_alive:   # H16
+  deadlines: "max time-in-stage and max queue age per stage set from the first phase's MEASURED distribution (control limits); `unmeasured` until then — no invented deadlines"
+  repeat_action_detector: "identical action set across N ticks with no state change = loop; N from measured baseline"
+
+anchor_component_lab:   # the UI pattern for every component card (Crew page)
+  check: "run this component's suites in the sandbox with a fresh seed; receipt to inbox and harness ledger"
+  try: "read-only playground (label a month, replay a day, screen a ticker); never changes anything"
+  experiment:   # H14
+    what: "sweep a pre-registered parameter across planted worlds AND in-sample history; show the metric per setting on the component's report card; emit a PROPOSAL"
+    rules: [each sweep run is a counted trial, per-component per-phase cap on experiments, proposal requires planted-world and in-sample agreement, proposal takes effect only at the next boundary (research lane), proposal records its prediction and is scored at maturity like a verdict, repeated failed proposals suspend Experiment rights for that component for one phase, parameters classified as EVIDENCE (held-out length, gate thresholds, maturation) are never sweepable — only WAITING parameters]
+  worth_experimenting_flag: "raised when the gap between promised and delivered (planted score, live-vs-assumed line, control chart) drifts outside its band; pre-loads the likeliest parameter"
+
+anchor_runbooks:   # H15
+  form: "symptom -> checks (question ids) -> likely cause -> fix class"
+  fix_classes: {I: "input from Hussain (envelope, pin, ruling, sign-off)", D: "data (vendor, cache, quality)", R: "re-run / re-rule within existing rules", C: "code change (Claude Code)", G: "new ruling"}
+  vindication: "each runbook entry carries a vindication rate (did the suggested fix class resolve the symptom); low-vindication entries demote to 'possible cause'"
+  goal: "I, D, R resolvable from the page; C and G are the <= 20%"
+
+anchor_tester_scoring:   # MERGED from amos_tester_calibration_v1 — no longer a separate loop
+  verdict_ledger: "every promotion-judge verdict written at decision time with channels fired, evidence values, thresholds in force, batch id (unchanged)"
+  maturation: "a verdict is scored only after max(triple-penance horizon, family MinTRL forward count) — never early (M-R1, preserved verbatim)"
+  channel_scoring: "precision, recall, empirical coverage of every quoted interval, realised CUSUM run length, G3 predicted-vs-live calibration — computed on matured verdicts only; UNRESOLVABLE excluded and counted"
+  authority_ladder: "RED-trigger / AMBER-only / QUARANTINED; one step per phase at boundaries, shrunk toward initial; floors precision >= 0.5 with matured N >= 20 (M-R2/M-R3) — the same ladder H12 applies to harness suites"
+  allocator_scored: "slot decisions vindicated against the paper counterfactual of the best passed-over candidate (M-R7); consequences at boundaries only"
+  documentation_contract: "full candidate tables incl. losers, pins/parks with counterfactuals, hysteresis holds, near-misses, channel silences, stress margins, envelope/threshold versions — all written at decision time (unchanged)"
+  synthetic_first: "channels are vindicated immediately on planted and adversarial cases; real maturation confirms later; authority still moves only on matured evidence"
+
+anchor_adversarial_worlds:   # MERGED — the six classes become weekly planted worlds under the CORRECT lens
+  classes: [crisis replays (2008, 2020, 2022, flash-crash days), adverse-selection fills, liquidity evaporation, stop-hunt paths, correlation collapse (book-level), venue outage]
+  outputs: [stress margin per strategy per class (distance of each F28 dial from breach), tester stress accuracy (did channels alarm in the right order)]
+  rule: "a negative stress margin under the mildest class -> AMBER annotation on the scorecard row; never an automatic retire; stress margins never edit F28 (M-R4/M-R5 preserved)"
+
+anchor_glossary_updates:
+  retire: ["meta.verdict_ledger", "meta.channel_scoring", "meta.authority_ladder", "meta.adversarial"]
+  replace_with: ["health.tester_scoring — Tester calibration (alarm precision-recall & empirical coverage) inside the health checker", "health.adversarial — Adversarial scenario worlds under the CORRECT lens"]
+  note: "search terms carried over unchanged; the loop name 'tester calibration' is retired, its mechanisms are not"
+
+anchor_architecture_lens:   # canonical: health.architecture — Architecture conformance checking (reflexion model + governance traceability)
+  basis: "reflexion models compare a high-level intended architecture with a model extracted from the code and classify each dependency as convergent, divergent or absent (Murphy–Notkin–Sullivan 2001, grade A); architectural drift/erosion (Perry–Wolf) must be checked regularly because it cannot be prevented by construction; requirements traceability matrices; evolutionary-architecture fitness functions (grade B)"
+  sync_spec_to_code:   # "is the architecture in sync with the code pack?"
+    method: "reflexion model per loop: intended = spec nodes and edges (YAML) + glossary; source model = module/function graph extracted from the repo + test names; classify every mapping as CONVERGENT (spec node ↔ module ↔ test all present), DIVERGENT (code does something the spec does not say, or spec says something the code does not do), ABSENT (spec node with no module or no test)"
+    outputs: ["traceability matrix: spec node → module(s) → tests → register rows", "drift list with class and first-seen date", "the v21→v23 skew class: spec text that never landed as code, and code that never landed as spec"]
+    rule: "a DIVERGENT or ABSENT item on a money-moving or judge-path node is RED (freeze scoped to that loop); elsewhere AMBER with a runbook entry"
+  governance_conformance:   # "is the governance within the architecture followed?"
+    checks: ["every in-force register row has at least one enforcement point in code (a refusal, a pin, a test) — rows with none are GAPS", "every ruling id cited in code, spec or ledger exists in the register — citations of non-existent rulings are hallucinations (the R-EST-3 collision class)", "ledger addenda append-only; register edits only via addendum (mutation: in-place edit → caught)", "two-lane classification present on every decision path; a research-lane change occurring mid-phase is a violation", "single-writer map: exactly one producer per fact type in the code graph", "mandate anchors (long-only, no borrowed exposure, screen-on-touch, Sharia sign-off gate) have refusal tests that fire under mutation", "KC4 completeness: every path that runs a rule on data writes a registry row before it reads the answer"]
+    outputs: ["governance conformance table: ruling → enforcement point → test → last verified", "gap list (rows without enforcement) and orphan list (citations without rows)"]
+  workflow_optimisation:   # "what changes in governance and architecture would optimise the workflow?"
+    method: "from the latency ledger, attribute each unit of waiting to the rule or structure that caused it (boundary wait, sequential stage, per-strategy re-measurement, empty batch, missing input); rank by days lost; for each, classify the remedy under the first law — WAITING removable (propose) vs EVIDENCE (never propose)"
+    outputs: ["ranked proposals with expected days recovered, each tagged I (input) / R (re-rule within rules) / G (new ruling) / C (code); evidence-touching items listed as 'not proposable' with the law that forbids them"]
+    guard: "proposals never shorten held-out, maturation, MinTRL or gate thresholds; the lens may only propose re-timing, overlap, pooling, WIP and inputs (streamlining doctrine)"
+  blockers_register:   # "what are the blockers?"
+    method: "dependency graph of what is blocked on what: inputs owed (envelope, names, sign-offs), data (feeds, cache fields), vendor tiers, rulings pending, code acts pending; each with owner, cost to unblock, what it unlocks (the B1–B8 pattern generalised and kept live)"
+    outputs: ["blockers table ranked by value-unlocked ÷ cost, owner named, age tracked; a blocker older than one phase with no owner action is AMBER on the desk"]
+  architecture_goal:   # H19 — the benchmark the architecture is optimised against
+    form: "LEXICOGRAPHIC, never a weighted sum: (1) constraints — false-pass share <= alpha-derived cap, zero mandate incidents, evidence parameters untouched; (2) maximise matured alpha toward the capital milestone; (3) minimise cost; ties -> the simpler design"
+    ambiguity_test: "share of plausible goal weightings under which the best design changes (robust decision-making); if a weighted-sum goal is ever proposed and its ambiguity score exceeds 0.10, the checker refuses to optimise and asks for the goal to be ruled"
+    basis: "architecture MC (archsim.py, 300 seeds, fault injection): weighted-sum goals flipped the winning design 20% of the time and 'capital-first' selected a design that doubled false positives; the lexicographic order selected the same design under every weighting"
+    first_findings: ["data gate = single point of failure: 6%/phase outage costs 7% alpha and all incidents -> proposal: replica gate (fix class C, cost 20)", "two-lane cadence worth ~200 days of waiting over 24 phases", "aggressive WIP (double spawns) fails constraint (1) — never proposable"]
+  weakness_checks: [load-bearing assumptions (dependents x unmeasured-ness), single points of failure (chaos drill in sandbox), hidden coupling (fact-type fan-in, cycles, single-writer breaches via DSM), unguarded paths (data-to-money routes without refusal/pin/trial), bottleneck concentration (latency ledger), governance debt (pending rulings, orphan citations, ageing blockers)]
+  cadence: "sync and governance conformance on every commit (CI) and nightly; workflow optimisation, blockers, weakness checks and the architecture benchmark at each boundary"
+  surface: "Crew page → 'Architecture' card: drift count, governance gaps, top-3 workflow proposals, blockers ranked; each line with its runbook and fix class"
+  tooling_reuse: "sectiongraph.py (§-reference graph) for spec-side edges; the trial registry, register and ledgers for governance; the latency ledger for workflow — no fourth copy"
+
+anchor_double_loop:   # H20 — canonical: health.double_loop — Double-loop goal learning (Argyris)
+  goal_contract: "the goal as a versioned, ratified object: lexicographic priorities (H19), milestones (£100k; first real fill; living book; multi-user) each with its done-measure, transitions in progress (paper->live, single->multi) each with its gate; changed only by Hussain's ruling; every version dated"
+  attribution_rule: "every proposal, ruling, build act and page cites the goal line it serves; unattributable work is a VISION GAP — flagged, counted, never absorbed"
+  compounding_check: "an accepted change must move >= 1 milestone forward and none backward (ratified capabilities cannot regress); a change that helps the current stage but blocks a transition is flagged non-compounding before it lands"
+  vision_drift: "reflexion one level up — intended vision (goal contract) vs enacted vision (what the phase's work and spend actually served), classified convergent / divergent / absent"
+  triggers_for_asking_the_owner: ["architecture goal-ambiguity score rises above floor", "vision gaps accumulate (unattributable work > ruled share)", "a transition stalls for a full phase"]
+  form_of_the_ask: "one plain question on the desk with the evidence and a recommendation; the answer becomes the next goal version; the digest later reports what that goal change did (the same closed loop as pins and appetite)"
+  basis: "Argyris & Schön double-loop learning (grade A/B): single-loop corrects actions, double-loop revises the governing variables; without it a system optimises ever better toward a goal nobody re-examined"
+
+anchor_harmony_checker:   # H21 — canonical: health.harmony — Cross-loop hand-off integrity
+  watches_the_joints: ["Look -> Make: targeting rows become spawns within one batch", "Make -> Prove: passes become paper strategies within one tick", "Prove -> Look: matured verdicts reach the router at the next boundary (never before)", "Pay -> Prove: sign-offs and envelope lines are reflected in the scheduler the same day"]
+  reconciliation: "spawns = registry rows = paper strategies + rejections; targeting rows handed = data-gate verdicts received; verdicts issued = ledger entries"
+  light_nightly: [hand-off latencies vs measured deadlines, queue ages at each joint, ledger reconciliation counts]
+  heavy_weekly: "the harmony simulation (harmony3.py) re-run with live parameters: matured learning must still beat none, chasing must still be worse, coverage quota must still open families; a direction flip is a RED on the joint concerned"
+  freeze_scope: "a red freezes only the downstream hand-off of the failing joint, never the loops themselves"
+  basis: "three loops that fire each other need a checker that owns the joints; the end-to-end MC (harmony3.py) is its standing suite"
+
+anchor_scope_statement:
+  in_scope: [test every component on six lenses, detect stuck and hallucination, measure productivity and drift, check architecture sync and governance conformance, keep the goal clear with the owner, watch the joints between loops, REPORT all of it in plain words with a fix class, log every check]
+  out_of_scope_for_now: [appointing reviewers, declaring shadow phases, buy-vs-build decisions, making changes to any loop — the checker reports and proposes; it never edits]
+  gap_register_role: "a REPORTING surface: every gap the checkers find (incl. the operational ones — order idempotency, reconciliation, corporate actions, secrets, backups, bus factor, disconnects, clocks) is listed with size, owner and fix class; adoption is a separate act"
+
+anchor_report_record:   # H27 — every reported finding carries the locator the agent needs to fix it safely
+  purpose: "a finding without a locator is a complaint; with one it is a work order the agent can act on without breaking something else"
+  fields:
+    finding_id: "stable id; links to the harness ledger run, seed and inputs that produced it"
+    component: "canonical glossary label + component number (1–50) + loop"
+    lens: "which checker raised it (Correct / Alive / Grounded / Productive / Architecture / Double-loop / Harmony)"
+    symptom: "one plain sentence + the question id(s) from the bank that failed"
+    evidence: "the trace lines, ledger entries, planted-world outputs or control-chart points — with hashes"
+    locator:
+      files: "module path(s) and the exact functions/classes implicated, from the traceability matrix (spec node → module → tests)"
+      spec_node: "YAML anchor in the governing spec"
+      rulings_in_force: "register ids that constrain any fix here (a fix that contradicts one is not a fix)"
+      tests_that_pin_it: "the test names that must stay green, and the one(s) that must go from red to green"
+      dependents: "from the dependency graph: every module and fact type that reads this component's output — the blast radius"
+      lane: "measurement or research — decides whether a fix may land today or at the boundary"
+    likely_cause: "from the runbook, with its vindication rate"
+    fix_class: "I / D / R / C / G"
+    safe_change_envelope: "what may be touched (the implicated functions) and what may not (dependents' contracts, rulings, evidence parameters); parameters classified EVIDENCE are never in the envelope"
+    verification_required: "the exact checks that must pass after the fix: the failing test green, all pinning tests green, dependents' contract tests green, the full suite, raw git verification"
+    do_not: "known traps for this component (e.g. 'do not widen the register pattern', 'do not shrink the selection score', 'do not reuse the current held-out')"
+  root_cause_grouping:   # H28 + H30 — from workordersim.py and checker_v6_ext.py
+    rule: "findings from several checkers that share a lineage ORIGIN are grouped into ONE work order with every lens attached, keyed by the origin component; the agent fixes the origin first; dependents' findings auto-close on re-check"
+    basis: "without grouping, 142 of 285 fixes were duplicates and agent-days doubled (workordersim.py, 60 seeds)"
+  locator_freshness:
+    rule: "locators are generated at report time from the traceability matrix at the current commit (HEAD); an order whose locator predates the code it points to is BLOCKED: locator stale until regenerated"
+    basis: "30% stale locators raised reopens from 58 to 97 and agent-days by 12%"
+  verification_mode: "verification_required ALWAYS includes: failing test green, pinning tests green, dependents' contract tests green, full suite, raw git verification — verifying only the failing test is forbidden (5.5 escaped breaks per 24 weeks in simulation)"
+  work_in_progress: "at most 8 open work orders in the agent's queue; ordered by severity = lens weight x blast radius (dependents) x money-path flag; the rest wait visibly in the register"
+  agent_protocol: "the agent opens a finding, reads locator and dependents before any edit, changes only inside the safe envelope, one act per finding, runs verification_required, and closes the finding with the git evidence; a fix touching anything outside the envelope re-opens as a proposal (fix class G or C with review)"
+  source_of_truth: "locators are generated from the traceability matrix and the code dependency graph the Architecture checker already maintains — never hand-typed"
+  basis: "spectrum-based fault localisation and change-impact analysis (grade A/B); the estate's own rule that a reference must exist before it is cited"
+
+anchor_concurrency_rule:   # S-R5 (doctrine amendment) — concurrency by default, enforced by the checker
+  rule: "any two tasks with no data dependency (fact-type/lineage graph) run simultaneously; serialisation is allowed only where one task consumes the other's output, and the code cites the dependency"
+  checks:
+    serialised_without_dependency: "Alive/Productive — from trace timestamps + the dependency graph: task B started only after task A finished with no edge A->B -> work order, fix class C, both tasks and the missing edge named"
+    race: "Correct/Harmony — task B started before a task it depends on finished -> RED on the joint, fix class C"
+  applies_to: "every loop; first target the fabric's modules (sentinel, pre-screener, ladder, buckets, governor, router)"
+  dependency_graph_source: "MEASURED, never hand-declared: edges derived each tick from the truth layer's lineage records (which facts each task read and wrote); a declared edge with no lineage evidence is flagged; an observed read with no declared edge is added — concsim.py: a graph missing 30% of edges produced 2 false waste flags per tick and missed a third of races; an exact graph produced none"
+  measured: "concsim.py (200 seeds, 12-task loops): linear 36.4 per tick with 9 waste flags; naive parallel 4.7 with 11.8 races; dependency-aware 12.6 with 0 flags and 0 races"
+  basis: "Hussain's design intent (2026-09-04); the streamlining doctrine's overlap rule generalised from stages to tasks"
+
+anchor_learning_health:   # H32 — a report card for every learner in the estate
+  learners: [fabric attention index & router credits, bucket parameters (P-R33 thresholds), tier budget (R-CL-14), edge map regime weights, family conventions, tester channel authority, allocator slot-score weights, owner calibration (Train), goal contract versions]
+  questions_per_learner:
+    improving: "vindication metric trends up vs its no-learning counterfactual (shadow slice / singles twin / initial weights), on a control chart"
+    disciplined: "every update occurred at a boundary from matured inputs; any other update = chasing, RED"
+    not_overfitting: "planted-world score and live agreement move together; a widening gap = learned the test, AMBER then RED"
+    not_frozen: "weights moved when matured evidence crossed the update rule; unchanged for two phases with evidence pending = frozen, AMBER"
+    forgets_correctly: "forgetting rate vs the measured rotation of its inputs (P-R14 derivation), inside band"
+  cadence: "light nightly (discipline check on the day's updates); heavy at each boundary (trend, overfit, frozen, forgetting)"
+  surface: "Crew page -> each learner shows one word; the lesson card says in plain words whether the machine is getting smarter here and why"
+  basis: "learning was monitored by four checkers indirectly; nothing said per learner whether it learns well; Hussain's question 2026-09-04"
+
+anchor_recurrence_escalation:   # H33 — from symptoms to process
+  rule: "findings are counted by class over time on a control chart; a class recurring past its limit escalates the work order from 'fix this instance' to 'fix the process', with the process root named"
+  first_template: "the UNIFIED CHANGE TEMPLATE — every act must carry its spec node, ledger line, tests and register row together; enforced as a pre-commit refusal so 'code ahead of spec' becomes impossible rather than repeatedly caught"
+  other_examples: ["repeated stale locators -> matrix regeneration bound to the commit hook", "repeated chasing updates -> boundary check moved into the learner's write path", "repeated false alarms from one suite -> suite quarantined and its mutation recall re-measured"]
+  basis: "longitudinal drift analysis separates recurrent patterns from isolated anomalies (architecture-conformance literature); Hussain's question 2026-09-04"
+
+anchor_question_bank:
+  location: "APEX_HEALTH_CHECKER_DESIGN_AND_QUESTION_BANK_v1.md Part C — ~250 questions across 50 components tagged C/A/G/P plus system-level questions; each becomes a named test or monitor with an id"
+
+anchor_rulings:
+  H11: {value: "REVISED — tier by check cost: every checker light nightly + heavy weekly; SEVEN independent checkers (corrected from six after H21), one ledger", basis: "checkersim.py; tiering by lens cost 7x in undetected-fault damage; monolith coupling 5x false-freeze days"}
+  H12: {value: "freeze authority earned by mutation recall and false-alarm floor; else amber", basis: "a false red costs more than the bug; authority ladder pattern"}
+  H13: {value: "deterministic groundedness checks first; LLM extraction amber-only", basis: "a judge that can hallucinate cannot be a red trigger"}
+  H14: {value: "experiments counted, capped, dual-agreement, boundary-only, prediction-scored, suspendable; evidence parameters never sweepable", basis: "the lab must not become the overfitting machine the estate prevents; first law of streamlining"}
+  H15: {value: "runbook vindication rates", basis: "hand-written diagnoses can be wrong; measure them like everything else"}
+  H16: {value: "deadlines from measured first-phase distributions", basis: "invented deadlines are the fixed-margin mistake"}
+  H17: {value: "full groundedness on money/ruling outputs, sampled elsewhere", basis: "scale"}
+  H28: {value: "one work order per root cause; locator freshness at HEAD; full verification mandatory; WIP cap 8 with severity ordering", basis: "workordersim.py: dedup halves agent effort; stale locators nearly double reopens; failing-test-only verification leaks breaks"}
+  H33: {value: "recurrence escalation: recurring finding classes become process fixes, starting with the unified change template as a pre-commit refusal", basis: "catching the same error repeatedly is a process defect, not a series of incidents"}
+  H32: {value: "per-learner health: improving, disciplined, not overfitting, not frozen, forgets correctly", basis: "nine learners in the estate had no report card of their own"}
+  S-R5: {value: "concurrency by default; serialisation must cite a dependency; two checker questions (serialised-without-dependency, race)", basis: "design intent; a requirement not written down cannot be checked — now it is"}
+  H29: {value: "heavy-suite ROTATION: a random 1/7 of components receives its heavy checks every night (same weekly compute); share re-ruled from the measured evasive-fault rate", basis: "checker_v6_ext.py: faults that evade light probes waited a week (damage 69); rotation cut it to 46 and detection 3.4 -> 2.2 days; the residual is bounded by heavy compute, a dial not a defect"}
+  H30: {value: "work orders keyed by lineage ORIGIN, not component; origin fixed first, dependents' findings auto-close on re-check", basis: "cascading faults raised agent-days 76 -> 137; origin grouping recovered to 125 and damage 23 -> 14"}
+  H31: {value: "STORM MODE: estate-wide false-alarm budget per week (initial 3, re-ruled from measurement); over budget, freeze authority suspended (amber only) and any red requires corroboration by a second checker or a repeat", basis: "10% false-alarm storms produced 60 freeze days; storm mode cut them to 42 with no loss of detection"}
+  H27: {value: "every finding is a work order: component, lens, symptom, evidence, locator (files, spec node, rulings, pinning tests, dependents, lane), likely cause, fix class, safe-change envelope, verification required, do-nots", basis: "change-impact analysis; a fix must not break dependents or contradict a ruling"}
+  H21: {value: "seventh independent checker for cross-loop hand-offs, reconciliation and the live harmony re-run", basis: "joints are where loops silently desynchronise; nothing else owned them"}
+  H20: {value: "double-loop goal learning: goal contract, attribution rule, compounding check, vision drift, owner asks", basis: "Argyris; the architecture benchmark showed the goal can be ambiguous — this is the loop that clarifies it with the owner"}
+  H19: {value: "lexicographic architecture goal + goal-ambiguity test", basis: "archsim.py: weighted sums are gameable by re-weighting (ambiguity 0.20); ordered priorities are not"}
+  H18: {value: "ARCHITECTURE lens — reflexion-model sync spec↔code↔tests, governance conformance (enforcement points, orphan citations, append-only, two-lane, single-writer, mandate refusals, KC4 completeness), first-law-guarded workflow proposals, live blockers register", basis: "architecture drift cannot be prevented by construction and must be checked regularly (Murphy–Notkin–Sullivan; Perry–Wolf, grade A); the v21→v23 skew and the R-EST-3 id collision were both this lens's failures happening before the lens existed"}
+
+anchor_build_order:   # steps 1–9 original; 10–14 adopted verbatim from Claude Code's review (2026-09-04) so fold-ins never drop them
+  - "1 harness ledger + per-component result schema (attestation first)"
+  - "2 CORRECT lens for all 50 (design_sims as standing worlds)"
+  - "3 ALIVE lens (heartbeats, measured deadlines, queue ages, repeat detector) — PRECONDITION: capability_inventory --check on adaptive_apex/runtime/component_health.py and source_health.py: wire them or record why not; no fourth copy"
+  - "4 GROUNDED lens (deterministic record checks; lineage locator)"
+  - "5 PRODUCTIVE lens (control charts, constraint finder from the latency ledger)"
+  - "6 component lab on the Crew page (check / try / experiment) + runbooks with one-tap I/D/R actions"
+  - "7 harness self-test (mutation recall, false-alarm ledger, quarantine) — the checker gets checked before it gets authority"
+  - "8 tester scoring (verdict maturation, channel precision/recall, authority ladder) and adversarial worlds — merged from the retired calibration loop; nothing here shortens maturation"
+  - "9 ARCHITECTURE lens: traceability matrix + reflexion drift on every commit; governance conformance table; workflow proposals and blockers at boundaries; Architecture card"
+  - "10 Concurrency checks (S-R5): the measured dependency graph derived per tick from lineage records, built once and shared with H30 origin grouping and the locator's dependents field (no fourth copy); then the serialised-without-dependency and race questions, first targeting the fabric's modules"
+  - "11 HARMONY checker (H21): joint watches, nightly reconciliation counts, weekly harmony re-run with live parameters; the S-R5 race check re-homes its joint-level REDs here once this checker exists"
+  - "12 Double-loop checker (H20): goal contract (blocked on Hussain's ratified milestone formulation — fix class I), attribution rule, compounding check, vision drift, owner asks"
+  - "13 Learning health (H32): per-learner report cards; needs matured channel scoring from step 8, control charts from step 5, and the boundary cadence"
+  - "14 Recurrence escalation (H33): finding-class control charts over the work-order stream (needs the history steps 1–13 produce); its first template — the unified change template as a pre-commit refusal — lands with step 9's commit hook"

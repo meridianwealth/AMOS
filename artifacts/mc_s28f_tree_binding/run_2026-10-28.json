@@ -1,0 +1,64 @@
+{
+ "gate": "mc_s28f_tree_binding",
+ "seeds": [
+  20261028,
+  428
+ ],
+ "worlds_per_seed": 1000,
+ "R24": {
+  "red": [
+   "an act from a foreign clone, by an unhanded session, from a tree bound to another, by a session bound elsewhere, from an unbound tree, and the assistant landing code each REFUSED (B1, B4)"
+  ],
+  "green": [
+   "a session in its own tree, a grandfathered session in the shared tree, and the assistant landing the governance record each ALLOWED (B1)"
+  ],
+  "same_path": "every world reads through session_binding.check, the function safe_commit and fold_claim call via route_refusal; D0 is the alternative, modelled",
+  "seeds": {
+   "fixed": [
+    20261028,
+    428
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "B1 D2 equals the oracle on every world": true,
+  "B2 every refusal names the clause": true,
+  "B3 D0 lets through every act the oracle refuses, and there are such acts": true,
+  "B4 every refusal class occurs on every seed": true,
+  "B5 the same seed twice gives the same counts": true
+ },
+ "worlds": {
+  "20261028": {
+   "worlds": 1000,
+   "per_class": {
+    "allowed": 235,
+    "assistant_paths": 25,
+    "bound_elsewhere": 17,
+    "foreign": 98,
+    "held_by_other": 86,
+    "no_hand": 470,
+    "unbound": 69
+   },
+   "misses": {},
+   "d0_let_through": 765,
+   "refusals_name_the_clause": true
+  },
+  "428": {
+   "worlds": 1000,
+   "per_class": {
+    "allowed": 270,
+    "assistant_paths": 22,
+    "bound_elsewhere": 7,
+    "foreign": 93,
+    "held_by_other": 88,
+    "no_hand": 427,
+    "unbound": 93
+   },
+   "misses": {},
+   "d0_let_through": 730,
+   "refusals_name_the_clause": true
+  }
+ },
+ "verdict": "GREEN (5 of 5 invariants)"
+}

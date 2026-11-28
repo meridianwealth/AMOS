@@ -1,0 +1,282 @@
+{
+ "SPY": {
+  "desc": "ARCA",
+  "days": 499,
+  "first": "2024-11-08",
+  "last": "2026-11-05",
+  "mdAvailability": "S",
+  "close_gap_med": 0.0,
+  "high_gap_med": 0.0,
+  "low_gap_med": 0.0,
+  "high_gap_p95": 0.0,
+  "low_gap_p95": 0.2,
+  "range_ratio_med": 1.0,
+  "zero_range_vendor": 0,
+  "rules": {
+   "close: 20-day high": "0/93",
+   "close: three down": "0/38",
+   "range: bottom fifth": "0/64",
+   "range: mean + 1.5 ATR": "0/130",
+   "range: narrowest of 7": "4/51"
+  }
+ },
+ "AAPL": {
+  "desc": "NASDAQ",
+  "days": 499,
+  "first": "2024-11-08",
+  "last": "2026-11-05",
+  "mdAvailability": "S",
+  "close_gap_med": 0.0,
+  "high_gap_med": 0.0,
+  "low_gap_med": 0.0,
+  "high_gap_p95": 0.3,
+  "low_gap_p95": 0.3,
+  "range_ratio_med": 1.0,
+  "zero_range_vendor": 0,
+  "rules": {
+   "close: 20-day high": "0/84",
+   "close: three down": "0/50",
+   "range: bottom fifth": "0/77",
+   "range: mean + 1.5 ATR": "0/132",
+   "range: narrowest of 7": "1/40"
+  }
+ },
+ "MSFT": {
+  "desc": "NASDAQ",
+  "days": 499,
+  "first": "2024-11-08",
+  "last": "2026-11-05",
+  "mdAvailability": "S",
+  "close_gap_med": 0.0,
+  "high_gap_med": 0.0,
+  "low_gap_med": 0.0,
+  "high_gap_p95": 0.2,
+  "low_gap_p95": 0.2,
+  "range_ratio_med": 1.0,
+  "zero_range_vendor": 0,
+  "rules": {
+   "close: 20-day high": "0/68",
+   "close: three down": "0/50",
+   "range: bottom fifth": "0/83",
+   "range: mean + 1.5 ATR": "0/103",
+   "range: narrowest of 7": "1/25"
+  }
+ },
+ "AMD": {
+  "desc": "NASDAQ",
+  "days": 499,
+  "first": "2024-11-08",
+  "last": "2026-11-05",
+  "mdAvailability": "S",
+  "close_gap_med": 0.0,
+  "high_gap_med": 0.0,
+  "low_gap_med": 0.0,
+  "high_gap_p95": 0.0,
+  "low_gap_p95": 0.5,
+  "range_ratio_med": 1.0,
+  "zero_range_vendor": 0,
+  "rules": {
+   "close: 20-day high": "0/85",
+   "close: three down": "0/45",
+   "range: bottom fifth": "0/82",
+   "range: mean + 1.5 ATR": "0/146",
+   "range: narrowest of 7": "0/41"
+  }
+ },
+ "JPM": {
+  "desc": "NYSE",
+  "days": 499,
+  "first": "2024-11-08",
+  "last": "2026-11-05",
+  "mdAvailability": "S",
+  "close_gap_med": 0.0,
+  "high_gap_med": 0.0,
+  "low_gap_med": 0.0,
+  "high_gap_p95": 0.0,
+  "low_gap_p95": 0.3,
+  "range_ratio_med": 1.0,
+  "zero_range_vendor": 0,
+  "rules": {
+   "close: 20-day high": "0/84",
+   "close: three down": "0/31",
+   "range: bottom fifth": "1/84",
+   "range: mean + 1.5 ATR": "0/110",
+   "range: narrowest of 7": "0/39"
+  }
+ },
+ "XOM": {
+  "desc": "NYSE",
+  "days": 500,
+  "first": "2024-11-07",
+  "last": "2026-11-05",
+  "mdAvailability": "S",
+  "close_gap_med": 0.0,
+  "high_gap_med": 0.0,
+  "low_gap_med": 0.0,
+  "high_gap_p95": 0.5,
+  "low_gap_p95": 0.5,
+  "range_ratio_med": 1.0,
+  "zero_range_vendor": 0,
+  "rules": {
+   "close: 20-day high": "0/86",
+   "close: three down": "0/41",
+   "range: bottom fifth": "0/87",
+   "range: mean + 1.5 ATR": "0/120",
+   "range: narrowest of 7": "0/35"
+  }
+ },
+ "KO": {
+  "desc": "NYSE",
+  "days": 499,
+  "first": "2024-11-08",
+  "last": "2026-11-05",
+  "mdAvailability": "S",
+  "close_gap_med": 0.0,
+  "high_gap_med": 0.0,
+  "low_gap_med": 0.0,
+  "high_gap_p95": 0.0,
+  "low_gap_p95": 1.4,
+  "range_ratio_med": 1.0,
+  "zero_range_vendor": 0,
+  "rules": {
+   "close: 20-day high": "0/67",
+   "close: three down": "0/47",
+   "range: bottom fifth": "0/104",
+   "range: mean + 1.5 ATR": "0/103",
+   "range: narrowest of 7": "0/34"
+  }
+ },
+ "MCK": {
+  "absent": "no vendor file"
+ },
+ "PSO": {
+  "absent": "no vendor file"
+ },
+ "CHRW": {
+  "desc": "NASDAQ",
+  "days": 499,
+  "first": "2024-11-08",
+  "last": "2026-11-05",
+  "mdAvailability": "S",
+  "close_gap_med": 0.0,
+  "high_gap_med": 0.0,
+  "low_gap_med": 0.0,
+  "high_gap_p95": 0.0,
+  "low_gap_p95": 1.0,
+  "range_ratio_med": 1.0,
+  "zero_range_vendor": 0,
+  "rules": {
+   "close: 20-day high": "0/74",
+   "close: three down": "0/52",
+   "range: bottom fifth": "1/92",
+   "range: mean + 1.5 ATR": "0/126",
+   "range: narrowest of 7": "1/31"
+  }
+ },
+ "SONY": {
+  "desc": "NYSE",
+  "days": 499,
+  "first": "2024-11-08",
+  "last": "2026-11-05",
+  "mdAvailability": "S",
+  "close_gap_med": 0.0,
+  "high_gap_med": 2.24,
+  "low_gap_med": 2.26,
+  "high_gap_p95": 82.8,
+  "low_gap_p95": 82.0,
+  "range_ratio_med": 0.991,
+  "zero_range_vendor": 0,
+  "rules": {
+   "close: 20-day high": "1/49",
+   "close: three down": "0/59",
+   "range: bottom fifth": "4/100",
+   "range: mean + 1.5 ATR": "0/113",
+   "range: narrowest of 7": "2/36"
+  }
+ },
+ "UL": {
+  "desc": "NYSE",
+  "days": 500,
+  "first": "2024-11-07",
+  "last": "2026-11-05",
+  "mdAvailability": "S",
+  "close_gap_med": 636.23,
+  "high_gap_med": 636.25,
+  "low_gap_med": 634.95,
+  "high_gap_p95": 637.5,
+  "low_gap_p95": 637.4,
+  "range_ratio_med": 0.945,
+  "zero_range_vendor": 0,
+  "rules": {
+   "close: 20-day high": "1/54",
+   "close: three down": "0/60",
+   "range: bottom fifth": "3/102",
+   "range: mean + 1.5 ATR": "16/103",
+   "range: narrowest of 7": "2/22"
+  }
+ },
+ "AZN": {
+  "desc": "NYSE",
+  "days": 192,
+  "first": "2026-02-03",
+  "last": "2026-11-05",
+  "mdAvailability": "S",
+  "close_gap_med": 0.0,
+  "high_gap_med": 0.0,
+  "low_gap_med": 0.0,
+  "high_gap_p95": 0.3,
+  "low_gap_p95": 0.3,
+  "range_ratio_med": 1.0,
+  "zero_range_vendor": 0,
+  "rules": {
+   "close: 20-day high": "0/13",
+   "close: three down": "0/26",
+   "range: bottom fifth": "0/39",
+   "range: mean + 1.5 ATR": "0/29",
+   "range: narrowest of 7": "1/15"
+  }
+ },
+ "TCEHY": {
+  "desc": "PINK",
+  "days": 499,
+  "first": "2024-11-08",
+  "last": "2026-11-05",
+  "mdAvailability": "S",
+  "close_gap_med": 34.07,
+  "high_gap_med": 48.37,
+  "low_gap_med": 56.93,
+  "high_gap_p95": 247.5,
+  "low_gap_p95": 297.0,
+  "range_ratio_med": 0.0,
+  "zero_range_vendor": 378,
+  "rules": {
+   "close: 20-day high": "22/54",
+   "close: three down": "36/52",
+   "range: bottom fifth": "66/92",
+   "range: mean + 1.5 ATR": "35/108",
+   "range: narrowest of 7": "36/33"
+  }
+ },
+ "pooled": {
+  "range: narrowest of 7": {
+   "differ": 48,
+   "broker_entry_days": 402
+  },
+  "range: bottom fifth": {
+   "differ": 75,
+   "broker_entry_days": 1006
+  },
+  "close: 20-day high": {
+   "differ": 24,
+   "broker_entry_days": 811
+  },
+  "close: three down": {
+   "differ": 36,
+   "broker_entry_days": 551
+  },
+  "range: mean + 1.5 ATR": {
+   "differ": 51,
+   "broker_entry_days": 1323
+  }
+ }
+}

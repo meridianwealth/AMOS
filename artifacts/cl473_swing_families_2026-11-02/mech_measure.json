@@ -1,0 +1,940 @@
+{
+ "SPY.US": {
+  "rsi2_trend": {
+   "trades_yr": 4.6,
+   "mean_hold": 3.2,
+   "time_in": 0.058,
+   "phi": {
+    "rsi_reversion": 0.101,
+    "stretch_reversion": 0.27,
+    "stoch_rsi": 0.189
+   }
+  },
+  "cum_rsi2": {
+   "trades_yr": 8.3,
+   "mean_hold": 3.5,
+   "time_in": 0.116,
+   "phi": {
+    "rsi_reversion": 0.063,
+    "stretch_reversion": 0.245,
+    "stoch_rsi": 0.244
+   }
+  },
+  "double_seven": {
+   "trades_yr": 10.1,
+   "mean_hold": 7.5,
+   "time_in": 0.302,
+   "phi": {
+    "rsi_reversion": 0.058,
+    "stretch_reversion": 0.305,
+    "stoch_rsi": 0.356
+   }
+  },
+  "pct_b": {
+   "trades_yr": 7.9,
+   "mean_hold": 3.6,
+   "time_in": 0.112,
+   "phi": {
+    "rsi_reversion": 0.086,
+    "stretch_reversion": 0.238,
+    "stoch_rsi": 0.26
+   }
+  },
+  "td_setup": {
+   "trades_yr": 1.7,
+   "mean_hold": 5.0,
+   "time_in": 0.035,
+   "phi": {
+    "rsi_reversion": 0.217,
+    "stretch_reversion": 0.324,
+    "stoch_rsi": 0.151
+   }
+  },
+  "ibs": {
+   "trades_yr": 27.8,
+   "mean_hold": 3.3,
+   "time_in": 0.364,
+   "phi": {
+    "rsi_reversion": 0.104,
+    "stretch_reversion": 0.178,
+    "stoch_rsi": 0.198
+   }
+  },
+  "_anchors": {
+   "rsi_reversion": {
+    "trades_yr": 2.5,
+    "mean_hold": 30.3,
+    "time_in": 0.298
+   },
+   "stretch_reversion": {
+    "trades_yr": 5.0,
+    "mean_hold": 9.3,
+    "time_in": 0.186
+   },
+   "stoch_rsi": {
+    "trades_yr": 8.8,
+    "mean_hold": 14.5,
+    "time_in": 0.506
+   }
+  }
+ },
+ "QQQ.US": {
+  "rsi2_trend": {
+   "trades_yr": 4.4,
+   "mean_hold": 3.5,
+   "time_in": 0.062,
+   "phi": {
+    "rsi_reversion": 0.042,
+    "stretch_reversion": 0.2,
+    "stoch_rsi": 0.203
+   }
+  },
+  "cum_rsi2": {
+   "trades_yr": 8.3,
+   "mean_hold": 4.0,
+   "time_in": 0.132,
+   "phi": {
+    "rsi_reversion": 0.036,
+    "stretch_reversion": 0.24,
+    "stoch_rsi": 0.294
+   }
+  },
+  "double_seven": {
+   "trades_yr": 10.5,
+   "mean_hold": 7.5,
+   "time_in": 0.311,
+   "phi": {
+    "rsi_reversion": 0.003,
+    "stretch_reversion": 0.289,
+    "stoch_rsi": 0.363
+   }
+  },
+  "pct_b": {
+   "trades_yr": 8.3,
+   "mean_hold": 3.6,
+   "time_in": 0.118,
+   "phi": {
+    "rsi_reversion": 0.027,
+    "stretch_reversion": 0.24,
+    "stoch_rsi": 0.272
+   }
+  },
+  "td_setup": {
+   "trades_yr": 2.0,
+   "mean_hold": 5.0,
+   "time_in": 0.04,
+   "phi": {
+    "rsi_reversion": 0.188,
+    "stretch_reversion": 0.325,
+    "stoch_rsi": 0.147
+   }
+  },
+  "ibs": {
+   "trades_yr": 28.8,
+   "mean_hold": 3.0,
+   "time_in": 0.348,
+   "phi": {
+    "rsi_reversion": 0.123,
+    "stretch_reversion": 0.234,
+    "stoch_rsi": 0.125
+   }
+  },
+  "_anchors": {
+   "rsi_reversion": {
+    "trades_yr": 2.6,
+    "mean_hold": 28.6,
+    "time_in": 0.291
+   },
+   "stretch_reversion": {
+    "trades_yr": 4.2,
+    "mean_hold": 11.7,
+    "time_in": 0.196
+   },
+   "stoch_rsi": {
+    "trades_yr": 9.0,
+    "mean_hold": 14.2,
+    "time_in": 0.505
+   }
+  }
+ },
+ "AAPL.US": {
+  "rsi2_trend": {
+   "trades_yr": 4.4,
+   "mean_hold": 4.3,
+   "time_in": 0.075,
+   "phi": {
+    "rsi_reversion": 0.074,
+    "stretch_reversion": 0.213,
+    "stoch_rsi": 0.244
+   }
+  },
+  "cum_rsi2": {
+   "trades_yr": 8.8,
+   "mean_hold": 4.5,
+   "time_in": 0.156,
+   "phi": {
+    "rsi_reversion": 0.033,
+    "stretch_reversion": 0.172,
+    "stoch_rsi": 0.312
+   }
+  },
+  "double_seven": {
+   "trades_yr": 8.9,
+   "mean_hold": 9.2,
+   "time_in": 0.325,
+   "phi": {
+    "rsi_reversion": 0.105,
+    "stretch_reversion": 0.286,
+    "stoch_rsi": 0.431
+   }
+  },
+  "pct_b": {
+   "trades_yr": 8.2,
+   "mean_hold": 4.3,
+   "time_in": 0.139,
+   "phi": {
+    "rsi_reversion": 0.074,
+    "stretch_reversion": 0.182,
+    "stoch_rsi": 0.299
+   }
+  },
+  "td_setup": {
+   "trades_yr": 2.4,
+   "mean_hold": 5.0,
+   "time_in": 0.047,
+   "phi": {
+    "rsi_reversion": 0.21,
+    "stretch_reversion": 0.326,
+    "stoch_rsi": 0.197
+   }
+  },
+  "ibs": {
+   "trades_yr": 29.8,
+   "mean_hold": 3.7,
+   "time_in": 0.435,
+   "phi": {
+    "rsi_reversion": 0.036,
+    "stretch_reversion": 0.085,
+    "stoch_rsi": 0.138
+   }
+  },
+  "_anchors": {
+   "rsi_reversion": {
+    "trades_yr": 3.1,
+    "mean_hold": 29.7,
+    "time_in": 0.368
+   },
+   "stretch_reversion": {
+    "trades_yr": 3.9,
+    "mean_hold": 14.3,
+    "time_in": 0.218
+   },
+   "stoch_rsi": {
+    "trades_yr": 8.5,
+    "mean_hold": 14.2,
+    "time_in": 0.48
+   }
+  }
+ },
+ "MSFT.US": {
+  "rsi2_trend": {
+   "trades_yr": 3.5,
+   "mean_hold": 3.5,
+   "time_in": 0.048,
+   "phi": {
+    "rsi_reversion": 0.007,
+    "stretch_reversion": 0.166,
+    "stoch_rsi": 0.188
+   }
+  },
+  "cum_rsi2": {
+   "trades_yr": 7.9,
+   "mean_hold": 3.7,
+   "time_in": 0.114,
+   "phi": {
+    "rsi_reversion": 0.024,
+    "stretch_reversion": 0.176,
+    "stoch_rsi": 0.241
+   }
+  },
+  "double_seven": {
+   "trades_yr": 10.5,
+   "mean_hold": 7.4,
+   "time_in": 0.307,
+   "phi": {
+    "rsi_reversion": 0.089,
+    "stretch_reversion": 0.256,
+    "stoch_rsi": 0.384
+   }
+  },
+  "pct_b": {
+   "trades_yr": 7.9,
+   "mean_hold": 3.7,
+   "time_in": 0.116,
+   "phi": {
+    "rsi_reversion": 0.016,
+    "stretch_reversion": 0.141,
+    "stoch_rsi": 0.235
+   }
+  },
+  "td_setup": {
+   "trades_yr": 1.8,
+   "mean_hold": 5.0,
+   "time_in": 0.036,
+   "phi": {
+    "rsi_reversion": 0.177,
+    "stretch_reversion": 0.249,
+    "stoch_rsi": 0.161
+   }
+  },
+  "ibs": {
+   "trades_yr": 30.2,
+   "mean_hold": 3.3,
+   "time_in": 0.398,
+   "phi": {
+    "rsi_reversion": 0.047,
+    "stretch_reversion": 0.129,
+    "stoch_rsi": 0.15
+   }
+  },
+  "_anchors": {
+   "rsi_reversion": {
+    "trades_yr": 2.5,
+    "mean_hold": 36.9,
+    "time_in": 0.363
+   },
+   "stretch_reversion": {
+    "trades_yr": 4.6,
+    "mean_hold": 9.3,
+    "time_in": 0.17
+   },
+   "stoch_rsi": {
+    "trades_yr": 9.6,
+    "mean_hold": 12.5,
+    "time_in": 0.477
+   }
+  }
+ },
+ "XOM.US": {
+  "rsi2_trend": {
+   "trades_yr": 3.1,
+   "mean_hold": 3.4,
+   "time_in": 0.043,
+   "phi": {
+    "rsi_reversion": -0.005,
+    "stretch_reversion": 0.181,
+    "stoch_rsi": 0.171
+   }
+  },
+  "cum_rsi2": {
+   "trades_yr": 6.1,
+   "mean_hold": 4.7,
+   "time_in": 0.114,
+   "phi": {
+    "rsi_reversion": -0.039,
+    "stretch_reversion": 0.223,
+    "stoch_rsi": 0.272
+   }
+  },
+  "double_seven": {
+   "trades_yr": 8.7,
+   "mean_hold": 7.6,
+   "time_in": 0.262,
+   "phi": {
+    "rsi_reversion": -0.012,
+    "stretch_reversion": 0.246,
+    "stoch_rsi": 0.314
+   }
+  },
+  "pct_b": {
+   "trades_yr": 5.9,
+   "mean_hold": 4.6,
+   "time_in": 0.107,
+   "phi": {
+    "rsi_reversion": -0.017,
+    "stretch_reversion": 0.207,
+    "stoch_rsi": 0.242
+   }
+  },
+  "td_setup": {
+   "trades_yr": 2.3,
+   "mean_hold": 5.0,
+   "time_in": 0.045,
+   "phi": {
+    "rsi_reversion": 0.208,
+    "stretch_reversion": 0.318,
+    "stoch_rsi": 0.169
+   }
+  },
+  "ibs": {
+   "trades_yr": 29.8,
+   "mean_hold": 4.0,
+   "time_in": 0.47,
+   "phi": {
+    "rsi_reversion": 0.051,
+    "stretch_reversion": 0.119,
+    "stoch_rsi": 0.106
+   }
+  },
+  "_anchors": {
+   "rsi_reversion": {
+    "trades_yr": 2.6,
+    "mean_hold": 43.0,
+    "time_in": 0.438
+   },
+   "stretch_reversion": {
+    "trades_yr": 4.7,
+    "mean_hold": 13.2,
+    "time_in": 0.245
+   },
+   "stoch_rsi": {
+    "trades_yr": 10.0,
+    "mean_hold": 12.8,
+    "time_in": 0.508
+   }
+  }
+ },
+ "GLD.US": {
+  "rsi2_trend": {
+   "trades_yr": 3.3,
+   "mean_hold": 4.2,
+   "time_in": 0.056,
+   "phi": {
+    "rsi_reversion": 0.04,
+    "stretch_reversion": 0.227,
+    "stoch_rsi": 0.199
+   }
+  },
+  "cum_rsi2": {
+   "trades_yr": 6.6,
+   "mean_hold": 5.1,
+   "time_in": 0.134,
+   "phi": {
+    "rsi_reversion": 0.035,
+    "stretch_reversion": 0.164,
+    "stoch_rsi": 0.227
+   }
+  },
+  "double_seven": {
+   "trades_yr": 9.1,
+   "mean_hold": 8.1,
+   "time_in": 0.293,
+   "phi": {
+    "rsi_reversion": -0.015,
+    "stretch_reversion": 0.178,
+    "stoch_rsi": 0.335
+   }
+  },
+  "pct_b": {
+   "trades_yr": 6.7,
+   "mean_hold": 4.7,
+   "time_in": 0.125,
+   "phi": {
+    "rsi_reversion": 0.028,
+    "stretch_reversion": 0.21,
+    "stoch_rsi": 0.251
+   }
+  },
+  "td_setup": {
+   "trades_yr": 2.8,
+   "mean_hold": 5.0,
+   "time_in": 0.055,
+   "phi": {
+    "rsi_reversion": 0.224,
+    "stretch_reversion": 0.27,
+    "stoch_rsi": 0.171
+   }
+  },
+  "ibs": {
+   "trades_yr": 24.3,
+   "mean_hold": 4.7,
+   "time_in": 0.455,
+   "phi": {
+    "rsi_reversion": 0.213,
+    "stretch_reversion": 0.211,
+    "stoch_rsi": 0.097
+   }
+  },
+  "_anchors": {
+   "rsi_reversion": {
+    "trades_yr": 2.8,
+    "mean_hold": 36.3,
+    "time_in": 0.409
+   },
+   "stretch_reversion": {
+    "trades_yr": 4.4,
+    "mean_hold": 13.3,
+    "time_in": 0.232
+   },
+   "stoch_rsi": {
+    "trades_yr": 9.3,
+    "mean_hold": 13.6,
+    "time_in": 0.499
+   }
+  }
+ },
+ "EFA.US": {
+  "rsi2_trend": {
+   "trades_yr": 4.1,
+   "mean_hold": 3.3,
+   "time_in": 0.054,
+   "phi": {
+    "rsi_reversion": 0.061,
+    "stretch_reversion": 0.212,
+    "stoch_rsi": 0.185
+   }
+  },
+  "cum_rsi2": {
+   "trades_yr": 8.2,
+   "mean_hold": 3.9,
+   "time_in": 0.127,
+   "phi": {
+    "rsi_reversion": 0.026,
+    "stretch_reversion": 0.242,
+    "stoch_rsi": 0.26
+   }
+  },
+  "double_seven": {
+   "trades_yr": 9.4,
+   "mean_hold": 8.2,
+   "time_in": 0.306,
+   "phi": {
+    "rsi_reversion": -0.005,
+    "stretch_reversion": 0.271,
+    "stoch_rsi": 0.316
+   }
+  },
+  "pct_b": {
+   "trades_yr": 6.8,
+   "mean_hold": 4.2,
+   "time_in": 0.113,
+   "phi": {
+    "rsi_reversion": 0.045,
+    "stretch_reversion": 0.239,
+    "stoch_rsi": 0.223
+   }
+  },
+  "td_setup": {
+   "trades_yr": 2.5,
+   "mean_hold": 5.0,
+   "time_in": 0.049,
+   "phi": {
+    "rsi_reversion": 0.243,
+    "stretch_reversion": 0.35,
+    "stoch_rsi": 0.198
+   }
+  },
+  "ibs": {
+   "trades_yr": 30.5,
+   "mean_hold": 3.2,
+   "time_in": 0.393,
+   "phi": {
+    "rsi_reversion": 0.088,
+    "stretch_reversion": 0.143,
+    "stoch_rsi": 0.099
+   }
+  },
+  "_anchors": {
+   "rsi_reversion": {
+    "trades_yr": 2.7,
+    "mean_hold": 29.6,
+    "time_in": 0.312
+   },
+   "stretch_reversion": {
+    "trades_yr": 5.2,
+    "mean_hold": 11.3,
+    "time_in": 0.235
+   },
+   "stoch_rsi": {
+    "trades_yr": 9.4,
+    "mean_hold": 13.7,
+    "time_in": 0.513
+   }
+  }
+ },
+ "BTC-USD.CC": {
+  "rsi2_trend": {
+   "trades_yr": 4.8,
+   "mean_hold": 3.4,
+   "time_in": 0.044,
+   "phi": {
+    "rsi_reversion": 0.021,
+    "stretch_reversion": 0.154,
+    "stoch_rsi": 0.158
+   }
+  },
+  "cum_rsi2": {
+   "trades_yr": 10.0,
+   "mean_hold": 4.1,
+   "time_in": 0.113,
+   "phi": {
+    "rsi_reversion": -0.033,
+    "stretch_reversion": 0.161,
+    "stoch_rsi": 0.235
+   }
+  },
+  "double_seven": {
+   "trades_yr": 10.8,
+   "mean_hold": 9.0,
+   "time_in": 0.265,
+   "phi": {
+    "rsi_reversion": -0.091,
+    "stretch_reversion": 0.177,
+    "stoch_rsi": 0.309
+   }
+  },
+  "pct_b": {
+   "trades_yr": 9.3,
+   "mean_hold": 4.2,
+   "time_in": 0.107,
+   "phi": {
+    "rsi_reversion": -0.028,
+    "stretch_reversion": 0.138,
+    "stoch_rsi": 0.187
+   }
+  },
+  "td_setup": {
+   "trades_yr": 4.4,
+   "mean_hold": 5.0,
+   "time_in": 0.06,
+   "phi": {
+    "rsi_reversion": 0.156,
+    "stretch_reversion": 0.274,
+    "stoch_rsi": 0.164
+   }
+  },
+  "ibs": {
+   "trades_yr": 38.1,
+   "mean_hold": 3.9,
+   "time_in": 0.404,
+   "phi": {
+    "rsi_reversion": 0.185,
+    "stretch_reversion": 0.147,
+    "stoch_rsi": 0.112
+   }
+  },
+  "_anchors": {
+   "rsi_reversion": {
+    "trades_yr": 3.9,
+    "mean_hold": 41.7,
+    "time_in": 0.44
+   },
+   "stretch_reversion": {
+    "trades_yr": 7.0,
+    "mean_hold": 13.6,
+    "time_in": 0.263
+   },
+   "stoch_rsi": {
+    "trades_yr": 13.1,
+    "mean_hold": 13.9,
+    "time_in": 0.499
+   }
+  }
+ },
+ "ETH-USD.CC": {
+  "rsi2_trend": {
+   "trades_yr": 3.9,
+   "mean_hold": 3.7,
+   "time_in": 0.039,
+   "phi": {
+    "rsi_reversion": 0.057,
+    "stretch_reversion": 0.151,
+    "stoch_rsi": 0.114
+   }
+  },
+  "cum_rsi2": {
+   "trades_yr": 8.5,
+   "mean_hold": 4.3,
+   "time_in": 0.1,
+   "phi": {
+    "rsi_reversion": 0.019,
+    "stretch_reversion": 0.181,
+    "stoch_rsi": 0.189
+   }
+  },
+  "double_seven": {
+   "trades_yr": 10.4,
+   "mean_hold": 9.6,
+   "time_in": 0.272,
+   "phi": {
+    "rsi_reversion": 0.076,
+    "stretch_reversion": 0.228,
+    "stoch_rsi": 0.277
+   }
+  },
+  "pct_b": {
+   "trades_yr": 8.0,
+   "mean_hold": 4.3,
+   "time_in": 0.094,
+   "phi": {
+    "rsi_reversion": 0.043,
+    "stretch_reversion": 0.164,
+    "stoch_rsi": 0.163
+   }
+  },
+  "td_setup": {
+   "trades_yr": 3.9,
+   "mean_hold": 5.0,
+   "time_in": 0.053,
+   "phi": {
+    "rsi_reversion": 0.201,
+    "stretch_reversion": 0.238,
+    "stoch_rsi": 0.184
+   }
+  },
+  "ibs": {
+   "trades_yr": 36.3,
+   "mean_hold": 4.3,
+   "time_in": 0.423,
+   "phi": {
+    "rsi_reversion": 0.129,
+    "stretch_reversion": 0.137,
+    "stoch_rsi": 0.111
+   }
+  },
+  "_anchors": {
+   "rsi_reversion": {
+    "trades_yr": 4.4,
+    "mean_hold": 36.1,
+    "time_in": 0.433
+   },
+   "stretch_reversion": {
+    "trades_yr": 6.6,
+    "mean_hold": 16.4,
+    "time_in": 0.298
+   },
+   "stoch_rsi": {
+    "trades_yr": 13.3,
+    "mean_hold": 13.9,
+    "time_in": 0.506
+   }
+  }
+ },
+ "EURUSD.FOREX": {
+  "rsi2_trend": {
+   "trades_yr": 2.4,
+   "mean_hold": 5.0,
+   "time_in": 0.045,
+   "phi": {
+    "rsi_reversion": 0.007,
+    "stretch_reversion": 0.136,
+    "stoch_rsi": 0.153
+   }
+  },
+  "cum_rsi2": {
+   "trades_yr": 5.0,
+   "mean_hold": 5.9,
+   "time_in": 0.114,
+   "phi": {
+    "rsi_reversion": -0.065,
+    "stretch_reversion": 0.168,
+    "stoch_rsi": 0.231
+   }
+  },
+  "double_seven": {
+   "trades_yr": 6.7,
+   "mean_hold": 9.9,
+   "time_in": 0.255,
+   "phi": {
+    "rsi_reversion": -0.136,
+    "stretch_reversion": 0.191,
+    "stoch_rsi": 0.35
+   }
+  },
+  "pct_b": {
+   "trades_yr": 5.5,
+   "mean_hold": 4.7,
+   "time_in": 0.098,
+   "phi": {
+    "rsi_reversion": -0.082,
+    "stretch_reversion": 0.137,
+    "stoch_rsi": 0.239
+   }
+  },
+  "td_setup": {
+   "trades_yr": 4.3,
+   "mean_hold": 5.0,
+   "time_in": 0.082,
+   "phi": {
+    "rsi_reversion": 0.17,
+    "stretch_reversion": 0.298,
+    "stoch_rsi": 0.227
+   }
+  },
+  "_anchors": {
+   "rsi_reversion": {
+    "trades_yr": 2.8,
+    "mean_hold": 50.6,
+    "time_in": 0.552
+   },
+   "stretch_reversion": {
+    "trades_yr": 5.4,
+    "mean_hold": 15.3,
+    "time_in": 0.318
+   },
+   "stoch_rsi": {
+    "trades_yr": 9.6,
+    "mean_hold": 13.3,
+    "time_in": 0.491
+   }
+  }
+ },
+ "XAUUSD.FOREX": {
+  "rsi2_trend": {
+   "trades_yr": 3.6,
+   "mean_hold": 4.1,
+   "time_in": 0.056,
+   "phi": {
+    "rsi_reversion": 0.007,
+    "stretch_reversion": 0.194,
+    "stoch_rsi": 0.198
+   }
+  },
+  "cum_rsi2": {
+   "trades_yr": 7.0,
+   "mean_hold": 5.1,
+   "time_in": 0.136,
+   "phi": {
+    "rsi_reversion": 0.029,
+    "stretch_reversion": 0.245,
+    "stoch_rsi": 0.258
+   }
+  },
+  "double_seven": {
+   "trades_yr": 9.2,
+   "mean_hold": 8.3,
+   "time_in": 0.293,
+   "phi": {
+    "rsi_reversion": 0.012,
+    "stretch_reversion": 0.175,
+    "stoch_rsi": 0.302
+   }
+  },
+  "pct_b": {
+   "trades_yr": 6.8,
+   "mean_hold": 5.0,
+   "time_in": 0.13,
+   "phi": {
+    "rsi_reversion": 0.003,
+    "stretch_reversion": 0.213,
+    "stoch_rsi": 0.285
+   }
+  },
+  "td_setup": {
+   "trades_yr": 2.6,
+   "mean_hold": 5.0,
+   "time_in": 0.049,
+   "phi": {
+    "rsi_reversion": 0.175,
+    "stretch_reversion": 0.268,
+    "stoch_rsi": 0.173
+   }
+  },
+  "ibs": {
+   "trades_yr": 24.4,
+   "mean_hold": 4.9,
+   "time_in": 0.461,
+   "phi": {
+    "rsi_reversion": 0.227,
+    "stretch_reversion": 0.208,
+    "stoch_rsi": 0.162
+   }
+  },
+  "_anchors": {
+   "rsi_reversion": {
+    "trades_yr": 2.7,
+    "mean_hold": 42.3,
+    "time_in": 0.447
+   },
+   "stretch_reversion": {
+    "trades_yr": 4.3,
+    "mean_hold": 13.3,
+    "time_in": 0.218
+   },
+   "stoch_rsi": {
+    "trades_yr": 10.2,
+    "mean_hold": 12.8,
+    "time_in": 0.502
+   }
+  }
+ },
+ "AMD.US": {
+  "rsi2_trend": {
+   "trades_yr": 3.9,
+   "mean_hold": 3.4,
+   "time_in": 0.053,
+   "phi": {
+    "rsi_reversion": 0.016,
+    "stretch_reversion": 0.17,
+    "stoch_rsi": 0.193
+   }
+  },
+  "cum_rsi2": {
+   "trades_yr": 8.3,
+   "mean_hold": 4.0,
+   "time_in": 0.133,
+   "phi": {
+    "rsi_reversion": 0.007,
+    "stretch_reversion": 0.158,
+    "stoch_rsi": 0.224
+   }
+  },
+  "double_seven": {
+   "trades_yr": 10.1,
+   "mean_hold": 7.9,
+   "time_in": 0.316,
+   "phi": {
+    "rsi_reversion": -0.022,
+    "stretch_reversion": 0.165,
+    "stoch_rsi": 0.336
+   }
+  },
+  "pct_b": {
+   "trades_yr": 8.0,
+   "mean_hold": 4.0,
+   "time_in": 0.128,
+   "phi": {
+    "rsi_reversion": 0.007,
+    "stretch_reversion": 0.157,
+    "stoch_rsi": 0.234
+   }
+  },
+  "td_setup": {
+   "trades_yr": 2.8,
+   "mean_hold": 5.0,
+   "time_in": 0.055,
+   "phi": {
+    "rsi_reversion": 0.159,
+    "stretch_reversion": 0.306,
+    "stoch_rsi": 0.211
+   }
+  },
+  "ibs": {
+   "trades_yr": 28.9,
+   "mean_hold": 4.0,
+   "time_in": 0.459,
+   "phi": {
+    "rsi_reversion": 0.07,
+    "stretch_reversion": 0.108,
+    "stoch_rsi": 0.128
+   }
+  },
+  "_anchors": {
+   "rsi_reversion": {
+    "trades_yr": 2.9,
+    "mean_hold": 34.5,
+    "time_in": 0.402
+   },
+   "stretch_reversion": {
+    "trades_yr": 5.1,
+    "mean_hold": 12.6,
+    "time_in": 0.257
+   },
+   "stoch_rsi": {
+    "trades_yr": 8.9,
+    "mean_hold": 14.0,
+    "time_in": 0.495
+   }
+  }
+ }
+}

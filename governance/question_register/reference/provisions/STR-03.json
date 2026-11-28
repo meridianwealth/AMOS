@@ -1,0 +1,104 @@
+{
+ "element": "STR-03",
+ "count": 9,
+ "items": [
+  {
+   "id": "PV-1215",
+   "part": 1,
+   "concept": "Strategy tournament",
+   "type": "Procedure",
+   "element": "STR-03",
+   "statement": "Three-way champion–challenger: C0 qualified champion + C1 optimisation/simplification challenger + C2 materially different causal challenger (+ optional C3 frontier/specialist/hybrid). Champion may train separately (C0→C0'); freeze snapshots (C0*, C1*, C2*), cohorts, budgets, data, oracles, metrics before test; keep old champion and rollback. Funnel DISCOVER → DISTINCT HYPOTHESIS → CHEAP FALSIFICATION → BOUNDED TRAINING → FROZEN HOLDOUT/PROSPECTIVE SHADOW → JUDGE → KEEP/TUNE/HYBRID/PROMOTE/REJECT → LEARN. Multiple-trial correction mandatory; champions are context-scoped; pause tournaments that delay mandatory evidence.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1520",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Rule",
+   "element": "STR-03",
+   "statement": "Meta-edge target = more prospectively validated net edges per unit compute/time/people/risk (not more strategies), proven by frozen vs challenged research pipelines. Research allocation zones: (A) consensus/known edges, (B) adjacent under-explored, (C) small non-zero bounded anomaly exploration; most early effort on known knowns and high-impact known unknowns.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2023",
+   "part": 2,
+   "concept": "Shadow portfolio & earned promotion",
+   "type": "Rule",
+   "element": "STR-03",
+   "statement": "Keep a small, explicit, non-zero shadow budget, sized to survival, evidence rate and urgency, and separated from sealed champion and Stage-1 evidence to avoid repeated-look contamination. Lower-priority ideas may be evaluated read-only without derailing P0 proof paths. Preserve a small governed unknown-unknown exploration allocation, throttled when runway is endangered. Promotion is earned.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1105 (0.36), PV-1415 (0.36)",
+   "latest_version": "EXEC-003",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2047",
+   "part": 2,
+   "concept": "Governing aim & default qualified champion",
+   "type": "Principle",
+   "element": "STR-03",
+   "statement": "Governing aim: the right authorised outcome through the minimum sufficient verified path — default to the strongest currently qualified champion, correct autonomously within leased authority, shadow-challenge better alternatives, escalate only protected or irreducibly unsafe decisions. Bind every contextual parameter, strategy, model route and threshold to ID/version/source, mode/context, units/range, signed hard/soft class, champion, evidence and expiry, envelope, consumer and owner/lease. Promote only within pre-authorised scope via canary/shadow/rollback; never self-ratify protected rules, funded risk, Stage-1 metrics, Sharia scope or mission. Default operation needs no repeated parameter research.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1603 (0.35), PV-1506 (0.32)",
+   "latest_version": "EXEC-019",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2058",
+   "part": 2,
+   "concept": "Frontier options: shadow, conditional or reject",
+   "type": "Rule",
+   "element": "STR-03",
+   "statement": "Future capabilities activate on need/opportunity, not on a calendar. SHADOW/CONDITIONAL: autonomous algorithm evolution, self-hosted frontier agents beyond minimum, deeper market-ecology simulation, proprietary model training, broad multi-agent experiments, future domain packs. REJECT: universal best model, unbounded token/agent swarms, cross-model majority as proof, a model as its own Judge, always-on all-model coordination, fabricated counterfactual trades, self-certified percentiles, unconditional stage/cash promotion. Each FrontierOption records task, incumbent, challenger, relevance, gap, bounded marginal gain, full adoption+maintenance cost, minimum viable shadow, independent evaluation and licence.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-621 (0.32), PV-1226 (0.26)",
+   "latest_version": "EXEC-016",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2072",
+   "part": 2,
+   "concept": "Dual-route A/B/C selection",
+   "type": "Rule",
+   "element": "STR-03",
+   "statement": "For each material decision compare the unchanged incumbent, A minimal direct milestone delivery (default low-complexity path), B SFD/FFI-guided challenger, C selective hybrid, a qualified simple reference and NO_ACTION. C is active only for a specific interface/context and duration where matched evidence proves benefit over the best A/B after extra latency, compute, complexity and common-mode risk; dynamic selection is automatic only under lease with provenance and recheck. The fastest safe evidence path never waits for SFD maturity.",
+   "relation": "New in Part 2",
+   "nearest": "PV-911 (0.29), PV-071 (0.23)",
+   "latest_version": "EXEC-005",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2085",
+   "part": 2,
+   "concept": "Strategy & edge mastery funnel",
+   "type": "Rule",
+   "element": "STR-03",
+   "statement": "Objective: discover, independently qualify, execute and renew positive net edge repeatedly — not strategy count, activity, complexity or theoretical profit. Funnel: inexpensive rejection before expensive qualification; record each rejection reason (inferior, under-observed, falsely blocked, mandatory control); a later failure returns the candidate to the precise defective boundary without repeating earlier tests. Trade only if ΔU = E[V_trade,net − V_alternative,net] − RiskPenalty > 0 AND hard gates pass AND uncertainty is admissible AND the strategy is qualified for the context. Ratchet retained knowledge, reliability and qualified capability, not positions. When the funnel yields no edge, diagnose why and run the highest-information adjacent search (mechanism, instrument, venue, timeframe, entry/exit, source, composition, external specialist) via an Edge Discovery and Conversion Scorecard. The Judge certifies strategy, edge and execution mastery separately.",
+   "relation": "Extends PV-1518",
+   "nearest": "PV-1518 (0.4), PV-1112 (0.39)",
+   "latest_version": "AMOS-1.2 chat",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3095",
+   "part": 3,
+   "concept": "Route distinctions & controller verbs",
+   "element": "STR-03",
+   "statement": "Challenge the whole mission-to-milestone route, not just blockers inside the incumbent route: could the same ratified milestone be reached sooner, with stronger evidence, better economics, less risk or lower cost by a different route, including one not represented by current architecture? Distinguish (a) shorter calendar, (b) lower engineering effort, (c) cheaper, (d) more likely to qualify, (e) best overall evidence-qualified trajectory — fastest-looking is not best if it raises non-qualification risk. Controller verbs: CONTINUE, EXPAND, FOCUS, PIVOT_ROUTE, EXECUTE_FIX, PARALLELISE, REQUEST_AUTHORITY, WAIT/WATCH, STOP, SAFE_STOP; a negative result must redirect the route or document an external constraint, never license endless analysis.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2082"
+  },
+  {
+   "id": "PV-3097",
+   "part": 3,
+   "concept": "RoutePassport",
+   "element": "STR-03",
+   "statement": "Each material candidate route carries: ID, parent/variant, source, expiry, scope, ratified oracle; start state and prerequisites; authority/Sharia/security/legal/funding/evidence constraints; causal theory, resolved failure and disproof; required capabilities, design correctness, data/market assumptions, qualification lead time, integration and reversal cost; expected effect on each necessary criterion, P50/P80/P95 only when evidence permits, chance of qualification, downside vector; cost-to-finish and time-to-proof incl. model calls, compute, engineering, testing, review, market waiting, fees, opportunity cost; comparators, oracle, holdout protection, rollback/fallback; next test, owners, effect horizon, realised results. Compare as whole organisms after interactions; Pareto view; no exact probability without calibration.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2069"
+  }
+ ]
+}

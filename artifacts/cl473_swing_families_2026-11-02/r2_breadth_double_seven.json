@@ -1,0 +1,77 @@
+{
+ "family": "double_seven",
+ "state": "REFUSE_BREADTH",
+ "median_delta": 0.1824,
+ "bar": 0.5,
+ "window": 3300,
+ "deltas": [
+  {
+   "instrument": "AMD",
+   "bars": 3300,
+   "before": 7.3278,
+   "after": 7.5029,
+   "delta": 0.1751,
+   "book": [
+    "bollinger_squeeze",
+    "breakout",
+    "dead_cat",
+    "divergence",
+    "hull_ma",
+    "log_corridor",
+    "ma_cross",
+    "ma_crossover",
+    "macd",
+    "rsi2_trend",
+    "rsi_reversion",
+    "seasonality",
+    "stoch_rsi",
+    "stretch_reversion",
+    "ts_momentum",
+    "vcp"
+   ],
+   "excluded": {}
+  },
+  {
+   "instrument": "SPY",
+   "bars": 3300,
+   "before": 7.0365,
+   "after": 7.2262,
+   "delta": 0.1897,
+   "book": [
+    "bollinger_squeeze",
+    "breakout",
+    "divergence",
+    "hull_ma",
+    "log_corridor",
+    "ma_cross",
+    "ma_crossover",
+    "macd",
+    "rsi2_trend",
+    "rsi_reversion",
+    "seasonality",
+    "stoch_rsi",
+    "stretch_reversion",
+    "ts_momentum",
+    "vcp"
+   ],
+   "excluded": {
+    "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+   }
+  }
+ ],
+ "screen": {
+  "state": "UNMEASURED",
+  "looks": 0,
+  "measured": 0,
+  "survivors": [],
+  "bhy_state": "UNMEASURED",
+  "reason": "double_seven has no screen look on record",
+  "finding": "R2's screen conjunct is NOT load-bearing as worded: 'passed on at least one cell' at 5% per cell admits a null family 65% of the time at 20 cells and 95% at 60 (scripts/mc_f13_breadth.py I1, 4,000 reps); the BHY reading holds nulls under 5% but reached power 0.49 at 10% edge cells over 60, under its pre-registered 0.50, and was dropped"
+ },
+ "reason": "median delta +0.182 over 2 instruments < the ruled 0.5",
+ "unmeasured_instruments": {
+  "BTC": "out of scope (research/family_scope): double_seven: an equity only (R-CL473-3: daily reversal is an index-era equity effect; large coins show daily momentum)",
+  "EURUSD": "out of scope (research/family_scope): double_seven: an equity only (R-CL473-3: daily reversal is an index-era equity effect; large coins show daily momentum)",
+  "XAUUSD": "out of scope (research/family_scope): double_seven: an equity only (R-CL473-3: daily reversal is an index-era equity effect; large coins show daily momentum)"
+ }
+}

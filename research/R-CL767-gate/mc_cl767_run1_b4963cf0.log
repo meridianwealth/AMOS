@@ -1,0 +1,33 @@
+seed 7
+  O1 world C: acts 76430, runs with a collision 0, false refusals 0
+  O1 world K: acts 76818, runs with a collision 65, false refusals 38
+  O2 world C: acts 76650, runs with a collision 0, false refusals 3381
+  O2 world K: acts 76439, runs with a collision 29, false refusals 3283
+  O4 world C: acts 76599, runs with a collision 0, false refusals 7832
+  O4 world K: acts 76175, runs with a collision 0, false refusals 7403
+  H1 True  H1b False  H2 False  plants: H3 RED True  H4 RED True
+seed 11
+  O1 world C: acts 76594, runs with a collision 0, false refusals 0
+  O1 world K: acts 76497, runs with a collision 69, false refusals 24
+  O2 world C: acts 76763, runs with a collision 0, false refusals 3205
+  O2 world K: acts 76296, runs with a collision 32, false refusals 3561
+  O4 world C: acts 76469, runs with a collision 0, false refusals 7087
+  O4 world K: acts 76843, runs with a collision 0, false refusals 7439
+  H1 True  H1b False  H2 False  plants: H3 RED True  H4 RED True
+seed 767
+  O1 world C: acts 76419, runs with a collision 0, false refusals 0
+  O1 world K: acts 76518, runs with a collision 73, false refusals 67
+  O2 world C: acts 76019, runs with a collision 0, false refusals 3287
+  O2 world K: acts 76414, runs with a collision 35, false refusals 3367
+  O4 world C: acts 76509, runs with a collision 0, false refusals 7641
+  O4 world K: acts 76029, runs with a collision 0, false refusals 7371
+  H1 True  H1b False  H2 False  plants: H3 RED True  H4 RED True
+seed 31117
+  O1 world C: acts 76352, runs with a collision 0, false refusals 0
+  O1 world K: acts 76557, runs with a collision 72, false refusals 74
+  O2 world C: acts 76624, runs with a collision 0, false refusals 3341
+  O2 world K: acts 76450, runs with a collision 41, false refusals 3184
+  O4 world C: acts 76486, runs with a collision 0, false refusals 7679
+  O4 world K: acts 76480, runs with a collision 0, false refusals 7335
+  H1 True  H1b False  H2 False  plants: H3 RED True  H4 RED True
+VERDICT: NOT CONFIRMED: read the hypotheses above

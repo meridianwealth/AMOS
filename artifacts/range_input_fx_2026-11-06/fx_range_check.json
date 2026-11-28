@@ -1,0 +1,314 @@
+{
+ "CHFSGD": {
+  "own_days": 4380,
+  "own_complete": 3638,
+  "own_last": "2026-10-16",
+  "vendor_last": "2026-11-06",
+  "by_label_shift": {
+   "-1": {
+    "days": 1363,
+    "median_close_gap_bps": 5.5,
+    "median_vendor_range_over_own": 0.667,
+    "rules": {
+     "CLOSE 20-day closing high": {
+      "differ": 45,
+      "entry_days_own": 152,
+      "share": 0.296
+     },
+     "CLOSE three down closes": {
+      "differ": 101,
+      "entry_days_own": 140,
+      "share": 0.721
+     },
+     "RANGE close above 20-day mean + 1.5 ATR": {
+      "differ": 80,
+      "entry_days_own": 84,
+      "share": 0.952
+     },
+     "RANGE close in bottom fifth of the day's range": {
+      "differ": 446,
+      "entry_days_own": 293,
+      "share": 1.522
+     },
+     "RANGE narrowest range of 7, up close": {
+      "differ": 155,
+      "entry_days_own": 91,
+      "share": 1.703
+     }
+    }
+   },
+   "0": {
+    "days": 1363,
+    "median_close_gap_bps": 22.6,
+    "median_vendor_range_over_own": 0.748,
+    "rules": {
+     "CLOSE 20-day closing high": {
+      "differ": 170,
+      "entry_days_own": 152,
+      "share": 1.118
+     },
+     "CLOSE three down closes": {
+      "differ": 216,
+      "entry_days_own": 140,
+      "share": 1.543
+     },
+     "RANGE close above 20-day mean + 1.5 ATR": {
+      "differ": 112,
+      "entry_days_own": 84,
+      "share": 1.333
+     },
+     "RANGE close in bottom fifth of the day's range": {
+      "differ": 544,
+      "entry_days_own": 293,
+      "share": 1.857
+     },
+     "RANGE narrowest range of 7, up close": {
+      "differ": 147,
+      "entry_days_own": 91,
+      "share": 1.615
+     }
+    }
+   },
+   "1": {
+    "days": 1363,
+    "median_close_gap_bps": 30.0,
+    "median_vendor_range_over_own": 0.678,
+    "rules": {
+     "CLOSE 20-day closing high": {
+      "differ": 199,
+      "entry_days_own": 152,
+      "share": 1.309
+     },
+     "CLOSE three down closes": {
+      "differ": 263,
+      "entry_days_own": 140,
+      "share": 1.879
+     },
+     "RANGE close above 20-day mean + 1.5 ATR": {
+      "differ": 141,
+      "entry_days_own": 84,
+      "share": 1.679
+     },
+     "RANGE close in bottom fifth of the day's range": {
+      "differ": 457,
+      "entry_days_own": 293,
+      "share": 1.56
+     },
+     "RANGE narrowest range of 7, up close": {
+      "differ": 173,
+      "entry_days_own": 91,
+      "share": 1.901
+     }
+    }
+   }
+  }
+ },
+ "CHFZAR": {
+  "own_days": 4380,
+  "own_complete": 3564,
+  "own_last": "2026-10-16",
+  "vendor_last": "2026-11-06",
+  "by_label_shift": {
+   "-1": {
+    "days": 1308,
+    "median_close_gap_bps": 10.4,
+    "median_vendor_range_over_own": 0.783,
+    "rules": {
+     "CLOSE 20-day closing high": {
+      "differ": 29,
+      "entry_days_own": 132,
+      "share": 0.22
+     },
+     "CLOSE three down closes": {
+      "differ": 83,
+      "entry_days_own": 168,
+      "share": 0.494
+     },
+     "RANGE close above 20-day mean + 1.5 ATR": {
+      "differ": 35,
+      "entry_days_own": 123,
+      "share": 0.285
+     },
+     "RANGE close in bottom fifth of the day's range": {
+      "differ": 486,
+      "entry_days_own": 281,
+      "share": 1.73
+     },
+     "RANGE narrowest range of 7, up close": {
+      "differ": 132,
+      "entry_days_own": 74,
+      "share": 1.784
+     }
+    }
+   },
+   "0": {
+    "days": 1308,
+    "median_close_gap_bps": 44.9,
+    "median_vendor_range_over_own": 0.851,
+    "rules": {
+     "CLOSE 20-day closing high": {
+      "differ": 155,
+      "entry_days_own": 132,
+      "share": 1.174
+     },
+     "CLOSE three down closes": {
+      "differ": 184,
+      "entry_days_own": 168,
+      "share": 1.095
+     },
+     "RANGE close above 20-day mean + 1.5 ATR": {
+      "differ": 78,
+      "entry_days_own": 123,
+      "share": 0.634
+     },
+     "RANGE close in bottom fifth of the day's range": {
+      "differ": 636,
+      "entry_days_own": 281,
+      "share": 2.263
+     },
+     "RANGE narrowest range of 7, up close": {
+      "differ": 113,
+      "entry_days_own": 74,
+      "share": 1.527
+     }
+    }
+   },
+   "1": {
+    "days": 1308,
+    "median_close_gap_bps": 62.5,
+    "median_vendor_range_over_own": 0.781,
+    "rules": {
+     "CLOSE 20-day closing high": {
+      "differ": 184,
+      "entry_days_own": 132,
+      "share": 1.394
+     },
+     "CLOSE three down closes": {
+      "differ": 246,
+      "entry_days_own": 168,
+      "share": 1.464
+     },
+     "RANGE close above 20-day mean + 1.5 ATR": {
+      "differ": 107,
+      "entry_days_own": 123,
+      "share": 0.87
+     },
+     "RANGE close in bottom fifth of the day's range": {
+      "differ": 508,
+      "entry_days_own": 281,
+      "share": 1.808
+     },
+     "RANGE narrowest range of 7, up close": {
+      "differ": 152,
+      "entry_days_own": 74,
+      "share": 2.054
+     }
+    }
+   }
+  }
+ },
+ "MXNZAR": {
+  "own_days": 4380,
+  "own_complete": 3526,
+  "own_last": "2026-10-16",
+  "vendor_last": "2026-11-05",
+  "by_label_shift": {
+   "-1": {
+    "days": 1366,
+    "median_close_gap_bps": 9989.9,
+    "median_vendor_range_over_own": 0.0,
+    "rules": {
+     "CLOSE 20-day closing high": {
+      "differ": 754,
+      "entry_days_own": 167,
+      "share": 4.515
+     },
+     "CLOSE three down closes": {
+      "differ": 111,
+      "entry_days_own": 127,
+      "share": 0.874
+     },
+     "RANGE close above 20-day mean + 1.5 ATR": {
+      "differ": 104,
+      "entry_days_own": 89,
+      "share": 1.169
+     },
+     "RANGE close in bottom fifth of the day's range": {
+      "differ": 314,
+      "entry_days_own": 258,
+      "share": 1.217
+     },
+     "RANGE narrowest range of 7, up close": {
+      "differ": 109,
+      "entry_days_own": 105,
+      "share": 1.038
+     }
+    }
+   },
+   "0": {
+    "days": 1366,
+    "median_close_gap_bps": 9989.9,
+    "median_vendor_range_over_own": 0.0,
+    "rules": {
+     "CLOSE 20-day closing high": {
+      "differ": 770,
+      "entry_days_own": 167,
+      "share": 4.611
+     },
+     "CLOSE three down closes": {
+      "differ": 131,
+      "entry_days_own": 127,
+      "share": 1.031
+     },
+     "RANGE close above 20-day mean + 1.5 ATR": {
+      "differ": 118,
+      "entry_days_own": 89,
+      "share": 1.326
+     },
+     "RANGE close in bottom fifth of the day's range": {
+      "differ": 331,
+      "entry_days_own": 258,
+      "share": 1.283
+     },
+     "RANGE narrowest range of 7, up close": {
+      "differ": 113,
+      "entry_days_own": 105,
+      "share": 1.076
+     }
+    }
+   },
+   "1": {
+    "days": 1366,
+    "median_close_gap_bps": 9989.9,
+    "median_vendor_range_over_own": 0.0,
+    "rules": {
+     "CLOSE 20-day closing high": {
+      "differ": 782,
+      "entry_days_own": 167,
+      "share": 4.683
+     },
+     "CLOSE three down closes": {
+      "differ": 145,
+      "entry_days_own": 127,
+      "share": 1.142
+     },
+     "RANGE close above 20-day mean + 1.5 ATR": {
+      "differ": 130,
+      "entry_days_own": 89,
+      "share": 1.461
+     },
+     "RANGE close in bottom fifth of the day's range": {
+      "differ": 310,
+      "entry_days_own": 258,
+      "share": 1.202
+     },
+     "RANGE narrowest range of 7, up close": {
+      "differ": 122,
+      "entry_days_own": 105,
+      "share": 1.162
+     }
+    }
+   }
+  }
+ }
+}

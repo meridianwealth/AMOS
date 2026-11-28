@@ -1,0 +1,190 @@
+{
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true
+ },
+ "known_gap": {
+  "104": {
+   "A_beats_live": 0.125,
+   "B_beats_live": 0.975,
+   "B_beats_p_vs_max": 3.610000000000008e-38,
+   "mean_A_minus_live": -0.023399484214061583,
+   "mean_B_minus_live": 0.03447640711381364,
+   "se_B": 0.003305291758471356
+  },
+  "523": {
+   "A_beats_live": 0.1,
+   "B_beats_live": 0.925,
+   "B_beats_p_vs_max": 7.266061000000016e-34,
+   "mean_A_minus_live": -0.024975897939912752,
+   "mean_B_minus_live": 0.037333649293846964,
+   "se_B": 0.003969273616565824
+  },
+  "525": {
+   "A_beats_live": 0.1,
+   "B_beats_live": 1.0,
+   "B_beats_p_vs_max": 1.0000000000000022e-40,
+   "mean_A_minus_live": -0.021847251728061783,
+   "mean_B_minus_live": 0.03612837317973682,
+   "se_B": 0.0033478775146214483
+  },
+  "31104": {
+   "A_beats_live": 0.025,
+   "B_beats_live": 0.95,
+   "B_beats_p_vs_max": 6.354100000000014e-36,
+   "mean_A_minus_live": -0.027645260466201138,
+   "mean_B_minus_live": 0.03379378923438335,
+   "se_B": 0.003616631543612533
+  }
+ },
+ "per_seed": {
+  "104": {
+   "adverse": {
+    "A_beats_live": 0.125,
+    "B_beats_live": 0.975,
+    "B_beats_p_vs_max": 3.610000000000008e-38,
+    "mean_A_minus_live": -0.023399484214061583,
+    "mean_B_minus_live": 0.03447640711381364,
+    "se_B": 0.003305291758471356
+   },
+   "delayed": {
+    "A_beats_live": 0.8,
+    "B_beats_live": 0.125,
+    "B_beats_p_vs_max": 0.37098230346579925,
+    "mean_A_minus_live": 0.01473983752191342,
+    "mean_B_minus_live": -0.030073535507019248,
+    "se_B": 0.003344792060398216
+   },
+   "momentum": {
+    "A_beats_live": 0.925,
+    "B_beats_live": 0.1,
+    "B_beats_p_vs_max": 0.5768693469069985,
+    "mean_A_minus_live": 0.020842333972967236,
+    "mean_B_minus_live": -0.027401960339990736,
+    "se_B": 0.0030052801378461494
+   },
+   "null": {
+    "A_beats_live": 0.475,
+    "B_beats_live": 0.375,
+    "B_beats_p_vs_max": 3.4805502670009257e-06,
+    "mean_A_minus_live": -0.0037022678862485897,
+    "mean_B_minus_live": -0.001815843717943039,
+    "se_B": 0.0026858418659014434
+   }
+  },
+  "523": {
+   "adverse": {
+    "A_beats_live": 0.1,
+    "B_beats_live": 0.925,
+    "B_beats_p_vs_max": 7.266061000000016e-34,
+    "mean_A_minus_live": -0.024975897939912752,
+    "mean_B_minus_live": 0.037333649293846964,
+    "se_B": 0.003969273616565824
+   },
+   "delayed": {
+    "A_beats_live": 0.95,
+    "B_beats_live": 0.025,
+    "B_beats_p_vs_max": 0.9852191170585666,
+    "mean_A_minus_live": 0.02061460438794241,
+    "mean_B_minus_live": -0.028342056137754756,
+    "se_B": 0.0025905246605478997
+   },
+   "momentum": {
+    "A_beats_live": 0.925,
+    "B_beats_live": 0.025,
+    "B_beats_p_vs_max": 0.9852191170585666,
+    "mean_A_minus_live": 0.022287397048022333,
+    "mean_B_minus_live": -0.03348232628869852,
+    "se_B": 0.0030056726301456835
+   },
+   "null": {
+    "A_beats_live": 0.375,
+    "B_beats_live": 0.5,
+    "B_beats_p_vs_max": 1.8718579354174017e-10,
+    "mean_A_minus_live": -0.004231925038501866,
+    "mean_B_minus_live": -0.0033446473580580963,
+    "se_B": 0.0028359143197053305
+   }
+  },
+  "525": {
+   "adverse": {
+    "A_beats_live": 0.1,
+    "B_beats_live": 1.0,
+    "B_beats_p_vs_max": 1.0000000000000022e-40,
+    "mean_A_minus_live": -0.021847251728061783,
+    "mean_B_minus_live": 0.03612837317973682,
+    "se_B": 0.0033478775146214483
+   },
+   "delayed": {
+    "A_beats_live": 0.875,
+    "B_beats_live": 0.05,
+    "B_beats_p_vs_max": 0.9195263039855238,
+    "mean_A_minus_live": 0.017571603646080982,
+    "mean_B_minus_live": -0.030501132373937898,
+    "se_B": 0.003067096448046482
+   },
+   "momentum": {
+    "A_beats_live": 0.95,
+    "B_beats_live": 0.075,
+    "B_beats_p_vs_max": 0.777191875660598,
+    "mean_A_minus_live": 0.024201186149307212,
+    "mean_B_minus_live": -0.03259441874586714,
+    "se_B": 0.0031131523910390025
+   },
+   "null": {
+    "A_beats_live": 0.35,
+    "B_beats_live": 0.55,
+    "B_beats_p_vs_max": 1.8622886444201924e-12,
+    "mean_A_minus_live": -0.004557036336010148,
+    "mean_B_minus_live": -0.0003578135902069801,
+    "se_B": 0.003469087659295737
+   }
+  },
+  "31104": {
+   "adverse": {
+    "A_beats_live": 0.025,
+    "B_beats_live": 0.95,
+    "B_beats_p_vs_max": 6.354100000000014e-36,
+    "mean_A_minus_live": -0.027645260466201138,
+    "mean_B_minus_live": 0.03379378923438335,
+    "se_B": 0.003616631543612533
+   },
+   "delayed": {
+    "A_beats_live": 0.85,
+    "B_beats_live": 0.075,
+    "B_beats_p_vs_max": 0.777191875660598,
+    "mean_A_minus_live": 0.013055721006643092,
+    "mean_B_minus_live": -0.033518449504174416,
+    "se_B": 0.0033389019469691915
+   },
+   "momentum": {
+    "A_beats_live": 0.95,
+    "B_beats_live": 0.025,
+    "B_beats_p_vs_max": 0.9852191170585666,
+    "mean_A_minus_live": 0.020230060792405594,
+    "mean_B_minus_live": -0.03136978576254737,
+    "se_B": 0.0031611136098808504
+   },
+   "null": {
+    "A_beats_live": 0.525,
+    "B_beats_live": 0.575,
+    "B_beats_p_vs_max": 1.605117399452615e-13,
+    "mean_A_minus_live": 0.0013493929990122816,
+    "mean_B_minus_live": 0.0006984610429655181,
+    "se_B": 0.0025544033645821065
+   }
+  }
+ },
+ "plant": null,
+ "seeds": [
+  523,
+  525,
+  104,
+  31104
+ ],
+ "worlds": 40
+}

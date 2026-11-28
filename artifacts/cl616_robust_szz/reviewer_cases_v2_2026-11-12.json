@@ -1,0 +1,4264 @@
+{
+ "what": "F149 CL-616: the reviewer's cases re-derived by the robust SZZ (research/R-CL616-robust-szz.md)",
+ "recorded_on": "2026-11-12",
+ "gate_seed": 6161,
+ "spot_seed": 71612,
+ "version": 2,
+ "counts": {
+  "ADMITTED": 34,
+  "HELD": 50,
+  "OUT": 9
+ },
+ "admitted_auto": 29,
+ "admitted_hand_agrees": 5,
+ "reviewer_set": [
+  [
+   "01da31213fe9950b5c7a9df650968e135aa29186",
+   [
+    "CL-472"
+   ]
+  ],
+  [
+   "03faa2959c39f45937445bdfeb8c58adf6b77171",
+   [
+    "CL-470"
+   ]
+  ],
+  [
+   "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+   [
+    "CL-423"
+   ]
+  ],
+  [
+   "110bc40064e70deb2773500fd174ae917133a2e7",
+   [
+    "CL-589"
+   ]
+  ],
+  [
+   "31e98fc11d3c79669e4799bfff66c0db703e1902",
+   [
+    "CL-497"
+   ]
+  ],
+  [
+   "35e0f1c564467b10c3b6f65a8bbfb667a0e70fa3",
+   [
+    "CL-471"
+   ]
+  ],
+  [
+   "3ac1d958bccab5c0b69860151312f37c4b035ef8",
+   [
+    "CL-432"
+   ]
+  ],
+  [
+   "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+   [
+    "CL-600",
+    "CL-608"
+   ]
+  ],
+  [
+   "4ad53b4cb463855bd4c3d6e691c2f005b1d0c292",
+   [
+    "CL-455"
+   ]
+  ],
+  [
+   "4e8d8a12f440524ed9e240c9bbaa12edc57e60aa",
+   [
+    "CL-618"
+   ]
+  ],
+  [
+   "650adf9e47ee365cb14a78228cb8522a10773014",
+   [
+    "CL-583"
+   ]
+  ],
+  [
+   "6c3e754c3ebc5bc5eaba0b664fb871675c355b73",
+   [
+    "CL-465"
+   ]
+  ],
+  [
+   "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+   [
+    "CL-594",
+    "CL-598",
+    "CL-605"
+   ]
+  ],
+  [
+   "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   [
+    "CL-613"
+   ]
+  ],
+  [
+   "724987ffc91c0fce4fc669f5aed295f72fe69517",
+   [
+    "CL-461"
+   ]
+  ],
+  [
+   "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+   [
+    "CL-436",
+    "CL-441",
+    "CL-444"
+   ]
+  ],
+  [
+   "83ce489cee333ad94624a5100a6180adb15bc86c",
+   [
+    "CL-435"
+   ]
+  ],
+  [
+   "8c6ff8845be47843fd52e99754fe2b0888190b65",
+   [
+    "CL-601",
+    "CL-609",
+    "CL-610"
+   ]
+  ],
+  [
+   "911d81a8a3284848a5266de6cd507ff8de712a3f",
+   [
+    "CL-515"
+   ]
+  ],
+  [
+   "97178eb2902a99b0b29916babaef8703580b3391",
+   [
+    "CL-506"
+   ]
+  ],
+  [
+   "aa26f86db30b49a46e64ef8a33edeb6325dae412",
+   [
+    "CL-603"
+   ]
+  ],
+  [
+   "aa920f55dfb570aba170eca671cf3028f281d622",
+   [
+    "CL-431"
+   ]
+  ],
+  [
+   "afe2474faf3303755d81237b20635a3178d48dc3",
+   [
+    "CL-567"
+   ]
+  ],
+  [
+   "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   [
+    "CL-623"
+   ]
+  ],
+  [
+   "b35997a38890b711aa2daf48920e83feb3bb52f5",
+   [
+    "CL-437"
+   ]
+  ],
+  [
+   "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+   [
+    "CL-445"
+   ]
+  ],
+  [
+   "dff146e480e1c7400c13d62d08b87eb750c26169",
+   [
+    "CL-590"
+   ]
+  ]
+ ],
+ "cases": {
+  "CL-245": {
+   "state": "HELD",
+   "commit": "39324fd865e7b9d037fb82fd91aef1baf8c06586",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: never hand-checked"
+  },
+  "CL-359": {
+   "state": "HELD",
+   "commit": "599f5217f25827dae51e21736d46e4632bf23964",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check named 8020622a, not the robust top candidate"
+  },
+  "CL-384": {
+   "state": "HELD",
+   "commit": "d86eb2c680d56926038c964f5c22eaa24887ba29",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-403": {
+   "state": "HELD",
+   "commit": "6763ef7bf3b8e0d7a1f57ae50a2f30eedd1bcf85",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check named edd65fbd, not the robust top candidate"
+  },
+  "CL-420": {
+   "state": "HELD",
+   "commit": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-421": {
+   "state": "HELD",
+   "commit": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-423": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "0f2d6e1d61bccfcc77679f33897bbb475d42deda"
+  },
+  "CL-424": {
+   "state": "HELD",
+   "commit": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-431": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "aa920f55dfb570aba170eca671cf3028f281d622"
+  },
+  "CL-432": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "3ac1d958bccab5c0b69860151312f37c4b035ef8"
+  },
+  "CL-435": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "83ce489cee333ad94624a5100a6180adb15bc86c"
+  },
+  "CL-436": {
+   "state": "ADMITTED",
+   "how": "hand_agrees",
+   "commit": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+   "status": "HAND_CHECK"
+  },
+  "CL-437": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "b35997a38890b711aa2daf48920e83feb3bb52f5"
+  },
+  "CL-439": {
+   "state": "HELD",
+   "commit": "03d039c9e15e308ed33ba562ac4875fb07bc3237",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: never hand-checked"
+  },
+  "CL-440": {
+   "state": "HELD",
+   "commit": "b1624f6f9f53d39b11d50c266d309df21e4743d2",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-441": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "7372335b30b5f28173ba7e84802cae9d41dd27cc"
+  },
+  "CL-442": {
+   "state": "HELD",
+   "commit": "03d039c9e15e308ed33ba562ac4875fb07bc3237",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-443": {
+   "state": "HELD",
+   "commit": "9f8f39e246369ca11942acf3f2b44076e4c6f227",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-444": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "7372335b30b5f28173ba7e84802cae9d41dd27cc"
+  },
+  "CL-445": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1"
+  },
+  "CL-449": {
+   "state": "HELD",
+   "commit": "6fea98bb6e07f9767c3c9fee6fe62dee00405711",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-450": {
+   "state": "HELD",
+   "commit": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-452": {
+   "state": "HELD",
+   "commit": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-455": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "4ad53b4cb463855bd4c3d6e691c2f005b1d0c292"
+  },
+  "CL-456": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-457": {
+   "state": "HELD",
+   "commit": "599f5217f25827dae51e21736d46e4632bf23964",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-461": {
+   "state": "ADMITTED",
+   "how": "hand_agrees",
+   "commit": "724987ffc91c0fce4fc669f5aed295f72fe69517",
+   "status": "HAND_CHECK"
+  },
+  "CL-465": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "6c3e754c3ebc5bc5eaba0b664fb871675c355b73"
+  },
+  "CL-468": {
+   "state": "HELD",
+   "commit": "860f57a21d961a27651d78b10a4722b1b36a2217",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-470": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "03faa2959c39f45937445bdfeb8c58adf6b77171"
+  },
+  "CL-471": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "35e0f1c564467b10c3b6f65a8bbfb667a0e70fa3"
+  },
+  "CL-472": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "01da31213fe9950b5c7a9df650968e135aa29186"
+  },
+  "CL-474": {
+   "state": "HELD",
+   "commit": "7f45746b034e76ae53e9de28f201e16e863d90f9",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-477": {
+   "state": "HELD",
+   "commit": "d86eb2c680d56926038c964f5c22eaa24887ba29",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-478": {
+   "state": "HELD",
+   "commit": "7e001a9d21c5519413fc38ce81e66fca7a9a2fbf",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-479": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-491": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-492": {
+   "state": "HELD",
+   "commit": "2b56a7602faa7d2345b112dee872e2410dbb7a2a",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-493": {
+   "state": "HELD",
+   "commit": "0c887a5d54578608c2652fd3ae1d780a9cfc2be2",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-497": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "31e98fc11d3c79669e4799bfff66c0db703e1902"
+  },
+  "CL-503": {
+   "state": "HELD",
+   "commit": "98b81884ec34526127033e92a180fc8bc7842df6",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-504": {
+   "state": "HELD",
+   "commit": "db2b1727e81abf1353d2f1e6aacd65a95a77ee5e",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: never hand-checked"
+  },
+  "CL-506": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "97178eb2902a99b0b29916babaef8703580b3391"
+  },
+  "CL-515": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "911d81a8a3284848a5266de6cd507ff8de712a3f"
+  },
+  "CL-522": {
+   "state": "HELD",
+   "commit": "d580002ebe07033b4a2abcc060c5136d3f0d6762",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-524": {
+   "state": "HELD",
+   "commit": "d580002ebe07033b4a2abcc060c5136d3f0d6762",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-526": {
+   "state": "HELD",
+   "commit": "fe77e6060729a498804c40d40c966fce6853df98",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: never hand-checked"
+  },
+  "CL-529": {
+   "state": "HELD",
+   "commit": "25cbd04e0aa814a9d0460a5ef6b45763a5cdc70f",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-531": {
+   "state": "HELD",
+   "commit": "7cad5741b7805dc11e14fad8d0c946ab309771c7",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check named 25cbd04e, not the robust top candidate"
+  },
+  "CL-535": {
+   "state": "HELD",
+   "commit": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-542": {
+   "state": "HELD",
+   "commit": "98c35a96d8a83e5bc4b3ce61baf95956cc10bd85",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: never hand-checked"
+  },
+  "CL-543": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-548": {
+   "state": "HELD",
+   "commit": "a77951a0c65a0b5053d157a6ef39b2dd5e786b33",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: never hand-checked"
+  },
+  "CL-549": {
+   "state": "HELD",
+   "commit": "7419415da8d17a2653f5b1d052e39f0943a6961a",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: never hand-checked"
+  },
+  "CL-553": {
+   "state": "HELD",
+   "commit": "521e6f1b63413f6bf4e8938a4a8fa0a6dd5066d4",
+   "why": "a prior hand-check rejected the case; the robust reading attributes it"
+  },
+  "CL-560": {
+   "state": "HELD",
+   "commit": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   "why": "a prior hand-check rejected the case; the robust reading attributes it"
+  },
+  "CL-561": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-563": {
+   "state": "HELD",
+   "commit": "734b0932105c4f0424b6374efbdc8230fc2d0b76",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: never hand-checked"
+  },
+  "CL-567": {
+   "state": "ADMITTED",
+   "how": "hand_agrees",
+   "commit": "afe2474faf3303755d81237b20635a3178d48dc3",
+   "status": "HAND_CHECK"
+  },
+  "CL-570": {
+   "state": "HELD",
+   "commit": "9a1816b0a9829a20de5c93386b16ea6cb51b3e87",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-571": {
+   "state": "HELD",
+   "commit": "9a1816b0a9829a20de5c93386b16ea6cb51b3e87",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  },
+  "CL-574": {
+   "state": "HELD",
+   "commit": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   "why": "a prior hand-check rejected the case; the robust reading attributes it"
+  },
+  "CL-576": {
+   "state": "HELD",
+   "commit": "9486f3cc5b2e3659fa0dda4054b4df29367373a3",
+   "why": "a prior hand-check rejected the case; the robust reading attributes it"
+  },
+  "CL-577": {
+   "state": "HELD",
+   "commit": "9486f3cc5b2e3659fa0dda4054b4df29367373a3",
+   "why": "a prior hand-check rejected the case; the robust reading attributes it"
+  },
+  "CL-579": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-583": {
+   "state": "ADMITTED",
+   "how": "hand_agrees",
+   "commit": "650adf9e47ee365cb14a78228cb8522a10773014",
+   "status": "HAND_CHECK"
+  },
+  "CL-584": {
+   "state": "HELD",
+   "commit": "4c2c6d8de1332e71be52afcf455d982bdaa5ed40",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-589": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "110bc40064e70deb2773500fd174ae917133a2e7"
+  },
+  "CL-590": {
+   "state": "ADMITTED",
+   "how": "hand_agrees",
+   "commit": "dff146e480e1c7400c13d62d08b87eb750c26169",
+   "status": "HAND_CHECK"
+  },
+  "CL-591": {
+   "state": "HELD",
+   "commit": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-592": {
+   "state": "HELD",
+   "commit": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-593": {
+   "state": "HELD",
+   "commit": "ece0ecc43821eb1b10b5585b83316e0a8bb289b8",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-594": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "6ce09c4180130c0a90fc27ecc9553463dcd338b1"
+  },
+  "CL-598": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "6ce09c4180130c0a90fc27ecc9553463dcd338b1"
+  },
+  "CL-599": {
+   "state": "HELD",
+   "commit": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-600": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7"
+  },
+  "CL-601": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "8c6ff8845be47843fd52e99754fe2b0888190b65"
+  },
+  "CL-603": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "aa26f86db30b49a46e64ef8a33edeb6325dae412"
+  },
+  "CL-604": {
+   "state": "OUT",
+   "why": "every blamed line leads to an excluded commit or no author"
+  },
+  "CL-605": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "6ce09c4180130c0a90fc27ecc9553463dcd338b1"
+  },
+  "CL-608": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7"
+  },
+  "CL-609": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "8c6ff8845be47843fd52e99754fe2b0888190b65"
+  },
+  "CL-610": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "8c6ff8845be47843fd52e99754fe2b0888190b65"
+  },
+  "CL-611": {
+   "state": "HELD",
+   "commit": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-613": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd"
+  },
+  "CL-615": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-617": {
+   "state": "HELD",
+   "commit": "7cf7e00ec7ab2efb8cb706cb87d42b2c401b9b10",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check named b282d31b, not the robust top candidate"
+  },
+  "CL-618": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "4e8d8a12f440524ed9e240c9bbaa12edc57e60aa"
+  },
+  "CL-620": {
+   "state": "HELD",
+   "commit": "078c18798d8e702112aea1157d002f2447b22902",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: the prior hand-check rejected it"
+  },
+  "CL-621": {
+   "state": "OUT",
+   "why": "the fix removes no substantive line in the module(s) the row names"
+  },
+  "CL-623": {
+   "state": "ADMITTED",
+   "how": "auto",
+   "commit": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9"
+  },
+  "CL-625": {
+   "state": "HELD",
+   "commit": "72a699875d3e3feca24bb83b9df59ec9cbf99b81",
+   "status": "HAND_CHECK",
+   "why": "HAND_CHECK: the prior hand-check rejected it"
+  },
+  "CL-628": {
+   "state": "HELD",
+   "commit": "6fea98bb6e07f9767c3c9fee6fe62dee00405711",
+   "status": "BULK_BLOCKED",
+   "why": "BULK_BLOCKED: never hand-checked"
+  }
+ },
+ "real": [
+  {
+   "cl": "CL-245",
+   "fix_commit": "7df092f8",
+   "logged_at": "2026-10-13T12:38:10+01:00",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-245",
+    "fix_commit": "7df092f8",
+    "parent": "beb0d0fea335c43a02703ed1f626a1f5ddcba630",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "39324fd865e7b9d037fb82fd91aef1baf8c06586",
+      "lines": 1,
+      "files": 12,
+      "date": "2026-09-19T01:36:01+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [
+     {
+      "sha": "56a62aea43fdf7f5bbeaef31c29f16184e871cdd",
+      "reason": "LATE"
+     }
+    ],
+    "walked": 1,
+    "why": "1 removed line(s) of evidence, fewer than 2"
+   }
+  },
+  {
+   "cl": "CL-359",
+   "fix_commit": "8de3ee3d",
+   "logged_at": "2026-10-22T12:18:56+01:00",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "300a2a4ddbb2320736db8ae71dc845b9c2248590",
+   "hand": "8020622a",
+   "robust": {
+    "cl": "CL-359",
+    "fix_commit": "8de3ee3d",
+    "parent": "decf8787ef34d1f43b203305dbc856d7359bbf2c",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "599f5217f25827dae51e21736d46e4632bf23964",
+      "lines": 19,
+      "files": 30,
+      "date": "2026-10-09T15:24:55+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "346b10c3640beef638d406598d16ad194e7aa607",
+      "lines": 3,
+      "files": 2397,
+      "date": "2026-10-08T11:08:33+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "8020622afd9f045af3e12778118812a2eddfc0e6",
+      "lines": 1,
+      "files": 4,
+      "date": "2026-10-16T16:01:35+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 30 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-384",
+   "fix_commit": "d9a74e43",
+   "logged_at": "2026-10-23T16:24:43+01:00",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-384",
+    "fix_commit": "d9a74e43",
+    "parent": "8a7a164ba0f04154f1e1148152487b1f1f9b1b3c",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "d86eb2c680d56926038c964f5c22eaa24887ba29",
+      "lines": 2,
+      "files": 39,
+      "date": "2026-10-19T12:43:53+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "22618f24217d2e00f5bef5a8478e8dc278321eb4",
+      "lines": 1,
+      "files": 27,
+      "date": "2026-10-17T15:56:56+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 39 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-403",
+   "fix_commit": "4791ffc8",
+   "logged_at": "2026-10-26T16:56:42Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "edd65fbda3cb953f890a4c4d95b8a3546bc927cf",
+   "hand": "edd65fbd",
+   "robust": {
+    "cl": "CL-403",
+    "fix_commit": "4791ffc8",
+    "parent": "d81aee7e7110d3989e14c93240ee51d270e87669",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "6763ef7bf3b8e0d7a1f57ae50a2f30eedd1bcf85",
+      "lines": 4,
+      "files": 21,
+      "date": "2026-10-26T13:25:23Z",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [
+     {
+      "sha": "edd65fbda3cb953f890a4c4d95b8a3546bc927cf",
+      "reason": "LATE"
+     }
+    ],
+    "walked": 1,
+    "why": "the top candidate changed 21 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-420",
+   "fix_commit": "aa920f55",
+   "logged_at": "2026-10-27T13:31:12Z",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-420",
+    "fix_commit": "aa920f55",
+    "parent": "fc564daeebdc8c197b2c5ee30fce1689dccff4a9",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+      "lines": 6,
+      "files": 25,
+      "date": "2026-10-17T16:11:35+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 25 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-421",
+   "fix_commit": "7372335b",
+   "logged_at": "2026-10-28T09:13:44Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "650adf9e47ee365cb14a78228cb8522a10773014",
+   "hand": null,
+   "robust": {
+    "cl": "CL-421",
+    "fix_commit": "7372335b",
+    "parent": "fd72f6d57b6fc9af8e15c8ef2a09fbb721e259ba",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+      "lines": 3,
+      "files": 25,
+      "date": "2026-10-17T16:11:35+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "650adf9e47ee365cb14a78228cb8522a10773014",
+      "lines": 1,
+      "files": 12,
+      "date": "2026-10-19T15:37:40+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 25 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-423",
+   "fix_commit": "172f9f00",
+   "logged_at": "2026-10-28T09:13:44Z",
+   "as_built": "SINGLE",
+   "as_built_top": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-423",
+    "fix_commit": "172f9f00",
+    "parent": "b29772d33ff06534d56ec7f49c44fbe7ed14746a",
+    "status": "SINGLE",
+    "attributed": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+    "candidates": [
+     {
+      "sha": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+      "lines": 2,
+      "files": 7,
+      "date": "2026-10-20T13:55:38+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-424",
+   "fix_commit": "3c152987",
+   "logged_at": "2026-10-28T09:13:44Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+   "hand": null,
+   "robust": {
+    "cl": "CL-424",
+    "fix_commit": "3c152987",
+    "parent": "6ba24cf6364755f4029941b96cc31ac29b4b7393",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+      "lines": 2,
+      "files": 7,
+      "date": "2026-10-20T13:55:38+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "6fea98bb6e07f9767c3c9fee6fe62dee00405711",
+      "lines": 2,
+      "files": 67,
+      "date": "2026-10-23T12:37:00+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "2 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-431",
+   "fix_commit": "d6ba1c5d",
+   "logged_at": "2026-10-28T13:33:38Z",
+   "as_built": "SINGLE",
+   "as_built_top": "aa920f55dfb570aba170eca671cf3028f281d622",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-431",
+    "fix_commit": "d6ba1c5d",
+    "parent": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+    "status": "SINGLE",
+    "attributed": "aa920f55dfb570aba170eca671cf3028f281d622",
+    "candidates": [
+     {
+      "sha": "aa920f55dfb570aba170eca671cf3028f281d622",
+      "lines": 22,
+      "files": 3,
+      "date": "2026-10-28T12:47:03Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-432",
+   "fix_commit": "51e39c12",
+   "logged_at": "2026-10-28T14:12:24Z",
+   "as_built": "SINGLE",
+   "as_built_top": "3ac1d958bccab5c0b69860151312f37c4b035ef8",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-432",
+    "fix_commit": "51e39c12",
+    "parent": "5a19f0ef645823d23e5b3b9f5eafd960a35b20bb",
+    "status": "SINGLE",
+    "attributed": "3ac1d958bccab5c0b69860151312f37c4b035ef8",
+    "candidates": [
+     {
+      "sha": "3ac1d958bccab5c0b69860151312f37c4b035ef8",
+      "lines": 3,
+      "files": 17,
+      "date": "2026-10-09T15:22:26+01:00",
+      "bulk": false,
+      "named": true,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fault row also names it"
+   }
+  },
+  {
+   "cl": "CL-435",
+   "fix_commit": "7eaab0dc",
+   "logged_at": "2026-10-28T14:16:01Z",
+   "as_built": "SINGLE",
+   "as_built_top": "83ce489cee333ad94624a5100a6180adb15bc86c",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-435",
+    "fix_commit": "7eaab0dc",
+    "parent": "660e9866d78373ccaea7c201a20e89e1de4cf25a",
+    "status": "SINGLE",
+    "attributed": "83ce489cee333ad94624a5100a6180adb15bc86c",
+    "candidates": [
+     {
+      "sha": "83ce489cee333ad94624a5100a6180adb15bc86c",
+      "lines": 8,
+      "files": 15,
+      "date": "2026-10-27T14:55:16Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-436",
+   "fix_commit": "c10a9752",
+   "logged_at": "2026-10-28T15:50:44Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+   "hand": "7372335b",
+   "robust": {
+    "cl": "CL-436",
+    "fix_commit": "c10a9752",
+    "parent": "691f0e93c7eeff8e574c6f032fae2c41c6298fd5",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+      "lines": 7,
+      "files": 4,
+      "date": "2026-10-28T14:03:19Z",
+      "bulk": false,
+      "named": true,
+      "line_match": true
+     },
+     {
+      "sha": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+      "lines": 1,
+      "files": 25,
+      "date": "2026-10-17T16:11:35+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "2 candidates: a person names the introducer; the fault row names the first"
+   }
+  },
+  {
+   "cl": "CL-437",
+   "fix_commit": "20b9ff48",
+   "logged_at": "2026-10-28T15:55:01Z",
+   "as_built": "SINGLE",
+   "as_built_top": "b35997a38890b711aa2daf48920e83feb3bb52f5",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-437",
+    "fix_commit": "20b9ff48",
+    "parent": "225bed6219894144d781574a699ff384b205bc7c",
+    "status": "SINGLE",
+    "attributed": "b35997a38890b711aa2daf48920e83feb3bb52f5",
+    "candidates": [
+     {
+      "sha": "b35997a38890b711aa2daf48920e83feb3bb52f5",
+      "lines": 2,
+      "files": 7,
+      "date": "2026-10-09T16:29:20+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-439",
+   "fix_commit": "9e0702c6",
+   "logged_at": "2026-10-28T16:18:53Z",
+   "as_built": "SINGLE",
+   "as_built_top": "03d039c9e15e308ed33ba562ac4875fb07bc3237",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-439",
+    "fix_commit": "9e0702c6",
+    "parent": "94c962f5fb95025271030dd074717f427a91b2b9",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "03d039c9e15e308ed33ba562ac4875fb07bc3237",
+      "lines": 1,
+      "files": 6,
+      "date": "2026-10-01T15:33:52+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "1 removed line(s) of evidence, fewer than 2"
+   }
+  },
+  {
+   "cl": "CL-440",
+   "fix_commit": "68f58a58",
+   "logged_at": "2026-10-28T16:23:06Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "7712531fcbbe987a2da91871c6919f34b4071435",
+   "hand": null,
+   "robust": {
+    "cl": "CL-440",
+    "fix_commit": "68f58a58",
+    "parent": "2d321d64475a9a06db078406a77d8cdcbcea9312",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "b1624f6f9f53d39b11d50c266d309df21e4743d2",
+      "lines": 3,
+      "files": 29,
+      "date": "2026-10-16T13:33:54+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 29 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-441",
+   "fix_commit": "afe2474f",
+   "logged_at": "2026-10-28T19:06:29Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+   "hand": "7372335b",
+   "robust": {
+    "cl": "CL-441",
+    "fix_commit": "afe2474f",
+    "parent": "68ab53d62b4f3b240e93d8bae9d471a641931680",
+    "status": "SINGLE",
+    "attributed": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+    "candidates": [
+     {
+      "sha": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+      "lines": 9,
+      "files": 4,
+      "date": "2026-10-28T14:03:19Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [
+     {
+      "sha": "48477fa7e20a5c94e27b8cd5d5147c8d0f312d41",
+      "reason": "LATE"
+     },
+     {
+      "sha": "b5458a2a591aec00489169abe93e86371725dad0",
+      "reason": "LATE"
+     },
+     {
+      "sha": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+      "reason": "LATE"
+     }
+    ],
+    "walked": 9,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-442",
+   "fix_commit": "613883d4",
+   "logged_at": "2026-10-28T20:09:50Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "03d039c9e15e308ed33ba562ac4875fb07bc3237",
+   "hand": null,
+   "robust": {
+    "cl": "CL-442",
+    "fix_commit": "613883d4",
+    "parent": "ec2b66683e8749d14e54a215457851a9221a4762",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "03d039c9e15e308ed33ba562ac4875fb07bc3237",
+      "lines": 4,
+      "files": 6,
+      "date": "2026-10-01T15:33:52+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "1b724d8f956b3d5ac6bd54537edc0d8cdee3a126",
+      "lines": 1,
+      "files": 8,
+      "date": "2026-10-01T18:16:51+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "556c49d72b5084446814bcba7b092ae9798f8400",
+      "lines": 1,
+      "files": 23,
+      "date": "2026-10-17T18:07:36+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "3 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-443",
+   "fix_commit": "768bef10",
+   "logged_at": "2026-10-28T20:18:37Z",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-443",
+    "fix_commit": "768bef10",
+    "parent": "3bb3af5e2a7b0301a1029081012045d762a4e662",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "9f8f39e246369ca11942acf3f2b44076e4c6f227",
+      "lines": 1,
+      "files": 18,
+      "date": "2026-10-12T21:33:40+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 18 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-444",
+   "fix_commit": "b8d2ac5b",
+   "logged_at": "2026-10-28T20:41:14Z",
+   "as_built": "SINGLE",
+   "as_built_top": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-444",
+    "fix_commit": "b8d2ac5b",
+    "parent": "ef7ab4cd4fe6ddf248b39d8dbde348b05a2adcb8",
+    "status": "SINGLE",
+    "attributed": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+    "candidates": [
+     {
+      "sha": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+      "lines": 7,
+      "files": 4,
+      "date": "2026-10-28T14:03:19Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-445",
+   "fix_commit": "48477fa7",
+   "logged_at": "2026-10-28T22:25:27Z",
+   "as_built": "SINGLE",
+   "as_built_top": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-445",
+    "fix_commit": "48477fa7",
+    "parent": "b9fc5119ac3cf1b8cf1bd79ebf3e42920da588b6",
+    "status": "SINGLE",
+    "attributed": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+    "candidates": [
+     {
+      "sha": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+      "lines": 2,
+      "files": 2,
+      "date": "2026-10-28T21:12:26Z",
+      "bulk": false,
+      "named": true,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fault row also names it"
+   }
+  },
+  {
+   "cl": "CL-449",
+   "fix_commit": "c51e6fe2",
+   "logged_at": "2026-10-29T00:11:55Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+   "hand": null,
+   "robust": {
+    "cl": "CL-449",
+    "fix_commit": "c51e6fe2",
+    "parent": "0e65e43cfe0ee380b94266d0e3f0f9f5a24692e3",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "6fea98bb6e07f9767c3c9fee6fe62dee00405711",
+      "lines": 3,
+      "files": 67,
+      "date": "2026-10-23T12:37:00+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "3ced892e2735d0cdf6e58430d6273834a5287294",
+      "lines": 2,
+      "files": 44,
+      "date": "2026-10-17T17:26:13+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+      "lines": 1,
+      "files": 7,
+      "date": "2026-10-20T13:55:38+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 67 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-450",
+   "fix_commit": "b5458a2a",
+   "logged_at": "2026-10-29T03:06:27Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "48477fa7e20a5c94e27b8cd5d5147c8d0f312d41",
+   "hand": null,
+   "robust": {
+    "cl": "CL-450",
+    "fix_commit": "b5458a2a",
+    "parent": "e419e4e8d2bc17b190b5f8680e1234db902333ac",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+      "lines": 1,
+      "files": 2,
+      "date": "2026-10-28T21:12:26Z",
+      "bulk": false,
+      "named": true,
+      "line_match": true
+     },
+     {
+      "sha": "48477fa7e20a5c94e27b8cd5d5147c8d0f312d41",
+      "lines": 1,
+      "files": 2,
+      "date": "2026-10-28T22:30:26Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "2 candidates: a person names the introducer; the fault row names the first"
+   }
+  },
+  {
+   "cl": "CL-452",
+   "fix_commit": "bb3e2603",
+   "logged_at": "2026-10-29T12:19:14Z",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-452",
+    "fix_commit": "bb3e2603",
+    "parent": "000d901e74df3e1af5d2fbaa1b63b1acc3186bfa",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+      "lines": 2,
+      "files": 25,
+      "date": "2026-10-17T16:11:35+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 25 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-455",
+   "fix_commit": "a1aa4cb7",
+   "logged_at": "2026-10-29T12:33:19Z",
+   "as_built": "SINGLE",
+   "as_built_top": "4ad53b4cb463855bd4c3d6e691c2f005b1d0c292",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-455",
+    "fix_commit": "a1aa4cb7",
+    "parent": "30c09c4932810c7b3b41d0c90703037587b27a95",
+    "status": "SINGLE",
+    "attributed": "4ad53b4cb463855bd4c3d6e691c2f005b1d0c292",
+    "candidates": [
+     {
+      "sha": "4ad53b4cb463855bd4c3d6e691c2f005b1d0c292",
+      "lines": 8,
+      "files": 3,
+      "date": "2026-10-28T16:15:09Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-456",
+   "fix_commit": "97178eb2",
+   "logged_at": "2026-10-29T12:56:04Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "521e6f1b63413f6bf4e8938a4a8fa0a6dd5066d4",
+   "hand": null,
+   "robust": {
+    "cl": "CL-456",
+    "fix_commit": "97178eb2",
+    "parent": "ed23190b8f2491c264f2413fe8df7056c3b19826",
+    "status": "NO_REMOVAL",
+    "attributed": null,
+    "candidates": [],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fix removes no substantive line in the module(s) the row names"
+   }
+  },
+  {
+   "cl": "CL-457",
+   "fix_commit": "8de3ee3d",
+   "logged_at": "2026-10-29T14:08:53Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "300a2a4ddbb2320736db8ae71dc845b9c2248590",
+   "hand": null,
+   "robust": {
+    "cl": "CL-457",
+    "fix_commit": "8de3ee3d",
+    "parent": "decf8787ef34d1f43b203305dbc856d7359bbf2c",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "599f5217f25827dae51e21736d46e4632bf23964",
+      "lines": 19,
+      "files": 30,
+      "date": "2026-10-09T15:24:55+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 30 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-461",
+   "fix_commit": "2d1e173f",
+   "logged_at": "2026-10-29T14:49:42Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "724987ffc91c0fce4fc669f5aed295f72fe69517",
+   "hand": "724987ff",
+   "robust": {
+    "cl": "CL-461",
+    "fix_commit": "2d1e173f",
+    "parent": "51e39c12f94df2be798c00fc3da62a51aa0859cd",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "724987ffc91c0fce4fc669f5aed295f72fe69517",
+      "lines": 3,
+      "files": 9,
+      "date": "2026-10-15T13:46:23+01:00",
+      "bulk": false,
+      "named": true,
+      "line_match": true
+     },
+     {
+      "sha": "e1a98b3b7f32e666c842de7cc798c60d8459fa03",
+      "lines": 1,
+      "files": 24,
+      "date": "2026-10-14T20:16:25+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "2 candidates: a person names the introducer; the fault row names the first"
+   }
+  },
+  {
+   "cl": "CL-465",
+   "fix_commit": "161655a0",
+   "logged_at": "2026-10-29T14:49:42Z",
+   "as_built": "SINGLE",
+   "as_built_top": "6c3e754c3ebc5bc5eaba0b664fb871675c355b73",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-465",
+    "fix_commit": "161655a0",
+    "parent": "39ed75218584f40c99a8496da93ce616168b913e",
+    "status": "SINGLE",
+    "attributed": "6c3e754c3ebc5bc5eaba0b664fb871675c355b73",
+    "candidates": [
+     {
+      "sha": "6c3e754c3ebc5bc5eaba0b664fb871675c355b73",
+      "lines": 62,
+      "files": 11,
+      "date": "2026-09-30T15:06:08+01:00",
+      "bulk": false,
+      "named": true,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fault row also names it"
+   }
+  },
+  {
+   "cl": "CL-468",
+   "fix_commit": "d55b2fd8",
+   "logged_at": "2026-10-29T14:49:42Z",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-468",
+    "fix_commit": "d55b2fd8",
+    "parent": "88da15bcceca62921a79bc10a19d99985c494057",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "860f57a21d961a27651d78b10a4722b1b36a2217",
+      "lines": 1,
+      "files": 212,
+      "date": "2026-10-09T15:25:04+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 212 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-470",
+   "fix_commit": "fd298522",
+   "logged_at": "2026-10-29T14:49:42Z",
+   "as_built": "SINGLE",
+   "as_built_top": "03faa2959c39f45937445bdfeb8c58adf6b77171",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-470",
+    "fix_commit": "fd298522",
+    "parent": "6ce6b18b5d7240fd2b2cc16c8cd0d21dc1e735cf",
+    "status": "SINGLE",
+    "attributed": "03faa2959c39f45937445bdfeb8c58adf6b77171",
+    "candidates": [
+     {
+      "sha": "03faa2959c39f45937445bdfeb8c58adf6b77171",
+      "lines": 8,
+      "files": 8,
+      "date": "2026-09-19T01:24:25+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-471",
+   "fix_commit": "b8ce0966",
+   "logged_at": "2026-10-29T14:49:42Z",
+   "as_built": "SINGLE",
+   "as_built_top": "35e0f1c564467b10c3b6f65a8bbfb667a0e70fa3",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-471",
+    "fix_commit": "b8ce0966",
+    "parent": "d55b2fd8d199d5ff5fba02ee2b823958db546967",
+    "status": "SINGLE",
+    "attributed": "35e0f1c564467b10c3b6f65a8bbfb667a0e70fa3",
+    "candidates": [
+     {
+      "sha": "35e0f1c564467b10c3b6f65a8bbfb667a0e70fa3",
+      "lines": 2,
+      "files": 11,
+      "date": "2026-10-08T18:10:54+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-472",
+   "fix_commit": "60c0688f",
+   "logged_at": "2026-10-29T17:25:54Z",
+   "as_built": "SINGLE",
+   "as_built_top": "01da31213fe9950b5c7a9df650968e135aa29186",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-472",
+    "fix_commit": "60c0688f",
+    "parent": "d481aa8cd85798bb7b78f30ee7dbdf68ce8a00f9",
+    "status": "SINGLE",
+    "attributed": "01da31213fe9950b5c7a9df650968e135aa29186",
+    "candidates": [
+     {
+      "sha": "01da31213fe9950b5c7a9df650968e135aa29186",
+      "lines": 20,
+      "files": 9,
+      "date": "2026-09-18T21:07:04+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-474",
+   "fix_commit": "fe77e606",
+   "logged_at": "2026-10-30T11:49:04Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   "hand": null,
+   "robust": {
+    "cl": "CL-474",
+    "fix_commit": "fe77e606",
+    "parent": "8f44c7c1dee4e865f92affe637c88cd0d44f8275",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "7f45746b034e76ae53e9de28f201e16e863d90f9",
+      "lines": 5,
+      "files": 1,
+      "date": "2026-10-29T03:45:23Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+      "lines": 2,
+      "files": 7,
+      "date": "2026-10-20T13:55:38+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "48477fa7e20a5c94e27b8cd5d5147c8d0f312d41",
+      "lines": 2,
+      "files": 2,
+      "date": "2026-10-28T22:30:26Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "6fea98bb6e07f9767c3c9fee6fe62dee00405711",
+      "lines": 2,
+      "files": 67,
+      "date": "2026-10-23T12:37:00+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "172f9f005f75526e01ee7abc875d4dda576777b9",
+      "lines": 1,
+      "files": 2,
+      "date": "2026-10-28T13:38:33Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "3c152987a9bf357bc2b14222c8b595ff5bde4a0e",
+      "lines": 1,
+      "files": 5,
+      "date": "2026-10-28T14:15:56Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "5d80a454acadad36d4793926c5b4da86ee019d1f",
+      "lines": 1,
+      "files": 2,
+      "date": "2026-10-29T00:46:19Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "afe2474faf3303755d81237b20635a3178d48dc3",
+      "lines": 1,
+      "files": 3,
+      "date": "2026-10-29T06:34:15Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+      "lines": 1,
+      "files": 2,
+      "date": "2026-10-28T21:12:26Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [
+     {
+      "sha": "2f79d346678240e64fcdb7028d8b292b86bc3684",
+      "reason": "LATE"
+     }
+    ],
+    "walked": 0,
+    "why": "9 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-477",
+   "fix_commit": "e7bb1270",
+   "logged_at": "2026-10-30T16:14:11Z",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-477",
+    "fix_commit": "e7bb1270",
+    "parent": "3156497d1d16645805f8e85fe3dd27afc69301f3",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "d86eb2c680d56926038c964f5c22eaa24887ba29",
+      "lines": 5,
+      "files": 39,
+      "date": "2026-10-19T12:43:53+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 39 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-478",
+   "fix_commit": "5a19f0ef",
+   "logged_at": "2026-10-30T18:31:25Z",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-478",
+    "fix_commit": "5a19f0ef",
+    "parent": "b8ce0966c641010c0cf4e0e17bb2ba36b4a6595e",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "7e001a9d21c5519413fc38ce81e66fca7a9a2fbf",
+      "lines": 4,
+      "files": 23,
+      "date": "2026-10-22T12:35:57+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "b2eace5866a2d8d1cb13d04cb21ae716bd5c7ae8",
+      "lines": 4,
+      "files": 69,
+      "date": "2026-10-20T13:51:46+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 23 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-479",
+   "fix_commit": "31e98fc1",
+   "logged_at": "2026-10-30T18:37:57Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "0c887a5d54578608c2652fd3ae1d780a9cfc2be2",
+   "hand": null,
+   "robust": {
+    "cl": "CL-479",
+    "fix_commit": "31e98fc1",
+    "parent": "f20218c05c18969ed3656dc669712aca436afc6b",
+    "status": "NO_REMOVAL",
+    "attributed": null,
+    "candidates": [],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fix removes no substantive line in the module(s) the row names"
+   }
+  },
+  {
+   "cl": "CL-491",
+   "fix_commit": "97178eb2",
+   "logged_at": "2026-11-02T15:10:42Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "521e6f1b63413f6bf4e8938a4a8fa0a6dd5066d4",
+   "hand": null,
+   "robust": {
+    "cl": "CL-491",
+    "fix_commit": "97178eb2",
+    "parent": "ed23190b8f2491c264f2413fe8df7056c3b19826",
+    "status": "NO_REMOVAL",
+    "attributed": null,
+    "candidates": [],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fix removes no substantive line in the module(s) the row names"
+   }
+  },
+  {
+   "cl": "CL-492",
+   "fix_commit": "31e98fc1",
+   "logged_at": "2026-11-02T17:10:15Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "0c887a5d54578608c2652fd3ae1d780a9cfc2be2",
+   "hand": null,
+   "robust": {
+    "cl": "CL-492",
+    "fix_commit": "31e98fc1",
+    "parent": "f20218c05c18969ed3656dc669712aca436afc6b",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "2b56a7602faa7d2345b112dee872e2410dbb7a2a",
+      "lines": 1,
+      "files": 24,
+      "date": "2026-10-07T11:23:31+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "d3f34b5b913d2408a4cef012dc1fdc992923cf94",
+      "lines": 1,
+      "files": 14,
+      "date": "2026-11-02T11:54:25Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 24 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-493",
+   "fix_commit": "31e98fc1",
+   "logged_at": "2026-11-02T17:10:15Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "0c887a5d54578608c2652fd3ae1d780a9cfc2be2",
+   "hand": null,
+   "robust": {
+    "cl": "CL-493",
+    "fix_commit": "31e98fc1",
+    "parent": "f20218c05c18969ed3656dc669712aca436afc6b",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "0c887a5d54578608c2652fd3ae1d780a9cfc2be2",
+      "lines": 8,
+      "files": 12,
+      "date": "2026-10-15T16:20:38+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "eda89a50be556ed2b12bd799e5eb8e8b494457c2",
+      "lines": 2,
+      "files": 11,
+      "date": "2026-09-18T16:39:25+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "d3f34b5b913d2408a4cef012dc1fdc992923cf94",
+      "lines": 1,
+      "files": 14,
+      "date": "2026-11-02T11:54:25Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "3 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-497",
+   "fix_commit": "ea5ccea2",
+   "logged_at": "2026-11-02T18:00:28Z",
+   "as_built": "SINGLE",
+   "as_built_top": "31e98fc11d3c79669e4799bfff66c0db703e1902",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-497",
+    "fix_commit": "ea5ccea2",
+    "parent": "b5bb72eab52063be7a19f693c06c2385354b4e4f",
+    "status": "SINGLE",
+    "attributed": "31e98fc11d3c79669e4799bfff66c0db703e1902",
+    "candidates": [
+     {
+      "sha": "31e98fc11d3c79669e4799bfff66c0db703e1902",
+      "lines": 2,
+      "files": 10,
+      "date": "2026-11-02T17:55:20Z",
+      "bulk": false,
+      "named": true,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fault row also names it"
+   }
+  },
+  {
+   "cl": "CL-503",
+   "fix_commit": "91ff6263",
+   "logged_at": "2026-11-03T11:59:01Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "cce869abde8549cb53c0f27e2583dd713aee9688",
+   "hand": null,
+   "robust": {
+    "cl": "CL-503",
+    "fix_commit": "91ff6263",
+    "parent": "56f17f8cfa0322f2c7561f8789ee42ef39948832",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "98b81884ec34526127033e92a180fc8bc7842df6",
+      "lines": 3,
+      "files": 17,
+      "date": "2026-10-26T12:43:58Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "83ce489cee333ad94624a5100a6180adb15bc86c",
+      "lines": 2,
+      "files": 15,
+      "date": "2026-10-27T14:55:16Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [
+     {
+      "sha": "cce869abde8549cb53c0f27e2583dd713aee9688",
+      "reason": "LATE"
+     }
+    ],
+    "walked": 3,
+    "why": "2 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-504",
+   "fix_commit": "bd2cd248",
+   "logged_at": "2026-11-03T11:59:01Z",
+   "as_built": "SINGLE",
+   "as_built_top": "db2b1727e81abf1353d2f1e6aacd65a95a77ee5e",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-504",
+    "fix_commit": "bd2cd248",
+    "parent": "36bc7ec883b595aa9c9881deb8fbc8139c2adea1",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "db2b1727e81abf1353d2f1e6aacd65a95a77ee5e",
+      "lines": 1,
+      "files": 14,
+      "date": "2026-07-28T15:54:08+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "1 removed line(s) of evidence, fewer than 2"
+   }
+  },
+  {
+   "cl": "CL-506",
+   "fix_commit": "851852b6",
+   "logged_at": "2026-11-03T12:42:31Z",
+   "as_built": "SINGLE",
+   "as_built_top": "97178eb2902a99b0b29916babaef8703580b3391",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-506",
+    "fix_commit": "851852b6",
+    "parent": "dbb7c0685dd09ecaf91d72c67f16f7f0a96b7c07",
+    "status": "SINGLE",
+    "attributed": "97178eb2902a99b0b29916babaef8703580b3391",
+    "candidates": [
+     {
+      "sha": "97178eb2902a99b0b29916babaef8703580b3391",
+      "lines": 11,
+      "files": 11,
+      "date": "2026-11-03T11:57:38Z",
+      "bulk": false,
+      "named": true,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fault row also names it"
+   }
+  },
+  {
+   "cl": "CL-515",
+   "fix_commit": "313e5899",
+   "logged_at": "2026-11-03T15:22:21Z",
+   "as_built": "SINGLE",
+   "as_built_top": "911d81a8a3284848a5266de6cd507ff8de712a3f",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-515",
+    "fix_commit": "313e5899",
+    "parent": "b82494acc9da3802d86e6b688f0a83d90ed4af4f",
+    "status": "SINGLE",
+    "attributed": "911d81a8a3284848a5266de6cd507ff8de712a3f",
+    "candidates": [
+     {
+      "sha": "911d81a8a3284848a5266de6cd507ff8de712a3f",
+      "lines": 3,
+      "files": 4,
+      "date": "2026-10-29T12:45:38Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-522",
+   "fix_commit": "703c8f74",
+   "logged_at": "2026-11-04T12:22:09Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "31e98fc11d3c79669e4799bfff66c0db703e1902",
+   "hand": null,
+   "robust": {
+    "cl": "CL-522",
+    "fix_commit": "703c8f74",
+    "parent": "1f9e93e77242362f9222f56ddab0653eb4dcfc64",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "d580002ebe07033b4a2abcc060c5136d3f0d6762",
+      "lines": 10,
+      "files": 160,
+      "date": "2026-09-03T20:00:12+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "2b56a7602faa7d2345b112dee872e2410dbb7a2a",
+      "lines": 6,
+      "files": 24,
+      "date": "2026-10-07T11:23:31+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "421d9e62210c0f36445cacf15972e84dd69c3325",
+      "lines": 4,
+      "files": 25,
+      "date": "2026-10-20T15:19:34+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "31e98fc11d3c79669e4799bfff66c0db703e1902",
+      "lines": 2,
+      "files": 10,
+      "date": "2026-11-02T17:55:20Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "d3f34b5b913d2408a4cef012dc1fdc992923cf94",
+      "lines": 2,
+      "files": 14,
+      "date": "2026-11-02T11:54:25Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "0c887a5d54578608c2652fd3ae1d780a9cfc2be2",
+      "lines": 1,
+      "files": 12,
+      "date": "2026-10-15T16:20:38+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "a44f3f78cdb56fa5103e777f649c8673a8063b81",
+      "lines": 1,
+      "files": 19,
+      "date": "2026-10-23T15:06:24+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 160 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-524",
+   "fix_commit": "703c8f74",
+   "logged_at": "2026-11-04T12:22:09Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "31e98fc11d3c79669e4799bfff66c0db703e1902",
+   "hand": null,
+   "robust": {
+    "cl": "CL-524",
+    "fix_commit": "703c8f74",
+    "parent": "1f9e93e77242362f9222f56ddab0653eb4dcfc64",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "d580002ebe07033b4a2abcc060c5136d3f0d6762",
+      "lines": 10,
+      "files": 160,
+      "date": "2026-09-03T20:00:12+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "2b56a7602faa7d2345b112dee872e2410dbb7a2a",
+      "lines": 6,
+      "files": 24,
+      "date": "2026-10-07T11:23:31+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "421d9e62210c0f36445cacf15972e84dd69c3325",
+      "lines": 4,
+      "files": 25,
+      "date": "2026-10-20T15:19:34+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "31e98fc11d3c79669e4799bfff66c0db703e1902",
+      "lines": 2,
+      "files": 10,
+      "date": "2026-11-02T17:55:20Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "d3f34b5b913d2408a4cef012dc1fdc992923cf94",
+      "lines": 2,
+      "files": 14,
+      "date": "2026-11-02T11:54:25Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "0c887a5d54578608c2652fd3ae1d780a9cfc2be2",
+      "lines": 1,
+      "files": 12,
+      "date": "2026-10-15T16:20:38+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "a44f3f78cdb56fa5103e777f649c8673a8063b81",
+      "lines": 1,
+      "files": 19,
+      "date": "2026-10-23T15:06:24+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 160 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-526",
+   "fix_commit": "1b1ddb4e",
+   "logged_at": "2026-11-04T13:57:32Z",
+   "as_built": "SINGLE",
+   "as_built_top": "fe77e6060729a498804c40d40c966fce6853df98",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-526",
+    "fix_commit": "1b1ddb4e",
+    "parent": "83974d7415598933233e00af5d0439a69339e4cf",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "fe77e6060729a498804c40d40c966fce6853df98",
+      "lines": 1,
+      "files": 7,
+      "date": "2026-10-30T18:21:04Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "1 removed line(s) of evidence, fewer than 2"
+   }
+  },
+  {
+   "cl": "CL-529",
+   "fix_commit": "a1feed3c",
+   "logged_at": "2026-11-04T14:02:57Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "521e6f1b63413f6bf4e8938a4a8fa0a6dd5066d4",
+   "hand": null,
+   "robust": {
+    "cl": "CL-529",
+    "fix_commit": "a1feed3c",
+    "parent": "19270a5d2bd522ddb9de98ff094159aa1ba55cdc",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "25cbd04e0aa814a9d0460a5ef6b45763a5cdc70f",
+      "lines": 4,
+      "files": 14,
+      "date": "2026-10-03T14:16:14+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "9f8f39e246369ca11942acf3f2b44076e4c6f227",
+      "lines": 1,
+      "files": 18,
+      "date": "2026-10-12T21:33:40+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "2 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-531",
+   "fix_commit": "a1feed3c",
+   "logged_at": "2026-11-04T14:02:57Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "521e6f1b63413f6bf4e8938a4a8fa0a6dd5066d4",
+   "hand": "25cbd04e",
+   "robust": {
+    "cl": "CL-531",
+    "fix_commit": "a1feed3c",
+    "parent": "19270a5d2bd522ddb9de98ff094159aa1ba55cdc",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "7cad5741b7805dc11e14fad8d0c946ab309771c7",
+      "lines": 6,
+      "files": 46,
+      "date": "2026-09-26T05:31:32+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "25cbd04e0aa814a9d0460a5ef6b45763a5cdc70f",
+      "lines": 4,
+      "files": 14,
+      "date": "2026-10-03T14:16:14+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "9f8f39e246369ca11942acf3f2b44076e4c6f227",
+      "lines": 1,
+      "files": 18,
+      "date": "2026-10-12T21:33:40+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [
+     {
+      "sha": "b3574b620da17ec772490b144c2ef2163c575e89",
+      "reason": "LATE"
+     }
+    ],
+    "walked": 1,
+    "why": "the top candidate changed 46 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-535",
+   "fix_commit": "dff146e4",
+   "logged_at": "2026-11-04T17:36:05Z",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-535",
+    "fix_commit": "dff146e4",
+    "parent": "74ed7feb232c241d707606c0bea34200e47daeb5",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+      "lines": 1,
+      "files": 25,
+      "date": "2026-10-17T16:11:35+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 25 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-542",
+   "fix_commit": "78e15506",
+   "logged_at": "2026-11-04T17:52:09Z",
+   "as_built": "SINGLE",
+   "as_built_top": "98c35a96d8a83e5bc4b3ce61baf95956cc10bd85",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-542",
+    "fix_commit": "78e15506",
+    "parent": "703c8f74a543d1a8387210b0a286fd70e13f1a22",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "98c35a96d8a83e5bc4b3ce61baf95956cc10bd85",
+      "lines": 1,
+      "files": 9,
+      "date": "2026-10-05T01:41:21+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "1 removed line(s) of evidence, fewer than 2"
+   }
+  },
+  {
+   "cl": "CL-543",
+   "fix_commit": "dff146e4",
+   "logged_at": "2026-11-04T17:52:09Z",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-543",
+    "fix_commit": "dff146e4",
+    "parent": "74ed7feb232c241d707606c0bea34200e47daeb5",
+    "status": "NO_REMOVAL",
+    "attributed": null,
+    "candidates": [],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fix removes no substantive line in the module(s) the row names"
+   }
+  },
+  {
+   "cl": "CL-548",
+   "fix_commit": "540ebc18",
+   "logged_at": "2026-11-04T18:07:23Z",
+   "as_built": "SINGLE",
+   "as_built_top": "a77951a0c65a0b5053d157a6ef39b2dd5e786b33",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-548",
+    "fix_commit": "540ebc18",
+    "parent": "40e7d20e5622ae5dbe37e0ef9016d13b207332fa",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "a77951a0c65a0b5053d157a6ef39b2dd5e786b33",
+      "lines": 1,
+      "files": 7,
+      "date": "2026-10-23T16:27:36+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "1 removed line(s) of evidence, fewer than 2"
+   }
+  },
+  {
+   "cl": "CL-549",
+   "fix_commit": "87af49d7",
+   "logged_at": "2026-11-04T18:07:23Z",
+   "as_built": "SINGLE",
+   "as_built_top": "7419415da8d17a2653f5b1d052e39f0943a6961a",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-549",
+    "fix_commit": "87af49d7",
+    "parent": "4b05f8275c450668ab9d7473b97ad16860a4b14c",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "7419415da8d17a2653f5b1d052e39f0943a6961a",
+      "lines": 1,
+      "files": 2,
+      "date": "2026-10-06T13:36:12+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "1 removed line(s) of evidence, fewer than 2"
+   }
+  },
+  {
+   "cl": "CL-553",
+   "fix_commit": "a1feed3c",
+   "logged_at": "2026-11-04T18:13:20Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "521e6f1b63413f6bf4e8938a4a8fa0a6dd5066d4",
+   "hand": null,
+   "robust": {
+    "cl": "CL-553",
+    "fix_commit": "a1feed3c",
+    "parent": "19270a5d2bd522ddb9de98ff094159aa1ba55cdc",
+    "status": "SINGLE",
+    "attributed": "521e6f1b63413f6bf4e8938a4a8fa0a6dd5066d4",
+    "candidates": [
+     {
+      "sha": "521e6f1b63413f6bf4e8938a4a8fa0a6dd5066d4",
+      "lines": 5,
+      "files": 10,
+      "date": "2026-09-22T11:39:34+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-560",
+   "fix_commit": "e9657313",
+   "logged_at": "2026-11-04T19:37:32Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   "hand": null,
+   "robust": {
+    "cl": "CL-560",
+    "fix_commit": "e9657313",
+    "parent": "98cc7125f38aeb2bb5df18a086707311b26a16b1",
+    "status": "SINGLE",
+    "attributed": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+    "candidates": [
+     {
+      "sha": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+      "lines": 7,
+      "files": 16,
+      "date": "2026-10-28T13:30:15Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-561",
+   "fix_commit": "a1feed3c",
+   "logged_at": "2026-11-04T19:57:30Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "521e6f1b63413f6bf4e8938a4a8fa0a6dd5066d4",
+   "hand": null,
+   "robust": {
+    "cl": "CL-561",
+    "fix_commit": "a1feed3c",
+    "parent": "19270a5d2bd522ddb9de98ff094159aa1ba55cdc",
+    "status": "NO_REMOVAL",
+    "attributed": null,
+    "candidates": [],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fix removes no substantive line in the module(s) the row names"
+   }
+  },
+  {
+   "cl": "CL-563",
+   "fix_commit": "7c635cb4",
+   "logged_at": "2026-11-04T21:42:49Z",
+   "as_built": "SINGLE",
+   "as_built_top": "734b0932105c4f0424b6374efbdc8230fc2d0b76",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-563",
+    "fix_commit": "7c635cb4",
+    "parent": "0e71af44111ba94e713c6030468a141e10fbed45",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "734b0932105c4f0424b6374efbdc8230fc2d0b76",
+      "lines": 1,
+      "files": 15,
+      "date": "2026-10-26T12:02:59Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "1 removed line(s) of evidence, fewer than 2"
+   }
+  },
+  {
+   "cl": "CL-567",
+   "fix_commit": "6d24a1f2",
+   "logged_at": "2026-11-06T10:54:09Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "afe2474faf3303755d81237b20635a3178d48dc3",
+   "hand": "afe2474f",
+   "robust": {
+    "cl": "CL-567",
+    "fix_commit": "6d24a1f2",
+    "parent": "b3f44a3af82828aa97315fee4ea5118893caa70c",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "afe2474faf3303755d81237b20635a3178d48dc3",
+      "lines": 4,
+      "files": 3,
+      "date": "2026-10-29T06:34:15Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+      "lines": 1,
+      "files": 4,
+      "date": "2026-10-28T14:03:19Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "2 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-570",
+   "fix_commit": "9486f3cc",
+   "logged_at": "2026-11-06T13:30:34Z",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-570",
+    "fix_commit": "9486f3cc",
+    "parent": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "9a1816b0a9829a20de5c93386b16ea6cb51b3e87",
+      "lines": 2,
+      "files": 35,
+      "date": "2026-10-12T23:01:31+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "5b472392ded6c86b99313097ae086e84379b5991",
+      "lines": 1,
+      "files": 38,
+      "date": "2026-11-03T20:20:02Z",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 35 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-571",
+   "fix_commit": "9486f3cc",
+   "logged_at": "2026-11-06T14:40:58Z",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-571",
+    "fix_commit": "9486f3cc",
+    "parent": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "9a1816b0a9829a20de5c93386b16ea6cb51b3e87",
+      "lines": 2,
+      "files": 35,
+      "date": "2026-10-12T23:01:31+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 35 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-574",
+   "fix_commit": "e9657313",
+   "logged_at": "2026-11-06T15:05:40Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   "hand": null,
+   "robust": {
+    "cl": "CL-574",
+    "fix_commit": "e9657313",
+    "parent": "98cc7125f38aeb2bb5df18a086707311b26a16b1",
+    "status": "SINGLE",
+    "attributed": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+    "candidates": [
+     {
+      "sha": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+      "lines": 8,
+      "files": 17,
+      "date": "2026-11-04T21:27:07Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-576",
+   "fix_commit": "cee38277",
+   "logged_at": "2026-11-06T15:59:50Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "9486f3cc5b2e3659fa0dda4054b4df29367373a3",
+   "hand": null,
+   "robust": {
+    "cl": "CL-576",
+    "fix_commit": "cee38277",
+    "parent": "294aa4ab0e726a5983f850134c0e3f11fc1dd144",
+    "status": "SINGLE",
+    "attributed": "9486f3cc5b2e3659fa0dda4054b4df29367373a3",
+    "candidates": [
+     {
+      "sha": "9486f3cc5b2e3659fa0dda4054b4df29367373a3",
+      "lines": 2,
+      "files": 9,
+      "date": "2026-11-06T15:17:21Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-577",
+   "fix_commit": "cee38277",
+   "logged_at": "2026-11-06T16:00:49Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "9486f3cc5b2e3659fa0dda4054b4df29367373a3",
+   "hand": null,
+   "robust": {
+    "cl": "CL-577",
+    "fix_commit": "cee38277",
+    "parent": "294aa4ab0e726a5983f850134c0e3f11fc1dd144",
+    "status": "SINGLE",
+    "attributed": "9486f3cc5b2e3659fa0dda4054b4df29367373a3",
+    "candidates": [
+     {
+      "sha": "9486f3cc5b2e3659fa0dda4054b4df29367373a3",
+      "lines": 2,
+      "files": 9,
+      "date": "2026-11-06T15:17:21Z",
+      "bulk": false,
+      "named": true,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fault row also names it"
+   }
+  },
+  {
+   "cl": "CL-579",
+   "fix_commit": "117b3378",
+   "logged_at": "2026-11-06T17:47:00Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "110bc40064e70deb2773500fd174ae917133a2e7",
+   "hand": null,
+   "robust": {
+    "cl": "CL-579",
+    "fix_commit": "117b3378",
+    "parent": "cb461ef638e04bb204a57e9d2e75f5fc669d1b76",
+    "status": "NO_REMOVAL",
+    "attributed": null,
+    "candidates": [],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fix removes no substantive line in the module(s) the row names"
+   }
+  },
+  {
+   "cl": "CL-583",
+   "fix_commit": "cb461ef6",
+   "logged_at": "2026-11-09T13:15:50Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "650adf9e47ee365cb14a78228cb8522a10773014",
+   "hand": "650adf9e",
+   "robust": {
+    "cl": "CL-583",
+    "fix_commit": "cb461ef6",
+    "parent": "2f3403c09964d68a285fe436a2e563b0ae5be5cf",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "650adf9e47ee365cb14a78228cb8522a10773014",
+      "lines": 14,
+      "files": 12,
+      "date": "2026-10-19T15:37:40+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "bb3e26035e8e9d9ac071b7c77b839c6a2ad6224d",
+      "lines": 2,
+      "files": 6,
+      "date": "2026-10-29T14:31:11Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "2 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-584",
+   "fix_commit": "c1e13eb7",
+   "logged_at": "2026-11-09T17:15:28Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "c242e1f633f27f9b2b967d32c393b5061ef15b04",
+   "hand": null,
+   "robust": {
+    "cl": "CL-584",
+    "fix_commit": "c1e13eb7",
+    "parent": "5198b106084a48d1a59001201a188471043fa671",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "4c2c6d8de1332e71be52afcf455d982bdaa5ed40",
+      "lines": 4,
+      "files": 30,
+      "date": "2026-10-20T20:05:58+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "c242e1f633f27f9b2b967d32c393b5061ef15b04",
+      "lines": 2,
+      "files": 17,
+      "date": "2026-11-02T16:07:08Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "32aa74d4166fe313a5a0c13bfccaf1b6876f66d3",
+      "lines": 1,
+      "files": 33,
+      "date": "2026-10-22T16:50:38+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 30 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-589",
+   "fix_commit": "117b3378",
+   "logged_at": "2026-11-09T17:15:28Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "110bc40064e70deb2773500fd174ae917133a2e7",
+   "hand": "110bc400",
+   "robust": {
+    "cl": "CL-589",
+    "fix_commit": "117b3378",
+    "parent": "cb461ef638e04bb204a57e9d2e75f5fc669d1b76",
+    "status": "SINGLE",
+    "attributed": "110bc40064e70deb2773500fd174ae917133a2e7",
+    "candidates": [
+     {
+      "sha": "110bc40064e70deb2773500fd174ae917133a2e7",
+      "lines": 2,
+      "files": 8,
+      "date": "2026-10-16T17:21:16+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-590",
+   "fix_commit": "117b3378",
+   "logged_at": "2026-11-09T17:15:28Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "110bc40064e70deb2773500fd174ae917133a2e7",
+   "hand": "dff146e4",
+   "robust": {
+    "cl": "CL-590",
+    "fix_commit": "117b3378",
+    "parent": "cb461ef638e04bb204a57e9d2e75f5fc669d1b76",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "dff146e480e1c7400c13d62d08b87eb750c26169",
+      "lines": 1,
+      "files": 8,
+      "date": "2026-11-04T17:18:11Z",
+      "bulk": false,
+      "named": true,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "1 removed line(s) of evidence, fewer than 2"
+   }
+  },
+  {
+   "cl": "CL-591",
+   "fix_commit": "9b48c0b8",
+   "logged_at": "2026-11-09T21:42:33Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   "hand": null,
+   "robust": {
+    "cl": "CL-591",
+    "fix_commit": "9b48c0b8",
+    "parent": "b85e85e1dc6d8440176c82190c1bb890c523b9b3",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+      "lines": 7,
+      "files": 17,
+      "date": "2026-11-04T21:27:07Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+      "lines": 3,
+      "files": 7,
+      "date": "2026-10-20T13:55:38+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+      "lines": 3,
+      "files": 13,
+      "date": "2026-11-06T15:15:06Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "7cf7e00ec7ab2efb8cb706cb87d42b2c401b9b10",
+      "lines": 3,
+      "files": 5,
+      "date": "2026-10-19T17:58:35+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "650adf9e47ee365cb14a78228cb8522a10773014",
+      "lines": 2,
+      "files": 12,
+      "date": "2026-10-19T15:37:40+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "afe2474faf3303755d81237b20635a3178d48dc3",
+      "lines": 2,
+      "files": 3,
+      "date": "2026-10-29T06:34:15Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "b282d31b8733c30a820873f56d460c40d9fc9b36",
+      "lines": 2,
+      "files": 7,
+      "date": "2026-10-17T17:29:19+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+      "lines": 1,
+      "files": 25,
+      "date": "2026-10-17T16:11:35+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+      "lines": 1,
+      "files": 4,
+      "date": "2026-10-28T14:03:19Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "dd743f3396ccb3f018b4f4494f03854de4e9f49d",
+      "lines": 1,
+      "files": 5,
+      "date": "2026-10-19T12:14:13+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "e33040a8df773c6dd3b4f5f1a655ec8dd0bd14de",
+      "lines": 1,
+      "files": 9,
+      "date": "2026-10-19T17:20:52+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "11 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-592",
+   "fix_commit": "9b48c0b8",
+   "logged_at": "2026-11-09T21:42:33Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   "hand": null,
+   "robust": {
+    "cl": "CL-592",
+    "fix_commit": "9b48c0b8",
+    "parent": "b85e85e1dc6d8440176c82190c1bb890c523b9b3",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+      "lines": 22,
+      "files": 17,
+      "date": "2026-11-04T21:27:07Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "7cf7e00ec7ab2efb8cb706cb87d42b2c401b9b10",
+      "lines": 3,
+      "files": 5,
+      "date": "2026-10-19T17:58:35+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "650adf9e47ee365cb14a78228cb8522a10773014",
+      "lines": 2,
+      "files": 12,
+      "date": "2026-10-19T15:37:40+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "afe2474faf3303755d81237b20635a3178d48dc3",
+      "lines": 2,
+      "files": 3,
+      "date": "2026-10-29T06:34:15Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "b282d31b8733c30a820873f56d460c40d9fc9b36",
+      "lines": 2,
+      "files": 7,
+      "date": "2026-10-17T17:29:19+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+      "lines": 1,
+      "files": 13,
+      "date": "2026-11-06T15:15:06Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+      "lines": 1,
+      "files": 25,
+      "date": "2026-10-17T16:11:35+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+      "lines": 1,
+      "files": 4,
+      "date": "2026-10-28T14:03:19Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "dd743f3396ccb3f018b4f4494f03854de4e9f49d",
+      "lines": 1,
+      "files": 5,
+      "date": "2026-10-19T12:14:13+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "e33040a8df773c6dd3b4f5f1a655ec8dd0bd14de",
+      "lines": 1,
+      "files": 9,
+      "date": "2026-10-19T17:20:52+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "10 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-593",
+   "fix_commit": "6540ec45",
+   "logged_at": "2026-11-09T21:50:31Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "ece0ecc43821eb1b10b5585b83316e0a8bb289b8",
+   "hand": null,
+   "robust": {
+    "cl": "CL-593",
+    "fix_commit": "6540ec45",
+    "parent": "0c9918458e61e034ac6e58c0868839715c4ceb8a",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "ece0ecc43821eb1b10b5585b83316e0a8bb289b8",
+      "lines": 2,
+      "files": 12,
+      "date": "2026-10-04T04:10:01+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "33e433c0fa63b313de85b3e34cef4484e1a3cf60",
+      "lines": 1,
+      "files": 13,
+      "date": "2026-11-04T19:14:23Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "2 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-594",
+   "fix_commit": "b8eacb1c",
+   "logged_at": "2026-11-09T21:50:31Z",
+   "as_built": "SINGLE",
+   "as_built_top": "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-594",
+    "fix_commit": "b8eacb1c",
+    "parent": "ecd750c104159ba336f9ba1585c638c2f86db876",
+    "status": "SINGLE",
+    "attributed": "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+    "candidates": [
+     {
+      "sha": "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+      "lines": 18,
+      "files": 15,
+      "date": "2026-10-28T15:09:13Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-598",
+   "fix_commit": "8c6ff884",
+   "logged_at": "2026-11-09T23:30:04Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+   "hand": "6ce09c41",
+   "robust": {
+    "cl": "CL-598",
+    "fix_commit": "8c6ff884",
+    "parent": "b39466271703e36ef6f0ad069cb5e6f623e69483",
+    "status": "SINGLE",
+    "attributed": "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+    "candidates": [
+     {
+      "sha": "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+      "lines": 5,
+      "files": 15,
+      "date": "2026-10-28T15:09:13Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-599",
+   "fix_commit": "8c6ff884",
+   "logged_at": "2026-11-09T23:35:23Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+   "hand": null,
+   "robust": {
+    "cl": "CL-599",
+    "fix_commit": "8c6ff884",
+    "parent": "b39466271703e36ef6f0ad069cb5e6f623e69483",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+      "lines": 14,
+      "files": 13,
+      "date": "2026-11-06T15:15:06Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "650adf9e47ee365cb14a78228cb8522a10773014",
+      "lines": 10,
+      "files": 12,
+      "date": "2026-10-19T15:37:40+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "1e6c1fecf5dd7492bd3b947c04a9336372ee2516",
+      "lines": 1,
+      "files": 26,
+      "date": "2026-11-04T19:21:00Z",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "dd6cb447cb13fbe02b9e809d8990db0d97df82bc",
+      "lines": 1,
+      "files": 7,
+      "date": "2026-11-06T15:42:00Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "4 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-600",
+   "fix_commit": "c169f6ae",
+   "logged_at": "2026-11-10T04:50:16Z",
+   "as_built": "SINGLE",
+   "as_built_top": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-600",
+    "fix_commit": "c169f6ae",
+    "parent": "929e33d6c6a715fca41a7b7f9775a3165378c6ab",
+    "status": "SINGLE",
+    "attributed": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+    "candidates": [
+     {
+      "sha": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+      "lines": 2,
+      "files": 13,
+      "date": "2026-11-06T15:15:06Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-601",
+   "fix_commit": "c4e906a5",
+   "logged_at": "2026-11-10T07:41:45Z",
+   "as_built": "SINGLE",
+   "as_built_top": "8c6ff8845be47843fd52e99754fe2b0888190b65",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-601",
+    "fix_commit": "c4e906a5",
+    "parent": "f89c72da52ebefdbbf19a2b30b0430f625f77e81",
+    "status": "SINGLE",
+    "attributed": "8c6ff8845be47843fd52e99754fe2b0888190b65",
+    "candidates": [
+     {
+      "sha": "8c6ff8845be47843fd52e99754fe2b0888190b65",
+      "lines": 105,
+      "files": 15,
+      "date": "2026-11-10T00:47:43Z",
+      "bulk": false,
+      "named": true,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fault row also names it"
+   }
+  },
+  {
+   "cl": "CL-603",
+   "fix_commit": "c9d47ddf",
+   "logged_at": "2026-11-10T08:37:47Z",
+   "as_built": "SINGLE",
+   "as_built_top": "aa26f86db30b49a46e64ef8a33edeb6325dae412",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-603",
+    "fix_commit": "c9d47ddf",
+    "parent": "48aebea5e901c5cd7cd0f68a47bdc87c29475463",
+    "status": "SINGLE",
+    "attributed": "aa26f86db30b49a46e64ef8a33edeb6325dae412",
+    "candidates": [
+     {
+      "sha": "aa26f86db30b49a46e64ef8a33edeb6325dae412",
+      "lines": 7,
+      "files": 10,
+      "date": "2026-10-08T15:24:27+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-604",
+   "fix_commit": "1d778110",
+   "logged_at": "2026-11-10T09:45:52Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "bfa73b684c91277b90cde85da0ca39fbb2d77f17",
+   "hand": "b12fbaad",
+   "robust": {
+    "cl": "CL-604",
+    "fix_commit": "1d778110",
+    "parent": "f131a93e42ac9297d4e198a70e6f0de9226125e8",
+    "status": "NONE",
+    "attributed": null,
+    "candidates": [],
+    "excluded": [
+     {
+      "sha": "bfa73b684c91277b90cde85da0ca39fbb2d77f17",
+      "reason": "LATE"
+     }
+    ],
+    "walked": 0,
+    "why": "every blamed line leads to an excluded commit or no author"
+   }
+  },
+  {
+   "cl": "CL-605",
+   "fix_commit": "b8eacb1c",
+   "logged_at": "2026-11-10T09:45:52Z",
+   "as_built": "SINGLE",
+   "as_built_top": "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-605",
+    "fix_commit": "b8eacb1c",
+    "parent": "ecd750c104159ba336f9ba1585c638c2f86db876",
+    "status": "SINGLE",
+    "attributed": "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+    "candidates": [
+     {
+      "sha": "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+      "lines": 18,
+      "files": 15,
+      "date": "2026-10-28T15:09:13Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-608",
+   "fix_commit": "b1177ca3",
+   "logged_at": "2026-11-10T09:45:52Z",
+   "as_built": "SINGLE",
+   "as_built_top": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-608",
+    "fix_commit": "b1177ca3",
+    "parent": "d9080152d6bfd0925c7c2e831c049f8b5a9be87b",
+    "status": "SINGLE",
+    "attributed": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+    "candidates": [
+     {
+      "sha": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+      "lines": 5,
+      "files": 13,
+      "date": "2026-11-06T15:15:06Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-609",
+   "fix_commit": "dbb92a0d",
+   "logged_at": "2026-11-10T09:45:52Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "8c6ff8845be47843fd52e99754fe2b0888190b65",
+   "hand": "8c6ff884",
+   "robust": {
+    "cl": "CL-609",
+    "fix_commit": "dbb92a0d",
+    "parent": "b1177ca35f03c9ab604e28441c44f2eca545ac26",
+    "status": "SINGLE",
+    "attributed": "8c6ff8845be47843fd52e99754fe2b0888190b65",
+    "candidates": [
+     {
+      "sha": "8c6ff8845be47843fd52e99754fe2b0888190b65",
+      "lines": 11,
+      "files": 15,
+      "date": "2026-11-10T00:47:43Z",
+      "bulk": false,
+      "named": true,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 4,
+    "why": "the fault row also names it"
+   }
+  },
+  {
+   "cl": "CL-610",
+   "fix_commit": "dbb92a0d",
+   "logged_at": "2026-11-10T09:45:52Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "8c6ff8845be47843fd52e99754fe2b0888190b65",
+   "hand": "8c6ff884",
+   "robust": {
+    "cl": "CL-610",
+    "fix_commit": "dbb92a0d",
+    "parent": "b1177ca35f03c9ab604e28441c44f2eca545ac26",
+    "status": "SINGLE",
+    "attributed": "8c6ff8845be47843fd52e99754fe2b0888190b65",
+    "candidates": [
+     {
+      "sha": "8c6ff8845be47843fd52e99754fe2b0888190b65",
+      "lines": 4,
+      "files": 15,
+      "date": "2026-11-10T00:47:43Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 4,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-611",
+   "fix_commit": "c413fb5b",
+   "logged_at": "2026-11-10T09:46:18Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+   "hand": null,
+   "robust": {
+    "cl": "CL-611",
+    "fix_commit": "c413fb5b",
+    "parent": "dbb92a0dc581f4bc41e2729894518033d6850719",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+      "lines": 4,
+      "files": 13,
+      "date": "2026-11-06T15:15:06Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "8c6ff8845be47843fd52e99754fe2b0888190b65",
+      "lines": 1,
+      "files": 15,
+      "date": "2026-11-10T00:47:43Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [
+     {
+      "sha": "b1177ca35f03c9ab604e28441c44f2eca545ac26",
+      "reason": "LATE"
+     }
+    ],
+    "walked": 1,
+    "why": "2 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-613",
+   "fix_commit": "0dd3c2c4",
+   "logged_at": "2026-11-10T13:00:08Z",
+   "as_built": "SINGLE",
+   "as_built_top": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-613",
+    "fix_commit": "0dd3c2c4",
+    "parent": "75a523861cea2a392cf70846f67132327842f873",
+    "status": "SINGLE",
+    "attributed": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+    "candidates": [
+     {
+      "sha": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+      "lines": 3,
+      "files": 16,
+      "date": "2026-10-28T13:30:15Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-615",
+   "fix_commit": "56aad24a",
+   "logged_at": "2026-11-10T14:04:18Z",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-615",
+    "fix_commit": "56aad24a",
+    "parent": "926e92138f5e287ae2425cc34844987899b77285",
+    "status": "NO_REMOVAL",
+    "attributed": null,
+    "candidates": [],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fix removes no substantive line in the module(s) the row names"
+   }
+  },
+  {
+   "cl": "CL-617",
+   "fix_commit": "f78ec8c1",
+   "logged_at": "2026-11-10T14:38:38Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "7cf7e00ec7ab2efb8cb706cb87d42b2c401b9b10",
+   "hand": "b282d31b",
+   "robust": {
+    "cl": "CL-617",
+    "fix_commit": "f78ec8c1",
+    "parent": "8346b9180a076e4576e6df13b38b32ef08f813d5",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "7cf7e00ec7ab2efb8cb706cb87d42b2c401b9b10",
+      "lines": 4,
+      "files": 5,
+      "date": "2026-10-19T17:58:35+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "b282d31b8733c30a820873f56d460c40d9fc9b36",
+      "lines": 2,
+      "files": 7,
+      "date": "2026-10-17T17:29:19+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "1b0aa1d65dd0ddf56ee4e145260d35f8f044e05f",
+      "lines": 1,
+      "files": 4,
+      "date": "2026-10-19T21:35:14+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+      "lines": 1,
+      "files": 17,
+      "date": "2026-11-04T21:27:07Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "4 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-618",
+   "fix_commit": "19007f01",
+   "logged_at": "2026-11-10T15:20:41Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "84fdda0e9e1d6421e56052977b294a02761862e1",
+   "hand": "4e8d8a12",
+   "robust": {
+    "cl": "CL-618",
+    "fix_commit": "19007f01",
+    "parent": "5f0619ac46e684126eda558543c38a5327d1c150",
+    "status": "SINGLE",
+    "attributed": "4e8d8a12f440524ed9e240c9bbaa12edc57e60aa",
+    "candidates": [
+     {
+      "sha": "4e8d8a12f440524ed9e240c9bbaa12edc57e60aa",
+      "lines": 4,
+      "files": 15,
+      "date": "2026-10-05T15:50:27+01:00",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [
+     {
+      "sha": "84fdda0e9e1d6421e56052977b294a02761862e1",
+      "reason": "LATE"
+     }
+    ],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-620",
+   "fix_commit": "f6b1a25e",
+   "logged_at": "2026-11-10T15:20:59Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "613883d4773806164b839cf311da69de0677de2a",
+   "hand": null,
+   "robust": {
+    "cl": "CL-620",
+    "fix_commit": "f6b1a25e",
+    "parent": "541c314421db7739a003e6761ddfe634132b9128",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "078c18798d8e702112aea1157d002f2447b22902",
+      "lines": 5,
+      "files": 19,
+      "date": "2026-10-28T23:10:32Z",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 19 files (> 17): a person reads it"
+   }
+  },
+  {
+   "cl": "CL-621",
+   "fix_commit": "f6b1a25e",
+   "logged_at": "2026-11-10T15:20:59Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "613883d4773806164b839cf311da69de0677de2a",
+   "hand": null,
+   "robust": {
+    "cl": "CL-621",
+    "fix_commit": "f6b1a25e",
+    "parent": "541c314421db7739a003e6761ddfe634132b9128",
+    "status": "NO_REMOVAL",
+    "attributed": null,
+    "candidates": [],
+    "excluded": [],
+    "walked": 0,
+    "why": "the fix removes no substantive line in the module(s) the row names"
+   }
+  },
+  {
+   "cl": "CL-623",
+   "fix_commit": "e9657313",
+   "logged_at": "2026-11-10T17:20:58Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   "hand": "b12fbaad",
+   "robust": {
+    "cl": "CL-623",
+    "fix_commit": "e9657313",
+    "parent": "98cc7125f38aeb2bb5df18a086707311b26a16b1",
+    "status": "SINGLE",
+    "attributed": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+    "candidates": [
+     {
+      "sha": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+      "lines": 8,
+      "files": 17,
+      "date": "2026-11-04T21:27:07Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": ""
+   }
+  },
+  {
+   "cl": "CL-625",
+   "fix_commit": "a7123a7b",
+   "logged_at": "2026-11-10T18:32:52Z",
+   "as_built": "HAND_CHECK",
+   "as_built_top": "72a699875d3e3feca24bb83b9df59ec9cbf99b81",
+   "hand": null,
+   "robust": {
+    "cl": "CL-625",
+    "fix_commit": "a7123a7b",
+    "parent": "e614c1fff23732dbc47bffbb6815a9cabf714731",
+    "status": "HAND_CHECK",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "72a699875d3e3feca24bb83b9df59ec9cbf99b81",
+      "lines": 8,
+      "files": 5,
+      "date": "2026-11-04T23:04:12Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+      "lines": 5,
+      "files": 17,
+      "date": "2026-11-04T21:27:07Z",
+      "bulk": false,
+      "named": false,
+      "line_match": true
+     },
+     {
+      "sha": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+      "lines": 4,
+      "files": 25,
+      "date": "2026-10-17T16:11:35+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "3 candidates: a person names the introducer"
+   }
+  },
+  {
+   "cl": "CL-628",
+   "fix_commit": "4473ff73",
+   "logged_at": "2026-11-10T23:14:42Z",
+   "as_built": "NONE",
+   "as_built_top": null,
+   "hand": "UNCHECKED",
+   "robust": {
+    "cl": "CL-628",
+    "fix_commit": "4473ff73",
+    "parent": "8a6c5729984688f712f753e56a283104a1950967",
+    "status": "BULK_BLOCKED",
+    "attributed": null,
+    "candidates": [
+     {
+      "sha": "6fea98bb6e07f9767c3c9fee6fe62dee00405711",
+      "lines": 1,
+      "files": 67,
+      "date": "2026-10-23T12:37:00+01:00",
+      "bulk": true,
+      "named": false,
+      "line_match": true
+     }
+    ],
+    "excluded": [],
+    "walked": 0,
+    "why": "the top candidate changed 67 files (> 17): a person reads it"
+   }
+  }
+ ],
+ "spot_check": {
+  "seed": 71612,
+  "sample": [
+   "CL-436",
+   "CL-461",
+   "CL-455",
+   "CL-594",
+   "CL-613",
+   "CL-445",
+   "CL-465",
+   "CL-583"
+  ],
+  "show": {
+   "CL-436": {
+    "commit": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+    "how": "hand_agrees",
+    "robust": {
+     "cl": "CL-436",
+     "fix_commit": "c10a9752",
+     "parent": "691f0e93c7eeff8e574c6f032fae2c41c6298fd5",
+     "status": "HAND_CHECK",
+     "attributed": null,
+     "candidates": [
+      {
+       "sha": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+       "lines": 7,
+       "files": 4,
+       "date": "2026-10-28T14:03:19Z",
+       "bulk": false,
+       "named": true,
+       "line_match": true
+      },
+      {
+       "sha": "47a300727cfcc08efa801ef8a0f0586b9615ddf6",
+       "lines": 1,
+       "files": 25,
+       "date": "2026-10-17T16:11:35+01:00",
+       "bulk": true,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": "2 candidates: a person names the introducer; the fault row names the first"
+    }
+   },
+   "CL-461": {
+    "commit": "724987ffc91c0fce4fc669f5aed295f72fe69517",
+    "how": "hand_agrees",
+    "robust": {
+     "cl": "CL-461",
+     "fix_commit": "2d1e173f",
+     "parent": "51e39c12f94df2be798c00fc3da62a51aa0859cd",
+     "status": "HAND_CHECK",
+     "attributed": null,
+     "candidates": [
+      {
+       "sha": "724987ffc91c0fce4fc669f5aed295f72fe69517",
+       "lines": 3,
+       "files": 9,
+       "date": "2026-10-15T13:46:23+01:00",
+       "bulk": false,
+       "named": true,
+       "line_match": true
+      },
+      {
+       "sha": "e1a98b3b7f32e666c842de7cc798c60d8459fa03",
+       "lines": 1,
+       "files": 24,
+       "date": "2026-10-14T20:16:25+01:00",
+       "bulk": true,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": "2 candidates: a person names the introducer; the fault row names the first"
+    }
+   },
+   "CL-455": {
+    "commit": "4ad53b4cb463855bd4c3d6e691c2f005b1d0c292",
+    "how": "auto",
+    "robust": {
+     "cl": "CL-455",
+     "fix_commit": "a1aa4cb7",
+     "parent": "30c09c4932810c7b3b41d0c90703037587b27a95",
+     "status": "SINGLE",
+     "attributed": "4ad53b4cb463855bd4c3d6e691c2f005b1d0c292",
+     "candidates": [
+      {
+       "sha": "4ad53b4cb463855bd4c3d6e691c2f005b1d0c292",
+       "lines": 8,
+       "files": 3,
+       "date": "2026-10-28T16:15:09Z",
+       "bulk": false,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": ""
+    }
+   },
+   "CL-594": {
+    "commit": "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+    "how": "auto",
+    "robust": {
+     "cl": "CL-594",
+     "fix_commit": "b8eacb1c",
+     "parent": "ecd750c104159ba336f9ba1585c638c2f86db876",
+     "status": "SINGLE",
+     "attributed": "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+     "candidates": [
+      {
+       "sha": "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+       "lines": 18,
+       "files": 15,
+       "date": "2026-10-28T15:09:13Z",
+       "bulk": false,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": ""
+    }
+   },
+   "CL-613": {
+    "commit": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+    "how": "auto",
+    "robust": {
+     "cl": "CL-613",
+     "fix_commit": "0dd3c2c4",
+     "parent": "75a523861cea2a392cf70846f67132327842f873",
+     "status": "SINGLE",
+     "attributed": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+     "candidates": [
+      {
+       "sha": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+       "lines": 3,
+       "files": 16,
+       "date": "2026-10-28T13:30:15Z",
+       "bulk": false,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": ""
+    }
+   },
+   "CL-445": {
+    "commit": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+    "how": "auto",
+    "robust": {
+     "cl": "CL-445",
+     "fix_commit": "48477fa7",
+     "parent": "b9fc5119ac3cf1b8cf1bd79ebf3e42920da588b6",
+     "status": "SINGLE",
+     "attributed": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+     "candidates": [
+      {
+       "sha": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+       "lines": 2,
+       "files": 2,
+       "date": "2026-10-28T21:12:26Z",
+       "bulk": false,
+       "named": true,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": "the fault row also names it"
+    }
+   },
+   "CL-465": {
+    "commit": "6c3e754c3ebc5bc5eaba0b664fb871675c355b73",
+    "how": "auto",
+    "robust": {
+     "cl": "CL-465",
+     "fix_commit": "161655a0",
+     "parent": "39ed75218584f40c99a8496da93ce616168b913e",
+     "status": "SINGLE",
+     "attributed": "6c3e754c3ebc5bc5eaba0b664fb871675c355b73",
+     "candidates": [
+      {
+       "sha": "6c3e754c3ebc5bc5eaba0b664fb871675c355b73",
+       "lines": 62,
+       "files": 11,
+       "date": "2026-09-30T15:06:08+01:00",
+       "bulk": false,
+       "named": true,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": "the fault row also names it"
+    }
+   },
+   "CL-583": {
+    "commit": "650adf9e47ee365cb14a78228cb8522a10773014",
+    "how": "hand_agrees",
+    "robust": {
+     "cl": "CL-583",
+     "fix_commit": "cb461ef6",
+     "parent": "2f3403c09964d68a285fe436a2e563b0ae5be5cf",
+     "status": "HAND_CHECK",
+     "attributed": null,
+     "candidates": [
+      {
+       "sha": "650adf9e47ee365cb14a78228cb8522a10773014",
+       "lines": 14,
+       "files": 12,
+       "date": "2026-10-19T15:37:40+01:00",
+       "bulk": false,
+       "named": false,
+       "line_match": true
+      },
+      {
+       "sha": "bb3e26035e8e9d9ac071b7c77b839c6a2ad6224d",
+       "lines": 2,
+       "files": 6,
+       "date": "2026-10-29T14:31:11Z",
+       "bulk": false,
+       "named": false,
+       "line_match": true
+      }
+     ],
+     "excluded": [],
+     "walked": 0,
+     "why": "2 candidates: a person names the introducer"
+    }
+   }
+  },
+  "result": null
+ }
+}

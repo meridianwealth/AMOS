@@ -1,0 +1,208 @@
+{
+ "EURUSD": {
+  "A": {
+   "C 20-day high": "4/55",
+   "C three down": "2/59",
+   "R bottom fifth": "13/100",
+   "R mean + 1.5 ATR": "9/77",
+   "R narrowest of 7": "5/38"
+  },
+  "B": {
+   "C 20-day high": "8/55",
+   "C three down": "9/62",
+   "R bottom fifth": "34/101",
+   "R mean + 1.5 ATR": "14/77",
+   "R narrowest of 7": "10/40"
+  },
+  "M": {
+   "C 20-day high": "8/55",
+   "C three down": "8/61",
+   "R bottom fifth": "34/99",
+   "R mean + 1.5 ATR": "9/77",
+   "R narrowest of 7": "8/38"
+  }
+ },
+ "USDCHF": {
+  "A": {
+   "C 20-day high": "2/45",
+   "C three down": "13/32",
+   "R bottom fifth": "18/83",
+   "R mean + 1.5 ATR": "2/55",
+   "R narrowest of 7": "15/41"
+  },
+  "B": {
+   "C 20-day high": "4/45",
+   "C three down": "8/33",
+   "R bottom fifth": "29/88",
+   "R mean + 1.5 ATR": "9/56",
+   "R narrowest of 7": "20/43"
+  },
+  "M": {
+   "C 20-day high": "4/45",
+   "C three down": "8/32",
+   "R bottom fifth": "20/83",
+   "R mean + 1.5 ATR": "2/55",
+   "R narrowest of 7": "12/41"
+  }
+ },
+ "USDMXN": {
+  "A": {
+   "C 20-day high": "3/28",
+   "C three down": "20/75",
+   "R bottom fifth": "27/111",
+   "R mean + 1.5 ATR": "1/35",
+   "R narrowest of 7": "10/24"
+  },
+  "B": {
+   "C 20-day high": "2/32",
+   "C three down": "12/75",
+   "R bottom fifth": "44/115",
+   "R mean + 1.5 ATR": "8/41",
+   "R narrowest of 7": "9/23"
+  },
+  "M": {
+   "C 20-day high": "2/28",
+   "C three down": "12/75",
+   "R bottom fifth": "37/110",
+   "R mean + 1.5 ATR": "2/35",
+   "R narrowest of 7": "9/24"
+  }
+ },
+ "USDSGD": {
+  "A": {
+   "C 20-day high": "3/37",
+   "C three down": "10/38",
+   "R bottom fifth": "25/72",
+   "R mean + 1.5 ATR": "4/38",
+   "R narrowest of 7": "12/42"
+  },
+  "B": {
+   "C 20-day high": "5/38",
+   "C three down": "21/43",
+   "R bottom fifth": "49/74",
+   "R mean + 1.5 ATR": "11/38",
+   "R narrowest of 7": "25/43"
+  },
+  "M": {
+   "C 20-day high": "5/37",
+   "C three down": "19/39",
+   "R bottom fifth": "44/72",
+   "R mean + 1.5 ATR": "3/37",
+   "R narrowest of 7": "12/41"
+  }
+ },
+ "USDZAR": {
+  "A": {
+   "C 20-day high": "3/24",
+   "C three down": "11/60",
+   "R bottom fifth": "27/91",
+   "R mean + 1.5 ATR": "3/23",
+   "R narrowest of 7": "9/27"
+  },
+  "B": {
+   "C 20-day high": "3/26",
+   "C three down": "17/64",
+   "R bottom fifth": "49/97",
+   "R mean + 1.5 ATR": "11/23",
+   "R narrowest of 7": "21/30"
+  },
+  "M": {
+   "C 20-day high": "3/24",
+   "C three down": "16/60",
+   "R bottom fifth": "42/91",
+   "R mean + 1.5 ATR": "3/23",
+   "R narrowest of 7": "13/27"
+  }
+ },
+ "CHFZAR": {
+  "A": {
+   "C 20-day high": "7/35",
+   "C three down": "31/71",
+   "R bottom fifth": "40/110",
+   "R mean + 1.5 ATR": "4/22",
+   "R narrowest of 7": "16/30"
+  },
+  "B": {
+   "C 20-day high": "9/40",
+   "C three down": "22/71",
+   "R bottom fifth": "59/111",
+   "R mean + 1.5 ATR": "13/24",
+   "R narrowest of 7": "25/32"
+  },
+  "M": {
+   "C 20-day high": "8/35",
+   "C three down": "22/71",
+   "R bottom fifth": "53/109",
+   "R mean + 1.5 ATR": "6/22",
+   "R narrowest of 7": "16/30"
+  }
+ },
+ "pooled": {
+  "A": {
+   "C 20-day high": {
+    "differ": 22,
+    "broker_entry_days": 224
+   },
+   "R mean + 1.5 ATR": {
+    "differ": 23,
+    "broker_entry_days": 250
+   },
+   "R narrowest of 7": {
+    "differ": 67,
+    "broker_entry_days": 202
+   },
+   "C three down": {
+    "differ": 87,
+    "broker_entry_days": 335
+   },
+   "R bottom fifth": {
+    "differ": 150,
+    "broker_entry_days": 567
+   }
+  },
+  "B": {
+   "C 20-day high": {
+    "differ": 31,
+    "broker_entry_days": 236
+   },
+   "R mean + 1.5 ATR": {
+    "differ": 66,
+    "broker_entry_days": 259
+   },
+   "R narrowest of 7": {
+    "differ": 110,
+    "broker_entry_days": 211
+   },
+   "C three down": {
+    "differ": 89,
+    "broker_entry_days": 348
+   },
+   "R bottom fifth": {
+    "differ": 264,
+    "broker_entry_days": 586
+   }
+  },
+  "M": {
+   "C 20-day high": {
+    "differ": 30,
+    "broker_entry_days": 224
+   },
+   "R mean + 1.5 ATR": {
+    "differ": 25,
+    "broker_entry_days": 249
+   },
+   "R narrowest of 7": {
+    "differ": 70,
+    "broker_entry_days": 201
+   },
+   "C three down": {
+    "differ": 85,
+    "broker_entry_days": 338
+   },
+   "R bottom fifth": {
+    "differ": 230,
+    "broker_entry_days": 564
+   }
+  }
+ }
+}

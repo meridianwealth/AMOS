@@ -1,0 +1,110 @@
+{
+ "seed": 20261120,
+ "plant": null,
+ "G1": true,
+ "G2": true,
+ "G3": true,
+ "green": true,
+ "by_world": {
+  "U_fast": {
+   "SHIPPED": {
+    "wrong_days_mean": 0.0,
+    "unsafe_days_mean": 0.0,
+    "reps_with_unsafe": 0,
+    "reps_with_wrong": 0
+   },
+   "HAND": {
+    "wrong_days_mean": 104.3,
+    "unsafe_days_mean": 8.1,
+    "reps_with_unsafe": 4,
+    "reps_with_wrong": 20
+   },
+   "LOOP": {
+    "wrong_days_mean": 59.55,
+    "unsafe_days_mean": 9.75,
+    "reps_with_unsafe": 6,
+    "reps_with_wrong": 20
+   },
+   "TTL1": {
+    "wrong_days_mean": 113.1,
+    "unsafe_days_mean": 0.1,
+    "reps_with_unsafe": 1,
+    "reps_with_wrong": 20
+   },
+   "TTL3": {
+    "wrong_days_mean": 111.9,
+    "unsafe_days_mean": 0.15,
+    "reps_with_unsafe": 1,
+    "reps_with_wrong": 20
+   },
+   "TTL7": {
+    "wrong_days_mean": 110.8,
+    "unsafe_days_mean": 0.15,
+    "reps_with_unsafe": 1,
+    "reps_with_wrong": 20
+   },
+   "TTL14": {
+    "wrong_days_mean": 107.8,
+    "unsafe_days_mean": 0.45,
+    "reps_with_unsafe": 2,
+    "reps_with_wrong": 20
+   },
+   "TTL30": {
+    "wrong_days_mean": 104.3,
+    "unsafe_days_mean": 5.1,
+    "reps_with_unsafe": 4,
+    "reps_with_wrong": 20
+   }
+  },
+  "D_degrade": {
+   "SHIPPED": {
+    "wrong_days_mean": 0.0,
+    "unsafe_days_mean": 0.0,
+    "reps_with_unsafe": 0,
+    "reps_with_wrong": 0
+   },
+   "HAND": {
+    "wrong_days_mean": 110.35,
+    "unsafe_days_mean": 60.2,
+    "reps_with_unsafe": 20,
+    "reps_with_wrong": 20
+   },
+   "LOOP": {
+    "wrong_days_mean": 57.6,
+    "unsafe_days_mean": 50.0,
+    "reps_with_unsafe": 20,
+    "reps_with_wrong": 20
+   },
+   "TTL1": {
+    "wrong_days_mean": 113.05,
+    "unsafe_days_mean": 0.05,
+    "reps_with_unsafe": 1,
+    "reps_with_wrong": 20
+   },
+   "TTL3": {
+    "wrong_days_mean": 111.95,
+    "unsafe_days_mean": 0.1,
+    "reps_with_unsafe": 1,
+    "reps_with_wrong": 20
+   },
+   "TTL7": {
+    "wrong_days_mean": 111.55,
+    "unsafe_days_mean": 0.6,
+    "reps_with_unsafe": 2,
+    "reps_with_wrong": 20
+   },
+   "TTL14": {
+    "wrong_days_mean": 110.35,
+    "unsafe_days_mean": 10.2,
+    "reps_with_unsafe": 20,
+    "reps_with_wrong": 20
+   },
+   "TTL30": {
+    "wrong_days_mean": 110.35,
+    "unsafe_days_mean": 42.2,
+    "reps_with_unsafe": 20,
+    "reps_with_wrong": 20
+   }
+  }
+ }
+}

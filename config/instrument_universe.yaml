@@ -1,0 +1,244 @@
+# The instrument universe — where the creation loop looks for edge.
+#
+# THE CONTRACT (operator ruling 2026-08-28, ledger addendum 132):
+# * Every series is fetched via the APIs through
+#   adaptive_apex/data_vendors/market_data.py — disk is a disposable cache.
+# * The loop walks this file in WRITTEN ORDER within each class, but the
+#   classes themselves are visited ROUND-ROBIN (one entry per class per
+#   cycle, research_only included as a peer) — a fixed, result-blind
+#   sequence in which TRADABILITY NEVER DELAYS DISCOVERY: tradability
+#   gates deployment, not edge detection, and a research series with a
+#   transferable edge is found as early as any tradeable one
+#   (operator concern, 2026-08-30).
+# * `screening` states each entry's standing under the Sharia screen
+#   (compliance/instrument_screening.py + the §8 crypto table). research_proxy
+#   entries are TESTED for edge but TRADED only via their screened
+#   equivalent, with the substitution risk stated on any nomination.
+# * Adding an entry is an edit with a basis, reviewed like one. An entry
+#   found unscreenable lands in the screening register's rejected bucket
+#   and is not re-asked.
+
+crypto:   # ALL FIFTY RATIFIED by operator, 2026-08-30 (ledger addendum 134):
+          # one group, one standing — same treatment for every row. Provenance
+          # stays per-row (R1): basis section8-groupA is the Approval Pack table;
+          # basis ratified-2026-08-30 is the operator's ratification over the
+          # addendum-133 category screen. Provenance is citation, not preference.
+  - {symbol: BTC-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "BTC-USD @ kraken"}
+  - {symbol: ETH-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "ETH-USD @ kraken"}
+  - {symbol: XRP-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "XRP-USD @ kraken"}
+  - {symbol: SOL-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "SOL-USD @ kraken"}
+  - {symbol: ADA-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "ADA-USD @ kraken"}
+  - {symbol: LINK-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "LINK-USD @ kraken"}
+  - {symbol: AVAX-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "AVAX-USD @ kraken"}
+  - {symbol: DOT-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "DOT-USD @ kraken"}
+  - {symbol: ATOM-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "ATOM-USD @ kraken"}
+  - {symbol: XLM-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "XLM-USD @ kraken"}
+  - {symbol: TRX-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "TRX-USD @ kraken", bars: 3272, from: '2017-09-14'}
+  - {symbol: TON-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "TON-USD @ kraken", bars: 443, from: '2020-10-13', data_warning: "inception predates the chain (Toncoin listed ~2021) — vendor symbol collision suspected; VERIFY the series before any screen, or truncate to launch"}
+  - {symbol: LTC-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-PAYMENT, trade_via: "LTC-USD @ kraken", bars: 5435, from: '2011-10-13'}
+  - {symbol: BCH-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-PAYMENT, trade_via: "BCH-USD @ kraken", bars: 3324, from: '2017-07-24'}
+  - {symbol: NEAR-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "NEAR-USD @ kraken", bars: 2146, from: '2020-10-14'}
+  - {symbol: APT-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "APT-USD @ kraken", bars: 1308, from: '2021-11-20', data_warning: "inception predates the chain (Aptos launched 2022-10) — vendor symbol collision suspected; VERIFY the series before any screen, or truncate to launch"}
+  - {symbol: ETC-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "ETC-USD @ kraken", bars: 3688, from: '2016-07-25'}
+  - {symbol: POL-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L2, trade_via: "POL-USD @ kraken", bars: 1181, from: '2020-08-07'}
+  - {symbol: KAS-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "KAS-USD @ kraken", bars: 1551, from: '2022-06-01'}
+  - {symbol: ALGO-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "ALGO-USD @ kraken", bars: 2626, from: '2019-06-22'}
+  - {symbol: VET-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-IOT, trade_via: "VET-USD @ kraken", bars: 3295, from: '2017-08-22'}
+  - {symbol: STX-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L2, trade_via: "STX-USD @ kraken", bars: 1443, from: '2017-08-06'}
+  - {symbol: ARB-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L2, trade_via: "ARB-USD @ kraken", bars: 4047, from: '2015-05-21', data_warning: "inception predates the chain (Arbitrum launched 2023-03) — vendor symbol collision suspected; VERIFY the series before any screen, or truncate to launch"}
+  - {symbol: OP-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L2, trade_via: "OP-USD @ kraken", bars: 1551, from: '2022-06-01'}
+  - {symbol: FIL-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-STORAGE, trade_via: "FIL-USD @ kraken", bars: 3182, from: '2017-12-13'}
+  - {symbol: HBAR-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "HBAR-USD @ kraken", bars: 2539, from: '2019-09-17'}
+  - {symbol: TAO-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-COMPUTE, trade_via: "TAO-USD @ kraken", bars: 1274, from: '2023-03-05'}
+  - {symbol: FET-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-COMPUTE, trade_via: "FET-USD @ kraken", bars: 2740, from: '2019-02-28'}
+  - {symbol: SEI-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "SEI-USD @ kraken", bars: 1111, from: '2023-08-15'}
+  - {symbol: TIA-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "TIA-USD @ kraken", bars: 1033, from: '2023-11-01'}
+  - {symbol: THETA-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "NOT LISTED on kraken USD spot — research until a venue route exists", bars: 3147, from: '2018-01-17'}
+  - {symbol: PYTH-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-ORACLE, trade_via: "PYTH-USD @ kraken", bars: 1015, from: '2023-11-20'}
+  - {symbol: AR-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-STORAGE, trade_via: "AR-USD @ kraken", bars: 2285, from: '2020-05-28'}
+  - {symbol: EOS-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "NOT LISTED on kraken USD spot — research until a venue route exists", bars: 3346, from: '2017-07-02'}
+  - {symbol: FLOW-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "FLOW-USD @ kraken", bars: 2041, from: '2021-01-27'}
+  - {symbol: EGLD-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "EGLD-USD @ kraken", bars: 2185, from: '2020-09-05'}
+  - {symbol: XTZ-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "XTZ-USD @ kraken", bars: 3254, from: '2017-10-02'}
+  - {symbol: QNT-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-INTEROP, trade_via: "QNT-USD @ kraken", bars: 2942, from: '2018-08-10'}
+  - {symbol: HNT-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-DEPIN, trade_via: "HNT-USD @ kraken", bars: 2273, from: '2020-06-09'}
+  - {symbol: ENS-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-IDENTITY, trade_via: "ENS-USD @ kraken", bars: 1754, from: '2021-11-10'}
+  - {symbol: IOTA-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-IOT, trade_via: "NOT LISTED on kraken USD spot — research until a venue route exists", bars: 3365, from: '2017-06-13'}
+  - {symbol: MINA-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "MINA-USD @ kraken", bars: 1916, from: '2021-06-01'}
+  - {symbol: XDC-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "XDC-USD @ kraken", bars: 3060, from: '2018-04-14'}
+  - {symbol: DASH-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-PAYMENT, trade_via: "DASH-USD @ kraken", bars: 4579, from: '2014-02-15'}
+  - {symbol: CFX-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "CFX-USD @ kraken", bars: 2118, from: '2020-11-11'}
+  - {symbol: AKT-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-COMPUTE, trade_via: "AKT-USD @ kraken", bars: 2140, from: '2020-10-20'}
+  - {symbol: CKB-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "NOT LISTED on kraken USD spot — research until a venue route exists", bars: 2475, from: '2019-11-20'}
+  - {symbol: ASTR-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "ASTR-USD @ kraken", bars: 1686, from: '2022-01-18'}
+  - {symbol: GLMR-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "GLMR-USD @ kraken", bars: 1692, from: '2022-01-11'}
+  - {symbol: CELO-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "CELO-USD @ kraken", bars: 2290, from: '2020-05-23'}
+
+equities_screened:            # issuer-certified Sharia funds — tradeable as themselves
+  - {symbol: SPUS.US, source: eodhd, screening: PASS-certified, note: "S&P 500 Sharia (Raqaba board)"}
+  - {symbol: HLAL.US, source: eodhd, screening: PASS-certified, note: "FTSE USA Shariah (Wahed)"}
+  - {symbol: UMMA.US, source: eodhd, screening: PASS-certified, note: "DJ Islamic World (Wahed)"}
+  - {symbol: ISDW.LSE,  source: eodhd, screening: PASS-certified, note: "MSCI World Islamic UCITS"}
+  - {symbol: ISDE.LSE,  source: eodhd, screening: PASS-certified, note: "MSCI EM Islamic UCITS"}
+
+equities_research_proxies:    # long unscreened histories; trade via equivalent only
+  - {symbol: SPY.US, source: eodhd, screening: FAIL-as-fund, equivalent: SPUS.US, field: adjusted_close}
+  - {symbol: EFA.US, source: eodhd, screening: FAIL-as-fund, equivalent: ISDW.LSE, field: adjusted_close}
+  - {symbol: QQQ.US, source: eodhd, screening: FAIL-as-fund, equivalent: HLAL.US, field: adjusted_close}
+  - {symbol: EEM.US, source: eodhd, screening: FAIL-as-fund, equivalent: ISDE.LSE, field: adjusted_close}
+
+commodities:   # TEN Sharia-PASS instruments (addendum 137): allocated-physical
+               # metals only — the one commodity form a Muslim can hold. Spot research
+               # series to 1990 ride with the four metals; the fund rows are the trade
+               # instruments, each allocated and audited (AAOIFI No.57 posture).
+  - {symbol: XAUUSD.FOREX, source: eodhd, commodity: gold, screening: PASS-physical-route, trade_via: "GLD.US / SGLN.L / PHYS.US", bars: 9954, from: '1990-01-02'}
+  - {symbol: XAGUSD.FOREX, source: eodhd, commodity: silver, screening: PASS-physical-route, trade_via: "SLV.US / PSLV.US", bars: 10504, from: '1990-01-02'}
+  - {symbol: XPTUSD.FOREX, source: eodhd, commodity: platinum, screening: PASS-physical-route, trade_via: "PPLT.US / SPPP.US", bars: 9606, from: '1990-01-02'}
+  - {symbol: XPDUSD.FOREX, source: eodhd, commodity: palladium, screening: PASS-physical-route, trade_via: "PALL.US / SPPP.US", bars: 9599, from: '1990-01-02'}
+  - {symbol: GLD.US,  source: eodhd, field: adjusted_close, screening: PASS-physical, note: "SPDR Gold — allocated"}
+  - {symbol: SLV.US,  source: eodhd, field: adjusted_close, screening: PASS-physical, note: "iShares Silver — allocated"}
+  - {symbol: PPLT.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "abrdn Physical Platinum", bars: 4185, from: '2010-01-08'}
+  - {symbol: PALL.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "abrdn Physical Palladium", bars: 4185, from: '2010-01-08'}
+  - {symbol: PHYS.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "Sprott Physical Gold Trust", bars: 4152, from: '2010-02-26'}
+  - {symbol: CEF.US,  source: eodhd, field: adjusted_close, screening: PASS-physical, note: "Sprott Gold+Silver — allocated; series to 1990", bars: 9226, from: '1990-01-02'}
+  # ~~further pass instruments held in the register: PSLV, SPPP, GLTR, SGLN~~
+  # ADMITTED 2026-09-09 under delegated admissions (addendum 229): the three
+  # US-listed register names plus four more of the identical structural class
+  # (physically-backed/allocated metal funds — the AAOIFI No. 57 posture the
+  # ten above carry). SGLN stays shelved pending an LSE data route.
+  - {symbol: PSLV.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "Sprott Physical Silver Trust — allocated, redeemable (register-named; delegated admission 229)"}
+  - {symbol: SPPP.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "Sprott Physical Platinum & Palladium — allocated (register-named; delegated admission 229)"}
+  - {symbol: GLTR.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "abrdn Physical Precious Metals Basket — allocated (register-named; delegated admission 229)"}
+  - {symbol: SGOL.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "abrdn Physical Gold — allocated, bar list published (delegated admission 229)"}
+  - {symbol: SIVR.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "abrdn Physical Silver — allocated (delegated admission 229)"}
+  - {symbol: OUNZ.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "VanEck Merk Gold — physical, investor-redeemable for coins/bars (delegated admission 229)"}
+  - {symbol: BAR.US,  source: eodhd, field: adjusted_close, screening: PASS-physical, note: "GraniteShares Physical Gold — allocated, vaulted (delegated admission 229)"}
+
+research_only:   # series the loop may STUDY but for which no Sharia-compliant
+                 # trade instrument exists (futures form fails; no physical fund).
+                 # An edge found here routes via producer equities or waits for a
+                 # compliant vehicle — never traded as-is (addendum 136/137).
+  - {symbol: USO.US,  source: eodhd, field: adjusted_close, commodity: wti_crude, reason: futures-form, nearest_halal: "producer equities (XOM/CVX/COP)", bars: 5129, from: '2006-04-10'}
+  - {symbol: UNG.US,  source: eodhd, field: adjusted_close, commodity: natural_gas, reason: futures-form, nearest_halal: "producer equities", bars: 4873, from: '2007-04-18'}
+  - {symbol: CPER.US, source: eodhd, field: adjusted_close, commodity: copper, reason: futures-form, nearest_halal: "FCX", bars: 3717, from: '2011-11-15'}
+  - {symbol: WEAT.US, source: eodhd, field: adjusted_close, commodity: wheat, reason: futures-form, nearest_halal: "none named", bars: 3751, from: '2011-09-19'}
+  - {symbol: CORN.US, source: eodhd, field: adjusted_close, commodity: corn, reason: futures-form, nearest_halal: "none named", bars: 4081, from: '2010-06-09'}
+  - {symbol: CANE.US, source: eodhd, field: adjusted_close, commodity: sugar, reason: futures-form, nearest_halal: "none named", bars: 3611, from: '2011-09-19'}
+  - {symbol: GSG.US,  source: eodhd, field: adjusted_close, commodity: broad_basket, reason: futures-form, nearest_halal: "physical metals (SGLN et al.)"}
+
+fixed_income:                 # sukuk pass; interest portfolios are rejected structurally
+  - {symbol: SPSK.US, source: eodhd, screening: PASS-certified, note: "DJ Global Sukuk (Raqaba board)"}
+  - {symbol: IEF.US,  source: eodhd, screening: FAIL-riba, equivalent: SPSK.US, field: adjusted_close}
+
+real_estate:
+  - {symbol: SPRE.US, source: eodhd, screening: PASS-certified, note: "S&P Global REIT Sharia"}
+  - {symbol: VNQ.US,  source: eodhd, screening: FAIL-as-fund, equivalent: SPRE.US, field: adjusted_close}
+
+forex:   # ten, diverse (addendum 136): reserve/safe-haven majors, commodity
+         # currencies, a European cross, the Asian hub, one EM pair. Class rule:
+         # bay al-sarf — SPOT currency exchange is permissible with immediate
+         # settlement; conditions at the venue (no leverage, no rollover
+         # interest / swap-free) finalise per venue contract review before any
+         # trade route is claimed. All series to 1990.
+         # RATIFIED PASS by operator 2026-08-30 (addendum 137): the spot form
+         # passes with the conditions BINDING at any venue — swap-free, no
+         # leverage, no rollover interest — verified before any order path.
+  - {symbol: EURUSD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: reserve-major}
+  - {symbol: GBPUSD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: reserve-major}
+  - {symbol: USDJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: safe-haven}
+  - {symbol: USDCHF.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: safe-haven}
+  - {symbol: AUDUSD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: commodity-currency}
+  - {symbol: NZDUSD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: commodity-currency}
+  - {symbol: USDCAD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: commodity-currency}
+  - {symbol: EURGBP.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: european-cross}
+  - {symbol: USDSGD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: asian-hub}
+  - {symbol: USDZAR.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: EM, note: "the interest differential is riba — spot price strategies only; any rollover-carry monetisation fails"}
+  # EXTENDED 2026-09-09 under delegated admissions (addendum 229): eighteen
+  # further pairs under the IDENTICAL class rule ratified at addendum 137 —
+  # bay al-sarf spot conditions, swap-free, no leverage, no rollover interest,
+  # binding at any venue before an order path is claimed. The USDZAR riba
+  # note applies to EVERY pair: spot price strategies only; carry
+  # monetisation fails the screen by construction.
+  - {symbol: EURJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: GBPJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: EURCHF.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: AUDJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: CADJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: CHFJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: EURAUD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: EURCAD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: EURNZD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: GBPAUD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: GBPCAD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: GBPCHF.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: AUDCAD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: AUDNZD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: NZDJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: USDSEK.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: scandi}
+  - {symbol: USDNOK.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: scandi}
+  - {symbol: USDMXN.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: EM, note: "high carry differential — the USDZAR riba note applies with force"}
+
+equities_singles:   # fifty diverse single equities, screened 2026-08-30 (addendum 135);
+                    # business-activity screen + certified-index membership (grade B, dated snapshot);
+                    # RATIO SCREENS NOT COMPUTED IN-HOUSE — fundamentals feed 403 on this subscription;
+                    # every pass rests on the certifying board's own ratio screens, verify on rebalance
+  # +8 delegated admissions 2026-09-09 (addendum 229): SPUS constituency
+  # verified same day; same business+certified-index basis as the fifty.
+  - {symbol: MU.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index}
+  - {symbol: CSCO.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index}
+  - {symbol: LRCX.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index}
+  - {symbol: PANW.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index}
+  - {symbol: ORCL.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index}
+  - {symbol: GEV.US, source: eodhd, field: adjusted_close, region: US, sector: energy, screening: PASS-business+index}
+  - {symbol: KLAC.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index}
+  - {symbol: CRWD.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index}
+  - {symbol: AAPL.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: MSFT.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: GOOGL.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 5542, from: '2004-08-19'}
+  - {symbol: META.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 3590, from: '2012-05-18'}
+  - {symbol: ADBE.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: NVDA.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index, bars: 6943, from: '1999-01-22'}
+  - {symbol: AMD.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: QCOM.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index, bars: 8738, from: '1991-12-13'}
+  - {symbol: TXN.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: AVGO.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index, bars: 4292, from: '2009-08-06'}
+  - {symbol: AMAT.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: JNJ.US, source: eodhd, field: adjusted_close, region: US, sector: health, screening: PASS-business+index, bars: 9233, from: '1990-01-02'}
+  - {symbol: LLY.US, source: eodhd, field: adjusted_close, region: US, sector: health, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: MRK.US, source: eodhd, field: adjusted_close, region: US, sector: health, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: ABBV.US, source: eodhd, field: adjusted_close, region: US, sector: health, screening: PASS-business+index, bars: 3450, from: '2012-12-10'}
+  - {symbol: TMO.US, source: eodhd, field: adjusted_close, region: US, sector: health, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: ISRG.US, source: eodhd, field: adjusted_close, region: US, sector: health, screening: PASS-business+index, bars: 6592, from: '2000-06-13'}
+  - {symbol: PG.US, source: eodhd, field: adjusted_close, region: US, sector: staples, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: KO.US, source: eodhd, field: adjusted_close, region: US, sector: staples, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: PEP.US, source: eodhd, field: adjusted_close, region: US, sector: staples, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: CL.US, source: eodhd, field: adjusted_close, region: US, sector: staples, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: COST.US, source: eodhd, field: adjusted_close, region: US, sector: staples, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: HD.US, source: eodhd, field: adjusted_close, region: US, sector: discretionary, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: NKE.US, source: eodhd, field: adjusted_close, region: US, sector: discretionary, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: TJX.US, source: eodhd, field: adjusted_close, region: US, sector: discretionary, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: TSLA.US, source: eodhd, field: adjusted_close, region: US, sector: discretionary, screening: PASS-business+index, bars: 4067, from: '2010-06-29'}
+  - {symbol: XOM.US, source: eodhd, field: adjusted_close, region: US, sector: energy, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: CVX.US, source: eodhd, field: adjusted_close, region: US, sector: energy, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: COP.US, source: eodhd, field: adjusted_close, region: US, sector: energy, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: LIN.US, source: eodhd, field: adjusted_close, region: US, sector: materials, screening: PASS-business+index, bars: 8610, from: '1992-06-17'}
+  - {symbol: FCX.US, source: eodhd, field: adjusted_close, region: US, sector: materials, screening: PASS-business+index, bars: 7837, from: '1995-07-10'}
+  - {symbol: CAT.US, source: eodhd, field: adjusted_close, region: US, sector: industrials, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: DE.US, source: eodhd, field: adjusted_close, region: US, sector: industrials, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: HON.US, source: eodhd, field: adjusted_close, region: US, sector: industrials, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: ASML.US, source: eodhd, field: adjusted_close, region: EU, sector: semis, screening: PASS-business+index, bars: 7917, from: '1995-03-15'}
+  - {symbol: SAP.US, source: eodhd, field: adjusted_close, region: EU, sector: tech, screening: PASS-business+index, bars: 7788, from: '1995-09-18'}
+  - {symbol: NVO.US, source: eodhd, field: adjusted_close, region: EU, sector: health, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: AZN.US, source: eodhd, field: adjusted_close, region: UK, sector: health, screening: PASS-business+index, bars: 8382, from: '1993-05-12'}
+  - {symbol: NVS.US, source: eodhd, field: adjusted_close, region: EU, sector: health, screening: PASS-business+index, bars: 7498, from: '1996-11-07'}
+  - {symbol: SIEGY.US, source: eodhd, field: adjusted_close, region: EU, sector: industrials, screening: PASS-business+index, bars: 6404, from: '2001-03-12'}
+  - {symbol: TTE.US, source: eodhd, field: adjusted_close, region: EU, sector: energy, screening: PASS-business+index, bars: 8772, from: '1991-10-25'}
+  - {symbol: SHEL.US, source: eodhd, field: adjusted_close, region: UK, sector: energy, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: UL.US, source: eodhd, field: adjusted_close, region: UK, sector: staples, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: LRLCY.US, source: eodhd, field: adjusted_close, region: EU, sector: staples, screening: PASS-business+index, bars: 6310, from: '2001-07-11'}
+  - {symbol: TM.US, source: eodhd, field: adjusted_close, region: JP, sector: discretionary, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: SONY.US, source: eodhd, field: adjusted_close, region: JP, sector: tech, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: NTDOY.US, source: eodhd, field: adjusted_close, region: JP, sector: discretionary, screening: PASS-business+index, bars: 7491, from: '1996-11-18'}
+  - {symbol: TSM.US, source: eodhd, field: adjusted_close, region: TW, sector: semis, screening: PASS-business+index, bars: 7267, from: '1997-10-08'}
+  - {symbol: INFY.US, source: eodhd, field: adjusted_close, region: IN, sector: tech, screening: PASS-business+index, bars: 6910, from: '1999-03-11'}
+  - {symbol: WIT.US, source: eodhd, field: adjusted_close, region: IN, sector: tech, screening: PASS-business+index, bars: 6502, from: '2000-10-19'}

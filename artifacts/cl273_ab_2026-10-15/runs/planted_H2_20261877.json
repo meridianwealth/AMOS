@@ -1,0 +1,13 @@
+{
+ "s7_raw_seen": 5994,
+ "s7_applied": 5781,
+ "s7_adj_held": 546,
+ "s7_raw_held": 213,
+ "s8_raw_rows": 24192,
+ "s8_applied": 14443,
+ "s8_applied_false_step_reported": 0,
+ "s8_adj_held": 2375,
+ "s8_raw_held": 3414,
+ "s8_missed": 6335,
+ "s8_missed_read_adjusted": 36
+}

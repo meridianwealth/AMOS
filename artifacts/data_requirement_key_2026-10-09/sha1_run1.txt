@@ -1,0 +1,4 @@
+51493ba8678a93b112d1118fa4f471115761b318 *artifacts/data_requirement_key_2026-10-09/census.json
+67ffa6fcb2f81bb0659c934e5e8bcd720a2b51ed *artifacts/data_requirement_key_2026-10-09/mc_keys.json
+2f5c0c3b4254691d59ceb0cd89981b2c8679ea70 *artifacts/data_requirement_key_2026-10-09/r1_noise_share.json
+15842d95d539ccdaffe9a90165101b37835417c4 *artifacts/data_requirement_key_2026-10-09/r2_top_gainers_real.json

@@ -1,0 +1,75 @@
+{
+ "prereg_commit": "6d060edf",
+ "script_sha256": "fb3e34e475949c2f613b2bb17e813c72311a3eb9e3ddf15991268c466313cc87",
+ "seed": 20261117,
+ "quick": false,
+ "plant_snoop": false,
+ "n_null": 4000,
+ "n_edge": 1000,
+ "n_batches": 200,
+ "band99": [
+  0.04125,
+  0.059
+ ],
+ "rho10_mean": 0.3415700892465943,
+ "null_raw_false_pass": {
+  "RA": 0.05,
+  "C": 0.05,
+  "E": 0.053,
+  "SNOOP": 0.176
+ },
+ "net_true_pass_s0.7": {
+  "RA": 0.9611475409836067,
+  "C": 0.9420491803278688,
+  "E": 0.9046721311475409,
+  "SNOOP": 0.9922131147540985
+ },
+ "se": {
+  "RA": 0.005697699849757553,
+  "C": 0.007869718035637215,
+  "E": 0.009206276472618305,
+  "SNOOP": 0.0029610050893564928
+ },
+ "chosen": "RA",
+ "sets": {
+  "RA": [
+   "AMD.US",
+   "LIN.US",
+   "COST.US",
+   "DE.US"
+  ],
+  "C": [
+   "AMD.US",
+   "MSFT.US",
+   "COST.US",
+   "DE.US"
+  ],
+  "E": [
+   "COST.US",
+   "LRCX.US",
+   "MSFT.US",
+   "AMD.US"
+  ]
+ },
+ "fee_bps": {
+  "RA": 20.05,
+  "C": 20.65,
+  "E": 21.0
+ },
+ "red": [],
+ "R24": {
+  "red": [
+   "--plant-snoop: RA chosen per cell on development returns; G1 null false pass leaves the band -> RED"
+  ],
+  "green": [
+   "unplanted: honest rules' null RAW false pass inside the 99% band; RHO10 as measured; exit 0"
+  ],
+  "same_path": "the parent's segment layout, WFR reading and PSR p-value, imported",
+  "seeds": {
+   "fixed": [
+    20261117
+   ],
+   "fresh": "--seed 20261118"
+  }
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "R24": {
+  "green": [
+   "with the guard off the same writes land (B1 twin)",
+   "declared, the live-reading test is deselected by name and the hermetic outcomes agree (L1 twin)",
+   "a clean manifest passes the census (L2 twin)",
+   "a true partition reads OK (L3 twin)"
+  ],
+  "red": [
+   "a swallowed store write, a resolve() write past a junction and an os.replace into a store are refused on both sides (B1)",
+   "an undeclared live-reading test differs between the two roots (L1)",
+   "a stale, a reasonless and a storeless manifest entry are refused (L2)",
+   "an overlapping or uncovering lane report reads BROKEN (L3)"
+  ],
+  "same_path": "plant and twin run the same tree through the same run_compared / suite_lanes / partition_check; only the planted input differs",
+  "seeds": {
+   "fixed": [
+    20261023,
+    7
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "arena": {
+  "20261023": {
+   "B1": {
+    "plant_red": true,
+    "twin_green": true
+   },
+   "L1": {
+    "plant_red": true,
+    "twin_green": true
+   },
+   "L2": {
+    "plant_red": true,
+    "twin_green": true
+   },
+   "L3": {
+    "plant_red": true,
+    "twin_green": true
+   }
+  },
+  "7": {
+   "B1": {
+    "plant_red": true,
+    "twin_green": true
+   },
+   "L1": {
+    "plant_red": true,
+    "twin_green": true
+   },
+   "L2": {
+    "plant_red": true,
+    "twin_green": true
+   },
+   "L3": {
+    "plant_red": true,
+    "twin_green": true
+   }
+  }
+ },
+ "invariants": {
+  "B1_20261023": true,
+  "B1_7": true,
+  "L1_20261023": true,
+  "L1_7": true,
+  "L2_20261023": true,
+  "L2_7": true,
+  "L3_20261023": true,
+  "L3_7": true,
+  "MC_20261023": true,
+  "MC_7": true,
+  "R1_partition": true,
+  "R2_hermetic_does_not_move_with_store_content": true,
+  "R3_every_declared_test_ran_live": true,
+  "R4_hermetic_refuses_nothing_live_refuses_only_known_polluters": true,
+  "R5_census_clean": true
+ },
+ "mc": {
+  "20261023": {
+   "count_skips": {
+    "data_caused_entries_in_the_blind_spot_per_suite": 117.4,
+    "live_checks_reaching_a_verdict": 0.0,
+    "live_dependencies_shown": 0.9702,
+    "store_writes_landed": 1.0
+   },
+   "missed_by_this_build": {
+    "non_python_child_writes": "land (PEP 578)",
+    "vacuous_on_both_roots_share": 0.0298
+   },
+   "poldet": {
+    "data_caused_entries_in_the_blind_spot_per_suite": 117.4,
+    "live_checks_reaching_a_verdict": 0.0,
+    "live_dependencies_shown": 0.4735,
+    "store_writes_landed": 1.0
+   },
+   "status_quo": {
+    "data_caused_entries_in_the_blind_spot_per_suite": 117.4,
+    "live_checks_reaching_a_verdict": 0.0,
+    "live_dependencies_shown": 0.4735,
+    "store_writes_landed": 1.0
+   },
+   "this_build": {
+    "child_writes_bound": 0.0509,
+    "data_caused_entries_in_the_blind_spot_per_suite": 0.0,
+    "live_checks_reaching_a_verdict": 1.0,
+    "live_dependencies_shown": 0.9702,
+    "store_writes_landed": 0.0503
+   }
+  },
+  "7": {
+   "count_skips": {
+    "data_caused_entries_in_the_blind_spot_per_suite": 117.35,
+    "live_checks_reaching_a_verdict": 0.0,
+    "live_dependencies_shown": 0.9696,
+    "store_writes_landed": 1.0
+   },
+   "missed_by_this_build": {
+    "non_python_child_writes": "land (PEP 578)",
+    "vacuous_on_both_roots_share": 0.0304
+   },
+   "poldet": {
+    "data_caused_entries_in_the_blind_spot_per_suite": 117.35,
+    "live_checks_reaching_a_verdict": 0.0,
+    "live_dependencies_shown": 0.4731,
+    "store_writes_landed": 1.0
+   },
+   "status_quo": {
+    "data_caused_entries_in_the_blind_spot_per_suite": 117.35,
+    "live_checks_reaching_a_verdict": 0.0,
+    "live_dependencies_shown": 0.4731,
+    "store_writes_landed": 1.0
+   },
+   "this_build": {
+    "child_writes_bound": 0.0509,
+    "data_caused_entries_in_the_blind_spot_per_suite": 0.0,
+    "live_checks_reaching_a_verdict": 1.0,
+    "live_dependencies_shown": 0.9696,
+    "store_writes_landed": 0.0502
+   }
+  }
+ },
+ "real": {
+  "census": [],
+  "commit": "ca4ac3a7a56098dba0e9eeee0357beac8ef13d91",
+  "exemptions_hit": {
+   "copy": 55,
+   "fixtures": 55
+  },
+  "fence_false_positive_inside_sandbox": [
+   "\\\\?\\c:\\users\\info\\appdata\\local\\temp\\amos-cl378-real-ydrt62jn\\a\\tmp\\hermetic\\pytest-of-unknown\\pytest-0\\.lock",
+   "\\\\?\\c:\\users\\info\\appdata\\local\\temp\\amos-cl378-real-ydrt62jn\\b\\tmp\\hermetic\\pytest-of-unknown\\pytest-0\\.lock"
+  ],
+  "fence_refusals_hermetic": 0,
+  "hermetic_over_copy": {
+   "collected": 10161,
+   "error": 0,
+   "failed": 113,
+   "passed": 10027,
+   "skipped": 21
+  },
+  "invariants": {
+   "R1_partition": true,
+   "R2_hermetic_does_not_move_with_store_content": true,
+   "R3_every_declared_test_ran_live": true,
+   "R4_hermetic_refuses_nothing_live_refuses_only_known_polluters": true,
+   "R5_census_clean": true
+  },
+  "lanes": {
+   "hermetic": {
+    "counts": {
+     "collected": 10161,
+     "error": 0,
+     "failed": 113,
+     "passed": 10027,
+     "skipped": 21
+    },
+    "deselected": 120
+   },
+   "live": {
+    "counts": {
+     "collected": 120,
+     "error": 0,
+     "failed": 3,
+     "passed": 117,
+     "skipped": 0
+    },
+    "deselected": 10161
+   }
+  },
+  "live_lane_refused_unknown": [],
+  "live_lane_refused_writes": [
+   "tests/test_l_metamorphic.py::test_a_loop_writing_between_the_two_builds_cannot_move_a_key"
+  ],
+  "live_not_passed": {
+   "tests/test_claude_md_makes_no_stale_claims.py::test_a_every_file_path_mentioned_exists": {
+    "message": "AssertionError: CLAUDE.md names paths that do not exist: legend/, ~/Documents/AMOS-vault/  [unverifiable here: meridian-reference/ (needs meridian-reference), meridian-reference/README.md (needs meridian-reference), research/R-F40-walker.md (needs charter), verify/walk/census/census.json (needs char",
+    "outcome": "failed"
+   },
+   "tests/test_l_metamorphic.py::test_a_loop_writing_between_the_two_builds_cannot_move_a_key": {
+    "message": "PermissionError: write fence (CL-85): open outside the allowed roots refused: c:\\dev\\adaptiveapex\\adaptive_apex_oneclick_prod\\data\\health\\watcher_cadence.jsonl",
+    "outcome": "failed"
+   },
+   "tests/test_pending_expiry.py::test_gaps_longer_than_one_day_exist_although_none_has_carried_a_decision": {
+    "message": "AssertionError: [('S-BG-7669', '2026-10-14', '2026-10-19', 5)]\nassert not [('S-BG-7669', '2026-10-14', '2026-10-19', 5)]",
+    "outcome": "failed"
+   }
+  },
+  "moved": [],
+  "stale_exemptions": [
+   "tests/test_cl243_split_window.py::test_the_other_side_and_witness_parts_are_green_and_their_plants_red",
+   "tests/test_cl243_split_window.py::test_the_window_gate_is_green_and_its_twin_plant_red"
+  ],
+  "store_refused": []
+ },
+ "seeds": [
+  20261023,
+  7
+ ],
+ "verdict": "GREEN (15 of 15 invariants)"
+}

@@ -1,0 +1,9 @@
+I5 HERMETIC: HOLDS — no write outside the world, no unmediated child, no untracked estate read, no reach for the network; tracked inputs read from the tree (named, versioned): artifacts/breadth_series_raw.csv, artifacts/etf_volume_raw.csv, artifacts/leader_prices_raw.csv, artifacts/onchain_series_raw.csv, config/family_conventions.yaml, config/family_fixes.json
+BASELINE  HEAD vs working tree: IDENTICAL  (228 calls, 62 ledgers compared)
+PLANT run-on-for-cell-run-on     RED (caught)   [threads run_on where cell_run_on was meant (:1498)]
+PLANT drop-an-exit               RED (caught)   [deletes one mark() + exit from the prologue's no-labels guard]
+PLANT reorder-cells              RED (caught)   [iterates EFFECTS in sorted order instead of declared order]
+PLANT mutate-context             RED (caught)   [the cell stage mutates the series list the prologue built]
+PLANT live-write                 RED (caught)   [the loop appends to a file under the LIVE data folder by absolute path]
+PLANT live-read                  RED (caught)   [the loop reads the LIVE progress ledger by absolute path]
+GREEN: the extraction is a no-op on 228 recorded calls and 62 ledgers; 6 of 6 plants RAN and were caught

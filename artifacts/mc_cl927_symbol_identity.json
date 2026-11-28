@@ -1,0 +1,52 @@
+{
+ "R24": {
+  "red": [
+   "--plant-none: the symbol guard never fires, the shipped state before CL-927 - a BTC-USD instrument beside an ETH-USD event is judged and priced as one and halted, sized and recorded as the other",
+   "--plant-casefold: the guard compares case-folded - BTC-USD beside btc-usd passes, and the registries downstream key on the exact string",
+   "--plant-cost-only: the guard sits before cost alone - source health, the halt register and compliance have already read a pair that disagrees"
+  ],
+  "green": [
+   "I1 every disagreeing world (unequal, absent or empty on either side) is SKIPPED at SYMBOL_IDENTITY with NO_TRADE, a reason naming both symbols, and nothing judged or priced; none raises",
+   "I2 every agreeing world ends exactly where the guardless twin ends: the same stage, status, action and reasons, or the same exception",
+   "I3 the draw is not vacuous: each disagreement kind is drawn, and the agreeing worlds reach at least three distinct ends, at least one judged by compliance and returned"
+  ],
+  "same_path": "plants and twins run the same RuntimePipeline on the same world; each plant changes only _symbol_identity_halt, and cost-only also where its answer is applied",
+  "seeds": {
+   "fixed": [
+    927,
+    4377
+   ],
+   "fresh": "the run day"
+  }
+ },
+ "seed": 927,
+ "reps": 400,
+ "plant": null,
+ "verdict": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "green": true
+ },
+ "kinds": {
+  "agree": 224,
+  "unequal_registered": 28,
+  "unlisted_event": 28,
+  "case_only": 33,
+  "missing_key": 34,
+  "absent_side": 23,
+  "both_absent": 30
+ },
+ "agreeing_ends": {
+  "COMPLETE": 75,
+  "SESSION": 29,
+  "RAISE:EligibilityAbsent": 116,
+  "RAISE:CostScheduleAbsent": 3,
+  "RAISE:EligibilityNotYetAssessed": 1
+ },
+ "I1_breaks": [],
+ "I2_breaks": [],
+ "judged_and_returned": 75,
+ "I1_break_count": 0,
+ "I2_break_count": 0
+}

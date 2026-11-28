@@ -1,0 +1,34 @@
+{
+ "rules": "adaptive_apex/health/baseline_integrity.py",
+ "run_on": "2026-10-02",
+ "samples_after": 523,
+ "samples_before": 1231,
+ "stages": [
+  {
+   "deadline_after": 0.0475,
+   "deadline_before": 321.1902,
+   "kept": 29,
+   "kind": "impossible-age",
+   "last_on_after": null,
+   "last_on_before": "2026-09-07",
+   "removed": 27,
+   "removed_max": 117.31101185067385,
+   "removed_min": 93.39456171995512,
+   "stage": "c48.lineage.jsonl",
+   "why": "an age above 30 days: the store's first row is dated 2026-09-03"
+  },
+  {
+   "deadline_after": null,
+   "deadline_before": 2.2254,
+   "kept": 0,
+   "kind": "foreign-stage",
+   "last_on_after": null,
+   "last_on_before": "drill",
+   "removed": 681,
+   "removed_max": 99.0,
+   "removed_min": 1.0,
+   "stage": "drill.stage",
+   "why": "not a stage name the nightly records (c<NN>.<store> or <loop>.loop)"
+  }
+ ]
+}

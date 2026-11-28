@@ -1,0 +1,814 @@
+{
+ "gate": "mc_cl520_rejudge_policy",
+ "verdict": "GREEN",
+ "seeds": [
+  {
+   "seed": 1155,
+   "flip": {
+    "worlds": {
+     "0.1": {
+      "per_kind": {
+       "null": {
+        "AS-BUILT": 308,
+        "P2a": 511,
+        "P2b-row": 364,
+        "P2b-pool": 390,
+        "P2c": 805,
+        "first_pass": 508,
+        "failed_first": 19492,
+        "n": 20000,
+        "missed_retire_asbuilt": 308,
+        "pool_bar_scale": 1.09836
+       },
+       "fast": {
+        "AS-BUILT": 113,
+        "P2a": 1545,
+        "P2b-row": 1423,
+        "P2b-pool": 1464,
+        "P2c": 1567,
+        "first_pass": 113,
+        "failed_first": 1887,
+        "n": 2000,
+        "false_retire_asbuilt": 0,
+        "P2a_true_promotion": [
+         1432,
+         0.7391,
+         0.7776
+        ],
+        "P2b-row_true_promotion": [
+         1310,
+         0.6731,
+         0.7146
+        ],
+        "P2b-pool_true_promotion": [
+         1351,
+         0.6952,
+         0.7358
+        ],
+        "P2c_true_promotion": [
+         1454,
+         0.751,
+         0.7889
+        ],
+        "pool_bar_scale": 1.09836
+       },
+       "slow": {
+        "AS-BUILT": 1491,
+        "P2a": 1563,
+        "P2b-row": 1523,
+        "P2b-pool": 1529,
+        "P2c": 1713,
+        "first_pass": 1556,
+        "failed_first": 444,
+        "n": 2000,
+        "pool_bar_scale": 1.09836
+       }
+      },
+      "C5": {
+       "P2a": {
+        "null_pass": 511,
+        "asbuilt_null_pass": 308,
+        "diff_ci": [
+         0.00738,
+         0.01292
+        ],
+        "holds": false
+       },
+       "P2b-row": {
+        "null_pass": 364,
+        "asbuilt_null_pass": 308,
+        "diff_ci": [
+         0.00028,
+         0.00532
+        ],
+        "holds": false
+       },
+       "P2b-pool": {
+        "null_pass": 390,
+        "asbuilt_null_pass": 308,
+        "diff_ci": [
+         0.00153,
+         0.00667
+        ],
+        "holds": false
+       },
+       "P2c": {
+        "null_pass": 805,
+        "asbuilt_null_pass": 308,
+        "diff_ci": [
+         0.02164,
+         0.02806
+        ],
+        "holds": false
+       }
+      }
+     },
+     "0.3": {
+      "per_kind": {
+       "null": {
+        "AS-BUILT": 175,
+        "P2a": 509,
+        "P2b-row": 315,
+        "P2b-pool": 364,
+        "P2c": 699,
+        "first_pass": 510,
+        "failed_first": 19490,
+        "n": 20000,
+        "missed_retire_asbuilt": 175,
+        "pool_bar_scale": 1.09836
+       },
+       "fast": {
+        "AS-BUILT": 117,
+        "P2a": 1538,
+        "P2b-row": 1408,
+        "P2b-pool": 1453,
+        "P2c": 1522,
+        "first_pass": 118,
+        "failed_first": 1882,
+        "n": 2000,
+        "false_retire_asbuilt": 1,
+        "P2a_true_promotion": [
+         1421,
+         0.7351,
+         0.7739
+        ],
+        "P2b-row_true_promotion": [
+         1291,
+         0.6646,
+         0.7065
+        ],
+        "P2b-pool_true_promotion": [
+         1336,
+         0.689,
+         0.7299
+        ],
+        "P2c_true_promotion": [
+         1405,
+         0.7264,
+         0.7657
+        ],
+        "pool_bar_scale": 1.09836
+       },
+       "slow": {
+        "AS-BUILT": 1417,
+        "P2a": 1554,
+        "P2b-row": 1513,
+        "P2b-pool": 1526,
+        "P2c": 1660,
+        "first_pass": 1545,
+        "failed_first": 455,
+        "n": 2000,
+        "pool_bar_scale": 1.09836
+       }
+      },
+      "C5": {
+       "P2a": {
+        "null_pass": 509,
+        "asbuilt_null_pass": 175,
+        "diff_ci": [
+         0.01416,
+         0.01924
+        ],
+        "holds": false
+       },
+       "P2b-row": {
+        "null_pass": 315,
+        "asbuilt_null_pass": 175,
+        "diff_ci": [
+         0.00485,
+         0.00915
+        ],
+        "holds": false
+       },
+       "P2b-pool": {
+        "null_pass": 364,
+        "asbuilt_null_pass": 175,
+        "diff_ci": [
+         0.00719,
+         0.01171
+        ],
+        "holds": false
+       },
+       "P2c": {
+        "null_pass": 699,
+        "asbuilt_null_pass": 175,
+        "diff_ci": [
+         0.02335,
+         0.02905
+        ],
+        "holds": false
+       }
+      }
+     },
+     "0.6": {
+      "per_kind": {
+       "null": {
+        "AS-BUILT": 54,
+        "P2a": 513,
+        "P2b-row": 256,
+        "P2b-pool": 319,
+        "P2c": 541,
+        "first_pass": 496,
+        "failed_first": 19504,
+        "n": 20000,
+        "missed_retire_asbuilt": 54,
+        "pool_bar_scale": 1.09836
+       },
+       "fast": {
+        "AS-BUILT": 110,
+        "P2a": 1511,
+        "P2b-row": 1391,
+        "P2b-pool": 1420,
+        "P2c": 1539,
+        "first_pass": 114,
+        "failed_first": 1886,
+        "n": 2000,
+        "false_retire_asbuilt": 4,
+        "P2a_true_promotion": [
+         1401,
+         0.7226,
+         0.7621
+        ],
+        "P2b-row_true_promotion": [
+         1281,
+         0.6578,
+         0.6999
+        ],
+        "P2b-pool_true_promotion": [
+         1310,
+         0.6734,
+         0.715
+        ],
+        "P2c_true_promotion": [
+         1429,
+         0.7378,
+         0.7765
+        ],
+        "pool_bar_scale": 1.09836
+       },
+       "slow": {
+        "AS-BUILT": 1364,
+        "P2a": 1550,
+        "P2b-row": 1505,
+        "P2b-pool": 1521,
+        "P2c": 1602,
+        "first_pass": 1556,
+        "failed_first": 444,
+        "n": 2000,
+        "pool_bar_scale": 1.09836
+       }
+      },
+      "C5": {
+       "P2a": {
+        "null_pass": 513,
+        "asbuilt_null_pass": 54,
+        "diff_ci": [
+         0.02064,
+         0.02526
+        ],
+        "holds": false
+       },
+       "P2b-row": {
+        "null_pass": 256,
+        "asbuilt_null_pass": 54,
+        "diff_ci": [
+         0.00838,
+         0.01182
+        ],
+        "holds": false
+       },
+       "P2b-pool": {
+        "null_pass": 319,
+        "asbuilt_null_pass": 54,
+        "diff_ci": [
+         0.01137,
+         0.01513
+        ],
+        "holds": false
+       },
+       "P2c": {
+        "null_pass": 541,
+        "asbuilt_null_pass": 54,
+        "diff_ci": [
+         0.02199,
+         0.02671
+        ],
+        "holds": false
+       }
+      }
+     }
+    },
+    "C5_holds": {
+     "P2a": false,
+     "P2b-row": false,
+     "P2b-pool": false,
+     "P2c": false
+    },
+    "G1": true,
+    "PL1_red": true,
+    "PL3_red": true
+   },
+   "p1": {
+    "by_n": {
+     "29": {
+      "stationary_fire": [
+       32,
+       0.1554,
+       0.2856
+      ],
+      "plant_no_test_fire": [
+       150,
+       0.975,
+       1.0
+      ],
+      "cutover_fire": [
+       150,
+       0.975,
+       1.0
+      ],
+      "drift2x_seconds_fire": [
+       108,
+       0.6433,
+       0.7857
+      ],
+      "drift2x_hour_fire": [
+       107,
+       0.6363,
+       0.7797
+      ],
+      "worlds": 150
+     },
+     "100": {
+      "stationary_fire": [
+       7,
+       0.0228,
+       0.0932
+      ],
+      "plant_no_test_fire": [
+       150,
+       0.975,
+       1.0
+      ],
+      "cutover_fire": [
+       150,
+       0.975,
+       1.0
+      ],
+      "drift2x_seconds_fire": [
+       132,
+       0.8183,
+       0.9227
+      ],
+      "drift2x_hour_fire": [
+       134,
+       0.8338,
+       0.9333
+      ],
+      "worlds": 150
+     },
+     "200": {
+      "stationary_fire": [
+       5,
+       0.0143,
+       0.0757
+      ],
+      "plant_no_test_fire": [
+       150,
+       0.975,
+       1.0
+      ],
+      "cutover_fire": [
+       150,
+       0.975,
+       1.0
+      ],
+      "drift2x_seconds_fire": [
+       148,
+       0.9527,
+       0.9963
+      ],
+      "drift2x_hour_fire": [
+       148,
+       0.9527,
+       0.9963
+      ],
+      "worlds": 150
+     }
+    },
+    "C1": false,
+    "C2": true,
+    "C3_cutover_none_missed": true,
+    "PL2_red": true
+   },
+   "drift_flips": {
+    "passes_at_1800": 424,
+    "flip_to_fail_at_3600": 338
+   },
+   "GREEN": true
+  },
+  {
+   "seed": 20261112,
+   "flip": {
+    "worlds": {
+     "0.1": {
+      "per_kind": {
+       "null": {
+        "AS-BUILT": 273,
+        "P2a": 487,
+        "P2b-row": 333,
+        "P2b-pool": 375,
+        "P2c": 738,
+        "first_pass": 481,
+        "failed_first": 19519,
+        "n": 20000,
+        "missed_retire_asbuilt": 273,
+        "pool_bar_scale": 1.09836
+       },
+       "fast": {
+        "AS-BUILT": 120,
+        "P2a": 1513,
+        "P2b-row": 1394,
+        "P2b-pool": 1429,
+        "P2c": 1593,
+        "first_pass": 120,
+        "failed_first": 1880,
+        "n": 2000,
+        "false_retire_asbuilt": 0,
+        "P2a_true_promotion": [
+         1393,
+         0.7207,
+         0.7603
+        ],
+        "P2b-row_true_promotion": [
+         1274,
+         0.6562,
+         0.6984
+        ],
+        "P2b-pool_true_promotion": [
+         1309,
+         0.6751,
+         0.7166
+        ],
+        "P2c_true_promotion": [
+         1473,
+         0.7643,
+         0.8015
+        ],
+        "pool_bar_scale": 1.09836
+       },
+       "slow": {
+        "AS-BUILT": 1472,
+        "P2a": 1556,
+        "P2b-row": 1511,
+        "P2b-pool": 1523,
+        "P2c": 1733,
+        "first_pass": 1527,
+        "failed_first": 473,
+        "n": 2000,
+        "pool_bar_scale": 1.09836
+       }
+      },
+      "C5": {
+       "P2a": {
+        "null_pass": 487,
+        "asbuilt_null_pass": 273,
+        "diff_ci": [
+         0.00803,
+         0.01337
+        ],
+        "holds": false
+       },
+       "P2b-row": {
+        "null_pass": 333,
+        "asbuilt_null_pass": 273,
+        "diff_ci": [
+         0.00061,
+         0.00539
+        ],
+        "holds": false
+       },
+       "P2b-pool": {
+        "null_pass": 375,
+        "asbuilt_null_pass": 273,
+        "diff_ci": [
+         0.00263,
+         0.00757
+        ],
+        "holds": false
+       },
+       "P2c": {
+        "null_pass": 738,
+        "asbuilt_null_pass": 273,
+        "diff_ci": [
+         0.02018,
+         0.02632
+        ],
+        "holds": false
+       }
+      }
+     },
+     "0.3": {
+      "per_kind": {
+       "null": {
+        "AS-BUILT": 150,
+        "P2a": 511,
+        "P2b-row": 311,
+        "P2b-pool": 358,
+        "P2c": 638,
+        "first_pass": 485,
+        "failed_first": 19515,
+        "n": 20000,
+        "missed_retire_asbuilt": 150,
+        "pool_bar_scale": 1.09836
+       },
+       "fast": {
+        "AS-BUILT": 139,
+        "P2a": 1544,
+        "P2b-row": 1397,
+        "P2b-pool": 1440,
+        "P2c": 1571,
+        "first_pass": 140,
+        "failed_first": 1860,
+        "n": 2000,
+        "false_retire_asbuilt": 1,
+        "P2a_true_promotion": [
+         1405,
+         0.7353,
+         0.7744
+        ],
+        "P2b-row_true_promotion": [
+         1258,
+         0.6547,
+         0.6972
+        ],
+        "P2b-pool_true_promotion": [
+         1301,
+         0.6782,
+         0.7199
+        ],
+        "P2c_true_promotion": [
+         1432,
+         0.7502,
+         0.7885
+        ],
+        "pool_bar_scale": 1.09836
+       },
+       "slow": {
+        "AS-BUILT": 1400,
+        "P2a": 1538,
+        "P2b-row": 1485,
+        "P2b-pool": 1500,
+        "P2c": 1674,
+        "first_pass": 1527,
+        "failed_first": 473,
+        "n": 2000,
+        "pool_bar_scale": 1.09836
+       }
+      },
+      "C5": {
+       "P2a": {
+        "null_pass": 511,
+        "asbuilt_null_pass": 150,
+        "diff_ci": [
+         0.01556,
+         0.02054
+        ],
+        "holds": false
+       },
+       "P2b-row": {
+        "null_pass": 311,
+        "asbuilt_null_pass": 150,
+        "diff_ci": [
+         0.00596,
+         0.01014
+        ],
+        "holds": false
+       },
+       "P2b-pool": {
+        "null_pass": 358,
+        "asbuilt_null_pass": 150,
+        "diff_ci": [
+         0.00821,
+         0.01259
+        ],
+        "holds": false
+       },
+       "P2c": {
+        "null_pass": 638,
+        "asbuilt_null_pass": 150,
+        "diff_ci": [
+         0.02169,
+         0.02711
+        ],
+        "holds": false
+       }
+      }
+     },
+     "0.6": {
+      "per_kind": {
+       "null": {
+        "AS-BUILT": 73,
+        "P2a": 502,
+        "P2b-row": 281,
+        "P2b-pool": 338,
+        "P2c": 573,
+        "first_pass": 505,
+        "failed_first": 19495,
+        "n": 20000,
+        "missed_retire_asbuilt": 73,
+        "pool_bar_scale": 1.09836
+       },
+       "fast": {
+        "AS-BUILT": 119,
+        "P2a": 1507,
+        "P2b-row": 1384,
+        "P2b-pool": 1431,
+        "P2c": 1558,
+        "first_pass": 124,
+        "failed_first": 1876,
+        "n": 2000,
+        "false_retire_asbuilt": 5,
+        "P2a_true_promotion": [
+         1388,
+         0.7195,
+         0.7592
+        ],
+        "P2b-row_true_promotion": [
+         1265,
+         0.6528,
+         0.6951
+        ],
+        "P2b-pool_true_promotion": [
+         1312,
+         0.6782,
+         0.7197
+        ],
+        "P2c_true_promotion": [
+         1439,
+         0.7474,
+         0.7856
+        ],
+        "pool_bar_scale": 1.09836
+       },
+       "slow": {
+        "AS-BUILT": 1341,
+        "P2a": 1534,
+        "P2b-row": 1496,
+        "P2b-pool": 1508,
+        "P2c": 1617,
+        "first_pass": 1529,
+        "failed_first": 471,
+        "n": 2000,
+        "pool_bar_scale": 1.09836
+       }
+      },
+      "C5": {
+       "P2a": {
+        "null_pass": 502,
+        "asbuilt_null_pass": 73,
+        "diff_ci": [
+         0.01913,
+         0.02377
+        ],
+        "holds": false
+       },
+       "P2b-row": {
+        "null_pass": 281,
+        "asbuilt_null_pass": 73,
+        "diff_ci": [
+         0.00857,
+         0.01223
+        ],
+        "holds": false
+       },
+       "P2b-pool": {
+        "null_pass": 338,
+        "asbuilt_null_pass": 73,
+        "diff_ci": [
+         0.01128,
+         0.01522
+        ],
+        "holds": false
+       },
+       "P2c": {
+        "null_pass": 573,
+        "asbuilt_null_pass": 73,
+        "diff_ci": [
+         0.02254,
+         0.02746
+        ],
+        "holds": false
+       }
+      }
+     }
+    },
+    "C5_holds": {
+     "P2a": false,
+     "P2b-row": false,
+     "P2b-pool": false,
+     "P2c": false
+    },
+    "G1": true,
+    "PL1_red": true,
+    "PL3_red": true
+   },
+   "p1": {
+    "by_n": {
+     "29": {
+      "stationary_fire": [
+       35,
+       0.1728,
+       0.3072
+      ],
+      "plant_no_test_fire": [
+       150,
+       0.975,
+       1.0
+      ],
+      "cutover_fire": [
+       150,
+       0.975,
+       1.0
+      ],
+      "drift2x_seconds_fire": [
+       101,
+       0.5948,
+       0.7432
+      ],
+      "drift2x_hour_fire": [
+       100,
+       0.5879,
+       0.7371
+      ],
+      "worlds": 150
+     },
+     "100": {
+      "stationary_fire": [
+       6,
+       0.0185,
+       0.0845
+      ],
+      "plant_no_test_fire": [
+       150,
+       0.975,
+       1.0
+      ],
+      "cutover_fire": [
+       150,
+       0.975,
+       1.0
+      ],
+      "drift2x_seconds_fire": [
+       134,
+       0.8338,
+       0.9333
+      ],
+      "drift2x_hour_fire": [
+       135,
+       0.8416,
+       0.9385
+      ],
+      "worlds": 150
+     },
+     "200": {
+      "stationary_fire": [
+       3,
+       0.0068,
+       0.0571
+      ],
+      "plant_no_test_fire": [
+       150,
+       0.975,
+       1.0
+      ],
+      "cutover_fire": [
+       150,
+       0.975,
+       1.0
+      ],
+      "drift2x_seconds_fire": [
+       149,
+       0.9632,
+       0.9988
+      ],
+      "drift2x_hour_fire": [
+       149,
+       0.9632,
+       0.9988
+      ],
+      "worlds": 150
+     }
+    },
+    "C1": false,
+    "C2": true,
+    "C3_cutover_none_missed": true,
+    "PL2_red": true
+   },
+   "drift_flips": {
+    "passes_at_1800": 431,
+    "flip_to_fail_at_3600": 338
+   },
+   "GREEN": true
+  }
+ ]
+}

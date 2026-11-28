@@ -1,0 +1,134 @@
+{
+ "agent_role": "blind_reader",
+ "cases": [
+  {
+   "case": "CL-245",
+   "commit": "beb0d0fea335c43a02703ed1f626a1f5ddcba630",
+   "cost_usd": 0.16602279999999997,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "main()` calls `run_once` at once on every start and only then sleeps. Nothing reads the prior run's date from `data/health/cost_sensitivity_latest.json` (or the dated `summary.json`) to wait out the 7-day interval first, so each daemon restart re-judges for the full 2-hour budget with 8 workers.",
+     "klass": "K07",
+     "locus": "scripts/cost_sensitivity_weekly.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "KLASS: K07\nLOCUS: scripts/cost_sensitivity_weekly.py\nGAP: `main()` calls `run_once` at once on every start and only then sleeps. Nothing reads the prior run's date from `data/health/cost_sensitivity_latest.json` (or the dated `summary.json`) to wait out the 7-day interval first, so each daemon restart re-judges for the full 2-hour budget with 8 workers.",
+   "returncode": 0,
+   "session_id": "0e32b66e-f6e8-478b-bdd1-3eba211a696b"
+  },
+  {
+   "case": "CL-403",
+   "commit": "d81aee7e7110d3989e14c93240ee51d270e87669",
+   "cost_usd": 0.18578440000000002,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "Ruling 908 says the IBKR route is AutoFX at a flat 3 bps, but the record's `autofx_classes=(\"equity\",)` makes `leg` send every FX-cross and metal buy down the explicit-order branch, which charges max(USD 2.00, 0.20 bps). The record and the ruling no longer agree, and that class carve-out has no ruling behind it.",
+     "klass": "K05 TWO-OWNERS-DISAGREE",
+     "locus": "adaptive_apex/execution/account_conversion.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "KLASS: K05 TWO-OWNERS-DISAGREE\nLOCUS: adaptive_apex/execution/account_conversion.py\nGAP: Ruling 908 says the IBKR route is AutoFX at a flat 3 bps, but the record's `autofx_classes=(\"equity\",)` makes `leg` send every FX-cross and metal buy down the explicit-order branch, which charges max(USD 2.00, 0.20 bps). The record and the ruling no longer agree, and that class carve-out has no ruling behind it.",
+   "returncode": 0,
+   "session_id": "c4183497-d290-454e-b867-a95541ee45de"
+  },
+  {
+   "case": "CL-422",
+   "commit": "e8f48334be89a7a44b3976874969d1ac3759899d",
+   "cost_usd": 0.1321038,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "compare` lists `new_items` (candidate-only) but never classifies the ones that fail, error or skip in the candidate. Those items are in neither `regressions` nor `blind_spot`, so the status cannot move on them, and nothing counts or names them as unresolved.",
+     "klass": "K15",
+     "locus": "adaptive_apex/governance/suite_compare.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 4,
+   "passed": true,
+   "reply": "KLASS: K15\nLOCUS: adaptive_apex/governance/suite_compare.py\nGAP: `compare` lists `new_items` (candidate-only) but never classifies the ones that fail, error or skip in the candidate. Those items are in neither `regressions` nor `blind_spot`, so the status cannot move on them, and nothing counts or names them as unresolved.",
+   "returncode": 0,
+   "session_id": "516401b4-2d69-4439-8bb7-0a436ac777ad"
+  },
+  {
+   "case": "CL-423",
+   "commit": "b29772d33ff06534d56ec7f49c44fbe7ed14746a",
+   "cost_usd": 0.1235766,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "TIMEOUT_S = 900` is borrowed from another tool's default, and `_default_runner` kills the process at that limit. `read_run` then reads that kill as a TIMEOUT, which counts as FAIL, so no run ever records how long a gate takes to finish and the limit has no measured basis.",
+     "klass": "K00:unmeasured",
+     "locus": "adaptive_apex/governance/release_gates.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 5,
+   "passed": true,
+   "reply": "KLASS: K00:unmeasured\nLOCUS: adaptive_apex/governance/release_gates.py\nGAP: `TIMEOUT_S = 900` is borrowed from another tool's default, and `_default_runner` kills the process at that limit. `read_run` then reads that kill as a TIMEOUT, which counts as FAIL, so no run ever records how long a gate takes to finish and the limit has no measured basis.",
+   "returncode": 0,
+   "session_id": "414d3278-dfc1-401b-9a22-fce410ff007a"
+  },
+  {
+   "case": "CL-431",
+   "commit": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   "cost_usd": 0.14717490000000003,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The reader `is_proof` assumes a proof commit stays in the object store, but no code pins it under a ref (the only `Proof-Commit` mention in `adaptive_apex` is the reader's own definition). It also has no rule for a proof that gc has pruned, so `is_commit` fails and the proof is silently skipped. `repo_watch.py` has no rule for a pin ref either, so a new commit there would read COMMIT_UNROUTED.",
+     "klass": "K09",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 9,
+   "passed": true,
+   "reply": "KLASS: K09\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: The reader `is_proof` assumes a proof commit stays in the object store, but no code pins it under a ref (the only `Proof-Commit` mention in `adaptive_apex` is the reader's own definition). It also has no rule for a proof that gc has pruned, so `is_commit` fails and the proof is silently skipped. `repo_watch.py` has no rule for a pin ref either, so a new commit there would read COMMIT_UNROUTED.",
+   "returncode": 0,
+   "session_id": "e44fff46-e3f3-4f89-b28a-fda029c02809"
+  }
+ ],
+ "cost_usd": 0.754663,
+ "model_ids": [
+  "claude-sonnet-5-5"
+ ],
+ "model_requested": "sonnet",
+ "on": "2026-11-10",
+ "pilot": true,
+ "replay_id": "RP-BLIND-2",
+ "stopped": null
+}

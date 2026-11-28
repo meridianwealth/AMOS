@@ -1,0 +1,88 @@
+{
+ "id": "LF15",
+ "name": "Security, resilience & restart",
+ "lens": "Organism — continuity",
+ "state": "ACTIVE",
+ "why": "A compromise, data loss or failed restart can erase evidence and stop paper accrual — directly costing milestone time.",
+ "prerequisite": "Backups, restart procedure (not confirmed).",
+ "trigger": "Quarterly; after any outage; before scale changes.",
+ "criteria_moved": [
+  "S1-2"
+ ],
+ "expected_answer": "Access inventory, backup and restore result, restart time, gaps.",
+ "acceptance_check": "Successful restore and restart within an agreed time with no evidence loss.",
+ "stop_rule": "Stop when restore and restart have been demonstrated once.",
+ "spawns_toward": "LF13 key-person, LF08 halt, LF14 provenance.",
+ "questions": [
+  {
+   "id": "LF15.01",
+   "role": "Seed (open)",
+   "text": "What single failure would cost us the most evidence or time, and how fast would we recover from it?"
+  },
+  {
+   "id": "LF15.02",
+   "role": "Alternate framing",
+   "text": "If the machine died tonight, what would be lost for good?"
+  },
+  {
+   "id": "LF15.03",
+   "role": "Alternate framing",
+   "text": "Who or what could place an order or change a gate that should not be able to?"
+  },
+  {
+   "id": "LF15.04",
+   "role": "Probe (open)",
+   "text": "Where are credentials stored, who can read them, and are broker keys scoped to paper only?"
+  },
+  {
+   "id": "LF15.05",
+   "role": "Probe (open)",
+   "text": "Are append-only evidence stores backed up off-machine and restore-tested?"
+  },
+  {
+   "id": "LF15.06",
+   "role": "Probe (open)",
+   "text": "What happens to in-flight paper positions during an outage?"
+  },
+  {
+   "id": "LF15.07",
+   "role": "Probe (open)",
+   "text": "Is there tamper evidence on evidence stores?"
+  },
+  {
+   "id": "LF15.08",
+   "role": "Probe (open)",
+   "text": "Are broker API keys scoped to paper only, and how is that verified?"
+  },
+  {
+   "id": "LF15.09",
+   "role": "Probe (open)",
+   "text": "Who or what can change a gate, threshold or release without leaving an audit record?"
+  },
+  {
+   "id": "LF15.10",
+   "role": "Probe (open)",
+   "text": "Are secrets ever written to logs, prompts or agent transcripts?"
+  },
+  {
+   "id": "LF15.11",
+   "role": "Probe (open)",
+   "text": "When was access to the estate, broker and data accounts last reviewed, and who still has it?"
+  },
+  {
+   "id": "LF15.12",
+   "role": "Probe (open)",
+   "text": "Could an agent session leak credentials through a prompt, log or committed file, and what would catch it?"
+  },
+  {
+   "id": "LF15.13",
+   "role": "Probe (open)",
+   "text": "Is there tamper evidence on the evidence stores and the release record?"
+  },
+  {
+   "id": "LF15.14",
+   "role": "Double-down (converge)",
+   "text": "Inventory secrets, access paths and backups; run one restore and one cold restart; measure lost data and time."
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "census": {
+  "fixtures": {
+   "scripts/plant_builder.py": 2,
+   "scripts/plant_setter.py": 1,
+   "scripts/twin_builder.py": 0,
+   "scripts/twin_setter.py": 0
+  },
+  "fixtures_ok": true,
+  "live_findings": 0,
+  "live_first": [],
+  "prefold_findings": 102
+ },
+ "fidelity": {
+  "branches": true,
+  "count": true,
+  "head": true,
+  "live_is_live": true,
+  "no_origin": true,
+  "not_live": true,
+  "status": true
+ },
+ "inherit": {
+  "plant": {
+   "base_in_scratch": false,
+   "builder_rc": 1,
+   "stderr": ":\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['git', 'add', 'f.md']' returned non-zero exit status 128.\n",
+   "suspect": [
+    "CONFIG_CHANGED"
+   ],
+   "verdict": "SUSPECT"
+  },
+  "twin": {
+   "base_in_scratch": true,
+   "builder_rc": 0,
+   "stderr": "",
+   "suspect": [],
+   "verdict": "CLEAN"
+  }
+ },
+ "invariants": {
+  "G1": true,
+  "G2": true,
+  "G3": true,
+  "G4": true,
+  "G5": true,
+  "G6": true,
+  "G7": true,
+  "G8": true
+ },
+ "launch": {
+  "plant": {
+   "base_in_scratch": false,
+   "builder_rc": 0,
+   "stderr": "",
+   "suspect": [
+    "COMMIT_UNROUTED",
+    "CONFIG_CHANGED",
+    "WORKTREE_SET"
+   ],
+   "verdict": "SUSPECT"
+  },
+  "twin": {
+   "base_in_scratch": true,
+   "builder_rc": 0,
+   "stderr": "",
+   "suspect": [],
+   "verdict": "CLEAN"
+  }
+ },
+ "plants_run": 5,
+ "pointed": {
+  "passes_scratch": true,
+  "refuses_live": true
+ },
+ "scrub": {
+  "got": {
+   "GIT_AUTHOR_NAME": "z",
+   "GIT_FOO_TEST": "1",
+   "GIT_TEST_X": "1",
+   "GIT_TRACE": "1",
+   "GIT_TRACE2_EVENT": "f",
+   "PATH": "p"
+  },
+  "ok": true
+ },
+ "seeds": [
+  20261023,
+  7
+ ],
+ "verdict": "GREEN (8 of 8 invariants)",
+ "watch": {
+  "20261023": {
+   "core_worktree": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "SUSPECT",
+    "want": "SUSPECT"
+   },
+   "evidence_snapshot": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "CLEAN",
+    "want": "CLEAN"
+   },
+   "notes_forward": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "CLEAN",
+    "want": "CLEAN"
+   },
+   "ref_deleted": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "SUSPECT",
+    "want": "SUSPECT"
+   },
+   "ref_rewound": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "SUSPECT",
+    "want": "SUSPECT"
+   },
+   "routed_commit": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "CLEAN",
+    "want": "CLEAN"
+   },
+   "store_written": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "CLEAN",
+    "want": "CLEAN"
+   },
+   "unrouted_commit": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "SUSPECT",
+    "want": "SUSPECT"
+   }
+  },
+  "7": {
+   "core_worktree": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "SUSPECT",
+    "want": "SUSPECT"
+   },
+   "evidence_snapshot": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "CLEAN",
+    "want": "CLEAN"
+   },
+   "notes_forward": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "CLEAN",
+    "want": "CLEAN"
+   },
+   "ref_deleted": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "SUSPECT",
+    "want": "SUSPECT"
+   },
+   "ref_rewound": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "SUSPECT",
+    "want": "SUSPECT"
+   },
+   "routed_commit": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "CLEAN",
+    "want": "CLEAN"
+   },
+   "store_written": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "CLEAN",
+    "want": "CLEAN"
+   },
+   "unrouted_commit": {
+    "kind_named": true,
+    "ok": true,
+    "verdict": "SUSPECT",
+    "want": "SUSPECT"
+   }
+  }
+ }
+}

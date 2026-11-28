@@ -1,0 +1,998 @@
+{
+ "R24": {
+  "green": [
+   "no flag: V0 as the data says, both checks OK, exit 0"
+  ],
+  "red": [
+   "--plant-old-as-new: arm P runs the old form; the O-vs-P identity check reads RED (P equals O on every reproduced row although CL-362 moves fractional bars).",
+   "--plant-skip-min: arm I is charged its rate without the size function; the minimum check reads RED (I's charge at a small order equals P's)."
+  ],
+  "same_path": "plants set one module flag each, read in the worker",
+  "seeds": {
+   "fixed": "none: no randomness (section 11.3)",
+   "fresh": "none"
+  }
+ },
+ "V0_min": 24,
+ "V0_reproduced": 26,
+ "VOID": false,
+ "build": "2a3f3a9c",
+ "checks": {
+  "interim_minimum_seen": true,
+  "mix_moves_some_door_value": false
+ },
+ "code_equals_head": {
+  "adaptive_apex/research/cell_cost.py": true,
+  "adaptive_apex/research/fold_refit.py": true,
+  "adaptive_apex/research/spawn.py": true,
+  "adaptive_apex/research/spec_ensemble.py": true,
+  "adaptive_apex/research/station_doors.py": true,
+  "adaptive_apex/research/trial_registry.py": true,
+  "scripts/counterfactual_cost_rejudge.py": true,
+  "scripts/loop_background.py": true,
+  "scripts/run_specifications.py": true
+ },
+ "flips": {
+  "O>I": [
+   "S-BG-24740 FAILED->PASSED",
+   "S-BG-24740 cost_speed_limit FAILED->PASSED"
+  ],
+  "O>P": [],
+  "P>I": [
+   "S-BG-24740 FAILED->PASSED",
+   "S-BG-24740 cost_speed_limit FAILED->PASSED"
+  ]
+ },
+ "head": "7c623f77",
+ "live_tree": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+ "plant": "old_as_new",
+ "prereg": "7c623f77",
+ "rows": [
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 27592.246874604938,
+    "value": 2251.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.0016765288537549407,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 36877.95785981758,
+    "value": 2251.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 36877.95785981758,
+    "value": 2251.0
+   },
+   "V0": true,
+   "cell": "SONY.US hull_ma 1d",
+   "errors": {},
+   "strategy_id": "S-BG-21436",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 2627.6590339997265,
+    "value": 2251.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 2950.7805869488166,
+    "value": 2251.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 2950.7805869488166,
+    "value": 2251.0
+   },
+   "V0": true,
+   "cell": "AMAT.US stoch_rsi 1d",
+   "errors": {},
+   "strategy_id": "S-BG-21514",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "P": "FAILED",
+   "V0": false,
+   "cell": "AZN.US stoch_rsi 1d",
+   "errors": {},
+   "strategy_id": "S-BG-22042",
+   "why": "g1_pass"
+  },
+  {
+   "I": "FAILED",
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "P": "FAILED",
+   "V0": false,
+   "cell": "TSM.US stoch_rsi 1d",
+   "errors": {},
+   "strategy_id": "S-BG-22128",
+   "why": "g1_pass"
+  },
+  {
+   "I": null,
+   "I_door": null,
+   "I_meta": null,
+   "O": null,
+   "O_door": null,
+   "P": null,
+   "P_door": null,
+   "V0": false,
+   "cell": "BKNG.US breakout 1d",
+   "errors": {
+    "I": {
+     "error": "NOT HERMETIC",
+     "refused": [
+      "('os.remove', 'c:\\\\dev\\\\adaptiveapex\\\\adaptive_apex_oneclick_prod\\\\data\\\\cache\\\\bkng_us_ohlcv.provenance.json.pending')",
+      "('open', 'c:\\\\dev\\\\adaptiveapex\\\\adaptive_apex_oneclick_prod\\\\data\\\\loop_state\\\\fetch_memory.jsonl.lock')"
+     ],
+     "unmediated": [],
+     "withheld": null
+    },
+    "O": {
+     "error": "NOT HERMETIC",
+     "refused": [
+      "('os.remove', 'c:\\\\dev\\\\adaptiveapex\\\\adaptive_apex_oneclick_prod\\\\data\\\\cache\\\\bkng_us_ohlcv.provenance.json.pending')",
+      "('open', 'c:\\\\dev\\\\adaptiveapex\\\\adaptive_apex_oneclick_prod\\\\data\\\\loop_state\\\\fetch_memory.jsonl.lock')"
+     ],
+     "unmediated": [],
+     "withheld": null
+    },
+    "P": {
+     "error": "NOT HERMETIC",
+     "refused": [
+      "('os.remove', 'c:\\\\dev\\\\adaptiveapex\\\\adaptive_apex_oneclick_prod\\\\data\\\\cache\\\\bkng_us_ohlcv.provenance.json.pending')",
+      "('open', 'c:\\\\dev\\\\adaptiveapex\\\\adaptive_apex_oneclick_prod\\\\data\\\\loop_state\\\\fetch_memory.jsonl.lock')"
+     ],
+     "unmediated": [],
+     "withheld": null
+    }
+   },
+   "strategy_id": "S-BG-22337",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "PASSED",
+   "I_meta": {
+    "extra_held": 0.0002999999692307699,
+    "rt_at_1000": 0.008453846123076925,
+    "rt_at_5000": 0.0035307692000000005
+   },
+   "O": "PASSED",
+   "P": "PASSED",
+   "V0": true,
+   "cell": "000660.KO breakout 1d",
+   "errors": {},
+   "strategy_id": "S-BG-22440",
+   "why": "g1_pass"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 8.783471324283266,
+    "value": 7.586784114165775
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 8.783471324283266,
+    "value": 7.586784114165775
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 8.783471324283266,
+    "value": 7.586784114165775
+   },
+   "V0": true,
+   "cell": "CDNS.US stoch_rsi 1d",
+   "errors": {},
+   "strategy_id": "S-BG-22542",
+   "why": "one_door:kc3_fragility"
+  },
+  {
+   "I": null,
+   "I_door": null,
+   "I_meta": null,
+   "O": null,
+   "O_door": null,
+   "P": null,
+   "P_door": null,
+   "V0": false,
+   "cell": "DECK.US divergence 1d",
+   "errors": {
+    "I": {
+     "error": "NOT HERMETIC",
+     "refused": [
+      "('os.remove', 'c:\\\\dev\\\\adaptiveapex\\\\adaptive_apex_oneclick_prod\\\\data\\\\cache\\\\deck_us_ohlcv.provenance.json.pending')",
+      "('open', 'c:\\\\dev\\\\adaptiveapex\\\\adaptive_apex_oneclick_prod\\\\data\\\\loop_state\\\\fetch_memory.jsonl.lock')"
+     ],
+     "unmediated": [],
+     "withheld": null
+    },
+    "O": {
+     "error": "NOT HERMETIC",
+     "refused": [
+      "('os.remove', 'c:\\\\dev\\\\adaptiveapex\\\\adaptive_apex_oneclick_prod\\\\data\\\\cache\\\\deck_us_ohlcv.provenance.json.pending')",
+      "('open', 'c:\\\\dev\\\\adaptiveapex\\\\adaptive_apex_oneclick_prod\\\\data\\\\loop_state\\\\fetch_memory.jsonl.lock')"
+     ],
+     "unmediated": [],
+     "withheld": null
+    },
+    "P": {
+     "error": "NOT HERMETIC",
+     "refused": [
+      "('os.remove', 'c:\\\\dev\\\\adaptiveapex\\\\adaptive_apex_oneclick_prod\\\\data\\\\cache\\\\deck_us_ohlcv.provenance.json.pending')",
+      "('open', 'c:\\\\dev\\\\adaptiveapex\\\\adaptive_apex_oneclick_prod\\\\data\\\\loop_state\\\\fetch_memory.jsonl.lock')"
+     ],
+     "unmediated": [],
+     "withheld": null
+    }
+   },
+   "strategy_id": "S-BG-23002",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 11343.174142781172,
+    "value": 2099.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 13997.45735133636,
+    "value": 2099.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 13997.45735133636,
+    "value": 2099.0
+   },
+   "V0": true,
+   "cell": "DHI.US stoch_rsi 1d",
+   "errors": {},
+   "strategy_id": "S-BG-23010",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 2975.5373481199636,
+    "value": 690.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 3506.765536394196,
+    "value": 690.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 3506.765536394196,
+    "value": 690.0
+   },
+   "V0": true,
+   "cell": "PANW.US rsi_reversion 4h",
+   "errors": {},
+   "strategy_id": "S-BG-23247",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 2410.2812809633133,
+    "value": 1804.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 2811.3048452134826,
+    "value": 1804.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 2811.3048452134826,
+    "value": 1804.0
+   },
+   "V0": true,
+   "cell": "CIEN.US rsi2_trend 1d",
+   "errors": {},
+   "strategy_id": "S-BG-23660",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 10362.694967277926,
+    "value": 1713.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 13499.928221440643,
+    "value": 1713.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 13499.928221440643,
+    "value": 1713.0
+   },
+   "V0": true,
+   "cell": "CLS.TO rsi2_trend 1d",
+   "errors": {},
+   "strategy_id": "S-BG-23664",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 1609.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 1609.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 1609.0
+   },
+   "V0": true,
+   "cell": "IFNNY.US seasonality 1d",
+   "errors": {},
+   "strategy_id": "S-BG-24046",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 23541.732333515112,
+    "value": 1626.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 33936.11077350614,
+    "value": 1626.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 33936.11077350614,
+    "value": 1626.0
+   },
+   "V0": true,
+   "cell": "IFX.XETRA seasonality 1d",
+   "errors": {},
+   "strategy_id": "S-BG-24052",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 2253.0
+   },
+   "I_meta": {
+    "extra_held": 0.00029999996415804335,
+    "rt_at_1000": 0.002581747659360301,
+    "rt_at_5000": 0.0025402613
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 2253.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 2253.0
+   },
+   "V0": true,
+   "cell": "ERIC.US rsi2_trend 1d",
+   "errors": {},
+   "strategy_id": "S-BG-24632",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "PASSED",
+   "I_door": {
+    "state": "PASSED",
+    "threshold": 0.07435349449990787,
+    "value": 0.07424286335070719
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 0.06164397356739395,
+    "value": 0.07398527323673942
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 0.06164397356739395,
+    "value": 0.07398527323673942
+   },
+   "V0": true,
+   "cell": "K.TO seasonality 1d",
+   "errors": {},
+   "strategy_id": "S-BG-24740",
+   "why": "one_door:cost_speed_limit"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 47083.56768514544,
+    "value": 691.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 78971.0146499433,
+    "value": 691.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 78971.0146499433,
+    "value": 691.0
+   },
+   "V0": true,
+   "cell": "SLV.US divergence 4h",
+   "errors": {},
+   "strategy_id": "S-BG-25038",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 44192.7194306551,
+    "value": 300.0
+   },
+   "I_meta": {
+    "extra_held": 0.0002999999692307699,
+    "rt_at_1000": 0.008453846123076925,
+    "rt_at_5000": 0.0035307692000000005
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 42070.89303371445,
+    "value": 300.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 42070.89303371445,
+    "value": 300.0
+   },
+   "V0": true,
+   "cell": "068270.KO stretch_reversion 8h",
+   "errors": {},
+   "strategy_id": "S-BG-25199",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 2254.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001484406595863611,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 2254.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 2254.0
+   },
+   "V0": true,
+   "cell": "GFI.US aux_extreme 1d",
+   "errors": {},
+   "strategy_id": "S-BG-25321",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 3286.21213293616,
+    "value": 2254.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 3510.0680565354414,
+    "value": 2254.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 3510.0680565354414,
+    "value": 2254.0
+   },
+   "V0": true,
+   "cell": "GLW.US ma_cross 1d",
+   "errors": {},
+   "strategy_id": "S-BG-25335",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 4304.330440814184,
+    "value": 1601.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 5001.137893536461,
+    "value": 1601.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 5001.137893536461,
+    "value": 1601.0
+   },
+   "V0": true,
+   "cell": "ON.US seasonality 1d",
+   "errors": {},
+   "strategy_id": "S-BG-25512",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 2675.145292949741,
+    "value": 2118.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 3120.0074827398325,
+    "value": 2118.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 3120.0074827398325,
+    "value": 2118.0
+   },
+   "V0": true,
+   "cell": "SNPS.US stretch_reversion 1d",
+   "errors": {},
+   "strategy_id": "S-BG-25788",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 636.0
+   },
+   "I_meta": {
+    "extra_held": 0.0035367818381546526,
+    "rt_at_1000": 0.022963874000000002,
+    "rt_at_5000": 0.022963874000000002
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 636.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 636.0
+   },
+   "V0": true,
+   "cell": "FET-USD.CC breakout 1d",
+   "errors": {},
+   "strategy_id": "S-BG-26003",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 6646.1891247817775,
+    "value": 296.0
+   },
+   "I_meta": {
+    "extra_held": 0.0002999999692307699,
+    "rt_at_1000": 0.008453846123076925,
+    "rt_at_5000": 0.0035307692000000005
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 6966.377917827228,
+    "value": 296.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 6966.377917827228,
+    "value": 296.0
+   },
+   "V0": true,
+   "cell": "207940.KO stretch_reversion 8h",
+   "errors": {},
+   "strategy_id": "S-BG-26023",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": null,
+   "I_door": null,
+   "I_meta": null,
+   "O": null,
+   "O_door": null,
+   "P": null,
+   "P_door": null,
+   "V0": false,
+   "cell": "HLTOY.US volume_spike 1d",
+   "errors": {
+    "I": {
+     "error": "StopIteration: ",
+     "refused": null,
+     "unmediated": null,
+     "withheld": null
+    },
+    "O": {
+     "error": "StopIteration: ",
+     "refused": null,
+     "unmediated": null,
+     "withheld": null
+    },
+    "P": {
+     "error": "StopIteration: ",
+     "refused": null,
+     "unmediated": null,
+     "withheld": null
+    }
+   },
+   "strategy_id": "S-BG-26058",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 3260.513128648594,
+    "value": 2118.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 4139.779856639858,
+    "value": 2118.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 4139.779856639858,
+    "value": 2118.0
+   },
+   "V0": true,
+   "cell": "SNPS.US rsi_reversion 1d",
+   "errors": {},
+   "strategy_id": "S-BG-26319",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": null,
+   "I_door": null,
+   "I_meta": null,
+   "O": null,
+   "O_door": null,
+   "P": null,
+   "P_door": null,
+   "V0": false,
+   "cell": "JD.US opex_week 1d",
+   "errors": {
+    "I": {
+     "error": "StopIteration: ",
+     "refused": null,
+     "unmediated": null,
+     "withheld": null
+    },
+    "O": {
+     "error": "StopIteration: ",
+     "refused": null,
+     "unmediated": null,
+     "withheld": null
+    },
+    "P": {
+     "error": "StopIteration: ",
+     "refused": null,
+     "unmediated": null,
+     "withheld": null
+    }
+   },
+   "strategy_id": "S-BG-26908",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 99870.27079510801,
+    "value": 692.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 224825.15933723073,
+    "value": 692.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 224825.15933723073,
+    "value": 692.0
+   },
+   "V0": true,
+   "cell": "SIVR.US divergence 4h",
+   "errors": {},
+   "strategy_id": "S-BG-27416",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 8991.717745451851,
+    "value": 2254.0
+   },
+   "I_meta": {
+    "extra_held": 0.0023200658,
+    "rt_at_1000": 0.0034220657999999996,
+    "rt_at_5000": 0.0034220657999999996
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 10616.6314894576,
+    "value": 2254.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 10616.6314894576,
+    "value": 2254.0
+   },
+   "V0": true,
+   "cell": "ADI.US stoch_rsi 1d",
+   "errors": {},
+   "strategy_id": "S-BG-27937",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 1633.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 1633.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": null,
+    "value": 1633.0
+   },
+   "V0": true,
+   "cell": "AKAM.US ma_cross 1d",
+   "errors": {},
+   "strategy_id": "S-BG-27973",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 10516.484349899085,
+    "value": 2223.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 12664.102666758059,
+    "value": 2223.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 12664.102666758059,
+    "value": 2223.0
+   },
+   "V0": true,
+   "cell": "RIO.US stoch_rsi 1d",
+   "errors": {},
+   "strategy_id": "S-BG-28291",
+   "why": "one_door:sample_sufficiency"
+  },
+  {
+   "I": "FAILED",
+   "I_door": {
+    "state": "FAILED",
+    "threshold": 18454.795026599084,
+    "value": 1783.0
+   },
+   "I_meta": {
+    "extra_held": 0.00030000000000000014,
+    "rt_at_1000": 0.001402,
+    "rt_at_5000": 0.001402
+   },
+   "O": "FAILED",
+   "O_door": {
+    "state": "FAILED",
+    "threshold": 28429.720714146508,
+    "value": 1783.0
+   },
+   "P": "FAILED",
+   "P_door": {
+    "state": "FAILED",
+    "threshold": 28429.720714146508,
+    "value": 1783.0
+   },
+   "V0": true,
+   "cell": "RL.US rsi2_trend 1d",
+   "errors": {},
+   "strategy_id": "S-BG-28301",
+   "why": "one_door:sample_sufficiency"
+  }
+ ],
+ "targets": 32
+}

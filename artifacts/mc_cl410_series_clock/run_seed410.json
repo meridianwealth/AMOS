@@ -1,0 +1,145 @@
+{
+ "live_leg": {
+  "reason": "--no-live",
+  "state": "SKIPPED"
+ },
+ "prereg_sha1": "13f9ad1338d6933bb39b99b85b813f1c6d1dc3de",
+ "result": {
+  "detail": {
+   "I10_accounting_failures": 0,
+   "I11_session_aligned_share": 1.0,
+   "I11_session_offset": 0,
+   "I1_offset_share_on_aligned": 0.001388888888888889,
+   "I2_power": 0.99875,
+   "I3_partial_quarters_unmeasured": 200,
+   "I3_short_measured": 0,
+   "I3_unrelated_offset": 0,
+   "I3_unrelated_share": 0.9997058823529412,
+   "I4_break_quarter_moved_whole": 0,
+   "I4_wrongly_moved_share": 0.000773477311332201,
+   "I4b_break_quarter_left_whole": 2,
+   "I5_align_max_j2_j0": 0.01790786596416377,
+   "I5_align_max_j2_j0_same_dates": 0.0,
+   "I5_align_moved": 0,
+   "I5_rmse_off_break": {
+    "J0": 0.34615226939761085,
+    "J1": 0.1258707123288556,
+    "J2": 0.039833230565878716,
+    "J3": 0.05459398764211946,
+    "J4": 0.180109042160655
+   },
+   "I6_rmse": {
+    "S-ALIGN": {
+     "J2": 0.026076248913437083,
+     "J3": 0.054884630946462884,
+     "J4": 0.030661982214523365
+    },
+    "S-BREAK": {
+     "J2": 0.03203522967389699,
+     "J3": 0.05420019608624856,
+     "J4": 0.12095208560705296
+    },
+    "S-OFF": {
+     "J2": 0.04633698926742627,
+     "J3": 0.05498495901196974,
+     "J4": 0.22416317075595027
+    }
+   },
+   "I8_tie_moved_quarters": 0,
+   "I8_tie_n": 621,
+   "I8_tie_reject_rate": 0.0,
+   "I9_legoff_verdicts": {
+    "ALIGNED": 0,
+    "MIXED": 0,
+    "OFFSET": 0,
+    "UNMEASURED": 2851,
+    "UNRELATED": 749
+   },
+   "LIMIT_attenuation_J2_over_rho_S-OFF": 0.9212
+  },
+  "invariants": {
+   "I1": true,
+   "I10": true,
+   "I11": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I4b": false,
+   "I5": true,
+   "I6": true,
+   "I7": true,
+   "I8": true,
+   "I9": true
+  },
+  "plants_red": {
+   "argmax": true,
+   "dropheld": true,
+   "nomonths": true,
+   "notest": true,
+   "shiftall": true
+  },
+  "sensitivity": {
+   "ALPHA_0.01": {
+    "I1": 0.004861111111111111,
+    "I2": 1.0,
+    "I4": 0.00032537960954446855,
+    "invariants": {
+     "I1": true,
+     "I10": true,
+     "I11": true,
+     "I2": true,
+     "I3": true,
+     "I4": true,
+     "I4b": false,
+     "I5": true,
+     "I6": true,
+     "I8": true,
+     "I9": true
+    }
+   },
+   "K1_year_vs_K2_quarter_mixed_period_share_S-BREAK": {
+    "quarter": 0.0361,
+    "year": 0.195
+   },
+   "R_MIN_0.4": {
+    "I1": 0.004861111111111111,
+    "I2": 1.0,
+    "I4": 0.00032537960954446855,
+    "invariants": {
+     "I1": true,
+     "I10": true,
+     "I11": true,
+     "I2": true,
+     "I3": true,
+     "I4": true,
+     "I4b": false,
+     "I5": true,
+     "I6": true,
+     "I8": true,
+     "I9": true
+    }
+   },
+   "R_MIN_0.6": {
+    "I1": 0.004861111111111111,
+    "I2": 1.0,
+    "I4": 0.00032537960954446855,
+    "invariants": {
+     "I1": true,
+     "I10": true,
+     "I11": true,
+     "I2": true,
+     "I3": true,
+     "I4": true,
+     "I4b": false,
+     "I5": true,
+     "I6": true,
+     "I8": true,
+     "I9": true
+    }
+   }
+  },
+  "twin_green": true
+ },
+ "verdict": "RED",
+ "worlds": 200
+}

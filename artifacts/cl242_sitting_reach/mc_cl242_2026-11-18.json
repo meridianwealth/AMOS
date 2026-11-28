@@ -1,0 +1,838 @@
+{
+ "green": {
+  "L1": [
+   0,
+   1200
+  ],
+  "L2": [
+   0,
+   1200
+  ],
+  "L3": {
+   "checks": {
+    "add_665_queued": true,
+    "cl242_sentences_owed": true,
+    "config_pairs_both_rulings": true,
+    "haircut_conditional_never_agree": true,
+    "held_items_watched": true,
+    "no_item_lost": true,
+    "prefilter_equals_full_search": true
+   },
+   "gained": [
+    "ADD-1018",
+    "ADD-1034.s2",
+    "ADD-1143",
+    "ADD-1143.r2",
+    "ADD-1185",
+    "ADD-1216",
+    "ADD-1221",
+    "ADD-588.r2",
+    "ADD-640.s2",
+    "ADD-640.s3",
+    "ADD-665",
+    "ADD-748.s2",
+    "ADD-769.s2",
+    "ADD-777.r2",
+    "ADD-793",
+    "ADD-824.r2",
+    "ADD-835.r2",
+    "ADD-926.r2",
+    "ADD-926.r2.s2",
+    "ADD-926.r2.s3",
+    "ADD-969.s2"
+   ],
+   "held": {
+    "ADD-1060": "R-CL221-1, addendum 1060"
+   },
+   "lost": [
+    "ADD-1060"
+   ],
+   "pre_fold_queued": 106,
+   "prefilter_differs": [],
+   "queued": 126
+  },
+  "L4": [
+   0,
+   1200
+  ],
+  "red": false
+ },
+ "n_per_seed": 400,
+ "plants": {
+  "bare_retires_later_note": {
+   "L1": [
+    86,
+    1200
+   ],
+   "L2": [
+    0,
+    1200
+   ],
+   "L3": {
+    "checks": {
+     "add_665_queued": true,
+     "cl242_sentences_owed": true,
+     "config_pairs_both_rulings": true,
+     "haircut_conditional_never_agree": true,
+     "held_items_watched": true,
+     "no_item_lost": true,
+     "prefilter_equals_full_search": true
+    },
+    "gained": [
+     "ADD-1018",
+     "ADD-1034.s2",
+     "ADD-1143",
+     "ADD-1143.r2",
+     "ADD-1185",
+     "ADD-1216",
+     "ADD-1221",
+     "ADD-588.r2",
+     "ADD-640.s2",
+     "ADD-640.s3",
+     "ADD-665",
+     "ADD-748.s2",
+     "ADD-769.s2",
+     "ADD-777.r2",
+     "ADD-793",
+     "ADD-824.r2",
+     "ADD-835.r2",
+     "ADD-926.r2",
+     "ADD-926.r2.s2",
+     "ADD-926.r2.s3",
+     "ADD-969.s2"
+    ],
+    "held": {
+     "ADD-1060": "R-CL221-1, addendum 1060"
+    },
+    "lost": [
+     "ADD-1060"
+    ],
+    "pre_fold_queued": 106,
+    "prefilter_differs": [],
+    "queued": 126
+   },
+   "L4": [
+    0,
+    1200
+   ],
+   "red": true,
+   "result": "RED"
+  },
+  "conditional_read_as_stating": {
+   "L1": [
+    0,
+    1200
+   ],
+   "L2": [
+    0,
+    1200
+   ],
+   "L3": {
+    "checks": {
+     "add_665_queued": true,
+     "cl242_sentences_owed": true,
+     "config_pairs_both_rulings": true,
+     "haircut_conditional_never_agree": false,
+     "held_items_watched": true,
+     "no_item_lost": true,
+     "prefilter_equals_full_search": true
+    },
+    "gained": [
+     "ADD-1018",
+     "ADD-1034.s2",
+     "ADD-1143",
+     "ADD-1143.r2",
+     "ADD-1185",
+     "ADD-1216",
+     "ADD-1221",
+     "ADD-588.r2",
+     "ADD-640.s2",
+     "ADD-640.s3",
+     "ADD-665",
+     "ADD-748.s2",
+     "ADD-769.s2",
+     "ADD-777.r2",
+     "ADD-793",
+     "ADD-824.r2",
+     "ADD-835.r2",
+     "ADD-926.r2",
+     "ADD-926.r2.s2",
+     "ADD-926.r2.s3",
+     "ADD-969.s2"
+    ],
+    "held": {
+     "ADD-1060": "R-CL221-1, addendum 1060"
+    },
+    "lost": [
+     "ADD-1060"
+    ],
+    "pre_fold_queued": 106,
+    "prefilter_differs": [],
+    "queued": 126
+   },
+   "L4": [
+    968,
+    1200
+   ],
+   "red": true,
+   "result": "RED"
+  },
+  "filed_under_retires": {
+   "L1": [
+    330,
+    1200
+   ],
+   "L2": [
+    0,
+    1200
+   ],
+   "L3": {
+    "checks": {
+     "add_665_queued": false,
+     "cl242_sentences_owed": true,
+     "config_pairs_both_rulings": true,
+     "haircut_conditional_never_agree": true,
+     "held_items_watched": true,
+     "no_item_lost": true,
+     "prefilter_equals_full_search": false
+    },
+    "gained": [
+     "ADD-1034.s2",
+     "ADD-1143.r2",
+     "ADD-588.r2",
+     "ADD-640.s2",
+     "ADD-640.s3",
+     "ADD-748.s2",
+     "ADD-769.s2",
+     "ADD-777.r2",
+     "ADD-824.r2",
+     "ADD-835.r2",
+     "ADD-926.r2",
+     "ADD-926.r2.s2",
+     "ADD-926.r2.s3",
+     "ADD-969.s2"
+    ],
+    "held": {
+     "ADD-1060": "R-CL221-1, addendum 1060"
+    },
+    "lost": [
+     "ADD-1060"
+    ],
+    "pre_fold_queued": 106,
+    "prefilter_differs": [
+     580,
+     665,
+     684,
+     700,
+     793,
+     807,
+     935,
+     1018,
+     1065,
+     1138
+    ],
+    "queued": 119
+   },
+   "L4": [
+    0,
+    1200
+   ],
+   "red": true,
+   "result": "RED"
+  },
+  "first_paragraph_only": {
+   "L1": [
+    619,
+    1200
+   ],
+   "L2": [
+    0,
+    1200
+   ],
+   "L3": {
+    "checks": {
+     "add_665_queued": true,
+     "cl242_sentences_owed": true,
+     "config_pairs_both_rulings": true,
+     "haircut_conditional_never_agree": true,
+     "held_items_watched": true,
+     "no_item_lost": true,
+     "prefilter_equals_full_search": true
+    },
+    "gained": [
+     "ADD-1018",
+     "ADD-1034.s2",
+     "ADD-1143",
+     "ADD-1185",
+     "ADD-1216",
+     "ADD-1221",
+     "ADD-640.s2",
+     "ADD-640.s3",
+     "ADD-665",
+     "ADD-748.s2",
+     "ADD-769.s2",
+     "ADD-793",
+     "ADD-969.s2"
+    ],
+    "held": {
+     "ADD-1060": "R-CL221-1, addendum 1060"
+    },
+    "lost": [
+     "ADD-1060"
+    ],
+    "pre_fold_queued": 106,
+    "prefilter_differs": [],
+    "queued": 118
+   },
+   "L4": [
+    0,
+    1200
+   ],
+   "red": true,
+   "result": "RED"
+  },
+  "held_item_unwatched": {
+   "L1": [
+    0,
+    1200
+   ],
+   "L2": [
+    0,
+    1200
+   ],
+   "L3": {
+    "checks": {
+     "add_665_queued": true,
+     "cl242_sentences_owed": true,
+     "config_pairs_both_rulings": true,
+     "haircut_conditional_never_agree": true,
+     "held_items_watched": false,
+     "no_item_lost": true,
+     "prefilter_equals_full_search": true
+    },
+    "gained": [
+     "ADD-1018",
+     "ADD-1034.s2",
+     "ADD-1143",
+     "ADD-1143.r2",
+     "ADD-1185",
+     "ADD-1216",
+     "ADD-1221",
+     "ADD-588.r2",
+     "ADD-640.s2",
+     "ADD-640.s3",
+     "ADD-665",
+     "ADD-748.s2",
+     "ADD-769.s2",
+     "ADD-777.r2",
+     "ADD-793",
+     "ADD-824.r2",
+     "ADD-835.r2",
+     "ADD-926.r2",
+     "ADD-926.r2.s2",
+     "ADD-926.r2.s3",
+     "ADD-969.s2"
+    ],
+    "held": {
+     "ADD-1060": "R-CL221-1, addendum 1060"
+    },
+    "lost": [
+     "ADD-1060"
+    ],
+    "pre_fold_queued": 106,
+    "prefilter_differs": [],
+    "queued": 126
+   },
+   "L4": [
+    0,
+    1200
+   ],
+   "red": true,
+   "result": "RED"
+  },
+  "negation_ignored": {
+   "L1": [
+    0,
+    1200
+   ],
+   "L2": [
+    164,
+    1200
+   ],
+   "L3": {
+    "checks": {
+     "add_665_queued": true,
+     "cl242_sentences_owed": true,
+     "config_pairs_both_rulings": true,
+     "haircut_conditional_never_agree": true,
+     "held_items_watched": true,
+     "no_item_lost": true,
+     "prefilter_equals_full_search": true
+    },
+    "gained": [
+     "ADD-1018",
+     "ADD-1034.s2",
+     "ADD-1143",
+     "ADD-1143.r2",
+     "ADD-1185",
+     "ADD-1216",
+     "ADD-1221",
+     "ADD-588.r2",
+     "ADD-640.s2",
+     "ADD-640.s3",
+     "ADD-665",
+     "ADD-748.s2",
+     "ADD-769.s2",
+     "ADD-777.r2",
+     "ADD-793",
+     "ADD-824.r2",
+     "ADD-835.r2",
+     "ADD-926.r2",
+     "ADD-926.r2.s2",
+     "ADD-926.r2.s3",
+     "ADD-969.s2"
+    ],
+    "held": {
+     "ADD-1060": "R-CL221-1, addendum 1060"
+    },
+    "lost": [
+     "ADD-1060"
+    ],
+    "pre_fold_queued": 106,
+    "prefilter_differs": [],
+    "queued": 126
+   },
+   "L4": [
+    0,
+    1200
+   ],
+   "red": true,
+   "result": "RED"
+  },
+  "prefilter_addendum_only": {
+   "L1": [
+    395,
+    1200
+   ],
+   "L2": [
+    0,
+    1200
+   ],
+   "L3": {
+    "checks": {
+     "add_665_queued": true,
+     "cl242_sentences_owed": true,
+     "config_pairs_both_rulings": true,
+     "haircut_conditional_never_agree": true,
+     "held_items_watched": true,
+     "no_item_lost": true,
+     "prefilter_equals_full_search": false
+    },
+    "gained": [
+     "ADD-1018",
+     "ADD-1034.s2",
+     "ADD-1143",
+     "ADD-1143.r2",
+     "ADD-1185",
+     "ADD-1216",
+     "ADD-1221",
+     "ADD-555.a",
+     "ADD-555.b",
+     "ADD-555.c",
+     "ADD-555.d",
+     "ADD-555.e",
+     "ADD-588.r2",
+     "ADD-640.s2",
+     "ADD-640.s3",
+     "ADD-665",
+     "ADD-748.s2",
+     "ADD-769.s2",
+     "ADD-777.r2",
+     "ADD-793",
+     "ADD-824.r2",
+     "ADD-835.r2",
+     "ADD-926.r2",
+     "ADD-926.r2.s2",
+     "ADD-926.r2.s3",
+     "ADD-969.s2"
+    ],
+    "held": {
+     "ADD-1060": "R-CL221-1, addendum 1060"
+    },
+    "lost": [
+     "ADD-1060"
+    ],
+    "pre_fold_queued": 106,
+    "prefilter_differs": [
+     555,
+     683,
+     838
+    ],
+    "queued": 131
+   },
+   "L4": [
+    0,
+    1200
+   ],
+   "red": true,
+   "result": "RED"
+  },
+  "prose_in_queue": {
+   "L1": [
+    841,
+    1200
+   ],
+   "L2": [
+    0,
+    1200
+   ],
+   "L3": {
+    "checks": {
+     "add_665_queued": true,
+     "cl242_sentences_owed": true,
+     "config_pairs_both_rulings": true,
+     "haircut_conditional_never_agree": true,
+     "held_items_watched": true,
+     "no_item_lost": true,
+     "prefilter_equals_full_search": true
+    },
+    "gained": [
+     "ADD-1016.p77e967",
+     "ADD-1016.pbbdad9",
+     "ADD-1017.p63f925",
+     "ADD-1017.pce1841",
+     "ADD-1018",
+     "ADD-1018.p02d6da",
+     "ADD-1018.p74be61",
+     "ADD-1020.pd08c34",
+     "ADD-1024.p2127f7",
+     "ADD-1025.pa7d9bf",
+     "ADD-1025.pb21c4f",
+     "ADD-1026.p7808ab",
+     "ADD-1033.pe6bdf9",
+     "ADD-1034.s2",
+     "ADD-1036.p181c53",
+     "ADD-1036.p81153a",
+     "ADD-1040.p4c2aca",
+     "ADD-1043.pe1e9de",
+     "ADD-1044.pac053f",
+     "ADD-1045.p2ca47a",
+     "ADD-1056.p1f2f02",
+     "ADD-1056.p28acaf",
+     "ADD-1056.p6997e0",
+     "ADD-1063.p05cee6",
+     "ADD-1063.p2ac5fc",
+     "ADD-1065.p04eb58",
+     "ADD-1066.p67edc2",
+     "ADD-1066.p97b4db",
+     "ADD-1075.p2c7362",
+     "ADD-1078.pcd85a5",
+     "ADD-1080.pa8eea1",
+     "ADD-1083.p97f83b",
+     "ADD-1083.pe31806",
+     "ADD-1086.p41ba21",
+     "ADD-1093.p90e2d4",
+     "ADD-1097.pc6efda",
+     "ADD-1098.pd3354a",
+     "ADD-1127.p85c465",
+     "ADD-1129.p3bbc72",
+     "ADD-1143",
+     "ADD-1143.r2",
+     "ADD-1146.p6f849f",
+     "ADD-1174.p189ade",
+     "ADD-1178.p69ba66",
+     "ADD-1180.p03d0b9",
+     "ADD-1180.pe818f0",
+     "ADD-1181.p7e0969",
+     "ADD-1182.p59da18",
+     "ADD-1182.p88e26d",
+     "ADD-1182.pd22ee9",
+     "ADD-1182.pd381e8",
+     "ADD-1184.p70cac3",
+     "ADD-1185",
+     "ADD-1185.p6e3051",
+     "ADD-1185.p9ec9ea",
+     "ADD-1216",
+     "ADD-1221",
+     "ADD-1221.pe68ae3",
+     "ADD-1222.pa26f68",
+     "ADD-1242.p4f437f",
+     "ADD-1262.p2fa514",
+     "ADD-537.p3096af",
+     "ADD-547.pcbdf2f",
+     "ADD-567.p5d41e7",
+     "ADD-572.p22a183",
+     "ADD-588.r2",
+     "ADD-640.s2",
+     "ADD-640.s3",
+     "ADD-665",
+     "ADD-665.p03f803",
+     "ADD-665.p0da9f5",
+     "ADD-665.p183ea2",
+     "ADD-665.p49049c",
+     "ADD-665.p4ac8cd",
+     "ADD-665.p80593c",
+     "ADD-665.p85a27c",
+     "ADD-665.p8fdb9e",
+     "ADD-665.pb49025",
+     "ADD-665.pd45891",
+     "ADD-665.pf55392",
+     "ADD-665.pfc9a9b",
+     "ADD-665.pfe076c",
+     "ADD-672.p5213ee",
+     "ADD-672.paa6bf6",
+     "ADD-672.pd91f20",
+     "ADD-691.p785fd1",
+     "ADD-702.p21fea0",
+     "ADD-706.p8aa6d1",
+     "ADD-727.p6e6855",
+     "ADD-739.p585d6c",
+     "ADD-748.p4e29c6",
+     "ADD-748.s2",
+     "ADD-749.p63c811",
+     "ADD-769.p282659",
+     "ADD-769.s2",
+     "ADD-773.pf0b170",
+     "ADD-777.pdb9d92",
+     "ADD-777.r2",
+     "ADD-781.p259497",
+     "ADD-781.p6349c2",
+     "ADD-791.pa405ea",
+     "ADD-793",
+     "ADD-795.p0387d4",
+     "ADD-811.pa0b6c5",
+     "ADD-824.r2",
+     "ADD-835.r2",
+     "ADD-860.p2e87be",
+     "ADD-861.p008c9e",
+     "ADD-862.pb5d19b",
+     "ADD-868.p9fbfa0",
+     "ADD-873.p487036",
+     "ADD-873.p707a95",
+     "ADD-876.p77c372",
+     "ADD-878.pea87bc",
+     "ADD-887.p5af70a",
+     "ADD-887.pbd0931",
+     "ADD-887.pccd0dc",
+     "ADD-909.p2abaf4",
+     "ADD-926.p5e3fce",
+     "ADD-926.pe2008d",
+     "ADD-926.r2",
+     "ADD-926.r2.s2",
+     "ADD-926.r2.s3",
+     "ADD-937.pf62360",
+     "ADD-938.p1a89ce",
+     "ADD-945.pa1e8cb",
+     "ADD-948.p15fcec",
+     "ADD-969.p750fe1",
+     "ADD-969.pf43364",
+     "ADD-969.s2",
+     "ADD-979.pc4041c",
+     "ADD-980.p807012"
+    ],
+    "held": {
+     "ADD-1060": "R-CL221-1, addendum 1060"
+    },
+    "lost": [
+     "ADD-1060"
+    ],
+    "pre_fold_queued": 106,
+    "prefilter_differs": [],
+    "queued": 237
+   },
+   "L4": [
+    0,
+    1200
+   ],
+   "red": true,
+   "result": "RED"
+  },
+  "quotes_per_sentence": {
+   "L1": [
+    0,
+    1200
+   ],
+   "L2": [
+    182,
+    1200
+   ],
+   "L3": {
+    "checks": {
+     "add_665_queued": true,
+     "cl242_sentences_owed": true,
+     "config_pairs_both_rulings": true,
+     "haircut_conditional_never_agree": true,
+     "held_items_watched": true,
+     "no_item_lost": true,
+     "prefilter_equals_full_search": true
+    },
+    "gained": [
+     "ADD-1018",
+     "ADD-1034.s2",
+     "ADD-1143",
+     "ADD-1143.r2",
+     "ADD-1185",
+     "ADD-1216",
+     "ADD-1221",
+     "ADD-588.r2",
+     "ADD-640.s2",
+     "ADD-640.s3",
+     "ADD-665",
+     "ADD-748.s2",
+     "ADD-769.s2",
+     "ADD-777.r2",
+     "ADD-793",
+     "ADD-824.r2",
+     "ADD-835.r2",
+     "ADD-926.r2",
+     "ADD-926.r2.s2",
+     "ADD-926.r2.s3",
+     "ADD-969.s2"
+    ],
+    "held": {
+     "ADD-1060": "R-CL221-1, addendum 1060"
+    },
+    "lost": [
+     "ADD-1060"
+    ],
+    "pre_fold_queued": 106,
+    "prefilter_differs": [],
+    "queued": 126
+   },
+   "L4": [
+    0,
+    1200
+   ],
+   "red": true,
+   "result": "RED"
+  },
+  "restatement_asked_again": {
+   "L1": [
+    711,
+    1200
+   ],
+   "L2": [
+    0,
+    1200
+   ],
+   "L3": {
+    "checks": {
+     "add_665_queued": true,
+     "cl242_sentences_owed": true,
+     "config_pairs_both_rulings": true,
+     "haircut_conditional_never_agree": true,
+     "held_items_watched": true,
+     "no_item_lost": true,
+     "prefilter_equals_full_search": true
+    },
+    "gained": [
+     "ADD-1018",
+     "ADD-1034.s2",
+     "ADD-1143",
+     "ADD-1143.r2",
+     "ADD-1185",
+     "ADD-1216",
+     "ADD-1221",
+     "ADD-588.r2",
+     "ADD-609.r2",
+     "ADD-612.r2",
+     "ADD-640.s2",
+     "ADD-640.s3",
+     "ADD-665",
+     "ADD-748.s2",
+     "ADD-769.s2",
+     "ADD-777.r2",
+     "ADD-793",
+     "ADD-824.r2",
+     "ADD-835.r2",
+     "ADD-926.r2",
+     "ADD-926.r2.s2",
+     "ADD-926.r2.s3",
+     "ADD-969.s2"
+    ],
+    "held": {
+     "ADD-1060": "R-CL221-1, addendum 1060"
+    },
+    "lost": [
+     "ADD-1060"
+    ],
+    "pre_fold_queued": 106,
+    "prefilter_differs": [],
+    "queued": 128
+   },
+   "L4": [
+    0,
+    1200
+   ],
+   "red": true,
+   "result": "RED"
+  },
+  "yaml_reader_absent": {
+   "L1": [
+    0,
+    1200
+   ],
+   "L2": [
+    0,
+    1200
+   ],
+   "L3": {
+    "checks": {
+     "add_665_queued": true,
+     "cl242_sentences_owed": true,
+     "config_pairs_both_rulings": false,
+     "haircut_conditional_never_agree": false,
+     "held_items_watched": true,
+     "no_item_lost": true,
+     "prefilter_equals_full_search": true
+    },
+    "gained": [
+     "ADD-1018",
+     "ADD-1034.s2",
+     "ADD-1143",
+     "ADD-1143.r2",
+     "ADD-1185",
+     "ADD-1216",
+     "ADD-1221",
+     "ADD-588.r2",
+     "ADD-640.s2",
+     "ADD-640.s3",
+     "ADD-665",
+     "ADD-748.s2",
+     "ADD-769.s2",
+     "ADD-777.r2",
+     "ADD-793",
+     "ADD-824.r2",
+     "ADD-835.r2",
+     "ADD-926.r2",
+     "ADD-926.r2.s2",
+     "ADD-926.r2.s3",
+     "ADD-969.s2"
+    ],
+    "held": {
+     "ADD-1060": "R-CL221-1, addendum 1060"
+    },
+    "lost": [
+     "ADD-1060"
+    ],
+    "pre_fold_queued": 106,
+    "prefilter_differs": [],
+    "queued": 126
+   },
+   "L4": [
+    1200,
+    1200
+   ],
+   "red": true,
+   "result": "RED"
+  }
+ },
+ "pre_fold_commit": "4a86d823febc19c1545e34d0f1790a52a20ba126",
+ "run_on": "2026-11-18",
+ "seeds": [
+  7,
+  11,
+  739938
+ ],
+ "verdict": "GREEN \u2014 11 of 11 plants RED; shipped: L1 0/1200 ledgers misrouted, L2 0/1200 prose worlds misread, L4 0/1200 config worlds misclassified, L3 7/7 live checks"
+}

@@ -1,0 +1,452 @@
+{
+ "I5": {
+  "below_declared": true,
+  "cover": 1.0,
+  "green": true,
+  "pairs": 47,
+  "se": 0.031790537866987094
+ },
+ "failed": [],
+ "green": true,
+ "plant": null,
+ "seeds": [
+  131,
+  521,
+  1063,
+  20261110
+ ],
+ "worlds": {
+  "1063/0": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 1075.5071644575241,
+    "n": 2453,
+    "p90_hourly": 942.169023,
+    "p90_sched": 551.94549
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 9,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "1063/1": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 877.008812713204,
+    "n": 2699,
+    "p90_hourly": 3350.069322,
+    "p90_sched": 436.73986
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 14,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "1063/2": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 1122.0777630865762,
+    "n": 1664,
+    "p90_hourly": 2708.078381,
+    "p90_sched": 509.752683
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 9,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "1063/3": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 410.550046685076,
+    "n": 3210,
+    "p90_hourly": 2245.462734,
+    "p90_sched": 181.223996
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 15,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "1063/4": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 749.4558544627546,
+    "n": 3343,
+    "p90_hourly": 571.401003,
+    "p90_sched": 410.915154
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 12,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "1063/5": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 902.0577327495645,
+    "n": 3069,
+    "p90_hourly": 3340.58415,
+    "p90_sched": 445.397382
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 13,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "131/0": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 442.2447937979235,
+    "n": 3723,
+    "p90_hourly": 750.924402,
+    "p90_sched": 195.690093
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 10,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "131/1": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 1073.9775674557375,
+    "n": 3856,
+    "p90_hourly": 2560.685793,
+    "p90_sched": 531.138597
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 14,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "131/2": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 892.9196488363543,
+    "n": 2929,
+    "p90_hourly": 2167.307065,
+    "p90_sched": 420.851241
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 11,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "131/3": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 635.2930096778049,
+    "n": 2726,
+    "p90_hourly": 3390.088622,
+    "p90_sched": 295.666221
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 11,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "131/4": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 654.3111851942939,
+    "n": 1418,
+    "p90_hourly": 2776.945715,
+    "p90_sched": 320.011694
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 9,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "131/5": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 701.9077099642299,
+    "n": 4689,
+    "p90_hourly": 1558.61162,
+    "p90_sched": 208.962252
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 13,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "20261110/0": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 564.8457121620476,
+    "n": 3786,
+    "p90_hourly": 3577.629697,
+    "p90_sched": 280.91895
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 12,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "20261110/1": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 989.6031967099161,
+    "n": 4601,
+    "p90_hourly": 3003.84226,
+    "p90_sched": 490.643509
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 15,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "20261110/2": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 949.642390949612,
+    "n": 3871,
+    "p90_hourly": 1928.090287,
+    "p90_sched": 343.827395
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 15,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "20261110/3": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 700.292047805621,
+    "n": 2261,
+    "p90_hourly": 2646.715072,
+    "p90_sched": 271.863454
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 11,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "20261110/4": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 542.9586465601161,
+    "n": 1855,
+    "p90_hourly": 3246.987809,
+    "p90_sched": 219.876565
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 7,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "20261110/5": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 375.85445474758905,
+    "n": 2503,
+    "p90_hourly": 1368.865122,
+    "p90_sched": 170.22594
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 12,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "521/0": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 1027.8632288458489,
+    "n": 3778,
+    "p90_hourly": 676.183824,
+    "p90_sched": 540.231371
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 10,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "521/1": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 680.9859915468334,
+    "n": 1351,
+    "p90_hourly": 2191.298166,
+    "p90_sched": 220.559062
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 9,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "521/2": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 548.7692091533896,
+    "n": 2388,
+    "p90_hourly": 829.698977,
+    "p90_sched": 269.823673
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 11,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "521/3": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 884.0282724672891,
+    "n": 3656,
+    "p90_hourly": 2989.799565,
+    "p90_sched": 393.187704
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 12,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "521/4": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 699.8091708843633,
+    "n": 3876,
+    "p90_hourly": 1740.389039,
+    "p90_sched": 315.42003
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 12,
+    "max_in_gap": 1
+   },
+   "I7": true
+  },
+  "521/5": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 595.4181291015724,
+    "n": 3107,
+    "p90_hourly": 1044.012575,
+    "p90_sched": 266.104874
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I6_detail": {
+    "holders_with_gap_decisions": 9,
+    "max_in_gap": 1
+   },
+   "I7": true
+  }
+ }
+}

@@ -1,0 +1,278 @@
+
+governance:
+  # Apex's declared position on ARCH-06's five progression axes, resolved
+  # against the Fix 3 canonical mapping in adaptive_apex/governance/authority.py.
+  #
+  # THIS DECLARATION IS DESCRIPTIVE, NOT LOAD-BEARING. Claiming a stage
+  # requires that stage's cumulative entry gates to actually appear in
+  # gates_passed below, so setting program_stage: 3 here without G0-G6 does
+  # not confer A4 — it refuses every request, naming each unpassed gate.
+  # Editing this file cannot grant authority. That is deliberate: a config
+  # file is trivially editable, and gap E7 / scenario F3-4 is precisely the
+  # case of a stage or gate asserted without its evidence package.
+  program_stage: 0        # 0 = Architecture Validation
+  environment: LOCAL      # LOCAL DEVELOPMENT TEST REPLAY | SHADOW PAPER | MICRO_LIVE CONTROLLED | RECOVERY
+  authority_held: A1      # Stage 0's ceiling
+  action_level: Research  # Stage 0's ceiling
+
+  # Every one of G0-G8 is unpassed. Not an omission to fill in later: no
+  # governance authority and no Sharia authority is named yet (open item 1),
+  # so no gate has been conferred by anyone entitled to confer it.
+  # Order matters when populated — G4 must precede G5 (Fix 3 D2).
+  gates_passed: []
+
+compliance:
+  # The instruments G1 is scoped to. ARCH-06 §43, as redefined by the ratified
+  # screened/compliant amendment: "Approves that each instrument in **the
+  # traded universe** carries a Sharia SCREENING record". Before this key
+  # existed, `g1_ready()` iterated every record in the registry regardless of
+  # whether it is traded — architecture and code disagreed, and per
+  # architecture-first the code moved.
+  #
+  # SOURCE OF THIS VALUE — vault `03-decisions/AMOS-approval-pack-v1.0-ported.md`
+  # line 64: "the traded universe is BTC-USD only". That is the whole basis
+  # for the single entry below. No member is inferred, and none is added
+  # because an eligibility record happens to exist: SPUS and ISUS both have
+  # records and neither is traded, which is precisely the distinction this
+  # key exists to make.
+  #
+  # NOT self-certifying, same posture as `gates_passed` above. Naming an
+  # instrument here does not make it eligible, tradeable, or screened — it
+  # states which instruments G1's evidence question is asked ABOUT. An
+  # instrument named here with no registry record does not silently pass;
+  # `resolve()` raises `EligibilityAbsent` on it, as it does for anything else.
+  #
+  # KNOWN ACCEPTED RISK (open item #43, drafted 2026-08-05): this is a SECOND
+  # place instruments are named, alongside the eligibility registry itself.
+  # Two sources for one fact is R-002's shape. Accepted knowingly; nothing
+  # structurally prevents the two drifting apart today.
+  # EXPANDED 2026-08-20, ratified by Hussain. Second member added under the
+  # governance route `runtime/universe_applicability.py` names: this key
+  # carrying more than one member is the stated unblocker for Milestone 8's
+  # ten register-gated scenarios.
+  #
+  # XRP-USD is DERIVED, not chosen: lowest measured correlation to BTC (0.466)
+  # of §8's ten Group A assets, equal-longest history (4,233 daily bars from
+  # 2015), and it clears §46's severe-stress-episode test. Predictions were
+  # recorded before this edit in
+  # artifacts/traded_universe_expansion_predictions_2026-08-20.md.
+  #
+  # SCREENED, NOT CERTIFIED. XRP-USD/kraken is CONDITIONAL / S4 / SCREENED
+  # with no ruling authority, sourced to Approval Pack v1.0 §8. Membership
+  # here is a decision to trade, and is not a Sharia compliance claim.
+  traded_universe:
+    - BTC-USD
+    - XRP-USD
+
+  # Apex's declared Sharia claim posture, resolved against G1-CERT in
+  # adaptive_apex/compliance/g1_cert.py (ARCH-06 amendment, ratified
+  # 2026-07-30).
+  #
+  # AS DESCRIPTIVE AND AS NON-LOAD-BEARING AS THE GOVERNANCE BLOCK ABOVE.
+  # Declaring `claim: NONE` does not make it true. What makes it true is that
+  # no generated output asserts otherwise, and tests/test_g1_cert.py checks
+  # that separately against the real output rather than trusting this line.
+  # Editing this file cannot create or retire a compliance claim.
+  claim: NONE            # NONE | SCREENED | COMPLIANT
+  audience: ENGINEERING  # ENGINEERING | EXTERNAL — who the claim is made to
+  external_capital: false  # architect's own capital only, at every stage planned
+  surfaces: []           # where the claim appears, for the audit trail
+
+strategy:
+  active: trend_breakout_v1
+  available:
+    - trend_breakout_v1
+    - mean_reversion_v2
+    - ema_regime_v3
+gates:
+  data_integrity:
+    # EVALUATED since 2026-08-06 by runtime/data_integrity.py, at the ingest
+    # boundary, before governance. Ruled by Hussain, open item #47.
+    #
+    # Until then NOTHING read these three keys. Apex had no staleness control,
+    # no plausibility check and no field validator; what refused a stale bar
+    # was the cost registry raising CostScheduleAbsent by accident, after
+    # governance, compliance, features and alpha had all consumed it.
+    stale_bar_multiplier: 2.0
+    outlier_sigma: 6.0
+    required_fields:
+    # CORRECTED 2026-08-06. The list below previously read
+    #   ts, symbol, price, spread_bps, volume, ohlcv, regime
+    # and FOUR of those seven appear in no Apex market event: `price`,
+    # `volume`, `ohlcv` and `regime`. Events carry `close_d`/`close_4h`,
+    # `volume_4h`, and no ohlcv container. Enforcing the list as written would
+    # have refused every event Apex produces — config describing a schema that
+    # does not exist, which is the defect #47 was raised about, one layer up.
+    #
+    # `regime` is REMOVED and not renamed: Apex declares no market regime at
+    # all. That is the same absence that makes scenario families C1, C3, C4
+    # and C5 NOT_REGISTRABLE — there is no field to point at. Restore it when
+    # a regime concept exists, not before.
+    - ts
+    - symbol
+    - venue
+    - close_d
+    - spread_bps
+    - volume_4h
+
+  execution_quality:
+    eqs_trade_min: 65
+    eqs_market_min: 80
+    spread_bps_hard_block: 18
+    spread_bps_soft: 10
+    spread_bps_soft2: 14
+
+  costs:
+    # Round-trip transaction cost assumption for research/calibration.
+    #
+    # UPDATED 2026-08-05: 80.0 -> 160.0. Kraken's taker fee for this account
+    # and pair genuinely DOUBLED, verified against the venue's own
+    # TradesHistory/TradeVolume endpoints (read-only, no capital):
+    #
+    #   2026-06-01  buy+sell XXBTZUSD, both ordertype=market -> 40.01/40.00 bps
+    #   2026-07-31  buy+sell XXBTZUSD, both ordertype=market -> 80.00/80.00 bps
+    #   live rate today: taker 0.8000, maker 0.4000, bottom tier
+    #
+    # 80 bps per side x 2 legs = 160 bps round trip in fees alone. Both
+    # measurements were correct on their own date — this is a real change in
+    # the world, not a correction of an error. The tier explanation is ruled
+    # out: the account is already at the WORST tier (0.80% = maxfee), and
+    # tiers only improve with volume. See STRATEGY_HISTORY.md §29 and
+    # execution/cost_registry.py, which now carries BOTH dated schedules so a
+    # June decision still resolves to the 40 bps that actually applied then.
+    #
+    # This is the MARKET-ORDER (taker) cost, fees only. Spread crossed twice
+    # on market orders adds more on top (not cleanly isolated).
+    #
+    # DO NOT lower this without measured data. The previous 80.0 is not
+    # "safer" — it now understates real cost by 2x. An earlier value (32 bps)
+    # was an unvalidated optimistic assumption that made unprofitable
+    # strategies (v1, v2) look closer to viable than they were.
+    round_trip_cost_bps: 160.0
+
+    # Account tier the cost registry resolves against. Apex has exactly one
+    # today; a second tier means a second registered CostSchedule, not a
+    # branch in code.
+    account_class: retail_spot
+
+    # PLACEHOLDER, and knowingly so. The registry prices size-dependent cost
+    # components (flat commission amortised over notional, market impact),
+    # but Apex's pipeline computes cost *before* anything sizes the position,
+    # so there is no real notional to hand it at that point. Sizing-before-cost
+    # is a genuine architectural gap Milestone 4 surfaces and does not solve.
+    #
+    # With the only registered schedule (Kraken BTC-USD spot taker) this value
+    # cannot change the answer: commission_flat_usd and impact_coefficient are
+    # both 0.0, so the resolved figure is size-invariant. It becomes load-bearing
+    # the moment a schedule with a flat fee or an impact term is registered.
+    placeholder_notional_usd: 1000.0
+
+  economics:
+    enabled: true
+    # R-ECON-1's added sentence (CL-242, Hussain 2026-10-14, note under
+    # ledger addendum 665): "a quarter of a percent profit per trade after
+    # costs, however cheap the trade" - on the HAIRCUT net. Revisit at the
+    # first real fills measuring a cheap (equity or FX) instrument's cost.
+    min_net_edge_bps: 25.0
+    # ~~3.5~~ -> 2.0, R-ECON-1 (Hussain, 2026-08-21). With the haircut below
+    # this gives an effective bar of gross >= 4x round-trip cost, sitting ON
+    # S023's measured realistic edge-to-cost of 3.98-4.16 rather than below
+    # it. **Measured NOT to unblock the order path** (the harness alpha is
+    # 1.755x) and kept anyway, on the bar's own merits.
+    min_edge_to_cost: 2.0
+    min_confidence: 0.55
+    require_long_direction: true
+    # ~~0.25~~ -> 0.5, R-ECON-1. The standard practitioner backtest-to-live
+    # haircut. **NOT 0.75**, which is defensible on implementation grounds
+    # alone ~~but would drop selection protection that KC4 (R-KILL-1) has not
+    # yet arrived to replace~~ - see R-ECON-2, which gates 0.75 on KC4 going
+    # live so the change happens by decision rather than by drift.
+    # Dated correction 2026-10-14 (L26 (b), F25's fold): KC4 HAS arrived - it
+    # is a conjunct of final_pass, which paper intake requires, so R-ECON-2's
+    # trigger measured TRUE (ledger addendum 629). 0.5 is in force because the
+    # consequent is UNAPPLIED and Hussain's (ADD-672.L26.a), not because KC4
+    # is absent; adaptive_apex/runtime/economics.py carries the evidence.
+    edge_realization_haircut: 0.5
+    use_realistic_edge_gate: true
+
+live:
+  enabled: false
+  quantity: 0.001
+
+risk:
+  max_position_size: 0.001
+  max_open_orders: 1
+  max_daily_loss_quote: 25.0
+  kill_switch: false
+
+broker:
+  name: kraken
+
+paper:
+  # Paper-on-live-data mode. Driven by run_paper_live_loop.py.
+  # No real orders are ever submitted.
+  poll_interval_seconds: 60
+  warmup_bars: 0  # 0 = disabled; Kraken returns 720 daily bars so ema_200 is valid from day 1
+  # ~~separate from artifacts/paper which is used by tests~~
+  #
+  # CORRECTED 2026-08-05 (open item #45, closed). The struck line above was
+  # true when written and is now false. `artifacts/paper/` is NOT the test
+  # output directory — it is append-only EVIDENCE: the nine Coinbase decision
+  # records behind open item #31, and the colliding `trade_id` rows behind #30.
+  #
+  # It had been doing two jobs at once. That is why "which claim governs?" had
+  # no good answer — both governed, over different things. The jobs are now
+  # separated rather than one being declared the winner:
+  #
+  #   artifacts/paper/       production paper-bot output AND preserved evidence.
+  #                          Tracked, append-only. Written by run_paper_bot.py
+  #                          via PaperBot's default TradeRecorder.
+  #   artifacts/paper_live/  this key — paper-on-live-data, run_paper_live_loop.py
+  #   artifacts/paper_test/  test output. Gitignored. Nothing there is evidence.
+  #
+  # Exactly one test was leaking into the evidence directory
+  # (test_paper_live_runner.py, the only PaperBot construction in the suite
+  # without an explicit recorder); every other test already used tmp_path. It
+  # now writes to artifacts/paper_test/. Verified: the suite runs twice with
+  # artifacts/paper/ byte-identical before and after.
+  output_dir: artifacts/paper_live
+
+# coinbase: REMOVED 2026-07-29. Coinbase was never costed under the Milestone 4
+# cost registry and never had an eligibility record built, yet this stanza plus a
+# hardcoded venue="coinbase" in run_paper_bot.py produced 9 decision records
+# against an unregistered second venue. This programme's foundation is BTC-USD on
+# Kraken only. Re-adding connection settings does not make a venue tradeable — a
+# measured CostSchedule must be registered first, or resolve() raises.
+
+kraken:
+  api_base_url: https://api.kraken.com
+  api_key_env_var: KRAKEN_API_KEY
+  api_secret_env_var: KRAKEN_API_SECRET
+# IBKR (Client Portal Gateway) - added 2026-09-17 for the SGLN cost probe
+# (ledger addendum 291). The gateway URL is a loopback address, not a secret;
+# account_id and symbol_to_conid are READ from the live session and written
+# here at probe time, never hand-typed. live.enabled above stays false: the
+# probe is an experiment outside the ladder (addendum 19), not the live bot.
+ibkr:
+  gateway_url: https://127.0.0.1:5000
+  timeout_s: 10
+  verify_tls: false
+  # WRITTEN FROM THE LIVE SESSION 2026-10-05 (`X03 CP-LOGIN`, addendum 573)
+  # by `scripts/ibkr_probe_prepare.py` rather than hand-typed: Meridian
+  # Wealth Limited, GBP. `null` until the gateway was first authenticated.
+  account_id: "U-REDACTED"
+  # `X04 CP-INSTALL`: the install path, recorded so it resolves from config and
+  # not from someone's memory of a session. Found 2026-09-27 — the Client Portal
+  # Gateway was already running on port 5000 and its location was written nowhere.
+  gateway_install_path: C:\Users\info\Downloads\clientportal.gw
+  symbol_to_conid:
+    SGLN: "86656185"
+    # RESOLVED FROM THE LIVE SESSION 2026-10-05 (addendum 573): ISHARES MSCI
+    # USA ISLAMIC, LSEETF. The estate's only Sharia-screened equity, and the
+    # instrument `G37 CP-FEE-FLOOR`'s eight measured points were priced on.
+    ISUS: "59731455"
+    # VERIFIED 2026-09-27 on the authenticated gateway: CHF/ZAR, IDEALPRO, CASH.
+    # This REFUTES addendum 388, which inferred from the PUBLIC contract search
+    # returning "No symbol found" that the cross might not be tradeable. Recorded
+    # here so the search is not repeated and cannot regress to the wrong secType.
+    CHFZAR: "208558349"

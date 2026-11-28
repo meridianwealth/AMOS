@@ -1,0 +1,240 @@
+[
+ {
+  "seed": 20261005,
+  "worlds": 400,
+  "params": {
+   "p_stem": 0.7,
+   "p_head": 0.5,
+   "p_col": 0.18,
+   "p_col2": 0.02
+  },
+  "plants": {
+   "no_collisions": false,
+   "no_names": false
+  },
+  "results": {
+   "F17": {
+    "negative_precision": 0.406,
+    "dangerous_rate": 0.436,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 20.8
+   },
+   "LOOSE": {
+    "negative_precision": 0.748,
+    "dangerous_rate": 0.197,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 16.1
+   },
+   "STRICT": {
+    "negative_precision": 1.0,
+    "dangerous_rate": 0.017,
+    "unvetted_share": 0.204,
+    "negatives_per_50": 9.7
+   }
+  }
+ },
+ {
+  "seed": 20261006,
+  "worlds": 400,
+  "params": {
+   "p_stem": 0.7,
+   "p_head": 0.5,
+   "p_col": 0.18,
+   "p_col2": 0.02
+  },
+  "plants": {
+   "no_collisions": false,
+   "no_names": false
+  },
+  "results": {
+   "F17": {
+    "negative_precision": 0.414,
+    "dangerous_rate": 0.426,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 20.8
+   },
+   "LOOSE": {
+    "negative_precision": 0.738,
+    "dangerous_rate": 0.195,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 16.6
+   },
+   "STRICT": {
+    "negative_precision": 1.0,
+    "dangerous_rate": 0.02,
+    "unvetted_share": 0.204,
+    "negatives_per_50": 9.7
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "worlds": 400,
+  "params": {
+   "p_stem": 0.7,
+   "p_head": 0.5,
+   "p_col": 0.0,
+   "p_col2": 0.0
+  },
+  "plants": {
+   "no_collisions": true,
+   "no_names": false
+  },
+  "results": {
+   "F17": {
+    "negative_precision": 0.41,
+    "dangerous_rate": 0.422,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 21.1
+   },
+   "LOOSE": {
+    "negative_precision": 0.748,
+    "dangerous_rate": 0.0,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 20.2
+   },
+   "STRICT": {
+    "negative_precision": 1.0,
+    "dangerous_rate": 0.0,
+    "unvetted_share": 0.163,
+    "negatives_per_50": 12.1
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "worlds": 400,
+  "params": {
+   "p_stem": 0.0,
+   "p_head": 0.0,
+   "p_col": 0.18,
+   "p_col2": 0.0
+  },
+  "plants": {
+   "no_collisions": false,
+   "no_names": true
+  },
+  "results": {
+   "F17": {
+    "negative_precision": 0.408,
+    "dangerous_rate": 0.436,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 20.7
+   },
+   "LOOSE": {
+    "negative_precision": 0.301,
+    "dangerous_rate": 0.177,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 41.1
+   },
+   "STRICT": {
+    "negative_precision": 1.0,
+    "dangerous_rate": 0.0,
+    "unvetted_share": 0.941,
+    "negatives_per_50": 3.0
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "worlds": 400,
+  "params": {
+   "p_stem": 0.7,
+   "p_head": 0.5,
+   "p_col": 0.0,
+   "p_col2": 0.0
+  },
+  "plants": {
+   "no_collisions": true,
+   "no_names": false
+  },
+  "results": {
+   "F17": {
+    "negative_precision": 0.41,
+    "dangerous_rate": 0.422,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 21.1
+   },
+   "LOOSE": {
+    "negative_precision": 0.748,
+    "dangerous_rate": 0.0,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 20.2
+   },
+   "STRICT": {
+    "negative_precision": 1.0,
+    "dangerous_rate": 0.0,
+    "unvetted_share": 0.163,
+    "negatives_per_50": 12.1
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "worlds": 400,
+  "params": {
+   "p_stem": 0.0,
+   "p_head": 0.0,
+   "p_col": 0.18,
+   "p_col2": 0.0
+  },
+  "plants": {
+   "no_collisions": false,
+   "no_names": true
+  },
+  "results": {
+   "F17": {
+    "negative_precision": 0.408,
+    "dangerous_rate": 0.436,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 20.7
+   },
+   "LOOSE": {
+    "negative_precision": 0.301,
+    "dangerous_rate": 0.177,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 41.1
+   },
+   "STRICT": {
+    "negative_precision": 1.0,
+    "dangerous_rate": 0.0,
+    "unvetted_share": 0.941,
+    "negatives_per_50": 3.0
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "worlds": 400,
+  "params": {
+   "p_stem": 1.0,
+   "p_head": 0.5,
+   "p_col": 0.0,
+   "p_col2": 0.0
+  },
+  "plants": {
+   "no_collisions": true,
+   "no_names": false
+  },
+  "results": {
+   "F17": {
+    "negative_precision": 0.415,
+    "dangerous_rate": 0.43,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 20.7
+   },
+   "LOOSE": {
+    "negative_precision": 1.0,
+    "dangerous_rate": 0.0,
+    "unvetted_share": 0.0,
+    "negatives_per_50": 15.2
+   },
+   "STRICT": {
+    "negative_precision": 1.0,
+    "dangerous_rate": 0.0,
+    "unvetted_share": 0.03,
+    "negatives_per_50": 13.8
+   }
+  }
+ }
+]

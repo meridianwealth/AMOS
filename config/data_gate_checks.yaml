@@ -1,0 +1,270 @@
+# THE DATA GATE'S CHECKS — each one's line, its basis, and whether it may REFUSE.
+#
+# F03 `DATA-GATE-GATES-NOTHING` (CL-39, CL-40, CL-41, CL-54). Read by
+# `adaptive_apex/research/gate_authority.py`, and by nothing else.
+#
+# THE RULE THIS FILE CARRIES (CL-39 sub-ruling 1, ledger addendum 665,
+# Hussain "yes", 2026-10-09): a check runs in SHADOW and may refuse only once
+#   (i)   its planted-fault evidence is on record with ZERO false alarms on
+#         clean series                       -> evidence.plants, .clean_false_alarms
+#   (ii)  every pass it would refuse has been judged one by one
+#                                            -> evidence.passes_adjudicated
+#   (iii) its threshold is registered before use -> evidence.registered
+# A `state: GATING` whose evidence lacks any of the four keys, or whose clean
+# false-alarm count is not 0, is READ AS SHADOW by the loader — promotion is
+# an edit that carries its evidence in the same act.
+#
+# `intervals` is the scope of the EVIDENCE. Outside it the check records.
+# `gap` is the remedy class a refusal routes to (`research/remedy_routes.py`).
+#
+# APPEND-ONLY IN SPIRIT: a line or a state changes by a dated edit whose
+# comment says what was measured; the file's sha1 is printed on every gate
+# record, so a reading always names the registry it was read under.
+
+registered_on: "2026-10-12"
+
+checks:
+
+  # ------------------------------------------------------------------ DEFECTS
+  splice_seam:
+    kind: DEFECT
+    line: 3.0
+    compare: above
+    intervals: [all]
+    state: GATING
+    gap: DEFECT_REPAIRABLE
+    basis: >-
+      data_defects.SEAM_LOG_RETURN, a priori at e^3 (sentinel, 2026-09-02);
+      the CL-39 break-test measured 2.0-4.0 refusing the same passes and real
+      moves dying below 2.0
+    evidence:
+      plants: >-
+        artifacts/cl39_data_gate_2026-10-09/B_plants.json: planted x1000 seam
+        caught 19 of 19 (12 daily, 6 x 1h, 1 x 15m); re-run on the production
+        detector by scripts/mc_f03_data_gate.py
+      clean_false_alarms: 0
+      passes_adjudicated: >-
+        refuses MXNZAR.FOREX stretch_reversion and stoch_rsi only, both RIGHT
+        and both VOID (addendum 665 section 1); the other 21 pass rows
+        re-read by scripts/mc_f03_data_gate.py I2
+      registered: "2026-09-02 (sentinel) / 2026-10-09 (CL-39 break-test part D)"
+
+  identity:
+    kind: DEFECT
+    line: 3.0
+    compare: above
+    intervals: [all]
+    state: GATING
+    gap: DEFECT_REFETCH
+    basis: >-
+      data_defects.IDENTITY_MAX_RATIO, a priori (addendum 226); live as the
+      loop's inline refusal since 2026-09-09, unchanged in behaviour here
+    evidence:
+      plants: >-
+        artifacts/splice_seam_2026-10-09/identity.json (launch-record and
+        collision plants); B_plants.json none row
+      clean_false_alarms: 0
+      passes_adjudicated: "no pass refused (CL-39 break-test part A)"
+      registered: "2026-09-09 (addendum 226)"
+
+  stale_age_days:
+    kind: DEFECT
+    line: 30
+    compare: above
+    intervals: [all]
+    state: GATING
+    gap: DEFECT_REFETCH
+    basis: >-
+      sentinel.STALE_MAX_AGE_DAYS, a priori; live as the loop's inline refusal
+      since 2026-09-09, unchanged in behaviour here
+    evidence:
+      plants: "B_plants.json stale tail 45 days: 19 of 19"
+      clean_false_alarms: 0
+      passes_adjudicated: "no pass refused (every pass age 0 at its run_on)"
+      registered: "2026-09-09 (addendum 226)"
+
+  # Added 2026-10-28, F03 / CL-415: the judged file against the same symbol's
+  # other file (daily vs 1h). The value is the number of CONTRADICTED quarters
+  # inside the judged span, none counted where the venue reference WITNESSES
+  # the judged file. SHADOW: promotion is its own act carrying sub-ruling 1's
+  # three pieces of evidence.
+  sibling_identity:
+    kind: DEFECT
+    line: 0
+    compare: above
+    intervals: ["1d", "1h"]
+    state: SHADOW
+    gap: DEFECT_REFETCH
+    basis: >-
+      series/sibling_identity.py, pre-registered with four amendments
+      (artifacts/mc_cl415_sibling_identity/preregistration.md): a no-action
+      class (.CC, .FOREX) is contradicted on a level gap above ln 3
+      (IDENTITY_MAX_RATIO, reused) or above 0.10 with the variance ratio of
+      log(daily/1h) above 10^(-1/4); every other class on the variance ratio
+      alone, a level gap there being an adjustment
+    evidence:
+      plants: >-
+        scripts/mc_cl415_sibling_identity.py, five plants and the twin over
+        four seeds; records under artifacts/mc_cl415_sibling_identity/
+      registered: "2026-10-28 (this file; pre-registration sha1 in prereg_sha1.txt)"
+
+  stale_missing_bars:
+    kind: DEFECT
+    line: 0
+    compare: above
+    intervals: [all]
+    state: SHADOW
+    gap: DEFECT_REFETCH
+    basis: >-
+      data_vendors/freshness.py's own rule (missing newest bars against the
+      venue calendar, tolerance one session); the value is the excess over
+      that tolerance
+    evidence:
+      plants: "B_plants.json stale tail 10 days: 19 of 19"
+      clean_false_alarms: 0
+      registered: "2026-10-12 (this file)"
+
+  frozen_feed:
+    kind: DEFECT
+    line: 5
+    compare: above
+    intervals: ["1d"]
+    state: GATING   # PROMOTED 2026-10-12, F03: conditions (i)-(iii) below, measured
+    gap: DEFECT_REFETCH
+    basis: >-
+      data_defects.FLAT_RUN_MAX on the most recent hunt-floor window; break-test
+      part D (75 of 1,336 daily series at 5); daily evidence only
+    evidence:
+      plants: "B_plants.json frozen tail: 19 of 19"
+      clean_false_alarms: 0
+      registered: "2026-10-12 (this file; line from the 2026-10-09 break-test)"
+      passes_adjudicated: >-
+        artifacts/f03_data_gate_2026-10-12/result_seed20261012.json I2: of the
+        23 live pass rows it refuses MXNZAR.FOREX only (both cells VOID,
+        addendum 665); production detector caught 12 of 12 planted frozen
+        tails, 0 of 12 twins; on the real daily cache it parks 68 of 1,291
+        series to a refetch (CLEAN_SERIES)
+
+  quantised:
+    kind: DEFECT
+    line: 0.2
+    compare: above
+    intervals: ["1d"]
+    state: GATING   # PROMOTED 2026-10-12, F03: conditions (i)-(iii) below, measured
+    gap: DEFECT_REPAIRABLE
+    basis: >-
+      data_defects.ZERO_SHARE_MAX on the most recent hunt-floor window;
+      break-test part D (38 of 1,336 daily series at 0.2); daily evidence only
+    evidence:
+      plants: "B_plants.json quantised to 1 significant digit: 19 of 19"
+      clean_false_alarms: 0
+      registered: "2026-10-12 (this file; line from the 2026-10-09 break-test)"
+      passes_adjudicated: >-
+        f03 gate I2: refuses no live pass; caught 12 of 12 planted
+        quantisations, 0 of 12 twins; on the real daily cache it parks 32 of
+        1,291 series to repair-or-refetch
+
+  interior_gap:
+    kind: DEFECT
+    line: null
+    compare: above
+    intervals: [all]
+    state: SHADOW
+    gap: DEFECT_REFETCH
+    basis: >-
+      records only: the gap is in units of the series' median spacing and is
+      calendar-blind, so no line is registered
+    evidence: {}
+
+  phase:
+    kind: DEFECT
+    line: 0.95
+    compare: below
+    intervals: [all]
+    state: SHADOW
+    gap: DEFECT_REFETCH
+    basis: >-
+      data_defects.PHASE_MIN; records only until the stride resampler in
+      market_data.py is clock-aligned (146 of 199 real 4h caches under 0.5)
+    evidence: {}
+
+  bad_print:
+    kind: DEFECT
+    line: 0
+    compare: above
+    intervals: [all]
+    state: SHADOW
+    gap: DEFECT_REFETCH
+    basis: >-
+      config/outlier_policy.yaml's neighbour rule (R-F18-2, PROVISIONAL);
+      SHADOW BY RULING (CL-39 sub-ruling 6, "accepted"): it flags and changes
+      nothing until R-F18-2 is ratified and the HALT class 7 act is taken
+    evidence: {}
+
+  # --------------------------------------------------------------- SHORTFALLS
+  history_floor:
+    kind: SHORTFALL
+    line: 1.0
+    compare: below
+    intervals: [all]
+    state: GATING
+    gap: HISTORY
+    basis: >-
+      research/data_gate.MIN_HISTORY_BARS carried to each interval as a
+      DURATION (X18 / R7, addendum 493); the value is have / need
+    evidence:
+      plants: "live since addendum 493"
+      clean_false_alarms: 0
+      passes_adjudicated: "no pass refused"
+      registered: "2026-10-02 (addendum 493)"
+
+  fields_required:
+    kind: SHORTFALL
+    line: 0
+    compare: above
+    intervals: [all]
+    state: GATING
+    gap: FIELD
+    basis: >-
+      the fields the family's own rule reads (research/data_gate.FAMILY_FIELDS),
+      counted missing over the cell's window; CL-39 sub-ruling 7 (FX volume,
+      Hussain: "waiting on data is good") makes the missing input WAIT, never
+      refuse
+    evidence:
+      plants: "tests/test_f03_data_gate.py: a volume-reading family on a close-only series"
+      clean_false_alarms: 0
+      passes_adjudicated: "no hunted family reads a field beyond close today, so no pass is affected"
+      registered: "2026-10-09 (addendum 665, sub-ruling 7)"
+
+  variant_cap:
+    kind: SHORTFALL
+    line: 0
+    compare: above
+    intervals: [all]
+    state: GATING   # PROMOTED 2026-10-12, F03: no live pass parked (I2, I6), as a re-ask or as a new variant
+    gap: VARIANT_CAP
+    basis: >-
+      research/required_depth.variant_cap: MinBTL (Bailey, Borwein, Lopez de
+      Prado & Zhu 2014, Theorem 3.1) solved for N on the instrument's HOLDOUT
+      span; the value is variants spent beyond the cap. CL-41 (ii), Hussain "yes"
+    evidence:
+      plants: "artifacts/cl41_required_depth_2026-10-09/result.json (GREEN, 7 of 7 invariants, 6 plants RED)"
+      clean_false_alarms: 0
+      passes_adjudicated: "re-read on every live pass by scripts/mc_f03_data_gate.py I6"
+      registered: "2026-10-09 (addendum 665, CL-41 (ii))"
+
+  depth_park:
+    kind: SHORTFALL
+    line: 0.5
+    compare: below
+    intervals: [all]
+    state: GATING   # PROMOTED 2026-10-12, F03: no live pass parked (I2, I6), as a re-ask or as a new variant
+    gap: DEPTH
+    basis: >-
+      research/required_depth.door_power at the park Sharpe 1.5 over the cell's
+      holdout years, power under 0.5 parks; CL-41 (i), tiered, Hussain "yes"
+    evidence:
+      plants: "artifacts/cl41_tiered_park_2026-10-09/result.json (pre-registration sha1 28fb0f63)"
+      clean_false_alarms: 0
+      passes_adjudicated: "re-read on every live pass by scripts/mc_f03_data_gate.py I6"
+      registered: "2026-10-09 (cl41_tiered_park preregistration.md)"

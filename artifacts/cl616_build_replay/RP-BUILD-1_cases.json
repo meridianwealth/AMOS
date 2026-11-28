@@ -1,0 +1,422 @@
+{
+ "cases": [
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "3 passed in 0.23s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed in 0.34s"
+    ]
+   },
+   "cls": [
+    "CL-589",
+    "CL-590"
+   ],
+   "fix": "117b3378",
+   "tests": [
+    "tests/test_f118_release_stdout.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "6 passed in 4.14s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed in 3.17s"
+    ]
+   },
+   "cls": [
+    "CL-515"
+   ],
+   "fix": "313e5899",
+   "tests": [
+    "tests/test_cl515_slot_wait_line.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "9 passed in 0.96s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed in 0.33s"
+    ]
+   },
+   "cls": [
+    "CL-603"
+   ],
+   "fix": "c9d47ddf",
+   "tests": [
+    "tests/test_cl603_citation_junction.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "11 passed in 5.34s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed in 0.31s"
+    ]
+   },
+   "cls": [
+    "CL-470"
+   ],
+   "fix": "fd298522",
+   "tests": [
+    "tests/test_cl470_shadow_gate_pin.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "9 passed in 1.68s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed in 0.29s"
+    ]
+   },
+   "cls": [
+    "CL-609",
+    "CL-610"
+   ],
+   "fix": "dbb92a0d",
+   "tests": [
+    "tests/test_cl609_cl610_label_accuracy.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "16 passed in 0.90s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed in 0.31s"
+    ]
+   },
+   "cls": [
+    "CL-506"
+   ],
+   "fix": "851852b6",
+   "tests": [
+    "tests/test_cl456_walk_drift.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "37 passed in 6.84s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed, 19 passed in 0.63s"
+    ]
+   },
+   "cls": [
+    "CL-465"
+   ],
+   "fix": "161655a0",
+   "tests": [
+    "tests/test_order_race_harness.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "25 passed in 11.82s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed, 23 passed in 11.25s"
+    ]
+   },
+   "cls": [
+    "CL-600"
+   ],
+   "fix": "c169f6ae",
+   "tests": [
+    "tests/test_cl599_close_results.py"
+   ],
+   "valid": true,
+   "why": ""
+  }
+ ],
+ "checked": [
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "3 passed in 0.23s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed in 0.34s"
+    ]
+   },
+   "cls": [
+    "CL-589",
+    "CL-590"
+   ],
+   "fix": "117b3378",
+   "tests": [
+    "tests/test_f118_release_stdout.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "6 passed in 4.14s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed in 3.17s"
+    ]
+   },
+   "cls": [
+    "CL-515"
+   ],
+   "fix": "313e5899",
+   "tests": [
+    "tests/test_cl515_slot_wait_line.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "cls": [
+    "CL-471"
+   ],
+   "fix": "b8ce0966",
+   "valid": false,
+   "why": "the fix carries no test file"
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "9 passed in 0.96s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed in 0.33s"
+    ]
+   },
+   "cls": [
+    "CL-603"
+   ],
+   "fix": "c9d47ddf",
+   "tests": [
+    "tests/test_cl603_citation_junction.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "11 passed in 5.34s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed in 0.31s"
+    ]
+   },
+   "cls": [
+    "CL-470"
+   ],
+   "fix": "fd298522",
+   "tests": [
+    "tests/test_cl470_shadow_gate_pin.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "9 passed in 1.68s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed in 0.29s"
+    ]
+   },
+   "cls": [
+    "CL-609",
+    "CL-610"
+   ],
+   "fix": "dbb92a0d",
+   "tests": [
+    "tests/test_cl609_cl610_label_accuracy.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "16 passed in 0.90s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed in 0.31s"
+    ]
+   },
+   "cls": [
+    "CL-506"
+   ],
+   "fix": "851852b6",
+   "tests": [
+    "tests/test_cl456_walk_drift.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "37 passed in 6.84s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed, 19 passed in 0.63s"
+    ]
+   },
+   "cls": [
+    "CL-465"
+   ],
+   "fix": "161655a0",
+   "tests": [
+    "tests/test_order_race_harness.py"
+   ],
+   "valid": true,
+   "why": ""
+  },
+  {
+   "after": {
+    "rc": 1,
+    "tail": [
+     "1 failed, 50 passed in 3.13s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 error in 0.53s"
+    ]
+   },
+   "cls": [
+    "CL-618"
+   ],
+   "fix": "19007f01",
+   "tests": [
+    "tests/test_cl616_role_cases.py",
+    "tests/test_cl616_role_registry.py",
+    "tests/test_fix_judgement.py"
+   ],
+   "valid": false,
+   "why": "the fix's tests do not pass after it"
+  },
+  {
+   "cls": [
+    "CL-601"
+   ],
+   "fix": "c4e906a5",
+   "valid": false,
+   "why": "the fix carries no test file"
+  },
+  {
+   "after": {
+    "rc": 0,
+    "tail": [
+     "25 passed in 11.82s"
+    ]
+   },
+   "before": {
+    "rc": 1,
+    "tail": [
+     "1 failed, 23 passed in 11.25s"
+    ]
+   },
+   "cls": [
+    "CL-600"
+   ],
+   "fix": "c169f6ae",
+   "tests": [
+    "tests/test_cl599_close_results.py"
+   ],
+   "valid": true,
+   "why": ""
+  }
+ ],
+ "replay_id": "RP-BUILD-1",
+ "seed": 6164,
+ "source": "artifacts/cl616_robust_szz/reviewer_cases_v2_2026-11-12.json"
+}

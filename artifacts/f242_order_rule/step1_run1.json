@@ -1,0 +1,871 @@
+{
+ "history": {
+  "commits_read": 400,
+  "per_option": {
+   "A": {
+    "commits": 400,
+    "declares_a_cycle": 94,
+    "distinct_cycles": {
+     "L28 -> L32 -> L28": 94
+    },
+    "distinct_violations": {
+     "L28 before L32": 94
+    },
+    "fails_with_no_cycle": 0,
+    "first_failing": "f3d4271",
+    "newest_failing": "2c59517",
+    "order_test_fails": 94
+   },
+   "B": {
+    "commits": 400,
+    "declares_a_cycle": 0,
+    "distinct_cycles": {},
+    "distinct_violations": {},
+    "fails_with_no_cycle": 0,
+    "first_failing": null,
+    "newest_failing": null,
+    "order_test_fails": 0
+   },
+   "C1": {
+    "commits": 400,
+    "declares_a_cycle": 0,
+    "distinct_cycles": {},
+    "distinct_violations": {},
+    "fails_with_no_cycle": 0,
+    "first_failing": null,
+    "newest_failing": null,
+    "order_test_fails": 0
+   },
+   "C2": {
+    "commits": 400,
+    "declares_a_cycle": 0,
+    "distinct_cycles": {},
+    "distinct_violations": {},
+    "fails_with_no_cycle": 0,
+    "first_failing": null,
+    "newest_failing": null,
+    "order_test_fails": 0
+   },
+   "T": {
+    "commits": 400,
+    "declares_a_cycle": 94,
+    "distinct_cycles": {
+     "L28 -> L32 -> L28": 94
+    },
+    "distinct_violations": {
+     "L28 before L32": 94
+    },
+    "fails_with_no_cycle": 0,
+    "first_failing": "f3d4271",
+    "newest_failing": "2c59517",
+    "order_test_fails": 94
+   }
+  },
+  "since": "2026-10-20"
+ },
+ "live": 46,
+ "live_blocked_rows": [
+  "G04",
+  "G24",
+  "I50",
+  "L21",
+  "X01",
+  "X08",
+  "X09",
+  "X10",
+  "X11",
+  "X12",
+  "X14",
+  "X17",
+  "Y03",
+  "Z02"
+ ],
+ "live_opening_not_blocked": 32,
+ "markers": [
+  "blocked on",
+  "blocked by",
+  "waits on",
+  "waiting on",
+  "held by",
+  "needs",
+  "after",
+  "until",
+  "depends on"
+ ],
+ "named_ids": [
+  {
+   "after_a_marker": false,
+   "in_first_sentence": true,
+   "names": "B02",
+   "names_is_live": false,
+   "row": "G04",
+   "row_opens_not_blocked": false,
+   "words": "E FORTNIGHT WAS NEVER RUNNING (addendum 570).** All three are BUILT (`B02` addendum 418, `D01`/`D02` addendum 423), so on i"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": true,
+   "names": "D01",
+   "names_is_live": false,
+   "row": "G04",
+   "row_opens_not_blocked": false,
+   "words": "R RUNNING (addendum 570).** All three are BUILT (`B02` addendum 418, `D01`/`D02` addendum 423), so on its face this row was"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": true,
+   "names": "D02",
+   "names_is_live": false,
+   "row": "G04",
+   "row_opens_not_blocked": false,
+   "words": "ING (addendum 570).** All three are BUILT (`B02` addendum 418, `D01`/`D02` addendum 423), so on its face this row was five "
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": false,
+   "names": "G36",
+   "names_is_live": false,
+   "row": "G04",
+   "row_opens_not_blocked": false,
+   "words": "ersists nothing, and its only caller is a scenario. **Now blocked on `G36 HC-DQ-SLO-WIRE`**, ratified 2026-10-05, after whi"
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": true,
+   "names": "B02",
+   "names_is_live": false,
+   "row": "G04",
+   "row_opens_not_blocked": false,
+   "words": "~~a fortnight of COUNTED buckets after HC-DQ-0, HC-DQ-1 and HC-DQ-3 land \u2014 then the threshold is"
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": true,
+   "names": "D01",
+   "names_is_live": false,
+   "row": "G04",
+   "row_opens_not_blocked": false,
+   "words": "~~a fortnight of COUNTED buckets after HC-DQ-0, HC-DQ-1 and HC-DQ-3 land \u2014 then the threshold is derived,"
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": true,
+   "names": "D02",
+   "names_is_live": false,
+   "row": "G04",
+   "row_opens_not_blocked": false,
+   "words": "~~a fortnight of COUNTED buckets after HC-DQ-0, HC-DQ-1 and HC-DQ-3 land \u2014 then the threshold is derived, not ruled~~"
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": false,
+   "names": "G36",
+   "names_is_live": false,
+   "row": "G04",
+   "row_opens_not_blocked": false,
+   "words": "sts nothing, and its only caller is a scenario. **Now blocked on `G36 HC-DQ-SLO-WIRE`**, ratified 2026-10-05, after which the fortnigh"
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": true,
+   "names": "X13",
+   "names_is_live": false,
+   "row": "X14",
+   "row_opens_not_blocked": false,
+   "words": "rnance act because the bundle is Hussain's; until then it sits after `GOV-AUDIT` on his track and blocks nothing on the engineeri"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "Y02",
+   "names_is_live": false,
+   "row": "Y03",
+   "row_opens_not_blocked": false,
+   "words": "ue from the one we would trade. That is the same entitlement wall as `Y02`'s equity half. **The module's own docstring name"
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": true,
+   "names": "Z01",
+   "names_is_live": false,
+   "row": "G10",
+   "row_opens_not_blocked": true,
+   "words": "nothing blocks it; **SEQUENCED AFTER `Z01 M14-EVID` by the same ruling, and that is a decla"
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": true,
+   "names": "Z01",
+   "names_is_live": false,
+   "row": "G10",
+   "row_opens_not_blocked": true,
+   "words": "ndency rather than a gate chain** \u2014 `Seq` is an optimal order, so if `Z01` never resolves this row is a re-ordering, not a "
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "Z01",
+   "names_is_live": false,
+   "row": "G10",
+   "row_opens_not_blocked": true,
+   "words": "; `data/tester/t1_state.jsonl`, 8,423 rows) and the ERROR is latent. `Z01` is where the notional starts varying, and then a"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "G37",
+   "names_is_live": false,
+   "row": "G10",
+   "row_opens_not_blocked": true,
+   "words": "AL BUILD RECONCILES TO THE REGISTRY RATHER THAN INVENTING A MODEL:** `G37` (addendum 574) measured IBKR's GBP 1.00 as a FLO"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "D01",
+   "names_is_live": false,
+   "row": "G24",
+   "row_opens_not_blocked": false,
+   "words": "on\"*. THE FIRST CLAUSE IS NOW FALSE.** `HC-DQ-1` shipped 2026-09-26 (`D01`, addendum 423) and `data_vendors/refusal.py` IS "
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": true,
+   "names": "D01",
+   "names_is_live": false,
+   "row": "G24",
+   "row_opens_not_blocked": false,
+   "words": "~~HC-DQ-1 \u2014 its gate M14-32b REFUSED the probe: 86% of 28,7"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "D01",
+   "names_is_live": false,
+   "row": "G24",
+   "row_opens_not_blocked": false,
+   "words": "in: *\"taking your recommendation\"*. THE FIRST CLAUSE IS NOW FALSE.** `HC-DQ-1` shipped 2026-09-26 (`D01`, addendum 423) and `da"
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": false,
+   "names": "X17",
+   "names_is_live": true,
+   "row": "Y07",
+   "row_opens_not_blocked": true,
+   "words": "40 bps a side and costs ~0.3** - the second-largest cost lever after `X17`, and it compounds with it. Hussain's \u00a37-per-orde"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": true,
+   "names": "I49",
+   "names_is_live": false,
+   "row": "I50",
+   "row_opens_not_blocked": false,
+   "words": "ndum 624: method and direction; figures owed by a dedicated session)* I49 first for the instrument"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "X24",
+   "names_is_live": false,
+   "row": "I52",
+   "row_opens_not_blocked": true,
+   "words": "s phone (HALT class 6) and waits on his word (CL-93, addendum 612). ~~X24 for the cap K, the overturn bound and the HALT le"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "X24",
+   "names_is_live": false,
+   "row": "I52",
+   "row_opens_not_blocked": true,
+   "words": "ap K, the overturn bound and the HALT leg~~ *(struck 2026-10-06, F21: X24 BUILT and ratified, addendum 602)* \u2014 the AGE RECE"
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": false,
+   "names": "L31",
+   "names_is_live": true,
+   "row": "L04",
+   "row_opens_not_blocked": true,
+   "words": "dendum 672, the register residue verification): (a) is BUILT SINCE by L31 CR-TRUSTED-PREFIX (addendum 648; the module adapt"
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": false,
+   "names": "L31",
+   "names_is_live": true,
+   "row": "L04",
+   "row_opens_not_blocked": true,
+   "words": "um 672, the register residue verification): (a) is BUILT SINCE by L31 CR-TRUSTED-PREFIX (addendum 648; the module adaptive_apex/series/tr"
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": false,
+   "names": "L01",
+   "names_is_live": true,
+   "row": "L09",
+   "row_opens_not_blocked": true,
+   "words": "wnstream), so it is its own act with its own before-and-after, on the L01/L02 precedent. (b) **The eleven per-shape statist"
+  },
+  {
+   "after_a_marker": true,
+   "in_first_sentence": false,
+   "names": "L02",
+   "names_is_live": false,
+   "row": "L09",
+   "row_opens_not_blocked": true,
+   "words": "ream), so it is its own act with its own before-and-after, on the L01/L02 precedent. (b) **The eleven per-shape statistics "
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "I51",
+   "names_is_live": true,
+   "row": "L14",
+   "row_opens_not_blocked": true,
+   "words": "ions GREEN on a file's existence; (e) CL-92's two unreached parts, on I51; (f) the benchmark's per-class MISSED verdicts su"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "L11",
+   "names_is_live": false,
+   "row": "L13",
+   "row_opens_not_blocked": true,
+   "words": "_namespace.py` does not declare the `L` label space at all \u2014 `--check L11` prints *\"NOTHING ISSUES IT\"* for a row that exis"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "L32",
+   "names_is_live": true,
+   "row": "L28",
+   "row_opens_not_blocked": true,
+   "words": " register residue verification): (b) DONE SINCE: CL-140 was folded as CR-HOLDOUT-DISCIPLINE (addendum 649, 63f614e), and scripts/loop_backgro"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "F05",
+   "names_is_live": false,
+   "row": "L29",
+   "row_opens_not_blocked": true,
+   "words": "* (P1.1/P1.2): `tools/fold_clusters.py` makes it an EXCLUSIVE file of F05, not of this cluster, so wiring it here would tak"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "F05",
+   "names_is_live": false,
+   "row": "L29",
+   "row_opens_not_blocked": true,
+   "words": "s have no ruled mechanism** (`stoch_rsi`, `vcp`) \u2014 logged CL-143 into F05, needs-a-ruling YES. (d) **CL-45's and CL-51's ow"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "L33",
+   "names_is_live": false,
+   "row": "L31",
+   "row_opens_not_blocked": true,
+   "words": " register residue verification): (c) DONE SINCE: CL-147 was folded as L33 (addendum 653, 4720237); see adaptive_apex/resear"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "L40",
+   "names_is_live": false,
+   "row": "L32",
+   "row_opens_not_blocked": true,
+   "words": " register residue verification): (a) DONE SINCE: CL-150 was folded as L40 CR-FORWARD-JUDGE (addendum 662, 35e0f1c), and scr"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "F01",
+   "names_is_live": false,
+   "row": "L32",
+   "row_opens_not_blocked": true,
+   "words": "imports forward_judge.run_cycle.* *Dated note 2026-11-18 (session A2, F01 / CL-775, ledger addendum 1318): (b) DONE: `PBORe"
+  },
+  {
+   "after_a_marker": false,
+   "in_first_sentence": false,
+   "names": "L40",
+   "names_is_live": false,
+   "row": "L32",
+   "row_opens_not_blocked": true,
+   "words": "ister residue verification): (a) DONE SINCE: CL-150 was folded as L40 CR-FORWARD-JUDGE (addendum 662, 35e0f1c), and scripts/loop_tester."
+  }
+ ],
+ "options": {
+  "A": {
+   "bytes_2c59517e": {
+    "cycles": [
+     [
+      "L28",
+      "L32"
+     ]
+    ],
+    "violations": [
+     [
+      "L28",
+      "L32"
+     ]
+    ]
+   },
+   "cycles": [],
+   "held_at_start": [
+    "L04",
+    "L09",
+    "L14",
+    "L28",
+    "Y07"
+   ],
+   "live_edges": 5,
+   "moved": [],
+   "order_cells_moved": 0,
+   "plant_one_name": {
+    "declared": true,
+    "held": true,
+    "names": "X14",
+    "position": [
+     1,
+     5
+    ],
+    "row": "L01",
+    "row_opens_not_blocked": true,
+    "violations": []
+   },
+   "sitting_frees_changed": {},
+   "unblock_counts_changed": {},
+   "violations": []
+  },
+  "B": {
+   "bytes_2c59517e": {
+    "cycles": [],
+    "violations": []
+   },
+   "cycles": [],
+   "held_at_start": [],
+   "live_edges": 0,
+   "moved": [
+    "D10",
+    "D9",
+    "G04",
+    "G10",
+    "G24",
+    "G35",
+    "G39",
+    "H2",
+    "I30",
+    "I50",
+    "I51",
+    "I52",
+    "I59",
+    "L01",
+    "L03",
+    "L04",
+    "L06",
+    "L09",
+    "L10",
+    "L13",
+    "L14",
+    "L19",
+    "L21",
+    "L22",
+    "L23",
+    "L24",
+    "L27",
+    "L28",
+    "L29",
+    "L31",
+    "L32",
+    "L41",
+    "L44",
+    "L53",
+    "L58",
+    "X12",
+    "X17",
+    "Y03",
+    "Y07",
+    "Z02"
+   ],
+   "order_cells_moved": 40,
+   "plant_one_name": {
+    "declared": false,
+    "held": false,
+    "names": "X14",
+    "position": [
+     1,
+     1
+    ],
+    "row": "I59",
+    "row_opens_not_blocked": true,
+    "violations": []
+   },
+   "sitting_frees_changed": {
+    "L32": [
+     1,
+     0
+    ],
+    "X17": [
+     1,
+     0
+    ]
+   },
+   "unblock_counts_changed": {
+    "F01": [
+     1,
+     0
+    ],
+    "F05": [
+     1,
+     0
+    ],
+    "G37": [
+     1,
+     0
+    ],
+    "I51": [
+     1,
+     0
+    ],
+    "L01": [
+     1,
+     0
+    ],
+    "L02": [
+     1,
+     0
+    ],
+    "L11": [
+     1,
+     0
+    ],
+    "L31": [
+     1,
+     0
+    ],
+    "L32": [
+     1,
+     0
+    ],
+    "L33": [
+     1,
+     0
+    ],
+    "L40": [
+     1,
+     0
+    ],
+    "X17": [
+     1,
+     0
+    ],
+    "X24": [
+     1,
+     0
+    ],
+    "Z01": [
+     1,
+     0
+    ]
+   },
+   "violations": []
+  },
+  "C1": {
+   "bytes_2c59517e": {
+    "cycles": [],
+    "violations": []
+   },
+   "cycles": [],
+   "held_at_start": [],
+   "live_edges": 0,
+   "moved": [
+    "D10",
+    "D9",
+    "G04",
+    "G10",
+    "G24",
+    "G35",
+    "G39",
+    "H2",
+    "I30",
+    "I50",
+    "I51",
+    "I52",
+    "I59",
+    "L01",
+    "L03",
+    "L04",
+    "L06",
+    "L09",
+    "L10",
+    "L13",
+    "L14",
+    "L19",
+    "L21",
+    "L22",
+    "L23",
+    "L24",
+    "L27",
+    "L28",
+    "L29",
+    "L31",
+    "L32",
+    "L41",
+    "L44",
+    "L53",
+    "L58",
+    "X12",
+    "X17",
+    "Y03",
+    "Y07",
+    "Z02"
+   ],
+   "order_cells_moved": 40,
+   "plant_one_name": {
+    "declared": false,
+    "held": false,
+    "names": "X14",
+    "position": [
+     1,
+     1
+    ],
+    "row": "I59",
+    "row_opens_not_blocked": true,
+    "violations": []
+   },
+   "sitting_frees_changed": {
+    "L32": [
+     1,
+     0
+    ],
+    "X17": [
+     1,
+     0
+    ]
+   },
+   "unblock_counts_changed": {
+    "F01": [
+     1,
+     0
+    ],
+    "F05": [
+     1,
+     0
+    ],
+    "G36": [
+     1,
+     0
+    ],
+    "G37": [
+     1,
+     0
+    ],
+    "I51": [
+     1,
+     0
+    ],
+    "L01": [
+     1,
+     0
+    ],
+    "L02": [
+     1,
+     0
+    ],
+    "L11": [
+     1,
+     0
+    ],
+    "L31": [
+     1,
+     0
+    ],
+    "L32": [
+     1,
+     0
+    ],
+    "L33": [
+     1,
+     0
+    ],
+    "L40": [
+     1,
+     0
+    ],
+    "X17": [
+     1,
+     0
+    ],
+    "X24": [
+     1,
+     0
+    ],
+    "Y02": [
+     1,
+     0
+    ]
+   },
+   "violations": []
+  },
+  "C2": {
+   "bytes_2c59517e": {
+    "cycles": [],
+    "violations": []
+   },
+   "cycles": [],
+   "held_at_start": [
+    "L04",
+    "L09",
+    "Y07"
+   ],
+   "live_edges": 3,
+   "moved": [
+    "D10",
+    "D9",
+    "G04",
+    "G10",
+    "G24",
+    "G35",
+    "H2",
+    "I50",
+    "I51",
+    "I59",
+    "L03",
+    "L04",
+    "L09",
+    "L10",
+    "L14",
+    "L19",
+    "L22",
+    "L23",
+    "L28",
+    "L31",
+    "L32",
+    "L41",
+    "L53",
+    "L58",
+    "X17"
+   ],
+   "order_cells_moved": 25,
+   "plant_one_name": {
+    "declared": false,
+    "held": false,
+    "names": "X14",
+    "position": [
+     1,
+     1
+    ],
+    "row": "L01",
+    "row_opens_not_blocked": true,
+    "violations": []
+   },
+   "sitting_frees_changed": {
+    "L32": [
+     1,
+     0
+    ]
+   },
+   "unblock_counts_changed": {
+    "D01": [
+     2,
+     1
+    ],
+    "F01": [
+     1,
+     0
+    ],
+    "F05": [
+     1,
+     0
+    ],
+    "G37": [
+     1,
+     0
+    ],
+    "I49": [
+     1,
+     0
+    ],
+    "I51": [
+     1,
+     0
+    ],
+    "L11": [
+     1,
+     0
+    ],
+    "L32": [
+     1,
+     0
+    ],
+    "L33": [
+     1,
+     0
+    ],
+    "L40": [
+     1,
+     0
+    ],
+    "X24": [
+     1,
+     0
+    ],
+    "Y02": [
+     1,
+     0
+    ]
+   },
+   "violations": []
+  },
+  "T": {
+   "bytes_2c59517e": {
+    "cycles": [
+     [
+      "L28",
+      "L32"
+     ]
+    ],
+    "violations": [
+     [
+      "L28",
+      "L32"
+     ]
+    ]
+   },
+   "cycles": [],
+   "held_at_start": [],
+   "live_edges": 5,
+   "moved": [],
+   "order_cells_moved": 0,
+   "plant_one_name": {
+    "declared": true,
+    "held": false,
+    "names": "X14",
+    "position": [
+     1,
+     1
+    ],
+    "row": "L01",
+    "row_opens_not_blocked": true,
+    "violations": [
+     [
+      "L01",
+      "X14"
+     ]
+    ]
+   },
+   "sitting_frees_changed": {},
+   "unblock_counts_changed": {},
+   "violations": []
+  }
+ },
+ "rows": 276,
+ "tree_head": "a59ce4ec",
+ "vault_head": "f08e0ea"
+}

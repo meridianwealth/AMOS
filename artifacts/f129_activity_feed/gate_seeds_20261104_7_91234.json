@@ -1,0 +1,60 @@
+{
+ "invariants": {
+  "I0": true,
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true
+ },
+ "per_seed": {
+  "7": {
+   "I0": true,
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I5": true,
+   "I6": true,
+   "_I0_misses": [],
+   "_I1_misses": [],
+   "_I2_at": [],
+   "_I4_misses": [],
+   "_I6_note": "ok"
+  },
+  "91234": {
+   "I0": true,
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I5": true,
+   "I6": true,
+   "_I0_misses": [],
+   "_I1_misses": [],
+   "_I2_at": [],
+   "_I4_misses": [],
+   "_I6_note": "ok"
+  },
+  "20261104": {
+   "I0": true,
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I5": true,
+   "I6": true,
+   "_I0_misses": [],
+   "_I1_misses": [],
+   "_I2_at": [],
+   "_I4_misses": [],
+   "_I6_note": "ok"
+  }
+ },
+ "seeds": [
+  20261104,
+  7,
+  91234
+ ]
+}

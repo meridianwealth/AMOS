@@ -1,0 +1,44 @@
+{
+ "three down closes": {
+  "ours_only": 38,
+  "ours_only_orphan (no broker signal near)": 23,
+  "both": 286,
+  "ours_only_broker_next_day (we are EARLY)": 6,
+  "ours_only_broker_prev_day (we are LATE)": 9,
+  "broker_only": 49,
+  "broker_only_ours_prev_day (we are EARLY)": 9,
+  "broker_only_orphan (we MISS it)": 33,
+  "broker_only_ours_next_day (we are LATE)": 7
+ },
+ "bottom fifth": {
+  "ours_only": 101,
+  "ours_only_broker_prev_day (we are LATE)": 15,
+  "ours_only_orphan (no broker signal near)": 60,
+  "ours_only_broker_next_day (we are EARLY)": 26,
+  "broker_only": 49,
+  "broker_only_orphan (we MISS it)": 31,
+  "broker_only_ours_prev_day (we are EARLY)": 8,
+  "broker_only_ours_next_day (we are LATE)": 10,
+  "both": 518
+ },
+ "mean + 1.5 ATR": {
+  "broker_only": 15,
+  "broker_only_orphan (we MISS it)": 6,
+  "broker_only_ours_next_day (we are LATE)": 4,
+  "broker_only_ours_prev_day (we are EARLY)": 5,
+  "both": 235,
+  "ours_only": 8,
+  "ours_only_broker_next_day (we are EARLY)": 5,
+  "ours_only_orphan (no broker signal near)": 1,
+  "ours_only_broker_prev_day (we are LATE)": 2
+ },
+ "narrowest of 7": {
+  "ours_only": 27,
+  "ours_only_orphan (no broker signal near)": 27,
+  "broker_only": 40,
+  "broker_only_orphan (we MISS it)": 36,
+  "both": 162,
+  "broker_only_ours_next_day (we are LATE)": 2,
+  "broker_only_ours_prev_day (we are EARLY)": 2
+ }
+}

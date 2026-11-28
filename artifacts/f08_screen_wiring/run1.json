@@ -1,0 +1,138 @@
+{
+ "pool": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\trials\\kc4_pool.jsonl",
+ "pool_bytes": 161477193,
+ "screen_looks": 17166,
+ "screen_looks_last_30d": 6983,
+ "shapes_declared": [
+  "breakout",
+  "calendar",
+  "inverse_volatility",
+  "ma_cross",
+  "oscillator_extreme",
+  "stretch",
+  "trend"
+ ],
+ "shapes_in_vocabulary": [
+  "breakout",
+  "calendar",
+  "cross_sectional",
+  "dated_event",
+  "inverse_volatility",
+  "ma_cross",
+  "oscillator_extreme",
+  "ratio",
+  "stretch",
+  "threshold",
+  "trend"
+ ],
+ "looks_on_uncovered_shapes": 293,
+ "looks_on_uncovered_shapes_last_30d": 291,
+ "unparsed_tokens": {},
+ "rule_carrying_ids": {
+  "ma_cross": 1761,
+  "calendar": 566,
+  "oscillator_extreme": 1621,
+  "stretch": 1526,
+  "breakout": 1133,
+  "trend": 679,
+  "threshold": 292
+ },
+ "per_shape": [
+  {
+   "shape": "ma_cross",
+   "statistic": "direction",
+   "looks": 4024,
+   "share": 0.2344,
+   "looks_last_30d": 1606,
+   "passed": 2620,
+   "absent": 1403,
+   "other": 0,
+   "unresolved": 1,
+   "pass_rate": 0.6513
+  },
+  {
+   "shape": "stretch",
+   "statistic": "on_off_calibrated",
+   "looks": 3667,
+   "share": 0.2136,
+   "looks_last_30d": 1382,
+   "passed": 3118,
+   "absent": 549,
+   "other": 0,
+   "unresolved": 0,
+   "pass_rate": 0.8503
+  },
+  {
+   "shape": "oscillator_extreme",
+   "statistic": "on_off_calibrated",
+   "looks": 3020,
+   "share": 0.1759,
+   "looks_last_30d": 1518,
+   "passed": 2441,
+   "absent": 579,
+   "other": 0,
+   "unresolved": 0,
+   "pass_rate": 0.8083
+  },
+  {
+   "shape": "breakout",
+   "statistic": "direction",
+   "looks": 2738,
+   "share": 0.1595,
+   "looks_last_30d": 1029,
+   "passed": 2065,
+   "absent": 673,
+   "other": 0,
+   "unresolved": 0,
+   "pass_rate": 0.7542
+  },
+  {
+   "shape": "trend",
+   "statistic": "direction",
+   "looks": 2034,
+   "share": 0.1185,
+   "looks_last_30d": 622,
+   "passed": 1238,
+   "absent": 796,
+   "other": 0,
+   "unresolved": 0,
+   "pass_rate": 0.6087
+  },
+  {
+   "shape": "calendar",
+   "statistic": "direction",
+   "looks": 1390,
+   "share": 0.081,
+   "looks_last_30d": 535,
+   "passed": 1141,
+   "absent": 249,
+   "other": 0,
+   "unresolved": 0,
+   "pass_rate": 0.8209
+  },
+  {
+   "shape": "threshold",
+   "statistic": "NONE (SpecSilent)",
+   "looks": 292,
+   "share": 0.017,
+   "looks_last_30d": 291,
+   "passed": 255,
+   "absent": 37,
+   "other": 0,
+   "unresolved": 0,
+   "pass_rate": 0.8733
+  },
+  {
+   "shape": "ratio",
+   "statistic": "NONE (SpecSilent)",
+   "looks": 1,
+   "share": 0.0001,
+   "looks_last_30d": 0,
+   "passed": 0,
+   "absent": 1,
+   "other": 0,
+   "unresolved": 0,
+   "pass_rate": 0.0
+  }
+ ]
+}

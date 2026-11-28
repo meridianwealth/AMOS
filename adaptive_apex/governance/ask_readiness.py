@@ -1,0 +1,499 @@
+r"""ASK READINESS — did the research behind a ruling ask run the ruled four steps, in order?
+F197 / CL-769 (session A6, 2026-11-19). Research note `research/R-CL769-ask-readiness.md`.
+
+THE GAP, NAMED (R3). Hussain's four-step method (ruled 2026-11-14, tightened 2026-11-17 and
+2026-11-18, and again 2026-11-19 on R-CL79-1's send-back) says an ask reaches him only after:
+(1) every option is broken ALONE on our stores, (2) the sources are fetched and QUOTED from full
+text, (3) the options are refined and the RECOMMENDATION is stated with its reason, (4) a
+pre-registration is committed BEFORE any code, the gate script is committed ALONE after it, and
+the results cite the pre-registration's commit. Each step is its own commit. Before this module
+nothing read that order: amos-assistant read the commit times by hand, and on 2026-11-17 an ask
+whose break-test landed three minutes AFTER its results (CL-758) was presented as ready.
+
+WHAT THIS READS. A research note's own git history: for every commit that touched the note, the
+headings it INTRODUCED, each classed by its words ("Step 1", "Step 2", "Step 3", a
+pre-registration, results). Then it judges the NEWEST results against the pre-registration they
+cite:
+  O1  steps 1, 2 and 3 each landed before that pre-registration;
+  O2  the newest step 3 (the recommendation) landed after the newest step 1 and step 2, so a
+      late-broken option or a late source is followed by a restated recommendation;
+  O3  steps 1, 2, 3 and the pre-registration each landed in their own commit;
+  O4  no step 1, 2 or 3 landed between the pre-registration and the results;
+  Q1  step 2 carries at least one verbatim quote, and every source marked abstract-only is also
+      marked NOT USED;
+  Q2  step 3 states a recommendation;
+  G1  the pre-registration names its gate (`scripts/mc_*.py`), and each gate was first committed
+      strictly after the pre-registration and strictly before the results, in a commit carrying
+      nothing but gate scripts, and was not edited again before the results;
+  C1  the results cite the pre-registration's commit (seven hex characters or more).
+READY means no finding. A step whose heading carries none of those words is UNREADABLE, and an
+unreadable note is NOT READY: a false NOT READY costs the builder a heading rename, a false READY
+costs Hussain a decision he must later revisit. That asymmetry is the reason it fails closed.
+*(F249 / CL-922, 2026-11-20: as built on 2026-11-19 that sentence was not true after the results
+landed, because a heading was dated by the commit that first carried its WORDS, so a rename re-dated
+the step after the results. A step is now dated by the words it heads: a rename in place, in a commit
+that changes headings only, keeps the landing of the heading it replaces (`_renames`), and the verdict
+names every such re-dating (`renamed`). The rename is now a cure at any time.)*
+*(F249 / CL-923, CL-938: the reading also reaches the builder at the commit that lands a step:
+`reading` is printed by `tools/safe_commit.py` for a research note whose headings the commit changes,
+and a note with no results is told "IN PROGRESS" with what is read, or "no heading opens any step".)*
+
+WHAT THE CHECK DOES NOT REQUIRE, and this does. The row asks for "a readiness check an ask passes
+before amos-assistant presents it". This reads the ORDER from git, not from the note's own claims
+(a note may say "committed before any code" and be wrong; CL-762's pre-registration carried the
+module it evaluated), names every failing obligation with the commits that fail it, and is run
+where a provisional reaches the assistant (`tools/assignments.py report`) as well as by hand.
+
+LIMITS, stated.
+  * It reads FORM and ORDER, never substance: a step-1 section that breaks nothing, a quote that
+    does not bear on the question, or a recommendation that does not follow from its steps all
+    pass. The assistant's reading is still owed; this removes the part a tool can do.
+  * No time gap is a criterion (a minimum minutes-between-steps would be a new number in a
+    decision path). The order and the separate gate commit carry what the gap was evidence of.
+  * Ancestry is read from the commit graph when a reader is given one (`is_before`); otherwise
+    from the order in which the note's history lists the commits.
+  * The verdict is printed, not stored, and refuses nothing: whether an unready ask is held is the
+    assistant's act, by the route already ruled.
+"""
+from __future__ import annotations
+
+import difflib
+import re
+import subprocess
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
+
+S1, S2, S3, PREREG, RESULTS = "step 1", "step 2", "step 3", "pre-registration", "results"
+STEPS = (S1, S2, S3)
+
+# F249 / CL-923, CL-938: levels 1 to 4 are read (a note headed "# STEP 2 —" was skipped without a word);
+# a fenced code block's "# comment" is never a heading
+_HEADING = re.compile(r"^(#{1,4})\s+(.*\S)\s*$")
+_FENCE = re.compile(r"^\s*(```|~~~)")
+_NUM = r"[^A-Za-z0-9]*(?:\d+(?:\.\d+)*[a-z]?[.)]?\s+[^A-Za-z0-9]*)?"
+# F249 / CL-922: a row or ask id may stand before the step ("CL-741, step 1 of the four steps"): an id
+# begins with a capital and carries a digit (CL-741, F85, R-CL803-1); up to three, joined by / , or and
+_ID = r"[A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)*?\d[A-Za-z0-9]*(?:-[A-Za-z0-9]+)*"
+_IDS = rf"(?:{_ID}(?:\s*(?:/|,|\band\b)\s*{_ID}){{0,2}}[\s,:;.—–-]+)?"
+_STEP_N = re.compile(rf"^{_NUM}{_IDS}(?i:step)\s*-?\s*([1-4])(?![0-9])")
+# a heading that NAMES a step as its label: "step k" followed by a separator, "of", or the end
+# ("... STEP 1: each option", "Return to step 1 —"), never a step named in passing ("What step 1 leaves")
+_STEP_ANY = re.compile(r"\bstep\s*-?\s*([1-4])(?![0-9])\s*(?=[:—–.,()-]|of\b|$)", re.I)
+_PREREG = re.compile(r"pre-?regist", re.I)
+_RESULT = re.compile(r"\bresults?\b", re.I)
+# F249 / CL-923: without "Step 4", a level-2 heading is the pre-registration or the results only where
+# the word stands OUTSIDE its parentheses ("Sources for R-CL99-1 (... what an underpowered result may
+# do)" is a part of step 2), and a level-1 heading only where it BEGINS with the word (a title is level 1)
+_PARENS = re.compile(r"\([^()]*\)")
+_LEAD = re.compile(rf"^{_NUM}(?:the\s+)?(pre-?regist|results?\b)", re.I)
+_GATE = re.compile(r"scripts/(mc_[A-Za-z0-9_]+\.py)")
+_QUOTE = re.compile(r'\*"[^"\n]{12,}"\*|“[^”\n]{12,}”|^\s*>\s*\S.{11,}|"[^"\n]{20,}"', re.M)
+_ABSTRACT = re.compile(r"abstract[- ]only", re.I)
+_SOURCE_ROW = re.compile(r"^\s*(\||[-*]\s|\d+[.)]\s)")   # a table row or a list item names a source
+_NOT_USED = re.compile(r"not used", re.I)
+_RECOMMEND = re.compile(r"recommend", re.I)
+_SHA = re.compile(r"\b[0-9a-f]{7,40}\b")
+
+
+def classify(heading: str, level: int) -> Optional[str]:
+    """The step a heading opens, or None. "Step k" opens step k only where the heading BEGINS with it
+    (after any section number, and any row or ask id: "CL-741, step 1 of the four steps"): "What the
+    full texts change against step 1" is a part of step 2. Without "Step 4", a pre-registration or
+    results heading is read at level 2 where the word stands outside its parentheses ("Sources for
+    R-CL99-1 (... an underpowered result ...)" is a source list), at level 1 only where it BEGINS
+    with the word, and never deeper (a "### Results" inside step 1 is a measurement); with "Step 4", at any
+    level, and where it names both the first word decides ("Results ... against the
+    pre-registration at 7dc858f4" is results)."""
+    m = _STEP_N.search(heading)
+    k = m.group(1) if m else None
+    if k in ("1", "2", "3"):
+        return {"1": S1, "2": S2, "3": S3}[k]
+    if k == "4":
+        pre, res = _PREREG.search(heading), _RESULT.search(heading)
+        if pre and (not res or pre.start() < res.start()):
+            return PREREG
+        if res:
+            return RESULTS
+        return None
+    if level == 1:                    # a title is level 1: only a heading BEGINNING with the word
+        lead = _LEAD.search(heading)
+        if lead:
+            return PREREG if _PREREG.match(lead.group(1)) else RESULTS
+    if level == 2:                    # the word in the heading's own words, never in its parentheses
+        main = _PARENS.sub(" ", heading)
+        pre, res = _PREREG.search(main), _RESULT.search(main)
+        if pre and (not res or pre.start() < res.start()):
+            return PREREG
+        if res:
+            return RESULTS
+    return None
+
+
+def _heading_lines(lines: Sequence[str]) -> List[Tuple[int, int, str]]:
+    """(line index, level, words) of every heading outside a fenced code block."""
+    out, fenced = [], False
+    for i, line in enumerate(lines):
+        if _FENCE.match(line):
+            fenced = not fenced
+            continue
+        m = None if fenced else _HEADING.match(line)
+        if m:
+            out.append((i, len(m.group(1)), m.group(2)))
+    return out
+
+
+def headings(text: str) -> List[Tuple[int, str]]:
+    return [(lv, h) for _, lv, h in _heading_lines(text.splitlines())]
+
+
+def section(text: str, heading: str) -> str:
+    """The text under the LAST heading whose words are `heading`, to the next heading at its level
+    or above."""
+    lines = text.splitlines()
+    hl = _heading_lines(lines)
+    mine = [(i, lv) for i, lv, h in hl if h == heading]
+    if not mine:
+        return ""
+    start, level = mine[-1]
+    end = next((i for i, lv, _ in hl if i > start and lv <= level), len(lines))
+    return "\n".join(lines[start + 1:end])
+
+
+def near_misses(text: str) -> List[Tuple[str, str]]:
+    """(step, heading) for every heading that NAMES a step but is not read as one: the words a
+    builder meant as a step heading, which the reader would skip (F249 / CL-938)."""
+    out = []
+    for lv, h in headings(text):
+        m = _STEP_ANY.search(h)
+        if m and classify(h, lv) is None and m.group(1) in "123":
+            if not re.search(r"\b(against|after|before|of|in|from|to|by|than|under)\s+step\b", h[:m.end()], re.I):
+                out.append(({"1": S1, "2": S2, "3": S3}[m.group(1)], h))
+    return out
+
+
+def reading(text: str) -> List[str]:
+    """What the reader makes of one note's headings as they stand, with no history: the lines a
+    builder needs at the FIRST step's commit, while a heading is still cheap to write readably
+    (F249 / CL-923). Empty when no heading opens or names a step."""
+    read = [(classify(h, lv), h) for lv, h in headings(text)]
+    read = [(c, h) for c, h in read if c]
+    miss = near_misses(text)
+    if not read and not miss:
+        return []
+    out = []
+    for cls in STEPS + (PREREG, RESULTS):
+        hs = [h for c, h in read if c == cls]
+        if hs:
+            out.append(f"{cls}: read ({'; '.join(repr(h[:60]) for h in hs)})")
+    for cls, h in miss:
+        out.append(f"NOT READ as {cls}: {h[:70]!r}: begin the heading with 'Step {cls[-1]}' (after any "
+                   f"section number or row id) in THIS commit; the step is dated by the commit its "
+                   f"heading lands in")
+    return out
+
+
+@dataclass(frozen=True)
+class Commit:
+    sha: str
+    message: str
+    text: str                          # the note's text at this commit
+    changed: Tuple[str, ...] = ()      # every path this commit changed
+
+
+@dataclass(frozen=True)
+class GateCommit:
+    path: str
+    commits: Tuple[Tuple[str, Tuple[str, ...]], ...] = ()   # (sha, every path it changed), oldest first
+
+
+@dataclass
+class Verdict:
+    note: str
+    ready: bool
+    findings: List[str] = field(default_factory=list)
+    facts: Dict[str, object] = field(default_factory=dict)
+
+    def lines(self) -> List[str]:
+        head = f"{'READY' if self.ready else 'NOT READY'}  {self.note}"
+        fx = ", ".join(f"{k} {v}" for k, v in self.facts.items() if v)
+        return [head] + ([f"  read: {fx}"] if fx else []) + [f"  - {f}" for f in self.findings]
+
+
+def _renames(prev: Sequence[str], cur: Sequence[str]) -> Dict[int, int]:
+    """{line in cur: line in prev} for each heading a commit RENAMED: a run of heading lines replaced,
+    one for one, by the same number of heading lines, with nothing else in the run. The words under a
+    renamed heading landed when the heading it replaces did (F249 / CL-922)."""
+    hp = {i for i, _, _ in _heading_lines(prev)}
+    hc = {i for i, _, _ in _heading_lines(cur)}
+    out = {}
+    sm = difflib.SequenceMatcher(None, list(prev), list(cur), autojunk=False)
+    for op, a0, a1, b0, b1 in sm.get_opcodes():
+        if (op == "replace" and a1 - a0 == b1 - b0 and all(x in hp for x in range(a0, a1))
+                and all(y in hc for y in range(b0, b1))):
+            out.update({b0 + k: a0 + k for k in range(b1 - b0)})
+    return out
+
+
+def introductions(commits: Sequence[Commit], renamed: Optional[Dict[int, int]] = None
+                  ) -> List[Tuple[int, str, str]]:
+    """(commit index, class, heading) for every classed heading, at the commit whose words it heads
+    first landed. A heading whose words an earlier commit already carried is that heading (a move or
+    a count kept); a heading a commit RENAMED in place (`_renames`) keeps the landing of the heading
+    it replaces, so a rename that changes headings only cures an unreadable step at any time, and a
+    rename never moves a step EARLIER than its words. Every other heading lands with its commit.
+    `renamed`, when given, is filled {commit index of the rename: commit index the step keeps}."""
+    out, emitted, words = [], set(), {}
+    prev_lines: List[str] = []
+    prev_occ: List[Tuple[int, Tuple[int, str], int, int]] = []    # (line, (level, words), born, occurrence id)
+    next_id = 0
+    for i, c in enumerate(commits):
+        lines = c.text.splitlines()
+        hl = _heading_lines(lines)
+        free: Dict[Tuple[int, str], List[Tuple[int, int, int]]] = {}
+        for ln, key, born, oid in prev_occ:
+            free.setdefault(key, []).append((ln, born, oid))
+        taken = set()
+        cur: List[Optional[Tuple[int, Tuple[int, str], int, int]]] = []
+        for ln, lv, h in hl:                                   # the same words: the same heading
+            pool = free.get((lv, h))
+            if pool:
+                _, born, oid = pool.pop(0)
+                taken.add(oid)
+                cur.append((ln, (lv, h), born, oid))
+            else:
+                cur.append(None)
+        by_line = {ln: (born, oid) for ln, _, born, oid in prev_occ}
+        ren = _renames(prev_lines, lines) if any(x is None for x in cur) else {}
+        for k, (ln, lv, h) in enumerate(hl):
+            if cur[k] is not None:
+                continue
+            was = by_line.get(ren.get(ln, -1))
+            if was and was[1] not in taken:                      # renamed in place
+                taken.add(was[1])
+                cur[k] = (ln, (lv, h), was[0], was[1])
+                if renamed is not None and classify(h, lv) and was[0] < i:
+                    renamed[i] = renamed.get(i, was[0])
+            else:
+                cur[k] = (ln, (lv, h), i, next_id)
+                next_id += 1
+        for ln, (lv, h), born, oid in cur:
+            words[oid] = h
+            cls = classify(h, lv)
+            if cls and (oid, cls) not in emitted:
+                emitted.add((oid, cls))
+                out.append((born, cls, oid))
+        prev_lines, prev_occ = lines, cur
+    out.sort(key=lambda t: t[0])
+    return [(born, cls, words[oid]) for born, cls, oid in out]    # each heading's newest words
+
+
+def _short(sha: str) -> str:
+    return sha[:8]
+
+
+def _miss_text(miss: Sequence[Tuple[str, str]]) -> str:
+    if not miss:
+        return ("; a heading may be renamed to begin 'Step k' in a commit that changes headings only, and "
+                "keeps the landing of the words under it")
+    return "".join(f"; {h[:60]!r} names {cls} but is not read as it: rename it to begin 'Step "
+                   f"{cls[-1]}' in a commit that changes headings only (it keeps the landing of the "
+                   f"words under it)" for cls, h in miss[:4])
+
+
+def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommit],
+          is_before: Optional[Callable[[str, str], bool]] = None) -> Verdict:
+    """The verdict on `note`, its history `commits` oldest first. `gates(path)` reads a gate's
+    commits; `is_before(a, b)` is True when commit a is a strict ancestor of b."""
+    v = Verdict(note=note, ready=False)
+    if not commits:
+        v.findings.append("the note has no committed history: an uncommitted note has no order to read")
+        return v
+    idx = {c.sha: i for i, c in enumerate(commits)}
+    before = is_before or (lambda a, b: a in idx and b in idx and idx[a] < idx[b])
+    head_text = commits[-1].text
+    renamed: Dict[int, int] = {}
+    intro = introductions(commits, renamed)
+    at = {cls: [i for i, c, _ in intro if c == cls] for cls in STEPS + (PREREG, RESULTS)}
+    named = {cls: [h for _, c, h in intro if c == cls] for cls in STEPS + (PREREG, RESULTS)}
+    if renamed:                       # shown, so the reader of the verdict sees every re-dating
+        v.facts["renamed"] = ", ".join(f"{_short(commits[i].sha)} keeps {_short(commits[b].sha)}"
+                                       for i, b in sorted(renamed.items()))
+    miss = near_misses(head_text)
+
+    if not at[RESULTS]:
+        # F249 / CL-938: say WHICH state this is; "step 4 not reached" is true of a readable note only
+        got = [f"{cls} at {_short(commits[at[cls][-1]].sha)}" for cls in STEPS + (PREREG,) if at[cls]]
+        if not got:
+            v.findings.append("UNREADABLE: no heading opens any step (a heading BEGINS 'Step k', after any "
+                              "section number or row id, at levels 1 to 4)" + _miss_text(miss))
+        else:
+            unread = [cls for cls in STEPS if not at[cls]]
+            v.findings.append(f"IN PROGRESS: read so far {', '.join(got)}"
+                              + (f"; NOT READ: {', '.join(unread)}" if unread else "")
+                              + "; no results heading yet (step 4 not reached)" + _miss_text(miss))
+        return v
+    r = at[RESULTS][-1]
+    r_sha = commits[r].sha
+    r_text = "\n".join((named[RESULTS][-1], section(head_text, named[RESULTS][-1]), commits[r].message))
+    cited = set(_SHA.findall(r_text))
+    p_cands = [i for i in at[PREREG] if i <= r]
+    p = next((i for i in reversed(p_cands) if any(commits[i].sha.startswith(s) for s in cited)), None)
+    if p is None:
+        v.findings.append(f"C1: the results ({_short(r_sha)}) cite no pre-registration commit; pre-registrations "
+                          f"on record: {', '.join(_short(commits[i].sha) for i in p_cands) or 'none'}")
+        p = p_cands[-1] if p_cands else None
+    if p is None:
+        v.findings.append("UNREADABLE: no pre-registration heading before the results")
+        v.facts.update(results=_short(r_sha))
+        return v
+    p_sha = commits[p].sha
+    p_head = named[PREREG][at[PREREG].index(p)]
+    v.facts.update(prereg=_short(p_sha), results=_short(r_sha))
+    if p == r:
+        v.findings.append(f"O3: the pre-registration and the results landed in one commit ({_short(p_sha)})")
+
+    last = {}
+    for cls in STEPS:
+        pre = [i for i in at[cls] if i < p]
+        if not pre:
+            # F249 / CL-922: the cure named is one that works at any time: a rename in place, in a
+            # commit that changes headings only, keeps the landing of the words it heads
+            v.findings.append(f"O1: no '{cls.capitalize()}' heading landed before the pre-registration "
+                              f"{_short(p_sha)}" + (" (UNREADABLE: no heading opens it" + _miss_text(
+                                  [m for m in miss if m[0] == cls]) + ")" if not at[cls]
+                                  else " (it landed after)"))
+        else:
+            last[cls] = pre[-1]
+        late = [i for i in at[cls] if p < i <= r]
+        if late:
+            v.findings.append(f"O4: {cls} landed between the pre-registration {_short(p_sha)} and the results "
+                              f"{_short(r_sha)} (at {', '.join(_short(commits[i].sha) for i in late)}): the "
+                              f"simulation ran before that step")
+    if S3 in last:
+        for cls in (S1, S2):
+            if cls in last and last[cls] > last[S3]:
+                v.findings.append(f"O2: the newest {cls} ({_short(commits[last[cls]].sha)}) landed after the "
+                                  f"newest step 3 ({_short(commits[last[S3]].sha)}): restate the recommendation "
+                                  f"in a step 3 after it")
+    if S1 in last and S2 in last and not any(i > min(at[S1]) for i in at[S2] if i < p):
+        v.findings.append("O1: no step 2 landed after a step 1")
+    groups: Dict[int, List[str]] = {}
+    for cls, i in list(last.items()) + [(PREREG, p)]:
+        groups.setdefault(i, []).append(cls)
+    for i, cl in sorted(groups.items()):
+        if len(cl) > 1:
+            v.findings.append(f"O3: {' and '.join(cl)} share one commit ({_short(commits[i].sha)}); each step "
+                              f"is its own commit")
+
+    if S2 in last:
+        body = "\n".join(section(head_text, h) for h in named[S2])
+        if not _QUOTE.search(body):
+            v.findings.append("Q1: step 2 carries no verbatim quote from a source")
+        bad = [ln.strip()[:90] for ln in body.splitlines()
+               if _SOURCE_ROW.match(ln) and _ABSTRACT.search(ln) and not _NOT_USED.search(ln)]
+        for ln in bad:
+            v.findings.append(f"Q1: a source read at abstract depth is neither read in full nor marked NOT "
+                              f"USED: {ln}")
+    if S3 in last:
+        body = "\n".join(section(head_text, h) for h in named[S3])
+        if not _RECOMMEND.search(body):
+            v.findings.append("Q2: step 3 states no recommendation")
+
+    p_text = section(head_text, p_head)
+    named_p = {"scripts/" + g for g in _GATE.findall(p_text)}
+    named_r = {"scripts/" + g for g in _GATE.findall(r_text)}
+    # the gate under test is the one the pre-registration AND the results name; a gate the
+    # pre-registration cites only as context (F168 names CL-683's) is not this run's
+    paths = sorted(named_p & named_r or named_p)
+    v.facts["gates"] = ", ".join(paths)
+    if not paths:
+        v.findings.append(f"G1: the pre-registration ({_short(p_sha)}) names no gate script (scripts/mc_*.py)")
+    alone = re.compile(r"scripts/mc_[A-Za-z0-9_]+\.py")
+    for path in paths:
+        g = gates(path)
+        run = [(sha, ch) for sha, ch in g.commits if sha == r_sha or before(sha, r_sha)]
+        if not run:
+            v.findings.append(f"G1: the gate {path} was not committed by the results {_short(r_sha)}")
+            continue
+        sha, ch = run[-1]                     # the gate AS RUN: its newest commit by the results
+        if sha == r_sha:
+            v.findings.append(f"G1: the gate {path} landed in the results commit {_short(r_sha)}; it is "
+                              f"committed alone, after the pre-registration and before any scored run")
+            continue
+        if sha == p_sha or not before(p_sha, sha):
+            v.findings.append(f"G1: the gate {path} as run ({_short(sha)}) was not committed after the "
+                              f"pre-registration {_short(p_sha)}")
+        other = [x for x in ch if not alone.fullmatch(x)]
+        if other:
+            v.findings.append(f"G1: the gate {path}'s commit {_short(sha)} also carries "
+                              f"{', '.join(other[:4])}{' ...' if len(other) > 4 else ''}; the gate is "
+                              f"committed alone")
+    v.ready = not v.findings
+    return v
+
+
+# ---------------------------------------------------------------------- the git reader
+def _git(root, *args: str) -> str:
+    from adaptive_apex.governance.git_env import scrubbed
+    out = subprocess.run(["git", "-C", str(root), *args], capture_output=True, env=scrubbed(),
+                         encoding="utf-8", errors="replace")
+    if out.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args[:2])}: {out.stderr.strip()[:200]}")
+    return out.stdout
+
+
+def _changed(root, sha: str) -> Tuple[str, ...]:
+    return tuple(x for x in _git(root, "show", "--no-renames", "--format=", "--name-only", sha).splitlines() if x)
+
+
+def history(root, note: str, rev: str = "HEAD") -> List[Commit]:
+    shas = _git(root, "log", "--reverse", "--format=%H", rev, "--", note).split()
+    out = []
+    for sha in shas:
+        try:
+            text = _git(root, "show", f"{sha}:{note}")
+        except RuntimeError:
+            text = ""                                        # the commit deleted it
+        msg = _git(root, "show", "-s", "--format=%B", sha)
+        out.append(Commit(sha=sha, message=msg, text=text, changed=_changed(root, sha)))
+    return out
+
+
+def gate_reader(root, rev: str = "HEAD") -> Callable[[str], GateCommit]:
+    def read(path: str) -> GateCommit:
+        shas = _git(root, "log", "--reverse", "--format=%H", rev, "--", path).split()
+        return GateCommit(path=path, commits=tuple((x, _changed(root, x)) for x in shas))
+    return read
+
+
+def ancestry(root) -> Callable[[str, str], bool]:
+    from adaptive_apex.governance.git_env import scrubbed
+
+    def is_before(a: str, b: str) -> bool:
+        if a == b:
+            return False
+        return subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", a, b],
+                              capture_output=True, env=scrubbed()).returncode == 0
+    return is_before
+
+
+def check(root, note: str, rev: str = "HEAD") -> Verdict:
+    """The verdict on one research note, read from the repository at `root` as of `rev`."""
+    note = Path(note).as_posix()
+    if Path(note).is_absolute():
+        note = Path(note).resolve().relative_to(Path(root).resolve()).as_posix()
+    return judge(note, history(root, note, rev), gate_reader(root, rev), ancestry(root))
+
+
+_NOTE_REF = re.compile(r"research/R-[A-Za-z0-9_.\-]+?\.md")
+
+
+def cited_notes(*texts: str) -> List[str]:
+    """The research notes a hand-off report's sections cite, in first-cited order."""
+    seen: List[str] = []
+    for t in texts:
+        for m in _NOTE_REF.findall(t or ""):
+            if m not in seen:
+                seen.append(m)
+    return seen

@@ -1,0 +1,60 @@
+{
+ "id": "LF07",
+ "name": "Simple baselines first",
+ "lens": "Trading — benchmark",
+ "state": "ACTIVE",
+ "why": "If a known simple strategy already meets the criteria, the fastest route to Stage-1 is to run it well — not to build more intelligence.",
+ "prerequisite": "Backtest + paper engine (exist).",
+ "trigger": "Before building any new strategy family or intelligence layer; quarterly.",
+ "criteria_moved": [
+  "S1-1",
+  "S1-3",
+  "S1-4"
+ ],
+ "expected_answer": "Baseline vs current comparison table, net of costs, with significance and effective N.",
+ "acceptance_check": "Same data, same costs, same gates — no special treatment for either side.",
+ "stop_rule": "Stop once each baseline has a verdict against the current pool.",
+ "spawns_toward": "LF02 anatomy, LF18 organism contribution, LF11 S1-1 value proposition.",
+ "questions": [
+  {
+   "id": "LF07.01",
+   "role": "Seed (open)",
+   "text": "What is the simplest strategy that could plausibly pass Stage-1 in our universe, and have we honestly tried it?"
+  },
+  {
+   "id": "LF07.02",
+   "role": "Alternate framing",
+   "text": "Would a plain trend, mean-reversion or carry rule beat what we run now, after costs?"
+  },
+  {
+   "id": "LF07.03",
+   "role": "Alternate framing",
+   "text": "What does our complexity buy us compared with doing almost nothing?"
+  },
+  {
+   "id": "LF07.04",
+   "role": "Probe (open)",
+   "text": "Which simple strategies fit the current universe, timeframe and Sharia constraints?"
+  },
+  {
+   "id": "LF07.05",
+   "role": "Probe (open)",
+   "text": "Do our regime, prediction and conviction layers add value over the simple version of the same strategy?"
+  },
+  {
+   "id": "LF07.06",
+   "role": "Probe (open)",
+   "text": "Does a mean-reversion baseline match the operator's experience and temperament, and would that improve adherence?"
+  },
+  {
+   "id": "LF07.07",
+   "role": "Probe (open)",
+   "text": "Where does the simple baseline fail, and does our system fail in the same places?"
+  },
+  {
+   "id": "LF07.08",
+   "role": "Double-down (converge)",
+   "text": "Run 3–5 textbook strategies (trend, short-term mean reversion, carry, buy-and-hold, no-trade) through the same PIT data, costs and gates; compare against the current pool."
+  }
+ ]
+}

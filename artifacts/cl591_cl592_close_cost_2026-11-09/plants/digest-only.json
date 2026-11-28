@@ -1,0 +1,26 @@
+{
+ "seed": 591592,
+ "plant": "digest-only",
+ "verdict": "RED",
+ "I1_SELECT_REACH": {
+  "ok": true,
+  "misses": 0,
+  "e.g.": []
+ },
+ "I2_REUSE_SAFE": {
+  "ok": false,
+  "hidden_green": 133,
+  "false_base": 0,
+  "runs": 680,
+  "read": 1000,
+  "read_share": 0.595
+ },
+ "I3_SHIPPED_TREE": {
+  "ok": true,
+  "why": []
+ },
+ "I4_FAIL_FAST": {
+  "ok": true,
+  "why": []
+ }
+}

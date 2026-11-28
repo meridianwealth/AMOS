@@ -1,0 +1,576 @@
+# The EXTERNAL backtest-protocol reference the health checker grades the
+# estate against — I38a HC-PROTOCOL-REF (ruled BUILD by Hussain 2026-10-04,
+# ledger addendum 561; research/R-I38-design-absence.md is the proposal).
+#
+# WHY THIS FILE EXISTS. Every other check measures the estate against the
+# estate's own spec, so none can see what the spec also lacks: seventeen
+# logged faults are design ABSENCES a human found by reading the pipeline
+# against something outside it (point-in-time replay, a planted-leak gate, a
+# notifier). This file IS that something outside: a versioned list from the
+# literature, each item carrying its source and grade, and the EVIDENCE the
+# lens (I38b, adaptive_apex/health/protocol_lens.py) needs before it may say
+# the item is PRESENT.
+#
+# HOW AN ITEM IS GRADED — the states, in the lens's words:
+#   PRESENT        a named implementing module is REACHED by a running loop
+#                  (data/health/reach.json, I21's measured closure) AND the
+#                  named exercise receipt passed on the harness ledger's
+#                  newest heavy day. Both. A name is not evidence: a
+#                  name-graded lens read 3 of 9 items PRESENT on this tree
+#                  while absent or dead (the research note, break test B1).
+#   FAILING        reached, and the exercise ran and did NOT pass — the item
+#                  exists and does not work. This is a finding, not a gap.
+#   UNEXERCISED    reached, and no exercise is named (exercise: null) or the
+#                  named one did not run. The planter backlog (I38c).
+#   ABSENT         no named module is reached — either none exists or the
+#                  ones that exist are dead code. The design-gap list.
+#   RULED-ABSENT   absent by a dated ruling; listed, never alarmed, carries
+#                  the addendum and the condition that re-opens it.
+#   NOT-GRADEABLE  a process item code cannot measure; listed with where the
+#                  evidence lives, never graded.
+#
+# modules:  repo-relative .py paths, as reach.json spells them. The lens
+#           reads reach from the record, never from the name. An empty list
+#           is an item nothing in the estate claims to implement.
+# exercise: a question_id on data/health/harness_ledger.jsonl and the
+#           outcomes that count as passed. null means no mechanism plants a
+#           truth against this item yet — say so, do not invent one.
+# faults:   the fault-log rows (vault 05-build/open-items.md) this item
+#           would have named. The hand mapping is the PROPOSAL'S claim, not
+#           evidence (research note §3 B2); the lens's own nightly reading
+#           is the evidence.
+#
+# PROVENANCE (R1): every item's wording is the source's own heading, quoted,
+# so a reader can find it on the page. Grades: A peer-reviewed · B practitioner
+# self-published · D this estate's own measurement · E chosen a priori.
+
+version: 1
+recorded_on: 2026-10-04
+owner: I38a HC-PROTOCOL-REF (addendum 561)
+
+sources:
+  AHM2019:
+    grade: A
+    citation: >-
+      Arnott, R., Harvey, C. R. & Markowitz, H. (2019). A Backtesting Protocol
+      in the Era of Machine Learning. The Journal of Financial Data Science
+      1(1), 64-74. Exhibit 2 condenses the seven-category protocol.
+    url: https://people.duke.edu/~charvey/Research/Published_Papers/P138_A_backtesting_protocol.pdf
+  BBLZ2014:
+    grade: A
+    citation: >-
+      Bailey, D. H., Borwein, J. M., Lopez de Prado, M. & Zhu, Q. J. (2014).
+      Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest
+      Overfitting on Out-of-Sample Performance. Notices of the AMS 61(5),
+      458-471. Minimum backtest length (MinBTL).
+  BBLZ2017:
+    grade: A
+    citation: >-
+      Bailey, D. H., Borwein, J. M., Lopez de Prado, M. & Zhu, Q. J. (2017).
+      The Probability of Backtest Overfitting. Journal of Computational
+      Finance 20(4), 39-69. Combinatorially symmetric cross-validation (CSCV)
+      and the probability of backtest overfitting (PBO).
+  SRE2016:
+    grade: B
+    citation: >-
+      Beyer, B., Jones, C., Petoff, J. & Murphy, N. R. (eds.) (2016). Site
+      Reliability Engineering, ch. 6 "Monitoring Distributed Systems" and
+      ch. 29 "Dealing with Interrupts". O'Reilly. Practitioner reference,
+      not peer-reviewed: pages must be actionable, alert on symptoms, and
+      the monitoring itself must be monitored.
+  ESTATE:
+    grade: D
+    citation: >-
+      This estate's own measured reach (data/health/reach.json, run_on
+      2026-10-04) and the research note's break test B1 (2026-10-03).
+
+# ---------------------------------------------------------------------------
+# AHM 2019 — the seven categories, every subheading an item, quoted.
+# ---------------------------------------------------------------------------
+items:
+
+  # ---- 1  Research Motivation ------------------------------------------------
+  - id: P1.1
+    category: "1 Research Motivation"
+    item: "Establish an Ex Ante Economic Foundation"
+    source: AHM2019
+    what_present_means: >-
+      a candidate carries a stated mechanism, registered and dated BEFORE its
+      first backtest, that the judge reads — not a story written after the
+      number.
+    modules:
+      - adaptive_apex/governance/hypothesis_registry.py
+      - adaptive_apex/research/family_mechanism.py
+    exercise: null
+    faults: [CL-34]
+    note: >-
+      hypothesis_registry.py is UNREACHED on the 2026-10-04 closure (ESTATE):
+      the registry exists and no running loop opens it. A name-graded lens
+      would read this PRESENT.
+
+  - id: P1.2
+    category: "1 Research Motivation"
+    item: "Beware an Ex Post Economic Foundation"
+    source: AHM2019
+    what_present_means: >-
+      the mechanism's registration date precedes the first trial of its
+      family on the record, and a mechanism added after a pass is marked as
+      such rather than read as the foundation.
+    modules:
+      - adaptive_apex/governance/hypothesis_registry.py
+      - adaptive_apex/research/trial_registry.py
+    exercise: null
+    faults: [CL-34]
+
+  # ---- 2  Multiple Testing and Statistical Methods ---------------------------
+  - id: P2.1
+    category: "2 Multiple Testing and Statistical Methods"
+    item: "Keep Track of What Is Tried"
+    source: AHM2019
+    what_present_means: >-
+      every backtest run is a counted trial on an append-only registry, and
+      the deflated statistic the judge reads carries that count.
+    modules:
+      - adaptive_apex/research/trial_registry.py
+      - adaptive_apex/research/deflated_sharpe.py
+    exercise:
+      receipt: HC.plants.power
+      passed_when: [GREEN]
+      reads: >-
+        the sealed-plant harness judges every planted cell with its own trial
+        count (the verdict rows carry effective_trials); the power receipt is
+        AMBER by construction until the harness's DRIFT pass rate meets H2's
+        named power, so this item reads FAILING until then — stated.
+    faults: []
+
+  - id: P2.2
+    category: "2 Multiple Testing and Statistical Methods"
+    item: "Keep Track of Combinations of Variables"
+    source: AHM2019
+    what_present_means: >-
+      correlated trials are clustered into an effective count before any
+      deflation, so a grid of near-identical variants is not counted as
+      independent evidence — and is not counted as one, either.
+    modules:
+      - adaptive_apex/research/trial_clustering.py
+    exercise: null
+    faults: []
+
+  - id: P2.3
+    category: "2 Multiple Testing and Statistical Methods"
+    item: "Beware the Parallel Universe Problem"
+    source: AHM2019
+    what_present_means: >-
+      the paths NOT taken are on the record — the arms the hunt allocator
+      depleted, the families the tier budget refused — so the trial count
+      includes what was abandoned, not only what was finished.
+    modules:
+      - adaptive_apex/research/trial_registry.py
+      - adaptive_apex/research/tier_budget.py
+    exercise: null
+    faults: []
+
+  # ---- 3  Sample Choice and Data ---------------------------------------------
+  - id: P3.1
+    category: "3 Sample Choice and Data"
+    item: "Define the Test Sample Ex Ante"
+    source: AHM2019
+    what_present_means: >-
+      the held-out window is reserved, dated, BEFORE the family touches the
+      series, and a figure from a window reserved after selection is not
+      forward evidence (ARCH-06 §43 G6-2: a PRE-REGISTERED window).
+    modules:
+      - adaptive_apex/research/holdout.py
+    exercise:
+      receipt: HC.plants.leak
+      passed_when: [GREEN]
+      reads: >-
+        the harness judges each (symbol, family) both honest and with the
+        holdout leaked into development; GREEN means the leak does NOT lift
+        the judged level. On 2026-09-30 it lifted 28 of 48 pairs — AMBER —
+        so this item reads FAILING on the live record (CL-58, CL-59).
+    faults: [CL-29, CL-59, CL-191]
+
+  - id: P3.2
+    category: "3 Sample Choice and Data"
+    item: "Ensure Data Quality"
+    source: AHM2019
+    what_present_means: >-
+      a series is checked for identity, staleness, gaps and revisions
+      before it is judged, by a module a running loop actually calls, and a
+      failed series parks rather than ranks.
+    modules:
+      - adaptive_apex/prospecting/sentinel.py
+      - adaptive_apex/testing/t0_parity.py
+      - adaptive_apex/data_vendors/quality_checks.py
+    exercise: null
+    faults: [CL-41]
+    note: >-
+      quality_checks.py is UNREACHED (ESTATE, 2026-10-04); sentinel.py and
+      t0_parity.py are reached. Reach of ANY named module is enough for the
+      reach leg; the unreached one is listed by the lens, not hidden.
+
+  - id: P3.3
+    category: "3 Sample Choice and Data"
+    item: "Document Choices in Data Transformations"
+    source: AHM2019
+    what_present_means: >-
+      every derived series carries its provenance — source, transformation,
+      parameters, date — on the record a reader can open, not in a session.
+    modules:
+      - adaptive_apex/series/provenance.py
+    exercise: null
+    faults: []
+    note: provenance.py is UNREACHED (ESTATE, 2026-10-04).
+
+  - id: P3.4
+    category: "3 Sample Choice and Data"
+    item: "Do Not Arbitrarily Exclude Outliers"
+    source: AHM2019
+    what_present_means: >-
+      an outlier policy exists, is written before the model, and every
+      exclusion is logged with its rule.
+    modules:
+      - adaptive_apex/research/outlier_policy.py
+    exercise: null
+    faults: [CL-97]
+    note: >-
+      no module in adaptive_apex/ names an outlier policy (ESTATE, glob over
+      *outlier* and *winsor*, 2026-10-04). ABSENT and not previously logged
+      as a fault — the first item the reference names that the fault log
+      does not.
+      DATED CORRECTION 2026-10-07 (L17 / F18): the glob was over FILE NAMES;
+      the CONTENT held three bad-data rules in three units (quality_checks
+      R50, data_integrity R6Z, measure_strategy_metrics R8MAD), none written
+      as policy. The policy is now config/outlier_policy.yaml (dated, written
+      before any model reads it) with its owner module named above — BUILT
+      IN SHADOW: nothing running imports it, so this item still reads ABSENT
+      by reach, correctly, until a consumer is wired (HALT class 7).
+
+  - id: P3.5
+    category: "3 Sample Choice and Data"
+    item: "Select Winsorization Level before Constructing the Model"
+    source: AHM2019
+    what_present_means: >-
+      where returns or features are winsorized, the level is fixed in config
+      with a date before the first trial, never tuned on the result.
+    modules:
+      - adaptive_apex/research/outlier_policy.py
+    exercise: null
+    faults: [CL-97]
+    note: >-
+      same absence as P3.4; two items, one policy to write.
+      DATED CORRECTION 2026-10-07 (L17 / F18): written — config/
+      outlier_policy.yaml bans winsorizing evaluation P&L and requires a
+      dated per-family declaration before any feature is winsorized (none
+      is today); in shadow, as P3.4.
+
+  # ---- 4  Cross-Validation ---------------------------------------------------
+  - id: P4.1
+    category: "4 Cross-Validation"
+    item: "Acknowledge Out of Sample Is Not Really Out of Sample"
+    source: AHM2019
+    what_present_means: >-
+      a candidate's forward evidence comes from a point-in-time REPLAY — the
+      paper engine run over history seeing only what was knowable at each
+      bar (prices, corporate actions, the registry as of then) — not from
+      the backtest re-labelled as out-of-sample.
+    modules:
+      - adaptive_apex/data_vendors/pit_reconstructor.py
+    exercise: null
+    faults: [CL-57, CL-58]
+    note: >-
+      THE TEACHING EXAMPLE. pit_reconstructor.py exists — point-in-time
+      adjusted closes from raw bars and dated corporate actions — and is
+      UNREACHED by any running loop (ESTATE, 2026-10-04); no replay path
+      through the paper engine exists (CL-57). A name-graded lens reads
+      PRESENT here; the reach-graded one reads ABSENT, which is what Hussain
+      asked the checker to have said.
+
+  - id: P4.2
+    category: "4 Cross-Validation"
+    item: "Recognize That Iterated Out of Sample Is Not Out of Sample"
+    source: AHM2019
+    what_present_means: >-
+      the holdout is opened a counted number of times per family, the count
+      is on the record, and a walk-forward inside development is what
+      answers "does it hold" before the holdout is touched at all.
+    modules:
+      - adaptive_apex/research/walk_forward.py
+      - adaptive_apex/research/holdout.py
+    exercise:
+      receipt: HC.plants.leak
+      passed_when: [GREEN]
+      reads: as P3.1 — the same harness, the same leaked-holdout pairs.
+    faults: [CL-25, CL-26, CL-59]
+
+  - id: P4.3
+    category: "4 Cross-Validation"
+    item: "Do Not Ignore Trading Costs and Fees"
+    source: AHM2019
+    what_present_means: >-
+      every figure is net of a dated, venue-specific schedule resolved from
+      one registry (no default, no nearest match, no silent zero), and the
+      registry is measured against what the venue actually charges.
+    modules:
+      - adaptive_apex/execution/cost_registry.py
+      - adaptive_apex/research/backtest_costs.py
+    exercise:
+      receipt: cost.drift
+      passed_when: [GREEN]
+      reads: >-
+        the daily venue_fees loop resolves what Kraken and IBKR actually
+        charge against the registry as of the measurement day; GREEN is
+        EQUAL, AMBER is DRIFT or ABSENT, SKIPPED when nothing was measured.
+        A measurement against the venue is a falsifier, which is what an
+        exercise is for.
+    faults: [CL-14]
+
+  # ---- 5  Model Dynamics -----------------------------------------------------
+  - id: P5.1
+    category: "5 Model Dynamics"
+    item: "Be Aware of Structural Changes"
+    source: AHM2019
+    what_present_means: >-
+      a regime estimate is fitted and read by the judge, a family's decay
+      is measured on forward data, and the regime door can come out more
+      than one way on planted cells.
+    modules:
+      - adaptive_apex/research/regime_fit.py
+      - adaptive_apex/research/family_fade.py
+      - adaptive_apex/contracts/regime.py
+    exercise:
+      receipt: HC.plants.doors
+      passed_when: [GREEN]
+      reads: >-
+        AMBER names a DEAD DOOR — one state across every planted cell. On
+        the 2026-09-30 seed regime_lag read PASSED on every cell, which is a
+        door that does not discriminate; this item reads FAILING until a
+        planted cell fails it.
+    faults: []
+    note: regime_fit.py is UNREACHED (ESTATE, 2026-10-04); family_fade.py is reached.
+
+  - id: P5.2
+    category: "5 Model Dynamics"
+    item: "regime-conditioned entry route"
+    source: ESTATE
+    what_present_means: >-
+      a strategy's entry conditioned on the estimated regime — AHM's
+      category 5 applied as a route, named by this estate, not by the paper.
+    modules: []
+    exercise: null
+    faults: []
+    ruled_absent:
+      addendum: 534
+      ruling: "R4 (CL-42): the regime-conditioned and re-entry routes stay shut until forward evidence exists"
+      ruled_on: 2026-10-03
+      reopens_when: forward evidence exists for a regime-conditioned strategy on the paper book
+
+  - id: P5.3
+    category: "5 Model Dynamics"
+    item: "re-entry route"
+    source: ESTATE
+    what_present_means: re-entry after a stop or a kill, as a counted route.
+    modules: []
+    exercise: null
+    faults: []
+    ruled_absent:
+      addendum: 534
+      ruling: "R4 (CL-42): the regime-conditioned and re-entry routes stay shut until forward evidence exists"
+      ruled_on: 2026-10-03
+      reopens_when: forward evidence exists for a re-entry on the paper book
+
+  # ---- 6  Model Complexity ---------------------------------------------------
+  - id: P6.1
+    category: "6 Model Complexity"
+    item: "Beware the Curse of Dimensionality"
+    source: AHM2019
+    what_present_means: >-
+      a candidate's parameter count is bounded against its observation
+      count, and the parameter-plateau door can fail a planted cell whose
+      plateau is a spike.
+    modules:
+      - adaptive_apex/research/trial_clustering.py
+    exercise:
+      receipt: HC.plants.doors
+      passed_when: [GREEN]
+      reads: as P5.1 — the dead-door reading covers parameter_plateau too.
+    faults: []
+
+  - id: P6.2
+    category: "6 Model Complexity"
+    item: "Pursue Simplicity and Regularization"
+    source: AHM2019
+    what_present_means: >-
+      the search space per theme is bounded in code — addendum 534 R3 rules
+      TWO variants per theme per instrument, a third only by a dated ruling
+      — and a module refuses the third.
+    modules:
+      - adaptive_apex/research/theme_variants.py
+    exercise: null
+    faults: [CL-44, CL-98]
+    note: >-
+      ruled 2026-10-03 (addendum 534, R3) and nothing enforces it yet: the
+      present grids of 9-12 points are retired by ruling, not by code. ABSENT
+      until the bound is a module a loop calls.
+      DATED NOTE 2026-10-13 (F13, CL-98's fold): the sentence above was true
+      when written and is no longer — F04 (addendum 694) built
+      theme_variants.py, whose loader refuses a third variant without a dated
+      ruling naming what it tests, and the creation loop calls it at every
+      cell (scripts/loop_background.py f04_gate). The module is named here so
+      the lens grades reach; the item stays UNEXERCISED until a planted third
+      variant is refused on the harness ledger. The grid clause is met by
+      construction (R-F04-7: no production path selects over a grid).
+
+  - id: P6.3
+    category: "6 Model Complexity"
+    item: "Seek Interpretable Machine Learning"
+    source: AHM2019
+    what_present_means: >-
+      each family's mechanism is stated in words a reader can falsify, and
+      the judge's family-fade block reads it.
+    modules:
+      - adaptive_apex/research/family_mechanism.py
+    exercise: null
+    faults: [CL-34]
+    note: family_mechanism.py is UNREACHED (ESTATE, 2026-10-04) — see P1.1.
+
+  # ---- 7  Research Culture ---------------------------------------------------
+  - id: P7.1
+    category: "7 Research Culture"
+    item: "Establish a Research Culture That Rewards Quality"
+    source: AHM2019
+    what_present_means: >-
+      a proposal is accepted on three independent legs that agree (R-24 (c),
+      addendum 549), never on one source and one simulation.
+    modules: []
+    exercise: null
+    faults: []
+    not_gradeable:
+      reason: >-
+        a process, not a mechanism a loop reaches. The evidence lives in
+        tools/r24_conformance.py and tests/test_r24_proposal_legs.py (a
+        research note needs a graded source, an own measurement, a
+        simulation and an Agreement line; the non-conforming count may only
+        fall). Listed by the lens, never graded.
+
+  - id: P7.2
+    category: "7 Research Culture"
+    item: "Be Careful with Delegated Research"
+    source: AHM2019
+    what_present_means: >-
+      a figure proposed by a delegate — a session, a tool, a vendor — carries
+      its provenance in the same breath (R1, 2026-08-05) and a defect claim
+      its file and quote (R4, addendum 408).
+    modules: []
+    exercise: null
+    faults: []
+    not_gradeable:
+      reason: >-
+        a process rule on the ledger (R1, R4). The nearest mechanical
+        reading is HC.blank_field (a figure with no basis) which grades
+        fields, not research. Listed, never graded.
+
+  # ---------------------------------------------------------------------------
+  # Bailey, Borwein, Lopez de Prado & Zhu — what AHM cites for the arithmetic
+  # ---------------------------------------------------------------------------
+  - id: B1.1
+    category: "B Backtest overfitting"
+    item: "Minimum Backtest Length"
+    source: BBLZ2014
+    what_present_means: >-
+      before a figure is read, the backtest's length in years is checked
+      against the number of trials N that produced it: MinBTL is bounded
+      above by 2 ln(N) / E[max SR]^2 (BBLZ 2014, the bound; the exact form
+      uses the expected maximum of N standard normals), so a target Sharpe
+      found among N trials on fewer years than that is expected from noise.
+    modules:
+      - adaptive_apex/research/trial_registry.py
+      - adaptive_apex/research/deflated_sharpe.py
+    exercise: null
+    faults: []
+    note: >-
+      the deflated Sharpe carries N; nothing computes MinBTL itself or
+      refuses a figure on it. Reached-and-unexercised is the honest reading.
+
+  - id: B1.2
+    category: "B Backtest overfitting"
+    item: "Probability of Backtest Overfitting (CSCV)"
+    source: BBLZ2017
+    what_present_means: >-
+      the probability that the in-sample best configuration underperforms
+      the median out of sample is computed by combinatorially symmetric
+      cross-validation over the trials, and published beside the figure.
+    modules:
+      - adaptive_apex/research/pbo.py
+    exercise: null
+    faults: []
+    note: >-
+      adaptive_apex/research/pbo.py computes PBO by CSCV (S=16, the paper's
+      own parameter) and is REACHED (ESTATE, 2026-10-04). The first draft of
+      this file wrote it ABSENT from a glob that missed the module — the
+      inventory rule's own failure mode, caught by the validation run the
+      same hour, corrected in place before commit. Nothing plants a
+      selection the PBO should flag: UNEXERCISED is the reading.
+
+  # ---------------------------------------------------------------------------
+  # Operations — alerting, from a practitioner reference (grade B)
+  # ---------------------------------------------------------------------------
+  - id: O1.1
+    category: "O Operations"
+    item: "Alert on symptoms, and monitor the monitoring"
+    source: SRE2016
+    what_present_means: >-
+      the estate's conditions reach the operator without his next look —
+      one delivery layer, every decision recorded before sending — and a
+      dead-man alarm fires when the notifier itself stops.
+    modules:
+      - adaptive_apex/alerts/telegram.py
+      - adaptive_apex/alerts/rules.py
+    exercise:
+      receipt: WATCH.alerts_notifier
+      passed_when: [GREEN]
+      reads: >-
+        the health watcher's dead-man alarm on the notifier daemon. Built
+        2026-10-03 (addendum 550) and UNCONFIGURED until Hussain creates the
+        bot — nothing delivered yet, by construction — so this item reads
+        FAILING or UNEXERCISED on the live record until it does.
+    faults: [CL-89]
+
+  - id: O1.2
+    category: "O Operations"
+    item: "WhatsApp delivery"
+    source: ESTATE
+    what_present_means: a second delivery channel beside Telegram.
+    modules: []
+    exercise: null
+    faults: [CL-89]
+    ruled_absent:
+      addendum: 550
+      ruling: "(5) WhatsApp — RETIRED (Hussain, 2026-10-03: \"lets just keep it to telegram\"). Not built, not stubbed."
+      ruled_on: 2026-10-03
+      reopens_when: a dated ruling re-opens it; none is expected
+
+# ---------------------------------------------------------------------------
+# The reference's own limits, stated here so the lens does not overclaim.
+# ---------------------------------------------------------------------------
+limits:
+  - >-
+    The ceiling is the reference, not the lens (research note §7): seven of
+    the seventeen logged design absences — the SHAPE of the search space
+    (theme taxonomy, theme reachability, shapes per theme, presence
+    granularity, the hold/premium route, the bucket verdict, the hunt;
+    CL-32, 33, 44 in part, 46, 74, 75, 77) — are named by no protocol in the
+    finance literature. They are the estate's own inventions and stay
+    human-only until a human names them; this file cannot be extended to
+    cover them by writing them in, because an item the estate wrote for
+    itself is the estate's own spec again.
+  - >-
+    The faults: column is a hand mapping and is the PROPOSAL'S claim about
+    what the lens would have said; the nightly reading is the evidence, and
+    a disagreement between the two is a finding against the mapping.
+  - >-
+    Exercises are named only where a mechanism already plants a truth or
+    measures against the world. Thirteen gradeable items carry exercise:
+    null on this date (counted by the validation run, not by hand); the lens
+    prints them as the planter backlog, and I38c builds four.

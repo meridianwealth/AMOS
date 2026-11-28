@@ -1,0 +1,57 @@
+{
+ "checks_run": 1535,
+ "detail": {
+  "F1": {
+   "held": 50,
+   "of": 300
+  },
+  "F10": {
+   "held": 0,
+   "of": 202
+  },
+  "F2": {
+   "held": 300,
+   "of": 300
+  },
+  "F3": {
+   "held": 2,
+   "of": 2
+  },
+  "F4": {
+   "held": 41,
+   "of": 232
+  },
+  "F5": {
+   "held": 195,
+   "of": 195
+  },
+  "F6": {
+   "held": 1,
+   "of": 1
+  },
+  "F7": {
+   "held": 3,
+   "of": 3
+  },
+  "F9": {
+   "held": 300,
+   "of": 300
+  }
+ },
+ "overall": "RED",
+ "plant": "any_row_suffices",
+ "prereg_sha1": "1adb863d09fbf2226f7da8f14706c5d2e62b06f3",
+ "seed": 20261022,
+ "verdicts": {
+  "F1": "RED",
+  "F10": "RED",
+  "F2": "GREEN",
+  "F3": "GREEN",
+  "F4": "RED",
+  "F5": "GREEN",
+  "F6": "GREEN",
+  "F7": "GREEN",
+  "F9": "GREEN"
+ },
+ "worlds": 300
+}

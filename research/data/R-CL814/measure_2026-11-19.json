@@ -1,0 +1,551 @@
+{
+ "by_venue": {
+  "ibkr": 48,
+  "kraken": 1
+ },
+ "g_would_hold": 47,
+ "h_legacy_rows": 49,
+ "instruments_with_measured_spread": [
+  "BTCUSD",
+  "CHFZAR",
+  "EURUSD"
+ ],
+ "pool": 49,
+ "rows": [
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "AMD.US"
+   ],
+   "strategy_id": "S-BG-0238",
+   "unmeasured_spread": [
+    "AMD.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "AMD.US"
+   ],
+   "strategy_id": "S-BG-0239",
+   "unmeasured_spread": [
+    "AMD.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "ISUS"
+   ],
+   "strategy_id": "BH-ISUS-001",
+   "unmeasured_spread": [
+    "ISUS"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "CHFSGD.FOREX"
+   ],
+   "strategy_id": "S-BG-7669",
+   "unmeasured_spread": [
+    "CHFSGD.FOREX"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "CHFZAR.FOREX"
+   ],
+   "strategy_id": "S-BG-7685",
+   "unmeasured_spread": [],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "MXNZAR.FOREX"
+   ],
+   "strategy_id": "S-BG-7900",
+   "unmeasured_spread": [
+    "MXNZAR.FOREX"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "MXNZAR.FOREX"
+   ],
+   "strategy_id": "S-BG-7903",
+   "unmeasured_spread": [
+    "MXNZAR.FOREX"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "ABBN.SW"
+   ],
+   "strategy_id": "S-BG-8878",
+   "unmeasured_spread": [
+    "ABBN.SW"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "009150.KO"
+   ],
+   "strategy_id": "S-BG-10385",
+   "unmeasured_spread": [
+    "009150.KO"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "AIQUY.US"
+   ],
+   "strategy_id": "S-BG-10696",
+   "unmeasured_spread": [
+    "AIQUY.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "ATEYY.US"
+   ],
+   "strategy_id": "S-BG-10924",
+   "unmeasured_spread": [
+    "ATEYY.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "CHRW.US"
+   ],
+   "strategy_id": "S-BG-11265",
+   "unmeasured_spread": [
+    "CHRW.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "DPLM.LSE"
+   ],
+   "strategy_id": "S-BG-12567",
+   "unmeasured_spread": [
+    "DPLM.LSE"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "MCK.US"
+   ],
+   "strategy_id": "S-BG-14325",
+   "unmeasured_spread": [
+    "MCK.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "PSO.US"
+   ],
+   "strategy_id": "S-BG-15164",
+   "unmeasured_spread": [
+    "PSO.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "LRCX.US"
+   ],
+   "strategy_id": "HOLD-LRCX.US-1d",
+   "unmeasured_spread": [
+    "LRCX.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "AAPL.US"
+   ],
+   "strategy_id": "HOLD-AAPL.US-1d",
+   "unmeasured_spread": [
+    "AAPL.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "MSFT.US"
+   ],
+   "strategy_id": "HOLD-MSFT.US-1d",
+   "unmeasured_spread": [
+    "MSFT.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "AVGO.US"
+   ],
+   "strategy_id": "HOLD-AVGO.US-1d",
+   "unmeasured_spread": [
+    "AVGO.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "BTC-USD.CC"
+   ],
+   "strategy_id": "HOLD-BTC-USD.CC-1d",
+   "unmeasured_spread": [],
+   "venue": "kraken"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "COST.US"
+   ],
+   "strategy_id": "HOLD-COST.US-1d",
+   "unmeasured_spread": [
+    "COST.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "TJX.US"
+   ],
+   "strategy_id": "HOLD-TJX.US-1d",
+   "unmeasured_spread": [
+    "TJX.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "LIN.US"
+   ],
+   "strategy_id": "HOLD-LIN.US-1d",
+   "unmeasured_spread": [
+    "LIN.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "CAT.US"
+   ],
+   "strategy_id": "HOLD-CAT.US-1d",
+   "unmeasured_spread": [
+    "CAT.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "DE.US"
+   ],
+   "strategy_id": "HOLD-DE.US-1d",
+   "unmeasured_spread": [
+    "DE.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "005930.KO"
+   ],
+   "strategy_id": "HOLD-005930.KO-1d",
+   "unmeasured_spread": [
+    "005930.KO"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "1308.HK"
+   ],
+   "strategy_id": "HOLD-1308.HK-1d",
+   "unmeasured_spread": [
+    "1308.HK"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "ADI.US"
+   ],
+   "strategy_id": "HOLD-ADI.US-1d",
+   "unmeasured_spread": [
+    "ADI.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "AI.PA"
+   ],
+   "strategy_id": "HOLD-AI.PA-1d",
+   "unmeasured_spread": [
+    "AI.PA"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "ASML.AS"
+   ],
+   "strategy_id": "HOLD-ASML.AS-1d",
+   "unmeasured_spread": [
+    "ASML.AS"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "AZO.US"
+   ],
+   "strategy_id": "HOLD-AZO.US-1d",
+   "unmeasured_spread": [
+    "AZO.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "BHP.AU"
+   ],
+   "strategy_id": "HOLD-BHP.AU-1d",
+   "unmeasured_spread": [
+    "BHP.AU"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "CAH.US"
+   ],
+   "strategy_id": "HOLD-CAH.US-1d",
+   "unmeasured_spread": [
+    "CAH.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "COR.US"
+   ],
+   "strategy_id": "HOLD-COR.US-1d",
+   "unmeasured_spread": [
+    "COR.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "CTAS.US"
+   ],
+   "strategy_id": "HOLD-CTAS.US-1d",
+   "unmeasured_spread": [
+    "CTAS.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "DOL.TO"
+   ],
+   "strategy_id": "HOLD-DOL.TO-1d",
+   "unmeasured_spread": [
+    "DOL.TO"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "DPLM.LSE"
+   ],
+   "strategy_id": "HOLD-DPLM.LSE-1d",
+   "unmeasured_spread": [
+    "DPLM.LSE"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "EXPD.US"
+   ],
+   "strategy_id": "HOLD-EXPD.US-1d",
+   "unmeasured_spread": [
+    "EXPD.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "FAST.US"
+   ],
+   "strategy_id": "HOLD-FAST.US-1d",
+   "unmeasured_spread": [
+    "FAST.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "GWW.US"
+   ],
+   "strategy_id": "HOLD-GWW.US-1d",
+   "unmeasured_spread": [
+    "GWW.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "IMO.TO"
+   ],
+   "strategy_id": "HOLD-IMO.TO-1d",
+   "unmeasured_spread": [
+    "IMO.TO"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "ORLY.US"
+   ],
+   "strategy_id": "HOLD-ORLY.US-1d",
+   "unmeasured_spread": [
+    "ORLY.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "PME.AU"
+   ],
+   "strategy_id": "HOLD-PME.AU-1d",
+   "unmeasured_spread": [
+    "PME.AU"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "RSG.US"
+   ],
+   "strategy_id": "HOLD-RSG.US-1d",
+   "unmeasured_spread": [
+    "RSG.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "SCCO.US"
+   ],
+   "strategy_id": "HOLD-SCCO.US-1d",
+   "unmeasured_spread": [
+    "SCCO.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "STN.TO"
+   ],
+   "strategy_id": "HOLD-STN.TO-1d",
+   "unmeasured_spread": [
+    "STN.TO"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "TIH.TO"
+   ],
+   "strategy_id": "HOLD-TIH.TO-1d",
+   "unmeasured_spread": [
+    "TIH.TO"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "TT.US"
+   ],
+   "strategy_id": "HOLD-TT.US-1d",
+   "unmeasured_spread": [
+    "TT.US"
+   ],
+   "venue": "ibkr"
+  },
+  {
+   "judged_at": "legacy_decision_close",
+   "members": [
+    "WM.US"
+   ],
+   "strategy_id": "HOLD-WM.US-1d",
+   "unmeasured_spread": [
+    "WM.US"
+   ],
+   "venue": "ibkr"
+  }
+ ]
+}

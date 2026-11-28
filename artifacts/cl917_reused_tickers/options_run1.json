@@ -1,0 +1,671 @@
+{
+ "departed_not_member_again": 355,
+ "reused_by_rule": [
+  "ADT",
+  "ALTR",
+  "APC",
+  "BEAM",
+  "BTU",
+  "CA",
+  "CAM",
+  "DNB",
+  "DO",
+  "DTV",
+  "DV",
+  "EMC",
+  "FRX",
+  "INFO",
+  "LIFE",
+  "LLL",
+  "MI",
+  "MMI",
+  "MNK",
+  "MON",
+  "NE",
+  "NSM",
+  "PCL",
+  "PCS",
+  "PGN",
+  "PLL",
+  "POM",
+  "S",
+  "SAI",
+  "SE",
+  "SHLD",
+  "SLE",
+  "SPLS",
+  "STI",
+  "TE",
+  "WFR"
+ ],
+ "hole_days": 30,
+ "A1_reused_inside_one_file": {
+  "NVLS": {
+   "removed": "2012-06-05",
+   "hole_from": "2012-06-04",
+   "hole_to": "2015-06-17",
+   "bars_after": 530
+  },
+  "WIN": {
+   "removed": "2015-04-07",
+   "hole_from": "2019-06-28",
+   "hole_to": "2020-03-20",
+   "bars_after": 6
+  },
+  "NFX": {
+   "removed": "2019-02-15",
+   "hole_from": "2019-12-13",
+   "hole_to": "2026-07-07",
+   "bars_after": 34
+  }
+ },
+ "A2_D1_reused_in_roster_by_start": {
+  "2014-01-02": {
+   "roster": 502,
+   "reused_in_roster": [
+    "ADT",
+    "ALTR",
+    "APC",
+    "BEAM",
+    "BTU",
+    "CA",
+    "CAM",
+    "DNB",
+    "DO",
+    "DTV",
+    "EMC",
+    "FRX",
+    "LIFE",
+    "LLL",
+    "MON",
+    "NE",
+    "PCL",
+    "PLL",
+    "POM",
+    "SE",
+    "SPLS",
+    "STI",
+    "TE"
+   ],
+   "of_which_long_enough_to_load": [
+    "ADT",
+    "ALTR",
+    "BEAM",
+    "BTU",
+    "CA",
+    "DNB",
+    "DO",
+    "DTV",
+    "EMC",
+    "MON",
+    "NE",
+    "PCL",
+    "PLL",
+    "SE",
+    "STI",
+    "TE"
+   ]
+  },
+  "2016-01-04": {
+   "roster": 506,
+   "reused_in_roster": [
+    "ADT",
+    "APC",
+    "CA",
+    "CAM",
+    "DNB",
+    "DO",
+    "EMC",
+    "LLL",
+    "MNK",
+    "MON",
+    "PCL",
+    "POM",
+    "SE",
+    "SPLS",
+    "STI",
+    "TE"
+   ],
+   "of_which_long_enough_to_load": [
+    "ADT",
+    "CA",
+    "DNB",
+    "DO",
+    "EMC",
+    "MON",
+    "PCL",
+    "SE",
+    "STI",
+    "TE"
+   ]
+  },
+  "2018-01-02": {
+   "roster": 505,
+   "reused_in_roster": [
+    "APC",
+    "CA",
+    "INFO",
+    "LLL",
+    "MON",
+    "STI"
+   ],
+   "of_which_long_enough_to_load": [
+    "CA",
+    "INFO",
+    "MON",
+    "STI"
+   ]
+  },
+  "2020-01-02": {
+   "roster": 505,
+   "reused_in_roster": [
+    "INFO"
+   ],
+   "of_which_long_enough_to_load": [
+    "INFO"
+   ]
+  },
+  "2019-01-02": {
+   "roster": 505,
+   "reused_in_roster": [
+    "APC",
+    "INFO",
+    "LLL",
+    "STI"
+   ],
+   "of_which_long_enough_to_load": [
+    "INFO",
+    "STI"
+   ]
+  },
+  "2021-01-04": {
+   "roster": 505,
+   "reused_in_roster": [
+    "INFO"
+   ],
+   "of_which_long_enough_to_load": [
+    "INFO"
+   ]
+  },
+  "2022-01-03": {
+   "roster": 505,
+   "reused_in_roster": [
+    "INFO"
+   ],
+   "of_which_long_enough_to_load": [
+    "INFO"
+   ]
+  },
+  "2023-01-03": {
+   "roster": 503,
+   "reused_in_roster": [],
+   "of_which_long_enough_to_load": []
+  },
+  "2024-01-02": {
+   "roster": 503,
+   "reused_in_roster": [],
+   "of_which_long_enough_to_load": []
+  },
+  "2025-01-02": {
+   "roster": 503,
+   "reused_in_roster": [],
+   "of_which_long_enough_to_load": []
+  },
+  "2026-01-02": {
+   "roster": 503,
+   "reused_in_roster": [],
+   "of_which_long_enough_to_load": []
+  }
+ },
+ "C1_cut_at_removal": {
+  "departed_in_pit_as_measured": {
+   "2014-01-02": 40,
+   "2016-01-04": 42,
+   "2018-01-02": 39,
+   "2020-01-02": 36
+  },
+  "departed_in_pit_cut": {
+   "2014-01-02": 79,
+   "2016-01-04": 84,
+   "2018-01-02": 81,
+   "2020-01-02": 77
+  },
+  "pit_names_as_measured": {
+   "2014-01-02": 476,
+   "2016-01-04": 486,
+   "2018-01-02": 497,
+   "2020-01-02": 502
+  },
+  "pit_names_cut": {
+   "2014-01-02": 472,
+   "2016-01-04": 484,
+   "2018-01-02": 496,
+   "2020-01-02": 502
+  },
+  "AS_MEASURED": {
+   "stretch_reversion": {
+    "PIT": 0.20416110223551265,
+    "NOW": 0.2648455406124454,
+    "NOW_minus_PIT": 0.06068443837693277,
+    "ALIVE_minus_PIT": 0.014866034415994767,
+    "H1": "NOT MATERIAL"
+   },
+   "breakout": {
+    "PIT": 0.07428714929417413,
+    "NOW": 0.20176446346998173,
+    "NOW_minus_PIT": 0.1274773141758076,
+    "ALIVE_minus_PIT": 0.04134755988346647,
+    "H1": "NOT MATERIAL"
+   },
+   "ma_cross": {
+    "PIT": 0.17068351752371125,
+    "NOW": 0.3146285655580513,
+    "NOW_minus_PIT": 0.14394504803434005,
+    "ALIVE_minus_PIT": 0.05201338373420292,
+    "H1": "NOT MATERIAL"
+   },
+   "rsi_reversion": {
+    "PIT": 0.3280854735260892,
+    "NOW": 0.405625284131674,
+    "NOW_minus_PIT": 0.07753981060558479,
+    "ALIVE_minus_PIT": 0.022517434450209206,
+    "H1": "NOT MATERIAL"
+   },
+   "ma_crossover": {
+    "PIT": 0.17433577728285415,
+    "NOW": 0.31336694037283813,
+    "NOW_minus_PIT": 0.13903116308998398,
+    "ALIVE_minus_PIT": 0.0529859071892432,
+    "H1": "NOT MATERIAL"
+   },
+   "ts_momentum": {
+    "PIT": 0.15363479941135597,
+    "NOW": 0.30350592662985026,
+    "NOW_minus_PIT": 0.1498711272184943,
+    "ALIVE_minus_PIT": 0.05188063084866443,
+    "H1": "NOT MATERIAL"
+   }
+  },
+  "CUT": {
+   "stretch_reversion": {
+    "PIT": 0.18430887239380428,
+    "NOW": 0.2648455406124454,
+    "NOW_minus_PIT": 0.08053666821864114,
+    "ALIVE_minus_PIT": 0.0687785894855763,
+    "H1": "NOT MATERIAL"
+   },
+   "breakout": {
+    "PIT": 0.031826922320609956,
+    "NOW": 0.20176446346998173,
+    "NOW_minus_PIT": 0.16993754114937176,
+    "ALIVE_minus_PIT": 0.12661293819856115,
+    "H1": "MATERIAL"
+   },
+   "ma_cross": {
+    "PIT": 0.12290290066468171,
+    "NOW": 0.3146285655580513,
+    "NOW_minus_PIT": 0.1917256648933696,
+    "ALIVE_minus_PIT": 0.14135996072935694,
+    "H1": "MATERIAL"
+   },
+   "rsi_reversion": {
+    "PIT": 0.28746567635174963,
+    "NOW": 0.405625284131674,
+    "NOW_minus_PIT": 0.11815960777992435,
+    "ALIVE_minus_PIT": 0.10515929018270004,
+    "H1": "MATERIAL"
+   },
+   "ma_crossover": {
+    "PIT": 0.13547796527448602,
+    "NOW": 0.31336694037283813,
+    "NOW_minus_PIT": 0.1778889750983521,
+    "ALIVE_minus_PIT": 0.12930537659306712,
+    "H1": "MATERIAL"
+   },
+   "ts_momentum": {
+    "PIT": 0.11542534129907495,
+    "NOW": 0.30350592662985026,
+    "NOW_minus_PIT": 0.18808058533077532,
+    "ALIVE_minus_PIT": 0.13765374658664448,
+    "H1": "MATERIAL"
+   }
+  },
+  "moves": {
+   "stretch_reversion": {
+    "PIT": -0.01985222984170837,
+    "NOW_minus_PIT": 0.01985222984170837,
+    "H1": "NOT MATERIAL -> NOT MATERIAL"
+   },
+   "breakout": {
+    "PIT": -0.04246022697356417,
+    "NOW_minus_PIT": 0.042460226973564164,
+    "H1": "NOT MATERIAL -> MATERIAL"
+   },
+   "ma_cross": {
+    "PIT": -0.04778061685902954,
+    "NOW_minus_PIT": 0.04778061685902954,
+    "H1": "NOT MATERIAL -> MATERIAL"
+   },
+   "rsi_reversion": {
+    "PIT": -0.040619797174339556,
+    "NOW_minus_PIT": 0.040619797174339556,
+    "H1": "NOT MATERIAL -> MATERIAL"
+   },
+   "ma_crossover": {
+    "PIT": -0.03885781200836813,
+    "NOW_minus_PIT": 0.03885781200836813,
+    "H1": "NOT MATERIAL -> MATERIAL"
+   },
+   "ts_momentum": {
+    "PIT": -0.03820945811228102,
+    "NOW_minus_PIT": 0.03820945811228102,
+    "H1": "NOT MATERIAL -> MATERIAL"
+   }
+  }
+ },
+ "B1_vendor_delisted_code": {
+  "ADT": {
+   "removed": "2016-05-03",
+   "ADT_old": {
+    "bars": 900,
+    "first": "2012-10-01",
+    "last": "2016-04-29",
+    "ends_by_removal": true
+   }
+  },
+  "ALTR": {
+   "removed": "2015-12-29",
+   "ALTR_old": {
+    "bars": 1506,
+    "first": "2010-01-04",
+    "last": "2015-12-24",
+    "ends_by_removal": true
+   }
+  },
+  "APC": {
+   "removed": "2019-08-09",
+   "APC_old": {
+    "bars": 2416,
+    "first": "2010-01-04",
+    "last": "2019-08-08",
+    "ends_by_removal": true
+   }
+  },
+  "BEAM": {
+   "removed": "2014-05-01",
+   "BEAM_old": {
+    "bars": 646,
+    "first": "2011-10-04",
+    "last": "2014-04-30",
+    "ends_by_removal": true
+   }
+  },
+  "BTU": {
+   "removed": "2014-09-20",
+   "BTU_old": {
+    "bars": 1579,
+    "first": "2010-01-04",
+    "last": "2016-04-12",
+    "ends_by_removal": false
+   }
+  },
+  "CA": {
+   "removed": "2018-11-06",
+   "CA_old": {
+    "bars": 2227,
+    "first": "2010-01-04",
+    "last": "2018-11-05",
+    "ends_by_removal": true
+   }
+  },
+  "CAM": {
+   "removed": "2016-04-04",
+   "CAM_old": {
+    "bars": 1572,
+    "first": "2010-01-04",
+    "last": "2016-04-01",
+    "ends_by_removal": true
+   }
+  },
+  "DNB": {
+   "removed": "2017-04-05",
+   "DNB_old": {
+    "bars": 2290,
+    "first": "2010-01-04",
+    "last": "2019-02-07",
+    "ends_by_removal": false
+   }
+  },
+  "DO": {
+   "removed": "2016-09-30",
+   "DO_old": {
+    "bars": 2593,
+    "first": "2010-01-04",
+    "last": "2020-04-29",
+    "ends_by_removal": false
+   }
+  },
+  "DTV": {
+   "removed": "2015-07-29",
+   "DTV_old": {
+    "bars": 1399,
+    "first": "2010-01-04",
+    "last": "2015-07-24",
+    "ends_by_removal": true
+   }
+  },
+  "DV": {
+   "removed": "2012-10-01",
+   "DV_old": {
+    "bars": 1972,
+    "first": "2011-03-31",
+    "last": "2020-10-08",
+    "ends_by_removal": false
+   }
+  },
+  "EMC": {
+   "removed": "2016-09-08",
+   "EMC_old": {
+    "bars": 1681,
+    "first": "2010-01-04",
+    "last": "2016-09-06",
+    "ends_by_removal": true
+   }
+  },
+  "FRX": {
+   "removed": "2014-07-01",
+   "FRX_old": {
+    "bars": 1130,
+    "first": "2010-01-04",
+    "last": "2014-06-30",
+    "ends_by_removal": true
+   }
+  },
+  "INFO": {
+   "removed": "2022-03-02",
+   "INFO_old": {
+    "error": "VendorNotFoundError: not found (404) calling https://eodhd.com/api/eod/INFO_old.U"
+   }
+  },
+  "LIFE": {
+   "removed": "2014-01-24",
+   "LIFE_old": {
+    "bars": 0
+   }
+  },
+  "LLL": {
+   "removed": "2019-07-01",
+   "LLL_old": {
+    "bars": 2388,
+    "first": "2010-01-04",
+    "last": "2019-06-28",
+    "ends_by_removal": true
+   }
+  },
+  "MI": {
+   "removed": "2011-07-05",
+   "MI_old": {
+    "error": "VendorNotFoundError: not found (404) calling https://eodhd.com/api/eod/MI_old.US"
+   }
+  },
+  "MMI": {
+   "removed": "2012-05-21",
+   "MMI_old": {
+    "bars": 356,
+    "first": "2010-12-22",
+    "last": "2012-05-21",
+    "ends_by_removal": true
+   }
+  },
+  "MNK": {
+   "removed": "2017-07-26",
+   "MNK_old": {
+    "bars": 1836,
+    "first": "2013-06-24",
+    "last": "2020-10-12",
+    "ends_by_removal": false
+   }
+  },
+  "MON": {
+   "removed": "2018-06-07",
+   "MON_old": {
+    "bars": 2121,
+    "first": "2010-01-04",
+    "last": "2018-06-06",
+    "ends_by_removal": true
+   }
+  },
+  "NE": {
+   "removed": "2015-07-20",
+   "NE_old": {
+    "bars": 2716,
+    "first": "2010-01-04",
+    "last": "2020-10-22",
+    "ends_by_removal": false
+   }
+  },
+  "NSM": {
+   "removed": "2011-09-23",
+   "NSM_old": {
+    "bars": 436,
+    "first": "2010-01-04",
+    "last": "2011-09-23",
+    "ends_by_removal": true
+   }
+  },
+  "PCL": {
+   "removed": "2016-02-22",
+   "PCL_old": {
+    "bars": 1543,
+    "first": "2010-01-04",
+    "last": "2016-02-19",
+    "ends_by_removal": true
+   }
+  },
+  "PCS": {
+   "removed": "2013-04-30",
+   "PCS_old": {
+    "bars": 0
+   }
+  },
+  "PGN": {
+   "removed": "2012-07-02",
+   "PGN_old": {
+    "bars": 630,
+    "first": "2010-01-04",
+    "last": "2012-07-02",
+    "ends_by_removal": true
+   }
+  },
+  "PLL": {
+   "removed": "2015-08-28",
+   "PLL_old": {
+    "bars": 1424,
+    "first": "2010-01-04",
+    "last": "2015-08-28",
+    "ends_by_removal": true
+   }
+  },
+  "POM": {
+   "removed": "2016-03-30",
+   "POM_old": {
+    "bars": 1566,
+    "first": "2010-01-04",
+    "last": "2016-03-23",
+    "ends_by_removal": true
+   }
+  },
+  "S": {
+   "removed": "2013-07-08",
+   "S_old": {
+    "bars": 2365,
+    "first": "2010-01-04",
+    "last": "2019-05-28",
+    "ends_by_removal": false
+   }
+  },
+  "SAI": {
+   "removed": "2013-09-20",
+   "SAI_old": {
+    "bars": 0
+   }
+  },
+  "SE": {
+   "removed": "2017-02-28",
+   "SE_old": {
+    "bars": 1799,
+    "first": "2010-01-04",
+    "last": "2017-02-24",
+    "ends_by_removal": true
+   }
+  },
+  "SHLD": {
+   "removed": "2012-09-05",
+   "SHLD_old": {
+    "bars": 2218,
+    "first": "2010-01-04",
+    "last": "2018-10-23",
+    "ends_by_removal": false
+   }
+  },
+  "SLE": {
+   "removed": "2012-06-29",
+   "SLE_old": {
+    "bars": 0
+   }
+  },
+  "SPLS": {
+   "removed": "2017-09-18",
+   "SPLS_old": {
+    "bars": 1937,
+    "first": "2010-01-04",
+    "last": "2017-09-12",
+    "ends_by_removal": true
+   }
+  },
+  "STI": {
+   "removed": "2019-12-09",
+   "STI_old": {
+    "bars": 2500,
+    "first": "2010-01-04",
+    "last": "2019-12-06",
+    "ends_by_removal": true
+   }
+  },
+  "TE": {
+   "removed": "2016-07-01",
+   "TE_old": {
+    "bars": 0
+   }
+  },
+  "WFR": {
+   "removed": "2011-12-16",
+   "WFR_old": {
+    "bars": 858,
+    "first": "2010-01-04",
+    "last": "2013-05-31",
+    "ends_by_removal": false
+   }
+  }
+ }
+}

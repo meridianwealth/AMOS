@@ -1,0 +1,202 @@
+"""The Look->Make universe bridge — the gap addendum 209's correction
+names, closed. Built 2026-09-08 (addendum 210).
+
+THE GAP (R3, named): "universe" meant two different files in two loops.
+The fabric's graph widens by board admission and governed fetch; the
+creation loop hunts config/instrument_universe.yaml, which NOTHING
+writes — so a newly admitted, fetched, screened instrument became
+prospectable but never became a hunt cell (found live: GRT/IMX/KSM/ONE,
+admitted 2026-09-04, absent from the hunt for four days).
+
+THE MECHANISM: the fabric derives ~~config/~~ data/prospecting/instrument_universe_synced.yaml
+(R-CL244-5, 2026-10-17: a machine-written file is a live store and lives under data/;
+the path owner is `prospecting/universe_files.py`)
+from the SCREENED graph each tick — machine-written, regenerated freely,
+byte-stable — and the creation loop merges it with the operator's
+hand-ruled file at sweep start. THE HAND FILE IS NEVER TOUCHED: it is a
+ruled contract with its own comments (addendum 132), and on any symbol
+collision the hand entry WINS. Single-writer holds: the fabric is the
+one producer of the synced file; the operator is the one producer of
+the hand file.
+
+What lands where, from the screening register's own buckets:
+* approved crypto (kraken)   -> class 'crypto', tradeable via kraken spot;
+* pending_screen crypto whose basis names §8 Group B -> 'research_only'
+  (statistics allowed, trading refused — the ruled posture carried);
+* approved equities (ibkr)   -> 'equities_singles';
+* rejected_permanent         -> NOWHERE, by construction.
+
+What the mechanism does that the triggering check did not require
+(R3's test): it also DE-LISTS honestly — an instrument that leaves the
+approved bucket vanishes from the synced file on the next tick, so a
+revoked screening verdict withdraws the hunt cell without an operator
+edit (the hand file, being ruled, still needs its own governance act).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from typing import Dict, List, Optional, Tuple
+
+SYNCED_BASENAME = "instrument_universe_synced.yaml"
+
+
+def build_synced_universe(buckets_path: str) -> Dict[str, List[dict]]:
+    """Pure derivation: screening register in, class->entries out."""
+    with open(buckets_path, encoding="utf-8") as fh:
+        buckets = json.load(fh)
+    out: Dict[str, List[dict]] = {"crypto": [], "research_only": [],
+                                  "equities_singles": []}
+    for v in sorted(buckets.get("verdicts", []),
+                    key=lambda v: v.get("instrument", "")):
+        inst = v.get("instrument", "")
+        bucket = v.get("bucket")
+        basis = str(v.get("basis", ""))
+        if v.get("venue") == "kraken":
+            sym = f"{inst}.CC"
+            if bucket == "approved":
+                out["crypto"].append({
+                    "symbol": sym, "source": "eodhd",
+                    "screening": basis[:160],
+                    "basis": "screen_buckets verdict (synced)",
+                    "trade_via": f"{inst} @ kraken",
+                    "synced": "fabric universe bridge (addendum 210)"})
+            elif bucket == "pending_screen" and "Group B" in basis:
+                out["research_only"].append({
+                    "symbol": sym, "source": "eodhd",
+                    "field": "adjusted_close",
+                    "reason": "section8-groupB research-only",
+                    "nearest_halal": basis[:120],
+                    "synced": "fabric universe bridge (addendum 210)"})
+        elif v.get("venue") == "ibkr" and bucket == "approved":
+            out["equities_singles"].append({
+                "symbol": inst, "source": "eodhd",
+                "field": "adjusted_close",
+                "screening": basis[:160],
+                "synced": "fabric universe bridge (addendum 210)"})
+    return out
+
+
+def write_synced(universe: Dict[str, List[dict]], path: str, *,
+                 on: str) -> bool:
+    """Byte-stable write; returns True when the file CHANGED (so callers
+    can log the act only when there is one). The `synced_on` stamp lives
+    in a comment, not the payload, so a same-content day is a no-op."""
+    import yaml
+    payload = yaml.safe_dump(universe, sort_keys=True,
+                             default_flow_style=False, allow_unicode=True)
+    header = (
+        "# MACHINE-WRITTEN by the fabric universe bridge (addendum 210)\n"
+        "# — regenerated from data/prospecting/screen_buckets.json each\n"
+        "# tick; edit config/instrument_universe.yaml instead (the hand\n"
+        "# file WINS on any symbol collision). Rejected instruments are\n"
+        "# absent by construction; a revoked approval vanishes here on\n"
+        "# the next tick.\n")
+    body = header + payload
+    old_body: Optional[str] = None
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            old = fh.read()
+        old_body = "\n".join(l for l in old.splitlines()
+                             if not l.startswith("# synced_on:"))
+    new_full = body + f"# synced_on: {on}\n"
+    if old_body is not None and old_body.strip() == body.strip():
+        return False
+    from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+    _dr.write_text(path, new_full, encoding="utf-8")
+    return True
+
+
+def merge_universes(hand: Dict[str, List[dict]],
+                    synced: Dict[str, List[dict]],
+                    ) -> Dict[str, List[dict]]:
+    """Creation's view: hand entries verbatim and FIRST; synced entries
+    append only where the symbol is absent from the ENTIRE hand file
+    (a hand ruling about a symbol governs whatever class it sits in)."""
+    hand_symbols = {s.get("symbol") for entries in hand.values()
+                    for s in entries}
+    merged: Dict[str, List[dict]] = {k: list(v) for k, v in hand.items()}
+    for cls, entries in synced.items():
+        for e in entries:
+            if e.get("symbol") in hand_symbols:
+                continue
+            merged.setdefault(cls, []).append(e)
+    return merged
+
+
+def sync_and_report(buckets_path: str, synced_path: str, *, on: str,
+                    ) -> Tuple[bool, Dict[str, int]]:
+    universe = build_synced_universe(buckets_path)
+    changed = write_synced(universe, synced_path, on=on)
+    return changed, {k: len(v) for k, v in universe.items()}
+
+
+# ---------------------------------------------------------------------------
+# The ATTENTION half of Look->Make (2026-09-09, ledger addendum 225).
+# ---------------------------------------------------------------------------
+
+def attention_order(cells: List[dict],
+                    targeting_rows: List[dict]) -> Tuple[List[dict], int]:
+    """Reorder one class's hunt cells by the fabric's CURRENT attention.
+
+    THE GAP (R3, named): addendum 210's bridge carries MEMBERSHIP (who is
+    huntable) but nothing carried ATTENTION — the targeting table, the
+    fabric's whole output, had no consumer on the Make side. Measured
+    2026-09-09: 2 of 86 instruments creation tried in four days appeared
+    in the table; 20 of the week's 21 top movers were never tried (health
+    replay, addendum 224). "Targeting rows become spawns within one
+    batch" (the spec's Look->Make joint) cannot hold if the sweep reaches
+    table rows in catalogue order.
+
+    THE MECHANISM: a stable partition — cells whose symbol is in the
+    targeting table move to the FRONT of the class queue, ranked by the
+    table's own index_value (descending, the fabric's ranking, not a new
+    one); everything else keeps its existing order behind them. A
+    REORDERING, never a filter: coverage quotas, the all-timeframes walk,
+    reask floors and every gate are untouched — nothing is dropped, and
+    with no table (or an empty one) the order is exactly what it was.
+    What this does that the check does not require: it re-reads per
+    sweep pass, so attention follows the fabric tick by tick rather than
+    freezing at loop start.
+
+    Returns (ordered_cells, n_front) — n_front so the sweep can log how
+    many cells the handoff actually moved (an unlogged handoff would be
+    unfalsifiable).
+    """
+    rank: Dict[str, float] = {}
+    for row in targeting_rows or []:
+        inst = row.get("instrument")
+        if inst and inst not in rank:
+            try:
+                rank[inst] = float(row.get("index_value") or 0.0)
+            except (TypeError, ValueError):
+                rank[inst] = 0.0
+
+    def symbol_of(cell: dict) -> str:
+        # Hunt specs carry vendor symbols ("KEEP-USD.CC"); the table
+        # carries instruments ("KEEP-USD"). Match on the base.
+        return str(cell.get("symbol", "")).split(".", 1)[0]
+
+    if not rank:
+        return list(cells), 0
+    front = [c for c in cells if symbol_of(c) in rank]
+    back = [c for c in cells if symbol_of(c) not in rank]
+    front.sort(key=lambda c: -rank[symbol_of(c)])   # stable: ties keep order
+    return front + back, len(front)
+
+
+def load_targeting_rows(path: str) -> List[dict]:
+    """Read the fabric's targeting table, tolerating absence (an empty
+    list, never a crash — the fabric may not have written one yet)."""
+    import json
+    import os
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            tt = json.load(fh)
+    except (OSError, ValueError):
+        return []
+    rows = tt if isinstance(tt, list) else tt.get("rows", [])
+    return rows if isinstance(rows, list) else []

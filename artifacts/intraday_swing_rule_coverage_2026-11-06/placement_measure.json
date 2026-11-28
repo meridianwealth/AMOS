@@ -1,0 +1,5408 @@
+{
+ "run_on": "2026-11-06",
+ "symbols": [
+  "SPY",
+  "QQQ",
+  "IWM",
+  "AAPL",
+  "MSFT",
+  "NVDA",
+  "AMD",
+  "JPM",
+  "KO",
+  "XOM",
+  "GLD",
+  "TLT",
+  "EFA"
+ ],
+ "bars": 3000,
+ "seed": 20261106,
+ "null_worlds": 12,
+ "families_at_first_grid_point": {
+  "breakout": {
+   "N": 20,
+   "M": 10
+  },
+  "bollinger_squeeze": {
+   "N": 20,
+   "k": 2.0,
+   "pct": 0.1
+  },
+  "vcp": {
+   "N": 10,
+   "contractions": 2
+  },
+  "ma_cross": {
+   "N": 50
+  },
+  "ma_crossover": {
+   "fast": 10,
+   "slow": 30,
+   "mode": "sma"
+  },
+  "macd": {
+   "fast": 12,
+   "slow": 26,
+   "signal": 9
+  },
+  "hull_ma": {
+   "N": 9
+  },
+  "ts_momentum": {
+   "N": 63
+  },
+  "stretch_reversion": {
+   "N": 20,
+   "k": 1.5
+  },
+  "rsi_reversion": {
+   "n": 7,
+   "lower": 20,
+   "upper": 80
+  },
+  "stoch_rsi": {
+   "n": 14,
+   "lower": 0.2,
+   "upper": 0.8
+  },
+  "rsi2_trend": {
+   "trend": 200,
+   "entry": 10,
+   "exit_ma": 5
+  },
+  "divergence": {
+   "N": 20,
+   "vol_window": 10
+  },
+  "log_corridor": {
+   "N": 252,
+   "k": 1.5
+  },
+  "dead_cat": {
+   "N": 20,
+   "drop": 0.1,
+   "bounce": 0.5
+  },
+  "seasonality": {
+   "d": 1
+  }
+ },
+ "family_stats": {
+  "breakout": {
+   "mean_hold": 19.2,
+   "trades_yr": 6.0
+  },
+  "bollinger_squeeze": {
+   "mean_hold": 15.3,
+   "trades_yr": 1.2
+  },
+  "vcp": {
+   "mean_hold": 5.2,
+   "trades_yr": 10.5
+  },
+  "ma_cross": {
+   "mean_hold": 18.8,
+   "trades_yr": 8.5
+  },
+  "ma_crossover": {
+   "mean_hold": 33.9,
+   "trades_yr": 4.7
+  },
+  "macd": {
+   "mean_hold": 11.8,
+   "trades_yr": 10.6
+  },
+  "hull_ma": {
+   "mean_hold": 5.3,
+   "trades_yr": 25.8
+  },
+  "ts_momentum": {
+   "mean_hold": 27.9,
+   "trades_yr": 6.6
+  },
+  "stretch_reversion": {
+   "mean_hold": 11.4,
+   "trades_yr": 6.0
+  },
+  "rsi_reversion": {
+   "mean_hold": 19.8,
+   "trades_yr": 4.4
+  },
+  "stoch_rsi": {
+   "mean_hold": 13.7,
+   "trades_yr": 9.3
+  },
+  "rsi2_trend": {
+   "mean_hold": 3.8,
+   "trades_yr": 7.9
+  },
+  "divergence": {
+   "mean_hold": 11.9,
+   "trades_yr": 2.6
+  },
+  "log_corridor": {
+   "mean_hold": 151.8,
+   "trades_yr": 0.8
+  },
+  "dead_cat": {
+   "mean_hold": 58.2,
+   "trades_yr": 0.6
+  },
+  "seasonality": {
+   "mean_hold": 1.0,
+   "trades_yr": 12.0
+  }
+ },
+ "failed": {},
+ "summary": {
+  "down3_dip": {
+   "trades_yr": 13.5,
+   "mean_hold": 1.8,
+   "time_in": 0.09,
+   "phi_real": {
+    "breakout": -0.151,
+    "bollinger_squeeze": -0.046,
+    "vcp": -0.113,
+    "ma_cross": -0.161,
+    "ma_crossover": -0.017,
+    "macd": -0.167,
+    "hull_ma": -0.343,
+    "ts_momentum": -0.1,
+    "stretch_reversion": 0.153,
+    "rsi_reversion": 0.109,
+    "stoch_rsi": 0.122,
+    "rsi2_trend": 0.34,
+    "divergence": 0.088,
+    "log_corridor": 0.019,
+    "dead_cat": -0.013,
+    "seasonality": -0.002
+   },
+   "phi_null": {
+    "breakout": -0.136,
+    "bollinger_squeeze": -0.048,
+    "vcp": -0.136,
+    "ma_cross": -0.162,
+    "ma_crossover": -0.03,
+    "macd": -0.187,
+    "hull_ma": -0.361,
+    "ts_momentum": -0.099,
+    "stretch_reversion": 0.18,
+    "rsi_reversion": 0.109,
+    "stoch_rsi": 0.136,
+    "rsi2_trend": 0.289,
+    "divergence": 0.108,
+    "log_corridor": 0.027,
+    "dead_cat": -0.042,
+    "seasonality": 0.003
+   },
+   "nearest_family": "hull_ma",
+   "nearest_phi_real": -0.343,
+   "nearest_phi_null": -0.361
+  },
+  "one_day_reversal": {
+   "trades_yr": 64.6,
+   "mean_hold": 1.8,
+   "time_in": 0.464,
+   "phi_real": {
+    "breakout": -0.091,
+    "bollinger_squeeze": -0.028,
+    "vcp": -0.094,
+    "ma_cross": -0.146,
+    "ma_crossover": 0.003,
+    "macd": -0.095,
+    "hull_ma": -0.287,
+    "ts_momentum": -0.086,
+    "stretch_reversion": 0.09,
+    "rsi_reversion": 0.048,
+    "stoch_rsi": 0.084,
+    "rsi2_trend": 0.17,
+    "divergence": 0.061,
+    "log_corridor": 0.005,
+    "dead_cat": -0.021,
+    "seasonality": -0.015
+   },
+   "phi_null": {
+    "breakout": -0.084,
+    "bollinger_squeeze": -0.021,
+    "vcp": -0.105,
+    "ma_cross": -0.15,
+    "ma_crossover": 0.0,
+    "macd": -0.108,
+    "hull_ma": -0.295,
+    "ts_momentum": -0.082,
+    "stretch_reversion": 0.1,
+    "rsi_reversion": 0.051,
+    "stoch_rsi": 0.095,
+    "rsi2_trend": 0.138,
+    "divergence": 0.07,
+    "log_corridor": 0.017,
+    "dead_cat": -0.011,
+    "seasonality": -0.001
+   },
+   "nearest_family": "hull_ma",
+   "nearest_phi_real": -0.287,
+   "nearest_phi_null": -0.295
+  },
+  "loser5_decile": {
+   "trades_yr": 8.3,
+   "mean_hold": 5.9,
+   "time_in": 0.196,
+   "phi_real": {
+    "breakout": -0.378,
+    "bollinger_squeeze": -0.129,
+    "vcp": -0.228,
+    "ma_cross": -0.382,
+    "ma_crossover": -0.17,
+    "macd": -0.395,
+    "hull_ma": -0.254,
+    "ts_momentum": -0.204,
+    "stretch_reversion": 0.455,
+    "rsi_reversion": 0.307,
+    "stoch_rsi": 0.271,
+    "rsi2_trend": 0.337,
+    "divergence": 0.195,
+    "log_corridor": 0.118,
+    "dead_cat": -0.063,
+    "seasonality": -0.015
+   },
+   "phi_null": {
+    "breakout": -0.3,
+    "bollinger_squeeze": -0.107,
+    "vcp": -0.211,
+    "ma_cross": -0.259,
+    "ma_crossover": -0.07,
+    "macd": -0.434,
+    "hull_ma": -0.249,
+    "ts_momentum": -0.11,
+    "stretch_reversion": 0.361,
+    "rsi_reversion": 0.263,
+    "stoch_rsi": 0.293,
+    "rsi2_trend": 0.334,
+    "divergence": 0.141,
+    "log_corridor": 0.067,
+    "dead_cat": -0.072,
+    "seasonality": -0.004
+   },
+   "nearest_family": "stretch_reversion",
+   "nearest_phi_real": 0.455,
+   "nearest_phi_null": 0.361
+  },
+  "nr7_up_close": {
+   "trades_yr": 17.6,
+   "mean_hold": 3.2,
+   "time_in": 0.228,
+   "phi_real": {
+    "breakout": 0.016,
+    "bollinger_squeeze": -0.021,
+    "vcp": 0.029,
+    "ma_cross": 0.045,
+    "ma_crossover": -0.029,
+    "macd": 0.034,
+    "hull_ma": 0.134,
+    "ts_momentum": 0.023,
+    "stretch_reversion": -0.026,
+    "rsi_reversion": -0.024,
+    "stoch_rsi": -0.013,
+    "rsi2_trend": -0.109,
+    "divergence": -0.031,
+    "log_corridor": 0.022,
+    "dead_cat": 0.014,
+    "seasonality": -0.018
+   },
+   "phi_null": {
+    "breakout": 0.018,
+    "bollinger_squeeze": -0.016,
+    "vcp": -0.003,
+    "ma_cross": 0.018,
+    "ma_crossover": 0.007,
+    "macd": -0.02,
+    "hull_ma": 0.076,
+    "ts_momentum": 0.016,
+    "stretch_reversion": -0.008,
+    "rsi_reversion": -0.03,
+    "stoch_rsi": 0.011,
+    "rsi2_trend": -0.039,
+    "divergence": -0.017,
+    "log_corridor": 0.005,
+    "dead_cat": 0.018,
+    "seasonality": 0.014
+   },
+   "nearest_family": "hull_ma",
+   "nearest_phi_real": 0.134,
+   "nearest_phi_null": 0.076
+  },
+  "gap_up_and_hold": {
+   "trades_yr": 20.1,
+   "mean_hold": 3.4,
+   "time_in": 0.264,
+   "phi_real": {
+    "breakout": 0.134,
+    "bollinger_squeeze": 0.055,
+    "vcp": 0.089,
+    "ma_cross": 0.129,
+    "ma_crossover": 0.013,
+    "macd": 0.182,
+    "hull_ma": 0.389,
+    "ts_momentum": 0.076,
+    "stretch_reversion": -0.147,
+    "rsi_reversion": -0.078,
+    "stoch_rsi": -0.114,
+    "rsi2_trend": -0.206,
+    "divergence": -0.094,
+    "log_corridor": -0.038,
+    "dead_cat": 0.014,
+    "seasonality": -0.014
+   },
+   "phi_null": {
+    "breakout": 0.127,
+    "bollinger_squeeze": 0.044,
+    "vcp": 0.103,
+    "ma_cross": 0.131,
+    "ma_crossover": 0.018,
+    "macd": 0.165,
+    "hull_ma": 0.337,
+    "ts_momentum": 0.079,
+    "stretch_reversion": -0.144,
+    "rsi_reversion": -0.069,
+    "stoch_rsi": -0.121,
+    "rsi2_trend": -0.131,
+    "divergence": -0.096,
+    "log_corridor": -0.035,
+    "dead_cat": -0.03,
+    "seasonality": -0.008
+   },
+   "nearest_family": "hull_ma",
+   "nearest_phi_real": 0.389,
+   "nearest_phi_null": 0.337
+  },
+  "gap_down_fade": {
+   "trades_yr": 18.4,
+   "mean_hold": 2.2,
+   "time_in": 0.159,
+   "phi_real": {
+    "breakout": -0.061,
+    "bollinger_squeeze": -0.03,
+    "vcp": -0.046,
+    "ma_cross": -0.065,
+    "ma_crossover": -0.013,
+    "macd": -0.072,
+    "hull_ma": -0.15,
+    "ts_momentum": -0.027,
+    "stretch_reversion": 0.06,
+    "rsi_reversion": 0.019,
+    "stoch_rsi": 0.047,
+    "rsi2_trend": 0.078,
+    "divergence": 0.046,
+    "log_corridor": 0.014,
+    "dead_cat": 0.0,
+    "seasonality": 0.0
+   },
+   "phi_null": {
+    "breakout": -0.04,
+    "bollinger_squeeze": -0.001,
+    "vcp": -0.014,
+    "ma_cross": -0.026,
+    "ma_crossover": -0.009,
+    "macd": -0.05,
+    "hull_ma": -0.069,
+    "ts_momentum": -0.019,
+    "stretch_reversion": 0.026,
+    "rsi_reversion": 0.027,
+    "stoch_rsi": 0.05,
+    "rsi2_trend": 0.012,
+    "divergence": 0.022,
+    "log_corridor": 0.037,
+    "dead_cat": -0.015,
+    "seasonality": 0.015
+   },
+   "nearest_family": "hull_ma",
+   "nearest_phi_real": -0.15,
+   "nearest_phi_null": -0.069
+  },
+  "engulfing_at_10d_low": {
+   "trades_yr": 0.8,
+   "mean_hold": 3.0,
+   "time_in": 0.01,
+   "phi_real": {
+    "breakout": -0.084,
+    "bollinger_squeeze": -0.028,
+    "vcp": -0.048,
+    "ma_cross": -0.06,
+    "ma_crossover": -0.035,
+    "macd": -0.079,
+    "hull_ma": -0.016,
+    "ts_momentum": -0.034,
+    "stretch_reversion": 0.076,
+    "rsi_reversion": 0.066,
+    "stoch_rsi": 0.038,
+    "rsi2_trend": 0.036,
+    "divergence": 0.052,
+    "log_corridor": 0.01,
+    "dead_cat": -0.017,
+    "seasonality": -0.007
+   },
+   "phi_null": {
+    "breakout": -0.1,
+    "bollinger_squeeze": -0.036,
+    "vcp": -0.058,
+    "ma_cross": -0.073,
+    "ma_crossover": -0.074,
+    "macd": -0.113,
+    "hull_ma": 0.013,
+    "ts_momentum": -0.022,
+    "stretch_reversion": 0.076,
+    "rsi_reversion": 0.075,
+    "stoch_rsi": 0.061,
+    "rsi2_trend": -0.038,
+    "divergence": 0.073,
+    "log_corridor": 0.003,
+    "dead_cat": -0.002,
+    "seasonality": 0.022
+   },
+   "nearest_family": "breakout",
+   "nearest_phi_real": -0.084,
+   "nearest_phi_null": -0.1
+  },
+  "volume_confirmed_20d_high": {
+   "trades_yr": 3.6,
+   "mean_hold": 5.2,
+   "time_in": 0.076,
+   "phi_real": {
+    "breakout": 0.266,
+    "bollinger_squeeze": 0.144,
+    "vcp": -0.039,
+    "ma_cross": 0.182,
+    "ma_crossover": 0.143,
+    "macd": 0.223,
+    "hull_ma": 0.149,
+    "ts_momentum": 0.124,
+    "stretch_reversion": -0.154,
+    "rsi_reversion": -0.158,
+    "stoch_rsi": -0.159,
+    "rsi2_trend": -0.091,
+    "divergence": -0.098,
+    "log_corridor": -0.073,
+    "dead_cat": 0.018,
+    "seasonality": 0.011
+   },
+   "phi_null": {
+    "breakout": 0.3,
+    "bollinger_squeeze": 0.09,
+    "vcp": 0.04,
+    "ma_cross": 0.206,
+    "ma_crossover": 0.171,
+    "macd": 0.199,
+    "hull_ma": 0.12,
+    "ts_momentum": 0.121,
+    "stretch_reversion": -0.171,
+    "rsi_reversion": -0.225,
+    "stoch_rsi": -0.162,
+    "rsi2_trend": -0.064,
+    "divergence": -0.112,
+    "log_corridor": -0.053,
+    "dead_cat": 0.011,
+    "seasonality": -0.005
+   },
+   "nearest_family": "breakout",
+   "nearest_phi_real": 0.266,
+   "nearest_phi_null": 0.3
+  },
+  "fast_momentum_5d": {
+   "trades_yr": 25.1,
+   "mean_hold": 5.6,
+   "time_in": 0.569,
+   "phi_real": {
+    "breakout": 0.38,
+    "bollinger_squeeze": 0.131,
+    "vcp": 0.287,
+    "ma_cross": 0.338,
+    "ma_crossover": 0.09,
+    "macd": 0.487,
+    "hull_ma": 0.649,
+    "ts_momentum": 0.179,
+    "stretch_reversion": -0.383,
+    "rsi_reversion": -0.25,
+    "stoch_rsi": -0.314,
+    "rsi2_trend": -0.41,
+    "divergence": -0.216,
+    "log_corridor": -0.045,
+    "dead_cat": 0.041,
+    "seasonality": 0.003
+   },
+   "phi_null": {
+    "breakout": 0.339,
+    "bollinger_squeeze": 0.117,
+    "vcp": 0.284,
+    "ma_cross": 0.325,
+    "ma_crossover": 0.07,
+    "macd": 0.5,
+    "hull_ma": 0.642,
+    "ts_momentum": 0.159,
+    "stretch_reversion": -0.386,
+    "rsi_reversion": -0.227,
+    "stoch_rsi": -0.323,
+    "rsi2_trend": -0.311,
+    "divergence": -0.235,
+    "log_corridor": -0.06,
+    "dead_cat": 0.014,
+    "seasonality": -0.002
+   },
+   "nearest_family": "hull_ma",
+   "nearest_phi_real": 0.649,
+   "nearest_phi_null": 0.642
+  },
+  "near_52w_high_entry": {
+   "trades_yr": 6.8,
+   "mean_hold": 5.4,
+   "time_in": 0.141,
+   "phi_real": {
+    "breakout": 0.135,
+    "bollinger_squeeze": 0.041,
+    "vcp": 0.024,
+    "ma_cross": 0.262,
+    "ma_crossover": 0.173,
+    "macd": 0.04,
+    "hull_ma": 0.127,
+    "ts_momentum": 0.237,
+    "stretch_reversion": -0.196,
+    "rsi_reversion": -0.14,
+    "stoch_rsi": -0.001,
+    "rsi2_trend": -0.071,
+    "divergence": -0.136,
+    "log_corridor": -0.127,
+    "dead_cat": 0.076,
+    "seasonality": -0.002
+   },
+   "phi_null": {
+    "breakout": 0.247,
+    "bollinger_squeeze": 0.083,
+    "vcp": 0.018,
+    "ma_cross": 0.3,
+    "ma_crossover": 0.234,
+    "macd": 0.044,
+    "hull_ma": 0.116,
+    "ts_momentum": 0.291,
+    "stretch_reversion": -0.224,
+    "rsi_reversion": -0.237,
+    "stoch_rsi": -0.029,
+    "rsi2_trend": -0.074,
+    "divergence": -0.152,
+    "log_corridor": -0.203,
+    "dead_cat": 0.174,
+    "seasonality": -0.006
+   },
+   "nearest_family": "ma_cross",
+   "nearest_phi_real": 0.262,
+   "nearest_phi_null": 0.3
+  },
+  "pre_holiday": {
+   "trades_yr": 9.5,
+   "mean_hold": 1.0,
+   "time_in": 0.038,
+   "phi_real": {
+    "breakout": 0.004,
+    "bollinger_squeeze": 0.005,
+    "vcp": 0.019,
+    "ma_cross": 0.006,
+    "ma_crossover": -0.014,
+    "macd": 0.007,
+    "hull_ma": 0.025,
+    "ts_momentum": 0.003,
+    "stretch_reversion": -0.006,
+    "rsi_reversion": 0.002,
+    "stoch_rsi": 0.001,
+    "rsi2_trend": -0.014,
+    "divergence": -0.006,
+    "log_corridor": -0.001,
+    "dead_cat": -0.001,
+    "seasonality": 0.018
+   },
+   "phi_null": {
+    "breakout": null,
+    "bollinger_squeeze": null,
+    "vcp": null,
+    "ma_cross": null,
+    "ma_crossover": null,
+    "macd": null,
+    "hull_ma": null,
+    "ts_momentum": null,
+    "stretch_reversion": null,
+    "rsi_reversion": null,
+    "stoch_rsi": null,
+    "rsi2_trend": null,
+    "divergence": null,
+    "log_corridor": null,
+    "dead_cat": null,
+    "seasonality": null
+   },
+   "nearest_family": "hull_ma",
+   "nearest_phi_real": 0.025,
+   "nearest_phi_null": null
+  },
+  "weekday_mon_tue": {
+   "trades_yr": 52.3,
+   "mean_hold": 1.9,
+   "time_in": 0.393,
+   "phi_real": {
+    "breakout": -0.003,
+    "bollinger_squeeze": -0.0,
+    "vcp": -0.001,
+    "ma_cross": -0.007,
+    "ma_crossover": 0.001,
+    "macd": -0.002,
+    "hull_ma": 0.015,
+    "ts_momentum": -0.002,
+    "stretch_reversion": 0.004,
+    "rsi_reversion": 0.0,
+    "stoch_rsi": -0.002,
+    "rsi2_trend": -0.005,
+    "divergence": -0.002,
+    "log_corridor": 0.003,
+    "dead_cat": 0.001,
+    "seasonality": 0.079
+   },
+   "phi_null": {
+    "breakout": -0.006,
+    "bollinger_squeeze": 0.001,
+    "vcp": 0.014,
+    "ma_cross": -0.003,
+    "ma_crossover": -0.002,
+    "macd": -0.004,
+    "hull_ma": -0.002,
+    "ts_momentum": -0.004,
+    "stretch_reversion": 0.004,
+    "rsi_reversion": 0.009,
+    "stoch_rsi": 0.005,
+    "rsi2_trend": 0.008,
+    "divergence": -0.003,
+    "log_corridor": 0.001,
+    "dead_cat": -0.002,
+    "seasonality": 0.061
+   },
+   "nearest_family": "seasonality",
+   "nearest_phi_real": 0.079,
+   "nearest_phi_null": 0.061
+  }
+ },
+ "per_symbol": {
+  "SPY": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 5.9,
+     "mean_hold": 24.5,
+     "time_in": 0.57
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 1.5,
+     "mean_hold": 19.8,
+     "time_in": 0.115
+    },
+    "vcp": {
+     "trades_yr": 11.0,
+     "mean_hold": 6.2,
+     "time_in": 0.271
+    },
+    "ma_cross": {
+     "trades_yr": 8.5,
+     "mean_hold": 21.8,
+     "time_in": 0.737
+    },
+    "ma_crossover": {
+     "trades_yr": 3.9,
+     "mean_hold": 45.3,
+     "time_in": 0.692
+    },
+    "macd": {
+     "trades_yr": 10.9,
+     "mean_hold": 11.5,
+     "time_in": 0.496
+    },
+    "hull_ma": {
+     "trades_yr": 26.5,
+     "mean_hold": 5.4,
+     "time_in": 0.573
+    },
+    "ts_momentum": {
+     "trades_yr": 4.4,
+     "mean_hold": 44.4,
+     "time_in": 0.776
+    },
+    "stretch_reversion": {
+     "trades_yr": 6.1,
+     "mean_hold": 9.2,
+     "time_in": 0.221
+    },
+    "rsi_reversion": {
+     "trades_yr": 4.0,
+     "mean_hold": 18.7,
+     "time_in": 0.299
+    },
+    "stoch_rsi": {
+     "trades_yr": 8.8,
+     "mean_hold": 14.5,
+     "time_in": 0.507
+    },
+    "rsi2_trend": {
+     "trades_yr": 8.5,
+     "mean_hold": 3.3,
+     "time_in": 0.112
+    },
+    "divergence": {
+     "trades_yr": 2.0,
+     "mean_hold": 8.1,
+     "time_in": 0.065
+    },
+    "log_corridor": {
+     "trades_yr": 0.9,
+     "mean_hold": 139.1,
+     "time_in": 0.506
+    },
+    "dead_cat": {
+     "trades_yr": 0.1,
+     "mean_hold": 375.0,
+     "time_in": 0.136
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 12.8,
+     "mean_hold": 1.6,
+     "time_in": 0.082,
+     "phi": {
+      "breakout": -0.153,
+      "bollinger_squeeze": -0.05,
+      "vcp": -0.108,
+      "ma_cross": -0.174,
+      "ma_crossover": -0.025,
+      "macd": -0.156,
+      "hull_ma": -0.343,
+      "ts_momentum": -0.107,
+      "stretch_reversion": 0.177,
+      "rsi_reversion": 0.1,
+      "stoch_rsi": 0.116,
+      "rsi2_trend": 0.356,
+      "divergence": 0.121,
+      "log_corridor": 0.014,
+      "dead_cat": 0.009,
+      "seasonality": -0.023
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 63.8,
+     "mean_hold": 1.8,
+     "time_in": 0.447,
+     "phi": {
+      "breakout": -0.104,
+      "bollinger_squeeze": -0.041,
+      "vcp": -0.083,
+      "ma_cross": -0.142,
+      "ma_crossover": -0.007,
+      "macd": -0.098,
+      "hull_ma": -0.301,
+      "ts_momentum": -0.076,
+      "stretch_reversion": 0.109,
+      "rsi_reversion": 0.048,
+      "stoch_rsi": 0.083,
+      "rsi2_trend": 0.18,
+      "divergence": 0.07,
+      "log_corridor": -0.024,
+      "dead_cat": 0.009,
+      "seasonality": -0.026
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 8.0,
+     "mean_hold": 6.2,
+     "time_in": 0.196,
+     "phi": {
+      "breakout": -0.499,
+      "bollinger_squeeze": -0.175,
+      "vcp": -0.241,
+      "ma_cross": -0.474,
+      "ma_crossover": -0.313,
+      "macd": -0.365,
+      "hull_ma": -0.232,
+      "ts_momentum": -0.291,
+      "stretch_reversion": 0.552,
+      "rsi_reversion": 0.356,
+      "stoch_rsi": 0.284,
+      "rsi2_trend": 0.303,
+      "divergence": 0.202,
+      "log_corridor": 0.164,
+      "dead_cat": -0.055,
+      "seasonality": -0.02
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 19.2,
+     "mean_hold": 3.3,
+     "time_in": 0.254,
+     "phi": {
+      "breakout": 0.062,
+      "bollinger_squeeze": 0.014,
+      "vcp": 0.087,
+      "ma_cross": 0.055,
+      "ma_crossover": -0.054,
+      "macd": 0.13,
+      "hull_ma": 0.252,
+      "ts_momentum": 0.009,
+      "stretch_reversion": -0.1,
+      "rsi_reversion": -0.043,
+      "stoch_rsi": -0.054,
+      "rsi2_trend": -0.158,
+      "divergence": -0.052,
+      "log_corridor": 0.049,
+      "dead_cat": 0.001,
+      "seasonality": -0.025
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 24.4,
+     "mean_hold": 3.5,
+     "time_in": 0.338,
+     "phi": {
+      "breakout": 0.164,
+      "bollinger_squeeze": 0.072,
+      "vcp": 0.122,
+      "ma_cross": 0.141,
+      "ma_crossover": 0.013,
+      "macd": 0.203,
+      "hull_ma": 0.405,
+      "ts_momentum": 0.076,
+      "stretch_reversion": -0.184,
+      "rsi_reversion": -0.078,
+      "stoch_rsi": -0.145,
+      "rsi2_trend": -0.228,
+      "divergence": -0.094,
+      "log_corridor": -0.008,
+      "dead_cat": -0.024,
+      "seasonality": -0.026
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 18.8,
+     "mean_hold": 2.1,
+     "time_in": 0.16,
+     "phi": {
+      "breakout": -0.074,
+      "bollinger_squeeze": -0.052,
+      "vcp": -0.017,
+      "ma_cross": -0.068,
+      "ma_crossover": -0.068,
+      "macd": -0.076,
+      "hull_ma": -0.151,
+      "ts_momentum": -0.046,
+      "stretch_reversion": 0.073,
+      "rsi_reversion": 0.005,
+      "stoch_rsi": 0.013,
+      "rsi2_trend": 0.077,
+      "divergence": 0.058,
+      "log_corridor": 0.007,
+      "dead_cat": -0.0,
+      "seasonality": -0.005
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 0.7,
+     "mean_hold": 3.0,
+     "time_in": 0.009,
+     "phi": {
+      "breakout": -0.092,
+      "bollinger_squeeze": -0.034,
+      "vcp": -0.057,
+      "ma_cross": -0.024,
+      "ma_crossover": -0.048,
+      "macd": -0.07,
+      "hull_ma": -0.006,
+      "ts_momentum": -0.053,
+      "stretch_reversion": 0.091,
+      "rsi_reversion": 0.092,
+      "stoch_rsi": 0.053,
+      "rsi2_trend": 0.041,
+      "divergence": 0.071,
+      "log_corridor": -0.001,
+      "dead_cat": -0.003,
+      "seasonality": -0.021
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 1.6,
+     "mean_hold": 5.0,
+     "time_in": 0.031,
+     "phi": {
+      "breakout": 0.147,
+      "bollinger_squeeze": 0.199,
+      "vcp": 0.009,
+      "ma_cross": 0.107,
+      "ma_crossover": 0.083,
+      "macd": 0.125,
+      "hull_ma": 0.086,
+      "ts_momentum": 0.071,
+      "stretch_reversion": -0.095,
+      "rsi_reversion": -0.071,
+      "stoch_rsi": -0.034,
+      "rsi2_trend": -0.057,
+      "divergence": -0.047,
+      "log_corridor": -0.055,
+      "dead_cat": -0.071,
+      "seasonality": -0.01
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 25.0,
+     "mean_hold": 6.2,
+     "time_in": 0.612,
+     "phi": {
+      "breakout": 0.422,
+      "bollinger_squeeze": 0.168,
+      "vcp": 0.266,
+      "ma_cross": 0.336,
+      "ma_crossover": 0.106,
+      "macd": 0.501,
+      "hull_ma": 0.641,
+      "ts_momentum": 0.161,
+      "stretch_reversion": -0.388,
+      "rsi_reversion": -0.231,
+      "stoch_rsi": -0.31,
+      "rsi2_trend": -0.444,
+      "divergence": -0.188,
+      "log_corridor": 0.006,
+      "dead_cat": -0.012,
+      "seasonality": -0.0
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 6.9,
+     "mean_hold": 5.2,
+     "time_in": 0.141,
+     "phi": {
+      "breakout": -0.134,
+      "bollinger_squeeze": -0.117,
+      "vcp": -0.104,
+      "ma_cross": 0.08,
+      "ma_crossover": -0.097,
+      "macd": -0.109,
+      "hull_ma": 0.064,
+      "ts_momentum": 0.16,
+      "stretch_reversion": 0.001,
+      "rsi_reversion": 0.053,
+      "stoch_rsi": 0.054,
+      "rsi2_trend": 0.005,
+      "divergence": -0.03,
+      "log_corridor": -0.1,
+      "dead_cat": 0.15,
+      "seasonality": -0.012
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": 0.011,
+      "bollinger_squeeze": 0.036,
+      "vcp": 0.025,
+      "ma_cross": 0.006,
+      "ma_crossover": -0.012,
+      "macd": 0.017,
+      "hull_ma": 0.021,
+      "ts_momentum": 0.011,
+      "stretch_reversion": -0.005,
+      "rsi_reversion": -0.001,
+      "stoch_rsi": 0.005,
+      "rsi2_trend": -0.034,
+      "divergence": -0.006,
+      "log_corridor": -0.018,
+      "dead_cat": -0.001,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": 0.003,
+      "bollinger_squeeze": -0.008,
+      "vcp": 0.005,
+      "ma_cross": -0.012,
+      "ma_crossover": -0.001,
+      "macd": 0.005,
+      "hull_ma": 0.034,
+      "ts_momentum": -0.004,
+      "stretch_reversion": 0.008,
+      "rsi_reversion": -0.005,
+      "stoch_rsi": -0.009,
+      "rsi2_trend": -0.036,
+      "divergence": 0.0,
+      "log_corridor": 0.004,
+      "dead_cat": 0.006,
+      "seasonality": 0.079
+     }
+    }
+   }
+  },
+  "QQQ": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 6.4,
+     "mean_hold": 21.1,
+     "time_in": 0.538
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 1.4,
+     "mean_hold": 15.3,
+     "time_in": 0.084
+    },
+    "vcp": {
+     "trades_yr": 11.7,
+     "mean_hold": 5.3,
+     "time_in": 0.247
+    },
+    "ma_cross": {
+     "trades_yr": 7.9,
+     "mean_hold": 23.0,
+     "time_in": 0.719
+    },
+    "ma_crossover": {
+     "trades_yr": 3.9,
+     "mean_hold": 43.7,
+     "time_in": 0.683
+    },
+    "macd": {
+     "trades_yr": 10.2,
+     "mean_hold": 12.4,
+     "time_in": 0.5
+    },
+    "hull_ma": {
+     "trades_yr": 24.1,
+     "mean_hold": 6.0,
+     "time_in": 0.571
+    },
+    "ts_momentum": {
+     "trades_yr": 4.7,
+     "mean_hold": 40.6,
+     "time_in": 0.753
+    },
+    "stretch_reversion": {
+     "trades_yr": 5.9,
+     "mean_hold": 10.0,
+     "time_in": 0.234
+    },
+    "rsi_reversion": {
+     "trades_yr": 4.3,
+     "mean_hold": 18.2,
+     "time_in": 0.312
+    },
+    "stoch_rsi": {
+     "trades_yr": 9.0,
+     "mean_hold": 14.2,
+     "time_in": 0.506
+    },
+    "rsi2_trend": {
+     "trades_yr": 8.4,
+     "mean_hold": 3.7,
+     "time_in": 0.125
+    },
+    "divergence": {
+     "trades_yr": 1.8,
+     "mean_hold": 11.0,
+     "time_in": 0.08
+    },
+    "log_corridor": {
+     "trades_yr": 0.9,
+     "mean_hold": 155.2,
+     "time_in": 0.565
+    },
+    "dead_cat": {
+     "trades_yr": 0.7,
+     "mean_hold": 96.2,
+     "time_in": 0.28
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 11.6,
+     "mean_hold": 1.6,
+     "time_in": 0.075,
+     "phi": {
+      "breakout": -0.171,
+      "bollinger_squeeze": -0.041,
+      "vcp": -0.125,
+      "ma_cross": -0.163,
+      "ma_crossover": -0.038,
+      "macd": -0.158,
+      "hull_ma": -0.323,
+      "ts_momentum": -0.055,
+      "stretch_reversion": 0.153,
+      "rsi_reversion": 0.104,
+      "stoch_rsi": 0.124,
+      "rsi2_trend": 0.361,
+      "divergence": 0.12,
+      "log_corridor": -0.026,
+      "dead_cat": -0.018,
+      "seasonality": -0.005
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 63.6,
+     "mean_hold": 1.7,
+     "time_in": 0.437,
+     "phi": {
+      "breakout": -0.107,
+      "bollinger_squeeze": -0.033,
+      "vcp": -0.097,
+      "ma_cross": -0.146,
+      "ma_crossover": -0.037,
+      "macd": -0.095,
+      "hull_ma": -0.301,
+      "ts_momentum": -0.068,
+      "stretch_reversion": 0.109,
+      "rsi_reversion": 0.037,
+      "stoch_rsi": 0.091,
+      "rsi2_trend": 0.182,
+      "divergence": 0.07,
+      "log_corridor": -0.012,
+      "dead_cat": -0.016,
+      "seasonality": -0.015
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 8.8,
+     "mean_hold": 5.9,
+     "time_in": 0.207,
+     "phi": {
+      "breakout": -0.472,
+      "bollinger_squeeze": -0.154,
+      "vcp": -0.262,
+      "ma_cross": -0.436,
+      "ma_crossover": -0.277,
+      "macd": -0.413,
+      "hull_ma": -0.289,
+      "ts_momentum": -0.23,
+      "stretch_reversion": 0.502,
+      "rsi_reversion": 0.367,
+      "stoch_rsi": 0.305,
+      "rsi2_trend": 0.337,
+      "divergence": 0.27,
+      "log_corridor": 0.077,
+      "dead_cat": -0.103,
+      "seasonality": -0.022
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 19.3,
+     "mean_hold": 3.3,
+     "time_in": 0.253,
+     "phi": {
+      "breakout": 0.072,
+      "bollinger_squeeze": 0.06,
+      "vcp": 0.104,
+      "ma_cross": 0.088,
+      "ma_crossover": -0.012,
+      "macd": 0.165,
+      "hull_ma": 0.276,
+      "ts_momentum": 0.037,
+      "stretch_reversion": -0.099,
+      "rsi_reversion": -0.042,
+      "stoch_rsi": -0.093,
+      "rsi2_trend": -0.159,
+      "divergence": -0.058,
+      "log_corridor": 0.022,
+      "dead_cat": -0.017,
+      "seasonality": -0.024
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 22.6,
+     "mean_hold": 3.5,
+     "time_in": 0.314,
+     "phi": {
+      "breakout": 0.133,
+      "bollinger_squeeze": 0.027,
+      "vcp": 0.093,
+      "ma_cross": 0.129,
+      "ma_crossover": -0.007,
+      "macd": 0.191,
+      "hull_ma": 0.397,
+      "ts_momentum": 0.081,
+      "stretch_reversion": -0.169,
+      "rsi_reversion": -0.087,
+      "stoch_rsi": -0.085,
+      "rsi2_trend": -0.234,
+      "divergence": -0.11,
+      "log_corridor": -0.039,
+      "dead_cat": -0.023,
+      "seasonality": -0.023
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 18.4,
+     "mean_hold": 2.2,
+     "time_in": 0.159,
+     "phi": {
+      "breakout": -0.111,
+      "bollinger_squeeze": -0.074,
+      "vcp": -0.061,
+      "ma_cross": -0.071,
+      "ma_crossover": -0.017,
+      "macd": -0.072,
+      "hull_ma": -0.149,
+      "ts_momentum": -0.027,
+      "stretch_reversion": 0.069,
+      "rsi_reversion": 0.007,
+      "stoch_rsi": 0.064,
+      "rsi2_trend": 0.085,
+      "divergence": 0.018,
+      "log_corridor": -0.005,
+      "dead_cat": 0.001,
+      "seasonality": -0.004
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 0.8,
+     "mean_hold": 3.0,
+     "time_in": 0.01,
+     "phi": {
+      "breakout": -0.078,
+      "bollinger_squeeze": -0.03,
+      "vcp": -0.049,
+      "ma_cross": -0.02,
+      "ma_crossover": -0.043,
+      "macd": -0.078,
+      "hull_ma": 0.012,
+      "ts_momentum": -0.028,
+      "stretch_reversion": 0.076,
+      "rsi_reversion": 0.076,
+      "stoch_rsi": 0.032,
+      "rsi2_trend": -0.004,
+      "divergence": 0.011,
+      "log_corridor": -0.047,
+      "dead_cat": 0.012,
+      "seasonality": -0.022
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 1.4,
+     "mean_hold": 5.0,
+     "time_in": 0.027,
+     "phi": {
+      "breakout": 0.142,
+      "bollinger_squeeze": 0.103,
+      "vcp": -0.039,
+      "ma_cross": 0.105,
+      "ma_crossover": 0.081,
+      "macd": 0.127,
+      "hull_ma": 0.1,
+      "ts_momentum": 0.091,
+      "stretch_reversion": -0.093,
+      "rsi_reversion": -0.079,
+      "stoch_rsi": -0.018,
+      "rsi2_trend": -0.063,
+      "divergence": -0.049,
+      "log_corridor": -0.056,
+      "dead_cat": -0.03,
+      "seasonality": -0.006
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 24.1,
+     "mean_hold": 6.3,
+     "time_in": 0.6,
+     "phi": {
+      "breakout": 0.426,
+      "bollinger_squeeze": 0.131,
+      "vcp": 0.287,
+      "ma_cross": 0.363,
+      "ma_crossover": 0.107,
+      "macd": 0.484,
+      "hull_ma": 0.672,
+      "ts_momentum": 0.17,
+      "stretch_reversion": -0.383,
+      "rsi_reversion": -0.259,
+      "stoch_rsi": -0.318,
+      "rsi2_trend": -0.463,
+      "divergence": -0.192,
+      "log_corridor": 0.005,
+      "dead_cat": 0.024,
+      "seasonality": 0.005
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 8.2,
+     "mean_hold": 5.1,
+     "time_in": 0.164,
+     "phi": {
+      "breakout": 0.045,
+      "bollinger_squeeze": -0.027,
+      "vcp": -0.005,
+      "ma_cross": 0.239,
+      "ma_crossover": 0.109,
+      "macd": -0.071,
+      "hull_ma": 0.127,
+      "ts_momentum": 0.224,
+      "stretch_reversion": -0.159,
+      "rsi_reversion": -0.128,
+      "stoch_rsi": 0.052,
+      "rsi2_trend": -0.093,
+      "divergence": -0.131,
+      "log_corridor": -0.026,
+      "dead_cat": 0.076,
+      "seasonality": -0.025
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": 0.004,
+      "bollinger_squeeze": 0.016,
+      "vcp": -0.008,
+      "ma_cross": 0.018,
+      "ma_crossover": -0.017,
+      "macd": -0.012,
+      "hull_ma": 0.025,
+      "ts_momentum": 0.008,
+      "stretch_reversion": -0.011,
+      "rsi_reversion": -0.002,
+      "stoch_rsi": 0.001,
+      "rsi2_trend": -0.035,
+      "divergence": -0.002,
+      "log_corridor": -0.011,
+      "dead_cat": -0.001,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": -0.002,
+      "bollinger_squeeze": -0.004,
+      "vcp": 0.002,
+      "ma_cross": -0.01,
+      "ma_crossover": 0.008,
+      "macd": 0.002,
+      "hull_ma": 0.004,
+      "ts_momentum": -0.002,
+      "stretch_reversion": 0.004,
+      "rsi_reversion": 0.001,
+      "stoch_rsi": -0.014,
+      "rsi2_trend": -0.004,
+      "divergence": -0.001,
+      "log_corridor": -0.002,
+      "dead_cat": 0.001,
+      "seasonality": 0.079
+     }
+    }
+   }
+  },
+  "IWM": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 6.5,
+     "mean_hold": 17.0,
+     "time_in": 0.44
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 0.8,
+     "mean_hold": 10.9,
+     "time_in": 0.036
+    },
+    "vcp": {
+     "trades_yr": 10.5,
+     "mean_hold": 4.6,
+     "time_in": 0.193
+    },
+    "ma_cross": {
+     "trades_yr": 9.2,
+     "mean_hold": 17.5,
+     "time_in": 0.637
+    },
+    "ma_crossover": {
+     "trades_yr": 5.0,
+     "mean_hold": 30.4,
+     "time_in": 0.598
+    },
+    "macd": {
+     "trades_yr": 11.0,
+     "mean_hold": 11.3,
+     "time_in": 0.494
+    },
+    "hull_ma": {
+     "trades_yr": 27.0,
+     "mean_hold": 4.9,
+     "time_in": 0.527
+    },
+    "ts_momentum": {
+     "trades_yr": 8.3,
+     "mean_hold": 19.8,
+     "time_in": 0.648
+    },
+    "stretch_reversion": {
+     "trades_yr": 6.0,
+     "mean_hold": 12.3,
+     "time_in": 0.29
+    },
+    "rsi_reversion": {
+     "trades_yr": 4.3,
+     "mean_hold": 22.5,
+     "time_in": 0.385
+    },
+    "stoch_rsi": {
+     "trades_yr": 8.7,
+     "mean_hold": 14.3,
+     "time_in": 0.494
+    },
+    "rsi2_trend": {
+     "trades_yr": 7.2,
+     "mean_hold": 3.9,
+     "time_in": 0.111
+    },
+    "divergence": {
+     "trades_yr": 2.7,
+     "mean_hold": 11.9,
+     "time_in": 0.125
+    },
+    "log_corridor": {
+     "trades_yr": 0.8,
+     "mean_hold": 151.8,
+     "time_in": 0.497
+    },
+    "dead_cat": {
+     "trades_yr": 0.2,
+     "mean_hold": 442.5,
+     "time_in": 0.322
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 12.7,
+     "mean_hold": 1.8,
+     "time_in": 0.09,
+     "phi": {
+      "breakout": -0.142,
+      "bollinger_squeeze": -0.026,
+      "vcp": -0.102,
+      "ma_cross": -0.15,
+      "ma_crossover": -0.021,
+      "macd": -0.167,
+      "hull_ma": -0.328,
+      "ts_momentum": -0.129,
+      "stretch_reversion": 0.148,
+      "rsi_reversion": 0.105,
+      "stoch_rsi": 0.116,
+      "rsi2_trend": 0.343,
+      "divergence": 0.116,
+      "log_corridor": 0.025,
+      "dead_cat": -0.042,
+      "seasonality": -0.022
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 64.7,
+     "mean_hold": 1.8,
+     "time_in": 0.466,
+     "phi": {
+      "breakout": -0.091,
+      "bollinger_squeeze": -0.022,
+      "vcp": -0.094,
+      "ma_cross": -0.146,
+      "ma_crossover": 0.008,
+      "macd": -0.105,
+      "hull_ma": -0.295,
+      "ts_momentum": -0.088,
+      "stretch_reversion": 0.1,
+      "rsi_reversion": 0.036,
+      "stoch_rsi": 0.077,
+      "rsi2_trend": 0.175,
+      "divergence": 0.074,
+      "log_corridor": 0.003,
+      "dead_cat": -0.037,
+      "seasonality": -0.034
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 8.3,
+     "mean_hold": 6.2,
+     "time_in": 0.202,
+     "phi": {
+      "breakout": -0.384,
+      "bollinger_squeeze": -0.097,
+      "vcp": -0.223,
+      "ma_cross": -0.387,
+      "ma_crossover": -0.211,
+      "macd": -0.391,
+      "hull_ma": -0.232,
+      "ts_momentum": -0.279,
+      "stretch_reversion": 0.465,
+      "rsi_reversion": 0.383,
+      "stoch_rsi": 0.29,
+      "rsi2_trend": 0.32,
+      "divergence": 0.195,
+      "log_corridor": 0.184,
+      "dead_cat": -0.105,
+      "seasonality": -0.019
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 19.1,
+     "mean_hold": 3.3,
+     "time_in": 0.248,
+     "phi": {
+      "breakout": 0.02,
+      "bollinger_squeeze": -0.024,
+      "vcp": 0.016,
+      "ma_cross": 0.04,
+      "ma_crossover": -0.048,
+      "macd": 0.104,
+      "hull_ma": 0.205,
+      "ts_momentum": 0.026,
+      "stretch_reversion": -0.055,
+      "rsi_reversion": 0.011,
+      "stoch_rsi": -0.031,
+      "rsi2_trend": -0.142,
+      "divergence": -0.062,
+      "log_corridor": -0.008,
+      "dead_cat": -0.017,
+      "seasonality": -0.01
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 21.2,
+     "mean_hold": 3.4,
+     "time_in": 0.285,
+     "phi": {
+      "breakout": 0.162,
+      "bollinger_squeeze": 0.031,
+      "vcp": 0.082,
+      "ma_cross": 0.124,
+      "ma_crossover": -0.005,
+      "macd": 0.205,
+      "hull_ma": 0.396,
+      "ts_momentum": 0.087,
+      "stretch_reversion": -0.158,
+      "rsi_reversion": -0.077,
+      "stoch_rsi": -0.137,
+      "rsi2_trend": -0.206,
+      "divergence": -0.122,
+      "log_corridor": 0.027,
+      "dead_cat": 0.01,
+      "seasonality": -0.024
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 16.4,
+     "mean_hold": 2.2,
+     "time_in": 0.142,
+     "phi": {
+      "breakout": -0.064,
+      "bollinger_squeeze": -0.011,
+      "vcp": -0.061,
+      "ma_cross": -0.064,
+      "ma_crossover": -0.005,
+      "macd": -0.087,
+      "hull_ma": -0.147,
+      "ts_momentum": -0.012,
+      "stretch_reversion": 0.094,
+      "rsi_reversion": 0.053,
+      "stoch_rsi": 0.067,
+      "rsi2_trend": 0.128,
+      "divergence": 0.048,
+      "log_corridor": 0.029,
+      "dead_cat": -0.008,
+      "seasonality": 0.002
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 1.5,
+     "mean_hold": 3.0,
+     "time_in": 0.017,
+     "phi": {
+      "breakout": -0.085,
+      "bollinger_squeeze": -0.026,
+      "vcp": -0.044,
+      "ma_cross": -0.084,
+      "ma_crossover": -0.049,
+      "macd": -0.115,
+      "hull_ma": -0.052,
+      "ts_momentum": -0.03,
+      "stretch_reversion": 0.092,
+      "rsi_reversion": 0.043,
+      "stoch_rsi": 0.068,
+      "rsi2_trend": 0.085,
+      "divergence": 0.05,
+      "log_corridor": 0.006,
+      "dead_cat": -0.021,
+      "seasonality": 0.009
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 1.9,
+     "mean_hold": 5.2,
+     "time_in": 0.04,
+     "phi": {
+      "breakout": 0.231,
+      "bollinger_squeeze": 0.161,
+      "vcp": -0.01,
+      "ma_cross": 0.154,
+      "ma_crossover": 0.114,
+      "macd": 0.195,
+      "hull_ma": 0.156,
+      "ts_momentum": 0.112,
+      "stretch_reversion": -0.131,
+      "rsi_reversion": -0.139,
+      "stoch_rsi": -0.161,
+      "rsi2_trend": -0.072,
+      "divergence": -0.077,
+      "log_corridor": -0.073,
+      "dead_cat": 0.018,
+      "seasonality": 0.007
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 26.4,
+     "mean_hold": 5.2,
+     "time_in": 0.544,
+     "phi": {
+      "breakout": 0.38,
+      "bollinger_squeeze": 0.081,
+      "vcp": 0.29,
+      "ma_cross": 0.305,
+      "ma_crossover": 0.061,
+      "macd": 0.507,
+      "hull_ma": 0.644,
+      "ts_momentum": 0.18,
+      "stretch_reversion": -0.373,
+      "rsi_reversion": -0.233,
+      "stoch_rsi": -0.337,
+      "rsi2_trend": -0.384,
+      "divergence": -0.212,
+      "log_corridor": -0.031,
+      "dead_cat": 0.045,
+      "seasonality": 0.013
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 6.8,
+     "mean_hold": 5.3,
+     "time_in": 0.144,
+     "phi": {
+      "breakout": 0.116,
+      "bollinger_squeeze": -0.056,
+      "vcp": -0.064,
+      "ma_cross": 0.247,
+      "ma_crossover": 0.179,
+      "macd": 0.014,
+      "hull_ma": 0.093,
+      "ts_momentum": 0.263,
+      "stretch_reversion": -0.175,
+      "rsi_reversion": -0.167,
+      "stoch_rsi": 0.01,
+      "rsi2_trend": -0.033,
+      "divergence": -0.124,
+      "log_corridor": -0.144,
+      "dead_cat": 0.173,
+      "seasonality": -0.004
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": 0.009,
+      "bollinger_squeeze": 0.034,
+      "vcp": 0.019,
+      "ma_cross": 0.011,
+      "ma_crossover": -0.012,
+      "macd": 0.018,
+      "hull_ma": 0.027,
+      "ts_momentum": 0.015,
+      "stretch_reversion": -0.017,
+      "rsi_reversion": -0.0,
+      "stoch_rsi": -0.002,
+      "rsi2_trend": -0.046,
+      "divergence": -0.029,
+      "log_corridor": -0.026,
+      "dead_cat": -0.006,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": -0.003,
+      "bollinger_squeeze": 0.006,
+      "vcp": -0.015,
+      "ma_cross": -0.007,
+      "ma_crossover": -0.009,
+      "macd": -0.002,
+      "hull_ma": 0.02,
+      "ts_momentum": -0.001,
+      "stretch_reversion": 0.013,
+      "rsi_reversion": 0.003,
+      "stoch_rsi": -0.002,
+      "rsi2_trend": -0.019,
+      "divergence": -0.005,
+      "log_corridor": 0.004,
+      "dead_cat": 0.001,
+      "seasonality": 0.079
+     }
+    }
+   }
+  },
+  "AAPL": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 5.8,
+     "mean_hold": 22.9,
+     "time_in": 0.524
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 1.8,
+     "mean_hold": 26.2,
+     "time_in": 0.191
+    },
+    "vcp": {
+     "trades_yr": 10.9,
+     "mean_hold": 5.1,
+     "time_in": 0.223
+    },
+    "ma_cross": {
+     "trades_yr": 7.7,
+     "mean_hold": 21.5,
+     "time_in": 0.656
+    },
+    "ma_crossover": {
+     "trades_yr": 4.3,
+     "mean_hold": 37.5,
+     "time_in": 0.641
+    },
+    "macd": {
+     "trades_yr": 9.8,
+     "mean_hold": 13.1,
+     "time_in": 0.509
+    },
+    "hull_ma": {
+     "trades_yr": 25.2,
+     "mean_hold": 5.6,
+     "time_in": 0.557
+    },
+    "ts_momentum": {
+     "trades_yr": 5.4,
+     "mean_hold": 32.8,
+     "time_in": 0.705
+    },
+    "stretch_reversion": {
+     "trades_yr": 4.7,
+     "mean_hold": 13.7,
+     "time_in": 0.255
+    },
+    "rsi_reversion": {
+     "trades_yr": 4.4,
+     "mean_hold": 20.3,
+     "time_in": 0.354
+    },
+    "stoch_rsi": {
+     "trades_yr": 8.5,
+     "mean_hold": 14.2,
+     "time_in": 0.482
+    },
+    "rsi2_trend": {
+     "trades_yr": 8.5,
+     "mean_hold": 4.1,
+     "time_in": 0.14
+    },
+    "divergence": {
+     "trades_yr": 2.4,
+     "mean_hold": 12.7,
+     "time_in": 0.12
+    },
+    "log_corridor": {
+     "trades_yr": 0.8,
+     "mean_hold": 170.4,
+     "time_in": 0.558
+    },
+    "dead_cat": {
+     "trades_yr": 1.2,
+     "mean_hold": 43.7,
+     "time_in": 0.207
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 14.0,
+     "mean_hold": 1.7,
+     "time_in": 0.096,
+     "phi": {
+      "breakout": -0.134,
+      "bollinger_squeeze": -0.064,
+      "vcp": -0.124,
+      "ma_cross": -0.161,
+      "ma_crossover": -0.016,
+      "macd": -0.167,
+      "hull_ma": -0.351,
+      "ts_momentum": -0.065,
+      "stretch_reversion": 0.141,
+      "rsi_reversion": 0.089,
+      "stoch_rsi": 0.126,
+      "rsi2_trend": 0.346,
+      "divergence": 0.077,
+      "log_corridor": 0.019,
+      "dead_cat": -0.041,
+      "seasonality": 0.02
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 63.7,
+     "mean_hold": 1.8,
+     "time_in": 0.464,
+     "phi": {
+      "breakout": -0.086,
+      "bollinger_squeeze": -0.057,
+      "vcp": -0.107,
+      "ma_cross": -0.123,
+      "ma_crossover": -0.0,
+      "macd": -0.112,
+      "hull_ma": -0.28,
+      "ts_momentum": -0.051,
+      "stretch_reversion": 0.11,
+      "rsi_reversion": 0.046,
+      "stoch_rsi": 0.096,
+      "rsi2_trend": 0.176,
+      "divergence": 0.06,
+      "log_corridor": 0.014,
+      "dead_cat": -0.03,
+      "seasonality": -0.016
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 8.3,
+     "mean_hold": 6.0,
+     "time_in": 0.196,
+     "phi": {
+      "breakout": -0.406,
+      "bollinger_squeeze": -0.207,
+      "vcp": -0.233,
+      "ma_cross": -0.397,
+      "ma_crossover": -0.187,
+      "macd": -0.395,
+      "hull_ma": -0.282,
+      "ts_momentum": -0.204,
+      "stretch_reversion": 0.469,
+      "rsi_reversion": 0.307,
+      "stoch_rsi": 0.266,
+      "rsi2_trend": 0.341,
+      "divergence": 0.232,
+      "log_corridor": 0.118,
+      "dead_cat": -0.082,
+      "seasonality": -0.007
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 17.7,
+     "mean_hold": 3.2,
+     "time_in": 0.228,
+     "phi": {
+      "breakout": 0.016,
+      "bollinger_squeeze": 0.007,
+      "vcp": 0.02,
+      "ma_cross": 0.051,
+      "ma_crossover": -0.045,
+      "macd": 0.034,
+      "hull_ma": 0.198,
+      "ts_momentum": 0.008,
+      "stretch_reversion": -0.02,
+      "rsi_reversion": -0.024,
+      "stoch_rsi": -0.012,
+      "rsi2_trend": -0.147,
+      "divergence": -0.027,
+      "log_corridor": -0.0,
+      "dead_cat": 0.024,
+      "seasonality": -0.016
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 19.3,
+     "mean_hold": 3.3,
+     "time_in": 0.252,
+     "phi": {
+      "breakout": 0.148,
+      "bollinger_squeeze": 0.072,
+      "vcp": 0.07,
+      "ma_cross": 0.161,
+      "ma_crossover": 0.046,
+      "macd": 0.182,
+      "hull_ma": 0.348,
+      "ts_momentum": 0.065,
+      "stretch_reversion": -0.12,
+      "rsi_reversion": -0.092,
+      "stoch_rsi": -0.123,
+      "rsi2_trend": -0.198,
+      "divergence": -0.103,
+      "log_corridor": -0.007,
+      "dead_cat": 0.068,
+      "seasonality": 0.028
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 17.1,
+     "mean_hold": 2.2,
+     "time_in": 0.152,
+     "phi": {
+      "breakout": -0.041,
+      "bollinger_squeeze": -0.046,
+      "vcp": -0.046,
+      "ma_cross": -0.022,
+      "ma_crossover": 0.021,
+      "macd": -0.049,
+      "hull_ma": -0.175,
+      "ts_momentum": -0.001,
+      "stretch_reversion": 0.057,
+      "rsi_reversion": 0.019,
+      "stoch_rsi": 0.048,
+      "rsi2_trend": 0.066,
+      "divergence": 0.034,
+      "log_corridor": -0.031,
+      "dead_cat": 0.067,
+      "seasonality": 0.0
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 0.6,
+     "mean_hold": 3.0,
+     "time_in": 0.007,
+     "phi": {
+      "breakout": -0.058,
+      "bollinger_squeeze": -0.039,
+      "vcp": -0.043,
+      "ma_cross": -0.074,
+      "ma_crossover": -0.071,
+      "macd": -0.065,
+      "hull_ma": -0.028,
+      "ts_momentum": -0.066,
+      "stretch_reversion": 0.087,
+      "rsi_reversion": 0.081,
+      "stoch_rsi": 0.03,
+      "rsi2_trend": 0.071,
+      "divergence": 0.053,
+      "log_corridor": 0.018,
+      "dead_cat": -0.041,
+      "seasonality": 0.003
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 3.8,
+     "mean_hold": 5.3,
+     "time_in": 0.079,
+     "phi": {
+      "breakout": 0.255,
+      "bollinger_squeeze": 0.105,
+      "vcp": -0.046,
+      "ma_cross": 0.198,
+      "ma_crossover": 0.174,
+      "macd": 0.196,
+      "hull_ma": 0.163,
+      "ts_momentum": 0.124,
+      "stretch_reversion": -0.165,
+      "rsi_reversion": -0.152,
+      "stoch_rsi": -0.128,
+      "rsi2_trend": -0.095,
+      "divergence": -0.108,
+      "log_corridor": -0.106,
+      "dead_cat": 0.034,
+      "seasonality": 0.036
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 22.9,
+     "mean_hold": 6.4,
+     "time_in": 0.582,
+     "phi": {
+      "breakout": 0.417,
+      "bollinger_squeeze": 0.216,
+      "vcp": 0.271,
+      "ma_cross": 0.383,
+      "ma_crossover": 0.119,
+      "macd": 0.518,
+      "hull_ma": 0.665,
+      "ts_momentum": 0.194,
+      "stretch_reversion": -0.393,
+      "rsi_reversion": -0.27,
+      "stoch_rsi": -0.351,
+      "rsi2_trend": -0.474,
+      "divergence": -0.236,
+      "log_corridor": -0.045,
+      "dead_cat": 0.086,
+      "seasonality": 0.003
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 6.1,
+     "mean_hold": 5.3,
+     "time_in": 0.128,
+     "phi": {
+      "breakout": 0.248,
+      "bollinger_squeeze": 0.157,
+      "vcp": -0.006,
+      "ma_cross": 0.262,
+      "ma_crossover": 0.212,
+      "macd": 0.041,
+      "hull_ma": 0.147,
+      "ts_momentum": 0.219,
+      "stretch_reversion": -0.217,
+      "rsi_reversion": -0.207,
+      "stoch_rsi": 0.02,
+      "rsi2_trend": -0.12,
+      "divergence": -0.142,
+      "log_corridor": -0.098,
+      "dead_cat": 0.022,
+      "seasonality": 0.016
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": -0.01,
+      "bollinger_squeeze": 0.005,
+      "vcp": 0.022,
+      "ma_cross": -0.017,
+      "ma_crossover": -0.014,
+      "macd": -0.004,
+      "hull_ma": 0.012,
+      "ts_momentum": -0.014,
+      "stretch_reversion": 0.011,
+      "rsi_reversion": 0.028,
+      "stoch_rsi": 0.019,
+      "rsi2_trend": -0.014,
+      "divergence": 0.015,
+      "log_corridor": -0.004,
+      "dead_cat": -0.031,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": -0.005,
+      "bollinger_squeeze": 0.015,
+      "vcp": -0.001,
+      "ma_cross": -0.009,
+      "ma_crossover": 0.007,
+      "macd": -0.017,
+      "hull_ma": -0.002,
+      "ts_momentum": -0.004,
+      "stretch_reversion": 0.006,
+      "rsi_reversion": 0.004,
+      "stoch_rsi": -0.012,
+      "rsi2_trend": 0.0,
+      "divergence": -0.001,
+      "log_corridor": -0.0,
+      "dead_cat": -0.0,
+      "seasonality": 0.079
+     }
+    }
+   }
+  },
+  "MSFT": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 6.6,
+     "mean_hold": 19.2,
+     "time_in": 0.502
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 1.3,
+     "mean_hold": 19.5,
+     "time_in": 0.099
+    },
+    "vcp": {
+     "trades_yr": 11.2,
+     "mean_hold": 5.2,
+     "time_in": 0.23
+    },
+    "ma_cross": {
+     "trades_yr": 9.7,
+     "mean_hold": 18.2,
+     "time_in": 0.7
+    },
+    "ma_crossover": {
+     "trades_yr": 5.0,
+     "mean_hold": 33.9,
+     "time_in": 0.679
+    },
+    "macd": {
+     "trades_yr": 11.5,
+     "mean_hold": 10.9,
+     "time_in": 0.495
+    },
+    "hull_ma": {
+     "trades_yr": 24.9,
+     "mean_hold": 5.8,
+     "time_in": 0.568
+    },
+    "ts_momentum": {
+     "trades_yr": 6.6,
+     "mean_hold": 27.9,
+     "time_in": 0.732
+    },
+    "stretch_reversion": {
+     "trades_yr": 5.9,
+     "mean_hold": 9.7,
+     "time_in": 0.227
+    },
+    "rsi_reversion": {
+     "trades_yr": 4.6,
+     "mean_hold": 19.4,
+     "time_in": 0.353
+    },
+    "stoch_rsi": {
+     "trades_yr": 9.5,
+     "mean_hold": 12.6,
+     "time_in": 0.477
+    },
+    "rsi2_trend": {
+     "trades_yr": 7.4,
+     "mean_hold": 3.5,
+     "time_in": 0.103
+    },
+    "divergence": {
+     "trades_yr": 2.6,
+     "mean_hold": 8.1,
+     "time_in": 0.083
+    },
+    "log_corridor": {
+     "trades_yr": 1.3,
+     "mean_hold": 98.5,
+     "time_in": 0.502
+    },
+    "dead_cat": {
+     "trades_yr": 1.1,
+     "mean_hold": 58.2,
+     "time_in": 0.254
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 11.9,
+     "mean_hold": 1.8,
+     "time_in": 0.084,
+     "phi": {
+      "breakout": -0.17,
+      "bollinger_squeeze": -0.056,
+      "vcp": -0.121,
+      "ma_cross": -0.143,
+      "ma_crossover": -0.012,
+      "macd": -0.176,
+      "hull_ma": -0.333,
+      "ts_momentum": -0.123,
+      "stretch_reversion": 0.172,
+      "rsi_reversion": 0.118,
+      "stoch_rsi": 0.124,
+      "rsi2_trend": 0.326,
+      "divergence": 0.085,
+      "log_corridor": -0.033,
+      "dead_cat": -0.037,
+      "seasonality": 0.006
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 65.5,
+     "mean_hold": 1.8,
+     "time_in": 0.46,
+     "phi": {
+      "breakout": -0.12,
+      "bollinger_squeeze": -0.028,
+      "vcp": -0.094,
+      "ma_cross": -0.154,
+      "ma_crossover": 0.009,
+      "macd": -0.085,
+      "hull_ma": -0.29,
+      "ts_momentum": -0.087,
+      "stretch_reversion": 0.095,
+      "rsi_reversion": 0.053,
+      "stoch_rsi": 0.084,
+      "rsi2_trend": 0.163,
+      "divergence": 0.045,
+      "log_corridor": -0.025,
+      "dead_cat": -0.021,
+      "seasonality": 0.026
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 8.6,
+     "mean_hold": 6.1,
+     "time_in": 0.207,
+     "phi": {
+      "breakout": -0.376,
+      "bollinger_squeeze": -0.152,
+      "vcp": -0.228,
+      "ma_cross": -0.335,
+      "ma_crossover": -0.133,
+      "macd": -0.395,
+      "hull_ma": -0.259,
+      "ts_momentum": -0.162,
+      "stretch_reversion": 0.437,
+      "rsi_reversion": 0.298,
+      "stoch_rsi": 0.257,
+      "rsi2_trend": 0.323,
+      "divergence": 0.142,
+      "log_corridor": 0.118,
+      "dead_cat": -0.063,
+      "seasonality": -0.005
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 17.5,
+     "mean_hold": 3.3,
+     "time_in": 0.229,
+     "phi": {
+      "breakout": 0.056,
+      "bollinger_squeeze": -0.031,
+      "vcp": 0.05,
+      "ma_cross": 0.055,
+      "ma_crossover": -0.011,
+      "macd": 0.078,
+      "hull_ma": 0.131,
+      "ts_momentum": 0.018,
+      "stretch_reversion": -0.055,
+      "rsi_reversion": -0.035,
+      "stoch_rsi": -0.084,
+      "rsi2_trend": -0.096,
+      "divergence": -0.035,
+      "log_corridor": 0.078,
+      "dead_cat": -0.014,
+      "seasonality": -0.033
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 20.1,
+     "mean_hold": 3.2,
+     "time_in": 0.257,
+     "phi": {
+      "breakout": 0.133,
+      "bollinger_squeeze": 0.055,
+      "vcp": 0.03,
+      "ma_cross": 0.131,
+      "ma_crossover": -0.001,
+      "macd": 0.113,
+      "hull_ma": 0.357,
+      "ts_momentum": 0.106,
+      "stretch_reversion": -0.134,
+      "rsi_reversion": -0.062,
+      "stoch_rsi": -0.09,
+      "rsi2_trend": -0.167,
+      "divergence": -0.102,
+      "log_corridor": -0.023,
+      "dead_cat": -0.005,
+      "seasonality": -0.046
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 16.7,
+     "mean_hold": 2.1,
+     "time_in": 0.139,
+     "phi": {
+      "breakout": -0.111,
+      "bollinger_squeeze": -0.049,
+      "vcp": -0.027,
+      "ma_cross": -0.068,
+      "ma_crossover": -0.053,
+      "macd": -0.103,
+      "hull_ma": -0.138,
+      "ts_momentum": -0.058,
+      "stretch_reversion": 0.059,
+      "rsi_reversion": 0.042,
+      "stoch_rsi": 0.09,
+      "rsi2_trend": 0.078,
+      "divergence": 0.058,
+      "log_corridor": 0.051,
+      "dead_cat": 0.034,
+      "seasonality": -0.001
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 0.6,
+     "mean_hold": 3.0,
+     "time_in": 0.008,
+     "phi": {
+      "breakout": -0.088,
+      "bollinger_squeeze": -0.029,
+      "vcp": -0.048,
+      "ma_cross": -0.006,
+      "ma_crossover": -0.002,
+      "macd": -0.079,
+      "hull_ma": -0.008,
+      "ts_momentum": 0.025,
+      "stretch_reversion": 0.092,
+      "rsi_reversion": 0.066,
+      "stoch_rsi": 0.042,
+      "rsi2_trend": 0.067,
+      "divergence": 0.019,
+      "log_corridor": 0.021,
+      "dead_cat": -0.022,
+      "seasonality": -0.02
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 4.3,
+     "mean_hold": 5.0,
+     "time_in": 0.086,
+     "phi": {
+      "breakout": 0.288,
+      "bollinger_squeeze": 0.171,
+      "vcp": -0.02,
+      "ma_cross": 0.173,
+      "ma_crossover": 0.189,
+      "macd": 0.269,
+      "hull_ma": 0.129,
+      "ts_momentum": 0.142,
+      "stretch_reversion": -0.154,
+      "rsi_reversion": -0.192,
+      "stoch_rsi": -0.171,
+      "rsi2_trend": -0.091,
+      "divergence": -0.092,
+      "log_corridor": -0.137,
+      "dead_cat": 0.062,
+      "seasonality": 0.071
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 26.2,
+     "mean_hold": 5.6,
+     "time_in": 0.587,
+     "phi": {
+      "breakout": 0.404,
+      "bollinger_squeeze": 0.145,
+      "vcp": 0.263,
+      "ma_cross": 0.341,
+      "ma_crossover": 0.07,
+      "macd": 0.487,
+      "hull_ma": 0.64,
+      "ts_momentum": 0.183,
+      "stretch_reversion": -0.381,
+      "rsi_reversion": -0.24,
+      "stoch_rsi": -0.331,
+      "rsi2_trend": -0.404,
+      "divergence": -0.198,
+      "log_corridor": -0.024,
+      "dead_cat": 0.036,
+      "seasonality": 0.004
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 7.7,
+     "mean_hold": 5.6,
+     "time_in": 0.17,
+     "phi": {
+      "breakout": 0.135,
+      "bollinger_squeeze": 0.041,
+      "vcp": 0.027,
+      "ma_cross": 0.271,
+      "ma_crossover": 0.155,
+      "macd": -0.039,
+      "hull_ma": 0.15,
+      "ts_momentum": 0.248,
+      "stretch_reversion": -0.196,
+      "rsi_reversion": -0.111,
+      "stoch_rsi": 0.031,
+      "rsi2_trend": -0.093,
+      "divergence": -0.115,
+      "log_corridor": -0.131,
+      "dead_cat": 0.088,
+      "seasonality": 0.003
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": -0.005,
+      "bollinger_squeeze": 0.023,
+      "vcp": 0.009,
+      "ma_cross": -0.016,
+      "ma_crossover": -0.019,
+      "macd": -0.002,
+      "hull_ma": 0.004,
+      "ts_momentum": 0.008,
+      "stretch_reversion": 0.006,
+      "rsi_reversion": 0.009,
+      "stoch_rsi": 0.001,
+      "rsi2_trend": -0.023,
+      "divergence": -0.004,
+      "log_corridor": 0.018,
+      "dead_cat": -0.024,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": -0.012,
+      "bollinger_squeeze": -0.0,
+      "vcp": -0.029,
+      "ma_cross": -0.007,
+      "ma_crossover": 0.011,
+      "macd": -0.005,
+      "hull_ma": 0.03,
+      "ts_momentum": 0.004,
+      "stretch_reversion": 0.004,
+      "rsi_reversion": -0.008,
+      "stoch_rsi": -0.025,
+      "rsi2_trend": -0.01,
+      "divergence": -0.007,
+      "log_corridor": -0.001,
+      "dead_cat": -0.0,
+      "seasonality": 0.079
+     }
+    }
+   }
+  },
+  "NVDA": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 5.9,
+     "mean_hold": 21.8,
+     "time_in": 0.508
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 0.7,
+     "mean_hold": 17.2,
+     "time_in": 0.05
+    },
+    "vcp": {
+     "trades_yr": 10.9,
+     "mean_hold": 5.6,
+     "time_in": 0.242
+    },
+    "ma_cross": {
+     "trades_yr": 7.9,
+     "mean_hold": 22.8,
+     "time_in": 0.713
+    },
+    "ma_crossover": {
+     "trades_yr": 4.5,
+     "mean_hold": 37.9,
+     "time_in": 0.675
+    },
+    "macd": {
+     "trades_yr": 10.6,
+     "mean_hold": 11.9,
+     "time_in": 0.504
+    },
+    "hull_ma": {
+     "trades_yr": 25.2,
+     "mean_hold": 5.6,
+     "time_in": 0.559
+    },
+    "ts_momentum": {
+     "trades_yr": 5.4,
+     "mean_hold": 35.1,
+     "time_in": 0.754
+    },
+    "stretch_reversion": {
+     "trades_yr": 6.0,
+     "mean_hold": 10.1,
+     "time_in": 0.239
+    },
+    "rsi_reversion": {
+     "trades_yr": 4.4,
+     "mean_hold": 19.1,
+     "time_in": 0.333
+    },
+    "stoch_rsi": {
+     "trades_yr": 9.6,
+     "mean_hold": 13.3,
+     "time_in": 0.508
+    },
+    "rsi2_trend": {
+     "trades_yr": 8.9,
+     "mean_hold": 3.7,
+     "time_in": 0.131
+    },
+    "divergence": {
+     "trades_yr": 2.4,
+     "mean_hold": 11.1,
+     "time_in": 0.105
+    },
+    "log_corridor": {
+     "trades_yr": 0.8,
+     "mean_hold": 155.9,
+     "time_in": 0.511
+    },
+    "dead_cat": {
+     "trades_yr": 3.4,
+     "mean_hold": 38.4,
+     "time_in": 0.517
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 13.5,
+     "mean_hold": 1.6,
+     "time_in": 0.087,
+     "phi": {
+      "breakout": -0.127,
+      "bollinger_squeeze": -0.012,
+      "vcp": -0.117,
+      "ma_cross": -0.141,
+      "ma_crossover": -0.009,
+      "macd": -0.133,
+      "hull_ma": -0.343,
+      "ts_momentum": -0.1,
+      "stretch_reversion": 0.124,
+      "rsi_reversion": 0.116,
+      "stoch_rsi": 0.061,
+      "rsi2_trend": 0.324,
+      "divergence": 0.088,
+      "log_corridor": -0.008,
+      "dead_cat": -0.066,
+      "seasonality": -0.002
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 64.6,
+     "mean_hold": 1.8,
+     "time_in": 0.457,
+     "phi": {
+      "breakout": -0.078,
+      "bollinger_squeeze": -0.013,
+      "vcp": -0.078,
+      "ma_cross": -0.118,
+      "ma_crossover": 0.003,
+      "macd": -0.086,
+      "hull_ma": -0.287,
+      "ts_momentum": -0.068,
+      "stretch_reversion": 0.08,
+      "rsi_reversion": 0.048,
+      "stoch_rsi": 0.062,
+      "rsi2_trend": 0.172,
+      "divergence": 0.061,
+      "log_corridor": 0.0,
+      "dead_cat": -0.05,
+      "seasonality": -0.034
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 8.8,
+     "mean_hold": 5.7,
+     "time_in": 0.2,
+     "phi": {
+      "breakout": -0.42,
+      "bollinger_squeeze": -0.115,
+      "vcp": -0.246,
+      "ma_cross": -0.382,
+      "ma_crossover": -0.199,
+      "macd": -0.409,
+      "hull_ma": -0.279,
+      "ts_momentum": -0.234,
+      "stretch_reversion": 0.459,
+      "rsi_reversion": 0.349,
+      "stoch_rsi": 0.321,
+      "rsi2_trend": 0.416,
+      "divergence": 0.269,
+      "log_corridor": 0.129,
+      "dead_cat": -0.198,
+      "seasonality": 0.016
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 17.1,
+     "mean_hold": 3.2,
+     "time_in": 0.214,
+     "phi": {
+      "breakout": 0.006,
+      "bollinger_squeeze": -0.043,
+      "vcp": 0.028,
+      "ma_cross": 0.017,
+      "ma_crossover": -0.049,
+      "macd": -0.002,
+      "hull_ma": 0.134,
+      "ts_momentum": 0.028,
+      "stretch_reversion": -0.026,
+      "rsi_reversion": 0.015,
+      "stoch_rsi": -0.001,
+      "rsi2_trend": -0.113,
+      "divergence": -0.066,
+      "log_corridor": 0.03,
+      "dead_cat": 0.032,
+      "seasonality": -0.0
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 19.6,
+     "mean_hold": 3.4,
+     "time_in": 0.264,
+     "phi": {
+      "breakout": 0.126,
+      "bollinger_squeeze": 0.036,
+      "vcp": 0.083,
+      "ma_cross": 0.124,
+      "ma_crossover": 0.005,
+      "macd": 0.149,
+      "hull_ma": 0.392,
+      "ts_momentum": 0.07,
+      "stretch_reversion": -0.136,
+      "rsi_reversion": -0.021,
+      "stoch_rsi": -0.104,
+      "rsi2_trend": -0.216,
+      "divergence": -0.084,
+      "log_corridor": -0.065,
+      "dead_cat": 0.071,
+      "seasonality": -0.018
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 16.0,
+     "mean_hold": 2.2,
+     "time_in": 0.137,
+     "phi": {
+      "breakout": -0.123,
+      "bollinger_squeeze": -0.024,
+      "vcp": -0.072,
+      "ma_cross": -0.113,
+      "ma_crossover": -0.045,
+      "macd": -0.096,
+      "hull_ma": -0.176,
+      "ts_momentum": -0.073,
+      "stretch_reversion": 0.102,
+      "rsi_reversion": 0.076,
+      "stoch_rsi": 0.078,
+      "rsi2_trend": 0.093,
+      "divergence": 0.071,
+      "log_corridor": 0.025,
+      "dead_cat": -0.075,
+      "seasonality": -0.005
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 0.7,
+     "mean_hold": 3.0,
+     "time_in": 0.009,
+     "phi": {
+      "breakout": -0.095,
+      "bollinger_squeeze": -0.022,
+      "vcp": -0.053,
+      "ma_cross": -0.07,
+      "ma_crossover": -0.035,
+      "macd": -0.087,
+      "hull_ma": -0.003,
+      "ts_momentum": -0.055,
+      "stretch_reversion": 0.113,
+      "rsi_reversion": 0.083,
+      "stoch_rsi": 0.038,
+      "rsi2_trend": -0.013,
+      "divergence": 0.083,
+      "log_corridor": 0.021,
+      "dead_cat": -0.05,
+      "seasonality": 0.016
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 4.7,
+     "mean_hold": 5.3,
+     "time_in": 0.098,
+     "phi": {
+      "breakout": 0.303,
+      "bollinger_squeeze": 0.025,
+      "vcp": -0.064,
+      "ma_cross": 0.182,
+      "ma_crossover": 0.161,
+      "macd": 0.23,
+      "hull_ma": 0.199,
+      "ts_momentum": 0.103,
+      "stretch_reversion": -0.171,
+      "rsi_reversion": -0.153,
+      "stoch_rsi": -0.147,
+      "rsi2_trend": -0.106,
+      "divergence": -0.113,
+      "log_corridor": -0.073,
+      "dead_cat": 0.133,
+      "seasonality": -0.022
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 24.5,
+     "mean_hold": 6.1,
+     "time_in": 0.594,
+     "phi": {
+      "breakout": 0.385,
+      "bollinger_squeeze": 0.122,
+      "vcp": 0.257,
+      "ma_cross": 0.335,
+      "ma_crossover": 0.09,
+      "macd": 0.467,
+      "hull_ma": 0.67,
+      "ts_momentum": 0.193,
+      "stretch_reversion": -0.383,
+      "rsi_reversion": -0.248,
+      "stoch_rsi": -0.293,
+      "rsi2_trend": -0.465,
+      "divergence": -0.22,
+      "log_corridor": -0.066,
+      "dead_cat": 0.169,
+      "seasonality": -0.003
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 9.4,
+     "mean_hold": 5.4,
+     "time_in": 0.2,
+     "phi": {
+      "breakout": 0.314,
+      "bollinger_squeeze": 0.127,
+      "vcp": 0.044,
+      "ma_cross": 0.297,
+      "ma_crossover": 0.271,
+      "macd": 0.071,
+      "hull_ma": 0.147,
+      "ts_momentum": 0.269,
+      "stretch_reversion": -0.257,
+      "rsi_reversion": -0.224,
+      "stoch_rsi": -0.048,
+      "rsi2_trend": -0.116,
+      "divergence": -0.171,
+      "log_corridor": -0.132,
+      "dead_cat": 0.287,
+      "seasonality": -0.018
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": -0.011,
+      "bollinger_squeeze": 0.007,
+      "vcp": -0.005,
+      "ma_cross": -0.009,
+      "ma_crossover": -0.017,
+      "macd": 0.017,
+      "hull_ma": -0.001,
+      "ts_momentum": 0.003,
+      "stretch_reversion": 0.01,
+      "rsi_reversion": 0.009,
+      "stoch_rsi": 0.001,
+      "rsi2_trend": -0.009,
+      "divergence": 0.007,
+      "log_corridor": 0.003,
+      "dead_cat": -0.01,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": 0.008,
+      "bollinger_squeeze": 0.003,
+      "vcp": -0.012,
+      "ma_cross": 0.001,
+      "ma_crossover": -0.005,
+      "macd": -0.015,
+      "hull_ma": -0.007,
+      "ts_momentum": -0.001,
+      "stretch_reversion": 0.004,
+      "rsi_reversion": -0.004,
+      "stoch_rsi": -0.0,
+      "rsi2_trend": 0.01,
+      "divergence": -0.008,
+      "log_corridor": 0.0,
+      "dead_cat": -0.005,
+      "seasonality": 0.079
+     }
+    }
+   }
+  },
+  "AMD": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 5.0,
+     "mean_hold": 23.4,
+     "time_in": 0.46
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 0.9,
+     "mean_hold": 21.8,
+     "time_in": 0.079
+    },
+    "vcp": {
+     "trades_yr": 9.8,
+     "mean_hold": 5.1,
+     "time_in": 0.198
+    },
+    "ma_cross": {
+     "trades_yr": 8.1,
+     "mean_hold": 18.8,
+     "time_in": 0.602
+    },
+    "ma_crossover": {
+     "trades_yr": 4.7,
+     "mean_hold": 31.2,
+     "time_in": 0.578
+    },
+    "macd": {
+     "trades_yr": 10.5,
+     "mean_hold": 12.3,
+     "time_in": 0.513
+    },
+    "hull_ma": {
+     "trades_yr": 25.8,
+     "mean_hold": 5.3,
+     "time_in": 0.54
+    },
+    "ts_momentum": {
+     "trades_yr": 7.0,
+     "mean_hold": 23.5,
+     "time_in": 0.65
+    },
+    "stretch_reversion": {
+     "trades_yr": 6.0,
+     "mean_hold": 12.7,
+     "time_in": 0.301
+    },
+    "rsi_reversion": {
+     "trades_yr": 5.0,
+     "mean_hold": 19.8,
+     "time_in": 0.397
+    },
+    "stoch_rsi": {
+     "trades_yr": 8.9,
+     "mean_hold": 14.1,
+     "time_in": 0.496
+    },
+    "rsi2_trend": {
+     "trades_yr": 8.2,
+     "mean_hold": 3.7,
+     "time_in": 0.12
+    },
+    "divergence": {
+     "trades_yr": 2.8,
+     "mean_hold": 12.0,
+     "time_in": 0.135
+    },
+    "log_corridor": {
+     "trades_yr": 0.9,
+     "mean_hold": 146.0,
+     "time_in": 0.531
+    },
+    "dead_cat": {
+     "trades_yr": 4.2,
+     "mean_hold": 25.0,
+     "time_in": 0.419
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 13.9,
+     "mean_hold": 1.9,
+     "time_in": 0.104,
+     "phi": {
+      "breakout": -0.124,
+      "bollinger_squeeze": -0.043,
+      "vcp": -0.101,
+      "ma_cross": -0.09,
+      "ma_crossover": 0.012,
+      "macd": -0.144,
+      "hull_ma": -0.351,
+      "ts_momentum": -0.054,
+      "stretch_reversion": 0.121,
+      "rsi_reversion": 0.071,
+      "stoch_rsi": 0.113,
+      "rsi2_trend": 0.298,
+      "divergence": 0.071,
+      "log_corridor": 0.016,
+      "dead_cat": -0.035,
+      "seasonality": 0.007
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 64.7,
+     "mean_hold": 1.9,
+     "time_in": 0.478,
+     "phi": {
+      "breakout": -0.088,
+      "bollinger_squeeze": -0.022,
+      "vcp": -0.087,
+      "ma_cross": -0.099,
+      "ma_crossover": 0.026,
+      "macd": -0.111,
+      "hull_ma": -0.271,
+      "ts_momentum": -0.056,
+      "stretch_reversion": 0.083,
+      "rsi_reversion": 0.029,
+      "stoch_rsi": 0.105,
+      "rsi2_trend": 0.162,
+      "divergence": 0.061,
+      "log_corridor": 0.005,
+      "dead_cat": -0.035,
+      "seasonality": 0.001
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 9.4,
+     "mean_hold": 5.6,
+     "time_in": 0.209,
+     "phi": {
+      "breakout": -0.313,
+      "bollinger_squeeze": -0.118,
+      "vcp": -0.217,
+      "ma_cross": -0.272,
+      "ma_crossover": -0.096,
+      "macd": -0.394,
+      "hull_ma": -0.254,
+      "ts_momentum": -0.154,
+      "stretch_reversion": 0.327,
+      "rsi_reversion": 0.258,
+      "stoch_rsi": 0.264,
+      "rsi2_trend": 0.35,
+      "divergence": 0.19,
+      "log_corridor": 0.057,
+      "dead_cat": -0.141,
+      "seasonality": 0.007
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 17.4,
+     "mean_hold": 3.2,
+     "time_in": 0.222,
+     "phi": {
+      "breakout": -0.056,
+      "bollinger_squeeze": -0.056,
+      "vcp": -0.021,
+      "ma_cross": -0.08,
+      "ma_crossover": -0.093,
+      "macd": -0.042,
+      "hull_ma": 0.051,
+      "ts_momentum": -0.057,
+      "stretch_reversion": 0.059,
+      "rsi_reversion": 0.042,
+      "stoch_rsi": 0.037,
+      "rsi2_trend": -0.049,
+      "divergence": 0.043,
+      "log_corridor": 0.057,
+      "dead_cat": -0.082,
+      "seasonality": 0.012
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 17.5,
+     "mean_hold": 3.2,
+     "time_in": 0.224,
+     "phi": {
+      "breakout": 0.149,
+      "bollinger_squeeze": 0.091,
+      "vcp": 0.099,
+      "ma_cross": 0.108,
+      "ma_crossover": 0.025,
+      "macd": 0.186,
+      "hull_ma": 0.36,
+      "ts_momentum": 0.07,
+      "stretch_reversion": -0.131,
+      "rsi_reversion": -0.122,
+      "stoch_rsi": -0.114,
+      "rsi2_trend": -0.174,
+      "divergence": -0.061,
+      "log_corridor": -0.038,
+      "dead_cat": 0.078,
+      "seasonality": 0.015
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 16.1,
+     "mean_hold": 2.2,
+     "time_in": 0.14,
+     "phi": {
+      "breakout": -0.068,
+      "bollinger_squeeze": -0.037,
+      "vcp": -0.046,
+      "ma_cross": -0.065,
+      "ma_crossover": -0.013,
+      "macd": -0.059,
+      "hull_ma": -0.098,
+      "ts_momentum": -0.017,
+      "stretch_reversion": 0.078,
+      "rsi_reversion": 0.006,
+      "stoch_rsi": 0.047,
+      "rsi2_trend": 0.083,
+      "divergence": 0.046,
+      "log_corridor": -0.044,
+      "dead_cat": 0.0,
+      "seasonality": 0.028
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 1.1,
+     "mean_hold": 3.0,
+     "time_in": 0.013,
+     "phi": {
+      "breakout": -0.1,
+      "bollinger_squeeze": -0.034,
+      "vcp": -0.057,
+      "ma_cross": -0.063,
+      "ma_crossover": -0.038,
+      "macd": -0.112,
+      "hull_ma": -0.016,
+      "ts_momentum": -0.043,
+      "stretch_reversion": 0.113,
+      "rsi_reversion": 0.09,
+      "stoch_rsi": 0.084,
+      "rsi2_trend": 0.036,
+      "divergence": 0.095,
+      "log_corridor": -0.007,
+      "dead_cat": -0.02,
+      "seasonality": -0.011
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 5.8,
+     "mean_hold": 5.3,
+     "time_in": 0.122,
+     "phi": {
+      "breakout": 0.381,
+      "bollinger_squeeze": 0.232,
+      "vcp": -0.057,
+      "ma_cross": 0.28,
+      "ma_crossover": 0.251,
+      "macd": 0.307,
+      "hull_ma": 0.223,
+      "ts_momentum": 0.199,
+      "stretch_reversion": -0.239,
+      "rsi_reversion": -0.273,
+      "stoch_rsi": -0.218,
+      "rsi2_trend": -0.127,
+      "divergence": -0.147,
+      "log_corridor": -0.118,
+      "dead_cat": 0.211,
+      "seasonality": 0.011
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 26.7,
+     "mean_hold": 5.3,
+     "time_in": 0.557,
+     "phi": {
+      "breakout": 0.355,
+      "bollinger_squeeze": 0.137,
+      "vcp": 0.267,
+      "ma_cross": 0.326,
+      "ma_crossover": 0.092,
+      "macd": 0.465,
+      "hull_ma": 0.669,
+      "ts_momentum": 0.176,
+      "stretch_reversion": -0.369,
+      "rsi_reversion": -0.26,
+      "stoch_rsi": -0.319,
+      "rsi2_trend": -0.41,
+      "divergence": -0.235,
+      "log_corridor": -0.056,
+      "dead_cat": 0.154,
+      "seasonality": -0.003
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 5.6,
+     "mean_hold": 5.7,
+     "time_in": 0.126,
+     "phi": {
+      "breakout": 0.369,
+      "bollinger_squeeze": 0.161,
+      "vcp": 0.084,
+      "ma_cross": 0.303,
+      "ma_crossover": 0.288,
+      "macd": 0.132,
+      "hull_ma": 0.167,
+      "ts_momentum": 0.271,
+      "stretch_reversion": -0.241,
+      "rsi_reversion": -0.274,
+      "stoch_rsi": -0.095,
+      "rsi2_trend": -0.116,
+      "divergence": -0.143,
+      "log_corridor": -0.205,
+      "dead_cat": 0.341,
+      "seasonality": 0.003
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": -0.007,
+      "bollinger_squeeze": -0.002,
+      "vcp": 0.026,
+      "ma_cross": -0.002,
+      "ma_crossover": -0.004,
+      "macd": 0.002,
+      "hull_ma": -0.001,
+      "ts_momentum": -0.006,
+      "stretch_reversion": -0.005,
+      "rsi_reversion": 0.03,
+      "stoch_rsi": -0.006,
+      "rsi2_trend": -0.009,
+      "divergence": -0.017,
+      "log_corridor": -0.001,
+      "dead_cat": 0.013,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": 0.004,
+      "bollinger_squeeze": 0.009,
+      "vcp": 0.03,
+      "ma_cross": 0.003,
+      "ma_crossover": 0.011,
+      "macd": 0.001,
+      "hull_ma": 0.009,
+      "ts_momentum": 0.004,
+      "stretch_reversion": -0.001,
+      "rsi_reversion": -0.016,
+      "stoch_rsi": 0.006,
+      "rsi2_trend": -0.004,
+      "divergence": -0.004,
+      "log_corridor": 0.001,
+      "dead_cat": -0.001,
+      "seasonality": 0.079
+     }
+    }
+   }
+  },
+  "JPM": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 5.6,
+     "mean_hold": 20.1,
+     "time_in": 0.446
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 1.1,
+     "mean_hold": 13.6,
+     "time_in": 0.059
+    },
+    "vcp": {
+     "trades_yr": 9.8,
+     "mean_hold": 6.3,
+     "time_in": 0.245
+    },
+    "ma_cross": {
+     "trades_yr": 7.7,
+     "mean_hold": 21.8,
+     "time_in": 0.667
+    },
+    "ma_crossover": {
+     "trades_yr": 5.5,
+     "mean_hold": 28.3,
+     "time_in": 0.618
+    },
+    "macd": {
+     "trades_yr": 10.8,
+     "mean_hold": 11.8,
+     "time_in": 0.505
+    },
+    "hull_ma": {
+     "trades_yr": 25.7,
+     "mean_hold": 5.3,
+     "time_in": 0.541
+    },
+    "ts_momentum": {
+     "trades_yr": 6.1,
+     "mean_hold": 29.3,
+     "time_in": 0.715
+    },
+    "stretch_reversion": {
+     "trades_yr": 5.7,
+     "mean_hold": 11.4,
+     "time_in": 0.258
+    },
+    "rsi_reversion": {
+     "trades_yr": 5.1,
+     "mean_hold": 17.4,
+     "time_in": 0.354
+    },
+    "stoch_rsi": {
+     "trades_yr": 9.0,
+     "mean_hold": 13.9,
+     "time_in": 0.497
+    },
+    "rsi2_trend": {
+     "trades_yr": 8.0,
+     "mean_hold": 4.0,
+     "time_in": 0.128
+    },
+    "divergence": {
+     "trades_yr": 2.8,
+     "mean_hold": 10.2,
+     "time_in": 0.111
+    },
+    "log_corridor": {
+     "trades_yr": 0.7,
+     "mean_hold": 174.1,
+     "time_in": 0.507
+    },
+    "dead_cat": {
+     "trades_yr": 0.6,
+     "mean_hold": 78.7,
+     "time_in": 0.201
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 13.8,
+     "mean_hold": 1.9,
+     "time_in": 0.105,
+     "phi": {
+      "breakout": -0.152,
+      "bollinger_squeeze": -0.046,
+      "vcp": -0.113,
+      "ma_cross": -0.136,
+      "ma_crossover": 0.015,
+      "macd": -0.166,
+      "hull_ma": -0.356,
+      "ts_momentum": -0.117,
+      "stretch_reversion": 0.139,
+      "rsi_reversion": 0.116,
+      "stoch_rsi": 0.127,
+      "rsi2_trend": 0.341,
+      "divergence": 0.071,
+      "log_corridor": 0.046,
+      "dead_cat": -0.006,
+      "seasonality": -0.027
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 63.1,
+     "mean_hold": 1.9,
+     "time_in": 0.471,
+     "phi": {
+      "breakout": -0.109,
+      "bollinger_squeeze": -0.021,
+      "vcp": -0.082,
+      "ma_cross": -0.135,
+      "ma_crossover": 0.022,
+      "macd": -0.1,
+      "hull_ma": -0.294,
+      "ts_momentum": -0.104,
+      "stretch_reversion": 0.082,
+      "rsi_reversion": 0.048,
+      "stoch_rsi": 0.111,
+      "rsi2_trend": 0.174,
+      "divergence": 0.048,
+      "log_corridor": 0.045,
+      "dead_cat": -0.028,
+      "seasonality": -0.012
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 7.5,
+     "mean_hold": 6.0,
+     "time_in": 0.18,
+     "phi": {
+      "breakout": -0.34,
+      "bollinger_squeeze": -0.118,
+      "vcp": -0.23,
+      "ma_cross": -0.409,
+      "ma_crossover": -0.17,
+      "macd": -0.361,
+      "hull_ma": -0.24,
+      "ts_momentum": -0.252,
+      "stretch_reversion": 0.459,
+      "rsi_reversion": 0.354,
+      "stoch_rsi": 0.271,
+      "rsi2_trend": 0.272,
+      "divergence": 0.202,
+      "log_corridor": 0.161,
+      "dead_cat": -0.069,
+      "seasonality": -0.047
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 17.3,
+     "mean_hold": 3.3,
+     "time_in": 0.224,
+     "phi": {
+      "breakout": 0.016,
+      "bollinger_squeeze": 0.002,
+      "vcp": 0.029,
+      "ma_cross": 0.06,
+      "ma_crossover": -0.022,
+      "macd": 0.025,
+      "hull_ma": 0.189,
+      "ts_momentum": 0.057,
+      "stretch_reversion": -0.027,
+      "rsi_reversion": -0.037,
+      "stoch_rsi": 0.007,
+      "rsi2_trend": -0.109,
+      "divergence": -0.031,
+      "log_corridor": -0.061,
+      "dead_cat": 0.021,
+      "seasonality": -0.018
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 18.8,
+     "mean_hold": 3.4,
+     "time_in": 0.256,
+     "phi": {
+      "breakout": 0.096,
+      "bollinger_squeeze": -0.013,
+      "vcp": 0.088,
+      "ma_cross": 0.099,
+      "ma_crossover": -0.042,
+      "macd": 0.218,
+      "hull_ma": 0.381,
+      "ts_momentum": 0.04,
+      "stretch_reversion": -0.165,
+      "rsi_reversion": -0.07,
+      "stoch_rsi": -0.142,
+      "rsi2_trend": -0.21,
+      "divergence": -0.061,
+      "log_corridor": -0.026,
+      "dead_cat": 0.014,
+      "seasonality": -0.002
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 18.5,
+     "mean_hold": 2.2,
+     "time_in": 0.162,
+     "phi": {
+      "breakout": -0.019,
+      "bollinger_squeeze": -0.014,
+      "vcp": -0.012,
+      "ma_cross": -0.031,
+      "ma_crossover": 0.011,
+      "macd": -0.081,
+      "hull_ma": -0.132,
+      "ts_momentum": -0.035,
+      "stretch_reversion": 0.04,
+      "rsi_reversion": 0.027,
+      "stoch_rsi": 0.044,
+      "rsi2_trend": 0.068,
+      "divergence": 0.042,
+      "log_corridor": -0.067,
+      "dead_cat": 0.031,
+      "seasonality": 0.008
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 1.0,
+     "mean_hold": 3.0,
+     "time_in": 0.012,
+     "phi": {
+      "breakout": -0.079,
+      "bollinger_squeeze": -0.014,
+      "vcp": -0.055,
+      "ma_cross": -0.036,
+      "ma_crossover": -0.023,
+      "macd": -0.105,
+      "hull_ma": -0.066,
+      "ts_momentum": -0.034,
+      "stretch_reversion": 0.034,
+      "rsi_reversion": 0.03,
+      "stoch_rsi": 0.051,
+      "rsi2_trend": 0.058,
+      "divergence": 0.067,
+      "log_corridor": 0.069,
+      "dead_cat": 0.02,
+      "seasonality": 0.038
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 3.0,
+     "mean_hold": 5.0,
+     "time_in": 0.06,
+     "phi": {
+      "breakout": 0.266,
+      "bollinger_squeeze": 0.144,
+      "vcp": -0.087,
+      "ma_cross": 0.175,
+      "ma_crossover": 0.113,
+      "macd": 0.223,
+      "hull_ma": 0.159,
+      "ts_momentum": 0.105,
+      "stretch_reversion": -0.146,
+      "rsi_reversion": -0.158,
+      "stoch_rsi": -0.159,
+      "rsi2_trend": -0.097,
+      "divergence": -0.089,
+      "log_corridor": -0.057,
+      "dead_cat": 0.084,
+      "seasonality": -0.013
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 24.8,
+     "mean_hold": 5.8,
+     "time_in": 0.574,
+     "phi": {
+      "breakout": 0.386,
+      "bollinger_squeeze": 0.117,
+      "vcp": 0.281,
+      "ma_cross": 0.327,
+      "ma_crossover": 0.062,
+      "macd": 0.489,
+      "hull_ma": 0.661,
+      "ts_momentum": 0.179,
+      "stretch_reversion": -0.368,
+      "rsi_reversion": -0.262,
+      "stoch_rsi": -0.316,
+      "rsi2_trend": -0.444,
+      "divergence": -0.208,
+      "log_corridor": -0.085,
+      "dead_cat": 0.046,
+      "seasonality": 0.01
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 7.2,
+     "mean_hold": 5.3,
+     "time_in": 0.153,
+     "phi": {
+      "breakout": 0.179,
+      "bollinger_squeeze": 0.047,
+      "vcp": -0.019,
+      "ma_cross": 0.276,
+      "ma_crossover": 0.173,
+      "macd": 0.063,
+      "hull_ma": 0.131,
+      "ts_momentum": 0.237,
+      "stretch_reversion": -0.216,
+      "rsi_reversion": -0.196,
+      "stoch_rsi": -0.012,
+      "rsi2_trend": -0.06,
+      "divergence": -0.144,
+      "log_corridor": -0.127,
+      "dead_cat": 0.063,
+      "seasonality": 0.014
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": 0.022,
+      "bollinger_squeeze": 0.039,
+      "vcp": 0.011,
+      "ma_cross": 0.019,
+      "ma_crossover": -0.021,
+      "macd": 0.01,
+      "hull_ma": 0.041,
+      "ts_momentum": -0.002,
+      "stretch_reversion": -0.021,
+      "rsi_reversion": -0.003,
+      "stoch_rsi": -0.018,
+      "rsi2_trend": -0.042,
+      "divergence": 0.027,
+      "log_corridor": -0.026,
+      "dead_cat": 0.02,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": -0.006,
+      "bollinger_squeeze": -0.003,
+      "vcp": 0.001,
+      "ma_cross": 0.008,
+      "ma_crossover": -0.011,
+      "macd": 0.008,
+      "hull_ma": 0.034,
+      "ts_momentum": 0.016,
+      "stretch_reversion": 0.016,
+      "rsi_reversion": -0.003,
+      "stoch_rsi": 0.004,
+      "rsi2_trend": -0.02,
+      "divergence": -0.002,
+      "log_corridor": 0.003,
+      "dead_cat": 0.003,
+      "seasonality": 0.079
+     }
+    }
+   }
+  },
+  "KO": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 7.0,
+     "mean_hold": 17.2,
+     "time_in": 0.476
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 1.0,
+     "mean_hold": 18.2,
+     "time_in": 0.073
+    },
+    "vcp": {
+     "trades_yr": 10.2,
+     "mean_hold": 5.1,
+     "time_in": 0.207
+    },
+    "ma_cross": {
+     "trades_yr": 8.7,
+     "mean_hold": 18.8,
+     "time_in": 0.65
+    },
+    "ma_crossover": {
+     "trades_yr": 5.0,
+     "mean_hold": 31.9,
+     "time_in": 0.628
+    },
+    "macd": {
+     "trades_yr": 11.6,
+     "mean_hold": 11.0,
+     "time_in": 0.509
+    },
+    "hull_ma": {
+     "trades_yr": 27.1,
+     "mean_hold": 5.1,
+     "time_in": 0.552
+    },
+    "ts_momentum": {
+     "trades_yr": 6.7,
+     "mean_hold": 25.8,
+     "time_in": 0.684
+    },
+    "stretch_reversion": {
+     "trades_yr": 5.9,
+     "mean_hold": 11.2,
+     "time_in": 0.262
+    },
+    "rsi_reversion": {
+     "trades_yr": 4.8,
+     "mean_hold": 20.3,
+     "time_in": 0.385
+    },
+    "stoch_rsi": {
+     "trades_yr": 9.6,
+     "mean_hold": 12.8,
+     "time_in": 0.491
+    },
+    "rsi2_trend": {
+     "trades_yr": 7.9,
+     "mean_hold": 3.8,
+     "time_in": 0.12
+    },
+    "divergence": {
+     "trades_yr": 2.3,
+     "mean_hold": 12.2,
+     "time_in": 0.111
+    },
+    "log_corridor": {
+     "trades_yr": 0.7,
+     "mean_hold": 153.6,
+     "time_in": 0.447
+    },
+    "dead_cat": {
+     "trades_yr": 0.1,
+     "mean_hold": 3.0,
+     "time_in": 0.001
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 13.7,
+     "mean_hold": 1.7,
+     "time_in": 0.09,
+     "phi": {
+      "breakout": -0.133,
+      "bollinger_squeeze": -0.034,
+      "vcp": -0.13,
+      "ma_cross": -0.171,
+      "ma_crossover": -0.039,
+      "macd": -0.166,
+      "hull_ma": -0.342,
+      "ts_momentum": -0.092,
+      "stretch_reversion": 0.179,
+      "rsi_reversion": 0.109,
+      "stoch_rsi": 0.09,
+      "rsi2_trend": 0.349,
+      "divergence": 0.124,
+      "log_corridor": 0.062,
+      "dead_cat": -0.01,
+      "seasonality": 0.001
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 64.1,
+     "mean_hold": 1.8,
+     "time_in": 0.464,
+     "phi": {
+      "breakout": -0.075,
+      "bollinger_squeeze": -0.022,
+      "vcp": -0.114,
+      "ma_cross": -0.147,
+      "ma_crossover": 0.001,
+      "macd": -0.089,
+      "hull_ma": -0.262,
+      "ts_momentum": -0.079,
+      "stretch_reversion": 0.082,
+      "rsi_reversion": 0.037,
+      "stoch_rsi": 0.068,
+      "rsi2_trend": 0.169,
+      "divergence": 0.065,
+      "log_corridor": 0.045,
+      "dead_cat": -0.009,
+      "seasonality": 0.025
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 8.1,
+     "mean_hold": 5.9,
+     "time_in": 0.187,
+     "phi": {
+      "breakout": -0.385,
+      "bollinger_squeeze": -0.117,
+      "vcp": -0.234,
+      "ma_cross": -0.339,
+      "ma_crossover": -0.143,
+      "macd": -0.416,
+      "hull_ma": -0.271,
+      "ts_momentum": -0.131,
+      "stretch_reversion": 0.406,
+      "rsi_reversion": 0.27,
+      "stoch_rsi": 0.294,
+      "rsi2_trend": 0.377,
+      "divergence": 0.178,
+      "log_corridor": 0.112,
+      "dead_cat": -0.016,
+      "seasonality": 0.002
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 17.6,
+     "mean_hold": 3.2,
+     "time_in": 0.226,
+     "phi": {
+      "breakout": -0.017,
+      "bollinger_squeeze": -0.068,
+      "vcp": 0.056,
+      "ma_cross": 0.047,
+      "ma_crossover": 0.002,
+      "macd": 0.009,
+      "hull_ma": 0.101,
+      "ts_momentum": -0.009,
+      "stretch_reversion": -0.021,
+      "rsi_reversion": -0.007,
+      "stoch_rsi": 0.015,
+      "rsi2_trend": -0.097,
+      "divergence": -0.044,
+      "log_corridor": -0.031,
+      "dead_cat": 0.035,
+      "seasonality": -0.039
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 16.0,
+     "mean_hold": 3.2,
+     "time_in": 0.205,
+     "phi": {
+      "breakout": 0.132,
+      "bollinger_squeeze": 0.125,
+      "vcp": 0.098,
+      "ma_cross": 0.103,
+      "ma_crossover": 0.026,
+      "macd": 0.189,
+      "hull_ma": 0.311,
+      "ts_momentum": 0.053,
+      "stretch_reversion": -0.12,
+      "rsi_reversion": -0.08,
+      "stoch_rsi": -0.088,
+      "rsi2_trend": -0.171,
+      "divergence": -0.084,
+      "log_corridor": -0.053,
+      "dead_cat": 0.065,
+      "seasonality": -0.05
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 13.5,
+     "mean_hold": 2.1,
+     "time_in": 0.112,
+     "phi": {
+      "breakout": 0.015,
+      "bollinger_squeeze": 0.038,
+      "vcp": -0.071,
+      "ma_cross": -0.0,
+      "ma_crossover": 0.03,
+      "macd": -0.043,
+      "hull_ma": -0.142,
+      "ts_momentum": -0.009,
+      "stretch_reversion": 0.001,
+      "rsi_reversion": 0.004,
+      "stoch_rsi": -0.0,
+      "rsi2_trend": 0.061,
+      "divergence": 0.022,
+      "log_corridor": 0.015,
+      "dead_cat": -0.012,
+      "seasonality": -0.02
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 0.7,
+     "mean_hold": 3.0,
+     "time_in": 0.009,
+     "phi": {
+      "breakout": -0.066,
+      "bollinger_squeeze": -0.026,
+      "vcp": -0.048,
+      "ma_cross": 0.02,
+      "ma_crossover": 0.024,
+      "macd": -0.096,
+      "hull_ma": -0.01,
+      "ts_momentum": 0.039,
+      "stretch_reversion": 0.006,
+      "rsi_reversion": 0.006,
+      "stoch_rsi": 0.025,
+      "rsi2_trend": -0.035,
+      "divergence": 0.004,
+      "log_corridor": 0.01,
+      "dead_cat": -0.003,
+      "seasonality": -0.003
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 3.6,
+     "mean_hold": 5.4,
+     "time_in": 0.076,
+     "phi": {
+      "breakout": 0.293,
+      "bollinger_squeeze": 0.078,
+      "vcp": -0.056,
+      "ma_cross": 0.191,
+      "ma_crossover": 0.108,
+      "macd": 0.261,
+      "hull_ma": 0.149,
+      "ts_momentum": 0.125,
+      "stretch_reversion": -0.168,
+      "rsi_reversion": -0.171,
+      "stoch_rsi": -0.214,
+      "rsi2_trend": -0.098,
+      "divergence": -0.101,
+      "log_corridor": -0.025,
+      "dead_cat": -0.01,
+      "seasonality": 0.026
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 25.7,
+     "mean_hold": 5.4,
+     "time_in": 0.555,
+     "phi": {
+      "breakout": 0.344,
+      "bollinger_squeeze": 0.13,
+      "vcp": 0.303,
+      "ma_cross": 0.338,
+      "ma_crossover": 0.053,
+      "macd": 0.484,
+      "hull_ma": 0.649,
+      "ts_momentum": 0.148,
+      "stretch_reversion": -0.348,
+      "rsi_reversion": -0.216,
+      "stoch_rsi": -0.278,
+      "rsi2_trend": -0.41,
+      "divergence": -0.216,
+      "log_corridor": -0.077,
+      "dead_cat": 0.03,
+      "seasonality": 0.008
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 7.4,
+     "mean_hold": 5.4,
+     "time_in": 0.158,
+     "phi": {
+      "breakout": 0.139,
+      "bollinger_squeeze": -0.006,
+      "vcp": 0.024,
+      "ma_cross": 0.247,
+      "ma_crossover": 0.175,
+      "macd": 0.059,
+      "hull_ma": 0.09,
+      "ts_momentum": 0.207,
+      "stretch_reversion": -0.181,
+      "rsi_reversion": -0.14,
+      "stoch_rsi": -0.035,
+      "rsi2_trend": -0.071,
+      "divergence": -0.14,
+      "log_corridor": -0.107,
+      "dead_cat": -0.014,
+      "seasonality": 0.011
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": -0.021,
+      "bollinger_squeeze": 0.003,
+      "vcp": -0.017,
+      "ma_cross": -0.006,
+      "ma_crossover": -0.017,
+      "macd": 0.0,
+      "hull_ma": 0.033,
+      "ts_momentum": 0.016,
+      "stretch_reversion": 0.003,
+      "rsi_reversion": 0.012,
+      "stoch_rsi": 0.004,
+      "rsi2_trend": -0.009,
+      "divergence": -0.015,
+      "log_corridor": 0.01,
+      "dead_cat": -0.007,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": 0.01,
+      "bollinger_squeeze": 0.004,
+      "vcp": 0.033,
+      "ma_cross": 0.006,
+      "ma_crossover": 0.001,
+      "macd": 0.014,
+      "hull_ma": 0.03,
+      "ts_momentum": -0.003,
+      "stretch_reversion": -0.012,
+      "rsi_reversion": -0.005,
+      "stoch_rsi": 0.013,
+      "rsi2_trend": -0.021,
+      "divergence": -0.006,
+      "log_corridor": 0.007,
+      "dead_cat": 0.019,
+      "seasonality": 0.079
+     }
+    }
+   }
+  },
+  "XOM": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 6.8,
+     "mean_hold": 16.2,
+     "time_in": 0.436
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 1.2,
+     "mean_hold": 14.4,
+     "time_in": 0.068
+    },
+    "vcp": {
+     "trades_yr": 10.5,
+     "mean_hold": 5.1,
+     "time_in": 0.211
+    },
+    "ma_cross": {
+     "trades_yr": 9.3,
+     "mean_hold": 15.5,
+     "time_in": 0.571
+    },
+    "ma_crossover": {
+     "trades_yr": 4.1,
+     "mean_hold": 35.1,
+     "time_in": 0.575
+    },
+    "macd": {
+     "trades_yr": 10.5,
+     "mean_hold": 12.9,
+     "time_in": 0.534
+    },
+    "hull_ma": {
+     "trades_yr": 25.8,
+     "mean_hold": 5.3,
+     "time_in": 0.54
+    },
+    "ts_momentum": {
+     "trades_yr": 8.7,
+     "mean_hold": 17.3,
+     "time_in": 0.599
+    },
+    "stretch_reversion": {
+     "trades_yr": 6.0,
+     "mean_hold": 12.5,
+     "time_in": 0.295
+    },
+    "rsi_reversion": {
+     "trades_yr": 4.4,
+     "mean_hold": 25.7,
+     "time_in": 0.449
+    },
+    "stoch_rsi": {
+     "trades_yr": 10.0,
+     "mean_hold": 12.9,
+     "time_in": 0.51
+    },
+    "rsi2_trend": {
+     "trades_yr": 6.2,
+     "mean_hold": 4.0,
+     "time_in": 0.098
+    },
+    "divergence": {
+     "trades_yr": 2.7,
+     "mean_hold": 12.4,
+     "time_in": 0.131
+    },
+    "log_corridor": {
+     "trades_yr": 0.9,
+     "mean_hold": 144.8,
+     "time_in": 0.527
+    },
+    "dead_cat": {
+     "trades_yr": 0.8,
+     "mean_hold": 44.8,
+     "time_in": 0.147
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 14.7,
+     "mean_hold": 2.0,
+     "time_in": 0.114,
+     "phi": {
+      "breakout": -0.172,
+      "bollinger_squeeze": -0.056,
+      "vcp": -0.146,
+      "ma_cross": -0.205,
+      "ma_crossover": -0.048,
+      "macd": -0.211,
+      "hull_ma": -0.377,
+      "ts_momentum": -0.095,
+      "stretch_reversion": 0.195,
+      "rsi_reversion": 0.133,
+      "stoch_rsi": 0.157,
+      "rsi2_trend": 0.34,
+      "divergence": 0.095,
+      "log_corridor": 0.002,
+      "dead_cat": -0.006,
+      "seasonality": -0.005
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 61.8,
+     "mean_hold": 2.0,
+     "time_in": 0.479,
+     "phi": {
+      "breakout": -0.109,
+      "bollinger_squeeze": -0.039,
+      "vcp": -0.095,
+      "ma_cross": -0.165,
+      "ma_crossover": -0.036,
+      "macd": -0.115,
+      "hull_ma": -0.304,
+      "ts_momentum": -0.086,
+      "stretch_reversion": 0.112,
+      "rsi_reversion": 0.082,
+      "stoch_rsi": 0.093,
+      "rsi2_trend": 0.165,
+      "divergence": 0.068,
+      "log_corridor": -0.003,
+      "dead_cat": -0.017,
+      "seasonality": -0.03
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 8.3,
+     "mean_hold": 5.6,
+     "time_in": 0.184,
+     "phi": {
+      "breakout": -0.324,
+      "bollinger_squeeze": -0.129,
+      "vcp": -0.219,
+      "ma_cross": -0.3,
+      "ma_crossover": -0.143,
+      "macd": -0.407,
+      "hull_ma": -0.254,
+      "ts_momentum": -0.139,
+      "stretch_reversion": 0.41,
+      "rsi_reversion": 0.295,
+      "stoch_rsi": 0.262,
+      "rsi2_trend": 0.376,
+      "divergence": 0.202,
+      "log_corridor": 0.024,
+      "dead_cat": -0.03,
+      "seasonality": -0.018
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 15.9,
+     "mean_hold": 3.2,
+     "time_in": 0.202,
+     "phi": {
+      "breakout": 0.033,
+      "bollinger_squeeze": 0.037,
+      "vcp": -0.005,
+      "ma_cross": 0.044,
+      "ma_crossover": 0.024,
+      "macd": 0.058,
+      "hull_ma": 0.133,
+      "ts_momentum": 0.023,
+      "stretch_reversion": -0.01,
+      "rsi_reversion": -0.029,
+      "stoch_rsi": -0.045,
+      "rsi2_trend": -0.063,
+      "divergence": -0.013,
+      "log_corridor": 0.003,
+      "dead_cat": -0.024,
+      "seasonality": -0.015
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 18.4,
+     "mean_hold": 3.3,
+     "time_in": 0.241,
+     "phi": {
+      "breakout": 0.166,
+      "bollinger_squeeze": 0.06,
+      "vcp": 0.091,
+      "ma_cross": 0.162,
+      "ma_crossover": 0.069,
+      "macd": 0.171,
+      "hull_ma": 0.389,
+      "ts_momentum": 0.069,
+      "stretch_reversion": -0.16,
+      "rsi_reversion": -0.144,
+      "stoch_rsi": -0.128,
+      "rsi2_trend": -0.178,
+      "divergence": -0.103,
+      "log_corridor": -0.009,
+      "dead_cat": 0.023,
+      "seasonality": 0.01
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 19.9,
+     "mean_hold": 2.2,
+     "time_in": 0.174,
+     "phi": {
+      "breakout": -0.026,
+      "bollinger_squeeze": -0.021,
+      "vcp": -0.005,
+      "ma_cross": -0.008,
+      "ma_crossover": 0.032,
+      "macd": -0.054,
+      "hull_ma": -0.152,
+      "ts_momentum": 0.019,
+      "stretch_reversion": 0.002,
+      "rsi_reversion": 0.005,
+      "stoch_rsi": 0.033,
+      "rsi2_trend": 0.048,
+      "divergence": -0.019,
+      "log_corridor": 0.039,
+      "dead_cat": 0.04,
+      "seasonality": 0.005
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 1.0,
+     "mean_hold": 3.0,
+     "time_in": 0.012,
+     "phi": {
+      "breakout": -0.057,
+      "bollinger_squeeze": 0.01,
+      "vcp": -0.033,
+      "ma_cross": -0.093,
+      "ma_crossover": -0.034,
+      "macd": -0.058,
+      "hull_ma": -0.026,
+      "ts_momentum": -0.053,
+      "stretch_reversion": 0.068,
+      "rsi_reversion": 0.068,
+      "stoch_rsi": 0.008,
+      "rsi2_trend": -0.014,
+      "divergence": 0.046,
+      "log_corridor": 0.044,
+      "dead_cat": -0.017,
+      "seasonality": 0.022
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 2.8,
+     "mean_hold": 5.3,
+     "time_in": 0.06,
+     "phi": {
+      "breakout": 0.254,
+      "bollinger_squeeze": -0.007,
+      "vcp": 0.004,
+      "ma_cross": 0.182,
+      "ma_crossover": 0.143,
+      "macd": 0.159,
+      "hull_ma": 0.116,
+      "ts_momentum": 0.072,
+      "stretch_reversion": -0.137,
+      "rsi_reversion": -0.173,
+      "stoch_rsi": -0.129,
+      "rsi2_trend": -0.058,
+      "divergence": -0.098,
+      "log_corridor": -0.052,
+      "dead_cat": -0.031,
+      "seasonality": 0.03
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 25.1,
+     "mean_hold": 5.5,
+     "time_in": 0.544,
+     "phi": {
+      "breakout": 0.375,
+      "bollinger_squeeze": 0.143,
+      "vcp": 0.301,
+      "ma_cross": 0.351,
+      "ma_crossover": 0.113,
+      "macd": 0.487,
+      "hull_ma": 0.65,
+      "ts_momentum": 0.176,
+      "stretch_reversion": -0.399,
+      "rsi_reversion": -0.269,
+      "stoch_rsi": -0.301,
+      "rsi2_trend": -0.355,
+      "divergence": -0.225,
+      "log_corridor": -0.012,
+      "dead_cat": 0.068,
+      "seasonality": -0.001
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 5.1,
+     "mean_hold": 5.4,
+     "time_in": 0.109,
+     "phi": {
+      "breakout": 0.25,
+      "bollinger_squeeze": 0.151,
+      "vcp": 0.073,
+      "ma_cross": 0.282,
+      "ma_crossover": 0.275,
+      "macd": 0.065,
+      "hull_ma": 0.096,
+      "ts_momentum": 0.27,
+      "stretch_reversion": -0.209,
+      "rsi_reversion": -0.267,
+      "stoch_rsi": -0.068,
+      "rsi2_trend": -0.053,
+      "divergence": -0.136,
+      "log_corridor": -0.101,
+      "dead_cat": 0.185,
+      "seasonality": -0.007
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": -0.024,
+      "bollinger_squeeze": -0.016,
+      "vcp": -0.009,
+      "ma_cross": -0.013,
+      "ma_crossover": -0.018,
+      "macd": 0.009,
+      "hull_ma": -0.001,
+      "ts_momentum": -0.001,
+      "stretch_reversion": -0.007,
+      "rsi_reversion": 0.013,
+      "stoch_rsi": -0.008,
+      "rsi2_trend": 0.005,
+      "divergence": -0.015,
+      "log_corridor": 0.005,
+      "dead_cat": 0.009,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": -0.005,
+      "bollinger_squeeze": -0.004,
+      "vcp": 0.002,
+      "ma_cross": 0.006,
+      "ma_crossover": -0.005,
+      "macd": -0.002,
+      "hull_ma": 0.038,
+      "ts_momentum": -0.008,
+      "stretch_reversion": -0.001,
+      "rsi_reversion": 0.001,
+      "stoch_rsi": -0.0,
+      "rsi2_trend": -0.005,
+      "divergence": 0.01,
+      "log_corridor": -0.005,
+      "dead_cat": -0.001,
+      "seasonality": 0.079
+     }
+    }
+   }
+  },
+  "GLD": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 6.0,
+     "mean_hold": 17.5,
+     "time_in": 0.413
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 1.2,
+     "mean_hold": 11.0,
+     "time_in": 0.052
+    },
+    "vcp": {
+     "trades_yr": 10.5,
+     "mean_hold": 5.3,
+     "time_in": 0.223
+    },
+    "ma_cross": {
+     "trades_yr": 8.2,
+     "mean_hold": 18.0,
+     "time_in": 0.583
+    },
+    "ma_crossover": {
+     "trades_yr": 5.0,
+     "mean_hold": 28.2,
+     "time_in": 0.565
+    },
+    "macd": {
+     "trades_yr": 11.5,
+     "mean_hold": 11.5,
+     "time_in": 0.524
+    },
+    "hull_ma": {
+     "trades_yr": 25.2,
+     "mean_hold": 5.4,
+     "time_in": 0.539
+    },
+    "ts_momentum": {
+     "trades_yr": 4.6,
+     "mean_hold": 35.8,
+     "time_in": 0.651
+    },
+    "stretch_reversion": {
+     "trades_yr": 5.5,
+     "mean_hold": 13.0,
+     "time_in": 0.284
+    },
+    "rsi_reversion": {
+     "trades_yr": 5.1,
+     "mean_hold": 18.0,
+     "time_in": 0.366
+    },
+    "stoch_rsi": {
+     "trades_yr": 9.3,
+     "mean_hold": 13.6,
+     "time_in": 0.5
+    },
+    "rsi2_trend": {
+     "trades_yr": 6.5,
+     "mean_hold": 4.5,
+     "time_in": 0.115
+    },
+    "divergence": {
+     "trades_yr": 2.7,
+     "mean_hold": 13.6,
+     "time_in": 0.144
+    },
+    "log_corridor": {
+     "trades_yr": 1.0,
+     "mean_hold": 116.7,
+     "time_in": 0.467
+    },
+    "dead_cat": {
+     "trades_yr": 0.2,
+     "mean_hold": 112.0,
+     "time_in": 0.082
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 11.1,
+     "mean_hold": 1.9,
+     "time_in": 0.085,
+     "phi": {
+      "breakout": -0.168,
+      "bollinger_squeeze": -0.06,
+      "vcp": -0.097,
+      "ma_cross": -0.187,
+      "ma_crossover": -0.017,
+      "macd": -0.178,
+      "hull_ma": -0.318,
+      "ts_momentum": -0.117,
+      "stretch_reversion": 0.165,
+      "rsi_reversion": 0.137,
+      "stoch_rsi": 0.145,
+      "rsi2_trend": 0.328,
+      "divergence": 0.08,
+      "log_corridor": 0.047,
+      "dead_cat": 0.01,
+      "seasonality": 0.018
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 65.5,
+     "mean_hold": 1.8,
+     "time_in": 0.459,
+     "phi": {
+      "breakout": -0.117,
+      "bollinger_squeeze": -0.038,
+      "vcp": -0.079,
+      "ma_cross": -0.154,
+      "ma_crossover": -0.014,
+      "macd": -0.076,
+      "hull_ma": -0.276,
+      "ts_momentum": -0.089,
+      "stretch_reversion": 0.09,
+      "rsi_reversion": 0.057,
+      "stoch_rsi": 0.104,
+      "rsi2_trend": 0.17,
+      "divergence": 0.06,
+      "log_corridor": 0.008,
+      "dead_cat": 0.003,
+      "seasonality": -0.035
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 9.1,
+     "mean_hold": 5.4,
+     "time_in": 0.193,
+     "phi": {
+      "breakout": -0.247,
+      "bollinger_squeeze": -0.102,
+      "vcp": -0.217,
+      "ma_cross": -0.172,
+      "ma_crossover": -0.002,
+      "macd": -0.425,
+      "hull_ma": -0.249,
+      "ts_momentum": -0.062,
+      "stretch_reversion": 0.283,
+      "rsi_reversion": 0.225,
+      "stoch_rsi": 0.279,
+      "rsi2_trend": 0.372,
+      "divergence": 0.123,
+      "log_corridor": 0.034,
+      "dead_cat": 0.04,
+      "seasonality": 0.008
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 19.3,
+     "mean_hold": 3.2,
+     "time_in": 0.248,
+     "phi": {
+      "breakout": -0.015,
+      "bollinger_squeeze": 0.01,
+      "vcp": 0.037,
+      "ma_cross": 0.045,
+      "ma_crossover": -0.001,
+      "macd": -0.041,
+      "hull_ma": 0.075,
+      "ts_momentum": 0.05,
+      "stretch_reversion": -0.019,
+      "rsi_reversion": 0.004,
+      "stoch_rsi": 0.016,
+      "rsi2_trend": -0.094,
+      "divergence": -0.024,
+      "log_corridor": 0.025,
+      "dead_cat": 0.014,
+      "seasonality": -0.01
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 23.3,
+     "mean_hold": 3.6,
+     "time_in": 0.336,
+     "phi": {
+      "breakout": 0.134,
+      "bollinger_squeeze": 0.055,
+      "vcp": 0.09,
+      "ma_cross": 0.15,
+      "ma_crossover": 0.023,
+      "macd": 0.182,
+      "hull_ma": 0.396,
+      "ts_momentum": 0.105,
+      "stretch_reversion": -0.164,
+      "rsi_reversion": -0.093,
+      "stoch_rsi": -0.1,
+      "rsi2_trend": -0.206,
+      "divergence": -0.1,
+      "log_corridor": -0.054,
+      "dead_cat": 0.008,
+      "seasonality": 0.036
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 20.8,
+     "mean_hold": 2.2,
+     "time_in": 0.182,
+     "phi": {
+      "breakout": -0.061,
+      "bollinger_squeeze": -0.03,
+      "vcp": -0.057,
+      "ma_cross": -0.085,
+      "ma_crossover": -0.035,
+      "macd": -0.087,
+      "hull_ma": -0.203,
+      "ts_momentum": -0.051,
+      "stretch_reversion": 0.08,
+      "rsi_reversion": 0.074,
+      "stoch_rsi": 0.061,
+      "rsi2_trend": 0.095,
+      "divergence": 0.07,
+      "log_corridor": 0.014,
+      "dead_cat": -0.016,
+      "seasonality": 0.014
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 0.9,
+     "mean_hold": 3.0,
+     "time_in": 0.011,
+     "phi": {
+      "breakout": -0.038,
+      "bollinger_squeeze": -0.025,
+      "vcp": -0.006,
+      "ma_cross": -0.06,
+      "ma_crossover": -0.021,
+      "macd": -0.04,
+      "hull_ma": -0.022,
+      "ts_momentum": -0.033,
+      "stretch_reversion": 0.027,
+      "rsi_reversion": 0.007,
+      "stoch_rsi": 0.014,
+      "rsi2_trend": 0.017,
+      "divergence": 0.057,
+      "log_corridor": 0.042,
+      "dead_cat": -0.031,
+      "seasonality": -0.007
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 6.3,
+     "mean_hold": 5.7,
+     "time_in": 0.144,
+     "phi": {
+      "breakout": 0.452,
+      "bollinger_squeeze": 0.198,
+      "vcp": -0.045,
+      "ma_cross": 0.292,
+      "ma_crossover": 0.259,
+      "macd": 0.324,
+      "hull_ma": 0.2,
+      "ts_momentum": 0.178,
+      "stretch_reversion": -0.244,
+      "rsi_reversion": -0.266,
+      "stoch_rsi": -0.208,
+      "rsi2_trend": -0.122,
+      "divergence": -0.168,
+      "log_corridor": -0.099,
+      "dead_cat": -0.027,
+      "seasonality": 0.011
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 25.0,
+     "mean_hold": 5.6,
+     "time_in": 0.554,
+     "phi": {
+      "breakout": 0.357,
+      "bollinger_squeeze": 0.124,
+      "vcp": 0.288,
+      "ma_cross": 0.34,
+      "ma_crossover": 0.088,
+      "macd": 0.468,
+      "hull_ma": 0.646,
+      "ts_momentum": 0.174,
+      "stretch_reversion": -0.358,
+      "rsi_reversion": -0.255,
+      "stoch_rsi": -0.296,
+      "rsi2_trend": -0.403,
+      "divergence": -0.231,
+      "log_corridor": -0.033,
+      "dead_cat": 0.005,
+      "seasonality": -0.012
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 5.5,
+     "mean_hold": 5.4,
+     "time_in": 0.118,
+     "phi": {
+      "breakout": 0.132,
+      "bollinger_squeeze": 0.006,
+      "vcp": 0.072,
+      "ma_cross": 0.276,
+      "ma_crossover": 0.153,
+      "macd": 0.04,
+      "hull_ma": 0.129,
+      "ts_momentum": 0.261,
+      "stretch_reversion": -0.223,
+      "rsi_reversion": -0.068,
+      "stoch_rsi": -0.032,
+      "rsi2_trend": -0.122,
+      "divergence": -0.14,
+      "log_corridor": -0.185,
+      "dead_cat": 0.002,
+      "seasonality": -0.008
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": 0.019,
+      "bollinger_squeeze": -0.012,
+      "vcp": 0.022,
+      "ma_cross": 0.017,
+      "ma_crossover": -0.014,
+      "macd": 0.029,
+      "hull_ma": 0.038,
+      "ts_momentum": -0.003,
+      "stretch_reversion": -0.006,
+      "rsi_reversion": -0.012,
+      "stoch_rsi": -0.007,
+      "rsi2_trend": -0.006,
+      "divergence": 0.006,
+      "log_corridor": 0.009,
+      "dead_cat": 0.004,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": -0.008,
+      "bollinger_squeeze": -0.004,
+      "vcp": -0.02,
+      "ma_cross": -0.018,
+      "ma_crossover": 0.004,
+      "macd": -0.007,
+      "hull_ma": -0.023,
+      "ts_momentum": -0.006,
+      "stretch_reversion": 0.001,
+      "rsi_reversion": 0.002,
+      "stoch_rsi": -0.0,
+      "rsi2_trend": -0.001,
+      "divergence": -0.002,
+      "log_corridor": 0.006,
+      "dead_cat": 0.0,
+      "seasonality": 0.079
+     }
+    }
+   }
+  },
+  "TLT": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 5.4,
+     "mean_hold": 16.3,
+     "time_in": 0.349
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 1.6,
+     "mean_hold": 11.3,
+     "time_in": 0.07
+    },
+    "vcp": {
+     "trades_yr": 9.7,
+     "mean_hold": 4.4,
+     "time_in": 0.17
+    },
+    "ma_cross": {
+     "trades_yr": 10.3,
+     "mean_hold": 12.4,
+     "time_in": 0.505
+    },
+    "ma_crossover": {
+     "trades_yr": 5.0,
+     "mean_hold": 24.1,
+     "time_in": 0.483
+    },
+    "macd": {
+     "trades_yr": 10.5,
+     "mean_hold": 12.5,
+     "time_in": 0.517
+    },
+    "hull_ma": {
+     "trades_yr": 26.2,
+     "mean_hold": 4.9,
+     "time_in": 0.513
+    },
+    "ts_momentum": {
+     "trades_yr": 8.9,
+     "mean_hold": 14.4,
+     "time_in": 0.509
+    },
+    "stretch_reversion": {
+     "trades_yr": 6.7,
+     "mean_hold": 13.8,
+     "time_in": 0.366
+    },
+    "rsi_reversion": {
+     "trades_yr": 4.3,
+     "mean_hold": 29.6,
+     "time_in": 0.506
+    },
+    "stoch_rsi": {
+     "trades_yr": 9.5,
+     "mean_hold": 12.8,
+     "time_in": 0.485
+    },
+    "rsi2_trend": {
+     "trades_yr": 5.1,
+     "mean_hold": 4.0,
+     "time_in": 0.081
+    },
+    "divergence": {
+     "trades_yr": 3.7,
+     "mean_hold": 13.5,
+     "time_in": 0.197
+    },
+    "log_corridor": {
+     "trades_yr": 0.8,
+     "mean_hold": 140.8,
+     "time_in": 0.461
+    },
+    "dead_cat": {
+     "trades_yr": 0.1,
+     "mean_hold": 1.0,
+     "time_in": 0.0
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 14.9,
+     "mean_hold": 1.7,
+     "time_in": 0.103,
+     "phi": {
+      "breakout": -0.119,
+      "bollinger_squeeze": -0.017,
+      "vcp": -0.108,
+      "ma_cross": -0.135,
+      "ma_crossover": 0.007,
+      "macd": -0.172,
+      "hull_ma": -0.343,
+      "ts_momentum": -0.093,
+      "stretch_reversion": 0.131,
+      "rsi_reversion": 0.056,
+      "stoch_rsi": 0.113,
+      "rsi2_trend": 0.282,
+      "divergence": 0.092,
+      "log_corridor": 0.048,
+      "dead_cat": -0.006,
+      "seasonality": -0.019
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 66.1,
+     "mean_hold": 1.9,
+     "time_in": 0.487,
+     "phi": {
+      "breakout": -0.071,
+      "bollinger_squeeze": -0.013,
+      "vcp": -0.095,
+      "ma_cross": -0.135,
+      "ma_crossover": 0.022,
+      "macd": -0.095,
+      "hull_ma": -0.28,
+      "ts_momentum": -0.096,
+      "stretch_reversion": 0.084,
+      "rsi_reversion": 0.041,
+      "stoch_rsi": 0.06,
+      "rsi2_trend": 0.119,
+      "divergence": 0.055,
+      "log_corridor": 0.037,
+      "dead_cat": 0.02,
+      "seasonality": -0.003
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 9.2,
+     "mean_hold": 5.5,
+     "time_in": 0.198,
+     "phi": {
+      "breakout": -0.278,
+      "bollinger_squeeze": -0.136,
+      "vcp": -0.206,
+      "ma_cross": -0.27,
+      "ma_crossover": -0.121,
+      "macd": -0.428,
+      "hull_ma": -0.252,
+      "ts_momentum": -0.147,
+      "stretch_reversion": 0.376,
+      "rsi_reversion": 0.254,
+      "stoch_rsi": 0.251,
+      "rsi2_trend": 0.253,
+      "divergence": 0.19,
+      "log_corridor": 0.129,
+      "dead_cat": -0.009,
+      "seasonality": -0.034
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 15.4,
+     "mean_hold": 3.2,
+     "time_in": 0.197,
+     "phi": {
+      "breakout": -0.005,
+      "bollinger_squeeze": -0.021,
+      "vcp": 0.001,
+      "ma_cross": 0.012,
+      "ma_crossover": -0.029,
+      "macd": 0.022,
+      "hull_ma": 0.102,
+      "ts_momentum": 0.02,
+      "stretch_reversion": -0.02,
+      "rsi_reversion": -0.035,
+      "stoch_rsi": -0.013,
+      "rsi2_trend": -0.04,
+      "divergence": -0.016,
+      "log_corridor": 0.015,
+      "dead_cat": 0.039,
+      "seasonality": -0.038
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 23.3,
+     "mean_hold": 3.6,
+     "time_in": 0.33,
+     "phi": {
+      "breakout": 0.139,
+      "bollinger_squeeze": 0.066,
+      "vcp": 0.089,
+      "ma_cross": 0.171,
+      "ma_crossover": 0.032,
+      "macd": 0.17,
+      "hull_ma": 0.413,
+      "ts_momentum": 0.094,
+      "stretch_reversion": -0.147,
+      "rsi_reversion": -0.069,
+      "stoch_rsi": -0.122,
+      "rsi2_trend": -0.189,
+      "divergence": -0.07,
+      "log_corridor": -0.065,
+      "dead_cat": -0.013,
+      "seasonality": 0.007
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 26.7,
+     "mean_hold": 2.3,
+     "time_in": 0.242,
+     "phi": {
+      "breakout": -0.053,
+      "bollinger_squeeze": -0.035,
+      "vcp": -0.015,
+      "ma_cross": -0.08,
+      "ma_crossover": -0.019,
+      "macd": -0.048,
+      "hull_ma": -0.15,
+      "ts_momentum": -0.063,
+      "stretch_reversion": 0.06,
+      "rsi_reversion": 0.024,
+      "stoch_rsi": -0.004,
+      "rsi2_trend": 0.041,
+      "divergence": 0.061,
+      "log_corridor": 0.049,
+      "dead_cat": 0.034,
+      "seasonality": 0.005
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 1.4,
+     "mean_hold": 3.0,
+     "time_in": 0.016,
+     "phi": {
+      "breakout": -0.094,
+      "bollinger_squeeze": -0.035,
+      "vcp": -0.035,
+      "ma_cross": -0.079,
+      "ma_crossover": -0.05,
+      "macd": -0.105,
+      "hull_ma": -0.058,
+      "ts_momentum": -0.034,
+      "stretch_reversion": 0.069,
+      "rsi_reversion": 0.036,
+      "stoch_rsi": 0.098,
+      "rsi2_trend": 0.046,
+      "divergence": 0.052,
+      "log_corridor": -0.016,
+      "dead_cat": -0.002,
+      "seasonality": -0.015
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 3.9,
+     "mean_hold": 5.2,
+     "time_in": 0.082,
+     "phi": {
+      "breakout": 0.374,
+      "bollinger_squeeze": 0.106,
+      "vcp": -0.033,
+      "ma_cross": 0.24,
+      "ma_crossover": 0.251,
+      "macd": 0.26,
+      "hull_ma": 0.131,
+      "ts_momentum": 0.184,
+      "stretch_reversion": -0.213,
+      "rsi_reversion": -0.244,
+      "stoch_rsi": -0.173,
+      "rsi2_trend": -0.064,
+      "divergence": -0.148,
+      "log_corridor": -0.124,
+      "dead_cat": -0.006,
+      "seasonality": 0.02
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 26.1,
+     "mean_hold": 4.9,
+     "time_in": 0.511,
+     "phi": {
+      "breakout": 0.367,
+      "bollinger_squeeze": 0.145,
+      "vcp": 0.292,
+      "ma_cross": 0.35,
+      "ma_crossover": 0.098,
+      "macd": 0.516,
+      "hull_ma": 0.628,
+      "ts_momentum": 0.182,
+      "stretch_reversion": -0.402,
+      "rsi_reversion": -0.25,
+      "stoch_rsi": -0.314,
+      "rsi2_trend": -0.304,
+      "divergence": -0.24,
+      "log_corridor": -0.09,
+      "dead_cat": 0.019,
+      "seasonality": 0.021
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 3.4,
+     "mean_hold": 5.5,
+     "time_in": 0.075,
+     "phi": {
+      "breakout": 0.126,
+      "bollinger_squeeze": 0.069,
+      "vcp": 0.078,
+      "ma_cross": 0.248,
+      "ma_crossover": 0.136,
+      "macd": 0.011,
+      "hull_ma": 0.091,
+      "ts_momentum": 0.229,
+      "stretch_reversion": -0.155,
+      "rsi_reversion": -0.102,
+      "stoch_rsi": -0.001,
+      "rsi2_trend": -0.029,
+      "divergence": -0.133,
+      "log_corridor": -0.221,
+      "dead_cat": 0.067,
+      "seasonality": 0.008
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": 0.019,
+      "bollinger_squeeze": -0.002,
+      "vcp": 0.042,
+      "ma_cross": 0.029,
+      "ma_crossover": 0.018,
+      "macd": 0.005,
+      "hull_ma": 0.025,
+      "ts_momentum": -0.011,
+      "stretch_reversion": -0.024,
+      "rsi_reversion": -0.033,
+      "stoch_rsi": 0.006,
+      "rsi2_trend": -0.01,
+      "divergence": -0.012,
+      "log_corridor": 0.008,
+      "dead_cat": -0.004,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": 0.004,
+      "bollinger_squeeze": -0.001,
+      "vcp": -0.019,
+      "ma_cross": -0.008,
+      "ma_crossover": -0.001,
+      "macd": -0.002,
+      "hull_ma": -0.022,
+      "ts_momentum": -0.01,
+      "stretch_reversion": -0.002,
+      "rsi_reversion": 0.004,
+      "stoch_rsi": -0.007,
+      "rsi2_trend": -0.002,
+      "divergence": 0.006,
+      "log_corridor": 0.004,
+      "dead_cat": 0.024,
+      "seasonality": 0.079
+     }
+    }
+   }
+  },
+  "EFA": {
+   "failed": {},
+   "family": {
+    "breakout": {
+     "trades_yr": 6.7,
+     "mean_hold": 18.6,
+     "time_in": 0.493
+    },
+    "bollinger_squeeze": {
+     "trades_yr": 1.5,
+     "mean_hold": 12.9,
+     "time_in": 0.075
+    },
+    "vcp": {
+     "trades_yr": 11.9,
+     "mean_hold": 5.2,
+     "time_in": 0.246
+    },
+    "ma_cross": {
+     "trades_yr": 9.4,
+     "mean_hold": 17.7,
+     "time_in": 0.657
+    },
+    "ma_crossover": {
+     "trades_yr": 4.5,
+     "mean_hold": 35.2,
+     "time_in": 0.627
+    },
+    "macd": {
+     "trades_yr": 10.6,
+     "mean_hold": 11.7,
+     "time_in": 0.492
+    },
+    "hull_ma": {
+     "trades_yr": 25.9,
+     "mean_hold": 5.3,
+     "time_in": 0.547
+    },
+    "ts_momentum": {
+     "trades_yr": 6.9,
+     "mean_hold": 25.2,
+     "time_in": 0.687
+    },
+    "stretch_reversion": {
+     "trades_yr": 6.1,
+     "mean_hold": 11.2,
+     "time_in": 0.27
+    },
+    "rsi_reversion": {
+     "trades_yr": 4.2,
+     "mean_hold": 21.0,
+     "time_in": 0.352
+    },
+    "stoch_rsi": {
+     "trades_yr": 9.4,
+     "mean_hold": 13.7,
+     "time_in": 0.513
+    },
+    "rsi2_trend": {
+     "trades_yr": 7.4,
+     "mean_hold": 3.8,
+     "time_in": 0.112
+    },
+    "divergence": {
+     "trades_yr": 2.5,
+     "mean_hold": 9.9,
+     "time_in": 0.097
+    },
+    "log_corridor": {
+     "trades_yr": 0.8,
+     "mean_hold": 166.4,
+     "time_in": 0.545
+    },
+    "dead_cat": {
+     "trades_yr": 0.1,
+     "mean_hold": 233.0,
+     "time_in": 0.085
+    },
+    "seasonality": {
+     "trades_yr": 12.0,
+     "mean_hold": 1.0,
+     "time_in": 0.048
+    }
+   },
+   "candidate": {
+    "down3_dip": {
+     "trades_yr": 12.3,
+     "mean_hold": 1.8,
+     "time_in": 0.09,
+     "phi": {
+      "breakout": -0.151,
+      "bollinger_squeeze": -0.061,
+      "vcp": -0.111,
+      "ma_cross": -0.206,
+      "ma_crossover": -0.048,
+      "macd": -0.176,
+      "hull_ma": -0.331,
+      "ts_momentum": -0.181,
+      "stretch_reversion": 0.183,
+      "rsi_reversion": 0.129,
+      "stoch_rsi": 0.122,
+      "rsi2_trend": 0.32,
+      "divergence": 0.048,
+      "log_corridor": 0.077,
+      "dead_cat": -0.013,
+      "seasonality": 0.008
+     }
+    },
+    "one_day_reversal": {
+     "trades_yr": 64.9,
+     "mean_hold": 1.8,
+     "time_in": 0.461,
+     "phi": {
+      "breakout": -0.083,
+      "bollinger_squeeze": -0.037,
+      "vcp": -0.075,
+      "ma_cross": -0.156,
+      "ma_crossover": 0.007,
+      "macd": -0.082,
+      "hull_ma": -0.286,
+      "ts_momentum": -0.103,
+      "stretch_reversion": 0.087,
+      "rsi_reversion": 0.067,
+      "stoch_rsi": 0.046,
+      "rsi2_trend": 0.154,
+      "divergence": 0.049,
+      "log_corridor": 0.026,
+      "dead_cat": -0.022,
+      "seasonality": -0.015
+     }
+    },
+    "loser5_decile": {
+     "trades_yr": 7.7,
+     "mean_hold": 5.8,
+     "time_in": 0.178,
+     "phi": {
+      "breakout": -0.378,
+      "bollinger_squeeze": -0.133,
+      "vcp": -0.226,
+      "ma_cross": -0.382,
+      "ma_crossover": -0.192,
+      "macd": -0.373,
+      "hull_ma": -0.28,
+      "ts_momentum": -0.28,
+      "stretch_reversion": 0.455,
+      "rsi_reversion": 0.377,
+      "stoch_rsi": 0.233,
+      "rsi2_trend": 0.307,
+      "divergence": 0.13,
+      "log_corridor": 0.208,
+      "dead_cat": -0.005,
+      "seasonality": -0.015
+     }
+    },
+    "nr7_up_close": {
+     "trades_yr": 19.2,
+     "mean_hold": 3.2,
+     "time_in": 0.241,
+     "phi": {
+      "breakout": 0.027,
+      "bollinger_squeeze": -0.042,
+      "vcp": 0.035,
+      "ma_cross": 0.039,
+      "ma_crossover": -0.063,
+      "macd": 0.093,
+      "hull_ma": 0.23,
+      "ts_momentum": 0.033,
+      "stretch_reversion": -0.059,
+      "rsi_reversion": -0.002,
+      "stoch_rsi": -0.048,
+      "rsi2_trend": -0.144,
+      "divergence": -0.018,
+      "log_corridor": 0.044,
+      "dead_cat": 0.027,
+      "seasonality": -0.05
+     }
+    },
+    "gap_up_and_hold": {
+     "trades_yr": 27.4,
+     "mean_hold": 3.6,
+     "time_in": 0.388,
+     "phi": {
+      "breakout": 0.081,
+      "bollinger_squeeze": 0.047,
+      "vcp": 0.079,
+      "ma_cross": 0.115,
+      "ma_crossover": -0.03,
+      "macd": 0.155,
+      "hull_ma": 0.381,
+      "ts_momentum": 0.083,
+      "stretch_reversion": -0.118,
+      "rsi_reversion": -0.052,
+      "stoch_rsi": -0.069,
+      "rsi2_trend": -0.213,
+      "divergence": -0.034,
+      "log_corridor": -0.058,
+      "dead_cat": 0.031,
+      "seasonality": -0.014
+     }
+    },
+    "gap_down_fade": {
+     "trades_yr": 28.6,
+     "mean_hold": 2.3,
+     "time_in": 0.256,
+     "phi": {
+      "breakout": -0.031,
+      "bollinger_squeeze": 0.016,
+      "vcp": -0.033,
+      "ma_cross": -0.043,
+      "ma_crossover": 0.021,
+      "macd": -0.063,
+      "hull_ma": -0.184,
+      "ts_momentum": -0.015,
+      "stretch_reversion": 0.03,
+      "rsi_reversion": -0.007,
+      "stoch_rsi": 0.025,
+      "rsi2_trend": 0.087,
+      "divergence": 0.021,
+      "log_corridor": -0.026,
+      "dead_cat": -0.002,
+      "seasonality": -0.03
+     }
+    },
+    "engulfing_at_10d_low": {
+     "trades_yr": 0.8,
+     "mean_hold": 3.0,
+     "time_in": 0.01,
+     "phi": {
+      "breakout": -0.084,
+      "bollinger_squeeze": -0.028,
+      "vcp": -0.057,
+      "ma_cross": -0.029,
+      "ma_crossover": 0.0,
+      "macd": -0.069,
+      "hull_ma": 0.002,
+      "ts_momentum": -0.02,
+      "stretch_reversion": 0.006,
+      "rsi_reversion": 0.042,
+      "stoch_rsi": 0.031,
+      "rsi2_trend": 0.035,
+      "divergence": -0.033,
+      "log_corridor": 0.002,
+      "dead_cat": 0.009,
+      "seasonality": -0.022
+     }
+    },
+    "volume_confirmed_20d_high": {
+     "trades_yr": 2.1,
+     "mean_hold": 5.0,
+     "time_in": 0.042,
+     "phi": {
+      "breakout": 0.212,
+      "bollinger_squeeze": 0.181,
+      "vcp": 0.071,
+      "ma_cross": 0.151,
+      "ma_crossover": 0.142,
+      "macd": 0.118,
+      "hull_ma": 0.128,
+      "ts_momentum": 0.141,
+      "stretch_reversion": -0.127,
+      "rsi_reversion": -0.15,
+      "stoch_rsi": 0.015,
+      "rsi2_trend": -0.074,
+      "divergence": -0.069,
+      "log_corridor": -0.09,
+      "dead_cat": 0.099,
+      "seasonality": 0.021
+     }
+    },
+    "fast_momentum_5d": {
+     "trades_yr": 27.2,
+     "mean_hold": 5.3,
+     "time_in": 0.569,
+     "phi": {
+      "breakout": 0.37,
+      "bollinger_squeeze": 0.126,
+      "vcp": 0.299,
+      "ma_cross": 0.318,
+      "ma_crossover": 0.09,
+      "macd": 0.497,
+      "hull_ma": 0.642,
+      "ts_momentum": 0.207,
+      "stretch_reversion": -0.396,
+      "rsi_reversion": -0.242,
+      "stoch_rsi": -0.3,
+      "rsi2_trend": -0.406,
+      "divergence": -0.215,
+      "log_corridor": -0.046,
+      "dead_cat": 0.041,
+      "seasonality": -0.002
+     }
+    },
+    "near_52w_high_entry": {
+     "trades_yr": 6.0,
+     "mean_hold": 5.6,
+     "time_in": 0.133,
+     "phi": {
+      "breakout": -0.022,
+      "bollinger_squeeze": -0.063,
+      "vcp": -0.067,
+      "ma_cross": 0.186,
+      "ma_crossover": 0.084,
+      "macd": -0.055,
+      "hull_ma": 0.066,
+      "ts_momentum": 0.195,
+      "stretch_reversion": -0.11,
+      "rsi_reversion": -0.084,
+      "stoch_rsi": 0.102,
+      "rsi2_trend": 0.01,
+      "divergence": -0.085,
+      "log_corridor": -0.052,
+      "dead_cat": 0.016,
+      "seasonality": -0.002
+     }
+    },
+    "pre_holiday": {
+     "trades_yr": 9.5,
+     "mean_hold": 1.0,
+     "time_in": 0.038,
+     "phi": {
+      "breakout": 0.01,
+      "bollinger_squeeze": -0.028,
+      "vcp": 0.059,
+      "ma_cross": 0.015,
+      "ma_crossover": -0.013,
+      "macd": 0.007,
+      "hull_ma": 0.031,
+      "ts_momentum": 0.007,
+      "stretch_reversion": -0.013,
+      "rsi_reversion": 0.002,
+      "stoch_rsi": -0.005,
+      "rsi2_trend": -0.046,
+      "divergence": -0.014,
+      "log_corridor": -0.003,
+      "dead_cat": 0.008,
+      "seasonality": 0.018
+     }
+    },
+    "weekday_mon_tue": {
+     "trades_yr": 52.3,
+     "mean_hold": 1.9,
+     "time_in": 0.393,
+     "phi": {
+      "breakout": -0.004,
+      "bollinger_squeeze": 0.002,
+      "vcp": -0.006,
+      "ma_cross": -0.004,
+      "ma_crossover": 0.009,
+      "macd": -0.02,
+      "hull_ma": 0.015,
+      "ts_momentum": 0.002,
+      "stretch_reversion": 0.013,
+      "rsi_reversion": 0.0,
+      "stoch_rsi": -0.008,
+      "rsi2_trend": -0.029,
+      "divergence": 0.005,
+      "log_corridor": 0.004,
+      "dead_cat": 0.007,
+      "seasonality": 0.079
+     }
+    }
+   }
+  }
+ }
+}

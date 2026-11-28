@@ -1,0 +1,150 @@
+"""F195 / CL-761 step 3a: the two options that refining added, each broken ALONE on the
+live stores (read-only), replayed by CYCLE date.
+  F4  each strategy's latest word by cycle date, with a STRUCTURAL grace: a STALE strategy
+      that has never had an exposed period and whose first row is within the stale limit is
+      ADMITTING; BLOCKED and STUCK are never graced; no persistence.
+  D8  run length in leg-days against each strategy's replay rate (two trade-bars per closed
+      round trip), falling back to the book's own pooled Laplace share for a strategy with
+      no replay rate; judged from the first night."""
+import json, sys, collections, datetime as dt, math, os
+
+WT = r"C:\dev\AdaptiveApex\wt-A5"
+LIVE = r"C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod"
+sys.path.insert(0, WT)
+from adaptive_apex.testing import forward_exposure as fe
+from adaptive_apex.reporting.trading_headline import HOLD_LEG_PREFIXES
+BOUND = 0.05
+GRACE = fe.STALE_AFTER_DAYS["default"]
+is_hold = lambda s: str(s).startswith(HOLD_LEG_PREFIXES)
+days = lambda a, b: (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
+
+rows = []
+with open(os.path.join(LIVE, r"data\tester\telemetry.jsonl"), encoding="utf-8", errors="replace") as fh:
+    for raw in fh:
+        if '"period"' not in raw:
+            continue
+        try:
+            r = json.loads(raw)
+        except ValueError:
+            continue
+        e = r.get("exposure")
+        if r.get("shape") == "period" and isinstance(e, dict) and e.get("as_of") and e.get("status"):
+            rows.append((str(e["as_of"])[:10], str(r["strategy_id"]), str(r["period_end"])[:10], e["status"], e))
+nights = sorted({a for a, *_ in rows})
+by_night = collections.defaultdict(list)
+for x in rows:
+    by_night[x[0]].append(x)
+
+# ---------------- F4
+first = {}; exposed_ever = set(); last = {}
+f4 = []; graced_total = 0; trace = []
+for n in nights:
+    for a, sid, pe, w, e in by_night[n]:
+        first.setdefault(sid, a)
+        last[sid] = (a, w, e)
+    raised = []; graced = []
+    for sid, (a, w, e) in last.items():
+        if a != n or w not in fe.FAULTS:
+            continue
+        if w == fe.STALE and sid not in exposed_ever and days(first[sid], n) <= GRACE:
+            graced.append(sid)
+        else:
+            raised.append((sid, w))
+    # exposure is learned AFTER tonight's judgement of the latest word (same-night rows count)
+    for a, sid, pe, w, e in by_night[n]:
+        if w in fe.EXPOSED:
+            exposed_ever.add(sid)
+    f4.append((n, bool(raised)))
+    graced_total += len(graced)
+    if raised or graced:
+        trace.append((n, "raised", len(raised), "graced", len(graced)))
+print("F4 structural grace: AMBER nights", sum(f for _, f in f4), "/", len(f4), "| graced leg-nights", graced_total, "|", trace)
+# was any graced strategy exposed before its STALE night (the grace then would not apply)?
+exp_first = {}
+for a, sid, pe, w, e in rows:
+    if w in fe.EXPOSED:
+        exp_first[sid] = min(exp_first.get(sid, a), a)
+st = collections.Counter()
+for a, sid, pe, w, e in rows:
+    if w == fe.STALE:
+        st[("STALE cycle-night before first exposed cycle" if a < exp_first.get(sid, "9999") else
+            "STALE cycle-night ON OR AFTER first exposed cycle", a)] += 1
+print("   STALE rows by whether the strategy had been exposed:", dict(sorted(st.items())))
+# plants through the engine's own classifier
+def plant(seq):
+    f = {}; ex = set(); out = []
+    lastw = {}
+    for n, sid, w in seq:
+        f.setdefault(sid, n)
+        graced = (w == fe.STALE and sid not in ex and days(f[sid], n) <= GRACE)
+        out.append((n[5:], w, "ADMITTING" if (w in fe.FAULTS and graced) else ("RAISED" if w in fe.FAULTS else "-")))
+        if w in fe.EXPOSED:
+            ex.add(sid)
+    return out
+seq = []
+for k in range(0, 9):          # admitted 11-02, never priced
+    d = (dt.date(2026, 11, 2) + dt.timedelta(days=k)).isoformat()
+    w, _ = fe.classify_leg_step({"bars_this_step": 0, "trades_this_step": 0, "last_date": None}, as_of=d, asset_class=None)
+    seq.append((d, "NEW", w))
+print("   plant A, admitted and never priced:", plant(seq))
+seq = [("2026-11-02", "OLD", "QUIET")]
+for k in range(1, 9):          # priced once, then its bars stop
+    d = (dt.date(2026, 11, 2) + dt.timedelta(days=k)).isoformat()
+    w, _ = fe.classify_leg_step({"bars_this_step": 0, "trades_this_step": 0, "last_date": "2026-11-02"}, as_of=d, asset_class=None)
+    seq.append((d, "OLD", w))
+print("   plant B, priced then its bars stop:", plant(seq))
+print("   plant C, BLOCKED on its first night:", plant([("2026-11-02", "X", "BLOCKED")]))
+
+# ---------------- D8
+met = json.load(open(os.path.join(LIVE, r"data\tester\strategy_metrics.json"), encoding="utf-8"))
+RATES_KNOWN_FROM = met["measured_on"]
+rate = {s: min(0.99, 2.0 * v["trades"] / v["n_bars"]) for s, v in met["metrics"].items() if v.get("n_bars")}
+seen = {}
+for a, sid, pe, w, e in rows:
+    if is_hold(sid) or w not in fe.EXPOSED:
+        continue
+    cur = seen.setdefault((sid, pe), [None, a])
+    cur[1] = min(cur[1], a)
+    if w == fe.ACTIVE and (cur[0] is None or a < cur[0]):
+        cur[0] = a
+
+def d8(night, rates):
+    k = sorted((pe, sid, act is not None and act <= night) for (sid, pe), (act, exp) in seen.items() if exp <= night)
+    if not k:
+        return None, 0, 1.0, 0
+    e = len(k); a = sum(1 for x in k if x[2]); own = (a + 1) / (e + 2)
+    act_days = [pe for pe, _, x in k if x]
+    run = [(pe, s) for pe, s, _ in k if not act_days or pe > max(act_days)]
+    fb = sum(1 for _, s in run if s not in rates)
+    logp = sum(math.log(1 - rates.get(s, own)) for _, s in run)
+    return (bool(run) and math.exp(logp) < BOUND), len(run), math.exp(logp), fb
+
+for label, rf in (("replay rates on every night (hindsight on the store's date)", lambda n: rate),
+                  ("replay rates only from the night the store existed, own share before", lambda n: rate if n >= RATES_KNOWN_FROM else {}),
+                  ("NO replay rates at all (every leg on the fallback)", lambda n: {})):
+    fl = []; mn = (1.0, None)
+    for n in nights:
+        f, run, ch, fb = d8(n, rf(n))
+        fl.append((n, bool(f)))
+        if run and ch < mn[0]:
+            mn = (ch, (n, run, fb))
+    on = [d for i, (d, f) in enumerate(fl) if f and (i == 0 or not fl[i - 1][1])]
+    print(f"D8 {label}: AMBER nights {sum(f for _, f in fl)}/{len(fl)}; onsets {on}; smallest chance {mn[0]:.3f} at {mn[1]}")
+# D8 on a book that has never traded: drop every ACTIVE from the record and replay
+saved = {k: list(v) for k, v in seen.items()}
+for v in seen.values():
+    v[0] = None
+fl = [(n, d8(n, rate)[0]) for n in nights]
+on = [d for i, (d, f) in enumerate(fl) if f and (i == 0 or not fl[i - 1][1])]
+first_n = next((n for n, f in fl if f), None)
+print("D8 on the same exposure with every trade removed (a book that never trades): first AMBER", first_n,
+      "=", days(nights[0], first_n) if first_n else None, "days after the first word; AMBER nights", sum(bool(f) for _, f in fl))
+seen = saved
+# how fast: at tonight's book, quiet leg-days needed per composition
+live = sorted({s for (s, pe) in seen if pe >= "2026-11-10"})
+day_log = sum(math.log(1 - rate[s]) for s in live)
+print(f"   live timing legs {len(live)}; a full weekday of all of them multiplies the chance by {math.exp(day_log):.3f}; "
+      f"weekdays to cross {BOUND}: {math.log(BOUND)/day_log:.1f}")
+slow = sorted(live, key=lambda s: rate[s])[:6]
+print("   the six slowest legs alone:", [(s[5:], round(rate[s], 4)) for s in slow],
+      "-> days to cross if only they are exposed:", round(math.log(BOUND) / sum(math.log(1 - rate[s]) for s in slow), 1))

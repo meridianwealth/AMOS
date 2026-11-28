@@ -1,0 +1,74 @@
+{
+ "close: 20-day high": {
+  "entry_at_signal_close": {
+   "entries": 222,
+   "mean_bps": -0.01,
+   "t": -0.01
+  },
+  "entry_at_next_close": {
+   "entries": 222,
+   "mean_bps": -0.17,
+   "t": -0.16
+  }
+ },
+ "close: three down": {
+  "entry_at_signal_close": {
+   "entries": 324,
+   "mean_bps": -0.21,
+   "t": -0.33
+  },
+  "entry_at_next_close": {
+   "entries": 324,
+   "mean_bps": -0.35,
+   "t": -0.6
+  }
+ },
+ "range: close in bottom fifth": {
+  "entry_at_signal_close": {
+   "entries": 616,
+   "mean_bps": 1.97,
+   "t": 2.2
+  },
+  "entry_at_next_close": {
+   "entries": 616,
+   "mean_bps": -1.21,
+   "t": -1.34
+  }
+ },
+ "range: close in top fifth": {
+  "entry_at_signal_close": {
+   "entries": 451,
+   "mean_bps": -0.75,
+   "t": -1.49
+  },
+  "entry_at_next_close": {
+   "entries": 451,
+   "mean_bps": -0.04,
+   "t": -0.08
+  }
+ },
+ "range: mean + 1.5 ATR": {
+  "entry_at_signal_close": {
+   "entries": 241,
+   "mean_bps": -0.26,
+   "t": -0.28
+  },
+  "entry_at_next_close": {
+   "entries": 241,
+   "mean_bps": -0.25,
+   "t": -0.27
+  }
+ },
+ "range: narrowest of 7": {
+  "entry_at_signal_close": {
+   "entries": 188,
+   "mean_bps": -0.6,
+   "t": -0.98
+  },
+  "entry_at_next_close": {
+   "entries": 188,
+   "mean_bps": 0.2,
+   "t": 0.4
+  }
+ }
+}

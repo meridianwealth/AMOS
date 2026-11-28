@@ -1,0 +1,129 @@
+"""F195 / CL-761 step 1, second pass: (a) does any store carry a creation-time trade
+rate per paper strategy (option D6); (b) the fault options re-keyed by the CYCLE date
+(exposure.as_of), which is what a nightly reading could have known; (c) the parked
+period-keyed reader against an ordinary STALE leg (planted through the real writer's
+shape); (d) overdispersion of trade days."""
+import json, sys, collections, datetime as dt, math, types, os
+
+WT = r"C:\dev\AdaptiveApex\wt-A5"
+LIVE = r"C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod"
+sys.path.insert(0, WT)
+src = open(WT + r"\research\wip\CL761-paper_book.py.txt", encoding="utf-8").read()
+src = src.replace("from .ledger import", "from adaptive_apex.health.ledger import").replace(
+    "from .loop_stages import", "from adaptive_apex.health.loop_stages import")
+pb = types.ModuleType("pb_wip"); sys.modules["pb_wip"] = pb
+exec(compile(src, "pb_wip", "exec"), pb.__dict__)
+from adaptive_apex.testing import forward_exposure as fe
+
+# (a) creation-time trade counts
+for rel in (r"data\trials\kc4_pool.jsonl", r"data\tester\strategy_metrics.json",
+            r"data\tester\t0_parity.jsonl", r"data\loop_state\bg_passes.jsonl"):
+    p = os.path.join(LIVE, rel)
+    txt = open(p, encoding="utf-8", errors="replace").read()
+    keys = collections.Counter()
+    if rel.endswith(".json"):
+        o = json.loads(txt)
+        def walk(x, pre=""):
+            if isinstance(x, dict):
+                for k, v in x.items():
+                    if "trade" in k.lower() or k.lower() in ("n_bars", "bars"):
+                        keys[pre + k] += 1
+                    walk(v, pre if len(pre) > 30 else pre + ("*." if k.startswith("S-") or k.startswith("HOLD") or k.startswith("BH") else k + "."))
+            elif isinstance(x, list):
+                for y in x[:50]:
+                    walk(y, pre)
+        walk(o)
+    else:
+        for l in txt.splitlines():
+            if "S-BG-" not in l:
+                continue
+            try:
+                r = json.loads(l)
+            except Exception:
+                continue
+            for k in r:
+                if "trade" in k.lower() or "bars" in k.lower():
+                    keys[k] += 1
+    print("(a)", rel, "trade/bar keys:", dict(keys.most_common(12)))
+
+# (b) cycle-keyed replay
+rows = pb.read_rows(LIVE)
+cyc = collections.defaultdict(dict)        # as_of -> sid -> last row of that cycle date (file order)
+for r in rows:
+    e = r.get("exposure")
+    if not isinstance(e, dict) or not e.get("as_of"):
+        continue
+    cyc[str(e["as_of"])[:10]][str(r["strategy_id"])] = r
+nights = sorted(cyc)
+print("(b) cycle dates with a word:", nights[0], nights[-1], len(nights))
+cal = []
+d0, d1 = dt.date.fromisoformat(nights[0]), dt.date.fromisoformat(nights[-1])
+while d0 <= d1:
+    cal.append(d0.isoformat()); d0 += dt.timedelta(days=1)
+print("    calendar days with no cycle row:", [d for d in cal if d not in cyc])
+last = {}
+firstseen = {}
+hist = []
+for d in cal:
+    for sid, r in cyc.get(d, {}).items():
+        last[sid] = (d, r)
+        firstseen.setdefault(sid, d)
+    words = collections.Counter(); faults = []; unstepped = []
+    for sid, (dd, r) in last.items():
+        w = fe.exposure_of(r)
+        if dd != d:
+            unstepped.append((sid, dd)); continue
+        words[w] += 1
+        if w in fe.FAULTS:
+            legs = (r["exposure"].get("legs") or {})
+            why = "; ".join(sorted({str(v.get("reason"))[:70] for v in legs.values() if v.get("status") in fe.FAULTS}))
+            faults.append((sid, w, why, firstseen[sid]))
+    hist.append((d, dict(words), faults, unstepped))
+for d, words, faults, unstepped in hist:
+    fs = collections.Counter((w, why) for _, w, why, _ in faults)
+    un = collections.Counter(dd for _, dd in unstepped)
+    if faults or (unstepped and d in cyc) or d not in cyc:
+        print("   ", d, words, "FAULTS", dict(fs), "| not stepped today, last stepped:", dict(un))
+print("    nights with any last-word fault:", sum(1 for h in hist if h[2]), "of", len(hist))
+# every (sid, STALE run) with its reason class
+runs = collections.Counter()
+for d, words, faults, unstepped in hist:
+    for sid, w, why, fsn in faults:
+        age = (dt.date.fromisoformat(d) - dt.date.fromisoformat(fsn)).days
+        runs[(w, "admission" if why.startswith(pb.ADMISSION_REASON) else why[:40], "age<=5" if age <= 5 else "age>5")] += 1
+print("    fault leg-nights by (word, reason, days since first row):", dict(runs))
+
+# (c) the period-keyed reader vs an ordinary STALE leg
+def row(sid, pend, as_of, status, why):
+    return {"shape": "period", "strategy_id": sid, "period_end": pend,
+            "exposure": {"status": status, "as_of": as_of, "legs": {sid: {"status": status, "reason": why}}}}
+planted = [row("S-A", "2026-11-02", "2026-11-02", "QUIET", "1 new bar(s) evaluated; the rule gave no trade")]
+for k in range(1, 9):
+    day = (dt.date(2026, 11, 2) + dt.timedelta(days=k)).isoformat()
+    st, why = fe.classify_leg_step({"bars_this_step": 0, "trades_this_step": 0, "last_date": "2026-11-02"},
+                                   as_of=day, asset_class=None)
+    planted.append(row("S-A", "2026-11-02", day, st, why))
+    planted.append(row("S-B", day, day, "QUIET", "1 new bar(s) evaluated; the rule gave no trade"))
+ps = pb.periods(planted)
+print("(c) planted: S-A's last bar 11-02, engine words by cycle:", [ (r["exposure"]["as_of"][5:], r["exposure"]["status"]) for r in planted if r["strategy_id"]=="S-A"])
+print("    period-keyed word of S-A's only period:", ps[("S-A", "2026-11-02")].word,
+      "| parked judge_faults on 11-10:", pb.judge_faults(ps, "2026-11-10")["state"],
+      "| latest_exposure:", fe.latest_exposure(planted, "S-A"))
+
+# (d) dispersion of timing trades per exposed day vs binomial
+pall = pb.periods(rows)
+td = pb.timing_days(pall)
+e = sum(x[1] for x in td); a = sum(x[2] for x in td); p = a / e
+var_obs = sum((x[2] - x[1] * p) ** 2 for x in td)
+var_bin = sum(x[1] * p * (1 - p) for x in td)
+print(f"(d) trades {a} in {e} leg-days over {len(td)} days; sum sq dev {var_obs:.2f} vs binomial {var_bin:.2f}; dispersion ratio {var_obs/var_bin:.2f}")
+print("    trade days:", [(x[0][5:], x[2]) for x in td if x[2]])
+by_inst = collections.Counter()
+reg = {}
+for l in open(os.path.join(LIVE, r"data\tester\registry.jsonl"), encoding="utf-8"):
+    try:
+        r = json.loads(l); reg[r["strategy_id"]] = (r.get("family"), r.get("instrument"))
+    except Exception:
+        pass
+tim = sorted({s for (s, d) in pall if not pb.is_hold(s)})
+print("    timing strategies (family, instrument):", [(s, reg.get(s)) for s in tim])

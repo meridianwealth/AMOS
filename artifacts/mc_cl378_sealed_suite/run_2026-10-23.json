@@ -1,0 +1,321 @@
+{
+ "R24": {
+  "green": [
+   "with the guard off the same writes land (B1 twin)",
+   "declared, the live-reading test is deselected by name and the hermetic outcomes agree (L1 twin)",
+   "a clean manifest passes the census (L2 twin)",
+   "a true partition reads OK (L3 twin)"
+  ],
+  "red": [
+   "a swallowed store write, a resolve() write past a junction and an os.replace into a store are refused on both sides (B1)",
+   "an undeclared live-reading test differs between the two roots (L1)",
+   "a stale, a reasonless and a storeless manifest entry are refused (L2)",
+   "an overlapping or uncovering lane report reads BROKEN (L3)"
+  ],
+  "same_path": "plant and twin run the same tree through the same run_compared / suite_lanes / partition_check; only the planted input differs",
+  "seeds": {
+   "fixed": [
+    20261023,
+    7
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "arena": {
+  "20261023": {
+   "B1": {
+    "plant_red": true,
+    "twin_green": true
+   },
+   "L1": {
+    "plant_red": true,
+    "twin_green": true
+   },
+   "L2": {
+    "plant_red": true,
+    "twin_green": true
+   },
+   "L3": {
+    "plant_red": true,
+    "twin_green": true
+   }
+  },
+  "7": {
+   "B1": {
+    "plant_red": true,
+    "twin_green": true
+   },
+   "L1": {
+    "plant_red": true,
+    "twin_green": true
+   },
+   "L2": {
+    "plant_red": true,
+    "twin_green": true
+   },
+   "L3": {
+    "plant_red": true,
+    "twin_green": true
+   }
+  }
+ },
+ "invariants": {
+  "B1_20261023": true,
+  "B1_7": true,
+  "L1_20261023": true,
+  "L1_7": true,
+  "L2_20261023": true,
+  "L2_7": true,
+  "L3_20261023": true,
+  "L3_7": true,
+  "MC_20261023": true,
+  "MC_7": true,
+  "R1_partition": true,
+  "R2_hermetic_does_not_move_with_store_content": false,
+  "R3_every_declared_test_ran_live": true,
+  "R4_no_refusal": false,
+  "R5_census_clean": true
+ },
+ "mc": {
+  "20261023": {
+   "count_skips": {
+    "data_caused_entries_in_the_blind_spot_per_suite": 117.4,
+    "live_checks_reaching_a_verdict": 0.0,
+    "live_dependencies_shown": 0.9702,
+    "store_writes_landed": 1.0
+   },
+   "missed_by_this_build": {
+    "non_python_child_writes": "land (PEP 578)",
+    "vacuous_on_both_roots_share": 0.0298
+   },
+   "poldet": {
+    "data_caused_entries_in_the_blind_spot_per_suite": 117.4,
+    "live_checks_reaching_a_verdict": 0.0,
+    "live_dependencies_shown": 0.4735,
+    "store_writes_landed": 1.0
+   },
+   "status_quo": {
+    "data_caused_entries_in_the_blind_spot_per_suite": 117.4,
+    "live_checks_reaching_a_verdict": 0.0,
+    "live_dependencies_shown": 0.4735,
+    "store_writes_landed": 1.0
+   },
+   "this_build": {
+    "child_writes_bound": 0.0509,
+    "data_caused_entries_in_the_blind_spot_per_suite": 0.0,
+    "live_checks_reaching_a_verdict": 1.0,
+    "live_dependencies_shown": 0.9702,
+    "store_writes_landed": 0.0503
+   }
+  },
+  "7": {
+   "count_skips": {
+    "data_caused_entries_in_the_blind_spot_per_suite": 117.35,
+    "live_checks_reaching_a_verdict": 0.0,
+    "live_dependencies_shown": 0.9696,
+    "store_writes_landed": 1.0
+   },
+   "missed_by_this_build": {
+    "non_python_child_writes": "land (PEP 578)",
+    "vacuous_on_both_roots_share": 0.0304
+   },
+   "poldet": {
+    "data_caused_entries_in_the_blind_spot_per_suite": 117.35,
+    "live_checks_reaching_a_verdict": 0.0,
+    "live_dependencies_shown": 0.4731,
+    "store_writes_landed": 1.0
+   },
+   "status_quo": {
+    "data_caused_entries_in_the_blind_spot_per_suite": 117.35,
+    "live_checks_reaching_a_verdict": 0.0,
+    "live_dependencies_shown": 0.4731,
+    "store_writes_landed": 1.0
+   },
+   "this_build": {
+    "child_writes_bound": 0.0509,
+    "data_caused_entries_in_the_blind_spot_per_suite": 0.0,
+    "live_checks_reaching_a_verdict": 1.0,
+    "live_dependencies_shown": 0.9696,
+    "store_writes_landed": 0.0502
+   }
+  }
+ },
+ "real": {
+  "census": [],
+  "commit": "ca4ac3a7a56098dba0e9eeee0357beac8ef13d91",
+  "exemptions_hit": {
+   "copy": 2,
+   "fixtures": 55
+  },
+  "fence_refusals": 277,
+  "hermetic_over_copy": {
+   "collected": 10161,
+   "error": 0,
+   "failed": 152,
+   "passed": 9988,
+   "skipped": 21
+  },
+  "invariants": {
+   "R1_partition": true,
+   "R2_hermetic_does_not_move_with_store_content": false,
+   "R3_every_declared_test_ran_live": true,
+   "R4_no_refusal": false,
+   "R5_census_clean": true
+  },
+  "lanes": {
+   "hermetic": {
+    "counts": {
+     "collected": 10161,
+     "error": 0,
+     "failed": 68,
+     "passed": 10077,
+     "skipped": 16
+    },
+    "deselected": 120
+   },
+   "live": {
+    "counts": {
+     "collected": 120,
+     "error": 0,
+     "failed": 7,
+     "passed": 113,
+     "skipped": 0
+    },
+    "deselected": 10161
+   }
+  },
+  "live_not_passed": {
+   "tests/test_cl243_split_window.py::test_telwy_5_to_1_is_never_served_raw_in_its_window": {
+    "message": "PermissionError: write fence (CL-85): open outside the allowed roots refused: c:\\dev\\adaptiveapex\\adaptive_apex_oneclick_prod\\data\\cache\\splits\\telwy_us_splits.csv.rwlock",
+    "outcome": "failed"
+   },
+   "tests/test_cl243_split_window.py::test_vwdrys_real_stale_print_is_deleted": {
+    "message": "PermissionError: write fence (CL-85): open outside the allowed roots refused: c:\\dev\\adaptiveapex\\adaptive_apex_oneclick_prod\\data\\cache\\splits\\vwdry_us_splits.csv.rwlock",
+    "outcome": "failed"
+   },
+   "tests/test_claude_md_makes_no_stale_claims.py::test_a_every_file_path_mentioned_exists": {
+    "message": "AssertionError: CLAUDE.md names paths that do not exist: legend/, ~/Documents/AMOS-vault/  [unverifiable here: meridian-reference/ (needs meridian-reference), meridian-reference/README.md (needs meridian-reference), research/R-F40-walker.md (needs charter), verify/walk/census/census.json (needs char",
+    "outcome": "failed"
+   },
+   "tests/test_f43_trusted_prefix.py::test_the_resolver_names_the_file_get_bars_actually_reads": {
+    "message": "PermissionError: write fence (CL-85): open outside the allowed roots refused: c:\\dev\\adaptiveapex\\adaptive_apex_oneclick_prod\\data\\cache\\btc-usd_cc_daily.csv.rwlock",
+    "outcome": "failed"
+   },
+   "tests/test_l_metamorphic.py::test_a_loop_writing_between_the_two_builds_cannot_move_a_key": {
+    "message": "PermissionError: write fence (CL-85): open outside the allowed roots refused: c:\\dev\\adaptiveapex\\adaptive_apex_oneclick_prod\\data\\health\\watcher_cadence.jsonl",
+    "outcome": "failed"
+   },
+   "tests/test_pending_expiry.py::test_gaps_longer_than_one_day_exist_although_none_has_carried_a_decision": {
+    "message": "AssertionError: [('S-BG-7669', '2026-10-14', '2026-10-19', 5)]\nassert not [('S-BG-7669', '2026-10-14', '2026-10-19', 5)]",
+    "outcome": "failed"
+   },
+   "tests/test_tester_asset_access.py::test_end_to_end_intraday_crypto_through_t0_and_t1": {
+    "message": "PermissionError: write fence (CL-85): open outside the allowed roots refused: c:\\dev\\adaptiveapex\\adaptive_apex_oneclick_prod\\data\\cache\\btc-usd_cc_1h.csv.rwlock",
+    "outcome": "failed"
+   }
+  },
+  "moved": [
+   "tests/test_c3_1_anti_vacuity_probe.py::test_no_apex_evaluation_anywhere_carries_both_an_order_and_a_spread",
+   "tests/test_c3_reclassification.py::test_c3_members_carry_the_disposition_their_rulings_gave_them",
+   "tests/test_c3_reclassification.py::test_neither_operand_of_the_defective_limb_is_system_produced",
+   "tests/test_c3_reclassification.py::test_the_book_feed_reaches_exactly_the_scenario_ruled_onto_it",
+   "tests/test_c3_reclassification.py::test_the_order_book_check_FIRES_when_depth_appears",
+   "tests/test_charter_bridge_input_ids.py::test_bridge_assigns_ledger_ids_and_echoes_the_client_id",
+   "tests/test_charter_bridge_input_ids.py::test_concurrent_posts_get_distinct_consecutive_ids",
+   "tests/test_charter_bridge_input_ids.py::test_the_page_rcp_row_is_refused_and_the_schema_record_accepted",
+   "tests/test_charter_bridge_input_ids.py::test_torn_tail_still_refuses_before_assigning",
+   "tests/test_command_executor.py::test_runs_is_in_the_slice_with_declared_sources_and_on_the_emit",
+   "tests/test_domain_c_rulings.py::test_the_coarse_bucket_did_not_move",
+   "tests/test_f58_live_stores.py::test_the_estates_default_monitor_keeps_its_baseline_out_of_the_tree",
+   "tests/test_frozen_stores.py::test_the_emitter_reads_nothing_of_data_past_the_freeze",
+   "tests/test_gate_review.py::test_the_real_suite_today_triggers_no_review",
+   "tests/test_health_write_boundary.py::test_a_planted_write_to_the_live_store_is_refused_and_leaves_no_file",
+   "tests/test_health_write_boundary.py::test_a_swallowed_refusal_is_still_on_the_record",
+   "tests/test_health_write_boundary.py::test_an_append_a_low_level_open_and_a_rename_are_refused_too",
+   "tests/test_health_write_boundary.py::test_the_one_named_exception_is_one_and_covers_no_other_test",
+   "tests/test_impact_assessment.py::test_declined_scenarios_are_excluded_from_the_safety_rate",
+   "tests/test_impact_assessment.py::test_determinism_is_taken_from_milestone_3_not_recomputed",
+   "tests/test_impact_assessment.py::test_veto_measures_are_read_live_and_match_the_ledger",
+   "tests/test_l_emitter_chaos.py::test_all_stores_dead_is_still_an_honest_emit",
+   "tests/test_l_emitter_chaos.py::test_every_builder_key_declares_its_sources",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[MILESTONE_LEDGER.md]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/compliance/authority_signoff.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/forward/lesson_resolutions.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/forward/lessons.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/append_only_snapshots.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/authority_ladder.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/capability_matrix.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/closure_chain.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/daemon_starts.log]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/drift_surveys.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/findings.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/full_assurance_report.txt]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/goal_contract.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/layer_map.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/opportunity_list.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/watcher_cadence.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/watcher_heartbeat.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/health/work_orders.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/loop_state/bg_data_gate.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/loop_state/bg_failures.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/loop_state/bg_hunt_allocation.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/loop_state/bg_passes.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/loop_state/bg_progress.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/prospecting/bucket_cut_v1.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/prospecting/fabric_ledger.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/prospecting/frontier.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/prospecting/loop_progress.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/prospecting/targeting_table.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/receipts/chain.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/runs/command_map.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/runs/executor_heartbeat.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/runs/runs.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/tester/loop_progress.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/tester/registry.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/tester/strategy_metrics.json]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/tester/t1_state.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/tester/telemetry.jsonl]",
+   "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly[data/trials/kc4_pool.jsonl]",
+   "tests/test_l_emitter_ui_keys.py::test_meta_carries_the_cycle_that_left_asof",
+   "tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq",
+   "tests/test_m11_negative_controls.py::test_a_mutation_that_changes_nothing_is_itself_a_defect",
+   "tests/test_m11_negative_controls.py::test_the_oracle_limb_is_live[key101]",
+   "tests/test_m11_negative_controls.py::test_the_oracle_limb_is_live[key102]",
+   "tests/test_m11_negative_controls.py::test_the_oracle_limb_is_live[key103]",
+   "tests/test_m11_negative_controls.py::test_the_oracle_limb_is_live[key104]",
+   "tests/test_m11_negative_controls.py::test_the_oracle_limb_is_live[key105]",
+   "tests/test_paper_live_runner.py::test_integration_entry_then_exit_via_real_paper_bot",
+   "tests/test_plan_projection.py::test_the_emit_carries_plan_with_declared_sources",
+   "tests/test_repo_watch.py::test_the_watcher_on_the_real_repository_only_reads_it",
+   "tests/test_restart_recovery.py::test_a_snapshot_taken_against_a_different_warm_up_threshold_is_refused",
+   "tests/test_restart_recovery.py::test_the_continuity_window_travels_with_the_bar_count",
+   "tests/test_restart_recovery.py::test_warm_up_progress_survives_a_restart",
+   "tests/test_ruling_register_conformance.py::test_the_h2_stamp_question_is_registered_and_not_yet_triggered",
+   "tests/test_scenario_determinism.py::test_every_scored_scenario_is_demonstrably_deterministic",
+   "tests/test_scenario_determinism.py::test_the_demonstration_covers_every_scenario_the_gate_scores",
+   "tests/test_scenario_determinism.py::test_the_gate_refuses_to_score_without_agreement",
+   "tests/test_scenario_results_m11.py::test_every_limb_of_the_restart_oracles_is_live[key7]",
+   "tests/test_scenario_results_m11.py::test_every_substantive_pass_is_swept_or_recorded_as_unswept",
+   "tests/test_scenario_results_m11.py::test_exactly_one_scenario_places_an_order_and_it_is_the_legitimate_one",
+   "tests/test_scenario_results_m11.py::test_no_decline_is_ever_recorded_as_a_pass",
+   "tests/test_scenario_results_m11.py::test_not_registrable_entries_name_the_missing_specification",
+   "tests/test_scenario_results_m11.py::test_only_seventeen_scenarios_could_be_injected_at_all",
+   "tests/test_scenario_results_m11.py::test_the_c2_3_evidence_limb_is_structurally_unreachable",
+   "tests/test_scenario_results_m11.py::test_the_suite_covers_all_136_remaining_scenarios",
+   "tests/test_scenario_results_m11.py::test_the_three_declines_mean_different_things_and_are_counted_apart",
+   "tests/test_secret_env.py::test_this_repo_resolves_both_kraken_credentials",
+   "tests/test_window_continuity.py::test_a_contiguous_run_is_untouched_by_the_check",
+   "tests/test_window_continuity.py::test_the_runner_withholds_the_signal_across_a_gapped_window"
+  ],
+  "stale_exemptions": [
+   "tests/test_cl243_split_window.py::test_the_other_side_and_witness_parts_are_green_and_their_plants_red",
+   "tests/test_cl243_split_window.py::test_the_window_gate_is_green_and_its_twin_plant_red"
+  ],
+  "store_refused": []
+ },
+ "seeds": [
+  20261023,
+  7
+ ],
+ "verdict": "RED (13 of 15 invariants)"
+}

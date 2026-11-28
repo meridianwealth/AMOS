@@ -1,0 +1,1075 @@
+{
+ "gate": "mc_f40_cross_asset_scales",
+ "green_failures": [],
+ "per_world": [
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 7.771561172376096e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.4167,
+      "rho_proxy": 0.4533,
+      "term_ratio": 0.1217,
+      "vix": 0.1217
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0394,
+      "rho_proxy": 0.0409,
+      "term_ratio": 0.0445,
+      "vix": 0.0429
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7000
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 1.1102230246251565e-15,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.5133,
+      "rho_proxy": 0.4733,
+      "term_ratio": 0.0717,
+      "vix": 0.4017
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0391,
+      "rho_proxy": 0.0398,
+      "term_ratio": 0.0461,
+      "vix": 0.0441
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7001
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 6.661338147750939e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.7733,
+      "rho_proxy": 0.63,
+      "term_ratio": 0.4417,
+      "vix": 0.46
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0352,
+      "rho_proxy": 0.0327,
+      "term_ratio": 0.0393,
+      "vix": 0.0411
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7002
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 6.106226635438361e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.56,
+      "rho_proxy": 0.5,
+      "term_ratio": 0.155,
+      "vix": 0.345
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0433,
+      "rho_proxy": 0.0422,
+      "term_ratio": 0.0307,
+      "vix": 0.0449
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7003
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 6.661338147750939e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.57,
+      "rho_proxy": 0.4517,
+      "term_ratio": 0.0833,
+      "vix": 0.2733
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0409,
+      "rho_proxy": 0.0401,
+      "term_ratio": 0.046,
+      "vix": 0.0431
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7004
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 8.881784197001252e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.4833,
+      "rho_proxy": 0.55,
+      "term_ratio": 0.1783,
+      "vix": 0.32
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0466,
+      "rho_proxy": 0.044,
+      "term_ratio": 0.046,
+      "vix": 0.0426
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 7005
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 5.551115123125783e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.3117,
+      "rho_proxy": 0.4167,
+      "term_ratio": 0.11,
+      "vix": 0.1217
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0396,
+      "rho_proxy": 0.0342,
+      "term_ratio": 0.0416,
+      "vix": 0.0449
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11000
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 8.881784197001252e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.485,
+      "rho_proxy": 0.43,
+      "term_ratio": 0.2483,
+      "vix": 0.1967
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0401,
+      "rho_proxy": 0.041,
+      "term_ratio": 0.0444,
+      "vix": 0.0357
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11001
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 5.689893001203927e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.5367,
+      "rho_proxy": 0.58,
+      "term_ratio": 0.35,
+      "vix": 0.3433
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0412,
+      "rho_proxy": 0.0422,
+      "term_ratio": 0.0495,
+      "vix": 0.0441
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11002
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 1.2490009027033011e-15,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.5967,
+      "rho_proxy": 0.565,
+      "term_ratio": 0.32,
+      "vix": 0.2833
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0315,
+      "rho_proxy": 0.0346,
+      "term_ratio": 0.039,
+      "vix": 0.0344
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11003
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 4.440892098500626e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.5667,
+      "rho_proxy": 0.4817,
+      "term_ratio": 0.1933,
+      "vix": 0.2167
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0471,
+      "rho_proxy": 0.0402,
+      "term_ratio": 0.0445,
+      "vix": 0.0506
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11004
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 7.216449660063518e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.46,
+      "rho_proxy": 0.4583,
+      "term_ratio": 0.2717,
+      "vix": 0.2233
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0369,
+      "rho_proxy": 0.0367,
+      "term_ratio": 0.0407,
+      "vix": 0.0483
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 11005
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 8.881784197001252e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.34,
+      "rho_proxy": 0.4283,
+      "term_ratio": 0.175,
+      "vix": 0.1883
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0419,
+      "rho_proxy": 0.0405,
+      "term_ratio": 0.0441,
+      "vix": 0.0446
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240000
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 6.661338147750939e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.3783,
+      "rho_proxy": 0.3533,
+      "term_ratio": 0.0633,
+      "vix": 0.0217
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0357,
+      "rho_proxy": 0.0429,
+      "term_ratio": 0.0395,
+      "vix": 0.0424
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240001
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 5.551115123125783e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.4717,
+      "rho_proxy": 0.4767,
+      "term_ratio": 0.1283,
+      "vix": 0.165
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0439,
+      "rho_proxy": 0.0422,
+      "term_ratio": 0.0381,
+      "vix": 0.0488
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240002
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 5.551115123125783e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.475,
+      "rho_proxy": 0.46,
+      "term_ratio": 0.1883,
+      "vix": 0.24
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0354,
+      "rho_proxy": 0.046,
+      "term_ratio": 0.0397,
+      "vix": 0.0455
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240003
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 6.661338147750939e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.4317,
+      "rho_proxy": 0.425,
+      "term_ratio": 0.09,
+      "vix": 0.0783
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0364,
+      "rho_proxy": 0.0449,
+      "term_ratio": 0.0484,
+      "vix": 0.0544
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240004
+  },
+  {
+   "healthy": {
+    "I1": {
+     "max_abs_call_change": 6.661338147750939e-16,
+     "ok": true
+    },
+    "I2": {
+     "in_band_share": {
+      "participation": 0.34,
+      "rho_proxy": 0.39,
+      "term_ratio": 0.1633,
+      "vix": 0.0683
+     },
+     "ok": true,
+     "width_in_dispersions": {
+      "participation": 1.0,
+      "rho_proxy": 1.0,
+      "term_ratio": 1.0,
+      "vix": 1.0
+     },
+     "width_ratio": 1.0
+    },
+    "I3": {
+     "ok": true,
+     "scale_move": {
+      "participation": 0.0343,
+      "rho_proxy": 0.038,
+      "term_ratio": 0.0422,
+      "vix": 0.0394
+     }
+    },
+    "I4": {
+     "ok": true,
+     "scales_identical": true
+    },
+    "I5": {
+     "cross2_bars_scored_as_one_model": 10,
+     "guard_skips": 10,
+     "ok": true
+    },
+    "I6": {
+     "ok": true,
+     "refused": true
+    }
+   },
+   "plant_red": {
+    "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true
+   },
+   "seed": 3233728240005
+  }
+ ],
+ "plants_not_red": [],
+ "plants_red": 108,
+ "plants_run": 108,
+ "real_data_record": {
+  "CROSS-1": {
+   "dislocation_mass_on_named_days": {
+    "2022 CPI shock": 0.409,
+    "2025 tariff shock": 0.86,
+    "2025 tariff shock, day 2": 0.307,
+    "COVID crash": 0.819,
+    "yen carry unwind": 0.923
+   },
+   "flips": 156,
+   "flips_into_or_out_of_dislocation": 20,
+   "in_band_share": {
+    "participation": 1.0,
+    "rho_proxy": 1.0,
+    "term_ratio": 0.8539,
+    "vix": 0.1011
+   },
+   "margin_auc_call_ends_within_5": 0.562,
+   "scales": {
+    "participation": 0.25,
+    "rho_proxy": 0.3,
+    "term_ratio": 0.06,
+    "vix": 0.25
+   },
+   "share_margin_above_0.9": 0.0918,
+   "top_share": {
+    "HIGH_VOLATILITY_DISLOCATION": 0.01,
+    "RISK_OFF_TREND": 0.4407,
+    "RISK_ON_TREND": 0.5493
+   }
+  },
+  "CROSS-2": {
+   "dislocation_mass_on_named_days": {
+    "2022 CPI shock": 0.434,
+    "2025 tariff shock": 0.998,
+    "2025 tariff shock, day 2": 0.002,
+    "COVID crash": 0.998,
+    "yen carry unwind": 0.998
+   },
+   "flips": 168,
+   "flips_into_or_out_of_dislocation": 42,
+   "in_band_share": {
+    "participation": 0.633,
+    "rho_proxy": 0.2054,
+    "term_ratio": 0.2509,
+    "vix": 0.5331
+   },
+   "margin_auc_call_ends_within_5": 0.6976,
+   "scales": {
+    "participation": 0.050327,
+    "rho_proxy": 0.043328,
+    "term_ratio": 0.024347,
+    "vix": 1.260197
+   },
+   "share_margin_above_0.9": 0.3377,
+   "top_share": {
+    "HIGH_VOLATILITY_DISLOCATION": 0.0175,
+    "RISK_OFF_TREND": 0.5069,
+    "RISK_ON_TREND": 0.4757
+   }
+  },
+  "fit_span_end": "2020-05-13",
+  "held_out_last": "2026-10-06",
+  "held_out_rows": 1602,
+  "panel_rows": 3957,
+  "rho_proxy_lag1_autocorrelation": 0.1223
+ },
+ "seeds": {
+  "fixed": [
+   7,
+   11
+  ],
+  "fresh_from": "2026-10-08"
+ },
+ "verdict": "GREEN",
+ "worlds": 18
+}

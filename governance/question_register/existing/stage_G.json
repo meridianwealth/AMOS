@@ -1,0 +1,175 @@
+{
+ "group": "stage_G",
+ "count": 10,
+ "questions": [
+  {
+   "id": "CQ-G01",
+   "source": "Part 1",
+   "family": "G Edge & signal",
+   "text": "Is there a registered, frozen, falsifiable mechanism (instrument, horizon, expected sign, rejection criterion, null/control, cost envelope, trial ID) explaining why the signal should create repeatable prospective net advantage?",
+   "required_answer_form": "Mechanism record or UNKNOWN_SOURCE",
+   "trigger": "CONDITIONAL_ECONOMIC",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02",
+   "part2_extension": null,
+   "part2_variant_example": "Is the economic mechanism real, statistically credible, context-fit, repeatable and executable?",
+   "part2_variants_merged": 2
+  },
+  {
+   "id": "CQ-G02",
+   "source": "Part 1",
+   "family": "G Edge & signal",
+   "text": "Is the frozen pre-outcome signal genuinely predictive on unseen/future as-of observations versus a matched null or simple baseline?",
+   "required_answer_form": "SUPPORTED/REFUTED/INSUFFICIENT/NOT_RUN + receipt",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T18 Benchmarks / no-trade baseline",
+   "related_lf": "LF07"
+  },
+  {
+   "id": "CQ-G03",
+   "source": "Part 1",
+   "family": "G Edge & signal",
+   "text": "Are pre-decision forecasts frozen and scored (predicted distribution, model version, realised outcome, proper score vs base rate), with calibrated conviction thresholds, size-by-conviction effects and effective sample size?",
+   "required_answer_form": "Forecast records + scoring receipt",
+   "trigger": "CONDITIONAL_ECONOMIC",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T06 Prediction / calibration / conviction",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Does confidence predict better conditional economic outcomes?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-G04",
+   "source": "Part 1",
+   "family": "G Edge & signal",
+   "text": "How fast is mechanism decay/drift detected and a qualified replacement found, and what is the current validity lease?",
+   "required_answer_form": "Detection time + lease",
+   "trigger": "CONDITIONAL_ECONOMIC; CONDITIONAL_FRONTIER_CLAIM",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02"
+  },
+  {
+   "id": "CQ-G05",
+   "source": "Part 1",
+   "family": "G Edge & signal",
+   "text": "Does a prior reported edge reproduce under the current cost model, and is the observed gain skill rather than luck, regime change, selection or oracle error (robust or mined)?",
+   "required_answer_form": "Frozen reproduction outcome",
+   "trigger": "CONDITIONAL_ECONOMIC",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02"
+  },
+  {
+   "id": "CQ-G06",
+   "source": "Part 1",
+   "family": "G Edge & signal",
+   "text": "For a candidate family, is there an accepted NO_QUALIFIED_EDGE decision with search/stop conditions?",
+   "required_answer_form": "Decision record or UNKNOWN_SOURCE",
+   "trigger": "CONDITIONAL_ECONOMIC",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q17 | What happens on NO_EDGE after the next 10 attempts?",
+   "part2_variants_merged": 3
+  },
+  {
+   "id": "CQ-G07",
+   "source": "Part 1",
+   "family": "G Edge & signal",
+   "text": "Does Apex search for and construct proprietary edge continuously, and is research/meta-edge compounding demonstrated after full cost (discovery→proof→deployment cost/time vs prior cohort)?",
+   "required_answer_form": "Cohort comparison",
+   "trigger": "CONDITIONAL_FRONTIER_CLAIM",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02"
+  },
+  {
+   "id": "CQ-G08",
+   "source": "Part 1",
+   "family": "G Edge & signal",
+   "text": "Edge-hunt question: which observable pre-outcome feature changes the forecast of attainable net payoff after real arrival prices, fills, fees and capacity — e.g. remaining move after detection, shock reversal after entry delay, order-book/flow pressure, relative-value adjustment, predictability from pre-move data, or fusion/timing/exit/venue/sizing/regime improvements?",
+   "required_answer_form": "Mechanism-specific PASS/FAIL per family",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02"
+  },
+  {
+   "id": "CQ-G09",
+   "source": "Part 1",
+   "family": "G Edge & signal",
+   "text": "Does the mechanism's actionable half-life suit the chosen holding horizon?",
+   "required_answer_form": "YES/NO + half-life estimate",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02"
+  },
+  {
+   "id": "CQ-G10",
+   "source": "Part 2",
+   "family": "G Edge & signal",
+   "text": "Strategy and edge mastery: is mastery demonstrated, not just creation — a funnel with cheap rejection before expensive qualification, ratcheting of proven gains without freezing adaptation, edge-search adaptation when the funnel fails, and Judge-certified mastery?",
+   "required_answer_form": "Funnel metrics + ratchet record + Judge mastery verdict",
+   "trigger": "When assessing strategy research productivity",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02"
+  }
+ ]
+}

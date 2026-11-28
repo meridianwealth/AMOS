@@ -1,0 +1,91 @@
+{
+ "by_seed": {
+  "20261118": {
+   "aliased": {
+    "behavioural": 44,
+    "behavioural_only": 0,
+    "census": 44,
+    "census_only": 0,
+    "n": 44,
+    "pair": 44
+   },
+   "bare": {
+    "behavioural": 58,
+    "behavioural_only": 0,
+    "census": 58,
+    "census_only": 0,
+    "n": 58,
+    "pair": 58
+   },
+   "moved": {
+    "behavioural": 52,
+    "behavioural_only": 0,
+    "census": 52,
+    "census_only": 0,
+    "n": 52,
+    "pair": 52
+   },
+   "timed": {
+    "behavioural": 46,
+    "behavioural_only": 0,
+    "census": 46,
+    "census_only": 0,
+    "n": 46,
+    "pair": 46
+   }
+  },
+  "831": {
+   "aliased": {
+    "behavioural": 47,
+    "behavioural_only": 0,
+    "census": 47,
+    "census_only": 0,
+    "n": 47,
+    "pair": 47
+   },
+   "bare": {
+    "behavioural": 51,
+    "behavioural_only": 0,
+    "census": 51,
+    "census_only": 0,
+    "n": 51,
+    "pair": 51
+   },
+   "moved": {
+    "behavioural": 56,
+    "behavioural_only": 0,
+    "census": 56,
+    "census_only": 0,
+    "n": 56,
+    "pair": 56
+   },
+   "timed": {
+    "behavioural": 46,
+    "behavioural_only": 0,
+    "census": 46,
+    "census_only": 0,
+    "n": 46,
+    "pair": 46
+   }
+  }
+ },
+ "healthy": {
+  "behavioural": false,
+  "census_imports": false,
+  "census_timed": false
+ },
+ "invariants": {
+  "I1_pair_catches_every_shape": true,
+  "I2_healthy_no_alarm": true,
+  "I3_plant_head_stubs_red": true
+ },
+ "plant_head_stubs": {
+  "behavioural": true
+ },
+ "seeds": [
+  831,
+  20261118
+ ],
+ "verdict": "GREEN",
+ "worlds_per_seed": 200
+}

@@ -1,0 +1,18 @@
+# EVIDENCE VOIDED BY RULING — strategies the forward stage must never run.
+#
+# Read by `adaptive_apex/testing/forward_holds.py` `voided`: the tester's
+# intake refuses to admit a listed id, and `scripts/t0_parity_run.py` and
+# `scripts/t1_paper_run.py` skip it. An entry without its ruling is refused,
+# never read as a void. APPEND-ONLY: a void is lifted only by a later dated
+# entry citing a later ruling, never by deleting this one.
+
+voided:
+  - strategy_ids: [S-BG-7900, S-BG-7903, S-BG-17968, S-BG-17971]
+    instrument: MXNZAR.FOREX
+    ruled_on: "2026-10-09"
+    ruling: >-
+      Hussain, verbatim, "void them" (ledger addendum 665 section 1): the two
+      MXNZAR.FOREX passes come from corrupt price ticks (11 distinct values in
+      35 years before 2025-05-02) and lose net of cost on the history rebuilt
+      from the USD legs; VOID as not evidence and out of the forward book
+    built: "2026-10-12, F03 (the act the ruling owed: the tester read no void store)"

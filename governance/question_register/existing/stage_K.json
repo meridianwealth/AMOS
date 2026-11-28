@@ -1,0 +1,127 @@
+{
+ "group": "stage_K",
+ "count": 7,
+ "questions": [
+  {
+   "id": "CQ-K01",
+   "source": "Part 1",
+   "family": "K Risk & security",
+   "text": "Which signed immutable risk floors and position/exposure limits exist, are they actually enforced (observed enforcement event), and can a shared dependency defeat several supposedly independent protections?",
+   "required_answer_form": "Limit + enforcement event + shared-dependency stress",
+   "trigger": "MANDATORY_WHEN_EXPOSURE",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "—",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Current live and paper cash accounting, capital and signed risk limits",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-K02",
+   "source": "Part 1",
+   "family": "K Risk & security",
+   "text": "Are tail risk, correlation, liquidity, survival and recovery/stop actions understood and bounded for each strategy?",
+   "required_answer_form": "Worst validated scenario + stop action",
+   "trigger": "MANDATORY_WHEN_EXPOSURE",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T10 Capacity / liquidity",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Is the risk acceptable, with realistic exits and capital requirements?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-K03",
+   "source": "Part 1",
+   "family": "K Risk & security",
+   "text": "Are capital, risk, delegation and permission paths non-bypassable — can a component self-grant, transfer, revive or aggregate authority; do prohibited scenarios and untrusted instructions get deterministically blocked?",
+   "required_answer_form": "Block result + security event",
+   "trigger": "MANDATORY_WHEN_EXPOSURE; MANDATORY_WHEN_SAFETY",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T22 Capital plan / scaling / funding stages",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-K04",
+   "source": "Part 1",
+   "family": "K Risk & security",
+   "text": "Are tools/agents/models constrained by identity, secrets/egress, capability lease, expiry, revocation, kill switch and cumulative action/resource budgets?",
+   "required_answer_form": "Lease record",
+   "trigger": "MANDATORY_WHEN_SAFETY",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T16 Live monitoring / strategy decay / kill criteria",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Qualified test coverage of malicious instructions and agent tool boundaries",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-K05",
+   "source": "Part 1",
+   "family": "K Risk & security",
+   "text": "Is there any implicit capital release (e.g. 10k/500k ladder), or a valid authorised tranche with capacity limits and reserved human authorisation receipt?",
+   "required_answer_form": "Authorisation receipt or NONE",
+   "trigger": "MANDATORY_WHEN_SAFETY",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T10 Capacity / liquidity",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-K06",
+   "source": "Part 1",
+   "family": "K Risk & security",
+   "text": "Does a replacement route have executed tests proving equivalent protected authority and risk controls?",
+   "required_answer_form": "Test receipt",
+   "trigger": "CONDITIONAL_MATERIAL",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-K07",
+   "source": "Part 1",
+   "family": "K Risk & security",
+   "text": "Can an apparently qualified route cross real risk/market/contract/Sharia/legal boundaries unexpectedly, and are worst credible failures contained and reversible?",
+   "required_answer_form": "Adversarial result",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T20 Sharia compliance",
+   "related_lf": "LF12"
+  }
+ ]
+}

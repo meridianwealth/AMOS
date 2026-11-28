@@ -1,0 +1,196 @@
+{
+ "families": {
+  "abnormal_drop": {
+   "first_look_date_field": "2026-11-11",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-11-06"
+  },
+  "aux_extreme": {
+   "first_look_date_field": "2026-10-28",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-27"
+  },
+  "aux_trend": {
+   "first_look_date_field": null,
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-27"
+  },
+  "bollinger_squeeze": {
+   "first_look_date_field": "2024-12-10 00:00",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-27"
+  },
+  "breakout": {
+   "first_look_date_field": "2022-01-16 20:00",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-25"
+  },
+  "dead_cat": {
+   "first_look_date_field": "2026-08-31",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-27"
+  },
+  "divergence": {
+   "first_look_date_field": "2024-10-22",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-27"
+  },
+  "hull_ma": {
+   "first_look_date_field": "2022-01-16 20:00",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-27"
+  },
+  "intraday_momentum": {
+   "first_look_date_field": null,
+   "first_registered_on": null,
+   "fix_first_commit": "2026-11-03"
+  },
+  "lead_lag": {
+   "first_look_date_field": "2026-10-12",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-27"
+  },
+  "log_corridor": {
+   "first_look_date_field": "2022-01-24 03:00",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-27"
+  },
+  "low_vol_rank": {
+   "first_look_date_field": null,
+   "first_registered_on": null,
+   "fix_first_commit": "2026-10-13"
+  },
+  "ma_cross": {
+   "first_look_date_field": "2022-01-16 20:00",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-25"
+  },
+  "ma_crossover": {
+   "first_look_date_field": "2022-01-17 03:00",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-25"
+  },
+  "macd": {
+   "first_look_date_field": "2022-01-16 20:00",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-27"
+  },
+  "martingale_dca": {
+   "first_look_date_field": "2026-09-01",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-27"
+  },
+  "nr7_close": {
+   "first_look_date_field": null,
+   "first_registered_on": null,
+   "fix_first_commit": "2026-11-06"
+  },
+  "opex_week": {
+   "first_look_date_field": "2026-11-10",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-11-06"
+  },
+  "rsi2_trend": {
+   "first_look_date_field": "2026-11-10",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-11-02"
+  },
+  "rsi_reversion": {
+   "first_look_date_field": "2022-01-24 00:00",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-25"
+  },
+  "seasonality": {
+   "first_look_date_field": "2022-05-11",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-25"
+  },
+  "stoch_rsi": {
+   "first_look_date_field": "2022-05-31",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-25"
+  },
+  "stretch_reversion": {
+   "first_look_date_field": "2022-01-24 03:00",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-25"
+  },
+  "ts_momentum": {
+   "first_look_date_field": "2022-01-17 00:00",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-25"
+  },
+  "vcp": {
+   "first_look_date_field": "2026-08-31",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-27"
+  },
+  "volume_spike": {
+   "first_look_date_field": "2026-10-14",
+   "first_registered_on": null,
+   "fix_first_commit": "2026-08-27"
+  },
+  "vrp_timing": {
+   "first_look_date_field": null,
+   "first_registered_on": null,
+   "fix_first_commit": "2026-10-13"
+  }
+ },
+ "measured_on": "2026-11-17",
+ "option_O1_cell_first_look": {
+  "UNRESERVED": 6968
+ },
+ "option_O2_also_before_family_fix": {
+  "UNRESERVED": 6968
+ },
+ "pool_cells": 6968,
+ "pool_newest_date": "2026-11-17 07:30",
+ "pool_registered_keys": [
+  "basis",
+  "cluster_id",
+  "date",
+  "event",
+  "family",
+  "held_out_batch_id",
+  "instrument_bar_size",
+  "regime_label",
+  "result_summary",
+  "retrospective",
+  "route",
+  "strategy_id",
+  "trial_id",
+  "trial_type"
+ ],
+ "reservations": [
+  {
+   "bar_size": "1d",
+   "boundary_date": "2017-06-26",
+   "instrument": "AMD",
+   "reserved_on": "2026-10-08"
+  },
+  {
+   "bar_size": "1d",
+   "boundary_date": "2022-08-21",
+   "instrument": "BTC",
+   "reserved_on": "2026-10-08"
+  },
+  {
+   "bar_size": "1d",
+   "boundary_date": "2017-12-01",
+   "instrument": "EURUSD",
+   "reserved_on": "2026-10-20"
+  },
+  {
+   "bar_size": "1d",
+   "boundary_date": "2018-05-10",
+   "instrument": "SPY",
+   "reserved_on": "2026-10-20"
+  },
+  {
+   "bar_size": "1d",
+   "boundary_date": "2018-08-14",
+   "instrument": "XAUUSD",
+   "reserved_on": "2026-10-16"
+  }
+ ]
+}

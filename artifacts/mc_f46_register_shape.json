@@ -1,0 +1,233 @@
+{
+ "bases": 27,
+ "constants": {
+  "ALIGNED_MIN_LINES": 3,
+  "ALIGNED_SHARE": 0.9,
+  "WORLDS_PER_SEED": 60
+ },
+ "gate": "mc_f46_register_shape",
+ "history": {
+  "aligned_spans": {
+   "open-items.md:#": {
+    "newest": "0a4156d",
+    "oldest": "195d53c",
+    "versions": 72
+   },
+   "open-items.md:Seq": {
+    "newest": "b2588f2",
+    "oldest": "ae9e77e",
+    "versions": 2
+   },
+   "retired-items.md:#": {
+    "newest": "67e06ab",
+    "oldest": "327c60c",
+    "versions": 12
+   }
+  },
+  "aligned_truth": 86,
+  "by_register": {
+   "cost-and-paper-build-order.md": 15,
+   "m14-stage1-items.md": 2,
+   "open-items.md": 99,
+   "retired-items.md": 5
+  },
+  "false_neg": [],
+  "false_pos": [],
+  "malformed": [],
+  "max_house_share": 0.2,
+  "max_unflagged_padded_share": 0.0526,
+  "residue_only": 38,
+  "tables": 686,
+  "versions": 121
+ },
+ "real": {
+  "bare_rows": 6,
+  "bare_rows_exact": 6,
+  "cases": 2,
+  "content_changes": 0,
+  "counts": {
+   "REBUILT": 21,
+   "RESTORED": 280
+  },
+  "detected": 2,
+  "unavailable": []
+ },
+ "seeds": {
+  "20261009": {
+   "by_snapshot": {
+    "fresh": {
+     "exact": 20,
+     "refused": 0,
+     "worlds": 20
+    },
+    "none": {
+     "exact": 7,
+     "refused": 13,
+     "worlds": 20
+    },
+    "stale": {
+     "exact": 6,
+     "refused": 14,
+     "worlds": 20
+    }
+   },
+   "by_writer": {
+    "obsidian": {
+     "detected": 30,
+     "worlds": 30
+    },
+    "vscode": {
+     "detected": 30,
+     "worlds": 30
+    }
+   },
+   "content_equal": 33,
+   "detected": 60,
+   "edited_over": 30,
+   "edited_over_detected": 30,
+   "edited_over_one_width_blind": 30,
+   "edited_over_refused": 20,
+   "edited_over_sound": 10,
+   "exact": 33,
+   "plant": {
+    "collapse_verifier_red": 16,
+    "git_checkout_red": 49,
+    "one_width_red": 30,
+    "parse_only_red": 30,
+    "split_rejoin_red": 30
+   },
+   "plant_eligible": {
+    "collapse_verifier": 30,
+    "git_checkout": 60,
+    "one_width": 30,
+    "parse_only": 30,
+    "split_rejoin": 30
+   },
+   "refused_unexpected": 0,
+   "refused_worlds": 27,
+   "residue_malformed": 30,
+   "residue_restored_exact": 30,
+   "twin_untouched": 60,
+   "worlds": 60,
+   "wrong_rows": 0
+  },
+  "20261010": {
+   "by_snapshot": {
+    "fresh": {
+     "exact": 20,
+     "refused": 0,
+     "worlds": 20
+    },
+    "none": {
+     "exact": 12,
+     "refused": 8,
+     "worlds": 20
+    },
+    "stale": {
+     "exact": 11,
+     "refused": 9,
+     "worlds": 20
+    }
+   },
+   "by_writer": {
+    "obsidian": {
+     "detected": 30,
+     "worlds": 30
+    },
+    "vscode": {
+     "detected": 30,
+     "worlds": 30
+    }
+   },
+   "content_equal": 43,
+   "detected": 60,
+   "edited_over": 30,
+   "edited_over_detected": 30,
+   "edited_over_one_width_blind": 30,
+   "edited_over_refused": 15,
+   "edited_over_sound": 15,
+   "exact": 43,
+   "plant": {
+    "collapse_verifier_red": 15,
+    "git_checkout_red": 48,
+    "one_width_red": 30,
+    "parse_only_red": 30,
+    "split_rejoin_red": 30
+   },
+   "plant_eligible": {
+    "collapse_verifier": 30,
+    "git_checkout": 60,
+    "one_width": 30,
+    "parse_only": 30,
+    "split_rejoin": 30
+   },
+   "refused_unexpected": 0,
+   "refused_worlds": 17,
+   "residue_malformed": 30,
+   "residue_restored_exact": 30,
+   "twin_untouched": 60,
+   "worlds": 60,
+   "wrong_rows": 0
+  },
+  "20261011": {
+   "by_snapshot": {
+    "fresh": {
+     "exact": 20,
+     "refused": 0,
+     "worlds": 20
+    },
+    "none": {
+     "exact": 7,
+     "refused": 13,
+     "worlds": 20
+    },
+    "stale": {
+     "exact": 10,
+     "refused": 10,
+     "worlds": 20
+    }
+   },
+   "by_writer": {
+    "obsidian": {
+     "detected": 30,
+     "worlds": 30
+    },
+    "vscode": {
+     "detected": 30,
+     "worlds": 30
+    }
+   },
+   "content_equal": 37,
+   "detected": 60,
+   "edited_over": 30,
+   "edited_over_detected": 30,
+   "edited_over_one_width_blind": 30,
+   "edited_over_refused": 13,
+   "edited_over_sound": 17,
+   "exact": 37,
+   "plant": {
+    "collapse_verifier_red": 18,
+    "git_checkout_red": 46,
+    "one_width_red": 30,
+    "parse_only_red": 30,
+    "split_rejoin_red": 30
+   },
+   "plant_eligible": {
+    "collapse_verifier": 30,
+    "git_checkout": 60,
+    "one_width": 30,
+    "parse_only": 30,
+    "split_rejoin": 30
+   },
+   "refused_unexpected": 0,
+   "refused_worlds": 23,
+   "residue_malformed": 30,
+   "residue_restored_exact": 30,
+   "twin_untouched": 60,
+   "worlds": 60,
+   "wrong_rows": 0
+  }
+ },
+ "verdict": "GREEN (15 plant runs across 3 seeds)",
+ "why": []
+}

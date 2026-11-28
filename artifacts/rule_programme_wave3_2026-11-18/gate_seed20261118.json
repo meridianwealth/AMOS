@@ -1,0 +1,52 @@
+{
+ "digest": "48dda50bcfed",
+ "ok": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true
+ },
+ "result": {
+  "I1": {
+   "1d": {
+    "checked": 44,
+    "first_moved": [],
+    "moved": 0,
+    "of_decision_bars": 131
+   },
+   "4h": {
+    "checked": 52,
+    "first_moved": [],
+    "moved": 0,
+    "of_decision_bars": 156
+   }
+  },
+  "I2": {
+   "1d": 0,
+   "4h": 0,
+   "8h": 0
+  },
+  "I3": {
+   "bars": 2748,
+   "entry_rate": 0.0269
+  },
+  "I4": {
+   "fx_range_readers": []
+  },
+  "I5": {
+   "abnormal_fall_fx|1d": 317,
+   "abnormal_fall_fx|4h": 637,
+   "abnormal_fall_fx|8h": 445,
+   "abnormal_fall_subday|1d": 317,
+   "abnormal_fall_subday|4h": 637,
+   "abnormal_fall_subday|8h": 445
+  },
+  "I6": {
+   "missing": [],
+   "register_cells_outside_library": []
+  }
+ },
+ "verdict": "GREEN"
+}

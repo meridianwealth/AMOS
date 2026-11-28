@@ -1,0 +1,181 @@
+==================================================
+CURRENT ADAPTIVE APEX FILE ARCHITECTURE
+==================================================
+
+Adaptive_Apex_OneClick_Prod_v3.2/
+│
+├── adaptive_apex/
+│
+│   ├── alpha/
+│   │   ├── base.py
+│   │   ├── types.py
+│   │   ├── diagnostics.py
+│   │   ├── forecast.py                  # trend_breakout_v1 main alpha model
+│   │   ├── trend_regime.py             # daily trend filter
+│   │   └── breakout_entry.py           # 4H breakout trigger
+│   │
+│   ├── features/
+│   │   ├── combine.py
+│   │   ├── daily/
+│   │   └── h4/
+│   │
+│   ├── runtime/
+│   │   ├── pipeline.py                 # RuntimePipeline
+│   │   ├── state_bootstrap.py
+│   │   └── lifecycle/
+│   │
+│   ├── replay/
+│   │   └── csv_replay_adapter.py
+│   │
+│   ├── strategy_testing/
+│   │   └── t1_strategy_tester.py
+│   │
+│   ├── evidence/
+│   │   ├── __init__.py
+│   │   ├── evidence.jsonl
+│   │   └── evidence_recorder.py
+│   │
+│   ├── broker/
+│   │   ├── kraken/
+│   │   └── coinbase/
+│   │
+│   ├── economics/
+│   │
+│   ├── execution/
+│   │
+│   ├── portfolio/
+│   │
+│   ├── reporting/
+│   │
+│   ├── compliance/
+│   │
+│   ├── config/
+│   │   └── system.yaml
+│   │
+│   ├── run_live_loop.py
+│   ├── run_live_bot.py
+│   ├── run_paper_bot.py
+│   └── run_replay.py
+│
+├── artifacts/
+│   │
+│   ├── evidence/
+│   │   └── evidence.jsonl
+│   │
+│   ├── paper/
+│   │   ├── decisions.jsonl
+│   │   ├── entries.jsonl
+│   │   ├── exits.jsonl
+│   │   └── realized_trades.jsonl
+│   │
+│   ├── live/
+│   │   └── decisions.jsonl
+│   │
+│   ├── t1/
+│   │   └── trades.jsonl
+│   │
+│   ├── proof_bundle.json
+│   ├── synthetic_summary.json
+│   ├── system_doctor.json
+│   ├── paper_calibration.json
+│   └── pnl_reports/
+│
+├── data/
+│   ├── btc_1m_march.csv
+│   ├── April_kraken.csv
+│   ├── bars.csv
+│   ├── state.json
+│   ├── live_state.json
+│   ├── kill_switch.json
+│   │
+│   └── markets/
+│       ├── CRYPTO_BTC-USD.jsonl
+│       ├── CRYPTO_ETH-USD.jsonl
+│       ├── FX_EURUSD.jsonl
+│       ├── FX_GBPUSD.jsonl
+│       ├── EQUITY_AAPL.jsonl
+│       ├── EQUITY_MSFT.jsonl
+│       ├── COMMODITY_XAUUSD.jsonl
+│       └── COMMODITY_WTI.jsonl
+│
+└── logs/
+
+==================================================
+IMPORTANT ARCHITECTURAL RULES
+==================================================
+
+1. Brain must remain modular and isolated from Muscle runtime.
+
+2. Do not place strategy logic inside:
+   - execution/
+   - broker/
+   - runtime lifecycle
+   - portfolio/
+
+3. Brain modules should live under:
+
+adaptive_apex/brain/
+
+4. Version strategy files instead of overwriting:
+
+GOOD:
+forecast_v2.py
+trend_v2.py
+
+BAD:
+overwriting forecast.py
+
+5. Replay and paper environments must remain deterministic.
+
+6. Muscle owns:
+   - execution
+   - pricing
+   - slippage
+   - spread
+   - fees
+   - risk gates
+   - compliance
+   - lifecycle
+   - evidence recording
+
+7. Brain owns:
+   - attribution
+   - signal quality
+   - edge calibration
+   - regime analysis
+   - strategy evaluation
+   - promotion/retirement logic
+
+==================================================
+PLANNED BRAIN ARCHITECTURE
+==================================================
+
+adaptive_apex/
+└── brain/
+    │
+    ├── evidence_normalizer.py
+    │
+    ├── attribution/
+    │   ├── trade_attribution.py
+    │   └── path_metrics.py
+    │
+    ├── signal_quality/
+    │   └── signal_quality_model.py
+    │
+    ├── edge_calibration/
+    │   └── edge_calibrator.py
+    │
+    ├── regime/
+    │   └── regime_analyzer.py
+    │
+    ├── strategy_lab/
+    │   ├── strategy_candidate.py
+    │   ├── strategy_evaluator.py
+    │   └── walk_forward.py
+    │
+    ├── registry/
+    │   ├── strategy_registry.py
+    │   └── retirement_rules.py
+    │
+    └── risk_behavior/
+        └── guardrails.py

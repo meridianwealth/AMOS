@@ -1,0 +1,167 @@
+[
+ {
+  "seed": 20261005,
+  "days": 365,
+  "worlds": 40,
+  "params": {
+   "A_RATE": 1.2,
+   "H0": 0.45,
+   "D_HUMAN": 12.0,
+   "D_CHECK": 1.0,
+   "W": 0.2,
+   "P_READ": 0.3
+  },
+  "plants": {
+   "one_way_only": false,
+   "split_queue": false
+  },
+  "summary": {
+   "TODAY": {
+    "backlog": 151.43,
+    "detect_to_close": 54.12,
+    "wrong_shipped": 74.42,
+    "refixes": 74.42,
+    "exposure_days": 2483.6,
+    "human_share_last30": 0.54,
+    "closed": 365.0
+   },
+   "ONE_QUEUE": {
+    "backlog": 147.57,
+    "detect_to_close": 52.05,
+    "wrong_shipped": 73.58,
+    "refixes": 73.58,
+    "exposure_days": 2465.45,
+    "human_share_last30": 0.52,
+    "closed": 365.0
+   },
+   "TWO_WAY": {
+    "backlog": 213.0,
+    "detect_to_close": 87.04,
+    "wrong_shipped": 0.0,
+    "refixes": 44.52,
+    "exposure_days": 1374.42,
+    "human_share_last30": 0.48,
+    "closed": 228.22
+   },
+   "LEARNING": {
+    "backlog": 215.07,
+    "detect_to_close": 88.41,
+    "wrong_shipped": 0.0,
+    "refixes": 45.3,
+    "exposure_days": 709.23,
+    "human_share_last30": 0.11,
+    "closed": 227.97
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "days": 365,
+  "worlds": 15,
+  "params": {
+   "A_RATE": 1.2,
+   "H0": 0.45,
+   "D_HUMAN": 12.0,
+   "D_CHECK": 1.0,
+   "W": 0.2,
+   "P_READ": 0.3
+  },
+  "plants": {
+   "one_way_only": true,
+   "split_queue": false
+  },
+  "summary": {
+   "TODAY": {
+    "backlog": 155.87,
+    "detect_to_close": 54.42,
+    "wrong_shipped": 76.93,
+    "refixes": 76.93,
+    "exposure_days": 2491.67,
+    "human_share_last30": 0.56,
+    "closed": 365.0
+   },
+   "ONE_QUEUE": {
+    "backlog": 150.73,
+    "detect_to_close": 50.85,
+    "wrong_shipped": 73.8,
+    "refixes": 73.8,
+    "exposure_days": 2444.73,
+    "human_share_last30": 0.5,
+    "closed": 365.0
+   },
+   "TWO_WAY": {
+    "backlog": 154.2,
+    "detect_to_close": 54.81,
+    "wrong_shipped": 78.4,
+    "refixes": 78.4,
+    "exposure_days": 2492.4,
+    "human_share_last30": 0.57,
+    "closed": 365.0
+   },
+   "LEARNING": {
+    "backlog": 212.87,
+    "detect_to_close": 87.93,
+    "wrong_shipped": 0.0,
+    "refixes": 45.0,
+    "exposure_days": 690.07,
+    "human_share_last30": 0.1,
+    "closed": 228.07
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "days": 365,
+  "worlds": 15,
+  "params": {
+   "A_RATE": 1.2,
+   "H0": 0.45,
+   "D_HUMAN": 12.0,
+   "D_CHECK": 1.0,
+   "W": 0.2,
+   "P_READ": 0.3
+  },
+  "plants": {
+   "one_way_only": false,
+   "split_queue": true
+  },
+  "summary": {
+   "TODAY": {
+    "backlog": 155.87,
+    "detect_to_close": 54.42,
+    "wrong_shipped": 76.93,
+    "refixes": 76.93,
+    "exposure_days": 2491.67,
+    "human_share_last30": 0.56,
+    "closed": 365.0
+   },
+   "ONE_QUEUE": {
+    "backlog": 152.6,
+    "detect_to_close": 54.8,
+    "wrong_shipped": 74.8,
+    "refixes": 74.8,
+    "exposure_days": 2522.47,
+    "human_share_last30": 0.55,
+    "closed": 365.0
+   },
+   "TWO_WAY": {
+    "backlog": 212.67,
+    "detect_to_close": 87.67,
+    "wrong_shipped": 0.0,
+    "refixes": 45.33,
+    "exposure_days": 1332.2,
+    "human_share_last30": 0.45,
+    "closed": 227.8
+   },
+   "LEARNING": {
+    "backlog": 207.87,
+    "detect_to_close": 84.15,
+    "wrong_shipped": 0.0,
+    "refixes": 45.67,
+    "exposure_days": 694.2,
+    "human_share_last30": 0.08,
+    "closed": 227.8
+   }
+  }
+ }
+]

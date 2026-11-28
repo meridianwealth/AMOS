@@ -1,0 +1,183 @@
+{
+ "gate": "mc_f108_environment_pins",
+ "seeds": [
+  20261023,
+  379
+ ],
+ "worlds_per_seed": 1100,
+ "R24": {
+  "red": [
+   "a locked root, a locked transitive, a removed locked name, the interpreter, a site variable and a shadowed locked copy each refuse a plain adopt (P1)",
+   "a moved pin reads the lock BROKEN (P2)",
+   "the real venv with a planted numpy refuses (P4)"
+  ],
+  "green": [
+   "no move, an unrelated upgrade and an unrelated addition never refuse (P1, P3)",
+   "the live interpreter read twice is SAME (P4)"
+  ],
+  "same_path": "worlds, alternatives and the real arm all read through environment.compare, lock_reading and tools/release.py _env_refuses",
+  "seeds": {
+   "fixed": [
+    20261023,
+    379
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "P1 worlds: the adopt refusal equals the truth": true,
+  "P2 worlds: the lock reads BROKEN exactly when a pin moved": true,
+  "P3 alt: record-only catches none; any-drift refuses a non-event; NEW refuses none": true,
+  "P4 real: self SAME; the planted venv refuses with numpy 0.0.1 named": true
+ },
+ "worlds": {
+  "20261023": {
+   "worlds": 1100,
+   "refuse_agree": 1100,
+   "lock_agree": 1100,
+   "disagree": [],
+   "record_only_caught": 0,
+   "truth_refuse": 800,
+   "any_drift_false": 200,
+   "new_false": 0,
+   "by_move": {
+    "none": {
+     "n": 100,
+     "refused": 0,
+     "lock_broken": 0
+    },
+    "unrelated_upgrade": {
+     "n": 100,
+     "refused": 0,
+     "lock_broken": 0
+    },
+    "unrelated_added": {
+     "n": 100,
+     "refused": 0,
+     "lock_broken": 0
+    },
+    "locked_root": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 100
+    },
+    "locked_transitive": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 100
+    },
+    "locked_removed": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 100
+    },
+    "interpreter": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 100
+    },
+    "site_variable": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 0
+    },
+    "shadow_locked": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 0
+    },
+    "added_into_closure": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 100
+    },
+    "two_moves": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 100
+    }
+   }
+  },
+  "379": {
+   "worlds": 1100,
+   "refuse_agree": 1100,
+   "lock_agree": 1100,
+   "disagree": [],
+   "record_only_caught": 0,
+   "truth_refuse": 800,
+   "any_drift_false": 200,
+   "new_false": 0,
+   "by_move": {
+    "none": {
+     "n": 100,
+     "refused": 0,
+     "lock_broken": 0
+    },
+    "unrelated_upgrade": {
+     "n": 100,
+     "refused": 0,
+     "lock_broken": 0
+    },
+    "unrelated_added": {
+     "n": 100,
+     "refused": 0,
+     "lock_broken": 0
+    },
+    "locked_root": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 100
+    },
+    "locked_transitive": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 100
+    },
+    "locked_removed": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 100
+    },
+    "interpreter": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 100
+    },
+    "site_variable": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 0
+    },
+    "shadow_locked": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 0
+    },
+    "added_into_closure": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 100
+    },
+    "two_moves": {
+     "n": 100,
+     "refused": 100,
+     "lock_broken": 100
+    }
+   }
+  }
+ },
+ "real": {
+  "self_same": true,
+  "digests_equal": true,
+  "live": "cpython 3.14.3, 195 distributions",
+  "venv_status": "DRIFT",
+  "venv_refuses": "interpreter in_venv; locked numpy",
+  "venv_in_venv": true,
+  "venv_numpy": "0.0.1",
+  "venv_shadowed": [
+   "numpy==2.4.2"
+  ],
+  "venv_lock": "numpy pinned 2.4.2, installed 0.0.1"
+ },
+ "verdict": "GREEN (4 of 4 invariants)"
+}

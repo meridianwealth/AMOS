@@ -1,0 +1,104 @@
+diff --git a/tools/fold_clusters.py b/tools/fold_clusters.py
+index a0af6d0b..1795dcb9 100644
+--- a/tools/fold_clusters.py
++++ b/tools/fold_clusters.py
+@@ -126,15 +126,6 @@ CLUSTERS = (
+              "overfit, and nothing runs them. Needs a shadow design so "
+              "turning them on does not silently re-judge the existing book.",
+     ),
+-    Cluster(
+-        key="F90-METAL-CLASS-BY-SUFFIX",
+-        mechanism="`testing/asset_access.py` `class_from_suffix` — the vendor spelling `.FOREX` is read as the asset class, so the universe's spot metals are priced and screened as currencies wherever no schedule overrides the parse",
+-        rows=("301", "352"),
+-        founded_on=("301",),
+-        files=("adaptive_apex/testing/asset_access.py", "config/instrument_universe.yaml"),
+-        tier=3,
+-        note="found by F12 registering XAUUSD.FOREX with asset_class commodity; the other three metals are the open part",
+-    ),
+     Cluster(
+         key="F02-GATES-THAT-CANNOT-FAIL",
+         mechanism="`research/robustness_gate.py` + `drawdown_limit.py` — "
+@@ -1266,6 +1257,15 @@ CLUSTERS = (
+         tier=3,
+         note="Found by prod-7a's 767 Part 2 research (the form cites E15a; the rule differs). A respawn under the corrected rule is a new trial (R-CL-22). DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set; this is one rule's window; F10-LOOP-COST-INPUT: F10 is the cost a cell is charged; F15-PREMIUM-AND-BUCKET-ROUTE: F15 is the premium and bucket routes.",
+     ),
++    Cluster(
++        key="F90-METAL-CLASS-BY-SUFFIX",
++        mechanism="`testing/asset_access.py` `class_from_suffix` — the vendor spelling `.FOREX` is read as the asset class, so the universe's spot metals are priced and screened as currencies wherever no schedule overrides the parse",
++        rows=("301", "352"),
++        founded_on=("301",),
++        files=("adaptive_apex/testing/asset_access.py", "config/instrument_universe.yaml"),
++        tier=3,
++        note="found by F12 registering XAUUSD.FOREX with asset_class commodity; the other three metals are the open part",
++    ),
+     Cluster(
+         key="F91-SESSION-ACCOUNTABILITY",
+         mechanism="`adaptive_apex/governance/assignments.py` (to be built) - cluster OWNERSHIP and its hand-off: nothing records which session owns a cluster, verifies the hand-off's DONE conditions mechanically, or notices a row logged into a finished cluster with no owner",
+@@ -1374,6 +1374,16 @@ CLUSTERS = (
+         tier=3,
+         note="Logged by prod-49 during F98 / CL-351 (the E2 experiment its research pre-registered). Remedy shape, untested: one door entry point returning the CSV text and the sidecar read under ONE pair-lock acquisition with the digest checked, used by every reader that joins the two; or a seqlock-style re-read on digest disagreement. DECLINED PROPOSALS at intake — F14-VENDOR-FETCH-AND-TIME: F14 is when the loop may ask a vendor again and whose time a market event is; this is two cache files read at two moments and joined; F23-TESTING-ENGINE-LOG: F23 is the testing engine's order-event log; this is a cache pair read outside its lock; F29-RESTATED-CACHES: F29 records which bytes a judged trial stood on across vendor restatements; this is a read joining two files of DIFFERENT publishes inside one process, no restatement involved.",
+     ),
++    Cluster(
++        key="F109-ADOPT-AUTHORITY",
++        mechanism="who may adopt is agreed, not enforced: --by is free text, the gate verdict is read from a mutable stamp in the release folder, and --interim bypasses it",
++        rows=("367", "406", "407", "463"),
++        founded_on=("367",),
++        files=("tools/release.py",),
++        tier=2,
++        note="research/SPLIT-breaktest.md section 9 Q9; enforcement by a second Windows account is Hussain's.",
++        after=("F22-HARNESS-HYGIENE — the regression gate (CL-365, CL-366, CL-370, CL-371) before adoption rules build on it (ruled order, addendum 859)", "F104-NO-BACKUP — backup first (ruled order, addendum 859)"),
++    ),
+     Cluster(
+         key="F104-NO-BACKUP",
+         mechanism="nothing copies the estate off its one disk: the repo branch, the vault and the evidence branch are hundreds of commits ahead of their remotes and the live stores, releases and evidence snapshots exist on C: only",
+@@ -1393,16 +1403,6 @@ CLUSTERS = (
+         note="must land before any second data root (ruled order, addendum 859). research/SPLIT-breaktest.md section 5 plants. DECLINED PROPOSALS at intake — F26-ORDER-RACE-CLASSIFIER: F26 classifies races between order events inside one runner; this gap is two runners on two data roots each believing they hold the account, a path-resolution defect, not an event race; F28-LIVE-PATH-RESIDUE: F28 holds the live loop's short-fill latch and the one-runner lock as BUILT; this gap is that the lock's and switch's files resolve from the cwd, so a second root defeats a correct lock; F63-EXECUTION-LATENCY-UNMEASURED: F63 measures bar-close-to-fill delay from the order journal; this gap is the journal's default path being cwd-relative, a root-resolution defect, not a latency measurement; F73-KILL-SWITCH-MISSING-DEFAULT: F73 is how the switch READS a missing or corrupted file; this gap is WHICH file is read, resolved from the process cwd, so two data roots hold two switches and two locks.",
+         after=("F104-NO-BACKUP — backup first (ruled order, addendum 859)",),
+     ),
+-    Cluster(
+-        key="F106-SEALED-SUITE",
+-        mechanism="the suite and the gates run where data/ is the live store and tests read or silently skip on live store content, so a test run is not isolated and a sandbox run hides tests",
+-        rows=("378", "411", "412", "566"),
+-        founded_on=("378",),
+-        files=("conftest.py",),
+-        tier=2,
+-        note="research/SPLIT-breaktest.md sections 2-3 (sandbox 9,760 / live copy 9,880 passed of 10,015). DECLINED PROPOSALS at intake — F105-MONEY-PATH-ROOT-ANCHOR: F105 anchors the money-path singletons and arming files to the live root; this gap shares a file with it but is a different mechanism, where the test suite runs and what store content tests depend on; F109-ADOPT-AUTHORITY: F109 is who may ADOPT a release and how that is checked; this gap is where the test suite RUNS and what data it reads, a test-isolation defect that shares tools/release.py only because run_suite lives there; F22-HARNESS-HYGIENE: F22 is harnesses and gates that contaminate or misread what they measure (the gate comparison, scratch runners); this gap is the suite itself depending on live store content and skipping silently, which a sealed run must fix in the tests, not in the gate.",
+-        after=("F105-MONEY-PATH-ROOT-ANCHOR — money-path anchoring before any second data root (ruled order, addendum 859)",),
+-    ),
+     Cluster(
+         key="F107-CODE-IDENTITY",
+         mechanism="records cannot name the code that wrote them: harness receipts carry no identity and a strict reader refuses a new key, the nightly grades from uncommitted bytes, and two code versions write one ledger",
+@@ -1413,6 +1413,16 @@ CLUSTERS = (
+         note="research/SPLIT-breaktest.md section 8.",
+         after=("F104-NO-BACKUP — backup first (ruled order, addendum 859)",),
+     ),
++    Cluster(
++        key="F106-SEALED-SUITE",
++        mechanism="the suite and the gates run where data/ is the live store and tests read or silently skip on live store content, so a test run is not isolated and a sandbox run hides tests",
++        rows=("378", "411", "412", "566"),
++        founded_on=("378",),
++        files=("conftest.py",),
++        tier=2,
++        note="research/SPLIT-breaktest.md sections 2-3 (sandbox 9,760 / live copy 9,880 passed of 10,015). DECLINED PROPOSALS at intake — F105-MONEY-PATH-ROOT-ANCHOR: F105 anchors the money-path singletons and arming files to the live root; this gap shares a file with it but is a different mechanism, where the test suite runs and what store content tests depend on; F109-ADOPT-AUTHORITY: F109 is who may ADOPT a release and how that is checked; this gap is where the test suite RUNS and what data it reads, a test-isolation defect that shares tools/release.py only because run_suite lives there; F22-HARNESS-HYGIENE: F22 is harnesses and gates that contaminate or misread what they measure (the gate comparison, scratch runners); this gap is the suite itself depending on live store content and skipping silently, which a sealed run must fix in the tests, not in the gate.",
++        after=("F105-MONEY-PATH-ROOT-ANCHOR — money-path anchoring before any second data root (ruled order, addendum 859)",),
++    ),
+     Cluster(
+         key="F108-ENVIRONMENT-PINS",
+         mechanism="the interpreter and packages are unpinned and a release stamp records no environment, so an upgrade changes live behaviour with no commit and no release",
+@@ -1423,16 +1433,6 @@ CLUSTERS = (
+         note="research/SPLIT-breaktest.md section 9 Q2. DECLINED PROPOSALS at intake — F105-MONEY-PATH-ROOT-ANCHOR: F105 anchors the money-path singletons and arming files to the live root; this gap shares a file with it but is a different mechanism, the release stamp recording no Python or package environment; F106-SEALED-SUITE: F106 is where the suite runs and which store content its tests read; this gap is the interpreter and packages being unpinned and unrecorded, which a sealed suite run inherits but does not cause; F109-ADOPT-AUTHORITY: F109 is the authority to adopt; this gap is that no release records or pins its Python and package environment, an environment-identity defect; F22-HARNESS-HYGIENE: F22 is harnesses and gates that contaminate or misread what they measure; this gap is unpinned packages changing live behaviour with no commit, which no harness causes.",
+         after=("F104-NO-BACKUP — backup first (ruled order, addendum 859)",),
+     ),
+-    Cluster(
+-        key="F109-ADOPT-AUTHORITY",
+-        mechanism="who may adopt is agreed, not enforced: --by is free text, the gate verdict is read from a mutable stamp in the release folder, and --interim bypasses it",
+-        rows=("367", "406", "407", "463"),
+-        founded_on=("367",),
+-        files=("tools/release.py",),
+-        tier=2,
+-        note="research/SPLIT-breaktest.md section 9 Q9; enforcement by a second Windows account is Hussain's.",
+-        after=("F22-HARNESS-HYGIENE — the regression gate (CL-365, CL-366, CL-370, CL-371) before adoption rules build on it (ruled order, addendum 859)", "F104-NO-BACKUP — backup first (ruled order, addendum 859)"),
+-    ),
+     Cluster(
+         key="F110-LEARNED-GATE-CR007",
+         mechanism="`adaptive_apex/reporting/l_emitter.py` `learned_gate` tests that five keys are non-empty where signed CR-007 requires five conditions (a parameter or label changed, citable window and n, a receipt, reproducible from the ledger)",

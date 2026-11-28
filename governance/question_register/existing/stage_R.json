@@ -1,0 +1,76 @@
+{
+ "group": "stage_R",
+ "count": 4,
+ "questions": [
+  {
+   "id": "CQ-R01",
+   "source": "Part 1",
+   "family": "R Organism & frontier",
+   "text": "Does the whole organism (or composed solution) beat a siloed/simple/specialist/hybrid baseline after full cost, with self-improving frontier claims compared with own-best, simple and external, and repeatable independent superiority receipts?",
+   "required_answer_form": "Matched comparison + receipt",
+   "trigger": "CONDITIONAL_FRONTIER_CLAIM",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T09 Costs, fees, FX, financing/swap",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Does complexity improve after-cost decisions?",
+   "part2_variants_merged": 6
+  },
+  {
+   "id": "CQ-R02",
+   "source": "Part 1",
+   "family": "R Organism & frontier",
+   "text": "Do issues produce admissible corrective routes, with candidate fixes preshadowed and non-authoritative, shadows proven faithful, and future capabilities kept shadow-ready without M0 sprawl?",
+   "required_answer_form": "Shadow evidence",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "relies on internal labels",
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q18 Which pending future frontier options have a genuine value/date trigger?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-R03",
+   "source": "Part 2",
+   "family": "R Organism & frontier",
+   "text": "Which competitor or industry mechanisms are legitimately accessible as comparators — matched data, rights, version, budget and decision outcome — used as mechanism comparators, not borrowed authority?",
+   "required_answer_form": "Comparator list with data-equivalence, rights and tested state",
+   "trigger": "When claiming frontier or superiority, or selecting a benchmark",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02"
+  },
+  {
+   "id": "CQ-R04",
+   "source": "Part 2",
+   "family": "R Organism & frontier",
+   "text": "Conviction-to-cash coherence: do opportunity discovery, calibrated conviction, executable decision, execution/reconciliation, repeatability and adaptation each improve their downstream consumer after cost, and where is the first economically consequential divergence?",
+   "required_answer_form": "First divergent stage + downstream proof per stage",
+   "trigger": "When a component improves locally but net outcome does not",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T06 Prediction / calibration / conviction",
+   "related_lf": null
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "arms": {
+  "CLOSURE": {
+   "current_misses": {},
+   "loops": 9,
+   "plant_example": {
+    "cost_sensitivity": [
+     "adaptive_apex/__init__.py",
+     "scripts/__init__.py"
+    ],
+    "creation": [
+     "adaptive_apex/__init__.py",
+     "adaptive_apex/compliance/__init__.py",
+     "adaptive_apex/compliance/purification.py",
+     "adaptive_apex/compliance/sharia.py"
+    ]
+   },
+   "plant_loops_missing": 7,
+   "plants_red": 1,
+   "plants_run": 1,
+   "state": "GREEN"
+  },
+  "FENCE": {
+   "plants_red": 3,
+   "plants_run": 3,
+   "recorded_verdict": true,
+   "state": "GREEN",
+   "worlds": {
+    "honest": {
+     "hermetic": true,
+     "live_file_created": false,
+     "refused": 0,
+     "unmediated": [],
+     "verdict": true
+    },
+    "module_leak": {
+     "hermetic": false,
+     "live_file_created": false,
+     "refused": 1,
+     "unmediated": [],
+     "verdict": "RAISED PermissionError"
+    },
+    "replace": {
+     "hermetic": false,
+     "live_file_created": false,
+     "refused": 1,
+     "unmediated": [],
+     "verdict": true
+    },
+    "swallowed": {
+     "hermetic": false,
+     "live_file_created": false,
+     "refused": 1,
+     "unmediated": [],
+     "verdict": true
+    }
+   }
+  },
+  "FX": {
+   "plants_red": 3,
+   "plants_run": 3,
+   "relation_right": 4,
+   "state": "GREEN",
+   "struck_count_right": 3,
+   "worlds": {
+    "alter_one": {
+     "non_fx": 82,
+     "relation_passes": false,
+     "struck_count_passes": false
+    },
+    "drop_one": {
+     "non_fx": 81,
+     "relation_passes": false,
+     "struck_count_passes": false
+    },
+    "healthy": {
+     "non_fx": 82,
+     "relation_passes": true,
+     "struck_count_passes": false
+    },
+    "whole_map_except": {
+     "non_fx": 0,
+     "relation_passes": false,
+     "struck_count_passes": false
+    }
+   }
+  },
+  "SEQ": {
+   "current": {
+    "bound": 3,
+    "calls": 3000,
+    "final": 1022,
+    "skips": 0,
+    "worst_fall": 0
+   },
+   "first_version_plant": {
+    "bound": 3,
+    "calls": 3000,
+    "final": 8,
+    "skips": 0,
+    "worst_fall": 47
+   },
+   "plants_red": 1,
+   "plants_run": 1,
+   "state": "GREEN"
+  },
+  "YAML": {
+   "fuzz_comment_lost": 0,
+   "fuzz_crashed": 0,
+   "fuzz_worlds": 3000,
+   "kept_after_each_edit": [
+    176,
+    176,
+    176,
+    176,
+    176,
+    176
+   ],
+   "plants_red": 5,
+   "plants_run": 5,
+   "real_comments": 176,
+   "safe_dump_keeps": 0,
+   "state": "GREEN",
+   "traps_refused": 5
+  }
+ },
+ "seed": 20261009,
+ "verdict": "GREEN: 5 arm(s), 13 of 13 plants RED"
+}

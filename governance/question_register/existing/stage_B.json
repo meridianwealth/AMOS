@@ -1,0 +1,178 @@
+{
+ "group": "stage_B",
+ "count": 10,
+ "questions": [
+  {
+   "id": "CQ-B01",
+   "source": "Part 1",
+   "family": "B Milestone & acceptance",
+   "text": "What is the active milestone's signed contract (ID, version, effective date, owner) and the complete ordered set of currently effective mandatory criteria/predicates, with thresholds and readers?",
+   "required_answer_form": "Criterion list + version, or UNKNOWN_SOURCE",
+   "trigger": "MANDATORY_WHEN_ACCEPTING_MILESTONE",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q01 | Which signed Stage-1 contract/version and exact seven predicates are CURRENTLY effective?",
+   "part2_variants_merged": 3
+  },
+  {
+   "id": "CQ-B02",
+   "source": "Part 1",
+   "family": "B Milestone & acceptance",
+   "text": "How do historical Stage-1 (MEGS seven) criteria relate to current M0/M1 — RETAINED, SUPERSEDED, REPLACED or UNKNOWN_SOURCE?",
+   "required_answer_form": "Relation per criterion + signed source",
+   "trigger": "MANDATORY_WHEN_ACCEPTING_MILESTONE",
+   "framing": {
+    "form": "OPEN",
+    "issues": "relies on internal labels",
+    "recommendation": "REWRITE in plain terms (labels collide / unclear)"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-B03",
+   "source": "Part 1",
+   "family": "B Milestone & acceptance",
+   "text": "For each criterion, who is the authorised independent acceptance reader/scorer, which source types does it accept, and is there an independently accepted current receipt (latest verdict + timestamp)?",
+   "required_answer_form": "Reader ID + receipt, or ABSENT_AFTER_DEFINED_SEARCH",
+   "trigger": "MANDATORY_WHEN_ACCEPTING_MILESTONE",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-B04",
+   "source": "Part 1",
+   "family": "B Milestone & acceptance",
+   "text": "For each criterion, what are the signed threshold and units, admissible environment, required effective sample count, evidence horizon / minimum maturity duration and earliest allowed accepted observation (non-compressible clock start)?",
+   "required_answer_form": "Threshold + units + maturity window + valid-count record",
+   "trigger": "MANDATORY_FOR_ECONOMIC_CLAIM; MANDATORY_WHEN_ACCEPTING_MILESTONE; MANDATORY_WHEN_PLANNING",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T04 Timeframe / holding period / signal decay",
+   "related_lf": null,
+   "part2_extension": "Part 2 adds preservation of the prospective paper-observation clock across releases.",
+   "part2_variant_example": "Q3 Exact seven current Stage-1 definitions, instruments, owners, sample/maturity and independent readers?",
+   "part2_variants_merged": 4
+  },
+  {
+   "id": "CQ-B05",
+   "source": "Part 1",
+   "family": "B Milestone & acceptance",
+   "text": "What is the AND/OR proof graph: first jointly binding unsatisfied criteria, unsatisfied prerequisites, producing component for missing evidence, critical path from actual resource state, latest-safe-start, alternative proof routes and warning lead time?",
+   "required_answer_form": "Proof graph + binding cut + latest-safe-start + alternatives",
+   "trigger": "MANDATORY_WHEN_PLANNING",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null,
+   "part2_extension": "Part 2 (EXEC-019) adds the reverse proof path per criterion: criterion → independent reader → admissible evidence → real actor/consumer → qualified data.",
+   "part2_variant_example": "What outcome and exact signed permission is in force? 2. What external reality and future observation clock exist? 3. What is currently the binding evidence/economic dependency and first broken link? 4. What we already have but are not using? 5. Which current scope constraints are hard, soft, false ",
+   "part2_variants_merged": 12
+  },
+  {
+   "id": "CQ-B06",
+   "source": "Part 1",
+   "family": "B Milestone & acceptance",
+   "text": "Which exact signed criterion becomes closer through the proposed next action/job/observation, and does it reduce a currently binding accepted-proof dependency versus NO_CHANGE?",
+   "required_answer_form": "Criterion + reader + YES/NO + proof graph",
+   "trigger": "CONDITIONAL_RESOURCE",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "—",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Did that change the next accepted evidence or economic value?",
+   "part2_variants_merged": 4
+  },
+  {
+   "id": "CQ-B07",
+   "source": "Part 1",
+   "family": "B Milestone & acceptance",
+   "text": "What are the exact authorised exit contracts for successor milestones (M1–M4+) and their dependency relation to M0?",
+   "required_answer_form": "Signed successor contracts or UNKNOWN_SOURCE (do not invent)",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "OPEN",
+    "issues": "relies on internal labels",
+    "recommendation": "REWRITE in plain terms (labels collide / unclear)"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-B08",
+   "source": "Part 1",
+   "family": "B Milestone & acceptance",
+   "text": "Is the milestone scope minimal — does removing a claimed necessary step leave it equally achievable, with future capabilities kept optional?",
+   "required_answer_form": "YES/NO + paired evidence",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-B09",
+   "source": "Part 1",
+   "family": "B Milestone & acceptance",
+   "text": "Does the effective signed milestone reader require prospective market-edge / paper proof for the current milestone?",
+   "required_answer_form": "YES/NO/UNKNOWN + criterion ID + reader",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02"
+  },
+  {
+   "id": "CQ-B10",
+   "source": "Part 2",
+   "family": "B Milestone & criteria",
+   "text": "Does the signed Stage-1 reader count correct NO_TRADE or abstention decisions toward any criterion, and for which criteria is it excluded (e.g. a completed-trade floor)?",
+   "required_answer_form": "Per-criterion: COUNTS / EXCLUDED / UNKNOWN_SOURCE + clause",
+   "trigger": "When NO_TRADE dominates observations or paper events are scarce",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T18 Benchmarks / no-trade baseline",
+   "related_lf": "LF07"
+  }
+ ]
+}

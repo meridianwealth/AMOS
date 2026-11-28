@@ -1,0 +1,1160 @@
+{
+ "count": 117,
+ "use": "What to do after FAIL / INCONCLUSIVE",
+ "items": [
+  {
+   "ID": "RA-001",
+   "Branch / route": "NO_ACCESS_CONTRACT",
+   "Step": "1",
+   "Action": "Identify which exact B0 fact is missing and why it changes current choice",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_ACCESS_CONTRACT"
+  },
+  {
+   "ID": "RA-002",
+   "Branch / route": "NO_ACCESS_CONTRACT",
+   "Step": "2",
+   "Action": "Check whether the fact exists in signed historical record but is stale",
+   "Element (atlas code)": "ORG-03",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_ACCESS_CONTRACT"
+  },
+  {
+   "ID": "RA-003",
+   "Branch / route": "NO_ACCESS_CONTRACT",
+   "Step": "3",
+   "Action": "Ask authorised custodian for minimum read-only export, not blanket credentials",
+   "Element (atlas code)": "CASH-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_ACCESS_CONTRACT"
+  },
+  {
+   "ID": "RA-004",
+   "Branch / route": "NO_ACCESS_CONTRACT",
+   "Step": "4",
+   "Action": "Validate file source, version, known-at and cryptographic hash",
+   "Element (atlas code)": "DATA-04",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_ACCESS_CONTRACT"
+  },
+  {
+   "ID": "RA-005",
+   "Branch / route": "NO_ACCESS_CONTRACT",
+   "Step": "5",
+   "Action": "Reconcile process identity with release manifest independently where permitted",
+   "Element (atlas code)": "EXEC-04",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_ACCESS_CONTRACT"
+  },
+  {
+   "ID": "RA-006",
+   "Branch / route": "NO_ACCESS_CONTRACT",
+   "Step": "6",
+   "Action": "If denied, isolate research-only tasks not depending on unavailable fact",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_ACCESS_CONTRACT"
+  },
+  {
+   "ID": "RA-007",
+   "Branch / route": "NO_ACCESS_CONTRACT",
+   "Step": "7",
+   "Action": "Pre-register provisional alternatives and NO_ACTION with caveats",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_ACCESS_CONTRACT"
+  },
+  {
+   "ID": "RA-008",
+   "Branch / route": "NO_ACCESS_CONTRACT",
+   "Step": "8",
+   "Action": "Issue one reserved human CTA including consequence and last-safe-start",
+   "Element (atlas code)": "ORG-03",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_ACCESS_CONTRACT"
+  },
+  {
+   "ID": "RA-009",
+   "Branch / route": "NO_ACCESS_CONTRACT",
+   "Step": "9",
+   "Action": "On new evidence, update B0, protect original historical snapshot",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_ACCESS_CONTRACT"
+  },
+  {
+   "ID": "RA-010",
+   "Branch / route": "NO_ACCESS_CONTRACT",
+   "Step": "10",
+   "Action": "Re-enter earliest affected main step; no readiness promotion while missing",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_ACCESS_CONTRACT"
+  },
+  {
+   "ID": "RA-011",
+   "Branch / route": "NO_QUALIFIED_EDGE",
+   "Step": "1",
+   "Action": "Scope the negative result precisely by market, asset, regime, horizon, cost and sample",
+   "Element (atlas code)": "REG-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_QUALIFIED_EDGE"
+  },
+  {
+   "ID": "RA-012",
+   "Branch / route": "NO_QUALIFIED_EDGE",
+   "Step": "2",
+   "Action": "Check candidate was actually permitted, valid known-at and mechanically executable",
+   "Element (atlas code)": "EXEC-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_QUALIFIED_EDGE"
+  },
+  {
+   "ID": "RA-013",
+   "Branch / route": "NO_QUALIFIED_EDGE",
+   "Step": "3",
+   "Action": "Audit all attempts, selection bias, leakage, effective sample and heldout use",
+   "Element (atlas code)": "DATA-04",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_QUALIFIED_EDGE"
+  },
+  {
+   "ID": "RA-014",
+   "Branch / route": "NO_QUALIFIED_EDGE",
+   "Step": "4",
+   "Action": "Separate gross-alpha absence from high costs and false nonfills",
+   "Element (atlas code)": "EXEC-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_QUALIFIED_EDGE"
+  },
+  {
+   "ID": "RA-015",
+   "Branch / route": "NO_QUALIFIED_EDGE",
+   "Step": "5",
+   "Action": "Compare no-trade, passive, known trend and mean reversion with same information",
+   "Element (atlas code)": "STR-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_QUALIFIED_EDGE"
+  },
+  {
+   "ID": "RA-016",
+   "Branch / route": "NO_QUALIFIED_EDGE",
+   "Step": "6",
+   "Action": "Test one distinct mechanism: public catalyst, forced flow or capacity-fit dislocation",
+   "Element (atlas code)": "EDGE-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_QUALIFIED_EDGE"
+  },
+  {
+   "ID": "RA-017",
+   "Branch / route": "NO_QUALIFIED_EDGE",
+   "Step": "7",
+   "Action": "If current asset fails, select one alternate asset/venue via data/cost/rights shortlist",
+   "Element (atlas code)": "ELIG-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_QUALIFIED_EDGE"
+  },
+  {
+   "ID": "RA-018",
+   "Branch / route": "NO_QUALIFIED_EDGE",
+   "Step": "8",
+   "Action": "If horizon fails, test one economically motivated alternate horizon prospectively",
+   "Element (atlas code)": "STR-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_QUALIFIED_EDGE"
+  },
+  {
+   "ID": "RA-019",
+   "Branch / route": "NO_QUALIFIED_EDGE",
+   "Step": "9",
+   "Action": "Rank next data purchase/analysis by expected information value and full cost",
+   "Element (atlas code)": "DATA-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_QUALIFIED_EDGE"
+  },
+  {
+   "ID": "RA-020",
+   "Branch / route": "NO_QUALIFIED_EDGE",
+   "Step": "10",
+   "Action": "If all bounded routes fail, record NO_EDGE_IN_TESTED_SCOPE and protect capital; reopen on new material evidence",
+   "Element (atlas code)": "EDGE-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.NO_QUALIFIED_EDGE"
+  },
+  {
+   "ID": "RA-021",
+   "Branch / route": "DATA_RIGHTS_COST_BLOCK",
+   "Step": "1",
+   "Action": "Name exact missing field, unit, time coverage, legality and consumer",
+   "Element (atlas code)": "BUILD-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.DATA_RIGHTS_COST_BLOCK"
+  },
+  {
+   "ID": "RA-022",
+   "Branch / route": "DATA_RIGHTS_COST_BLOCK",
+   "Step": "2",
+   "Action": "Identify whether wrong instrument/units/clock rather than missing feed",
+   "Element (atlas code)": "EXEC-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.DATA_RIGHTS_COST_BLOCK"
+  },
+  {
+   "ID": "RA-023",
+   "Branch / route": "DATA_RIGHTS_COST_BLOCK",
+   "Step": "3",
+   "Action": "Compare already owned broker/feed source and permitted public source",
+   "Element (atlas code)": "EXEC-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.DATA_RIGHTS_COST_BLOCK"
+  },
+  {
+   "ID": "RA-024",
+   "Branch / route": "DATA_RIGHTS_COST_BLOCK",
+   "Step": "4",
+   "Action": "Independently verify source time, revisions, sessions, FX and corporate actions",
+   "Element (atlas code)": "RESOURCE-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.DATA_RIGHTS_COST_BLOCK"
+  },
+  {
+   "ID": "RA-025",
+   "Branch / route": "DATA_RIGHTS_COST_BLOCK",
+   "Step": "5",
+   "Action": "Qualify fee schedule at target size without zero defaults",
+   "Element (atlas code)": "FAULT-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.DATA_RIGHTS_COST_BLOCK"
+  },
+  {
+   "ID": "RA-026",
+   "Branch / route": "DATA_RIGHTS_COST_BLOCK",
+   "Step": "6",
+   "Action": "Estimate whether edge survives a conservative bound on missing friction",
+   "Element (atlas code)": "EDGE-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.DATA_RIGHTS_COST_BLOCK"
+  },
+  {
+   "ID": "RA-027",
+   "Branch / route": "DATA_RIGHTS_COST_BLOCK",
+   "Step": "7",
+   "Action": "If no, reject hypothesis without data purchase",
+   "Element (atlas code)": "DATA-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.DATA_RIGHTS_COST_BLOCK"
+  },
+  {
+   "ID": "RA-028",
+   "Branch / route": "DATA_RIGHTS_COST_BLOCK",
+   "Step": "8",
+   "Action": "If yes, calculate net information value of minimum feed entitlement",
+   "Element (atlas code)": "EXEC-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.DATA_RIGHTS_COST_BLOCK"
+  },
+  {
+   "ID": "RA-029",
+   "Branch / route": "DATA_RIGHTS_COST_BLOCK",
+   "Step": "9",
+   "Action": "Obtain permission or choose alternative instrument with sufficient inputs",
+   "Element (atlas code)": "TEST-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.DATA_RIGHTS_COST_BLOCK"
+  },
+  {
+   "ID": "RA-030",
+   "Branch / route": "DATA_RIGHTS_COST_BLOCK",
+   "Step": "10",
+   "Action": "Rerun first affected source-to-consumer test, monitor freshness and cost",
+   "Element (atlas code)": "TEST-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.DATA_RIGHTS_COST_BLOCK"
+  },
+  {
+   "ID": "RA-031",
+   "Branch / route": "PARITY_AND_EXECUTION_BROKEN",
+   "Step": "1",
+   "Action": "Freeze candidate source/release and first divergent event ID",
+   "Element (atlas code)": "BUILD-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PARITY_AND_EXECUTION_BROKEN"
+  },
+  {
+   "ID": "RA-032",
+   "Branch / route": "PARITY_AND_EXECUTION_BROKEN",
+   "Step": "2",
+   "Action": "Check strategy position semantics: ensemble average vs discrete order target",
+   "Element (atlas code)": "STR-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PARITY_AND_EXECUTION_BROKEN"
+  },
+  {
+   "ID": "RA-033",
+   "Branch / route": "PARITY_AND_EXECUTION_BROKEN",
+   "Step": "3",
+   "Action": "Check bar-close/known-at and universe/contract mapping",
+   "Element (atlas code)": "OPP-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PARITY_AND_EXECUTION_BROKEN"
+  },
+  {
+   "ID": "RA-034",
+   "Branch / route": "PARITY_AND_EXECUTION_BROKEN",
+   "Step": "4",
+   "Action": "Check order identity, routing, fees, FX and volume units",
+   "Element (atlas code)": "EXEC-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PARITY_AND_EXECUTION_BROKEN"
+  },
+  {
+   "ID": "RA-035",
+   "Branch / route": "PARITY_AND_EXECUTION_BROKEN",
+   "Step": "5",
+   "Action": "Check partial, rejected, missing ACK and late fill/cancel sequences",
+   "Element (atlas code)": "EXEC-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PARITY_AND_EXECUTION_BROKEN"
+  },
+  {
+   "ID": "RA-036",
+   "Branch / route": "PARITY_AND_EXECUTION_BROKEN",
+   "Step": "6",
+   "Action": "Check independent cash and position conservation",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PARITY_AND_EXECUTION_BROKEN"
+  },
+  {
+   "ID": "RA-037",
+   "Branch / route": "PARITY_AND_EXECUTION_BROKEN",
+   "Step": "7",
+   "Action": "Check actual adopted executable called correct code, not only HEAD",
+   "Element (atlas code)": "EXEC-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PARITY_AND_EXECUTION_BROKEN"
+  },
+  {
+   "ID": "RA-038",
+   "Branch / route": "PARITY_AND_EXECUTION_BROKEN",
+   "Step": "8",
+   "Action": "Build smallest isolated deterministic fix, compare unchanged incumbent",
+   "Element (atlas code)": "BUILD-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PARITY_AND_EXECUTION_BROKEN"
+  },
+  {
+   "ID": "RA-039",
+   "Branch / route": "PARITY_AND_EXECUTION_BROKEN",
+   "Step": "9",
+   "Action": "Test harmful and benign scenarios and signed controlled promotion/rollback",
+   "Element (atlas code)": "RECOV-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PARITY_AND_EXECUTION_BROKEN"
+  },
+  {
+   "ID": "RA-040",
+   "Branch / route": "PARITY_AND_EXECUTION_BROKEN",
+   "Step": "10",
+   "Action": "Independently reobserve actual reader; if still broken, select narrower replacement route B",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PARITY_AND_EXECUTION_BROKEN"
+  },
+  {
+   "ID": "RA-041",
+   "Branch / route": "PAPER_EVIDENCE_STARVED",
+   "Step": "1",
+   "Action": "Confirm metric counts unique mature eligible outcome not rows or synthetic trades",
+   "Element (atlas code)": "ELIG-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PAPER_EVIDENCE_STARVED"
+  },
+  {
+   "ID": "RA-042",
+   "Branch / route": "PAPER_EVIDENCE_STARVED",
+   "Step": "2",
+   "Action": "Check real market observation schedule, sessions, horizon and time-to-maturity",
+   "Element (atlas code)": "STR-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PAPER_EVIDENCE_STARVED"
+  },
+  {
+   "ID": "RA-043",
+   "Branch / route": "PAPER_EVIDENCE_STARVED",
+   "Step": "3",
+   "Action": "Check signal registration and running release and paper loop alive",
+   "Element (atlas code)": "EXEC-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PAPER_EVIDENCE_STARVED"
+  },
+  {
+   "ID": "RA-044",
+   "Branch / route": "PAPER_EVIDENCE_STARVED",
+   "Step": "4",
+   "Action": "Check whether hard/soft gating causes zero proposed actions",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PAPER_EVIDENCE_STARVED"
+  },
+  {
+   "ID": "RA-045",
+   "Branch / route": "PAPER_EVIDENCE_STARVED",
+   "Step": "5",
+   "Action": "Check genuine no-opportunity and correct no-trade denominators",
+   "Element (atlas code)": "OPP-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PAPER_EVIDENCE_STARVED"
+  },
+  {
+   "ID": "RA-046",
+   "Branch / route": "PAPER_EVIDENCE_STARVED",
+   "Step": "6",
+   "Action": "Check actual strategy entry frequency on untouched data",
+   "Element (atlas code)": "DATA-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PAPER_EVIDENCE_STARVED"
+  },
+  {
+   "ID": "RA-047",
+   "Branch / route": "PAPER_EVIDENCE_STARVED",
+   "Step": "7",
+   "Action": "Check costs, missing fills, premature expiry and internal signal loss",
+   "Element (atlas code)": "EXEC-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PAPER_EVIDENCE_STARVED"
+  },
+  {
+   "ID": "RA-048",
+   "Branch / route": "PAPER_EVIDENCE_STARVED",
+   "Step": "8",
+   "Action": "Estimate bounded sample arrival under current authentic opportunity intensity",
+   "Element (atlas code)": "EXEC-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PAPER_EVIDENCE_STARVED"
+  },
+  {
+   "ID": "RA-049",
+   "Branch / route": "PAPER_EVIDENCE_STARVED",
+   "Step": "9",
+   "Action": "Compare one alternate eligible family/horizon with independent proof and no threshold relaxation",
+   "Element (atlas code)": "ELIG-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PAPER_EVIDENCE_STARVED"
+  },
+  {
+   "ID": "RA-050",
+   "Branch / route": "PAPER_EVIDENCE_STARVED",
+   "Step": "10",
+   "Action": "If waiting is genuine, preserve clock, parallelise independent criteria, report horizon not broken code",
+   "Element (atlas code)": "STR-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.PAPER_EVIDENCE_STARVED"
+  },
+  {
+   "ID": "RA-051",
+   "Branch / route": "HEALTH_REPAIR_NO_MILESTONE_EFFECT",
+   "Step": "1",
+   "Action": "Identify what the original health repair claimed to change downstream",
+   "Element (atlas code)": "FAULT-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.HEALTH_REPAIR_NO_MILESTONE_EFFECT"
+  },
+  {
+   "ID": "RA-052",
+   "Branch / route": "HEALTH_REPAIR_NO_MILESTONE_EFFECT",
+   "Step": "2",
+   "Action": "Find actual adopted process and whether patched code is reachable",
+   "Element (atlas code)": "BUILD-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.HEALTH_REPAIR_NO_MILESTONE_EFFECT"
+  },
+  {
+   "ID": "RA-053",
+   "Branch / route": "HEALTH_REPAIR_NO_MILESTONE_EFFECT",
+   "Step": "3",
+   "Action": "Confirm stimulus can make the detector reject known harmful input",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.HEALTH_REPAIR_NO_MILESTONE_EFFECT"
+  },
+  {
+   "ID": "RA-054",
+   "Branch / route": "HEALTH_REPAIR_NO_MILESTONE_EFFECT",
+   "Step": "4",
+   "Action": "Confirm alert route/authority and control consumer execute correctly",
+   "Element (atlas code)": "BUILD-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.HEALTH_REPAIR_NO_MILESTONE_EFFECT"
+  },
+  {
+   "ID": "RA-055",
+   "Branch / route": "HEALTH_REPAIR_NO_MILESTONE_EFFECT",
+   "Step": "5",
+   "Action": "Check whether same origin judge falsely accepted shared data",
+   "Element (atlas code)": "JUDGE-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.HEALTH_REPAIR_NO_MILESTONE_EFFECT"
+  },
+  {
+   "ID": "RA-056",
+   "Branch / route": "HEALTH_REPAIR_NO_MILESTONE_EFFECT",
+   "Step": "6",
+   "Action": "Check negative/benign route remains operable",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.HEALTH_REPAIR_NO_MILESTONE_EFFECT"
+  },
+  {
+   "ID": "RA-057",
+   "Branch / route": "HEALTH_REPAIR_NO_MILESTONE_EFFECT",
+   "Step": "7",
+   "Action": "Compare before-after first causal divergence against untouched reference",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.HEALTH_REPAIR_NO_MILESTONE_EFFECT"
+  },
+  {
+   "ID": "RA-058",
+   "Branch / route": "HEALTH_REPAIR_NO_MILESTONE_EFFECT",
+   "Step": "8",
+   "Action": "If local-only, remove false closure and establish missing downstream link",
+   "Element (atlas code)": "ORG-05",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.HEALTH_REPAIR_NO_MILESTONE_EFFECT"
+  },
+  {
+   "ID": "RA-059",
+   "Branch / route": "HEALTH_REPAIR_NO_MILESTONE_EFFECT",
+   "Step": "9",
+   "Action": "Check whether a different Stage1 AND dependency dominates ETA",
+   "Element (atlas code)": "RESOURCE-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.HEALTH_REPAIR_NO_MILESTONE_EFFECT"
+  },
+  {
+   "ID": "RA-060",
+   "Branch / route": "HEALTH_REPAIR_NO_MILESTONE_EFFECT",
+   "Step": "10",
+   "Action": "Archive reusable failure fixture and reallocate effort to the currently binding cut",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.HEALTH_REPAIR_NO_MILESTONE_EFFECT"
+  },
+  {
+   "ID": "RA-061",
+   "Branch / route": "CRITERION_NOT_ACCEPTED",
+   "Step": "1",
+   "Action": "Read current ratified criterion and actual sanctioned reader",
+   "Element (atlas code)": "ORG-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CRITERION_NOT_ACCEPTED"
+  },
+  {
+   "ID": "RA-062",
+   "Branch / route": "CRITERION_NOT_ACCEPTED",
+   "Step": "2",
+   "Action": "Distinguish NO_INSTRUMENT, NO_RECORD, BELOW_FLOOR, AWAITING_HORIZON, FAILED, STALE",
+   "Element (atlas code)": "STR-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CRITERION_NOT_ACCEPTED"
+  },
+  {
+   "ID": "RA-063",
+   "Branch / route": "CRITERION_NOT_ACCEPTED",
+   "Step": "3",
+   "Action": "Identify observed raw event IDs, independent provenance and effective time",
+   "Element (atlas code)": "RESOURCE-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CRITERION_NOT_ACCEPTED"
+  },
+  {
+   "ID": "RA-064",
+   "Branch / route": "CRITERION_NOT_ACCEPTED",
+   "Step": "4",
+   "Action": "Check mode admissibility: synthetic vs research vs prospective paper vs live",
+   "Element (atlas code)": "EXEC-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CRITERION_NOT_ACCEPTED"
+  },
+  {
+   "ID": "RA-065",
+   "Branch / route": "CRITERION_NOT_ACCEPTED",
+   "Step": "5",
+   "Action": "Check owner-ratified threshold, data window and allowed dependency",
+   "Element (atlas code)": "DATA-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CRITERION_NOT_ACCEPTED"
+  },
+  {
+   "ID": "RA-066",
+   "Branch / route": "CRITERION_NOT_ACCEPTED",
+   "Step": "6",
+   "Action": "Check source-to-reader joins, schema, timestamp and release consumer",
+   "Element (atlas code)": "DATA-04",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CRITERION_NOT_ACCEPTED"
+  },
+  {
+   "ID": "RA-067",
+   "Branch / route": "CRITERION_NOT_ACCEPTED",
+   "Step": "7",
+   "Action": "Run invalid and valid fixture against isolated reader with independent oracle",
+   "Element (atlas code)": "JUDGE-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CRITERION_NOT_ACCEPTED"
+  },
+  {
+   "ID": "RA-068",
+   "Branch / route": "CRITERION_NOT_ACCEPTED",
+   "Step": "8",
+   "Action": "For missing owner criterion issue single clear authority CTA; no self-ratification",
+   "Element (atlas code)": "ORG-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CRITERION_NOT_ACCEPTED"
+  },
+  {
+   "ID": "RA-069",
+   "Branch / route": "CRITERION_NOT_ACCEPTED",
+   "Step": "9",
+   "Action": "For waiting clock preserve prospective collection and work unrelated valid lanes",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CRITERION_NOT_ACCEPTED"
+  },
+  {
+   "ID": "RA-070",
+   "Branch / route": "CRITERION_NOT_ACCEPTED",
+   "Step": "10",
+   "Action": "Escalate only the first true blocker, re-score without weakening exact contract",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CRITERION_NOT_ACCEPTED"
+  },
+  {
+   "ID": "RA-071",
+   "Branch / route": "CASHFLOW_INFEASIBLE",
+   "Step": "1",
+   "Action": "Confirm actual deployable cash separate from paper notional and capital deposits",
+   "Element (atlas code)": "EXEC-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CASHFLOW_INFEASIBLE"
+  },
+  {
+   "ID": "RA-072",
+   "Branch / route": "CASHFLOW_INFEASIBLE",
+   "Step": "2",
+   "Action": "Independently qualify trade frequency, fill probability and net outcome distribution",
+   "Element (atlas code)": "EXEC-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CASHFLOW_INFEASIBLE"
+  },
+  {
+   "ID": "RA-073",
+   "Branch / route": "CASHFLOW_INFEASIBLE",
+   "Step": "3",
+   "Action": "Include full spread/fees/FX/impact/nonfills and opportunity decay",
+   "Element (atlas code)": "EXEC-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CASHFLOW_INFEASIBLE"
+  },
+  {
+   "ID": "RA-074",
+   "Branch / route": "CASHFLOW_INFEASIBLE",
+   "Step": "4",
+   "Action": "Include actual data, cloud, LLM, human, compliance and infrastructure costs",
+   "Element (atlas code)": "DATA-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CASHFLOW_INFEASIBLE"
+  },
+  {
+   "ID": "RA-075",
+   "Branch / route": "CASHFLOW_INFEASIBLE",
+   "Step": "5",
+   "Action": "Compute break-even return and downside scenarios including low-vol frequency",
+   "Element (atlas code)": "RESOURCE-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CASHFLOW_INFEASIBLE"
+  },
+  {
+   "ID": "RA-076",
+   "Branch / route": "CASHFLOW_INFEASIBLE",
+   "Step": "6",
+   "Action": "Estimate size-dependent capacity and whether opportunity survives scaling",
+   "Element (atlas code)": "OPP-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CASHFLOW_INFEASIBLE"
+  },
+  {
+   "ID": "RA-077",
+   "Branch / route": "CASHFLOW_INFEASIBLE",
+   "Step": "7",
+   "Action": "Compare cheapest production configuration against current one",
+   "Element (atlas code)": "BUILD-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CASHFLOW_INFEASIBLE"
+  },
+  {
+   "ID": "RA-078",
+   "Branch / route": "CASHFLOW_INFEASIBLE",
+   "Step": "8",
+   "Action": "Test materially distinct higher-value permissible mechanism, not just more volume",
+   "Element (atlas code)": "EDGE-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CASHFLOW_INFEASIBLE"
+  },
+  {
+   "ID": "RA-079",
+   "Branch / route": "CASHFLOW_INFEASIBLE",
+   "Step": "9",
+   "Action": "If no viable route, report infeasible in tested context and preserve NO_TRADE",
+   "Element (atlas code)": "STR-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CASHFLOW_INFEASIBLE"
+  },
+  {
+   "ID": "RA-080",
+   "Branch / route": "CASHFLOW_INFEASIBLE",
+   "Step": "10",
+   "Action": "Reopen only on measured change in economics, cost, capacity or approved capital scope",
+   "Element (atlas code)": "PORT-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.CASHFLOW_INFEASIBLE"
+  },
+  {
+   "ID": "RA-081",
+   "Branch / route": "UNKNOWN_NEW_PROBLEM",
+   "Step": "1",
+   "Action": "Freeze real surprising source-to-consumer event and safe state",
+   "Element (atlas code)": "BUILD-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.UNKNOWN_NEW_PROBLEM"
+  },
+  {
+   "ID": "RA-082",
+   "Branch / route": "UNKNOWN_NEW_PROBLEM",
+   "Step": "2",
+   "Action": "Check source clock, identity, data rights and canonical version first",
+   "Element (atlas code)": "DATA-02",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.UNKNOWN_NEW_PROBLEM"
+  },
+  {
+   "ID": "RA-083",
+   "Branch / route": "UNKNOWN_NEW_PROBLEM",
+   "Step": "3",
+   "Action": "Use deterministic invariants and conservation checks",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.UNKNOWN_NEW_PROBLEM"
+  },
+  {
+   "ID": "RA-084",
+   "Branch / route": "UNKNOWN_NEW_PROBLEM",
+   "Step": "4",
+   "Action": "Ask a blinded independent first view for a distinct causal hypothesis",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.UNKNOWN_NEW_PROBLEM"
+  },
+  {
+   "ID": "RA-085",
+   "Branch / route": "UNKNOWN_NEW_PROBLEM",
+   "Step": "5",
+   "Action": "List at least two alternatives including benign no-occasion",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.UNKNOWN_NEW_PROBLEM"
+  },
+  {
+   "ID": "RA-086",
+   "Branch / route": "UNKNOWN_NEW_PROBLEM",
+   "Step": "6",
+   "Action": "Select the cheapest observation that falsifies one alternative",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.UNKNOWN_NEW_PROBLEM"
+  },
+  {
+   "ID": "RA-087",
+   "Branch / route": "UNKNOWN_NEW_PROBLEM",
+   "Step": "7",
+   "Action": "Run isolated adverse and benign control without unqualified live side effect",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.UNKNOWN_NEW_PROBLEM"
+  },
+  {
+   "ID": "RA-088",
+   "Branch / route": "UNKNOWN_NEW_PROBLEM",
+   "Step": "8",
+   "Action": "Check whether remedy changes actual consumer and milestone cut",
+   "Element (atlas code)": "BUILD-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.UNKNOWN_NEW_PROBLEM"
+  },
+  {
+   "ID": "RA-089",
+   "Branch / route": "UNKNOWN_NEW_PROBLEM",
+   "Step": "9",
+   "Action": "Promote reuse only after future independent effect with cost accounting",
+   "Element (atlas code)": "RESOURCE-01",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.UNKNOWN_NEW_PROBLEM"
+  },
+  {
+   "ID": "RA-090",
+   "Branch / route": "UNKNOWN_NEW_PROBLEM",
+   "Step": "10",
+   "Action": "If unresolved, label UNKNOWN with next trigger; remain safe and productive elsewhere",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "FAILURE_BRANCHES.json.UNKNOWN_NEW_PROBLEM"
+  },
+  {
+   "ID": "RA-091",
+   "Src ID": "S01",
+   "Branch / route": "ROUTE_STEPS.json",
+   "Step": "ATTEST_CURRENT_REALITY",
+   "Action": "Verify current governing contract, OS process, adopted release fingerprint, permitted read-only access, broker modes, real readers, data rights and resource snapshot. No writing estate tools.",
+   "On failure / inconclusive": "If access unavailable, collect separately authorised read-only exports and hashes; mark NOT_ATTESTED, continue safe S04 research on reproducible copies; ask owner for exact missing permission.",
+   "Owner": "AMOS release & independent witness",
+   "Receipt / evidence": "B0 source/read-only process receipts plus explicit unknowns",
+   "Element (atlas code)": "EXEC-01",
+   "Latest version": "EXEC-016",
+   "Register": "ROUTE_STEPS.json"
+  },
+  {
+   "ID": "RA-092",
+   "Src ID": "S02",
+   "Branch / route": "ROUTE_STEPS.json",
+   "Step": "FREEZE_SEVEN_STAGE1_ORACLES",
+   "Action": "Read ratified §41/42/46/D7; bind seven criteria to versioned producer, threshold, admissibility, mode, consumer, true known-at, maturity, independent scorer; start owner §42 decisions without blocking other work.",
+   "On failure / inconclusive": "If unavailable, log exact unratified criterion and explicit human CTA; maintain permissible future observation; no silent new threshold or positive criterion verdict.",
+   "Owner": "Principal measurement owner + independent Judge",
+   "Receipt / evidence": "Seven attested criterion passports or explicit unavailable/owner action",
+   "Element (atlas code)": "JUDGE-01",
+   "Latest version": "EXEC-016",
+   "Register": "ROUTE_STEPS.json"
+  },
+  {
+   "ID": "RA-093",
+   "Src ID": "S03",
+   "Branch / route": "ROUTE_STEPS.json",
+   "Step": "BUILD_MINIMUM_RESEARCH_ELIGIBILITY",
+   "Action": "Determine actual data rights, sessions, instrument identity and point-in-time observation; segment research-only, paper-integrity, Stage1-admissible paper and funded modes; pick an initially small viable asset/horizon market.",
+   "On failure / inconclusive": "If market/fee rights unavailable, select cheaper already-qualified source or one alternate liquid market, bound data purchase by decision value; no broker writes.",
+   "Owner": "Apex quant + market data and mandate owner",
+   "Receipt / evidence": "Mode passports, cost/market coverage map, eligibility rationale",
+   "Element (atlas code)": "EXEC-01",
+   "Latest version": "EXEC-016",
+   "Register": "ROUTE_STEPS.json"
+  },
+  {
+   "ID": "RA-094",
+   "Src ID": "S04",
+   "Branch / route": "ROUTE_STEPS.json",
+   "Step": "RECONSTRUCT_STRATEGY_FUNNEL",
+   "Action": "Deduplicate actual first-read trials, existing passes/refusals, live adopted tester registry; explain creation→judge→T0→T1 attrition and opportunity frequency.",
+   "On failure / inconclusive": "If candidate claims invalid, quarantine contaminated evidence and shortlist transparent known strategy with fresh test; preserve prior failures, no retrospective winner promotion.",
+   "Owner": "Apex quant + independent statistician",
+   "Receipt / evidence": "First-loss funnel with unique IDs; one eligible incumbent and known baseline shortlist",
+   "Element (atlas code)": "JUDGE-01",
+   "Latest version": "EXEC-016",
+   "Register": "ROUTE_STEPS.json"
+  },
+  {
+   "ID": "RA-095",
+   "Src ID": "S05",
+   "Branch / route": "ROUTE_STEPS.json",
+   "Step": "TEST_REAL_ECONOMIC_HYPOTHESIS",
+   "Action": "Freeze strong known candidate, no-trade and distinct mechanism if justified; cheap historical PIT after all costs, dependency-aware selection, capacity/viability screen, heldout only when assumptions valid.",
+   "On failure / inconclusive": "If no candidate passes, enter NO_EDGE branch, test distinct mechanism/market/horizon via capped search; never widen live exposure or fabricate fill count.",
+   "Owner": "Apex edge + independent economic Judge",
+   "Receipt / evidence": "SUPPORTED_IN_SCOPE / REFUTED / INCONCLUSIVE with net economics, version, reason and next test",
+   "Element (atlas code)": "EDGE-01",
+   "Latest version": "EXEC-016",
+   "Register": "ROUTE_STEPS.json"
+  },
+  {
+   "ID": "RA-096",
+   "Src ID": "S06",
+   "Branch / route": "ROUTE_STEPS.json",
+   "Step": "PROVE_RESEARCH_PAPER_SEMANTIC_PARITY",
+   "Action": "On actually adopted isolated executable compare frozen strategy signals, averaged vs discrete positions, entry/exit, order intent, fill/no-fill, fees, cash and position, restart and reader.",
+   "On failure / inconclusive": "If broken, fix smallest adopted callsite in isolated branch; if repeated repair does not reach consumer compare substitution route B; preserve qualified unaffected evidence.",
+   "Owner": "Apex tester + AMOS code/release",
+   "Receipt / evidence": "Independent exact trace or first causal divergence",
+   "Element (atlas code)": "RECOV-01",
+   "Latest version": "EXEC-016",
+   "Register": "ROUTE_STEPS.json"
+  },
+  {
+   "ID": "RA-097",
+   "Src ID": "S07",
+   "Branch / route": "ROUTE_STEPS.json",
+   "Step": "START_AND_PROTECT_PROSPECTIVE_OBSERVATION",
+   "Action": "As soon as eligible and safe, start genuine frozen write-ahead prospective paper with real clock, qualified market data, eligible non-actions, costs, fills/nonfills, evidence mode. Independently monitor prospective sample rates.",
+   "On failure / inconclusive": "If few trades, diagnose whether no signal, false denial, correct no trade, sparse edge, intake fault or clock; switch mechanism only under preregistration, never manufacture N.",
+   "Owner": "Apex + evidence owner",
+   "Receipt / evidence": "Authentic future event receipts, sample denominator, effective N, maturity ETA class",
+   "Element (atlas code)": "EXEC-01",
+   "Latest version": "EXEC-016",
+   "Register": "ROUTE_STEPS.json"
+  },
+  {
+   "ID": "RA-098",
+   "Src ID": "S08",
+   "Branch / route": "ROUTE_STEPS.json",
+   "Step": "CHALLENGE_EVALUATOR_HEALTH_AND_RECOVERY",
+   "Action": "Blind test the true adopted evaluator and health path: false winner, false rejection, stale source, missing quote, consumer-off, correct no-action, duplicate late fill, outage, unknown mechanism.",
+   "On failure / inconclusive": "If alarms green but no consumer effect, trace first causal break; quarantine ineffective detector/patch and run simple external reference; no false green.",
+   "Owner": "Independent Judge + SRE + security",
+   "Receipt / evidence": "Qualified error detection, benign nonblock, containment, adopted consumer change",
+   "Element (atlas code)": "FAULT-01",
+   "Latest version": "EXEC-016",
+   "Register": "ROUTE_STEPS.json"
+  },
+  {
+   "ID": "RA-099",
+   "Src ID": "S09",
+   "Branch / route": "ROUTE_STEPS.json",
+   "Step": "CONVERT_TO_SEVEN_RECEIPTS_AND_CHECK_FEASIBILITY",
+   "Action": "Re-score each ratified Stage1 condition using authentic accepted producer; assess AND dependencies and calibrated/unknown ETA; run cash feasibility with qualified capital/opportunity/cost rates as scenario only.",
+   "On failure / inconclusive": "If criteria blocked, fix exact instrument/score/owner or preserve genuine horizon; if economics fail, compare cheaper viable mechanism/cost model without increasing risk.",
+   "Owner": "AMOS milestone + Apex economics + Judge",
+   "Receipt / evidence": "Seven separate readings and feasibility verdict with missing input/next eligible observation",
+   "Element (atlas code)": "OPP-01",
+   "Latest version": "EXEC-016",
+   "Register": "ROUTE_STEPS.json"
+  },
+  {
+   "ID": "RA-100",
+   "Src ID": "S10",
+   "Branch / route": "ROUTE_STEPS.json",
+   "Step": "ADJUDICATE_ROUTE_RELEASE_AND_NEXT_TEN",
+   "Action": "Compare incumbent route A, simplest direct route, narrow replacement B, justified hybrid D, clean-room C only on demonstrated need; choose based on protected floors, credible milestone/edge gain, cost/ETA; sign scoped adoption, observe actual effect, refresh future ten moves.",
+   "On failure / inconclusive": "If fix makes no independent milestone/economic difference, mark LOCAL_ONLY; alter root-cause hypothesis, next bottleneck or route; do not repeat identical task.",
+   "Owner": "Mission owner + engineering release + Judge",
+   "Receipt / evidence": "Versioned route decision, actual adopted consumer receipt, next 10 with latest-safe-start, stop/rollback",
+   "Element (atlas code)": "JUDGE-01",
+   "Latest version": "EXEC-016",
+   "Register": "ROUTE_STEPS.json"
+  },
+  {
+   "ID": "RA-101",
+   "Src ID": "B0_CURRENT_RUNTIME_UNATTESTED",
+   "Branch / route": "first_parallel_action_batch",
+   "Step": "B0_CURRENT_RUNTIME_UNATTESTED",
+   "Action": "Read-only attestation of signed contract, deployed release/process, authority, actual seven consumers and current telemetry; preserve historical evidence separately",
+   "Owner": "AMOS + independent witness",
+   "Receipt / evidence": "actual process/release hashes; contract and authority receipts; source/consumer mapping",
+   "Element (atlas code)": "BUILD-01",
+   "Latest version": "EXEC-006",
+   "Register": "UNATTESTED_EXAMPLE_DIAGNOSIS.json.first_parallel_action_batch"
+  },
+  {
+   "ID": "RA-102",
+   "Src ID": "ECON_AFTER_COST_RESULT_UNKNOWN",
+   "Branch / route": "first_parallel_action_batch",
+   "Step": "ECON_AFTER_COST_RESULT_UNKNOWN",
+   "Action": "Freeze one causal opportunity/edge hypothesis and strongest simple/no-trade comparator; run sealed PIT-valid after-cost test with explicit trials and falsifier",
+   "Owner": "Apex research + independent evaluator",
+   "Receipt / evidence": "research.after_cost_result registered evidence and independent verdict",
+   "Element (atlas code)": "OPP-01",
+   "Latest version": "EXEC-006",
+   "Register": "UNATTESTED_EXAMPLE_DIAGNOSIS.json.first_parallel_action_batch"
+  },
+  {
+   "ID": "RA-103",
+   "Src ID": "DATA_COST_SCHEDULE_UNKNOWN",
+   "Branch / route": "first_parallel_action_batch",
+   "Step": "DATA_COST_SCHEDULE_UNKNOWN",
+   "Action": "Qualify exact point-in-time venue/instrument source, primary market events, tradability and independent reference; hold affected economic claim",
+   "Owner": "Apex data owner + AMOS adapter",
+   "Receipt / evidence": "market_data.cost_schedule actual source/rights/known_at and oracle",
+   "Element (atlas code)": "ELIG-01",
+   "Latest version": "EXEC-006",
+   "Register": "UNATTESTED_EXAMPLE_DIAGNOSIS.json.first_parallel_action_batch"
+  },
+  {
+   "ID": "RA-104",
+   "Src ID": "MECHANICS_ISOLATED_NO_EGRESS_UNKNOWN",
+   "Branch / route": "first_parallel_action_batch",
+   "Step": "MECHANICS_ISOLATED_NO_EGRESS_UNKNOWN",
+   "Action": "Use an isolated no-egress positive/negative T0/T1 fixture and independent ledger to find first research-to-forward divergence",
+   "Owner": "Apex tester + AMOS implementation",
+   "Receipt / evidence": "mechanics.isolated_no_egress adopted-process witness",
+   "Element (atlas code)": "EXEC-04",
+   "Latest version": "EXEC-006",
+   "Register": "UNATTESTED_EXAMPLE_DIAGNOSIS.json.first_parallel_action_batch"
+  },
+  {
+   "ID": "RA-105",
+   "Src ID": "PAPER_CONSUMER_RECEIVED_UNKNOWN",
+   "Branch / route": "first_parallel_action_batch",
+   "Step": "PAPER_CONSUMER_RECEIVED_UNKNOWN",
+   "Action": "Observe a genuine as-of prospective event, exact fill or no-fill, ledger, reader and independent scorer receipt",
+   "Owner": "Apex paper + independent evidence owner",
+   "Receipt / evidence": "paper.consumer_received primary event and independent consumer receipt",
+   "Element (atlas code)": "EXEC-04",
+   "Latest version": "EXEC-006",
+   "Register": "UNATTESTED_EXAMPLE_DIAGNOSIS.json.first_parallel_action_batch"
+  },
+  {
+   "ID": "RA-106",
+   "Src ID": "PROOF_S1-1_UNMEASURED",
+   "Branch / route": "first_parallel_action_batch",
+   "Step": "PROOF_S1-1_UNMEASURED",
+   "Action": "Retrieve exact ratified criterion oracle and prove minimum admissible evidence; continue unaffected evidence paths",
+   "Owner": "Stage-1 evidence owner + Judge",
+   "Receipt / evidence": "S1-1 owner ratified reader/instrument, current scorer and maturity",
+   "Element (atlas code)": "JUDGE-01",
+   "Latest version": "EXEC-006",
+   "Register": "UNATTESTED_EXAMPLE_DIAGNOSIS.json.first_parallel_action_batch"
+  },
+  {
+   "ID": "RA-107",
+   "Src ID": "RESOURCE_RUNWAY_UNKNOWN",
+   "Branch / route": "first_parallel_action_batch",
+   "Step": "RESOURCE_RUNWAY_UNKNOWN",
+   "Action": "Read actual per-case model bills and usable credit/cash/compute runway; throttle non-essential investigation before protected evidence paths",
+   "Owner": "AMOS credit governor",
+   "Receipt / evidence": "billing receipts; cost/decision attribution; actual constraints",
+   "Element (atlas code)": "STR-01",
+   "Latest version": "EXEC-006",
+   "Register": "UNATTESTED_EXAMPLE_DIAGNOSIS.json.first_parallel_action_batch"
+  },
+  {
+   "ID": "RA-108",
+   "Src ID": "PB01",
+   "Branch / route": "PIVOT_BRANCH_10_ACTIONS.json",
+   "Step": "PB01",
+   "Action": "Read signed current source and preserve old objective and evidence",
+   "On failure / inconclusive": "No pivot approval; preserve current valid mission and next discriminating test",
+   "Owner": "EXISTING_MISSION_OWNER_OR_INDEPENDENT_JUDGE",
+   "Receipt / evidence": "PROPOSED_PIVOT_RECEIPT_01",
+   "Element (atlas code)": "ORG-03",
+   "Latest version": "EXEC-016",
+   "Register": "PIVOT_BRANCH_10_ACTIONS.json"
+  },
+  {
+   "ID": "RA-109",
+   "Src ID": "PB02",
+   "Branch / route": "PIVOT_BRANCH_10_ACTIONS.json",
+   "Step": "PB02",
+   "Action": "Reject vague repeated frustration; require valid underperformance or independently plausible superior opportunity",
+   "On failure / inconclusive": "No pivot approval; preserve current valid mission and next discriminating test",
+   "Owner": "EXISTING_MISSION_OWNER_OR_INDEPENDENT_JUDGE",
+   "Receipt / evidence": "PROPOSED_PIVOT_RECEIPT_02",
+   "Element (atlas code)": "OPP-01",
+   "Latest version": "EXEC-016",
+   "Register": "PIVOT_BRANCH_10_ACTIONS.json"
+  },
+  {
+   "ID": "RA-110",
+   "Src ID": "PB03",
+   "Branch / route": "PIVOT_BRANCH_10_ACTIONS.json",
+   "Step": "PB03",
+   "Action": "Obtain lawful, data-eligible beneficiary and check source, ownership, security, costs",
+   "On failure / inconclusive": "No pivot approval; preserve current valid mission and next discriminating test",
+   "Owner": "EXISTING_MISSION_OWNER_OR_INDEPENDENT_JUDGE",
+   "Receipt / evidence": "PROPOSED_PIVOT_RECEIPT_03",
+   "Element (atlas code)": "SEC-01",
+   "Latest version": "EXEC-016",
+   "Register": "PIVOT_BRANCH_10_ACTIONS.json"
+  },
+  {
+   "ID": "RA-111",
+   "Src ID": "PB04",
+   "Branch / route": "PIVOT_BRANCH_10_ACTIONS.json",
+   "Step": "PB04",
+   "Action": "Compare Trading continue, simple repair, hybrid, Commercial and WAIT/NO_ACTION",
+   "On failure / inconclusive": "No pivot approval; preserve current valid mission and next discriminating test",
+   "Owner": "EXISTING_MISSION_OWNER_OR_INDEPENDENT_JUDGE",
+   "Receipt / evidence": "PROPOSED_PIVOT_RECEIPT_04",
+   "Element (atlas code)": "HB-META",
+   "Latest version": "EXEC-016",
+   "Register": "PIVOT_BRANCH_10_ACTIONS.json"
+  },
+  {
+   "ID": "RA-112",
+   "Src ID": "PB05",
+   "Branch / route": "PIVOT_BRANCH_10_ACTIONS.json",
+   "Step": "PB05",
+   "Action": "Matched opportunity cohort, cost, risk, time-to-proof and actual cash, switching/recovery",
+   "On failure / inconclusive": "No pivot approval; preserve current valid mission and next discriminating test",
+   "Owner": "EXISTING_MISSION_OWNER_OR_INDEPENDENT_JUDGE",
+   "Receipt / evidence": "PROPOSED_PIVOT_RECEIPT_05",
+   "Element (atlas code)": "CASH-01",
+   "Latest version": "EXEC-016",
+   "Register": "PIVOT_BRANCH_10_ACTIONS.json"
+  },
+  {
+   "ID": "RA-113",
+   "Src ID": "PB06",
+   "Branch / route": "PIVOT_BRANCH_10_ACTIONS.json",
+   "Step": "PB06",
+   "Action": "Cheapest discriminating pilot; do not create funded capital authority",
+   "On failure / inconclusive": "No pivot approval; preserve current valid mission and next discriminating test",
+   "Owner": "EXISTING_MISSION_OWNER_OR_INDEPENDENT_JUDGE",
+   "Receipt / evidence": "PROPOSED_PIVOT_RECEIPT_06",
+   "Element (atlas code)": "PORT-01",
+   "Latest version": "EXEC-016",
+   "Register": "PIVOT_BRANCH_10_ACTIONS.json"
+  },
+  {
+   "ID": "RA-114",
+   "Src ID": "PB07",
+   "Branch / route": "PIVOT_BRANCH_10_ACTIONS.json",
+   "Step": "PB07",
+   "Action": "Blind harmful/benign, alternative/cash source, common-mode, false-winner tests",
+   "On failure / inconclusive": "No pivot approval; preserve current valid mission and next discriminating test",
+   "Owner": "EXISTING_MISSION_OWNER_OR_INDEPENDENT_JUDGE",
+   "Receipt / evidence": "PROPOSED_PIVOT_RECEIPT_07",
+   "Element (atlas code)": "TEST-01",
+   "Latest version": "EXEC-016",
+   "Register": "PIVOT_BRANCH_10_ACTIONS.json"
+  },
+  {
+   "ID": "RA-115",
+   "Src ID": "PB08",
+   "Branch / route": "PIVOT_BRANCH_10_ACTIONS.json",
+   "Step": "PB08",
+   "Action": "Preserve Stage-1 paper clocks; credit only observed reusable residuals and option cost",
+   "On failure / inconclusive": "No pivot approval; preserve current valid mission and next discriminating test",
+   "Owner": "EXISTING_MISSION_OWNER_OR_INDEPENDENT_JUDGE",
+   "Receipt / evidence": "PROPOSED_PIVOT_RECEIPT_08",
+   "Element (atlas code)": "EXEC-01",
+   "Latest version": "EXEC-016",
+   "Register": "PIVOT_BRANCH_10_ACTIONS.json"
+  },
+  {
+   "ID": "RA-116",
+   "Src ID": "PB09",
+   "Branch / route": "PIVOT_BRANCH_10_ACTIONS.json",
+   "Step": "PB09",
+   "Action": "Submit evidence-backed human mission/capital decision packet and uncertainty",
+   "On failure / inconclusive": "No pivot approval; preserve current valid mission and next discriminating test",
+   "Owner": "EXISTING_MISSION_OWNER_OR_INDEPENDENT_JUDGE",
+   "Receipt / evidence": "PROPOSED_PIVOT_RECEIPT_09",
+   "Element (atlas code)": "PORT-01",
+   "Latest version": "EXEC-016",
+   "Register": "PIVOT_BRANCH_10_ACTIONS.json"
+  },
+  {
+   "ID": "RA-117",
+   "Src ID": "PB10",
+   "Branch / route": "PIVOT_BRANCH_10_ACTIONS.json",
+   "Step": "PB10",
+   "Action": "Canonical transition matrix, effective signed epoch, rollback, old mission preserved; else continue and monitor",
+   "On failure / inconclusive": "No pivot approval; preserve current valid mission and next discriminating test",
+   "Owner": "EXISTING_MISSION_OWNER_OR_INDEPENDENT_JUDGE",
+   "Receipt / evidence": "PROPOSED_PIVOT_RECEIPT_10",
+   "Element (atlas code)": "RECOV-01",
+   "Latest version": "EXEC-016",
+   "Register": "PIVOT_BRANCH_10_ACTIONS.json"
+  }
+ ]
+}

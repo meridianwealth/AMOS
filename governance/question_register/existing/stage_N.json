@@ -1,0 +1,140 @@
+{
+ "group": "stage_N",
+ "count": 8,
+ "questions": [
+  {
+   "id": "CQ-N01",
+   "source": "Part 1",
+   "family": "N Resource & time",
+   "text": "What resources did the diagnostic/operation actually consume (tokens, compute, engineering, human attention, cash/credit, model/data), what budget remains, and what proof-horizon reservation is needed?",
+   "required_answer_form": "Measured units or NOT_ESTIMABLE",
+   "trigger": "CONDITIONAL_RESOURCE; MANDATORY_WHEN_PLANNING",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T04 Timeframe / holding period / signal decay",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "How much human/compute attention was spent?",
+   "part2_variants_merged": 2
+  },
+  {
+   "id": "CQ-N02",
+   "source": "Part 1",
+   "family": "N Resource & time",
+   "text": "For slow backtests, which measured stage dominates — data I/O, API wait, feature compute, optimisation/fitting, simulation, evaluation/Judge?",
+   "required_answer_form": "Dominant stage + profiler receipt",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T21 Tax, legal, regulatory (UK)",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-N03",
+   "source": "Part 1",
+   "family": "N Resource & time",
+   "text": "Are milestone ETA (P50/P80/P95) and probabilities calibrated against actual checkpoints; otherwise NOT_ESTIMABLE? For route choice, what are ΔP(acceptance), latency, cost, irreversibility and option value?",
+   "required_answer_form": "Calibration error or NOT_ESTIMABLE",
+   "trigger": "CONDITIONAL_RESOURCE; MANDATORY_WHEN_PLANNING",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "compound / too long; relies on internal labels",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T06 Prediction / calibration / conviction",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Missing ETA progress can be a real positive question rather than a fault: does evidence wait dominate; are we choosing a fundamentally slow family/venue/market; would an alternative permitted sampling route earn enough independent effective observations earlier without changing the standard?",
+   "part2_variants_merged": 3
+  },
+  {
+   "id": "CQ-N04",
+   "source": "Part 1",
+   "family": "N Resource & time",
+   "text": "Does accelerated simulation save time net of electricity/GPU and displaced capital options?",
+   "required_answer_form": "Net saving",
+   "trigger": "CONDITIONAL_RESOURCE",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T22 Capital plan / scaling / funding stages",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-N05",
+   "source": "Part 1",
+   "family": "N Resource & time",
+   "text": "Do acceleration (Catapult) interventions produce net qualified ETA reduction?",
+   "required_answer_form": "Measured delta",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "M01 Milestone / Stage-1 / ETA",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-N06",
+   "source": "Part 1",
+   "family": "N Resource & time",
+   "text": "Against the incumbent vendor, does an alternative improve total qualified net opportunity per full cost?",
+   "required_answer_form": "BETTER/WORSE/NOT_MEASURABLE",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T09 Costs, fees, FX, financing/swap",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-N07",
+   "source": "Part 1",
+   "family": "N Resource & time",
+   "text": "Does duplicate-work/token avoidance improve outcomes, and is there hidden rework, stale data, contaminated learning or false optimism; is operation improving vs yesterday?",
+   "required_answer_form": "Measured improvement/regression",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "O03 Learning loop / memory / lesson reuse",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-N08",
+   "source": "Part 2",
+   "family": "N Resource & time",
+   "text": "Best-model routine: which model versions, providers and local models, and which data-egress rights, are actually available per task route, at what measured cost, latency and qualified quality — versus a fixed vendor ranking?",
+   "required_answer_form": "Route × model table with measured cost/quality + egress right",
+   "trigger": "When routing a task to a model or adding a model/provider",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09"
+  }
+ ]
+}

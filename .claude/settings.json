@@ -1,0 +1,145 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(py -3.14 tools/fold_clusters.py --status)",
+      "Bash(py -3.14 tools/assignments.py status:*)",
+      "Bash(py -3.14 tools/close_queue.py status:*)",
+      "Bash(py -3.14 tools/fold_claim.py status:*)",
+      "Bash(py -3.14 tools/capability_inventory.py --check:*)",
+      "Bash(py -3.14 tools/agent_law.py:*)",
+      "Bash(py -3.14 tools/where.py:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/session_start.py"
+            ],
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/close_rearm.py"
+            ],
+            "asyncRewake": true,
+            "timeout": 43200
+          }
+        ]
+      },
+      {"matcher": "startup|resume|compact", "hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/notice_wait.py"], "asyncRewake": true, "timeout": 43200}]}
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/pre_tool_use.py"
+            ],
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/pre_tool_use.py"
+            ],
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/pre_tool_use.py"
+            ],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/prompt_pointers.py"], "timeout": 30}]},
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/coordinator_stop.py", "--mode", "report"], "timeout": 30}]}
+]
+,
+    "PreCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/pre_compact.py"
+            ],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/session_end.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/close_rearm.py"], "asyncRewake": true, "timeout": 43200}]},
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/coordinator_stop.py", "--mode", "report"], "timeout": 30}]},
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/coordinator_figure_check.py"], "async": true}]},
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/turn_state.py"], "timeout": 30}]},
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/notice_wait.py"], "asyncRewake": true, "timeout": 43200}]}
+],
+
+"PostToolUse": [
+  {"matcher": "Write|Edit",
+   "hooks": [{"type": "command", "command": "py",
+              "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/governance/question_register/tools/hook_validate.py"],
+              "timeout": 30}]}
+]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "py -3.14 \"${CLAUDE_PROJECT_DIR}/tools/hooks/statusline.py\""
+  }
+}

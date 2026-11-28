@@ -1,0 +1,70 @@
+{
+ "gate": "mc_f153_broker_bars",
+ "verdict": "RED",
+ "seeds": [
+  {
+   "seed": 153,
+   "I1": true,
+   "P1_red": true,
+   "I2": false,
+   "I2_median_bps": {
+    "ratio": 0.44862080073714916,
+    "level": 2.7842204572619287
+   },
+   "I3_coverage": 0.96,
+   "P2_plain_coverage": 0.28,
+   "I3": true,
+   "P2_red": true,
+   "I4": true,
+   "GREEN": false
+  },
+  {
+   "seed": 541,
+   "I1": true,
+   "P1_red": true,
+   "I2": false,
+   "I2_median_bps": {
+    "ratio": 0.5045477459437075,
+    "level": 2.9173315066329373
+   },
+   "I3_coverage": 0.965,
+   "P2_plain_coverage": 0.3,
+   "I3": true,
+   "P2_red": true,
+   "I4": true,
+   "GREEN": false
+  },
+  {
+   "seed": 629,
+   "I1": true,
+   "P1_red": true,
+   "I2": false,
+   "I2_median_bps": {
+    "ratio": 0.45440923213342904,
+    "level": 2.8886736715419605
+   },
+   "I3_coverage": 0.965,
+   "P2_plain_coverage": 0.29,
+   "I3": true,
+   "P2_red": true,
+   "I4": true,
+   "GREEN": false
+  },
+  {
+   "seed": 20261111,
+   "I1": true,
+   "P1_red": true,
+   "I2": false,
+   "I2_median_bps": {
+    "ratio": 0.4319899675597023,
+    "level": 2.901249088742384
+   },
+   "I3_coverage": 0.94,
+   "P2_plain_coverage": 0.36,
+   "I3": true,
+   "P2_red": true,
+   "I4": true,
+   "GREEN": false
+  }
+ ]
+}

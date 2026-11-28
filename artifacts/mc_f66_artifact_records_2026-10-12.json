@@ -1,0 +1,124 @@
+{
+ "gate": "mc_f66_artifact_records",
+ "plants": {
+  "ok": true,
+  "plants": {
+   "committed": {
+    "ok": true,
+    "plant": "AMBER",
+    "plant_detail": "1 committed record(s) rewritten or deleted after the census: 922e07cd9 (2026-10-12): artifacts/d.json REWRITE (the committed 33 bytes are not a prefix of the new 31) || 1 committed change(s) read, 0 l",
+    "twin": "GREEN"
+   },
+   "folder": {
+    "ok": true,
+    "plant": "AMBER",
+    "plant_detail": "4 committed record(s) rewritten or deleted after the census: 8d8ae9c73 (2026-10-12): artifacts/run/ \u2014 4 records (4 DELETED) || 4 committed change(s) read, 0 loss(es) in the census to 8fee97b, 4 after ",
+    "twin": "GREEN"
+   },
+   "md_line": {
+    "ok": true,
+    "plant": "AMBER",
+    "plant_detail": "1 committed record(s) rewritten or deleted after the census: 45f55619f (2026-10-12): artifacts/n.md REWRITE (1 line(s) lost: # record 2) || 1 committed change(s) read, 0 loss(es) in the census to 8fee",
+    "twin": "GREEN"
+   },
+   "same_day": {
+    "ok": true,
+    "plant": "AMBER",
+    "plant_detail": "2 committed record(s) rewritten or deleted after the census: 922e07cd9 (2026-10-12): artifacts/d.json REWRITE (the committed 33 bytes are not a prefix of the new 31); c2abb4dd4 (2026-10-12): artifacts",
+    "twin": "GREEN"
+   },
+   "uncommitted": {
+    "ok": true,
+    "plant": "AMBER",
+    "plant_detail": "1 committed record(s) rewritten or deleted in the working tree, still undoable from HEAD: working tree: artifacts/d.json REWRITE (the committed 33 bytes are not a prefix of the new 31) || 0 committed ",
+    "twin": "GREEN"
+   }
+  },
+  "ran": 5,
+  "red": 5
+ },
+ "replay": {
+  "census": 27,
+  "changes": 46,
+  "lost": 27,
+  "ok": true,
+  "oracle_changes": 46,
+  "oracle_lost": 27
+ },
+ "seeds": [
+  20261012,
+  7
+ ],
+ "sim": {
+  "20261012": {
+   "by_design": {
+    "D0": {
+     "false_alarms": 64,
+     "kept": 68,
+     "lost": 82,
+     "missed": 0
+    },
+    "D1": {
+     "false_alarms": 0,
+     "kept": 68,
+     "lost": 82,
+     "missed": 73
+    },
+    "D2": {
+     "false_alarms": 0,
+     "kept": 68,
+     "lost": 82,
+     "missed": 7
+    },
+    "D3": {
+     "false_alarms": 0,
+     "kept": 68,
+     "lost": 82,
+     "missed": 0
+    }
+   },
+   "ok": true,
+   "worlds": 30
+  },
+  "7": {
+   "by_design": {
+    "D0": {
+     "false_alarms": 75,
+     "kept": 79,
+     "lost": 71,
+     "missed": 0
+    },
+    "D1": {
+     "false_alarms": 0,
+     "kept": 79,
+     "lost": 71,
+     "missed": 65
+    },
+    "D2": {
+     "false_alarms": 0,
+     "kept": 79,
+     "lost": 71,
+     "missed": 6
+    },
+    "D3": {
+     "false_alarms": 0,
+     "kept": 79,
+     "lost": 71,
+     "missed": 0
+    }
+   },
+   "ok": true,
+   "worlds": 30
+  }
+ },
+ "verdict": "GREEN \u2014 5 of 5 plants AMBER with every twin GREEN (held); sim D3 seed 20261012: missed 0 false 0, seed 7: missed 0 false 0; writer held; replay agrees",
+ "writer": {
+  "ok": true,
+  "outcomes": {
+   "RECORD": 1,
+   "SCRATCH": 7
+  },
+  "record_whole": true,
+  "rerun_left_bytes": true
+ }
+}

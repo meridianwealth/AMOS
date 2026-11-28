@@ -1,0 +1,238 @@
+{
+ "A_summary": {
+  "confirmatory": {
+   "k1": 1,
+   "k_batches": 1,
+   "k_judge": 1,
+   "k_pool": 0
+  },
+  "measured": 11,
+  "with_a_reservation": 4
+ },
+ "A_t2_measured_at_own_holdout": [
+  {
+   "creation_holdout_years": 9.16,
+   "family": "breakout",
+   "instrument": "AMD.US",
+   "k_judge": 2,
+   "label_k1": "EXPLORATORY",
+   "label_k_batches": "EXPLORATORY",
+   "label_k_judge": "EXPLORATORY",
+   "label_k_pool": "EXPLORATORY",
+   "power_k1": 0.402,
+   "power_k_batches": 0.002,
+   "power_k_judge": 0.286,
+   "power_k_pool": 0.0,
+   "sesoi": 0.4611,
+   "strategy": "S-BG-0238",
+   "t2_planned_forward_years": 2.694,
+   "t2_power_at_planned_years": 0.0105
+  },
+  {
+   "creation_holdout_years": 9.16,
+   "family": "ma_cross",
+   "instrument": "AMD.US",
+   "k_judge": 2,
+   "label_k1": "EXPLORATORY",
+   "label_k_batches": "EXPLORATORY",
+   "label_k_judge": "EXPLORATORY",
+   "label_k_pool": "EXPLORATORY",
+   "power_k1": 0.244,
+   "power_k_batches": 0.0,
+   "power_k_judge": 0.157,
+   "power_k_pool": 0.0,
+   "sesoi": 0.3144,
+   "strategy": "S-BG-0239",
+   "t2_planned_forward_years": 3.702,
+   "t2_power_at_planned_years": 0.0069
+  },
+  {
+   "creation_holdout_years": null,
+   "family": "divergence",
+   "instrument": "AIQUY.US",
+   "k_judge": 2,
+   "sesoi": 0.6883,
+   "strategy": "S-BG-10696",
+   "t2_planned_forward_years": 3.0,
+   "t2_power_at_planned_years": 0.0305
+  },
+  {
+   "creation_holdout_years": null,
+   "family": "macd",
+   "instrument": "ATEYY.US",
+   "k_judge": 2,
+   "sesoi": 1.0131,
+   "strategy": "S-BG-10924",
+   "t2_planned_forward_years": 1.414,
+   "t2_power_at_planned_years": 0.0314
+  },
+  {
+   "creation_holdout_years": null,
+   "family": "rsi_reversion",
+   "instrument": "CHRW.US",
+   "k_judge": 2,
+   "sesoi": 0.213,
+   "strategy": "S-BG-11265",
+   "t2_planned_forward_years": 5.178,
+   "t2_power_at_planned_years": 0.0049
+  },
+  {
+   "creation_holdout_years": null,
+   "family": "ma_crossover",
+   "instrument": "DPLM.LSE",
+   "k_judge": 2,
+   "sesoi": 0.2971,
+   "strategy": "S-BG-12567",
+   "t2_planned_forward_years": 19.009,
+   "t2_power_at_planned_years": 0.0384
+  },
+  {
+   "creation_holdout_years": null,
+   "family": "stoch_rsi",
+   "instrument": "MCK.US",
+   "k_judge": 2,
+   "sesoi": 0.8021,
+   "strategy": "S-BG-14325",
+   "t2_planned_forward_years": 1.587,
+   "t2_power_at_planned_years": 0.0199
+  },
+  {
+   "creation_holdout_years": null,
+   "family": "stretch_reversion",
+   "instrument": "PSO.US",
+   "k_judge": 4,
+   "sesoi": 0.4949,
+   "strategy": "S-BG-15164",
+   "t2_planned_forward_years": 2.937,
+   "t2_power_at_planned_years": 0.0133
+  },
+  {
+   "creation_holdout_years": 7.06,
+   "family": "stretch_reversion",
+   "instrument": "CHFSGD.FOREX",
+   "k_judge": 5,
+   "label_k1": "CONFIRMATORY",
+   "label_k_batches": "CONFIRMATORY",
+   "label_k_judge": "CONFIRMATORY",
+   "label_k_pool": "EXPLORATORY",
+   "power_k1": 1.0,
+   "power_k_batches": 0.918,
+   "power_k_judge": 1.0,
+   "power_k_pool": 0.752,
+   "sesoi": 2.1603,
+   "strategy": "S-BG-7669",
+   "t2_planned_forward_years": 2.846,
+   "t2_power_at_planned_years": 0.7188
+  },
+  {
+   "creation_holdout_years": 6.05,
+   "family": "stretch_reversion",
+   "instrument": "CHFZAR.FOREX",
+   "k_judge": 2,
+   "label_k1": "EXPLORATORY",
+   "label_k_batches": "EXPLORATORY",
+   "label_k_judge": "EXPLORATORY",
+   "label_k_pool": "EXPLORATORY",
+   "power_k1": 0.758,
+   "power_k_batches": 0.023,
+   "power_k_judge": 0.65,
+   "power_k_pool": 0.003,
+   "sesoi": 0.9533,
+   "strategy": "S-BG-7685",
+   "t2_planned_forward_years": 2.846,
+   "t2_power_at_planned_years": 0.0725
+  },
+  {
+   "creation_holdout_years": null,
+   "family": "ma_cross",
+   "instrument": "ABBN.SW",
+   "k_judge": 2,
+   "sesoi": 1.5541,
+   "strategy": "S-BG-8878",
+   "t2_planned_forward_years": 3.702,
+   "t2_power_at_planned_years": 0.4701
+  }
+ ],
+ "B_every_daily_reservation": {
+  "daily_reservations": 203,
+  "holdout_years_min_median_max": [
+   1.02,
+   8.95,
+   10.51
+  ],
+  "instruments_confirmatory_at_each_sesoi_on_record": {
+   "0.16": {
+    "k1": 0,
+    "k_batches": 0
+   },
+   "0.213": {
+    "k1": 0,
+    "k_batches": 0
+   },
+   "0.2971": {
+    "k1": 0,
+    "k_batches": 0
+   },
+   "0.3144": {
+    "k1": 0,
+    "k_batches": 0
+   },
+   "0.46": {
+    "k1": 0,
+    "k_batches": 0
+   },
+   "0.4611": {
+    "k1": 0,
+    "k_batches": 0
+   },
+   "0.4949": {
+    "k1": 0,
+    "k_batches": 0
+   },
+   "0.63": {
+    "k1": 0,
+    "k_batches": 0
+   },
+   "0.6883": {
+    "k1": 0,
+    "k_batches": 0
+   },
+   "0.8021": {
+    "k1": 7,
+    "k_batches": 0
+   },
+   "0.9533": {
+    "k1": 149,
+    "k_batches": 0
+   },
+   "1.0131": {
+    "k1": 158,
+    "k_batches": 0
+   },
+   "1.5541": {
+    "k1": 178,
+    "k_batches": 0
+   },
+   "2.1603": {
+    "k1": 194,
+    "k_batches": 161
+   }
+  },
+  "sesoi_needed_k1_min_median_max": [
+   0.767,
+   0.831,
+   2.463
+  ],
+  "sesoi_needed_k_batches_min_median_max": [
+   1.6,
+   1.734,
+   5.138
+  ]
+ },
+ "counts": {
+  "held_out_batches": 7188,
+  "pool_rows": 237064
+ },
+ "step1_record": "artifacts/cl910_options/step1_run1.json",
+ "what": "F243 / CL-910: power at each strategy's own SESOI over its own creation holdout"
+}

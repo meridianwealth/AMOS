@@ -1,0 +1,66 @@
+{
+ "id": "LF11",
+ "name": "Stage-1 criteria validity & missing instruments",
+ "lens": "Milestone — definition",
+ "state": "PRE-FIRE",
+ "why": "S1-1, S1-5, S1-6 and S1-7 have no instrument. They cannot close by any amount of trading or building; a human decision on how to measure them is the blocker.",
+ "prerequisite": "Instrument definitions (missing) — alert human now.",
+ "trigger": "Now (fire immediately); again whenever a criterion threshold or reader changes.",
+ "criteria_moved": [
+  "S1-1",
+  "S1-5",
+  "S1-6",
+  "S1-7"
+ ],
+ "expected_answer": "Per criterion: instrument draft, comparator, threshold, reader, owner sign-off status.",
+ "acceptance_check": "Each instrument must be able to return NOT_MET on a constructed negative case.",
+ "stop_rule": "Stop when all seven criteria have an approved instrument.",
+ "spawns_toward": "LF07 baselines (value comparator), LF13 autonomy (reliance), LF18 organism contribution.",
+ "questions": [
+  {
+   "id": "LF11.01",
+   "role": "Seed (open)",
+   "text": "For each Stage-1 criterion, what observation would convince an independent sceptic it has been met — and are we set up to make that observation?"
+  },
+  {
+   "id": "LF11.02",
+   "role": "Alternate framing",
+   "text": "If Stage-1 were declared met tomorrow, which criterion would you trust least, and why?"
+  },
+  {
+   "id": "LF11.03",
+   "role": "Alternate framing",
+   "text": "Are the seven criteria measuring value to you, or measuring activity?"
+  },
+  {
+   "id": "LF11.04",
+   "role": "Probe (open)",
+   "text": "What is the principal value proposition in one measurable sentence, and what is it compared against?"
+  },
+  {
+   "id": "LF11.05",
+   "role": "Probe (open)",
+   "text": "What would \"reliance\" look like in practice — which decisions would you hand to Apex?"
+  },
+  {
+   "id": "LF11.06",
+   "role": "Probe (open)",
+   "text": "What full cost (compute, data, time, broker) must continuation economics cover?"
+  },
+  {
+   "id": "LF11.07",
+   "role": "Probe (open)",
+   "text": "How is an adaptation proposal scored — by adoption, by outcome, or both?"
+  },
+  {
+   "id": "LF11.08",
+   "role": "Probe (open)",
+   "text": "Could a criterion be met in a way you would not accept? If so, the definition needs tightening."
+  },
+  {
+   "id": "LF11.09",
+   "role": "Double-down (converge)",
+   "text": "For S1-1, S1-5, S1-6, S1-7: draft an instrument (what is measured, comparator, sample, threshold, reader) for owner approval; check the other three still measure what they claim."
+  }
+ ]
+}

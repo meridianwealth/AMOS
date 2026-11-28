@@ -1,0 +1,936 @@
+{
+ "note": "WRITTEN BEFORE ANY DATA WAS EXAMINED. This script reads no price series; execution is a separate act on a separate script, and this file is committed first.",
+ "retired_by": "R-CL575-1 (ledger addendum 1089)",
+ "specifications": [
+  {
+   "E10_exit": {
+    "basis": "spec: 'exploit BTC->ETH->alt lead-lag propagation'. Entry is a BTC move of 5% over 10 bars; the traded leg is ETH. STATED GAP: the spec names a THREE-LINK chain (BTC->ETH->alt) and this tests ONE HOP. The propagation itself is not tested.",
+    "precedence": "CONVENTION",
+    "value": "the rule's own exit condition"
+   },
+   "E11_horizon": {
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does",
+    "precedence": "CONVENTION",
+    "value": "none \u2014 the exit is conditional"
+   },
+   "E12_warmup": {
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition",
+    "precedence": "A_PRIORI",
+    "value": "the longest period in E9/E10, plus 252 bars"
+   },
+   "E13_sizing": {
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade",
+    "precedence": "A_PRIORI",
+    "value": "full, single position"
+   },
+   "E14_benchmark": {
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator",
+    "precedence": "A_PRIORI",
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset"
+   },
+   "E15_candidate_and_sweep": {
+    "basis": "spec: 'exploit BTC->ETH->alt lead-lag propagation'. Entry is a BTC move of 5% over 10 bars; the traded leg is ETH. STATED GAP: the spec names a THREE-LINK chain (BTC->ETH->alt) and this tests ONE HOP. The propagation itself is not tested.",
+    "precedence": "SPEC",
+    "value": {
+     "candidate": {
+      "N": 10,
+      "leader": "BTC-USD",
+      "threshold": 0.05
+     },
+     "sweep": {}
+    }
+   },
+   "E9_entry": {
+    "basis": "spec: 'exploit BTC->ETH->alt lead-lag propagation'. Entry is a BTC move of 5% over 10 bars; the traded leg is ETH. STATED GAP: the spec names a THREE-LINK chain (BTC->ETH->alt) and this tests ONE HOP. The propagation itself is not tested.",
+    "precedence": "SPEC",
+    "value": "lead_lag rule as implemented"
+   },
+   "E_INSTRUMENT": {
+    "basis": "spec: 'exploit BTC->ETH->alt lead-lag propagation'. Entry is a BTC move of 5% over 10 bars; the traded leg is ETH. STATED GAP: the spec names a THREE-LINK chain (BTC->ETH->alt) and this tests ONE HOP. The propagation itself is not tested.",
+    "precedence": "SPEC",
+    "value": [
+     "ETH-USD"
+    ]
+   },
+   "conviction": "0.22  [raw 0.270 \u00b7 fam n=19]",
+   "data_blocker": "",
+   "data_verdict": "RUNNABLE",
+   "family": "lead_lag",
+   "finished_2026_08_25": {
+    "ruling": "Hussain 2026-08-25 \u2014 fill stated-mechanism gaps as house CONVENTION, the way E15a already fills exits. The MECHANISM is the strategy's; the EXIT and any undefined trigger are ours and are recorded as such.",
+    "was": "SPEC_SILENT on the entry or exit",
+    "why": "spec: 'exploit BTC->ETH->alt lead-lag propagation'. Entry is a BTC move of 5% over 10 bars; the traded leg is ETH. STATED GAP: the spec names a THREE-LINK chain (BTC->ETH->alt) and this tests ONE HOP. The propagation itself is not tested."
+   },
+   "spec_text": "Lead-Lag (BTC/ETH/Alt): Exploit BTC->ETH->alt lead-lag propagation | Params: Lead-lag windows; trigger asset",
+   "stated_in_spec": {},
+   "strategy_id": "S147"
+  },
+  {
+   "E10_exit": {
+    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori)",
+    "precedence": "CONVENTION",
+    "value": "close <= SMA(N)"
+   },
+   "E11_horizon": {
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does",
+    "precedence": "CONVENTION",
+    "value": "none \u2014 the exit is conditional"
+   },
+   "E12_warmup": {
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition",
+    "precedence": "A_PRIORI",
+    "value": "the longest period in E9/E10, plus 252 bars"
+   },
+   "E13_sizing": {
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade",
+    "precedence": "A_PRIORI",
+    "value": "full, single position"
+   },
+   "E14_benchmark": {
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator",
+    "precedence": "A_PRIORI",
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset"
+   },
+   "E15_candidate_and_sweep": {
+    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori) \u2014 but the spec states {'entry_period': '200-day MA'}, which OVERRIDES the candidate's corresponding value",
+    "precedence": "SPEC",
+    "value": {
+     "candidate": {
+      "N": 200
+     },
+     "sweep": {
+      "N": [
+       50,
+       100,
+       150,
+       200,
+       250
+      ]
+     }
+    }
+   },
+   "E9_entry": {
+    "basis": "the strategy's own words; the convention supplies the FORM, the spec supplies the VALUE",
+    "precedence": "SPEC",
+    "value": "close > SMA(N) with the period the spec states: 200-day MA"
+   },
+   "E_INSTRUMENT": {
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such",
+    "precedence": "A_PRIORI_CLASS",
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ]
+   },
+   "conviction": "0.76  [raw 0.448 \u00b7 fam n=49]",
+   "data_blocker": "",
+   "data_verdict": "RUNNABLE",
+   "family": "ma_cross",
+   "spec_text": "MA-Cross / 200-Day Trend: 200-day MA cross / above-200dma trend filter and entry | Params: Price vs 200dma; cross trigger",
+   "stated_in_spec": {
+    "entry_period": "200-day MA"
+   },
+   "strategy_id": "S155"
+  },
+  {
+   "E10_exit": {
+    "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect",
+    "precedence": "CONVENTION",
+    "value": "monthly rebalance; out of the top K -> out"
+   },
+   "E11_horizon": {
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does",
+    "precedence": "CONVENTION",
+    "value": "none \u2014 the exit is conditional"
+   },
+   "E12_warmup": {
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition",
+    "precedence": "A_PRIORI",
+    "value": "the longest period in E9/E10, plus 252 bars"
+   },
+   "E13_sizing": {
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade",
+    "precedence": "A_PRIORI",
+    "value": "full, single position"
+   },
+   "E14_benchmark": {
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator",
+    "precedence": "A_PRIORI",
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset"
+   },
+   "E15_candidate_and_sweep": {
+    "basis": "spec: 'Buy on a 20-day high breakout'. It was in xs_momentum, a CROSS-SECTIONAL ranking rule, which needs a universe to rank and has no 20-day high in it at all.",
+    "precedence": "SPEC",
+    "value": {
+     "candidate": {
+      "M": 10,
+      "N": 20
+     },
+     "sweep": {
+      "M": [
+       10,
+       20,
+       40
+      ],
+      "N": [
+       20,
+       40,
+       55,
+       100
+      ]
+     }
+    }
+   },
+   "E9_entry": {
+    "basis": "the strategy's own words; the convention supplies the FORM, the spec supplies the VALUE",
+    "precedence": "SPEC",
+    "value": "rank on trailing return SKIPPING the most recent month; hold the top K with the period the spec states: 20D High"
+   },
+   "E_INSTRUMENT": {
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such",
+    "precedence": "A_PRIORI_CLASS",
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ]
+   },
+   "conviction": "0.65  [raw 0.434 \u00b7 fam n=49]",
+   "data_blocker": "",
+   "data_verdict": "RUNNABLE",
+   "family": "breakout",
+   "reclassified_2026_08_25": {
+    "from_family": "xs_momentum",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result.",
+    "to_family": "breakout",
+    "why": "spec: 'Buy on a 20-day high breakout'. It was in xs_momentum, a CROSS-SECTIONAL ranking rule, which needs a universe to rank and has no 20-day high in it at all."
+   },
+   "spec_text": "Momentum 20D High Break: Buy on a 20-day high breakout (short-term momentum) | Params: 20d high trigger; ATR stop",
+   "stated_in_spec": {
+    "entry_period": "20D High"
+   },
+   "strategy_id": "S167"
+  },
+  {
+   "E10_exit": {
+    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback",
+    "precedence": "CONVENTION",
+    "value": "trailing N-bar return <= 0"
+   },
+   "E11_horizon": {
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does",
+    "precedence": "CONVENTION",
+    "value": "none \u2014 the exit is conditional"
+   },
+   "E12_warmup": {
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition",
+    "precedence": "A_PRIORI",
+    "value": "the longest period in E9/E10, plus 252 bars"
+   },
+   "E13_sizing": {
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade",
+    "precedence": "A_PRIORI",
+    "value": "full, single position"
+   },
+   "E14_benchmark": {
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator",
+    "precedence": "A_PRIORI",
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset"
+   },
+   "E15_candidate_and_sweep": {
+    "basis": "spec: 'Momentum 20d high: 20-day-high momentum'. A 20-day HIGH is a Donchian breakout. It was in ts_momentum and run at N=252.",
+    "precedence": "SPEC",
+    "value": {
+     "candidate": {
+      "M": 10,
+      "N": 20
+     },
+     "sweep": {
+      "M": [
+       10,
+       20,
+       40
+      ],
+      "N": [
+       20,
+       40,
+       55,
+       100
+      ]
+     }
+    }
+   },
+   "E9_entry": {
+    "basis": "the strategy's own words; the convention supplies the FORM, the spec supplies the VALUE",
+    "precedence": "SPEC",
+    "value": "trailing N-bar return > 0 with the period the spec states: 20d high"
+   },
+   "E_INSTRUMENT": {
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such",
+    "precedence": "A_PRIORI_CLASS",
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ]
+   },
+   "conviction": "0.70  [raw 0.441 \u00b7 fam n=49]",
+   "data_blocker": "",
+   "data_verdict": "RUNNABLE",
+   "family": "breakout",
+   "reclassified_2026_08_25": {
+    "from_family": "ts_momentum",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result.",
+    "to_family": "breakout",
+    "why": "spec: 'Momentum 20d high: 20-day-high momentum'. A 20-day HIGH is a Donchian breakout. It was in ts_momentum and run at N=252."
+   },
+   "spec_text": "Momentum 20d high: 20-day-high momentum (dedup variant) | Params: 20d high",
+   "stated_in_spec": {
+    "entry_period": "20d high"
+   },
+   "strategy_id": "S168"
+  },
+  {
+   "E10_exit": {
+    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori)",
+    "precedence": "CONVENTION",
+    "value": "close <= SMA(N)"
+   },
+   "E11_horizon": {
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does",
+    "precedence": "CONVENTION",
+    "value": "none \u2014 the exit is conditional"
+   },
+   "E12_warmup": {
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition",
+    "precedence": "A_PRIORI",
+    "value": "the longest period in E9/E10, plus 252 bars"
+   },
+   "E13_sizing": {
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade",
+    "precedence": "A_PRIORI",
+    "value": "full, single position"
+   },
+   "E14_benchmark": {
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator",
+    "precedence": "A_PRIORI",
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset"
+   },
+   "E15_candidate_and_sweep": {
+    "basis": "spec: 'Fast MA cross 10/30 trend entry | SMA/EMA 10x30 cross'.",
+    "precedence": "SPEC",
+    "value": {
+     "candidate": {
+      "fast": 10,
+      "mode": "sma",
+      "slow": 30
+     },
+     "sweep": {
+      "fast": [
+       10,
+       20,
+       50,
+       9
+      ],
+      "mode": [
+       "sma",
+       "ema"
+      ],
+      "slow": [
+       30,
+       50,
+       200,
+       21
+      ]
+     }
+    }
+   },
+   "E9_entry": {
+    "basis": "the strategy's own words; the convention supplies the FORM, the spec supplies the VALUE",
+    "precedence": "SPEC",
+    "value": "close > SMA(N) with the period the spec states: EMA 10"
+   },
+   "E_INSTRUMENT": {
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such",
+    "precedence": "A_PRIORI_CLASS",
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ]
+   },
+   "conviction": "0.44  [raw 0.383 \u00b7 fam n=49]",
+   "data_blocker": "",
+   "data_verdict": "RUNNABLE",
+   "family": "ma_crossover",
+   "reclassified_2026_08_25": {
+    "from_family": "ma_cross",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result.",
+    "to_family": "ma_crossover",
+    "why": "spec: 'Fast MA cross 10/30 trend entry | SMA/EMA 10x30 cross'."
+   },
+   "spec_text": "Momentum MA cross 10/30: Fast MA cross 10/30 trend entry | Params: SMA/EMA 10x30 cross",
+   "stated_in_spec": {
+    "entry_period": "EMA 10"
+   },
+   "strategy_id": "S171"
+  },
+  {
+   "E10_exit": {
+    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori)",
+    "precedence": "CONVENTION",
+    "value": "close <= SMA(N)"
+   },
+   "E11_horizon": {
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does",
+    "precedence": "CONVENTION",
+    "value": "none \u2014 the exit is conditional"
+   },
+   "E12_warmup": {
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition",
+    "precedence": "A_PRIORI",
+    "value": "the longest period in E9/E10, plus 252 bars"
+   },
+   "E13_sizing": {
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade",
+    "precedence": "A_PRIORI",
+    "value": "full, single position"
+   },
+   "E14_benchmark": {
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator",
+    "precedence": "A_PRIORI",
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset"
+   },
+   "E15_candidate_and_sweep": {
+    "basis": "spec: 'Slow MA cross 50/200 (golden/death cross)'. Two moving averages crossing, not price against one.",
+    "precedence": "SPEC",
+    "value": {
+     "candidate": {
+      "fast": 50,
+      "mode": "sma",
+      "slow": 200
+     },
+     "sweep": {
+      "fast": [
+       10,
+       20,
+       50,
+       9
+      ],
+      "mode": [
+       "sma",
+       "ema"
+      ],
+      "slow": [
+       30,
+       50,
+       200,
+       21
+      ]
+     }
+    }
+   },
+   "E9_entry": {
+    "basis": "the strategy's own words; the convention supplies the FORM, the spec supplies the VALUE",
+    "precedence": "SPEC",
+    "value": "close > SMA(N) with the period the spec states: SMA 50"
+   },
+   "E_INSTRUMENT": {
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such",
+    "precedence": "A_PRIORI_CLASS",
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ]
+   },
+   "conviction": "0.58  [raw 0.427 \u00b7 fam n=49]",
+   "data_blocker": "",
+   "data_verdict": "RUNNABLE",
+   "family": "ma_crossover",
+   "reclassified_2026_08_25": {
+    "from_family": "ma_cross",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result.",
+    "to_family": "ma_crossover",
+    "why": "spec: 'Slow MA cross 50/200 (golden/death cross)'. Two moving averages crossing, not price against one."
+   },
+   "spec_text": "Momentum MA cross 50/200: Slow MA cross 50/200 (golden/death cross) trend entry | Params: SMA 50x200 cross",
+   "stated_in_spec": {
+    "entry_period": "SMA 50"
+   },
+   "strategy_id": "S172"
+  },
+  {
+   "E10_exit": {
+    "basis": "Wilder (1978), RSI 14-period default with 30/70 lines",
+    "precedence": "CONVENTION",
+    "value": "RSI(n) > upper"
+   },
+   "E11_horizon": {
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does",
+    "precedence": "CONVENTION",
+    "value": "none \u2014 the exit is conditional"
+   },
+   "E12_warmup": {
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition",
+    "precedence": "A_PRIORI",
+    "value": "the longest period in E9/E10, plus 252 bars"
+   },
+   "E13_sizing": {
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade",
+    "precedence": "A_PRIORI",
+    "value": "full, single position"
+   },
+   "E14_benchmark": {
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator",
+    "precedence": "A_PRIORI",
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset"
+   },
+   "E15_candidate_and_sweep": {
+    "basis": "Wilder (1978), RSI 14-period default with 30/70 lines \u2014 but the spec states {'rsi_period': 'RSI(14'}, which OVERRIDES the candidate's corresponding value",
+    "precedence": "SPEC",
+    "value": {
+     "candidate": {
+      "lower": 30,
+      "n": 14,
+      "upper": 70
+     },
+     "sweep": {
+      "bands": [
+       [
+        20,
+        80
+       ],
+       [
+        30,
+        70
+       ],
+       [
+        35,
+        65
+       ]
+      ],
+      "n": [
+       7,
+       14,
+       21
+      ]
+     }
+    }
+   },
+   "E9_entry": {
+    "basis": "the strategy's own words",
+    "precedence": "SPEC",
+    "value": "RSI(n) < lower with RSI(14"
+   },
+   "E_INSTRUMENT": {
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Crypto/Eq', so BTC-USD is the class default. A weaker claim than a named asset and stated as such",
+    "precedence": "A_PRIORI_CLASS",
+    "value": [
+     "BTC-USD"
+    ]
+   },
+   "conviction": "0.38  [raw 0.286 \u00b7 fam n=31]",
+   "data_blocker": "",
+   "data_verdict": "RUNNABLE",
+   "family": "rsi_reversion",
+   "spec_text": "RSI Mean Reversion: RSI oversold reversion (buy <30, exit toward mid) | Params: RSI(14); enter<30; exit 50/70 or N bars",
+   "stated_in_spec": {
+    "rsi_period": "RSI(14"
+   },
+   "strategy_id": "S199"
+  },
+  {
+   "E10_exit": {
+    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback",
+    "precedence": "CONVENTION",
+    "value": "trailing N-bar return <= 0"
+   },
+   "E11_horizon": {
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does",
+    "precedence": "CONVENTION",
+    "value": "none \u2014 the exit is conditional"
+   },
+   "E12_warmup": {
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition",
+    "precedence": "A_PRIORI",
+    "value": "the longest period in E9/E10, plus 252 bars"
+   },
+   "E13_sizing": {
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade",
+    "precedence": "A_PRIORI",
+    "value": "full, single position"
+   },
+   "E14_benchmark": {
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator",
+    "precedence": "A_PRIORI",
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset"
+   },
+   "E15_candidate_and_sweep": {
+    "basis": "spec: 'Hold SPY only when above its 200dma (trend filter)'. That is price-versus-average, which is what ma_cross implements. It was in ts_momentum, a TRAILING-RETURN rule, and was run at N=252 \u2014 a lookback it never mentions.",
+    "precedence": "SPEC",
+    "value": {
+     "candidate": {
+      "N": 200
+     },
+     "sweep": {
+      "N": [
+       50,
+       100,
+       150,
+       200,
+       250
+      ]
+     }
+    }
+   },
+   "E9_entry": {
+    "basis": "the strategy's own words; the convention supplies the FORM, the spec supplies the VALUE",
+    "precedence": "SPEC",
+    "value": "trailing N-bar return > 0 with the period the spec states: 200dma"
+   },
+   "E_INSTRUMENT": {
+    "basis": "the spec names a specific asset (matched '\\\\bs&p 500\\\\b|\\\\bspy\\\\b|us large.?cap'); SPY is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)",
+    "precedence": "A_PRIORI_SPECIFIC",
+    "value": [
+     "SPY"
+    ]
+   },
+   "conviction": "0.76  [raw 0.448 \u00b7 fam n=49]",
+   "data_blocker": "",
+   "data_verdict": "RUNNABLE",
+   "family": "ma_cross",
+   "reclassified_2026_08_25": {
+    "from_family": "ts_momentum",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result.",
+    "to_family": "ma_cross",
+    "why": "spec: 'Hold SPY only when above its 200dma (trend filter)'. That is price-versus-average, which is what ma_cross implements. It was in ts_momentum, a TRAILING-RETURN rule, and was run at N=252 \u2014 a lookback it never mentions."
+   },
+   "spec_text": "SPY trend 200dma: Hold SPY only when above its 200dma (trend filter strategy) | Params: SPY vs 200dma",
+   "stated_in_spec": {
+    "entry_period": "200dma"
+   },
+   "strategy_id": "S211"
+  },
+  {
+   "E10_exit": {
+    "basis": "Wilder (1978), RSI 14-period default with 30/70 lines",
+    "precedence": "CONVENTION",
+    "value": "RSI(n) > upper"
+   },
+   "E11_horizon": {
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does",
+    "precedence": "CONVENTION",
+    "value": "none \u2014 the exit is conditional"
+   },
+   "E12_warmup": {
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition",
+    "precedence": "A_PRIORI",
+    "value": "the longest period in E9/E10, plus 252 bars"
+   },
+   "E13_sizing": {
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade",
+    "precedence": "A_PRIORI",
+    "value": "full, single position"
+   },
+   "E14_benchmark": {
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator",
+    "precedence": "A_PRIORI",
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset"
+   },
+   "E15_candidate_and_sweep": {
+    "basis": "spec: 'Stochastic-RSI oversold cross | StochRSI(14)'. StochRSI rescales RSI against its own recent range and spans 0-1 by construction; plain RSI rarely reaches its extremes. A 30/70 band and a 0.2/0.8 band are not the same threshold in different units.",
+    "precedence": "SPEC",
+    "value": {
+     "candidate": {
+      "lower": 0.2,
+      "n": 14,
+      "upper": 0.8
+     },
+     "sweep": {
+      "lower": [
+       0.2,
+       0.1
+      ],
+      "n": [
+       14,
+       21
+      ],
+      "upper": [
+       0.8,
+       0.9
+      ]
+     }
+    }
+   },
+   "E9_entry": {
+    "basis": "the strategy's own words",
+    "precedence": "SPEC",
+    "value": "RSI(n) < lower with RSI(14"
+   },
+   "E_INSTRUMENT": {
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such",
+    "precedence": "A_PRIORI_CLASS",
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ]
+   },
+   "conviction": "0.90  [raw 0.406 \u00b7 fam n=31]",
+   "data_blocker": "",
+   "data_verdict": "RUNNABLE",
+   "family": "stoch_rsi",
+   "reclassified_2026_08_25": {
+    "from_family": "rsi_reversion",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result.",
+    "to_family": "stoch_rsi",
+    "why": "spec: 'Stochastic-RSI oversold cross | StochRSI(14)'. StochRSI rescales RSI against its own recent range and spans 0-1 by construction; plain RSI rarely reaches its extremes. A 30/70 band and a 0.2/0.8 band are not the same threshold in different units."
+   },
+   "spec_text": "Stochastic RSI: Stochastic-RSI oversold cross in cyclical pullbacks | Params: StochRSI(14); oversold cross-up",
+   "stated_in_spec": {
+    "rsi_period": "RSI(14"
+   },
+   "strategy_id": "S226"
+  },
+  {
+   "E10_exit": {
+    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori)",
+    "precedence": "CONVENTION",
+    "value": "close <= SMA(N)"
+   },
+   "E11_horizon": {
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does",
+    "precedence": "CONVENTION",
+    "value": "none \u2014 the exit is conditional"
+   },
+   "E12_warmup": {
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition",
+    "precedence": "A_PRIORI",
+    "value": "the longest period in E9/E10, plus 252 bars"
+   },
+   "E13_sizing": {
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade",
+    "precedence": "A_PRIORI",
+    "value": "full, single position"
+   },
+   "E14_benchmark": {
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator",
+    "precedence": "A_PRIORI",
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset"
+   },
+   "E15_candidate_and_sweep": {
+    "basis": "spec: 'Triple-EMA alignment confirms trend | EMA 9/21/55'. **THE 55 IS NOT CARRIED.** The grid sweeps pairs, so this runs as the 9/21 leg of a three-line rule and is a WEAKER test than the spec describes. Stated rather than silently approximated.",
+    "precedence": "SPEC",
+    "value": {
+     "candidate": {
+      "fast": 9,
+      "mode": "ema",
+      "slow": 21
+     },
+     "sweep": {
+      "fast": [
+       10,
+       20,
+       50,
+       9
+      ],
+      "mode": [
+       "sma",
+       "ema"
+      ],
+      "slow": [
+       30,
+       50,
+       200,
+       21
+      ]
+     }
+    }
+   },
+   "E9_entry": {
+    "basis": "the strategy's own words; the convention supplies the FORM, the spec supplies the VALUE",
+    "precedence": "SPEC",
+    "value": "close > SMA(N) with the period the spec states: EMA 9"
+   },
+   "E_INSTRUMENT": {
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such",
+    "precedence": "A_PRIORI_CLASS",
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ]
+   },
+   "conviction": "0.52  [raw 0.410 \u00b7 fam n=49]",
+   "data_blocker": "",
+   "data_verdict": "RUNNABLE",
+   "family": "ma_crossover",
+   "reclassified_2026_08_25": {
+    "from_family": "ma_cross",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result.",
+    "to_family": "ma_crossover",
+    "why": "spec: 'Triple-EMA alignment confirms trend | EMA 9/21/55'. **THE 55 IS NOT CARRIED.** The grid sweeps pairs, so this runs as the 9/21 leg of a three-line rule and is a WEAKER test than the spec describes. Stated rather than silently approximated."
+   },
+   "spec_text": "Triple-EMA Trend: Triple-EMA alignment confirms trend; enter long | Params: EMA 9/21/55 alignment",
+   "stated_in_spec": {
+    "entry_period": "EMA 9"
+   },
+   "strategy_id": "S242"
+  },
+  {
+   "E10_exit": {
+    "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10",
+    "precedence": "CONVENTION",
+    "value": "close <= lowest close of the prior M bars"
+   },
+   "E11_horizon": {
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does",
+    "precedence": "CONVENTION",
+    "value": "none \u2014 the exit is conditional"
+   },
+   "E12_warmup": {
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition",
+    "precedence": "A_PRIORI",
+    "value": "the longest period in E9/E10, plus 252 bars"
+   },
+   "E13_sizing": {
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade",
+    "precedence": "A_PRIORI",
+    "value": "full, single position"
+   },
+   "E14_benchmark": {
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator",
+    "precedence": "A_PRIORI",
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset"
+   },
+   "E15_candidate_and_sweep": {
+    "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10",
+    "precedence": "CONVENTION",
+    "value": {
+     "candidate": {
+      "M": 10,
+      "N": 20
+     },
+     "sweep": {
+      "M": [
+       10,
+       20,
+       40
+      ],
+      "N": [
+       20,
+       40,
+       55,
+       100
+      ]
+     }
+    }
+   },
+   "E9_entry": {
+    "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10",
+    "precedence": "CONVENTION",
+    "value": "close >= highest close of the prior N bars"
+   },
+   "E_INSTRUMENT": {
+    "basis": "NOT A RATIO \u2014 volume-profile point-of-control is a MICROSTRUCTURE construct built from intraday volume at price. Needs both an instrument and intraday data; neither is given.",
+    "precedence": "SPEC_SILENT",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    },
+    "value": null
+   },
+   "blocker_group_2026_08_25": "DATA",
+   "conviction": "0.98  [raw 0.543 \u00b7 fam n=49]",
+   "data_blocker": "INTRADAY volume at price, to locate the point of control.",
+   "data_verdict": "BLOCKED_DATA",
+   "family": "breakout",
+   "spec_text": "Volume Profile Point of Control Break: Volume-profile POC break signals value migration / breakout | Params: POC level; breakout buffer",
+   "stated_in_spec": {},
+   "strategy_id": "S256",
+   "superseded_blocker_2026_08_25": {
+    "was": "intraday",
+    "why": "re-derived from the strategy's own words against the 39 tickers loadable after the 2026-08-25 fetch. The previous label named data the strategy does not read, which is what a purchasing decision would have been made on."
+   }
+  },
+  {
+   "E10_exit": {
+    "basis": "spec: 'flag seller exhaustion when price prints new local lows on FALLING volatility'. The mechanism is a DIVERGENCE between price and volatility, which no implemented rule expressed. Instrument moved off VXX \u2014 the strategy trades the exhausted asset, not volatility itself.",
+    "precedence": "CONVENTION",
+    "value": "the rule's own exit condition"
+   },
+   "E11_horizon": {
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does",
+    "precedence": "CONVENTION",
+    "value": "none \u2014 the exit is conditional"
+   },
+   "E12_warmup": {
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition",
+    "precedence": "A_PRIORI",
+    "value": "the longest period in E9/E10, plus 252 bars"
+   },
+   "E13_sizing": {
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade",
+    "precedence": "A_PRIORI",
+    "value": "full, single position"
+   },
+   "E14_benchmark": {
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator",
+    "precedence": "A_PRIORI",
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset"
+   },
+   "E15_candidate_and_sweep": {
+    "basis": "spec: 'flag seller exhaustion when price prints new local lows on FALLING volatility'. The mechanism is a DIVERGENCE between price and volatility, which no implemented rule expressed. Instrument moved off VXX \u2014 the strategy trades the exhausted asset, not volatility itself.",
+    "precedence": "SPEC",
+    "value": {
+     "candidate": {
+      "N": 20,
+      "vol_window": 21
+     },
+     "sweep": {}
+    }
+   },
+   "E9_entry": {
+    "basis": "spec: 'flag seller exhaustion when price prints new local lows on FALLING volatility'. The mechanism is a DIVERGENCE between price and volatility, which no implemented rule expressed. Instrument moved off VXX \u2014 the strategy trades the exhausted asset, not volatility itself.",
+    "precedence": "SPEC",
+    "value": "divergence rule as implemented"
+   },
+   "E_INSTRUMENT": {
+    "basis": "spec: 'flag seller exhaustion when price prints new local lows on FALLING volatility'. The mechanism is a DIVERGENCE between price and volatility, which no implemented rule expressed. Instrument moved off VXX \u2014 the strategy trades the exhausted asset, not volatility itself.",
+    "precedence": "SPEC",
+    "value": [
+     "SPY"
+    ]
+   },
+   "conviction": "0.57  [raw 0.301 \u00b7 fam n=31]",
+   "data_blocker": "",
+   "data_verdict": "RUNNABLE",
+   "family": "divergence",
+   "finished_2026_08_25": {
+    "ruling": "Hussain 2026-08-25 \u2014 fill stated-mechanism gaps as house CONVENTION, the way E15a already fills exits. The MECHANISM is the strategy's; the EXIT and any undefined trigger are ours and are recorded as such.",
+    "was": "SPEC_SILENT on the entry or exit",
+    "why": "spec: 'flag seller exhaustion when price prints new local lows on FALLING volatility'. The mechanism is a DIVERGENCE between price and volatility, which no implemented rule expressed. Instrument moved off VXX \u2014 the strategy trades the exhausted asset, not volatility itself."
+   },
+   "spec_text": "Volatility-Price Divergence Reversion: flag seller exhaustion when price prints new local lows on diminishing volume; open a spot reversion position | Params: lookback for lows; volume-decline threshold",
+   "stated_in_spec": {},
+   "strategy_id": "S266"
+  }
+ ],
+ "why": "the specifications these tests pin, kept for the tests only; nothing outside tests/ reads this file"
+}

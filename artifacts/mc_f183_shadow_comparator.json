@@ -1,0 +1,606 @@
+{
+ "R24": {
+  "green": [
+   "the chosen comparator: precision >= a's + MATERIAL in measured AND depleting, and >= a's - NO_LOSS in aligned (the coverage twin)"
+  ],
+  "red": [
+   "a (raw hit yield, live) in the measured world: precision below c's -> the plant"
+  ],
+  "same_path": "every comparator reads the identical world draws (hits and passes pre-drawn per patch per attempt)",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the run day's ordinal (date.toordinal())"
+  }
+ },
+ "constants": {
+  "ATTEMPTS": 6,
+  "CLASSES": {
+   "commodity": [
+    4,
+    0.685,
+    0.001
+   ],
+   "crypto": [
+    4,
+    0.882,
+    0.0004
+   ],
+   "equity": [
+    20,
+    0.606,
+    0.0029
+   ],
+   "forex": [
+    2,
+    0.744,
+    0.0049
+   ]
+  },
+  "DEPL_TRUE": 300.0,
+  "HISTORY": [
+   10,
+   2000
+  ],
+  "H_CONC": 20.0,
+  "K": 8,
+  "MARGIN": 0.2,
+  "MATERIAL": 0.05,
+  "N0": 500.0,
+  "NO_LOSS": 0.02,
+  "PROB": 0.8,
+  "SIGMA": 1.0,
+  "T": 90
+ },
+ "gate": "mc_f183_shadow_comparator",
+ "qualifying": [],
+ "result": "RED",
+ "run_on": "2026-11-16",
+ "seeds": [
+  7,
+  11,
+  739936
+ ],
+ "shipped_path": {
+  "mismatches": 0,
+  "ticks": 1620
+ },
+ "summary": {
+  "aligned|11|a": {
+   "challenges": 5400,
+   "drained_share": 0.4322,
+   "passes": 1353,
+   "precision": 0.9916,
+   "promotions": 1305,
+   "recall": 0.6996,
+   "value_over_oracle": 0.47726,
+   "worlds": 60
+  },
+  "aligned|11|b": {
+   "challenges": 5400,
+   "drained_share": 0.003,
+   "passes": 1330,
+   "precision": 0.994,
+   "promotions": 335,
+   "recall": 0.164,
+   "value_over_oracle": 0.47367,
+   "worlds": 60
+  },
+  "aligned|11|c": {
+   "challenges": 5400,
+   "drained_share": 0.3824,
+   "passes": 1352,
+   "precision": 0.7996,
+   "promotions": 1522,
+   "recall": 0.6197,
+   "value_over_oracle": 0.47782,
+   "worlds": 60
+  },
+  "aligned|11|d": {
+   "challenges": 5400,
+   "drained_share": 0.4452,
+   "passes": 1349,
+   "precision": 0.8667,
+   "promotions": 930,
+   "recall": 0.4042,
+   "value_over_oracle": 0.47886,
+   "worlds": 60
+  },
+  "aligned|11|e": {
+   "challenges": 5400,
+   "drained_share": 0.4041,
+   "passes": 1346,
+   "precision": 0.8732,
+   "promotions": 1569,
+   "recall": 0.6948,
+   "value_over_oracle": 0.4769,
+   "worlds": 60
+  },
+  "aligned|739936|a": {
+   "challenges": 5400,
+   "drained_share": 0.3918,
+   "passes": 1260,
+   "precision": 0.9961,
+   "promotions": 1266,
+   "recall": 0.6731,
+   "value_over_oracle": 0.47071,
+   "worlds": 60
+  },
+  "aligned|739936|b": {
+   "challenges": 5400,
+   "drained_share": 0.0087,
+   "passes": 1250,
+   "precision": 0.9971,
+   "promotions": 345,
+   "recall": 0.1739,
+   "value_over_oracle": 0.46821,
+   "worlds": 60
+  },
+  "aligned|739936|c": {
+   "challenges": 5400,
+   "drained_share": 0.3479,
+   "passes": 1254,
+   "precision": 0.7923,
+   "promotions": 1584,
+   "recall": 0.6151,
+   "value_over_oracle": 0.47081,
+   "worlds": 60
+  },
+  "aligned|739936|d": {
+   "challenges": 5400,
+   "drained_share": 0.3965,
+   "passes": 1253,
+   "precision": 0.8664,
+   "promotions": 913,
+   "recall": 0.4028,
+   "value_over_oracle": 0.47192,
+   "worlds": 60
+  },
+  "aligned|739936|e": {
+   "challenges": 5400,
+   "drained_share": 0.3812,
+   "passes": 1255,
+   "precision": 0.9022,
+   "promotions": 1524,
+   "recall": 0.7025,
+   "value_over_oracle": 0.4709,
+   "worlds": 60
+  },
+  "aligned|7|a": {
+   "challenges": 5400,
+   "drained_share": 0.388,
+   "passes": 1383,
+   "precision": 0.99,
+   "promotions": 1201,
+   "recall": 0.6917,
+   "value_over_oracle": 0.49356,
+   "worlds": 60
+  },
+  "aligned|7|b": {
+   "challenges": 5400,
+   "drained_share": 0.0,
+   "passes": 1377,
+   "precision": 0.9968,
+   "promotions": 311,
+   "recall": 0.1565,
+   "value_over_oracle": 0.49208,
+   "worlds": 60
+  },
+  "aligned|7|c": {
+   "challenges": 5400,
+   "drained_share": 0.3759,
+   "passes": 1386,
+   "precision": 0.786,
+   "promotions": 1575,
+   "recall": 0.656,
+   "value_over_oracle": 0.49412,
+   "worlds": 60
+  },
+  "aligned|7|d": {
+   "challenges": 5400,
+   "drained_share": 0.4095,
+   "passes": 1393,
+   "precision": 0.8444,
+   "promotions": 945,
+   "recall": 0.4295,
+   "value_over_oracle": 0.49497,
+   "worlds": 60
+  },
+  "aligned|7|e": {
+   "challenges": 5400,
+   "drained_share": 0.4025,
+   "passes": 1386,
+   "precision": 0.8728,
+   "promotions": 1446,
+   "recall": 0.6931,
+   "value_over_oracle": 0.49357,
+   "worlds": 60
+  },
+  "depleting|11|a": {
+   "challenges": 5400,
+   "drained_share": 0.4078,
+   "passes": 636,
+   "precision": 0.2273,
+   "promotions": 1236,
+   "recall": 0.1062,
+   "value_over_oracle": 0.475,
+   "worlds": 60
+  },
+  "depleting|11|b": {
+   "challenges": 5400,
+   "drained_share": 0.0,
+   "passes": 642,
+   "precision": 0.2228,
+   "promotions": 184,
+   "recall": 0.0191,
+   "value_over_oracle": 0.47947,
+   "worlds": 60
+  },
+  "depleting|11|c": {
+   "challenges": 5400,
+   "drained_share": 0.348,
+   "passes": 637,
+   "precision": 0.7501,
+   "promotions": 1773,
+   "recall": 0.6531,
+   "value_over_oracle": 0.47917,
+   "worlds": 60
+  },
+  "depleting|11|d": {
+   "challenges": 5400,
+   "drained_share": 0.3819,
+   "passes": 641,
+   "precision": 0.8829,
+   "promotions": 948,
+   "recall": 0.413,
+   "value_over_oracle": 0.48027,
+   "worlds": 60
+  },
+  "depleting|11|e": {
+   "challenges": 5400,
+   "drained_share": 0.3989,
+   "passes": 637,
+   "precision": 0.6149,
+   "promotions": 1667,
+   "recall": 0.4698,
+   "value_over_oracle": 0.4761,
+   "worlds": 60
+  },
+  "depleting|739936|a": {
+   "challenges": 5400,
+   "drained_share": 0.3998,
+   "passes": 652,
+   "precision": 0.2047,
+   "promotions": 1158,
+   "recall": 0.0905,
+   "value_over_oracle": 0.44591,
+   "worlds": 60
+  },
+  "depleting|739936|b": {
+   "challenges": 5400,
+   "drained_share": 0.0,
+   "passes": 654,
+   "precision": 0.2424,
+   "promotions": 165,
+   "recall": 0.018,
+   "value_over_oracle": 0.44962,
+   "worlds": 60
+  },
+  "depleting|739936|c": {
+   "challenges": 5400,
+   "drained_share": 0.3337,
+   "passes": 662,
+   "precision": 0.7608,
+   "promotions": 1831,
+   "recall": 0.668,
+   "value_over_oracle": 0.4503,
+   "worlds": 60
+  },
+  "depleting|739936|d": {
+   "challenges": 5400,
+   "drained_share": 0.3679,
+   "passes": 658,
+   "precision": 0.8689,
+   "promotions": 984,
+   "recall": 0.4266,
+   "value_over_oracle": 0.45092,
+   "worlds": 60
+  },
+  "depleting|739936|e": {
+   "challenges": 5400,
+   "drained_share": 0.3755,
+   "passes": 656,
+   "precision": 0.6277,
+   "promotions": 1566,
+   "recall": 0.4477,
+   "value_over_oracle": 0.44725,
+   "worlds": 60
+  },
+  "depleting|7|a": {
+   "challenges": 5400,
+   "drained_share": 0.4182,
+   "passes": 580,
+   "precision": 0.2147,
+   "promotions": 1253,
+   "recall": 0.1072,
+   "value_over_oracle": 0.45839,
+   "worlds": 60
+  },
+  "depleting|7|b": {
+   "challenges": 5400,
+   "drained_share": 0.0051,
+   "passes": 588,
+   "precision": 0.2704,
+   "promotions": 196,
+   "recall": 0.0242,
+   "value_over_oracle": 0.46354,
+   "worlds": 60
+  },
+  "depleting|7|c": {
+   "challenges": 5400,
+   "drained_share": 0.3535,
+   "passes": 586,
+   "precision": 0.7303,
+   "promotions": 1717,
+   "recall": 0.648,
+   "value_over_oracle": 0.46443,
+   "worlds": 60
+  },
+  "depleting|7|d": {
+   "challenges": 5400,
+   "drained_share": 0.3498,
+   "passes": 587,
+   "precision": 0.8313,
+   "promotions": 972,
+   "recall": 0.4166,
+   "value_over_oracle": 0.46535,
+   "worlds": 60
+  },
+  "depleting|7|e": {
+   "challenges": 5400,
+   "drained_share": 0.4039,
+   "passes": 585,
+   "precision": 0.6062,
+   "promotions": 1577,
+   "recall": 0.4364,
+   "value_over_oracle": 0.46079,
+   "worlds": 60
+  },
+  "measured|11|a": {
+   "challenges": 5400,
+   "drained_share": 0.3844,
+   "passes": 1048,
+   "precision": 0.3057,
+   "promotions": 1220,
+   "recall": 0.1237,
+   "value_over_oracle": 0.38385,
+   "worlds": 60
+  },
+  "measured|11|b": {
+   "challenges": 5400,
+   "drained_share": 0.0,
+   "passes": 1049,
+   "precision": 0.2912,
+   "promotions": 182,
+   "recall": 0.0195,
+   "value_over_oracle": 0.38554,
+   "worlds": 60
+  },
+  "measured|11|c": {
+   "challenges": 5400,
+   "drained_share": 0.4117,
+   "passes": 1072,
+   "precision": 0.8218,
+   "promotions": 1773,
+   "recall": 0.6362,
+   "value_over_oracle": 0.39011,
+   "worlds": 60
+  },
+  "measured|11|d": {
+   "challenges": 5400,
+   "drained_share": 0.4466,
+   "passes": 1065,
+   "precision": 0.8996,
+   "promotions": 1115,
+   "recall": 0.4338,
+   "value_over_oracle": 0.38968,
+   "worlds": 60
+  },
+  "measured|11|e": {
+   "challenges": 5400,
+   "drained_share": 0.3912,
+   "passes": 1054,
+   "precision": 0.7066,
+   "promotions": 1544,
+   "recall": 0.4359,
+   "value_over_oracle": 0.38653,
+   "worlds": 60
+  },
+  "measured|739936|a": {
+   "challenges": 5400,
+   "drained_share": 0.4492,
+   "passes": 1029,
+   "precision": 0.2983,
+   "promotions": 1180,
+   "recall": 0.1221,
+   "value_over_oracle": 0.3747,
+   "worlds": 60
+  },
+  "measured|739936|b": {
+   "challenges": 5400,
+   "drained_share": 0.0,
+   "passes": 1033,
+   "precision": 0.2994,
+   "promotions": 177,
+   "recall": 0.0193,
+   "value_over_oracle": 0.37674,
+   "worlds": 60
+  },
+  "measured|739936|c": {
+   "challenges": 5400,
+   "drained_share": 0.3872,
+   "passes": 1052,
+   "precision": 0.8269,
+   "promotions": 1831,
+   "recall": 0.6565,
+   "value_over_oracle": 0.38227,
+   "worlds": 60
+  },
+  "measured|739936|d": {
+   "challenges": 5400,
+   "drained_share": 0.4318,
+   "passes": 1050,
+   "precision": 0.8983,
+   "promotions": 1209,
+   "recall": 0.4717,
+   "value_over_oracle": 0.3821,
+   "worlds": 60
+  },
+  "measured|739936|e": {
+   "challenges": 5400,
+   "drained_share": 0.4029,
+   "passes": 1034,
+   "precision": 0.689,
+   "promotions": 1643,
+   "recall": 0.4587,
+   "value_over_oracle": 0.37772,
+   "worlds": 60
+  },
+  "measured|7|a": {
+   "challenges": 5400,
+   "drained_share": 0.4197,
+   "passes": 963,
+   "precision": 0.2873,
+   "promotions": 1239,
+   "recall": 0.1186,
+   "value_over_oracle": 0.38825,
+   "worlds": 60
+  },
+  "measured|7|b": {
+   "challenges": 5400,
+   "drained_share": 0.0,
+   "passes": 965,
+   "precision": 0.2824,
+   "promotions": 170,
+   "recall": 0.0175,
+   "value_over_oracle": 0.39069,
+   "worlds": 60
+  },
+  "measured|7|c": {
+   "challenges": 5400,
+   "drained_share": 0.3459,
+   "passes": 977,
+   "precision": 0.8046,
+   "promotions": 1781,
+   "recall": 0.6389,
+   "value_over_oracle": 0.39404,
+   "worlds": 60
+  },
+  "measured|7|d": {
+   "challenges": 5400,
+   "drained_share": 0.3812,
+   "passes": 978,
+   "precision": 0.8911,
+   "promotions": 1120,
+   "recall": 0.4351,
+   "value_over_oracle": 0.39441,
+   "worlds": 60
+  },
+  "measured|7|e": {
+   "challenges": 5400,
+   "drained_share": 0.3696,
+   "passes": 968,
+   "precision": 0.6751,
+   "promotions": 1588,
+   "recall": 0.4393,
+   "value_over_oracle": 0.39153,
+   "worlds": 60
+  }
+ },
+ "verdict": {
+  "11": {
+   "b": {
+    "aligned_loss": -0.0024,
+    "depleting_gain": -0.0045,
+    "measured_gain": -0.0145,
+    "passes_rule": false
+   },
+   "c": {
+    "aligned_loss": 0.192,
+    "depleting_gain": 0.5228,
+    "measured_gain": 0.5161,
+    "passes_rule": false
+   },
+   "d": {
+    "aligned_loss": 0.1249,
+    "depleting_gain": 0.6556,
+    "measured_gain": 0.5939,
+    "passes_rule": false
+   },
+   "e": {
+    "aligned_loss": 0.1184,
+    "depleting_gain": 0.3876,
+    "measured_gain": 0.4009,
+    "passes_rule": false
+   },
+   "plant_a_red": true
+  },
+  "7": {
+   "b": {
+    "aligned_loss": -0.0068,
+    "depleting_gain": 0.0557,
+    "measured_gain": -0.0049,
+    "passes_rule": false
+   },
+   "c": {
+    "aligned_loss": 0.204,
+    "depleting_gain": 0.5156,
+    "measured_gain": 0.5173,
+    "passes_rule": false
+   },
+   "d": {
+    "aligned_loss": 0.1456,
+    "depleting_gain": 0.6166,
+    "measured_gain": 0.6038,
+    "passes_rule": false
+   },
+   "e": {
+    "aligned_loss": 0.1172,
+    "depleting_gain": 0.3915,
+    "measured_gain": 0.3878,
+    "passes_rule": false
+   },
+   "plant_a_red": true
+  },
+  "739936": {
+   "b": {
+    "aligned_loss": -0.001,
+    "depleting_gain": 0.0377,
+    "measured_gain": 0.0011,
+    "passes_rule": false
+   },
+   "c": {
+    "aligned_loss": 0.2038,
+    "depleting_gain": 0.5561,
+    "measured_gain": 0.5286,
+    "passes_rule": false
+   },
+   "d": {
+    "aligned_loss": 0.1297,
+    "depleting_gain": 0.6642,
+    "measured_gain": 0.6,
+    "passes_rule": false
+   },
+   "e": {
+    "aligned_loss": 0.0939,
+    "depleting_gain": 0.423,
+    "measured_gain": 0.3907,
+    "passes_rule": false
+   },
+   "plant_a_red": true
+  }
+ },
+ "worlds_per_kind": 60
+}

@@ -1,0 +1,180 @@
+{
+ "after": {
+  "by_day": {
+   "2026-11-13": 35,
+   "2026-11-16": 32,
+   "2026-11-17": 33,
+   "2026-11-18": 33,
+   "2026-11-19": 14
+  },
+  "in_first_read": 35,
+  "m1_closes_with_first_outcome": 17,
+  "models": {
+   "claude-opus-5-5": 147
+  },
+  "n": 147,
+  "opus": 147,
+  "sessions_with_a_scored_close": 13
+ },
+ "before_models": {
+  "claude-fable-5-1": 2,
+  "claude-opus-5-5": 64
+ },
+ "drift": {
+  ".claude/settings.json": {
+   "commits": 2,
+   "first": "679fd0bb 2026-11-13T16:18:40Z Hussain's typed act (session amos-assistant committing): .claude/settings.json wires A1's coordinator hooks for amos-assistant onl",
+   "last": "63334c41 2026-11-16T11:29:51Z Hussain's typed act (session amos-assistant committing): .claude/settings.json gains a PostToolUse hook on Write|Edit running gove"
+  },
+  ".claude/skills/build-method": {
+   "commits": 0,
+   "first": null,
+   "last": null
+  },
+  "CLAUDE.md": {
+   "commits": 1,
+   "first": "a218b8cf 2026-11-16T11:31:22Z chore: install Apex question register (skill, CLAUDE.md dated note, coordinator playbook)",
+   "last": "a218b8cf 2026-11-16T11:31:22Z chore: install Apex question register (skill, CLAUDE.md dated note, coordinator playbook)"
+  },
+  "FIX_DRILL.md": {
+   "commits": 3,
+   "first": "3b1e0c61 2026-11-13T15:28:16Z CL-706, FIX_DRILL part (session A10, worktree wt-A10): a dated rule carrying Hussain's ruling \"RECOMMENDATION TAKEN\" (ledger 20690",
+   "last": "37a66f85 2026-11-16T18:13:38Z F140 CL-706 follow-up BUILT: focused adds the loop census when a changed path is in a loop's reach (session A9, worktree wt-A9)"
+  },
+  "tools/build_method.py": {
+   "commits": 1,
+   "first": "1490f7b5 2026-11-18T18:56:28Z CL-852 and CL-853 built (session A5, worktree wt-A5, F21).",
+   "last": "1490f7b5 2026-11-18T18:56:28Z CL-852 and CL-853 built (session A5, worktree wt-A5, F21)."
+  },
+  "tools/close_queue.py": {
+   "commits": 4,
+   "first": "bd42c7ad 2026-11-13T20:53:54Z F172 CL-692 BUILT (session A10, worktree wt-A10), as RULED by Hussain 2026-11-13 (\"A10's recommendation is accepted\", ledger note ",
+   "last": "58d1ca4e 2026-11-18T19:36:37Z F160 / CL-751, CL-822 BUILT (session A5, worktree wt-A5; research bc17b335)."
+  },
+  "tools/handoff_check.py": {
+   "commits": 1,
+   "first": "1490f7b5 2026-11-18T18:56:28Z CL-852 and CL-853 built (session A5, worktree wt-A5, F21).",
+   "last": "1490f7b5 2026-11-18T18:56:28Z CL-852 and CL-853 built (session A5, worktree wt-A5, F21)."
+  },
+  "tools/hooks": {
+   "commits": 4,
+   "first": "14353a35 2026-11-13T10:29:04Z F164 CL-679: the per-prompt pointer hook no longer fires on long peer messages or attaches unrelated notes (session A7, worktree w",
+   "last": "be6cfd10 2026-11-17T14:16:24Z F149 CL-763 FIXED (session A1, worktree wt-A1): the shell hook records a write form run by a role that may not run it. agent_roles"
+  },
+  "tools/log_fault.py": {
+   "commits": 1,
+   "first": "1490f7b5 2026-11-18T18:56:28Z CL-852 and CL-853 built (session A5, worktree wt-A5, F21).",
+   "last": "1490f7b5 2026-11-18T18:56:28Z CL-852 and CL-853 built (session A5, worktree wt-A5, F21)."
+  },
+  "tools/record_ruling.py": {
+   "commits": 2,
+   "first": "aeebc572 2026-11-13T16:07:25Z F35 CL-703 FIXED (session A9, worktree wt-A9; ledger addendum 1189): a ruling that holds a row's question to a named later occasio",
+   "last": "1490f7b5 2026-11-18T18:56:28Z CL-852 and CL-853 built (session A5, worktree wt-A5, F21)."
+  }
+ },
+ "floors": {
+  "m2_never_build_method": {
+   "floor_before_only": 0.16247247889198466,
+   "floor_pooled_with_placebo": 0.12472191289246472,
+   "mde_at_n_after": {
+    "1000000": 0.16247784039532473,
+    "147": 0.19557392016615674,
+    "270": 0.18124563800109988,
+    "42": 0.26053557891157186
+   },
+   "p_before": 0.3333333333333333
+  },
+  "m2_never_handoff_check": {
+   "floor_before_only": 0.16579536839827297,
+   "floor_pooled_with_placebo": 0.12727272727272726,
+   "mde_at_n_after": {
+    "1000000": 0.1658008395551575,
+    "147": 0.19957380083182838,
+    "270": 0.18495247643110121,
+    "42": 0.26586405636870214
+   },
+   "p_before": 0.36363636363636365
+  },
+  "m2_never_log_fault": {
+   "floor_before_only": 0.15839302085411214,
+   "floor_pooled_with_placebo": 0.12159031907720533,
+   "mde_at_n_after": {
+    "1000000": 0.15839824773755817,
+    "147": 0.19066333096322788,
+    "270": 0.17669481204081847,
+    "42": 0.25399389278238327
+   },
+   "p_before": 0.30303030303030304
+  },
+  "m2_never_record_ruling": {
+   "floor_before_only": 0.12844577259807538,
+   "floor_pooled_with_placebo": 0.09860132971832693,
+   "mde_at_n_after": {
+    "1000000": 0.1284500112386347,
+    "147": 0.15461475966324786,
+    "270": 0.1432872580134608,
+    "42": 0.20597146021777488
+   },
+   "p_before": 0.8333333333333334
+  }
+ },
+ "on": "2026-11-19",
+ "placebo_diff": {
+  "m1_first_close_passed": 0.5612403100775194,
+  "m2_never_build_method": -0.6666666666666667,
+  "m2_never_handoff_check": 0.34189723320158105,
+  "m2_never_log_fault": 0.12911725955204217,
+  "m2_never_record_ruling": 0.09420289855072472
+ },
+ "rates": {
+  "before": {
+   "m1_first_close_passed": {
+    "n": 43,
+    "rate": 0.5612403100775194
+   },
+   "m2_never_build_method": {
+    "n": 66,
+    "rate": 0.3333333333333333
+   },
+   "m2_never_handoff_check": {
+    "n": 66,
+    "rate": 0.36363636363636365
+   },
+   "m2_never_log_fault": {
+    "n": 66,
+    "rate": 0.30303030303030304
+   },
+   "m2_never_record_ruling": {
+    "n": 66,
+    "rate": 0.8333333333333334
+   }
+  },
+  "placebo_early": {
+   "m1_first_close_passed": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "m2_never_build_method": {
+    "n": 46,
+    "rate": 1.0
+   },
+   "m2_never_handoff_check": {
+    "n": 46,
+    "rate": 0.021739130434782608
+   },
+   "m2_never_log_fault": {
+    "n": 46,
+    "rate": 0.17391304347826086
+   },
+   "m2_never_record_ruling": {
+    "n": 46,
+    "rate": 0.7391304347826086
+   }
+  }
+ },
+ "windows": {
+  "after": 147,
+  "before": 66,
+  "placebo_early": 46
+ }
+}

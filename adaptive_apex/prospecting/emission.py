@@ -1,0 +1,554 @@
+"""One measurement-lane tick: screen on touch, sentinel, ledger, table.
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** Stage 0 built the ledger and the
+table; stage 1 built the graph, the gate and the sentinel. Nothing RUNS
+them: there is no act that takes a universe, routes every node through the
+ruled lookup order, computes L0 statistics on what may be looked at, writes
+every look to the fabric ledger at decision time, folds Hussain's pins and
+parks, and emits the shadow-mode targeting table. This module is that act.
+What the system does in its absence: five modules that each refuse
+correctly, and no targeting table.
+
+WHAT A TICK DOES, IN ORDER
+===========================
+1. Route every universe node through the screen-on-touch gate (fail is a
+   routing event; the loop continues).
+2. For nodes whose bucket allows statistics (approved AND pending — Q5:
+   sentinel on pending is allowed, hand-over is not), read the DISPOSABLE
+   CACHE ONLY. A node with no cached series is never silently skipped: it
+   gets an ACQUISITION_PROPOSAL row (P-R9's route) because a fetch is a
+   costed act and the envelope is not yet ruled (Q1 draft pending).
+3. Write one LOOK per sentinel reading to the fabric ledger, stage
+   "sentinel", cost vector alongside findings (cost_accounting). Cache
+   reads cost 0 data fetch; compute is unmetered this phase and SAYS SO in
+   the findings rather than claiming a measured zero.
+4. Fold the manual lane from the ledger (P-R29): the last PIN or PARK per
+   patch governs. Parked patches leave the table; pinned patches rank
+   first, reason shown.
+5. Emit the targeting table, mode="shadow" (Q3: the sole-source contract
+   needs the pre-registered comparison; this module cannot claim it).
+
+RANKING, DECLARED (R1): stage 2's attention index does not exist yet. The
+v1 order is pinned-first, then daily volatility descending — chosen a
+priori as the crudest attention proxy, named on every row's rank_basis so
+no reader mistakes it for the index.
+
+DETERMINISM: no clock; `on` (ISO date) threads through everything.
+"""
+
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+from typing import Callable, Mapping, Optional, Sequence, Tuple
+
+from adaptive_apex.compliance.crypto_screening import (
+    GROUP_A_SPOT_ROUTE,
+    GROUP_B_RESEARCH_ONLY,
+    RATIFIED_EXTENSION_2026_08_30,
+)
+from adaptive_apex.compliance.equity_screen import TABLE as EQUITY_TABLE
+from adaptive_apex.prospecting.budget_governor import EnvelopeBreach
+from adaptive_apex.prospecting.fabric_ledger import (
+    BUDGET_TYPES,
+    FabricEntry,
+    FabricEvent,
+    FabricLedger,
+)
+from adaptive_apex.prospecting.screening_gate import (
+    APPROVED,
+    PENDING,
+    ScreenOnTouchGate,
+)
+from adaptive_apex.prospecting.sentinel import SentinelReading, compute_sentinel
+from adaptive_apex.prospecting.targeting_table import (
+    TargetingRow,
+    TargetingTable,
+    save as save_table,
+)
+from adaptive_apex.prospecting.universe_graph import (
+    InstrumentNode,
+    UniverseSnapshot,
+)
+
+_ZERO_COST = {k: 0.0 for k in BUDGET_TYPES}
+
+#: A series provider: node -> [(iso_date, close), ...] or None when no data
+#: is available WITHOUT a costed act. The caller owns fetch decisions.
+SeriesProvider = Callable[[InstrumentNode], Optional[Sequence[Tuple[str, float]]]]
+
+
+def build_universe_v1(*, version: str, taken_on: str,
+                      hand_universe: Optional[Mapping] = None
+                      ) -> UniverseSnapshot:
+    """Current vendor scope: §8 crypto (Groups A and B — B enters the graph
+    and stalls at the gate, which is the ruled posture, not an exclusion)
+    plus the certified-equity v1 table.
+
+    ~~FX and commodities enter when their envelope slice is ruled~~ —
+    ENTERED 2026-09-09 (addendum 228, operator ruling): when
+    ``hand_universe`` (the operator's config/instrument_universe.yaml,
+    threaded in by the runner — never read implicitly here, the H40
+    lesson) carries ``commodities``/``forex`` classes, their instruments
+    join the graph. The twenty were screened and ratified at addenda
+    136-137; membership stays SINGLE-SOURCED in the hand file — this
+    builder copies nothing, it reads what the runner hands it."""
+    nodes = []
+    seen_instruments = set()
+    # Hand/discovered SINGLE EQUITIES beyond the certified table (the
+    # catalogue-discovery lane, addendum 231): they enter the graph and
+    # route through the equity screen; a discovered-aware screener
+    # resolves their certified-index notes, else they stall PENDING.
+    _table_syms = {row[0] for row in EQUITY_TABLE}
+    for spec in (hand_universe or {}).get("equities_singles", []):
+        sym = str(spec.get("symbol", ""))
+        if not sym or sym in seen_instruments or sym in _table_syms:
+            continue     # certified-table rows keep their own route below
+        seen_instruments.add(sym)
+        nodes.append(InstrumentNode(
+            instrument=sym, venue="ibkr", asset_class="equity",
+            market=str(spec.get("region", "US")),
+            segment=str(spec.get("sector", "unclassified")),
+            catalogue={"research_symbol": sym, "bar_sizes": ["1d"],
+                       "source": "eodhd"}))
+    for cls_key, asset_class in (("commodities", "commodity"),
+                                 ("forex", "forex")):
+        for spec in (hand_universe or {}).get(cls_key, []):
+            sym = str(spec.get("symbol", ""))
+            if not sym:
+                continue
+            if asset_class == "commodity":
+                segment = ("physical-etf" if sym.endswith(".US")
+                           else "spot-metals")
+            else:
+                segment = "majors"
+            nodes.append(InstrumentNode(
+                instrument=sym, venue="ibkr", asset_class=asset_class,
+                market="global", segment=segment,
+                catalogue={"research_symbol": sym, "bar_sizes": ["1d"],
+                           "source": "eodhd"}))
+    for asset in GROUP_A_SPOT_ROUTE + RATIFIED_EXTENSION_2026_08_30:
+        nodes.append(InstrumentNode(
+            instrument=f"{asset}-USD", venue="kraken", asset_class="crypto",
+            market="global", segment="spot-route",
+            catalogue={"research_symbol": f"{asset}-USD.CC",
+                       "bar_sizes": ["1d", "1h", "15m"],
+                       "source": "eodhd/binance-public"}))
+    # 2026-09-04 governance amendment: the screening board's PASS
+    # verdicts admit assets §8 does not name — the universe grows by
+    # board verdict, operator review queued, never awaited. Group A and
+    # the extension stay first; Group B's standing ruling is untouched.
+    from adaptive_apex.compliance.crypto_category_screen import (
+        CANDIDATES, CATEGORY_RULES)
+    ratified = set(GROUP_A_SPOT_ROUTE + RATIFIED_EXTENSION_2026_08_30
+                   + GROUP_B_RESEARCH_ONLY)
+    # 2026-09-08 operator ruling (addendum 216): only FAIL is barred.
+    # NEEDS_LOOKTHROUGH names enter the graph admitted-pending-lookthrough.
+    # Addendum 217 (same day): the STABLE carve-out was overruled — the
+    # operator ruled nothing may be left out of the universe on strategy
+    # grounds; stables enter like every other lookthrough, and if their
+    # cells never clear the gate, that is the gate's arithmetic speaking,
+    # not an exclusion.
+    for sym, cat, _rank in CANDIDATES:
+        verdict = CATEGORY_RULES[cat][0]
+        if sym in ratified or verdict == "FAIL":
+            continue
+        if verdict not in ("PASS", "NEEDS_LOOKTHROUGH"):
+            continue
+        segment = ("board-admitted" if verdict == "PASS"
+                   else "lookthrough-admitted")
+        # 2026-09-09 operator ruling (addendum 227): commodities enter
+        # the fabric as their own patch. The permitted commodity
+        # instruments are the AAOIFI No. 57 gold tokens (addendum 218);
+        # they keep asset_class "crypto" — their SCREENING route is the
+        # crypto category screen and must not silently change — and the
+        # commodity nature lives in the segment, so the fabric's patch
+        # machinery (ladder, coverage quota, focus) sees a commodities
+        # corner: crypto/global/commodity-gold. Further commodity
+        # admissions (silver tokens, allocated-metal ETCs) are new
+        # screen acts, never a reclassification here.
+        if cat == "GOLD_ALLOCATED":
+            segment = "commodity-gold"
+        nodes.append(InstrumentNode(
+            instrument=f"{sym}-USD", venue="kraken", asset_class="crypto",
+            market="global", segment=segment,
+            catalogue={"research_symbol": f"{sym}-USD.CC",
+                       "bar_sizes": ["1d", "1h", "15m"],
+                       "source": "eodhd/binance-public"}))
+    for asset in GROUP_B_RESEARCH_ONLY:
+        nodes.append(InstrumentNode(
+            instrument=f"{asset}-USD", venue="kraken", asset_class="crypto",
+            market="global", segment="research-only",
+            catalogue={"research_symbol": f"{asset}-USD.CC",
+                       "bar_sizes": ["1d", "1h", "15m"],
+                       "source": "eodhd/binance-public"}))
+    for row in EQUITY_TABLE:
+        ticker, region, sector = row[0], row[1], row[2]
+        nodes.append(InstrumentNode(
+            instrument=ticker, venue="ibkr", asset_class="equity",
+            market=region, segment=sector,
+            catalogue={"research_symbol": ticker, "bar_sizes": ["1d"],
+                       "source": "eodhd"}))
+    return UniverseSnapshot(version=version, taken_on=taken_on,
+                            all_nodes=tuple(nodes))
+
+
+def cache_only_series_provider(cache_dir) -> SeriesProvider:
+    """Reads `market_data`'s disposable cache and NOTHING else — no network,
+    no fetch cost. Absence returns None; the tick routes it to P-R9."""
+    cache = Path(cache_dir)
+
+    def provide(node: InstrumentNode):
+        symbol = str(node.catalogue.get("research_symbol") or node.instrument)
+        safe = symbol.replace("/", "-").replace(".", "_")
+        path = cache / f"{safe}_daily.csv"
+        if not path.exists():
+            return None
+        from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+        rows = list(csv.DictReader(read_shared_text(path, encoding="utf-8").splitlines()))
+        return [(r["date"], float(r["value"])) for r in rows]
+
+    return provide
+
+
+def governed_series_provider(cache_dir, *, governor, ledger, on,
+                             tick_id=None, fetch_fn=None) -> SeriesProvider:
+    """Cache first; on a miss, a GOVERNED fetch — envelope Q1 executed.
+
+    Q1 was ruled 2026-09-02 (addendum 166) and ratified verbatim by the
+    operator 2026-09-07: EODHD fetches meter against the 100,000
+    calls-PER-DAY line; Binance-public klines are uncapped at zero cost.
+    Metering is BY VENDOR, faithful to the ruling's own mechanism: daily
+    bars — crypto included — route via EODHD (get_daily) and cost one
+    call; only Binance kline paths are the zero-cost lane.
+
+    PER-DAY SEMANTICS: the envelope line's own unit is
+    eodhd_api_calls_per_day, so the fetch authorisation compares against
+    TODAY's ledgered spend (entries occurred_at == on), not lifetime —
+    the governor's lifetime spend_from_ledger stays untouched for the
+    lines whose units are lifetime quantities.
+
+    Every executed fetch is LEDGERED as a LOOK with stage
+    "acquisition_fetch" carrying its true cost vector, so
+    spend_from_ledger and the audit trail see it; a ceiling refusal is
+    ledgered once per (instrument, day) rather than silently absorbed.
+    ``fetch_fn`` is injectable for tests; production default is the data
+    layer's get_daily."""
+    cache_read = cache_only_series_provider(cache_dir)
+
+    def _fetch(node: InstrumentNode):
+        if fetch_fn is not None:
+            return fetch_fn(node)
+        from adaptive_apex.data_vendors.market_data import get_daily
+        sym = str(node.catalogue.get("research_symbol") or node.instrument)
+        # get_daily returns [(iso_date, close)] and writes the same
+        # {safe}_daily.csv the cache-only provider reads — one format,
+        # no translation (verified against market_data.py 2026-09-07).
+        return get_daily({"symbol": sym}, fetched_on=on, refresh=False)
+
+    import threading
+
+    # Entry ids key by TICK, not date (2026-09-08: a second same-day
+    # tick collided on the date-keyed ids — the ledger's own once-only
+    # rule catching this provider's first convention miss).
+    tick = tick_id or on
+
+    # THREAD DISCIPLINE: run_tick calls providers from a worker pool, and
+    # the parallel-tick contract is byte-identical ledgers across runs
+    # (results commit in node order). So this provider NEVER appends from
+    # a worker: fetch entries queue in `pending` under a lock, and
+    # run_tick drains them serially in node order via drain_pending().
+    lock = threading.Lock()
+    pending: dict = {}
+    spent_state = {"today": None}
+
+    def _spend_today_base() -> float:
+        total = 0.0
+        for e in FabricLedger.read_all(ledger.path):
+            if e.occurred_at == on and e.cost_vector:
+                total += float(e.cost_vector.get("data_fetch_cost", 0.0))
+        return total
+
+    def _queue(node, entry: FabricEntry) -> None:
+        with lock:
+            pending.setdefault(f"{node.instrument}@{node.venue}",
+                               []).append(entry)
+
+    def provide(node: InstrumentNode):
+        series = cache_read(node)
+        if series is not None:
+            return series
+        cost = dict(_ZERO_COST)
+        cost["data_fetch_cost"] = 1.0     # one EODHD call per daily fetch
+        with lock:
+            if spent_state["today"] is None:
+                spent_state["today"] = _spend_today_base()
+            spend_snapshot = spent_state["today"]
+        try:
+            ok, why = governor.authorise_look(
+                cost_vector=cost,
+                # Expected gain of an acquisition is UNMEASURED; 1.0 a
+                # priori lets the fresh governor's zero dual prices pass
+                # (the ceiling check is what binds here), and the reserve
+                # re-prices it once finds data exists.
+                expected_gain=1.0,
+                spend_so_far={"data_fetch_cost": spend_snapshot})
+        except EnvelopeBreach as exc:
+            _queue(node, FabricEntry(
+                entry_id=f"{tick}-acqfetch-refused-"
+                         f"{node.instrument}@{node.venue}",
+                event=FabricEvent.ACQUISITION_FETCH, recorded_on=on,
+                occurred_at=on, patch_id=node.patch_id,
+                cost_vector=dict(_ZERO_COST),
+                findings=(f"{node.instrument}: fetch REFUSED — "
+                          f"{str(exc)[:200]}")))
+            return None
+        if not ok:
+            return None
+        try:
+            series = _fetch(node)
+        except Exception as exc:
+            _queue(node, FabricEntry(
+                entry_id=f"{tick}-acqfetch-failed-"
+                         f"{node.instrument}@{node.venue}",
+                event=FabricEvent.ACQUISITION_FETCH, recorded_on=on,
+                occurred_at=on, patch_id=node.patch_id,
+                cost_vector=dict(_ZERO_COST),
+                findings=(f"{node.instrument}: fetch FAILED "
+                          f"({type(exc).__name__}: {str(exc)[:150]}) — "
+                          "vendor error, not an envelope refusal")))
+            return None
+        with lock:
+            spent_state["today"] += cost["data_fetch_cost"]
+        _queue(node, FabricEntry(
+            entry_id=f"{tick}-acqfetch-{node.instrument}@{node.venue}",
+            event=FabricEvent.ACQUISITION_FETCH, recorded_on=on,
+            occurred_at=on, patch_id=node.patch_id,
+            cost_vector=cost,
+            findings=(f"{node.instrument}: fetched "
+                      f"{len(series) if series else 0} daily bars under "
+                      "envelope Q1 (ruled 2026-09-02, ratified "
+                      "2026-09-07): EODHD metered per day, Binance-public "
+                      "unmetered")))
+        return series
+
+    def drain_pending(node: InstrumentNode):
+        with lock:
+            return pending.pop(f"{node.instrument}@{node.venue}", [])
+
+    provide.drain_pending = drain_pending
+    return provide
+
+
+def cache_only_dollar_volume_provider(cache_dir):
+    """Dollar volumes from the stage-8 OHLCV cache (close x volume per
+    bar). Reads disk only; absence returns None and the sentinel declares
+    the gap rather than faking a zero."""
+    cache = Path(cache_dir)
+
+    def provide(node: InstrumentNode):
+        symbol = str(node.catalogue.get("research_symbol") or node.instrument)
+        safe = symbol.replace("/", "-").replace(".", "_")
+        path = cache / f"{safe}_ohlcv.csv"
+        if not path.exists():
+            return None
+        from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+        rows = list(csv.DictReader(read_shared_text(path, encoding="utf-8").splitlines()))
+        return [float(r["close"]) * float(r["volume"]) for r in rows]
+
+    return provide
+
+
+def manual_lane_state(ledger_path) -> Mapping[str, FabricEntry]:
+    """The last PIN or PARK per patch governs (P-R29). Reads the ledger —
+    the lane has no store of its own, deliberately: a second store of pin
+    state beside the ledger would be R-002's shape."""
+    state: dict = {}
+    for e in FabricLedger.read_all(ledger_path):
+        if e.event in (FabricEvent.PIN, FabricEvent.PARK) and e.patch_id:
+            state[e.patch_id] = e
+    return state
+
+
+def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
+             ledger: FabricLedger, provider: SeriesProvider,
+             on: str, table_path, top_n: int = 25,
+             tick_id: Optional[str] = None,
+             patch_rank: Optional[Mapping[str, int]] = None,
+             allocator: Optional[Callable[[list, FabricLedger],
+                                          Optional[Mapping[str, int]]]] = None,
+             volume_provider: Optional[Callable[[InstrumentNode],
+                                                Optional[Sequence[float]]]] = None,
+             bucket_of: Optional[Mapping[str, str]] = None,
+             bucket_weight: Optional[Mapping[str, float]] = None,
+             reference_prices: Optional[Mapping[str, float]] = None
+             ) -> dict:
+    """`tick_id` defaults to `on` — one tick per day is the cadence. A
+    second same-day tick (a re-run after a mechanism fix) supplies its own
+    id so its looks append rather than collide; the ledger keeps both,
+    which is the append-only rule doing its job."""
+    tick = tick_id or on
+    lane = manual_lane_state(ledger.path)
+    buckets_seen: dict = {}
+    readings: list = []
+    unfetched: list = []
+
+    # PARALLEL COMPUTE, ORDERED COMMIT (operator directive 2026-09-04:
+    # the fabric's tasks run simultaneously, not linearly). Screening
+    # verdicts stay serial (the bucket store is one shared shelf and the
+    # lookup order is ruled); the EXPENSIVE per-node work — cache reads
+    # and sentinel statistics — fans out across a thread pool; then
+    # results commit to the ledger in node order, so two runs of the
+    # same tick produce byte-identical ledgers. Parallelism changes the
+    # wall clock, never the record.
+    routed = []
+    for node in snapshot.all_nodes:
+        verdict = gate.route(node.instrument, node.venue, node.asset_class,
+                             on=on)
+        buckets_seen.setdefault(verdict.bucket, []).append(node.node_id)
+        if verdict.bucket in (APPROVED, PENDING):
+            routed.append((node, verdict))
+
+    from concurrent.futures import ThreadPoolExecutor
+
+    # Identity-check reference: the venue's own prices, edge-fetched by
+    # scripts/fetch_kraken_reference.py and THREADED IN by the runner
+    # (addendum 226). Deliberately a parameter, never an implicit cwd
+    # read — the first wiring read the file here and the live snapshot
+    # leaked into planted test worlds, which is the H40 undeclared-read
+    # class caught by this module's own tests the same hour. Absent ->
+    # the sentinel's identity check is a named gap, never a verdict.
+    _ref_prices = dict(reference_prices or {})
+
+    def _compute(pair):
+        node, verdict = pair
+        series = provider(node)
+        if series is None:
+            return (node, verdict, None, None)
+        volumes = volume_provider(node) if volume_provider else None
+        reading = compute_sentinel(series, instrument=node.instrument,
+                                   venue=node.venue, computed_on=on,
+                                   dollar_volumes=volumes,
+                                   reference_price=_ref_prices.get(
+                                       node.instrument))
+        return (node, verdict, series, reading)
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        computed = list(pool.map(_compute, routed))
+
+    for node, verdict, series, reading in computed:
+        # Governed-fetch entries (queued thread-safe by the provider)
+        # commit HERE, serially, in node order — the parallel-tick
+        # contract's byte-identical-ledger rule.
+        if hasattr(provider, "drain_pending"):
+            for entry in provider.drain_pending(node):
+                ledger.append(entry)
+        if series is None:
+            unfetched.append(node.node_id)
+            ledger.append(FabricEntry(
+                entry_id=f"{tick}-acq-{node.instrument}@{node.venue}",
+                event=FabricEvent.ACQUISITION_PROPOSAL,
+                recorded_on=on, occurred_at=on,
+                patch_id=node.patch_id,
+                findings=(f"{node.instrument}: no cached daily series and "
+                          "no governed fetch succeeded this tick — see "
+                          "the acquisition_fetch entries for the refusal "
+                          "or failure (envelope Q1 ruled 2026-09-02, "
+                          "ratified 2026-09-07). P-R9: reported, not "
+                          "silently skipped."),
+                reason="data absent without a costed fetch"))
+            continue
+        readings.append((node, verdict, reading))
+        ledger.append(FabricEntry(
+            entry_id=f"{tick}-sentinel-{node.instrument}@{node.venue}",
+            event=FabricEvent.LOOK,
+            recorded_on=on, occurred_at=on,
+            patch_id=node.patch_id, stage="sentinel",
+            cost_vector=dict(_ZERO_COST),
+            findings=(f"bars={reading.bars_used} "
+                      f"vol={reading.daily_vol} "
+                      f"quality={'PASS' if reading.quality_passed else reading.quality_reasons} "
+                      f"anomaly={reading.anomaly_flag}; cache read: data "
+                      "fetch 0 measured; compute UNMETERED this phase "
+                      "(envelope draft gap), not a measured zero")))
+
+    if allocator is not None:
+        # Stage 2: the allocator sees the tick's readings, writes its own
+        # INDEX_VALUE / FOCUS_DECISION / SHADOW rows, and returns the patch
+        # focus order the table build below obeys.
+        ranked = allocator(readings, ledger)
+        if ranked is not None:
+            patch_rank = ranked
+
+    rows = []
+    for node, verdict, reading in readings:
+        if verdict.bucket != APPROVED or not reading.quality_passed:
+            continue  # Q5 fail-closed and P-R30 both end at the table's edge
+        lane_entry = lane.get(node.patch_id)
+        if lane_entry is not None and lane_entry.event is FabricEvent.PARK:
+            continue
+        pinned = lane_entry is not None and lane_entry.event is FabricEvent.PIN
+        rows.append((node, verdict, reading, pinned,
+                     lane_entry.reason if pinned else None))
+
+    if patch_rank is None:
+        rows.sort(key=lambda r: (not r[3], -(r[2].daily_vol or 0.0)))
+    else:
+        # The allocator's focus order governs across patches; volatility
+        # only breaks ties inside one patch. Unfocused patches sort last.
+        rows.sort(key=lambda r: (not r[3],
+                                 patch_rank.get(r[0].patch_id, 10 ** 6),
+                                 -(r[2].daily_vol or 0.0)))
+    rows = rows[:top_n]
+    n = len(rows)
+    # P-R38 stamps — computed AFTER the sort and the top_n cut, so they
+    # structurally cannot gate or rank anything (the spec's own clause;
+    # the strip-stamps mutation test pins it). Universe context comes
+    # from every quality-passed reading this tick.
+    from adaptive_apex.prospecting.condition_stamps import stamps_for
+    _vols = [r.daily_vol for _, _, r in readings
+             if r.quality_passed and r.daily_vol is not None]
+    _amihuds = [r.amihud_illiquidity for _, _, r in readings
+                if r.amihud_illiquidity is not None]
+    _rt_cost = {"crypto": 2 * 80.0 / 1e4, "equity": 2 * 5.51 / 1e4}
+    ordering_note = (
+        "a-priori vol ordering — the stage-2 index does not exist yet"
+        if patch_rank is None else
+        "allocator focus order across patches (attention index v1, grade E), "
+        "vol tie-break within a patch")
+    table_rows = tuple(
+        TargetingRow(
+            instrument=node.instrument, venue=node.venue,
+            patch_id=node.patch_id, asset_class=node.asset_class,
+            rank_basis=(f"L0 sentinel v1 rank {i + 1}/{n}: "
+                        f"{'PINNED; ' if pinned else ''}daily vol "
+                        f"{reading.daily_vol:.5f} over {reading.bars_used} "
+                        f"bars; {ordering_note}"),
+            screen_ref=(f"{verdict.bucket}:{verdict.basis} "
+                        f"({verdict.screened_on})"),
+            index_value=reading.daily_vol,
+            pinned=pinned, pin_reason=pin_reason,
+            recorded_on=on,
+            bucket_id=(bucket_of or {}).get(node.instrument),
+            bucket_weight=(bucket_weight or {}).get(node.instrument),
+            stamps=stamps_for(
+                reading, universe_vols=_vols, universe_amihuds=_amihuds,
+                round_trip_cost=_rt_cost.get(node.asset_class, 0.032)))
+        for i, (node, verdict, reading, pinned, pin_reason) in enumerate(rows))
+
+    table = TargetingTable(generated_on=on, ledger_ref=str(ledger.path),
+                           rows=table_rows, mode="shadow")
+    save_table(table, table_path)
+    return {
+        "universe": len(snapshot.all_nodes),
+        "buckets": {k: len(v) for k, v in sorted(buckets_seen.items())},
+        "sentinel_readings": len(readings),
+        "quality_failed": sum(1 for _, _, r in readings
+                              if not r.quality_passed),
+        "unfetched_p_r9": len(unfetched),
+        "table_rows": len(table_rows),
+        "table_mode": table.mode,
+        #: The tick's raw material, for the allocator's evidence fold —
+        #: in-memory hand-off, not a second store.
+        "readings": readings,
+    }

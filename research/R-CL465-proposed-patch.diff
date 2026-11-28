@@ -1,0 +1,731 @@
+diff --git a/adaptive_apex/runtime/order_race_harness.py b/adaptive_apex/runtime/order_race_harness.py
+index a111f627..5c68a974 100644
+--- a/adaptive_apex/runtime/order_race_harness.py
++++ b/adaptive_apex/runtime/order_race_harness.py
+@@ -74,6 +74,27 @@ MODELLING CHOICES, STATED
+ 
+ DETERMINISM: no clock, no unseeded randomness. `sample_schedules` takes a
+ seed; `run_schedule` is a pure function of its schedule and plants.
++
++TWO VENUES AND THE BOT'S OWN K (CL-465)
++---------------------------------------
++F23 (addendum 615) gave the bot a client-id lookup and an account sync that
++repairs only on the K_MISSES-th consecutive disagreement. The harness kept a
++venue that cannot be asked by id and a one-reconcile settle, so it judged the
++correct bot on a venue it does not trade on, mid-repair: 1,880 BLOCKED_FOREVER
++and 406 DIVERGED of 14,762 schedules to length 5, every one with a lost
++submit. Now:
++
++* `KrakenScriptedVenue` echoes the client id and answers the lookup, as the
++  adapter the bot trades through does; `ScriptedVenue` stays the venue that
++  cannot be asked by id — the IBKR shape, where a lost submit is quarantined
++  fail-closed (CL-179). Neither replaces the other: on the Kraken venue the
++  lookup answers every lost submit first, so the ambiguity latch and the
++  reconciler are never load-bearing there, and their plants read CLEAN.
++* `SETTLE` reads `account_sync.K_MISSES` (`settle_for`).
++* `fail_closed_foreign` names CL-179's signature exactly, outside `_classify`,
++  whose text is unchanged.
++* Four more plants (`strip_echo`, `forget_pending`, `never_repair`,
++  `held_gate`) remove the guards the new surface and the sync depend on.
+ """
+ 
+ from __future__ import annotations
+@@ -91,6 +112,7 @@ from adaptive_apex.runtime.live_position_state import LivePositionState
+ from adaptive_apex.runtime.live_reconcile import LiveReconciler
+ from adaptive_apex.runtime.live_risk import LiveRiskManager
+ from adaptive_apex.runtime.reconciler import PerIdentityReconciler
++from adaptive_apex.runtime.account_sync import K_MISSES, AccountSync
+ 
+ SYMBOL = "BTC-USD"
+ VENUE = "kraken"
+@@ -110,7 +132,23 @@ RECONCILE = "RECONCILE"      # the bot consults the venue
+ EVENTS: tuple[str, ...] = (TICK, LOST_SUBMIT, FILL, VENUE_CANCEL, POLL,
+                            LAG_POLL, CANCEL_REQ, RESTART, RECONCILE)
+ 
+-SETTLE: tuple[str, ...] = (POLL, RECONCILE, POLL)
++def settle_for(k: int = K_MISSES) -> tuple[str, ...]:
++    """A settle of `k` reconciles, each followed by a poll. The default is
++    `account_sync.K_MISSES` — the bot's own declared convergence budget: it
++    repairs a picture only on the K-th consecutive disagreement, so a run
++    judged after fewer reconciles is judged mid-repair (CL-465)."""
++    if k < 1:
++        raise ValueError(f"a settle needs at least one reconcile, got {k}")
++    return (POLL,) + (RECONCILE, POLL) * k
++
++
++#: ~~SETTLE: tuple[str, ...] = (POLL, RECONCILE, POLL)~~
++#: [Dated correction, CL-465: one reconcile was written before `account_sync`
++#: existed. Since F23 (addendum 615) the bot repairs only on the K_MISSES-th
++#: disagreement, so a one-reconcile settle judged every lost submit that
++#: filled as DIVERGED mid-repair (406 of 14,762 schedules to length 5). The
++#: settle now READS K from the module that owns it, so it cannot drift again.]
++SETTLE: tuple[str, ...] = settle_for(K_MISSES)
+ 
+ # ---------------------------------------------------------------- outcomes
+ CLEAN = "CLEAN"
+@@ -145,10 +183,18 @@ class Plants:
+     forget_ambiguity: bool = False
+     count_reconciler: bool = False
+     no_lifecycle_gate: bool = False
++    #: CL-465 — each removes ONE guard the client-id surface or the account
++    #: sync depends on, at the harness level, never by editing the bot.
++    strip_echo: bool = False        # the Kraken venue loses its client-id echo and finder
++    forget_pending: bool = False    # a lost submit's pending client-id record is dropped
++    never_repair: bool = False      # the account sync never reaches its K-th miss
++    held_gate: bool = False         # every reconcile leaves the gate held, agreed or not
+ 
+     @property
+     def any(self) -> bool:
+-        return self.forget_ambiguity or self.count_reconciler or self.no_lifecycle_gate
++        return (self.forget_ambiguity or self.count_reconciler or self.no_lifecycle_gate
++                or self.strip_echo or self.forget_pending or self.never_repair
++                or self.held_gate)
+ 
+ 
+ # ---------------------------------------------------------------- the venue
+@@ -167,6 +213,9 @@ class ScriptedVenue:
+         #: order ENDED unfilled with nothing committed (a re-entry, recorded).
+         self.overlapping_accepts = 0
+         self.reentries = 0
++        #: CL-465: orders the venue ACCEPTED whose response was lost — the
++        #: venue's truth, read only to attribute an outcome, never by the bot.
++        self.lost_order_ids: set = set()
+         self._lose_next_submit = False
+         self._lag_next_poll = False
+         self._seq = 0
+@@ -231,6 +280,7 @@ class ScriptedVenue:
+         self.accepted_count += 1
+         if self._lose_next_submit:
+             self._lose_next_submit = False
++            self.lost_order_ids.add(oid)
+             raise RuntimeError("timeout: response lost after the venue accepted")
+         return {"order_id": oid, "status": "SUBMITTED",
+                 "submitted_ts": str(1000 + self.tick)}
+@@ -286,6 +336,61 @@ class ScriptedVenue:
+         return {}
+ 
+ 
++class KrakenScriptedVenue(ScriptedVenue):
++    """`ScriptedVenue` with the client-id surface the live bot's Kraken adapter
++    USES (CL-465). `live_kraken_adapter.submit_order` sends the bot's id as
++    `cl_ord_id`; Kraken documents that it "uniquely identifies an open order
++    for each client" and that OpenOrders and ClosedOrders take a `cl_ord_id`
++    filter and return it on the order object. The adapter's
++    `find_order_by_client_id` asks OpenOrders then ClosedOrders and answers
++    from the LISTING row (CL-226), so the lookup here never passes through
++    the lagged QueryOrders branch.
++
++    Deliberately NOT modelled: Kraken's refusal of a second OPEN order under
++    the same `cl_ord_id`. The bot mints a new id per decision, so no schedule
++    in the alphabet reaches it; leaving it out can only OVER-report a double
++    send, never hide one. `ScriptedVenue` stays the venue that cannot be
++    asked by id (the IBKR shape, CL-179), and F23's gate measures both.
++    """
++
++    def __init__(self):
++        super().__init__()
++        self.client_ids: dict[str, str] = {}      # venue order id -> client order id
++
++    def submit_order(self, order_request):
++        cid = order_request.get("client_order_id")
++        try:
++            r = super().submit_order(order_request)
++        except RuntimeError:
++            # accepted, response lost: the venue still holds the id
++            self.client_ids[f"V{self._seq}"] = cid
++            raise
++        self.client_ids[r["order_id"]] = cid
++        return r
++
++    def get_order_status(self, order_id):
++        st = super().get_order_status(order_id)
++        if st.get("status") != "PENDING_LOOKUP":
++            st["client_order_id"] = self.client_ids.get(order_id)
++        return st
++
++    def list_open_orders(self, symbol=None):
++        rows = super().list_open_orders(symbol)
++        for row in rows:
++            row["client_order_id"] = self.client_ids.get(row["order_id"])
++        return rows
++
++    def find_order_by_client_id(self, client_order_id):
++        for oid, cid in self.client_ids.items():
++            if cid == client_order_id and oid in self.orders:
++                lagged, self._lag_next_poll = self._lag_next_poll, False
++                try:
++                    return self.get_order_status(oid)   # the listing row, never lagged
++                finally:
++                    self._lag_next_poll = lagged
++        return None
++
++
+ # ---------------------------------------------------------------- the bot
+ class _AlwaysTradePipeline:
+     def process_market_event(self, instrument, market_event):
+@@ -314,11 +419,14 @@ _INSTRUMENT = SimpleNamespace(symbol=SYMBOL)
+ 
+ def _new_bot(venue: ScriptedVenue, plants: Plants) -> LiveBot:
+     reconciler = LiveReconciler() if plants.count_reconciler else PerIdentityReconciler()
++    # never_repair: a K no run can reach, so a disagreement is never repaired
++    sync = AccountSync(k_misses=10 ** 9) if plants.never_repair else None
+     return LiveBot(adapter=venue, pipeline=_AlwaysTradePipeline(),
+                    live_risk=LiveRiskManager(live_enabled=True),
+                    event_enricher=_PassThroughEnricher(), recorder=_NullRecorder(),
+                    lifecycle=LiveLifecycleManager(LivePositionState(symbol=SYMBOL)),
+-                   reconciler=reconciler, quantity=QUANTITY, validate_only=False)
++                   reconciler=reconciler, quantity=QUANTITY, validate_only=False,
++                   account_sync=sync)
+ 
+ 
+ # ---------------------------------------------------------------- one run
+@@ -335,6 +443,10 @@ class RunResult:
+     steps: list = field(default_factory=list)
+     venue_overlapping: int = 0      #: CL-116: accepts on top of committed exposure
+     venue_reentries: int = 0        #: CL-116: accepts after an unfilled end, nothing committed
++    #: CL-465 — which venue answered, and whether a BLOCKED_FOREVER carries
++    #: exactly CL-179's fail-closed signature (read OUTSIDE `_classify`).
++    venue_kind: str = "no_echo"
++    fail_closed_foreign: bool = False
+ 
+ 
+ def _book_status(order) -> str:
+@@ -346,11 +458,33 @@ def _local_qty(bot: LiveBot) -> float:
+     return float(pos.quantity or 0.0) if pos.state == "OPEN" else 0.0
+ 
+ 
+-def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True) -> RunResult:
++def fail_closed_foreign(bot: LiveBot, venue: ScriptedVenue) -> bool:
++    """CL-179's fail-closed case, and only it: a venue that cannot be asked by
++    client id holds an order the bot SENT whose response was lost; the bot
++    has quarantined it as foreign, still records the submit as unknown, and
++    holds its gate rather than guess. Every quarantined identity must be such
++    an order, still OPEN at the venue — any other cause of a held gate is
++    not this case."""
++    if getattr(venue, "find_order_by_client_id", None) is not None:
++        return False
++    q = list(getattr(bot, "quarantined", []) or [])
++    if not q or not bot.pending_unknown or not bot.reconciliation_required:
++        return False
++    return all(i in venue.lost_order_ids and venue.orders.get(i, {}).get("status") == "OPEN"
++               for i in q)
++
++
++def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True,
++                 venue_cls=None) -> RunResult:
++    """`venue_cls` None is the module's `ScriptedVenue`, looked up at call
++    time so a gate that swaps it (F23, F28) still reaches it."""
+     unknown = [e for e in schedule if e not in EVENTS]
+     if unknown:
+         raise ValueError(f"unknown event(s) {unknown!r} — not an outcome, a harness error")
+-    venue = ScriptedVenue()
++    cls = venue_cls or ScriptedVenue
++    if plants.strip_echo and issubclass(cls, KrakenScriptedVenue):
++        cls = ScriptedVenue           # the planted fault: the echo and the finder are gone
++    venue = cls()
+     bot = _new_bot(venue, plants)
+     steps: list = []
+     seen_filled: set = set()
+@@ -393,6 +527,9 @@ def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True) ->
+                                               resolved_at="0")
+                     bot.reconciliation_required = False
+                     venue.is_healthy = True
++                if plants.forget_pending and r.get("status") == "ORDER_SUBMIT_FAILED":
++                    # planted: the record of WHICH client id went unanswered is lost
++                    bot.pending_unknown.clear()
+             elif ev == LOST_SUBMIT:
+                 venue.arm_lost_submit()
+                 steps.append((ev, "armed"))
+@@ -417,6 +554,8 @@ def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True) ->
+                 steps.append((ev, r.get("status")))
+             elif ev == RECONCILE:
+                 r = bot.reconcile()
++                if plants.held_gate:
++                    bot.reconciliation_required = True   # planted: never released
+                 reports.append(r)
+                 steps.append((ev, r.get("status", "clean" if r.get("clean") else
+                                         "mismatch" if "clean" in r else "count")))
+@@ -445,7 +584,11 @@ def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True) ->
+                      venue_overlapping=venue.overlapping_accepts,
+                      venue_reentries=venue.reentries,
+                      local_qty=local_qty, lifecycle_state=state,
+-                     reconcile_reports=reports, steps=steps)
++                     reconcile_reports=reports, steps=steps,
++                     venue_kind=("kraken" if isinstance(venue, KrakenScriptedVenue)
++                                 else "no_echo"),
++                     fail_closed_foreign=(outcome == BLOCKED_FOREVER
++                                          and fail_closed_foreign(bot, venue)))
+ 
+ 
+ def _classify(*, bot, venue, refused, crashed, rewound, venue_qty, local_qty, state,
+@@ -533,8 +676,9 @@ SCENARIOS: dict[str, tuple[str, ...]] = {
+ }
+ 
+ 
+-def run_scenarios(plants: Plants = Plants()) -> dict:
+-    return {name: run_schedule(s, plants) for name, s in SCENARIOS.items()}
++def run_scenarios(plants: Plants = Plants(), venue_cls=None) -> dict:
++    return {name: run_schedule(s, plants, venue_cls=venue_cls)
++            for name, s in SCENARIOS.items()}
+ 
+ 
+ def tally(results) -> dict:
+diff --git a/scripts/mc_order_races.py b/scripts/mc_order_races.py
+index cd93d58a..c199fe27 100644
+--- a/scripts/mc_order_races.py
++++ b/scripts/mc_order_races.py
+@@ -5,14 +5,16 @@ r"""MC gate for the order-race harness: every ordering, then thousands of timing
+     python scripts/mc_order_races.py --plant-forget-ambiguity
+     python scripts/mc_order_races.py --plant-count-reconciler
+     python scripts/mc_order_races.py --plant-no-lifecycle-gate
++    python scripts/mc_order_races.py --all-plants         # every plant, each must go RED
+     python scripts/mc_order_races.py --artifact artifacts/mc_order_races.json
+ 
+ WHAT IT MEASURES, AND WHAT IT DOES NOT
+ ======================================
+ It measures how often the bot ends up with a WRONG PICTURE of what it owns
+ after a sequence of venue events, not how much money that costs. The picture
+-is judged after the schedule SETTLES (poll, reconcile, poll), against the
+-scripted venue's own truth. Outcomes are the research's failure classes:
++is judged after the schedule SETTLES (poll, then K reconciles each followed
++by a poll, K = `account_sync.K_MISSES`), against the scripted venue's own
++truth. Outcomes are the research's failure classes:
+ 
+   DOUBLE_SEND       the venue accepted an order on top of exposure already
+                     committed (a held position or another live order)
+@@ -29,6 +31,21 @@ scripted venue's own truth. Outcomes are the research's failure classes:
+   CRASHED           any other exception — a state machine broken by an event
+   CLEAN
+ 
++TWO VENUES (CL-465)
++===================
++  kraken    `KrakenScriptedVenue` — the client id echoed and looked up, as the
++            adapter the live bot trades through does. RED on any non-CLEAN
++            outcome other than REFUSED: the rule is unchanged.
++  no_echo   `ScriptedVenue` — the venue that cannot be asked by id (the IBKR
++            shape). The same rule, with ONE named exception: a
++            BLOCKED_FOREVER whose run carries CL-179's exact fail-closed
++            signature (`order_race_harness.fail_closed_foreign`) is counted
++            as KNOWN_CL179 and printed, never hidden. Any other
++            BLOCKED_FOREVER is RED.
++Both are gated because neither sees everything: on the Kraken venue the
++lookup answers every lost submit first, so the ambiguity latch and the
++reconciler bear no load there and their plants read CLEAN.
++
+ THREE MODES, ONE ALPHABET
+ =========================
+   scenarios   the research's named race shapes as schedules
+@@ -42,23 +59,25 @@ THREE MODES, ONE ALPHABET
+ 
+ THE VERDICT
+ ===========
+-RED if any non-CLEAN outcome other than REFUSED appears on the LIVE code
+-(REFUSED is the bot doing the right thing). The gate prints the FIRST
+-schedule that reaches each outcome, verbatim, so a RED is reproducible with
+-`run_schedule` and never argued from a count.
++RED if either venue shows a reading its rule calls RED. The gate prints the
++FIRST schedule that reaches each outcome, verbatim, so a RED is reproducible
++with `run_schedule` and never argued from a count.
+ 
+-PLANTS — each must go RED
+-=========================
+-  --plant-forget-ambiguity   the ambiguity latch is forgotten after a lost
+-                             submit — DOUBLE_SEND must appear
+-  --plant-count-reconciler   the count-only reconciler is wired —
+-                             RECONCILER_BLIND must appear
+-  --plant-no-lifecycle-gate  the one-position lifecycle discipline is gone —
+-                             DOUBLE_SEND must appear
++PLANTS — each must go RED, on the venue where its guard bears load
++==================================================================
++  --plant-forget-ambiguity   no_echo  DOUBLE_SEND
++  --plant-count-reconciler   no_echo  RECONCILER_BLIND
++  --plant-no-lifecycle-gate  kraken + no_echo  DOUBLE_SEND
++  --plant-strip-echo         kraken   BLOCKED_FOREVER (the echo bears the load)
++  --plant-forget-pending     kraken   BLOCKED_FOREVER (the pending record bears it)
++  --plant-never-repair       no_echo  DIVERGED (the account sync's repair bears it)
++  --plant-held-gate          no_echo  a BLOCKED_FOREVER that is NOT CL-179's
++                                      signature (the exception cannot swallow it)
++  --plant-short-settle       no_echo  DIVERGED (judged one reconcile short of K)
+ 
+-A plant is judged on the outcome IT removes the guard for, and the gate says
+-so. A plant that fails to go RED is a harness that cannot see, and the run
+-exits non-zero on that alone.
++A plant that fails to go RED is a harness that cannot see, and the run exits
++non-zero on that alone. The healthy twin of every plant is the same run with
++the plant off: the live verdict.
+ 
+ RATES ARE NOT MEASURED — SAID PLAINLY
+ =====================================
+@@ -80,20 +99,80 @@ from pathlib import Path
+ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ 
+ from adaptive_apex.runtime import order_race_harness as h   # noqa: E402
++from adaptive_apex.runtime.account_sync import K_MISSES     # noqa: E402
++
++R24 = {
++    "red": [
++        "--plant-forget-ambiguity: the ambiguity latch forgotten after a lost submit — DOUBLE_SEND on the no_echo venue",
++        "--plant-count-reconciler: the count-only reconciler wired — RECONCILER_BLIND on the no_echo venue",
++        "--plant-no-lifecycle-gate: the one-position discipline removed — DOUBLE_SEND on both venues",
++        "--plant-strip-echo: the Kraken venue loses its client-id echo and lookup — BLOCKED_FOREVER on the kraken venue",
++        "--plant-forget-pending: a lost submit's pending client-id record dropped — BLOCKED_FOREVER on the kraken venue",
++        "--plant-never-repair: the account sync never reaches its K-th miss — DIVERGED on the no_echo venue",
++        "--plant-held-gate: the gate held after every reconcile — a BLOCKED_FOREVER outside CL-179's signature, RED",
++        "--plant-short-settle: judged one reconcile short of K — DIVERGED on the no_echo venue",
++    ],
++    "green": [
++        "live harness, kraken venue: every scenario, exhaustive and sampled schedule CLEAN or REFUSED",
++        "live harness, no_echo venue: nothing RED; every BLOCKED_FOREVER carries CL-179's fail-closed signature",
++    ],
++    "same_path": "the real LiveBot through order_race_harness.run_schedule on the same schedules; each plant removes one guard at the harness level",
++    "seeds": {"fixed": [20260930], "fresh": "the run day"},
++}
+ 
++VENUES = {"kraken": h.KrakenScriptedVenue, "no_echo": h.ScriptedVenue}
++
++#: plant flag -> (venues it is judged on, the reading that must appear)
+ PLANT_EXPECTS = {
+-    "forget_ambiguity": h.DOUBLE_SEND,
+-    "count_reconciler": h.RECONCILER_BLIND,
+-    "no_lifecycle_gate": h.DOUBLE_SEND,
++    "forget_ambiguity": (("no_echo",), h.DOUBLE_SEND),
++    "count_reconciler": (("no_echo",), h.RECONCILER_BLIND),
++    "no_lifecycle_gate": (("kraken", "no_echo"), h.DOUBLE_SEND),
++    "strip_echo": (("kraken",), h.BLOCKED_FOREVER),
++    "forget_pending": (("kraken",), h.BLOCKED_FOREVER),
++    "never_repair": (("no_echo",), h.DIVERGED),
++    "held_gate": (("no_echo",), "BLOCKED_FOREVER_UNATTRIBUTED"),
++    "short_settle": (("no_echo",), h.DIVERGED),
+ }
+ 
+ 
+-def _run(plants: h.Plants, *, max_len: int, worlds: int, seed: int) -> dict:
+-    ex = h.tally(h.run_schedule(s, plants) for s in h.enumerate_schedules(max_len))
+-    mc = h.tally(h.run_schedule(s, plants)
+-                 for s in h.sample_schedules(worlds, seed=seed))
+-    sc = h.tally(h.run_scenarios(plants).values())
+-    return {"scenarios": sc, "exhaustive": ex, "sampled": mc}
++def _reading(r, mode_venue: str) -> str:
++    """The class a run reads AS for the verdict. Only the no_echo MODE's
++    CL-179 signature is set apart, and it is named, never dropped. Keyed on
++    the mode being judged, never on the venue the run ended on: a Kraken run
++    that lost its echo is a Kraken failure, not CL-179 (the first run of this
++    gate excused `--plant-strip-echo` exactly that way)."""
++    if r.outcome == h.BLOCKED_FOREVER and mode_venue == "no_echo":
++        return "KNOWN_CL179" if r.fail_closed_foreign else "BLOCKED_FOREVER_UNATTRIBUTED"
++    return r.outcome
++
++
++def _run_venue(venue: str, plants: h.Plants, *, max_len: int, worlds: int, seed: int,
++               settle: tuple) -> dict:
++    cls = VENUES[venue]
++    out = {}
++    for mode, scheds in (("scenarios", list(h.SCENARIOS.values())),
++                         ("exhaustive", list(h.enumerate_schedules(max_len))),
++                         ("sampled", list(h.sample_schedules(worlds, seed=seed)))):
++        runs = [h.run_schedule(tuple(s) + settle, plants, settle=False, venue_cls=cls)
++                for s in scheds]
++        t = h.tally(runs)
++        readings: dict = {}
++        for r in runs:
++            k = _reading(r, venue)
++            readings[k] = readings.get(k, 0) + 1
++        t["readings"] = readings
++        out[mode] = t
++    return out
++
++
++def _red(res: dict) -> list[str]:
++    seen = set()
++    for v in res:
++        for mode in res[v]:
++            for k, n in res[v][mode]["readings"].items():
++                if n and k not in (h.CLEAN, h.REFUSED, "KNOWN_CL179"):
++                    seen.add(f"{v}:{k}")
++    return sorted(seen)
+ 
+ 
+ def _fmt_first(first: dict) -> list[str]:
+@@ -107,61 +186,84 @@ def _fmt_first(first: dict) -> list[str]:
+     return out
+ 
+ 
++def _plant_seen(name: str, *, max_len: int, worlds: int, seed: int) -> tuple[bool, dict]:
++    venues, expect = PLANT_EXPECTS[name]
++    if name == "short_settle":
++        plants, settle = h.Plants(), (h.settle_for(K_MISSES - 1) if K_MISSES > 1 else ())
++    else:
++        plants, settle = h.Plants(**{name: True}), h.SETTLE
++    seen = {}
++    for v in venues:
++        res = _run_venue(v, plants, max_len=max_len, worlds=worlds, seed=seed, settle=settle)
++        seen[v] = any(res[m]["readings"].get(expect, 0) for m in res)
++    return all(seen.values()), seen
++
++
+ def main(argv=None) -> int:
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--max-len", type=int, default=5)
+     ap.add_argument("--worlds", type=int, default=3000)
+     ap.add_argument("--seed", type=int, default=20260930)
+     ap.add_argument("--artifact", default=None)
+-    ap.add_argument("--plant-forget-ambiguity", action="store_true")
+-    ap.add_argument("--plant-count-reconciler", action="store_true")
+-    ap.add_argument("--plant-no-lifecycle-gate", action="store_true")
++    ap.add_argument("--all-plants", action="store_true")
++    for name in PLANT_EXPECTS:
++        ap.add_argument("--plant-" + name.replace("_", "-"), action="store_true")
+     a = ap.parse_args(argv)
+     try:
+         sys.stdout.reconfigure(encoding="utf-8")
+     except (AttributeError, ValueError):
+         pass
+ 
+-    plants = h.Plants(forget_ambiguity=a.plant_forget_ambiguity,
+-                      count_reconciler=a.plant_count_reconciler,
+-                      no_lifecycle_gate=a.plant_no_lifecycle_gate)
+-    res = _run(plants, max_len=a.max_len, worlds=a.worlds, seed=a.seed)
+-
+-    lines = []
+-    for mode in ("scenarios", "exhaustive", "sampled"):
+-        t = res[mode]
+-        lines.append(f"{mode.upper()}: n={t['n']}  " + "  ".join(
+-            f"{k}={v}" for k, v in t["counts"].items() if v))
+-        lines.extend(_fmt_first(t["first"]))
+-
+-    red_classes = [o for o in h.OUTCOMES if o not in (h.CLEAN, h.REFUSED)]
+-    seen = {o for mode in res for o, v in res[mode]["counts"].items() if v}
+-    red = sorted(o for o in red_classes if o in seen)
+-
+-    if plants.any:
+-        active = [k for k in PLANT_EXPECTS if getattr(plants, k)]
+-        ok = all(PLANT_EXPECTS[k] in seen for k in active)
+-        verdict = "RED (plant seen)" if ok else "GREEN — PLANT NOT SEEN, harness is blind"
+-        lines.append(f"PLANT {','.join(active)} expects "
+-                     f"{','.join(PLANT_EXPECTS[k] for k in active)}: {verdict}")
++    active = list(PLANT_EXPECTS) if a.all_plants else [
++        n for n in PLANT_EXPECTS if getattr(a, "plant_" + n)]
++    if active:
++        ok_all, lines = True, []
++        for n in active:
++            ok, seen = _plant_seen(n, max_len=a.max_len, worlds=a.worlds, seed=a.seed)
++            ok_all = ok_all and ok
++            venues, expect = PLANT_EXPECTS[n]
++            lines.append(f"PLANT {n} expects {expect} on {','.join(venues)}: "
++                         + ("RED (plant seen)" if ok else
++                            f"GREEN — PLANT NOT SEEN, harness is blind {seen}"))
++        lines.append(f"PLANTS: {len(active)} run, "
++                     + ("every one RED" if ok_all else "NOT every one RED"))
+         print("\n".join(lines))
+-        return 0 if ok else 2
++        return 0 if ok_all else 2
++
++    plants = h.Plants()
++    res = {v: _run_venue(v, plants, max_len=a.max_len, worlds=a.worlds, seed=a.seed,
++                         settle=h.SETTLE) for v in VENUES}
++
++    lines = [f"SETTLE: {' '.join(h.SETTLE)}  (K_MISSES={K_MISSES})"]
++    for v in VENUES:
++        for mode in ("scenarios", "exhaustive", "sampled"):
++            t = res[v][mode]
++            lines.append(f"{v.upper()} {mode.upper()}: n={t['n']}  " + "  ".join(
++                f"{k}={n}" for k, n in sorted(t["readings"].items()) if n))
++            lines.extend(_fmt_first(t["first"]))
+ 
++    red = _red(res)
+     verdict = "RED" if red else "GREEN"
+     lines.append(f"VERDICT: {verdict}" + (f" — {', '.join(red)}" if red else ""))
+     print("\n".join(lines))
+ 
+     if a.artifact:
+         payload = {"max_len": a.max_len, "worlds": a.worlds, "seed": a.seed,
++                   "settle": list(h.SETTLE), "k_misses": K_MISSES,
+                    "verdict": verdict, "red_classes": red,
+-                   "scenarios": {name: {"schedule": list(r.schedule), "outcome": r.outcome,
+-                                        "detail": r.detail}
+-                                 for name, r in h.run_scenarios(plants).items()},
+-                   "exhaustive": {"n": res["exhaustive"]["n"], "counts": res["exhaustive"]["counts"]},
+-                   "sampled": {"n": res["sampled"]["n"], "counts": res["sampled"]["counts"]},
+-                   "first_schedule": {o: {"schedule": list(r.schedule), "detail": r.detail}
+-                                      for mode in res
+-                                      for o, r in res[mode]["first"].items()
++                   "venues": {v: {mode: {"n": res[v][mode]["n"],
++                                         "counts": res[v][mode]["counts"],
++                                         "readings": res[v][mode]["readings"]}
++                                  for mode in res[v]} for v in VENUES},
++                   "scenarios": {v: {name: {"schedule": list(r.schedule), "outcome": r.outcome,
++                                            "detail": r.detail}
++                                     for name, r in h.run_scenarios(
++                                         plants, venue_cls=VENUES[v]).items()}
++                                 for v in VENUES},
++                   "first_schedule": {f"{v}:{o}": {"schedule": list(r.schedule),
++                                                   "detail": r.detail}
++                                      for v in VENUES for mode in res[v]
++                                      for o, r in res[v][mode]["first"].items()
+                                       if o != h.CLEAN}}
+         Path(a.artifact).parent.mkdir(parents=True, exist_ok=True)
+         Path(a.artifact).write_text(json.dumps(payload, indent=2, sort_keys=True),
+diff --git a/tests/test_order_race_harness.py b/tests/test_order_race_harness.py
+index 4b30f96b..d59cfbb3 100644
+--- a/tests/test_order_race_harness.py
++++ b/tests/test_order_race_harness.py
+@@ -65,7 +65,9 @@ def test_one_tick_then_a_fill_settles_clean_on_the_live_code():
+ 
+ def test_every_run_settles_before_it_is_judged():
+     r = h.run_schedule((h.TICK,))
+-    tail = [e for e, _ in r.steps][-3:]
++    # CL-465: the settle's length is K-derived, so the tail is read at its
++    # own length (this read `[-3:]` while SETTLE held one reconcile)
++    tail = [e for e, _ in r.steps][-len(h.SETTLE):]
+     assert tuple(tail) == h.SETTLE
+ 
+ 
+@@ -211,10 +213,145 @@ def test_an_unclean_reconcile_holds_the_gate_and_a_repeated_one_repairs_the_pict
+     assert r.local_qty == r.venue_qty > 0
+ 
+ 
+-def test_FINDING_a_lost_submit_that_fills_is_a_position_the_bot_thinks_it_does_not_hold():
++# RETIRED (CL-465) with this dated note, as its name intended:
++#   test_FINDING_a_lost_submit_that_fills_is_a_position_the_bot_thinks_it_does_not_hold
++# asserted `run_schedule((LOST_SUBMIT, TICK, FILL)).outcome == DIVERGED`. Since
++# F23 (addendum 615) that was the bot MID-REPAIR, judged after one reconcile
++# where `account_sync` repairs on the K_MISSES-th: the settle, not the bot. The
++# settle now reads K, and the same schedule is pinned below at both settles so
++# the finding and its reading can be compared.
++
++def test_a_lost_submit_that_fills_is_adopted_by_the_kth_reconcile():
+     r = h.run_schedule((h.LOST_SUBMIT, h.TICK, h.FILL))
+-    assert r.outcome == h.DIVERGED, r
+-    assert r.venue_qty > 0 and r.local_qty == 0
++    assert r.outcome == h.CLEAN, r
++    assert r.local_qty == r.venue_qty > 0
++    # one reconcile short of K, the same run is still mid-repair
++    short = h.run_schedule((h.LOST_SUBMIT, h.TICK, h.FILL) + h.settle_for(h.K_MISSES - 1),
++                           settle=False)
++    assert short.outcome == h.DIVERGED, short
++
++
++# --------------------------------------------- CL-465: two venues, the bot's K
++# The harness judged the F23 bot on a venue it does not trade on (no client-id
++# lookup) and after one reconcile where it repairs on the second. Both are
++# corrected; the oracle, `_classify`, is not touched.
++
++#: sha256 of `inspect.getsource(_classify)` before CL-465 (HEAD d481aa8c).
++CLASSIFY_SHA256 = "0bde3e68b8fc6cb825efe98e1d3a8d053d8e7f39b0aa8306deec32c2a80514eb"
++
++
++def test_the_oracle_is_byte_identical_to_its_text_before_cl465():
++    import hashlib
++    import inspect
++    got = hashlib.sha256(inspect.getsource(h._classify).encode()).hexdigest()
++    assert got == CLASSIFY_SHA256
++
++
++def test_the_settle_reads_k_from_the_account_sync_that_owns_it():
++    from adaptive_apex.runtime import account_sync
++    assert h.SETTLE == h.settle_for(account_sync.K_MISSES)
++    assert h.SETTLE.count(h.RECONCILE) == account_sync.K_MISSES
++    with pytest.raises(ValueError):
++        h.settle_for(0)
++
++
++def test_the_kraken_venue_echoes_and_finds_the_client_id_of_a_lost_submit():
++    v = h.KrakenScriptedVenue()
++    v.arm_lost_submit()
++    with pytest.raises(RuntimeError):
++        v.submit_order({"symbol": h.SYMBOL, "quantity": h.QUANTITY, "client_order_id": "C1"})
++    assert v.lost_order_ids == {"V1"}
++    assert v.list_open_orders()[0]["client_order_id"] == "C1"
++    assert v.find_order_by_client_id("C1")["order_id"] == "V1"
++    assert v.find_order_by_client_id("nobody") is None
++    # the lookup answers from the listing row, never the lagged QueryOrders
++    v.arm_lag()
++    assert v.find_order_by_client_id("C1")["status"] == "OPEN"
++    assert v.get_order_status("V1")["status"] == "PENDING_LOOKUP"
++
++
++def test_the_no_echo_venue_still_cannot_be_asked_by_id():
++    # F23's plant and its "scripted" arm stand on this venue
++    assert getattr(h.ScriptedVenue(), "find_order_by_client_id", None) is None
++
++
++def test_run_schedule_reads_the_module_venue_at_call_time():
++    """F23 and F28 swap `h.ScriptedVenue` to run their own venues; a default
++    bound at import would silently give both of their arms the same venue."""
++    seen = []
++
++    class Spy(h.ScriptedVenue):
++        def __init__(self):
++            super().__init__()
++            seen.append(self)
++    orig = h.ScriptedVenue
++    h.ScriptedVenue = Spy
++    try:
++        h.run_schedule((h.TICK,))
++    finally:
++        h.ScriptedVenue = orig
++    assert len(seen) == 1
++
++
++def test_every_ordering_to_length_4_settles_clean_on_the_kraken_venue():
++    for s in h.enumerate_schedules(4):
++        r = h.run_schedule(s, venue_cls=h.KrakenScriptedVenue)
++        assert r.outcome == h.CLEAN, (s, r.outcome, r.detail)
++        assert r.venue_kind == "kraken"
++
++
++def test_every_no_echo_block_to_length_4_is_exactly_cl179s_signature():
++    blocked = 0
++    for s in h.enumerate_schedules(4):
++        r = h.run_schedule(s)
++        assert r.outcome in (h.CLEAN, h.BLOCKED_FOREVER), (s, r.outcome, r.detail)
++        if r.outcome == h.BLOCKED_FOREVER:
++            blocked += 1
++            assert r.fail_closed_foreign, s
++            assert h.LOST_SUBMIT in s
++    assert blocked > 0          # the case is reached, not vacuously absent
++
++
++def test_plant_strip_echo_blocks_the_kraken_run():
++    s = (h.LOST_SUBMIT, h.TICK)
++    assert h.run_schedule(s, venue_cls=h.KrakenScriptedVenue).outcome == h.CLEAN
++    planted = h.run_schedule(s, h.Plants(strip_echo=True), venue_cls=h.KrakenScriptedVenue)
++    assert planted.outcome == h.BLOCKED_FOREVER and planted.venue_kind == "no_echo"
++
++
++def test_plant_forget_pending_blocks_the_kraken_run():
++    s = (h.LOST_SUBMIT, h.TICK)
++    planted = h.run_schedule(s, h.Plants(forget_pending=True),
++                             venue_cls=h.KrakenScriptedVenue)
++    assert planted.outcome == h.BLOCKED_FOREVER, planted
++
++
++def test_plant_never_repair_leaves_a_filled_lost_submit_diverged():
++    s = (h.LOST_SUBMIT, h.TICK, h.FILL)
++    assert h.run_schedule(s).outcome == h.CLEAN
++    assert h.run_schedule(s, h.Plants(never_repair=True)).outcome == h.DIVERGED
++
++
++def test_plant_held_gate_is_not_mistaken_for_cl179():
++    # no lost submit anywhere: the held gate has no CL-179 cause to hide behind
++    s = (h.TICK, h.FILL)
++    assert h.run_schedule(s).outcome == h.CLEAN
++    planted = h.run_schedule(s, h.Plants(held_gate=True))
++    assert planted.outcome == h.BLOCKED_FOREVER
++    assert planted.fail_closed_foreign is False
++
++
++def test_the_harness_kraken_venue_agrees_with_f23s_on_every_ordering_to_length_4():
++    """Two Kraken venue models exist (F23's carries its fault, mode and
++    dead-man arenas besides). On the alphabet they must answer alike, or one
++    of them has drifted from the adapter."""
++    import sys
++    sys.path.insert(0, str(REPO / "scripts"))
++    import mc_f23_testing_engine as f23
++    for s in h.enumerate_schedules(4):
++        a = h.run_schedule(s, venue_cls=h.KrakenScriptedVenue)
++        b = h.run_schedule(s, venue_cls=f23.KrakenVenue)
++        assert (a.outcome, a.venue_qty, a.local_qty) == (b.outcome, b.venue_qty, b.local_qty), s
+ 
+ 
+ # --------------------------------------------- CL-116: what DOUBLE_SEND means

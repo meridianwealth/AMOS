@@ -1,0 +1,188 @@
+{
+ "group": "stage_O",
+ "count": 11,
+ "questions": [
+  {
+   "id": "CQ-O01",
+   "source": "Part 1",
+   "family": "O Admission & anti-self-blocker",
+   "text": "Before any optional work: TARGET (which criterion/mechanism/hazard changes), KNOWN EVIDENCE (does an existing receipt answer it), ALTERNATIVE (NO_CHANGE / reuse / delete hold / repair / other route, incl. reuse-config-fix-buy-build costs), CHEAPEST DECISIVE METHOD, MARGINAL VALUE after full cost (or NOT_ESTIMABLE), BOUNDARY (protections, rollback, expiry) and COMPLETE EFFECT afterwards.",
+   "required_answer_form": "Admit/defer/reject record",
+   "trigger": "CONDITIONAL_MATERIAL",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02"
+  },
+  {
+   "id": "CQ-O02",
+   "source": "Part 1",
+   "family": "O Admission & anti-self-blocker",
+   "text": "For every component/step/layer: which accepted outcome requires it, which running consumer uses it, what happens if safely removed/bypassed (paired result vs champion and no-change), and is a shorter/cheaper/safer route available?",
+   "required_answer_form": "Necessity record per component",
+   "trigger": "CONDITIONAL_FRONTIER_CLAIM; CONDITIONAL_MATERIAL; MANDATORY_WHEN_CLAIMING_REPAIR",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "I01 Apex↔Trading interface: who decides, handoffs",
+   "related_lf": null,
+   "part2_extension": "Part 2 (AMOS-1.2 chat, EXEC-019) adds timing and depth: continuous counterfactual simplification from now (not only after the milestone) and a minimum active configuration proven necessary and sufficient.",
+   "part2_variant_example": "Q13 | Does any extra model/data/agent call change a consequential decision after all cost?",
+   "part2_variants_merged": 16
+  },
+  {
+   "id": "CQ-O03",
+   "source": "Part 1",
+   "family": "O Admission & anti-self-blocker",
+   "text": "Practical-lever / simplicity challenge: can the requirement be eliminated; can one simple intervention or familiar mechanism suffice; what single constraint dominates; can direct observation settle it; would a change of sequence/ownership/incentive remove most work; what would an experienced operator try first; what makes the simple route unsafe or miss a material failure; is complexity arbitration itself outcome-qualified?",
+   "required_answer_form": "Route type selection + qualification",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02",
+   "part2_extension": null,
+   "part2_variant_example": "What is the shortest qualified response?",
+   "part2_variants_merged": 2
+  },
+  {
+   "id": "CQ-O04",
+   "source": "Part 1",
+   "family": "O Admission & anti-self-blocker",
+   "text": "Question discipline: does the answer change a decision (ACT/TEST/REPAIR/REUSE/WAIT/NO_ACTION/PIVOT), is there a fresh accepted answer already, can a deterministic read resolve it, why re-ask, do ambiguous words/units change decisions, does wording variation change accuracy — and is each question bound with one bounded testable property and answer grammar?",
+   "required_answer_form": "Question admission record",
+   "trigger": "CONDITIONAL_VALUE",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T11 Risk: drawdown, tail, stops",
+   "related_lf": "LF08"
+  },
+  {
+   "id": "CQ-O05",
+   "source": "Part 1",
+   "family": "O Admission & anti-self-blocker",
+   "text": "Does memory retrieval avoid unsupported promotion / hallucination?",
+   "required_answer_form": "Test result",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O03 Learning loop / memory / lesson reuse",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-O06",
+   "source": "Part 1",
+   "family": "O Admission & anti-self-blocker",
+   "text": "Are implementation, qualification, authority and real outcomes visible separately, with claim provenance and contradictory evidence preserved?",
+   "required_answer_form": "Status separation evidence",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-O07",
+   "source": "Part 1",
+   "family": "O Admission & anti-self-blocker",
+   "text": "Fold-in integrity: are all current and historical requirements mapped by source hash with explicit dispositions, one source per effective requirement, no silent omission or semantic weakening, and policy precedence/exceptions/authority/interfaces unchanged after folding?",
+   "required_answer_form": "Crosswalk + disposition per requirement",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-O08",
+   "source": "Part 2",
+   "family": "O Admission & discipline",
+   "text": "Anti-self-deception kill test: on sealed, blinded cases, does the SFD/decision controller beat a lightweight reference or simpler route — detecting what the reference missed, preserving protected floors, and avoiding duplicate tests and unnecessary human requests — or should it be demoted to the reference?",
+   "required_answer_form": "Paired blinded-case result (controller vs reference) + demotion decision",
+   "trigger": "When the controller or examiner is proposed for adoption, or its value is in doubt",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T16 Live monitoring / strategy decay / kill criteria",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-O09",
+   "source": "Part 2",
+   "family": "O Admission & discipline",
+   "text": "Which single unknown currently blocks adoption of this amendment or decision, and what least-privileged, read-only source resolves it?",
+   "required_answer_form": "One unknown + one read-only source/owner, or NONE",
+   "trigger": "Before declaring an amendment blocked or escalating to a human",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-O10",
+   "source": "Part 2",
+   "family": "O Admission & discipline",
+   "text": "Self-knowledge triple: with independent evidence for each, does the organism (1) know what exists (adopted runtime, inputs, consumers, rights; UNKNOWN/CONFLICTED marked), (2) know what to do next (evidence-backed route, alternatives, clocks), and (3) can it actually do it and improve results (leased authority, real invocation, independent before/after, no protected regression)?",
+   "required_answer_form": "Three verdicts with receipts; never inferred from one another",
+   "trigger": "Before any claim that the system \"knows\" or \"can\"",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O01 Organism: architecture / three Brains",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-O12",
+   "source": "Part 2",
+   "family": "O Admission & discipline",
+   "text": "What are the first-, second- and third-order effects of the proposed change on dependencies, safety, economics and learning?",
+   "required_answer_form": "Effect map by order with evidence or UNKNOWN",
+   "trigger": "Before a consequential change, removal or simplification",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O03 Learning loop / memory / lesson reuse",
+   "related_lf": null
+  }
+ ]
+}

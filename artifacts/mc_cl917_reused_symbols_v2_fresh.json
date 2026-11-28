@@ -1,0 +1,56 @@
+{
+ "first_round_gate": "scripts/mc_cl917_reused_symbols.py (74aece14)",
+ "planted": {
+  "depart_unreused": 10,
+  "leave": 17,
+  "reused": 4,
+  "trap": 2
+ },
+ "prereg": "research/R-CL917-reused-symbols.md Step 4c (d8340be0)",
+ "r24": {
+  "green": [
+   "AB on the same worlds: S1 no worse than AS_IS, S2 no worse than A, S3 no old-holder series admitted, S4 rule A exact, in every seed."
+  ],
+  "red": [
+   "C: every removed member cut at its removal day and given the delisting haircut; S5 needs its mean error ABOVE doing nothing, in every seed, on worlds with the estate's own proportions.",
+   "AS_IS: joined by ticker, a reused symbol's member reads another listing; S1 needs AB no worse."
+  ],
+  "same_path": "The first round's gate, imported: one world, four arms, the same statistic. Only the counts of planted members per kind differ.",
+  "seeds": {
+   "fixed": [
+    9172,
+    14112
+   ],
+   "fresh": "202611202: the run day with a 2 for the second round, passed with --seed, run once after the fixed seeds"
+  }
+ },
+ "runs": [
+  {
+   "GATE_SOUND": false,
+   "PASS": false,
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5_plant_red": false,
+   "counts": {
+    "admitted_old_holder": 0,
+    "false_leave": 0,
+    "recall_hit": 1600,
+    "recall_n": 1600,
+    "trap_as_if_removed": 0
+   },
+   "mean_error": {
+    "A": 0.026559793256178025,
+    "AB": 0.005336310528031889,
+    "AS_IS": 0.04774666080909732,
+    "C": 0.023899918712720507
+   },
+   "not_preregistered": {
+    "trap_as_if_removed_admitted": 0
+   },
+   "seed": 202611202,
+   "worlds": 400
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+  "verdict": "GREEN",
+  "seeds": [
+    11,
+    7,
+    20261008
+  ],
+  "worlds_per_seed": 500,
+  "twin": {
+    "fails": {},
+    "worlds": 1500,
+    "worlds_with_a_partly_folded_cluster": 1492,
+    "worlds_with_a_multi_cluster_wave": 1246
+  },
+  "known_failure_twin": "K1 holds",
+  "plants": {
+    "total-count": {
+      "red": true,
+      "fails": {
+        "I1": 1499
+      }
+    },
+    "no-gate": {
+      "red": true,
+      "fails": {
+        "I5": 1009
+      }
+    },
+    "done-in-waves": {
+      "red": true,
+      "fails": {
+        "I2": 862,
+        "I3": 862
+      }
+    },
+    "literal-list": {
+      "red": true,
+      "detail": [
+        "K1 {'test_red': 'FAILS', 'test_red_new_reason': 'FAILS', 'test_green': 'FAILS', 'test_green_then_red': 'FAILS', 'test_gone': 'FAILS'}"
+      ]
+    }
+  },
+  "plants_run": 4
+}

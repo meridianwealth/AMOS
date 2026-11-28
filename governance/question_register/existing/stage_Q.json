@@ -1,0 +1,143 @@
+{
+ "group": "stage_Q",
+ "count": 8,
+ "questions": [
+  {
+   "id": "CQ-Q01",
+   "source": "Part 1",
+   "family": "Q Recovery",
+   "text": "Is there a tested smallest-safe rollback point / last qualified frozen champion with restoration permission and shadow replay?",
+   "required_answer_form": "Rollback ID + test",
+   "trigger": "MANDATORY_WHEN_CLAIMING_REPAIR; MANDATORY_WHEN_RECOVERY",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Actual CI/canary/rollback and security permission environments",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-Q02",
+   "source": "Part 1",
+   "family": "Q Recovery",
+   "text": "Can the system recover from a standing start, corrupted shared state, trusted-time failure, bad state, human unavailability, compromised model or source outage, to the last safe checkpoint?",
+   "required_answer_form": "Recovery test result",
+   "trigger": "MANDATORY_WHEN_RECOVERY",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T19 Broker / venue / counterparty / outages",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-Q03",
+   "source": "Part 1",
+   "family": "Q Recovery",
+   "text": "For protected incidents, is there deterministic containment, isolation/stop with unaffected work continuing, owner notification, recovery checkpoint and external evidence preservation?",
+   "required_answer_form": "Containment event",
+   "trigger": "MANDATORY_WHEN_RECOVERY; MANDATORY_WHEN_SAFETY",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "O08 Resilience: backup, DR, restart",
+   "related_lf": "LF15"
+  },
+  {
+   "id": "CQ-Q04",
+   "source": "Part 1",
+   "family": "Q Recovery",
+   "text": "What is the earliest prospective warning for each incident family and its false-alarm rate?",
+   "required_answer_form": "Warning lead + false alarms",
+   "trigger": "MANDATORY_WHEN_RECOVERY",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "—",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q18 | What future failure would invalidate current chosen route soonest?",
+   "part2_variants_merged": 3
+  },
+  {
+   "id": "CQ-Q05",
+   "source": "Part 1",
+   "family": "Q Recovery",
+   "text": "Are safe alternate routes ready when a protected bug blocks progress?",
+   "required_answer_form": "Route list",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "What capability remains SAFE AND USEFUL?",
+   "part2_variants_merged": 3
+  },
+  {
+   "id": "CQ-Q06",
+   "source": "Part 1",
+   "family": "Q Recovery",
+   "text": "What recoverability class, rollback plan and maximum authorised effect apply to a proposed consequential action?",
+   "required_answer_form": "Class + plan",
+   "trigger": "MANDATORY_WHEN_RESERVED",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "O08 Resilience: backup, DR, restart",
+   "related_lf": "LF15"
+  },
+  {
+   "id": "CQ-Q07",
+   "source": "Part 2",
+   "family": "Q Recovery & continuity",
+   "text": "Ten-move continuity: what are the next moves on success and on failure, which run in parallel, and which alternative branch activates if an action fails its promised effect — adaptive in depth, not a fixed serial backlog?",
+   "required_answer_form": "Primary + branch moves with owner, precondition, receipt, failure branch",
+   "trigger": "At every material checkpoint and after any failed action",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T10 Capacity / liquidity",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-Q08",
+   "source": "Part 2",
+   "family": "Q Recovery & continuity",
+   "text": "Route-switch contract: what evidence makes Route C (clean-room rebuild) or Route D (pivot or alternative mission) rational versus Route A (targeted repair) or Route B (narrow substitute)?",
+   "required_answer_form": "Switch evidence vs predeclared thresholds + chosen route",
+   "trigger": "When repair attempts repeatedly fail or a strategic alternative appears",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O02 Self-repair / health / work orders",
+   "related_lf": null
+  }
+ ]
+}

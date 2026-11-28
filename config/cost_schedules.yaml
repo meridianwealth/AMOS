@@ -1,0 +1,81 @@
+# Cost schedules declared as DATA
+# ================================
+# `G06 CP-COST-CONFIG` (ledger addenda 363 step 5, 432).
+#
+# A row here becomes a `CostSchedule` in the registry, resolved exactly as the
+# measured schedules in `adaptive_apex/execution/cost_registry.py` are. It is
+# read by `registry_with_config()` and validated by
+# `execution/cost_schedule_config.py`.
+#
+# THIS FILE SHIPS EMPTY, AND THAT IS DELIBERATE
+# ----------------------------------------------
+# Registering a schedule is a MEASUREMENT ACT: it asserts what a venue charges
+# this account, and the registry's rules are no default, no nearest match, no
+# silent zero. A refactor that added a row here would be registering a cost
+# figure it had not measured. An absent or empty file yields exactly
+# `build_default_registry()`, and a test asserts that.
+#
+# WHAT A ROW MUST CARRY, AND WHY EACH IS REFUSED IF MISSING
+# ----------------------------------------------------------
+#   schedule_id, version          identity. A struck id is never reused.
+#   venue, account_class,
+#   instrument_id, liquidity_role the resolution key.
+#   effective_from                when the fee applied in the world.
+#   effective_to                  when it stopped — `null` for still open.
+#                                 REQUIRED AS A KEY even when null: a schema
+#                                 where omission means "open" cannot tell an
+#                                 open row from a forgotten one (Kimball Type 2
+#                                 mandates the expiration column).
+#   recorded_at                   when Apex LEARNED of it. A schedule learned
+#                                 after a decision was not available to it.
+#   commission_bps, spread_bps    the figures.
+#   provenance                    **R1, and it is a required field here rather
+#                                 than a convention**: a primary source cited,
+#                                 or "derived from data" naming the data, or
+#                                 "chosen a priori" with the reasoning. Never
+#                                 blank. It is prefixed onto the schedule's
+#                                 `stated_gaps`, so a consumer of the estimate
+#                                 reads the basis — a provenance kept in a YAML
+#                                 comment is one no consumer can see.
+#
+# Optional: stated_gaps (a list of strings), and any other `CostSchedule`
+# field. **An unknown key RAISES** rather than being ignored, because eight
+# fields default to 0.0: a misspelled per-share leg would otherwise load as a
+# schedule that does not charge it.
+#
+# The interval is half-open `[effective_from, effective_to)`, which is what
+# `CostSchedule.covers()` implements — so a superseding row opens exactly on the
+# date the old one closes, as BTC-USD v1/v2 and ISUS v1/v2 already do. A row
+# overlapping a measured schedule is REFUSED at load, not resolved by
+# precedence: two sources for one number is R-002.
+#
+# A WORKED EXAMPLE, COMMENTED OUT SO IT REGISTERS NOTHING
+# --------------------------------------------------------
+# schedules:
+#   - schedule_id: EXAMPLE_ONLY_NOT_REGISTERED
+#     version: "1"
+#     venue: kraken
+#     account_class: retail_spot
+#     instrument_id: EXAMPLE-USD
+#     liquidity_role: taker
+#     effective_from: 2026-10-01
+#     effective_to: null
+#     recorded_at: 2026-10-01
+#     commission_bps: 80.0
+#     commission_flat_usd: 0.0
+#     spread_bps: 5.0
+#     spread_spread_bps: 0.0
+#     slippage_bps: 0.0
+#     slippage_spread_bps: 0.0
+#     impact_coefficient: 0.0
+#     transaction_tax_bps: 0.0
+#     fx_conversion_bps: 0.0
+#     custody_annual_bps: 0.0
+#     typical_hold_days: 0.0
+#     provenance: >-
+#       PRIMARY SOURCE: the venue's published fee schedule, Tier 1, read on
+#       <date>. NOT verified against a fill on this pair; interim, UNMEASURED.
+#     stated_gaps:
+#       - "slippage and impact UNMEASURED for this instrument"
+
+schedules: []

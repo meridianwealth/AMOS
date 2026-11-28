@@ -1,0 +1,1 @@
+dcc3d60128c89ba94dc63628034d9d04da8959e2  amendment-1 (2026-10-30, after the deciding run); superseded 31852add6c5c7fc3e5be707f12742529e17b1c8e (first)

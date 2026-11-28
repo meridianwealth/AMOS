@@ -1,0 +1,1323 @@
+# SUPERSEDED 2026-09-08 by amos_health_checker_v8.yaml (v8 fold-in landing act; Master Architectural Control
+# Standard v2.1 implementation). Kept on disk as evidence per the supersession pattern — do not build from this
+# file. See the MILESTONE_LEDGER.md addendum of the same date.
+meta:
+  title: 'AMOS Health Checker v7 rev 2 — consolidated design (2026-09-04); rev 2 fixes: comma-split lists quoted,
+    H22–H26 recorded as reserved/parked, seven-checker wording, provenance path'
+  supersedes:
+  - amos_loop_health_harness_v1.yaml
+  - amos_health_checker v2–v6 overlays
+  purpose: Diagnose and report everything about the estate — every component, loop, joint, learner, the architecture
+    and the goal — in plain words with a fix class; never edit a loop; log every check.
+  scope:
+    in_scope:
+    - test every component on seven checkers
+    - detect stuck and hallucination
+    - measure productivity and drift
+    - check architecture sync and governance conformance
+    - keep the goal clear with the owner
+    - watch the joints between loops
+    - REPORT all of it in plain words with a fix class
+    - log every check
+    out_of_scope_for_now:
+    - appointing reviewers
+    - declaring shadow phases
+    - buy-vs-build decisions
+    - making changes to any loop — the checker reports and proposes; it never edits
+    gap_register_role: 'a REPORTING surface: every gap the checkers find (incl. the operational ones — order idempotency,
+      reconciliation, corporate actions, secrets, backups, bus factor, disconnects, clocks) is listed with size,
+      owner and fix class; adoption is a separate act'
+  checkers:
+  - CORRECT (safety invariants)
+  - ALIVE (bounded liveness)
+  - GROUNDED (every output cites a real record)
+  - PRODUCTIVE (yield vs control charts)
+  - ARCHITECTURE (spec↔code↔governance conformance)
+  - DOUBLE_LOOP (goal clarity)
+  - HARMONY (the joints)
+  ledger: ATTESTED is not a checker — it is the one append-only harness ledger every checker writes to; every check
+    leaves a receipt
+  score: per component = minimum across the seven checkers, 0–4 bands (ML Test Score rule); the Crew page shows
+    the word — fine / watch / not graded — and the failing lens
+  posture: read-only over every loop's traces and ledgers; sandbox planted worlds (zero KC4); writes only its own
+    harness ledger
+  zero_trial_rule: Harness runs consume ZERO KC4 trials. They execute only on synthetic series, bootstrap resamples,
+    or already-spent windows — never on the live held-out. Stated here so nobody counts them.
+  wire_do_not_duplicate: 'The harness reuses, and must not re-implement: research/monte_carlo.py (both methods),
+    research/hansen_spa.py, research/deflated_sharpe.py, research/walk_forward.py, research/holdout.py, runtime/regime_filter.py,
+    strategy_testing/kill_criteria.py, research/detectability.py, and the existing defect-pin suites. The write
+    session reconciles this list against the repo before coding.'
+  goal_80_20: I/D/R fix classes resolvable from the page; C/G are the <= 20% that go to Claude Code
+structure:
+  structure: SEVEN INDEPENDENT CHECKERS — Correct, Alive, Grounded, Productive, Architecture, Double-loop, HARMONY
+    — each its own process with its own cadence, detection record and earned freeze authority; all write to ONE
+    harness ledger; a checker's own failure stalls only itself (monolith coupling froze the estate 55 false-freeze
+    days in 24 weeks vs 11 segmented)
+  freeze_scope: authority scoped to the loop whose station was flagged; cross-loop only via shared fact types; STORM
+    MODE (H31) suspends all freeze authority while the estate-wide false-alarm budget is exceeded
+  basis: 'checkersim.py: segmentation by lens cut false-freeze days 5x; tiering by lens (whole lens weekly) cost
+    7x more in undetected-fault damage than tiering by check cost'
+cadence:
+  rule: EVERY checker runs a LIGHT probe nightly and a HEAVY suite weekly (monthly where measured detection holds);
+    no lens is ever entirely weekly
+  rotation: H29 — each night a random seventh of components ALSO gets its heavy suite; no component goes more than
+    ~7 days without a heavy look and evasive faults cannot time the schedule
+  light_nightly:
+    Correct: invariants, cheap metamorphic relations, smoke planted cases
+    Alive: heartbeats, time-in-stage deadlines, queue ages, repeat-action detector
+    Grounded: deterministic record checks on money/ruling outputs + sample
+    Productive: control-chart points
+    Architecture: traceability diff on the day's commits, orphan-citation scan
+    Double_loop: attribution of the day's work to goal lines
+  heavy_weekly:
+    Correct: full planted-world suites from design_sims, mutation drills
+    Alive: loop-detection over the week's traces
+    Grounded: full atomic-claim pass
+    Productive: constraint finder, drift tests
+    Architecture: full reflexion model, governance conformance table, chaos drills
+    Double_loop: vision-drift classification, compounding check
+  quarterly_or_on_change:
+  - coverage (SBC n=1000) for every quoted quantile
+  - replication of published effects
+  - architecture benchmark (archsim)
+  - blockers ranking
+  measured: 'checkersim.py: light-nightly + heavy-weekly reached 0.6-day detection and fault cost 9 at 40% of the
+    compute of everything-nightly (0.2 days, cost 3); tiering by lens gave 3.3 days and cost 66'
+freeze_policy:
+  red: spawn and judge frozen; attribution to a station; fix is its own act; harness re-run green before resuming
+  amber: control-limit alarm — investigation opened, loop continues; three consecutive ambers on one metric = red
+  false_alarm: logged against H10; two false alarms from one suite = suite quarantined with a dated note until repaired
+  authority: only suites with 100% mutation recall AND false-alarm rate under the ruled floor may raise RED; all
+    others AMBER-only until they earn it (authority ladder)
+  scope: RED in a fabric station freezes fabric level-moves; RED in a creation station freezes spawn and judge;
+    RED in a testing station freezes promotions; cross-loop freeze only when a shared fact type (targeting table,
+    scorecard) is affected
+checkers:
+  correct:
+    generators:
+    - id: empirical_bootstrap
+      what: stationary block-bootstrap of real instrument returns (dependence preserved), with NO planted content
+        — the pure-null series
+      note: same resampler the SPA null uses; here it generates full price paths, nothing is fitted to it
+    - id: parametric_jump_sv
+      what: jump-diffusion with stochastic volatility (Merton/Heston family) — planted drift patches of known Sharpe
+        at known times and regimes
+      note: deliberately a different model family from the loop's Yang-Zhang realized-vol and HMM machinery
+    - id: adversarial_regimes
+      what: regime-switching paths with planted, filtered-detectable switches, plus hostile cases — regime-in-regime,
+        trend-with-jumps, volatility bursts inside calm labels
+      note: exists to make the regime detector and the edge map fail honestly, not to flatter them
+    planted_defects:
+    - mixed price basis (S023 replay)
+    - look-ahead field
+    - survivor-only universe
+    - duplicated series under two names
+    - smoothed labels
+    - missing embargo
+    - both _d and _4h fields
+    suites:
+      planted_truth:
+        what: run the ENTIRE loop end-to-end on generated paths where content is known
+        checks:
+        - 'false_pass_rate: pure-null runs reaching status passed ~ H1 alpha, inside its binomial interval'
+        - 'power: planted edges recovered at H2 rates at MinTRL lengths; misses reported by station reached'
+        - 'deflation_calibration: best deflated score across N null trials must NOT clear gate 2 (False Strategy
+          Theorem replicated on our own machinery)'
+        - 'regime_lag: detector finds planted switches within the lag F28 later assumes; measured lag distribution
+          published'
+        - 'cluster_recovery: planted correlated families recovered as clusters; planted tail dependence found by
+          the lower-tail estimator; effective N within +/-1 of planted truth'
+        - 'defect_catching: every planted defect stopped at the station that owns it (data gate, standing rules,
+          embargo)'
+        - 'attribution_calibration: planted telemetry breaches map to their dial''s route at 100%; double-crossings
+          resolve to the FIRST dial crossed'
+        - 'remedy_routing: planted data shortfalls take the ruled remedy order; parked items carry their shortfall
+          number'
+      coverage:
+        modules:
+        - MinTRL
+        - PSR
+        - drawdown loss quantile
+        - triple-penance time quantile
+        method: generate from a known model, compute the 95% bound, count exceedances across 1000 replications;
+          rank-histogram shape read per Talts for the direction of any miscalibration
+      metamorphic:
+        relations:
+        - scale returns by k>0 -> DSR, downside correlation, cluster ids unchanged
+        - add an exact duplicate strategy -> effective N unchanged AND gate 4 fails the duplicate
+        - shift regime labels one bar forward -> regime-lag door fails
+        - permute trial insertion order -> registry, clusters, effective N identical
+        - reverse the time axis -> point-in-time checks fire
+        - reorder OHLC columns -> data gate verdict unchanged
+        - shift every window by exactly one embargo length -> verdicts unchanged
+        - replace averaging with best-variant selection in a sandbox -> ensemble invariant flags it
+      mutation:
+        what: in a sandbox, deliberately break one station at a time (drop the embargo, smooth the labels, double-count
+          a trial, widen a register pattern) and confirm the harness goes RED and attributes the break to the right
+          station
+        note: this is the harness testing itself (H10); it extends the project's defect-pin practice from reference
+          repairs to every station
+      replication:
+        what: the known-knowns tier must re-find time-series momentum (Moskowitz-Ooi-Pedersen 2012), cross-sectional
+          momentum (Jegadeesh-Titman 1993) and carry (Koijen et al. 2018) on our universe
+        tolerance: H7 — diagnosis trigger only; a miss opens a data-vs-engine investigation, it does not gate
+    adversarial_worlds:
+      classes:
+      - crisis replays (2008, 2020, 2022, flash-crash days)
+      - adverse-selection fills
+      - liquidity evaporation
+      - stop-hunt paths
+      - correlation collapse (book-level)
+      - venue outage
+      outputs:
+      - stress margin per strategy per class (distance of each F28 dial from breach)
+      - tester stress accuracy (did channels alarm in the right order)
+      rule: a negative stress margin under the mildest class -> AMBER annotation on the scorecard row; never an
+        automatic retire; stress margins never edit F28 (M-R4/M-R5 preserved)
+    creation_station_requirements:
+      data_gate:
+      - catches every planted defect
+      - verdict invariant to column order
+      regime_detect:
+      - planted switches within stated lag
+      - future-perturbation invariance
+      - smoothed labels voided
+      trial_registry:
+      - N in = N rows
+      - permutation invariance
+      - duplicates not double-counted
+      edge_map:
+      - planted regime-conditional edge maps to the right regime weights
+      - in-sample-only fit verified
+      family_conventions:
+      - planted plateau recognised
+      - planted cliff rejected
+      spawn:
+      - freeze absolute under mutation (attempted post-spawn edit refused)
+      - shape→family map version stamped
+      pilot_test:
+      - pilot windows leak-free under planted overlap
+      - 'continue-or-kill only: planted adjustment attempt refused'
+      spec_ensemble:
+      - planted lucky variant does not dominate the average
+      - selection sandbox flagged
+      regime_weight_test:
+      - null benchmark and SPA null wired
+      - nested cases counted as one trial
+      judge:
+      - false pass ~ alpha
+      - power per H2
+      - quantile coverage per H3
+      - duplicate fails gate 4
+      scorecard:
+      - every harness run leaves no row, no trial, no held-out consumption
+      edge_screen:
+      - planted edges detected regime-blind (label not an input)
+      - planted shapes classified to the right family slot
+      not_ready_remedy:
+      - planted shortfall (short by N) routes to the correct remedy in order — pool, source, re-bar, park
+      - no floor lowered to admit the short series
+      tier_budget:
+      - planted survival counts re-rule the split with the ruled shrinkage toward 50/35/15
+      - no re-ruling fires below the minimum forward count
+      known_knowns_inventory:
+      - a planted published-effect entry reaches edge_screen as a KK hypothesis with its citation intact
+      forward_results_lanes:
+      - planted live telemetry crossing exactly one known F28 dial produces exactly that attribution route
+      - planted no-dial-crossed score decline routes to retire and writes the fade rate to g5 priors
+      - no lane ever edits a stored recipe (attempted edit refused under mutation)
+      - paper trades weighted below live per the ruled exchange rates
+  alive:
+    deadlines: max time-in-stage and max queue age per stage set from the first phase's MEASURED distribution (control
+      limits); `unmeasured` until then — no invented deadlines
+    repeat_action_detector: identical action set across N ticks with no state change = loop; N from measured baseline
+  grounded:
+    deterministic_first: record id exists · cited field matches · record timestamp precedes the output; any failure
+      = hallucination class defect, emitter halted
+    llm_assist: atomic-claim extraction by an LLM is AMBER-only, never a red trigger
+    coverage: full check on outputs that move money or change a ruling; sampled elsewhere with the sample rate on
+      its own control chart
+  productive:
+    dashboard:
+      per_batch_metrics:
+      - placebo pass rate
+      - survival by tier
+      - deflation hurdle trajectory
+      - effective N vs raw trials
+      - held-out consumption
+      - unmeasured share at gate 4
+      - SPEC SILENT count per family
+      - attribution-route frequencies
+      - live-vs-predicted retention
+      alarm_rule: H8 — 3-sigma control limits; an alarm names the station, not just the metric
+  architecture:
+    basis: reflexion models compare a high-level intended architecture with a model extracted from the code and
+      classify each dependency as convergent, divergent or absent (Murphy–Notkin–Sullivan 2001, grade A); architectural
+      drift/erosion (Perry–Wolf) must be checked regularly because it cannot be prevented by construction; requirements
+      traceability matrices; evolutionary-architecture fitness functions (grade B)
+    sync_spec_to_code:
+      method: 'reflexion model per loop: intended = spec nodes and edges (YAML) + glossary; source model = module/function
+        graph extracted from the repo + test names; classify every mapping as CONVERGENT (spec node ↔ module ↔ test
+        all present), DIVERGENT (code does something the spec does not say, or spec says something the code does
+        not do), ABSENT (spec node with no module or no test)'
+      outputs:
+      - 'traceability matrix: spec node → module(s) → tests → register rows'
+      - drift list with class and first-seen date
+      - 'the v21→v23 skew class: spec text that never landed as code, and code that never landed as spec'
+      rule: a DIVERGENT or ABSENT item on a money-moving or judge-path node is RED (freeze scoped to that loop);
+        elsewhere AMBER with a runbook entry
+    governance_conformance:
+      checks:
+      - every in-force register row has at least one enforcement point in code (a refusal, a pin, a test) — rows
+        with none are GAPS
+      - every ruling id cited in code, spec or ledger exists in the register — citations of non-existent rulings
+        are hallucinations (the R-EST-3 collision class)
+      - 'ledger addenda append-only; register edits only via addendum (mutation: in-place edit → caught)'
+      - two-lane classification present on every decision path; a research-lane change occurring mid-phase is a
+        violation
+      - 'single-writer map: exactly one producer per fact type in the code graph'
+      - mandate anchors (long-only, no borrowed exposure, screen-on-touch, Sharia sign-off gate) have refusal tests
+        that fire under mutation
+      - 'KC4 completeness: every path that runs a rule on data writes a registry row before it reads the answer'
+      outputs:
+      - 'governance conformance table: ruling → enforcement point → test → last verified'
+      - gap list (rows without enforcement) and orphan list (citations without rows)
+    workflow_optimisation:
+      method: from the latency ledger, attribute each unit of waiting to the rule or structure that caused it (boundary
+        wait, sequential stage, per-strategy re-measurement, empty batch, missing input); rank by days lost; for
+        each, classify the remedy under the first law — WAITING removable (propose) vs EVIDENCE (never propose)
+      outputs:
+      - ranked proposals with expected days recovered, each tagged I (input) / R (re-rule within rules) / G (new
+        ruling) / C (code); evidence-touching items listed as 'not proposable' with the law that forbids them
+      guard: proposals never shorten held-out, maturation, MinTRL or gate thresholds; the lens may only propose
+        re-timing, overlap, pooling, WIP and inputs (streamlining doctrine)
+    blockers_register:
+      method: 'dependency graph of what is blocked on what: inputs owed (envelope, names, sign-offs), data (feeds,
+        cache fields), vendor tiers, rulings pending, code acts pending; each with owner, cost to unblock, what
+        it unlocks (the B1–B8 pattern generalised and kept live)'
+      outputs:
+      - blockers table ranked by value-unlocked ÷ cost, owner named, age tracked; a blocker older than one phase
+        with no owner action is AMBER on the desk
+    architecture_goal:
+      form: 'LEXICOGRAPHIC, never a weighted sum: (1) constraints — false-pass share <= alpha-derived cap, zero
+        mandate incidents, evidence parameters untouched; (2) maximise matured alpha toward the capital milestone;
+        (3) minimise cost; ties -> the simpler design'
+      ambiguity_test: share of plausible goal weightings under which the best design changes (robust decision-making);
+        if a weighted-sum goal is ever proposed and its ambiguity score exceeds 0.10, the checker refuses to optimise
+        and asks for the goal to be ruled
+      basis: 'architecture MC (archsim.py, 300 seeds, fault injection): weighted-sum goals flipped the winning design
+        20% of the time and ''capital-first'' selected a design that doubled false positives; the lexicographic
+        order selected the same design under every weighting'
+      first_findings:
+      - 'data gate = single point of failure: 6%/phase outage costs 7% alpha and all incidents -> proposal: replica
+        gate (fix class C, cost 20)'
+      - two-lane cadence worth ~200 days of waiting over 24 phases
+      - aggressive WIP (double spawns) fails constraint (1) — never proposable
+    weakness_checks:
+    - load-bearing assumptions (dependents x unmeasured-ness)
+    - single points of failure (chaos drill in sandbox)
+    - hidden coupling (fact-type fan-in, cycles, single-writer breaches via DSM)
+    - unguarded paths (data-to-money routes without refusal/pin/trial)
+    - bottleneck concentration (latency ledger)
+    - governance debt (pending rulings, orphan citations, ageing blockers)
+    cadence: sync and governance conformance on every commit (CI) and nightly; workflow optimisation, blockers,
+      weakness checks and the architecture benchmark at each boundary
+    surface: 'Crew page → ''Architecture'' card: drift count, governance gaps, top-3 workflow proposals, blockers
+      ranked; each line with its runbook and fix class'
+    tooling_reuse: sectiongraph.py (§-reference graph) for spec-side edges; the trial registry, register and ledgers
+      for governance; the latency ledger for workflow — no fourth copy
+  double_loop:
+    goal_contract: 'the goal as a versioned, ratified object: lexicographic priorities (H19), milestones (£100k;
+      first real fill; living book; multi-user) each with its done-measure, transitions in progress (paper->live,
+      single->multi) each with its gate; changed only by Hussain''s ruling; every version dated'
+    attribution_rule: every proposal, ruling, build act and page cites the goal line it serves; unattributable work
+      is a VISION GAP — flagged, counted, never absorbed
+    compounding_check: an accepted change must move >= 1 milestone forward and none backward (ratified capabilities
+      cannot regress); a change that helps the current stage but blocks a transition is flagged non-compounding
+      before it lands
+    vision_drift: reflexion one level up — intended vision (goal contract) vs enacted vision (what the phase's work
+      and spend actually served), classified convergent / divergent / absent
+    triggers_for_asking_the_owner:
+    - architecture goal-ambiguity score rises above floor
+    - vision gaps accumulate (unattributable work > ruled share)
+    - a transition stalls for a full phase
+    form_of_the_ask: one plain question on the desk with the evidence and a recommendation; the answer becomes the
+      next goal version; the digest later reports what that goal change did (the same closed loop as pins and appetite)
+    basis: 'Argyris & Schön double-loop learning (grade A/B): single-loop corrects actions, double-loop revises
+      the governing variables; without it a system optimises ever better toward a goal nobody re-examined'
+  harmony:
+    watches_the_joints:
+    - 'Look -> Make: targeting rows become spawns within one batch'
+    - 'Make -> Prove: passes become paper strategies within one tick'
+    - 'Prove -> Look: matured verdicts reach the router at the next boundary (never before)'
+    - 'Pay -> Prove: sign-offs and envelope lines are reflected in the scheduler the same day'
+    reconciliation: spawns = registry rows = paper strategies + rejections; targeting rows handed = data-gate verdicts
+      received; verdicts issued = ledger entries
+    light_nightly:
+    - hand-off latencies vs measured deadlines
+    - queue ages at each joint
+    - ledger reconciliation counts
+    heavy_weekly: 'the harmony simulation (harmony3.py) re-run with live parameters: matured learning must still
+      beat none, chasing must still be worse, coverage quota must still open families; a direction flip is a RED
+      on the joint concerned'
+    freeze_scope: a red freezes only the downstream hand-off of the failing joint, never the loops themselves
+    basis: three loops that fire each other need a checker that owns the joints; the end-to-end MC (harmony3.py)
+      is its standing suite
+tester_scoring:
+  verdict_ledger: every promotion-judge verdict written at decision time with channels fired, evidence values, thresholds
+    in force, batch id (unchanged)
+  maturation: a verdict is scored only after max(triple-penance horizon, family MinTRL forward count) — never early
+    (M-R1, preserved verbatim)
+  channel_scoring: precision, recall, empirical coverage of every quoted interval, realised CUSUM run length, G3
+    predicted-vs-live calibration — computed on matured verdicts only; UNRESOLVABLE excluded and counted
+  authority_ladder: RED-trigger / AMBER-only / QUARANTINED; one step per phase at boundaries, shrunk toward initial;
+    floors precision >= 0.5 with matured N >= 20 (M-R2/M-R3) — the same ladder H12 applies to harness suites
+  allocator_scored: slot decisions vindicated against the paper counterfactual of the best passed-over candidate
+    (M-R7); consequences at boundaries only
+  documentation_contract: full candidate tables incl. losers, pins/parks with counterfactuals, hysteresis holds,
+    near-misses, channel silences, stress margins, envelope/threshold versions — all written at decision time (unchanged)
+  synthetic_first: channels are vindicated immediately on planted and adversarial cases; real maturation confirms
+    later; authority still moves only on matured evidence
+concurrency_rule_S_R5:
+  rule: any two tasks with no data dependency (fact-type/lineage graph) run simultaneously; serialisation is allowed
+    only where one task consumes the other's output, and the code cites the dependency
+  checks:
+    serialised_without_dependency: 'Alive/Productive — from trace timestamps + the dependency graph: task B started
+      only after task A finished with no edge A->B -> work order, fix class C, both tasks and the missing edge named'
+    race: Correct/Harmony — task B started before a task it depends on finished -> RED on the joint, fix class C
+  applies_to: every loop; first target the fabric's modules (sentinel, pre-screener, ladder, buckets, governor,
+    router)
+  dependency_graph_source: 'MEASURED, never hand-declared: edges derived each tick from the truth layer''s lineage
+    records (which facts each task read and wrote); a declared edge with no lineage evidence is flagged; an observed
+    read with no declared edge is added — concsim.py: a graph missing 30% of edges produced 2 false waste flags
+    per tick and missed a third of races; an exact graph produced none'
+  measured: 'concsim.py (200 seeds, 12-task loops): linear 36.4 per tick with 9 waste flags; naive parallel 4.7
+    with 11.8 races; dependency-aware 12.6 with 0 flags and 0 races'
+  basis: Hussain's design intent (2026-09-04); the streamlining doctrine's overlap rule generalised from stages
+    to tasks
+learning_health_H32:
+  learners:
+  - fabric attention index & router credits
+  - bucket parameters (P-R33 thresholds)
+  - tier budget (R-CL-14)
+  - edge map regime weights
+  - family conventions
+  - tester channel authority
+  - allocator slot-score weights
+  - owner calibration (Train)
+  - goal contract versions
+  questions_per_learner:
+    improving: vindication metric trends up vs its no-learning counterfactual (shadow slice / singles twin / initial
+      weights), on a control chart
+    disciplined: every update occurred at a boundary from matured inputs; any other update = chasing, RED
+    not_overfitting: planted-world score and live agreement move together; a widening gap = learned the test, AMBER
+      then RED
+    not_frozen: weights moved when matured evidence crossed the update rule; unchanged for two phases with evidence
+      pending = frozen, AMBER
+    forgets_correctly: forgetting rate vs the measured rotation of its inputs (P-R14 derivation), inside band
+  cadence: light nightly (discipline check on the day's updates); heavy at each boundary (trend, overfit, frozen,
+    forgetting)
+  surface: Crew page -> each learner shows one word; the lesson card says in plain words whether the machine is
+    getting smarter here and why
+  basis: learning was monitored by four checkers indirectly; nothing said per learner whether it learns well; Hussain's
+    question 2026-09-04
+recurrence_escalation_H33:
+  rule: findings are counted by class over time on a control chart; a class recurring past its limit escalates the
+    work order from 'fix this instance' to 'fix the process', with the process root named
+  first_template: the UNIFIED CHANGE TEMPLATE — every act must carry its spec node, ledger line, tests and register
+    row together; enforced as a pre-commit refusal so 'code ahead of spec' becomes impossible rather than repeatedly
+    caught
+  other_examples:
+  - repeated stale locators -> matrix regeneration bound to the commit hook
+  - repeated chasing updates -> boundary check moved into the learner's write path
+  - repeated false alarms from one suite -> suite quarantined and its mutation recall re-measured
+  basis: longitudinal drift analysis separates recurrent patterns from isolated anomalies (architecture-conformance
+    literature); Hussain's question 2026-09-04
+component_lab:
+  check: run this component's suites in the sandbox with a fresh seed; receipt to inbox and harness ledger
+  try: read-only playground (label a month, replay a day, screen a ticker); never changes anything
+  experiment:
+    what: sweep a pre-registered parameter across planted worlds AND in-sample history; show the metric per setting
+      on the component's report card; emit a PROPOSAL
+    rules:
+    - each sweep run is a counted trial
+    - per-component per-phase cap on experiments
+    - proposal requires planted-world and in-sample agreement
+    - proposal takes effect only at the next boundary (research lane)
+    - proposal records its prediction and is scored at maturity like a verdict
+    - repeated failed proposals suspend Experiment rights for that component for one phase
+    - parameters classified as EVIDENCE (held-out length, gate thresholds, maturation) are never sweepable — only
+      WAITING parameters
+  worth_experimenting_flag: raised when the gap between promised and delivered (planted score, live-vs-assumed line,
+    control chart) drifts outside its band; pre-loads the likeliest parameter
+report_record_H27_H28:
+  purpose: a finding without a locator is a complaint; with one it is a work order the agent can act on without
+    breaking something else
+  fields:
+    finding_id: stable id; links to the harness ledger run, seed and inputs that produced it
+    component: canonical glossary label + component number (1–50) + loop
+    lens: which checker raised it (Correct / Alive / Grounded / Productive / Architecture / Double-loop / Harmony)
+    symptom: one plain sentence + the question id(s) from the bank that failed
+    evidence: the trace lines, ledger entries, planted-world outputs or control-chart points — with hashes
+    locator:
+      files: module path(s) and the exact functions/classes implicated, from the traceability matrix (spec node
+        → module → tests)
+      spec_node: YAML anchor in the governing spec
+      rulings_in_force: register ids that constrain any fix here (a fix that contradicts one is not a fix)
+      tests_that_pin_it: the test names that must stay green, and the one(s) that must go from red to green
+      dependents: 'from the dependency graph: every module and fact type that reads this component''s output — the
+        blast radius'
+      lane: measurement or research — decides whether a fix may land today or at the boundary
+    likely_cause: from the runbook, with its vindication rate
+    fix_class: I / D / R / C / G
+    safe_change_envelope: what may be touched (the implicated functions) and what may not (dependents' contracts,
+      rulings, evidence parameters); parameters classified EVIDENCE are never in the envelope
+    verification_required: 'the exact checks that must pass after the fix: the failing test green, all pinning tests
+      green, dependents'' contract tests green, the full suite, raw git verification'
+    do_not: known traps for this component (e.g. 'do not widen the register pattern', 'do not shrink the selection
+      score', 'do not reuse the current held-out')
+  root_cause_grouping:
+    rule: findings from several checkers that share a lineage ORIGIN are grouped into ONE work order with every
+      lens attached, keyed by the origin component; the agent fixes the origin first; dependents' findings auto-close
+      on re-check
+    basis: without grouping, 142 of 285 fixes were duplicates and agent-days doubled (workordersim.py, 60 seeds)
+  locator_freshness:
+    rule: 'locators are generated at report time from the traceability matrix at the current commit (HEAD); an order
+      whose locator predates the code it points to is BLOCKED: locator stale until regenerated'
+    basis: 30% stale locators raised reopens from 58 to 97 and agent-days by 12%
+  verification_mode: 'verification_required ALWAYS includes: failing test green, pinning tests green, dependents''
+    contract tests green, full suite, raw git verification — verifying only the failing test is forbidden (5.5 escaped
+    breaks per 24 weeks in simulation)'
+  work_in_progress: at most 8 open work orders in the agent's queue; ordered by severity = lens weight x blast radius
+    (dependents) x money-path flag; the rest wait visibly in the register
+  agent_protocol: the agent opens a finding, reads locator and dependents before any edit, changes only inside the
+    safe envelope, one act per finding, runs verification_required, and closes the finding with the git evidence;
+    a fix touching anything outside the envelope re-opens as a proposal (fix class G or C with review)
+  source_of_truth: locators are generated from the traceability matrix and the code dependency graph the Architecture
+    checker already maintains — never hand-typed
+  basis: spectrum-based fault localisation and change-impact analysis (grade A/B); the estate's own rule that a
+    reference must exist before it is cited
+runbooks:
+  form: symptom -> checks (question ids) -> likely cause -> fix class
+  fix_classes:
+    I: input from Hussain (envelope, pin, ruling, sign-off)
+    D: data (vendor, cache, quality)
+    R: re-run / re-rule within existing rules
+    C: code change (Claude Code)
+    G: new ruling
+  vindication: each runbook entry carries a vindication rate (did the suggested fix class resolve the symptom);
+    low-vindication entries demote to 'possible cause'
+  goal: I, D, R resolvable from the page; C and G are the <= 20%
+  entries:
+  - id: 1
+    symptom: No new spawns this batch
+    checks: Q13 quota, Q15 governor halt, Q17 backlog, Q26 queue
+    likely_cause: Envelope blank or exhausted; targeting table empty; data gate backlog
+    fix_class: I / D / R
+  - id: 2
+    symptom: Pass rate collapsed
+    checks: Q30 α check, Q23 effective N, Q20 screen→exam agreement, Q19 regime lag
+    likely_cause: Deflation hurdle rose (many trials in one cluster); screens pointing at noise; regime shift
+    fix_class: R (rebalance quota) / G
+  - id: 3
+    symptom: Everything passing (too good)
+    checks: Q30 false-pass interval, Q48 held-out access, Q23 counting
+    likely_cause: Held-out leakage; uncounted trials
+    fix_class: '**C** (stop, investigate)'
+  - id: 4
+    symptom: Strategies demoted en masse
+    checks: Q40 CUSUM ARL, Q37 shortfall, Q35 paper engine
+    likely_cause: Cost model wrong for a venue; CUSUM h miscalibrated
+    fix_class: D / R / C
+  - id: 5
+    symptom: Nothing moves up from paper
+    checks: Q39 precision, Q47 gate, Q44 pilot count
+    likely_cause: n ≥ 30 not reached (slow families); sign-off missing; pilots full
+    fix_class: R (pool) / I
+  - id: 6
+    symptom: Wallet drifting down on paper
+    checks: Q37 shortfall vs dial, Q42 dead members, Q46 stop-outs
+    likely_cause: Costs above dial on a family; dead member inside a multi
+    fix_class: R / G
+  - id: 7
+    symptom: Fabric stuck on one corner
+    checks: Q8 forgetting, Q7 ladder leave rule, Q16 credits
+    likely_cause: Forgetting rate stale; depletion curve not firing
+    fix_class: R (re-rule at boundary) / G
+  - id: 8
+    symptom: Fabric roaming aimlessly
+    checks: Q13 quota too large, Q15 reserve price 0, Q5 features
+    likely_cause: Reserve price collapsed; quota crowding out index
+    fix_class: I (envelope) / R
+  - id: 9
+    symptom: Screen pending pile growing
+    checks: Q2 queue age, Q3 pre-screener spend, B1 status
+    likely_cause: No fundamentals feed; pre-screener starved of banked budget
+    fix_class: I (buy feed) / D
+  - id: 10
+    symptom: Output cites a record that doesn't exist
+    checks: Q50 groundedness, lineage traversal
+    likely_cause: Fabricated or stale projection
+    fix_class: '**C** (defect) — halt the emitter'
+  - id: 11
+    symptom: Harness red overnight
+    checks: station attribution, Q50 false-alarm ledger
+    likely_cause: Real break or flaky suite
+    fix_class: R (quarantine) / C
+  - id: 12
+    symptom: Same action repeating every tick
+    checks: system-level loop check, Q7, Q43
+    likely_cause: Two rules oscillating (e.g. promote/demote around a line)
+    fix_class: G (hysteresis) / C
+  - id: 13
+    symptom: Verdict ledger empty at boundary
+    checks: Q41, Q38, Q49
+    likely_cause: Judge not running; boundary event missed
+    fix_class: R / C
+  - id: 14
+    symptom: Live orders refused
+    checks: Q47 gate, Q45 netting, Q2 screen
+    likely_cause: No signed go; netting breach; instrument failed screen
+    fix_class: I
+  - id: 15
+    symptom: Numbers on a page look stale
+    checks: N2 stale banner, Q48 replica lag
+    likely_cause: Projection not regenerated
+    fix_class: R
+  - id: 16
+    symptom: A family never tried
+    checks: Q13 coverage matrix
+    likely_cause: Quota disabled or floor binding
+    fix_class: I (raise floor) / R
+  - id: 17
+    symptom: Multi strategies all rejected
+    checks: Q31 gate worlds, Q11 buckets
+    likely_cause: No cross-sectional edge (correct!) or bucket mis-built
+    fix_class: none / R
+  - id: 18
+    symptom: Crowding meter reads high everywhere
+    checks: Q10 worlds A/C/F
+    likely_cause: Residualisation broken (raw returns)
+    fix_class: C
+question_bank:
+  components:
+    1:
+      name: Universe graph & snapshots
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Are dead/delisted instruments still present in history snapshots? Is every snapshot versioned and
+          reproducible by hash? Do semantic labels and return-clusters agree on membership within tolerance? Does
+          a taxonomy change create a new version, never an edit?
+        alive: When did the graph last update? Is any class's catalogue older than one phase?
+        grounded: Does every instrument carry its vendor source and fetch-cost record? Is any instrument present
+          with no provenance?
+        productive: How many instruments were added this phase per unit fetch spend?
+    2:
+      name: Screen-on-touch gate
+      loop: PROSPECTING LOOP
+      questions:
+        correct: 'Fail bucket consulted before pass bucket, every time (trace order)? Does an activity-fail ever
+          get re-fetched? Does a pass have a validity window and an event trigger? Does a fail ever stall a tick
+          (mutation: inject a fail → tick must complete)? Are both verdicts cached with date and basis?'
+        alive: Any instrument in `pending_screen` older than its expected screen time? Is the ratio re-screen queue
+          advancing quarterly?
+        grounded: Does every verdict cite the screen version and the ratio inputs used? Can any verdict be replayed
+          to the same answer?
+        productive: Screen yield (pass rate) per patch vs its history — sudden shifts flagged?
+    3:
+      name: Background pre-screener
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Did it ever spend above the banked sub-reserve pool (governor ledger diff)? Is queue order patch-index
+          then catalogue? Are equities excluded while B1 is absent?
+        alive: Verdicts cached per tick > 0 when banked budget > 0? If banked budget exists and no verdicts were
+          cached for N ticks → stuck.
+        grounded: Every cached verdict traceable to a look and a cost entry?
+        productive: Cached-ahead-of-touch ratio (touches that found a verdict waiting).
+    4:
+      name: L0 sentinel
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Data-quality probe runs before any statistic (trace order)? Do planted splices (ticker collisions)
+          get quarantined? Zero KC4 (registry diff = 0 after a sentinel pass)? Are statistics identical under column
+          reordering?
+        alive: Sentinel coverage each tick = 100% of graph? Any patch unsensed for > 1 tick?
+        grounded: Each anomaly flag cites the series hash and the probe result?
+        productive: Anomaly flags that led to a look that led to a hit — per phase.
+    5:
+      name: L1 light scan
+      loop: PROSPECTING LOOP
+      questions:
+        correct: 'No rule is executed (mutation: inject a rule call → must be refused)? Regime label not an input
+          (future-perturbation invariance)? Feature set exactly the pre-registered list (hash match)? No performance
+          metric anywhere in its outputs (constructor refusal)?'
+        alive: Shortlist refreshed per tick?
+        grounded: Each score cites features and data window?
+        productive: L1-promoted patches that produced L2 hits.
+    6:
+      name: Availability probe
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Same module as the hard gate (import identity), estimate mode read-only (no writes in trace)? Estimate
+          vs later hard-gate verdict agreement rate?
+        alive: Probe latency within budget?
+        grounded: Every estimate cites bars, PIT status, bar-size check?
+        productive: Wasted L2 looks due to probe disagreement.
+    7:
+      name: Attention ladder
+      loop: PROSPECTING LOOP
+      questions:
+        correct: 'Never more than one level per tick per patch (mutation: force two → refused)? Burst lane only
+          above the ruled multiple and at most once per phase per patch? Cost ratios measured, placeholder flagged
+          until then?'
+        alive: Any patch stuck at a level with rising index for > N ticks (should have climbed) or falling index
+          (should have left)?
+        grounded: Every level move cites index, cost, and the rule that permitted it?
+        productive: Hits per level per cost.
+    8:
+      name: Attention index
+      loop: PROSPECTING LOOP
+      questions:
+        correct: 'Beats uniform on planted worlds (reference: +57%)? Forgetting rate equals the derived formula
+          from measured rotation? Shrinkage applied to estimates and credits, never to the selection score (mutation
+          drill)? Index unchanged under return scaling ×k?'
+        alive: Index recomputed every tick (timestamp)?
+        grounded: Every index value decomposable into its terms with sources?
+        productive: Index accuracy vs matured truth (correlation), on its control chart.
+    9:
+      name: Extractability terms
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Long-leg share ∈ [0,1] and = 1 for pure long effects? Life-remaining uses measured latency from
+          the ledger join? Diversification term reuses the creation loop's downside-ρ (import identity)? Capacity
+          term reads vetted volume only?
+        alive: Recomputed at ruled cadence?
+        grounded: Each term cites its inputs?
+        productive: Share of handed-down rows later rejected at gate 4 (duplicates) — should fall.
+    10:
+      name: Crowding meter
+      loop: PROSPECTING LOOP
+      questions:
+        correct: 'Worlds A–F: ≈0 without crowding, ≈0.26 with (fresh seeds)? Residuals from rolling 12-month regressions?
+          Family selected-set minus non-picks? Thin/penny names excluded?'
+        alive: Recomputed at ruled cadence per family × patch?
+        grounded: Each score cites window, factor set, residual method, seeds?
+        productive: Attention diverted from crowded patches that later decayed (vindication).
+    11:
+      name: Presence screen & buckets
+      loop: PROSPECTING LOOP
+      questions:
+        correct: PresenceRecord constructor refuses any performance field? Presence binary per attempt with KC4
+          id? Decisive cut 0.8/0.2 applied; undecided excluded not rounded? Exact-match threshold; min overlap 2;
+          weight k/(k+2)? Membership recomputed only at boundaries? Decayed member → weight 0?
+        alive: Buckets rebuilt at each boundary (timestamp)?
+        grounded: Every membership cites the presence records it rests on?
+        productive: Bucket vindication rate (multis passing the simplicity gate / attempts).
+    12:
+      name: Timeframe labels
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Labels conditional on vol regime with hysteresis (flap count ≤ ruled)? Volume from vetted venues
+          only? Noise floor `unmeasured` below minimum history → fast buckets closed?
+        alive: Refreshed per ruled cadence?
+        grounded: Each label cites cost/vol curve, floor estimate, persistence stat?
+        productive: Doomed spawns prevented (spawns refused that would have failed the cost door).
+    13:
+      name: Family-coverage quota
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Every untried family gets ≥1 spawn per phase (registry diff)? Quota stays inside the UU/KU share
+          and the evidence-density floor?
+        alive: Coverage matrix updated per phase?
+        grounded: Each quota spawn cites its coverage cell?
+        productive: 'Coverage % per phase (reference: 91% by phase 8).'
+    14:
+      name: Condition stamps
+      loop: PROSPECTING LOOP
+      questions:
+        correct: 'Every targeting row carries all stamp fields? Stamps never used as gates (mutation: inject a stamp
+          filter in the judge path → caught)? Vol-regime label never revised backward?'
+        alive: Stamps refreshed daily?
+        grounded: Each stamp cites its data window and venue?
+        productive: Stamp-class vindication (P-R40).
+    15:
+      name: Budget governor & reserve price
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Never exceeds any outer envelope line (ledger diff every tick)? Blank envelope → HALT? Dual price
+          updates smoothed and rate-limited? Looks below reserve price refused and banked? Evidence-density floor
+          refuses grid growth below 30 looks/patch?
+        alive: Governor heartbeat per tick? Any budget type with zero spend for N ticks while queue non-empty →
+          stuck?
+        grounded: Every spend entry has a look id; every refusal has a reason?
+        productive: 'Finds per 100 looks (reference: 8.0 with reserve vs 5.2 without); banked budget share.'
+    16:
+      name: Frontier, fabric ledger, return router
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Starvation guard fires for entries unvisited a full phase? Every look written at decision time
+          (no back-dated entries)? Router credits only after batch close (timestamp ≥ batch end)? Credits shrunk
+          hierarchically? Membership-weighted attribution sums to 1?
+        alive: Router processed matured items this boundary (count > 0 when due)?
+        grounded: Every credit cites verdict id, maturation date, counterfactual (shadow) record?
+        productive: Passing vindication vs shadow slice; bucket vindication.
+    17:
+      name: Data gate
+      loop: CREATION LOOP
+      questions:
+        correct: Catches planted look-ahead, survivor-only universe, mixed price basis, duplicated series, `_d`+`_4h`
+          mix? Verdict invariant to column order? One-bar-size rule enforced? Estimate mode = same function as hard
+          gate?
+        alive: Gate throughput vs targeting rows received (backlog age)?
+        grounded: Every verdict cites snapshot hash and the checks run?
+        productive: Ready rate per patch on its control chart.
+    18:
+      name: Not-ready remedy
+      loop: CREATION LOOP
+      questions:
+        correct: Remedy order pool → source → re-bar → park (trace)? No floor lowered (mutation)? Pooling only within
+          bucket membership? Parked items carry shortfall N?
+        alive: Parked items revisited when data arrives?
+        grounded: Each remedy cites the shortfall and the bucket used to pool?
+        productive: Parked-to-ready conversion rate.
+    19:
+      name: Regime detection
+      loop: CREATION LOOP
+      questions:
+        correct: Planted switches found within stated lag (9/10 within 3 bars reference)? Future perturbation changes
+          nothing? Smoothed labels voided (mutation)? Conviction = √(C×M)? Support set ≤ 3 states?
+        alive: Labels produced every bar for every instrument?
+        grounded: Each label cites the window and estimator version?
+        productive: Live lag vs assumed F28 lag.
+    20:
+      name: Edge screen
+      loop: CREATION LOOP
+      questions:
+        correct: Planted edges found (power ≥ 0.80 at planted Sharpe 0.5)? False finds ≈ α on pure noise? Regime-blind
+          (label not an input)? Performance ranking absent?
+        alive: Screens every handed-down row within one batch?
+        grounded: Each finding cites episodes and data hashes?
+        productive: Screen→exam agreement rate.
+    21:
+      name: Known-knowns inventory
+      loop: CREATION LOOP
+      questions:
+        correct: Planted published effect reaches the screen with citation intact? Long-leg share attached?
+        alive: Inventory version current?
+        grounded: Every entry has a primary source?
+        productive: KK spawns that passed.
+    22:
+      name: Tier budget
+      loop: CREATION LOOP
+      questions:
+        correct: Re-rules only from survival counts ≥ minimum with ruled shrinkage? Never below minimum forward
+          count? Sums to 100%?
+        alive: Re-ruled each boundary?
+        grounded: Each re-ruling cites counts?
+        productive: Survival by tier on control charts.
+    23:
+      name: Trial registry
+      loop: CREATION LOOP
+      questions:
+        correct: N in = N rows; permutation-invariant; duplicates not double-counted; member cells counted for multi
+          AND singles; each Ledoit–Wolf comparison counted; harness runs add zero?
+        alive: 'Registry writes precede answers (timestamp order, mutation: answer-before-register → refused)?'
+        grounded: Every row has a cluster id and data hash?
+        productive: Effective N vs raw N on its control chart.
+    24:
+      name: Edge map
+      loop: CREATION LOOP
+      questions:
+        correct: 'Fit in-sample only (mutation: feed held-out → refused)? Regime weights bounded?'
+        alive: Refit at boundary only?
+        grounded: Each weight cites its cells and counts?
+        productive: Regime-weight retention live vs predicted.
+    25:
+      name: Family conventions
+      loop: CREATION LOOP
+      questions:
+        correct: Planted plateau recognised, cliff rejected? Pooled within bucket version only? Mechanism flag present
+          and ruled?
+        alive: Conventions re-validated when flagged?
+        grounded: Each convention cites its pooled cells and bucket version?
+        productive: Convention re-validations triggered by capture-ratio route.
+    26:
+      name: Spawn (single-first)
+      loop: CREATION LOOP
+      questions:
+        correct: 'Singles before multis (trace)? Multi only with mechanism=cross_sectional or ruled pooling? Membership
+          frozen at spawn and versioned (mutation: edit after spawn → refused)? Stamps set priors only (mutation:
+          stamp in a gate → caught)? Recipe immutable?'
+        alive: Spawn queue drains each batch?
+        grounded: Every spawn cites origin (fabric row / KK / shape), stamps, bucket version?
+        productive: Single-vs-multi counts; spawns per family-coverage cell.
+    27:
+      name: Pilot test
+      loop: CREATION LOOP
+      questions:
+        correct: 'Leak-free under planted overlap (embargo respected)? Continue-or-kill only (mutation: adjustment
+          → refused)?'
+        alive: Pilots complete within their window?
+        grounded: Each pilot cites its window and embargo?
+        productive: Pilot kill rate on its chart.
+    28:
+      name: Spec ensemble
+      loop: CREATION LOOP
+      questions:
+        correct: Averaging, never selection (mutation)? Lucky variant does not dominate on planted worlds?
+        alive: Ensemble built per spawn?
+        grounded: Variants listed with parameters?
+        productive: Ensemble vs best-variant gap recorded.
+    29:
+      name: Nested regime test
+      loop: CREATION LOOP
+      questions:
+        correct: Null benchmark and SPA null wired? Nested cases counted once? Flat-weight default?
+        alive: Runs per batch?
+        grounded: Cites null distribution seeds?
+        productive: Regime-weighted vs flat improvement.
+    30:
+      name: Judge gates 1–5
+      loop: CREATION LOOP
+      questions:
+        correct: False pass ≈ α (binomial interval)? Power ≥ 0.80? Duplicate fails gate 4? Unmeasured tail cannot
+          pass (R-CL-25)? Quantile coverage 5% within [3.7,6.4]% (SBC n=1000)? DSR uses clustered effective N? KC1
+          never deflated? Held-out read only by the judge at batch time (truth-layer monitor)?
+        alive: Batch judged at boundary (timestamp)?
+        grounded: Every verdict cites trial count, cluster, window hash, thresholds in force?
+        productive: Pass rate per family on control charts.
+    31:
+      name: Simplicity gate & decomposition
+      loop: CREATION LOOP
+      questions:
+        correct: 'Worlds A–D: reject multi without cross-sectional edge (≈1%), accept with (≈98–100%)? S(B) includes
+          failed singles? Same cost model for M, S(B), BH(B)? Ledoit–Wolf with Politis–White block length? Three-way
+          decomposition sums to M?'
+        alive: Runs for every multi in the batch?
+        grounded: Cites the singles' verdicts and the bootstrap seed?
+        productive: Multis admitted vs retired; selection share of admitted multis.
+    32:
+      name: Scorecard & forward lanes
+      loop: CREATION LOOP
+      questions:
+        correct: 'Single writer per column family (mutation: tester writes blue → refused)? Attribution by first
+          dial crossed? No lane edits a recipe? Status transitions only via ruled paths?'
+        alive: Rows updated within one tick of telemetry?
+        grounded: Every field has provenance and version?
+        productive: Attribution route frequencies on charts.
+    33:
+      name: Feed verification
+      loop: TESTING LOOP
+      questions:
+        correct: Every intake verified against scorecard row (id + status + spec hash)? Mismatch halts that strategy
+          only (mutation)?
+        alive: Intake latency from pass to registry?
+        grounded: Verification logged through attribution?
+        productive: Mismatch rate.
+    34:
+      name: T0 parity runner
+      loop: TESTING LOOP
+      questions:
+        correct: Injected off-by-one caught on first bar? Earns nothing (running score unchanged)? Parity defects
+          filed against runner, never recipe?
+        alive: Runs daily for every registered strategy?
+        grounded: Streak record per strategy?
+        productive: Parity defect rate.
+    35:
+      name: Pessimistic paper engine
+      loop: TESTING LOOP
+      questions:
+        correct: Optimistic fill unrepresentable (constructor refusal)? Known day reconciles to the pessimistic
+          bound? Fees and partial fills applied?
+        alive: All 200 strategies stepped each bar?
+        grounded: Every fill cites quote and depth snapshot?
+        productive: Paper cost vs stricter bound ratio.
+    36:
+      name: Permanent twin & singles twin
+      loop: TESTING LOOP
+      questions:
+        correct: 'Twin runs for life (never stops on promotion)? Singles twin uses ALL members? Composition test
+          paper-vs-paper only (mutation: live vs paper in composition → refused)? Ledoit–Wolf at boundaries only?'
+        alive: Twin steps each bar?
+        grounded: Twin records cite same signals as live?
+        productive: Twin divergence (shortfall) trend.
+    37:
+      name: Shortfall decomposition
+      loop: TESTING LOOP
+      questions:
+        correct: Four parts sum to total? Decision price = twin's signal-bar close? Impact-free label at pilot?
+          Exchange rate replaced only at T-R3 precision?
+        alive: Written per fill within one tick?
+        grounded: Each fill cites order id, arrival mid, fill, period close?
+        productive: Family shortfall vs cost dial on control charts.
+    38:
+      name: Telemetry store & verdict ledger
+      loop: TESTING LOOP
+      questions:
+        correct: 'Records written at decision time or refused (mutation: late write → refused)? Per-instrument and
+          bucket fields present? Verdict ledger fields complete (channels, evidence, thresholds, batch)?'
+        alive: Store growing each tick; no stale strategy?
+        grounded: Every record has requester and purpose?
+        productive: Record completeness rate.
+    39:
+      name: Precision gate T-R3
+      loop: TESTING LOOP
+      questions:
+        correct: CI arithmetic correct (synthetic check)? Pooling only within family × venue? n ≥ 30 floor binding?
+        alive: Evaluated each tick?
+        grounded: Cites fills used?
+        productive: Time-to-precision per family (reference ~4 weeks at 8 fills/week).
+    40:
+      name: Dial-CUSUM
+      loop: TESTING LOOP
+      questions:
+        correct: h calibrated to ruled run length (realised ARL within band)? Returns alarm cannot demote (mutation)?
+          Channels limited to shortfall, delay, lag?
+        alive: Updated per period?
+        grounded: Each alarm cites the series and h?
+        productive: Realised false-alarm rate vs designed.
+    41:
+      name: Promotion judge
+      loop: TESTING LOOP
+      questions:
+        correct: Four verdicts by construction cases? Demote on one alarm; promote on full gate only? Capture-ratio
+          split routes wasted vs dead differently? Never ranks peers (mutation)?
+        alive: Verdicts issued when evidence crosses lines (same day, measurement lane)?
+        grounded: Every verdict in the ledger with thresholds in force?
+        productive: Verdict vindication (once matured).
+    42:
+      name: Per-instrument decay (R-CL-26)
+      loop: TESTING LOOP
+      questions:
+        correct: Dead member flagged on bucket scoreboard? Aggregate cannot mask (planted one-dead-member case)?
+          Flag clears only on fresh evidence?
+        alive: Per-instrument scores updated per period?
+        grounded: Flags cite the attribution route?
+        productive: Members flagged per phase.
+    43:
+      name: Deployment scheduler
+      loop: TESTING LOOP
+      questions:
+        correct: 'Two lanes (mutation: envelope change mid-phase → refused; fill on evidence any day → allowed)?
+          Six-step order (trace)? Worked example reproduces 0.216 vs 0.108? Pins survive any score? Hysteresis inactive
+          until measured churn?'
+        alive: Runs on every measured trigger?
+        grounded: Full candidate table written including losers?
+        productive: Allocation vindication vs paper counterfactual (M-R7).
+    44:
+      name: Pilot sizing & ramp
+      loop: TESTING LOOP
+      questions:
+        correct: '£25 tickets (or venue min), ≤40 concurrent, total ≤ £1,000? Ramp step only with precision held,
+          no dial crossed, capacity re-measured (mutation: step without capacity → refused)? Monthly cadence?'
+        alive: Ramp reviews occur monthly?
+        grounded: Each step cites its evidence?
+        productive: Alpha captured proxy (time from pass to full size).
+    45:
+      name: Netting & exclusivity
+      loop: TESTING LOOP
+      questions:
+        correct: 'Book-level mandate check before any order (planted: two compliant singles summing to non-compliant
+          → refused)? Multi and its single never both live on one instrument?'
+        alive: Runs before every order (trace)?
+        grounded: Each order cites the netting result?
+        productive: Orders refused by netting.
+    46:
+      name: Kill switches & stop-outs
+      loop: TESTING LOOP
+      questions:
+        correct: One tap flattens the pot (sandbox drill), no confirmation, logged? R-CL-16 quantiles fire at the
+          ruled levels (SBC coverage)? All pots covered (machine, Sprint, manual)?
+        alive: Kill path exercised in a drill each phase?
+        grounded: Every stop-out cites the quantile and the series?
+        productive: Stop-outs per phase vs expected exceedance.
+    47:
+      name: Real-money gate
+      loop: TESTING LOOP
+      questions:
+        correct: 'Every order path refused without a signed go per class (mutation: forge → refused)? Futures require
+          per-contract confirmation? Gate transfers on appointment without code change?'
+        alive: Gate state visible every tick?
+        grounded: Sign-offs in the attribution ledger (blocking)?
+        productive: —
+    48:
+      name: Shared truth layer
+      loop: CROSS-CUTTING
+      questions:
+        correct: 'One producer per fact type (mutation: second writer → refused)? As-of replay from a replica reproduces
+          a past decision byte-for-byte? Held-out readable only by the judge at batch time? Projections rebuildable
+          from the log?'
+        alive: Log append latency; replica lag?
+        grounded: Every request attributed (requester, purpose)?
+        productive: Adaptive-query counts vs KC4 budget.
+    49:
+      name: Two-lane cadence
+      loop: CROSS-CUTTING
+      questions:
+        correct: Measurement actions fire any day; research changes only at boundaries (mutation both ways)? Every
+          decision carries its lane label?
+        alive: Boundary events occur on schedule?
+        grounded: Lane decisions cite the classification table?
+        productive: Time-to-act for measurement decisions.
+    50:
+      name: Harness itself
+      loop: CROSS-CUTTING
+      questions:
+        correct: Every mutation drill goes RED (recall = 100% on planted breaks)? Fresh seeds each run? False-alarm
+          ledger; flaky suites quarantined?
+        alive: Nightly run completed; per-station results present?
+        grounded: Every result cites seed, version, and inputs?
+        productive: Reds attributable to a station within one run.
+  system_level:
+  - 'Concurrency (S-R5): did any task start only after another finished with no dependency edge between them (serialised
+    without dependency)? Did any task start before a task it depends on finished (race)?'
+  - Does a fabric row become a spawn within one batch (Look → Make latency)? Does a pass become a paper strategy
+    within one tick (Make → Prove)? Do matured verdicts reach the router at the next boundary (Prove → Look)?
+  - Is any queue's oldest item older than its lane's deadline (stuck)?
+  - Is any loop repeating an identical action set tick after tick with no state change (looping)?
+  - 'Do the three ledgers reconcile: spawns = registry rows = paper strategies + rejections?'
+  - Does any output anywhere cite a record id that does not exist (hallucination)?
+  - Does throughput per stage sit inside its control limits; where is the constraint this phase (latency ledger)?
+  - Did today's harness run cover 100% of components, and what is the minimum-lens score across the estate?
+rulings:
+  H1_alpha:
+    value: 0.05
+    basis: 'chosen a priori — the same 95% confidence family already ruled for MinTRL, PSR and the stop-out quantiles
+      (R-CL-16: nothing new is chosen)'
+  H2_power_target:
+    value: power >= 0.80 at planted annualised Sharpe of 0.25, 0.5 and 1.0, at MinTRL-length samples
+    basis: 0.80 is the standard power convention in experimental design (chosen a priori); the Sharpe grid spans
+      the realistic range — single rule ~0.2-0.4, diversified book <=1.0 (Carver, grade B, shaping only)
+  H3_coverage_check:
+    value: 1000 replications per quantile module; 95% exceedance frequency must fall inside the exact binomial 95%
+      interval around 5% (~3.7%-6.4% at n=1000)
+    basis: SBC self-consistency (Talts et al. 2018, grade A) applied as coverage checking; n=1000 chosen a priori
+      for interval width
+  H4_generator_independence:
+    value: three generator families, none of which the loop ever fits
+    basis: prevents the harness certifying shared assumptions instead of the loop (self-break-test 1)
+  H5_metamorphic_set:
+    value: the eight relations below, pre-registered; additions are versioned changes
+    basis: a relation set chosen after failures would be adaptive; relations are necessary properties fixed in advance
+      (Chen 1998, Segura 2016, grade A)
+  H6_cadence:
+    value: full harness on every change to a loop module (CI stage); dashboard every batch; coverage suite quarterly
+      and on any change to quantile code
+    basis: SBC is expensive (Talts, grade A) — budgeted, not skipped
+  H7_replication_tolerance:
+    value: sign correct AND t>2 on our universe AND magnitude within +/-50% of the published figure after the ~26%
+      out-of-sample haircut; a miss is a diagnosis trigger, never an automatic red
+    basis: McLean & Pontiff decay (grade A); vendor-data differences make replication diagnostic, not gating (self-break-test
+      1)
+  H8_control_limits:
+    value: dashboard alarms only outside 3-sigma control limits per metric
+    basis: prevents the dashboard becoming a multiple-testing machine reacting to per-batch noise (Shewhart SPC
+      convention, grade A)
+  H9_freshness:
+    value: planted cases and defect parameters regenerated with fresh logged seeds every run; no fixed golden set
+    basis: a fixed planted set teaches the loop the test (self-break-test 2)
+  H10_harness_false_alarms:
+    value: red-without-code-change rate tracked as the harness's own health metric; flaky suites quarantined with
+      a dated note
+    basis: the watcher needs watching (self-break-test 2)
+  H11:
+    value: 'REVISED — tier by check cost: every checker light nightly + heavy weekly; SEVEN independent checkers
+      (corrected from six after H21), one ledger'
+    basis: checkersim.py; tiering by lens cost 7x in undetected-fault damage; monolith coupling 5x false-freeze
+      days
+  H12:
+    value: freeze authority earned by mutation recall and false-alarm floor; else amber
+    basis: a false red costs more than the bug; authority ladder pattern
+  H13:
+    value: deterministic groundedness checks first; LLM extraction amber-only
+    basis: a judge that can hallucinate cannot be a red trigger
+  H14:
+    value: experiments counted, capped, dual-agreement, boundary-only, prediction-scored, suspendable; evidence
+      parameters never sweepable
+    basis: the lab must not become the overfitting machine the estate prevents; first law of streamlining
+  H15:
+    value: runbook vindication rates
+    basis: hand-written diagnoses can be wrong; measure them like everything else
+  H16:
+    value: deadlines from measured first-phase distributions
+    basis: invented deadlines are the fixed-margin mistake
+  H17:
+    value: full groundedness on money/ruling outputs, sampled elsewhere
+    basis: scale
+  H28:
+    value: one work order per root cause; locator freshness at HEAD; full verification mandatory; WIP cap 8 with
+      severity ordering
+    basis: 'workordersim.py: dedup halves agent effort; stale locators nearly double reopens; failing-test-only
+      verification leaks breaks'
+  H33:
+    value: 'recurrence escalation: recurring finding classes become process fixes, starting with the unified change
+      template as a pre-commit refusal'
+    basis: catching the same error repeatedly is a process defect, not a series of incidents
+  H32:
+    value: 'per-learner health: improving, disciplined, not overfitting, not frozen, forgets correctly'
+    basis: nine learners in the estate had no report card of their own
+  S-R5:
+    value: concurrency by default; serialisation must cite a dependency; two checker questions (serialised-without-dependency,
+      race)
+    basis: design intent; a requirement not written down cannot be checked — now it is
+  H29:
+    value: 'heavy-suite ROTATION: a random 1/7 of components receives its heavy checks every night (same weekly
+      compute); share re-ruled from the measured evasive-fault rate'
+    basis: 'checker_v6_ext.py: faults that evade light probes waited a week (damage 69); rotation cut it to 46 and
+      detection 3.4 -> 2.2 days; the residual is bounded by heavy compute, a dial not a defect'
+  H30:
+    value: work orders keyed by lineage ORIGIN, not component; origin fixed first, dependents' findings auto-close
+      on re-check
+    basis: cascading faults raised agent-days 76 -> 137; origin grouping recovered to 125 and damage 23 -> 14
+  H31:
+    value: 'STORM MODE: estate-wide false-alarm budget per week (initial 3, re-ruled from measurement); over budget,
+      freeze authority suspended (amber only) and any red requires corroboration by a second checker or a repeat'
+    basis: 10% false-alarm storms produced 60 freeze days; storm mode cut them to 42 with no loss of detection
+  H27:
+    value: 'every finding is a work order: component, lens, symptom, evidence, locator (files, spec node, rulings,
+      pinning tests, dependents, lane), likely cause, fix class, safe-change envelope, verification required, do-nots'
+    basis: change-impact analysis; a fix must not break dependents or contradict a ruling
+  H21:
+    value: seventh independent checker for cross-loop hand-offs, reconciliation and the live harmony re-run
+    basis: joints are where loops silently desynchronise; nothing else owned them
+  H20:
+    value: 'double-loop goal learning: goal contract, attribution rule, compounding check, vision drift, owner asks'
+    basis: Argyris; the architecture benchmark showed the goal can be ambiguous — this is the loop that clarifies
+      it with the owner
+  H19:
+    value: lexicographic architecture goal + goal-ambiguity test
+    basis: 'archsim.py: weighted sums are gameable by re-weighting (ambiguity 0.20); ordered priorities are not'
+  H18:
+    value: ARCHITECTURE lens — reflexion-model sync spec↔code↔tests, governance conformance (enforcement points,
+      orphan citations, append-only, two-lane, single-writer, mandate refusals, KC4 completeness), first-law-guarded
+      workflow proposals, live blockers register
+    basis: architecture drift cannot be prevented by construction and must be checked regularly (Murphy–Notkin–Sullivan;
+      Perry–Wolf, grade A); the v21→v23 skew and the R-EST-3 id collision were both this lens's failures happening
+      before the lens existed
+  H22_to_H26: RESERVED — issued in the parked amos_institutional_assurance_v1_overlay.yaml (independent reviewer,
+    shadow phase, buy-the-plumbing, standing premortem, assurance method); out of scope for the diagnose-and-report
+    checker; ids kept so the sequence is not reused
+glossary_updates:
+  retire:
+  - meta.verdict_ledger
+  - meta.channel_scoring
+  - meta.authority_ladder
+  - meta.adversarial
+  replace_with:
+  - health.tester_scoring — Tester calibration (alarm precision-recall & empirical coverage) inside the health checker
+  - health.adversarial — Adversarial scenario worlds under the CORRECT lens
+  note: search terms carried over unchanged; the loop name 'tester calibration' is retired, its mechanisms are not
+simulation_provenance:
+  folder: adaptive_apex/research/design_sims/
+  entries:
+  - script: testsim2.py
+    figures: 'ladder: ~60% null pass-through; returns-CUSUM 35% false kills / 21% caught / 41wk delay; slow-family
+      59→7 wks'
+    cited_in: T-R5 rev, T-R11, T-R12
+  - script: rampsim.py
+    figures: 46.4% → 76.5% median alpha captured (quarterly ×2 vs monthly evidence ramp)
+    cited_in: T-R6 rev
+  - script: placesim2.py
+    figures: nested vs outer placement; FP share vs held-out reuse inflation κ
+    cited_in: placement ruling
+  - script: fabricsim2.py
+    figures: index +57% finds vs uniform; sentinel +13%; MVT +4%; reserve price 5.2→8.0 finds/100 looks
+    cited_in: P-R11, P-R12
+  - script: bucketsim.py
+    figures: conditional labels +25% good spawns / −83% wrongly refused; grid growth doubles FP; shrinkage on selection
+      hurts
+    cited_in: P-R33/34 amendments, evidence-density floor
+  - script: crowdsim.py
+    figures: six planted worlds for the crowding meter (raw / static / rolling / vs-neutral)
+    cited_in: crowding rebuild gate
+  - script: multisim.py
+    figures: 'simplicity gate: 1% / 98% / 100% / 12% admission by world'
+    cited_in: R-CL-28
+  - script: archsim.py
+    figures: 'architecture benchmark: fault injection; data-gate SPOF; two-lane worth 200 days; goal ambiguity 0.20
+      under weighted sums, 0 under lexicographic'
+    cited_in: H19
+  - script: checkersim.py
+    figures: 'health checker structure: monolith vs segmented; tier by lens vs by check cost (0.6 vs 3.3 days; cost
+      9 vs 66)'
+    cited_in: H11 rev, modular structure
+  - script: workordersim.py
+    figures: 'report→work order→agent fix: locator+envelope+full verification = 0 escaped breaks; root-cause dedup
+      halves agent-days; stale locators nearly double reopens'
+    cited_in: H27, H28
+  - script: checker_v6_sim.py
+    figures: 'health checker v6 end-to-end: 0.6-day detection, 100% governance stalls surfaced unasked; earned+scoped
+      authority 17 vs 52 freeze days; locators 11 vs 50 reopens'
+    cited_in: H6 review
+  - script: checker_v6_ext.py
+    figures: 'extensive: rule ablation (scoped freeze 45→15 days; locators 54→13 reopens), adversarial (evasive,
+      cascades, storms), scale to 200, 2-year horizon; fixes H29–H31'
+    cited_in: H29, H30, H31
+  - script: concsim.py
+    figures: 'S-R5 concurrency: dependency-aware 3x faster than linear with 0 races; checker accuracy depends on
+      a measured dependency graph (30% missing edges -> false flags, missed races)'
+    cited_in: S-R5
+  - script: harmonysim2.py, harmony3.py
+    figures: 'end-to-end: matured learning +6%; chasing ×4.6 false passes; coverage 91% vs 39%; P-R41 withdrawn'
+    cited_in: prospecting v5 overlay record
+build_order:   # REPLACED 2026-09-04 (rev 3, on operator instruction): derived independently by Claude Code from the design's own dependency structure; supersedes the bundled order. Each step is a milestone with its rationale and DoD inline.
+- '1 PREFLIGHT + ATTESTED LEDGER: reconcile wire_do_not_duplicate against the repo (done 2026-09-04: all eight modules
+  present at the named paths) and capability_inventory --check on runtime/component_health.py, runtime/source_health.py,
+  sectiongraph.py and the latency ledger — wire or record why not; then the append-only harness ledger + per-component
+  result schema + the H27 finding record. DoD: a synthetic check writes a receipt; a synthetic finding writes a
+  finding row (locator pending until step 2).'
+- '2 THE TWO GRAPHS, BUILT ONCE: the traceability matrix (spec node -> module -> tests -> register rows; sectiongraph.py
+  for spec-side edges) regenerated at every commit, and the MEASURED dependency graph derived from truth-layer lineage
+  records. Pulled ahead of everything: five consumers depend on these (H27 locators, H30 origin grouping, the dependents
+  blast-radius field, S-R5, the reflexion model), and H27''s never-hand-typed rule makes locators impossible without
+  them. DoD: a locator generated at HEAD resolves to real files; a lineage edge appears within one tick of the read
+  that created it.'
+- '3 WORK-ORDER MACHINE (H27/H28/H30) + THE H33 FIRST TEMPLATE: locators from the step-2 graphs at HEAD, origin-keyed
+  grouping with dependent auto-close, WIP-8 severity queue, full verification mode, agent protocol; and the unified
+  change template as a pre-commit refusal — same commit-hook family as matrix regeneration, so both land in one
+  act. DoD: a planted cascading fault produces ONE work order keyed to its origin; a commit missing its spec node
+  is refused.'
+- '4 GROUNDED checker (amber): deterministic record checks on every money/ruling output with emitter-halt wiring,
+  sampled elsewhere, LLM extraction amber-only. First checker deliberately: cheapest to build, targets the worst
+  defect class (hallucination), and its lineage traversal feeds the step-2 graph. DoD: a planted nonexistent-record
+  citation halts its emitter and files a work order.'
+- '5 ALIVE checker (measuring mode): heartbeats, queue ages, time-in-stage recorded from day one with deadlines
+  `unmeasured` per H16; repeat-action detector once N is baselined. Early because deadlines only exist after a measured
+  first phase — every day unstarted delays enforcement by a day. DoD: a planted stalled queue is reported within
+  one nightly run.'
+- '6 PRODUCTIVE checker: control-chart points per stage from the latency ledger, H8 3-sigma limits, constraint finder;
+  begins accumulating the charts H32 consumes at step 14. DoD: the phase''s binding constraint is named with days
+  lost.'
+- '7 CORRECT checker: three generator families, planted defects incl. the S023 replay, planted-truth end-to-end
+  suites, the eight metamorphic relations (H5), SBC coverage (H3), mutation drills per station, replication tier
+  (H7), adversarial worlds — design_sims as standing worlds; per-station requirements rolled out across all 50 components.
+  The largest step, sequenced after the cheap checkers because the sims already run manually as interim cover. DoD:
+  every planted break is flagged (amber until step 8 grants authority) and attributed to its station.'
+- '8 HARNESS SELF-TEST + AUTHORITY + CADENCE (H6/H9/H10/H12/H29/H31): fresh seeds every run, mutation-recall measurement,
+  false-alarm ledger with two-strike quarantine; then the ladder — suites at 100% recall under the ruled floor earn
+  RED, scoped per loop; light-nightly/heavy-weekly scheduler, the 1/7 rotation, storm mode on the H10 budget. Until
+  this step every checker is AMBER-only — the ladder operating, not a gap. DoD: a suite that misses one mutation
+  cannot raise RED; over-budget false alarms suspend freeze authority estate-wide.'
+- '9 CREW PAGE + COMPONENT LAB + RUNBOOKS: one word per component with the failing checker, Check / Try / Experiment
+  with the H14 fences enforced in code, the 18 runbooks with one-tap I/D/R actions, gap register surfaced as work
+  orders. The 80/20 goal turns on here. DoD: an I/D/R symptom resolves from the page without a Claude Code session.'
+- '10 TESTER SCORING (merged calibration): channel precision/recall/empirical coverage on matured verdicts only,
+  the H12 ladder applied to channels, allocator slot decisions scored against the paper counterfactual (M-R7). Nothing
+  here shortens maturation. DoD: a channel''s authority moves one step at a boundary on matured N >= 20, never otherwise.'
+- '11 ARCHITECTURE checker: reflexion classification (convergent/divergent/absent) over the step-2 matrix, the seven
+  governance-conformance checks, weakness checks, workflow proposals + blockers at boundaries, the lexicographic
+  benchmark with the ambiguity refusal. DoD: the v21->v23 skew class and the R-EST-3 collision class both caught
+  on planted cases; the conformance table names every in-force ruling''s enforcement point.'
+- '12 S-R5 CONCURRENCY + HARMONY checker: serialised-without-dependency and race questions over the step-2 dependency
+  graph, fabric modules first; joint watches, nightly reconciliation counts, weekly harmony3 re-run with live parameters;
+  race REDs homed on the joints. Needs step 5''s measured deadlines for joint latency limits. DoD: a planted desync
+  freezes only that joint''s downstream hand-off.'
+- '13 DOUBLE-LOOP checker: the goal-contract mechanism built now, its content BLOCKED on Hussain''s ratified milestone
+  formulation (fix class I, surfaced as a work order on day one of this step); attribution rule, compounding check,
+  vision drift, owner asks. DoD: a planted ambiguous goal raises the ambiguity flag and one plain desk question.'
+- '14 LEARNING HEALTH (H32) + RECURRENCE ESCALATION (H33) IN FULL: the nine learner report cards from step-6 charts
+  and step-10 matured scoring; finding-class control charts over the accumulated work-order stream with the escalate-to-process
+  rule. Last by dependency, not importance — both consume history the earlier steps produce. DoD: a learner updating
+  off-boundary goes RED as chasing; a recurring finding class escalates with its process root named.'
+versioning: Harness spec, relation set, generator parameters and seeds are versioned; a change to any of them is
+  recorded. Zero KC4 cost, but the record is what keeps the harness itself honest.

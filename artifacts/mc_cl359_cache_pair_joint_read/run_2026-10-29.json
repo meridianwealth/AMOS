@@ -1,0 +1,259 @@
+{
+  "gate": "mc_cl359_cache_pair_joint_read",
+  "r24": {
+    "green": [
+      "the trusted-prefix rule reads the record served with the series (P2)",
+      "the census reads each pair once, checked (P4)",
+      "the source identity is the served record's (P5)",
+      "a whole pair reads AGREE and OK (P7)"
+    ],
+    "red": [
+      "the pre-fold trusted-prefix rule pairs a series with another vintage's record (P1)",
+      "the pre-fold census pairs one vintage's rows with another's trusted count (P3)",
+      "the pre-fold source identity reads a later vintage's digest (P5)",
+      "a hand-mixed pair is refused by read_pair and named by the census (P7)"
+    ],
+    "same_path": "plant and twin run the same publisher, readers, lock and cache; only the reader's code differs",
+    "seeds": {
+      "fixed": [
+        20261029,
+        7
+      ],
+      "fresh": "--seed N, any integer"
+    }
+  },
+  "runs": [
+    {
+      "arms": {
+        "CENSUS:plant": {
+          "errors": 0,
+          "mixed": 57,
+          "publishes": 64,
+          "reads": 3420,
+          "states": {
+            "OK": 6840
+          }
+        },
+        "CENSUS:twin": {
+          "errors": 0,
+          "mixed": 0,
+          "publishes": 159,
+          "reads": 1161,
+          "states": {
+            "OK": 2322
+          }
+        },
+        "IDENTITY:plant": {
+          "errors": 0,
+          "mixed": 366,
+          "publishes": 204,
+          "reads": 743
+        },
+        "IDENTITY:twin": {
+          "errors": 0,
+          "mixed": 0,
+          "publishes": 236,
+          "reads": 763
+        },
+        "TRUSTED:plant": {
+          "errors": 0,
+          "mixed": 407,
+          "publishes": 227,
+          "reads": 775,
+          "record_read": {
+            "n/a": 775
+          },
+          "states": {
+            "OK": 775
+          }
+        },
+        "TRUSTED:twin": {
+          "errors": 0,
+          "mixed": 0,
+          "publishes": 167,
+          "reads": 717,
+          "record_read": {
+            "served": 717
+          },
+          "states": {
+            "OK": 717
+          }
+        }
+      },
+      "invariants": {
+        "P1": true,
+        "P2": true,
+        "P3": true,
+        "P4": true,
+        "P5": true,
+        "P6": true,
+        "P7": true
+      },
+      "pre_fold": "282eae9889c82878977e98ba0b98e6810165a95d",
+      "rest": {
+        "mixed_census": "PAIR_MISMATCH",
+        "mixed_read_pair": "CachePairMismatch",
+        "whole_census": "OK",
+        "whole_read_pair": "AGREE"
+      },
+      "secs": 8.0,
+      "seed": 20261029,
+      "verdict": "GREEN (7 of 7)"
+    },
+    {
+      "arms": {
+        "CENSUS:plant": {
+          "errors": 0,
+          "mixed": 48,
+          "publishes": 49,
+          "reads": 3117,
+          "states": {
+            "OK": 6234
+          }
+        },
+        "CENSUS:twin": {
+          "errors": 0,
+          "mixed": 0,
+          "publishes": 155,
+          "reads": 1114,
+          "states": {
+            "OK": 2228
+          }
+        },
+        "IDENTITY:plant": {
+          "errors": 0,
+          "mixed": 275,
+          "publishes": 166,
+          "reads": 711
+        },
+        "IDENTITY:twin": {
+          "errors": 0,
+          "mixed": 0,
+          "publishes": 192,
+          "reads": 737
+        },
+        "TRUSTED:plant": {
+          "errors": 0,
+          "mixed": 340,
+          "publishes": 189,
+          "reads": 744,
+          "record_read": {
+            "n/a": 744
+          },
+          "states": {
+            "OK": 744
+          }
+        },
+        "TRUSTED:twin": {
+          "errors": 0,
+          "mixed": 0,
+          "publishes": 197,
+          "reads": 761,
+          "record_read": {
+            "served": 761
+          },
+          "states": {
+            "OK": 761
+          }
+        }
+      },
+      "invariants": {
+        "P1": true,
+        "P2": true,
+        "P3": true,
+        "P4": true,
+        "P5": true,
+        "P6": false,
+        "P7": true
+      },
+      "pre_fold": "282eae9889c82878977e98ba0b98e6810165a95d",
+      "rest": {
+        "mixed_census": "PAIR_MISMATCH",
+        "mixed_read_pair": "CachePairMismatch",
+        "whole_census": "OK",
+        "whole_read_pair": "AGREE"
+      },
+      "secs": 8.0,
+      "seed": 7,
+      "verdict": "RED (6 of 7)"
+    },
+    {
+      "arms": {
+        "CENSUS:plant": {
+          "errors": 0,
+          "mixed": 63,
+          "publishes": 54,
+          "reads": 3140,
+          "states": {
+            "OK": 6280
+          }
+        },
+        "CENSUS:twin": {
+          "errors": 0,
+          "mixed": 0,
+          "publishes": 172,
+          "reads": 1083,
+          "states": {
+            "OK": 2166
+          }
+        },
+        "IDENTITY:plant": {
+          "errors": 0,
+          "mixed": 381,
+          "publishes": 191,
+          "reads": 748
+        },
+        "IDENTITY:twin": {
+          "errors": 0,
+          "mixed": 0,
+          "publishes": 175,
+          "reads": 745
+        },
+        "TRUSTED:plant": {
+          "errors": 0,
+          "mixed": 257,
+          "publishes": 169,
+          "reads": 718,
+          "record_read": {
+            "n/a": 718
+          },
+          "states": {
+            "OK": 718
+          }
+        },
+        "TRUSTED:twin": {
+          "errors": 0,
+          "mixed": 0,
+          "publishes": 199,
+          "reads": 733,
+          "record_read": {
+            "served": 733
+          },
+          "states": {
+            "OK": 733
+          }
+        }
+      },
+      "invariants": {
+        "P1": true,
+        "P2": true,
+        "P3": true,
+        "P4": true,
+        "P5": true,
+        "P6": true,
+        "P7": true
+      },
+      "pre_fold": "282eae9889c82878977e98ba0b98e6810165a95d",
+      "rest": {
+        "mixed_census": "PAIR_MISMATCH",
+        "mixed_read_pair": "CachePairMismatch",
+        "whole_census": "OK",
+        "whole_read_pair": "AGREE"
+      },
+      "secs": 8.0,
+      "seed": 4242,
+      "verdict": "GREEN (7 of 7)"
+    }
+  ],
+  "verdict": "RED"
+}

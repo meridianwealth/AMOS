@@ -1,0 +1,106 @@
+# GOVERNANCE REGISTER — package -> governing authority (ARCH-06 sections,
+# repo specs, ledger rulings). Created 2026-09-10 (addendum 244) from the
+# three-corpus review (addendum 243, contradiction C5): the H35a scanner can
+# derive repo-spec coverage but cannot see the VAULT, so vault-governed
+# packages need this mapping — the register half of H35a's own "derived from
+# the repo AND THE REGISTER".
+#
+# STATUS: RATIFIED by Hussain 2026-09-10 (ledger addendum 245; was
+# PROVISIONAL for one day — this comment corrected in the ratification
+# act, meta.status below is what the scanner reads). Every entry was
+# VERIFIED against the vault section texts on 2026-09-09 (the review's
+# C-section, sectiongraph-checked). The stats substrate exemption
+# remains unruled; that entry still claims nothing.
+#
+# RULES: an entry claims a package for the H35a bidirectional check and
+# names its basis; status `exempt_candidate` claims nothing — it records
+# the evidence for an exemption Hussain has not yet ruled. Corrections are
+# dated in place; the misattribution this register exists to prevent is on
+# record (addendum 243 C4: "s8 governs compliance" was wrong — ARCH-06 s8
+# is Rejected/Deferred Components).
+
+meta:
+  status: "RATIFIED by Hussain 2026-09-10 (ledger addendum 245)"
+  created: 2026-09-10
+  basis: three-corpus review, addendum 243; vault verification via sectiongraph
+  ratified_with: both ARCH06 amendments (derived-computation layer; S35 R-TB fold-back), same act
+  still_unruled: the stats substrate exemption (entry stays exempt_candidate, claiming nothing)
+
+packages:
+  adaptive_apex/alpha:
+    status: governed
+    sections: ["S17", "S18", "S19", "S20", "S46 domain H", "S31 COMP-005"]
+    basis: candidate records, validation bar, edge lifecycle, bounded strategy policy
+  adaptive_apex/compliance:
+    status: governed
+    sections: ["S6", "S11", "S12", "S29", "S43 G1 + G1-CERT", "S46.8"]
+    decisions: ["ARCH06-Amendment-Sharia-Screened-Compliant-Split (2026-07-30)", "DR02-interim-sharia-screening-framework"]
+    basis: "NOT s8 — ARCH-06 s8 is Rejected/Deferred Components (C4 correction)"
+  adaptive_apex/connectors:
+    status: governed
+    sections: ["S23", "S29", "S30", "S31 COMP-009", "S33 IF-005", "S37", "S46 domain D"]
+    basis: provider adapters, contract tests, reconciliation, failure injection
+  adaptive_apex/contracts:
+    status: governed
+    sections: ["S21 (v1.6 regime vocabulary)", "S29", "S32 SVC-024", "S34 EVT-013", "S35 OBJ-RUN/OBJ-OBS/OBJ-REGIME"]
+    basis: the canonical object model and regime contract
+  adaptive_apex/data_vendors:
+    status: governed
+    sections: ["S15", "S18", "S29", "S31 COMP-004", "S32 SVC-023", "S33 IF-010", "S46 domains A/B"]
+    basis: canonical flow, Data Health Gateway, point-in-time correctness
+  adaptive_apex/evidence:
+    status: governed
+    sections: ["S16", "S27", "S31 COMP-010", "S32 SVC-003/004", "S35", "S46.6", "S46 domain K"]
+    basis: evidence classes, immutable ledger, correlation/causation ids
+  adaptive_apex/execution:
+    status: governed
+    sections: ["S23", "S24 (v1.6)", "S29 (one cost source)", "S31 COMP-002/007", "S39 T1-T8", "S44 R-002", "S46 domains D/E"]
+    decisions: ["FIX2-canonical-cost-registry", "FIX1-run-failure-definition"]
+    basis: the most densely governed package in the estate
+  adaptive_apex/features:
+    status: governed
+    sections: ["S15.x derived computation (ratified 2026-09-10, addendum 245)", "S31 COMP-004", "S46 domain H"]
+    basis: "was partial; the derived-computation amendment gave the layer its owner and codified R-BV-1's lesson"
+  adaptive_apex/governance:
+    status: governed
+    sections: ["S12", "S13", "S14", "S21", "S28 D5/D6", "S40", "S41", "S43", "S51", "S46 domain F", "S39 T9"]
+    decisions: ["FIX3-progression-axis-mapping", "DR01-adaptation-authority", "D7-shadow-adaptation", "FIX4-effective-N-detection-power (connected 2026-09-11, addendum 255: the one TRUE vault orphan - substance absorbed into S18 v1.1 + hypothesis_registry.py; its R5>=8 impossibility proof is unique history)", "ARCH06-Amendment-S10-placement-map-anchor (ratified 2026-09-11, addendum 256)", "ARCH06-Amendment-S12-S28-graduation-ceiling-note (ratified 2026-09-11, addendum 256)"]
+    basis: reserved authority, gates, amendment route
+  adaptive_apex/indicators:
+    status: governed
+    sections: ["S15.x derived computation (ratified 2026-09-10, addendum 245)", "S31 COMP-004"]
+    basis: "was UNGOVERNED anywhere (addendum 243 C5); the derived-computation amendment is its first governance"
+  adaptive_apex/prospecting:
+    status: governed
+    sections: ["S17", "S19", "S22", "S29 (v1.6 universe funnel)", "S15 (v1.6 universe viability)", "S31 COMP-005", "S32 SVC-010"]
+    repo_spec: "amos_edge_prospecting_v4.yaml + v5 overlay"
+    basis: broad-scan/deep-validation split, exploration bounds, the funnel rule
+  adaptive_apex/reporting:
+    status: governed
+    sections: ["S27", "S32 SVC-018", "S33 IF-007", "S39 (evidence-mode statement)", "S46.9"]
+    basis: evidence-mode labelling; mode-confused claims block publication
+  adaptive_apex/scenarios:
+    status: governed
+    sections: ["S46 in full (46.1-46.11)", "S37", "S41", "S43"]
+    decisions: ["S46-scenario-register", "S46-stage1-gate-rewrite-v4", "both ratified S46 amendments"]
+    basis: the most-cited section in the vault (258 references)
+  adaptive_apex/series:
+    status: governed
+    sections: ["S15", "S18", "S35 (data-condition fields)", "S46 domain J"]
+    ledger_rulings: ["R-TB-1", "R-TB-2", "R-TB-3", "R-TB-4"]
+    basis: "was partial; S35.x (ratified 2026-09-10, addendum 245) anchors R-TB-1..4 in the vault, deferring to the ledger texts"
+  adaptive_apex/stats:
+    status: exempt
+    sections: ["S46.2 and S21 govern the MATH it implements"]
+    basis: "SUBSTRATE EXEMPTION RATIFIED by Hussain 2026-09-10 (ledger addendum 248; was exempt_candidate): no domain, no state, no dependencies (its own docstring) — a recorded exemption, not a silent gap; re-opens if the package ever gains domain logic"
+  adaptive_apex/health:
+    status: governed
+    sections: []
+    repo_spec: "amos_health_checker_v9.yaml (the one master; v8/v7 superseded on disk)"
+    standards: "AMOS_ARCHITECTURAL_CONTROL_STANDARD_v1.md + AMOS_SOVEREIGN_ASSURANCE_STANDARD_v1.md (RATIFIED 2026-09-10, addendum 251 - governing)"
+    basis: "added 2026-09-10 (addendum 250): the vault cross-check found the register had no row for the very package the standards govern (finding 3.3)"
+  adaptive_apex/testing:
+    status: governed
+    sections: ["S18", "S25 (v1.6 prediction-before-run)", "S31 COMP-008", "S36", "S37", "S40", "S41", "S43", "S46"]
+    repo_spec: "amos_testing_loop_v3.yaml + v4 overlay"
+    basis: test taxonomy, promotion through authorised lifecycle decisions

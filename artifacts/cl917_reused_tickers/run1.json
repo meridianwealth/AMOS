@@ -1,0 +1,459 @@
+{
+ "what": "CL-917 second act: F199 step 3b re-run with the reused-ticker series taken out",
+ "f199_record": "artifacts/f199_cl58_survivorship/run1.json (bc727ede)",
+ "as_measured_reproduces_the_record": true,
+ "reused": {
+  "MI": {
+   "last_removed": "2011-07-05",
+   "first_bar": "2015-11-25",
+   "last_bar": "2026-08-21",
+   "bars": 2527
+  },
+  "NSM": {
+   "last_removed": "2011-09-23",
+   "first_bar": "2012-03-08",
+   "last_bar": "2018-07-30",
+   "bars": 1609
+  },
+  "WFR": {
+   "last_removed": "2011-12-16",
+   "first_bar": "2014-07-15",
+   "last_bar": "2017-03-13",
+   "bars": 671
+  },
+  "MMI": {
+   "last_removed": "2012-05-21",
+   "first_bar": "2013-10-31",
+   "last_bar": "2026-08-21",
+   "bars": 3220
+  },
+  "SLE": {
+   "last_removed": "2012-06-29",
+   "first_bar": "2019-02-26",
+   "last_bar": "2026-08-21",
+   "bars": 1883
+  },
+  "PGN": {
+   "last_removed": "2012-07-02",
+   "first_bar": "2014-07-21",
+   "last_bar": "2015-12-17",
+   "bars": 358
+  },
+  "SHLD": {
+   "last_removed": "2012-09-05",
+   "first_bar": "2023-09-13",
+   "last_bar": "2026-08-21",
+   "bars": 738
+  },
+  "DV": {
+   "last_removed": "2012-10-01",
+   "first_bar": "2021-04-21",
+   "last_bar": "2026-08-21",
+   "bars": 1341
+  },
+  "PCS": {
+   "last_removed": "2013-04-30",
+   "first_bar": "2025-08-01",
+   "last_bar": "2026-08-21",
+   "bars": 266
+  },
+  "S": {
+   "last_removed": "2013-07-08",
+   "first_bar": "2021-06-30",
+   "last_bar": "2026-08-21",
+   "bars": 1292
+  },
+  "SAI": {
+   "last_removed": "2013-09-20",
+   "first_bar": "2021-06-28",
+   "last_bar": "2024-11-13",
+   "bars": 852
+  },
+  "BEAM": {
+   "last_removed": "2014-05-01",
+   "first_bar": "2020-02-06",
+   "last_bar": "2026-08-21",
+   "bars": 1644
+  },
+  "BTU": {
+   "last_removed": "2014-09-20",
+   "first_bar": "2017-04-03",
+   "last_bar": "2026-08-21",
+   "bars": 2360
+  },
+  "NE": {
+   "last_removed": "2015-07-20",
+   "first_bar": "2021-06-09",
+   "last_bar": "2026-08-21",
+   "bars": 1307
+  },
+  "DTV": {
+   "last_removed": "2015-07-29",
+   "first_bar": "2016-10-11",
+   "last_bar": "2019-09-30",
+   "bars": 747
+  },
+  "PLL": {
+   "last_removed": "2015-08-28",
+   "first_bar": "2017-11-07",
+   "last_bar": "2025-08-29",
+   "bars": 1895
+  },
+  "ALTR": {
+   "last_removed": "2015-12-29",
+   "first_bar": "2017-11-01",
+   "last_bar": "2025-03-25",
+   "bars": 1858
+  },
+  "PCL": {
+   "last_removed": "2016-02-22",
+   "first_bar": "2025-08-01",
+   "last_bar": "2026-08-21",
+   "bars": 266
+  },
+  "ADT": {
+   "last_removed": "2016-05-03",
+   "first_bar": "2018-01-19",
+   "last_bar": "2026-08-21",
+   "bars": 2159
+  },
+  "TE": {
+   "last_removed": "2016-07-01",
+   "first_bar": "2020-01-10",
+   "last_bar": "2026-08-21",
+   "bars": 1662
+  },
+  "EMC": {
+   "last_removed": "2016-09-08",
+   "first_bar": "2023-05-15",
+   "last_bar": "2026-08-21",
+   "bars": 821
+  },
+  "DO": {
+   "last_removed": "2016-09-30",
+   "first_bar": "2022-03-30",
+   "last_bar": "2024-09-04",
+   "bars": 611
+  },
+  "SE": {
+   "last_removed": "2017-02-28",
+   "first_bar": "2017-10-20",
+   "last_bar": "2026-08-21",
+   "bars": 2220
+  },
+  "DNB": {
+   "last_removed": "2017-04-05",
+   "first_bar": "2020-07-01",
+   "last_bar": "2025-08-25",
+   "bars": 1294
+  },
+  "MON": {
+   "last_removed": "2018-06-07",
+   "first_bar": "2021-03-16",
+   "last_bar": "2022-12-30",
+   "bars": 454
+  },
+  "CA": {
+   "last_removed": "2018-11-06",
+   "first_bar": "2023-12-14",
+   "last_bar": "2026-05-26",
+   "bars": 612
+  },
+  "STI": {
+   "last_removed": "2019-12-09",
+   "first_bar": "2022-05-02",
+   "last_bar": "2026-08-21",
+   "bars": 1081
+  },
+  "INFO": {
+   "last_removed": "2022-03-02",
+   "first_bar": "2024-10-10",
+   "last_bar": "2026-08-21",
+   "bars": 467
+  }
+ },
+ "entered_pit_by_T": {
+  "2014-01-02": [
+   "ALTR",
+   "BTU",
+   "DTV",
+   "SE"
+  ],
+  "2016-01-04": [
+   "ADT",
+   "SE"
+  ],
+  "2018-01-02": [
+   "MON"
+  ],
+  "2020-01-02": []
+ },
+ "of_which_counted_alive_by_T": {
+  "2014-01-02": [
+   "BTU",
+   "SE"
+  ],
+  "2016-01-04": [
+   "ADT",
+   "SE"
+  ],
+  "2018-01-02": [],
+  "2020-01-02": []
+ },
+ "counts_as_measured": {
+  "2014-01-02": 476,
+  "2016-01-04": 486,
+  "2018-01-02": 497,
+  "2020-01-02": 502
+ },
+ "counts_reused_out": {
+  "2014-01-02": 472,
+  "2016-01-04": 484,
+  "2018-01-02": 496,
+  "2020-01-02": 502
+ },
+ "decision_delta": -0.3,
+ "seed": 20261118,
+ "boot": 5000,
+ "AS_MEASURED": {
+  "stretch_reversion": {
+   "PIT": 0.20416110223551265,
+   "ALIVE": 0.21902713665150741,
+   "NOW": 0.2648455406124454,
+   "ALIVE_minus_PIT": 0.014866034415994767,
+   "NOW_minus_PIT": 0.06068443837693277,
+   "ci": [
+    0.003504092015582946,
+    0.025668487976098074
+   ],
+   "ci_now": [
+    0.038437893406616665,
+    0.08217244128465666
+   ],
+   "H1": "NOT MATERIAL"
+  },
+  "breakout": {
+   "PIT": 0.07428714929417413,
+   "ALIVE": 0.1156347091776406,
+   "NOW": 0.20176446346998173,
+   "ALIVE_minus_PIT": 0.04134755988346647,
+   "NOW_minus_PIT": 0.1274773141758076,
+   "ci": [
+    0.030193513019196785,
+    0.052711295921913426
+   ],
+   "ci_now": [
+    0.10024773906028069,
+    0.15571992476526694
+   ],
+   "H1": "NOT MATERIAL"
+  },
+  "ma_cross": {
+   "PIT": 0.17068351752371125,
+   "ALIVE": 0.22269690125791416,
+   "NOW": 0.3146285655580513,
+   "ALIVE_minus_PIT": 0.05201338373420292,
+   "NOW_minus_PIT": 0.14394504803434005,
+   "ci": [
+    0.039575657955367965,
+    0.06472003458156715
+   ],
+   "ci_now": [
+    0.11566136655481978,
+    0.17151861840730898
+   ],
+   "H1": "NOT MATERIAL"
+  },
+  "rsi_reversion": {
+   "PIT": 0.3280854735260892,
+   "ALIVE": 0.3506029079762984,
+   "NOW": 0.405625284131674,
+   "ALIVE_minus_PIT": 0.022517434450209206,
+   "NOW_minus_PIT": 0.07753981060558479,
+   "ci": [
+    0.012195780435816926,
+    0.03293757524975782
+   ],
+   "ci_now": [
+    0.05437319910772594,
+    0.10009922368415566
+   ],
+   "H1": "NOT MATERIAL"
+  },
+  "ma_crossover": {
+   "PIT": 0.17433577728285415,
+   "ALIVE": 0.22732168447209736,
+   "NOW": 0.31336694037283813,
+   "ALIVE_minus_PIT": 0.0529859071892432,
+   "NOW_minus_PIT": 0.13903116308998398,
+   "ci": [
+    0.04158800707873235,
+    0.06437698413364798
+   ],
+   "ci_now": [
+    0.11189955941742928,
+    0.16644956539119743
+   ],
+   "H1": "NOT MATERIAL"
+  },
+  "ts_momentum": {
+   "PIT": 0.15363479941135597,
+   "ALIVE": 0.2055154302600204,
+   "NOW": 0.30350592662985026,
+   "ALIVE_minus_PIT": 0.05188063084866443,
+   "NOW_minus_PIT": 0.1498711272184943,
+   "ci": [
+    0.04078158643425043,
+    0.06336174378992544
+   ],
+   "ci_now": [
+    0.12178968940669839,
+    0.17812806450414886
+   ],
+   "H1": "NOT MATERIAL"
+  }
+ },
+ "REUSED_OUT": {
+  "stretch_reversion": {
+   "PIT": 0.20657001888800444,
+   "ALIVE": 0.22172845527511972,
+   "NOW": 0.2648455406124454,
+   "ALIVE_minus_PIT": 0.015158436387115282,
+   "NOW_minus_PIT": 0.058275521724440976,
+   "ci": [
+    0.00425640412800638,
+    0.026127681680827793
+   ],
+   "ci_now": [
+    0.03672147191254274,
+    0.07986423391703913
+   ],
+   "H1": "NOT MATERIAL"
+  },
+  "breakout": {
+   "PIT": 0.0756356350419132,
+   "ALIVE": 0.11619130405221595,
+   "NOW": 0.20176446346998173,
+   "ALIVE_minus_PIT": 0.04055566901030275,
+   "NOW_minus_PIT": 0.12612882842806852,
+   "ci": [
+    0.02939623018262822,
+    0.05221781727125414
+   ],
+   "ci_now": [
+    0.09847196763121778,
+    0.15478766260210608
+   ],
+   "H1": "NOT MATERIAL"
+  },
+  "ma_cross": {
+   "PIT": 0.17023881768829616,
+   "ALIVE": 0.22308257389413835,
+   "NOW": 0.3146285655580513,
+   "ALIVE_minus_PIT": 0.052843756205842196,
+   "NOW_minus_PIT": 0.14438974786975514,
+   "ci": [
+    0.04126565244727517,
+    0.06535957072461643
+   ],
+   "ci_now": [
+    0.11598829288322157,
+    0.17277390844117793
+   ],
+   "H1": "NOT MATERIAL"
+  },
+  "rsi_reversion": {
+   "PIT": 0.33076232240736103,
+   "ALIVE": 0.35296035692366706,
+   "NOW": 0.405625284131674,
+   "ALIVE_minus_PIT": 0.02219803451630603,
+   "NOW_minus_PIT": 0.07486296172431295,
+   "ci": [
+    0.012088743527789641,
+    0.032666865360164554
+   ],
+   "ci_now": [
+    0.05151313936385795,
+    0.09695666534809647
+   ],
+   "H1": "NOT MATERIAL"
+  },
+  "ma_crossover": {
+   "PIT": 0.17451703360985937,
+   "ALIVE": 0.22618609894319122,
+   "NOW": 0.31336694037283813,
+   "ALIVE_minus_PIT": 0.05166906533333185,
+   "NOW_minus_PIT": 0.13884990676297876,
+   "ci": [
+    0.040982104495519346,
+    0.06357557631389664
+   ],
+   "ci_now": [
+    0.11210738864423431,
+    0.16547840389431517
+   ],
+   "H1": "NOT MATERIAL"
+  },
+  "ts_momentum": {
+   "PIT": 0.15589766529716526,
+   "ALIVE": 0.20656698057459177,
+   "NOW": 0.30350592662985026,
+   "ALIVE_minus_PIT": 0.05066931527742652,
+   "NOW_minus_PIT": 0.147608261332685,
+   "ci": [
+    0.04024966412641455,
+    0.06224421691531078
+   ],
+   "ci_now": [
+    0.1199078123994409,
+    0.17455572751897586
+   ],
+   "H1": "NOT MATERIAL"
+  }
+ },
+ "moves_reused_out_minus_as_measured": {
+  "stretch_reversion": {
+   "NOW_minus_PIT": -0.0024089166524917938,
+   "ALIVE_minus_PIT": 0.000292401971120515,
+   "PIT": 0.0024089166524917938,
+   "H1_before": "NOT MATERIAL",
+   "H1_after": "NOT MATERIAL"
+  },
+  "breakout": {
+   "NOW_minus_PIT": -0.0013484857477390755,
+   "ALIVE_minus_PIT": -0.0007918908731637253,
+   "PIT": 0.0013484857477390755,
+   "H1_before": "NOT MATERIAL",
+   "H1_after": "NOT MATERIAL"
+  },
+  "ma_cross": {
+   "NOW_minus_PIT": 0.00044469983541509106,
+   "ALIVE_minus_PIT": 0.0008303724716392791,
+   "PIT": -0.00044469983541509106,
+   "H1_before": "NOT MATERIAL",
+   "H1_after": "NOT MATERIAL"
+  },
+  "rsi_reversion": {
+   "NOW_minus_PIT": -0.0026768488812718427,
+   "ALIVE_minus_PIT": -0.000319399933903175,
+   "PIT": 0.0026768488812718427,
+   "H1_before": "NOT MATERIAL",
+   "H1_after": "NOT MATERIAL"
+  },
+  "ma_crossover": {
+   "NOW_minus_PIT": -0.0001812563270052192,
+   "ALIVE_minus_PIT": -0.0013168418559113548,
+   "PIT": 0.0001812563270052192,
+   "H1_before": "NOT MATERIAL",
+   "H1_after": "NOT MATERIAL"
+  },
+  "ts_momentum": {
+   "NOW_minus_PIT": -0.00226286588580929,
+   "ALIVE_minus_PIT": -0.0012113155712379087,
+   "PIT": 0.00226286588580929,
+   "H1_before": "NOT MATERIAL",
+   "H1_after": "NOT MATERIAL"
+  }
+ },
+ "bound": "REUSED_OUT removes the wrong series; the departed companies' own bars are still missing, so this is what the wrong series ADD, not the corrected figure"
+}

@@ -1,0 +1,27 @@
+{
+ "kind": "POST-HOC diagnostic of E1, not a decision input",
+ "method": "E1 re-read on the same 110 cells with flat=0 and with flat=USD 2 / USD 5,000; reference unchanged (build_exposure_curve, delayed one bar)",
+ "question": "how much of each scheme's E1 shortfall is the per-order flat fee the station stream never charges",
+ "result": {
+  "a": {
+   "median_short_flat": -0.02716,
+   "median_short_noflat": -7e-05,
+   "pass_flat": 29,
+   "pass_noflat": 108
+  },
+  "b": {
+   "median_short_flat": -0.0073,
+   "median_short_noflat": -1e-05,
+   "pass_flat": 46,
+   "pass_noflat": 104
+  },
+  "c": {
+   "median_short_flat": -0.00761,
+   "median_short_noflat": -0.0,
+   "pass_flat": 46,
+   "pass_noflat": 103
+  },
+  "cells": 110
+ },
+ "run_on": "2026-10-22"
+}

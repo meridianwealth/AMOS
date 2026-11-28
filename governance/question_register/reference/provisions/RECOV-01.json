@@ -1,0 +1,312 @@
+{
+ "element": "RECOV-01",
+ "count": 33,
+ "items": [
+  {
+   "id": "PV-2078",
+   "part": 2,
+   "concept": "Route steps & ten-move continuity",
+   "type": "Procedure",
+   "element": "RECOV-01",
+   "statement": "One ten-move forward route is always visible and runs in parallel where safe (S01 attest current reality → S02 freeze seven Stage-1 oracles → S03 minimum research eligibility → S04 reconstruct strategy funnel → …). Each action records source, owner, qualified data and right, expected result, no-action baseline, full cost, first falsifier, latest-safe-start, parallel safe work, independent witness, rollback and next ten moves. Next-ten is adaptive in depth, not a fixed serial backlog; never reset true progress. Steps are in Route_Actions.",
+   "relation": "New in Part 2",
+   "nearest": "PV-615 (0.23), PV-1206 (0.23)",
+   "latest_version": "EXEC-017",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2079",
+   "part": 2,
+   "concept": "Route A/B/C/D switch contract",
+   "type": "Rule",
+   "element": "RECOV-01",
+   "statement": "Route A targeted repair, B narrow substitute, C clean-room rebuild, D pivot/alternative. Pre-commit the expected consumer change and milestone effect; if a repair fails its independent causal test, move to B or refute the diagnosis — no repeated patch spam. Keep immutable evidence/authority and research holdouts; compare an independent short actual run, not a speculative full rebuild.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1301 (0.38), PV-401 (0.31)",
+   "latest_version": "EXEC-012",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2086",
+   "part": 2,
+   "concept": "Actual action frontier",
+   "type": "Rule",
+   "element": "RECOV-01",
+   "statement": "Maintain an actual action frontier, not a passive paperwork loop: dynamic updates on material source/permission/release/evidence/regime/critical-path events plus a qualified liveness cadence. If a candidate is rejected, preserve the correct incumbent and choose the next best action or qualified WAIT. Escalate to the Judge only for consequential admission/change, protected contradiction, material expiry/drift, serious failure or missing authority. A cheap qualified repair never waits on an unrelated high-cost meta review.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-140 (0.31), PV-1201 (0.3)",
+   "latest_version": "EXEC-019",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3019",
+   "part": 3,
+   "concept": "Next-action packet & first five packets",
+   "element": "RECOV-01",
+   "statement": "Packet fields (mission/stage version, release hash, baseline as-of, criterion, observation, first failed boundary, capability gap, hypothesis/falsifier, challenger, inputs, permissions, command/adapter steps, fixtures, reference hash, expected events, tolerance passport, risk/Sharia/authority, compute budget, dependencies, latest safe start, P50/P80/P95 if calibrated, owner, Judge, pass/fail/unknown next, release/rollback, learning test, trigger, expiry, milestone effect); missing safety field → read-only. First packets: N-A01 PAPER_LIFECYCLE_TRUTH, N-A02 ECONOMIC_MECHANISM_TRUTH, N-A03 HISTORICAL_SOLVER_FAILURE, N-A04 CREDIT_ATTRIBUTION, N-A05 SEVEN_CRITERIA_INSTRUMENTS — staffable by fewer workers, not a five-agent mandate. Unverified paths/commands are hypotheses.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1210"
+  },
+  {
+   "id": "PV-3037",
+   "part": 3,
+   "concept": "Forced-continuation triggers",
+   "element": "RECOV-01",
+   "statement": "PERSISTENT_NONPROGRESS: any fix that fails twice with unchanged core assumptions freezes same-class interventions and requires one fresh discriminating experiment before further similar spend. COMPUTE_SURVIVAL: when credit burn threatens viability, preserve hard assurance and critical evidence, cap redundant agents/tests/reports, redirect credits. Any unanticipated fault is registered with health, challenge, precursor, owner, expiry and lesson without discarding non-binding issues. NONCONVERGENCE: if no improvement appears, keep the old forecast and stop spending on repeated folds.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2049"
+  },
+  {
+   "id": "PV-3045",
+   "part": 3,
+   "concept": "Starter work packages W0–W11",
+   "element": "RECOV-01",
+   "statement": "Starter packages (adaptive, not a capped serial queue): W0 freeze Judge and starting truth; W1 emission/data truth for one eligible instrument; W2 deterministic known-signal T0/T1 probe; W3 regime predictive-value challenge; W4 asset/timeframe/strategy mechanism challenge; W5 funnel/admission/holdout integrity (KC1/KC3, 23 vs 17, pass-to-registry, station semantics); W6 paper lifecycle conservation (22 trades_this_step, n=4); W7 health/build/release forensic of >1,000 repairs; W8 Stage-1 non-trading instruments (§42 value, reliance, economics, recall, adaptation); W9 whole-organism route/resource challenger; W10 autonomous solver integration on existing owners; W11 Stage-2/3 retrieval without Stage-1 delay. First tangible results: diagnostic paper lifecycle or exact first failed boundary; truthful edge read; seven-criterion evidence plan; causal answer why prior repairs failed; owned action portfolio. No numeric ETA until event frequency, maturity and authority are measured.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2026"
+  },
+  {
+   "id": "PV-3054",
+   "part": 3,
+   "concept": "Incumbent-best-but-stuck lanes & route outcomes",
+   "element": "RECOV-01",
+   "statement": "On INCUMBENT_BEST_BUT_INADEQUATE start adaptive lanes: source-of-truth/deadline; positive-success (can edge, value, paper, recall, adaptation, economics actually be produced → or NO_QUALIFIED_EDGE/NO_VALID_PROOF_ROUTE); causal solving; neutral route discovery; efficiency and governance (cost of action and inaction); prevention and retained learning — each must emit a decisive test, action, justified hold or elimination, never just reports. Preregister interventions (fingerprint, baseline, criterion, alternative, causal theory, predicted effect, superiority threshold, oracle, scope, rollback); bundled changes get no individual credit without discrimination. Route outcomes: RETAIN_INCUMBENT, REPAIR_LOCALLY, PROMOTE_QUALIFIED_CHALLENGER, COMBINE_PROVEN_COMPONENTS, REVERT, REDIRECT_TO_ALTERNATIVE_ROUTE, HOLD_FOR_VALID_EVIDENCE, ESCALATE_RESERVED_DECISION, NO_QUALIFIED_ROUTE_YET. Incumbent Fitness and Fastest-Feasible-Route Receipt (11 items).",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-021"
+  },
+  {
+   "id": "PV-3109",
+   "part": 3,
+   "concept": "First recovery wave (twelve workstreams)",
+   "element": "RECOV-01",
+   "statement": "Starting assignments with first evidence and success oracle: goal + stage mapping (seven signed criteria, explicit stage mapping, owner packets); adopted release and consumers (design→code→release→consumer→effect proof or first broken link); milestone scorer wiring (evidence it is consumed by a decision route, or the missing activation fix); creation + Judge (unique funnel with false-block tests and no-edge controls); backtest and strategy intent (semantic comparison and falsifying counterexample); paper horizon and samples (t1_state, t2_status, data/forward/g3_resolutions.jsonl → verified units, n and maturity); market/regime/conviction calibration and ablation; costs and APIs (complete execution cost schedule); health + historical learning (first missed link, blind fault injection); §42 proof and economics (pre-registered comparison); concurrent recovery and Judge; future-stage readiness (shadow only).",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-602"
+  },
+  {
+   "id": "PV-3151",
+   "part": 3,
+   "concept": "Candidate next-ten sequence (historical start)",
+   "element": "RECOV-01",
+   "statement": "Contingent, concurrent where independent: (1) freeze goal, negative clauses, §42 requirements, release/authority; (2) read seven-criterion scorer rows read-only and validate instrument versions; (3) trace the three missing §42 instruments to owner and draft owner-ready packets; (4) reconcile process/release hashes and daemon receipts against changes claimed DONE; (5) distinct-unit paper funnel with family/venue pooling; (6) protected first-read creation–Judge funnel (data gate, pilot, screen, g1/KC1–4, holdout, pass, registry, parity) with no new held-out read; (7) validate API rights, timestamps/units, backfill, regime labels, cost registry, size, FX, latency, depth for active candidates; (8) reconstruct the health/alert/escalation and human-first learning chain for at least one missed Stage-1 issue; (9) challenger on rival causes, no-edge/no-action comparator, simplest route, joint cuts; (10) execute one permitted causally justified fix or evidence acquisition, verify runtime effect, regenerate steps. Impossible step → valid wait and advance the best parallel branch.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2078"
+  },
+  {
+   "id": "PV-3163",
+   "part": 3,
+   "concept": "First 72 hours recovery work order",
+   "element": "RECOV-01",
+   "statement": "T0–4h: read (never mutate) ratified v5 goal contract and rulings, latest scores, deployed release per loop, alerts and acknowledgements, funnels, learning and health receipts; sealed as-of snapshot and hypothesis/unknown register; put reserved decisions in front of the operator immediately. T0–24h four parallel investigations: (A) reverse-compile seven exit proofs and §42 packets; (B) eligible data → strategy → holdout → T0 → T1 → independent evidence throughput loss; (C) trace one human-discovered issue through detection → alert → owner → decision → release → effect → learning; (D) map live releases against HEAD claims and consumers; plus one withheld unknown-blocker challenge. T24–48h cheapest discriminating experiments (restrictive soft gates vs non-viable strategies; missing signals vs disconnected paper execution; missing instruments vs unavailable horizons). T48–72h qualify measurable effects or record the real clock; deliver a single next 5–10 actions packet with ETA or ETA_UNKNOWN. If the controller itself produces no decisions or effects, demote or remove it — don't fold in another version.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-320"
+  },
+  {
+   "id": "PV-3179",
+   "part": 3,
+   "concept": "Rolling next-ten planner (look-ahead window)",
+   "element": "RECOV-01",
+   "statement": "Always emit up to ten next executable or evidence-acquisition actions plus the next ten likely branches/future constraints as hypotheses, recomputed on completion, refusal, disproof or timeout. Fields: action_id, why it matters, affected criteria, primary place to look, expected observable by time, owner, authority, falsifier, parallel dependencies, alternatives if failed, latest safe start, duration range, effect or information value, actual result, learning feedback. Illustrative Stage-1 starting queue: ratified destination; real deployed state; criterion-to-proof map; paper throughput (challenge n=30 only by prospective statistical review); strategy funnel (falsify both 'judge too strict' and 'no real edge'); data/venue/cost truth; Judge and holdout (holdout_discipline.py, bg_passes scope, KC4 pool, first-read records); health-to-action chain; human/learning closure (forward/lessons); earliest qualified exit path. A more consequential anomaly (liquidity, Sharia route, units, regime labels, external value) is promoted above the list.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2078"
+  },
+  {
+   "id": "PV-3183",
+   "part": 3,
+   "concept": "Ten steps ahead with conditional branches",
+   "element": "RECOV-01",
+   "statement": "Maintain: next ten actions; next ten conditional branches with if/then triggers; next likely evidence maturities; next two or more prospective critical cuts under alternative scenarios; compute dependencies/shared resources to parallelise safely (e.g. while paper matures: finish §42 preregistration, verify cost truth, validate live-release interface, resolve external decisions, test health-to-action routing — don't discover at n=30 that adoption evidence has no measurement contract). Every action specifies if PASS / FAIL / UNKNOWN / BLOCKED / WAIT / REGRESSION next step; recompute when an assumption breaks; exploration portfolio includes simpler, cheap, fast-proof, cross-domain, inversion, novel and wait/no-action options.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2086"
+  },
+  {
+   "id": "PV-3200",
+   "part": 3,
+   "concept": "First twelve Stage-1 starting investigations Q0–Q11",
+   "element": "RECOV-01",
+   "statement": "Default order from the 22-Oct audit (re-rank against current release): Q0 ratified exit and proof contract (no oracle → authority/measurement decision); Q1 deployed truth (HEAD/doc-only capability unqualified); Q2 evidence-producer coverage per measure (no path → exit blocked, lawful proof plan); Q3 paper evidence rate waterfall (locate 4/30 loss step, don't ease threshold); Q4 real edge/mechanism vs no-action/simple baseline (NO_EDGE → reallocate, don't game the judge); Q5 creation and Judge attribution (false rejects/passes); Q6 regime/prediction/conviction value (calibration, ablation, no-trade comparison); Q7 data/API/cost semantics (PIT, units, full fees/FX); Q8 deployment and order safety (within capital/authority envelope); Q9 health-to-action (blind plants, detector→alert→decision→action); Q10 human ambiguities and economics (unruled §42 protocols, D7 provisional); Q11 verified critical path and next-ten.",
+   "relation": "EXTENDS",
+   "nearest": "PV-205"
+  },
+  {
+   "id": "PV-3207",
+   "part": 3,
+   "concept": "Rolling action frontier; 'next ten' is a display window",
+   "element": "RECOV-01",
+   "statement": "Maintain a complete deduplicated dependency-aware frontier; display the smallest intelligible set (2 if 2; plan 18 if 18 must start, surface the binding few; QUALIFIED_WAIT with triggers if none); never pad to ten. Each candidate: source cause, exit requirement, owner, authority, state/release, prerequisites, parallelism, expected observable, falsifier, probability/uncertainty, marginal benefit and full cost, target event/time, rollback, contingent branch, stop/switch condition. Anticipate downstream constraints but don't implement speculative work from predicted branches.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1524"
+  },
+  {
+   "id": "PV-3237",
+   "part": 3,
+   "concept": "First-action priority & parallel workstreams (T00–T18); commissioning exit tiers",
+   "element": "RECOV-01",
+   "statement": "(1) FIRST: adopted release + permissions + Stage-1 contract (T00), bind isolated T0/T1 adapter (T01, T16), known-signal mechanical and negative tests → M_PASS or first divergence; no live orders; adapter-binding is the first task if unavailable. (2) CONCURRENT: first-read trial/strategy funnel audit (T02/T09), PIT data and cost qualification (T03), bounded asset/timeframe/mechanism tests (T04–T08). (3) CONCURRENT: commission all seven Stage-1 readers and paper feasibility (T10–T12); owners/packets for value/reliance/economics. (4) CONCURRENT low-cost: blind historical action-choice challenge and an ineffective-repair audit (T13, T17), governance allow/deny (T14), credit attribution (T15), connector/release boundary and rollback (T16). (5) AFTER M and E: genuine prospective paper with reconciliation (T11), guard Stage-1 data from synthetic fixtures. (6) EACH RESULT: update criterion graph, proof time, risk, cost, causal value, next action (T18). (7) DEFER: new engines, trading rebuilds, mass search, model fleets, extra document fold-ins, live capital — unless a bounded test proves material benefit with authority. Tiers: entry commissioning (valid releases/authority, bound isolated adapter with negative network test, frozen oracle, real T01 run); operational solver qualification (corrected consequential defect, consumer proof, novel fault generalisation, milestone-path effect); frontier qualification (comparator-relative repeated evidence, expiring lease); Stage-1 exit (all seven readers, authentic paper, reserved declaration).",
+   "relation": "EXTENDS",
+   "nearest": "PV-602"
+  },
+  {
+   "id": "PV-3251",
+   "part": 3,
+   "concept": "Eight assistant-recommended priorities P1–P8 (28-Oct review)",
+   "element": "RECOV-01",
+   "statement": "Priority overlay inside 0K, not a new authority; incumbent remains default unless evidence shows a superior safe route. P1 truth before inference (read-only identity receipt from adopted release, v5 contract, versioned configs, T0/T1/paper consumer trace, endpoint/account mode, permissions; fail → first disagreement, don't deploy HEAD wholesale). P2 mechanical paper proof (adopted engine in isolation incl. stale-data, rejected-permission, negative-price/accounting variants; first-divergence tuple (input, producer, consumer, release, expected, observed, invariant)). P3 positive economic intelligence (small registered portfolio of lawful mechanisms; fail → distinguish data fault, wrong asset/timeframe, misunderstood regime, wrong economics, wrong prediction target, false gating, contaminated holdout, unrealistic execution, no edge). P4 candidate conservation (retest valid and invalid sibling after repair; never loosen real risk/Sharia gates for volume). P5 prospective paper (minimum count necessary only when contract demands; never sufficient for edge). P6 all seven Stage-1 paths start now (definition, reader, owner, generator, value, sample/horizon, comparator, latest-safe-start, permission, missing instrument, next intervention). P7 solve the solver's repeated-failure problem (sample repairs labelled fixed despite no trade progress; reopen causal model/oracle/target/integration/selection algorithm; ticket closure and commit count earn no credit). P8 credit and governance efficiency (map R0–R3 research/paper actions and R5 capital orders against policy; restore incumbent method if cheaper fails).",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2048"
+  },
+  {
+   "id": "PV-3254",
+   "part": 3,
+   "concept": "Five commissioning lanes A–E with entry gate M0 and R0–R5 action classes",
+   "element": "RECOV-01",
+   "statement": "M0: prove read-only entitlement, workspace/release identity, secret-safe access, isolated test directory, no real-money routing; reconstruct seven readers and Stage-2/3 contracts; classify actions R0–R5 under 0L effective policy (R0/R1 start without approval; unresolved permission reported once with controlling source and minimal envelope). Lane A mechanical (quarantined copy of adopted code, adapter that cannot reach live endpoints, deliberate live-route call must be rejected; MECHANICAL_PASS / FIRST_DIVERGENCE / TEST_NOT_EXECUTABLE). Lane B economic worth (0K.4–0K.6; small reference portfolio + no-action). Lane C mission conditions beyond trading (value, reliance, economics instruments; precision/recall audit; PRL horizon; D7). Lane D historical repair and whole-organism health (stratified claimed repairs incl. health-checker construction, release adoption, silent shadow findings, gates, cost schedules, a data/candidate flow issue; fault-injection on actual health path in sealed copy). Lane E resource/autonomy economics. Early convergence: start smallest safe fix at first sound diagnosis; no arbitrary hour/day promises.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1227"
+  },
+  {
+   "id": "PV-3257",
+   "part": 3,
+   "concept": "Next action must be a testable verb; commissioning decision tree",
+   "element": "RECOV-01",
+   "statement": "Receipts state retrieve [artifact] / run [isolated test] / compare [frozen versions] / patch [owner path] / seek [reserved decision] / terminate [failed hypothesis], with output, owner, latest-safe-start, closure rule; missing tools/authority are commissioning-readiness defects with explicit alternatives. Tree: M0 not proven → read-only reconciliation + minimum permission; T01 fails → first mechanical divergence; T01 passes, no valid intents → E1/E2/E3 strategy/no-trade causes; intents, no paper outputs → E6, cost schedule, gate, adapter; paper outputs, no reconciled outcomes → accounting/identity/maturity; outcomes but edge negative → alternative mechanism or abstain; edge qualifies but observations sparse → opportunity-rate estimation, admissible independent streams or timing; paper qualifies but Stage-1 blocked → missing instruments, recall/precision, owner decisions; all evidence complete → Judge packet + human exit act only. If every route fails: record tested coverage, missing assumptions, next justified experiment, reopen date/event, alternative beneficial route; no impossibility proof from limited search; justified no-trade must lead to a different productive experiment, not idle looping.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1415"
+  },
+  {
+   "id": "PV-3270",
+   "part": 3,
+   "concept": "Commissioning schedule C0–C4 and lane stop/branch outcomes",
+   "element": "RECOV-01",
+   "statement": "C0 pin adopted code/process/permissions, rebuild seven readers, identify synthetic/shadow/paper/broker/live modes, confirm data/asset/timeframe/Sharia eligibility, inventory leases and runners → OPERATING_TRUTH_AND_AUTHORITY_RECEIPT. C1 parallel: T01 isolated lifecycle with fake-order blocking; upstream data/asset/regime/family/prediction/cost/edge tests vs incumbent/no-action/simple/hybrid; first creation→judge→T0→T1 signal loss and station/forward parity; failed repairs and release activation audit; token spend and duplicate work; Stage-1 value/reliance/economics/recall/adaptation plans under S42. C2 at first decisive finding: smallest test, minimal repair or route, implement within lease, negatives/regression/Judge, verify consumer, rerun; don't 'repair' honest no-edge. C3 prospective paper when eligibility, T0 parity, costs, risk, data, route Sharia and R3 authority pass — not when distant architecture is polished; pessimistic fills, track arrivals vs 30. C4 seven criteria with independent oracles, false-green tracing, unseen failures, earned time/cost vs alternatives, MISSION_PROGRESS_RECEIPT per decision. Lane outcomes: VERIFIED_ACTION_NOW, APPROVED_PAPER_GO, RESEARCH_ONLY_CONTINUE, CAUSAL_TEST_REQUIRED, MISSING_CAPABILITY_BUILD_AND_TEST, PROTECTED_APPROVAL_REQUIRED_WITH_PARALLEL_WORK, NO_EDGE_CORRECT_ABSTENTION, EVIDENCE_MATURATION_WAIT_WITH_CONTINUATION, REPAIR_FAILED_REOPEN_AND_CHALLENGE, NO_FEASIBLE_ROUTE_YET; each needs a callable next test, else fails admission.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1215"
+  },
+  {
+   "id": "PV-3293",
+   "part": 3,
+   "concept": "DAY-0 outputs and post-event escalation; no magic autonomy",
+   "element": "RECOV-01",
+   "statement": "DAY-0: read adopted manifest and authority map; inventory solver/agent/editor/test/CI/release/approval/rollback tools; freeze baseline; seven criterion cards; evidence-to-outcome graph; one known-signal T01 adapter test and one seeded non-sensitive code fault; parallel economic, historical repair cohort and credit first views. Outputs: AS_OPERATED_RECEIPT, ACTUATION_READINESS_MATRIX, FIRST_DIVERGENCE_RECEIPT, MISSING_POSITIVE_CAPABILITY_LIST, SHARIA_AUTHORITY_RECEIPT, CREDIT_ATTRIBUTION, MINIMUM_PARALLEL_ACTIONS. After first test: PASS → next higher-fidelity test (not paper MET); FAIL → first failed boundary + minimal patch + challenger; UNKNOWN → one missing input or named permission request. After first fix → negative regression, signed adoption, consumer effect. After two non-improving fixes → process-level challenge. After first valid prospective result → immutable append, rescore, calibrate, check seven paths, no automatic exit. On material context change → expire stale packets. Can't edit/deploy → PATCH_FOR_APPROVAL with exact diff, tests, risk, authority, expected consumer event; approver unreachable → safe state + named decision with urgency; no edge → pivot hypotheses, not code self-diagnosis; all routes end in an accounted state.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2079"
+  },
+  {
+   "id": "PV-3295",
+   "part": 3,
+   "concept": "Runbook: frozen reference table, T0 logging, T0–2h/8h/24h targets",
+   "element": "RECOV-01",
+   "statement": "T0 logs UTC time, contract hash, adopted release hash, process identity, mode, data rights, permission envelope, source paths, Judge identity/version; no access → T0_PENDING with missing permission/owner; downloading/reading the ZIP is not T0. Confirm source paths and schemas before binding readers (goal_contract.json, milestone_scores.jsonl, milestone_score.py, t0_frozen, t0_parity, t1_state, t2_status, bg_progress, bg_passes, funnel_history, closure_chain, releases.json, billing exports); handle concurrently appended JSONL; no write-capable scoring/loop/remediation/broker commands. T0–2h: identity, paper-only authority, egress isolation; seven oracles with timestamps and provisional flags; first snapshot from AMOS_Future_Snapshot_Template_v920.json with UNKNOWN default; resource attribution and cap non-critical work. T0–8h: bind T00/T01/T16 to actual adopted code (not the Python reference); known-answer oracle and negative live-network test; economics mechanism matrix, candidate admission trace, failed-repair investigation; value/reliance/economics instruments via ratified preregistration. T0–24h: first current-state snapshot alongside baseline; run amos_v920_snapshot_reality.py baseline vs snapshot (structural checker); mission convergence receipt; ETA class with time to next discriminating result; reject unsupported claims and credit verified enablers.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2015"
+  },
+  {
+   "id": "PV-3298",
+   "part": 3,
+   "concept": "Mission Commissioning Receipt (ten items) and executable test-card binding",
+   "element": "RECOV-01",
+   "statement": "Within the first bounded 24h after authorised activation (not a guaranteed deadline): (1) running release/process/agent identities and signed policy or exact unavailable status; (2) North Star, milestone, seven readers with provenance; (3) AMOS/Apex/MetaBrain decision and data ownership graph and first confirmed contradiction; (4) attested B0 baseline or inaccessible sources; (5) mechanical T0/T1 result or first failing adapter/contract; (6) bounded market/asset/timeframe/strategy/economic feasibility plan with frozen oracles; (7) credit and tool-call attribution or instrumentation gap; (8) permitted autonomous action map and protected stop map; (9) first three ranked executable actions with inputs, owner, oracle, cost ceiling, fallbacks, expected milestone benefit; (10) Stage-1 ETA verdict class with confidence limits and next decisive observation. A card is executable only when entrypoint/adapter, fixture/schema, mode permission, oracle, expected outputs, evidence path, cost/time ceiling, failure branch, rollback and adjudicator are bound; v9.21 32 cards remain NOT_RUN; NO_ACTION/UNKNOWN/INCONCLUSIVE/PROTECTED_STOP/UNAVAILABLE are real results; missing binding → binding work order, not a human permission question.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1015"
+  },
+  {
+   "id": "PV-3319",
+   "part": 3,
+   "concept": "First 24h schedule (v9.21) and route portfolio for a conjunctive milestone",
+   "element": "RECOV-01",
+   "statement": "T0 import as candidate, preserve incumbent, assign owners by inventory (never invented people), PASSIVE_OBSERVE/NO_WRITE, B0, canonical question registry. T0–2h locate releases.json, goal_contract.json, daemons, real T0/T1 API, credit usage. T0–8h qualify reference/ledger oracles, bind T00/T01/T16, run mechanical cases; parallel lanes: economic mechanism plan, forensic (23 passes/re-reads/KC3/station-forward), milestone (§42 instruments), governance (paper permission vs live prohibition), resource (billed usage); default one coordinating solver + selective challenger/judge, no 12 agents. T0–24h B0 and decision receipt (criteria, M/E/F, binding constraints, actor/authority coherence, first divergent event, ≥1 executable intervention or safe halt, alternative, credit/runway, ETA category). Stage-1 closure is conjunctive: optimise probability of completing all seven within runway; one alpha forecast can't cancel missing value/reliance/economics instruments; all-in on paper fails if other conditions block serially; one best route + strongest challenger (+ wildcard with option value); check common-mode failures across Trading, MetaBrain and health; correct path may be one simple admissible strategy plus minimum instruments; Stage-2/3 readiness queue only if it shortens a genuine critical dependency without displacing Stage-1.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2072"
+  },
+  {
+   "id": "PV-3338",
+   "part": 3,
+   "concept": "State persistence owner map, crash-safe journal and nine-step restart protocol",
+   "element": "RECOV-01",
+   "statement": "AMOS System Brain owns implementation/deployment/task orchestration and durable workflow/recovery records; Apex Trading Brain owns venue-local market/execution truth, data/strategy decisions and hot-path actions within qualified scope; MetaBrain selectively on cross-Brain conflicts, large reroutes, repeated hidden failures, exceptional opportunity, survival threats; Judge controls qualification. One canonical record per fact with hash, schema, rights, observed_at/known_at/received_at, trust class, owner, freshness, invalidation; cached projections with TTL; independent confirmation must not reuse the same upstream origin. Journal: append-only task and external-action events + attested incremental snapshots + content-addressed artifacts; restart capsule = mission anchor, authority, oracles, last qualified state, WIP, open orders/intents, feed timestamps, data/config/model hashes, tool request IDs, idempotency keys, expected outputs, deadlines, runway, evidence pointers, pending approvals, fallback; secrets by reference; transactional or compensating/idempotent operations for external APIs. Restart: (1) read-only recovery; (2) authenticate identity, release, clock, integrity, scope; (3) load last qualified checkpoint; (4) replay/deduplicate signed events; (5) reconcile external truth esp. broker/paper order/fill/position/cash/intents; (6) detect stale data, missing evidence, impossible state, missed deadlines; (7) cancel/hold/resume per owner, authority, expiry; (8) targeted regression + delayed assurance; (9) publish loss-of-work distance, RTO/RPO, recovery completeness, next action. Never replay non-idempotent trading actions blindly; no authority inferred from a checkpoint. Same task asked of three Brains → lowest-cost owner with read-only projection.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2004"
+  },
+  {
+   "id": "PV-3363",
+   "part": 3,
+   "concept": "First operating day lanes B0 / M / E / S1 / C with proofs and failure branches",
+   "element": "RECOV-01",
+   "statement": "B0 truth and authority (AMOS + Judge): prove running process↔release↔code/consumer, Stage-1 readers, Stage-2/3 contract locations, data rights, paper-only scope; proof: attested B0 with source IDs, timestamps, modes, unknowns; failure: first missing binding, safe subset, one permission request; partial file inventory ≠ runtime attestation. M mechanical lifecycle (Apex + AMOS + independent accounting): known-signal fixture through actual T0/T1 incl. ack, partial/no fill, fees, exit, cash/position; failure: first divergence → specific patch → tests → staged deploy → consumer retest; no entrypoint → binding is the blocking action. E viable economic hypothesis (Apex + external/simple challenger): eligible shortlist and few falsifiable mechanisms vs no-trade, risk-matched buy-and-hold, transparent baselines; ablations for regime, prediction, conviction, risk, execution; model without decision value omitted from the route; no edge → stop scaling trials, run a small different experiment. S1 seven proof paths: producer, reader, acceptance, maturity per criterion; missing instrument = ENABLE; UNMEASURED never MET/NOT_MET/ZERO. C credit survival (AMOS resource owner): billing, tokens, repeated reads, fan-out, retries, cache lineage; source-reconciled daily credits, runway range, cost per valid test/correction/observation; no invoices → uncertainty, not 7-vs-4 attribution as fact.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2048"
+  },
+  {
+   "id": "PV-3372",
+   "part": 3,
+   "concept": "Bounded proof portfolio lanes A–F from actual activation",
+   "element": "RECOV-01",
+   "statement": "A source of truth and authority (T0–2h): attest release and three-Brain mission truth, B0, readers → signed B0 and mode/policy map; B paper mechanical (T0–8h if isolated adapter exists): frozen T01 through actual T0/T1 with negative no-fill/partial and independent ledger → scoped PASS or first difference / minimal repair / clean-room diagnostic bypass; C economic challenger: independently frozen small asset/timeframe/mechanism set with PIT/cost/holdout preflight → one falsifiable hypothesis or EDGE_NOT_ESTABLISHED; D other six Stage-1 routes: readers and positive mechanisms (value, PRL, precision/recall, reliance, economics, adaptation); E health/solving/governance: replay false-green/ineffective repair, paper false veto vs true veto, patch→release→receipt readiness; F resource survival from the start. T0+24h receipt: B0 or attestation deficiency, mechanical result, economic hypothesis and source, paper maturity, seven states, permission map, runway, next three actions, ETA class; no fabricated Stage-1 date; a 48h extension needs evidenced reason; without runtime access, no commissioning clock is started or represented.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2026"
+  },
+  {
+   "id": "PV-3390",
+   "part": 3,
+   "concept": "v9.21 T0 decision branches, first-24h result and commissioning graduation",
+   "element": "RECOV-01",
+   "statement": "M PASS → MECHANICAL_ONLY, fixture trades never count toward the 30-observation floor; M FAIL → smallest first incorrect boundary (input/clock/spec → signal → eligibility → paper order → fill → costs → cash → exit → reconciliation), scoped repair with identical negatives; update B0/Bt only after adopted consumer witness; M UNAVAILABLE → bound runner/schema/oracle, no success from files; E NO_EDGE → alternate market/mechanism/timeframe with common cost comparator; F WAITING → maturity horizon, unique sample rate, time to next outcome; GOVERNANCE STOP → exact rule, mode, risk, why reserved, owner, one packet + parallel tasks. First 24h result: attested CurrentOperationalBaseline_B0.json + one MissionProgressReceipt (process/contract truth, 12-lens coherence status, mechanical status or missing adapter, one economic test card and falsifier, seven criteria, top constraints with joint peers, parallel actions, known unknowns, credit consumption, ETA class and time to next decisive outcome). Graduation (not document graduation): (1) one isolated diagnostic lifecycle correct through the adopted engine or defect corrected via authorised release; (2) one eligible mechanism qualified vs no-action/buy-and-hold/simple, or documented absence-of-edge search choosing a better challenger; (3) seven readers truthful with authorised producer or reserved wait; (4) one consequential repair shown to change a deployed consumer + blind new variant; (5) credit and governance decisions improve outcome per full cost without protection regression; (6) Judge rejects planted false progress and credits a real enabler; the ratified owner makes any stage-exit decision.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2006"
+  },
+  {
+   "id": "PV-3412",
+   "part": 3,
+   "concept": "v4 first deployment programme and workstream sequencing principle",
+   "element": "RECOV-01",
+   "statement": "0–4h read-only: goal contract, rulings, releases per loop, latest score, runtime/alert/health/learning receipts, owners and capability-to-consumer maps → as-of snapshot + exception list; don't use 22-Oct values as current; detect decisions at risk. 24h parallel: (A) reverse-map seven exit proofs, ready missing §42 decisions; (B) paper signal→observation waterfall; (C) creation/Judge/holdout first-read integrity; (D) health detector→human delivery→effect; (E) release-to-runtime mapping; (F) APIs/data/cost/asset-regime-edge challenge; (G) past human corrections vs retained reuse; plus a withheld open-world challenge (vary a dependency, hide a consumer, introduce a cross-system mismatch) → candidate causes, tests, uncalibrated ETA range, operator packet with only genuine human decisions. 24–48h: sealed fixtures classify binding/joint/noncritical, compare remedies, register predicted effects, apply only authorised reversible interventions. 48–72h: verify effects incl. release/consumer receipts, compare forecasts, blind unknown blockers, reopen ineffective fixes; publish next 5–10 actions, anticipated cuts, decision-packet queue. Daily small front-tier dashboard (target, criterion evidence, critical cuts, next action, unresolved decision and latest-safe time, forecast, momentum, latency, realised benefit); unconsumed reports fail activation. Sequencing: trading proof is the primary critical path; commercial research may proceed only if it doesn't delay trading, except commercial/economics and reliance evidence mandated by Stage-1; historical fault-cluster Tier 1 = money path/binding constraint, Tier 2 = frees another cluster or undetectable by health — not T1/T2 paper/live testing.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2013"
+  },
+  {
+   "id": "PV-3415",
+   "part": 3,
+   "concept": "v9.22 operator runbook: eight-step first shift, lens modes incl. CREDIT CRITICAL, question return contract",
+   "element": "RECOV-01",
+   "statement": "Shift: (1) PASSIVE_OBSERVE/NO_WRITE source and authority; one mission/decision/authority table for AMOS, Apex, MetaBrain, Judge; (2) freeze B0 hashing process config, data/rights, goal contract, seven readers, T0/T1 strategy/order/position/cash stores, instrument/timeframe/cost/latency/risk config, model calls, provider billing with known_by/quality/missingness; copying the package = PROPOSED; (3) three-Brain coherence: trace one mission and one trading question, test one necessary independent challenge isn't suppressed by dedup; (4) mechanical trading incl. cancellations; (5) parallel economic exploration with one or two causal theses; (6) replay historically nonconsequential 'successful' repairs; (7) resource/approval efficiency with spend caps from surviving runway and mandatory verification cost; (8) 24h Mission Commissioning Receipt incl. falsified hypotheses and all NOT_RUN. Lens use: WIDE → compact dossier to three to five mechanism-diverse lenses incl. one skeptical evaluator, add only on incremental gain, falsifier from each; FOCUSED; HYPERFOCUS; MONITOR; CREDIT CRITICAL → stop broad lens calls and document rereads, keep independent safety/economic oracle and fastest discriminators. Question return contract: question and intended decision, source/known-by, hypothesis and strongest competitor, reversing observation, oracle, risk/authority, smallest next step, cost ceiling, criterion/dependency, expected result and no-effect countercase; 'investigate further' unacceptable. Worked divergence examples: healthy but no paper trades; crypto vs equities/timeframe; wrong regime belief; risk too strict (sweep documented paper-exploration thresholds in isolation, keep protected limits, never tune on future paper observations); credit depletion; misleading ETA gain (report enabler gained, ETA NOT_ESTIMABLE).",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2013"
+  },
+  {
+   "id": "PV-3418",
+   "part": 3,
+   "concept": "First-run operator binding worksheet (all fields null until bound)",
+   "element": "RECOV-01",
+   "statement": "Bind from the real estate, never invent: as_of_utc, ratified_contract_source_hash, actual_stage1_reader_source, stage2_stage3_contract_sources, adopted_release_hash, running_process_identity, amos_system_brain_entrypoint, apex_trading_brain_entrypoint, meta_brain_selective_trigger, canonical_data_owner_and_rights, market_data_independent_source, independent_reference_owner_and_origin, independent_judge_owner, paper_only_test_permission_and_expiry, actual_t0_t1_entrypoint, actual_paper_ledger_export, independent_accounting_oracle, signed_release_and_rollback_path, credit_usage_source_and_budget, first_stage1_evidence_producer_and_reader, current_B0_attestation. Each null is a named commissioning task with actual_owner, specific_binding_test, expected_evidence, authority, fallback, expiry — not automatically an architecture defect; no PASS until independent observed artefacts are attached.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2053"
+  },
+  {
+   "id": "PV-3435",
+   "part": 3,
+   "concept": "Current proof priorities P0/P1 and investigation stop rules",
+   "element": "RECOV-01",
+   "statement": "P0: is the adopted estate the one diagnosed (two distinct source-to-consumer witnesses, else UNAVAILABLE); does isolated T0/T1 plumbing work (known-signal fill/no-fill on adopted executable, independent event-sourced position/cash/cost); is the market/data feed usable (1–2 candidate eligible feeds, raw records, timestamps, tickers, API fees, separate provider logs; quarantine wrong data); is a viable mechanism discoverable (1 transparent strategy + 1 distinct challenger vs no-trade and matched buy-hold, first-read PIT/holdout, after-cost; change premise before more variants); why few qualified paper observations (join creation funnel to registration to paper evidence; fix first legitimate reject/defect, not hard floors); where tokens/effort go (billing and runner correlation; suspend waste, protect assay budget). P1: Brain coherence and contribution vector; did a repair change the actual consumer; has Stage-1 distance shortened. Stop rules: a healthy dashboard without accepted trading proof isn't success; two similar fixes without consumer result trigger challenge (review trigger, not a rejection threshold); never infer edge from P&L screenshots, synthetic fills, chance movers or post-selected subsets; never infer absent opportunity from zero paper trades without inspecting universe, candidate generation, valid refusals and adopted code; decision-relevant unknowns become testable differences, not indefinite analysis.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2048"
+  },
+  {
+   "id": "PV-3441",
+   "part": 3,
+   "concept": "v9.19 operator enforcement runbook: offline tools, read-only first actions, non-waiting lanes, verdict semantics, completeness proofs",
+   "element": "RECOV-01",
+   "statement": "Offline: amos_v919_mission_claim_gate.py --selftest and manifest audit → MEGS_001_v9_19_Claim_Audit.json; amos_v919_gap_router.py → MEGS_001_v9_19_First_Action_Packet.json (historical-baseline plan listing 19 unrun tests, not a runtime verdict); amos_t01_reference_oracle.py selftest; amos_v918_paper_ledger_oracle.py selftest; never edit the manifest from NOT_RUN to PASS without an independent receipt. Read-only estate actions: confirm root/process/release/policy; source-inspecting preflight to a separate evidence folder (inspect --help if syntax differs); read v5 contract and readers; capability inventory; identify signed callable signatures for strategy intent, policy, T0/T1 paper, journal, cost, reader; bind T00/T01/T16 to the adopted implementation in a permissioned isolated copy (code hash, schemas, rights, timeout, spend cap, commands, no-live-egress test, negatives, rollback, oracle; a new reference engine is not an adapter to the incumbent); run entry/partial/no-fill/duplicate/exit with raw accounting. Don't wait: candidate lineage (T02, T09); data/PIT/cost and small mechanism matrix (T03–T08); seven readers (T12); blinded historical wrong-choice and fixed-but-ineffective incident (T13, T17); policy matrix (T14); billable usage (T15). Verdicts FAIL / INCONCLUSIVE / UNAVAILABLE / PROTECTED_STOP / PASS (verify adopted consumer and whether the milestone constraint moved, else LOCAL) / NOT_RUN (never inferred PASS from blank ledger or green health). Completeness proofs for M, E, F, self-repair, Stage-1 exit, frontier edge as in IC-12/MC-10.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2028"
+  },
+  {
+   "id": "PV-3446",
+   "part": 3,
+   "concept": "v9.16 operator first-run (H01–H24 manifest) and v9.23.5 long-horizon concern→owner crosswalk",
+   "element": "RECOV-01",
+   "statement": "v9.16: pin adopted release and Stage-1 contract read-only (hashes); typed attested R0/R1 action lease with sandbox forbidden real-route call independently DENIED; amos_t01_reference_oracle.py (selftest, fixture, compare) as independent reference only; sandbox adapter to actual T0/T1 producers, frozen fixtures, H03–H05 with first divergence and reconciled ledger; parallel E1–E7 with preregistration, candidate identity conservation, cost schedules, first-read holdouts, non-trading reader commissioning, repair-effect reconstruction, credit attribution; amos_v916_reference_commissioning_checker.py --manifest MEGS_001_v9_16_Commissioning_Test_Manifest.json --receipts (structural only); first expected output: reproducible H03–H05 verdict or first verified divergent event + smallest scoped repair, with frozen parallel economic search and honest Stage-1 state. v9.23.5 crosswalk: subtask theatre → AMOS + Judge (LH01/LH02); drift across restarts → AMOS + selective MetaBrain (LH03/LH04, mission/authority checksum stable); duplicated trading intent on restart → Apex + independent accounting (LH05, crash-at-intent simulation); stale/corrupt snapshot → recovery + security (LH06/LH07); Brains repeat/contradict → AMOS + MetaBrain on conflict (LH08–10); tools lose state or lie → AMOS infrastructure/Apex adapter (LH11/LH12); persistent false healthy/no trading → AMOS + trading examiner (LH13/LH19); regime/symbol change → Apex + PIT oracle (LH14/LH18); credits without outcomes → AMOS resource conductor (LH15); far-future prebuild → MetaBrain + AMOS (LH16); missed opportunity → Apex challenger (LH17/LH20); false ETA → Judge (LH21); complacency after pass → Apex champion/challenger (LH22); repair stops at code diff → AMOS/security/Judge (LH23); long tool chain fails → all three (LH24). START_HERE_v9235 adoption order (eight steps) restates B0/T01/persistence/action-packet/24h receipt.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2001"
+  }
+ ]
+}

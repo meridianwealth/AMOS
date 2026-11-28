@@ -1,0 +1,41 @@
+{
+  "G1_wfr_in_band": false,
+  "G2_h_in_band": false,
+  "R24": {
+    "green": [
+      "unplanted: WFR and H null false pass inside the 99% binomial band of 0.05 among judge-reaching cells; exit 0"
+    ],
+    "red": [
+      "--plant-peek-fold: each fold's selector also reads its own test span; WFR null false pass leaves the 99% band -> RED"
+    ],
+    "same_path": "station_doors.build, fold_refit, deflated_sharpe.minimum_track_record_length: the judge's own code",
+    "seeds": {
+      "fixed": [
+        20261116
+      ],
+      "fresh": "--seed <run day> on demand"
+    }
+  },
+  "band99": [
+    0.03705917513448894,
+    0.0639569635385535
+  ],
+  "edge": {
+    "H_pass": 0.0685785536159601,
+    "WFN_pass_reported": 0.16084788029925187,
+    "WFR_pass": 0.10224438902743142,
+    "cells": 1500,
+    "reached_judge": 802
+  },
+  "null": {
+    "H_pass": 0.02510460251046025,
+    "WFN_pass_reported": 0.04363419007770472,
+    "WFR_pass": 0.028093245666467422,
+    "cells": 6000,
+    "reached_judge": 1673
+  },
+  "plant_peek_fold": false,
+  "quick": false,
+  "seed": 20261116,
+  "verdict": "RED"
+}

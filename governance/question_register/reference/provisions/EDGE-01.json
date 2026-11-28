@@ -1,0 +1,231 @@
+{
+ "element": "EDGE-01",
+ "count": 22,
+ "items": [
+  {
+   "id": "PV-035",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Definition",
+   "element": "EDGE-01",
+   "statement": "Edge = falsifiable mechanism producing repeatable, prospectively actionable net economic advantage under cost/capacity/decay constraints (a hindsight price move is not edge). First-class edge = independently demonstrated, reusable incremental advantage in mission proof or net economics after all costs and risk; expires on materially changed context.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-130",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Principle",
+   "element": "EDGE-01",
+   "statement": "Edge-production recipe (decision recipe, not a battery): for an eligible asset × venue × horizon × regime × mechanism, find which pre-outcome feature changes the forecast of attainable net payoff, whether the entry/exit/NO_TRADE policy extracts it after real arrival prices, fills/non-fills, fees, slippage and capacity versus the simplest incumbent and NO_TRADE, and the cheapest future observation that refutes it.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-133",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Procedure",
+   "element": "EDGE-01",
+   "statement": "Smallest same-event experiments: forecasts fail → model vs null on same events (predictive mechanism/leakage); forecast works but strategy loses → incumbent vs simplest entry/exit/NO_TRADE (construction/timing/over-filtering); gross wins, net loses → vary arrival quotes, latency, fee tier, venue, sizing, fills (execution economics); one regime only → regime-aware vs blind (conditional fit/false NO_TRADE); research wins, paper loses → locked prospective stream (overfit/decay/selection/fill optimism); no paper observation → remove optional hold in sandbox keeping no-live-order boundary (self-blocker vs missing route).",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-314",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Procedure",
+   "element": "EDGE-01",
+   "statement": "Three-way E/S/X diagnosis on identical events and clock truth: E signal-only (preregistered mechanism, unseen arrival-time markouts vs null/simple/incumbent, all variants recorded — if no edge, don't optimise exits/fees); S same-signal strategy (incumbent vs simplest entry/exit/NO_TRADE/sizing, then vary one failing mechanism — if simple wins, simplify/repair); X same-decisions execution (arrival bid/ask, broker-paper or conservative modelled fills, latency, capacity, fees — if edge vanishes, change horizon/venue/order method/timing or reject). Identify which of E, S, X failed before opening a new strategy build.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-319",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Definition",
+   "element": "EDGE-01",
+   "statement": "Mechanism families to classify as implemented / composable / missing: momentum-continuation, shock-reversal, regime transitions, liquidity/order-flow (venue-local), relative/cross-sectional (factor-matched), volatility/event/participation (known-at), endogenous new edge (fusion, timing, exits, venue-aware execution, sizing, regime selection) — each with its cheap falsifier.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-506",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Procedure",
+   "element": "EDGE-01",
+   "statement": "Matched comparisons E1–E5 (reuse records; one decisive arm can suffice): E1 signal vs null/shuffled; E2 incumbent policy vs transparent timed entry/exit on same signal; E3 regime filter vs none/simple; E4 broker fill vs conservative queue/non-fill/slippage on same intents; E5 locked exit horizons (5m,15m,1h,4h,24h) to match actionable half-life. Horizons and trial counts predeclared; purge/embargo overlapping labels; PBO/Deflated-Sharpe-type selection checks and prospective shadow serve different purposes. Negative result: try no-action, reuse, simple adaptation, lower turnover, different horizon before new maths.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-611",
+   "part": 1,
+   "concept": "Claims about estate",
+   "type": "Claim (unverified)",
+   "element": "EDGE-01",
+   "statement": "Principal-reported ~160 bp Kraken observation is a reproduction hypothesis: freeze the first observable signal time and remaining obtainable move, subtract executable spread, fee, latency, slippage, impact and non-fill before claiming advantage.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-614",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Procedure",
+   "element": "EDGE-01",
+   "statement": "Four economic questions in order of information value: (1) does the signal exist before the outcome; (2) is a move still available to enter and exit; (3) is net advantage positive and risk-worthy (gross → remaining → reachable → net → risk-adjusted portfolio contribution); (4) does it repeat. Distinguish strategy operating economics (data, compute, human, engineering, maintenance, risk) from broker cash ledger and tax accounting; reconcile realised cash, unrealised marks, inventory and capital flows separately.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-625",
+   "part": 1,
+   "concept": "Worked cases",
+   "type": "Procedure",
+   "element": "EDGE-01",
+   "statement": "Worked case — large move caught but net vanishes: record first signal time vs hindsight extreme; find the first losing transition; never tune fills until profitable; reframe timeframe/instrument/venue/strategy or abstain; keep the failed context as a negative fixture. Fee double-counting is a code fault; predicting no net opportunity is a successful NO_TRADE.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-804",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Definition",
+   "element": "EDGE-01",
+   "statement": "Edge-family discovery checklist (BK-03): latency/structural, order-book/flow, cross-sectional, time-series momentum, mean reversion, event-driven, relative value, volatility/risk premium, regime/meta — each marked ACTIVE / SHADOW / DORMANT / UNSUPPORTED_BY_DATA / INELIGIBLE / NOT_RELEVANT / UNKNOWN_SOURCE with the missing dataset/permission and cheapest bounded test. Never implies trading every family or activating an ineligible product.",
+   "latest_version": "V5.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-909",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Definition",
+   "element": "EDGE-01",
+   "statement": "Economic claim stages (each its own verdict): eligible context → PIT data & rights → falsifiable mechanism → bias-aware historical test → frozen prospective decisions & NO_TRADE → realistic costed paper execution & reconciliation → independent net advantage & uncertainty → separately authorised real-capital proof → multi-cohort compounding proof.",
+   "latest_version": "V5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1012",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Definition",
+   "element": "EDGE-01",
+   "statement": "V4 economic claim classes: NO_ELIGIBLE_OPPORTUNITY, UNQUALIFIED_HYPOTHESIS, HISTORICAL_CANDIDATE, PROSPECTIVE_SIGNAL_QUALIFIED, PAPER_EXECUTION_QUALIFIED, PAPER_NET_EDGE_QUALIFIED, REAL_CAPITAL_OUTCOME_QUALIFIED, SETTLED_NET_CASH_QUALIFIED (last two need separately authorised live activity). Correct NO_TRADE competence is distinct from profitable strategy competence.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1112",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Procedure",
+   "element": "EDGE-01",
+   "statement": "Edge research layering: research mechanism → predictive calibration/ranking → decision/abstention utility → realistic net execution → capacity/survival → independent prospective outcomes → renewal/learning. Compare champion, a cheap simpler challenger and one causally independent challenger (a third only if justified); sealed holdouts never repeatedly tuned against. Absence of qualified edge is a search-localisation problem, not proof all edge is absent or that a trade must occur.",
+   "latest_version": "V3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1200",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Definition",
+   "element": "EDGE-01",
+   "statement": "Economic edge (R6.1): mechanism-specific, prospective, fee/spread/slippage/impact/capacity/latency/resource-adjusted advantage over the strongest relevant ex-ante eligible and feasible comparator, declared per instrument × venue × timeframe × regime × strategy × execution_route × capital_size, with uncertainty, capacity, persistence/decay, causal mechanism, invalidators and provenance. Gross return, a selected historical window, hit rate, strategy count or hindsight moves are not proof.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1208",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Definition",
+   "element": "EDGE-01",
+   "statement": "R6.1 economic proof ladder E0–E9 (NB: differs from V6.0 E0–E8 labelling): E0 eligibility/access (ELIGIBLE_RESEARCH, PAPER_RESTRICTED, LIVE_RESTRICTED, UNQUALIFIED; research Sharia eligibility ≠ trading ruling); E1 data truth; E2 pre-registered mechanism (null = efficient/no-edge after costs); E3 efficient historical falsification (earns entry to prospective only); E4 prospective decision record; E5 paper execution & ledgers (no double-counted spread; simulator fidelity separately qualified); E6 comparator-relative prospective inference (else NO_QUALIFIED_POSITIVE_EDGE); E7 live capital only when separately approved; E8 economic retention & scale (demote faster than promote; cash/NO_ACTION can be champion); E9 longitudinal compounding. Immediate target: one PIT research-to-reconciled-paper path with incumbent, two bounded challengers and NO_TRADE.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1313",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Rule",
+   "element": "EDGE-01",
+   "statement": "CFD account-loss statistics are not a benchmark for Apex's spot/cash mandate-eligible trading; a CFD failure may only be a separately labelled limited-transfer risk example (leverage/overtrading).",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1314",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Principle",
+   "element": "EDGE-01",
+   "statement": "One earned competitive doctrine: maximise the verified rate at which reality becomes correctly framed context → sound logic → calibrated prediction → defensible decision → authorised action → reconciled outcome → reusable learning, with the smallest sufficient resources; compete within a declared repeatable niche, not 'best at everything'. Every signal names its economic/causal mechanism, known-at features, participant constraints, invalidators, who pays the edge, executing venue, costs/capacity and cheapest falsifier — correlation alone can't earn durable-edge status. No universal no-edge surrender (keep bounded research) and no forced orders.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1518",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Procedure",
+   "element": "EDGE-01",
+   "statement": "Apex research lifecycle (R3): search the world (eligible spot assets, venues, regimes, horizons, microstructure, participants, dislocations, order flow, cross-market) → invent proprietary mechanisms (never manipulation) → specify causal reason & no-edge null → pre-register test → evaluate net extractability → prospective shadow (optional blind shadow-of-shadow) → adjudicate per asset×venue×timeframe×regime×strategy×route (expiring lease) → convert/maintain only if authorised (demote to NO_TRADE on failure) → learn the meta-edge. Failure of one strategy/market never proves universal absence of opportunity.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2040",
+   "part": 2,
+   "concept": "Champion decay & competing hypotheses",
+   "type": "Rule",
+   "element": "EDGE-01",
+   "statement": "For each champion maintain mechanism, regime/data/venue range, costs, capacity and edge lifetime; anticipate weakening with calibrated lead time; keep a constrained alternative with prospective proof; demote quickly when support weakens; replace only once a substitute is proven. For missing results, generate competing hypotheses ('no economic opportunity', 'missing data', 'wrong intended trade', 'broken consumer', 'wrong reference', 'unknown class') and choose the cheapest independent falsifier. 'Superintelligent' labels need repeated prospective after-cost gains over the strongest comparator.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1214 (0.42), PV-090 (0.38)",
+   "latest_version": "EXEC-008",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2063",
+   "part": 2,
+   "concept": "Hypothesis specification & strategy discovery",
+   "type": "Rule",
+   "element": "EDGE-01",
+   "statement": "Every material hypothesis states: mechanism and expected counterparty constraint; exact as-of features and source rights; eligible assets/venue; entry/exit/sizing/abstain; conditional regime; prospective observation rate; lower-bound after-cost value; preregistered null/alternative and full trial/multiplicity record. Known strategy families first, a bounded unconventional challenger portfolio second; a small, non-co-located retail route must not claim HFT/microsecond edge, assume unavailable maker rebates or chase spread moves consumed by fees.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-610 (0.33), PV-504 (0.32)",
+   "latest_version": "EXEC-014",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2076",
+   "part": 2,
+   "concept": "Context as hard input; unique advantage",
+   "type": "Rule",
+   "element": "EDGE-01",
+   "statement": "Context (real resources, rights, allowed long-only fully funded instruments, venue/session/order permissions, Sharia/legal limits, signed cash/risk limits, qualified data provenance, competitive envelope) is a hard input, not decoration. Unique advantage = a repeatedly demonstrated, independently measured difference over the baseline every competing agent can access; labels never grant authority or count as new components.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-510 (0.35), PV-1200 (0.32)",
+   "latest_version": "EXEC-008",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3031",
+   "part": 3,
+   "concept": "Economic competence tests T04–T11 with decision branches",
+   "element": "EDGE-01",
+   "statement": "T04 asset suitability (authorised eligible universe only; one falsifiable mechanism per asset; missing facts UNKNOWN, not zero); T05 timeframe fit (reaction/decay horizon vs costs and maturation; higher frequency that loses to costs is demoted even if n rises); T06 regime usefulness by paired ablation, recording protections and blocked opportunities; T07 StrategyIntentPassport with position-semantics parity research→T0→T1→forward; T08 backtest truth with negative controls (feature shuffle/time shift, randomised strategy, raised costs, parameter perturbation, inverted signal) and true trial count; T09 prediction (registered before outcome) vs reactive response (injected shift); T10 net edge incl. G6-2 lower 95% bound on realised net Sharpe > 0 as a separate live/scale gate; T11 prospective paper with n=30 floor. Branches: DATA_OR_COST_UNKNOWN, REGIME_NO_INCREMENTAL_VALUE, STRATEGY_NO_FALSIFIABLE_MECHANISM, BACKTEST_LEAKED, PREDICTION_NOT_CALIBRATED, EDGE_NOT_ESTABLISHED, MECHANICAL_PASS_EDGE_PLAUSIBLE, PAPER_NO_QUALIFYING_OBSERVATION, PAPER_ADMISSIBLE_BUT_N_INSUFFICIENT.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-035"
+  }
+ ]
+}

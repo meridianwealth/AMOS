@@ -1,0 +1,336 @@
+{
+ "digest": "e41bc0123037d990",
+ "fresh": true,
+ "ok": {
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "K4": true,
+  "K5": true,
+  "K6": true
+ },
+ "plant": null,
+ "r24": {
+  "green": [
+   "K1-K6 on the same seeded worlds, through the shipped planner"
+  ],
+  "red": [
+   "--plant d_reads_prose: D reads prose ids in not-blocked cells breaks K1",
+   "--plant no_token: D ignores the token breaks K4",
+   "--plant a_is_d: A given D's rules breaks K3 and K6"
+  ],
+  "same_path": "each plant swaps exactly one option's reading of a cell; worlds, seeds, planner and scoring are shared",
+  "seeds": {
+   "fixed": [
+    20261120,
+    902
+   ],
+   "fresh": "drawn from the operating system at the run, printed and recorded"
+  }
+ },
+ "result": {
+  "crossing_first_q_where_A_at_or_below_D": 0.5,
+  "q_sweep_at_u0": {
+   "0.0": {
+    "per_option": {
+     "A": {
+      "false_holds": 12239,
+      "false_holds_free_untokened": 10002,
+      "harm": 12285,
+      "harm_hold_x2": 24524,
+      "harm_missed_x2": 12331,
+      "head_mentions": 4294,
+      "missed": 46,
+      "order_test_fails": 89
+     },
+     "D": {
+      "false_holds": 2237,
+      "false_holds_free_untokened": 0,
+      "harm": 2246,
+      "harm_hold_x2": 4483,
+      "harm_missed_x2": 2255,
+      "head_mentions": 2202,
+      "missed": 9,
+      "order_test_fails": 14
+     },
+     "T": {
+      "false_holds": 2237,
+      "false_holds_free_untokened": 0,
+      "harm": 2246,
+      "harm_hold_x2": 4483,
+      "harm_missed_x2": 2255,
+      "head_mentions": 4176,
+      "missed": 9,
+      "order_test_fails": 1004
+     }
+    },
+    "q": 0.0,
+    "registers": 2000,
+    "u": 0.0
+   },
+   "0.09375": {
+    "per_option": {
+     "A": {
+      "false_holds": 11360,
+      "false_holds_free_untokened": 9109,
+      "harm": 11422,
+      "harm_hold_x2": 22782,
+      "harm_missed_x2": 11484,
+      "head_mentions": 3154,
+      "missed": 62,
+      "order_test_fails": 100
+     },
+     "D": {
+      "false_holds": 2251,
+      "false_holds_free_untokened": 0,
+      "harm": 4890,
+      "harm_hold_x2": 7141,
+      "harm_missed_x2": 7529,
+      "head_mentions": 2110,
+      "missed": 2639,
+      "order_test_fails": 19
+     },
+     "T": {
+      "false_holds": 2251,
+      "false_holds_free_untokened": 0,
+      "harm": 2981,
+      "harm_hold_x2": 5232,
+      "harm_missed_x2": 3711,
+      "head_mentions": 2990,
+      "missed": 730,
+      "order_test_fails": 1319
+     }
+    },
+    "q": 0.09375,
+    "registers": 2000,
+    "u": 0.0
+   },
+   "0.15625": {
+    "per_option": {
+     "A": {
+      "false_holds": 10505,
+      "false_holds_free_untokened": 8358,
+      "harm": 10591,
+      "harm_hold_x2": 21096,
+      "harm_missed_x2": 10677,
+      "head_mentions": 2585,
+      "missed": 86,
+      "order_test_fails": 133
+     },
+     "D": {
+      "false_holds": 2147,
+      "false_holds_free_untokened": 0,
+      "harm": 6523,
+      "harm_hold_x2": 8670,
+      "harm_missed_x2": 10899,
+      "head_mentions": 1981,
+      "missed": 4376,
+      "order_test_fails": 16
+     },
+     "T": {
+      "false_holds": 2147,
+      "false_holds_free_untokened": 0,
+      "harm": 3315,
+      "harm_hold_x2": 5462,
+      "harm_missed_x2": 4483,
+      "head_mentions": 2347,
+      "missed": 1168,
+      "order_test_fails": 1491
+     }
+    },
+    "q": 0.15625,
+    "registers": 2000,
+    "u": 0.0
+   },
+   "0.25": {
+    "per_option": {
+     "A": {
+      "false_holds": 9985,
+      "false_holds_free_untokened": 7718,
+      "harm": 10167,
+      "harm_hold_x2": 20152,
+      "harm_missed_x2": 10349,
+      "head_mentions": 1926,
+      "missed": 182,
+      "order_test_fails": 182
+     },
+     "D": {
+      "false_holds": 2267,
+      "false_holds_free_untokened": 0,
+      "harm": 9360,
+      "harm_hold_x2": 11627,
+      "harm_missed_x2": 16453,
+      "head_mentions": 1990,
+      "missed": 7093,
+      "order_test_fails": 16
+     },
+     "T": {
+      "false_holds": 2267,
+      "false_holds_free_untokened": 0,
+      "harm": 4333,
+      "harm_hold_x2": 6600,
+      "harm_missed_x2": 6399,
+      "head_mentions": 1642,
+      "missed": 2066,
+      "order_test_fails": 1716
+     }
+    },
+    "q": 0.25,
+    "registers": 2000,
+    "u": 0.0
+   },
+   "0.5": {
+    "per_option": {
+     "A": {
+      "false_holds": 7346,
+      "false_holds_free_untokened": 5123,
+      "harm": 7860,
+      "harm_hold_x2": 15206,
+      "harm_missed_x2": 8374,
+      "head_mentions": 860,
+      "missed": 514,
+      "order_test_fails": 340
+     },
+     "D": {
+      "false_holds": 2223,
+      "false_holds_free_untokened": 0,
+      "harm": 16184,
+      "harm_hold_x2": 18407,
+      "harm_missed_x2": 30145,
+      "head_mentions": 1725,
+      "missed": 13961,
+      "order_test_fails": 23
+     },
+     "T": {
+      "false_holds": 2223,
+      "false_holds_free_untokened": 0,
+      "harm": 6644,
+      "harm_hold_x2": 8867,
+      "harm_missed_x2": 11065,
+      "head_mentions": 550,
+      "missed": 4421,
+      "order_test_fails": 1928
+     }
+    },
+    "q": 0.5,
+    "registers": 2000,
+    "u": 0.0
+   }
+  },
+  "stores_world_by_u": {
+   "0.0": {
+    "per_option": {
+     "A": {
+      "false_holds": 11360,
+      "false_holds_free_untokened": 9109,
+      "harm": 11422,
+      "harm_hold_x2": 22782,
+      "harm_missed_x2": 11484,
+      "head_mentions": 3154,
+      "missed": 62,
+      "order_test_fails": 100
+     },
+     "D": {
+      "false_holds": 2251,
+      "false_holds_free_untokened": 0,
+      "harm": 4890,
+      "harm_hold_x2": 7141,
+      "harm_missed_x2": 7529,
+      "head_mentions": 2110,
+      "missed": 2639,
+      "order_test_fails": 19
+     },
+     "T": {
+      "false_holds": 2251,
+      "false_holds_free_untokened": 0,
+      "harm": 2981,
+      "harm_hold_x2": 5232,
+      "harm_missed_x2": 3711,
+      "head_mentions": 2990,
+      "missed": 730,
+      "order_test_fails": 1319
+     }
+    },
+    "q": 0.09375,
+    "registers": 2000,
+    "u": 0.0
+   },
+   "0.5": {
+    "per_option": {
+     "A": {
+      "false_holds": 11360,
+      "false_holds_free_untokened": 9109,
+      "harm": 11422,
+      "harm_hold_x2": 22782,
+      "harm_missed_x2": 11484,
+      "head_mentions": 3154,
+      "missed": 62,
+      "order_test_fails": 100
+     },
+     "D": {
+      "false_holds": 2251,
+      "false_holds_free_untokened": 0,
+      "harm": 3558,
+      "harm_hold_x2": 5809,
+      "harm_missed_x2": 4865,
+      "head_mentions": 1732,
+      "missed": 1307,
+      "order_test_fails": 19
+     },
+     "T": {
+      "false_holds": 2251,
+      "false_holds_free_untokened": 0,
+      "harm": 2981,
+      "harm_hold_x2": 5232,
+      "harm_missed_x2": 3711,
+      "head_mentions": 2990,
+      "missed": 730,
+      "order_test_fails": 1319
+     }
+    },
+    "q": 0.09375,
+    "registers": 2000,
+    "u": 0.5
+   },
+   "0.9": {
+    "per_option": {
+     "A": {
+      "false_holds": 11360,
+      "false_holds_free_untokened": 9109,
+      "harm": 11422,
+      "harm_hold_x2": 22782,
+      "harm_missed_x2": 11484,
+      "head_mentions": 3154,
+      "missed": 62,
+      "order_test_fails": 100
+     },
+     "D": {
+      "false_holds": 2251,
+      "false_holds_free_untokened": 0,
+      "harm": 2557,
+      "harm_hold_x2": 4808,
+      "harm_missed_x2": 2863,
+      "head_mentions": 1519,
+      "missed": 306,
+      "order_test_fails": 19
+     },
+     "T": {
+      "false_holds": 2251,
+      "false_holds_free_untokened": 0,
+      "harm": 2981,
+      "harm_hold_x2": 5232,
+      "harm_missed_x2": 3711,
+      "head_mentions": 2990,
+      "missed": 730,
+      "order_test_fails": 1319
+     }
+    },
+    "q": 0.09375,
+    "registers": 2000,
+    "u": 0.9
+   }
+  }
+ },
+ "seed": 447371,
+ "verdict": "GREEN"
+}

@@ -1,0 +1,982 @@
+{
+ "R24": {
+  "green": [
+   "NONE (m = 1) reproduces each strategy's own replay"
+  ],
+  "red": [
+   "placebo: the same tiers on regime labels rotated by >= 60 bars; a scheme whose benefit the placebo matches is de-risking, not regime timing",
+   "exposure-matched: a constant multiplier equal to the scheme's own mean"
+  ],
+  "same_path": "measure_strategy_metrics' rule replay (t0_parity._rule_signals or the averaged position), the same adjusted series and R-A1 cleaning",
+  "seeds": {
+   "fixed": [
+    20261116
+   ]
+  }
+ },
+ "derived_tiers": {
+  "HIGH_VOLATILITY_DISLOCATION": 0.547,
+  "RISK_OFF_TREND": 0.755,
+  "RISK_ON_TREND": 1.0
+ },
+ "frag_model_share": 0.909,
+ "frag_q": 0.9384358834613491,
+ "labels": [
+  "2019-11-18",
+  "2026-11-12"
+ ],
+ "lateness": {
+  "0": {
+   "tiers_c1": {
+    "cagr": 18.7,
+    "calmar": 1.952,
+    "maxdd": -9.58,
+    "sharpe": 1.805
+   },
+   "tiers_c2_0": {
+    "cagr": 18.56,
+    "calmar": 1.938,
+    "maxdd": -9.58,
+    "sharpe": 1.799
+   },
+   "tiers_c2_1": {
+    "cagr": 13.45,
+    "calmar": 1.403,
+    "maxdd": -9.59,
+    "sharpe": 1.473
+   },
+   "tiers_c2_2": {
+    "cagr": 13.31,
+    "calmar": 1.388,
+    "maxdd": -9.59,
+    "sharpe": 1.461
+   }
+  },
+  "1": {
+   "tiers_c1": {
+    "cagr": 19.19,
+    "calmar": 2.201,
+    "maxdd": -8.72,
+    "sharpe": 1.833
+   },
+   "tiers_c2_0": {
+    "cagr": 19.06,
+    "calmar": 2.191,
+    "maxdd": -8.7,
+    "sharpe": 1.826
+   },
+   "tiers_c2_1": {
+    "cagr": 14.44,
+    "calmar": 1.835,
+    "maxdd": -7.87,
+    "sharpe": 1.546
+   },
+   "tiers_c2_2": {
+    "cagr": 14.26,
+    "calmar": 1.812,
+    "maxdd": -7.87,
+    "sharpe": 1.53
+   }
+  },
+  "3": {
+   "tiers_c1": {
+    "cagr": 19.62,
+    "calmar": 2.137,
+    "maxdd": -9.18,
+    "sharpe": 1.877
+   },
+   "tiers_c2_0": {
+    "cagr": 19.48,
+    "calmar": 2.104,
+    "maxdd": -9.26,
+    "sharpe": 1.869
+   },
+   "tiers_c2_1": {
+    "cagr": 15.37,
+    "calmar": 1.561,
+    "maxdd": -9.84,
+    "sharpe": 1.65
+   },
+   "tiers_c2_2": {
+    "cagr": 15.07,
+    "calmar": 1.473,
+    "maxdd": -10.23,
+    "sharpe": 1.622
+   }
+  },
+  "5": {
+   "tiers_c1": {
+    "cagr": 18.83,
+    "calmar": 2.243,
+    "maxdd": -8.39,
+    "sharpe": 1.799
+   },
+   "tiers_c2_0": {
+    "cagr": 18.68,
+    "calmar": 2.23,
+    "maxdd": -8.38,
+    "sharpe": 1.791
+   },
+   "tiers_c2_1": {
+    "cagr": 13.75,
+    "calmar": 1.703,
+    "maxdd": -8.07,
+    "sharpe": 1.476
+   },
+   "tiers_c2_2": {
+    "cagr": 13.54,
+    "calmar": 1.649,
+    "maxdd": -8.21,
+    "sharpe": 1.456
+   }
+  },
+  "10": {
+   "tiers_c1": {
+    "cagr": 20.31,
+    "calmar": 2.296,
+    "maxdd": -8.84,
+    "sharpe": 1.931
+   },
+   "tiers_c2_0": {
+    "cagr": 20.19,
+    "calmar": 2.287,
+    "maxdd": -8.83,
+    "sharpe": 1.926
+   },
+   "tiers_c2_1": {
+    "cagr": 16.68,
+    "calmar": 1.953,
+    "maxdd": -8.54,
+    "sharpe": 1.772
+   },
+   "tiers_c2_2": {
+    "cagr": 16.45,
+    "calmar": 1.877,
+    "maxdd": -8.76,
+    "sharpe": 1.75
+   }
+  }
+ },
+ "main": {
+  "frag": {
+   "book": {
+    "cagr": 22.99,
+    "calmar": 2.401,
+    "maxdd": -9.58,
+    "sharpe": 2.039
+   },
+   "mean_mult": 0.934,
+   "per": {
+    "BH-ISUS-001": {
+     "cagr": 20.37,
+     "calmar": 1.086,
+     "maxdd": -18.76,
+     "mean_mult": 0.927,
+     "sharpe": 1.38
+    },
+    "S-BG-0238": {
+     "cagr": 42.71,
+     "calmar": 1.204,
+     "maxdd": -35.48,
+     "mean_mult": 0.949,
+     "sharpe": 1.097
+    },
+    "S-BG-0239": {
+     "cagr": 63.7,
+     "calmar": 1.996,
+     "maxdd": -31.91,
+     "mean_mult": 0.92,
+     "sharpe": 1.243
+    },
+    "S-BG-10385": {
+     "cagr": 68.28,
+     "calmar": 2.46,
+     "maxdd": -27.75,
+     "mean_mult": 0.949,
+     "sharpe": 1.415
+    },
+    "S-BG-10696": {
+     "cagr": 5.8,
+     "calmar": 0.544,
+     "maxdd": -10.67,
+     "mean_mult": 0.944,
+     "sharpe": 0.64
+    },
+    "S-BG-10924": {
+     "cagr": 14.76,
+     "calmar": 0.327,
+     "maxdd": -45.11,
+     "mean_mult": 0.934,
+     "sharpe": 0.54
+    },
+    "S-BG-11265": {
+     "cagr": 20.57,
+     "calmar": 1.019,
+     "maxdd": -20.2,
+     "mean_mult": 0.966,
+     "sharpe": 1.024
+    },
+    "S-BG-12567": {
+     "cagr": 23.48,
+     "calmar": 0.951,
+     "maxdd": -24.68,
+     "mean_mult": 0.923,
+     "sharpe": 0.992
+    },
+    "S-BG-14325": {
+     "cagr": 25.34,
+     "calmar": 1.052,
+     "maxdd": -24.1,
+     "mean_mult": 0.945,
+     "sharpe": 1.38
+    },
+    "S-BG-15164": {
+     "cagr": 7.48,
+     "calmar": 0.845,
+     "maxdd": -8.84,
+     "mean_mult": 0.906,
+     "sharpe": 0.821
+    },
+    "S-BG-7669": {
+     "cagr": 0.49,
+     "calmar": 0.148,
+     "maxdd": -3.3,
+     "mean_mult": 0.926,
+     "sharpe": 0.207
+    },
+    "S-BG-7685": {
+     "cagr": 3.25,
+     "calmar": 0.67,
+     "maxdd": -4.85,
+     "mean_mult": 0.928,
+     "sharpe": 0.694
+    },
+    "S-BG-8878": {
+     "cagr": 21.86,
+     "calmar": 1.057,
+     "maxdd": -20.69,
+     "mean_mult": 0.92,
+     "sharpe": 1.05
+    }
+   }
+  },
+  "invvol": {
+   "book": {
+    "cagr": 18.86,
+    "calmar": 2.145,
+    "maxdd": -8.79,
+    "sharpe": 1.977
+   },
+   "mean_mult": 0.903,
+   "per": {
+    "BH-ISUS-001": {
+     "cagr": 16.24,
+     "calmar": 1.042,
+     "maxdd": -15.59,
+     "mean_mult": 0.939,
+     "sharpe": 1.236
+    },
+    "S-BG-0238": {
+     "cagr": 38.26,
+     "calmar": 1.149,
+     "maxdd": -33.31,
+     "mean_mult": 0.908,
+     "sharpe": 1.072
+    },
+    "S-BG-0239": {
+     "cagr": 44.56,
+     "calmar": 0.975,
+     "maxdd": -45.7,
+     "mean_mult": 0.903,
+     "sharpe": 1.029
+    },
+    "S-BG-10385": {
+     "cagr": 35.36,
+     "calmar": 1.465,
+     "maxdd": -24.14,
+     "mean_mult": 0.823,
+     "sharpe": 1.253
+    },
+    "S-BG-10696": {
+     "cagr": 5.05,
+     "calmar": 0.45,
+     "maxdd": -11.23,
+     "mean_mult": 0.989,
+     "sharpe": 0.572
+    },
+    "S-BG-10924": {
+     "cagr": 17.19,
+     "calmar": 0.51,
+     "maxdd": -33.68,
+     "mean_mult": 0.678,
+     "sharpe": 0.693
+    },
+    "S-BG-11265": {
+     "cagr": 22.64,
+     "calmar": 1.087,
+     "maxdd": -20.83,
+     "mean_mult": 0.836,
+     "sharpe": 1.139
+    },
+    "S-BG-12567": {
+     "cagr": 16.8,
+     "calmar": 0.725,
+     "maxdd": -23.18,
+     "mean_mult": 0.894,
+     "sharpe": 0.782
+    },
+    "S-BG-14325": {
+     "cagr": 27.34,
+     "calmar": 1.382,
+     "maxdd": -19.77,
+     "mean_mult": 0.917,
+     "sharpe": 1.551
+    },
+    "S-BG-15164": {
+     "cagr": 8.38,
+     "calmar": 1.049,
+     "maxdd": -7.99,
+     "mean_mult": 0.954,
+     "sharpe": 0.917
+    },
+    "S-BG-7669": {
+     "cagr": 0.54,
+     "calmar": 0.141,
+     "maxdd": -3.83,
+     "mean_mult": 0.987,
+     "sharpe": 0.224
+    },
+    "S-BG-7685": {
+     "cagr": 3.63,
+     "calmar": 0.702,
+     "maxdd": -5.17,
+     "mean_mult": 0.993,
+     "sharpe": 0.745
+    },
+    "S-BG-8878": {
+     "cagr": 17.63,
+     "calmar": 0.893,
+     "maxdd": -19.74,
+     "mean_mult": 0.923,
+     "sharpe": 0.887
+    }
+   }
+  },
+  "none": {
+   "book": {
+    "cagr": 24.01,
+    "calmar": 2.508,
+    "maxdd": -9.58,
+    "sharpe": 2.025
+   },
+   "mean_mult": 1.0,
+   "per": {
+    "BH-ISUS-001": {
+     "cagr": 21.53,
+     "calmar": 1.148,
+     "maxdd": -18.76,
+     "mean_mult": 1.0,
+     "sharpe": 1.395
+    },
+    "S-BG-0238": {
+     "cagr": 42.59,
+     "calmar": 1.163,
+     "maxdd": -36.63,
+     "mean_mult": 1.0,
+     "sharpe": 1.07
+    },
+    "S-BG-0239": {
+     "cagr": 53.64,
+     "calmar": 1.163,
+     "maxdd": -46.11,
+     "mean_mult": 1.0,
+     "sharpe": 1.078
+    },
+    "S-BG-10385": {
+     "cagr": 70.72,
+     "calmar": 2.693,
+     "maxdd": -26.26,
+     "mean_mult": 1.0,
+     "sharpe": 1.413
+    },
+    "S-BG-10696": {
+     "cagr": 5.85,
+     "calmar": 0.521,
+     "maxdd": -11.23,
+     "mean_mult": 1.0,
+     "sharpe": 0.634
+    },
+    "S-BG-10924": {
+     "cagr": 19.12,
+     "calmar": 0.431,
+     "maxdd": -44.4,
+     "mean_mult": 1.0,
+     "sharpe": 0.622
+    },
+    "S-BG-11265": {
+     "cagr": 27.08,
+     "calmar": 1.3,
+     "maxdd": -20.83,
+     "mean_mult": 1.0,
+     "sharpe": 1.155
+    },
+    "S-BG-12567": {
+     "cagr": 23.96,
+     "calmar": 0.971,
+     "maxdd": -24.68,
+     "mean_mult": 1.0,
+     "sharpe": 0.971
+    },
+    "S-BG-14325": {
+     "cagr": 25.9,
+     "calmar": 1.075,
+     "maxdd": -24.1,
+     "mean_mult": 1.0,
+     "sharpe": 1.39
+    },
+    "S-BG-15164": {
+     "cagr": 8.48,
+     "calmar": 0.959,
+     "maxdd": -8.84,
+     "mean_mult": 1.0,
+     "sharpe": 0.868
+    },
+    "S-BG-7669": {
+     "cagr": 0.53,
+     "calmar": 0.139,
+     "maxdd": -3.83,
+     "mean_mult": 1.0,
+     "sharpe": 0.216
+    },
+    "S-BG-7685": {
+     "cagr": 3.55,
+     "calmar": 0.685,
+     "maxdd": -5.17,
+     "mean_mult": 1.0,
+     "sharpe": 0.723
+    },
+    "S-BG-8878": {
+     "cagr": 22.3,
+     "calmar": 1.043,
+     "maxdd": -21.37,
+     "mean_mult": 1.0,
+     "sharpe": 1.004
+    }
+   }
+  },
+  "tiers_c1": {
+   "book": {
+    "cagr": 18.7,
+    "calmar": 1.952,
+    "maxdd": -9.58,
+    "sharpe": 1.805
+   },
+   "mean_mult": 0.911,
+   "per": {
+    "BH-ISUS-001": {
+     "cagr": 15.07,
+     "calmar": 1.022,
+     "maxdd": -14.74,
+     "mean_mult": 0.91,
+     "sharpe": 1.195
+    },
+    "S-BG-0238": {
+     "cagr": 32.86,
+     "calmar": 0.956,
+     "maxdd": -34.38,
+     "mean_mult": 0.902,
+     "sharpe": 0.942
+    },
+    "S-BG-0239": {
+     "cagr": 35.13,
+     "calmar": 0.759,
+     "maxdd": -46.29,
+     "mean_mult": 0.925,
+     "sharpe": 0.861
+    },
+    "S-BG-10385": {
+     "cagr": 59.58,
+     "calmar": 2.178,
+     "maxdd": -27.35,
+     "mean_mult": 0.911,
+     "sharpe": 1.364
+    },
+    "S-BG-10696": {
+     "cagr": 4.9,
+     "calmar": 0.547,
+     "maxdd": -8.95,
+     "mean_mult": 0.914,
+     "sharpe": 0.613
+    },
+    "S-BG-10924": {
+     "cagr": 9.33,
+     "calmar": 0.232,
+     "maxdd": -40.14,
+     "mean_mult": 0.898,
+     "sharpe": 0.426
+    },
+    "S-BG-11265": {
+     "cagr": 22.13,
+     "calmar": 1.158,
+     "maxdd": -19.11,
+     "mean_mult": 0.89,
+     "sharpe": 1.058
+    },
+    "S-BG-12567": {
+     "cagr": 22.21,
+     "calmar": 1.135,
+     "maxdd": -19.57,
+     "mean_mult": 0.922,
+     "sharpe": 0.99
+    },
+    "S-BG-14325": {
+     "cagr": 22.12,
+     "calmar": 1.138,
+     "maxdd": -19.44,
+     "mean_mult": 0.907,
+     "sharpe": 1.319
+    },
+    "S-BG-15164": {
+     "cagr": 7.04,
+     "calmar": 0.796,
+     "maxdd": -8.84,
+     "mean_mult": 0.881,
+     "sharpe": 0.831
+    },
+    "S-BG-7669": {
+     "cagr": 0.35,
+     "calmar": 0.092,
+     "maxdd": -3.83,
+     "mean_mult": 0.927,
+     "sharpe": 0.158
+    },
+    "S-BG-7685": {
+     "cagr": 2.62,
+     "calmar": 0.488,
+     "maxdd": -5.38,
+     "mean_mult": 0.933,
+     "sharpe": 0.59
+    },
+    "S-BG-8878": {
+     "cagr": 20.99,
+     "calmar": 1.135,
+     "maxdd": -18.49,
+     "mean_mult": 0.929,
+     "sharpe": 1.029
+    }
+   }
+  },
+  "tiers_c2_0": {
+   "book": {
+    "cagr": 18.56,
+    "calmar": 1.938,
+    "maxdd": -9.58,
+    "sharpe": 1.799
+   },
+   "mean_mult": 0.909,
+   "per": {
+    "BH-ISUS-001": {
+     "cagr": 14.77,
+     "calmar": 1.007,
+     "maxdd": -14.67,
+     "mean_mult": 0.908,
+     "sharpe": 1.181
+    },
+    "S-BG-0238": {
+     "cagr": 32.73,
+     "calmar": 0.954,
+     "maxdd": -34.33,
+     "mean_mult": 0.9,
+     "sharpe": 0.94
+    },
+    "S-BG-0239": {
+     "cagr": 34.83,
+     "calmar": 0.752,
+     "maxdd": -46.29,
+     "mean_mult": 0.923,
+     "sharpe": 0.857
+    },
+    "S-BG-10385": {
+     "cagr": 59.33,
+     "calmar": 2.167,
+     "maxdd": -27.38,
+     "mean_mult": 0.909,
+     "sharpe": 1.362
+    },
+    "S-BG-10696": {
+     "cagr": 4.84,
+     "calmar": 0.541,
+     "maxdd": -8.93,
+     "mean_mult": 0.911,
+     "sharpe": 0.611
+    },
+    "S-BG-10924": {
+     "cagr": 9.08,
+     "calmar": 0.227,
+     "maxdd": -39.93,
+     "mean_mult": 0.895,
+     "sharpe": 0.42
+    },
+    "S-BG-11265": {
+     "cagr": 21.93,
+     "calmar": 1.15,
+     "maxdd": -19.07,
+     "mean_mult": 0.887,
+     "sharpe": 1.052
+    },
+    "S-BG-12567": {
+     "cagr": 22.21,
+     "calmar": 1.145,
+     "maxdd": -19.39,
+     "mean_mult": 0.919,
+     "sharpe": 0.992
+    },
+    "S-BG-14325": {
+     "cagr": 21.98,
+     "calmar": 1.137,
+     "maxdd": -19.33,
+     "mean_mult": 0.904,
+     "sharpe": 1.314
+    },
+    "S-BG-15164": {
+     "cagr": 7.02,
+     "calmar": 0.794,
+     "maxdd": -8.84,
+     "mean_mult": 0.877,
+     "sharpe": 0.834
+    },
+    "S-BG-7669": {
+     "cagr": 0.35,
+     "calmar": 0.091,
+     "maxdd": -3.83,
+     "mean_mult": 0.926,
+     "sharpe": 0.156
+    },
+    "S-BG-7685": {
+     "cagr": 2.6,
+     "calmar": 0.484,
+     "maxdd": -5.38,
+     "mean_mult": 0.931,
+     "sharpe": 0.587
+    },
+    "S-BG-8878": {
+     "cagr": 20.94,
+     "calmar": 1.136,
+     "maxdd": -18.43,
+     "mean_mult": 0.928,
+     "sharpe": 1.029
+    }
+   }
+  },
+  "tiers_c2_1": {
+   "book": {
+    "cagr": 13.45,
+    "calmar": 1.403,
+    "maxdd": -9.59,
+    "sharpe": 1.473
+   },
+   "mean_mult": 0.822,
+   "per": {
+    "BH-ISUS-001": {
+     "cagr": 9.32,
+     "calmar": 0.805,
+     "maxdd": -11.57,
+     "mean_mult": 0.82,
+     "sharpe": 0.894
+    },
+    "S-BG-0238": {
+     "cagr": 22.55,
+     "calmar": 0.704,
+     "maxdd": -32.04,
+     "mean_mult": 0.8,
+     "sharpe": 0.754
+    },
+    "S-BG-0239": {
+     "cagr": 17.12,
+     "calmar": 0.368,
+     "maxdd": -46.49,
+     "mean_mult": 0.846,
+     "sharpe": 0.574
+    },
+    "S-BG-10385": {
+     "cagr": 47.96,
+     "calmar": 1.682,
+     "maxdd": -28.5,
+     "mean_mult": 0.817,
+     "sharpe": 1.263
+    },
+    "S-BG-10696": {
+     "cagr": 4.05,
+     "calmar": 0.499,
+     "maxdd": -8.13,
+     "mean_mult": 0.832,
+     "sharpe": 0.554
+    },
+    "S-BG-10924": {
+     "cagr": -0.46,
+     "calmar": -0.012,
+     "maxdd": -38.36,
+     "mean_mult": 0.794,
+     "sharpe": 0.163
+    },
+    "S-BG-11265": {
+     "cagr": 17.41,
+     "calmar": 1.007,
+     "maxdd": -17.29,
+     "mean_mult": 0.781,
+     "sharpe": 0.924
+    },
+    "S-BG-12567": {
+     "cagr": 20.03,
+     "calmar": 1.401,
+     "maxdd": -14.3,
+     "mean_mult": 0.842,
+     "sharpe": 0.977
+    },
+    "S-BG-14325": {
+     "cagr": 18.49,
+     "calmar": 1.291,
+     "maxdd": -14.32,
+     "mean_mult": 0.815,
+     "sharpe": 1.207
+    },
+    "S-BG-15164": {
+     "cagr": 5.46,
+     "calmar": 0.609,
+     "maxdd": -8.96,
+     "mean_mult": 0.764,
+     "sharpe": 0.715
+    },
+    "S-BG-7669": {
+     "cagr": 0.16,
+     "calmar": 0.042,
+     "maxdd": -3.83,
+     "mean_mult": 0.851,
+     "sharpe": 0.082
+    },
+    "S-BG-7685": {
+     "cagr": 1.65,
+     "calmar": 0.295,
+     "maxdd": -5.59,
+     "mean_mult": 0.863,
+     "sharpe": 0.408
+    },
+    "S-BG-8878": {
+     "cagr": 19.54,
+     "calmar": 1.228,
+     "maxdd": -15.91,
+     "mean_mult": 0.857,
+     "sharpe": 1.035
+    }
+   }
+  },
+  "tiers_c2_2": {
+   "book": {
+    "cagr": 13.31,
+    "calmar": 1.388,
+    "maxdd": -9.59,
+    "sharpe": 1.461
+   },
+   "mean_mult": 0.818,
+   "per": {
+    "BH-ISUS-001": {
+     "cagr": 8.24,
+     "calmar": 0.652,
+     "maxdd": -12.64,
+     "mean_mult": 0.816,
+     "sharpe": 0.805
+    },
+    "S-BG-0238": {
+     "cagr": 23.1,
+     "calmar": 0.721,
+     "maxdd": -32.04,
+     "mean_mult": 0.799,
+     "sharpe": 0.767
+    },
+    "S-BG-0239": {
+     "cagr": 17.64,
+     "calmar": 0.379,
+     "maxdd": -46.49,
+     "mean_mult": 0.846,
+     "sharpe": 0.584
+    },
+    "S-BG-10385": {
+     "cagr": 47.96,
+     "calmar": 1.682,
+     "maxdd": -28.5,
+     "mean_mult": 0.817,
+     "sharpe": 1.263
+    },
+    "S-BG-10696": {
+     "cagr": 3.75,
+     "calmar": 0.462,
+     "maxdd": -8.13,
+     "mean_mult": 0.822,
+     "sharpe": 0.523
+    },
+    "S-BG-10924": {
+     "cagr": -0.69,
+     "calmar": -0.018,
+     "maxdd": -38.46,
+     "mean_mult": 0.789,
+     "sharpe": 0.156
+    },
+    "S-BG-11265": {
+     "cagr": 16.82,
+     "calmar": 0.973,
+     "maxdd": -17.29,
+     "mean_mult": 0.774,
+     "sharpe": 0.899
+    },
+    "S-BG-12567": {
+     "cagr": 20.25,
+     "calmar": 1.462,
+     "maxdd": -13.85,
+     "mean_mult": 0.839,
+     "sharpe": 0.987
+    },
+    "S-BG-14325": {
+     "cagr": 18.07,
+     "calmar": 1.262,
+     "maxdd": -14.32,
+     "mean_mult": 0.808,
+     "sharpe": 1.185
+    },
+    "S-BG-15164": {
+     "cagr": 5.51,
+     "calmar": 0.615,
+     "maxdd": -8.96,
+     "mean_mult": 0.754,
+     "sharpe": 0.727
+    },
+    "S-BG-7669": {
+     "cagr": 0.16,
+     "calmar": 0.042,
+     "maxdd": -3.83,
+     "mean_mult": 0.851,
+     "sharpe": 0.082
+    },
+    "S-BG-7685": {
+     "cagr": 1.66,
+     "calmar": 0.298,
+     "maxdd": -5.59,
+     "mean_mult": 0.862,
+     "sharpe": 0.412
+    },
+    "S-BG-8878": {
+     "cagr": 19.44,
+     "calmar": 1.141,
+     "maxdd": -17.04,
+     "mean_mult": 0.855,
+     "sharpe": 1.031
+    }
+   }
+  }
+ },
+ "matched": {
+  "frag": {
+   "book": {
+    "cagr": 22.31,
+    "calmar": 2.488,
+    "maxdd": -8.97,
+    "sharpe": 2.025
+   },
+   "k": 0.934
+  },
+  "invvol": {
+   "book": {
+    "cagr": 21.52,
+    "calmar": 2.479,
+    "maxdd": -8.68,
+    "sharpe": 2.025
+   },
+   "k": 0.903
+  },
+  "tiers_c1": {
+   "book": {
+    "cagr": 21.72,
+    "calmar": 2.481,
+    "maxdd": -8.75,
+    "sharpe": 2.025
+   },
+   "k": 0.911
+  },
+  "tiers_c2_0": {
+   "book": {
+    "cagr": 21.67,
+    "calmar": 2.48,
+    "maxdd": -8.74,
+    "sharpe": 2.025
+   },
+   "k": 0.909
+  },
+  "tiers_c2_1": {
+   "book": {
+    "cagr": 19.46,
+    "calmar": 2.454,
+    "maxdd": -7.93,
+    "sharpe": 2.025
+   },
+   "k": 0.822
+  },
+  "tiers_c2_2": {
+   "book": {
+    "cagr": 19.36,
+    "calmar": 2.453,
+    "maxdd": -7.89,
+    "sharpe": 2.025
+   },
+   "k": 0.818
+  }
+ },
+ "n_book": 13,
+ "placebo": {
+  "tiers_c1": {
+   "calmars": [
+    2.372,
+    2.359,
+    2.665,
+    2.214,
+    1.903
+   ],
+   "share_beaten": 0.14
+  },
+  "tiers_c2_0": {
+   "calmars": [
+    2.367,
+    2.347,
+    2.676,
+    2.201,
+    1.875
+   ],
+   "share_beaten": 0.15
+  },
+  "tiers_c2_1": {
+   "calmars": [
+    2.221,
+    2.114,
+    2.768,
+    1.858,
+    1.25
+   ],
+   "share_beaten": 0.12
+  },
+  "tiers_c2_2": {
+   "calmars": [
+    2.213,
+    2.074,
+    2.538,
+    1.813,
+    1.168
+   ],
+   "share_beaten": 0.19
+  }
+ },
+ "regime_vol": {
+  "HIGH_VOLATILITY_DISLOCATION": 0.02713,
+  "RISK_OFF_TREND": 0.01964,
+  "RISK_ON_TREND": 0.01484
+ },
+ "skipped": {},
+ "split": "2023-03-15"
+}

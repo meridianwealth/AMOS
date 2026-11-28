@@ -1,0 +1,124 @@
+{
+ "group": "stage_P",
+ "count": 7,
+ "questions": [
+  {
+   "id": "CQ-P01",
+   "source": "Part 1",
+   "family": "P Escalation",
+   "text": "Is AMOS activation justified — evidenced Apex-inadequate system obligation, failed local attempts, signed permission lease, requirement→consumer→accepted outcome cost, and evidence needed to return ownership to Apex?",
+   "required_answer_form": "Justification or NOT_JUSTIFIED",
+   "trigger": "CONDITIONAL_ON_ACTIVATION",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T09 Costs, fees, FX, financing/swap",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-P02",
+   "source": "Part 1",
+   "family": "P Escalation",
+   "text": "Is MetaBrain involvement justified — does it exist/connect read-only, is there a genuine cross-organism/mission conflict local routes cannot decide, signed scope, and outcome better than local/human/simpler hybrid after coordination cost?",
+   "required_answer_form": "Justification or NOT_JUSTIFIED",
+   "trigger": "CONDITIONAL_ON_ACTIVATION",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T09 Costs, fees, FX, financing/swap",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Overarching MetaBrain connection and demonstrated incremental effect",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-P03",
+   "source": "Part 1",
+   "family": "P Escalation",
+   "text": "Is the Front End needed — connected, lossless, non-authoritative, supporting only necessary human decisions, not omitting contrary evidence, faster than the direct method, and only invoking previously authorised server-side controls?",
+   "required_answer_form": "Necessity + safety result",
+   "trigger": "CONDITIONAL_ON_ACTIVATION",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T23 Behavioural / operator override / human factors",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Front End deployment, permissions, critical alert and user-intent signal",
+   "part2_variants_merged": 3
+  },
+  {
+   "id": "CQ-P04",
+   "source": "Part 1",
+   "family": "P Escalation",
+   "text": "Are AMOS, MetaBrain and Front End dormant, and under which exact leases?",
+   "required_answer_form": "Lease state",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O01 Organism: architecture / three Brains",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-P05",
+   "source": "Part 1",
+   "family": "P Escalation",
+   "text": "Are Apex and AMOS runtime states, IDs and times reconciled?",
+   "required_answer_form": "Reconciliation result",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-P06",
+   "source": "Part 1",
+   "family": "P Escalation",
+   "text": "Are cross-Body transfers real and negative-transfer checked?",
+   "required_answer_form": "Transfer evidence",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O03 Learning loop / memory / lesson reuse",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-P07",
+   "source": "Part 2",
+   "family": "P Escalation",
+   "text": "Is each Brain (Apex local, AMOS local, the overarching MetaBrain) actually available, and does a safe fallback work when a higher layer is absent (no-MetaBrain operation, user-intervention burden)?",
+   "required_answer_form": "Per-Brain availability + tested fallback receipt",
+   "trigger": "At B0 and when a Brain is unavailable",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O01 Organism: architecture / three Brains",
+   "related_lf": null
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "D1": {
+  "H_beats_R_downtime": {
+   "p": 2.409919865102884e-181,
+   "worlds_H_less": 600,
+   "worlds_H_more": 0
+  },
+  "R_dangling_even_worlds": 184,
+  "adopt_H_over_R": false,
+  "anchor_over_U": true
+ },
+ "H1": {
+  "ok": false,
+  "worlds_failed": 28
+ },
+ "H2": {
+  "ok": true,
+  "worlds_failed": 0
+ },
+ "H3": {
+  "ok": true,
+  "worlds_failed": 0
+ },
+ "H4": {
+  "divergence_worlds": 297,
+  "ok": true,
+  "worlds_failed": 0
+ },
+ "H5": {
+  "ok": true,
+  "worlds_failed": 0
+ },
+ "arms": {
+  "H": {
+   "carried": 0,
+   "dangling_total": 368,
+   "false_refusals": 0,
+   "invented": 0,
+   "lost_for_good_total": 0,
+   "refused_steps_total": 4095,
+   "share_worlds_dangling": 0.0933,
+   "worlds": 600,
+   "worlds_dangling": 28,
+   "worlds_dangling_after_sync": 0,
+   "worlds_lost_for_good": 0
+  },
+  "R": {
+   "carried": 0,
+   "dangling_total": 408,
+   "false_refusals": 5264,
+   "invented": 0,
+   "lost_for_good_total": 0,
+   "refused_steps_total": 63293,
+   "share_worlds_dangling": 0.6133,
+   "worlds": 600,
+   "worlds_dangling": 184,
+   "worlds_dangling_after_sync": 184,
+   "worlds_lost_for_good": 0
+  },
+  "T": {
+   "carried": 2389,
+   "dangling_total": 2753,
+   "false_refusals": 0,
+   "invented": 0,
+   "lost_for_good_total": 2753,
+   "refused_steps_total": 0,
+   "share_worlds_dangling": 0.9967,
+   "worlds": 600,
+   "worlds_dangling": 299,
+   "worlds_dangling_after_sync": 299,
+   "worlds_lost_for_good": 299
+  },
+  "U": {
+   "carried": 0,
+   "dangling_total": 3419,
+   "false_refusals": 0,
+   "invented": 0,
+   "lost_for_good_total": 3419,
+   "refused_steps_total": 0,
+   "share_worlds_dangling": 1.0,
+   "worlds": 600,
+   "worlds_dangling": 300,
+   "worlds_dangling_after_sync": 300,
+   "worlds_lost_for_good": 300
+  }
+ },
+ "fixture_walk": {
+  "built_lists_chain": true,
+  "planted_lists_chain": false
+ },
+ "n_worlds": 200,
+ "plant": null,
+ "seeds": [
+  20261028,
+  4041,
+  77
+ ],
+ "steps": 120
+}

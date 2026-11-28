@@ -1,0 +1,293 @@
+{
+ "R24": {
+  "red": [
+   "the old grade-only rule: a realtime pre-open quote counted, a delayed in-session one dropped (L1, L2)",
+   "the delay not applied: a delayed quote placed in the session at its stamp (L1)",
+   "the US delay applied at every venue: a delayed LSE quote counted (L1)",
+   "a symbol with no venue read as US: bare CHFZAR counted on the US calendar (L1)",
+   "fixed 09:30-16:00 hours: a US holiday or early close counted (L1)"
+  ],
+  "green": [
+   "spread_estimate.quote_session through the sampler's sample_once, as shipped"
+  ],
+  "same_path": "both legs score the counted flag sample_once writes on a stub gateway; a plant replaces exactly the one predicate sample_once calls and nothing else",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the ordinal of --run-on"
+  }
+ },
+ "run_on": "2026-11-13",
+ "seeds": [
+  7,
+  11,
+  739933
+ ],
+ "n": 4000,
+ "count_rule": "CL-287 session-v2",
+ "green": {
+  "7": {
+   "L1": {
+    "n": 4000,
+    "wrong": 0,
+    "kinds": {}
+   },
+   "L2": {
+    "wrong": []
+   }
+  },
+  "11": {
+   "L1": {
+    "n": 4000,
+    "wrong": 0,
+    "kinds": {}
+   },
+   "L2": {
+    "wrong": []
+   }
+  },
+  "739933": {
+   "L1": {
+    "n": 4000,
+    "wrong": 0,
+    "kinds": {}
+   },
+   "L2": {
+    "wrong": []
+   }
+  }
+ },
+ "plants": {
+  "grade_only": {
+   "7": {
+    "red": true,
+    "L1": {
+     "AMD.US:D:under": 24,
+     "AMD.US:R:over": 77,
+     "CHFZAR.FOREX:R:over": 24,
+     "CHFZAR:R:over": 91,
+     "CHRW.US:D:under": 22,
+     "CHRW.US:R:over": 69,
+     "EURUSD.FOREX:R:over": 23,
+     "ISUS:R:over": 100,
+     "SGLN.LSE:R:over": 69,
+     "SPY.US:D:under": 29,
+     "SPY.US:R:over": 71
+    },
+    "L1_wrong": 599,
+    "L2": [
+     "AMD.US: counted 0 (want 17), p90 None (want 9.14)",
+     "CHRW.US: counted 0 (want 5), p90 None (want 16.11)",
+     "a realtime pre-open CHRW quote (09:16 ET) counted"
+    ]
+   },
+   "11": {
+    "red": true,
+    "L1": {
+     "AMD.US:D:under": 20,
+     "AMD.US:R:over": 66,
+     "CHFZAR.FOREX:R:over": 30,
+     "CHFZAR:R:over": 97,
+     "CHRW.US:D:under": 14,
+     "CHRW.US:R:over": 73,
+     "EURUSD.FOREX:R:over": 40,
+     "ISUS:R:over": 114,
+     "SGLN.LSE:R:over": 67,
+     "SPY.US:D:under": 31,
+     "SPY.US:R:over": 86
+    },
+    "L1_wrong": 638,
+    "L2": [
+     "AMD.US: counted 0 (want 17), p90 None (want 9.14)",
+     "CHRW.US: counted 0 (want 5), p90 None (want 16.11)",
+     "a realtime pre-open CHRW quote (09:16 ET) counted"
+    ]
+   },
+   "739933": {
+    "red": true,
+    "L1": {
+     "AMD.US:D:under": 29,
+     "AMD.US:R:over": 76,
+     "CHFZAR.FOREX:R:over": 24,
+     "CHFZAR:R:over": 107,
+     "CHRW.US:D:under": 23,
+     "CHRW.US:R:over": 87,
+     "EURUSD.FOREX:R:over": 23,
+     "ISUS:R:over": 102,
+     "SGLN.LSE:R:over": 75,
+     "SPY.US:D:under": 18,
+     "SPY.US:R:over": 75
+    },
+    "L1_wrong": 639,
+    "L2": [
+     "AMD.US: counted 0 (want 17), p90 None (want 9.14)",
+     "CHRW.US: counted 0 (want 5), p90 None (want 16.11)",
+     "a realtime pre-open CHRW quote (09:16 ET) counted"
+    ]
+   }
+  },
+  "no_delay": {
+   "7": {
+    "red": true,
+    "L1": {
+     "AMD.US:D:over": 3,
+     "AMD.US:D:under": 2,
+     "CHRW.US:D:over": 1,
+     "SPY.US:D:over": 2,
+     "SPY.US:D:under": 2
+    },
+    "L1_wrong": 10,
+    "L2": [
+     "AMD.US: counted 32 (want 17), p90 9.84 (want 9.14)",
+     "CHRW.US: counted 20 (want 5), p90 404.16 (want 16.11)",
+     "AMD.US 13:3x UTC run (09:1x ET shifted, pre-open): 15 counted (want 0)",
+     "CHRW.US 13:3x UTC run (09:1x ET shifted, pre-open): 15 counted (want 0)",
+     "AIQUY.US 13:3x UTC run (09:1x ET shifted, pre-open): 15 counted (want 0)"
+    ]
+   },
+   "11": {
+    "red": true,
+    "L1": {
+     "AMD.US:D:over": 1,
+     "AMD.US:D:under": 1,
+     "SPY.US:D:over": 4,
+     "SPY.US:D:under": 2
+    },
+    "L1_wrong": 8,
+    "L2": [
+     "AMD.US: counted 32 (want 17), p90 9.84 (want 9.14)",
+     "CHRW.US: counted 20 (want 5), p90 404.16 (want 16.11)",
+     "AMD.US 13:3x UTC run (09:1x ET shifted, pre-open): 15 counted (want 0)",
+     "CHRW.US 13:3x UTC run (09:1x ET shifted, pre-open): 15 counted (want 0)",
+     "AIQUY.US 13:3x UTC run (09:1x ET shifted, pre-open): 15 counted (want 0)"
+    ]
+   },
+   "739933": {
+    "red": true,
+    "L1": {
+     "AMD.US:D:over": 1,
+     "AMD.US:D:under": 4,
+     "CHRW.US:D:over": 2,
+     "CHRW.US:D:under": 2,
+     "SPY.US:D:under": 1
+    },
+    "L1_wrong": 10,
+    "L2": [
+     "AMD.US: counted 32 (want 17), p90 9.84 (want 9.14)",
+     "CHRW.US: counted 20 (want 5), p90 404.16 (want 16.11)",
+     "AMD.US 13:3x UTC run (09:1x ET shifted, pre-open): 15 counted (want 0)",
+     "CHRW.US 13:3x UTC run (09:1x ET shifted, pre-open): 15 counted (want 0)",
+     "AIQUY.US 13:3x UTC run (09:1x ET shifted, pre-open): 15 counted (want 0)"
+    ]
+   }
+  },
+  "delay_everywhere": {
+   "7": {
+    "red": true,
+    "L1": {
+     "0700.HK:D:over": 10,
+     "CHFZAR.FOREX:D:over": 90,
+     "EURUSD.FOREX:D:over": 53,
+     "SGLN.LSE:D:over": 23
+    },
+    "L1_wrong": 176,
+    "L2": []
+   },
+   "11": {
+    "red": true,
+    "L1": {
+     "0700.HK:D:over": 15,
+     "CHFZAR.FOREX:D:over": 83,
+     "EURUSD.FOREX:D:over": 62,
+     "SGLN.LSE:D:over": 24
+    },
+    "L1_wrong": 184,
+    "L2": []
+   },
+   "739933": {
+    "red": true,
+    "L1": {
+     "0700.HK:D:over": 13,
+     "CHFZAR.FOREX:D:over": 80,
+     "EURUSD.FOREX:D:over": 85,
+     "SGLN.LSE:D:over": 22
+    },
+    "L1_wrong": 200,
+    "L2": []
+   }
+  },
+  "no_venue_is_us": {
+   "7": {
+    "red": true,
+    "L1": {
+     "CHFZAR:D:over": 23,
+     "CHFZAR:R:over": 15,
+     "ISUS:D:over": 16,
+     "ISUS:R:over": 21
+    },
+    "L1_wrong": 75,
+    "L2": []
+   },
+   "11": {
+    "red": true,
+    "L1": {
+     "CHFZAR:D:over": 20,
+     "CHFZAR:R:over": 23,
+     "ISUS:D:over": 18,
+     "ISUS:R:over": 26
+    },
+    "L1_wrong": 87,
+    "L2": []
+   },
+   "739933": {
+    "red": true,
+    "L1": {
+     "CHFZAR:D:over": 24,
+     "CHFZAR:R:over": 31,
+     "ISUS:D:over": 28,
+     "ISUS:R:over": 27
+    },
+    "L1_wrong": 110,
+    "L2": []
+   }
+  },
+  "fixed_hours": {
+   "7": {
+    "red": true,
+    "L1": {
+     "AMD.US:D:over": 3,
+     "AMD.US:R:over": 1,
+     "CHRW.US:D:over": 2,
+     "CHRW.US:R:over": 3
+    },
+    "L1_wrong": 9,
+    "L2": []
+   },
+   "11": {
+    "red": true,
+    "L1": {
+     "AMD.US:D:over": 2,
+     "CHRW.US:D:over": 2,
+     "CHRW.US:R:over": 1,
+     "SPY.US:D:over": 2,
+     "SPY.US:R:over": 1
+    },
+    "L1_wrong": 8,
+    "L2": []
+   },
+   "739933": {
+    "red": true,
+    "L1": {
+     "CHRW.US:D:over": 1,
+     "CHRW.US:R:over": 1,
+     "SPY.US:D:over": 2
+    },
+    "L1_wrong": 4,
+    "L2": []
+   }
+  }
+ },
+ "verdict": "GREEN"
+}

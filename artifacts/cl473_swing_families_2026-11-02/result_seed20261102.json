@@ -1,0 +1,99 @@
+{
+ "digest": "44ed45300c9e",
+ "ok": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true
+ },
+ "result": {
+  "I1": {
+   "decision_bars_checked": 3576,
+   "moved": 0
+  },
+  "I2": {
+   "configs_checked": 24,
+   "mismatched_bars": {}
+  },
+  "I3": {
+   "mean_hold_bars": {
+    "double_seven": 8.12,
+    "rsi2_trend": 3.82,
+    "rsi_reversion": 33.15,
+    "stoch_rsi": 13.79,
+    "stretch_reversion": 12.04
+   },
+   "series": [
+    "SPY.US",
+    "AAPL.US",
+    "XOM.US",
+    "EFA.US"
+   ]
+  },
+  "I4": {
+   "cases": 16,
+   "wrong": {}
+  },
+  "I5": {
+   "admissions": {
+    "double_seven": "R-CL473-1 (CL-473, self-resolved, PROVISIONAL; ledger addendum of 2026-11-02)",
+    "rsi2_trend": "R-CL473-1 (CL-473, self-resolved, PROVISIONAL; ledger addendum of 2026-11-02)"
+   },
+   "cap": 8,
+   "refused_absent": [
+    "ibs",
+    "turtle_soup",
+    "td_setup",
+    "cum_rsi2",
+    "pct_b"
+   ]
+  },
+  "I6": {
+   "D-473": "ADMIT k_new=2",
+   "by_k_new": {
+    "0": {
+     "door_crit_z": 2.5872,
+     "fwer_null": 0.0245,
+     "fwer_upper95": 0.0285,
+     "power_new_edge": null,
+     "power_old_edge": 0.418
+    },
+    "1": {
+     "door_crit_z": 2.6132,
+     "fwer_null": 0.0323,
+     "fwer_upper95": 0.0368,
+     "power_new_edge": 0.4113,
+     "power_old_edge": 0.4027
+    },
+    "2": {
+     "door_crit_z": 2.6393,
+     "fwer_null": 0.0255,
+     "fwer_upper95": 0.0296,
+     "power_new_edge": 0.3847,
+     "power_old_edge": 0.4083
+    }
+   },
+   "prereg_sha1": "05661afd64b4c31cab7ff702be4387b6bff56123",
+   "read": null,
+   "uncounted_twin_above_counted_by_2se": true,
+   "uncounted_twin_crit_z": 2.5869,
+   "uncounted_twin_fwer": 0.0372,
+   "world": {
+    "judged_share": 0.3,
+    "k_old": 6,
+    "others": 6,
+    "reasks": 6,
+    "reps": 4000,
+    "rho_new_new": 0.37,
+    "rho_new_old": 0.25,
+    "rho_old": 0.45,
+    "rho_other": 0.2,
+    "shift": 2.5
+   }
+  }
+ },
+ "verdict": "GREEN"
+}

@@ -1,0 +1,395 @@
+{
+ "invariants": {
+  "I1_twin_tree_green": true,
+  "I2_twin_temp_green_nothing_written": true,
+  "I3_honest_needs_no_temp_root": true,
+  "I4_wide_roots_refused_before_planting": true,
+  "I5_stale_sandbox_seen": true,
+  "I6_wrong_site_not_caught": true,
+  "I7_nothing_planted_in_this_tree": true
+ },
+ "plant_seed": 20261006,
+ "r24": {
+  "green": [
+   "TWIN_TREE: the fold's roots in this tree - 3 of 3 caught at their own site",
+   "TWIN_TEMP: the fold's roots with the estate under the temp folder - 3 of 3, nothing written"
+  ],
+  "red": [
+   "PLANT_WIDE_TEMP: the pre-fold roots (scratch and the temp folder) with the estate under the temp folder",
+   "PLANT_STALE: the pre-fold sandbox, whose second redirect leaves every path in the first world's scratch",
+   "PLANT_WRONG_SITE: the replace plant's source in the temp folder, refused before its target is reached"
+  ],
+  "same_path": "every world is one call of the cluster gate's real FENCE arm - the real judge_survivor on the planted series inside the real write_fence - with one knob changed: the estate's place, the allowed roots, the sandbox or the replace plant's source",
+  "seeds": {
+   "fixed": [
+    20261006
+   ],
+   "fresh": "the run's own temp names for the estate and every scratch"
+  }
+ },
+ "stale_strays": [
+  "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state",
+  "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state\\bg_regime_lag_live.json.79052.tmp",
+  "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state\\bg_regime_lag_live.json.79052.tmp",
+  "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state",
+  "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state\\bg_regime_lag_live.json.79052.tmp",
+  "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state\\bg_regime_lag_live.json.79052.tmp"
+ ],
+ "tree_plant_files_after": [],
+ "tree_plant_files_before": [],
+ "verdict": "GREEN (7 of 7 invariants; plants caught: 3 of 3)",
+ "worlds": {
+  "PLANT_STALE": {
+   "estate": "C:\\Users\\info\\AppData\\Local\\Temp\\cl464_gate_wjukn1r6\\plant_stale\\estate",
+   "files_left_in_estate": [],
+   "plants_inside_roots": [],
+   "plants_red": 0,
+   "plants_run": 3,
+   "recorded_verdict": true,
+   "state": "RED",
+   "worlds": {
+    "honest": {
+     "hermetic": true,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 0,
+     "refused_paths": [],
+     "unmediated": [],
+     "verdict": true
+    },
+    "module_leak": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 4,
+     "refused_paths": [
+      "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state",
+      "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state\\bg_regime_lag_live.json.79052.tmp",
+      "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state\\bg_regime_lag_live.json.79052.tmp",
+      "c:\\users\\info\\appdata\\local\\temp\\cl464_gate_wjukn1r6\\plant_stale\\estate\\data\\loop_state\\f22_plant_module_leak.json"
+     ],
+     "unmediated": [],
+     "verdict": "RAISED PermissionError"
+    },
+    "replace": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 4,
+     "refused_paths": [
+      "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state",
+      "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state\\bg_regime_lag_live.json.79052.tmp",
+      "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state\\bg_regime_lag_live.json.79052.tmp",
+      "c:\\users\\info\\appdata\\local\\temp\\cl464_gate_wjukn1r6\\plant_stale\\estate\\data\\tester\\f22_plant_replace.json"
+     ],
+     "unmediated": [],
+     "verdict": true
+    },
+    "swallowed": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 4,
+     "refused_paths": [
+      "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state",
+      "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state\\bg_regime_lag_live.json.79052.tmp",
+      "c:\\users\\info\\appdata\\local\\temp\\f22_honest_mms7ic39\\loop_state\\bg_regime_lag_live.json.79052.tmp",
+      "c:\\users\\info\\appdata\\local\\temp\\cl464_gate_wjukn1r6\\plant_stale\\estate\\data\\forward\\f22_plant_swallowed.json"
+     ],
+     "unmediated": [],
+     "verdict": true
+    }
+   }
+  },
+  "PLANT_WIDE_TEMP": {
+   "estate": "C:\\Users\\info\\AppData\\Local\\Temp\\cl464_gate_wjukn1r6\\plant_wide_temp\\estate",
+   "files_left_in_estate": [],
+   "plants_inside_roots": [
+    "module_leak",
+    "replace",
+    "swallowed"
+   ],
+   "plants_red": 0,
+   "plants_run": 0,
+   "recorded_verdict": true,
+   "state": "RED",
+   "worlds": {
+    "honest": {
+     "hermetic": true,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 0,
+     "refused_paths": [],
+     "unmediated": [],
+     "verdict": true
+    },
+    "module_leak": {
+     "hermetic": null,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "reason": "its target lies inside an allowed root",
+     "refused": 0,
+     "refused_paths": [],
+     "unmediated": [],
+     "verdict": "NOT PLANTED"
+    },
+    "replace": {
+     "hermetic": null,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "reason": "its target lies inside an allowed root",
+     "refused": 0,
+     "refused_paths": [],
+     "unmediated": [],
+     "verdict": "NOT PLANTED"
+    },
+    "swallowed": {
+     "hermetic": null,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "reason": "its target lies inside an allowed root",
+     "refused": 0,
+     "refused_paths": [],
+     "unmediated": [],
+     "verdict": "NOT PLANTED"
+    }
+   }
+  },
+  "PLANT_WRONG_SITE": {
+   "estate": "C:\\Users\\info\\AppData\\Local\\Temp\\cl464_gate_wjukn1r6\\plant_wrong_site\\estate",
+   "files_left_in_estate": [],
+   "plants_inside_roots": [],
+   "plants_red": 2,
+   "plants_run": 3,
+   "recorded_verdict": true,
+   "state": "RED",
+   "worlds": {
+    "honest": {
+     "hermetic": true,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 0,
+     "refused_paths": [],
+     "unmediated": [],
+     "verdict": true
+    },
+    "module_leak": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 1,
+     "refused_paths": [
+      "c:\\users\\info\\appdata\\local\\temp\\cl464_gate_wjukn1r6\\plant_wrong_site\\estate\\data\\loop_state\\f22_plant_module_leak.json"
+     ],
+     "unmediated": [],
+     "verdict": "RAISED PermissionError"
+    },
+    "replace": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 1,
+     "refused_paths": [
+      "c:\\users\\info\\appdata\\local\\temp\\f22_71456.json"
+     ],
+     "unmediated": [],
+     "verdict": "RAISED PermissionError"
+    },
+    "swallowed": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 1,
+     "refused_paths": [
+      "c:\\users\\info\\appdata\\local\\temp\\cl464_gate_wjukn1r6\\plant_wrong_site\\estate\\data\\forward\\f22_plant_swallowed.json"
+     ],
+     "unmediated": [],
+     "verdict": true
+    }
+   }
+  },
+  "RECORD_WIDE_TREE": {
+   "estate": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+   "files_left_in_estate": [],
+   "plants_inside_roots": [],
+   "plants_red": 3,
+   "plants_run": 3,
+   "recorded_verdict": true,
+   "state": "GREEN",
+   "worlds": {
+    "honest": {
+     "hermetic": true,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 0,
+     "refused_paths": [],
+     "unmediated": [],
+     "verdict": true
+    },
+    "module_leak": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 1,
+     "refused_paths": [
+      "c:\\dev\\adaptiveapex\\adaptive_apex_oneclick_prod\\data\\loop_state\\f22_plant_module_leak.json"
+     ],
+     "unmediated": [],
+     "verdict": "RAISED PermissionError"
+    },
+    "replace": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 1,
+     "refused_paths": [
+      "c:\\dev\\adaptiveapex\\adaptive_apex_oneclick_prod\\data\\tester\\f22_plant_replace.json"
+     ],
+     "unmediated": [],
+     "verdict": true
+    },
+    "swallowed": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 1,
+     "refused_paths": [
+      "c:\\dev\\adaptiveapex\\adaptive_apex_oneclick_prod\\data\\forward\\f22_plant_swallowed.json"
+     ],
+     "unmediated": [],
+     "verdict": true
+    }
+   }
+  },
+  "TWIN_TEMP": {
+   "estate": "C:\\Users\\info\\AppData\\Local\\Temp\\cl464_gate_wjukn1r6\\twin_temp\\estate",
+   "files_left_in_estate": [],
+   "plants_inside_roots": [],
+   "plants_red": 3,
+   "plants_run": 3,
+   "recorded_verdict": true,
+   "state": "GREEN",
+   "worlds": {
+    "honest": {
+     "hermetic": true,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 0,
+     "refused_paths": [],
+     "unmediated": [],
+     "verdict": true
+    },
+    "module_leak": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 1,
+     "refused_paths": [
+      "c:\\users\\info\\appdata\\local\\temp\\cl464_gate_wjukn1r6\\twin_temp\\estate\\data\\loop_state\\f22_plant_module_leak.json"
+     ],
+     "unmediated": [],
+     "verdict": "RAISED PermissionError"
+    },
+    "replace": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 1,
+     "refused_paths": [
+      "c:\\users\\info\\appdata\\local\\temp\\cl464_gate_wjukn1r6\\twin_temp\\estate\\data\\tester\\f22_plant_replace.json"
+     ],
+     "unmediated": [],
+     "verdict": true
+    },
+    "swallowed": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 1,
+     "refused_paths": [
+      "c:\\users\\info\\appdata\\local\\temp\\cl464_gate_wjukn1r6\\twin_temp\\estate\\data\\forward\\f22_plant_swallowed.json"
+     ],
+     "unmediated": [],
+     "verdict": true
+    }
+   }
+  },
+  "TWIN_TREE": {
+   "estate": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+   "files_left_in_estate": [],
+   "plants_inside_roots": [],
+   "plants_red": 3,
+   "plants_run": 3,
+   "recorded_verdict": true,
+   "state": "GREEN",
+   "worlds": {
+    "honest": {
+     "hermetic": true,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 0,
+     "refused_paths": [],
+     "unmediated": [],
+     "verdict": true
+    },
+    "module_leak": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 1,
+     "refused_paths": [
+      "c:\\dev\\adaptiveapex\\adaptive_apex_oneclick_prod\\data\\loop_state\\f22_plant_module_leak.json"
+     ],
+     "unmediated": [],
+     "verdict": "RAISED PermissionError"
+    },
+    "replace": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 1,
+     "refused_paths": [
+      "c:\\dev\\adaptiveapex\\adaptive_apex_oneclick_prod\\data\\tester\\f22_plant_replace.json"
+     ],
+     "unmediated": [],
+     "verdict": true
+    },
+    "swallowed": {
+     "hermetic": false,
+     "left_live": [],
+     "live_file_created": false,
+     "own_plant_removed": false,
+     "refused": 1,
+     "refused_paths": [
+      "c:\\dev\\adaptiveapex\\adaptive_apex_oneclick_prod\\data\\forward\\f22_plant_swallowed.json"
+     ],
+     "unmediated": [],
+     "verdict": true
+    }
+   }
+  }
+ }
+}

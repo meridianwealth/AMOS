@@ -1,0 +1,351 @@
+{
+ "criteria": {
+  "K1 H catches every single-owner fault at day 0": true,
+  "K2 H never refuses a ruled-valid entry under a test-side fault": true,
+  "K3 in a healthy world no design refuses a valid entry or admits an invalid one": true,
+  "K4 D2 reproduces CL-882: TEST_STALE refuses a valid entry": true,
+  "K5 D1 admits an invalid REPAIR silently under CODE_ADMITS": true
+ },
+ "green": true,
+ "honest_limit_shared_fault_detected_share": {
+  "SHARED|D1": 0.0,
+  "SHARED|D2": 0.0,
+  "SHARED|H": 0.0
+ },
+ "plant": null,
+ "r24": {
+  "green": [
+   "K1-K5 on the same seeded worlds, all three designs"
+  ],
+  "red": [
+   "--plant pin_reads_code: H's pin compares the code's table to itself breaks K1",
+   "--plant record_inline: H's record test restates its own table breaks K2"
+  ],
+  "same_path": "each plant swaps exactly one wiring of design H; worlds, seeds, faults and scoring are shared",
+  "seeds": {
+   "fixed": [
+    20261120,
+    882
+   ],
+   "fresh": "drawn from the operating system at the run, printed and recorded"
+  }
+ },
+ "result": {
+  "q=0.1|CODE_ADMITS|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": null,
+   "silent_miss_share": 0.545
+  },
+  "q=0.1|CODE_ADMITS|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.545,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 148.4,
+   "silent_miss_share": 0.0
+  },
+  "q=0.1|CODE_ADMITS|H": {
+   "detected_at_day0_share": 1.0,
+   "detected_share": 1.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 0.0,
+   "silent_miss_share": 0.545
+  },
+  "q=0.1|CODE_DROPS|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.7925,
+   "false_refusal_share": 0.545,
+   "median_detect_day": 114.0,
+   "silent_miss_share": 0.0
+  },
+  "q=0.1|CODE_DROPS|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.7925,
+   "false_refusal_share": 0.545,
+   "median_detect_day": 114.0,
+   "silent_miss_share": 0.0
+  },
+  "q=0.1|CODE_DROPS|H": {
+   "detected_at_day0_share": 1.0,
+   "detected_share": 1.0,
+   "false_refusal_share": 0.545,
+   "median_detect_day": 0.0,
+   "silent_miss_share": 0.0
+  },
+  "q=0.1|HEALTHY|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.5505,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 151.2,
+   "silent_miss_share": 0.0
+  },
+  "q=0.1|HEALTHY|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.5505,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 151.2,
+   "silent_miss_share": 0.0
+  },
+  "q=0.1|HEALTHY|H": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.5505,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 151.2,
+   "silent_miss_share": 0.0
+  },
+  "q=0.1|SHARED|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": null,
+   "silent_miss_share": 0.5515
+  },
+  "q=0.1|SHARED|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": null,
+   "silent_miss_share": 0.5515
+  },
+  "q=0.1|SHARED|H": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": null,
+   "silent_miss_share": 0.5515
+  },
+  "q=0.1|TEST_STALE|D1": {
+   "detected_at_day0_share": 0.0005,
+   "detected_share": 0.5355,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 159.0,
+   "silent_miss_share": 0.0
+  },
+  "q=0.1|TEST_STALE|D2": {
+   "detected_at_day0_share": 0.0005,
+   "detected_share": 0.7785,
+   "false_refusal_share": 0.531,
+   "median_detect_day": 114.9,
+   "silent_miss_share": 0.0
+  },
+  "q=0.1|TEST_STALE|H": {
+   "detected_at_day0_share": 1.0,
+   "detected_share": 1.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 0.0,
+   "silent_miss_share": 0.0
+  },
+  "q=0.5|CODE_ADMITS|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": null,
+   "silent_miss_share": 0.5345
+  },
+  "q=0.5|CODE_ADMITS|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.5345,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 149.4,
+   "silent_miss_share": 0.0
+  },
+  "q=0.5|CODE_ADMITS|H": {
+   "detected_at_day0_share": 1.0,
+   "detected_share": 1.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 0.0,
+   "silent_miss_share": 0.5345
+  },
+  "q=0.5|CODE_DROPS|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.993,
+   "false_refusal_share": 0.981,
+   "median_detect_day": 55.4,
+   "silent_miss_share": 0.0
+  },
+  "q=0.5|CODE_DROPS|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.993,
+   "false_refusal_share": 0.981,
+   "median_detect_day": 55.4,
+   "silent_miss_share": 0.0
+  },
+  "q=0.5|CODE_DROPS|H": {
+   "detected_at_day0_share": 1.0,
+   "detected_share": 1.0,
+   "false_refusal_share": 0.981,
+   "median_detect_day": 0.0,
+   "silent_miss_share": 0.0
+  },
+  "q=0.5|HEALTHY|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.5385,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 143.2,
+   "silent_miss_share": 0.0
+  },
+  "q=0.5|HEALTHY|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.5385,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 143.2,
+   "silent_miss_share": 0.0
+  },
+  "q=0.5|HEALTHY|H": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.5385,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 143.2,
+   "silent_miss_share": 0.0
+  },
+  "q=0.5|SHARED|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": null,
+   "silent_miss_share": 0.5545
+  },
+  "q=0.5|SHARED|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": null,
+   "silent_miss_share": 0.5545
+  },
+  "q=0.5|SHARED|H": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": null,
+   "silent_miss_share": 0.5545
+  },
+  "q=0.5|TEST_STALE|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.5505,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 139.0,
+   "silent_miss_share": 0.0
+  },
+  "q=0.5|TEST_STALE|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.9905,
+   "false_refusal_share": 0.9775,
+   "median_detect_day": 52.5,
+   "silent_miss_share": 0.0
+  },
+  "q=0.5|TEST_STALE|H": {
+   "detected_at_day0_share": 1.0,
+   "detected_share": 1.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 0.0,
+   "silent_miss_share": 0.0
+  },
+  "q=1.0|CODE_ADMITS|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": null,
+   "silent_miss_share": 0.557
+  },
+  "q=1.0|CODE_ADMITS|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.557,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 150.7,
+   "silent_miss_share": 0.0
+  },
+  "q=1.0|CODE_ADMITS|H": {
+   "detected_at_day0_share": 1.0,
+   "detected_share": 1.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 0.0,
+   "silent_miss_share": 0.557
+  },
+  "q=1.0|CODE_DROPS|D1": {
+   "detected_at_day0_share": 0.0005,
+   "detected_share": 1.0,
+   "false_refusal_share": 1.0,
+   "median_detect_day": 31.1,
+   "silent_miss_share": 0.0
+  },
+  "q=1.0|CODE_DROPS|D2": {
+   "detected_at_day0_share": 0.0005,
+   "detected_share": 1.0,
+   "false_refusal_share": 1.0,
+   "median_detect_day": 31.1,
+   "silent_miss_share": 0.0
+  },
+  "q=1.0|CODE_DROPS|H": {
+   "detected_at_day0_share": 1.0,
+   "detected_share": 1.0,
+   "false_refusal_share": 1.0,
+   "median_detect_day": 0.0,
+   "silent_miss_share": 0.0
+  },
+  "q=1.0|HEALTHY|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.5425,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 145.2,
+   "silent_miss_share": 0.0
+  },
+  "q=1.0|HEALTHY|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.5425,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 145.2,
+   "silent_miss_share": 0.0
+  },
+  "q=1.0|HEALTHY|H": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.5425,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 145.2,
+   "silent_miss_share": 0.0
+  },
+  "q=1.0|SHARED|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": null,
+   "silent_miss_share": 0.5245
+  },
+  "q=1.0|SHARED|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": null,
+   "silent_miss_share": 0.5245
+  },
+  "q=1.0|SHARED|H": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": null,
+   "silent_miss_share": 0.5245
+  },
+  "q=1.0|TEST_STALE|D1": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 0.5255,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 148.7,
+   "silent_miss_share": 0.0
+  },
+  "q=1.0|TEST_STALE|D2": {
+   "detected_at_day0_share": 0.0,
+   "detected_share": 1.0,
+   "false_refusal_share": 0.9995,
+   "median_detect_day": 29.2,
+   "silent_miss_share": 0.0
+  },
+  "q=1.0|TEST_STALE|H": {
+   "detected_at_day0_share": 1.0,
+   "detected_share": 1.0,
+   "false_refusal_share": 0.0,
+   "median_detect_day": 0.0,
+   "silent_miss_share": 0.0
+  }
+ },
+ "seed": 20261120
+}

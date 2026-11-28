@@ -1,0 +1,273 @@
+diff --git a/adaptive_apex/health/benchmark.py b/adaptive_apex/health/benchmark.py
+index 4645f5b5..af141c55 100644
+--- a/adaptive_apex/health/benchmark.py
++++ b/adaptive_apex/health/benchmark.py
+@@ -733,13 +733,13 @@ FAULT_CLASS: Dict[str, str] = {
+     # the fence's coordination mode refused CPython's bytecode temp write
+     # (CL-290, fixed in the F22 third fold)
+     "CL-290": "K05",
++    # fault log says FIXED or register says DONE; the work order says OPEN; no
++    # key joins them
++    "CL-291": "K05",
+     # the data layer and the loop were two owners of 'which file was read'
+     # that could disagree (a faked get_bars against a re-derived live path);
+     # FIXED by making the data layer the one owner
+     "CL-292": "K05",
+-    # fault log says FIXED or register says DONE; the work order says OPEN; no
+-    # key joins them
+-    "CL-291": "K05",
+     # OPEN orders that entered before the fix loop and are neither closable by
+     # it nor accounted for
+     "CL-293": "K15",
+@@ -776,9 +776,20 @@ FAULT_CLASS: Dict[str, str] = {
+     # the vault's commit record is written and never read by the route
+     # question; plant: a vault commit without the trailer
+     "CL-304": "K07",
++    # the ruled assignment record and DONE verifier (addendum 773) have no
++    # implementation
++    # ~~K17~~ reclassed K09 2026-10-19 (R-F74-2, RULED in addendum 808): a ruled
++    # internal build with no implementation, not an external protocol item
++    "CL-305": "K09",
++    # a gate invariant whose own filter empties its sample reads OK vacuously;
++    # two owners of one 'clean' kappa subset disagree (4 vs 110)
++    "CL-306": "K05",
+     # the ledger's ruling and the register's ruling cell are two owners of one
+     # fact with no writer from one to the other
+     "CL-307": "K05",
++    # station 1's seam verdict is recorded and the money-path replays (g4's
++    # held book) never read it
++    "CL-308": "K07",
+     # the route's record and HEAD disagree on what is current; plant: a blob
+     # striking a recorded line
+     "CL-309": "K05",
+@@ -791,17 +802,6 @@ FAULT_CLASS: Dict[str, str] = {
+     # a ruled build with no row and no cluster: ruled, not built, and nothing
+     # records that it is owed
+     "CL-313": "K09",
+-    # a gate invariant whose own filter empties its sample reads OK vacuously;
+-    # two owners of one 'clean' kappa subset disagree (4 vs 110)
+-    "CL-306": "K05",
+-    # station 1's seam verdict is recorded and the money-path replays (g4's
+-    # held book) never read it
+-    "CL-308": "K07",
+-    # the ruled assignment record and DONE verifier (addendum 773) have no
+-    # implementation
+-    # ~~K17~~ reclassed K09 2026-10-19 (R-F74-2, RULED in addendum 808): a ruled
+-    # internal build with no implementation, not an external protocol item
+-    "CL-305": "K09",
+     # the ruled-row slot the ledger would need is a record no writer fills
+     "CL-314": "K16",
+     # a measurement loop runs under no lifecycle and its figure is read as
+@@ -902,38 +902,22 @@ FAULT_CLASS: Dict[str, str] = {
+     # a selection rule matches one spelling of an import and the estate writes
+     # another, so the cluster's own tests fall outside it
+     "CL-344": "K05",
+-    # a date reader accepts one spelling and the estate writes several, and an
+-    # undated record is read as current
+-    "CL-347": "K05",
+-    # a liveness rule reads WHAT a commit names and never WHOSE commit it is
+-    "CL-350": "K05",
+     # paper's fx class figure sums the full spread where the registry charges
+     # half per side (F95, addendum of 2026-10-20)
+     "CL-345": "K05",
+     # the evidence sizer reads paper returns without the deployed-size fixed
+     # fee T2 restates (F95 leftover, 2026-10-20)
+     "CL-346": "K05",
+-    # a sitting test plants the vault but reads the live ledger, and tests an
+-    # id by bare substring (found by F95, 2026-10-20)
+-    "CL-354": "K05",
+-    # handoff_check --close vs the assignments ledger: a CLOSED assignment
+-    # re-closed crashes instead of reporting (F91)
+-    "CL-355": "K05",
+-    # two branches of one nightly read the same state and only one honours the
+-    # ruling
+-    "CL-356": "K05",
+-    # the station's cost (spec_ensemble, linear) and the registry's per-order
+-    # minimum disagree on every partial step
+-    "CL-361": "K05",
+-    # the station stream's return (p-bar x log return) and the executable
+-    # book's disagree by a volatility term
+-    "CL-362": "K05",
+-    # a COST defect (repeated whole-register parses); no K class names cost,
+-    # so K00:design until the taxonomy has one
+-    "CL-363": "K00:design",
+-    # tripwire whose premise is false for a registry-priced commission-only
+-    # schedule; fires on a targeting change, not a defect
+-    "CL-364": "K05",
++    # a date reader accepts one spelling and the estate writes several, and an
++    # undated record is read as current
++    "CL-347": "K05",
++    # CL-51's carried-forward averaged rule, ruled (814), has no forward-stage
++    # implementation
++    "CL-348": "K09",
++    # Q28.C1 grades file presence, not a station the loop reaches
++    "CL-349": "K01",
++    # a liveness rule reads WHAT a commit names and never WHOSE commit it is
++    "CL-350": "K05",
+     # a reader that does not share delete defeats the writer's rename, and the
+     # pair's digest is written but never checked
+     "CL-351": "K05",
+@@ -943,11 +927,15 @@ FAULT_CLASS: Dict[str, str] = {
+     # ruling 4's once-a-week cadence is stated and the probe implements a
+     # sleep, not the cadence across restarts
+     "CL-353": "K09",
+-    # CL-51's carried-forward averaged rule, ruled (814), has no forward-stage
+-    # implementation
+-    "CL-348": "K09",
+-    # Q28.C1 grades file presence, not a station the loop reaches
+-    "CL-349": "K01",
++    # a sitting test plants the vault but reads the live ledger, and tests an
++    # id by bare substring (found by F95, 2026-10-20)
++    "CL-354": "K05",
++    # handoff_check --close vs the assignments ledger: a CLOSED assignment
++    # re-closed crashes instead of reporting (F91)
++    "CL-355": "K05",
++    # two branches of one nightly read the same state and only one honours the
++    # ruling
++    "CL-356": "K05",
+     # a learned-ledger test pins an empty list over the live estate; a
+     # 2026-10-21 lesson with a receipt id turned it red
+     "CL-357": "K05",
+@@ -960,6 +948,18 @@ FAULT_CLASS: Dict[str, str] = {
+     # done_index compares a cited 7-char hash with git's automatic
+     # abbreviation; the repo grew to 8 chars and the same commit stopped matching
+     "CL-360": "K05",
++    # the station's cost (spec_ensemble, linear) and the registry's per-order
++    # minimum disagree on every partial step
++    "CL-361": "K05",
++    # the station stream's return (p-bar x log return) and the executable
++    # book's disagree by a volatility term
++    "CL-362": "K05",
++    # a COST defect (repeated whole-register parses); no K class names cost,
++    # so K00:design until the taxonomy has one
++    "CL-363": "K00:design",
++    # tripwire whose premise is false for a registry-priced commission-only
++    # schedule; fires on a targeting change, not a defect
++    "CL-364": "K05",
+     # gate reads PASS on an empty selection (vacuous)
+     "CL-365": "K01",
+     # gate reading ignores missing results
+@@ -1003,7 +1003,25 @@ FAULT_CLASS: Dict[str, str] = {
+     "CL-383": "K00:design",
+     # design gap: isolation of the release interpreter; no instance to plant
+     "CL-385": "K00:design",
++    # the paper-test decision log holds rows no paper run made: test rows and
++    # run rows in one record (CL-378 polluter census)
++    "CL-386": "K05",
++    # the creation loop's data-gate store holds a planted test sweep's
++    # verdicts until the loop's next write (CL-378 polluter census)
++    "CL-387": "K05",
+     "CL-388": "K05",
++    # the park store holds a planted test cell beside the loop's real ones,
++    # written only in some test orders (CL-378 polluter census)
++    "CL-389": "K05",
++    # record_writers keys a root file by its repo-relative name;
++    # stale_site_declarations reads a slash-less key as scripts/<name>
++    "CL-390": "K05",
++    # the fence's path normaliser and its roots spell one folder two ways
++    # (Win32 long-path prefix), so a write inside a root reads outside
++    "CL-391": "K05",
++    # the store guard reads a store path by its spelling (8.3, admin share,
++    # long-path UNC), not by the file Windows opens
++    "CL-392": "K05",
+     # an unlocked read-then-append on a shared hash chain: two writers, one
+     # seq
+     "CL-393": "K10",
+@@ -1016,6 +1034,27 @@ FAULT_CLASS: Dict[str, str] = {
+     # g4's book_size exceeds measured plus unmeasured pairs: plant a member
+     # with < 60 shared dates
+     "CL-396": "K15",
++    # a bare root-level citation reads MISSING: the slash-less branch resolves
++    # through the code roots only
++    "CL-397": "K05",
++    # the Kraken account's conversion leg is a constant 0 for want of its
++    # currency record (F93 build)
++    "CL-398": "K02",
++    # the ISUS measured gaps are a string where the registry's type and
++    # readers mean a tuple (F93 build)
++    "CL-399": "K05",
++    # a cluster's live store (ignored by ruling) read as differing from HEAD:
++    # plant an ignored store in a closing cluster's files
++    "CL-400": "K05",
++    # a basket hold's judged row is written to the bucket-verdict record and
++    # no tester stage reads it
++    "CL-401": "K07",
++    # a planted estate pins the vault at the ratchet but copies the live
++    # benchmark: two owners of one moment disagree
++    "CL-402": "K05",
++    # AutoFX's coverage by asset class lives at the venue; no copy of the
++    # stores can show it (F93 rebuild after ruling 908)
++    "CL-403": "K00:venue",
+     # the live-store classifier says fixture; the receipt chain's writers
+     # append to it every cycle
+     "CL-404": "K05",
+@@ -1037,6 +1076,9 @@ FAULT_CLASS: Dict[str, str] = {
+     # an instrument's daily and intraday files are stamped on clocks a day
+     # apart (F14)
+     "CL-410": "K11",
++    # a test reads live store content and the live-state manifest does not
++    # declare it
++    "CL-411": "K05",
+     # a fired live-state tripwire that fails every run and is escalated by
+     # nothing
+     "CL-412": "K12",
+@@ -1102,48 +1144,6 @@ FAULT_CLASS: Dict[str, str] = {
+     # a ruled default and the evidence its own rule reads have parted, and
+     # nothing re-runs the decision when the store crosses the threshold
+     "CL-433": "K05",
+-    # the paper-test decision log holds rows no paper run made: test rows and
+-    # run rows in one record (CL-378 polluter census)
+-    "CL-386": "K05",
+-    # the creation loop's data-gate store holds a planted test sweep's
+-    # verdicts until the loop's next write (CL-378 polluter census)
+-    "CL-387": "K05",
+-    # the park store holds a planted test cell beside the loop's real ones,
+-    # written only in some test orders (CL-378 polluter census)
+-    "CL-389": "K05",
+-    # record_writers keys a root file by its repo-relative name;
+-    # stale_site_declarations reads a slash-less key as scripts/<name>
+-    "CL-390": "K05",
+-    # the fence's path normaliser and its roots spell one folder two ways
+-    # (Win32 long-path prefix), so a write inside a root reads outside
+-    "CL-391": "K05",
+-    # the store guard reads a store path by its spelling (8.3, admin share,
+-    # long-path UNC), not by the file Windows opens
+-    "CL-392": "K05",
+-    # a bare root-level citation reads MISSING: the slash-less branch resolves
+-    # through the code roots only
+-    "CL-397": "K05",
+-    # the Kraken account's conversion leg is a constant 0 for want of its
+-    # currency record (F93 build)
+-    "CL-398": "K02",
+-    # the ISUS measured gaps are a string where the registry's type and
+-    # readers mean a tuple (F93 build)
+-    "CL-399": "K05",
+-    # a cluster's live store (ignored by ruling) read as differing from HEAD:
+-    # plant an ignored store in a closing cluster's files
+-    "CL-400": "K05",
+-    # a basket hold's judged row is written to the bucket-verdict record and
+-    # no tester stage reads it
+-    "CL-401": "K07",
+-    # a planted estate pins the vault at the ratchet but copies the live
+-    # benchmark: two owners of one moment disagree
+-    "CL-402": "K05",
+-    # AutoFX's coverage by asset class lives at the venue; no copy of the
+-    # stores can show it (F93 rebuild after ruling 908)
+-    "CL-403": "K00:venue",
+-    # a test reads live store content and the live-state manifest does not
+-    # declare it
+-    "CL-411": "K05",
+     # the nightly outruns its scheduled task's one-hour limit; the run
+     # survives only because the kill misses the child
+     "CL-434": "K00:measured",
+@@ -1511,8 +1511,8 @@ FAULT_CLASS: Dict[str, str] = {
+     # a displayed figure's scale changes by row date and the reader is not
+     # told
+     "CL-555": "K03",
+-    # one unparseable store line stops the whole nightly at an unguarded reader
+-    # (cause of the line not located)
++    # one unparseable store line stops the whole nightly at an unguarded
++    # reader (cause of the line not located)
+     "CL-556": "K05",
+     # a loop's input has no refresher of its own, so its cadence is another
+     # loop's (F132: the tester's bars)

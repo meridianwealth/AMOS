@@ -1,0 +1,864 @@
+{
+ "burden": {
+  "new_status": {
+   "NONE": 3,
+   "PASS": 24,
+   "UNGATED": 1
+  },
+  "old_status": {
+   "PASS": 28
+  },
+  "ungated_names_new": 292,
+  "ungated_names_old": 143,
+  "vacuous_old_passes": 4,
+  "windows": 28
+ },
+ "days": 30,
+ "invariants": {
+  "H1": true,
+  "H2": true,
+  "H3": true,
+  "H4": true,
+  "H5": true
+ },
+ "plants_run": 3,
+ "replay": {
+  "cuts": 29,
+  "lost": [
+   {
+    "dropped": "scripts/mc_f04_provisional.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f04_provisional.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "244c0cc8d8"
+   },
+   {
+    "dropped": "scripts/mc_cost_wiring_proposal.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cost_wiring_proposal.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "244c0cc8d8"
+   },
+   {
+    "dropped": "scripts/mc_bar_latency_edge.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_bar_latency_edge.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "d4fc4a21fa"
+   },
+   {
+    "dropped": "scripts/mc_f72_fill_capture.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f72_fill_capture.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "d4fc4a21fa"
+   },
+   {
+    "dropped": "scripts/mc_gap_escalation.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_gap_escalation.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "745ca04f94"
+   },
+   {
+    "dropped": "scripts/mc_f52_executor_writes.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f52_executor_writes.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "745ca04f94"
+   },
+   {
+    "dropped": "scripts/mc_cl172_frozen_stop.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl172_frozen_stop.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "e992ca13fe"
+   },
+   {
+    "dropped": "scripts/mc_cl216_cost_notional_basis.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl216_cost_notional_basis.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "e992ca13fe"
+   },
+   {
+    "dropped": "scripts/mc_f05_spawn_route.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f05_spawn_route.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "623de3d4b2"
+   },
+   {
+    "dropped": "scripts/mc_executor.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_executor.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "623de3d4b2"
+   },
+   {
+    "dropped": "scripts/mc_strategy_risk_fit.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_strategy_risk_fit.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "ac9a1be71f"
+   },
+   {
+    "dropped": "scripts/mc_f41_struck_heading_parse.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f41_struck_heading_parse.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "ac9a1be71f"
+   },
+   {
+    "dropped": "scripts/mc_cl207_cost_block_unit.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl207_cost_block_unit.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "66aa933ea0"
+   },
+   {
+    "dropped": "scripts/mc_learning_wire_audit.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_learning_wire_audit.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "66aa933ea0"
+   },
+   {
+    "dropped": "scripts/mc_section8_symbol_namespace.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_section8_symbol_namespace.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "84787c5b6f"
+   },
+   {
+    "dropped": "scripts/mc_owner_tasks.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_owner_tasks.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "84787c5b6f"
+   },
+   {
+    "dropped": "scripts/mc_cl349_station_footprint.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl349_station_footprint.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "cf2b50335a"
+   },
+   {
+    "dropped": "scripts/mc_command_args.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_command_args.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "cf2b50335a"
+   },
+   {
+    "dropped": "scripts/mc_cl242_sitting_reach.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl242_sitting_reach.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "960689ed39"
+   },
+   {
+    "dropped": "scripts/mc_ask_dialogue.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_ask_dialogue.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "960689ed39"
+   },
+   {
+    "dropped": "scripts/mc_f04_provisional.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f04_provisional.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "8b6cf39d58"
+   },
+   {
+    "dropped": "scripts/mc_cl276_venue_fill_cost.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl276_venue_fill_cost.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "8b6cf39d58"
+   },
+   {
+    "dropped": "scripts/mc_f22_third_fold.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f22_third_fold.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "35864867c5"
+   },
+   {
+    "dropped": "scripts/mc_cl231_series_scope.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl231_series_scope.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "35864867c5"
+   },
+   {
+    "dropped": "scripts/mc_command_args.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_command_args.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "b457bcc4d1"
+   },
+   {
+    "dropped": "scripts/mc_family_collinearity.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_family_collinearity.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "b457bcc4d1"
+   },
+   {
+    "dropped": "scripts/mc_closure_chain.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_closure_chain.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "535e3fa8c4"
+   },
+   {
+    "dropped": "scripts/mc_f67_martingale_ladder.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f67_martingale_ladder.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "535e3fa8c4"
+   },
+   {
+    "dropped": "scripts/mc_orchestration.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_orchestration.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "ba967863ad"
+   },
+   {
+    "dropped": "scripts/mc_f46_register_shape.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f46_register_shape.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "ba967863ad"
+   },
+   {
+    "dropped": "scripts/mc_cl172_frozen_stop.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl172_frozen_stop.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "2e96afb348"
+   },
+   {
+    "dropped": "scripts/mc_cost_block_symbol_ns.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cost_block_symbol_ns.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "2e96afb348"
+   },
+   {
+    "dropped": "scripts/mc_order_races.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_order_races.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "9b5b7cda3d"
+   },
+   {
+    "dropped": "scripts/mc_capital_formulation_breaktest.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_capital_formulation_breaktest.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "9b5b7cda3d"
+   },
+   {
+    "dropped": "scripts/mc_wave_claims.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_wave_claims.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "5bd426dfb9"
+   },
+   {
+    "dropped": "scripts/mc_joint_signal_replay_v2.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_joint_signal_replay_v2.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "5bd426dfb9"
+   },
+   {
+    "dropped": "scripts/mc_f28_live_path.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f28_live_path.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "81d65f1594"
+   },
+   {
+    "dropped": "scripts/mc_cl249_published_check.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl249_published_check.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "81d65f1594"
+   },
+   {
+    "dropped": "scripts/mc_f41_struck_heading_parse.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f41_struck_heading_parse.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "4d6b039d15"
+   },
+   {
+    "dropped": "scripts/mc_f56_done_credit.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f56_done_credit.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "4d6b039d15"
+   },
+   {
+    "dropped": "scripts/mc_cost_sensitivity.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cost_sensitivity.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "7f0f75d277"
+   },
+   {
+    "dropped": "scripts/mc_cl231_series_scope.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl231_series_scope.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "7f0f75d277"
+   },
+   {
+    "dropped": "scripts/mc_cl276_venue_fill_cost.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl276_venue_fill_cost.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "8f5e774280"
+   },
+   {
+    "dropped": "scripts/mc_f08_ratified_limits.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f08_ratified_limits.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "8f5e774280"
+   },
+   {
+    "dropped": "scripts/mc_cl39_data_gate_breaktest.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl39_data_gate_breaktest.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "48f896f3cc"
+   },
+   {
+    "dropped": "scripts/mc_f41_struck_heading_parse.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_f41_struck_heading_parse.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "48f896f3cc"
+   },
+   {
+    "dropped": "scripts/mc_cl196_ledger_raises.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl196_ledger_raises.py"
+    ],
+    "old": "PASS",
+    "seed": 20261023,
+    "window": "243610d5e4"
+   },
+   {
+    "dropped": "scripts/mc_cl258_fidelity_readers.py",
+    "new": "INCOMPLETE",
+    "new_missing": [
+     "scripts/mc_cl258_fidelity_readers.py"
+    ],
+    "old": "PASS",
+    "seed": 7,
+    "window": "243610d5e4"
+   }
+  ],
+  "windows": [
+   {
+    "changed": 5,
+    "from": "3d2d88ac33",
+    "new": "PASS",
+    "new_green": 6,
+    "new_ungated": 1,
+    "old": "PASS",
+    "old_ungated": 0,
+    "selected": 9,
+    "to": "244c0cc8d8"
+   },
+   {
+    "changed": 34,
+    "from": "244c0cc8d8",
+    "new": "PASS",
+    "new_green": 102,
+    "new_ungated": 6,
+    "old": "PASS",
+    "old_ungated": 6,
+    "selected": 115,
+    "to": "d4fc4a21fa"
+   },
+   {
+    "changed": 100,
+    "from": "d4fc4a21fa",
+    "new": "PASS",
+    "new_green": 182,
+    "new_ungated": 21,
+    "old": "PASS",
+    "old_ungated": 19,
+    "selected": 207,
+    "to": "745ca04f94"
+   },
+   {
+    "changed": 1,
+    "from": "745ca04f94",
+    "new": "NONE",
+    "new_green": 0,
+    "new_ungated": 0,
+    "old": "PASS",
+    "old_ungated": 0,
+    "selected": 0,
+    "to": "31ec1375fe"
+   },
+   {
+    "changed": 18,
+    "from": "31ec1375fe",
+    "new": "PASS",
+    "new_green": 180,
+    "new_ungated": 4,
+    "old": "PASS",
+    "old_ungated": 2,
+    "selected": 205,
+    "to": "e992ca13fe"
+   },
+   {
+    "changed": 7,
+    "from": "e992ca13fe",
+    "new": "UNGATED",
+    "new_green": 0,
+    "new_ungated": 2,
+    "old": "PASS",
+    "old_ungated": 0,
+    "selected": 0,
+    "to": "537b25a611"
+   },
+   {
+    "changed": 46,
+    "from": "537b25a611",
+    "new": "PASS",
+    "new_green": 182,
+    "new_ungated": 6,
+    "old": "PASS",
+    "old_ungated": 5,
+    "selected": 207,
+    "to": "623de3d4b2"
+   },
+   {
+    "changed": 115,
+    "from": "623de3d4b2",
+    "new": "PASS",
+    "new_green": 186,
+    "new_ungated": 12,
+    "old": "PASS",
+    "old_ungated": 4,
+    "selected": 214,
+    "to": "ac9a1be71f"
+   },
+   {
+    "changed": 181,
+    "from": "ac9a1be71f",
+    "new": "PASS",
+    "new_green": 185,
+    "new_ungated": 15,
+    "old": "PASS",
+    "old_ungated": 11,
+    "selected": 214,
+    "to": "66aa933ea0"
+   },
+   {
+    "changed": 173,
+    "from": "66aa933ea0",
+    "new": "PASS",
+    "new_green": 194,
+    "new_ungated": 27,
+    "old": "PASS",
+    "old_ungated": 16,
+    "selected": 223,
+    "to": "84787c5b6f"
+   },
+   {
+    "changed": 35,
+    "from": "84787c5b6f",
+    "new": "PASS",
+    "new_green": 21,
+    "new_ungated": 8,
+    "old": "PASS",
+    "old_ungated": 6,
+    "selected": 22,
+    "to": "cf2b50335a"
+   },
+   {
+    "changed": 177,
+    "from": "cf2b50335a",
+    "new": "PASS",
+    "new_green": 191,
+    "new_ungated": 25,
+    "old": "PASS",
+    "old_ungated": 9,
+    "selected": 216,
+    "to": "960689ed39"
+   },
+   {
+    "changed": 97,
+    "from": "960689ed39",
+    "new": "PASS",
+    "new_green": 67,
+    "new_ungated": 11,
+    "old": "PASS",
+    "old_ungated": 3,
+    "selected": 73,
+    "to": "8b6cf39d58"
+   },
+   {
+    "changed": 130,
+    "from": "8b6cf39d58",
+    "new": "PASS",
+    "new_green": 125,
+    "new_ungated": 8,
+    "old": "PASS",
+    "old_ungated": 5,
+    "selected": 152,
+    "to": "35864867c5"
+   },
+   {
+    "changed": 2522,
+    "from": "35864867c5",
+    "new": "PASS",
+    "new_green": 135,
+    "new_ungated": 15,
+    "old": "PASS",
+    "old_ungated": 7,
+    "selected": 162,
+    "to": "b457bcc4d1"
+   },
+   {
+    "changed": 550,
+    "from": "b457bcc4d1",
+    "new": "PASS",
+    "new_green": 192,
+    "new_ungated": 14,
+    "old": "PASS",
+    "old_ungated": 3,
+    "selected": 222,
+    "to": "535e3fa8c4"
+   },
+   {
+    "changed": 262,
+    "from": "535e3fa8c4",
+    "new": "PASS",
+    "new_green": 111,
+    "new_ungated": 8,
+    "old": "PASS",
+    "old_ungated": 2,
+    "selected": 128,
+    "to": "ba967863ad"
+   },
+   {
+    "changed": 155,
+    "from": "ba967863ad",
+    "new": "PASS",
+    "new_green": 101,
+    "new_ungated": 4,
+    "old": "PASS",
+    "old_ungated": 3,
+    "selected": 119,
+    "to": "2e96afb348"
+   },
+   {
+    "changed": 282,
+    "from": "2e96afb348",
+    "new": "PASS",
+    "new_green": 121,
+    "new_ungated": 6,
+    "old": "PASS",
+    "old_ungated": 3,
+    "selected": 139,
+    "to": "9b5b7cda3d"
+   },
+   {
+    "changed": 754,
+    "from": "9b5b7cda3d",
+    "new": "PASS",
+    "new_green": 100,
+    "new_ungated": 3,
+    "old": "PASS",
+    "old_ungated": 1,
+    "selected": 110,
+    "to": "5bd426dfb9"
+   },
+   {
+    "changed": 190,
+    "from": "5bd426dfb9",
+    "new": "PASS",
+    "new_green": 184,
+    "new_ungated": 15,
+    "old": "PASS",
+    "old_ungated": 4,
+    "selected": 209,
+    "to": "81d65f1594"
+   },
+   {
+    "changed": 230,
+    "from": "81d65f1594",
+    "new": "PASS",
+    "new_green": 115,
+    "new_ungated": 28,
+    "old": "PASS",
+    "old_ungated": 4,
+    "selected": 132,
+    "to": "4d6b039d15"
+   },
+   {
+    "changed": 2,
+    "from": "4d6b039d15",
+    "new": "NONE",
+    "new_green": 0,
+    "new_ungated": 0,
+    "old": "PASS",
+    "old_ungated": 0,
+    "selected": 0,
+    "to": "40b5fab9a6"
+   },
+   {
+    "changed": 235,
+    "from": "40b5fab9a6",
+    "new": "PASS",
+    "new_green": 184,
+    "new_ungated": 14,
+    "old": "PASS",
+    "old_ungated": 10,
+    "selected": 209,
+    "to": "7f0f75d277"
+   },
+   {
+    "changed": 180,
+    "from": "7f0f75d277",
+    "new": "PASS",
+    "new_green": 190,
+    "new_ungated": 25,
+    "old": "PASS",
+    "old_ungated": 16,
+    "selected": 216,
+    "to": "8f5e774280"
+   },
+   {
+    "changed": 3,
+    "from": "8f5e774280",
+    "new": "NONE",
+    "new_green": 0,
+    "new_ungated": 0,
+    "old": "PASS",
+    "old_ungated": 0,
+    "selected": 0,
+    "to": "3248613b16"
+   },
+   {
+    "changed": 131,
+    "from": "3248613b16",
+    "new": "PASS",
+    "new_green": 175,
+    "new_ungated": 14,
+    "old": "PASS",
+    "old_ungated": 4,
+    "selected": 201,
+    "to": "48f896f3cc"
+   },
+   {
+    "changed": 19,
+    "from": "48f896f3cc",
+    "new": "PASS",
+    "new_green": 23,
+    "new_ungated": 0,
+    "old": "PASS",
+    "old_ungated": 0,
+    "selected": 24,
+    "to": "243610d5e4"
+   }
+  ]
+ },
+ "rows": {
+  "new": {
+   "contracts_init": {
+    "selected": 60,
+    "status": "INCOMPLETE",
+    "ungated": []
+   },
+   "kill_switch": {
+    "missing": 13,
+    "selected": 13,
+    "status": "INCOMPLETE"
+   },
+   "unreached": {
+    "status": "UNGATED",
+    "ungated": [
+     "adaptive_apex/alerts/telegram.py"
+    ]
+   }
+  },
+  "old": {
+   "contracts_init": {
+    "selected": 0,
+    "status": "PASS",
+    "ungated": []
+   },
+   "kill_switch": {
+    "missing": 0,
+    "selected": 13,
+    "status": "PASS"
+   },
+   "unreached": {
+    "status": "PASS",
+    "ungated": [
+     "adaptive_apex/alerts/telegram.py"
+    ]
+   }
+  },
+  "unreached_module": "adaptive_apex/alerts/telegram.py"
+ },
+ "seeds": [
+  20261023,
+  7
+ ],
+ "verdict": "GREEN (5 of 5 invariants)"
+}

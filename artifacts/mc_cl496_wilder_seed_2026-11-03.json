@@ -1,0 +1,84 @@
+{
+  "W5_hermetic": true,
+  "gate": "mc_cl496_wilder_seed",
+  "live": {
+    "W1": true,
+    "W1_shipped": {
+      "instruments": 213,
+      "off": {},
+      "worst": 0.0
+    },
+    "W2": true,
+    "W2_status_quo_on_crosses": {
+      "instruments": 2,
+      "off": {
+        "AUDZAR.FOREX@2": 41.87932175860021,
+        "CADZAR.FOREX@2": 29.132811739949318
+      },
+      "worst": 41.87932175860021
+    },
+    "W3": true,
+    "W3_moved": {}
+  },
+  "planted": {
+    "20261103": {
+      "W4_deterministic": true,
+      "W6_skip_zero": {
+        "worlds": 50,
+        "worlds_off": 23,
+        "worst": 84.45729552381239
+      },
+      "shipped": {
+        "worlds": 200,
+        "worlds_off": 0,
+        "worst": 0.0
+      }
+    },
+    "496": {
+      "W4_deterministic": true,
+      "W6_skip_zero": {
+        "worlds": 50,
+        "worlds_off": 19,
+        "worst": 80.22605821421705
+      },
+      "shipped": {
+        "worlds": 200,
+        "worlds_off": 0,
+        "worst": 0.0
+      }
+    },
+    "9": {
+      "W4_deterministic": true,
+      "W6_skip_zero": {
+        "worlds": 50,
+        "worlds_off": 23,
+        "worst": 71.4250215496092
+      },
+      "shipped": {
+        "worlds": 200,
+        "worlds_off": 0,
+        "worst": 0.0
+      }
+    }
+  },
+  "plants": {
+    "V1": {
+      "red": true,
+      "worlds": 200,
+      "worlds_off": 154,
+      "worst": 99.4941978303421
+    },
+    "V2": {
+      "red": true,
+      "worlds": 200,
+      "worlds_off": 129,
+      "worst": 99.4941978303421
+    }
+  },
+  "seeds": [
+    9,
+    496,
+    20261103
+  ],
+  "verdict": "GREEN \u2014 3 seed(s), 2 plant(s) run"
+}

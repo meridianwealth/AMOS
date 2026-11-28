@@ -1,0 +1,715 @@
+# R-CL946 — the close queue's backlog: what would cut the lag (F257 / CL-946)
+
+Session A13, worktree wt-A13, 2026-11-20. Asked for by amos-assistant ("take the close-queue backlog; it is
+research, so it needs no hand; log it through the door first, then the four steps on what would cut the lag").
+Logged as CL-946 (vault 6d4b0883, door lines a86051c7). Research only: nothing here is built. Ruled method: the
+four steps in strict order, each its own commit (Hussain, 2026-11-14, tightened 2026-11-17, -18 and -19).
+
+**Settled rulings this note does not re-open** (R2; carried from amos-assistant's list, 2026-11-20): 1116
+(R-CL607-1: every selected gate runs, no thinning); 1113 (R-CL604-1: a gate's GREEN is reused only the day it was
+earned); 1110 (one automatic re-run of a close whose every red is PEER or ENV); 1114 (seven F140 provisionals
+accepted as built); 1493bd2b (CL-676: the runner applies the fold under its own name); 24e394f9 (CL-706 follow-up:
+loop-census tests join the focused set); 990 (R-CL441-1: a gate read as the fold's regression is re-run per fold
+commit against its parent); 1079 (F139 / CL-554: the nightly promotion is the one full-suite proof). Prior work
+read: F233 / CL-878 (`research/R-CL878-close-localisation-cost.md`, addendum 1353) and F237 / CL-891 (addendum
+1385, `tools/close_phases.py`).
+
+## 0. Step 1, part A — the measurement (own stores, read-only)
+
+`research/measure_cl946_close_backlog.py` reads the live `data/governance/close_queue.jsonl` (1181 rows, newest
+2026-11-20T14:53:31Z) and writes nothing. `tools/close_phases.py --since 2026-11-10 --json` gives the phase split.
+Every figure below is **derived from data** from those two, on 2026-11-20 ~15:30Z.
+
+| Day | arrivals | finish events | canceled | open at day's end |
+|---|---|---|---|---|
+| 11-13 | 48 | 10 | 9 | 36 |
+| 11-16 | 58 | 17 | 33 | 56 |
+| 11-17 | 61 | 8 | 54 | 55 |
+| 11-18 | 19 | 6 | 4 | 66 |
+| 11-19 | 35 | 6 | 0 | 97 |
+| 11-20 (to 15:00Z) | 28 | 15 | 0 | 115 |
+
+Open now: 115 by the script's fold (a DIED run under three attempts counts as open; 110 by a bare
+submitted-minus-finished count), every one a different cluster. Median run 1.89 h (DIED excluded). Two runs at
+once (`CLOSE_SLOTS = 2`, `adaptive_apex/governance/close_queue.py`).
+
+**Where 502 slot-hours went, 2026-11-10..20 (120 runs):**
+
+| Kind of run | runs | slot-hours | share |
+|---|---|---|---|
+| CLOSED | 38 | 103.1 | 21% |
+| DIED | 23 | 170.4 | 34% |
+| NOT_CLOSED, every red someone else's (PEER, ENV or UNKNOWN) | 47 | 168.9 | 34% |
+| NOT_CLOSED with an OWN red | 6 | 25.3 | 5% |
+| NOT_CLOSED, no cause recorded | 6 | 34.5 | 7% |
+
+So 5% of the queue's hours went on the one kind of verdict a submitter can act on (an OWN red), and 21% on closes
+that passed. Of 23 deaths, 2 were machine stops (`env: MACHINE_STOP`) and 21 carry no cause; 6 of the 23 had
+already printed their FAIL verdict before dying (39.9 slot-hours), so the run that died had nothing left to decide.
+On the stamped runs (since CL-878's phase lines, 15 runs): DIED runs spent 13.5 of 15.0 h (90%) inside red-cause
+localisation, NOT_CLOSED runs 6.9 of 13.7 h (50%). The reds are shared: at head a323b93c,
+`tests/test_f199_stepping_view.py::test_census_no_production_engine_steps_a_rule_unviewed` reds 8 runs and four
+`tests/test_register_order_is_derived.py` nodes red 3 to 4 runs each; at f301232f the six
+`tests/test_f132_station_timing.py` nodes red 4 runs each.
+
+## 1. Step 1, part B — every option broken alone, on our stores
+
+Each option is read for what it does to the two things the row names: the **lag** (submit to verdict) and the
+**service rate** against arrivals of about 35 a day (mean of 11-17..20: 143 / 4). At 1.89 h a run, 35 closes are
+66 slot-hours a day: 2.8 slots busy around the clock with no deaths, before any re-run.
+
+**O1 — more slots (raise `CLOSE_SLOTS` from 2).** Scales the service rate only if the machine has room. Breaks:
+(a) the 21 deaths with no cause are unexplained; if any are contention (the close runs pytest in a fresh worktree
+alongside the two standing loops and the sessions' own suites), a third slot raises them, and the record cannot
+yet say which (no cause field on 21 of 23). (b) `CLOSE_SLOTS = 2` was chosen by `scripts/mc_cl572_close_queue.py`'s
+pre-registered rule "at two gate slots"; a third close beyond the gate slots waits on them whenever its T passes,
+though on this record G almost never ran (T failed first in every stamped NOT_CLOSED run). (c) It multiplies the
+waste with the work: 75% of the hours were deaths and others' reds, and a third slot spends 75% of itself the same
+way. Alone, it moves the backlog's slope and not its cause. Touches no ruling.
+
+**O2 — hold a close whose selection carries a red already seen at the tip.** Measured: of the 47 others'-red runs,
+only 6 (5.6 slot-hours) had every red already seen red at the same head by an earlier-finished run. A run repins to
+the tip at its start (CL-673, CL-861), and the tip moved between almost every pair of runs, so a red is rarely
+known at the head the next run starts on. Yield on this record: about 1% of hours. Breaks also: a held close waits
+on someone else's fix with no bound; a red "seen" by another close's selection may be an ENV red that is green in
+a clean tree (23 of the 47 others'-red runs carry an ENV cause with a green clean probe). Touches 1110 only in that a
+held close is never run, so never re-run.
+
+**O3 — verdict first: free the slot at the verdict, localise apart.** The close's verdict is fixed when T (or G)
+fails; red-cause localisation never changes it ("a cause never changes a verdict", close_queue.py's docstring).
+Writing the NOT_CLOSED verdict then, and running localisation as its own job, returns the verdict in about the
+verify phase (0.13 to 1.29 h on the stamped runs) instead of the whole run. Measured yield: red cause is 50% of
+NOT_CLOSED hours and 90% of the stamped DIED hours, and the 6 post-verdict deaths (39.9 h) would not re-run the
+close. Breaks: (a) ruling 1110's automatic re-run is triggered by "every red PEER or ENV", which needs the causes:
+the re-run must wait on the localisation job, so 1110's path is not faster, only the first verdict is. (b) The
+assistant relays a red with its causes (OWN is the owner's to fix); a verdict without causes is a relay the owner
+cannot act on yet, so the relay is two messages, or waits. (c) It does not reduce total work: localisation still
+runs, so the service rate moves only if localisation runs where a close does not wait on it (lower priority, or a
+slot of its own). (d) A localisation job that dies loses only itself; the record must name which. Touches no
+ruling if localisation still runs for every red.
+
+**O4 — newest first (LIFO) instead of oldest first.** Puts the verdict in front of a session that still has its
+context. Measured: 28 of 115 open were submitted today; under LIFO they would run first, and the 29 from 11-17
+would wait until arrivals fall below service. Breaks: (a) starvation: at today's rates (arrivals above service
+every day since 11-13) the oldest never run; (b) it changes no hour of work; (c) an old close pinned at submit is
+repinned at start anyway (CL-673), so age is not staleness of the code it judges, only of the session's memory.
+Touches no ruling.
+
+**O5 — supersede duplicates.** Measured: 110 open, 110 distinct clusters. No duplicate exists to supersede.
+Yield zero on this record. The 113 hand cancels of 11-16 and 11-17 were pins before a fix (the census red, and
+4016f166), which CL-673's repin-at-start now handles.
+
+**O6 — tell the submitter the wait, at submit.** `submit` returns QUEUED with no depth or expected wait. Printing
+the depth and the queue's own measured service rate (closes finished per day over the last N days) changes no hour
+of work and cuts no lag. What it changes is the session's next act: today a session clears expecting a verdict, and
+it arrives 74 h later at the median (finish day 11-20). Breaks: a printed estimate from a 2-slot queue with 21
+unexplained deaths in 23 is wide; it must say it is a rate, not a promise. Touches no ruling.
+
+**O7 — keep the tip green on the shared reds.** 47 runs and 169 slot-hours were others' reds, and those reds
+recur across runs at one head (f199 census 8 runs, the register-order nodes 3 to 4 each). Each is some row's open
+defect, already routed (PEER causes name a cluster and commit). This is not a queue mechanism; it is the estate's
+standing-red route (F74) and the nightly promotion. Break: outside this cluster's files, and it does not bound the
+lag: the next shared red refills it. It is the largest single yield on the record, and the queue cannot buy it.
+
+**Step 1 reading.** No option alone cuts both the lag and the slope. O3 cuts the lag to a verdict and removes
+post-verdict deaths; O1 adds capacity and multiplies the waste with it; O6 is honest but moves no hour; O2, O4 and
+O5 yield about nothing on this record; O7 is the biggest yield and not the queue's. The unexplained deaths (21 of
+23, 170 slot-hours, a third of all hours) are the largest unread figure, and every option's yield depends on it.
+
+## 2. Step 1, part C — the 21 deaths with no cause, read run by run; and O8 broken alone
+
+Read from each death's `started` row and its output file under `data/governance/close_runs/` (2026-11-10..20,
+`env` empty; the 2 `MACHINE_STOP` deaths excluded). This corrects part B's "the record cannot yet say which": it
+can, for all but the empty files.
+
+| Group | runs | slot-hours | what the output says |
+|---|---|---|---|
+| F96-97 and F114-98, started 11-13 21:51Z and 22:33Z | 2 | 118.7 | nothing: 0 bytes; both marked DIED at 11-16 09:32Z, after 59.7 h and 59.0 h |
+| their re-runs and F142-100, F98-101 on 11-16 | 8 | 8.5 | nothing: 0 bytes (two of 3.5 h and 3.9 h, six of 0.0 to 0.3 h) |
+| F125-200, F169-201, F84-202, F80-203 (11-18, 11-19) | 4 | 25.0 | died inside "red cause: locating ...", two after "BAD G NOT RUN: T already failed" |
+| F161-208, three attempts in 90 s (11-20) | 3 | 0.0 | `FileNotFoundError: [WinError 206] The filename or extension is too long` (CL-899, F241) |
+| F147-28 (11-10) | 1 | 2.7 | a gate crashed (`rc 3221226091`) and the run ended |
+| F119-29 (11-10) | 1 | 0.8 | nothing: 0 bytes |
+
+So 119 of the 170 DIED hours are two runs that wrote nothing for 59 hours across a weekend. The record cannot say
+whether they hung or the machine stopped: CL-861's `MACHINE_STOP` reading was built on 2026-11-19 (1b312637), after
+them. No death shows contention (no memory error, no timeout from a resource), so O1's break (a) is not supported
+by this record either way. Localisation deaths (25 h) are the second group, and O3 removes them from the verdict's
+path. The F161 deaths are F241's open row and spent no hours.
+
+**O8 — bound a run's wall time.** Nothing in `close_queue.py` or `tools/close_queue.py` bounds how long a run may
+take (searched for timeout, deadline and budget: only the `wait` verb and two 120 s subprocess calls carry one). A
+bound would have ended the two 59-hour runs. Breaks: (a) the longest run that FINISHED with a verdict was 14.7 h
+(11-18) and localisation alone has run 6.7 h, so any bound under about 15 h kills real verdicts on this record, and
+the bound is a new number whose basis is this record alone (grade D, 120 runs); (b) a killed run goes back to the
+queue under `MAX_ATTEMPTS`, so a bound that fires on a long-but-healthy run spends the run three times; (c) its
+yield is two events in ten days, 118.7 h, both before CL-861, and the same hours may now read as `MACHINE_STOP`.
+(d) A bound on output silence (no new line for N hours) separates a hang from a long run better than a bound on
+wall time if a healthy run prints often enough, which this note has not measured; it is still a new number. Under O3 a
+run's slot-held length falls to its verify phase (0.13 to 1.29 h on the stamped runs), which makes any bound far
+easier to set. Touches no ruling.
+
+## 4. Step 1, part D — O3's two scheduling variants, broken alone before step 3
+
+Refining O3 raises a question step 1 did not break: once the verdict frees the slot, WHEN does the localisation
+job run? Two variants. Measured on the same record by replaying its events (derived from data, 2026-11-20).
+
+**O3-idle — localise only when no close is waiting.** Measured: since 2026-11-13 00:00Z there were 0.0 hours, of
+183.1, in which no close was waiting. Under this variant no localisation would have run for a week, so no cause
+would exist, ruling 1110's automatic re-run (which needs every red to be PEER or ENV) would never fire, and the
+assistant would relay verdicts with no cause. **Broken beyond repair on this record: dropped.**
+
+**O3-fifo — the localisation job joins the same queue behind the closes already waiting, in a close slot.**
+Every red is still localised (1110 and the relay's causes are kept), the verdict arrives at the verify phase, and
+a localisation that dies costs only itself (the 25 h of step 1 part C, and the 39.9 h of post-verdict deaths, no
+longer re-run a close). Breaks: (a) total work is unchanged, so the backlog's slope is unchanged: O3-fifo cuts
+the lag to a verdict, not the queue's length; (b) a cause now arrives one queue-wait after the verdict, which at
+today's depth is days, so 1110's re-run comes later than today, not sooner; (c) a NOT_CLOSED run localises a median
+of 2 reds (max 17, n 59): a localisation job per red, or per run, is a choice the pre-registration must fix.
+Touches no ruling: every red is localised, every gate runs.
+
+## 3. Step 2 — graded sources, quoted from full text, at each break
+
+Fetched 2026-11-20 by a research leg, then re-fetched by this session as raw text and every quote below checked
+VERBATIM against it (21 of 21 found; whitespace and dash forms normalised only). Grades: A peer-reviewed and
+replicated, B practitioner self-published (seller named), C anecdote, E worth pre-registering. None of the industry
+papers is independently replicated, so "A, single site" is written where the paper is peer-reviewed but one site.
+
+| Grade | Source | Depth | Bears on |
+|---|---|---|---|
+| A | Little, "Little's Law as Viewed on Its 50th Anniversary", Operations Research 59(3), 2011 | full text | O1, the slope |
+| A, single site | Memon et al., "Taming Google-Scale Continuous Testing", ICSE-SEIP 2017 | full text | O1, O3, the lag |
+| A, single site | Henderson et al., "Flake Aware Culprit Finding", ICST 2023 (Industry) | full text (author's HTML) | O3 |
+| A, single site | Henderson et al., "SafeRevert", ICST 2024 (Industry) | full text (author's HTML) | O3, O7 |
+| A, single site | Jin and Servant, "What helped, and what did not?", arXiv 2102.06666, 2021 (venue not verified) | full text | contrary: O3, O4 |
+| B (Uber, its own system; sells nothing, promotes it) | Juloori et al., "CI at Scale: Lean, Green, and Fast", arXiv 2501.03440v2, 2025 | full text | O1, O4, O7 |
+| B (the Zuul project documenting its own tool) | Zuul, "Project Gating" documentation | full text | contrary: speculation |
+| B (the bors-ng project's own text) | bors-ng README | full text | contrary: batching |
+
+**NOT USED** (could not be read in full text, or not checked verbatim): Ananthanarayanan et al., EuroSys 2019
+(read only through a blog summary); Fallahzadeh et al., arXiv 2308.13129 (fetch returned an image page; its 40%
+threshold is itself second-hand from a TSE 2021 paper not read); Bansal and Harchol-Balter, SIGMETRICS 2001;
+Maister 1985; Pender et al. 2016; GitLab merge-train documentation; the "not rocket science rule" post.
+
+**At O1's break (capacity multiplies the waste) and the slope.** Little: "the only way to reduce inventory" is to
+reduce the wait per item when the arrival rate is fixed, and as the arrival rate approaches the service rate the
+queue and the stay grow "slowly at first and then rapidly". Our arrivals exceed service, so there is no steady
+state at all; either capacity or work per close has to move. Memon: "Even with Google's massive compute resources,
+TAP is unable to keep up with the developers' code churn rate", and "we have observed unacceptably large delays of
+up to 9 hours" — capacity alone did not close it at Google either. Scope: Memon's failure rate is "Less than 0.5%"
+of changes, ours is most closes, and the paper says its relationships "may not generalize to other companies".
+
+**At O3 (verdict first, localise apart).** SafeRevert describes the arrangement O3 proposes: "Tests are
+periodically run in Testing Cycles", and "When breakages inevitably occur culprit finding is conducted using the
+FACF algorithm to locate the offending change" — the cycle's verdict, then culprit finding as its own step. FACF:
+"We measure cost as the number of test executions performed by the algorithm", which is the cost our close pays
+inside the slot. SafeRevert also bounds O3's value: the usefulness of acting on a culprit "is critically dependent
+on its latency from the point of discovering that a breakage exists", so localisation moved out of the slot must
+still run soon, or 1110's re-run (which needs the causes) waits. Scope: Google postsubmit, culprits per test target;
+neither paper measures the queue lag the separation saves.
+
+**Contrary, at O3 and O4 (cutting or reordering work).** Jin and Servant, 100 open-source projects: "the decisions
+that made techniques save higher cost also made them make more mistakes", and "the build-selection techniques that
+produced higher cost savings also introduced higher delays in build-failure observation". O3 skips nothing (every
+red is still localised), which is why it is not the kind of saving Jin and Servant warn against; an option that
+dropped localisation would be. On ordering they found prioritisation "had a very low impact ... because builds very
+rarely occurred concurrently" — the opposite of our queue, so their null result on ordering does not transfer.
+
+**At O7 (green tip) and speculation.** Juloori et al. (Uber): under speculative builds "A significant number of
+builds are prematurely aborted, with an estimated 40-65% of builds being affected"; their fixes cut "P95 waiting
+times by 37%" (the abstract's figure; the per-repository figures in their section X-C do not match it, a defect of
+the source). Zuul, against speculation when failures are common: "it assumes that all jobs will succeed"; "In the
+worst case, changes are tested one at a time"; and if failures are frequent, "Zuul can end up using increasingly
+large amounts of test resources for little gain". bors-ng's batching likewise rests on "the assumption that the
+tests usually pass". With most of our closes red, batching or speculating closes would be the worst case these
+sources name; no option here proposes it, and these sources are why.
+
+**At O4 (newest first).** Juloori et al. name the starvation cost of ordering: "smaller changes that arrive after
+larger conflicting changes are often delayed". No full-text source read here measures LIFO under overload; O4's
+starvation break stands on step 1's own arithmetic.
+
+**At O6 (tell the wait) and O8 (run bound).** No source read in full text bears on them; both stand on step 1 alone.
+
+## 5. Step 3 — the options refined, and the recommendation
+
+From steps 1 and 2 only; no simulation has run. Every option below is one broken alone in step 1 (parts B to D);
+nothing new is raised here.
+
+**Refined set offered.**
+- **A = O3-fifo plus O6.** The close writes its verdict when T or G fails and frees its slot; the red's
+  localisation runs as its own job of the same queue, behind the closes already waiting, one job per run (not per
+  red; the pre-registration fixes it); the relay carries the verdict first and the causes when that job finishes;
+  ruling 1110's automatic re-run fires from the localisation job's finish. `submit` prints the depth and the queue's
+  own measured finish rate, stated as a rate and not a promise.
+- **B = O3-fifo alone**, with no wait figure at submit.
+- **C = no queue change; O7 routed instead**: the standing reds that recur across runs (f199 census, the
+  register-order nodes, `test_protocol_lens` k17, `test_f132_station_timing`) go to their owners through F74's
+  route as the queue's first priority.
+- **D = O1 alone**: a third close slot.
+
+**Not offered.** O2 (about 1% of hours on this record), O4 (starves the oldest at today's rates and moves no hour),
+O5 (no duplicate exists), O3-idle (0 idle hours in a week: no cause would ever exist), O8 now (its basis is two
+events, both before CL-861; it becomes easier to set under A, and is left for after A is measured).
+
+**RECOMMENDATION: A**, with C done beside it as a routing act, not a build.
+
+**Reason, from steps 1 and 2.** The record says the lag a submitter feels is the whole run (1.9 h median, up to
+14.7 h, and 59 h when it hangs), while the verdict is fixed at the verify phase (0.13 to 1.29 h on the stamped
+runs). A is the only option that returns the verdict at that point; it removes the 39.9 h of post-verdict deaths
+and the 25 h of in-localisation deaths from the close's path; and it skips no work, so it is not the kind of saving
+Jin and Servant found costs accuracy (every red is still localised, every selected gate still runs: rulings 1116,
+990 and 1110 stand). It is the arrangement SafeRevert describes at Google (the test cycle's verdict, then culprit
+finding as its own step). O6 is added because A leaves the slope unchanged (step 1 part D, break (a)), so the wait
+stays long and the submitter should be told it. D is not recommended now: about 75% of the hours went on deaths and
+others' reds, so a third slot buys mostly more of the same, and Memon's "unable to keep up" at Google says capacity
+alone does not close an overloaded verification queue; D is re-read after A is measured. C carries the largest
+single yield on the record (169 slot-hours of others' reds) but it is the owners' work, not the queue's; the
+recommendation is that amos-assistant route it, not that this cluster build it.
+
+**What A changes, and what it must not.** Changes: the close's runner (`adaptive_apex/governance/close_queue.py`:
+a second job kind, localisation, with its own record rows), the close's split (`tools/handoff_check.py --close`
+writes the verdict before red-cause; red-cause runs from the new job), the relay (two reports per red close),
+1110's trigger, and `submit`'s printout. Must not move: what a close proves (T and every selected gate, unchanged),
+the verdict of any close, the per-red cause labels, and addendum 773's owner-closes rule.
+
+**Its known costs, carried into the pre-registration.** A cause arrives a queue-wait after the verdict (days at
+today's depth), so 1110's re-run comes later than today; the relay becomes two messages; total slot-hours do not
+fall. The pre-registration must measure all three, not only the lag A shortens.
+
+**Is this an ask?** Yes: it changes when the assistant relays a cause and when 1110's re-run fires, which are
+ruled routes. Provisional **R-CL946-1**: adopt A. To amos-assistant with this note, once step 4's results land.
+
+## 6. Step 4 — pre-registration (committed alone, before any gate code is written or run)
+
+**Gate:** `scripts/mc_cl946_verdict_first.py`, committed alone after this section and before any scored run.
+A trace-driven replay of the close queue. It is NOT the shipped scheduler: no code for A exists yet. So the
+adoption proof after any build must replay the same trace through the built `close_queue` scheduler and read the
+same metrics. This is stated now so the simulation is not mistaken for that proof.
+
+**Trace (fixed, derived from data):** every `submitted` row of the live record from 2026-11-10T00:00Z to
+2026-11-20T15:00Z, at its own time, in order. Before a world's first job runs, jobs open at 2026-11-10T00:00Z are
+placed at the head of the queue.
+
+**Job attributes, drawn per world (bootstrap, seeded):** from the record's runs finished 2026-11-10..20.
+- outcome and total run hours drawn jointly from one finished run;
+- for a NOT_CLOSED run, the verify share f drawn from the 10 stamped NOT_CLOSED runs' verify / (verify + red cause);
+  verdict at f x hours, localisation for the rest;
+- a CLOSED run has no localisation;
+- a death occurs with the record's per-run rate 23 / 120, at a time drawn from the 23 DIED runs' hours, both 59-hour
+  runs included.
+
+**Arms.** BASE: today's rule. Two slots, FIFO; a run holds its slot for verdict plus localisation; a death re-runs
+the whole close, up to `MAX_ATTEMPTS` = 3. A: the verdict frees the slot; the localisation joins the same FIFO
+queue as its own job, one per run; a death before the verdict re-runs the close, a death after it re-runs only the
+localisation job, each up to 3. D: BASE with three slots. PL (the plant, `--plant`): A with the localisation job
+dropped.
+
+**Metrics,** per world, over jobs submitted by 2026-11-18T00:00Z, so every counted job had at least 63 h to finish.
+A job not finished by trace end counts at the trace end, a floor, and the count of such jobs is reported per arm.
+- M1, submit to verdict, median hours.
+- M2, submit to cause, median hours, red closes only.
+- M3, total slot-hours.
+- M4, jobs open at trace end.
+- M5, the share of red closes whose cause exists by trace end.
+
+**Hypotheses, each pooled over the whole trace (not per cell), judged across worlds:**
+- **H1, the lag.** A's M1 is at most 0.5 x BASE's M1 in at least 95% of worlds. Materiality, chosen a priori: the
+  lag today is about 74 h at the median, so halving it is about a day and a half, the smallest change that moves a
+  verdict back inside one working session's memory. A smaller cut is not worth a changed relay route.
+- **H2, no added work.** A's M3 is at most 1.02 x BASE's M3 in at least 95% of worlds. 2% chosen a priori, as the
+  noise of one re-drawn death.
+- **H3, the cost, judged and not only reported.** A's M2 is at most 1.5 x BASE's M2 in at least 50% of worlds. If H3
+  fails, A delays the cause and 1110's re-run materially; the recommendation then returns to step 3 with B and C
+  weighed again, and A is not presented as is.
+- **H4, against capacity.** A's M1 is at most D's M1 in at least 50% of worlds. If it fails, step 3 is restated with
+  D in view.
+- **H5, the plant must read RED.** PL's M5 is 0 while A's M5 is at least BASE's M5 in at least 95% of worlds. The gate
+  fails if PL passes, or if A loses causes BASE would have had.
+
+**Seeds:** fixed 946 and 20261120; fresh: the run day and hour as YYYYMMDDHH, passed with `--seed`, run once after
+the fixed seeds. **Worlds:** 1,000 per arm per seed, chosen a priori: the standard error of a 95% share is then
+under 0.7 points. Every run is counted in the results, red ones included. The results commit cites this section's
+commit.
+
+## 7. Step 4 — results (pre-registration 65a5b1a9, gate c346f8c8, every run counted)
+
+Three runs, all with `--plant`, 1,000 worlds per arm, on the live record read 2026-11-20 ~15:30Z (325 trace jobs, a
+pool of 95 finished runs, 23 deaths, death rate 0.195 per run, 10 stamped verify shares). Seeds 946 and 20261120
+(fixed), then 2026112015 (fresh, the run's day and hour). All three: **FAIL**, the same way.
+
+| Seed | H1 (A halves lag) | H2 (A adds <= 2% hours) | H3 (A cause latency <= 1.5x) | H4 (A lag <= D's) | H5 (A keeps causes; plant RED) |
+|---|---|---|---|---|---|
+| 946 | 0.0 FAIL | 1.0 pass | 0.994 pass | 0.0 FAIL | 0.0 FAIL; plant RED |
+| 20261120 | 0.0 FAIL | 1.0 pass | 0.982 pass | 0.0 FAIL | 0.0 FAIL; plant RED |
+| 2026112015 | 0.0 FAIL | 1.0 pass | 0.986 pass | 0.0 FAIL | 0.0 FAIL; plant RED |
+
+Medians across worlds, seed 946 (the other two within 0.7 h on every lag):
+
+| Arm | M1 lag h | M2 cause h | M3 slot-h | M4 open at end | M5 causes by end |
+|---|---|---|---|---|---|
+| BASE | 76.9 | 77.5 | 505.3 | 180 | 0.59 |
+| A | 65.2 | 87.4 | 505.3 | 158 | 0.45 |
+| D | 31.6 | 32.4 | 728.8 | 117 | 0.86 |
+| PL (plant) | 27.8 | 162.1 | 477.1 | 111 | 0.00 |
+
+**Calibration:** BASE reproduces the record it was drawn from. It spent 505 slot-hours against the 502 measured in
+section 0, at a median lag of 77 h against the record's 74 h on finish day 11-20.
+
+**Reading.**
+- **A is not adopted.** It cuts the median lag by 15%, not the pre-registered half. The localisation jobs it frees
+  from the close still queue for the same two slots, total work is unchanged (H2 holds exactly), and in a queue with
+  no idle hour a freed slot is taken at once by the next job, often another close's localisation. A also loses
+  causes: 45% of red closes have a cause by the end against BASE's 59% (H5). H3 passes only because BASE's cause
+  latency is itself the whole lag.
+- **This is the finding, under R3:** verdict first moves the verdict only when the queue has slack. Step 1 part D
+  broke O3-fifo as "cuts the lag to a verdict, not the queue's length"; the simulation shows that under overload it
+  hardly cuts the lag either. Step 2's SafeRevert arrangement is Google's, where culprit finding runs on capacity
+  apart from the test cycle; it does not transfer to two shared slots, which is the scope limit section 3 named.
+- **H4 fails decisively** (A's lag is below D's in no world): a third slot cuts the median lag to 32 h, the cause
+  latency to 32 h and the open count to 117. It does that by doing more of the queued work (729 slot-hours against
+  505), not by wasting less. The simulation assumes a third slot runs as fast as two. Step 1 part B's break (a),
+  contention on this one machine, is NOT tested here; the record has no figure for it.
+- **The plant** (PL, localisation dropped) reads RED on H5 in every world, as required. It also shows what
+  localisation costs this queue: PL's lag of 28 h is the lag with that work gone. Dropping it would re-open ruling
+  1110's re-run and the relay's causes, so it is not an option, but it bounds what any localisation saving could buy.
+
+**What the pre-registration sends back.** H4's failure: "step 3 is restated with D in view." H1's failure: A is not
+presented. So no ask goes to amos-assistant on this cycle. Provisional R-CL946-1 (adopt A) is WITHDRAWN before
+it was sent. The next cycle starts at step 3 with D in view, and must also carry what this run did not measure:
+D's contention on this machine (step 1's open break), and a D-plus-A combination. Any new or combined option is
+broken on the stores in its own step-1 commit first, then re-registered and re-simulated.
+
+**Agreement:** the three legs agree that the queue is overloaded and that most of its hours do not produce a
+verdict a submitter can act on. They **disagree** on the remedy, and the disagreement is this cycle's result. The
+research leg (SafeRevert) supports separating culprit finding from the verdict. Our stores and the simulation say
+that separation buys about 15% when both share two saturated slots. What moves the lag on this record is capacity
+or less work per close, and capacity's cost on this machine is unmeasured.
+
+## 8. Step 1, part E (cycle 2) — D's contention, and D with A, broken alone on the stores
+
+Cycle 2 opened 2026-11-20 at amos-assistant's word ("go ahead with the next cycle as you set it"), after section
+7 sent step 3 back with D in view. Measured on the same record, read 2026-11-20 ~15:30Z (derived from data).
+
+**D's open break (a): does a third concurrent close slow the others?** The record cannot say. Of the 92 runs since
+2026-11-10 that finished with a verdict, 90 spent at least 80% of their time beside another run, and 2 spent at
+most 20% (one CLOSED, 1.02 h, and one NOT_CLOSED, 1.83 h); the medians beside another are 1.76 h CLOSED (n 37) and
+1.89 h NOT_CLOSED (n 53). Two runs alone is no comparison, and a run's length is driven by its cluster's selection,
+not only by its neighbours. So the slowdown at two is unmeasured, and the slowdown at three cannot be read from the
+past at all. **D's simulated gain (section 7: lag 77 h to 32 h) assumes no slowdown; it is an upper bound, not an
+estimate.** Measuring it needs a trial (grade E: worth pre-registering as an experiment): a fixed set of closes run
+at two and at three slots on the same commits, with each run's per-phase stamps (CL-878, CL-891) compared. Breaks
+of such a trial: it spends slot-hours the backlog needs, and it shares the machine with the standing loops and the
+sessions' own suites, whose load varies by hour.
+
+**D with A (three slots, verdict first).** Section 7 shows why A bought little: no slack. A third slot adds slack
+(D left 117 open at the end against BASE's 180), so A on top of D may return verdicts sooner, but it inherits D's
+unmeasured contention, and A's own costs stand: a cause later than its verdict, two relays, and fewer causes by the
+end if the queue stays overloaded (section 7, H5). Not testable honestly before D's contention is measured.
+
+**Cycle 2 so far:** the step-1 reading now is that no queue rule moves the lag on this record without more capacity,
+and the capacity's cost on this machine is the unmeasured figure every option depends on. Step 2 for cycle 2 (sources
+on CPU contention in parallel test runs) and step 3 come next, in their own commits.
+
+## 9. Step 2, cycle 2 — graded sources on contention between concurrent jobs on one machine
+
+Fetched 2026-11-20 by a research leg, re-fetched by this session as raw text, and every quote below checked
+verbatim (all found; markup such as emphasis dropped, whitespace normalised). **The gap first:** no source read
+measures per-job wall time against the number of concurrent independent test or build jobs on one workstation,
+and none covers a step from two jobs to three. Any slowdown factor for D is therefore unsourced as well as
+unmeasured (section 8).
+
+| Grade | Source | Depth | Bears on |
+|---|---|---|---|
+| A, single study (ICPE 2020; replication not checked) | Bulej et al., "Duet Benchmarking: Improving Measurement Accuracy in the Cloud", arXiv 2001.05811 | full text | trial design; co-run slowdown |
+| B (unreviewed preprint; academic, sells nothing; the scale has no closer slot) | Ranjan et al., "The Cost of Downgrading Build Systems: A Case Study of Kubernetes", arXiv 2510.20041v1, 2025 | full text | contrary: diminishing returns |
+| B (as above; venue unconfirmed) | Kalibera and Jones, "Quantifying Performance Changes with Effect Size Confidence Intervals", arXiv 2007.10899 | full text | trial analysis |
+| B (as above; venue unconfirmed) | Leitner and Cito, "Patterns in the Chaos", arXiv 1411.2429 | full text | contrary: blocking by hour |
+| B (Gunther sells capacity-planning books, training and USL tools) | Gunther, "A General Theory of Computational Scalability Based on Rational Functions", arXiv 0808.1431v2 | full text | fitting a curve |
+| B (as above) | Gunther, "How to Quantify Scalability", perfdynamics.com | full text | fitting a curve |
+| B (Microsoft sells Windows) | Microsoft Learn, "Dev Drive" | full text | Windows file-scan cost |
+| C (measured anecdote; sells nothing) | Dawson, "24-core CPU and I can't move my mouse", 2017 | full text | contrary: more parallel processes on Windows |
+| C (measured anecdote; sells nothing) | Szorc, "Surprisingly Slow", 2021 | full text | Windows per-process and per-file cost |
+
+**NOT USED** (not read in full text): Candido et al. ASE 2017; Kalibera and Jones ISMM 2013; Laaber et al. EMSE
+2019 (search summary only); Gunther et al., "Hadoop Superlinear Scalability" (403); Mytkowicz et al. ASPLOS 2009.
+
+**At D's contention: our workload is the kind that contends on Windows.** A close is many short Python processes
+and fresh worktree checkouts. Szorc: "On Windows, assume a new process will take 10-30ms to spawn", and of file
+closes, "These calls were often taking 1-10+ milliseconds to complete", because the close callback "triggers
+scanning of written data". Microsoft: "Antivirus filters, including both Microsoft Defender and 3rd-party
+antivirus filters, are attached to a Dev Drive by default." Dawson, against the expectation that more parallel processes run faster: "adding
+more cores to my workstation makes the UI less responsive. That is because Chrome's build system is smart enough to
+spawn more processes if you have more cores", and of the serialised step, "more cores can't help with that".
+Scope: these are per-operation costs and one large build, not a curve; they say a third close may slow the other
+two, and do not say by how much.
+
+**Contrary, diminishing returns.** Ranjan et al., one 16-core host: "the median build durations for Bazel are
+60.40, 24.19, 13.00, 9.46, and 9.13 minutes" across rising parallelism, and "a parallelism setting of 32 is likely
+to be excessive for both tools". Scope: parallelism inside one build, not independent jobs.
+
+**Co-running slows each job, and is also the best way to measure.** Duet: "the same workloads take longer when
+executed as A/A duet measurement" — two jobs together are each slower than alone — and co-running both arms means
+"any external interference on the virtual machine impacts both workloads simultaneously", though it "can introduce
+competition on the resources between the paired workloads". Scope: small cloud VMs; and our two arms are two
+concurrency LEVELS, which cannot run at once, so the duet design does not apply directly.
+
+**How small a trial can say anything.** Gunther's model is for "nonlinear statistical regression of performance
+data", and beyond its peak "the throughput becomes retrograde"; his own page wants "a sparse set of load
+measurements—at least half a dozen data points". A trial at two and three slots gives two points: a RATIO, not a
+curve. Kalibera and Jones give that ratio's form: "We propose to construct a confidence interval for the ratio of
+mean execution times", warning that "Such a wide interval would not be useful in practice, but this example has
+used only very small repetition counts", and "We do not address paired comparisons in this work". Leitner and Cito,
+contrary to blocking by hour: they were "not able to observe any strong indication that would support an impact of
+the time of the day or the day of the week", in public clouds and over "a relatively short period of time"; our
+host's load (standing loops, sessions' suites) is a different process, so blocking is kept as a precaution, not
+dropped on their evidence.
+
+## 10. Step 1, part F (cycle 2) — the store that could measure contention, and the trial option broken alone
+
+Raised after section 9: a trial at three slots (D-trial). Broken on the stores before step 3, in its own commit.
+
+**Can an existing store measure the slowdown instead of a trial?** `data/governance/test_durations.jsonl` (F139 /
+CL-554; 5,521 rows, every pytest controller session's per-file seconds with a timestamp) was joined to the number of
+close runs active at each row's time. Unpaired, a test file's time per test against its own median at no close
+active reads 0.78 with one close active and 0.88 with two: faster under load, which is impossible as a causal
+reading and is the era confounded with it (the rows with no close active are mostly from before the queue began on
+2026-11-06, on older code and other machines' loads). Paired by file and commit, serial runs only, the store holds
+1 group for one-versus-none, 12 for two-versus-one (ratio 0.96, 95% bootstrap 0.77 to 1.19) and 4 for two-versus-none
+(2.90, 1.06 to 18.7): too few to read. **No store on this tree measures the slowdown.** Derived from data,
+2026-11-20, seed 946 for the bootstrap.
+
+**D-trial — raise `CLOSE_SLOTS` to 3 for a bounded, pre-registered period, and measure.** What it would read: the
+same test file at the same commit inside close runs at three concurrent against two, from the durations store that
+every close already writes, plus the queue's own finish rate and the deaths, all compared with the period before.
+Breaks, measured or argued from the record: (a) it spends no extra slot-hours, since the third slot runs real
+queued closes (115 wait), but if the slowdown is large it slows the other two closes for the trial's length; a
+stopping rule must bound that; (b) pairs by file and commit will come only from closes pinned to the same commit at
+once, and the tip moves often (section 1, O2: the tip moved between almost every pair of runs), so the pairs may stay
+few; the trial must read the pairs it gets and say so, not pad them; (c) the load around it varies (standing loops,
+sessions' suites) and the step-2 source on blocking by hour (Leitner and Cito) does not transfer, so the trial runs
+in blocks and keeps its comparison inside them; (d) a two-level trial gives a ratio, not a curve (Gunther), so
+it cannot say what a fourth slot would do; (e) `CLOSE_SLOTS = 2` was chosen by `scripts/mc_cl572_close_queue.py`'s
+pre-registered rule at two gate slots, so the trial re-reads that choice and must name it; no ruling in the
+settled list fixes the slot count. (f) A death during the trial must be read run by run, as section 2 did, to
+separate contention from the hangs already on the record.
+
+## 11. Step 3, cycle 2 — the options refined, and the recommendation
+
+From cycle 1's results (section 7) and cycle 2's steps 1 and 2 (sections 8 to 10). Every option here was broken
+alone on the stores first.
+
+**Refined set offered.**
+- **E = the D-trial.** `CLOSE_SLOTS` is 3 for a bounded, pre-registered period on the real backlog, measured
+  against two, with a stopping rule and a read of each death. Section 10 sets out what it reads and its six breaks.
+- **F = D adopted now**, unmeasured.
+- **G = no change.** The queue stays at two slots; the standing reds are routed as they appear (section 7's C).
+
+**Not offered.** A, D with A and O8, for the reasons in sections 7 and 8; they are re-read after E's figure exists.
+
+**RECOMMENDATION: E.**
+
+**Reason.**
+- **Capacity is the only lever left.** Cycle 1 showed that no queue rule moves the lag on this record without more
+  capacity: A's 15% against D's simulated cut from 77 h to 32 h.
+- **Nobody knows the third slot's real cost.** That cut assumes no slowdown (section 8). The record cannot measure
+  one (90 of 92 runs overlapped another), the durations store cannot either (1, 12 and 4 paired groups, section 10),
+  and no source read gives a two-to-three figure (section 9). The sources say our workload is the contending kind on
+  Windows (Szorc, Dawson, Microsoft).
+- **Why not F:** it would take an unmeasured figure into a route every session's close depends on.
+- **Why not G:** it leaves the backlog growing by about 20 a day (section 0).
+- **Why E:** it buys the missing figure at little cost, because the third slot runs real queued closes, not test
+  jobs. The pre-registration must also bound its harm with a stopping rule and a fixed length.
+
+**What E changes, and what it must not.**
+- **Changes:** the slot count, for the trial period only, then back to two unless the results are adopted.
+- **Adds:** a concurrency tag, the number of runs active, recorded on each `started` row so the analysis can read it.
+- **Must not move:** what a close proves, any verdict, rulings 1116, 1113, 1110 or 990, and the gate-slot count
+  (`gate_slots`, separate from close slots; a third close whose T passes waits for a gate slot as today).
+
+**What the pre-registration must fix before any change:**
+- the trial's length, in closes and in days, whichever comes first;
+- the stopping rule, on deaths and on the other closes' per-phase times;
+- the analysis, as a ratio of mean per-test times with a confidence interval (Kalibera and Jones), paired by file
+  and commit where pairs exist, and otherwise each run's phase time against the same cluster sizes at two slots;
+- the threshold for adopting three. It is a new number and must state its basis.
+
+**Is this an ask?** Yes. It changes the close queue every session uses, and it re-reads the slot count chosen by
+CL-572's pre-registered rule. Provisional **R-CL946-2: run trial E as pre-registered.** It goes to amos-assistant
+with this note once the pre-registration and its analysis gate are committed. This session does not change
+`CLOSE_SLOTS` before the ruling.
+
+## 12. Step 4, cycle 2 — pre-registration of trial E (committed alone, before its analysis gate exists)
+
+**What runs only after R-CL946-2 is ruled yes:** a small build that writes `concurrent` (the number of runs active,
+the new one included) on every `started` row of the close queue; then `CLOSE_SLOTS` set to 3 for the trial period;
+then back to 2 when the trial ends, unless the adoption rule below says 3. Nothing of that is done before the ruling.
+
+**Analysis gate:** `scripts/mc_cl946_slot_trial.py`, committed alone after this section. It reads the queue record,
+the run outputs' phase stamps (CL-878, CL-891) and `data/governance/test_durations.jsonl`, and prints the verdict
+below. Before the trial, it is proved on synthetic worlds only (plants below); those runs are the only results this
+note can carry until the trial has run.
+
+**The trial's length.** The trial runs until 40 runs have started at three concurrent, or for 4 days, whichever comes first.
+- 40 is chosen a priori from Kalibera and Jones's starting count of "say 30" repetitions, plus a margin of 10 for
+  deaths, which run at 0.195 per run on the record.
+- 4 days is derived from data: cycle 1's simulated D finished about 15 to 20 closes a day, so 40 runs take about 2
+  to 3 days; 4 caps a slow trial.
+
+**The comparison period** is the 4 days before the trial starts, at two slots, read from the same stores. The
+trial's runs are compared with that period, never with the whole record, so that era effects (section 10) stay
+small.
+
+**Primary measure:** the verify phase's hours per run (stamped since CL-878).
+- It is the part of a close that every run performs.
+- It is the most stable measure on the record: 0.13 to 1.29 h on the stamped runs.
+- R is the ratio of the mean verify hours at three to the mean at two.
+- R's 95% interval comes from a bootstrap of runs, 10,000 resamples, seed 946. This follows Kalibera and Jones's
+  ratio-of-means form, unpaired, which their paper covers.
+- **Secondary measure, reported but not decisive:** the per-test time ratio from the durations store, paired by file
+  and commit, with the count of pairs stated however few there are.
+
+**THE ADOPTION RULE (a new number; derived, not chosen).** Adopt three slots if and only if both of these hold:
+1. The upper 95% bound of R is below 1.5. Basis: three slots finish more closes than two if and only if 3 / R > 2,
+   that is R < 1.5. Requiring the UPPER bound below 1.5 means the gain is shown, not hoped for.
+2. The trial's deaths per run, excluding `MACHINE_STOP` and the CL-899 command-line death, do not exceed the
+   comparison period's rate by more than its own 95% upper bound (a binomial interval on the comparison runs).
+
+Otherwise the slot count returns to two, and the result is recorded as the measured slowdown.
+
+**THE STOPPING RULE (checked after every 10 trial runs, from the 10th).** Stop and return to two slots if either holds:
+- the LOWER 95% bound of R is above 1.5, which means three is already shown worse than two;
+- the deaths per trial run exceed twice the record's 0.195, i.e. 0.39. The 2x is chosen a priori: a doubled death
+  rate costs more slot-hours than a third slot adds at R = 1.
+
+**Plants that prove the gate before the trial** (synthetic worlds, seeds 946 and 20261120, 1,000 worlds each):
+- RED: worlds with a true R of 1.8 and 40 runs a side, drawn from the stamped verify hours. The gate must read "do not
+  adopt" in at least 95% of them.
+- GREEN twin: worlds with a true R of 1.0. The gate must read "adopt" in at least 80% of them. The 80% is the trial's
+  power, chosen a priori as the conventional figure.
+- RED stop: worlds with a true R of 2.5. The stopping rule must fire by the 20th run in at least 95% of them.
+- **If the GREEN twin's power is below 80% at 40 runs,** the gate prints the run count that reaches it, and the
+  trial's length is restated in a new pre-registration before any ask. It is not quietly lengthened.
+
+## 13. Step 4, cycle 2 — results of the gate's plants (pre-registration 6f9926cb, gate 5260bf91)
+
+One run, `--plants`, seeds 946 and 20261120 (fixed), 1,000 worlds each, every run counted. Its pool was the record's
+12 stamped verify-phase times, read 2026-11-20 ~~~16:30Z~~ *(corrected 2026-11-20 by A13: the run was at about 15:20Z, read from the shell's own `date -u` at 15:37Z just after; the earlier time was a guess)* (0.13 to 1.29 h). **PASS on both seeds.**
+
+| Seed | RED (true R 1.8) adopted | GREEN (true R 1.0) adopted | RED-stop (true R 2.5) stopped by run 20 |
+|---|---|---|---|
+| 946 | 0.0% (needed at most 5%) | 91.1% (needed at least 80%) | 96.8% (needed at least 95%) |
+| 20261120 | 0.0% | 92.4% | 97.3% |
+
+**Reading.** At 40 runs a side, the gate rejects a three-slot setup that slows each run by 1.8x in every world. It
+adopts one that does not slow them in 91 to 92% of worlds. It stops a trial that slows runs by 2.5x by the 20th
+run in about 97% of worlds. The trial's pre-registered length therefore stands, and no restatement is needed.
+
+**Limits, stated.**
+1. The worlds are drawn from only 12 stamped verify times, a small pool (step 14's small-N item). The trial's own
+   comparison period will hold its own runs, and the gate's power on those runs is not this figure.
+2. Deaths were drawn at the same rate in both arms. So the plants test the slowdown rule, and the death rule only
+   for false alarms.
+3. These are synthetic worlds. The trial itself has not run, and it runs only after R-CL946-2 is ruled.
+
+**Agreement (cycle 2):**
+- **Where all three legs agree:** the only lever left is capacity, and its cost on this machine is unknown. Our stores
+  cannot measure it (sections 8 and 10). The sources give no 2-to-3 figure, and say our workload is the contending
+  kind (section 9). The simulation's 77 h to 32 h is an upper bound (section 7).
+- **Where they disagree:** the SafeRevert literature points to separating culprit finding from the verdict. Our
+  record makes that worth little at two saturated slots.
+- **The measured trial is how the disagreement gets settled,** and the gate that will judge it is proved.
+
+## 14. Trial E — running log (observations during the trial; not a step, and no rule changed)
+
+**2026-11-22T20:10Z (A13), read by `research/measure_cl946_trial.py` and the live record:**
+- **Progress:** 13 runs started three-wide, 7 of them timed. The comparison side has 14 timed runs.
+- **Deaths:** 3 in the trial and 4 in the comparison. The trial's 3 in 13 is 0.23 per run, below the 0.39 stop.
+- **R = 4.83, with a 95% interval of 1.07 to 20.98.** The stopping rule is checked from the 10th timed run, so it has
+  not been read yet. Its lower bound would not fire at 1.07 even if read.
+
+**OBSERVED HARM NOT IN THE PRE-REGISTRATION: the trial takes the nightly promotion's gate slots.** Reported by
+amos-assistant from `data/governance/promotion_runs/2026-11-22.log` (20:00Z). Tonight's promotion attempt (pid 64864,
+started ~04:00Z on 11-22) is past 16 h, waiting "for one of 4 slots". All four slots are held by two pids: 5388
+(`mc_f102_averaged_trading.py`, `mc_f12_station.py`) and 69496 (`mc_f100_vault_readers.py`, `mc_cl460_label_drift.py`).
+- **Who holds the slots:** the queue record shows both are trial closes started three-wide. F180-228 (pid 5388)
+  started 2026-11-22T05:54:57Z, `concurrent: 3`. F38-226 (pid 69496) started 18:36:28Z, `concurrent: 3`. Both
+  processes are alive.
+- **What section 11 assumed:** a third close whose T passes waits for a gate slot as today, and on the record G almost
+  never ran.
+- **Why that was wrong here:** two closes passed T and each holds two gate slots. That starves the promotion, which
+  shares the same four slots. The cost lands on the nightly, the one full-suite proof (ruling 1079), and no stopping
+  rule reads it.
+- **What this does to R:** the promotion's own gates and the closes ran beside each other since about 04:00Z. So the
+  load around the trial's runs today includes a promotion the comparison period may not have had, and R's high point
+  reading is not cleanly the third slot's cost. The verdict must say so.
+
+**What is done about it now: nothing to the trial.** amos-assistant: "Don't change the trial before its own end", and
+the pre-registered rules stand. This observation is recorded for the verdict and for Hussain's review of R-CL946-2.
+The verdict will state the slot-hours the promotion waited during the trial, read from its logs.
+
+## 15. Step 4, cycle 2 — trial E results (pre-registration 6f9926cb, gate 5260bf91, build b6ee4c6c): STOPPED, two slots stand
+
+**The pre-registered act, done.** The trial ran three-wide from 2026-11-20T15:59:05Z.
+- **The reading:** `research/measure_cl946_trial.py` (the gate's rules, unchanged) at 2026-11-24 ~10:47Z read 17
+  three-wide starts and 11 timed runs, against 14 timed comparison runs (38 comparison runs in all, from 11-16T15:59Z).
+- **The stopping rule fired at the 10-run checkpoint:** R = 7.52, 95% interval 2.34 to 29.42. The lower bound is above
+  1.5.
+- **Deaths:** 3 of 17 trial runs against 4 of 38 comparison runs, within the death rule.
+- **The stop:** A13 ran `tools/close_queue.py trial-stop` at 2026-11-24T10:47:31Z, and the runner returned to two
+  slots. *(Dated correction, 2026-11-24 by A13: the stop row's own text says "read ~10:55Z". The shell's `date -u`
+  read 10:47:32Z just after it, so ~10:55Z was a guessed time. The row is append-only and stays as written.)*
+- **Verdict by the adoption rule:** do not adopt; two slots stand.
+
+**WHAT R MEASURED — and it is not the third slot's cost.** Read by splitting each timed run's verify phase into T and
+G (the CL-891 stamps):
+- **7 of the 11 trial runs passed T and ran G inside their verify phase,** for 7.4 to 39.5 h of G each (5 CLOSED and
+  2 NOT_CLOSED).
+- **Only 1 of the 14 comparison runs reached G** (one CLOSED, 15.3 h of verify).
+- **So R compares mostly-G runs against mostly-T runs.** It measures the change in how many closes reached their
+  gates, while three closes and the nightly promotion shared four gate slots (section 14). It does not measure how
+  much a third concurrent close slows a close.
+- **T alone, the part every close runs:** the trial's median is 0.33 h (n 11, 0.11 to 0.78 h). The comparison's T was
+  stamped on only 1 run (0.58 h), because T was first stamped apart from G by CL-891 on 2026-11-20, so no T ratio can
+  be read.
+- **The pre-registration's error, named:** section 12 called the verify phase "the part of a close that every run
+  performs". That is true of verify, and false of its length, which includes G whenever T passes. The skipped check
+  was step 14's "small N per cell" and outcome mix: the comparison's outcome mix was never compared with the trial's.
+  **The rule is not changed after the fact.** The stop stands as registered, and this paragraph says what its figure
+  means.
+
+**What the trial did show (derived from data, `data/governance/close_queue.jsonl` and `data/governance/promotion_acts.jsonl`
+(evidence@8d753b66c899), and the promotion logs under `data/governance/promotion_runs/`, which are not a snapshot store):**
+- **Three closes that pass T hold the gate slots.** Tonight's promotion waited for a slot: 51 waits logged on 11-22
+  over an 18.2 h run, and 65 on 11-23 over 16.6 h. The 11-21 log has none. Close runs active averaged 3.0 through
+  every one of those windows.
+- **The promotion's own verdict moved on unchanged code.** Seq 15 (11-21) and seq 16 (11-22) ran the same commit and
+  tree, be4a4175 and aeece20b, and read 58 and 69 new failures. Seq 17 (11-23), on 2b0dafe9, which is be4a4175 plus
+  one research note (checked: one commit, one file), read 105. amos-assistant reports 56 stable across all three.
+- **The record cannot say the trial caused that rise.** All three promotions ran inside the trial, at three closes
+  active, so none is a control. The rise tracks the slot waits (0, 51, 65) across three nights. That is consistent
+  with contention, but it is three points with no comparison night, and it proves nothing.
+
+**The finding (R3).**
+- **The trial answered "may we adopt three slots?": no.** Three-wide closes starve the gate slots the nightly
+  promotion needs, and the promotion's verdict moved on unchanged code while they ran.
+- **It did NOT answer "how much does a third close slow a close?".** Its measure mixed in G. A future trial must
+  measure T (or a fixed selection) on both sides, and must count gate-slot waits as a harm with its own stopping rule.
+- **CL-946's gap stays open:** the service rate is below the arrival rate. Capacity at the close layer contends at the
+  gate layer.
+
+## Sources
+
+| Grade | Source | Used for |
+|---|---|---|
+| D | `data/governance/close_queue.jsonl` read by `research/measure_cl946_close_backlog.py`, 2026-11-20 | every figure in sections 0 and 1 |
+| D | `tools/close_phases.py --since 2026-11-10 --json` (F237 / CL-891) | the verify and red-cause split of the stamped runs |
+| D | `research/R-CL878-close-localisation-cost.md`, Results (F233, addendum 1353) | localisation 25 to 45% of long closes, before stamps |
+| D | `scripts/mc_cl946_verdict_first.py`, runs of 2026-11-20 (seeds 946, 20261120, 2026112015) | section 7 |
+| A | the eight sources graded in section 3 (Step 2) | sections 3 and 7 |
+| A | the nine sources graded in section 9 (cycle 2, Step 2) | sections 9, 11 and 12 |
+| D | `scripts/mc_cl946_slot_trial.py --plants`, 2026-11-20 (seeds 946, 20261120) | section 13 |
+| D | trial E, `research/measure_cl946_trial.py` 2026-11-24, the queue record and `data/governance/promotion_runs/` | section 15 |
+
+**Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py
+
+**Agreement:** see section 7 (cycle 1) and section 13 (cycle 2), the results.

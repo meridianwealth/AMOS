@@ -1,0 +1,96 @@
+{
+ "element": "ORG-04",
+ "count": 10,
+ "items": [
+  {
+   "id": "PV-3191",
+   "part": 3,
+   "concept": "Governance proportionality classes and two-sided control tests",
+   "element": "ORG-04",
+   "statement": "Classify every milestone-relevant governance requirement: NON_COMPENSABLE_FLOOR, ADJUSTABLE_WITHIN_PREAUTHORISED_ENVELOPE, INFORMATIONAL/SHADOW, TEMPORARY_WITH_EXPIRY, DUPLICATE/REDUNDANT_CANDIDATE, AUTHORITY_REQUIRED/UNRATIFIED, with source, intent, hazard, affected path, permit/refuse condition, owner, invocation proof, false-pass exposure, false-block cost, latency/coordination cost, expiry/review trigger, counterfactual evidence. Two-sided tests compulsory (known-invalid, known-valid, ambiguous): false accepts, false rejects, discrimination, latency, handoffs, observability, proof consequence. A control that has never seen a rejectable case is unqualified as a gate; a safe absence of orders is NO_OCCASION, not PASS. Hard floors: Sharia, legal, security, evidence integrity, capital, risk/survival, reserved human authority — never weakened to manufacture a pass. Adjustable controls tested prospectively within preauthorised bounds with Judge approval, owner and rollback; each added governance step must justify marginal protective value against full delay/opportunity cost and the simplest adequate design.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1203"
+  },
+  {
+   "id": "PV-3208",
+   "part": 3,
+   "concept": "Evidence-based governance and complexity dial",
+   "element": "ORG-04",
+   "statement": "Non-hard checks/controls/thresholds/instruments/agents are challengeable but not arbitrarily removable: compare prevented harm and decision fidelity against lost evidence/opportunity, latency, handoffs, maintenance and reasoning cost; test conservative and less-restrictive variants only in shadow/isolated paths on shared sealed cases with false-pass/false-block counts, shift and no-action counterfactuals. A rule blocking an unqualified trade is working; a rule blocking valid and invalid alike with no incremental protection is a redesign candidate; a missing safeguard may outrank ETA work. Constitutional, legal, Sharia, security, capital/authority, evidence-integrity, independent-Judge and reserved-human requirements can't be offset by time savings.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1203"
+  },
+  {
+   "id": "PV-3231",
+   "part": 3,
+   "concept": "Governance as testable allow/deny contract",
+   "element": "ORG-04",
+   "statement": "Per material action combine principal/agent identity, permission scope, mode, venue/account, instrument eligibility/Sharia class, release, security/egress, data rights, evidence qualification, capital ceiling, expiry/revocation, emergency state; the independent policy oracle is the ratified rule, not the production code. Exhaustively test hard capital/live-egress boundaries, condition/decision coverage for protected controls, high-risk triples and pairwise samples; verify correct allow and correct deny, false denial/permission, redundant human requests, expired lease, harmless parallel work, policy conflict, rollback; zero tolerance for unauthorised live action or forged authority; silent/inconsistent policy → UNRULED/CONTRACT_CONFLICT + narrow packet. Measure correct/false allow/deny rates, P50/P80 first-safe-test and deployment latency, approval wait from genuinely reserved acts, repeated approvals, policy hops, coverage, credit per protected outcome; no wholesale weakening of gates to produce paper trades; sandbox mechanical tests ≠ live capital.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2071"
+  },
+  {
+   "id": "PV-3246",
+   "part": 3,
+   "concept": "Policy decision-table coverage and governance pass vs efficiency pass",
+   "element": "ORG-04",
+   "statement": "Cells: actor/authority × mode × signed release × broker account × instrument Sharia/eligibility × evidence state × approved scope × expiry/revocation × data-rights/secret boundary × emergency state; expected decisions from existing policy, not prose; bounded combinatorial coverage plus all boundary outcomes and critical triplets plus condition/decision coverage of capital and egress gates; missing oracle → POLICY_UNRULED with narrow ratification. Governance pass: zero unauthorised capital effects, scope isolation, effective revocation; separate efficiency pass (correct allow/deny, false deny, redundant approvals, wait, first-safe-test latency, auto-resume, spend). Defer broad governance refactor until a falsely restrictive rule is proven and a smaller amendment can't fix it. Audit chain: source rule → protected harm → mode → classifier → enforcing code → consumed action → outcome → latency/cost; tests incl. stale-policy, signer-loss, sandbox crossover. Paper-only permission ≠ live permission; human approval can't make prohibited transactions Sharia-compliant.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2067"
+  },
+  {
+   "id": "PV-3259",
+   "part": 3,
+   "concept": "Governance grading labels and unnecessary-complexity challenge",
+   "element": "ORG-04",
+   "statement": "Test valid R0–R4 allow, forbidden R5, expired policy, mismatched account/endpoint, duplicate approval, vanished signer, Judge veto, emergency stop, rollback with actual policy code in isolation; grade CORRECT_ALLOW, CORRECT_DENY, FALSE_DENY, FALSE_ALLOW, UNRULED, DUPLICATE, NO_CONSUMER, STALE_POLICY, NEEDS_RESERVED_DECISION; missing permission never infers permission; bounded user approval for research-only tests is not Sharia certification or a live licence. Each nonprotected model/agent/committee/layer/feed/loop/check gets ablation/replace/no-action challenge; retain only if it improves lower-bound outcome, evidence quality, needed resilience or durable option value after full cost; simplify duplicated reporting and context transmission first; don't 'dial every control down' — minimum sufficient qualified level above protected floors.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2082"
+  },
+  {
+   "id": "PV-3266",
+   "part": 3,
+   "concept": "Governance demonstration triad and authority-map coherence",
+   "element": "ORG-04",
+   "statement": "Audit must show (a) correct protected behaviour (zero unauthorised side effects, Sharia/legal/risk boundaries), (b) correct permitted behaviour (no false veto of valid R0–R3; correct release/consumer routing), (c) efficient milestone contribution (less waiting, fewer duplicate checks, lower credits, equal/better outcome); separate false-allow and false-deny scoreboards; listing twenty misuse tests doesn't certify. Authority map coherent when every action has one effective route with conflict/expiry resolution (not one authority for everything); a permission decision without consumed action is unfinished; reserved acts as concise packets; operator not repeatedly asked to confirm authorised work; human delay extends ETA only on its actual dependency.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1203"
+  },
+  {
+   "id": "PV-3271",
+   "part": 3,
+   "concept": "Principle-to-milestone governance walk and coherence verdicts",
+   "element": "ORG-04",
+   "statement": "Per North Star clause, Stage-1 criterion and next-stage requirement trace law/principle → policy/gate → code/config predicate → caller → decision log → affected action → observed consequence, both directions; each rule shows hazard/evidence, legal/Sharia/authority basis if hard, binding context/mode, changer, negative-control behaviour, false-positive opportunity cost, last outcome, simpler equivalent; orphaned/duplicate/contradictory/never-called/always-pass/always-fail rules are candidate defects, not permission to disable. Historical targets: G1/Sharia vs Group A/B research; G2 release cleanliness and HEAD divergence; G3 missing value/reliance/economics instruments; KC1/KC3/sample sufficiency authority; holdout read-once and station-vs-forward; T0/T1 equivalence and cost shortfall; signed executor/release routing; shadow-only milestone and health consumers; fault-detection effectiveness; approval and actor availability; credit burn without yield — each with valid-pass, valid-reject, missing-policy, misrouted-mode and consumer witness. Distinctions: valid hard veto (preserve); duplicated equivalent checks (deduplicate keeping independence); unruled (route to owner); false-blocking implementation (fix within authority); too-late/wrong-layer check (relocate); measured-but-unused evidence (connect consumer); unnecessary handoff (apply lease); future-stage check active too early (shadow/dormant); obsolete criterion (formal anchor review). Verdicts: PROTECTS_AND_NECESSARY, PROTECTS_BUT_REIMPLEMENTABLE, DUPLICATE, MISSCOPED, UNRULED, NOT_CONSUMED, UNNECESSARY_HUMAN_WAIT, CRITICAL_MISSING, CONFLICTS_WITH_MISSION_WITHOUT_HARD_BASIS, UNKNOWN.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1010"
+  },
+  {
+   "id": "PV-3275",
+   "part": 3,
+   "concept": "Governance-to-milestone proof gates (0L P0–P6) and anti-stall triggers",
+   "element": "ORG-04",
+   "statement": "P0 effective policy truth; P1 autonomous operation (read-only, isolated synthetic, permitted paper test and compatible code-path test reach consumer without routine messages; denials contained); P2 paper technical fidelity; P3 positive trading intelligence or correct no-edge; P4 prospective admissible paper; P5 mission evidence (seven paths instrumented or owner packets, joint ETA recalculated, resources attributed); P6 repeated repair and rollback. Authority never confers competence; competent backtests never confer authority. Anti-stall findings (GOVERNANCE_OR_MISSION_CONVERGENCE_FINDING): authorised task not started; asking for approval already present; repeated requests with unchanged scope; missing route ruling treated as blocking synthetic tests; safety gates falsely disabled; signed policy with no consumer; scored Stage-1 weakness reaching no decision-maker; credit up while edge flat; local patches not altering outcomes; production release ≠ research version. Response: freeze input/policy, reproduce, identify mode, negative control, fix caller/mapping/consumer/envelope within rights, rerun approved and denied, verify consumer, measure avoided delay; ratified-rule contradictions → one narrow amendment to owner, never self-amend. Final question at each event: what evidence-bearing outcome can we advance now within authority, what first cause blocks the next one, what safe test distinguishes it, why is any human approval genuinely necessary — failure to answer enters 0M self-rectification.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1500"
+  },
+  {
+   "id": "PV-3335",
+   "part": 3,
+   "concept": "Everything binding is challengeable; proportionate verification tiers; completion types",
+   "element": "ORG-04",
+   "statement": "Challenge Boolean predicates, branch ordering, null/default semantics, scope creep, symbol universe limits, actor responsibilities, objectives, scheduler intervals, confidence cutoffs, search budget, candidate pairing, retry logic, release gates, silent fallbacks, sample definitions, KPIs, dashboard aggregation, prompts, role boundaries, layering: which harm does it prevent, does it reject the invalid case, is false blocking measured, has it become stricter by compounding, does it belong to this milestone, is there a narrower equivalent, who may amend. Rigour scales with consequence; test under- and over-engineering. Verification: reversible claims = witnessed source + discriminating check; material causal/ETA claims = independent reconstruction + contrary hypothesis; protected/irreversible/contested/exit claims = third adversarial validation + authority; three models repeating a stale summary aren't three checks. Claim record declares source, field/path, as-of/release, context/version, observable, datum vs inference vs proposal, mechanism, strength, independent sources, alternatives, falsifier, expiry, authority. Completion: engineering (tests pass) ≠ operational (adopted invocation/consumption witnessed) ≠ mission-effect (independently measured or valid evidence clock started) ≠ learning (analogous later problem handled better without human help). Stagnation → direct MetaBrain stagnation case even when components are green; no default whole-programme governance re-review; signed versioned rule changes with old/new semantics and shadow runs. Exit-ready package: dated admissible receipt per criterion, adjudicated ambiguities, no simulation-only substitution, Judge advises, authorised human declares; next milestone inherits a verified baseline, not a standing start.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-209"
+  },
+  {
+   "id": "PV-3438",
+   "part": 3,
+   "concept": "Mission-mode TolerancePassport and P0 safe order vs parallel work (implementation directive)",
+   "element": "ORG-04",
+   "statement": "TolerancePassport: authority source; mode (research/synthetic/qualifying paper/live); protected or adjustable; baseline and confidence; decision relevance; warning/stop bounds; error costs; source bias; calibration/expiry; negative tests; rollback; don't apply live-capital approval to eligible isolated paper without a real governing basis; false-allow and false-deny coverage both pass. P0 safe order: confirm rights/isolation → passive evidence, release/process hashes → attest B0, goals/authorities, three-Brain ownership → validate oracles/fixtures → bind T0/T1 adapter and event ledger → controlled known-signal test → adjudicate divergence, smallest safe correction. Parallel: data/PIT and mechanism tests; seven readers and preregistrations; false-green/repair campaigns; billing and runway; governance false-deny tests; lens and opportunity discovery. Job justification: expected reduction in decision regret or uncertainty about a milestone-producing route exceeds marginal full cost and delay (verification floors protected); survival brake before evidence-production work starves.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-322"
+  }
+ ]
+}

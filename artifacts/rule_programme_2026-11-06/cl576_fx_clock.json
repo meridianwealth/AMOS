@@ -1,0 +1,158 @@
+{
+ "names": 30,
+ "per_name": {
+  "AUDCAD.FOREX": {
+   "ALIGNED": 20,
+   "OFFSET": 4,
+   "UNMEASURED": 124
+  },
+  "AUDCHF.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 124
+  },
+  "AUDEUR.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 106,
+   "UNRELATED": 18
+  },
+  "AUDGBP.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 124
+  },
+  "AUDJPY.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 105,
+   "UNRELATED": 19
+  },
+  "AUDMXN.FOREX": {
+   "MIXED": 1,
+   "OFFSET": 23,
+   "UNMEASURED": 82,
+   "UNRELATED": 2
+  },
+  "AUDNOK.FOREX": {
+   "ALIGNED": 18,
+   "MIXED": 2,
+   "OFFSET": 4,
+   "UNMEASURED": 124
+  },
+  "AUDNZD.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 120,
+   "UNRELATED": 4
+  },
+  "AUDSEK.FOREX": {
+   "OFFSET": 22,
+   "UNMEASURED": 84,
+   "UNRELATED": 2
+  },
+  "AUDSGD.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 124
+  },
+  "AUDUSD.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 124
+  },
+  "AUDZAR.FOREX": {
+   "MIXED": 8,
+   "OFFSET": 15,
+   "UNMEASURED": 82,
+   "UNRELATED": 3
+  },
+  "CADAUD.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 124
+  },
+  "CADCHF.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 124
+  },
+  "CADEUR.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 102,
+   "UNRELATED": 22
+  },
+  "CADGBP.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 124
+  },
+  "CADJPY.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 100,
+   "UNRELATED": 24
+  },
+  "CADMXN.FOREX": {
+   "MIXED": 4,
+   "OFFSET": 20,
+   "UNMEASURED": 84
+  },
+  "CADNOK.FOREX": {
+   "ALIGNED": 18,
+   "MIXED": 2,
+   "OFFSET": 4,
+   "UNMEASURED": 124
+  },
+  "CADNZD.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 124
+  },
+  "CADSEK.FOREX": {
+   "MIXED": 1,
+   "OFFSET": 23,
+   "UNMEASURED": 84
+  },
+  "CADSGD.FOREX": {
+   "MIXED": 1,
+   "OFFSET": 23,
+   "UNMEASURED": 84
+  },
+  "CADUSD.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 124
+  },
+  "CADZAR.FOREX": {
+   "MIXED": 2,
+   "OFFSET": 22,
+   "UNMEASURED": 82,
+   "UNRELATED": 2
+  },
+  "CHFAUD.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 124
+  },
+  "CHFCAD.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 124
+  },
+  "CHFEUR.FOREX": {
+   "ALIGNED": 18,
+   "MIXED": 4,
+   "OFFSET": 2,
+   "UNMEASURED": 89,
+   "UNRELATED": 35
+  },
+  "CHFGBP.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 124
+  },
+  "CHFJPY.FOREX": {
+   "ALIGNED": 24,
+   "UNMEASURED": 97,
+   "UNRELATED": 27
+  },
+  "CHFMXN.FOREX": {
+   "MIXED": 2,
+   "OFFSET": 22,
+   "UNMEASURED": 64,
+   "UNRELATED": 5
+  }
+ },
+ "quarters_by_verdict": {
+  "ALIGNED": 506,
+  "MIXED": 27,
+  "OFFSET": 184,
+  "UNMEASURED": 3225,
+  "UNRELATED": 163
+ }
+}

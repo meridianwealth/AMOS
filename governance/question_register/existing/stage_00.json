@@ -1,0 +1,25 @@
+{
+ "group": "stage_00",
+ "count": 1,
+ "questions": [
+  {
+   "id": "CQ-000",
+   "source": "Part 1",
+   "family": "00 Master",
+   "text": "What is the first verified broken transition from real market observation → predeclared paper decision → defensible execution → independent net evidence → accepted current milestone, and what is the smallest lawful, qualified action that moves it?",
+   "required_answer_form": "Transition ID + evidence receipt + one action, or UNKNOWN_SOURCE",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09",
+   "part2_extension": null,
+   "part2_variant_example": "The system must answer at every material checkpoint: What is the CURRENT verifiable reality?",
+   "part2_variants_merged": 4
+  }
+ ]
+}

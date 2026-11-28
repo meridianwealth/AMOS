@@ -1,0 +1,1567 @@
+{
+ "R24": {
+  "green": [
+   "drop + wald (the build) reproduces F87's first-cycle rule-E power band on the fixed seeds, and the decision rules of note 0.5 are applied as written"
+  ],
+  "red": [
+   "stacked: every raise opens an arm, re-opening D7 3.2 (2)'s cooldown -> RED if it breaks the ratchet band or doubles arms with no gain (P3)",
+   "calm_keeps_all: every no-variance window KEPT in either direction -> RED wherever one lies against the prediction; SILENT recorded as the worlds' limit"
+  ],
+  "same_path": "every policy reads the identical world, the identical cached labels and rule E's identical proposal at each look",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the run day's ordinal (2026-11-13 -> 739933)"
+  }
+ },
+ "checks_ok": true,
+ "constants": {
+  "C": 3767,
+  "D": 1008,
+  "W": 3767,
+  "kinds": {
+   "deep": [
+    [
+     0,
+     -0.0006
+    ]
+   ],
+   "material": [
+    [
+     0,
+     -0.0002
+    ]
+   ],
+   "reverting": [
+    [
+     0,
+     0.0
+    ],
+    [
+     2300,
+     -0.0004
+    ],
+    [
+     6067,
+     0.0004
+    ],
+    [
+     9834,
+     0.0
+    ]
+   ],
+   "stale": [
+    [
+     0,
+     -0.0004
+    ],
+    [
+     2300,
+     0.0
+    ]
+   ],
+   "unchanged": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  "operating": 15320,
+  "ratchet_band": 0.08082207001484489,
+  "sweep": 21
+ },
+ "decision": {
+  "R-F87-3": {
+   "candidates": {
+    "queue_first": {
+     "beats_drop": false,
+     "ratchet_ok": false
+    },
+    "queue_last": {
+     "beats_drop": false,
+     "ratchet_ok": false
+    }
+   },
+   "chosen": "drop",
+   "why": "drop stands: no queue met note 0.5 on every seed"
+  },
+  "R-F87-4": {
+   "calm_windows_total": 0,
+   "chosen": "wald",
+   "why": "no all-calm window on any seed or kind: the gap is MEASURED-RARE on these worlds; wald stands"
+  }
+ },
+ "per_seed": {
+  "11": {
+   "deep": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.44
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 1.86,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.595,
+     "first_kept_toward": 0.995,
+     "kept_toward_any": 0.995,
+     "latency_toward_median": 5300,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 1.86,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.595,
+     "first_kept_toward": 0.995,
+     "kept_toward_any": 0.995,
+     "latency_toward_median": 5300,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 1.86,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.595,
+     "first_kept_toward": 0.995,
+     "kept_toward_any": 0.995,
+     "latency_toward_median": 5300,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 2.18,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.835,
+     "first_kept_toward": 0.995,
+     "kept_toward_any": 0.995,
+     "latency_toward_median": 5300,
+     "ratchet": 0.0,
+     "stale_opens_mean": 1.0,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 2.18,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.835,
+     "first_kept_toward": 0.995,
+     "kept_toward_any": 0.995,
+     "latency_toward_median": 5300,
+     "ratchet": 0.0,
+     "stale_opens_mean": 1.0,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 95.85,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 73.575,
+     "first_kept_toward": 0.995,
+     "kept_toward_any": 0.995,
+     "latency_toward_median": 5300,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   },
+   "material": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.59
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 2.095,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.99,
+     "first_kept_toward": 0.88,
+     "kept_toward_any": 0.985,
+     "latency_toward_median": 4208,
+     "ratchet": 0.15,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 2.095,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.99,
+     "first_kept_toward": 0.88,
+     "kept_toward_any": 0.985,
+     "latency_toward_median": 4208,
+     "ratchet": 0.15,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 2.095,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.99,
+     "first_kept_toward": 0.88,
+     "kept_toward_any": 0.985,
+     "latency_toward_median": 4208,
+     "ratchet": 0.15,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 2.445,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 2.0,
+     "first_kept_toward": 0.88,
+     "kept_toward_any": 0.91,
+     "latency_toward_median": 4187.0,
+     "ratchet": 0.125,
+     "stale_opens_mean": 0.89,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 2.445,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 2.0,
+     "first_kept_toward": 0.88,
+     "kept_toward_any": 0.97,
+     "latency_toward_median": 4208.0,
+     "ratchet": 0.15,
+     "stale_opens_mean": 0.89,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 303.385,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 225.985,
+     "first_kept_toward": 0.88,
+     "kept_toward_any": 0.995,
+     "latency_toward_median": 4187,
+     "ratchet": 0.32,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   },
+   "reverting": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.7
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 1.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.425,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 1.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.425,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 1.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.425,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 2.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.995,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.425,
+     "stale_opens_mean": 1.0,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 2.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.995,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.425,
+     "stale_opens_mean": 1.0,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 109.425,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 109.425,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.58,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   },
+   "stale": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.7
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 1.325,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.265,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.035,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 1.325,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.265,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.035,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 1.325,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.265,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.035,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 2.215,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.985,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.035,
+     "stale_opens_mean": 1.18,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 2.215,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.985,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.035,
+     "stale_opens_mean": 1.18,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 41.425,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 40.49,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.035,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   },
+   "unchanged": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.7
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 0.01,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 0.01,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 0.01,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 0.01,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 0.01,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 0.01,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 0.02,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 0.02,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.01,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 0.02,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 0.02,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.01,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 0.025,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 0.025,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   }
+  },
+  "7": {
+   "deep": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.44
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 1.86,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.555,
+     "first_kept_toward": 0.99,
+     "kept_toward_any": 0.99,
+     "latency_toward_median": 4974.5,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 1.86,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.555,
+     "first_kept_toward": 0.99,
+     "kept_toward_any": 0.99,
+     "latency_toward_median": 4974.5,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 1.86,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.555,
+     "first_kept_toward": 0.99,
+     "kept_toward_any": 0.99,
+     "latency_toward_median": 4974.5,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 2.165,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.8,
+     "first_kept_toward": 0.99,
+     "kept_toward_any": 0.99,
+     "latency_toward_median": 4974.5,
+     "ratchet": 0.0,
+     "stale_opens_mean": 1.005,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 2.165,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.8,
+     "first_kept_toward": 0.99,
+     "kept_toward_any": 0.99,
+     "latency_toward_median": 4974.5,
+     "ratchet": 0.0,
+     "stale_opens_mean": 1.005,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 95.185,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 73.54,
+     "first_kept_toward": 0.99,
+     "kept_toward_any": 0.99,
+     "latency_toward_median": 4974.5,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   },
+   "material": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.6
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 2.11,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 2.0,
+     "first_kept_toward": 0.895,
+     "kept_toward_any": 0.98,
+     "latency_toward_median": 4302.5,
+     "ratchet": 0.165,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 2.11,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 2.0,
+     "first_kept_toward": 0.895,
+     "kept_toward_any": 0.98,
+     "latency_toward_median": 4302.5,
+     "ratchet": 0.165,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 2.11,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 2.0,
+     "first_kept_toward": 0.895,
+     "kept_toward_any": 0.98,
+     "latency_toward_median": 4302.5,
+     "ratchet": 0.165,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 2.455,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 2.0,
+     "first_kept_toward": 0.895,
+     "kept_toward_any": 0.9,
+     "latency_toward_median": 4208.0,
+     "ratchet": 0.11,
+     "stale_opens_mean": 0.9,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 2.455,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 2.0,
+     "first_kept_toward": 0.895,
+     "kept_toward_any": 0.96,
+     "latency_toward_median": 4292.0,
+     "ratchet": 0.18,
+     "stale_opens_mean": 0.9,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 305.775,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 230.255,
+     "first_kept_toward": 0.895,
+     "kept_toward_any": 1.0,
+     "latency_toward_median": 4187.0,
+     "ratchet": 0.365,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   },
+   "reverting": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.7
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 1.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.505,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 1.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.505,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 1.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.505,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 2.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.99,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.505,
+     "stale_opens_mean": 1.0,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 2.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.99,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.505,
+     "stale_opens_mean": 1.0,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 111.61,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 111.61,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.65,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   },
+   "stale": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.7
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 1.33,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.275,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.03,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 1.33,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.275,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.03,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 1.33,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.275,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.03,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 2.21,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.97,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.03,
+     "stale_opens_mean": 1.2,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 2.21,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.97,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.03,
+     "stale_opens_mean": 1.2,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 39.47,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 38.545,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.03,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   },
+   "unchanged": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.7
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 0.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": null,
+     "calm_windows": 0,
+     "decisions_mean": 0.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 0.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": null,
+     "calm_windows": 0,
+     "decisions_mean": 0.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 0.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": null,
+     "calm_windows": 0,
+     "decisions_mean": 0.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 0.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": null,
+     "calm_windows": 0,
+     "decisions_mean": 0.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 0.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": null,
+     "calm_windows": 0,
+     "decisions_mean": 0.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 0.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": null,
+     "calm_windows": 0,
+     "decisions_mean": 0.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   }
+  },
+  "739933": {
+   "deep": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.44
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 1.875,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.525,
+     "first_kept_toward": 0.985,
+     "kept_toward_any": 0.985,
+     "latency_toward_median": 5069,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 1.875,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.525,
+     "first_kept_toward": 0.985,
+     "kept_toward_any": 0.985,
+     "latency_toward_median": 5069,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 1.875,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.525,
+     "first_kept_toward": 0.985,
+     "kept_toward_any": 0.985,
+     "latency_toward_median": 5069,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 2.225,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.83,
+     "first_kept_toward": 0.985,
+     "kept_toward_any": 0.985,
+     "latency_toward_median": 5069,
+     "ratchet": 0.0,
+     "stale_opens_mean": 1.105,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 2.225,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.83,
+     "first_kept_toward": 0.985,
+     "kept_toward_any": 0.985,
+     "latency_toward_median": 5069,
+     "ratchet": 0.0,
+     "stale_opens_mean": 1.105,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 96.09,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 73.57,
+     "first_kept_toward": 0.985,
+     "kept_toward_any": 0.985,
+     "latency_toward_median": 5069,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   },
+   "material": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.6
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 2.18,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 2.0,
+     "first_kept_toward": 0.92,
+     "kept_toward_any": 0.975,
+     "latency_toward_median": 4082,
+     "ratchet": 0.135,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 2.18,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 2.0,
+     "first_kept_toward": 0.92,
+     "kept_toward_any": 0.975,
+     "latency_toward_median": 4082,
+     "ratchet": 0.135,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 2.18,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 2.0,
+     "first_kept_toward": 0.92,
+     "kept_toward_any": 0.975,
+     "latency_toward_median": 4082,
+     "ratchet": 0.135,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 2.475,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 2.0,
+     "first_kept_toward": 0.92,
+     "kept_toward_any": 0.95,
+     "latency_toward_median": 4061.0,
+     "ratchet": 0.09,
+     "stale_opens_mean": 0.875,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 2.475,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 2.0,
+     "first_kept_toward": 0.92,
+     "kept_toward_any": 0.975,
+     "latency_toward_median": 4082,
+     "ratchet": 0.155,
+     "stale_opens_mean": 0.875,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 311.455,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 233.61,
+     "first_kept_toward": 0.92,
+     "kept_toward_any": 0.995,
+     "latency_toward_median": 4061,
+     "ratchet": 0.32,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   },
+   "reverting": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.7
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 1.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.46,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 1.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.46,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 1.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.0,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.46,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 2.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.995,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.46,
+     "stale_opens_mean": 1.0,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 2.0,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.995,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.46,
+     "stale_opens_mean": 1.0,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 112.18,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 112.18,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.62,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   },
+   "stale": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.7
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 1.315,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.26,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.06,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 1.315,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.26,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.06,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 1.315,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.26,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.06,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 2.24,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.98,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.06,
+     "stale_opens_mean": 1.24,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 2.24,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 1.98,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.06,
+     "stale_opens_mean": 1.24,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 43.92,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 43.135,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.06,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   },
+   "unchanged": {
+    "_world": {
+     "checks_ok": true,
+     "truth_q_median": 0.7
+    },
+    "drop+calm_keeps_all": {
+     "arms_mean": 0.02,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 0.02,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+exact": {
+     "arms_mean": 0.02,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 0.02,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "drop+wald": {
+     "arms_mean": 0.02,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 0.02,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    },
+    "queue_first+wald": {
+     "arms_mean": 0.04,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 0.04,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.02,
+     "worlds": 200
+    },
+    "queue_last+wald": {
+     "arms_mean": 0.04,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 0.04,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.02,
+     "worlds": 200
+    },
+    "stacked+wald": {
+     "arms_mean": 0.17,
+     "calm_kept_away": 0,
+     "calm_kept_toward": 0,
+     "calm_predicted": 0,
+     "calm_share_of_decisions": 0.0,
+     "calm_windows": 0,
+     "decisions_mean": 0.17,
+     "first_kept_toward": 0.0,
+     "kept_toward_any": 0.0,
+     "latency_toward_median": null,
+     "ratchet": 0.0,
+     "stale_opens_mean": 0.0,
+     "worlds": 200
+    }
+   }
+  }
+ },
+ "plants": {
+  "calm_keeps_all": "SILENT: no all-calm window occurred",
+  "stacked": "RED"
+ },
+ "run_on": "2026-11-13",
+ "seeds": [
+  7,
+  11,
+  739933
+ ],
+ "twin": {
+  "11": {
+   "first_kept_toward": 0.88,
+   "in_band": true
+  },
+  "7": {
+   "first_kept_toward": 0.895,
+   "in_band": true
+  }
+ },
+ "version": 1,
+ "worlds_per_kind": 200
+}

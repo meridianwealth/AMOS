@@ -1,0 +1,401 @@
+<!-- CLAUDE_DETAIL: the core of CLAUDE.md as it stood before the F164 restructure, VERBATIM, with every rule's why and history. Append-only. The rules themselves are in CLAUDE.md. -->
+# Adaptive Apex → AMOS — Claude Code orientation
+
+**Sharia-screened** crypto trading system being brought up to the ARCH-06 v1.6
+architecture. *Screened*, not *compliant* — see Standing rules.
+
+> **This file carries rules, pointers, and state that has earned its place.**
+>
+> Restructured 2026-08-05, after repeated failures of one kind: the file
+> restated state that lives elsewhere, and every restatement is a copy that
+> drifts. That is R-002's shape applied to the orientation document. The full
+> diagnosis, the error count, and what was and was not fixed are in
+> `MILESTONE_LEDGER.md` — deliberately there and not here, because a tally of
+> past errors is itself state.
+>
+> Counts, suite status and open-defect lists have been removed and replaced by
+> pointers naming the question each answers. The cost section stayed: see
+> **Earned state** below for what that required.
+>
+> **This was the last wholesale rewrite.** From here, corrections are
+> strike-with-dated-note. `tests/test_claude_md_makes_no_stale_claims.py`
+> enforces the mechanical part — read its docstring before trusting a pass.
+
+---
+
+## Where things live
+
+Each row names the **question** it answers, not the answer. A pointer that
+survives any change to its target is a pointer that tells you nothing.
+
+| Question | Where the answer lives |
+|---|---|
+| What to build, in what order, to what Definition of Done | vault `05-build/milestone-plan.md` |
+| What is blocking, and what is not mine to decide | vault `05-build/open-items.md` |
+| What the architecture requires, by section | vault `01-architecture/` |
+| Which scenarios exist, by domain, and how many | vault `02-scenarios/` |
+| Why a rule exists — the ruling and its grounds | vault `03-decisions/` (DR/FIX records) |
+| What defects are known | vault `04-findings/00-findings-register.md` |
+| What a term means | vault `06-reference/glossary.md` |
+| What was built, when, and what it was verified against | `MILESTONE_LEDGER.md` |
+| What each strategy did, and what each measurement showed | `STRATEGY_HISTORY.md` |
+| Whether the suite passes, and how many tests there are | run `python -m pytest tests/ -q` |
+| Which milestone is in progress, and what is open on it | `MILESTONE_LEDGER.md`, read bottom-up |
+| Whether a Sharia decision is ratified | the dated `MILESTONE_LEDGER.md` entry — never a vault note, never a draft |
+| Which milestone ports which reference file | `meridian-reference/README.md` |
+| **Does this capability already exist?** | **`tools/capability_inventory.py`** — run it with `--check <term>` BEFORE building |
+| What must be true before backtest, paper or live | vault `06-reference/strategy-run-order.md` |
+| What IS a strategy's rule, and what fills the gaps | `Strategy-Intake-Feasibility-Checklist.md` §E and §E15a |
+| **How do I run the library backtest?** | `scripts/run_specifications.py` — pass a `--recorded-on` date; add `--dry-run` to group without executing |
+| **What did a strategy measure, and when?** | the `post_test.jsonl` under that strategy's folder in `data/backtests/`, **last row**. Append-only, so earlier rows are history |
+| **What regime is it, right now?** | `scripts/regime_loop.py` (per-asset, live) and `scripts/cross_asset_loop.py` (one joint view) |
+| **Is a crypto asset tradeable under §8?** | `compliance/crypto_screening.py` — Group A is spot-route, Group B is research-only |
+| **What could this strategy have DONE?** | `research/monte_carlo.py` — drawdown distribution, not the one realised drawdown |
+| **Why did KC4 kill it?** | `adaptive_apex/research/hansen_spa.py`, its `spa_decompose` — which model won, and how far short the bar was |
+| **What IS edge, formally?** | ARCH-06 **§43 G6-2**: lower 95% bound on realised NET Sharpe, after registry costs and modelled impact, over a **pre-registered** window |
+
+The vault is granted to the session via `--add-dir` at `~/Documents/AMOS-vault/`;
+the reference implementations at `C:\dev\AdaptiveApex\meridian-reference\`.
+
+
+## What governs
+
+**ARCH-06 v1.6.** Where the code and the architecture disagree, the code
+changes. Where the architecture is silent, existing behaviour stands.
+
+*Orientation, not a standing rule, and the version pin stays.* A version pin is
+**identity** state, not decaying state: a bump is a deliberate governance act,
+so it cannot drift silently — which is the failure mode the four-way split
+exists to prevent. It is also not timeless, so the rules shelf is the wrong
+one for it.
+
+---
+
+## Standing rules
+
+Rules only. Where a rule once carried an illustrative fact, the fact has been
+removed: the facts went stale while the rules stayed true, every time.
+
+- **Never regress a passing test.** Breaking one stops the milestone — fix or
+  revert before continuing. Never ship a known regression "to fix later."
+- **A pass count cannot detect a deleted test.** Report tests collected
+  alongside tests passed, always, and record both before and after any edit to
+  a test file. Never edit a test file by range or span replacement — edit by
+  function identity.
+- **CHECK WHAT EXISTS BEFORE YOU BUILD.** Run `tools/capability_inventory.py`
+  with `--check <term>` first, every time.
+  *Why, specifically:* on 2026-08-25 one session built **four** things that
+  were already in this repo — a regime estimator (SVC-024 had shipped twelve
+  days earlier, with a fitted HMM beside it), a prose asset-class classifier
+  (a structured `asset_class` column sat on every row), an escalation of 25
+  instrument decisions (checklist item A1 already assigned that field), and
+  regime scoring (`runtime/call_store.py`, a ruled call ledger, already
+  existed). None was a process failure; all four were not knowing what was
+  there. The inventory is GENERATED, so unlike a written list it cannot go
+  stale and tell you the opposite.
+  *Extended 2026-08-26:* it now scans **`scripts/` and `tools/` as well as
+  `adaptive_apex/`**. It did not before, so every RUNNER and PIPELINE was
+  invisible to it — `scripts/run_specifications.py`, both regime loops, the breadth
+  builder, the vendor fetchers. A session asking "do we have a regime loop?"
+  got no hits and would have built a second one, which is this tool's own
+  failure mode reappearing inside the tool. **A library module says a
+  capability exists; a script says how it is INVOKED, with what inputs, and
+  what it writes.** Both matter before building.
+- **A self-declared placeholder is a SEAM, not an absence.**
+  `PlaceholderEstimator` says of itself *"not fitted, not calibrated, not an
+  HMM"* — that module is where the implementation goes, not something to
+  route around. The inventory flags these.
+- **Never touch `legend/`.** Archived, verified dead, not a reference.
+- **`artifacts/`, `MILESTONE_LEDGER.md`, `STRATEGY_HISTORY.md` and this file
+  are append-only.** Correct in place, never rewrite wholesale: strike the
+  wrong text, leave it struck, append a dated note saying what was checked and
+  how.
+  *Why, specifically:* every error found in this file was diagnosable only
+  because the wrong text was still there to compare against. A silent rewrite
+  leaves the same file looking correct and destroys the evidence that it once
+  was not. **Mark retractions unambiguously** — strike them, or wrap them in a
+  dated parenthetical. A retraction that merely quotes the wrong claim reads as
+  the claim itself, both to a human and to the checking test; that misreading
+  has already happened once and cost a section that was struck as stale when it
+  was accurate.
+- **Determinism:** never read the wall clock inside a decision path — thread it
+  as a parameter. Never introduce unseeded randomness.
+- **No strategy work that outruns its own evidence.**
+- **Governance decisions aren't yours.** Where the plan flags something as an
+  operator or governance call, implement the stated default, mark it
+  provisional in the report, and surface it — don't resolve it and move on.
+  **A blank ruling bracket means HALT.** A stated default does not override a
+  blank bracket.
+- **Never log credentials.**
+- **The vault is reference. This repo is code and evidence.** Never write the
+  ledger, strategy history or artifacts into the vault — duplicating a source
+  of truth is the exact defect (R-002) this programme exists to fix.
+- **Never edit `meridian-reference/` in place, and never import from it.**
+  Porting adapts code into `adaptive_apex/`; importing it directly would create
+  a second implementation of things Apex is meant to own.
+- **Sharia eligibility status — read the ledger first** (ARCH-06 amendment §8,
+  ratified 2026-07-30). Before consulting or asserting anything about Sharia
+  status: (a) read the `MILESTONE_LEDGER.md` governance addendum for the
+  screened/compliant claim split; (b) treat vault notes as narrative and
+  sourcing detail, **not** as the record of whether a decision is ratified —
+  the dated, git-tracked ledger entry is that record; (c) never treat an
+  unsigned draft as governing, in the vault or in chat, however complete it
+  reads. AMOS is **Sharia-screened**, not Sharia-compliant, and asserting
+  "compliant" to anyone outside engineering is what G1-CERT gates
+  (`adaptive_apex/compliance/g1_cert.py`).
+- **Before treating a document claim as fact about the code, check the code.**
+  Several pack documents describe a *target* state, not the current one. This
+  has already bitten once.
+- **R1 — PROVENANCE AT THE MOMENT OF PROPOSING.** State the basis for any
+  field, parameter, threshold or figure in the same breath as the figure
+  itself: **primary source cited**, OR **"derived from data"** with the data
+  named, OR **"chosen a priori"** with the reasoning. **Never blank.** A
+  number whose basis arrives later is a number nobody can check at the moment
+  it is used to decide something.
+  *(Ruled by Hussain, 2026-08-05. Carry verbatim into every handover
+  document. `Strategy-Intake-Feasibility-Checklist.md` carries a provenance
+  field for the same reason.)*
+- **R2 — CLOSE WHEN THE EVIDENCE IS COMPLETE.** Propose the close in the
+  same response the evidence completes — not in a later summary. Every
+  closed item carries a **dated disposition**. **Check the record for an
+  existing disposition before raising a ruling; if one exists, do not
+  re-ask.**
+  *(Ruled by Hussain, 2026-08-05. Carry verbatim into every handover
+  document.)*
+- **R3 — BUILD THE GAP, NOT THE CHECK.** Applies whenever the system is found
+  to lack a mechanism it should have, **however the gap was found** — a
+  scenario failure, a reading of the code, a measurement, a review. The route
+  is the same; the trigger is not part of it.
+  **Name the gap before starting**: what is missing, and what the system does
+  today in its absence. A build that cannot name the gap it closes is a
+  change, not a fix.
+  **Build what the gap needs, not the narrowest thing that turns a check
+  green.** Where a scenario found the gap, its expected behaviour is evidence
+  of what the mechanism is *for*; it is not the specification of the
+  mechanism. The test: **state what the mechanism does that the check does not
+  require.** If there is nothing, the build is scoped to the check and the gap
+  is still open.
+  **Re-scoring does not gate the build** — once the mechanism is built and its
+  own tests pass, work continues. **Re-scoring gates the STAGE**: every
+  scenario bearing on a mechanism built during a stage is re-scored before
+  that stage is declared finished, and the result recorded whichever way it
+  goes. A mechanism built and never re-scored is an assertion that the gap is
+  closed, not evidence of it.
+  **Where a build does not move the verdict, that is the finding** — the gap
+  was misidentified or is larger than the build. Record it rather than
+  building again on the same reading.
+  **Nothing about the check may be changed to accommodate the build.** Not the
+  scenario, not the threshold, not the criterion. Where the check appears
+  wrong, that is §46.3's repair route or §51's amendment route, each with its
+  own evidence and its own ruling, and **never taken in the same act as a
+  build.**
+  *(Ruled by Hussain, 2026-08-11. Carry verbatim into every handover
+  document. Companion to §46.3, which governs scenarios, and §51, which
+  governs the architecture.)*
+- **R4 — ROUTE BEFORE DECLARING BROKEN.** This file already governs a BUILD
+  claim, an ABSENCE claim, a DOCUMENT claim and a RULING claim. **None
+  governed a DEFECT claim — "this is wrong"** — which is why diligence did
+  not help: no rule was being broken, because none existed.
+
+  **THE ROUTING — read in order, stop at the step that answers:**
+
+        1  our own cached data, before any literature
+        2  the failing thing's OWN docstring
+        3  the provenance AND ITS SCOPE
+        4  who CONSUMES the value
+        5  the store that records what actually happened
+        6  the ledger
+        7  only then external research
+
+  **THE THREE CLAUSES** — each found by running the routing against real
+  defects, not by reasoning about it, because **a routing rule that always
+  finds an explanation becomes a rule that explains away real bugs:**
+
+        (a) a contradiction between two owners IS the finding, not a
+            question about which owner is right
+        (b) silence is not an explanation — the steps returning nothing is
+            a defect claim SURVIVING, not one answered
+        (c) **THE LOAD-BEARING ONE: a declared gap explains the ABSENCE of
+            a measurement, NEVER THE VALUE of one.** "interim, UNMEASURED"
+            says no measurement exists and places no bound on the error
+
+  **Clause (c) is the one that was PAID FOR.** The fx-cross figures were
+  declared *"interim, UNMEASURED"*, which read as known-not-broken at step
+  3 — and they were roughly five times too wide, carrying four live paper
+  strategies. Without (c) the routing would have LOST them.
+
+  **THE FORM: A DEFECT CLAIM IS MALFORMED WITHOUT ITS FILE AND ITS QUOTE**,
+  in the same breath as the claim. R1's form requirement, extended from
+  figures to defect claims: a claim whose basis arrives later is one nobody
+  can check at the moment it is used to STOP work.
+
+  **THE HONEST LIMIT, CARRIED WITH THE RULE:** the routing was validated on
+  the alarms that produced it, which cannot prove it. Its real test is the
+  next false alarm, and the measure is whether that addendum can name which
+  step was skipped. Recorded so a future session holds it to that rather
+  than to the confidence of the session that wrote it.
+
+  *(Routing and clauses ratified by Hussain, 2026-09-25; the form
+  requirement blessed the same day — `MILESTONE_LEDGER.md` addendum 408
+  carries the authorised text, and addendum 414 is the transcription.
+  Carry verbatim into every handover document. The tools the first six
+  steps route to are `scripts/check_claim.py`,
+  `tools/capability_inventory.py` and `tools/id_namespace.py`.)*
+
+---
+
+## Earned state
+
+State normally leaves this file. **One section stays**, and the bar it had to
+clear is written down here so that "earned" does not become an escape hatch
+that re-admits everything the restructure removed.
+
+A section may carry state only if **all five** hold. Four is a fail.
+
+1. **Every clause is verifiable against code or a dated record**, and has been
+   verified — not by the author's recollection, by running or reading the thing.
+2. **Every claim names its source** — the file that owns it, or the ledger or
+   history entry that recorded it.
+3. **Its limitations are stated in the section itself**, each pinned by a named
+   test, and the names are checked before they are written.
+4. **It carries its own dated correction history**, so a reader can see what it
+   used to say and why that changed.
+5. **The state is load-bearing for a decision someone makes without reading
+   further.** Cost is: a wrong figure silently changes whether a strategy looks
+   viable. A test count is not — nobody decides anything on it.
+
+Adding a second member is a change to this list, not an application of it. If
+a section nearly qualifies, it does not qualify.
+
+## Cost — R-002 is CLOSED; here is what governs now
+
+*(This section previously described R-002 as a live defect: two disconnected
+cost sources, `liquidity_role="maker_like"` resolving Kraken to 25bps/side.
+That is fixed. Rewritten 2026-08-05 to describe the current state.)*
+
+`execution/cost_registry.py` is the single source. `CostModel` computes nothing
+— it resolves the buy and sell legs against the registry and adds them.
+`liquidity_role` is a property of the resolved schedule and can no longer be
+supplied by a caller, which is the mechanism R-002 travelled by.
+
+**Resolution is bitemporal and every lookup carries a date.** It returns the fee
+that applied *then*, not the newest one. Three rules are enforced in code: no
+default, no nearest match, no silent zero — an unregistered (instrument, venue,
+account_class) raises `CostScheduleAbsent`, deliberately.
+
+Registered schedules (`build_default_registry()`):
+
+| Instrument / venue | Version | Effective | Cost |
+|---|---|---|---|
+| BTC-USD / kraken | 1 | 2026-05-31 → 2026-07-31 | 40 bps/side taker |
+| BTC-USD / kraken | 2 | 2026-07-31 → open | **80 bps/side taker** |
+| ISUS / ibkr | 1 | 2026-07-31 → open | ~25 bps/side, **interim, UNMEASURED** |
+
+Kraken carries two schedules because its taker fee genuinely doubled — verified
+against the venue's own fill records. Both are true of their own period, so
+neither was overwritten (STRATEGY_HISTORY.md §29/§30).
+
+**Two known limitations, both deliberate and both pinned by named tests.**
+*(The tests were named 2026-08-05. This paragraph previously said "pinned by
+named tests" and named none — a claim that reads as verified without being
+checkable, which is the failure mode this file keeps producing.)*
+
+- `config/system.yaml`'s `round_trip_cost_bps` (now **160.0**) is a single
+  *undated* scalar and structurally cannot express a schedule that changed. It
+  matches the current schedule only. That is the scalar being date-blind, not
+  R-002 returning.
+  Pinned by `tests/test_cost_registry_pipeline_integration.py`
+  `test_the_undated_config_scalar_cannot_match_a_superseded_schedule`, which
+  asserts a June-dated decision resolves to the 80bps that applied then while
+  the scalar reads 160, and says in its own docstring that it should start
+  failing and be retired deliberately if the scalar is ever made date-aware.
+- ISUS's schedule is interim and unmeasured. One real fill exists (2026-08-05)
+  but at £77 notional, where a flat £3/side commission dominates — see §32.
+  Commission is really a **flat fee**, not a rate; the schedule models it as
+  fixed bps, which is only correct at one notional.
+  Pinned by `tests/test_cost_registry_conformance.py`
+  `test_isus_ibkr_interim_resolves_to_25bps_per_side_with_stated_gaps`, which
+  locks the 5bps commission + 20bps spread componentization and states it is
+  not a claim the figure is accurate, and
+  `test_t7_unmeasured_components_are_declared_as_stated_gaps`, which asserts
+  the unmeasured components are reported as exclusions rather than read as a
+  measurement of zero.
+
+---
+
+## How work proceeds
+
+**One milestone at a time. Stop and report after each.** The full protocol and
+the verification report template are in vault `05-build/milestone-plan.md`
+under "How this plan is executed". Summary:
+
+1. Re-read the milestone's spec from the plan — don't work from memory.
+2. Run `python -m pytest tests/ -q` and record collected and passed.
+3. Work the build steps in order, running the **full suite after each file
+   changed** — not batched.
+4. Write the tests named in that milestone's Definition of Done.
+5. Final full-suite run; the only delta should be the tests you added.
+6. Fill the verification report and append it to `MILESTONE_LEDGER.md`.
+7. **Stop.** Wait for confirmation before the next milestone.
+
+Resuming a session: run the suite, report collected and passed, then read
+`MILESTONE_LEDGER.md` bottom-up for the last `READY FOR NEXT MILESTONE` entry.
+If the last entry is `BLOCKED`, resolve it with me before writing code.
+
+---
+
+## Model selection
+
+Sonnet 5: M0, M1, M2, M3, M5, M7, M8, M10, M12 — mechanical, fully specified.
+Opus 5: M4, M6, M9, M11, M13, M14 — architectural judgment or gate scoring.
+Switch at milestone boundaries only. Mid-milestone switching invalidates the
+prompt cache and re-processes the whole session.
+
+---
+
+## Vault cross-references — MANDATORY TOOL
+
+Any question of the form "what references X", "what cites §N", "is §N used",
+"what depends on X", or "is X an orphan" MUST be answered by running:
+
+    python tools/sectiongraph.py "$HOME/Documents/AMOS-vault" backlinks <N>
+
+Bash here is Git Bash, so use forward slashes.
+
+Do not answer these questions from Grep, Read, or the Obsidian link graph.
+Grep gives wrong answers on this vault: § references appear in table rows,
+wrapped continuation lines, and bold clause declarations, and distinguishing a
+citation from a note's own clause numbering requires the parser. A grep-based
+answer will under-report and will report referenced sections as orphans.
+
+If the tool errors, say so and stop. Do not fall back to Grep silently.
+
+Context: ~~784 §-reference edges vs ~204 [[wikilinks]].~~ The §-reference
+graph is several times larger than the wikilink graph, and **the wikilink
+graph is not the dependency graph.** For the current sizes, run the same tool
+with `report` in place of `backlinks <N>` — the figures are deliberately not
+written down here. §43 resolves to
+S43-governance-gates (canonical); S43-G1-redefinition-and-G1-CERT is a
+companion note.
+
+*(The struck figure was corrected 2026-08-14 under R-TOOL-2. It was wrong
+twice over: it was measured by a parser that could not see architecture
+bodies — R-TOOL-1's defect, addendum 59 — and it had drifted besides. On the
+day it was struck the tool reported 1007 edges against the stated 784. It is
+replaced by a property and a pointer rather than a fresh number, on this
+file's own rules: **"Counts... have been removed and replaced by pointers
+naming the question each answers"**, and the Earned-state bar's criterion 5 —
+state may stay only where it is load-bearing for a decision someone makes
+without reading further. Nobody decides anything on 784 versus 1007; the
+sentence's whole job is the RELATIONSHIP, which no longer needs a number to
+carry it. Why it survived the restructure: `test_claude_md_makes_no_stale_
+claims.py`'s bare-count check matches counted nouns, and "edges" was not one
+of them — the identical miss as "The 176 scenarios by domain", which was also
+found by reading rather than by the check. "edges" and its siblings are now in
+that list.)*
+
+
+
+
+---
+

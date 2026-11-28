@@ -1,0 +1,601 @@
+{
+ "as_of": "2026-11-06",
+ "method": "text search of the ledger at HEAD: an id on a line marking a reading self-resolved or provisional, with no later line ratifying it. ROUGH: false matches included, for instance an older ruled id named on the same line. The ruling is by description, not by this list.",
+ "candidates": [
+  {
+   "id": "R-ECON-1",
+   "first_line": 74620,
+   "text": "RULINGS: Raised for Hussain — (a) `R-F21-1` on CL-94 is SELF-RESOLVED PROVISIONALLY (no new reader introduced by engineering; the same-model reader declared NOT independent; method diversity by planted faults as the in-interval substitute; "
+  },
+  {
+   "id": "R-CL-15",
+   "first_line": 75180,
+   "text": "RULINGS: Self-resolved PROVISIONALLY inside the delegation interval, both awaiting his confirm or overturn (resolution and classification): (a) `R-F18-1` on CL-15 — the door stands as R-CL-15 rules it; its requirement is a CALENDAR requirem"
+  },
+  {
+   "id": "R-F18-2",
+   "first_line": 75180,
+   "text": "RULINGS: Self-resolved PROVISIONALLY inside the delegation interval, both awaiting his confirm or overturn (resolution and classification): (a) `R-F18-1` on CL-15 — the door stands as R-CL-15 rules it; its requirement is a CALENDAR requirem"
+  },
+  {
+   "id": "R-F30-1",
+   "first_line": 77617,
+   "text": "- R-F30-1 and R-F30-2 are self-resolved and PROVISIONAL."
+  },
+  {
+   "id": "R-F30-2",
+   "first_line": 77617,
+   "text": "- R-F30-1 and R-F30-2 are self-resolved and PROVISIONAL."
+  },
+  {
+   "id": "R-F50-2",
+   "first_line": 80338,
+   "text": "RULINGS: none new. CL-150 is ALREADY RULED (addendum 651 and its dated note); three self-resolved readings R-F50-1, R-F50-2, R-F50-3, provisional until Hussain's confirm. The dial-CUSUM in-control run length remains Hussain's."
+  },
+  {
+   "id": "R-F50-3",
+   "first_line": 80338,
+   "text": "RULINGS: none new. CL-150 is ALREADY RULED (addendum 651 and its dated note); three self-resolved readings R-F50-1, R-F50-2, R-F50-3, provisional until Hussain's confirm. The dial-CUSUM in-control run length remains Hussain's."
+  },
+  {
+   "id": "R-F53-2",
+   "first_line": 80374,
+   "text": "RULINGS: none asked and none owed to Hussain by this act. Three engineering decisions SELF-RESOLVED under the 2026-10-01 delegation, PROVISIONAL until his confirm, each stated with its basis in the module: R-F53-1 (three states; UNMEASURED "
+  },
+  {
+   "id": "R-F53-3",
+   "first_line": 80374,
+   "text": "RULINGS: none asked and none owed to Hussain by this act. Three engineering decisions SELF-RESOLVED under the 2026-10-01 delegation, PROVISIONAL until his confirm, each stated with its basis in the module: R-F53-1 (three states; UNMEASURED "
+  },
+  {
+   "id": "R-F57-1",
+   "first_line": 80403,
+   "text": "RULINGS: ONE raised for Hussain, HALT class 7 under `config/delegation_interval.yaml` (*\"any number a decision path newly reads\"*; *\"A CORRECTED number counts\"*), so not self-resolved despite the session's standing instruction to resolve ru"
+  },
+  {
+   "id": "R-F57-3",
+   "first_line": 80403,
+   "text": "RULINGS: ONE raised for Hussain, HALT class 7 under `config/delegation_interval.yaml` (*\"any number a decision path newly reads\"*; *\"A CORRECTED number counts\"*), so not self-resolved despite the session's standing instruction to resolve ru"
+  },
+  {
+   "id": "R-F57-4",
+   "first_line": 80403,
+   "text": "RULINGS: ONE raised for Hussain, HALT class 7 under `config/delegation_interval.yaml` (*\"any number a decision path newly reads\"*; *\"A CORRECTED number counts\"*), so not self-resolved despite the session's standing instruction to resolve ru"
+  },
+  {
+   "id": "R-KILL-4",
+   "first_line": 81203,
+   "text": "RULINGS: none asked and none needed — CL-168's own row reads `needs_ruling: no`, and every figure this build introduces is either CITED to an existing ruling (the alpha is `hansen_spa.KC4_SIGNIFICANCE_LEVEL`, R-KILL-4 of 2026-08-22, importe"
+  },
+  {
+   "id": "R-F59-1",
+   "first_line": 81203,
+   "text": "RULINGS: none asked and none needed — CL-168's own row reads `needs_ruling: no`, and every figure this build introduces is either CITED to an existing ruling (the alpha is `hansen_spa.KC4_SIGNIFICANCE_LEVEL`, R-KILL-4 of 2026-08-22, importe"
+  },
+  {
+   "id": "R-EST-3",
+   "first_line": 81203,
+   "text": "RULINGS: none asked and none needed — CL-168's own row reads `needs_ruling: no`, and every figure this build introduces is either CITED to an existing ruling (the alpha is `hansen_spa.KC4_SIGNIFICANCE_LEVEL`, R-KILL-4 of 2026-08-22, importe"
+  },
+  {
+   "id": "R-F59-2",
+   "first_line": 81203,
+   "text": "RULINGS: none asked and none needed — CL-168's own row reads `needs_ruling: no`, and every figure this build introduces is either CITED to an existing ruling (the alpha is `hansen_spa.KC4_SIGNIFICANCE_LEVEL`, R-KILL-4 of 2026-08-22, importe"
+  },
+  {
+   "id": "R-F46-2",
+   "first_line": 81303,
+   "text": "RULINGS: none asked and none owed to Hussain by this act. Three decisions SELF-RESOLVED under the 2026-10-01 delegation (addendum 477), PROVISIONAL until his confirm, each with its basis in `research/R-F46-register-shape.md` §6: R-F46-1 (th"
+  },
+  {
+   "id": "R-F46-3",
+   "first_line": 81303,
+   "text": "RULINGS: none asked and none owed to Hussain by this act. Three decisions SELF-RESOLVED under the 2026-10-01 delegation (addendum 477), PROVISIONAL until his confirm, each with its basis in `research/R-F46-register-shape.md` §6: R-F46-1 (th"
+  },
+  {
+   "id": "R-F50-4",
+   "first_line": 81706,
+   "text": "**Why this exists.** Cluster `F50-PASS-CANNOT-BE-REVOKED` had one open row, CL-199. It was logged in 0087b0a by session `verify-concern-closure-session` while it built CL-172's break-test. The row's own ruling cell put the repair's FORM ins"
+  },
+  {
+   "id": "R-EST-5",
+   "first_line": 81763,
+   "text": "RULINGS: none asked and none needed — the window is governed by R-EST-5 (ratified 2026-08-14), applied here rather than re-raised; CL-171's own row reads `needs_ruling: no`. Every figure introduced is CITED (the 250-bar floor is R-EST-5's, "
+  },
+  {
+   "id": "R-F02-2",
+   "first_line": 82100,
+   "text": "RULINGS: none asked. Six self-resolved PROVISIONAL (§2: R-F02-1 the banded book ladder; R-F02-2 the per-strategy melt kept, experiment pre-registered; R-F02-3 the SESOI's 25 bps floor as ratified; R-F02-4 the two-field label; R-F02-5 sizing"
+  },
+  {
+   "id": "R-F02-3",
+   "first_line": 82100,
+   "text": "RULINGS: none asked. Six self-resolved PROVISIONAL (§2: R-F02-1 the banded book ladder; R-F02-2 the per-strategy melt kept, experiment pre-registered; R-F02-3 the SESOI's 25 bps floor as ratified; R-F02-4 the two-field label; R-F02-5 sizing"
+  },
+  {
+   "id": "R-F02-4",
+   "first_line": 82100,
+   "text": "RULINGS: none asked. Six self-resolved PROVISIONAL (§2: R-F02-1 the banded book ladder; R-F02-2 the per-strategy melt kept, experiment pre-registered; R-F02-3 the SESOI's 25 bps floor as ratified; R-F02-4 the two-field label; R-F02-5 sizing"
+  },
+  {
+   "id": "R-F02-5",
+   "first_line": 82100,
+   "text": "RULINGS: none asked. Six self-resolved PROVISIONAL (§2: R-F02-1 the banded book ladder; R-F02-2 the per-strategy melt kept, experiment pre-registered; R-F02-3 the SESOI's 25 bps floor as ratified; R-F02-4 the two-field label; R-F02-5 sizing"
+  },
+  {
+   "id": "R-F02-6",
+   "first_line": 82100,
+   "text": "RULINGS: none asked. Six self-resolved PROVISIONAL (§2: R-F02-1 the banded book ladder; R-F02-2 the per-strategy melt kept, experiment pre-registered; R-F02-3 the SESOI's 25 bps floor as ratified; R-F02-4 the two-field label; R-F02-5 sizing"
+  },
+  {
+   "id": "R-F58-1",
+   "first_line": 82135,
+   "text": "RULINGS: none owed — CL-167 was ruled 2026-10-12 (note under 665). Self-resolved and marked PROVISIONAL until Hussain's confirm (`research/R-F58-live-stores-build.md` §6): R-F58-1 the evidence branch's `live-stores/` prefix layout (measured"
+  },
+  {
+   "id": "R-F58-2",
+   "first_line": 82135,
+   "text": "RULINGS: none owed — CL-167 was ruled 2026-10-12 (note under 665). Self-resolved and marked PROVISIONAL until Hussain's confirm (`research/R-F58-live-stores-build.md` §6): R-F58-1 the evidence branch's `live-stores/` prefix layout (measured"
+  },
+  {
+   "id": "R-F58-3",
+   "first_line": 82135,
+   "text": "RULINGS: none owed — CL-167 was ruled 2026-10-12 (note under 665). Self-resolved and marked PROVISIONAL until Hussain's confirm (`research/R-F58-live-stores-build.md` §6): R-F58-1 the evidence branch's `live-stores/` prefix layout (measured"
+  },
+  {
+   "id": "R-F03-1",
+   "first_line": 82228,
+   "text": "RULINGS: none owed — CL-39, CL-40, CL-41 ruled under addendum 665 (2026-10-09 and 2026-10-12), CL-54 needs none. Five self-resolved and PROVISIONAL until Hussain's confirm (research note §6): R-F03-1 `edge_first` not built; R-F03-2 the stri"
+  },
+  {
+   "id": "R-F03-2",
+   "first_line": 82228,
+   "text": "RULINGS: none owed — CL-39, CL-40, CL-41 ruled under addendum 665 (2026-10-09 and 2026-10-12), CL-54 needs none. Five self-resolved and PROVISIONAL until Hussain's confirm (research note §6): R-F03-1 `edge_first` not built; R-F03-2 the stri"
+  },
+  {
+   "id": "R-F03-3",
+   "first_line": 82228,
+   "text": "RULINGS: none owed — CL-39, CL-40, CL-41 ruled under addendum 665 (2026-10-09 and 2026-10-12), CL-54 needs none. Five self-resolved and PROVISIONAL until Hussain's confirm (research note §6): R-F03-1 `edge_first` not built; R-F03-2 the stri"
+  },
+  {
+   "id": "R-F03-4",
+   "first_line": 82228,
+   "text": "RULINGS: none owed — CL-39, CL-40, CL-41 ruled under addendum 665 (2026-10-09 and 2026-10-12), CL-54 needs none. Five self-resolved and PROVISIONAL until Hussain's confirm (research note §6): R-F03-1 `edge_first` not built; R-F03-2 the stri"
+  },
+  {
+   "id": "R-F03-5",
+   "first_line": 82228,
+   "text": "RULINGS: none owed — CL-39, CL-40, CL-41 ruled under addendum 665 (2026-10-09 and 2026-10-12), CL-54 needs none. Five self-resolved and PROVISIONAL until Hussain's confirm (research note §6): R-F03-1 `edge_first` not built; R-F03-2 the stri"
+  },
+  {
+   "id": "R-F69-1",
+   "first_line": 82397,
+   "text": "RULINGS: none owed by CL-211 (eng, no ruling). Three SELF-RESOLVED and PROVISIONAL until Hussain's confirm (research note §3): R-F69-1 a run of a loop script without the `--continuous` the manager launches it with is a one-shot, not a ghost"
+  },
+  {
+   "id": "R-F69-2",
+   "first_line": 82397,
+   "text": "RULINGS: none owed by CL-211 (eng, no ruling). Three SELF-RESOLVED and PROVISIONAL until Hussain's confirm (research note §3): R-F69-1 a run of a loop script without the `--continuous` the manager launches it with is a one-shot, not a ghost"
+  },
+  {
+   "id": "R-F69-3",
+   "first_line": 82397,
+   "text": "RULINGS: none owed by CL-211 (eng, no ruling). Three SELF-RESOLVED and PROVISIONAL until Hussain's confirm (research note §3): R-F69-1 a run of a loop script without the `--continuous` the manager launches it with is a one-shot, not a ghost"
+  },
+  {
+   "id": "R-F70-2",
+   "first_line": 82611,
+   "text": "RULINGS: none owed — CL-212 and CL-213 need none; the routes are ruled under addendum 665. Four self-resolved and PROVISIONAL until Hussain's confirm (research note §5): R-F70-1 the split adjustment's added conditions (only refuse more than"
+  },
+  {
+   "id": "R-F70-3",
+   "first_line": 82611,
+   "text": "RULINGS: none owed — CL-212 and CL-213 need none; the routes are ruled under addendum 665. Four self-resolved and PROVISIONAL until Hussain's confirm (research note §5): R-F70-1 the split adjustment's added conditions (only refuse more than"
+  },
+  {
+   "id": "R-F70-4",
+   "first_line": 82611,
+   "text": "RULINGS: none owed — CL-212 and CL-213 need none; the routes are ruled under addendum 665. Four self-resolved and PROVISIONAL until Hussain's confirm (research note §5): R-F70-1 the split adjustment's added conditions (only refuse more than"
+  },
+  {
+   "id": "R-F64-1",
+   "first_line": 82662,
+   "text": "RULINGS: none owed — CL-202's row reads \"no\". Two self-resolved and PROVISIONAL until Hussain's confirm (research note §7): R-F64-1 `path_risk`'s default kind stays \"log\" (the documented contract every audited caller meets); R-F64-2 for the"
+  },
+  {
+   "id": "R-F64-2",
+   "first_line": 82662,
+   "text": "RULINGS: none owed — CL-202's row reads \"no\". Two self-resolved and PROVISIONAL until Hussain's confirm (research note §7): R-F64-1 `path_risk`'s default kind stays \"log\" (the documented contract every audited caller meets); R-F64-2 for the"
+  },
+  {
+   "id": "R-CL-16",
+   "first_line": 82662,
+   "text": "RULINGS: none owed — CL-202's row reads \"no\". Two self-resolved and PROVISIONAL until Hussain's confirm (research note §7): R-F64-1 `path_risk`'s default kind stays \"log\" (the documented contract every audited caller meets); R-F64-2 for the"
+  },
+  {
+   "id": "R-CL207-1",
+   "first_line": 82728,
+   "text": "RULINGS: none owed by CL-207 (its row reads `no`), and none by CL-216 or CL-217. Three SELF-RESOLVED and **PROVISIONAL until Hussain's confirm** (research note §7): **R-CL207-1** — a published cost block's `round_trip_bps` / `round_trip` is"
+  },
+  {
+   "id": "R-CL207-2",
+   "first_line": 82728,
+   "text": "RULINGS: none owed by CL-207 (its row reads `no`), and none by CL-216 or CL-217. Three SELF-RESOLVED and **PROVISIONAL until Hussain's confirm** (research note §7): **R-CL207-1** — a published cost block's `round_trip_bps` / `round_trip` is"
+  },
+  {
+   "id": "R-CL207-3",
+   "first_line": 82728,
+   "text": "RULINGS: none owed by CL-207 (its row reads `no`), and none by CL-216 or CL-217. Three SELF-RESOLVED and **PROVISIONAL until Hussain's confirm** (research note §7): **R-CL207-1** — a published cost block's `round_trip_bps` / `round_trip` is"
+  },
+  {
+   "id": "R-F22-1",
+   "first_line": 82811,
+   "text": "RULINGS: none asked. Four self-resolved PROVISIONAL (§2: R-F22-1 the cache key in station 1's own module under R-15; R-F22-2 I5 reds on untracked reads only; R-F22-3 the exact source-digest normalisation; R-F22-4 the six-name set replacing "
+  },
+  {
+   "id": "R-F22-2",
+   "first_line": 82811,
+   "text": "RULINGS: none asked. Four self-resolved PROVISIONAL (§2: R-F22-1 the cache key in station 1's own module under R-15; R-F22-2 I5 reds on untracked reads only; R-F22-3 the exact source-digest normalisation; R-F22-4 the six-name set replacing "
+  },
+  {
+   "id": "R-F22-3",
+   "first_line": 82811,
+   "text": "RULINGS: none asked. Four self-resolved PROVISIONAL (§2: R-F22-1 the cache key in station 1's own module under R-15; R-F22-2 I5 reds on untracked reads only; R-F22-3 the exact source-digest normalisation; R-F22-4 the six-name set replacing "
+  },
+  {
+   "id": "R-F22-4",
+   "first_line": 82811,
+   "text": "RULINGS: none asked. Four self-resolved PROVISIONAL (§2: R-F22-1 the cache key in station 1's own module under R-15; R-F22-2 I5 reds on untracked reads only; R-F22-3 the exact source-digest normalisation; R-F22-4 the six-name set replacing "
+  },
+  {
+   "id": "R-CL216-1",
+   "first_line": 82866,
+   "text": "RULINGS: none owed by CL-216 or CL-217 (both rows read `no`); no open ticket (`tools/rulings_tickets.py`: none). Four SELF-RESOLVED, **PROVISIONAL until Hussain's confirm**, under the delegation of 2026-10-01 (addendum 477) and his instruct"
+  },
+  {
+   "id": "R-CL216-2",
+   "first_line": 82866,
+   "text": "RULINGS: none owed by CL-216 or CL-217 (both rows read `no`); no open ticket (`tools/rulings_tickets.py`: none). Four SELF-RESOLVED, **PROVISIONAL until Hussain's confirm**, under the delegation of 2026-10-01 (addendum 477) and his instruct"
+  },
+  {
+   "id": "R-CL217-1",
+   "first_line": 82866,
+   "text": "RULINGS: none owed by CL-216 or CL-217 (both rows read `no`); no open ticket (`tools/rulings_tickets.py`: none). Four SELF-RESOLVED, **PROVISIONAL until Hussain's confirm**, under the delegation of 2026-10-01 (addendum 477) and his instruct"
+  },
+  {
+   "id": "R-F13-2",
+   "first_line": 82992,
+   "text": "- R-F13-2..7 — `LIMIT — self-resolved readings, provisional until Hussain confirms; listed in RULINGS`"
+  },
+  {
+   "id": "R-F13-3",
+   "first_line": 82997,
+   "text": "RULINGS: none taken. THREE RAISED for Hussain as fault rows whose own cells carry the question: CL-246 (R2's screen conjunct: keep the any-cell pass, adopt BHY with its measured power of about 0.49, or admit on breadth alone), CL-247 (R1's "
+  },
+  {
+   "id": "R-F13-4",
+   "first_line": 82997,
+   "text": "RULINGS: none taken. THREE RAISED for Hussain as fault rows whose own cells carry the question: CL-246 (R2's screen conjunct: keep the any-cell pass, adopt BHY with its measured power of about 0.49, or admit on breadth alone), CL-247 (R1's "
+  },
+  {
+   "id": "R-F13-5",
+   "first_line": 82997,
+   "text": "RULINGS: none taken. THREE RAISED for Hussain as fault rows whose own cells carry the question: CL-246 (R2's screen conjunct: keep the any-cell pass, adopt BHY with its measured power of about 0.49, or admit on breadth alone), CL-247 (R1's "
+  },
+  {
+   "id": "R-F13-6",
+   "first_line": 82997,
+   "text": "RULINGS: none taken. THREE RAISED for Hussain as fault rows whose own cells carry the question: CL-246 (R2's screen conjunct: keep the any-cell pass, adopt BHY with its measured power of about 0.49, or admit on breadth alone), CL-247 (R1's "
+  },
+  {
+   "id": "R-F13-7",
+   "first_line": 82997,
+   "text": "RULINGS: none taken. THREE RAISED for Hussain as fault rows whose own cells carry the question: CL-246 (R2's screen conjunct: keep the any-cell pass, adopt BHY with its measured power of about 0.49, or admit on breadth alone), CL-247 (R1's "
+  },
+  {
+   "id": "R-F13-1",
+   "first_line": 82997,
+   "text": "RULINGS: none taken. THREE RAISED for Hussain as fault rows whose own cells carry the question: CL-246 (R2's screen conjunct: keep the any-cell pass, adopt BHY with its measured power of about 0.49, or admit on breadth alone), CL-247 (R1's "
+  },
+  {
+   "id": "R-CL237-2",
+   "first_line": 83076,
+   "text": "- the four stores born after the census are classed K, S, M, and the register snapshots M — `FIXED R-CL237-2` (self-resolved, provisional)"
+  },
+  {
+   "id": "R-CL237-3",
+   "first_line": 83082,
+   "text": "RULINGS: none built that Hussain gave this day. Four SELF-RESOLVED and PROVISIONAL until his confirm, carried on this addendum: R-CL237-1 (`ask_plants.jsonl` is class E), R-CL237-2 (the after-census classes), R-CL237-3 (the drift receipt is"
+  },
+  {
+   "id": "R-CL228-1",
+   "first_line": 84994,
+   "text": "- **R-CL228-1, self-resolved, PROVISIONAL, break-tested — IN FORCE, AWAITING PRESENTATION** (addendum 718's route; sent to amos-assistant with this addendum): *for an order filled in more than one execution, \"the fill\" of the ratified bar-c"
+  },
+  {
+   "id": "R-F81-1",
+   "first_line": 85274,
+   "text": "No open tickets. The point was *\"a priori, UNRULED\"* in the registry's own words (addendum 325); the ledger never ruled it. Two self-resolved, PROVISIONAL, break-tested, sent to amos-assistant (IN FORCE, AWAITING PRESENTATION): **R-F81-1** "
+  },
+  {
+   "id": "R-F81-2",
+   "first_line": 85274,
+   "text": "No open tickets. The point was *\"a priori, UNRULED\"* in the registry's own words (addendum 325); the ledger never ruled it. Two self-resolved, PROVISIONAL, break-tested, sent to amos-assistant (IN FORCE, AWAITING PRESENTATION): **R-F81-1** "
+  },
+  {
+   "id": "R-CL233-1",
+   "first_line": 85473,
+   "text": "RULINGS: none owed by the five rows (each reads `no`); no open ticket (`tools/rulings_tickets.py`: none). Five SELF-RESOLVED, **PROVISIONAL until Hussain's confirm**, sent to amos-assistant with their break tests: **R-CL233-1** a counterfac"
+  },
+  {
+   "id": "R-CL236-1",
+   "first_line": 85473,
+   "text": "RULINGS: none owed by the five rows (each reads `no`); no open ticket (`tools/rulings_tickets.py`: none). Five SELF-RESOLVED, **PROVISIONAL until Hussain's confirm**, sent to amos-assistant with their break tests: **R-CL233-1** a counterfac"
+  },
+  {
+   "id": "R-CL244-2",
+   "first_line": 85473,
+   "text": "RULINGS: none owed by the five rows (each reads `no`); no open ticket (`tools/rulings_tickets.py`: none). Five SELF-RESOLVED, **PROVISIONAL until Hussain's confirm**, sent to amos-assistant with their break tests: **R-CL233-1** a counterfac"
+  },
+  {
+   "id": "R-CL288-1",
+   "first_line": 85473,
+   "text": "RULINGS: none owed by the five rows (each reads `no`); no open ticket (`tools/rulings_tickets.py`: none). Five SELF-RESOLVED, **PROVISIONAL until Hussain's confirm**, sent to amos-assistant with their break tests: **R-CL233-1** a counterfac"
+  },
+  {
+   "id": "R-CL289-1",
+   "first_line": 85528,
+   "text": "RULINGS: one more SELF-RESOLVED and PROVISIONAL, sent to amos-assistant: **R-CL289-1** the bytecode exemption covers CPython's temp write and `__pycache__` mkdir in BOTH modes, which moves what the strict fence (and so I5 and the planted ha"
+  },
+  {
+   "id": "R-ADOPT-1",
+   "first_line": 85724,
+   "text": "RULINGS: one RAISED for Hussain through amos-assistant: the §51 amendment D7 §3.2 (note §8), researched and break-tested; recommendation ADOPT with the replication criterion. Five self-resolved and PROVISIONAL inside it, break-tested, nothi"
+  },
+  {
+   "id": "R-ADOPT-2",
+   "first_line": 85724,
+   "text": "RULINGS: one RAISED for Hussain through amos-assistant: the §51 amendment D7 §3.2 (note §8), researched and break-tested; recommendation ADOPT with the replication criterion. Five self-resolved and PROVISIONAL inside it, break-tested, nothi"
+  },
+  {
+   "id": "R-ADOPT-3",
+   "first_line": 85724,
+   "text": "RULINGS: one RAISED for Hussain through amos-assistant: the §51 amendment D7 §3.2 (note §8), researched and break-tested; recommendation ADOPT with the replication criterion. Five self-resolved and PROVISIONAL inside it, break-tested, nothi"
+  },
+  {
+   "id": "R-ADOPT-4",
+   "first_line": 85724,
+   "text": "RULINGS: one RAISED for Hussain through amos-assistant: the §51 amendment D7 §3.2 (note §8), researched and break-tested; recommendation ADOPT with the replication criterion. Five self-resolved and PROVISIONAL inside it, break-tested, nothi"
+  },
+  {
+   "id": "R-ADOPT-5",
+   "first_line": 85724,
+   "text": "RULINGS: one RAISED for Hussain through amos-assistant: the §51 amendment D7 §3.2 (note §8), researched and break-tested; recommendation ADOPT with the replication criterion. Five self-resolved and PROVISIONAL inside it, break-tested, nothi"
+  },
+  {
+   "id": "R-CL285-1",
+   "first_line": 85782,
+   "text": "RULINGS: none owed by the row (`no`); no open ticket (`tools/rulings_tickets.py`: none). Two SELF-RESOLVED, **PROVISIONAL until Hussain's confirm**, break-tested (the gate's `boundary_max` and `fixed_tol` plants) and sent to amos-assistant:"
+  },
+  {
+   "id": "R-CL285-2",
+   "first_line": 85782,
+   "text": "RULINGS: none owed by the row (`no`); no open ticket (`tools/rulings_tickets.py`: none). Two SELF-RESOLVED, **PROVISIONAL until Hussain's confirm**, break-tested (the gate's `boundary_max` and `fixed_tol` plants) and sent to amos-assistant:"
+  },
+  {
+   "id": "R-F12-1",
+   "first_line": 85824,
+   "text": "All three interim, UNMEASURED, effective 2026-10-16 → open, first versions (no `VERSION_STEPS` row; the corrections test proves the set), **PROVISIONAL R-F12-1 / R-F12-2 / R-F12-3 pending Hussain's confirm**, on the footing of addenda 266/2"
+  },
+  {
+   "id": "R-F12-2",
+   "first_line": 85824,
+   "text": "All three interim, UNMEASURED, effective 2026-10-16 → open, first versions (no `VERSION_STEPS` row; the corrections test proves the set), **PROVISIONAL R-F12-1 / R-F12-2 / R-F12-3 pending Hussain's confirm**, on the footing of addenda 266/2"
+  },
+  {
+   "id": "R-F12-3",
+   "first_line": 85824,
+   "text": "All three interim, UNMEASURED, effective 2026-10-16 → open, first versions (no `VERSION_STEPS` row; the corrections test proves the set), **PROVISIONAL R-F12-1 / R-F12-2 / R-F12-3 pending Hussain's confirm**, on the footing of addenda 266/2"
+  },
+  {
+   "id": "R-F21-2",
+   "first_line": 85992,
+   "text": "RULINGS: none owed by the five rows (each reads `no`); no open ticket (`tools/rulings_tickets.py`: none). R-F21-1 RATIFIED by Hussain 2026-10-17 (addendum 775, verbatim there). Five SELF-RESOLVED, **PROVISIONAL until Hussain's confirm, IN F"
+  },
+  {
+   "id": "R-F21-3",
+   "first_line": 85992,
+   "text": "RULINGS: none owed by the five rows (each reads `no`); no open ticket (`tools/rulings_tickets.py`: none). R-F21-1 RATIFIED by Hussain 2026-10-17 (addendum 775, verbatim there). Five SELF-RESOLVED, **PROVISIONAL until Hussain's confirm, IN F"
+  },
+  {
+   "id": "R-F21-4",
+   "first_line": 85992,
+   "text": "RULINGS: none owed by the five rows (each reads `no`); no open ticket (`tools/rulings_tickets.py`: none). R-F21-1 RATIFIED by Hussain 2026-10-17 (addendum 775, verbatim there). Five SELF-RESOLVED, **PROVISIONAL until Hussain's confirm, IN F"
+  },
+  {
+   "id": "R-F21-5",
+   "first_line": 85992,
+   "text": "RULINGS: none owed by the five rows (each reads `no`); no open ticket (`tools/rulings_tickets.py`: none). R-F21-1 RATIFIED by Hussain 2026-10-17 (addendum 775, verbatim there). Five SELF-RESOLVED, **PROVISIONAL until Hussain's confirm, IN F"
+  },
+  {
+   "id": "R-F21-6",
+   "first_line": 85992,
+   "text": "RULINGS: none owed by the five rows (each reads `no`); no open ticket (`tools/rulings_tickets.py`: none). R-F21-1 RATIFIED by Hussain 2026-10-17 (addendum 775, verbatim there). Five SELF-RESOLVED, **PROVISIONAL until Hussain's confirm, IN F"
+  },
+  {
+   "id": "R-CL244-3",
+   "first_line": 86671,
+   "text": "RULINGS: none asked; **six self-resolved, PROVISIONAL, IN FORCE AWAITING PRESENTATION (addendum 718), sent to amos-assistant in this turn: R-CL244-2 (junctions for `data/` and `artifacts/` whole), R-CL244-3 (the release beside the live tree"
+  },
+  {
+   "id": "R-CL244-4",
+   "first_line": 86671,
+   "text": "RULINGS: none asked; **six self-resolved, PROVISIONAL, IN FORCE AWAITING PRESENTATION (addendum 718), sent to amos-assistant in this turn: R-CL244-2 (junctions for `data/` and `artifacts/` whole), R-CL244-3 (the release beside the live tree"
+  },
+  {
+   "id": "R-CL244-5",
+   "first_line": 86671,
+   "text": "RULINGS: none asked; **six self-resolved, PROVISIONAL, IN FORCE AWAITING PRESENTATION (addendum 718), sent to amos-assistant in this turn: R-CL244-2 (junctions for `data/` and `artifacts/` whole), R-CL244-3 (the release beside the live tree"
+  },
+  {
+   "id": "R-CL244-6",
+   "first_line": 86671,
+   "text": "RULINGS: none asked; **six self-resolved, PROVISIONAL, IN FORCE AWAITING PRESENTATION (addendum 718), sent to amos-assistant in this turn: R-CL244-2 (junctions for `data/` and `artifacts/` whole), R-CL244-3 (the release beside the live tree"
+  },
+  {
+   "id": "R-CL244-7",
+   "first_line": 86671,
+   "text": "RULINGS: none asked; **six self-resolved, PROVISIONAL, IN FORCE AWAITING PRESENTATION (addendum 718), sent to amos-assistant in this turn: R-CL244-2 (junctions for `data/` and `artifacts/` whole), R-CL244-3 (the release beside the live tree"
+  },
+  {
+   "id": "R-CL244-8",
+   "first_line": 86728,
+   "text": "RULINGS: two asked of Hussain through amos-assistant in the hand-off (R-CL244-9 arm the weekly probe; R-CL244-10 go for the cutover — both HALT classes, neither acted on); **one self-resolved, PROVISIONAL, IN FORCE AWAITING PRESENTATION: R-"
+  },
+  {
+   "id": "R-CL244-11",
+   "first_line": 88252,
+   "text": "RULINGS: none asked; one self-resolved, PROVISIONAL, IN FORCE AWAITING PRESENTATION: R-CL244-11 (the harness `adaptive_apex/governance/gate_report.py` is excluded as a trigger, from its measured fan-out of 82 gates; a NO_SIGNAL gate is name"
+  },
+  {
+   "id": "R-F105-3",
+   "first_line": 89218,
+   "text": "**What was presented.** The provisionals prod-8a (F105, addendum 865) and prod-c5 (F107, addendum 866) self-resolved, each researched and break-tested, in force and awaiting presentation. R-F105-1: an order goes out only from the machine's "
+  },
+  {
+   "id": "R-F105-4",
+   "first_line": 89218,
+   "text": "**What was presented.** The provisionals prod-8a (F105, addendum 865) and prod-c5 (F107, addendum 866) self-resolved, each researched and break-tested, in force and awaiting presentation. R-F105-1: an order goes out only from the machine's "
+  },
+  {
+   "id": "R-F107-2",
+   "first_line": 89218,
+   "text": "**What was presented.** The provisionals prod-8a (F105, addendum 865) and prod-c5 (F107, addendum 866) self-resolved, each researched and break-tested, in force and awaiting presentation. R-F105-1: an order goes out only from the machine's "
+  },
+  {
+   "id": "R-CL-27",
+   "first_line": 90034,
+   "text": "RULINGS: none raised as Hussain's to decide anew — 533 R4 governs CL-74 and CL-75's nomination question (transcribed, not re-asked); three self-resolved provisionals R-F15-1, R-F15-2, R-F15-3 routed to amos-assistant; CL-401 logged with Nee"
+  },
+  {
+   "id": "R-F42-3",
+   "first_line": 90687,
+   "text": "- **Monotone:** no addendum gains an accepted id. 644 loses R-F42-3, never ruled. 793 loses R-F86-1 to R-F86-8, which are self-resolved provisionals, never ruled."
+  },
+  {
+   "id": "R-CL416-1",
+   "first_line": 92427,
+   "text": "RULINGS: CL-416 RULED by Hussain, *\"yes\"* (addendum 967), built as ruled. Three self-resolved provisionals, R-CL416-1, R-CL416-2 and R-CL416-3 PROVISIONAL, IN FORCE AWAITING PRESENTATION (sent to amos-assistant this turn), each break-tested"
+  },
+  {
+   "id": "R-CL416-2",
+   "first_line": 92427,
+   "text": "RULINGS: CL-416 RULED by Hussain, *\"yes\"* (addendum 967), built as ruled. Three self-resolved provisionals, R-CL416-1, R-CL416-2 and R-CL416-3 PROVISIONAL, IN FORCE AWAITING PRESENTATION (sent to amos-assistant this turn), each break-tested"
+  },
+  {
+   "id": "R-CL416-3",
+   "first_line": 92427,
+   "text": "RULINGS: CL-416 RULED by Hussain, *\"yes\"* (addendum 967), built as ruled. Three self-resolved provisionals, R-CL416-1, R-CL416-2 and R-CL416-3 PROVISIONAL, IN FORCE AWAITING PRESENTATION (sent to amos-assistant this turn), each break-tested"
+  },
+  {
+   "id": "R-CL439-1",
+   "first_line": 92658,
+   "text": "**R-CL439-1, self-resolved and PROVISIONAL, sent to amos-assistant with its break-test.** The band's floor is one tick: two reads agree within the larger of the two records' half-widths and one tick of each read."
+  },
+  {
+   "id": "R-CL517-1",
+   "first_line": 95332,
+   "text": "RULINGS: R-CL517-1 (addendum 1056) and R-CL517-2 (addendum 1057) are Hussain's, built as ruled. R-CL517-3 and R-CL517-4 are SELF-RESOLVED, PROVISIONAL, IN FORCE, AWAITING PRESENTATION (addendum 718), each break-tested in the gate (I6, and I"
+  },
+  {
+   "id": "R-F129-1",
+   "first_line": 95585,
+   "text": "**R-F129-1, self-resolved, provisional, IN FORCE AWAITING PRESENTATION:** the section goes as the digest's second message, not as text inside it. The digest alone is 3,411 of Telegram's 4,096 characters and the section 1,921, so one message"
+  },
+  {
+   "id": "R-CL514-1",
+   "first_line": 95587,
+   "text": "RULINGS: none raised. R-CL514-1 is built as ruled, with R-F129-1 self-resolved and provisional, routed to amos-assistant. The two repair rulings above are recorded, already given."
+  },
+  {
+   "id": "R-CL524-1",
+   "first_line": 95660,
+   "text": "## Addendum 1074 — F132 CL-522 and CL-524 FIXED (FOLDED_DONE, no register row): T2 parses each store once while it is unchanged, and its order path writes the one order-event journal, the intent on disk before the send or no send; CL-536, C"
+  },
+  {
+   "id": "R-CL504-1",
+   "first_line": 95729,
+   "text": "RULINGS: none given in this addendum. R-CL504-1 stands as ruled under addendum 1044. All five rows are PROVISIONAL pending Hussain's confirm on the footing of addenda 266 and 267, and that is sent to amos-assistant. No self-resolved ruling:"
+  },
+  {
+   "id": "R-CL50-B1",
+   "first_line": 95771,
+   "text": "RULINGS: none asked anew: CL-50 RULED by Hussain in addendum 1075 and built here. One self-resolved, PROVISIONAL, IN FORCE AWAITING PRESENTATION, sent to amos-assistant: R-CL50-B1, the spec's \"data after the convention's last use\" read as d"
+  },
+  {
+   "id": "R-CL540-1",
+   "first_line": 95799,
+   "text": "**R-CL540-1, self-resolved, provisional, IN FORCE AWAITING PRESENTATION:** the 660 s window. A real outage waits up to about 12 minutes to page; the kill switch and a stuck entry have no such window."
+  },
+  {
+   "id": "R-CL539-1",
+   "first_line": 95801,
+   "text": "**R-CL539-1, self-resolved, provisional, IN FORCE AWAITING PRESENTATION:** the key and the source come off the phone copy and stay on the outbox row. The row named this as the one preference to put to him."
+  },
+  {
+   "id": "R-CL470-2",
+   "first_line": 95901,
+   "text": "RULINGS: CL-542 RULED by Hussain, *\"yes\"*, relayed by amos-assistant 2026-11-04 (a required flag, unattended runs read NEEDS_ARGS). R-CL470-2 self-resolved, PROVISIONAL, IN FORCE, AWAITING PRESENTATION, sent to amos-assistant with its break"
+  },
+  {
+   "id": "R-CL567-1",
+   "first_line": 95906,
+   "text": "*Dated note, 2026-11-06 (session adaptive-apex-oneclick-prod-f7): CL-567 FIXED and folded, in 6d24a1f2.* F108's close read gates peers added after its base as its own, because a missing gate read ERROR outside the attributed set; a pair now"
+  },
+  {
+   "id": "R-CL518-1",
+   "first_line": 95920,
+   "text": "**Self-resolved, provisional, IN FORCE AWAITING PRESENTATION, each break-tested in its note:** R-CL518-1 the session anchor. R-CL518-2 a session venue's finer bar outside the session belongs to no slot (12.3% of SPY's newest 1h bars). R-CL5"
+  },
+  {
+   "id": "R-CL518-2",
+   "first_line": 95920,
+   "text": "**Self-resolved, provisional, IN FORCE AWAITING PRESENTATION, each break-tested in its note:** R-CL518-1 the session anchor. R-CL518-2 a session venue's finer bar outside the session belongs to no slot (12.3% of SPY's newest 1h bars). R-CL5"
+  },
+  {
+   "id": "R-CL552-1",
+   "first_line": 95920,
+   "text": "**Self-resolved, provisional, IN FORCE AWAITING PRESENTATION, each break-tested in its note:** R-CL518-1 the session anchor. R-CL518-2 a session venue's finer bar outside the session belongs to no slot (12.3% of SPY's newest 1h bars). R-CL5"
+  },
+  {
+   "id": "R-CL558-1",
+   "first_line": 95920,
+   "text": "**Self-resolved, provisional, IN FORCE AWAITING PRESENTATION, each break-tested in its note:** R-CL518-1 the session anchor. R-CL518-2 a session venue's finer bar outside the session belongs to no slot (12.3% of SPY's newest 1h bars). R-CL5"
+  },
+  {
+   "id": "R-CL521-J1",
+   "first_line": 95951,
+   "text": "**PROVISIONAL R-CL521-J1, self-resolved, IN FORCE, AWAITING PRESENTATION.** Where two orders land on one close, the later goes to the next close, one bar past the ruling's first close, and pays its leg there. Alternatives: net them (rejecte"
+  },
+  {
+   "id": "R-CL571-2",
+   "first_line": 96156,
+   "text": "**Self-resolved, PROVISIONAL, researched and break-tested, IN FORCE, AWAITING PRESENTATION, sent to amos-assistant.** R-CL571-2: \"routine\" reads above 5% of a name's last 252 bars carrying no range, read up to that bar (window chosen a prio"
+  },
+  {
+   "id": "R-CL571-3",
+   "first_line": 96156,
+   "text": "**Self-resolved, PROVISIONAL, researched and break-tested, IN FORCE, AWAITING PRESENTATION, sent to amos-assistant.** R-CL571-2: \"routine\" reads above 5% of a name's last 252 bars carrying no range, read up to that bar (window chosen a prio"
+  },
+  {
+   "id": "R-CL570-2",
+   "first_line": 96156,
+   "text": "**Self-resolved, PROVISIONAL, researched and break-tested, IN FORCE, AWAITING PRESENTATION, sent to amos-assistant.** R-CL571-2: \"routine\" reads above 5% of a name's last 252 bars carrying no range, read up to that bar (window chosen a prio"
+  },
+  {
+   "id": "R-CL570-3",
+   "first_line": 96156,
+   "text": "**Self-resolved, PROVISIONAL, researched and break-tested, IN FORCE, AWAITING PRESENTATION, sent to amos-assistant.** R-CL571-2: \"routine\" reads above 5% of a name's last 252 bars carrying no range, read up to that bar (window chosen a prio"
+  }
+ ]
+}

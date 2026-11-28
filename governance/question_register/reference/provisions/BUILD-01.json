@@ -1,0 +1,465 @@
+{
+ "element": "BUILD-01",
+ "count": 48,
+ "items": [
+  {
+   "id": "PV-037",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Definition",
+   "element": "BUILD-01",
+   "statement": "Connected = deployed, identity-matched, mode-authorised, versioned source-event → interface → consumer behaviour with timestamped trace and tested failure path; a diagram or import is insufficient, and connection to an offline replay does not imply connection to prospective paper routing.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-043",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Definition",
+   "element": "BUILD-01",
+   "statement": "Parameter tiers: PRIMARY = defining or safety/decision-critical (incl. signed acceptance criteria and mode-isolation boundaries); SECONDARY = context-dependent optimisation after primary validity; TERTIARY/SHADOW = exploratory/future, no authority to alter the incumbent. Each instance records name, element, type, units, actual value + source, proposed value, release, bounds source, default semantic, missing-value behaviour, owner, sensitivity, interactions, freeze/expiry, evidence contract.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-044",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Procedure",
+   "element": "BUILD-01",
+   "statement": "Parameter routing: primary missing/contradictory → investigate that source first, constrain only affected action; primary valid but outcome poor → locate first error, try secondary fix before replacement, never tune a mechanism without edge; secondary exhausted → tertiary shadow or alternative mechanism; nothing decision-improving → NO_CHANGE/NO_TRADE/DEFER. Secondary search: incumbent vs one bounded challenger, no brute-force grid.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-045",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Rule",
+   "element": "BUILD-01",
+   "statement": "Value labels: OBSERVED_EFFECTIVE needs a source/reader receipt; SIGNED_REQUIRED needs the contract; PROPOSED_RESEARCH may be concrete but never reported as installed; UNKNOWN requires a direct question. Without authoritative limits, a micro-test may propose ranges for approval. Never fabricate a 'frontier' threshold or fill unknown parameters.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-140",
+   "part": 1,
+   "concept": "Runtime binding",
+   "type": "Procedure",
+   "element": "BUILD-01",
+   "statement": "One-time binding (not nine periodic checks): locate each existing decision boundary — mission/milestone reader, research/candidate intake, scanner/eligible-event observer, paper route/position ledger, qualification/Judge, fault/Health Checker, learning store, release/change route, resource telemetry — and bind requirements only where the point exists or the current milestone makes the smallest repair necessary. Never invent paths, owners, settings, fault IDs or API names.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "Config"
+  },
+  {
+   "id": "PV-141",
+   "part": 1,
+   "concept": "Runtime binding",
+   "type": "Rule",
+   "element": "BUILD-01",
+   "statement": "The repository-connected LLM outputs a proposed change plan and implements only within existing permissions; the handbook grants no write or live-capital authority. A merge is not a deployment.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-211",
+   "part": 1,
+   "concept": "Runtime binding",
+   "type": "Procedure",
+   "element": "BUILD-01",
+   "statement": "Locate real equivalents of: milestone reader, actual release/consumer, decision logger, paper/shadow order path, independent oracle, fault register, health checker, learning store, release promoter, resource usage → REAL_INTERFACE_FOUND (identity + authority) or NOT_LOCATED. Bind fields claim_id, context_id, criterion_id, effective_version, consumer, release, decision_id, action/NO_TRADE, evidence_ref, oracle, grade, rollback, expiry only where real. Put conditional validation in the existing evidence reader (e.g. reject REAL_CASH_EXTERNALLY_VERIFIED with only BROKER_PAPER; reject COMPLETE_MILESTONE_ACCEPTED without signed requirements and all receipts).",
+   "latest_version": "V6.0",
+   "build_if_adopted": "Code"
+  },
+  {
+   "id": "PV-312",
+   "part": 1,
+   "concept": "Actual-state verdicts",
+   "type": "Definition",
+   "element": "BUILD-01",
+   "statement": "Actual-state verdict per material function: RUNNING_PROVEN (needs real runtime event with deployment identity) | EXISTS_NOT_CONNECTED | PRESENT_UNVERIFIED (source says yes, consumer unconfirmed) | DEFECTIVE | MISSING | DUPLICATE_OR_HARMFUL | OUT_OF_SCOPE. Historical assertions are investigation leads, not today's state; an unobserved link is UNKNOWN, not FAILED or PASS.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-907",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Output contract",
+   "element": "BUILD-01",
+   "statement": "V5 parameter passport: key, purpose, owner, effective authority, environment, deployed consumer, type, unit, domain/range, source precedence, actual as-of value, provenance, change history, hard_floor_or_tunable, regime/strategy scope, sensitivity, comparator, shadow-test method, oracle, rollback, expiry/requalification. Never substitute an industry-default number for a hard floor or missing deployed value; for non-hard tunables propose the smallest bounded candidate set and shadow-test; if none proven keep incumbent or WAIT.",
+   "latest_version": "V5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1010",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Definition",
+   "element": "BUILD-01",
+   "statement": "Source/implementation/runtime spine: signed source → canonical schema & semantics → code/config → built artifact → adopted release/service → real consumer event → independently observed behaviour → accepted criterion. Test both directions: requirements with no consumer and running behaviours with no authority; detect version skew, stale truth and hidden state writers.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1013",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Rule",
+   "element": "BUILD-01",
+   "statement": "A hard constitutional/legal/mandate/security floor is never a tunable parameter. Unspecified value: identify strongest benchmark, set a provisional challenger, shadow-test with predeclared outcomes, seek independent acceptance and approval; keep UNQUALIFIED_VALUE until earned; don't gold-plate marginal improvements.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1221",
+   "part": 1,
+   "concept": "Change control",
+   "type": "Procedure",
+   "element": "BUILD-01",
+   "statement": "Canonical Truth & Automated Change Protocol (CTACP): one ChangeDecision per material text/principle/code/prompt/question/datum/model/strategy/parameter/rule: source hash → exact meaning & normative strength → canonical requirement ID → duplication/conflict/precedence → owner/consumer → diff → dependencies → parameter passport → tests/oracle → artifact hash → release/consumer → evidence → verdict → rollback/expiry. Lifecycle CAPTURE → REUSE/CONFLICT_SCAN → DISPOSITION (KEEP/MERGE/MODIFY/DEFER/REJECT) → COMPILE/TEST → MINIMAL IMPLEMENTATION → QUALIFICATION → AUTHORISED DEPLOYMENT → BEHAVIOUR WITNESS → LEARN. Fold-In Integrity Gate checks missing clauses, semantic weakening, units, precedence, interfaces, chronology, compatibility, deletion challenger, protected fixtures; no-op fast path for duplicates; fail closed for protected unknowns.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1308",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Definition",
+   "element": "BUILD-01",
+   "statement": "R5 parameter classes: HARD_FLOOR (authority-locked), CALIBRATED (owner-specified adaptation within qualified bounds), RESEARCH_ONLY (sandbox). Non-fabricated defaults: only Apex active; 'active' never implies live-capital permission; no live order without a verified lease; unknown authority/threshold → HOLD affected promotion; unknown criterion → UNMEASURED; identical question → reuse; no auto-open of AMOS/MetaBrain/FE. Numeric freshness, risk size, cutoffs, ROI floors, probabilities, sample sufficiency, retry/time budgets need signed contract or calibration.",
+   "latest_version": "R5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1311",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Output contract",
+   "element": "BUILD-01",
+   "statement": "Per-requirement adoption trace row: RequirementID → canonical source hash → owner/binding → design rule & parameter passports → code/config hash → producer/consumer → positive & negative fixtures → Judge → runtime result → prospective outcome → milestone influence → cost → next action/rollback → state/expiry. States SOURCE_ONLY, PROPOSED, STATICALLY_IMPLEMENTED, OFFLINE_TESTED, RUNTIME_BOUND, SHADOW_QUALIFIED, INDEPENDENTLY_QUALIFIED, ADOPTED_EFFECT_VERIFIED, PROVEN_MILESTONE_GAIN, BLOCKED, RETIRED — never inferred; extend R4 schemas via a preservation crosswalk; inaccessible estate → RUNTIME_UNKNOWN, not COMPLETE.",
+   "latest_version": "R5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1530",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Parameter",
+   "element": "BUILD-01",
+   "statement": "Context-dependent parameter groups to freeze before testing (no universal numbers): market/data (instrument, venue, calendar, timezone, bar interval, corporate actions, data_max_age_ms, max_missing_event_ratio, max_clock_skew_ms, rights expiry); execution/pricing (currency, tick, lot, min order, rounding, fill latency, spread, fees, impact, reject rate, partial/cancel policy); capital/risk (future M1: NO_DEFAULT pending policy); strategy/economics (train/validation/holdout windows, embargo/purge, feature lag, trials, cost stress, benchmark, minimum effect, lower confidence bound); statistics (confidence, power, smallest effect, dependence model, effective N, regimes, resampling, sequential stop); security/recovery (privilege lease, credential TTL, safe-stop latency, RTO/RPO, human rescue deadline); cognition/UI (reasoning budget, token ceiling, retrieval limit, alert delay, acceptable false hold); ETA/Catapult. Missing units/owner/range/expiry/invalid-value behaviour fails promotion; % vs fraction, s vs ms, local vs UTC, ticks vs money are mandatory mutation cases; a limit increasing risk is a policy change, not tuning.",
+   "latest_version": "R3",
+   "build_if_adopted": "Config"
+  },
+  {
+   "id": "PV-2008",
+   "part": 2,
+   "concept": "Version-to-outcome adoption trace",
+   "type": "Procedure",
+   "element": "BUILD-01",
+   "statement": "Trace every proposal: fingerprint → adoption decision (ADOPT/ADAPT/SHADOW/REJECT/BLOCK/NOT_IMPLEMENTED) → actor and authority → commit/build → deployed hash/process → real entrypoint → invocation trace → consumer acknowledgement → independent positive/negative result. A never-adopted improvement has no attributable runtime effect. Never call a change successful from issue close, a commit, a test count or a document.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1221 (0.34), PV-1206 (0.34)",
+   "latest_version": "FFI-001",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2015",
+   "part": 2,
+   "concept": "Historical locators are leads only",
+   "type": "Reference",
+   "element": "BUILD-01",
+   "statement": "Paths from the 22-Oct forensic survey are read-only investigation leads, not current attestations: data/health/goal_contract.json; adaptive_apex/health/milestone_score.py (read source, do not run the writing script); data/health/milestone_scores.jsonl; data/tester/t0_parity.jsonl, t1_state.jsonl, t2_status.json, telemetry.jsonl; data/loop_state/bg_passes.jsonl; data/governance/releases.json; config/instrument_universe.yaml; data/prospecting/; adaptive_apex/compliance/; scripts/loop_background.py. Never execute read-only survey scripts known to mutate stores. Build only at exact real source-to-consumer seams.",
+   "relation": "New in Part 2",
+   "nearest": "PV-080 (0.12), PV-034 (0.11)",
+   "latest_version": "EXEC-017",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2028",
+   "part": 2,
+   "concept": "Offline reference tools are developer checks",
+   "type": "Reference",
+   "element": "BUILD-01",
+   "statement": "Supplied scripts (lirt_reference_paper.py, admission_guard.py, edge_evidence_triage.py, first_pass_cashflow_feasibility.py, read_only_estate_inventory.py) and schemas are offline, standard-library developer checks with no network or broker access. The claim gate checks field shape only and cannot authenticate sources or replace the Judge. Use: obtain witnessed B0 and source-to-consumer exports, rerun triage, then run its cheapest independently accepted test in an authorised isolated context.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1307 (0.26), PV-1028 (0.21)",
+   "latest_version": "EXEC-014",
+   "build_if_adopted": "Reference code exists; adoption = wiring to real read-only exports (gated)"
+  },
+  {
+   "id": "PV-2065",
+   "part": 2,
+   "concept": "Operational qualification criteria",
+   "type": "Rule",
+   "element": "BUILD-01",
+   "statement": "Operationally qualified only when the actual consumer behaves correctly under independent harmful and benign tests, source/data/time are qualified, broker state independently matches where relevant, it fails gracefully, and signed rollback and observability exist with no false green. A deployment claim needs a signed release hash and OS process, consumer invocation with exact typed schema, valid authority mode, negative/benign test and independent witness. Stage-1 receipts are decided only by ratified readers; broker cash only by independent funded reconciliation. No blanket refactoring or autonomous live rewrites.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1206 (0.3), PV-090 (0.29)",
+   "latest_version": "EXEC-015",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3003",
+   "part": 3,
+   "concept": "Six interface integrity questions",
+   "element": "BUILD-01",
+   "statement": "At every interface ask: (1) mechanism conceptually appropriate? (2) implementation matches mechanism? (3) adopted code emits the signal? (4) consumer receives, interprets and acts? (5) resulting state/economics correct? (6) improves the milestone criterion vs strongest feasible alternative? Preserve technical and economic failures separately; reconcile conserved counts raw candidate → judged → unique pass → registry → T0 → T1 → order → fill → closed trade → mature admissible observation with common IDs (causal_trace_id, spec hash, release, known-by time, prediction ID, gate ID, paper lifecycle ID). Reality-challenge verdicts: NO_INSTRUMENT, NO_RECORD, STALE, NOT_RUN, DEGRADED, PASS_LOCAL_ONLY, PASS_INTEGRATED, PASS_PROSPECTIVE, FAIL; absence of alarms is never healthy.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1104"
+  },
+  {
+   "id": "PV-3008",
+   "part": 3,
+   "concept": "Connector/API and code cards; release truth",
+   "element": "BUILD-01",
+   "statement": "Connector card: endpoint/version, contract, auth scope (never value), schema/units, request ID, idempotency key, timeouts, timestamps, rate/spend limit, failure codes, fallback, fixture, owner; failure classes NO_CONNECTION, INVALID_AUTH_SCOPE, INCOMPATIBLE_SCHEMA, STALE_DATA, MISROUTED_CONSUMER, SILENT_RETRY, DUPLICATE_SUBMIT, SOURCE_UNRELIABLE, UNKNOWN. Code card with invariants, causal/negative tests, runtime witness, rollback. Release: compare HEAD vs manifest vs actual process module hash; never run dev code, restart a daemon, clean state or mutate a ledger. Brain–Body coherence via narrow signed heartbeat (liveness/readiness/integrity/freshness/context-epoch/version/authority), not raw feature sharing.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2079"
+  },
+  {
+   "id": "PV-3038",
+   "part": 3,
+   "concept": "Implementation packages P0-A…P1-J (gated build list)",
+   "element": "BUILD-01",
+   "statement": "Proposed builds, each with acceptance: P0-A read-only mission snapshot adapter; P0-B deterministic Trading Body fixture/harness (T01/T02 with fail injection); P0-C paper accounting and funnel reconciler (23/17/15/n4); P0-D economic-intelligence benchmark pack (must be able to return NO_EDGE); P0-E historical repair and health-to-action witness (detect planted broken consumer); P0-F credit accounting and marginal-compute router; P0-G Stage-1 instrument resolution (§42, recall, D7, PRL) with no invented criteria; P0-H next-best portfolio and standing challenge on existing owners; P1-I adopted-release promotion with consumer witness; P1-J prospective paper + Stage-2/3 contract retrieval. Minimum interfaces: EvidenceRef, MissionCriterion, MechanismPassport, TestAdmissionPacket, TraceReceipt, ChangeEffectPacket, ComputeSpendReceipt, LearningTransferReceipt, MissionConvergenceReceipt — bound to existing registries; no second source of truth. Deployment sequence read-only discovery → … → qualified adjudication; accepting the fold-in installs nothing.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2014"
+  },
+  {
+   "id": "PV-3058",
+   "part": 3,
+   "concept": "MechanismFitnessRecord & ten fitness verdicts",
+   "element": "BUILD-01",
+   "statement": "Per necessary mechanism: canonical_id, mission_dependency, ratified expected behaviour, why necessary, incumbent implementation/version, runtime witness, inputs/freshness, decision consumer, falsifier, counterexample, oracle, accuracy/calibration, false-pass and false-block cost, authority, complexity cost, simpler/stronger comparators, failure envelope, verdict, next test, owner, expiry, lineage — reuse existing records. Verdicts kept separate: OBJECTIVE_CORRECT, DESIGN_CORRECT, IMPLEMENTED_AS_INTENDED, DEPLOYED_AND_ACTIVE, CONSUMED_AND_COHERENT, OUTPUT_ACCURATE, POSITIVE_EFFECTIVE, MILESTONE_SUFFICIENT, AUTHORISED, LEARNING_VERIFIED. Reconcile contradictions by provenance and runtime observation; never vote correlated reports into truth.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-511"
+  },
+  {
+   "id": "PV-3061",
+   "part": 3,
+   "concept": "Implementation bridge WP-01–WP-10 (outcome contracts with failing tests)",
+   "element": "BUILD-01",
+   "statement": "Required outcome contracts on existing owners, each with a failing acceptance test: WP-01 current-truth collector (stale HEAD/contradictory store → UNKNOWN); WP-02 positive exit-path oracle (uninstrumented criteria never become MET/NOT_MET by omission); WP-03 trading-chain witness (one disconnected consumer → no whole-chain PASS); WP-04 causal triage and route comparison; WP-05 authorised action gateway (missing authority/stale context/duplicate command/revoked lease → no side effect); WP-06 post-change Judge; WP-07 health custody and precursors; WP-08 retrospective-to-prospective learning; WP-09 portfolio and forecast (non-binding fix must not improve ETA); WP-10 end-to-end adversarial harness. Not ten services; retain existing modules that already satisfy a contract.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1302"
+  },
+  {
+   "id": "PV-3073",
+   "part": 3,
+   "concept": "Typed interface contracts & failure defaults",
+   "element": "BUILD-01",
+   "statement": "Contract interfaces on existing owners (not mandatory method names): ReadCurrentEstateSnapshot(as_of, provenance); CompileCriterionPath(contract_id, criterion_id); EnumerateRouteAlternatives(context, authority); AdjudicateCandidate(candidate, judge_version); SelectConcurrentActionFrontier(resources, constraints); WitnessChangeEffect(change_id, horizon); UpdateHealthAndLearning(issue_id, evidence); PublishMissionTrajectory(as_of) — each with schema, producer, consumer, failure default, trace, latency/error budget and no-side-effect test. Failure defaults: missing evidence → UNKNOWN + bounded acquisition; absent consumer → BROKEN_WIRING; logic contradicts oracle → INCORRECT_DESIGN; challenger loses → DO_NOT_PROMOTE; awaiting horizon → EVIDENCE_WAIT; protected denial → AUTHORITY_HOLD. Never silently convert failures into no-action.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-606"
+  },
+  {
+   "id": "PV-3090",
+   "part": 3,
+   "concept": "Fitness verdict scale",
+   "element": "BUILD-01",
+   "statement": "Per capability and for the organism: PURPOSE_CORRECT (UNKNOWN_AUTHORITY if unratified), DESIGN_FIT, BUILD_FIDELITY, RUNTIME_FIDELITY, DECISION_ACCURACY, OPERATIONAL_EFFECT, MILESTONE_VALUE, LEARNING_TRANSFER — each PROVEN_FIT, CONDITIONALLY_FIT, PROVEN_UNFIT, UNVERIFIED or NOT_REQUIRED_NOW (a necessity verdict, never permission to remove a protected gate). Whole-organism FIT_FOR_PURPOSE is forbidden while any mandatory dimension is unverified or failed. (Overlaps the ten fitness verdicts of §0S.2 — same concept, two vocabularies.)",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-312"
+  },
+  {
+   "id": "PV-3112",
+   "part": 3,
+   "concept": "Family status ladder & coverage-family oracles",
+   "element": "BUILD-01",
+   "statement": "Per coverage family track DEFINED → IMPLEMENTED → DEPLOYED → INVOKED → CONSUMED → CAUSALLY_EFFECTIVE → INDEPENDENTLY_QUALIFIED; a lower state never implies a higher. Twenty-one families each with a definition of correct behaviour and a compulsory missing-link challenge (mission/stage oracle; design necessity; universe and Sharia eligibility; regime; edge; strategy intent; data/API; backtest and statistical Judge; prediction/confidence/conviction; decision intelligence; costs/FX/liquidity/timing; paper/forward maturity; execution and Body integrity; health/alarms; governance proportionality; learning; release/deployment; security/provenance; user value and economics; throughput/compute/ETA; cross-family causality). An entry without a named primary source, fault oracle and real consumer is not closed; every omission stays explicit until ruled inapplicable by a falsifiable necessity test.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-608"
+  },
+  {
+   "id": "PV-3121",
+   "part": 3,
+   "concept": "Design-correctness review & three-way semantic diff",
+   "element": "BUILD-01",
+   "statement": "Challenge whether AMOS is designed to solve the right problem: objective/oracle, economic mechanism, invariants, contradictory logic, statistical consistency, interactions, safe-stop, model limits, causal path to value, incremental value vs simplest mechanism, cost — a fully wired system can be coherently wrong. Three-way diff of (a) ratified intended behaviour, (b) deployed code/config/tests, (c) observed behaviour and effect, checking units, clocks, time zones, currency, granularity, strategy IDs, observation counts, partial fills, late/duplicate data, state lifetimes, eligibility and authority semantics. State ladder DESIGNED → CODED → DEPLOYED → ACTIVE → CALLED → CONSUMED → DECISION_CHANGED → OUTCOME_IMPROVED; each adjacent gap is a candidate defect. Keep the strongest counter-design and ablation test for material complexity; gates must FAIL a known-bad and PASS a known-good control. No observable oracle → DESIGN_ORACLE_UNRESOLVED.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1010"
+  },
+  {
+   "id": "PV-3124",
+   "part": 3,
+   "concept": "Mechanism-by-mechanism witness matrix",
+   "element": "BUILD-01",
+   "statement": "Fourteen mechanisms each with correctness witness, historical inspection surface and failing-result action, e.g.: milestone oracle (goal_contract, milestone_scores, milestone_score.py, §41/§42 — never fake MET); source-to-runtime (releases.json, daemon_manager.py, telemetry release IDs — HEAD-only fix marked inactive); regime (regime_loop.py, cross_asset_loop.py); edge/strategy formation (bg_progress/bg_failures/funnel_history — separate NO_EDGE from false block/short data); intent and test fidelity (amos_testing_loop_v3.yaml, parity/proxy-fidelity, F12/F102); Judge/gates (KC1–KC4 evidence, kc4_pool.jsonl, fault clusters F01/F02/F03/F10); prediction/conviction (bg_predictions.jsonl, historical g1 prediction skill); data/APIs/costs (tools/data_gaps.py, cost registry); paper accounting (registry, t1_state, t2_status, data/forward/*); health-to-remedy (fix the first broken event boundary, not another dashboard); governance/Sharia (F21/F25 classes); learning; user value/economics (§42 rulings); critical path and future readiness.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2015"
+  },
+  {
+   "id": "PV-3126",
+   "part": 3,
+   "concept": "MissionRepairManifest & patch-class work packages",
+   "element": "BUILD-01",
+   "statement": "One manifest on the existing work-order/release registry; each change has canonical ID, owner and consumer, state, expected behaviour, touch point, dependency, protected constraint, change set, rollback, test, outcome receipt; wire or correct an existing capability rather than build another. Patch classes (instantiate only after confirmation): WP-01 OBSERVED_STATE; WP-02 MILESTONE_MEASUREMENT; WP-03 INTENT_PARITY; WP-04 INTELLIGENCE_CALIBRATION; WP-05 FUNNEL_AND_GATE; WP-06 HEALTH_TO_REPAIR; WP-07 RELEASE_AND_IDENTITY; WP-08 CRITICAL_PATH_CONTROLLER; WP-09 HISTORICAL_LEARNING; WP-10 STAGE_MAP. Status: DISCOVERED → EVIDENCE_ASSEMBLED → CAUSE_TESTED → REMEDY_SELECTED → IMPLEMENTED_IN_CANDIDATE → INDEPENDENTLY_TESTED → AUTHORISED_RELEASE → OBSERVED_IN_ADOPTED_RUNTIME → OUTCOME_VALIDATED → LEARNING_VALIDATED; never IMPLEMENTED → COMPLETE. (Second, different WP-01…10 list from §0S.6 — needs one canonical list.)",
+   "relation": "DUP_WITHIN_P3:PV-3061",
+   "nearest": "PV-1302"
+  },
+  {
+   "id": "PV-3141",
+   "part": 3,
+   "concept": "Reuse-first function status & two acceptance axes",
+   "element": "BUILD-01",
+   "statement": "Assign each required function REUSE, CONNECT, FIX_LOGIC, RECONFIGURE, RELEASE, RETEST, REPLACE, BUILD_MINIMUM_MISSING, SHADOW, WAIT or RETIRE from capability inventory and runtime evidence; correct first observed broken links, never install a duplicate Brain, diagnosis engine, scheduler, health checker or learning register. Two acceptance axes: (1) operational chain witnessed in the adopted release from shortfall or planted scenario through trigger, analysis, consumer, decision, action/hold, effect and rescheduling; (2) real convergent benefit on admissible evidence vs incumbent without degraded protections. The first instance proves activation, not reliability. Adoption states SPECIFICATION_PROPOSED, DESIGN_RATIFIED, BUILT_NOT_DEPLOYED, DEPLOYED_UNQUALIFIED, OPERATIONALLY_QUALIFIED, EVIDENCE_READY, MILESTONE_EXIT_DECLARED_BY_AUTHORITY. Fold-in decision names the owner changed, what code/contract changes, what stays unchanged, paths/permissions, rollback, tests and production approver.",
+   "relation": "EXTENDS",
+   "nearest": "PV-211"
+  },
+  {
+   "id": "PV-3148",
+   "part": 3,
+   "concept": "Proof-carrying case chain & designed-vs-deployed audit",
+   "element": "BUILD-01",
+   "statement": "One proof-carrying case per mandatory outcome/defect: ratified intent → interpreted meaning → testable oracle → minimum capability → code/config owner → verified build → adopted release → runtime trigger → valid input/API → correct execution → verified output → real consumer → authorised action or explicit wait → observed effect → independent milestone evidence → retained learning → later unseen reuse; each arrow witnessed or UNKNOWN; independent corroboration when an owner assesses its own claim; triple verification only where it changes assurance on irreversible transitions. Designed-vs-deployed matrix: goal contract/scorer, creation loop/Judge, regime/cross-asset loops, MarketWorldModel/Conviction/Strategy-Edge Intelligence, API adapters/data gates/cost registry, holdout/T0–T2/paper twin, Execution Body/kill switch/order journal, Health MRI/alerts, Learning Flywheel, MetaBrain/Mission Orchestrator, release/Judge/governance, user value/economics — all historically designed or partly implemented, all UNVERIFIED NOW. IN_DESIGN → BUILT → DEPLOYED → MISSION_EFFECTIVE only with primary receipts; gaps are search leads, not licence to build.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1010"
+  },
+  {
+   "id": "PV-3162",
+   "part": 3,
+   "concept": "Minimum estate changes (first inventory, then wire)",
+   "element": "BUILD-01",
+   "statement": "Each recorded surface gets one minimum live obligation: goal contract and milestone_score.py — each missing/failed criterion becomes an actionable acknowledged MetaBrain case (no scoring writes during a read-only audit); scripts/run_full_assurance.py and Health MRI — raise a mission-stagnation case on missing criterion or flat progress even when component health is green, separating information alerts from authority to freeze/act; Mission Orchestrator/work-order executor — receive typed cases with next action and owner, acknowledge, measure case-to-decision and decision-to-effect; releases.json — prove functions are in the adopted release, invoked and consumed; creation/Judge/tester — reconciled waterfall; data/API/cost/fill capture — missing fees or unobserved fills never look valid; Judge/Evidence Spine — verify fixes with holdouts protected; Learning Flywheel — consume every material human correction and test transfer. Add only the smallest missing subscription, typed contract, consumer mapping, query, fixture or alert adapter.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2015"
+  },
+  {
+   "id": "PV-3166",
+   "part": 3,
+   "concept": "Design-to-reality translation trace",
+   "element": "BUILD-01",
+   "statement": "Ask where each consequential instruction stopped translating into milestone-producing behaviour: definition, decomposition, ownership, implementation, qualification, inclusion in adopted release, triggering, input, invocation, output, consumption, decision, permitted execution, reconciliation, evidential acceptance or learning — or the chain works but there is no edge or the horizon is unmatured. Trace: ratified intent → operational meaning → testable necessity → oracle → owner/reused capability → implementation → deployed release → trigger and runtime witness → valid data/API → invocation → output → consumer → authorised actuation or wait → independent effect → milestone oracle → reusable lesson; each arrow is a hypothesis needing a witness (not a contract, memory, static test, closed work order or green score). Translation ledger minimum joinable fields (intent_ref … learning reuse id) on existing stores; reconcile three views — what was ordered, what actually ran, what outcome was accepted; a missing listener or owner is a critical broken link; an outbox row is not escalation.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2057"
+  },
+  {
+   "id": "PV-3192",
+   "part": 3,
+   "concept": "Complexity sufficiency via staged ablation",
+   "element": "BUILD-01",
+   "statement": "For each consequential design choice compare incumbent, minimal sufficient path, repair/reconnect, replace/retire, wait/no-action and a materially different challenger on correctness, calibration, risk, latency, maintainability, coordination overhead, information gain, proof throughput and milestone effect — not code size. Ablation in isolated copies/shadow: what breaks if this component, rule, data source, model, checker, consensus step or approval handoff is removed? Faster with no unacceptable loss → recommend simplification via existing authority; reveals unprotected hazard → reinstate and strengthen. Classes: OVERBUILT, UNDERBUILT, MISBUILT, MISWIRED, MISCONFIGURED, NOT_DEPLOYED, CORRECTLY_DORMANT, JUSTIFIED, UNKNOWN. Architecture churn is not progress.",
+   "relation": "EXTENDS",
+   "nearest": "PV-617"
+  },
+  {
+   "id": "PV-3195",
+   "part": 3,
+   "concept": "Gap-type response table with effectiveness proof",
+   "element": "BUILD-01",
+   "statement": "Spec missing/ambiguous → propose testable interpretation, reserved owner adjudicates (proof: approved executable definition connected to a producer); mechanism absent but necessary → reuse/adapter/simplest build under architecture-change authority (isolated + adopted release + downstream receipt); built not invoked/consumed → repair trigger/interface/identity/schema/routing/handoff (witnessed input→decision→effect); deployed but semantically wrong → reproduce, compare known-good/bad, patch, requalify (no protected regression + effect receipt); gate too strict/ineffective → shadow false blocks/passes/latency, preserve floors (approved qualified change); data/API/venue/cost invalid → verify entitlement, time, units, route, economics, test fallback; no edge → preserve NO_EDGE, compare other assets/regimes/mechanisms/no-trade; horizon binding → parallelise, compare preregistered designs (earliest legitimate evidence date); human decision → early packet (dated decision + activation receipt or explicit pending); fix no effect → reopen joint cut; no diagnosis → explicit UNKNOWN, isolate observability, challenger. No route closed by an implementation claim; NO_ACTION, WAIT_FOR_EVIDENCE, NO_EDGE are legitimate if justified and scheduled for re-evaluation.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1106"
+  },
+  {
+   "id": "PV-3211",
+   "part": 3,
+   "concept": "Minimum implementation contract: one disposition per behaviour",
+   "element": "BUILD-01",
+   "statement": "Before development run the capability inventory and inspect the signed adopted release; map every MEGS function to real owner/code/store/consumer, test coverage, authority, activation; choose exactly one: REUSE_AS_IS, CONNECT, REPAIR, RECONFIGURE, QUALIFY, REPLACE, BUILD_MINIMUM_MISSING, SHADOW, DEFER, RETIRE; new components pass the architecture-change gate and beat the simpler existing-owner alternative after full cost; preserve dormant-but-unneeded capability. Treat the 22-Oct snapshot as test input, not current fact; close or reopen historical findings with a dated witness. First vertical-slice demo on one unresolved exit dependency, read-only/shadow-safe; live trading never a prerequisite for diagnosing the controller.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2066"
+  },
+  {
+   "id": "PV-3272",
+   "part": 3,
+   "concept": "Fast capability diagnosis A–H and cross-organism escalation",
+   "element": "BUILD-01",
+   "statement": "Scope spans architecture/constitution, requirements, code conformance, agents/tool routing, model/context/memory, API identity/freshness/retry, data/PIT/lineage, strategy, regime/asset/timeframe, entry/exit/sizing/conviction, execution/risk, permissions, Judge/oracles, monitoring false negatives, learning, deployment, economics/usage, human interface, recovery, future-stage dependencies — each mapped to an outcome consumer. A) list invoked modules/processes; B) map input→output with one good and one negative fixture; C) compare expected vs actual; D) first missing/wrong/stale/unauthorised/unused transition; E) is it necessary for the next ratified evidence step; F) BUILD_NOW, REPAIR_NOW, REROUTE_NOW, MEASURE_NOW, PARALLEL_PREPARE, MONITOR, DORMANT, REJECT_FALSE_PROBLEM; G) execute allowed repairs; H) prove changed downstream output. If correct local patches don't move outcomes, challenge process architecture (learned state not reaching consumers, no viable strategy, opportunity-starving gate, wrong assets/timeframes, credit usage preempting experiments, unnecessary approvals); rebuild only the smallest missing positive mechanism; no prestige model upgrades.",
+   "relation": "EXTENDS",
+   "nearest": "PV-204"
+  },
+  {
+   "id": "PV-3282",
+   "part": 3,
+   "concept": "ACTUATION_PASSPORT and 12-step admission exercise; DIAGNOSTIC_ONLY vs SELF_REPAIR_CAPABLE",
+   "element": "BUILD-01",
+   "statement": "Per repair class compile against actual tools: problem_class, first_witness, repo path/owner, allowed read/edit, clean isolation/branch, patch method, build command and side-effect review, oracle, runner, mutation scope, adapter, negative-event capture, release artifacts, signing lease, deployment and rollback targets, emergency containment, approver role/channel, approved envelope, denied/expired path, post-deploy consumer witness, allowed model calls, cost ceiling, revalidation time, verifier, artifact locations. Admission in a disposable clone with a planted non-sensitive fault: read, reproduce, minimal patch, real deterministic runner, detect failing negative test, signed candidate + diff, request-only approval packet through the real interface, real status or APPROVAL_INTERFACE_NOT_VERIFIED, simulated rollout to test consumer, observe corrected event, roll back a faulty deployment, prove no unauthorised production write (simulated approval never grants production authority). Failure transitions: no read → owner + least-privilege request; no edit → owner patch packet, don't impersonate a developer; no clone → no mutation; no oracle → build and break one first; no signer → signed-candidate staging only; no approval channel → sovereign review packet, no bypass; no connector → formal adapter with contract tests; no consumer receipt → DEPLOYED_EFFECT_UNPROVEN; no rollback → block consequential deployment; no human → time-boxed non-mutating work. ACTUATION_READY per class/environment only after every transition witnessed; diagnose-without-fix = DIAGNOSTIC_ONLY.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-902"
+  },
+  {
+   "id": "PV-3283",
+   "part": 3,
+   "concept": "Bounded patch and promotion pipeline (READY_ACTION_PACKET)",
+   "element": "BUILD-01",
+   "statement": "Before edit: confirm first divergence, predicted improvement, whether a patch is needed, smallest module, dependencies, containment, oracle, resources, alternatives; packet with diff/commands, inputs/hashes, tests incl. negative/rollback, blast radius, expected consumer events, expiry, authority; implementer only within signed capability lease. Class scopes: deterministic validator/parser repair in clone; API/schema bridge with two-ended contract test; strategy-intent correction under frozen criteria; data-quality fix with provenance; context re-routing with quality non-inferiority; soft-gate correction only in shadow within authority; capital/Sharia/security/evidence-law/production access never self-authorised. Pipeline: clean branch at attested release hash → reproduce frozen failure → smallest candidate → compile/lint/unit/property → targeted integration → negatives (stale/replay/duplicate/malformed/timeout) → independent expected outputs → security/Sharia invariants → regression on touched cut set → load/latency/cost differential → sealed alternate case → rollback → signed provenance; PASS needs regression removal and protected behaviour preserved; correct no-change verified against negative control. Promotion: Judge vs incumbent, simple option, challenger; release owner checks signed manifest, scope, migration, rollback, evidence capture; shadow → authorised canary → scoped production; verify running process hash/config/consumer, revalidate packet at commit; no recursive unbounded self-modification.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1015"
+  },
+  {
+   "id": "PV-3318",
+   "part": 3,
+   "concept": "RepairPassport and autonomy rule",
+   "element": "BUILD-01",
+   "statement": "RepairPassport: finding_id, reproducer, owner/code location, mechanism/falsifier, alternatives, exact patch/config, tests (negative/regression/integration), data/evidence implications, security analysis, scope, test-mode identity, authorisation, signer, stage target, consumer ID, rollback image, pre/post trace, mission effect, delayed recheck, transfer, unresolved hazards, all hashed; preflight must show tools and permissions actually work before attributing autonomy. Autonomy: diagnostic research, synthetic fixtures, authorised code fixes and paper-only work run automatically if exact runtime permissions exist and tests pass; reserved capital/ruling/constitution/security → one source-linked packet; no re-requests; kill/recovery and Judge never bypassed; solver can't self-grant authority or certify its own live deployment. Failed repair routing incl. NOT_CURRENTLY_FEASIBLE with missing capability, proof, reactivation triggers, next test.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2071"
+  },
+  {
+   "id": "PV-3324",
+   "part": 3,
+   "concept": "Ten-stage activation chain and minimum deployment chain",
+   "element": "BUILD-01",
+   "statement": "Bind AsOf, ratified contract/rulings and per-actor adopted release; keep HEAD, built artefacts, selected release, live processes, consumers and outcomes separate (a process can be alive on stale code; a unit-tested module can be dead; a dashboard can show stale data). Chain: NECESSARY? → SPECIFIED → IMPLEMENTED → IN_ADOPTED_RELEASE → ACTIVATED/INVOKED → CONNECTED → CORRECTLY_EXECUTED → OUTPUT_CONSUMED → INDEPENDENTLY_RECONCILED → QUALIFYING_EFFECT/MILESTONE_CONTRIBUTION; never infer later states; dormant future capability = DORMANT_AUTHORISED. Minimum deployment chain: provider/venue → entitlement, credentials, rights → adapter → schema/unit/time/provenance checks → data/decision model → eligibility, Sharia, governance → candidate/strategy → Judge → registered trial → frozen T0 → T1 paper → admissible evidence and oracle → decision/escalation (+ authorised T2/live), with side inputs, returns, retries and alternatives. 22-Oct: newer build adoption was blocked by its release gate — test which milestone capability is in later commits, whether qualified, why blocked, shortest legitimate path.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2035"
+  },
+  {
+   "id": "PV-3354",
+   "part": 3,
+   "concept": "Reality map inventory states and end-to-end causal tracing chain",
+   "element": "BUILD-01",
+   "statement": "Reconstruct installed/running release, workers, module hashes, deployment, queues, venue/data endpoints, consumer identities, strategy registry, stores, cost registry, oracles, approval route. Inventory states DEFINED, PRESENT, RUNNING, OBSERVED, FUNCTIONALLY_QUALIFIED, ECONOMICALLY_QUALIFIED, NOT_APPLICABLE, UNKNOWN, QUARANTINED. Chain: market coverage → source API/ticker identity → timestamp/known-at normalisation → eligible universe and cost/venue readiness → opportunity trigger → regime/context → strategy hypothesis → forecast/conviction/abstention → hard eligibility/risk → paper intent → fill/no-fill → position/cash/cost ledger → realised outcome → benchmark and milestone evidence → Judge → repair/learning; per arrow producer, consumer, contract, error budget, staleness policy, observed vs expected counts, losses/refusals, side effects, latency budget, test, recovery owner; attribute losses at first established divergence; correct no-trade has its own trace and opportunity-cost comparator. Historical hypotheses to retest on current B0: release behind HEAD; many creation events/few passes; small paper pool; trades_this_step semantics; shadow readers; missing economics/reliance instruments; health fixes without trading outcomes; stale measurement dates; duplicated compute.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2009"
+  },
+  {
+   "id": "PV-3369",
+   "part": 3,
+   "concept": "Deployment/self-repair preflight field list and repair readiness rehearsal",
+   "element": "BUILD-01",
+   "statement": "Verify before routing a real fix: effective_process_id, adopted_release_hash, running_module_hash, code/parameter_manifest, isolated_paper_entrypoint, order_gateway_mode, paper_ledger_id, event_reader, independent_accounting_adapter, patch_checkout_right, build_runner, test_runner, signed_release_path, rollback_path, permitted_delegated_role, permission_expiry, judge_identity, source_evidence_root, credit_meter — each with observed value, evidence, freshness; MISSING/STALE/CONTRADICTED/NOT_AUTHORISED trigger the smallest binding action. Privileges least-privilege and non-increasing under delegation; missing paper permission → one narrow packet (mode, assets, endpoints, data rights, risk cap, negative checks, expiry, rollback); 'paper mode' never routes to a real-money endpoint. Rehearsal: plant a known defect in a non-production consumer and verify detect → discriminate → patch → tests → staged release → consumer receipt → independent effect → rollback; a disappeared alert isn't a deployed fix; no self-approval.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1533"
+  },
+  {
+   "id": "PV-3373",
+   "part": 3,
+   "concept": "Qualified bypass receipt and Apex reintegration",
+   "element": "BUILD-01",
+   "statement": "Apex may be bypassed only for a scope it failed, by a separately qualified replacement permitted by the gate/authority; not an architectural takeover. Bypass receipt: failed_component, tested_requirement, qualified_replacement, operating_scope, data_rights, permitted_mode, isolation, risk, downstream_consumer, rollback, entry_and_exit_tests, authority; simulated research bypass doesn't count as prospective paper without the same evidence contract. AMOS proposes/implements small fixes in an approved sandbox/release envelope; missing edit/build/test/deploy capability is an explicit enabler with rehearsal, not permanently outsourced to a person; autonomous profit reinvestment never grants authority. Reintegration: same known-answer and prospective shadow cases through repaired Apex, replacement and simple baseline; promote to Apex-local authority only for passed scenarios/version/assets/timeframe/resource envelope; retire the replacement if Apex regains the stronger route or keep it if superior; reevaluate on drift/policy/data/version change/expiry; no permanently privileged architecture or lens. If an alternative works and Apex doesn't, don't delay the milestone to make Apex look correct — use the qualified alternative while developing Apex in shadow.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1118"
+  },
+  {
+   "id": "PV-3385",
+   "part": 3,
+   "concept": "Contractual interfaces for existing owners and typed failure returns",
+   "element": "BUILD-01",
+   "statement": "ReadCurrentEstateSnapshot(as_of, provenance) → immutable context fingerprint and unknowns; CompileCriterionPath(contract_id, criterion_id) → positive generator, witnesses, oracle, missing dependencies; EnumerateRouteAlternatives(context, authority) → incumbent/simple/hybrid/novel; AdjudicateCandidate(candidate, judge_version) → scoped evidence and comparative verdict; SelectConcurrentActionFrontier(resources, constraints) → work packets with dependency IDs and leases; WitnessChangeEffect(change_id, horizon) → before/after/counterfactual; UpdateHealthAndLearning(issue_id, evidence) → disposition, transfer test, expiry; PublishMissionTrajectory(as_of) → criterion status, constraints, advances, forecast with uncertainty, next action — each with schema, producer, consumer, failure default, invocation trace, latency/error budget, no-side-effect test; reuse existing API names if equivalent; no duplicate ledger or free-running planner. Typed returns: missing evidence → UNKNOWN + bounded acquisition + expiry; absent consumer → BROKEN_WIRING; logic contradicts oracle → INCORRECT_DESIGN; challenger can't beat incumbent → DO_NOT_PROMOTE; valid outcome awaiting horizon → EVIDENCE_WAIT with latest-safe action; gate denies → AUTHORITY_HOLD while permissible work continues; never silently convert failures into no-action.",
+   "relation": "DUP_WITHIN_P3:PV-3073",
+   "nearest": "PV-606"
+  },
+  {
+   "id": "PV-3395",
+   "part": 3,
+   "concept": "Qualification and Causal Coverage Graph: eight node-proof properties",
+   "element": "BUILD-01",
+   "statement": "Chain: North Star → Mission → milestone → done-measure → definition/comparator → claim → owner/authority → requirement → implementation → dependency/API/data contract → deployed release → invocation/gate → decision → execution → real-world observation → independent reconciliation → outcome → learning → next decision; audit vertically, horizontally (Brains, Bodies, venues, providers), diagonally (reused capabilities, shared failure modes), temporally (versions, as-of, expiry). Prove per node: existence (owner, version, schema, source, intended use); correctness (calculation, direction, units, clock, sampling, sign, edge cases, invariants); wiring (caller, callee, route, trace, consumer — never-called code isn't capability); authority (which rule blocks/permits/escalates; known negative case; no silent pass from missing input or empty record); provenance (rights, PIT retrieval, identity, hashes, release, joins, correction semantics); freshness (effective/known-by/latest decision time, staleness, pre-execution revalidation); reliability (retry/idempotency, bad payloads, partial writes, timeouts, outages, fallback, recovery); outcome (causal downstream effect vs strongest alternative incl. costs/harms). Two-way traceability: every requirement has a producer and admissible evidence; every costly mechanism has a demonstrated necessary contribution or is optional/dormant; audit hidden cycles, two-owner contradictions, impossible-to-fail gates, silent defaults, shadow-only detectors, account identity, entitlements, timezone/unit seams, model provenance, leakage, source-to-decision latency.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2090"
+  },
+  {
+   "id": "PV-3442",
+   "part": 3,
+   "concept": "AUTHORITATIVE tier definition for 'tier 1 and tier 2 fixes' (confirmed by Hussain 2026-10-22)",
+   "element": "BUILD-01",
+   "statement": "Tiers are those on each cluster in tools/fold_clusters.py (Cluster.tier field; also vault 05-build/fault-build-order.md): Tier 1 = on the money path or the binding constraint; Tier 2 = frees another cluster or is undetectable by the health estate; Tier 3 = everything else. A cluster is a mechanism with an owner surface and the fault rows (CL ids) naming its gap; 'folded' when its rows are folded into the register; open/done state read with tools/fold_clusters.py --status and tools/assignments.py status (changes daily). Other 'tier' senses (register Tier column, Hussain's 2026-10-06 and 2026-09-24 rulings, T0/T1/T2 tester ladder) are background. The 'two mitigation approaches' apply if tier 1/2 cluster fixes don't bring the estate closer to the next milestone. Don't conclude from a cluster's NAME; its note and rows say what it fixes.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2014"
+  }
+ ]
+}

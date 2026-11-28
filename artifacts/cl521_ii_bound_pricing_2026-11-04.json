@@ -1,0 +1,4832 @@
+{
+ "bounds_s": [
+  900,
+  1800,
+  3660
+ ],
+ "gate": "measure_cl521_ii_bound_pricing",
+ "instruments": {
+  "BTC-USD.CC": {
+   "bars_15m_in_week": 480,
+   "basis": {
+    "15m": {
+     "median_bps": 0.0,
+     "n": 479,
+     "p90_bps": 0.0,
+     "share_within_half_bp": 1.0
+    },
+    "1h": {
+     "median_bps": 0.0,
+     "n": 119,
+     "p90_bps": 0.0,
+     "share_within_half_bp": 1.0
+    }
+   },
+   "bounds": {
+    "1800": {
+     "FAMILY": {
+      "decisions": 4,
+      "fill": {
+       "1_same_series": {
+        "days": 3,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 4,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 3,
+        "mean": 3.1092026089398224,
+        "mean_abs": 3.1092026089398224,
+        "n": 4,
+        "p90": 6.781176648803013,
+        "p90_abs": 6.781176648803013,
+        "se": 1.465991458923089,
+        "se_abs": 1.465991458923089
+       },
+       "3_next_close": {
+        "days": 3,
+        "mean": 2.370746165994798,
+        "mean_abs": 3.7188362808481434,
+        "n": 4,
+        "p90": 6.54345453260037,
+        "p90_abs": 6.54345453260037,
+        "se": 2.4890355046532293,
+        "se_abs": 1.595843771597735
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 3,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 4,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 3,
+        "mean": 3.1092026089398224,
+        "mean_abs": 3.1092026089398224,
+        "n": 4,
+        "p90": 6.781176648803013,
+        "p90_abs": 6.781176648803013,
+        "se": 1.465991458923089,
+        "se_abs": 1.465991458923089
+       },
+       "3_next_close": {
+        "days": 3,
+        "mean": 2.370746165994798,
+        "mean_abs": 3.7188362808481434,
+        "n": 4,
+        "p90": 6.54345453260037,
+        "p90_abs": 6.54345453260037,
+        "se": 2.4890355046532293,
+        "se_abs": 1.595843771597735
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_11": {
+      "decisions": 480,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 479,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.8885420072120114,
+        "mean_abs": 14.17752659536436,
+        "n": 479,
+        "p90": 23.56631925615814,
+        "p90_abs": 36.222033404545485,
+        "se": 1.415442272328088,
+        "se_abs": 2.240042111919705
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.45849129241948205,
+        "mean_abs": 14.028627722934239,
+        "n": 479,
+        "p90": 18.732632435302598,
+        "p90_abs": 31.010918059991308,
+        "se": 0.6387213803155011,
+        "se_abs": 1.8359227483333604
+       }
+      },
+      "no_truth": 1,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 479,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.8885420072120114,
+        "mean_abs": 14.17752659536436,
+        "n": 479,
+        "p90": 23.56631925615814,
+        "p90_abs": 36.222033404545485,
+        "se": 1.415442272328088,
+        "se_abs": 2.240042111919705
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.45849129241948205,
+        "mean_abs": 14.028627722934239,
+        "n": 479,
+        "p90": 18.732632435302598,
+        "p90_abs": 31.010918059991308,
+        "se": 0.6387213803155011,
+        "se_abs": 1.8359227483333604
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_20261104": {
+      "decisions": 480,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 479,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.36444133307598264,
+        "mean_abs": 14.17752659536436,
+        "n": 479,
+        "p90": 20.192412864939566,
+        "p90_abs": 36.222033404545485,
+        "se": 1.5999370776812212,
+        "se_abs": 2.240042111919705
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.30910268705170457,
+        "mean_abs": 14.028627722934239,
+        "n": 479,
+        "p90": 20.115318347221194,
+        "p90_abs": 31.010918059991308,
+        "se": 0.5286614084086066,
+        "se_abs": 1.8359227483333604
+       }
+      },
+      "no_truth": 1,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 479,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.36444133307598264,
+        "mean_abs": 14.17752659536436,
+        "n": 479,
+        "p90": 20.192412864939566,
+        "p90_abs": 36.222033404545485,
+        "se": 1.5999370776812212,
+        "se_abs": 2.240042111919705
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.30910268705170457,
+        "mean_abs": 14.028627722934239,
+        "n": 479,
+        "p90": 20.115318347221194,
+        "p90_abs": 31.010918059991308,
+        "se": 0.5286614084086066,
+        "se_abs": 1.8359227483333604
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_521": {
+      "decisions": 480,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 479,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 1.5876402123831395,
+        "mean_abs": 14.17752659536436,
+        "n": 479,
+        "p90": 25.424463586401608,
+        "p90_abs": 36.222033404545485,
+        "se": 0.9067335348789357,
+        "se_abs": 2.240042111919705
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.8615016269475848,
+        "mean_abs": 14.028627722934239,
+        "n": 479,
+        "p90": 20.528006034639315,
+        "p90_abs": 31.010918059991308,
+        "se": 0.4841572618933937,
+        "se_abs": 1.8359227483333604
+       }
+      },
+      "no_truth": 1,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 479,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 1.5876402123831395,
+        "mean_abs": 14.17752659536436,
+        "n": 479,
+        "p90": 25.424463586401608,
+        "p90_abs": 36.222033404545485,
+        "se": 0.9067335348789357,
+        "se_abs": 2.240042111919705
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.8615016269475848,
+        "mean_abs": 14.028627722934239,
+        "n": 479,
+        "p90": 20.528006034639315,
+        "p90_abs": 31.010918059991308,
+        "se": 0.4841572618933937,
+        "se_abs": 1.8359227483333604
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "TREND": {
+      "decisions": 480,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 479,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.40732182354586244,
+        "mean_abs": 14.17752659536436,
+        "n": 479,
+        "p90": 23.070928554594666,
+        "p90_abs": 36.222033404545485,
+        "se": 1.4214982804531844,
+        "se_abs": 2.240042111919705
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -1.217403691817222,
+        "mean_abs": 14.028627722934239,
+        "n": 479,
+        "p90": 19.834307514487516,
+        "p90_abs": 31.010918059991308,
+        "se": 1.576930120064115,
+        "se_abs": 1.8359227483333604
+       }
+      },
+      "no_truth": 1,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 479,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.40732182354586244,
+        "mean_abs": 14.17752659536436,
+        "n": 479,
+        "p90": 23.070928554594666,
+        "p90_abs": 36.222033404545485,
+        "se": 1.4214982804531844,
+        "se_abs": 2.240042111919705
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -1.217403691817222,
+        "mean_abs": 14.028627722934239,
+        "n": 479,
+        "p90": 19.834307514487516,
+        "p90_abs": 31.010918059991308,
+        "se": 1.576930120064115,
+        "se_abs": 1.8359227483333604
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     }
+    },
+    "3660": {
+     "FAMILY": {
+      "decisions": 4,
+      "fill": {
+       "1_same_series": {
+        "days": 3,
+        "mean": -2.110523898459779,
+        "mean_abs": 6.512036952969841,
+        "n": 4,
+        "p90": 5.431495904168467,
+        "p90_abs": 10.525462004974452,
+        "se": 4.5888477575888,
+        "se_abs": 2.0469070726735867
+       },
+       "2_coarser_1h": {
+        "days": 3,
+        "mean": -4.599649854750241,
+        "mean_abs": 15.063343790457148,
+        "n": 4,
+        "p90": 13.28299239836357,
+        "p90_abs": 26.905077791083592,
+        "se": 10.962584513891194,
+        "se_abs": 7.30797446783774
+       },
+       "3_next_close": {
+        "days": 3,
+        "mean": -0.9874826459369173,
+        "mean_abs": 11.649983227529958,
+        "n": 4,
+        "p90": 14.312341294617443,
+        "p90_abs": 18.243676694532247,
+        "se": 7.852438541824925,
+        "se_abs": 1.3316310206087214
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "3_next_close",
+        "1_same_series",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 3,
+        "mean": -2.110523898459779,
+        "mean_abs": 6.512036952969841,
+        "n": 4,
+        "p90": 5.431495904168467,
+        "p90_abs": 10.525462004974452,
+        "se": 4.5888477575888,
+        "se_abs": 2.0469070726735867
+       },
+       "2_coarser_1h": {
+        "days": 3,
+        "mean": -4.599649854750241,
+        "mean_abs": 15.063343790457148,
+        "n": 4,
+        "p90": 13.28299239836357,
+        "p90_abs": 26.905077791083592,
+        "se": 10.962584513891194,
+        "se_abs": 7.30797446783774
+       },
+       "3_next_close": {
+        "days": 3,
+        "mean": -0.9874826459369173,
+        "mean_abs": 11.649983227529958,
+        "n": 4,
+        "p90": 14.312341294617443,
+        "p90_abs": 18.243676694532247,
+        "se": 7.852438541824925,
+        "se_abs": 1.3316310206087214
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "3_next_close",
+        "1_same_series",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_11": {
+      "decisions": 480,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.5077909645136296,
+        "mean_abs": 13.643062110541596,
+        "n": 476,
+        "p90": 20.45917937229688,
+        "p90_abs": 29.50983194643866,
+        "se": 0.9309775720551955,
+        "se_abs": 1.7232042055793968
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -1.3540446778120647,
+        "mean_abs": 21.496970594164676,
+        "n": 476,
+        "p90": 31.988597523455475,
+        "p90_abs": 49.4784512012684,
+        "se": 0.6218089930672825,
+        "se_abs": 3.6015500473462954
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.5883158749762396,
+        "mean_abs": 26.281764095204682,
+        "n": 476,
+        "p90": 40.469363651604695,
+        "p90_abs": 59.49896422037948,
+        "se": 1.6250735887109606,
+        "se_abs": 4.777948595307106
+       }
+      },
+      "no_truth": 4,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.5077909645136296,
+        "mean_abs": 13.643062110541596,
+        "n": 476,
+        "p90": 20.45917937229688,
+        "p90_abs": 29.50983194643866,
+        "se": 0.9309775720551955,
+        "se_abs": 1.7232042055793968
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -1.3540446778120647,
+        "mean_abs": 21.496970594164676,
+        "n": 476,
+        "p90": 31.988597523455475,
+        "p90_abs": 49.4784512012684,
+        "se": 0.6218089930672825,
+        "se_abs": 3.6015500473462954
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.5883158749762396,
+        "mean_abs": 26.281764095204682,
+        "n": 476,
+        "p90": 40.469363651604695,
+        "p90_abs": 59.49896422037948,
+        "se": 1.6250735887109606,
+        "se_abs": 4.777948595307106
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_20261104": {
+      "decisions": 480,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.7825597026275648,
+        "mean_abs": 13.643062110541596,
+        "n": 476,
+        "p90": 22.11371371047472,
+        "p90_abs": 29.50983194643866,
+        "se": 0.8544784034353855,
+        "se_abs": 1.7232042055793968
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 2.668763360754761,
+        "mean_abs": 21.496970594164676,
+        "n": 476,
+        "p90": 34.79079603418799,
+        "p90_abs": 49.4784512012684,
+        "se": 2.0849114388261354,
+        "se_abs": 3.6015500473462954
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 1.443849162551402,
+        "mean_abs": 26.281764095204682,
+        "n": 476,
+        "p90": 37.81200647499819,
+        "p90_abs": 59.49896422037948,
+        "se": 1.0524557327961996,
+        "se_abs": 4.777948595307106
+       }
+      },
+      "no_truth": 4,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.7825597026275648,
+        "mean_abs": 13.643062110541596,
+        "n": 476,
+        "p90": 22.11371371047472,
+        "p90_abs": 29.50983194643866,
+        "se": 0.8544784034353855,
+        "se_abs": 1.7232042055793968
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 2.668763360754761,
+        "mean_abs": 21.496970594164676,
+        "n": 476,
+        "p90": 34.79079603418799,
+        "p90_abs": 49.4784512012684,
+        "se": 2.0849114388261354,
+        "se_abs": 3.6015500473462954
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 1.443849162551402,
+        "mean_abs": 26.281764095204682,
+        "n": 476,
+        "p90": 37.81200647499819,
+        "p90_abs": 59.49896422037948,
+        "se": 1.0524557327961996,
+        "se_abs": 4.777948595307106
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_521": {
+      "decisions": 480,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.4212956983575529,
+        "mean_abs": 13.643062110541596,
+        "n": 476,
+        "p90": 20.418503666582705,
+        "p90_abs": 29.50983194643866,
+        "se": 0.5370710102622629,
+        "se_abs": 1.7232042055793968
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.13441275686046364,
+        "mean_abs": 21.496970594164676,
+        "n": 476,
+        "p90": 32.78017792209171,
+        "p90_abs": 49.4784512012684,
+        "se": 0.9052100514556147,
+        "se_abs": 3.6015500473462954
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -4.7774816707673695,
+        "mean_abs": 26.281764095204682,
+        "n": 476,
+        "p90": 31.561309175114285,
+        "p90_abs": 59.49896422037948,
+        "se": 1.3143019827664388,
+        "se_abs": 4.777948595307106
+       }
+      },
+      "no_truth": 4,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.4212956983575529,
+        "mean_abs": 13.643062110541596,
+        "n": 476,
+        "p90": 20.418503666582705,
+        "p90_abs": 29.50983194643866,
+        "se": 0.5370710102622629,
+        "se_abs": 1.7232042055793968
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.13441275686046364,
+        "mean_abs": 21.496970594164676,
+        "n": 476,
+        "p90": 32.78017792209171,
+        "p90_abs": 49.4784512012684,
+        "se": 0.9052100514556147,
+        "se_abs": 3.6015500473462954
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -4.7774816707673695,
+        "mean_abs": 26.281764095204682,
+        "n": 476,
+        "p90": 31.561309175114285,
+        "p90_abs": 59.49896422037948,
+        "se": 1.3143019827664388,
+        "se_abs": 4.777948595307106
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "TREND": {
+      "decisions": 480,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -1.4449645077735478,
+        "mean_abs": 13.643062110541596,
+        "n": 476,
+        "p90": 20.191950806239383,
+        "p90_abs": 29.50983194643866,
+        "se": 1.2706325749264726,
+        "se_abs": 1.7232042055793968
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -1.185077649901286,
+        "mean_abs": 21.496970594164676,
+        "n": 476,
+        "p90": 31.319270647955637,
+        "p90_abs": 49.4784512012684,
+        "se": 1.7474439934177444,
+        "se_abs": 3.6015500473462954
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -2.062895511176262,
+        "mean_abs": 26.281764095204682,
+        "n": 476,
+        "p90": 35.03726549937576,
+        "p90_abs": 59.49896422037948,
+        "se": 3.032173198548122,
+        "se_abs": 4.777948595307106
+       }
+      },
+      "no_truth": 4,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -1.4449645077735478,
+        "mean_abs": 13.643062110541596,
+        "n": 476,
+        "p90": 20.191950806239383,
+        "p90_abs": 29.50983194643866,
+        "se": 1.2706325749264726,
+        "se_abs": 1.7232042055793968
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -1.185077649901286,
+        "mean_abs": 21.496970594164676,
+        "n": 476,
+        "p90": 31.319270647955637,
+        "p90_abs": 49.4784512012684,
+        "se": 1.7474439934177444,
+        "se_abs": 3.6015500473462954
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -2.062895511176262,
+        "mean_abs": 26.281764095204682,
+        "n": 476,
+        "p90": 35.03726549937576,
+        "p90_abs": 59.49896422037948,
+        "se": 3.032173198548122,
+        "se_abs": 4.777948595307106
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     }
+    },
+    "900": {
+     "FAMILY": {
+      "decisions": 4,
+      "fill": {
+       "1_same_series": {
+        "days": 3,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 4,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 3,
+        "mean": 0.7388827468408619,
+        "mean_abs": 3.2151069181980763,
+        "n": 4,
+        "p90": 4.868322430168035,
+        "p90_abs": 6.064324178382861,
+        "se": 2.574621670175943,
+        "se_abs": 1.6488942989181499
+       },
+       "3_next_close": {
+        "days": 3,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 4,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 3,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 4,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 3,
+        "mean": 0.7388827468408619,
+        "mean_abs": 3.2151069181980763,
+        "n": 4,
+        "p90": 4.868322430168035,
+        "p90_abs": 6.064324178382861,
+        "se": 2.574621670175943,
+        "se_abs": 1.6488942989181499
+       },
+       "3_next_close": {
+        "days": 3,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 4,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_11": {
+      "decisions": 480,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 2.6256794375192727,
+        "mean_abs": 14.16349251526424,
+        "n": 480,
+        "p90": 24.833599432409354,
+        "p90_abs": 36.1911803966353,
+        "se": 1.7549782087028836,
+        "se_abs": 2.229595074197756
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 2.6256794375192727,
+        "mean_abs": 14.16349251526424,
+        "n": 480,
+        "p90": 24.833599432409354,
+        "p90_abs": 36.1911803966353,
+        "se": 1.7549782087028836,
+        "se_abs": 2.229595074197756
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_20261104": {
+      "decisions": 480,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.9378573782589691,
+        "mean_abs": 14.16349251526424,
+        "n": 480,
+        "p90": 23.62865783345204,
+        "p90_abs": 36.1911803966353,
+        "se": 1.4000033162013807,
+        "se_abs": 2.229595074197756
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.9378573782589691,
+        "mean_abs": 14.16349251526424,
+        "n": 480,
+        "p90": 23.62865783345204,
+        "p90_abs": 36.1911803966353,
+        "se": 1.4000033162013807,
+        "se_abs": 2.229595074197756
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_521": {
+      "decisions": 480,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 1.0745494229587151,
+        "mean_abs": 14.16349251526424,
+        "n": 480,
+        "p90": 24.59104193049136,
+        "p90_abs": 36.1911803966353,
+        "se": 1.3768582839984038,
+        "se_abs": 2.229595074197756
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 1.0745494229587151,
+        "mean_abs": 14.16349251526424,
+        "n": 480,
+        "p90": 24.59104193049136,
+        "p90_abs": 36.1911803966353,
+        "se": 1.3768582839984038,
+        "se_abs": 2.229595074197756
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "TREND": {
+      "decisions": 480,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.8295654669536696,
+        "mean_abs": 14.16349251526424,
+        "n": 480,
+        "p90": 23.01933869705271,
+        "p90_abs": 36.1911803966353,
+        "se": 2.3282728302810822,
+        "se_abs": 2.229595074197756
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.8295654669536696,
+        "mean_abs": 14.16349251526424,
+        "n": 480,
+        "p90": 23.01933869705271,
+        "p90_abs": 36.1911803966353,
+        "se": 2.3282728302810822,
+        "se_abs": 2.229595074197756
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 480,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     }
+    }
+   },
+   "family_decisions": 4,
+   "family_kinds": {
+    "entry": 2,
+    "exit": 2
+   },
+   "kind": "continuous"
+  },
+  "EURUSD.FOREX": {
+   "bars_15m_in_week": 469,
+   "basis": {
+    "15m": {
+     "median_bps": 2.742820264602735,
+     "n": 469,
+     "p90_bps": 3.5115335953200164,
+     "share_within_half_bp": 0.0021321961620469083
+    },
+    "1h": {
+     "median_bps": 2.7916215563298232,
+     "n": 115,
+     "p90_bps": 3.4816586622266668,
+     "share_within_half_bp": 0.008695652173913044
+    }
+   },
+   "bounds": {
+    "1800": {
+     "FAMILY": {
+      "decisions": 6,
+      "fill": {
+       "1_same_series": {
+        "days": 3,
+        "mean": 0.40827147271916964,
+        "mean_abs": 3.1295268338501674,
+        "n": 6,
+        "p90": 3.204805791882071,
+        "p90_abs": 4.545178826713484,
+        "se": 0.9940770136579529,
+        "se_abs": 0.7115794744638115
+       },
+       "2_coarser_1h": {
+        "days": 3,
+        "mean": 0.22019352534001976,
+        "mean_abs": 2.070471055700469,
+        "n": 6,
+        "p90": 2.64450385637438,
+        "p90_abs": 2.7906952979705317,
+        "se": 0.1813146119581641,
+        "se_abs": 0.3601348653810838
+       },
+       "3_next_close": {
+        "days": 3,
+        "mean": 0.4070292416789069,
+        "mean_abs": 2.2602550564319728,
+        "n": 6,
+        "p90": 3.5392376523087066,
+        "p90_abs": 3.9863207296429195,
+        "se": 0.8898529357699302,
+        "se_abs": 0.30994450750849495
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "2_coarser_1h",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "2_coarser_1h",
+        "3_next_close",
+        "1_same_series"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 3,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 6,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 3,
+        "mean": -0.4620446367276792,
+        "mean_abs": 0.6417760306330803,
+        "n": 6,
+        "p90": 0.26959709085810174,
+        "p90_abs": 1.2074854340467351,
+        "se": 0.42645281375901367,
+        "se_abs": 0.28751763211985837
+       },
+       "3_next_close": {
+        "days": 3,
+        "mean": 0.2998981292095142,
+        "mean_abs": 0.8377879872964461,
+        "n": 6,
+        "p90": 1.4380726103878334,
+        "p90_abs": 1.7506719797093364,
+        "se": 0.6362525529045249,
+        "se_abs": 0.3506478835893176
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_11": {
+      "decisions": 469,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.011470454407551773,
+        "mean_abs": 2.7605355227733956,
+        "n": 463,
+        "p90": 3.210776283642376,
+        "p90_abs": 3.550313827373658,
+        "se": 0.09703383361840894,
+        "se_abs": 0.034971876029510185
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.4515182004989286,
+        "mean_abs": 3.9070524261467203,
+        "n": 463,
+        "p90": 5.383796289654162,
+        "p90_abs": 8.547718529801937,
+        "se": 0.31408715683102967,
+        "se_abs": 0.4919577520641074
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.019536787537324705,
+        "mean_abs": 3.8064694353387387,
+        "n": 463,
+        "p90": 5.478526958816014,
+        "p90_abs": 7.360847684127286,
+        "se": 0.23019078279467314,
+        "se_abs": 0.21874985950055187
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -5.6208799107069684e-06,
+        "mean_abs": 0.007739928977359142,
+        "n": 463,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0051552073272623945,
+        "se_abs": 0.004738621048103157
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.3125893690836811,
+        "mean_abs": 3.333869904293673,
+        "n": 463,
+        "p90": 5.08067277100932,
+        "p90_abs": 7.630408164391807,
+        "se": 0.16988788845541083,
+        "se_abs": 0.5558022436215481
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.01647779949454646,
+        "mean_abs": 2.6765406526717426,
+        "n": 463,
+        "p90": 3.8577507972621157,
+        "p90_abs": 5.7061322182130665,
+        "se": 0.17045835212339838,
+        "se_abs": 0.3686221159699972
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "the next bar is across a closure": 2
+       },
+       "2_coarser_1h": {
+        "the next bar is across a closure": 4
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1
+       }
+      }
+     },
+     "RANDOM_20261104": {
+      "decisions": 469,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.13976078937316552,
+        "mean_abs": 2.7605355227733956,
+        "n": 463,
+        "p90": 3.1342127544946834,
+        "p90_abs": 3.550313827373658,
+        "se": 0.13994321509139138,
+        "se_abs": 0.034971876029510185
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.04782217368508463,
+        "mean_abs": 3.9070524261467203,
+        "n": 463,
+        "p90": 6.026246739018751,
+        "p90_abs": 8.547718529801937,
+        "se": 0.04739793838810002,
+        "se_abs": 0.4919577520641074
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.011741290766069,
+        "mean_abs": 3.8064694353387387,
+        "n": 463,
+        "p90": 5.859205706006453,
+        "p90_abs": 7.360847684127286,
+        "se": 0.181717250103882,
+        "se_abs": 0.21874985950055187
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "3_next_close",
+        "2_coarser_1h",
+        "1_same_series"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.007739928977359142,
+        "mean_abs": 0.007739928977359142,
+        "n": 463,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.004738621048103157,
+        "se_abs": 0.004738621048103157
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.09049076985488559,
+        "mean_abs": 3.333869904293673,
+        "n": 463,
+        "p90": 5.1259193734861155,
+        "p90_abs": 7.630408164391807,
+        "se": 0.3033894922142845,
+        "se_abs": 0.5558022436215481
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.15297867373218632,
+        "mean_abs": 2.6765406526717426,
+        "n": 463,
+        "p90": 3.9099286520222103,
+        "p90_abs": 5.7061322182130665,
+        "se": 0.15038907428060488,
+        "se_abs": 0.3686221159699972
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "the next bar is across a closure": 2
+       },
+       "2_coarser_1h": {
+        "the next bar is across a closure": 4
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1
+       }
+      }
+     },
+     "RANDOM_521": {
+      "decisions": 469,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.12179154186542471,
+        "mean_abs": 2.7605355227733956,
+        "n": 463,
+        "p90": 3.2001144174974607,
+        "p90_abs": 3.550313827373658,
+        "se": 0.17427032894528252,
+        "se_abs": 0.034971876029510185
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.46484357525248954,
+        "mean_abs": 3.9070524261467203,
+        "n": 463,
+        "p90": 6.269801141231403,
+        "p90_abs": 8.547718529801937,
+        "se": 0.26143720746313337,
+        "se_abs": 0.4919577520641074
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.2979823695872394,
+        "mean_abs": 3.8064694353387387,
+        "n": 463,
+        "p90": 5.83548327923082,
+        "p90_abs": 7.360847684127286,
+        "se": 0.20636430312122533,
+        "se_abs": 0.21874985950055187
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -5.6208799107069684e-06,
+        "mean_abs": 0.007739928977359142,
+        "n": 463,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0051552073272623945,
+        "se_abs": 0.004738621048103157
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.28552543321621626,
+        "mean_abs": 3.333869904293673,
+        "n": 463,
+        "p90": 5.7052512612832675,
+        "p90_abs": 7.630408164391807,
+        "se": 0.3241588607937264,
+        "se_abs": 0.5558022436215481
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.12203791603506563,
+        "mean_abs": 2.6765406526717426,
+        "n": 463,
+        "p90": 4.014280699501162,
+        "p90_abs": 5.7061322182130665,
+        "se": 0.16614926338496716,
+        "se_abs": 0.3686221159699972
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "the next bar is across a closure": 2
+       },
+       "2_coarser_1h": {
+        "the next bar is across a closure": 4
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1
+       }
+      }
+     },
+     "TREND": {
+      "decisions": 400,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.2070822346619464,
+        "mean_abs": 2.767563404509978,
+        "n": 395,
+        "p90": 3.1259236701383175,
+        "p90_abs": 3.588960285824831,
+        "se": 0.14987648777126003,
+        "se_abs": 0.035044471491751314
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.02085805711088271,
+        "mean_abs": 4.045333473006433,
+        "n": 395,
+        "p90": 6.137797623521418,
+        "p90_abs": 8.622003626923064,
+        "se": 0.1816791775933892,
+        "se_abs": 0.4918729667166478
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.16223815076244846,
+        "mean_abs": 3.837376235949235,
+        "n": 395,
+        "p90": 5.51862262192773,
+        "p90_abs": 7.506442768517983,
+        "se": 0.21250591393485668,
+        "se_abs": 0.19967883050950613
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "2_coarser_1h",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.007710857879912465,
+        "mean_abs": 0.009072372446879196,
+        "n": 395,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.004789369176979745,
+        "se_abs": 0.005543075939323934
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.2802747274549397,
+        "mean_abs": 3.3269779135823874,
+        "n": 395,
+        "p90": 5.719000087416493,
+        "p90_abs": 7.67607944714955,
+        "se": 0.2090506611099567,
+        "se_abs": 0.5482840305000243
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.04245233534635772,
+        "mean_abs": 2.7730120066680315,
+        "n": 395,
+        "p90": 4.260549142481248,
+        "p90_abs": 5.961097043622095,
+        "se": 0.15241859890006484,
+        "se_abs": 0.3889220743978742
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "the next bar is across a closure": 4
+       },
+       "3_next_close": {}
+      }
+     }
+    },
+    "3660": {
+     "FAMILY": {
+      "decisions": 6,
+      "fill": {
+       "1_same_series": {
+        "days": 3,
+        "mean": -0.6269177519202358,
+        "mean_abs": 2.576293772657396,
+        "n": 6,
+        "p90": 2.92406403110574,
+        "p90_abs": 5.815080161324223,
+        "se": 1.6593154353908932,
+        "se_abs": 0.49797451755521127
+       },
+       "2_coarser_1h": {
+        "days": 3,
+        "mean": 0.11922815674673574,
+        "mean_abs": 1.8204633092979756,
+        "n": 6,
+        "p90": 2.2685287987192,
+        "p90_abs": 2.3723408664499694,
+        "se": 0.1422914960623791,
+        "se_abs": 0.31482107981601815
+       },
+       "3_next_close": {
+        "days": 3,
+        "mean": 0.4941506571592726,
+        "mean_abs": 2.1983407833359445,
+        "n": 6,
+        "p90": 3.4276824623616085,
+        "p90_abs": 4.543843942688325,
+        "se": 1.1183050318182952,
+        "se_abs": 0.4902848623819545
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "2_coarser_1h",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "2_coarser_1h",
+        "3_next_close",
+        "1_same_series"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 3,
+        "mean": -0.35756225350661247,
+        "mean_abs": 1.5829585190208233,
+        "n": 6,
+        "p90": 1.703904636055689,
+        "p90_abs": 3.581387178201365,
+        "se": 0.986368353055323,
+        "se_abs": 0.3614255244359058
+       },
+       "2_coarser_1h": {
+        "days": 3,
+        "mean": 0.1192206718878277,
+        "mean_abs": 0.47777810042268926,
+        "n": 6,
+        "p90": 0.8506723962033945,
+        "p90_abs": 0.9393067289782758,
+        "se": 0.14227750202123562,
+        "se_abs": 0.24800496474499856
+       },
+       "3_next_close": {
+        "days": 3,
+        "mean": 0.3869990604999001,
+        "mean_abs": 1.2247241052081062,
+        "n": 6,
+        "p90": 1.925396347188034,
+        "p90_abs": 2.105114279765851,
+        "se": 0.7529463329974195,
+        "se_abs": 0.3431674204350331
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "2_coarser_1h",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_11": {
+      "decisions": 469,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.5090394241015437,
+        "mean_abs": 3.409697585258784,
+        "n": 460,
+        "p90": 5.642489599014449,
+        "p90_abs": 6.714803794410412,
+        "se": 0.2364865543908491,
+        "se_abs": 0.28655730849947764
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.36421339913825695,
+        "mean_abs": 3.8526332375894725,
+        "n": 460,
+        "p90": 5.9866689530378805,
+        "p90_abs": 8.2239170779884,
+        "se": 0.162203790676574,
+        "se_abs": 0.4583667418796832
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.44080084714100287,
+        "mean_abs": 5.527561309758528,
+        "n": 460,
+        "p90": 8.347174917641183,
+        "p90_abs": 11.246843900182323,
+        "se": 0.16163557382365915,
+        "se_abs": 0.4848045085793562
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "2_coarser_1h",
+        "3_next_close",
+        "1_same_series"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.305386583159183,
+        "mean_abs": 2.5624209789876327,
+        "n": 460,
+        "p90": 4.139731213647293,
+        "p90_abs": 5.193123017139934,
+        "se": 0.1852255263221634,
+        "se_abs": 0.31351634810952284
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.23401240068922524,
+        "mean_abs": 3.2328407138238533,
+        "n": 460,
+        "p90": 5.290267118540912,
+        "p90_abs": 7.308011111871515,
+        "se": 0.27063032330677145,
+        "se_abs": 0.47666014097552717
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.2644834193715807,
+        "mean_abs": 4.560688799315742,
+        "n": 460,
+        "p90": 6.940693874991302,
+        "p90_abs": 10.210805005516567,
+        "se": 0.2822062504935177,
+        "se_abs": 0.6335002519758653
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "2_coarser_1h",
+        "3_next_close",
+        "1_same_series"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "the next bar is across a closure": 5
+       },
+       "2_coarser_1h": {
+        "the next bar is across a closure": 6
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1
+       }
+      }
+     },
+     "RANDOM_20261104": {
+      "decisions": 469,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.03845076019503506,
+        "mean_abs": 3.409697585258784,
+        "n": 460,
+        "p90": 5.512157059565496,
+        "p90_abs": 6.714803794410412,
+        "se": 0.22102068695539212,
+        "se_abs": 0.28655730849947764
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.2621611190060063,
+        "mean_abs": 3.8526332375894725,
+        "n": 460,
+        "p90": 5.598533012033731,
+        "p90_abs": 8.2239170779884,
+        "se": 0.4411075799481698,
+        "se_abs": 0.4583667418796832
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.08299942003160778,
+        "mean_abs": 5.527561309758528,
+        "n": 460,
+        "p90": 7.853905654637636,
+        "p90_abs": 11.246843900182323,
+        "se": 0.7327967093556083,
+        "se_abs": 0.4848045085793562
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.021225060491217026,
+        "mean_abs": 2.5624209789876327,
+        "n": 460,
+        "p90": 3.930368660565572,
+        "p90_abs": 5.193123017139934,
+        "se": 0.07102265702788875,
+        "se_abs": 0.31351634810952284
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.2722494628837123,
+        "mean_abs": 3.2328407138238533,
+        "n": 460,
+        "p90": 5.306442699048778,
+        "p90_abs": 7.308011111871515,
+        "se": 0.36903585114014087,
+        "se_abs": 0.47666014097552717
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.027163552668660444,
+        "mean_abs": 4.560688799315742,
+        "n": 460,
+        "p90": 6.921918194912523,
+        "p90_abs": 10.210805005516567,
+        "se": 0.5873432731786881,
+        "se_abs": 0.6335002519758653
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "the next bar is across a closure": 5
+       },
+       "2_coarser_1h": {
+        "the next bar is across a closure": 6
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1
+       }
+      }
+     },
+     "RANDOM_521": {
+      "decisions": 469,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.09309051158351622,
+        "mean_abs": 3.409697585258784,
+        "n": 460,
+        "p90": 5.270260828947526,
+        "p90_abs": 6.714803794410412,
+        "se": 0.17073382585585817,
+        "se_abs": 0.28655730849947764
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.44713288687201747,
+        "mean_abs": 3.8526332375894725,
+        "n": 460,
+        "p90": 4.915446860967887,
+        "p90_abs": 8.2239170779884,
+        "se": 0.24585353475214955,
+        "se_abs": 0.4583667418796832
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.3083342489676344,
+        "mean_abs": 5.527561309758528,
+        "n": 460,
+        "p90": 7.7378732625544995,
+        "p90_abs": 11.246843900182323,
+        "se": 0.38703741566299205,
+        "se_abs": 0.4848045085793562
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.031055765201204528,
+        "mean_abs": 2.5624209789876327,
+        "n": 460,
+        "p90": 3.834796989264936,
+        "p90_abs": 5.193123017139934,
+        "se": 0.14056611548935188,
+        "se_abs": 0.31351634810952284
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.4196423479256214,
+        "mean_abs": 3.2328407138238533,
+        "n": 460,
+        "p90": 4.376660605144452,
+        "p90_abs": 7.308011111871515,
+        "se": 0.340313697524136,
+        "se_abs": 0.47666014097552717
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.22763255392060025,
+        "mean_abs": 4.560688799315742,
+        "n": 460,
+        "p90": 6.358526813914402,
+        "p90_abs": 10.210805005516567,
+        "se": 0.2393352286212827,
+        "se_abs": 0.6335002519758653
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "the next bar is across a closure": 5
+       },
+       "2_coarser_1h": {
+        "the next bar is across a closure": 6
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1
+       }
+      }
+     },
+     "TREND": {
+      "decisions": 400,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.34413067206101666,
+        "mean_abs": 3.475431784470127,
+        "n": 394,
+        "p90": 5.17977590223572,
+        "p90_abs": 6.881345398917972,
+        "se": 0.19445422490148961,
+        "se_abs": 0.3108986085841097
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.3867820576097766,
+        "mean_abs": 4.013665505742224,
+        "n": 394,
+        "p90": 5.492735690259598,
+        "p90_abs": 8.64762701800802,
+        "se": 0.14355127635481998,
+        "se_abs": 0.4621119446733551
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.0499218240582411,
+        "mean_abs": 5.530682865380961,
+        "n": 394,
+        "p90": 8.150280288276345,
+        "p90_abs": 11.405974006320635,
+        "se": 0.45548048733624524,
+        "se_abs": 0.501281880101806
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "3_next_close",
+        "1_same_series",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.12194404485601888,
+        "mean_abs": 2.6578739685307164,
+        "n": 394,
+        "p90": 3.9049179095528337,
+        "p90_abs": 5.441968321637395,
+        "se": 0.20462861784100028,
+        "se_abs": 0.33288118146161855
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.05370996049900235,
+        "mean_abs": 3.393685048754187,
+        "n": 394,
+        "p90": 4.813954405842521,
+        "p90_abs": 7.699539864862101,
+        "se": 0.20758164867712783,
+        "se_abs": 0.494343882673366
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.16991226152149977,
+        "mean_abs": 4.631820684176036,
+        "n": 394,
+        "p90": 7.748066616627068,
+        "p90_abs": 10.383187296464419,
+        "se": 0.3608197163573919,
+        "se_abs": 0.6310530365926533
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "the next bar is across a closure": 3
+       },
+       "2_coarser_1h": {
+        "the next bar is across a closure": 4
+       },
+       "3_next_close": {}
+      }
+     }
+    },
+    "900": {
+     "FAMILY": {
+      "decisions": 6,
+      "fill": {
+       "1_same_series": {
+        "days": 3,
+        "mean": 0.10706896144078992,
+        "mean_abs": 2.4390415844865574,
+        "n": 6,
+        "p90": 2.5789281965526207,
+        "p90_abs": 3.157054403599976,
+        "se": 0.38782993517133535,
+        "se_abs": 0.36662443304122294
+       },
+       "2_coarser_1h": {
+        "days": 3,
+        "mean": -0.07972165680547776,
+        "mean_abs": 2.249345770426155,
+        "n": 6,
+        "p90": 2.5714067552293334,
+        "p90_abs": 3.482736610762211,
+        "se": 0.6132779958661072,
+        "se_abs": 0.20826329686300982
+       },
+       "3_next_close": {
+        "days": 3,
+        "mean": 0.10706896144078992,
+        "mean_abs": 2.4390415844865574,
+        "n": 6,
+        "p90": 2.5789281965526207,
+        "p90_abs": 3.157054403599976,
+        "se": 0.38782993517133535,
+        "se_abs": 0.36662443304122294
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 3,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 6,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 3,
+        "mean": -0.7618771235287141,
+        "mean_abs": 1.0607530511655052,
+        "n": 6,
+        "p90": 0.3138341934070497,
+        "p90_abs": 1.6589071476227495,
+        "se": 0.5431795764700507,
+        "se_abs": 0.25073223705053443
+       },
+       "3_next_close": {
+        "days": 3,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 6,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_11": {
+      "decisions": 469,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.19095713005319787,
+        "mean_abs": 2.7673161654464025,
+        "n": 464,
+        "p90": 3.113282844625355,
+        "p90_abs": 3.5458074389768384,
+        "se": 0.0756994949480495,
+        "se_abs": 0.032758149934532854
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.08202862600902065,
+        "mean_abs": 3.904139728269123,
+        "n": 464,
+        "p90": 5.522570294083733,
+        "p90_abs": 8.53949802976957,
+        "se": 0.31252462106863876,
+        "se_abs": 0.4968679470804609
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.19095713005319787,
+        "mean_abs": 2.7673161654464025,
+        "n": 464,
+        "p90": 3.113282844625355,
+        "p90_abs": 3.5458074389768384,
+        "se": 0.0756994949480495,
+        "se_abs": 0.032758149934532854
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.0038588196649985184,
+        "mean_abs": 0.0038588196649985184,
+        "n": 464,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.003249697360565604,
+        "se_abs": 0.003249697360565604
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.0585295494668176,
+        "mean_abs": 3.326289425907336,
+        "n": 464,
+        "p90": 5.197590733418771,
+        "p90_abs": 7.630394464979675,
+        "se": 0.31790077473404843,
+        "se_abs": 0.5584556096083286
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.0038588196649985184,
+        "mean_abs": 0.0038588196649985184,
+        "n": 464,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.003249697360565604,
+        "se_abs": 0.003249697360565604
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "the next bar is across a closure": 4
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1
+       }
+      }
+     },
+     "RANDOM_20261104": {
+      "decisions": 469,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.21508668848016033,
+        "mean_abs": 2.7673161654464025,
+        "n": 464,
+        "p90": 3.138490566652132,
+        "p90_abs": 3.5458074389768384,
+        "se": 0.19574098754753974,
+        "se_abs": 0.032758149934532854
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.07135640471288474,
+        "mean_abs": 3.904139728269123,
+        "n": 464,
+        "p90": 6.140063371222949,
+        "p90_abs": 8.53949802976957,
+        "se": 0.3303835363180339,
+        "se_abs": 0.4968679470804609
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.21508668848016033,
+        "mean_abs": 2.7673161654464025,
+        "n": 464,
+        "p90": 3.138490566652132,
+        "p90_abs": 3.5458074389768384,
+        "se": 0.19574098754753974,
+        "se_abs": 0.032758149934532854
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0038588196649985184,
+        "mean_abs": 0.0038588196649985184,
+        "n": 464,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.003249697360565604,
+        "se_abs": 0.003249697360565604
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.1236931608369097,
+        "mean_abs": 3.326289425907336,
+        "n": 464,
+        "p90": 5.165544291426474,
+        "p90_abs": 7.630394464979675,
+        "se": 0.15751714104302034,
+        "se_abs": 0.5584556096083286
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0038588196649985184,
+        "mean_abs": 0.0038588196649985184,
+        "n": 464,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.003249697360565604,
+        "se_abs": 0.003249697360565604
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "the next bar is across a closure": 4
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1
+       }
+      }
+     },
+     "RANDOM_521": {
+      "decisions": 469,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.13268852332781073,
+        "mean_abs": 2.7673161654464025,
+        "n": 464,
+        "p90": 3.1839196849240117,
+        "p90_abs": 3.5458074389768384,
+        "se": 0.17118818105537761,
+        "se_abs": 0.032758149934532854
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.056871621363151915,
+        "mean_abs": 3.904139728269123,
+        "n": 464,
+        "p90": 5.465980277632507,
+        "p90_abs": 8.53949802976957,
+        "se": 0.16591846502793328,
+        "se_abs": 0.4968679470804609
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.13268852332781073,
+        "mean_abs": 2.7673161654464025,
+        "n": 464,
+        "p90": 3.1839196849240117,
+        "p90_abs": 3.5458074389768384,
+        "se": 0.17118818105537761,
+        "se_abs": 0.032758149934532854
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.002699771703895375,
+        "mean_abs": 0.0038588196649985184,
+        "n": 464,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0035261811698241207,
+        "se_abs": 0.003249697360565604
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.07990133240292548,
+        "mean_abs": 3.326289425907336,
+        "n": 464,
+        "p90": 5.275185911936741,
+        "p90_abs": 7.630394464979675,
+        "se": 0.21389695334638123,
+        "se_abs": 0.5584556096083286
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.002699771703895375,
+        "mean_abs": 0.0038588196649985184,
+        "n": 464,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0035261811698241207,
+        "se_abs": 0.003249697360565604
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "the next bar is across a closure": 4
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1
+       }
+      }
+     },
+     "TREND": {
+      "decisions": 400,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.20315939685986273,
+        "mean_abs": 2.7559634095606924,
+        "n": 396,
+        "p90": 3.16070341320196,
+        "p90_abs": 3.5367946621832003,
+        "se": 0.14572719686104152,
+        "se_abs": 0.03154563194792967
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.07059152457000702,
+        "mean_abs": 4.015028187689177,
+        "n": 396,
+        "p90": 6.104086560806929,
+        "p90_abs": 8.69344362080648,
+        "se": 0.13330227802850503,
+        "se_abs": 0.5116556153188985
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.20315939685986273,
+        "mean_abs": 2.7559634095606924,
+        "n": 396,
+        "p90": 3.16070341320196,
+        "p90_abs": 3.5367946621832003,
+        "se": 0.14572719686104152,
+        "se_abs": 0.03154563194792967
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.004521445264038668,
+        "mean_abs": 0.004521445264038668,
+        "n": 396,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.004115100201181888,
+        "se_abs": 0.004115100201181888
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.15033512927562323,
+        "mean_abs": 3.432184105496637,
+        "n": 396,
+        "p90": 5.099941683744937,
+        "p90_abs": 7.636541668029375,
+        "se": 0.22058166370673377,
+        "se_abs": 0.6147272704623721
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.004521445264038668,
+        "mean_abs": 0.004521445264038668,
+        "n": 396,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.004115100201181888,
+        "se_abs": 0.004115100201181888
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {
+        "the next bar is across a closure": 4
+       },
+       "3_next_close": {}
+      }
+     }
+    }
+   },
+   "family_decisions": 6,
+   "family_kinds": {
+    "entry": 3,
+    "exit": 3
+   },
+   "kind": "continuous"
+  },
+  "SPY.US": {
+   "bars_15m_in_week": 131,
+   "basis": {
+    "15m": {
+     "median_bps": 0.0001828535599583799,
+     "n": 131,
+     "p90_bps": 0.00038975211814613257,
+     "share_within_half_bp": 0.9847328244274809
+    },
+    "1h": {
+     "median_bps": 0.00029852452785008167,
+     "n": 40,
+     "p90_bps": 0.8561709749132167,
+     "share_within_half_bp": 0.8
+    }
+   },
+   "bounds": {
+    "1800": {
+     "FAMILY": {
+      "decisions": 4,
+      "fill": {
+       "1_same_series": {
+        "days": 2,
+        "mean": -0.48986128412187063,
+        "mean_abs": 0.48986128412187063,
+        "n": 2,
+        "p90": -0.20200799151458382,
+        "p90_abs": 0.7777145767291576,
+        "se": 0.3598166157591085,
+        "se_abs": 0.3598166157591085
+       },
+       "2_coarser_1h": {
+        "days": 2,
+        "mean": -3.022031595242619,
+        "mean_abs": 3.022031595242619,
+        "n": 2,
+        "p90": -1.284148638953307,
+        "p90_abs": 4.7599145515319305,
+        "se": 2.1723536953616396,
+        "se_abs": 2.1723536953616396
+       },
+       "3_next_close": {
+        "days": 2,
+        "mean": 6.44248963011511,
+        "mean_abs": 6.44248963011511,
+        "n": 2,
+        "p90": 7.7289487648536435,
+        "p90_abs": 7.7289487648536435,
+        "se": 1.6080739184231665,
+        "se_abs": 1.6080739184231665
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 2,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 2,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 2,
+        "mean": -2.9216226042697597,
+        "mean_abs": 2.9216226042697597,
+        "n": 2,
+        "p90": -0.5843245208539519,
+        "p90_abs": 5.258920687685568,
+        "se": 2.9216226042697593,
+        "se_abs": 2.9216226042697593
+       },
+       "3_next_close": {
+        "days": 2,
+        "mean": 6.442730958777501,
+        "mean_abs": 6.442730958777501,
+        "n": 2,
+        "p90": 7.729100910500679,
+        "p90_abs": 7.729100910500679,
+        "se": 1.6079624396539718,
+        "se_abs": 1.6079624396539718
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 2
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 2
+       },
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_11": {
+      "decisions": 131,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.003178585596128095,
+        "mean_abs": 0.016358285362975015,
+        "n": 120,
+        "p90": 0.0003498248646700131,
+        "p90_abs": 0.00037855583532793636,
+        "se": 0.008447176568499791,
+        "se_abs": 0.007127986740239338
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.7628792816170729,
+        "mean_abs": 7.22107403917555,
+        "n": 120,
+        "p90": 9.999570669721008,
+        "p90_abs": 16.62015483138166,
+        "se": 0.42515796310336035,
+        "se_abs": 1.5856914730265543
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.3750424745907672,
+        "mean_abs": 7.378207626617892,
+        "n": 120,
+        "p90": 11.17126431022883,
+        "p90_abs": 16.987340574996946,
+        "se": 0.4311419447276501,
+        "se_abs": 1.1949240441181623
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 120,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.7356105571368902,
+        "mean_abs": 7.202971596041913,
+        "n": 120,
+        "p90": 10.111863767985895,
+        "p90_abs": 16.48201439979113,
+        "se": 0.4170428560803989,
+        "se_abs": 1.595508211631852
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.3800082769381354,
+        "mean_abs": 7.3810481541894655,
+        "n": 120,
+        "p90": 11.171468978306198,
+        "p90_abs": 16.987269835457184,
+        "se": 0.42827544836506526,
+        "se_abs": 1.1938816671992132
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 10,
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 10
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1,
+        "the next close is in a later session": 5
+       }
+      }
+     },
+     "RANDOM_20261104": {
+      "decisions": 131,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.007473236893440658,
+        "mean_abs": 0.016358285362975015,
+        "n": 120,
+        "p90": 0.00033799103851996765,
+        "p90_abs": 0.00037855583532793636,
+        "se": 0.008469993503878736,
+        "se_abs": 0.007127986740239338
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.5096958317868097,
+        "mean_abs": 7.22107403917555,
+        "n": 120,
+        "p90": 10.064158803091848,
+        "p90_abs": 16.62015483138166,
+        "se": 1.5793539644364096,
+        "se_abs": 1.5856914730265543
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -1.3145890137313465,
+        "mean_abs": 7.378207626617892,
+        "n": 120,
+        "p90": 10.661962038764823,
+        "p90_abs": 16.987340574996946,
+        "se": 1.14655517420686,
+        "se_abs": 1.1949240441181623
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 120,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.5014114446416549,
+        "mean_abs": 7.202971596041913,
+        "n": 120,
+        "p90": 10.180760578292864,
+        "p90_abs": 16.48201439979113,
+        "se": 1.5746817288466533,
+        "se_abs": 1.595508211631852
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -1.3195531587953109,
+        "mean_abs": 7.3810481541894655,
+        "n": 120,
+        "p90": 10.662275635107719,
+        "p90_abs": 16.987269835457184,
+        "se": 1.1448060266803652,
+        "se_abs": 1.1938816671992132
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 10,
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 10
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1,
+        "the next close is in a later session": 5
+       }
+      }
+     },
+     "RANDOM_521": {
+      "decisions": 131,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.007525059600528293,
+        "mean_abs": 0.016358285362975015,
+        "n": 120,
+        "p90": 0.00032686364296220034,
+        "p90_abs": 0.00037855583532793636,
+        "se": 0.008867359641555174,
+        "se_abs": 0.007127986740239338
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.98847514157804,
+        "mean_abs": 7.22107403917555,
+        "n": 120,
+        "p90": 12.100339477417005,
+        "p90_abs": 16.62015483138166,
+        "se": 0.6912511128578843,
+        "se_abs": 1.5856914730265543
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 1.2218924388313268,
+        "mean_abs": 7.378207626617892,
+        "n": 120,
+        "p90": 12.642875809219614,
+        "p90_abs": 16.987340574996946,
+        "se": 0.4577524139298806,
+        "se_abs": 1.1949240441181623
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 120,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 1.0257467676711876,
+        "mean_abs": 7.202971596041913,
+        "n": 120,
+        "p90": 12.100451319414615,
+        "p90_abs": 16.48201439979113,
+        "se": 0.6856918236937948,
+        "se_abs": 1.595508211631852
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 1.2255787588541815,
+        "mean_abs": 7.3810481541894655,
+        "n": 120,
+        "p90": 12.669149422488342,
+        "p90_abs": 16.987269835457184,
+        "se": 0.458086476822046,
+        "se_abs": 1.1938816671992132
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 10,
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 10
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1,
+        "the next close is in a later session": 5
+       }
+      }
+     },
+     "TREND": {
+      "decisions": 131,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.00013214812092325704,
+        "mean_abs": 0.016358285362975015,
+        "n": 120,
+        "p90": 0.0003515925285505473,
+        "p90_abs": 0.00037855583532793636,
+        "se": 0.009640972196873949,
+        "se_abs": 0.007127986740239338
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.09223649280489997,
+        "mean_abs": 7.22107403917555,
+        "n": 120,
+        "p90": 11.508126608491922,
+        "p90_abs": 16.62015483138166,
+        "se": 1.1526472444073668,
+        "se_abs": 1.5856914730265543
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.1289211619965997,
+        "mean_abs": 7.378207626617892,
+        "n": 120,
+        "p90": 11.031682044049228,
+        "p90_abs": 16.987340574996946,
+        "se": 0.8668289795341017,
+        "se_abs": 1.1949240441181623
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 120,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.10864976730689133,
+        "mean_abs": 7.202971596041913,
+        "n": 120,
+        "p90": 11.507834053481277,
+        "p90_abs": 16.48201439979113,
+        "se": 1.163458582918557,
+        "se_abs": 1.595508211631852
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.12956389982068514,
+        "mean_abs": 7.3810481541894655,
+        "n": 120,
+        "p90": 11.031969955934304,
+        "p90_abs": 16.987269835457184,
+        "se": 0.8668355371428167,
+        "se_abs": 1.1938816671992132
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 10,
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 10
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1,
+        "the next close is in a later session": 5
+       }
+      }
+     }
+    },
+    "3660": {
+     "FAMILY": {
+      "decisions": 4,
+      "fill": {
+       "1_same_series": {
+        "n": 0
+       },
+       "2_coarser_1h": {
+        "n": 0
+       },
+       "3_next_close": {
+        "n": 0
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "no comparable decisions",
+       "preferred": null,
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "no comparable decisions",
+       "preferred": null,
+       "tied": []
+      },
+      "timing_only": {
+       "1_same_series": {
+        "n": 0
+       },
+       "2_coarser_1h": {
+        "n": 0
+       },
+       "3_next_close": {
+        "n": 0
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "no comparable decisions",
+       "preferred": null,
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "no comparable decisions",
+       "preferred": null,
+       "tied": []
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 4
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 4
+       },
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_11": {
+      "decisions": 131,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.5882010472620774,
+        "mean_abs": 6.62316648221229,
+        "n": 105,
+        "p90": 9.443326642570408,
+        "p90_abs": 13.36602811229596,
+        "se": 0.7805279792330945,
+        "se_abs": 0.9429085262628103
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.32787113969257886,
+        "mean_abs": 8.342963387704803,
+        "n": 105,
+        "p90": 14.388799640166145,
+        "p90_abs": 18.358369972349017,
+        "se": 0.7678075178870291,
+        "se_abs": 1.4937685464358363
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 1.17411906243118,
+        "mean_abs": 12.725349693926646,
+        "n": 105,
+        "p90": 20.916515495113583,
+        "p90_abs": 27.44095383929662,
+        "se": 1.0472897152693528,
+        "se_abs": 2.055606167932752
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.5880299663922071,
+        "mean_abs": 6.60715563629024,
+        "n": 105,
+        "p90": 9.443139634032004,
+        "p90_abs": 13.366295403125656,
+        "se": 0.7703589351794267,
+        "se_abs": 0.9451148342010632
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.3267155884269617,
+        "mean_abs": 8.330970551271044,
+        "n": 105,
+        "p90": 14.360329256282483,
+        "p90_abs": 18.04720437082843,
+        "se": 0.7634424779635341,
+        "se_abs": 1.4894377566632013
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 1.1728703348132965,
+        "mean_abs": 12.729054937555283,
+        "n": 105,
+        "p90": 20.916579312976324,
+        "p90_abs": 27.440868944889566,
+        "se": 1.046208675870795,
+        "se_abs": 2.0556386255124353
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 25,
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 22,
+        "the next bar is across a closure": 1
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1,
+        "the next close is in a later session": 5
+       }
+      }
+     },
+     "RANDOM_20261104": {
+      "decisions": 131,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.412388804248116,
+        "mean_abs": 6.62316648221229,
+        "n": 105,
+        "p90": 9.884523702512919,
+        "p90_abs": 13.36602811229596,
+        "se": 1.082243807654945,
+        "se_abs": 0.9429085262628103
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.39294741383371434,
+        "mean_abs": 8.342963387704803,
+        "n": 105,
+        "p90": 13.614034316749482,
+        "p90_abs": 18.358369972349017,
+        "se": 1.246572196081164,
+        "se_abs": 1.4937685464358363
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 1.4531007629463182,
+        "mean_abs": 12.725349693926646,
+        "n": 105,
+        "p90": 20.941324851609597,
+        "p90_abs": 27.44095383929662,
+        "se": 1.6027741134591817,
+        "se_abs": 2.055606167932752
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "2_coarser_1h",
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.39883885293028487,
+        "mean_abs": 6.60715563629024,
+        "n": 105,
+        "p90": 9.83275875322176,
+        "p90_abs": 13.366295403125656,
+        "se": 1.0856708719745918,
+        "se_abs": 0.9451148342010632
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.4114838865123974,
+        "mean_abs": 8.330970551271044,
+        "n": 105,
+        "p90": 13.797110527258246,
+        "p90_abs": 18.04720437082843,
+        "se": 1.2432932520671627,
+        "se_abs": 1.4894377566632013
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 1.4494141042544468,
+        "mean_abs": 12.729054937555283,
+        "n": 105,
+        "p90": 20.94126663375935,
+        "p90_abs": 27.440868944889566,
+        "se": 1.602259391995884,
+        "se_abs": 2.0556386255124353
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "3_next_close",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 25,
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 22,
+        "the next bar is across a closure": 1
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1,
+        "the next close is in a later session": 5
+       }
+      }
+     },
+     "RANDOM_521": {
+      "decisions": 131,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.4929055925773594,
+        "mean_abs": 6.62316648221229,
+        "n": 105,
+        "p90": 9.779502103194554,
+        "p90_abs": 13.36602811229596,
+        "se": 0.8279942669226118,
+        "se_abs": 0.9429085262628103
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.7689103277095899,
+        "mean_abs": 8.342963387704803,
+        "n": 105,
+        "p90": 14.781618534997715,
+        "p90_abs": 18.358369972349017,
+        "se": 1.1947757086933577,
+        "se_abs": 1.4937685464358363
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 1.466664971227687,
+        "mean_abs": 12.725349693926646,
+        "n": 105,
+        "p90": 24.19427348409277,
+        "p90_abs": 27.44095383929662,
+        "se": 0.6402196034826055,
+        "se_abs": 2.055606167932752
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.4768967605534069,
+        "mean_abs": 6.60715563629024,
+        "n": 105,
+        "p90": 9.779545764401913,
+        "p90_abs": 13.366295403125656,
+        "se": 0.8317677493666941,
+        "se_abs": 0.9451148342010632
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.7631300316622243,
+        "mean_abs": 8.330970551271044,
+        "n": 105,
+        "p90": 14.716943624457922,
+        "p90_abs": 18.04720437082843,
+        "se": 1.1960105595268402,
+        "se_abs": 1.4894377566632013
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 1.465462368385183,
+        "mean_abs": 12.729054937555283,
+        "n": 105,
+        "p90": 24.194394907312166,
+        "p90_abs": 27.440868944889566,
+        "se": 0.6387635506925902,
+        "se_abs": 2.0556386255124353
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 25,
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 22,
+        "the next bar is across a closure": 1
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1,
+        "the next close is in a later session": 5
+       }
+      }
+     },
+     "TREND": {
+      "decisions": 131,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.383059553681821,
+        "mean_abs": 6.62316648221229,
+        "n": 105,
+        "p90": 10.40884855396912,
+        "p90_abs": 13.36602811229596,
+        "se": 0.5095170072051405,
+        "se_abs": 0.9429085262628103
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -1.2978607268180262,
+        "mean_abs": 8.342963387704803,
+        "n": 105,
+        "p90": 10.756978117880019,
+        "p90_abs": 18.358369972349017,
+        "se": 0.801958637770905,
+        "se_abs": 1.4937685464358363
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.9236776656958693,
+        "mean_abs": 12.725349693926646,
+        "n": 105,
+        "p90": 19.442132834677786,
+        "p90_abs": 27.44095383929662,
+        "se": 0.9579903834900249,
+        "se_abs": 2.055606167932752
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.38421104447603227,
+        "mean_abs": 6.60715563629024,
+        "n": 105,
+        "p90": 10.408930757685207,
+        "p90_abs": 13.366295403125656,
+        "se": 0.5108374452896534,
+        "se_abs": 0.9451148342010632
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -1.2815919545192322,
+        "mean_abs": 8.330970551271044,
+        "n": 105,
+        "p90": 10.756774195428338,
+        "p90_abs": 18.04720437082843,
+        "se": 0.8049717474149185,
+        "se_abs": 1.4894377566632013
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.9249004846203616,
+        "mean_abs": 12.729054937555283,
+        "n": 105,
+        "p90": 19.4422284609016,
+        "p90_abs": 27.440868944889566,
+        "se": 0.9589014284871034,
+        "se_abs": 2.0556386255124353
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "clear by more than the standard error",
+       "preferred": "1_same_series",
+       "tied": []
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 25,
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 22,
+        "the next bar is across a closure": 1
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1,
+        "the next close is in a later session": 5
+       }
+      }
+     }
+    },
+    "900": {
+     "FAMILY": {
+      "decisions": 4,
+      "fill": {
+       "1_same_series": {
+        "days": 2,
+        "mean": 0.2448100464662082,
+        "mean_abs": 0.24505123765566245,
+        "n": 4,
+        "p90": 0.6337879304255141,
+        "p90_abs": 0.6337879304255141,
+        "se": 0.17985258500438728,
+        "se_abs": 0.17996403075472128
+       },
+       "2_coarser_1h": {
+        "days": 2,
+        "mean": -3.218015079587695,
+        "mean_abs": 6.240046674830314,
+        "n": 4,
+        "p90": 3.8909730733872747,
+        "p90_abs": 10.968606676648623,
+        "se": 0.8020043051074494,
+        "se_abs": 2.9743580004690884
+       },
+       "3_next_close": {
+        "days": 2,
+        "mean": 0.2448100464662082,
+        "mean_abs": 0.24505123765566245,
+        "n": 4,
+        "p90": 0.6337879304255141,
+        "p90_abs": 0.6337879304255141,
+        "se": 0.17985258500438728,
+        "se_abs": 0.17996403075472128
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 2,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 4,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 2,
+        "mean": -3.2179872406041605,
+        "mean_abs": 6.13960984487392,
+        "n": 4,
+        "p90": 4.090271645977664,
+        "p90_abs": 11.470906977202786,
+        "se": 0.8017711655838865,
+        "se_abs": 3.723393769853647
+       },
+       "3_next_close": {
+        "days": 2,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 4,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {},
+       "2_coarser_1h": {},
+       "3_next_close": {}
+      }
+     },
+     "RANDOM_11": {
+      "decisions": 131,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.004066547636479126,
+        "mean_abs": 0.01676376149001572,
+        "n": 125,
+        "p90": 0.0003472431969526719,
+        "p90_abs": 0.00038698052010800813,
+        "se": 0.009312814682308013,
+        "se_abs": 0.007589347932159034
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.023893190543903903,
+        "mean_abs": 7.635114531271471,
+        "n": 125,
+        "p90": 12.97422187369609,
+        "p90_abs": 17.674208768551246,
+        "se": 0.774954156747304,
+        "se_abs": 1.646645095669639
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.004066547636479126,
+        "mean_abs": 0.01676376149001572,
+        "n": 125,
+        "p90": 0.0003472431969526719,
+        "p90_abs": 0.00038698052010800813,
+        "se": 0.009312814682308013,
+        "se_abs": 0.007589347932159034
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 125,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 0.050941036391096255,
+        "mean_abs": 7.618779787822377,
+        "n": 125,
+        "p90": 12.97411011951537,
+        "p90_abs": 17.509674798646323,
+        "se": 0.7789209332472496,
+        "se_abs": 1.6544311655307062
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 125,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "2_coarser_1h",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 5,
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 5
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1,
+        "the next close is in a later session": 5
+       }
+      }
+     },
+     "RANDOM_20261104": {
+      "decisions": 131,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0041278208819176265,
+        "mean_abs": 0.01676376149001572,
+        "n": 125,
+        "p90": 0.0003472431969526719,
+        "p90_abs": 0.00038698052010800813,
+        "se": 0.009128838238048198,
+        "se_abs": 0.007589347932159034
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 1.6644296330390873,
+        "mean_abs": 7.635114531271471,
+        "n": 125,
+        "p90": 14.056234702744181,
+        "p90_abs": 17.674208768551246,
+        "se": 1.5020344064290738,
+        "se_abs": 1.646645095669639
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0041278208819176265,
+        "mean_abs": 0.01676376149001572,
+        "n": 125,
+        "p90": 0.0003472431969526719,
+        "p90_abs": 0.00038698052010800813,
+        "se": 0.009128838238048198,
+        "se_abs": 0.007589347932159034
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 125,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 1.6616218768170605,
+        "mean_abs": 7.618779787822377,
+        "n": 125,
+        "p90": 13.98160224755236,
+        "p90_abs": 17.509674798646323,
+        "se": 1.4935415716560387,
+        "se_abs": 1.6544311655307062
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 125,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 5,
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 5
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1,
+        "the next close is in a later session": 5
+       }
+      }
+     },
+     "RANDOM_521": {
+      "decisions": 131,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.0032839851298775307,
+        "mean_abs": 0.01676376149001572,
+        "n": 125,
+        "p90": 0.000346325494519363,
+        "p90_abs": 0.00038698052010800813,
+        "se": 0.00746647260585718,
+        "se_abs": 0.007589347932159034
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 2.0140511121828943,
+        "mean_abs": 7.635114531271471,
+        "n": 125,
+        "p90": 14.616616566614713,
+        "p90_abs": 17.674208768551246,
+        "se": 1.9488138952173575,
+        "se_abs": 1.646645095669639
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.0032839851298775307,
+        "mean_abs": 0.01676376149001572,
+        "n": 125,
+        "p90": 0.000346325494519363,
+        "p90_abs": 0.00038698052010800813,
+        "se": 0.00746647260585718,
+        "se_abs": 0.007589347932159034
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 125,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": 2.0161975803944556,
+        "mean_abs": 7.618779787822377,
+        "n": 125,
+        "p90": 14.616663959355602,
+        "p90_abs": 17.509674798646323,
+        "se": 1.950300262726201,
+        "se_abs": 1.6544311655307062
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 125,
+        "p90": -0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 5,
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 5
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1,
+        "the next close is in a later session": 5
+       }
+      }
+     },
+     "TREND": {
+      "decisions": 131,
+      "fill": {
+       "1_same_series": {
+        "days": 5,
+        "mean": -0.010337640531829935,
+        "mean_abs": 0.01676376149001572,
+        "n": 125,
+        "p90": 0.0003132346551674496,
+        "p90_abs": 0.00038698052010800813,
+        "se": 0.0056067149100468335,
+        "se_abs": 0.007589347932159034
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.2789809538426958,
+        "mean_abs": 7.635114531271471,
+        "n": 125,
+        "p90": 13.695563364503863,
+        "p90_abs": 17.674208768551246,
+        "se": 0.6511843786021353,
+        "se_abs": 1.646645095669639
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": -0.010337640531829935,
+        "mean_abs": 0.01676376149001572,
+        "n": 125,
+        "p90": 0.0003132346551674496,
+        "p90_abs": 0.00038698052010800813,
+        "se": 0.0056067149100468335,
+        "se_abs": 0.007589347932159034
+       }
+      },
+      "no_truth": 0,
+      "preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "timing_only": {
+       "1_same_series": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 125,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       },
+       "2_coarser_1h": {
+        "days": 5,
+        "mean": -0.27384348054996127,
+        "mean_abs": 7.618779787822377,
+        "n": 125,
+        "p90": 13.6956388688641,
+        "p90_abs": 17.509674798646323,
+        "se": 0.6638830799921634,
+        "se_abs": 1.6544311655307062
+       },
+       "3_next_close": {
+        "days": 5,
+        "mean": 0.0,
+        "mean_abs": 0.0,
+        "n": 125,
+        "p90": 0.0,
+        "p90_abs": 0.0,
+        "se": 0.0,
+        "se_abs": 0.0
+       }
+      },
+      "timing_preferred_on_abs_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close"
+       ]
+      },
+      "timing_preferred_on_signed_mean": {
+       "basis": "tie, to the most positive signed mean",
+       "preferred": "1_same_series",
+       "tied": [
+        "1_same_series",
+        "3_next_close",
+        "2_coarser_1h"
+       ]
+      },
+      "undefined": {
+       "1_same_series": {
+        "no bar of this session at or after the bound": 5,
+        "the next bar is across a closure": 1
+       },
+       "2_coarser_1h": {
+        "no bar of this session at or after the bound": 5
+       },
+       "3_next_close": {
+        "the next bar is across a closure": 1,
+        "the next close is in a later session": 5
+       }
+      }
+     }
+    }
+   },
+   "family_decisions": 4,
+   "family_kinds": {
+    "entry": 2,
+    "exit": 2
+   },
+   "kind": "session"
+  }
+ },
+ "seeds": [
+  521,
+  11,
+  20261104
+ ],
+ "window": [
+  "2026-10-26T00:00:00+00:00",
+  "2026-10-31T00:00:00+00:00"
+ ]
+}

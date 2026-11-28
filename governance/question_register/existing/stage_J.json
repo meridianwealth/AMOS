@@ -1,0 +1,149 @@
+{
+ "group": "stage_J",
+ "count": 8,
+ "questions": [
+  {
+   "id": "CQ-J01",
+   "source": "Part 1",
+   "family": "J Ledger & economics",
+   "text": "Do intent, ack, fill, fee, position and cash events reconcile exactly across independent sources (no double-counted fills, realised/unrealised split, FX sources, unique units, distinct episodes, max unexplained difference within tolerance)? Where is the first discrepancy?",
+   "required_answer_form": "First discrepancy event or NONE + external receipt",
+   "trigger": "MANDATORY_WHEN_CLAIMING_RESULT",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09",
+   "part2_extension": null,
+   "part2_variant_example": "Q8 What are the bitemporal cost/FX and broker-native statement source identities?",
+   "part2_variants_merged": 2
+  },
+  {
+   "id": "CQ-J02",
+   "source": "Part 1",
+   "family": "J Ledger & economics",
+   "text": "For any claimed profit, which environment produced it — PAPER, SHADOW, SIMULATED, LIVE or SETTLED?",
+   "required_answer_form": "Environment + source record",
+   "trigger": "MANDATORY_FOR_ECONOMIC_CLAIM",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-J03",
+   "source": "Part 1",
+   "family": "J Ledger & economics",
+   "text": "Has a separately authorised real-capital decision been issued, with external broker/custodian settlement showing net positive retained cash?",
+   "required_answer_form": "Settlement receipt or NO_ACTUAL_NET_CASH_EVIDENCE",
+   "trigger": "MANDATORY_FOR_ECONOMIC_CLAIM; MANDATORY_WHEN_CLAIMING_RESULT",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T19 Broker / venue / counterparty / outages",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-J04",
+   "source": "Part 1",
+   "family": "J Ledger & economics",
+   "text": "Attribute gross move → remaining observable move → reachable gross execution → complete net result → risk-adjusted portfolio contribution, in one currency.",
+   "required_answer_form": "Attribution waterfall",
+   "trigger": "MANDATORY_FOR_ECONOMIC_CLAIM; MANDATORY_WHEN_CLAIMING_RESULT",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09",
+   "part2_extension": null,
+   "part2_variant_example": "Q08 | Where is net alpha gained or lost (gross opportunity, decision, execution, nonfill, fees, impact)?",
+   "part2_variants_merged": 3
+  },
+  {
+   "id": "CQ-J05",
+   "source": "Part 1",
+   "family": "J Ledger & economics",
+   "text": "What is the retained net contribution after full operating cost (data, compute, human, build, QA, infrastructure, opportunity) for successive cohorts?",
+   "required_answer_form": "Cohort net contribution",
+   "trigger": "MANDATORY_FOR_ECONOMIC_CLAIM",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T09 Costs, fees, FX, financing/swap",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q10 Actual current reliable model and human time bills/runway?",
+   "part2_variants_merged": 3
+  },
+  {
+   "id": "CQ-J06",
+   "source": "Part 1",
+   "family": "J Ledger & economics",
+   "text": "Is NO_TRADE observed when expectancy is absent/unproven, with ordered rejection rules, the first blocking rule, a net feasible counterfactual, and measured opportunity loss — and is abstention better after opportunity cost?",
+   "required_answer_form": "Action code + rules + counterfactual",
+   "trigger": "MANDATORY_WHEN_EXECUTION",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T09 Costs, fees, FX, financing/swap",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Given current information, is this specific trade superior to waiting or another eligible action after all costs and risk?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-J07",
+   "source": "Part 1",
+   "family": "J Ledger & economics",
+   "text": "For allocated resources/capital, what is the best qualified alternative opportunity and its outcome range?",
+   "required_answer_form": "Comparator range",
+   "trigger": "MANDATORY_FOR_ECONOMIC_CLAIM",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T22 Capital plan / scaling / funding stages",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Are resources assigned to the work that can actually affect the milestone?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-J08",
+   "source": "Part 2",
+   "family": "J Ledger & economics",
+   "text": "Which first-party decision events — opportunity, NO_TRADE, intent, order, fill and ledger — are already captured with canonical identity and provenance, so that negative-decision and economic learning is possible?",
+   "required_answer_form": "Event-class inventory + identity/provenance check",
+   "trigger": "Before building new data capture or learning on decisions",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09"
+  }
+ ]
+}

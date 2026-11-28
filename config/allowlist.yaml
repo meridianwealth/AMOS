@@ -1,0 +1,13 @@
+allowlist:
+  CRYPTO:
+  - BTC-USD
+  - ETH-USD
+  EQUITY:
+  - AAPL
+  - MSFT
+  FX:
+  - EURUSD
+  - GBPUSD
+  COMMODITY:
+  - XAUUSD
+  - WTI

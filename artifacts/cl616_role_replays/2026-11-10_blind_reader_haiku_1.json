@@ -1,0 +1,56 @@
+{
+ "agent_role": "blind_reader",
+ "cases": [
+  {
+   "case": "CL-506",
+   "commit": "dbb7c0685dd09ecaf91d72c67f16f7f0a96b7c07",
+   "cost_usd": 0.02223167,
+   "detail": {
+    "agree": false,
+    "locus_match": false,
+    "read": {
+     "gap": "the closure walker counts every \".py\" string literal in a reached module as a RUN edge (lines 142-159), so a declaration naming a script pulls that script's whole import tree into the loops' closure, and the walker has no way to tell a declared run from a mere mention.",
+     "klass": "K00:the evidence pack gives no fault-class taxonomy, so no K-class can be assigned from it",
+     "locus": "adaptive_apex/governance/import_closure.py"
+    },
+    "why": "LOCUS is not the fix's file"
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "passed": false,
+   "reply": "KLASS: K00:the evidence pack gives no fault-class taxonomy, so no K-class can be assigned from it\nLOCUS: adaptive_apex/governance/import_closure.py\nGAP: the closure walker counts every \".py\" string literal in a reached module as a RUN edge (lines 142-159), so a declaration naming a script pulls that script's whole import tree into the loops' closure, and the walker has no way to tell a declared run from a mere mention.",
+   "returncode": 0,
+   "session_id": "acddad40-5152-4f45-bbd8-d75ba6ff7df5"
+  },
+  {
+   "case": "CL-600",
+   "commit": "929e33d6c6a715fca41a7b7f9775a3165378c6ab",
+   "cost_usd": 0.04515989000000001,
+   "detail": {
+    "agree": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The read-only `run_tests=False` path that `scripts/mc_f91_session_accountability.py` `real_record` takes through `verify` calls `select_tests` with its default `closure=True`, which builds the import closure of every test file for every cluster; the nightly's per-cluster caller passes `closure=False` to avoid exactly this cost, but the gate's path does not.",
+     "klass": "K00:taxonomy not supplied in the evidence pack, so no K01..K18 class can be assigned with confidence",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "reply": "KLASS: K00:taxonomy not supplied in the evidence pack, so no K01..K18 class can be assigned with confidence\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: The read-only `run_tests=False` path that `scripts/mc_f91_session_accountability.py` `real_record` takes through `verify` calls `select_tests` with its default `closure=True`, which builds the import closure of every test file for every cluster; the nightly's per-cluster caller passes `closure=False` to avoid exactly this cost, but the gate's path does not.",
+   "returncode": 0,
+   "session_id": "ad89ce89-1185-49d7-9026-00a86ad5230e"
+  }
+ ],
+ "cost_usd": 0.067392,
+ "model_ids": [
+  "claude-haiku-5-5"
+ ],
+ "model_requested": "haiku",
+ "on": "2026-11-10",
+ "replay_id": "RP-BLIND-1"
+}

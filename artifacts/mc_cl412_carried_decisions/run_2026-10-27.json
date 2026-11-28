@@ -1,0 +1,99 @@
+{
+ "prereg_sha1": "a431e962dd1c581d6b41ea9ddaae11ff93c4ce77",
+ "results": [
+  {
+   "I8_window_only_expiries": 31,
+   "affected_worlds": 0,
+   "clean_worlds": 300,
+   "detected_worlds": 0,
+   "fresh_across_cycle_gap": 927,
+   "invariants": {
+    "I1": true,
+    "I2": true,
+    "I3": true,
+    "I4": true,
+    "I5": true,
+    "I6": true,
+    "I7": true
+   },
+   "old_predicate_alarms_on_clean_worlds": 264,
+   "old_predicate_false_alarm_share": 0.88,
+   "plant": null,
+   "seed": 20261027,
+   "vanish_detected": 0,
+   "vanish_worlds": 0,
+   "verdicts": {
+    "EXPIRED_STALE": 179,
+    "FRESH_CONSUMED": 3756,
+    "MISSED_STALE": 0,
+    "UNVERIFIABLE": 0,
+    "VANISHED": 0,
+    "WRONG_EXPIRY": 0
+   },
+   "worlds": 300
+  },
+  {
+   "I8_window_only_expiries": 24,
+   "affected_worlds": 0,
+   "clean_worlds": 300,
+   "detected_worlds": 0,
+   "fresh_across_cycle_gap": 865,
+   "invariants": {
+    "I1": true,
+    "I2": true,
+    "I3": true,
+    "I4": true,
+    "I5": true,
+    "I6": true,
+    "I7": true
+   },
+   "old_predicate_alarms_on_clean_worlds": 259,
+   "old_predicate_false_alarm_share": 0.8633,
+   "plant": null,
+   "seed": 412,
+   "vanish_detected": 0,
+   "vanish_worlds": 0,
+   "verdicts": {
+    "EXPIRED_STALE": 158,
+    "FRESH_CONSUMED": 3747,
+    "MISSED_STALE": 0,
+    "UNVERIFIABLE": 0,
+    "VANISHED": 0,
+    "WRONG_EXPIRY": 0
+   },
+   "worlds": 300
+  },
+  {
+   "I8_window_only_expiries": 33,
+   "affected_worlds": 0,
+   "clean_worlds": 300,
+   "detected_worlds": 0,
+   "fresh_across_cycle_gap": 877,
+   "invariants": {
+    "I1": true,
+    "I2": true,
+    "I3": true,
+    "I4": true,
+    "I5": true,
+    "I6": true,
+    "I7": true
+   },
+   "old_predicate_alarms_on_clean_worlds": 269,
+   "old_predicate_false_alarm_share": 0.8967,
+   "plant": null,
+   "seed": 106,
+   "vanish_detected": 0,
+   "vanish_worlds": 0,
+   "verdicts": {
+    "EXPIRED_STALE": 165,
+    "FRESH_CONSUMED": 3928,
+    "MISSED_STALE": 0,
+    "UNVERIFIABLE": 0,
+    "VANISHED": 0,
+    "WRONG_EXPIRY": 0
+   },
+   "worlds": 300
+  }
+ ],
+ "verdict": "GREEN \u2014 21 of 21 invariant checks over 3 seed(s), 300 worlds each, plant=none (healthy twin)"
+}

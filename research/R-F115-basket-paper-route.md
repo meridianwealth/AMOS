@@ -1,0 +1,409 @@
+# R-F115 — a basket hold's paper route, and the pooled conventions it needs (CL-401)
+
+Session A10, worktree wt-A10, 2026-11-16. Cluster F115-BASKET-PAPER-ROUTE,
+dispatched RESEARCH ONLY to station 3 (ruling-blocked). **Nothing is built.**
+This note carries the drill's sections 2-15 for the row, one own measurement,
+one new fault (CL-744) found on the way, and the ruling the build waits on.
+
+## Route (R4, step that answered)
+
+**The defect claim, with its file and quote.** CL-401: *"A basket hold the
+bucket verdict nominates and the hold doors PASS has no paper route"*.
+`adaptive_apex/research/premium_stage.py`, module docstring: *"a basket pass
+is RECORDED in `BUCKET_RECORD` with `final_pass` and never written to the
+pass ledger"*.
+
+1. Own cached data: the live `data/loop_state/bg_bucket_verdicts.jsonl` holds
+   two rows, both `verdict` UNMEASURED, run 2026-10-29. **No basket has ever
+   been judged**, so no live basket waits on this route today (ledger 1084's
+   LEFTOVERS says the same: *"no basket has been judged yet"*).
+2. The docstring declares the gap deliberately (a LIMIT), naming R-CL-27.
+3. Provenance and scope: R-CL-27 (`adaptive_apex/governance/ruling_register.py`)
+   reads *"A multi-instrument strategy is permitted only if the family
+   mechanism == cross_sectional ... AND pooled conventions are ruled for this
+   bucket version"*. **Answered here, by a contradiction (R4 clause (a)):**
+   `family_mechanism.py` rules `"buy_and_hold": "time_series"`, so R-CL-27's
+   FIRST condition refuses a basket hold outright, not only its second. The
+   row and the cluster's mechanism name only the second. 533 R4 opened the
+   bucket-verdict route whose only multi-member output is that basket. Two
+   owners disagree; the contradiction is the finding, not a question of which
+   is right.
+4. Consumers: `testing/intake.py` `verify` admits pass-ledger rows only;
+   `VerifiedStrategy.instruments` exists; `scripts/t1_paper_run.py` already
+   steps a multi-leg row LEG BY LEG (`legs_of`, `leg_key`, R-CL-26 per-leg
+   keys); `testing/multi_slots.py` (T-R21) and `testing/composition.py`
+   (T-R19) already treat a multi at the scheduler and the composition test.
+5. Store: as in 1.
+6. Ledger: addendum 892 logged CL-401 with *"Needs a ruling YES (R-CL-27's
+   pooled conventions for a basket hold)"*; 911-913 ratified R-F15-1/2/3 and
+   none of them is this; CL-697's ruling (ledger note f5c169cc, *"basket of
+   4"*) is a ONE-RULE-OVER-FOUR-INSTRUMENTS creation object, not a hold of a
+   bucket, and does not answer it. **No disposition exists (R2 checked).**
+
+## Differential (step 4)
+
+* **G-a, the reader.** Only the hand-off is missing: copy a basket
+  `final_pass` row into the pass ledger with `instruments` and the engine's
+  per-leg stepping does the rest. *Evidence against:* the engine would trade
+  each member as its own buy-and-hold leg: 1/N at inception, never
+  rebalanced. That is not the object the judge scored (G-b).
+* **G-b, the object.** The judged basket is not an investable object.
+  `hold_route.hold_returns` returns LOG returns; `premium_stage` judges
+  `basket = R.mean(0)`. The cross-member mean of log returns is the log
+  return of a GEOMETRIC-average index (the Value Line Geometric shape), which
+  no account holds. Every investable 1/N basket earns more than it by
+  Jensen's inequality, about half the cross-sectional variance a bar.
+  Measured below: 3.5 %/yr of log growth on the equity group, 16 %/yr on
+  crypto.
+* **G-c, the ruling.** R-CL-27 refuses the object by its first condition
+  (time_series). With no ruling, no build is honest.
+
+**What separates them:** G-a alone would trade an object the judge did not
+score (the F102 principle, a pass trades its judged object, breaks). G-b is
+real but is a design input to the build. G-c gates everything. **The gap is
+G-c plus G-b; G-a is the build's easy part.**
+
+## Gap (R3, step 5)
+
+**Missing:** a ruled convention for a bucket-verdict basket hold. It needs
+whether R-CL-27 governs the basket at all, the weights, the rebalance
+cadence, what happens to a member that fails screening, the data gate or
+listing, and that the judge scores the same object the paper engine trades.
+After that, a paper route that trades it.
+**What the system does today:** it judges a geometric index, records a pass
+in the bucket record, and stops. On the live cut it never gets that far
+(CL-744 below).
+
+## Classification (step 6)
+
+**STOP class, parked for the sitting.** A new creation and testing object
+(a basket the paper engine trades), the universe (which members trade), a
+NEW NUMBER in a decision path (the rebalance cadence; the judge's basket
+object), and a settled ruling's reading (R-CL-27). Research only. The ask
+goes to amos-assistant.
+
+## Pre-mortem (step 7)
+
+Assume the built route failed in a month. Why?
+1. The judge and the paper engine scored different objects, so the forward
+   test "failed" a basket the holdout passed (G-b unfixed).
+2. A member delisted or was refused by the data gate mid-life and the basket
+   silently became N-1 with no record, or got a replacement: survivorship
+   re-entering by substitution (R-CL-27 forbids re-selection).
+3. Crypto turnover at 80 bps/side ate the premium under a daily rebalance.
+4. A single-name hold already in paper (34 admitted 2026-10-29, BTC-USD among
+   them) and the basket held the same instrument twice. T-R21 exclusivity
+   covers live slots only.
+5. Nothing ever reached the route because the verdict never re-reads
+   (CL-744).
+
+## Research, graded (step 8)
+
+| Source | Grade | What it says (quoted where read) | Use here |
+|---|---|---|---|
+| DeMiguel, Garlappi & Uppal (2009), *Review of Financial Studies* 22(5), "Optimal versus naive diversification" | A | 1/N, rebalanced, is not beaten out of sample by 14 optimising models across seven datasets | Weights: 1/N is the defensible default; already cited by R-CL-28 |
+| Plyakha, Uppal & Vilkov (2012 working paper; published in a 2021 Springer volume, ch. 9 per the publisher link), "Why does an equal-weighted portfolio outperform value- and price-weighted portfolios?" | A (peer-reviewed volume; the working-paper figures read, the published version's not checked) | The abstract (read from the EDHEC page): *"the equal-weighted portfolio with monthly rebalancing outperforms the value- and price-weighted portfolios"*. Summaries of the paper report alpha falling from 175 to 117 to 80 bps/yr at 1-, 6- and 12-month rebalancing, attributed to the contrarian rebalance | The rebalance is part of the object. A convention that drops it is a different strategy |
+| Chambers & Zdanowicz (2014), "The Limitations of Diversification Return" (read from the working paper of 2014-03-04, HEC Montréal copy; the *Journal of Portfolio Management* version not checked) | A, **argues the other way** | *"We demonstrate that diversification return is not a source of increased expected value. However, portfolio rebalancing can be an effective mean-reverting strategy. Any enhanced expected value from rebalancing emanates from mean-reversion rather than from diversification or variance reduction."* | Paying for a FASTER rebalance buys expected value only where members mean-revert. So daily rebalancing is not owed, and its cost is real |
+| Bessembinder (2018), *JFE* (already in the estate, addendum 1022) | A | The premium is a portfolio property; most single stocks underperform bills | Why a basket, not its members, is the object; why members are never re-selected |
+| Elton, Gruber & Blake (1996), *RFS*, survivorship bias in mutual fund performance | A (cited, not re-read here) | Dropping dead members biases returns up | A member that leaves realises its last return. It is never dropped retroactively or replaced |
+| Chen & Cai (2025), arXiv 2501.12841, 1/N vs optimised in crypto with costs | B (preprint, not peer-reviewed; sells nothing found) | Under daily and weekly rebalancing with costs, 1/N's net mean is negative in its sample | Shapes: crypto rebalance cost is first-order |
+
+Decided on A. B shapes the crypto cost point only. No C source used.
+
+## Reconciliation (step 9)
+
+* **Code against vault.** The vault (R-CL-27, R-CL-28, T-R19, T-R21) wrote
+  its multi rules for a SPAWNED rule run over a set. The code's only
+  multi-member creation output is the bucket-verdict basket, which 533 R4
+  opened later. **Why they disagree: unbuilt intent meets a later route.**
+  R-CL-27 predates 533 R4 and never contemplated a basket hold. Under
+  R-CL-28 a basket hold IS BH_B, so "M beats BH_B" compares it with itself.
+  Under R-CL-29 all of it is `passive` and the router credits it nothing.
+* **Code against research.** The code's basket object (mean of log returns)
+  is neither the literature's rebalanced 1/N nor a buy-and-hold 1/N. **Why:**
+  `hold_returns` was built for one instrument, where log returns sum
+  correctly over time; averaging them ACROSS instruments is the step that
+  changes the object. A single-name assumption carried into a cross-section.
+* **Vault against research.** R-CL-27's *"membership frozen at spawn ... a
+  decayed member dropped from sizing, never re-selected"* agrees with Elton,
+  Gruber & Blake and Bessembinder. The membership half of the conventions is
+  in effect ALREADY ruled, for spawns.
+
+## Own measurement (step 10) — derived from data
+
+`scripts/measure_cl401_basket_conventions.py`, run 2026-11-16 on the live
+cut `ebkt-2026-10-01` (`data/prospecting/bucket_cut_v1.json`), the live
+daily cache, and the loop's own data gate of 2026-11-16
+(`data/loop_state/bg_data_gate.json`, `ready` members only). **Development
+window only** (the stage's own `boundary_for_dated` split), so no holdout is
+read. Net of the paper engine's side cost (`SIDE_COST_BY_CLASS`: equity 5.51
+bps, crypto 80 bps). Record: `artifacts/cl401_basket_conventions/measure_2026-11-16.json`.
+
+| group | members | dev window | J (judged) | BH (1/N, held) | M21 (1/N, every 21 bars) | D1 (1/N, every bar) |
+|---|---|---|---|---|---|---|
+| equity | 70 (12 refused by the gate) | 2022-01-10 .. 2025-09-10, 852 bars | Sharpe 0.71, log growth 10.7 %/yr | 0.92, 14.2 % | 0.91, 14.1 %, cost 0.24 % total | 0.93, 14.4 %, cost 0.66 % |
+| crypto | 41 (43 refused by the gate) | 2023-08-16 .. 2026-01-21, 890 bars | 0.19, −11.9 %/yr | 0.42, +4.3 % | 0.43, +5.1 %, cost 4.9 % | 0.39, +1.9 %, cost 15.7 % |
+
+Tracking error of each candidate against J (annualised): equity BH 2.5 %, M21
+0.5 %, D1 0.2 %; crypto BH 11.3 %, M21 3.3 %, D1 1.6 %. BH's largest member
+weight at the window end: equity 5.8 %, crypto 11.7 % (1/N is 1.4 % and
+2.4 %).
+
+**Readings.**
+(1) The judged object understates every investable basket: by about 0.21
+Sharpe on equity and 0.22 on crypto. A basket the judge passes would pass
+under any of the three. A real basket can FAIL the judge and pass as an
+investable 1/N (G-b). The bias is conservative, but it is a bias.
+(2) On equity the cadence does not matter (all three within 0.02 Sharpe).
+On crypto, daily rebalancing pays 15.7 % in fees over 2.4 years and is the
+worst of the three. Monthly and held are within 0.015 Sharpe.
+(3) **One window per class: this ranks nothing between M21 and BH.** It
+shows only that a monthly cadence's cost is not prohibitive and a daily one's
+is on crypto.
+(4) Before the gate filter, the raw cache gave crypto D1 a volatility of
+581 %/yr. JUP-USD.CC carries a 686x one-day jump on 2025-06-03, a
+wrong-asset file the gate already refuses (`splice_seam` 6.55, identity
+1317x; addendum 226 named JUP). **A basket reader that does not take the
+gate's members inherits it.**
+
+**Stated limits:** members are filtered by TODAY's gate (hindsight for a
+2023-2025 window; a live nomination uses the gate of its own day); the stage
+also restricts to the labeller's dates, which the script does not; the cost
+is the paper engine's flat side cost, not the registry's per-member
+schedule.
+
+## Simulation (step 13) — owed at the build, not run here
+
+The cadence is a policy, and a pre-registered simulation is owed before the
+build adopts one. Its shape: planted 1/N worlds with and without
+cross-sectional mean reversion (Chambers & Zdanowicz's condition), at equity
+and crypto cost, N 6 to 80. Compare BH, M21 and D1 on (i) net Sharpe and (ii)
+tracking error to the object the verdict judged. Plants: a no-reversion world
+where D1 must not beat BH net, and a judge-object plant where J must read
+below M21 by about half the cross-sectional variance. Not run at station 3
+because the ruling may remove the object entirely (option (a) below).
+
+## Break-test of the recommendation (step 14)
+
+* **Reused holdout:** the measurement reads the development window only.
+  HOLDS.
+* **Hindsight labels:** membership by today's gate. Stated. The convention
+  asked for uses the gate at nomination. HOLDS as stated.
+* **Small N per cell:** one window per class. It cannot rank M21 against BH,
+  and the recommendation does not claim to. It rests on A sources and the
+  object's identity, not on this table. HOLDS.
+* **Uncounted trials:** the four conventions were computed on development
+  data but none is CHOSEN by its result (the choice below is a priori: the
+  literature's convention, and that the verdict claimed an equal-weight
+  bucket). No convention is a judged trial. HOLDS, provided the build does
+  not choose by these numbers.
+* **Cost differences:** flat side cost against the registry's per-member
+  schedule. Crypto is Kraken taker at 80 bps for every member. A build must
+  use the registry. Stated.
+* **A settled ruling it re-opens:** R-CL-27's membership clause is kept
+  whole. Its mechanism clause is NOT re-opened by me. It is put to Hussain
+  as a contradiction with 533 R4. 533 R4 itself stands.
+* **An existing module it duplicates:** none if built on the existing
+  per-leg stepping (`t1_paper_run`), `averaged_position.rebalance`, T-R21's
+  footprint and exclusivity (`multi_slots.py`) and the stage's judge. A new
+  multi-leg engine would duplicate them.
+
+## The ruling owed (for Hussain, via amos-assistant)
+
+**R-CL401-1. Does R-CL-27 govern a basket the bucket verdict nominates, and
+if a basket may trade, on what conventions?**
+
+* **(a) No paper route.** R-CL-27 refuses it (buy_and_hold is time_series).
+  The bucket verdict stays a reading. A BUCKET_WIDE pass is recorded and
+  closes CL-401 as WON'T BUILD. Cheapest. It discards the bucket premium 459
+  found (both planted premium buckets passed only as baskets).
+* **(b) RECOMMENDED. A bucket-verdict basket is not a spawn.** R-CL-27's
+  mechanism clause does not reach it, and its membership clause does. The
+  pooled conventions are:
+  * (1) equal weight 1/N of the members frozen at nomination (A:
+    DeMiguel-Garlappi-Uppal);
+  * (2) rebalanced to 1/N every 21 bars (the convention the A sources test;
+    chosen a priori; the daily cadence refused on cost, measured above);
+  * (3) a member the data gate refuses, or that is delisted or fails
+    screening, realises its last return and leaves. Its weight is spread
+    over the rest at the next rebalance. It is never replaced (R-CL-27's own
+    clause; Elton-Gruber-Blake). The basket retires below 3 members (the
+    stage's existing `MIN_BUCKET_MEMBERS`, not a new number);
+  * (4) the judge scores THIS object: simple-return 1/N rebalanced every 21
+    bars, turnover charged on the registry. It replaces the geometric
+    `R.mean(0)`, so the paper twin trades what was judged;
+  * (5) R-CL-28's comparison is vacuous for it (M = BH_B) and is recorded
+    as such; R-CL-29 reads it all as `passive`;
+  * (6) T-R21 exclusivity extends to PAPER for a basket and a single-name
+    hold on the same instrument. Its twin's (T-R19) singles basket is the
+    members' own holds.
+* **(c) As (b) but held, never rebalanced.** Cheapest to build (the engine
+  steps it today). The object drifts away from equal weight (crypto's top
+  member at 11.7 % against 2.4 % after 2.4 years), so it stops being the
+  bucket-wide object the verdict claimed.
+
+**Recommendation: (b).** Basis: A sources for (1) to (3); (2)'s 21 bars is
+chosen a priori, with the cost measured (derived from data, above). (4)
+follows from the estate's own F102 rule. **Untested part:** the simulation
+above is not run, and (b)(2) against (c) is not separable on our one window.
+**Harm if wrong:** a paper slot holding a basket. Paper holds no capital,
+and the live order stays the operator's act.
+
+## Agreement (step 15)
+
+**Agreement:** code, vault and research agree that a bucket-wide premium is
+a PORTFOLIO property (Bessembinder; 459's planted buckets; the verdict's
+design), that members are frozen and never re-selected (R-CL-27; Elton et
+al.), and that 1/N is the weight (DeMiguel et al.; R-CL-28's BH_B). They
+DISAGREE in two places, each with its cause: R-CL-27's mechanism clause
+against 533 R4's route (a ruling written before the route existed: unbuilt
+intent), and the judge's geometric object against every investable basket
+(a single-instrument convention carried into a cross-section). Our
+measurement adds what neither document had: the size of the judge's bias,
+and that daily rebalancing is unaffordable on crypto.
+
+## Found on the way, logged through the door
+
+* **CL-744** (F15-PREMIUM-AND-BUCKET-ROUTE, K01). A bucket verdict read
+  below its 750-bar domain spends the bucket's once-per-cut screen, so the
+  live groups, UNMEASURED on 2026-10-29, are never re-read although the
+  measurement above finds 852 and 890 development bars now. Upstream of
+  CL-401: without it no basket can arise on the live cut.
+
+## Station
+
+Research complete to station 3. CL-401 is ruling-blocked on R-CL401-1.
+Build, simulation and fold follow the ruling.
+
+---
+
+## Dated addition, 2026-11-17 — the cadence through the four steps (session A10)
+
+Hussain's method for every ask, relayed by amos-assistant on 2026-11-17: break-test each option, research
+at the breaks, refine, then simulate the refined set. "Simulation (step 13)" above was owed and not run,
+and (b)(2) against (c) could not be separated on our one window. So R-CL401-1 was not ready. This addition
+runs the four steps on the cadence. Membership, removal, the judge object and R-CL-27's reading are
+unchanged.
+
+### Step 1 — break-test each cadence
+
+- **BH, held (option (c)).**
+  - It drifts from the object the verdict claimed. Measured above: crypto's top member reached 11.7%
+    against 1/N of 2.4%.
+  - A buy-and-hold basket becomes a bet on its winners, not a bucket-wide one.
+  - It also forgoes any rebalancing return where members mean-revert across the cross-section.
+- **M21, every 21 bars (option (b)(2)).**
+  - **Break 1, timing luck:** the result depends on which of the 21 days is the rebalance day, a choice
+    nothing justifies.
+  - **Break 2, cost:** it pays turnover on a calendar, whether or not the weights have drifted.
+- **D1, every bar.**
+  - **Break: cost.** It pays 15.7% in fees over 2.4 years on crypto (measured above).
+
+### Step 2 — research at the breaks
+
+- **Timing luck.** Hoffstein, Sibears and Faber (2020), *Rebalance Timing Luck*: grade B (Newfound
+  Research and Cambria sell tranche-rebalanced funds). They show the dispersion that the choice of
+  rebalance day causes, and that splitting the book into tranches rebalanced on staggered days removes
+  it without changing the cadence. That conclusion is arithmetic: an average of the 21 phases.
+- **Calendar against drift.**
+  - Leland (1999) and Donohue and Yip (2003), grade A: under proportional cost, the optimal policy is a
+    no-trade BAND around the target, not a calendar.
+  - Arguing the other way: the band's width is itself a parameter, and the optimum depends on volatility
+    and cost, which differ between equity and crypto by about 3x and 15x.
+- **Whether rebalancing pays at all.** Chambers and Zdanowicz (2014), grade A (cited above): only under
+  cross-sectional mean reversion; otherwise it trades away the winners' compounding.
+
+### Step 3 — refine
+
+Two refinements join the three cadences:
+
+- **BAND25:** trade a member back to 1/N only when it is outside 1/N x (1 ± 0.25), checked every bar.
+  0.25 is chosen a priori.
+- **TR21:** M21 split into 21 tranches, each rebalanced on its own day of the 21.
+
+### Step 4 — simulate the refined set
+
+`research/R-F115-cadence-sim.py`, the shape pre-registered in "Simulation (step 13)":
+
+- planted worlds of N members (6, 20, 80);
+- with and without cross-sectional reversion (idiosyncratic OU, phi 1 against 0.995);
+- equity and crypto volatility and side cost (5.51 and 80 bps);
+- 1,000 bars, 400 worlds a cell, seeds 20261117 and 20261118, which agree.
+
+The judged object J is `bucket_verdict`'s mean of member log returns.
+
+**A correction of my own, made before any reading.** On the first run TR21 read a Sharpe of 54. A
+(W, 1) tranche broadcast into every member. Fixed, and the comment marks it in the script.
+
+Seed 20261117, mean net Sharpe, with in brackets the share of worlds beating BH and the largest weight
+at the end as a multiple of 1/N:
+
+| Cell | BH | M21 | D1 | BAND25 | **TR21** |
+|---|---|---|---|---|---|
+| equity, no reversion, N 80 | 0.751 (—, 2.9x) | 0.751 (53%, 1.1x) | 0.735 (27%) | 0.752 (56%) | **0.753 (58%, 1.1x)** |
+| equity, reversion, N 80 | 0.596 (—, 1.4x) | 0.739 (100%) | 0.732 (100%) | 0.732 (100%) | **0.741 (100%)** |
+| crypto, no reversion, N 6 | 0.679 (—, 2.9x) | 0.685 (57%) | 0.517 (11%) | 0.681 (57%) | **0.708 (63%, 1.1x)** |
+| crypto, no reversion, N 80 | **0.822** (—, **10.6x**) | 0.784 (32%) | 0.576 (0%) | 0.733 (9%) | 0.812 (51%, 1.3x) |
+| crypto, reversion, N 20 | 0.473 (—, 2.0x) | 0.745 (100%) | 0.568 (100%) | 0.730 (100%) | **0.772 (100%)** |
+| crypto, reversion, N 80 | 0.467 | 0.762 (100%) | 0.574 (100%) | 0.726 (100%) | **0.789 (100%)** |
+
+**The plants.**
+- **P1 holds.** With no reversion at crypto cost, D1 beats BH in at most 11% of worlds (0% at N 80).
+- **P2 holds.** J's log growth reads below every rebalanced basket's by about half the cross-sectional
+  variance. M21 is 6.8 against 7.9 bps a day on crypto at N 80, and 1.08 against 1.11 on equity. So the
+  judge understating every investable basket (reading (1) above) is the variance drag.
+
+**What it shows.**
+- **TR21 is the best or within 0.01 of the best in every cell but one.**
+  - In that one, crypto with no reversion at large N, BH leads by 0.01-0.02 Sharpe. It gets there by
+    letting one member reach 10.6x its 1/N weight, which is no longer the bucket the verdict judged.
+  - TR21 keeps the largest weight within 1.3x.
+- **M21 is TR21 less 0.00-0.04 Sharpe:** the cost of the timing luck.
+- **The band refinement fails on crypto:** at 0.25 the band trips too often at crypto volatility (0.733
+  against 0.784 for M21 at N 80, no reversion). Dropped. A width per class would be a new fitted number.
+- **D1 is refused on crypto** as before.
+- **Under reversion, every rebalanced cadence beats BH in 100% of worlds.**
+
+### The refined ask, R-CL401-1 (b), with (2) restated
+
+**(b)(2), restated: rebalance to 1/N every 21 bars in 21 staggered tranches**, each tranche on its own
+day.
+- It is the cadence the A sources test, without the arbitrary choice of a rebalance day.
+- It is the best or near-best on every planted world, and it holds the basket near the object the verdict
+  judged (largest weight 1.3x 1/N).
+- The rest of (b) is unchanged.
+- **Build cost:** 21 sub-books per basket in the paper engine's state.
+
+**Alternatives.**
+- Plain M21: simpler, 0.00-0.04 Sharpe lower in simulation.
+- (c) BH: ahead only on crypto without reversion, at a 10x concentration.
+- (a): no paper route.
+
+**Break-test of the restated recommendation.**
+- **Reused holdout:** none. Planted worlds only, and the development-window measurement above is not
+  re-read.
+- **Small N per cell:** 400 worlds a cell.
+- **Uncounted trials:** five cadences were simulated and TR21 is chosen. It is chosen on dominance across
+  all 12 cells (up to the one BH cell), not on one cell's best, and the band arm is reported as dropped.
+- **Cost differences:** the flat side cost here; a build uses the registry's per-member schedule (stated
+  above).
+- **A settled ruling it re-opens:** none.
+- **An existing module it duplicates:** `averaged_position.rebalance` is reused per tranche; TR21 adds
+  state, not a new engine.
+
+**Still untested:** the real cross-sectional reversion of our buckets. Our one development window cannot
+estimate phi. That is the build's first measurement, and it decides only how large TR21's advantage over
+BH is, not its sign under reversion.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | DeMiguel, Garlappi & Uppal (2009), *Review of Financial Studies* 22(5), "Optimal versus naive diversification" (line 104) |
+| A | Plyakha, Uppal & Vilkov (2012 working paper; published in a 2021 Springer volume, ch. 9 per the publisher link), "Why does an equal-weighted portfolio outperform value- and price-weighted portfolios?" (line 105) |
+| A | Bessembinder (2018), *JFE* (already in the estate, addendum 1022) (line 107) |
+| A | Elton, Gruber & Blake (1996), *RFS*, survivorship bias in mutual fund performance (line 108) |
+| B | Chen & Cai (2025), arXiv 2501.12841, 1/N vs optimised in crypto with costs (line 109) |

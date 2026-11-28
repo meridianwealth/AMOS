@@ -1,0 +1,649 @@
+{
+ "R24": {
+  "healthy": "W-M on seeds 743 and 20261119: the verdict is the finding (GREEN = no read is honest, R-A stands).",
+  "invariants": {
+   "rule1": "a measure overturns R-A where a policy has false harm <= 0.10, wrong reassurance <= 0.10 at Delta 0.15 and useful reassurance >= 0.50 at Delta 0, in W-M on both seeds",
+   "rule2": "W-A4, handoff_check, P-O3: useful reassurance within 0.10 of 0.72 and wrong reassurance within 0.10 of 0.03 (A4's section 5)"
+  },
+  "red": [
+   "--plant-a4-world: W-M's scoring on W-A4's draws (no exposure shift, placebo drawn at the before rate). P-O3 on handoff_check must meet the overturn test, so the verdict must read RED.",
+   "--plant-no-reproduction: the before window drawn at 0.5 for every cell, so the reproduction check (rule 2) fails and the verdict reads RED."
+  ],
+  "seeds": {
+   "fixed": [
+    743
+   ],
+   "fresh": [
+    20261119
+   ]
+  }
+ },
+ "overturns_on_all_seeds": [
+  "build_method P-O3",
+  "build_method P-O4",
+  "build_method P-RB",
+  "handoff_check P-RB",
+  "log_fault P-O3",
+  "log_fault P-O4",
+  "log_fault P-RB",
+  "record_ruling P-RB"
+ ],
+ "plant": null,
+ "prereg": "research/R-CL743-four-step-redo.md Step 4 (b1dec7ef; R24 clarified cead95e3)",
+ "run_on": "2026-11-19",
+ "seeds": {
+  "743": {
+   "W-A4": {
+    "build_method P-O2": {
+     "a_false_harm": 0.0375,
+     "b_harm_15": 0.65,
+     "b_harm_25": 0.96,
+     "c_wrong_reassure_15": 0.35,
+     "d_useful_reassure_0": 0.955
+    },
+    "build_method P-O3": {
+     "a_false_harm": 0.0025,
+     "b_harm_15": 0.4025,
+     "b_harm_25": 0.8925,
+     "c_wrong_reassure_15": 0.065,
+     "d_useful_reassure_0": 0.8025
+    },
+    "build_method P-O4": {
+     "a_false_harm": 0.0375,
+     "b_harm_15": 0.65,
+     "b_harm_25": 0.96,
+     "c_wrong_reassure_15": 0.065,
+     "d_useful_reassure_0": 0.79
+    },
+    "build_method P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "build_method P-RB": {
+     "a_false_harm": 0.0275,
+     "b_harm_15": 0.5225,
+     "b_harm_25": 0.935,
+     "c_wrong_reassure_15": 0.0625,
+     "d_useful_reassure_0": 0.6825
+    },
+    "handoff_check P-O2": {
+     "a_false_harm": 0.0325,
+     "b_harm_15": 0.595,
+     "b_harm_25": 0.93,
+     "c_wrong_reassure_15": 0.405,
+     "d_useful_reassure_0": 0.955
+    },
+    "handoff_check P-O3": {
+     "a_false_harm": 0.005,
+     "b_harm_15": 0.34,
+     "b_harm_25": 0.795,
+     "c_wrong_reassure_15": 0.075,
+     "d_useful_reassure_0": 0.775
+    },
+    "handoff_check P-O4": {
+     "a_false_harm": 0.0325,
+     "b_harm_15": 0.595,
+     "b_harm_25": 0.93,
+     "c_wrong_reassure_15": 0.075,
+     "d_useful_reassure_0": 0.76
+    },
+    "handoff_check P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "handoff_check P-RB": {
+     "a_false_harm": 0.0425,
+     "b_harm_15": 0.63,
+     "b_harm_25": 0.9475,
+     "c_wrong_reassure_15": 0.0525,
+     "d_useful_reassure_0": 0.79
+    },
+    "log_fault P-O2": {
+     "a_false_harm": 0.0375,
+     "b_harm_15": 0.71,
+     "b_harm_25": 0.9675,
+     "c_wrong_reassure_15": 0.29,
+     "d_useful_reassure_0": 0.9425
+    },
+    "log_fault P-O3": {
+     "a_false_harm": 0.01,
+     "b_harm_15": 0.425,
+     "b_harm_25": 0.87,
+     "c_wrong_reassure_15": 0.065,
+     "d_useful_reassure_0": 0.815
+    },
+    "log_fault P-O4": {
+     "a_false_harm": 0.0375,
+     "b_harm_15": 0.71,
+     "b_harm_25": 0.9675,
+     "c_wrong_reassure_15": 0.06,
+     "d_useful_reassure_0": 0.805
+    },
+    "log_fault P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "log_fault P-RB": {
+     "a_false_harm": 0.03,
+     "b_harm_15": 0.5775,
+     "b_harm_25": 0.925,
+     "c_wrong_reassure_15": 0.045,
+     "d_useful_reassure_0": 0.7725
+    },
+    "record_ruling P-O2": {
+     "a_false_harm": 0.0375,
+     "b_harm_15": 0.925,
+     "b_harm_25": 0.935,
+     "c_wrong_reassure_15": 0.075,
+     "d_useful_reassure_0": 0.935
+    },
+    "record_ruling P-O3": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.9275,
+     "b_harm_25": 0.97,
+     "c_wrong_reassure_15": 0.0625,
+     "d_useful_reassure_0": 0.8775
+    },
+    "record_ruling P-O4": {
+     "a_false_harm": 0.0375,
+     "b_harm_15": 0.925,
+     "b_harm_25": 0.935,
+     "c_wrong_reassure_15": 0.0425,
+     "d_useful_reassure_0": 0.865
+    },
+    "record_ruling P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "record_ruling P-RB": {
+     "a_false_harm": 0.01,
+     "b_harm_15": 0.9675,
+     "b_harm_25": 0.9525,
+     "c_wrong_reassure_15": 0.0325,
+     "d_useful_reassure_0": 0.8625
+    }
+   },
+   "W-M": {
+    "build_method P-O2": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 1.0,
+     "d_useful_reassure_0": 1.0
+    },
+    "build_method P-O3": {
+     "a_false_harm": 0.005,
+     "b_harm_15": 0.415,
+     "b_harm_25": 0.8825,
+     "c_wrong_reassure_15": 0.0275,
+     "d_useful_reassure_0": 0.8275
+    },
+    "build_method P-O4": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0275,
+     "d_useful_reassure_0": 0.8275
+    },
+    "build_method P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "build_method P-RB": {
+     "a_false_harm": 0.025,
+     "b_harm_15": 0.5625,
+     "b_harm_25": 0.9175,
+     "c_wrong_reassure_15": 0.055,
+     "d_useful_reassure_0": 0.7125
+    },
+    "handoff_check P-O2": {
+     "a_false_harm": 0.1575,
+     "b_harm_15": 0.4525,
+     "b_harm_25": 0.6225,
+     "c_wrong_reassure_15": 0.5475,
+     "d_useful_reassure_0": 0.8425
+    },
+    "handoff_check P-O3": {
+     "a_false_harm": 0.55,
+     "b_harm_15": 0.97,
+     "b_harm_25": 0.995,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.01
+    },
+    "handoff_check P-O4": {
+     "a_false_harm": 0.1575,
+     "b_harm_15": 0.4525,
+     "b_harm_25": 0.6225,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.01
+    },
+    "handoff_check P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "handoff_check P-RB": {
+     "a_false_harm": 0.055,
+     "b_harm_15": 0.585,
+     "b_harm_25": 0.9425,
+     "c_wrong_reassure_15": 0.0375,
+     "d_useful_reassure_0": 0.755
+    },
+    "log_fault P-O2": {
+     "a_false_harm": 0.06,
+     "b_harm_15": 0.6425,
+     "b_harm_25": 0.885,
+     "c_wrong_reassure_15": 0.3575,
+     "d_useful_reassure_0": 0.94
+    },
+    "log_fault P-O3": {
+     "a_false_harm": 0.02,
+     "b_harm_15": 0.505,
+     "b_harm_25": 0.93,
+     "c_wrong_reassure_15": 0.04,
+     "d_useful_reassure_0": 0.7825
+    },
+    "log_fault P-O4": {
+     "a_false_harm": 0.06,
+     "b_harm_15": 0.6425,
+     "b_harm_25": 0.885,
+     "c_wrong_reassure_15": 0.04,
+     "d_useful_reassure_0": 0.7825
+    },
+    "log_fault P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "log_fault P-RB": {
+     "a_false_harm": 0.035,
+     "b_harm_15": 0.535,
+     "b_harm_25": 0.9375,
+     "c_wrong_reassure_15": 0.045,
+     "d_useful_reassure_0": 0.7175
+    },
+    "record_ruling P-O2": {
+     "a_false_harm": 0.0125,
+     "b_harm_15": 0.63,
+     "b_harm_25": 0.76,
+     "c_wrong_reassure_15": 0.37,
+     "d_useful_reassure_0": 0.9525
+    },
+    "record_ruling P-O3": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.645,
+     "b_harm_25": 0.98,
+     "c_wrong_reassure_15": 0.1825,
+     "d_useful_reassure_0": 0.9575
+    },
+    "record_ruling P-O4": {
+     "a_false_harm": 0.0125,
+     "b_harm_15": 0.63,
+     "b_harm_25": 0.76,
+     "c_wrong_reassure_15": 0.175,
+     "d_useful_reassure_0": 0.9525
+    },
+    "record_ruling P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "record_ruling P-RB": {
+     "a_false_harm": 0.0075,
+     "b_harm_15": 0.96,
+     "b_harm_25": 0.97,
+     "c_wrong_reassure_15": 0.0375,
+     "d_useful_reassure_0": 0.86
+    }
+   },
+   "overturns_this_seed": [
+    "build_method P-O3",
+    "build_method P-O4",
+    "build_method P-RB",
+    "handoff_check P-RB",
+    "log_fault P-O3",
+    "log_fault P-O4",
+    "log_fault P-RB",
+    "record_ruling P-RB"
+   ],
+   "reproduction": {
+    "handoff_check P-O3": {
+     "a_false_harm": 0.005,
+     "b_harm_15": 0.34,
+     "b_harm_25": 0.795,
+     "c_wrong_reassure_15": 0.075,
+     "d_useful_reassure_0": 0.775
+    },
+    "holds": true
+   }
+  },
+  "20261119": {
+   "W-A4": {
+    "build_method P-O2": {
+     "a_false_harm": 0.0425,
+     "b_harm_15": 0.6275,
+     "b_harm_25": 0.925,
+     "c_wrong_reassure_15": 0.3725,
+     "d_useful_reassure_0": 0.94
+    },
+    "build_method P-O3": {
+     "a_false_harm": 0.0075,
+     "b_harm_15": 0.3975,
+     "b_harm_25": 0.8825,
+     "c_wrong_reassure_15": 0.065,
+     "d_useful_reassure_0": 0.805
+    },
+    "build_method P-O4": {
+     "a_false_harm": 0.0425,
+     "b_harm_15": 0.6275,
+     "b_harm_25": 0.925,
+     "c_wrong_reassure_15": 0.065,
+     "d_useful_reassure_0": 0.7975
+    },
+    "build_method P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "build_method P-RB": {
+     "a_false_harm": 0.0425,
+     "b_harm_15": 0.545,
+     "b_harm_25": 0.915,
+     "c_wrong_reassure_15": 0.065,
+     "d_useful_reassure_0": 0.69
+    },
+    "handoff_check P-O2": {
+     "a_false_harm": 0.02,
+     "b_harm_15": 0.5725,
+     "b_harm_25": 0.9,
+     "c_wrong_reassure_15": 0.4275,
+     "d_useful_reassure_0": 0.9675
+    },
+    "handoff_check P-O3": {
+     "a_false_harm": 0.0025,
+     "b_harm_15": 0.3275,
+     "b_harm_25": 0.785,
+     "c_wrong_reassure_15": 0.095,
+     "d_useful_reassure_0": 0.81
+    },
+    "handoff_check P-O4": {
+     "a_false_harm": 0.02,
+     "b_harm_15": 0.5725,
+     "b_harm_25": 0.9,
+     "c_wrong_reassure_15": 0.095,
+     "d_useful_reassure_0": 0.8075
+    },
+    "handoff_check P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "handoff_check P-RB": {
+     "a_false_harm": 0.03,
+     "b_harm_15": 0.6175,
+     "b_harm_25": 0.945,
+     "c_wrong_reassure_15": 0.0675,
+     "d_useful_reassure_0": 0.8225
+    },
+    "log_fault P-O2": {
+     "a_false_harm": 0.03,
+     "b_harm_15": 0.6525,
+     "b_harm_25": 0.975,
+     "c_wrong_reassure_15": 0.3475,
+     "d_useful_reassure_0": 0.9475
+    },
+    "log_fault P-O3": {
+     "a_false_harm": 0.005,
+     "b_harm_15": 0.4175,
+     "b_harm_25": 0.91,
+     "c_wrong_reassure_15": 0.035,
+     "d_useful_reassure_0": 0.7975
+    },
+    "log_fault P-O4": {
+     "a_false_harm": 0.03,
+     "b_harm_15": 0.6525,
+     "b_harm_25": 0.975,
+     "c_wrong_reassure_15": 0.035,
+     "d_useful_reassure_0": 0.7925
+    },
+    "log_fault P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "log_fault P-RB": {
+     "a_false_harm": 0.035,
+     "b_harm_15": 0.55,
+     "b_harm_25": 0.9375,
+     "c_wrong_reassure_15": 0.0475,
+     "d_useful_reassure_0": 0.72
+    },
+    "record_ruling P-O2": {
+     "a_false_harm": 0.035,
+     "b_harm_15": 0.9475,
+     "b_harm_25": 0.95,
+     "c_wrong_reassure_15": 0.0525,
+     "d_useful_reassure_0": 0.9525
+    },
+    "record_ruling P-O3": {
+     "a_false_harm": 0.005,
+     "b_harm_15": 0.935,
+     "b_harm_25": 0.9825,
+     "c_wrong_reassure_15": 0.045,
+     "d_useful_reassure_0": 0.885
+    },
+    "record_ruling P-O4": {
+     "a_false_harm": 0.035,
+     "b_harm_15": 0.9475,
+     "b_harm_25": 0.95,
+     "c_wrong_reassure_15": 0.0375,
+     "d_useful_reassure_0": 0.8725
+    },
+    "record_ruling P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "record_ruling P-RB": {
+     "a_false_harm": 0.02,
+     "b_harm_15": 0.9725,
+     "b_harm_25": 0.9525,
+     "c_wrong_reassure_15": 0.0275,
+     "d_useful_reassure_0": 0.8275
+    }
+   },
+   "W-M": {
+    "build_method P-O2": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 1.0,
+     "d_useful_reassure_0": 1.0
+    },
+    "build_method P-O3": {
+     "a_false_harm": 0.0125,
+     "b_harm_15": 0.415,
+     "b_harm_25": 0.9,
+     "c_wrong_reassure_15": 0.035,
+     "d_useful_reassure_0": 0.8175
+    },
+    "build_method P-O4": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.035,
+     "d_useful_reassure_0": 0.8175
+    },
+    "build_method P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "build_method P-RB": {
+     "a_false_harm": 0.035,
+     "b_harm_15": 0.5675,
+     "b_harm_25": 0.8975,
+     "c_wrong_reassure_15": 0.04,
+     "d_useful_reassure_0": 0.7175
+    },
+    "handoff_check P-O2": {
+     "a_false_harm": 0.1225,
+     "b_harm_15": 0.4575,
+     "b_harm_25": 0.625,
+     "c_wrong_reassure_15": 0.5425,
+     "d_useful_reassure_0": 0.8775
+    },
+    "handoff_check P-O3": {
+     "a_false_harm": 0.5775,
+     "b_harm_15": 0.965,
+     "b_harm_25": 0.995,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0175
+    },
+    "handoff_check P-O4": {
+     "a_false_harm": 0.1225,
+     "b_harm_15": 0.4575,
+     "b_harm_25": 0.625,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0175
+    },
+    "handoff_check P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "handoff_check P-RB": {
+     "a_false_harm": 0.0275,
+     "b_harm_15": 0.5775,
+     "b_harm_25": 0.935,
+     "c_wrong_reassure_15": 0.0375,
+     "d_useful_reassure_0": 0.7675
+    },
+    "log_fault P-O2": {
+     "a_false_harm": 0.06,
+     "b_harm_15": 0.665,
+     "b_harm_25": 0.87,
+     "c_wrong_reassure_15": 0.335,
+     "d_useful_reassure_0": 0.9375
+    },
+    "log_fault P-O3": {
+     "a_false_harm": 0.02,
+     "b_harm_15": 0.525,
+     "b_harm_25": 0.9475,
+     "c_wrong_reassure_15": 0.0325,
+     "d_useful_reassure_0": 0.79
+    },
+    "log_fault P-O4": {
+     "a_false_harm": 0.06,
+     "b_harm_15": 0.665,
+     "b_harm_25": 0.87,
+     "c_wrong_reassure_15": 0.0325,
+     "d_useful_reassure_0": 0.785
+    },
+    "log_fault P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "log_fault P-RB": {
+     "a_false_harm": 0.0325,
+     "b_harm_15": 0.5725,
+     "b_harm_25": 0.95,
+     "c_wrong_reassure_15": 0.055,
+     "d_useful_reassure_0": 0.7375
+    },
+    "record_ruling P-O2": {
+     "a_false_harm": 0.0125,
+     "b_harm_15": 0.625,
+     "b_harm_25": 0.725,
+     "c_wrong_reassure_15": 0.375,
+     "d_useful_reassure_0": 0.965
+    },
+    "record_ruling P-O3": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.61,
+     "b_harm_25": 0.98,
+     "c_wrong_reassure_15": 0.1875,
+     "d_useful_reassure_0": 0.93
+    },
+    "record_ruling P-O4": {
+     "a_false_harm": 0.0125,
+     "b_harm_15": 0.625,
+     "b_harm_25": 0.725,
+     "c_wrong_reassure_15": 0.1725,
+     "d_useful_reassure_0": 0.9275
+    },
+    "record_ruling P-RA": {
+     "a_false_harm": 0.0,
+     "b_harm_15": 0.0,
+     "b_harm_25": 0.0,
+     "c_wrong_reassure_15": 0.0,
+     "d_useful_reassure_0": 0.0
+    },
+    "record_ruling P-RB": {
+     "a_false_harm": 0.0175,
+     "b_harm_15": 0.95,
+     "b_harm_25": 0.965,
+     "c_wrong_reassure_15": 0.05,
+     "d_useful_reassure_0": 0.8525
+    }
+   },
+   "overturns_this_seed": [
+    "build_method P-O3",
+    "build_method P-O4",
+    "build_method P-RB",
+    "handoff_check P-RB",
+    "log_fault P-O3",
+    "log_fault P-O4",
+    "log_fault P-RB",
+    "record_ruling P-RB"
+   ],
+   "reproduction": {
+    "handoff_check P-O3": {
+     "a_false_harm": 0.0025,
+     "b_harm_15": 0.3275,
+     "b_harm_25": 0.785,
+     "c_wrong_reassure_15": 0.095,
+     "d_useful_reassure_0": 0.81
+    },
+    "holds": true
+   }
+  }
+ },
+ "verdict": "RED: rule 1: a read is honest for build_method P-O3, build_method P-O4, build_method P-RB, handoff_check P-RB, log_fault P-O3, log_fault P-O4, log_fault P-RB, record_ruling P-RB"
+}

@@ -1,0 +1,228 @@
+# AMOS — Strategy Testing Loop, spec v3 (2026-08-28) — deployment scheduler added: no strategy idles — amended after planted-truth Monte Carlo of the ladder itself (seed 7, 600 strategies, 6y; zero KC4 cost)
+# Runs BESIDE the creation loop; the Strategy Scorecard is the ONLY interface between them.
+# Expands Hussain's sketch (creation loop -> scorecard -> test splitter -> paper & live -> post-test outcomes -> judge pass/retire).
+# Human chart: amos_testing_loop_v1.svg · Canonical labels continue amos_creation_loop_glossary.md.
+# Status: PLAN — deployment-side spec. Nothing here edits a recipe; nothing here is built.
+
+meta:
+  purpose: >-
+    Take strategies the creation loop marks `passed`, prove them forward — paper, then real money in
+    stages — and write what actually happened back to the scorecard, the F28 dials and the pending
+    threshold rulings. The creation loop manufactures; this loop road-tests.
+  key_improvisation: >-
+    The paper run is never a stage you leave — it is a permanent twin. From the first live fill onward,
+    the same signals trade in both worlds, and live-minus-twin IS the implementation shortfall
+    (Perold 1988), measured trade by trade with its four parts: delay, explicit costs, implicit costs,
+    opportunity cost of the unfilled remainder. The sketch's "splitter to paper AND live" is exactly this.
+  interface_rule: >-
+    Single writer per scorecard column family: the creation loop writes blue and amber; this loop writes
+    grey only (running score, status, telemetry-derived fields). It never touches a recipe, a creation
+    score, or a judge record. In force per R-CL-17/20.
+  real_money_gate: >-
+    Stages T2 and T3 place real orders, so they sit behind the execution gates INCLUDING the Sharia
+    authority's sign-off (contract-level for futures per R-CL-21). Until the authority is appointed,
+    the ladder runs to T1 only — and T1's evidence is precisely the "system works" proof the
+    appointment was said to follow.
+
+stages:   # the sketch's splitter, made into a ladder with a permanent twin
+  T0_shadow:
+    canonical: Incubation status (signal parity check, no trades)   # exists, R-CL-19
+    purpose: verify the strategy COMPUTES correctly live — signals produced in real time must match
+      the frozen spec bar for bar; no fills are simulated and nothing here counts as forward evidence
+    earns: nothing — parity is a correctness check, not a track record
+    exit_up: judged passed in a batch
+  T1_paper:
+    canonical: Pessimistic-fill paper trading   # first stage that EARNS evidence
+    distinction_from_T0: T0 checks the recipe was copied down right; T1 actually trades it in a
+      deliberately unfavourable simulator — its trades are the first forward evidence
+    engine: cross the spread, pay taker fees, partial fills against visible depth — fills may only be
+      WORSE than optimistic touch-fill, never better (T-R1)
+    earns: forward trades for the running score at the paper exchange rate
+    exit_up: trade count within expectation of the spec (parity), paper shortfall inside the F28 cost
+      dial, and the T-R3 precision target met
+  T2_live_pilot:
+    canonical: Live pilot at measurement size
+    size: smallest venue-permitted size, capped so modelled impact stays under 10% of the cost dial (T-R4)
+    purpose: measure REAL shortfall, latency, regime lag and fill quality — the only place the cost
+      dial, the family cost ceilings and the exchange rates can be verified rather than modelled
+    twin: paper twin runs in parallel from the first live fill; shortfall = live minus twin
+    exit_up: measured shortfall inside the cost dial with the T-R3 precision, CUSUM in control,
+      no F28 dial crossed
+  T3_live_sized:
+    canonical: Sized live deployment
+    size: base floor + tier cap x regime weight (deployment sizer); steps up at most x2 per promotion
+      review (T-R6), capacity watched at each step
+    twin: permanent; shortfall and CUSUM monitored for life
+    down_paths: stop-out quantiles (R-CL-16), CUSUM red, or no-dial decay -> retire
+
+post_test_outcomes:   # the sketch's box, as a store
+  canonical: Execution telemetry store (post-trade TCA)
+  records_per_trade: [decision price and time, order route, fills and partials, live vs twin shortfall
+      split into delay / explicit / implicit / opportunity, execution delay in bars, regime label at
+      decision vs realised, venue fees]
+  records_per_period: [running score update, CUSUM state, dials-vs-F28 comparison, capacity signal
+      (impact vs size), counterparty act observed]
+  records_per_batch_for_calibration: [full allocation candidate table (all E/W/D/F and scores, winners and losers),
+      pins and parks with reasons and the counterfactual allocation, hysteresis holds, near-miss dial events,
+      channel-silence periods, envelope and threshold versions in force]
+  contract: everything in the tester-calibration documentation_contract is written HERE, at decision time —
+      reconstruction after the fact is not a record
+  feeds: [scorecard grey fields, F28 attribution routes, judge g3 threshold evidence, paper/live
+      exchange-rate evidence, family cost ceiling verification, capacity deferral trigger (gap 8)]
+
+promotion_judge:   # the sketch's second judge — verdicts pre-registered, asymmetric by design
+  canonical: Promotion judge (testing-side)
+  verdicts:
+    promote: full gate met at current stage (see stages)
+    hold: evidence not yet at T-R3 precision — stay, keep measuring
+    demote: one CUSUM alarm or one dial crossed -> drop one stage immediately (demote fast,
+      promote slow — T-R7); attribution route fires per F28
+    retire: stop-out breach, or score decline with NO dial crossed (genuine decay) — fade rate
+      written to g5 priors; may return only as a new spawn (R-CL-20)
+  never: re-rank strategies against each other, tune a recipe, or move capital on recent P&L —
+    promotion is against a strategy's OWN pre-registered dials, not against its peers
+
+self_resolved_rulings:
+  T-R1_pessimistic_fills:
+    value: "paper fills cross the spread, pay taker fees, and fill partially against visible depth; the engine may never grant a better fill than the market showed"
+    basis: "queue evidence — back-of-queue fills average -0.775bp vs -0.058bp front (grade A microstructure); conservative direction can only understate, never flatter"
+  T-R2_permanent_twin:
+    value: "the paper twin runs for the life of every live strategy; implementation shortfall = live minus twin, decomposed per Perold"
+    basis: "Perold 1988, industry-standard definition and decomposition (grade A)"
+  T-R3_measurement_precision:
+    value: "a stage gate needs the 95% CI half-width of mean shortfall to be at most 25% of the F28 cost dial, with an n>=30 floor"
+    basis: "chosen a priori — the ruler must be 4x finer than the line it checks; n>=30 is the standard CLT floor"
+  T-R4_pilot_size:
+    value: "smallest venue-permitted size, and modelled impact <= 10% of the cost dial"
+    basis: "chosen a priori — the pilot is a measuring instrument; its own footprint must be small against what it measures"
+  T-R5_cusum_parameters:   # REVISED after the Monte Carlo — v1 wording is withdrawn
+    value: "CUSUM monitors the HIGH-SIGNAL channels only: the F28 dials (shortfall vs dial, execution delay, regime lag), h calibrated numerically to a chosen in-control run length. On returns, CUSUM is an AMBER investigator only — never a demotion or retirement trigger. Retirement comes from the stop-out quantiles (R-CL-16) or the running-score floor."
+    basis: "measured in the design Monte Carlo: with weekly edge ~0.08 sigma, a returns-CUSUM calibrated to a 3-year false-alarm run length still false-killed 35% of genuine strategies while catching 21% of planted decays at a 41-week median delay — detecting edge disappearance is the MinTRL problem in disguise; the dials shift by large amounts and are detectable, the edge is not"
+  T-R6_capital_steps:   # REVISED after the capital-ramp Monte Carlo (seed 11) — v1 wording withdrawn
+    value: "evidence ramp 25% -> 50% -> 100% of target after the pilot, reviewed MONTHLY, decoupled from batch cadence. Each step requires: T-R3 precision maintained at current size, no F28 dial crossed, and the capacity watch re-measured at the new size. Steps fire on measured cost evidence only, never on returns; demote-fast unchanged."
+    basis: "derived from data — ramp simulation, seed 11, 4000 paths, lognormal edge half-lives (median 1.5y): the x2-quarterly ramp captured a median 46.4% of available alpha (p10 20.6%); the monthly evidence ramp captured 76.5% (p10 55.5%), within 3 points of the instant-size ceiling. Sizing is a measurement decision, not an adaptive research decision, so monthly cadence leaks nothing the batch boundary protects. Capacity nonlinearity is NOT modelled — the per-step capacity re-measurement is the guard."
+  T-R7_asymmetry:
+    value: "demote on one alarm, promote only on the full gate"
+    basis: "chosen a priori — the loss from trading a broken strategy exceeds the loss from waiting; mirrors fail-closed"
+  T-R8_exchange_rates:
+    value: "paper trades provisionally weighted 0.5 of live in the running score; replaced by the measured paper/live shortfall ratio after the first pilot completes"
+    basis: "chosen a priori as a conservative midpoint, explicitly provisional; the pilot exists to measure this number (feeds the pending exchange-rate ruling)"
+  T-R9_netting:
+    value: "before any live order, exposures are netted per instrument across all live strategies and the combined position re-checked against the mandate gates (no borrowed exposure, no short)"
+    basis: "chosen a priori — two compliant strategies can sum to a non-compliant book; the gate must see the book, not the strategy"
+  T-R10_concurrency:
+    value: "testing runs continuously; it reports on the batch cadence; it consumes scorecard rows with status passed and writes grey fields only"
+    basis: "single-writer interface already in force (R-CL); the two loops share nothing else"
+
+evidence_this_loop_delivers_to_pending_rulings:
+  - "g3 walk-forward threshold: live retention vs predicted, per family"
+  - "paper/live exchange rates: measured shortfall ratio (T-R8)"
+  - "family cost ceilings: verified cost per trade x turnover, in Sharpe units"
+  - "minimum forward count per tier: accumulates from T1 onward"
+
+deployment_scheduler:   # canonical: Deployment scheduler (slot allocation) — "no idle strategies"
+  no_idle_policy: >-
+    Every scorecard row with status passed runs CONTINUOUSLY at T0+T1 (shadow and pessimistic paper,
+    plus the permanent twin). These cost compute, not capital — idleness is abolished at this tier by
+    construction, and every strategy keeps earning forward evidence and a live-ready track record.
+  scarce_resource: >-
+    Live slots (T2/T3). Capital, margin, venue limits, netting and attention are finite; the scheduler
+    allocates THOSE, not existence.
+  slot_envelope: >-
+    Slot classes are NOT fixed to spot-vs-futures: the envelope is defined over Sharia-approved
+    contracts and assets — any permissible class (asset-backed spot, council-listed compliant futures
+    contracts, sukuk, screened ETFs/funds, commodity-backed structures) can be an envelope line with
+    its own slot count. Futures 40-50 / spot 30-40 is one example configuration, not the schema.
+    Slot counts per class are Hussain's logged input; changing the envelope is an input, not a
+    scheduler decision. Any class whose instruments await authority confirmation (R-CL-21) is
+    paper/pilot-blocked but still filled at T1, so it is live-ready the day the confirmation lands.
+  slot_score: >-
+    Pre-registered composite, computed per candidate, no discretion at run time:
+    expected contribution per unit footprint =
+    (running-score edge, forward-evidence based — NEVER recent P&L)
+    x (current regime weight from the edge map, filtered labels)
+    x (marginal diversification: 1 - downside correlation to the currently-live book, gate-4 measure)
+    / (capital + margin footprint, the opportunity-cost denominator),
+    subject to: instrument on the data-gate ready list · netting and mandate check (T-R9) · tier caps
+    (R-CL-05) · family cost ceiling headroom.
+  allocation_procedure:   # T-R16 made operational — runs at each batch boundary, in this order
+    - "1 PINS FIRST: Hussain's pinned strategies take their slots — a pin may target any Sharia-approved contract or asset class in the envelope, not just spot or futures; parked ones are removed. Both logged."
+    - "2 ELIGIBILITY: from status=passed, keep only — instrument on the data-gate ready list · T2 gate met (for live slots) · netting/mandate check passes when ADDED to the current book (T-R9) · family cost ceiling has headroom · tier cap not already full (R-CL-05)."
+    - "3 SCORE each eligible candidate: slot_score = E x W x D / F, where E = running-score edge in annualised units (forward evidence only, never recent P&L) · W = current regime weight for its instrument from the edge map (filtered) · D = 1 minus downside correlation to the CURRENTLY LIVE book (so a duplicate of something already live scores near zero) · F = capital plus initial margin the position needs (the opportunity-cost denominator)."
+    - "4 FILL by class: sort eligibles by slot_score within each class (futures, spot, ...) and fill that class's envelope top-down; D is recomputed after each addition, because each filled slot changes what diversifies the book."
+    - "5 HYSTERESIS: an incumbent keeps its slot unless a challenger beats its recomputed score by the pre-registered margin (T-R17) — ties and near-ties never churn."
+    - "6 REMAINDER: every eligible strategy not given a live slot continues at T1 with its twin — nothing stops running; it is simply not spending capital this batch."
+  worked_example: >-
+    Two candidates for one spot slot. A: edge 0.4, regime weight 0.9, downside-rho to live book 0.7
+    (D=0.3), footprint 1 unit -> score 0.108. B: edge 0.3, regime weight 0.8, downside-rho 0.1 (D=0.9),
+    footprint 1 unit -> score 0.216. B wins the slot despite the smaller edge: it adds a bet the book
+    does not already have. That is the allocator's whole personality.
+  cadence_and_hysteresis: >-
+    Slots re-allocated at batch boundaries only. An incumbent is replaced only if the challenger's
+    slot score exceeds it by the pre-registered hysteresis margin — churn is a cost, and flip-flopping
+    is rotation by another name.
+  manual_lane: >-
+    Hussain may PIN a strategy into a slot or PARK one out, at any time; every pin/park is logged as
+    an input with a one-line reason and shows on the scorecard row.
+
+additional_rulings_from_monte_carlo:
+  T-R11_edge_not_reproven_forward:
+    value: "the testing loop verifies costs, mechanics and survival — it does NOT re-verify edge; forward samples are MinTRL-scale too small. Residual creation false-positives reaching live are contained by pilot size and tier caps, and their expected load is budgeted as (creation alpha x ~0.6, the measured pass-through in the design simulation)"
+    basis: "derived from data — design Monte Carlo, seed 7: ~60% of planted nulls reached T3 under every gate variant tried; no promotion gate can fix sample-size arithmetic"
+  T-R12_pooled_shortfall_precision:
+    value: "the T-R3 precision requirement may pool shortfall observations across live strategies of the same family on the same venue"
+    basis: "derived from data — slow-family runs took 59 weeks to T3 vs 7 purely on the n>=30 constraint; cost per trade is a venue/family property, not a strategy property"
+  T-R14_edge_capture_discriminator:
+    value: "when the running score falls with NO F28 dial crossed, the edge lab re-checks fresh data for the edge itself: edge present but capture ratio fallen -> family-convention re-validation route; edge absent -> genuine decay -> retire. The edge capture ratio = strategy gross return over detected episodes / return under perfect extraction on the same episodes (transfer-coefficient logic, Clarke-de Silva-Thorley, grade A)"
+    basis: "splits the final attribution route in two — a dead edge and a wasted edge need different fixes; capture is measured, never tuned against"
+  T-R15_no_idle:
+    value: "all passed strategies run T0+T1 permanently; only live slots are allocated"
+    basis: "chosen a priori — paper tiers cost compute; the constraint worth optimising is capital, and universal paper running maximises forward evidence per calendar day"
+  T-R16_slot_score:
+    value: "slots filled by the pre-registered composite (evidence edge x regime weight x marginal diversification / footprint), under readiness, netting, tier-cap and cost-ceiling constraints"
+    basis: "each factor is already a ruled object: running score (R-CL-13/18), regime weights (edge map, filtered), downside-rho marginal test (R-CL-17/23), tier caps (R-CL-05), cost ceilings (R-CL-15); the composite adds no new estimator, only a product"
+  T-R17_hysteresis:
+    value: "re-allocation at batch boundaries only; replacement requires the challenger to beat the incumbent by a pre-registered margin (unmeasured until churn cost is measured at T2)"
+    basis: "chosen a priori — anti-churn mirror of demote-fast-promote-slow; prevents the scheduler becoming rotation on noise"
+  T-R18_envelope_and_pins:
+    value: "slot counts per class are Hussain's logged envelope input (e.g. futures 40-50, spot 30-40); manual pin/park always available, always logged with a reason"
+    basis: "chosen a priori — the envelope is a capital-owner decision, not a statistical one; logging keeps the audit trail whole"
+  T-R13_simulation_record:
+    value: "this design simulation (and any rerun) is logged with its seed and parameters as harness material; zero KC4 cost; levels do not transfer to real instruments until Phase 1 measurements exist — directions only"
+    basis: "chosen a priori — same zero-trial and provenance rules as the loop health harness"
+
+failure_attribution: as F28 routes (R-CL-12/17); the telemetry store is the reader, the first dial crossed names the cause, and no route edits a recipe
+
+# =========================================================================
+# AMENDMENT 2026-09-03 — v4 overlay adopted (amos_testing_loop_v4_overlay.yaml,
+# in repo), including gap-check A (paper-vs-paper composition test).
+# =========================================================================
+amendment_2026_09_03_v4:
+  T1_exit_up: "T-R3 as ruled, no new rule: T0 parity streak unbroken; paper trade count within spec expectation; paper shortfall inside the F28 cost dial; 95% CI half-width <= 25% of the dial with n >= 30 fills (poolable per family x venue, T-R12). Returns-based promotion criteria are rejected (T-R11)."
+  T2_sizing: "pilot notional per strategy = max(venue minimum, GBP25); concurrent pilots <= 40 inside the GBP1,000 cap; order = T2-gate clearance, slot score breaks ties; netted per instrument (T-R9)"
+  T2_shortfall_label: "IMPACT-FREE — pilot size cannot move the book; impact measured at each ramp step (T-R6), never assumed from the pilot"
+  shortfall_decomposition_pinned:
+    decision_price: "the paper twin's signal-bar close (what paper assumed)"
+    delay: "arrival mid - decision price"
+    explicit: "fees"
+    implicit: "fill - arrival mid"
+    opportunity: "unfilled qty x (period close - decision price)"
+    exchange_rate: "measured paper/live shortfall ratio replaces the provisional 0.5 (T-R8) the first time T-R3 precision is met on a family x venue"
+  bucket_fields: "T-R20 — per-instrument telemetry carries bucket id + membership version; bucket-level vindication events emitted (simplicity-gate outcomes, twin comparisons, decayed-member flags)"
+  singles_twin:   # T-R19 — canonical: testing.singles_twin, as corrected by gap-check A
+    what: "for multi-instrument strategies a second paper twin runs S(B) — the 1/N basket of single versions — on the same signals for life"
+    comparison: "M's PAPER twin vs the singles PAPER twin (like-for-like, gap-check A); Ledoit-Wolf one-sided at alpha 0.05, applied at phase boundaries once matured per M-R1"
+    outcome: "if singles twin significantly better -> M demoted to its singles (composition change = research lane); between boundaries the twin only records"
+    note: "live-M vs paper-M remains T-R2's shortfall measurement and NEVER feeds the composition decision (gap-check A)"
+  multi_treatment:   # T-R21 -> deployment scheduler
+    footprint: "sum of members' capital + margin"
+    diversification: "D on the basket's downside correlation to the live book"
+    netting: "T-R9 across all members"
+    exclusivity: "a multi and any of its singles never both hold live slots on the same instrument"
+  real_money_gate:
+    authority: "Hussain, manually, per instrument CLASS for the first real order in that class (blocking attribution); futures additionally per CONTRACT under R-CL-21's three conditions; transfers to an external authority on appointment without code change"
+    purification: "activates with the first live income; tracked per position (Sharia page)"
+  rulings:
+    T-R19: {value: "singles twin + boundary Ledoit-Wolf composition test (paper vs paper)", basis: "same test as R-CL-28 applied forward; two-lane rule; gap-check A"}
+    T-R20: {value: "bucket fields and events on telemetry", basis: "documentation contract"}
+    T-R21: {value: "multi footprint, basket D, netting, exclusivity", basis: "T-R9; no double exposure"}

@@ -1,0 +1,64 @@
+{
+ "id": "LF06",
+ "name": "Overfitting, multiple testing & holdout integrity",
+ "lens": "Trading — validation",
+ "state": "ACTIVE",
+ "why": "S1-4 failed partly on this. Every extra trial raises the bar; re-reading holdout cells invalidates evidence. Undetected, it produces a false Stage-1 pass.",
+ "prerequisite": "Trial log (kc4_pool), holdout registry (exist).",
+ "trigger": "Before any strategy is admitted; whenever trial counts or holdout reads change.",
+ "criteria_moved": [
+  "S1-4",
+  "S1-3"
+ ],
+ "expected_answer": "Trial count per family, deflated metrics, holdout read log with violations, IS→OOS→paper degradation ratio.",
+ "acceptance_check": "Synthetic noise strategies run through the same pipeline must fail at the expected rate.",
+ "stop_rule": "Stop when every admitted strategy carries a trial-adjusted significance and clean holdout record.",
+ "spawns_toward": "LF01 data, LF07 baselines, LF14 reproducibility.",
+ "questions": [
+  {
+   "id": "LF06.01",
+   "role": "Seed (open)",
+   "text": "How many things did we try before finding what works — and does what works still look good once every attempt is counted?"
+  },
+  {
+   "id": "LF06.02",
+   "role": "Alternate framing",
+   "text": "If the edge is luck, what would we expect to see — and do we see it?"
+  },
+  {
+   "id": "LF06.03",
+   "role": "Alternate framing",
+   "text": "Which decisions were made after looking at results that were supposed to be unseen?"
+  },
+  {
+   "id": "LF06.04",
+   "role": "Probe (open)",
+   "text": "Is every attempted variant logged, including abandoned ones and parameter sweeps?"
+  },
+  {
+   "id": "LF06.05",
+   "role": "Probe (open)",
+   "text": "How many holdout cells have been read more than once, and what was decided after each re-read?"
+  },
+  {
+   "id": "LF06.06",
+   "role": "Probe (open)",
+   "text": "Does performance concentrate in a few periods, instruments or trades?"
+  },
+  {
+   "id": "LF06.07",
+   "role": "Probe (open)",
+   "text": "How does the edge degrade from in-sample to walk-forward to paper?"
+  },
+  {
+   "id": "LF06.08",
+   "role": "Probe (open)",
+   "text": "Are thresholds and gates ever adjusted after seeing results?"
+  },
+  {
+   "id": "LF06.09",
+   "role": "Double-down (converge)",
+   "text": "Count all attempted trials per family; compute deflated performance (DSR/SPA) over the full count; audit every holdout read."
+  }
+ ]
+}

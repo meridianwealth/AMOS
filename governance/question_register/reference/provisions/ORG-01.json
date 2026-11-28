@@ -1,0 +1,164 @@
+{
+ "element": "ORG-01",
+ "count": 16,
+ "items": [
+  {
+   "id": "PV-403",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Rule",
+   "element": "ORG-01",
+   "statement": "If the milestone, North Star, a question, model or parameter seems inferior, build a shadow challenger with comparable outcomes, costs and risk; the ratified version keeps authority until valid approval changes it. Missing evidence is UNKNOWN — not FAILED, ACCEPTED or a trigger for mission rewrite. Unresolvable conflicts are marked CONFLICTING_SOURCES and routed to the existing owner without halting unrelated work.",
+   "latest_version": "V5.7",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-605",
+   "part": 1,
+   "concept": "Mission & milestone",
+   "type": "Procedure",
+   "element": "ORG-01",
+   "statement": "If destination/requirement wording seems inferior, compare the ratified incumbent with precisely worded shadow alternatives on consequence, clarity, economic value, proof cost, safety, reversibility and next-milestone impact; output PROPOSED_DESTINATION_CHANGE; request human ratification only where genuinely reserved — never automatic adoption or retrospective goalpost editing.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-913",
+   "part": 1,
+   "concept": "Mission & milestone",
+   "type": "Rule",
+   "element": "ORG-01",
+   "statement": "Mission validity: examine whether the Mission/North Star remains coherent, ethical, lawful, economically justified and attainable vs alternative formulations; distinguish wrong destination, infeasible route, stale metric, insufficient evidence and unrealistic ETA; recommend REVIEW_DECIDE with evidence — only reserved authority changes it. Newer evidence never silently closes an unmet older obligation. The most advanced optional architecture has zero priority without marginal contribution to a binding obligation, hard floor or justified future option.",
+   "latest_version": "V5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1008",
+   "part": 1,
+   "concept": "Mission & milestone",
+   "type": "Definition",
+   "element": "ORG-01",
+   "statement": "Mission validity tests: semantics, coherence (economics, purpose, legal/ethical, mandate-specific Sharia, survival, opportunity cost), causal reachability, outcome relevance (no proxy gaming), alternatives (simpler, WAIT, alternative mechanism, buy/build/partner, scoped pivot), adaptive validity triggers. Results: VALID_WITH_BOUNDARY, AMBIGUOUS_SOURCE, CONDITIONALLY_FEASIBLE, UNDETERMINED, CURRENT_ROUTE_NONVIABLE, PROPOSE_AUTHORISED_REFRAME. The examiner can question, not rewrite.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1507",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Definition",
+   "element": "ORG-01",
+   "statement": "Canonical object hierarchy: North Star (enduring destination, human-amended only); Mission (authorised undertaking with owner, mandate, bounds, outcomes, lifecycle); Milestone (falsifiable evidence-bearing state transition, not a calendar event); Trajectory; Route; Consequential step (smallest action/observation materially changing feasibility, outcome, safety, evidence, probability, ETA or options); Capability; Evidence; Qualification (expiring, revocable); Authority; Edge; Meta-edge/edge-of-edge; Mastery; Frontier. 'Vector Brain', 'superintelligence' and 'above superintelligence' confer nothing until defined and qualified; MetaBrain remains the coordinator.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2003",
+   "part": 2,
+   "concept": "Frozen objective, adaptable route",
+   "type": "Principle",
+   "element": "ORG-01",
+   "statement": "Freeze the objective; adapt the route. Keep criterion vector, M/E/F states, economic uncertainty, cost, exposure/authorisation and evidence maturity as separate orthogonal states. Later stages and capital modes need their own ratified contracts — never invent their gates. Engineering or MetaBrain may propose a better destination only via an anchor-validity test and change governance, never silently.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1203 (0.38), PV-202 (0.35)",
+   "latest_version": "MEGS-001 SF",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2055",
+   "part": 2,
+   "concept": "Mission pivot contract",
+   "type": "Procedure",
+   "element": "ORG-01",
+   "statement": "Proof before reallocation or pivot: pre-register a fair incumbent and external challenger, real denominators/known-at, full costs, capacity, uncertainty, opportunity and switching cost, rollback, survival, time-to-first-accepted-proof, time-to-real-cash and retained options. Choices: preserve incumbent, repair, substitute, selective hybrid, WAIT/NO_TRADE, or prepare a non-operative pivot recommendation. A pivot takes effect only if duly approved, through the canonical MissionTransitionMatrix with a new mission epoch, retained old outcomes and rollback; otherwise continue the current mission with a next challenge trigger. Never reset unrelated valid work. Commercial alternative research starts only when source, comparison, budget and rights justify it.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1536 (0.33), PV-1008 (0.32)",
+   "latest_version": "EXEC-016",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2087",
+   "part": 2,
+   "concept": "Outcome contract, not a new Brain",
+   "type": "Rule",
+   "element": "ORG-01",
+   "statement": "Use one OutcomeContract within the existing governed truth graph (ProtectedNorthStar → AuthorisedMission → IndependentlyAdmissibleOutcome → MilestoneCriteria → ActualCurrentContext → Assumptions/Alternatives → MinimumSufficientCapabilities → Source+Rights → active route), not a new central Brain or graph database. Enforce event fingerprints and idempotency so retries cannot multiply paper trades or milestone evidence.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1600 (0.35), PV-1506 (0.3)",
+   "latest_version": "EXEC-016",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3297",
+   "part": 3,
+   "concept": "Three-tier architecture: AMOS System Brain, Apex Trading Brain, selectively activated sovereign MetaBrain",
+   "element": "ORG-01",
+   "statement": "(a) AMOS System Brain owns bounded system/organism operations and local diagnostics with prequalified autonomous work; (b) Apex Trading Brain owns bounded market, signal, strategy, trade/risk and execution reasoning and time-critical local state; (c) one sovereign MetaBrain owns cross-Body mission arbitration, dependency routing, high-consequence trade-offs and design/adoption escalation, activated by cross-body need, inconsistent truths, material milestone drift, protected conflict or high-value opportunity — not every tick, not asked the same question three times. Local Brains are not dummy workers; none silently rewrites the North Star, shared financial state, Judge outcome or protected mandate; discover the incumbent's effective authority and data flows before modifying; simplest qualified topology wins. Objective: raise independently qualified probability of the ratified milestone before time/credit/capital/runway runs out at shortest credible P80 after full cost/risk; credit verified enablers but never as accepted outcomes; first proving path = meaningful independent paper execution AND credible economic intelligence, other Stage-1 requirements in parallel.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2004"
+  },
+  {
+   "id": "PV-3310",
+   "part": 3,
+   "concept": "Three-way architecture coherence inventory, BodyFitDelta and four architecture tests",
+   "element": "ORG-01",
+   "statement": "PASSIVE_OBSERVE/NO_WRITE inventory of Apex-local brain(s), AMOS-local brain(s), MetaBrain, Trading Body, health/learning loops, APIs, models/agents, routers, stores, hosts: process ID, digest, mandate, decision classes, read/write authority, system-of-record ownership, I/O, schemas, identity/time assumptions, max staleness, latency SLO, rights, trust boundary, quota, evidence writer, error handling, safe stop, rollback, exercised consumer; connectivity never inferred from modules or diagrams. BodyFitDelta for duplicates: KEEP_IN_BRAIN, KEEP_IN_BODY, ADAPTER, DUPLICATE_ONLY_FOR_INDEPENDENT_SAFETY, IMPROVE_BODY, REMOVE_DUPLICATION. MetaBrain alone decides mission routing within delegation; local brains are bounded actors with monotonic version/lease, expiry and reconciliation to the authoritative store; no local overwrite of milestone, Sharia decisions, self-grading, exit declaration, capital authority or adverse evidence. QuestionEnvelope (question_id, causal question, decision/criterion, as_of/known_by, capsule hash, owner, source manifest, scope, TTL, cost ceiling, answer state, oracle, challenge, consumer); reuse with provenance; contradictions to one adjudication queue keeping both sources. Tests: (A) same frozen milestone question to all three — conflicting sovereign answer = architectural failure; (B) stale cache lease expires safely with alert; (C) duplicate question dedup savings without suppressing mandated challenge; (D) disconnect a Body/API → bounded degradation, no privilege escalation, evidence retained, standing-start recovery.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2004"
+  },
+  {
+   "id": "PV-3344",
+   "part": 3,
+   "concept": "Comparative attribution of AMOS/Apex/MetaBrain and component lifecycle decisions",
+   "element": "ORG-01",
+   "statement": "Qualify each Brain by observed function, contribution, bottleneck leverage, incremental value and cost incl. interactions; route ordinary work to lowest-cost qualified owner; MetaBrain on cross-Brain conflict, uncertain ownership, persistent failure, survival threats, route changes, superiority opportunity. Lifecycle per component: KEEP, TUNE, EXPAND, SHADOW, REPLACE, BYPASS, QUARANTINE, RETIRE with evidence, owner, expiry, fallback, consumer; high token use ≠ heavy lifting; silent protective veto ≠ zero value. Experiments: Apex alone with reference interfaces, AMOS functions, selective MetaBrain addition, full hybrid, simple independent reference, specific ablations — never disabling mandatory controls; if isolation impossible, NOT_IDENTIFIABLE.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2004"
+  },
+  {
+   "id": "PV-3353",
+   "part": 3,
+   "concept": "Four notions of 'heavy lifting' and Brain coalition interaction test",
+   "element": "ORG-01",
+   "statement": "Governing question: which component/Brain/combination/reference is causing the most genuine progress, which inhibits, which missing capability binds, what least-cost shortest-safe action advances the milestone. Never conflate: workload (CPU/GPU/token/API cost by AMOS, Apex, MetaBrain, Judge, integration, vendors; high cost ≠ value); functional responsibility (who produces each trusted market fact, decision, release, order state, risk veto, repair, truth assertion, recovery — incl. UNKNOWN/SHARED); causal contribution (outcome change when a component is disabled/replaced under frozen safe conditions vs NO_ACTION, incumbent, simple alternative, reference); bottleneck leverage (effect on feasibility/critical path of all seven gates; zero ETA gain doesn't invalidate a necessary protection). Configurations A (AMOS-only), X (Apex-only), M (selective MetaBrain challenger), AX, AXM and a simple reference on the same frozen cases, valid interfaces, no disabled hard gates; preregistered ablations, causal traces, intervention logs, bounded coalition comparisons; Shapley-like summaries descriptive only, never definitive ownership in noisy cases; else NOT_IDENTIFIABLE. Classify each Brain as producer, necessary protector, helpful challenger or unnecessary overhead. Four-level coherence: mission/authority, semantic (schemas, timestamps, asset IDs, strategy/cost meaning), operational (adopted chain), economic (joint path beats simpler alternatives); agreement alone isn't coherence. Trace fields per consequential event: event_id, correlation_id, causal_parent_ids, source_hash, observed_at, event_time, available_at, as_of, brain_owner, component, release hash, mode, requester, provenance, freshness policy, permission scope, context refs, model/tool route, compute cost, elapsed_ms, decision, alternative, predicted effect, falsifier, verifier, consumer, actual and negative effects, criterion, evidence grade — no secrets/personal data.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2004"
+  },
+  {
+   "id": "PV-3362",
+   "part": 3,
+   "concept": "Mission Command ownership split and RuleConflictReceipt",
+   "element": "ORG-01",
+   "statement": "AMOS System Brain owns system forensics, component/build/release, connector repair, cloud/credit tracing, technical recovery within authority; Apex Trading Brain owns trading data/market selection, economic hypotheses, risk and policy interpretation for the applicable mode, prediction, execution semantics, paper observations; selective MetaBrain owns material cross-Body conflict, mission rerouting, resource survival conflicts, repeated no-progress challenge — never every local question. Source-owned data referenced once; second independent first-view allowed and required when material; duplicate paid retrieval that isn't independent verification is a defect. Real contradictions among the many 'controlling' sections → RuleConflictReceipt (two exact sources, applicability, consequence, safe default, authority, cheapest discriminating interpretation test) while safe work continues; don't debate nonmaterial wording. Per-clause dispositions RETAIN, ADAPT, AMALGAMATE, SHADOW, REJECT, RETIRE, DEFER after incumbent comparison; the amendment itself may lose; adoption status per clause and version, not per PDF.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2074"
+  },
+  {
+   "id": "PV-3392",
+   "part": 3,
+   "concept": "Reuse map: thin obligations allocated to existing owners",
+   "element": "ORG-01",
+   "statement": "Anchor/Mission/Milestone intelligence → ratified mission/exit oracle, necessity/sufficiency, clarifications, trajectory and critical-cut forecast; MetaBrain Superagent Runtime/Mission Orchestrator → event-driven investigation plans, task routing, cross-component correlation, latest-safe action, outcome closure; MetaCartography/World/Market intelligence → versioned causal graph views, regime, assets, dependency/contradiction mapping; Data/API/Trading Body → runtime traces, PIT correctness, fees/FX/execution/capacity, evidence event waterfall; Judge/Evidence Spine → falsification, original holdout, preregistered comparisons, provenance, claim qualification; Health MRI/fault sentinel/alerts → negative controls, blind discovery, detection→delivery→action receipts, stalls, meta-health; Learning Intelligence Flywheel → human correction → missed-intelligence diagnosis → generalisation → demonstrated benefit; Governance/operator authority → reserved decisions, scoped rulings, escalation, exit declaration; Release/build/recovery → adopted version, caller/consumer activation proof, rollback, outcome verification. Before building: tools/capability_inventory.py --check <term>, owner, caller, consumers, schema, authority; connect and qualify existing implementations; otherwise smallest adapter/field/test/invocation with migration plan and architecture change gate.",
+   "relation": "EXTENDS",
+   "nearest": "PV-204"
+  },
+  {
+   "id": "PV-3433",
+   "part": 3,
+   "concept": "USER DIRECTION → Distributed Super Frontier Intelligence across all three Brains (MEGS v9.23.6)",
+   "element": "ORG-01",
+   "statement": "User: 'don't limit it to MetaBrain, all 3 can have it… anything else that can make us stand out exponentially better — edge, testing, strategy, sizing, regime detection, when to just do nothing'. Allocation: Apex — superior edge discovery, regime interpretation, strategy selection, fully funded sizing, execution, intelligent abstention; AMOS — superior data reliability, testing efficiency, fault detection, autonomous repair, resource allocation, continuity; MetaBrain — superior selection/coordination of the other two, cross-system risk, opportunity prioritisation, transferable improvement; each independently measurable and the combination compared against lower-coordination configurations; Brains can each discover/challenge/improve risk mechanisms but must not duplicate authority or certify their own success. Eight priority frontier hypotheses: (1) economic edge discovery (more genuine executable opportunities before repricing); (2) intelligent abstention (when cash/waiting/research beats exposure); (3) risk and sizing (fully funded capital to strongest opportunities without excess concentration or caution); (4) regime intelligence (detect changes early enough to improve decisions); (5) testing intelligence (detect decisive faults, reject false edges with less time/compute/credit); (6) execution accuracy (close theory→paper→funded gap); (7) autonomous recovery (first consequential failure, not symptoms); (8) compounding intelligence (transfer proven improvements). No-Trade Intelligence emphasised: abstention is an edge only if distinguishable from missed opportunity, defective data, excessive restriction or failed machinery. Test intelligence: full trial history, independent holdouts, realistic costs, selection-bias/backtest-overfitting checks (deflated Sharpe ratio, probability of backtest overfitting). Operating priority: first prove an independently reconciled paper path and a credible after-cost economic hypothesis while testing whether regime, risk, sizing, no-trade and three-Brain mechanisms help or obstruct; expand qualified capabilities, demote inferior ones; keep challenging after Stage-1 without contaminating evidence; compounding pathway, not a claim of exponential improvement achieved.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1402"
+  },
+  {
+   "id": "PV-3447",
+   "part": 3,
+   "concept": "v9.23.5 priority owners and checker usage",
+   "element": "ORG-01",
+   "statement": "AMOS System Brain: durable orchestration, system repair, deployed release, recovery state, credits. Apex Trading Brain: venue-local market/execution truth and qualified paper trading. Sovereign MetaBrain: selective mission rerouting and consequential cross-Brain conflict only. Independent Judge: actual evidence and gate qualification. Each owns distinct state, reuses source-linked read-only evidence, invokes genuinely independent confirmation where important. LH01–LH24 DEFINED_NOT_RUN with unbound entrypoints; amos_v9235_long_horizon_checker.py --self-test and --check LH_Current_B0_Continuity_Receipt_TEMPLATE.json (must reject the unattested template as a valid B0).",
+   "relation": "EXTENDS",
+   "nearest": "PV-1312"
+  }
+ ]
+}

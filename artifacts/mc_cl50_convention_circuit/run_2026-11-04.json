@@ -1,0 +1,150 @@
+{
+ "book": {
+  "bare_candidate_reads": 0,
+  "families": 30,
+  "not_the_book": []
+ },
+ "cadence": {
+  "all_read": null,
+  "fade_first": [
+   "b",
+   "fade"
+  ],
+  "fade_none_silent": null,
+  "fade_once": null,
+  "first": [
+   "a",
+   "yearly"
+  ],
+  "new_year": [
+   "a",
+   "yearly"
+  ],
+  "next_family": [
+   "b",
+   "yearly"
+  ],
+  "raised_retried": [
+   "a",
+   "yearly"
+  ]
+ },
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true,
+  "I8": true
+ },
+ "planted_family": {
+  "applied": false,
+  "candidate_unchanged": true,
+  "grid_unchanged": true,
+  "instruments": 10,
+  "lines": 1,
+  "reason": null,
+  "second_state": "MARKED",
+  "state": "MARKED",
+  "t": 67.88499226950861,
+  "tiers": [
+   "P1"
+  ],
+  "trials": 1,
+  "trials_after_second": 1,
+  "version_after": 1
+ },
+ "r24": {
+  "green": [
+   "PLANT_EDGE: a family with a planted member edge reads MARKED, one trial, one line, and nothing applied, on the real step, pool and alert rule"
+  ],
+  "red": [
+   "PLANT_UNRULED_VERSION: a convention version with no ruling, refused by the loader",
+   "PLANT_FLAT_FAMILY: the proposal path must stay silent on a family with no edge"
+  ],
+  "same_path": "the shipped family_convention.step, trial_registry and alerts.rules run unmodified in a scratch estate",
+  "seeds": {
+   "fixed": [
+    20261150
+   ],
+   "fresh": "none"
+  }
+ },
+ "real": {
+  "effect_mean": -1.8955958132706364e-05,
+  "effect_se": 0.0001616925134319179,
+  "effect_t": -0.11723460616924569,
+  "family_years": 278,
+  "moved": [
+   [
+    "aux_extreme",
+    2024,
+    "{\"look\": 252, \"pct\": 0.98, \"series\": \"trin\"}"
+   ],
+   [
+    "bollinger_squeeze",
+    2013,
+    "{\"N\": 20, \"k\": 2.0, \"pct\": 0.1}"
+   ],
+   [
+    "stoch_rsi",
+    2019,
+    "{\"lower\": 0.1, \"n\": 14, \"upper\": 0.9}"
+   ],
+   [
+    "stretch_reversion",
+    2022,
+    "{\"N\": 50, \"k\": 1.5}"
+   ]
+  ],
+  "moves": 4,
+  "per_decade": 0.14388489208633093,
+  "planted": {
+   "0.01": {
+    "found": 31,
+    "planted": 78,
+    "share": 0.3974358974358974
+   },
+   "0.02": {
+    "found": 63,
+    "planted": 78,
+    "share": 0.8076923076923077
+   },
+   "0.04": {
+    "found": 76,
+    "planted": 78,
+    "share": 0.9743589743589743
+   },
+   "0.08": {
+    "found": 77,
+    "planted": 78,
+    "share": 0.9871794871794872
+   }
+  }
+ },
+ "refusal": {
+  "ruled_candidate": {
+   "N": 2
+  },
+  "ruled_version": 2,
+  "unruled_refused": true
+ },
+ "twin_family": {
+  "applied": false,
+  "candidate_unchanged": true,
+  "grid_unchanged": true,
+  "instruments": 10,
+  "lines": 0,
+  "reason": null,
+  "second_state": null,
+  "state": "QUIET",
+  "t": null,
+  "tiers": [],
+  "trials": 0,
+  "trials_after_second": 0,
+  "version_after": 1
+ },
+ "verdict": "GREEN"
+}

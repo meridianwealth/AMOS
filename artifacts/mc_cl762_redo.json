@@ -1,0 +1,6273 @@
+{
+ "criteria": {
+  "F-a": "isotonic late exceeds point late by more than 0.10 in any world",
+  "F-b": "isotonic false twin crossing exceeds 0.05 in any world with k* > 2",
+  "F-c": "isotonic worst late over worlds with N >= 60 exceeds 0.35",
+  "P2": "isotonic worst late or early at K=20 exceeds K=10 by more than 0.05 on worlds with k* < 10",
+  "P3": "isotonic censor recall at N >= 60 below 0.80"
+ },
+ "gate": "mc_cl762_redo",
+ "invariants": "GREEN",
+ "pins": {
+  "adaptive_apex/research/delay_sweep.py": "a6a76e09131ccfc8a006d5d69ff11728024c2893",
+  "adaptive_apex/research/fold_refit.py": "bc9ea683e790b29f47523e83c747efdbccd44c8a"
+ },
+ "prereg": "85981ce2",
+ "runs": [
+  {
+   "I1": true,
+   "I3": true,
+   "result": {
+    "i1_none": 0,
+    "i1_runs": 2400,
+    "seed": 7621,
+    "worlds": {
+     "BOUNCE/N130/SNR1.7": {
+      "c0_true": 0.0028787481428944476,
+      "k_star": 6.024797829040411,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.125,
+        "early": 0.475,
+        "late": 0.275,
+        "twin": 0.4
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.475,
+        "late": 0.275,
+        "twin": 0.4
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.25,
+        "early": 0.325,
+        "late": 0.4,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.325,
+        "late": 0.4,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.85,
+        "late": 0.075,
+        "twin": 0.8
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.85,
+        "late": 0.075,
+        "twin": 0.8
+       }
+      },
+      "sd": 0.005821435406832434,
+      "shape": "BOUNCE",
+      "snr": 1.7
+     },
+     "BOUNCE/N130/SNR2.5": {
+      "c0_true": 0.0028787481428944476,
+      "k_star": 6.024797829040411,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.1,
+        "early": 0.35,
+        "late": 0.35,
+        "twin": 0.3
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.35,
+        "late": 0.35,
+        "twin": 0.3
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.15,
+        "early": 0.2,
+        "late": 0.4,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.2,
+        "late": 0.4,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.825,
+        "late": 0.025,
+        "twin": 0.725
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.825,
+        "late": 0.025,
+        "twin": 0.725
+       }
+      },
+      "sd": 0.003958576076646055,
+      "shape": "BOUNCE",
+      "snr": 2.5
+     },
+     "BOUNCE/N130/SNR5.0": {
+      "c0_true": 0.0028787481428944476,
+      "k_star": 6.024797829040411,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.2,
+        "late": 0.1,
+        "twin": 0.2
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.2,
+        "late": 0.1,
+        "twin": 0.2
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.1,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.1,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.775,
+        "late": 0.025,
+        "twin": 0.75
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.775,
+        "late": 0.025,
+        "twin": 0.75
+       }
+      },
+      "sd": 0.0019792880383230275,
+      "shape": "BOUNCE",
+      "snr": 5.0
+     },
+     "BOUNCE/N20/SNR1.7": {
+      "c0_true": 0.0029504525158204373,
+      "k_star": 6.1459919128952505,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.075,
+        "early": 0.5,
+        "late": 0.275,
+        "twin": 0.45
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.5,
+        "late": 0.275,
+        "twin": 0.45
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.1,
+        "early": 0.35,
+        "late": 0.35,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.35,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.05,
+        "twin": 0.8
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.05,
+        "twin": 0.8
+       }
+      },
+      "sd": 0.002340229035729959,
+      "shape": "BOUNCE",
+      "snr": 1.7
+     },
+     "BOUNCE/N20/SNR2.5": {
+      "c0_true": 0.0029504525158204373,
+      "k_star": 6.1459919128952505,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.025,
+        "early": 0.55,
+        "late": 0.2,
+        "twin": 0.45
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.55,
+        "late": 0.2,
+        "twin": 0.45
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.075,
+        "early": 0.3,
+        "late": 0.325,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.025,
+        "early": 0.3,
+        "late": 0.35,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.925,
+        "late": 0.025,
+        "twin": 0.925
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.925,
+        "late": 0.025,
+        "twin": 0.925
+       }
+      },
+      "sd": 0.0015913557442963724,
+      "shape": "BOUNCE",
+      "snr": 2.5
+     },
+     "BOUNCE/N20/SNR5.0": {
+      "c0_true": 0.0029504525158204373,
+      "k_star": 6.1459919128952505,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.15,
+        "late": 0.1,
+        "twin": 0.1
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.15,
+        "late": 0.1,
+        "twin": 0.1
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.0,
+        "early": 0.075,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.075,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.95,
+        "late": 0.0,
+        "twin": 0.95
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.95,
+        "late": 0.0,
+        "twin": 0.95
+       }
+      },
+      "sd": 0.0007956778721481862,
+      "shape": "BOUNCE",
+      "snr": 5.0
+     },
+     "BOUNCE/N260/SNR1.7": {
+      "c0_true": 0.0028718558139615657,
+      "k_star": 6.01283182198967,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.075,
+        "early": 0.55,
+        "late": 0.3,
+        "twin": 0.475
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.55,
+        "late": 0.3,
+        "twin": 0.475
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.125,
+        "early": 0.35,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.325,
+        "late": 0.4,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.875,
+        "late": 0.05,
+        "twin": 0.8
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.875,
+        "late": 0.05,
+        "twin": 0.8
+       }
+      },
+      "sd": 0.008213041961652116,
+      "shape": "BOUNCE",
+      "snr": 1.7
+     },
+     "BOUNCE/N260/SNR2.5": {
+      "c0_true": 0.0028718558139615657,
+      "k_star": 6.01283182198967,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.475,
+        "late": 0.325,
+        "twin": 0.45
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.475,
+        "late": 0.325,
+        "twin": 0.45
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.075,
+        "early": 0.2,
+        "late": 0.525,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.2,
+        "late": 0.525,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.825,
+        "late": 0.075,
+        "twin": 0.75
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.825,
+        "late": 0.075,
+        "twin": 0.75
+       }
+      },
+      "sd": 0.00558486853392344,
+      "shape": "BOUNCE",
+      "snr": 2.5
+     },
+     "BOUNCE/N260/SNR5.0": {
+      "c0_true": 0.0028718558139615657,
+      "k_star": 6.01283182198967,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.35,
+        "late": 0.125,
+        "twin": 0.325
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.35,
+        "late": 0.125,
+        "twin": 0.325
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.0,
+        "early": 0.125,
+        "late": 0.175,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.125,
+        "late": 0.175,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.8,
+        "late": 0.05,
+        "twin": 0.725
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.8,
+        "late": 0.05,
+        "twin": 0.725
+       }
+      },
+      "sd": 0.00279243426696172,
+      "shape": "BOUNCE",
+      "snr": 5.0
+     },
+     "BOUNCE/N60/SNR1.7": {
+      "c0_true": 0.002894578169796266,
+      "k_star": 6.052066506099637,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.55,
+        "late": 0.175,
+        "twin": 0.5
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.55,
+        "late": 0.175,
+        "twin": 0.5
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.15,
+        "early": 0.35,
+        "late": 0.325,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.05,
+        "early": 0.35,
+        "late": 0.35,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 1.0,
+        "late": 0.0,
+        "twin": 0.95
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 1.0,
+        "late": 0.0,
+        "twin": 0.95
+       }
+      },
+      "sd": 0.003976634204081272,
+      "shape": "BOUNCE",
+      "snr": 1.7
+     },
+     "BOUNCE/N60/SNR2.5": {
+      "c0_true": 0.002894578169796266,
+      "k_star": 6.052066506099637,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.075,
+        "early": 0.5,
+        "late": 0.175,
+        "twin": 0.425
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.5,
+        "late": 0.175,
+        "twin": 0.425
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.075,
+        "early": 0.225,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.225,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.95,
+        "late": 0.025,
+        "twin": 0.9
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.95,
+        "late": 0.025,
+        "twin": 0.9
+       }
+      },
+      "sd": 0.002704111258775264,
+      "shape": "BOUNCE",
+      "snr": 2.5
+     },
+     "BOUNCE/N60/SNR5.0": {
+      "c0_true": 0.002894578169796266,
+      "k_star": 6.052066506099637,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.175,
+        "late": 0.125,
+        "twin": 0.175
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.175,
+        "late": 0.125,
+        "twin": 0.175
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.125,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.125,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.0,
+        "twin": 0.8
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.0,
+        "twin": 0.8
+       }
+      },
+      "sd": 0.001352055629387632,
+      "shape": "BOUNCE",
+      "snr": 5.0
+     },
+     "FAST/N130/SNR1.7": {
+      "c0_true": 0.007105353756815203,
+      "k_star": 1.592610538155844,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.3,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.3,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.125,
+        "early": 0.3,
+        "late": 0.35,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.25,
+        "late": 0.425,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.7,
+        "late": 0.05,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.7,
+        "late": 0.05,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.014368522664995952,
+      "shape": "FAST",
+      "snr": 1.7
+     },
+     "FAST/N130/SNR2.5": {
+      "c0_true": 0.007105353756815203,
+      "k_star": 1.592610538155844,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.15,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.15,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.15,
+        "early": 0.15,
+        "late": 0.3,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.125,
+        "early": 0.125,
+        "late": 0.325,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.525,
+        "late": 0.025,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.525,
+        "late": 0.025,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.009770595412197247,
+      "shape": "FAST",
+      "snr": 2.5
+     },
+     "FAST/N130/SNR5.0": {
+      "c0_true": 0.007105353756815203,
+      "k_star": 1.592610538155844,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.175,
+        "late": 0.025,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.175,
+        "late": 0.025,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.004885297706098623,
+      "shape": "FAST",
+      "snr": 5.0
+     },
+     "FAST/N20/SNR1.7": {
+      "c0_true": 0.007282897233562344,
+      "k_star": 1.626920073246058,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.075,
+        "early": 0.35,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.35,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.1,
+        "early": 0.325,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.05,
+        "early": 0.325,
+        "late": 0.3,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.75,
+        "late": 0.075,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.025,
+        "early": 0.75,
+        "late": 0.075,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.005776621544943128,
+      "shape": "FAST",
+      "snr": 1.7
+     },
+     "FAST/N20/SNR2.5": {
+      "c0_true": 0.007282897233562344,
+      "k_star": 1.626920073246058,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.225,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.225,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.2,
+        "early": 0.2,
+        "late": 0.475,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.1,
+        "early": 0.2,
+        "late": 0.525,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.575,
+        "late": 0.075,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.575,
+        "late": 0.075,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.003928102650561327,
+      "shape": "FAST",
+      "snr": 2.5
+     },
+     "FAST/N20/SNR5.0": {
+      "c0_true": 0.007282897233562344,
+      "k_star": 1.626920073246058,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.225,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.225,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.025,
+        "early": 0.05,
+        "late": 0.225,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.225,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.275,
+        "late": 0.025,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.275,
+        "late": 0.025,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.0019640513252806636,
+      "shape": "FAST",
+      "snr": 5.0
+     },
+     "FAST/N260/SNR1.7": {
+      "c0_true": 0.007088292313789037,
+      "k_star": 1.5892229669248654,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.25,
+        "late": 0.3,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.25,
+        "late": 0.3,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.175,
+        "early": 0.2,
+        "late": 0.4,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.075,
+        "early": 0.175,
+        "late": 0.475,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.65,
+        "late": 0.05,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.65,
+        "late": 0.05,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.02027136666353008,
+      "shape": "FAST",
+      "snr": 1.7
+     },
+     "FAST/N260/SNR2.5": {
+      "c0_true": 0.007088292313789037,
+      "k_star": 1.5892229669248654,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.25,
+        "late": 0.225,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.25,
+        "late": 0.225,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.15,
+        "early": 0.25,
+        "late": 0.325,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.025,
+        "early": 0.225,
+        "late": 0.325,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.575,
+        "late": 0.075,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.575,
+        "late": 0.075,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.013784529331200456,
+      "shape": "FAST",
+      "snr": 2.5
+     },
+     "FAST/N260/SNR5.0": {
+      "c0_true": 0.007088292313789037,
+      "k_star": 1.5892229669248654,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.025,
+        "early": 0.075,
+        "late": 0.2,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.075,
+        "late": 0.2,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.025,
+        "early": 0.075,
+        "late": 0.2,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.075,
+        "late": 0.2,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.2,
+        "late": 0.05,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.2,
+        "late": 0.05,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.006892264665600228,
+      "shape": "FAST",
+      "snr": 5.0
+     },
+     "FAST/N60/SNR1.7": {
+      "c0_true": 0.007144542540064138,
+      "k_star": 1.6003302599236007,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.275,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.275,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.175,
+        "early": 0.275,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.175,
+        "early": 0.275,
+        "late": 0.5,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.1,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.1,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.009815327336394737,
+      "shape": "FAST",
+      "snr": 1.7
+     },
+     "FAST/N60/SNR2.5": {
+      "c0_true": 0.007144542540064138,
+      "k_star": 1.6003302599236007,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.075,
+        "early": 0.125,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.125,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.1,
+        "early": 0.125,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.1,
+        "early": 0.125,
+        "late": 0.325,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.625,
+        "late": 0.075,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.625,
+        "late": 0.075,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.00667442258874842,
+      "shape": "FAST",
+      "snr": 2.5
+     },
+     "FAST/N60/SNR5.0": {
+      "c0_true": 0.007144542540064138,
+      "k_star": 1.6003302599236007,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.1,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.1,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.025,
+        "early": 0.0,
+        "late": 0.1,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.1,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.125,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.125,
+        "late": 0.0,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.00333721129437421,
+      "shape": "FAST",
+      "snr": 5.0
+     },
+     "MID/N130/SNR1.7": {
+      "c0_true": 0.007670556328744507,
+      "k_star": 5.025347892987738,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.125,
+        "early": 0.525,
+        "late": 0.25,
+        "twin": 0.275
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.525,
+        "late": 0.25,
+        "twin": 0.275
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.25,
+        "early": 0.4,
+        "late": 0.4,
+        "twin": 0.175
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.175,
+        "early": 0.35,
+        "late": 0.45,
+        "twin": 0.175
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.05,
+        "early": 0.825,
+        "late": 0.15,
+        "twin": 0.55
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.825,
+        "late": 0.15,
+        "twin": 0.55
+       }
+      },
+      "sd": 0.015511481375150349,
+      "shape": "MID",
+      "snr": 1.7
+     },
+     "MID/N130/SNR2.5": {
+      "c0_true": 0.007670556328744507,
+      "k_star": 5.025347892987738,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.125,
+        "early": 0.45,
+        "late": 0.35,
+        "twin": 0.075
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.45,
+        "late": 0.35,
+        "twin": 0.075
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.225,
+        "early": 0.325,
+        "late": 0.475,
+        "twin": 0.05
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.1,
+        "early": 0.325,
+        "late": 0.475,
+        "twin": 0.05
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.85,
+        "late": 0.1,
+        "twin": 0.475
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.85,
+        "late": 0.1,
+        "twin": 0.475
+       }
+      },
+      "sd": 0.010547807335102237,
+      "shape": "MID",
+      "snr": 2.5
+     },
+     "MID/N130/SNR5.0": {
+      "c0_true": 0.007670556328744507,
+      "k_star": 5.025347892987738,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.275,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.275,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.05,
+        "early": 0.25,
+        "late": 0.3,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.05,
+        "early": 0.25,
+        "late": 0.325,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.775,
+        "late": 0.075,
+        "twin": 0.025
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.775,
+        "late": 0.075,
+        "twin": 0.025
+       }
+      },
+      "sd": 0.0052739036675511185,
+      "shape": "MID",
+      "snr": 5.0
+     },
+     "MID/N20/SNR1.7": {
+      "c0_true": 0.007862040506902588,
+      "k_star": 5.146518539942034,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.2,
+        "early": 0.55,
+        "late": 0.425,
+        "twin": 0.225
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.55,
+        "late": 0.425,
+        "twin": 0.225
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.325,
+        "early": 0.425,
+        "late": 0.55,
+        "twin": 0.225
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.125,
+        "early": 0.325,
+        "late": 0.65,
+        "twin": 0.2
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.075,
+        "early": 0.8,
+        "late": 0.15,
+        "twin": 0.6
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.8,
+        "late": 0.15,
+        "twin": 0.6
+       }
+      },
+      "sd": 0.006235984268746074,
+      "shape": "MID",
+      "snr": 1.7
+     },
+     "MID/N20/SNR2.5": {
+      "c0_true": 0.007862040506902588,
+      "k_star": 5.146518539942034,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.125,
+        "early": 0.625,
+        "late": 0.225,
+        "twin": 0.2
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.625,
+        "late": 0.225,
+        "twin": 0.2
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.15,
+        "early": 0.525,
+        "late": 0.35,
+        "twin": 0.175
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.1,
+        "early": 0.475,
+        "late": 0.45,
+        "twin": 0.15
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.925,
+        "late": 0.05,
+        "twin": 0.575
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.925,
+        "late": 0.05,
+        "twin": 0.575
+       }
+      },
+      "sd": 0.004240469302747331,
+      "shape": "MID",
+      "snr": 2.5
+     },
+     "MID/N20/SNR5.0": {
+      "c0_true": 0.007862040506902588,
+      "k_star": 5.146518539942034,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.45,
+        "late": 0.25,
+        "twin": 0.025
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.45,
+        "late": 0.25,
+        "twin": 0.025
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.075,
+        "early": 0.425,
+        "late": 0.275,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.025,
+        "early": 0.425,
+        "late": 0.275,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.775,
+        "late": 0.075,
+        "twin": 0.075
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.775,
+        "late": 0.075,
+        "twin": 0.075
+       }
+      },
+      "sd": 0.0021202346513736654,
+      "shape": "MID",
+      "snr": 5.0
+     },
+     "MID/N260/SNR1.7": {
+      "c0_true": 0.007652153834716145,
+      "k_star": 5.013384016496159,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.15,
+        "early": 0.625,
+        "late": 0.3,
+        "twin": 0.3
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.625,
+        "late": 0.3,
+        "twin": 0.3
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.25,
+        "early": 0.525,
+        "late": 0.4,
+        "twin": 0.225
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.125,
+        "early": 0.45,
+        "late": 0.5,
+        "twin": 0.2
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.075,
+        "twin": 0.625
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.075,
+        "twin": 0.625
+       }
+      },
+      "sd": 0.02188391918424563,
+      "shape": "MID",
+      "snr": 1.7
+     },
+     "MID/N260/SNR2.5": {
+      "c0_true": 0.007652153834716145,
+      "k_star": 5.013384016496159,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.225,
+        "early": 0.5,
+        "late": 0.35,
+        "twin": 0.125
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.5,
+        "late": 0.35,
+        "twin": 0.125
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.25,
+        "early": 0.425,
+        "late": 0.45,
+        "twin": 0.125
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.125,
+        "early": 0.4,
+        "late": 0.5,
+        "twin": 0.125
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.8,
+        "late": 0.05,
+        "twin": 0.45
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.8,
+        "late": 0.05,
+        "twin": 0.45
+       }
+      },
+      "sd": 0.014881065045287028,
+      "shape": "MID",
+      "snr": 2.5
+     },
+     "MID/N260/SNR5.0": {
+      "c0_true": 0.007652153834716145,
+      "k_star": 5.013384016496159,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.175,
+        "early": 0.4,
+        "late": 0.4,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.4,
+        "late": 0.4,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.175,
+        "early": 0.4,
+        "late": 0.4,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.05,
+        "early": 0.375,
+        "late": 0.45,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.7,
+        "late": 0.125,
+        "twin": 0.125
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.7,
+        "late": 0.125,
+        "twin": 0.125
+       }
+      },
+      "sd": 0.007440532522643514,
+      "shape": "MID",
+      "snr": 5.0
+     },
+     "MID/N60/SNR1.7": {
+      "c0_true": 0.007712824514534955,
+      "k_star": 5.0526115986980455,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.1,
+        "early": 0.575,
+        "late": 0.35,
+        "twin": 0.25
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.575,
+        "late": 0.35,
+        "twin": 0.25
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.15,
+        "early": 0.5,
+        "late": 0.4,
+        "twin": 0.2
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.15,
+        "early": 0.45,
+        "late": 0.45,
+        "twin": 0.15
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.025,
+        "twin": 0.575
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.025,
+        "twin": 0.575
+       }
+      },
+      "sd": 0.01059604542541513,
+      "shape": "MID",
+      "snr": 1.7
+     },
+     "MID/N60/SNR2.5": {
+      "c0_true": 0.007712824514534955,
+      "k_star": 5.0526115986980455,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.175,
+        "early": 0.4,
+        "late": 0.4,
+        "twin": 0.075
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.4,
+        "late": 0.4,
+        "twin": 0.075
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.3,
+        "early": 0.275,
+        "late": 0.55,
+        "twin": 0.05
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.075,
+        "early": 0.275,
+        "late": 0.55,
+        "twin": 0.05
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.775,
+        "late": 0.05,
+        "twin": 0.4
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.775,
+        "late": 0.05,
+        "twin": 0.4
+       }
+      },
+      "sd": 0.007205310889282288,
+      "shape": "MID",
+      "snr": 2.5
+     },
+     "MID/N60/SNR5.0": {
+      "c0_true": 0.007712824514534955,
+      "k_star": 5.0526115986980455,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.1,
+        "early": 0.25,
+        "late": 0.35,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.25,
+        "late": 0.35,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.125,
+        "early": 0.25,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.25,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.125,
+        "twin": 0.025
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.125,
+        "twin": 0.025
+       }
+      },
+      "sd": 0.003602655444641144,
+      "shape": "MID",
+      "snr": 5.0
+     },
+     "NONE/N130/SNR1.7": {
+      "c0_true": 0.012834402702588404,
+      "k_star": null,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.525,
+        "early": 0.45,
+        "late": 0.0,
+        "twin": 0.2
+       },
+       "first_point_crossing@20": {
+        "cens": 0.35,
+        "early": 0.65,
+        "late": 0.0,
+        "twin": 0.2
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.7,
+        "early": 0.275,
+        "late": 0.0,
+        "twin": 0.1
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.675,
+        "early": 0.3,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.15,
+        "early": 0.825,
+        "late": 0.0,
+        "twin": 0.35
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.025,
+        "early": 0.95,
+        "late": 0.0,
+        "twin": 0.35
+       }
+      },
+      "sd": 0.02595386696221084,
+      "shape": "NONE",
+      "snr": 1.7
+     },
+     "NONE/N130/SNR2.5": {
+      "c0_true": 0.012834402702588404,
+      "k_star": null,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.675,
+        "early": 0.3,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "first_point_crossing@20": {
+        "cens": 0.35,
+        "early": 0.625,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.8,
+        "early": 0.15,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.725,
+        "early": 0.25,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.175,
+        "early": 0.725,
+        "late": 0.0,
+        "twin": 0.175
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.05,
+        "early": 0.95,
+        "late": 0.0,
+        "twin": 0.175
+       }
+      },
+      "sd": 0.01764862953430337,
+      "shape": "NONE",
+      "snr": 2.5
+     },
+     "NONE/N130/SNR5.0": {
+      "c0_true": 0.012834402702588404,
+      "k_star": null,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.95,
+        "early": 0.025,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.9,
+        "early": 0.1,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.975,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 1.0,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.775,
+        "early": 0.225,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.625,
+        "early": 0.325,
+        "late": 0.0,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.008824314767151686,
+      "shape": "NONE",
+      "snr": 5.0
+     },
+     "NONE/N20/SNR1.7": {
+      "c0_true": 0.012958298998625434,
+      "k_star": null,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.525,
+        "early": 0.475,
+        "late": 0.0,
+        "twin": 0.2
+       },
+       "first_point_crossing@20": {
+        "cens": 0.25,
+        "early": 0.725,
+        "late": 0.0,
+        "twin": 0.2
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.7,
+        "early": 0.3,
+        "late": 0.0,
+        "twin": 0.1
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.6,
+        "early": 0.375,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.1,
+        "early": 0.9,
+        "late": 0.0,
+        "twin": 0.45
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.025,
+        "early": 0.975,
+        "late": 0.0,
+        "twin": 0.45
+       }
+      },
+      "sd": 0.010278215767800983,
+      "shape": "NONE",
+      "snr": 1.7
+     },
+     "NONE/N20/SNR2.5": {
+      "c0_true": 0.012958298998625434,
+      "k_star": null,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.65,
+        "early": 0.35,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "first_point_crossing@20": {
+        "cens": 0.4,
+        "early": 0.575,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.775,
+        "early": 0.225,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.775,
+        "early": 0.175,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.125,
+        "early": 0.85,
+        "late": 0.0,
+        "twin": 0.275
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.025,
+        "early": 0.975,
+        "late": 0.0,
+        "twin": 0.275
+       }
+      },
+      "sd": 0.006989186722104668,
+      "shape": "NONE",
+      "snr": 2.5
+     },
+     "NONE/N20/SNR5.0": {
+      "c0_true": 0.012958298998625434,
+      "k_star": null,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 1.0,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.85,
+        "early": 0.1,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 1.0,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.925,
+        "early": 0.025,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.95,
+        "early": 0.025,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.625,
+        "early": 0.375,
+        "late": 0.0,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.003494593361052334,
+      "shape": "NONE",
+      "snr": 5.0
+     },
+     "NONE/N260/SNR1.7": {
+      "c0_true": 0.012820997510123772,
+      "k_star": null,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.7,
+        "early": 0.3,
+        "late": 0.0,
+        "twin": 0.125
+       },
+       "first_point_crossing@20": {
+        "cens": 0.375,
+        "early": 0.6,
+        "late": 0.0,
+        "twin": 0.125
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.8,
+        "early": 0.2,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.65,
+        "early": 0.325,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.125,
+        "early": 0.825,
+        "late": 0.0,
+        "twin": 0.4
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.0,
+        "twin": 0.4
+       }
+      },
+      "sd": 0.03666597397716468,
+      "shape": "NONE",
+      "snr": 1.7
+     },
+     "NONE/N260/SNR2.5": {
+      "c0_true": 0.012820997510123772,
+      "k_star": null,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.725,
+        "early": 0.275,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.6,
+        "early": 0.375,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.8,
+        "early": 0.2,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.85,
+        "early": 0.125,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.35,
+        "early": 0.65,
+        "late": 0.0,
+        "twin": 0.3
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.125,
+        "early": 0.875,
+        "late": 0.0,
+        "twin": 0.3
+       }
+      },
+      "sd": 0.024932862304471982,
+      "shape": "NONE",
+      "snr": 2.5
+     },
+     "NONE/N260/SNR5.0": {
+      "c0_true": 0.012820997510123772,
+      "k_star": null,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 1.0,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.95,
+        "early": 0.05,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 1.0,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.95,
+        "early": 0.05,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.775,
+        "early": 0.225,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.525,
+        "early": 0.475,
+        "late": 0.0,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.012466431152235991,
+      "shape": "NONE",
+      "snr": 5.0
+     },
+     "NONE/N60/SNR1.7": {
+      "c0_true": 0.012864236893757108,
+      "k_star": null,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.575,
+        "early": 0.4,
+        "late": 0.0,
+        "twin": 0.175
+       },
+       "first_point_crossing@20": {
+        "cens": 0.375,
+        "early": 0.625,
+        "late": 0.0,
+        "twin": 0.175
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.825,
+        "early": 0.15,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.75,
+        "early": 0.25,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.2,
+        "early": 0.775,
+        "late": 0.0,
+        "twin": 0.45
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.05,
+        "early": 0.95,
+        "late": 0.0,
+        "twin": 0.45
+       }
+      },
+      "sd": 0.017673167363353448,
+      "shape": "NONE",
+      "snr": 1.7
+     },
+     "NONE/N60/SNR2.5": {
+      "c0_true": 0.012864236893757108,
+      "k_star": null,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.925,
+        "early": 0.025,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.525,
+        "early": 0.425,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.95,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.725,
+        "early": 0.225,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.35,
+        "early": 0.575,
+        "late": 0.0,
+        "twin": 0.175
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.075,
+        "early": 0.875,
+        "late": 0.0,
+        "twin": 0.175
+       }
+      },
+      "sd": 0.012017753807080343,
+      "shape": "NONE",
+      "snr": 2.5
+     },
+     "NONE/N60/SNR5.0": {
+      "c0_true": 0.012864236893757108,
+      "k_star": null,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.925,
+        "early": 0.075,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.9,
+        "early": 0.1,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.95,
+        "early": 0.05,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 1.0,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.75,
+        "early": 0.2,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.475,
+        "early": 0.5,
+        "late": 0.0,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.006008876903540171,
+      "shape": "NONE",
+      "snr": 5.0
+     },
+     "SLOW/N130/SNR1.7": {
+      "c0_true": 0.009102061858320295,
+      "k_star": 12.04825367647101,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.375,
+        "early": 0.625,
+        "late": 0.0,
+        "twin": 0.225
+       },
+       "first_point_crossing@20": {
+        "cens": 0.125,
+        "early": 0.625,
+        "late": 0.375,
+        "twin": 0.225
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.425,
+        "early": 0.575,
+        "late": 0.0,
+        "twin": 0.15
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.275,
+        "early": 0.525,
+        "late": 0.475,
+        "twin": 0.1
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.075,
+        "early": 0.875,
+        "late": 0.0,
+        "twin": 0.525
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.95,
+        "late": 0.025,
+        "twin": 0.525
+       }
+      },
+      "sd": 0.018406287228700996,
+      "shape": "SLOW",
+      "snr": 1.7
+     },
+     "SLOW/N130/SNR2.5": {
+      "c0_true": 0.009102061858320295,
+      "k_star": 12.04825367647101,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.425,
+        "early": 0.55,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.175,
+        "early": 0.6,
+        "late": 0.3,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.5,
+        "early": 0.475,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.3,
+        "early": 0.5,
+        "late": 0.45,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.925,
+        "late": 0.0,
+        "twin": 0.2
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 1.0,
+        "late": 0.0,
+        "twin": 0.2
+       }
+      },
+      "sd": 0.012516275315516677,
+      "shape": "SLOW",
+      "snr": 2.5
+     },
+     "SLOW/N130/SNR5.0": {
+      "c0_true": 0.009102061858320295,
+      "k_star": 12.04825367647101,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.5,
+        "early": 0.45,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.075,
+        "early": 0.55,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.575,
+        "early": 0.325,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.125,
+        "early": 0.4,
+        "late": 0.425,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.2,
+        "early": 0.775,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.875,
+        "late": 0.05,
+        "twin": 0.05
+       }
+      },
+      "sd": 0.006258137657758339,
+      "shape": "SLOW",
+      "snr": 5.0
+     },
+     "SLOW/N20/SNR1.7": {
+      "c0_true": 0.009320435088608794,
+      "k_star": 12.290858725762252,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.45,
+        "early": 0.5,
+        "late": 0.0,
+        "twin": 0.075
+       },
+       "first_point_crossing@20": {
+        "cens": 0.075,
+        "early": 0.65,
+        "late": 0.225,
+        "twin": 0.075
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.475,
+        "early": 0.475,
+        "late": 0.0,
+        "twin": 0.075
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.225,
+        "early": 0.425,
+        "late": 0.475,
+        "twin": 0.05
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.1,
+        "early": 0.875,
+        "late": 0.0,
+        "twin": 0.45
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.925,
+        "late": 0.025,
+        "twin": 0.45
+       }
+      },
+      "sd": 0.0073927482998089695,
+      "shape": "SLOW",
+      "snr": 1.7
+     },
+     "SLOW/N20/SNR2.5": {
+      "c0_true": 0.009320435088608794,
+      "k_star": 12.290858725762252,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.4,
+        "early": 0.575,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "first_point_crossing@20": {
+        "cens": 0.05,
+        "early": 0.625,
+        "late": 0.3,
+        "twin": 0.025
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.5,
+        "early": 0.425,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.225,
+        "early": 0.425,
+        "late": 0.475,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.075,
+        "early": 0.875,
+        "late": 0.0,
+        "twin": 0.4
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.025,
+        "twin": 0.4
+       }
+      },
+      "sd": 0.0050270688438701,
+      "shape": "SLOW",
+      "snr": 2.5
+     },
+     "SLOW/N20/SNR5.0": {
+      "c0_true": 0.009320435088608794,
+      "k_star": 12.290858725762252,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.55,
+        "early": 0.375,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.05,
+        "early": 0.6,
+        "late": 0.175,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.575,
+        "early": 0.35,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.15,
+        "early": 0.475,
+        "late": 0.3,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.1,
+        "early": 0.825,
+        "late": 0.0,
+        "twin": 0.075
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.0,
+        "twin": 0.075
+       }
+      },
+      "sd": 0.00251353442193505,
+      "shape": "SLOW",
+      "snr": 5.0
+     },
+     "SLOW/N260/SNR1.7": {
+      "c0_true": 0.009081007754962345,
+      "k_star": 12.02429993057197,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.3,
+        "early": 0.625,
+        "late": 0.0,
+        "twin": 0.175
+       },
+       "first_point_crossing@20": {
+        "cens": 0.125,
+        "early": 0.75,
+        "late": 0.225,
+        "twin": 0.175
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.475,
+        "early": 0.425,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.3,
+        "early": 0.5,
+        "late": 0.425,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.05,
+        "early": 0.95,
+        "late": 0.0,
+        "twin": 0.475
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.025,
+        "twin": 0.475
+       }
+      },
+      "sd": 0.025970209710045062,
+      "shape": "SLOW",
+      "snr": 1.7
+     },
+     "SLOW/N260/SNR2.5": {
+      "c0_true": 0.009081007754962345,
+      "k_star": 12.02429993057197,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.425,
+        "early": 0.525,
+        "late": 0.0,
+        "twin": 0.1
+       },
+       "first_point_crossing@20": {
+        "cens": 0.075,
+        "early": 0.6,
+        "late": 0.325,
+        "twin": 0.1
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.625,
+        "early": 0.3,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.2,
+        "early": 0.375,
+        "late": 0.6,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.075,
+        "early": 0.9,
+        "late": 0.0,
+        "twin": 0.35
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.025,
+        "early": 0.95,
+        "late": 0.05,
+        "twin": 0.35
+       }
+      },
+      "sd": 0.017659742602830642,
+      "shape": "SLOW",
+      "snr": 2.5
+     },
+     "SLOW/N260/SNR5.0": {
+      "c0_true": 0.009081007754962345,
+      "k_star": 12.02429993057197,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.425,
+        "early": 0.45,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.1,
+        "early": 0.625,
+        "late": 0.325,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.625,
+        "early": 0.25,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.225,
+        "early": 0.375,
+        "late": 0.5,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.1,
+        "early": 0.825,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.925,
+        "late": 0.025,
+        "twin": 0.025
+       }
+      },
+      "sd": 0.008829871301415321,
+      "shape": "SLOW",
+      "snr": 5.0
+     },
+     "SLOW/N60/SNR1.7": {
+      "c0_true": 0.009150377421007569,
+      "k_star": 12.10284035259592,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.35,
+        "early": 0.6,
+        "late": 0.0,
+        "twin": 0.2
+       },
+       "first_point_crossing@20": {
+        "cens": 0.05,
+        "early": 0.675,
+        "late": 0.275,
+        "twin": 0.2
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.375,
+        "early": 0.575,
+        "late": 0.0,
+        "twin": 0.175
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.275,
+        "early": 0.375,
+        "late": 0.575,
+        "twin": 0.125
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.05,
+        "early": 0.95,
+        "late": 0.0,
+        "twin": 0.65
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.95,
+        "late": 0.025,
+        "twin": 0.65
+       }
+      },
+      "sd": 0.012570986754589116,
+      "shape": "SLOW",
+      "snr": 1.7
+     },
+     "SLOW/N60/SNR2.5": {
+      "c0_true": 0.009150377421007569,
+      "k_star": 12.10284035259592,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.5,
+        "early": 0.45,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "first_point_crossing@20": {
+        "cens": 0.1,
+        "early": 0.525,
+        "late": 0.375,
+        "twin": 0.025
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.55,
+        "early": 0.35,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.25,
+        "early": 0.35,
+        "late": 0.575,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.1,
+        "early": 0.9,
+        "late": 0.0,
+        "twin": 0.3
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.925,
+        "late": 0.025,
+        "twin": 0.3
+       }
+      },
+      "sd": 0.008548270993120598,
+      "shape": "SLOW",
+      "snr": 2.5
+     },
+     "SLOW/N60/SNR5.0": {
+      "c0_true": 0.009150377421007569,
+      "k_star": 12.10284035259592,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.625,
+        "early": 0.375,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.05,
+        "early": 0.425,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.7,
+        "early": 0.3,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.075,
+        "early": 0.35,
+        "late": 0.45,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.175,
+        "early": 0.725,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.825,
+        "late": 0.075,
+        "twin": 0.05
+       }
+      },
+      "sd": 0.004274135496560299,
+      "shape": "SLOW",
+      "snr": 5.0
+     }
+    }
+   },
+   "verdicts": {
+    "F-a": {
+     "fires": true,
+     "worlds": [
+      [
+       "FAST",
+       20,
+       2.5
+      ],
+      [
+       "FAST",
+       60,
+       1.7
+      ],
+      [
+       "FAST",
+       130,
+       1.7
+      ],
+      [
+       "FAST",
+       260,
+       1.7
+      ],
+      [
+       "MID",
+       20,
+       1.7
+      ],
+      [
+       "MID",
+       20,
+       2.5
+      ],
+      [
+       "MID",
+       60,
+       1.7
+      ],
+      [
+       "MID",
+       60,
+       2.5
+      ],
+      [
+       "MID",
+       130,
+       1.7
+      ],
+      [
+       "MID",
+       130,
+       2.5
+      ],
+      [
+       "MID",
+       260,
+       1.7
+      ],
+      [
+       "MID",
+       260,
+       2.5
+      ],
+      [
+       "SLOW",
+       20,
+       1.7
+      ],
+      [
+       "SLOW",
+       20,
+       2.5
+      ],
+      [
+       "SLOW",
+       20,
+       5.0
+      ],
+      [
+       "SLOW",
+       60,
+       1.7
+      ],
+      [
+       "SLOW",
+       60,
+       2.5
+      ],
+      [
+       "SLOW",
+       130,
+       2.5
+      ],
+      [
+       "SLOW",
+       130,
+       5.0
+      ],
+      [
+       "SLOW",
+       260,
+       1.7
+      ],
+      [
+       "SLOW",
+       260,
+       2.5
+      ],
+      [
+       "SLOW",
+       260,
+       5.0
+      ],
+      [
+       "BOUNCE",
+       20,
+       2.5
+      ],
+      [
+       "BOUNCE",
+       60,
+       1.7
+      ],
+      [
+       "BOUNCE",
+       130,
+       1.7
+      ],
+      [
+       "BOUNCE",
+       260,
+       1.7
+      ],
+      [
+       "BOUNCE",
+       260,
+       2.5
+      ]
+     ]
+    },
+    "F-b": {
+     "fires": true,
+     "worlds": [
+      [
+       "MID",
+       20,
+       1.7
+      ],
+      [
+       "MID",
+       20,
+       2.5
+      ],
+      [
+       "MID",
+       60,
+       1.7
+      ],
+      [
+       "MID",
+       130,
+       1.7
+      ],
+      [
+       "MID",
+       260,
+       1.7
+      ],
+      [
+       "MID",
+       260,
+       2.5
+      ],
+      [
+       "SLOW",
+       60,
+       1.7
+      ],
+      [
+       "SLOW",
+       130,
+       1.7
+      ]
+     ]
+    },
+    "F-c": {
+     "fires": true,
+     "worlds": [
+      [
+       "FAST",
+       60,
+       1.7
+      ],
+      [
+       "FAST",
+       130,
+       1.7
+      ],
+      [
+       "FAST",
+       260,
+       1.7
+      ],
+      [
+       "MID",
+       60,
+       1.7
+      ],
+      [
+       "MID",
+       60,
+       2.5
+      ],
+      [
+       "MID",
+       60,
+       5.0
+      ],
+      [
+       "MID",
+       130,
+       1.7
+      ],
+      [
+       "MID",
+       130,
+       2.5
+      ],
+      [
+       "MID",
+       260,
+       1.7
+      ],
+      [
+       "MID",
+       260,
+       2.5
+      ],
+      [
+       "MID",
+       260,
+       5.0
+      ],
+      [
+       "SLOW",
+       60,
+       1.7
+      ],
+      [
+       "SLOW",
+       60,
+       2.5
+      ],
+      [
+       "SLOW",
+       60,
+       5.0
+      ],
+      [
+       "SLOW",
+       130,
+       1.7
+      ],
+      [
+       "SLOW",
+       130,
+       2.5
+      ],
+      [
+       "SLOW",
+       130,
+       5.0
+      ],
+      [
+       "SLOW",
+       260,
+       1.7
+      ],
+      [
+       "SLOW",
+       260,
+       2.5
+      ],
+      [
+       "SLOW",
+       260,
+       5.0
+      ],
+      [
+       "BOUNCE",
+       130,
+       1.7
+      ],
+      [
+       "BOUNCE",
+       130,
+       2.5
+      ],
+      [
+       "BOUNCE",
+       260,
+       1.7
+      ],
+      [
+       "BOUNCE",
+       260,
+       2.5
+      ]
+     ],
+     "worst_late_n_ge_60": 0.6
+    },
+    "P2": {
+     "fires": true,
+     "worlds": [
+      [
+       "FAST",
+       20,
+       2.5
+      ],
+      [
+       "FAST",
+       60,
+       1.7
+      ],
+      [
+       "FAST",
+       130,
+       1.7
+      ],
+      [
+       "FAST",
+       260,
+       1.7
+      ],
+      [
+       "MID",
+       20,
+       1.7
+      ],
+      [
+       "MID",
+       20,
+       2.5
+      ],
+      [
+       "MID",
+       260,
+       1.7
+      ]
+     ]
+    },
+    "P3": {
+     "fires": true,
+     "min_censor_recall": 0.65
+    }
+   }
+  },
+  {
+   "I1": true,
+   "I3": true,
+   "result": {
+    "i1_none": 0,
+    "i1_runs": 2400,
+    "seed": 20261120,
+    "worlds": {
+     "BOUNCE/N130/SNR1.7": {
+      "c0_true": 0.0028787481428944476,
+      "k_star": 6.024797829040411,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.125,
+        "early": 0.425,
+        "late": 0.325,
+        "twin": 0.4
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.425,
+        "late": 0.325,
+        "twin": 0.4
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.2,
+        "early": 0.225,
+        "late": 0.475,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.225,
+        "late": 0.475,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.025,
+        "twin": 0.8
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.025,
+        "twin": 0.8
+       }
+      },
+      "sd": 0.005821435406832434,
+      "shape": "BOUNCE",
+      "snr": 1.7
+     },
+     "BOUNCE/N130/SNR2.5": {
+      "c0_true": 0.0028787481428944476,
+      "k_star": 6.024797829040411,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.025,
+        "early": 0.425,
+        "late": 0.2,
+        "twin": 0.275
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.425,
+        "late": 0.2,
+        "twin": 0.275
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.05,
+        "early": 0.275,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.275,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.85,
+        "late": 0.05,
+        "twin": 0.725
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.85,
+        "late": 0.05,
+        "twin": 0.725
+       }
+      },
+      "sd": 0.003958576076646055,
+      "shape": "BOUNCE",
+      "snr": 2.5
+     },
+     "BOUNCE/N130/SNR5.0": {
+      "c0_true": 0.0028787481428944476,
+      "k_star": 6.024797829040411,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.225,
+        "late": 0.15,
+        "twin": 0.125
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.225,
+        "late": 0.15,
+        "twin": 0.125
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.0,
+        "early": 0.15,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.15,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.775,
+        "late": 0.0,
+        "twin": 0.725
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.775,
+        "late": 0.0,
+        "twin": 0.725
+       }
+      },
+      "sd": 0.0019792880383230275,
+      "shape": "BOUNCE",
+      "snr": 5.0
+     },
+     "BOUNCE/N20/SNR1.7": {
+      "c0_true": 0.0029504525158204373,
+      "k_star": 6.1459919128952505,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.1,
+        "early": 0.575,
+        "late": 0.275,
+        "twin": 0.4
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.575,
+        "late": 0.275,
+        "twin": 0.4
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.175,
+        "early": 0.4,
+        "late": 0.425,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.025,
+        "early": 0.4,
+        "late": 0.425,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.875,
+        "late": 0.1,
+        "twin": 0.875
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.875,
+        "late": 0.1,
+        "twin": 0.875
+       }
+      },
+      "sd": 0.002340229035729959,
+      "shape": "BOUNCE",
+      "snr": 1.7
+     },
+     "BOUNCE/N20/SNR2.5": {
+      "c0_true": 0.0029504525158204373,
+      "k_star": 6.1459919128952505,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.575,
+        "late": 0.175,
+        "twin": 0.45
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.575,
+        "late": 0.175,
+        "twin": 0.45
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.15,
+        "early": 0.375,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.375,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.925,
+        "late": 0.0,
+        "twin": 0.85
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.925,
+        "late": 0.0,
+        "twin": 0.85
+       }
+      },
+      "sd": 0.0015913557442963724,
+      "shape": "BOUNCE",
+      "snr": 2.5
+     },
+     "BOUNCE/N20/SNR5.0": {
+      "c0_true": 0.0029504525158204373,
+      "k_star": 6.1459919128952505,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.175,
+        "late": 0.225,
+        "twin": 0.15
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.175,
+        "late": 0.225,
+        "twin": 0.15
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.225,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.225,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.025,
+        "twin": 0.9
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.025,
+        "twin": 0.9
+       }
+      },
+      "sd": 0.0007956778721481862,
+      "shape": "BOUNCE",
+      "snr": 5.0
+     },
+     "BOUNCE/N260/SNR1.7": {
+      "c0_true": 0.0028718558139615657,
+      "k_star": 6.01283182198967,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.1,
+        "early": 0.55,
+        "late": 0.275,
+        "twin": 0.4
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.55,
+        "late": 0.275,
+        "twin": 0.4
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.2,
+        "early": 0.375,
+        "late": 0.35,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.025,
+        "early": 0.375,
+        "late": 0.35,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.025,
+        "twin": 0.875
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.025,
+        "twin": 0.875
+       }
+      },
+      "sd": 0.008213041961652116,
+      "shape": "BOUNCE",
+      "snr": 1.7
+     },
+     "BOUNCE/N260/SNR2.5": {
+      "c0_true": 0.0028718558139615657,
+      "k_star": 6.01283182198967,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.1,
+        "early": 0.55,
+        "late": 0.325,
+        "twin": 0.4
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.55,
+        "late": 0.325,
+        "twin": 0.4
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.175,
+        "early": 0.275,
+        "late": 0.475,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.275,
+        "late": 0.475,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.85,
+        "late": 0.05,
+        "twin": 0.8
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.85,
+        "late": 0.05,
+        "twin": 0.8
+       }
+      },
+      "sd": 0.00558486853392344,
+      "shape": "BOUNCE",
+      "snr": 2.5
+     },
+     "BOUNCE/N260/SNR5.0": {
+      "c0_true": 0.0028718558139615657,
+      "k_star": 6.01283182198967,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.025,
+        "early": 0.35,
+        "late": 0.225,
+        "twin": 0.325
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.35,
+        "late": 0.225,
+        "twin": 0.325
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.025,
+        "early": 0.2,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.2,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.675,
+        "late": 0.025,
+        "twin": 0.625
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.675,
+        "late": 0.025,
+        "twin": 0.625
+       }
+      },
+      "sd": 0.00279243426696172,
+      "shape": "BOUNCE",
+      "snr": 5.0
+     },
+     "BOUNCE/N60/SNR1.7": {
+      "c0_true": 0.002894578169796266,
+      "k_star": 6.052066506099637,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.2,
+        "early": 0.55,
+        "late": 0.325,
+        "twin": 0.425
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.55,
+        "late": 0.325,
+        "twin": 0.425
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.3,
+        "early": 0.375,
+        "late": 0.475,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.025,
+        "early": 0.35,
+        "late": 0.5,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.875,
+        "late": 0.125,
+        "twin": 0.8
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.875,
+        "late": 0.125,
+        "twin": 0.8
+       }
+      },
+      "sd": 0.003976634204081272,
+      "shape": "BOUNCE",
+      "snr": 1.7
+     },
+     "BOUNCE/N60/SNR2.5": {
+      "c0_true": 0.002894578169796266,
+      "k_star": 6.052066506099637,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.1,
+        "early": 0.3,
+        "late": 0.425,
+        "twin": 0.25
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.3,
+        "late": 0.425,
+        "twin": 0.25
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.15,
+        "early": 0.125,
+        "late": 0.5,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.125,
+        "late": 0.5,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.85,
+        "late": 0.05,
+        "twin": 0.8
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.85,
+        "late": 0.05,
+        "twin": 0.8
+       }
+      },
+      "sd": 0.002704111258775264,
+      "shape": "BOUNCE",
+      "snr": 2.5
+     },
+     "BOUNCE/N60/SNR5.0": {
+      "c0_true": 0.002894578169796266,
+      "k_star": 6.052066506099637,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.425,
+        "late": 0.175,
+        "twin": 0.35
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.425,
+        "late": 0.175,
+        "twin": 0.35
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.0,
+        "early": 0.3,
+        "late": 0.175,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.3,
+        "late": 0.175,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.875,
+        "late": 0.0,
+        "twin": 0.875
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.875,
+        "late": 0.0,
+        "twin": 0.875
+       }
+      },
+      "sd": 0.001352055629387632,
+      "shape": "BOUNCE",
+      "snr": 5.0
+     },
+     "FAST/N130/SNR1.7": {
+      "c0_true": 0.007105353756815203,
+      "k_star": 1.592610538155844,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.15,
+        "early": 0.35,
+        "late": 0.5,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.35,
+        "late": 0.5,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.25,
+        "early": 0.35,
+        "late": 0.525,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.05,
+        "early": 0.325,
+        "late": 0.55,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.5,
+        "late": 0.125,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.5,
+        "late": 0.125,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.014368522664995952,
+      "shape": "FAST",
+      "snr": 1.7
+     },
+     "FAST/N130/SNR2.5": {
+      "c0_true": 0.007105353756815203,
+      "k_star": 1.592610538155844,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.075,
+        "early": 0.15,
+        "late": 0.45,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.15,
+        "late": 0.45,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.25,
+        "early": 0.1,
+        "late": 0.525,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.125,
+        "early": 0.1,
+        "late": 0.55,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.4,
+        "late": 0.075,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.4,
+        "late": 0.075,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.009770595412197247,
+      "shape": "FAST",
+      "snr": 2.5
+     },
+     "FAST/N130/SNR5.0": {
+      "c0_true": 0.007105353756815203,
+      "k_star": 1.592610538155844,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.15,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.15,
+        "late": 0.0,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.004885297706098623,
+      "shape": "FAST",
+      "snr": 5.0
+     },
+     "FAST/N20/SNR1.7": {
+      "c0_true": 0.007282897233562344,
+      "k_star": 1.626920073246058,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.125,
+        "early": 0.25,
+        "late": 0.425,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.25,
+        "late": 0.425,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.225,
+        "early": 0.25,
+        "late": 0.425,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.025,
+        "early": 0.2,
+        "late": 0.475,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.1,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.1,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.005776621544943128,
+      "shape": "FAST",
+      "snr": 1.7
+     },
+     "FAST/N20/SNR2.5": {
+      "c0_true": 0.007282897233562344,
+      "k_star": 1.626920073246058,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.15,
+        "late": 0.3,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.15,
+        "late": 0.3,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.075,
+        "early": 0.15,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.05,
+        "early": 0.15,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.575,
+        "late": 0.075,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.575,
+        "late": 0.075,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.003928102650561327,
+      "shape": "FAST",
+      "snr": 2.5
+     },
+     "FAST/N20/SNR5.0": {
+      "c0_true": 0.007282897233562344,
+      "k_star": 1.626920073246058,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.025,
+        "early": 0.0,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.0,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.25,
+        "late": 0.025,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.25,
+        "late": 0.025,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.0019640513252806636,
+      "shape": "FAST",
+      "snr": 5.0
+     },
+     "FAST/N260/SNR1.7": {
+      "c0_true": 0.007088292313789037,
+      "k_star": 1.5892229669248654,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.25,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.25,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.1,
+        "early": 0.25,
+        "late": 0.425,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.05,
+        "early": 0.25,
+        "late": 0.425,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.625,
+        "late": 0.1,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.625,
+        "late": 0.1,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.02027136666353008,
+      "shape": "FAST",
+      "snr": 1.7
+     },
+     "FAST/N260/SNR2.5": {
+      "c0_true": 0.007088292313789037,
+      "k_star": 1.5892229669248654,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.025,
+        "early": 0.075,
+        "late": 0.35,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.075,
+        "late": 0.35,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.1,
+        "early": 0.075,
+        "late": 0.425,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.05,
+        "early": 0.075,
+        "late": 0.45,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.55,
+        "late": 0.075,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.55,
+        "late": 0.075,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.013784529331200456,
+      "shape": "FAST",
+      "snr": 2.5
+     },
+     "FAST/N260/SNR5.0": {
+      "c0_true": 0.007088292313789037,
+      "k_star": 1.5892229669248654,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.15,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.3,
+        "late": 0.05,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.3,
+        "late": 0.05,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.006892264665600228,
+      "shape": "FAST",
+      "snr": 5.0
+     },
+     "FAST/N60/SNR1.7": {
+      "c0_true": 0.007144542540064138,
+      "k_star": 1.6003302599236007,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.075,
+        "early": 0.225,
+        "late": 0.425,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.225,
+        "late": 0.425,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.275,
+        "early": 0.225,
+        "late": 0.575,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.175,
+        "early": 0.225,
+        "late": 0.6,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.1,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.1,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.009815327336394737,
+      "shape": "FAST",
+      "snr": 1.7
+     },
+     "FAST/N60/SNR2.5": {
+      "c0_true": 0.007144542540064138,
+      "k_star": 1.6003302599236007,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.075,
+        "early": 0.15,
+        "late": 0.425,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.15,
+        "late": 0.425,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.125,
+        "early": 0.15,
+        "late": 0.45,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.075,
+        "early": 0.15,
+        "late": 0.475,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.45,
+        "late": 0.05,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.45,
+        "late": 0.05,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.00667442258874842,
+      "shape": "FAST",
+      "snr": 2.5
+     },
+     "FAST/N60/SNR5.0": {
+      "c0_true": 0.007144542540064138,
+      "k_star": 1.6003302599236007,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.05,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.05,
+        "early": 0.05,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.05,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.325,
+        "late": 0.1,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.325,
+        "late": 0.1,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.00333721129437421,
+      "shape": "FAST",
+      "snr": 5.0
+     },
+     "MID/N130/SNR1.7": {
+      "c0_true": 0.007670556328744507,
+      "k_star": 5.025347892987738,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.15,
+        "early": 0.525,
+        "late": 0.3,
+        "twin": 0.275
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.525,
+        "late": 0.3,
+        "twin": 0.275
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.25,
+        "early": 0.4,
+        "late": 0.425,
+        "twin": 0.2
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.075,
+        "early": 0.375,
+        "late": 0.475,
+        "twin": 0.175
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.025,
+        "twin": 0.625
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.025,
+        "twin": 0.625
+       }
+      },
+      "sd": 0.015511481375150349,
+      "shape": "MID",
+      "snr": 1.7
+     },
+     "MID/N130/SNR2.5": {
+      "c0_true": 0.007670556328744507,
+      "k_star": 5.025347892987738,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.525,
+        "late": 0.3,
+        "twin": 0.025
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.525,
+        "late": 0.3,
+        "twin": 0.025
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.125,
+        "early": 0.525,
+        "late": 0.325,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.15,
+        "early": 0.45,
+        "late": 0.45,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.825,
+        "late": 0.05,
+        "twin": 0.425
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.825,
+        "late": 0.05,
+        "twin": 0.425
+       }
+      },
+      "sd": 0.010547807335102237,
+      "shape": "MID",
+      "snr": 2.5
+     },
+     "MID/N130/SNR5.0": {
+      "c0_true": 0.007670556328744507,
+      "k_star": 5.025347892987738,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.075,
+        "early": 0.425,
+        "late": 0.325,
+        "twin": 0.05
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.425,
+        "late": 0.325,
+        "twin": 0.05
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.1,
+        "early": 0.425,
+        "late": 0.35,
+        "twin": 0.05
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.025,
+        "early": 0.425,
+        "late": 0.35,
+        "twin": 0.05
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.75,
+        "late": 0.025,
+        "twin": 0.15
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.75,
+        "late": 0.025,
+        "twin": 0.15
+       }
+      },
+      "sd": 0.0052739036675511185,
+      "shape": "MID",
+      "snr": 5.0
+     },
+     "MID/N20/SNR1.7": {
+      "c0_true": 0.007862040506902588,
+      "k_star": 5.146518539942034,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.225,
+        "early": 0.5,
+        "late": 0.425,
+        "twin": 0.175
+       },
+       "first_point_crossing@20": {
+        "cens": 0.05,
+        "early": 0.5,
+        "late": 0.425,
+        "twin": 0.175
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.325,
+        "early": 0.425,
+        "late": 0.5,
+        "twin": 0.15
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.275,
+        "early": 0.4,
+        "late": 0.55,
+        "twin": 0.15
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.85,
+        "late": 0.05,
+        "twin": 0.6
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.85,
+        "late": 0.05,
+        "twin": 0.6
+       }
+      },
+      "sd": 0.006235984268746074,
+      "shape": "MID",
+      "snr": 1.7
+     },
+     "MID/N20/SNR2.5": {
+      "c0_true": 0.007862040506902588,
+      "k_star": 5.146518539942034,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.15,
+        "early": 0.375,
+        "late": 0.425,
+        "twin": 0.05
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.375,
+        "late": 0.425,
+        "twin": 0.05
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.225,
+        "early": 0.35,
+        "late": 0.5,
+        "twin": 0.05
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.175,
+        "early": 0.3,
+        "late": 0.55,
+        "twin": 0.05
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.825,
+        "late": 0.1,
+        "twin": 0.45
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.825,
+        "late": 0.1,
+        "twin": 0.45
+       }
+      },
+      "sd": 0.004240469302747331,
+      "shape": "MID",
+      "snr": 2.5
+     },
+     "MID/N20/SNR5.0": {
+      "c0_true": 0.007862040506902588,
+      "k_star": 5.146518539942034,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.075,
+        "early": 0.3,
+        "late": 0.35,
+        "twin": 0.025
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.3,
+        "late": 0.35,
+        "twin": 0.025
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.1,
+        "early": 0.275,
+        "late": 0.4,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.025,
+        "early": 0.275,
+        "late": 0.4,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.05,
+        "twin": 0.15
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.05,
+        "twin": 0.15
+       }
+      },
+      "sd": 0.0021202346513736654,
+      "shape": "MID",
+      "snr": 5.0
+     },
+     "MID/N260/SNR1.7": {
+      "c0_true": 0.007652153834716145,
+      "k_star": 5.013384016496159,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.15,
+        "early": 0.575,
+        "late": 0.3,
+        "twin": 0.225
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.575,
+        "late": 0.3,
+        "twin": 0.225
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.15,
+        "early": 0.5,
+        "late": 0.325,
+        "twin": 0.175
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.1,
+        "early": 0.45,
+        "late": 0.4,
+        "twin": 0.15
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.025,
+        "twin": 0.65
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.025,
+        "twin": 0.65
+       }
+      },
+      "sd": 0.02188391918424563,
+      "shape": "MID",
+      "snr": 1.7
+     },
+     "MID/N260/SNR2.5": {
+      "c0_true": 0.007652153834716145,
+      "k_star": 5.013384016496159,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.15,
+        "early": 0.525,
+        "late": 0.3,
+        "twin": 0.2
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.525,
+        "late": 0.3,
+        "twin": 0.2
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.225,
+        "early": 0.5,
+        "late": 0.35,
+        "twin": 0.175
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.125,
+        "early": 0.45,
+        "late": 0.425,
+        "twin": 0.175
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.85,
+        "late": 0.1,
+        "twin": 0.525
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.85,
+        "late": 0.1,
+        "twin": 0.525
+       }
+      },
+      "sd": 0.014881065045287028,
+      "shape": "MID",
+      "snr": 2.5
+     },
+     "MID/N260/SNR5.0": {
+      "c0_true": 0.007652153834716145,
+      "k_star": 5.013384016496159,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.05,
+        "early": 0.35,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.0,
+        "early": 0.35,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.05,
+        "early": 0.35,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.0,
+        "early": 0.35,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.075,
+        "twin": 0.075
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.075,
+        "twin": 0.075
+       }
+      },
+      "sd": 0.007440532522643514,
+      "shape": "MID",
+      "snr": 5.0
+     },
+     "MID/N60/SNR1.7": {
+      "c0_true": 0.007712824514534955,
+      "k_star": 5.0526115986980455,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.075,
+        "early": 0.55,
+        "late": 0.325,
+        "twin": 0.325
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.55,
+        "late": 0.325,
+        "twin": 0.325
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.175,
+        "early": 0.45,
+        "late": 0.4,
+        "twin": 0.25
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.075,
+        "early": 0.4,
+        "late": 0.475,
+        "twin": 0.225
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.95,
+        "late": 0.05,
+        "twin": 0.575
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.95,
+        "late": 0.05,
+        "twin": 0.575
+       }
+      },
+      "sd": 0.01059604542541513,
+      "shape": "MID",
+      "snr": 1.7
+     },
+     "MID/N60/SNR2.5": {
+      "c0_true": 0.007712824514534955,
+      "k_star": 5.0526115986980455,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.175,
+        "early": 0.425,
+        "late": 0.45,
+        "twin": 0.075
+       },
+       "first_point_crossing@20": {
+        "cens": 0.05,
+        "early": 0.425,
+        "late": 0.45,
+        "twin": 0.075
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.225,
+        "early": 0.375,
+        "late": 0.475,
+        "twin": 0.075
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.175,
+        "early": 0.35,
+        "late": 0.525,
+        "twin": 0.075
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.05,
+        "early": 0.775,
+        "late": 0.125,
+        "twin": 0.35
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.775,
+        "late": 0.125,
+        "twin": 0.35
+       }
+      },
+      "sd": 0.007205310889282288,
+      "shape": "MID",
+      "snr": 2.5
+     },
+     "MID/N60/SNR5.0": {
+      "c0_true": 0.007712824514534955,
+      "k_star": 5.0526115986980455,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.15,
+        "early": 0.475,
+        "late": 0.325,
+        "twin": 0.025
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.475,
+        "late": 0.325,
+        "twin": 0.025
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.15,
+        "early": 0.45,
+        "late": 0.35,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.025,
+        "early": 0.45,
+        "late": 0.35,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.725,
+        "late": 0.15,
+        "twin": 0.15
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.725,
+        "late": 0.15,
+        "twin": 0.15
+       }
+      },
+      "sd": 0.003602655444641144,
+      "shape": "MID",
+      "snr": 5.0
+     },
+     "NONE/N130/SNR1.7": {
+      "c0_true": 0.012834402702588404,
+      "k_star": null,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.5,
+        "early": 0.5,
+        "late": 0.0,
+        "twin": 0.125
+       },
+       "first_point_crossing@20": {
+        "cens": 0.275,
+        "early": 0.725,
+        "late": 0.0,
+        "twin": 0.125
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.6,
+        "early": 0.4,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.6,
+        "early": 0.375,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.125,
+        "early": 0.825,
+        "late": 0.0,
+        "twin": 0.525
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.025,
+        "early": 0.975,
+        "late": 0.0,
+        "twin": 0.525
+       }
+      },
+      "sd": 0.02595386696221084,
+      "shape": "NONE",
+      "snr": 1.7
+     },
+     "NONE/N130/SNR2.5": {
+      "c0_true": 0.012834402702588404,
+      "k_star": null,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.775,
+        "early": 0.225,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "first_point_crossing@20": {
+        "cens": 0.45,
+        "early": 0.525,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.9,
+        "early": 0.1,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.775,
+        "early": 0.2,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.425,
+        "early": 0.475,
+        "late": 0.0,
+        "twin": 0.075
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.1,
+        "early": 0.9,
+        "late": 0.0,
+        "twin": 0.075
+       }
+      },
+      "sd": 0.01764862953430337,
+      "shape": "NONE",
+      "snr": 2.5
+     },
+     "NONE/N130/SNR5.0": {
+      "c0_true": 0.012834402702588404,
+      "k_star": null,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.95,
+        "early": 0.05,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.875,
+        "early": 0.1,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.975,
+        "early": 0.025,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.95,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.85,
+        "early": 0.125,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.575,
+        "early": 0.35,
+        "late": 0.0,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.008824314767151686,
+      "shape": "NONE",
+      "snr": 5.0
+     },
+     "NONE/N20/SNR1.7": {
+      "c0_true": 0.012958298998625434,
+      "k_star": null,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.65,
+        "early": 0.325,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "first_point_crossing@20": {
+        "cens": 0.325,
+        "early": 0.675,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.7,
+        "early": 0.275,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.65,
+        "early": 0.35,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.925,
+        "late": 0.0,
+        "twin": 0.35
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 1.0,
+        "late": 0.0,
+        "twin": 0.35
+       }
+      },
+      "sd": 0.010278215767800983,
+      "shape": "NONE",
+      "snr": 1.7
+     },
+     "NONE/N20/SNR2.5": {
+      "c0_true": 0.012958298998625434,
+      "k_star": null,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.775,
+        "early": 0.2,
+        "late": 0.0,
+        "twin": 0.075
+       },
+       "first_point_crossing@20": {
+        "cens": 0.55,
+        "early": 0.425,
+        "late": 0.0,
+        "twin": 0.075
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.875,
+        "early": 0.1,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.775,
+        "early": 0.2,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.425,
+        "early": 0.525,
+        "late": 0.0,
+        "twin": 0.225
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.125,
+        "early": 0.85,
+        "late": 0.0,
+        "twin": 0.225
+       }
+      },
+      "sd": 0.006989186722104668,
+      "shape": "NONE",
+      "snr": 2.5
+     },
+     "NONE/N20/SNR5.0": {
+      "c0_true": 0.012958298998625434,
+      "k_star": null,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.95,
+        "early": 0.05,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.875,
+        "early": 0.125,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.975,
+        "early": 0.025,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 1.0,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.75,
+        "early": 0.2,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.5,
+        "early": 0.5,
+        "late": 0.0,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.003494593361052334,
+      "shape": "NONE",
+      "snr": 5.0
+     },
+     "NONE/N260/SNR1.7": {
+      "c0_true": 0.012820997510123772,
+      "k_star": null,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.4,
+        "early": 0.575,
+        "late": 0.0,
+        "twin": 0.2
+       },
+       "first_point_crossing@20": {
+        "cens": 0.25,
+        "early": 0.75,
+        "late": 0.0,
+        "twin": 0.2
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.575,
+        "early": 0.4,
+        "late": 0.0,
+        "twin": 0.075
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.575,
+        "early": 0.375,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.125,
+        "early": 0.85,
+        "late": 0.0,
+        "twin": 0.45
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.075,
+        "early": 0.925,
+        "late": 0.0,
+        "twin": 0.45
+       }
+      },
+      "sd": 0.03666597397716468,
+      "shape": "NONE",
+      "snr": 1.7
+     },
+     "NONE/N260/SNR2.5": {
+      "c0_true": 0.012820997510123772,
+      "k_star": null,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.775,
+        "early": 0.225,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.5,
+        "early": 0.5,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.825,
+        "early": 0.175,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.725,
+        "early": 0.25,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.375,
+        "early": 0.625,
+        "late": 0.0,
+        "twin": 0.175
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.1,
+        "early": 0.9,
+        "late": 0.0,
+        "twin": 0.175
+       }
+      },
+      "sd": 0.024932862304471982,
+      "shape": "NONE",
+      "snr": 2.5
+     },
+     "NONE/N260/SNR5.0": {
+      "c0_true": 0.012820997510123772,
+      "k_star": null,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 1.0,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.9,
+        "early": 0.1,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 1.0,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.925,
+        "early": 0.075,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.775,
+        "early": 0.175,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.525,
+        "early": 0.475,
+        "late": 0.0,
+        "twin": 0.025
+       }
+      },
+      "sd": 0.012466431152235991,
+      "shape": "NONE",
+      "snr": 5.0
+     },
+     "NONE/N60/SNR1.7": {
+      "c0_true": 0.012864236893757108,
+      "k_star": null,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.525,
+        "early": 0.425,
+        "late": 0.0,
+        "twin": 0.15
+       },
+       "first_point_crossing@20": {
+        "cens": 0.3,
+        "early": 0.675,
+        "late": 0.0,
+        "twin": 0.15
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.7,
+        "early": 0.25,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.575,
+        "early": 0.35,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.075,
+        "early": 0.875,
+        "late": 0.0,
+        "twin": 0.65
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 1.0,
+        "late": 0.0,
+        "twin": 0.65
+       }
+      },
+      "sd": 0.017673167363353448,
+      "shape": "NONE",
+      "snr": 1.7
+     },
+     "NONE/N60/SNR2.5": {
+      "c0_true": 0.012864236893757108,
+      "k_star": null,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.75,
+        "early": 0.225,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.525,
+        "early": 0.45,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.875,
+        "early": 0.1,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.775,
+        "early": 0.175,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.325,
+        "early": 0.65,
+        "late": 0.0,
+        "twin": 0.225
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.1,
+        "early": 0.875,
+        "late": 0.0,
+        "twin": 0.225
+       }
+      },
+      "sd": 0.012017753807080343,
+      "shape": "NONE",
+      "snr": 2.5
+     },
+     "NONE/N60/SNR5.0": {
+      "c0_true": 0.012864236893757108,
+      "k_star": null,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 1.0,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.975,
+        "early": 0.025,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 1.0,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 1.0,
+        "early": 0.0,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.825,
+        "early": 0.15,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.525,
+        "early": 0.45,
+        "late": 0.0,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.006008876903540171,
+      "shape": "NONE",
+      "snr": 5.0
+     },
+     "SLOW/N130/SNR1.7": {
+      "c0_true": 0.009102061858320295,
+      "k_star": 12.04825367647101,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.375,
+        "early": 0.575,
+        "late": 0.0,
+        "twin": 0.15
+       },
+       "first_point_crossing@20": {
+        "cens": 0.1,
+        "early": 0.65,
+        "late": 0.3,
+        "twin": 0.15
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.475,
+        "early": 0.45,
+        "late": 0.0,
+        "twin": 0.075
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.275,
+        "early": 0.425,
+        "late": 0.55,
+        "twin": 0.075
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.075,
+        "early": 0.925,
+        "late": 0.0,
+        "twin": 0.45
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.925,
+        "late": 0.05,
+        "twin": 0.45
+       }
+      },
+      "sd": 0.018406287228700996,
+      "shape": "SLOW",
+      "snr": 1.7
+     },
+     "SLOW/N130/SNR2.5": {
+      "c0_true": 0.009102061858320295,
+      "k_star": 12.04825367647101,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.375,
+        "early": 0.525,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.65,
+        "late": 0.2,
+        "twin": 0.05
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.425,
+        "early": 0.45,
+        "late": 0.0,
+        "twin": 0.05
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.125,
+        "early": 0.5,
+        "late": 0.3,
+        "twin": 0.05
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.05,
+        "early": 0.925,
+        "late": 0.0,
+        "twin": 0.325
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.0,
+        "twin": 0.325
+       }
+      },
+      "sd": 0.012516275315516677,
+      "shape": "SLOW",
+      "snr": 2.5
+     },
+     "SLOW/N130/SNR5.0": {
+      "c0_true": 0.009102061858320295,
+      "k_star": 12.04825367647101,
+      "n": 130,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.575,
+        "early": 0.325,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.075,
+        "early": 0.575,
+        "late": 0.25,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.65,
+        "early": 0.25,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.15,
+        "early": 0.4,
+        "late": 0.45,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.15,
+        "early": 0.775,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.875,
+        "late": 0.025,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.006258137657758339,
+      "shape": "SLOW",
+      "snr": 5.0
+     },
+     "SLOW/N20/SNR1.7": {
+      "c0_true": 0.009320435088608794,
+      "k_star": 12.290858725762252,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.325,
+        "early": 0.65,
+        "late": 0.0,
+        "twin": 0.3
+       },
+       "first_point_crossing@20": {
+        "cens": 0.075,
+        "early": 0.75,
+        "late": 0.175,
+        "twin": 0.3
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.4,
+        "early": 0.55,
+        "late": 0.0,
+        "twin": 0.25
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.275,
+        "early": 0.55,
+        "late": 0.375,
+        "twin": 0.2
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.975,
+        "late": 0.0,
+        "twin": 0.675
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.025,
+        "twin": 0.675
+       }
+      },
+      "sd": 0.0073927482998089695,
+      "shape": "SLOW",
+      "snr": 1.7
+     },
+     "SLOW/N20/SNR2.5": {
+      "c0_true": 0.009320435088608794,
+      "k_star": 12.290858725762252,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.3,
+        "early": 0.65,
+        "late": 0.0,
+        "twin": 0.1
+       },
+       "first_point_crossing@20": {
+        "cens": 0.075,
+        "early": 0.75,
+        "late": 0.15,
+        "twin": 0.1
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.475,
+        "early": 0.45,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.25,
+        "early": 0.475,
+        "late": 0.425,
+        "twin": 0.025
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.05,
+        "early": 0.925,
+        "late": 0.0,
+        "twin": 0.3
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.0,
+        "twin": 0.3
+       }
+      },
+      "sd": 0.0050270688438701,
+      "shape": "SLOW",
+      "snr": 2.5
+     },
+     "SLOW/N20/SNR5.0": {
+      "c0_true": 0.009320435088608794,
+      "k_star": 12.290858725762252,
+      "n": 20,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.575,
+        "early": 0.35,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.575,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.625,
+        "early": 0.3,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.025,
+        "early": 0.525,
+        "late": 0.325,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.15,
+        "early": 0.75,
+        "late": 0.0,
+        "twin": 0.025
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.875,
+        "late": 0.025,
+        "twin": 0.025
+       }
+      },
+      "sd": 0.00251353442193505,
+      "shape": "SLOW",
+      "snr": 5.0
+     },
+     "SLOW/N260/SNR1.7": {
+      "c0_true": 0.009081007754962345,
+      "k_star": 12.02429993057197,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.375,
+        "early": 0.6,
+        "late": 0.0,
+        "twin": 0.175
+       },
+       "first_point_crossing@20": {
+        "cens": 0.125,
+        "early": 0.65,
+        "late": 0.275,
+        "twin": 0.175
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.6,
+        "early": 0.375,
+        "late": 0.0,
+        "twin": 0.1
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.25,
+        "early": 0.325,
+        "late": 0.575,
+        "twin": 0.05
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.95,
+        "late": 0.0,
+        "twin": 0.4
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.025,
+        "twin": 0.4
+       }
+      },
+      "sd": 0.025970209710045062,
+      "shape": "SLOW",
+      "snr": 1.7
+     },
+     "SLOW/N260/SNR2.5": {
+      "c0_true": 0.009081007754962345,
+      "k_star": 12.02429993057197,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.375,
+        "early": 0.575,
+        "late": 0.0,
+        "twin": 0.15
+       },
+       "first_point_crossing@20": {
+        "cens": 0.075,
+        "early": 0.725,
+        "late": 0.225,
+        "twin": 0.15
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.475,
+        "early": 0.475,
+        "late": 0.0,
+        "twin": 0.1
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.2,
+        "early": 0.475,
+        "late": 0.4,
+        "twin": 0.075
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.05,
+        "early": 0.875,
+        "late": 0.0,
+        "twin": 0.3
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.95,
+        "late": 0.025,
+        "twin": 0.3
+       }
+      },
+      "sd": 0.017659742602830642,
+      "shape": "SLOW",
+      "snr": 2.5
+     },
+     "SLOW/N260/SNR5.0": {
+      "c0_true": 0.009081007754962345,
+      "k_star": 12.02429993057197,
+      "n": 260,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.525,
+        "early": 0.35,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.05,
+        "early": 0.525,
+        "late": 0.275,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.6,
+        "early": 0.275,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.125,
+        "early": 0.375,
+        "late": 0.35,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.125,
+        "early": 0.725,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.9,
+        "late": 0.05,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.008829871301415321,
+      "shape": "SLOW",
+      "snr": 5.0
+     },
+     "SLOW/N60/SNR1.7": {
+      "c0_true": 0.009150377421007569,
+      "k_star": 12.10284035259592,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.4,
+        "early": 0.525,
+        "late": 0.0,
+        "twin": 0.075
+       },
+       "first_point_crossing@20": {
+        "cens": 0.125,
+        "early": 0.625,
+        "late": 0.2,
+        "twin": 0.075
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.525,
+        "early": 0.4,
+        "late": 0.0,
+        "twin": 0.075
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.275,
+        "early": 0.45,
+        "late": 0.375,
+        "twin": 0.075
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.05,
+        "early": 0.95,
+        "late": 0.0,
+        "twin": 0.475
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.95,
+        "late": 0.025,
+        "twin": 0.475
+       }
+      },
+      "sd": 0.012570986754589116,
+      "shape": "SLOW",
+      "snr": 1.7
+     },
+     "SLOW/N60/SNR2.5": {
+      "c0_true": 0.009150377421007569,
+      "k_star": 12.10284035259592,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.425,
+        "early": 0.55,
+        "late": 0.0,
+        "twin": 0.1
+       },
+       "first_point_crossing@20": {
+        "cens": 0.175,
+        "early": 0.625,
+        "late": 0.325,
+        "twin": 0.1
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.55,
+        "early": 0.4,
+        "late": 0.0,
+        "twin": 0.1
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.325,
+        "early": 0.4,
+        "late": 0.55,
+        "twin": 0.075
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.025,
+        "early": 0.95,
+        "late": 0.0,
+        "twin": 0.325
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.975,
+        "late": 0.025,
+        "twin": 0.325
+       }
+      },
+      "sd": 0.008548270993120598,
+      "shape": "SLOW",
+      "snr": 2.5
+     },
+     "SLOW/N60/SNR5.0": {
+      "c0_true": 0.009150377421007569,
+      "k_star": 12.10284035259592,
+      "n": 60,
+      "rates": {
+       "first_point_crossing@10": {
+        "cens": 0.475,
+        "early": 0.4,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "first_point_crossing@20": {
+        "cens": 0.025,
+        "early": 0.6,
+        "late": 0.225,
+        "twin": 0.0
+       },
+       "isotonic_crossing@10": {
+        "cens": 0.525,
+        "early": 0.35,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "isotonic_crossing@20": {
+        "cens": 0.075,
+        "early": 0.4,
+        "late": 0.375,
+        "twin": 0.0
+       },
+       "lower_band_crossing@10": {
+        "cens": 0.125,
+        "early": 0.85,
+        "late": 0.0,
+        "twin": 0.0
+       },
+       "lower_band_crossing@20": {
+        "cens": 0.0,
+        "early": 0.95,
+        "late": 0.0,
+        "twin": 0.0
+       }
+      },
+      "sd": 0.004274135496560299,
+      "shape": "SLOW",
+      "snr": 5.0
+     }
+    }
+   },
+   "verdicts": {
+    "F-a": {
+     "fires": true,
+     "worlds": [
+      [
+       "FAST",
+       60,
+       1.7
+      ],
+      [
+       "FAST",
+       130,
+       2.5
+      ],
+      [
+       "FAST",
+       260,
+       2.5
+      ],
+      [
+       "MID",
+       20,
+       1.7
+      ],
+      [
+       "MID",
+       20,
+       2.5
+      ],
+      [
+       "MID",
+       60,
+       1.7
+      ],
+      [
+       "MID",
+       130,
+       1.7
+      ],
+      [
+       "MID",
+       130,
+       2.5
+      ],
+      [
+       "MID",
+       260,
+       1.7
+      ],
+      [
+       "MID",
+       260,
+       2.5
+      ],
+      [
+       "SLOW",
+       20,
+       1.7
+      ],
+      [
+       "SLOW",
+       20,
+       2.5
+      ],
+      [
+       "SLOW",
+       60,
+       1.7
+      ],
+      [
+       "SLOW",
+       60,
+       2.5
+      ],
+      [
+       "SLOW",
+       60,
+       5.0
+      ],
+      [
+       "SLOW",
+       130,
+       1.7
+      ],
+      [
+       "SLOW",
+       130,
+       5.0
+      ],
+      [
+       "SLOW",
+       260,
+       1.7
+      ],
+      [
+       "SLOW",
+       260,
+       2.5
+      ],
+      [
+       "BOUNCE",
+       20,
+       1.7
+      ],
+      [
+       "BOUNCE",
+       20,
+       2.5
+      ],
+      [
+       "BOUNCE",
+       60,
+       1.7
+      ],
+      [
+       "BOUNCE",
+       130,
+       1.7
+      ],
+      [
+       "BOUNCE",
+       260,
+       2.5
+      ]
+     ]
+    },
+    "F-b": {
+     "fires": true,
+     "worlds": [
+      [
+       "MID",
+       20,
+       1.7
+      ],
+      [
+       "MID",
+       60,
+       1.7
+      ],
+      [
+       "MID",
+       60,
+       2.5
+      ],
+      [
+       "MID",
+       130,
+       1.7
+      ],
+      [
+       "MID",
+       260,
+       1.7
+      ],
+      [
+       "MID",
+       260,
+       2.5
+      ],
+      [
+       "SLOW",
+       20,
+       1.7
+      ],
+      [
+       "SLOW",
+       60,
+       1.7
+      ],
+      [
+       "SLOW",
+       60,
+       2.5
+      ],
+      [
+       "SLOW",
+       130,
+       1.7
+      ],
+      [
+       "SLOW",
+       260,
+       2.5
+      ]
+     ]
+    },
+    "F-c": {
+     "fires": true,
+     "worlds": [
+      [
+       "FAST",
+       60,
+       1.7
+      ],
+      [
+       "FAST",
+       60,
+       2.5
+      ],
+      [
+       "FAST",
+       130,
+       1.7
+      ],
+      [
+       "FAST",
+       130,
+       2.5
+      ],
+      [
+       "FAST",
+       260,
+       1.7
+      ],
+      [
+       "FAST",
+       260,
+       2.5
+      ],
+      [
+       "MID",
+       60,
+       1.7
+      ],
+      [
+       "MID",
+       60,
+       2.5
+      ],
+      [
+       "MID",
+       130,
+       1.7
+      ],
+      [
+       "MID",
+       130,
+       2.5
+      ],
+      [
+       "MID",
+       260,
+       1.7
+      ],
+      [
+       "MID",
+       260,
+       2.5
+      ],
+      [
+       "SLOW",
+       60,
+       1.7
+      ],
+      [
+       "SLOW",
+       60,
+       2.5
+      ],
+      [
+       "SLOW",
+       60,
+       5.0
+      ],
+      [
+       "SLOW",
+       130,
+       1.7
+      ],
+      [
+       "SLOW",
+       130,
+       5.0
+      ],
+      [
+       "SLOW",
+       260,
+       1.7
+      ],
+      [
+       "SLOW",
+       260,
+       2.5
+      ],
+      [
+       "BOUNCE",
+       60,
+       1.7
+      ],
+      [
+       "BOUNCE",
+       60,
+       2.5
+      ],
+      [
+       "BOUNCE",
+       130,
+       1.7
+      ],
+      [
+       "BOUNCE",
+       260,
+       2.5
+      ]
+     ],
+     "worst_late_n_ge_60": 0.6
+    },
+    "P2": {
+     "fires": true,
+     "worlds": [
+      [
+       "MID",
+       20,
+       1.7
+      ],
+      [
+       "MID",
+       20,
+       2.5
+      ],
+      [
+       "MID",
+       60,
+       1.7
+      ],
+      [
+       "MID",
+       60,
+       2.5
+      ],
+      [
+       "MID",
+       130,
+       2.5
+      ],
+      [
+       "MID",
+       260,
+       1.7
+      ],
+      [
+       "MID",
+       260,
+       2.5
+      ]
+     ]
+    },
+    "P3": {
+     "fires": true,
+     "min_censor_recall": 0.575
+    }
+   }
+  }
+ ],
+ "seeds": [
+  7621,
+  20261120
+ ]
+}

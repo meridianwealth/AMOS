@@ -1,0 +1,84 @@
+{
+ "planted_leg": {
+  "cited_by_kind": {
+   "ambiguous": 219,
+   "bare_code": 205,
+   "bare_missing": 239,
+   "code": 222,
+   "evidence": 203,
+   "root": 228,
+   "root_collision": 202,
+   "root_ignored": 212,
+   "root_untracked": 228,
+   "struck_ambiguous": 214,
+   "struck_missing": 223
+  },
+  "errors": {
+   "false_pass": {},
+   "false_refusal": {}
+  },
+  "total": 0,
+  "worlds": 300
+ },
+ "real_leg": {
+  "conftest_instance": [
+   [
+    879,
+    "EVIDENCE"
+   ],
+   [
+    1079,
+    "EVIDENCE"
+   ],
+   [
+    1163,
+    "EVIDENCE"
+   ],
+   [
+    1190,
+    "EVIDENCE"
+   ],
+   [
+    1229,
+    "EVIDENCE"
+   ]
+  ],
+  "refusals_added": [],
+  "refusals_removed": [
+   [
+    879,
+    "conftest.py",
+    "EVIDENCE",
+    false
+   ],
+   [
+    1079,
+    "conftest.py",
+    "EVIDENCE",
+    false
+   ],
+   [
+    1163,
+    "conftest.py",
+    "EVIDENCE",
+    false
+   ],
+   [
+    1190,
+    "conftest.py",
+    "EVIDENCE",
+    false
+   ],
+   [
+    1229,
+    "conftest.py",
+    "EVIDENCE",
+    false
+   ]
+  ]
+ },
+ "rule": "fixed",
+ "seed": 20261116,
+ "verdict": "GREEN",
+ "verdict_line": "GREEN: rule fixed, 300 worlds, 2395 citations, 0 errors"
+}

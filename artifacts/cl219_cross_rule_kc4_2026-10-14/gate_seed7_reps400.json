@@ -1,0 +1,120 @@
+{
+ "seed": 7,
+ "reps": 400,
+ "plant": null,
+ "sim_resamples": 199,
+ "results": {
+  "I1": {
+   "ok": true,
+   "detail": {
+    "cases": [
+     {
+      "world": "W4",
+      "rule": 0,
+      "design": 1.0,
+      "shipped": 1.0,
+      "equal": true
+     },
+     {
+      "world": "W4",
+      "rule": 1,
+      "design": 1.0,
+      "shipped": 1.0,
+      "equal": true
+     },
+     {
+      "world": "W6",
+      "rule": 0,
+      "design": 0.16080402010050251,
+      "shipped": 0.16080402010050251,
+      "equal": true
+     },
+     {
+      "world": "W6",
+      "rule": 1,
+      "design": 0.8391959798994975,
+      "shipped": 0.8391959798994975,
+      "equal": true
+     },
+     {
+      "world": "W9",
+      "rule": 0,
+      "design": 0.8241206030150754,
+      "shipped": 0.8241206030150754,
+      "equal": true
+     },
+     {
+      "world": "W9",
+      "rule": 1,
+      "design": 1.0,
+      "shipped": 1.0,
+      "equal": true
+     }
+    ],
+    "interior": 3
+   }
+  },
+  "I2": {
+   "ok": true,
+   "detail": {
+    "W3": {
+     "kc4_fwer": 0.07,
+     "se": 0.0128,
+     "holds": true,
+     "power": null
+    },
+    "W6": {
+     "kc4_fwer": 0.0425,
+     "se": 0.0109,
+     "holds": true,
+     "power": 0.21
+    },
+    "W9": {
+     "kc4_fwer": 0.0575,
+     "se": 0.0116,
+     "holds": true,
+     "power": null
+    },
+    "W22": {
+     "kc4_fwer": 0.0475,
+     "se": 0.0109,
+     "holds": true,
+     "power": 0.17
+    }
+   }
+  },
+  "I3": {
+   "ok": true,
+   "detail": {
+    "nothing_across": "NOT_CONSULTED",
+    "moves_final": false,
+    "prior_only_state": "FAILED",
+    "prior_only_level": 0.0125
+   }
+  },
+  "I4": {
+   "ok": true,
+   "detail": {
+    "bad": []
+   }
+  },
+  "I5": {
+   "ok": true,
+   "detail": {
+    "spa_test_s": 19.1,
+    "door_s": 2.2,
+    "T": 1500,
+    "pool": 25,
+    "resamples": 10000
+   }
+  },
+  "I6": {
+   "ok": true,
+   "detail": {
+    "digest": "1b5c8d20e9522876f15c99134e6ee1b698d76f55fcf9c9d39e67af1181dbb2f2",
+    "rerun": "1b5c8d20e9522876f15c99134e6ee1b698d76f55fcf9c9d39e67af1181dbb2f2",
+    "reps": 20
+   }
+  }
+ }
+}

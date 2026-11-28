@@ -1,0 +1,75 @@
+{
+ "id": "LF02",
+ "name": "Strategy anatomy — the parts of a strategy we have not examined",
+ "lens": "Trading — strategy design",
+ "state": "ACTIVE",
+ "why": "The register asks whether strategies pass gates, not what they are made of. Weak components (exit logic, sizing, filters) hide inside passing strategies and inside failing ones.",
+ "prerequisite": "Strategy library + registry (exist).",
+ "trigger": "When a strategy enters the paper pool, fails a gate, or decays.",
+ "criteria_moved": [
+  "S1-3",
+  "S1-4",
+  "S1-1"
+ ],
+ "expected_answer": "Per strategy: mechanism statement, component contribution table, parameter-sensitivity map, decay curve, failure modes, invalidation condition, trades/month.",
+ "acceptance_check": "Each retained component must show positive net contribution out of sample; parameter neighbourhood must not collapse (plateau test).",
+ "stop_rule": "Stop when each paper-pool strategy has a mechanism statement, an ablation table and an invalidation condition.",
+ "spawns_toward": "LF03 lifecycle, LF05 frequency/sample, LF07 simple baselines, LF09 execution realism.",
+ "questions": [
+  {
+   "id": "LF02.01",
+   "role": "Seed (open)",
+   "text": "If we took our best current strategy apart, which component actually produces the result — and which components are carried along without having earned their place?"
+  },
+  {
+   "id": "LF02.02",
+   "role": "Alternate framing",
+   "text": "What is the plainest sentence explaining why someone else loses money when this strategy wins?"
+  },
+  {
+   "id": "LF02.03",
+   "role": "Alternate framing",
+   "text": "If we removed one component at a time (filter, exit rule, regime gate, sizing rule), which removal would we not notice?"
+  },
+  {
+   "id": "LF02.04",
+   "role": "Probe (open)",
+   "text": "What is the economic mechanism (risk premium, behavioural bias, structural flow, liquidity provision), and what market change would end it?"
+  },
+  {
+   "id": "LF02.05",
+   "role": "Probe (open)",
+   "text": "How much of the result comes from exits rather than entries — time stops, profit targets, trailing stops, signal reversal?"
+  },
+  {
+   "id": "LF02.06",
+   "role": "Probe (open)",
+   "text": "How sensitive is the result to each parameter — is performance a plateau or a spike?"
+  },
+  {
+   "id": "LF02.07",
+   "role": "Probe (open)",
+   "text": "What holding period does the signal actually support, and how fast does its information decay after the signal?"
+  },
+  {
+   "id": "LF02.08",
+   "role": "Probe (open)",
+   "text": "How does the strategy behave around gaps, weekends, holidays and illiquid sessions?"
+  },
+  {
+   "id": "LF02.09",
+   "role": "Probe (open)",
+   "text": "What are its known failure modes, and is there a written invalidation condition that would retire it?"
+  },
+  {
+   "id": "LF02.10",
+   "role": "Probe (open)",
+   "text": "How many independent decisions per month does it generate, and does that frequency suit the milestone's sample needs?"
+  },
+  {
+   "id": "LF02.11",
+   "role": "Double-down (converge)",
+   "text": "Component ablation on the paper-pool strategies: entry alone, plus each filter, plus each exit, plus sizing — net of costs. Which components add, which subtract?"
+  }
+ ]
+}

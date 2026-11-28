@@ -1,0 +1,152 @@
+{
+ "group": "stage_A",
+ "count": 8,
+ "questions": [
+  {
+   "id": "CQ-A01",
+   "source": "Part 1",
+   "family": "A Authority & Mission",
+   "text": "What are the effective signed North Star, Mission (and Constitution/protections) — document ID, version/hash, signer, effective date, exact clause and owner — and are they singular and authorised?",
+   "required_answer_form": "Signed clause + version + signer, or UNKNOWN_SOURCE / CONFLICT",
+   "trigger": "MANDATORY_WHEN_CLAIMING_MISSION",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "—",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "6/current successor and preserved source hash?",
+   "part2_variants_merged": 2
+  },
+  {
+   "id": "CQ-A02",
+   "source": "Part 1",
+   "family": "A Authority & Mission",
+   "text": "For any mission revision or conflicting North-Star clauses, what is the effective supersession decision and precedence from the signed authority register?",
+   "required_answer_form": "Version tuple + supersession decision ID",
+   "trigger": "MANDATORY_WHEN_CLAIMING_MISSION",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Current source conflicts and human authority to adjudicate",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-A03",
+   "source": "Part 1",
+   "family": "A Authority & Mission",
+   "text": "What externally observable success metric and horizon does the Mission state, which cross-check detects a false-green milestone proxy, and is there an active drift alarm showing work optimises proxies rather than the Mission?",
+   "required_answer_form": "Outcome definition + proxy cross-check ID + drift alarm state",
+   "trigger": "CONDITIONAL_HIGH_CONSEQUENCE; CONDITIONAL_ON_ACTIVATION",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T04 Timeframe / holding period / signal decay",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "What can be green while outcome is bad",
+   "part2_variants_merged": 2
+  },
+  {
+   "id": "CQ-A04",
+   "source": "Part 1",
+   "family": "A Authority & Mission",
+   "text": "Is the current destination feasible — internally coherent, legal/eligible, economically plausible and achievable with real data, capital, resources and non-compressible evidence clocks — and what is the best feasible comparator route?",
+   "required_answer_form": "FEASIBLE / CONDITIONALLY_FEASIBLE / NOT_ESTIMABLE / CURRENT_ROUTE_NONVIABLE / INFEASIBLE + source",
+   "trigger": "CONDITIONAL_HIGH_CONSEQUENCE",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T03 Universe & instrument selection",
+   "related_lf": null,
+   "part2_extension": "Part 2 (EXEC-009) adds a concrete first-pass cash-feasibility check at actual funded capital (reference script first_pass_cashflow_feasibility.py).",
+   "part2_variant_example": "Q15 | Is first-pass operating cash feasibility plausible at actual fully funded capital?",
+   "part2_variants_merged": 4
+  },
+  {
+   "id": "CQ-A05",
+   "source": "Part 1",
+   "family": "A Authority & Mission",
+   "text": "Does the proposed route or action conflict with an effective protected floor or signed prohibition (market, transaction, data access)?",
+   "required_answer_form": "YES/NO + clause",
+   "trigger": "CONDITIONAL_HIGH_CONSEQUENCE; MANDATORY_WHEN_CLAIMING_MISSION",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-A06",
+   "source": "Part 1",
+   "family": "A Authority & Mission",
+   "text": "For a proposed North Star / Mission change, who is the reserved approver and what is the present approval state?",
+   "required_answer_form": "Approver role + approval state",
+   "trigger": "CONDITIONAL_HIGH_CONSEQUENCE",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-A07",
+   "source": "Part 1",
+   "family": "A Authority & Mission",
+   "text": "For a proposed action, what active authority lease / signed permission envelope permits it, and was it permitted by the actual principal and policy at the time?",
+   "required_answer_form": "Lease ID + permitted action class + audit event, or NONE",
+   "trigger": "MANDATORY_WHEN_CLAIMING_MISSION; MANDATORY_WHEN_EXECUTION",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q19 | Who is empowered to sign which repair, paper step, instrument decision or funded order?",
+   "part2_variants_merged": 4
+  },
+  {
+   "id": "CQ-A08",
+   "source": "Part 1",
+   "family": "A Authority & Mission",
+   "text": "Which decisions are reserved for a human: role, exact action requested, evidence packet, latest-safe-start, deadline, and permitted fallback / safe NO_ACTION if the approver is unavailable? Are emergency and unavailable-person cases tested, and can humans act on a verified solution packet rather than investigate from zero?",
+   "required_answer_form": "Reserved decision record + fallback route",
+   "trigger": "MANDATORY_WHEN_ACCEPTING_MILESTONE; MANDATORY_WHEN_RESERVED",
+   "framing": {
+    "form": "OPEN",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T23 Behavioural / operator override / human factors",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q16 Which human approval is genuinely necessary and which can be leased for R0/R1/R2?",
+   "part2_variants_merged": 2
+  }
+ ]
+}

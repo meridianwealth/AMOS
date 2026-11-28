@@ -1,0 +1,178 @@
+{
+ "group": "stage_L",
+ "count": 10,
+ "questions": [
+  {
+   "id": "CQ-L01",
+   "source": "Part 1",
+   "family": "L Judge, evidence & tests",
+   "text": "Is the independent Judge/oracle actually independent and calibrated — owner, evidence source, access separation, shared data/model/oracle dependencies, detection rate on seeded defects, false-hold rate on seeded valid cases, envelope and expiry?",
+   "required_answer_form": "Independence + calibration receipts",
+   "trigger": "CONDITIONAL_MATERIAL; MANDATORY_FOR_INDEPENDENT_CLAIM",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T06 Prediction / calibration / conviction",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Is the independent reference oracle bitemporally/venue-correct, are its sources independent, and can it detect its own errors? What is the qualified economic scope of LIRT or its successor?",
+   "part2_variants_merged": 5
+  },
+  {
+   "id": "CQ-L02",
+   "source": "Part 1",
+   "family": "L Judge, evidence & tests",
+   "text": "When was each acceptance threshold frozen, and is every later revision approved?",
+   "required_answer_form": "Freeze timestamp + approvals",
+   "trigger": "MANDATORY_FOR_INDEPENDENT_CLAIM",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "O04 Governance / authority / approvals",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-L03",
+   "source": "Part 1",
+   "family": "L Judge, evidence & tests",
+   "text": "What is the elapsed time and proof value of each discretionary review?",
+   "required_answer_form": "Time + value per review",
+   "trigger": "MANDATORY_FOR_INDEPENDENT_CLAIM",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T23 Behavioural / operator override / human factors",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Do not hold a cheap qualified repair pending an unrelated high-cost meta review, unless a protected requirement makes the review mandatory. Background analysis cannot interfere with critical observation windows.",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-L04",
+   "source": "Part 1",
+   "family": "L Judge, evidence & tests",
+   "text": "Is any proposed/existing test a duplicate — identical claim + producer + consumer + frozen data + oracle + scope fingerprint — of a qualified existing test, and which checks are redundant while meaningful negative tests are missing?",
+   "required_answer_form": "Duplicate list after receipt comparison",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "I01 Apex↔Trading interface: who decides, handoffs",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-L05",
+   "source": "Part 1",
+   "family": "L Judge, evidence & tests",
+   "text": "Before any new test: does a fresh independent receipt already settle the claim; which outcome or protected failure can the test change; what is its information value vs cost; what is the cheapest refuting observation; and would skipping it change any mandatory verdict, hazard exposure, economic finding or route?",
+   "required_answer_form": "Admit / omit + rationale",
+   "trigger": "CONDITIONAL_INFORMATION_VALUE; CONDITIONAL_RESOURCE; CONDITIONAL_VALUE",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T09 Costs, fees, FX, financing/swap",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "How much useful new information does the next test provide per full cost?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-L06",
+   "source": "Part 1",
+   "family": "L Judge, evidence & tests",
+   "text": "For each requirement, which positive, negative and protected test fixtures exist?",
+   "required_answer_form": "Fixture IDs or NONE",
+   "trigger": "CONDITIONAL_MATERIAL",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q15 Which withheld valid cases and independent evaluators exist for model/cross-Brain contests?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-L07",
+   "source": "Part 1",
+   "family": "L Judge, evidence & tests",
+   "text": "Can a generated claim, stale oracle, simulator or internal account be mistaken for independent external proof; can real claims be reproduced in context; what is true / insufficient / false and when should examination stop?",
+   "required_answer_form": "Evidence-class determination + counterexample search",
+   "trigger": "CONDITIONAL_INFORMATION_VALUE",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-L08",
+   "source": "Part 1",
+   "family": "L Judge, evidence & tests",
+   "text": "Before closing a milestone, an adversarial challenger asks: are all mandatory obligations enumerated, is the target state causally reached (not a proxy), and what single missing capability, false assumption, stale oracle or unowned state could invalidate closure? Can sufficiency detect missing/false/expired evidence?",
+   "required_answer_form": "Challenge result",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T10 Capacity / liquidity",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-L09",
+   "source": "Part 1",
+   "family": "L Judge, evidence & tests",
+   "text": "Can unknown-unknown families be found — unowned dependencies for anomalies, unexamined boundaries in a full-stack audit, and the nearest unasked deterministic question separating competing hypotheses?",
+   "required_answer_form": "Owner/unowned + boundary list + question",
+   "trigger": "CONDITIONAL_INFORMATION_VALUE",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02"
+  },
+  {
+   "id": "CQ-L10",
+   "source": "Part 2",
+   "family": "L Judge, evidence & tests",
+   "text": "Hypothesis-space reset: when all known alternatives fail, which layer is falsified first — Objective (right criterion, horizon, denominator), Data (identity, entitlement, bitemporal time), Mechanism (falsifiable causal edge, or correct abstention), Implementation (adopted running process, not HEAD), Verification (oracle/Judge/benchmark itself failed or leaked), or Route (whole route infeasible versus a simpler or orthogonal one)?",
+   "required_answer_form": "First falsified layer (O/D/M/I/V/R) + discriminating evidence",
+   "trigger": "After repeated failure, or when strategy and evaluator may both be wrong",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "before_after": {
+  "after": {
+   "passes_by_finding_kind": {},
+   "rows_by_finding_kind": {},
+   "rows_by_verdict": {
+    "COMPLETE": 5497
+   }
+  },
+  "before": {
+   "passes_by_finding_kind": {
+    "NO_BASIS": 23
+   },
+   "rows_by_finding_kind": {
+    "CONTRADICTION": 425,
+    "NO_BASIS": 5497
+   },
+   "rows_by_verdict": {
+    "INCOMPLETE": 5497
+   }
+  },
+  "contradictions_before": [
+   "martingale_dca",
+   "seasonality",
+   "volume_spike"
+  ],
+  "families_after": {
+   "bollinger_squeeze": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "breakout": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "dead_cat": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "divergence": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "hull_ma": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "lead_lag": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "log_corridor": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "ma_cross": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "ma_crossover": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "macd": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "martingale_dca": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "rsi_reversion": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "seasonality": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "stoch_rsi": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "stretch_reversion": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "ts_momentum": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "vcp": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   },
+   "volume_spike": {
+    "findings": [],
+    "verdict": "COMPLETE"
+   }
+  },
+  "judged_rows": 5497,
+  "passes": 23,
+  "role": "RECORDED: before/after selects nothing and gates nothing",
+  "rows_carrying_a_form_today": 0
+ },
+ "failures_by_seed": {},
+ "form_version": "e-form-1",
+ "gate": "mc_f88_creation_form",
+ "gates_constant_false": true,
+ "seeds": [
+  20261019,
+  20261020,
+  20261021,
+  20261022,
+  20261023,
+  20261024,
+  20261025,
+  20261026,
+  20261027,
+  20261028,
+  20261029,
+  20261030,
+  20261031,
+  20261032,
+  20261033,
+  20261034,
+  20261035,
+  20261036,
+  20261037,
+  20261038
+ ],
+ "verdict": "GREEN"
+}

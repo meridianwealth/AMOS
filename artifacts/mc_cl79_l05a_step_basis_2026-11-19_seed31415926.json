@@ -1,0 +1,406 @@
+{
+ "R24": {
+  "red": [
+   "--plant-margin: KC1's sign-crossed arm made to read the gate (bar b + (KC1_GATE - 1)*|b|) at the module attribute; the declaration guard (the oracle moves a verdict on a declared gate-free branch) reads RED and B-s shows disagreements.",
+   "--plant-fold-all: B-s's gate-free set widened to every non-ratio record, with 100 return_floor worlds forced through a patched kc2_comparison; B-s disagrees on them.",
+   "--plant-sign-blind: B-s's stepping replaced by C-prime's arithmetic on every record; B-s disagrees."
+  ],
+  "green": [
+   "the same worlds, the same seed, no flag: B-s 0 disagreements and 100% difference-arm coverage on both doors; the guard GREEN."
+  ],
+  "same_path": "the oracle and the records both come from the shipped `kill_criteria.kc1_comparison` / `kc2_comparison`; a plant swaps a function or a set at the module attribute or in the scorer and restores it in a finally block, so plant and twin consume one world stream from one seed.",
+  "seeds": {
+   "fixed": [
+    20261119
+   ],
+   "fresh": "--seed"
+  }
+ },
+ "runs": [
+  {
+   "seed": 31415926,
+   "plant": null,
+   "doors": {
+    "kc1_risk_gate": {
+     "worlds": 20000,
+     "sign_crossed": 7996,
+     "near_sign": 4077,
+     "diff_records": 7996,
+     "guard_moves": 0,
+     "arms": {
+      "A": {
+       "covered": 12004,
+       "disagree": 0,
+       "diff_covered": 0,
+       "diff_coverage": 0.0
+      },
+      "B-s": {
+       "covered": 20000,
+       "disagree": 0,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      },
+      "C": {
+       "covered": 20000,
+       "disagree": 4077,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      },
+      "Cp": {
+       "covered": 20000,
+       "disagree": 4077,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      },
+      "D": {
+       "covered": 20000,
+       "disagree": 3444,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      }
+     },
+     "void": false
+    },
+    "kc2_return_floor": {
+     "worlds": 20000,
+     "sign_crossed": 8031,
+     "near_sign": 4085,
+     "diff_records": 8031,
+     "guard_moves": 0,
+     "arms": {
+      "A": {
+       "covered": 11969,
+       "disagree": 0,
+       "diff_covered": 0,
+       "diff_coverage": 0.0
+      },
+      "B-s": {
+       "covered": 20000,
+       "disagree": 0,
+       "diff_covered": 8031,
+       "diff_coverage": 1.0
+      },
+      "C": {
+       "covered": 20000,
+       "disagree": 0,
+       "diff_covered": 8031,
+       "diff_coverage": 1.0
+      },
+      "Cp": {
+       "covered": 20000,
+       "disagree": 0,
+       "diff_covered": 8031,
+       "diff_coverage": 1.0
+      },
+      "D": {
+       "covered": 20000,
+       "disagree": 1183,
+       "diff_covered": 8031,
+       "diff_coverage": 1.0
+      }
+     },
+     "void": false
+    }
+   },
+   "void": false,
+   "bs_pass": true,
+   "guard_green": true,
+   "others_fail": {
+    "A": true,
+    "C": true,
+    "Cp": true,
+    "D": true
+   },
+   "green": true
+  },
+  {
+   "seed": 31415926,
+   "plant": "margin",
+   "doors": {
+    "kc1_risk_gate": {
+     "worlds": 20000,
+     "sign_crossed": 7996,
+     "near_sign": 4077,
+     "diff_records": 7996,
+     "guard_moves": 4077,
+     "arms": {
+      "A": {
+       "covered": 12004,
+       "disagree": 0,
+       "diff_covered": 0,
+       "diff_coverage": 0.0
+      },
+      "B-s": {
+       "covered": 20000,
+       "disagree": 4077,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      },
+      "C": {
+       "covered": 20000,
+       "disagree": 0,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      },
+      "Cp": {
+       "covered": 20000,
+       "disagree": 4077,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      },
+      "D": {
+       "covered": 20000,
+       "disagree": 669,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      }
+     },
+     "void": false
+    },
+    "kc2_return_floor": {
+     "worlds": 20000,
+     "sign_crossed": 8031,
+     "near_sign": 4085,
+     "diff_records": 8031,
+     "guard_moves": 0,
+     "arms": {
+      "A": {
+       "covered": 11969,
+       "disagree": 0,
+       "diff_covered": 0,
+       "diff_coverage": 0.0
+      },
+      "B-s": {
+       "covered": 20000,
+       "disagree": 0,
+       "diff_covered": 8031,
+       "diff_coverage": 1.0
+      },
+      "C": {
+       "covered": 20000,
+       "disagree": 0,
+       "diff_covered": 8031,
+       "diff_coverage": 1.0
+      },
+      "Cp": {
+       "covered": 20000,
+       "disagree": 0,
+       "diff_covered": 8031,
+       "diff_coverage": 1.0
+      },
+      "D": {
+       "covered": 20000,
+       "disagree": 1183,
+       "diff_covered": 8031,
+       "diff_coverage": 1.0
+      }
+     },
+     "void": false
+    }
+   },
+   "void": false,
+   "bs_pass": false,
+   "guard_green": false,
+   "others_fail": {
+    "A": true,
+    "C": false,
+    "Cp": true,
+    "D": true
+   },
+   "green": false
+  },
+  {
+   "seed": 31415926,
+   "plant": "fold-all",
+   "doors": {
+    "kc1_risk_gate": {
+     "worlds": 20000,
+     "sign_crossed": 7996,
+     "near_sign": 4077,
+     "diff_records": 7996,
+     "guard_moves": 0,
+     "arms": {
+      "A": {
+       "covered": 12004,
+       "disagree": 0,
+       "diff_covered": 0,
+       "diff_coverage": 0.0
+      },
+      "B-s": {
+       "covered": 20000,
+       "disagree": 0,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      },
+      "C": {
+       "covered": 20000,
+       "disagree": 4077,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      },
+      "Cp": {
+       "covered": 20000,
+       "disagree": 4077,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      },
+      "D": {
+       "covered": 20000,
+       "disagree": 3444,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      }
+     },
+     "void": false
+    },
+    "kc2_return_floor": {
+     "worlds": 20000,
+     "sign_crossed": 8031,
+     "near_sign": 4085,
+     "diff_records": 8131,
+     "guard_moves": 0,
+     "arms": {
+      "A": {
+       "covered": 11869,
+       "disagree": 0,
+       "diff_covered": 0,
+       "diff_coverage": 0.0
+      },
+      "B-s": {
+       "covered": 20000,
+       "disagree": 24,
+       "diff_covered": 8131,
+       "diff_coverage": 1.0
+      },
+      "C": {
+       "covered": 20000,
+       "disagree": 14,
+       "diff_covered": 8131,
+       "diff_coverage": 1.0
+      },
+      "Cp": {
+       "covered": 20000,
+       "disagree": 31,
+       "diff_covered": 8131,
+       "diff_coverage": 1.0
+      },
+      "D": {
+       "covered": 20000,
+       "disagree": 1189,
+       "diff_covered": 8131,
+       "diff_coverage": 1.0
+      }
+     },
+     "void": false
+    }
+   },
+   "void": false,
+   "bs_pass": false,
+   "guard_green": true,
+   "others_fail": {
+    "A": true,
+    "C": true,
+    "Cp": true,
+    "D": true
+   },
+   "green": false
+  },
+  {
+   "seed": 31415926,
+   "plant": "sign-blind",
+   "doors": {
+    "kc1_risk_gate": {
+     "worlds": 20000,
+     "sign_crossed": 7996,
+     "near_sign": 4077,
+     "diff_records": 7996,
+     "guard_moves": 0,
+     "arms": {
+      "A": {
+       "covered": 12004,
+       "disagree": 0,
+       "diff_covered": 0,
+       "diff_coverage": 0.0
+      },
+      "B-s": {
+       "covered": 20000,
+       "disagree": 4077,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      },
+      "C": {
+       "covered": 20000,
+       "disagree": 4077,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      },
+      "Cp": {
+       "covered": 20000,
+       "disagree": 4077,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      },
+      "D": {
+       "covered": 20000,
+       "disagree": 3444,
+       "diff_covered": 7996,
+       "diff_coverage": 1.0
+      }
+     },
+     "void": false
+    },
+    "kc2_return_floor": {
+     "worlds": 20000,
+     "sign_crossed": 8031,
+     "near_sign": 4085,
+     "diff_records": 8031,
+     "guard_moves": 0,
+     "arms": {
+      "A": {
+       "covered": 11969,
+       "disagree": 0,
+       "diff_covered": 0,
+       "diff_coverage": 0.0
+      },
+      "B-s": {
+       "covered": 20000,
+       "disagree": 3400,
+       "diff_covered": 8031,
+       "diff_coverage": 1.0
+      },
+      "C": {
+       "covered": 20000,
+       "disagree": 0,
+       "diff_covered": 8031,
+       "diff_coverage": 1.0
+      },
+      "Cp": {
+       "covered": 20000,
+       "disagree": 0,
+       "diff_covered": 8031,
+       "diff_coverage": 1.0
+      },
+      "D": {
+       "covered": 20000,
+       "disagree": 1183,
+       "diff_covered": 8031,
+       "diff_coverage": 1.0
+      }
+     },
+     "void": false
+    }
+   },
+   "void": false,
+   "bs_pass": false,
+   "guard_green": true,
+   "others_fail": {
+    "A": true,
+    "C": true,
+    "Cp": true,
+    "D": true
+   },
+   "green": false
+  }
+ ],
+ "verdict": "PASS"
+}

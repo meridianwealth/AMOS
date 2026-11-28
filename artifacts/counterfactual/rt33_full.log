@@ -1,0 +1,69 @@
+[rt33_full] 50/2048 cells, 0.4 min, judged 14 passes 0
+[rt33_full] 100/2048 cells, 1.4 min, judged 44 passes 0
+[rt33_full] 150/2048 cells, 2.2 min, judged 65 passes 0
+[rt33_full] 200/2048 cells, 4.1 min, judged 99 passes 0
+[rt33_full] 250/2048 cells, 7.7 min, judged 129 passes 0
+[rt33_full] 300/2048 cells, 10.2 min, judged 158 passes 0
+[rt33_full] 350/2048 cells, 12.7 min, judged 190 passes 0
+[rt33_full] 400/2048 cells, 16.9 min, judged 223 passes 1
+[rt33_full] 450/2048 cells, 19.4 min, judged 254 passes 1
+[rt33_full] 500/2048 cells, 26.5 min, judged 287 passes 1
+[rt33_full] 550/2048 cells, 28.3 min, judged 312 passes 1
+[rt33_full] 600/2048 cells, 35.4 min, judged 343 passes 1
+[rt33_full] 650/2048 cells, 41.4 min, judged 380 passes 1
+[rt33_full] 700/2048 cells, 44.6 min, judged 413 passes 1
+[rt33_full] 750/2048 cells, 47.8 min, judged 443 passes 1
+[rt33_full] 800/2048 cells, 54.9 min, judged 477 passes 1
+[rt33_full] 850/2048 cells, 60.8 min, judged 510 passes 1
+[rt33_full] 900/2048 cells, 64.5 min, judged 543 passes 1
+[rt33_full] 950/2048 cells, 70.0 min, judged 574 passes 1
+[rt33_full] 1000/2048 cells, 72.9 min, judged 601 passes 1
+[rt33_full] 1050/2048 cells, 77.8 min, judged 626 passes 1
+[rt33_full] 1100/2048 cells, 82.9 min, judged 654 passes 1
+[rt33_full] 1150/2048 cells, 86.8 min, judged 687 passes 1
+[rt33_full] 1200/2048 cells, 90.1 min, judged 718 passes 1
+[rt33_full] 1250/2048 cells, 92.0 min, judged 741 passes 1
+[rt33_full] 1300/2048 cells, 95.5 min, judged 776 passes 1
+[rt33_full] 1350/2048 cells, 100.0 min, judged 808 passes 1
+[rt33_full] 1400/2048 cells, 103.3 min, judged 830 passes 1
+[rt33_full] 1450/2048 cells, 106.9 min, judged 860 passes 1
+[rt33_full] 1500/2048 cells, 109.2 min, judged 890 passes 1
+[rt33_full] 1550/2048 cells, 111.8 min, judged 918 passes 1
+[rt33_full] 1600/2048 cells, 117.3 min, judged 949 passes 1
+[rt33_full] 1650/2048 cells, 120.5 min, judged 979 passes 1
+[rt33_full] 1700/2048 cells, 124.2 min, judged 1009 passes 1
+[rt33_full] 1750/2048 cells, 129.0 min, judged 1044 passes 1
+[rt33_full] 1800/2048 cells, 135.5 min, judged 1073 passes 1
+[rt33_full] 1850/2048 cells, 139.5 min, judged 1107 passes 1
+[rt33_full] 1900/2048 cells, 142.9 min, judged 1140 passes 1
+[rt33_full] 1950/2048 cells, 144.8 min, judged 1168 passes 1
+[rt33_full] 2000/2048 cells, 146.0 min, judged 1197 passes 1
+[rt33_full] 2048/2048 cells, 177.6 min, judged 1240 passes 1
+{
+ "tag": "rt33_full",
+ "cost_rt_bps": 33.0,
+ "run_on": "2026-09-17",
+ "workers": 32,
+ "tally": {
+  "cells": 2048,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 81,
+  "screen_absent": 82,
+  "pilot_refused": 138,
+  "pilot_killed": 507,
+  "judged_fail": 1239,
+  "final_pass": 1,
+  "errors": 0,
+  "judged": 1240
+ },
+ "passes": [
+  [
+   "BOB-USD.CC",
+   "stoch_rsi",
+   "1d"
+  ]
+ ],
+ "elapsed_s": 10656.3
+}

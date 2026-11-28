@@ -1,0 +1,24 @@
+{
+ "gate": "mc_question_proof",
+ "verdict": "GREEN",
+ "runs": [
+  {
+   "seed": 20261007,
+   "worlds": 300,
+   "verdict": "GREEN",
+   "wrong": {}
+  },
+  {
+   "seed": 11,
+   "worlds": 300,
+   "verdict": "GREEN",
+   "wrong": {}
+  }
+ ],
+ "mutants_must_be_red": {
+  "skipped_and_error_count_as_flips": "RED",
+  "indiscriminate_plants_count": "RED",
+  "a_long_green_streak_proves": "RED"
+ },
+ "verdict_line": "GREEN: 600 worlds x 8 kinds (4 RED plants, 4 GREEN twins); 3 of 3 mutants RED"
+}

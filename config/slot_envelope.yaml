@@ -1,0 +1,44 @@
+# The live-slot envelope — HUSSAIN'S LOGGED INPUT (T-R18), never a
+# scheduler decision. Version history is git; changing this file is a
+# RESEARCH-LANE act (batch/phase boundaries only, P5 fix 1).
+#
+# envelope-v1-micro-dynamic, ruled 2026-09-01: the operator ratified
+# the Micro-ceiling amendment (ledger addendum 160). Two changes from
+# envelope-v0-zero:
+#
+# 1. LADDER LEVEL: Micro — §21's "smallest useful real-world exposure".
+#    ladder_ceiling_fraction 0.02 of account equity. R1 — BASIS: chosen
+#    a priori, REUSING the ratified 2% per-strategy marginal-ES
+#    granularity (addendum 152, raisable-only): the entire Micro budget
+#    lost at once is a 2% account event, inside every ruled limit.
+#    Raisable only by a new ruling; lowerable any time (conservative
+#    direction is free).
+# 2. SLOTS ARE DYNAMIC: counts come from the ENGINE
+#    (dynamic_envelope.compute_envelope — quarter-Kelly x Grossman-Zhou
+#    within ERC class budgets, clamped by the ceiling above), not from
+#    hand counts here. The per-class lines below are retained as HARD
+#    CAPS the engine cannot exceed, all set to the engine's own 2%
+#    granularity bound (50 = budget/granularity at ceiling 1.0; at
+#    ceiling 0.02 the engine's emergent counts will be far smaller).
+#
+# STATED GAP (carried from §32's measured finding): at small account
+# sizes a flat per-order commission dominates small notionals; an
+# order-level minimum-notional check belongs in T2's go-live wiring and
+# DOES NOT EXIST YET. No live order can happen before that wiring:
+# promotion evidence, T2 gate, and R-CL-21 sign-off still all bind.
+#
+# R-CL-21 REMINDER: a class line here means nothing unless that class
+# is in authority_signoff.json classes_covered. Currently signed:
+# spot_equity, spot_crypto, physical_metal. screened_fund and
+# sukuk_fund are UNSIGNED; currency-pair forex has NO DOSSIER.
+
+version: envelope-v1-micro-dynamic
+ladder_level: Micro
+ladder_ceiling_fraction: 0.02
+slots_source: dynamic_envelope.compute_envelope
+classes:
+  spot_equity:   {max_slots: 50}
+  spot_crypto:   {max_slots: 50}
+  physical_metal: {max_slots: 50}
+  sukuk_fund:    {max_slots: 0}   # unsigned class: hard zero
+  screened_fund: {max_slots: 0}   # unsigned class: hard zero

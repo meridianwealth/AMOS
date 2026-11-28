@@ -1,0 +1,20 @@
+{
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true,
+  "I8": true
+ },
+ "tally": {
+  "cycles": 8322,
+  "dropped_orders": 149,
+  "stale_read": 5295,
+  "state_rows_change_only": 2602,
+  "state_rows_every_cycle": 8322,
+  "worlds": 48
+ }
+}

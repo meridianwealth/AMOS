@@ -1,0 +1,45 @@
+{
+ "after_s": 660,
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true
+ },
+ "per_seed": {
+  "7": {
+   "I1": true,
+   "I2": true,
+   "I3": true
+  },
+  "540": {
+   "I1": true,
+   "I2": true,
+   "I3": true
+  },
+  "91234": {
+   "I1": true,
+   "I2": true,
+   "I3": true
+  },
+  "20261104": {
+   "I1": true,
+   "I2": true,
+   "I3": true
+  }
+ },
+ "replay": {
+  "max_gap_min": 40.0,
+  "pages_kept": 4,
+  "pairs": 122,
+  "read": true
+ },
+ "seeds": [
+  20261104,
+  540,
+  7,
+  91234
+ ]
+}

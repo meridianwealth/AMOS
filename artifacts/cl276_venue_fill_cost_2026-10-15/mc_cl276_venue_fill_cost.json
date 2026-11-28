@@ -1,0 +1,142 @@
+{
+ "digest": "96d86a7c6227a356",
+ "gate": "CL-276 venue fill cost",
+ "per_seed": {
+  "20261015": {
+   "J1_max_err": 1.1084466677857563e-12,
+   "J2_plant_red": 2000,
+   "J3_last_bias_bps_max_abs": 37.8402,
+   "J3_last_bias_bps_p50_abs": 7.7227,
+   "J3_plant_opps": 2000,
+   "J3_plant_red": 2000,
+   "J3_twin_err": 1.8189894035458565e-12,
+   "J4_fail": 0,
+   "J4_plant_red": 1,
+   "J5_fail": 0,
+   "J5_plant_opps": 63,
+   "J5_plant_red": 63,
+   "J6_fail": 0
+  },
+  "2761017": {
+   "J1_max_err": 1.0729195309977513e-12,
+   "J2_plant_red": 2000,
+   "J3_last_bias_bps_max_abs": 37.6487,
+   "J3_last_bias_bps_p50_abs": 7.7872,
+   "J3_plant_opps": 2000,
+   "J3_plant_red": 2000,
+   "J3_twin_err": 0.0,
+   "J4_fail": 0,
+   "J4_plant_red": 1,
+   "J5_fail": 0,
+   "J5_plant_opps": 70,
+   "J5_plant_red": 70,
+   "J6_fail": 0
+  },
+  "2761018": {
+   "J1_max_err": 1.0800249583553523e-12,
+   "J2_plant_red": 2000,
+   "J3_last_bias_bps_max_abs": 39.0053,
+   "J3_last_bias_bps_p50_abs": 7.822,
+   "J3_plant_opps": 2000,
+   "J3_plant_red": 2000,
+   "J3_twin_err": 2.2737367544323206e-13,
+   "J4_fail": 0,
+   "J4_plant_red": 1,
+   "J5_fail": 0,
+   "J5_plant_opps": 62,
+   "J5_plant_red": 62,
+   "J6_fail": 0
+  }
+ },
+ "plants": {
+  "J2": {
+   "RED": true,
+   "opportunities": 6000,
+   "red": 6000
+  },
+  "J3": {
+   "RED": true,
+   "opportunities": 6000,
+   "red": 6000
+  },
+  "J4": {
+   "RED": true,
+   "opportunities": 3,
+   "red": 3
+  },
+  "J5": {
+   "RED": true,
+   "opportunities": 195,
+   "red": 195
+  }
+ },
+ "prereg": "research/R-CL276-venue-fill-cost.md section 0",
+ "seeds": [
+  2761017,
+  2761018,
+  20261015
+ ],
+ "twins": [
+  {
+   "leg": "J1 recovery to 1e-9 bps",
+   "ok": true
+  },
+  {
+   "leg": "J3 midpoint exact",
+   "ok": true
+  },
+  {
+   "leg": "J4 counted",
+   "ok": true
+  },
+  {
+   "leg": "J5 end to end",
+   "ok": true
+  },
+  {
+   "leg": "J6 one input",
+   "ok": true
+  },
+  {
+   "leg": "J1 recovery to 1e-9 bps",
+   "ok": true
+  },
+  {
+   "leg": "J3 midpoint exact",
+   "ok": true
+  },
+  {
+   "leg": "J4 counted",
+   "ok": true
+  },
+  {
+   "leg": "J5 end to end",
+   "ok": true
+  },
+  {
+   "leg": "J6 one input",
+   "ok": true
+  },
+  {
+   "leg": "J1 recovery to 1e-9 bps",
+   "ok": true
+  },
+  {
+   "leg": "J3 midpoint exact",
+   "ok": true
+  },
+  {
+   "leg": "J4 counted",
+   "ok": true
+  },
+  {
+   "leg": "J5 end to end",
+   "ok": true
+  },
+  {
+   "leg": "J6 one input",
+   "ok": true
+  }
+ ],
+ "verdict": "GREEN"
+}

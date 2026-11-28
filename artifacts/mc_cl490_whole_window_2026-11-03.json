@@ -1,0 +1,147 @@
+{
+  "J5_hermetic": true,
+  "J5_outside": [],
+  "gate": "mc_cl490_whole_window",
+  "plants": {
+    "P1": {
+      "rates": {
+        "a0_fpr": 0.025,
+        "a0_tpr": 0.0,
+        "a2_fpr": 0.025,
+        "a2_tpr": 0.0,
+        "old_a0_miss_rate": 1.0,
+        "old_a2_miss": 20,
+        "w6_a2_alarm_rate_no_cl482": null
+      },
+      "red": true,
+      "target": "J2"
+    },
+    "P2": {
+      "rates": {
+        "a0_fpr": 0.0,
+        "a0_tpr": 0.0,
+        "a2_fpr": 0.0,
+        "a2_tpr": 0.0,
+        "old_a0_miss_rate": 1.0,
+        "old_a2_miss": 20,
+        "w6_a2_alarm_rate_no_cl482": null
+      },
+      "red": true,
+      "target": "J2"
+    },
+    "P3": {
+      "rates": {
+        "a0_fpr": 0.0,
+        "a0_tpr": 0.0,
+        "a2_fpr": 0.0,
+        "a2_tpr": 0.0,
+        "old_a0_miss_rate": 1.0,
+        "old_a2_miss": 20,
+        "w6_a2_alarm_rate_no_cl482": null
+      },
+      "red": true,
+      "target": "J2"
+    }
+  },
+  "runs": [
+    {
+      "counts": {
+        "a0_fp": 2,
+        "a0_tp": 1,
+        "a2_fp": 3,
+        "a2_tp": 1,
+        "below": 8,
+        "imm": 200,
+        "mat": 72,
+        "old": 40,
+        "old_a0_miss": 40,
+        "old_a2_miss": 0,
+        "w6_a2_alarm": 0,
+        "w6_imm": 0
+      },
+      "invariants": {
+        "J1": false,
+        "J2": true,
+        "J4": true
+      },
+      "rates": {
+        "a0_fpr": 0.01,
+        "a0_tpr": 0.013888888888888888,
+        "a2_fpr": 0.015,
+        "a2_tpr": 0.013888888888888888,
+        "old_a0_miss_rate": 1.0,
+        "old_a2_miss": 0,
+        "w6_a2_alarm_rate_no_cl482": null
+      },
+      "seed": 5
+    },
+    {
+      "counts": {
+        "a0_fp": 1,
+        "a0_tp": 4,
+        "a2_fp": 1,
+        "a2_tp": 4,
+        "below": 6,
+        "imm": 200,
+        "mat": 74,
+        "old": 40,
+        "old_a0_miss": 40,
+        "old_a2_miss": 0,
+        "w6_a2_alarm": 0,
+        "w6_imm": 0
+      },
+      "invariants": {
+        "J1": true,
+        "J2": true,
+        "J4": true
+      },
+      "rates": {
+        "a0_fpr": 0.005,
+        "a0_tpr": 0.05405405405405406,
+        "a2_fpr": 0.005,
+        "a2_tpr": 0.05405405405405406,
+        "old_a0_miss_rate": 1.0,
+        "old_a2_miss": 0,
+        "w6_a2_alarm_rate_no_cl482": null
+      },
+      "seed": 77
+    },
+    {
+      "counts": {
+        "a0_fp": 1,
+        "a0_tp": 7,
+        "a2_fp": 1,
+        "a2_tp": 7,
+        "below": 6,
+        "imm": 200,
+        "mat": 74,
+        "old": 40,
+        "old_a0_miss": 40,
+        "old_a2_miss": 0,
+        "w6_a2_alarm": 0,
+        "w6_imm": 0
+      },
+      "invariants": {
+        "J1": true,
+        "J2": true,
+        "J4": true
+      },
+      "rates": {
+        "a0_fpr": 0.005,
+        "a0_tpr": 0.0945945945945946,
+        "a2_fpr": 0.005,
+        "a2_tpr": 0.0945945945945946,
+        "old_a0_miss_rate": 1.0,
+        "old_a2_miss": 0,
+        "w6_a2_alarm_rate_no_cl482": null
+      },
+      "seed": 20261103
+    }
+  ],
+  "seeds": [
+    5,
+    77,
+    20261103
+  ],
+  "verdict": "RED \u2014 3 seed(s), 3 plant(s) run"
+}

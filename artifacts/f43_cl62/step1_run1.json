@@ -1,0 +1,540 @@
+{
+ "run_on": "2026-11-19",
+ "cache": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/cache",
+ "by_suffix": {
+  ".KO": {
+   "files": 17,
+   "after_end": 17,
+   "before_end": 0,
+   "min_minutes": 124.0,
+   "within_15_min_after": 0
+  },
+  ".SW": {
+   "files": 17,
+   "after_end": 17,
+   "before_end": 0,
+   "min_minutes": 725.1,
+   "within_15_min_after": 0
+  },
+  ".PA": {
+   "files": 3,
+   "after_end": 3,
+   "before_end": 0,
+   "min_minutes": 742.7,
+   "within_15_min_after": 0
+  },
+  ".AS": {
+   "files": 4,
+   "after_end": 4,
+   "before_end": 0,
+   "min_minutes": 575.5,
+   "within_15_min_after": 0
+  },
+  ".CO": {
+   "files": 4,
+   "after_end": 4,
+   "before_end": 0,
+   "min_minutes": 936.3,
+   "within_15_min_after": 0
+  },
+  ".XETRA": {
+   "files": 4,
+   "after_end": 4,
+   "before_end": 0,
+   "min_minutes": 723.3,
+   "within_15_min_after": 0
+  }
+ },
+ "rows": [
+  {
+   "file": "000270_KO_daily.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-19",
+   "observed_at": "2026-11-19T08:34:29.070447+00:00",
+   "published_end_utc": "2026-11-19T06:30:30+00:00",
+   "minutes_after_end": 124.0,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "000270_KO_ohlcv.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-18T10:20:15.521596+00:00",
+   "published_end_utc": "2026-11-18T06:30:30+00:00",
+   "minutes_after_end": 229.8,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "000660_KO_daily.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-19",
+   "observed_at": "2026-11-19T08:35:05.724184+00:00",
+   "published_end_utc": "2026-11-19T06:30:30+00:00",
+   "minutes_after_end": 124.6,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "000660_KO_ohlcv.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-18T10:20:16.865152+00:00",
+   "published_end_utc": "2026-11-18T06:30:30+00:00",
+   "minutes_after_end": 229.8,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "005930_KO_daily.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-19",
+   "observed_at": "2026-11-19T08:35:45.168485+00:00",
+   "published_end_utc": "2026-11-19T06:30:30+00:00",
+   "minutes_after_end": 125.3,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "009150_KO_daily.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-19",
+   "observed_at": "2026-11-19T08:36:18.525435+00:00",
+   "published_end_utc": "2026-11-19T06:30:30+00:00",
+   "minutes_after_end": 125.8,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "009540_KO_daily.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-19",
+   "observed_at": "2026-11-19T08:37:17.954100+00:00",
+   "published_end_utc": "2026-11-19T06:30:30+00:00",
+   "minutes_after_end": 126.8,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "009540_KO_ohlcv.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-18T10:20:18.507911+00:00",
+   "published_end_utc": "2026-11-18T06:30:30+00:00",
+   "minutes_after_end": 229.8,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "012330_KO_daily.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-19",
+   "observed_at": "2026-11-19T08:37:53.956277+00:00",
+   "published_end_utc": "2026-11-19T06:30:30+00:00",
+   "minutes_after_end": 127.4,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "012330_KO_ohlcv.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-18T10:20:19.879677+00:00",
+   "published_end_utc": "2026-11-18T06:30:30+00:00",
+   "minutes_after_end": 229.8,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "028260_KO_daily.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-19",
+   "observed_at": "2026-11-19T08:39:02.607318+00:00",
+   "published_end_utc": "2026-11-19T06:30:30+00:00",
+   "minutes_after_end": 128.5,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "068270_KO_daily.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-19",
+   "observed_at": "2026-11-19T08:39:39.758059+00:00",
+   "published_end_utc": "2026-11-19T06:30:30+00:00",
+   "minutes_after_end": 129.2,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "068270_KO_ohlcv.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-18T10:20:21.210828+00:00",
+   "published_end_utc": "2026-11-18T06:30:30+00:00",
+   "minutes_after_end": 229.9,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "207940_KO_daily.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-19",
+   "observed_at": "2026-11-19T08:44:05.369625+00:00",
+   "published_end_utc": "2026-11-19T06:30:30+00:00",
+   "minutes_after_end": 133.6,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "267260_KO_daily.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-19",
+   "observed_at": "2026-11-19T08:47:09.264839+00:00",
+   "published_end_utc": "2026-11-19T06:30:30+00:00",
+   "minutes_after_end": 136.7,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "267260_KO_ohlcv.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-18T10:20:23.697167+00:00",
+   "published_end_utc": "2026-11-18T06:30:30+00:00",
+   "minutes_after_end": 229.9,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "373220_KO_daily.provenance.json",
+   "suffix": ".KO",
+   "placed": true,
+   "last": "2026-11-19",
+   "observed_at": "2026-11-19T08:49:15.745713+00:00",
+   "published_end_utc": "2026-11-19T06:30:30+00:00",
+   "minutes_after_end": 138.8,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "ABBN_SW_daily.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T12:36:26.604285+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 1206.4,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "AI_PA_daily.provenance.json",
+   "suffix": ".PA",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T12:36:26.604285+00:00",
+   "published_end_utc": "2026-11-18T16:35:30+00:00",
+   "minutes_after_end": 1200.9,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "ALC_SW_daily.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T12:19:08.843852+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 1189.1,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "ASM_AS_daily.provenance.json",
+   "suffix": ".AS",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T12:22:25.722081+00:00",
+   "published_end_utc": "2026-11-18T16:35:30+00:00",
+   "minutes_after_end": 1186.9,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "ASML_AS_daily.provenance.json",
+   "suffix": ".AS",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T12:36:26.604285+00:00",
+   "published_end_utc": "2026-11-18T16:35:30+00:00",
+   "minutes_after_end": 1200.9,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "ASML_AS_ohlcv.provenance.json",
+   "suffix": ".AS",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T02:10:58.980020+00:00",
+   "published_end_utc": "2026-11-18T16:35:30+00:00",
+   "minutes_after_end": 575.5,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "CFR_SW_daily.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T12:31:56.162677+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 1201.9,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "DSFIR_AS_daily.provenance.json",
+   "suffix": ".AS",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T12:42:17.574829+00:00",
+   "published_end_utc": "2026-11-18T16:35:30+00:00",
+   "minutes_after_end": 1206.8,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "GALD_SW_daily.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T12:51:47.610782+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 1221.8,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "GMAB_CO_daily.provenance.json",
+   "suffix": ".CO",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T10:35:46.819593+00:00",
+   "published_end_utc": "2026-11-18T16:00:00+00:00",
+   "minutes_after_end": 1115.8,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "GMAB_CO_ohlcv.provenance.json",
+   "suffix": ".CO",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T07:36:17.012452+00:00",
+   "published_end_utc": "2026-11-18T16:00:00+00:00",
+   "minutes_after_end": 936.3,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "IFX_XETRA_daily.provenance.json",
+   "suffix": ".XETRA",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T12:58:29.502161+00:00",
+   "published_end_utc": "2026-11-18T16:35:00+00:00",
+   "minutes_after_end": 1223.5,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "IFX_XETRA_ohlcv.provenance.json",
+   "suffix": ".XETRA",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T07:36:56.256785+00:00",
+   "published_end_utc": "2026-11-18T16:35:00+00:00",
+   "minutes_after_end": 901.9,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "LISN_SW_daily.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T13:05:12.875407+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 1235.2,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "LISP_SW_daily.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T13:05:22.812842+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 1235.4,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "LOGN_SW_daily.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T13:05:44.463639+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 1235.7,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "LOGN_SW_ohlcv.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T07:37:36.183746+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 907.6,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "NESN_SW_daily.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T13:14:06.585540+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 1244.1,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "NESN_SW_ohlcv.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T07:38:20.275394+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 908.3,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "NOVN_SW_daily.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T13:16:23.465169+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 1246.4,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "NOVO-B_CO_daily.provenance.json",
+   "suffix": ".CO",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T10:39:12.785253+00:00",
+   "published_end_utc": "2026-11-18T16:00:00+00:00",
+   "minutes_after_end": 1119.2,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "NOVO-B_CO_ohlcv.provenance.json",
+   "suffix": ".CO",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T07:38:25.401574+00:00",
+   "published_end_utc": "2026-11-18T16:00:00+00:00",
+   "minutes_after_end": 938.4,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "RO_SW_daily.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T04:35:04.714972+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 725.1,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "RO_SW_ohlcv.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T07:39:31.944944+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 909.5,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "ROP_SW_daily.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T04:35:26.551112+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 725.4,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "ROP_SW_ohlcv.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T07:39:28.002716+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 909.5,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "SAP_XETRA_daily.provenance.json",
+   "suffix": ".XETRA",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T04:38:19.693302+00:00",
+   "published_end_utc": "2026-11-18T16:35:00+00:00",
+   "minutes_after_end": 723.3,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "SAP_XETRA_ohlcv.provenance.json",
+   "suffix": ".XETRA",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T07:39:39.675572+00:00",
+   "published_end_utc": "2026-11-18T16:35:00+00:00",
+   "minutes_after_end": 904.7,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "SCHP_SW_daily.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T04:48:10.495623+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 738.2,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "SCHP_SW_ohlcv.provenance.json",
+   "suffix": ".SW",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T07:39:44.633811+00:00",
+   "published_end_utc": "2026-11-18T16:30:00+00:00",
+   "minutes_after_end": 909.7,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "SU_PA_daily.provenance.json",
+   "suffix": ".PA",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T04:58:13.664663+00:00",
+   "published_end_utc": "2026-11-18T16:35:30+00:00",
+   "minutes_after_end": 742.7,
+   "withheld_bar_closed_by_published_end": true
+  },
+  {
+   "file": "SU_PA_ohlcv.provenance.json",
+   "suffix": ".PA",
+   "placed": true,
+   "last": "2026-11-18",
+   "observed_at": "2026-11-19T07:40:17.037359+00:00",
+   "published_end_utc": "2026-11-18T16:35:30+00:00",
+   "minutes_after_end": 904.8,
+   "withheld_bar_closed_by_published_end": true
+  }
+ ]
+}

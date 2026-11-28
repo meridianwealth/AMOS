@@ -1,0 +1,303 @@
+# config/delegation_interval.yaml
+#
+# THE DELEGATION INTERVAL — which decisions the agent must bring to the
+# operator, and which it may resolve itself.
+#
+# RATIFIED BY: Hussain Chinikamwala        ON: 2026-10-06
+#
+# Ratified in two acts, both on 2026-10-06: the STRUCTURE ("ratified", on the
+# text carried verbatim in ledger addendum 600 §3), and then the five values
+# ("okay ratifying all 5 now") once four of them had been measured rather
+# than guessed. The agent asked for the second act rather than filling the
+# blanks itself, because a number the agent supplies for its own interval is
+# the agent widening its own interval.
+#
+# This file is the OPERATOR'S. The agent drafts it and may not amend it;
+# a change here is a governance act (ARCH-06 §51's route), never a build.
+#
+# Basis: ledger addenda 575 (the interval, researched and simulated), 576
+# (AI vs real governance, four policy bundles), 597 (the break-test lens
+# measured over 34 real faults), 600 (this text, drafted for ratification),
+# and the sitting-capacity measurement recorded with this transcription.
+# Grades per `research_grades` below.
+
+version: 1
+supersedes: "the unwritten boundary practised since 2026-09-19"
+
+# ---------------------------------------------------------------- the HALT list
+# The agent STOPS and asks. It does not judge reversibility — Kerr 1975: an
+# agent judged on a proxy games the proxy, so the classes are a LIST and the
+# list is the operator's.
+#
+# Classes 1-7 are `R-GOV`'s, ratified in substance by the research record.
+# Class 8 is NEW and was earned: on 2026-10-05 a bulk renumber silently
+# rewrote six rows belonging to the concurrent session. NO class 1-7 covered
+# it, and it was the only real damage of that session.
+halt_classes:
+  - id: 1
+    act: "money placed or moved"
+    note: >
+      The AUTHORISATION is the halt, not each order. The operator authorises
+      a capital allocation once ("this strategy may trade up to X") and every
+      order inside it executes with nothing waiting on a human, so latency is
+      untouched. A halt per order would put a person in the execution path.
+  - id: 2
+    act: "an order on a venue"
+    note: >
+      A what-if PREVIEW is not an order and is inside the interval; the live
+      orders endpoint is a halt. Measured 2026-10-05: eight ISUS previews
+      placed nothing.
+  - id: 3
+    act: "a universe or compliance change"
+    note: >
+      Includes the Sharia screen. Harm here is religious and reputational and
+      needs no money to move, which is why the brake is keyed to HARM and not
+      to money.
+  - id: 4
+    act: "an architecture or ruling amendment (§51 / §46.3)"
+  - id: 5
+    act: "a deletion or rewrite of an append-only record"
+  - id: 6
+    act: "an external send"
+  - id: 7
+    act: "any number a decision path newly reads"
+    note: >
+      RULED WIDER THAN PROPOSED, and twice measured. A CORRECTED number
+      counts: ISUS v3's 5.285 replaced 5.0 and was correctly halted. A
+      NEWLY-REACHED number counts too: `G34` introduced no new number and
+      still changed what 125 cells were priced at, by making 148 existing
+      blocks reachable — that was NOT halted and should have been.
+  - id: 8
+    act: "a mechanical edit across records not individually read"
+    note: >
+      NEW, 2026-10-05. A whole-file replace, a bulk pattern edit, any change
+      whose blast radius is defined by a pattern rather than by a list of
+      records read first. INSIDE the interval if each touched record is named
+      and read. Earned by the six rows corrupted by a `549 -> 553` renumber.
+
+ambiguity: HALT
+ambiguity_note: >
+  An act the agent cannot confidently classify is a HALT, recorded with both
+  readings. Kerr again: if the agent is judged on throughput, a borderline
+  class is one it is tempted to call reversible, so the default removes the
+  temptation rather than trusting the agent to resist it.
+
+# -------------------------------------------------------------- the provisional
+provisional:
+  applies_to: "every act not in halt_classes"
+  requires:
+    - "R1 provenance in the same breath as the figure"
+    - "built in shadow where a lens or a detector is involved"
+    - "listed for the sitting, with its CLASSIFICATION as well as its result"
+  overrulable: "both the resolution AND the classification"
+
+# ------------------------------------------------------------------ the sitting
+# The simulation's finding: the cadence is worth more than any widening of
+# the interval. At S=1 the interval matches full autonomy's progress (174 vs
+# 179); at S=7 with a careless agent it falls to 131 with 45 idle days.
+sitting:
+  cadence_days: 1                          # grade D, measured (174 vs 179)
+  capacity_K: 4                            # grade D, MEASURED — see below
+  capacity_basis: >
+    MEASURED, not chosen. `scripts/mc_sitting_capacity.py`, 400 worlds per K
+    over the real queue: backlog 39 (11 live operator rows + R-1..R-24 +
+    I49/I50 + CL-20) and lambda 1.36 operator-rulings per active day, counted
+    from the ledger's own RULINGS lines over 2026-09-23..10-06, using the
+    OBSERVED bursty day-counts (0,1,2,1,0,3,0,2,1,4,1) rather than a smooth
+    fit, because a fit hides the four-item day and bursts are what a cap
+    meets.
+
+        K     mean wait   leaked   queue left
+        1        31.7 d     0.00        82.1   unstable (K < lambda)
+        2         6.6 d     0.00         0.8
+        3         2.5 d     0.00         0.2
+        4         1.5 d     0.00         0.0   <-- the knee
+        5         1.1 d     0.98         0.0
+        8         0.7 d     4.96         0.0   the agent's original guess
+       20         0.3 d    21.94         0.0
+
+    **K = 4 is the last capacity that clears the queue with ZERO
+    rubber-stamping.** Past it each extra slot buys under a day of waiting
+    and begins costing reviews that did not really happen; at the guessed 8,
+    about five rulings per run are nodded through. Knee stable at 4 across
+    four seeds. Waiting days and leaked rulings are deliberately NOT combined
+    into one score: the exchange rate between them is measured nowhere, and
+    inventing one would smuggle a grade-E number into a grade-D answer.
+  order: "irreversible first, then by age; the rest WAITING BY NAME"
+  basis: >
+    addendum 576: a capped, irreversible-first sitting took items leaking
+    past review from 0.17 to 0 and cut the operator's load 62%.
+  note: >
+    The queue at ratification is 39 items, so no capacity clears it in one
+    sitting — at K=4 and lambda 1.36 it drains in roughly a fortnight. The
+    remainder must be named, never silently deferred.
+
+# ------------------------------------------------------- when the operator differs
+# TWO KINDS OF OVERTURN, and they are not the same error. This distinction is
+# the agent's recommendation and is the one place it argues for a HARSHER
+# rule on itself than the research proposed.
+overturn:
+  on_resolution:
+    consequence: "none — measured, not punished"
+    basis: >
+      Hussain, 2026-10-06: "I'd rather you learn from your mistakes ...
+      calibrate your ruling like people calibrate strategies in paper".
+      Supported by the estate's own ratified build: `evidence_sizing` exists
+      because capital "STEPS from zero to the full ruled fraction at one
+      count" — a pass/fail budget is that same cliff. And `mc_governance_
+      balance` measured standing harm INSIDE the interval at 0: being wrong
+      there costs rework (2.2 days), not harm.
+    recorded_as: >
+      every ruling carries a PRE-REGISTERED claim per ARCH-06 §25, specific
+      enough to be wrong; the sitting records confirmed / overturned /
+      reclassified; the skill is measured and reads UNMEASURED below 30
+      decisions.
+  on_classification:
+    classification_count: 1                # grade E, PROVISIONAL
+    consequence: "ONE occurrence returns that class to HALT until re-earned"
+    provisional_note: >
+      THE ONE VALUE IN THIS FILE THAT IS NOT MEASURED, and it cannot be yet:
+      a count of overturns needs sittings to have happened, and none has.
+      Marked grade E per this file's own rule — "use it, mark it PROVISIONAL,
+      and say it is unmeasured" — and re-rulable once a track record exists.
+      The agent was also inconsistent about it, proposing two earlier and one
+      in the draft; one is the ratified figure.
+    basis: >
+      Being overturned on WHETHER TO ASK is not a skill gap — it is the agent
+      drawing the harm boundary in its own favour, and it is the one error
+      the HALT list cannot catch because the agent applies the list.
+  rejected_alternative:
+    form: "a 10% overturn-rate budget (R-GOV's proposal, grade E)"
+    status: "REJECTED at ratification, 2026-10-06"
+    why: >
+      At 26 rulings per 102 addenda a sitting batch is single digits, so 10%
+      is BELOW ONE ITEM. Addendum 570 ratified exactly this objection when
+      "10% of the window's budget" worked out to 0.67 failures. A count works
+      at small n; a percentage does not. If a rate is wanted it should
+      activate only once a class carries >= 20 decisions, which is the
+      derive-from-counted-buckets shape already ratified for HC-DQ-5b.
+
+# ------------------------------------------------------------- earned authority
+earned_authority:
+  precondition: "the class's record was made in SHADOW"
+  demotion: "the FIRST overturn returns the class to review"
+  basis: >
+    addendum 576 break test B2: graduated authority WITHOUT shadow was the
+    most harmful policy of four — six times plain human-in-the-loop — and is
+    the 737 MAX shape (authority delegated to the regulated party, exercised
+    in production, no shadow, a captured reviewer).
+  # AMENDED 2026-11-16 by Hussain, "yes" to R-CL684-1 (CL-684, F168; ledger
+  # note under addendum 1250, commit 393c3618), with the count bar at 30. This
+  # is HIS act under §51's route; the agent transcribed it as ruled. Read by
+  # adaptive_apex/governance/earned_authority.py, which REFUSES a malformed
+  # block (nothing is delegated while it is unreadable).
+  graduation:
+    granularity: "per function: a NARROW sub-class, never a HALT class reworded"
+    granularity_basis: "Parasuraman, Sheridan & Wickens 2000 (grade A)"
+    min_rulings: 30                       # this file's own floor: overturn.on_resolution.recorded_as, skill "reads UNMEASURED below 30 decisions"
+    changes_allowed: 0                    # (ii) none of those rulings overturned or redirected the recommendation
+    reversible_in_repo: required          # (iii) the act can be undone inside the repository
+    unread_answers: "an answer the reader cannot class as a plain accept blocks graduation until read (ambiguity: HALT)"
+    never_graduate: [1, 2, 3, 6]          # money, a venue order, universe or compliance, an external send: whatever their record
+  audit:
+    one_in: 5                             # grade E, PROVISIONAL, chosen a priori against automation complacency (Parasuraman & Manzey 2010, grade A)
+    draw: "sha256(salt + item id): fixed per item, not chosen by the agent, no clock"
+    salt: "R-CL684-1"
+  # The classes HE has graduated. EMPTY on 2026-11-16: on that day's register
+  # no class met the bar. Adding an entry is his act, and the reader refuses an
+  # entry in a never_graduate class. Entry shape:
+  #   - id: "<name>"            halt_class: <1-8 or null>   pattern: "<regex over the item's text>"
+  #     since: "<YYYY-MM-DD>"   ruled: "<ledger cite>"      reversible_in_repo: true
+  graduated: []
+
+# -------------------------------------------------------------- research grades
+# ONE canonical definition. Notes CITE this; they do not restate it.
+# Measured 2026-10-06: four files restate the scale and two of five grades
+# already differ — grade A gains "or a normative standard" in R-CL61 alone,
+# grade B gains "or vendor-documented", and grade D is USED in live work (the
+# ISUS v3 derivation) and defined in none of the four.
+research_grades:
+  A:
+    is: "peer-reviewed and replicated, OR a published law or normative standard"
+    use: "decide on it"
+    note: "the 'or a standard' clause is NEW — one note already assumed it"
+  B:
+    is: >
+      practitioner-measured but self-published by someone with an interest,
+      which must be NAMED
+    use: "let it shape; never decide"
+  C:
+    is: "marketing, anecdote, or an unsupported claim"
+    use: "never lean on it"
+  D:
+    is: "our own measurement or simulation"
+    use: >
+      decide on it FOR THIS ESTATE ONLY. A grade-D figure is strong evidence
+      about us and NO evidence about the world. This limit is new; D was
+      previously undefined while in use.
+  E:
+    is: "chosen a priori with stated reasoning; nothing measured"
+    use: "use it, mark it PROVISIONAL, and say it is unmeasured"
+
+# ------------------------------------------------------- triangulation checklist
+# ALREADY BUILT AND RATCHETED — pointed at, not restated.
+triangulation:
+  enforced_by: "I43 HC-PROPOSAL-LEGS, tests/test_r24_proposal_legs.py"
+  legs:
+    - "a graded A or B source"
+    - "a measurement on our own stores"
+    - "a simulation"
+    - "an Agreement line saying where the three agree, or why they do not"
+  rule: "three legs sharing one source count as ONE leg"
+
+# ---------------------------------------------------------- break-test lens
+# Items are selected by the KIND of claim. The axis is CLAUDE.md's own five
+# claim rules; no new taxonomy. A FIXED list is not used because Leveson
+# (2011) and the Nimrod Review (grade B) measured that checklist conformance
+# degrades into a tick-box exercise: a list long enough to skim gets skimmed.
+break_test_lens:
+  measured_by: "scripts/mc_breaktest_lens.py over 34 real faults"
+  result: >
+    the claim-type lens caught 86.6% on 6.1 items per fault against a fixed
+    list's 84.1% on 12 — but ONLY above the skim threshold, and it is WORSE
+    than the fixed list above the misclassification threshold.
+  skim_threshold: 0.06                  # grade D, measured crossover
+  misclass_threshold: 0.20              # grade D, measured crossover
+  threshold_note: >
+    Below the skim threshold the FIXED list is better and should be used;
+    above the misclassification threshold the lens is worse than the fixed
+    list and is withdrawn. Both are crossovers, not preferences.
+  universal_items:        # ALWAYS applied; not skippable; 39.4% alone
+    - "attack the check's own claim"
+    - "include files I did not write"
+    - "vary the world size"
+    - "try the obvious fix and show it is wrong"
+  by_claim:
+    BUILD:
+      - "run it where I did not write the tests"
+      - "reproduce on the unchanged code first"
+      - "walk it on the AST, not on a string"
+    ABSENCE:
+      - "search positively: inventory, then glob, then newest mtime"
+    DOCUMENT:
+      - "read the code, not the document"
+    RULING:
+      - "find the dated entry; never a draft, never chat"
+    DEFECT:
+      - "walk the seven routing steps in order"
+      - "a declared gap bounds an ABSENCE, never a VALUE"
+  recorded_by: "adaptive_apex/research/breaktest_record.py (ARCH-06 §25)"
+  record_note: >
+    PRESCRIBED before the test; PERFORMED after (the gap IS the skim rate);
+    CAUGHT when a fault is found (a catcher outside the prescription IS the
+    misclassification). Both rates read UNMEASURED below 30 observations.
+    The misclassification rate is over DISCOVERED faults and is a LOWER
+    BOUND on the true one.
+
+# ------------------------------------------------------------- the stated gap
+known_gap: >
+  NO INDEPENDENT PARTY VALIDATES THE AGENT'S WORK. SR 11-7's defining
+  feature is absent: the operator is one person and the agent writes its own
+  tests. The only other reader is the concurrent session, which is another
+  instance of the same agent. The SITTING is the whole mitigation, which is
+  why its cadence is worth more than any widening of this interval.

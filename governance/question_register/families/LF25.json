@@ -1,0 +1,104 @@
+{
+ "id": "LF25",
+ "name": "Execution timing and bar semantics",
+ "lens": "Trading — execution timing",
+ "state": "ACTIVE",
+ "why": "Same-bar fills, confirmation delays and differences between historical and live bars are classic reasons a backtest edge vanishes in paper or live. The estate already shows a convention-plus-one-bar gap and data-revision flips.",
+ "prerequisite": "Backtest engine, paper engine, T0 parity, vendor feeds (exist); delay sweep (not built).",
+ "trigger": "Before adoption (code-level); after adoption; whenever a feed, engine or session definition changes.",
+ "criteria_moved": [
+  "S1-3",
+  "S1-4"
+ ],
+ "expected_answer": "Per family: fill-timing assumption, confirmation delay, decay curve, live-vs-historical bar differences, edge surviving a one-bar delay.",
+ "acceptance_check": "No strategy depends on a fill the live system cannot get; each family's edge survives the delay its live execution actually has.",
+ "stop_rule": "Stop when each admitted family has a measured delay curve and a confirmed fill-timing basis.",
+ "spawns_toward": "LF24 validation machinery, LF09 paper parity, LF01 point-in-time data, LF02 strategy anatomy.",
+ "questions": [
+  {
+   "id": "LF25.01",
+   "role": "Seed (open)",
+   "text": "At the moment each strategy decides, what does it actually know — and does the backtest assume it knew more, or traded sooner, than the live system can?"
+  },
+  {
+   "id": "LF25.02",
+   "role": "Alternate framing",
+   "text": "If we ran the backtest one bar late on every signal, how much of each family's edge would survive?"
+  },
+  {
+   "id": "LF25.03",
+   "role": "Alternate framing",
+   "text": "Where does a historical bar differ from the bar the live system sees at decision time?"
+  },
+  {
+   "id": "LF25.04",
+   "role": "Probe (open)",
+   "text": "Does any strategy compute its signal on bar t's close and fill at that same close in the backtest, while live can only fill at the next open or later?"
+  },
+  {
+   "id": "LF25.05",
+   "role": "Probe (open)",
+   "text": "Do any indicators use centred windows, forward-filled future values, smoothing that looks ahead, or `shift(-1)`-style references?"
+  },
+  {
+   "id": "LF25.06",
+   "role": "Probe (open)",
+   "text": "When bars are resampled, are label and closed sides aligned so a bar never contains data from after its timestamp?"
+  },
+  {
+   "id": "LF25.07",
+   "role": "Probe (open)",
+   "text": "Are any normalisations, thresholds or regime cut-offs fitted on the full sample and then applied historically?"
+  },
+  {
+   "id": "LF25.08",
+   "role": "Probe (open)",
+   "text": "For each family, what confirmation does entry wait for (bar close, N bars, crossover hold), and how many bars of delay does that add?"
+  },
+  {
+   "id": "LF25.09",
+   "role": "Probe (open)",
+   "text": "What is the decay curve of each family's return per trade at entry delays of 0, 1, 2 and 3 bars after the signal?"
+  },
+  {
+   "id": "LF25.10",
+   "role": "Probe (open)",
+   "text": "Does confirmation reduce false signals by more than it costs in delayed entry, per family, net of costs?"
+  },
+  {
+   "id": "LF25.11",
+   "role": "Probe (open)",
+   "text": "Does the backtest use only completed bars while the live loop can act on a still-forming bar, or the reverse?"
+  },
+  {
+   "id": "LF25.12",
+   "role": "Probe (open)",
+   "text": "When is each instrument's daily close actually knowable (exchange close, vendor publish time), and when does the live order go in relative to it?"
+  },
+  {
+   "id": "LF25.13",
+   "role": "Probe (open)",
+   "text": "How do vendor historical bars (adjusted EODHD) differ from live prints (IBKR) for the same instrument and date: price, volume, session?"
+  },
+  {
+   "id": "LF25.14",
+   "role": "Probe (open)",
+   "text": "Which session definition does each asset class use (FX 17:00 New York, equities exchange close, crypto UTC midnight), and is it the same in backtest, paper and live?"
+  },
+  {
+   "id": "LF25.15",
+   "role": "Probe (open)",
+   "text": "Do any indicators repaint, that is, change a past value when a new bar arrives?"
+  },
+  {
+   "id": "LF25.16",
+   "role": "Probe (open)",
+   "text": "How does the live loop handle the first bar after a restart and missing live bars, compared with backfilled history?"
+  },
+  {
+   "id": "LF25.17",
+   "role": "Double-down (converge)",
+   "text": "Run a delay sweep (0–3 bars) and a strict next-open-fill re-run on every T1 strategy and on each family's best pass; report the share of edge that survives and which families depend on same-bar execution."
+  }
+ ]
+}

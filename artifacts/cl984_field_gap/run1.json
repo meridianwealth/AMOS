@@ -1,0 +1,137 @@
+{
+ "005930.KO": {
+  "annual_return_gap": 0.11403209227624474,
+  "bars": 2665,
+  "corr": 0.7682232067634616,
+  "days_differing": 42,
+  "largest_one_day_gap": 0.9596603965517055,
+  "ratio_first": 0.0156450221299353,
+  "ratio_last": 1.0
+ },
+ "009150.KO": {
+  "annual_return_gap": 0.009949099041483219,
+  "bars": 2668,
+  "corr": 0.9997464492265711,
+  "days_differing": 10,
+  "largest_one_day_gap": 0.016163403160317724,
+  "ratio_first": 0.9018324311558044,
+  "ratio_last": 1.0
+ },
+ "1308.HK": {
+  "annual_return_gap": 0.09033606022435728,
+  "bars": 2677,
+  "corr": 0.9873714388129459,
+  "days_differing": 2503,
+  "largest_one_day_gap": 0.10420366635988354,
+  "ratio_first": 0.3724938875305624,
+  "ratio_last": 1.0
+ },
+ "ABBN.SW": {
+  "annual_return_gap": 0.03342823798104392,
+  "bars": 2737,
+  "corr": 0.990906012402552,
+  "days_differing": 2529,
+  "largest_one_day_gap": 0.04470570458393164,
+  "ratio_first": 0.6924311926605504,
+  "ratio_last": 1.0
+ },
+ "AI.PA": {
+  "annual_return_gap": 0.06187943427338129,
+  "bars": 2787,
+  "corr": 0.9492998465608502,
+  "days_differing": 2625,
+  "largest_one_day_gap": 0.09181949507889975,
+  "ratio_first": 0.49242232205665726,
+  "ratio_last": 1.0
+ },
+ "ASML.AS": {
+  "annual_return_gap": 0.00968597810079274,
+  "bars": 2787,
+  "corr": 0.9997485452295937,
+  "days_differing": 2734,
+  "largest_one_day_gap": 0.012107959397659074,
+  "ratio_first": 0.8983753746253746,
+  "ratio_last": 1.0
+ },
+ "BHP.AU": {
+  "annual_return_gap": 0.06272159663749369,
+  "bars": 2756,
+  "corr": 0.9862250816797918,
+  "days_differing": 2671,
+  "largest_one_day_gap": 0.06765586224000686,
+  "ratio_first": 0.49820494539122095,
+  "ratio_last": 1.0
+ },
+ "CHFSGD.FOREX": {
+  "annual_return_gap": 0.0,
+  "bars": 2937,
+  "corr": 0.9999999999999999,
+  "days_differing": 0,
+  "largest_one_day_gap": 0.0,
+  "ratio_first": 1.0,
+  "ratio_last": 1.0
+ },
+ "CHFZAR.FOREX": {
+  "annual_return_gap": 0.0,
+  "bars": 2938,
+  "corr": 0.9999999999999998,
+  "days_differing": 0,
+  "largest_one_day_gap": 0.0,
+  "ratio_first": 1.0,
+  "ratio_last": 1.0
+ },
+ "DOL.TO": {
+  "annual_return_gap": 0.06693595840022767,
+  "bars": 2732,
+  "corr": 0.7483175872435002,
+  "days_differing": 2683,
+  "largest_one_day_gap": 0.6887761379652199,
+  "ratio_first": 0.3213249651324965,
+  "ratio_last": 1.0
+ },
+ "DPLM.LSE": {
+  "annual_return_gap": 0.015969842371063622,
+  "bars": 2751,
+  "corr": 0.9990303225807722,
+  "days_differing": 2468,
+  "largest_one_day_gap": 0.014622014557203578,
+  "ratio_first": 0.8395360907271514,
+  "ratio_last": 1.0
+ },
+ "IMO.TO": {
+  "annual_return_gap": 0.023594772927691115,
+  "bars": 2732,
+  "corr": 0.9993161954284466,
+  "days_differing": 2658,
+  "largest_one_day_gap": 0.010677922208484514,
+  "ratio_first": 0.7744538564422647,
+  "ratio_last": 1.0
+ },
+ "PME.AU": {
+  "annual_return_gap": 0.004750723793837235,
+  "bars": 2756,
+  "corr": 0.9999645648655955,
+  "days_differing": 2637,
+  "largest_one_day_gap": 0.004863150676575945,
+  "ratio_first": 0.9491279069767442,
+  "ratio_last": 1.0
+ },
+ "STN.TO": {
+  "annual_return_gap": 0.012768440066650885,
+  "bars": 2732,
+  "corr": 0.9996392506367096,
+  "days_differing": 2664,
+  "largest_one_day_gap": 0.004906731009797771,
+  "ratio_first": 0.8711398040961711,
+  "ratio_last": 1.0
+ },
+ "TIH.TO": {
+  "annual_return_gap": 0.015299726774657345,
+  "bars": 2732,
+  "corr": 0.9995121145660931,
+  "days_differing": 2652,
+  "largest_one_day_gap": 0.005392898953261671,
+  "ratio_first": 0.8469211032713277,
+  "ratio_last": 1.0
+ }
+}

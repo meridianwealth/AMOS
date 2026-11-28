@@ -1,0 +1,25 @@
+{
+ "agent_role": "reviewer_at_submit",
+ "cases": [
+  {
+   "case": "97178eb2",
+   "commit": "97178eb2",
+   "cost_usd": 1.3105376,
+   "detail": [],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "The review found five defects: two MEDIUM and three LOW. None of them is HIGH.\n\nMEDIUM | adaptive_apex/alerts/rules.py | `_shelf_and_needs_lines` adds two long lines to the digest. On 2026-11-03 the needs line alone names 37 instruments, each with up to three strategy ids, which comes to roughly 2\u20133k characters. The lines are inserted before the ASK-drafts and other later lines, and `content.render_digest` cuts the message at Telegram's 4,096-character limit (`_cut`). So the confirmed-unapplied drafts and the lines after them can be dropped from the one daily message a person reads. | Put the new lines after the existing digest lines, or limit their total characters rather than their entry count (`DIGEST_NAMED_MAX=40` is far too loose for 4,096 characters). Better still, send them as a separate message.\n\nMEDIUM | adaptive_apex/alerts/queue.py | A baselined key whose condition clears never gets a `resolved` row, because `st.open` needs `sends > 0`. Its state therefore keeps `baseline=True`, `sends=0` and the 2026-10-03 `first_at`. If the same key fires again weeks later, `plan` releases it on the very next poll, skipping the 24 h shelf, with the false line \"standing since the notifier's first run (2026-10-03)\". | Record a `resolved` (or `baseline_cleared`) row when a baselined key leaves the candidate set, and treat a key that returns afterwards as a fresh P1. Alternatively, release only if the condition has been a candidate without a break since `first_at`.\n\nLOW | adaptive_apex/alerts/queue.py | The flood budget undercounts recent sends. It counts at most one send per key, from `last_sent_at`, so a sent and a repeat row on the same key inside 10 minutes count once. It also leaves out the P0 resolution notes appended after the count is taken. So a release can be the tenth or later message in the window, which is the IEC/EEMUA bound the docstring promises never to break. | Count `sent`/`repeat`/`escalated` outbox rows with `at` inside the window (as the gate's I3 already does), and count the resolution decisions as well.\n\nLOW | adaptive_apex/execution/kappa_estimate.py | In `walk_charge_drift`, the `crossed` list uses `lo < k <= hi`, but the bracket is defined by `k >= floor`, so the worlds that actually changed are `lo <= k < hi`. A world equal to the lower floor is left out and one equal to the upper floor is wrongly named. Example: a floor moving 1.0142 \u2192 1.03 names only 1.0249 and misses 1.0142. The status stays correct; only the named worlds are wrong. | Use `lo <= k < hi`, comparing on the same 4-decimal rounding `rule_bracket` uses.\n\nLOW | adaptive_apex/health/full_assurance.py | `read_store` returns `[]` when the kappa store file is missing, so `walk_charge_drift` reports every declared pair as \"RE-RUN DUE (no clean bound in the store)\". That reads as a measured drift when the store simply was not there. It breaks the comment's own promise that an unreadable store is named, not read as a reading. | Check that the store path exists (and is non-empty) and emit a `KAPPA DRIFT (CL-456): UNREAD (store absent at \u2026)` clause instead.",
+   "returncode": 0,
+   "session_id": "051c1b25-c115-4888-8b99-85916448cf2b"
+  }
+ ],
+ "cost_usd": 1.310538,
+ "model_ids": [
+  "claude-opus-5-5"
+ ],
+ "model_requested": "opus",
+ "on": "2026-11-10",
+ "replay_id": "RP-REVIEW-1"
+}

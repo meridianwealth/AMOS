@@ -1,0 +1,128 @@
+{
+ "R24": {
+  "green": [
+   "the unplanted run: P1-P4 hold on every night of every world, and the live-store leg supersedes exactly the measured duplicates with no fix-loop row orphaned; exit 0"
+  ],
+  "red": [
+   "--plant-open-only-act: I25 as built \u2014 one act, OPEN predicate, no admission -> RED on P1 (blocked twins re-open)",
+   "--plant-live-act-once: one act over the LIVE set, no admission -> RED on P1 (a dated re-filing regrows)",
+   "--plant-newest-wins: admission without the standing-absorbs keeper -> RED on P2 (the fix loop's order is superseded under it)",
+   "--plant-delete: duplicates dropped from the store instead of superseded -> RED on P3"
+  ],
+  "same_path": "every arm and plant runs the identical generated worlds through work_orders.WorkOrderQueue and the same simulated fix loop",
+  "seeds": {
+   "fixed": [
+    20261008
+   ],
+   "fresh": "--seed <run day> on demand"
+  }
+ },
+ "base": {
+  "exercised": {
+   "closes": 13234,
+   "keeper_not_attached": 0,
+   "superseded": 23192
+  },
+  "nights": 30,
+  "p4_refilings_checked": 11536,
+  "plant": "none",
+  "seed": 20261008,
+  "violation_nights": {
+   "P1": 0,
+   "P2": 0,
+   "P3": 0,
+   "P4": 0
+  },
+  "worlds": 200
+ },
+ "live_store_leg": {
+  "chain_examples": [],
+  "chains_after": 0,
+  "conditions": 153,
+  "fix_rows_orphaned": 0,
+  "live_before": 153,
+  "max_live_after": 1,
+  "to_supersede": 0
+ },
+ "plants": {
+  "delete": {
+   "exercised": {
+    "closes": 13234,
+    "keeper_not_attached": 0,
+    "superseded": 0
+   },
+   "nights": 30,
+   "p4_refilings_checked": 11536,
+   "plant": "delete",
+   "seed": 20261008,
+   "violation_nights": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 200,
+    "P4": 0
+   },
+   "worlds": 200
+  },
+  "live-act-once": {
+   "exercised": {
+    "closes": 13549,
+    "keeper_not_attached": 0,
+    "superseded": 0
+   },
+   "nights": 30,
+   "p4_refilings_checked": 10230,
+   "plant": "live-act-once",
+   "seed": 20261008,
+   "violation_nights": {
+    "P1": 5568,
+    "P2": 0,
+    "P3": 0,
+    "P4": 0
+   },
+   "worlds": 200
+  },
+  "newest-wins": {
+   "exercised": {
+    "closes": 13547,
+    "keeper_not_attached": 2676,
+    "superseded": 23288
+   },
+   "nights": 30,
+   "p4_refilings_checked": 10431,
+   "plant": "newest-wins",
+   "seed": 20261008,
+   "violation_nights": {
+    "P1": 0,
+    "P2": 1619,
+    "P3": 0,
+    "P4": 0
+   },
+   "worlds": 200
+  },
+  "open-only-act": {
+   "exercised": {
+    "closes": 13937,
+    "keeper_not_attached": 0,
+    "superseded": 0
+   },
+   "nights": 30,
+   "p4_refilings_checked": 7901,
+   "plant": "open-only-act",
+   "seed": 20261008,
+   "violation_nights": {
+    "P1": 6000,
+    "P2": 0,
+    "P3": 0,
+    "P4": 0
+   },
+   "worlds": 200
+  }
+ },
+ "plants_red": {
+  "delete": true,
+  "live-act-once": true,
+  "newest-wins": true,
+  "open-only-act": true
+ },
+ "verdict": "GREEN \u2014 4 plants ran, 4 RED; 200 worlds x 30 nights"
+}

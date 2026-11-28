@@ -1,0 +1,25 @@
+{
+ "agent_role": "reviewer_at_submit",
+ "cases": [
+  {
+   "case": "97178eb2",
+   "commit": "97178eb2",
+   "cost_usd": 0.5827397,
+   "detail": [],
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": false,
+   "reply": "MEDIUM | adaptive_apex/alerts/rules.py | The new shelf and registration-needs lines are inserted mid-digest and can run to about 40 keys plus 40 instrument entries (the live estate has 37 needs). The digest is truncated at 4,096 characters, so the lines after them, including the ask-drafts and confirmed-unapplied lines, are cut off. | Append the two lines last, or cap them well below 40 and print only the count past that. Alternatively, send them as a separate message through `split_message`.\n\nMEDIUM | adaptive_apex/alerts/queue.py | The flood budget counts only each key's single `last_sent_at`, and its \"sends decided in this plan\" term covers `send`, `repeat` and `escalate` but not P0 repeats that dispatch sends later. Resolved-P0 silent sends and retried failed sends are also uncounted, so a release can still be the tenth message in ten minutes. | Count `sent`, `repeat` and `escalated` rows from the outbox within the window, as the gate's I3 does, rather than inferring from folded state.\n\nLOW | adaptive_apex/alerts/queue.py | A release whose send fails leaves `sends==0` with the baseline flag set. It is re-planned at every poll, so a persistent failure retries every 15 minutes with no backoff, and each retry takes budget from other releases. | Treat a recent `failed` row as consuming the key's slot, or back the retry off.\n\nLOW | adaptive_apex/execution/kappa_estimate.py | `walk_charge_drift` marks every undeclared pair that has its own clean bound as RE-RUN DUE permanently, and `walk_drift_line` names each one. As the kappa store grows, the nightly COST DRIFT line grows with it and its detail is truncated at 300 characters in the failure path only. | Cap the number of pairs named and summarise the rest as a count.\n\nLOW | adaptive_apex/health/full_assurance.py | `registered_break_worlds()` reads `scripts/mc_cl216_cost_notional_basis.py` from the code tree that holds the module. If a release export omits `scripts/`, or the gate's `KAPPAS` literal is later changed to a non-literal, the drift clause degrades to \"UNREAD\" on every night with no alarm. The error is caught and recorded only in the line text. | Add a test that the release export carries the gate script. Alternatively, move `KAPPAS` into a library module that both the gate and the watch import.",
+   "returncode": 0,
+   "session_id": "9efc3b2f-9671-4678-8a20-cf89825273d1"
+  }
+ ],
+ "cost_usd": 0.58274,
+ "model_ids": [
+  "claude-sonnet-5-5"
+ ],
+ "model_requested": "sonnet",
+ "on": "2026-11-10",
+ "replay_id": "RP-REVIEW-1"
+}

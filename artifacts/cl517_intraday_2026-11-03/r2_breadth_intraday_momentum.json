@@ -1,0 +1,145 @@
+{
+ "bar": 0.5,
+ "book_at_15m": [
+  "ts_momentum",
+  "stretch_reversion",
+  "seasonality",
+  "rsi_reversion",
+  "breakout",
+  "ma_cross",
+  "ma_crossover",
+  "stoch_rsi",
+  "bollinger_squeeze",
+  "macd",
+  "hull_ma",
+  "log_corridor",
+  "vcp",
+  "divergence",
+  "dead_cat"
+ ],
+ "deltas": [
+  {
+   "after": 7.4228,
+   "bars": 3300,
+   "before": 6.5934,
+   "book": [
+    "bollinger_squeeze",
+    "breakout",
+    "divergence",
+    "hull_ma",
+    "log_corridor",
+    "ma_cross",
+    "ma_crossover",
+    "macd",
+    "rsi_reversion",
+    "seasonality",
+    "stoch_rsi",
+    "stretch_reversion",
+    "ts_momentum",
+    "vcp"
+   ],
+   "delta": 0.8294,
+   "excluded": {
+    "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+   },
+   "instrument": "AMD"
+  },
+  {
+   "after": 8.2023,
+   "bars": 3300,
+   "before": 7.3383,
+   "book": [
+    "bollinger_squeeze",
+    "breakout",
+    "divergence",
+    "hull_ma",
+    "log_corridor",
+    "ma_cross",
+    "ma_crossover",
+    "macd",
+    "rsi_reversion",
+    "seasonality",
+    "stoch_rsi",
+    "stretch_reversion",
+    "ts_momentum",
+    "vcp"
+   ],
+   "delta": 0.864,
+   "excluded": {
+    "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+   },
+   "instrument": "BTC"
+  },
+  {
+   "after": 8.5143,
+   "bars": 3300,
+   "before": 7.6356,
+   "book": [
+    "bollinger_squeeze",
+    "breakout",
+    "divergence",
+    "hull_ma",
+    "log_corridor",
+    "ma_cross",
+    "ma_crossover",
+    "macd",
+    "rsi_reversion",
+    "seasonality",
+    "stoch_rsi",
+    "stretch_reversion",
+    "ts_momentum",
+    "vcp"
+   ],
+   "delta": 0.8787,
+   "excluded": {
+    "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+   },
+   "instrument": "EURUSD"
+  },
+  {
+   "after": 8.2241,
+   "bars": 3300,
+   "before": 7.3631,
+   "book": [
+    "bollinger_squeeze",
+    "breakout",
+    "divergence",
+    "hull_ma",
+    "log_corridor",
+    "ma_cross",
+    "ma_crossover",
+    "macd",
+    "rsi_reversion",
+    "seasonality",
+    "stoch_rsi",
+    "stretch_reversion",
+    "ts_momentum",
+    "vcp"
+   ],
+   "delta": 0.861,
+   "excluded": {
+    "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+   },
+   "instrument": "SPY"
+  }
+ ],
+ "family": "intraday_momentum",
+ "fetched_on": "2026-11-03",
+ "interval": "15m",
+ "median_delta": 0.8625,
+ "reason": "breadth clears (+0.862); the screen leg is unmeasured: intraday_momentum has no screen look on record",
+ "screen": {
+  "bhy_state": "UNMEASURED",
+  "finding": "R2's screen conjunct is NOT load-bearing as worded: 'passed on at least one cell' at 5% per cell admits a null family 65% of the time at 20 cells and 95% at 60 (scripts/mc_f13_breadth.py I1, 4,000 reps); the BHY reading holds nulls under 5% but reached power 0.49 at 10% edge cells over 60, under its pre-registered 0.50, and was dropped",
+  "looks": 0,
+  "measured": 0,
+  "reason": "intraday_momentum has no screen look on record",
+  "state": "UNMEASURED",
+  "survivors": []
+ },
+ "state": "UNMEASURED",
+ "unmeasured_instruments": {
+  "XAUUSD": "intraday_momentum has no exposure on XAUUSD"
+ },
+ "window": 3300
+}

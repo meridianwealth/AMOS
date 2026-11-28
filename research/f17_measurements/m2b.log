@@ -1,0 +1,39 @@
+families 18
+aux_extreme 17 years
+bollinger_squeeze 17 years
+breakout 17 years
+dead_cat 17 years
+divergence 17 years
+hull_ma 17 years
+lead_lag fewer than 8 instruments
+ma_cross 17 years
+ma_crossover 17 years
+macd 17 years
+martingale_dca 17 years
+rsi_reversion 17 years
+seasonality 17 years
+stoch_rsi 17 years
+stretch_reversion 17 years
+ts_momentum 17 years
+vcp 17 years
+volume_spike 3 years
+aux_extreme {'ens': (-2.5264, -0.0073, 17), 'refit': (-0.4974, -0.0024, 17), 'trig': (-0.1799, -0.0008, 17)} moved 8 of 17
+bollinger_squeeze {'ens': (-1.7793, -0.0042, 17), 'refit': (-0.8576, -0.0025, 17), 'trig': (-1.4806, -0.0015, 17)} moved 3 of 17
+breakout {'ens': (-2.4939, -0.0076, 17), 'refit': (0.2064, 0.0006, 17), 'trig': (-1.2505, -0.0014, 17)} moved 2 of 17
+dead_cat {'ens': (-0.0206, -0.0001, 17), 'refit': (-1.3059, -0.0035, 17), 'trig': (None, 0.0, 17)} moved 0 of 17
+divergence {'ens': (2.6503, 0.008, 17), 'refit': (-0.5096, -0.0016, 17), 'trig': (0.2797, 0.0005, 17)} moved 3 of 17
+hull_ma {'ens': (-2.6086, -0.0047, 17), 'refit': (-1.356, -0.0027, 17), 'trig': (-0.399, -0.0004, 17)} moved 3 of 17
+lead_lag skipped fewer than 8 instruments
+ma_cross {'ens': (-0.3921, -0.0006, 17), 'refit': (0.3396, 0.0008, 17), 'trig': (0.278, 0.0006, 17)} moved 10 of 17
+ma_crossover {'ens': (-1.7794, -0.0076, 17), 'refit': (-2.7854, -0.0103, 17), 'trig': (-1.3446, -0.0021, 17)} moved 4 of 17
+macd {'ens': (-3.1007, -0.0057, 17), 'refit': (-0.8536, -0.0007, 17), 'trig': (-1.0, -0.0008, 17)} moved 1 of 17
+martingale_dca {'ens': (-9.3356, -0.0127, 17), 'refit': (None, 0.0, 17), 'trig': (None, 0.0, 17)} moved 0 of 17
+rsi_reversion {'ens': (2.6342, 0.0033, 17), 'refit': (-1.5331, -0.0035, 17), 'trig': (-1.0, -0.0013, 17)} moved 1 of 17
+seasonality {'ens': (-0.3962, -0.0011, 17), 'refit': (-0.2141, -0.0009, 17), 'trig': (-1.3547, -0.0041, 17)} moved 7 of 17
+stoch_rsi {'ens': (1.1037, 0.0015, 17), 'refit': (0.6837, 0.0016, 17), 'trig': (-1.2612, -0.0016, 17)} moved 6 of 17
+stretch_reversion {'ens': (5.1384, 0.012, 17), 'refit': (-1.0478, -0.0035, 17), 'trig': (-0.9682, -0.0012, 17)} moved 6 of 17
+ts_momentum {'ens': (-2.4582, -0.0081, 17), 'refit': (-1.9174, -0.0052, 17), 'trig': (-1.0, -0.0002, 17)} moved 1 of 17
+vcp {'ens': (-3.9965, -0.0119, 17), 'refit': (-0.2833, -0.0006, 17), 'trig': (-0.0247, -0.0, 17)} moved 2 of 17
+volume_spike {'ens': (0.6048, 0.0117, 3), 'refit': (1.036, 0.0214, 3), 'trig': (0.6174, 0.0134, 3)} moved 2 of 3
+OVERALL {'ens': (-3.5731, -0.0028, 275), 'refit': (-2.5305, -0.0019, 275), 'trig': (-1.5432, -0.0007, 275)}
+DONE

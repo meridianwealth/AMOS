@@ -1,0 +1,116 @@
+== 0. required_depth: the requirement in calendar years is invariant to bar size
+   D1(50%) years at SR 0.5: {'1d': np.float64(43.29), '4h': np.float64(43.29), '1h': np.float64(43.29), '15m': np.float64(43.29)}  spread 0  -> GREEN
+   plant P1 (bars as the unit): {'1d': np.float64(43.29), '4h': np.float64(7.215), '1h': np.float64(1.804), '15m': np.float64(0.451)} -> RED
+   SR* 0.145: span for 50%  514.7y, 80% 1176.2y; MinBTL cap at 10y span 1, at 30y 2
+   SR* 0.250: span for 50%  173.2y, 80%  395.7y; MinBTL cap at 10y span 2, at 30y 4
+   SR* 0.471: span for 50%   48.8y, 80%  111.5y; MinBTL cap at 10y span 5, at 30y 44
+   SR* 0.500: span for 50%   43.3y, 80%   98.9y; MinBTL cap at 10y span 6, at 30y 64
+   SR* 0.684: span for 50%   23.1y, 80%   52.9y; MinBTL cap at 10y span 18, at 30y 963
+   SR* 0.750: span for 50%   19.2y, 80%   44.0y; MinBTL cap at 10y span 28, at 30y 3024
+   SR* 1.000: span for 50%   10.8y, 80%   24.7y; MinBTL cap at 10y span 184, at 30y 100000
+   SR* 1.500: span for 50%    4.8y, 80%   11.0y; MinBTL cap at 10y span 28303, at 30y 100000
+   I4 MinBTL cap at 5 years, bar 1.0: 45 (BBLZ: about 45)
+== 1. census: spans per (instrument, interval) from the loop's trusted-prefix record
+   15m: n  946  years q10/q50/q90 [2.02, 5.98, 5.99]  door detects (50%/80%) SR 1.345/2.034 at the median span
+    1d: n 1043  years q10/q50/q90 [2.93, 17.52, 36.76]  door detects (50%/80%) SR 0.786/1.188 at the median span
+    1h: n  945  years q10/q50/q90 [2.03, 5.98, 5.99]  door detects (50%/80%) SR 1.345/2.034 at the median span
+    4h: n  945  years q10/q50/q90 [2.03, 5.98, 5.99]  door detects (50%/80%) SR 1.345/2.034 at the median span
+    8h: n  945  years q10/q50/q90 [2.03, 5.98, 5.99]  door detects (50%/80%) SR 1.345/2.034 at the median span
+== 1b. family profiles (pre-registered candidate, stride sample of 10 per interval, last 6,000 bars)
+   bollinger_squeeze  1d: rt/bar 0.0071 hold    13.3 bars rho1 +0.009 VR20 0.98 (p90 1.24)  §46.9 D2 span   14.1y  pilot D3   22.2y  (n 10)
+   breakout           1d: rt/bar 0.0221 hold    17.0 bars rho1 -0.019 VR20 0.98 (p90 1.11)  §46.9 D2 span   18.0y  pilot D3    7.2y  (n 10)
+   dead_cat           1d: rt/bar 0.0054 hold    23.6 bars rho1 +0.000 VR20 0.91 (p90 1.00)  §46.9 D2 span   25.0y  pilot D3   29.6y  (n 10)
+   divergence         1d: rt/bar 0.0198 hold    14.8 bars rho1 -0.016 VR20 0.79 (p90 0.97)  §46.9 D2 span   15.6y  pilot D3    8.0y  (n 10)
+   hull_ma            1d: rt/bar 0.0557 hold     8.9 bars rho1 -0.035 VR20 0.98 (p90 1.01)  §46.9 D2 span    9.5y  pilot D3    2.9y  (n 10)
+   log_corridor       1d: rt/bar 0.0012 hold   482.0 bars rho1 -0.010 VR20 0.86 (p90 0.95)  §46.9 D2 span  510.1y  pilot D3  130.3y  (n 10)
+   ma_cross           1d: rt/bar 0.0161 hold    26.6 bars rho1 -0.028 VR20 0.94 (p90 1.18)  §46.9 D2 span   28.1y  pilot D3    9.9y  (n 10)
+   ma_crossover       1d: rt/bar 0.0031 hold   111.9 bars rho1 -0.044 VR20 0.91 (p90 1.20)  §46.9 D2 span  118.4y  pilot D3   50.7y  (n 10)
+   macd               1d: rt/bar 0.0421 hold    13.3 bars rho1 -0.025 VR20 0.95 (p90 1.06)  §46.9 D2 span   14.0y  pilot D3    3.8y  (n 10)
+   martingale_dca     1d: rt/bar 0.2886 hold     2.5 bars rho1 -0.011 VR20 0.93 (p90 1.07)  §46.9 D2 span    2.7y  pilot D3    0.5y  (n 10)
+   rsi_reversion      1d: rt/bar 0.0115 hold    51.8 bars rho1 -0.044 VR20 0.83 (p90 0.90)  §46.9 D2 span   54.8y  pilot D3   13.8y  (n 10)
+   seasonality        1d: rt/bar 0.0426 hold     3.0 bars rho1 -0.028 VR20 0.89 (p90 0.93)  §46.9 D2 span    3.2y  pilot D3    3.7y  (n 10)
+   stoch_rsi          1d: rt/bar 0.0375 hold    13.3 bars rho1 -0.010 VR20 0.94 (p90 0.99)  §46.9 D2 span   14.0y  pilot D3    4.2y  (n 10)
+   stretch_reversion  1d: rt/bar 0.0203 hold    16.0 bars rho1 -0.023 VR20 0.81 (p90 0.98)  §46.9 D2 span   16.9y  pilot D3    7.8y  (n 10)
+   ts_momentum        1d: rt/bar 0.0146 hold    45.0 bars rho1 -0.014 VR20 0.98 (p90 1.30)  §46.9 D2 span   47.6y  pilot D3   10.9y  (n 10)
+   vcp                1d: rt/bar 0.0093 hold     4.1 bars rho1 +0.046 VR20 1.09 (p90 1.34)  §46.9 D2 span    4.3y  pilot D3   17.0y  (n 10)
+== 2. populations from bg_progress.jsonl (file order) and bg_passes.jsonl
+   infeasible rows 15379 over 7222 distinct cells; judged cells 2979; trial-spending cells 28499; passes 14
+   duration-floor kills: 2359 series; the smallest target at which ANY would spawn is SR* 2.33 (median 2.58); spawnable at SR* <= 1.5: 0
+   nominal trial cells per instrument: median 26, q90 275, max 960 over 1022 instruments
+   SR*=SESOI@10k|cap=none                     spent {'PARK': 24167, 'EXPLORATORY': 4332}  judged {'PARK': 1904, 'EXPLORATORY': 1075}  passes {'EXPLORATORY': 10, 'PARK': 4}
+   SR*=SESOI@10k|cap=instrument_holdout       spent {'PARK': 24265, 'EXPLORATORY': 4234}  judged {'PARK': 1927, 'EXPLORATORY': 1052}  passes {'EXPLORATORY': 10, 'PARK': 4}
+   SR*=SESOI@10k|cap=instrument_dev           spent {'PARK': 24167, 'EXPLORATORY': 4332}  judged {'PARK': 1904, 'EXPLORATORY': 1075}  passes {'EXPLORATORY': 10, 'PARK': 4}
+   SR*=0.25|cap=none                          spent {'PARK': 28499}  judged {'PARK': 2979}  passes {'PARK': 14}
+   SR*=0.25|cap=instrument_holdout            spent {'PARK': 28499}  judged {'PARK': 2979}  passes {'PARK': 14}
+   SR*=0.25|cap=instrument_dev                spent {'PARK': 28499}  judged {'PARK': 2979}  passes {'PARK': 14}
+   SR*=0.5|cap=none                           spent {'PARK': 28499}  judged {'PARK': 2979}  passes {'PARK': 14}
+   SR*=0.5|cap=instrument_holdout             spent {'PARK': 28499}  judged {'PARK': 2979}  passes {'PARK': 14}
+   SR*=0.5|cap=instrument_dev                 spent {'PARK': 28499}  judged {'PARK': 2979}  passes {'PARK': 14}
+   SR*=0.75|cap=none                          spent {'PARK': 21451, 'EXPLORATORY': 7048}  judged {'PARK': 1362, 'EXPLORATORY': 1617}  passes {'EXPLORATORY': 14}
+   SR*=0.75|cap=instrument_holdout            spent {'PARK': 21563, 'EXPLORATORY': 6936}  judged {'PARK': 1386, 'EXPLORATORY': 1593}  passes {'EXPLORATORY': 14}
+   SR*=0.75|cap=instrument_dev                spent {'PARK': 21451, 'EXPLORATORY': 7048}  judged {'PARK': 1362, 'EXPLORATORY': 1617}  passes {'EXPLORATORY': 14}
+   SR*=1.0|cap=none                           spent {'EXPLORATORY': 2345, 'PARK': 19918, 'CONFIRMATORY': 6236}  judged {'EXPLORATORY': 468, 'CONFIRMATORY': 1425, 'PARK': 1086}  passes {'CONFIRMATORY': 13, 'EXPLORATORY': 1}
+   SR*=1.0|cap=instrument_holdout             spent {'EXPLORATORY': 2285, 'PARK': 19978, 'CONFIRMATORY': 6236}  judged {'EXPLORATORY': 456, 'CONFIRMATORY': 1425, 'PARK': 1098}  passes {'CONFIRMATORY': 13, 'EXPLORATORY': 1}
+   SR*=1.0|cap=instrument_dev                 spent {'EXPLORATORY': 2345, 'PARK': 19918, 'CONFIRMATORY': 6236}  judged {'EXPLORATORY': 468, 'CONFIRMATORY': 1425, 'PARK': 1086}  passes {'CONFIRMATORY': 13, 'EXPLORATORY': 1}
+   SR*=1.5|cap=none                           spent {'CONFIRMATORY': 8531, 'PARK': 7965, 'EXPLORATORY': 12003}  judged {'CONFIRMATORY': 1886, 'PARK': 144, 'EXPLORATORY': 949}  passes {'CONFIRMATORY': 14}
+   SR*=1.5|cap=instrument_holdout             spent {'CONFIRMATORY': 8531, 'PARK': 16613, 'EXPLORATORY': 3355}  judged {'CONFIRMATORY': 1886, 'PARK': 757, 'EXPLORATORY': 336}  passes {'CONFIRMATORY': 14}
+   SR*=1.5|cap=instrument_dev                 spent {'CONFIRMATORY': 8531, 'PARK': 7965, 'EXPLORATORY': 12003}  judged {'CONFIRMATORY': 1886, 'PARK': 144, 'EXPLORATORY': 949}  passes {'CONFIRMATORY': 14}
+   SPLIT park@1.0|confirm@SESOI@10k|cap@ceiling       spent {'EXPLORATORY': 8521, 'PARK': 19978}  judged {'EXPLORATORY': 1881, 'PARK': 1098}  passes {'EXPLORATORY': 14}
+   SPLIT park@1.0|confirm@SESOI@10k|cap@SESOI@10k     spent {'EXPLORATORY': 6159, 'PARK': 22340}  judged {'PARK': 1464, 'EXPLORATORY': 1515}  passes {'EXPLORATORY': 13, 'PARK': 1}
+   SPLIT park@1.5|confirm@SESOI@10k|cap@ceiling       spent {'EXPLORATORY': 11886, 'PARK': 16613}  judged {'EXPLORATORY': 2222, 'PARK': 757}  passes {'EXPLORATORY': 14}
+   SPLIT park@1.5|confirm@SESOI@10k|cap@SESOI@10k     spent {'EXPLORATORY': 6476, 'PARK': 22023}  judged {'PARK': 1442, 'EXPLORATORY': 1537}  passes {'EXPLORATORY': 13, 'PARK': 1}
+   routes at SR* 0.5: {'parked': 2979, 'calendar_multiple_q25_q50_q75': [np.float64(1.18), np.float64(1.89), np.float64(6.92)], 'breadth_reachable_at_rho0.3': 1850, 'breadth_K_median': 1.5480269327098202}
+   routes at SR* 1.0: {'parked': 1086, 'calendar_multiple_q25_q50_q75': [np.float64(1.54), np.float64(1.81), np.float64(1.81)], 'breadth_reachable_at_rho0.3': 1021, 'breadth_K_median': 2.760994702410567}
+   pass AMD.US        breakout          span  36.8y  detect50/80 0.54/0.82  D2 17.98y  trials before 4 cap(hold/dev)@0.5 8/131  -> PARK
+   pass AMD.US        ma_cross          span  36.8y  detect50/80 0.54/0.82  D2 28.13y  trials before 5 cap(hold/dev)@0.5 8/131  -> PARK
+   pass CHFSGD.FOREX  stretch_reversion span  26.8y  detect50/80 0.64/0.96  D2 15.54y  trials before 1 cap(hold/dev)@0.5 5/45  -> PARK
+   pass CHFZAR.FOREX  stretch_reversion span  22.8y  detect50/80 0.69/1.04  D2 15.4y  trials before 1 cap(hold/dev)@0.5 5/29  -> PARK
+   pass MXNZAR.FOREX  stretch_reversion span  36.4y  detect50/80 0.55/0.82  D2 16.18y  trials before 1 cap(hold/dev)@0.5 8/125  -> PARK
+   pass MXNZAR.FOREX  stoch_rsi         span  36.4y  detect50/80 0.55/0.82  D2 13.43y  trials before 7 cap(hold/dev)@0.5 8/125  -> PARK
+   pass ABBN.SW       ma_cross          span  31.2y  detect50/80 0.59/0.89  D2 28.2y  trials before 5 cap(hold/dev)@0.5 7/73  -> PARK
+   pass 009150.KO     breakout          span  30.8y  detect50/80 0.59/0.90  D2 18.39y  trials before 4 cap(hold/dev)@0.5 7/70  -> PARK
+   pass AIQUY.US      divergence        span  25.2y  detect50/80 0.65/0.99  D2 15.68y  trials before 12 cap(hold/dev)@0.5 5/38  -> PARK
+   pass ATEYY.US      macd              span  25.1y  detect50/80 0.66/0.99  D2 14.06y  trials before 8 cap(hold/dev)@0.5 5/37  -> PARK
+   pass CHRW.US       rsi_reversion     span  29.0y  detect50/80 0.61/0.92  D2 54.89y  trials before 3 cap(hold/dev)@0.5 6/57  -> PARK
+   pass DPLM.LSE      ma_crossover      span  36.8y  detect50/80 0.54/0.82  D2 116.4y  trials before 6 cap(hold/dev)@0.5 8/131  -> PARK
+   pass MCK.US        stoch_rsi         span  36.8y  detect50/80 0.54/0.82  D2 14.06y  trials before 7 cap(hold/dev)@0.5 8/131  -> PARK
+   pass PSO.US        stretch_reversion span  29.9y  detect50/80 0.60/0.91  D2 16.96y  trials before 1 cap(hold/dev)@0.5 6/63  -> PARK
+== 3. break tests (block bootstrap of 6 real daily series, block 20)
+   I0 vectorised door vs estate MinTRL: 200/200 agree
+   I2 analytic door power vs simulated door (real tails, no dependence): max |err| 0.029 -> GREEN
+     base 0: holdout t-statistic variance ratio 0.75 (1.00 iid)
+     base 1: holdout t-statistic variance ratio 1.30 (1.00 iid)
+     base 2: holdout t-statistic variance ratio 0.83 (1.00 iid)
+     base 3: holdout t-statistic variance ratio 1.13 (1.00 iid)
+     base 4: holdout t-statistic variance ratio 0.94 (1.00 iid)
+     base 5: holdout t-statistic variance ratio 0.86 (1.00 iid)
+   S3a door model error on real dependence: iid 0.041 vs kappa=VR 0.049
+     AR(1) 0.2, s=0.0: door 0.085  model iid 0.050  Lo kappa 0.090
+     AR(1) 0.2, s=0.5: door 0.242  model iid 0.174  Lo kappa 0.222
+     AR(1) 0.2, s=1.0: door 0.428  model iid 0.409  Lo kappa 0.425
+   S1 park at SR* 0.25: door-passing edges lost s=0.0:1.0 s=0.25:1.0 s=0.5:1.0 s=0.75:1.0 s=1.0:1.0 s=1.5:1.0 s=2.0:1.0
+   S1 park at SR* 0.5: door-passing edges lost s=0.0:1.0 s=0.25:1.0 s=0.5:1.0 s=0.75:1.0 s=1.0:1.0 s=1.5:1.0 s=2.0:1.0
+   S1 park at SR* 0.75: door-passing edges lost s=0.0:0.196 s=0.25:0.131 s=0.5:0.1 s=0.75:0.099 s=1.0:0.107 s=1.5:0.139 s=2.0:0.164
+   S1 park at SR* 1.0: door-passing edges lost s=0.0:0.118 s=0.25:0.079 s=0.5:0.058 s=0.75:0.056 s=1.0:0.059 s=1.5:0.08 s=2.0:0.099
+   S1 park at SR* 1.5: door-passing edges lost s=0.0:0.004 s=0.25:0.002 s=0.5:0.001 s=0.75:0.001 s=1.0:0.001 s=1.5:0.001 s=2.0:0.002
+   S1 FDR among door passes at a 10% prior: {'park=none|s=0.5': 0.535, 'park=none|s=1.0': 0.337, 'park=0.75|s=0.5': 0.507, 'park=0.75|s=1.0': 0.314, 'park=1.0|s=0.5': 0.519, 'park=1.0|s=1.0': 0.323}
+   S2 circularity: SR* := the cell's own DEVELOPMENT Sharpe vs a fixed 0.75, 20y span
+     s=0.0: fixed keeps True; circular keeps 0.004; door passes 0.049, of which the circular park loses 0.049
+     s=0.5: fixed keeps True; circular keeps 0.189; door passes 0.288, of which the circular park loses 0.233
+     s=1.0: fixed keeps True; circular keeps 0.845; door passes 0.723, of which the circular park loses 0.111
+   S4 MinBTL: N null cells of one instrument, 20y span (dev 15y, holdout 5y), SR* 0.75
+     N    12 (cap hold 12, dev 308): P(any null pass) 0.245, E[null passes] 0.55, E[best holdout SR] 0.495
+     N    48 (cap hold 12, dev 308): P(any null pass) 0.425, E[null passes] 2.40, E[best holdout SR] 0.693
+     N   308 (cap hold 12, dev 308): P(any null pass) 0.675, E[null passes] 13.91, E[best holdout SR] 0.900
+   S5 uncounted trials: K correlated cells (bar sizes) of one null instrument
+     K 3 rho 0.6: P(any null cell passes the door) 0.109 (per-cell nominal 0.05)
+     K 5 rho 0.6: P(any null cell passes the door) 0.148 (per-cell nominal 0.05)
+     K 5 rho 0.3: P(any null cell passes the door) 0.201 (per-cell nominal 0.05)
+   S6 cost: depth computed on GROSS vs NET Sharpe (trips/yr, round-trip cost, vol)
+     kraken      trips  3 vol 0.3: drag 0.160 net +0.590; span gross  19.2y net   31.1y; power at the gross span 0.36
+     kraken      trips 10 vol 0.3: drag 0.533 net +0.217; span gross  19.2y net  230.5y; power at the gross span 0.12
+     kraken      trips 10 vol 0.6: drag 0.267 net +0.483; span gross  19.2y net   46.3y; power at the gross span 0.28
+     ibkr_equity trips  3 vol 0.3: drag 0.011 net +0.739; span gross  19.2y net   19.8y; power at the gross span 0.49
+     ibkr_equity trips 10 vol 0.3: drag 0.037 net +0.713; span gross  19.2y net   21.3y; power at the gross span 0.47
+     ibkr_equity trips 10 vol 0.6: drag 0.018 net +0.732; span gross  19.2y net   20.2y; power at the gross span 0.48
+== GREEN: 7 of 7 invariants hold; 6 of 6 plants read RED

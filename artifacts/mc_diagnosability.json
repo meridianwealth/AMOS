@@ -1,0 +1,120 @@
+{
+  "incidents": 600,
+  "result": {
+    "estate": {
+      "answerable": {
+        "BEFORE": 0.0,
+        "WHAT": 0.345,
+        "WHEN": 0.16666666666666666,
+        "WHICH": 0.0,
+        "WHY": 0.0
+      },
+      "by_incident": {
+        "cache_truncation": {
+          "BEFORE": 0.0,
+          "WHAT": 0.0,
+          "WHEN": 0.0,
+          "WHICH": 0.0,
+          "WHY": 0.0
+        },
+        "judge_exception": {
+          "BEFORE": 0.0,
+          "WHAT": 1.0,
+          "WHEN": 1.0,
+          "WHICH": 0.0,
+          "WHY": 0.0
+        },
+        "lost_submit": {
+          "BEFORE": 0.0,
+          "WHAT": 0.0,
+          "WHEN": 0.0,
+          "WHICH": 0.0,
+          "WHY": 0.0
+        },
+        "restart_mid_decision": {
+          "BEFORE": 0.0,
+          "WHAT": 1.0,
+          "WHEN": 0.0,
+          "WHICH": 0.0,
+          "WHY": 0.0
+        },
+        "vendor_404_storm": {
+          "BEFORE": 0.0,
+          "WHAT": 0.0,
+          "WHEN": 0.0,
+          "WHICH": 0.0,
+          "WHY": 0.0
+        },
+        "venue_cancel": {
+          "BEFORE": 0.0,
+          "WHAT": 0.0,
+          "WHEN": 0.0,
+          "WHICH": 0.0,
+          "WHY": 0.0
+        }
+      },
+      "crash_loss": 0.17833333333333334,
+      "mean_answerable": 0.10233333333333333,
+      "n": 600,
+      "scan_median": 362.5
+    },
+    "proposed": {
+      "answerable": {
+        "BEFORE": 1.0,
+        "WHAT": 1.0,
+        "WHEN": 1.0,
+        "WHICH": 1.0,
+        "WHY": 1.0
+      },
+      "by_incident": {
+        "cache_truncation": {
+          "BEFORE": 1.0,
+          "WHAT": 1.0,
+          "WHEN": 1.0,
+          "WHICH": 1.0,
+          "WHY": 1.0
+        },
+        "judge_exception": {
+          "BEFORE": 1.0,
+          "WHAT": 1.0,
+          "WHEN": 1.0,
+          "WHICH": 1.0,
+          "WHY": 1.0
+        },
+        "lost_submit": {
+          "BEFORE": 1.0,
+          "WHAT": 1.0,
+          "WHEN": 1.0,
+          "WHICH": 1.0,
+          "WHY": 1.0
+        },
+        "restart_mid_decision": {
+          "BEFORE": 1.0,
+          "WHAT": 1.0,
+          "WHEN": 1.0,
+          "WHICH": 1.0,
+          "WHY": 1.0
+        },
+        "vendor_404_storm": {
+          "BEFORE": 1.0,
+          "WHAT": 1.0,
+          "WHEN": 1.0,
+          "WHICH": 1.0,
+          "WHY": 1.0
+        },
+        "venue_cancel": {
+          "BEFORE": 1.0,
+          "WHAT": 1.0,
+          "WHEN": 1.0,
+          "WHICH": 1.0,
+          "WHY": 1.0
+        }
+      },
+      "crash_loss": 0.125,
+      "mean_answerable": 1.0,
+      "n": 600,
+      "scan_median": 3.0
+    }
+  },
+  "seed": 20260930
+}

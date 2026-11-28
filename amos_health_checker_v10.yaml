@@ -1,0 +1,2442 @@
+meta:
+  title: 'AMOS Health Checker v10 — consolidated design (2026-09-11); v9 folded together with the v10 fold-in
+    (rulings H66-H75, build steps 31-35, RATIFIED by Hussain 2026-09-09 with machine reproduction the standing
+    condition — REPRODUCED byte-identically on this machine 2026-09-11 before this consolidation). v10 makes the
+    invisible observable, judges decisions apart from outcomes, converts hindsight into governed prediction, and
+    hardens closure — all inside existing machinery, no new engines. Prior title follows.
+    v9 (superseded): AMOS Health Checker v9 — consolidated design (2026-09-09); v8 folded together with the v9 fold-in
+    (Master Sovereign End-to-End Assurance Standard implementation): carried amendment H35a, rulings H46–H65, build
+    steps 23–30. v9 is additive: v8 verifies things are healthy and present; v9 requires proof they are effective,
+    causal, and closed in minimum safe time. HEALTHY is not EFFECTIVE; EFFECTIVE is not SUFFICIENT; FUNCTIONING is
+    not MISSION CONTRIBUTING — these distinctions become checkable states.'
+  supersedes:
+  - amos_loop_health_harness_v1.yaml
+  - amos_health_checker v2–v6 overlays
+  - amos_health_checker_v7.yaml (kept on disk marked superseded, 2026-09-08)
+  - amos_health_checker_v8.yaml (kept on disk marked superseded, 2026-09-09)
+  - amos_health_checker_v9.yaml (kept on disk marked superseded, 2026-09-11)
+  governing_framework: 'The Master Sovereign End-to-End Assurance Standard (adopted 2026-09-08) governs, layered
+    over the Master Architectural Control Standard v2.1 (adopted 2026-09-08); v9 is their joint implementation in
+    the checker estate. Standing estate rulings win conflicts until Hussain rules otherwise — v8''s two ruled
+    conflicts stand (scorecard shape: overall percentage REJECTED, H19 upheld, embedded in H44; remediation
+    authority: H38a+H38b ratified as one package, full auto-apply REJECTED). Primary optimisation target adopted:
+    TIME-TO-CORRECTNESS, subject to the H19 lexicographic constraints. NOTED GAP, carried from addendum 219 and
+    still true 2026-09-09: neither governance document is held in repo, vault, or Downloads — every citation to
+    them remains a citation to documents the estate does not hold; committing both remains an open item of the
+    standard''s own adoption act.'
+  marked_corrections_2026_09_11:
+  - 'FRDBA RE-GROUNDING (the 243/251 pattern, third instance): the v10 design names FRDBA-ADD-001 v1.2
+    (Reality Discovery Backbone) as a governing addendum "committed to the repo". It is NOT HELD anywhere -
+    repo, vault, or Downloads (searched 2026-09-11). Its load-bearing content survives in the H66-H75 ruling
+    texts themselves via the ruled break-test trims (ten observability grades -> four states; thirteen
+    detector tests -> five checks; twelve maturity stages -> five labels); the rulings stand on their ledger
+    ratification (2026-09-09, landed addendum 252). If the document ever surfaces, committing it supersedes
+    this note by its own act.'
+  - 'STALE ASKS in the v10 design, carried CLOSED with cites, not re-asked (R2): layer map RATIFIED
+    (addendum 239); Level-1 equivalence CONFIRMED with the A3 mapping (addenda 240, 246); v9 sim
+    reproductions CLOSED byte-identical (addendum 242). The v10 sim reproduction condition is SATISFIED:
+    checker_v10_vs_v9_sim.py reproduced byte-identically on this machine 2026-09-11 (totals 494.5 / 182.2 /
+    318.8; silent classes 290.4->17.8, 23.4->3.5, 51.1->10.7; false alarms 9.7 / 14.3 / 84.3).'
+  marked_corrections_2026_09_11b:
+  - 'B-REVISION CONSOLIDATED (ratified as amended by Hussain 2026-09-09; landed 2026-09-11, addendum 254):
+    H55 amended to the hypothesis-competitor form (H55a below - assigned-objector refuted, Nemeth 2001 grade
+    A); the ratified preamble + done-measure governance land in the goal_contract_governance block; H35a
+    scope explicitly includes the vault (clarification inside the H35a block). The v7-rev pattern: same-day
+    amendment of a ratified design, not a new fold - the v11 moratorium is untouched.'
+  - 'PHANTOM REFERENCE #4 (the 243/251/252 pattern): POST_V10_PRIORITY_ORDER.md, carried by reference in the
+    b-revision, is NOT HELD anywhere. The ratified ORDER is recovered verbatim from the design text itself
+    (done-measures first; localisation and judge sims concurrent per S-R5; AMBER graduation ambient;
+    constitutional watch at v11) and recorded in post_v10_priority_order below; the "corrected sim designs"
+    are unrecoverable - the existing sims are re-run against the amended judge instead, results beside them.'
+  marked_corrections_2026_09_10:
+  - 'RE-GROUNDING (addendum 243, C1): the two governing standards named in meta.governing_framework
+    ("Master Sovereign End-to-End Assurance Standard", "Master Architectural Control Standard v2.1")
+    are NOT HELD anywhere - repo, vault, or Downloads; a 25-term content sweep of the July architecture
+    packages also found none of their constructs. Their citations here and in code are HISTORICAL
+    PROVENANCE of the fold-in design documents only. The authority for H34-H65 and every v8/v9
+    mechanism is the dated ledger ratifications alone (addenda 219-222, 237-243), which are real and
+    sufficient. If either document is ever recovered and committed, this correction is superseded by
+    that act.'
+  - 'RESOLUTION of the re-grounding correction above, same day (addendum 251): both standards were
+    RECONSTRUCTED from the estate fossils, code-verified, web-benchmarked, vault-cross-checked (rev 2,
+    addendum 250) and RATIFIED as AMOS_ARCHITECTURAL_CONTROL_STANDARD_v1.md (ACS) and
+    AMOS_SOVEREIGN_ASSURANCE_STANDARD_v1.md (SAS) - estate provenance. Legacy v2.1 sNN citations in this
+    file resolve via the ACS concordance (pinned); the governing framework is now HELD, as estate documents.'
+  marked_corrections_2026_09_08:
+  - 'H11 count: SEVEN independent checkers -> EIGHT independent checkers (corrected from seven after H34)'
+  - 'meta.scope.in_scope first line: the residual per-checker-count phrase (flagged in the v6 review, third generation
+    carrying it) -> "test every component through the eight checkers". Closes that finding permanently.'
+  purpose: Diagnose and report everything about the estate — every component, loop, joint, learner, the architecture
+    and the goal — in plain words with a fix class; never edit a loop; log every check.
+  scope:
+    in_scope:
+    - test every component through the eight checkers (corrected 2026-09-08 after H34; was the per-count phrase
+      flagged in the v6 review)
+    - detect stuck and hallucination
+    - measure productivity and drift
+    - check architecture sync and governance conformance
+    - keep the goal clear with the owner
+    - watch the joints between loops
+    - REPORT all of it in plain words with a fix class
+    - log every check
+    out_of_scope_for_now:
+    - appointing reviewers
+    - declaring shadow phases
+    - buy-vs-build decisions
+    - making changes to any loop — the checker reports and proposes; it never edits
+    gap_register_role: 'a REPORTING surface: every gap the checkers find (incl. the operational ones — order idempotency,
+      reconciliation, corporate actions, secrets, backups, bus factor, disconnects, clocks) is listed with size,
+      owner and fix class; adoption is a separate act'
+  checkers:
+  - CORRECT (safety invariants)
+  - ALIVE (bounded liveness)
+  - GROUNDED (every output cites a real record)
+  - PRODUCTIVE (yield vs control charts)
+  - ARCHITECTURE (spec↔code↔governance conformance)
+  - DOUBLE_LOOP (goal clarity)
+  - HARMONY (the joints)
+  - CAPABILITY (does the right architecture exist at all — added 2026-09-08, H34)
+  ledger: ATTESTED is not a checker — it is the one append-only harness ledger every checker writes to; every check
+    leaves a receipt
+  score: per component = minimum across the eight checkers (eighth CAPABILITY, 2026-09-08, H34), 0–4 bands (ML Test Score rule); the Crew page shows
+    the word — fine / watch / not graded — and the failing lens
+  posture: read-only over every loop's traces and ledgers; sandbox planted worlds (zero KC4); writes only its own
+    harness ledger
+  zero_trial_rule: Harness runs consume ZERO KC4 trials. They execute only on synthetic series, bootstrap resamples,
+    or already-spent windows — never on the live held-out. Stated here so nobody counts them.
+  wire_do_not_duplicate: 'The harness reuses, and must not re-implement: research/monte_carlo.py (both methods),
+    research/hansen_spa.py, research/deflated_sharpe.py, research/walk_forward.py, research/holdout.py, runtime/regime_filter.py,
+    strategy_testing/kill_criteria.py, research/detectability.py, and the existing defect-pin suites. The write
+    session reconciles this list against the repo before coding.'
+  goal_80_20: I/D/R fix classes resolvable from the page; C/G are the <= 20% that go to Claude Code
+  naming_note_v9: >
+    The standard forbids treating this capability as merely a health checker.
+    File continuity kept as health_checker_v9; renaming the package to
+    assurance kernel is a G-class decision offered to Hussain, not assumed.
+  discipline_v10: >
+    No further fold (v11-class) is accepted until v10's steps are built -
+    spec ahead of build is the estate's named skew class.
+  scope_shift_v9: >
+    Everything in v8 remains in force: eight checkers, ATTESTED, H1-H45
+    (with H35a landed in this consolidation act — verified absent from the
+    v8 master 2026-09-09), build steps 1-22 as sequenced and built
+    (addendum 221). v9 deepens what a claim, a diagnosis, a fix, and a
+    closure must prove. Steps 1-22 are byte-untouched below; H35a's
+    step-15 DoD amendment is carried inside the H35a ruling block itself,
+    amending forward, never retro-editing a built act.
+structure:
+  structure: EIGHT INDEPENDENT CHECKERS (eighth CAPABILITY added 2026-09-08 under H34; was seven) — Correct, Alive,
+    Grounded, Productive, Architecture, Double-loop, HARMONY, CAPABILITY — each its own process with its own cadence, detection record and earned freeze authority; all write to ONE
+    harness ledger; a checker's own failure stalls only itself (monolith coupling froze the estate 55 false-freeze
+    days in 24 weeks vs 11 segmented)
+  freeze_scope: authority scoped to the loop whose station was flagged; cross-loop only via shared fact types; STORM
+    MODE (H31) suspends all freeze authority while the estate-wide false-alarm budget is exceeded
+  basis: 'checkersim.py: segmentation by lens cut false-freeze days 5x; tiering by lens (whole lens weekly) cost
+    7x more in undetected-fault damage than tiering by check cost'
+cadence:
+  rule: EVERY checker runs a LIGHT probe nightly and a HEAVY suite weekly (monthly where measured detection holds);
+    no lens is ever entirely weekly
+  rotation: H29 — each night a random seventh of components ALSO gets its heavy suite; no component goes more than
+    ~7 days without a heavy look and evasive faults cannot time the schedule
+  light_nightly:
+    Correct: invariants, cheap metamorphic relations, smoke planted cases
+    Alive: heartbeats, time-in-stage deadlines, queue ages, repeat-action detector
+    Grounded: deterministic record checks on money/ruling outputs + sample
+    Productive: control-chart points
+    Architecture: traceability diff on the day's commits, orphan-citation scan
+    Double_loop: attribution of the day's work to goal lines
+  heavy_weekly:
+    Correct: full planted-world suites from design_sims, mutation drills
+    Alive: loop-detection over the week's traces
+    Grounded: full atomic-claim pass
+    Productive: constraint finder, drift tests
+    Architecture: full reflexion model, governance conformance table, chaos drills
+    Double_loop: vision-drift classification, compounding check
+  quarterly_or_on_change:
+  - coverage (SBC n=1000) for every quoted quantile
+  - replication of published effects
+  - architecture benchmark (archsim)
+  - blockers ranking
+  measured: 'checkersim.py: light-nightly + heavy-weekly reached 0.6-day detection and fault cost 9 at 40% of the
+    compute of everything-nightly (0.2 days, cost 3); tiering by lens gave 3.3 days and cost 66'
+freeze_policy:
+  red: spawn and judge frozen; attribution to a station; fix is its own act; harness re-run green before resuming
+  amber: control-limit alarm — investigation opened, loop continues; three consecutive ambers on one metric = red
+  false_alarm: logged against H10; two false alarms from one suite = suite quarantined with a dated note until repaired
+  authority: only suites with 100% mutation recall AND false-alarm rate under the ruled floor may raise RED; all
+    others AMBER-only until they earn it (authority ladder)
+  scope: RED in a fabric station freezes fabric level-moves; RED in a creation station freezes spawn and judge;
+    RED in a testing station freezes promotions; cross-loop freeze only when a shared fact type (targeting table,
+    scorecard) is affected
+checkers:
+  correct:
+    generators:
+    - id: empirical_bootstrap
+      what: stationary block-bootstrap of real instrument returns (dependence preserved), with NO planted content
+        — the pure-null series
+      note: same resampler the SPA null uses; here it generates full price paths, nothing is fitted to it
+    - id: parametric_jump_sv
+      what: jump-diffusion with stochastic volatility (Merton/Heston family) — planted drift patches of known Sharpe
+        at known times and regimes
+      note: deliberately a different model family from the loop's Yang-Zhang realized-vol and HMM machinery
+    - id: adversarial_regimes
+      what: regime-switching paths with planted, filtered-detectable switches, plus hostile cases — regime-in-regime,
+        trend-with-jumps, volatility bursts inside calm labels
+      note: exists to make the regime detector and the edge map fail honestly, not to flatter them
+    planted_defects:
+    - mixed price basis (S023 replay)
+    - look-ahead field
+    - survivor-only universe
+    - duplicated series under two names
+    - smoothed labels
+    - missing embargo
+    - both _d and _4h fields
+    suites:
+      planted_truth:
+        what: run the ENTIRE loop end-to-end on generated paths where content is known
+        checks:
+        - 'false_pass_rate: pure-null runs reaching status passed ~ H1 alpha, inside its binomial interval'
+        - 'power: planted edges recovered at H2 rates at MinTRL lengths; misses reported by station reached'
+        - 'deflation_calibration: best deflated score across N null trials must NOT clear gate 2 (False Strategy
+          Theorem replicated on our own machinery)'
+        - 'regime_lag: detector finds planted switches within the lag F28 later assumes; measured lag distribution
+          published'
+        - 'cluster_recovery: planted correlated families recovered as clusters; planted tail dependence found by
+          the lower-tail estimator; effective N within +/-1 of planted truth'
+        - 'defect_catching: every planted defect stopped at the station that owns it (data gate, standing rules,
+          embargo)'
+        - 'attribution_calibration: planted telemetry breaches map to their dial''s route at 100%; double-crossings
+          resolve to the FIRST dial crossed'
+        - 'remedy_routing: planted data shortfalls take the ruled remedy order; parked items carry their shortfall
+          number'
+      coverage:
+        modules:
+        - MinTRL
+        - PSR
+        - drawdown loss quantile
+        - triple-penance time quantile
+        method: generate from a known model, compute the 95% bound, count exceedances across 1000 replications;
+          rank-histogram shape read per Talts for the direction of any miscalibration
+      metamorphic:
+        relations:
+        - scale returns by k>0 -> DSR, downside correlation, cluster ids unchanged
+        - add an exact duplicate strategy -> effective N unchanged AND gate 4 fails the duplicate
+        - shift regime labels one bar forward -> regime-lag door fails
+        - permute trial insertion order -> registry, clusters, effective N identical
+        - reverse the time axis -> point-in-time checks fire
+        - reorder OHLC columns -> data gate verdict unchanged
+        - shift every window by exactly one embargo length -> verdicts unchanged
+        - replace averaging with best-variant selection in a sandbox -> ensemble invariant flags it
+      mutation:
+        what: in a sandbox, deliberately break one station at a time (drop the embargo, smooth the labels, double-count
+          a trial, widen a register pattern) and confirm the harness goes RED and attributes the break to the right
+          station
+        note: this is the harness testing itself (H10); it extends the project's defect-pin practice from reference
+          repairs to every station
+      replication:
+        what: the known-knowns tier must re-find time-series momentum (Moskowitz-Ooi-Pedersen 2012), cross-sectional
+          momentum (Jegadeesh-Titman 1993) and carry (Koijen et al. 2018) on our universe
+        tolerance: H7 — diagnosis trigger only; a miss opens a data-vs-engine investigation, it does not gate
+    adversarial_worlds:
+      classes:
+      - crisis replays (2008, 2020, 2022, flash-crash days)
+      - adverse-selection fills
+      - liquidity evaporation
+      - stop-hunt paths
+      - correlation collapse (book-level)
+      - venue outage
+      outputs:
+      - stress margin per strategy per class (distance of each F28 dial from breach)
+      - tester stress accuracy (did channels alarm in the right order)
+      rule: a negative stress margin under the mildest class -> AMBER annotation on the scorecard row; never an
+        automatic retire; stress margins never edit F28 (M-R4/M-R5 preserved)
+    creation_station_requirements:
+      data_gate:
+      - catches every planted defect
+      - verdict invariant to column order
+      regime_detect:
+      - planted switches within stated lag
+      - future-perturbation invariance
+      - smoothed labels voided
+      trial_registry:
+      - N in = N rows
+      - permutation invariance
+      - duplicates not double-counted
+      edge_map:
+      - planted regime-conditional edge maps to the right regime weights
+      - in-sample-only fit verified
+      family_conventions:
+      - planted plateau recognised
+      - planted cliff rejected
+      spawn:
+      - freeze absolute under mutation (attempted post-spawn edit refused)
+      - shape→family map version stamped
+      pilot_test:
+      - pilot windows leak-free under planted overlap
+      - 'continue-or-kill only: planted adjustment attempt refused'
+      spec_ensemble:
+      - planted lucky variant does not dominate the average
+      - selection sandbox flagged
+      regime_weight_test:
+      - null benchmark and SPA null wired
+      - nested cases counted as one trial
+      judge:
+      - false pass ~ alpha
+      - power per H2
+      - quantile coverage per H3
+      - duplicate fails gate 4
+      scorecard:
+      - every harness run leaves no row, no trial, no held-out consumption
+      edge_screen:
+      - planted edges detected regime-blind (label not an input)
+      - planted shapes classified to the right family slot
+      not_ready_remedy:
+      - planted shortfall (short by N) routes to the correct remedy in order — pool, source, re-bar, park
+      - no floor lowered to admit the short series
+      tier_budget:
+      - planted survival counts re-rule the split with the ruled shrinkage toward 50/35/15
+      - no re-ruling fires below the minimum forward count
+      known_knowns_inventory:
+      - a planted published-effect entry reaches edge_screen as a KK hypothesis with its citation intact
+      forward_results_lanes:
+      - planted live telemetry crossing exactly one known F28 dial produces exactly that attribution route
+      - planted no-dial-crossed score decline routes to retire and writes the fade rate to g5 priors
+      - no lane ever edits a stored recipe (attempted edit refused under mutation)
+      - paper trades weighted below live per the ruled exchange rates
+  alive:
+    deadlines: max time-in-stage and max queue age per stage set from the first phase's MEASURED distribution (control
+      limits); `unmeasured` until then — no invented deadlines
+    repeat_action_detector: identical action set across N ticks with no state change = loop; N from measured baseline
+  grounded:
+    deterministic_first: record id exists · cited field matches · record timestamp precedes the output; any failure
+      = hallucination class defect, emitter halted
+    llm_assist: atomic-claim extraction by an LLM is AMBER-only, never a red trigger
+    coverage: full check on outputs that move money or change a ruling; sampled elsewhere with the sample rate on
+      its own control chart
+  productive:
+    dashboard:
+      per_batch_metrics:
+      - placebo pass rate
+      - survival by tier
+      - deflation hurdle trajectory
+      - effective N vs raw trials
+      - held-out consumption
+      - unmeasured share at gate 4
+      - SPEC SILENT count per family
+      - attribution-route frequencies
+      - live-vs-predicted retention
+      alarm_rule: H8 — 3-sigma control limits; an alarm names the station, not just the metric
+  architecture:
+    basis: reflexion models compare a high-level intended architecture with a model extracted from the code and
+      classify each dependency as convergent, divergent or absent (Murphy–Notkin–Sullivan 2001, grade A); architectural
+      drift/erosion (Perry–Wolf) must be checked regularly because it cannot be prevented by construction; requirements
+      traceability matrices; evolutionary-architecture fitness functions (grade B)
+    sync_spec_to_code:
+      method: 'reflexion model per loop: intended = spec nodes and edges (YAML) + glossary; source model = module/function
+        graph extracted from the repo + test names; classify every mapping as CONVERGENT (spec node ↔ module ↔ test
+        all present), DIVERGENT (code does something the spec does not say, or spec says something the code does
+        not do), ABSENT (spec node with no module or no test)'
+      outputs:
+      - 'traceability matrix: spec node → module(s) → tests → register rows'
+      - drift list with class and first-seen date
+      - 'the v21→v23 skew class: spec text that never landed as code, and code that never landed as spec'
+      rule: a DIVERGENT or ABSENT item on a money-moving or judge-path node is RED (freeze scoped to that loop);
+        elsewhere AMBER with a runbook entry
+    governance_conformance:
+      checks:
+      - every in-force register row has at least one enforcement point in code (a refusal, a pin, a test) — rows
+        with none are GAPS
+      - every ruling id cited in code, spec or ledger exists in the register — citations of non-existent rulings
+        are hallucinations (the R-EST-3 collision class)
+      - 'ledger addenda append-only; register edits only via addendum (mutation: in-place edit → caught)'
+      - two-lane classification present on every decision path; a research-lane change occurring mid-phase is a
+        violation
+      - 'single-writer map: exactly one producer per fact type in the code graph'
+      - mandate anchors (long-only, no borrowed exposure, screen-on-touch, Sharia sign-off gate) have refusal tests
+        that fire under mutation
+      - 'KC4 completeness: every path that runs a rule on data writes a registry row before it reads the answer'
+      outputs:
+      - 'governance conformance table: ruling → enforcement point → test → last verified'
+      - gap list (rows without enforcement) and orphan list (citations without rows)
+    workflow_optimisation:
+      method: from the latency ledger, attribute each unit of waiting to the rule or structure that caused it (boundary
+        wait, sequential stage, per-strategy re-measurement, empty batch, missing input); rank by days lost; for
+        each, classify the remedy under the first law — WAITING removable (propose) vs EVIDENCE (never propose)
+      outputs:
+      - ranked proposals with expected days recovered, each tagged I (input) / R (re-rule within rules) / G (new
+        ruling) / C (code); evidence-touching items listed as 'not proposable' with the law that forbids them
+      guard: proposals never shorten held-out, maturation, MinTRL or gate thresholds; the lens may only propose
+        re-timing, overlap, pooling, WIP and inputs (streamlining doctrine)
+    blockers_register:
+      method: 'dependency graph of what is blocked on what: inputs owed (envelope, names, sign-offs), data (feeds,
+        cache fields), vendor tiers, rulings pending, code acts pending; each with owner, cost to unblock, what
+        it unlocks (the B1–B8 pattern generalised and kept live)'
+      outputs:
+      - blockers table ranked by value-unlocked ÷ cost, owner named, age tracked; a blocker older than one phase
+        with no owner action is AMBER on the desk
+    architecture_goal:
+      form: 'LEXICOGRAPHIC, never a weighted sum: (1) constraints — false-pass share <= alpha-derived cap, zero
+        mandate incidents, evidence parameters untouched; (2) maximise matured alpha toward the capital milestone;
+        (3) minimise cost; ties -> the simpler design'
+      ambiguity_test: share of plausible goal weightings under which the best design changes (robust decision-making);
+        if a weighted-sum goal is ever proposed and its ambiguity score exceeds 0.10, the checker refuses to optimise
+        and asks for the goal to be ruled
+      basis: 'architecture MC (archsim.py, 300 seeds, fault injection): weighted-sum goals flipped the winning design
+        20% of the time and ''capital-first'' selected a design that doubled false positives; the lexicographic
+        order selected the same design under every weighting'
+      first_findings:
+      - 'data gate = single point of failure: 6%/phase outage costs 7% alpha and all incidents -> proposal: replica
+        gate (fix class C, cost 20)'
+      - two-lane cadence worth ~200 days of waiting over 24 phases
+      - aggressive WIP (double spawns) fails constraint (1) — never proposable
+    weakness_checks:
+    - load-bearing assumptions (dependents x unmeasured-ness)
+    - single points of failure (chaos drill in sandbox)
+    - hidden coupling (fact-type fan-in, cycles, single-writer breaches via DSM)
+    - unguarded paths (data-to-money routes without refusal/pin/trial)
+    - bottleneck concentration (latency ledger)
+    - governance debt (pending rulings, orphan citations, ageing blockers)
+    cadence: sync and governance conformance on every commit (CI) and nightly; workflow optimisation, blockers,
+      weakness checks and the architecture benchmark at each boundary
+    surface: 'Crew page → ''Architecture'' card: drift count, governance gaps, top-3 workflow proposals, blockers
+      ranked; each line with its runbook and fix class'
+    tooling_reuse: sectiongraph.py (§-reference graph) for spec-side edges; the trial registry, register and ledgers
+      for governance; the latency ledger for workflow — no fourth copy
+  double_loop:
+    goal_contract: 'the goal as a versioned, ratified object: lexicographic priorities (H19), milestones (£100k;
+      first real fill; living book; multi-user) each with its done-measure, transitions in progress (paper->live,
+      single->multi) each with its gate; changed only by Hussain''s ruling; every version dated'
+    attribution_rule: every proposal, ruling, build act and page cites the goal line it serves; unattributable work
+      is a VISION GAP — flagged, counted, never absorbed
+    compounding_check: an accepted change must move >= 1 milestone forward and none backward (ratified capabilities
+      cannot regress); a change that helps the current stage but blocks a transition is flagged non-compounding
+      before it lands
+    vision_drift: reflexion one level up — intended vision (goal contract) vs enacted vision (what the phase's work
+      and spend actually served), classified convergent / divergent / absent
+    triggers_for_asking_the_owner:
+    - architecture goal-ambiguity score rises above floor
+    - vision gaps accumulate (unattributable work > ruled share)
+    - a transition stalls for a full phase
+    form_of_the_ask: one plain question on the desk with the evidence and a recommendation; the answer becomes the
+      next goal version; the digest later reports what that goal change did (the same closed loop as pins and appetite)
+    basis: 'Argyris & Schön double-loop learning (grade A/B): single-loop corrects actions, double-loop revises
+      the governing variables; without it a system optimises ever better toward a goal nobody re-examined'
+  harmony:
+    watches_the_joints:
+    - 'Look -> Make: targeting rows become spawns within one batch'
+    - 'Make -> Prove: passes become paper strategies within one tick'
+    - 'Prove -> Look: matured verdicts reach the router at the next boundary (never before)'
+    - 'Pay -> Prove: sign-offs and envelope lines are reflected in the scheduler the same day'
+    reconciliation: spawns = registry rows = paper strategies + rejections; targeting rows handed = data-gate verdicts
+      received; verdicts issued = ledger entries
+    light_nightly:
+    - hand-off latencies vs measured deadlines
+    - queue ages at each joint
+    - ledger reconciliation counts
+    heavy_weekly: 'the harmony simulation (harmony3.py) re-run with live parameters: matured learning must still
+      beat none, chasing must still be worse, coverage quota must still open families; a direction flip is a RED
+      on the joint concerned'
+    freeze_scope: a red freezes only the downstream hand-off of the failing joint, never the loops themselves
+    basis: three loops that fire each other need a checker that owns the joints; the end-to-end MC (harmony3.py)
+      is its standing suite
+  capability:   # added 2026-09-08 (H34, v8 fold-in)
+    lens: does the right architecture exist at all - necessity, sufficiency, ownership, placement, overlap,
+      duplication, connection (v2.1 ss2-10, ss24-29)
+    cadence:
+      light_nightly: inventory reconciliation against the two graphs (traceability matrix + measured dependency
+        graph)
+      heavy: full sufficiency / overlap / ownership / placement pass quarterly, plus on-architecture-commit trigger
+    authority: AMBER-only, H12 path; findings never freeze - work orders and owner asks only
+    freeze_scope: none - CAPABILITY findings are never freezes
+    question_source: v2.1 s6 sufficiency test, one question id per line, same convention as the existing bank
+    standing_questions:
+    - is every required capability present with one primary owner (zero or two-plus owners -> G5, per H35)?
+    - does any implementation exist with no requirement tracing to it (orphan -> G-classified per H35)?
+    - quarterly - retirement and overlap resolution per H36 (merge / separate / redefine / route / retain-with-boundary),
+      with independent-assurance duplication protected
+    - necessity lines for MetaBrain and Remediation Engine per H43, evidence-lined, never "build X"
+    - known-opportunity replay per H37 - first-lost stage named and G-classified (unmeasured until the I-class
+      opportunity list is provided)
+tester_scoring:
+  verdict_ledger: every promotion-judge verdict written at decision time with channels fired, evidence values, thresholds
+    in force, batch id (unchanged)
+  maturation: a verdict is scored only after max(triple-penance horizon, family MinTRL forward count) — never early
+    (M-R1, preserved verbatim)
+  channel_scoring: precision, recall, empirical coverage of every quoted interval, realised CUSUM run length, G3
+    predicted-vs-live calibration — computed on matured verdicts only; UNRESOLVABLE excluded and counted
+  authority_ladder: RED-trigger / AMBER-only / QUARANTINED; one step per phase at boundaries, shrunk toward initial;
+    floors precision >= 0.5 with matured N >= 20 (M-R2/M-R3) — the same ladder H12 applies to harness suites
+  allocator_scored: slot decisions vindicated against the paper counterfactual of the best passed-over candidate
+    (M-R7); consequences at boundaries only
+  documentation_contract: full candidate tables incl. losers, pins/parks with counterfactuals, hysteresis holds,
+    near-misses, channel silences, stress margins, envelope/threshold versions — all written at decision time (unchanged)
+  synthetic_first: channels are vindicated immediately on planted and adversarial cases; real maturation confirms
+    later; authority still moves only on matured evidence
+concurrency_rule_S_R5:
+  rule: any two tasks with no data dependency (fact-type/lineage graph) run simultaneously; serialisation is allowed
+    only where one task consumes the other's output, and the code cites the dependency
+  checks:
+    serialised_without_dependency: 'Alive/Productive — from trace timestamps + the dependency graph: task B started
+      only after task A finished with no edge A->B -> work order, fix class C, both tasks and the missing edge named'
+    race: Correct/Harmony — task B started before a task it depends on finished -> RED on the joint, fix class C
+  applies_to: every loop; first target the fabric's modules (sentinel, pre-screener, ladder, buckets, governor,
+    router)
+  dependency_graph_source: 'MEASURED, never hand-declared: edges derived each tick from the truth layer''s lineage
+    records (which facts each task read and wrote); a declared edge with no lineage evidence is flagged; an observed
+    read with no declared edge is added — concsim.py: a graph missing 30% of edges produced 2 false waste flags
+    per tick and missed a third of races; an exact graph produced none'
+  measured: 'concsim.py (200 seeds, 12-task loops): linear 36.4 per tick with 9 waste flags; naive parallel 4.7
+    with 11.8 races; dependency-aware 12.6 with 0 flags and 0 races'
+  basis: Hussain's design intent (2026-09-04); the streamlining doctrine's overlap rule generalised from stages
+    to tasks
+learning_health_H32:
+  learners:
+  - fabric attention index & router credits
+  - bucket parameters (P-R33 thresholds)
+  - tier budget (R-CL-14)
+  - edge map regime weights
+  - family conventions
+  - tester channel authority
+  - allocator slot-score weights
+  - owner calibration (Train)
+  - goal contract versions
+  questions_per_learner:
+    improving: vindication metric trends up vs its no-learning counterfactual (shadow slice / singles twin / initial
+      weights), on a control chart
+    disciplined: every update occurred at a boundary from matured inputs; any other update = chasing, RED
+    not_overfitting: planted-world score and live agreement move together; a widening gap = learned the test, AMBER
+      then RED
+    not_frozen: weights moved when matured evidence crossed the update rule; unchanged for two phases with evidence
+      pending = frozen, AMBER
+    forgets_correctly: forgetting rate vs the measured rotation of its inputs (P-R14 derivation), inside band
+  cadence: light nightly (discipline check on the day's updates); heavy at each boundary (trend, overfit, frozen,
+    forgetting)
+  surface: Crew page -> each learner shows one word; the lesson card says in plain words whether the machine is
+    getting smarter here and why
+  basis: learning was monitored by four checkers indirectly; nothing said per learner whether it learns well; Hussain's
+    question 2026-09-04
+recurrence_escalation_H33:
+  rule: findings are counted by class over time on a control chart; a class recurring past its limit escalates the
+    work order from 'fix this instance' to 'fix the process', with the process root named
+  first_template: the UNIFIED CHANGE TEMPLATE — every act must carry its spec node, ledger line, tests and register
+    row together; enforced as a pre-commit refusal so 'code ahead of spec' becomes impossible rather than repeatedly
+    caught
+  other_examples:
+  - repeated stale locators -> matrix regeneration bound to the commit hook
+  - repeated chasing updates -> boundary check moved into the learner's write path
+  - repeated false alarms from one suite -> suite quarantined and its mutation recall re-measured
+  basis: longitudinal drift analysis separates recurrent patterns from isolated anomalies (architecture-conformance
+    literature); Hussain's question 2026-09-04
+component_lab:
+  check: run this component's suites in the sandbox with a fresh seed; receipt to inbox and harness ledger
+  try: read-only playground (label a month, replay a day, screen a ticker); never changes anything
+  experiment:
+    what: sweep a pre-registered parameter across planted worlds AND in-sample history; show the metric per setting
+      on the component's report card; emit a PROPOSAL
+    rules:
+    - each sweep run is a counted trial
+    - per-component per-phase cap on experiments
+    - proposal requires planted-world and in-sample agreement
+    - proposal takes effect only at the next boundary (research lane)
+    - proposal records its prediction and is scored at maturity like a verdict
+    - repeated failed proposals suspend Experiment rights for that component for one phase
+    - parameters classified as EVIDENCE (held-out length, gate thresholds, maturation) are never sweepable — only
+      WAITING parameters
+  worth_experimenting_flag: raised when the gap between promised and delivered (planted score, live-vs-assumed line,
+    control chart) drifts outside its band; pre-loads the likeliest parameter
+report_record_H27_H28:
+  purpose: a finding without a locator is a complaint; with one it is a work order the agent can act on without
+    breaking something else
+  fields:
+    finding_id: stable id; links to the harness ledger run, seed and inputs that produced it
+    component: canonical glossary label + component number (1–50) + loop
+    lens: which checker raised it (Correct / Alive / Grounded / Productive / Architecture / Double-loop / Harmony)
+    symptom: one plain sentence + the question id(s) from the bank that failed
+    evidence: the trace lines, ledger entries, planted-world outputs or control-chart points — with hashes
+    locator:
+      files: module path(s) and the exact functions/classes implicated, from the traceability matrix (spec node
+        → module → tests)
+      spec_node: YAML anchor in the governing spec
+      rulings_in_force: register ids that constrain any fix here (a fix that contradicts one is not a fix)
+      tests_that_pin_it: the test names that must stay green, and the one(s) that must go from red to green
+      dependents: 'from the dependency graph: every module and fact type that reads this component''s output — the
+        blast radius'
+      lane: measurement or research — decides whether a fix may land today or at the boundary
+    likely_cause: from the runbook, with its vindication rate
+    fix_class: I / D / R / C / G
+    gap_class: G0-G12 per H35 (added 2026-09-08) - mandatory for CAPABILITY findings, optional-but-encouraged elsewhere;
+      classified before a work order is cut
+    decision: one of the s49 taxonomy per H43 (keep / fix / adapt / reconfigure / merge / separate / relocate /
+      connect / shadow / replace / retire / create / escalate), with what-why-how-next-test (added 2026-09-08) -
+      mandatory for CAPABILITY findings; a bare "review required" is malformed and rejected by the Grounded pass
+    safe_change_envelope: what may be touched (the implicated functions) and what may not (dependents' contracts,
+      rulings, evidence parameters); parameters classified EVIDENCE are never in the envelope
+    verification_required: 'the exact checks that must pass after the fix: the failing test green, all pinning tests
+      green, dependents'' contract tests green, the full suite, raw git verification'
+    do_not: known traps for this component (e.g. 'do not widen the register pattern', 'do not shrink the selection
+      score', 'do not reuse the current held-out')
+  root_cause_grouping:
+    rule: findings from several checkers that share a lineage ORIGIN are grouped into ONE work order with every
+      lens attached, keyed by the origin component; the agent fixes the origin first; dependents' findings auto-close
+      on re-check
+    basis: without grouping, 142 of 285 fixes were duplicates and agent-days doubled (workordersim.py, 60 seeds)
+  locator_freshness:
+    rule: 'locators are generated at report time from the traceability matrix at the current commit (HEAD); an order
+      whose locator predates the code it points to is BLOCKED: locator stale until regenerated'
+    basis: 30% stale locators raised reopens from 58 to 97 and agent-days by 12%
+  verification_mode: 'verification_required ALWAYS includes: failing test green, pinning tests green, dependents''
+    contract tests green, full suite, raw git verification — verifying only the failing test is forbidden (5.5 escaped
+    breaks per 24 weeks in simulation)'
+  work_in_progress: at most 8 open work orders in the agent's queue; ordered by severity = lens weight x blast radius
+    (dependents) x money-path flag; the rest wait visibly in the register
+  agent_protocol: the agent opens a finding, reads locator and dependents before any edit, changes only inside the
+    safe envelope, one act per finding, runs verification_required, and closes the finding with the git evidence;
+    a fix touching anything outside the envelope re-opens as a proposal (fix class G or C with review)
+  source_of_truth: locators are generated from the traceability matrix and the code dependency graph the Architecture
+    checker already maintains — never hand-typed
+  basis: spectrum-based fault localisation and change-impact analysis (grade A/B); the estate's own rule that a
+    reference must exist before it is cited
+  closure_2026_09_08:   # v8 fold-in: H38a/H38b/H39; WIP-8 and everything above unchanged
+    closure_states: 'H38a chain: DETECTED -> DIAGNOSED -> ROOT CAUSE ESTABLISHED -> REMEDIATION DETERMINED ->
+      REMEDIATION TESTED -> REMEDIATION APPLIED -> ORIGINAL FAILURE RESOLVED -> REGRESSION PASSED -> RECURRENCE
+      RISK ASSESSED -> LEARNING STORED -> PREVENTION ESTABLISHED; CLOSED only at the end of the chain, anything
+      less is OPEN or FALSE-CLOSED'
+    false_closure_check: 'H39: fresh-seed re-probe of the original failing probe + planted-class re-probe where
+      the finding came from a planted world; a re-failing probe reopens the order (hard stop, runbook 20)'
+    recurrence_risk_at_close: 'H39: the finding class''s H33 control-chart position written into the closure record;
+      a class already trending is never closed quiet'
+    shadow_ledger: 'H38b: the would-be auto decision and counterfactual outcome recorded for every I/D/R order
+      from day one, per-entry CONSECUTIVE vindication counts with reset on any wrong counterfactual; applies
+      nothing - eligibility gates application, never learning'
+runbooks:
+  form: symptom -> checks (question ids) -> likely cause -> fix class
+  fix_classes:
+    I: input from Hussain (envelope, pin, ruling, sign-off)
+    D: data (vendor, cache, quality)
+    R: re-run / re-rule within existing rules
+    C: code change (Claude Code)
+    G: new ruling
+  vindication: each runbook entry carries a vindication rate (did the suggested fix class resolve the symptom);
+    low-vindication entries demote to 'possible cause'
+  goal: I, D, R resolvable from the page; C and G are the <= 20%
+  entries:
+  - id: 1
+    symptom: No new spawns this batch
+    checks: Q13 quota, Q15 governor halt, Q17 backlog, Q26 queue
+    likely_cause: Envelope blank or exhausted; targeting table empty; data gate backlog
+    fix_class: I / D / R
+  - id: 2
+    symptom: Pass rate collapsed
+    checks: Q30 α check, Q23 effective N, Q20 screen→exam agreement, Q19 regime lag
+    likely_cause: Deflation hurdle rose (many trials in one cluster); screens pointing at noise; regime shift
+    fix_class: R (rebalance quota) / G
+  - id: 3
+    symptom: Everything passing (too good)
+    checks: Q30 false-pass interval, Q48 held-out access, Q23 counting
+    likely_cause: Held-out leakage; uncounted trials
+    fix_class: '**C** (stop, investigate)'
+  - id: 4
+    symptom: Strategies demoted en masse
+    checks: Q40 CUSUM ARL, Q37 shortfall, Q35 paper engine
+    likely_cause: Cost model wrong for a venue; CUSUM h miscalibrated
+    fix_class: D / R / C
+  - id: 5
+    symptom: Nothing moves up from paper
+    checks: Q39 precision, Q47 gate, Q44 pilot count
+    likely_cause: n ≥ 30 not reached (slow families); sign-off missing; pilots full
+    fix_class: R (pool) / I
+  - id: 6
+    symptom: Wallet drifting down on paper
+    checks: Q37 shortfall vs dial, Q42 dead members, Q46 stop-outs
+    likely_cause: Costs above dial on a family; dead member inside a multi
+    fix_class: R / G
+  - id: 7
+    symptom: Fabric stuck on one corner
+    checks: Q8 forgetting, Q7 ladder leave rule, Q16 credits
+    likely_cause: Forgetting rate stale; depletion curve not firing
+    fix_class: R (re-rule at boundary) / G
+  - id: 8
+    symptom: Fabric roaming aimlessly
+    checks: Q13 quota too large, Q15 reserve price 0, Q5 features
+    likely_cause: Reserve price collapsed; quota crowding out index
+    fix_class: I (envelope) / R
+  - id: 9
+    symptom: Screen pending pile growing
+    checks: Q2 queue age, Q3 pre-screener spend, B1 status
+    likely_cause: No fundamentals feed; pre-screener starved of banked budget
+    fix_class: I (buy feed) / D
+  - id: 10
+    symptom: Output cites a record that doesn't exist
+    checks: Q50 groundedness, lineage traversal
+    likely_cause: Fabricated or stale projection
+    fix_class: '**C** (defect) — halt the emitter'
+  - id: 11
+    symptom: Harness red overnight
+    checks: station attribution, Q50 false-alarm ledger
+    likely_cause: Real break or flaky suite
+    fix_class: R (quarantine) / C
+  - id: 12
+    symptom: Same action repeating every tick
+    checks: system-level loop check, Q7, Q43
+    likely_cause: Two rules oscillating (e.g. promote/demote around a line)
+    fix_class: G (hysteresis) / C
+  - id: 13
+    symptom: Verdict ledger empty at boundary
+    checks: Q41, Q38, Q49
+    likely_cause: Judge not running; boundary event missed
+    fix_class: R / C
+  - id: 14
+    symptom: Live orders refused
+    checks: Q47 gate, Q45 netting, Q2 screen
+    likely_cause: No signed go; netting breach; instrument failed screen
+    fix_class: I
+  - id: 15
+    symptom: Numbers on a page look stale
+    checks: N2 stale banner, Q48 replica lag
+    likely_cause: Projection not regenerated
+    fix_class: R
+  - id: 16
+    symptom: A family never tried
+    checks: Q13 coverage matrix
+    likely_cause: Quota disabled or floor binding
+    fix_class: I (raise floor) / R
+  - id: 17
+    symptom: Multi strategies all rejected
+    checks: Q31 gate worlds, Q11 buckets
+    likely_cause: No cross-sectional edge (correct!) or bucket mis-built
+    fix_class: none / R
+  - id: 18
+    symptom: Crowding meter reads high everywhere
+    checks: Q10 worlds A/C/F
+    likely_cause: Residualisation broken (raw returns)
+    fix_class: C
+  - id: 19   # added 2026-09-08 (v8 fold-in, H37)
+    symptom: Known-opportunity replay names first-lost stage X
+    checks: per-stage checks for stage X; quantified state per transition (v2.1 s57)
+    likely_cause: cause classes G1-G10 by stage; classify per H35 before cutting the work order
+    fix_class: by gap class (G1 R / G2 D / G3-G4 C / G5-G12 G or I)
+  - id: 20   # added 2026-09-08 (v8 fold-in, H39)
+    symptom: Closed order's probe re-fails on fresh seed
+    checks: H39 false-closure check; the closure record's recurrence-risk line
+    likely_cause: plausible-but-wrong fix (APR literature majority class) - symptom silenced, fault alive
+    fix_class: '**C** (stop and investigate - joins the two existing hard stops, runbooks 3 and 10)'
+  - id: 21   # added 2026-09-08 (v8 fold-in, H40)
+    symptom: Undeclared read detected in lineage
+    checks: H40 boundary questions over the lineage records; declared-need register for the reading component
+    likely_cause: knowledge boundary violation (G3)
+    fix_class: C or G by whether the read is code or ruling
+question_bank:
+  components:
+    1:
+      name: Universe graph & snapshots
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Are dead/delisted instruments still present in history snapshots? Is every snapshot versioned and
+          reproducible by hash? Do semantic labels and return-clusters agree on membership within tolerance? Does
+          a taxonomy change create a new version, never an edit?
+        alive: When did the graph last update? Is any class's catalogue older than one phase?
+        grounded: Does every instrument carry its vendor source and fetch-cost record? Is any instrument present
+          with no provenance?
+        productive: How many instruments were added this phase per unit fetch spend?
+    2:
+      name: Screen-on-touch gate
+      loop: PROSPECTING LOOP
+      questions:
+        correct: 'Fail bucket consulted before pass bucket, every time (trace order)? Does an activity-fail ever
+          get re-fetched? Does a pass have a validity window and an event trigger? Does a fail ever stall a tick
+          (mutation: inject a fail → tick must complete)? Are both verdicts cached with date and basis?'
+        alive: Any instrument in `pending_screen` older than its expected screen time? Is the ratio re-screen queue
+          advancing quarterly?
+        grounded: Does every verdict cite the screen version and the ratio inputs used? Can any verdict be replayed
+          to the same answer?
+        productive: Screen yield (pass rate) per patch vs its history — sudden shifts flagged?
+    3:
+      name: Background pre-screener
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Did it ever spend above the banked sub-reserve pool (governor ledger diff)? Is queue order patch-index
+          then catalogue? Are equities excluded while B1 is absent?
+        alive: Verdicts cached per tick > 0 when banked budget > 0? If banked budget exists and no verdicts were
+          cached for N ticks → stuck.
+        grounded: Every cached verdict traceable to a look and a cost entry?
+        productive: Cached-ahead-of-touch ratio (touches that found a verdict waiting).
+    4:
+      name: L0 sentinel
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Data-quality probe runs before any statistic (trace order)? Do planted splices (ticker collisions)
+          get quarantined? Zero KC4 (registry diff = 0 after a sentinel pass)? Are statistics identical under column
+          reordering?
+        alive: Sentinel coverage each tick = 100% of graph? Any patch unsensed for > 1 tick?
+        grounded: Each anomaly flag cites the series hash and the probe result?
+        productive: Anomaly flags that led to a look that led to a hit — per phase.
+    5:
+      name: L1 light scan
+      loop: PROSPECTING LOOP
+      questions:
+        correct: 'No rule is executed (mutation: inject a rule call → must be refused)? Regime label not an input
+          (future-perturbation invariance)? Feature set exactly the pre-registered list (hash match)? No performance
+          metric anywhere in its outputs (constructor refusal)?'
+        alive: Shortlist refreshed per tick?
+        grounded: Each score cites features and data window?
+        productive: L1-promoted patches that produced L2 hits.
+    6:
+      name: Availability probe
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Same module as the hard gate (import identity), estimate mode read-only (no writes in trace)? Estimate
+          vs later hard-gate verdict agreement rate?
+        alive: Probe latency within budget?
+        grounded: Every estimate cites bars, PIT status, bar-size check?
+        productive: Wasted L2 looks due to probe disagreement.
+    7:
+      name: Attention ladder
+      loop: PROSPECTING LOOP
+      questions:
+        correct: 'Never more than one level per tick per patch (mutation: force two → refused)? Burst lane only
+          above the ruled multiple and at most once per phase per patch? Cost ratios measured, placeholder flagged
+          until then?'
+        alive: Any patch stuck at a level with rising index for > N ticks (should have climbed) or falling index
+          (should have left)?
+        grounded: Every level move cites index, cost, and the rule that permitted it?
+        productive: Hits per level per cost.
+    8:
+      name: Attention index
+      loop: PROSPECTING LOOP
+      questions:
+        correct: 'Beats uniform on planted worlds (reference: +57%)? Forgetting rate equals the derived formula
+          from measured rotation? Shrinkage applied to estimates and credits, never to the selection score (mutation
+          drill)? Index unchanged under return scaling ×k?'
+        alive: Index recomputed every tick (timestamp)?
+        grounded: Every index value decomposable into its terms with sources?
+        productive: Index accuracy vs matured truth (correlation), on its control chart.
+    9:
+      name: Extractability terms
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Long-leg share ∈ [0,1] and = 1 for pure long effects? Life-remaining uses measured latency from
+          the ledger join? Diversification term reuses the creation loop's downside-ρ (import identity)? Capacity
+          term reads vetted volume only?
+        alive: Recomputed at ruled cadence?
+        grounded: Each term cites its inputs?
+        productive: Share of handed-down rows later rejected at gate 4 (duplicates) — should fall.
+    10:
+      name: Crowding meter
+      loop: PROSPECTING LOOP
+      questions:
+        correct: 'Worlds A–F: ≈0 without crowding, ≈0.26 with (fresh seeds)? Residuals from rolling 12-month regressions?
+          Family selected-set minus non-picks? Thin/penny names excluded?'
+        alive: Recomputed at ruled cadence per family × patch?
+        grounded: Each score cites window, factor set, residual method, seeds?
+        productive: Attention diverted from crowded patches that later decayed (vindication).
+    11:
+      name: Presence screen & buckets
+      loop: PROSPECTING LOOP
+      questions:
+        correct: PresenceRecord constructor refuses any performance field? Presence binary per attempt with KC4
+          id? Decisive cut 0.8/0.2 applied; undecided excluded not rounded? Exact-match threshold; min overlap 2;
+          weight k/(k+2)? Membership recomputed only at boundaries? Decayed member → weight 0?
+        alive: Buckets rebuilt at each boundary (timestamp)?
+        grounded: Every membership cites the presence records it rests on?
+        productive: Bucket vindication rate (multis passing the simplicity gate / attempts).
+    12:
+      name: Timeframe labels
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Labels conditional on vol regime with hysteresis (flap count ≤ ruled)? Volume from vetted venues
+          only? Noise floor `unmeasured` below minimum history → fast buckets closed?
+        alive: Refreshed per ruled cadence?
+        grounded: Each label cites cost/vol curve, floor estimate, persistence stat?
+        productive: Doomed spawns prevented (spawns refused that would have failed the cost door).
+    13:
+      name: Family-coverage quota
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Every untried family gets ≥1 spawn per phase (registry diff)? Quota stays inside the UU/KU share
+          and the evidence-density floor?
+        alive: Coverage matrix updated per phase?
+        grounded: Each quota spawn cites its coverage cell?
+        productive: 'Coverage % per phase (reference: 91% by phase 8).'
+    14:
+      name: Condition stamps
+      loop: PROSPECTING LOOP
+      questions:
+        correct: 'Every targeting row carries all stamp fields? Stamps never used as gates (mutation: inject a stamp
+          filter in the judge path → caught)? Vol-regime label never revised backward?'
+        alive: Stamps refreshed daily?
+        grounded: Each stamp cites its data window and venue?
+        productive: Stamp-class vindication (P-R40).
+    15:
+      name: Budget governor & reserve price
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Never exceeds any outer envelope line (ledger diff every tick)? Blank envelope → HALT? Dual price
+          updates smoothed and rate-limited? Looks below reserve price refused and banked? Evidence-density floor
+          refuses grid growth below 30 looks/patch?
+        alive: Governor heartbeat per tick? Any budget type with zero spend for N ticks while queue non-empty →
+          stuck?
+        grounded: Every spend entry has a look id; every refusal has a reason?
+        productive: 'Finds per 100 looks (reference: 8.0 with reserve vs 5.2 without); banked budget share.'
+    16:
+      name: Frontier, fabric ledger, return router
+      loop: PROSPECTING LOOP
+      questions:
+        correct: Starvation guard fires for entries unvisited a full phase? Every look written at decision time
+          (no back-dated entries)? Router credits only after batch close (timestamp ≥ batch end)? Credits shrunk
+          hierarchically? Membership-weighted attribution sums to 1?
+        alive: Router processed matured items this boundary (count > 0 when due)?
+        grounded: Every credit cites verdict id, maturation date, counterfactual (shadow) record?
+        productive: Passing vindication vs shadow slice; bucket vindication.
+    17:
+      name: Data gate
+      loop: CREATION LOOP
+      questions:
+        correct: Catches planted look-ahead, survivor-only universe, mixed price basis, duplicated series, `_d`+`_4h`
+          mix? Verdict invariant to column order? One-bar-size rule enforced? Estimate mode = same function as hard
+          gate?
+        alive: Gate throughput vs targeting rows received (backlog age)?
+        grounded: Every verdict cites snapshot hash and the checks run?
+        productive: Ready rate per patch on its control chart.
+    18:
+      name: Not-ready remedy
+      loop: CREATION LOOP
+      questions:
+        correct: Remedy order pool → source → re-bar → park (trace)? No floor lowered (mutation)? Pooling only within
+          bucket membership? Parked items carry shortfall N?
+        alive: Parked items revisited when data arrives?
+        grounded: Each remedy cites the shortfall and the bucket used to pool?
+        productive: Parked-to-ready conversion rate.
+    19:
+      name: Regime detection
+      loop: CREATION LOOP
+      questions:
+        correct: Planted switches found within stated lag (9/10 within 3 bars reference)? Future perturbation changes
+          nothing? Smoothed labels voided (mutation)? Conviction = √(C×M)? Support set ≤ 3 states?
+        alive: Labels produced every bar for every instrument?
+        grounded: Each label cites the window and estimator version?
+        productive: Live lag vs assumed F28 lag.
+    20:
+      name: Edge screen
+      loop: CREATION LOOP
+      questions:
+        correct: Planted edges found (power ≥ 0.80 at planted Sharpe 0.5)? False finds ≈ α on pure noise? Regime-blind
+          (label not an input)? Performance ranking absent?
+        alive: Screens every handed-down row within one batch?
+        grounded: Each finding cites episodes and data hashes?
+        productive: Screen→exam agreement rate.
+    21:
+      name: Known-knowns inventory
+      loop: CREATION LOOP
+      questions:
+        correct: Planted published effect reaches the screen with citation intact? Long-leg share attached?
+        alive: Inventory version current?
+        grounded: Every entry has a primary source?
+        productive: KK spawns that passed.
+    22:
+      name: Tier budget
+      loop: CREATION LOOP
+      questions:
+        correct: Re-rules only from survival counts ≥ minimum with ruled shrinkage? Never below minimum forward
+          count? Sums to 100%?
+        alive: Re-ruled each boundary?
+        grounded: Each re-ruling cites counts?
+        productive: Survival by tier on control charts.
+    23:
+      name: Trial registry
+      loop: CREATION LOOP
+      questions:
+        correct: N in = N rows; permutation-invariant; duplicates not double-counted; member cells counted for multi
+          AND singles; each Ledoit–Wolf comparison counted; harness runs add zero?
+        alive: 'Registry writes precede answers (timestamp order, mutation: answer-before-register → refused)?'
+        grounded: Every row has a cluster id and data hash?
+        productive: Effective N vs raw N on its control chart.
+    24:
+      name: Edge map
+      loop: CREATION LOOP
+      questions:
+        correct: 'Fit in-sample only (mutation: feed held-out → refused)? Regime weights bounded?'
+        alive: Refit at boundary only?
+        grounded: Each weight cites its cells and counts?
+        productive: Regime-weight retention live vs predicted.
+    25:
+      name: Family conventions
+      loop: CREATION LOOP
+      questions:
+        correct: Planted plateau recognised, cliff rejected? Pooled within bucket version only? Mechanism flag present
+          and ruled?
+        alive: Conventions re-validated when flagged?
+        grounded: Each convention cites its pooled cells and bucket version?
+        productive: Convention re-validations triggered by capture-ratio route.
+    26:
+      name: Spawn (single-first)
+      loop: CREATION LOOP
+      questions:
+        correct: 'Singles before multis (trace)? Multi only with mechanism=cross_sectional or ruled pooling? Membership
+          frozen at spawn and versioned (mutation: edit after spawn → refused)? Stamps set priors only (mutation:
+          stamp in a gate → caught)? Recipe immutable?'
+        alive: Spawn queue drains each batch?
+        grounded: Every spawn cites origin (fabric row / KK / shape), stamps, bucket version?
+        productive: Single-vs-multi counts; spawns per family-coverage cell.
+    27:
+      name: Pilot test
+      loop: CREATION LOOP
+      questions:
+        correct: 'Leak-free under planted overlap (embargo respected)? Continue-or-kill only (mutation: adjustment
+          → refused)?'
+        alive: Pilots complete within their window?
+        grounded: Each pilot cites its window and embargo?
+        productive: Pilot kill rate on its chart.
+    28:
+      name: Spec ensemble
+      loop: CREATION LOOP
+      questions:
+        correct: Averaging, never selection (mutation)? Lucky variant does not dominate on planted worlds?
+        alive: Ensemble built per spawn?
+        grounded: Variants listed with parameters?
+        productive: Ensemble vs best-variant gap recorded.
+    29:
+      name: Nested regime test
+      loop: CREATION LOOP
+      questions:
+        correct: Null benchmark and SPA null wired? Nested cases counted once? Flat-weight default?
+        alive: Runs per batch?
+        grounded: Cites null distribution seeds?
+        productive: Regime-weighted vs flat improvement.
+    30:
+      name: Judge gates 1–5
+      loop: CREATION LOOP
+      questions:
+        correct: False pass ≈ α (binomial interval)? Power ≥ 0.80? Duplicate fails gate 4? Unmeasured tail cannot
+          pass (R-CL-25)? Quantile coverage 5% within [3.7,6.4]% (SBC n=1000)? DSR uses clustered effective N? KC1
+          never deflated? Held-out read only by the judge at batch time (truth-layer monitor)?
+        alive: Batch judged at boundary (timestamp)?
+        grounded: Every verdict cites trial count, cluster, window hash, thresholds in force?
+        productive: Pass rate per family on control charts.
+    31:
+      name: Simplicity gate & decomposition
+      loop: CREATION LOOP
+      questions:
+        correct: 'Worlds A–D: reject multi without cross-sectional edge (≈1%), accept with (≈98–100%)? S(B) includes
+          failed singles? Same cost model for M, S(B), BH(B)? Ledoit–Wolf with Politis–White block length? Three-way
+          decomposition sums to M?'
+        alive: Runs for every multi in the batch?
+        grounded: Cites the singles' verdicts and the bootstrap seed?
+        productive: Multis admitted vs retired; selection share of admitted multis.
+    32:
+      name: Scorecard & forward lanes
+      loop: CREATION LOOP
+      questions:
+        correct: 'Single writer per column family (mutation: tester writes blue → refused)? Attribution by first
+          dial crossed? No lane edits a recipe? Status transitions only via ruled paths?'
+        alive: Rows updated within one tick of telemetry?
+        grounded: Every field has provenance and version?
+        productive: Attribution route frequencies on charts.
+    33:
+      name: Feed verification
+      loop: TESTING LOOP
+      questions:
+        correct: Every intake verified against scorecard row (id + status + spec hash)? Mismatch halts that strategy
+          only (mutation)?
+        alive: Intake latency from pass to registry?
+        grounded: Verification logged through attribution?
+        productive: Mismatch rate.
+    34:
+      name: T0 parity runner
+      loop: TESTING LOOP
+      questions:
+        correct: Injected off-by-one caught on first bar? Earns nothing (running score unchanged)? Parity defects
+          filed against runner, never recipe?
+        alive: Runs daily for every registered strategy?
+        grounded: Streak record per strategy?
+        productive: Parity defect rate.
+    35:
+      name: Pessimistic paper engine
+      loop: TESTING LOOP
+      questions:
+        correct: Optimistic fill unrepresentable (constructor refusal)? Known day reconciles to the pessimistic
+          bound? Fees and partial fills applied?
+        alive: All 200 strategies stepped each bar?
+        grounded: Every fill cites quote and depth snapshot?
+        productive: Paper cost vs stricter bound ratio.
+    36:
+      name: Permanent twin & singles twin
+      loop: TESTING LOOP
+      questions:
+        correct: 'Twin runs for life (never stops on promotion)? Singles twin uses ALL members? Composition test
+          paper-vs-paper only (mutation: live vs paper in composition → refused)? Ledoit–Wolf at boundaries only?'
+        alive: Twin steps each bar?
+        grounded: Twin records cite same signals as live?
+        productive: Twin divergence (shortfall) trend.
+    37:
+      name: Shortfall decomposition
+      loop: TESTING LOOP
+      questions:
+        correct: Four parts sum to total? Decision price = twin's signal-bar close? Impact-free label at pilot?
+          Exchange rate replaced only at T-R3 precision?
+        alive: Written per fill within one tick?
+        grounded: Each fill cites order id, arrival mid, fill, period close?
+        productive: Family shortfall vs cost dial on control charts.
+    38:
+      name: Telemetry store & verdict ledger
+      loop: TESTING LOOP
+      questions:
+        correct: 'Records written at decision time or refused (mutation: late write → refused)? Per-instrument and
+          bucket fields present? Verdict ledger fields complete (channels, evidence, thresholds, batch)?'
+        alive: Store growing each tick; no stale strategy?
+        grounded: Every record has requester and purpose?
+        productive: Record completeness rate.
+    39:
+      name: Precision gate T-R3
+      loop: TESTING LOOP
+      questions:
+        correct: CI arithmetic correct (synthetic check)? Pooling only within family × venue? n ≥ 30 floor binding?
+        alive: Evaluated each tick?
+        grounded: Cites fills used?
+        productive: Time-to-precision per family (reference ~4 weeks at 8 fills/week).
+    40:
+      name: Dial-CUSUM
+      loop: TESTING LOOP
+      questions:
+        correct: h calibrated to ruled run length (realised ARL within band)? Returns alarm cannot demote (mutation)?
+          Channels limited to shortfall, delay, lag?
+        alive: Updated per period?
+        grounded: Each alarm cites the series and h?
+        productive: Realised false-alarm rate vs designed.
+    41:
+      name: Promotion judge
+      loop: TESTING LOOP
+      questions:
+        correct: Four verdicts by construction cases? Demote on one alarm; promote on full gate only? Capture-ratio
+          split routes wasted vs dead differently? Never ranks peers (mutation)?
+        alive: Verdicts issued when evidence crosses lines (same day, measurement lane)?
+        grounded: Every verdict in the ledger with thresholds in force?
+        productive: Verdict vindication (once matured).
+    42:
+      name: Per-instrument decay (R-CL-26)
+      loop: TESTING LOOP
+      questions:
+        correct: Dead member flagged on bucket scoreboard? Aggregate cannot mask (planted one-dead-member case)?
+          Flag clears only on fresh evidence?
+        alive: Per-instrument scores updated per period?
+        grounded: Flags cite the attribution route?
+        productive: Members flagged per phase.
+    43:
+      name: Deployment scheduler
+      loop: TESTING LOOP
+      questions:
+        correct: 'Two lanes (mutation: envelope change mid-phase → refused; fill on evidence any day → allowed)?
+          Six-step order (trace)? Worked example reproduces 0.216 vs 0.108? Pins survive any score? Hysteresis inactive
+          until measured churn?'
+        alive: Runs on every measured trigger?
+        grounded: Full candidate table written including losers?
+        productive: Allocation vindication vs paper counterfactual (M-R7).
+    44:
+      name: Pilot sizing & ramp
+      loop: TESTING LOOP
+      questions:
+        correct: '£25 tickets (or venue min), ≤40 concurrent, total ≤ £1,000? Ramp step only with precision held,
+          no dial crossed, capacity re-measured (mutation: step without capacity → refused)? Monthly cadence?'
+        alive: Ramp reviews occur monthly?
+        grounded: Each step cites its evidence?
+        productive: Alpha captured proxy (time from pass to full size).
+    45:
+      name: Netting & exclusivity
+      loop: TESTING LOOP
+      questions:
+        correct: 'Book-level mandate check before any order (planted: two compliant singles summing to non-compliant
+          → refused)? Multi and its single never both live on one instrument?'
+        alive: Runs before every order (trace)?
+        grounded: Each order cites the netting result?
+        productive: Orders refused by netting.
+    46:
+      name: Kill switches & stop-outs
+      loop: TESTING LOOP
+      questions:
+        correct: One tap flattens the pot (sandbox drill), no confirmation, logged? R-CL-16 quantiles fire at the
+          ruled levels (SBC coverage)? All pots covered (machine, Sprint, manual)?
+        alive: Kill path exercised in a drill each phase?
+        grounded: Every stop-out cites the quantile and the series?
+        productive: Stop-outs per phase vs expected exceedance.
+    47:
+      name: Real-money gate
+      loop: TESTING LOOP
+      questions:
+        correct: 'Every order path refused without a signed go per class (mutation: forge → refused)? Futures require
+          per-contract confirmation? Gate transfers on appointment without code change?'
+        alive: Gate state visible every tick?
+        grounded: Sign-offs in the attribution ledger (blocking)?
+        productive: —
+    48:
+      name: Shared truth layer
+      loop: CROSS-CUTTING
+      questions:
+        correct: 'One producer per fact type (mutation: second writer → refused)? As-of replay from a replica reproduces
+          a past decision byte-for-byte? Held-out readable only by the judge at batch time? Projections rebuildable
+          from the log?'
+        alive: Log append latency; replica lag?
+        grounded: Every request attributed (requester, purpose)?
+        productive: Adaptive-query counts vs KC4 budget.
+    49:
+      name: Two-lane cadence
+      loop: CROSS-CUTTING
+      questions:
+        correct: Measurement actions fire any day; research changes only at boundaries (mutation both ways)? Every
+          decision carries its lane label?
+        alive: Boundary events occur on schedule?
+        grounded: Lane decisions cite the classification table?
+        productive: Time-to-act for measurement decisions.
+    50:
+      name: Harness itself
+      loop: CROSS-CUTTING
+      questions:
+        correct: Every mutation drill goes RED (recall = 100% on planted breaks)? Fresh seeds each run? False-alarm
+          ledger; flaky suites quarantined?
+        alive: Nightly run completed; per-station results present?
+        grounded: Every result cites seed, version, and inputs?
+        productive: Reds attributable to a station within one run.
+  system_level:
+  - 'Concurrency (S-R5): did any task start only after another finished with no dependency edge between them (serialised
+    without dependency)? Did any task start before a task it depends on finished (race)?'
+  - Does a fabric row become a spawn within one batch (Look → Make latency)? Does a pass become a paper strategy
+    within one tick (Make → Prove)? Do matured verdicts reach the router at the next boundary (Prove → Look)?
+  - Is any queue's oldest item older than its lane's deadline (stuck)?
+  - Is any loop repeating an identical action set tick after tick with no state change (looping)?
+  - 'Do the three ledgers reconcile: spawns = registry rows = paper strategies + rejections?'
+  - Does any output anywhere cite a record id that does not exist (hallucination)?
+  - Does throughput per stage sit inside its control limits; where is the constraint this phase (latency ledger)?
+  - Did today's harness run cover 100% of components, and what is the minimum-lens score across the estate?
+  additions_2026_09_08:   # v8 fold-in - every question wired-or-SKIP per the existing monitors.py discipline; none may pass unmeasured
+    material_joints_H40:   # asked per material joint over the measured dependency graph; Harmony owns timing, ARCHITECTURE sufficiency
+    - is the request sendable?
+    - is the information sendable?
+    - can the receiver interpret it?
+    - does a response return?
+    - is the response verifiable?
+    - is a failure detectable?
+    - is the crossing replayable?
+    - is the crossing auditable?
+    - is it safely terminable?
+    boundaries_H40:
+    - does any component read facts with no declared need (KNOWLEDGE BOUNDARY VIOLATION - AMBER, G3)?
+    - does any component lack a fact its responsibility requires (INFORMATION SUFFICIENCY GAP - AMBER, G3)?
+    predictive_signals_H42:   # measuring mode per H16; recorded nightly, control-charted; unmeasured until each holds its floor
+    - dependency growth (from the measured graph)
+    - interface complexity (from the measured graph)
+    - unverified components (from the ATTESTED ledger)
+    - knowledge gaps (from the inventory)
+    capability_per_component_H34:   # v2.1 s6 sufficiency test, per component
+    - is this capability necessary (a requirement traces to it)?
+    - is it sufficient for the requirement it serves?
+    - does it have exactly one primary owner?
+    - is it correctly placed (the component that owns the knowledge does the work)?
+    - does it overlap another capability, and if so under which s8 resolution?
+    - is it connected (consumed by at least one dependent, or ruled standalone)?
+rulings:
+  H1_alpha:
+    value: 0.05
+    basis: 'chosen a priori — the same 95% confidence family already ruled for MinTRL, PSR and the stop-out quantiles
+      (R-CL-16: nothing new is chosen)'
+  H2_power_target:
+    value: power >= 0.80 at planted annualised Sharpe of 0.25, 0.5 and 1.0, at MinTRL-length samples
+    basis: 0.80 is the standard power convention in experimental design (chosen a priori); the Sharpe grid spans
+      the realistic range — single rule ~0.2-0.4, diversified book <=1.0 (Carver, grade B, shaping only)
+  H3_coverage_check:
+    value: 1000 replications per quantile module; 95% exceedance frequency must fall inside the exact binomial 95%
+      interval around 5% (~3.7%-6.4% at n=1000)
+    basis: SBC self-consistency (Talts et al. 2018, grade A) applied as coverage checking; n=1000 chosen a priori
+      for interval width
+  H4_generator_independence:
+    value: three generator families, none of which the loop ever fits
+    basis: prevents the harness certifying shared assumptions instead of the loop (self-break-test 1)
+  H5_metamorphic_set:
+    value: the eight relations below, pre-registered; additions are versioned changes
+    basis: a relation set chosen after failures would be adaptive; relations are necessary properties fixed in advance
+      (Chen 1998, Segura 2016, grade A)
+  H6_cadence:
+    value: full harness on every change to a loop module (CI stage); dashboard every batch; coverage suite quarterly
+      and on any change to quantile code
+    basis: SBC is expensive (Talts, grade A) — budgeted, not skipped
+  H7_replication_tolerance:
+    value: sign correct AND t>2 on our universe AND magnitude within +/-50% of the published figure after the ~26%
+      out-of-sample haircut; a miss is a diagnosis trigger, never an automatic red
+    basis: McLean & Pontiff decay (grade A); vendor-data differences make replication diagnostic, not gating (self-break-test
+      1)
+  H8_control_limits:
+    value: dashboard alarms only outside 3-sigma control limits per metric
+    basis: prevents the dashboard becoming a multiple-testing machine reacting to per-batch noise (Shewhart SPC
+      convention, grade A)
+  H9_freshness:
+    value: planted cases and defect parameters regenerated with fresh logged seeds every run; no fixed golden set
+    basis: a fixed planted set teaches the loop the test (self-break-test 2)
+  H10_harness_false_alarms:
+    value: red-without-code-change rate tracked as the harness's own health metric; flaky suites quarantined with
+      a dated note
+    basis: the watcher needs watching (self-break-test 2)
+  H11:
+    value: 'REVISED — tier by check cost: every checker light nightly + heavy weekly; EIGHT independent checkers
+      (corrected from seven after H34, 2026-09-08; previously corrected from six after H21), one ledger'
+    basis: checkersim.py; tiering by lens cost 7x in undetected-fault damage; monolith coupling 5x false-freeze
+      days
+  H12:
+    value: freeze authority earned by mutation recall and false-alarm floor; else amber
+    basis: a false red costs more than the bug; authority ladder pattern
+  H13:
+    value: deterministic groundedness checks first; LLM extraction amber-only
+    basis: a judge that can hallucinate cannot be a red trigger
+  H14:
+    value: experiments counted, capped, dual-agreement, boundary-only, prediction-scored, suspendable; evidence
+      parameters never sweepable
+    basis: the lab must not become the overfitting machine the estate prevents; first law of streamlining
+  H15:
+    value: runbook vindication rates
+    basis: hand-written diagnoses can be wrong; measure them like everything else
+  H16:
+    value: deadlines from measured first-phase distributions
+    basis: invented deadlines are the fixed-margin mistake
+  H17:
+    value: full groundedness on money/ruling outputs, sampled elsewhere
+    basis: scale
+  H28:
+    value: one work order per root cause; locator freshness at HEAD; full verification mandatory; WIP cap 8 with
+      severity ordering
+    basis: 'workordersim.py: dedup halves agent effort; stale locators nearly double reopens; failing-test-only
+      verification leaks breaks'
+  H33:
+    value: 'recurrence escalation: recurring finding classes become process fixes, starting with the unified change
+      template as a pre-commit refusal'
+    basis: catching the same error repeatedly is a process defect, not a series of incidents
+  H32:
+    value: 'per-learner health: improving, disciplined, not overfitting, not frozen, forgets correctly'
+    basis: nine learners in the estate had no report card of their own
+  S-R5:
+    value: concurrency by default; serialisation must cite a dependency; two checker questions (serialised-without-dependency,
+      race)
+    basis: design intent; a requirement not written down cannot be checked — now it is
+  H29:
+    value: 'heavy-suite ROTATION: a random 1/7 of components receives its heavy checks every night (same weekly
+      compute); share re-ruled from the measured evasive-fault rate'
+    basis: 'checker_v6_ext.py: faults that evade light probes waited a week (damage 69); rotation cut it to 46 and
+      detection 3.4 -> 2.2 days; the residual is bounded by heavy compute, a dial not a defect'
+  H30:
+    value: work orders keyed by lineage ORIGIN, not component; origin fixed first, dependents' findings auto-close
+      on re-check
+    basis: cascading faults raised agent-days 76 -> 137; origin grouping recovered to 125 and damage 23 -> 14
+  H31:
+    value: 'STORM MODE: estate-wide false-alarm budget per week (initial 3, re-ruled from measurement); over budget,
+      freeze authority suspended (amber only) and any red requires corroboration by a second checker or a repeat'
+    basis: 10% false-alarm storms produced 60 freeze days; storm mode cut them to 42 with no loss of detection
+  H27:
+    value: 'every finding is a work order: component, lens, symptom, evidence, locator (files, spec node, rulings,
+      pinning tests, dependents, lane), likely cause, fix class, safe-change envelope, verification required, do-nots'
+    basis: change-impact analysis; a fix must not break dependents or contradict a ruling
+  H21:
+    value: seventh independent checker for cross-loop hand-offs, reconciliation and the live harmony re-run
+    basis: joints are where loops silently desynchronise; nothing else owned them
+  H20:
+    value: 'double-loop goal learning: goal contract, attribution rule, compounding check, vision drift, owner asks'
+    basis: Argyris; the architecture benchmark showed the goal can be ambiguous — this is the loop that clarifies
+      it with the owner
+  H19:
+    value: lexicographic architecture goal + goal-ambiguity test
+    basis: 'archsim.py: weighted sums are gameable by re-weighting (ambiguity 0.20); ordered priorities are not'
+  H18:
+    value: ARCHITECTURE lens — reflexion-model sync spec↔code↔tests, governance conformance (enforcement points,
+      orphan citations, append-only, two-lane, single-writer, mandate refusals, KC4 completeness), first-law-guarded
+      workflow proposals, live blockers register
+    basis: architecture drift cannot be prevented by construction and must be checked regularly (Murphy–Notkin–Sullivan;
+      Perry–Wolf, grade A); the v21→v23 skew and the R-EST-3 id collision were both this lens's failures happening
+      before the lens existed
+  H22_to_H26: RESERVED — issued in the parked amos_institutional_assurance_v1_overlay.yaml (independent reviewer,
+    shadow phase, buy-the-plumbing, standing premortem, assurance method); out of scope for the diagnose-and-report
+    checker; ids kept so the sequence is not reused
+  # ---- H34–H45 appended 2026-09-08 (v8 fold-in; Master Architectural Control Standard v2.1 implementation).
+  # Posture decisions embedded: (1) RULED Hussain 2026-09-08 — overall assurance percentage REJECTED, H19 upheld
+  # (H44); (2) RULED AND CLOSED Hussain 2026-09-08 — H38a+H38b ratified as one package, full auto-apply REJECTED,
+  # C and I diagnostic-only in perpetuity; (3) ~~DEFAULT PENDING RULING~~ RATIFIED Hussain 2026-09-09 (addendum
+  # 222) — H45's conservative gate-adaptability reading confirmed after the graded research pass.
+  H34:
+    title: THE CAPABILITY CHECKER (eighth checker)
+    text: >
+      A new independent checker, CAPABILITY, grades whether the right
+      architecture exists at all: necessity, sufficiency, ownership, placement,
+      overlap, duplication, connection (v2.1 ss2-10, ss24-29). Read-only,
+      writes only the ATTESTED ledger, AMBER-only until its suites earn
+      authority per H12. Its findings are never freezes - work orders and
+      owner asks only. Rationale: the seven pre-existing checkers grade the
+      health of what exists; nothing graded whether what exists is what
+      should exist.
+    provenance: v2.1 ss2-10; grade E (declared framework, provisional) until the step-15 planted-world suite exists
+  H35:
+    title: CAPABILITY INVENTORY, STATUS, GAP CLASSES
+    text: >
+      The estate maintains a live capability inventory derived from the
+      traceability matrix, the glossary, the measured dependency graph, and
+      the spec - never hand-assumed complete. One primary lifecycle status
+      per capability from v2.1 s5's fifteen. Every CAPABILITY finding is
+      classified into exactly one gap class G0-G12 (v2.1 s7) before a work
+      order is cut - this field is added to the H27 finding record,
+      preventing every problem being read as "build a new component". The
+      capability matrix (v2.1 s48) is a reporting surface generated from the
+      inventory. Ownership rule (v2.1 s10): every material function names ONE
+      primary owner; zero or two-plus owners is a G5 finding.
+    inventory_states: ["current", "proposed", "shadow", "deprecated", "missing", "required", "optional", "experimental"]
+    gap_classes:
+      G0: no gap
+      G1: configuration
+      G2: data
+      G3: interface
+      G4: code / implementation
+      G5: ownership
+      G6: orchestration
+      G7: capability sufficiency
+      G8: capability absence
+      G9: architectural placement
+      G10: architectural design
+      G11: assurance
+      G12: meta-capability
+  H35a:
+    title: DERIVATION SCOPE = GOVERNANCE SCOPE (RATIFIED 2026-09-08, amends H35; landed in the v9 consolidation act 2026-09-09)
+    text: >
+      Requirement derivation reads EVERY governing spec in force - health,
+      prospecting fabric, creation loop, testing loop, UI spec sheet,
+      doctrine and register - and the spec list itself is DERIVED from the
+      repo and the register, never hand-maintained, each spec mapped to the
+      packages it governs. Bidirectional completeness checked nightly: a
+      governing spec outside the derivation set is a finding; a package with
+      no governing spec is a finding; a spec-designed capability with no
+      implementation anywhere in its governed package is ABSENT (G8) from
+      the first scan. Meta-check every run: specs read N of M in force.
+      H33 miss class logged: derivation scope narrower than governance
+      scope; this amendment is its process fix.
+    origin: "live miss 2026-09-08 - prospecting spec's vendor-catalogue discovery layer sat ABSENT unwatched; design defect in H35's singular 'the spec'"
+    step_15_amended_dod: >
+      a planted orphan (implementation without requirement) and a planted
+      two-owner function are flagged and correctly G-classified; a
+      capability designed in a NON-HEALTH governing spec with no
+      implementation is flagged ABSENT (G8) on the first scan; the run
+      reports specs read N of M in force
+    v9_interaction: >
+      H63's external-discovery penalty records this miss retroactively as
+      entry one; H46 applies - the vendor-catalogue capability sits at truth
+      level DESIGNED with implementation ABSENT.
+    vault_scope_clarification_2026_09_09: >
+      Ratified scope clarification, not new machinery class: H35a's derived
+      spec-list scope explicitly INCLUDES THE VAULT - every in-force vault
+      document enters the requirement-derivation set and maps to the
+      packages it governs; superseded vault documents must carry their
+      supersession marks; a vault document cited by any ruling or spec
+      that is absent, superseded-but-cited-as-canon, or stale against the
+      code it pins is a GROUNDED finding (the citation-check class
+      extended to the vault as a body of record); orphaned vault content
+      surfaces through the same nightly bidirectional completeness check.
+      Landed 2026-09-11 (addendum 254): spec_scope.py's third source.
+    provenance: ratified 2026-09-08; mechanism adaptive_apex/health/spec_scope.py, planted world in tests/test_health_spec_scope.py (landed same act)
+  H36:
+    title: CREATION GATE, RETIREMENT, OVERLAP
+    text: >
+      No new capability may be proposed by any surface (including this
+      checker) without the v2.1 s26 proposed-component test answered in full;
+      creation proceeds only through the s27 gate (gap proven; existing
+      capabilities, composition, configuration, and interface change each
+      shown insufficient; minimum capability defined; authority, tests,
+      rollback). Preferred sequence (s30): existing -> composition ->
+      interface -> configuration -> small extension -> new capability ->
+      architectural change. Complexity must earn its existence (R-002 stated
+      prospectively). Retirement (s28) and overlap resolution (s8: merge /
+      separate / redefine / route / retain-with-boundary) are standing
+      questions asked quarterly. Independent-assurance duplication (s9) is
+      explicitly protected - the checker never proposes merging a duplication
+      whose purpose is preventing circular validation.
+  H37:
+    title: KNOWN-OPPORTUNITY REPLAY
+    text: >
+      Real, qualifying market moves become ground truth (v2.1 s35). Each is
+      traced through the full pipeline - universe, data, detection, regime,
+      family, creation, registration, backtest, qualification, paper - with a
+      quantified state per transition (s57); the FIRST stage at which the
+      opportunity was lost is named and G-classified. Strategy coverage (s36)
+      is reported alongside: opportunity types known vs detected vs covered
+      vs generatable vs testable vs qualifiable. The qualifying-move
+      definition and the seed list of moves are fix class I (Hussain); until
+      provided this surface reports "unmeasured - awaiting ruled opportunity
+      list". Weekly cadence against the list; new list entries are I-class
+      inputs, never scraped in by the checker itself.
+    provenance: v2.1 ss35-36, s57; grade E until the step-16 planted world exists
+  H38a:
+    title: REMEDIATION CONTROLLER v0 - ORCHESTRATE-ONLY (RATIFIED 2026-09-08)
+    text: >
+      A closure state machine over the work-order stream implementing v2.1
+      s54: DETECTED -> DIAGNOSED -> ROOT CAUSE ESTABLISHED -> REMEDIATION
+      DETERMINED -> REMEDIATION TESTED -> REMEDIATION APPLIED -> ORIGINAL
+      FAILURE RESOLVED -> REGRESSION PASSED -> RECURRENCE RISK ASSESSED ->
+      LEARNING STORED -> PREVENTION ESTABLISHED. The controller sequences and
+      verifies; it applies NOTHING today - every apply lands via existing
+      routes (I/D/R Hussain from the page, C Claude Code, G governance). A
+      work order is CLOSED only at the end of the chain; anything less is
+      OPEN or FALSE-CLOSED. Full auto-apply (B_FULL) is REJECTED: it breaches
+      the mandate constraint by construction. C and I are diagnostic-only in
+      perpetuity.
+    provenance: v2.1 ss14, 54; research grades A/B on file; remediation_authority_sim.py (grade D, seeds named)
+  H38b:
+    title: DYNAMIC PER-ENTRY AUTHORITY, SHADOW-FIRST (RATIFIED 2026-09-08)
+    text: >
+      The designated evolution path, live in shadow from day one: the
+      controller computes, for EVERY I/D/R work order, what the dynamic
+      policy would have auto-applied and records the counterfactual outcome
+      per runbook entry - eligibility (D/R only, deterministic, severity
+      under the cap) gates APPLICATION, never learning (sim rev 4b: gating
+      learning starved every entry and collapsed the policy). An entry
+      graduates to live auto-apply only on CONSECUTIVE shadow vindications -
+      any wrong counterfactual resets the count to zero (sim rev 4: the
+      consecutive-reset earning is a natural rotten-type filter; bad fix
+      types never graduate) - and only after (a) the pure-shadow measuring
+      phase completes, (b) owner page-response latency is MEASURED by ALIVE
+      over one full phase (the load-bearing prior), and (c) the H12 ladder is
+      applied to the apply path itself. Demote-fast is permanent: one live
+      auto failure de-authorises the entry back to shadow re-earn at double
+      the count. C and I are diagnostic-only in perpetuity.
+    provisional_values:
+      earn_consecutive: 3 (prior, re-ruled from shadow measurement)
+      reearn_consecutive: 6 (prior)
+      shadow_phase_days: 28 (prior)
+    sim_result: auto-caused wrong fixes 0.5-0.9 per 24wk in every world tested; worst case -0.7% vs pure orchestrate;
+      dominates the non-shadow dynamic variant on risk everywhere. Reproduced on Hussain's machine 2026-09-08
+      before landing (baseline worst +0.5%, adversarial -0.6%, rotten +0.3%; auto-wrong 0.5-0.9).
+    provenance: Parasuraman-Sheridan-Wickens 2000, Calhoun 2011, Scerri et al. 2002 (grade A); remediation_authority_sim.py
+      revs 3-4b (grade D, seeds named)
+  H39:
+    title: FALSE-CLOSURE TEST AND RECURRENCE RISK AT CLOSE (RATIFIED 2026-09-08)
+    text: >
+      Closing a work order requires, beyond the existing full verification:
+      (a) re-run of the original failing probe on a FRESH seed (H9 applied to
+      closure); (b) where the finding came from a planted-world class, a
+      re-probe from that class; (c) a recurrence-risk line - the finding
+      class's control-chart position from H33, written into the closure
+      record, so a class already trending is never closed quiet. Basis: fixes
+      passing all tests are plausible-but-wrong the majority of the time
+      (73-81% on C benchmarks, Qi et al. / Le et al. / Smith et al., grade A;
+      rates non-transferable, shape carries) - suite-green alone is a weak
+      closure oracle. The false-closure re-probe lag target is unmeasured
+      until step 17's planted overfitted-fix world measures it.
+    sim_result: false closures 19.4 -> 2.0 per 24wk and damage -31% at catch 0.9 (rev-2 world); the largest single
+      effect tested, arm-independent. Current rev-3b/4b world reproduction 24.9 -> 2.6 and -35% - directions carry,
+      absolute counts are world-dependent per the sim's own honesty notes.
+    provenance: APR literature grade A; sim grade D
+  H40:
+    title: INTERFACE SUFFICIENCY AND MINIMUM INFORMATION
+    text: >
+      The nine s19 questions become checker questions on every material
+      joint, asked over the measured dependency graph - Harmony owns the
+      timing half it already watches, ARCHITECTURE owns the sufficiency half.
+      The s18 minimum-information principle and s20 boundary test add two
+      questions: a component reading facts with no declared need is a
+      KNOWLEDGE BOUNDARY VIOLATION (AMBER, G3); a component lacking a fact
+      its responsibility requires is an INFORMATION SUFFICIENCY GAP (AMBER,
+      G3). Both are detectable from lineage records the truth layer already
+      writes - wire, do not duplicate.
+    nine_questions: ["request sendable", "information sendable", "receiver interprets", "response returns",
+      "response verifiable", "failure detectable", "replayable", "auditable", "safely terminable"]
+  H41:
+    title: ESCALATION LEVELS 3 AND 4
+    text: >
+      H33's ladder is extended per v2.1 ss40-41: first occurrence -> local
+      fix; recurrence -> systemic analysis (H33 today, process fix); repeated
+      recurrence -> ARCHITECTURAL analysis (level 3: the component may be
+      insufficient, misplaced, overloaded, poorly interfaced - a
+      CAPABILITY-checker review is opened, G7/G9/G10); persistent recurrence
+      -> META-CAPABILITY analysis (level 4: does the estate lack the
+      capability to fix this class at all - G12). Rising remediation load in
+      one component (v2.1 s44) triggers level 3 directly. Escalation
+      thresholds (how many recurrences per level) are unmeasured -
+      provisional values to be proposed from the H33 control charts once they
+      hold enough history.
+  H42:
+    title: PREDICTIVE SIGNALS (MEASURING MODE)
+    text: >
+      The v2.1 s43 signal set becomes a PRODUCTIVE/ARCHITECTURE surface.
+      Existing: recurring failures (H33), remediation load (H33), bottleneck
+      concentration (constraint finder). New, in measuring mode per H16:
+      dependency growth, interface complexity, unverified components,
+      knowledge gaps - recorded nightly from the two graphs and the
+      inventory, control-charted, unmeasured until each holds its observation
+      floor (the existing n>=20 firm / n>=6 provisional XmR convention, grade
+      A/B as already ruled). No prediction is emitted, and none can raise
+      anything above AMBER, until measured. Forward failure prediction beyond
+      these signals is out of scope for v8.
+  H43:
+    title: NECESSITY ASSESSMENTS AND DECISION TAXONOMY
+    text: >
+      The estate report carries standing necessity lines for MetaBrain and
+      Remediation Engine (v2.1 ss14-16): status NOT-CURRENTLY-REQUIRED or
+      FUNCTIONAL-GAP, and where a gap, the exact missing functions named -
+      never "build X". The evidence rule: a component is required only when
+      the s26 test passes against the live inventory. Every CAPABILITY
+      finding carries one s49 decision with what-why-how-next-test - a bare
+      "review required" is a malformed finding and the checker's own Grounded
+      pass rejects it. Any component that does become justified enters as
+      SHADOW first (s16): observe, analyse, propose - no authority until
+      earned, which is H12's ladder applied to architecture.
+    decision_taxonomy: ["keep", "fix", "adapt", "reconfigure", "merge", "separate", "relocate", "connect",
+      "shadow", "replace", "retire", "create", "escalate"]
+  H44:
+    title: ONE-TOUCH RUN AND THE SCORECARD SHAPE
+    text: >
+      A single command, RUN FULL ASSURANCE, executes every checker's light
+      suite plus the CAPABILITY inventory reconciliation and the
+      known-opportunity trace, and produces one report: per-checker and
+      per-domain words on top (fine / watch / not graded), per-domain
+      percentages beneath as reporting only, NO overall number (ruled
+      2026-09-08: v2.1 s47's overall assurance percentage REJECTED; H19
+      upheld). The s56 acceptance matrix (twenty tests) is implemented as
+      planted cases: each maps to an existing DoD/planted world (named in the
+      implementation) or is built in step 22; tests not yet supported report
+      SKIP with the named dependency, never pass. Degraded mode (ss52-53): a
+      missing capability never aborts the run - the report states the
+      assurance limitation in plain words and continues at the strongest
+      available level.
+  H45:
+    title: GATE ADAPTABILITY (RATIFIED 2026-09-09; was DEFAULT PENDING RULING, flagged 2026-09-08)
+    text: >
+      RATIFIED by Hussain 2026-09-09 (ledger addendum 222; research basis
+      graded A both sides, on record in gate_measurement.py) - the
+      pending-ruling flag is resolved CONFIRM. The conservative reading,
+      ruled: the checker measures every gate's
+      validity, utility, strictness, false negatives, false positives and
+      regime dependence via planted worlds and passed-over counterfactuals
+      (wiring the existing allocator-counterfactual machinery - the same
+      counterfactual ledger the allocator already writes; wire, do not
+      duplicate). It may recommend hard / soft / weighted / hybrid /
+      regime-conditional / shadow / removed. Every recommendation routes as
+      fix class G (owner + governance); evidence parameters remain outside
+      every envelope; no floor is ever lowered by the checker or to make a
+      result pass; no gate is weakened to generate trades (v2.1 s37's own
+      words).
+  H46:
+    title: TRUTH HIERARCHY
+    text: >
+      Every material claim carries one of eleven truth levels: DECLARED,
+      DESIGNED, IMPLEMENTED, CONNECTED, EXECUTABLE, OBSERVED, FUNCTIONING,
+      EFFECTIVE, CAUSALLY_EFFECTIVE, VERIFIED, VERIFIED_AND_CHALLENGED.
+      No lower level may silently be represented as a higher level; the
+      Grounded pass rejects promotions without the level's required
+      evidence. The CAPABILITY inventory adopts these levels as its
+      existence axis (lifecycle status remains the second axis).
+    provenance: Sovereign standard truth ladder, grade E (declared); step-23 planted world lands in the same act (adaptive_apex/health/vocabulary.py)
+  H47:
+    title: CLAIM STATUS AND HALLUCINATION CONTROL
+    text: >
+      Every material claim carries a status: VERIFIED, SUPPORTED, INFERRED,
+      HYPOTHESISED, UNKNOWN, CONTRADICTED, NOT_YET_DETERMINABLE,
+      PARTIALLY_DETERMINED, DETERMINED_WITH_UNCERTAINTY, RESOLVED, REOPENED.
+      Absent evidence says UNKNOWN; incomplete says PARTIALLY_DETERMINED;
+      conflicting says CONTRADICTED; inference is labelled inference;
+      assumptions are stated. Manufacturing evidence is a hallucination-class
+      defect (existing emitter-halt applies).
+    provenance: Sovereign standard claim statuses, grade E (declared); wired through the same GROUNDED halt path as H13 (checkers/grounded.py)
+  H48:
+    title: NON-EVENT CLASSIFICATION
+    text: >
+      Every material non-event is classified CANT (lacked capability or
+      information), DIDNT (capable and authorised but failed to act),
+      WASNT_ALLOWED (vetoed by authority, risk, compliance or safety), or
+      UNKNOWN - never collapsed. UNKNOWN is never scored as failure unless
+      an explicit rule defines absence as failure. This classification is
+      mandatory on replay traces (H37/H64) and liveness findings.
+    provenance: Sovereign standard non-event taxonomy, grade E (declared); step-23 planted world lands in the same act
+  H49:
+    title: UNKNOWN OBJECT
+    text: >
+      Every material unknown is an object carrying: what is unknown, why,
+      why it matters, what is observable, what is not, current belief,
+      confidence, alternative hypotheses, next best test, required
+      capability, human role, safe operating state. SKIP entries upgrade to
+      unknown objects; an unknown without a next-best-test line is malformed.
+    provenance: Sovereign standard unknown object, grade E (declared); malformed-rejection reuses the H43 FindingMalformed route
+  H50:
+    title: MATERIALITY TAXONOMY M0-M4
+    text: >
+      Every finding carries one materiality: M0 informational, M1 low, M2
+      moderate, M3 high operational/financial/capability, M4 critical
+      safety/compliance/capital/architecture/irreversible. Materiality gates
+      evidence quorum, authority, challenge, and intervention level. Mapping
+      from the existing severity product is defined at build and marked
+      provisional until re-ruled from measurement (quorum_calibration).
+    basis: 'mapping on the FACTORS, never the severity product - a product collapses which factor dominated, and the M4 classes are categorical, not numeric (MIL-STD-882E risk matrices, ISO 31000, grade A on shape); band edges a priori, grade E, re-rulable'
+    provenance: adaptive_apex/health/materiality.py carries the mapping with its basis in the module docstring
+  H51:
+    title: EVIDENCE QUORUM AND INDEPENDENCE
+    text: >
+      Quorum scales with materiality: M0-M1 one strong evidence path plus
+      reversibility; M2 two materially independent confirmations; M3 three
+      including adversarial challenge; M4 independent evidence plus
+      adversarial challenge plus explicit authority plus rollback or
+      containment. Independence is tested, not assumed: confirmations
+      sharing source, code, model, assumptions, data or transformation
+      count as one. Full verification (existing) remains the floor at every
+      level; quorum adds on top, never substitutes.
+    basis: 'independence cannot be assumed - common-mode failures dominate redundant versions (Knight & Leveson 1986, grade A); the evidence fingerprint componentization mirrors their common-failure axes'
+    provenance: quorum counts are the standard's own (grade E until quorum_calibration measures); the independence test is code (materiality.py)
+  H52:
+    title: DIAGNOSTIC SEARCH TREE AND HUMAN PACKAGE
+    text: >
+      Investigation locations are ranked by materiality, causal probability,
+      dependency centrality, evidence quality, information gain,
+      time-to-test, reversibility, risk, mission impact. Every escalated
+      finding tells the human: look here, because; check this evidence;
+      these are the alternatives; this test distinguishes them; this is the
+      expected signal; this is the risk of waiting. The Level-2/3 human
+      package carries the standard's full field set (problem, location, top
+      likely causes with evidence for and against, next best test, options,
+      recommendation, consequence of delay, expected resolution, authority).
+      Research-gated: the ranking function is Direction 1's deliverable -
+      provisional ordering until the fault-localisation sim lands.
+    basis: 'spectrum-based fault localisation ranks by co-occurrence strength (Abreu et al. 2007 Ochiai, grade A); active diagnosis ranks next-test by value-of-information per unit cost (grade A); the shipped function is the one the sim imports - validation is of the wiring, not a copy'
+    provenance: fault_localisation_sim.py (design_sims, grade D own sim, seeds 0-199 base 20260909, CRN); results bundle FAULT_LOCALISATION_SIM_RESULTS.md beside it
+    sim_result: 'ranked top-1 0.980 vs severity 0.150 / recency 0.150 / random 0.095; mean probes-to-find 1.02 vs 4.24-4.58; uninformative-world gap vs random 0.020 (guard <= 0.03) - both pre-registered legs PASS. Shares are world-priors; the ordering and the noise-collapse are the transferable findings'
+  H53:
+    title: CAUSAL GRADING AND FALSIFICATION GOVERNOR
+    text: >
+      Root-cause confidence rises only with causal evidence: temporal
+      precedence, mechanism, counterfactual difference, intervention
+      evidence, repetition, independence. Correlation alone never sets a
+      root cause. Every important conclusion names what would prove it
+      wrong, and that evidence is actively sought; a conclusion that
+      survives serious falsification gains confidence, one that cannot be
+      falsified is marked so.
+    basis: 'the evidence kinds are Pearl''s ladder (association / intervention / counterfactual, grade A) unrolled into checkable record kinds; falsification governor is standard Popperian practice, grade A on shape'
+    provenance: adaptive_apex/health/diagnostics.py; a root cause without a falsification line is malformed (FindingMalformed route)
+  H54:
+    title: THREE-LOOP CONFIRMATION AND DISAGREEMENT OBJECTS
+    text: >
+      Every critical conclusion is examinable through forward operational
+      reasoning, reverse outcome reconstruction, and independent adversarial
+      challenge. Disagreement between loops is never forced to consensus: it
+      becomes a disagreement object (conflicting claims, evidence sources,
+      assumptions, likely cause, highest-information test, materiality,
+      authority, safe state) and is itself a finding.
+    provenance: Sovereign standard three-loop rule, grade E (declared); step-26 planted world lands in the same act
+  H55:
+    title: ADVERSARIAL JUDGE
+    text: >
+      An independent challenger process whose job is to prove wrong:
+      diagnoses, root causes, proposed remediations, expected benefits,
+      necessity claims, architecture changes, learning conclusions. It is
+      independent in code path and evidence path from what it challenges
+      (H51 independence test applies to it). No learner or checker is the
+      sole authority for a material change it proposed. This realises
+      in-estate the independent-reviewer concept whose ids H22-H26 remain
+      RESERVED in the parked overlay; the judge is machine-internal and does
+      not un-park the human reviewer.
+    basis: 'the value of a challenge is its independence - a reviewer sharing the proposer''s evidence path adds nothing (Knight & Leveson 1986 common-mode argument applied to review, grade A); measured on planted worlds by adversarial_judge_sim.py'
+    provenance: adversarial_judge_sim.py (design_sims, grade D own sim, seeds 0-199 base 20260909, CRN, q-priors grade E swept); results bundle ADVERSARIAL_JUDGE_SIM_RESULTS.md beside it
+    sim_result: 'independent challenge cuts residual diagnosis error 0.520 -> 0.080 (q_detect 0.8; 0.160 at 0.6) with false overturns a strict minority; at full evidence overlap power is exactly zero (every challenge refused NOT_INDEPENDENT) - all pre-registered legs PASS. Rates are world-priors; net benefit at independence and power collapse at overlap are the transferable findings'
+  H55a:
+    title: ADVERSARIAL JUDGE - HYPOTHESIS-COMPETITOR FORM (amends H55, ratified 2026-09-09; landed 2026-09-11)
+    text: >
+      The assigned-objector judge is refuted: assigned devil's advocacy
+      produces cognitive bolstering of the original view, not divergent
+      testing (Nemeth et al. 2001, grade A), and a token-objection judge
+      would LAUNDER confidence into VERIFIED_AND_CHALLENGED - worse than
+      no judge. The judge therefore: (a) must produce a COMPETING
+      HYPOTHESIS with its own evidence path for every material challenge -
+      an alternative-cause obligation, never a bare objection; (b) carries
+      a vindication ledger, and a judge with zero lifetime vindicated
+      challenges loses the authority to grant CHALLENGED status - H12
+      applied to the challenger itself; (c) is independent by EVIDENCE
+      PATH (H51's test), never merely by prompt framing. A conclusion is
+      VERIFIED_AND_CHALLENGED only when it survived a genuine competing
+      hypothesis with evidence, and the certificate names the hypothesis
+      it defeated.
+    step_26_amended_dod: >
+      a planted wrong diagnosis with plausible evidence is overturned by a
+      COMPETING HYPOTHESIS carrying its own evidence path; a planted
+      token-objection challenger is denied the authority to grant
+      CHALLENGED status; a planted forward/reverse conflict yields a
+      disagreement object, not a forced verdict
+    provenance: ratified 2026-09-09 (b-revision); mechanism adaptive_apex/health/adversarial_judge.py amended in the landing act; H51 independence and the mixed-set laundering fix carry forward unchanged
+  H56:
+    title: COUNTERFACTUAL ENGINE
+    text: >
+      Every material proposed remediation states: expected course without
+      the change, with the change, and under the best alternative change;
+      the downside; whether observed improvement could have another cause;
+      the hidden-regression risk. Prediction-scored at close (existing
+      Experiment scoring reused; calibration tracked under H60).
+    provenance: Sovereign standard counterfactual set, grade E (declared); adaptive_apex/health/remediation_v9.py
+  H57:
+    title: TESTED ROLLBACK
+    text: >
+      Every reversible material change preserves previous state, change id,
+      reason, evidence, authority, expected and actual result, and its
+      rollback procedure - and the rollback is TESTED, not merely defined.
+      An untested rollback does not satisfy quorum at M2 and above.
+    provenance: Sovereign standard rollback rule, grade E (declared); enforced in materiality.py quorum_met and remediation_v9.py
+  H58:
+    title: LEARNING REVOCATION
+    text: >
+      Every promoted learning is revocable: on contrary evidence, stop
+      propagation, identify affected states, roll back where safe, mark
+      invalidated, record why, re-test alternatives, prevent recurrence.
+      H32's report cards gain a REVOCABLE column; a learner whose updates
+      cannot be reversed is a finding in itself.
+    provenance: Sovereign standard revocation rule, grade E (declared); step-27 planted world lands in the same act
+  H59:
+    title: CLOSURE CERTIFICATES, REOPEN TRIGGERS, SAFE NO-OP
+    text: >
+      Every material finding ends in one of: VERIFIED_CLOSED,
+      CONDITIONALLY_CLOSED, MONITORING, ESCALATED, UNRESOLVED, UNKNOWN,
+      REJECTED_AS_INVALID, ROLLED_BACK, REOPENED. A closure certificate
+      carries finding, evidence, remediation, verification, adversarial
+      result, residual uncertainty, monitoring condition, reopening trigger.
+      Reopen triggers fire on contrary evidence, non-persisting improvement,
+      regression, material environment or architecture change, or
+      invalidated assumptions. DO_NOTHING is an explicit recorded decision
+      with reasons (insufficient evidence, undemonstrated benefit, risk over
+      benefit, unsafe timing, preferable current state). Extends ratified
+      H39; closure without the certificate is FALSE-CLOSED.
+    basis: 'reopen thresholds introduce NO new numbers - non-persisting improvement reuses the maturation-horizon convention, regression reuses the estate 3-sigma/CUSUM conventions (grade A by reuse of ratified mechanisms)'
+    provenance: extends H39 (remediation_controller.py close path); certificate machinery in remediation_v9.py
+  H60:
+    title: TEMPORAL INTELLIGENCE
+    text: >
+      Time-to-correctness is a first-class ledger: per finding,
+      time-to-detection, diagnosis, decision, remediation, verification,
+      with P50/P80/P95 reported once floors are met (H16 discipline). Every
+      prediction any surface emits is calibration-tracked: prediction,
+      confidence, expected timing, actual, error, cause, calibration update.
+      After each material assurance cycle, a ten-step foresight is generated
+      where evidence permits - expected event, probability, timing,
+      dependency, consequence, early warning, prevention, contingency -
+      every entry calibration-tracked like any prediction.
+    basis: 'percentile floors from order statistics - a tail quantile needs expected exceedances >= ~5 for stability, N >= 5/(1-q): P50 at N>=10, P80 at N>=25, P95 at N>=100 (a priori, grade E, re-rulable); prediction scoring is Brier 1950 + Murphy 1973 decomposition (grade A, literature-settled); calibration figures are REPORTING ONLY per Ruling 1'
+    provenance: adaptive_apex/health/temporal.py; TTC baselines measured live, never simulated (H16)
+  H61:
+    title: BLIND-SPOT REGISTER AND OBSERVABILITY LEDGER
+    text: >
+      A living register: blind spot, why it exists, impact, probability,
+      detectability, current mitigation, required capability, owner, next
+      test, human decision required. An observability ledger: what can be
+      observed, what is observed, what cannot be, why, what proxy exists,
+      what confidence the proxy supports, what capability would close the
+      gap. Both are report surfaces of the assurance-of-assurance pass.
+    provenance: Sovereign standard honesty surfaces, grade E (declared); adaptive_apex/health/honesty.py
+  H62:
+    title: COMPLEXITY-DEBT LEDGER AND OVER-SIMPLIFICATION CONTROL
+    text: >
+      A standing per-component ledger: purpose, cost, dependencies, value,
+      usage, failure surface, alternative, retirement condition. Low-value
+      high-complexity components become simplification candidates (H36's
+      quarterly pass consumes this). Every simplification tests: what was
+      removed, why, what depended on it, what capability it provided,
+      whether any safety, assurance or mission function degraded -
+      over-simplification is a finding class, symmetric with complexity.
+    provenance: Sovereign standard complexity control, grade E (declared); step-29 planted world lands in the same act
+  H63:
+    title: EXTERNAL-DISCOVERY PENALTY
+    text: >
+      A human discovering a failure the assurance system should reasonably
+      have detected is itself an assurance failure: recorded with what was
+      missed, why, whether it was observable, why the system missed it, and
+      what new test, capability or architecture is required. The
+      self-detected vs externally-discovered failure ratio is a standing
+      metric. The H35a vendor-catalogue miss is retroactively entry one
+      (data/health/external_discoveries.jsonl, seeded in the landing act).
+    provenance: Sovereign standard external-discovery rule, grade E (declared); adaptive_apex/health/honesty.py
+  H64:
+    title: MISSED-OPPORTUNITY TAXONOMY
+    text: >
+      Extends ratified H37: every material missed opportunity's first-lost
+      stage is further classified into the standard's cause set - no
+      strategy, strategy_not_selected, selected_but_gated, gate_incorrect,
+      data_missing, data_delayed, data_incorrect, regime_misclassified,
+      universe_excluded, edge_underestimated, edge_overestimated,
+      execution_infeasible, risk_block, compliance_block, authority_block,
+      latency, orchestration_failure, api_failure, unknown - each mapped to
+      a fix class and, where the block was a veto, H48's WASNT_ALLOWED
+      applies rather than failure.
+    basis: 'cause-to-fix-class mapping chosen a priori (grade E), carried on every record so a wrong mapping is visible and re-rulable per instance, never silently'
+    provenance: adaptive_apex/health/coverage_closure.py, layered over opportunity_replay.py (wire, do not duplicate)
+  H65:
+    title: RESIDUAL v2.1 COVERAGE CLOSED
+    text: >
+      Five items from the v2.1 backwards audit land here: (1) the LAYER MAP
+      - a ratified assignment of every capability to Body / Body Brain /
+      Assurance Kernel / future shadow layers, fix class I, prerequisite for
+      G9 placement findings - derived PROVISIONALLY in the landing act from
+      the capability inventory (derive-never-hand-maintain, H35a's rule
+      reused), G9 findings AMBER-only until Hussain ratifies the one-pager;
+      (2) per-API eight-way status (required, sufficient, excessive,
+      redundant, missing, unused, broken, unreliable) as inventory
+      questions; (3) the six ownership questions per material function (who
+      decides, executes, verifies, vetoes, learns, escalates); (4) crossing
+      metadata on H40's joints (authorised_by, sensitivity, time_validity);
+      (5) the human ask template unified with H52's package.
+    provenance: v2.1 backwards audit; layer boundaries a priori grade E pending the fix-class-I ratification; mechanism coverage_closure.py
+  H66:
+    title: OBSERVABILITY STATES AND ACTIVE UNOBSERVABILITY
+    text: >
+      Every material state carries one of FOUR observability states:
+      OBSERVABLE (directly or via existing signals), INFERABLE (from
+      multiple observables or reconstruction), INSTRUMENTABLE (a named
+      instrument would make it observable), UNRESOLVED_AFTER_EXHAUSTION.
+      Cannot-observe is an investigation, never a terminal answer: the H49
+      unknown object gains why-unobservable (data, instrumentation, timing,
+      resolution, access, capability, authority, external, fundamental),
+      proxy signals, and the route to the next state. The fourth state may
+      be claimed only after the investigation envelope is demonstrably
+      exhausted, and it is re-challenged quarterly.
+    trim_basis: "FRDBA's ten grades A-J collapsed to four - the decision-relevant distinctions - per the state-space cost finding"
+    provenance: ratified 2026-09-09; mechanism adaptive_apex/health/observability.py (v10 step 31)
+  H67:
+    title: OBSERVABILITY ENGINEERING AND DEBT (extends H61)
+    text: >
+      For every important INSTRUMENTABLE state the checker asks the
+      cheapest-reliable-instrument question and proposes it as a work order;
+      every instrument is cost-gated at proposal (start minimal, add as
+      needed - grade B basis) and its telemetry carries an owner and a
+      retirement condition, so instrumentation can be removed when its
+      question closes. H61's register gains the debt fields: owner,
+      materiality, reason, impact, workaround, proposed instrument, cost,
+      priority, target cadence. CRITICAL observability debt blocks any
+      claim of system sufficiency while open. One register - never a
+      second ledger.
+    provenance: ratified 2026-09-09; extends honesty.py's H61 register (v10 step 31)
+  H68:
+    title: DETECTOR-CHANGE GATE (would-we-have-seen-it)
+    text: >
+      No detection improvement is adopted because it explains the event
+      that inspired it. Every proposed detector change passes five checks:
+      catches the original event; improves or holds on adjacent historical
+      events of the class; stays quiet on non-events; survives prospective
+      testing on unseen data; and its projected false-alarm cost fits the
+      H12 floor and H31 budget. This is the anti-overfitting fence for the
+      checker's own senses - the APR lesson applied to detectors.
+    trim_basis: "FRDBA's thirteen tests A-M collapsed to five; the dropped items are subsumed (real-time availability and gate feasibility fold into prospective testing)"
+    provenance: ratified 2026-09-09; mechanism adaptive_apex/health/detector_gate.py (v10 step 32)
+  H69:
+    title: HINDSIGHT-TO-PREDICTION, BASE-RATE CAPPED
+    text: >
+      A sufficiently understood historical event class may be converted to
+      a predictor through the staged pipeline: explain -> reproduce with
+      PIT integrity -> identify leading signals -> shadow prediction ->
+      prospective test on unseen events -> qualification - never straight
+      to production. ADMISSION RULE, checked by arithmetic before any
+      build: the class's measured base rate and the predictor's achievable
+      false-alarm rate must yield precision above the ruled floor AND a
+      projected false-alarm load that fits inside H31's estate budget;
+      classes that cannot clear it are recorded PREDICTION_INADMISSIBLE
+      with the arithmetic shown. Predictors are counted, capped per phase,
+      and prediction-scored (H14 pattern); every live predictor's
+      calibration is H60-tracked and a degrading predictor demotes to
+      shadow. Basis: Axelsson (grade A) - false-alarm suppression, not
+      detection ability, is the binding constraint.
+    provenance: ratified 2026-09-09; mechanism adaptive_apex/health/prediction_pipeline.py (v10 step 34)
+  H70:
+    title: PROBLEM MIGRATION AND BOUNDED RESIDUAL SEARCH (extends H39/H59)
+    text: >
+      A remediation that moves the failure downstream is not a success:
+      every closure re-searches the causal path for the fault's new home.
+      Residual search at close is BOUNDED: fresh-seed re-run of the
+      original (H39), the adjacent cases of the same class, and a named
+      small set of non-events - the full adversarial and boundary sweep
+      runs at the weekly heavy tier, not per closure. Compute basis:
+      unbounded per-closure search measured at ~5x the bounded cost for
+      marginal recall.
+    provenance: ratified 2026-09-09; mechanism layered on remediation_v9.py (v10 step 33)
+  H71:
+    title: DECISION QUALITY APART FROM OUTCOME
+    text: >
+      Every material outcome is classified on two axes - decision quality
+      under point-in-time information, and outcome - yielding: correct
+      decision + good outcome, wrong decision + good outcome (luck, still
+      a finding), correct decision + adverse outcome (not a failure), and
+      wrong decision + adverse outcome. Outcome-only attribution is
+      forbidden. Every material no-action is classified (no opportunity /
+      ineligible / correctly rejected / suppressed / unobservable / no
+      coverage / edge insufficient after costs / risk-limited / capital /
+      execution), a Sharia-prohibited non-trade is never a missed
+      opportunity, and a CORRECT no-trade is preserved as evidence of
+      correct operation. Wires the existing gate ledger and allocator
+      counterfactuals - no new machinery.
+    provenance: ratified 2026-09-09; mechanism adaptive_apex/health/decision_quality.py (v10 step 32)
+  H72:
+    title: BLIND-SPACE FIELDS NOW, ACTIVE SEARCH EVIDENCE-TRIGGERED
+    text: >
+      H61's register gains the blind-space fields: what has been searched,
+      what has not, why, what would make it searchable, expected
+      information gain, next search date. One standing quarterly question:
+      where has the estate never looked (dimensions, regimes, entities,
+      combinations, components with no independent verification). The
+      ACTIVE unknown-unknown expansion machinery is DEFERRED,
+      evidence-triggered: built only if H63's externally-discovered
+      failure rate stays above the ruled threshold (provisional, to be
+      ruled from the first two phases' H63 data) - unbounded search is
+      the alert-fatigue generator the research names.
+    provenance: ratified 2026-09-09; extends honesty.py (v10 step 35)
+  H73:
+    title: PROBLEM-CLASS MATURITY AND SUFFICIENCY AT THE RIGHT MOMENTS
+    text: >
+      Every finding class carries one maturity label - UNKNOWN, OBSERVED,
+      EXPLAINED, PREDICTED, PREVENTED - as a field on the existing H33
+      class charts; the goal is maturing classes, not closing incidents.
+      The twelve can-AMOS sufficiency questions (observe, detect, explain,
+      reproduce, predict, distinguish from non-events, decide, execute,
+      verify, learn, prevent, recognise degradation) are asked ONCE at
+      class creation (runbook entry) and re-asked only on H41 escalation -
+      never as a standing nightly matrix. A NO answer creates a capability
+      gap object (G7/G8).
+    trim_basis: "FRDBA's twelve maturity stages collapsed to five labels; the standing 25x12 question matrix (+150% bank, measured) replaced by ask-at-creation"
+    provenance: ratified 2026-09-09; extends learning_health.py (v10 step 35)
+  H74:
+    title: ORGANISM TRAVERSAL (extends H27/H52)
+    text: >
+      Two traversal rules, verbatim from the ruled trim of the Reality
+      Discovery frame: an investigation NEVER stops at the first component
+      that reports healthy - it runs to the earliest material divergence
+      on the causal chain; and the human's stated diagnosis is the
+      investigation trigger, never the causal conclusion. The H27 finding
+      record and H52 human package gain the missing fields: external
+      reality, point-in-time information context, expected-vs-actual per
+      transition, candidate causes with evidence for and against. No new
+      object type - the fields join the records that exist.
+    provenance: ratified 2026-09-09; extends diagnostics.py + finding.py amend-forward (v10 step 35)
+  H75:
+    title: LEARNING COMPOUNDING CHECK
+    text: >
+      Every material investigation must durably increase at least one of:
+      knowledge, observability, detection, causal understanding,
+      prediction, capability, decision quality, assurance, search
+      efficiency. A class whose investigations repeatedly produce no
+      durable gain flags the INVESTIGATION PROCESS itself as the finding
+      (H33 escalation applies). One meta-question over existing charts -
+      near-zero cost.
+    provenance: ratified 2026-09-09; extends learning_health.py (v10 step 35)
+  H76:
+    title: DATA FRESHNESS AGAINST THE WALL CLOCK
+    text: >
+      The constant watcher's third question: is the series under each
+      admitted tester leg CURRENT against the calendar? Newest cached
+      daily bar per leg (series proxies resolved; a missing cache is
+      staler than stale) vs the THREADED cycle day, class-aware limits
+      DERIVED FROM DATA - max measured calendar gap over two years of the
+      estate's own caches (crypto 1d, fx 3d, equity 4-6d) plus 2 days
+      a-priori holiday margin: crypto 3 / fx 5 / equity 8. Breach is
+      AMBER once per (instrument, day) - a vendor outage and a pipeline
+      defect look identical at this sensor, and recurrence escalates on
+      the H33 charts like every finding class. A concurrent funnel-stall
+      finding is RE-ATTRIBUTED to the data ("a funnel cannot move on data
+      that does not"). The gap this closes: the 2026-09-01..11 freeze ran
+      ten days with every loop green - the sentinel's 30d staleness gate
+      is dead-token detection measured against run_on, the very date that
+      was pinned (addendum 263 gap 3; fixed cause addendum 264).
+    provenance: operator-instructed 2026-09-11 in session ("fix it now",
+      on addendum 263 gap 3); mechanism adaptive_apex/health/watcher.py
+      (data_freshness + stall re-attribution); pinned by
+      tests/test_health_watcher_data_freshness.py (9, incl. the replayed
+      September freeze)
+glossary_updates:
+  retire:
+  - meta.verdict_ledger
+  - meta.channel_scoring
+  - meta.authority_ladder
+  - meta.adversarial
+  replace_with:
+  - health.tester_scoring — Tester calibration (alarm precision-recall & empirical coverage) inside the health checker
+  - health.adversarial — Adversarial scenario worlds under the CORRECT lens
+  note: search terms carried over unchanged; the loop name 'tester calibration' is retired, its mechanisms are not
+simulation_provenance:
+  folder: adaptive_apex/research/design_sims/
+  entries:
+  - script: testsim2.py
+    figures: 'ladder: ~60% null pass-through; returns-CUSUM 35% false kills / 21% caught / 41wk delay; slow-family
+      59→7 wks'
+    cited_in: T-R5 rev, T-R11, T-R12
+  - script: rampsim.py
+    figures: 46.4% → 76.5% median alpha captured (quarterly ×2 vs monthly evidence ramp)
+    cited_in: T-R6 rev
+  - script: placesim2.py
+    figures: nested vs outer placement; FP share vs held-out reuse inflation κ
+    cited_in: placement ruling
+  - script: fabricsim2.py
+    figures: index +57% finds vs uniform; sentinel +13%; MVT +4%; reserve price 5.2→8.0 finds/100 looks
+    cited_in: P-R11, P-R12
+  - script: bucketsim.py
+    figures: conditional labels +25% good spawns / −83% wrongly refused; grid growth doubles FP; shrinkage on selection
+      hurts
+    cited_in: P-R33/34 amendments, evidence-density floor
+  - script: crowdsim.py
+    figures: six planted worlds for the crowding meter (raw / static / rolling / vs-neutral)
+    cited_in: crowding rebuild gate
+  - script: multisim.py
+    figures: 'simplicity gate: 1% / 98% / 100% / 12% admission by world'
+    cited_in: R-CL-28
+  - script: archsim.py
+    figures: 'architecture benchmark: fault injection; data-gate SPOF; two-lane worth 200 days; goal ambiguity 0.20
+      under weighted sums, 0 under lexicographic'
+    cited_in: H19
+  - script: checkersim.py
+    figures: 'health checker structure: monolith vs segmented; tier by lens vs by check cost (0.6 vs 3.3 days; cost
+      9 vs 66)'
+    cited_in: H11 rev, modular structure
+  - script: workordersim.py
+    figures: 'report→work order→agent fix: locator+envelope+full verification = 0 escaped breaks; root-cause dedup
+      halves agent-days; stale locators nearly double reopens'
+    cited_in: H27, H28
+  - script: checker_v6_sim.py
+    figures: 'health checker v6 end-to-end: 0.6-day detection, 100% governance stalls surfaced unasked; earned+scoped
+      authority 17 vs 52 freeze days; locators 11 vs 50 reopens'
+    cited_in: H6 review
+  - script: checker_v6_ext.py
+    figures: 'extensive: rule ablation (scoped freeze 45→15 days; locators 54→13 reopens), adversarial (evasive,
+      cascades, storms), scale to 200, 2-year horizon; fixes H29–H31'
+    cited_in: H29, H30, H31
+  - script: concsim.py
+    figures: 'S-R5 concurrency: dependency-aware 3x faster than linear with 0 races; checker accuracy depends on
+      a measured dependency graph (30% missing edges -> false flags, missed races)'
+    cited_in: S-R5
+  - script: harmonysim2.py, harmony3.py
+    figures: 'end-to-end: matured learning +6%; chasing ×4.6 false passes; coverage 91% vs 39%; P-R41 withdrawn'
+    cited_in: prospecting v5 overlay record
+  - script: remediation_authority_sim.py   # added 2026-09-08 (v8 fold-in)
+    figures: 'revs 1-4b: B_FULL fails the lexicographic constraint everywhere (wrong auto-applied I-class in every
+      configuration); H39 dominant lever (false closures 19.4 -> 2.0 per 24wk, damage -31% at catch 0.9, rev-2
+      world; arm-independent); combined shadow policy auto-wrong 0.5-0.9 per 24wk, worst -0.7% vs pure
+      orchestrate+re-probe. Corrections on record: D1 ramp deadlock, D2 unfair worlds (common random numbers),
+      D3 weighted-sum scoring void per H19, rev3b granularity to runbook scale, rev4b earning base (eligibility
+      gates application, never learning). Reproduced on Hussain''s machine 2026-09-08 before landing; seeds 0-199,
+      base 20260908. Note: __main__ sweeps arms A/B_FULL/B_FENCED/B_DYNAMIC; the B_COMBINED addendum figures
+      require a driver over run_world (reproduced via such a driver, results in the ledger addendum).'
+    cited_in: H38a, H38b, H39
+  seeds_policy_2026_09_08: fresh seeds; any provisional value ratifies only after reproduction on Hussain's machine
+  owed:   # v8 fold-in s6 queue - each ships as research (graded) -> sim in design_sims with seeds -> ruling text -> instruction block
+  - fault_localisation_sim (Direction 1) - SBFL and causal attribution over the measured dependency graph; research
+    pass owed first (graded, contrary source)
+  - proposal_quality_sim (Direction 2) - predicted-vs-measured fix effect, least-change envelopes, ranking by
+    value / blast radius / effort; research pass owed first
+  - H41/H42 threshold calibration from the live H33/H42 charts once history suffices; until then every such
+    threshold reads unmeasured or provisional-with-basis in every report
+  - H38b graduation ruling once shadow vindication and owner page latency are measured (conditions a-c of H38b)
+goal_contract_governance:
+  ratified_preamble: >
+    A machine that can prove, mission to milestones - with receipts,
+    against reality, and against its own possible wrongness, under a
+    constitution that is itself watched for blind spots and blockers and
+    revised only by its owner - whether the estate is still the right
+    system for its mission, and when it isn't, find the shortest safe path
+    back to correctness before you have to.
+  register_notes:
+  - "milestones refers to the goal contract's ratified set"
+  - "the constitutional watch grants revision EVIDENCE, never revision authority"
+  - "identity anchors (Sharia, long-only, no leverage) are never cost-reviewable - blind-spot and contradiction review only; protective parameters (drawdown value, venue caps, cadences) are revisable by the owner on evidence"
+  - "the watch machinery itself is v11 item one, behind the fold moratorium"
+  done_measure_template:
+  - "firewalled: every done-measure is a VERIFICATION CONDITION behind the claim/measurement firewall - no learner or attribution engine ever receives it as a reward or optimisation input (Goodhart, all four variants, grade A basis)"
+  - "plural: no milestone rests on a single proxy measure"
+  - "negative clause: each measure names what must NOT have been gamed - the 100k milestone means matured, net, within-mandate, not any 100k"
+  - "a priori: measures are fixed before scoring begins and changed only by the governance route"
+post_v10_priority_order:
+  note: "recovered verbatim from the ratified b-revision text (the source document is phantom #4)"
+  order:
+  - "1: goal-contract done-measures (drafted to the template; content ratification is Hussain's)"
+  - "2: localisation and judge sims concurrent per S-R5"
+  - "ambient: AMBER graduation continues"
+  - "v11 item one: the constitutional watch, behind the fold moratorium"
+posture_decisions_v9:
+  scorecards_vs_ruling_1:
+    status: "RULED BY PRECEDENT (Ruling 1 / H19 stand)"
+    text: >
+      The standard's 13-dimension /100 scorecards and SYSTEM SCORE are
+      adopted as REPORTING ONLY beneath words-on-top verdicts; no overall
+      single number exists. The standard's own weakest-critical-dependency
+      constraint is the estate's min-rule and is adopted as the verdict
+      logic. Scores must be evidence-derived or absent - never invented.
+  remediation_engine_necessity:
+    status: "STANDING RULING WINS (H43 stands)"
+    text: >
+      The standard declares the Remediation Engine required; H43 keeps
+      necessity evidence-derived. Reconciliation: the requirement is recorded
+      at truth level DECLARED, and the necessity line evaluates it against
+      the live inventory - consistent with the standard's own rule that
+      absence is a capability-gap state, not a failure, until a required
+      operating condition is violated.
+  level_1_autonomy:
+    status: "RATIFIED CONFIRM by Hussain 2026-09-09 (ledger addendum 240; was DEFAULT PENDING RULING)"
+  h38b_authority_class_mapping:
+    status: "RATIFIED by Hussain 2026-09-10 (ledger addendum 246; was DEFAULT PENDING RULING)"
+    text: >
+      H38b-graduated authority maps to A3 (Conditional Execution: pre-approved
+      actions inside an authority envelope) on ARCH-06 s12's ladder - and
+      nothing above A3 is reachable by graduation; A4+ requires its own
+      ruling. Basis: a graduated D/R apply is exactly a pre-approved action
+      inside an envelope (bounded, reversible, rollback-tested), and s12's
+      delegation-expires-to-A0 discipline matches the re-earn-6 demotion.
+      Chosen a priori, grade E; the mapping line is the ruling ask.
+    text: >
+      The standard's Level-1 autonomous correction is mapped to exactly the
+      set of H38b-graduated shadow entries - nothing else. Bounded,
+      pre-authorised, reversible, evidence-thresholded, rollback-tested:
+      every Level-1 condition is satisfied by the graduation ladder already
+      ratified. Any broader Level-1 scope is a future ruling.
+build_order:   # REPLACED 2026-09-04 (rev 3, on operator instruction): derived independently by Claude Code from the design's own dependency structure; supersedes the bundled order. Each step is a milestone with its rationale and DoD inline.
+- '1 PREFLIGHT + ATTESTED LEDGER: reconcile wire_do_not_duplicate against the repo (done 2026-09-04: all eight modules
+  present at the named paths) and capability_inventory --check on runtime/component_health.py, runtime/source_health.py,
+  sectiongraph.py and the latency ledger — wire or record why not; then the append-only harness ledger + per-component
+  result schema + the H27 finding record. DoD: a synthetic check writes a receipt; a synthetic finding writes a
+  finding row (locator pending until step 2).'
+- '2 THE TWO GRAPHS, BUILT ONCE: the traceability matrix (spec node -> module -> tests -> register rows; sectiongraph.py
+  for spec-side edges) regenerated at every commit, and the MEASURED dependency graph derived from truth-layer lineage
+  records. Pulled ahead of everything: five consumers depend on these (H27 locators, H30 origin grouping, the dependents
+  blast-radius field, S-R5, the reflexion model), and H27''s never-hand-typed rule makes locators impossible without
+  them. DoD: a locator generated at HEAD resolves to real files; a lineage edge appears within one tick of the read
+  that created it.'
+- '3 WORK-ORDER MACHINE (H27/H28/H30) + THE H33 FIRST TEMPLATE: locators from the step-2 graphs at HEAD, origin-keyed
+  grouping with dependent auto-close, WIP-8 severity queue, full verification mode, agent protocol; and the unified
+  change template as a pre-commit refusal — same commit-hook family as matrix regeneration, so both land in one
+  act. DoD: a planted cascading fault produces ONE work order keyed to its origin; a commit missing its spec node
+  is refused.'
+- '4 GROUNDED checker (amber): deterministic record checks on every money/ruling output with emitter-halt wiring,
+  sampled elsewhere, LLM extraction amber-only. First checker deliberately: cheapest to build, targets the worst
+  defect class (hallucination), and its lineage traversal feeds the step-2 graph. DoD: a planted nonexistent-record
+  citation halts its emitter and files a work order.'
+- '5 ALIVE checker (measuring mode): heartbeats, queue ages, time-in-stage recorded from day one with deadlines
+  `unmeasured` per H16; repeat-action detector once N is baselined. Early because deadlines only exist after a measured
+  first phase — every day unstarted delays enforcement by a day. DoD: a planted stalled queue is reported within
+  one nightly run.'
+- '6 PRODUCTIVE checker: control-chart points per stage from the latency ledger, H8 3-sigma limits, constraint finder;
+  begins accumulating the charts H32 consumes at step 14. DoD: the phase''s binding constraint is named with days
+  lost.'
+- '7 CORRECT checker: three generator families, planted defects incl. the S023 replay, planted-truth end-to-end
+  suites, the eight metamorphic relations (H5), SBC coverage (H3), mutation drills per station, replication tier
+  (H7), adversarial worlds — design_sims as standing worlds; per-station requirements rolled out across all 50 components.
+  The largest step, sequenced after the cheap checkers because the sims already run manually as interim cover. DoD:
+  every planted break is flagged (amber until step 8 grants authority) and attributed to its station.'
+- '8 HARNESS SELF-TEST + AUTHORITY + CADENCE (H6/H9/H10/H12/H29/H31): fresh seeds every run, mutation-recall measurement,
+  false-alarm ledger with two-strike quarantine; then the ladder — suites at 100% recall under the ruled floor earn
+  RED, scoped per loop; light-nightly/heavy-weekly scheduler, the 1/7 rotation, storm mode on the H10 budget. Until
+  this step every checker is AMBER-only — the ladder operating, not a gap. DoD: a suite that misses one mutation
+  cannot raise RED; over-budget false alarms suspend freeze authority estate-wide.'
+- '9 CREW PAGE + COMPONENT LAB + RUNBOOKS: one word per component with the failing checker, Check / Try / Experiment
+  with the H14 fences enforced in code, the 18 runbooks with one-tap I/D/R actions, gap register surfaced as work
+  orders. The 80/20 goal turns on here. DoD: an I/D/R symptom resolves from the page without a Claude Code session.'
+- '10 TESTER SCORING (merged calibration): channel precision/recall/empirical coverage on matured verdicts only,
+  the H12 ladder applied to channels, allocator slot decisions scored against the paper counterfactual (M-R7). Nothing
+  here shortens maturation. DoD: a channel''s authority moves one step at a boundary on matured N >= 20, never otherwise.'
+- '11 ARCHITECTURE checker: reflexion classification (convergent/divergent/absent) over the step-2 matrix, the seven
+  governance-conformance checks, weakness checks, workflow proposals + blockers at boundaries, the lexicographic
+  benchmark with the ambiguity refusal. DoD: the v21->v23 skew class and the R-EST-3 collision class both caught
+  on planted cases; the conformance table names every in-force ruling''s enforcement point.'
+- '12 S-R5 CONCURRENCY + HARMONY checker: serialised-without-dependency and race questions over the step-2 dependency
+  graph, fabric modules first; joint watches, nightly reconciliation counts, weekly harmony3 re-run with live parameters;
+  race REDs homed on the joints. Needs step 5''s measured deadlines for joint latency limits. DoD: a planted desync
+  freezes only that joint''s downstream hand-off.'
+- '13 DOUBLE-LOOP checker: the goal-contract mechanism built now, its content BLOCKED on Hussain''s ratified milestone
+  formulation (fix class I, surfaced as a work order on day one of this step); attribution rule, compounding check,
+  vision drift, owner asks. DoD: a planted ambiguous goal raises the ambiguity flag and one plain desk question.'
+- '14 LEARNING HEALTH (H32) + RECURRENCE ESCALATION (H33) IN FULL: the nine learner report cards from step-6 charts
+  and step-10 matured scoring; finding-class control charts over the accumulated work-order stream with the escalate-to-process
+  rule. Last by dependency, not importance — both consume history the earlier steps produce. DoD: a learner updating
+  off-boundary goes RED as chasing; a recurring finding class escalates with its process root named.'
+# steps 15-22 appended 2026-09-08 (v8 fold-in); 1-14 above byte-untouched. Derivation rule, same as rev 3:
+# dependency-ordered, not importance-ordered — 15 precedes 16 and 21 (both consume the inventory); 17 is
+# independent after the step-3 work-order machine; 22 is last because it packages everything.
+- '15 CAPABILITY CHECKER SKELETON (H34/H35): inventory derived from the traceability matrix + glossary + measured
+  graph + spec; the fifteen lifecycle statuses; G0-G12 classification into the finding record; capability matrix
+  as a report surface; ownership pass. DoD: a planted orphan (implementation with no requirement) and a planted
+  two-owner function are both flagged and correctly G-classified.'
+- '16 KNOWN-OPPORTUNITY REPLAY (H37): the pipeline tracer over the ten s57 stages, quantified state per transition,
+  first-lost naming, coverage table. Blocked on the I-class opportunity list — the block is surfaced as a work
+  order on day one of this step, per the step-13 precedent. DoD: a planted lost-opportunity world (synthetic move
+  the pipeline demonstrably drops at a known stage) has its first-lost stage named correctly.'
+- '17 REMEDIATION CONTROLLER v0 (ORCHESTRATE-ONLY) + H38b SHADOW LEDGER: closure state machine, false-closure
+  check (fresh-seed re-probe + planted-class re-probe), recurrence-risk-at-close from the H33 charts; the shadow
+  ledger records the would-be auto decision and counterfactual outcome for every I/D/R order from day one (applies
+  nothing). DoD: a planted overfitted fix (symptom silenced, fault alive) is caught at the false-closure step and
+  the order reopens; a planted work-order stream yields a per-entry shadow vindication record with
+  consecutive-reset counting.'
+- '18 INTERFACE AND BOUNDARY QUESTIONS (H40): the nine sufficiency questions per material joint plus the two
+  boundary questions, over the measured graph and lineage records. DoD: a planted un-auditable crossing and a
+  planted undeclared-read are both flagged.'
+- '19 ESCALATION LADDER L3/L4 (H41): extension of the H33 escalator; remediation-load trigger. Thresholds
+  provisional, marked, from-charts. DoD: a planted recurring class escalates past process fix to an architectural
+  review with a G7/G9/G10 classification.'
+- '20 PREDICTIVE SIGNALS IN MEASURING MODE (H42): dependency growth, interface complexity, unverified components,
+  knowledge gaps recorded nightly; XmR per the existing convention. DoD: baselines accumulating with correct
+  unmeasured labels; nothing above AMBER emitted.'
+- '21 NECESSITY ASSESSMENTS + DECISION TAXONOMY (H43): MetaBrain and Remediation Engine standing lines; s49
+  decision mandatory on CAPABILITY findings; malformed-finding rejection wired into the Grounded pass. DoD: report
+  emits both necessity statuses with evidence lines; a planted review-required finding without
+  what-why-how-next-test is rejected.'
+- '22 ONE-TOUCH + SCORECARD + ACCEPTANCE MATRIX (H44): RUN FULL ASSURANCE command; words-on-top report with
+  reporting-only percentages and no overall number; the twenty s56 tests as planted cases, each mapped to a DoD or
+  built, SKIP-with-named-dependency where unsupported; degraded-mode reporting. DoD: one command produces the full
+  report; all twenty tests runnable or honestly SKIPped.'
+# steps 23-30 appended 2026-09-09 (v9 fold-in); 1-22 above byte-untouched. Derivation rule, same as rev 3:
+# dependency-ordered, not importance-ordered - 23 first because every later step speaks its vocabulary; 24 gates
+# 26's judge independence and 27's rollback quorum; 25 is research-gated and its ranking function is the thing the
+# sim imports; 30 is last because it packages coverage over everything before it. Schema-touching steps amend
+# forward (Finding gains defaulted fields after `decision`), never retro-edit built acts.
+- '23 EVIDENCE AND CLAIM VOCABULARY LAYER (H46-H49): the eleven truth levels as the inventory''s existence axis,
+  the eleven claim statuses, four-way non-event classification, unknown objects with mandatory next-best-test;
+  promotion rejection wired into the GROUNDED pass (same halt path as H13). DoD: a claim promoted without its
+  level''s evidence is rejected by the Grounded pass; a planted non-event is correctly classified into one of the
+  four classes; a SKIP renders as a complete unknown object.'
+- '24 MATERIALITY, QUORUM, INDEPENDENCE (H50-H51): M0-M4 on every finding (factor mapping, provisional), evidence
+  fingerprints, the tested-independence rule, quorum scaling with materiality on top of the existing verification
+  floor. DoD: a planted M3 change with two same-source confirmations fails quorum; the same change with three
+  independent confirmations including adversarial passes.'
+- '25 DIAGNOSTIC ENGINE UPGRADE (H52-H53), research-gated on Direction 1: the ranked look-here list (the SHIPPED
+  ranking function is what fault_localisation_sim.py imports and validates), the Level-2/3 human package, causal
+  evidence grading, the falsification governor. DoD: a planted multi-candidate fault yields a ranked look-here
+  list whose top entry is the true cause in the sim-validated share; every emitted root cause carries a
+  falsification line.'
+- '26 ADVERSARIAL JUDGE AND THREE-LOOP CONFIRMATION (H54-H55): the independent challenger (H51 fingerprint
+  disjointness enforced on the judge itself), forward/reverse/adversarial examination, disagreement objects as
+  findings, the no-sole-authority rule. DoD: a planted wrong diagnosis with plausible evidence is overturned by
+  the judge; a planted forward/reverse conflict yields a disagreement object, not a forced verdict.'
+- '27 REMEDIATION UPGRADES (H56-H59): counterfactual lines mandatory on material remediations, tested rollback
+  blocking M2+ quorum, learning revocation with propagation stop, closure certificates with reopen triggers and
+  explicit DO_NOTHING; layered over the H38/H39 chain (wire, do not duplicate - the chain is untouched). DoD: a
+  planted fix without counterfactual lines is rejected; an untested rollback blocks M2 quorum; a planted
+  invalidated learning is revoked with propagation stopped; a closure without certificate is FALSE-CLOSED; a
+  reopen trigger fires on planted regression.'
+- '28 TEMPORAL INTELLIGENCE (H60): the TTC ledger with H16 floors (P50/10, P80/25, P95/100, else UNMEASURED with
+  N), prediction calibration tracking (Brier + timing error), foresight generation from the predictive-signal
+  boards with every entry registered as a tracked prediction. DoD: TTC ledger accumulating per finding with
+  floors honoured; a planted prediction is calibration-scored against actual; a foresight list generates with
+  every entry tracked.'
+- '29 ARCHITECTURE HONESTY (H61-H63): blind-spot register, observability ledger, complexity-debt ledger feeding
+  H36''s quarterly pass with over-simplification symmetric, external-discovery penalty with the standing
+  self-vs-external ratio (entry one seeded: the H35a vendor-catalogue miss). DoD: blind-spot and observability
+  ledgers render with owners and next tests; a planted low-value high-complexity component surfaces as a
+  simplification candidate; a planted external discovery creates an assurance-failure record naming the miss
+  cause.'
+- '30 COVERAGE CLOSURE (H64-H65): the missed-opportunity cause taxonomy layered over H37 traces with veto causes
+  routed to WASNT_ALLOWED, the PROVISIONAL layer map derived from the inventory (G9 AMBER-only until ratified),
+  per-API eight-way status questions, the six ownership questions, crossing metadata on H40 joints, the human ask
+  template unified with H52. DoD: a planted missed opportunity is classified into the taxonomy with fix class;
+  the layer map consumed by G9 checks; a planted two-owner function answers all six ownership questions; a
+  planted unauthorised crossing is flagged on the new metadata.'
+# steps 31-35 appended 2026-09-11 (v10 fold-in, ratified 2026-09-09); 1-30 above byte-untouched.
+# Dependency order: 31 first (observability feeds predictors), 32 gates 34 (H68's checks apply to H69's
+# predictors), 33 independent after the chain, 34 consumes 31+32, 35 last (consumes every earlier surface).
+- '31 OBSERVABILITY LAYER (H66-H67): the four observability states with routes, the H49 unknown-object
+  extension (why-unobservable taxonomy, proxies, route), instrument proposals cost-gated with owner and
+  retirement condition, H61 register debt fields, CRITICAL debt blocking sufficiency claims. DoD: a planted
+  unobservable state carries its four-state classification and a route; a planted critical debt item blocks
+  a sufficiency claim until closed; a proposed instrument without a cost line and retirement condition is
+  refused.'
+- '32 DETECTOR-CHANGE GATE + DECISION QUALITY (H68, H71): the five-check fence for the checker''s own
+  senses; the two-axis decision/outcome classification with luck a finding and unlucky-but-right not a
+  failure; the ten no-action classes with Sharia vetoes never missed opportunities and correct no-trades
+  preserved as evidence. DoD: a planted detector change that explains only its inspiring event is rejected
+  at the gate; a planted lucky outcome classifies as wrong-decision-good-outcome; a planted correct
+  no-trade is preserved as evidence, not flagged.'
+- '33 CLOSURE UPGRADES (H70): migration re-search on the causal path at every close; residual search
+  bounded (original fresh-seed + adjacent same-class + named non-events) with the full adversarial sweep
+  scheduled at the weekly heavy tier. DoD: a planted migrated fault is caught by the path re-search; the
+  residual set runs bounded with the weekly sweep separately scheduled.'
+- '34 PREDICTION PIPELINE, CAPPED (H69): the staged pipeline with base-rate admission arithmetic at the
+  door, PREDICTION_INADMISSIBLE recorded with the math shown, per-phase caps, shadow-first, H60
+  calibration tracking, degradation demotion. DoD: a planted low-base-rate class is refused admission with
+  the arithmetic shown; an admitted predictor runs shadow-first and is calibration-tracked; a planted
+  degrading predictor demotes to shadow.'
+- '35 CLASS MATURITY + TRAVERSAL + COMPOUNDING (H72-H75): five maturity labels on the H33 charts;
+  twelve sufficiency questions at class creation and H41 escalation only; blind-space fields + the
+  quarterly never-looked question (active search DEFERRED, evidence-triggered); the two traversal rules
+  with the H27/H52 field extensions; the compounding check flagging no-gain investigation processes. DoD:
+  maturity labels render on class charts; a planted front-end question traverses past a healthy component
+  to the true divergence and does not adopt the planted wrong user diagnosis; a planted no-gain
+  investigation series flags the process.'
+versioning: Harness spec, relation set, generator parameters and seeds are versioned; a change to any of them is
+  recorded. Zero KC4 cost, but the record is what keeps the harness itself honest.
+fix_class_I_asks_2026_09_08:   # inputs only Hussain can provide (v8 fold-in s7); surfaced as work orders, never resolved by the checker
+- qualifying-move definition + seed list for H37 (asset class, size in bps, duration, liquidity floor, dated
+  instances) - surfaced as a work order on day one of step 16
+- 'CLOSED 2026-09-09: ruling on H45''s embedded default - RATIFIED CONFIRM (addendum 222)'
+- 'standing from earlier, unchanged: the ratified milestone formulation for the goal contract (blocks step 13''s
+  content; also feeds s35-36 coverage reporting), and the H12a false-alarm-floor confirmation'
+simulation_and_research_queue_v9:
+- "fault_localisation_sim (Direction 1) - validates H52's ranking function; research first; landed in this act"
+- "adversarial_judge_sim - value of independent challenge vs its cost; overturn rate on planted wrong diagnoses; landed in this act"
+- "quorum_calibration - M-level thresholds and the severity-to-materiality mapping re-ruled from measurement; OPEN, measured live"
+- "proposal_quality_sim (Direction 2) - unchanged, now feeds H56; OPEN"
+- "TTC baselines - measured live, not simulated; floors per H16; accumulating from this act"
+fix_class_I_asks_2026_09_09:   # inputs only Hussain can provide; surfaced as work orders, never resolved by the checker
+- "LAYER MAP ratification (H65) - one page, blocks G9 placement findings' authority; PROVISIONAL derived map ships in this act, G9 AMBER-only until ratified"
+- 'CLOSED 2026-09-09: Level-1 autonomy equivalence - RATIFIED CONFIRM (addendum 240); Level-1 = exactly the H38b-graduated set, nothing else, ruled before any entry ever graduated'
+- "package rename to assurance kernel - G-class, offered not assumed (meta.naming_note_v9)"
+- "standing: sim reproductions on Hussain's machine before any sim-based ruling ratifies"
+- 'CLOSED 2026-09-10: H38b->A3 authority-class mapping - RATIFIED (addendum 246); graduation reaches A3 exactly, never above'
+- 'CLOSED 2026-09-10: governance register + both vault amendments - RATIFIED by Hussain (addendum 245); features/indicators/series now governed; stats exemption still awaits ruling'
+- 'CLOSED before this act, carried for the record: H45 gate default (RATIFIED CONFIRM, addendum 222); H37 qualifying-move list (ruled list landed, addendum 223); H12a false-alarm floor (confirmed, addendum 234); goal contract (v1 provisional, addendum 234)'
+verification_for_landing_v9: >
+  Unchanged from v8 and in full: every planted-world DoD green, pinning and
+  dependents green, full suite, raw git evidence per act, ledger addendum
+  recording v8->v9 supersession, build MD regenerated and hash-tied.
+  Nothing here lowers any floor; every new numeric value is provisional or
+  unmeasured and marked so.
+fix_class_I_asks_2026_09_11:
+- 'H72 trigger - RE-RULED BY BROKEN RESEARCH 2026-09-11 (addendum 257; supersedes the addendum-255
+    provisional values, which the research broke): NO NEW NUMBERS. Externally-discovered failures are a
+    FINDING CLASS on the existing H33 control charts; the active blind-space search arms when that class
+    breaches its own ratified escalation - the H33 recurrence limit (3 in the rolling 28-day window,
+    provisional, re-ruled from charts like every class) or its Wheeler XmR limit once the measured floor
+    is met. GRADE A BY REUSE of two ratified conventions (H33; the Wheeler XmR convention, whose u-chart
+    normalization replaces the broken 10 percent share guard). MEASURED SENSES (grade D): the record holds
+    5-7 external catches over ~40 build days (addenda 184-255) - the broken values would have been in
+    PERMANENT breach, a constant-on switch with zero discrimination; the H33 form arms hot and disarms as
+    machinery matures. BREAK RECORDED: the 255 values invented thresholds where ratified ones exist -
+    wire-dont-duplicate applies to numbers too. Falsifier unchanged: the first two phases charts re-rule.
+    RATIFIED CONFIRM by Hussain 2026-09-11 (ledger addendum 259).'
+- 'CLOSED before this act, carried for the record: layer map (addendum 239); Level-1 equivalence + A3 mapping (addenda 240, 246); v9 sim reproductions (addendum 242); v10 sim reproduction SATISFIED byte-identical on this machine 2026-09-11 (addendum 252)'
+simulation_and_research_queue_v10:
+- "checker_v10_vs_v9_sim.py - REPRODUCED 2026-09-11; copied to design_sims with its results bundle; v10's caps are arithmetic checks, no new sims"
+- "standing: quorum_calibration, proposal_quality_sim, TTC baselines"
+health_visibility_closure_2026_10_02_03:   # I28 HC-SPEC-TRUE-UP (dated append, 2026-10-03): the surfaces that now RUN, named here so the master and the code say the same thing. The closure build order is vault 05-build/health-checker-closure-build-order.md (rows I01-I36, ledger addenda 496-541); nothing here changes build_order, so the build MD's hash stands. Every entry names its module, its question ids and its addendum.
+- 'I31 HC-BENCHMARK (addendum 501): adaptive_apex/health/benchmark.py + scripts/run_health_benchmark.py - sixteen fault classes K01-K16 over the fault log (FAULT_CLASS), fresh planted instances in a copy of the estate, the REAL nightly as a subprocess, grades MISSED/NOTICED/INDISCRIMINATE/SHADOW/CAUGHT, history under artifacts/health_benchmark/. The prospective standard: the NEXT fault of each kind must be caught on a seed never seen.'
+- 'H68 DETECTOR GATE (addenda 503-506): adaptive_apex/health/detector_changes.py - every HC.* question is CLAIMED by a Registered change with its benchmark evidence; a refused question runs in SHADOW ("would read AMBER") and is adopted on shadow evidence; the gate table prints after every benchmark run.'
+- 'I03 HC-STALE-INPUT (501): adaptive_apex/health/stale_inputs.py - HC.stale_input; I04 HC-BASELINE-PURGE (501): adaptive_apex/health/baseline_integrity.py - HC.baseline_integrity; I34 HC-ROW-INTEGRITY (502): adaptive_apex/health/row_integrity.py - HC.row.parse, HC.row.repeat, HC.row.future; I08 HC-ALIVE-ORDER (502): the liveness statistic is write SPACING (R-6b), adaptive_apex/health/checkers/alive.py; I33 HC-SNAPSHOT-FRESH (502): adaptive_apex/health/store_liveness.py - HC.store_liveness.'
+- 'I16 door records, I17 daemon code, I05 store relations, I20 repeat failure, I21 reach (503, 505, 506): adaptive_apex/health/door_records.py, daemon_code.py, store_invariants.py, repeat_failure.py, reach.py - HC.door.tally, HC.door.equal, HC.door.replay, HC.daemon_code, HC.store.relations, HC.repeat_failure, HC.reach. I36 field reach (517): adaptive_apex/health/field_reach.py - HC.field_reach. I35 blank fields (514): adaptive_apex/health/blank_fields.py - HC.blank_field.'
+- 'I02 HC-BOUNDARY (500), I06 HC-PLANT-LEAK (520): drills and harnesses run in temporary roots; adaptive_apex/research/loop_sandbox.py moves every path a loop binds. I07 (517): a raising section is an ERROR receipt under CORRECT, never "could not run". I25 (521): scripts/supersede_duplicate_orders.py - 654 open orders were 100 conditions.'
+- 'I22 HC-FRESHNESS-WIRE (522): adaptive_apex/health/freshness_wire.py - HC.freshness nightly; two defects in data_vendors/freshness.py found by wiring (the 12:00 UTC probe; the fetch day against intraday).'
+- 'I10 HC-OUTCOME (503, 523): adaptive_apex/health/false_alarms.py - HC.false_alarms; a DO_NOTHING act on an H59 reason that says the alarm was wrong, or H10 red-without-code-change, charged once to the drill suite; the storm week derived; the H63 ledger backfilled from the fault log (88 rows) by scripts/backfill_external_discoveries.py; the discovery ratio printed.'
+- 'I26 HC-AUTHORITY (524): adaptive_apex/health/authority_gate.py - HC.authority; a RED acts as RED only from a RED_TRIGGER suite outside storm; three consecutive run days AMBER escalate (freeze_policy.amber); the raw word stays on the ledger, receipt_findings files at once only on an EFFECTIVE RED; effective_outcomes.json written.'
+- 'I09 HC-READ-ATTEST (525): MonitorContext.rows_where streams whole-population checks past the cap; jsonl(tail=True) for latest-row readers; every receipt over a capped read is stamped; adaptive_apex/health/read_attest.py - HC.read_attest.'
+- 'I11 HC-HARMONY-NIGHTLY (526): adaptive_apex/health/harmony_nightly.py - SYS.reconcile, SYS.make_to_prove, SYS.look_to_make, SYS.prove_to_look, SYS.pay_to_prove nightly from the loops own stores; Make->Prove latencies measuring toward a p95 deadline at twenty.'
+- 'I13 HC-GROUNDED-PASS (527): adaptive_apex/health/grounded_live.py - Q50.G1 over the real claims (each pass screening PASS and kc4 pass, each registered strategy instrument); hand-registered rows set aside by name.'
+- 'I14 HC-DRILL-REAL (532): adaptive_apex/health/drill_real.py - Q17.C1.drill drills research/data_gate.evaluate with the creation loop parameters; first reading 0 of 7 planted defects refused; the toy gate retired.'
+- 'I15 HC-SIGNALS-AND-PAGE (538): predictive signals fed from the night; adaptive_apex/health/funnel_constraint.py - SYS.P7 from the creation funnel in cells (R-14); H29.rotation a named SKIP (R-13); the crew page from tonight receipts with the open orders.'
+- 'I24 HC-WORK-ORDERS (539): adaptive_apex/health/order_freshness.py - locator freshness at the real HEAD by the files a locator names; the WIP cap over the open set; H41 escalations reach the inlet with their gap class and decision.'
+- 'I23 HC-PLANT-WEEKLY (540): adaptive_apex/health/plant_weekly.py - HC.plants.doors, HC.plants.power, HC.plants.leak weekly from the sealed-plant harness, fresh seed, detached; a three-state door tally, power against H2 0.80 (R-3), the level criterion for the leak.'
+- 'I27 HC-FREEZE (541): adaptive_apex/health/freeze_board.py - the freeze board written from the effective REDs scoped per freeze_policy.scope; read by loop_background (spawn_and_judge), loop_tester (promotions) and run_prospecting (level_moves), fail-open; inert until a suite earns RED under H12 (R-7).'
+- 'I38a HC-PROTOCOL-REF + I38b HC-PROTOCOL-LENS (ruled BUILD 2026-10-04, addendum 561; dated append 2026-10-04): config/protocol_reference.yaml - the EXTERNAL backtest protocol (Arnott-Harvey-Markowitz 2019 seven categories as gradeable items, Bailey et al. 2014/2017 MinBTL and PBO, an SRE alerting item) each with source, grade, implementing modules, exercise receipt and the fault-log rows its mapping claims; adaptive_apex/health/protocol_lens.py - HC.protocol.<item> and HC.protocol.summary nightly (step 6n): PRESENT only on a REACHED module (I21 census) AND a passed exercise within seven days; FAILING, UNEXERCISED, ABSENT, RULED-ABSENT, NOT-GRADEABLE otherwise; a name is never evidence. Benchmark class K17 DESIGN-ITEM-ABSENT, twinned; nine K00:design fault rows moved to K17. In SHADOW under H68 until K17 is caught on an unseen seed. First live reading 2026-10-04: PRESENT 0, FAILING 6, UNEXERCISED 7, ABSENT 7 (P4.1 point-in-time replay among them), RULED-ABSENT 3, NOT-GRADEABLE 2.'
+- 'I38c HC-STAGE-PLANTERS, I38d HC-UNVERIFIED-FIGURES, I38e HC-STRUCTURE (ruled BUILD 2026-10-04, addendum 561; dated append 2026-10-04): adaptive_apex/health/stage_plants.py - HC.stage.screen / HC.stage.pilot / HC.stage.intake / HC.stage.allocator nightly (step 6o): controls the stage refuses, one probe the external protocol says it must refuse, one honest twin, against the REAL stage functions in a temporary root; first live reading all four probes ADMITTED. adaptive_apex/reporting/falsifier_gate.py + adaptive_apex/health/unverified_figures.py - HC.unverified.figures nightly (step 6p): UNFALSIFIABLE / UNCOUNTED / UNVERIFIED / THIN / TESTED from the T2 budget.evidence block; the page marks the first three; first live reading 0/5/2/8/0 of 15. adaptive_apex/health/structure.py - HC.structure nightly (step 6q): functions over 200 lines (a priori, ~1.5x the measured p99 of 127) with locals counted, backlog recorded, joiners named; benchmark class K18 STAGES-IN-ONE-FUNCTION twinned; in SHADOW under H68 until K18 is caught on an unseen seed.'
+- 'I23 amendment (dated append 2026-10-05): adaptive_apex/health/plant_weekly.py - HC.plants.harness: did the newest sealed-plant run JUDGE anything? ERROR when every cell raised (seed 20261004 raised FileNotFoundError on 192 of 192 cells; the door tally over such rows is empty and would have read a vacuous GREEN), AMBER when some did, GREEN when none; the doors/power/leak readings fall back to the newest SOUND seed and say so.'
+- 'I53 HC-APPEND-ATOMIC + I54 HC-FIX-LOOP (dated append 2026-10-05; research/R-F2F-fault-to-fix-loop.md, addendum 582): adaptive_apex/governance/locked_append.py - one row per call under an OS lock (the harness ledger, findings, work orders and closure chain write through it); adaptive_apex/health/fix_loop.py - the checker opens a row per FIRING condition (keyed on the defect, never a counter), closes it when its detector reads GREEN on 3 run days and appends a CLOSED work order, a SKIPPED night is not quiet; the agent (scripts/fix_loop.py) takes, proves by running a plant and a twin, and records a commit, and has no close verb; the queue is a causal fold of two logs; HC.fixloop.untaken, HC.fixloop.claimed and HC.fixloop.summary nightly (step 9); the register is never written (HC-39d) - proposed rows rendered for review.'
+- 'I55 HC-JUDGEMENT-AUDIT (ratified by Hussain 2026-10-05; research/R-JUDGE-audit.md): adaptive_apex/health/fix_judgement.py - the builder''s diagnosis needs an alternative (differential), a falsifiable fix contract precedes the proof and is scored at closure (HC.fixloop.contract), a blind reader of another session names the gap from an assigned perspective with a second reader on disagreement and the sitting on two (HC.fixloop.blind), drift is the observed error rate on REAL rows against a derived bound (HC.fixloop.drift; sealed canaries break-tested and dropped), and every recorded row is audited for its artefacts (HC.fixloop.drill); FIX_DRILL.md is the one copy of the drill.'
+- 'I56 HC-COMPONENT-VET (2026-10-05, CL-104; research/R-I56-component-vetting.md): adaptive_apex/health/component_vetting.py - F17 candidate-unimplemented components VETTED before any is called unimplemented: IMPLEMENTED needs a reached module named for the component (stem, or its docstring phrase); BUILT_UNREACHED needs strong evidence, all unreached; ABSENT only when no non-checker source mentions it; weak evidence reads UNVETTED. HC.components.vetted nightly (step 6r); the COMPONENT VETTING line beside F17s.'
+- 'I49 HC-HARNESS-REPAIR power half (dated append 2026-10-05, CL-91; research/R-I49-power-line.md): adaptive_apex/health/plant_weekly.py - HC.plants.power grades TREND against the first door''s analytic ceiling at the development length (MinTRL at 95%, capture 0.5 a priori, 2-sigma floor) and NULL against a 5% band; DRIFT (buy-and-hold''s class) and DECAY are listed, never counted. H2''s 0.80 is owed at MinTRL lengths - the ceiling is that bar at this length. A shortfall names power lost beyond the significance door (I50''s signal), never a broken door.'
+- 'I52 HC-GOV-INTERVAL age receipt (dated append 2026-10-05, CL-93/CL-105; research/R-I52-governance-interval.md, addendum 593): adaptive_apex/health/governance_interval.py - every self-resolved ruling awaiting the owner''s confirm, read from its own record (the closure build order''s R-ids; ledger RULINGS paragraphs that MAKE a self-resolution) with its age; settled only by his ticket or a past-tense confirm governing the id; HC.governance.interval at step 6s, in SHADOW, AMBER where a waiting provisional is invisible to the sitting (no age threshold); overturn rate UNMEASURED until a sitting answers one; the HALT leg and the cap K wait on X24.'
+- 'I51 HC-ARCH-DRIFT (dated append 2026-10-05, CL-106; research/R-I51-cited-values.md, addendum 594): adaptive_apex/health/cited_values.py - the reverse lens: a module constant whose own comment claims its value from a cited owner (register ruling, master H-rule, ARCH-06 section; never another document''s section) is graded AGREE / UNBACKED / SILENT / UNRESOLVED against that owner''s text, and a titled citation whose title shares no word with the ruling it names is MISNAMED; HC.arch.cited_values at step 6t, in SHADOW. Different-value contradictions proper are not graded (none true among the first candidates), stated.'
+- 'L14 CR-CHECK-CAN-ANSWER (dated append 2026-10-07, CL-20 general form; research/R-F20-health-estate.md, addendum 617): adaptive_apex/health/question_proof.py - every question on the harness ledger labelled by its discrimination evidence: PLANTED (flipped under a benchmark plant graded CAUGHT, NOTICED or SHADOW; INDISCRIMINATE never counted), FIRED_LIVE (RED or AMBER live, possibly a false alarm), UNPROVEN (a verdict on record, never flipped) or NO_VERDICT (only SKIPPED, ERROR or ABSENT); HC.discrimination.questions at step 6u, in SHADOW, AMBER while any question is UNPROVEN - a coverage statement, never a claim that one question is broken (a GREEN streak is not evidence: a 3-sigma monitor''s 14 clean nights are a likelihood ratio of ~1.04). The proof owed per question - a plant aimed at it with its false-alarm rate on a healthy copy - is pre-registered (E), not built. First live reading 2026-10-07: PLANTED 16, FIRED_LIVE 211, UNPROVEN 635, NO_VERDICT 370 of 1,232.'
+- 'L29 CR-EVIDENCE-IN-TREE (dated append 2026-10-08, F24 / CL-99; research/R-F24-evidence-in-the-tree.md, addendum 640): adaptive_apex/series/cache_provenance.py - one provenance verdict per cached series, read from the sidecar beside the file the creation loop''s own loader would open: the record readable at all (OK / ABSENT / MALFORMED / AMBIGUOUS / UNREADABLE), the declared symbol against the stem asked for, and the TRUSTED PREFIX (R-TB-4: bars beyond trusted_bars must not be consumed). HC.data.series_provenance at step 6v, in SHADOW, AMBER on a record nothing can read or a series loaded past its own prefix. It RECORDS and never REFUSES - applying R-TB-4''s exclusion is a money-path act and is logged as CL-142, its own cluster. The wiring needed a fix first: the writer (data_vendors/market_data.py) and the reader (series/provenance.py sidecar_path_for) disagreed about the sidecar''s path, measured at 6 records in the reader''s spelling against 3,367 in the writer''s, so resolve_sidecar now reads both and refuses a torn pair. First live reading 2026-10-08 over 1,340 cached series, 0.9s: OK 1,197, MALFORMED 143 (the legacy minimal _ohlcv shape, on the files the loader prefers), 315 loaded one bar past the prefix their own record trusts.'
+- 'L36 CR-MILESTONE-SCORE (dated append 2026-10-08, F53 / CL-154; research/R-F53-milestone-score.md, addendum 663): adaptive_apex/health/milestone_score.py - each done-measure of the goal contract''s CURRENT milestone read from its own record as of run_on: MET, NOT_MET (a criterion evaluated and failed) or UNMEASURED with a reason class and the distance (NO_INSTRUMENT, BELOW_FLOOR, AWAITING_HORIZON, NO_OCCASION, STALE past a 90-day shelf life, POSTDATES_RUN); UNMEASURED is never a fail and nothing emitted carries a count of measures. HC.milestone.stage_exit at step 6w, in SHADOW, AMBER only when the scorer is out of step with the contract (a measure with no reader, an orphan reader, an unenforced negative-clause fragment), never on the distance. First live reading 2026-10-08: measure 4 NOT_MET on the 2026-08-08 gate run, the other six UNMEASURED; the D7 class with no proposal generator logged as CL-168.'
+- 'K4-ROUTE CR-COMMIT-ROUTE-SEEN (dated append 2026-10-09, ruling 3 under addendum 665; research/R-SITTING-K4-AND-COMMIT-ROUTE.md): adaptive_apex/health/commit_route.py - every first-parent commit on the branch classified SAFE (carries the trailer Commit-Route: safe_commit that tools/safe_commit.py stamps), BYPASS (made after the route''s adoption - the oldest commit carrying the trailer, derived from the history, never a typed date - without it), MERGE or PRE_ADOPTION; HC.governance.commit_route at step 6x, in SHADOW, AMBER on any BYPASS dated run_on. It SEES a bypass and never blocks one: a pre-commit hook was measured in real throwaway repos (scripts/mc_commit_route.py) to break the ledger stager''s route and to miss every commit-tree + update-ref commit, and was rejected. The trailer is a label anyone can type: SAFE means claims the route, not proved it.'
+- 'F66 CR-ARTIFACT-RECORDS (dated append 2026-10-12, CL-205; research/R-F66-artifact-records.md): adaptive_apex/health/artifact_records.py - every non-merge commit that modified or deleted a committed record under the artifacts folder, and the working tree against HEAD, judged by checkers/architecture.py record_change (the ledger monitor''s own rule: line endings normalised, a JSON list that only grows kept, a struck markdown correction kept); losses in commits the census cut contains are counted, never raised; HC.arch.artifact_records at step 6y, in SHADOW, AMBER on a committed loss after the cut or any working-tree loss. The writer half is adaptive_apex/governance/gate_report.py write_record (a re-run that differs leaves the record and goes to scratch); untracked records have no commitment and are not read.'
+- 'F77 CR-BREADTH-RECORD-SCHEDULED (dated append 2026-10-14, CL-248; research/R-F77-breadth-record-schedule.md): adaptive_apex/health/breadth_schedule.py - R5''s yearly breadth record (addendum 533, ratified 2026-10-03) is due on the first record''s anniversaries (anchored, never chained from the newest), TAKEN on the first night a period is open and unrecorded by running tools/breadth.py record --scheduled in a subprocess (write-once, never backwards, bars dated before as_of only; an estate copy never takes it), and judged; HC.breadth.record at step 6z, in SHADOW, GREEN not due or taken, AMBER on a never-fall FALL or a record uncommitted past 7 days, ERROR on a failed take inside the 7-day grace, RED past it. The take is a ruled job and runs in shadow; only the colour is capped. Gate scripts/mc_f77_breadth_schedule.py.'
+- 'F91 CR-SESSION-ACCOUNTABILITY (dated append 2026-10-17, CL-305, ruled by Hussain in addendum 773; research/R-F91-session-accountability.md): adaptive_apex/governance/assignments.py records who OWNS a cluster (handed / row_added / closed / reopened; a fault logged into an OPEN assignment inherits its session, else tools/log_fault.py refuses it until an owner is named); adaptive_apex/governance/handoff_check.py verifies a hand-off''s DONE mechanically (rows folded, board DONE, the cluster''s tests at HEAD, the addendum and its cited commits, every LEFTOVERS line tagged, the five-section report received), session-closable; adaptive_apex/health/assignment_health.py asks HC.governance.assignments at step 6za, in SHADOW: STALL (N = 3 run days, derived), ORPHAN, RELEASED_OPEN and REOPENED, each named by session; the nightly reopens a closed assignment that no longer verifies (addendum 665 ruling 2''s shape) even in shadow, never in an estate copy. Gate scripts/mc_f91_session_accountability.py.'
+- 'F86 CR-WORK-ORDER-RETIREMENT (dated append 2026-10-19, CL-291 / CL-293 / CL-294 / CL-296; research/R-F86-build-order-retirement.md): adaptive_apex/health/order_retirement.py - the register''s word on every live condition read by the fix loop''s close pass through a declared key (id_registry.CONDITION_FAULTS, exact condition_key, never inferred): a keyed CL DONE (row BUILT-AND-VERIFIED and the CL''s own Status not OPEN) retires its order with the proof written on the order and the row once the detector is quiet after the DONE date; a DONE whose condition fired after its date is a FALSE DONE that keeps the order open and reads AMBER on HC.fixloop.retirement; I54''s close is offered to every OPEN order with no live row (CL-293); a row closes its order by CONDITION, never by a re-minted id (CL-294: ids are now the filing night plus the condition hash); a CLOSED condition that returns is re-raised by the mechanical inlet''s own persistence over post-close receipts (CL-296), the new order carrying reraised_from. Gate scripts/mc_f86_build_retirement.py.'
+- 'F101 CR-FIXED-FEE-PARITY (dated append 2026-10-20, CL-346, ruled by Hussain in addendum 837; research/R-F101-sizer-fixed-fee.md): adaptive_apex/health/cost_parity.py - HC.cost.fixed_fee_parity asks, for every T2 row whose deployed dial carries a per-order flat, whether the evidence sizer''s netted flat, T2''s restatement and creation''s registry charge carry the same component at each reader''s size; paper''s share is T2''s by ruling 737 condition 2. Born in shadow (H68).'
+- 'F108 CR-ENVIRONMENT-PINS (dated append 2026-10-23, CL-379; research/R-F108-environment-pins.md): adaptive_apex/governance/environment.py records the interpreter and every installed distribution (asked of the target interpreter itself, in path order, shadowed copies named) on the release stamp at build, pins the declared closure in requirements.lock (generated from the installed environment, versions only), and tools/release.py refuses a plain adopt when the interpreter or a locked distribution moved since the gate (--interim names the act); adaptive_apex/health/environment_pins.py asks HC.release.environment at step 6zg, in SHADOW, AMBER when the current release recorded no environment, its interpreter or a locked distribution moved, or the lock is broken. It installs and refuses nothing at night; a native library outside Python metadata and a file edited under an unchanged version are not seen.'
+- 'F109 CR-ADOPT-AUTHORITY (dated append 2026-10-26, CL-367, option A ruled by Hussain in addendum 874; research/R-F109-adopt-authority.md): adaptive_apex/governance/adopt_authority.py - tools/release.py adopt refuses unless --by resolves on the COMMITTED ledger to a ruling by Hussain (or an approving rulings ticket) whose addendum names the release or its commit, and refuses a stamp whose digest differs from the one its build recorded on the release-acts chain (a hash chain in the receipt format, genesis first); --interim bypasses neither; rollback is break-glass, recorded and never refused. adaptive_apex/health/release_authority.py asks HC.release.authority at step 6zh, in SHADOW: AMBER on an adopt or rollback with no matching ruling, or where the state, the chain, the current junction and the stamps contradict each other, or the chain was rewritten since the last night''s anchor. Detected, not prevented: the account is shared.'
+- 'F119 CR-S28-RELEASE-FLOW (dated append 2026-10-28, CL-426 / CL-427, ARCH-06 28.A-28.E v1.7 ruled by Hussain in addenda 929-932; research/R-F119-s28-release-flow.md): adaptive_apex/governance/promotion.py moves refs/heads/live-ready only by a compare-and-swap fast-forward to a commit whose gate record PASSES on its own bytes (the sealed suite in both lanes, the changed-module gates, the replay; failures carried only by name with an open fault id, shrink-only), writing one row on the promotion chain before an immutable live/ tag; tools/release.py build refuses an unpromoted commit unless --unpromoted is recorded on the stamp. adaptive_apex/health/release_promotion.py asks HC.release.promotion at step 6zi, in SHADOW: RED on a RED day (the newest attempt failed, or none in two run days), AMBER where the ref, the tags, the chain or an adopted release contradict each other or the chain was rewritten since the last night''s anchor; then starts one detached attempt of the committed HEAD on the live tree only. Detected, not prevented: the account is shared (28.G).'
+- 'F119 CR-S28-RELEASE-FLOW, the tree half (dated append 2026-10-28, CL-428 / CL-429, ARCH-06 28.F v1.7 ruled by Hussain in addendum 932; research/R-F119-s28-release-flow.md parts 3-4): adaptive_apex/governance/session_binding.py binds a session to the tree its hand records and the commit and claim routes refuse any other; adaptive_apex/governance/worktrees.py is the one worktree tool (tools/worktree.py). adaptive_apex/health/release_promotion.py asks HC.governance.bound_trees at step 6zj, in SHADOW: AMBER when a bound tree is gone or moved past the tool, a session tree is bound to nobody, a tree is prunable, or a tree holds a junction or link. Detected, not prevented: the account is shared (28.G).'
+- 'F120 CR-NIGHTLY-TASK-RESULT (dated append 2026-10-28, CL-434 part (C), RULED by Hussain in addendum 954; research/R-CL434-nightly-task-result.md): adaptive_apex/health/nightly_task.py reads the nightly''s own scheduled task (Get-ScheduledTask / Get-ScheduledTaskInfo, read-only). The health watcher records each COMPLETED run and its result while the task is idle, because tonight''s start overwrites last night''s result; scripts/run_health_checker.py asks HC.nightly.task_result at step 6zk, in SHADOW: AMBER when the last recorded run ended non-zero (0x41306 named as the cut at the limit, with the limit) or a night went unrecorded, SKIPPED (UNMEASURED) with nothing recorded; the report prints it as the NIGHTLY TASK line. Part (A), the PT3H limit, is Hussain''s act and reads PT3H.'
+- 'F119 CL-643 / CL-649 (dated append 2026-11-11, session A1; ARCH-06 28.F(i)-(iii) v1.7, addendum 932, enforcing addendum 1004; research/R-CL643-session-identity.md): adaptive_apex/governance/session_identity.py reads WHO runs a route act from the act''s own process ancestry and Claude Code''s session registry; a name the registry records as generated is not declared and holds no hand, so the start hook binds nothing to it and the commit and claim routes refuse it (R-CL643-1, provisional); another declared name and two live sessions under one name are detected, never refused. The commit route stamps Session-Observed beside Commit-Session, and adaptive_apex/health/release_promotion.py asks HC.governance.session_identity at step 6zj2, in SHADOW: AMBER when a routed commit was landed by a session with a generated name or declared another name than the session observed running it.'
+- 'F193 CL-748 / CL-781 (dated append 2026-11-19, session A11; H45 ratified in addendum 222, X24''s lens in addendum 602; research/R-F193-gate-measurement-and-lens.md): adaptive_apex/health/gate_measurement.py is CALLED at step 6zl of scripts/run_health_checker.py: one H45.<gate> receipt a night for each G1 door, G1, KC4 and the final verdict, its false-negative and false-positive rates over the newest sound sealed-plant seeds (as few as reach its floor of 20), TREND owed a pass by the trend families only and NULL owed a fail; GREEN or SKIPPED, never an alarm; the truth is the plants'' and every receipt says live cells carry none. adaptive_apex/health/lens_record.py asks HC.governance.lens_record at step 6zm, in SHADOW: the break-test lens''s skim and misclassification rates from data/research/break_tests.jsonl with their denominators beside the thresholds read from config/delegation_interval.yaml, UNMEASURED below 30, the misclassification rate a LOWER BOUND; AMBER on skim below its threshold, misclassification above its threshold, or a section-25-inadmissible row, which adaptive_apex/research/breaktest_record.py now refuses at write time (record) and never counts (admissible).'
+- 'F43 CL-873 (dated append 2026-11-19, session A1; research/R-F43-trusted-prefix-residue.md): adaptive_apex/health/trusted_prefix_reach.py asks HC.data.trusted_prefix_reach at step 6v2 of scripts/run_health_checker.py, in SHADOW: the creation sweep''s own fold of series/trusted_series.trusted_reading (data/loop_state/bg_trusted_prefix.json), AMBER on any cell whose record and series disagree (LENGTH_DISAGREES, RECORD_PREDATES_SERIES, DECLARATION_EXCEEDS_DATA, BOUNDARY_UNSTATED; healthy count 0) or on the record absent or unreadable (UNMEASURED); legacy sidecar states counted, not raised. Its first live reading, 2026-11-19: AMBER, LENGTH_DISAGREES on 1,120 of 2,518 cells (CL-864).'
+- 'F195 CL-761 (dated append 2026-11-19, session A5; research/R-CL761-silent-paper-book.md): adaptive_apex/health/paper_book.py asks HC.paper_book.faults and HC.paper_book.drought at step 6v3 of scripts/run_health_checker.py, both in SHADOW and AMBER only, over data/tester/telemetry.jsonl. faults: each strategy''s LATEST exposure word by cycle date (exposure.as_of), AMBER naming every strategy in STALE, BLOCKED or STUCK with the engine''s reason; a STALE strategy that has never had an exposed period is ADMITTING for forward_exposure.STALE_AFTER_DAYS default days from its first row and is not raised; a strategy with no row on the newest cycle is counted and left to Q32.A1. drought: the timing book''s trailing run of exposed leg-days with no trade, AMBER when its chance under each strategy''s replay rate (data/tester/strategy_metrics.json, two trade-bars per closed round trip; the book''s own share for a strategy with no rate) is under loop_stages.QUIET_BOUND, or when the whole record holds fewer trades than those rates allow at the same bound; holds excluded. Pre-registered gate scripts/mc_cl761_paper_book.py. First live reading, 2026-11-19: both GREEN.'
+- 'F201 CL-114 (dated append 2026-11-19, session A14; research/R-CL114-freeze-board-unread.md): adaptive_apex/health/freeze_board.py asks HC.freeze from scripts/run_health_checker.py right after the board is written, reading the board back from disk: AMBER when a loop is frozen (named), when the board is absent, stale or disagrees with tonight''s authority pass, or when a loop recorded a refusal no freeze ordered. The board''s lines and a freeze block now lead the full-assurance page and JSON (full_assurance.report_block), and adaptive_apex/alerts/rules.py pages LOOP FROZEN at P1 from a fresh board. With I59 P2 (item3 and item11 report under CORRECT, R-4 finished) and P3 (a zero-tolerance raw RED, full_assurance.is_zero_tolerance, named on the report and paged at P0; R-CL114-2 provisional).'
+- 'F20 CL-92 HC-ARCH-DRIFT, the ruling-first direction (dated append 2026-11-20, session A8; research/R-CL92-reverse-drift.md, pre-registered 1d2f5434): adaptive_apex/health/ruled_figures.py - a DECLARED binding from each ruled figure to every code site that carries it (7 rulings, 10 figures, 11 sites), each quoting the ruling''s own words, read both ways: the ruling in force and still stating the figure, each site holding it; HC.arch.ruled_figures, born in SHADOW; the count of in-force rulings that carry a number and have no binding is reported, never graded; BEHAVIOUR against a ruled section is NOT read and stays open on CL-92; provisional R-CL92-1 (engineering declares the bindings).'
+- 'F246 CL-920 ruled behaviour proven by a plant (dated append 2026-11-20, session A13; research/R-CL920-ruled-behaviour-plants.md, pre-registered 4b1e4cd8): adaptive_apex/health/ruled_behaviour.py - the WHOLE-id links from each binding ruling to the test nodes and code functions that cite it, and the plants recorded by scripts/run_ruled_behaviour.py in an export of one commit (each citing function gutted, each declared edit applied, only the citing nodes run, beside their untouched baseline); a kill is recorded ASSERTED or CRASHED and never as enforced; HC.arch.ruled_behaviour, born in SHADOW, AMBER when a recorded proof regressed, went stale or a declared plant no longer applies; the unreached, unplanted, no-node and no-site rulings are reported by id, never graded; CL-925: enforcement_gaps now matches a whole id; provisional R-CL920-1 (engineering declares plants, each quoting the ruling''s own words).'
+- 'RULINGS SELF-RESOLVED under delegation and pending Hussain confirm: R-1..R-22 in the closure build order (R-6 withdrawn for R-6b). OPEN rows: I29 HC-RESCORE (the stage gate), I30 HC-PERSIST-ASK (creation track), I32 (charter track).'

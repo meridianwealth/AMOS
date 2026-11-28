@@ -1,0 +1,246 @@
+{
+ "ts": [
+  "2014-01-02",
+  "2016-01-04",
+  "2018-01-02",
+  "2020-01-02"
+ ],
+ "years": 5,
+ "cost": 0.002,
+ "seed": 20261102,
+ "deltas": [
+  0.0,
+  -0.3,
+  -1.0
+ ],
+ "decision_delta": -0.3,
+ "floor": 0.1,
+ "per_t": {
+  "2014-01-02": {
+   "end": "2019-01-02",
+   "pit_universe": 470,
+   "pit_passes": 7,
+   "pit_nominated": 53,
+   "now_universe": 449,
+   "now_passes": 6,
+   "pit_bench_R": 0.40987171594543786,
+   "pit_pass_mean_excess": -0.17992014090440112,
+   "now_pass_mean_excess_vs_pit_bench": 0.07665897481555313,
+   "pit_universe_share_negative": 0.3021276595744681,
+   "pit_pass_share_negative": 0.5714285714285714,
+   "pit_universe_share_departed": 0.08723404255319149,
+   "pit_pass_share_departed": 0.0,
+   "pit_pass_syms": [
+    "AGN",
+    "CERN",
+    "GILD",
+    "MA",
+    "PSKY",
+    "TJX",
+    "VFC"
+   ]
+  },
+  "2016-01-04": {
+   "end": "2021-01-04",
+   "pit_universe": 479,
+   "pit_passes": 16,
+   "pit_nominated": 111,
+   "now_universe": 460,
+   "now_passes": 18,
+   "pit_bench_R": 0.7512393656222148,
+   "pit_pass_mean_excess": -0.2190740015657667,
+   "now_pass_mean_excess_vs_pit_bench": -0.04481899538497294,
+   "pit_universe_share_negative": 0.25260960334029225,
+   "pit_pass_share_negative": 0.125,
+   "pit_universe_share_departed": 0.08977035490605428,
+   "pit_pass_share_departed": 0.1875,
+   "pit_pass_syms": [
+    "AZO",
+    "CI",
+    "CLX",
+    "COR",
+    "DPS",
+    "EFX",
+    "HD",
+    "HRL",
+    "KR",
+    "NOC",
+    "ORLY",
+    "RAI",
+    "SBUX",
+    "SNA",
+    "STZ",
+    "TSS"
+   ]
+  },
+  "2018-01-02": {
+   "end": "2023-01-02",
+   "pit_universe": 495,
+   "pit_passes": 32,
+   "pit_nominated": 161,
+   "now_universe": 470,
+   "now_passes": 35,
+   "pit_bench_R": 0.43629245784418325,
+   "pit_pass_mean_excess": 0.3024361846279943,
+   "now_pass_mean_excess_vs_pit_bench": 0.6008988851374473,
+   "pit_universe_share_negative": 0.28888888888888886,
+   "pit_pass_share_negative": 0.15625,
+   "pit_universe_share_departed": 0.07878787878787878,
+   "pit_pass_share_departed": 0.125,
+   "pit_pass_syms": [
+    "ADBE",
+    "AET",
+    "ALL",
+    "AOS",
+    "ATVI",
+    "AVGO",
+    "BCR",
+    "BDX",
+    "CDNS",
+    "CTAS",
+    "DFS",
+    "ELV",
+    "FIS",
+    "GL",
+    "HD",
+    "HON",
+    "JNJ",
+    "LMT",
+    "MA",
+    "MCD",
+    "MCO",
+    "MMM",
+    "MRSH",
+    "NOC",
+    "PGR",
+    "ROP",
+    "RTN",
+    "SPGI",
+    "SYK",
+    "TSS",
+    "UNH",
+    "V"
+   ]
+  },
+  "2020-01-02": {
+   "end": "2025-01-02",
+   "pit_universe": 502,
+   "pit_passes": 35,
+   "pit_nominated": 210,
+   "now_universe": 480,
+   "now_passes": 38,
+   "pit_bench_R": 0.6246905145374771,
+   "pit_pass_mean_excess": 0.14448603989515635,
+   "now_pass_mean_excess_vs_pit_bench": 0.23578110798661464,
+   "pit_universe_share_negative": 0.23904382470119523,
+   "pit_pass_share_negative": 0.17142857142857143,
+   "pit_universe_share_departed": 0.07171314741035857,
+   "pit_pass_share_departed": 0.02857142857142857,
+   "pit_pass_syms": [
+    "AAPL",
+    "ABT",
+    "ADBE",
+    "AJG",
+    "AMT",
+    "AWK",
+    "CDW",
+    "COST",
+    "CPRT",
+    "CTAS",
+    "DHR",
+    "EL",
+    "FISV",
+    "FLT",
+    "GPN",
+    "INTU",
+    "MA",
+    "MKC",
+    "MKTX",
+    "MSFT",
+    "MSI",
+    "NEE",
+    "ORLY",
+    "SBUX",
+    "SPGI",
+    "STE",
+    "TDG",
+    "TJX",
+    "V",
+    "VRSK",
+    "VRSN",
+    "WEC",
+    "WM",
+    "WRB",
+    "ZTS"
+   ]
+  }
+ },
+ "H1": {
+  "0.0": {
+   "mean_excess": 0.11871176818513517,
+   "ci95": [
+    -0.019766659903864427,
+    0.26357660186004744
+   ],
+   "n": 90,
+   "verdict": "NOT INFORMATIVE"
+  },
+  "-0.3": {
+   "mean_excess": 0.11078160325603573,
+   "ci95": [
+    -0.0349505986631559,
+    0.2598458981921105
+   ],
+   "n": 90,
+   "verdict": "NOT INFORMATIVE"
+  },
+  "-1.0": {
+   "mean_excess": 0.09227788508813713,
+   "ci95": [
+    -0.07381044063655895,
+    0.2602665703618011
+   ],
+   "n": 90,
+   "verdict": "NOT INFORMATIVE"
+  }
+ },
+ "H2": {
+  "0.0": {
+   "now_pass_excess": 0.2764122742321273,
+   "now_ci95": [
+    0.11942727359601872,
+    0.4511071505493859
+   ],
+   "inflation": 0.1577005060469921,
+   "inflation_ci95": [
+    -0.06369986963854027,
+    0.3745241142619906
+   ]
+  },
+  "-0.3": {
+   "now_pass_excess": 0.3056119073738744,
+   "now_ci95": [
+    0.1434812636404377,
+    0.4802145675947038
+   ],
+   "inflation": 0.19483030411783867,
+   "inflation_ci95": [
+    -0.02396598799708115,
+    0.4127002829206086
+   ]
+  },
+  "-1.0": {
+   "now_pass_excess": 0.3737443847046179,
+   "now_ci95": [
+    0.2180108621990241,
+    0.5418028294892495
+   ],
+   "inflation": 0.2814664996164808,
+   "inflation_ci95": [
+    0.04548091671184048,
+    0.5232580034221295
+   ]
+  }
+ },
+ "decision": "NOT INFORMATIVE"
+}

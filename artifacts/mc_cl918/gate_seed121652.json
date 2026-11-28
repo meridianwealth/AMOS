@@ -1,0 +1,1033 @@
+{
+ "R24": {
+  "red": [
+   "P1: a detector with threshold 0 fires on {0.501, 0.499} -> {0.499, 0.501}.",
+   "P2: a detector that fires on a label change alone fires below 0.10 in world N4."
+  ],
+  "green": [
+   "The shipped detect at 0.10 fires on neither P1's pair nor any label change below 0.10."
+  ],
+  "same_path": "Every arm and both plants read the same RegimeCall pairs, built by the shipped _distribute from the same draws; they differ only in the firing rule.",
+  "seeds": {
+   "fixed": [
+    918,
+    20261120
+   ],
+   "fresh": "the run's UTC start time as HHMMSS, passed with --seed, run once after the fixed seeds"
+  },
+  "hypotheses": {
+   "H1": "arm 0.10, window off: fire rate <= 1% of days in all 15 no-change worlds",
+   "H2": "no event below its arm's threshold; no changed support set (0 and 0)",
+   "H3": "some threshold, window off: <= 1% in the ten no-change worlds at m 0.25 and 0.5 AND >= 95% detection within 5 days in the change worlds at those m",
+   "H4": "arm 0.10, window on against off: fire rate in N4 and N5, and detection (reported)"
+  },
+  "provenance": {
+   "noise unit d": "derived from data: Qn of each input's day-to-day first differences, live PANEL-I2",
+   "m": "chosen a priori: 0.25, 0.5, 1.0 of d",
+   "1%": "chosen a priori",
+   "thresholds": "0.10 is the figure under review; 0.05 and 0.20 chosen a priori (half, double)"
+  }
+ },
+ "seed": 121652,
+ "reps": 100,
+ "days": 500,
+ "panel": {
+  "rows": 3984,
+  "last": "2026-11-18",
+  "fit_rows": 2351
+ },
+ "noise_unit_d": {
+  "vix": 1.1331689999999957,
+  "term_ratio": 0.02632113782654645,
+  "participation": 0.023470585749812884,
+  "rho_proxy": 0.04497485578325853
+ },
+ "parameters": {
+  "fit_rows": 2351,
+  "participation_weak": 0.37551020408163266,
+  "rho_high": 0.2878930820558657,
+  "scale_participation": 0.050278167026775664,
+  "scale_rho_proxy": 0.03688602708645316,
+  "scale_term_ratio": 0.024376410629284497,
+  "scale_vix": 1.260196942865649,
+  "term_inversion": 1.0,
+  "vix_high": 19.32
+ },
+ "verdict": {
+  "H1_pass": false,
+  "H1_rates_at_0.10": {
+   "N1|m=0.25": 0.0,
+   "N2|m=0.25": 0.0,
+   "N3|m=0.25": 0.0,
+   "N4|m=0.25": 0.5842284569138276,
+   "N5|m=0.25": 0.15210420841683367,
+   "N1|m=0.5": 0.0,
+   "N2|m=0.5": 0.0,
+   "N3|m=0.5": 0.0,
+   "N4|m=0.5": 0.8599799599198397,
+   "N5|m=0.5": 0.464128256513026,
+   "N1|m=1.0": 0.0,
+   "N2|m=1.0": 0.0,
+   "N3|m=1.0": 0.0027655310621242483,
+   "N4|m=1.0": 0.9386973947895791,
+   "N5|m=1.0": 0.695310621242485
+  },
+  "H2_events_below_threshold": 0,
+  "H2_support_changes": 0,
+  "H2_pass": true,
+  "H3": {
+   "0.05": {
+    "max_no_change_rate": 0.961062124248497,
+    "min_detection": 1.0,
+    "pass": false
+   },
+   "0.10": {
+    "max_no_change_rate": 0.8599799599198397,
+    "min_detection": 1.0,
+    "pass": false
+   },
+   "0.20": {
+    "max_no_change_rate": 0.5571743486973948,
+    "min_detection": 1.0,
+    "pass": false
+   }
+  },
+  "H3_any_pass": false,
+  "H4": {
+   "N4|m=0.25": {
+    "off": 0.5842284569138276,
+    "on": 0.10444889779559119
+   },
+   "N5|m=0.25": {
+    "off": 0.15210420841683367,
+    "on": 0.1501002004008016
+   },
+   "CHANGE|m=0.25": {
+    "off": 0.002004008016032064,
+    "on": 0.0,
+    "detect_off": 1.0,
+    "detect_on": 0.0
+   },
+   "N4|m=0.5": {
+    "off": 0.8599799599198397,
+    "on": 0.23130260521042084
+   },
+   "N5|m=0.5": {
+    "off": 0.464128256513026,
+    "on": 0.3570741482965932
+   },
+   "CHANGE|m=0.5": {
+    "off": 0.002004008016032064,
+    "on": 0.0,
+    "detect_off": 1.0,
+    "detect_on": 0.0
+   },
+   "N4|m=1.0": {
+    "off": 0.9386973947895791,
+    "on": 0.29060120240480963
+   },
+   "N5|m=1.0": {
+    "off": 0.695310621242485,
+    "on": 0.36539078156312627
+   },
+   "CHANGE|m=1.0": {
+    "off": 0.002004008016032064,
+    "on": 0.0,
+    "detect_off": 1.0,
+    "detect_on": 0.0
+   }
+  },
+  "plants": {
+   "P1_threshold_zero_fires": true,
+   "P1_twin_shipped_does_not_fire": true,
+   "P1_label_changed": true,
+   "P2_label_trigger_would_fire_below_010_in_N4": 10954
+  },
+  "plants_ok": true,
+  "calls_refused": 0
+ },
+ "worlds": {
+  "N1|m=0.25": {
+   "change": false,
+   "m": 0.25,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 0,
+   "label_changes_below_010": 0,
+   "tv_max": 0.0027622914728066307,
+   "arms": {
+    "0.05|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.05|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    }
+   }
+  },
+  "N2|m=0.25": {
+   "change": false,
+   "m": 0.25,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 0,
+   "label_changes_below_010": 0,
+   "tv_max": 6.0077495712251155e-06,
+   "arms": {
+    "0.05|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.05|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    }
+   }
+  },
+  "N3|m=0.25": {
+   "change": false,
+   "m": 0.25,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 0,
+   "label_changes_below_010": 0,
+   "tv_max": 0.007973651065861372,
+   "arms": {
+    "0.05|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.05|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    }
+   }
+  },
+  "N4|m=0.25": {
+   "change": false,
+   "m": 0.25,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 32852,
+   "label_changes_below_010": 8911,
+   "tv_max": 0.5107907398339211,
+   "arms": {
+    "0.05|none": {
+     "fires": 43487,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.8714829659318637
+    },
+    "0.05|window": {
+     "fires": 12213,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.244749498997996
+    },
+    "0.10|none": {
+     "fires": 29153,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.5842284569138276
+    },
+    "0.10|window": {
+     "fires": 5212,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.10444889779559119
+    },
+    "0.20|none": {
+     "fires": 6523,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.13072144288577153
+    },
+    "0.20|window": {
+     "fires": 315,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.006312625250501002
+    }
+   }
+  },
+  "N5|m=0.25": {
+   "change": false,
+   "m": 0.25,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 114,
+   "label_changes_below_010": 14,
+   "tv_max": 0.30899160721750124,
+   "arms": {
+    "0.05|none": {
+     "fires": 23688,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.47470941883767537
+    },
+    "0.05|window": {
+     "fires": 23576,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.47246492985971944
+    },
+    "0.10|none": {
+     "fires": 7590,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.15210420841683367
+    },
+    "0.10|window": {
+     "fires": 7490,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.1501002004008016
+    },
+    "0.20|none": {
+     "fires": 229,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.004589178356713427
+    },
+    "0.20|window": {
+     "fires": 189,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.003787575150300601
+    }
+   }
+  },
+  "CHANGE|m=0.25": {
+   "change": true,
+   "m": 0.25,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 100,
+   "label_changes_below_010": 0,
+   "tv_max": 0.9959839099802726,
+   "arms": {
+    "0.05|none": {
+     "fires": 100,
+     "below": 0,
+     "detected": 100,
+     "fire_rate": 0.002004008016032064,
+     "detection_rate": 1.0
+    },
+    "0.05|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0,
+     "detection_rate": 0.0
+    },
+    "0.10|none": {
+     "fires": 100,
+     "below": 0,
+     "detected": 100,
+     "fire_rate": 0.002004008016032064,
+     "detection_rate": 1.0
+    },
+    "0.10|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0,
+     "detection_rate": 0.0
+    },
+    "0.20|none": {
+     "fires": 100,
+     "below": 0,
+     "detected": 100,
+     "fire_rate": 0.002004008016032064,
+     "detection_rate": 1.0
+    },
+    "0.20|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0,
+     "detection_rate": 0.0
+    }
+   }
+  },
+  "N1|m=0.5": {
+   "change": false,
+   "m": 0.5,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 0,
+   "label_changes_below_010": 0,
+   "tv_max": 0.007797715995269449,
+   "arms": {
+    "0.05|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.05|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    }
+   }
+  },
+  "N2|m=0.5": {
+   "change": false,
+   "m": 0.5,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 0,
+   "label_changes_below_010": 0,
+   "tv_max": 1.6358481167545215e-05,
+   "arms": {
+    "0.05|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.05|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    }
+   }
+  },
+  "N3|m=0.5": {
+   "change": false,
+   "m": 0.5,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 0,
+   "label_changes_below_010": 0,
+   "tv_max": 0.03169520915064462,
+   "arms": {
+    "0.05|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.05|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    }
+   }
+  },
+  "N4|m=0.5": {
+   "change": false,
+   "m": 0.5,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 33041,
+   "label_changes_below_010": 1670,
+   "tv_max": 0.8395663203542287,
+   "arms": {
+    "0.05|none": {
+     "fires": 47957,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.961062124248497
+    },
+    "0.05|window": {
+     "fires": 15162,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.30384769539078155
+    },
+    "0.10|none": {
+     "fires": 42913,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.8599799599198397
+    },
+    "0.10|window": {
+     "fires": 11542,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.23130260521042084
+    },
+    "0.20|none": {
+     "fires": 27803,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.5571743486973948
+    },
+    "0.20|window": {
+     "fires": 4375,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.08767535070140281
+    }
+   }
+  },
+  "N5|m=0.5": {
+   "change": false,
+   "m": 0.5,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 5995,
+   "label_changes_below_010": 653,
+   "tv_max": 0.5878123012873349,
+   "arms": {
+    "0.05|none": {
+     "fires": 35659,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.7146092184368737
+    },
+    "0.05|window": {
+     "fires": 29836,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.5979158316633266
+    },
+    "0.10|none": {
+     "fires": 23160,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.464128256513026
+    },
+    "0.10|window": {
+     "fires": 17818,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.3570741482965932
+    },
+    "0.20|none": {
+     "fires": 7171,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.14370741482965932
+    },
+    "0.20|window": {
+     "fires": 3751,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.07517034068136273
+    }
+   }
+  },
+  "CHANGE|m=0.5": {
+   "change": true,
+   "m": 0.5,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 100,
+   "label_changes_below_010": 0,
+   "tv_max": 0.9966964263455185,
+   "arms": {
+    "0.05|none": {
+     "fires": 100,
+     "below": 0,
+     "detected": 100,
+     "fire_rate": 0.002004008016032064,
+     "detection_rate": 1.0
+    },
+    "0.05|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0,
+     "detection_rate": 0.0
+    },
+    "0.10|none": {
+     "fires": 100,
+     "below": 0,
+     "detected": 100,
+     "fire_rate": 0.002004008016032064,
+     "detection_rate": 1.0
+    },
+    "0.10|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0,
+     "detection_rate": 0.0
+    },
+    "0.20|none": {
+     "fires": 100,
+     "below": 0,
+     "detected": 100,
+     "fire_rate": 0.002004008016032064,
+     "detection_rate": 1.0
+    },
+    "0.20|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0,
+     "detection_rate": 0.0
+    }
+   }
+  },
+  "N1|m=1.0": {
+   "change": false,
+   "m": 1.0,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 0,
+   "label_changes_below_010": 0,
+   "tv_max": 0.057619684119396206,
+   "arms": {
+    "0.05|none": {
+     "fires": 2,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 4.008016032064128e-05
+    },
+    "0.05|window": {
+     "fires": 2,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 4.008016032064128e-05
+    },
+    "0.10|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    }
+   }
+  },
+  "N2|m=1.0": {
+   "change": false,
+   "m": 1.0,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 0,
+   "label_changes_below_010": 0,
+   "tv_max": 0.006018051475445637,
+   "arms": {
+    "0.05|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.05|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.10|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|none": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    },
+    "0.20|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0
+    }
+   }
+  },
+  "N3|m=1.0": {
+   "change": false,
+   "m": 1.0,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 0,
+   "label_changes_below_010": 0,
+   "tv_max": 0.2885849595561369,
+   "arms": {
+    "0.05|none": {
+     "fires": 902,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.018076152304609218
+    },
+    "0.05|window": {
+     "fires": 902,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.018076152304609218
+    },
+    "0.10|none": {
+     "fires": 138,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0027655310621242483
+    },
+    "0.10|window": {
+     "fires": 138,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0027655310621242483
+    },
+    "0.20|none": {
+     "fires": 18,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.00036072144288577156
+    },
+    "0.20|window": {
+     "fires": 18,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.00036072144288577156
+    }
+   }
+  },
+  "N4|m=1.0": {
+   "change": false,
+   "m": 1.0,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 32713,
+   "label_changes_below_010": 373,
+   "tv_max": 0.9923006305686544,
+   "arms": {
+    "0.05|none": {
+     "fires": 48973,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.9814228456913827
+    },
+    "0.05|window": {
+     "fires": 16322,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.3270941883767535
+    },
+    "0.10|none": {
+     "fires": 46841,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.9386973947895791
+    },
+    "0.10|window": {
+     "fires": 14501,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.29060120240480963
+    },
+    "0.20|none": {
+     "fires": 39761,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.796813627254509
+    },
+    "0.20|window": {
+     "fires": 9415,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.18867735470941885
+    }
+   }
+  },
+  "N5|m=1.0": {
+   "change": false,
+   "m": 1.0,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 17349,
+   "label_changes_below_010": 886,
+   "tv_max": 0.8784356808022515,
+   "arms": {
+    "0.05|none": {
+     "fires": 42087,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.8434268537074149
+    },
+    "0.05|window": {
+     "fires": 24959,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.5001803607214429
+    },
+    "0.10|none": {
+     "fires": 34696,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.695310621242485
+    },
+    "0.10|window": {
+     "fires": 18233,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.36539078156312627
+    },
+    "0.20|none": {
+     "fires": 21887,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.43861723446893786
+    },
+    "0.20|window": {
+     "fires": 7933,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.15897795591182365
+    }
+   }
+  },
+  "CHANGE|m=1.0": {
+   "change": true,
+   "m": 1.0,
+   "pairs": 49900,
+   "support_changed": 0,
+   "refused": 0,
+   "label_changes": 100,
+   "label_changes_below_010": 0,
+   "tv_max": 0.9970017930000994,
+   "arms": {
+    "0.05|none": {
+     "fires": 100,
+     "below": 0,
+     "detected": 100,
+     "fire_rate": 0.002004008016032064,
+     "detection_rate": 1.0
+    },
+    "0.05|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0,
+     "detection_rate": 0.0
+    },
+    "0.10|none": {
+     "fires": 100,
+     "below": 0,
+     "detected": 100,
+     "fire_rate": 0.002004008016032064,
+     "detection_rate": 1.0
+    },
+    "0.10|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0,
+     "detection_rate": 0.0
+    },
+    "0.20|none": {
+     "fires": 100,
+     "below": 0,
+     "detected": 100,
+     "fire_rate": 0.002004008016032064,
+     "detection_rate": 1.0
+    },
+    "0.20|window": {
+     "fires": 0,
+     "below": 0,
+     "detected": 0,
+     "fire_rate": 0.0,
+     "detection_rate": 0.0
+    }
+   }
+  }
+ }
+}

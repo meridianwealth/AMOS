@@ -1,0 +1,1607 @@
+{
+ "R24": {
+  "green": [
+   "the same cells, no flag: I1-I4 OK, exit 0."
+  ],
+  "red": [
+   "--plant-cm-form: the constant mix carries a spurious term that is non-zero at p in {0,1}. I1 RED: the two forms leave each other on a 0/1 path.",
+   "--plant-skip-small: (a)'s judge drops orders below 0.30 (0.05 was vacuous: p-bar steps are coarser, section 1). I2 RED: its order count leaves the book's.",
+   "--plant-band-lag: the band updates one bar late. I3 RED: h = 0 is not p-bar bar for bar."
+  ],
+  "same_path": "plants rebind one module-level function each and restore it.",
+  "seeds": {
+   "fixed": "none: the simulation has no randomness (section 0.4)",
+   "fresh": "none"
+  }
+ },
+ "planted": [
+  "skip_small"
+ ],
+ "record": {
+  "M1": {
+   "1000|a|cm": {
+    "median_shortfall_bp": 135.521,
+    "pass": 34
+   },
+   "1000|a|today": {
+    "median_shortfall_bp": 117.924,
+    "pass": 33
+   },
+   "1000|c|cm": {
+    "median_shortfall_bp": 130.258,
+    "pass": 39
+   },
+   "1000|c|today": {
+    "median_shortfall_bp": 101.759,
+    "pass": 37
+   },
+   "12500|a|cm": {
+    "median_shortfall_bp": 5.183,
+    "pass": 73
+   },
+   "12500|a|today": {
+    "median_shortfall_bp": 0.0,
+    "pass": 67
+   },
+   "12500|c|cm": {
+    "median_shortfall_bp": 0.867,
+    "pass": 96
+   },
+   "12500|c|today": {
+    "median_shortfall_bp": -3.304,
+    "pass": 83
+   },
+   "2500|a|cm": {
+    "median_shortfall_bp": 46.545,
+    "pass": 46
+   },
+   "2500|a|today": {
+    "median_shortfall_bp": 33.271,
+    "pass": 48
+   },
+   "2500|c|cm": {
+    "median_shortfall_bp": 39.123,
+    "pass": 51
+   },
+   "2500|c|today": {
+    "median_shortfall_bp": 12.584,
+    "pass": 43
+   },
+   "5000|a|cm": {
+    "median_shortfall_bp": 27.851,
+    "pass": 58
+   },
+   "5000|a|today": {
+    "median_shortfall_bp": 5.99,
+    "pass": 56
+   },
+   "5000|b0.05|cm": {
+    "median_shortfall_bp": 27.851,
+    "pass": 58
+   },
+   "5000|b0.1|cm": {
+    "median_shortfall_bp": 27.851,
+    "pass": 58
+   },
+   "5000|b0.2|cm": {
+    "median_shortfall_bp": 17.245,
+    "pass": 62
+   },
+   "5000|c|cm": {
+    "median_shortfall_bp": 14.296,
+    "pass": 65
+   },
+   "5000|c|today": {
+    "median_shortfall_bp": 0.0,
+    "pass": 56
+   }
+  },
+  "M2": {
+   "1000|a|cm": {
+    "lenient": 24,
+    "strict": 0
+   },
+   "1000|a|today": {
+    "lenient": 23,
+    "strict": 1
+   },
+   "1000|c|cm": {
+    "lenient": 24,
+    "strict": 0
+   },
+   "1000|c|today": {
+    "lenient": 23,
+    "strict": 1
+   },
+   "12500|a|cm": {
+    "lenient": 4,
+    "strict": 1
+   },
+   "12500|a|today": {
+    "lenient": 3,
+    "strict": 2
+   },
+   "12500|c|cm": {
+    "lenient": 3,
+    "strict": 0
+   },
+   "12500|c|today": {
+    "lenient": 2,
+    "strict": 1
+   },
+   "2500|a|cm": {
+    "lenient": 19,
+    "strict": 0
+   },
+   "2500|a|today": {
+    "lenient": 18,
+    "strict": 1
+   },
+   "2500|c|cm": {
+    "lenient": 19,
+    "strict": 0
+   },
+   "2500|c|today": {
+    "lenient": 18,
+    "strict": 1
+   },
+   "5000|a|cm": {
+    "lenient": 9,
+    "strict": 0
+   },
+   "5000|a|today": {
+    "lenient": 8,
+    "strict": 1
+   },
+   "5000|b0.05|cm": {
+    "lenient": 9,
+    "strict": 0
+   },
+   "5000|b0.1|cm": {
+    "lenient": 9,
+    "strict": 0
+   },
+   "5000|b0.2|cm": {
+    "lenient": 9,
+    "strict": 0
+   },
+   "5000|c|cm": {
+    "lenient": 9,
+    "strict": 0
+   },
+   "5000|c|today": {
+    "lenient": 8,
+    "strict": 1
+   }
+  },
+  "M3": {
+   "0.05": {
+    "improved": 0,
+    "median_gain_bp": 0.0,
+    "median_orders_saved": 0.0,
+    "of": 108,
+    "to_positive": 0
+   },
+   "0.1": {
+    "improved": 2,
+    "median_gain_bp": 0.0,
+    "median_orders_saved": 0.0,
+    "of": 108,
+    "to_positive": 0
+   },
+   "0.2": {
+    "improved": 32,
+    "median_gain_bp": 0.0,
+    "median_orders_saved": 0.0,
+    "of": 108,
+    "to_positive": 1
+   }
+  },
+  "M4_majority_every_h": false,
+  "M5": {
+   "agree": 108,
+   "of": 108,
+   "share": 1.0
+  },
+  "M6": {
+   "cells": 135,
+   "cm": {
+    "biased": 19,
+    "median_bias_bp": 0.0
+   },
+   "cm_closer": 114,
+   "rows": [
+    {
+     "cell": "AMD/ts_momentum",
+     "cm_bp": -6.94,
+     "today_bp": -169.8,
+     "truth_bp": 1471.02
+    },
+    {
+     "cell": "AMD/stretch_reversion",
+     "cm_bp": 2.34,
+     "today_bp": -188.29,
+     "truth_bp": 16.29
+    },
+    {
+     "cell": "AMD/seasonality",
+     "cm_bp": -6.96,
+     "today_bp": -99.14,
+     "truth_bp": 822.58
+    },
+    {
+     "cell": "AMD/rsi_reversion",
+     "cm_bp": -14.83,
+     "today_bp": -260.25,
+     "truth_bp": 82.59
+    },
+    {
+     "cell": "AMD/breakout",
+     "cm_bp": -16.13,
+     "today_bp": -156.51,
+     "truth_bp": 1741.19
+    },
+    {
+     "cell": "AMD/ma_cross",
+     "cm_bp": -6.67,
+     "today_bp": -138.81,
+     "truth_bp": 1719.17
+    },
+    {
+     "cell": "AMD/ma_crossover",
+     "cm_bp": 11.92,
+     "today_bp": -206.25,
+     "truth_bp": 1918.85
+    },
+    {
+     "cell": "AMD/stoch_rsi",
+     "cm_bp": -8.77,
+     "today_bp": -178.18,
+     "truth_bp": 736.39
+    },
+    {
+     "cell": "AMD/bollinger_squeeze",
+     "cm_bp": -1.3,
+     "today_bp": -74.39,
+     "truth_bp": 243.02
+    },
+    {
+     "cell": "AMD/macd",
+     "cm_bp": -1.06,
+     "today_bp": -81.1,
+     "truth_bp": 955.45
+    },
+    {
+     "cell": "AMD/hull_ma",
+     "cm_bp": -10.9,
+     "today_bp": -183.72,
+     "truth_bp": 1236.78
+    },
+    {
+     "cell": "AMD/log_corridor",
+     "cm_bp": -57.05,
+     "today_bp": -310.47,
+     "truth_bp": 585.0
+    },
+    {
+     "cell": "AMD/vcp",
+     "cm_bp": -14.2,
+     "today_bp": -129.58,
+     "truth_bp": 346.17
+    },
+    {
+     "cell": "AMD/divergence",
+     "cm_bp": 2.89,
+     "today_bp": -129.55,
+     "truth_bp": 153.19
+    },
+    {
+     "cell": "AMD/dead_cat",
+     "cm_bp": -14.99,
+     "today_bp": -157.79,
+     "truth_bp": 1320.85
+    },
+    {
+     "cell": "AMD/martingale_dca",
+     "cm_bp": -45.44,
+     "today_bp": -259.39,
+     "truth_bp": 323.39
+    },
+    {
+     "cell": "AMD/aux_trend",
+     "cm_bp": 4.85,
+     "today_bp": -34.87,
+     "truth_bp": 969.47
+    },
+    {
+     "cell": "AMD/lead_lag",
+     "cm_bp": -0.44,
+     "today_bp": -71.72,
+     "truth_bp": 893.52
+    },
+    {
+     "cell": "AMD/aux_extreme",
+     "cm_bp": 0.58,
+     "today_bp": -4.17,
+     "truth_bp": -82.64
+    },
+    {
+     "cell": "AMD/volume_spike",
+     "cm_bp": 0.45,
+     "today_bp": -24.48,
+     "truth_bp": -105.16
+    },
+    {
+     "cell": "AMD/vrp_timing",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "AMD/low_vol_rank",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "AMD/rsi2_trend",
+     "cm_bp": 9.94,
+     "today_bp": -77.35,
+     "truth_bp": 197.09
+    },
+    {
+     "cell": "AMD/intraday_momentum",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "AMD/opex_week",
+     "cm_bp": -0.0,
+     "today_bp": -20.6,
+     "truth_bp": -613.03
+    },
+    {
+     "cell": "AMD/nr7_close",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "AMD/abnormal_drop",
+     "cm_bp": 0.14,
+     "today_bp": -63.98,
+     "truth_bp": 13.02
+    },
+    {
+     "cell": "BTC/ts_momentum",
+     "cm_bp": 50.98,
+     "today_bp": -187.45,
+     "truth_bp": 7589.42
+    },
+    {
+     "cell": "BTC/stretch_reversion",
+     "cm_bp": 47.23,
+     "today_bp": -222.39,
+     "truth_bp": -346.73
+    },
+    {
+     "cell": "BTC/seasonality",
+     "cm_bp": -20.79,
+     "today_bp": -122.95,
+     "truth_bp": 1787.51
+    },
+    {
+     "cell": "BTC/rsi_reversion",
+     "cm_bp": 21.99,
+     "today_bp": -254.14,
+     "truth_bp": -563.87
+    },
+    {
+     "cell": "BTC/breakout",
+     "cm_bp": -20.97,
+     "today_bp": -230.31,
+     "truth_bp": 7526.28
+    },
+    {
+     "cell": "BTC/ma_cross",
+     "cm_bp": 6.3,
+     "today_bp": -173.9,
+     "truth_bp": 8230.62
+    },
+    {
+     "cell": "BTC/ma_crossover",
+     "cm_bp": 28.47,
+     "today_bp": -266.12,
+     "truth_bp": 8186.11
+    },
+    {
+     "cell": "BTC/stoch_rsi",
+     "cm_bp": -123.87,
+     "today_bp": -384.54,
+     "truth_bp": 2288.97
+    },
+    {
+     "cell": "BTC/bollinger_squeeze",
+     "cm_bp": -316.14,
+     "today_bp": -496.91,
+     "truth_bp": 3051.33
+    },
+    {
+     "cell": "BTC/macd",
+     "cm_bp": -7.24,
+     "today_bp": -135.88,
+     "truth_bp": 7220.66
+    },
+    {
+     "cell": "BTC/hull_ma",
+     "cm_bp": -18.97,
+     "today_bp": -266.84,
+     "truth_bp": 8176.18
+    },
+    {
+     "cell": "BTC/log_corridor",
+     "cm_bp": -432.19,
+     "today_bp": -745.46,
+     "truth_bp": 1909.12
+    },
+    {
+     "cell": "BTC/vcp",
+     "cm_bp": -79.39,
+     "today_bp": -250.26,
+     "truth_bp": 1564.11
+    },
+    {
+     "cell": "BTC/divergence",
+     "cm_bp": 39.96,
+     "today_bp": -111.06,
+     "truth_bp": -949.84
+    },
+    {
+     "cell": "BTC/dead_cat",
+     "cm_bp": -251.83,
+     "today_bp": -474.69,
+     "truth_bp": 6323.45
+    },
+    {
+     "cell": "BTC/martingale_dca",
+     "cm_bp": -363.19,
+     "today_bp": -612.57,
+     "truth_bp": 4081.15
+    },
+    {
+     "cell": "BTC/aux_trend",
+     "cm_bp": -23.2,
+     "today_bp": -181.13,
+     "truth_bp": 6613.87
+    },
+    {
+     "cell": "BTC/lead_lag",
+     "cm_bp": -8.64,
+     "today_bp": -220.03,
+     "truth_bp": 7135.94
+    },
+    {
+     "cell": "BTC/aux_extreme",
+     "cm_bp": -13.12,
+     "today_bp": -58.31,
+     "truth_bp": 88.48
+    },
+    {
+     "cell": "BTC/volume_spike",
+     "cm_bp": 21.16,
+     "today_bp": -92.74,
+     "truth_bp": 321.31
+    },
+    {
+     "cell": "BTC/vrp_timing",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "BTC/low_vol_rank",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "BTC/rsi2_trend",
+     "cm_bp": 59.17,
+     "today_bp": -105.05,
+     "truth_bp": 121.55
+    },
+    {
+     "cell": "BTC/intraday_momentum",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "BTC/opex_week",
+     "cm_bp": -0.0,
+     "today_bp": -17.98,
+     "truth_bp": 368.04
+    },
+    {
+     "cell": "BTC/nr7_close",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "BTC/abnormal_drop",
+     "cm_bp": 1.11,
+     "today_bp": -105.4,
+     "truth_bp": -789.83
+    },
+    {
+     "cell": "EURUSD/ts_momentum",
+     "cm_bp": -0.01,
+     "today_bp": -4.28,
+     "truth_bp": 31.02
+    },
+    {
+     "cell": "EURUSD/stretch_reversion",
+     "cm_bp": 1.92,
+     "today_bp": -3.61,
+     "truth_bp": -98.6
+    },
+    {
+     "cell": "EURUSD/seasonality",
+     "cm_bp": 0.04,
+     "today_bp": -3.21,
+     "truth_bp": 20.38
+    },
+    {
+     "cell": "EURUSD/rsi_reversion",
+     "cm_bp": 0.4,
+     "today_bp": -5.94,
+     "truth_bp": -55.15
+    },
+    {
+     "cell": "EURUSD/breakout",
+     "cm_bp": 1.64,
+     "today_bp": -3.19,
+     "truth_bp": 86.81
+    },
+    {
+     "cell": "EURUSD/ma_cross",
+     "cm_bp": -0.16,
+     "today_bp": -3.3,
+     "truth_bp": 87.24
+    },
+    {
+     "cell": "EURUSD/ma_crossover",
+     "cm_bp": 1.52,
+     "today_bp": -4.89,
+     "truth_bp": 63.86
+    },
+    {
+     "cell": "EURUSD/stoch_rsi",
+     "cm_bp": 1.06,
+     "today_bp": -3.82,
+     "truth_bp": -75.21
+    },
+    {
+     "cell": "EURUSD/bollinger_squeeze",
+     "cm_bp": -0.2,
+     "today_bp": -1.64,
+     "truth_bp": 11.7
+    },
+    {
+     "cell": "EURUSD/macd",
+     "cm_bp": 0.01,
+     "today_bp": -2.08,
+     "truth_bp": -14.74
+    },
+    {
+     "cell": "EURUSD/hull_ma",
+     "cm_bp": 1.67,
+     "today_bp": -4.53,
+     "truth_bp": 20.27
+    },
+    {
+     "cell": "EURUSD/log_corridor",
+     "cm_bp": 0.6,
+     "today_bp": -5.09,
+     "truth_bp": -81.83
+    },
+    {
+     "cell": "EURUSD/vcp",
+     "cm_bp": 1.24,
+     "today_bp": -2.6,
+     "truth_bp": -19.97
+    },
+    {
+     "cell": "EURUSD/divergence",
+     "cm_bp": 2.0,
+     "today_bp": -2.52,
+     "truth_bp": -47.06
+    },
+    {
+     "cell": "EURUSD/dead_cat",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "EURUSD/martingale_dca",
+     "cm_bp": 0.31,
+     "today_bp": -1.36,
+     "truth_bp": -5.26
+    },
+    {
+     "cell": "EURUSD/aux_trend",
+     "cm_bp": 0.08,
+     "today_bp": -0.75,
+     "truth_bp": -40.22
+    },
+    {
+     "cell": "EURUSD/lead_lag",
+     "cm_bp": 0.2,
+     "today_bp": -1.23,
+     "truth_bp": -67.87
+    },
+    {
+     "cell": "EURUSD/aux_extreme",
+     "cm_bp": 0.01,
+     "today_bp": -0.14,
+     "truth_bp": 23.26
+    },
+    {
+     "cell": "EURUSD/volume_spike",
+     "cm_bp": 0.43,
+     "today_bp": -0.61,
+     "truth_bp": -14.24
+    },
+    {
+     "cell": "EURUSD/vrp_timing",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "EURUSD/low_vol_rank",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "EURUSD/rsi2_trend",
+     "cm_bp": 1.27,
+     "today_bp": -1.6,
+     "truth_bp": -66.89
+    },
+    {
+     "cell": "EURUSD/intraday_momentum",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "EURUSD/opex_week",
+     "cm_bp": -0.0,
+     "today_bp": -0.57,
+     "truth_bp": 7.93
+    },
+    {
+     "cell": "EURUSD/nr7_close",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "EURUSD/abnormal_drop",
+     "cm_bp": 0.13,
+     "today_bp": -1.4,
+     "truth_bp": -68.08
+    },
+    {
+     "cell": "SPY/ts_momentum",
+     "cm_bp": 1.56,
+     "today_bp": -10.51,
+     "truth_bp": 844.52
+    },
+    {
+     "cell": "SPY/stretch_reversion",
+     "cm_bp": 1.53,
+     "today_bp": -13.06,
+     "truth_bp": 302.19
+    },
+    {
+     "cell": "SPY/seasonality",
+     "cm_bp": 0.18,
+     "today_bp": -7.17,
+     "truth_bp": 457.22
+    },
+    {
+     "cell": "SPY/rsi_reversion",
+     "cm_bp": 4.26,
+     "today_bp": -19.16,
+     "truth_bp": 411.89
+    },
+    {
+     "cell": "SPY/breakout",
+     "cm_bp": 2.13,
+     "today_bp": -8.91,
+     "truth_bp": 409.33
+    },
+    {
+     "cell": "SPY/ma_cross",
+     "cm_bp": 0.62,
+     "today_bp": -8.94,
+     "truth_bp": 712.05
+    },
+    {
+     "cell": "SPY/ma_crossover",
+     "cm_bp": 2.93,
+     "today_bp": -15.83,
+     "truth_bp": 674.67
+    },
+    {
+     "cell": "SPY/stoch_rsi",
+     "cm_bp": 1.36,
+     "today_bp": -13.99,
+     "truth_bp": 542.49
+    },
+    {
+     "cell": "SPY/bollinger_squeeze",
+     "cm_bp": 0.18,
+     "today_bp": -3.42,
+     "truth_bp": 35.7
+    },
+    {
+     "cell": "SPY/macd",
+     "cm_bp": -0.33,
+     "today_bp": -7.85,
+     "truth_bp": 241.86
+    },
+    {
+     "cell": "SPY/hull_ma",
+     "cm_bp": 0.95,
+     "today_bp": -15.2,
+     "truth_bp": 261.97
+    },
+    {
+     "cell": "SPY/log_corridor",
+     "cm_bp": 1.4,
+     "today_bp": -13.94,
+     "truth_bp": 657.82
+    },
+    {
+     "cell": "SPY/vcp",
+     "cm_bp": 0.39,
+     "today_bp": -8.39,
+     "truth_bp": 108.39
+    },
+    {
+     "cell": "SPY/divergence",
+     "cm_bp": 0.82,
+     "today_bp": -13.04,
+     "truth_bp": 350.08
+    },
+    {
+     "cell": "SPY/dead_cat",
+     "cm_bp": -1.53,
+     "today_bp": -12.55,
+     "truth_bp": 106.85
+    },
+    {
+     "cell": "SPY/martingale_dca",
+     "cm_bp": -2.69,
+     "today_bp": -15.33,
+     "truth_bp": 874.81
+    },
+    {
+     "cell": "SPY/aux_trend",
+     "cm_bp": 0.39,
+     "today_bp": -3.16,
+     "truth_bp": 584.79
+    },
+    {
+     "cell": "SPY/lead_lag",
+     "cm_bp": -0.33,
+     "today_bp": -6.21,
+     "truth_bp": 466.68
+    },
+    {
+     "cell": "SPY/aux_extreme",
+     "cm_bp": 0.11,
+     "today_bp": -0.61,
+     "truth_bp": -16.39
+    },
+    {
+     "cell": "SPY/volume_spike",
+     "cm_bp": 1.44,
+     "today_bp": -4.66,
+     "truth_bp": 29.21
+    },
+    {
+     "cell": "SPY/vrp_timing",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "SPY/low_vol_rank",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "SPY/rsi2_trend",
+     "cm_bp": 4.81,
+     "today_bp": -5.38,
+     "truth_bp": 350.34
+    },
+    {
+     "cell": "SPY/intraday_momentum",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "SPY/opex_week",
+     "cm_bp": -0.0,
+     "today_bp": -2.29,
+     "truth_bp": 121.85
+    },
+    {
+     "cell": "SPY/nr7_close",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "SPY/abnormal_drop",
+     "cm_bp": 1.2,
+     "today_bp": -7.84,
+     "truth_bp": 120.68
+    },
+    {
+     "cell": "XAUUSD/ts_momentum",
+     "cm_bp": -0.62,
+     "today_bp": -10.32,
+     "truth_bp": 478.02
+    },
+    {
+     "cell": "XAUUSD/stretch_reversion",
+     "cm_bp": 0.81,
+     "today_bp": -7.42,
+     "truth_bp": 184.79
+    },
+    {
+     "cell": "XAUUSD/seasonality",
+     "cm_bp": 0.19,
+     "today_bp": -4.85,
+     "truth_bp": 136.49
+    },
+    {
+     "cell": "XAUUSD/rsi_reversion",
+     "cm_bp": 0.13,
+     "today_bp": -14.84,
+     "truth_bp": 280.58
+    },
+    {
+     "cell": "XAUUSD/breakout",
+     "cm_bp": -0.1,
+     "today_bp": -10.84,
+     "truth_bp": 272.4
+    },
+    {
+     "cell": "XAUUSD/ma_cross",
+     "cm_bp": -0.52,
+     "today_bp": -7.75,
+     "truth_bp": 382.28
+    },
+    {
+     "cell": "XAUUSD/ma_crossover",
+     "cm_bp": 0.33,
+     "today_bp": -12.55,
+     "truth_bp": 433.94
+    },
+    {
+     "cell": "XAUUSD/stoch_rsi",
+     "cm_bp": -0.65,
+     "today_bp": -12.24,
+     "truth_bp": 225.57
+    },
+    {
+     "cell": "XAUUSD/bollinger_squeeze",
+     "cm_bp": -0.16,
+     "today_bp": -6.73,
+     "truth_bp": 151.15
+    },
+    {
+     "cell": "XAUUSD/macd",
+     "cm_bp": -0.18,
+     "today_bp": -5.83,
+     "truth_bp": 401.86
+    },
+    {
+     "cell": "XAUUSD/hull_ma",
+     "cm_bp": 0.76,
+     "today_bp": -11.14,
+     "truth_bp": 487.78
+    },
+    {
+     "cell": "XAUUSD/log_corridor",
+     "cm_bp": -3.44,
+     "today_bp": -15.51,
+     "truth_bp": 291.03
+    },
+    {
+     "cell": "XAUUSD/vcp",
+     "cm_bp": 0.34,
+     "today_bp": -6.71,
+     "truth_bp": 48.93
+    },
+    {
+     "cell": "XAUUSD/divergence",
+     "cm_bp": -0.02,
+     "today_bp": -6.58,
+     "truth_bp": 142.46
+    },
+    {
+     "cell": "XAUUSD/dead_cat",
+     "cm_bp": 1.25,
+     "today_bp": -1.85,
+     "truth_bp": -20.4
+    },
+    {
+     "cell": "XAUUSD/martingale_dca",
+     "cm_bp": 2.47,
+     "today_bp": -6.26,
+     "truth_bp": 588.37
+    },
+    {
+     "cell": "XAUUSD/aux_trend",
+     "cm_bp": 0.18,
+     "today_bp": -3.48,
+     "truth_bp": 357.73
+    },
+    {
+     "cell": "XAUUSD/lead_lag",
+     "cm_bp": -0.29,
+     "today_bp": -5.2,
+     "truth_bp": 1.05
+    },
+    {
+     "cell": "XAUUSD/aux_extreme",
+     "cm_bp": -0.01,
+     "today_bp": -0.67,
+     "truth_bp": 15.83
+    },
+    {
+     "cell": "XAUUSD/volume_spike",
+     "cm_bp": -0.11,
+     "today_bp": -3.35,
+     "truth_bp": 33.07
+    },
+    {
+     "cell": "XAUUSD/vrp_timing",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "XAUUSD/low_vol_rank",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "XAUUSD/rsi2_trend",
+     "cm_bp": 0.44,
+     "today_bp": -3.79,
+     "truth_bp": 81.05
+    },
+    {
+     "cell": "XAUUSD/intraday_momentum",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "XAUUSD/opex_week",
+     "cm_bp": 0.0,
+     "today_bp": -0.98,
+     "truth_bp": 101.32
+    },
+    {
+     "cell": "XAUUSD/nr7_close",
+     "cm_bp": 0.0,
+     "today_bp": 0.0,
+     "truth_bp": 0.0
+    },
+    {
+     "cell": "XAUUSD/abnormal_drop",
+     "cm_bp": -0.13,
+     "today_bp": -4.84,
+     "truth_bp": -8.94
+    }
+   ],
+   "today": {
+    "biased": 62,
+    "median_bias_bp": -7.753
+   }
+  },
+  "cells": 135,
+  "decisions": {
+   "R361-a": "c",
+   "R361-b_band_recommended": false,
+   "R362": "a"
+  },
+  "diagnostic_cost_only": {
+   "1000|a": 134.896,
+   "1000|c": 130.045,
+   "12500|a": 6.159,
+   "12500|c": 0.05,
+   "2500|a": 45.468,
+   "2500|c": 37.005,
+   "5000|a": 27.516,
+   "5000|c": 12.639
+  },
+  "failed": [
+   "I2"
+  ],
+  "ibkr_cells": 108,
+  "invariants": {
+   "I1": 0,
+   "I2": 68,
+   "I3": 0
+  },
+  "rows": [
+   {
+    "book5000_bp": 1417.82,
+    "cell": "AMD/ts_momentum",
+    "orders5000": 985
+   },
+   {
+    "book5000_bp": -55.68,
+    "cell": "AMD/stretch_reversion",
+    "orders5000": 806
+   },
+   {
+    "book5000_bp": 651.55,
+    "cell": "AMD/seasonality",
+    "orders5000": 1723
+   },
+   {
+    "book5000_bp": -58.3,
+    "cell": "AMD/rsi_reversion",
+    "orders5000": 1674
+   },
+   {
+    "book5000_bp": 1704.35,
+    "cell": "AMD/breakout",
+    "orders5000": 681
+   },
+   {
+    "book5000_bp": 1654.71,
+    "cell": "AMD/ma_cross",
+    "orders5000": 1385
+   },
+   {
+    "book5000_bp": 1875.5,
+    "cell": "AMD/ma_crossover",
+    "orders5000": 1550
+   },
+   {
+    "book5000_bp": 626.77,
+    "cell": "AMD/stoch_rsi",
+    "orders5000": 1388
+   },
+   {
+    "book5000_bp": 226.51,
+    "cell": "AMD/bollinger_squeeze",
+    "orders5000": 235
+   },
+   {
+    "book5000_bp": 740.12,
+    "cell": "AMD/macd",
+    "orders5000": 2596
+   },
+   {
+    "book5000_bp": 1029.05,
+    "cell": "AMD/hull_ma",
+    "orders5000": 3315
+   },
+   {
+    "book5000_bp": 575.04,
+    "cell": "AMD/log_corridor",
+    "orders5000": 171
+   },
+   {
+    "book5000_bp": 266.47,
+    "cell": "AMD/vcp",
+    "orders5000": 1075
+   },
+   {
+    "book5000_bp": 95.37,
+    "cell": "AMD/divergence",
+    "orders5000": 549
+   },
+   {
+    "book5000_bp": 1285.48,
+    "cell": "AMD/dead_cat",
+    "orders5000": 493
+   },
+   {
+    "book5000_bp": -1927.11,
+    "cell": "AMD/martingale_dca",
+    "orders5000": 3474
+   },
+   {
+    "book5000_bp": 893.8,
+    "cell": "AMD/aux_trend",
+    "orders5000": 917
+   },
+   {
+    "book5000_bp": 836.56,
+    "cell": "AMD/lead_lag",
+    "orders5000": 956
+   },
+   {
+    "book5000_bp": -106.3,
+    "cell": "AMD/aux_extreme",
+    "orders5000": 233
+   },
+   {
+    "book5000_bp": -115.63,
+    "cell": "AMD/volume_spike",
+    "orders5000": 126
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "AMD/vrp_timing",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "AMD/low_vol_rank",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": 82.09,
+    "cell": "AMD/rsi2_trend",
+    "orders5000": 1114
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "AMD/intraday_momentum",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": -1243.22,
+    "cell": "AMD/opex_week",
+    "orders5000": 1289
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "AMD/nr7_close",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": -202.0,
+    "cell": "AMD/abnormal_drop",
+    "orders5000": 1352
+   },
+   {
+    "book5000_bp": -161.65,
+    "cell": "EURUSD/ts_momentum",
+    "orders5000": 1250
+   },
+   {
+    "book5000_bp": -273.68,
+    "cell": "EURUSD/stretch_reversion",
+    "orders5000": 888
+   },
+   {
+    "book5000_bp": -347.27,
+    "cell": "EURUSD/seasonality",
+    "orders5000": 1724
+   },
+   {
+    "book5000_bp": -489.78,
+    "cell": "EURUSD/rsi_reversion",
+    "orders5000": 1663
+   },
+   {
+    "book5000_bp": 6.44,
+    "cell": "EURUSD/breakout",
+    "orders5000": 688
+   },
+   {
+    "book5000_bp": -138.07,
+    "cell": "EURUSD/ma_cross",
+    "orders5000": 1537
+   },
+   {
+    "book5000_bp": -206.27,
+    "cell": "EURUSD/ma_crossover",
+    "orders5000": 1711
+   },
+   {
+    "book5000_bp": -449.83,
+    "cell": "EURUSD/stoch_rsi",
+    "orders5000": 1427
+   },
+   {
+    "book5000_bp": -14.59,
+    "cell": "EURUSD/bollinger_squeeze",
+    "orders5000": 221
+   },
+   {
+    "book5000_bp": -1837.21,
+    "cell": "EURUSD/macd",
+    "orders5000": 2461
+   },
+   {
+    "book5000_bp": -1837.21,
+    "cell": "EURUSD/hull_ma",
+    "orders5000": 2581
+   },
+   {
+    "book5000_bp": -107.93,
+    "cell": "EURUSD/log_corridor",
+    "orders5000": 181
+   },
+   {
+    "book5000_bp": -232.42,
+    "cell": "EURUSD/vcp",
+    "orders5000": 1133
+   },
+   {
+    "book5000_bp": -146.0,
+    "cell": "EURUSD/divergence",
+    "orders5000": 593
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "EURUSD/dead_cat",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": -1038.59,
+    "cell": "EURUSD/martingale_dca",
+    "orders5000": 2079
+   },
+   {
+    "book5000_bp": -249.1,
+    "cell": "EURUSD/aux_trend",
+    "orders5000": 1019
+   },
+   {
+    "book5000_bp": -241.25,
+    "cell": "EURUSD/lead_lag",
+    "orders5000": 982
+   },
+   {
+    "book5000_bp": -6.66,
+    "cell": "EURUSD/aux_extreme",
+    "orders5000": 233
+   },
+   {
+    "book5000_bp": -39.43,
+    "cell": "EURUSD/volume_spike",
+    "orders5000": 184
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "EURUSD/vrp_timing",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "EURUSD/low_vol_rank",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": -324.27,
+    "cell": "EURUSD/rsi2_trend",
+    "orders5000": 1121
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "EURUSD/intraday_momentum",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": -262.72,
+    "cell": "EURUSD/opex_week",
+    "orders5000": 1291
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "EURUSD/nr7_close",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": -901.57,
+    "cell": "EURUSD/abnormal_drop",
+    "orders5000": 1713
+   },
+   {
+    "book5000_bp": 804.04,
+    "cell": "SPY/ts_momentum",
+    "orders5000": 782
+   },
+   {
+    "book5000_bp": 262.43,
+    "cell": "SPY/stretch_reversion",
+    "orders5000": 705
+   },
+   {
+    "book5000_bp": 304.72,
+    "cell": "SPY/seasonality",
+    "orders5000": 1576
+   },
+   {
+    "book5000_bp": 356.41,
+    "cell": "SPY/rsi_reversion",
+    "orders5000": 1372
+   },
+   {
+    "book5000_bp": 362.13,
+    "cell": "SPY/breakout",
+    "orders5000": 665
+   },
+   {
+    "book5000_bp": 647.39,
+    "cell": "SPY/ma_cross",
+    "orders5000": 1251
+   },
+   {
+    "book5000_bp": 630.03,
+    "cell": "SPY/ma_crossover",
+    "orders5000": 1356
+   },
+   {
+    "book5000_bp": 448.14,
+    "cell": "SPY/stoch_rsi",
+    "orders5000": 1260
+   },
+   {
+    "book5000_bp": 22.21,
+    "cell": "SPY/bollinger_squeeze",
+    "orders5000": 224
+   },
+   {
+    "book5000_bp": 9.29,
+    "cell": "SPY/macd",
+    "orders5000": 2540
+   },
+   {
+    "book5000_bp": 9.08,
+    "cell": "SPY/hull_ma",
+    "orders5000": 3143
+   },
+   {
+    "book5000_bp": 651.34,
+    "cell": "SPY/log_corridor",
+    "orders5000": 152
+   },
+   {
+    "book5000_bp": 10.88,
+    "cell": "SPY/vcp",
+    "orders5000": 1228
+   },
+   {
+    "book5000_bp": 320.25,
+    "cell": "SPY/divergence",
+    "orders5000": 391
+   },
+   {
+    "book5000_bp": 104.69,
+    "cell": "SPY/dead_cat",
+    "orders5000": 34
+   },
+   {
+    "book5000_bp": 320.49,
+    "cell": "SPY/martingale_dca",
+    "orders5000": 4652
+   },
+   {
+    "book5000_bp": 518.2,
+    "cell": "SPY/aux_trend",
+    "orders5000": 917
+   },
+   {
+    "book5000_bp": 412.67,
+    "cell": "SPY/lead_lag",
+    "orders5000": 956
+   },
+   {
+    "book5000_bp": -38.31,
+    "cell": "SPY/aux_extreme",
+    "orders5000": 233
+   },
+   {
+    "book5000_bp": 20.59,
+    "cell": "SPY/volume_spike",
+    "orders5000": 124
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "SPY/vrp_timing",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "SPY/low_vol_rank",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": 256.02,
+    "cell": "SPY/rsi2_trend",
+    "orders5000": 874
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "SPY/intraday_momentum",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": -34.36,
+    "cell": "SPY/opex_week",
+    "orders5000": 1179
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "SPY/nr7_close",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": -89.26,
+    "cell": "SPY/abnormal_drop",
+    "orders5000": 1613
+   },
+   {
+    "book5000_bp": 315.6,
+    "cell": "XAUUSD/ts_momentum",
+    "orders5000": 1282
+   },
+   {
+    "book5000_bp": 82.29,
+    "cell": "XAUUSD/stretch_reversion",
+    "orders5000": 817
+   },
+   {
+    "book5000_bp": -563.86,
+    "cell": "XAUUSD/seasonality",
+    "orders5000": 1724
+   },
+   {
+    "book5000_bp": 35.52,
+    "cell": "XAUUSD/rsi_reversion",
+    "orders5000": 1831
+   },
+   {
+    "book5000_bp": 173.38,
+    "cell": "XAUUSD/breakout",
+    "orders5000": 746
+   },
+   {
+    "book5000_bp": 89.04,
+    "cell": "XAUUSD/ma_cross",
+    "orders5000": 1692
+   },
+   {
+    "book5000_bp": 214.47,
+    "cell": "XAUUSD/ma_crossover",
+    "orders5000": 1795
+   },
+   {
+    "book5000_bp": -110.11,
+    "cell": "XAUUSD/stoch_rsi",
+    "orders5000": 1498
+   },
+   {
+    "book5000_bp": 120.39,
+    "cell": "XAUUSD/bollinger_squeeze",
+    "orders5000": 249
+   },
+   {
+    "book5000_bp": -376.55,
+    "cell": "XAUUSD/macd",
+    "orders5000": 2852
+   },
+   {
+    "book5000_bp": -1779.91,
+    "cell": "XAUUSD/hull_ma",
+    "orders5000": 3209
+   },
+   {
+    "book5000_bp": 275.39,
+    "cell": "XAUUSD/log_corridor",
+    "orders5000": 173
+   },
+   {
+    "book5000_bp": -175.46,
+    "cell": "XAUUSD/vcp",
+    "orders5000": 1201
+   },
+   {
+    "book5000_bp": 62.16,
+    "cell": "XAUUSD/divergence",
+    "orders5000": 567
+   },
+   {
+    "book5000_bp": -22.94,
+    "cell": "XAUUSD/dead_cat",
+    "orders5000": 18
+   },
+   {
+    "book5000_bp": -878.16,
+    "cell": "XAUUSD/martingale_dca",
+    "orders5000": 3742
+   },
+   {
+    "book5000_bp": 211.04,
+    "cell": "XAUUSD/aux_trend",
+    "orders5000": 1192
+   },
+   {
+    "book5000_bp": -179.25,
+    "cell": "XAUUSD/lead_lag",
+    "orders5000": 1048
+   },
+   {
+    "book5000_bp": -21.59,
+    "cell": "XAUUSD/aux_extreme",
+    "orders5000": 233
+   },
+   {
+    "book5000_bp": 3.43,
+    "cell": "XAUUSD/volume_spike",
+    "orders5000": 201
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "XAUUSD/vrp_timing",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "XAUUSD/low_vol_rank",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": -152.72,
+    "cell": "XAUUSD/rsi2_trend",
+    "orders5000": 1085
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "XAUUSD/intraday_momentum",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": -198.44,
+    "cell": "XAUUSD/opex_week",
+    "orders5000": 1291
+   },
+   {
+    "book5000_bp": 0.0,
+    "cell": "XAUUSD/nr7_close",
+    "orders5000": 0
+   },
+   {
+    "book5000_bp": -1203.19,
+    "cell": "XAUUSD/abnormal_drop",
+    "orders5000": 1761
+   }
+  ],
+  "ruined_unbanded_or_banded_by_size": {
+   "1000": 37,
+   "2500": 24,
+   "5000": 4,
+   "12500": 0
+  },
+  "skipped": []
+ },
+ "run_on": "2026-11-17",
+ "verdict": "RED"
+}

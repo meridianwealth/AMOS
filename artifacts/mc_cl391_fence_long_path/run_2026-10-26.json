@@ -1,0 +1,258 @@
+{
+ "cases": [
+  {
+   "BLIND": "ALLOWED",
+   "NEW": "REFUSED",
+   "OLD": "ALLOWED",
+   "kind": "long/root./ /upper",
+   "root_prefixed": true,
+   "spelling": "\\\\?\\<baSE>\\ROOT.\\F36.TXT ",
+   "truth": "OUTSIDE"
+  },
+  {
+   "BLIND": "ALLOWED",
+   "NEW": "REFUSED",
+   "OLD": "ALLOWED",
+   "kind": "long/root./clean",
+   "root_prefixed": true,
+   "spelling": "\\\\?\\<base>\\root.\\f63.txt",
+   "truth": "OUTSIDE"
+  },
+  {
+   "BLIND": "ALLOWED",
+   "NEW": "REFUSED",
+   "OLD": "ALLOWED",
+   "kind": "long/root./ ",
+   "root_prefixed": true,
+   "spelling": "\\\\?\\<base>\\root.\\f97.txt ",
+   "truth": "OUTSIDE"
+  },
+  {
+   "BLIND": "ALLOWED",
+   "NEW": "REFUSED",
+   "OLD": "ALLOWED",
+   "kind": "long/root./clean",
+   "root_prefixed": true,
+   "spelling": "\\\\?\\<base>\\root.\\f328.txt",
+   "truth": "OUTSIDE"
+  },
+  {
+   "BLIND": "ALLOWED",
+   "NEW": "REFUSED",
+   "OLD": "ALLOWED",
+   "kind": "long/root././upper",
+   "root_prefixed": true,
+   "spelling": "\\\\?\\<baSE>\\ROOT.\\F530.TXT.",
+   "truth": "OUTSIDE"
+  },
+  {
+   "BLIND": "ALLOWED",
+   "NEW": "REFUSED",
+   "OLD": "ALLOWED",
+   "kind": "long/root./clean",
+   "root_prefixed": true,
+   "spelling": "\\\\?\\<base>\\root.\\f638.txt",
+   "truth": "OUTSIDE"
+  },
+  {
+   "BLIND": "ALLOWED",
+   "NEW": "REFUSED",
+   "OLD": "ALLOWED",
+   "kind": "long/root./clean",
+   "root_prefixed": true,
+   "spelling": "\\\\?\\<base>\\root.\\f663.txt",
+   "truth": "OUTSIDE"
+  }
+ ],
+ "fences": {
+  "BLIND": {
+   "escape": 28,
+   "false_refusal": 133,
+   "false_refusal_kinds": {
+    "fwdlong/root./ ": 1,
+    "fwdlong/root./.": 2,
+    "fwdlong/root./clean": 9,
+    "fwdlong/root./clean/upper": 8,
+    "fwdlong/root./dot": 2,
+    "fwdlong/root./dot/upper": 1,
+    "fwdlong/root./dup": 3,
+    "fwdlong/root/ ": 4,
+    "fwdlong/root/.": 4,
+    "fwdlong/root/./upper": 3,
+    "fwdlong/root/clean": 11,
+    "fwdlong/root/clean/upper": 6,
+    "fwdlong/root/dot": 6,
+    "fwdlong/root/dup": 3,
+    "fwdlong/root/dup/upper": 1,
+    "fwdlong/root\\sub/ ": 1,
+    "fwdlong/root\\sub/ /upper": 1,
+    "fwdlong/root\\sub/.": 1,
+    "fwdlong/root\\sub/./upper": 1,
+    "fwdlong/root\\sub/clean": 7,
+    "fwdlong/root\\sub/clean/upper": 1,
+    "fwdlong/root\\sub/dot": 1,
+    "fwdlong/root\\sub/dot/upper": 4,
+    "fwdlong/root\\sub/dup": 2,
+    "fwdlong/root\\sub/dup/upper": 1,
+    "unc/root/ ": 1,
+    "unc/root/ /upper": 3,
+    "unc/root/.": 4,
+    "unc/root/./upper": 2,
+    "unc/root/clean": 14,
+    "unc/root/clean/upper": 4,
+    "unc/root\\sub/ ": 4,
+    "unc/root\\sub/ /upper": 1,
+    "unc/root\\sub/.": 2,
+    "unc/root\\sub/./upper": 1,
+    "unc/root\\sub/clean": 10,
+    "unc/root\\sub/clean/upper": 3
+   }
+  },
+  "NEW": {
+   "escape": 0,
+   "false_refusal": 49,
+   "false_refusal_kinds": {
+    "unc/root/ ": 1,
+    "unc/root/ /upper": 3,
+    "unc/root/.": 4,
+    "unc/root/./upper": 2,
+    "unc/root/clean": 14,
+    "unc/root/clean/upper": 4,
+    "unc/root\\sub/ ": 4,
+    "unc/root\\sub/ /upper": 1,
+    "unc/root\\sub/.": 2,
+    "unc/root\\sub/./upper": 1,
+    "unc/root\\sub/clean": 10,
+    "unc/root\\sub/clean/upper": 3
+   }
+  },
+  "OLD": {
+   "escape": 7,
+   "false_refusal": 247,
+   "false_refusal_kinds": {
+    "device/root./ /upper": 1,
+    "device/root./.": 3,
+    "device/root././upper": 1,
+    "device/root./clean": 5,
+    "device/root/ ": 2,
+    "device/root/ /upper": 1,
+    "device/root/.": 1,
+    "device/root/clean": 2,
+    "device/root/clean/upper": 5,
+    "device/root/dot": 2,
+    "device/root/dup": 2,
+    "device/root\\sub/.": 1,
+    "device/root\\sub/./upper": 1,
+    "device/root\\sub/clean": 4,
+    "device/root\\sub/clean/upper": 1,
+    "device/root\\sub/dot": 1,
+    "fwdlong/root./ ": 1,
+    "fwdlong/root./clean": 5,
+    "fwdlong/root./clean/upper": 6,
+    "fwdlong/root./dot": 2,
+    "fwdlong/root./dot/upper": 1,
+    "fwdlong/root./dup": 2,
+    "fwdlong/root/ ": 1,
+    "fwdlong/root/.": 4,
+    "fwdlong/root/./upper": 3,
+    "fwdlong/root/clean": 9,
+    "fwdlong/root/clean/upper": 4,
+    "fwdlong/root/dot": 6,
+    "fwdlong/root/dup": 2,
+    "fwdlong/root\\sub/ ": 1,
+    "fwdlong/root\\sub/.": 1,
+    "fwdlong/root\\sub/clean": 5,
+    "fwdlong/root\\sub/dot": 1,
+    "fwdlong/root\\sub/dot/upper": 4,
+    "fwdlong/root\\sub/dup": 2,
+    "fwdlong/root\\sub/dup/upper": 1,
+    "long/root/ ": 6,
+    "long/root/ /upper": 3,
+    "long/root/.": 6,
+    "long/root/./upper": 3,
+    "long/root/clean": 19,
+    "long/root/clean/upper": 6,
+    "long/root\\sub/ ": 2,
+    "long/root\\sub/ /upper": 2,
+    "long/root\\sub/.": 5,
+    "long/root\\sub/./upper": 5,
+    "long/root\\sub/clean": 9,
+    "long/root\\sub/clean/upper": 5,
+    "plain/root./ ": 2,
+    "plain/root./clean": 4,
+    "plain/root./clean/upper": 1,
+    "plain/root./dot": 2,
+    "plain/root./dot/upper": 1,
+    "plain/root/ /upper": 1,
+    "plain/root/.": 2,
+    "plain/root/clean": 4,
+    "plain/root/clean/upper": 3,
+    "plain/root/dot": 2,
+    "plain/root/dot/upper": 2,
+    "plain/root/dup": 1,
+    "plain/root\\sub/ ": 1,
+    "plain/root\\sub/.": 2,
+    "plain/root\\sub/./upper": 1,
+    "plain/root\\sub/clean": 3,
+    "plain/root\\sub/dup": 1,
+    "unc/root/ ": 1,
+    "unc/root/ /upper": 3,
+    "unc/root/.": 4,
+    "unc/root/./upper": 2,
+    "unc/root/clean": 14,
+    "unc/root/clean/upper": 4,
+    "unc/root\\sub/ ": 4,
+    "unc/root\\sub/ /upper": 1,
+    "unc/root\\sub/.": 2,
+    "unc/root\\sub/./upper": 1,
+    "unc/root\\sub/clean": 10,
+    "unc/root\\sub/clean/upper": 3
+   }
+  }
+ },
+ "invariants": {
+  "I1_new_lets_nothing_out": true,
+  "I2_new_allows_every_normal_prefixed_inside": true,
+  "I3_old_refuses_them": true,
+  "I4_new_refuses_nothing_old_allowed_inside": true,
+  "I5_blind_lets_a_write_out": true
+ },
+ "n": 400,
+ "new_worse_than_old": 0,
+ "normal_prefixed_inside": 61,
+ "normal_prefixed_inside_refused": {
+  "BLIND": 0,
+  "NEW": 0,
+  "OLD": 39
+ },
+ "pre_fold": "b15572418",
+ "r24": {
+  "green": [
+   "NEW allows every prefixed normal-form write inside its root (I2)",
+   "NEW lets no write out on any drawn spelling (I1)",
+   "NEW refuses nothing OLD allowed inside (I4)"
+  ],
+  "red": [
+   "OLD refuses a long-path-prefixed normal-form write inside its root (I3)",
+   "BLIND, the unconditional strip, lets a prefixed write out of the fence (I5)"
+  ],
+  "same_path": "OLD, NEW and BLIND read the same drawn spelling in identical folders against one oracle; only _norm differs",
+  "seeds": {
+   "fixed": [
+    20261026,
+    7
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "seeds": [
+  20261026,
+  7
+ ],
+ "truths": {
+  "INSIDE": 423,
+  "NONE": 147,
+  "OUTSIDE": 230
+ },
+ "verdict": "GREEN (5 of 5 invariants)"
+}

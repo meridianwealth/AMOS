@@ -1,0 +1,64 @@
+{
+ "id": "LF20",
+ "name": "Prediction, calibration & conviction",
+ "lens": "Trading — forecasting",
+ "state": "ACTIVE",
+ "why": "Regime, prediction and conviction layers only help if their probabilities are calibrated and change decisions for the better. The 22-Oct audit noted prediction skill historically negative against the pool baseline.",
+ "prerequisite": "Prediction logs (bg_predictions exist); proper scoring (not confirmed).",
+ "trigger": "Monthly; before conviction is allowed to change size or admission; after any model change.",
+ "criteria_moved": [
+  "S1-4",
+  "S1-1"
+ ],
+ "expected_answer": "Calibration curve, proper score vs base rate, conviction decision-lift table, abstention accuracy.",
+ "acceptance_check": "Proper score must beat base rate out of sample; conviction weighting must beat flat sizing net of costs, or conviction is demoted to context only.",
+ "stop_rule": "Stop when each forecasting layer has a calibration verdict and a decision-lift verdict.",
+ "spawns_toward": "LF08 sizing, LF04 correlation, LF18 organism contribution, LF01 leakage.",
+ "questions": [
+  {
+   "id": "LF20.01",
+   "role": "Seed (open)",
+   "text": "When the system says it is 70% sure, how often is it right — and does acting on that confidence make money compared with ignoring it?"
+  },
+  {
+   "id": "LF20.02",
+   "role": "Alternate framing",
+   "text": "Which forecasts were recorded before the outcome was known, and which were reconstructed after?"
+  },
+  {
+   "id": "LF20.03",
+   "role": "Alternate framing",
+   "text": "If we replaced every conviction score with a coin flip, what would we lose?"
+  },
+  {
+   "id": "LF20.04",
+   "role": "Probe (open)",
+   "text": "Are forecasts stored with timestamp, horizon and probability before the outcome is known?"
+  },
+  {
+   "id": "LF20.05",
+   "role": "Probe (open)",
+   "text": "How calibrated are forecasts by probability bucket, regime and instrument?"
+  },
+  {
+   "id": "LF20.06",
+   "role": "Probe (open)",
+   "text": "Does high conviction concentrate risk in correlated bets?"
+  },
+  {
+   "id": "LF20.07",
+   "role": "Probe (open)",
+   "text": "When the system abstains, is abstention correct more often than not?"
+  },
+  {
+   "id": "LF20.08",
+   "role": "Probe (open)",
+   "text": "Which inputs drive conviction, and are any of them leaking future information?"
+  },
+  {
+   "id": "LF20.09",
+   "role": "Double-down (converge)",
+   "text": "Score all pre-outcome forecasts with a proper scoring rule (Brier/log) against a base-rate forecast; measure the decision lift from conviction-weighted sizing vs flat sizing, net of costs."
+  }
+ ]
+}

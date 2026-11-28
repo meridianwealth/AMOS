@@ -1,0 +1,284 @@
+{
+ "element": "LEARN-01",
+ "count": 29,
+ "items": [
+  {
+   "id": "PV-1021",
+   "part": 1,
+   "concept": "Fault & learning closure",
+   "type": "Definition",
+   "element": "LEARN-01",
+   "statement": "Learning record: root causal signature, known-at facts, correction & context, invalidators, positive and negative near-neighbour fixtures, actual consumer binding, past recurrence rate, prospective analogue outcomes, expiry, reopen triggers. At the start of every affected future build look up prior failures and attach fixtures, else report LEARNING_LOOKUP_UNBOUND; duplicate recurrence triggers requalification of the cause, not patch stacking. Learning schema states: HYPOTHESIS, FIXTURE_ADDED, LOCAL_VERIFIED, RUNTIME_VERIFIED, TRANSFER_QUALIFIED, EXPIRED, REGRESSED.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1108",
+   "part": 1,
+   "concept": "Fault & learning closure",
+   "type": "Rule",
+   "element": "LEARN-01",
+   "statement": "Qualified answer cache (inside existing evidence/health/learning records, not a second memory store): question_semantic_key, target, source/version/hash, context, answer, proof, invalidators, expiry, dependent paths, recheck trigger, fix/no-change. Next LLM checks freshness before reuse; never reuse after deployment, parameter, policy, rights, regime or oracle change.",
+   "latest_version": "V3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1109",
+   "part": 1,
+   "concept": "Fault & learning closure",
+   "type": "Procedure",
+   "element": "LEARN-01",
+   "statement": "Pre-build recurrence interception: before an affected build identify component, interface, data/parameter names, failure class, context, release; query the existing learning owner for matching causal signatures (else LEARNING_LOOKUP_UNBOUND); attach only relevant fixtures; ask 'Does the current change reintroduce the exact corrected causal signature in the current effective context?' (YES needs evidence, not resemblance); on later incidents decide whether attribution was wrong, fix not deployed, context changed or a new mechanism arose. Prevention ladder: LESSON_RECORDED → RETRIEVED_BY_ACTUAL_CONSUMER → REGRESSION_FIXTURE_EXECUTED → DEPLOYED_EFFECT_VERIFIED → UNSEEN_FUTURE_TRANSFER_QUALIFIED → CONTINUOUS_RECHECK.",
+   "latest_version": "V3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1219",
+   "part": 1,
+   "concept": "Fault & learning closure",
+   "type": "Definition",
+   "element": "LEARN-01",
+   "statement": "Continuous two-pass retrospective (never date-limited): (A) sealed as-known-then reconstruction, (B) revealed outcome with counterfactual uncertainty; review apparent successes for inefficiency too. Causes: WRONG_OBJECTIVE, WRONG_QUESTION, TEST_MISSING, TEST_REDUNDANT, DATA_INVALID, MISSED_OPPORTUNITY, PREPARATION_LATE, FALSE_HOLD, FALSE_ALLOW, ESCALATION_EARLY/LATE, IMPLEMENTATION_NOT_CONSUMED, BAD_JUDGE, BAD_ECONOMICS, NEGATIVE_TRANSFER, RANDOM/UNKNOWABLE. Learning states DETECTED → AS_OF_RECONSTRUCTED → FIRST_CAUSE_SUPPORTED → CORRECTION_SELECTED → LAB/SHADOW_QUALIFIED → ADOPTED_CONSUMER_WITNESSED → REGRESSION_AND_NEGATIVE_CONTROL → FUTURE_TRANSFER_VERIFIED. Distinguish bad luck from bad decision; record zero/negative/unknown deltas.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1304",
+   "part": 1,
+   "concept": "Learning",
+   "type": "Output contract",
+   "element": "LEARN-01",
+   "statement": "LearningDeltaReceipt per material decision (event/delta-first, reusing R4 schemas): DecisionID, known_at, context & release hashes, hypothesis, forecast target/units/horizon/probability, candidate set, selected action, expectation, cost, outcome or pending, oracle, and deltas for calibration, cause, uncertainty, evidence, opportunity, implementation, risk/recovery, question/test efficiency. Track accumulating assets (calibrated forecasts, mechanisms and negative findings, failure libraries, accepted proofs, skills, provenance, faster recovery, lower cost) and negative compounding (repeated wrong hypotheses, overfitting, stale rules, lock-in, correlated evidence, rework, security exposure, depleted runway).",
+   "latest_version": "R5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1402",
+   "part": 1,
+   "concept": "Preventive intelligence",
+   "type": "Definition",
+   "element": "LEARN-01",
+   "statement": "Failure-to-Guardrail & Preventive Intelligence (PFI-001/CFPAI) as a cross-cutting qualified capability of existing owners (Apex market failures, AMOS software/ops, MetaBrain prioritisation, World/Pattern intelligence, FLCI/Memory, Foundry, UTEFQ/Judge, Resource Governance, Front End) — not a fourth Brain. Primary edge: lower consequential error before decision/execution, faster detection/containment, faster milestone progress net of false holds and missed opportunities; must detect its own over-control.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1403",
+   "part": 1,
+   "concept": "Preventive intelligence",
+   "type": "Procedure",
+   "element": "LEARN-01",
+   "statement": "Seven-step failure-to-guardrail state machine (not a 7-stage human approval workflow): OBSERVE (FailureSourceReceipt) → EXTRACT_MECHANISM (FailureMechanism) → TRANSFER_TEST (TransferApplicabilityVerdict; NO_MATCH/DORMANT/SHADOW) → DESIGN_MINIMAL_CONTROL (ControlAlternativeDecision vs no change/deletion/simple/incumbent/specialist) → INJECT_SHADOW_TEST (FaultInjectionReceipt) → INDEPENDENTLY_QUALIFY (ControlQualificationLease) → PROMOTE_MONITOR_LEARN (AdoptionAndOutcomeReceipt; demote/retire when inferior). Each step time-budgeted with stop/skip/park.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1404",
+   "part": 1,
+   "concept": "Preventive intelligence",
+   "type": "Rule",
+   "element": "LEARN-01",
+   "statement": "External failure signal-to-noise: useful signal = credible observed mechanism + plausible AMOS exposure + economical testable prevention; noise = prestige anecdotes, non-transferable size/mandate assumptions, outdated systems, correlated/duplicate sources, sensational outcomes without causes. Reliability and applicability scored independently (FailureSNRRecord); no weighted score may average away a hard failure; rank by net prevention value and milestone impact.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1405",
+   "part": 1,
+   "concept": "Preventive intelligence",
+   "type": "Definition",
+   "element": "LEARN-01",
+   "statement": "Initial Failure Lessons Registry FL-001…FL-012: retail overtrading/misplaced conviction; quant look-ahead & selection leakage; paper fill/slippage optimism; Knight Capital 2012 deployment/order-control failure; LTCM 1998 leverage/crowding/liquidity; fund fees/complexity/capacity drag; correlated agent agreement/evaluator capture; fold-in omission/wrong units/rules; expensive shadow with zero decision improvement; CFD retail outcomes (excluded as benchmark); failure to detect better asset or wrong NO_TRADE; repeated questions/patching without consumer impact — each with proof classification, Apex use and guardrail test. Sources: SEC Knight Capital order, CFTC LTCM report, Freqtrade look-ahead analysis, QuantConnect paper brokerage default.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1413",
+   "part": 1,
+   "concept": "Fault & learning closure",
+   "type": "Procedure",
+   "element": "LEARN-01",
+   "statement": "Two-pass hindsight: freeze eligible universe, known-at data, models, choices and decisions before unsealing outcomes for the whole predeclared universe (not just winners); compare feasible alternatives incl. NO_TRADE and outside option; classify each failed opportunity DETECTABLE_EX_ANTE, UNAVAILABLE_INFORMATION, NONTRADABLE, NO_POSITIVE_NET_EDGE, JUSTIFIED_ABSTENTION, HINDSIGHT_ONLY, UNKNOWN; output smallest correction and a prospective shadow fixture.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1535",
+   "part": 1,
+   "concept": "Learning governance",
+   "type": "Rule",
+   "element": "LEARN-01",
+   "statement": "Self-modification bounded by a Bootstrap Kernel and Self-Build Ladder; every learned change keeps source → claim → hypothesis → build → test → judge → deploy → outcome links and transfer checks.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2020",
+   "part": 2,
+   "concept": "Compounding loop without self-certification",
+   "type": "Procedure",
+   "element": "LEARN-01",
+   "statement": "Loop: necessity → knowledge → challenge → action (ACT/TEST/PREPARE/WATCH/WAIT/NO_ACTION with authority, owner, cost cap and expected consumer effect) → outcome (before/after, counterfactual, side-effects) → learning transfer (failure signature, fixture, procedure). A remembered lesson is an untested hypothesis until future behaviour changes against a frozen alternative. A material new fault becomes a reusable regression fixture; credit learning only if later unseen outcomes improve.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1205 (0.31), PV-511 (0.3)",
+   "latest_version": "EXEC-011",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2075",
+   "part": 2,
+   "concept": "Mission compounding doctrine (16 principles)",
+   "type": "Principle",
+   "element": "LEARN-01",
+   "statement": "The organism compounds in both directions: reality and evidence outrank architecture and consensus; whole-system constraint and critical-cut focus; positive compounding with a named downstream beneficiary; negative-compounding control (anti-ratchet); marginal value and attention discipline; simple, incumbent, specialist and hybrid must compete; falsify causes and oracles, not just components; tradeable edge before strategy complexity; hunt asymmetry and positive exceedance; automation and local intelligence must earn their place; calibration and independent measurement. After a verified benefit, measure actually freed cash/time/compute/attention (deployable vs accounting-only) and allocate it to the next binding cut. Start with one consequential action and one reuse case, not a permanent always-on evaluator.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1220 (0.24), PV-1304 (0.21)",
+   "latest_version": "EXEC-005",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3072",
+   "part": 3,
+   "concept": "Compounding success edge metrics",
+   "element": "LEARN-01",
+   "statement": "The edge is increased capacity to produce qualified mission outcomes per unit of constrained resources and time, measured as a vector: incremental accepted evidence; lower-bound net edge; earlier credible proof; correct autonomous detection of unknown defects; diagnosis precision and time; remedy retention; new qualified routes; reduced missed opportunity; reduced rework and human-first discoveries; lower full cost; transfer across regimes/assets/Bodies — penalising false detections, false milestone advancement, Goodhart activity, complexity drag and regressions. Local metric change without milestone effect = LOCAL_GAIN_UNPROVEN_DESTINATION. Retained learning needs a comparator and unseen transfer cases.",
+   "relation": "EXTENDS",
+   "nearest": "PV-122"
+  },
+  {
+   "id": "PV-3078",
+   "part": 3,
+   "concept": "History mining for missed precursors",
+   "element": "LEARN-01",
+   "statement": "Mine fault, incident, work-order, missed-forecast, missed-human-question, false-block, bad-release, paper-trade and deferred-issue histories, checking signals were visible before the event (no hindsight). Classify each past failure: (i) unobservable; (ii) observable but uninstrumented; (iii) detected but unconsumed; (iv) misinterpreted; (v) correctly diagnosed but not acted on; (vi) blocked by legitimate or defective authority; (vii) unsuccessfully repaired; (viii) repaired but never verified or learned.",
+   "relation": "EXTENDS",
+   "nearest": "PV-814"
+  },
+  {
+   "id": "PV-3086",
+   "part": 3,
+   "concept": "Issue route & learning receipt; NO_NEW_GENERAL_RULE",
+   "element": "LEARN-01",
+   "statement": "OBSERVED → CANONICALISED/DEDUPED → FITNESS_AND_REQUIREMENT_MAPPED → TRIAGED → CAUSAL_HYPOTHESES → TESTED → AUTHORISED_ACTION_OR_EXPLICIT_WAIT → IMPLEMENTED_IF_PERMITTED → DEPLOYED_CONSUMER_WITNESSED → EFFECT_ASSESSED → LEARNING_EXTRACTED → GENERALISATION_TESTED → CLOSED_OR_REOPENED. Ask why it happened, why it wasn't prevented/detected/corrected earlier, which condition enabled it, which lessons were available but unused. Safe reversible provisional containment may precede full certainty if authorised and labelled. Learning receipt per material issue; non-generalising cases record NO_NEW_GENERAL_RULE instead of a speculative rule.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1513"
+  },
+  {
+   "id": "PV-3092",
+   "part": 3,
+   "concept": "Compounding: fix this blocker and improve the next removal",
+   "element": "LEARN-01",
+   "statement": "Every consequential resolution reports direct milestone contribution now and reusable capability for later discovery/removal (causal fingerprints, reusable failure tests, identity/evidence mapping, release-to-runtime proof, missing-event detection, calibrated oracles, data reconciliation, repair-to-effect telemetry, rollback, cost-aware scheduling). Measure separately: median/p80 fault-onset→detection, →correct cause, →authorised action, →deployed effect, →recovery; self-first vs human-first discovery; recurrence; false quarantine and false-block cost; distinct later contexts benefiting; evidence per full cost; critical-path days removed; negative compounding from latency, maintenance, governance or fragility. Build a reusable abstraction only if it saves more verified future time/value than it costs and keeps the milestone moving.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1202"
+  },
+  {
+   "id": "PV-3100",
+   "part": 3,
+   "concept": "Learning from missed routes and human corrections",
+   "element": "LEARN-01",
+   "statement": "For each consequential historical miss: what signal existed then, could AMOS access it, why detector/question router/causal model/consumer/authority failed, was the better route visible but ignored, why human prompting was needed, what was the cheapest discriminating test; use rejected candidates without hindsight leakage. Classify knowledge as unknown-known (existing information never consumed), known-unknown, known-known, unknown-unknown. A lesson is learned only when it changes a later independent choice and improves held-out outcomes; permitted honest outcomes include NO_EDGE, WRONG_DESIGN, MIS-SPECIFIED_OBJECTIVE, NO_VALID_DATA, HUMAN_AUTHORITY_PENDING, GENUINE_EVIDENCE_WAIT, WRONG_GATE, NOT_YET_KNOWN. If misses persist, challenge the route-selection mechanism itself.",
+   "relation": "EXTENDS",
+   "nearest": "PV-080"
+  },
+  {
+   "id": "PV-3128",
+   "part": 3,
+   "concept": "HistoricalMissCase & learning bootstrap",
+   "element": "LEARN-01",
+   "statement": "Bootstrap an append-only HistoricalMissCase view from evidence (not an LLM memory summary): expected_detection, first_observable_signature, who_found_it_first, reason_not_detected, diagnosis_path, authority_block, repair_attempts, released_fix, observed_effect, learning_state, unseen_test_family; unknown causes stay unknown. Repeated operator corrections signal failed learning transfer. Feed a frozen training split to the learning owner and hold out causally related but distinct scenarios for an isolated Judge; compare with incumbent on time-to-detect, attribution accuracy, false alarms, time-to-remedy, risk, human attention, milestone effect; memorising fault IDs is not learning.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1220"
+  },
+  {
+   "id": "PV-3145",
+   "part": 3,
+   "concept": "Four epistemic classes as operational states",
+   "element": "LEARN-01",
+   "statement": "Known knowns (revalidate version/scope/use; fail if stale, mis-scoped or unused); known unknowns (choose source or test by decision value with expiry and owner; fail if left UNKNOWN without action or guessed); unknown knowns (truth exists in code, ledger, runtime, model or operator experience but isn't used — search latent stores, rival owners, historical corrections, unused outputs; fail if a human rediscovers it and AMOS still doesn't use it); unknown unknowns (missing-event detectors, residual errors, OOD/novelty checks, opposing models, cross-family interaction search, blind joint-fault trials, external comparators; fail if novel detection never improves or unknowns are declared eliminated). Search expansion triggers: unexpected event, absent expected event, repeated human correction, contradictory source, false green, wrong forecast, no realised effect, anomalous cross-family dependence, better external comparator → new explanation, cheapest separation experiment, update graph.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1520"
+  },
+  {
+   "id": "PV-3160",
+   "part": 3,
+   "concept": "MissedIntelligenceAssessment for every human-supplied insight",
+   "element": "LEARN-01",
+   "statement": "Every important human question, correction, ruling or externally found defect opens a case locating the failed link: signal existed → available to AMOS → correctly interpreted → question generated → test selected → conclusion challenged → action routed → approved → deployed → outcome measured → lesson retained → lesson reused. Classes: NOT_OBSERVABLE, NOT_RETRIEVED, NOT_INTERPRETED, QUESTION_NOT_GENERATED, FAILED_TO_TEST, BAD_CAUSAL_MODEL, NO_DECISION_CONSUMER, AUTHORITY_NOT_REQUESTED, NOT_DEPLOYED, INEFFECTIVE_REMEDY, LEARNING_NOT_REUSED, new context (Amendment A2 adds NOT_SPECIFIED, AMBIGUOUS_SPEC, WRONG_DECOMPOSITION, WRONG_ASSUMPTION, NO_EVENT_CONTRACT, CODE_NOT_DEPLOYED, NEVER_CALLED, OUTPUT_NOT_READ, MISPRIORITISED, FALSE_DIAGNOSIS, INADEQUATE_TEST). 'Governance issue' or 'needs more clarity' is not a root cause. A rule, prompt or note is only a hypothesis of learning; close only after a withheld analogous case is handled better without the same human guidance, and after searching for sibling misses in other Bodies. Measure externally discovered misses, repeat-omission rate, source-to-action latency, retained benefit.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-150"
+  },
+  {
+   "id": "PV-3189",
+   "part": 3,
+   "concept": "Historical Learning Recovery Set (no blank-slate learning)",
+   "element": "LEARN-01",
+   "statement": "Before any broad redesign reconstruct from rulings, human questions/corrections, fault logs, work orders, test receipts, rejected/promoted strategies, releases, incidents, misleading green health, failed forecasts, stalled paths and documented absence of expected events — point-in-time meaning, no hindsight rewriting. Per incident: what was known, what should have been recognised, question/warning generated or not, first failed information→decision→action transition, intervention and version, predicted vs observed consequence, recurrence cause, generalisable lesson, closest present dependency, next test, later reuse evidence. Relevance filter: today's proof paths, repeated externally discovered omissions, common causes, cross-system boundaries, failed interventions, plus sampling outside taxonomy. Outputs: (a) actionable inherited findings now, (b) unresolved explanations needing a cheap test, (c) retained lessons with demonstrated reuse. Copying the old register, summarising conversations or another memory entry = FAIL.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1304"
+  },
+  {
+   "id": "PV-3190",
+   "part": 3,
+   "concept": "Proof of learning: learning counterfactual and miss classes",
+   "element": "LEARN-01",
+   "statement": "Sequence: missed discovery → causal generalisation → mechanism correction → isolated qualification → authorised deployment → later unseen transfer → measured outcome. Miss classes: absent knowledge, inaccessible knowledge, failed retrieval, faulty reasoning/causal model, bad question selection, wrong prioritisation, miscalibrated threshold, producer/consumer disconnection, runtime not deployed, insufficient authority, ignored escalation, wrong corrective action, genuine unavoidable constraint (several may apply). Learning counterfactual: incumbent vs corrected mechanism on held-out related-but-different cases with equal inputs and budget; memorising the exact human question is not learning; no later consumer or decision delta = UNPROVEN_REUSE. Track human-discovery debt, repeat-omission frequency, discovery lead time, avoided time/cost, protected-regression rates with stable denominators. An unexplained human-found gap is itself a diagnostic incident; escalate only the smallest missing information/authority; never confuse human sovereignty with habitual human dependency.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2020"
+  },
+  {
+   "id": "PV-3209",
+   "part": 3,
+   "concept": "Four-quadrant epistemic discovery (incl. unknown knowns)",
+   "element": "LEARN-01",
+   "statement": "Known knowns (current records, with expiry/scope; revalidate on release/venue/model/criterion change); known unknowns (missing data, unresolved ruler, unmeasured costs, immature evidence, ambiguous definition, invalid denominator, inaccessible runtime → cheapest resolution route); unknown knowns (facts already in unconsumed logs, prior human decisions, failed tests, archived learning, source contracts, duplicated contradictory owner systems — search existing sources before building and trace why knowledge wasn't retrieved/trusted/acted on); unknown unknowns (anomaly detection, counterexamples, residuals, fault injection, holdout-safe challengers, external comparators, bounded wildcard; calibrate coverage, never claim omniscience). A missed human question is diagnosed as a search/memory/authority/reasoning/consumption failure, not just appended to the question bank.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1520"
+  },
+  {
+   "id": "PV-3221",
+   "part": 3,
+   "concept": "Compounding claims must survive matched held-out repeats",
+   "element": "LEARN-01",
+   "statement": "Per problem class keep baseline diagnostic time, first-test latency, correct root-cause fraction vs independent labels, action regret, one-shot correct fix rate, deployment/witness success, recurrence, time-to-evidence, false-greens/fails, cost per qualified improvement, missed key intervention. On unseen new-time/regime cases lock predictions, compare incumbent/simple/strongest hybrid at equal compute/tools/data/authority, ablate new memory/skill; grade GENERALISES/NO_TRANSFER/NEGATIVE_TRANSFER/UNKNOWN; retire harmful learning; no double-counting correlated cases. 'Exponential' requires replicated multiplicative slope over comparable windows after cost and confidence bounds. Don't sum blocker counts as value, credit removed safeguards as solved blockers, or use P80 change as P80 calibration.",
+   "relation": "EXTENDS",
+   "nearest": "PV-911"
+  },
+  {
+   "id": "PV-3260",
+   "part": 3,
+   "concept": "Standing challenger triggers, no-issue-lost rule, learning gate",
+   "element": "LEARN-01",
+   "statement": "Challenger is a triggered capability, not an always-on agent: no evidence improvement despite fixes; unexplained negative outcome; evidence disagreement/false-green; incumbent below simple baseline; ETA slippage or resource burn; regime/technology/policy change; repeated false denial or missed fault; dominating positive opportunity; must give a different causal explanation or stronger reference, a discriminating test and a falsifier; disagreement stays recorded; can't self-promote. Every issue, suspicion, future risk, missing positive capability, failed test, hidden assumption, useful null result and missed opportunity enters existing canonical routing with owner, severity, relevance, links, certainty, disposition, age, trigger, closure proof; defer/monitor is explicitly open; distinguish missing-capability tests from defective-capability tests. Learning claimed only when a withheld related scenario is handled better than incumbent with equal data/resources; local exception fixes are patches, not generalised intelligence.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2030"
+  },
+  {
+   "id": "PV-3288",
+   "part": 3,
+   "concept": "Repeated-failure programme: ten-stratum cohort and failure classes",
+   "element": "LEARN-01",
+   "statement": "Cohort strata: fixed defects; DIAGNOSED not implemented; implemented not deployed; deployed without consumer witness; protection correctly blocking trade; known no-edge; repeated identical diagnosis; shadow-only health/milestone signals; missing evidence instruments; wrong asset/timeframe/strategy premises; don't infer 'over a thousand' verified deployed fixes from anecdote — reconcile counts, duplicates, change records, release, outcomes. Per case: symptom, original cause and prediction, baseline, acceptance, diff and commit, tests, adopted release, consumer, output/timestamp, milestone impact, transfer, cost; classify WRONG_OBJECTIVE, WRONG_CAUSE, NO_POSITIVE_EDGE, NO_INSTRUMENT, IMPLEMENTATION_FAILURE, INTEGRATION_FAILURE, RELEASE_FAILURE, AUTHORITY_BLOCK, EVIDENCE_NOT_MATURE, UNJUSTIFIED_GATE, VALID_GATE, RESOURCE_MISALLOCATION, INADMISSIBLE_EVIDENCE, UNKNOWN. Escalation: first non-improving fix → review causal assumption/joint condition; second similar → independent process-level challenger and revised oracle; further repetition without new evidence → quarantine the route, freeze cosmetic changes, shift to direct success-producing experiments; never stops safety repair; reopening preserves lineage and original prediction. The user-reported lack of progress is itself a material mission event.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-605"
+  },
+  {
+   "id": "PV-3332",
+   "part": 3,
+   "concept": "Health/alert and Learning Flywheel audit chains",
+   "element": "LEARN-01",
+   "statement": "Health: fault → signal → detector invoked → recognition → severity/authority → delivered notice → owner response → governed action → deployed repair → outcome → learning reuse; plant unseen and combined faults in isolated copy; measure TP, FP, false hold, detection latency, remedial delay, delivery, lost-opportunity cost, failures avoided; challenge silent green with stagnant milestone and dormant instruments; a detector's success is not its own green score. Flywheel: experience captured → truth verified → causal lesson → challenge → retained asset → retrieval → changed decision → deployed effect → benefit/regression measured; stored lessons without independent reuse don't count; K07, K12, K13 and cross-release retention classes treated as first-class causal failures.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1020"
+  },
+  {
+   "id": "PV-3333",
+   "part": 3,
+   "concept": "No-instrument/no-authority handling and Missed Intelligence classes (v3 variant)",
+   "element": "LEARN-01",
+   "statement": "For each instrumentless criterion: why no preregistration, whether legitimately future-timed, whether owner informed, whether a packet was prepared, how long the omission persisted; never invent reliance/adoption/economics from internal logs. For live orders, entitlement, login, Sharia, reserved decisions distinguish: researchable now; testable without external exposure; needs narrow owner clarification; must wait for authority; unauthorised probes are not shortcuts. MIA chain: evidence available → observed → interpreted → question generated → prioritised → owner reached → decision → test → fix deployed → change seen → retained → reused; earliest-break classes INSTRUCTION/GUARDRAIL_GAP, GOAL_TRANSLATION_GAP, UNOBSERVABLE, MISSING_SOURCE, RETRIEVAL_FAILURE, QUESTION_NOT_GENERATED, WRONG_HYPOTHESIS, FAILED_CAUSAL_TEST, NOT_PRIORITISED, SHADOW_NO_CONSUMER, UNDELIVERED_ALERT, AMBIGUOUS_OWNER, HUMAN_DECISION_WAIT, AUTHORITY_STOP, BUILD_NOT_DEPLOYED, DEPLOYED_NOT_INVOKED, FIX_INEFFECTIVE, LEARNING_NOT_REUSED, COMMON_MODE, EXTERNAL_WAIT, UNKNOWN (unsupported → UNVERIFIED; no blame). Counterfactual duty: would a competent authorised MetaBrain have found it earlier, what question/test, ten related missing questions, would a simpler policy have raised it. Generalisation proof with held-out synthetic and actual related cases unknown to the designer and a later release/period; track external-discovery rate with stable denominators, repeat omission, human minutes per qualified outcome, time-to-root-cause/action; repeated human discovery, critical missed alert, stalled proof or failed reuse → independent meta-diagnostic + human packet, no more reports.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1105"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+  "R24": {
+    "green": [
+      "the same stale commit under NEW is refused, nothing lost",
+      "the unchanged file after the dry run lands",
+      "the same revert named with --allow-revert lands",
+      "under OLD the same blob commit leaves the tree stale",
+      "the same gate through gate_report.write_record lands"
+    ],
+    "red": [
+      "old_loses: under the OLD route a stale working-tree commit lands a revert",
+      "pin_catches: NEW refuses a peer append made after the dry run",
+      "s2_catches: NEW refuses new text equal to what a commit replaced",
+      "sync_merges: NEW merges a blob commit into a tree holding a peer's line",
+      "census_catches: NEW refuses a new undeclared in-place writer"
+    ],
+    "same_path": "each plant and twin run the real tools/safe_commit.py (or the OLD route's plan and land) in one throwaway repository, differing only by the route or by the one line",
+    "seeds": {
+      "fixed": [
+        7,
+        11
+      ],
+      "fresh": "--seeds with any new value (the run day)"
+    }
+  },
+  "invariants": {
+    "I1 NEW loses no committed line": true,
+    "I2 NEW lands no unreviewed peer line": true,
+    "I3 the harness can see a loss (OLD loses some)": true,
+    "I4 NEW leaves no more stale lines than OLD": true,
+    "I5 NEW's false refusals are under 10% of its commits": true
+  },
+  "per_seed": {
+    "NEW": {
+      "20261017": {
+        "lost": 0,
+        "unreviewed": 0
+      }
+    },
+    "OLD": {
+      "20261017": {
+        "lost": 16,
+        "unreviewed": 16
+      }
+    }
+  },
+  "plants": {
+    "census_catches": {
+      "plant": "REFUSED",
+      "result": "RED",
+      "twin": "LANDED"
+    },
+    "old_loses": {
+      "plant": "LOST",
+      "result": "RED",
+      "twin": "KEPT"
+    },
+    "pin_catches": {
+      "plant": "REFUSED",
+      "result": "RED",
+      "twin": "LANDED"
+    },
+    "s2_catches": {
+      "plant": "REFUSED",
+      "result": "RED",
+      "twin": "LANDED"
+    },
+    "sync_merges": {
+      "plant": "MERGED",
+      "result": "RED",
+      "twin": "STALE"
+    }
+  },
+  "routes": {
+    "NEW": {
+      "commits": 102,
+      "false_refused": 4,
+      "lost": 0,
+      "refused": 25,
+      "stale": 13,
+      "sync": {
+        "CONFLICT": 22,
+        "CURRENT": 6,
+        "MERGED": 28,
+        "MERGED_UNION": 3
+      },
+      "unreviewed": 0,
+      "worlds_with_loss": 0
+    },
+    "OLD": {
+      "commits": 110,
+      "false_refused": 0,
+      "lost": 16,
+      "refused": 0,
+      "stale": 24,
+      "sync": {},
+      "unreviewed": 16,
+      "worlds_with_loss": 12
+    }
+  },
+  "seeds": [
+    20261017
+  ],
+  "verdict": "GREEN: 5 of 5 plants RUN, 5 RED",
+  "worlds": 30
+}

@@ -1,0 +1,33 @@
+('a', 'checkout') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 163}
+('a', 'clean_x') {'n': 3, 'lost': 200, 'rerun': 22, 'detected': 0, 'op_failed': 0, 'clone_rows': 167}
+('a', 'reset') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 165}
+('a', 'stash') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 169}
+('a', 'stash_all') {'n': 3, 'lost': 184, 'rerun': 40, 'detected': 0, 'op_failed': 0, 'clone_rows': 166}
+('a', 'switch') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 166}
+('b', 'checkout') {'n': 3, 'lost': 105, 'rerun': 82, 'detected': 3, 'op_failed': 0, 'clone_rows': 60}
+('b', 'clean_x') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 60}
+('b', 'reset') {'n': 3, 'lost': 105, 'rerun': 85, 'detected': 3, 'op_failed': 0, 'clone_rows': 60}
+('b', 'stash') {'n': 3, 'lost': 99, 'rerun': 87, 'detected': 3, 'op_failed': 0, 'clone_rows': 60}
+('b', 'stash_all') {'n': 3, 'lost': 104, 'rerun': 86, 'detected': 3, 'op_failed': 0, 'clone_rows': 60}
+('b', 'switch') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 3, 'clone_rows': 183}
+("b-inside (detector baseline tracked under data/, as the estate's monitor is)", 'checkout') {'n': 6, 'lost': 207, 'rerun': 145, 'detected': 1, 'op_failed': 1, 'clone_rows': 120}
+("b-inside (detector baseline tracked under data/, as the estate's monitor is)", 'reset') {'n': 6, 'lost': 200, 'rerun': 171, 'detected': 0, 'op_failed': 0, 'clone_rows': 120}
+("b-inside (detector baseline tracked under data/, as the estate's monitor is)", 'stash') {'n': 6, 'lost': 199, 'rerun': 172, 'detected': 0, 'op_failed': 0, 'clone_rows': 120}
+('baseline (tracked, no detector)', 'checkout') {'n': 3, 'lost': 99, 'rerun': 77, 'detected': 0, 'op_failed': 0, 'clone_rows': 60}
+('baseline (tracked, no detector)', 'clean_x') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 60}
+('baseline (tracked, no detector)', 'reset') {'n': 3, 'lost': 115, 'rerun': 80, 'detected': 0, 'op_failed': 1, 'clone_rows': 60}
+('baseline (tracked, no detector)', 'stash') {'n': 3, 'lost': 91, 'rerun': 90, 'detected': 0, 'op_failed': 0, 'clone_rows': 60}
+('baseline (tracked, no detector)', 'stash_all') {'n': 3, 'lost': 104, 'rerun': 85, 'detected': 0, 'op_failed': 0, 'clone_rows': 60}
+('baseline (tracked, no detector)', 'switch') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 3, 'clone_rows': 187}
+('c', 'checkout') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 170}
+('c', 'clean_x') {'n': 3, 'lost': 203, 'rerun': 23, 'detected': 0, 'op_failed': 0, 'clone_rows': 166}
+('c', 'reset') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 166}
+('c', 'stash') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 168}
+('c', 'stash_all') {'n': 3, 'lost': 189, 'rerun': 35, 'detected': 0, 'op_failed': 0, 'clone_rows': 167}
+('c', 'switch') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 166}
+('d', 'checkout') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 165}
+('d', 'clean_x') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 167}
+('d', 'reset') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 163}
+('d', 'stash') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 164}
+('d', 'stash_all') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 166}
+('d', 'switch') {'n': 3, 'lost': 0, 'rerun': 0, 'detected': 0, 'op_failed': 0, 'clone_rows': 162}

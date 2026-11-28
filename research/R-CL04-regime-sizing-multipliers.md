@@ -1,0 +1,508 @@
+# R-CL04 — the regime-sizing multipliers (CL-04, register row CR-REGIME-REACH)
+
+Session A5, worktree wt-A5, started 2026-11-16. Asked by Hussain through amos-assistant
+(ledger note under addendum 1222, 0bebcdd3): *"Send CL-04 for that research?"* — *"yes"*. The
+method is his four steps: break-test candidate schemes, research at the breaks (graded),
+refine, then a pre-registered simulation of drawdown and return on the held strategies. The
+output is ONE ask, with multipliers to rule. Nothing is built or wired by this note.
+
+## 0. What is settled and what is not
+
+**Settled** (R-RGM-1, ratified 2026-08-19, `MILESTONE_LEDGER.md` section II of the Domain C
+rulings): *"A regime change obliges an exposure change: CONSTANT RISK, VARIABLE SIZE, size
+scaling INVERSELY with regime volatility — normal in calm, reduced in transition,
+significantly reduced in crisis. NOT a blanket cut on any change. ... ACTIVATION WAITS ON A
+SCORED DETECTOR."*
+
+The mapping of the three emitted states onto the ruling's three words is stated in the ledger
+without invention: RISK_ON_TREND is calm, RISK_OFF_TREND is transition,
+HIGH_VOLATILITY_DISLOCATION is crisis.
+
+**Not settled:** the multipliers. *"The multipliers are a capital decision and nobody has
+ruled them."*
+
+**Read from the ruling, and binding on every candidate:**
+- "normal in calm" means 1.0 in RISK_ON_TREND. **No candidate levers up.**
+- "NOT a blanket cut on any change" rules out a flat haircut on every transition.
+
+**Added 2026-11-16** (CL-719, A2): late labels cannot be reliably caught. So any scheme
+carries its own lateness check against its own forward paper P&L before it is wired.
+
+## 1. The state of the detector and the monitor (measured 2026-11-16, 11:20Z)
+
+**The cross-asset loop.**
+- It IS running: pid 30584 is alive, under release r20261111-b88fad4, and its log was written
+  at 11:13Z. CL-123's "not running" reading is out of date.
+- Its record holds 6,717 calls: 6,625 historical-sweep, 24 live (bars 2026-10-08 to
+  2026-11-12), 65 panel-stalled and 3 panel-refused.
+- **No call since 2026-11-13 15:07Z.** Every poll since reads "panel refresh: already current
+  through 2026-11-12". By Monday 11:13Z, the Friday 2026-11-13 bar has not been taken.
+  (Routed separately; not this note's question.)
+
+**The fragility monitor, live.** All 11 live RISK_ON_TREND calls carry fragility basis
+BASE_RATE, meaning no model. All 13 RISK_OFF_TREND calls carry MODEL. The re-measure of
+2026-10-07 (`regime_exit.py` docstring, `scripts/mc_f11_regime_modules.py`) read:
+- HIGH_VOL_DISLOCATION: AUC 0.814;
+- RISK_ON_TREND: AUC 0.699;
+- RISK_OFF_TREND: base rate (n < 200).
+
+The original 0.846 / 0.753 do not reproduce: the script that made them was never committed.
+**So the "AUC 0.846 / 0.753" in the ask is the superseded figure; the current measurement is
+0.814 / 0.699 / none.**
+
+## 6. Pre-registration of the simulation (written before the first run, 2026-11-16)
+
+**Script:** `scripts/mc_cl04_regime_sizing.py`.
+
+**Inputs, all read-only from the live root:**
+- Each held strategy's daily position, replayed from its registered rule through the
+  machinery `scripts/measure_strategy_metrics.py` uses: `t0_parity._rule_signals`, or the
+  averaged position for a station; the same adjusted series and the same R-A1 cleaning.
+- The declared regime per bar from `cross_asset_regime_calls.jsonl`. One label per as_of_bar,
+  the newest recorded row.
+- Panel covariates from `cross_asset_panel_i2.json`, for the monitor.
+
+The held book is the 15 strategies of `strategy_metrics.json` measured on 2026-10-17. MCK
+(S-BG-14325, -58.95 %) and PSO (S-BG-15164, -51.6 %) are among them. A strategy whose series
+ends before the regime span is reported, not dropped.
+
+**Mechanics:**
+- The exposure on day t is the position at t-1 times the multiplier decided at t-1's close,
+  from data at or before t-1. It earns day t's return.
+- Every change in exposure pays the strategy class's side cost (`SIDE_COST_BY_CLASS`) on the
+  size of the change.
+
+**Split:**
+- ESTIMATION half: regime bars 2019-11-18 to 2023-03-15.
+- HELD-OUT half: 2023-03-16 to the end of data.
+
+Every parameter below that is derived from data is derived on the estimation half only.
+
+**Candidates:**
+
+(a) **NONE:** m = 1.
+
+(b) **INVERSE-VOL:**
+- m_t = min(1, σ* / σ̂_t).
+- σ̂ is the RiskMetrics EWMA (λ 0.94) of the instrument's own daily returns.
+- σ* is the median σ̂ on the estimation half, per strategy.
+- Capped at 1 by the ruling's "normal in calm".
+
+(c) **TIERS:**
+- m = 1 in RISK_ON. In RISK_OFF and DISLOCATION, m is a constant per state.
+  - (c1) DERIVED: m_s = min(1, σ_ON / σ_s). Here σ_s is the pooled median, over the held
+    book's instruments, of the daily return volatility on estimation-half bars labelled s.
+    This is the ruling's "inversely with regime volatility", read literally.
+  - (c2) A PRIORI GRID: (OFF, DISLOC) in {(0.75, 0.5), (0.5, 0.25), (0.5, 0.0)}.
+
+(d) **FRAGILITY CUT:**
+- m = 1 unless p_exit ≥ q, in which case m = 0.5.
+- p_exit comes from `regime_exit.fit` on the estimation half, applied forward through
+  `features_from`, as `cross_asset_loop.py` does.
+- q is the 80th percentile of p_exit on the estimation half, chosen a priori.
+- A state with no model (BASE_RATE) never cuts.
+
+**Controls:**
+- **EXPOSURE-MATCHED:** each scheme against a constant m equal to its own mean held-out
+  exposure. This separates TIMING from merely holding less.
+- **PLACEBO:** the regime labels rotated circularly by a uniform random offset of at least 60
+  bars. 200 draws, seed 20261116.
+- **LATENESS:** labels shifted L later, for L in {0, 1, 3, 5, 10} bars. This is CL-719's
+  check, done on history. The forward check stays owed.
+
+**Measures** (held-out half, per strategy and for the equal-weight book): CAGR, max drawdown,
+annualised Sharpe, Calmar, and the mean multiplier.
+
+**DECISION RULE** (fixed now). A scheme is RECOMMENDED for ruling only if, on the held-out
+half and for the equal-weight book, all four hold:
+1. max drawdown improves by at least 20 % relative to NONE;
+2. Calmar is at least that of its exposure-matched constant;
+3. its Calmar beats at least 95 % of the placebo draws (for (c) and (d));
+4. at L = 3, at least half of its drawdown improvement remains.
+
+If no scheme passes, the recommendation is: no multipliers yet (m = 1). The detector keeps
+recording, and its forward record is the lateness check.
+
+The numbers go to Hussain either way, MCK and PSO named.
+
+## 10. Simulation results (run after section 6 was committed)
+
+Record: `artifacts/mc_cl04_regime_sizing/run_20261116.json`. Script:
+`scripts/mc_cl04_regime_sizing.py`, committed in 3c01eeab.
+
+**The book.** 13 of the 15 strategies in `strategy_metrics.json` are on the registry's live view.
+The two missing are not live, and none was skipped for a missing series. The regime labels
+span 2019-11-18 to 2026-11-12. The held-out half runs from 2023-03-16 to each strategy's newest
+bar.
+
+**Derived tiers (c1), from the estimation half.**
+
+| | RISK_ON | RISK_OFF | DISLOCATION |
+|---|---|---|---|
+| Pooled median daily vol of the book's instruments | 1.48 % | 1.96 % | 2.71 % |
+| Multiplier (vol in calm ÷ vol in the state) | 1.0 | 0.755 | 0.547 |
+
+**Fragility (d).** The monitor was fitted on the estimation half and gives a MODEL answer on
+90.9 % of bars. The cut threshold q (its 80th percentile) is 0.938.
+
+**Held-out half, equal-weight book:**
+
+| scheme | CAGR % | max DD % | Sharpe | Calmar | mean m | matched-constant Calmar |
+|---|---|---|---|---|---|---|
+| (a) none | 24.01 | -9.58 | 2.025 | 2.508 | 1.000 | — |
+| (b) inverse-vol, cap 1 | 18.86 | -8.79 | 1.977 | 2.145 | 0.903 | 2.479 |
+| (c1) derived tiers 1 / 0.755 / 0.547 | 18.70 | -9.58 | 1.805 | 1.952 | 0.911 | 2.481 |
+| (c2) 1 / 0.75 / 0.5 | 18.56 | -9.58 | 1.799 | 1.938 | 0.909 | 2.480 |
+| (c2) 1 / 0.5 / 0.25 | 13.45 | -9.59 | 1.473 | 1.403 | 0.822 | 2.454 |
+| (c2) 1 / 0.5 / 0 | 13.31 | -9.59 | 1.461 | 1.388 | 0.818 | 2.453 |
+| (d) fragility cut 0.5 | 22.99 | -9.58 | 2.039 | 2.401 | 0.934 | 2.488 |
+
+**Placebo** (200 rotations of the labels by at least 60 bars): the real labels' Calmar beats
+only 14 % (c1), 15 %, 12 % and 19 % (c2) of the draws. **The real labels do WORSE than
+randomly placed ones 81-88 % of the time.**
+
+**Lateness:** the tiers IMPROVE when the labels are made later. c1's Calmar is 1.952 at L=0,
+2.201 at L=1, 2.137 at L=3, 2.243 at L=5 and 2.296 at L=10. In this half the detector's
+crisis and transition labels sit at the turns. A cut made on them is a cut into the rebound,
+which is CL-719's lateness finding, read on history.
+
+**MCK (S-BG-14325) and PSO (S-BG-15164), held-out:**
+- MCK, max DD: none -24.1 %, inverse-vol -19.8 %, c1 -19.4 %, (0.5/0.25) -14.3 %, frag -24.1 %.
+  Calmar: 1.08, 1.38, 1.14, 1.29, 1.05.
+- PSO, max DD: -8.8 % in every scheme (-8.0 % under inverse-vol). Its Calmar falls under every
+  tier scheme (0.96 to 0.61-0.80).
+
+**Decision rule, applied: NO scheme passes.** Not one reaches clause 1 (a 20 % drawdown cut on
+the book): the best is inverse-vol's 8 %. Every tier scheme and the fragility cut fail clauses
+2 and 3.
+
+**What this half CANNOT say.** The -58.95 % and -51.6 % drawdowns are FULL-HISTORY figures
+from 1990/1996. The regime labels begin in 2019-11, so the detector's sizing has never been
+tested on the episodes that made those numbers. The held-out half (2023-26) holds no crash.
+The estimation half holds the 2020 crash, but it fits the tiers, so it cannot score them.
+
+### 10a. Exploratory, NOT pre-registered (grade E: it shapes a pre-registration, decides nothing)
+
+Inverse-vol needs no regime label, so it CAN be run over each strategy's whole history. σ* is
+the median over the first half of each series; the measure is over the whole series. It is
+in-sample on σ* and was run AFTER section 10 was seen.
+
+| strategy | none max DD | inverse-vol max DD | matched max DD | Calmar none / inverse-vol / matched |
+|---|---|---|---|---|
+| MCK S-BG-14325 (1990-) | -58.95 | **-47.62** | -53.70 | 0.192 / **0.217** / 0.191 |
+| PSO S-BG-15164 (1996-) | -51.63 | -48.90 | **-47.15** | 0.160 / 0.121 / 0.160 |
+| S-BG-0238 | -74.69 | -56.67 | -69.41 | 0.284 / **0.353** / 0.278 |
+| BH-ISUS-001 | -55.19 | -43.13 | -50.34 | 0.197 / **0.208** / 0.193 |
+| S-BG-10924 | -62.59 | -53.58 | -57.59 | 0.252 / **0.271** / 0.250 |
+
+On the 8 other strategies inverse-vol's Calmar is at or below its matched constant. So
+inverse-vol beats plain de-risking on 4 of 13, all of them long-only equity strategies with
+a deep crash drawdown. On the strategies that are already low-drawdown, it only costs
+return.
+
+## 7. Research, graded (at the breaks; sources re-read where marked)
+
+Gathered by a research agent of this session on 2026-11-16. Its reading depth is marked on each
+source: PRIMARY means the PDF or HTML was read; ABSTRACT means abstract or summary only. Its
+"E (PR)" means peer-reviewed but not independently replicated. The four-letter scale has no
+slot for that, so it is held at E.
+
+| # | Source | Grade | Finding (numbers from the stated depth) | Bears on |
+|---|---|---|---|---|
+| L1 | Moreira & Muir 2017, JF (PRIMARY) | A in-sample, OOS not replicated | Variance-scaled market: alpha 4.86 %/yr. Weights cap 1: turnover \|Δw\| 0.73 → 0.16/mo, break-even cost 56 → 110 bps; "Sharpe ratios do not change" under cap 1 or 1.5 | (b), cap 1 |
+| L2 | Cederburg, O'Doherty, Wang & Yan 2020, JFE (PRIMARY) | A, **argues the other way** | 103 strategies: 53 better, 50 worse; real-time only 45/103 beat on Sharpe (49/103 at cap 1); bootstrap rejects the "should help" null, p 0.01 | (a) |
+| L3 | Liu, Tang & Zhou 2019, JPM (ABSTRACT) | A (agrees with L2), **against** | Look-ahead in the scaling constant; corrected, max DD 68-93 % "in almost all cases" | (a); never lever up |
+| L4 | Barroso & Detzel 2021, JFE (ABSTRACT) | A, **against** for factors | After costs, managed non-market factors earn zero; the managed MARKET survives | (b) for broad long equity only |
+| L5 | Harvey et al. 2018, JPM (PRIMARY) | B: Man Group sells vol-targeted funds | US equity Sharpe 0.40 → 0.48-0.51; left tail and vol-of-vol "materially improve"; no effect on bonds, FX or commodities (the leverage effect); the target is set ex post | (b) for risk assets |
+| L6 | Bongaerts, Kang & van Dijk 2020, FAJ (ABSTRACT) | E (PR), **against** plain (b) | Plain targeting "can lead to markedly greater drawdowns"; acting at the extremes only helped in all markets | (c) at extremes, or (b) with a dead band |
+| L7 | Daniel & Moskowitz 2016, JFE (PRIMARY) | A | Crashes come in panic states, AT MARKET REBOUNDS (loser decile +163 % Mar-May 2009); a mean-and-variance forecast beats constant vol | against late crisis cuts; (b) |
+| L8 | Barroso & Santa-Clara 2015, JFE (SECONDARY, unverified numbers) | A | Risk-managed momentum: Sharpe 0.53 → 0.97, crash max DD sharply reduced | (b) for momentum |
+| L9 | Shu, Yu & Mulvey 2024, JAM (PRIMARY) | E (PR) | S&P 500 1990-2023, 10 bps, 1-day delay: buy-and-hold max DD -55.2 %; HMM -28.9 % at 141 %/yr turnover; a persistence-penalised jump model -26.6 % at 44 %; HMM whipsaws; the jump model tolerates a 5-10 day delay, the HMM does not | (c) binary, ONLY with persistent labels |
+| L10 | Ang & Bekaert 2002/2004; Nystrup et al. 2015/2018; Bulla et al. 2011 (ABSTRACT) | E (PR) | Regime-switching allocation beats static out-of-sample (claims; numbers unseen) | (c) |
+| L11 | Kritzman, Page & Turkington 2012, FAJ (ABSTRACT) | B: State Street / Windham sell regime analytics | Event regimes help investors avoiding large losses | (c) |
+| L12 | Grobys et al. 2025, FMPM (ABSTRACT + excerpts) | E (PR), **against** for crypto | Vol scaling of crypto momentum raises mean return but tail exponents are statistically UNCHANGED | not (b) for crypto drawdown |
+| L13 | Sizing on P(regime exit) | none found | No peer-reviewed paper sizes on a transition probability and reports net results. AUC is classification, not economic value | (d) unsupported |
+
+**No source** supports the a priori tiers 1.0 / 0.6 / 0.3 or any specific tier values. **No
+A source** supports scaling UP. The A evidence supports a de-risk-only (b), with cap 1, on
+long market-like equity exposure. Everywhere else the A evidence is (a).
+
+## 8. Reconciliation (code, vault, research)
+
+- **Code** (what runs):
+  - The detector runs and records.
+  - The monitor answers MODEL in RISK_OFF only (live) and is unfitted in DISLOCATION.
+  - Nothing sizes on either; every strategy trades "full".
+- **Vault and ledger** (what was ruled): R-RGM-1 asks for constant risk, variable size: "normal
+  in calm, reduced in transition, significantly reduced in crisis". Its own condition:
+  "ACTIVATION WAITS ON A SCORED DETECTOR".
+- **Research** (what is known): inverse-volatility de-risking helps long equity tails (L1,
+  L5, L7), and fails out-of-sample across the broad universe (L2, L3, L4). Regime tiers only
+  help with PERSISTENT labels (L9), and crashes recover at the rebound (L7).
+
+**Where they disagree, and why.**
+- The ruling reads "regime volatility" as the regime's LABEL. The literature's working
+  mechanism is the instrument's own volatility (b), and a label only matters through its
+  persistence (L9).
+- Our data agrees with the literature, not with the label reading. The labels are late
+  (lateness improves them) and worse than placebo, which is L7's rebound finding and L9's
+  lag finding seen on our own detector.
+- The cause is **an assumption the record held that the literature does not**: that a
+  scored CLASSIFIER is a scored SIZING SIGNAL. AUC 0.814 / 0.699 is the first. Section 10 is
+  the first measurement of the second, and it is negative.
+
+## 11. Break test (step 14)
+
+- **Reused holdout:** the held-out half was used once, as pre-registered. The exploratory 10a
+  is labelled E and decides nothing.
+- **Hindsight labels:** the labels are the record's own calls. The historical sweep is the
+  estimator's own as-of sweep, and its lateness is tested, not assumed away.
+- **Small N per cell:** 13 strategies over 3.6 held-out years. DISLOCATION is a small share
+  of bars, and the held-out half holds no crash. **This is the binding limit**: section 10
+  cannot show a scheme helping in a crash that is not in it. It also cannot show it NOT
+  helping. 10a covers crashes for (b) only, in-sample.
+- **Uncounted trials:** 7 schemes, 5 lags and 200 placebo draws, all listed. 10a was run
+  after seeing section 10 and is marked E.
+- **Cost differences:** class side costs are charged on every change in exposure. Crypto's
+  80 bps/side is above L1's break-even, so any continuous scheme for crypto is
+  cost-dominated.
+- **A settled ruling it re-opens:**
+  - **Recommendation A does not re-open R-RGM-1.** The ruling's own activation clause ("waits
+    on a scored detector") is not met, because the detector is scored as a classifier and
+    measured NEGATIVE as a sizing signal.
+  - Keeping m = 1 holds the exposure obligation dormant under the ruling's own condition.
+  - Option C (inverse-vol) READS "regime volatility" as instrument volatility. That is an
+    interpretation for Hussain, stated as one.
+- **An existing module it duplicates:**
+  - `testing/evidence_sizing.py` sizes on EVIDENCE (the 2x-Kelly bound), a different axis.
+  - `runtime/regime_exit.py` is reused, not re-implemented.
+  - Whether a vol-targeting module exists is to be checked with `capability_inventory` at
+    build time, if C is chosen.
+
+**Agreement:**
+- Where the three legs agree: our own held-out data and the A literature both say regime-label
+  tiers do not earn their cost. Late labels cut size into rebounds (L7, and this note's
+  lateness and placebo results).
+- Where they disagree: the ruling's three-tier language assumes a label is a good sizing key,
+  and both the data and the literature contradict it.
+- Where they partly agree: inverse-vol de-risking is the one scheme with A support for long
+  equity. On our data it is directionally right but below the bar on the held-out half; it is
+  strong on MCK and three others over full history (E only) and useless for PSO.
+
+## 12. THE ASK (one ruling, R-CL04-1)
+
+**Recommendation A — no multipliers yet: 1.0 / 1.0 / 1.0. Shadow-record the candidates and
+re-ask on forward evidence.** Basis: section 10's pre-registered decision rule, failed by every
+scheme; the placebo and lateness results; the A sources L2, L3, L4 and L7.
+- The detector keeps recording.
+- The tester records, beside each held strategy's paper P&L, what (c1) and (b) WOULD have
+  sized. That record is CL-719's own lateness check on forward P&L, before any wiring.
+- Re-ask once one of these holds:
+  - the shadow record holds 2 dislocation episodes; or
+  - experiments E1 to E4 (below) report.
+
+**Option B — the ruling read literally: 1.0 / 0.755 / 0.547** (RISK_ON / RISK_OFF / DISLOCATION).
+- Derived from data: the pooled median daily vol of the book's instruments, estimation half.
+- Held-out: book CAGR 24.0 → 18.7 %, max DD unchanged (-9.58 %).
+- Worse than its matched constant, and beats only 14 % of placebo draws.
+
+**Option C — de-risk-only inverse volatility, per instrument, cap 1, equities and ETFs only.**
+- Not crypto: L12, and 80 bps/side against L1's break-even.
+- Parameters: RiskMetrics EWMA λ 0.94; σ* = the instrument's median EWMA vol.
+- Held-out book: max DD -9.58 → -8.79 %, CAGR 24.0 → 18.9 %, below its matched constant.
+- Full history (E): MCK -58.95 → -47.62 %, PSO -51.63 → -48.90 %.
+
+**PROVENANCE OF EVERY FIGURE ABOVE:** derived from data (section 10, the record named), except
+λ 0.94 (primary source: RiskMetrics) and cap 1 (the ruling's "normal in calm" and L1).
+
+**Pre-registerable experiments (E), in the order they matter:**
+- E1: fit the fragility monitor for DISLOCATION. Today (d) is inert exactly where L7 puts the
+  crashes.
+- E2: a persistence-penalised label (L9's jump model) against the current classifier, on the
+  lag and placebo tests of section 6.
+- E3: the rebound test. Returns in the 20 bars after a DISLOCATION label clears, cut versus
+  held.
+- E4: (b) with a dead band and with a downside-vol estimator (L6, Wang & Yan), cost
+  break-even per class.
+
+**Found on the way, routed separately:**
+- **Cross-asset loop stalled at bar 2026-11-12.** It has taken no 2026-11-13 bar as of
+  2026-11-16 11:13Z, while its process lives.
+- **Monitor live basis.** RISK_ON_TREND's live fragility is BASE_RATE on every call, while the
+  2026-10-07 re-measure fitted RISK_ON (AUC 0.699) and could not fit RISK_OFF. The live fit is
+  the reverse.
+
+## 13. After the ruling: R-CL04-1 RULED A (2026-11-16)
+
+Hussain ruled option A, in the ledger note under addendum 1222 by amos-assistant. The
+multipliers stay 1.0 / 1.0 / 1.0. Two things follow:
+- the candidates are shadow-recorded beside each held strategy's forward paper P&L;
+- the question is re-asked after 2 dislocation episodes, or when E1 to E4 report.
+
+Both the shadow record and E1 sit with A5 under F11. E1 is tied to CL-725's missing refit
+route. Everything below was written and committed BEFORE any run of E1 to E4.
+
+### 13.1 The shadow record (design, before the build)
+
+- **Store:** `data/tester/regime_sizing_shadow.jsonl`. It is written by the tester cycle, in
+  SHADOW: guarded like `proxy_fidelity`, it never breaks the cycle, and nothing reads it to
+  decide.
+- **Row:** one per (strategy, forward bar), appended once.
+- **The two candidates, frozen:**
+  - (c1) tiers 1.0 / 0.755 / 0.547, keyed on the newest regime call dated at or before the
+    previous bar;
+  - (b) inverse volatility, cap 1: `min(1, σ*/σ̂)`. σ̂ is the RiskMetrics EWMA (λ 0.94) of
+    the instrument's adjusted returns through the previous bar. σ* is that instrument's
+    median EWMA vol over its series through the strategy's ADMISSION date, so it is fixed
+    and never looks forward.
+- **Shadow return:** m_prev × the paper's own daily return. This is the T1 equity ratio, net
+  of the paper's own costs. On top of that, a change of multiplier while held pays
+  |Δm| × the class side cost.
+- **Approximation, stated:** scaling the net paper return also scales the paper's own entry
+  and exit cost. That holds to first order and is named on every row's basis.
+- **Each row also carries:**
+  - the label's own `as_of_bar`, so lateness can be read;
+  - whether the label came from a live call or the historical sweep;
+  - the DISLOCATION episode count to date: maximal runs of consecutive DISLOCATION live
+    calls. That count is the re-ask trigger, 2.
+- **The lateness check (CL-719):**
+  - `lateness_summary` reads the store per strategy and for the book: cumulative paper
+    return against each shadow, the max drawdown of each, and the shadow-minus-paper return
+    over the 20 bars after each DISLOCATION episode ends.
+  - It is written into the cycle row and decides nothing.
+
+### 13.2 E1 — can the decay monitor be fitted for DISLOCATION? (pre-registered)
+
+- **Data:** the record's PANEL-I1 historical sweep calls with PANEL-I1 covariates
+  (`cross_asset_panel.json`), plus the PANEL-I2 sweep with its own panel. These are two
+  worlds, each fitted and scored separately; they are never pooled, because they are two
+  definitions.
+- **Fit and score:** `regime_exit.fit` on the first 60 % of each world's bars by calendar,
+  scored on the last 40 %. The labels come from `regime_exit.observations` (horizon 5).
+- **Measure:** the per-state AUC on the test part, with a bootstrap 95 % interval (2,000
+  resamples, seed 20261116). Also n_test and n_ends.
+- **PASS for DISLOCATION in a world:** the fit is not refused (n ≥ 200 and minority ≥ the
+  module floor), n_test ≥ 100, and the lower 95 % bound of the AUC is above 0.55.
+- **Controls:**
+  - RED plant: covariates shuffled among the test rows, which must read near 0.5.
+  - Second fit: 40/60 instead of 60/40, reported beside the first, never chosen between.
+- **What follows:**
+  - PASS in either world: CL-725's refit route has a state worth fitting, and (d) can be
+    simulated on DISLOCATION.
+  - FAIL in both: DISLOCATION stays at the base rate by evidence, and (d) is retired for
+    that state.
+
+### 13.3 E2 — a persistence-penalised label (pre-registered; not run today)
+
+- **Method:** a penalised relabelling of the declared sequence, in the jump-model form of
+  Shu, Yu & Mulvey 2024. A switch costs λ, and λ is fitted on the ESTIMATION half by
+  validation Calmar of the c1 tiers.
+- **Comparison:** against the raw labels, on section 6's held-out half, lag sweep and
+  placebo.
+- **PASS:** c1 on the penalised labels beats its exposure-matched constant AND 95 % of
+  placebo draws.
+
+### 13.4 E3 — the rebound test (pre-registered; not run today)
+
+- **Data:** over all sweep and live calls.
+- **Method:** for each DISLOCATION episode (a maximal run, of at least 1 bar), compare the
+  book's equal-weight paper return over the 20 bars after the episode ends: held at 1.0
+  against cut at c1's 0.547 for those bars.
+- **Reported:** the mean, and a sign test over episodes. **The test asks whether a cut
+  that lingers past a crisis label costs the rebound** (Daniel & Moskowitz 2016).
+
+### 13.5 E4 — inverse volatility with a dead band, and on downside vol (pre-registered; not run today)
+
+- **Variants:** (b) changed only when the target multiplier moves by more than a band in
+  {0.05, 0.10, 0.20}, and (b) on downside semivariance (Wang & Yan 2021).
+- **Data:** section 6's held-out half and mechanics.
+- **Measure:** per class, the cost break-even in bps per unit traded, against the
+  registry's class side cost.
+- **PASS:** a variant clears section 6's four clauses.
+
+### 13.6 E1 result (run after 13.2 was committed in caaa1408)
+
+Record: `artifacts/mc_cl725_e1/run_20261116.json`. Script: `scripts/mc_cl725_e1_dislocation_fit.py`.
+
+**FAIL in both worlds, as pre-registered.** In each world's historical sweep, DISLOCATION holds:
+- 6 to 9 bars in the 60 % fit share, and 7 to 9 in the 40 % share;
+- 11 to 16 bars in the test share.
+
+That is far under `regime_exit`'s fit floor of 200 and E1's n_test of 100. The fit refuses it in every run, so no AUC exists to read.
+
+**Consequence:**
+- DISLOCATION stays at its base rate, BY EVIDENCE. Candidate (d) is retired for that state.
+- More history is the only route. Each world carries about 20-29 DISLOCATION bars since 2021, so the floor is years away at this rate.
+
+**Found beside it, for CL-725:** at the pre-registered 60/40 split, RISK_ON_TREND IS fitted in both worlds.
+
+| world | AUC | 95 % interval | n_test | shuffled plant |
+|---|---|---|---|---|
+| PANEL-I1 | 0.670 | 0.610-0.732 | 309 | 0.461 |
+| PANEL-I2 | 0.699 | 0.635-0.760 | 307 | 0.482 |
+
+At 40/60 the fit share has 165-166 RISK_ON bars and is refused. That is the state the live loop is stuck in, because its share is pinned at 2023-07-28.
+
+RISK_OFF_TREND fits in all four runs, with AUC 0.70-0.79 and every lower bound ≥ 0.63.
+
+**So CL-725's refit route would gain a real model for the calm state, and none for the crisis state.**
+
+### 13.7 E2, E3 and E4 results (run after the script was committed in daa92572)
+
+- **Record:** `artifacts/mc_cl04_e2_e4/run_20261116.json` (sha1 93332a10).
+- **Script:** `scripts/mc_cl04_e2_e4.py`. Its docstring states, before the run, the implementation choices sections 13.3 to 13.5 left open.
+- **Held book:** 13 strategies, none skipped.
+- **Labels:** 1,756 bars, 2019-11-18 to 2026-11-12.
+
+**E2 FAILS** (persistence-penalised labels).
+- λ was chosen on the estimation half at 0.25, from the a priori grid. Estimation Calmar of c1 by λ: 0 → 1.174, 0.25 → 1.210, 0.5 → 1.167, 1 → 1.142, 2 → 1.193, 4 → 1.198, 8 → 1.005.
+- GREEN: λ = 0 reproduces the raw argmax exactly, and c1 on raw labels reads 1.951 held-out, section 10's 1.952 to rounding.
+- Held-out switches fall from 107 (raw) to 75 (penalised).
+
+| held-out book | CAGR % | max DD % | Calmar |
+|---|---|---|---|
+| NONE | 24.01 | -9.58 | 2.508 |
+| c1, raw labels | 18.69 | -9.58 | 1.951 |
+| c1, penalised | 18.92 | -8.67 | 2.182 |
+| exposure-matched constant (0.908) | 21.64 | -8.73 | 2.480 |
+
+- c1 on the penalised labels is below its exposure-matched constant and beats only 34 % of 200 placebo draws. Both PASS clauses fail.
+- In the lag sweep, Calmar raw → penalised reads L0 1.95 → 2.18, L1 2.20 → 2.25, L3 2.14 → 2.11, L5 2.24 → 2.31, L10 2.30 → 2.51. LATER labels do no worse, and mostly better. That is section 10's finding again: the tiers' timing carries no value on this book.
+
+**E3: the cut costs the rebound. It is significant over all episodes, but most of it is the book's drift.**
+- Over 27 DISLOCATION episodes, holding at 1.0 for the 20 bars after an episode beat lingering at 0.547 in 24 of them. Mean +1.09 pts, median +0.98 pts, exact two-sided sign test p < 0.0001.
+- Grade E, beside it and deciding nothing:
+  - The PANEL-I2 era alone (from 2021-07-22): 8 of 10 episodes, mean +0.68 pts, p 0.11.
+  - Unconditional control, not pre-registered: the same comparison on every fifth bar's 20-bar window (349 windows) gives mean +0.79 pts, positive in 63 %.
+- So a cut always forgoes the long book's drift. After a crisis label it forgoes somewhat more, and more reliably: 89 % of windows against 63 %.
+- Read with Daniel & Moskowitz (2016): a crisis cut that lingers pays for it. That counts AGAINST c1's DISLOCATION tier, not for it.
+
+**E4 FAILS, every variant.** These are inverse vol with a dead band of 0.05, 0.10 or 0.20, and on downside vol.
+
+| variant | CAGR % | max DD % | Calmar | matched | DD −20 %? | Calmar ≥ matched? |
+|---|---|---|---|---|---|---|
+| (b) | 18.86 | -8.79 | 2.145 | 2.479 | no | no |
+| band 0.05 | 18.52 | -8.62 | 2.149 | 2.474 | no | no |
+| band 0.10 | 18.39 | -8.10 | 2.270 | 2.467 | no | no |
+| band 0.20 | 17.60 | -7.74 | 2.275 | 2.451 | no | no |
+| downside | 20.33 | -9.34 | 2.177 | 2.480 | no | no |
+
+- The break-even is not a cost question. On equities the variants LOSE gross return before any cost: the summed daily return falls by 1.70 to 3.01 against NONE.
+- So no break-even bps exists where they add turnover: (b) −1,320, downside −520 per unit traded. The banded variants trade LESS than NONE, which leaves their break-even undefined.
+- The registry's side costs are 5.51 bps (equity) and 6.2 bps (fx). They are not what fails.
+
+**What follows for R-CL04-1.**
+- All four experiments have now reported. E1 retired (d) for DISLOCATION, and E2 to E4 each fail as pre-registered.
+- Nothing here supports moving off option A. The evidence points the same way as section 10: on this held book, regime tiers and inverse vol buy less drawdown than holding less at a constant, and a lingering crisis cut pays for the rebound.
+- **The recommendation stays A**, and the re-ask is answered on the record.
+- The shadow record keeps running. The second trigger, 2 live DISLOCATION episodes, stands.
+
+*Dated addition, 2026-11-18 (session A6, F74 / CL-322; a restatement, not new research):* this note grades
+its sources in a table whose grade sits in a later column, and `tools/r24_conformance.py` reads a grade only in a
+table's FIRST column. The rows below copy this note's OWN grades, unchanged, each citing the line it restates.
+No source is added and none is regraded.
+
+| Grade | Source, as graded in this note |
+|---|---|
+| A | Daniel & Moskowitz 2016, JFE (PRIMARY) (line 218) |
+| A | Barroso & Santa-Clara 2015, JFE (SECONDARY, unverified numbers) (line 219) |

@@ -1,0 +1,56 @@
+{
+ "agent_role": "blind_reader",
+ "cases": [
+  {
+   "case": "CL-506",
+   "commit": "dbb7c0685dd09ecaf91d72c67f16f7f0a96b7c07",
+   "cost_usd": 0.8007404000000002,
+   "detail": {
+    "agree": false,
+    "locus_match": false,
+    "read": {
+     "gap": "The CL-491 digest and `cost_registration_needs` in the alerts loop (`rules.py` lines 340 and 679) import `adaptive_apex.research.cell_cost` only to read the registration-needs file, which drags the whole research and cost-derivation tree into the standing loops' import closure; there is no lightweight reader for that file that the alerts consumer could import instead.",
+     "klass": "K00:import-bloat",
+     "locus": "adaptive_apex/alerts/rules.py"
+    },
+    "why": "LOCUS is not the fix's file"
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "KLASS: K00:import-bloat\nLOCUS: adaptive_apex/alerts/rules.py\nGAP: The CL-491 digest and `cost_registration_needs` in the alerts loop (`rules.py` lines 340 and 679) import `adaptive_apex.research.cell_cost` only to read the registration-needs file, which drags the whole research and cost-derivation tree into the standing loops' import closure; there is no lightweight reader for that file that the alerts consumer could import instead.",
+   "returncode": 0,
+   "session_id": "350bd3cf-29c7-4eb1-9d06-463012fe700f"
+  },
+  {
+   "case": "CL-600",
+   "commit": "929e33d6c6a715fca41a7b7f9775a3165378c6ab",
+   "cost_usd": 0.8647452000000002,
+   "detail": {
+    "agree": false,
+    "locus_match": true,
+    "read": {
+     "gap": "Since CL-592 (f), `verify(..., run_tests=False)` also runs T's static half, which calls `files_at_head` over every selected test and then starts one `git show HEAD:` subprocess for each test file that differs. The board-wide read-only caller `real_record` only reads `passed` and `missing`, and nothing lets it skip that static half or turn the per-file git calls into one batched call.",
+     "klass": "K00:cost",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": true,
+   "reply": "KLASS: K00:cost\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: Since CL-592 (f), `verify(..., run_tests=False)` also runs T's static half, which calls `files_at_head` over every selected test and then starts one `git show HEAD:` subprocess for each test file that differs. The board-wide read-only caller `real_record` only reads `passed` and `missing`, and nothing lets it skip that static half or turn the per-file git calls into one batched call.",
+   "returncode": 0,
+   "session_id": "fff1e3c0-9c9e-4545-89c6-6d163395ad25"
+  }
+ ],
+ "cost_usd": 1.665486,
+ "model_ids": [
+  "claude-opus-5-5"
+ ],
+ "model_requested": "opus",
+ "on": "2026-11-10",
+ "replay_id": "RP-BLIND-1"
+}

@@ -1,0 +1,73 @@
+{
+ "group": "stage_F",
+ "count": 4,
+ "questions": [
+  {
+   "id": "CQ-F01",
+   "source": "Part 1",
+   "family": "F Regime",
+   "text": "For each decision, what regime label, classifier version, confidence and as-of inputs were used (predicted vs later ex-post label kept separate)?",
+   "required_answer_form": "Label + version + timestamps",
+   "trigger": "CONDITIONAL_TRADING",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T05 Regime",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-F02",
+   "source": "Part 1",
+   "family": "F Regime",
+   "text": "What exact predicate, threshold and fallback govern UNKNOWN/NO_REGIME states, and which decisions did it reject?",
+   "required_answer_form": "file:function:line + value + rejected decision IDs",
+   "trigger": "CONDITIONAL_TRADING",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T05 Regime",
+   "related_lf": null
+  },
+  {
+   "id": "CQ-F03",
+   "source": "Part 1",
+   "family": "F Regime",
+   "text": "Does the regime gate improve net out-of-sample decisions versus the same regime-blind/ablated strategy, or does it create false holds?",
+   "required_answer_form": "BETTER/WORSE/EQUAL/INSUFFICIENT after full costs",
+   "trigger": "CONDITIONAL_TRADING",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T05 Regime",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Under which market conditions should it work?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-F04",
+   "source": "Part 1",
+   "family": "F Regime",
+   "text": "What is the regime-transition detection delay and the first decision applying the updated state?",
+   "required_answer_form": "Delay + decision ID",
+   "trigger": "CONDITIONAL_TRADING",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T05 Regime",
+   "related_lf": null
+  }
+ ]
+}

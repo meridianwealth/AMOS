@@ -1,0 +1,93 @@
+{
+ "id": "LF17",
+ "name": "Market microstructure, event calendars & sentiment",
+ "lens": "Trading — information sources",
+ "state": "DORMANT",
+ "why": "Not available yet (no event or sentiment data). Kept prepared so it fires when data arrives or when gap/event losses appear.",
+ "prerequisite": "Event calendar and sentiment data (not available).",
+ "trigger": "Fires when (a) losses cluster around scheduled events or gaps, or (b) such data becomes available — then alerts the human with expected benefit vs cost.",
+ "criteria_moved": [
+  "S1-3"
+ ],
+ "expected_answer": "Event-proximity P&L analysis; expected value of data vs cost.",
+ "acceptance_check": "Event filter must improve net results out of sample before data is purchased.",
+ "stop_rule": "Stop if the analysis shows no material clustering.",
+ "spawns_toward": "LF09 slippage, LF02 exit timing, LF08 gap risk.",
+ "questions": [
+  {
+   "id": "LF17.01",
+   "role": "Seed (open)",
+   "text": "How much of our P&L variance occurs around scheduled events and session boundaries, and would knowing them in advance change decisions?"
+  },
+  {
+   "id": "LF17.02",
+   "role": "Alternate framing",
+   "text": "Are our worst trades clustered around news, data releases or opens?"
+  },
+  {
+   "id": "LF17.03",
+   "role": "Alternate framing",
+   "text": "What would we do differently if we knew tomorrow's event calendar?"
+  },
+  {
+   "id": "LF17.04",
+   "role": "Probe (open)",
+   "text": "Which instruments in the universe are most event-sensitive?"
+  },
+  {
+   "id": "LF17.05",
+   "role": "Probe (open)",
+   "text": "Could a free or cheap calendar provide most of the value?"
+  },
+  {
+   "id": "LF17.06",
+   "role": "Probe (open)",
+   "text": "Would sentiment data add independent information or duplicate price?"
+  },
+  {
+   "id": "LF17.07",
+   "role": "Probe (open)",
+   "text": "Which sentiment or alternative data sources exist that are point-in-time and affordable?"
+  },
+  {
+   "id": "LF17.08",
+   "role": "Probe (open)",
+   "text": "Would sentiment add information that price and volume do not already carry?"
+  },
+  {
+   "id": "LF17.09",
+   "role": "Probe (open)",
+   "text": "Which news or social sources would give information before price reacts, and can they be stored point-in-time?"
+  },
+  {
+   "id": "LF17.10",
+   "role": "Probe (open)",
+   "text": "Would positioning data (COT, fund flows) explain any of our losing periods?"
+  },
+  {
+   "id": "LF17.11",
+   "role": "Probe (open)",
+   "text": "What is the cheapest experiment that would show whether sentiment adds value net of its cost?"
+  },
+  {
+   "id": "LF17.12",
+   "role": "Probe (open)",
+   "text": "If sentiment data arrived tomorrow, which strategy family would test it first, and against what baseline?"
+  },
+  {
+   "id": "LF17.13",
+   "role": "Probe (open)",
+   "text": "How would we stop sentiment data introducing look-ahead or survivorship bias?"
+  },
+  {
+   "id": "LF17.14",
+   "role": "Probe (open)",
+   "text": "Which alternative datasets (search trends, macro-surprise indices, positioning, on-chain) fit our universe and holding period, and which would duplicate what price already tells us?"
+  },
+  {
+   "id": "LF17.15",
+   "role": "Double-down (converge)",
+   "text": "Tag historical trades with event/session proximity; measure P&L and slippage difference; estimate value of an event filter before buying data."
+  }
+ ]
+}

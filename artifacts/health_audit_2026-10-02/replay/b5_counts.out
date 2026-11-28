@@ -1,0 +1,14 @@
+pool: held-out batch registrations BG-S-BG-*: 5595  resolved: 5568
+judged rows on file (passes+failures): 5145
+registered in the pool, NO judged row on file: 450
+   by registration date: {'2026-08-28': 91, '2026-08-29': 11, '2026-08-30': 323, '2026-09-11': 1, '2026-09-18': 7, '2026-09-19': 1, '2026-09-20': 1, '2026-09-21': 1, '2026-09-22': 3, '2026-09-24': 2, '2026-09-25': 2, '2026-09-28': 2, '2026-09-30': 2, '2026-10-01': 2, '2026-10-02': 1}
+   of those, never RESOLVED in the pool either: 27 ['BG-S-BG-0019', 'BG-S-BG-0042', 'BG-S-BG-9149', 'BG-S-BG-11372', 'BG-S-BG-11407', 'BG-S-BG-11451']
+   resolved-without-file-row summary shape: 323 | FAILED; SPA p=N (f); gN=N; final no
+   resolved-without-file-row summary shape: 99 | FAILED; SPA p=N (p); gN=N; final no
+   resolved-without-file-row summary shape: 1 | FAILED; SPA p=N (f); gN=NeN; final no
+   newest example: {"event": "REGISTERED", "trial_id": "BG-S-BG-9149", "date": "2026-09-11 15:00", "trial_type": "held-out batch", "strategy_id": null, "family": null, "instrument_bar_size": null, "regime_label": null, "cluster_id": null, "held_out_batch_id": "BG-S-BG-9149", "result_summary": null, "basis": "backgroun
+judged rows on file with NO pool batch registration: 0 []
+first bg_failures row: S-BG-1088 2026-09-01
+progress judged outcomes: {'judged: FAILED': 5532, 'judged: PASSED FINAL PASS': 22, 'judged: PASSED': 13, 'judged: CANNOT_EVALUATE': 1} total 5568
+1h sidecars by (vendor, suffix): {'eodhd-intraday|US': 431, 'binance-public-klines|CC': 269, 'eodhd-intraday|FOREX': 152, 'eodhd-intraday|TO': 24, 'eodhd-intraday|HK': 21, 'eodhd-intraday|SW': 12, 'eodhd-intraday|KO': 11, 'eodhd-intraday|AU': 10}
+15m sidecars by (vendor, suffix): {'eodhd-intraday|US': 431, 'binance-public-klines|CC': 269, 'eodhd-intraday|FOREX': 153, 'eodhd-intraday|TO': 24, 'eodhd-intraday|HK': 21, 'eodhd-intraday|SW': 12, 'eodhd-intraday|KO': 11, 'eodhd-intraday|AU': 10}

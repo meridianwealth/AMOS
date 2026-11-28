@@ -1,0 +1,62 @@
+{
+ "source": "kraken_ohlc",
+ "polls": 1000,
+ "errors": [
+  {
+   "at": "2026-11-11T00:10:00.889119+00:00",
+   "error": "KeyError('result')"
+  }
+ ],
+ "every_s": 2.0,
+ "minutes": 35.0,
+ "first_poll": "2026-11-10T23:54:29.525016+00:00",
+ "last_poll": "2026-11-11T00:29:27.922995+00:00",
+ "observed_lags_s": [
+  2.251707,
+  1.53756,
+  1.062891,
+  0.720617,
+  2.319904,
+  2.066856,
+  1.838311,
+  1.786216,
+  1.247292,
+  0.77234,
+  0.374144,
+  2.402351,
+  2.100878,
+  1.772191,
+  1.365292,
+  2.945803,
+  2.287856,
+  1.611998,
+  0.964419,
+  2.399702,
+  1.829845,
+  1.220324,
+  0.697169,
+  0.409929,
+  2.206156,
+  3.604212,
+  2.243465,
+  0.579935,
+  2.902745,
+  1.466579,
+  2.748259,
+  1.762827,
+  3.263917,
+  3.647551,
+  3.211398
+ ],
+ "summary": {
+  "kraken_ohlc": {
+   "source": "kraken_ohlc",
+   "state": "MEASURED",
+   "n": 35,
+   "p90_upper_s": 3.647551,
+   "p50_s": 1.829845,
+   "resolution_s": 4.089747,
+   "basis": "95% upper bound on the p90 of 35 observed close-to-first-sight lags; each read at the poll after the bar appeared (resolution 4 s), so never below the true lag"
+  }
+ }
+}

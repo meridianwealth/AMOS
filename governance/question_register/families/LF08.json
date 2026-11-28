@@ -1,0 +1,64 @@
+{
+ "id": "LF08",
+ "name": "Position sizing, risk & system kill switch",
+ "lens": "Trading — risk",
+ "state": "ACTIVE",
+ "why": "Sizing determines whether an edge compounds or ruins. A system-level halt protects the mission when several things go wrong at once.",
+ "prerequisite": "Risk limits (partially exist); system-level halt (not confirmed).",
+ "trigger": "Before any capital or scale change; after any drawdown breach; monthly.",
+ "criteria_moved": [
+  "S1-6",
+  "S1-3"
+ ],
+ "expected_answer": "Sizing rule and test, stress results, limit hierarchy, halt conditions and a recorded halt test.",
+ "acceptance_check": "Planted breach must trigger the halt within a defined time; sizing alternatives compared out of sample.",
+ "stop_rule": "Stop when limits and halt are written, tested and owned.",
+ "spawns_toward": "LF04 correlation, LF09 execution, LF13 autonomy, LF16 Stage-2 scaling.",
+ "questions": [
+  {
+   "id": "LF08.01",
+   "role": "Seed (open)",
+   "text": "What is the worst realistic week for the whole system, and what would stop it becoming the worst month?"
+  },
+  {
+   "id": "LF08.02",
+   "role": "Alternate framing",
+   "text": "If every open position gapped against us at the open, what would we lose and what would happen next?"
+  },
+  {
+   "id": "LF08.03",
+   "role": "Alternate framing",
+   "text": "Which risk do we not measure because we have never been hurt by it?"
+  },
+  {
+   "id": "LF08.04",
+   "role": "Probe (open)",
+   "text": "How is position size set — fixed, volatility-scaled, conviction-scaled — and was it tested against alternatives?"
+  },
+  {
+   "id": "LF08.05",
+   "role": "Probe (open)",
+   "text": "What are the per-trade, per-strategy, per-day and system drawdown limits, and who can override them?"
+  },
+  {
+   "id": "LF08.06",
+   "role": "Probe (open)",
+   "text": "How are overnight, weekend and event gaps handled?"
+  },
+  {
+   "id": "LF08.07",
+   "role": "Probe (open)",
+   "text": "What is the probability of ruin at current sizing on current evidence?"
+  },
+  {
+   "id": "LF08.08",
+   "role": "Probe (open)",
+   "text": "Does a halt close positions, stop new ones, or both — and how is restart authorised?"
+  },
+  {
+   "id": "LF08.09",
+   "role": "Double-down (converge)",
+   "text": "Stress test the full book (gap, correlation-to-one, liquidity drought, broker outage); define system-level max loss and halt conditions; test that the halt actually fires."
+  }
+ ]
+}

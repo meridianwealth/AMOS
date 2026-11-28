@@ -1,0 +1,63 @@
+{
+ "id": "LF13",
+ "name": "Key-person risk & autonomy boundary",
+ "lens": "Organism — human in the loop",
+ "state": "PRE-FIRE",
+ "why": "You are the sole developer and the sole authority. Every approval wait and every absence stops progress. Clear autonomy boundaries shorten time-to-milestone without raising risk.",
+ "prerequisite": "Authority map (partial); delegation rules (not defined).",
+ "trigger": "Now; whenever an approval wait exceeds a set time; before any absence.",
+ "criteria_moved": [
+  "S1-5"
+ ],
+ "expected_answer": "Decision-class table: approver, wait time, risk, proposed delegation tier.",
+ "acceptance_check": "Simulated absence: system continues within delegated limits and halts correctly outside them.",
+ "stop_rule": "Stop when delegation tiers are approved for the top decision classes by wait time.",
+ "spawns_toward": "LF08 halt rules, LF15 resilience, LF11 reliance instrument.",
+ "questions": [
+  {
+   "id": "LF13.01",
+   "role": "Seed (open)",
+   "text": "Which decisions currently wait for you that Apex could safely make alone — and which must never be delegated?"
+  },
+  {
+   "id": "LF13.02",
+   "role": "Alternate framing",
+   "text": "If you were unavailable for two weeks, what would stop, what would break, and what would carry on?"
+  },
+  {
+   "id": "LF13.03",
+   "role": "Alternate framing",
+   "text": "How much milestone time was lost last month waiting for a human decision?"
+  },
+  {
+   "id": "LF13.04",
+   "role": "Probe (open)",
+   "text": "Which approvals are reversible and low-risk enough to delegate?"
+  },
+  {
+   "id": "LF13.05",
+   "role": "Probe (open)",
+   "text": "What does Apex do now when no one answers?"
+  },
+  {
+   "id": "LF13.06",
+   "role": "Probe (open)",
+   "text": "Which knowledge exists only in your head and nowhere in the system?"
+  },
+  {
+   "id": "LF13.07",
+   "role": "Probe (open)",
+   "text": "How would someone else restart the system safely?"
+  },
+  {
+   "id": "LF13.08",
+   "role": "Double-down (converge)",
+   "text": "List every decision class, current approver, average wait and risk; propose a delegation tier per class with conditions and audit."
+  },
+  {
+   "id": "LF13.09",
+   "role": "Probe (open)",
+   "text": "Is any OPEN item in any live fault or open-items register owned by nobody? Count three ways: (a) an OPEN CL row in no cluster; (b) an OPEN non-CL item (CR-/HC-/GOV-/CP-/M14-) that no OPEN, clustered CL row carries; (c) an OPEN hand whose holding session no longer runs. For each, does a mechanism name it on the nightly without being asked?"
+  }
+ ]
+}

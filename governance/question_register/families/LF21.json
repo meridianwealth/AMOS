@@ -1,0 +1,64 @@
+{
+ "id": "LF21",
+ "name": "Live monitoring, alerting & decay detection",
+ "lens": "Trading — operations",
+ "state": "ACTIVE",
+ "why": "A strategy or data feed can degrade silently for weeks. Fast detection protects the evidence trail and stops bad trades consuming the sample.",
+ "prerequisite": "Health loop, alerts outbox (exist); per-strategy decay monitors (not confirmed).",
+ "trigger": "Weekly; after any alert storm or silence; when a strategy underperforms its expectation.",
+ "criteria_moved": [
+  "S1-2",
+  "S1-3"
+ ],
+ "expected_answer": "Monitor inventory, detection-time table for injected faults, alert precision and recall.",
+ "acceptance_check": "All injected silent failures detected within an agreed time; false-alert rate below an agreed level.",
+ "stop_rule": "Stop when every evidence-producing path has a monitor with a tested detection time.",
+ "spawns_toward": "LF03 lifecycle, LF15 resilience, LF05 lost evidence.",
+ "questions": [
+  {
+   "id": "LF21.01",
+   "role": "Seed (open)",
+   "text": "What could be going wrong right now that no alert would tell us about?"
+  },
+  {
+   "id": "LF21.02",
+   "role": "Alternate framing",
+   "text": "When did we last find a problem by accident rather than by an alert?"
+  },
+  {
+   "id": "LF21.03",
+   "role": "Alternate framing",
+   "text": "If a feed stopped updating, how long until someone noticed?"
+  },
+  {
+   "id": "LF21.04",
+   "role": "Probe (open)",
+   "text": "Which metrics are monitored per strategy, per feed and system-wide, and against what expected band?"
+  },
+  {
+   "id": "LF21.05",
+   "role": "Probe (open)",
+   "text": "How does the system distinguish decay from normal variance?"
+  },
+  {
+   "id": "LF21.06",
+   "role": "Probe (open)",
+   "text": "Are alerts actionable, owned and closed — or ignored?"
+  },
+  {
+   "id": "LF21.07",
+   "role": "Probe (open)",
+   "text": "Does a missing signal or a silent day raise an alert (\"expected event did not happen\")?"
+  },
+  {
+   "id": "LF21.08",
+   "role": "Probe (open)",
+   "text": "How much evidence is lost between a failure starting and being fixed?"
+  },
+  {
+   "id": "LF21.09",
+   "role": "Double-down (converge)",
+   "text": "Inject 5 silent failures (stale feed, frozen strategy, stuck order, clock drift, missing fills) and measure detection time and false-alert rate."
+  }
+ ]
+}

@@ -1,0 +1,356 @@
+{
+ "I5": {
+  "below_declared": true,
+  "cover": 1.0,
+  "green": true,
+  "pairs": 47,
+  "se": 0.031790537866987094
+ },
+ "failed": [],
+ "green": true,
+ "plant": null,
+ "seeds": [
+  131,
+  521,
+  1063,
+  20261110
+ ],
+ "worlds": {
+  "1063/0": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 1075.5071644575241,
+    "n": 2495,
+    "p90_hourly": 942.169023,
+    "p90_sched": 550.338216
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "1063/1": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 883.2467127037897,
+    "n": 2760,
+    "p90_hourly": 3350.069322,
+    "p90_sched": 435.74983
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "1063/2": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 1122.0777630865762,
+    "n": 1710,
+    "p90_hourly": 2708.078381,
+    "p90_sched": 506.177083
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "1063/3": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 410.550046685076,
+    "n": 3268,
+    "p90_hourly": 2245.462734,
+    "p90_sched": 180.827565
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "1063/4": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 749.4558544627546,
+    "n": 3405,
+    "p90_hourly": 571.401003,
+    "p90_sched": 404.582554
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "1063/5": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 902.0577327495645,
+    "n": 3129,
+    "p90_hourly": 3340.58415,
+    "p90_sched": 430.531297
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "131/0": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 442.2447937979235,
+    "n": 3799,
+    "p90_hourly": 750.924402,
+    "p90_sched": 198.242871
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "131/1": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 1099.445152248614,
+    "n": 3932,
+    "p90_hourly": 2560.685793,
+    "p90_sched": 530.268216
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "131/2": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 892.9196488363543,
+    "n": 2986,
+    "p90_hourly": 2167.307065,
+    "p90_sched": 420.065564
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "131/3": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 632.4400678411482,
+    "n": 2794,
+    "p90_hourly": 3390.088622,
+    "p90_sched": 290.609726
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "131/4": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 683.6453043082644,
+    "n": 1468,
+    "p90_hourly": 2776.945715,
+    "p90_sched": 310.441919
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "131/5": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 702.0935705871357,
+    "n": 4780,
+    "p90_hourly": 1558.61162,
+    "p90_sched": 212.937227
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "20261110/0": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 564.8457121620476,
+    "n": 3851,
+    "p90_hourly": 3577.629697,
+    "p90_sched": 276.7718
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "20261110/1": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 971.0879514077511,
+    "n": 4687,
+    "p90_hourly": 3003.84226,
+    "p90_sched": 480.643547
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "20261110/2": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 934.1031141375511,
+    "n": 3946,
+    "p90_hourly": 1928.090287,
+    "p90_sched": 332.708762
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "20261110/3": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 700.292047805621,
+    "n": 2318,
+    "p90_hourly": 2646.715072,
+    "p90_sched": 271.564752
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "20261110/4": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 551.9633286703091,
+    "n": 1896,
+    "p90_hourly": 3246.987809,
+    "p90_sched": 214.976541
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "20261110/5": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 375.85445474758905,
+    "n": 2572,
+    "p90_hourly": 1368.865122,
+    "p90_sched": 170.193452
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "521/0": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 1027.8632288458489,
+    "n": 3854,
+    "p90_hourly": 676.183824,
+    "p90_sched": 540.037168
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "521/1": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 680.9859915468334,
+    "n": 1383,
+    "p90_hourly": 2191.298166,
+    "p90_sched": 215.296142
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "521/2": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 548.7692091533896,
+    "n": 2445,
+    "p90_hourly": 829.698977,
+    "p90_sched": 266.048851
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "521/3": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 886.1422477773077,
+    "n": 3744,
+    "p90_hourly": 2989.799565,
+    "p90_sched": 391.974048
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "521/4": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 698.9774354401817,
+    "n": 3971,
+    "p90_hourly": 1740.389039,
+    "p90_sched": 315.016185
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  },
+  "521/5": {
+   "I1": true,
+   "I2": true,
+   "I2_detail": {
+    "cap": 602.5998378958138,
+    "n": 3157,
+    "p90_hourly": 1044.012575,
+    "p90_sched": 264.558067
+   },
+   "I3": true,
+   "I4": true,
+   "I6": true,
+   "I7": true
+  }
+ }
+}

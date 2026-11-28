@@ -1,0 +1,76 @@
+{
+ "logged_instance": {
+  "exact": true,
+  "heading_report": 0,
+  "mine": {
+   "626": [
+    19,
+    0
+   ]
+  },
+  "ok": true,
+  "travelling": {
+   "627": [
+    1,
+    0
+   ],
+   "630": [
+    2,
+    1
+   ]
+  }
+ },
+ "planted": null,
+ "planted_leg": {
+  "by_event": {
+   "CORRECTION": 613,
+   "FALSE_CLAIM": 93,
+   "MOVE": 286,
+   "NONE": 71,
+   "NOTE": 3048,
+   "PREAMBLE": 454,
+   "STRUCK_HEADING": 312
+  },
+  "errors": 0,
+  "false_claims_refused": 93,
+  "refusal_errors": 0,
+  "worlds": 1500
+ },
+ "real_leg": {
+  "disagreements_with_histogram": [
+   {
+    "commit": "05a29b9",
+    "f36": {
+     "581": 64
+    },
+    "histogram": {
+     "549": 65,
+     "555": 50,
+     "568": 63,
+     "569": 64,
+     "581": 64
+    }
+   },
+   {
+    "commit": "70ccc83",
+    "f36": {
+     "316": 9
+    },
+    "histogram": {}
+   },
+   {
+    "commit": "ee49e77",
+    "f36": {
+     "0": 52
+    },
+    "histogram": {
+     "0": 87
+    }
+   }
+  ],
+  "pairs": 610,
+  "pairs_with_in_block_text_and_no_new_heading": 206
+ },
+ "seed": 20261008,
+ "verdict": "GREEN"
+}

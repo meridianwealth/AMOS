@@ -1,0 +1,10 @@
+import sys, json, importlib.util, pathlib
+WT = pathlib.Path(sys.argv[1]); sys.path.insert(0, str(WT))
+spec = importlib.util.spec_from_file_location("g", WT / "scripts" / "mc_cl308_held_book_data.py"); g = importlib.util.module_from_spec(spec); spec.loader.exec_module(g)
+from adaptive_apex.research import held_book as hb, gate_authority
+reg = gate_authority.load(str(WT)); out = {}
+for sa in ("split", "drop_step"):
+    for qa in ("split", "drop"):
+        hb.SEAM_ACTION, hb.QUANT_ACTION = sa, qa
+        out[f"{sa}/{qa}"] = [g.run_seed(s, 300, None, reg)["kinds"] for s in (303, 404)]
+print(json.dumps(out))

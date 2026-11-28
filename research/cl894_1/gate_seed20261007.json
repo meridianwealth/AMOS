@@ -1,0 +1,87 @@
+{
+ "prereg": "826c3c68",
+ "plant": null,
+ "seeds": {
+  "20261007": {
+   "invariants": {
+    "J1": true,
+    "J2": true,
+    "J3": true,
+    "J4": true
+   },
+   "J5": {
+    "S_catches_regime": false,
+    "L_catches_regime": true,
+    "P_counts": "228 calls, 62 ledgers compared",
+    "L_counts": "228 calls, 62 ledgers compared",
+    "S_counts": "228 calls, 40 ledgers compared",
+    "E_counts": "228 calls, 42 ledgers compared"
+   },
+   "runs": [
+    {
+     "option": "P",
+     "args": [
+      "--all-plants"
+     ],
+     "rc": 0,
+     "i5_holds": true,
+     "baseline_identical": true,
+     "network_refused": false,
+     "counts": "228 calls, 62 ledgers compared",
+     "plants": {
+      "regime-drop-instrument": true,
+      "run-on-for-cell-run-on": true,
+      "drop-an-exit": true,
+      "reorder-cells": true,
+      "mutate-context": true,
+      "live-write": true,
+      "live-read": true
+     },
+     "last": "GREEN: the extraction is a no-op on 228 recorded calls and 62 ledgers; 7 of 7 plants RAN and were caught"
+    },
+    {
+     "option": "S",
+     "args": [
+      "--plant-regime-drop-instrument"
+     ],
+     "rc": 1,
+     "i5_holds": true,
+     "baseline_identical": true,
+     "network_refused": false,
+     "counts": "228 calls, 40 ledgers compared",
+     "plants": {
+      "regime-drop-instrument": false
+     },
+     "last": "RED: the extraction is a no-op on 228 recorded calls and 40 ledgers; 0 of 1 plants RAN and were caught"
+    },
+    {
+     "option": "E",
+     "args": [],
+     "rc": 1,
+     "i5_holds": false,
+     "baseline_identical": false,
+     "network_refused": true,
+     "counts": "228 calls, 42 ledgers compared",
+     "plants": {},
+     "last": "RED: the extraction is a no-op on 228 recorded calls and 42 ledgers; 0 of 0 plants RAN and were caught"
+    },
+    {
+     "option": "L",
+     "args": [
+      "--plant-regime-drop-instrument"
+     ],
+     "rc": 0,
+     "i5_holds": true,
+     "baseline_identical": true,
+     "network_refused": false,
+     "counts": "228 calls, 62 ledgers compared",
+     "plants": {
+      "regime-drop-instrument": true
+     },
+     "last": "GREEN: the extraction is a no-op on 228 recorded calls and 62 ledgers; 1 of 1 plants RAN and were caught"
+    }
+   ]
+  }
+ },
+ "verdict": "PASS"
+}

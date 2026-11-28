@@ -1,0 +1,16 @@
+{
+ "plant": null,
+ "rows": 3922,
+ "claims": 2262,
+ "door_only": 91,
+ "G1": true,
+ "G1_read": 91,
+ "G2_wrong": 0,
+ "G3_rows": 1,
+ "G3": true,
+ "blocked": 32,
+ "G4_grant_missed": [],
+ "G4_refuse_missed": [],
+ "G4": true,
+ "verdict": "GREEN"
+}

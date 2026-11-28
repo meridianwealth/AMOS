@@ -1,0 +1,81 @@
+{
+ "plant": null,
+ "seeds": [
+  20261014,
+  7
+ ],
+ "n_fuzz": 600,
+ "I1": {
+  "per_seed": {
+   "20261014": {
+    "states": 2500,
+    "stop_to_go": 0,
+    "go_to_stop": 417,
+    "raise_to_stop": 584,
+    "unchanged": 1499,
+    "new_raises": 0,
+    "examples": {
+     "stop_to_go": [],
+     "new_raises": []
+    }
+   },
+   "7": {
+    "states": 2500,
+    "stop_to_go": 0,
+    "go_to_stop": 429,
+    "raise_to_stop": 544,
+    "unchanged": 1527,
+    "new_raises": 0,
+    "examples": {
+     "stop_to_go": [],
+     "new_raises": []
+    }
+   }
+  },
+  "ok": true
+ },
+ "I2": {
+  "rows": 24,
+  "wrong": [],
+  "ok": true
+ },
+ "I3": {
+  "ok": true
+ },
+ "I4": {
+  "outcome": "PASS",
+  "legs": {
+   "fire": true,
+   "latch": true,
+   "refuse": true,
+   "release_record": true
+  },
+  "ok": true
+ },
+ "I5": {
+  "f4_1_passes_head": true,
+  "f4_1_refusal_head": "LIVE_DISABLED",
+  "drill_head": {
+   "outcome": "FAIL",
+   "legs": {
+    "fire": true,
+    "latch": true,
+    "refuse": false,
+    "release_record": false
+   }
+  },
+  "f4_1_passes_built": true,
+  "f4_1_refusal_built": "LIVE_DISABLED",
+  "drill_built": {
+   "outcome": "FAIL",
+   "legs": {
+    "fire": true,
+    "latch": true,
+    "refuse": true,
+    "release_record": false
+   }
+  },
+  "f4_1_passes_healthy": true,
+  "ok": true
+ }
+}

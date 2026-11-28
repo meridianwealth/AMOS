@@ -1,0 +1,33 @@
+{
+ "seed": 591592,
+ "plant": "legacy-reader",
+ "verdict": "RED",
+ "I1_SELECT_REACH": {
+  "ok": false,
+  "misses": 66,
+  "e.g.": [
+   "world 0: tools/tool_1.py reaches scripts/mc_g1.py, not selected",
+   "world 0: tools/tool_1.py reaches scripts/mc_g5.py, not selected",
+   "world 0: tools/tool_1.py reaches scripts/mc_g7.py, not selected"
+  ]
+ },
+ "I2_REUSE_SAFE": {
+  "ok": true,
+  "hidden_green": 0,
+  "false_base": 0,
+  "runs": 944,
+  "read": 736,
+  "read_share": 0.438
+ },
+ "I3_SHIPPED_TREE": {
+  "ok": false,
+  "why": [
+   "scripts/mc_f12_station.py not selected by scripts/run_specifications.py",
+   "scripts/mc_f102_averaged_trading.py not selected by scripts/run_specifications.py"
+  ]
+ },
+ "I4_FAIL_FAST": {
+  "ok": true,
+  "why": []
+ }
+}

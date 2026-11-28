@@ -1,0 +1,43 @@
+# AMOS — Strategy Testing Loop — AMENDMENT OVERLAY v4 (2026-09-03)
+# Merge into the on-disk amos_testing_loop_v3.yaml. Ratified: T-R19, T-R20, T-R21; T2+ resolutions;
+# authority gate re-pointed to Hussain's manual sign-off.
+
+anchor_stages_T1_paper:
+  exit_up: "T-R3 as ruled, no new rule: T0 parity streak unbroken; paper trade count within spec expectation; paper shortfall inside the F28 cost dial; 95% CI half-width <= 25% of the dial with n >= 30 fills (poolable per family x venue, T-R12). Returns-based promotion criteria are rejected (T-R11)."
+
+anchor_stages_T2_live_pilot:
+  sizing: "pilot notional per strategy = max(venue minimum, £25); concurrent pilots <= 40 inside the £1,000 cap; order = T2-gate clearance, slot score breaks ties; netted per instrument (T-R9)"
+  shortfall_label: "IMPACT-FREE — pilot size cannot move the book; impact measured at each ramp step (T-R6), never assumed from the pilot"
+
+anchor_post_test_outcomes:
+  shortfall_decomposition_pinned:
+    decision_price: "the paper twin's signal-bar close (what paper assumed)"
+    delay: "arrival mid − decision price"
+    explicit: "fees"
+    implicit: "fill − arrival mid"
+    opportunity: "unfilled qty x (period close − decision price)"
+    exchange_rate: "measured paper/live shortfall ratio replaces the provisional 0.5 (T-R8) the first time T-R3 precision is met on a family x venue"
+  bucket_fields: "T-R20 — per-instrument telemetry carries bucket id + membership version; bucket-level vindication events emitted (simplicity-gate outcomes, twin comparisons, decayed-member flags)"
+
+anchor_twins:
+  singles_twin:   # T-R19 — canonical: testing.singles_twin
+    what: "for multi-instrument strategies a second paper twin runs S(B) — the 1/N basket of single versions — on the same signals for life"
+    comparison: "paper twin of M vs singles paper twin (like-for-like); Ledoit–Wolf one-sided at alpha 0.05, applied at phase boundaries once matured per M-R1"
+    outcome: "if singles twin significantly better -> M demoted to its singles (composition change = research lane); between boundaries the twin only records"
+    note: "live-M vs paper-M remains T-R2's shortfall measurement and never feeds composition"
+
+anchor_deployment_scheduler:
+  multi_treatment:   # T-R21
+    footprint: "sum of members' capital + margin"
+    diversification: "D on the basket's downside correlation to the live book"
+    netting: "T-R9 across all members"
+    exclusivity: "a multi and any of its singles never both hold live slots on the same instrument"
+
+anchor_real_money_gate:
+  authority: "Hussain, manually, per instrument CLASS for the first real order in that class (blocking attribution); futures additionally per CONTRACT under R-CL-21's three conditions; transfers to an external authority on appointment without code change"
+  purification: "activates with the first live income; tracked per position (Sharia page)"
+
+anchor_rulings:
+  T-R19: {value: "singles twin + boundary Ledoit–Wolf composition test", basis: "same test as R-CL-28 applied forward; two-lane rule"}
+  T-R20: {value: "bucket fields and events on telemetry", basis: "documentation contract"}
+  T-R21: {value: "multi footprint, basket D, netting, exclusivity", basis: "T-R9; no double exposure"}

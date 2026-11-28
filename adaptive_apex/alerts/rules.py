@@ -1,0 +1,1297 @@
+"""The four tiers, read from the source records — NO new statistics (CL-89 component 2).
+
+Every candidate here is a condition some OTHER module already decided and wrote:
+the kill switch's own file, the live lifecycle's own state, the daemon manager's
+own table, the work orders the health estate filed, the fix-class-I tasks the
+owner-task projection already derives, the T2 status the tester wrote, the drift
+verdicts the venue-fee loop computed, the freshness readings, the ledger's own
+RULINGS line. This module attaches a TIER and a DEDUP KEY (the source's own id)
+and nothing else. Where a source cannot be read, that is returned as a named
+diagnostic, never as "nothing is wrong".
+
+Tiers (addendum 536, rulings resolved 2026-10-03):
+  P0 PAGE    kill switch tripped; a live entry stuck past its timeout; a managed
+             daemon not running (the caller passes liveness, measured by the
+             manager's own pid files); Tier-3 circuit breaker — NO persisted record
+             exists for it today (risk_switches.evaluate_circuit_breaker returns a
+             state and writes nothing), so it is listed in DIAGNOSTICS as
+             unobservable, not silently absent. A ZERO-TOLERANCE raw RED on the
+             nightly report (F201 / I59 P3, added 2026-11-19 — R-CL114-2
+             provisional): telling, never freezing.
+  P1 ATTEND  a LOOP FROZEN by the freeze board (F201 / CL-114, 2026-11-19);
+             an OPEN money-path work order; a fix-class-I task (input from
+             Hussain); a T2 verdict (any state other than holding at T1); a cost
+             DRIFT or ABSENT line; a stale series in the traded universe; a ruling
+             raised by the newest addendum; a run-room EXECUTOR FAULT from the
+             executor's own fault log (F52 / CL-153, added 2026-10-08 —
+             self-resolved, the tier marked provisional in its addendum); a vault
+             register RE-RENDERED by an editor or no longer parsing (F46 /
+             CL-146, added 2026-10-09 — self-resolved, provisional likewise);
+             a T2 cost-fidelity reading proving the registry wrong on VENUE
+             fills (CL-258, added 2026-10-15, R-CL258-1 provisional — paper
+             readings never page: the twin's own model charges them).
+             A TESTER STATION FAILING: T0, T1 or T2 exiting non-zero on each of
+             the newest 3 tester cycles (R-F97-1, RULED 2026-10-19, addendum 810).
+             THE RECEIPT CHAIN REFUSING its next append (F116 / CL-405, added
+             2026-10-28 — R-CL405-1 provisional): `receipts.append_readiness`'s
+             word, the append's own decision read without executing it.
+             THE LIVE DISK FILLING (F182 / CL-717, added 2026-11-13 —
+             R-CL717-1 provisional): `health/disk_watch.py`'s tier, P1 when a
+             volume the estate writes is under 5 % free or fills within 7
+             days while under 40 %, P0 under 3 % or within 24 h while under
+             20 % (the thresholds' provenance is that module's).
+  P2 DIGEST  `digest()` — one message a day, from the nightly report's own words.
+  P3 RECORD  everything else: never a candidate.
+
+Nothing from a GREEN run is a candidate, by construction: only a tripped switch,
+an open order, a non-holding state, a DRIFT, a stale reading or an unresolved
+RULINGS line produces one. No overall number is ever composed (by ruling).
+
+Constants with their provenance:
+  STUCK_ENTRY_S = 4 h — chosen a priori: the book trades daily bars and an entry
+  submitted at a close that has not filled four hours later is CL-63's stuck
+  position, not a slow fill; the lifecycle itself carries no timeout (addendum
+  447 F1), which is why the number lives here and is stated.
+  T2_HOLD_STATE = "HOLDING_AT_T1" — derived from data: the state every non-verdict
+  row in data/tester/t2_status.json carried on 2026-10-03 (10 of 15).
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from collections import Counter
+from dataclasses import dataclass
+from typing import Dict, List, Optional, Sequence, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
+
+P0, P1, P2, P3 = "P0", "P1", "P2", "P3"
+STUCK_ENTRY_S = 4 * 3600
+T2_HOLD_STATE = "HOLDING_AT_T1"
+RULINGS_LINE = re.compile(r"^RULINGS[.:]\s*(.*)$", re.M | re.I)
+RULINGS_NONE = re.compile(r"\b(none|no ruling|nothing (?:is )?raised|all .*?(?:resolved|ruled|ratified)|resolved|ratified)\b", re.I)
+FIX_CLASS_INPUT = "I"
+
+
+@dataclass(frozen=True)
+class Candidate:
+    tier: str
+    key: str            # the source's OWN id — the dedup key
+    source_id: str
+    title: str
+    lines: Tuple[str, ...]
+    source: str         # the file the condition was read from
+    component_no: int   # the health estate's component for any receipt
+
+
+def _read_json(p: str) -> Optional[dict]:
+    try:
+        with open(p, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def _read_jsonl(p: str) -> Optional[List[dict]]:
+    if not os.path.exists(p):
+        return None
+    out: List[dict] = []
+    with open(p, encoding="utf-8") as fh:
+        for line in _jsonl_rows.lines(fh):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                continue
+    return out
+
+
+# ---------------------------------------------------------------- P0 -------
+
+def kill_switch(root: str, *, prior_bad_polls: int = 0,
+                lock_dir: Optional[str] = None) -> Tuple[List[Candidate], List[str]]:
+    # Read through the BOT's reader (F73 / CL-251), never re-parsed here.
+    # Since CL-230 a missing or unreadable global switch STOPS the live loop,
+    # so it is told; before, it was only a note here and a watcher receipt
+    # nobody is sent. R-CL251-1, RATIFIED 2026-10-15 with the wording its
+    # break test forced (ledger addendum 715): P0 ONLY while a live order
+    # runner holds the account lock, or on two consecutive bad alert polls;
+    # otherwise P1. `prior_bad_polls` is how many polls in a row before this
+    # one read it bad (kept by `evaluate`). The escalation is its OWN key:
+    # under the P1 key the queue would hold a P0 for its 30-minute repeat
+    # interval, and the P1 key stays on the record beside it so it is never
+    # reported resolved while the switch is still broken.
+    from adaptive_apex.runtime.kill_switch import KillSwitch
+    from adaptive_apex.runtime import account_lock
+    p = os.path.join(root, "data", "kill_switch.json")
+    ks = KillSwitch(path=p).observe()
+    if ks["state"] in ("MISSING", "UNREADABLE"):
+        why = str(ks.get("reason") or ks["status"])
+        runners = account_lock.holders_elsewhere(
+            lock_dir or os.path.join(root, account_lock.DEFAULT_DIR))
+        lines = (f"{ks['state']}: {why[:200]}",
+                 "the live loop halts and cancels on this reading",
+                 'a person re-arms by writing {"enabled": true}, `true` the JSON literal')
+        base = f"kill_switch_unreadable:{ks['status']}"
+        out = []
+        if runners or prior_bad_polls >= 1:
+            on = (f"a live order runner holds the account lock ({', '.join(runners)})"
+                  if runners else f"bad on {prior_bad_polls + 1} consecutive alert polls")
+            out.append(Candidate(P0, base + ":P0", ks["status"],
+                                 "KILL SWITCH UNREADABLE - TRADING STOPPED",
+                                 lines + (f"P0 because {on}",), "data/kill_switch.json", 46))
+        if not runners or prior_bad_polls >= 1:
+            out.append(Candidate(P1, base, ks["status"],
+                                 "KILL SWITCH UNREADABLE - TRADING STOPPED",
+                                 lines, "data/kill_switch.json", 46))
+        return out, []
+    if ks["state"] == "TRIPPED":
+        ks = ks["record"]
+        # `KillSwitchMonitor` writes `fired_by` and `condition`, never
+        # `tripped_by`, so every monitor fire alerted as "unnamed".
+        fault = str(ks.get("tripped_by") or ks.get("condition")
+                    or ks.get("fired_by") or "unnamed")
+        return [Candidate(P0, f"kill_switch:{fault}", fault, "KILL SWITCH TRIPPED",
+                          (f"fault: {fault}", f"detail: {str(ks.get('detail') or '')[:200]}",
+                           "all new orders halted; re-arm is a signed run-room act"),
+                          "data/kill_switch.json", 46)], []
+    return [], []
+
+
+def stuck_entry(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    p = os.path.join(root, "data", "live_state.json")
+    d = _read_json(p)
+    if d is None:
+        return [], []                    # no live book yet: nothing to be stuck
+    life = (d.get("state") or {}).get("lifecycle") or {}
+    if life.get("state") != "ENTRY_SUBMITTED":
+        return [], []
+    since = life.get("entry_ts")
+    age = None if since is None else now - float(since)
+    if age is None or age > STUCK_ENTRY_S:
+        sym = str(life.get("symbol") or "?")
+        oid = str(life.get("entry_order_id") or "no-order-id")
+        return [Candidate(P0, f"stuck_entry:{sym}:{oid}", oid, "LIVE ENTRY STUCK",
+                          (f"{sym} in ENTRY_SUBMITTED for "
+                           + ("an unknown time (no entry_ts)" if age is None else f"{age/3600:.1f} h")
+                           + f" (timeout {STUCK_ENTRY_S//3600} h, a priori)",
+                           "CL-63: a stuck entry reads as a quiet strategy to every consumer"),
+                          "data/live_state.json", 37)], []
+    return [], []
+
+
+def live_halted(root: str) -> Tuple[List[Candidate], List[str]]:
+    """F16 / CL-808 (c), register L12 (c): a live engine that has HALTED pages
+    a person. Two halts are persisted in the live state and nothing else read
+    them: the lifecycle's ERROR state (`live_lifecycle.mark_error`: a HALT
+    after repeated unfilled entries, a short fill below the minimum, a zero
+    fill the trade ledger contradicts, ...) and the bot's `refusal_halt`
+    after repeated permanent refusals. Each waits on an authorised person to
+    re-enable it, so each is P0, like `stuck_entry`. The key carries a digest
+    of the reason, so a NEW reason is a new page and a standing one is not
+    repeated (Knight Capital, SEC 2013-222: alerts that reach no one who acts
+    are not a control; ESMA RTS 6 Art 16)."""
+    p = os.path.join(root, "data", "live_state.json")
+    d = _read_json(p)
+    if d is None:
+        return [], []                    # no live book yet: nothing has halted
+    st = d.get("state") or {}
+    life = st.get("lifecycle") or {}
+    out: List[Candidate] = []
+    sym = str(life.get("symbol") or "?")
+    if life.get("state") == "ERROR":
+        why = str(life.get("last_error") or "no reason recorded")
+        out.append(Candidate(P0, f"live_halt:lifecycle:{sym}:{_digest(why)}", sym,
+                             "LIVE ENGINE HALTED",
+                             (f"{sym} lifecycle in ERROR: {why[:240]}",
+                              "no order is sent until an authorised person re-enables it",
+                              "CL-63: a halted engine reads as a quiet strategy to every consumer"),
+                             "data/live_state.json", 37))
+    halt = st.get("refusal_halt")
+    if halt:
+        out.append(Candidate(P0, f"live_halt:refusal:{_digest(str(halt))}", "refusal_halt",
+                             "LIVE SUBMITTING HALTED",
+                             (f"venue refusals: {str(halt)[:240]}",
+                              "no order is sent until an authorised person re-enables it "
+                              "(reset_refusal_halt)"),
+                             "data/live_state.json", 37))
+    return out, []
+
+
+#: F201 / CL-114 (2026-11-19). How old the nightly's report may be before its
+#: zero-tolerance list is no longer read as tonight's: two run days, the
+#: freeze board's own FRESH window reused (`freeze_board.FRESH_DAYS`).
+def zero_tolerance(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
+    """I59 P3 (F201, R-CL114-2 provisional): a ZERO-TOLERANCE raw RED named on
+    the nightly report (`full_assurance.is_zero_tolerance`) pages at P0 the
+    night it happens, whatever the authority ladder does with the freeze.
+    Telling the owner and freezing a loop are two decisions; this is only the
+    first, and carries no freeze power. One key per question, so a standing
+    breach is one page, not one a night (Beyer et al. 2016, B: "Every page
+    should be actionable")."""
+    from adaptive_apex.health.freeze_board import FRESH_DAYS
+    import datetime as _dt
+    p = os.path.join(root, "data", "health", "full_assurance_report.json")
+    rep = _read_json(p)
+    if rep is None:
+        return [], [f"full-assurance report absent or unreadable: {p}"]
+    try:
+        age = (_dt.date.fromisoformat(day[:10])
+               - _dt.date.fromisoformat(str(rep.get("run_on"))[:10])).days
+    except ValueError:
+        return [], [f"full-assurance report carries no readable run_on: {p}"]
+    if age > FRESH_DAYS:
+        return [], [f"full-assurance report is {age} days old: zero-tolerance list not read"]
+    return [Candidate(P0, f"zero_tolerance:{q}", q, "ZERO-TOLERANCE BREACH",
+                      (f"{q} read RED on the nightly of {rep.get('run_on')}",
+                       "an invariant with no tolerated rate: told at once; whether it "
+                       "FREEZES a loop is still the authority ladder's (H12)"),
+                      "data/health/full_assurance_report.json", 50)
+            for q in rep.get("zero_tolerance_red") or []], []
+
+
+def frozen_loops(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
+    """F201 / CL-114: one P1 per freeze in force on a FRESH board, read from
+    the board the loops themselves read. A stale board freezes nothing
+    (fail-open), so it pages nothing either; the health question HC.freeze
+    names a board not written. Hussain, 2026-10-06: "if a certain part of the
+    estate gets frozen i want the health checker to cleanly highlight it"."""
+    from adaptive_apex.health.freeze_board import FRESH_DAYS
+    import datetime as _dt
+    p = os.path.join(root, "data", "health", "freeze_board.json")
+    if not os.path.exists(p):
+        return [], [f"freeze board absent: {p}"]
+    b = _read_json(p)
+    if b is None:
+        return [], [f"freeze board unreadable: {p}"]
+    try:
+        age = (_dt.date.fromisoformat(day[:10])
+               - _dt.date.fromisoformat(str(b.get("run_on"))[:10])).days
+    except ValueError:
+        return [], [f"freeze board carries no readable run_on: {p}"]
+    if age > FRESH_DAYS:
+        return [], []
+    return [Candidate(P1, f"freeze:{f.get('act')}:{f.get('question_id')}",
+                      str(f.get("question_id")), "LOOP FROZEN",
+                      (f"{f.get('loop')}: {f.get('act')} frozen since {f.get('since')}",
+                       f"by {f.get('question_id')}: {str(f.get('reason', ''))[:200]}",
+                       "the loop skips that act until the RED clears; what it skipped "
+                       "is in data/health/freeze_refusals.jsonl"),
+                      "data/health/freeze_board.json", int(f.get("component_no") or 50))
+            for f in b.get("freezes") or []], []
+
+
+def _digest(text: str) -> str:
+    import hashlib
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
+
+
+def daemons_down(daemon_alive: Optional[Dict[str, bool]]) -> Tuple[List[Candidate], List[str]]:
+    if daemon_alive is None:
+        return [], ["daemon liveness not supplied by the caller"]
+    out = []
+    for name in sorted(daemon_alive):
+        if not daemon_alive[name]:
+            out.append(Candidate(P0, f"daemon:{name}", name, "DAEMON NOT RUNNING",
+                                 (f"{name} has no live pid after the manager's ensure cycle",
+                                  "the elevated ensure restarts it within five minutes; "
+                                  "this page says it did not"),
+                                 "scripts/daemon_manager.py (pid files)", 49))
+    return out, []
+
+
+#: F129 / CL-540. How long a managed loop must read down before it is paged: two of
+#: the scheduled ensure's five-minute cycles plus one notifier poll. DERIVED from
+#: `data/alerts/outbox.jsonl` on 2026-11-04: 122 daemon pages resolved, 118 of them
+#: inside this window, so it keeps a page for what the manager could not restart
+#: (scripts/mc_cl540_daemon_pages.py I6). Hussain, 2026-11-04: *"all the self resolved ones why is it
+#: reporting to me if nothing's needed from me. it makes a real problem get missed"*.
+DAEMON_PAGE_AFTER_S = 660
+_DOWN_SINCE: Dict[str, Dict[str, float]] = {}
+
+
+def daemon_persistence(root: str, daemon_alive: Optional[Dict[str, bool]], *, now: float,
+                       after_s: float = DAEMON_PAGE_AFTER_S
+                       ) -> Tuple[Optional[Dict[str, bool]], List[Tuple[str, float]]]:
+    """What the page rule may read, and which loops came back unpaged.
+
+    Returns `daemon_alive` with a loop reading down for less than `after_s` shown
+    alive, and (name, seconds down) for each loop that came back inside the window.
+    Kept per root in this process, like the kill switch's consecutive-bad count: a
+    notifier restart restarts the clock, which delays a page and suppresses none.
+    A crash-looping loop that a poll happens to catch alive also restarts the clock:
+    the same direction, and stated in research/R-CL539-CL540-what-reaches-the-phone.md."""
+    if daemon_alive is None:
+        return None, []
+    since = _DOWN_SINCE.setdefault(os.path.abspath(root), {})
+    shown: Dict[str, bool] = {}
+    healed: List[Tuple[str, float]] = []
+    for name, alive in daemon_alive.items():
+        if alive:
+            t0 = since.pop(name, None)
+            if t0 is not None and now - t0 < after_s:
+                healed.append((name, now - t0))
+            shown[name] = True
+        else:
+            t0 = since.setdefault(name, now)
+            shown[name] = now - t0 < after_s
+    return shown, healed
+
+
+# ---------------------------------------------------------------- P1 -------
+
+def money_path_orders(root: str) -> Tuple[List[Candidate], List[str]]:
+    p = os.path.join(root, "data", "health", "work_orders.jsonl")
+    rows = _read_jsonl(p)
+    if rows is None:
+        return [], [f"work orders absent: {p}"]
+    newest: Dict[str, dict] = {}
+    for r in rows:
+        newest[str(r.get("order_id"))] = r            # newest row per id wins
+    out = []
+    for oid, r in sorted(newest.items()):
+        if str(r.get("status", "")).upper() == "OPEN" and r.get("money_path") is True:
+            out.append(Candidate(P1, oid, oid, "MONEY-PATH WORK ORDER OPEN",
+                                 (f"{oid} · lenses {', '.join(r.get('lenses') or [])} · severity {r.get('severity')}",
+                                  f"findings: {', '.join((r.get('finding_ids') or [])[:3])}",
+                                  "the run room's work-order shelf carries the closure chain"),
+                                 "data/health/work_orders.jsonl", int(r.get("origin_component_no") or 50)))
+    return out, []
+
+
+#: R-F97-1 (RULED by Hussain, "yes for both", dated note under ledger addendum
+#: 810): a tester station that exits non-zero on each of the newest N cycles
+#: pages at P1, read from the station's OWN record — independent of the nightly
+#: and of the authority gate. N = 3 is HC.repeat_failure's run-of-3, borrowed.
+#: Measured on 2026-10-19 over 1,263 cycles: the T1 station failed 139 cycles
+#: running from 2026-10-14 while the nightly read AMBER and its work order sat
+#: unpaged (money_path false); this rule, replayed, fires at the run's third
+#: cycle and never before it.
+STATION_FAILING_N = 3
+_STATIONS = (("t0_rc", "t0_parity_run.py", 34), ("t1_rc", "t1_paper_run.py", 35),
+             ("t2_rc", "t2_live_run.py", 39))
+
+
+def tester_station_failing(root: str, *, n: int = STATION_FAILING_N
+                           ) -> Tuple[List[Candidate], List[str]]:
+    """One P1 per tester station whose rc is non-zero on each of the newest `n`
+    rows of `data/tester/loop_progress.jsonl`. An rc of None is a FREEZE skip
+    (I27, the station not run by the freeze board) and never a failure. The key
+    names the station and the row the run began on, so one run is one alert
+    for the queue's repeat and ack, and a new run is a new alert."""
+    p = os.path.join(root, "data", "tester", "loop_progress.jsonl")
+    if not os.path.exists(p):
+        return [], [f"tester progress absent: {p}"]
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        lines = fh.read().splitlines()
+    # The WHOLE log (about 1,300 rows on 2026-10-19): a read window would cut a
+    # long run short and slide its key every poll, re-paging the same failure.
+    rows = []
+    for l in _jsonl_rows.lines(lines):
+        if l.strip():
+            try:
+                rows.append(json.loads(l))
+            except ValueError:
+                continue            # a torn last line is not a station verdict
+    out: List[Candidate] = []
+    for key, script, comp in _STATIONS:
+        run = 0
+        for r in reversed(rows):
+            if r.get(key) in (0, None):
+                break
+            run += 1
+        if run < n:
+            continue
+        onset = rows[len(rows) - run]
+        onset_no = len(rows) - run + 1
+        tail = str((rows[-1].get("station_tails") or {}).get(script, {}).get("tail") or "").strip()
+        last_line = tail.splitlines()[-1][:200] if tail else "no tail recorded"
+        out.append(Candidate(
+            P1, f"tester_station:{key}:{onset.get('cycle_on')}:{onset_no}", script,
+            "TESTER STATION FAILING",
+            (f"{script} exited non-zero on each of the newest {run} tester cycles "
+             f"(since cycle {onset_no}, data day {onset.get('cycle_on')})",
+             f"newest error: {last_line}",
+             "the station's own record: data/tester/loop_progress.jsonl"),
+            "data/tester/loop_progress.jsonl", comp))
+    return out, []
+
+
+#: CL-726 RULED by Hussain, "yes" (ledger note e7e288b4, 2026-11-16, "CL-726 RULED"):
+#: the nightly's page fires after ONE failed or missing night, not R-F97-1's run of 3.
+#: A once-a-day task loses a full day of health readings per failed night; replayed
+#: on the live record, 1 pages on 2026-11-13 where 3 paged on 11-15.
+NIGHTLY_FAILING_N = 1
+
+
+def nightly_task_failing(root: str, *, day: Optional[str] = None, n: int = NIGHTLY_FAILING_N
+                         ) -> Tuple[List[Candidate], List[str]]:
+    """F120 / CL-726 (session A6, 2026-11-16): a P1 when the health nightly fails
+    or goes missing, read from the WATCHER's record
+    (`data/health/nightly_task/task_results.jsonl`, `health/nightly_task.py`
+    `record`), so it pages whether or not the nightly could run. Before this,
+    only the next nightly read that record, and 2026-11-13 to 11-16 (one cut at
+    the limit, then three 0x1 exits at cmd's redirect) paged nothing.
+
+    FAILED: the task ended non-zero on each of its newest `n` recorded runs
+    (NIGHTLY_FAILING_N, ruled). The key names the run's first night, so one run
+    is one alert. MISSING: given the data `day`, no run is recorded on that day
+    or the day before it: a night passed with nothing recorded (the task did not
+    start, or the watcher did not see it end). A calendar day, not a tuned number:
+    a run recorded yesterday or today is the newest a healthy estate can owe. The
+    key names the newest recorded run, so one gap is one alert."""
+    import datetime as _dtm
+    from adaptive_apex.health import nightly_task as NT
+    p = os.path.join(root, NT.STORE_REL)
+    rel = NT.STORE_REL.replace(os.sep, "/")
+    if not os.path.exists(p):
+        return [], [f"nightly task record absent: {p}"]
+    rows = NT._rows(p)
+    out: List[Candidate] = []
+    run = 0
+    for r in reversed(rows):
+        if (int(r.get("last_result") or 0) & 0xFFFFFFFF) == NT.OK:
+            break
+        run += 1
+    if run >= n:
+        onset, newest = rows[len(rows) - run], rows[-1]
+        out.append(Candidate(
+            P1, f"nightly_task:{onset.get('last_run')}", NT.TASK, "HEALTH NIGHTLY NOT COMPLETING",
+            (f"the health nightly ended non-zero on each of its newest {run} recorded run(s) "
+             f"(since {onset.get('last_run')})",
+             f"newest: {newest.get('last_run')} {newest.get('result')}",
+             "every Stage-1 health reading comes from the nightly; none is being made",
+             f"the watcher's record: {rel}"), rel, NT.COMPONENT[0]))
+    if day:
+        try:
+            today = _dtm.date.fromisoformat(str(day)[:10])
+        except ValueError:
+            return out, [f"nightly task: data day unreadable: {day!r}"]
+        newest = rows[-1] if rows else None
+        seen = NT._day(newest.get("last_run")) if newest else None
+        if seen is None or seen < today - _dtm.timedelta(days=1):
+            out.append(Candidate(
+                P1, f"nightly_task:missing-after:{newest.get('last_run') if newest else 'none'}", NT.TASK,
+                "HEALTH NIGHTLY MISSING",
+                (f"no run of the health nightly is recorded on {today} or the day before; "
+                 f"the newest recorded is {newest.get('last_run') if newest else 'none'}",
+                 "the task did not start, or the watcher did not see it end",
+                 "every Stage-1 health reading comes from the nightly; none is being made",
+                 f"the watcher's record: {rel}"), rel, NT.COMPONENT[0]))
+    return out, []
+
+
+def input_tasks(root: str) -> Tuple[List[Candidate], List[str]]:
+    """Fix-class-I tasks via the SAME projection the run room uses."""
+    try:
+        from adaptive_apex.reporting.owner_tasks import input_tasks as _it
+    except Exception as e:                                          # pragma: no cover
+        return [], [f"owner_tasks unavailable: {e!r}"]
+    chain = _read_jsonl(os.path.join(root, "data", "health", "closure_chain.jsonl"))
+    orders = _read_jsonl(os.path.join(root, "data", "health", "work_orders.jsonl"))
+    if chain is None or orders is None:
+        return [], ["closure chain or work orders absent: fix-class-I tasks unreadable"]
+    out = []
+    for t in _it(chain, orders):
+        # the projection's row is {"do", "wy", "t"}; the order id is the first
+        # token after "Give your input on" in its own `do` text
+        do = str(t.get("do") or "")
+        m = re.search(r"Give your input on (\S+)", do)
+        oid = m.group(1) if m else str(t.get("order_id") or "?")
+        out.append(Candidate(P1, f"input:{oid}", oid, "INPUT NEEDED FROM HUSSAIN",
+                             (do[:300] or oid, "fix class I: only his input closes it"),
+                             "data/health/closure_chain.jsonl", 50))
+    return out, []
+
+
+def t2_verdicts(root: str) -> Tuple[List[Candidate], List[str]]:
+    p = os.path.join(root, "data", "tester", "t2_status.json")
+    d = _read_json(p)
+    if d is None:
+        return [], [f"T2 status absent: {p}"]
+    rows = d.get("status") or {}
+    out = []
+    for sid, r in sorted(rows.items()):
+        state = str(r.get("state") or "")
+        if state and state != T2_HOLD_STATE:
+            out.append(Candidate(P1, f"t2:{sid}:{state}", sid, f"T2 VERDICT: {state}",
+                                 (f"{sid} · {state}", str(r.get("why") or "")[:300],
+                                  f"status as of {d.get('as_of')}"),
+                                 "data/tester/t2_status.json", 43))
+    return out, []
+
+
+def cost_drift(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
+    try:
+        from adaptive_apex.execution import venue_fee_measure as vfm
+        rows = vfm.latest_measurements(os.path.join(root, "data", "health"))
+        verdicts = vfm.drift_vs_registry(rows, on=day)
+    except Exception as e:
+        return [], [f"cost drift unreadable: {e!r}"]
+    out = []
+    for v in verdicts:
+        status = str(v.get("status") or "")
+        if status in ("DRIFT", "ABSENT"):
+            inst = str(v.get("instrument") or "?"); venue = str(v.get("venue") or "?")
+            out.append(Candidate(P1, f"cost:{status}:{inst}:{venue}", f"{inst}/{venue}",
+                                 f"COST {status}",
+                                 (f"{inst} at {venue}: {status}",
+                                  str(v.get("act") or v.get("detail") or "")[:300],
+                                  "the registry changes only by a dated commit"),
+                                 "data/health/venue_fee_measurements.jsonl", 45))
+    return out, []
+
+
+def cost_registration_needs(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
+    """F10 / CL-06 (ledger addendum of 2026-10-12): a creation PASS on an
+    instrument the order edge cannot price — one candidate per INSTRUMENT,
+    naming the registration it needs and the strategies it unblocks.
+
+    Only needs a creation pass raised: an instrument T2 has already refused is
+    `t2_verdicts`' condition, and a second alarm on one condition is refused
+    by design. The reader re-checks the registry as of `day`, so a need closes
+    itself the day the schedule is registered.
+    """
+    try:
+        from adaptive_apex.research.cell_cost import (
+            REGISTRATION_NEEDS_BASENAME, open_registration_needs)
+        needs = open_registration_needs(on=day, root=root)
+    except Exception as e:                                  # noqa: BLE001
+        return [], [f"cost registration needs unreadable: {e!r}"]
+    out = []
+    for n in needs:
+        if "creation pass" not in n.get("origins", ()):
+            continue
+        inst = str(n.get("instrument") or "?")
+        out.append(Candidate(P1, f"cost:REGISTER:{inst}", inst,
+                             "COST REGISTRATION NEEDED",
+                             (f"{inst}: a creation pass the order edge cannot price",
+                              str(n.get("act") or "")[:300],
+                              "strategies: " + ", ".join(n.get("strategies", ())[:8])),
+                             f"data/loop_state/{REGISTRATION_NEEDS_BASENAME}", 45))
+    return out, []
+
+
+def cost_fidelity(root: str) -> Tuple[List[Candidate], List[str]]:
+    """CL-258 (2026-10-15, R-CL258-1 provisional): a T2 fidelity reading that
+    PROVES the registry wrong on VENUE fills — one candidate per strategy and
+    level. A paper reading is never a candidate: its fills are charged by the
+    twin's own model, so it cannot see the venue, and the act it would ask
+    for (G10) is ruled and dated already. A paper refusal by (c) pages through
+    `t2_verdicts`' state; a second page on the same fills is refused by design.
+    The reading is `containment.fidelity_digest`'s, never re-derived here."""
+    p = os.path.join(root, "data", "tester", "t2_status.json")
+    d = _read_json(p)
+    if d is None:
+        return [], [f"T2 status absent: {p}"]
+    try:
+        from adaptive_apex.testing.containment import fidelity_digest
+        dig = fidelity_digest(d.get("status") or {})
+    except Exception as e:                                  # noqa: BLE001
+        return [], [f"cost fidelity unreadable: {e!r}"]
+    out = []
+    for sid, level, state in dig["decisive"]["venue"]:
+        out.append(Candidate(P1, f"fidelity:{sid}:{level}:{state}", sid,
+                             f"COST FIDELITY {state}",
+                             (f"{sid}: venue fills read the registry {state} at the {level} level",
+                              "the registry changes only by a dated commit",
+                              f"status as of {d.get('as_of')}"),
+                             "data/tester/t2_status.json", 45))
+    return out, []
+
+
+def _traded_symbol_key(symbol: str) -> str:
+    """The one vendor alias this join owns: a cache-only `.CC` suffix.
+
+    Exchange/listing suffixes such as `.US` and dots inside a symbol are
+    identities and are deliberately left untouched.
+    """
+    value = str(symbol).upper()
+    return value[:-3] if value.endswith(".CC") else value
+
+
+def stale_traded_series(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
+    try:
+        from adaptive_apex.config import load_yaml, get_traded_universe
+        from adaptive_apex.data_vendors import freshness as fr
+        cfg = load_yaml(os.path.join(root, "config", "system.yaml"))
+        traded = {_traded_symbol_key(s) for s in get_traded_universe(cfg)}
+        readings = fr.scan(os.path.join(root, "data", "cache"), as_of=day)
+    except Exception as e:
+        return [], [f"freshness unreadable: {e!r}"]
+    out = []
+    for f in readings:
+        if _traded_symbol_key(f.symbol) in traded and f.stale:
+            out.append(Candidate(P1, f"stale:{f.symbol}:{f.interval}", f.symbol, "TRADED SERIES STALE",
+                                 (f"{f.symbol} {f.interval} via {f.vendor}: last bar {f.last_bar}, "
+                                  f"missing {f.missing_bars} bar(s)", f.reason[:200]),
+                                 "data/cache (sidecars)", 15))
+    return out, []
+
+
+def ruling_raised(root: str) -> Tuple[List[Candidate], List[str]]:
+    """The NEWEST addendum's RULINGS line, when it does not say none / resolved."""
+    try:
+        from adaptive_apex.governance.citation_check import split_addenda
+        from pathlib import Path
+        text = (Path(root) / "MILESTONE_LEDGER.md").read_text(encoding="utf-8", errors="replace")
+        adds = split_addenda(text)
+    except Exception as e:
+        return [], [f"ledger unreadable: {e!r}"]
+    if not adds:
+        return [], []
+    newest = max(adds, key=lambda a: a.number)
+    # CL-196: the WHOLE paragraph, read clause by clause by the sitting's own reader — a leading "none"
+    # scopes over its own clause only, so "none taken ... ONE RAISED for Hussain: ..." alerts, and "two
+    # resolved, neither raised" does not. Provisionals do not alert, as before ("self-resolved" read as
+    # resolved); whether they reach him is CL-105's ruling.
+    # CL-242: EVERY RULINGS paragraph of the newest block, a dated note's included — a note under the newest
+    # addendum that raises something was read by nothing. One candidate per paragraph that owes, so a later
+    # note's raise is not swallowed as a repeat of the first; the first paragraph keeps its original key.
+    from .rulings import ledger_raises, rulings_paragraphs
+    out: List[Candidate] = []
+    for k, para in enumerate(rulings_paragraphs(newest.text), start=1):
+        owed = [r.text for r in ledger_raises(para) if r.kind == "OWED"]
+        if not owed:
+            continue
+        line = " ".join(owed)
+        key = f"addendum:{newest.number}:rulings" + ("" if k == 1 else f":r{k}")
+        where = f"addendum {newest.number}" + ("" if k == 1 else f", note {k}")
+        out.append(Candidate(P1, key, str(newest.number), "RULING RAISED",
+                             (f"{where}: {line[:300]}",
+                              "a blank ruling bracket means HALT; the ledger entry is the record"),
+                             "MILESTONE_LEDGER.md", 50))
+    return out, []
+
+
+#: F52 / CL-153 — chosen a priori. A day matches the digest's cadence (an
+#: older fault was already in a sent message); one poll_error is a single
+#: 5 s poll re-run at once and its writes now retry, so only THREE in a day
+#: says it is not a race. Every other executor fault kind is real on its
+#: first row: a write refused for the whole ~311 ms budget, a run stranded,
+#: a store found rewound, a journal that could not be written.
+EXECUTOR_FAULT_WINDOW_S = 24 * 3600
+EXECUTOR_POLL_ERROR_MIN = 3
+
+
+def executor_faults(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    """The run-room executor's own fault log (F52). Before it, a refused
+    write went to stdout only and the heartbeat read idle, so nothing
+    escalated (CL-153). One candidate per fault KIND per day, keyed on the
+    kind and the newest row's day so a standing fault is one alert a day."""
+    import time as _t
+    from adaptive_apex.runtime.executor_record import read_faults
+    p = os.path.join("data", "runs", "executor_faults.jsonl")
+    try:
+        rows = read_faults(root)
+    except Exception as e:
+        return [], [f"executor fault log unreadable: {p} ({e!r})"]
+    if not rows:
+        return [], []
+    recent: Dict[str, List[dict]] = {}
+    for r in rows:
+        try:
+            age = now - _t.mktime(_t.strptime(str(r.get("t"))[:19], "%Y-%m-%dT%H:%M:%S"))
+        except (ValueError, OverflowError):
+            continue
+        if 0 <= age <= EXECUTOR_FAULT_WINDOW_S:
+            recent.setdefault(str(r.get("kind")), []).append(r)
+    out = []
+    for kind in sorted(recent):
+        rs = recent[kind]
+        if kind == "poll_error" and len(rs) < EXECUTOR_POLL_ERROR_MIN:
+            continue
+        newest = rs[-1]
+        out.append(Candidate(
+            P1, f"executor_fault:{kind}:{str(newest.get('t'))[:10]}", kind,
+            "RUN-ROOM EXECUTOR FAULT",
+            (f"{kind}: {len(rs)} in the last 24 h; newest {newest.get('t')}",
+             f"{str(newest.get('detail') or '')[:240]}",
+             f"path: {newest.get('path') or 'not named'}"
+             + (f"; run {newest.get('run_id')}" if newest.get("run_id") else "")),
+            p, 49))
+    return out, []
+
+
+def register_shape(root: str, *, vault=None,
+                   daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
+    """F46 (CL-146): a vault register an editor RE-RENDERED, or one whose
+    declared sites no longer parse. The verdict is
+    `governance/register_shape.diagnose`'s; this attaches a tier and a key.
+
+    P1 because the writer is the operator's own editor — on 2026-10-08 an
+    Obsidian tab — and the cheapest repair is his Ctrl+Z while the tab is
+    still open; a nightly receipt would arrive hours after every session's
+    register tooling had failed. Keyed on the register and the damaged
+    content's hash, so one re-render is one alert, however long it stands
+    (an alarm that repeats on a condition already seen is the desensitising
+    kind — Cvach 2012). A register that is SOUND is never a candidate.
+
+    F46 / CL-788 (PROVISIONAL under ledger 0766b79b, R-F46-1 refinement 1c; research/R-CL788-register-
+    shape-confirm.md, gate PASS): a LOSS is not a re-render. An EMPTIED register keys every incident on
+    the empty hash (two incidents under one key), and since F150 a loss is `shared_file_loss`'s page,
+    keyed on the copy before it — so one loss paged twice. With the shared-file watcher ALIVE in
+    `daemon_alive` (the liveness `daemons_down` reads), a register that is EMPTY or carries an open
+    `shared_watch` loss event yields no shape page: the loss page stands alone (inhibition, keyed on the
+    same register only). With the watcher dead, unknown, or its events unreadable, nothing is inhibited."""
+    try:
+        from adaptive_apex.governance import register_shape as RS
+        reps, diags = RS.watch(vault)
+    except Exception as e:
+        return [], [f"register shape unreadable: {e!r}"]
+    lost: Optional[set] = None
+    if (daemon_alive or {}).get("shared_watch") is True:
+        try:
+            from adaptive_apex.governance import shared_watch as SW
+            lost = {str(e.get("file")) for e in SW.open_events(root)}
+        except Exception as e:
+            diags = list(diags) + [f"register shape: shared_watch events unreadable, nothing inhibited: {e!r}"]
+    out = []
+    for r in reps:
+        if r.verdict == RS.SOUND:
+            continue
+        if lost is not None and (r.chars == 0 or f"register-{os.path.splitext(r.register)[0]}" in lost):
+            continue
+        out.append(Candidate(
+            P1, f"register_shape:{r.register}:{r.sha256[:12]}", r.register,
+            f"REGISTER {r.verdict}",
+            (r.cause[:400], r.route[:400],
+             f"{r.register} is {r.chars:,} chars; `py -3.14 tools/register_shape.py "
+             f"--repair` shows what it would restore before anything is written"),
+            f"vault 05-build/{r.register}", 50))
+    return out, diags
+
+
+def shared_file_loss(root: str) -> Tuple[List[Candidate], List[str]]:
+    """F150 / CL-621: the ledger or a vault register EMPTIED or LOST LINES,
+    as the shared-file watcher recorded it (`governance/shared_watch.py`
+    `open_events`, which closes an event once a later copy has the lines
+    back). P1, self-resolved and provisional (R-CL621-1): the cheapest
+    recovery is a person restoring from the copy before the loss while no
+    other session has written over it, and the nightly arrives hours late.
+    Keyed on the file and the copy before the loss, so one loss is one alert."""
+    try:
+        from adaptive_apex.governance import shared_watch as SW
+        events = SW.open_events(root)
+    except Exception as e:
+        return [], [f"shared-file watch unreadable: {e!r}"]
+    out = []
+    for e in events:
+        out.append(Candidate(
+            P1, f"shared_file:{e.get('file')}:{e.get('copy_before')}", str(e.get("file")),
+            f"SHARED FILE {e.get('kind')}",
+            (f"{e.get('path')} went from {e.get('lines_before')} to {e.get('lines_after')} lines "
+             f"at {e.get('at')}",
+             f"the copy before the loss is {SW.STORE_REL}/{e.get('file')}/{e.get('copy_before')} "
+             f"(gzip); compare it with the file before restoring anything",
+             "do NOT `git checkout` the file: every uncommitted edit since its last commit is lost"),
+            f"{SW.STORE_REL}/events.jsonl", 50))
+    return out, []
+
+
+def ibkr_session(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    """F72 / CL-530: the IBKR gateway cannot be read — logged out, not running,
+    or answering errors — as the fill-capture loop RECORDED it
+    (`connectors/ibkr_session.py`; this rule asks the gateway nothing).
+    Hussain, 2026-11-04: *"i need the live loop to tell me when it needs a
+    login explicitly and directly as we dont know now for how long we've been
+    sitting idle"*. P1, keyed on the state and the instant it began, so one
+    episode is one alert and a login resolves it. A logged-out or stopped
+    gateway pages at once (it never recovers without him); an erroring one
+    only after it has stood `UNREAD_PAGE_AFTER_S` (CL-540's lesson). A record
+    older than `STALE_S` says nothing here: the daemon alarm owns a dead loop."""
+    try:
+        from adaptive_apex.connectors import ibkr_session as IBS
+        cur = IBS.current(IBS.read_rows(os.path.join(root, IBS.SESSION_REL)), now=now)
+    except Exception as e:
+        return [], [f"ibkr session record unreadable: {e!r}"]
+    if cur is None:
+        return [], ["ibkr session record: none yet (the fill-capture loop writes it)"]
+    if cur["age_s"] > IBS.STALE_S:
+        return [], [f"ibkr session record stale: newest row {cur['observed_at']}"]
+    if cur["state"] == IBS.AUTHENTICATED:
+        # the gray case: the gateway says logged in, the reads say otherwise
+        try:
+            from adaptive_apex.connectors import fill_capture as FC
+            bad = IBS.failing_reads(FC.read_rows(os.path.join(root, "data", "forward",
+                                                              "fill_capture_runs.jsonl")), now=now)
+        except Exception as e:
+            return [], [f"fill capture runs unreadable: {e!r}"]
+        if bad is None:
+            return [], []
+        hours = (now - IBS._epoch(bad["since"])) / 3600.0
+        return [Candidate(
+            P1, f"ibkr:{IBS.READS_FAILING}:{bad['since']}", IBS.READS_FAILING, "IBKR READS FAILING",
+            (f"the IBKR gateway reads AUTHENTICATED but its last {bad['n']} reads failed since "
+             f"{bad['since']} ({hours:.1f} h, {bad['error']})",
+             f"newest session reading {cur['observed_at']}",
+             "every IBKR read in that time records UNREACHABLE and covers nothing"),
+            "data/forward/fill_capture_runs.jsonl", 50)], []
+    if not IBS.page_due(cur):
+        return [], []
+    hours = cur["stood_s"] / 3600.0
+    return [Candidate(
+        P1, f"ibkr:{cur['state']}:{cur['since']}", cur["state"], f"IBKR {cur['state'].replace('_', ' ')}",
+        (f"the IBKR gateway has read {cur['state']} since {cur['since']} ({hours:.1f} h)",
+         f"newest reading {cur['observed_at']}, http {cur.get('http_status')}",
+         "every IBKR read in that time records UNREACHABLE and covers nothing"),
+        IBS.SESSION_REL, 50)], []
+
+
+#: F116 / CL-405 — what the operator does about each refusal cause. Read from
+#: the module's own refusal texts and tools; no repair here is automatic, by
+#: `receipts.py`'s rule that repair is an operator act.
+RECEIPT_CHAIN_ACT = {
+    "TAMPERED": "a row inside the chain fails its hash: compare it with the mirror and the "
+                "newest evidence snapshot (tools/receipt_anchor.py status), restore the true "
+                "bytes, then accept with a reason",
+    "TORN": "a partial final line nobody received and the mirror cannot complete: cut it at "
+            "the last newline, then tools/receipt_anchor.py status",
+    "UNDECODABLE": "a byte that is not UTF-8: restore the chain from the mirror or the newest "
+                   "evidence snapshot, then tools/receipt_anchor.py status",
+    "DIVERGED": "the chain and its mirror each hold rows the other lacks: read both "
+                "(tools/receipt_anchor.py status); keep the true history, then accept with a reason",
+    "BEHIND": "the chain is short of its witness (the mirror does not verify, or no mirror and "
+              "the evidence snapshot holds more rows): tools/evidence_snapshot.py restore, or accept",
+    "LOCKED": "a process holds the chain's lock past the writers' 30 s: find it by the lock file "
+              "data/receipts/chain.jsonl.rwlock and end it by PID, never by image name",
+}
+
+
+def receipt_chain(root: str, *, reader=None) -> Tuple[List[Candidate], List[str]]:
+    """F116 / CL-405: one P1 while the receipt chain would REFUSE its next
+    append. Before this rule, a chain that stopped taking receipts was read by
+    nothing that tells anybody: the tester's backfill discarded the posture,
+    the executor wrote 'receipt refused' on each run, and the learned page
+    went empty (law 10). Crosby & Wallach 2009: "If the log is never examined,
+    then tampering cannot be detected."
+
+    The reading is `receipts.append_readiness`, never a posture word: a VALID
+    chain can refuse (DIVERGED; no mirror below the evidence snapshot) and a
+    TORN one can proceed (its mirror heals the tail on the next append), so a
+    rule on `verify` alone pages on a state that repairs itself and misses one
+    that does not. Keyed on the cause and the chain's own bytes: an unchanged
+    refusal is one alert however long it stands, and a new breakage is a new
+    one. A chain that cannot be READ is a diagnostic, never a quiet night."""
+    from adaptive_apex.reporting import receipts as RC
+    path = RC.chain_path(root)
+    try:
+        r = (reader or RC.append_readiness)(path)
+    except Exception as e:                                  # noqa: BLE001
+        return [], [f"receipt chain unreadable: {path} ({e!r})"]
+    if r.get("ready"):
+        return [], []
+    cause = str(r.get("cause") or "UNKNOWN")
+    fp = str(r.get("chain_sha256") or "nobytes")[:12]
+    where = f"{r.get('rows')} rows" + (f", bad at row {r['bad_seq']}" if r.get("bad_seq") is not None else "")
+    return [Candidate(
+        P1, f"receipt_chain:{cause}:{fp}", cause, f"RECEIPT CHAIN REFUSING ({cause})",
+        (f"{cause}: {str(r.get('reason') or '')[:240]} ({where}; anchor {r.get('anchor')})",
+         "every fill, lesson, drill and run receipt is refused until it is repaired; "
+         "the learned page reads empty meanwhile (law 10)",
+         RECEIPT_CHAIN_ACT.get(cause, "read tools/receipt_anchor.py status")),
+        "data/receipts/chain.jsonl", 50)], []
+
+
+# ------------------------------------------------------------- evaluate -----
+
+#: Consecutive alert polls that read the global kill switch MISSING or
+#: UNREADABLE, per root (R-CL251-1). In-process by design: see `evaluate`.
+_KS_BAD_POLLS: Dict[str, int] = {}
+
+
+def assignment_conditions(root: str) -> Tuple[List[Candidate], List[str]]:
+    """F91 / CL-305 (addendum 773): a handed build not being finished - one P1
+    per condition the nightly's HC.governance.assignments read, by session.
+    Silent while the question is in SHADOW (the record says so): the detector
+    gate decides what may alarm, and a page from a shadowed question would
+    bypass it."""
+    rec = _read_json(os.path.join(root, "data", "health", "assignments_health.json"))
+    if rec is None or rec.get("shadow"):
+        return [], []
+    out = []
+    for f in rec.get("findings") or []:
+        kind, cluster, session = str(f.get("kind")), str(f.get("cluster")), str(f.get("session"))
+        out.append(Candidate(P1, f"assignment:{kind}:{cluster}", cluster,
+                             f"ASSIGNMENT {kind}",
+                             (f"{cluster}: {session}", str(f.get("detail") or "")[:300],
+                              f"verify: tools/handoff_check.py {cluster}"),
+                             "data/health/assignments_health.json", 50))
+    return out, []
+
+
+def convention_proposals(root: str) -> Tuple[List[Candidate], List[str]]:
+    """F17 / CL-50 (R-CL50-1, addendum 1075 (iv)): a marked convention proposal is a
+    line to Hussain until he rules on it. It has changed nothing; `applied` is false on
+    every row. It leaves the list when `config/family_conventions.yaml` names his answer."""
+    from adaptive_apex.research import family_convention as fc
+    source = os.path.join("data", "loop_state", fc.RECORD_NAME)
+    try:
+        rows = fc.read_record(os.path.join(root, source))
+        decided = fc.read_decided(root)
+    except Exception as exc:                            # noqa: BLE001
+        return [], [f"{source} or its config unreadable: {type(exc).__name__}"]
+    out = []
+    for r in fc.open_proposals(rows, decided):
+        pid = r["proposal_id"]
+        out.append(Candidate(
+            P1, f"convention_proposal:{pid}", pid, "CONVENTION PROPOSAL: YOUR RULING",
+            (f"{r.get('family')}: {r.get('best')} beat the current setting at t "
+             f"{r.get('t'):.2f} over {r.get('years')}.",
+             "Nothing has changed: the next spawn keeps the current setting until you "
+             "rule on this one convention."),
+            source, 50))
+    return out, []
+
+
+#: F140 / CL-599: how long a finished NOT CLOSED or DIED close may wait unrelayed before it pages. A priori: the
+#: finish notice wakes an armed assistant within a minute, so an hour unrelayed means no waiter was armed; the
+#: record of 2026-11-06..09 had results waiting 2 h to 67 h.
+CLOSE_UNRELAYED_PAGE_S = 3600
+
+
+def _iso_epoch(t: str) -> Optional[float]:
+    import datetime as _dt
+    try:
+        return _dt.datetime.strptime(str(t), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_dt.timezone.utc).timestamp()
+    except (TypeError, ValueError):
+        return None
+
+
+def close_results(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    """F140 / CL-599: one P1 per finished close that did NOT close (NOT_CLOSED or DIED) and that nobody has relayed
+    `CLOSE_UNRELAYED_PAGE_S` after it finished. It is the backstop to the finish notice, not the route: a close
+    the assistant relayed (`report --ack`) leaves the list. A CLOSED one is a digest line, never a page."""
+    from adaptive_apex.governance import close_queue as CQ
+    source = CQ.RECORD_REL
+    try:
+        jobs = CQ.fold(CQ.read(os.path.join(root, source)))
+    except Exception as exc:                            # noqa: BLE001
+        return [], [f"{source} unreadable: {type(exc).__name__}"]
+    out = []
+    for j in jobs.values():
+        if j.state != CQ.DONE or j.reported or j.outcome not in (CQ.NOT_CLOSED, CQ.DIED):
+            continue
+        t = _iso_epoch(j.finished)
+        if t is None or now - t < CLOSE_UNRELAYED_PAGE_S:
+            continue
+        labels = Counter(str(c.get("label")) for c in j.causes)
+        out.append(Candidate(P1, f"close_result:{j.id}", j.cluster, f"CLOSE {j.outcome}, UNRELAYED",
+                             (f"{j.cluster} ({j.session}) finished {j.outcome} at {j.finished}",
+                              "causes: " + (", ".join(f"{k} {v}" for k, v in sorted(labels.items()))
+                                            if labels else "none recorded"),
+                              f"relay: tools/close_queue.py report"),
+                             source, 50))
+    return out, []
+
+
+def disk_space(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    """F182 / CL-717: a volume the estate writes to (the live root's, the temp
+    folder's) is filling, as `health/disk_watch.py` ASSESSED it from its own
+    record of `shutil.disk_usage` samples (the alerts loop writes them; this
+    rule reads, and samples nothing). Keyed on the volume and the tier, so one
+    episode is one alert, a P1 that worsens to P0 is a new page, and freeing
+    space above the gate resolves it. The page names the temp folder's release
+    estate census, names only, never sizes (a walk ran past 300 s)."""
+    try:
+        from adaptive_apex.health import disk_watch as DW
+        res = DW.assess(DW.read(root), now=now)
+    except Exception as e:                                  # noqa: BLE001
+        return [], [f"disk free record unreadable: {e!r}"[:200]]
+    if not res:
+        return [], ["disk free record: none yet (the alerts loop writes it)"]
+    out: List[Candidate] = []
+    diags = [r["diag"] for r in res.values() if r.get("diag")]
+    for v, r in sorted(res.items()):
+        if r.get("tier") not in (P0, P1):
+            continue
+        lines = [DW.describe(r), f"{r['tier']} because {r['reason']}"]
+        if "temp" in (r.get("roles") or []):
+            try:
+                # CL-731: the read-only census, not estate_copies (the close's maker of estate copies)
+                from adaptive_apex.governance import estate_census as EC
+                cen = EC.census()
+                n = sum(c["folders"] for c in cen.values())
+                if n:
+                    lines.append(f"temp folder holds {n} release estate folder(s): "
+                                 + ", ".join(f"{p.rstrip('-')} {c['folders']}" for p, c in sorted(cen.items()) if c["folders"])
+                                 + " (CL-537's family; tools/scratch_sweep.py removes the unowned, on Hussain's word)")
+            except Exception as e:                          # noqa: BLE001
+                lines.append(f"temp census unread: {e!r}"[:200])
+        lines.append("when it is full, every store append and every estate copy fails")
+        out.append(Candidate(r["tier"], f"disk:{v}:{r['tier']}", v, "LIVE DISK FILLING",
+                             tuple(lines), DW.STORE_REL, 50))
+    return out, diags
+
+
+#: F172 / CL-692: how old a submit is before it is told to Hussain, so a burst of submits lands in one pass of the
+#: notifier. Chosen a priori (R1): two notifier polls; it delays a phone message by two minutes and decides nothing.
+SETTLE_S = 120
+
+
+def clear_rule(root: str, *, now: float, registry=None) -> Tuple[List[Candidate], List[str]]:
+    """F172 / CL-692 (RULED 2026-11-13, `research/R-CLEAR-PER-CLUSTER.md`):
+      * P1 `clear_submit:<job>`: a session submitted its close and is waiting for Hussain's /clear. Told from here,
+        not by waking the assistant (decision 3); held while the submitting session's live registry entry still
+        carries the context the submit recorded, so it resolves once the session is cleared or gone.
+      * P1 `clear_refused:<id>`: a second build refused in one context window, unacked by the assistant after
+        `CLOSE_UNRELAYED_PAGE_S` (the backstop to the assistant's relay, decision 1).
+      * P1 `clear_switch:<n>`: a row of the switch record that does not count (no authorising ruling, or torn).
+      * P2 `clear_recorded:<id>`: with the switch OFF, a second build recorded and not refused (the digest).
+    `registry` is `session_identity.read_registry`'s entries with liveness, for tests."""
+    from adaptive_apex.governance import clear_rule as CR
+    from adaptive_apex.governance import close_queue as CQ
+    out: List[Candidate] = []
+    diags: List[str] = []
+    ref_path = os.path.join(root, CR.REFUSALS_REL)
+    rows, torn = CR._read(ref_path)
+    if torn:
+        diags.append(f"{CR.REFUSALS_REL}: {len(torn)} line(s) not readable")
+    for r in CR.refusals(rows).values():
+        if r["acked"]:
+            continue
+        t = _iso_epoch(r.get("t"))
+        if r["event"] == "refused" and t is not None and now - t >= CLOSE_UNRELAYED_PAGE_S:
+            out.append(Candidate(P1, f"clear_refused:{r['id']}", r["session"], "CLEAR REFUSAL, UNRELAYED",
+                                 (f"{r['session']} was refused {r['cluster']} at {r['t']}: it already built "
+                                  f"{', '.join(r.get('built') or [])} in this context window",
+                                  "relay: tools/clear_rule.py ack " + r["id"]), CR.REFUSALS_REL, 50))
+        elif r["event"] == "recorded":
+            out.append(Candidate(P2, f"clear_recorded:{r['id']}", r["session"], "SECOND BUILD IN ONE CONTEXT",
+                                 (f"{r['session']} built {r['cluster']} after {', '.join(r.get('built') or [])} "
+                                  "in one context window, recorded because the switch is OFF",), CR.REFUSALS_REL, 50))
+    try:
+        from adaptive_apex.governance import adopt_authority as AA
+        sw = CR.switch_state(os.path.join(root, CR.SWITCH_REL), AA.committed_ledger(root))
+        for n, why in sw.invalid:
+            out.append(Candidate(P1, f"clear_switch:{n}", f"row {n}", "CLEAR SWITCH ROW NOT AUTHORISED",
+                                 (why, f"the switch reads {sw.state}"), CR.SWITCH_REL, 50))
+    except Exception as exc:                            # noqa: BLE001
+        diags.append(f"{CR.SWITCH_REL} unreadable: {type(exc).__name__}")
+    try:
+        if registry is None:
+            from adaptive_apex.governance import session_identity as SI
+            entries, _errs = SI.read_registry()
+            registry = [(e.name, e.session_id) for e in entries if SI.is_alive(e)]
+        live = {(name, sid) for name, sid in registry}
+        jobs = CQ.fold(CQ.read(os.path.join(root, CQ.RECORD_REL)))
+        ctx_of = {r.get("id"): r.get("context") for r in CQ.read(os.path.join(root, CQ.RECORD_REL))
+                  if r.get("event") in ("submitted", "context") and r.get("context")}
+    except Exception as exc:                            # noqa: BLE001
+        return out, diags + [f"submits unreadable: {type(exc).__name__}"]
+    for j in jobs.values():
+        ctx = ctx_of.get(j.id)
+        t = _iso_epoch(j.submitted)
+        if not ctx or j.rerun_of or t is None or now - t < SETTLE_S or (j.session, ctx) not in live:
+            continue
+        out.append(Candidate(P1, f"clear_submit:{j.id}", j.session, "SESSION WAITING FOR A CLEAR",
+                             (f"{j.session} submitted {j.cluster} at {j.submitted} and is waiting to be cleared",
+                              "act: /clear that session, then /build-method"), CQ.RECORD_REL, 50))
+    return out, diags
+
+
+def evaluate(root: str = ".", *, now: float, day: str,
+             daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
+    """Every P0/P1 candidate on the record right now, plus the diagnostics —
+    the sources that could NOT be read (silence is not an explanation)."""
+    cands: List[Candidate] = []
+    diags: List[str] = ["Tier-3 circuit breaker: no persisted record exists "
+                        "(risk_switches.evaluate_circuit_breaker writes nothing) — unobservable here"]
+    # One evaluate is one alert poll: the kill switch's consecutive-bad count
+    # (R-CL251-1) is kept here, per root, in this process. A notifier restart
+    # resets it, which delays a P0 by one poll and never suppresses the P1.
+    key = os.path.abspath(root)
+    ks_cands, ks_diags = kill_switch(root, prior_bad_polls=_KS_BAD_POLLS.get(key, 0))
+    bad = any(c.key.startswith("kill_switch_unreadable:") for c in ks_cands)
+    _KS_BAD_POLLS[key] = (_KS_BAD_POLLS.get(key, 0) + 1) if bad else 0
+    for c, d in ((ks_cands, ks_diags), stuck_entry(root, now=now), live_halted(root), daemons_down(daemon_alive),
+                 zero_tolerance(root, day=day), frozen_loops(root, day=day),
+                 money_path_orders(root), tester_station_failing(root), nightly_task_failing(root, day=day),
+                 input_tasks(root), t2_verdicts(root),
+                 cost_drift(root, day=day), cost_registration_needs(root, day=day),
+                 cost_fidelity(root),
+                 stale_traded_series(root, day=day), ruling_raised(root),
+                 executor_faults(root, now=now), register_shape(root, daemon_alive=daemon_alive), shared_file_loss(root),
+                 assignment_conditions(root), receipt_chain(root),
+                 convention_proposals(root), close_results(root, now=now), clear_rule(root, now=now),
+                 ibkr_session(root, now=now), disk_space(root, now=now)):
+        cands.extend(c); diags.extend(d)
+    seen = set(); out = []
+    for c in cands:                      # one candidate per key, first wins
+        if c.key not in seen:
+            seen.add(c.key); out.append(c)
+    return out, diags
+
+
+# ---------------------------------------------------------------- P2 -------
+
+#: How many shelved keys and how many registration needs the digest names
+#: before it summarises the rest as a count. CHOSEN A PRIORI so that one
+#: digest stays well inside Telegram's 4,096-character message.
+DIGEST_NAMED_MAX = 40
+
+
+def _shelf_and_needs_lines(root: str, *, day: str,
+                           candidates: Optional[Sequence[Candidate]]) -> List[str]:
+    """CL-491 (2026-11-03, F10): two lists the estate held and printed
+    nowhere.
+
+    (1) THE SHELF: every condition the notifier's first run recorded as
+    `baseline` and has not sent, by its own key. The queue releases one after
+    24 h (`queue.BASELINE_SHELF_S`). Until then, and while the flood budget
+    holds it, this line is the record that it exists: the accountability that
+    Ewaschuk (B) asks of every sub-critical alert, and the "list of shelved
+    alarms" alarm-management practice keeps (research note §3).
+
+    (2) THE REGISTRATION NEEDS: `cell_cost.open_registration_needs`, one entry
+    per instrument T2 cannot price, from creation's need rows AND T2's ABSENT
+    refusals. Before this, only the alert rule read it, and that rule pages
+    creation-pass needs only, by design. So a pass judged before the F10 fold,
+    which wrote no need row, reached nobody. Registering a schedule puts a new
+    number in T2's decision path, so the act is a ruling (the drill's step 6),
+    and the line says so.
+
+    Reads only; an unreadable source is a named line, never silence."""
+    out: List[str] = []
+    try:
+        from . import outbox as _ob
+        st = _ob.fold(_ob.read(root))
+        live = None if candidates is None else {c.key for c in candidates}
+        shelved = sorted(k for k, s in st.items()
+                         if s.baseline and s.sends == 0 and s.resolved_at is None
+                         and (live is None or k in live))
+        if shelved:
+            named = ", ".join(shelved[:DIGEST_NAMED_MAX])
+            more = len(shelved) - DIGEST_NAMED_MAX
+            out.append(f"shelved since the notifier's first run, never sent: {len(shelved)} — "
+                       + named + (f" (+{more} more)" if more > 0 else "")
+                       + " (each is released after 24 h, CL-491)")
+    except Exception as e:                                  # noqa: BLE001
+        out.append(f"alert shelf: UNREAD ({e!r})"[:200])
+    try:
+        from adaptive_apex.research.cell_cost import open_registration_needs
+        needs = open_registration_needs(on=day, root=root)
+        if needs:
+            sids = sorted({s for n in needs for s in n.get("strategies", ())})
+            named = "; ".join(f"{n['instrument']} ({', '.join(n.get('strategies', ())[:3])})"
+                              for n in needs[:DIGEST_NAMED_MAX])
+            more = len(needs) - DIGEST_NAMED_MAX
+            out.append(f"cost registration needs: {len(needs)} instruments T2 cannot price, "
+                       f"unblocking {len(sids)} strategies — " + named
+                       + (f" (+{more} more)" if more > 0 else "")
+                       + ". The act: one dated schedule each in execution/cost_registry, "
+                         "a new number in T2's decision path, so Hussain's ruling")
+    except Exception as e:                                  # noqa: BLE001
+        out.append(f"cost registration needs: UNREAD ({e!r})"[:200])
+    return out
+
+
+def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]] = None,
+           candidates: Optional[Sequence[Candidate]] = None) -> Tuple[List[str], str]:
+    """The day's digest lines and the DATA's day they describe. Reads the
+    nightly report's own words, the work orders by their dated ids, the
+    watcher heartbeat and the daemon table. Composes NO overall number.
+    Forward fills belong here by ruling (d), read from the forward telemetry."""
+    lines: List[str] = []
+    rep = _read_json(os.path.join(root, "data", "health", "full_assurance_report.json"))
+    data_day = day
+    if rep is None:
+        lines.append("nightly report: ABSENT — nothing graded (that is a condition, not a quiet night)")
+    else:
+        data_day = str(rep.get("run_on") or day)
+        words = rep.get("checker_words") or {}
+        bad = {k: v for k, v in words.items() if str(v).lower() not in ("ok", "green", "sound", "holding")}
+        lines.append(f"nightly words ({data_day}): " + (", ".join(f"{k} {v}" for k, v in sorted(bad.items())) if bad else "every checker reads well"))
+        if rep.get("no_overall_number") is not None:
+            lines.append("no overall number, by ruling")
+    orders = _read_jsonl(os.path.join(root, "data", "health", "work_orders.jsonl")) or []
+    newest: Dict[str, dict] = {}
+    for r in orders:
+        newest[str(r.get("order_id"))] = r
+    opened_today = [o for o in newest if o.startswith(f"WO-{data_day}")]
+    open_all = [o for o, r in newest.items() if str(r.get("status", "")).upper() == "OPEN"]
+    cap = [o for o, r in newest.items() if str(r.get("status", "")).upper() == "OPEN" and "CAPABILITY" in (r.get("lenses") or [])]
+    lines.append(f"work orders: {len(opened_today)} opened on {data_day}; {len(open_all)} open, of which {len(cap)} capability churn")
+    tel = _read_jsonl(os.path.join(root, "data", "forward", "telemetry.jsonl")) or []
+    fills = [t for t in tel if str(t.get("day") or t.get("date") or "").startswith(data_day) and "fill" in json.dumps(t).lower()]
+    lines.append(f"forward fills on {data_day}: {len(fills)} (ruling d: digest, not P1)")
+    hb = _read_json(os.path.join(root, "data", "health", "watcher_heartbeat.json"))
+    if hb:
+        lines.append(f"watcher: day {hb.get('day')}, alarms this cycle {hb.get('alarms_this_cycle')}")
+    else:
+        lines.append("watcher heartbeat: ABSENT")
+    if daemon_alive is not None:
+        down = sorted(n for n, a in daemon_alive.items() if not a)
+        lines.append("daemons: " + (f"{len(daemon_alive)} managed, all running" if not down else f"{len(down)} DOWN — {', '.join(down)}"))
+    # F129 / CL-540: what the estate healed itself goes here, never to the phone
+    try:
+        from . import outbox as _ob
+        back = Counter(str(r.get("loop")) for r in _ob.rows_of_kind(_ob.read(root), "self_healed", day))
+        if back:
+            lines.append(f"loops that stopped and came back by themselves on {day}: "
+                         + ", ".join(f"{k} {v}" for k, v in sorted(back.items())))
+    except Exception as e:                                  # noqa: BLE001
+        lines.append(f"self-healed loops: UNREAD ({e!r})"[:200])
+    # F116 / CL-405: the receipt chain's word every day, ready or not, so a
+    # chain left unanchored (no mirror) is seen before it is the one that refuses
+    try:
+        from adaptive_apex.reporting import receipts as _RC
+        _r = _RC.append_readiness(_RC.chain_path(root))
+        lines.append("receipt chain: " + ("READY" if _r["ready"] else f"REFUSING ({_r['cause']})")
+                     + f", {_r['rows']} rows, anchor {_r['anchor']}"
+                     + (", a heal is pending" if _r["heal_pending"] else ""))
+    except Exception as e:                                  # noqa: BLE001
+        lines.append(f"receipt chain: UNREAD ({e!r})"[:200])
+    # F91 / CL-305: handed builds by session (the nightly's record)
+    asg = _read_json(os.path.join(root, "data", "health", "assignments_health.json"))
+    if asg is not None:
+        by: Dict[str, List[str]] = {}
+        for f in asg.get("findings") or []:
+            by.setdefault(str(f.get("session")), []).append(f"{f.get('kind')} {f.get('cluster')}")
+        tag = " (shadow)" if asg.get("shadow") else ""
+        lines.append(f"assignments{tag} ({asg.get('run_on')}): "
+                     + ("; ".join(f"{s}: {', '.join(v)}" for s, v in sorted(by.items()))
+                        if by else f"{len(asg.get('checked') or [])} assigned, no condition"))
+    # F140 / CL-599: closes that finished CLOSED and are not yet relayed are a digest line, never a page
+    try:
+        from adaptive_apex.governance import close_queue as _CQ
+        _jobs = _CQ.fold(_CQ.read(os.path.join(root, _CQ.RECORD_REL))).values()
+        _closed = [j.cluster for j in _jobs if j.state == _CQ.DONE and not j.reported and j.outcome == _CQ.CLOSED]
+        _open = [j.cluster for j in _jobs if j.state in _CQ.ACTIVE]
+        if _closed or _open:
+            lines.append("closes: " + (f"CLOSED, not yet relayed: {', '.join(_closed)}" if _closed else "none closed unrelayed")
+                         + (f"; queued or running: {', '.join(_open)}" if _open else ""))
+    except Exception as e:                                  # noqa: BLE001
+        lines.append(f"closes: UNREAD ({e!r})"[:200])
+    # F182 / CL-717: the disk's free space and its fall every day, paging or not
+    try:
+        from adaptive_apex.health import disk_watch as _DW
+        _rows = _DW.read(root)
+        if _rows:
+            _at = max(float(r["at"]) for r in _rows if isinstance(r.get("at"), (int, float)))
+            for _r in _DW.assess(_rows, now=_at).values():
+                lines.append(_DW.describe(_r))
+        else:
+            lines.append("disk: no free-space record yet")
+    except Exception as e:                                  # noqa: BLE001
+        lines.append(f"disk: UNREAD ({e!r})"[:200])
+    if candidates is not None:
+        p0 = sum(1 for c in candidates if c.tier == P0); p1 = sum(1 for c in candidates if c.tier == P1)
+        lines.append(f"open conditions: {p0} P0, {p1} P1")
+    lines.extend(_shelf_and_needs_lines(root, day=day, candidates=candidates))
+    # the ASK tier's drafts (2026-10-04): what the owner confirmed from his phone and no session has applied
+    try:
+        from .ask import confirmed_unapplied, asks as _asks, spent_today
+        cu = confirmed_unapplied(root)
+        if cu:
+            lines.append(f"drafts CONFIRMED and awaiting a session: {', '.join(d['draft_id'] for d in cu)}"
+                         " (a session applies them by the record's own route)")
+        rows = _asks(root)
+        n_asks = sum(1 for r in rows if r.get("kind") == "ask" and r.get("day") == data_day)
+        if n_asks:
+            lines.append(f"asks on {data_day}: {n_asks}, USD {spent_today(rows, data_day):.2f}")
+    except Exception:
+        pass
+    return lines, data_day

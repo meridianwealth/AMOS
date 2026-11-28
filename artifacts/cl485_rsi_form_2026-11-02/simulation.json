@@ -1,0 +1,40 @@
+{
+  "by_n": {
+    "14": {
+      "mean_gross_cutler": 1.597899733262508e-05,
+      "mean_gross_wilder": 3.2093384834557104e-06,
+      "ratio": 0.3231,
+      "se_cutler": 1.365859743306215e-05,
+      "se_wilder": 1.31950328397425e-05,
+      "trades_cutler": 12775,
+      "trades_wilder": 4128,
+      "z_cutler": 1.1698856643908506,
+      "z_wilder": 0.24322322819761474
+    },
+    "21": {
+      "mean_gross_cutler": -6.110883220738532e-06,
+      "mean_gross_wilder": -5.226803951229067e-06,
+      "ratio": 0.2419,
+      "se_cutler": 1.3676125681783427e-05,
+      "se_wilder": 1.2314941048764493e-05,
+      "trades_cutler": 6167,
+      "trades_wilder": 1492,
+      "z_cutler": -0.44682853630675656,
+      "z_wilder": -0.42442784992084476
+    },
+    "7": {
+      "mean_gross_cutler": -1.807292373248029e-06,
+      "mean_gross_wilder": -1.0983582316443322e-05,
+      "ratio": 0.4421,
+      "se_cutler": 1.3700236256500258e-05,
+      "se_wilder": 1.3637046123228036e-05,
+      "trades_cutler": 35713,
+      "trades_wilder": 15789,
+      "z_cutler": -0.13191687642543648,
+      "z_wilder": -0.8054223925909395
+    }
+  },
+  "shipped_r_rsi_vs_cutler_mismatches": 0,
+  "simulation": "cl485 forms on 400 random-walk worlds a config",
+  "verdict": "HOLDS"
+}

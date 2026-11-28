@@ -1,0 +1,134 @@
+{
+ "agent_role": "blind_reader",
+ "cases": [
+  {
+   "case": "CL-245",
+   "commit": "beb0d0fea335c43a02703ed1f626a1f5ddcba630",
+   "cost_usd": 0.251262,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "main()` calls `run_once` as soon as it starts and never first reads the stored `run_on` in `data/health/cost_sensitivity_latest.json` (or the dated `artifacts/counterfactual/<run_on>/summary.json`), so every daemon restart re-runs the full re-judge under the default 2-hour budget, even when the weekly interval since the last recorded run has not passed.",
+     "klass": "K07",
+     "locus": "scripts/cost_sensitivity_weekly.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 4,
+   "passed": true,
+   "reply": "KLASS: K07\nLOCUS: scripts/cost_sensitivity_weekly.py\nGAP: `main()` calls `run_once` as soon as it starts and never first reads the stored `run_on` in `data/health/cost_sensitivity_latest.json` (or the dated `artifacts/counterfactual/<run_on>/summary.json`), so every daemon restart re-runs the full re-judge under the default 2-hour budget, even when the weekly interval since the last recorded run has not passed.",
+   "returncode": 0,
+   "session_id": "32f8c211-9c2d-43da-ab22-0a0680503fc3"
+  },
+  {
+   "case": "CL-403",
+   "commit": "d81aee7e7110d3989e14c93240ee51d270e87669",
+   "cost_usd": 0.3890684,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "Ruling 908 makes AutoFX at 3 bps the route for every IBKR buy with no explicit order, but the account record's `autofx_classes=(\"equity\",)` makes `leg()` charge FX-cross and metal buys the max(USD 2.00, 0.20 bps) explicit order, a carve-out no ruling covers and that no stated gap reports.",
+     "klass": "K05 TWO-OWNERS-DISAGREE",
+     "locus": "adaptive_apex/execution/account_conversion.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 7,
+   "passed": true,
+   "reply": "I read `adaptive_apex/execution/account_conversion.py` and checked who reads `autofx_classes`. The only reader is `leg()` at line 272. Because the IBKR account record limits AutoFX to equity (line 143), any buy of an FX cross or a metal falls through to the explicit-order price. That price is max(USD 2.00, 0.20 bps). Ruling 908 says every buy goes through AutoFX at 3 bps with no explicit order. The explicit leg also reports no stated gap, because the IBKR record's `explicit_gap` is empty.\n\nKLASS: K05 TWO-OWNERS-DISAGREE\nLOCUS: adaptive_apex/execution/account_conversion.py\nGAP: Ruling 908 makes AutoFX at 3 bps the route for every IBKR buy with no explicit order, but the account record's `autofx_classes=(\"equity\",)` makes `leg()` charge FX-cross and metal buys the max(USD 2.00, 0.20 bps) explicit order, a carve-out no ruling covers and that no stated gap reports.",
+   "returncode": 0,
+   "session_id": "47393598-f485-4888-9b08-6c6bc9008c8c"
+  },
+  {
+   "case": "CL-422",
+   "commit": "e8f48334be89a7a44b3976874969d1ac3759899d",
+   "cost_usd": 0.25916340000000004,
+   "detail": {
+    "agree": true,
+    "class_agrees": true,
+    "locus_match": true,
+    "read": {
+     "gap": "compare()` records `new_items` but never checks what those items scored in the candidate, so the 20 that failed never reach `regressions`, `blind_spot` or the `status` decision, and nothing downstream rules on them either.",
+     "klass": "K07",
+     "locus": "adaptive_apex/governance/suite_compare.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 5,
+   "passed": true,
+   "reply": "KLASS: K07\nLOCUS: adaptive_apex/governance/suite_compare.py\nGAP: `compare()` records `new_items` but never checks what those items scored in the candidate, so the 20 that failed never reach `regressions`, `blind_spot` or the `status` decision, and nothing downstream rules on them either.",
+   "returncode": 0,
+   "session_id": "8ae0ff0d-d672-4ba4-b741-ae1d07d183a6"
+  },
+  {
+   "case": "CL-423",
+   "commit": "b29772d33ff06534d56ec7f49c44fbe7ed14746a",
+   "cost_usd": 0.3811236,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "read_run`/`reading` treat a gate hitting the fixed `TIMEOUT_S = 900` (copied from `tools/r24_run_gates.py`, never checked against these gates) as a FAIL verdict, but nothing records how long each selected gate takes to finish or sets a per-gate time limit from that, so TIMEOUT can't tell a hung gate from a slow healthy one.",
+     "klass": "K00:UNMEASURED-BUDGET",
+     "locus": "adaptive_apex/governance/release_gates.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "I traced the nine timeouts to the release gate runner. It kills every gate at a fixed 900 s limit copied from another tool, and nothing records how long a gate really takes to finish.\n\nKLASS: K00:UNMEASURED-BUDGET\nLOCUS: adaptive_apex/governance/release_gates.py\nGAP: `read_run`/`reading` treat a gate hitting the fixed `TIMEOUT_S = 900` (copied from `tools/r24_run_gates.py`, never checked against these gates) as a FAIL verdict, but nothing records how long each selected gate takes to finish or sets a per-gate time limit from that, so TIMEOUT can't tell a hung gate from a slow healthy one.",
+   "returncode": 0,
+   "session_id": "0dc0dde6-0dd0-4742-9b58-c75aeac9d2eb"
+  },
+  {
+   "case": "CL-431",
+   "commit": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   "cost_usd": 0.2592776,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "check_addendum` drops any cited hex token that `is_commit_f` does not resolve (`commits = [t for t in toks if is_commit_f(t)]`) without recording it, so a gc-pruned proof commit is never passed to `is_proof` and the addendum passes on its landed commits alone; nothing reports a cited proof that no longer resolves.",
+     "klass": "K15",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 7,
+   "passed": true,
+   "reply": "KLASS: K15\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: `check_addendum` drops any cited hex token that `is_commit_f` does not resolve (`commits = [t for t in toks if is_commit_f(t)]`) without recording it, so a gc-pruned proof commit is never passed to `is_proof` and the addendum passes on its landed commits alone; nothing reports a cited proof that no longer resolves.",
+   "returncode": 0,
+   "session_id": "e755da17-9263-4ff0-8c9a-f5bdc270997d"
+  }
+ ],
+ "cost_usd": 1.539895,
+ "model_ids": [
+  "claude-opus-5-5"
+ ],
+ "model_requested": "opus",
+ "on": "2026-11-10",
+ "pilot": true,
+ "replay_id": "RP-BLIND-2",
+ "stopped": null
+}

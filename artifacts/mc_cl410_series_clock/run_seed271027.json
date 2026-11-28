@@ -1,0 +1,475 @@
+{
+ "live_leg": {
+  "holds": true,
+  "intraday_vs_triangulation": {
+   "agree": 0,
+   "disagree": 0
+  },
+  "offset_symbol_names": {
+   "FOREX": [
+    "AUDCAD.FOREX",
+    "AUDMXN.FOREX",
+    "AUDNOK.FOREX",
+    "AUDSEK.FOREX",
+    "AUDZAR.FOREX",
+    "CADMXN.FOREX",
+    "CADNOK.FOREX",
+    "CADSEK.FOREX",
+    "CADSGD.FOREX",
+    "CADZAR.FOREX",
+    "CHFEUR.FOREX",
+    "CHFMXN.FOREX",
+    "CHFNOK.FOREX",
+    "CHFSEK.FOREX",
+    "CHFSGD.FOREX",
+    "CHFZAR.FOREX",
+    "EURCHF.FOREX",
+    "EURMXN.FOREX",
+    "EURUSD.FOREX",
+    "EURZAR.FOREX",
+    "GBPMXN.FOREX",
+    "GBPSGD.FOREX",
+    "GBPZAR.FOREX",
+    "JPYZAR.FOREX",
+    "MXNJPY.FOREX",
+    "MXNZAR.FOREX",
+    "NOKGBP.FOREX",
+    "NOKJPY.FOREX",
+    "NZDSGD.FOREX",
+    "NZDZAR.FOREX",
+    "SEKAUD.FOREX",
+    "SEKCAD.FOREX",
+    "SEKJPY.FOREX",
+    "SGDAUD.FOREX",
+    "SGDCHF.FOREX",
+    "SGDMXN.FOREX",
+    "SGDNOK.FOREX",
+    "SGDNZD.FOREX",
+    "SGDSEK.FOREX",
+    "SGDZAR.FOREX",
+    "USDEUR.FOREX",
+    "ZARAUD.FOREX",
+    "ZARCAD.FOREX",
+    "ZARCHF.FOREX",
+    "ZARGBP.FOREX",
+    "ZARNOK.FOREX",
+    "ZARNZD.FOREX",
+    "ZARSEK.FOREX"
+   ]
+  },
+  "offset_symbols": {
+   "FOREX": 48
+  },
+  "per_class": {
+   "AS": {
+    "ALIGNED": 62,
+    "MIXED": 0,
+    "OFFSET": 0,
+    "UNMEASURED": 202,
+    "UNRELATED": 0
+   },
+   "AU": {
+    "ALIGNED": 238,
+    "MIXED": 2,
+    "OFFSET": 0,
+    "UNMEASURED": 713,
+    "UNRELATED": 0
+   },
+   "CC": {
+    "ALIGNED": 3576,
+    "MIXED": 11,
+    "OFFSET": 0,
+    "UNMEASURED": 2081,
+    "UNRELATED": 238
+   },
+   "CO": {
+    "ALIGNED": 47,
+    "MIXED": 0,
+    "OFFSET": 0,
+    "UNMEASURED": 205,
+    "UNRELATED": 1
+   },
+   "FOREX": {
+    "ALIGNED": 2411,
+    "MIXED": 152,
+    "OFFSET": 834,
+    "UNMEASURED": 15800,
+    "UNRELATED": 1197
+   },
+   "HK": {
+    "ALIGNED": 427,
+    "MIXED": 0,
+    "OFFSET": 0,
+    "UNMEASURED": 391,
+    "UNRELATED": 1
+   },
+   "KO": {
+    "ALIGNED": 248,
+    "MIXED": 0,
+    "OFFSET": 0,
+    "UNMEASURED": 715,
+    "UNRELATED": 1
+   },
+   "LSE": {
+    "ALIGNED": 215,
+    "MIXED": 1,
+    "OFFSET": 0,
+    "UNMEASURED": 788,
+    "UNRELATED": 0
+   },
+   "PA": {
+    "ALIGNED": 48,
+    "MIXED": 0,
+    "OFFSET": 0,
+    "UNMEASURED": 236,
+    "UNRELATED": 0
+   },
+   "SW": {
+    "ALIGNED": 252,
+    "MIXED": 0,
+    "OFFSET": 0,
+    "UNMEASURED": 1142,
+    "UNRELATED": 0
+   },
+   "TO": {
+    "ALIGNED": 555,
+    "MIXED": 7,
+    "OFFSET": 0,
+    "UNMEASURED": 2222,
+    "UNRELATED": 2
+   },
+   "US": {
+    "ALIGNED": 9378,
+    "MIXED": 251,
+    "OFFSET": 0,
+    "UNMEASURED": 33735,
+    "UNRELATED": 146
+   },
+   "XETRA": {
+    "ALIGNED": 48,
+    "MIXED": 0,
+    "OFFSET": 0,
+    "UNMEASURED": 190,
+    "UNRELATED": 0
+   }
+  },
+  "sizing": {
+   "as_of": "2026-10-26",
+   "basis": "returns on own rows, then aligned as returns; max(all-day, stress-day)",
+   "common_dates": {
+    "aligned": 148,
+    "aligned_first": "2025-06-30",
+    "naive_full": 2269
+   },
+   "corr": {
+    "009150.KO|CHFSGD.FOREX": {
+     "aligned": 0.65162,
+     "naive_full": -0.020264,
+     "naive_same_dates": 0.001969
+    },
+    "009150.KO|CHFZAR.FOREX": {
+     "aligned": 0.235873,
+     "naive_full": -0.155848,
+     "naive_same_dates": -0.275594
+    },
+    "009150.KO|MXNZAR.FOREX": {
+     "aligned": 0.005118,
+     "naive_full": -0.001825,
+     "naive_same_dates": -0.163629
+    },
+    "ABBN.SW|CHFSGD.FOREX": {
+     "aligned": 0.022599,
+     "naive_full": -0.141478,
+     "naive_same_dates": 0.290166
+    },
+    "ABBN.SW|CHFZAR.FOREX": {
+     "aligned": -0.225871,
+     "naive_full": -0.133405,
+     "naive_same_dates": 0.219172
+    },
+    "ABBN.SW|MXNZAR.FOREX": {
+     "aligned": 0.33189,
+     "naive_full": 0.060926,
+     "naive_same_dates": -0.11045
+    },
+    "AIQUY.US|CHFSGD.FOREX": {
+     "aligned": 0.144454,
+     "naive_full": -0.005224,
+     "naive_same_dates": 0.528571
+    },
+    "AIQUY.US|CHFZAR.FOREX": {
+     "aligned": -0.092844,
+     "naive_full": 0.013529,
+     "naive_same_dates": -0.047845
+    },
+    "AIQUY.US|MXNZAR.FOREX": {
+     "aligned": 0.214719,
+     "naive_full": 0.03616,
+     "naive_same_dates": -0.14762
+    },
+    "AMD.US|CHFSGD.FOREX": {
+     "aligned": -0.089515,
+     "naive_full": 0.030982,
+     "naive_same_dates": 0.070832
+    },
+    "AMD.US|CHFZAR.FOREX": {
+     "aligned": 0.15695,
+     "naive_full": 0.015159,
+     "naive_same_dates": 0.192736
+    },
+    "AMD.US|MXNZAR.FOREX": {
+     "aligned": -0.113579,
+     "naive_full": 0.012069,
+     "naive_same_dates": 0.026354
+    },
+    "ATEYY.US|CHFSGD.FOREX": {
+     "aligned": 0.127572,
+     "naive_full": -0.00868,
+     "naive_same_dates": 0.12046
+    },
+    "ATEYY.US|CHFZAR.FOREX": {
+     "aligned": 0.175548,
+     "naive_full": -0.097754,
+     "naive_same_dates": 0.108341
+    },
+    "ATEYY.US|MXNZAR.FOREX": {
+     "aligned": -0.280376,
+     "naive_full": 0.004227,
+     "naive_same_dates": 0.209975
+    },
+    "CHFSGD.FOREX|CHFZAR.FOREX": {
+     "aligned": 0.342456,
+     "naive_full": 0.559152,
+     "naive_same_dates": 0.747993
+    },
+    "CHFSGD.FOREX|CHRW.US": {
+     "aligned": -0.030842,
+     "naive_full": -0.029554,
+     "naive_same_dates": 0.203172
+    },
+    "CHFSGD.FOREX|DPLM.LSE": {
+     "aligned": -0.13196,
+     "naive_full": -0.039951,
+     "naive_same_dates": 0.465972
+    },
+    "CHFSGD.FOREX|MCK.US": {
+     "aligned": 0.007712,
+     "naive_full": -0.016142,
+     "naive_same_dates": 0.000951
+    },
+    "CHFSGD.FOREX|MXNZAR.FOREX": {
+     "aligned": -0.127502,
+     "naive_full": 0.099568,
+     "naive_same_dates": 0.179138
+    },
+    "CHFSGD.FOREX|PSO.US": {
+     "aligned": -0.040369,
+     "naive_full": 0.063888,
+     "naive_same_dates": 0.123921
+    },
+    "CHFZAR.FOREX|CHRW.US": {
+     "aligned": 0.110032,
+     "naive_full": -0.034324,
+     "naive_same_dates": 0.166734
+    },
+    "CHFZAR.FOREX|DPLM.LSE": {
+     "aligned": -0.036004,
+     "naive_full": -0.079072,
+     "naive_same_dates": 0.18843
+    },
+    "CHFZAR.FOREX|MCK.US": {
+     "aligned": 0.008741,
+     "naive_full": -0.000233,
+     "naive_same_dates": 0.346899
+    },
+    "CHFZAR.FOREX|MXNZAR.FOREX": {
+     "aligned": 0.602809,
+     "naive_full": 0.013813,
+     "naive_same_dates": 0.516743
+    },
+    "CHFZAR.FOREX|PSO.US": {
+     "aligned": -0.043576,
+     "naive_full": 0.108868,
+     "naive_same_dates": 0.077746
+    },
+    "CHRW.US|MXNZAR.FOREX": {
+     "aligned": 0.135986,
+     "naive_full": 0.006231,
+     "naive_same_dates": 0.752683
+    },
+    "DPLM.LSE|MXNZAR.FOREX": {
+     "aligned": 0.149407,
+     "naive_full": 0.015758,
+     "naive_same_dates": -0.009844
+    },
+    "MCK.US|MXNZAR.FOREX": {
+     "aligned": -0.040431,
+     "naive_full": 0.001409,
+     "naive_same_dates": 0.806819
+    },
+    "MXNZAR.FOREX|PSO.US": {
+     "aligned": 0.510811,
+     "naive_full": 0.006851,
+     "naive_same_dates": 0.133328
+    }
+   },
+   "state": "RAN"
+  },
+  "state": "RAN",
+  "symbols": 1337,
+  "unmeasured_by_floor": {
+   "AS": 3,
+   "AU": 10,
+   "CC": 283,
+   "CO": 2,
+   "FOREX": 150,
+   "HK": 28,
+   "KO": 21,
+   "LSE": 6,
+   "PA": 2,
+   "SW": 14,
+   "TO": 25,
+   "US": 618,
+   "XETRA": 2
+  }
+ },
+ "prereg_sha1": "13f9ad1338d6933bb39b99b85b813f1c6d1dc3de",
+ "result": {
+  "detail": {
+   "I10_accounting_failures": 0,
+   "I11_session_aligned_share": 1.0,
+   "I11_session_offset": 0,
+   "I1_offset_share_on_aligned": 0.00125,
+   "I2_power": 0.9986111111111111,
+   "I3_partial_quarters_unmeasured": 200,
+   "I3_short_measured": 0,
+   "I3_unrelated_offset": 0,
+   "I3_unrelated_share": 0.9997058823529412,
+   "I4_break_quarter_moved_whole": 0,
+   "I4_wrongly_moved_share": 0.0009837891797657714,
+   "I4b_break_quarter_left_whole": 4,
+   "I5_align_max_j2_j0": 0.020479982785840053,
+   "I5_align_max_j2_j0_same_dates": 0.0,
+   "I5_align_moved": 0,
+   "I5_rmse_off_break": {
+    "J0": 0.35758099557540995,
+    "J1": 0.12648080680993865,
+    "J2": 0.03992610075412778,
+    "J3": 0.053944586364304124,
+    "J4": 0.18591874620260043
+   },
+   "I6_rmse": {
+    "S-ALIGN": {
+     "J2": 0.026595966056534786,
+     "J3": 0.053163669877912566,
+     "J4": 0.03164667155849433
+    },
+    "S-BREAK": {
+     "J2": 0.03410606272806513,
+     "J3": 0.05368327598246658,
+     "J4": 0.12186110092819565
+    },
+    "S-OFF": {
+     "J2": 0.04499959475425098,
+     "J3": 0.05420463703247222,
+     "J4": 0.2329837600770964
+    }
+   },
+   "I8_tie_moved_quarters": 0,
+   "I8_tie_n": 607,
+   "I8_tie_reject_rate": 0.0,
+   "I9_legoff_verdicts": {
+    "ALIGNED": 0,
+    "MIXED": 0,
+    "OFFSET": 0,
+    "UNMEASURED": 2846,
+    "UNRELATED": 754
+   },
+   "LIMIT_attenuation_J2_over_rho_S-OFF": 0.9223
+  },
+  "invariants": {
+   "I1": true,
+   "I10": true,
+   "I11": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I4b": false,
+   "I5": true,
+   "I6": true,
+   "I7": true,
+   "I8": true,
+   "I9": true
+  },
+  "plants_red": {
+   "argmax": true,
+   "dropheld": true,
+   "nomonths": true,
+   "notest": true,
+   "shiftall": true
+  },
+  "sensitivity": {
+   "ALPHA_0.01": {
+    "I1": 0.004166666666666667,
+    "I2": 0.9972222222222222,
+    "I4": 0.00029353489396051957,
+    "invariants": {
+     "I1": true,
+     "I10": true,
+     "I11": true,
+     "I2": true,
+     "I3": true,
+     "I4": true,
+     "I4b": false,
+     "I5": true,
+     "I6": true,
+     "I8": true,
+     "I9": true
+    }
+   },
+   "K1_year_vs_K2_quarter_mixed_period_share_S-BREAK": {
+    "quarter": 0.0375,
+    "year": 0.18
+   },
+   "R_MIN_0.4": {
+    "I1": 0.003472222222222222,
+    "I2": 0.9958333333333333,
+    "I4": 0.00029353489396051957,
+    "invariants": {
+     "I1": true,
+     "I10": true,
+     "I11": true,
+     "I2": true,
+     "I3": true,
+     "I4": true,
+     "I4b": false,
+     "I5": true,
+     "I6": true,
+     "I8": true,
+     "I9": true
+    }
+   },
+   "R_MIN_0.6": {
+    "I1": 0.003472222222222222,
+    "I2": 0.9958333333333333,
+    "I4": 0.00029353489396051957,
+    "invariants": {
+     "I1": true,
+     "I10": true,
+     "I11": true,
+     "I2": true,
+     "I3": true,
+     "I4": true,
+     "I4b": false,
+     "I5": true,
+     "I6": true,
+     "I8": true,
+     "I9": true
+    }
+   }
+  },
+  "twin_green": true
+ },
+ "verdict": "RED",
+ "worlds": 200
+}

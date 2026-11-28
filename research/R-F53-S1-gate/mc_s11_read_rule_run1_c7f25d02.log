@@ -1,0 +1,27 @@
+O5 Pocock constant, calibrated under IR 0 on seed 20261118: 2.3371
+seed 7
+  IR 0.0: O0 0.478  O1 0.053  O3 0.009  O5 0.049
+  IR 0.5: O0 0.647  O1 0.216  O3 0.032  O5 0.150
+  IR 1.0: O0 0.812  O1 0.522  O3 0.147  O5 0.392
+  IR 2.0: O0 0.976  O1 0.963  O3 0.706  O5 0.905
+  plant RED True  H1 True  OVERTURN (O5 beats O3 by >= 0.10 at IR 1 or 2) True
+seed 11
+  IR 0.0: O0 0.470  O1 0.046  O3 0.006  O5 0.044
+  IR 0.5: O0 0.667  O1 0.216  O3 0.038  O5 0.152
+  IR 1.0: O0 0.812  O1 0.545  O3 0.146  O5 0.399
+  IR 2.0: O0 0.973  O1 0.969  O3 0.714  O5 0.913
+  plant RED True  H1 True  OVERTURN (O5 beats O3 by >= 0.10 at IR 1 or 2) True
+seed 767
+  IR 0.0: O0 0.470  O1 0.048  O3 0.009  O5 0.049
+  IR 0.5: O0 0.650  O1 0.212  O3 0.032  O5 0.164
+  IR 1.0: O0 0.809  O1 0.516  O3 0.143  O5 0.389
+  IR 2.0: O0 0.978  O1 0.969  O3 0.706  O5 0.911
+  plant RED True  H1 True  OVERTURN (O5 beats O3 by >= 0.10 at IR 1 or 2) True
+seed 31117
+  IR 0.0: O0 0.480  O1 0.054  O3 0.008  O5 0.053
+  IR 0.5: O0 0.658  O1 0.222  O3 0.035  O5 0.163
+  IR 1.0: O0 0.814  O1 0.547  O3 0.149  O5 0.410
+  IR 2.0: O0 0.978  O1 0.972  O3 0.714  O5 0.906
+  plant RED True  H1 True  OVERTURN (O5 beats O3 by >= 0.10 at IR 1 or 2) True
+VERDICT: read the overturn lines (H1 and the plant hold)
+rc 0

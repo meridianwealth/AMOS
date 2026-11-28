@@ -1,0 +1,24 @@
+fee tiers read PER PAIR: 113 of 115 priced by the venue
+  taker 80.0 / maker 38.0 bps: 45 pair(s)  e.g. ['MULTI-USD', 'SYND-USD', 'BLESS-USD']
+  taker 80.0 / maker 40.0 bps: 68 pair(s)  e.g. ['BTC-USD', 'ETH-USD', 'SOL-USD']
+  NO FEE RETURNED for 2: ['MLN-USD', 'LTC-USD'] — these are SKIPPED, never given another pair's rate
+  10/115  last VELVET-USD spread 50.13 bps
+  20/115  last RPL-USD spread 32.92 bps
+  30/115  last STBL-USD spread 19.47 bps
+  40/115  last INIT-USD spread 121.38 bps
+  50/115  last ENSO-USD spread 50.25 bps
+  60/115  last BLZ-USD spread 86.96 bps
+  70/115  last BEAM-USD spread 46.71 bps
+  80/115  last CHR-USD spread 37.41 bps
+  90/115  last GAS-USD spread 231.39 bps
+  100/115  last REQ-USD spread 47.73 bps
+  110/115  last MOVR-USD spread 36.39 bps
+  115/115  last BERA-USD spread 46.19 bps
+
+measured 109 instruments · not listed 5 · sample failures 3
+quoted spread bps: median 39.722  p10 8.776  p90 444.444  max 18095.238
+exactly zero (would be refused): 0
+cannot absorb USD 1,000 on the visible book: 0
+not listed on Kraken: ['KIN-USD', 'KP3R-USD', 'MLN-USD', 'CLV-USD', 'LTC-USD']
+first failures: [('UXLINK-USD', 'PerInstrumentMisuse: a one-sided book has no spread; it is not a zero'), ('UXLINK-USD', 'PerInstrumentMisuse: a one-sided book has no spread; it is not a zero'), ('UXLINK-USD', 'PerInstrumentMisuse: a one-sided book has no spread; it is not a zero')]
+-> C:/t/a8e1/A2.jsonl

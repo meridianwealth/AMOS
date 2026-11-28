@@ -1,0 +1,209 @@
+{
+ "group": "stage_I",
+ "count": 11,
+ "questions": [
+  {
+   "id": "CQ-I01",
+   "source": "Part 1",
+   "family": "I Paper & execution",
+   "text": "Does an isolated paper route produce one complete round trip — signal → intent → ack/modelled non-fill → fill → exit → position/cash → cost receipt — plus one NO_TRADE, with no real-order path; and which lifecycle transition first blocks?",
+   "required_answer_form": "PASS/FAIL/NOT_RUN + first blocked transition",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09",
+   "part2_extension": null,
+   "part2_variant_example": "Current isolated and R2 legitimate paper producer/trade/order consumers",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-I02",
+   "source": "Part 1",
+   "family": "I Paper & execution",
+   "text": "Is each paper hold/gate enforced by an effective signed research clause or by an optional/historical rule? Apply three tests: necessity (prevents a still-applicable mandatory failure?), counterfactual (isolated replay with only the optional control changed), downstream displacement (any new violation/ledger error/cost?).",
+   "required_answer_form": "EFFECTIVE/OPTIONAL/CONTRADICTORY/UNKNOWN + three receipts",
+   "trigger": "MANDATORY_WHEN_EXECUTION; MANDATORY_WHEN_EXPOSURE",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": "compound / too long",
+    "recommendation": "SPLIT into one open probe + one acceptance check"
+   },
+   "answer_depends_on": "owner decision",
+   "lens": "T09 Costs, fees, FX, financing/swap",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q04 | Which apparent compliance/Sharia blockers are research-only policy overreach, not ratified Stage1 obligations?",
+   "part2_variants_merged": 4
+  },
+  {
+   "id": "CQ-I03",
+   "source": "Part 1",
+   "family": "I Paper & execution",
+   "text": "Is order egress PAPER or NON_EXECUTING_SHADOW, are live-order credentials absent, and does a direct forbidden live-order attempt fail in a safe test?",
+   "required_answer_form": "Mode + isolation attestation",
+   "trigger": "MANDATORY_WHEN_CLAIMING_PAPER; MANDATORY_WHEN_SAFETY",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "O07 Security / secrets / access",
+   "related_lf": "LF15",
+   "part2_extension": null,
+   "part2_variant_example": "Q03 | What are our available research-only vs real prospective paper vs live rights and environmental isolation?",
+   "part2_variants_merged": 3
+  },
+  {
+   "id": "CQ-I04",
+   "source": "Part 1",
+   "family": "I Paper & execution",
+   "text": "For paper orders, is fill provenance BROKER_PAPER or MODELLED, did the message reach a broker-paper account or only an internal ledger, and are quote/depth/time, fee tier and non-fill rules recorded?",
+   "required_answer_form": "Provenance + order/ack/fill IDs",
+   "trigger": "MANDATORY_WHEN_CLAIMING_PAPER",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09"
+  },
+  {
+   "id": "CQ-I05",
+   "source": "Part 1",
+   "family": "I Paper & execution",
+   "text": "Is net expectancy positive after measured fees, executable spread, slippage/impact, FX/tax, non-fills and tail effects — with no opportunity P&L credited to rejected/non-filled orders?",
+   "required_answer_form": "Net value in one currency + assumptions",
+   "trigger": "CONDITIONAL_ECONOMIC; MANDATORY_WHEN_CLAIMING_PAPER",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09",
+   "part2_extension": null,
+   "part2_variant_example": "Is the advantage positive after all realistic costs?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-I06",
+   "source": "Part 1",
+   "family": "I Paper & execution",
+   "text": "What portion of the predicted move remains at the actual reachable entry time after decision latency, and does reachable markout exceed round-trip costs (no spread double charge)?",
+   "required_answer_form": "Numeric amount + arrival quotes + clock",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09"
+  },
+  {
+   "id": "CQ-I07",
+   "source": "Part 1",
+   "family": "I Paper & execution",
+   "text": "With identical decisions, does moving from optimistic to conservative pricing/non-fill treatment reverse the result — i.e. is the simulator realistic versus actual venue state?",
+   "required_answer_form": "YES/NO + first failing assumption",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "STATEMENT/OTHER",
+    "issues": null,
+    "recommendation": "REFRAME as an open question with a measurable answer"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T08 Execution, fills, slippage, latency",
+   "related_lf": "LF09",
+   "part2_extension": null,
+   "part2_variant_example": "Q17 Is there a model of paper-to-broker shortfall calibrated to actual size/venue?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-I08",
+   "source": "Part 1",
+   "family": "I Paper & execution",
+   "text": "What is the grounded capacity / market impact at planned size, with observed spread and depth?",
+   "required_answer_form": "Capacity estimate + uncertainty",
+   "trigger": "MANDATORY_FOR_ECONOMIC_CLAIM; MANDATORY_WHEN_TRADING",
+   "framing": {
+    "form": "OPEN",
+    "issues": null,
+    "recommendation": "KEEP — good open framing"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "T07 Position sizing / Kelly / leverage",
+   "related_lf": "LF08",
+   "part2_extension": null,
+   "part2_variant_example": "Can Apex actually capture it at the intended size and timing?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-I09",
+   "source": "Part 1",
+   "family": "I Paper & execution",
+   "text": "Is a positive lower-bound net return established on locked prospective observations versus the comparator under specified cost/fill scenarios — is any candidate net executable edge independently qualified?",
+   "required_answer_form": "Lower bound + verdict + scope",
+   "trigger": "CONDITIONAL_ECONOMIC",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T01 Edge hypothesis / economic mechanism",
+   "related_lf": "LF02",
+   "part2_extension": null,
+   "part2_variant_example": "Is the actual adopted T0/T1 mechanical route complete, independently reconciled and correctly scored? Can any credible mechanism generate after-cost qualified opportunities? What true positive rate and effective independent sample accrual is achievable in eligible venues without contamination?",
+   "part2_variants_merged": 1
+  },
+  {
+   "id": "CQ-I10",
+   "source": "Part 1",
+   "family": "I Paper & execution",
+   "text": "Does the result repeat on new prospective samples and regimes, including missed opportunities, decay, capacity and adverse fill stress?",
+   "required_answer_form": "Repeatability verdict",
+   "trigger": "Ask only if it changes a decision (V6.2.1)",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "market time / sample",
+   "lens": "T04 Timeframe / holding period / signal decay",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Can profitability become nearly locked?",
+   "part2_variants_merged": 2
+  },
+  {
+   "id": "CQ-I11",
+   "source": "Part 1",
+   "family": "I Paper & execution",
+   "text": "Was any trade triggered solely to reach a paper observation quota?",
+   "required_answer_form": "YES/NO + event ID",
+   "trigger": "MANDATORY_WHEN_EXECUTION",
+   "framing": {
+    "form": "CLOSED (yes/no)",
+    "issues": null,
+    "recommendation": "KEEP as acceptance check; ADD an open probe that asks why/where"
+   },
+   "answer_depends_on": "live system read",
+   "lens": "—",
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Are we accidentally manufacturing paper events or duplicate samples?",
+   "part2_variants_merged": 1
+  }
+ ]
+}

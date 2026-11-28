@@ -1,0 +1,60 @@
+{
+ "makespan_median_h": {
+  "W": 47.1972497404837,
+  "M": 24.694836152308632,
+  "M_fast": 20.53705157599527,
+  "D": 20.492186535187834
+ },
+ "gain_M_fast_vs_M": {
+  "mean": 0.14169076827529803,
+  "ci95": [
+   0.12165331535410963,
+   0.16277067541310228
+  ]
+ },
+ "starvation": {
+  "W": 0,
+  "M": 869,
+  "M_fast": 659,
+  "D": 0
+ },
+ "out_of_batch": {
+  "W": 0,
+  "M": 0,
+  "M_fast": 0,
+  "D": 0
+ },
+ "unsafe": {
+  "W": 0,
+  "M": 0,
+  "M_fast": 0,
+  "D": 0
+ },
+ "completed_all": true,
+ "invariants": {
+  "I1_no_out_of_batch_hand": true,
+  "I2_wave_order_starves_none": false,
+  "I3_latency_gain_ci_excludes_0": true,
+  "I4_no_overlapping_concurrent_build": true,
+  "I5_shipped_policies_use_the_shipped_pick": true
+ },
+ "plants": [
+  "lifo"
+ ],
+ "world": {
+  "clusters": 58,
+  "blocked": 8,
+  "waves": [
+   10,
+   5,
+   5,
+   4,
+   1,
+   19,
+   4,
+   2
+  ],
+  "live": false
+ },
+ "bar_15pct_met": false
+}

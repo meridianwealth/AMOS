@@ -1,0 +1,68 @@
+{
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true
+ },
+ "live": {
+  "module_held": 34,
+  "ok": true,
+  "oracle_held": 34,
+  "rows": 57
+ },
+ "per_seed": {
+  "20261102": {
+   "held_oracle": 1558,
+   "i1_miss": 0,
+   "i2_false": 0,
+   "i3_false": 0,
+   "i4_miss": 0,
+   "pit_holds": 113,
+   "rows": 7430
+  },
+  "20261103": {
+   "held_oracle": 1653,
+   "i1_miss": 0,
+   "i2_false": 0,
+   "i3_false": 0,
+   "i4_miss": 0,
+   "pit_holds": 92,
+   "rows": 7562
+  },
+  "481": {
+   "held_oracle": 1570,
+   "i1_miss": 0,
+   "i2_false": 0,
+   "i3_false": 0,
+   "i4_miss": 0,
+   "pit_holds": 99,
+   "rows": 7667
+  },
+  "7": {
+   "held_oracle": 1590,
+   "i1_miss": 0,
+   "i2_false": 0,
+   "i3_false": 0,
+   "i4_miss": 0,
+   "pit_holds": 111,
+   "rows": 7782
+  }
+ },
+ "plant": null,
+ "seeds": [
+  20261102,
+  481,
+  7,
+  20261103
+ ],
+ "wiring": {
+  "instrument": "AAPL.US",
+  "late": "HOLD-PLANT-1d: WAITS ON A POINT-IN-TIME SELECTION \u2014 first in the universe on 2026-09-01, after its holdout began on 2017-01-03: the holdout is the window it was chosen on",
+  "ok": true,
+  "twin": ""
+ },
+ "worlds": 300
+}

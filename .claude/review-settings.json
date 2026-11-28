@@ -1,0 +1,6 @@
+﻿{
+  "permissions": {
+    "deny": ["Edit(**)", "Write(**)", "Bash(rm:*)", "Bash(git push:*)", "Bash(git commit:*)"],
+    "allow": ["Bash(python tools/sectiongraph.py:*)"]
+  }
+}

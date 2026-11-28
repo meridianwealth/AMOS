@@ -1,0 +1,142 @@
+{
+ "I1": {
+  "ok": true,
+  "per_seed": {
+   "393": {
+    "ok": true,
+    "posture": "VALID",
+    "refused": 0,
+    "rows": 180,
+    "want": 180
+   },
+   "20261026": {
+    "ok": true,
+    "posture": "VALID",
+    "refused": 0,
+    "rows": 180,
+    "want": 180
+   }
+  },
+  "worlds_failed": 0
+ },
+ "I2": {
+  "ok": true,
+  "per_seed": {
+   "393": {
+    "duplicates": 0,
+    "ok": true,
+    "posture": "VALID",
+    "rows": 20,
+    "want": 20
+   },
+   "20261026": {
+    "duplicates": 0,
+    "ok": true,
+    "posture": "VALID",
+    "rows": 20,
+    "want": 20
+   }
+  },
+  "worlds_failed": 0
+ },
+ "I3": {
+  "ok": true,
+  "per_seed": {
+   "393": {
+    "ok": true,
+    "refused": 0,
+    "seen": {
+     "EMPTY": 52,
+     "VALID": 920
+    },
+    "transient_bad": 0
+   },
+   "20261026": {
+    "ok": true,
+    "refused": 0,
+    "seen": {
+     "EMPTY": 56,
+     "VALID": 925
+    },
+    "transient_bad": 0
+   }
+  },
+  "worlds_failed": 0
+ },
+ "I4": {
+  "ok": true,
+  "per_seed": {
+   "393": {
+    "ok": true,
+    "posture": "VALID",
+    "refused": 0,
+    "rows": 180,
+    "want": 180
+   },
+   "20261026": {
+    "ok": true,
+    "posture": "VALID",
+    "refused": 0,
+    "rows": 180,
+    "want": 180
+   }
+  },
+  "worlds_failed": 0
+ },
+ "I5": {
+  "ok": true,
+  "per_seed": {
+   "393": {
+    "appended": true,
+    "ok": true,
+    "waited_s": 0.004
+   },
+   "20261026": {
+    "appended": true,
+    "ok": true,
+    "waited_s": 0.016
+   }
+  },
+  "worlds_failed": 0
+ },
+ "I6": {
+  "ok": true,
+  "per_seed": {
+   "393": {
+    "append_refused": true,
+    "ok": true,
+    "posture": "TORN"
+   },
+   "20261026": {
+    "append_refused": true,
+    "ok": true,
+    "posture": "TORN"
+   }
+  },
+  "worlds_failed": 0
+ },
+ "I7": {
+  "ok": true,
+  "per_seed": {
+   "393": {
+    "ok": true
+   },
+   "20261026": {
+    "ok": true
+   }
+  }
+ },
+ "append_once_built": true,
+ "hold": {
+  "max_ms": 5.54,
+  "n": 200,
+  "p50_ms": 3.63,
+  "p99_ms": 5.34
+ },
+ "plant": null,
+ "seeds": [
+  20261026,
+  393
+ ],
+ "settle_built": false
+}

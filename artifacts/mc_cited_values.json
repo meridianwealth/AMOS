@@ -1,0 +1,77 @@
+[
+ {
+  "seed": 20261005,
+  "modules": 200,
+  "plants": {
+   "confounds": true,
+   "all_stated": false
+  },
+  "results": {
+   "RULE": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "flagged": 182
+   },
+   "NAIVE": {
+    "precision": 0.265,
+    "recall": 1.0,
+    "flagged": 688
+   },
+   "ORPHAN": {
+    "precision": null,
+    "recall": 0.0,
+    "flagged": 0
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "modules": 200,
+  "plants": {
+   "confounds": false,
+   "all_stated": false
+  },
+  "results": {
+   "RULE": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "flagged": 182
+   },
+   "NAIVE": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "flagged": 182
+   },
+   "ORPHAN": {
+    "precision": null,
+    "recall": 0.0,
+    "flagged": 0
+   }
+  }
+ },
+ {
+  "seed": 20261005,
+  "modules": 200,
+  "plants": {
+   "confounds": true,
+   "all_stated": true
+  },
+  "results": {
+   "RULE": {
+    "precision": null,
+    "recall": null,
+    "flagged": 0
+   },
+   "NAIVE": {
+    "precision": 0.0,
+    "recall": null,
+    "flagged": 506
+   },
+   "ORPHAN": {
+    "precision": null,
+    "recall": null,
+    "flagged": 0
+   }
+  }
+ }
+]

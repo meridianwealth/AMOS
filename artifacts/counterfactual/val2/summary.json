@@ -1,0 +1,22 @@
+{
+ "tag": "val2",
+ "cost_rt_bps": 33.0,
+ "run_on": "2026-09-17",
+ "workers": 16,
+ "tally": {
+  "cells": 48,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 2,
+  "screen_absent": 2,
+  "pilot_refused": 6,
+  "pilot_killed": 15,
+  "judged_fail": 23,
+  "final_pass": 0,
+  "errors": 0,
+  "judged": 23
+ },
+ "passes": [],
+ "elapsed_s": 867.7
+}

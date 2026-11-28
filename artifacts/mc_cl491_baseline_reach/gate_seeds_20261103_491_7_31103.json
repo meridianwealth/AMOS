@@ -1,0 +1,73 @@
+{
+ "invariants": {
+  "I0": true,
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true
+ },
+ "n_worlds": 60,
+ "per_seed": {
+  "20261103": {
+   "backlog": 1383,
+   "releases": 698,
+   "sends": 7145,
+   "worlds_failing": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0
+   }
+  },
+  "31103": {
+   "backlog": 1798,
+   "releases": 924,
+   "sends": 7091,
+   "worlds_failing": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0
+   }
+  },
+  "491": {
+   "backlog": 1818,
+   "releases": 932,
+   "sends": 6904,
+   "worlds_failing": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0
+   }
+  },
+  "7": {
+   "backlog": 1863,
+   "releases": 927,
+   "sends": 6460,
+   "worlds_failing": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0
+   }
+  }
+ },
+ "plant": null,
+ "seeds": [
+  20261103,
+  491,
+  7,
+  31103
+ ]
+}

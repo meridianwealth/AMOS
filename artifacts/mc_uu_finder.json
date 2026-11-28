@@ -1,0 +1,274 @@
+{
+  "plant": null,
+  "plant_complexity": "RED",
+  "reps": 12,
+  "results": {
+    "AR1": {
+      "battery": 1.0,
+      "bds": 0.0,
+      "bicorr": 0.0,
+      "cv_attrib_ok": 0.8333333333333334,
+      "cv_spread": 0.5941524486031599,
+      "cv_top_mode": "TREND",
+      "fisher_g": 0.0,
+      "lead_ok": 0.8333333333333334,
+      "mvr": 1.0,
+      "n": 12,
+      "perm_ent": 0.75,
+      "ridge": 0.75,
+      "sweep": 0.0
+    },
+    "BOUNCE": {
+      "battery": 0.4166666666666667,
+      "bds": 0.08333333333333333,
+      "bicorr": 0.0,
+      "cv_spread": 0.5991748318563727,
+      "cv_top_mode": "TREND",
+      "fisher_g": 0.25,
+      "mvr": 0.3333333333333333,
+      "n": 12,
+      "perm_ent": 0.4166666666666667,
+      "ridge": 0.16666666666666666,
+      "sweep": 0.08333333333333333
+    },
+    "BREAKOUT": {
+      "battery": 1.0,
+      "bds": 0.0,
+      "bicorr": 0.0,
+      "cv_attrib_ok": 0.8333333333333334,
+      "cv_spread": 0.4306897175973758,
+      "cv_top_mode": "MA",
+      "fisher_g": 1.0,
+      "lead_ok": 0.8333333333333334,
+      "mvr": 1.0,
+      "n": 12,
+      "perm_ent": 0.0,
+      "ridge": 0.8333333333333334,
+      "sweep": 1.0
+    },
+    "CYCLE-11": {
+      "battery": 1.0,
+      "bds": 0.0,
+      "bicorr": 0.0,
+      "cv_attrib_ok": null,
+      "cv_spread": 0.6625985290708917,
+      "cv_top_mode": "TREND",
+      "fisher_g": 1.0,
+      "lead_ok": 0.0,
+      "mvr": 0.16666666666666666,
+      "n": 12,
+      "perm_ent": 0.16666666666666666,
+      "ridge": 0.0,
+      "sweep": 0.0
+    },
+    "DOW": {
+      "battery": 0.08333333333333333,
+      "bds": 0.0,
+      "bicorr": 0.0,
+      "cv_attrib_ok": 0.16666666666666666,
+      "cv_spread": 0.5091654198662298,
+      "cv_top_mode": "VOL",
+      "fisher_g": 0.08333333333333333,
+      "lead_ok": 0.0,
+      "mvr": 0.0,
+      "n": 12,
+      "perm_ent": 0.0,
+      "ridge": 0.08333333333333333,
+      "sweep": 0.25
+    },
+    "GARCH": {
+      "battery": 0.0,
+      "bds": 0.0,
+      "bicorr": 0.0,
+      "cv_spread": 0.46542217980466744,
+      "cv_top_mode": "MA",
+      "fisher_g": 0.0,
+      "mvr": 0.0,
+      "n": 12,
+      "perm_ent": 0.0,
+      "ridge": 0.0,
+      "sweep": 0.0
+    },
+    "LEADLAG": {
+      "battery": 0.5833333333333334,
+      "bds": 0.0,
+      "bicorr": 0.0,
+      "cv_attrib_ok": 0.9166666666666666,
+      "cv_spread": 0.7084792077528581,
+      "cv_top_mode": "PARTNER",
+      "fisher_g": 0.08333333333333333,
+      "lead_ok": 0.5833333333333334,
+      "mvr": 0.16666666666666666,
+      "n": 12,
+      "perm_ent": 0.08333333333333333,
+      "ridge": 0.75,
+      "sweep": 0.08333333333333333
+    },
+    "NULL": {
+      "battery": 0.0,
+      "bds": 0.0,
+      "bicorr": 0.0,
+      "cv_spread": 0.4686190700286161,
+      "cv_top_mode": "VOL",
+      "fisher_g": 0.0,
+      "mvr": 0.0,
+      "n": 12,
+      "perm_ent": 0.0,
+      "ridge": 0.08333333333333333,
+      "sweep": 0.08333333333333333
+    },
+    "PREMIUM": {
+      "battery": 0.0,
+      "bds": 0.0,
+      "bicorr": 0.0,
+      "cv_attrib_ok": null,
+      "cv_spread": 0.46505446067789585,
+      "cv_top_mode": "VOLUME",
+      "fisher_g": 0.0,
+      "lead_ok": 1.0,
+      "mvr": 0.08333333333333333,
+      "n": 12,
+      "perm_ent": 0.0,
+      "ridge": 0.08333333333333333,
+      "sweep": 0.5833333333333334
+    },
+    "REAL": {
+      "battery": 0.25,
+      "bds": 0.25,
+      "bicorr": 0.0,
+      "cv_spread": 0.4632438613467938,
+      "cv_top_mode": "TREND",
+      "fisher_g": 0.0,
+      "mvr": 0.25,
+      "n": 12,
+      "perm_ent": 0.5,
+      "ridge": 0.16666666666666666,
+      "sweep": 0.16666666666666666
+    },
+    "REVERT-OU": {
+      "battery": 0.6666666666666666,
+      "bds": 0.0,
+      "bicorr": 0.0,
+      "cv_attrib_ok": 0.5833333333333334,
+      "cv_spread": 0.5432496789262524,
+      "cv_top_mode": "TREND",
+      "fisher_g": 0.0,
+      "lead_ok": 0.4166666666666667,
+      "mvr": 1.0,
+      "n": 12,
+      "perm_ent": 0.0,
+      "ridge": 0.25,
+      "sweep": 0.3333333333333333
+    },
+    "TOM": {
+      "battery": 0.25,
+      "bds": 0.0,
+      "bicorr": 0.0,
+      "cv_attrib_ok": 0.9166666666666666,
+      "cv_spread": 0.7257046758785437,
+      "cv_top_mode": "CAL",
+      "fisher_g": 0.25,
+      "lead_ok": 0.25,
+      "mvr": 0.0,
+      "n": 12,
+      "perm_ent": 0.0,
+      "ridge": 0.0,
+      "sweep": 1.0
+    },
+    "TREND": {
+      "battery": 0.08333333333333333,
+      "bds": 0.0,
+      "bicorr": 0.0,
+      "cv_attrib_ok": 0.0,
+      "cv_spread": 0.53683379127855,
+      "cv_top_mode": "VOLUME",
+      "fisher_g": 0.08333333333333333,
+      "lead_ok": 0.0,
+      "mvr": 0.25,
+      "n": 12,
+      "perm_ent": 0.0,
+      "ridge": 0.08333333333333333,
+      "sweep": 0.3333333333333333
+    },
+    "TWO-LAG": {
+      "battery": 0.25,
+      "bds": 0.0,
+      "bicorr": 0.08333333333333333,
+      "cv_attrib_ok": 1.0,
+      "cv_spread": 0.794839836137382,
+      "cv_top_mode": "INTERACT",
+      "fisher_g": 0.08333333333333333,
+      "lead_ok": 0.25,
+      "mvr": 0.0,
+      "n": 12,
+      "perm_ent": 0.3333333333333333,
+      "ridge": 0.16666666666666666,
+      "sweep": 0.0
+    },
+    "VOL-COND": {
+      "battery": 1.0,
+      "bds": 0.0,
+      "bicorr": 0.0,
+      "cv_attrib_ok": 1.0,
+      "cv_spread": 0.8996718528888455,
+      "cv_top_mode": "VOL",
+      "fisher_g": 0.3333333333333333,
+      "lead_ok": 1.0,
+      "mvr": 1.0,
+      "n": 12,
+      "perm_ent": 0.16666666666666666,
+      "ridge": 0.8333333333333334,
+      "sweep": 1.0
+    },
+    "VOLUME-REV": {
+      "battery": 0.75,
+      "bds": 0.16666666666666666,
+      "bicorr": 0.08333333333333333,
+      "cv_attrib_ok": 0.08333333333333333,
+      "cv_spread": 0.4750417493770684,
+      "cv_top_mode": "TREND",
+      "fisher_g": 0.25,
+      "lead_ok": 0.08333333333333333,
+      "mvr": 0.6666666666666666,
+      "n": 12,
+      "perm_ent": 0.5,
+      "ridge": 0.3333333333333333,
+      "sweep": 0.16666666666666666
+    }
+  },
+  "seed": 20261002,
+  "universe": {
+    "battery": {
+      "false_disc": 5.56,
+      "true_disc": 16.34
+    },
+    "bds": {
+      "false_disc": 0.0,
+      "true_disc": 0.0
+    },
+    "bicorr": {
+      "false_disc": 0.0,
+      "true_disc": 0.0
+    },
+    "fisher_g": {
+      "false_disc": 0.855,
+      "true_disc": 5.86
+    },
+    "mvr": {
+      "false_disc": 5.385,
+      "true_disc": 11.795
+    },
+    "perm_ent": {
+      "false_disc": 5.535,
+      "true_disc": 4.18
+    },
+    "ridge": {
+      "false_disc": 2.45,
+      "true_disc": 8.205
+    },
+    "sweep": {
+      "false_disc": 2.295,
+      "true_disc": 9.84
+    }
+  }
+}

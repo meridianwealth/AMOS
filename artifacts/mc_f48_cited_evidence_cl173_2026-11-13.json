@@ -1,0 +1,59 @@
+{
+ "citations_by_kind": {
+  "committed": 195,
+  "ignored": 111,
+  "index_deleted": 48,
+  "missing": 113,
+  "orphan": 86,
+  "outside": 77,
+  "passed": 194,
+  "staged": 211,
+  "untracked_bare": 37,
+  "untracked_code": 97,
+  "untracked_evidence": 36,
+  "untracked_note": 28,
+  "untracked_py_evidence": 32
+ },
+ "plants_red": 6,
+ "plants_run": 6,
+ "real": {
+  "head_debt_by_addendum": {},
+  "head_debt_files": 0,
+  "judged": true,
+  "would_refuse_unnamed_now": []
+ },
+ "rules": {
+  "f48": {
+   "false_passes": 0,
+   "false_refusals": 0
+  },
+  "head-skip": {
+   "false_passes": 14,
+   "false_refusals": 0
+  },
+  "head-tree": {
+   "false_passes": 2,
+   "false_refusals": 45
+  },
+  "mine-only": {
+   "false_passes": 45,
+   "false_refusals": 0
+  },
+  "no-orphan-exemption": {
+   "false_passes": 0,
+   "false_refusals": 13
+  },
+  "path-states": {
+   "false_passes": 114,
+   "false_refusals": 0
+  },
+  "pre-f48": {
+   "false_passes": 135,
+   "false_refusals": 0
+  }
+ },
+ "seed": 20261008,
+ "should_refuse": 135,
+ "verdict": "GREEN: f48 0 errors in 200 worlds; 6 of 6 plants RED",
+ "worlds": 200
+}

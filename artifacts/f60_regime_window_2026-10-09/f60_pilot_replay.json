@@ -1,0 +1,652 @@
+{
+ "rows": [
+  {
+   "trial": "S-BG-0285-PILOT",
+   "instrument": "CEF.US",
+   "pilot_bars": 622,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-0303-PILOT",
+   "instrument": "AMAT.US",
+   "pilot_bars": 1705,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-0304-PILOT",
+   "instrument": "AMAT.US",
+   "pilot_bars": 1450,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-0589-PILOT",
+   "instrument": "TSM.US",
+   "pilot_bars": 1450,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-0590-PILOT",
+   "instrument": "TSM.US",
+   "pilot_bars": 622,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-0591-PILOT",
+   "instrument": "TSM.US",
+   "pilot_bars": 2400,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-10377-PILOT",
+   "instrument": "000270.KO",
+   "pilot_bars": 1338,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-10383-PILOT",
+   "instrument": "000270.KO",
+   "pilot_bars": 804,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-12609-PILOT",
+   "instrument": "DSG.TO",
+   "pilot_bars": 2171,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-16325-PILOT",
+   "instrument": "TER.US",
+   "pilot_bars": 975,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-1783-PILOT",
+   "instrument": "CEF.US",
+   "pilot_bars": 622,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-1827-PILOT",
+   "instrument": "AMAT.US",
+   "pilot_bars": 1705,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-1828-PILOT",
+   "instrument": "AMAT.US",
+   "pilot_bars": 1450,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-18655-PILOT",
+   "instrument": "000660.KO",
+   "pilot_bars": 1350,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-18657-PILOT",
+   "instrument": "000660.KO",
+   "pilot_bars": 691,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-18658-PILOT",
+   "instrument": "000660.KO",
+   "pilot_bars": 838,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-19261-PILOT",
+   "instrument": "JPYCHF.FOREX",
+   "pilot_bars": 368,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-2568-PILOT",
+   "instrument": "TSM.US",
+   "pilot_bars": 1450,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-2569-PILOT",
+   "instrument": "TSM.US",
+   "pilot_bars": 622,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-2570-PILOT",
+   "instrument": "TSM.US",
+   "pilot_bars": 2400,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-8856-PILOT",
+   "instrument": "000660.KO",
+   "pilot_bars": 1346,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-8858-PILOT",
+   "instrument": "000660.KO",
+   "pilot_bars": 693,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  },
+  {
+   "trial": "S-BG-8859-PILOT",
+   "instrument": "000660.KO",
+   "pilot_bars": 836,
+   "('expanding',)": [
+    "LOW_VOLATILITY_RANGE"
+   ],
+   "('rolling', 252)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 504)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 756)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ],
+   "('rolling', 1008)": [
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_ADVANCE",
+    "VOLATILE_DRAWDOWN"
+   ]
+  }
+ ],
+ "summary": {
+  "('expanding',)": 0,
+  "('rolling', 252)": 23,
+  "('rolling', 504)": 23,
+  "('rolling', 756)": 23,
+  "('rolling', 1008)": 23
+ }
+}

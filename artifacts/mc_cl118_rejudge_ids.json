@@ -1,0 +1,120 @@
+{
+ "run_on": "2026-10-07",
+ "population_cost_bps": 20.0,
+ "population": 2691,
+ "seeds": [
+  7,
+  11,
+  739896
+ ],
+ "invariants": {
+  "I1_shipped": {
+   "verdict": "GREEN",
+   "distinct_digests": 1,
+   "interpreters": 4
+  },
+  "I2_shipped": {
+   "verdict": "GREEN",
+   "ids": 5382,
+   "duplicates": 0
+  },
+  "I3_shipped": {
+   "verdict": "GREEN",
+   "unmarked": 0
+  },
+  "I4_shipped": [
+   {
+    "verdict": "GREEN",
+    "in_order": true,
+    "tasks": 24
+   },
+   {
+    "verdict": "GREEN",
+    "in_order": true,
+    "tasks": 24
+   },
+   {
+    "verdict": "GREEN",
+    "in_order": true,
+    "tasks": 24
+   }
+  ]
+ },
+ "plants": {
+  "salted_pid_I1": {
+   "verdict": "RED",
+   "distinct_digests": 4,
+   "interpreters": 4
+  },
+  "salted_no_pid_I1": {
+   "verdict": "RED",
+   "distinct_digests": 4,
+   "interpreters": 4
+  },
+  "short_digest_I2": {
+   "verdict": "RED",
+   "ids": 5382,
+   "duplicates": 4870
+  },
+  "no_interval_I2": {
+   "verdict": "RED",
+   "ids": 5382,
+   "duplicates": 1794
+  },
+  "no_marker_I3": {
+   "verdict": "RED",
+   "unmarked": 8073
+  },
+  "imap_unordered_I4": [
+   {
+    "verdict": "RED",
+    "in_order": false,
+    "tasks": 24
+   },
+   {
+    "verdict": "RED",
+    "in_order": false,
+    "tasks": 24
+   },
+   {
+    "verdict": "RED",
+    "in_order": false,
+    "tasks": 24
+   }
+  ]
+ },
+ "e2e": {
+  "verdict": "GREEN",
+  "rows_byte_identical": true,
+  "summary_identical_but_elapsed": true,
+  "judged_rows": 10,
+  "tally": {
+   "cells": 16,
+   "no_data": 0,
+   "short": 0,
+   "infeasible": 0,
+   "toll": 3,
+   "screen_absent": 0,
+   "pilot_refused": 1,
+   "pilot_killed": 2,
+   "judged_fail": 10,
+   "final_pass": 0,
+   "errors": 0,
+   "judged": 10
+  },
+  "isolation_proven": true,
+  "limit": 16,
+  "sample_seed": 7,
+  "workers": 16
+ },
+ "plants_red": {
+  "salted_pid_I1": true,
+  "salted_no_pid_I1": true,
+  "short_digest_I2": true,
+  "no_interval_I2": true,
+  "no_marker_I3": true,
+  "imap_unordered_I4": true
+ },
+ "verdict": "GREEN",
+ "verdict_line": "GREEN: shipped GREEN on 4 invariants over 2691 real cells + end-to-end; 6 of 6 plants RED (6 ran)"
+}

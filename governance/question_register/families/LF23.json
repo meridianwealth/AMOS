@@ -1,0 +1,59 @@
+{
+ "id": "LF23",
+ "name": "Operator behaviour, discipline & adherence",
+ "lens": "Organism — human factors",
+ "state": "ACTIVE",
+ "why": "A rules-based system fails if the operator overrides it at the wrong times. Measuring overrides and adherence shows whether human input adds or destroys value.",
+ "prerequisite": "Override and approval logs (partial).",
+ "trigger": "Monthly; after any manual override or pause.",
+ "criteria_moved": [
+  "S1-5",
+  "S1-1"
+ ],
+ "expected_answer": "Override log with counterfactual outcome; adherence rate; mismatch notes.",
+ "acceptance_check": "Overrides must beat the untouched decision on average, or override rights narrow.",
+ "stop_rule": "Stop when override value is measured over a meaningful sample.",
+ "spawns_toward": "LF13 autonomy, LF07 baseline fit, LF11 reliance.",
+ "questions": [
+  {
+   "id": "LF23.01",
+   "role": "Seed (open)",
+   "text": "When a human changed what the system would have done, did the result get better or worse?"
+  },
+  {
+   "id": "LF23.02",
+   "role": "Alternate framing",
+   "text": "Which system decisions do you find hardest to leave alone, and why?"
+  },
+  {
+   "id": "LF23.03",
+   "role": "Alternate framing",
+   "text": "Does the system fit how you actually trade best, for example mean reversion?"
+  },
+  {
+   "id": "LF23.04",
+   "role": "Probe (open)",
+   "text": "How many overrides, pauses or manual changes happened in the last 90 days, and why?"
+  },
+  {
+   "id": "LF23.05",
+   "role": "Probe (open)",
+   "text": "Do overrides cluster after losses or wins?"
+  },
+  {
+   "id": "LF23.06",
+   "role": "Probe (open)",
+   "text": "Which alerts or reports are read, and which are ignored?"
+  },
+  {
+   "id": "LF23.07",
+   "role": "Probe (open)",
+   "text": "Is the system's style consistent with the operator's temperament and experience?"
+  },
+  {
+   "id": "LF23.08",
+   "role": "Double-down (converge)",
+   "text": "Log every manual override, pause and parameter change with timestamp and reason; compare outcomes against the system's untouched decision."
+  }
+ ]
+}

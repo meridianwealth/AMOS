@@ -1,0 +1,137 @@
+# config/outlier_policy.yaml
+#
+# THE ESTATE'S OUTLIER AND WINSORIZATION POLICY — written BEFORE any model
+# reads it (Arnott, Harvey & Markowitz 2019, J. Financial Data Science,
+# items 3(d) and 3(e)). Fault CL-97; cluster F18-STATISTICAL-POLICY.
+#
+# WRITTEN BY: engineering, under the delegation interval ratified 2026-10-06
+#             (config/delegation_interval.yaml). Self-resolved PROVISIONALLY
+#             as ruling R-F18-2 — its CLASSIFICATION (inside the interval:
+#             no decision path reads this file, so no HALT class 7) and its
+#             RESULT are both overrulable at the sitting.
+# READ BY:    adaptive_apex/research/outlier_policy.py — and by NO decision
+#             path. Wiring the judge, the metrics publisher or the live gate
+#             to it changes what that path reads: HALT class 7, each its own
+#             act with a before-and-after.
+#
+# Record: MILESTONE_LEDGER.md, the F18 addendum (2026-10-07). Research:
+# research/R-F18-statistical-policy.md. Gate:
+# scripts/mc_f18_statistical_policy.py.
+
+version: 1
+written_on: "2026-10-07"
+status: PROVISIONAL   # R-F18-2, self-resolved; his confirm or overturn
+
+# ------------------------------------------------------------ 1  data errors
+# EXCLUDED, by ONE rule keyed on NEIGHBOURS. A data error is an invalid print
+# — far from the bars on BOTH sides of it. A valid extreme (a crash that does
+# not revert) is NEVER a data error, however large.
+data_errors:
+  rule:
+    name: neighbour_deviation
+    version: 1
+    # Barndorff-Nielsen, Hansen, Lunde & Shephard 2009 (Econometrics J.),
+    # rule Q4: "more than 10 mean absolute deviations from a rolling
+    # centered median (excluding the observation under consideration) of 50
+    # observations (25 observations before and 25 after)"; footnote 8
+    # applies it to prices. R1 — primary source cited, grade A. The window
+    # is theirs, "ad hoc, but validated through extensive experimentation"
+    # at TICK frequency; re-validated at BAR frequency (grade D) by the gate:
+    # 0 of real jumps and <= 0.8% of real one-bar overreactions flagged, at
+    # most 0.11 clean bars per 10,000, on three planted worlds and two seeds.
+    k: 10.0
+    half_window: 25
+    # Bars needed on EACH side before a bar is judged. R1 — chosen a priori:
+    # half the window, so a bar is never judged on a neighbourhood that is
+    # mostly one-sided (a one-sided window cannot tell a spike from a jump).
+    min_side: 12
+    # Brownlees & Gallo 2006 (CSDA): gamma, "a granularity parameter ... a
+    # multiple of the minimum price variation"; their chosen value is
+    # USD 0.02 on GE against a USD 0.01 increment, i.e. two increments. R1 —
+    # primary source cited, grade A, the multiple read from their stated
+    # value. EARNED, not assumed: without it 27 of the first 30 daily
+    # exclusions on the estate's cache were single price increments of
+    # MXNZAR, a valid series quantised to one significant digit.
+    granularity_ticks: 2.0
+  # The rule needs bars on BOTH sides, so it is a HISTORY rule. A live feed
+  # has no right-hand neighbours yet: live ingest may QUARANTINE a bar
+  # (runtime/data_integrity.py's role), and this rule decides once the bar
+  # is half_window bars old.
+  live: quarantine_until_judged
+  # Every exclusion is a record: index, rule, rule version, statistic, band
+  # (outlier_policy.Exclusion). An exclusion with no record is not permitted.
+  exclusions_logged: true
+  # What a NON-positive price is: an error with no statistic needed.
+  nonpositive_price: error
+
+  # STATED LIMITS, measured 2026-10-07 and carried with the rule:
+  limits:
+    - "Small one-bar glitches (12-20x the local return volatility) are
+       caught only ~40% of the time on planted worlds. A tighter window
+       (half_window 10) catches ~70% at near-equal false flags; it is NOT
+       adopted, because choosing it after seeing the result is the selection
+       AHM 3(e) warns against. It is pre-registered (grade E), five settings
+       tried and counted."
+    - "At 15-minute bars 8 of 2.56 million real bars flagged were ambiguous
+       rather than errors: a Christmas-day FX plateau, a JPYNOK print at the
+       daily rollover, an SLV opening print decaying over four bars."
+    - "An improvised sharper rule (deviation from the two adjacent bars over
+       local return volatility) lifted small-glitch recall to 85-96% and
+       excised 22-88% of REAL one-bar overreactions. Refuted and dropped: it
+       breaks this file's first principle."
+
+# ------------------------------------------------------------ 2  evaluation
+# The P&L that feeds Sharpe, PSR, MinTRL or DSR is NEVER winsorized and NEVER
+# trimmed. AHM 3(d): "Assuming the observation is based on valid data, the
+# model should explain all data". Bailey & Lopez de Prado 2012 (J. Risk
+# 2.4): skewness and kurtosis "greatly impact" the Sharpe's confidence bands.
+# MEASURED 2026-10-07 (grade D, outlier_policy.winsorization_flattery,
+# 1,000 zero-edge series of 1,917 bars): winsorizing a short-volatility
+# P&L at 1%/99% lifts PSR's false-pass rate from 4.6% to 44.1% and its
+# annual Sharpe by +0.44; at 2.5%/97.5%, to 82.1% and +0.92. The bias is
+# DIRECTIONAL — it rewards exactly the strategies whose risk is a crash.
+evaluation:
+  winsorize_pnl: false
+  trim_pnl: false
+  # A winsorized figure may appear only as a LABELLED sensitivity beside the
+  # raw headline figure, never in its place.
+  sensitivity_only: true
+
+# ------------------------------------------------------------ 3  features
+# Winsorizing a signal input is legitimate (AHM 3(e): "Winsorization is a
+# useful tool") — at a level declared HERE, dated, BEFORE the family is
+# built, with one level tried. No family winsorizes a feature today.
+features:
+  undeclared: none_in_use
+  declarations: {}
+
+# ------------------------------------------------- 4  rules already running
+# Registered at their CURRENT values. None is changed by this file; each is
+# its owner's, and moving one onto rule 1 is a HALT class 7 act.
+registered_rules:
+  R50:
+    where: adaptive_apex/data_vendors/quality_checks.py flag_return_outliers
+    unit: "simple day-over-day return, |r| > 0.5"
+    acts: flags only; no production caller
+    finding: >-
+      keys on the size of a move, not on its neighbours; on planted worlds it
+      catches 80-83% of large glitches and flags 1-2% of real jumps.
+  R6Z:
+    where: adaptive_apex/runtime/data_integrity.py plausibility (outlier_sigma)
+    unit: "z of the PRICE LEVEL against the prior 200 prices, > 6"
+    acts: live ingest
+    finding: >-
+      a price-level z drifts with trend; on planted worlds it flags 24-42% of
+      real jumps. As a QUARANTINE (section 1, live) that is its proper role;
+      as an exclusion it would not be.
+  R8MAD:
+    where: scripts/measure_strategy_metrics.py _clean_series (_MAD_K, R-A1)
+    unit: "log return vs the whole series' MAD, > 8"
+    acts: EXCISES rows from the published metrics
+    finding: >-
+      no discrimination: on planted worlds it flags 100% of real jumps,
+      92-100% of real overreactions and 135-697 clean bars per 10,000. On
+      the estate's adjusted daily cache it flags 6,949 of 771,206 bars, 82.6%
+      of which persist and 31.7% of which fall on market-wide days; rule 1
+      flags 4, each a verified bad print. R-A1 rules the value; changing it
+      is that ruling's route, not this file's.

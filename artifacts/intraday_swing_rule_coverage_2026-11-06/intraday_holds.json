@@ -1,0 +1,707 @@
+{
+ "run_on": "2026-11-06",
+ "files": [
+  "SPY_US_1h",
+  "QQQ_US_1h",
+  "AAPL_US_1h",
+  "MSFT_US_1h",
+  "EURUSD_FOREX_1h",
+  "BTC-USD_CC_1h",
+  "ETH-USD_CC_1h"
+ ],
+ "bars": 3000,
+ "families": {
+  "breakout": {
+   "params": {
+    "N": 20,
+    "M": 10
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 18.4,
+     "trades_per_100_days": 18.2,
+     "same_date_share": 0.05,
+     "trades": 64
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 18.9,
+     "trades_per_100_days": 17.9,
+     "same_date_share": 0.05,
+     "trades": 63
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 18.3,
+     "trades_per_100_days": 18.9,
+     "same_date_share": 0.09,
+     "trades": 66
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 17.9,
+     "trades_per_100_days": 16.6,
+     "same_date_share": 0.02,
+     "trades": 58
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 12.9,
+     "trades_per_100_days": 48.9,
+     "same_date_share": 0.51,
+     "trades": 68
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 16.6,
+     "trades_per_100_days": 57.8,
+     "same_date_share": 0.45,
+     "trades": 67
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 16.1,
+     "trades_per_100_days": 53.4,
+     "same_date_share": 0.44,
+     "trades": 62
+    }
+   },
+   "median_hold_bars": 17.9,
+   "median_same_date_share": 0.09,
+   "median_trades_per_100_days": 18.9
+  },
+  "bollinger_squeeze": {
+   "params": {
+    "N": 20,
+    "k": 2.5,
+    "pct": 0.1
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 22.3,
+     "trades_per_100_days": 0.9,
+     "same_date_share": 0.0,
+     "trades": 3
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 10.4,
+     "trades_per_100_days": 1.4,
+     "same_date_share": 0.0,
+     "trades": 5
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 19.7,
+     "trades_per_100_days": 0.9,
+     "same_date_share": 0.0,
+     "trades": 3
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 23.8,
+     "trades_per_100_days": 1.1,
+     "same_date_share": 0.0,
+     "trades": 4
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 18.8,
+     "trades_per_100_days": 2.9,
+     "same_date_share": 0.5,
+     "trades": 4
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 16.7,
+     "trades_per_100_days": 6.0,
+     "same_date_share": 0.43,
+     "trades": 7
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 22.6,
+     "trades_per_100_days": 6.0,
+     "same_date_share": 0.29,
+     "trades": 7
+    }
+   },
+   "median_hold_bars": 19.7,
+   "median_same_date_share": 0.0,
+   "median_trades_per_100_days": 1.4
+  },
+  "vcp": {
+   "params": {
+    "N": 10,
+    "contractions": 3
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 3.4,
+     "trades_per_100_days": 14.5,
+     "same_date_share": 0.59,
+     "trades": 51
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 2.5,
+     "trades_per_100_days": 10.8,
+     "same_date_share": 0.79,
+     "trades": 38
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 3.1,
+     "trades_per_100_days": 12.0,
+     "same_date_share": 0.74,
+     "trades": 42
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 3.2,
+     "trades_per_100_days": 12.3,
+     "same_date_share": 0.65,
+     "trades": 43
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 2.5,
+     "trades_per_100_days": 20.9,
+     "same_date_share": 1.0,
+     "trades": 29
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 3.2,
+     "trades_per_100_days": 41.4,
+     "same_date_share": 0.92,
+     "trades": 48
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 3.0,
+     "trades_per_100_days": 44.0,
+     "same_date_share": 0.96,
+     "trades": 51
+    }
+   },
+   "median_hold_bars": 3.1,
+   "median_same_date_share": 0.79,
+   "median_trades_per_100_days": 14.5
+  },
+  "ma_cross": {
+   "params": {
+    "N": 50
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 20.3,
+     "trades_per_100_days": 23.4,
+     "same_date_share": 0.35,
+     "trades": 82
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 22.3,
+     "trades_per_100_days": 21.4,
+     "same_date_share": 0.31,
+     "trades": 75
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 20.7,
+     "trades_per_100_days": 23.4,
+     "same_date_share": 0.35,
+     "trades": 82
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 18.2,
+     "trades_per_100_days": 22.0,
+     "same_date_share": 0.27,
+     "trades": 77
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 11.4,
+     "trades_per_100_days": 76.3,
+     "same_date_share": 0.62,
+     "trades": 106
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 12.5,
+     "trades_per_100_days": 94.8,
+     "same_date_share": 0.66,
+     "trades": 110
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 11.7,
+     "trades_per_100_days": 104.3,
+     "same_date_share": 0.67,
+     "trades": 121
+    }
+   },
+   "median_hold_bars": 18.2,
+   "median_same_date_share": 0.35,
+   "median_trades_per_100_days": 23.4
+  },
+  "ma_crossover": {
+   "params": {
+    "fast": 9,
+    "slow": 21,
+    "mode": "sma"
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 23.3,
+     "trades_per_100_days": 18.8,
+     "same_date_share": 0.03,
+     "trades": 66
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 24.2,
+     "trades_per_100_days": 18.5,
+     "same_date_share": 0.05,
+     "trades": 65
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 21.2,
+     "trades_per_100_days": 21.1,
+     "same_date_share": 0.09,
+     "trades": 74
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 18.1,
+     "trades_per_100_days": 21.7,
+     "same_date_share": 0.08,
+     "trades": 76
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 17.5,
+     "trades_per_100_days": 52.5,
+     "same_date_share": 0.36,
+     "trades": 73
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 20.2,
+     "trades_per_100_days": 62.1,
+     "same_date_share": 0.32,
+     "trades": 72
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 16.2,
+     "trades_per_100_days": 78.4,
+     "same_date_share": 0.45,
+     "trades": 91
+    }
+   },
+   "median_hold_bars": 20.2,
+   "median_same_date_share": 0.09,
+   "median_trades_per_100_days": 21.7
+  },
+  "macd": {
+   "params": {
+    "fast": 5,
+    "slow": 35,
+    "signal": 5
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 6.7,
+     "trades_per_100_days": 55.3,
+     "same_date_share": 0.41,
+     "trades": 194
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 6.5,
+     "trades_per_100_days": 58.4,
+     "same_date_share": 0.39,
+     "trades": 205
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 6.5,
+     "trades_per_100_days": 59.4,
+     "same_date_share": 0.47,
+     "trades": 208
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 6.9,
+     "trades_per_100_days": 56.0,
+     "same_date_share": 0.34,
+     "trades": 196
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 7.1,
+     "trades_per_100_days": 141.7,
+     "same_date_share": 0.65,
+     "trades": 197
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 7.0,
+     "trades_per_100_days": 177.6,
+     "same_date_share": 0.73,
+     "trades": 206
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 7.4,
+     "trades_per_100_days": 170.7,
+     "same_date_share": 0.71,
+     "trades": 198
+    }
+   },
+   "median_hold_bars": 6.9,
+   "median_same_date_share": 0.47,
+   "median_trades_per_100_days": 59.4
+  },
+  "hull_ma": {
+   "params": {
+    "N": 9
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 5.2,
+     "trades_per_100_days": 78.6,
+     "same_date_share": 0.48,
+     "trades": 276
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 5.3,
+     "trades_per_100_days": 76.9,
+     "same_date_share": 0.46,
+     "trades": 270
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 4.9,
+     "trades_per_100_days": 83.1,
+     "same_date_share": 0.44,
+     "trades": 291
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 5.1,
+     "trades_per_100_days": 77.4,
+     "same_date_share": 0.38,
+     "trades": 271
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 4.8,
+     "trades_per_100_days": 197.1,
+     "same_date_share": 0.76,
+     "trades": 274
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 4.9,
+     "trades_per_100_days": 246.6,
+     "same_date_share": 0.79,
+     "trades": 286
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 5.1,
+     "trades_per_100_days": 242.2,
+     "same_date_share": 0.79,
+     "trades": 281
+    }
+   },
+   "median_hold_bars": 5.1,
+   "median_same_date_share": 0.48,
+   "median_trades_per_100_days": 83.1
+  },
+  "ts_momentum": {
+   "params": {
+    "N": 63
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 20.2,
+     "trades_per_100_days": 23.4,
+     "same_date_share": 0.38,
+     "trades": 82
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 19.3,
+     "trades_per_100_days": 23.6,
+     "same_date_share": 0.48,
+     "trades": 83
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 24.6,
+     "trades_per_100_days": 20.0,
+     "same_date_share": 0.51,
+     "trades": 70
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 21.0,
+     "trades_per_100_days": 19.1,
+     "same_date_share": 0.42,
+     "trades": 67
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 13.1,
+     "trades_per_100_days": 62.6,
+     "same_date_share": 0.72,
+     "trades": 87
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 20.6,
+     "trades_per_100_days": 55.2,
+     "same_date_share": 0.56,
+     "trades": 64
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 14.1,
+     "trades_per_100_days": 87.1,
+     "same_date_share": 0.72,
+     "trades": 101
+    }
+   },
+   "median_hold_bars": 20.2,
+   "median_same_date_share": 0.51,
+   "median_trades_per_100_days": 23.6
+  },
+  "stretch_reversion": {
+   "params": {
+    "N": 20,
+    "k": 1.5
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 13.3,
+     "trades_per_100_days": 17.7,
+     "same_date_share": 0.1,
+     "trades": 62
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 14.6,
+     "trades_per_100_days": 16.5,
+     "same_date_share": 0.1,
+     "trades": 58
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 13.8,
+     "trades_per_100_days": 17.1,
+     "same_date_share": 0.1,
+     "trades": 60
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 16.1,
+     "trades_per_100_days": 17.7,
+     "same_date_share": 0.16,
+     "trades": 62
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 15.5,
+     "trades_per_100_days": 51.1,
+     "same_date_share": 0.41,
+     "trades": 71
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 14.2,
+     "trades_per_100_days": 55.2,
+     "same_date_share": 0.39,
+     "trades": 64
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 11.1,
+     "trades_per_100_days": 65.5,
+     "same_date_share": 0.54,
+     "trades": 76
+    }
+   },
+   "median_hold_bars": 14.2,
+   "median_same_date_share": 0.16,
+   "median_trades_per_100_days": 17.7
+  },
+  "rsi_reversion": {
+   "params": {
+    "n": 7,
+    "lower": 35,
+    "upper": 65
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 11.3,
+     "trades_per_100_days": 31.9,
+     "same_date_share": 0.1,
+     "trades": 112
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 10.6,
+     "trades_per_100_days": 33.0,
+     "same_date_share": 0.16,
+     "trades": 116
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 11.2,
+     "trades_per_100_days": 29.7,
+     "same_date_share": 0.16,
+     "trades": 104
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 12.4,
+     "trades_per_100_days": 32.3,
+     "same_date_share": 0.14,
+     "trades": 113
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 12.9,
+     "trades_per_100_days": 81.3,
+     "same_date_share": 0.45,
+     "trades": 113
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 11.4,
+     "trades_per_100_days": 96.6,
+     "same_date_share": 0.47,
+     "trades": 112
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 11.6,
+     "trades_per_100_days": 96.6,
+     "same_date_share": 0.48,
+     "trades": 112
+    }
+   },
+   "median_hold_bars": 11.4,
+   "median_same_date_share": 0.16,
+   "median_trades_per_100_days": 33.0
+  },
+  "stoch_rsi": {
+   "params": {
+    "n": 14,
+    "lower": 0.2,
+    "upper": 0.8
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 13.5,
+     "trades_per_100_days": 28.8,
+     "same_date_share": 0.06,
+     "trades": 101
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 13.1,
+     "trades_per_100_days": 29.3,
+     "same_date_share": 0.05,
+     "trades": 103
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 14.4,
+     "trades_per_100_days": 28.3,
+     "same_date_share": 0.06,
+     "trades": 99
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 13.1,
+     "trades_per_100_days": 30.6,
+     "same_date_share": 0.07,
+     "trades": 107
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 13.0,
+     "trades_per_100_days": 77.0,
+     "same_date_share": 0.42,
+     "trades": 107
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 13.5,
+     "trades_per_100_days": 84.5,
+     "same_date_share": 0.41,
+     "trades": 98
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 13.5,
+     "trades_per_100_days": 87.1,
+     "same_date_share": 0.43,
+     "trades": 101
+    }
+   },
+   "median_hold_bars": 13.5,
+   "median_same_date_share": 0.07,
+   "median_trades_per_100_days": 30.6
+  },
+  "divergence": {
+   "params": {
+    "N": 20,
+    "vol_window": 21
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 12.8,
+     "trades_per_100_days": 14.2,
+     "same_date_share": 0.06,
+     "trades": 50
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 16.8,
+     "trades_per_100_days": 11.1,
+     "same_date_share": 0.08,
+     "trades": 39
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 13.1,
+     "trades_per_100_days": 12.6,
+     "same_date_share": 0.16,
+     "trades": 44
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 16.0,
+     "trades_per_100_days": 13.7,
+     "same_date_share": 0.1,
+     "trades": 48
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 14.0,
+     "trades_per_100_days": 42.4,
+     "same_date_share": 0.51,
+     "trades": 59
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 13.5,
+     "trades_per_100_days": 37.1,
+     "same_date_share": 0.4,
+     "trades": 43
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 12.2,
+     "trades_per_100_days": 36.2,
+     "same_date_share": 0.52,
+     "trades": 42
+    }
+   },
+   "median_hold_bars": 13.5,
+   "median_same_date_share": 0.16,
+   "median_trades_per_100_days": 14.2
+  },
+  "rsi2_trend": {
+   "params": {
+    "trend": 200,
+    "entry": 5,
+    "exit_ma": 5
+   },
+   "per_series": {
+    "SPY_US_1h": {
+     "mean_hold_bars": 4.3,
+     "trades_per_100_days": 14.5,
+     "same_date_share": 0.78,
+     "trades": 51
+    },
+    "QQQ_US_1h": {
+     "mean_hold_bars": 4.5,
+     "trades_per_100_days": 15.1,
+     "same_date_share": 0.77,
+     "trades": 53
+    },
+    "AAPL_US_1h": {
+     "mean_hold_bars": 5.0,
+     "trades_per_100_days": 15.7,
+     "same_date_share": 0.71,
+     "trades": 55
+    },
+    "MSFT_US_1h": {
+     "mean_hold_bars": 5.1,
+     "trades_per_100_days": 15.1,
+     "same_date_share": 0.64,
+     "trades": 53
+    },
+    "EURUSD_FOREX_1h": {
+     "mean_hold_bars": 3.7,
+     "trades_per_100_days": 18.7,
+     "same_date_share": 0.92,
+     "trades": 26
+    },
+    "BTC-USD_CC_1h": {
+     "mean_hold_bars": 4.0,
+     "trades_per_100_days": 20.7,
+     "same_date_share": 0.92,
+     "trades": 24
+    },
+    "ETH-USD_CC_1h": {
+     "mean_hold_bars": 5.0,
+     "trades_per_100_days": 20.7,
+     "same_date_share": 0.96,
+     "trades": 24
+    }
+   },
+   "median_hold_bars": 4.5,
+   "median_same_date_share": 0.78,
+   "median_trades_per_100_days": 15.7
+  }
+ }
+}

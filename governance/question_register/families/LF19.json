@@ -1,0 +1,61 @@
+{
+ "id": "LF19",
+ "name": "Question quality & blind-spot discovery (the generator)",
+ "lens": "Meta — learning loop",
+ "state": "ACTIVE",
+ "why": "Keeps the register improving: shows which questions changed decisions, which lenses are under-asked, and generates better next questions instead of more of the same.",
+ "prerequisite": "Learning loop (exists); question records (to add).",
+ "trigger": "After every review cycle.",
+ "criteria_moved": [],
+ "expected_answer": "Question scorecard; lens coverage map; new-question proposals with expected value.",
+ "acceptance_check": "New questions must outscore retired ones on decision change within two cycles.",
+ "stop_rule": "Never stops — runs each cycle, bounded by a fixed question budget.",
+ "spawns_toward": "All families.",
+ "questions": [
+  {
+   "id": "LF19.01",
+   "role": "Seed (open)",
+   "text": "Which of our questions changed a decision, which never did, and where have we not looked at all?"
+  },
+  {
+   "id": "LF19.02",
+   "role": "Alternate framing",
+   "text": "What question would an experienced outside quant ask first that we have never asked?"
+  },
+  {
+   "id": "LF19.03",
+   "role": "Alternate framing",
+   "text": "Which answers surprised us, and what did the surprise reveal?"
+  },
+  {
+   "id": "LF19.04",
+   "role": "Probe (open)",
+   "text": "Which lens has the fewest high-value questions?"
+  },
+  {
+   "id": "LF19.05",
+   "role": "Probe (open)",
+   "text": "Which follow-ups were duplicates of existing questions?"
+  },
+  {
+   "id": "LF19.06",
+   "role": "Probe (open)",
+   "text": "Which predictions attached to answers were wrong, and what question would have caught it?"
+  },
+  {
+   "id": "LF19.07",
+   "role": "Probe (open)",
+   "text": "Which lessons from the learning loop have been reused successfully on a new case, and which were relearned?"
+  },
+  {
+   "id": "LF19.08",
+   "role": "Probe (open)",
+   "text": "Which questions were answered differently by two runs, and why?"
+  },
+  {
+   "id": "LF19.09",
+   "role": "Double-down (converge)",
+   "text": "Score each question by decisions changed and days saved; retire non-performers; generate new questions for the emptiest lenses."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "fixed": {
+  "green": {
+   "I1": 0,
+   "I2": 0,
+   "I3": 0,
+   "I5": 0
+  },
+  "plants": {
+   "P1": 31952,
+   "P2": 13,
+   "P3": 9,
+   "P4": 348575,
+   "P5": 236
+  },
+  "worlds": 120,
+  "episodes": 435,
+  "keep": [
+   353152,
+   353152
+  ],
+  "keep_share": 1.0,
+  "GREEN": true,
+  "plants_red": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true
+  },
+  "PASS": true
+ },
+ "fresh": {
+  "green": {
+   "I1": 0,
+   "I2": 0,
+   "I3": 0,
+   "I5": 0
+  },
+  "plants": {
+   "P1": 16018,
+   "P2": 12,
+   "P3": 4,
+   "P4": 180598,
+   "P5": 202
+  },
+  "worlds": 60,
+  "episodes": 238,
+  "keep": [
+   182987,
+   182987
+  ],
+  "keep_share": 1.0,
+  "GREEN": true,
+  "plants_red": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true
+  },
+  "PASS": true
+ },
+ "fresh_seed": 20261111
+}

@@ -1,0 +1,177 @@
+# THE CLOSED SET PER THEME — which variants the creation loop runs per
+# (instrument, interval, theme). Read by `adaptive_apex/research/theme_variants.py`.
+#
+# RULED: addendum 533 R3 (CL-44), RATIFIED by Hussain 2026-10-03 ("taking your
+# recommendation on all"): "two variants per theme per instrument on the first
+# pass (one speed and one exit, or two speeds), each a counted trial; a third
+# variant is admitted only by a dated ruling naming what it tests; the present
+# grids of 9-12 points are retired as search space."
+#
+# WHICH two is NOT ruled. `first_pass` below is F04's self-resolved reading
+# R-F04-4, PROVISIONAL until Hussain's confirm: each theme's grade-A
+# known-known anchor plus the next known-known, chosen A PRIORI on prior
+# strength and on the ruling's own axes (momentum: a 252-bar state and a
+# 20/10 channel = two speeds and one exit structure; reversal: a band exit at
+# the mean and an oscillator exit at 70). The alternative — the partner least
+# correlated with the anchor — was PRE-REGISTERED and REFUTED
+# (artifacts/f04_shape_map_2026-10-13/: diversity 0.17 / 0.06 against 0.55 /
+# 0.69, but power 0.127 / 0.097 against 0.154 / 0.147 when the edge is in one
+# variant: the least-correlated partners are seldom in the market).
+#
+# A FAMILY NOT LISTED for its theme is WITHHELD on every instrument, unless an
+# `admissions` entry carries a dated ruling naming what it tests. Editing this
+# file is a governance act with a ledger record, never a tuning knob.
+
+# THE CAP RAISED 2 -> 8, 2026-10-15 — a dated admission under CL-254, RULED by
+# Hussain (ledger addendum 723, verbatim "cl 254 8"), on the bar that the family
+# false pass stays under its 0.05 limit (NOT the pre-registered D-B2, which
+# read 3). The pair above (R-F04-4's reading) stays FIRST in each list; the
+# rest are every HUNTED price variant of the theme (`scripts/loop_background.py`
+# EFFECTS), so momentum runs 8 and short-term reversal 7. xs_momentum and
+# vol_target are themed but never spawned, so they are not listed. The two
+# momentum admissions below stay beyond the cap by their own ruling (CL-11),
+# each scoped by `family_scope` to the instruments its mechanism needs.
+# Mirrored by `theme_variants.RULED_CAP`, which refuses a file that disagrees.
+cap: 8
+basis: "CL-254, ledger addendum 723 (Hussain, 2026-10-15), raising addendum 533 R3's 2 (CL-44, ratified 2026-10-03)"
+cap_admission:
+  ruled: "2026-10-15"
+  ruling: "CL-254, ledger addendum 723"
+  tests: >-
+    whether a theme's further price variants carry an edge its first-pass
+    pair misses, with every variant counted in KC4's bar by the cross-rule
+    door (CL-219) so the family false pass stays under 0.05 (measured
+    0.025 / 0.030 at 8 against 0.015 at 2; power 0.39 / 0.40 against 0.11,
+    addendum 720). Holds only while the door GATES (CROSS_RULE_POLICY).
+
+first_pass:
+  momentum: [ts_momentum, breakout, ma_cross, ma_crossover, macd, hull_ma, bollinger_squeeze, vcp]
+  short_term_reversal: [stretch_reversion, rsi_reversion, stoch_rsi, log_corridor, divergence, dead_cat]
+  seasonality: [seasonality]
+  low_risk: [low_vol_rank]
+  liquidity: [volume_spike]
+  regime_fragility: [vrp_timing, aux_extreme]
+
+# A variant BEYOND the cap, each by its own dated ruling naming what it tests.
+# CL-11 (ruled 2026-10-12, ledger addendum 665, "yes") admitted the four
+# non-price families "each tried only where its mechanism applies and its data
+# exists"; its break test (P4) counted these looks. That ruling is dated and
+# names what each tests, which is what R3 asks of a third variant.
+# aux_extreme LEFT the admissions 2026-10-13: the pre-registered break test
+# (scripts/mc_f04_provisional.py B1) found it is not a reversal variant -- it
+# enters after rises (361 vs 277, p 0.001) and its positions correlate with no
+# reversal anchor -- so it is regime_fragility's second first-pass variant,
+# still CL-11's admitted family and still scoped by family_scope.
+admissions:
+  - family: aux_trend
+    theme: momentum
+    ruled: "2026-10-12"
+    ruling: "CL-11, ledger addendum 665 dated note (rulings sitting)"
+    tests: "Bitcoin held while its own hash rate expands (S276's timing half)"
+  - family: lead_lag
+    theme: momentum
+    ruled: "2026-10-12"
+    ruling: "CL-11, ledger addendum 665 dated note (rulings sitting)"
+    tests: "a crypto follower entered after Bitcoin, its plausible leader, has moved (S147)"
+  # CL-473 (2026-11-02, session prod-c5): the SWING HORIZON. Every listed
+  # variant runs at its anchor speed or slower, so no daily cell had tested a
+  # 1-to-10-day hold. One published fast-default rule is admitted beyond the
+  # pair, on daily EQUITY cells only (family_scope.SWING_FAMILIES), carrying
+  # the trend filter as an element with its OFF arm in the grid.
+  # R-CL473-1, SELF-RESOLVED and PROVISIONAL under Hussain's delegation of
+  # 2026-11-02 ("solve any rulings you may need to solve on your own with proper
+  # research"), IN FORCE, AWAITING PRESENTATION (addendum 718). Break test:
+  # scripts/mc_cl473_swing_families.py I6, pre-registered; the family false pass
+  # at 7 looked reversal variants is 0.0323 / 0.0238 (upper 95% 0.037 / 0.028),
+  # under the 0.05 bar CL-254 ruled (addendum 723); addendum 533 R2's breadth
+  # conjunct reads +0.520 effective bets (ruled 0.5). REFUSED, with their
+  # reasons in research/R-CL473-swing-horizon.md: Double 7s (R2 breadth +0.18),
+  # IBS (the day's range, R-CL473-2), Turtle Soup, TD Setup 9, cumulative
+  # RSI(2), %b.
+  - family: rsi2_trend
+    theme: short_term_reversal
+    ruled: "2026-11-02"
+    ruling: "R-CL473-1 (CL-473, self-resolved, PROVISIONAL; ledger addendum 1018)"
+    tests: >-
+      whether a 1-to-10-day oversold entry (Wilder RSI(2) below 10) inside a
+      200-day uptrend, exited on a close above the 5-day average, carries a
+      net-of-cost edge on a daily equity series that the theme's slower
+      variants (mean holds 9 to 50 bars) cannot see; the grid's trend-0 arm
+      tests whether the filter adds anything
+  # CL-517 (2026-11-03, session prod-e0): the first SUB-DAY family. Every
+  # listed variant is a daily rule run on whatever bars it is handed, so no
+  # cell had tested a hold inside one trading day. Gao, Han, Li & Zhou's (2018)
+  # intraday momentum is admitted beyond the pair on 15m cells of any venue
+  # whose trading day the estate owns (family_scope.INTRADAY_FAMILIES); WHICH
+  # venue it is hunted on is Hussain's (CL-517 ruling (a)), so the scope is held
+  # open on all three classes until he rules. R-CL517-3, SELF-RESOLVED and
+  # PROVISIONAL, IN FORCE, AWAITING PRESENTATION (addendum 718). Break test:
+  # scripts/mc_cl517_intraday_family.py I6, pre-registered; the family false
+  # pass at 9 looked momentum variants reads 0.0265 / 0.0253 (upper 95% 0.031 /
+  # 0.029), under the 0.05 bar CL-254 ruled (addendum 723); addendum 533 R2's
+  # breadth conjunct reads +0.862 effective bets on 15m streams (ruled 0.5).
+  - family: intraday_momentum
+    theme: momentum
+    ruled: "2026-11-03"
+    ruling: "R-CL517-3 (CL-517, self-resolved, PROVISIONAL; ledger addendum of 2026-11-03, session prod-e0)"
+    tests: >-
+      whether the day's first 30 minutes, rising from the previous day's close,
+      predict its last 30 minutes on a 15m series, held inside that one day; a
+      horizon no listed variant reaches; the grid's confirm arm adds the
+      published second signal (the half-hour before the hold also rose)
+  # CL-577 (2026-11-06, session prod-53): the rule programme's first admissions. Rule entry is engineering's by
+  # R-CL577-1 (ledger addendum 1091, Hussain), through addendum 533 R2 and R3 and CL-254's bar. Each entry's door
+  # record is under artifacts/rule_programme_2026-11-06/. Refused, with their reasons: config/rule_programme.yaml.
+  - family: opex_week
+    theme: seasonality
+    ruled: "2026-11-06"
+    ruling: "R-CL577-1, ledger addendum 1091"
+    tests: "whether US-listed equities earn more from the Friday before the third Friday to expiry (Stivers & Sun 2013), a window the turn-of-month rule cannot express"
+  - family: nr7_close
+    theme: momentum
+    ruled: "2026-11-06"
+    ruling: "R-CL577-1, ledger addendum 1091"
+    tests: "whether the narrowest bar of seven with an up close continues over the next few daily bars on listed equities; the first rule reading the range (R-CL571-1)"
+  - family: abnormal_drop
+    theme: short_term_reversal
+    ruled: "2026-11-06"
+    ruling: "R-CL577-1, ledger addendum 1091"
+    tests: "whether a daily fall below mean less 1.5 sd rebounds over three days on crypto (Caporale & Plastun 2020), the sign the largest coins' daily momentum argues against"
+  # CL-777 (2026-11-18, session A3): wave 3. Bench records under artifacts/rule_programme_wave3_2026-11-18/.
+  - family: abnormal_fall_fx
+    theme: short_term_reversal
+    ruled: "2026-11-18"
+    ruling: "R-CL577-1, ledger addendum 1091"
+    tests: "whether a currency pair's fall below its 63-day mean less 2 sd reverses over the next day on daily and 8h bars (Caporale & Plastun 2020, JES), the sign the same authors' 2018 FX paper argues against"
+  # CL-777 wave 4 (2026-11-20, session A3, F216). Bench records under artifacts/rule_programme_wave4_2026-11-20/.
+  - family: abnormal_rise_fx
+    theme: momentum
+    ruled: "2026-11-20"
+    ruling: "R-CL577-1, ledger addendum 1091"
+    tests: "whether a currency pair's rise above its 63-day mean plus 2 sd continues over the next day on daily and 8h bars (the inertia rule of Caporale, Gil-Alana & Plastun, read at abstract depth), the sign the same authors' 2020 next-day reversal argues against"
+  - family: abnormal_day_momentum
+    theme: momentum
+    ruled: "2026-11-20"
+    ruling: "R-CL577-1, ledger addendum 1091"
+    tests: "whether a currency pair's day, once its move so far passes the 63-day mean plus 2 sd, keeps rising to the day's end on 8h bars (Caporale & Plastun 2020, JES, Strategy 1, in sample and gross), which Neely & Weller 2003 argue no intraday FX rule survives at realistic costs"
+
+# PARKED, 2026-10-19 -- R-F67-1, RULED by Hussain (ledger addendum 797, verbatim
+# "yes for both"): martingale_dca LEFT short_term_reversal's first pass above
+# (it was seventh) and is withheld on every cell with the reason below. The
+# family stays ADMITTED (config/family_admissions.yaml is untouched); its 63
+# past judged rows are recorded as verdicts on a different rule in the
+# evidence file, nothing deleted. Read by `theme_variants.ThemePlan.allowed`
+# BEFORE the first-pass list. Un-parking is a ruling, as parking was.
+parked:
+  - family: martingale_dca
+    theme: short_term_reversal
+    ruled: "2026-10-19"
+    ruling: "R-F67-1, ledger addendum 797"
+    reason: >-
+      UNTESTABLE UNDER E13: the martingale's safety-order ladder is the
+      strategy and needs fractional sizing, while the judge, paper and live
+      size full-or-flat; the coded rule was buy-and-hold with churn (return
+      correlation 0.999 with holding on 15m), and the real ladder measured
+      off the judge trails holding at every config
+      (scripts/mc_f67_martingale_ladder.py)
+    evidence: "artifacts/f67_martingale_dca_verdicts.json; artifacts/mc_f67_martingale_ladder.json"

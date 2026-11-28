@@ -1,0 +1,26 @@
+{
+ "tag": "2026-09-21/rt20",
+ "cost_rt_bps": 20.0,
+ "run_on": "2026-09-21",
+ "workers": 8,
+ "tally": {
+  "cells": 20,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 0,
+  "screen_absent": 1,
+  "pilot_refused": 1,
+  "pilot_killed": 7,
+  "judged_fail": 11,
+  "final_pass": 0,
+  "errors": 0,
+  "judged": 11
+ },
+ "passes": [],
+ "elapsed_s": 2052.1,
+ "candidate_population": 2667,
+ "limit": 20,
+ "sample_seed": 20260916,
+ "sampling": "seeded random sample"
+}

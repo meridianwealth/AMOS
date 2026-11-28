@@ -1,0 +1,280 @@
+{
+ "plants": {
+  "CELL_EMPTY:plant": {
+   "red": true
+  },
+  "CELL_EMPTY:twin": {
+   "green": true
+  },
+  "CLASS_K00_REASON:plant": {
+   "red": true
+  },
+  "CLASS_K00_REASON:twin": {
+   "green": true
+  },
+  "CLASS_UNKNOWN:plant": {
+   "red": true
+  },
+  "CLASS_UNKNOWN:twin": {
+   "green": true
+  },
+  "CLUSTER_CHOICE:plant": {
+   "red": true
+  },
+  "CLUSTER_CHOICE:twin": {
+   "green": true
+  },
+  "CLUSTER_UNKNOWN:plant": {
+   "red": true
+  },
+  "CLUSTER_UNKNOWN:twin": {
+   "green": true
+  },
+  "EVIDENCE_UNDATED:plant": {
+   "red": true
+  },
+  "EVIDENCE_UNDATED:twin": {
+   "green": true
+  },
+  "NEW_CLUSTER_EXISTS:plant": {
+   "red": true
+  },
+  "NEW_CLUSTER_EXISTS:twin": {
+   "green": true
+  },
+  "NEW_CLUSTER_FIELDS:plant": {
+   "red": true
+  },
+  "NEW_CLUSTER_FIELDS:twin": {
+   "green": true
+  },
+  "NEW_CLUSTER_KEY:plant": {
+   "red": true
+  },
+  "NEW_CLUSTER_KEY:twin": {
+   "green": true
+  },
+  "NEW_CLUSTER_NUMBER_TAKEN:plant": {
+   "red": true
+  },
+  "NEW_CLUSTER_NUMBER_TAKEN:twin": {
+   "green": true
+  },
+  "OWNER_UNKNOWN:plant": {
+   "red": true
+  },
+  "OWNER_UNKNOWN:twin": {
+   "green": true
+  },
+  "RULING_AMBIGUOUS:plant": {
+   "red": true
+  },
+  "RULING_AMBIGUOUS:twin": {
+   "green": true
+  },
+  "RULING_CELL:plant": {
+   "red": true
+  },
+  "RULING_CELL:twin": {
+   "green": true
+  },
+  "WHERE_NO_PATH:plant": {
+   "red": true
+  },
+  "WHERE_NO_PATH:twin": {
+   "green": true
+  },
+  "failed_write:plant": {
+   "red": true
+  },
+  "failed_write:twin": {
+   "green": true
+  },
+  "skip_the_door:plant": {
+   "red": true
+  },
+  "skip_the_door:twin": {
+   "green": true
+  }
+ },
+ "race": {
+  "20261007": {
+   "door": {
+    "duplicate_ids": 0,
+    "exit_codes": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "gaps": 0,
+    "lost_rows": 0,
+    "preexisting_lines_identical": true,
+    "processes": 8,
+    "rows_landed": 8
+   },
+   "old": {
+    "duplicate_ids": 6,
+    "exit_codes": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "gaps": 0,
+    "lost_rows": 1,
+    "preexisting_lines_identical": true,
+    "processes": 8,
+    "rows_landed": 7
+   }
+  },
+  "7": {
+   "door": {
+    "duplicate_ids": 0,
+    "exit_codes": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "gaps": 0,
+    "lost_rows": 0,
+    "preexisting_lines_identical": true,
+    "processes": 8,
+    "rows_landed": 8
+   },
+   "old": {
+    "duplicate_ids": 7,
+    "exit_codes": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "gaps": 0,
+    "lost_rows": 0,
+    "preexisting_lines_identical": true,
+    "processes": 8,
+    "rows_landed": 8
+   }
+  }
+ },
+ "replay": {
+  "conforming": [
+   "CL-101",
+   "CL-102",
+   "CL-103",
+   "CL-104",
+   "CL-105",
+   "CL-106",
+   "CL-107",
+   "CL-108",
+   "CL-109",
+   "CL-110",
+   "CL-111",
+   "CL-112",
+   "CL-113",
+   "CL-114",
+   "CL-115",
+   "CL-116",
+   "CL-117",
+   "CL-118",
+   "CL-119",
+   "CL-120",
+   "CL-121",
+   "CL-122",
+   "CL-123",
+   "CL-129",
+   "CL-130",
+   "CL-131",
+   "CL-132",
+   "CL-133",
+   "CL-134"
+  ],
+  "refused": {
+   "CL-100": [
+    "EVIDENCE_UNDATED"
+   ],
+   "CL-128": [
+    "RULING_CELL"
+   ]
+  },
+  "rows": 31
+ },
+ "seeds": [
+  20261007,
+  7
+ ],
+ "sim_parameters": {
+  "block": 5,
+  "days": 400,
+  "faults_per_session": 1.0,
+  "session_hours": [
+   1.0,
+   6.0
+  ],
+  "sessions_per_day": 10
+ },
+ "simulation": {
+  "20261007": {
+   "at_start": {
+    "collisions": 3.68,
+    "repicks": 0.0,
+    "withdrawn": 0.0
+   },
+   "block": {
+    "collisions": 0.0,
+    "repicks": 0.0025,
+    "withdrawn": 39.89
+   },
+   "door": {
+    "collisions": 0.0,
+    "repicks": 0.0,
+    "withdrawn": 0.0
+   }
+  },
+  "7": {
+   "at_start": {
+    "collisions": 3.6175,
+    "repicks": 0.0,
+    "withdrawn": 0.0
+   },
+   "block": {
+    "collisions": 0.0,
+    "repicks": 0.01,
+    "withdrawn": 40.07
+   },
+   "door": {
+    "collisions": 0.0,
+    "repicks": 0.0,
+    "withdrawn": 0.0
+   }
+  }
+ },
+ "verdict": {
+  "all_invariants_ok": true,
+  "invariants": {
+   "I1_every_plant_red": true,
+   "I2_every_twin_green": true,
+   "I3_door_race_clean": true,
+   "I4_old_route_race_visible": true
+  },
+  "string": "GREEN: 16 of 16 plants RED, 16 of 16 twins GREEN, door race clean on 2 seed(s): True, old-route collision visible: True; replay 31 rows since CL-100, 2 would be refused"
+ }
+}

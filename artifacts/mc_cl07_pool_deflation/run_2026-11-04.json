@@ -1,0 +1,264 @@
+{
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true
+ },
+ "judge": {
+  "cell": {
+   "cell_effective_trials": 2,
+   "effective_trials": 2,
+   "final_pass": false,
+   "g1_state": "FAILED",
+   "g2_cell_score": 0.9659271714422858,
+   "g2_creation_score": 0.9659271714422858,
+   "g2_inputs": {
+    "expected_max_sharpe": 0.007225135669374226,
+    "kurtosis": 3.0976351022134363,
+    "observations": 504,
+    "sharpe": 0.08858698608445591,
+    "skewness": 0.03762158600137712
+   },
+   "g2_pool": {
+    "reason": "RuntimeError: the gate's unreadable pool",
+    "scope": "cell",
+    "state": "RAISED"
+   },
+   "g2_scope": "cell",
+   "g4_correlation_to_book": null,
+   "judgement": "FAILED",
+   "kc4_spa": null
+  },
+  "programme": {
+   "cell_effective_trials": 2,
+   "effective_trials": 2,
+   "final_pass": false,
+   "g1_state": "FAILED",
+   "g2_cell_score": 0.9659271714422858,
+   "g2_creation_score": 0.9288100085970783,
+   "g2_inputs": {
+    "expected_max_sharpe": 0.023151743125008627,
+    "kurtosis": 3.0976351022134363,
+    "observations": 504,
+    "sharpe": 0.08858698608445591,
+    "skewness": 0.03762158600137712
+   },
+   "g2_pool": {
+    "as_of": "2026-11-04",
+    "cells_measured": 1,
+    "cells_unmeasured": 0,
+    "dispersion": 0.0,
+    "dispersion_basis": "3 1d trials, below 30: dispersion read as 0 and the holdout's noise stands alone",
+    "dispersion_trials": 3,
+    "hold_screens": 0,
+    "holdout_bars": 504,
+    "interval": "1d",
+    "pool_effective_trials": 2,
+    "scope": "programme",
+    "screens_beyond_sweep": 0,
+    "state": "MEASURED",
+    "sweep_cells": 1,
+    "sweep_clusters": 2,
+    "variance_used": 0.001984126984126984
+   },
+   "g2_scope": "programme",
+   "g4_correlation_to_book": null,
+   "judgement": "FAILED",
+   "kc4_spa": null
+  }
+ },
+ "points": {
+  "pi0.02_edge0.1_rho0.3": {
+   "CELL": {
+    "auc": 0.8131003423773031,
+    "brier": 0.5858240464602571,
+    "null_mean": 0.9790195462660805
+   },
+   "PLANT_DEV_LENGTH": {
+    "auc": 0.7302851567517368,
+    "brier": 0.3057893621642364,
+    "null_mean": 0.601101787265288
+   },
+   "PLANT_vs_CELL_auc": {
+    "mean": -0.08281518562556635,
+    "n": 114,
+    "se": 0.017768923026455285
+   },
+   "PSR": {
+    "auc": 0.8110320003149504,
+    "brier": 0.5968024074443504,
+    "null_mean": 0.9890550271897411
+   },
+   "SHIPPED": {
+    "auc": 0.8312354569924045,
+    "brier": 0.18123502579774972,
+    "null_mean": 0.20496273612522412
+   },
+   "SHIPPED_vs_CELL_auc": {
+    "mean": 0.018135114615101353,
+    "n": 114,
+    "se": 0.009226992023388534
+   },
+   "SHIPPED_vs_CELL_brier": {
+    "mean": -0.4045890206625075,
+    "n": 120,
+    "se": 0.024429888027331953
+   },
+   "selected_mean": 10.616666666666667,
+   "worlds": 120
+  },
+  "pi0.05_edge0.05_rho0.0": {
+   "CELL": {
+    "auc": 0.5383351756268423,
+    "brier": 0.6470391107174607,
+    "null_mean": 0.9789378830986166
+   },
+   "PLANT_DEV_LENGTH": {
+    "auc": 0.47421938076543335,
+    "brier": 0.36670208988708736,
+    "null_mean": 0.6281618445834861
+   },
+   "PLANT_vs_CELL_auc": {
+    "mean": -0.06411579486140889,
+    "n": 114,
+    "se": 0.021831571744828415
+   },
+   "PSR": {
+    "auc": 0.5756099456099456,
+    "brier": 0.6610536916022469,
+    "null_mean": 0.9898207916057516
+   },
+   "SHIPPED": {
+    "auc": 0.5750113345069485,
+    "brier": 0.2239008038381625,
+    "null_mean": 0.21734622168343332
+   },
+   "SHIPPED_vs_CELL_auc": {
+    "mean": 0.03667615888010625,
+    "n": 114,
+    "se": 0.015073145574905522
+   },
+   "SHIPPED_vs_CELL_brier": {
+    "mean": -0.42313830687929815,
+    "n": 120,
+    "se": 0.023064345942166095
+   },
+   "selected_mean": 9.625,
+   "worlds": 120
+  },
+  "pi0.05_edge0.05_rho0.3": {
+   "CELL": {
+    "auc": 0.5807557765892944,
+    "brier": 0.6508207326043145,
+    "null_mean": 0.9788585642104046
+   },
+   "PLANT_DEV_LENGTH": {
+    "auc": 0.4628981899236147,
+    "brier": 0.3650140013538732,
+    "null_mean": 0.6347466916029838
+   },
+   "PLANT_vs_CELL_auc": {
+    "mean": -0.11785758666567973,
+    "n": 114,
+    "se": 0.026774279723594113
+   },
+   "PSR": {
+    "auc": 0.6132565422116631,
+    "brier": 0.6643813269091776,
+    "null_mean": 0.988927881820537
+   },
+   "SHIPPED": {
+    "auc": 0.6182060020335711,
+    "brier": 0.2164461377052512,
+    "null_mean": 0.22516148821852236
+   },
+   "SHIPPED_vs_CELL_auc": {
+    "mean": 0.03745022544427673,
+    "n": 114,
+    "se": 0.015618490850949678
+   },
+   "SHIPPED_vs_CELL_brier": {
+    "mean": -0.43437459489906327,
+    "n": 120,
+    "se": 0.0239300424827976
+   },
+   "selected_mean": 10.591666666666667,
+   "worlds": 120
+  },
+  "pi0.1_edge0.05_rho0.3": {
+   "CELL": {
+    "auc": 0.5576807832004838,
+    "brier": 0.42433878992775825,
+    "null_mean": 0.9793364396367352
+   },
+   "PLANT_DEV_LENGTH": {
+    "auc": 0.45211725584347373,
+    "brier": 0.3160773363747733,
+    "null_mean": 0.6121541447687163
+   },
+   "PLANT_vs_CELL_auc": {
+    "mean": -0.10556352735700994,
+    "n": 117,
+    "se": 0.01734767247236437
+   },
+   "PSR": {
+    "auc": 0.5772583953115528,
+    "brier": 0.43268702076253146,
+    "null_mean": 0.989339754935023
+   },
+   "SHIPPED": {
+    "auc": 0.5786261182457366,
+    "brier": 0.3541639253547629,
+    "null_mean": 0.2086847386772909
+   },
+   "SHIPPED_vs_CELL_auc": {
+    "mean": 0.020945335045253016,
+    "n": 117,
+    "se": 0.011439194848056547
+   },
+   "SHIPPED_vs_CELL_brier": {
+    "mean": -0.07017486457299538,
+    "n": 120,
+    "se": 0.0240113148670613
+   },
+   "selected_mean": 13.133333333333333,
+   "worlds": 120
+  }
+ },
+ "r24": {
+  "green": [
+   "SHIPPED: `pool_deflation.read_pool` and `variance_at` over the loop's own trial text"
+  ],
+  "red": [
+   "PLANT_DEV_LENGTH: the programme's count with the variance as measured on the dev length, the plain fix - must break the AUC clause",
+   "PLANT_PER_BATCH: a count that sums every batch, so a re-judgement raises it"
+  ],
+  "same_path": "every arm scores through the shipped creation_score.compute on the same selected holdouts; the judge leg runs the real judge_survivor both ways",
+  "seeds": {
+   "fixed": [
+    20291104,
+    20261104
+   ],
+   "fresh": "none: a redesign takes a new base"
+  }
+ },
+ "reader": {
+  "counts": {
+   "2026-01-15": 2,
+   "2026-02-15": 5,
+   "2026-03-15": 5,
+   "2026-08-15": 5,
+   "2026-09-15": 7
+  },
+  "future_not_read": true,
+  "monotonic": true,
+  "plant_per_batch_raises": true,
+  "rejudged_unchanged": true
+ },
+ "seed_base": 20291104,
+ "verdict": "GREEN"
+}

@@ -1,0 +1,314 @@
+{
+ "as_of": "2026-11-06",
+ "book": [
+  "ts_momentum",
+  "stretch_reversion",
+  "rsi_reversion",
+  "breakout",
+  "ma_cross",
+  "ma_crossover",
+  "stoch_rsi",
+  "bollinger_squeeze",
+  "macd",
+  "hull_ma",
+  "log_corridor",
+  "vcp",
+  "divergence",
+  "dead_cat"
+ ],
+ "breadth": {
+  "bar": 0.5,
+  "deltas": [
+   {
+    "after": 6.4389,
+    "bars": 3300,
+    "before": 6.2873,
+    "book": [
+     "bollinger_squeeze",
+     "breakout",
+     "divergence",
+     "hull_ma",
+     "log_corridor",
+     "ma_cross",
+     "ma_crossover",
+     "macd",
+     "rsi_reversion",
+     "stoch_rsi",
+     "stretch_reversion",
+     "ts_momentum",
+     "vcp"
+    ],
+    "delta": 0.1516,
+    "excluded": {
+     "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+    },
+    "instrument": "BTC-USD.CC"
+   },
+   {
+    "after": 6.2094,
+    "bars": 3300,
+    "before": 6.0448,
+    "book": [
+     "bollinger_squeeze",
+     "breakout",
+     "divergence",
+     "hull_ma",
+     "log_corridor",
+     "ma_cross",
+     "ma_crossover",
+     "macd",
+     "rsi_reversion",
+     "stoch_rsi",
+     "stretch_reversion",
+     "ts_momentum",
+     "vcp"
+    ],
+    "delta": 0.1646,
+    "excluded": {
+     "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+    },
+    "instrument": "ETH-USD.CC"
+   },
+   {
+    "after": 7.0363,
+    "bars": 3300,
+    "before": 7.1147,
+    "book": [
+     "bollinger_squeeze",
+     "breakout",
+     "dead_cat",
+     "divergence",
+     "hull_ma",
+     "log_corridor",
+     "ma_cross",
+     "ma_crossover",
+     "macd",
+     "rsi_reversion",
+     "stoch_rsi",
+     "stretch_reversion",
+     "ts_momentum",
+     "vcp"
+    ],
+    "delta": -0.0784,
+    "excluded": {},
+    "instrument": "LTC-USD.CC"
+   },
+   {
+    "after": 6.7788,
+    "bars": 3300,
+    "before": 6.6264,
+    "book": [
+     "bollinger_squeeze",
+     "breakout",
+     "dead_cat",
+     "divergence",
+     "hull_ma",
+     "log_corridor",
+     "ma_cross",
+     "ma_crossover",
+     "macd",
+     "rsi_reversion",
+     "stoch_rsi",
+     "stretch_reversion",
+     "ts_momentum",
+     "vcp"
+    ],
+    "delta": 0.1524,
+    "excluded": {},
+    "instrument": "XRP-USD.CC"
+   }
+  ],
+  "family": "donchian_ratchet",
+  "median_delta": 0.152,
+  "reason": "median delta +0.152 over 4 instruments < the ruled 0.5",
+  "screen": {
+   "bhy_state": "UNMEASURED",
+   "finding": "R2's screen conjunct is NOT load-bearing as worded: 'passed on at least one cell' at 5% per cell admits a null family 65% of the time at 20 cells and 95% at 60 (scripts/mc_f13_breadth.py I1, 4,000 reps); the BHY reading holds nulls under 5% but reached power 0.49 at 10% edge cells over 60, under its pre-registered 0.50, and was dropped",
+   "looks": 0,
+   "measured": 0,
+   "reason": "donchian_ratchet has no screen look on record",
+   "state": "UNMEASURED",
+   "survivors": []
+  },
+  "state": "REFUSE_BREADTH",
+  "window": 3300
+ },
+ "causal": {
+  "checked": 58,
+  "moved": 0
+ },
+ "family": "donchian_ratchet",
+ "instruments": {
+  "BTC-USD.CC": {
+   "annual_vol": 0.4539,
+   "cost_sharpe": 0.388,
+   "mechanics": {
+    "bars": 5748,
+    "exposure": 0.341,
+    "mean_hold_bars": 130.67,
+    "trades": 15,
+    "trades_per_year": 5.72,
+    "turnover_per_bar": 0.00522,
+    "years": 2.62
+   },
+   "phi": {
+    "bollinger_squeeze": 0.174,
+    "breakout": 0.148,
+    "dead_cat": null,
+    "divergence": -0.101,
+    "hull_ma": 0.038,
+    "log_corridor": -0.453,
+    "ma_cross": 0.702,
+    "ma_crossover": 0.676,
+    "macd": -0.115,
+    "rsi_reversion": -0.228,
+    "stoch_rsi": 0.042,
+    "stretch_reversion": -0.104,
+    "ts_momentum": 0.506,
+    "vcp": 0.011
+   },
+   "phi_with_its_own_daily_form": 0.925,
+   "round_trip_basis": "BTC-USD.CC",
+   "round_trip_bps": 180.0
+  },
+  "ETH-USD.CC": {
+   "annual_vol": 0.6497,
+   "cost_sharpe": 0.282,
+   "mechanics": {
+    "bars": 5748,
+    "exposure": 0.2747,
+    "mean_hold_bars": 112.79,
+    "trades": 14,
+    "trades_per_year": 5.34,
+    "turnover_per_bar": 0.00487,
+    "years": 2.62
+   },
+   "phi": {
+    "bollinger_squeeze": 0.064,
+    "breakout": 0.107,
+    "dead_cat": null,
+    "divergence": -0.106,
+    "hull_ma": 0.01,
+    "log_corridor": -0.521,
+    "ma_cross": 0.673,
+    "ma_crossover": 0.676,
+    "macd": -0.088,
+    "rsi_reversion": -0.199,
+    "stoch_rsi": 0.039,
+    "stretch_reversion": -0.127,
+    "ts_momentum": 0.621,
+    "vcp": -0.033
+   },
+   "phi_with_its_own_daily_form": 0.923,
+   "round_trip_basis": "BTC-USD.CC (for ETH-USD.CC)",
+   "round_trip_bps": 180.0
+  },
+  "LTC-USD.CC": {
+   "annual_vol": 0.748,
+   "cost_sharpe": 0.335,
+   "mechanics": {
+    "bars": 5748,
+    "exposure": 0.2429,
+    "mean_hold_bars": 77.56,
+    "trades": 18,
+    "trades_per_year": 6.86,
+    "turnover_per_bar": 0.00626,
+    "years": 2.62
+   },
+   "phi": {
+    "bollinger_squeeze": 0.005,
+    "breakout": 0.132,
+    "dead_cat": -0.036,
+    "divergence": -0.056,
+    "hull_ma": -0.019,
+    "log_corridor": -0.384,
+    "ma_cross": 0.607,
+    "ma_crossover": 0.559,
+    "macd": -0.105,
+    "rsi_reversion": -0.218,
+    "stoch_rsi": 0.067,
+    "stretch_reversion": -0.125,
+    "ts_momentum": 0.5,
+    "vcp": -0.02
+   },
+   "phi_with_its_own_daily_form": 0.906,
+   "round_trip_basis": "BTC-USD.CC (for LTC-USD.CC)",
+   "round_trip_bps": 180.0
+  },
+  "XRP-USD.CC": {
+   "annual_vol": 0.7835,
+   "cost_sharpe": 0.225,
+   "mechanics": {
+    "bars": 5748,
+    "exposure": 0.2187,
+    "mean_hold_bars": 104.75,
+    "trades": 12,
+    "trades_per_year": 4.58,
+    "turnover_per_bar": 0.00418,
+    "years": 2.62
+   },
+   "phi": {
+    "bollinger_squeeze": 0.001,
+    "breakout": 0.19,
+    "dead_cat": 0.014,
+    "divergence": -0.151,
+    "hull_ma": 0.03,
+    "log_corridor": -0.307,
+    "ma_cross": 0.63,
+    "ma_crossover": 0.593,
+    "macd": -0.049,
+    "rsi_reversion": -0.195,
+    "stoch_rsi": 0.04,
+    "stretch_reversion": -0.15,
+    "ts_momentum": 0.504,
+    "vcp": 0.018
+   },
+   "phi_with_its_own_daily_form": 0.899,
+   "round_trip_basis": "XRP-USD.CC",
+   "round_trip_bps": 180.0
+  }
+ },
+ "interval": "4h",
+ "market": "crypto",
+ "max_excess_phi": 0.523,
+ "median_cost_sharpe": 0.309,
+ "median_phi": {
+  "bollinger_squeeze": 0.035,
+  "breakout": 0.14,
+  "dead_cat": -0.011,
+  "divergence": -0.104,
+  "hull_ma": 0.02,
+  "log_corridor": -0.418,
+  "ma_cross": 0.652,
+  "ma_crossover": 0.634,
+  "macd": -0.097,
+  "rsi_reversion": -0.209,
+  "stoch_rsi": 0.041,
+  "stretch_reversion": -0.126,
+  "ts_momentum": 0.505,
+  "vcp": -0.004
+ },
+ "median_phi_with_its_own_daily_form": 0.915,
+ "median_trades_per_year": 5.53,
+ "nearest": "ma_crossover",
+ "needs_range": false,
+ "null_phi": {
+  "bollinger_squeeze": 0.401,
+  "breakout": 0.74,
+  "dead_cat": 0.452,
+  "divergence": -0.399,
+  "hull_ma": 0.331,
+  "log_corridor": -0.062,
+  "ma_cross": 0.371,
+  "ma_crossover": 0.111,
+  "macd": 0.258,
+  "rsi_reversion": -0.573,
+  "stoch_rsi": -0.154,
+  "stretch_reversion": -0.445,
+  "ts_momentum": 0.184,
+  "vcp": 0.12
+ },
+ "reason": "its end-of-day position reads phi 0.92 with its own daily form, at or above 0.7: another look at the daily bet",
+ "verdict": "REFUSE_DUPLICATE",
+ "with_trades_on": 4
+}

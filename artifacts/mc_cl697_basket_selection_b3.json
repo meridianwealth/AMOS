@@ -1,0 +1,71 @@
+{
+ "prereg_commit": "fd5fef95",
+ "script_sha256": "61ed5d0f8dfd5129e622c743510954cb11c2348f81d5853e27701356bf8c6bf5",
+ "seed": 20261117,
+ "basket": 3,
+ "plant_snoop": false,
+ "n_null": 4000,
+ "n_edge": 1000,
+ "n_batches": 200,
+ "band99": [
+  0.04125,
+  0.059
+ ],
+ "null_raw_false_pass": {
+  "RA": 0.052,
+  "C": 0.051,
+  "E": 0.0525,
+  "SNOOP": 0.2015
+ },
+ "net_true_pass_s0.7": {
+  "RA": 0.9172950819672131,
+  "C": 0.9225409836065575,
+  "E": 0.8831967213114753,
+  "SNOOP": 0.9871311475409837
+ },
+ "se": {
+  "RA": 0.009655731306199069,
+  "C": 0.009591178657583566,
+  "E": 0.009413528300477873,
+  "SNOOP": 0.003434529988262079
+ },
+ "chosen": "RA",
+ "sets": {
+  "RA": [
+   "AMD.US",
+   "LIN.US",
+   "COST.US"
+  ],
+  "C": [
+   "AMD.US",
+   "COST.US",
+   "DE.US"
+  ],
+  "E": [
+   "AVGO.US",
+   "DE.US",
+   "AMD.US"
+  ]
+ },
+ "fee_bps": {
+  "RA": 18.17,
+  "C": 19.08,
+  "E": 19.38
+ },
+ "red": [],
+ "R24": {
+  "red": [
+   "--plant-snoop: RA chosen per cell on development returns; G1 -> RED"
+  ],
+  "green": [
+   "unplanted: honest null false pass in band; RHO10 as measured; exit 0"
+  ],
+  "same_path": "mc_cl697_basket_selection's worlds and measure, imported, at B = 3",
+  "seeds": {
+   "fixed": [
+    20261117
+   ],
+   "fresh": "--seed 20261118"
+  }
+ }
+}

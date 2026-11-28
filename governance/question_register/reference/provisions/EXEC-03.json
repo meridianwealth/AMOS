@@ -1,0 +1,69 @@
+{
+ "element": "EXEC-03",
+ "count": 7,
+ "items": [
+  {
+   "id": "PV-3348",
+   "part": 3,
+   "concept": "Four risk categories and paper risk–reward–opportunity frontier",
+   "element": "EXEC-03",
+   "statement": "Separate research exploration risk, paper qualification risk, live unleveraged financial risk, system survival risk. In paper isolation vary sizing, stops/exits, drawdown tolerances, volatility thresholds, turnover, concentration, participation, time-in-market, risk budgets to map a frontier; simulated leverage/short/derivative counterfactuals NON-ELIGIBLE for promotion until authorised and Sharia/legally cleared; default live envelope: no capital, no orders. Unleveraged scenarios quantify downside/gap risk, tails, liquidity, concentration, overnight exposure, correlation, fees, slippage, cash drag, missed upside, capital at risk — no margin call ≠ no loss; risk capacity vs appetite vs allocated budget vs actual exposure; thresholds too strict tested via false-deny counterfactuals, too loose via false-allow/ruin cases; record threshold version, context, decision, avoided harm, foregone value, confidence, expiry, reversion; good paper risk tolerance improves decision quality and Stage-1 evidence, not just fewer trades or more paper profit.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2045"
+  },
+  {
+   "id": "PV-3365",
+   "part": 3,
+   "concept": "Paper-mode freeze boundaries and survival/pivot rule",
+   "element": "EXEC-03",
+   "statement": "M, E, F never merged; exploratory paper results can't fill F or bypass rights/Sharia scope/legal/evidence conditions; live readiness needs separate reserved permission and route qualification. Freeze (1) raw data/access/event-time and oracle before M; (2) hypothesis, family/parent, asset/timeframe, full trial registry, costs, target, comparators, model/params, risk before held-out E; (3) qualified strategy and immutable prediction/decision schema before F. Two clocks: time_to_next_real_proof and calibrated/bounded time_to_milestone, plus runway and latest_safe_start. Survival decision: if runway can't support the smallest credible remaining proof programme, or economic feasibility remains unestablished after budgeted strongest discriminating experiments → stop nonessential exploration, present infeasibility evidence and alternatives (reallocation, different market/mechanism, scope correction via reserved milestone authority, permitted funding, orderly hold/pivot); never silently spend down capital defending an unqualified hypothesis. Investor proof: small independently reproducible demonstration with limits and staged progression; no claims of adoption, net returns, Sharia compliance or capital readiness from synthetic exercises or old counters.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1212"
+  },
+  {
+   "id": "PV-3371",
+   "part": 3,
+   "concept": "Regime, prediction, conviction, risk and execution must earn activation; RiskTolerancePassport",
+   "element": "EXEC-03",
+   "statement": "Regime: as-of meaning, transitions, resolution, predictability; test with, without, lagged, transition/unknown states; require downstream decision utility; may be removed from decision path but kept in shadow. Prediction: preregistered target, horizon, base rate, version, uncertainty, information set, loss/decision function; higher accuracy that worsens decisions isn't qualified. Conviction: separate model probability, epistemic certainty, evidence quality, risk budget, sizing and reserved authority; measure causal value of conviction-conditioned selection/abstention/sizing vs the same strategy without it; 'high conviction' ≠ permission. RiskTolerancePassport per mode: loss/drawdown/tail/exposure/position/capacity/correlation/liquidity/slippage/latency/concentration/stop/recovery/venue/operational-state limits; protected floors vs adjustable research/paper knobs; test false admission and false rejection under realistic cost/regime/long-tail; Pareto comparisons for permitted knobs; record opportunity sacrificed by valid protection; never loosen hard rules because paper money is unreal. Execution proof incl. idempotence, race/retry, units/FX, consumed release; recompute accounting independently rather than comparing two logs from the same broken ledger.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2045"
+  },
+  {
+   "id": "PV-3429",
+   "part": 3,
+   "concept": "USER QUESTION → risk as a 'super frontier edge'",
+   "element": "EXEC-03",
+   "statement": "User asked whether risk is a super frontier edge and how to handle it in isolation and in context, to own it as a differentiator. Assistant: risk is represented (contextual risk–opportunity assessment, non-leveraged trading, adjustable risk budgets, false-block detection, missed-opportunity analysis, risk-aware comparisons, independent qualification) but not yet established as measurably better than a strong independent alternative — that is the difference between having risk controls and a genuine Super Frontier Risk Edge. Proposed objective: maximise independently verified executable economic opportunity captured per unit of genuinely scarce risk capacity while preserving non-negotiable survival, authority, legal, Sharia and evidence-integrity boundaries; risk not optimised merely to minimise losses — must recognise the cost of excessive caution, delayed action, unnecessary diversification and missed opportunities.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1105"
+  },
+  {
+   "id": "PV-3430",
+   "part": 3,
+   "concept": "SFR-001 Super Frontier Contextual Risk and Opportunity Intelligence: bidirectional risk",
+   "element": "EXEC-03",
+   "statement": "Capability under existing risk, trading and Judge functions (not another Brain). Risk of action (drawdown, liquidity, slippage, adverse regime change, concentration, model error, data corruption, operational failure) vs risk of inaction (missed edge, excessive cash, false restrictions, slow execution, underallocation, missed regime transitions), compared in actual market/portfolio/evidence/authority context; a loss-minimiser may never trade, an opportunity-maximiser may not survive; the edge is repeatedly making the superior contextual decision. Isolated vs contextual assessment per dimension: asset (vol, drawdown, liquidity, gap vs does it add useful or duplicate exposure); strategy (loss distribution, asymmetry, failure modes vs edge surviving regime and costs); position (size, stop distance, exit feasibility vs best use of remaining risk budget); portfolio (aggregate exposure vs correlations rising in stress); regime (vol, trend, liquidity, uncertainty vs increase/decrease/rotate/idle); execution (spread, slippage, fill, latency vs profitable after execution); system (model/data/API/operational failure vs shared defect corrupting multiple decisions); mission (runway, proof delays, continuity vs threat to Stage-1) — no single opaque risk score. Non-leverage is a structural advantage, not a free pass (fully funded positions can still suffer severe/total loss, liquidity can vanish, correlations rise, edge decays); test risk tolerance empirically in isolated paper with illustrative profiles (restrained/balanced/assertive — not authorised limits); winner is the robust best under constraints, not the most conservative or aggressive.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2045"
+  },
+  {
+   "id": "PV-3431",
+   "part": 3,
+   "concept": "Six risk-differentiator mechanisms, demanding risk benchmarks and DISCOVER→REASSESS progression",
+   "element": "EXEC-03",
+   "statement": "A risk discovery intelligence (hidden exposures, nonlinear losses, tail dependence, changing correlations, liquidity traps, model errors, positive anomalies); B contextual risk forecasting across next decision/session/day/week/regime with calibrated uncertainty, tested on decision improvement not just volatility prediction; C risk allocation intelligence (marginal use of scarce risk capacity; qualified concentration allowed; diversification not assumed to win); D dynamic risk tolerance within preauthorised bounds with why/how long/reversal condition; E counterfactual risk intelligence (acted/waited/smaller/other asset/abstained; false holds and false approvals); F risk learning and self-repair. Benchmarks: fixed sizing, fixed stop/drawdown rules, equal-weight, simple volatility targeting, buy-and-hold and cash, no-regime risk policy, independent risk model, AMOS without the risk mechanism (causal contribution incl. compute/operational cost); metrics after-cost returns, drawdowns, expected shortfall, downside capture, opportunity loss, tail behaviour, calibration, recovery time, capital efficiency; matched risk/exposure/eligibility/PIT information (else a model looks superior by taking more exposure). Progression: DISCOVER → PROBE (small isolated or no-capital) → QUALIFY (edge, costs, risk behaviour, reproducibility) → SCALE (within authorised limits and demonstrated capacity) → DEFEND (reduce, hedge only where permitted, exit, abstain) → REASSESS (stronger alternative or better policy); policies stay under challenge after passing.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2045"
+  },
+  {
+   "id": "PV-3432",
+   "part": 3,
+   "concept": "Proposed risk additions: Risk–Opportunity Passport, Risk Attribution Ledger, Risk Frontier Experiment Programme, False-Protection and Missed-Opportunity Ledger, Risk Learning Loop, Risk Champion–Challenger Gate",
+   "element": "EXEC-03",
+   "statement": "Versioned Risk–Opportunity Passport per material asset/strategy/regime/portfolio/system decision; Risk Attribution Ledger separating Apex market-risk decisions, AMOS operational controls, MetaBrain allocation/coordination contribution and shared failures; Risk Frontier Experiment Programme comparing static, adaptive, simple and frontier policies in isolated paper; False-Protection and Missed-Opportunity Ledger quantifying unnecessary restrictions and correctly prevented harm; Risk Learning and Recovery Loop (predictive calibration, causal correction, independent tests, prospective monitoring); Risk Champion–Challenger Gate requiring demonstrated superiority before promoting complexity — reusing Judge, Evidence Spine, market intelligence, recovery. Assessment: architecture/doctrine present; contextual principles present; explicit qualification to strengthen; verified superiority over risk benchmarks unproven; prospective risk-driven trading improvement unproven. Differentiator = superior risk–opportunity judgment: when to protect, act, increase exposure, concentrate, abstain, and when a prudent-looking restriction destroys value.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1215"
+  }
+ ]
+}

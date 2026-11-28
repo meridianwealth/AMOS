@@ -1,0 +1,56 @@
+{
+ "none": {
+  "D_pinned_strict": true,
+  "B_unbound_accepted": true,
+  "A_repointed_dropped": true,
+  "pinned_reads": {
+   "R-F42-3": "UNRESOLVED",
+   "R-CL244-9": "UNRESOLVED",
+   "R-CL378-1": "UNRESOLVED",
+   "R-CL378-2": "UNRESOLVED",
+   "R-CL378-3": "UNRESOLVED",
+   "R-CL378-4": "UNRESOLVED",
+   "R-F108-1": "UNRESOLVED"
+  },
+  "head_reads_A": {
+   "R-F42-3": "UNRESOLVED",
+   "R-CL244-9": "UNRESOLVED"
+  }
+ },
+ "every_mention_rules": {
+  "D_pinned_strict": false,
+  "B_unbound_accepted": true,
+  "A_repointed_dropped": false,
+  "pinned_reads": {
+   "R-F42-3": "UNBOUND",
+   "R-CL244-9": "UNBOUND",
+   "R-CL378-1": "UNBOUND",
+   "R-CL378-2": "UNBOUND",
+   "R-CL378-3": "UNBOUND",
+   "R-CL378-4": "UNBOUND",
+   "R-F108-1": "UNBOUND"
+  },
+  "head_reads_A": {
+   "R-F42-3": "UNBOUND",
+   "R-CL244-9": "UNBOUND"
+  }
+ },
+ "struck_kept": {
+  "D_pinned_strict": true,
+  "B_unbound_accepted": true,
+  "A_repointed_dropped": true,
+  "pinned_reads": {
+   "R-F42-3": "UNRESOLVED",
+   "R-CL244-9": "UNRESOLVED",
+   "R-CL378-1": "UNRESOLVED",
+   "R-CL378-2": "UNRESOLVED",
+   "R-CL378-3": "UNRESOLVED",
+   "R-CL378-4": "UNRESOLVED",
+   "R-F108-1": "UNRESOLVED"
+  },
+  "head_reads_A": {
+   "R-F42-3": "UNRESOLVED",
+   "R-CL244-9": "UNRESOLVED"
+  }
+ }
+}

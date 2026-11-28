@@ -1,0 +1,73 @@
+{
+ "prereg_sha1": "e377b81ce9d6bf924859fe1cb7f34a239692ef23",
+ "spawned": {
+  "known_known": 2023,
+  "known_unknown": 3043,
+  "unknown_unknown": 0
+ },
+ "survived": {
+  "known_known": 5,
+  "known_unknown": 6,
+  "unknown_unknown": 0
+ },
+ "rows_without_tier": 5996,
+ "pooled_kk_ku_rate": 0.0021713383339913147,
+ "today": "re-rule REFUSES whole: unknown_unknown has 0 tries; every option leaves spawn counts unchanged",
+ "hypothetical_first_uu_tries": {
+  "UU 0/30": {
+   "B_applies": [
+    0.5281,
+    0.3969,
+    0.075
+   ],
+   "C": "holds 50/35/15",
+   "A": "presents B's split; applies on his word",
+   "homogeneity_p": 0.7781,
+   "P(UU at most this many survivors | UU as good as pooled KK+KU)": 0.9369
+  },
+  "UU 1/30": {
+   "B_applies": [
+    0.2827,
+    0.2011,
+    0.5162
+   ],
+   "C": "holds 50/35/15",
+   "A": "presents B's split; applies on his word",
+   "homogeneity_p": 0.0688,
+   "P(UU at most this many survivors | UU as good as pooled KK+KU)": 0.998
+  },
+  "UU 0/300": {
+   "B_applies": [
+    0.5281,
+    0.3969,
+    0.075
+   ],
+   "C": "holds 50/35/15",
+   "A": "presents B's split; applies on his word",
+   "homogeneity_p": 0.8743,
+   "P(UU at most this many survivors | UU as good as pooled KK+KU)": 0.5209
+  },
+  "UU 1/300": {
+   "B_applies": [
+    0.4089,
+    0.3018,
+    0.2893
+   ],
+   "C": "holds 50/35/15",
+   "A": "presents B's split; applies on his word",
+   "homogeneity_p": 0.6067,
+   "P(UU at most this many survivors | UU as good as pooled KK+KU)": 0.861
+  },
+  "UU 2/1000": {
+   "B_applies": [
+    0.4418,
+    0.328,
+    0.2302
+   ],
+   "C": "holds 50/35/15",
+   "A": "presents B's split; applies on his word",
+   "homogeneity_p": 0.9308,
+   "P(UU at most this many survivors | UU as good as pooled KK+KU)": 0.6304
+  }
+ }
+}

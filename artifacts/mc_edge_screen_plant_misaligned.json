@@ -1,0 +1,456 @@
+{
+  "families": [
+    "ts_momentum"
+  ],
+  "pi_edge": 0.1,
+  "plant": "misaligned",
+  "plant_result": "RED",
+  "reps": {
+    "ts_momentum:B-NULL": 20,
+    "ts_momentum:B-PREMIUM": 20,
+    "ts_momentum:B-TREND": 20,
+    "ts_momentum:DECAY": 20,
+    "ts_momentum:DRIFT_0.5": 20,
+    "ts_momentum:DRIFT_1.0": 20,
+    "ts_momentum:NULL": 20,
+    "ts_momentum:REVERT": 20,
+    "ts_momentum:TREND": 20
+  },
+  "scores": {
+    "POOLED": {
+      "bll_rw": {
+        "false_pass": 0.1,
+        "judge_calls_per_true_edge": 26.200000000000003,
+        "mean_power": 0.03571428571428571,
+        "power_by_class": {
+          "B-PREMIUM": 0.1,
+          "B-TREND": 0.05,
+          "DECAY": 0.05,
+          "DRIFT_0.5": 0.0,
+          "DRIFT_1.0": 0.05,
+          "REVERT": 0.0,
+          "TREND": 0.0
+        },
+        "precision_at_prior": 0.038167938931297704,
+        "value": -0.0642857142857143
+      },
+      "estate_mean": {
+        "false_pass": 0.5,
+        "judge_calls_per_true_edge": 11.327868852459018,
+        "mean_power": 0.43571428571428567,
+        "power_by_class": {
+          "B-PREMIUM": 0.3,
+          "B-TREND": 0.4,
+          "DECAY": 0.4,
+          "DRIFT_0.5": 0.5,
+          "DRIFT_1.0": 0.6,
+          "REVERT": 0.35,
+          "TREND": 0.5
+        },
+        "precision_at_prior": 0.08827785817655572,
+        "value": -0.06428571428571433
+      },
+      "fabric_sign": {
+        "false_pass": 0.0,
+        "judge_calls_per_true_edge": null,
+        "mean_power": 0.0,
+        "power_by_class": {
+          "B-PREMIUM": 0.0,
+          "B-TREND": 0.0,
+          "DECAY": 0.0,
+          "DRIFT_0.5": 0.0,
+          "DRIFT_1.0": 0.0,
+          "REVERT": 0.0,
+          "TREND": 0.0
+        },
+        "precision_at_prior": null,
+        "value": 0.0
+      },
+      "fabric_vr5": {
+        "false_pass": 0.55,
+        "judge_calls_per_true_edge": 10.493150684931505,
+        "mean_power": 0.5214285714285715,
+        "power_by_class": {
+          "B-PREMIUM": 0.35,
+          "B-TREND": 0.25,
+          "DECAY": 0.5,
+          "DRIFT_0.5": 0.65,
+          "DRIFT_1.0": 0.35,
+          "REVERT": 1.0,
+          "TREND": 0.55
+        },
+        "precision_at_prior": 0.09530026109660576,
+        "value": -0.02857142857142858
+      },
+      "hold_psr": {
+        "false_pass": 0.1,
+        "judge_calls_per_true_edge": 2.909090909090909,
+        "mean_power": 0.4714285714285715,
+        "power_by_class": {
+          "B-PREMIUM": 0.75,
+          "B-TREND": 0.1,
+          "DECAY": 0.8,
+          "DRIFT_0.5": 0.65,
+          "DRIFT_1.0": 0.9,
+          "REVERT": 0.0,
+          "TREND": 0.1
+        },
+        "precision_at_prior": 0.34375,
+        "value": 0.37142857142857144
+      },
+      "light_scan": {
+        "false_pass": 0.4,
+        "judge_calls_per_true_edge": 9.4,
+        "mean_power": 0.42857142857142855,
+        "power_by_class": {
+          "B-PREMIUM": 0.3,
+          "B-TREND": 0.6,
+          "DECAY": 0.25,
+          "DRIFT_0.5": 0.35,
+          "DRIFT_1.0": 0.4,
+          "REVERT": 0.5,
+          "TREND": 0.6
+        },
+        "precision_at_prior": 0.10638297872340424,
+        "value": 0.028571428571428525
+      },
+      "nw_t2": {
+        "false_pass": 0.025,
+        "judge_calls_per_true_edge": 16.75,
+        "mean_power": 0.014285714285714287,
+        "power_by_class": {
+          "B-PREMIUM": 0.05,
+          "B-TREND": 0.05,
+          "DECAY": 0.0,
+          "DRIFT_0.5": 0.0,
+          "DRIFT_1.0": 0.0,
+          "REVERT": 0.0,
+          "TREND": 0.0
+        },
+        "precision_at_prior": 0.05970149253731344,
+        "value": -0.010714285714285714
+      },
+      "nw_t3": {
+        "false_pass": 0.0,
+        "judge_calls_per_true_edge": 1.0,
+        "mean_power": 0.0071428571428571435,
+        "power_by_class": {
+          "B-PREMIUM": 0.0,
+          "B-TREND": 0.05,
+          "DECAY": 0.0,
+          "DRIFT_0.5": 0.0,
+          "DRIFT_1.0": 0.0,
+          "REVERT": 0.0,
+          "TREND": 0.0
+        },
+        "precision_at_prior": 1.0,
+        "value": 0.0071428571428571435
+      },
+      "pt_dir": {
+        "false_pass": 0.025,
+        "judge_calls_per_true_edge": 8.875,
+        "mean_power": 0.028571428571428574,
+        "power_by_class": {
+          "B-PREMIUM": 0.0,
+          "B-TREND": 0.05,
+          "DECAY": 0.0,
+          "DRIFT_0.5": 0.1,
+          "DRIFT_1.0": 0.05,
+          "REVERT": 0.0,
+          "TREND": 0.0
+        },
+        "precision_at_prior": 0.11267605633802817,
+        "value": 0.0035714285714285726
+      },
+      "two_route": {
+        "false_pass": 0.19999999999999998,
+        "judge_calls_per_true_edge": 4.7611940298507465,
+        "mean_power": 0.4785714285714286,
+        "power_by_class": {
+          "B-PREMIUM": 0.75,
+          "B-TREND": 0.15,
+          "DECAY": 0.8,
+          "DRIFT_0.5": 0.65,
+          "DRIFT_1.0": 0.9,
+          "REVERT": 0.0,
+          "TREND": 0.1
+        },
+        "precision_at_prior": 0.21003134796238246,
+        "value": 0.2785714285714286
+      }
+    },
+    "ts_momentum": {
+      "bll_rw": {
+        "false_pass": 0.1,
+        "judge_calls_per_true_edge": 26.200000000000003,
+        "mean_power": 0.03571428571428571,
+        "power_by_class": {
+          "B-PREMIUM": 0.1,
+          "B-TREND": 0.05,
+          "DECAY": 0.05,
+          "DRIFT_0.5": 0.0,
+          "DRIFT_1.0": 0.05,
+          "REVERT": 0.0,
+          "TREND": 0.0
+        },
+        "precision_at_prior": 0.038167938931297704,
+        "value": -0.0642857142857143
+      },
+      "estate_mean": {
+        "false_pass": 0.5,
+        "judge_calls_per_true_edge": 11.327868852459018,
+        "mean_power": 0.43571428571428567,
+        "power_by_class": {
+          "B-PREMIUM": 0.3,
+          "B-TREND": 0.4,
+          "DECAY": 0.4,
+          "DRIFT_0.5": 0.5,
+          "DRIFT_1.0": 0.6,
+          "REVERT": 0.35,
+          "TREND": 0.5
+        },
+        "precision_at_prior": 0.08827785817655572,
+        "value": -0.06428571428571433
+      },
+      "fabric_sign": {
+        "false_pass": 0.0,
+        "judge_calls_per_true_edge": null,
+        "mean_power": 0.0,
+        "power_by_class": {
+          "B-PREMIUM": 0.0,
+          "B-TREND": 0.0,
+          "DECAY": 0.0,
+          "DRIFT_0.5": 0.0,
+          "DRIFT_1.0": 0.0,
+          "REVERT": 0.0,
+          "TREND": 0.0
+        },
+        "precision_at_prior": null,
+        "value": 0.0
+      },
+      "fabric_vr5": {
+        "false_pass": 0.55,
+        "judge_calls_per_true_edge": 10.493150684931505,
+        "mean_power": 0.5214285714285715,
+        "power_by_class": {
+          "B-PREMIUM": 0.35,
+          "B-TREND": 0.25,
+          "DECAY": 0.5,
+          "DRIFT_0.5": 0.65,
+          "DRIFT_1.0": 0.35,
+          "REVERT": 1.0,
+          "TREND": 0.55
+        },
+        "precision_at_prior": 0.09530026109660576,
+        "value": -0.02857142857142858
+      },
+      "hold_psr": {
+        "false_pass": 0.1,
+        "judge_calls_per_true_edge": 2.909090909090909,
+        "mean_power": 0.4714285714285715,
+        "power_by_class": {
+          "B-PREMIUM": 0.75,
+          "B-TREND": 0.1,
+          "DECAY": 0.8,
+          "DRIFT_0.5": 0.65,
+          "DRIFT_1.0": 0.9,
+          "REVERT": 0.0,
+          "TREND": 0.1
+        },
+        "precision_at_prior": 0.34375,
+        "value": 0.37142857142857144
+      },
+      "light_scan": {
+        "false_pass": 0.4,
+        "judge_calls_per_true_edge": 9.4,
+        "mean_power": 0.42857142857142855,
+        "power_by_class": {
+          "B-PREMIUM": 0.3,
+          "B-TREND": 0.6,
+          "DECAY": 0.25,
+          "DRIFT_0.5": 0.35,
+          "DRIFT_1.0": 0.4,
+          "REVERT": 0.5,
+          "TREND": 0.6
+        },
+        "precision_at_prior": 0.10638297872340424,
+        "value": 0.028571428571428525
+      },
+      "nw_t2": {
+        "false_pass": 0.025,
+        "judge_calls_per_true_edge": 16.75,
+        "mean_power": 0.014285714285714287,
+        "power_by_class": {
+          "B-PREMIUM": 0.05,
+          "B-TREND": 0.05,
+          "DECAY": 0.0,
+          "DRIFT_0.5": 0.0,
+          "DRIFT_1.0": 0.0,
+          "REVERT": 0.0,
+          "TREND": 0.0
+        },
+        "precision_at_prior": 0.05970149253731344,
+        "value": -0.010714285714285714
+      },
+      "nw_t3": {
+        "false_pass": 0.0,
+        "judge_calls_per_true_edge": 1.0,
+        "mean_power": 0.0071428571428571435,
+        "power_by_class": {
+          "B-PREMIUM": 0.0,
+          "B-TREND": 0.05,
+          "DECAY": 0.0,
+          "DRIFT_0.5": 0.0,
+          "DRIFT_1.0": 0.0,
+          "REVERT": 0.0,
+          "TREND": 0.0
+        },
+        "precision_at_prior": 1.0,
+        "value": 0.0071428571428571435
+      },
+      "pt_dir": {
+        "false_pass": 0.025,
+        "judge_calls_per_true_edge": 8.875,
+        "mean_power": 0.028571428571428574,
+        "power_by_class": {
+          "B-PREMIUM": 0.0,
+          "B-TREND": 0.05,
+          "DECAY": 0.0,
+          "DRIFT_0.5": 0.1,
+          "DRIFT_1.0": 0.05,
+          "REVERT": 0.0,
+          "TREND": 0.0
+        },
+        "precision_at_prior": 0.11267605633802817,
+        "value": 0.0035714285714285726
+      },
+      "two_route": {
+        "false_pass": 0.19999999999999998,
+        "judge_calls_per_true_edge": 4.7611940298507465,
+        "mean_power": 0.4785714285714286,
+        "power_by_class": {
+          "B-PREMIUM": 0.75,
+          "B-TREND": 0.15,
+          "DECAY": 0.8,
+          "DRIFT_0.5": 0.65,
+          "DRIFT_1.0": 0.9,
+          "REVERT": 0.0,
+          "TREND": 0.1
+        },
+        "precision_at_prior": 0.21003134796238246,
+        "value": 0.2785714285714286
+      }
+    }
+  },
+  "seed": 20261001,
+  "tables": {
+    "ts_momentum:B-NULL": {
+      "bll_rw": 0.2,
+      "estate_mean": 0.5,
+      "fabric_sign": 0.0,
+      "fabric_vr5": 0.45,
+      "hold_psr": 0.15,
+      "light_scan": 0.35,
+      "nw_t2": 0.05,
+      "nw_t3": 0.0,
+      "pt_dir": 0.05,
+      "two_route": 0.35
+    },
+    "ts_momentum:B-PREMIUM": {
+      "bll_rw": 0.1,
+      "estate_mean": 0.3,
+      "fabric_sign": 0.0,
+      "fabric_vr5": 0.35,
+      "hold_psr": 0.75,
+      "light_scan": 0.3,
+      "nw_t2": 0.05,
+      "nw_t3": 0.0,
+      "pt_dir": 0.0,
+      "two_route": 0.75
+    },
+    "ts_momentum:B-TREND": {
+      "bll_rw": 0.05,
+      "estate_mean": 0.4,
+      "fabric_sign": 0.0,
+      "fabric_vr5": 0.25,
+      "hold_psr": 0.1,
+      "light_scan": 0.6,
+      "nw_t2": 0.05,
+      "nw_t3": 0.05,
+      "pt_dir": 0.05,
+      "two_route": 0.15
+    },
+    "ts_momentum:DECAY": {
+      "bll_rw": 0.05,
+      "estate_mean": 0.4,
+      "fabric_sign": 0.0,
+      "fabric_vr5": 0.5,
+      "hold_psr": 0.8,
+      "light_scan": 0.25,
+      "nw_t2": 0.0,
+      "nw_t3": 0.0,
+      "pt_dir": 0.0,
+      "two_route": 0.8
+    },
+    "ts_momentum:DRIFT_0.5": {
+      "bll_rw": 0.0,
+      "estate_mean": 0.5,
+      "fabric_sign": 0.0,
+      "fabric_vr5": 0.65,
+      "hold_psr": 0.65,
+      "light_scan": 0.35,
+      "nw_t2": 0.0,
+      "nw_t3": 0.0,
+      "pt_dir": 0.1,
+      "two_route": 0.65
+    },
+    "ts_momentum:DRIFT_1.0": {
+      "bll_rw": 0.05,
+      "estate_mean": 0.6,
+      "fabric_sign": 0.0,
+      "fabric_vr5": 0.35,
+      "hold_psr": 0.9,
+      "light_scan": 0.4,
+      "nw_t2": 0.0,
+      "nw_t3": 0.0,
+      "pt_dir": 0.05,
+      "two_route": 0.9
+    },
+    "ts_momentum:NULL": {
+      "bll_rw": 0.0,
+      "estate_mean": 0.5,
+      "fabric_sign": 0.0,
+      "fabric_vr5": 0.65,
+      "hold_psr": 0.05,
+      "light_scan": 0.45,
+      "nw_t2": 0.0,
+      "nw_t3": 0.0,
+      "pt_dir": 0.0,
+      "two_route": 0.05
+    },
+    "ts_momentum:REVERT": {
+      "bll_rw": 0.0,
+      "estate_mean": 0.35,
+      "fabric_sign": 0.0,
+      "fabric_vr5": 1.0,
+      "hold_psr": 0.0,
+      "light_scan": 0.5,
+      "nw_t2": 0.0,
+      "nw_t3": 0.0,
+      "pt_dir": 0.0,
+      "two_route": 0.0
+    },
+    "ts_momentum:TREND": {
+      "bll_rw": 0.0,
+      "estate_mean": 0.5,
+      "fabric_sign": 0.0,
+      "fabric_vr5": 0.55,
+      "hold_psr": 0.1,
+      "light_scan": 0.6,
+      "nw_t2": 0.0,
+      "nw_t3": 0.0,
+      "pt_dir": 0.0,
+      "two_route": 0.1
+    }
+  }
+}

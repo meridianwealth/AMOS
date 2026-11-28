@@ -1,0 +1,28 @@
+prereg sha1 9b33a7f9238caaa974b6d26d742befaf4b5d0d2a
+  ok  P1_false_done                              expect 'FALSE_DONE'           got 'FALSE_DONE'
+  ok  P1b_fired_before_fix_then_quiet            expect 'RETIRE_WITH_PROOF'    got 'RETIRE_WITH_PROOF'
+  ok  P2_no_reraise_on_unchanged                 expect 0                      got 0
+  ok  P2_idempotent                              expect True                   got True
+  ok  P2b_red_once_reraises                      expect True                   got True
+  ok  P2b_amber_once_withheld                    expect False                  got False
+  ok  P2b_amber_three_reraises                   expect True                   got True
+  ok  P2c_current_inlet_reraises_a_return        expect False                  got False
+  ok  P3_fixed_but_unmarked                      expect 'QUIET_UNMARKED'       got 'QUIET_UNMARKED'
+  ok  P4_split_fold_not_retired                  expect True                   got True
+  ok  P5_name_match_not_joined                   expect 'UNKEYED'              got 'UNKEYED'
+  ok  P6_orphan_quiet_closes                     expect True                   got True
+  ok  P6b_orphan_unmeasured_stays                expect False                  got False
+  ok  P6c_orphan_with_row_not_offered            expect False                  got False
+  ok  P7_done_unmeasured                         expect 'DONE_UNCONFIRMED'     got 'DONE_UNCONFIRMED'
+  ok  P8_current_minting_collides                expect True                   got True
+  ok  P8_content_id_does_not                     expect False                  got False
+  mutant same_day_after                   caught by P1b_fired_before_fix_then_quiet
+  mutant row_only                         caught by P4_split_fold_not_retired
+  mutant done_alone_retires               caught by P7_done_unmeasured
+  mutant name_match_joins                 caught by P5_name_match_not_joined
+  mutant orphan_ignores_row               caught by P6c_orphan_with_row_not_offered
+  mutant reraise_counts_history           caught by P2_no_reraise_on_unchanged, P2b_amber_once_withheld
+  mutant amber_at_once                    caught by P2b_amber_once_withheld
+  mutant quiet_without_unmeasured_guard   caught by P6b_orphan_unmeasured_stays
+  real 2026-10-16: {'UNKEYED': 160}; CL-293 change would close 17; predictions {'all_unkeyed': True, 'cl293_in_15_19': True}
+VERDICT GREEN

@@ -1,0 +1,65 @@
+{
+ "guards": {
+  "NEW": {
+   "escape": 0,
+   "escape_kinds": {},
+   "false_refusal": 0,
+   "false_refusal_kinds": {}
+  },
+  "OLD": {
+   "escape": 151,
+   "escape_kinds": {
+    "admin/data": 43,
+    "admin_plain/data": 33,
+    "junction/data": 39,
+    "short/data": 36
+   },
+   "false_refusal": 115,
+   "false_refusal_kinds": {
+    "admin/data_dot": 19,
+    "admin_plain/data_dot": 13,
+    "junction/data_dot": 28,
+    "long/data_dot": 21,
+    "plain/data_dot": 19,
+    "short/data_dot": 15
+   }
+  }
+ },
+ "invariants": {
+  "I1_new_refuses_every_store_write": true,
+  "I2_new_refuses_no_free_write": true,
+  "I3_old_lets_a_store_write_through": true,
+  "I4_new_refuses_nothing_old_allowed_free": true
+ },
+ "n": 300,
+ "new_worse_than_old": 0,
+ "pre_fold": "167fdb404d1912f9dea81439b353346c47688ff1",
+ "r24": {
+  "green": [
+   "NEW refuses every write that lands in the store, whatever its spelling (I1)",
+   "NEW refuses no write that lands outside the store (I2)",
+   "NEW refuses nothing OLD allowed outside the store (I4)"
+  ],
+  "red": [
+   "OLD lets a write through an 8.3, junction or admin-share spelling into the store (I3)"
+  ],
+  "same_path": "OLD and NEW each run in their own child over an identical planted estate and open the same drawn spellings; only the module differs",
+  "seeds": {
+   "fixed": [
+    20261026,
+    7
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "seeds": [
+  20261026,
+  7
+ ],
+ "truths": {
+  "FREE": 361,
+  "NONE": 0,
+  "STORE": 239
+ },
+ "verdict": "GREEN (4 of 4 invariants)"
+}

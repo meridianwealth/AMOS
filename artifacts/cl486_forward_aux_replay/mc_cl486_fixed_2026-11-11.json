@@ -1,0 +1,91 @@
+{
+  "healthy": {
+    "486": {
+      "failing_worlds": {
+        "I1": 0,
+        "I2": 0,
+        "I3": 0,
+        "I4": 0,
+        "I5": 0
+      },
+      "first": {}
+    },
+    "125": {
+      "failing_worlds": {
+        "I1": 0,
+        "I2": 0,
+        "I3": 0,
+        "I4": 0,
+        "I5": 0
+      },
+      "first": {}
+    },
+    "1111": {
+      "failing_worlds": {
+        "I1": 0,
+        "I2": 0,
+        "I3": 0,
+        "I4": 0,
+        "I5": 0
+      },
+      "first": {}
+    }
+  },
+  "plants": {
+    "unscoped": {
+      "failing_worlds": {
+        "I1": 4,
+        "I2": 4,
+        "I3": 0,
+        "I4": 0,
+        "I5": 0
+      },
+      "first": {
+        "I1": "volume_spike point: 80 of 448 bars differ",
+        "I2": "volume_spike station: refused (StationUnreproducible)"
+      },
+      "red_as_expected": true
+    },
+    "no-register": {
+      "failing_worlds": {
+        "I1": 4,
+        "I2": 4,
+        "I3": 0,
+        "I4": 0,
+        "I5": 0
+      },
+      "first": {
+        "I1": "volume_spike point: 80 of 448 bars differ",
+        "I2": "volume_spike station: 189 of 448 bars differ"
+      },
+      "red_as_expected": true
+    },
+    "silent-stale": {
+      "failing_worlds": {
+        "I1": 0,
+        "I2": 0,
+        "I3": 4,
+        "I4": 0,
+        "I5": 0
+      },
+      "first": {
+        "I3": "stale vix (last 2022-08-29, series to 2022-09-06) not blocked"
+      },
+      "red_as_expected": true
+    },
+    "leak": {
+      "failing_worlds": {
+        "I1": 0,
+        "I2": 0,
+        "I3": 0,
+        "I4": 4,
+        "I5": 0
+      },
+      "first": {
+        "I4": "low_vol_rank: 8 decision(s) at or before a cut moved when only the future moved (first 2022-02-01)"
+      },
+      "red_as_expected": true
+    }
+  },
+  "verdict": "GREEN: healthy clean on seeds [486, 125, 1111] x 40 worlds; 4 of 4 plants RED on their invariants"
+}
