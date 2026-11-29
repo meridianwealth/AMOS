@@ -112866,7 +112866,9 @@ Research: `research/R-CL715-class-dial-holdout.md`, sections "CL-977" and "CL-97
 
 RULINGS: none; neither row needs one (both cells read "no"), and no figure in a decision path moves.
 LEFTOVERS:
-- the fold of CL-977 and CL-988 (CL_DISPOSITION, FOLDED_CL_IDS, the vault Status cells, ratchet) `CL-977 CL-988`
+- ~~the fold of CL-977 and CL-988 (CL_DISPOSITION, FOLDED_CL_IDS, the vault Status cells, ratchet) `CL-977 CL-988`~~ (struck 2026-11-29 by addendum 1438: one id per tag) the fold of CL-977 is DONE at ce49967c `CL-977`
+- the fold of CL-988 (CL_DISPOSITION, FOLDED_CL_IDS, the vault Status cell, ratchet), DONE at ce49967c per addendum 1438 `CL-988`
+
 FILES. `adaptive_apex/research/pit_replay.py`, `tests/test_cl977_replay_look_first.py` (new), `research/R-CL715-class-dial-holdout.md`, `artifacts/fix_blast/cl977_2026-11-29.json` (new) (2e846532). `MILESTONE_LEDGER.md` (this addendum).
 
 ## Addendum 1436 — F244 / CL-915 BUILT at 105c169e: each pytest session keeps pytest's own temporary base inside its own scratch root, and each nested run takes a folder of its own there, instead of the one `pytest-of-info` folder every session shared; the measured trigger was an entry in that folder no ordinary session can remove, not two runs overlapping (session A15, worktree wt-A15, 2026-11-29)
@@ -112969,3 +112971,21 @@ FILES. `adaptive_apex/execution/venue_fee_measure.py`, `adaptive_apex/alerts/rul
 (section 18 appended), `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: the 56 undeclared spread points stay undeclared — `RULING — CL-741 declaring them was not ruled`; a wide sample reads STATISTIC_DEPENDENT on most healthy nights — `LIMIT — CL-741 the ruled cost of option c-prime, measured in section 15`
+
+
+## Addendum 1438 — F01 / CL-977 and CL-988 FOLDED (ce49967c), and a dated correction of addendum 1435's LEFTOVERS tag (session A2, worktree wt-A2, 2026-11-29)
+
+**Folded (ce49967c).**
+* `adaptive_apex/governance/id_registry.py` CL_DISPOSITION: "977" and "988" are FOLDED_DONE.
+* `tests/test_one_register.py` FOLDED_CL_IDS gains both.
+* Vault Status cells FIXED at ee7284eb.
+* The unfolded ratchet is repinned 114 -> 117 at vault ee7284e, MEASURED with `tools/ratchet_pin.py`. Left: CL-977. CL-988 arrived and left. Arrived: CL-986, CL-987, CL-989, CL-990.
+* Tests: `tests/test_one_register.py`, 19 collected and 19 passed, with 19 collected before.
+
+**Dated correction, 2026-11-29, of addendum 1435's LEFTOVERS line.** It ended in one backticked tag naming two ids, *"`CL-977 CL-988`"*. The tag form (`handoff_check._TRAILING_TAG`) takes ONE id, so `tools/handoff_check.py` read the line as untagged (check L). The leftover it named was the fold, and that is done above. The line is struck in place and split into one line per id (`CL-977`, `CL-988`), each saying the fold is done at ce49967c; the struck words are kept. The skipped step is drill step 19: the LEFTOVERS block was not checked against the tag form before landing.
+
+RULINGS: none; no row of F01 needs one.
+LEFTOVERS:
+- none
+
+FILES. `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py` (ce49967c). `MILESTONE_LEDGER.md` (this addendum).
