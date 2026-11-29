@@ -347,3 +347,81 @@ timing, not dividends). The vendor's own definitions (EODHD, section 10) stand a
 **E, worth pre-registering (from the research leg and source 3):** how often the forward legs'
 own rules (ma_cross, breakout, buy-and-hold) give a different signal or P&L on `adjusted_close`
 than on `close`, on our 14 non-US forward symbols. That is step 4's simulation.
+
+## 14. Step 3 — the recommendation, from steps 1 and 2, before any pre-registration (2026-11-29, session A11)
+
+**Recommendation: (c1). A non-US equity's daily file means `adjusted_close`, for every reader.**
+`default_field` returns `adjusted_close` wherever the symbol carries corporate actions
+(`split_records.applies_to` True). FX and crypto are unchanged: their two fields are one series
+(section 4).
+
+**Why, from the steps:**
+1. It ends the alternation at its cause. The 14 forward legs and the creation path would name the
+   same field (step 1), so the judged figure and the forward record stand on one series.
+2. It is the field 91 of the 106 non-US files already hold, and every `.US` file since 2026-08-28.
+   It re-judges nothing (step 1). (c2) would put all 91 on a new series.
+3. A price-only series is not a performance series: source 1 (A), and section 4's measure on our
+   symbols (up to 11.4% a year, and 96% and 69% one-day split artefacts). That breaks (c2) and
+   (c0).
+4. The contrary case (source 2, B) is that back-adjustment restates the past. The stores keep
+   every vintage (fingerprint, `kept_blocks`, vintage ledger), and step 1 measured the restatement
+   rate at 0.34% of non-US pairs. How much a restatement moves a rule's signal is not yet
+   measured. Step 4 measures it, and (c1) is not recommended without it (criterion K4 below).
+5. Every price-level reader reads the newest bar, where the two fields are equal (441 of 441
+   files, step 2). The one exception is a replayed past day in `t2_live_run._price_of`, which is
+   CL-979's live path and stays with CL-979's own ask. (c3) reduces to (c1) plus that one reader,
+   so it is not a separate build here.
+
+**Refinements to (c1), none of them a new option:**
+- **(r1) The forward legs' seam.** The 14 legs switch from `close` to `adjusted_close` on a dated
+  day. Their past forward rows stay as stepped and are not rewritten (S6 spirit: a record of
+  what was read). Each leg's record names the field it stepped on from that day.
+- **(r2) The three R-CL814-2 HOLDs** (S-BG-8878 ABBN.SW, S-BG-10385 009150.KO, S-BG-12567 DPLM.LSE)
+  read a raw-close vintage. Recommended: re-check each once on `adjusted_close`, the field it was
+  judged on, rather than keep a HOLD that stood on the other field. Whether they keep HOLD until
+  then is Hussain's (A2 put that to him under addendum 1431). This recommendation does not
+  pre-empt it.
+
+**What goes to Hussain (R-CL984-1, once step 4 reads):** (c1) as the field for non-US equities;
+(r1) the dated seam for the 14 forward legs; (r2) the re-check of the three HOLDs on the judged
+field. Engineering after a yes: `default_field` and its docstring; a test that a no-field
+non-US equity read gets `adjusted_close`; a field-mismatch check between judged row and forward
+leg. (b) stays as built.
+
+### The criteria step 4 will apply, fixed now (pooling fixed: PER CELL, every cell must pass)
+
+A cell is one (world kind × rule × seed). Rules: ma_cross, breakout, buy-and-hold (the forward
+legs' families). Worlds are planted: a daily price path with dividends at a drawn yield, and in
+some worlds a split the split records do not confirm. For every series compared, truth is the
+planted total return.
+
+- **K1 (c1 is a performance series):** on dividend worlds, the rule's annualised return computed
+  on the adjusted series is within 0.002 a year of the same positions' total-return truth, mean
+  over the cell's worlds.
+- **K2 (c1 carries no split artefact):** on unconfirmed-split worlds, no one-day return on the
+  adjusted series exceeds the planted day's true move by more than 0.01.
+- **K3 (judged = forward under c1):** the strategy return the judge computes and the one the
+  forward stage steps on, over the same window, differ by 0 under c1. Under c0 (judge adjusted,
+  forward close) they differ by at least half the planted yield, mean over the cell's worlds.
+- **K4 (the contrary, restatement):** for ma_cross and breakout, recompute the signal on the
+  adjusted series as downloaded before and after a later dividend's back-adjustment. The share of
+  past days whose position flips is at most 1% per restatement, mean over the cell's worlds.
+
+**Provenance of the four thresholds (R1), all CHOSEN A PRIORI:** K1's 0.002 a year is a tenth of
+the smallest annual field gap section 4 measured on an equity with dividends (about 0.5% to 1.0%,
+derived from data), so a miss of the dividend would exceed it at least fivefold. K2's 0.01 is
+below the smallest split artefact measured (DOL.TO 69%) by a wide margin and above float noise.
+K3's "half the planted yield" puts the c0 plant's expected gap (about the full yield) well clear of
+the line. K4's 1% per restatement is chosen as the point where one restatement in a hundred
+pairs (step 1 measured 0.34%) would flip under 0.01% of a record's days. That is small beside the
+60-75 bps CAGR effect source 3 reports for the field choice itself.
+
+**Plants (must FAIL their criterion):** (c2) on K1 (misses by about the yield); (c2) on K2 (carries
+the split); (c0) on K3. **Twin (must PASS everything):** a world with no dividend and no split,
+where the two fields are identical. **Decision rule:** (c1) is recommended as stated if K1-K4
+pass in every cell on every seed and the plants fail as stated. If K4 fails, the recommendation
+changes to report the restatement cost to Hussain alongside (c1) and (c2), with no
+recommendation of (c1) alone. If K1-K3 fail, (c1) is withdrawn.
+
+A measurement leg on our 14 symbols (both fields over one window: how often each rule's position
+differs) is reported beside the simulation, with no pass or fail word.
