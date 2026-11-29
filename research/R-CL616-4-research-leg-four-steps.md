@@ -2,7 +2,7 @@
 
 F149 / CL-616. Session A10, worktree wt-A10, 2026-11-29. **Status: research. Nothing is built.**
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Why a fresh note.** `research/R-CL616-role-4-research-leg.md` (A1, 2026-11-16 to 11-17) ran a break test,
 research, refinement and a simulation for decisions 2 to 4 (its section 10). `tools/ask_readiness.py` reads that
@@ -152,3 +152,79 @@ only (abstract-only, NOT USED).
   testing). The same sources find graders blind to partial support, unstable from run to run, and keyed on labels
   that are themselves questioned (AttributionBench; Rating Roulette). A grader needs its own qualification before
   it scores the leg, and one run of it is not a verdict.
+
+## 3. Step 3: refined options and the recommendation
+
+What exists, checked first (S3, 2026-11-29): `tools/capability_inventory.py --check` for refetch, citation,
+verify_citations and quote. `adaptive_apex/governance/citation_check.py` checks that an addendum's quote of OUR
+code is really there; `tools/verify_citations.py` checks an addendum's citations of our files. **Nothing re-fetches
+an external source.** `adaptive_apex/governance/ask_readiness.py` already reads a note's step 2 for a verbatim
+quote and an abstract-only source marked NOT USED (its Q1), and it runs where the assistant presents an ask and
+where `tools/assignments.py report` reads a hand-off. `adaptive_apex/governance/coordinator_figure_check.py`
+already runs a headless read-only checker and records it to a store, which is the shape a re-fetch run needs.
+
+### 3.1 D2 refined: the re-fetch check is an obligation of ask readiness, recorded by the checker's own run
+
+**D2-g (new).**
+- **Where it sits:** on the artefact that holds the references, the ask's `research/` note (step 2's
+  finding, Google and Springer Nature; M4: the presentation holds none).
+- **Who runs it:** a tool, not a person's memory. A new `tools/refetch_check.py <note>` reads the note's
+  step-2 source rows and hands them, as text, to a headless web-only checker (no repository read, no shell). It
+  writes one row per source to a store, keyed by the note's path and a hash of the row's text: VERIFIED, PARTIAL,
+  ABSENT, MISATTRIBUTED, UNFETCHABLE or SUMMARY-ONLY, each with a verbatim snippet.
+- **What forces it:** `ask_readiness` gains one obligation. Every external source row in the newest step 2 has a
+  store row for its CURRENT text, and none reads PARTIAL, ABSENT or MISATTRIBUTED. An edited row has a new hash,
+  so it needs a new check. The gate that already holds every ask (the assistant runs it; `assignments.py report`
+  runs it) now holds this too, so neither the author nor the coordinator has to remember it.
+- **Rules from step 2:** the checker reads verbatim text (2.4: an extractor's negative was wrong on 4 of 7).
+  UNFETCHABLE and SUMMARY-ONLY stay visible as such and do not block, because a source behind a wall is not a
+  defect. They are listed in the ask, so Hussain sees which rows nobody re-read.
+- **What it does not have:** no trial window and no daily cap that silently stops it (M2, CL-989). One run per
+  ask note, with a per-run budget. It fires only on ask notes' step-2 rows, so it is not a flood of alerts
+  (Ancker).
+
+**What it does that the check does not require (R3):** it binds the record to the act. The verdict row is
+written by the checker's own run, keyed to the row's text, so an author cannot produce "checked" without the
+run. A later edit to a source row reopens it. And it leaves role 2's ruled brief unamended.
+
+**D2-d'' (A1's recommendation) is not taken.** Step 1 broke it on the record: the coordinator's existing
+presentation check left no trace on 33 of 33 rulings and stopped unnoticed (M2, M3). **D2-h** (a hook on the
+presentation) is not taken either, because the presentation holds no URL (M4).
+
+**What D2-g does NOT claim.** Its checker is unqualified until step 4 measures it. Jergas and Baethge's one in
+four content errors (A) says what there is to catch, not what a checker catches.
+
+### 3.2 D3 refined
+
+**D3-1 kept, plus one line.** The runner is `in_session` ONLY through the placed `research-leg.md`, with tier
+`review`. The note's step 2 names the agent that fetched its sources (this note's 2 does). No code is added:
+D3-1 holds on the record (M7, M8), and no source argues for a separate session (2.2).
+
+### 3.3 D4 refined: qualify the grader first, then the leg
+
+**D4-q (new).**
+- **First RP-RFC-1, the re-fetch checker's own replay.** A planted set built from real step-2 rows already
+  VERIFIED on our record. Some rows are left true; others are planted with the defect classes M5 and Jergas and
+  Baethge name: a figure changed with its quote present (PARTIAL), a quote not in the source (ABSENT), a claim
+  given to the wrong source (MISATTRIBUTED), and a dead URL. The key is held outside the checker's reach, with
+  its hash committed first (mutation testing's shape; Petrovic et al.). Pass on recall per class AND the false
+  alarm rate on true rows. Two runs, because one judge run is not a verdict (Rating Roulette).
+- **Then RP-RES-1** grades the leg with the QUALIFIED checker for items 1, 2 and 5, code for item 4, and a blind
+  reader for item 3 (scope). Its 3-case pilot follows. Its bar is Hussain's, from the pilot.
+
+**What it does that the check does not require (R3):** the instrument is measured before it measures anything,
+on the defect classes our own record shows, not only those that are easy to plant.
+
+### 3.4 Recommendation
+
+- **D2: recommend D2-g**, the re-fetch obligation in `ask_readiness`, written by the checker's own run. Reason:
+  it is the only option that survives step 1's shared break (a check that waits on memory does not run) and step
+  2's placement (on the note that holds the references). Its open risk is the checker's accuracy, which step 4
+  measures.
+- **D3: recommend D3-1**, `in_session` through the placed file, tier `review`, the fetching agent named in step 2.
+- **D4: recommend D4-q**, RP-RFC-1 before RP-RES-1.
+- **Settled rulings touched:** none re-opened. Role 2's brief is left as ruled. Role 4's definition (7ed71b49)
+  already says "retrieval, never memory", and D2-g checks that.
+- **Not a HALT class.** No money, venue, universe, compliance, amendment or append-only rewrite. A new number in
+  a decision path arises only in RP-RFC-1's pass bar, which step 4 pre-registers as a reported measure. The bar
+  itself stays Hussain's.
