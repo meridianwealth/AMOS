@@ -112833,3 +112833,38 @@ RULINGS: none yet. No ruling is needed (K05, engineering; R1's FIX_UNKNOWN is th
 FILES. `adaptive_apex/research/family_fixes.py`, `tools/family_fixes.py`, `config/family_fixes.json`, `tests/test_cl969_register_fails_closed.py`, `research/R-F199-pit-replay-proofs.md`, `research/measure_cl969_register_staleness.py`, `artifacts/cl969_register_staleness/run1.json`.
 
 LEFTOVERS: CL-972 (the strict as-of leg of the PIT replay, RULED 905f4bc5 decision 3) stays open in F199 and is A1's next build
+
+## Addendum 1435 — F01 / CL-977 and CL-988 FIXED: a relook of a judged window no longer re-reads the holdout and carries the first look's recorded figures, and the replay ledger index counts each look once (session A2, worktree wt-A2, 2026-11-29)
+
+**The row (R4, with file and quote).**
+* `adaptive_apex/research/pit_replay.py` `replay_judged` ran `replay_window` over the whole holdout first, and only then counted the replay ledger's prior looks.
+* On a prior look it returned *"a second look is a counted relook, never a re-run"* with the figures it had just recomputed.
+* `adaptive_apex/research/forward_expectation.py` reads `_READ_STATES = ("replayed", "already_replayed")`, so a recomputed Sharpe reached a consumer.
+
+**Measured on the store** (the live `data/trials/pit_replays.jsonl`, read-only, 2026-11-29, snapshot evidence@631eb633c6ff): 201 rows, 201 windows, every `look_number` 1. **Latent**: no relook has happened yet, and no recorded figure is wrong. On HEAD, a plant that revises the window's prices got a relook Sharpe of -1.95 where the ledger recorded +1.96.
+
+**CL-988, found by the plant's ledger-index arm and logged through the door** (vault e298f785, door lines e6aa1f07). `replay_judged` handed the index's own `looks` dict to `record_replay` as `known`. `record_replay` raised it by 1, and the index's next `refresh` folded the same line and raised it again. The standing loop's `_REPLAY_LOOKS` therefore read one look as two.
+
+**Built (2e846532).**
+* The window key (`sid`, `series[WARMUP + dev_n]`, `series[-1]`, which is `replay_window`'s own window) is computed before any computation.
+* A window already on the ledger returns `already_replayed` with the FIRST look's recorded figures and admissibility, marked `figures_from: "replay ledger, look 1"`. `replay_window` is not called.
+* `ReplayLedgerIndex` keeps each window's first row.
+* The late check stays as a fallback, and it too carries the ledger's figures.
+* CL-988: `record_replay` gets a copy of the counts.
+
+**What the mechanism does that the check does not require.** It carries the first look's admissibility and look number, keeps the fallback honest when a caller's dates miss the early key, and counts looks right in the standing loop (CL-988).
+
+**No simulation is owed:** no figure, threshold or policy moves, and the block is recorded only (*"reaches NO decision today"*). Break-test in the note: it re-opens no ruling (it enforces addendum 380 and R-L02-1) and duplicates no module.
+
+**Tests.**
+* `tests/test_cl977_replay_look_first.py` (new, 6): 5 plants RED and 1 twin GREEN on HEAD; with the fix, 6 passed.
+* `tests/test_cl721_replay_wiring.py`: 9 passed.
+* Focused (12 files, loop census added): 128 passed.
+* Blast: `artifacts/fix_blast/cl977_2026-11-29.json`, 0 moved beyond noise, 0 appeared, 0 vanished.
+
+Research: `research/R-CL715-class-dial-holdout.md`, sections "CL-977" and "CL-977 and CL-988 — the build".
+
+RULINGS: none; neither row needs one (both cells read "no"), and no figure in a decision path moves.
+LEFTOVERS:
+- the fold of CL-977 and CL-988 (CL_DISPOSITION, FOLDED_CL_IDS, the vault Status cells, ratchet) `CL-977 CL-988`
+FILES. `adaptive_apex/research/pit_replay.py`, `tests/test_cl977_replay_look_first.py` (new), `research/R-CL715-class-dial-holdout.md`, `artifacts/fix_blast/cl977_2026-11-29.json` (new) (2e846532). `MILESTONE_LEDGER.md` (this addendum).
