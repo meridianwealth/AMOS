@@ -281,3 +281,69 @@ not a decision. R2: no disposition to re-ask.
 **Left open for steps 2-3:** which readers consume a price LEVEL (closes (c3)(iii)); whether the
 forward legs' switch needs a seam row or a re-start; and what the vendor and the literature say
 an adjusted series is safe for.
+
+## 13. Step 2 — the sources, graded, read at each of step 1's breaks (2026-11-29, session A11)
+
+### The price-level readers, traced in the code (closes step 1's (c3)(iii) as far as the code goes)
+
+A grep of `share_price`, `price_level` and `notional` across the library and scripts (gates and
+tests excluded) finds every per-share or level-priced cost. Where each one's price comes from:
+
+- `scripts/loop_background.py` (the creation loop's station charge and registry cost):
+  `share_price_usd=(series[-1][1] if series else None)` and `_px = series[-1][1]`, which is the NEWEST
+  bar of the daily series.
+- `scripts/t2_live_run.py` `_price_of`: *"the last cached daily close on or before the cycle
+  day (data/cache/<sym>_daily.csv, the same cache the loops read)"*, which is the newest bar on a
+  live cycle and a PAST bar on a replayed one.
+- `testing/cost_dial.py`, `research/cell_cost.py`, `prospecting/cost_coverage.py`,
+  `research/premium_stage.py`: take the price a caller hands them (`price_of`, `prices.get(inst)`);
+  their callers are the two above, or a fixed rank price (`basket_lane.RANK_SHARE_PRICE_USD`).
+- `data_vendors/pit_reconstructor.py` takes vendor BARS carrying both fields and recomputes
+  `adjusted_close` from `bar.close` (its line 62: `adjusted_close=bar.close * factor`). Its input
+  is a bar with both fields; whether any caller hands it bars built from the one-field daily file
+  is not traced here (its callers: `series/seam_repair.py`, `runtime/candidate_values.py`,
+  `data_vendors/base.py`).
+
+**Measured, the newest bar:** on all 441 cached `_ohlcv` files that carry both fields (334 `.US`,
+50 non-US, 53 crypto, 4 FX; live cache, read only, 2026-11-29), the newest bar's `adjusted_close`
+equals its `close` to 1e-4 on every file. Back-adjustment moves only the PAST. So every reader of
+the newest bar (the loop's charge, a live cycle's price) reads a traded price under any field. The
+level exposure of (c1) is confined to a REPLAYED past day's price in `t2_live_run._price_of` (CL-979's
+path).
+
+### Graded sources
+
+| Grade | # | Source (for a B, what its publisher sells) | Depth | What it says | Bears on |
+|---|---|---|---|---|---|
+| A | 1 | Hartzmark, S. M. and Solomon, D. H., "Reconsidering Returns", Review of Financial Studies 35(1), 343-393, 2022 (doi 10.1093/rfs/hhab015). Read in full in its NBER working paper text, w27380 (67 pages, extracted locally) | full text | *"Major indices ignore dividends thereby underreporting market performance."* and *"Examining returns, $1 from 1926 was worth roughly $5,000 in 2015, while with price changes alone the $1 grew to roughly $150."* | (c2)(ii) and (c0): a price-only series understates a holding's performance by orders of magnitude over long spans, so a raw close is not a performance series. US (CRSP) data; its non-US remark is about Germany's pre-1987 price index, not about trading rules |
+| B | 2 | Portfolio Optimizer, "Adjusted Prices Without Look-Ahead Bias", portfoliooptimizer.io/blog/adjusted-prices-without-look-ahead-bias/, updated 2022-07-03 (sells an API computing forward-adjusted prices, the remedy it argues for) | full page; quote as the fetch tool's extractor returned it | **Contrary.** *"the standard way of computing adjusted historical prices is a source of look-ahead bias"*; *"the adjusted close prices retrieved on 04th May 2022 and on 18th June 2022 differ over the whole period"* | (c1)(ii): a back-adjusted series is a moving vintage, as step 1 measured (0.34% of non-US pairs back-adjusted). One US ETF; no size of the bias on a rule |
+| B | 3 | Harris, M., "Effect Of Dividend Adjustments on Portfolio Backtests", Price Action Lab, 2018-07-23, priceactionlab.com/Blog/?p=36957 (sells signals, strategy subscriptions, reports and DLPAL software) | full page; quotes as the extractor returned them | *"In this case CAGR for adjusted data is larger by about 75 basis points."*; *"The conclusion is that the choice of unadjusted vs. adjusted data has limited impact on backtest results."* He prefers raw prices to stay consistent with actual trades | (c1) vs (c2) on rules: on two US Dow-30 rules (current members only, so survivorship-biased) the field moved CAGR by 60-75 bps and the trade count by under 3%. Argues both ways: small for rotation rules, larger than nothing |
+| C | 4 | Verkhivker, A., Chicago Booth Review, 2018-01-23 (university magazine, second-hand report of source 1) | full page | the Dow and S&P 500 *"compute their market index using only price changes of stocks without adjusting for dividend payments"* | nothing beyond source 1; not leaned on |
+
+**NOT USED** (abstract only or unreadable in this run): Day and Wang 2002, Journal of Empirical
+Finance 9(4) (paywalled); the CRSP Data Description Guide's RET/RETX definitions (PDF not
+extracted); Sullivan, Timmermann and White 1999; Zakamulin 2018 (abstract only, and about signal
+timing, not dividends). The vendor's own definitions (EODHD, section 10) stand as read there.
+
+### What the sources do to step 1's breaks
+
+- **(c0) leave it:** source 1 (A) says the two fields measure different things at a scale that
+  moves any long-horizon figure. Section 4 measured the same on our symbols (up to 11.4% a year).
+  A judged figure and a forward record on different fields are not the same experiment. (c0)'s
+  break stands and is graver.
+- **(c2) raw everywhere:** source 1 (A) breaks it as a performance series. Source 3 (B) says the
+  effect on two rules' backtests is small (60-75 bps CAGR). Our 005930.KO and DOL.TO unconfirmed
+  splits (96%, 69% one-day moves) are not small; Harris's US large caps carry no such split in
+  his raw data. (c2) stays broken on our stores.
+- **(c1) adjusted everywhere:** source 2 (B, contrary) is the case against: a back-adjusted series
+  restates its past, and a figure computed on it is tied to a download date. Our stores already
+  keep the vintage (fingerprint, `kept_blocks`, the vintage ledger), and step 1 measured how
+  often it moves. The level break shrinks to one reader: a replayed past day in
+  `t2_live_run._price_of`. Every newest-bar reader is unaffected (441 of 441 files).
+- **(c3) adjusted for returns + raw for levels:** with the level readers traced, the only one that
+  would need the raw file is `t2_live_run._price_of` on a replayed past day. That is CL-979's
+  live path, which is an ask of its own. (c3) reduces to (c1) plus that one reader.
+
+**E, worth pre-registering (from the research leg and source 3):** how often the forward legs'
+own rules (ma_cross, breakout, buy-and-hold) give a different signal or P&L on `adjusted_close`
+than on `close`, on our 14 non-US forward symbols. That is step 4's simulation.
