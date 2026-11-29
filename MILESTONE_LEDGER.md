@@ -113251,3 +113251,72 @@ LEFTOVERS: no code places an exit order, so an exit fill carries no quote of its
 LEFTOVERS: M14-E24 stays OPEN and its carrier after CL-992 is routed to amos-assistant — `LIMIT — its condition is data, not code`
 
 FILES. Build commit 0091c4c7: `adaptive_apex/runtime/live_bot.py` (`LiveBot.__init__`, `_journal_fill`, `_record_execution` new, `_snapshot_orders`), `adaptive_apex/runtime/execution_record.py` (`SOURCES`), `adaptive_apex/run_live_loop.py` (`_run`), `tests/test_cl992_live_fills_reach_record.py` (new), `research/R-CL992-live-fills-reach-record.md` (new). Door lines 62034ac0 (`adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`), vault row 69ddf2dd. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1444 — F21 / CL-981 BUILT: every script under `scripts/` that can print non-ASCII sets its standard streams to UTF-8 before it prints, so a gate's missed-plant line survives a pipe and a UTF-8 reader (session A5, worktree wt-A5, 2026-11-29)
+
+**The gap (R3), named before the build** (`research/R-CL981-script-console-utf8.md`). Missing: any rule holding
+`scripts/*.py` to UTF-8 standard streams. CL-853 (addendum 1317) held `tools/*.py` and stopped there;
+`adaptive_apex/governance/console.py` scopes itself to tools. On Windows a stream that is a pipe is written in
+the ANSI code page (PEP 540: *"If stdin and/or stdout is redirected to a pipe, `sys.stdin` and/or
+`sys.stdout` uses `mbcs` encoding by default rather than UTF-8"*), so `scripts/mc_loop_stage_noop.py`
+printed its missed-plant line *"GREEN — NOT CAUGHT"* with the em dash as byte 0x97, and A3's harness
+(`scripts/mc_cl894_world_inputs.py`) raised UnicodeDecodeError instead of recording the verdict. A character
+outside cp1252 kills the script itself. R4 step 1 answered: re-measured on HEAD f1519d91, the gate's `--help`
+through a pipe carries 2 bytes 0x97 and a strict UTF-8 reader raises *"can't decode byte 0x97 in position
+1068"*. Differential in the note: writer side (chosen, it explains both the reader crash and the writer's
+own death) against reader side (explains only the first) and an import-time change (rejected by CL-590 and
+CL-893, this estate's two failures of import-time stream changes).
+
+**What is built** (9c06f151). 251 `scripts/*.py`, 165 of them `mc_` gates, set UTF-8 as the first
+statement of `main()`, in CL-853's form: `from adaptive_apex.governance.console import utf8_stdio` then
+`utf8_stdio()`, or CL-853's inline loop where the script imports nothing from the package at module level.
+Each file keeps its own line endings. Nothing changes at import. `tests/test_cl981_script_console_utf8.py`
+holds every script with a non-ASCII output path (a print/write literal, an argparse string, or a non-ASCII
+module docstring given to argparse) to the rule, by AST, importing CL-853's predicates, not copying them.
+
+**What the mechanism does that the check does not require.** The row names one gate. The rule covers every
+script with a non-ASCII output path, stderr as well as stdout, and the script's own UnicodeEncodeError death
+as well as the reader's crash, and it holds a script landed later on the day it lands.
+
+**Measured** (derived from data, on this tree). 747 scripts at f1519d91: 248 with a non-ASCII output path and
+no UTF-8 setting; 251 of 759 on the tip d2eb8a15, after three new upstream gates. Readers: of 97
+`subprocess` sites that spawn `sys.executable` in text mode, 69 pass no env and 7 decode strictly as UTF-8.
+The estate's own runners (`release_gates`, `sealed_suite`, `r24_run_gates`, `release_promotion`,
+`ruled_behaviour`) already force `PYTHONIOENCODING=utf-8`. After the edit, 126 of the edited scripts that
+build their parser first print `--help` through a cp1252 pipe with exit 0 and strict UTF-8.
+Found on the way: the named gate's FULL run already writes UTF-8 (35,213 bytes, 0 bytes 0x97), so something
+it imports re-encodes stdout after argparse. It was not located. The rule removes the dependence.
+
+**Research, graded A** (in the note): PEP 540, PEP 686, the `sys.stdout` documentation. Arguing the other
+way: PEP 686 makes UTF-8 mode the default from 3.15, so the edit is a 3.14 bridge. The estate pins 3.14, and
+on 3.15 the inserted lines set what is already set.
+
+**Simulation leg.** None owed: no figure, threshold or decision-path policy moves (the error handler is
+CL-853's `ERRORS`, unchanged). Planted run: the test above.
+
+**Break-test before adopting.** No statistical claim, so no holdout, labels, N or trial count. No settled
+ruling re-opened (CL-853's rule is extended in its own form; CL-590 and CL-893 are respected). No module
+duplicated (`console.utf8_stdio` and CL-853's predicates are reused). Order, stated: the plant was written
+and seen RED before any code changed, but the note was written after the edit, not before it.
+
+**Tests.**
+- `tests/test_cl981_script_console_utf8.py`: new, 5 collected, 5 passed; on HEAD f1519d91 2 failed (the
+  plants: the gate's cp1252 help, the census), 3 passed (the twin and the two census self-checks).
+- `tests/test_cl853_tool_console_utf8.py`: 6 collected, 6 passed, before and after.
+- Focused (`tools/suite_time.py focused --paths <249 paths> --run`, at f1519d91): 3,549 collected, 3,547
+  passed, 2 skipped. Live lane: 53 collected, 53 passed. On the tip d2eb8a15, the plant and CL-853 again:
+  11 collected, 11 passed.
+
+RULINGS: none taken. One PROVISIONAL, routed to Hussain through amos-assistant with a recommendation: the
+full edit touches 165 `mc_` gates, so F21's close selects them under G and loads the gate slots CL-946 trial E
+found starved; the alternative, the named gate only, leaves 250 known writers on the defect. Recommended: the
+full edit, as landed.
+
+FILES. 251 files under `scripts/` (listed in 9c06f151), `tests/test_cl981_script_console_utf8.py` (new),
+`research/R-CL981-script-console-utf8.md` (new).
+
+LEFTOVERS: the census reads literal text, so a script that prints only data-borne non-ASCII is not held — `LIMIT — a reader of stores is not seen by an AST of literals`
+LEFTOVERS: seven harness sites decode a Python child strictly as UTF-8 with no env, and stay so; with the writers fixed they read UTF-8 — `LIMIT — a child outside scripts and tools keeps the old exposure`
+LEFTOVERS: scripts that already reconfigured at module level now also set UTF-8 first in main, an idempotent double set — `LIMIT — removing the module-level copies is outside this row`
+LEFTOVERS: what re-encodes the no-op gate's stdout mid-run was not located — `LIMIT — the rule removes the dependence, the cause is unnamed`
+LEFTOVERS: 165 gates edited, so F21's close selects them under G — `LIMIT — a provisional in force, full edit recommended, with Hussain through amos-assistant`
