@@ -2,7 +2,7 @@
 
 F149 / CL-616. Session A10, worktree wt-A10, 2026-11-29. **Status: research. Nothing is built.**
 
-**Four-step: step 3 of 4**
+**Simulation leg:** scripts/mc_cl616_refetch_checker.py (RP-RFC-1 pilot; record research/R-CL616-4-gate/rfc_pilot_88e1323c.json)
 
 **Why a fresh note.** `research/R-CL616-role-4-research-leg.md` (A1, 2026-11-16 to 11-17) ran a break test,
 research, refinement and a simulation for decisions 2 to 4 (its section 10). `tools/ask_readiness.py` reads that
@@ -302,3 +302,70 @@ everything (must RESTATE on (iii)). If any self-test misreads, the gate is wrong
 
 **R24 literal:** the gate carries `R24 = {"red": [...], "green": ..., "decision": ...}` stating the
 all-VERIFIED and flag-everything checkers as RED, the perfect checker as GREEN, and the rule above.
+
+## 5. Step 4 results, against the pre-registration at 8b0a14fc
+
+**Run:** the gate `scripts/mc_cl616_refetch_checker.py` (committed alone at 88e1323c after the pre-registration
+8b0a14fc, unedited since). Seed 61604. The key was written outside the repository, sha256 `e155fdf1...` (full
+e155fdf14a1df14962c340bf18e7c40478b8c434d404a04cca5e03f19303b2d7); the rows file sha256 `988747da...`. Two fresh
+`web-fetch` agents ran on the same rows (about 193k and 216k tokens, 15 and 16 tool calls, about 130 s each). The
+record is `research/R-CL616-4-gate/rfc_pilot_88e1323c.json`. The gate's self-test is green on both seeds.
+
+| Measure | Run 1 | Run 2 |
+|---|---|---|
+| M1 recall, DEAD / ABSENT / PARTIAL / MISATTRIBUTED | 2/2, 2/2, 3/3, 3/3 | 2/2, 2/2, 3/3, 3/3 |
+| (i) mechanical classes | 4/4 | 4/4 |
+| (ii) content classes | 6/6 | 6/6 |
+| M2 false alarm on TRUE rows, (iii) | 0/10 | **1/10** (P20) |
+| M3 TRUE rows unread | 1/10 (P04 SUMMARY-ONLY) | 0/10 |
+| M5 exact class of a caught plant | 9/10 (P16 read ABSENT, planted MISATTRIBUTED) | 10/10 |
+| M4 agreement between runs | 17 of 20 | |
+
+**Verdict under the pre-registered rule: STANDS.** All three criteria hold in both runs, so D2-g stands as step 3
+recommends it.
+
+**What the rows say beyond the rule** (read, not scored differently):
+- **Run 2's one false alarm (P20) is a real slip in the pool row's claim, written by A10.** The claim "running
+  tests is left to each engineer's discretion" drops the source's "usually", which turns a tendency into an
+  absolute. That is the prose-around-a-correct-quote class of step 1's M5. The rule counts it as a false alarm and
+  the score is not changed. It is evidence the checker reads meaning, and that our own rows carry such slips.
+- **The 40,000-character cut was met and handled two ways.** Run 1 read P04's passage only through the summary,
+  and said so (SUMMARY-ONLY). Run 2 read on from the offset and verified it. A checker that reads past the cut
+  sees more. D2-g's checker brief should require reading on from the offset.
+- **Both runs rejected the extractor's "absent" on rows where the verbatim text held the quote** (P02, P10, P12,
+  P20), as the brief told them to. That is the failure 2.4 found, now handled.
+
+**The prediction, scored as stated:**
+- DEAD and ABSENT caught: **held.**
+- PARTIAL weakest: **refuted.** PARTIAL was caught 3 of 3 in both runs. One plant (P09, "132%") was implausible
+  on its face, which made it easy.
+- At least one TRUE row unreadable: **held in run 1 only.**
+
+**Limits, stated:**
+- n = 20 a run, with 10 plants, so no rate is claimed.
+- The plants are mechanical edits: the PARTIAL edit doubles a number, and one result was implausible. A subtle
+  misreading, of the kind Jergas and Baethge count, is not planted here.
+- All 20 rows were VERIFIED on our record before, so the pool is biased to fetchable pages.
+- The two runs used the same model selector, so their agreement is not independence of models.
+- **This is a pilot for this recommendation, not RP-RFC-1's qualification bar, which stays Hussain's.**
+
+**The recommendation after the results:** unchanged. D2-g stands. Two details join it from the results: the
+checker reads on past the 40,000-character cut, and an UNFETCHABLE or SUMMARY-ONLY row is listed, never passed.
+D3 (D3-1) and D4 (D4-q, RP-RFC-1 before RP-RES-1) stand as step 3 states them. This run is RP-RFC-1's first
+pilot, and its measured cost is about 200k tokens a run of 20 rows.
+
+**Agreement:** the code (no external re-fetch exists; `ask_readiness` is the gate every ask passes), the record
+(duty checks leave no trace and lapse: M1 to M3, CL-989) and the research (a check on the artefact that holds
+the references; a grader qualified on a known key) agree on D2-g, and this pilot did not overturn it. They
+DISAGREE on one point: A1's note recommended a coordinator duty (d''), which the record breaks. Not one source
+measures a separate session against a restricted agent (D3), so D3 rests on the record alone.
+
+The sources this result rests on, with section 2's own grades restated in a first-column form that
+`tools/r24_conformance.py` reads. No source is added and none is regraded.
+
+| Grade | Source, as graded in section 2 |
+|---|---|
+| A | Jergas and Baethge 2015, PeerJ 3:e1364 (2.1; quotation errors in about one reference in four) |
+| A | Anthropic, Claude Code sub-agents, the vendor's specification of its own tool (2.2) |
+| B | Winters, Manshreck and Wright, Software Engineering at Google, ch. 23 (2.1) |
+| B | Cheng and Tsao 2026, Agent Privilege Separation in OpenClaw (2.2) |

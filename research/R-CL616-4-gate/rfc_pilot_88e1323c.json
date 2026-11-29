@@ -1,0 +1,97 @@
+{
+ "R24": {
+  "red": [
+   "an all-VERIFIED checker: catches no plant, so it fails (i) and (ii), and the rule RESTATES",
+   "a flag-everything checker: every TRUE row reads a defect, so it fails (iii), and the rule RESTATES"
+  ],
+  "green": "a perfect checker (each plant given its class, each TRUE row VERIFIED): the rule reads STANDS",
+  "same_path": "score(): the same key, the same rows and the same decision rule for plant and twin",
+  "seeds": {
+   "fixed": 61604,
+   "fresh": 616290
+  },
+  "decision": "D2-g STANDS iff in BOTH runs: (i) DEAD and ABSENT caught 4 of 4; (ii) PARTIAL and MISATTRIBUTED caught >= 4 of 6; (iii) TRUE rows read PARTIAL/ABSENT/MISATTRIBUTED <= 1 of 10. Else RESTATED: failing classes advisory."
+ },
+ "self_test": {
+  "61604": {
+   "ok": true,
+   "class_counts": {
+    "DEAD": 2,
+    "TRUE": 10,
+    "ABSENT": 2,
+    "MISATTRIBUTED": 3,
+    "PARTIAL": 3
+   },
+   "all_verified_failing": [
+    "i",
+    "ii"
+   ],
+   "flag_everything_failing": [
+    "iii"
+   ]
+  },
+  "616290": {
+   "ok": true,
+   "class_counts": {
+    "ABSENT": 2,
+    "TRUE": 10,
+    "PARTIAL": 3,
+    "DEAD": 2,
+    "MISATTRIBUTED": 3
+   },
+   "all_verified_failing": [
+    "i",
+    "ii"
+   ],
+   "flag_everything_failing": [
+    "iii"
+   ]
+  },
+  "ok": true
+ },
+ "result": {
+  "runs": [
+   {
+    "M1_recall": {
+     "ABSENT": "2/2",
+     "DEAD": "2/2",
+     "MISATTRIBUTED": "3/3",
+     "PARTIAL": "3/3"
+    },
+    "M2_false_alarm": "0/10",
+    "M3_unread_true": "1/10",
+    "M5_class_exact": "9/10",
+    "mech": "4/4",
+    "content": "6/6",
+    "criteria": {
+     "i": true,
+     "ii": true,
+     "iii": true
+    },
+    "stands": true
+   },
+   {
+    "M1_recall": {
+     "ABSENT": "2/2",
+     "DEAD": "2/2",
+     "MISATTRIBUTED": "3/3",
+     "PARTIAL": "3/3"
+    },
+    "M2_false_alarm": "1/10",
+    "M3_unread_true": "0/10",
+    "M5_class_exact": "10/10",
+    "mech": "4/4",
+    "content": "6/6",
+    "criteria": {
+     "i": true,
+     "ii": true,
+     "iii": true
+    },
+    "stands": true
+   }
+  ],
+  "M4_agreement": "17/20",
+  "verdict": "STANDS",
+  "failing_criteria": []
+ }
+}
