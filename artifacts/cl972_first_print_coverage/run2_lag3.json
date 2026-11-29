@@ -1,0 +1,2881 @@
+{
+ "rows": 201,
+ "lag_days": 3,
+ "bars": {
+  "PRE_LEDGER": 524981,
+  "LOST_BY_CORRECTED": 14109,
+  "RESTATED_LOST": 20234,
+  "FIRST_PRINT": 15365,
+  "SEEN_LATE": 18636,
+  "LOST_BY_RESPANNED": 29,
+  "LOST_BY_BACK_ADJUSTED": 6096
+ },
+ "share": {
+  "PRE_LEDGER": 0.9064,
+  "RESTATED_LOST": 0.0349,
+  "FIRST_PRINT": 0.0265,
+  "SEEN_LATE": 0.0322
+ },
+ "rows_complete": 0,
+ "rows_any_first_print": 138,
+ "per_row": [
+  {
+   "strategy_id": "S-BG-29481",
+   "instrument": "AIOZ-USD.CC",
+   "window_start": "2025-08-29",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 411,
+    "LOST_BY_CORRECTED": 36,
+    "RESTATED_LOST": 36
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29498",
+   "instrument": "373220.KO",
+   "window_start": "2025-10-27 05:00",
+   "window_end": "2026-11-19 03:00",
+   "replay_on": "2026-11-19 03:00",
+   "counts": {
+    "PRE_LEDGER": 1612,
+    "FIRST_PRINT": 192
+   },
+   "first_print_share": 0.1064,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29506",
+   "instrument": "CHFNOK.FOREX",
+   "window_start": "2018-03-20",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2326,
+    "LOST_BY_CORRECTED": 34,
+    "RESTATED_LOST": 34
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29512",
+   "instrument": "EURNOK.FOREX",
+   "window_start": "2018-02-28",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "SEEN_LATE": 2325,
+    "LOST_BY_CORRECTED": 31,
+    "RESTATED_LOST": 31
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29514",
+   "instrument": "EURZAR.FOREX",
+   "window_start": "2017-12-25",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2437,
+    "LOST_BY_CORRECTED": 36,
+    "RESTATED_LOST": 36
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29520",
+   "instrument": "JPYNOK.FOREX",
+   "window_start": "2018-02-28",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2324,
+    "LOST_BY_CORRECTED": 31,
+    "RESTATED_LOST": 31
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29524",
+   "instrument": "MXNCHF.FOREX",
+   "window_start": "2018-03-30",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2296,
+    "LOST_BY_CORRECTED": 31,
+    "RESTATED_LOST": 31
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29528",
+   "instrument": "MXNSGD.FOREX",
+   "window_start": "2018-03-29",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2296,
+    "LOST_BY_CORRECTED": 31,
+    "RESTATED_LOST": 31
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29531",
+   "instrument": "TPL.US",
+   "window_start": "2017-11-29",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2228,
+    "LOST_BY_RESPANNED": 3,
+    "RESTATED_LOST": 3,
+    "FIRST_PRINT": 24
+   },
+   "first_print_share": 0.0106,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29533",
+   "instrument": "TRI.TO",
+   "window_start": "2017-12-15",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "SEEN_LATE": 2211,
+    "LOST_BY_BACK_ADJUSTED": 27,
+    "RESTATED_LOST": 27
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29536",
+   "instrument": "UNP.US",
+   "window_start": "2017-11-29",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2228,
+    "LOST_BY_RESPANNED": 3,
+    "RESTATED_LOST": 3,
+    "FIRST_PRINT": 24
+   },
+   "first_print_share": 0.0106,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29544",
+   "instrument": "UNP.US",
+   "window_start": "2017-11-29",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2228,
+    "LOST_BY_RESPANNED": 3,
+    "RESTATED_LOST": 3,
+    "FIRST_PRINT": 24
+   },
+   "first_print_share": 0.0106,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29552",
+   "instrument": "UPS.US",
+   "window_start": "2020-05-22",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 1605,
+    "LOST_BY_CORRECTED": 20,
+    "RESTATED_LOST": 25,
+    "LOST_BY_BACK_ADJUSTED": 4,
+    "LOST_BY_RESPANNED": 1,
+    "FIRST_PRINT": 2
+   },
+   "first_print_share": 0.0012,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29554",
+   "instrument": "UPS.US",
+   "window_start": "2020-05-22",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 1605,
+    "LOST_BY_CORRECTED": 20,
+    "RESTATED_LOST": 25,
+    "LOST_BY_BACK_ADJUSTED": 4,
+    "LOST_BY_RESPANNED": 1,
+    "FIRST_PRINT": 2
+   },
+   "first_print_share": 0.0012,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29566",
+   "instrument": "URI.US",
+   "window_start": "2019-12-02",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 1724,
+    "LOST_BY_CORRECTED": 22,
+    "RESTATED_LOST": 27,
+    "LOST_BY_BACK_ADJUSTED": 5
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29568",
+   "instrument": "URI.US",
+   "window_start": "2019-12-02",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 1724,
+    "LOST_BY_CORRECTED": 22,
+    "RESTATED_LOST": 27,
+    "LOST_BY_BACK_ADJUSTED": 5
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29570",
+   "instrument": "VIPS.US",
+   "window_start": "2023-06-27",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "SEEN_LATE": 827,
+    "FIRST_PRINT": 27
+   },
+   "first_print_share": 0.0316,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29580",
+   "instrument": "VIPS.US",
+   "window_start": "2023-06-27",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "SEEN_LATE": 827,
+    "FIRST_PRINT": 27
+   },
+   "first_print_share": 0.0316,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29600",
+   "instrument": "VRSN.US",
+   "window_start": "2019-12-11",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 1717,
+    "LOST_BY_CORRECTED": 26,
+    "RESTATED_LOST": 27,
+    "LOST_BY_BACK_ADJUSTED": 1
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29608",
+   "instrument": "IAUM.US",
+   "window_start": "2025-10-17 19:30",
+   "window_end": "2026-11-18 20:30",
+   "replay_on": "2026-11-18 20:30",
+   "counts": {
+    "PRE_LEDGER": 1929,
+    "FIRST_PRINT": 191,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0891,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29610",
+   "instrument": "SGDSEK.FOREX",
+   "window_start": "2020-08-31",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "SEEN_LATE": 1698,
+    "LOST_BY_CORRECTED": 37,
+    "RESTATED_LOST": 37
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29612",
+   "instrument": "SGDZAR.FOREX",
+   "window_start": "2022-03-24",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "SEEN_LATE": 1328,
+    "LOST_BY_CORRECTED": 37,
+    "RESTATED_LOST": 37
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29613",
+   "instrument": "SIG.AU",
+   "window_start": "2025-08-22 05:00",
+   "window_end": "2026-11-19 04:00",
+   "replay_on": "2026-11-19 04:00",
+   "counts": {
+    "PRE_LEDGER": 2011,
+    "LOST_BY_CORRECTED": 180,
+    "RESTATED_LOST": 180,
+    "SEEN_LATE": 14
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29627",
+   "instrument": "VRTX.US",
+   "window_start": "2018-04-24",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2129,
+    "FIRST_PRINT": 27
+   },
+   "first_print_share": 0.0125,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29629",
+   "instrument": "VRTX.US",
+   "window_start": "2018-04-24",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2129,
+    "FIRST_PRINT": 27
+   },
+   "first_print_share": 0.0125,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29634",
+   "instrument": "VRTX.US",
+   "window_start": "2018-04-24",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2129,
+    "FIRST_PRINT": 27
+   },
+   "first_print_share": 0.0125,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29636",
+   "instrument": "VRTX.US",
+   "window_start": "2018-04-24",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2129,
+    "FIRST_PRINT": 27
+   },
+   "first_print_share": 0.0125,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29646",
+   "instrument": "VWDRY.US",
+   "window_start": "2022-04-01",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "SEEN_LATE": 1136,
+    "LOST_BY_CORRECTED": 27,
+    "RESTATED_LOST": 27
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29652",
+   "instrument": "ZARJPY.FOREX",
+   "window_start": "2018-02-26",
+   "window_end": "2026-11-18",
+   "replay_on": "2026-11-18",
+   "counts": {
+    "PRE_LEDGER": 2323,
+    "LOST_BY_CORRECTED": 31,
+    "RESTATED_LOST": 31
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29655",
+   "instrument": "WAB.US",
+   "window_start": "2019-04-17",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 1882,
+    "LOST_BY_BACK_ADJUSTED": 25,
+    "RESTATED_LOST": 27,
+    "LOST_BY_CORRECTED": 2,
+    "FIRST_PRINT": 1
+   },
+   "first_print_share": 0.0005,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29657",
+   "instrument": "WAB.US",
+   "window_start": "2019-04-17",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 1882,
+    "LOST_BY_BACK_ADJUSTED": 25,
+    "RESTATED_LOST": 27,
+    "LOST_BY_CORRECTED": 2,
+    "FIRST_PRINT": 1
+   },
+   "first_print_share": 0.0005,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29667",
+   "instrument": "WAT.US",
+   "window_start": "2019-05-28",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 1855,
+    "LOST_BY_CORRECTED": 20,
+    "RESTATED_LOST": 20,
+    "FIRST_PRINT": 8
+   },
+   "first_print_share": 0.0042,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29682",
+   "instrument": "WCN.TO",
+   "window_start": "2020-12-24",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "SEEN_LATE": 1453,
+    "LOST_BY_BACK_ADJUSTED": 17,
+    "RESTATED_LOST": 19,
+    "LOST_BY_CORRECTED": 2,
+    "FIRST_PRINT": 9
+   },
+   "first_print_share": 0.0061,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29686",
+   "instrument": "SPSK.US",
+   "window_start": "2025-07-10 19:30",
+   "window_end": "2026-11-19 20:30",
+   "replay_on": "2026-11-19 20:30",
+   "counts": {
+    "PRE_LEDGER": 2405,
+    "FIRST_PRINT": 221
+   },
+   "first_print_share": 0.0842,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29786",
+   "instrument": "OCEAN-USD.CC",
+   "window_start": "2025-03-09",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 583,
+    "FIRST_PRINT": 38
+   },
+   "first_print_share": 0.0612,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29806",
+   "instrument": "HALMY.US",
+   "window_start": "2026-04-16 16:30",
+   "window_end": "2026-11-19 20:30",
+   "replay_on": "2026-11-19 20:30",
+   "counts": {
+    "PRE_LEDGER": 808,
+    "LOST_BY_CORRECTED": 139,
+    "RESTATED_LOST": 139,
+    "SEEN_LATE": 15
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29814",
+   "instrument": "LSRCY.US",
+   "window_start": "2025-09-10 19:30",
+   "window_end": "2026-11-19 20:30",
+   "replay_on": "2026-11-19 20:30",
+   "counts": {
+    "PRE_LEDGER": 1547,
+    "LOST_BY_CORRECTED": 171,
+    "RESTATED_LOST": 171,
+    "SEEN_LATE": 19
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29818",
+   "instrument": "STN.TO",
+   "window_start": "2025-06-26 16:30",
+   "window_end": "2026-11-19 20:30",
+   "replay_on": "2026-11-19 20:30",
+   "counts": {
+    "PRE_LEDGER": 2547,
+    "FIRST_PRINT": 183,
+    "SEEN_LATE": 40
+   },
+   "first_print_share": 0.0661,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29822",
+   "instrument": "SU.TO",
+   "window_start": "2025-06-25 19:30",
+   "window_end": "2026-11-19 20:30",
+   "replay_on": "2026-11-19 20:30",
+   "counts": {
+    "PRE_LEDGER": 2547,
+    "FIRST_PRINT": 183,
+    "SEEN_LATE": 40
+   },
+   "first_print_share": 0.0661,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29826",
+   "instrument": "VRSN.US",
+   "window_start": "2019-12-12",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 1716,
+    "LOST_BY_CORRECTED": 26,
+    "RESTATED_LOST": 27,
+    "LOST_BY_BACK_ADJUSTED": 1,
+    "FIRST_PRINT": 1
+   },
+   "first_print_share": 0.0006,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29828",
+   "instrument": "WAB.US",
+   "window_start": "2019-04-17",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 1882,
+    "LOST_BY_BACK_ADJUSTED": 25,
+    "RESTATED_LOST": 27,
+    "LOST_BY_CORRECTED": 2,
+    "FIRST_PRINT": 1
+   },
+   "first_print_share": 0.0005,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29832",
+   "instrument": "WCN.TO",
+   "window_start": "2020-12-24",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "SEEN_LATE": 1453,
+    "LOST_BY_BACK_ADJUSTED": 17,
+    "RESTATED_LOST": 19,
+    "LOST_BY_CORRECTED": 2,
+    "FIRST_PRINT": 9
+   },
+   "first_print_share": 0.0061,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29834",
+   "instrument": "WCN.TO",
+   "window_start": "2020-12-24",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "SEEN_LATE": 1453,
+    "LOST_BY_BACK_ADJUSTED": 17,
+    "RESTATED_LOST": 19,
+    "LOST_BY_CORRECTED": 2,
+    "FIRST_PRINT": 9
+   },
+   "first_print_share": 0.0061,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29838",
+   "instrument": "WDAY.US",
+   "window_start": "2023-08-17",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 791,
+    "FIRST_PRINT": 28
+   },
+   "first_print_share": 0.0342,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29848",
+   "instrument": "WELL.US",
+   "window_start": "2017-11-30",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 2227,
+    "LOST_BY_BACK_ADJUSTED": 20,
+    "RESTATED_LOST": 20,
+    "FIRST_PRINT": 8
+   },
+   "first_print_share": 0.0035,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29850",
+   "instrument": "WELL.US",
+   "window_start": "2017-11-30",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 2227,
+    "LOST_BY_BACK_ADJUSTED": 20,
+    "RESTATED_LOST": 20,
+    "FIRST_PRINT": 8
+   },
+   "first_print_share": 0.0035,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29852",
+   "instrument": "WELL.US",
+   "window_start": "2017-11-30",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 2227,
+    "LOST_BY_BACK_ADJUSTED": 20,
+    "RESTATED_LOST": 20,
+    "FIRST_PRINT": 8
+   },
+   "first_print_share": 0.0035,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29856",
+   "instrument": "WM.US",
+   "window_start": "2017-12-08",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 2221,
+    "LOST_BY_RESPANNED": 3,
+    "RESTATED_LOST": 3,
+    "FIRST_PRINT": 25
+   },
+   "first_print_share": 0.0111,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29862",
+   "instrument": "WM.US",
+   "window_start": "2017-12-08",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 2221,
+    "LOST_BY_RESPANNED": 3,
+    "RESTATED_LOST": 3,
+    "FIRST_PRINT": 25
+   },
+   "first_print_share": 0.0111,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29866",
+   "instrument": "WM.US",
+   "window_start": "2017-12-08",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 2221,
+    "LOST_BY_RESPANNED": 3,
+    "RESTATED_LOST": 3,
+    "FIRST_PRINT": 25
+   },
+   "first_print_share": 0.0111,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29868",
+   "instrument": "WSM.US",
+   "window_start": "2017-11-30",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 2227,
+    "FIRST_PRINT": 28
+   },
+   "first_print_share": 0.0124,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29878",
+   "instrument": "WSP.TO",
+   "window_start": "2022-01-14",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 1190,
+    "FIRST_PRINT": 28
+   },
+   "first_print_share": 0.023,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29880",
+   "instrument": "WSP.TO",
+   "window_start": "2022-01-14",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 1190,
+    "FIRST_PRINT": 28
+   },
+   "first_print_share": 0.023,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29889",
+   "instrument": "WST.US",
+   "window_start": "2017-11-30",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 2227,
+    "LOST_BY_RESPANNED": 3,
+    "RESTATED_LOST": 22,
+    "LOST_BY_BACK_ADJUSTED": 17,
+    "LOST_BY_CORRECTED": 2,
+    "FIRST_PRINT": 6
+   },
+   "first_print_share": 0.0027,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29891",
+   "instrument": "WTC.AU",
+   "window_start": "2024-07-08",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 576,
+    "FIRST_PRINT": 29
+   },
+   "first_print_share": 0.0479,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29893",
+   "instrument": "WTC.AU",
+   "window_start": "2024-07-08",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 576,
+    "FIRST_PRINT": 29
+   },
+   "first_print_share": 0.0479,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29901",
+   "instrument": "WY.US",
+   "window_start": "2017-11-30",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 2227,
+    "FIRST_PRINT": 28
+   },
+   "first_print_share": 0.0124,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29905",
+   "instrument": "XIACY.US",
+   "window_start": "2025-02-28",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 407,
+    "LOST_BY_CORRECTED": 28,
+    "RESTATED_LOST": 28
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29911",
+   "instrument": "XIACY.US",
+   "window_start": "2025-02-28",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 407,
+    "LOST_BY_CORRECTED": 28,
+    "RESTATED_LOST": 28
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29933",
+   "instrument": "ZARGBP.FOREX",
+   "window_start": "2025-06-11 12:00",
+   "window_end": "2026-11-19 21:00",
+   "replay_on": "2026-11-19 21:00",
+   "counts": {
+    "PRE_LEDGER": 8252,
+    "LOST_BY_CORRECTED": 562,
+    "RESTATED_LOST": 562,
+    "SEEN_LATE": 92
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29941",
+   "instrument": "ZBRA.US",
+   "window_start": "2018-05-01",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 2124,
+    "LOST_BY_CORRECTED": 17,
+    "RESTATED_LOST": 17,
+    "FIRST_PRINT": 11
+   },
+   "first_print_share": 0.0051,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29955",
+   "instrument": "PPLT.US",
+   "window_start": "2025-06-11 18:30",
+   "window_end": "2026-11-19 21:00",
+   "replay_on": "2026-11-19 21:00",
+   "counts": {
+    "PRE_LEDGER": 2628,
+    "FIRST_PRINT": 224
+   },
+   "first_print_share": 0.0785,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29963",
+   "instrument": "TEL-USD.CC",
+   "window_start": "2024-11-10",
+   "window_end": "2026-11-19",
+   "replay_on": "2026-11-19",
+   "counts": {
+    "PRE_LEDGER": 702,
+    "FIRST_PRINT": 38
+   },
+   "first_print_share": 0.0514,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29971",
+   "instrument": "1530.HK",
+   "window_start": "2024-04-22",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 610,
+    "FIRST_PRINT": 27
+   },
+   "first_print_share": 0.0424,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29979",
+   "instrument": "2015.HK",
+   "window_start": "2025-11-06",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 230,
+    "FIRST_PRINT": 27
+   },
+   "first_print_share": 0.1051,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-29987",
+   "instrument": "2057.HK",
+   "window_start": "2025-08-20",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 283,
+    "FIRST_PRINT": 27
+   },
+   "first_print_share": 0.0871,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30021",
+   "instrument": "9992.HK",
+   "window_start": "2025-09-05",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 270,
+    "FIRST_PRINT": 28
+   },
+   "first_print_share": 0.094,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30037",
+   "instrument": "ZARGBP.FOREX",
+   "window_start": "2025-06-11 12:00",
+   "window_end": "2026-11-19 21:00",
+   "replay_on": "2026-11-19 21:00",
+   "counts": {
+    "PRE_LEDGER": 8252,
+    "LOST_BY_CORRECTED": 562,
+    "RESTATED_LOST": 562,
+    "SEEN_LATE": 92
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30041",
+   "instrument": "ZARJPY.FOREX",
+   "window_start": "2025-06-11 04:00",
+   "window_end": "2026-11-19 21:00",
+   "replay_on": "2026-11-19 21:00",
+   "counts": {
+    "PRE_LEDGER": 8227,
+    "LOST_BY_CORRECTED": 559,
+    "RESTATED_LOST": 559,
+    "SEEN_LATE": 93
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30068",
+   "instrument": "RUNE-USD.CC",
+   "window_start": "2025-05-24 23:00",
+   "window_end": "2026-11-20 07:00",
+   "replay_on": "2026-11-20 07:00",
+   "counts": {
+    "PRE_LEDGER": 12169,
+    "LOST_BY_BACK_ADJUSTED": 840,
+    "RESTATED_LOST": 848,
+    "SEEN_LATE": 48,
+    "LOST_BY_CORRECTED": 8
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30070",
+   "instrument": "MPNGY.US",
+   "window_start": "2025-09-08 19:30",
+   "window_end": "2026-11-19 20:30",
+   "replay_on": "2026-11-19 20:30",
+   "counts": {
+    "PRE_LEDGER": 1874,
+    "LOST_BY_CORRECTED": 174,
+    "RESTATED_LOST": 174,
+    "SEEN_LATE": 21
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30076",
+   "instrument": "TFII.TO",
+   "window_start": "2025-06-25 19:30",
+   "window_end": "2026-11-19 20:30",
+   "replay_on": "2026-11-19 20:30",
+   "counts": {
+    "PRE_LEDGER": 2439,
+    "FIRST_PRINT": 180,
+    "SEEN_LATE": 38
+   },
+   "first_print_share": 0.0677,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30078",
+   "instrument": "ZARNOK.FOREX",
+   "window_start": "2025-06-13 04:00",
+   "window_end": "2026-11-19 21:00",
+   "replay_on": "2026-11-19 21:00",
+   "counts": {
+    "PRE_LEDGER": 8242,
+    "LOST_BY_CORRECTED": 562,
+    "RESTATED_LOST": 562,
+    "SEEN_LATE": 93
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30087",
+   "instrument": "KLAC.US",
+   "window_start": "2025-06-04 15:30",
+   "window_end": "2026-11-19 21:00",
+   "replay_on": "2026-11-19 21:00",
+   "counts": {
+    "PRE_LEDGER": 2675,
+    "FIRST_PRINT": 223
+   },
+   "first_print_share": 0.0769,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30096",
+   "instrument": "TIH.TO",
+   "window_start": "2025-06-26 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2543,
+    "FIRST_PRINT": 191,
+    "SEEN_LATE": 40
+   },
+   "first_print_share": 0.0689,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30098",
+   "instrument": "TIH.TO",
+   "window_start": "2025-06-26 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2543,
+    "FIRST_PRINT": 191,
+    "SEEN_LATE": 40
+   },
+   "first_print_share": 0.0689,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30102",
+   "instrument": "ZARJPY.FOREX",
+   "window_start": "2025-06-11 04:00",
+   "window_end": "2026-11-19 21:00",
+   "replay_on": "2026-11-19 21:00",
+   "counts": {
+    "PRE_LEDGER": 8227,
+    "LOST_BY_CORRECTED": 559,
+    "RESTATED_LOST": 559,
+    "SEEN_LATE": 93
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30104",
+   "instrument": "ZARJPY.FOREX",
+   "window_start": "2025-06-11 04:00",
+   "window_end": "2026-11-19 21:00",
+   "replay_on": "2026-11-19 21:00",
+   "counts": {
+    "PRE_LEDGER": 8227,
+    "LOST_BY_CORRECTED": 559,
+    "RESTATED_LOST": 559,
+    "SEEN_LATE": 93
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30105",
+   "instrument": "ZARSGD.FOREX",
+   "window_start": "2025-06-11 12:00",
+   "window_end": "2026-11-19 21:00",
+   "replay_on": "2026-11-19 21:00",
+   "counts": {
+    "PRE_LEDGER": 8254,
+    "LOST_BY_CORRECTED": 535,
+    "RESTATED_LOST": 535,
+    "SEEN_LATE": 117
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30187",
+   "instrument": "BLZ-USD.CC",
+   "window_start": "2024-11-16",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 696,
+    "FIRST_PRINT": 39
+   },
+   "first_print_share": 0.0531,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30191",
+   "instrument": "DAG-USD.CC",
+   "window_start": "2024-12-20",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 662,
+    "FIRST_PRINT": 39
+   },
+   "first_print_share": 0.0556,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30197",
+   "instrument": "SC-USD.CC",
+   "window_start": "2024-04-07",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 919,
+    "FIRST_PRINT": 39
+   },
+   "first_print_share": 0.0407,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30211",
+   "instrument": "COTI-USD.CC",
+   "window_start": "2025-04-08 07:00",
+   "window_end": "2026-11-21 07:00",
+   "replay_on": "2026-11-21 07:00",
+   "counts": {
+    "PRE_LEDGER": 13265,
+    "LOST_BY_BACK_ADJUSTED": 864,
+    "RESTATED_LOST": 896,
+    "SEEN_LATE": 48,
+    "LOST_BY_CORRECTED": 32
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30213",
+   "instrument": "COTI-USD.CC",
+   "window_start": "2025-04-08 07:00",
+   "window_end": "2026-11-21 07:00",
+   "replay_on": "2026-11-21 07:00",
+   "counts": {
+    "PRE_LEDGER": 13265,
+    "LOST_BY_BACK_ADJUSTED": 864,
+    "RESTATED_LOST": 896,
+    "SEEN_LATE": 48,
+    "LOST_BY_CORRECTED": 32
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30238",
+   "instrument": "CVE.TO",
+   "window_start": "2025-06-04 19:30",
+   "window_end": "2026-11-20 21:00",
+   "replay_on": "2026-11-20 21:00",
+   "counts": {
+    "PRE_LEDGER": 2668,
+    "FIRST_PRINT": 216,
+    "SEEN_LATE": 16
+   },
+   "first_print_share": 0.0745,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30240",
+   "instrument": "IAUM.US",
+   "window_start": "2025-09-08 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2157,
+    "FIRST_PRINT": 207,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0867,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30241",
+   "instrument": "IAUM.US",
+   "window_start": "2025-09-08 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2157,
+    "FIRST_PRINT": 207,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0867,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30243",
+   "instrument": "IAUM.US",
+   "window_start": "2025-09-08 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2157,
+    "FIRST_PRINT": 207,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0867,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30247",
+   "instrument": "LSRCY.US",
+   "window_start": "2025-07-29 14:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 1694,
+    "LOST_BY_CORRECTED": 178,
+    "RESTATED_LOST": 178,
+    "SEEN_LATE": 19
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30259",
+   "instrument": "NCLTY.US",
+   "window_start": "2025-08-11 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 966,
+    "LOST_BY_CORRECTED": 34,
+    "RESTATED_LOST": 34,
+    "SEEN_LATE": 2
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30263",
+   "instrument": "PDD.US",
+   "window_start": "2025-08-18 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2263,
+    "FIRST_PRINT": 207,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.083,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30274",
+   "instrument": "ULVR.LSE",
+   "window_start": "2025-07-07 14:00",
+   "window_end": "2026-11-20 16:00",
+   "replay_on": "2026-11-20 16:00",
+   "counts": {
+    "PRE_LEDGER": 3175,
+    "FIRST_PRINT": 229,
+    "SEEN_LATE": 60
+   },
+   "first_print_share": 0.0661,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30280",
+   "instrument": "WCN.TO",
+   "window_start": "2025-06-26 16:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2542,
+    "FIRST_PRINT": 183,
+    "SEEN_LATE": 48
+   },
+   "first_print_share": 0.066,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30282",
+   "instrument": "WCN.TO",
+   "window_start": "2025-06-26 16:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2542,
+    "FIRST_PRINT": 183,
+    "SEEN_LATE": 48
+   },
+   "first_print_share": 0.066,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30290",
+   "instrument": "WPM.TO",
+   "window_start": "2025-06-26 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2544,
+    "FIRST_PRINT": 180,
+    "SEEN_LATE": 47
+   },
+   "first_print_share": 0.065,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30292",
+   "instrument": "WPM.TO",
+   "window_start": "2025-06-26 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2544,
+    "FIRST_PRINT": 180,
+    "SEEN_LATE": 47
+   },
+   "first_print_share": 0.065,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30294",
+   "instrument": "WSP.TO",
+   "window_start": "2025-06-26 16:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2495,
+    "FIRST_PRINT": 180,
+    "SEEN_LATE": 47
+   },
+   "first_print_share": 0.0661,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30298",
+   "instrument": "WST.US",
+   "window_start": "2017-12-01",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 2226,
+    "LOST_BY_RESPANNED": 3,
+    "RESTATED_LOST": 22,
+    "LOST_BY_BACK_ADJUSTED": 17,
+    "LOST_BY_CORRECTED": 2,
+    "FIRST_PRINT": 7
+   },
+   "first_print_share": 0.0031,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30321",
+   "instrument": "BAND-USD.CC",
+   "window_start": "2025-04-12",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 549,
+    "FIRST_PRINT": 39
+   },
+   "first_print_share": 0.0663,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30333",
+   "instrument": "VRT.US",
+   "window_start": "2025-06-30 16:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2541,
+    "FIRST_PRINT": 183,
+    "SEEN_LATE": 48
+   },
+   "first_print_share": 0.066,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30360",
+   "instrument": "TRAC-USD.CC",
+   "window_start": "2024-11-13",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 699,
+    "FIRST_PRINT": 39
+   },
+   "first_print_share": 0.0528,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30370",
+   "instrument": "WCN.TO",
+   "window_start": "2025-06-26 16:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2542,
+    "FIRST_PRINT": 183,
+    "SEEN_LATE": 48
+   },
+   "first_print_share": 0.066,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30374",
+   "instrument": "ZARNZD.FOREX",
+   "window_start": "2025-06-12 12:00",
+   "window_end": "2026-11-20 21:00",
+   "replay_on": "2026-11-20 21:00",
+   "counts": {
+    "PRE_LEDGER": 8218,
+    "LOST_BY_CORRECTED": 559,
+    "RESTATED_LOST": 559,
+    "SEEN_LATE": 116
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30410",
+   "instrument": "ETH-USD.CC",
+   "window_start": "2024-04-02",
+   "window_end": "2026-11-21",
+   "replay_on": "2026-11-21",
+   "counts": {
+    "PRE_LEDGER": 925,
+    "LOST_BY_CORRECTED": 39,
+    "RESTATED_LOST": 39
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30432",
+   "instrument": "XLM-USD.CC",
+   "window_start": "2024-01-02",
+   "window_end": "2026-11-21",
+   "replay_on": "2026-11-21",
+   "counts": {
+    "PRE_LEDGER": 1015,
+    "FIRST_PRINT": 40
+   },
+   "first_print_share": 0.0379,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30496",
+   "instrument": "MPNGY.US",
+   "window_start": "2025-07-21 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2109,
+    "LOST_BY_CORRECTED": 181,
+    "RESTATED_LOST": 181,
+    "SEEN_LATE": 21
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30500",
+   "instrument": "MPNGY.US",
+   "window_start": "2025-07-21 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2109,
+    "LOST_BY_CORRECTED": 181,
+    "RESTATED_LOST": 181,
+    "SEEN_LATE": 21
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30502",
+   "instrument": "MPNGY.US",
+   "window_start": "2025-07-21 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2109,
+    "LOST_BY_CORRECTED": 181,
+    "RESTATED_LOST": 181,
+    "SEEN_LATE": 21
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30508",
+   "instrument": "UBER.US",
+   "window_start": "2025-08-18 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2269,
+    "FIRST_PRINT": 183,
+    "SEEN_LATE": 48
+   },
+   "first_print_share": 0.0732,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30512",
+   "instrument": "UBER.US",
+   "window_start": "2025-08-18 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 2269,
+    "FIRST_PRINT": 183,
+    "SEEN_LATE": 48
+   },
+   "first_print_share": 0.0732,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30514",
+   "instrument": "ZARUSD.FOREX",
+   "window_start": "2025-06-11 20:00",
+   "window_end": "2026-11-20 21:00",
+   "replay_on": "2026-11-20 21:00",
+   "counts": {
+    "PRE_LEDGER": 8228,
+    "LOST_BY_CORRECTED": 536,
+    "RESTATED_LOST": 536,
+    "SEEN_LATE": 143
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30516",
+   "instrument": "ZARUSD.FOREX",
+   "window_start": "2025-06-11 20:00",
+   "window_end": "2026-11-20 21:00",
+   "replay_on": "2026-11-20 21:00",
+   "counts": {
+    "PRE_LEDGER": 8228,
+    "LOST_BY_CORRECTED": 536,
+    "RESTATED_LOST": 536,
+    "SEEN_LATE": 143
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30520",
+   "instrument": "ZARUSD.FOREX",
+   "window_start": "2025-06-11 20:00",
+   "window_end": "2026-11-20 21:00",
+   "replay_on": "2026-11-20 21:00",
+   "counts": {
+    "PRE_LEDGER": 8228,
+    "LOST_BY_CORRECTED": 536,
+    "RESTATED_LOST": 536,
+    "SEEN_LATE": 143
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30533",
+   "instrument": "UPMMY.US",
+   "window_start": "2025-09-15 19:30",
+   "window_end": "2026-11-20 20:30",
+   "replay_on": "2026-11-20 20:30",
+   "counts": {
+    "PRE_LEDGER": 1263,
+    "LOST_BY_CORRECTED": 149,
+    "RESTATED_LOST": 149,
+    "SEEN_LATE": 42
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30543",
+   "instrument": "ETC-USD.CC",
+   "window_start": "2024-06-30",
+   "window_end": "2026-11-22",
+   "replay_on": "2026-11-22",
+   "counts": {
+    "PRE_LEDGER": 835,
+    "FIRST_PRINT": 41
+   },
+   "first_print_share": 0.0468,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30545",
+   "instrument": "CSPR-USD.CC",
+   "window_start": "2025-09-11",
+   "window_end": "2026-11-22",
+   "replay_on": "2026-11-22",
+   "counts": {
+    "PRE_LEDGER": 398,
+    "LOST_BY_CORRECTED": 40,
+    "RESTATED_LOST": 40
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30576",
+   "instrument": "TRAC-USD.CC",
+   "window_start": "2024-11-15",
+   "window_end": "2026-11-22",
+   "replay_on": "2026-11-22",
+   "counts": {
+    "PRE_LEDGER": 697,
+    "FIRST_PRINT": 41
+   },
+   "first_print_share": 0.0556,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30580",
+   "instrument": "1177.HK",
+   "window_start": "2025-08-25 07:30",
+   "window_end": "2026-11-23 07:30",
+   "replay_on": "2026-11-23 07:30",
+   "counts": {
+    "PRE_LEDGER": 1937,
+    "FIRST_PRINT": 196
+   },
+   "first_print_share": 0.0919,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30600",
+   "instrument": "CAR.AU",
+   "window_start": "2025-08-26 05:00",
+   "window_end": "2026-11-23 04:00",
+   "replay_on": "2026-11-23 04:00",
+   "counts": {
+    "PRE_LEDGER": 1996,
+    "LOST_BY_CORRECTED": 201,
+    "RESTATED_LOST": 201,
+    "SEEN_LATE": 7
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30610",
+   "instrument": "GNO-USD.CC",
+   "window_start": "2024-09-09",
+   "window_end": "2026-11-22",
+   "replay_on": "2026-11-22",
+   "counts": {
+    "PRE_LEDGER": 764,
+    "FIRST_PRINT": 41
+   },
+   "first_print_share": 0.0509,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30621",
+   "instrument": "LH.US",
+   "window_start": "2017-12-11",
+   "window_end": "2026-11-20",
+   "replay_on": "2026-11-20",
+   "counts": {
+    "PRE_LEDGER": 2220,
+    "LOST_BY_RESPANNED": 3,
+    "RESTATED_LOST": 29,
+    "LOST_BY_BACK_ADJUSTED": 26
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30639",
+   "instrument": "PME.AU",
+   "window_start": "2025-08-22 05:00",
+   "window_end": "2026-11-23 04:00",
+   "replay_on": "2026-11-23 04:00",
+   "counts": {
+    "PRE_LEDGER": 1992,
+    "LOST_BY_CORRECTED": 187,
+    "RESTATED_LOST": 187,
+    "SEEN_LATE": 14
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30660",
+   "instrument": "OMG-USD.CC",
+   "window_start": "2024-09-27",
+   "window_end": "2026-11-22",
+   "replay_on": "2026-11-22",
+   "counts": {
+    "PRE_LEDGER": 746,
+    "FIRST_PRINT": 41
+   },
+   "first_print_share": 0.0521,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30758",
+   "instrument": "BDRFY.US",
+   "window_start": "2025-03-06 15:30",
+   "window_end": "2026-11-23 20:30",
+   "replay_on": "2026-11-23 20:30",
+   "counts": {
+    "PRE_LEDGER": 1903,
+    "LOST_BY_CORRECTED": 134,
+    "RESTATED_LOST": 134,
+    "SEEN_LATE": 4
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30759",
+   "instrument": "BDRFY.US",
+   "window_start": "2025-03-06 15:30",
+   "window_end": "2026-11-23 20:30",
+   "replay_on": "2026-11-23 20:30",
+   "counts": {
+    "PRE_LEDGER": 1903,
+    "LOST_BY_CORRECTED": 134,
+    "RESTATED_LOST": 134,
+    "SEEN_LATE": 4
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30763",
+   "instrument": "BLDR.US",
+   "window_start": "2025-08-19 19:30",
+   "window_end": "2026-11-23 20:30",
+   "replay_on": "2026-11-23 20:30",
+   "counts": {
+    "PRE_LEDGER": 2257,
+    "FIRST_PRINT": 231,
+    "SEEN_LATE": 8
+   },
+   "first_print_share": 0.0925,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30800",
+   "instrument": "CSU.TO",
+   "window_start": "2025-06-27 16:30",
+   "window_end": "2026-11-23 20:30",
+   "replay_on": "2026-11-23 20:30",
+   "counts": {
+    "PRE_LEDGER": 2531,
+    "FIRST_PRINT": 223,
+    "SEEN_LATE": 16
+   },
+   "first_print_share": 0.0805,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30802",
+   "instrument": "CSU.TO",
+   "window_start": "2025-06-27 16:30",
+   "window_end": "2026-11-23 20:30",
+   "replay_on": "2026-11-23 20:30",
+   "counts": {
+    "PRE_LEDGER": 2531,
+    "FIRST_PRINT": 223,
+    "SEEN_LATE": 16
+   },
+   "first_print_share": 0.0805,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30808",
+   "instrument": "DOL.TO",
+   "window_start": "2025-06-27 16:30",
+   "window_end": "2026-11-23 20:30",
+   "replay_on": "2026-11-23 20:30",
+   "counts": {
+    "PRE_LEDGER": 2535,
+    "FIRST_PRINT": 223,
+    "SEEN_LATE": 16
+   },
+   "first_print_share": 0.0804,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30816",
+   "instrument": "EQIX.US",
+   "window_start": "2025-06-30 19:30",
+   "window_end": "2026-11-23 20:30",
+   "replay_on": "2026-11-23 20:30",
+   "counts": {
+    "PRE_LEDGER": 2534,
+    "FIRST_PRINT": 215,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0775,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30828",
+   "instrument": "FSLR.US",
+   "window_start": "2025-06-30 19:30",
+   "window_end": "2026-11-23 20:30",
+   "replay_on": "2026-11-23 20:30",
+   "counts": {
+    "PRE_LEDGER": 2534,
+    "FIRST_PRINT": 215,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0775,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30834",
+   "instrument": "FTNT.US",
+   "window_start": "2025-07-01 16:30",
+   "window_end": "2026-11-23 20:30",
+   "replay_on": "2026-11-23 20:30",
+   "counts": {
+    "PRE_LEDGER": 2533,
+    "FIRST_PRINT": 215,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0776,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30838",
+   "instrument": "GRMN.US",
+   "window_start": "2025-06-06 13:30",
+   "window_end": "2026-11-23 21:00",
+   "replay_on": "2026-11-23 21:00",
+   "counts": {
+    "PRE_LEDGER": 2659,
+    "FIRST_PRINT": 216,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0745,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30842",
+   "instrument": "GRMN.US",
+   "window_start": "2025-06-06 13:30",
+   "window_end": "2026-11-23 21:00",
+   "replay_on": "2026-11-23 21:00",
+   "counts": {
+    "PRE_LEDGER": 2659,
+    "FIRST_PRINT": 216,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0745,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30844",
+   "instrument": "HTHT.US",
+   "window_start": "2025-06-06 14:30",
+   "window_end": "2026-11-23 21:00",
+   "replay_on": "2026-11-23 21:00",
+   "counts": {
+    "PRE_LEDGER": 2659,
+    "FIRST_PRINT": 216,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0745,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30845",
+   "instrument": "HTHT.US",
+   "window_start": "2025-06-06 14:30",
+   "window_end": "2026-11-23 21:00",
+   "replay_on": "2026-11-23 21:00",
+   "counts": {
+    "PRE_LEDGER": 2659,
+    "FIRST_PRINT": 216,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0745,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30857",
+   "instrument": "SCRT-USD.CC",
+   "window_start": "2025-07-18",
+   "window_end": "2026-11-23",
+   "replay_on": "2026-11-23",
+   "counts": {
+    "PRE_LEDGER": 452,
+    "FIRST_PRINT": 42
+   },
+   "first_print_share": 0.085,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30861",
+   "instrument": "FIL-USD.CC",
+   "window_start": "2024-11-05",
+   "window_end": "2026-11-23",
+   "replay_on": "2026-11-23",
+   "counts": {
+    "PRE_LEDGER": 707,
+    "FIRST_PRINT": 42
+   },
+   "first_print_share": 0.0561,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30863",
+   "instrument": "MU.US",
+   "window_start": "2025-06-06 16:30",
+   "window_end": "2026-11-23 21:00",
+   "replay_on": "2026-11-23 21:00",
+   "counts": {
+    "PRE_LEDGER": 2661,
+    "FIRST_PRINT": 240
+   },
+   "first_print_share": 0.0827,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30868",
+   "instrument": "ABBV.US",
+   "window_start": "2025-08-19 19:30",
+   "window_end": "2026-11-23 20:30",
+   "replay_on": "2026-11-23 20:30",
+   "counts": {
+    "PRE_LEDGER": 2260,
+    "FIRST_PRINT": 239
+   },
+   "first_print_share": 0.0956,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30872",
+   "instrument": "ABBV.US",
+   "window_start": "2025-08-19 19:30",
+   "window_end": "2026-11-23 20:30",
+   "replay_on": "2026-11-23 20:30",
+   "counts": {
+    "PRE_LEDGER": 2260,
+    "FIRST_PRINT": 239
+   },
+   "first_print_share": 0.0956,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30918",
+   "instrument": "9961.HK",
+   "window_start": "2025-08-25 07:30",
+   "window_end": "2026-11-24 07:30",
+   "replay_on": "2026-11-24 07:30",
+   "counts": {
+    "PRE_LEDGER": 1929,
+    "FIRST_PRINT": 210
+   },
+   "first_print_share": 0.0982,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30919",
+   "instrument": "9961.HK",
+   "window_start": "2025-08-25 07:30",
+   "window_end": "2026-11-24 07:30",
+   "replay_on": "2026-11-24 07:30",
+   "counts": {
+    "PRE_LEDGER": 1929,
+    "FIRST_PRINT": 210
+   },
+   "first_print_share": 0.0982,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30921",
+   "instrument": "9961.HK",
+   "window_start": "2025-08-25 07:30",
+   "window_end": "2026-11-24 07:30",
+   "replay_on": "2026-11-24 07:30",
+   "counts": {
+    "PRE_LEDGER": 1929,
+    "FIRST_PRINT": 210
+   },
+   "first_print_share": 0.0982,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30926",
+   "instrument": "SUN-USD.CC",
+   "window_start": "2025-09-22",
+   "window_end": "2026-11-23",
+   "replay_on": "2026-11-23",
+   "counts": {
+    "PRE_LEDGER": 387,
+    "LOST_BY_CORRECTED": 41,
+    "RESTATED_LOST": 41
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30937",
+   "instrument": "9961.HK",
+   "window_start": "2025-08-25 07:30",
+   "window_end": "2026-11-24 07:30",
+   "replay_on": "2026-11-24 07:30",
+   "counts": {
+    "PRE_LEDGER": 1929,
+    "FIRST_PRINT": 210
+   },
+   "first_print_share": 0.0982,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30939",
+   "instrument": "ASML.AS",
+   "window_start": "2019-04-09",
+   "window_end": "2026-11-23",
+   "replay_on": "2026-11-23",
+   "counts": {
+    "PRE_LEDGER": 1923,
+    "LOST_BY_CORRECTED": 12,
+    "RESTATED_LOST": 30,
+    "LOST_BY_BACK_ADJUSTED": 18
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30955",
+   "instrument": "DOL.TO",
+   "window_start": "2025-06-27 16:30",
+   "window_end": "2026-11-23 20:30",
+   "replay_on": "2026-11-23 20:30",
+   "counts": {
+    "PRE_LEDGER": 2535,
+    "FIRST_PRINT": 223,
+    "SEEN_LATE": 16
+   },
+   "first_print_share": 0.0804,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-30959",
+   "instrument": "SPUS.US",
+   "window_start": "2025-06-27 15:30",
+   "window_end": "2026-11-24 21:00",
+   "replay_on": "2026-11-24 21:00",
+   "counts": {
+    "PRE_LEDGER": 2545,
+    "FIRST_PRINT": 248
+   },
+   "first_print_share": 0.0888,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31041",
+   "instrument": "SLV.US",
+   "window_start": "2025-06-05 20:00",
+   "window_end": "2026-11-23 21:00",
+   "replay_on": "2026-11-23 21:00",
+   "counts": {
+    "PRE_LEDGER": 2661,
+    "FIRST_PRINT": 240
+   },
+   "first_print_share": 0.0827,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31096",
+   "instrument": "MANA-USD.CC",
+   "window_start": "2024-10-15",
+   "window_end": "2026-11-24",
+   "replay_on": "2026-11-24",
+   "counts": {
+    "PRE_LEDGER": 728,
+    "FIRST_PRINT": 43
+   },
+   "first_print_share": 0.0558,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31116",
+   "instrument": "ANET.US",
+   "window_start": "2025-08-19 19:30",
+   "window_end": "2026-11-24 20:30",
+   "replay_on": "2026-11-24 20:30",
+   "counts": {
+    "PRE_LEDGER": 2259,
+    "FIRST_PRINT": 231,
+    "SEEN_LATE": 16
+   },
+   "first_print_share": 0.0922,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31169",
+   "instrument": "RDY.US",
+   "window_start": "2025-07-01 19:30",
+   "window_end": "2026-11-24 20:30",
+   "replay_on": "2026-11-24 20:30",
+   "counts": {
+    "PRE_LEDGER": 2523,
+    "FIRST_PRINT": 223,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0805,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31173",
+   "instrument": "RDY.US",
+   "window_start": "2025-07-01 19:30",
+   "window_end": "2026-11-24 20:30",
+   "replay_on": "2026-11-24 20:30",
+   "counts": {
+    "PRE_LEDGER": 2523,
+    "FIRST_PRINT": 223,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0805,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31177",
+   "instrument": "RDY.US",
+   "window_start": "2025-07-01 19:30",
+   "window_end": "2026-11-24 20:30",
+   "replay_on": "2026-11-24 20:30",
+   "counts": {
+    "PRE_LEDGER": 2523,
+    "FIRST_PRINT": 223,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0805,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31181",
+   "instrument": "WBTC-USD.CC",
+   "window_start": "2025-02-17",
+   "window_end": "2026-11-24",
+   "replay_on": "2026-11-24",
+   "counts": {
+    "PRE_LEDGER": 603,
+    "FIRST_PRINT": 43
+   },
+   "first_print_share": 0.0666,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31194",
+   "instrument": "XMR-USD.CC",
+   "window_start": "2023-12-16",
+   "window_end": "2026-11-24",
+   "replay_on": "2026-11-24",
+   "counts": {
+    "PRE_LEDGER": 1032,
+    "FIRST_PRINT": 43
+   },
+   "first_print_share": 0.04,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31198",
+   "instrument": "SIG.AU",
+   "window_start": "2025-07-11 05:00",
+   "window_end": "2026-11-25 04:00",
+   "replay_on": "2026-11-25 04:00",
+   "counts": {
+    "PRE_LEDGER": 2234,
+    "LOST_BY_CORRECTED": 208,
+    "RESTATED_LOST": 208,
+    "SEEN_LATE": 14
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31199",
+   "instrument": "SIG.AU",
+   "window_start": "2025-07-11 05:00",
+   "window_end": "2026-11-25 04:00",
+   "replay_on": "2026-11-25 04:00",
+   "counts": {
+    "PRE_LEDGER": 2234,
+    "LOST_BY_CORRECTED": 208,
+    "RESTATED_LOST": 208,
+    "SEEN_LATE": 14
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31201",
+   "instrument": "SIG.AU",
+   "window_start": "2025-07-11 05:00",
+   "window_end": "2026-11-25 04:00",
+   "replay_on": "2026-11-25 04:00",
+   "counts": {
+    "PRE_LEDGER": 2234,
+    "LOST_BY_CORRECTED": 208,
+    "RESTATED_LOST": 208,
+    "SEEN_LATE": 14
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31203",
+   "instrument": "SIG.AU",
+   "window_start": "2025-07-11 05:00",
+   "window_end": "2026-11-25 04:00",
+   "replay_on": "2026-11-25 04:00",
+   "counts": {
+    "PRE_LEDGER": 2234,
+    "LOST_BY_CORRECTED": 208,
+    "RESTATED_LOST": 208,
+    "SEEN_LATE": 14
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31205",
+   "instrument": "SLB.US",
+   "window_start": "2025-07-01 19:30",
+   "window_end": "2026-11-24 20:30",
+   "replay_on": "2026-11-24 20:30",
+   "counts": {
+    "PRE_LEDGER": 2526,
+    "FIRST_PRINT": 223,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0804,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31209",
+   "instrument": "SLB.US",
+   "window_start": "2025-07-01 19:30",
+   "window_end": "2026-11-24 20:30",
+   "replay_on": "2026-11-24 20:30",
+   "counts": {
+    "PRE_LEDGER": 2526,
+    "FIRST_PRINT": 223,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0804,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31211",
+   "instrument": "SLB.US",
+   "window_start": "2025-07-01 19:30",
+   "window_end": "2026-11-24 20:30",
+   "replay_on": "2026-11-24 20:30",
+   "counts": {
+    "PRE_LEDGER": 2526,
+    "FIRST_PRINT": 223,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.0804,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31219",
+   "instrument": "SNN.US",
+   "window_start": "2025-07-01 19:30",
+   "window_end": "2026-11-24 20:30",
+   "replay_on": "2026-11-24 20:30",
+   "counts": {
+    "PRE_LEDGER": 2524,
+    "FIRST_PRINT": 215,
+    "SEEN_LATE": 32
+   },
+   "first_print_share": 0.0776,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31223",
+   "instrument": "STX.US",
+   "window_start": "2025-07-01 18:30",
+   "window_end": "2026-11-24 20:30",
+   "replay_on": "2026-11-24 20:30",
+   "counts": {
+    "PRE_LEDGER": 2241,
+    "FIRST_PRINT": 196,
+    "SEEN_LATE": 39
+   },
+   "first_print_share": 0.0792,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31273",
+   "instrument": "TOU.TO",
+   "window_start": "2025-06-30 16:30",
+   "window_end": "2026-11-24 20:30",
+   "replay_on": "2026-11-24 20:30",
+   "counts": {
+    "PRE_LEDGER": 2529,
+    "FIRST_PRINT": 199,
+    "SEEN_LATE": 48
+   },
+   "first_print_share": 0.0717,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31279",
+   "instrument": "TS.US",
+   "window_start": "2025-07-01 16:30",
+   "window_end": "2026-11-24 20:30",
+   "replay_on": "2026-11-24 20:30",
+   "counts": {
+    "PRE_LEDGER": 2527,
+    "FIRST_PRINT": 199,
+    "SEEN_LATE": 48
+   },
+   "first_print_share": 0.0717,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31293",
+   "instrument": "OCEAN-USD.CC",
+   "window_start": "2025-03-13",
+   "window_end": "2026-11-24",
+   "replay_on": "2026-11-24",
+   "counts": {
+    "PRE_LEDGER": 579,
+    "FIRST_PRINT": 43
+   },
+   "first_print_share": 0.0691,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31312",
+   "instrument": "GLTR.US",
+   "window_start": "2023-02-23",
+   "window_end": "2026-11-25",
+   "replay_on": "2026-11-25",
+   "counts": {
+    "PRE_LEDGER": 912,
+    "LOST_BY_CORRECTED": 22,
+    "RESTATED_LOST": 22,
+    "FIRST_PRINT": 10
+   },
+   "first_print_share": 0.0106,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31337",
+   "instrument": "AMD.US",
+   "window_start": "2017-12-05",
+   "window_end": "2026-11-25",
+   "replay_on": "2026-11-25",
+   "counts": {
+    "PRE_LEDGER": 2224,
+    "LOST_BY_CORRECTED": 32,
+    "RESTATED_LOST": 32
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31405",
+   "instrument": "CSCO.US",
+   "window_start": "2025-07-02 19:30",
+   "window_end": "2026-11-25 20:30",
+   "replay_on": "2026-11-25 20:30",
+   "counts": {
+    "PRE_LEDGER": 2522,
+    "FIRST_PRINT": 255
+   },
+   "first_print_share": 0.0918,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31439",
+   "instrument": "GLTR.US",
+   "window_start": "2023-02-23",
+   "window_end": "2026-11-25",
+   "replay_on": "2026-11-25",
+   "counts": {
+    "PRE_LEDGER": 912,
+    "LOST_BY_CORRECTED": 22,
+    "RESTATED_LOST": 22,
+    "FIRST_PRINT": 10
+   },
+   "first_print_share": 0.0106,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31446",
+   "instrument": "AUDCAD.FOREX",
+   "window_start": "2025-06-17 12:00",
+   "window_end": "2026-11-25 21:00",
+   "replay_on": "2026-11-25 21:00",
+   "counts": {
+    "PRE_LEDGER": 8194,
+    "LOST_BY_CORRECTED": 722,
+    "RESTATED_LOST": 722
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31455",
+   "instrument": "API3-USD.CC",
+   "window_start": "2025-08-04",
+   "window_end": "2026-11-25",
+   "replay_on": "2026-11-25",
+   "counts": {
+    "PRE_LEDGER": 435,
+    "FIRST_PRINT": 44
+   },
+   "first_print_share": 0.0919,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31481",
+   "instrument": "CHFNOK.FOREX",
+   "window_start": "2025-06-17 20:00",
+   "window_end": "2026-11-25 21:00",
+   "replay_on": "2026-11-25 21:00",
+   "counts": {
+    "PRE_LEDGER": 8112,
+    "LOST_BY_CORRECTED": 725,
+    "RESTATED_LOST": 725
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31500",
+   "instrument": "JPYMXN.FOREX",
+   "window_start": "2018-03-07",
+   "window_end": "2026-11-25",
+   "replay_on": "2026-11-25",
+   "counts": {
+    "PRE_LEDGER": 2318,
+    "LOST_BY_CORRECTED": 36,
+    "RESTATED_LOST": 36
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31536",
+   "instrument": "SGDCAD.FOREX",
+   "window_start": "2018-02-20",
+   "window_end": "2026-11-25",
+   "replay_on": "2026-11-25",
+   "counts": {
+    "PRE_LEDGER": 2315,
+    "LOST_BY_CORRECTED": 38,
+    "RESTATED_LOST": 38
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31561",
+   "instrument": "207940.KO",
+   "window_start": "2024-08-09",
+   "window_end": "2026-11-25",
+   "replay_on": "2026-11-25",
+   "counts": {
+    "PRE_LEDGER": 508,
+    "LOST_BY_BACK_ADJUSTED": 8,
+    "RESTATED_LOST": 8,
+    "FIRST_PRINT": 23
+   },
+   "first_print_share": 0.0427,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31573",
+   "instrument": "ANKR-USD.CC",
+   "window_start": "2025-02-16 15:00",
+   "window_end": "2026-11-26 15:00",
+   "replay_on": "2026-11-26 15:00",
+   "counts": {
+    "PRE_LEDGER": 14505,
+    "LOST_BY_BACK_ADJUSTED": 696,
+    "RESTATED_LOST": 784,
+    "SEEN_LATE": 264,
+    "LOST_BY_CORRECTED": 88
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31601",
+   "instrument": "UMMA.US",
+   "window_start": "2025-11-12 20:30",
+   "window_end": "2026-11-25 20:30",
+   "replay_on": "2026-11-25 20:30",
+   "counts": {
+    "PRE_LEDGER": 1806,
+    "FIRST_PRINT": 255
+   },
+   "first_print_share": 0.1237,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31614",
+   "instrument": "MANA-USD.CC",
+   "window_start": "2025-05-22 07:00",
+   "window_end": "2026-11-26 07:00",
+   "replay_on": "2026-11-26 07:00",
+   "counts": {
+    "PRE_LEDGER": 12233,
+    "LOST_BY_BACK_ADJUSTED": 816,
+    "RESTATED_LOST": 968,
+    "SEEN_LATE": 72,
+    "LOST_BY_CORRECTED": 152
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31648",
+   "instrument": "NOKUSD.FOREX",
+   "window_start": "2018-03-05",
+   "window_end": "2026-11-26",
+   "replay_on": "2026-11-26",
+   "counts": {
+    "PRE_LEDGER": 2321,
+    "LOST_BY_CORRECTED": 36,
+    "RESTATED_LOST": 36
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31727",
+   "instrument": "BNT-USD.CC",
+   "window_start": "2025-04-07 15:00",
+   "window_end": "2026-11-27 07:00",
+   "replay_on": "2026-11-27 07:00",
+   "counts": {
+    "PRE_LEDGER": 13305,
+    "LOST_BY_BACK_ADJUSTED": 696,
+    "RESTATED_LOST": 696,
+    "SEEN_LATE": 288,
+    "FIRST_PRINT": 80
+   },
+   "first_print_share": 0.0056,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31731",
+   "instrument": "DASH.US",
+   "window_start": "2025-06-23 14:30",
+   "window_end": "2026-11-25 21:00",
+   "replay_on": "2026-11-25 21:00",
+   "counts": {
+    "PRE_LEDGER": 2579,
+    "FIRST_PRINT": 240,
+    "SEEN_LATE": 16
+   },
+   "first_print_share": 0.0847,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31770",
+   "instrument": "XIACY.US",
+   "window_start": "2025-10-03 19:30",
+   "window_end": "2026-11-25 20:30",
+   "replay_on": "2026-11-25 20:30",
+   "counts": {
+    "PRE_LEDGER": 1856,
+    "LOST_BY_CORRECTED": 102,
+    "RESTATED_LOST": 102,
+    "FIRST_PRINT": 101,
+    "SEEN_LATE": 48
+   },
+   "first_print_share": 0.0479,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31802",
+   "instrument": "QNT-USD.CC",
+   "window_start": "2025-01-06",
+   "window_end": "2026-11-26",
+   "replay_on": "2026-11-26",
+   "counts": {
+    "PRE_LEDGER": 645,
+    "FIRST_PRINT": 45
+   },
+   "first_print_share": 0.0652,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31819",
+   "instrument": "SEKZAR.FOREX",
+   "window_start": "2025-06-18 20:00",
+   "window_end": "2026-11-26 21:00",
+   "replay_on": "2026-11-26 21:00",
+   "counts": {
+    "PRE_LEDGER": 7934,
+    "LOST_BY_CORRECTED": 719,
+    "RESTATED_LOST": 719,
+    "SEEN_LATE": 45
+   },
+   "first_print_share": 0.0,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31831",
+   "instrument": "BAR.US",
+   "window_start": "2024-11-15",
+   "window_end": "2026-11-27",
+   "replay_on": "2026-11-27",
+   "counts": {
+    "PRE_LEDGER": 476,
+    "FIRST_PRINT": 33
+   },
+   "first_print_share": 0.0648,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-31880",
+   "instrument": "QNT-USD.CC",
+   "window_start": "2025-01-07",
+   "window_end": "2026-11-27",
+   "replay_on": "2026-11-27",
+   "counts": {
+    "PRE_LEDGER": 644,
+    "FIRST_PRINT": 46
+   },
+   "first_print_share": 0.0667,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-32017",
+   "instrument": "XDC-USD.CC",
+   "window_start": "2024-12-08",
+   "window_end": "2026-11-27",
+   "replay_on": "2026-11-27",
+   "counts": {
+    "PRE_LEDGER": 674,
+    "FIRST_PRINT": 46
+   },
+   "first_print_share": 0.0639,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-32019",
+   "instrument": "XDC-USD.CC",
+   "window_start": "2024-12-08",
+   "window_end": "2026-11-27",
+   "replay_on": "2026-11-27",
+   "counts": {
+    "PRE_LEDGER": 674,
+    "FIRST_PRINT": 46
+   },
+   "first_print_share": 0.0639,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-32031",
+   "instrument": "BYDDY.US",
+   "window_start": "2025-09-11 19:30",
+   "window_end": "2026-11-27 17:30",
+   "replay_on": "2026-11-27 17:30",
+   "counts": {
+    "PRE_LEDGER": 2023,
+    "FIRST_PRINT": 249,
+    "SEEN_LATE": 8
+   },
+   "first_print_share": 0.1092,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-32041",
+   "instrument": "FRCOY.US",
+   "window_start": "2025-09-11 19:30",
+   "window_end": "2026-11-27 17:30",
+   "replay_on": "2026-11-27 17:30",
+   "counts": {
+    "PRE_LEDGER": 1660,
+    "FIRST_PRINT": 213,
+    "SEEN_LATE": 24
+   },
+   "first_print_share": 0.1123,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-32044",
+   "instrument": "HNNMY.US",
+   "window_start": "2023-10-16 16:25",
+   "window_end": "2026-11-27 16:55",
+   "replay_on": "2026-11-27 16:55",
+   "counts": {
+    "PRE_LEDGER": 3372,
+    "LOST_BY_BACK_ADJUSTED": 113,
+    "RESTATED_LOST": 120,
+    "SEEN_LATE": 11,
+    "LOST_BY_CORRECTED": 7,
+    "FIRST_PRINT": 5
+   },
+   "first_print_share": 0.0014,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-32056",
+   "instrument": "SGDJPY.FOREX",
+   "window_start": "2025-06-18 20:00",
+   "window_end": "2026-11-27 21:00",
+   "replay_on": "2026-11-27 21:00",
+   "counts": {
+    "PRE_LEDGER": 8088,
+    "LOST_BY_CORRECTED": 728,
+    "RESTATED_LOST": 728,
+    "SEEN_LATE": 45,
+    "FIRST_PRINT": 22
+   },
+   "first_print_share": 0.0025,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-32090",
+   "instrument": "CHGCY.US",
+   "window_start": "2025-05-07 17:30",
+   "window_end": "2026-11-27 16:30",
+   "replay_on": "2026-11-27 16:30",
+   "counts": {
+    "PRE_LEDGER": 2111,
+    "LOST_BY_CORRECTED": 200,
+    "RESTATED_LOST": 200,
+    "SEEN_LATE": 14,
+    "FIRST_PRINT": 3
+   },
+   "first_print_share": 0.0013,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-32122",
+   "instrument": "UCBJY.US",
+   "window_start": "2025-05-29 14:30",
+   "window_end": "2026-11-27 16:30",
+   "replay_on": "2026-11-27 16:30",
+   "counts": {
+    "PRE_LEDGER": 1837,
+    "LOST_BY_CORRECTED": 166,
+    "RESTATED_LOST": 166,
+    "SEEN_LATE": 29,
+    "FIRST_PRINT": 2
+   },
+   "first_print_share": 0.001,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-32126",
+   "instrument": "UCBJY.US",
+   "window_start": "2025-05-29 14:30",
+   "window_end": "2026-11-27 16:30",
+   "replay_on": "2026-11-27 16:30",
+   "counts": {
+    "PRE_LEDGER": 1837,
+    "LOST_BY_CORRECTED": 166,
+    "RESTATED_LOST": 166,
+    "SEEN_LATE": 29,
+    "FIRST_PRINT": 2
+   },
+   "first_print_share": 0.001,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-32132",
+   "instrument": "DOGE-USD.CC",
+   "window_start": "2025-02-02 19:00",
+   "window_end": "2026-11-29 07:00",
+   "replay_on": "2026-11-29 07:00",
+   "counts": {
+    "PRE_LEDGER": 14837,
+    "LOST_BY_BACK_ADJUSTED": 888,
+    "RESTATED_LOST": 1104,
+    "LOST_BY_CORRECTED": 216,
+    "FIRST_PRINT": 8
+   },
+   "first_print_share": 0.0005,
+   "complete": false
+  },
+  {
+   "strategy_id": "S-BG-32160",
+   "instrument": "DASH-USD.CC",
+   "window_start": "2023-11-25",
+   "window_end": "2026-11-28",
+   "replay_on": "2026-11-28",
+   "counts": {
+    "PRE_LEDGER": 1053,
+    "FIRST_PRINT": 47
+   },
+   "first_print_share": 0.0427,
+   "complete": false
+  }
+ ]
+}

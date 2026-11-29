@@ -76,12 +76,51 @@ def _cache_file(cache: Path, inst: str, start: str):
     return None
 
 
-def classify(dates, ledger) -> collections.Counter:
+def _arrival(d: str, ledger):
+    """(row index, observed date) of the first ledger row whose span holds date `d`."""
+    for i, r in enumerate(ledger):
+        if str(r.get("first") or "")[:10] <= d <= str(r.get("last") or "")[:10]:
+            return i, str(r.get("observed_at") or r.get("fetched_on") or "")[:10]
+    return None, None
+
+
+def classify(dates, ledger, lag_days=None) -> collections.Counter:
+    """`lag_days` (run 2, 2026-11-29, a correction of run 1 found by reading its two "complete"
+    rows, VIPS.US windows from 2023): a bar is a candidate first print only if the ledger FIRST
+    saw it within `lag_days` calendar days of its own date. Run 1 counted any bar that reached
+    the ledger after its first row, so a backfilled file's old bars read FIRST_PRINT although we
+    saw them years after they were published. Such a bar is SEEN_LATE. None keeps run 1's rule."""
+    import datetime as _d
     c = collections.Counter()
     if not ledger:
         c["NO_LEDGER"] += len(dates)
         return c
     first_last = str(ledger[0].get("last") or "")
+    if lag_days is not None:
+        for d in dates:
+            dd = d[:10]
+            i, seen = _arrival(dd, ledger)
+            if i is None or not seen:
+                c["SEEN_LATE"] += 1
+                continue
+            lag = (_d.date.fromisoformat(seen) - _d.date.fromisoformat(dd)).days
+            if lag > lag_days:
+                c["PRE_LEDGER" if i == 0 else "SEEN_LATE"] += 1
+                continue
+            y = dd[:4]
+            hit = lost = False
+            for r in ledger[i + 1:]:
+                ch = r.get("change") or {}
+                if ch.get("kind") not in RESTATING:
+                    continue
+                if ch.get("kind") == "RESPANNED" or y in (ch.get("changed_years") or []):
+                    hit = True
+                    if y not in set((r.get("kept") or {}).get("years") or []):
+                        lost = True
+                        c["LOST_BY_" + ch.get("kind")] += 1
+                        break
+            c["RESTATED_LOST" if lost else ("RESTATED_KEPT" if hit else "FIRST_PRINT")] += 1
+        return c
     # each year's restating rows, in order, with whether they kept the year
     restated = collections.defaultdict(list)
     for r in ledger[1:]:
@@ -113,6 +152,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--live-root", required=True)
     ap.add_argument("--json")
+    ap.add_argument("--lag-days", type=int, default=None,
+                    help="run 2: a first print must be first seen within this many days of its date")
     a = ap.parse_args(argv)
     root = Path(a.live_root)
     cache = root / "data" / "cache"
@@ -127,16 +168,16 @@ def main(argv=None) -> int:
             with p.open(encoding="utf-8") as fh:
                 next(fh, None)
                 dates = [ln.split(",", 1)[0] for ln in fh if ln[:len(ws)] >= ws and ln[:len(we)] <= we]
-            c = classify(dates, _rows(cache / "vintages" / (p.stem + ".jsonl")))
-        n = sum(c.values()) or 1
+            c = classify(dates, _rows(cache / "vintages" / (p.stem + ".jsonl")), a.lag_days)
+        n = sum(v for k, v in c.items() if not k.startswith("LOST_BY_")) or 1
         per.append({"strategy_id": r["strategy_id"], "instrument": inst, "window_start": ws,
                     "window_end": we, "replay_on": r.get("replay_on"), "counts": dict(c),
                     "first_print_share": round(c["FIRST_PRINT"] / n, 4),
-                    "complete": c["FIRST_PRINT"] + c["RESTATED_KEPT"] == sum(c.values())})
+                    "complete": c["FIRST_PRINT"] + c["RESTATED_KEPT"] == n})
         total.update(c)
-    nb = sum(total.values()) or 1
-    out = {"rows": len(per), "bars": dict(total),
-           "share": {k: round(v / nb, 4) for k, v in total.items()},
+    nb = sum(v for k, v in total.items() if not k.startswith("LOST_BY_")) or 1
+    out = {"rows": len(per), "lag_days": a.lag_days, "bars": dict(total),
+           "share": {k: round(v / nb, 4) for k, v in total.items() if not k.startswith("LOST_BY_")},
            "rows_complete": sum(1 for p in per if p["complete"]),
            "rows_any_first_print": sum(1 for p in per if p["counts"].get("FIRST_PRINT")),
            "per_row": per}
