@@ -2648,6 +2648,9 @@ FAULT_CLASS: Dict[str, str] = {
     # live fills measured against their quote in memory never reach the
     # execution record E2-4 reads
     "CL-992": "K16",
+    # the benchmark's own K03 detection regressed between two runs 56 days
+    # apart
+    "CL-993": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
