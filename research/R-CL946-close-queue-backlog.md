@@ -1089,6 +1089,46 @@ print('gates seen both ways',ng,'waited rate',round(tw/wa,3),tw,'/',wa,'no-wait 
   - **Whether that reading is inside 990 or an amendment of it is the ruling question G2 already carries,** and step 3
     must ask it as one.
 
+## 21. Step 1, part J (cycle 3) — G3a' broken alone on the stores (raised in step 2)
+
+**Four-step: step 1 of 4 (cycle 3), part J.** Section 20 raised G3a' after step 1 had closed. By the ruled method,
+an option raised later is broken on the stores in its own step-1 commit before step 3. Read-only, 2026-11-29.
+Source: `data/governance/gate_verdicts.jsonl`, rows `on` 11-21 to 11-29, grouped by gate and closure digest in
+record order.
+
+**G3a': re-run once at the head a TIMEOUT whose inputs have a same-day GREEN, before attributing it.**
+- **What a re-run would see (derived from data).**
+  - After a TIMEOUT, the next run on the same inputs, from any source, was TIMEOUT 403 times, GREEN 41 and RED 4
+    (n 448). The same day only: TIMEOUT 181, GREEN 23, RED 2.
+  - **So a TIMEOUT on these gates is mostly persistent.** About 9 in 10 re-runs time out again.
+  - On the trigger subset (a GREEN earlier the same day on the same inputs), the next run was GREEN 7 times and
+    TIMEOUT 13 times (n 20).
+- **Reach.** Of 193 close head-side TIMEOUT rows, 5 (8.2 h) had a GREEN earlier the same day on the same inputs.
+  Attribution spent 114.3 h on gates with a same-day close head TIMEOUT. The trigger covers almost none of it.
+- **Broken on materiality.** At most 5 head TIMEOUTs in 9 days qualify, and about 7 in 20 of those would pass a
+  re-run. Each re-run costs a full timeout (900 s to 13,000 s).
+- **Dropping the same-day-GREEN trigger does not save it.** A re-run of every head TIMEOUT passes about 9% of the
+  time, at the cost of one more full timeout each. That adds gate-hours to an oversubscribed pool and removes little
+  attribution.
+- **G3a' is dropped.**
+
+**What this changes in section 20's reading.**
+- Section 19's 204 "inputs that went GREEN elsewhere" rows are real: the code did not decide those timeouts. But the
+  GREEN was mostly on another day or another run. **On a given day the same inputs mostly time out again.**
+- The SAP HANA reading (timeouts are mostly flakes) does not transfer to the per-day picture here. Our timeouts are
+  mostly persistent at the current budgets and load. This is the scope limit section 20 named: "No source measures our
+  case".
+- **So the material lever on timeouts is the budgets and the standing timeouts themselves, not re-running them.**
+  - CL-990 (F118): 132.4 h on five budgeted gates.
+  - The default-budget gates that never finish (section 19 (b), 75.0 h): the standing-reds route.
+  - Both are routings and ruling questions for step 3, not CL-946 builds.
+
+**Options into step 3:**
+- G1-green (attribution reads a same-day GREEN by closure key; ceiling 50.1 h over 9 days).
+- G1-red (a ruling question; 8.9 h).
+- G2 (a ruling question: does 990 apply to a TIMEOUT).
+- The two timeout routings (CL-990; the standing default-budget timeouts).
+
 ## Sources
 
 | Grade | Source | Used for |
