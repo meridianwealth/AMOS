@@ -58,10 +58,51 @@ def test_the_count_and_the_planned_bars_are_populated_from_the_callers_figures()
     assert "nominal" in row["k_eff_at_registration"]["basis"]
 
 
-def test_the_two_nulls_are_opposite_kinds():
+def test_the_power_null_permits_a_claim():
+    """Replaces test_the_two_nulls_are_opposite_kinds (F243 / CL-910): the
+    threshold is no longer null since R-CL99-3 was RULED (ledger 5ab8e3db);
+    the power's null is unchanged while R-CL99-1 is open."""
     row = _row()
     assert row["detection_power"]["null_kind"] == hr.NullKind.PERMITS_A_CLAIM.value
-    assert row["deflated_threshold"]["null_kind"] == hr.NullKind.BLOCKS_A_CLAIM.value
+
+
+# ---- F243 / CL-910: R-CL99-3 RULED, "yes for cl99-3" (ledger 5ab8e3db) ------
+def test_the_threshold_box_records_the_ruled_level_with_the_count():
+    from adaptive_apex.research.hansen_spa import KC4_SIGNIFICANCE_LEVEL
+    row = _row(pool_trials_before=7188)
+    t = row["deflated_threshold"]
+    assert t["state"] == "POPULATED"
+    assert t["value"] == KC4_SIGNIFICANCE_LEVEL == 0.05
+    assert t["ruled"] is True and t["applied"] is False
+    assert t["count_at_registration"] == 7188
+    assert "R-KILL-1" in t["basis"] and "RULED, not applied" in t["basis"]
+    assert row["version"] == 2
+
+
+def test_the_count_implied_z_is_fix4s_two_sided_bonferroni_at_the_count():
+    from adaptive_apex.research.detectability import two_sided_bonferroni_t
+    for k, z in ((7188, 4.50), (237064, 5.19)):     # R-CL910 section 3b's figures
+        row = _row(pool_trials_before=k)
+        c = row["count_implied_z"]
+        assert c["value"] == pytest.approx(two_sided_bonferroni_t(k))
+        assert round(c["value"], 2) == z
+        assert c["hypotheses"] == k and c["decides"] is False
+        assert "deflation that count implies" in c["basis"]
+
+
+def test_a_larger_count_implies_a_stricter_z_and_the_level_does_not_move():
+    small, large = _row(pool_trials_before=10), _row(pool_trials_before=100000)
+    assert large["count_implied_z"]["value"] > small["count_implied_z"]["value"]
+    assert large["deflated_threshold"]["value"] == small["deflated_threshold"]["value"]
+
+
+def test_the_first_batch_reads_its_count_as_one_hypothesis_and_says_so():
+    row = _row(pool_trials_before=0)
+    c = row["count_implied_z"]
+    assert c["hypotheses"] == 1
+    assert c["value"] == pytest.approx(1.959963984540054)
+    assert "read as one hypothesis" in c["basis"]
+    assert "read as one hypothesis" not in _row(pool_trials_before=5)["count_implied_z"]["basis"]
 
 
 def test_no_power_reads_unmeasured_and_never_confirmatory():

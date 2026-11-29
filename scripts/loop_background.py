@@ -2222,10 +2222,22 @@ def _registration_record(batch_id, run_on, family, inst_key, interval,
     the cell's DATA date. `registered_day` is the run's own day, threaded from
     the loop's edge (CL-916). A caller that has none (a re-judge, a planted
     world) leaves it None, and the row says the day was not given.
+
+    F243 / CL-910, R-CL99-2 RULED (ledger 7ac0670a), 2c as the ruled note
+    words it ("The row carries `stamp()`: `t`, `run_id`, `seq`"): the armed
+    run record's own stamp (`research/loop_record.py`, the estate's one clock
+    owner; no second clock read here). It writes no journal row, so the seam
+    stays no judgement of its own; the seq it takes is one the journal never
+    shows, and a reader orders by seq, never by contiguity. Unarmed, the stamp
+    is None and the row says so. The SESOI inputs (R-CL99-1) are not supplied
+    here: a creation batch belongs to no book, so the framework gives it no
+    deployed size, and the row names that input as missing.
     """
     try:
         from adaptive_apex.research import family_mechanism as _fm
         from adaptive_apex.research import registration_record as _rr
+        _rec = _record()
+        _stamp = (_rec.stamp() if _rec is not None and _rec.armed else None)
         cut = boundary_for_dated([(d, 0.0) for d in window_dates]).index
         try:
             mech, mech_version = _fm.mechanism_of(family)
@@ -2240,7 +2252,7 @@ def _registration_record(batch_id, run_on, family, inst_key, interval,
             bars_per_year=int(bars_per_year),
             pool_trials_before=int(pool_trials_before),
             mechanism=mech, mechanism_version=mech_version,
-            mechanism_note=mech_note)
+            mechanism_note=mech_note, stamp=_stamp)
         _rr.append(_rr.beside_pool(POOL), row)
         return row
     except Exception as exc:                            # noqa: BLE001

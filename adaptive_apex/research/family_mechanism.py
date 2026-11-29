@@ -138,6 +138,107 @@ FAMILY_MECHANISM = {
 }
 
 
+#: F243 / CL-910, R-CL99-2 RULED by Hussain, "recommendation taken" (ledger note
+#: 7ac0670a under addendum 1424), 2d: each family's ruling date AS DATA, beside
+#: its mechanism. The date and commit are those of the FIRST commit of this file
+#: whose FAMILY_MECHANISM holds the key, **derived from data** (git); they lived
+#: only in comments before. A self-recorded clock: git's committer date, which no
+#: third party attests (RFC 3161), so a reader must not take it for one.
+#: `tests/test_cl910_ex_post_mark.py` re-derives every entry from git and fails
+#: on any drift, so no date here is typed by hand alone.
+RULED_ON = {
+    **{k: ("d580002e", "2026-09-03T20:00:12+01:00") for k in (
+        "trend", "breakout", "ma_cross", "ma_crossover", "faber_sma", "macd",
+        "hull_ma", "bollinger_squeeze", "log_corridor", "dead_cat",
+        "short_term_reversal", "seasonality", "value", "low_volatility",
+        "martingale_dca", "divergence", "buy_and_hold")},
+    "cs_momentum": ("045b74be", "2026-09-09T12:03:56+01:00"),
+    "stoch_rsi": ("e23404c2", "2026-10-17T15:05:03+01:00"),
+    "vcp": ("e23404c2", "2026-10-17T15:05:03+01:00"),
+    **{k: ("5a18e791", "2026-10-17T15:19:50+01:00") for k in (
+        "ts_momentum", "stretch_reversion", "rsi_reversion", "vrp_timing",
+        "aux_trend", "lead_lag", "aux_extreme", "volume_spike",
+        "low_vol_rank")},
+    "rsi2_trend": ("0e1ead1f", "2026-11-02T12:33:50Z"),
+    "intraday_momentum": ("5b472392", "2026-11-03T20:20:02Z"),
+    **{k: ("cee38277", "2026-11-06T18:19:46Z") for k in (
+        "opex_week", "nr7_close", "abnormal_drop")},
+    "abnormal_fall_fx": ("111def18", "2026-11-18T15:33:37Z"),
+    "abnormal_rise_fx": ("016c6e5f", "2026-11-20T11:54:35Z"),
+    "abnormal_day_momentum": ("016c6e5f", "2026-11-20T11:54:35Z"),
+}
+
+#: R-CL99-2's three marks, in the ruling's words: recorded first, recorded
+#: after, or cannot be dated. CANNOT_BE_DATED is its own mark, READ AS NOT
+#: RECORDED FIRST, and refuses nothing (the ruling; research/R-CL910-fresh-step4.md
+#: section 7). No mark here gates anything.
+RECORDED_FIRST = "RECORDED_FIRST"
+RECORDED_AFTER = "RECORDED_AFTER"
+CANNOT_BE_DATED = "CANNOT_BE_DATED"
+
+#: 2e: the past, marked ONCE from the record. **Derived from data:**
+#: artifacts/cl910_options/step1_run1.json (blob f929e6b3, committed at
+#: d275dcca by session A15, measured 2026-11-20), whose `A_dating.per_family`
+#: compares each family's ruling commit with its first trial on the progress
+#: ledger's wall clock (`t`, minted from 2026-10-13T00:50:31Z, line 278,023),
+#: the pool's `date` and the prediction ledger's `run_on`. A family with no
+#: trial on any store at that measurement was ruled before any trial, so it is
+#: RECORDED_FIRST. A family whose first trial and ruling both predate the clock
+#: cannot be dated by anything the stores hold.
+DATING_TABLE_MEASURED_ON = "2026-11-20"
+DATING_TABLE_SOURCE = "artifacts/cl910_options/step1_run1.json@blob:f929e6b3"
+DATING_TABLE = {
+    # ruled before the first trial, by the wall clock (5)
+    **{k: (RECORDED_FIRST, "ruled before its first trial, by the wall clock")
+       for k in ("abnormal_drop", "abnormal_fall_fx", "aux_extreme",
+                 "opex_week", "rsi2_trend")},
+    # no trial on any store when measured, ruled before that day (6)
+    **{k: (RECORDED_FIRST, "no trial on any store on 2026-11-20, ruled before it")
+       for k in ("aux_trend", "cs_momentum", "intraday_momentum",
+                 "low_volatility", "nr7_close", "vrp_timing")},
+    # ruled after the first trial, by the wall clock (3)
+    **{k: (RECORDED_AFTER, "ruled after its first trial, by the wall clock")
+       for k in ("lead_lag", "low_vol_rank", "volume_spike")},
+    # ruled after: the trial predates the ruling, the ruling postdates the clock (5)
+    **{k: (RECORDED_AFTER, "first trial on the record before the ruling commit")
+       for k in ("rsi_reversion", "stoch_rsi", "stretch_reversion",
+                 "ts_momentum", "vcp")},
+    # first trial and ruling both before the clock, or no progress row (16)
+    **{k: (CANNOT_BE_DATED, "first trial and ruling both predate the store's "
+                            "wall clock (2026-10-13)")
+       for k in ("bollinger_squeeze", "breakout", "dead_cat", "divergence",
+                 "faber_sma", "hull_ma", "log_corridor", "ma_cross",
+                 "ma_crossover", "macd", "martingale_dca", "seasonality",
+                 "short_term_reversal", "trend", "value")},
+    "buy_and_hold": (CANNOT_BE_DATED, "on the pool and predictions only, no "
+                                      "progress row: no clock dates its first trial"),
+}
+
+
+def ex_post_mark(family: str) -> dict:
+    """R-CL99-2's mark for one family: what it is, why, and on what record.
+
+    A family absent from the dated table (ruled after it was measured, or never
+    ruled) reads CANNOT_BE_DATED with the reason, never a guess: nothing here
+    can see whether it was tried before its ruling. Gates nothing."""
+    entry = DATING_TABLE.get(family)
+    ruled = RULED_ON.get(family)
+    base = {"ruled_commit": ruled[0] if ruled else None,
+            "ruled_at": ruled[1] if ruled else None,
+            "read_as_recorded_first": False, "gates": False,
+            "source": DATING_TABLE_SOURCE,
+            "clock_basis": ("self-recorded clocks only (git's committer date, "
+                            "the run's stamp); no third party attests either")}
+    if entry is None:
+        why = ("no mechanism ruled" if ruled is None else
+               f"ruled after the dated table of {DATING_TABLE_MEASURED_ON}; "
+               "the table is re-measured to date it")
+        return {**base, "mark": CANNOT_BE_DATED, "why": why}
+    mark, why = entry
+    return {**base, "mark": mark, "why": why,
+            "read_as_recorded_first": mark == RECORDED_FIRST}
+
+
 class MechanismMisuse(Exception):
     pass
 
