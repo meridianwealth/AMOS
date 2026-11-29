@@ -3266,6 +3266,13 @@ CL_DISPOSITION: dict = {
     # F74 (session A6, 2026-11-29, ledger addendum 1439; vault c9eeee5a): the close refuses a hand whose fold left a
     # register item OPEN with no open carrier, naming the item and its two exits (CL-961). Build e99effff
     "961": FOLDED_DONE,
+    # F14 (2026-11-29, A11, ledger addenda 1430 and 1440; vault e5175bd7): an EODHD 15m cache with no clock-cut
+    # mark is a cache miss, re-fetched and cut (CL-963, 00931386); a weekend-stamped FX return is folded into the
+    # next weekday before a return join (CL-966, 1e488098); the FX candle reader reports the store's age (CL-967,
+    # f08f2d02)
+    "963": FOLDED_DONE,
+    "966": FOLDED_DONE,
+    "967": FOLDED_DONE,
 }
 
 

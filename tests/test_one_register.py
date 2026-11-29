@@ -1476,8 +1476,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "95049e8292945750d738206214706850a1c6ca2d"~~   # its pin, struck 2026-11-29 by the F01 / CL-977 fold below
 #: ~~UNFOLDED_CL_BASELINE = 117~~   # struck 2026-11-29 by the F74 / CL-961 fold below; was: 2026-11-29 by the F01 / CL-977 and CL-988 fold (A2, ledger addendum 1435; left since the pin 95049e8: CL-977, and CL-988 both arrived and left; arrived: CL-986, CL-987, CL-989, CL-990) MEASURED with tools/ratchet_pin.py at vault ee7284e
 #: ~~UNFOLDED_CL_VAULT = "ee7284ebb3a93987df1aa2746b2c0c64042f86cd"~~   # its pin, struck 2026-11-29 by the F74 / CL-961 fold below
-UNFOLDED_CL_BASELINE = 116   # 2026-11-29 by the F74 / CL-961 fold (A6, ledger addendum 1439; left since the pin ee7284e: CL-961; arrived: none) MEASURED with tools/ratchet_pin.py at vault c9eeee5
-UNFOLDED_CL_VAULT = "c9eeee5ade111f9d8d0deae94d262a4f3c866f2e"
+#: ~~UNFOLDED_CL_BASELINE = 116~~   # struck 2026-11-29 by the F14 / CL-963, CL-966 and CL-967 fold below; was: 2026-11-29 by the F74 / CL-961 fold (A6, ledger addendum 1439; left since the pin ee7284e: CL-961; arrived: none) MEASURED with tools/ratchet_pin.py at vault c9eeee5
+#: ~~UNFOLDED_CL_VAULT = "c9eeee5ade111f9d8d0deae94d262a4f3c866f2e"~~   # its pin, struck 2026-11-29 by the F14 fold below
+UNFOLDED_CL_BASELINE = 113   # 2026-11-29 by the F14 / CL-963, CL-966 and CL-967 fold (A11, ledger addenda 1430 and 1440; left since the pin c9eeee5: CL-963, CL-966, CL-967; arrived: none) MEASURED with tools/ratchet_pin.py at vault e5175bd
+UNFOLDED_CL_VAULT = "e5175bd731feeee4d456c0dbf6f8fd730848cfe6"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2853,6 +2855,9 @@ FOLDED_CL_IDS = frozenset({
     "941",    # FOLDED_DONE - a junk leading bar neutralised in place, PROVISIONAL (F03, e8931db2)
     "948",    # FOLDED_DONE - a junk leading block neutralised in place, PROVISIONAL (F03, e8931db2)
     "814",    # FOLDED_DONE - the T2 gate reads (h) and (i); the counted re-check ran (F03, 8988307f)
+    "963",    # FOLDED_DONE - an uncut 15m cache is a cache miss, re-fetched and cut (F14, 00931386, addendum 1430)
+    "966",    # FOLDED_DONE - a weekend FX return folded into the next weekday before a join (F14, 1e488098, addendum 1430)
+    "967",    # FOLDED_DONE - the FX candle reader reports the store's age (F14, f08f2d02, addendum 1440)
     "970",    # FOLDED_DONE - the report says what the data gate refuses (F03, 0b14549d)
     "977",    # FOLDED_DONE - a relook runs no replay and carries the first look's recorded figures (F01, 2e846532)
     "988",    # FOLDED_DONE - the replay ledger index counts a look once (F01, 2e846532)
