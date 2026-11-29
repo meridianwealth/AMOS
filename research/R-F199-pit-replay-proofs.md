@@ -1689,3 +1689,64 @@ none; the extraction rules MOVED into the reader so there is one copy.
 its sources. They DISAGREE on scope (the vault names selection; the code's docstring claimed
 enforcement); the build takes the research's fuller reading and keeps the selection half. History
 has 0 CHANGED spans, so the open-failure case rests on the plant alone, stated as the limit.
+
+## Part 7 — CL-972, the strict as-of leg: route and measurement (written 2026-11-29, session A1)
+
+**The ruling, quoted.** Ledger note 905f4bc5, decision 3, taken as recommended (*"yes for items
+12"*): *"A strict as-of leg for the PIT replay. Recommend yes, record-only. The replay is live
+(67 rows) but reads today's series, so the verdict-change share cannot be measured. (S1-2)"*.
+
+### Route (R4)
+
+Step 1 (our own data): `data/trials/pit_replays.jsonl`, 201 rows on 2026-11-29. Step 2 (the
+docstring): `pit_replay.replay_judged` replays *"exactly the holdout it just read"*, in the
+judge's own act (`scripts/loop_background.py`, the CL-721 call): the replay already reads the
+bars the judge read, so "as-of the judging" is met by construction for every new row. Step 3 (the
+provenance and its scope): the question the ruling serves is LF01.10
+(`governance/question_register/families/LF01.json`): *"rerun with strictly as-of data (delisted
+names included, prices as first published, corporate actions applied only from their effective
+date). How much of the result survives?"* That is as-of EACH BAR, prices as first published, not
+as-of the judging. Live-review's B4 sample (`answers/r20261118-9af1181-run5.jsonl`,
+B4-asof-verdict-share) used "restated after judging" as a proxy because, in its own words,
+*"Restatement size is UNKNOWN: ledgers keep digests only"*. Step 5 (the store of what
+happened): the vintage ledger, `data/cache/vintages/<stem>.jsonl`, one row per publish, since
+about 2026-10-14, digests and year blocks only; `series/kept_blocks.py` (R-F14L-1, 3096c90a)
+keeps replaced year blocks from now on, but the running release 9af1181e predates it and no
+`kept/` folder exists in the live cache. The daily files hold the vendor's `adjusted_close`, so
+every dividend back-adjusts the whole history (`BACK_ADJUSTED`, 505 of the first 400 daily
+ledgers' rows).
+
+### Measured on our stores (step 10)
+
+`research/measure_cl972_first_print_coverage.py --live-root` the live tree, record
+`artifacts/cl972_first_print_coverage/run1.json`, every replay row's window classified bar by
+bar against its cache file's ledger (year grain, erring toward RESTATED):
+
+| Class | Bars | Share |
+|---|---|---|
+| PRE_LEDGER: already in the file at the ledger's first row; first print never recorded | 529,419 | 91.4% |
+| RESTATED_LOST: arrived later, year since restated, nothing kept | 30,181 | 5.2% |
+| FIRST_PRINT: arrived later, never restated: today's value IS the first print | 19,616 | 3.4% |
+| RESTATED_KEPT | 0 | 0 |
+
+**2 of 201 rows** have a window wholly first-print or rebuildable; 108 have any first-print bar.
+Of the bars that arrived after the ledger began, 61% were later restated (year grain).
+
+### The finding (R3: where a build does not move the verdict, that is the finding)
+
+The ruling's premise reads the obstacle as the replay reading today's series. The measurement
+says the obstacle is that **our stores never kept first prints for history**: no as-of leg built
+on them can measure the verdict-change share for more than about 1% of today's replays, and
+coverage of a multi-year window grows only as fast as bars arrive after `kept_blocks` goes live
+(a three-year window is fully covered about three years after adoption). The ruled leg can still
+be built honestly, as record-only, by never substituting a restated value and saying UNKNOWN
+where the first print is gone. What it would deliver, against what the ruling expected, is an owner
+question.
+
+**Options to break in the four steps (step 1 next, each on these stores):** (a) build the leg as
+ruled, record-only: per replay, the coverage classes above, and an as-of replay and verdict only
+where coverage is complete; (b) (a) plus a raw-close and corporate-action path, so that
+BACK_ADJUSTED stops counting as lost (corporate actions applied from their effective date, as
+LF01.10 asks), which needs the vendor's unadjusted field and an action ledger; (c) a vendor
+point-in-time (as-first-published) dataset for history, which is a spend and Hussain's; (d)
+record the coverage only and retire the verdict-change share as unmeasurable for history.
