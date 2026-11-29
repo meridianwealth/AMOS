@@ -1288,6 +1288,61 @@ one.
   provisional claim on F257, then an addendum marked PROVISIONAL R-CL946-3 and a report to amos-assistant.
 - **If not:** record the figures and the reason, and H is dropped. K1 and K2 stand as routings either way.
 
+## 24. Step 4 (cycle 3) — results (pre-registration 407457e7, gate 17ee3851, every run counted): DO NOT ADOPT H
+
+**The runs.**
+- **The plants, before the gate's commit:** synthetic rows only, no record read. 16 of 16 were as registered.
+- **The one scored run:** 2026-11-29, in hour 19Z (the fresh seed 2026112919 dates it; `date -u` read 19:38Z just
+  after), `py -3.14 scripts/mc_cl946_attribution_reuse.py --json`, exit 0.
+  The plants ran again at its start, 16 of 16.
+- **The record:** `data/governance/gate_verdicts.jsonl`, 7,979,293 bytes, sha256 706314de71016ad4. 21,164 rows were
+  used, cut after the last row with `on` <= 2026-11-29.
+- **The bounds the gate printed and applied:** `MAX_AGE_DAYS['head']` = 2 and `CROSS_DAY_REUSE` = False.
+- **No other scored run was made.**
+
+| Window | Attribution rows | Read by H | Gate-h saved | M1 (h/day) | 95% day-bootstrap (seeds 946 / 20261129 / 2026112919) | M2 hidden RED | M3 TIMEOUT or ERROR |
+|---|---|---|---|---|---|---|---|
+| HOLD-OUT 11-10..20 | 405 | 77 | 8.38 | 0.761 | 0.278-1.383 / 0.277-1.375 / 0.281-1.373 | 1 | 0 |
+| IN-SAMPLE 11-21..29 | 889 | 159 | 45.25 | 5.028 | 2.216-8.228 / 2.099-8.097 / 2.135-8.264 | 1 | 6 |
+
+- **M4:** 159 of section 17's 161 ceiling rows were reachable in record order, 90.3% of its 50.1 h. So order costs
+  little in-sample.
+- **VERDICT by the rule: DO NOT ADOPT H.**
+  - Clause (a) fails in both windows, with one hidden RED each.
+  - Clause (b) fails: 0.761 h a day in the hold-out, against 3.0.
+  - Clause (c) holds: 5.028 h a day in-sample.
+- **PROVISIONAL R-CL946-3 is WITHDRAWN.** No ask goes to Hussain.
+
+**The two hidden REDs, read row by row** (derived from data, the same record):
+- **HOLD-OUT:** `mc_f91_session_accountability`, commit 2ece1243, 11-11. H would have read a close head-side GREEN
+  on the same commit and the same day. The attribution row on the same bytes read RED.
+  - The gate's own entry in `release_gates.py` says its time "is the real-record leg, `HC.verify` on every cluster
+    the live assignments ledger holds", and that ledger moves during the day.
+  - The run-date key (R-CL592-1) separates days, not hours. So a same-day GREEN of this gate can disagree with a
+    later same-day run of the same bytes.
+- **IN-SAMPLE:** `mc_cl351_cache_pair_journal`, commit aa0cb61d, 11-26. The close base side read GREEN in 245.9 s;
+  attribution's head-side run of the same commit read RED in 258.4 s.
+  - This gate is in `SOLO_GATES` (CL-469): "J5's 10x shared-publish bar is read solo". The ruling's own stated limit
+    is "Peers' sessions are outside this rule".
+  - So its verdict depends on the machine's load from other sessions. That is the declared limit, and it explains
+    why such a disagreement can occur (R4 (c): it explains the absence of a solo measurement, not this value).
+- **Neither is a new fault.** Both are the residual R-CL604-1 accepted for the sides: CL-604's replay showed "2 in
+  390" hidden reds for same-day reuse. H's clause (a) was set stricter than that ruling (zero), by choice, and it
+  caught exactly that residual.
+
+**What the result says (R3: where a build does not move the verdict, that is the finding).**
+- **H's saving is real in-sample but not stable:** 5.0 h a day from 11-21, and 0.8 h a day in the 11 days before. It
+  tracks how much attribution ran (405 rows against 889). It is not a property of H.
+- **Same-day reuse of the same bytes is not hazard-free on this estate.** Two gates read live or load-dependent state
+  inside one day, so H would need those gates' keys widened, or the gates excluded, before it could be honest. Step
+  14's rule: drop the fix if it cannot be made honest. **It is dropped here.** Widening keys or excluding gates would
+  be a new pre-registration, not this one re-scored.
+- **CL-946's gap stays OPEN.** The levers with material size remain the two routings, now with their owners:
+  - K1: CL-990, F118 / A7, 132.4 h.
+  - K2: the standing default-budget timeouts, F74 / A6, 75.0 h.
+- **Not done here:** the measurement J needs (whether attributing timeouts is what lets CLOSED runs close) stays
+  owed, if J is ever asked.
+
 ## Sources
 
 | Grade | Source | Used for |
@@ -1305,7 +1360,11 @@ one.
 | D | `data/governance/close_runs/*-run*.txt` (24 runs from 11-21: G lines and RED CAUSE rows), read 2026-11-29 | section 18 |
 | D | `data/governance/gate_verdicts.jsonl` TIMEOUT rows by closure digest; WAIT-versus-TIMEOUT over 32 run and promotion logs; `release_gates.py` `GATE_BUDGETS_S` and its CL-423 (C) comment; register row CL-423 | section 19 |
 | A | the five peer-reviewed sources graded in section 20 (cycle 3, Step 2); B the Bazel specifications; E one preprint | section 20 |
+| D | `scripts/mc_cl946_attribution_reuse.py` (gate 17ee3851), one scored run 2026-11-29 over `gate_verdicts.jsonl` sha256 706314de71016ad4 | section 24 |
 
-**Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py
+**Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py; scripts/mc_cl946_attribution_reuse.py
 
-**Agreement:** see section 7 (cycle 1) and section 13 (cycle 2), the results.
+**Agreement:** see section 7 (cycle 1), section 13 (cycle 2), and section 24 (cycle 3), the results. In cycle 3 the
+legs agree that the gate pool is the bottleneck. They disagree on timeouts: the research reads them as mostly
+flakes, and our record reads them as mostly persistent at today's budgets (section 21). On same-day reuse, the code's
+rule and the record disagree for two load- or live-state-dependent gates (section 24).
