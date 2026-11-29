@@ -988,6 +988,107 @@ for g,c in gb.items():
 print('gates seen both ways',ng,'waited rate',round(tw/wa,3),tw,'/',wa,'no-wait rate',round(tn/wn,3),tn,'/',wn)
 ```
 
+## 20. Step 2 (cycle 3) — graded sources on verdict reuse, timeouts and culprit finding under flakiness
+
+**Four-step: step 2 of 4 (cycle 3).**
+- **How the sources were found and read:** by a research leg on 2026-11-29. Every quote below was then checked a
+  second time, against the page text by a separate fetch.
+- **The check:** 19 of 19 load-bearing quotes were FOUND verbatim. Where a sentence exceeds the fetch tool's
+  125-character limit, the fragment is quoted and the rest is described, never quoted.
+- **Not used (no full text read):** Luo et al. 2014 (FSE), Parry et al. 2021 (TOSEM survey) and Memon et al. 2017
+  (ICSE-SEIP) came back as unreadable PDFs. The body of Micco's 2016 Google Testing Blog post did not render. Lam et
+  al. 2019 and 2020, and Silva et al. 2020 (Shaker), were not read.
+- **Grades:** A/B/C/E (addendum 411). "A, partly" means peer-reviewed but from a single site with no replication
+  found.
+
+| Grade | Source | Used for |
+|---|---|---|
+| A, partly | Henderson, Dorward, Nickell, Johnston, Kondareddy, "Flake Aware Culprit Finding", ICST 2023 Industry Track (Google), hackthology.com/flake-aware-culprit-finding.html | culprit finding spent on flakes; contention timeouts named |
+| A, partly | Berndt, Baltes, Bach, "Taming Timeout Flakiness: An Empirical Study of SAP HANA", ICSE-SEIP 2024, arxiv.org/html/2402.05223v3 | timeouts as the main flake; flakes near the limit; real hangs |
+| A, partly | Shi, Zhao, Marinov, "Understanding and Improving Regression Test Selection in Continuous Integration", ISSRE 2019, par.nsf.gov/biblio/10175678 | what a dependency key misses |
+| A, partly (qualitative, interviews) | Habchi, Haben, Papadakis, Cordy, Le Traon, "A Qualitative Study on the Sources, Impacts, and Mitigation Strategies of Flaky Tests", arXiv:2112.04919 | the contrary source: discounting flakes hides defects |
+| A, partly | Gruber, Lukasczyk, Kroiß, Fraser, "An Empirical Study of Flaky Tests in Python", arXiv:2101.09077 | reruns needed to confirm a flake (paraphrase only, not quoted) |
+| B | Bazel documentation: "Remote Caching", "Test Encyclopedia", "User Manual" (`--cache_test_results`), bazel.build. Specifications by the tool's maintainer (Google, which also sells remote build execution through Google Cloud). They describe behaviour and measure nothing. | the conditions for sound reuse; a killed run is not a pass |
+| E | Silva et al., "The Effects of Computational Resources on Flaky Tests", arXiv:2310.12132, an unrefereed preprint as read | resource-affected flakes (no timeout share read) |
+| C | reader comments on Google Testing Blog posts of 2016-05-27 and 2017-04-17 | not leaned on |
+
+**At each break, with the quotes:**
+
+- **G1 (attribution reads the same-day record): the condition for soundness.**
+  - Bazel: "If your build is reproducible, the outputs from one machine can be safely reused on another machine". "If
+    tests are not properly hermetic then they do not give historically reproducible results."
+  - Against it, Bazel's Known issues: "two users with different compilers installed will wrongly share cache hits"
+    "because the outputs are different but they have the same action hash".
+  - Shi et al. found the unsafety of a dependency key in what the key leaves out: "Thus, Ekstazi has a relatively high
+    risk to miss selecting a test affected by non-source-code changes." They also report that "almost all the test
+    failures (38 out of 39) from RetestAll that any RTS technique missed are undesirable", and the sentence goes on to
+    call them flaky failures.
+  - **Reconciled with the code:** our record already answers those hazards for the head and base sides
+    (`adaptive_apex/governance/gate_verdicts.py`, module docstring):
+    - a gate that declares live state is never read ("its verdict is a function of files outside the commit, so the
+      key would lie");
+    - a gate that reads the clock or names a live store carries the run date in its key (R-CL592-1);
+    - a verdict past its bound is never read;
+    - "a TIMEOUT or ERROR is never read (load, not code)".
+  - **So G1 needs no new reuse rule.** It needs attribution to call the same `GV.split` the head and base sides call.
+    The open break is the one Bazel names: attribution builds its export `with_artifacts=True`. The gate must show
+    that the closure key covers what that adds, or that the declared-state exclusion removes every gate that reads it.
+- **G1 against Bazel's default (failures are re-run).** Bazel's default re-runs a test "only" on listed conditions,
+  and one of them is that "the test failed". It caches only passes.
+  - **Reconciled:** R-CL592-2 already reads a RED, but only a base-side RED on the same base commit and closure key.
+    G1's RED reuse at a fold commit is wider than that ruling and wider than Bazel's default.
+  - **So G1 is split.** G1-green (read a same-day GREEN by closure key) is inside 1113 and R-CL592-1. G1-red (read a
+    same-day RED at the same commit) is a ruling question that extends R-CL592-2. Its ceiling is 27 rows and 8.9 h
+    (section 17), which is small.
+- **G3a (a same-day GREEN covers a TIMEOUT on the same inputs): broken as worded.**
+  - Bazel's runner rule: "The runner must not report the test as passing after sending a signal to the test process
+    or any children thereof."
+  - SAP HANA: "Blocked tests can occur for various reasons, e.g., deadlocks, asynchronous calls to unresponsive
+    systems". So some timeouts are real hangs.
+  - Habchi et al., a practitioner (P1): "People ignore the flaky test results because it is just a flake, except it
+    is an actual problem in a product". And: "with reruns, you do not understand the issue and you can ignore actual
+    problems".
+  - **So a TIMEOUT that already ran is not overwritten by another run's GREEN.** G3a as worded is dropped.
+- **G3a' (raised here): a TIMEOUT whose inputs have a same-day GREEN is RE-RUN once at the head before it is
+  attributed.**
+  - SAP HANA measured timeouts as the main flake in its suite: "Test timeouts account for 70% of flaky test failures."
+    It also found them where we found ours: "When the test's average execution time approached the configured timeout
+    value, the test began to show flaky results." That matches section 19's 1.09 times.
+  - Google's culprit finder spent much of its searching on flakes: "Approximately 60% of the items had a culprit
+    version and 40% did not (as these were caused by a flaky failure)." It names our cause: "resource exhaustion due
+    to a noisy neighbor resulting in a test exceeding its time limit". And it names the limit: "a production culprit
+    finder cannot know a priori if a breakage was caused by a flake."
+  - On reruns as a fix: "when using k-reruns to deflake the search accuracy plateaus while build cost continues to
+    increase linearly". So one bounded re-run, not k.
+  - SAP's own practice: "SAP applies an industry standard approach here, where failing tests are re-executed three
+    times."
+  - **Its cost:** one gate run at the head, against attribution's two runs per fold commit.
+  - **What it keeps:** a TIMEOUT that times out again is still a TIMEOUT and still FAILS (CL-423: "a TIMEOUT still
+    FAILS"), and it is attributed as today.
+  - **What it does not do:** it never reads another run's GREEN in place of the re-run, so Bazel's runner rule holds.
+  - **Against it:** a re-run that passes hides a gate that times out intermittently on a real hang. Habchi's P1 is that
+    risk. Mitigation to test: the re-run's pass is recorded as a FLAKY-like row, not silently. Bazel's own third status
+    is "A test that initially fails but eventually succeeds is reported as `FLAKY`".
+  - **A cost-only source:** SAP: "Therefore, the additional test execution costs caused by flaky tests scale linearly
+    with the test failure rate".
+- **The contention loop (G3c), for the record:** Google names noisy-neighbour timeouts as a cause, and SAP notes
+  higher production load would raise flakiness. Neither measures contention between concurrent jobs. The Silva
+  preprint (grade E) caps resources rather than sharing them. **No source measures our case:** long simulation gates,
+  4 shared slots, demand about 1.25 times capacity. G3c stays unoffered.
+
+**Reconciliation of the three legs** (code, record and rulings, and research):
+- **Code:** `gate_verdicts.py` already says a TIMEOUT is "load, not code" and never reads one.
+- **Rulings:** CL-423 (addenda 950 and 984) rule that a TIMEOUT FAILS. 990 rules that a gate read as the fold's
+  regression is attributed per commit.
+- **Research:** timeouts near the limit are mostly flakes, but some are hangs.
+- **The disagreement, and why:**
+  - **The cause is an unbuilt intent:** the record learned "load, not code" in CL-592, and the attribution path never
+    did. So a TIMEOUT is treated as load when the record is read and as code when a close attributes it.
+  - **G3a' closes that gap without re-opening either ruling.** A TIMEOUT that re-times-out still FAILS (CL-423) and is
+    still attributed (990). Only a TIMEOUT that passes on its one re-run is not read as the fold's regression.
+  - **Whether that reading is inside 990 or an amendment of it is the ruling question G2 already carries,** and step 3
+    must ask it as one.
+
 ## Sources
 
 | Grade | Source | Used for |
@@ -1004,6 +1105,7 @@ print('gates seen both ways',ng,'waited rate',round(tw/wa,3),tw,'/',wa,'no-wait 
 | D | `research/measure_cl946_close_backlog.py --since 2026-11-21`, `tools/close_phases.py --since 2026-11-21 --json`, `data/governance/gate_verdicts.jsonl` (rows on 11-21..29, by source), read 2026-11-29 | section 17 |
 | D | `data/governance/close_runs/*-run*.txt` (24 runs from 11-21: G lines and RED CAUSE rows), read 2026-11-29 | section 18 |
 | D | `data/governance/gate_verdicts.jsonl` TIMEOUT rows by closure digest; WAIT-versus-TIMEOUT over 32 run and promotion logs; `release_gates.py` `GATE_BUDGETS_S` and its CL-423 (C) comment; register row CL-423 | section 19 |
+| A | the five peer-reviewed sources graded in section 20 (cycle 3, Step 2); B the Bazel specifications; E one preprint | section 20 |
 
 **Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py
 
