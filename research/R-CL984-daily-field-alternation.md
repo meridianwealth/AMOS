@@ -492,3 +492,75 @@ now). **200 worlds per cell.**
 fields fetched once each through the existing EODHD adapter over 2016-01-01 to 2026-11-28. For
 each rule, the share of days whose position differs between the fields, and the annualised
 return gap. Script to come with the results: `research/measure_cl984_field_rules.py`.
+
+## 16. Step 4 — results (2026-11-29, session A11)
+
+The gate `scripts/mc_cl984_field_choice.py` (committed alone at 294b6f7d) was run as committed
+against its pre-registration (d0ce86c6), on the fixed seeds 984 and 20261129 and fresh seed 7, at
+200 worlds per cell: `py -3.14 scripts/mc_cl984_field_choice.py --seed 7 --worlds 200`.
+
+**c1's criteria: all pass, in every cell on every seed.**
+- K1: |mean gap of the rule on Adjusted vs Truth| is 0.00000-0.00003 a year, against 0.002.
+- K2 (SPLIT): the largest one-day Adjusted-vs-Truth gap is 0.00078-0.00097, against 0.01.
+- K3: judge minus forward is 0.000 under c1.
+- K4: no position flips after a later dividend's back-adjustment (0.00000), against 0.01.
+- TWIN: Raw equals Adjusted bar for bar, and everything holds.
+
+**Plants.**
+- c2 fails K1 everywhere. It misses truth by 0.0116-0.0188 a year on DIV and 0.034-0.114 on
+  SPLIT.
+- c2 fails K2 everywhere. The split day reads as a 1.00-1.03 one-day error.
+- c0 fails K3 in 15 of 18 DIV/SPLIT cells.
+- **c0 does NOT fail K3 as stated in the three DIV breakout cells**: 0.01600, 0.01565 and 0.01505
+  against lines of 0.01723, 0.01862 and 0.01793, on seeds 984, 20261129 and 7.
+
+| Seed | DIV ma_cross c0 / line | DIV breakout c0 / line | DIV buy_hold c0 / line |
+|---|---|---|---|
+| 984 | 0.02109 / 0.01723 | **0.01600 / 0.01723** | 0.03278 / 0.01723 |
+| 20261129 | 0.02456 / 0.01862 | **0.01565 / 0.01862** | 0.03543 / 0.01862 |
+| 7 | 0.02200 / 0.01793 | **0.01505 / 0.01793** | 0.03410 / 0.01793 |
+
+**Reading, against the pre-registered rule.** The rule recommends (c1) "as stated" when K1-K4 pass
+in every cell on every seed AND the plants fail as stated. The criteria all pass; one plant falls
+short in three cells. Per the pre-registration, that shortfall is *"reported as a defect of the
+gate, not explained away"*: the c0 plant's line (0.5 × y) was set for full exposure. Breakout is
+in the market part of the time, so judge and forward differ by about 0.43 × y on it, which is
+prediction 2 realised. The line is not moved (R3). So the rule's condition for "(c1) as stated"
+is **not met in full**, and none of its branches covers a plant shortfall. (c1) goes to Hussain with
+the shortfall named. The gap it measures (1.5% a year between judge and forward on breakout) is
+still a material mismatch, and it is the mismatch (c1) removes.
+
+**Prediction 1 realised as well.** K1 and K4 pass nearly by construction in a multiplicative
+back-adjustment model. The gate shows (c1) is exact in that model, not robust to an additive
+adjustment, which it does not model (stated limit).
+
+**Measurement leg** (pre-registered, no pass or fail word):
+`py -3.14 research/measure_cl984_field_rules.py --since 2016-01-01 --until 2026-11-28`. The 14
+forward legs cover 13 symbols, since DPLM.LSE carries both S-BG-12567 and HOLD-DPLM.LSE. Section
+15's "14 non-US forward symbols" should read 14 legs on 13 symbols.
+
+| Symbol | ma_cross: days differing / ann gap | breakout: days differing / ann gap | buy_hold: ann gap |
+|---|---|---|---|
+| 005930.KO | 0.029 / +0.1085 | 0.022 / +0.0899 | +0.1138 |
+| 009150.KO | 0.005 / +0.0214 | 0.000 / +0.0053 | +0.0099 |
+| 1308.HK | 0.038 / +0.0409 | 0.037 / +0.0557 | +0.0866 |
+| ABBN.SW | 0.035 / +0.0301 | 0.019 / +0.0283 | +0.0334 |
+| AI.PA | 0.078 / +0.0563 | 0.078 / +0.0435 | +0.0593 |
+| ASML.AS | 0.004 / -0.0022 | 0.016 / +0.0063 | +0.0086 |
+| BHP.AU | 0.064 / +0.0412 | 0.049 / +0.0538 | +0.0614 |
+| DOL.TO | 0.012 / +0.0051 | 0.005 / -0.0051 | +0.0666 |
+| DPLM.LSE | 0.007 / +0.0146 | 0.021 / -0.0028 | +0.0152 |
+| IMO.TO | 0.019 / +0.0294 | 0.009 / +0.0044 | +0.0232 |
+| PME.AU | 0.002 / +0.0016 | 0.000 / +0.0015 | +0.0043 |
+| STN.TO | 0.014 / +0.0043 | 0.009 / +0.0081 | +0.0124 |
+| TIH.TO | 0.018 / +0.0158 | 0.026 / +0.0241 | +0.0148 |
+
+"Ann gap" is the rule run and evaluated on `adjusted_close` minus the same on `close`, so it is
+what c0 makes the forward record lose against the judged figure. On the real symbols the two
+fields change 0-7.8% of a rule's positions. They move a rule's annual return by up to 11 points
+(005930.KO) and by 1-6 points on most. For S-BG-8878 (ABBN.SW, ma_cross): 3.5% of days and 3.0
+points a year. For S-BG-10385 (009150.KO, breakout): 0% and 0.5 points. For S-BG-12567 (DPLM.LSE,
+ma_crossover): 0.7% and 1.5 points.
+
+**The ask, R-CL984-1 (to amos-assistant).** (c1) as section 14 states it, with (r1) and (r2), and
+with the plant shortfall and both stated limits put in front of Hussain.
