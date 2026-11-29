@@ -1,0 +1,156 @@
+{
+ "R24": {
+  "red": [
+   "--plant-never-refetched: 50 drawn sidecars with fetched_on = J - 40 days and last = that day; I5 ('a never-refetched cache is refused') evaluated on O4 must FAIL, while O5 refuses every copy.",
+   "--plant-day-line: the evaluated arm swapped for O2 (an intraday line of 3 calendar days) on the healthy population at J; its false-alarm count on healthy files must be above zero.",
+   "--plant-dead-tail: 50 drawn sidecars with last = J - 20 days and fetched_on = J; I6 ('a dead tail is refused') evaluated on O1 must FAIL, while O5 refuses every copy."
+  ],
+  "green": [
+   "each plant's twin: the same drawn sidecars with fetched_on = J and last = J - 1 day, refused by no arm; P2's twin: the same healthy files under O5, 0 refusals.",
+   "the clean census: I1-I4 PASS on the live record."
+  ],
+  "same_path": "plant and twin are the same real sidecar dicts, copied in memory with only last and fetched_on changed, read by the same shipped readers (freshness.assess, data_defects.staleness, sentinel._age_days) at the same judging day J.",
+  "seeds": {
+   "fixed": [
+    20261129,
+    7
+   ],
+   "fresh": "--seed (the run day)"
+  }
+ },
+ "prereg": "a561ec08",
+ "summary": {
+  "J_file": "2026-11-29",
+  "judged": 4195,
+  "judged_at_run_day": 639,
+  "no_sidecar": 1,
+  "no_own_day": 0,
+  "unregistered_venue": 156,
+  "excluded_refetched_after_J_r": 339,
+  "step1_16_excluded": [
+   "KVUE.US@1d",
+   "KVUE.US@1h"
+  ],
+  "o1_refused": 246,
+  "o4_refused": 260,
+  "o5_refused": 260,
+  "o5_new": 14,
+  "i1_o1_missed": [],
+  "i1_16_missed": [],
+  "step1_16_in_record": [
+   "AHCHY.US@15m",
+   "ANPDY.US@15m",
+   "JUNO-USD.CC@1d",
+   "KVUE.US@15m",
+   "KVUE.US@4h",
+   "KVUE.US@8h",
+   "LAYER-USD.CC@1d",
+   "MULTI-USD.CC@1d",
+   "NCLTY.US@15m",
+   "SHZHY.US@15m",
+   "VELODROME-USD.CC@15m",
+   "VELODROME-USD.CC@1h",
+   "VELODROME-USD.CC@4h",
+   "VELODROME-USD.CC@8h"
+  ],
+  "adjudication": {
+   "AHCHY.US@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-25 21:00 after 2026-11-24 17:45"
+   ],
+   "ANPDY.US@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 15:30 after 2026-11-24 18:20"
+   ],
+   "JUNO-USD.CC@1d": [
+    "UNDETERMINED",
+    "p=0.000 k=5 p^k=0"
+   ],
+   "KVUE.US@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-10-30 20:00 after 2026-10-30 19:50"
+   ],
+   "KVUE.US@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=14 p^k=0"
+   ],
+   "KVUE.US@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=14 p^k=0"
+   ],
+   "LAYER-USD.CC@1d": [
+    "UNDETERMINED",
+    "p=0.000 k=11 p^k=0"
+   ],
+   "MULTI-USD.CC@1d": [
+    "UNDETERMINED",
+    "p=0.000 k=16 p^k=0"
+   ],
+   "NCLTY.US@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-25 21:00 after 2026-11-24 17:00"
+   ],
+   "SHZHY.US@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-25 21:00 after 2026-11-12 15:15"
+   ],
+   "VELODROME-USD.CC@15m": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "VELODROME-USD.CC@1h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "VELODROME-USD.CC@4h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "VELODROME-USD.CC@8h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ]
+  },
+  "clean_false_alarms": [],
+  "gap_only_run_day": [],
+  "gap_rate_run_day": 0.0,
+  "gap_only_carried_reported": 0,
+  "passes_on_new": [],
+  "invariants": {
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true
+  },
+  "void": false
+ },
+ "plants": {
+  "20261129": {
+   "n_drawn": 50,
+   "n_healthy": 3935,
+   "P1_I5_on_O4": false,
+   "P1_O5_refuses_all": true,
+   "P2_O2_false_alarms": 67,
+   "P2_twin_O5_refusals": 0,
+   "P3_I6_on_O1": false,
+   "P3_O5_refuses_all": true,
+   "twin_refusals": 0,
+   "plants_red": true,
+   "twins_green": true
+  },
+  "7": {
+   "n_drawn": 50,
+   "n_healthy": 3935,
+   "P1_I5_on_O4": false,
+   "P1_O5_refuses_all": true,
+   "P2_O2_false_alarms": 67,
+   "P2_twin_O5_refusals": 0,
+   "P3_I6_on_O1": false,
+   "P3_O5_refuses_all": true,
+   "twin_refusals": 0,
+   "plants_red": true,
+   "twins_green": true
+  }
+ },
+ "verdict": "GREEN"
+}

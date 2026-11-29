@@ -11,7 +11,7 @@ before landing. `git log 2da51155..8de791c0` touches none of `config/data_gate_c
 `research/data_defects.py`, `data_vendors/freshness.py` or `prospecting/sentinel.py`. Each script under
 `research/data/R-CL807/` is read-only and writes only its printed output beside itself.*
 
-**Simulation leg:** scripts/mc_cl807_staleness_sessions.py (pre-registered at cb700c59, committed alone at ff0b42ea); second run scripts/mc_cl807_staleness_sessions_v2.py (87314e39, 23ae1a74)
+**Simulation leg:** scripts/mc_cl807_staleness_sessions.py (pre-registered at cb700c59, committed alone at ff0b42ea); second run scripts/mc_cl807_staleness_sessions_v2.py (87314e39, 23ae1a74); third run scripts/mc_cl807_staleness_sessions_v3.py (a561ec08, 6539a1c9), GREEN
 
 The simulation leg is declared in Step 4's pre-registration once Steps 1 to 3 have landed. Nothing is
 simulated before it.
@@ -580,3 +580,47 @@ before any scored run. Its record goes under `artifacts/mc_cl807_staleness_sessi
 again, no fourth run follows.** The ask goes to Hussain with all three runs and the step-3 fallback (SHADOW
 at the judging day) as the recommendation, because a question that three registered runs cannot settle on
 our stores is not settled by a fourth.
+
+## 16. Results of the third pre-registration (a561ec08), gate 6539a1c9
+
+Run 2026-11-29, seeds 20261129 and 7. The record is
+`artifacts/mc_cl807_staleness_sessions_v3/run_2026-11-29_seeds_20261129_7.json`. **VERDICT GREEN**: I1, I2, I3
+and I4 all PASS, every plant RED and every twin GREEN on both seeds, 4,195 judged (floor 4,000).
+
+| | result |
+|---|---|
+| population | 4,195 judged at their own J_r; 339 excluded as refetched after J_r (among them KVUE.US@1d and @1h, step 1's two from section 14); 639 judged at the run day; 156 on an unregistered venue, counted |
+| refusals | O1 246, O4 260, **O5 260**; O5 newly refuses **14** that O1 passes |
+| **I1** | **PASS**: no O1 refusal missed; all 14 of step 1's series-intervals in the census refused |
+| **I2** | **PASS**: 0 clean false alarms; of the 14 new: DEFECT_LAG 5 (the thin-OTC three, SHZHY 15m, KVUE 15m), DEFECT_DEAD 4 (VELODROME, four intervals), UNDETERMINED 5 (JUNO, LAYER and MULTI daily, KVUE 4h and 8h, each p = 0 with k = 5 to 16) |
+| **I3** | **PASS**: 0 gap-only of 639 judged at the run day; 0 among the carried |
+| **I4** | **PASS**: no same-interval pass on or after a refused series' last bar |
+| P1 | O4 reads all 50 never-refetched copies fresh; O5 refuses all 50 |
+| P2 | a 3-day intraday line raises 67 false alarms on 3,935 healthy files; O5 raises 0 |
+| P3 | O1 passes all 50 20-day-dead copies; O5 refuses all 50 |
+
+**Limits, stated with the result.**
+- **Trials:** this is the third registered run. Runs 1 and 2 are RED, each from the population and never from
+  a line, and no bar moved across the three. A reader weighing this GREEN weighs it as the third try.
+- **Seeds:** section 11's fresh seed is the run day, 20261129, which is also the first fixed seed. On this run
+  day they coincide, so no separate fresh draw was made. The seed only draws plant files, and the census is
+  deterministic.
+- **The census is one day's record.** 339 records could not be scored on the file they read. Venue outages
+  and venues `session_calendar` does not register are not covered (section 11).
+- **Materiality is low:** 14 more series-intervals refused of 4,195, every one DEFECT or UNDETERMINED, and no
+  pass or verdict affected. The gain is dead and lagging series refused within a session rather than 30
+  days, and the creation budget that saves.
+
+**What the three runs settle.** The disagreement section 12's Agreement line left open (is a judging-day
+reading safe to gate on?) is answered on the honest population: 0 refusals from the fetch-to-judge gap at
+the run day and 0 clean false alarms. The recommendation, O5, stands as step 3 stated it.
+
+**Agreement:** the three legs now agree on all three points:
+- **The unit.** Sessions, not days: the code's own count, P2's 67 holiday-week false alarms, and the NYSE
+  calendar.
+- **The coverage.** A dead or lagging feed passes the 30-day line and is refused within a session by O5:
+  KVUE, VELODROME, SHZHY, the thin-OTC three, and P3.
+- **The safety of a judging-day reading.** Run 3's I3 and I2. The contrary source (time-age freshness) is
+  kept where it holds, as the 30-day backstop for a cache no calendar reading can see (P1).
+They disagreed twice on the way. Each time, the disagreement was in our own gate's population (carried
+records, then refetched files), and each is recorded in sections 12 and 14 rather than repaired in place.
