@@ -229,3 +229,60 @@ defect), a corrected year with nothing kept (RESTATED_LOST, no figure), a correc
 kept blocks (rebuilt series equal to the replaced body, byte for byte), a never-restated window
 (FIRST_PRINT, as-of figures equal to today's), and a field flip (whole-file restatement). Each
 plant has a healthy twin, on a fixed seed and a fresh one.
+
+## 4. Pre-registration of the step-4 gate (committed BEFORE `scripts/mc_cl972_first_print_leg.py` exists; 2026-11-29, session A1)
+
+**What it tests.** Whether (a′)'s two mechanisms, the bar classification and the rebuild of a
+kept vintage, do what step 3 claims, on planted vintage histories run through the estate's own
+`series.fingerprint` and `series.kept_blocks` (the code a build would stand on). The classifier
+and rebuild under test are written INSIDE the gate as the reference the build must reproduce.
+No live store is read or written.
+
+**Worlds.** Each world is a synthetic daily CSV of 3 years of business days with seeded closes,
+and a vintage ledger built by publishing successive texts through `fingerprint.fingerprint_text`,
+`fingerprint.locate_text` and `kept_blocks.keep` into a temporary folder, exactly as
+`market_data._record_vintage` composes them. 20 worlds per seed; seeds **9721** (fixed) and
+**20261129** (fresh, first use here). L = 7 days.
+
+**Plants (each must read RED: its stated wrong reading is caught) and twins (must read GREEN):**
+- **P1 backfill.** The file is first published with only its last 60 bars, then EXTENDED
+  backwards to the full span 30+ days later. Required: every backfilled bar is SEEN_LATE, 0 of
+  them FIRST_PRINT. *Twin T1:* the full span published from the first row, then appended daily:
+  the appended bars are FIRST_PRINT.
+- **P2 correction, nothing kept.** One year's closes change in a later publish, with keeping off
+  (no replaced text handed over). Required: that year's bars are RESTATED_LOST and the window's
+  as-of figure is UNKNOWN (no number). *Twin T2:* the same publish with no value changed: SAME,
+  bars stay FIRST_PRINT.
+- **P3 correction, kept.** As P2, with keeping on. Required: the rebuilt body (today's body
+  with the kept years put back) equals the replaced body byte for byte (digest equal) in 20 of
+  20 worlds, and the bars read RESTATED_KEPT. *Twin T3:* the rebuild of a never-restated file
+  equals today's body.
+- **P4 never restated.** Appended daily only. Required: every in-lag bar FIRST_PRINT, the
+  window complete, and the as-of replay figure equal to today's (identical series).
+- **P5 field flip.** The whole file republished with every close scaled (as an adjusted/raw
+  flip, CL-984). Required: every bar restated (KEPT with keeping on, LOST off), none FIRST_PRINT.
+
+**Pass bar (materiality):** each plant RED and each twin GREEN in **20 of 20 worlds on both
+seeds**. One miss in one world is a RED gate, because each clause is a claim made of every
+window, and a single wrong FIRST_PRINT is the run-1 defect that step 1 found. **Recorded:**
+`artifacts/mc_cl972_first_print_leg/seed9721.json` and `seed20261129.json`, through
+`gate_report.write_record`, with the gate's blob hash.
+
+**Simulation leg:** scripts/mc_cl972_first_print_leg.py
+
+**The graded sources this gate stands on (from step 2, grade first):**
+
+| Grade | Source | Bears on |
+|---|---|---|
+| A | Schwarz, Walter & Weiss, "Rewriting CRSP's History", JFQA 2026 (peer-reviewed, one study, not replicated, so A at its weakest) | whether restatements move results: the averages mostly not, the cyclical results possibly |
+| B | EODHD, "Data Methodology" (sells the data; our vendor) | no vintages are kept and corrections overwrite, so (a′)'s snapshots are the only route |
+
+**Agreement:** (interim, restated with the results) the code (no as-of read; `kept_blocks` keeps
+replaced years from adoption), the vault (decision 3 expects the share to become measurable), and
+the research (the vendor keeps no vintages; whether vintage matters depends on the method)
+DISAGREE on one point: the vault's expectation. Code and research agree that history before the
+snapshots cannot be recovered. The gate tests only the mechanism's honesty, not that expectation.
+
+**What would change the recommendation:** P1 or P5 reading any FIRST_PRINT means the
+classification cannot be built honestly as designed, and (a′) goes back to step 1. P3 failing
+means `kept_blocks` cannot rebuild a vintage, and (a′) reduces to (d) until R-F14L-1 is repaired.
