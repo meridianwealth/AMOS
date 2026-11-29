@@ -6,7 +6,8 @@
    "first_commit": "016c6e5f4b9a7968808831d416d794d29c93509d",
    "first_on": "2026-11-20T11:54:35Z",
    "fixed_on": "2026-11-20T11:54:35Z",
-   "owner": "adaptive_apex/research/rule_library.py"
+   "owner": "adaptive_apex/research/rule_library.py",
+   "value_digest": "c9a89739bf5b45b4"
   },
   "abnormal_drop": {
    "changes": 1,
@@ -14,7 +15,8 @@
    "first_commit": "cee38277d49b6f62b1e64f6530586437d336789b",
    "first_on": "2026-11-06T18:19:46Z",
    "fixed_on": "2026-11-06T18:19:46Z",
-   "owner": "adaptive_apex/research/rule_library.py"
+   "owner": "adaptive_apex/research/rule_library.py",
+   "value_digest": "38bc5acff6ca612a"
   },
   "abnormal_fall_fx": {
    "changes": 1,
@@ -22,7 +24,8 @@
    "first_commit": "111def184829d2460186ad1e440c40c23bdf2027",
    "first_on": "2026-11-18T15:33:37Z",
    "fixed_on": "2026-11-18T15:33:37Z",
-   "owner": "adaptive_apex/research/rule_library.py"
+   "owner": "adaptive_apex/research/rule_library.py",
+   "value_digest": "e3704894ea73f966"
   },
   "abnormal_rise_fx": {
    "changes": 1,
@@ -30,7 +33,8 @@
    "first_commit": "016c6e5f4b9a7968808831d416d794d29c93509d",
    "first_on": "2026-11-20T11:54:35Z",
    "fixed_on": "2026-11-20T11:54:35Z",
-   "owner": "adaptive_apex/research/rule_library.py"
+   "owner": "adaptive_apex/research/rule_library.py",
+   "value_digest": "e3704894ea73f966"
   },
   "aux_extreme": {
    "changes": 1,
@@ -38,7 +42,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "91d9b3761af64bae"
   },
   "aux_trend": {
    "changes": 1,
@@ -46,7 +51,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "a2b83c43bf6cdab8"
   },
   "aux_xs": {
    "changes": 1,
@@ -54,7 +60,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "c8f9a05970f949f1"
   },
   "bollinger_squeeze": {
    "changes": 1,
@@ -62,7 +69,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "f4d3135fee9ec893"
   },
   "breakout": {
    "changes": 1,
@@ -70,7 +78,8 @@
    "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
    "first_on": "2026-08-25T13:19:30Z",
    "fixed_on": "2026-08-25T13:19:30Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "f9653befbb2c6b13"
   },
   "dead_cat": {
    "changes": 1,
@@ -78,7 +87,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "afdd0e86f3bd23a9"
   },
   "divergence": {
    "changes": 1,
@@ -86,7 +96,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "5c431e6244975ee0"
   },
   "event": {
    "changes": 1,
@@ -94,7 +105,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "49f71b2132736239"
   },
   "hull_ma": {
    "changes": 1,
@@ -102,7 +114,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "5d797f0b2df96f87"
   },
   "intraday_momentum": {
    "changes": 1,
@@ -110,7 +123,8 @@
    "first_commit": "5b472392ded6c86b99313097ae086e84379b5991",
    "first_on": "2026-11-03T20:20:02Z",
    "fixed_on": "2026-11-03T20:20:02Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "31401844908c7d12"
   },
   "lead_lag": {
    "changes": 1,
@@ -118,7 +132,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "6cc55fd0fba64d32"
   },
   "log_corridor": {
    "changes": 1,
@@ -126,7 +141,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "19ea0d3d608f2309"
   },
   "low_vol": {
    "changes": 1,
@@ -134,7 +150,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "f104c0da3cccfb6d"
   },
   "low_vol_rank": {
    "changes": 1,
@@ -142,7 +159,8 @@
    "first_commit": "8c9cd135853048b0c176acd0ee561a5795846353",
    "first_on": "2026-10-13T01:39:02Z",
    "fixed_on": "2026-10-13T01:39:02Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "6d8edf89a4310828"
   },
   "ma_cross": {
    "changes": 1,
@@ -150,7 +168,8 @@
    "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
    "first_on": "2026-08-25T13:19:30Z",
    "fixed_on": "2026-08-25T13:19:30Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "8687986b3277141d"
   },
   "ma_crossover": {
    "changes": 1,
@@ -158,7 +177,8 @@
    "first_commit": "554e03c0c4c85a6b82d2aee7d3b82e0fefca0b4c",
    "first_on": "2026-08-25T17:32:17Z",
    "fixed_on": "2026-08-25T17:32:17Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "019f8daa127e725b"
   },
   "macd": {
    "changes": 1,
@@ -166,7 +186,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "90ff383b2a2b32b1"
   },
   "martingale_dca": {
    "changes": 2,
@@ -174,7 +195,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-10-19T10:53:34Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "c0f9f3970f63cdcd"
   },
   "nr7_close": {
    "changes": 1,
@@ -182,7 +204,8 @@
    "first_commit": "cee38277d49b6f62b1e64f6530586437d336789b",
    "first_on": "2026-11-06T18:19:46Z",
    "fixed_on": "2026-11-06T18:19:46Z",
-   "owner": "adaptive_apex/research/rule_library.py"
+   "owner": "adaptive_apex/research/rule_library.py",
+   "value_digest": "504d7aeaf3c1ed9c"
   },
   "opex_week": {
    "changes": 1,
@@ -190,7 +213,8 @@
    "first_commit": "cee38277d49b6f62b1e64f6530586437d336789b",
    "first_on": "2026-11-06T18:19:46Z",
    "fixed_on": "2026-11-06T18:19:46Z",
-   "owner": "adaptive_apex/research/rule_library.py"
+   "owner": "adaptive_apex/research/rule_library.py",
+   "value_digest": "7e84a23d6d6d09de"
   },
   "ratio": {
    "changes": 1,
@@ -198,7 +222,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "068500cced5fce0d"
   },
   "rsi2_trend": {
    "changes": 1,
@@ -206,7 +231,8 @@
    "first_commit": "0e1ead1f4e6ae0664e55437abd34638fac17d1f9",
    "first_on": "2026-11-02T12:33:50Z",
    "fixed_on": "2026-11-02T12:33:50Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "f752210b6e7c874b"
   },
   "rsi_reversion": {
    "changes": 1,
@@ -214,7 +240,8 @@
    "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
    "first_on": "2026-08-25T13:19:30Z",
    "fixed_on": "2026-08-25T13:19:30Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "70dea1b36a97b00e"
   },
   "seasonality": {
    "changes": 1,
@@ -222,7 +249,8 @@
    "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
    "first_on": "2026-08-25T13:19:30Z",
    "fixed_on": "2026-08-25T13:19:30Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "ee9fabbf8faa1888"
   },
   "stoch_rsi": {
    "changes": 1,
@@ -230,7 +258,8 @@
    "first_commit": "554e03c0c4c85a6b82d2aee7d3b82e0fefca0b4c",
    "first_on": "2026-08-25T17:32:17Z",
    "fixed_on": "2026-08-25T17:32:17Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "1db81fb94c9e3ce7"
   },
   "stretch_reversion": {
    "changes": 1,
@@ -238,7 +267,8 @@
    "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
    "first_on": "2026-08-25T13:19:30Z",
    "fixed_on": "2026-08-25T13:19:30Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "7af1358a8a3412a9"
   },
   "ts_momentum": {
    "changes": 1,
@@ -246,7 +276,8 @@
    "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
    "first_on": "2026-08-25T13:19:30Z",
    "fixed_on": "2026-08-25T13:19:30Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "8a90e6bd3c031b46"
   },
   "vcp": {
    "changes": 1,
@@ -254,7 +285,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "2c95a40cbc52189a"
   },
   "vol_target": {
    "changes": 1,
@@ -262,7 +294,8 @@
    "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
    "first_on": "2026-08-25T13:19:30Z",
    "fixed_on": "2026-08-25T13:19:30Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "62ff8d2272e9e808"
   },
   "volume_spike": {
    "changes": 1,
@@ -270,7 +303,8 @@
    "first_commit": "b0bfc7faf1915495a0f28061dff669f34e3bd579",
    "first_on": "2026-08-27T14:18:56Z",
    "fixed_on": "2026-08-27T14:18:56Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "aefcb2dc4aa17d56"
   },
   "vrp_timing": {
    "changes": 1,
@@ -278,7 +312,8 @@
    "first_commit": "8c9cd135853048b0c176acd0ee561a5795846353",
    "first_on": "2026-10-13T01:39:02Z",
    "fixed_on": "2026-10-13T01:39:02Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "e0596f086f90d1a1"
   },
   "xs_momentum": {
    "changes": 1,
@@ -286,7 +321,8 @@
    "first_commit": "f530a04ffa5fa76c4db28edce26501f0494369f7",
    "first_on": "2026-08-25T13:19:30Z",
    "fixed_on": "2026-08-25T13:19:30Z",
-   "owner": "scripts/run_specifications.py"
+   "owner": "scripts/run_specifications.py",
+   "value_digest": "72fd306dd639e09f"
   }
  },
  "map_version": {

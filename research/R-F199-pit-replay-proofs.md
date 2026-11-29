@@ -1550,3 +1550,142 @@ timestamp was second-hand and was never in the table; it stays **NOT USED**.
 
 **The recommendation is unchanged and comes back with this run, as asked.** (a) O7 + O4/O5, viewing
 every second series. O6 (aux availability stamps) is asked separately, as a door row.
+
+## Part 6 — CL-969, the family fix register fails CLOSED when stale (written 2026-11-29, session A1)
+
+### Route (R4, the seven steps, stopped where answered)
+
+**The claim, with its file and quote.** `tools/family_fixes.py`, its docstring: *"`check`
+re-derives it and fails when the register is stale, and `tests/test_f199_family_fixes.py` runs
+`check`. A grid edit therefore cannot land without its fix being recorded."* 016c6e5f
+(2026-11-20T11:54:35Z) admitted `abnormal_rise_fx` and `abnormal_day_momentum` in
+`adaptive_apex/research/rule_library.py` and the register was not re-derived until a3dc09de
+(17:47:24Z, A3, by hand). Step 1 (our own data): `git log -- config/family_fixes.json` names two
+commits ever, 63191c33 (birth) and a3dc09de (the cure). Step 2 (the failing thing's own
+docstring) answered: it claims an enforcement nothing performs, and the commit history, the
+second owner, shows an unrecorded landing. R4 clause (a): a contradiction between two owners IS
+the finding. A second docstring, `adaptive_apex/research/family_fixes.py`: *"this errs toward
+fewer admissible bars, never more"*, read against `last_fix`, which returns the register's date
+whatever the source now says. A CHANGED family's older date is returned, so bars between the two
+fixes are counted UNSEEN: "more", not "never more". Step 4 (who consumes):
+`pit_replay.replay_judged` through `_default_register` (read once per process, from the release
+export where the loops run, CL-244), into `admissibility_r1`.
+
+### Check what exists (S3)
+
+`tools/capability_inventory.py --check vintage`, `--check kept_blocks`, `--check "series as of"`
+(run the same session for CL-972), and a read of `tools/suite_time.py focused` and
+`adaptive_apex/governance/test_select.py` `direct`. No module verifies a derived register
+against its sources at read time. `test_select.direct` already treats a path named in a test's
+string constant as an edge (`direct_edges`, the `_PATH_IN_STRING` branch), so the selection half
+needs no new mechanism, only a test that names the sources. Nothing in `tools/release.py`,
+`tools/safe_commit.py` or `tools/close_queue.py` reads `family_fixes` (grep, this tree).
+
+### Differential (step 4)
+
+1. **The guard is not selected** (the row's own reading): the landing session's focused set held
+   no `tests/test_f199_*` (114 files over 016c6e5f's paths, measured by A1 2026-11-20). Against it
+   being the WHOLE gap: a selected red test only tells the lander. It cannot make the register
+   current in the same commit (item 2), and it does nothing for a release built in between.
+2. **The register cannot be current in the commit that changes a grid.** A fix's time is that
+   commit's own committer time (`_commits`, `%cI`), so the commit cannot carry it. The register
+   ALWAYS trails by one commit, and a release built from the grid commit ships a register that is
+   wrong about the family. Evidence: `derive` reads committed history only.
+3. **The reader trusts a register it could check.** The release export carries the three source
+   files, and the VALUES the dates belong to are re-derivable from them with no git; only the
+   dates need git. Evidence: `specs_values` / `library_values` / `map_value` are pure AST functions.
+
+(2) and (3) separate it: (1) alone leaves a stale register in force; (3) makes any stale register
+harmless wherever it is read, including the one-commit gap (2) guarantees.
+
+### Gap (R3)
+
+**Missing:** a read-time check that a register entry's date still belongs to the value in force.
+**What the system does today in its absence:** for a CHANGED family it returns the older date and
+the replay labels ADMISSIBLE window bars the family was designed with in view (fails OPEN); for a
+NEW family it returns None (FIX_UNKNOWN, closed); for a moved map version under a spawned
+strategy, the old map date still decided (fails OPEN).
+**What the mechanism does that the check does not require:** it protects every reader of the
+register in every tree, the release included, whether or not any test ran, and it covers the
+one-commit gap that no pre-commit check can close.
+
+### Classification (step 6)
+
+Not money, not a venue order, not the universe or compliance, not an amendment, not an
+append-only rewrite (the register is a derived config file; the two wrong docstring sentences are
+struck and dated in place), no external send. **No new number in a decision path:** the label is
+record-only (CL-721 "a"; `replay_judged`: "RECORDS ONLY: nothing in the block is read by a
+verdict"). K05, engineering; no ruling.
+
+### Pre-mortem (step 7): "it failed in a month. Why?"
+
+- **A family reads FIX_UNKNOWN for days because nobody re-derives.** Closed, so safe, but labels
+  are lost. The reason sits in the loaded register's `stale` block; `test_twin_committed_register_is_current`
+  still reds the next close, and the new test file is selected by every source (pinned).
+- **The digest flips on a formatting-only edit.** No: the value is an `ast.dump`, as before, and
+  one function writes and verifies.
+- **The extraction rules drift between the tool and the reader.** Removed by construction: one
+  definition, in `adaptive_apex/research/family_fixes.py`, imported by the tool.
+- **A source file is missing in some tree.** Read as empty, so its families fail closed (stated).
+- **Cost:** one AST parse of three files per process (`_default_register` caches the load).
+
+### Research (step 8), graded
+
+Fetched by a research-leg agent 2026-11-29 and quoted from the pages. The prose of *Build Systems
+à la Carte* and Adams & Sasse 1999 could NOT be read (403 / unreadable PDF) and is not cited.
+
+| # | Source | Grade | Finding, quoted | Scope |
+|---|---|---|---|---|
+| 1 | Saltzer & Schroeder 1975, §I.A.3(b), https://www.cs.virginia.edu/~evans/cs551/saltzer/ | A (design principle, long accepted; no measurement) | a permission-based mistake *"tends to fail by refusing permission, a safe situation, since it will be quickly detected"*; an exclusion-based one *"tends to fail by allowing access, a failure which may go unnoticed in normal use."* | Access control; gives no cost of refusing. Our use is an analogy, stated as one. |
+| 2 | Shake 0.19.9 `Change`, https://hackage-content.haskell.org/package/shake-0.19.9/docs/Development-Shake.html | B (the tool's own spec; open source, sells nothing; no figure measured) | ChangeDigest: *"a file has changed if its digest changes"*; *"Use this mode if modification times on your file system are unreliable."* | Rebuildable targets; silent on what to do once staleness is found. |
+| 3 | build-1.1 `Build.Trace` (companion code to Mokhov, Mitchell & Peyton Jones), https://hackage.haskell.org/package/build-1.1/docs/Build-Trace.html | B (as 2) | verifying traces decide up-to-date given *"a function to compute the hash of a key's current value"* against recorded hashes | A model; the paper's prose not read. |
+| 4 | Herley 2009, NSPW, abstract, https://www.microsoft.com/en-us/research/publication/so-long-and-no-thanks-for-the-externalities-the-rational-rejection-of-security-advice-by-users/ | A (peer-reviewed; abstract only) | **Argues the other way:** *"the burden of following the security advice"* / *"is actually greater than the direct losses caused by the attack."* | Human-facing advice; reaches a machine-read record-only label only through alarm fatigue, and FIX_UNKNOWN raises no alert. |
+
+Decided on A (1); shaped by B (2, 3: verify the VALUE by digest, the verifying-trace shape, not
+an order or a time); (4) answered: the burden is hours of UNKNOWN on a record-only field with no
+human in the loop. **E:** count FIX_UNKNOWN-hours once anything reads the label (nothing does today).
+
+### Reconciliation (step 9)
+
+The code trusts the register and trails it by a commit by design. The vault (CL-969, OPEN) names
+the selection half. The research says verify by content and refuse on doubt. **Why they
+disagree:** the docstring's "cannot land" was an assumption that never held, because a commit
+cannot carry its own time; the row was written from the symptom (a red test nobody saw), so it
+named selection. Reconciled: build read-time verification AND selection.
+
+### Measured on our stores (step 10)
+
+`research/measure_cl969_register_staleness.py`, record `artifacts/cl969_register_staleness/run1.json`,
+measured on this tree over every commit since the register's birth (63191c33) touching it or its
+three sources: **6 commits read, 2 stale spans, both NEW** (`abnormal_day_momentum`,
+`abnormal_rise_fx`, 016c6e5f 2026-11-20T11:54:35Z to a3dc09de 17:47:24Z, 5 h 53 min), **0
+CHANGED**. The open direction is shown by the plant, not by history. **Live exposure today:
+none:** the loops run release 9af1181e (`releases/current/RELEASE.json`), which predates R1
+(63191c33 is not its ancestor) and carries no register; exposure begins at the next adoption.
+Small N, stated.
+
+### Simulation (step 13)
+
+Not required: no figure, threshold or policy in a decision path moves. The label is record-only,
+and the change turns a wrong date into an unknown one; the plants carry the evidence.
+
+### Plants (step 12), run on the base before the fix
+
+`tests/test_cl969_register_fails_closed.py`, 11 collected. On the base (9270eb7c): 5 failed, 6
+passed. The grid plant returned `LastFix(family='ma_cross', fixed_on='2026-08-25', ...)` where
+None was required; the map plant returned the map's 2026-10-13; the digest-less and end-to-end
+tests failed the same way; `compare` did not exist. The twin passed. After the fix: 22 of 22 with
+`tests/test_f199_r1_admissibility.py` (11, unchanged).
+
+### Break-test (step 14)
+
+Reused holdout, hindsight labels, small N per cell, uncounted trials: not applicable (no
+statistic is computed). Cost differences: none. **A settled ruling it re-opens:** R1 (addendum
+1316) ruled what ADMISSIBLE means and that FIX_UNKNOWN is never admissible; this routes a stale
+entry to the ruled FIX_UNKNOWN, so nothing ruled moves. **An existing module it duplicates:**
+none; the extraction rules MOVED into the reader so there is one copy.
+
+**Agreement:** the code, the vault and the research agree the register must not be trusted past
+its sources. They DISAGREE on scope (the vault names selection; the code's docstring claimed
+enforcement); the build takes the research's fuller reading and keeps the selection half. History
+has 0 CHANGED spans, so the open-failure case rests on the plant alone, stated as the limit.

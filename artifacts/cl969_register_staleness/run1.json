@@ -1,0 +1,64 @@
+{
+ "head": "9270eb7c",
+ "birth": "63191c33",
+ "commits_read": 6,
+ "spans": [
+  {
+   "family": "abnormal_day_momentum",
+   "kind": "NEW",
+   "from": "2026-11-20T11:54:35Z",
+   "from_commit": "016c6e5f",
+   "to": "2026-11-20T17:47:24Z",
+   "to_commit": "a3dc09de"
+  },
+  {
+   "family": "abnormal_rise_fx",
+   "kind": "NEW",
+   "from": "2026-11-20T11:54:35Z",
+   "from_commit": "016c6e5f",
+   "to": "2026-11-20T17:47:24Z",
+   "to_commit": "a3dc09de"
+  }
+ ],
+ "per_commit": [
+  {
+   "commit": "63191c33",
+   "at": "2026-11-18T19:58:28Z",
+   "stale": []
+  },
+  {
+   "commit": "5842831b",
+   "at": "2026-11-18T21:25:35Z",
+   "stale": []
+  },
+  {
+   "commit": "ba49f9b6",
+   "at": "2026-11-20T11:06:09Z",
+   "stale": []
+  },
+  {
+   "commit": "f72139a5",
+   "at": "2026-11-20T11:46:38Z",
+   "stale": []
+  },
+  {
+   "commit": "016c6e5f",
+   "at": "2026-11-20T11:54:35Z",
+   "stale": [
+    [
+     "abnormal_day_momentum",
+     "NEW"
+    ],
+    [
+     "abnormal_rise_fx",
+     "NEW"
+    ]
+   ]
+  },
+  {
+   "commit": "a3dc09de",
+   "at": "2026-11-20T17:47:24Z",
+   "stale": []
+  }
+ ]
+}

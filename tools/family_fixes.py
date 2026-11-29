@@ -8,8 +8,16 @@ The standing loops run from a release export, which has NO `.git` (CL-244). So t
 git-derived half of a family's fix cannot be read at run time. This tool derives it ONCE,
 from git, into `config/family_fixes.json`, a committed register that
 `adaptive_apex/research/family_fixes.py` reads with no git. `check` re-derives it and fails
-when the register is stale, and `tests/test_f199_family_fixes.py` runs `check`. A grid
-edit therefore cannot land without its fix being recorded.
+when the register is stale, and `tests/test_f199_family_fixes.py` runs `check`. ~~A grid
+edit therefore cannot land without its fix being recorded.~~
+
+*(Struck 2026-11-29, F199 / CL-969, session A1: false. 016c6e5f landed two admissions unrecorded,
+and the register was stale 5 h 53 min until a3dc09de. A fix's time is the grid commit's own, so
+the register always trails it by a commit, and the test was not in the landing session's focused
+set. What holds now: each entry carries `value_digest`, and the run-time reader re-reads the
+value from the shipped source and treats a moved family as having NO fix (FIX_UNKNOWN), so a
+stale register fails closed wherever it is read; and `tests/test_cl969_register_fails_closed.py`
+names every source, so the focused selector picks it for any change to one.)*
 
     py -3.14 tools/family_fixes.py build     # write config/family_fixes.json
     py -3.14 tools/family_fixes.py check     # exit 1 when the register is stale
@@ -30,7 +38,6 @@ too LATE, never too early (R1's stated limit (i), note Part 4 step 3).
 """
 from __future__ import annotations
 
-import ast
 import datetime as dt
 import json
 import subprocess
@@ -42,11 +49,11 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from adaptive_apex.governance import git_env  # noqa: E402
+# CL-969: the extraction rules live with the run-time reader, which re-reads them to verify
+from adaptive_apex.research.family_fixes import (  # noqa: E402,F401
+    LIBRARY, MAP, SPECS, library_values, map_value, specs_values, value_digest)
 
 REGISTER = REPO / "config" / "family_fixes.json"
-SPECS = "scripts/run_specifications.py"
-LIBRARY = "adaptive_apex/research/rule_library.py"
-MAP = "adaptive_apex/research/shape_family_map.py"
 
 
 def _git(args: List[str], repo: Path) -> str:
@@ -70,62 +77,6 @@ def _show(sha: str, path: str, repo: Path) -> Optional[str]:
         return _git(["show", f"{sha}:{path}"], repo)
     except subprocess.CalledProcessError:
         return None
-
-
-def _assign(tree: ast.AST, name: str):
-    for node in tree.body:
-        tgt = None
-        if isinstance(node, ast.Assign) and len(node.targets) == 1:
-            tgt = node.targets[0]
-        elif isinstance(node, ast.AnnAssign):
-            tgt = node.target
-        if isinstance(tgt, ast.Name) and tgt.id == name:
-            return node.value
-    return None
-
-
-def _dict_entries(node) -> Dict[str, str]:
-    if not isinstance(node, ast.Dict):
-        return {}
-    out = {}
-    for k, v in zip(node.keys, node.values):
-        if isinstance(k, ast.Constant) and isinstance(k.value, str):
-            out[k.value] = ast.dump(v, annotate_fields=False)
-    return out
-
-
-def specs_values(src: str) -> Dict[str, str]:
-    """family -> the AST of its GRIDS value in run_specifications."""
-    try:
-        return _dict_entries(_assign(ast.parse(src), "GRIDS"))
-    except SyntaxError:
-        return {}
-
-
-def library_values(src: str) -> Dict[str, str]:
-    """ADMITTED family -> the AST of (grid, candidate, admitted scope) in rule_library."""
-    try:
-        tree = ast.parse(src)
-    except SyntaxError:
-        return {}
-    cands, scope = _assign(tree, "CANDIDATES"), _dict_entries(_assign(tree, "ADMITTED_SCOPE"))
-    out = {}
-    if isinstance(cands, ast.Dict):
-        for k, v in zip(cands.keys, cands.values):
-            if not (isinstance(k, ast.Constant) and k.value in scope):
-                continue
-            if isinstance(v, ast.Call) and len(v.args) >= 3:
-                gc = ast.dump(ast.Tuple(elts=list(v.args[1:3]), ctx=ast.Load()), annotate_fields=False)
-                out[k.value] = gc + "|" + scope[k.value]
-    return out
-
-
-def map_value(src: str) -> Dict[str, str]:
-    try:
-        v = _assign(ast.parse(src), "MAP_VERSION")
-    except SyntaxError:
-        return {}
-    return {"MAP_VERSION": v.value} if isinstance(v, ast.Constant) else {}
 
 
 def _walk(path: str, extract, repo: Path) -> Dict[str, dict]:
@@ -157,6 +108,8 @@ def derive(repo: Path = REPO) -> dict:
         if f in src:
             e = dict(src[f])
             e["owner"] = LIBRARY if f in current_lib else SPECS
+            # CL-969: the value this date belongs to, so a reader with no git can see it moved
+            e["value_digest"] = value_digest(current_lib[f] if f in current_lib else current_specs[f])
             fams[f] = e
     m = mp.get("MAP_VERSION")
     cur_map = map_value((repo / MAP).read_text(encoding="utf-8")).get("MAP_VERSION")
@@ -182,12 +135,20 @@ def check(repo: Path = REPO) -> List[str]:
         have = json.loads((repo / "config" / "family_fixes.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         return [f"register unreadable: {exc}"]
+    return compare(have, want)
+
+
+def compare(have: dict, want: dict) -> List[str]:
+    """`check`'s comparison of a register against a derivation: the fix date and commit, and
+    (CL-969) the value digest, which the run-time reader verifies against the source."""
     out = []
     hf, wf = have.get("families", {}), want["families"]
     for f in sorted(set(hf) | set(wf)):
         a, b = hf.get(f), wf.get(f)
         if not a or not b or (a.get("fixed_on"), a.get("commit")) != (b.get("fixed_on"), b.get("commit")):
             out.append(f"{f}: register {a and a.get('fixed_on')} / git {b and b.get('fixed_on')}")
+        elif a.get("value_digest") != b.get("value_digest"):
+            out.append(f"{f}: register value {a.get('value_digest')} / source {b.get('value_digest')}")
     hm, wm = have.get("map_version") or {}, want.get("map_version") or {}
     if (hm.get("value"), hm.get("fixed_on")) != (wm.get("value"), wm.get("fixed_on")):
         out.append(f"map_version: register {hm} / git {wm}")
