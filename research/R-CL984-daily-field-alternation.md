@@ -425,3 +425,70 @@ recommendation of (c1) alone. If K1-K3 fail, (c1) is withdrawn.
 
 A measurement leg on our 14 symbols (both fields over one window: how often each rule's position
 differs) is reported beside the simulation, with no pass or fail word.
+
+## 15. Step 4 — pre-registration, committed before the gate exists (2026-11-29, session A11)
+
+**Gate to come, committed ALONE after this section and before any scored run:**
+`scripts/mc_cl984_field_choice.py`. Pure simulation, stdout only, writes nothing.
+
+**Worlds** (every figure CHOSEN A PRIORI, R1):
+- 2,520 daily bars (ten years of 252). Log returns are iid normal with drift 0.06/252 and
+  volatility 0.25/sqrt(252), a generic equity. Start price 100.
+- Dividends are quarterly (every 63 bars). The annual yield y is drawn uniform on [0.01, 0.06],
+  the range of the dividend gaps section 4 measured. On an ex-date the raw close drops by
+  D = (y/4) × the previous close.
+- **Kinds:** DIV (dividends, no split); SPLIT (dividends plus one split, ratio drawn from {2, 5, 10,
+  50}, the last being 005930.KO's, at a bar drawn uniformly in the middle 80%, NOT confirmed, so the
+  raw series carries it as `_split_adjusted` would leave it); TWIN (no dividend, no split).
+- **Truth** is the total-return series (dividend reinvested at the ex-date close). **Adjusted** is
+  the back-adjusted close as of the download bar: each bar is multiplied by the product, over every
+  later event, of (1 − D / previous close) for a dividend and 1/ratio for a split, the method the
+  vendor describes (*"adjusted for both splits and dividends"*, section 10). **Raw** is the traded
+  close.
+
+**Rules** (the forward legs' families): ma_cross (long when the 20-bar mean of the series is
+above the 100-bar mean, else flat); breakout (enter long on a close above the prior 55-bar high,
+exit on a close below the prior 20-bar low); buy-and-hold (long from bar 100). The decision on
+bar t takes the return of bar t+1, as the forward stage fills (*"a decision on bar d fills at the
+next bar's close"*). Annualised return = 252 × the mean daily strategy return.
+
+**Cells:** kind (DIV, SPLIT, TWIN) × rule (3) × seed. **Seeds:** 984, 20261129, and fresh 7 (declared
+now). **200 worlds per cell.**
+
+**Criteria, exactly as section 14 fixed them, per cell:**
+- **K1** (DIV and SPLIT cells): |mean over worlds of (annualised return of the rule's positions,
+  evaluated on Adjusted) − (the same positions evaluated on Truth)| ≤ 0.002. The positions are
+  computed on Adjusted.
+- **K2** (SPLIT cells): over every world and every bar, max |one-day return of Adjusted − one-day
+  return of Truth| ≤ 0.01.
+- **K3** (DIV and SPLIT cells): the judge's annualised return (rule computed and evaluated on
+  Adjusted) minus the forward stage's (computed and evaluated on the forward field) is exactly 0
+  under c1, which reads Adjusted. The c0 plant's forward stage reads Raw; its mean absolute
+  difference must be ≥ 0.5 × the mean planted y of the cell.
+- **K4** (ma_cross and breakout, DIV and SPLIT cells): the positions computed on Adjusted as
+  downloaded at bar 2,520 − 63 (before the last dividend), against the positions on Adjusted as
+  downloaded at bar 2,520, over the days both cover. The share of days whose position differs,
+  mean over worlds, is ≤ 0.01.
+- **Plants:** c2 (positions and evaluation on Raw) must FAIL K1 and K2. c0 must FAIL K3 by the
+  rule above. **Twin:** every criterion passes, and Raw equals Adjusted bar for bar.
+- **Decision rule (section 14):** (c1) is recommended as stated if K1-K4 pass in every cell on
+  every seed and the plants fail as stated. If K4 fails, the restatement cost goes to Hussain
+  beside (c1) and (c2), with no recommendation of (c1) alone. If any of K1-K3 fails, (c1) is
+  withdrawn. A plant that does not fail as stated is reported as a defect of the gate, not
+  explained away.
+
+**Predictions stated before any run** (so a pass is not read as more than it is):
+1. **K1 and K4 may pass by construction.** A multiplicative back-adjustment makes Adjusted's daily
+   return equal Truth's, and a later event scales the whole past by one constant, to which a
+   ratio-of-means or a high/low rule is invariant. If so, the gate shows (c1) is exact in this
+   model. It does not show robustness to a vendor using an ADDITIVE adjustment, which the gate
+   does not model. That is a stated limit.
+2. **The c0 plant may not reach 0.5 × y on ma_cross and breakout** in DIV cells. Their exposure is
+   partial (perhaps 40-60%), and the dividend gap scales with exposure. If it falls short, the
+   plant has not failed as stated, and that is reported. The threshold is not moved (R3: nothing
+   about the check changes to accommodate the result).
+
+**Measurement leg** (reported, no pass or fail word): on the 14 non-US forward symbols, both
+fields fetched once each through the existing EODHD adapter over 2016-01-01 to 2026-11-28. For
+each rule, the share of days whose position differs between the fields, and the annualised
+return gap. Script to come with the results: `research/measure_cl984_field_rules.py`.
