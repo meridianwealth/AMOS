@@ -533,7 +533,8 @@ def cost_drift(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
     out = []
     for v in verdicts:
         status = str(v.get("status") or "")
-        if status in ("DRIFT", "ABSENT"):
+        # F85 / CL-741: the one tuple, which carries STATISTIC_DEPENDENT too
+        if status in vfm.ACTED_STATUSES:
             inst = str(v.get("instrument") or "?"); venue = str(v.get("venue") or "?")
             out.append(Candidate(P1, f"cost:{status}:{inst}:{venue}", f"{inst}/{venue}",
                                  f"COST {status}",

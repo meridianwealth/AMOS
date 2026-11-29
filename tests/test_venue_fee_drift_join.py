@@ -25,9 +25,13 @@ ISUS_ROW = {"run_on": "2026-10-01", "venue": "ibkr", "instrument": "ISUS",
             "raw": {"amount": {"amount": "10.03 GBP (0.1222 Shares)",
                                "commission": "1.00 ... 1.06 GBP",
                                "total": "~ 11.06 GBP"}}}
+#: F85 / CL-741 (2026-11-29): the stored row's own p90 (1.425, the 2026-10-01
+#: CHFZAR row of `data/health/ibkr_quote_spreads.jsonl`) is carried, because an
+#: undeclared point is now read against both the median and the p90.
 BARE_SPREAD = {"run_on": "2026-10-01", "venue": "ibkr", "instrument": "CHFZAR",
                "source": "quote sample", "measured": True,
-               "median_spread_bps": 1.226, "two_sided": 12, "samples": 12}
+               "median_spread_bps": 1.226, "p90_spread_bps": 1.425,
+               "two_sided": 12, "samples": 12}
 
 
 def test_a_bare_symbol_joins_to_the_one_registry_id_at_its_venue():

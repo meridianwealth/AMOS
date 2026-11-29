@@ -1,0 +1,327 @@
+{
+ "R24": {
+  "green": [
+   "venue_fee_measure.drift_vs_registry as shipped, which reads an undeclared point against both the median and the p90 (R-CL741-1 option (c'), ruled)"
+  ],
+  "red": [
+   "the pre-build median read of an undeclared point (reimplemented and frozen here), scored as the built reader: it must fail conformance and the pre-registered P90/T plant"
+  ],
+  "same_path": "both arms read the same row drawn by the pre-registered gate's own world generator, against the shipped default registry's undeclared CHFZAR point and Kraken's zero-spread point",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the ordinal of --run-on"
+  }
+ },
+ "nights_per_cell": 100,
+ "per_seed": {
+  "11": {
+   "green": true,
+   "plant_median_read": {
+    "C1": {
+     "MEAN": 0.2412,
+     "MEDIAN": 0.0088,
+     "P90": 0.2692
+    },
+    "C2": {
+     "a": 0.1731,
+     "c": 0.1731
+    },
+    "C3": {
+     "MEAN": 0.0,
+     "MEDIAN": 0.0,
+     "P90": 0.0
+    },
+    "C4": {
+     "MEAN": 1.0,
+     "MEDIAN": 1.0,
+     "P90": 0.9583
+    },
+    "c_wrong_P90_T": 0.975,
+    "clauses": {
+     "C1": false,
+     "C2": false,
+     "C3": true,
+     "C4": true
+    },
+    "conformance": {
+     "examples": [
+      {
+       "got": "EQUAL",
+       "row": {
+        "instrument": "CHFZAR.FOREX",
+        "median_spread_bps": 1.404,
+        "p90_spread_bps": 2.894
+       },
+       "ruled": "STATISTIC_DEPENDENT"
+      },
+      {
+       "got": "EQUAL",
+       "row": {
+        "instrument": "CHFZAR.FOREX",
+        "median_spread_bps": 1.255,
+        "p90_spread_bps": 3.028
+       },
+       "ruled": "STATISTIC_DEPENDENT"
+      },
+      {
+       "got": "EQUAL",
+       "row": {
+        "instrument": "CHFZAR.FOREX",
+        "median_spread_bps": 1.366,
+        "p90_spread_bps": 2.774
+       },
+       "ruled": "STATISTIC_DEPENDENT"
+      }
+     ],
+     "mismatch": 10052,
+     "nights": 30900
+    }
+   },
+   "plant_red": true,
+   "shipped": {
+    "C1": {
+     "MEAN": 0.0008,
+     "MEDIAN": 0.0088,
+     "P90": 0.0037
+    },
+    "C2": {
+     "a": 0.1731,
+     "c": 0.0044
+    },
+    "C3": {
+     "MEAN": 0.1083,
+     "MEDIAN": 0.1367,
+     "P90": 0.02
+    },
+    "C4": {
+     "MEAN": 0.9458,
+     "MEDIAN": 0.9258,
+     "P90": 0.9575
+    },
+    "c_wrong_P90_T": 0.015,
+    "clauses": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "conformance": {
+     "examples": [],
+     "mismatch": 0,
+     "nights": 30900
+    }
+   }
+  },
+  "7": {
+   "green": true,
+   "plant_median_read": {
+    "C1": {
+     "MEAN": 0.2404,
+     "MEDIAN": 0.0096,
+     "P90": 0.2612
+    },
+    "C2": {
+     "a": 0.1704,
+     "c": 0.1704
+    },
+    "C3": {
+     "MEAN": 0.0,
+     "MEDIAN": 0.0,
+     "P90": 0.0
+    },
+    "C4": {
+     "MEAN": 1.0,
+     "MEDIAN": 1.0,
+     "P90": 0.97
+    },
+    "c_wrong_P90_T": 0.9733,
+    "clauses": {
+     "C1": false,
+     "C2": false,
+     "C3": true,
+     "C4": true
+    },
+    "conformance": {
+     "examples": [
+      {
+       "got": "EQUAL",
+       "row": {
+        "instrument": "CHFZAR.FOREX",
+        "median_spread_bps": 1.37,
+        "p90_spread_bps": 2.826
+       },
+       "ruled": "STATISTIC_DEPENDENT"
+      },
+      {
+       "got": "EQUAL",
+       "row": {
+        "instrument": "CHFZAR.FOREX",
+        "median_spread_bps": 1.344,
+        "p90_spread_bps": 3.106
+       },
+       "ruled": "STATISTIC_DEPENDENT"
+      },
+      {
+       "got": "EQUAL",
+       "row": {
+        "instrument": "CHFZAR.FOREX",
+        "median_spread_bps": 1.312,
+        "p90_spread_bps": 2.978
+       },
+       "ruled": "STATISTIC_DEPENDENT"
+      }
+     ],
+     "mismatch": 10114,
+     "nights": 30900
+    }
+   },
+   "plant_red": true,
+   "shipped": {
+    "C1": {
+     "MEAN": 0.0017,
+     "MEDIAN": 0.0096,
+     "P90": 0.0013
+    },
+    "C2": {
+     "a": 0.1704,
+     "c": 0.0042
+    },
+    "C3": {
+     "MEAN": 0.0917,
+     "MEDIAN": 0.165,
+     "P90": 0.0117
+    },
+    "C4": {
+     "MEAN": 0.9475,
+     "MEDIAN": 0.9158,
+     "P90": 0.97
+    },
+    "c_wrong_P90_T": 0.005,
+    "clauses": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "conformance": {
+     "examples": [],
+     "mismatch": 0,
+     "nights": 30900
+    }
+   }
+  },
+  "739949": {
+   "green": true,
+   "plant_median_read": {
+    "C1": {
+     "MEAN": 0.2429,
+     "MEDIAN": 0.0112,
+     "P90": 0.2654
+    },
+    "C2": {
+     "a": 0.1732,
+     "c": 0.1732
+    },
+    "C3": {
+     "MEAN": 0.0,
+     "MEDIAN": 0.0,
+     "P90": 0.0
+    },
+    "C4": {
+     "MEAN": 1.0,
+     "MEDIAN": 1.0,
+     "P90": 0.9642
+    },
+    "c_wrong_P90_T": 0.9783,
+    "clauses": {
+     "C1": false,
+     "C2": false,
+     "C3": true,
+     "C4": true
+    },
+    "conformance": {
+     "examples": [
+      {
+       "got": "EQUAL",
+       "row": {
+        "instrument": "CHFZAR.FOREX",
+        "median_spread_bps": 1.512,
+        "p90_spread_bps": 2.947
+       },
+       "ruled": "STATISTIC_DEPENDENT"
+      },
+      {
+       "got": "EQUAL",
+       "row": {
+        "instrument": "CHFZAR.FOREX",
+        "median_spread_bps": 1.427,
+        "p90_spread_bps": 2.896
+       },
+       "ruled": "STATISTIC_DEPENDENT"
+      },
+      {
+       "got": "EQUAL",
+       "row": {
+        "instrument": "CHFZAR.FOREX",
+        "median_spread_bps": 1.242,
+        "p90_spread_bps": 3.096
+       },
+       "ruled": "STATISTIC_DEPENDENT"
+      }
+     ],
+     "mismatch": 10127,
+     "nights": 30900
+    }
+   },
+   "plant_red": true,
+   "shipped": {
+    "C1": {
+     "MEAN": 0.0017,
+     "MEDIAN": 0.0112,
+     "P90": 0.0008
+    },
+    "C2": {
+     "a": 0.1732,
+     "c": 0.0046
+    },
+    "C3": {
+     "MEAN": 0.1033,
+     "MEDIAN": 0.1567,
+     "P90": 0.0117
+    },
+    "C4": {
+     "MEAN": 0.9483,
+     "MEDIAN": 0.9275,
+     "P90": 0.9642
+    },
+    "c_wrong_P90_T": 0.0033,
+    "clauses": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "conformance": {
+     "examples": [],
+     "mismatch": 0,
+     "nights": 30900
+    }
+   }
+  }
+ },
+ "plant_red": true,
+ "pre_registered_gate": "scripts/mc_cl741_undeclared_statistic.py (cc29f8c0), imported, unchanged",
+ "registered_bps": 1.309,
+ "run_on": "2026-11-29",
+ "seeds": [
+  7,
+  11,
+  739949
+ ],
+ "target": "FX_CHFZAR_IBKR_INTERIM_UNMEASURED@3",
+ "tolerance_rel": 0.25,
+ "verdict": "GREEN"
+}

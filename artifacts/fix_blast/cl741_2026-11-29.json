@@ -1,0 +1,60 @@
+{
+ "after_run": {
+  "rc": 0,
+  "seconds": 628.7,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 509.0,
+  "stderr_tail": ""
+ },
+ "appeared": [],
+ "base": "ac8dccde",
+ "base_sha": "ac8dccde",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the working tree",
+ "before_run": {
+  "rc": 0,
+  "seconds": 736.7,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/alerts/rules.py",
+  "adaptive_apex/execution/venue_fee_measure.py",
+  "adaptive_apex/health/full_assurance.py",
+  "scripts/mc_cl741_built_conformance.py (untracked)",
+  "tests/test_cl711_spread_statistic.py",
+  "tests/test_cl741_both_statistics.py (untracked)",
+  "tests/test_venue_fee_drift_join.py",
+  "tests/test_venue_fee_measure.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.MILESTONE_LEDGER.md",
+  "ARCH.append_only.bg_parked.jsonl",
+  "ARCH.append_only.checker_events.jsonl",
+  "ARCH.append_only.closure_chain.jsonl",
+  "ARCH.append_only.findings.jsonl",
+  "ARCH.append_only.freeze_board_history.jsonl",
+  "ARCH.append_only.harness_runs.jsonl",
+  "ARCH.append_only.harness_runs_sources.jsonl",
+  "ARCH.append_only.loop_stage_snapshots.jsonl",
+  "ARCH.append_only.milestone_scores.jsonl",
+  "ARCH.append_only.opportunity_traces.jsonl",
+  "ARCH.append_only.refresh_log.jsonl",
+  "ARCH.append_only.repo_watch.jsonl",
+  "ARCH.append_only.task_results.jsonl",
+  "ARCH.append_only.work_orders.jsonl",
+  "HC.blank_field",
+  "HC.repeat_failure",
+  "HC.structure",
+  "Q17.C1",
+  "Q50.G1"
+ ],
+ "questions_after": 283,
+ "questions_before": 283,
+ "run_on": "2026-11-29",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}

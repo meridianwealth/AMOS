@@ -747,7 +747,7 @@ def run_full_assurance(run_on: str, root: str = ".",
         # names the registry act); GREEN when every measured figure
         # matches. Nothing here changes the registry.
         from adaptive_apex.execution.venue_fee_measure import (
-            drift_vs_registry, latest_measurements, one_line as _drift_line)
+            ACTED_STATUSES, drift_vs_registry, latest_measurements, one_line as _drift_line)
         from .capability import capability_receipt
         # CL-456 (ruled in addendum 988): how far each declared Kraken walk
         # figure has moved from the kappa store since its run day, as of
@@ -770,7 +770,8 @@ def run_full_assurance(run_on: str, root: str = ".",
         verdicts = drift_vs_registry(rows, on=run_on)
         line = _drift_line(verdicts, walk_drift=walk_drift)
         v9_lines["cost_drift"] = line
-        bad = [v for v in verdicts if v["status"] in ("DRIFT", "ABSENT")]
+        # F85 / CL-741: AMBER on STATISTIC_DEPENDENT as on DRIFT and ABSENT
+        bad = [v for v in verdicts if v["status"] in ACTED_STATUSES]
         return [capability_receipt(
             run_on=run_on, question_id="cost.drift",
             outcome="AMBER" if bad else "GREEN", detail=line,

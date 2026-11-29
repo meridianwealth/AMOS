@@ -677,3 +677,81 @@ second replay above). That is logged as a fault through the door and is not fixe
 **So the reading on record is:** NOT READY by the tool, for a cause the tool cannot be shown, with the
 order verifiable by hand in five commits. Whether the ask is presented on that basis is
 amos-assistant's and Hussain's call, not this note's.
+
+## 18. CL-741 BUILT — option (c′) as ruled (2026-11-29, session A9, claim at ac8dccde)
+
+**The ruling.** R-CL741-1, option (c′), RULED by Hussain, "both" (ledger note d374390f under addendum 1421). Not
+ruled, and not built: declaring the 56 points.
+
+**Gap (R3).** Missing: a reading of an undeclared registered spread that gives a verdict only where the choice of
+statistic cannot overturn it, an act that names no statistic, and a third state the consumers raise. What the
+system did without it: `drift_vs_registry` read every undeclared point against the sample median alone
+(*"stat = declared or "median""*), labelled it UNDECLARED, and on DRIFT prescribed *"a new dated version with the
+measured median spread"*. Both consumers acted on DRIFT and ABSENT only.
+
+**Built.**
+- `venue_fee_measure._undeclared_spread_verdict`: an undeclared point is read against the row's median AND its
+  p90, each by `_spread_equal` (the reader's unchanged 25% tolerance and 1 bp touch bound). EQUAL if both EQUAL,
+  DRIFT if both DRIFT, otherwise **STATISTIC_DEPENDENT**, whose detail carries both figures and which statistic
+  read which way. A row lacking either statistic is NOT_COMPARABLE; neither is read alone in its place (the
+  CL-711 rule, extended). The verdict carries `measured_median_bps` and `measured_p90_bps`; `measured_bps` stays
+  the median so the nightly line's existing shape holds.
+- A DRIFT on an undeclared point reads *"say which statistic the registered point is, then a new dated version at
+  that statistic; no statistic is prescribed here"* (repair 2).
+- `ACTED_STATUSES = ("DRIFT", "ABSENT", "STATISTIC_DEPENDENT")`, read by BOTH consumers: `alerts.rules.cost_drift`
+  raises a P1 candidate `cost:STATISTIC_DEPENDENT:<inst>:<venue>`, and `full_assurance._cost_drift` reads AMBER
+  (repair 3). Neither keeps its own list, and a test fails if one does.
+- `_drift_text` names the STATISTIC_DEPENDENT rows with both figures.
+- A declared schedule (AMD.US and CHRW.US v2, p90) is read exactly as before.
+
+**What the mechanism does that the check does not require:** any consumer added later reads the one tuple, so the
+third state cannot go quiet in one place; a row the samplers did not fill is refused, not half-read; and the act
+text is the same for every undeclared point, so no future DRIFT can choose a statistic by default.
+
+**Classification.** Ruled by Hussain; no figure moves, the tolerance and the touch bound are unchanged, `price()`
+reads none of it. One design detail is mine and goes as a provisional: a row carrying the median but no p90 is
+NOT_COMPARABLE (the ruling reads both; the alternative, the median alone, is option (a) on that row). Today no
+stored row lacks a p90 (169 of 169 carry one), so it moves no verdict.
+
+**Pre-mortem.** Assume it failed in a month. (1) A wide sample (EURUSD-like, p90/median 2.00) reads
+STATISTIC_DEPENDENT most healthy nights and the P1 alert is muted as noise: section 15 measured it, and it is the
+ruled cost; the alert's own text names the act (say which statistic), which ends it for that point. (2) A
+sampler is added that writes a median and no p90: every undeclared row it feeds reads NOT_COMPARABLE, which the
+nightly line names. (3) Kraken's tail nights raise P1 for a 1 bp touch bound whose basis is undeclared: 4 of 168
+stored rows, about 2%.
+
+**Measured on our stores** (2026-11-29, read only, the live `data/health` ledgers, scratch `m741b.py`): 169
+spread rows (9 more Kraken rows than section 12's 160). Under the built reader: 157 Kraken EQUAL, 2 Kraken DRIFT,
+**4 Kraken STATISTIC_DEPENDENT**, 4 CHFZAR EQUAL, 1 EURUSD DRIFT, 1 ABSENT (the early CHFZAR row); no
+NOT_COMPARABLE. Tonight (`latest_measurements`, on 2026-11-29): EQUAL 2, SKIPPED 18, nothing raised; the IBKR
+sampler has still not run since 2026-10-20.
+
+**Simulated.** `scripts/mc_cl741_built_conformance.py --run-on 2026-11-29` (R24 literal; seeds 7, 11, 739949). It
+imports the pre-registered gate (cc29f8c0) unchanged for its worlds, truths, helpers and bars. **GREEN on every
+seed:** 0 mismatches between the shipped reader and the ruled combinator, computed independently, over 30,900
+nights a seed (every kind, sigma, scenario, n and the zero-spread worlds); C1 to C4 re-scored with the shipped
+reader as arm c pass on every seed with the same figures as section 15 on the two fixed seeds (C3 MEDIAN 0.165
+and 0.1367). **Plant RED on every seed:** the frozen median read disagrees with the ruling on 10,052 to 10,127
+nights and is wrong on 0.973 to 0.978 of P90 points in the tail world. Record:
+`artifacts/mc_cl741_built_conformance/mc_cl741_built_2026-11-29.json`. The pre-registered gate itself is not re-run:
+its arm a was the pre-build reader, so on the built tree it would measure something else.
+
+**Break-test (the seven).** Reused holdout: none, nothing fitted. Hindsight labels: the ruled combinator is computed
+from the row, never from the reader's output. Small N: 30,900 nights a seed. Uncounted trials: one run. Cost
+differences: none. A settled ruling re-opened: none; (c′) is the ruling, F81's p90 and the tolerance stand. An
+existing module duplicated: none; the gate imports the pre-registered gate rather than copying it.
+
+**Tests.** `tests/test_cl741_both_statistics.py` (12; 8 RED on HEAD ac8dccde, 4 twins GREEN). Changed by function
+identity, because the ruling changes the behaviour they pinned: `test_cl711_spread_statistic.py`
+`test_twin_green_an_undeclared_point_keeps_the_median_read_and_says_so` (now reads both, and the median-only row is
+NOT_COMPARABLE); the `BARE_SPREAD` fixture of `test_venue_fee_drift_join.py` and the AMD.US ledger row of
+`test_venue_fee_measure.py` `test_drift_reads_the_ibkr_preview_and_quote_ledgers` gain a p90 (the stored 1.425;
+0.18 a priori for a one-tick quote). The three files: 27 collected, 27 passed before and after.
+
+**Agreement:** code, ruling and simulation agree: the shipped reader is the ruled (c′) on every simulated night,
+and the store's verdicts move only where the two statistics split (4 Kraken nights). They **disagree** on one
+thing the ruling did not say: what a row without a p90 is. The build refuses it, and that is the provisional.
+
+**Leftovers.** The 56 points stay undeclared (not ruled). CHFZAR's mean-of-window-means point is read against two
+one-run statistics. CL-286 still waits on Hussain's IBKR acts and one sampler run; CL-797 stays OPEN on its
+ruling.

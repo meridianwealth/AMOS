@@ -56,7 +56,7 @@ import statistics
 import time
 import urllib.parse
 from datetime import date
-from typing import Callable, Dict, List, Optional, Sequence
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from adaptive_apex.execution.cost_registry import (
     MEASUREMENT_FEE_TOLERANCE_BPS as FEE_TOLERANCE_BPS,
@@ -475,6 +475,70 @@ def _bps_verdict(r: dict, verdict: dict, *, reg: CostRegistry, inst: str, venue:
     return verdict
 
 
+#: F85 / CL-741 (R-CL741-1 option (c'), RULED by Hussain, "both", ledger note
+#: d374390f under addendum 1421): the statuses a consumer of the drift verdicts
+#: ACTS on. The third state is here so that it is noticed: a refusal nothing
+#: raises is the unsafe kind (research note section 11, Saltzer & Schroeder).
+#: Both consumers read this one tuple; neither keeps its own list.
+ACTED_STATUSES: Tuple[str, ...] = ("DRIFT", "ABSENT", "STATISTIC_DEPENDENT")
+
+#: The two sample statistics an UNDECLARED registered spread is read against.
+UNDECLARED_READ_STATISTICS: Tuple[str, ...] = ("median", "p90")
+
+
+def _spread_equal(measured: float, registered: float) -> bool:
+    """One statistic against a registered spread: the reader's 25% tolerance,
+    or, for a zero-spread schedule (the spread folded into the taker figure),
+    the 1 bp touch bound. Unchanged by CL-741; it is now read once per
+    statistic."""
+    tol = SPREAD_TOLERANCE_REL * max(registered, 1e-9)
+    return abs(measured - registered) <= tol or (registered == 0 and measured <= 1.0)
+
+
+def _undeclared_spread_verdict(r: dict, verdict: dict, *, registered: float,
+                               sched: str, known: date) -> dict:
+    """F85 / CL-741, option (c'), as ruled: a schedule that does not say which
+    statistic its spread is gets a verdict only where the sample's median AND
+    its p90 agree on it. Where they disagree the verdict is STATISTIC_DEPENDENT
+    and carries both figures; a row lacking either is NOT_COMPARABLE, and
+    neither statistic is read alone in its place. A DRIFT names no statistic
+    to register: which statistic the point is has to be said first.
+
+    What it does not do (research note sections 13 and 15): it does not make a
+    Roll estimate comparable with a quote, so a DRIFT under both on such a
+    point is a finding about the charge, not evidence the market moved; and on
+    a wide sample (p90 above 1.25 times the median) it reads the third state on
+    most healthy nights."""
+    med, p90 = (r.get(f"{s}_spread_bps") for s in UNDECLARED_READ_STATISTICS)
+    if med is None or p90 is None:
+        lacking = " and ".join(s for s, x in zip(UNDECLARED_READ_STATISTICS, (med, p90))
+                               if x is None)
+        verdict.update(status="NOT_COMPARABLE", detail=(
+            f"{sched} does not declare its spread's statistic, so it is read against "
+            f"both the median and the p90 of the sample; this row carries no {lacking}, "
+            "and neither statistic is read alone in its place"))
+        return verdict
+    med, p90 = float(med), float(p90)
+    eq_med, eq_p90 = _spread_equal(med, registered), _spread_equal(p90, registered)
+    status = ("EQUAL" if eq_med and eq_p90 else
+              "DRIFT" if not (eq_med or eq_p90) else "STATISTIC_DEPENDENT")
+    figures = (f"quote-sampled median {med:.3f} bps and p90 {p90:.3f} bps vs registered "
+               f"{registered} on {sched} (known by {known}; the schedule's statistic is "
+               "UNDECLARED, so both are read)")
+    tail = {"EQUAL": "",
+            "DRIFT": (" — DRIFT under both statistics. The act: say which statistic the "
+                      "registered point is, then a new dated version at that statistic; "
+                      "no statistic is prescribed here"),
+            "STATISTIC_DEPENDENT": (
+                f" — the median reads {'EQUAL' if eq_med else 'DRIFT'} and the p90 reads "
+                f"{'EQUAL' if eq_p90 else 'DRIFT'}: the verdict depends on which statistic the "
+                "point is, which its schedule does not say. The act: say which statistic it is")}
+    verdict.update(measured_bps=round(med, 3), measured_median_bps=round(med, 3),
+                   measured_p90_bps=round(p90, 3), status=status,
+                   detail=figures + tail[status])
+    return verdict
+
+
 def drift_vs_registry(rows: Sequence[dict], *, on: str,
                       registry: Optional[CostRegistry] = None,
                       max_age_days: Optional[int] = MEASUREMENT_MAX_AGE_DAYS
@@ -536,9 +600,13 @@ def drift_vs_registry(rows: Sequence[dict], *, on: str,
             # so. A declared statistic the row does not carry is refused,
             # never substituted (the median is not a p90).
             declared = getattr(sched_obj, "spread_statistic", "") or ""
-            stat = declared or "median"
             verdict.update(kind="spread", registered_bps=registered, schedule=sched,
                            statistic=declared or "UNDECLARED")
+            if not declared:
+                out.append(_undeclared_spread_verdict(r, verdict, registered=registered,
+                                                      sched=sched, known=known))
+                continue
+            stat = declared
             raw = r.get(f"{stat}_spread_bps")
             if raw is None:
                 verdict.update(status="NOT_COMPARABLE", detail=(
@@ -547,14 +615,10 @@ def drift_vs_registry(rows: Sequence[dict], *, on: str,
                 out.append(verdict)
                 continue
             measured = float(raw)
-            tol = SPREAD_TOLERANCE_REL * max(registered, 1e-9)
-            equal = abs(measured - registered) <= tol or (registered == 0 and measured <= 1.0)
-            what = (f"quote-sampled {stat} spread" if declared else
-                    "quote-sampled median spread (the schedule's statistic is UNDECLARED, "
-                    "read as the median)")
+            equal = _spread_equal(measured, registered)
             verdict.update(measured_bps=round(measured, 3),
                            status="EQUAL" if equal else "DRIFT",
-                           detail=(f"{what} {measured:.3f} bps vs registered "
+                           detail=(f"quote-sampled {stat} spread {measured:.3f} bps vs registered "
                                    f"{registered} on {sched} (known by {known})" + ("" if equal else
                                    f" — the act: a new dated version with the measured {stat} "
                                    "spread (spread_spread from the sample's p90-min)")))
@@ -601,6 +665,12 @@ def _drift_text(verdicts: Sequence[dict]) -> str:
              for v in verdicts if v["status"] == "DRIFT"]
     if drift:
         parts.append("DRIFT: " + "; ".join(drift[:6]))
+    split = [f"{v['venue']}/{v['instrument']}@{v.get('run_on')} median "
+             f"{v.get('measured_median_bps')} p90 {v.get('measured_p90_bps')} vs "
+             f"{v.get('registered_bps')}"
+             for v in verdicts if v["status"] == "STATISTIC_DEPENDENT"]
+    if split:
+        parts.append("STATISTIC_DEPENDENT: " + "; ".join(split[:6]))
     absent = [f"{v['venue']}/{v['instrument']}" for v in verdicts if v["status"] == "ABSENT"]
     if absent:
         parts.append("ABSENT: " + ", ".join(absent[:6]))

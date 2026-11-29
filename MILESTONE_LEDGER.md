@@ -112912,3 +112912,60 @@ With the fix, 24 concurrent runs (3 rounds of 8) ended clean and added no folder
 RULINGS: none yet. No ruling is needed. This is test infrastructure inside the delegation interval, and CL-664's retention choice was a pre-mortem item, not a ruling.
 FILES. `adaptive_apex/governance/scratch.py`, `conftest.py`, `tests/test_cl915_pytest_temproot.py` (new), `research/R-CL915-pytest-shared-basetemp.md` (new), `research/cl915_residual_fault_draft.json` (new), all at 105c169e; `MILESTONE_LEDGER.md` (this addendum).
 LEFTOVERS: the privileged maker of the unremovable pytest-of-info entries is not identified, and a run that does not load the conftest still meets them — `LIMIT — the door draft research/cl915_residual_fault_draft.json goes to amos-assistant to hand, the door refused only on its owner`
+
+## Addendum 1437 — F85 / CL-741 BUILT as RULED (R-CL741-1, option (c′), "both"): an undeclared registered spread is read against BOTH the sample's median and its p90; a verdict where they agree, the named third state STATISTIC_DEPENDENT where they do not, raised by both consumers; a DRIFT on such a point prescribes no statistic (2026-11-29, session A9, worktree wt-A9)
+
+**The ruling.** R-CL741-1 option (c′), RULED by Hussain, "both" (ledger note d374390f under addendum 1421), on
+the pre-registered gate `scripts/mc_cl741_undeclared_statistic.py` (cc29f8c0, GREEN on every seed, addendum 1377
+carried the ask). Declaring the 56 undeclared points was NOT ruled and is not built.
+
+**The gap (R3), named before the build** (`research/R-F85-entitlement-and-what-waits-on-it.md` section 18).
+`adaptive_apex/execution/venue_fee_measure.py` `drift_vs_registry` read every undeclared point against the
+median alone (*"stat = declared or "median""*) and on DRIFT prescribed *"a new dated version with the measured
+median spread"*; `alerts/rules.py` `cost_drift` and `health/full_assurance.py` `_cost_drift` acted on
+*"("DRIFT", "ABSENT")"* only.
+
+**What is built.** `_undeclared_spread_verdict` reads the row's median and p90 through `_spread_equal` (the
+reader's unchanged 25% tolerance and 1 bp touch bound): EQUAL if both, DRIFT if neither, otherwise
+STATISTIC_DEPENDENT with both figures; a row lacking either is NOT_COMPARABLE. The DRIFT act reads *"say which
+statistic the registered point is, then a new dated version at that statistic; no statistic is prescribed here"*.
+`ACTED_STATUSES = ("DRIFT", "ABSENT", "STATISTIC_DEPENDENT")` is read by both consumers (a P1 candidate; AMBER).
+`_drift_text` names the third state with both figures. A declared schedule (CL-711's p90 points) is read as before.
+
+**What the mechanism does that the check does not require.** A consumer added later reads the one tuple, so the
+third state cannot go quiet in one place; a row the samplers did not fill is refused rather than half-read; no
+future DRIFT on an undeclared point can choose a statistic by default.
+
+**Measured** (derived from data: the live `data/health` spread ledgers, 169 rows, read-only): 4 Kraken BTC-USD
+nights move to STATISTIC_DEPENDENT, no other stored verdict moves, no row lacks a p90; tonight's verdicts
+(2026-11-29) are unchanged, EQUAL 2 and SKIPPED 18, nothing raised.
+
+**Simulated.** `scripts/mc_cl741_built_conformance.py --run-on 2026-11-29` (R24 literal; seeds 7, 11, 739949),
+importing the pre-registered gate unchanged: GREEN on every seed, 0 mismatches between the shipped reader and the
+ruled combinator over 30,900 nights a seed, C1 to C4 re-scored with the shipped reader passing; plant (the frozen
+median read) RED on every seed, 10,052 to 10,127 mismatches and 0.973 to 0.978 wrong on P90 points in the tail
+world. Record `artifacts/mc_cl741_built_conformance/mc_cl741_built_2026-11-29.json`.
+
+**Tests.** `tests/test_cl741_both_statistics.py` (new, 12 nodes; 8 RED on ac8dccde, 4 twins green). Changed by
+function identity because the ruling changes what they pinned: `tests/test_cl711_spread_statistic.py`
+`test_twin_green_an_undeclared_point_keeps_the_median_read_and_says_so`; `tests/test_venue_fee_drift_join.py`
+`BARE_SPREAD` and `tests/test_venue_fee_measure.py` `test_drift_reads_the_ibkr_preview_and_quote_ledgers` gain a
+p90. Those three files: 27 collected, 27 passed before and after. Focused (`tools/suite_time.py focused --run`,
+test-select-4 direct plus the loop census, 49 files for 8 paths): 948 collected, 947 passed, 1 skipped; live lane:
+17 collected, 17 passed. `scripts/fix_blast.py --base ac8dccde`: 0 moved beyond noise, 0 appeared, 0 vanished,
+0 set aside (record `artifacts/fix_blast/cl741_2026-11-29.json`).
+
+RULINGS: none yet. One PROVISIONAL, self-resolved and routed to amos-assistant (addendum 718): R-CL741-2, a row
+carrying the median but no p90 against an undeclared point is NOT_COMPARABLE (the ruling reads both; the
+alternative, the median alone, is option (a) on that row). Break-test: 0 of 169 stored rows lack a p90, so it
+moves no verdict today; it bites only on a future sampler that writes a median alone, and the nightly line names
+every such row.
+
+FILES. `adaptive_apex/execution/venue_fee_measure.py`, `adaptive_apex/alerts/rules.py`,
+`adaptive_apex/health/full_assurance.py`, `tests/test_cl741_both_statistics.py` (new),
+`tests/test_cl711_spread_statistic.py`, `tests/test_venue_fee_drift_join.py`, `tests/test_venue_fee_measure.py`,
+`scripts/mc_cl741_built_conformance.py` (new), `artifacts/mc_cl741_built_conformance/mc_cl741_built_2026-11-29.json`
+(new), `artifacts/fix_blast/cl741_2026-11-29.json` (new), `research/R-F85-entitlement-and-what-waits-on-it.md`
+(section 18 appended), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the 56 undeclared spread points stay undeclared — `RULING — CL-741 declaring them was not ruled`; a wide sample reads STATISTIC_DEPENDENT on most healthy nights — `LIMIT — CL-741 the ruled cost of option c-prime, measured in section 15`

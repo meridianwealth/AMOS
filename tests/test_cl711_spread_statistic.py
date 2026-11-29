@@ -44,11 +44,19 @@ def test_plant_red_a_p90_point_is_read_against_the_samples_p90_not_its_median():
 
 
 def test_twin_green_an_undeclared_point_keeps_the_median_read_and_says_so():
-    got = vf.drift_vs_registry([FX_ROW], on=ON)[0]
+    """Changed 2026-11-29 (F85 / CL-741, R-CL741-1 option (c') RULED, ledger
+    note d374390f): an undeclared point is no longer read as the median alone.
+    It is read against both the median and the p90 and the verdict says so;
+    a row with the median only is NOT_COMPARABLE. The function keeps its name
+    so the change is visible by identity (S2); `tests/test_cl741_both_
+    statistics.py` holds the new behaviour's plants."""
+    got = vf.drift_vs_registry([dict(FX_ROW, p90_spread_bps=1.425)], on=ON)[0]
     assert got["status"] == "EQUAL", got
     assert got["registry_instrument"] == "CHFZAR.FOREX"
     assert got["statistic"] == "UNDECLARED"
     assert "UNDECLARED" in got["detail"] and "median" in got["detail"]
+    assert "p90" in got["detail"]
+    assert vf.drift_vs_registry([FX_ROW], on=ON)[0]["status"] == "NOT_COMPARABLE"
 
 
 def test_a_declared_statistic_the_row_does_not_carry_is_NOT_COMPARABLE():

@@ -104,7 +104,10 @@ def test_drift_reads_the_ibkr_preview_and_quote_ledgers(tmp_path):
         "run_on": ON, "symbol": "AMD.US", "side": "BUY", "notional_usd": 33.0, "last_price": 615.52,
         "commission_usd": 0.33, "commission_bps": 100.0, "raw_response": {}}) + "\n", encoding="utf-8")
     (tmp_path / vf.IBKR_SPREADS_BASENAME).write_text(json.dumps({
-        "run_on": ON, "symbol": "AMD.US", "median_spread_bps": 0.18, "two_sided": 30, "samples": 30})
+        "run_on": ON, "symbol": "AMD.US", "median_spread_bps": 0.18,
+        # F85 / CL-741 (2026-11-29): the undeclared one-tick point is read against
+        # the median AND the p90; p90 = median, chosen a priori for a one-tick quote
+        "p90_spread_bps": 0.18, "two_sided": 30, "samples": 30})
         + "\n", encoding="utf-8")
     v = {x.get("kind"): x for x in vf.drift_vs_registry(
         vf.latest_measurements(root), on=ON, max_age_days=None)}
