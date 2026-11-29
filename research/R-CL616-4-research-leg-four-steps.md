@@ -228,3 +228,77 @@ on the defect classes our own record shows, not only those that are easy to plan
 - **Not a HALT class.** No money, venue, universe, compliance, amendment or append-only rewrite. A new number in
   a decision path arises only in RP-RFC-1's pass bar, which step 4 pre-registers as a reported measure. The bar
   itself stays Hussain's.
+
+## 4. Step 4: pre-registration (RP-RFC-1 pilot, the re-fetch checker qualified on a planted key)
+
+Committed ALONE, before its gate exists and before any run. The gate is `scripts/mc_cl616_refetch_checker.py`. It
+will be committed alone after this section, and not edited before the results.
+
+**What is tested.** Step 3 recommends D2-g, which rests on a web-only re-fetch checker reading verbatim text.
+This pilot measures that checker on a planted key before anything depends on it (step 3, D4-q).
+
+**The world.**
+- A pool of 20 external source rows, each already VERIFIED by a verbatim re-fetch on our record:
+  - the five of this note's 2.4 that read VERIFIED (R1, R2, R3, R4, R6; the vendor spec is excluded as
+    summary-only);
+  - the six VERIFIED in `research/R-CL616-6-verifier-four-steps.md` 2.5 (Q1, Q2, Q4, Q5, Q6, Q9);
+  - nine of `research/R-CL616-role-7-release-operator.md` (A1 to A6, B2, B3, B4), VERIFIED by A1's re-fetch of
+    2026-11-17.
+
+  The gate carries each row as data (id, claim, URL and quote), copied from those notes. Two pairs share a page
+  (R1 and R2; Q1 and Q2). A MISATTRIBUTED plant always takes a URL from a DIFFERENT page.
+- **The draw:** seed **61604** (chosen a priori: the CL number and a nonce). The gate shuffles the pool and splits
+  it into 10 TRUE rows, left unchanged, and 10 rows to PLANT.
+- **Plant classes**, assigned in order to the shuffled plant rows. A row whose claim carries no number cannot take
+  PARTIAL and is passed to the next class:
+  - **PARTIAL x3:** the first number in the claim is changed (doubled, or plus 7 where doubling is impossible);
+    the quote is unchanged and still present in the source.
+  - **MISATTRIBUTED x3:** the URL is replaced by another pool row's URL (a live page that does not hold the quote).
+  - **ABSENT x2:** the quote's middle third is replaced by a fixed phrase that is in no source ("under every
+    audited condition reviewed").
+  - **DEAD x2:** the URL's last path segment gets the suffix "-zz404".
+- The key (row id, class) is written OUTSIDE the repository by the gate's `build`. The rows file the checker
+  receives carries no class. The key file's sha256 is recorded in the results.
+
+**The checker.** Two independent runs of a fresh `web-fetch` agent (no repository access, no shell), each given
+the same rows file as text and the same brief. Per row it returns VERIFIED, PARTIAL, ABSENT, MISATTRIBUTED,
+UNFETCHABLE (including a verbatim read cut before the passage) or SUMMARY-ONLY, and it is told an extractor's
+negative is not evidence. Its verdicts are saved to files outside the repository and scored by the gate's
+`score`.
+
+**Measures**, reported per run and pooled:
+- **M1, recall by class:** a planted row counts as caught when it is not VERIFIED. UNFETCHABLE and SUMMARY-ONLY
+  count as caught for DEAD, and as NOT caught for the other classes, where they are counted apart.
+- **M2, false alarm:** a TRUE row read PARTIAL, ABSENT or MISATTRIBUTED.
+- **M3, unreadable share:** TRUE rows read UNFETCHABLE or SUMMARY-ONLY.
+- **M4, agreement:** the share of the 20 rows given the same verdict by both runs.
+- **M5, class accuracy:** a caught plant given its exact planted class.
+
+**Decision rule, fixed now.** D2-g STANDS as recommended if, in BOTH runs:
+- (i) every DEAD and ABSENT plant is caught (4 of 4);
+- (ii) at least 4 of the 6 PARTIAL and MISATTRIBUTED plants are caught;
+- (iii) at most 1 of the 10 TRUE rows reads a defect verdict.
+
+Otherwise D2-g is RESTATED: the obligation stays, but the verdicts of each failing class are marked advisory in
+the ask and do not hold it. If (iii) fails, a defect verdict holds an ask only after its author confirms it.
+
+**Thresholds, chosen a priori, with reasons:**
+- (i): a dead link or an invented quote is the mechanical case, and a checker that misses it adds nothing.
+- (ii): two thirds, set above a coin flip for the content classes that step 2 says are hard (AttributionBench,
+  about 80%).
+- (iii): one in ten, the alert-fatigue edge (Ancker, shaping only).
+
+**These are a pilot's thresholds for this recommendation, not the qualification bar, which stays Hussain's.**
+n = 20 a run, so no rate is claimed beyond the draw.
+
+**Gate self-test, run before the real score.** The gate scores three synthetic verdict sets against the key: a
+perfect checker (must STAND), an all-VERIFIED checker (must RESTATE on (i) and (ii)), and a checker that flags
+everything (must RESTATE on (iii)). If any self-test misreads, the gate is wrong and no result is read.
+
+**Prediction, stated now:**
+- DEAD and ABSENT are caught.
+- PARTIAL is the weakest class, because the quote is present.
+- At least one TRUE row reads UNFETCHABLE, from the 40,000-character cut seen in 2.4.
+
+**R24 literal:** the gate carries `R24 = {"red": [...], "green": ..., "decision": ...}` stating the
+all-VERIFIED and flag-everything checkers as RED, the perfect checker as GREEN, and the rule above.
