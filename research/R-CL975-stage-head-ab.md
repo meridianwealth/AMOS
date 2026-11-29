@@ -239,3 +239,13 @@ front. Under addendum 0766b79b this owes the four steps before it is presented.
 The claim stays refused until CL-22 and CL-76 read ruled (CL-971).
 
 RULINGS: none yet.
+
+*Dated note, 2026-11-29 (session A12, four-step step 1 at 99488d97):* §11 above
+called option (i)'s family-order route *"near-zero leverage"*, and §7 item 1 and
+§10 lean on that. **That figure was an assertion, not a measurement.**
+`research/measure_cl975_four_steps.py` S1 measured, over 1,415 arm-passes since
+2026-10-30, that a pass's last instrument holds a mean 56% (median 50%) of its
+registered cells. That is an upper bound on the cells whose running can depend
+on family order inside an instrument. The true share needs the eligible
+families per instrument, which the stores do not record. The comparison of the
+two routes is carried in `research/R-CL975-1-stage-head-ab-grain-horizon-four-steps.md`.
