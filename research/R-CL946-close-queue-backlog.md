@@ -882,6 +882,112 @@ attribution verdict:
 - **G2 is carried to step 3 only as a ruling question:** whether 990 applies to a TIMEOUT. It is not carried as a
   build. The material part, the timeouts, moves to G3 (part I).
 
+## 19. Step 1, part I (cycle 3) — G3 read: the timeouts, and whether contention makes them
+
+**Four-step: step 1 of 4 (cycle 3), part I.** Asked for by amos-assistant: "G3's loop hypothesis needs its own measure
+in step 1 before it is offered as an option". Read-only, 2026-11-29. Sources:
+- `data/governance/gate_verdicts.jsonl`, rows `on` 11-21 to 11-29.
+- The 24 close run outputs (section 18), and `data/governance/promotion_runs/2026-11-21..28.log`.
+- The measuring script, carried in full at the end of this section so the reading can be repeated (its scratch copy
+  is not kept).
+
+**The timeouts, split by whether the same inputs ever passed** (same gate and closure digest):
+
+| TIMEOUT rows from 11-21 | Rows | Gate-hours |
+|---|---|---|
+| all | 643 | 409.7 |
+| the same inputs went GREEN in another run | 204 | 183.7 |
+| the same inputs never went GREEN | 439 | 226.1 |
+
+- **204 timeouts (183.7 h) are not verdicts on the code.** The same inputs passed elsewhere: 103 in closes, 92 in the
+  promotion, 9 in attribution.
+  - On those inputs, the timeout ran a median 1.09 times the median GREEN time (lower quartile 1.06, n 204).
+  - 145 of 260 GREEN rows on the gates that time out ran above 80% of that gate's timeout.
+  - **So these gates pass close to their limit,** and a slowdown of about a tenth turns a GREEN into a TIMEOUT.
+- **439 timeouts (226.1 h) never passed on those inputs.** They fall in two groups.
+  - **(a) Five gates on declared budgets timed out under them:** `mc_f12_station` 18 times at ~9,428 s (47.1 h),
+    `mc_f91_session_accountability` 32 at ~2,818 s (25.0 h), `mc_f100_vault_readers` 12 at ~7,342 s (24.3 h),
+    `mc_hunt_by_shape` 15 at ~5,172 s (21.5 h), and `mc_f102_averaged_trading` 4 at ~13,007 s (14.5 h). That is
+    132.4 h in all, each at its own `GATE_BUDGETS_S` entry (`adaptive_apex/governance/release_gates.py` lines 233 to
+    246).
+    - `release_gates.py` says of these budgets: "the first TIMEOUT under a three-times budget re-opens CL-423".
+    - The register's CL-423 Status cell reads "~~OPEN~~ FIXED 2026-11-04".
+    - No open row names these timeouts.
+    - **That contradiction between two owners is the finding (R4 (a)), and it is logged as CL-990** (2026-11-29,
+      F118-RELEASE-GATE-CLEARING, owner A7, needs a ruling: no).
+  - **(b) Gates on the 900 s default that never finish:** for example `mc_cl594_cl605_tree_lifecycle` and
+    `mc_cl607_heavy_gates`, 46 runs each at ~903 s. 17 gates never went GREEN at all from 11-21, for 75.0 h.
+    - Several of them are already owned (CL-958, CL-588, CL-689 are named in the RED CAUSE rows of section 18). Others
+      read "NO fault row names it". **Routing those belongs to the standing-reds route (F74's), not to this cycle.**
+
+**Does contention make the timeouts? The loop hypothesis, measured as far as the record allows.**
+- **The proxy the record has:** a gate-slot WAIT before a gate starts. It is logged only for budgeted gates, which
+  take the cross-session slots.
+- **The rates:**
+  - Across all 6,246 gate results in the 32 files, gates that waited timed out at 14.5% (47 of 325). Gates that did
+    not wait timed out at 9.5% (563 of 5,921).
+  - Within the 25 gates seen both ways, the waited rate is 14.5% (47 of 325) and the no-wait rate 21.9% (113 of 517):
+    **the reverse of the hypothesis.**
+- **So the proxy does not support the loop.**
+  - A wait at the start says the pool was full at that moment. It does not say how loaded the machine was while the
+    gate ran.
+  - The record carries no per-row CPU load or concurrent-gate count.
+- **The loop stays grade E (unmeasured).** The record shows the fragility it needs (GREEN runs near the limit) but not
+  the contention it claims.
+- **Prior evidence on the record, grade D, in the code:** `release_gates.py` lines 147 to 149 say five gates "that
+  timed out on the same dry-run ran alone well under 900 s ... their TIMEOUT was load". That is load as a cause for
+  some timeouts, measured on one day, solo against loaded.
+
+**G3 refined for step 2 (each still to be broken by sources and in step 3):**
+- **G3a (fragility): a TIMEOUT on inputs that went GREEN the same day is read as that GREEN.** This is G1's reuse,
+  extended from attribution to the head and base sides for the TIMEOUT case. It is ceilinged at 183.7 h over 9 days,
+  and only rows where the GREEN came first can be read. Today the head and base sides already read a same-day GREEN
+  before running (CL-592), so the remainder is ordering: the GREEN landed after the TIMEOUT run began.
+  - **Break:** this re-orders nothing that already ran. Its real reach needs replaying the rows in order. That is
+    for the gate (step 4), not asserted here.
+- **G3b (budgets that no longer hold): routed, not built here.** It is CL-990's mechanism, owned by F118 (A7). The
+  132.4 h ceiling is the largest single block, and its route is CL-423's own rule: measure alone, re-budget or fix,
+  under addenda 950 and 984. **Any budget change is a ruled number (984), so it is a ruling question for step 3,**
+  not a build of CL-946's.
+- **G3c (the loop): not offered as an option.** It is unmeasured, and the one proxy reads against it.
+
+**Step 1 for cycle 3 is complete with parts G, H and I.** The options going to step 2:
+- G1, attribution reads the same-day record.
+- G3a, a same-day GREEN covers a TIMEOUT on the same inputs.
+- The two routings, named as ruling questions for step 3:
+  - G2, whether 990 applies to a TIMEOUT.
+  - G3b, CL-990 under F118.
+
+**The measuring script (`waits_vs_timeouts.py`, run with the `close_phases --json` dump as its argument):**
+
+```
+import re,json,collections,os,sys
+ph=json.load(open(sys.argv[1]))
+files=[r['output'] for r in ph['runs'] if os.path.exists(r['output'])]
+P=os.path.join(r'C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\governance','promotion_runs')
+files+=[os.path.join(P,'2026-11-%d.log'%d) for d in range(21,29)]
+wait=re.compile(r'gate-slot WAIT (scripts/\S+\.py): (\d+) s waited')
+res=re.compile(r'^\s+gate (scripts/\S+\.py): (GREEN|RED|TIMEOUT|ERROR)\S* rc \S+ in ([\d.]+) s')
+tab=collections.Counter(); gb=collections.defaultdict(collections.Counter)
+for f in files:
+    w={}
+    for l in open(f,encoding='utf-8',errors='replace'):
+        m=wait.search(l)
+        if m: w[m.group(1)]=max(w.get(m.group(1),0),int(m.group(2))); continue
+        m=res.match(l)
+        if m:
+            g,v,s=m.groups(); k='waited' if w.pop(g,0)>0 else 'no wait'
+            tab[(k,v)]+=1; gb[g][(k,v)]+=1
+for k in ('no wait','waited'):
+    n=sum(v for (a,b),v in tab.items() if a==k); t=tab[(k,'TIMEOUT')]
+    print(k,'n',n,'TIMEOUT',t,round(t/n,3) if n else None,{b:v for (a,b),v in tab.items() if a==k})
+wa=wn=tw=tn=ng=0
+for g,c in gb.items():
+    nw=sum(v for (a,b),v in c.items() if a=='waited'); nn=sum(v for (a,b),v in c.items() if a=='no wait')
+    if nw and nn: ng+=1; wa+=nw; wn+=nn; tw+=c[('waited','TIMEOUT')]; tn+=c[('no wait','TIMEOUT')]
+print('gates seen both ways',ng,'waited rate',round(tw/wa,3),tw,'/',wa,'no-wait rate',round(tn/wn,3),tn,'/',wn)
+```
+
 ## Sources
 
 | Grade | Source | Used for |
@@ -896,6 +1002,8 @@ attribution verdict:
 | D | trial E, `research/measure_cl946_trial.py` 2026-11-24, the queue record and `data/governance/promotion_runs/` | section 15 |
 | D | `data/governance/promotion_runs/2026-11-21..28.log`, `promotion_acts.jsonl` seq 15-22, `close_queue.jsonl` `concurrent` tags, read 2026-11-29 | section 16 |
 | D | `research/measure_cl946_close_backlog.py --since 2026-11-21`, `tools/close_phases.py --since 2026-11-21 --json`, `data/governance/gate_verdicts.jsonl` (rows on 11-21..29, by source), read 2026-11-29 | section 17 |
+| D | `data/governance/close_runs/*-run*.txt` (24 runs from 11-21: G lines and RED CAUSE rows), read 2026-11-29 | section 18 |
+| D | `data/governance/gate_verdicts.jsonl` TIMEOUT rows by closure digest; WAIT-versus-TIMEOUT over 32 run and promotion logs; `release_gates.py` `GATE_BUDGETS_S` and its CL-423 (C) comment; register row CL-423 | section 19 |
 
 **Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py
 
