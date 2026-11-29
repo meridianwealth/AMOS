@@ -3263,6 +3263,9 @@ CL_DISPOSITION: dict = {
     # package subfolder built at run time, so an arrival on the decline surface meets test_decline_staleness at
     # its own close (CL-980). Build fa0f03df
     "980": FOLDED_DONE,
+    # F74 (session A6, 2026-11-29, ledger addendum 1439; vault c9eeee5a): the close refuses a hand whose fold left a
+    # register item OPEN with no open carrier, naming the item and its two exits (CL-961). Build e99effff
+    "961": FOLDED_DONE,
 }
 
 

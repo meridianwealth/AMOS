@@ -1474,8 +1474,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "b140984ffbd85ed8f232c7fed91e0b1e8c2e9f1f"~~   # its pin, struck 2026-11-20 by the F03 / CL-970 fold below
 #: ~~UNFOLDED_CL_BASELINE = 114~~   # struck 2026-11-29 by the F01 / CL-977 fold below; was: 2026-11-20 by the F03 / CL-970 fold (A2, ledger addendum 1432; left since the pin b140984: CL-970; arrived: none) MEASURED with tools/ratchet_pin.py at vault 95049e8
 #: ~~UNFOLDED_CL_VAULT = "95049e8292945750d738206214706850a1c6ca2d"~~   # its pin, struck 2026-11-29 by the F01 / CL-977 fold below
-UNFOLDED_CL_BASELINE = 117   # 2026-11-29 by the F01 / CL-977 and CL-988 fold (A2, ledger addendum 1435; left since the pin 95049e8: CL-977, and CL-988 both arrived and left; arrived: CL-986, CL-987, CL-989, CL-990) MEASURED with tools/ratchet_pin.py at vault ee7284e
-UNFOLDED_CL_VAULT = "ee7284ebb3a93987df1aa2746b2c0c64042f86cd"
+#: ~~UNFOLDED_CL_BASELINE = 117~~   # struck 2026-11-29 by the F74 / CL-961 fold below; was: 2026-11-29 by the F01 / CL-977 and CL-988 fold (A2, ledger addendum 1435; left since the pin 95049e8: CL-977, and CL-988 both arrived and left; arrived: CL-986, CL-987, CL-989, CL-990) MEASURED with tools/ratchet_pin.py at vault ee7284e
+#: ~~UNFOLDED_CL_VAULT = "ee7284ebb3a93987df1aa2746b2c0c64042f86cd"~~   # its pin, struck 2026-11-29 by the F74 / CL-961 fold below
+UNFOLDED_CL_BASELINE = 116   # 2026-11-29 by the F74 / CL-961 fold (A6, ledger addendum 1439; left since the pin ee7284e: CL-961; arrived: none) MEASURED with tools/ratchet_pin.py at vault c9eeee5
+UNFOLDED_CL_VAULT = "c9eeee5ade111f9d8d0deae94d262a4f3c866f2e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2862,6 +2864,7 @@ FOLDED_CL_IDS = frozenset({
     "959",    # FOLDED_DONE - R-CL-12's first-dial order pinned by a test and a plant (F256, 245af6d6, addendum 1422)
     "936",    # FOLDED_DONE - a module that never imported retired; every package module imported standing (F255, e7d35815, addendum 1425)
     "980",    # FOLDED_DONE - the close reads a package subfolder built at run time, so an arrival meets the decline tripwire at its own close (F74, fa0f03df, addendum 1429)
+    "961",    # FOLDED_DONE - the close refuses a hand whose fold left a register item OPEN with no open carrier (F74, e99effff, addendum 1439)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
