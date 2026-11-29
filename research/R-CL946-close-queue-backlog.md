@@ -1129,6 +1129,77 @@ record order.
 - G2 (a ruling question: does 990 apply to a TIMEOUT).
 - The two timeout routings (CL-990; the standing default-budget timeouts).
 
+## 22. Step 3 (cycle 3) — the options refined, and the recommendation
+
+**Four-step: step 3 of 4 (cycle 3).**
+- **Built on:** step 1 parts G to J (sections 17, 18, 19 and 21) and step 2 (section 20).
+- **The gap (R3):** the close queue's service rate is below its arrival rate because the four gate slots are
+  oversubscribed: 1,041 gate-hours demanded against about 840 in 11-21 to 11-29.
+- **What the system does today in its absence:** every close spends its hours in G. Attribution is 54% of verify,
+  and TIMEOUTs are 39% of all gate-hours. So about 110 closes wait about 40 days.
+- **No option changes how many closes run** (E2 was dropped in section 17).
+
+**Section 20's open break on G1, closed on the code.**
+- Attribution builds its export with `with_artifacts=True` (`adaptive_apex/governance/handoff_check.py` line 1865).
+- The head and base sides build theirs the same way (line 1953, inside `run_fold_gates`).
+- **So the rows G1-green would read were written from exports identical in kind to the ones attribution builds.** The
+  closure key that already governs the sides' reuse governs attribution's equally.
+- The live-state exclusion and the run-date key (R-CL592-1) apply unchanged.
+
+| Option | What it does | Ceiling, 11-21..29 (derived from data) | Route |
+|---|---|---|---|
+| **K1** | CL-990: CL-423's re-open rule gets a mechanism, and the five budgeted gates that time out under budget are re-measured and re-budgeted or fixed (addendum 984's rule) | 132.4 gate-h | F118 (A7). A budget is a ruled number (984), so a re-budget is a ruling question, but measuring needs none (CL-423's own cell) |
+| **K2** | the default-budget gates that never finish (17 gates, e.g. `mc_cl594_cl605_tree_lifecycle`, `mc_cl607_heavy_gates`) are owned and fixed or budgeted | 75.0 gate-h | the standing-reds route (F74). Some are already owned (CL-958, CL-588, CL-689 in section 18's RED CAUSE rows) |
+| **H** | G1-green: attribution calls the record's existing `GV.split` before each side of each pair, and a same-day GREEN by closure key is read instead of re-run | 50.1 gate-h (161 rows) | CL-946 (F257). 990 is the ruling question it touches (below) |
+| **I** | G1-red: attribution also reads a same-day non-GREEN at the same commit | 8.9 gate-h (27 rows) | extends R-CL592-2. A ruling question |
+| **J** | G2: 990 does not apply to a TIMEOUT, so a head TIMEOUT green at base FAILS without attribution | at most 114.3 attribution-h on gates with a same-day head TIMEOUT | re-opens or amends 990. A ruling question |
+
+**Each option broken (step 14's checklist):**
+- **K1.**
+  - **Breaks:** none against the record. A settled ruling it re-opens: no. CL-423's own rule asks for it, and it
+    measures before any budget moves.
+  - **The cost difference:** re-measuring five gates alone takes about 9 to 36 gate-hours once (their recorded solo
+    times, tripled for budgets), against 132.4 h over 9 days.
+- **K2.**
+  - **A module it duplicates:** F74 exists for this. It is a routing.
+- **H.**
+  - **Reused holdout and hindsight labels:** none. It reads only rows written before it runs.
+  - **Small N:** the ceiling counts 161 rows. The real reach depends on order (a GREEN must land before the pair
+    runs), so the gate must replay in record order.
+  - **A settled ruling it re-opens:** 990 says a gate read as the fold's regression is "re-run per fold commit
+    against its parent".
+    - Reading a same-day GREEN of the same bytes under the same key is the evidence a re-run would give, by the rule
+      CL-592 already applies to the sides (1113).
+    - Whether 990's "re-run" admits that reading is a question to state, not to assume. **So H is PROVISIONAL R-CL946-3,
+      self-resolved with its break-test** (addendum 718), and it goes to amos-assistant with the recommendation.
+  - **Cost:** about 6% of gate capacity. That is material at an oversubscription of about 25%, not decisive alone.
+- **I.** 8.9 h is under 1% of demand. It extends a ruling for a small gain. **Not asked now.**
+- **J.**
+  - **Unmeasured:** whether attribution of a TIMEOUT is what lets some closes close. The 6 CLOSED runs spent 5.8 to
+    20.4 h in attribution and ended with nothing blocking (section 18). Whether those cleared gates were TIMEOUTs was
+    not read. If they were, J would turn closes that close today into NOT_CLOSED runs and 1110 re-runs, and that adds
+    load.
+  - **So J is not recommended, and it is not asked until that is read.** It is named as the open ruling question
+    amos-assistant asked for, not folded into a build.
+
+**RECOMMENDATION.**
+1. **Route K1 first.** It is CL-990, logged today: the largest single block, 132.4 gate-hours in 9 days, with no
+   ruling needed to measure. It belongs to F118 (A7).
+2. **Route K2 to F74.** 75.0 h.
+3. **Build H under F257 as CL-946's own mechanism, PROVISIONAL R-CL946-3.**
+   - What H does that no check requires (R3): it removes a write-only seam. Attribution writes the gate record and
+     never reads it, so the same bytes are run again the same day.
+   - Its pre-registration and analysis gate come first: a replay of the record in order, with no recorded RED hidden.
+   - Materiality is set in the pre-registration with its basis.
+4. **Hold I and J.** J's question is stated above with the reading it needs first.
+
+**What the recommendation does not claim:**
+- K1, K2 and H together reach at most about 257 of 1,041 gate-hours (about 25%). That is near the oversubscription,
+  not past it with margin.
+- Each figure is a ceiling read from 9 days. None is a measured saving.
+- The promotion's own 391.7 h is untouched by every option here, by 1079 (the nightly promotion is the one full-suite
+  proof).
+
 ## Sources
 
 | Grade | Source | Used for |
