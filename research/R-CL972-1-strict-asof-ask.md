@@ -268,7 +268,7 @@ window, and a single wrong FIRST_PRINT is the run-1 defect that step 1 found. **
 `artifacts/mc_cl972_first_print_leg/seed9721.json` and `seed20261129.json`, through
 `gate_report.write_record`, with the gate's blob hash.
 
-**Simulation leg:** scripts/mc_cl972_first_print_leg.py
+**Simulation leg:** scripts/mc_cl972_first_print_leg_r2.py (re-issued; ~~scripts/mc_cl972_first_print_leg.py~~, see the amendment below)
 
 **The graded sources this gate stands on (from step 2, grade first):**
 
@@ -286,3 +286,17 @@ snapshots cannot be recovered. The gate tests only the mechanism's honesty, not 
 **What would change the recommendation:** P1 or P5 reading any FIRST_PRINT means the
 classification cannot be built honestly as designed, and (a′) goes back to step 1. P3 failing
 means `kept_blocks` cannot rebuild a vintage, and (a′) reduces to (d) until R-F14L-1 is repaired.
+
+### Pre-registration amended (2026-11-29, session A1), before the r2 gate exists
+
+The gate committed at ad3448dd carried its R24 declaration as a string, and the commit route
+refuses a step-4 note whose gate lacks the R24 dict literal `tools/r24_conformance.py` reads. A
+gate may not be edited after its runs (G1), so the gate is re-issued as
+**`scripts/mc_cl972_first_print_leg_r2.py`**. It is the same code with the R24 literal in the
+declared form, and nothing else changes. Its records are `artifacts/mc_cl972_first_print_leg_r2/seed9721.json`
+and `seed20261129.json`. Everything else in this section stands as committed at 38bd5f90: the
+plants, twins, worlds, seeds, L and the pass bar. **Stated:** ad3448dd was run once on both seeds
+before this amendment and read GREEN 20 of 20 on every clause. Those runs are disclosed here and
+are not the scored runs. Its records (`artifacts/mc_cl972_first_print_leg/`) are left uncommitted.
+
+**Simulation leg:** scripts/mc_cl972_first_print_leg_r2.py
