@@ -267,3 +267,50 @@ of the gate.
 stamp cannot be judged finer. 1% wrong stamps is about one wrong decision record in a hundred.
 5% for MIXED is looser, because a mixed clock is the case the reading exists to refuse. 90%
 coverage keeps (o1r) from passing F1 by refusing to stamp. F4's zero is a rule, not a rate.
+
+## 6. Step 4 — pre-registration, committed before the gate exists (2026-11-29, session A11)
+
+**Gate to come, committed ALONE after this section and before any scored run:**
+`scripts/mc_cl979_fx_stamp.py`. Pure simulation, stdout only, writes nothing.
+
+**Worlds** (every figure CHOSEN A PRIORI, R1):
+- Hourly prices from 2023-01-02 to 2025-12-31 (twelve quarters, enough for `read_clock`'s
+  per-quarter verdicts). Hourly log returns are iid normal with volatility 0.10 a year scaled to an
+  hour (sqrt(8,760)), about a major's; no drift.
+- The market is shut from Friday 17:00 New York to Sunday 17:00 New York (`fx_day`): no bars, and
+  the price is unchanged across the gap.
+- Hourly rows are keyed by the bar's OPEN in UTC ("YYYY-MM-DD HH:MM"), each valued at the bar's
+  close, the vendor's convention.
+- Daily rows, weekdays only: **OFFSET** row D is the price at 00:00 UTC of D; **ALIGNED** row D is
+  the price at `fx_day.day_end_utc(D)`; **SWITCH** is OFFSET before 2024-08-15 and ALIGNED from
+  then (F1 leaves out 2024Q3, which holds the switch); **MIXED** draws each day's row from either
+  clock with probability one half.
+- Symbol `XXXYYY.FOREX`, so `anchor_close_utc` and the completeness calendar treat it as FX.
+
+**Reading:** the real `series_clock.read_clock(symbol, daily_rows, [("intraday",
+intraday_anchor(hourly_rows, symbol))])`, one verdict per quarter.
+
+**Policies:**
+- **(o1r):** stamp row D at 00:00 UTC of D where D's quarter reads `OFFSET` with lag −1, at
+  `fx_day.day_end_utc(D)` where it reads `ALIGNED` with lag 0, and UNMEASURED otherwise.
+- **(o0) plant:** `fx_day.day_end_utc(D)` always.
+- **(o1c) plant:** 00:00 UTC of D always.
+- Admission for every policy: `session_calendar` venue `fx` `bar_close_utc(D)`.
+
+**Cells:** kind (OFFSET, ALIGNED, SWITCH, MIXED) × seed. **Seeds:** 979, 20261129, and fresh 11
+(declared now). **50 worlds per cell** (the reading costs about a quarter of a second a world).
+
+**Criteria, exactly as section 5 fixed them, per cell:** F1 (OFFSET, ALIGNED, SWITCH without
+2024Q3): over (o1r)'s stamped days, mean error ≤ 1 h and the share with error > 1 h ≤ 0.01. F2
+(MIXED): the share of all days with a stated stamp in error by > 1 h ≤ 0.05. F3 (OFFSET, ALIGNED):
+the share of days stamped ≥ 0.90. F4 (every cell): zero admissions earlier than the calendar
+close. Plants: (o0) fails F1 in OFFSET, (o1c) fails F1 in ALIGNED. Twin: (o0) passes F1 in
+ALIGNED. Decision rule as section 5.
+
+**Predictions stated before any run:**
+1. **F4 holds by construction.** Every policy admits at the calendar close; the check only proves
+   the gate does not read a row early.
+2. **MIXED quarters should read `MIXED` or `UNMEASURED`**, since a half-and-half clock splits the
+   correlation across lags 0 and −1. If `read_clock` instead calls some of them `OFFSET` or
+   `ALIGNED`, F2 is where it shows.
+3. **SWITCH's 2024Q3** is left out of F1 by the pre-registration. It is reported, not scored.
