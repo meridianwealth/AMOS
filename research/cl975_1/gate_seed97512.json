@@ -1,0 +1,47 @@
+{
+ "prereg": "research/R-CL975-1-stage-head-ab-grain-horizon-four-steps.md Step 4 (7c0b87c9, C1 amended 2e376577)",
+ "r24": {
+  "red": [
+   "SHARED POOL: a switchback over pairs of passes on one done-set; C2 needs the control passes' expected rate at or below 0.95 of a control-only world's.",
+   "GREEDY: the top P(judged) first; C3 needs at most 2.0 families with a cell per pass."
+  ],
+  "green": [
+   "SPLIT + PP: instruments halved, each half its own pool and cap; C1 type I at most 0.072 on the exact null, C2 control half within 0.98-1.02, C3 at least 3.0 families per pass, C5 PP above control in at least 0.95 of skilled worlds.",
+   "C4: the exact conditional test's power at lift 2.0 within 0.777 +/- 0.05."
+  ],
+  "same_path": "One simulated arm per world; every design walks the same cells, families, true rates, cap and re-ask floor.",
+  "seeds": {
+   "fixed": [
+    9751,
+    97512
+   ],
+   "fresh": "202611299, run once after the fixed seeds pass"
+  }
+ },
+ "run": {
+  "seed": 97512,
+  "worlds": 400,
+  "passes": 5234,
+  "looks_per_arm": 146552,
+  "C1_reject_exact_null": 0.0275,
+  "reported_noskill_unequal_reject": 0.0225,
+  "C3_pp_families_per_pass": 11.233309610240735,
+  "C5_share_pp_above_control": 1.0,
+  "skilled_reject": 0.0375,
+  "skilled_mean_expected_lift": 1.0608909222509888,
+  "C2_green_split_control_ratio": 1.0,
+  "C2_red_shared_control_ratio": 0.7954371860339482,
+  "C3_greedy_families_per_pass": 1.5236912495223538,
+  "C4_power_lift2": 0.76,
+  "verdicts": {
+   "C1": true,
+   "C2_red": true,
+   "C2_green": true,
+   "C3_red": true,
+   "C3_green": true,
+   "C4": true,
+   "C5": true
+  },
+  "all_pass": true
+ }
+}

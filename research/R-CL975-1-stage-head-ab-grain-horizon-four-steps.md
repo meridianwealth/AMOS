@@ -5,7 +5,7 @@ steps, one commit each. amos-assistant, 2026-11-29: *"Go: run the four steps
 for both choices, (i) grain and (ii) horizon, as one note."* The station-3
 research is `research/R-CL975-stage-head-ab.md` (24a4d10e).
 
-**Four-step: step 1 of 4**
+**Simulation leg:** scripts/mc_cl975_queue_ab.py
 
 ## The question
 
@@ -439,3 +439,78 @@ C1 would count it as one.
 The threshold (at most 0.072) and what a miss means are unchanged. The
 no-skill, unequal-rates world is still run and **reported**, read for nothing,
 so the reshuffling effect is visible. No other criterion changes.
+
+
+## 5. Step 4 — results, against the pre-registration 7c0b87c9 (C1 amended 2e376577)
+
+Gate `scripts/mc_cl975_queue_ab.py`, committed at 6d229cbb before any registered
+run. Records: `research/cl975_1/gate_seed9751.json`, `gate_seed97512.json`, and
+`gate_seed202611299.json` (the fresh seed, run once after both fixed seeds
+passed). There are 400 worlds per condition and 5,234 passes per world
+(146,552 looks per arm).
+
+| Criterion | Threshold | 9751 | 97512 | fresh 202611299 |
+|---|---|---|---|---|
+| C1 type I, exact null, split | at most 0.072 | 0.025 | 0.0275 | 0.0375 |
+| C2 RED plant: shared-pool control / control-only | at most 0.95 | 0.794 | 0.795 | 0.786 |
+| C2 GREEN: split control half / control-only half | 0.98 to 1.02 | 1.000 | 1.000 | 1.000 |
+| C3 RED plant: greedy families per pass | at most 2.0 | 1.52 | 1.52 | 1.52 |
+| C3 GREEN: PP families per pass | at least 3.0 | 11.24 | 11.23 | 11.22 |
+| C4 power at lift 2.0 | 0.777 ± 0.05 | 0.733 | 0.760 | 0.790 |
+| C5 PP above control, skilled | at least 0.95 of worlds | 1.00 | 1.00 | 1.00 |
+| **all pass** | | **yes** | **yes** | **yes** |
+
+Reported, read for nothing:
+
+| Reading | 9751 | 97512 | fresh |
+|---|---|---|---|
+| no-skill head, unequal rates: rejection | 0.025 | 0.0225 | 0.025 |
+| skilled head: rejection at the horizon | 0.035 | 0.0375 | 0.035 |
+| skilled head: mean expected lift, PP over control | 1.061 | 1.061 | 1.062 |
+
+**What the results say:**
+- **The design holds.** The exact readout keeps its type I error below alpha
+  on the true null (the equal-tail exact test is conservative, as step 3's
+  0.036 said). The split blocks the shared pool's depletion exactly: in the
+  shared design, control passes run at 0.79 of a control-only world's rate,
+  and in the split at 1.00. Greedy collapses to about 1.5 families per pass,
+  where PP draws about 11. The test code matches its own analytic power.
+- **C2 GREEN is equal by construction.** The two halves are separate pools, so
+  1.000 checks the implementation, not a finding.
+- **A finding the criteria did not ask about.** Even with a skilled head, PP
+  lifted the expected pass rate by only **6%**. The skilled A/B therefore
+  rejected about as often as the null (0.035). Cause: in the simulated arm,
+  the re-ask floor locks most of the pool. A half of 650 cells with 28 drawn a
+  pass for 21 passes leaves about 62 eligible, so there is little left to
+  order.
+
+  The live arms are not like that: 95% of eligible cells are deferred, so the
+  eligible pool is about 20 times the cap (step 1). The lift ordering can buy
+  rises with eligible cells per slot, and this gate did not vary that ratio.
+  **So the gate validates the design's readout and guards, not the size of
+  the effect. The live A/B is the only measure of that.**
+- The limits declared in the pre-registration stand: no tiers, no refit inside
+  a world, no dilution.
+
+**Agreement:** the three legs agree on (i). The measurement (step 1: shared-pool
+depletion, greedy monoculture), the sources (Liu et al.'s split; Russo et al.
+on greedy) and the gate (C2, C3) all point to CM-B with probability-proportional
+selection.
+
+They also agree on (ii)'s shape: a fixed horizon read once by the exact test
+(Johari, Pekelis & Walsh on peeking; C1 and C4 hold).
+
+**They DISAGREE on what (ii) will find.** The gate's skilled worlds show a lift
+too small to read. The live arms have far more eligible cells per slot than the
+gate modelled, so the live lift is unmeasured, not small. Step 3's plain-terms
+paragraph stands: INCONCLUSIVE is the most likely reading at the horizon unless
+the true lift reaches about 2x where ordering can act.
+
+**The recommendation stands as written in step 3:**
+- **(i)** CM-B with probability-proportional selection, the tier split and
+  P-R37's member untouched.
+- **(ii)** H1: 146,552 looks per arm, read once by the exact conditional test.
+  INCONCLUSIVE keeps the present order and returns decision 7's other limb to
+  Hussain with the bound.
+
+No criterion missed, so nothing is withdrawn.
