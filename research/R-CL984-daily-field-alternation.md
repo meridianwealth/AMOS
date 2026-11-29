@@ -193,3 +193,91 @@ the existing fetch and `_publish`, and the sidecar read reuses `durable_replace.
 the cache keys them by symbol alone. They DISAGREE on whether a named field is honoured; the
 build makes it so. They do not settle which field a no-field reader should get: that is (c), the
 ask.
+
+## 12. Step 1, continued — option (c), which field a non-US daily file means: each candidate broken alone on our stores (2026-11-29, session A11)
+
+This is the ask the assistant routed on 2026-11-20 (*"(c) one field per symbol = a judged-figure
+ASK, four steps"*). (b) is built (9270eb7c) and protects a caller that names its field. (c) is
+the question of what a caller that names NO field reads, and of which series a non-US strategy
+is judged on and stepped on.
+
+**What the stores say causes the alternation.** Measured by reading the live tester registry
+(`data/tester/registry.jsonl`, 49 strategies, read only, 2026-11-29): the forward legs are 29
+`.US`, 4 FX, 1 crypto and 15 others. Of the 15, ISUS reads its declared `SERIES_SPEC` (SPY.US,
+`adjusted_close`). The other 14 pass no field and so read `default_field`'s `close`: S-BG-8878
+(ABBN.SW), S-BG-10385 (009150.KO), S-BG-12567 (DPLM.LSE), and HOLD-* on 005930.KO, 1308.HK,
+AI.PA, ASML.AS, BHP.AU, DOL.TO, DPLM.LSE, IMO.TO, PME.AU, STN.TO, TIH.TO. Those 14 are exactly
+the equities that alternated in section 2. The creation path names `adjusted_close` for the same
+symbols. So the file flips because **the creation stage judges a non-US strategy on
+`adjusted_close` and the forward stages step it on `close`**: the creation-vs-forward mismatch.
+
+**What a no-field caller does with the series.** `scripts/t1_paper_run.py` steps on it, and *"a
+decision on bar d fills at the next bar's close"* (its CL-482 comment). `scripts/t0_parity_run.py`
+and `testing/holder_restatement.py` recompute signals on it. `testing/cost_dial.py` prices a
+per-share commission from a share price (`per_share_rate_bps(est.side, share_price_usd)`), which is
+a price LEVEL. `data_vendors/pit_reconstructor.py` expects raw closes (a contradiction already on
+record: ledger, CL-39 dated note, *"`pit_reconstructor` expects raw closes while the daily cache
+holds adjusted ones"*).
+
+**Measured restatement by field** (`research/measure_cl984_field_restatement.py` over the live
+cache's vintage ledgers, EODHD rows observed from 2026-11-01, consecutive publishes of ONE field):
+
+| Group | Field | Pairs | BACK_ADJUSTED | CORRECTED | Files | Files that restated |
+|---|---|---|---|---|---|---|
+| non-US equity | `adjusted_close` | 7,070 | 24 (0.34%) | 21 | 91 | 19 |
+| non-US equity | `close` | 1,040 | 0 | 5 | 15 | 2 |
+| `.US` | `adjusted_close` | 53,209 | 351 (0.66%) | 2,115 | 726 | 442 |
+| non-US, field changed between the two | — | 381 | 381 | 0 | — | — |
+
+(FX CORRECTED counts are high under both fields; that is CL-966's weekend bars, not this row.)
+91 non-US files already hold `adjusted_close`. Only the 15 the forward legs touch hold `close`.
+
+**No ruling settles it.** The ledger carries R-A1's adjusted preference as engineering, not a
+ruling (addendum text under CL-259: *"R-A1 is addendum 286's engineering item ("A1 net-metric"),
+not a ruling"*). `default_field`'s docstring says *"Behaviour unchanged"*: it records a default,
+not a decision. R2: no disposition to re-ask.
+
+### The candidates, each broken alone
+
+- **(c0) Leave it: (b) only.** Break, measured: the 14 forward legs keep stepping on `close`
+  while their judged figure was computed on `adjusted_close`; the file keeps flipping (381
+  alternating pairs this month); a no-field reader outside the forward stages (emission, the aux
+  feeds, the stem-locating readers of section 5) gets whichever stage wrote last. The three
+  R-CL814-2 HOLDs read a raw-close vintage (ledger, A2's note under addendum 1431). Does not close
+  the row.
+- **(c1) `adjusted_close` for every non-US equity, everywhere** (`default_field` returns
+  `adjusted_close` where `split_records.applies_to` is True; FX and crypto unchanged, their two
+  fields being identical per section 4). Breaks, measured: (i) the 14 forward legs' series change
+  from raw to adjusted, so their forward record from this date steps on a different series than
+  before; the 14 holders' past forward rows were stepped on `close`, so each needs a stated seam
+  (how the estate records one is not yet read). (ii) An adjusted series restates
+  its past on every dividend: 0.34% of non-US pairs, 0.66% of US ones. A fingerprint or a judged
+  row's bytes move with it, which the 91 non-US adjusted files and every `.US` file already live
+  with (`series/fingerprint.py` classifies it BACK_ADJUSTED, `series/kept_blocks.py` keeps the
+  replaced years). (iii) A price LEVEL read from a past adjusted bar is not a price anyone traded:
+  `cost_dial`'s per-share commission and `pit_reconstructor` would read adjusted levels. Their
+  exposure on the 14 legs is unmeasured here. (iv) The `.US` side has read `adjusted_close` since
+  2026-08-28 (ledger, CL-259: commit 6b34c94); whether any price-level fault was logged against it
+  is not yet searched.
+- **(c2) raw `close` for every non-US equity, everywhere** (the creation path names `close` or no
+  field). Breaks, measured: (i) all 91 non-US adjusted files flip to raw, so every judged non-US
+  figure was computed on a series the judge would no longer read. They are re-judged, or carry a
+  seam. (ii) Raw close drops dividends (up to 11.4% of return a year, 005930.KO, section 4) and
+  carries any split `_split_adjusted` cannot confirm (005930.KO's 96% one-day move, DOL.TO's 69%),
+  which a returns-based judge reads as returns. (iii) For: raw close restated almost never (0
+  BACK_ADJUSTED in 1,040 pairs), so its vintage is stable and it matches `pit_reconstructor`.
+- **(c3) `adjusted_close` for returns everywhere, raw `close` read only where a price LEVEL is
+  consumed** (the assistant's step-3 candidate of 2026-11-20). Breaks, measured: (i) this is
+  option (a)'s two-file shape with the plain name holding `adjusted_close`. Section 5's break
+  carries: every stem-locating reader then reads adjusted, which is what the returns readers
+  want. The level readers must name `close` and so get their own file. (ii) Fetch cost: EODHD's
+  end-of-day response carries both fields in one row (`eodhd_adapter`'s bar has `close` and
+  `adjusted_close`; `tests/test_cl984_field_miss.py`'s fake reproduces that shape), so one request
+  could write both. Unmeasured whether the adapter is called once or twice today. (iii) Which
+  readers consume a level is not yet a closed list: `cost_dial`, `pit_reconstructor` and the live
+  order price (CL-979's path, `scripts/t2_live_run.py`) are found. A reader missed here would read
+  an adjusted level. (iv) The 14 forward legs' series change, as in (c1)(i).
+
+**Left open for steps 2-3:** which readers consume a price LEVEL (closes (c3)(iii)); whether the
+forward legs' switch needs a seam row or a re-start; and what the vendor and the literature say
+an adjusted series is safe for.
