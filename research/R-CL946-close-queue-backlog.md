@@ -835,6 +835,53 @@ hours: attribution 54% of verify, TIMEOUTs 39% of all gate-hours, and 88% of clo
 dropped as the subject on materiality. **Step 1 is not finished.** G2's base-versus-head reading and G3's timeout
 reading are each owed their own part before step 2.
 
+## 18. Step 1, part H (cycle 3) — G2 read: why a gate is red at the head and not at the base
+
+**Four-step: step 1 of 4 (cycle 3), part H.** Asked for by section 17 and by amos-assistant ("G2 re-opens 990, so
+step 3 must name it as a ruling question, not fold it into a build"). Read-only, 2026-11-29. Source: each finished
+run's output file under `data/governance/close_runs/` (the `G` line of the `HANDOFF CHECK` block and its `RED CAUSE`
+rows), joined to `tools/close_phases.py --since 2026-11-21 --json`.
+
+**Which runs attributed:** 17 of the 24 finished runs since 11-21 spent hours in G attribution.
+- **6 CLOSED,** with 5.8 to 20.4 h of attribution each. In those runs attribution cleared every gate it ran on, so
+  the close closed.
+- **9 NOT_CLOSED,** with 7.4 to 37.8 h each.
+- **2 DIED,** with 1.1 and 7.0 h.
+
+**The gates still blocking after attribution in the 9 NOT_CLOSED runs (28 gates),** by head kind, base kind and
+attribution verdict:
+
+| At the head | At the base | Attribution | Gates |
+|---|---|---|---|
+| TIMEOUT | GREEN | UNATTRIBUTED | 8 |
+| TIMEOUT | GREEN | FOLD | 6 |
+| TIMEOUT | ABSENT (new in the fold) | UNATTRIBUTED | 5 |
+| TIMEOUT | ABSENT | FOLD | 1 |
+| RED | GREEN | FOLD | 3 |
+| RED | ABSENT | UNATTRIBUTED | 3 |
+| RED | GREEN | UNATTRIBUTED | 1 |
+| RED | ABSENT | FOLD | 1 |
+
+- **20 of the 28 (71%) are TIMEOUTs at the head, not reds.** 7 of those 20 were read FOLD, meaning a fold commit's
+  pair went GREEN to TIMEOUT. One example is F132's `mc_f12_station.py` ("2d833e06 GREEN->TIMEOUT").
+- **Each such gate's own RED CAUSE row reads ENV:** "timed out or errored, not a verdict on the code". 24 gate rows
+  in these runs are labelled ENV this way, and 4 are labelled OWN.
+- **A further 122 UNKNOWN rows in the same runs** are reds the localiser could not narrow, for example "57 commit(s)
+  by A1, A10, ... select it". These are reds older than the fold or many-owner reds. They are not the attribution's
+  subject, and none of them alone made a run NOT_CLOSED here.
+- **Runs by label set:** ENV and UNKNOWN 6; no blocking label 4; ENV, OWN and UNKNOWN 3; ENV only 1. An ENV-only
+  close is what 1110's one automatic re-run covers, and that re-run adds the same load again.
+
+**G2 read.**
+- **The case section 17 framed is mostly G3's.** Section 17 framed G2 as a gate the tip already carries, re-attributed
+  in close after close. On the record, the gates red at the head and not at the base are mostly TIMEOUTs (20 of 28).
+- **The reds proper, red at the head with a verdict, are 8 gates in 9 runs.** 4 of them were read FOLD, which is the
+  case 990 exists for and must keep.
+- **So G2 as a reds-only option has a ceiling of about 4 gates' attribution across 9 days.** Not measured in hours
+  per gate here. It re-opens 990.
+- **G2 is carried to step 3 only as a ruling question:** whether 990 applies to a TIMEOUT. It is not carried as a
+  build. The material part, the timeouts, moves to G3 (part I).
+
 ## Sources
 
 | Grade | Source | Used for |
