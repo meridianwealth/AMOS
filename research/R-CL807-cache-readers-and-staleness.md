@@ -11,7 +11,7 @@ before landing. `git log 2da51155..8de791c0` touches none of `config/data_gate_c
 `research/data_defects.py`, `data_vendors/freshness.py` or `prospecting/sentinel.py`. Each script under
 `research/data/R-CL807/` is read-only and writes only its printed output beside itself.*
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 The simulation leg is declared in Step 4's pre-registration once Steps 1 to 3 have landed. Nothing is
 simulated before it.
@@ -270,3 +270,65 @@ interest stated, and given **E** (worth pre-registering) rather than A.
    it, not assume it.
 4. **No source compares the two designs directly.** That was searched for and not found. The decision rests
    on our own measurement (step 1) and step 4's run, with the sources shaping and none deciding.
+
+## 10. Step 3 — the options refined, and the recommendation
+
+**A reading of the code that reframes the question (read 2026-11-29, `data_vendors/freshness.py:184-186` and
+`research/data_defects.py:206-208`).**
+- The "missing bars" count is `open_days * (86400 // seconds)`, and its tolerance is
+  `max(1, 86400 // seconds)`. Both scale with the interval by the same factor, so the check's verdict is
+  **"more than one venue-open day missing"**, identical at 15m, 1h, 4h, 8h and 1d. The bars are a unit, not a
+  per-interval line.
+- So L06.c, *"should the sentinel's staleness bound be per interval?"*, has a sharper answer than yes or no:
+  **no per-interval NUMBER is needed.** The line belongs in venue SESSIONS, which are the same for every
+  interval. The interval-blindness the question objects to is in the unit (calendar days, which count
+  closed days), not in the lack of a per-interval figure.
+- `runtime/session_calendar.py` models Thanksgiving (`us_market_holidays`, nth-weekday rule) and the 13:00
+  early close (`ibkr`: *"early closes at 13:00"*). Step 2's calendar input is therefore present for US names
+  on the `ibkr` calendar. OTC hours are not modelled separately: the three ADRs default to `ibkr`.
+
+**The thin-OTC readings, re-read with the vendor source (no new data; step 1's `m2_out.txt`).** AHCHY.US's 15m
+file ends 2026-11-24 and its 1h file ends 2026-11-25. Massive's rule says a minute with no trade yields no
+bar, so an hour that carries a bar contains at least one traded minute. A 15m file missing Wednesday, while
+the 1h file has it, is therefore the 15m feed LAGGING the 1h feed, not the instrument not trading. On that
+reading the three are true positives of the DEFECT_REFETCH class (a refetch cures them), not false alarms.
+That is a reading, not a measurement: step 4 pre-registers the adjudication rule and applies it.
+
+**The options refined.**
+- **O1 (30 calendar days, every interval):** stays broken. The contrary source (SRE Workbook) supports a
+  time-age line but scopes itself to continuous sources. It cannot answer the dead KVUE passing for 20 days.
+- **O2 (a day line per interval):** stays broken, and the reframing explains why. A per-interval day number
+  is the wrong unit at every interval, not the wrong number at some.
+- **O3 (sessions missing, at the judging day):** refined to read `freshness.assess(sidecar, as_of=run_on)`.
+  That is a one-argument change to an existing reader (`data_defects.staleness`), not a new mechanism. Its
+  open risk moves from the thin OTC names (re-read above) to the FETCH-TO-JUDGE gap: a cache fetched days
+  before the run reads stale at the judging day even when nothing is wrong with the vendor. Whether the
+  loop ever judges a cache older than one session is the measurement step 4 owes.
+- **O4 (promote the at-fetch check, retire the day line):** stays broken on the never-refetched cache.
+- **O5 (O3 gating, the 30-day line kept as the dead-ticker backstop):** refined. The backstop is now
+  justified by the contrary source's scope, not only by step 1, because a time-age line is the right tool
+  exactly where no calendar applies.
+
+**RECOMMENDATION: O5.**
+- `stale_missing_bars` is read at the JUDGING day: `as_of = run_on`, threaded in, never the wall clock (S8).
+- Its line stays at the existing rule: more than one venue session missing, the same at every interval. **No
+  new number is introduced:** the tolerance is R-TB-4's in-progress posture, already in force.
+- It is promoted from SHADOW to GATING only through sub-ruling 1's route: plants, zero clean false alarms
+  under a pre-registered adjudication rule, and every pass it would refuse adjudicated.
+- `stale_age_days` at 30 is KEPT unchanged as the interval-blind backstop.
+
+**Reason.** O5 is the only option not broken in step 1, and it introduces no figure. Its one condition (zero
+clean false alarms) is decidable on our stores. Its residual risk (the fetch-to-judge gap) is measurable
+before adoption.
+
+**What would overturn it (stated before step 4).**
+- If the loop judges caches older than one session in material numbers, O3's at-judging-day reading refuses
+  healthy series, and O5 needs a refetch-before-judge route instead. That would be a different mechanism and
+  a different ask.
+- If any of the 16 or any planted twin reads as a CLEAN false alarm under the pre-registered rule, the
+  promotion fails sub-ruling 1, and the recommendation falls back to keeping the check in SHADOW at the
+  judging day.
+
+**Materiality, stated with the recommendation.** On today's record no pass and no stale-window trial stands on
+any series O5 would newly refuse (M4). The gain is refusing dead series earlier (KVUE at 1 session rather
+than 30 days) and the creation budget that saves. It is not a correction of any verdict.
