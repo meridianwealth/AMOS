@@ -58,6 +58,8 @@ def extract(arch_dir: Path) -> dict:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
     ap.add_argument("--emit", action="store_true")

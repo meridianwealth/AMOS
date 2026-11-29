@@ -449,6 +449,8 @@ def run(seeds) -> dict:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--mc", action="store_true",
                     help="also run the fresh seed and prove the two runs "

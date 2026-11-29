@@ -482,6 +482,8 @@ def live_predictions(live: dict, held: bool) -> dict:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--out")
     ap.add_argument("--seed", type=int, help="a fresh seed beside the fixed ones")

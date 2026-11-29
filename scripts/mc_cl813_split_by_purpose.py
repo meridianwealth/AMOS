@@ -244,6 +244,8 @@ def run(seed, phi=None):
 
 
 def main(argv=None):
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run-on", required=True, help="the fresh seed's day; threaded")
     ap.add_argument("--out", default=None)

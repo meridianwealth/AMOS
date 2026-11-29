@@ -60,6 +60,9 @@ def main(volume=None, out=None) -> int:
     is exactly what it was. F14 / CL-10: `data_vendors/aux_feeds.py` passes
     the LIVE paths under data/aux, so the daily producer never rewrites the
     append-only artifacts originals."""
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     VOLUME_ = pathlib.Path(volume) if volume else VOLUME
     OUT_ = pathlib.Path(out) if out else OUT
     if not VOLUME_.exists():

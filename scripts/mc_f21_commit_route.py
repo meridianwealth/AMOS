@@ -383,6 +383,8 @@ def plants() -> dict:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--worlds", type=int, default=30)
     ap.add_argument("--seeds", type=int, nargs="+", default=list(R24["seeds"]["fixed"]))

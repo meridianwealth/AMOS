@@ -95,6 +95,8 @@ def _preserve_hand_stub(out_path: pathlib.Path) -> None:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetched-on", required=True)
     args = ap.parse_args()

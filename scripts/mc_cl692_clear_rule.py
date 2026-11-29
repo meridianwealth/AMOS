@@ -132,6 +132,8 @@ def judge(res):
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plant-count-record-claims", action="store_true")
     ap.add_argument("--plant-no-role", action="store_true")

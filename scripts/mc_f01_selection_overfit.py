@@ -731,6 +731,8 @@ def run(plants=()):
 
 
 def main():
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     for p in PLANTS + TWINS:
         ap.add_argument(f"--plant-{p}", action="store_true")

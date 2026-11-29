@@ -56,6 +56,8 @@ def extract(plan_path: Path) -> dict:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--plan", type=Path, default=DEFAULT_PLAN,
                     help="path to the vault's milestone-plan.md")

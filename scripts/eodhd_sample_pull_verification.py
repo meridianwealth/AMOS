@@ -121,6 +121,8 @@ def check_aapl_split(adapter, start, end):
 
 
 def main():
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     api_key = _load_env_key()
     adapter = EodhdAdapter(api_key=api_key, bypass_verification_gate=True)
 

@@ -855,6 +855,8 @@ def run_invariants(seed, *, reps, draws, need_rates=True):
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--seeds", type=int, default=20261006)
     ap.add_argument("--reps", type=int, default=REPS)

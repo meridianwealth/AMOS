@@ -65,6 +65,7 @@ import argparse
 import json
 import os
 import random
+import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -171,6 +172,9 @@ def simulate(rng, sw, days, r, S, e, q, K, fatigue=True):
 
 
 def main() -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=20261005)
     ap.add_argument("--days", type=int, default=180)

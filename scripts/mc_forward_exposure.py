@@ -321,6 +321,8 @@ def leg_d(*, plant_no_lifecycle: bool) -> dict:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=R24["seeds"]["fixed"][0])
     ap.add_argument("--artifact", default=None)

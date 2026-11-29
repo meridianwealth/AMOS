@@ -35,6 +35,8 @@ from adaptive_apex.alpha.breadth_thrust_sizing import (  # noqa: E402
 
 
 def main() -> None:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ema, dates = load_series(root=REPO_ROOT)
     print(f"bars: {len(ema)}   {dates[0]} .. {dates[-1]}")
     print(f"floor: {FLOOR} EFFECTIVE positives "

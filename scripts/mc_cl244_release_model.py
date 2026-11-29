@@ -504,6 +504,8 @@ def run(plant=None) -> dict:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     try:
         return _main(argv)
     except HarnessFailed as exc:            # CL-449: no check ran, so no verdict and no record

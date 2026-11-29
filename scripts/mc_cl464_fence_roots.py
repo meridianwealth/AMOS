@@ -222,6 +222,8 @@ def run() -> dict:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--record", action="store_true",
                     help="write the run as the dated record (refused if it exists)")

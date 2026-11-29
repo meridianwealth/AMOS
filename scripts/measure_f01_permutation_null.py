@@ -148,6 +148,8 @@ def arm(name, *, worlds, n, exposure, skill, permutations):
 
 
 def main():
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--worlds", type=int, default=120)
     ap.add_argument("--permutations", type=int, default=400)

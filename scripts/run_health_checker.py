@@ -269,6 +269,8 @@ def run_arch_light(run_on: str, receipts: list) -> None:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-on", default=None)
     ap.add_argument("--seed", type=int, default=None)

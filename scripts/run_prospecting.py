@@ -128,6 +128,8 @@ def _load_reference_prices() -> dict:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--as-of", required=True,
                     help="ISO date of this tick; no clock is read")

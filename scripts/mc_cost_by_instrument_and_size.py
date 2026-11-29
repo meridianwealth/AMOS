@@ -242,6 +242,8 @@ def cheapest_size(inst: dict, spread_bps: float | None = None) -> float:
 # ------------------------------------------------------------------- arms
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     rng = random.Random(SEED)
     insts = make_instruments(rng)
 

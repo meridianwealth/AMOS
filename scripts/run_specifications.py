@@ -2449,6 +2449,8 @@ def code_hash():
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     global _COST
     from adaptive_apex.research.library_retired import refuse
     refuse("scripts/run_specifications.py")      # CL-575: no run starts from the library

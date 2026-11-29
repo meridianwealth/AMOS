@@ -238,6 +238,8 @@ def world(rng: random.Random, plant_trust: bool, plant_witness: bool) -> dict:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=200)
     ap.add_argument("--plant-trust", action="store_true")

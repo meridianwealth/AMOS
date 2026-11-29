@@ -186,6 +186,9 @@ def simulate(rule: str, scenario: str, seed: int) -> Dict[str, object]:
 
 
 def main() -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     load_measured(os.path.join(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__))), "data", "loop_state",
         "hunt_arm_rates_measured.json"))

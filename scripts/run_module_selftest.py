@@ -136,6 +136,9 @@ def selftest(module_rel: str, run_on: str, *, root: str, out_dir: str,
 
 
 def main(argv=None) -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     ap = argparse.ArgumentParser()
     ap.add_argument("--module", required=True)
     ap.add_argument("--run-on", required=True)

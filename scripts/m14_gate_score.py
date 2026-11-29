@@ -127,6 +127,8 @@ def gate_run_demonstration():
 
 
 def main(argv=None) -> None:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(
         description="M14 Stage-1 gate run.")
     ap.add_argument(

@@ -274,6 +274,8 @@ EXPECT = {"open-only-act": "P1", "live-act-once": "P1", "newest-wins": "P2", "de
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=R24["seeds"]["fixed"][0])
     for p in EXPECT:

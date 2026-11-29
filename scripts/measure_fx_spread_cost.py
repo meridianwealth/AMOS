@@ -328,6 +328,8 @@ def measure_one(symbol: str, *, measured_on: dt.date) -> dict:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--measured-on", required=True,
                     help="the measurement date; no wall clock is read")

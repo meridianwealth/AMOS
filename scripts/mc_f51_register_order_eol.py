@@ -253,6 +253,8 @@ def green(r: dict, shape: str, kind: str) -> bool:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     import contextlib
     import io
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])

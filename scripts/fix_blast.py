@@ -195,6 +195,8 @@ def blast(before: Dict[str, str], after: Dict[str, str],
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="HEAD")
     ap.add_argument("--run-on", default=_dt.date.today().isoformat())

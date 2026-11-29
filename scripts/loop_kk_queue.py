@@ -455,6 +455,8 @@ def _screen_carry(effects_rec, effect, run_on, pool_ids):
 
 
 def main() -> None:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-on", required=True)
     args = ap.parse_args()

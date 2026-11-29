@@ -69,6 +69,8 @@ def series_for(instruments, run_on):
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-on", default=None,
                     help="the sweep's date; required in anything scheduled")

@@ -93,6 +93,8 @@ EST_SIGMA = 0.928
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     rng = random.Random(SEED)
     out: dict = {"bars": {"size": SIZE_BAR, "inflation": INFLATION_BAR}}
 

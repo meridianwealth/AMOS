@@ -268,6 +268,8 @@ def arm6_pins():
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     rng = np.random.default_rng(SEED)
     results = {
         "0_control": arm0_control(np.random.default_rng(SEED + 0)),

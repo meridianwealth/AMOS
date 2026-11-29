@@ -110,6 +110,8 @@ def run_one(base: str, scratch: str, label: str, run_on: str, now: float,
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="1",
                     help="the fixed (ratchet) seeds, comma-separated")

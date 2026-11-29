@@ -192,6 +192,8 @@ def cheapest_size(reg, inst: str, share_price: float | None,
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     rng = random.Random(SEED)
     reg = build_default_registry()
     caps = empirical_captures()

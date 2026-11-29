@@ -380,6 +380,8 @@ def fmt(done, families, sc):
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=120)
     ap.add_argument("--seed", type=int, default=20261001)

@@ -136,6 +136,8 @@ def run(seeds, n_timing=30, n_e1=30, contend_s=20.0):
 
 
 def main(argv=None):
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--record", action="store_true")

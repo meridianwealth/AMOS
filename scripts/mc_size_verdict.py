@@ -91,6 +91,9 @@ def verdicts(r: np.ndarray, costs: np.ndarray, margin: float = 1.0):
 
 
 def main() -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     rng = np.random.default_rng(SEED)
     rep = {"seed": SEED, "worlds": N_WORLDS, "z": Z, "sizes_usd": SIZES_USD}
     curve = {"rate_bps": 0.75, "min_fee_usd": 0.35, "spread_bps": 0.16, "max_frac": 0.01}   # AMD on IBKR tiered

@@ -241,6 +241,9 @@ def run(run_on: str, do_e2e: bool, e2e_limit: int, workers: int) -> dict:
 
 
 def main() -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run-on", required=True)
     ap.add_argument("--e2e", action="store_true")

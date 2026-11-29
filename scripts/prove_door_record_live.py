@@ -145,6 +145,8 @@ def head_would_have(door: str, r) -> tuple:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", default="")
     ap.add_argument("--quiet", action="store_true")

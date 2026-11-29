@@ -179,6 +179,8 @@ def one_cycle(captured_on: str, captured_at: str, *, holding=HOLDING,
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--captured-on", required=True)
     ap.add_argument("--captured-at", default=None,

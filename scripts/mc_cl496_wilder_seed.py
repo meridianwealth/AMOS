@@ -216,6 +216,9 @@ PLANTS = {"V1": _counted_all(50), "V2": _counted_all(100)}
 
 
 def main(argv=None) -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run-on", default=None)
     ap.add_argument("--planted", type=int, default=200)

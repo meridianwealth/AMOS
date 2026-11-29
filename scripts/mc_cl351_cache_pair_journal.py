@@ -211,6 +211,8 @@ def run(seeds, secs=15.0):
 
 
 def main(argv=None):
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--secs", type=float, default=15.0)

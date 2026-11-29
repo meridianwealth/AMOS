@@ -451,6 +451,8 @@ def render(row: dict) -> str:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--prior", required=True, type=Path)
     ap.add_argument("--current", required=True, type=Path)

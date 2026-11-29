@@ -632,6 +632,8 @@ def run(plant, seeds, cache):
 
 
 def main():
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=None)
     for p in PLANTS:

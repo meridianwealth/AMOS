@@ -366,6 +366,8 @@ def prove_before_is_live():
 
 
 def main():
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--on", required=True, help="the reading day (ISO)")
     ap.add_argument("--evidence", required=True,

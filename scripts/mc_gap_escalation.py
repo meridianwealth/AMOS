@@ -127,6 +127,8 @@ def check(rs, want, run_on) -> list:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--worlds", type=int, default=400)
     ap.add_argument("--seed", type=int, default=20260922)

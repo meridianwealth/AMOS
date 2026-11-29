@@ -126,6 +126,8 @@ MUTANTS = {"skipped_and_error_count_as_flips": _m_skip_counts,
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--seed", type=int, action="append")
     a = ap.parse_args(argv)

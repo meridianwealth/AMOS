@@ -138,6 +138,8 @@ def _register_rows(vault: Path, needle: str) -> list:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("claim", help="a module name, data path, open-item number "
                                   "or any phrase")

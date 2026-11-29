@@ -71,6 +71,8 @@ def _wait_closed(adapter, order_id: str, tries: int = 20) -> dict:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--as-of", required=True)
     ap.add_argument("--live", action="store_true")

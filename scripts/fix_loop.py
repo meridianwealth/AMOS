@@ -56,6 +56,8 @@ def _pytest(node: str) -> bool:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     q = sub.add_parser("queue"); q.add_argument("--role", default="engineering"); q.add_argument("--top", type=int, default=fl.WIP_CAP)

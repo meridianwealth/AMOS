@@ -626,6 +626,8 @@ def panel_stall_row(*, newest_bar: str, recorded_at: str, panel_rows: int,
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     if argv is None:
         argv = sys.argv[1:]
     if "--score" in argv:

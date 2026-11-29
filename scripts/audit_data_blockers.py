@@ -78,6 +78,9 @@ REALLY_NEEDS = {
 
 
 def main() -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     from adaptive_apex.research.library_retired import refuse
     refuse("scripts/audit_data_blockers.py")     # CL-575
     doc = json.loads(SPEC_FILE.read_text(encoding="utf-8"))

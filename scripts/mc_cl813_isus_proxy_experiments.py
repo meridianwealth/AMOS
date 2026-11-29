@@ -386,6 +386,8 @@ def e4(live):
 
 
 def main(argv=None):
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run-on", required=True,
                     help="the fresh seed's day (YYYY-MM-DD); threaded, never a clock")

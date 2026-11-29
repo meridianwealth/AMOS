@@ -97,6 +97,8 @@ def sched_for(reg, inst):
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     reg = build_default_registry()
     out: dict = {}
 

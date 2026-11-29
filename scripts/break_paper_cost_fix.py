@@ -109,6 +109,8 @@ def side_cost_bps(sched, size: float, price: float | None, side="BUY"):
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     reg = build_default_registry()
     out: dict = {"candidates": {
         "A": "scalar at admission (my proposal)",

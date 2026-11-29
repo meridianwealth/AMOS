@@ -468,6 +468,8 @@ def run(plant=None, seeds=(7, 11, 20261016), emitter=True):
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--plant", choices=PLANTS)
     ap.add_argument("--all-plants", action="store_true")

@@ -190,6 +190,9 @@ def partition_callers(root: Path):
 
 
 def main(argv=None) -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--json", default=str(_ROOT / "artifacts" / "measure_boundary_sites.json"))
     args = ap.parse_args(argv)

@@ -203,6 +203,8 @@ def validate() -> int:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--unclassified", action="store_true",
                     help="list the specs no rule matched")

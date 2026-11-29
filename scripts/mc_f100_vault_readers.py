@@ -415,6 +415,8 @@ def run(history: int, workers: int, source: Path) -> dict:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--history", type=int, default=0)
     ap.add_argument("--workers", type=int, default=6)

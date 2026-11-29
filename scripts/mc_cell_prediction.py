@@ -207,6 +207,8 @@ def shuffled(scores_fn, pred, rule, hold, head, rng: random.Random):
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     rng = random.Random(SEED)
     prog, judged = load(REPO)
     prog_fit, prog_hold = split(prog, HOLDOUT)

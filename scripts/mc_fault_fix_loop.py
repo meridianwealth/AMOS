@@ -242,6 +242,9 @@ def ratchet_worlds():
 
 
 def main(argv=None) -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     ap = argparse.ArgumentParser()
     ap.add_argument("--weeks", type=int, default=24)
     ap.add_argument("--reps", type=int, default=200)

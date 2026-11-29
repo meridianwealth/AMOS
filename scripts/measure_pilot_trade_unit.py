@@ -256,6 +256,8 @@ def measure_pool(pool_path: Path):
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--no-pool", action="store_true")
     ap.add_argument("--json", default=str(_ROOT / "artifacts" / "measure_pilot_trade_unit.json"))

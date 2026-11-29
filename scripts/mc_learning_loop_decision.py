@@ -366,6 +366,9 @@ def arm7_predictor_sanity():
 
 
 def main() -> None:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     arms = [("1 duplicate", arm1_duplicate), ("2 overlap", arm2_overlap),
             ("3 outcome", arm3_outcome_computable), ("4 scale", arm4_scale),
             ("5 ablation", arm5_ablation), ("6 power", arm6_power),

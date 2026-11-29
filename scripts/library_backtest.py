@@ -572,6 +572,8 @@ PLAN = {
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("strategy_id", nargs="?")
     ap.add_argument("--all", action="store_true")

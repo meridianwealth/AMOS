@@ -130,6 +130,8 @@ def run_drill(root: str, *, run_on: str, live: bool = False) -> dict:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-on", required=True)
     ap.add_argument("--live", action="store_true",

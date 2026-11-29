@@ -367,6 +367,8 @@ def run(seed, per_world, plant=None, real=True):
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--seed", type=int, default=R24["seeds"]["fixed"][0])
     ap.add_argument("--per-world", type=int, default=3)

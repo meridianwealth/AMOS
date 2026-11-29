@@ -293,6 +293,9 @@ def arm5_die():
 
 
 def main() -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     rng = np.random.default_rng(SEED)
     a1 = arm1_lie(rng, SD_SCARCE)
     a1_easy = arm1_lie(np.random.default_rng(SEED + 1), SD_EASY)

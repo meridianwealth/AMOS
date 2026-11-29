@@ -196,6 +196,8 @@ def arm_a(rows: list, rng: random.Random) -> dict:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     rng = random.Random(SEED)
     rows = cross_section()
     rep = {"seed": SEED, "pairs_in_cross_section": len(rows),

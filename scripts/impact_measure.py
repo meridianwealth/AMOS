@@ -225,6 +225,8 @@ def report_row(r: dict) -> bool:
     return True
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--on", required=True)
     ap.add_argument("--pair", action="append", help="INSTRUMENT=KRAKENPAIR")

@@ -195,6 +195,9 @@ def _pass_tick(seen: int, state: str) -> int:
 
 
 def main() -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("mode", choices=("red", "targeting", "pass"))
     ap.add_argument("--interval", type=float, default=30.0)

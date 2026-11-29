@@ -33,6 +33,8 @@ SIDE_COST = {"crypto": 80.0 / 1e4, "equity": 5.51 / 1e4}
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--as-of", required=True)

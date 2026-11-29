@@ -242,6 +242,8 @@ def arm_5() -> dict:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     btc = series("BTC-USD.CC")
     if "absent" in btc:
         print("BTC series unavailable:", btc)

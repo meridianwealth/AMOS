@@ -352,6 +352,8 @@ def run(recorded_on: str) -> int:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--recorded-on", required=True)
     args = ap.parse_args()

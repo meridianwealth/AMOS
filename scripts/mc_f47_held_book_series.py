@@ -263,6 +263,8 @@ def run(seed):
 
 
 def main(argv=None):
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--run-on", default=None,

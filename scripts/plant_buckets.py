@@ -666,6 +666,8 @@ def score(seed, artifact):
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("phase", choices=["generate", "judge", "evaluate", "score"])
     ap.add_argument("--seed", type=int, default=20261001)

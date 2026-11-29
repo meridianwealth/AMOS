@@ -109,6 +109,8 @@ def fee_of(members, b, full_notional):
 
 
 def main(argv=None):
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=20261117)
     ap.add_argument("--prereg", default=None)

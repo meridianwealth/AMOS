@@ -282,6 +282,8 @@ def cadence_due(today: str, *, cadence_days: int, records_dir=RECORDS, latest=No
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run-on", required=True)
     ap.add_argument("--budget-seconds", type=float, default=DEFAULT_BUDGET_S)

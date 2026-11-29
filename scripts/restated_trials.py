@@ -130,6 +130,8 @@ def summary(verdicts: list) -> dict:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--cache", default=os.path.join(REPO, "data", "cache"))
     ap.add_argument("--passes", default=os.path.join(STATE, "bg_passes.jsonl"))

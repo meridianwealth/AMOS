@@ -369,6 +369,8 @@ def i4_live(trees: dict, plant_rule) -> dict:
 
 # ──────────────────────────────────────────────────────────────── main ──────
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     global LOOPS
     ap = argparse.ArgumentParser()
     ap.add_argument("--worlds", type=int, default=120, help="worlds per seed")

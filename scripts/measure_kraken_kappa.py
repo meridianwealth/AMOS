@@ -172,6 +172,8 @@ def _release_id_here():
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--on", default=None,
                    help="run day, YYYY-MM-DD (no clock in the record); required "

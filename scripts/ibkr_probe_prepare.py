@@ -46,6 +46,9 @@ def record_probe_values(cfg_path, account_id: str, symbol: str,
 
 
 def main() -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--symbol", default="SGLN")
     ap.add_argument("--exchange", default="LSE",

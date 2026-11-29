@@ -419,6 +419,8 @@ def plant_proof_argv(script: str, options: list) -> list:
 
 # ---- main -----------------------------------------------------------------
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=20261008)
     ap.add_argument("--real", action="store_true",

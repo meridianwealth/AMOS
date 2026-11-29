@@ -215,6 +215,8 @@ def run_set(sym, clock, s15, s1h, minutes, decisions, bound):
 
 
 def main(argv=None):
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)

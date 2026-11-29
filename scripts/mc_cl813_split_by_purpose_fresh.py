@@ -236,6 +236,8 @@ def run(seed, phi=None):
 
 
 def main(argv=None):
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--prereg-sha", required=True,
                     help="the pre-registration's commit; the fresh seed is int(sha[:8], 16)")

@@ -204,6 +204,9 @@ def run(seeds, n_worlds: int, plant: str) -> dict:
 
 
 def main(argv=None) -> int:
+    for _stream in (sys.stdout, sys.stderr):   # UTF-8 on a pipe (CL-981); stdlib-only script
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--worlds", type=int, default=500)
     ap.add_argument("--out", default=str(REPO / "artifacts" / "mc_cluster_status.json"))

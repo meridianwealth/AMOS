@@ -116,6 +116,8 @@ def live_leg(pred, session="A9"):
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plant", choices=("any-door", "none"))
     ap.add_argument("--ledger", help="the claims ledger to replay (default: the live one)")

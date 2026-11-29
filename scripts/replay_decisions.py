@@ -102,6 +102,8 @@ def _jsonable(x):
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--as-of", required=True)
     ap.add_argument("--out", required=True)

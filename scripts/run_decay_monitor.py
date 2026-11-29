@@ -55,6 +55,8 @@ def profiles_from_calibration() -> dict:
 
 
 def main() -> None:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     results = run_monitor(intake_path=INTAKE, processed_path=PROCESSED,
                           lessons_path=LESSONS,
                           profiles=profiles_from_calibration())

@@ -203,6 +203,8 @@ def check(d, mods, exp):
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     p = argparse.ArgumentParser()
     p.add_argument("--worlds", type=int, default=300)
     p.add_argument("--seed", type=int, default=20260930)

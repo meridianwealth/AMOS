@@ -149,6 +149,8 @@ def registry_rt_bps(reg, inst: str, size: float, price: float | None,
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     rng = random.Random(SEED)
     reg = build_default_registry()
 

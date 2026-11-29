@@ -48,6 +48,8 @@ def record_executions(result, *, recorded_on: str, path=None) -> int:
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--symbol", default="ISUS")
     ap.add_argument("--venue", default="ibkr")

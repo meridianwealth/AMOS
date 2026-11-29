@@ -44,6 +44,8 @@ def window_from_cache(stem):
 
 
 def main() -> None:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     results = {}
     print(f"{'instrument':<14}{'bars':>7}{'agree':>8}{'baseline':>10}"
           f"{'edge':>7}{'persist':>9}")

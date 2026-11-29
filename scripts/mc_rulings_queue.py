@@ -101,6 +101,8 @@ def run(items, rule, rng, *, batch_rule, sittings=SITTINGS):
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=300)
     ap.add_argument("--seed", type=int, default=20261005)

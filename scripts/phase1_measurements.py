@@ -134,6 +134,8 @@ def within_family_table(per):
 
 
 def main() -> None:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     per = rs.series_for(rs.load_prices(), list(UNIVERSE))
 
     print('TURNOVER — pre-registered candidate, %s' % '/'.join(UNIVERSE))

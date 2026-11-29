@@ -288,6 +288,8 @@ def m5_sweep_shape():
 
 
 def main():
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--artifact",
                     default=str(REPO / "artifacts" / "measure_f01_validators.json"))

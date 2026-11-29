@@ -481,6 +481,8 @@ def _rejudge_in(out_dir, cost_rt_bps, tag, limit, run_on, workers, sample_seed) 
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--cost-rt-bps", type=float, required=True)
     ap.add_argument("--tag", required=True)

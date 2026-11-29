@@ -271,6 +271,8 @@ def _brief(t) -> dict:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--as-of", required=True)
     g = ap.add_mutually_exclusive_group(required=True)

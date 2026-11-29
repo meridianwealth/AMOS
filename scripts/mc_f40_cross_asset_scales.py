@@ -361,6 +361,8 @@ def run_world(seed, tmp) -> dict:
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     import tempfile
     argv = sys.argv[1:] if argv is None else argv
     day = argv[argv.index("--seed") + 1] if "--seed" in argv \

@@ -202,6 +202,8 @@ def arm_funnel(rng, n=300):
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     rng = random.Random(SEED)
     fails = arm_words(rng) + arm_inlet(rng) + arm_funnel(rng)
     if fails:

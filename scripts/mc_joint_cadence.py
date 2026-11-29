@@ -13,6 +13,8 @@ SEED = 20260916
 
 
 def main() -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     fails = []
     rng = random.Random(SEED)
 

@@ -486,6 +486,8 @@ EXPECT = {"tracked-baseline": "I2", "skip-missing": "I2", "same-path-layout": "I
 
 
 def main(argv=None):
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):                       # pragma: no cover

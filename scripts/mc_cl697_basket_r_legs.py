@@ -499,6 +499,8 @@ def r4_construction(seed, reps=200):
 
 
 def main(argv=None):
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=20261119)
     ap.add_argument("--prereg", default="")
