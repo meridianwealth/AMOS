@@ -3239,6 +3239,10 @@ CL_DISPOSITION: dict = {
     # F03 (2026-11-20, A2): CL-970 the failure-learning report counts the data gate's instrument-level
     # refusals apart from its not-ready verdicts recorded only (0b14549d). Ledger addendum 1432; vault 95049e82
     "970": FOLDED_DONE,
+    # F01 (2026-11-29, A2): CL-977 a relook of a judged window runs no replay and carries the first look's
+    # recorded figures; CL-988 the replay ledger index counts a look once (2e846532). Ledger addendum 1435; vault ee7284eb
+    "977": FOLDED_DONE,
+    "988": FOLDED_DONE,
     # F249 (2026-11-20, A6, ledger addendum 1416; vault e8e3aefa): the ask-readiness reader dates a step by the
     # words it heads, so a heading-only rename cures an unreadable step (CL-922); levels 1 to 4 and results
     # outside parentheses, with the unread step heading printed at landing (CL-923); IN PROGRESS named (CL-938)

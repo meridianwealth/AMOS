@@ -1472,8 +1472,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "2dc3e32e772ef49157a8298ea15713fd85561436"~~   # its pin, struck 2026-11-20 by the F03 / CL-814 fold below
 #: ~~UNFOLDED_CL_BASELINE = 115~~   # struck 2026-11-20 by the F03 / CL-970 fold below; was: 2026-11-20 by the F03 / CL-814 fold (A2, ledger addendum 1431; left since the pin 2dc3e32: CL-814; arrived: CL-984, CL-985) MEASURED with tools/ratchet_pin.py at vault b140984
 #: ~~UNFOLDED_CL_VAULT = "b140984ffbd85ed8f232c7fed91e0b1e8c2e9f1f"~~   # its pin, struck 2026-11-20 by the F03 / CL-970 fold below
-UNFOLDED_CL_BASELINE = 114   # 2026-11-20 by the F03 / CL-970 fold (A2, ledger addendum 1432; left since the pin b140984: CL-970; arrived: none) MEASURED with tools/ratchet_pin.py at vault 95049e8
-UNFOLDED_CL_VAULT = "95049e8292945750d738206214706850a1c6ca2d"
+#: ~~UNFOLDED_CL_BASELINE = 114~~   # struck 2026-11-29 by the F01 / CL-977 fold below; was: 2026-11-20 by the F03 / CL-970 fold (A2, ledger addendum 1432; left since the pin b140984: CL-970; arrived: none) MEASURED with tools/ratchet_pin.py at vault 95049e8
+#: ~~UNFOLDED_CL_VAULT = "95049e8292945750d738206214706850a1c6ca2d"~~   # its pin, struck 2026-11-29 by the F01 / CL-977 fold below
+UNFOLDED_CL_BASELINE = 117   # 2026-11-29 by the F01 / CL-977 and CL-988 fold (A2, ledger addendum 1435; left since the pin 95049e8: CL-977, and CL-988 both arrived and left; arrived: CL-986, CL-987, CL-989, CL-990) MEASURED with tools/ratchet_pin.py at vault ee7284e
+UNFOLDED_CL_VAULT = "ee7284ebb3a93987df1aa2746b2c0c64042f86cd"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2850,6 +2852,8 @@ FOLDED_CL_IDS = frozenset({
     "948",    # FOLDED_DONE - a junk leading block neutralised in place, PROVISIONAL (F03, e8931db2)
     "814",    # FOLDED_DONE - the T2 gate reads (h) and (i); the counted re-check ran (F03, 8988307f)
     "970",    # FOLDED_DONE - the report says what the data gate refuses (F03, 0b14549d)
+    "977",    # FOLDED_DONE - a relook runs no replay and carries the first look's recorded figures (F01, 2e846532)
+    "988",    # FOLDED_DONE - the replay ledger index counts a look once (F01, 2e846532)
     "922",    # FOLDED_DONE - a step is dated by the words it heads; a heading-only rename cures (F249, b0bf728c, addendum 1416)
     "923",    # FOLDED_DONE - levels 1 to 4, results outside parentheses, unread step heading printed at landing (F249, b0bf728c)
     "938",    # FOLDED_DONE - a note with no results is told IN PROGRESS or no step read (F249, b0bf728c, addendum 1416)
