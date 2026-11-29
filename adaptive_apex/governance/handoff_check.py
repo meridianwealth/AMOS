@@ -766,7 +766,7 @@ def _row_home(row: str, state, clusters) -> Tuple[Optional[str], Optional[dict]]
 
 def check_rows(c, a, live: set, clusters: Dict[str, object],
                state: Optional[Dict[str, list]] = None, *, copy_notes: Optional[Dict[str, str]] = None,
-               copies_unread: str = "") -> Tuple[bool, str]:
+               copies_unread: str = "", orphans: Optional[List[dict]] = None) -> Tuple[bool, str]:
     """Check R: every row of the cluster (the board's) and of its current
     assignment (`all_rows`, after any `row_moved`) is folded. A failing row is
     named with what the record says of it (CL-388):
@@ -782,14 +782,29 @@ def check_rows(c, a, live: set, clusters: Dict[str, object],
 
     F238 / CL-890: `copy_notes` (`register_copy_notes`) names a failing row the register's two copies read
     differently, with both readings, so a stale working-copy cell is no longer indistinguishable from an
-    unfolded row; `copies_unread` is said on a pass and on a fail when the committed copy could not be read."""
+    unfolded row; `copies_unread` is said on a pass and on a fail when the committed copy could not be read.
+
+    F74 / CL-961: `orphans` (`fold_clusters.unowned_items` over the SAME live set) are the OPEN register items no
+    open clustered row carries. One whose carriers include a row of THIS hand (`a.all_rows`) was left alone by
+    this hand's fold, so R fails and names it with the two honest exits: close the item with its evidence, or give
+    its residue an open carrier. An orphan only other hands' rows carried is not this close's: CL-771's `--check`
+    and the board's nightly name it."""
     board = [str(r).replace("CL-", "") for r in getattr(c, "rows", ())]
     mine = {str(r).replace("CL-", "") for r in a.all_rows}
     rows = board + sorted(mine)
     unfolded = sorted({r for r in rows if r in live}, key=lambda s: int(s) if s.isdigit() else 0)
     unverified = (f" (UNVERIFIED against the committed register: {copies_unread})" if copies_unread else "")
-    if not unfolded:
+    left = [(o["qid"], sorted(set(o.get("members") or ()) & mine, key=lambda s: int(s) if s.isdigit() else 0))
+            for o in (orphans or ())]
+    left = [(q, ms) for q, ms in left if ms]
+    orphan_note = ("; ".join(f"{q} reads OPEN and its last open carrier(s) {['CL-' + m for m in ms]} were folded "
+                             f"by this hand (CL-961): close it with its evidence (its Status cell, citing the "
+                             f"build), or give its residue an open carrier (tools/log_fault.py, then CARRIES in "
+                             f"tools/fold_clusters.py)" for q, ms in left))
+    if not unfolded and not left:
         return True, "every row folded" + unverified
+    if not unfolded:
+        return False, f"register item(s) left with no open carrier - {orphan_note}" + unverified
     key = getattr(c, "key", None) or a.cluster
     notes = []
     for r in unfolded:
@@ -819,7 +834,9 @@ def check_rows(c, a, live: set, clusters: Dict[str, object],
                              f"py -3.14 tools/assignments.py move {holders[0]} --row CL-{r} "
                              f"--to {key} --by <who> --why <the ruling>; if not, correct the board")
     return False, (f"open row(s) {['CL-' + r for r in unfolded]}"
-                   + (" - " + "; ".join(notes) if notes else "") + unverified)
+                   + (" - " + "; ".join(notes) if notes else "")
+                   + (f"; register item(s) left with no open carrier - {orphan_note}" if left else "")
+                   + unverified)
 
 
 def excuse_anchor(nid: str, state) -> Optional[dict]:
@@ -2085,7 +2102,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
            head_run_f=None, run_gates: bool = False, gates_f=None, rows_f=None,
            gates_at: Optional[str] = None, static_tests: bool = False, phase_f=None,
-           copies_f=None) -> dict:
+           copies_f=None, orphans_f=None) -> dict:
     """The six checks for `cluster`'s CURRENT assignment. Returns
     {passed, missing, checks: {X: (ok, detail)}, session, head, tests}.
 
@@ -2135,7 +2152,21 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     else:
         _proof_default = False
 
-    checks["R"] = check_rows(c, a, live, clusters, state, copy_notes=copy_notes, copies_unread=copies_unread)
+    # F74 / CL-961: the orphans are read over R's OWN live set (after the note's subtraction), so a fold the runner
+    # has not landed yet is judged as the fold it will be. A reading that fails is said, never read as "none".
+    if orphans_f is None and open_rows is None:
+        def orphans_f(lv):
+            return _tools_module("fold_clusters").unowned_items(live=lv)
+    orphans: List[dict] = []
+    orphans_unread = ""
+    if orphans_f is not None:
+        try:
+            orphans = list(orphans_f(set(live)))
+        except Exception as exc:                                # noqa: BLE001 - named, never read as no orphan
+            orphans_unread = f"the register items' carriers ({type(exc).__name__}: {exc})"
+    copies_unread = "; ".join(x for x in (copies_unread, orphans_unread) if x)
+    checks["R"] = check_rows(c, a, live, clusters, state, copy_notes=copy_notes, copies_unread=copies_unread,
+                             orphans=orphans)
     checks["B"] = ((cluster in done), "board DONE" if cluster in done
                    else "the board does not read the cluster DONE")
     records = handoff_rows if handoff_rows is not None else AS.handoffs(root)

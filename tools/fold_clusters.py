@@ -2914,7 +2914,7 @@ CARRIES: dict = {
 }
 
 
-def unowned_items(index=None, carries=None) -> list:
+def unowned_items(index=None, carries=None, live=None) -> list:
     """The OPEN register items NO cluster can own (CL-771).
 
     The cluster system hands CL rows only. A non-CL row (a CR-/HC-/GOV-
@@ -2929,11 +2929,18 @@ def unowned_items(index=None, carries=None) -> list:
     Reads every live register; `RETIRED_REGISTERS` are the record of finished
     items and are not read. `carries` defaults to `CARRIES` (a test passes
     its own). Returns [{qid, register, line, members}], sorted by qid.
+
+    CL-961 (F74): `live` is the set of OPEN CL rows to read the carriers
+    against; it defaults to the register's own (`open_rows`). The close passes
+    ITS reading, after a committed fold note's rows are subtracted (CL-676), so
+    a fold that would leave an item with no open carrier is seen before the
+    runner lands it. `members` is every carrier the record names, so a reader
+    can say which fold left the item alone.
     """
     from adaptive_apex.governance.id_registry import CL_DISPOSITION
     idx = _index(index)
     carries = CARRIES if carries is None else carries
-    live = open_rows(idx)
+    live = open_rows(idx) if live is None else set(live)
     clustered = {r for c in CLUSTERS for r in c.rows}
     carried: dict = {}
     for cl, tgt in CL_DISPOSITION.items():
@@ -3994,6 +4001,12 @@ def main(argv=None) -> int:
             print("  -> an OPEN register item no cluster can own (CL-771). "
                   "Close it with evidence, or give it a CL row through "
                   "tools/log_fault.py and name it in CARRIES.")
+            # CL-961: the carriers whose fold left each item alone, so the
+            # orphan has a name to go back to (the close now refuses the next)
+            for u in unowned:
+                ms = u.get("members") or []
+                print(f"    {u['qid']}: last carrier(s) "
+                      f"{', '.join('CL-' + m for m in ms) if ms else 'none on record'}")
         # CL-505: REPORTED, never failed — a mechanism written for folded rows
         # is a cluster that needs a person to read its open rows, not a fault
         # in the map (a late sibling belongs there, CL-166)
