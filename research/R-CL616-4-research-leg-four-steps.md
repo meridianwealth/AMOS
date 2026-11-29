@@ -2,7 +2,7 @@
 
 F149 / CL-616. Session A10, worktree wt-A10, 2026-11-29. **Status: research. Nothing is built.**
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **Why a fresh note.** `research/R-CL616-role-4-research-leg.md` (A1, 2026-11-16 to 11-17) ran a break test,
 research, refinement and a simulation for decisions 2 to 4 (its section 10). `tools/ask_readiness.py` reads that
@@ -83,3 +83,72 @@ D4-3 measures nothing. The break shared by D4-1 and D4-2 is **the grader**, not 
 2. For D3: whether recording the runner is enough, or whether separation has measured value for this task.
 3. For D4: how a citation-checking instrument is itself qualified before it grades anything (a planted-defect
    key with known answers).
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+A research leg (the placed `research-leg` agent, no shell; it reports WebSearch, WebFetch and one failed Read)
+fetched these on 2026-11-29. **Its quotes came back through WebFetch's extracting model, not raw page bytes**, so
+a separate `web-fetch` agent re-fetched the seven load-bearing quotes the same day. Its verdicts are in the last
+column. That re-fetch is itself evidence for D2 (see 2.4).
+
+### 2.1 At D2's break: where an automated check sits, and how it fails
+
+| Grade | Source | Depth | Figure and conditions | Verbatim | Scope | Re-fetch |
+|---|---|---|---|---|---|---|
+| B (Google practitioners on their own practice; the book sells Google's engineering practice, not a tool) | Winters, Manshreck and Wright, [Software Engineering at Google, ch. 23](https://abseil.io/resources/swe-book/html/ch23.html) | PRIMARY | presubmit runs on the change itself; bypass recorded: "more than 50 code changes bypass and ignore the test results" on some days | "Without a CB, running tests is usually left to individual engineer discretion" | code tests, not citations; no controlled comparison with a human duty | VERIFIED, both quotes |
+| C (a vendor press release about its own tool) | Springer Nature, [research integrity AI tool](https://group.springernature.com/br/group/media/press-releases/new-research-integrity-ai-tool/27769148) | PRIMARY | the tool runs on the SUBMITTED manuscript, where the references are; flagged papers go to people | "the submission will be flagged to RIG who will manually check the manuscript" | no accuracy figure; checks a reference's relevance, not a quote's fidelity. Shaping only | not re-fetched |
+| E (peer-reviewed, one site, observational) | Ancker et al. 2017, BMC Med Inform Decis Mak, [full text](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5387195/fullTextXML) | PRIMARY | 1,266,325 best-practice alerts over 430,803 encounters; acceptance falls about 30% per extra reminder in an encounter | "Likelihood of reminder acceptance dropped by 30% for each additional reminder received per encounter" | clinical alerts; the authors' own metrics were not validated | VERIFIED |
+| A (a meta-analysis of 28 studies) | Jergas and Baethge 2015, PeerJ 3:e1364, [full text](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4627914/fullTextXML) | PRIMARY | pooled quotation errors 25.4% [19.5, 32.5]; major 11.9% [8.4, 16.6] | "we estimate from the studies included that one fourth of all references is wrong or problematic" | **argues the other way on code checks, by inference:** the errors are of CONTENT (the source exists and is cited, but is misrepresented), the class of M5's PARTIAL and three slips. It tests no checker | VERIFIED |
+
+Not used: Elsevier's reference-checking PDF (unreadable), Goddard et al. 2012 and Parasuraman and Manzey 2010
+(blocked), Alberdi et al. 2009 (bot wall). **No source on automation complacency or on a check expiring silently
+was fetched**; searched "silent failure monitoring absence of alert heartbeat dead man's switch check stopped
+running undetected SRE", which returned only vendor and blog posts, none fetched.
+
+### 2.2 At D3's break: a separate session against a restricted in-process sub-agent
+
+| Grade | Source | Depth | Figure and conditions | Verbatim | Scope | Re-fetch |
+|---|---|---|---|---|---|---|
+| A (the vendor's specification of its own tool; the leg graded it C as unmeasured, and this note follows the estate's practice that a vendor's spec of its own tool is primary, as in `research/R-CL616-role-5-ask-bot.md` S1) | Anthropic, [Claude Code sub-agents](https://code.claude.com/docs/en/sub-agents) | PRIMARY (first 100k of 114k characters) | each sub-agent has its own context, inside one session; `tools` is an allowlist | "Each subagent starts with a fresh, isolated context window" | no accuracy or safety measurement; and "The subagent has no Edit, Write, or MCP tools but can still change files through Bash" | VERIFIED through the extractor's summary only, not seen verbatim |
+| B (TrendAI Lab, a security vendor selling agent security; preprint) | Cheng and Tsao 2026, [Agent Privilege Separation in OpenClaw](https://arxiv.org/html/2603.13424) | PRIMARY | on 649 payloads that beat a single agent: 100% to 0.31% with two agents whose tools are partitioned | "this constraint is enforced by the platform, not the model" | compares one agent with two, not a separate process with in-process restriction | not re-fetched |
+
+**None found** comparing a separate session with an in-process sub-agent holding a restricted tool list;
+searched "subagent isolation separate process vs in-process tool restriction prompt injection web browsing agent
+measured evaluation" and "multi-agent isolated context sub-agent accuracy comparison single agent tool allowlist
+measured benchmark research agent".
+
+### 2.3 At D4's break: how a grader is qualified before it grades
+
+| Grade | Source | Depth | Figure and conditions | Verbatim | Scope | Re-fetch |
+|---|---|---|---|---|---|---|
+| E (EMNLP 2023) | Gao et al. 2023, [ALCE](https://arxiv.org/html/2305.14627) | PRIMARY (first 100k of 127k characters) | the automatic citation grader (an NLI model) against human labels: kappa 0.698 recall, 0.525 precision | "our citation quality evaluation is limited by the accuracy of the NLI model" | its own QA datasets; per the leg, the NLI grader cannot detect partial support, the class of M5's PARTIAL | **UNFETCHABLE** on re-fetch (page cut before the passage); the kappas are the leg's read only |
+| E (peer-reviewed per the leg; venue not confirmed in the run) | Li et al. 2024, [AttributionBench](https://arxiv.org/html/2402.15089) | PRIMARY | fine-tuned graders near 80% macro-F1; label problems in 11.2% of error cases | "over 66% error cases are caused by fine-grained information insensitivity" | **argues that the grader AND its key are limited**; binary support only | VERIFIED |
+| E (NeurIPS 2023 Datasets and Benchmarks; not replicated) | Zheng et al. 2023, [Judging LLM-as-a-Judge](https://arxiv.org/html/2306.05685v4) | PRIMARY | GPT-4 against experts: 85% agreement without ties; humans with each other 81% | "The agreement under setup S2 (w/o tie) between GPT-4 and humans reaches 85%" | chat preference, not citation fidelity | not re-fetched; shaping only |
+| E (one company; not a controlled experiment) | Petrovic, Ivankovic, Fraser and Just 2021, [Does mutation testing improve testing practices?](https://ar5iv.labs.arxiv.org/html/2103.07189) | PRIMARY | planted faults coupled with 70% of 1,502 high-priority bugs | "Mutants are coupled with 70% of high-priority bugs" | code; the coupling is counterfactual | not re-fetched; shaping only |
+| E (preprint) | Haldar and Hockenmaier 2025, [Rating Roulette](https://arxiv.org/html/2510.27106) | PRIMARY | Krippendorff's alpha across repeated runs 0.33 to 0.79 on SummaC | "we show that LLM judges have low intra-rater reliability in their assigned scores across different runs." | **argues the other way** on trusting one judge run; not citation-specific | not re-fetched; shaping only |
+
+Not used: Just et al. 2014 (73% coupling) and the 2025 Baethge and Jergas update, both from search snippets
+only (abstract-only, NOT USED).
+
+### 2.4 What the re-fetch of this step showed (our own run, 2026-11-29)
+
+- The re-fetch agent read verbatim text and found 5 of 7 quotes VERIFIED, 1 UNFETCHABLE (ALCE, page cut), and 1
+  seen only through the extractor's summary (the vendor spec).
+- **On four rows (R1, R3, R4, R6) the extractor's summary of the unread part said the quote was ABSENT, while the
+  verbatim text held it.** An extracting model's negative is not evidence of absence.
+- So D2's checker must work from verbatim text, and an UNFETCHABLE or summary-only row stays marked as such. It
+  is not a pass.
+
+### 2.5 What step 2 says at each break
+
+- **D2:** the fetched practice places the automated check ON THE ARTEFACT THAT HOLDS THE REFERENCES (the change,
+  the submitted manuscript; Google, Springer Nature). Without automation the check is left to discretion (Google,
+  VERIFIED). Content misrepresentation runs at about one reference in four (Jergas and Baethge, A), and no fetched
+  tool measures catching it. Checks fail by bypass and by alert fatigue (Google; Ancker). For us the artefact that
+  holds the references is the `research/` note, not the presentation (M4).
+- **D3:** no source measures a separate session against a restricted in-process agent. The vendor spec gives an
+  isolated context inside one session. Nothing found argues for D3-3's extra cost.
+- **D4:** graders are qualified against a known key: human labels (ALCE; Zheng) or planted defects (mutation
+  testing). The same sources find graders blind to partial support, unstable from run to run, and keyed on labels
+  that are themselves questioned (AttributionBench; Rating Roulette). A grader needs its own qualification before
+  it scores the leg, and one run of it is not a verdict.
