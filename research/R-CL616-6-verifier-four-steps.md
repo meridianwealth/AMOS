@@ -2,7 +2,7 @@
 
 F149 / CL-616. Session A10, worktree wt-A10, 2026-11-29. **Status: research. Nothing is built.**
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Why a fresh note.** `research/R-CL616-role-6-verifier.md` (A1, 2026-11-16 to 11-17) ran the four steps in its
 section 10, with a pre-registered simulation (185fe028, committed before the run). `tools/ask_readiness.py` reads
@@ -150,3 +150,72 @@ Not used: Just et al. 2014, FEVER and SciFact (not fetched in full).
   context-dependent (Zhao). Checker accuracy differs by claim type (QuanTemp), attribution checking sits near 80%
   (AttributionBench), and a checker moves toward a belief it is shown (Sharma, VERIFIED). So the plant set must
   span the claim types our store shows, and the checker must not see the author's framing.
+
+## 3. Step 3: refined options and the recommendation
+
+What exists, checked first (S3): the figure checker (`agent_roles.ROLES["figure_checker"]`, tier `check`,
+`in_session`) and its one-week hook (`coordinator_figure_check.py`, closed 2026-11-20; CL-989); `ask_readiness`,
+the gate every ask passes (role 4's step 3 adds the external re-fetch obligation D2-g to it);
+`citation_check.py`, which checks an addendum's quote of our own code. No module re-derives an ask's internal
+claims from the primary stores.
+
+### 3.1 D1 refined: V3'', the verifier as an obligation of ask readiness
+
+- **What is checked:** every internal claim (a figure, date, count, state or attribution about our estate) in the
+  ask's own text, meaning the note's step 3 recommendation and its results. That is the text the ask carries to
+  Hussain. A tool extracts the claims; the author selects nothing (2.2: the checker selects, and 100% testing fits
+  a small population). At about 15 claims an ask (step 1, M1), sampling is not needed.
+- **Who checks, and from what:** a headless read-only verifier receives the bare claims, numbered, with no
+  draft and no framing (2.4, Sharma: a checker moves toward a belief it is shown). It re-derives each claim from a
+  PRIMARY source: a store under `data/`, code, the ledger or git. **A verdict whose only source is a `research/`
+  note or a session memory is recorded as LEAD, never VERIFIED** (2.1: the checked party's own document is a lead
+  until tested, ASA 500 paragraph 9; Canedo: an oracle drawn from what it judges cannot fail). This is the fix for
+  step 1's M2, where 42% of VERIFIED verdicts rested on the author's own note.
+- **What forces it:** `ask_readiness` gains the obligation. The ask's claim set has a verifier run recorded for
+  its CURRENT text, and no claim reads WRONG or STALE. LEAD and UNVERIFIABLE claims are listed in the ask, so
+  Hussain sees which claims rest only on a note. **A missing run reads NOT READY.** It fails closed, which is
+  the "time bomb" form (2.3, Hodgson): it does not wait on a window, a cap or a person. That closes step 1's
+  shared break (M5: the check stopped when a window closed and nobody decided).
+- **The coordinator's own presentation** (its rewording, where the week's 96 WRONG were found) stays the figure
+  check's job. Whether to keep that check is CL-989's decision, Hussain's. **If it is kept, the same source rule
+  (LEAD for a note-only source) is recommended for its brief.** That is A1's V1', and it amends a defined role's
+  brief, so it is his too.
+
+**What V3'' does that the check does not require (R3):** the selection moves from the author to a tool; a
+note-sourced verdict can no longer read VERIFIED; and the check cannot lapse silently, because an ask without
+it is held.
+
+**V3' (A1's recommendation) is not taken as written,** because it rides the figure checker's extraction, which
+has not run since 2026-11-20 (step 1). V3'' keeps its two good parts, every claim and bare claims, and moves
+them onto the gate that holds every ask.
+
+### 3.2 D3 refined
+
+**Tier `review`, runner `separate_session`:** a headless run started by the readiness tool, as the figure
+check's hook started one. It has no window and no daily cap that silently stops it; each run has its own budget.
+A run that cannot start (budget, error) leaves the ask NOT READY with the reason printed, never a silent skip.
+
+### 3.3 D4 refined: RP-VER-1 on the defect classes of our store
+
+- **Plants span the claim types** the store's WRONG verdicts show: a changed digit, a changed date, a count, a
+  STATE ("ruled", "FIXED", "ready to build") and an ATTRIBUTION (who ruled; which commit). This goes beyond A1's
+  digits and dates, following QuanTemp (accuracy differs by claim type) and Petrovic (what is missed depends on
+  the plant set).
+- **True controls** of each type, so a false WRONG is measured.
+- **The key is held outside the verifier's reach**, its hash committed first; the claims are drawn by a seeded
+  draw from real asks, not chosen by the author.
+- **Two runs**, because one judge run is not a verdict (role 4's step 2, Rating Roulette).
+- **A LEAD plant:** a true claim whose only easy source is a note, to show that the source rule holds.
+
+### 3.4 Recommendation
+
+- **D1: recommend V3''**, the verifier as an `ask_readiness` obligation with a tool-made claim list, bare claims,
+  primary sources only (note-only reads LEAD), failing closed. Reason: it is the only option that survives step
+  1's three breaks together (author selection, note as source, silent lapse), and step 2 supports each part.
+  Its open risk is the verifier's accuracy on state and attribution claims, which step 4 measures.
+- **D3: recommend `review` and `separate_session`**, a headless run started by the readiness tool.
+- **D4: recommend RP-VER-1 as refined in 3.3**, with a 5-case pilot first and the bar Hussain's.
+- **Settled rulings touched:** none re-opened. Role 2's ruled step ("confirm its session break-tested it") is
+  served by V3'' at the gate rather than amended. The figure checker's brief change (LEAD) is offered only if
+  CL-989 keeps the check, and is Hussain's.
+- **Not a HALT class.** The pass bars stay Hussain's; step 4 reports measures only.
