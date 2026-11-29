@@ -697,6 +697,50 @@ G (the CL-891 stamps):
 - **CL-946's gap stays open:** the service rate is below the arrival rate. Capacity at the close layer contends at the
   gate layer.
 
+## 16. The two-slot control nights after trial E (an observation, not a step; trial E's verdict is unchanged)
+
+Read 2026-11-29 ~18:05Z, at amos-assistant's word ("append the control reading as section 16 ... with the trial E
+verdict unchanged"). Read-only. Sources:
+- **Wait lines:** the count of `waited for one of` lines in `data/governance/promotion_runs/2026-11-<dd>.log`.
+- **New failures and code identity:** `data/governance/promotion_acts.jsonl`, each row's `event.new_failures`,
+  `event.commit` and `event.tree`.
+- **Close width:** the `concurrent` tag on close starts in `data/governance/close_queue.jsonl`.
+
+All three are live stores in the live tree, not a snapshot, so the figures are true at the read time only.
+
+| Night | Close slots | Commit / tree | Act seq | Wait lines | New failures |
+|---|---|---|---|---|---|
+| 11-21 | 3 (trial) | be4a4175 / aeece20b | 15 | 0 | 58 |
+| 11-22 | 3 (trial) | be4a4175 / aeece20b | 16 | 51 | 69 |
+| 11-23 | 3 (trial) | 2b0dafe9 / 860c50d9 | 17 | 65 | 105 |
+| 11-24 | mixed | 2b0dafe9 / 860c50d9 | 18 | 16 | 66 |
+| 11-25 | 2 | f1519d91 / 447cb870 | 19 | 7 | 65 |
+| 11-26 | 2 | f1519d91 / 447cb870 | 20 | 49 | 73 |
+| 11-27 | 2 | f1519d91 / 447cb870 | 21 | 22 | 81 |
+| 11-28 | 2 | f1519d91 / 447cb870 | 22 | 10 | 72 |
+
+- **11-24 is mixed.** Its slot holders were started from 03:31Z, and trial-stop came at 10:47:31Z, so it is counted
+  on neither side.
+- **Every close start from 11-24T10:48Z to 11-29 is tagged `concurrent` 2** (11 starts), so 11-25 to 11-28 are true
+  two-slot nights.
+- **Correction:** A13's resume note named 11-25's act as seq 18. It is seq 19, and seq 18 is 11-24.
+
+**What the control nights show (derived from data, the stores above):**
+- **New failures move on unchanged code without a third slot.** Four nights ran one commit and one tree, and new
+  failures ranged from 65 to 81. That is a noise floor of about 16 between nights, with no change to the code and none
+  to the close width.
+- **Gate-slot waits still happen at two slots:** 7, 49, 22 and 10 wait lines. The mean of 22 is below the two trial
+  peaks (51 and 65). One control night, 11-26 with 49, is close to them.
+- **So section 15's reading of 105 on 11-23 is only weakly tied to the third slot.** It is 24 above the control
+  range's top, on a different commit (one research note more, checked in section 15). Three trial nights against four
+  control nights cannot separate the third slot from night-to-night variation in which gates run, and which hold a
+  slot. This tells nothing new about the third slot's cost: section 15 said R does not measure it, and this says the
+  promotion's count cannot either, at this N.
+
+**For the next cycle:** gate-slot waits occur at two slots too, with a control spread of 7 to 49 wait lines a night.
+A stop rule on waits must be set against that spread, not against zero. A rule that fires on any wait would fire on
+every control night.
+
 ## Sources
 
 | Grade | Source | Used for |
@@ -709,6 +753,7 @@ G (the CL-891 stamps):
 | A | the nine sources graded in section 9 (cycle 2, Step 2) | sections 9, 11 and 12 |
 | D | `scripts/mc_cl946_slot_trial.py --plants`, 2026-11-20 (seeds 946, 20261120) | section 13 |
 | D | trial E, `research/measure_cl946_trial.py` 2026-11-24, the queue record and `data/governance/promotion_runs/` | section 15 |
+| D | `data/governance/promotion_runs/2026-11-21..28.log`, `promotion_acts.jsonl` seq 15-22, `close_queue.jsonl` `concurrent` tags, read 2026-11-29 | section 16 |
 
 **Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py
 
