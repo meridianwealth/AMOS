@@ -112803,3 +112803,33 @@ FILES. `tools/fold_claim.py`, `tests/test_cl986_record_claim_not_alone.py` (new)
 (new), `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: an ACTIVE ALONE build still holds a record claim back, as it holds every claim — `LIMIT — CL-701's design for a live F21 build, kept`
+
+## Addendum 1434 — F199 / CL-969 BUILT at 3db8d2f2: a stale family fix register fails CLOSED wherever it is read, so a family whose grid changed after the register was derived reads FIX_UNKNOWN instead of an older fix date that counted seen bars as unseen (session A1, worktree wt-A1, 2026-11-29)
+
+Session A1, worktree wt-A1. Cluster F199-PIT-REPLAY-PROOFS, row CL-969 (K05, logged by A1 2026-11-20), engineering, no ruling.
+
+**The defect, with file and quote.** `tools/family_fixes.py`: *"A grid edit therefore cannot land without its fix being recorded."* 016c6e5f landed two admissions unrecorded, and the register stayed stale until a3dc09de. `adaptive_apex/research/family_fixes.py`: *"this errs toward fewer admissible bars, never more"*, which is false for a CHANGED family. `last_fix` returned the register's older date, and `admissibility_r1` counted the bars between the two fixes as UNSEEN. R4 clause (a): two owners disagree, the docstring and the commit history.
+
+**The gap (R3).** No read-time check that a register date still belongs to the value in force. A fix's time is the grid commit's own committer time, so the register trails every grid change by at least one commit, and any release built in that gap ships a register that is wrong about the family. Built:
+- `adaptive_apex/research/family_fixes.py`: the extraction rules, moved here from the tool so there is one copy: `specs_values`, `library_values`, `map_value`, `value_digest`, `current_values`, `verify`. `load` verifies the register against the shipped source files with no git. A family whose value moved, or whose entry has no digest, goes to `stale` with its reason. `last_fix` reads None for a stale family, and for every `uses_map` family when the map version moved.
+- `tools/family_fixes.py`: imports those rules; `derive` writes `value_digest`; `check` / `compare` read it. The false sentence is struck and dated in place.
+- `config/family_fixes.json`: re-derived. The only change is the 36 digests; no date or commit moved.
+- `tests/test_cl969_register_fails_closed.py`: names every source as a string, so `test_select.direct` selects it for a change to any of them (pinned). 016c6e5f's focused set held no F199 test.
+
+**What it does that the check does not require.** The check is "the register is current". The mechanism makes a non-current register harmless in every tree, the release export included, whether or not any test ran, and it covers the one-commit gap no pre-commit check can close.
+
+**Research, graded** (`research/R-F199-pit-replay-proofs.md` Part 6). A: Saltzer & Schroeder 1975, fail-safe defaults: a permission-based mistake *"tends to fail by refusing permission, a safe situation"*. B (open source, sells nothing): Shake's `ChangeDigest` and the verifying traces of `build` (verify the value by digest, not by time). Against, A, abstract only: Herley 2009 on the burden of strict advice, which is human-facing and does not reach a record-only label no human acts on.
+
+**Measured** (`research/measure_cl969_register_staleness.py`, record `artifacts/cl969_register_staleness/run1.json`; derived from git on this tree): 6 commits since the register's birth 63191c33, 2 stale spans, both NEW (`abnormal_day_momentum`, `abnormal_rise_fx`, 5 h 53 min), **0 CHANGED**. The open direction rests on the plant, not on history. **Live exposure: none.** The loops run release 9af1181e, which predates R1 and has no register; exposure begins at the next adoption.
+
+**Proof.** `tests/test_cl969_register_fails_closed.py`: 11 collected. On base 9270eb7c, 5 failed and 6 passed: the RED plant `test_plant_a_grid_changed_after_the_register_reads_no_fix` returned `fixed_on='2026-08-25'` where None was owed. The GREEN twin `test_twin_the_unchanged_sources_read_the_register_date` passed. After the fix, 11 passed. With `tests/test_f199_r1_admissibility.py` (11, untouched), 22 collected and 22 passed.
+
+**Limits, named.** A stale family reads FIX_UNKNOWN until someone runs `py -3.14 tools/family_fixes.py build`. That fails closed by design, and the next close still reds on `test_twin_committed_register_is_current`. Nothing re-derives the register automatically. The selection half rests on `test_select`'s string-edge rule.
+
+**Suite.** Focused (`tools/suite_time.py focused --paths` over the 5 changed paths, test-select-4, 5 files): 76 collected, 76 passed.
+
+RULINGS: none yet. No ruling is needed (K05, engineering; R1's FIX_UNKNOWN is the ruled state a stale family is routed to, and nothing ruled moves).
+
+FILES. `adaptive_apex/research/family_fixes.py`, `tools/family_fixes.py`, `config/family_fixes.json`, `tests/test_cl969_register_fails_closed.py`, `research/R-F199-pit-replay-proofs.md`, `research/measure_cl969_register_staleness.py`, `artifacts/cl969_register_staleness/run1.json`.
+
+LEFTOVERS: CL-972 (the strict as-of leg of the PIT replay, RULED 905f4bc5 decision 3) stays open in F199 and is A1's next build
