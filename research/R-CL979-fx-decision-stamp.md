@@ -150,3 +150,54 @@ closed-by-send check must not admit a row the forward stage would still withhold
 
 (o2) and (o3) are unchanged by this. (o2)'s re-label is wrong on 74 pairs for the same reason as
 (o1c). (o3) is not affected by the clock, since it reads a 1h bar by its own stamp.
+
+## 4. Step 2 — the sources, graded, read at each of step 1's breaks (2026-11-29, session A11)
+
+### Graded sources
+
+| Grade | # | Source (for a B, what its publisher sells) | Depth | What it says | Bears on |
+|---|---|---|---|---|---|
+| C | 1 | Cesari, R. and Marzo, M., "Effective Trade Execution", arXiv 1206.5324 (an unrefereed academic survey; graded C as an unrefereed preprint, as R-CL963 graded one). Read in full (28 pages, text extracted locally) | full text | *"The decision price is the price at which the choice to invest has been actually made."*; *"The problem with such information is that the decision/arrival price is not always recorded by the investor."*; Perold's paper portfolio *"depends on three factors: (1) the price where the decision to invest was made, Pd"* | the decision price is the price the decision was made ON, not a nominal close: against (o3); for keeping the value the signal read and recording when it was from (o1r) |
+| B | 2 | Mittal, H. (ITG), "Implementation Shortfall – One Objective, Many Algorithms", cis.upenn.edu/~mkearns/finread/impshort.pdf (ITG sells execution algorithms and TCA). Read in full (13 pages, extracted locally) | full text | *"Perold (1988) defines implementation shortfall as the difference in return between a theoretical portfolio and the implemented portfolio. When deciding to buy or sell stocks during portfolio construction, a portfolio manager looks at the prevailing prices (decision prices)."* | the same: the decision price is what prevailed when the decision was taken. The instant matters as much as the value |
+| C | 3 | **Contrary.** Thomson Reuters sponsored content, Euromoney, 2016-09-21, "Eyes on the price: what's next for FX transaction cost analysis" (marketing; Thomson Reuters sells the WM/Reuters fix and TCA). Page read via the research leg's fetch | full page; quotes as the fetch extractor returned them | *"corporates and banks use a variety of simpler benchmarks, including the price at a specific time of day"*; *"Institutions are nowhere near a consensus view on what is the best benchmark for FX, however."* | a fixed-time benchmark (a 17:00 NY close, in our case) is common practice in FX. For (o3), as a benchmark, not as the decision price. Never leaned on |
+| B | 4 | FXCM, rollover help page, fxcm.com/markets/help/rollover-are-trades-held-over-the-weekend-affected-by-trade-rollover/ (FXCM sells retail FX trading) | full page; extractor quote | *"the rollover available on the Trading Station II is for the upcoming 5pm ET (New York Time) debit/credit."* | the 17:00 New York roll as one broker's practice. The FX day itself is already ruled (addendum 768), so this is not re-opened |
+
+**NOT USED:** Perold 1988 itself (ProQuest refused; not read). CFA Institute, "Trade Strategy and
+Execution" (2026 refresher; summary page only, the reading is behind the Learning Ecosystem). Its
+contrary line, that index funds benchmark to the close *"because these prices are used for fund
+and benchmark valuation"*, is abstract depth, so not used. The FCA's "Fixing the Fix?" (summary
+only). Kissell 2006 (cited by MathWorks, not read). The EBS value-date calendar (timed out).
+Wikipedia (C, not leaned on).
+
+### Our own measurements at the breaks (2026-11-29, live tree, read only)
+
+- **(o1r)(ii), send-time cost:** `series_clock.reading_for` took 0.25 s (CHFZAR.FOREX) and 0.39 s
+  (EURUSD.FOREX) against the live cache, memoised on the files' (path, size, mtime). Its readings
+  agree with the hour scan: CHFZAR 2026Q3 `OFFSET`, lag −1 (row D is the 00:00 UTC price of D);
+  EURUSD every 2026 quarter `ALIGNED`, lag 0 (row D is D's own close). CHFZAR 2026Q2 reads `MIXED`
+  (*"lag -1 carries r 0.76 < 0.8 of the bar's variance"*), which (o1r) would record as UNMEASURED.
+  Affordable on the live path. The reading resolves the DAY, not the hour: an ALIGNED row's hour
+  (the scan says about +21 h, the 17:00 NY close) comes from the ruled FX day, not from the
+  reading.
+- **(o1r)(i), how often no stamp is known:** 43 of 152 pairs read no clean hour in the scan. Of the
+  live T2 FX pairs, CHFZAR and CHFSGD read OFFSET in their latest quarter, and MXNZAR is not yet
+  read by `reading_for` in this note.
+- **Caveat on the scan:** its hours are fixed UTC offsets over the last 260 days, mostly New York
+  daylight time, when 17:00 NY is 21:00 UTC. In standard time the same close is 22:00 UTC. The
+  +21 h best fit is the 17:00 NY close within that hour.
+
+### What the sources do to step 1's breaks
+
+- **(o0) leave it:** sources 1 and 2 say the decision price is what prevailed when the decision was
+  taken. Recording it 21-22 hours after it prevailed, on the crosses, breaks the measure's own
+  definition. The break stands.
+- **(o1c) a constant 00:00 UTC stamp:** stays broken by our own scan (74 pairs would be stamped
+  early). No source rescues it.
+- **(o1r) the symbol's measured clock:** consistent with sources 1 and 2 (the value the decision
+  used, at the instant it was from), and affordable (0.25-0.39 s). Its remaining breaks are
+  UNMEASURED periods (record UNMEASURED, never a guess) and the journal's row shape.
+- **(o2) re-label to D-1:** no source bears on it. It stays broken on 74 pairs.
+- **(o3) the true 17:00 NY price:** source 3 (C) is the only case for a fixed-time benchmark, and it
+  concerns benchmarking, not the decision price. Sources 1 and 2 make the decision price the value
+  the decision used. (o3) would make it a price the signal never saw. Broken as a DECISION price.
+  Kept as a candidate second benchmark only if Hussain wants one.
