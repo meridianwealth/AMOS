@@ -102,8 +102,15 @@ class LiveBot:
         strategy_id: str = "APEX",
         account_sync=None,
         order_poll=None,
+        execution_record=None,
     ):
         self.adapter = adapter
+        # F72 / CL-992, 2026-11-29: the store of executions WITH their quote
+        # (`runtime/execution_record.py`, the one E2-4 reads). Each journaled
+        # fill is appended there with the quote its order was placed against.
+        # Optional and None by default, as the order journal is (CL-70), so
+        # no test or harness writes a live store; `run_live_loop` wires it.
+        self.execution_record = execution_record
 
         # Family B1, 2026-08-13. Both are OWNED HERE and injected into the
         # pipeline, not defaulted inside it — the owner is whoever owns the
@@ -1177,7 +1184,13 @@ class LiveBot:
             return
         self._fills_journaled.add(key)
         order = self.order_book.get(str(order_id))
-        venue = getattr(order, "venue", None) if order is not None else None
+        # F72 / CL-992: a restored order is a dict (`_restore_orders`), a live
+        # one a LiveOrder; both are read the same way.
+        def _of(field):
+            if isinstance(order, dict):
+                return order.get(field)
+            return getattr(order, field, None) if order is not None else None
+        venue = _of("venue")
         # CL-228 (F63, 2026-10-15): the fill's origin is the venue's FILL time
         # — `close_time` (Kraken's `closetm`; IBKR's last execution, set by
         # `live_ibkr_adapter.normalize_ibkr_order`) or `fill_ts` — or NOTHING.
@@ -1188,16 +1201,62 @@ class LiveBot:
         when = self._epoch(status.get("close_time") or status.get("fill_ts"))
         basis = status.get("fill_time_basis") or ("close_time" if when is not None else "absent")
         if float(filled_quantity or 0.0) > 0:
+            # F72 / CL-992: the quote the order was placed against rides on
+            # the FILL row, so the journal alone can measure the execution.
+            q_bid, q_ask, q_ts = _of("quote_bid"), _of("quote_ask"), _of("quote_ts")
             self._journal(oel.FILL, ts_origin=when, venue_order_id=str(order_id),
                           venue=venue, path=path, quantity=filled_quantity,
                           price=avg_fill_price, fill_clock="venue",
                           fill_time_basis=basis,
                           fill_time_why=status.get("fill_time_why"),
-                          status=str(status.get("status")))
+                          status=str(status.get("status")),
+                          quote_bid=q_bid, quote_ask=q_ask, quote_ts=q_ts)
+            self._record_execution(order_id, _of, filled_quantity,
+                                   avg_fill_price, when, q_bid, q_ask, q_ts)
         else:
             self._journal(oel.ORDER_STATUS, ts_origin=when,
                           venue_order_id=str(order_id), venue=venue, path=path,
                           status=str(status.get("status")), filled_quantity=0.0)
+
+    def _record_execution(self, order_id, _of, filled_quantity, avg_fill_price,
+                          when, q_bid, q_ask, q_ts) -> None:
+        """F72 / CL-992: append this fill to the execution record, with the
+        quote its order was placed against, so E2-4 can read it.
+
+        The convention is `execution_quality`'s, unchanged: no quote means an
+        UNMEASURABLE execution, recorded as such; the quote and the fill are
+        contemporaneous only when their stamps agree. The day it was recorded
+        comes from the threaded clock, else the fill's own venue time; with
+        neither there is no honest day, and nothing is written (the FILL row
+        in the journal still carries the quote). A failed write is journaled
+        and never stops the fill's handling: the record is evidence, not
+        control."""
+        if self.execution_record is None:
+            return
+        from adaptive_apex.runtime import execution_record as er
+        from adaptive_apex.runtime.execution_quality import Execution, Quote
+        epoch = self._now()
+        if epoch is None:
+            epoch = when
+        if epoch is None:
+            return
+        day = datetime.fromtimestamp(float(epoch), timezone.utc).date().isoformat()
+        price = avg_fill_price if avg_fill_price is not None else _of("avg_fill_price")
+        fill_ts = _of("fill_ts") or ""
+        quote = (Quote(bid=float(q_bid), ask=float(q_ask), ts=str(q_ts or ""))
+                 if q_bid is not None and q_ask is not None else None)
+        try:
+            er.append_executions(self.execution_record, [Execution(
+                order_id=str(order_id), symbol=str(_of("symbol") or ""),
+                venue=str(_of("venue") or ""), side=str(_of("side") or ""),
+                price=float(price or 0.0), quantity=float(filled_quantity),
+                ts=str(fill_ts), quote=quote,
+                contemporaneous=bool(quote and fill_ts and q_ts and fill_ts == q_ts))],
+                source="live", recorded_on=day)
+        except Exception as exc:                            # noqa: BLE001
+            self._journal(oel.VENUE_GUARD, event="execution_record_write_failed",
+                          venue_order_id=str(order_id),
+                          reason=f"{type(exc).__name__}: {exc}"[:240])
 
     def _resolve_pending_unknown(self) -> None:
         """Ask the venue, by client id, for every order whose existence is
@@ -1878,6 +1937,12 @@ class LiveBot:
                     "avg_fill_price": order.avg_fill_price,
                     "filled_quantity": order.filled_quantity,
                     "fill_ts": order.fill_ts,
+                    # F72 / CL-992: the quote the order was placed against,
+                    # so a restart between submit and fill does not turn its
+                    # execution UNMEASURABLE.
+                    "quote_bid": order.quote_bid,
+                    "quote_ask": order.quote_ask,
+                    "quote_ts": order.quote_ts,
                 }
 
         return orders

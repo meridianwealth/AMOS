@@ -96,6 +96,7 @@ def _run(cfg, mp):
     if cfg["broker"]["name"] == "kraken" and hasattr(adapter, "call_counter"):
         adapter.call_counter = venue_call_counter.kraken_counter(clock=time.time)
     counter = getattr(adapter, "call_counter", None)
+    from adaptive_apex.runtime import execution_record
 
     bot = LiveBot(
         adapter=adapter,
@@ -129,6 +130,11 @@ def _run(cfg, mp):
         # holds: nothing is sent, so nothing rests to be asked about.
         order_poll=(inflight_poll.InFlightPoller(counter=counter)
                     if counter is not None else None),
+        # F72 / CL-992: every journaled fill is appended to the execution
+        # record E2-4 reads, with the quote its order was placed against,
+        # under the same live root as the journal. Inert while
+        # `validate_only` holds: nothing is sent, so nothing fills.
+        execution_record=execution_record.default_path(mp.root),
     )
 
     state_store = LiveStateStore(str(mp.state))

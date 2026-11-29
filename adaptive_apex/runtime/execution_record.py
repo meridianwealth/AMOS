@@ -69,8 +69,10 @@ from adaptive_apex.governance.locked_append import open_append
 
 STORE_RELATIVE = Path("data") / "forward" / "execution_quotes.jsonl"
 
-#: Who measured a row. A row naming neither is refused on write.
-SOURCES = ("probe", "history")
+#: Who measured a row. A row naming none of these is refused on write.
+#: "live" (F72 / CL-992, 2026-11-29): the live bot, at each fill it journals,
+#: against the quote its order was placed on (`LiveBot._journal_fill`).
+SOURCES = ("probe", "history", "live")
 
 #: `STRATEGY_HISTORY.md` §32, ISUS on IBKR, 2026-08-05: pre-trade snapshot bid
 #: 7674 x 23, ask 7686 x 365, then two confirmed fills at 7681 and 7668. The
