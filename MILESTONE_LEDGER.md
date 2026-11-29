@@ -113043,3 +113043,86 @@ LEFTOVERS:
 - CR-PILOT-TRADE-UNIT reads OPEN (CL-37 and CL-38, F198, folded INTO it), and so does HC-PERSIST-ASK (CL-783, F12, and CL-786, F198, DONE). `LIMIT — past orphans named by --check, routed to F198 via the assistant`
 - HC-GOV-INTERVAL reads OPEN. CL-93 (F21) was folded INTO it and CL-824 (F20) folded DONE. `LIMIT — past orphan named by --check, routed to F20 via the assistant`
 - HC-ZERO-TOLERANCE-RAISE reads OPEN (CL-114, F201, folded INTO it), and so does M14-E24 (CL-798, F72, DONE). `LIMIT — past orphans named by --check, routed via the assistant`
+
+## Addendum 1440 — F14 / CL-967 and CL-984 (b) BUILT: the FX candle reader reports the store's age (f08f2d02), and a caller that names its daily price field is never served the other field (9270eb7c); two four-step asks READY and sent, R-CL984-1 (which field a non-US equity's daily file means) and R-CL979-1 (the time an FX decision price is from, live path) (session A11, worktree wt-A11, 2026-11-29)
+
+**Asked for.** CL-967 and CL-984 joined F14 by amos-assistant's word of 2026-11-20 and need no
+ruling for what was built. CL-984's choice of field, (c), and CL-979 were routed as four-step asks:
+CL-979 is on the live order path, and nothing is built in `scripts/t2_live_run.py`.
+
+**CL-967, built at f08f2d02.**
+
+- **The route.** The FX candle store holds 8 pairs ending 2026-10-16, and no standing loop reads
+  it. Its first reader would be CL-962's FX basket calendar.
+- **Built.** `series/fx_candle.read` returns a `CandleList`, still a list so no caller changes. It
+  carries `newest` (the store's newest COMPLETE candle day) and `source` (the file read). No
+  refresh is scheduled: the schedule belongs to the store's first reader.
+- **Research.** `research/R-CL967-fx-candle-runner.md`: steps 1-3 at 43523ba0, 96032270 and
+  2133c161, the planted run at f08f2d02.
+- **Tests.** `tests/test_cl967_candle_age.py`: 2 collected, 2 passed; on HEAD both failed.
+  Focused: 43 collected, 43 passed.
+
+**CL-984 (b), built at 9270eb7c.**
+
+- **The route.** `get_daily` keys `<stem>_daily.csv` by symbol alone and served any cached field to
+  any caller. The creation path names `adjusted_close` for every symbol, while the default outside
+  the US is `close`, so 15 non-US files alternated in November.
+- **Built.** `market_data._field_changed`: a caller that NAMES a field and finds a file whose
+  sidecar names the other field gets a cache MISS, and re-fetches through the existing fetch and
+  single write site. The sidecar is read through `durable_replace.read_shared_text` (CL-351). A
+  caller that names no field is unchanged; that is (c).
+- **Research.** `research/R-CL984-daily-field-alternation.md` sections 6-11. Sources: RFC 9111
+  section 4.1 (it sells nothing): a stored response is reused only when the request's selecting
+  fields match. EODHD (B, it sells the data) defines the two fields as different quantities.
+- **Tests.** `tests/test_cl984_field_miss.py`: 3 collected, 3 passed; on HEAD the plant failed (1
+  failed, 2 passed). Focused: 600 collected, 600 passed, with the loop census. Live lane: 5
+  collected, 5 passed.
+
+**R-CL984-1, four steps, READY** (step 1 f91f312f, step 2 7ffb93f3, step 3 82080d54, pre-registration
+d0ce86c6, gate 294b6f7d, results d660fa3d).
+
+- **The cause, measured.** The 14 live non-US forward legs (S-BG-8878, S-BG-10385, S-BG-12567 and
+  11 HOLD-*) pass no field and step on `close`, while creation judged the same symbols on
+  `adjusted_close`. On the real symbols the two fields change 0-7.8% of a rule's positions and up
+  to 11 points of annual return (005930.KO).
+- **Recommended (c1):** `adjusted_close` for every non-US equity, everywhere, with a dated seam for
+  the 14 legs and a re-check of the three R-CL814-2 HOLDs on their judged field.
+- **Sources.** A: Hartzmark and Solomon, RFS 2022, read in full: a price-only series underreports
+  performance. B, contrary: Portfolio Optimizer (it sells forward-adjusted prices): back-adjustment
+  restates the past.
+- **The simulation.** (c1) passed K1-K4 in every cell. The c0 plant did not fail K3 as stated in
+  the three dividend-world breakout cells. That was predicted before the run, the line was not
+  moved, and the shortfall is disclosed in the ask.
+
+**R-CL979-1, four steps, READY** (step 1 641488ae and 37c4cf97, step 2 ca163d01, step 3 e0fa1da5,
+pre-registration 1bad49ef, gate 07481d4d, results 652092b8).
+
+- **The route corrected the row's generality.** The vendor's FX daily clock is per symbol. 35 of
+  152 pairs, including the three live T2 crosses, read the 00:00 UTC price of D, so T2's 17:00 New
+  York stamp is about 21-22 hours late on them. 74 pairs, the majors, read the 17:00 NY close, so
+  the stamp is right there. No live FX decision has been recorded yet (`live_n` 0).
+- **Recommended (o1r):** keep the price; record the time it is from using
+  `series_clock.reading_for`, and UNMEASURED where the reading is not OFFSET or ALIGNED. Admission
+  is unchanged.
+- **Sources.** Cesari and Marzo (C, unrefereed, read in full) and ITG's Mittal (B, it sells
+  execution algorithms) both define the decision price as the price at which the decision was
+  made. Contrary: Thomson Reuters in Euromoney (C, it sells the WM/Reuters fix).
+- **The simulation.** The real `read_clock` on planted worlds: zero stamp error on OFFSET, ALIGNED
+  and switching clocks; wrong stated stamps on 1.4-2.0% of mixed-clock days, inside the 5% line.
+- **A second question with no recommendation:** whether a 17:00 NY benchmark price should also be
+  recorded beside the decision price.
+
+LEFTOVERS:
+- Which field a non-US equity's daily file means for a reader that names none waits on Hussain `RULING CL-984`
+- The time an FX decision price is from on the live send waits on Hussain `RULING CL-979`
+- The FX candle store has no refresh schedule, which belongs to its first reader, the FX basket calendar `CL-962`
+
+RULINGS: none yet. R-CL984-1 and R-CL979-1 went to amos-assistant on 2026-11-29 and wait on Hussain.
+
+FILES.
+
+- adaptive_apex/series/fx_candle.py (`CandleList`, `read`), tests/test_cl967_candle_age.py (new), research/R-CL967-fx-candle-runner.md, in f08f2d02 and its three step commits
+- adaptive_apex/data_vendors/market_data.py (`_field_changed`, `get_daily`), tests/test_cl984_field_miss.py (new), research/R-CL984-daily-field-alternation.md, in 9270eb7c
+- research/R-CL984-daily-field-alternation.md (sections 12-16), research/measure_cl984_field_restatement.py (new), research/measure_cl984_field_rules.py (new), scripts/mc_cl984_field_choice.py (new), in f91f312f through d660fa3d
+- research/R-CL979-fx-decision-stamp.md (new), research/measure_cl979_fx_stamp.py (new), scripts/mc_cl979_fx_stamp.py (new), in 641488ae through 652092b8
+- MILESTONE_LEDGER.md (this addendum)
