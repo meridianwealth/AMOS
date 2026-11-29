@@ -103,7 +103,7 @@ record. That figure was an assertion, not a measurement (R1).
 | H3 | It replaces the ruled scoring words, which is a ruling re-opened. Judged per look reads fast (256 looks per arm for a doubling, station-3 M3), but the head is FITTED to P(judged): ordering by it raises the judged rate by construction, whatever it does to passes (the bypass case). 3,883 judged against 9 joined passes: the surrogate's link to the endpoint rests on n=9. |
 | H4 | Hussain chose the A/B over this limb, as recommended. Taking it now reverses his choice without a measurement that he has not already seen. What it saves is real: no build, and no 349 days. |
 
-### What step 1 leaves for step 2
+### Questions left open by the breaks
 
 * (i) When two arms share a capped pool, what removes the interference, and
   what does a budget split cost (CM-S against CM-B)?
