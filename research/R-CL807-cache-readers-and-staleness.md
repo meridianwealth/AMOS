@@ -11,7 +11,7 @@ before landing. `git log 2da51155..8de791c0` touches none of `config/data_gate_c
 `research/data_defects.py`, `data_vendors/freshness.py` or `prospecting/sentinel.py`. Each script under
 `research/data/R-CL807/` is read-only and writes only its printed output beside itself.*
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 The simulation leg is declared in Step 4's pre-registration once Steps 1 to 3 have landed. Nothing is
 simulated before it.
@@ -228,3 +228,45 @@ interval-blind dead-ticker backstop.**
 - That is a measurable question for the pre-registration. It is not to be argued here: the vendor's 15m bar
   for a minute with no trades is either absent or carried forward, and the cached 15m files say which.
 - No recommendation is made in this step.
+
+## 9. Step 2 — graded sources, quoted from the full text
+
+Fetched 2026-11-29 by a research-leg agent under this session's brief. Its limits are stated first, because
+they bound how much this step can carry:
+- No scholarly PDF could be read in full. The fetcher returned compressed streams, poppler is not installed,
+  and the ACM Digital Library returned 403.
+- So Ballou, Wang, Pazer & Tayi 1998 and Pipino, Lee & Wang 2002 are NOT cited. Their formula reached us only
+  through a search summary.
+- Every abstract-only source below is marked NOT USED.
+
+Grades are on addendum 411's scale. A preprint fits no grade on it, so each one is named as a preprint, its
+interest stated, and given **E** (worth pre-registering) rather than A.
+
+| Grade | Source | Quote (verbatim, full text unless marked) | Bears on | Scope limit |
+|---|---|---|---|---|
+| A (normative standard, read through OnixS's rendering; OnixS sells FIX engines) | FIX Protocol 4.4, Heartbeat <0> | *"When either end of a FIX connection has not sent any data for HeartBtInt <108> seconds, it will transmit a Heartbeat <0>"* | The standard proves liveness with a SEPARATE probe, never by inferring it from absent data. A quiet market and a dead link are told apart by a signal, not a count | Live sessions only. A cached REST file has no heartbeat |
+| B (Massive, formerly Polygon.io, documenting its own product; sells market data) | Massive Knowledge Base, "How does Massive create aggregate bars?" | *"Condition 2 adds to volume and touches no price, so a minute holding only average-price trades produces no bar at all."* | At a real vendor, a minute without an eligible trade yields NO bar. So a missing bar can be no trading, not a fault, and a raw count cannot tell them apart | Massive's own rules. Whether EODHD (our vendor) builds intraday bars this way is unchecked |
+| B (same vendor) | Bell, "Understanding Aggregate Bar Delays", Massive blog, 2020-06-29 | *"FINRA, for example, has up to 15 minutes to report a trade that happened on any of the dark pools."* | Late reporting is minutes, revised by end of day. A gap of several SESSIONS is outside any reporting lag, so it is either no trades or a dead or lagging feed | 2020; FINRA and dark pools; OTC Link ADR timing unconfirmed |
+| A (an exchange documenting its own calendar) | NYSE, "Holidays and Trading Hours" | *"Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Friday, November 27, 2026"* | An expected-bar count for that week must model a closed Thursday and an early close. That changes the 15m expectation more than the 1h. **This is a calendar input the count depends on, and the step-1 window is exactly this week** | NYSE only. The OTC Markets calendar for the three ADRs was not fetched |
+| E (arXiv preprint, not peer-reviewed, sells nothing) | Kong, Wu & Ye, "Staleness Factors and Volatility Estimation at High Frequencies", arXiv:2410.07607v2 (2025) | *"Our empirical analysis reveals that staleness factor series exhibit clear time variation and non-stationary patterns."* | Zero-return staleness in thin names comes from low volume and varies over time. A few quiet sessions in a thin name are expected, not a defect, and any tolerance would differ by instrument | Zero returns, not missing bars or outages; liquid panels; no OTC ADRs |
+| B (Google sells cloud and SRE services; O'Reilly) — **ARGUES THE OTHER WAY** | Google, *The Site Reliability Workbook*, "Data Processing Pipelines" | *"For example, the Shave the Yak mobile game could choose to target an SLO requiring 99% of all user actions that impact the user score to be reflected in the scoreboard within 30 minutes."* | A leading practitioner text states freshness purely as AGE IN TIME against one bound, with no calendar and no expected count. **This supports O1's form** | Continuous-inflow pipelines. Silent on sources that are legitimately quiet (holidays, thin names), which is exactly where O1 and O3 disagree |
+| E (arXiv preprint; the authors present their own metric library) — **ARGUES THE OTHER WAY** | Becker, Oppelt et al., "Metric Hub", arXiv:2601.22702 (2026) | *"Currency by Heinrich (value range: [0,1]) appears relatively low with 0.36; note the dependence on parameter choice"* | Relative timeliness metrics move with their chosen parameters. A per-interval tolerance is the same class of choice | Medical-AI datasets; one figure under its own parameters |
+| A, abstract-only, **NOT USED** | Lesmond, Ogden & Trzcinka 1999, RFS 12(5) | abstract-only: *"The feature of the data that allows for the estimation of transaction costs is the incidence of zero returns."* | — | Not read in full |
+| A, abstract-only, **NOT USED** | Heinrich, Kaiser & Klier 2007, ICSOFT | abstract-only: *"the authors discuss existing approaches for measuring data quality and illustrate their weaknesses."* | — | Not read in full; which weaknesses is unknown |
+
+**What step 2 changes against step 1.**
+1. **The contrary sources are real, and they are scoped.** The SRE Workbook's time-age freshness supports
+   O1's FORM, but its scope excludes legitimately quiet sources. The disagreement O1 loses on in step 1 (a
+   dead KVUE passing) is not a quiet source, so the Workbook does not rescue O1 there. What it does support
+   is KEEPING a time-age line as a backstop for the never-refetched cache, which is O5's second check.
+2. **The vendor source sharpens O3's weak point into a mechanism.** A minute with no eligible trade yields no
+   bar (Massive). So the thin-OTC readings may be no trades, and a calendar-aware count alone cannot tell
+   that from a dead feed. Telling them apart needs a second signal (FIX's principle), and the cache already
+   holds one: the same symbol's coarser file. AHCHY's 1h read at tolerance while its 15m read 192 missing,
+   and a dead feed would starve both. Step 3 refines on this.
+3. **The calendar is an input, and the step-1 week is its hardest case.** The Thursday closure and the 13:00
+   early close (NYSE) both fall in the window. Whether `runtime/session_calendar.py` models them, and what
+   hours it gives OTC names, decides whether 192 bars is genuinely missing. The pre-registration must test
+   it, not assume it.
+4. **No source compares the two designs directly.** That was searched for and not found. The decision rests
+   on our own measurement (step 1) and step 4's run, with the sources shaping and none deciding.
