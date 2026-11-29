@@ -2639,6 +2639,9 @@ FAULT_CLASS: Dict[str, str] = {
     # red_cause labels a load-flaky gate OWN at the fold commit where it
     # flaked, with no link check or solo re-run
     "CL-987": "K05",
+    # a fold index raised by both its writer and its own fold double-counts
+    # the store
+    "CL-988": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -114,7 +114,7 @@ CLUSTERS = (
                   "overfitting validators are BUILT, TESTED and called by "
                   "nothing, and the judge's own split is a fixed 75/25 where "
                   "a rolling held-out window is ruled",
-        rows=("25", "26", "27", "28", "29", "140", "141", "191", "192", "193", "476", "715", "719", "721", "775", "977"),
+        rows=("25", "26", "27", "28", "29", "140", "141", "191", "192", "193", "476", "715", "719", "721", "775", "977", "988"),
         founded_on=("25", "26", "27", "28", "29"),
         files=("adaptive_apex/research/pbo.py",
                "adaptive_apex/research/monte_carlo.py",
