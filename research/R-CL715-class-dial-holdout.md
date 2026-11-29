@@ -256,3 +256,67 @@ needs no ruling.
   `replay_window` is called twice), and one where the second look's
   figures differ from the first when the series moved. A GREEN twin: the
   first look is unchanged.
+
+## CL-977 and CL-988 — the build (A2, 2026-11-29)
+
+**Pre-mortem.** If this fix had failed a month from now, why?
+* The early window key drifted from `replay_window`'s own. The key
+  (`series[WARMUP + dev_n]`, `series[-1]`) is read from the same
+  expressions `replay_window` uses.
+* A caller's dates were not text, so the early key missed the ledger's.
+  The late check stays as a fallback, and even there it carries the
+  ledger's figures, never the recomputed ones.
+* The index counted wrong. Found while building: CL-988, below.
+
+**Research (graded).**
+
+| # | Source | Grade | Finding | Use |
+|---|---|---|---|---|
+| 1 | Bailey, Borwein, López de Prado & Zhu, "The Probability of Backtest Overfitting", J. Computational Finance 20(4), 2017 | A | each look at the same out-of-sample data is a trial; uncounted looks inflate the chance a selected rule is overfit | a relook that recomputes is an uncounted trial |
+| 2 | Dwork et al., "The reusable holdout", Science 349(6248), 2015 | A | a holdout can be reused only through a mechanism that limits what each reuse reveals; plain re-reading does not | answering a relook from the first look's record reveals nothing new |
+| 3 | Same source 2, read the other way | A | ARGUES THE OTHER WAY: a holdout CAN be reused, with a controlled answer | the estate's one-look rule (addendum 380) is the stricter choice, already ruled; not re-opened here |
+
+The decision rests on 1 and 2. 3 is the opposing reading, and the ruling chose the stricter one. No C source.
+
+**Reconciliation.**
+* Code: the look is counted after the look.
+* Ledger: addendum 380 and `record_replay`'s docstring say *"a second look
+  is a counted trial, never a free re-run"*.
+* Research: 1 and 2.
+* Why they disagree: an **unbuilt intent**. The rule was kept at the
+  writer (`record_replay` refuses), but the reader block that CL-721 added
+  computed before it asked.
+
+**Measured on this tree** (derived from data, the live
+`data/trials/pit_replays.jsonl`, read-only, 2026-11-29): 201 rows, 201
+windows, every row `look_number` 1. No relook has happened yet, so the
+fault is **latent** and no recorded figure is wrong.
+
+**CL-988, found by the plant's ledger-index arm.** `replay_judged` passed
+the index's own `looks` dict to `record_replay` as `known`.
+`record_replay` added 1, and the index's next `refresh` folded the same
+line and added 1 again. One look read as two in the standing loop's
+`_REPLAY_LOOKS`. Logged through the door as CL-988 (F01). Fix:
+`record_replay` gets a copy, so only the fold counts the look.
+
+**Simulation.** None owed: no figure, threshold or policy moves (drill
+step 13). The block is recorded only.
+
+**Break test.**
+* Reused holdout: this IS the fix for it.
+* Hindsight labels: none read.
+* Small N per cell, and cost differences: not applicable, no figure.
+* Uncounted trials: a relook is now neither computed nor written.
+* A settled ruling it re-opens: none. It enforces addendum 380 and
+  R-L02-1.
+* An existing module it duplicates: none. It reuses `ReplayLedgerIndex`
+  and `_rows`.
+
+**What the mechanism does that the check does not require.** It carries
+the first look's admissibility, its look number (`figures_from`) and its
+window. It keeps the fallback honest when the early key misses. It fixes
+the index's count (CL-988), which no CL-977 check asked for.
+
+**Agreement:** the code, the ledger (addendum 380, R-L02-1) and the
+research (1, 2) agree: a relook is answered from the record. They
+disagreed only on *when* the code asked, which is the fix.

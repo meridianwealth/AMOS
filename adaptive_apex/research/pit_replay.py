@@ -612,14 +612,39 @@ class FirstLookIndex(_AppendFold):
 
 class ReplayLedgerIndex(_AppendFold):
     """(strategy_id, window_start, window_end) -> looks on record, so
-    `record_replay`'s one-look rule is kept without re-reading the ledger."""
+    `record_replay`'s one-look rule is kept without re-reading the ledger.
+
+    CL-977: it also keeps each window's FIRST recorded look (`first`), so a relook can
+    carry the figures that look recorded instead of recomputing them."""
 
     def _reset(self):
         self.looks = {}
+        self.first = {}
 
     def _fold(self, r):
         k = (r.get("strategy_id"), r.get("window_start"), r.get("window_end"))
         self.looks[k] = self.looks.get(k, 0) + 1
+        self.first.setdefault(k, r)
+
+
+# CL-977: the figures a relook carries, copied from the window's first recorded look
+_RECORDED_FIGURES = ("window_start", "window_end", "window_bars", "paper_trades", "paper_sharpe",
+                     "paper_net_return", "round_trips_completed", "regimes_spanned")
+
+
+def _relook_block(block: dict, first: Mapping, prior: int) -> dict:
+    """A relook's block: no computation, the FIRST look's recorded figures and its
+    admissibility, marked as read from the ledger (CL-977)."""
+    adm = first.get("admissibility") or {}
+    block.update({f: first.get(f) for f in _RECORDED_FIGURES})
+    block.update(admissibility=adm.get("state"), admissibility_reason=adm.get("reason"),
+                 reserved_on=adm.get("reserved_on"), first_look_on=adm.get("first_look_on"),
+                 state="already_replayed", looks_on_record=prior,
+                 figures_from=f"replay ledger, look {first.get('look_number') or 1}",
+                 reason="one look per window: this window is already on the replay ledger, and a "
+                        "second look is a counted relook, never a re-run; the figures are the "
+                        "first look's as recorded, and the holdout was not read again")
+    return block
 
 
 def judged_positions(family: str, params: Mapping, series: Sequence) -> list:
@@ -692,6 +717,24 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
         if candidate_basis not in CANDIDATE_BASES:
             raise ReplayRefused(f"candidate_basis {candidate_basis!r} is not one of {CANDIDATE_BASES}")
         dev_n = int(dev_end_i) - rs.WARMUP
+        # CL-977: the look check comes BEFORE the look. The window is fixed by dev_n and the
+        # series alone (replay_window's own window_start / window_end), so a window already on
+        # the replay ledger is answered from the ledger and the holdout is not read again.
+        idx = looks
+        if idx is not None:
+            idx.refresh(ledger_path)
+        known = idx.looks if idx is not None else None
+        if 0 < dev_n < len(series) - rs.WARMUP:
+            key = (sid, str(series[rs.WARMUP + dev_n][0]), str(series[-1][0]))
+            if idx is not None:
+                prior, first = known.get(key, 0), idx.first.get(key)
+            else:
+                same = [r for r in _rows(ledger_path)
+                        if (r.get("strategy_id"), str(r.get("window_start")),
+                            str(r.get("window_end"))) == key]
+                prior, first = len(same), (same[0] if same else None)
+            if prior and first is not None:
+                return _relook_block(block, first, prior)
         res = lookup(os.fspath(reservation_path), instrument, bar_size)
         fl = first_looks or FirstLookIndex()
         look_on, look_id = fl.first_look(pool_path, instrument=instrument, family=family)
@@ -728,10 +771,6 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
             family, instrument, dict(params), result.window_start, result.window_end,
             ledger=_pc.ledger_beside(ledger_path), provider=companion_provider, on=run_on)
         block["timing"] = timing_report(sid, result, series, dev_n)
-        idx = looks
-        if idx is not None:
-            idx.refresh(ledger_path)
-        known = idx.looks if idx is not None else None
         key = (result.strategy_id, result.window_start, result.window_end)
         prior = (known.get(key, 0) if known is not None else
                  sum(1 for r in _rows(ledger_path)
@@ -745,11 +784,24 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
             admissibility_reason=adm.reason, reserved_on=adm.reserved_on,
             first_look_on=adm.first_look_on)
         if prior:
+            # CL-977: reached only if the early key missed the ledger's (a caller's series
+            # dates not in the ledger's text form). Still never the recomputed figures.
+            first = (idx.first.get(key) if idx is not None else
+                     next((r for r in _rows(ledger_path)
+                           if (r.get("strategy_id"), r.get("window_start"),
+                               r.get("window_end")) == key), None))
+            if first is not None:
+                return _relook_block(block, first, prior)
+            for f in _RECORDED_FIGURES[2:]:
+                block[f] = None
             block.update(state="already_replayed", looks_on_record=prior,
                          reason="one look per window: this window is already on the replay "
                                 "ledger, and a second look is a counted relook, never a re-run")
             return block
-        row = record_replay(ledger_path, result, replay_on=run_on, known=known)
+        # CL-988: a COPY, so the index counts this look once, when its next refresh folds the
+        # appended line; the index's own dict raised here AND by the fold counted it twice
+        row = record_replay(ledger_path, result, replay_on=run_on,
+                            known=dict(known) if known is not None else None)
         block.update(state="replayed", look_number=row["look_number"])
         return block
     except ReplayRefused as exc:
