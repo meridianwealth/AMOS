@@ -741,6 +741,100 @@ All three are live stores in the live tree, not a snapshot, so the figures are t
 A stop rule on waits must be set against that spread, not against zero. A rule that fires on any wait would fire on
 every control night.
 
+## 17. Step 1, part G (cycle 3) — where the closes' hours go now, and the T-only trial broken on materiality
+
+**Four-step: step 1 of 4 (cycle 3).** Asked for by amos-assistant, 2026-11-29: "Start the new cycle as its own
+four-step ask under F257 / CL-946: measure T alone, with gate-slot waits as a stop rule. Write the pre-registration
+before any code, and put materiality on every clause." Why: "about 20 closes LATE, queued since 11-17/18 with zero
+runs". Read-only, 2026-11-29 ~18:30Z, on the live stores. Each is named where it is used.
+
+**The backlog now** (derived from data: `research/measure_cl946_close_backlog.py --since 2026-11-21` over
+`data/governance/close_queue.jsonl`, 1,364 rows, newest 2026-11-29T18:03:09Z):
+- **Open:** 110 closes. By submit day: 11-13 4, 11-17 4, 11-18 19, 11-19 35, 11-20 46, 11-26 1, 11-29 1.
+- **Flow from 11-21 to 11-29:** arrivals 2, finishes 25 (1 to 5 a day).
+- **What a finished run ended as:** 8 CLOSED, 7 NOT_CLOSED on others' reds only, 3 with an OWN red, 4 with no cause,
+  3 DIED. Median run 16.0 h.
+- **At that rate the queue takes about 40 days to drain** (110 open over about 2.8 finishes a day), even with no new
+  arrivals.
+
+**Where a close's hours go** (derived from data: `tools/close_phases.py --since 2026-11-21 --json`, 24 finished runs,
+CL-891 stamps):
+
+| Phase | Hours, sum | Share of verify |
+|---|---|---|
+| verify, in all | 467.6 | 1.00 |
+| T (the tests) | 15.6 | 0.033 |
+| G head | 127.6 | 0.27 |
+| G base | 78.7 | 0.17 |
+| G attribution (CL-441 re-runs along the fold) | 252.6 | 0.54 |
+
+- **Per run:** the median T is 0.68 h (n 24), and the median G is 26.4 h (n 17). The median G attribution is 15.0 h
+  (n 17).
+
+**The gate slots are oversubscribed** (derived from data: `data/governance/gate_verdicts.jsonl`, rows `on` 11-21 to
+11-29, by `source`):
+- **Demand:** gates of the closes 376.8 h, attribution 272.7 h, and the nightly promotion (`release_gate`) 391.7 h.
+  In all, 1,041 gate-hours.
+- **Capacity:** about 840 slot-hours in the same window (4 gate slots over about 8.75 days, the 11-29 day partial).
+- **So demand exceeds capacity by about a quarter,** which is why section 16 finds slot waits at two close slots too.
+- **TIMEOUTs:** 410 of the 1,041 gate-hours ended in TIMEOUT (close 206.4, promotion 149.7, attribution 53.6). A
+  TIMEOUT is not a verdict, and a gate that times out at the head and not at the base is attributed.
+- **Standing reds:** 573 of the 649 close and attribution gate-hours (88%) were spent on a gate that was not GREEN in
+  that day's promotion (955 close rows and 838 attribution rows). The promotion runs on its own commit, not on each
+  close's head, so this is an association, not a proof that each close re-ran the tip's own red.
+
+**Options, each broken alone on the stores:**
+
+- **E2: a 3-slot trial measured on T alone, with gate-slot waits as a stop** (amos-assistant's ask). **BROKEN on
+  materiality.**
+  - (a) T is 3.3% of a close's verify hours. If a third slot left T entirely unchanged, the trial would show "no
+    harm" on a phase that cannot move the lag. If it doubled T, a close would lose about 0.7 h out of a 26-h G.
+    Neither result can decide anything, so the measure has no materiality threshold that could fire.
+  - (b) A close's hours are G, and G draws on the gate-slot pool, which is already oversubscribed. A third close slot
+    adds G demand to that pool; it adds no capacity. Trial E showed this (section 15: three closes held all four gate
+    slots). Section 16 shows the pool is short even at two.
+  - (c) A stop rule on waits would have to be set against the 2-slot spread of 7 to 49 wait lines a night (section
+    16), so it could fire only on a large rise.
+  - **Kept only as a bound:** E2 can say a third slot does not slow T. That is true, cheap and immaterial. **Not
+    carried to step 3 as the cycle's subject.**
+- **G1: attribution reads the same-day gate record before it re-runs.** This applies the head and base sides'
+  existing reuse to the attribution side: a GREEN on the same closure digest the same day (1113, R-CL604-1; CL-592),
+  and a non-GREEN on the same commit the same day (R-CL592-2). Today attribution writes the record and never reads it
+  (`adaptive_apex/governance/handoff_check.py` `attribute_fold_gates`: "the attribution's runs are written to the
+  gate-verdict record (write-only)").
+  - **Measured:** of 885 attribution rows (272.7 h) from 11-21, 188 rows (58.9 h, 22%) had an earlier row the same
+    day: 161 (50.1 h) a GREEN on the same closure digest, and 27 (8.9 h) a non-GREEN on the same commit. That is
+    about 6.7 gate-hours a day, about 6% of gate demand.
+  - **Breaks to test in step 2 and the gate:**
+    - Attribution builds its export `with_artifacts=True` and carries history. Does the closure digest cover what
+      that adds, or could a GREEN read from a close side be a different run?
+    - Does a reused RED keep 990's per-commit reading intact? It reads the same commit's own verdict, so it should,
+      but the code must show it.
+  - **No settled ruling is re-opened** on its face: 1113 permits same-day GREEN reuse, and 1116 is untouched because
+    every selected gate is still judged.
+- **G2: a red the tip already carries is not re-attributed fold commit by fold commit.** 88% of the close gate-hours
+  sit on gates that were not GREEN in that day's promotion.
+  - **BREAK (a settled ruling):** 990 (R-CL441-1) says a gate read as the fold's regression is re-run per fold commit
+    against its parent. A close that skipped attribution for a tip red would re-open 990 unless the gate is read as
+    not the fold's regression before attribution, for example a red at the close's own base. That is already what
+    `check_gates` does (`bad` keeps only gates failing at the head and NOT failing at the base).
+  - **So the question for step 1, still open:** why are the gates the tip carries red at the head and not at the
+    base? Candidates are a base older than the tip's breakage, a TIMEOUT on one side only, and a flaky gate. Measure
+    this before G2 can be shaped: per attribution, its `attribution_of` verdict and the head and base verdict kinds,
+    from the close run outputs under `data/governance/close_runs/`.
+- **G3: a TIMEOUT is not read as a red that needs attribution.** 410 gate-hours ended in TIMEOUT.
+  - **Hypothesis (grade E, not measured):** slot contention lengthens gates past their timeouts. The timeouts become
+    head-side failures, the failures are attributed, and attribution adds load. That is a loop.
+  - **Break:** the record has no slot-wait time per row, so it cannot separate a slow gate from a starved one. Step 1
+    continues by reading each TIMEOUT's per-gate limit, and whether the same gate passes on an uncontended run.
+  - **Any change to how a TIMEOUT is judged touches 1116** (every selected gate runs) only if it skips a gate. It does
+    not, if it re-runs the gate rather than attributing it. That is to be argued in step 3.
+
+**What this part changes:** the cycle's subject moves from close slots to gate-slot demand. In order of measured
+hours: attribution 54% of verify, TIMEOUTs 39% of all gate-hours, and 88% of close gate-hours on tip-red gates. E2 is
+dropped as the subject on materiality. **Step 1 is not finished.** G2's base-versus-head reading and G3's timeout
+reading are each owed their own part before step 2.
+
 ## Sources
 
 | Grade | Source | Used for |
@@ -754,6 +848,7 @@ every control night.
 | D | `scripts/mc_cl946_slot_trial.py --plants`, 2026-11-20 (seeds 946, 20261120) | section 13 |
 | D | trial E, `research/measure_cl946_trial.py` 2026-11-24, the queue record and `data/governance/promotion_runs/` | section 15 |
 | D | `data/governance/promotion_runs/2026-11-21..28.log`, `promotion_acts.jsonl` seq 15-22, `close_queue.jsonl` `concurrent` tags, read 2026-11-29 | section 16 |
+| D | `research/measure_cl946_close_backlog.py --since 2026-11-21`, `tools/close_phases.py --since 2026-11-21 --json`, `data/governance/gate_verdicts.jsonl` (rows on 11-21..29, by source), read 2026-11-29 | section 17 |
 
 **Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py
 
