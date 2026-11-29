@@ -2364,7 +2364,7 @@ CLUSTERS = (
     Cluster(
         key="F233-CLOSE-LOCALISATION-COST",
         mechanism="a close spends most of its hours localising each red test by bisection over hundreds of commits, every probe a pytest in a fresh worktree, and records no per-phase time, so the close queue cannot keep pace with submissions",
-        rows=("878",),
+        rows=("878", "987"),
         founded_on=("878",),
         files=("adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/close_queue.py"),
         tier=1,

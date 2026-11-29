@@ -2636,6 +2636,9 @@ FAULT_CLASS: Dict[str, str] = {
     # unrelated holders and reserves against every claim (found by A3 landing
     # CL-981)
     "CL-986": "K05",
+    # red_cause labels a load-flaky gate OWN at the fold commit where it
+    # flaked, with no link check or solo re-run
+    "CL-987": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
