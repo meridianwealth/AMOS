@@ -1750,3 +1750,53 @@ BACK_ADJUSTED stops counting as lost (corporate actions applied from their effec
 LF01.10 asks), which needs the vendor's unadjusted field and an action ledger; (c) a vendor
 point-in-time (as-first-published) dataset for history, which is a spend and Hussain's; (d)
 record the coverage only and retire the verdict-change share as unmeasurable for history.
+
+## Part 8 — CL-961's orphan register items left by A1's closed clusters (F43, F198), read against the code (2026-11-29, session A1)
+
+Session A1, worktree wt-A1, 2026-11-29. Handed by amos-assistant from CL-961 (addendum 1439):
+CR-BARCLOSE-OWNER (L04), CR-TRUSTED-PREFIX (L31), CR-PILOT-TRADE-UNIT (L01), HC-PERSIST-ASK (I30),
+listed by `py -3.14 tools/fold_clusters.py --check` at 4d8a87ee with every carrier closed.
+
+| Item | Reading | Disposition |
+|---|---|---|
+| L31 CR-TRUSTED-PREFIX | every done-when clause met (addenda 648, 1048, 1334, 1338); 0 of 441 `_ohlcv` sidecars raise on `load_provenance`; (a) = L04 (b), registered; (c) done since (L33) | **DONE**, vault 89cb4f33 |
+| I30 HC-PERSIST-ASK | (1)(4)(5) addendum 693; (2) CL-786 FIXED (1367); (3) CL-783 FIXED (1291); (6) `run_cell_pipeline`, L13 (618). The hand-back's benchmark re-run had not run since 2026-10-04 | DONE once the re-run is recorded (`scripts/run_health_benchmark.py`, run by A1 2026-11-29) |
+| L01 CR-PILOT-TRADE-UNIT | wiring done: CL-37, CL-38 (F198, 1367), CL-895 (F240, 1403). Its own Verified-by: *"the re-score of every scenario bearing on the pilot recorded"*, which no addendum records | OPEN, needs a carrier: the draft below |
+| L04 CR-BARCLOSE-OWNER | calendars for .FOREX, .TO, .HK, .AU and .KO registered (CL-72, CL-62); trusted-prefix consumer built (L31). Owes *"the re-score of every scenario bearing on the bar-completeness path recorded"*, and *"the unregistered venues are registered or the conservative default is accepted on the record"*: `.SW`, `.AS`, `.PA`, `.CO` and `.XETRA` keep the withhold (`bar_completeness.py` 132-137) | OPEN, needs a carrier: the draft below |
+
+**The carrier draft** (the door refused it only for OWNER_BUSY: A1 holds F211; whom it goes to is amos-assistant's to decide):
+
+```json
+{
+ "fault": "**[EVIDENCE]** Two register items whose mechanisms are built and whose carrier rows are all closed, L01 `CR-PILOT-TRADE-UNIT` and L04 `CR-BARCLOSE-OWNER`, still owe their own Definition of Done's scenario re-score (R3: re-scoring gates the STAGE), and L04 also owes a recorded disposition for the five venue suffixes still withheld (`.SW`, `.AS`, `.PA`, `.CO`, `.XETRA`); no record shows either, so neither item can close and both read OPEN with no carrier (CL-961)",
+ "where": "`adaptive_apex/scenarios/gate_scorer.py` (the production scorer a re-score runs on); vault `05-build/open-items.md` rows L01 and L04 (their Verified-by cells: *\"the re-score of every scenario bearing on the pilot recorded\"*, *\"the re-score of every scenario bearing on the bar-completeness path recorded\"*, *\"the unregistered venues are registered or the conservative default is accepted on the record\"*); `adaptive_apex/data_vendors/bar_completeness.py` (EQUITY_SUFFIX_VENUE comment: the five suffixes \"keep the withhold\")",
+ "today": "L01's wiring is done (CL-37, CL-38 FIXED by F198, addendum 1367; CL-895 FIXED by F240, addendum 1403) and L04's calendars for .FOREX, .TO, .HK, .AU and .KO are registered (CL-72, CL-62), but neither addendum 580, 588, 1367 nor 1403 records a scenario re-score, and the five European suffixes lose their newest bar on every run by the conservative default without that default being accepted on the record",
+ "evidence": "read 2026-11-29 by A1 at 4d8a87ee: `py -3.14 tools/fold_clusters.py --check` lists CR-PILOT-TRADE-UNIT (last carriers CL-37, CL-38) and CR-BARCLOSE-OWNER (CL-62, CL-83, CL-182) among 12 UNOWNED OPEN ITEMS; a search of addenda 580, 1367 and 1403 for re-score/rescore/scenario finds only 580's own Definition of Done; bar_completeness.py lines 124-137",
+ "why": "R3 makes a mechanism built and never re-scored an assertion that its gap is closed, not evidence of it; and the close's R check now refuses any hand whose fold leaves an item with no open carrier (CL-961, addendum 1439), so these two items block every future close that folds near them",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "class_comment": "a built mechanism's owed stage re-score and venue disposition never recorded, so its register item cannot close",
+ "owner_module": "adaptive_apex/scenarios/gate_scorer.py",
+ "new_cluster": {
+  "key": "F262-STAGE-RESCORE-UNRECORDED",
+  "mechanism": "R3's stage gate: every scenario bearing on a mechanism built during a stage is re-scored and recorded before the stage is declared finished; for L01 (pilot trade unit) and L04 (bar completeness) no re-score was recorded",
+  "files": [
+   "adaptive_apex/scenarios/gate_scorer.py",
+   "adaptive_apex/data_vendors/bar_completeness.py"
+  ],
+  "tier": 3,
+  "note": "logged 2026-11-29 by A1 from the CL-961 orphan list (amos-assistant's hand-off of F43/F198's last-carried items)"
+ },
+ "not_joined": {
+  "F06-TRIAL-REGISTRY-BLANK-SLOTS": "its mechanism is blank trial-registry slots; this is an owed scenario re-score, sharing pilot_test.py only by the proposal's path",
+  "F153-BROKER-BAR-CUTOVER": "its mechanism is the broker bar cut-over; this is the bar-completeness item's owed re-score and venue disposition",
+  "F198-PILOT-TRADE-UNIT-WIRING": "its wiring rows are built and its close is queued; the owed re-score spans two items (L01 and L04) and is a stage-gate act, not the wiring",
+  "F43-TRUSTED-PREFIX-UNENFORCED": "its mechanism is the trusted-prefix exclusion reaching the loop, which is built; this row is an owed scenario re-score across two items and a venue disposition"
+ },
+ "assign_to": {
+  "session": "A1",
+  "handed_by": "amos-assistant"
+ }
+}
+```
