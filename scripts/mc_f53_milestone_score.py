@@ -104,7 +104,14 @@ def plant(root: str, rng: random.Random) -> dict:
         due = p["m2"].startswith("clean_due")
         for s in range(k):
             sid = f"S-{s}"
-            passes.append({"strategy_id": sid, "run_on": _d(RUN_ON, -120)})
+            # F127 / CL-495 (dated 2026-11-29, A4): the world's pass row carries
+            # final_pass and g3, the live creation pass-row shape. 35ef28e0 made
+            # read_prl_trail ask g3_resolution.registers, which drops a row
+            # without them, so every world read "nothing due" and this gate went
+            # RED on its own fixture; the same fix tests/test_f53 _prl took then.
+            # No oracle, plant or judge line changed.
+            passes.append({"strategy_id": sid, "run_on": _d(RUN_ON, -120),
+                           "final_pass": True, "g3": 1.0})
             n = HORIZON_PERIODS + rng.randint(0, 5) if due else rng.randint(1, HORIZON_PERIODS - 1)
             for j in range(n):
                 tel.append({"shape": "period", "strategy_id": sid,
@@ -129,10 +136,21 @@ def plant(root: str, rng: random.Random) -> dict:
         as_of = _d(RUN_ON, 3) if p["m3"] == "postdates" else RUN_ON
         n = rng.randint(0, 29) if p["m3"] in ("below", "postdates") else rng.randint(30, 60)
         state = "READY_AWAITING_LIVE_FLAG" if p["m3"] == "floor_promo" else "HOLDING_AT_T1"
+        # F128 / CL-694 (dated 2026-11-29, A4): R-F53-3 (b), RULED 2026-11-16,
+        # counts a T2 member only when the creation hunt found it (a
+        # non-nomination pass row carrying final_pass and g3). The world's T2
+        # members had a pass row only when measure 2 happened to plant one
+        # under the same id, so d6118f40 read BELOW_FLOOR on those worlds.
+        # They now carry their own hunt pass rows, under ids measure 2 never
+        # uses (no paper periods, so read_prl_trail never counts them). No
+        # oracle, plant or judge line changed.
         _wjson(root, M.T2_STATUS_REL, {"as_of": as_of, "status": {
-            "S-0": {"state": state, "pool": {"pool_key": ["fam", "venue"], "pooled_n": n}},
-            "S-1": {"state": "HOLDING_AT_T1", "pool": {"pool_key": ["fam2", "venue"],
+            "T-0": {"state": state, "pool": {"pool_key": ["fam", "venue"], "pooled_n": n}},
+            "T-1": {"state": "HOLDING_AT_T1", "pool": {"pool_key": ["fam2", "venue"],
                                                        "pooled_n": rng.randint(0, 29)}}}})
+        _wj(root, M.PASSES_REL, passes + [
+            {"strategy_id": t, "run_on": _d(RUN_ON, -120), "final_pass": True, "g3": 1.0}
+            for t in ("T-0", "T-1")])
 
     # measure 4 — gate runs (+ a passing decoy after run_on)
     gate_dir = os.path.join(root, "artifacts", "gate")
