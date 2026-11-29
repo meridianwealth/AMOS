@@ -4,7 +4,7 @@ Session A1, worktree wt-A1, cluster F199-PIT-REPLAY-PROOFS, row CL-972 (K05/evid
 2026-11-29. The route, the first measurement and the finding are in
 `research/R-F199-pit-replay-proofs.md` Part 7 (commit 17c86e30); this note carries the four steps.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **The ruling the ask is about.** Ledger note 905f4bc5, decision 3, taken as recommended (*"yes for
 items 12"*): *"A strict as-of leg for the PIT replay. Recommend yes, record-only. The replay is live
@@ -152,3 +152,80 @@ product.**
   adjusted series and on a series rebuilt from raw OHLC and dividends dated before each bar.
   That measures the back-adjustment share's effect on a verdict, the one part of the question our
   stores and S3's remedy can reach.
+
+## 3. Step 3 — refine, then RECOMMEND, before any pre-registration (2026-11-29, session A1)
+
+### What step 1 owed, measured now (this tree, the run-2 L = 7 record)
+
+- **Corporate-action coverage:** `adaptive_apex/runtime/corporate_actions.py`
+  `build_default_registry` returns an EMPTY registry, by its own docstring (*"EMPTY, and
+  deliberately so"*). It carries 0 of the 134 replayed instruments, so (b)'s action ledger would
+  have to be built from nothing.
+- **Where the window bars are:** intraday 77.4% (US 23.3, FX 23.0, crypto 17.4, non-US 13.7);
+  daily 22.6% (US 12.0, FX 4.6, crypto 3.5, non-US 2.5). Back-adjustment for dividends, the only
+  part (b) reaches, applies to equity daily files: 14.5% of window bars. A US-only daily product
+  such as S4 would reach 12.0%.
+- **The as-of replay's cost under (a):** today it runs on 0 rows (no window is complete), so its
+  engine cost is nil. The per-replay coverage reading is one read of the file's vintage ledger,
+  which the judge's own process already serves (`market_data.read_vintages`), plus a year-set
+  test per bar. As coverage grows, each complete window costs one more `replay_window` run on the
+  rebuilt series. That run's time is owed in the build's own measurement (pre-registered in step 4).
+
+### Refinement
+
+- **(a′) = (a), with its limit stated in the record.** Each replay block carries a `first_print`
+  section: the bar counts per class (FIRST_PRINT, RESTATED_KEPT, RESTATED_LOST, SEEN_LATE,
+  PRE_LEDGER), the lag L used (7 days, chosen a priori, recorded with the figure), and the
+  `kept_blocks` state of the release. Where every window bar is FIRST_PRINT or RESTATED_KEPT, the
+  series is rebuilt (today's body with the kept years put back, `kept_blocks`' own stated
+  identity) and replayed, and the as-of figures are recorded beside today's, with `decides: False`
+  as on the rest of the block. Where coverage is incomplete, it records UNKNOWN with the counts and
+  never a figure. Record-only, exactly the ruling's words. No new number reaches a decision path:
+  L shapes a record field only.
+- **(b) is narrowed to E.** Its ceiling is about 1.2% of window bars and still 0 rows, and it
+  needs a raw field plus an action ledger the estate does not have (registry empty). Kept as the
+  pre-registerable experiment step 2 named, not as a build.
+- **(c) is dropped as an option for now:** no vendor read sells as-first-published prices
+  (step 2). S4's USD 630 a year is survivorship-free US history (CL-58's question), and it is not
+  offered as an answer to this one.
+- **(d) is dominated by (a′):** (a′) records the same coverage and adds verdicts as they become
+  measurable, at nil cost today.
+
+### RECOMMENDATION: (a′), record-only
+
+**Build (a′), record-only, and state with the build that the verdict-change share LF01.10 asks
+for is unmeasurable for history on any store the estate holds or could buy among the vendors
+read: about 90% of window bars predate any record of their first print, and the vendor keeps no
+vintages (S3).** The reason: it is the ruling's own build, honest about what it can see (S1, S2:
+whether vintage matters depends on the method, so it is ours to measure, never assumed small), and
+it is the vendor's own recommended route (S3, *"keep dated snapshots"*). Coverage grows from the
+moment `kept_blocks` reaches the running release.
+
+**What Hussain would be confirming:** (i) the ruled leg is built as (a′), with UNKNOWN wherever the
+first print is gone; (ii) the expectation in decision 3, that the share becomes measurable, is
+corrected to "measurable only for bars published after `kept_blocks` runs, and only for daily and
+OHLCV files". Intraday is excluded from keeping (`KEEP_SUFFIXES`; R-F14L-1's own step 3 costed
+it at about 20 MB a day) and is 77% of the bars; whether to extend keeping to intraday is
+R-F14L-1's question, not this one.
+
+**Dependencies, stated.** (a′) leans on `series/kept_blocks.py`, which is R-F14L-1, PROVISIONAL
+under ledger 0766b79b and awaiting Hussain's review. If R-F14L-1 is reversed, (a′) still records
+coverage, but RESTATED never becomes KEPT, and a complete window needs a whole window of bars that
+were never restated.
+
+**Under each outcome of R-CL984-1** (A11; recommends (c1)):
+- **(c1) adjusted_close for every non-US equity, everywhere:** (a′) holds unchanged. It reads
+  whatever field the file holds, and a back-adjustment is a restatement `kept_blocks` keeps.
+- **(c2) raw close everywhere:** (a′) holds unchanged. Non-US daily files stop back-adjusting
+  (fewer restatements, slightly higher coverage on 2.5% of bars). (b) would become cheaper for
+  non-US, but its ceiling does not change.
+- **(c3) (c1) plus one reader:** as (c1).
+**The two asks need not be ruled together:** the recommendation is the same under every outcome
+of R-CL984-1. They would need joint ruling only if (b) were built, and it is not recommended.
+
+**Step 4 will pre-register** a gate (`scripts/mc_cl972_first_print_leg.py`) with planted vintage
+ledgers: a backfilled file (old bars seen late: must read SEEN_LATE, never FIRST_PRINT, the run-1
+defect), a corrected year with nothing kept (RESTATED_LOST, no figure), a corrected year with
+kept blocks (rebuilt series equal to the replaced body, byte for byte), a never-restated window
+(FIRST_PRINT, as-of figures equal to today's), and a field flip (whole-file restatement). Each
+plant has a healthy twin, on a fixed seed and a fresh one.
