@@ -11,7 +11,7 @@ before landing. `git log 2da51155..8de791c0` touches none of `config/data_gate_c
 `research/data_defects.py`, `data_vendors/freshness.py` or `prospecting/sentinel.py`. Each script under
 `research/data/R-CL807/` is read-only and writes only its printed output beside itself.*
 
-**Simulation leg:** scripts/mc_cl807_staleness_sessions.py (pre-registered at cb700c59, committed alone at ff0b42ea)
+**Simulation leg:** scripts/mc_cl807_staleness_sessions.py (pre-registered at cb700c59, committed alone at ff0b42ea); second run scripts/mc_cl807_staleness_sessions_v2.py (87314e39, 23ae1a74)
 
 The simulation leg is declared in Step 4's pre-registration once Steps 1 to 3 have landed. Nothing is
 simulated before it.
@@ -524,3 +524,35 @@ the stale part.
   mechanism.
 - **RED on I2 or I4:** the fallback, the check kept in SHADOW at the judging day.
 - **VOID:** repaired under a third pre-registration, never in place.
+
+## 14. Results of the second pre-registration (87314e39), gate 23ae1a74
+
+Run 2026-11-29, seeds 20261129 and 7. The record is
+`artifacts/mc_cl807_staleness_sessions_v2/run_2026-11-29_seeds_20261129_7.json`. **VERDICT RED** by the
+registered rule: **I1 FAILS**, and I2, I3 and I4 PASS. The run is not VOID: 4,534 judged, every plant RED and
+every twin GREEN on both seeds (P2: O2 raises 67 false alarms on 4,238 healthy files, O5 none).
+
+| | result |
+|---|---|
+| population | 4,534 judged at each record's own day J_r (0 without one); 565 judged at the run day |
+| refusals | O1 280, O4 296, O5 294; O5 newly refuses 14 that O1 passes |
+| **I1** | **FAIL**: no O1 refusal missed, but 2 of step 1's 16 not refused: KVUE.US@1d and KVUE.US@1h |
+| **I2** | **PASS**: 0 clean false alarms; of the 14, DEFECT_LAG 5, DEFECT_DEAD 4, UNDETERMINED 5 |
+| **I3** | **PASS**: 0 gap-only among the 565 judged at the run day (0 among the carried, reported) |
+| **I4** | **PASS**: no same-interval pass on or after a refused series' last bar |
+
+**Why I1 failed, read after the verdict.**
+- KVUE.US's daily record was judged at J_r = 2026-11-19 (*"last bar 2026-10-30 is 20d old"*). Its sidecar
+  on disk today reads `fetched_on` 2026-11-27, a refetch made after that judgment.
+- `freshness.assess(as_of=J_r)` therefore returns UNMEASURABLE (*"query day ... precedes fetched_on"*),
+  which O5 reads as no refusal.
+- The 1h record is the same: J_r 2026-11-17, sidecar fetched 2026-11-19.
+- So the gate paired a past judgment with a later file. At judgment, the loop reads the sidecar as it stood
+  on that day, whose `fetched_on` cannot follow the day it is read.
+- **That is a defect in the gate's population, not in O5's mechanism.** It is also a finding about any
+  retrospective census over this store: the gate record keeps the measured TEXT, not the sidecar that was
+  read, so a past judgment cannot be re-scored on today's cache without that condition.
+
+**Trials counted (the method's "uncounted trials").** This is the second registered run on L06.c, and
+both are RED. Each RED came from the population, never from a line, and no bar has moved. A third run is
+pre-registered below, with this count carried in it, so that a GREEN cannot be read as the first try.
