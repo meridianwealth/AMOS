@@ -104,9 +104,22 @@ items:
     exercise: null
     faults: [CL-34]
     note: >-
-      hypothesis_registry.py is UNREACHED on the 2026-10-04 closure (ESTATE):
-      the registry exists and no running loop opens it. A name-graded lens
+      ~~hypothesis_registry.py is UNREACHED on the 2026-10-04 closure (ESTATE):
+      the registry exists and no running loop opens it.~~ A name-graded lens
       would read this PRESENT.
+      (Dated note, 2026-11-29, F243 / CL-910, R-CL99-4 RULED by Hussain,
+      "recommendation taken", ledger note under addendum 1424, act 4d: the
+      struck sentence is no longer true. Since build 35a9a676 (F24 / CL-99)
+      the creation loop's registration path, scripts/loop_background.py
+      _registration_record, builds every held-out batch's row through
+      research/registration_record.py, which opens hypothesis_registry; the
+      live store data/trials/registration_record.jsonl held 24 rows on
+      2026-11-29, and the reach census of 2026-11-29 (data/health/reach.json,
+      tree digest verified) reads both modules here REACHED. Reach is not
+      PRESENT: no exercise is named, the record is written and the judge does
+      not read it, and its date is not yet the run's clock, so this item
+      stays UNEXERCISED. The modules and exercise are re-pointed as their own
+      act after R-CL99-2 is built (4c).)
 
   - id: P1.2
     category: "1 Research Motivation"
@@ -433,7 +446,12 @@ items:
       - adaptive_apex/research/family_mechanism.py
     exercise: null
     faults: [CL-34]
-    note: family_mechanism.py is UNREACHED (ESTATE, 2026-10-04) — see P1.1.
+    note: >-
+      ~~family_mechanism.py is UNREACHED (ESTATE, 2026-10-04) — see P1.1.~~
+      (Dated note, 2026-11-29, F243 / CL-910, beside P1.1's correction under
+      R-CL99-4: the reach census of 2026-11-29 reads family_mechanism.py
+      REACHED, through scripts/loop_background.py _registration_record. Still
+      UNEXERCISED.)
 
   # ---- 7  Research Culture ---------------------------------------------------
   - id: P7.1
