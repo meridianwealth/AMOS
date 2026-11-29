@@ -112989,3 +112989,57 @@ LEFTOVERS:
 - none
 
 FILES. `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py` (ce49967c). `MILESTONE_LEDGER.md` (this addendum).
+
+
+## Addendum 1439 — F74 / CL-961 BUILT at e99effff: the close refuses a hand whose fold left a register item OPEN with no open carrier, naming the item and its two exits; this session's own orphan (G35 / CP-GATE-NORMALISE, left by CL-804's fold) closed with its evidence (session A6, worktree wt-A6, 2026-11-29)
+
+Session A6, worktree wt-A6, 2026-11-29. Row logged by live-review's batch 5 into F74, which A6 holds; needs no ruling (as logged). The assistant confirmed the order on 2026-11-29: CL-961, then CL-958, then the F74 close. Research note `research/R-CL961-fold-orphans.md`.
+
+**The gap (R3).** CL-771 (addendum 1290) built `tools/fold_clusters.py` `unowned_items`: an OPEN non-CL register item that no open, clustered CL row carries. Only `--check` and the board's nightly read it, after the fact. Nothing at the fold or the close read it. A hand could fold the LAST open carrier of an item whose Status still read OPEN, and its close passed with *"every row folded"*. Measured on this tree (2026-11-29): the count grew 3 (11-18) to 11 (11-20) to 13. Two orphans arrived after the row was logged: CP-POSTONLY (CL-803 folded) and CR-DATA-GATE (CL-814 and CL-815 folded). One was this session's own: G35 / CP-GATE-NORMALISE, left OPEN by CL-804's Status cell (vault 059ed25, F156).
+
+**What was built (e99effff).**
+- `adaptive_apex/governance/handoff_check.py`:
+  - `check_rows(..., orphans=)` fails R when an OPEN item's carriers are all closed and one of them is a row of THIS hand (`a.all_rows`).
+  - R names the item, the folded rows and the two honest exits: close the item with its evidence (its Status cell, citing the build), or give its residue an open carrier (`tools/log_fault.py`, then `CARRIES`).
+  - `verify(..., orphans_f=)` reads the orphans over R's OWN live set, after a fold note's rows are subtracted (CL-676), so a close-runner fold is judged before it lands.
+  - A reading that throws is said UNVERIFIED, never read as no orphan.
+  - An orphan that only another hand's rows carried does not refuse this close. CL-771's `--check` and the nightly keep it.
+- `tools/fold_clusters.py`:
+  - `unowned_items(..., live=)` reads the carriers against a given live set.
+  - `--check` names each orphan's last carriers.
+- `tests/test_cl961_fold_orphans.py` (new).
+- `research/R-CL961-fold-orphans.md` (new).
+
+**What the mechanism does that the check does not require.** The check needed only a count. The mechanism:
+- refuses the act that makes an orphan, at the one commit point both fold paths pass through (SQL-92 deferred RESTRICT, graded A);
+- judges a runner fold before it lands;
+- fails closed;
+- gives every past orphan a named fold to go back to.
+
+It does NOT auto-close an item. 10 of the 13 orphans had their residue folded INTO the item, so their work is not done (G-c, rejected).
+
+**Proof.**
+- **Plants:** `tests/test_cl961_fold_orphans.py`, 9 collected. On HEAD (ac8dccde) all 9 failed. With the build, 9 passed.
+- **Real replay:** at vault 059ed25 the reader names CP-GATE-NORMALISE with members `['804']`, and R refuses F156's hand.
+- **Shipped path:** `tools/handoff_check.py F156-DISCOVERED-BASIS-MISATTRIBUTED --no-tests` read *"BAD R register item(s) left with no open carrier - CP-GATE-NORMALISE reads OPEN and its last open carrier(s) ['CL-804'] were folded by this hand (CL-961)"*.
+- **The cure:** G35's Status was set FIXED with CL-804's evidence (vault 7c547572). CL-804 met all three clauses of its done cell: 31bddadd, addendum 1369, 1,112 of 1,112 spellings measured before the swap. After the cure the same check read *"ok R every row folded"*, and `--check` reads 12.
+- **Focused:** focused: 1040 collected, 1040 passed (`tools/suite_time.py focused`, 56 files), run on the build before the commit. After the sync, the CL-961 and CL-771 tests: 16 collected, 16 passed.
+- **A neighbour kept, not edited:** `tests/test_cl890_register_copies.py` pins the call's literal `copy_notes=copy_notes, copies_unread=copies_unread`. The code was shaped to keep it, and the test is untouched.
+
+**Learn (drill step 23).** The fault's shape was mine to find, not only to fix. My F156 fold (059ed25) closed CL-804 and left G35 OPEN, and my close (-308) was queued on that state. The step skipped was drill step 19: RECORD writes *"the register row's cells"*. I wrote the CL row's cell and not the cell of the item that CL row was the last carrier of. The close now asks that question.
+
+RULINGS: none yet. Engineering, needs no ruling (as logged); no provisional. No gate budget was changed.
+
+FILES. `adaptive_apex/governance/handoff_check.py`; `tools/fold_clusters.py`; `tests/test_cl961_fold_orphans.py` (new); `research/R-CL961-fold-orphans.md` (new) (e99effff). Vault `05-build/open-items.md` G35 Status cell (7c547572). `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- F74's CL-958 stays OPEN and is A6's next build, with K2 from CL-946's cycle 3 (17 default-budget gates). No F74 close is submitted until it lands. `CL-958`
+- CP-POSTONLY reads OPEN with no open carrier. Its last carrier CL-803 (F206) folded DONE. It is to be closed with evidence or re-carried. `LIMIT — past orphan named by --check, routed to F206 via the assistant`
+- CR-BARCLOSE-OWNER and CR-TRUSTED-PREFIX read OPEN. Their carriers CL-62, CL-83, CL-182, CL-142, CL-183, CL-482, CL-864 and CL-873 (F43) were folded INTO them. `LIMIT — past orphans named by --check, routed to F43 via the assistant`
+- CR-BOUNDARY-OWNER reads OPEN. CL-95 (no cluster) and CL-96, CL-184 and CL-185 (F62) were folded INTO it. `LIMIT — past orphan named by --check, routed to F62 via the assistant`
+- CR-CHECK-CAN-ANSWER reads OPEN. Eight rows were folded INTO it (F20, F31, F37, F39 and one in no cluster), and CL-812 (F20) folded DONE. `LIMIT — past orphan named by --check, routed to F20 via the assistant`
+- CR-CROSS-ASSET-PANEL reads OPEN. CL-130 (F33) was folded INTO it and CL-811 (F14) folded DONE. `LIMIT — past orphan named by --check, routed to F14 via the assistant`
+- CR-DATA-GATE reads OPEN. Six F03 rows were folded INTO it, and CL-814 (F03) and CL-815 (F131) folded DONE. `LIMIT — past orphan named by --check, routed to F03 via the assistant`
+- CR-PILOT-TRADE-UNIT reads OPEN (CL-37 and CL-38, F198, folded INTO it), and so does HC-PERSIST-ASK (CL-783, F12, and CL-786, F198, DONE). `LIMIT — past orphans named by --check, routed to F198 via the assistant`
+- HC-GOV-INTERVAL reads OPEN. CL-93 (F21) was folded INTO it and CL-824 (F20) folded DONE. `LIMIT — past orphan named by --check, routed to F20 via the assistant`
+- HC-ZERO-TOLERANCE-RAISE reads OPEN (CL-114, F201, folded INTO it), and so does M14-E24 (CL-798, F72, DONE). `LIMIT — past orphans named by --check, routed via the assistant`
