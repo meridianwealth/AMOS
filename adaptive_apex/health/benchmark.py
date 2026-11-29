@@ -2642,6 +2642,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a fold index raised by both its writer and its own fold double-counts
     # the store
     "CL-988": "K05",
+    # CL-423's re-open-on-first-TIMEOUT rule has no mechanism; budgeted gates
+    # time out unowned
+    "CL-990": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
