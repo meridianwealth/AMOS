@@ -1200,6 +1200,94 @@ record order.
 - The promotion's own 391.7 h is untouched by every option here, by 1079 (the nightly promotion is the one full-suite
   proof).
 
+## 23. Step 4 (cycle 3) — pre-registration of H (committed alone, before its analysis gate exists)
+
+**Four-step: step 4 of 4 (cycle 3), the pre-registration.**
+- **What it fixes:** what the analysis gate `scripts/mc_cl946_attribution_reuse.py` will read, compute and decide.
+- **Why it is committed now:** before that script is written or run, and before any change to
+  `adaptive_apex/governance/handoff_check.py`.
+- **The proposal (H, section 22):** `attribute_fold_gates` consults the gate-verdict record before each side of each
+  pair, and reads a usable same-day GREEN instead of running the gate.
+- **PROVISIONAL R-CL946-3.**
+
+**The rule H applies, imported and not copied.** `adaptive_apex/governance/gate_verdicts.py` `find_closure(rows,
+gate, digest, date, on, side, commit, python)`, unchanged, called with:
+- **`side="head"` for both sides of a pair.** The head bound is the tighter one, and with `side="head"` a failing row
+  is never returned. So H reads GREENs only (option I stays out).
+- **The pair row's own `closure_digest`, `date`, `on` and `python`.**
+- **Only the rows that precede the pair row in record order.**
+
+A gate that the commit's `scripts/gate_state_manifest.json` declares as live state is never read, as in `GV.split`.
+The manifest is read at each row's commit with `git show <commit>:scripts/gate_state_manifest.json`, and where it
+cannot be read, the gate is treated as declared.
+
+**Data, fixed now.**
+- **Windows:**
+  - **HOLD-OUT:** rows with `on` from 2026-11-10 to 2026-11-20. This is before every figure of cycle 3, which were all
+    read on 11-21 onward, and after the closure digest began on 11-09 (CL-592).
+  - **IN-SAMPLE:** rows with `on` from 2026-11-21 to 2026-11-29.
+- **The record:** `data/governance/gate_verdicts.jsonl`, read once. Its byte length and sha256 are printed, and only
+  rows up to the last row with `on` 2026-11-29 count.
+- **The replayed rows are those with `source` "attribution".** For each one, every earlier row of any source is
+  visible to `find_closure`, because the record already holds promotion and close rows and `GV.read` reads all rows.
+
+**Metrics, for each window.**
+- **M1, gate-hours saved a day:** the summed `seconds` of the attribution rows for which H returns a GREEN, divided by
+  the number of calendar days in the window.
+- **M2, hidden REDs:** the count of attribution rows for which H returns a GREEN while the row's own verdict is RED.
+  Each is listed with its gate, commit and the GREEN row it would have read.
+- **M3, reported, not decided on:** the same count where the row's own verdict is TIMEOUT or ERROR. These are
+  load-not-code by the record's own rule ("a TIMEOUT or ERROR is never read (load, not code)").
+- **M4, reported:** the share of section 17's ceiling (161 rows, 50.1 h in-sample) that record order lets H reach.
+- **A day-block bootstrap of M1** (resampling whole days, 10,000 draws), with seeds 946 and 20261129 plus one fresh
+  seed of the form YYYYMMDDHH taken at the run. The 95% interval is reported.
+
+**The adoption rule, all clauses fixed now.**
+- **ADOPT H iff all three hold:**
+  - (a) M2 = 0 in both windows;
+  - (b) M1 >= 3.0 gate-hours a day in the HOLD-OUT window;
+  - (c) M1 >= 3.0 gate-hours a day in the IN-SAMPLE window.
+- **Otherwise do not adopt.**
+- **Basis for 3.0 h a day (chosen a priori):**
+  - The pool's capacity is about 96 slot-hours a day: 4 slots for 24 h, which is section 17's 840 over 8.75 days.
+    Its oversubscription is about 24 h a day (25%).
+  - H's in-sample ceiling is 5.6 h a day.
+  - 3.0 h a day is just over half that ceiling and about an eighth of the oversubscription. Below that, record order
+    eats most of H's reach, and the code and its seam are not worth their maintenance against K1 and K2.
+- **Materiality of clause (a):** a single hidden RED means H would have closed a fold on a GREEN where the same day's
+  run of the same bytes said RED. That is the failure 990 exists to prevent. One is enough, and the threshold is zero
+  by design, not by measurement.
+- **The bootstrap interval decides nothing.** It is reported so the decision's spread is visible.
+
+**Plants: synthetic records, RED-plant and GREEN-twin, run first. The gate's figures are not read unless every plant
+behaves.**
+- **P1 (order):** a GREEN written after the attribution row on the same key is not read, so M1 counts 0.
+- **P2 (key):** a GREEN on a different closure digest, or a different `date` or `python`, is not read.
+- **P3 (live state):** a GREEN for a gate declared in the manifest is not read.
+- **P4 (day):** a GREEN from an earlier day is not read. `find_closure` alone allows up to `MAX_AGE_DAYS["head"]`
+  (2 days at this commit). The module's `CROSS_DAY_REUSE` (False, R-CL604-1, addendum 1113: "a gate's GREEN is
+  reused only on the day it was earned") is applied on top: where it reads False, the GREEN's `on` must equal the
+  pair row's `on`. The gate prints both values and applies them as found.
+  - **Disclosed:** CL-604's own replay found "2 in 390" hidden reds for same-day reuse on the sides, and Hussain
+    accepted that for the sides. H's clause (a) is stricter than that ruling (zero), by choice, because amos-assistant
+    relayed "your replay must show no recorded RED hidden".
+- **P5 (hidden RED):** an attribution row whose own verdict is RED, preceded by a usable same-day GREEN on the same
+  key, is counted in M2. Its twin, with the row's verdict GREEN, is not.
+- **P6 (cancel):** a GREEN followed by a TIMEOUT on the same key, before the attribution row, is not read. This is
+  `find_closure`'s "the newest matching row decides".
+- **The twin of each plant is the healthy case,** a usable same-day earlier GREEN on the same key, and it is read.
+- **Plant power:** every plant must give its expected outcome in 100% of its cases. Plants are deterministic, so one
+  failure stops the gate.
+
+**What is not changed by the results.** The windows, metrics, threshold and plants above stand as written. A result
+that suggests a different threshold is recorded as a finding for a new pre-registration and is not applied to this
+one.
+
+**After the gate.**
+- **If ADOPT:** build H in `handoff_check.attribute_fold_gates` with a RED plant and a GREEN twin test first, under a
+  provisional claim on F257, then an addendum marked PROVISIONAL R-CL946-3 and a report to amos-assistant.
+- **If not:** record the figures and the reason, and H is dropped. K1 and K2 stand as routings either way.
+
 ## Sources
 
 | Grade | Source | Used for |
