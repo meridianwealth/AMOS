@@ -157,31 +157,70 @@ scoped_root.last_left = []
 
 # ------------------------------------------------------------------ the suite
 
-#: The temp variables as they were before `enter_suite`, restored by `leave_suite`.
-_PRIOR: Dict[str, Optional[str]] = {}
+#: pytest's own base for a run that names no `--basetemp` (`_pytest/tmpdir.py`
+#: `getbasetemp`: `PYTEST_DEBUG_TEMPROOT`, else `tempfile.gettempdir()`).
+ENV_PYTEST_TEMPROOT = "PYTEST_DEBUG_TEMPROOT"
+#: Set when `enter_suite` chose pytest's base itself (the user had set none),
+#: so a nested run knows the inherited base is the session's and may take its own.
+ENV_OWN_TEMPROOT = "AMOS_SUITE_PYTEST_TEMPROOT"
+#: The variables `enter_suite` sets, as they were before it, per root; restored by `leave_suite`.
+_PRIOR: Dict[str, Dict[str, Optional[str]]] = {}
+_SAVED = (*ENV_KEYS, ENV_PYTEST_TEMPROOT, ENV_OWN_TEMPROOT)
+
+
+def _own_pytest_base(root: Path) -> Optional[str]:
+    """A fresh folder for pytest's own base inside `root`, or None when `root`
+    cannot take one (its owner already removed it)."""
+    try:
+        return tempfile.mkdtemp(prefix="pt", dir=str(root))
+    except OSError:
+        return None
+
 
 def enter_suite(environ=None) -> Optional[Path]:
     """At a pytest session's start (conftest import): make the session's root
     and point this process, and every process it spawns, at it. Returns the
     root, or None when this process inherited one (an xdist worker or a nested
-    pytest run), which then neither makes nor removes anything.
+    pytest run), which then neither makes nor removes a root.
 
     `tempfile.tempdir` is reset so this process re-reads the variables: the
     documented selection order, at the one moment before any test runs.
-    pytest's own base stays where it was (`PYTEST_DEBUG_TEMPROOT`), so its
-    retention of the last three runs is unchanged."""
+
+    ~~pytest's own base stays where it was (`PYTEST_DEBUG_TEMPROOT`), so its
+    retention of the last three runs is unchanged.~~ *(Struck 2026-11-29, F244 /
+    CL-915, session A15: that kept one `pytest-of-<user>` folder for every
+    session on the machine, and two runs ending near each other raised
+    `PermissionError` from pytest's exit-time `cleanup_dead_symlinks` on the shared
+    `pytest-current` link; the three-run retention it kept spanned about five
+    minutes of OTHER sessions' runs. research/R-CL915-pytest-shared-basetemp.md.)*
+    pytest's own base now lives inside the session's root, in a folder of its
+    own, unless the user set `PYTEST_DEBUG_TEMPROOT` before the session (kept,
+    for the session and its nested runs). A nested pytest run that inherits the
+    session's base takes a fresh folder of its own inside the same root, so two
+    nested runs never share pytest's numbered folders either. xdist workers are
+    handed their base by the controller (`--basetemp` under the controller's),
+    so the folder a worker makes here stays empty and goes with the root."""
     environ = os.environ if environ is None else environ
-    if environ.get(ENV_SUITE):
+    inherited = environ.get(ENV_SUITE)
+    if inherited:
+        if environ.get(ENV_OWN_TEMPROOT):
+            mine = _own_pytest_base(Path(inherited))
+            if mine is not None:
+                environ[ENV_PYTEST_TEMPROOT] = mine
         return None
     base = Path(tempfile.gettempdir())
-    _PRIOR.clear()
-    _PRIOR.update({k: environ.get(k) for k in ENV_KEYS})
-    environ.setdefault("PYTEST_DEBUG_TEMPROOT", str(base))
+    prior = {k: environ.get(k) for k in _SAVED}
     sweep(base, SUITE_PREFIX)
     root = make_root(SUITE_PREFIX, base)
+    _PRIOR[str(root)] = prior
     environ[ENV_SUITE] = str(root)
     for k in ENV_KEYS:
         environ[k] = str(root)
+    if not environ.get(ENV_PYTEST_TEMPROOT):
+        mine = _own_pytest_base(root)
+        if mine is not None:
+            environ[ENV_PYTEST_TEMPROOT] = mine
+            environ[ENV_OWN_TEMPROOT] = "1"
     tempfile.tempdir = None
     return root
 
@@ -194,7 +233,7 @@ def leave_suite(root, environ=None) -> List[str]:
     rec = owner(root)
     if rec is not None and rec.get("pid") != os.getpid():
         return []
-    for k, v in _PRIOR.items():
+    for k, v in _PRIOR.pop(str(root), {}).items():
         if v is None:
             environ.pop(k, None)
         else:

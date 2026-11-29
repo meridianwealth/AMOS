@@ -197,7 +197,13 @@ for _k in [k for k in os.environ if k not in _git_env.scrubbed(os.environ)]:
 # inside, whoever wrote the call. The controller removes the root at the end
 # (read-only files included); a root whose controller died is swept by the next
 # session. xdist workers and nested pytest runs inherit the root and never make
-# or remove one. pytest's own base stays where it was (PYTEST_DEBUG_TEMPROOT).
+# or remove one. ~~pytest's own base stays where it was (PYTEST_DEBUG_TEMPROOT).~~
+# (Struck 2026-11-29, F244 / CL-915, session A15: that kept one shared
+# pytest-of-<user> folder, and its pytest-current entry ended runs in a
+# PermissionError traceback.) pytest's own base now lives inside the session's
+# root, and a nested run takes its own inside it, unless the user set
+# PYTEST_DEBUG_TEMPROOT; see `scratch.enter_suite` and
+# research/R-CL915-pytest-shared-basetemp.md.
 from adaptive_apex.governance import scratch as _scratch  # noqa: E402
 
 _SCRATCH_ROOT = _scratch.enter_suite()

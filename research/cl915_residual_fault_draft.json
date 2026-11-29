@@ -1,0 +1,21 @@
+{
+ "fault": "**[GOVERNANCE]** A process holding a privilege ordinary sessions lack left entries in the shared pytest folder `%TEMP%/pytest-of-info` (`pytest-current`, created 2026-11-29 04:26:57, and the numbered folder `pytest-12625`) that this user can neither read nor remove; every pytest run that still keeps its base there (one that does not load the root `conftest.py`, e.g. a bare pytest outside the repo) ends in `PermissionError: [WinError 5]` from pytest's exit-time `cleanup_dead_symlinks`, and which process made the entries is not identified",
+ "where": "`tools/scratch_sweep.py` (reports the temp folder's litter and could name an entry this user cannot remove; it reads nothing of pytest-of-info today); the maker is unknown: no AMOS scheduled task ran at 04:26, and the entry's ACL refuses `Get-Acl` to this user",
+ "today": "after F244 / CL-915 every session that loads the root conftest keeps pytest's base in its own scratch root and never meets the entries; a pytest run that does not load it still meets them, prints its counts, then a traceback, exit 0; nothing reports the entries or who made them",
+ "evidence": "measured session A15 2026-11-29: a lone `py -3.14 -m pytest test_slowtmp.py` outside the repo, default base, no other run of mine live, printed its pass then `PermissionError: [WinError 5] Access is denied: '.../pytest-of-info/pytest-current'` from `cleanup_dead_symlinks`, exit 0; `os.readlink` on the entry raised WinError 5; `Get-Acl` refused (unauthorized operation); `ls pytest-12625` Permission denied; this user's `os.symlink` raises `[WinError 1314] A required privilege is not held by the client`, so the link's maker held the symlink privilege; `schtasks /query` shows no AMOS task at 04:26 (Health Checker Nightly 02:30, Nightly Backup 05:30). research/R-CL915-pytest-shared-basetemp.md section 4",
+ "why": "an entry no ordinary session can remove fails every later run that shares the folder, and a privileged process writing into the user's temp folder unknown to the estate is a process the estate does not account for; noise today, not a wrong verdict",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K00:design",
+ "class_comment": "an unidentified privileged process leaves unremovable entries in the shared pytest-of-info folder",
+ "owner_module": "tools/scratch_sweep.py",
+ "new_cluster": {
+  "key": "F261-PRIVILEGED-TEMP-ENTRY",
+  "mechanism": "a process running with a privilege ordinary sessions lack writes entries into the user's shared temp folders that ordinary sessions cannot read or remove, and nothing names that process",
+  "files": [
+   "tools/scratch_sweep.py"
+  ],
+  "tier": 3,
+  "note": "logged by A15 on 2026-11-29 while building F244 / CL-915"
+ }
+}
