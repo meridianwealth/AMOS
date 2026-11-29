@@ -113316,7 +113316,8 @@ FILES. 251 files under `scripts/` (listed in 9c06f151), `tests/test_cl981_script
 `research/R-CL981-script-console-utf8.md` (new).
 
 LEFTOVERS: the census reads literal text, so a script that prints only data-borne non-ASCII is not held — `LIMIT — a reader of stores is not seen by an AST of literals`
-LEFTOVERS: seven harness sites decode a Python child strictly as UTF-8 with no env, and stay so; with the writers fixed they read UTF-8 — `LIMIT — a child outside scripts and tools keeps the old exposure`
+~~LEFTOVERS: seven harness sites decode a Python child strictly as UTF-8 with no env, and stay so; with the writers fixed they read UTF-8 — `LIMIT — a child outside scripts and tools keeps the old exposure`~~ *(struck 2026-11-29 by A5: the line carried a semicolon, which the close splits on, so handoff_check L read it untagged; corrected on the next line, same content)*
+LEFTOVERS: seven harness sites decode a Python child strictly as UTF-8 with no env and stay so, and with the writers fixed they read UTF-8 — `LIMIT — a child outside scripts and tools keeps the old exposure`
 LEFTOVERS: scripts that already reconfigured at module level now also set UTF-8 first in main, an idempotent double set — `LIMIT — removing the module-level copies is outside this row`
 LEFTOVERS: what re-encodes the no-op gate's stdout mid-run was not located — `LIMIT — the rule removes the dependence, the cause is unnamed`
 LEFTOVERS: 165 gates edited, so F21's close selects them under G — `LIMIT — a provisional in force, full edit recommended, with Hussain through amos-assistant`
