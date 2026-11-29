@@ -112868,3 +112868,47 @@ RULINGS: none; neither row needs one (both cells read "no"), and no figure in a 
 LEFTOVERS:
 - the fold of CL-977 and CL-988 (CL_DISPOSITION, FOLDED_CL_IDS, the vault Status cells, ratchet) `CL-977 CL-988`
 FILES. `adaptive_apex/research/pit_replay.py`, `tests/test_cl977_replay_look_first.py` (new), `research/R-CL715-class-dial-holdout.md`, `artifacts/fix_blast/cl977_2026-11-29.json` (new) (2e846532). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1436 — F244 / CL-915 BUILT at 105c169e: each pytest session keeps pytest's own temporary base inside its own scratch root, and each nested run takes a folder of its own there, instead of the one `pytest-of-info` folder every session shared; the measured trigger was an entry in that folder no ordinary session can remove, not two runs overlapping (session A15, worktree wt-A15, 2026-11-29)
+
+Session A15, worktree wt-A15. Cluster F244-PYTEST-SHARED-BASETEMP, row CL-915 (logged by A13, 2026-11-20), dispatched from batch B-9. Research: `research/R-CL915-pytest-shared-basetemp.md`, committed with the build at 105c169e.
+
+**The gap (R3).** No pytest session owned its pytest base. `scratch.enter_suite` (CL-664) pointed every child's tempfile at the session's own root, but pinned `PYTEST_DEBUG_TEMPROOT` to the system temp folder to keep pytest's three-run retention. So every run that named no `--basetemp` numbered its folder in `%TEMP%\pytest-of-info` and ran pytest's exit-time `cleanup_dead_symlinks` over the same entries. Those runs were the builder's `tools/suite_time.py`, a hand-typed pytest and a nested run inside a test. One entry that this user cannot remove ended every such run's output in a `PermissionError` traceback below its passing counts.
+
+**The row's cause, corrected by measurement (R4 clause (a)).** CL-915 says the traceback comes from two runs ending near each other. Measured on this tree (note section 4):
+- A LONE plain pytest run, with no other run of mine live, ends in the same traceback (exit 0).
+- 88 concurrent runs on a CLEAN shared base did not reproduce it.
+- The shared folder's `pytest-current` (created 2026-11-29 04:26:57) and `pytest-12625` cannot be read by this user. This user cannot create a symlink at all (WinError 1314), so the maker held a privilege ordinary sessions lack.
+- WHICH process made them is not identified, and that is recorded as unknown (R4 clause (b)). No AMOS scheduled task ran at 04:26, and the ACL refuses the read.
+
+Concurrency is not refuted, only not reproduced. The fix removes both causes, because no session's base is shared any more.
+
+**The row's locus, widened.** CL-915 names `tools/suite_time.py`'s command lines. The base is chosen for every session in `scratch.enter_suite`, so the fix is there. `tools/suite_time.py` is unedited (its pytest loads the conftest), and it stayed in the claim as the named locus.
+
+**Built (105c169e).**
+- `adaptive_apex/governance/scratch.py`:
+  - `enter_suite` sets `PYTEST_DEBUG_TEMPROOT` to a fresh folder (`pt…`) in the session's root, unless the user set it before the session. A user's value is kept for the session and its nested runs, and `AMOS_SUITE_PYTEST_TEMPROOT` marks the choice as the session's own.
+  - A nested pytest run that inherits the session's base takes a fresh folder of its own in the same root.
+  - `leave_suite` restores the variable. Before, it was set and never restored.
+  - The saved variables are kept per root. Before, a test calling `enter_suite` overwrote the live controller's saved TEMP values.
+  - The CL-664 docstring line that kept pytest's base shared is struck with a dated note.
+- `conftest.py`: the matching comment is struck with a dated note. No code moved there.
+
+**What it does that the check does not require.** The check is the builder's focused run ending clean. The build also gives hand-typed and nested runs their own base, each nested run its own folder. It removes pytest's base with the session's root, so the per-user folder stops growing from these sessions. It restores the variable at the end, and it keeps a test's `enter_suite` call from clobbering the live controller's saved variables.
+
+**What is given up, measured.** pytest's three-run retention across sessions is gone for sessions that load the conftest. Derived from data, `pytest-of-info`'s three kept runs at 18:10Z were made at 18:04:47, 18:05:23 and 18:10:00, so the retention spanned about five minutes of any session's runs. A run that wants its files kept names `--basetemp` or sets `PYTEST_DEBUG_TEMPROOT`, and both are honoured.
+
+**Proof.** `tests/test_cl915_pytest_temproot.py` has 5 tests:
+- the plants `test_plant_two_sessions_get_two_pytest_bases` and `test_plant_a_nested_run_gets_its_own_pytest_base` were RED on ac8dccde5 for their stated reasons;
+- the twins (a user's base kept, the variable restored and the base removed with the root, and this run's `tmp_path` inside this session's root) hold the healthy path;
+- all 5 pass at 105c169e.
+
+With the fix, 24 concurrent runs (3 rounds of 8) ended clean and added no folder to `pytest-of-info`.
+
+**Suite.** Focused (`tools/suite_time.py focused --paths` over the three changed paths, 4 files): 35 collected, 35 passed, and no traceback after the summary. `tests/test_backup.py` + `tests/test_cl664_scratch_root.py` under `-n 4` on the new, deeper base (the estate's known path-limit trap): 42 collected, 42 passed. A closure set was not run. `conftest.py` selects the whole suite, and landing owes the focused set (FIX_DRILL.md, dated rule of 2026-11-13). The nightly promotion carries the full suite.
+
+**Fault logged (residual).** The entries' unidentified, privileged maker is a fault of its own: a run that does not load the conftest still meets the entries. It is drafted for the door at `research/cl915_residual_fault_draft.json`, as new cluster F261-PRIVILEGED-TEMP-ENTRY with owner module `tools/scratch_sweep.py`. The door refused only on its owner (amos-assistant holds a hand, and A15 holds F244), so it goes to amos-assistant to hand.
+
+RULINGS: none yet. No ruling is needed. This is test infrastructure inside the delegation interval, and CL-664's retention choice was a pre-mortem item, not a ruling.
+FILES. `adaptive_apex/governance/scratch.py`, `conftest.py`, `tests/test_cl915_pytest_temproot.py` (new), `research/R-CL915-pytest-shared-basetemp.md` (new), `research/cl915_residual_fault_draft.json` (new), all at 105c169e; `MILESTONE_LEDGER.md` (this addendum).
+LEFTOVERS: the privileged maker of the unremovable pytest-of-info entries is not identified, and a run that does not load the conftest still meets them — `LIMIT — the door draft research/cl915_residual_fault_draft.json goes to amos-assistant to hand, the door refused only on its owner`
