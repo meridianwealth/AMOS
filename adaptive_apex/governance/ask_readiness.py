@@ -58,6 +58,7 @@ LIMITS, stated.
 from __future__ import annotations
 
 import difflib
+import json
 import re
 import subprocess
 from dataclasses import dataclass, field
@@ -199,6 +200,7 @@ class Commit:
     message: str
     text: str                          # the note's text at this commit
     changed: Tuple[str, ...] = ()      # every path this commit changed
+    date: str = ""                     # the commit's own date (ISO), read from git, never the wall clock
 
 
 @dataclass(frozen=True)
@@ -302,9 +304,15 @@ def _miss_text(miss: Sequence[Tuple[str, str]]) -> str:
 
 
 def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommit],
-          is_before: Optional[Callable[[str, str], bool]] = None) -> Verdict:
+          is_before: Optional[Callable[[str, str], bool]] = None,
+          refetch: Optional[Callable[[], Optional[dict]]] = None) -> Verdict:
     """The verdict on `note`, its history `commits` oldest first. `gates(path)` reads a gate's
-    commits; `is_before(a, b)` is True when commit a is a strict ancestor of b."""
+    commits; `is_before(a, b)` is True when commit a is a strict ancestor of b; `refetch()` reads the
+    note's re-fetch record (`refetch_record`), or None when it has none.
+
+    R1 (F149 / CL-616 role 4 decision 2, D2-g, PROVISIONAL): a note first committed on or after
+    `refetch_record.OBLIGATION_FROM` owes a current, clean re-fetch verdict for every external source
+    row of its newest step 2 (`refetch_record.owed`)."""
     v = Verdict(note=note, ready=False)
     if not commits:
         v.findings.append("the note has no committed history: an uncommitted note has no order to read")
@@ -390,6 +398,12 @@ def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommi
         body = "\n".join(section(head_text, h) for h in named[S2])
         if not _QUOTE.search(body):
             v.findings.append("Q1: step 2 carries no verbatim quote from a source")
+        from adaptive_apex.governance import refetch_record as RR
+        if (commits[0].date or "")[:10] >= RR.OBLIGATION_FROM:
+            found, facts = RR.owed("\n".join(section(head_text, named[S2][-1]).splitlines()),
+                                   refetch() if refetch else None)
+            v.findings.extend(found)
+            v.facts.update(facts)
         bad = [ln.strip()[:90] for ln in body.splitlines()
                if _SOURCE_ROW.match(ln) and _ABSTRACT.search(ln) and not _NOT_USED.search(ln)]
         for ln in bad:
@@ -456,8 +470,20 @@ def history(root, note: str, rev: str = "HEAD") -> List[Commit]:
         except RuntimeError:
             text = ""                                        # the commit deleted it
         msg = _git(root, "show", "-s", "--format=%B", sha)
-        out.append(Commit(sha=sha, message=msg, text=text, changed=_changed(root, sha)))
+        date = _git(root, "show", "-s", "--format=%cI", sha).strip()
+        out.append(Commit(sha=sha, message=msg, text=text, changed=_changed(root, sha), date=date))
     return out
+
+
+def refetch_reader(root, note: str, rev: str = "HEAD") -> Callable[[], Optional[dict]]:
+    """Reads the note's re-fetch record (`refetch_record.record_path`) as committed at `rev`, or None."""
+    def read() -> Optional[dict]:
+        from adaptive_apex.governance import refetch_record as RR
+        try:
+            return json.loads(_git(root, "show", f"{rev}:{RR.record_path(note)}"))
+        except (RuntimeError, ValueError):
+            return None
+    return read
 
 
 def gate_reader(root, rev: str = "HEAD") -> Callable[[str], GateCommit]:
@@ -483,7 +509,8 @@ def check(root, note: str, rev: str = "HEAD") -> Verdict:
     note = Path(note).as_posix()
     if Path(note).is_absolute():
         note = Path(note).resolve().relative_to(Path(root).resolve()).as_posix()
-    return judge(note, history(root, note, rev), gate_reader(root, rev), ancestry(root))
+    return judge(note, history(root, note, rev), gate_reader(root, rev), ancestry(root),
+                 refetch_reader(root, note, rev))
 
 
 _NOTE_REF = re.compile(r"research/R-[A-Za-z0-9_.\-]+?\.md")
