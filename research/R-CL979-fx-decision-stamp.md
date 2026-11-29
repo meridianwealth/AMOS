@@ -314,3 +314,53 @@ ALIGNED. Decision rule as section 5.
    correlation across lags 0 and −1. If `read_clock` instead calls some of them `OFFSET` or
    `ALIGNED`, F2 is where it shows.
 3. **SWITCH's 2024Q3** is left out of F1 by the pre-registration. It is reported, not scored.
+
+## 7. Step 4 — results (2026-11-29, session A11)
+
+The gate `scripts/mc_cl979_fx_stamp.py` (committed alone at 07481d4d) was run as committed against
+its pre-registration (1bad49ef), on the fixed seeds 979 and 20261129 and fresh seed 11, at 50 worlds
+per cell: `py -3.14 scripts/mc_cl979_fx_stamp.py --seed 11 --worlds 50`.
+
+| Cell | (o1r) mean error | (o1r) wrong stamps | (o1r) coverage | (o0) mean error | (o1c) mean error |
+|---|---|---|---|---|---|
+| OFFSET (3 seeds) | 0.0 h | 0.000 | 0.968-0.973 | **21.35 h**, all wrong | 0.0 h |
+| ALIGNED (3 seeds) | 0.0 h | 0.000 | 1.000 | 0.0 h (twin passes) | **21.35 h**, all wrong |
+| SWITCH, without 2024Q3 (3 seeds) | 0.0 h | 0.000 | 0.969-0.996 | 11.62 h | 9.76 h |
+| MIXED (3 seeds) | wrong STATED stamps: 0.014-0.020 of all days | | 0.033-0.048 | 10.69-10.77 h | 10.58-10.66 h |
+
+- **F1-F4 all hold for (o1r) in every cell on every seed.** F4 holds by construction (prediction 1).
+  The unscored count beside it (days the calendar admits a row before its price exists) is 0
+  everywhere.
+- **Plants and twin as stated.** (o0) is wrong on every OFFSET day by 21.35 h, and (o1c) on every
+  ALIGNED day by the same. (o0) is right on ALIGNED.
+
+**What the reading did** (quarter verdicts over each cell's 600 quarters):
+- OFFSET read `OFFSET` −1 in 581-584 and `MIXED` in 16-19, which is where coverage falls short of
+  1.
+- ALIGNED read `ALIGNED` 0 in all 600.
+- MIXED read `MIXED` in 491-506 and `UNRELATED` in 74-83 (prediction 2), but **`ALIGNED` in
+  19-29**. On those quarters (o1r) states a stamp that is wrong on about 42-44% of its days.
+  That is the misreading rate the decision rule asked to see: within F2's 5% (1.4-2.0% of all
+  days), and stated here.
+
+**Reading against the pre-registered rule:** F1-F4 hold in every cell on every seed, and the plants
+and twin behave as stated. **(o1r) is recommended as stated.**
+
+**Limits.** The worlds are iid hourly returns with no volatility clustering and no holidays. The
+gate tests the reading's verdict-to-stamp mapping, not `reading_for`'s choice of daily file
+(`adjusted_source.resolve`), which the live path also goes through. MXNZAR's live reading was not
+taken in this note. On the live cache CHFZAR 2026Q2 reads `MIXED`, so a live CHFZAR decision dated
+in such a quarter would be recorded UNMEASURED.
+
+**Simulation leg:** scripts/mc_cl979_fx_stamp.py
+
+**Agreement:** the code (T2 stamps every FX row at the 17:00 NY close), the vault (the row: *"the
+00:00 UTC price of D"*) and the research (the decision price is the price at which the decision was
+actually made) agree that the recorded time must be the price's own. They DISAGREE on what that
+time is. The row says 00:00 UTC, which is true of the 35 crosses including the live T2 ones. The
+code says 17:00 NY, which is true of the 74 majors. Our scan and the clock reading settle it per
+symbol, which is what (o1r) does.
+
+**The ask, R-CL979-1 (to amos-assistant):** (o1r) as section 5 states it, on the live path; and
+separately, whether a 17:00 NY benchmark should be recorded BESIDE the decision price (o3 as a
+second benchmark), with no recommendation.
