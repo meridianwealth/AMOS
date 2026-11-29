@@ -480,3 +480,47 @@ whether a judging-day reading is safe to gate on. The contrary source (SRE Workb
 fetch-to-judge gap both warn that a cache's age is not its vendor's staleness. This run could not settle it,
 because its population was the file's carried records and not the day's judgments. That disagreement is
 what the second pre-registration exists to decide.
+
+## 13. Step 4 — the second pre-registration (committed alone, before its gate)
+
+**Why there is a second.** Section 12's RED came from two defects in section 11's own text, not from a
+measured O5 failure:
+- I3's population was the file's carried records, judged at the file's run day rather than their own;
+- I4 keyed passes by symbol, dropping step 3's data-date clause.
+This pre-registration corrects exactly those two, and nothing else. Every other arm, invariant, bar, rule,
+plant, seed and fail condition is section 11's, unchanged, by reference. Section 11 and its gate stay as
+committed.
+
+**Gate:** a NEW script, `scripts/mc_cl807_staleness_sessions_v2.py`, committed ALONE after this section and
+before any scored run. Its record goes under `artifacts/mc_cl807_staleness_sessions_v2/`.
+
+**Correction 1: the judging day is each record's own.** For each record, J_r is read from its own
+`stale_age_days` finding, `"last bar <D> is <N>d old"`: J_r = date(D) + N days. That is the day the loop
+judged it, in its own words. A record without that finding is counted and not judged. Every arm, the
+adjudication rule and the plants read J_r for their record.
+
+**Correction 2: I3 on the day's judgments.** I3's rate is evaluated on the records with `"carried"` false,
+the ones judged at the file's `run_on`, with the same definition and the same 1% bar. The carried records'
+gap-only count is REPORTED beside it and does not enter I3.
+
+**Correction 3: I4 keyed by series-interval, with the data-date clause.** A hit is a `judged: PASSED` or
+`FINAL PASS` row whose cell is the same symbol AND the same interval. A cell without an `@<interval>` part is
+a daily cell. Its data date (`data_as_of` where the row carries it, else the cell's date part) must fall on
+or after the refused series' `last`. A pass judged on data from before the series stopped is not standing on
+the stale part.
+
+**Unchanged and restated, so the reader need not cross-refer for the bars:**
+- I1 coverage;
+- I2 zero CLEAN-FALSE-ALARM under section 11's four-way rule (p^k >= 0.05 over 60 venue-open days);
+- I3 at most 1%;
+- I4 zero hits;
+- plants P1, P2 and P3 with their twins, on 50 files drawn per seed;
+- seeds 20261129 and 7;
+- VOID under 4,000 judged, or if a plant reads GREEN or a twin RED.
+
+**Pre-stated readings of the outcome.**
+- **GREEN:** O5 goes to Hussain as the recommendation, both runs cited, the first's RED included.
+- **RED on I3:** the overturn of section 11 stands, and the ask becomes refetch-before-judge, a different
+  mechanism.
+- **RED on I2 or I4:** the fallback, the check kept in SHADOW at the judging day.
+- **VOID:** repaired under a third pre-registration, never in place.
