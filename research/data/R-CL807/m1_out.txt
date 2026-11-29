@@ -1,0 +1,6 @@
+run_on 2026-11-29 records 4535
+15m: n_age=883 age_days p50=2 p90=2 p99=1013 max=1758 | >2d=70 >7d=50 >30d=48 | max age in bars<= 168768 | missing-at-fetch n=883 max=168768 | breaches age=48 missing(shadow)=54
+1d: n_age=1002 age_days p50=2 p90=3 p99=1648 max=7675 | >2d=125 >7d=91 >30d=88 | max age in bars<= 7675 | missing-at-fetch n=1001 max=5296 | breaches age=88 missing(shadow)=92
+1h: n_age=883 age_days p50=2 p90=2 p99=1013 max=1758 | >2d=67 >7d=49 >30d=48 | max age in bars<= 42192 | missing-at-fetch n=883 max=42192 | breaches age=48 missing(shadow)=50
+4h: n_age=883 age_days p50=2 p90=4 p99=1014 max=1758 | >2d=337 >7d=49 >30d=48 | max age in bars<= 10548 | missing-at-fetch n=883 max=42192 | breaches age=48 missing(shadow)=50
+8h: n_age=884 age_days p50=2 p90=4 p99=1014 max=1776 | >2d=348 >7d=51 >30d=48 | max age in bars<= 5328 | missing-at-fetch n=884 max=42600 | breaches age=48 missing(shadow)=50

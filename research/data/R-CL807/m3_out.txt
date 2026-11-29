@@ -1,0 +1,68 @@
+name the cache: 107; raw read, no door call: 66; raw read AND door: 23
+RAW, NO DOOR (side = also names the sidecar):
+   adaptive_apex/alerts/rules.py 
+   adaptive_apex/data_vendors/freshness.py side
+   adaptive_apex/data_vendors/kraken_reference.py 
+   adaptive_apex/execution/cost_registry.py 
+   adaptive_apex/governance/backup.py 
+   adaptive_apex/governance/gate_report.py side
+   adaptive_apex/governance/suite_store_guard.py 
+   adaptive_apex/health/data_need.py side
+   adaptive_apex/health/monitors.py 
+   adaptive_apex/health/watcher.py 
+   adaptive_apex/prospecting/catalogue_discovery.py 
+   adaptive_apex/prospecting/data_profile.py side
+   adaptive_apex/prospecting/kraken_listing_feed.py 
+   adaptive_apex/research/cell_cost.py 
+   adaptive_apex/research/convention_recheck.py 
+   adaptive_apex/research/creation_gate.py 
+   adaptive_apex/research/family_scope.py 
+   adaptive_apex/research/held_book.py 
+   adaptive_apex/research/pit_companion.py 
+   adaptive_apex/research/theme_coverage.py 
+   adaptive_apex/series/bar_clock.py 
+   adaptive_apex/series/seam_repair.py 
+   adaptive_apex/series/series_clock.py 
+   adaptive_apex/series/sibling_identity.py 
+   adaptive_apex/testing/capital_framework.py 
+   scripts/break_broker_paper_twin.py 
+   scripts/break_invariance_depth.py 
+   scripts/break_t1_paper.py 
+   scripts/fetch_catalogues.py 
+   scripts/fetch_certified_holdings.py 
+   scripts/fetch_fundamentals.py 
+   scripts/fetch_us_listing_venues.py 
+   scripts/mc_cache_pair_write.py side
+   scripts/mc_capital_formulation_breaktest.py 
+   scripts/mc_cl246_screen_leg.py 
+   scripts/mc_cl40_attribution_breaktest.py 
+   scripts/mc_cl410_series_clock.py 
+   scripts/mc_cl415_sibling_identity.py 
+   scripts/mc_cl527_catalogue_admission.py 
+   scripts/mc_cl614_nr4_point.py 
+   scripts/mc_cl65_sesoi_v2.py 
+   scripts/mc_cl697_basket_r_legs.py 
+   scripts/mc_cl894_world_inputs.py side
+   scripts/mc_cl941_first_bar.py 
+   scripts/mc_cl955_turnover_basis.py 
+   scripts/mc_cost_corrections.py 
+   scripts/mc_data_need.py side
+   scripts/mc_f04_shape_map.py 
+   scripts/mc_f102_averaged_trading.py 
+   scripts/mc_f132_t2_reads_and_journal.py 
+   scripts/mc_f29_restated_caches.py side
+   scripts/mc_f57_proxy_fidelity.py 
+   scripts/mc_f67_martingale_ladder.py 
+   scripts/mc_f82_non_us_equity_cost.py 
+   scripts/mc_f93_fx_conversion.py 
+   scripts/mc_family_collinearity.py 
+   scripts/mc_fit_arms.py 
+   scripts/mc_portfolio_risk_thresholds.py 
+   scripts/mc_screen_core.py 
+   scripts/mc_splice_seam_repair.py 
+   scripts/measure_cl279_before_after.py 
+   scripts/measure_cl521_judge_late_fill.py 
+   scripts/measure_pilot_trade_unit.py 
+   scripts/restated_trials.py 
+   scripts/sim_envelope_campaign2.py 
+   scripts/t2_live_run.py 

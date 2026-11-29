@@ -1,0 +1,9 @@
+== KVUE.US {'gate': 204, 'infeasible window ex ante': 11, 'toll gate': 4, 'pilot': 1}
+== VELODROME-USD {'toll gate': 197, 'no data': 74, 'infeasible window ex ante': 27}
+== SHZHY.US {'gate': 184, 'toll gate': 18, 'infeasible window ex ante': 13, 'judged': 3, 'pilot': 2, 'holdout discipline': 2}
+== MULTI-USD {'gate': 1631, 'toll gate': 72, 'infeasible window ex ante': 23, 'judged': 6, 'pilot': 4}
+== LAYER-USD {'toll gate': 232, 'gate': 188, 'infeasible window ex ante': 55, 'pilot': 1}
+== JUNO-USD {'no data': 378, 'toll gate': 18, 'infeasible window ex ante': 14, 'gate': 12, 'pilot': 1}
+== AHCHY.US {'gate': 272, 'toll gate': 25, 'pilot': 10, 'infeasible window ex ante': 10, 'screen': 3, 'judged': 1}
+== ANPDY.US {'gate': 272, 'pilot': 16, 'infeasible window ex ante': 14, 'toll gate': 9, 'screen': 5, 'judged': 4}
+== NCLTY.US {'gate': 204, 'infeasible window ex ante': 23, 'toll gate': 14, 'pilot': 7, 'judged': 3, 'holdout discipline': 1}
