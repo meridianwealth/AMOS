@@ -113126,3 +113126,39 @@ FILES.
 - research/R-CL984-daily-field-alternation.md (sections 12-16), research/measure_cl984_field_restatement.py (new), research/measure_cl984_field_rules.py (new), scripts/mc_cl984_field_choice.py (new), in f91f312f through d660fa3d
 - research/R-CL979-fx-decision-stamp.md (new), research/measure_cl979_fx_stamp.py (new), scripts/mc_cl979_fx_stamp.py (new), in 641488ae through 652092b8
 - MILESTONE_LEDGER.md (this addendum)
+
+## Addendum 1441 — F243 / CL-910 BUILT as RULED, acts (a) and (b): section 18's registration record carries R-CL99-3's ruled level and count z, R-CL99-1's power of a one-hypothesis bar where the SESOI computes, and R-CL99-2's run stamp and family dating mark; P1.1's stale note corrected (session A7, worktree wt-A7, 2026-11-29)
+
+**The rulings built.** All five R-CL99 asks are ruled: R-CL99-3 (ledger 5ab8e3db), R-CL99-1 (983df431), R-CL99-5 (ce4b50bb, corrected 86c85ee2), R-CL99-2 (7ac0670a) and R-CL99-4 (10592b6b). Each was taken as written in `research/R-CL910-fresh-step4.md` section 7 (ask_readiness READY: pre-registration 57b7fb02, results 6e3edae2).
+
+**The gap (R3).** `adaptive_apex/research/registration_record.py` wrote `deflated_threshold` as a blocking null and `detection_power` as unknowable on every row. So `fully_populated` was false for ever, and section 18's *"not registered until all four are populated"* could never be met. No family's ruling date was data: it lived in comments and git. Nothing marked a family whose mechanism was ruled after its first trial. The row was dated by the cell's data date, not by a clock. The live store `data/trials/registration_record.jsonl` (evidence@670751202488:data/trials/registration_record.jsonl) held 24 rows on 2026-11-29, each `registered_on` None and each threshold UNKNOWABLE.
+
+**Act (a), 47735097 (R-CL99-4, 4d).** `config/protocol_reference.yaml`: P1.1's note *"hypothesis_registry.py is UNREACHED on the 2026-10-04 closure"* is struck and carries a dated note. The reach census of 2026-11-29 (`data/health/reach.json`, tree digest verified) reads both P1.1 modules REACHED. Reach is not PRESENT: the item stays UNEXERCISED. P6.3's note made the same stale claim and gets the same strike. Map only; no build in the act.
+
+**Act (b), 26f8b0b2.**
+* **R-CL99-3.** `deflated_threshold` is POPULATED with `hansen_spa.KC4_SIGNIFICANCE_LEVEL` (0.05), named as the RULED bar of the test R-KILL-1 names: `ruled` True, `applied` False, with the count at registration. Beside it, `count_implied_z` is FIX4 section 3.1's two-sided Bonferroni z at the nominal count (`detectability.two_sided_bonferroni_t`), named as the deflation that count implies. A count of 0 is read as one hypothesis and the row says so. Neither decides anything.
+* **R-CL99-1.** New `sesoi_block` goes through the shipped `sesoi.sesoi_record`, so the formula has one owner. Given its inputs, `detection_power` is POPULATED with the power to detect the ratified SESOI at ONE hypothesis. The row names it *"the power of a one-hypothesis bar"* and says it is NOT power after deflation (that is `k_eff_at_registration` and `count_implied_z`). No label at the programme's count is recorded (step 4's J3). Beside it: the SESOI, the detectable/SESOI ratio, years for 80% power and years short. Without the inputs the field stays UNKNOWABLE, PERMITS a claim, and names every missing input.
+* **R-CL99-2.** `adaptive_apex/research/family_mechanism.py` gains `RULED_ON` (2d): every family's first ruling commit and its committer date, derived from git, with a test that re-derives each from git. It also gains `DATING_TABLE` (2e), from `artifacts/cl910_options/step1_run1.json` (blob f929e6b3, measured 2026-11-20): 11 RECORDED_FIRST (5 ruled before the first trial by the wall clock, 6 untested when measured), 8 RECORDED_AFTER and 16 CANNOT_BE_DATED. `ex_post_mark` gives the mark with its evidence. CANNOT_BE_DATED is read as not recorded first and refuses nothing (2g). A family outside the table (mech-v9's `abnormal_rise_fx` and `abnormal_day_momentum`) reads CANNOT_BE_DATED with that reason. Each row carries `ex_post_mark` and `stamp`: the armed run record's own `stamp()` (`research/loop_record.py`), taken in `scripts/loop_background.py` `_registration_record`. It writes no journal row; unarmed, it is None and the row says so. `RECORD_VERSION` 2.
+
+**What it does that the checks do not require.** Every ruled family has a mark with its evidence and its stated limit: both clocks are self-recorded, and no third party attests either. A family the table cannot date is named, not guessed. The SESOI block states the years the window falls short, which plans evidence and decides nothing.
+
+**Measured on this tree.** `RULED_ON`: 37 families resolve to 9 commits (35 in the table plus mech-v9's two). The table's 35 marks reproduce the artifact's verdicts one for one (a test).
+
+**Tests.**
+* `tests/test_cl910_ex_post_mark.py` (new, 18): all 18 RED against HEAD's code, run on an archive export (the git re-derivation node also lacks history there); 18 passed with the build.
+* `tests/test_cl99_registration_record.py`: 31 -> 35 collected. `test_the_two_nulls_are_opposite_kinds` was REPLACED by name with `test_the_power_null_permits_a_claim`, plus 4 new.
+* The two files: 53 collected, 53 passed.
+* Act (a)'s lens tests: 160 collected, 160 passed.
+* Focused (107 files, test-select-4): 1,948 collected, 1,947 passed, 1 skipped.
+* Live lane: 42 collected, 42 passed (sealed snapshot d926539fb44c).
+
+RULINGS: none new. Two PROVISIONALS, routed to amos-assistant with this hand-off (S10):
+(1) **The record's `label` is read from the one-hypothesis power** (`label_basis` says so). R-CL99-1 drops the programme-count label and names no replacement. The alternative is UNMEASURED always.
+(2) **The creation seam supplies no SESOI inputs.** The framework sizes a venue's BOOK (`testing/capital_framework.size_book`, ERC over its members) and a creation batch belongs to none. So no deployed size exists, the SESOI never computes at creation, and the row names that input as missing. Options: a one-member book (anti-conservative: the whole vol budget, so a low cost in bps), the book plus the candidate, or leave it named. Not chosen here.
+LEFTOVERS:
+- act (c): re-point P1.1 and P1.2 at the registration record and the dating mark, each with a planted exercise (a harness receipt), each its own act `CL-910`
+- a creation batch's deployed size, without which the SESOI cannot compute at creation `LIMIT — provisional (2), routed to amos-assistant`
+- a family ruled after the dating table of 2026-11-20 reads CANNOT_BE_DATED until the table is re-measured `LIMIT — stated in family_mechanism.ex_post_mark`
+- the gate at the step out of forward testing (R-CL99-5) is undesigned `LIMIT — returns to Hussain with its own evidence`
+- trade profiles are missing for 19 ruled families, so the SESOI cannot compute for them even with a size `LIMIT — engineering, named in research/R-CL910-section18-registration.md section 20`
+FILES. `config/protocol_reference.yaml` (47735097). `adaptive_apex/research/registration_record.py`, `adaptive_apex/research/family_mechanism.py`, `scripts/loop_background.py`, `tests/test_cl910_ex_post_mark.py`, `tests/test_cl99_registration_record.py` (26f8b0b2). `MILESTONE_LEDGER.md` (this addendum).
