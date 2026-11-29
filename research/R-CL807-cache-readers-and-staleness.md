@@ -556,3 +556,27 @@ every twin GREEN on both seeds (P2: O2 raises 67 false alarms on 4,238 healthy f
 **Trials counted (the method's "uncounted trials").** This is the second registered run on L06.c, and
 both are RED. Each RED came from the population, never from a line, and no bar has moved. A third run is
 pre-registered below, with this count carried in it, so that a GREEN cannot be read as the first try.
+
+## 15. Step 4 — the third pre-registration (committed alone, before its gate)
+
+**The third registered run on this question. The first two (sections 12 and 14) are RED and stay in the
+record.** One correction, and nothing else.
+
+**Correction 4: score a record only on the file it could have read.** A record enters the census only when
+its matched sidecar's `fetched_on` is ON OR BEFORE its own judging day J_r. Then the file on disk is one
+the loop could have read at J_r. A record whose sidecar was refetched after J_r is COUNTED (with the
+step-1 keys among them named) and not judged. I1's step-1 condition applies to those of the 16 that enter
+the census. The ones excluded are listed, never counted as caught or missed.
+
+Everything else is section 13's (87314e39), and through it section 11's (cb700c59), unchanged: arms, J_r,
+I1-I4 and their bars, the adjudication rule, plants and twins (drawn from the scored population), seeds,
+and the VOID conditions. The floor of 4,000 judged is kept. If correction 4 leaves fewer than 4,000, the run
+is VOID, and that is the result.
+
+**Gate:** a NEW script, `scripts/mc_cl807_staleness_sessions_v3.py`, committed ALONE after this section and
+before any scored run. Its record goes under `artifacts/mc_cl807_staleness_sessions_v3/`.
+
+**Pre-stated readings:** section 13's. In addition, **if this run is RED or VOID for a population reason
+again, no fourth run follows.** The ask goes to Hussain with all three runs and the step-3 fallback (SHADOW
+at the judging day) as the recommendation, because a question that three registered runs cannot settle on
+our stores is not settled by a fourth.
