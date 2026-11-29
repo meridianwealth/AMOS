@@ -1,0 +1,20 @@
+{
+ "blob": "c3c2990a296cf7770ce80e9dbb698c0d69b451af",
+ "gate": "scripts/mc_cl972_first_print_leg_r2.py",
+ "lag_days": 7,
+ "prereg": "38bd5f90 amended acf15c67",
+ "r24": "dict literal, see R24",
+ "seed": 9721,
+ "tally": {
+  "P1_backfilled_never_first_print": 20,
+  "P2_lost_and_unknown": 20,
+  "P3_kept_and_byte_exact": 20,
+  "P4_as_of_equals_today": 20,
+  "P5_flip_all_restated": 20,
+  "T1_window_all_first_print": 20,
+  "T2_same_republish_stays_first_print": 20,
+  "T3_rebuild_unrestated_equals_published": 20
+ },
+ "verdict": "GREEN",
+ "worlds": 20
+}

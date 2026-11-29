@@ -4,8 +4,6 @@ Session A1, worktree wt-A1, cluster F199-PIT-REPLAY-PROOFS, row CL-972 (K05/evid
 2026-11-29. The route, the first measurement and the finding are in
 `research/R-F199-pit-replay-proofs.md` Part 7 (commit 17c86e30); this note carries the four steps.
 
-**Four-step: step 3 of 4**
-
 **The ruling the ask is about.** Ledger note 905f4bc5, decision 3, taken as recommended (*"yes for
 items 12"*): *"A strict as-of leg for the PIT replay. Recommend yes, record-only. The replay is live
 (67 rows) but reads today's series, so the verdict-change share cannot be measured. (S1-2)"*. The
@@ -300,3 +298,47 @@ before this amendment and read GREEN 20 of 20 on every clause. Those runs are di
 are not the scored runs. Its records (`artifacts/mc_cl972_first_print_leg/`) are left uncommitted.
 
 **Simulation leg:** scripts/mc_cl972_first_print_leg_r2.py
+
+## 5. Step 4 results against the pre-registration at 38bd5f90, as amended at acf15c67 (2026-11-29, session A1)
+
+The gate `scripts/mc_cl972_first_print_leg_r2.py` was committed alone at eec8d357, after the
+amended pre-registration acf15c67 and before any scored run. Its blob
+`c3c2990a296cf7770ce80e9dbb698c0d69b451af` was the same before and after both runs. Records:
+`artifacts/mc_cl972_first_print_leg_r2/seed9721.json` and `seed20261129.json`. The superseded gate
+ad3448dd read the same 20 of 20 on every clause in its disclosed, unscored runs.
+
+**GREEN on both seeds: every clause held in 20 of 20 worlds.**
+
+| Clause | seed 9721 | seed 20261129 |
+|---|---|---|
+| P1 backfilled bars: all SEEN_LATE, none FIRST_PRINT (the run-1 defect caught) | 20/20 | 20/20 |
+| P2 correction, nothing kept: RESTATED_LOST, as-of figure UNKNOWN (no number) | 20/20 | 20/20 |
+| P3 correction, kept: RESTATED_KEPT, rebuilt body byte-exact to the replaced one | 20/20 | 20/20 |
+| P4 never restated: as-of figure equal to today's | 20/20 | 20/20 |
+| P5 field flip: every bar restated (KEPT on, LOST off), none FIRST_PRINT | 20/20 | 20/20 |
+| T1 full span then daily: window all FIRST_PRINT | 20/20 | 20/20 |
+| T2 identical republish: stays FIRST_PRINT | 20/20 | 20/20 |
+| T3 rebuild of an unrestated file equals what was published | 20/20 | 20/20 |
+
+**Stated against the pre-registration.**
+- The "as-of figure" is the window's summed log return on the rebuilt body, a stand-in for the
+  replayed paper figure. The pre-registration did not name the engine. It tests that the rebuilt
+  series is the one replayed. The paper engine's own run on it is the build's to prove.
+- The rebuild needed a rule `kept_blocks` does not state: walking back, each later row's span is
+  truncated to its own `old_first`..`old_last` before its kept years are put back. Without it, a
+  restating publish that also EXTENDED the file (P3 adds a bar) would carry the new bar into the
+  old vintage. The build carries this rule, and P3 pins it.
+- Not run: the run-1 classifier against P1. That it reads backfilled bars as first prints is
+  established on the live stores (section 1, the VIPS.US rows), not by this gate.
+
+**Agreement:** the code (the estate's own `fingerprint` and `kept_blocks`, driven as
+`_record_vintage` drives them) and this gate agree that (a′) can be built honestly. It never
+reads a restated, backfilled or flipped bar as a first print, and it rebuilds a kept vintage
+exactly. The research (S3: the vendor keeps no vintages; S1, S2: whether vintage matters depends
+on the method) agrees that dated snapshots are the only route. **They disagree with the vault on
+one point:** decision 3 expected the share to become measurable, and on our stores it becomes
+measurable only for daily and OHLCV bars published after `kept_blocks` reaches the running
+release. That correction is what this ask carries.
+
+**The recommendation is unchanged: (a′), record-only**, with decision 3's expectation corrected as
+step 3 states, under every outcome of R-CL984-1.
