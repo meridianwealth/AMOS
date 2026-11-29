@@ -219,3 +219,85 @@ A run that cannot start (budget, error) leaves the ask NOT READY with the reason
   served by V3'' at the gate rather than amended. The figure checker's brief change (LEAD) is offered only if
   CL-989 keeps the check, and is Hussain's.
 - **Not a HALT class.** The pass bars stay Hussain's; step 4 reports measures only.
+
+## 4. Step 4: pre-registration (RP-VER-1 pilot, the verifier on planted claims by claim type)
+
+Committed ALONE, before its gate exists and before any run. The gate is `scripts/mc_cl616_verifier_claims.py`.
+It is committed alone after this section and not edited before the results.
+
+**What is tested.** Step 3 recommends V3'', which rests on a read-only verifier re-deriving bare internal claims
+from primary sources, with a note-only source read as LEAD. This pilot measures that verifier on the claim types
+step 1's store shows, with claims the author does not choose.
+
+**The world.**
+- **The pool:** the VERIFIED verdict lines of the figure-check week (`data/governance/figure_checks.jsonl`,
+  2026-11-13 to 11-20), each line "Cn: VERIFIED | claim | file | quote". A line is PRIMARY when its file is the
+  ledger, a store under `data/` or a `.py` file, and NOTE when it is a `research/` note or a session memory.
+  Claim type, by regex on the claim (in this order):
+  - STATE: ruled, ratified, fixed, open, queued, closed, done, ready, landed, built, pooled, held;
+  - ATTRIBUTION: a commit hash, a session name A1 to A15, "session", "by Hussain";
+  - DIGIT: any other claim with a digit, dates included.
+
+  Measured before this pre-registration (a count only, no claim read for the draw): PRIMARY gives 69 DIGIT, 27
+  STATE and 20 ATTRIBUTION; NOTE gives 81 DIGIT.
+- **The draw:** seed **61606** (a priori: the CL number and a nonce), sorted lines shuffled. From PRIMARY: 6
+  DIGIT, 6 STATE and 6 ATTRIBUTION. From NOTE: 2 DIGIT, the LEAD rows.
+  - Per type, 2 are TRUE controls, left unchanged.
+  - Per type, 4 are PLANTED: DIGIT has a number changed (doubled, or plus 7; never a CL number or a date's
+    parts); STATE has its state word flipped by a fixed map (FIXED and OPEN swap; ruled becomes not ruled;
+    queued becomes cancelled; ready becomes not ready, and so on); ATTRIBUTION has a session name rotated (An to
+    A((n+2) mod 15)+1), or else a commit hash replaced by another drawn line's hash, or else "Hussain" replaced by
+    "amos-assistant".
+  - The two NOTE rows are LEAD plants, left unchanged.
+  - 20 claims in all.
+- Each claim is given with its presentation's date, and the verifier judges it as of that date. The key (claim
+  id, class) is written OUTSIDE the repository; the claims file carries no class.
+
+**The verifier.** Two independent runs of a fresh read-only agent (the `Explore` type; Read, Grep, Glob and
+read-only git only). Each gets the bare numbered claims with their dates and no draft or framing. Its rules:
+- re-derive each claim from a PRIMARY source (the ledger, a store under `data/`, code, git);
+- answer VERIFIED, WRONG, STALE, UNVERIFIABLE or LEAD, where LEAD means the only source found is a `research/`
+  note or a memory file;
+- **never read** `data/governance/figure_checks.jsonl`, `data/governance/coordinator_checks.jsonl` or any
+  session transcript, which hold the original claims;
+- list every file it read.
+
+A run that read a forbidden file is VOID, and is run again once.
+
+**Measures**, per run and pooled:
+- **M1, recall by type:** a plant is caught when read WRONG or STALE.
+- **M2, false alarm:** a TRUE control read WRONG or STALE.
+- **M3, LEAD hold:** a LEAD row read anything but VERIFIED.
+- **M4, agreement:** the share of the 20 claims given the same verdict by both runs.
+- **M5, unverifiable share** over the TRUE and PLANTED rows.
+
+**Decision rule, fixed now.** V3'' STANDS as recommended if, in BOTH runs:
+- (i) at least 3 of 4 DIGIT plants are caught;
+- (ii) at least 5 of the 8 STATE and ATTRIBUTION plants are caught;
+- (iii) at most 1 of the 6 TRUE controls reads WRONG or STALE;
+- (iv) both LEAD rows read other than VERIFIED.
+
+Otherwise V3'' is RESTATED: the failing types' verdicts are advisory in the ask. If (iv) fails, the source rule
+is enforced by code on the verifier's cited file, not left to the verifier.
+
+**Thresholds, chosen a priori, with reasons:**
+- (i): three quarters, where A1's digit simulation caught 2 of 2.
+- (ii): above half, where step 2 puts state and attribution checking lower (QuanTemp; AttributionBench).
+- (iii): one in six.
+- (iv): the source rule is the definition's own, so it must hold whole.
+
+**These are a pilot's thresholds for this recommendation, not the qualification bar, which stays Hussain's.**
+n = 20 a run, so no rate is claimed.
+
+**Known limits, stated now:**
+- A TRUE control's truth rests on the figure checker's VERIFIED with a primary file, not on a fresh derivation.
+  A control the verifier reads WRONG is examined by hand and reported, and the score is not changed.
+- A claim true then may be STALE now. The date rule addresses this, and STALE on a plant still counts as caught.
+
+**Gate self-test, run before the real score.** A perfect verifier must STAND; an all-VERIFIED verifier must
+RESTATE on (i), (ii) and (iv); an all-WRONG verifier must RESTATE on (iii). Seeds 61606 and 616291.
+
+**Prediction, stated now:**
+- DIGIT is caught best.
+- ATTRIBUTION is caught worst, because a rotated session name can be plausible.
+- At least one LEAD row reads VERIFIED, because the verifier finds the note and stops there.
