@@ -201,3 +201,69 @@ Wikipedia (C, not leaned on).
   concerns benchmarking, not the decision price. Sources 1 and 2 make the decision price the value
   the decision used. (o3) would make it a price the signal never saw. Broken as a DECISION price.
   Kept as a candidate second benchmark only if Hussain wants one.
+
+## 5. Step 3 — the recommendation, from steps 1 and 2, before any pre-registration (2026-11-29, session A11)
+
+**Recommendation: (o1r).** For a `.FOREX` daily row, T2 records the decision price it read (unchanged)
+with the time that price is FROM, read from the symbol's own measured clock:
+- `series_clock.reading_for(symbol)`, the period covering the row's date: `OFFSET` with lag −1 →
+  the price is from 00:00 UTC of D; `ALIGNED` with lag 0 → from 17:00 New York of D (the ruled FX
+  day, `fx_day.day_end_utc`).
+- `MIXED`, `UNMEASURED` or any other verdict → the record says UNMEASURED, and the delay reader
+  counts the order as decision-to-fill only. That is what it already does where no bar is cached
+  (`_decision_bar`'s *"the delay reader counts the order as decision-to-fill only"*).
+- The ADMISSION rule does not change: a row is still taken only once the completeness calendar
+  closes it (provisional R-F14-1).
+
+**Why, from the steps:**
+1. Sources 1 and 2 define the decision price as the price at which the decision was actually made.
+   (o1r) keeps that price and records its true instant. (o3) would put a price the signal never saw
+   in its place (step 2).
+2. The clock is per symbol: 35 pairs at 00:00 UTC, 74 at the 17:00 NY close, 43 unclear (step 1
+   continued). Any constant, whether (o0), (o1c) or (o2), is wrong on one class, and (o1r) is the
+   only option that is not.
+3. The reading exists, is cheap (0.25-0.39 s, memoised) and agrees with the hour scan (step 2).
+4. Where the clock is not known it says so (clause (c)), rather than stamping a guess.
+
+**What it does NOT do:** it does not move the admission time, which is the forward stage's
+completeness rule. It does not change any signal or any price. It does not touch the FX day, ruled
+in addendum 768. It does not decide whether a 17:00 NY benchmark should ALSO be recorded beside
+the decision price (o3 as a second benchmark). That stays open for Hussain, with no recommendation.
+
+**What goes to Hussain (R-CL979-1, once step 4 reads):** (o1r) on the live path, `scripts/t2_live_run.py`
+`_decision_bar`, with the journal row gaining the price's own time and the clock verdict it came
+from. On a yes, engineering: the change in `_decision_bar`, `execution_delay` reading the new field,
+and a test planting an OFFSET pair and an ALIGNED pair.
+
+### The criteria step 4 will apply, fixed now (pooling fixed: PER CELL; a cell is one world kind × seed)
+
+Worlds are planted FX pairs: an hourly price path, and a daily row built from it on a planted
+clock. The gate reads each world's clock with the real `series_clock.read_clock`, its anchor being
+`intraday_anchor` over the planted hourly bars, so reading errors are in the test, not assumed
+away. Kinds: OFFSET (row D = the price at 00:00 UTC of D); ALIGNED (row D = the price at 17:00 New
+York of D); SWITCH (OFFSET for the first half of history, ALIGNED after, CL-410's history shape);
+MIXED (each day's row drawn from either clock with probability one half). The "error" of a stamp
+is |the recorded time − the planted time of the price|.
+
+- **F1 (accuracy).** In OFFSET, ALIGNED and SWITCH cells (SWITCH without the quarter that holds the
+  switch), (o1r)'s stamped days have mean error ≤ 1 hour, and at most 1% of stamped days carry an
+  error over 1 hour.
+- **F2 (honesty).** In MIXED cells, at most 5% of days carry a STATED stamp with an error over 1
+  hour. The rest are correct or UNMEASURED.
+- **F3 (coverage).** In OFFSET and ALIGNED cells, (o1r) states a stamp on at least 90% of days, so
+  it is not passing by saying UNMEASURED everywhere.
+- **F4 (admission).** On every day of every cell, (o1r) admits no row earlier than the completeness
+  calendar's close: zero violations.
+
+**Plants (must FAIL their criterion):** (o0), the 17:00 NY stamp everywhere, fails F1 in OFFSET
+cells. (o1c), 00:00 UTC everywhere, fails F1 in ALIGNED cells. **Twin (must PASS):** in ALIGNED
+cells (o0) passes F1, since the current stamp is right on that class. **Decision rule:** (o1r) is
+recommended as stated if F1-F4 hold in every cell on every seed and the plants and twin behave as
+stated. If F2 fails, (o1r) goes with its misreading rate stated and no recommendation. If F1 or
+F3 fails, it is withdrawn. A plant or twin that does not behave as stated is reported as a defect
+of the gate.
+
+**Provenance (R1), all CHOSEN A PRIORI:** 1 hour is the anchor's own resolution (the 1h bar), so a
+stamp cannot be judged finer. 1% wrong stamps is about one wrong decision record in a hundred.
+5% for MIXED is looser, because a mixed clock is the case the reading exists to refuse. 90%
+coverage keeps (o1r) from passing F1 by refusing to stamp. F4's zero is a rule, not a rate.
