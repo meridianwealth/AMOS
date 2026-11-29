@@ -3273,6 +3273,9 @@ CL_DISPOSITION: dict = {
     "963": FOLDED_DONE,
     "966": FOLDED_DONE,
     "967": FOLDED_DONE,
+    # F21 (2026-11-29, A5): CL-981 every scripts/*.py with a non-ASCII output path sets UTF-8 standard streams
+    # first in main(), in CL-853's form (251 scripts, 9c06f151). Ledger addendum 1444; vault e011d435
+    "981": FOLDED_DONE,
 }
 
 
