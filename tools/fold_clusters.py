@@ -1108,7 +1108,7 @@ CLUSTERS = (
     Cluster(
         key="F72-FILL-CAPTURE-UNSCHEDULED",
         mechanism="the venue fill capture (`scripts/capture_venue_telemetry.py`) has no scheduled runner, so every reader of the captured fills (the book ladder in `adaptive_apex/testing/venue_book.py`) reads UNMEASURED",
-        rows=("227", "530", "798", "904"),
+        rows=("227", "530", "798", "904", "992"),
         founded_on=("227",),
         files=("scripts/capture_venue_telemetry.py", "adaptive_apex/testing/venue_book.py"),
         tier=2,
@@ -2911,6 +2911,7 @@ CARRIES: dict = {
     "815": ("CR-DATA-GATE",),                 # station 1 (3)
     "816": ("CR-DATA-ACTS",),                 # L58 (i)-(iii) (class K00:design)
     "824": ("HC-GOV-INTERVAL",),          # I52: governance_interval receipt grades X24 as unratified (A5, 2026-11-17)
+    "992": ("M14-E24",),                  # Z02: carried again after CL-798 FIXED, live fills never reach the execution record (A12, 2026-11-29, CL-961)
 }
 
 

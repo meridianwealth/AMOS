@@ -2645,6 +2645,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-423's re-open-on-first-TIMEOUT rule has no mechanism; budgeted gates
     # time out unowned
     "CL-990": "K05",
+    # live fills measured against their quote in memory never reach the
+    # execution record E2-4 reads
+    "CL-992": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
