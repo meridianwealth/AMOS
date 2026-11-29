@@ -113162,3 +113162,44 @@ LEFTOVERS:
 - the gate at the step out of forward testing (R-CL99-5) is undesigned `LIMIT — returns to Hussain with its own evidence`
 - trade profiles are missing for 19 ruled families, so the SESOI cannot compute for them even with a size `LIMIT — engineering, named in research/R-CL910-section18-registration.md section 20`
 FILES. `config/protocol_reference.yaml` (47735097). `adaptive_apex/research/registration_record.py`, `adaptive_apex/research/family_mechanism.py`, `scripts/loop_background.py`, `tests/test_cl910_ex_post_mark.py`, `tests/test_cl99_registration_record.py` (26f8b0b2). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1442 — F149 / CL-616 roles 4 and 6: the four steps run fresh for the open decisions, both READY and asked (R-CL616-4, R-CL616-6), role 5's fact question asked (R-CL616-5), D2-g BUILT PROVISIONALLY, and CL-989 logged (session A10, worktree wt-A10, 2026-11-29)
+
+Session A10, hand F149-AGENT-ROLE-REGISTRY. Hussain's direction 0766b79b: ruling-held work is not pooled; it runs the four steps and is built provisionally, except where it touches Sharia, live money or ARCH-06. CL-616 stays OPEN on rulings (addendum 1358). A1's notes for roles 4, 5 and 6 read NOT READY under `tools/ask_readiness.py`: they had no step or results headings, and a late rename cannot cure the order (CL-922). So the steps were run fresh, one commit each.
+
+**Role 4, the research leg, decisions 2 to 4.** `research/R-CL616-4-research-leg-four-steps.md`: step 1 af954384, step 2 ea6becb5, step 3 136c48f1, pre-registration 8b0a14fc, gate `scripts/mc_cl616_refetch_checker.py` 88e1323c (committed alone), results c52f8295. READY.
+- Step 1 broke every duty option on the record. The coordinator's existing presentation duty, "run the figure checker on the draft", left no trace on 33 of 33 rulings dated 2026-11-17 to 11-29, and it ran only while a hook ran it. A hook on the presentation sees no URL: 0 of 49 drafts carry one.
+- Recommended: **D2-g**, an obligation of `ask_readiness` written by a checker's own run. **D3:** `in_session`, only through the placed `research-leg.md` (123 spawns by name, against about 9 general-purpose research spawns, none after its placement day). **D4:** qualify the checker first (RP-RFC-1), then RP-RES-1.
+- Pilot (pre-registered): two web-fetch checker runs on 20 rows with 10 planted defects. Every plant was caught in both runs. False alarms were 0 of 10 and 1 of 10, and the one was a real slip in A10's own row. **STANDS.**
+
+**Role 6, the verifier, decisions 1, 3 and 4.** `research/R-CL616-6-verifier-four-steps.md`: step 1 f19b5589, step 2 8a61285c, step 3 44f6bf6f, pre-registration 22b7c905, gate `scripts/mc_cl616_verifier_claims.py` 3b2d3887 (alone), results 11e1b99f. READY.
+- Step 1: 42% of the figure-check week's VERIFIED verdicts rested on the author's own note.
+- Recommended: **V3''**, the verifier as an `ask_readiness` obligation, with a tool-made claim list and bare claims re-derived from primary sources.
+- Pilot (pre-registered): 12 of 12 and 11 of 12 plants caught across digit, state and attribution. **RESTATED on one criterion:** a LEAD plant was also in the ledger. As pre-registered, the source rule moves into code on the verifier's cited file, and the claim extraction carries each pronoun's referent.
+
+**Role 5, the ask bot.** Decision 1 is a fact only Hussain has: does he reach the estate from his phone through amos-assistant? Asked as R-CL616-5, with no recommendation. Re-measured: the last real ask was 2026-10-08.
+
+**D2-g BUILT PROVISIONALLY at 4d8a87ee.**
+- The claim was taken with `--provisional` on the role 4 note.
+- `adaptive_apex/governance/refetch_record.py` keys each external source row of a note's newest step 2 by its own text. Its record sits beside the note (`refetch_record.record_path`).
+- A missing record, a row with no verdict for its current text, or a PARTIAL, ABSENT or MISATTRIBUTED verdict holds the ask. UNFETCHABLE and SUMMARY-ONLY rows are listed, never held.
+- `ask_readiness.judge` reads this as R1 for notes first committed on or after `OBLIGATION_FROM` (2026-11-30, a priori, so no note in flight turns NOT READY).
+- `tools/refetch_check.py` runs one headless web-only `claude -p` and writes the record through a guarded writer.
+- The checker is not an `agent_roles.py` entry; entering it is part of the ruling.
+- **No live run was made: a spend is Hussain's.**
+
+**CL-989 logged** through the door (vault 874ce50c, K07): the figure-check week ended 2026-11-20 with no keep-or-drop put to Hussain. The repo door lines are held by amos-assistant for a new pooled cluster, because joining F149 would block F149's claims.
+
+Tests:
+- `tests/test_cl616_refetch_obligation.py`: 11 collected, 11 passed. On HEAD the plant failed (8 failed, 2 passed).
+- Focused: 47 collected, 47 passed.
+- Adjacent: `tests/test_f247_claim_route.py`, 23 collected, 23 passed.
+
+RULINGS: none taken. Asked through amos-assistant: R-CL616-4 (D2, D3, D4), R-CL616-6 (D1, D3, D4), R-CL616-5 (role 5 decision 1, his fact), and CL-989 (keep or drop the figure check). PROVISIONAL: D2-g is built as R-CL616-4 recommends, and is withdrawn or changed by his ruling.
+
+FILES. `adaptive_apex/governance/refetch_record.py` (new), `adaptive_apex/governance/ask_readiness.py`, `tools/refetch_check.py` (new), `tests/test_cl616_refetch_obligation.py` (new), `scripts/mc_cl616_refetch_checker.py` (new), `scripts/mc_cl616_verifier_claims.py` (new), `research/R-CL616-4-research-leg-four-steps.md`, `research/R-CL616-6-verifier-four-steps.md`, `research/R-CL616-4-gate/rfc_pilot_88e1323c.json`, `research/R-CL616-6-gate/ver_pilot_3b2d3887.json`, and this addendum.
+
+LEFTOVERS: V3'' for role 6 is not built and waits for D2-g to settle and for a claim `RULING CL-616`
+LEFTOVERS: the re-fetch checker's agent role entry in agent_roles is part of the ruling R-CL616-4 `RULING CL-616`
+LEFTOVERS: the first live refetch_check run is a spend and waits on Hussain's word `RULING CL-616`
+LEFTOVERS: CL-616 stays open on role 4 D2 to D4, role 5 decision 1 and role 6 D1, D3 and D4 `RULING CL-616`
