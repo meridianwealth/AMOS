@@ -364,3 +364,58 @@ Step 4 pre-registers each of the following, with its R1 basis, before any code:
   more than alpha; a shared-pool control shows the depletion the split
   removes; greedy shows the monoculture PP avoids; a true 2x lift is caught at
   about 0.78.
+
+
+## 4. Step 4 — pre-registration
+
+Committed BEFORE the gate script `scripts/mc_cl975_queue_ab.py` exists. Every
+number the gate uses is here, each with its basis (R1) and, for each criterion,
+what a miss means (materiality).
+
+**What the gate tests:** whether the recommended design, (i) CM-B with
+probability-proportional selection and (ii) H1 read once by the exact
+conditional test, behaves as step 3 claims, on a simulated arm that copies the
+measured shape. It does **not** test whether the stage head has skill on the
+live loop. The live A/B measures that.
+
+### The simulated arm (one arm per world)
+
+| Figure | Value | Basis |
+|---|---|---|
+| Instruments | 100 | a priori, inside the measured range of 17 to 481 instruments per arm (step 1 S2), near its median for the intraday arms |
+| Families | 13 | derived from data: the modal family count at the newest fit (step 1 S2) |
+| Half cap per pass | 28 | derived from data: step 1 S2's half cap for the 57-cell arms |
+| Re-ask floor | 21 passes | `reask_min_new_bars` (21) at one pass per bar, an a priori mapping |
+| Passes per world | 5,234 | the H1 horizon, 146,552 looks per arm (step 3), divided by 28 |
+| Pool pass rate | 1.61e-4 per look | derived from data: step 1 S4 |
+| True family rates | r_f = rate × w_f / mean(w), w_f ~ lognormal(0, 1) | a priori. The measured judged rate spans 0.9% to 21% across quintiles (station-3 M1), about 23x; a sd of 1 spreads 13 draws over a similar range |
+| Skilled head | p_f = w_f × exp(N(0, 0.5)) | a priori noise; the head ranks rates imperfectly |
+| No-skill head | p_f = exp(N(0, 1)), independent of w | the null |
+| Present (control) order | a fixed random permutation of the arm's cells, walked FIFO past done cells | a priori stand-in for the composed order |
+| Worlds per condition | 400 | a priori; the Monte-Carlo standard error on a 0.05 rate is 0.011 |
+| Seeds | fixed 9751 and 97512; fresh 202611299, run once after the fixed seeds pass | a priori |
+
+**Passes** are drawn per family per pass as Binomial(cells run, r_f). The
+depletion and monoculture criteria read **expected** passes (the sum of r over
+cells run), so sampling noise does not decide them.
+
+### The criteria (every fixed seed must meet every one)
+
+| # | Criterion | Threshold | What a miss means |
+|---|---|---|---|
+| C1 | No-skill head, split design: the exact conditional test's two-sided rejection rate at alpha 0.05 over 400 worlds | at most 0.072 (0.05 + 2 standard errors) | the readout's type I error is inflated beyond Monte-Carlo error: H1 cannot be trusted |
+| C2 (plant RED) | Skilled head, shared pool (switchback over pairs of passes, one done-set): the control passes' expected rate per look, divided by a control-only world's on the same seed | at most 0.95 | the plant fails to show depletion: the gate cannot see the interference, so it is unsound |
+| C2 (GREEN) | Skilled head, split design: the control half's expected rate per look, divided by a control-only half-world's on the same seed | between 0.98 and 1.02 | the split does not block the interaction, and CM-B's reason for being falls |
+| C3 (plant RED) | Skilled head, greedy treatment: mean families with at least one cell per pass | at most 2.0 | the plant fails to show monoculture: the gate is unsound |
+| C3 (GREEN) | Skilled head, PP treatment: mean families with at least one cell per pass | at least 3.0 | PP does not avoid monoculture, and the step-3 reason for choosing it falls |
+| C4 | Poisson worlds, true lift 2.0, 146,552 looks per arm, rate 1.61e-4: rejection rate | 0.777 ± 0.05 (step 3's analytic figure) | the gate's test code disagrees with its own analytic power: the gate is unsound |
+| C5 | Skilled head, split design: PP's expected rate per look above the control half's, in this share of worlds | at least 0.95 | even with a skilled head, PP does not reliably raise the expected pass rate: the mechanism does not do what it is for |
+
+**If any criterion misses on a fixed seed, the recommendation is withdrawn**
+and the results section says which and why. Nothing here is changed after the
+gate runs (R3). Where a criterion seems wrong, that goes in a new note.
+
+**Limits declared now:** the tier split is not modelled (one tier per arm);
+the head is not refitted inside a world (Perdomo et al.'s feedback is not
+simulated); the 38% dilution is not modelled (one arm with 13 families);
+instruments are exchangeable within a family.
