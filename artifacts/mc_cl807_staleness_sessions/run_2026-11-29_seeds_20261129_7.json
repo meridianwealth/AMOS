@@ -1,0 +1,2924 @@
+{
+ "R24": {
+  "red": [
+   "--plant-never-refetched: 50 drawn sidecars with fetched_on = J - 40 days and last = that day; I5 ('a never-refetched cache is refused') evaluated on O4 must FAIL, while O5 refuses every copy.",
+   "--plant-day-line: the evaluated arm swapped for O2 (an intraday line of 3 calendar days) on the healthy population at J; its false-alarm count on healthy files must be above zero.",
+   "--plant-dead-tail: 50 drawn sidecars with last = J - 20 days and fetched_on = J; I6 ('a dead tail is refused') evaluated on O1 must FAIL, while O5 refuses every copy."
+  ],
+  "green": [
+   "each plant's twin: the same drawn sidecars with fetched_on = J and last = J - 1 day, refused by no arm; P2's twin: the same healthy files under O5, 0 refusals.",
+   "the clean census: I1-I4 PASS on the live record."
+  ],
+  "same_path": "plant and twin are the same real sidecar dicts, copied in memory with only last and fetched_on changed, read by the same shipped readers (freshness.assess, data_defects.staleness, sentinel._age_days) at the same judging day J.",
+  "seeds": {
+   "fixed": [
+    20261129,
+    7
+   ],
+   "fresh": "--seed (the run day)"
+  }
+ },
+ "prereg": "cb700c59",
+ "summary": {
+  "J": "2026-11-29",
+  "judged": 4534,
+  "no_sidecar": 1,
+  "unregistered_venue": 156,
+  "o1_refused": 280,
+  "o4_refused": 296,
+  "o5_refused": 848,
+  "o5_new": 568,
+  "i1_o1_missed": [],
+  "i1_16_missed": [],
+  "step1_16_in_record": [
+   "AHCHY.US@15m",
+   "ANPDY.US@15m",
+   "JUNO-USD.CC@1d",
+   "KVUE.US@15m",
+   "KVUE.US@1d",
+   "KVUE.US@1h",
+   "KVUE.US@4h",
+   "KVUE.US@8h",
+   "LAYER-USD.CC@1d",
+   "MULTI-USD.CC@1d",
+   "NCLTY.US@15m",
+   "SHZHY.US@15m",
+   "VELODROME-USD.CC@15m",
+   "VELODROME-USD.CC@1h",
+   "VELODROME-USD.CC@4h",
+   "VELODROME-USD.CC@8h"
+  ],
+  "adjudication": {
+   "1INCH-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:30"
+   ],
+   "1INCH-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "1INCH-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "1INCH-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "A-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:30"
+   ],
+   "A-USD.CC@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "A-USD.CC@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "A-USD.CC@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "ACT-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:30"
+   ],
+   "ACT-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "ACT-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "ACT-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "ADA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 01:15"
+   ],
+   "AHCHY.US@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-25 21:00 after 2026-11-24 17:45"
+   ],
+   "AI-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:30"
+   ],
+   "AI-USD.CC@1h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "AI-USD.CC@4h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "AI-USD.CC@8h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "ALGO-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 02:00"
+   ],
+   "ALICE-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:45"
+   ],
+   "ALICE-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "ALICE-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "ALICE-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "ALT-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:45"
+   ],
+   "ALT-USD.CC@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "ALT-USD.CC@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "ALT-USD.CC@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "ANKR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:45"
+   ],
+   "ANKR-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "ANKR-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "ANKR-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "ANPDY.US@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 15:30 after 2026-11-24 18:20"
+   ],
+   "APE-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:45"
+   ],
+   "APE-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "APE-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "APE-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "API3-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 03:45"
+   ],
+   "APT-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 02:00"
+   ],
+   "AR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 02:45"
+   ],
+   "ARB-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 02:15"
+   ],
+   "ARKM-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:45"
+   ],
+   "ARKM-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 07:00"
+   ],
+   "ARKM-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 07:00"
+   ],
+   "ARKM-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 07:00"
+   ],
+   "ARPA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 04:00"
+   ],
+   "ARPA-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "ARPA-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "ARPA-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "ASTR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:15"
+   ],
+   "ASTR-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 07:00"
+   ],
+   "ASTR-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 07:00"
+   ],
+   "ASTR-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 07:00"
+   ],
+   "ATOM-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 01:30"
+   ],
+   "AUCTION-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 04:00"
+   ],
+   "AUDIO-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 04:00"
+   ],
+   "AUDIO-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "AUDIO-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "AUDIO-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "AVA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 04:00"
+   ],
+   "AVA-USD.CC@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "AVA-USD.CC@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "AVA-USD.CC@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "AVAX-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 01:30"
+   ],
+   "AXS-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 04:15"
+   ],
+   "AXS-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "AXS-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "AXS-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "BABY-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 04:15"
+   ],
+   "BABY-USD.CC@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "BABY-USD.CC@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "BABY-USD.CC@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "BAND-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 04:15"
+   ],
+   "BAND-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "BAND-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "BAND-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "BAT-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 04:30"
+   ],
+   "BAT-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "BAT-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "BAT-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "BCH-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 01:45"
+   ],
+   "BERA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 04:30"
+   ],
+   "BICO-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 04:30"
+   ],
+   "BICO-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 08:00"
+   ],
+   "BICO-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 08:00"
+   ],
+   "BICO-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 08:00"
+   ],
+   "BIGTIME-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 04:30"
+   ],
+   "BIO-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 04:30"
+   ],
+   "BIO-USD.CC@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "BIO-USD.CC@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "BIO-USD.CC@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=2 p^k=0"
+   ],
+   "BLUR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 04:30"
+   ],
+   "BLUR-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 08:00"
+   ],
+   "BLUR-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 08:00"
+   ],
+   "BLUR-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 08:00"
+   ],
+   "BMT-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 04:45"
+   ],
+   "BMT-USD.CC@1h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "BMT-USD.CC@4h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "BMT-USD.CC@8h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "BNT-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 04:45"
+   ],
+   "BNT-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "BNT-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "BNT-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "BTC-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-22 07:30"
+   ],
+   "C98-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 05:00"
+   ],
+   "C98-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "C98-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "C98-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "CAKE-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 08:00 after 2026-11-11 05:00"
+   ],
+   "CAKE-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "CAKE-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "CAKE-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 08:00"
+   ],
+   "CELO-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:15"
+   ],
+   "CELO-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "CELO-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "CELO-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "CELR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 05:00"
+   ],
+   "CELR-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 05:00"
+   ],
+   "CELR-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 05:00"
+   ],
+   "CELR-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 05:00"
+   ],
+   "CHR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 05:15"
+   ],
+   "CHZ-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 05:15"
+   ],
+   "CHZ-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:15 after 2026-11-11 05:00"
+   ],
+   "CHZ-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:15 after 2026-11-11 05:00"
+   ],
+   "CHZ-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:15 after 2026-11-11 05:00"
+   ],
+   "CKB-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:15"
+   ],
+   "CKB-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "CKB-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "CKB-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "COOKIE-USD.CC@15m": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "COOKIE-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:15 after 2026-11-11 05:00"
+   ],
+   "COOKIE-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:15 after 2026-11-11 05:00"
+   ],
+   "COOKIE-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:15 after 2026-11-11 05:00"
+   ],
+   "COTI-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 05:15"
+   ],
+   "COW-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "COW-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:15 after 2026-11-11 05:00"
+   ],
+   "COW-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:15 after 2026-11-11 05:00"
+   ],
+   "COW-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:15 after 2026-11-11 05:00"
+   ],
+   "CTSI-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 05:30"
+   ],
+   "CVC-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 05:30"
+   ],
+   "CVX-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 05:30"
+   ],
+   "CYBER-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 05:30"
+   ],
+   "CYBER-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:30 after 2026-11-11 05:00"
+   ],
+   "CYBER-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:30 after 2026-11-11 05:00"
+   ],
+   "CYBER-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:30 after 2026-11-11 05:00"
+   ],
+   "DASH-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:15"
+   ],
+   "DASH-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "DASH-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "DASH-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "DCR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 05:45"
+   ],
+   "DCR-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:45 after 2026-11-11 05:00"
+   ],
+   "DCR-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:45 after 2026-11-11 05:00"
+   ],
+   "DCR-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:45 after 2026-11-11 05:00"
+   ],
+   "DOT-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 01:30"
+   ],
+   "DYM-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 05:45"
+   ],
+   "DYM-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:45 after 2026-11-11 05:00"
+   ],
+   "DYM-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:45 after 2026-11-11 05:00"
+   ],
+   "DYM-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:45 after 2026-11-11 05:00"
+   ],
+   "EDU-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "EDU-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:45 after 2026-11-11 05:00"
+   ],
+   "EDU-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:45 after 2026-11-11 05:00"
+   ],
+   "EDU-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:45 after 2026-11-11 05:00"
+   ],
+   "EGLD-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 02:45"
+   ],
+   "EGLD-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "EGLD-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "EGLD-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "EIGEN-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 05:45"
+   ],
+   "EIGEN-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:45 after 2026-11-11 05:00"
+   ],
+   "EIGEN-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:45 after 2026-11-11 05:00"
+   ],
+   "EIGEN-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 05:45 after 2026-11-11 05:00"
+   ],
+   "ENJ-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 06:00"
+   ],
+   "ENS-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:00"
+   ],
+   "ENS-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "ENS-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "ENS-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "ETC-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 02:00"
+   ],
+   "ETH-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-22 16:30"
+   ],
+   "ETHFI-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 06:00"
+   ],
+   "ETHFI-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 06:00"
+   ],
+   "ETHFI-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 06:00"
+   ],
+   "ETHFI-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 06:00"
+   ],
+   "EUR-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "EUR-USD.CC@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "EUR-USD.CC@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "EUR-USD.CC@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "EUREUR.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-19 01:00 after 2026-11-18 00:00"
+   ],
+   "EUREUR.FOREX@1d": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-19 01:00 after 2026-11-19"
+   ],
+   "EUREUR.FOREX@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=6 p^k=0"
+   ],
+   "EUREUR.FOREX@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=6 p^k=0"
+   ],
+   "EUREUR.FOREX@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=6 p^k=0"
+   ],
+   "FET-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 02:30"
+   ],
+   "FIDA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 06:15"
+   ],
+   "FIDA-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:15 after 2026-11-11 06:00"
+   ],
+   "FIDA-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:15 after 2026-11-11 06:00"
+   ],
+   "FIDA-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:15 after 2026-11-11 06:00"
+   ],
+   "FLOW-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 02:45"
+   ],
+   "FLOW-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "FLOW-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "FLOW-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "FLUX-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 06:15"
+   ],
+   "G-USD.CC@15m": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "G-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:15 after 2026-11-11 06:00"
+   ],
+   "G-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:15 after 2026-11-11 06:00"
+   ],
+   "G-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:15 after 2026-11-11 06:00"
+   ],
+   "GALA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 06:30"
+   ],
+   "GALA-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:30 after 2026-11-11 06:00"
+   ],
+   "GALA-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:30 after 2026-11-11 06:00"
+   ],
+   "GALA-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:30 after 2026-11-11 06:00"
+   ],
+   "GAS-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 06:30"
+   ],
+   "GBPGBP.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-19 01:00 after 2026-11-18 00:00"
+   ],
+   "GBPGBP.FOREX@1d": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-19 01:00 after 2026-11-19"
+   ],
+   "GBPGBP.FOREX@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=6 p^k=0"
+   ],
+   "GBPGBP.FOREX@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=6 p^k=0"
+   ],
+   "GBPGBP.FOREX@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=6 p^k=0"
+   ],
+   "GLMR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:15"
+   ],
+   "GLMR-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "GLMR-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "GLMR-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "GMT-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "GMT-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:30 after 2026-11-11 06:00"
+   ],
+   "GMT-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:30 after 2026-11-11 06:00"
+   ],
+   "GMT-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:30 after 2026-11-11 06:00"
+   ],
+   "GNO-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 06:30"
+   ],
+   "GNO-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:30 after 2026-11-11 06:00"
+   ],
+   "GNO-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:30 after 2026-11-11 06:00"
+   ],
+   "GNO-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:30 after 2026-11-11 06:00"
+   ],
+   "GRT-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "GRT-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:45 after 2026-11-11 06:00"
+   ],
+   "GRT-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:45 after 2026-11-11 06:00"
+   ],
+   "GRT-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:45 after 2026-11-11 06:00"
+   ],
+   "GTC-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "GTC-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:45 after 2026-11-11 06:00"
+   ],
+   "GTC-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:45 after 2026-11-11 06:00"
+   ],
+   "GTC-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:45 after 2026-11-11 06:00"
+   ],
+   "GUN-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "GUN-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:45 after 2026-11-11 06:00"
+   ],
+   "GUN-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:45 after 2026-11-11 06:00"
+   ],
+   "GUN-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 06:45 after 2026-11-11 06:00"
+   ],
+   "HBAR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 02:30"
+   ],
+   "HKD.US@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-18 20:30 after 2026-11-10 21:00"
+   ],
+   "HKD.US@1d": [
+    "UNDETERMINED",
+    "p=0.000 k=5 p^k=0"
+   ],
+   "HKD.US@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-19 after 2026-11-18 20:30"
+   ],
+   "HKD.US@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-19 after 2026-11-18 20:30"
+   ],
+   "HKD.US@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-19 after 2026-11-18 20:30"
+   ],
+   "HMSTR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 07:00"
+   ],
+   "HMSTR-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 07:00"
+   ],
+   "HMSTR-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 07:00"
+   ],
+   "HMSTR-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 07:00"
+   ],
+   "IMX-USD.CC@15m": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "IMX-USD.CC@1h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "IMX-USD.CC@4h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "IMX-USD.CC@8h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "IOTA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:00"
+   ],
+   "IOTA-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "IOTA-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "IOTA-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "JOE-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 07:15"
+   ],
+   "JTO-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 07:15"
+   ],
+   "JTO-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:15 after 2026-11-11 07:00"
+   ],
+   "JTO-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:15 after 2026-11-11 07:00"
+   ],
+   "JTO-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:15 after 2026-11-11 07:00"
+   ],
+   "JUNO-USD.CC@1d": [
+    "UNDETERMINED",
+    "p=0.000 k=5 p^k=0"
+   ],
+   "JUP-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 07:15"
+   ],
+   "JUP-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:15 after 2026-11-11 07:00"
+   ],
+   "JUP-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:15 after 2026-11-11 07:00"
+   ],
+   "JUP-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:15 after 2026-11-11 07:00"
+   ],
+   "KAITO-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 07:15"
+   ],
+   "KAITO-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:15 after 2026-11-11 07:00"
+   ],
+   "KAITO-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:15 after 2026-11-11 07:00"
+   ],
+   "KAITO-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:15 after 2026-11-11 07:00"
+   ],
+   "KERNEL-USD.CC@15m": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "KERNEL-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:15 after 2026-11-11 07:00"
+   ],
+   "KERNEL-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:15 after 2026-11-11 07:00"
+   ],
+   "KERNEL-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:15 after 2026-11-11 07:00"
+   ],
+   "KNC-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 07:30"
+   ],
+   "KNC-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:30 after 2026-11-11 07:00"
+   ],
+   "KNC-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:30 after 2026-11-11 07:00"
+   ],
+   "KNC-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:30 after 2026-11-11 07:00"
+   ],
+   "KSM-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 07:30"
+   ],
+   "KSM-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:30 after 2026-11-11 07:00"
+   ],
+   "KSM-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:30 after 2026-11-11 07:00"
+   ],
+   "KSM-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:30 after 2026-11-11 07:00"
+   ],
+   "KVUE.US@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-10-30 20:00 after 2026-10-30 19:50"
+   ],
+   "KVUE.US@1d": [
+    "DEFECT_LAG",
+    "15m file ends 2026-10-30 19:50 after 2026-10-30"
+   ],
+   "KVUE.US@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=19 p^k=0"
+   ],
+   "KVUE.US@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=19 p^k=0"
+   ],
+   "KVUE.US@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=19 p^k=0"
+   ],
+   "LAYER-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-18 after 2026-11-11 07:30"
+   ],
+   "LAYER-USD.CC@1d": [
+    "UNDETERMINED",
+    "p=0.000 k=11 p^k=0"
+   ],
+   "LAYER-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:30 after 2026-11-11 07:00"
+   ],
+   "LAYER-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:30 after 2026-11-11 07:00"
+   ],
+   "LAYER-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:30 after 2026-11-11 07:00"
+   ],
+   "LINK-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 01:30"
+   ],
+   "LTC-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 01:45"
+   ],
+   "LUNA-USD.CC@15m": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "LUNA-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:45 after 2026-11-11 07:00"
+   ],
+   "LUNA-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:45 after 2026-11-11 07:00"
+   ],
+   "LUNA-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 07:45 after 2026-11-11 07:00"
+   ],
+   "MANA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 08:00"
+   ],
+   "MASK-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "MASK-USD.CC@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "MASK-USD.CC@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "MASK-USD.CC@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "ME-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "ME-USD.CC@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "ME-USD.CC@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "ME-USD.CC@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "METIS-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 08:00"
+   ],
+   "MINA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:00"
+   ],
+   "MINA-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "MINA-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "MINA-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "MOVR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 08:15"
+   ],
+   "MULTI-USD.CC@1d": [
+    "UNDETERMINED",
+    "p=0.000 k=16 p^k=0"
+   ],
+   "NCLTY.US@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-25 21:00 after 2026-11-24 17:00"
+   ],
+   "NEAR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 02:00"
+   ],
+   "NEO-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 08:15"
+   ],
+   "NEO-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:15 after 2026-11-11 08:00"
+   ],
+   "NEO-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:15 after 2026-11-11 08:00"
+   ],
+   "NEO-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:15 after 2026-11-11 08:00"
+   ],
+   "NIL-USD.CC@15m": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "NIL-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:15 after 2026-11-11 08:00"
+   ],
+   "NIL-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:15 after 2026-11-11 08:00"
+   ],
+   "NIL-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:15 after 2026-11-11 08:00"
+   ],
+   "NOKUSD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 21:00 after 2026-11-23 01:55"
+   ],
+   "NOKZAR.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 01:55"
+   ],
+   "NZDAUD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 01:55"
+   ],
+   "NZDCAD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 01:55"
+   ],
+   "NZDCHF.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 01:55"
+   ],
+   "NZDEUR.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:10"
+   ],
+   "NZDGBP.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 01:55"
+   ],
+   "NZDMXN.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 01:55"
+   ],
+   "NZDNOK.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 01:55"
+   ],
+   "NZDSGD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "NZDZAR.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 01:55"
+   ],
+   "OGN-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 08:30"
+   ],
+   "ONE-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 08:45"
+   ],
+   "ONE-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:45 after 2026-11-11 08:00"
+   ],
+   "ONE-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:45 after 2026-11-11 08:00"
+   ],
+   "ONE-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:45 after 2026-11-11 08:00"
+   ],
+   "OP-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 02:15"
+   ],
+   "ORCA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 08:45"
+   ],
+   "OSMO-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 08:45"
+   ],
+   "OSMO-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:45 after 2026-11-11 08:00"
+   ],
+   "OSMO-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:45 after 2026-11-11 08:00"
+   ],
+   "OSMO-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:45 after 2026-11-11 08:00"
+   ],
+   "PARTI-USD.CC@15m": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "PARTI-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:45 after 2026-11-11 08:00"
+   ],
+   "PARTI-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:45 after 2026-11-11 08:00"
+   ],
+   "PARTI-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 08:45 after 2026-11-11 08:00"
+   ],
+   "PAXG-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-22 07:15"
+   ],
+   "POL-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 02:00"
+   ],
+   "PORTAL-USD.CC@15m": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "PORTAL-USD.CC@1h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "PORTAL-USD.CC@4h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "PORTAL-USD.CC@8h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "POWR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 09:00"
+   ],
+   "POWR-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 09:00"
+   ],
+   "POWR-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 09:00"
+   ],
+   "POWR-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 09:00"
+   ],
+   "PYTH-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 02:45"
+   ],
+   "PYTH-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 07:00"
+   ],
+   "PYTH-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 07:00"
+   ],
+   "PYTH-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-27 07:00"
+   ],
+   "QNT-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:00"
+   ],
+   "QNT-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "QNT-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "QNT-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "QTUM-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 09:15"
+   ],
+   "QTUM-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:15 after 2026-11-11 09:00"
+   ],
+   "QTUM-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:15 after 2026-11-11 09:00"
+   ],
+   "QTUM-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:15 after 2026-11-11 09:00"
+   ],
+   "RAD-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 09:30"
+   ],
+   "RAD-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:30 after 2026-11-11 09:00"
+   ],
+   "RAD-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:30 after 2026-11-11 09:00"
+   ],
+   "RAD-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:30 after 2026-11-11 09:00"
+   ],
+   "RARE-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "RARE-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:30 after 2026-11-11 09:00"
+   ],
+   "RARE-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:30 after 2026-11-11 09:00"
+   ],
+   "RARE-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:30 after 2026-11-11 09:00"
+   ],
+   "RAY-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 09:30"
+   ],
+   "RED-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "RED-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:30 after 2026-11-11 09:00"
+   ],
+   "RED-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:30 after 2026-11-11 09:00"
+   ],
+   "RED-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:30 after 2026-11-11 09:00"
+   ],
+   "REQ-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 09:45"
+   ],
+   "REZ-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 09:45"
+   ],
+   "REZ-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:45 after 2026-11-11 09:00"
+   ],
+   "REZ-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:45 after 2026-11-11 09:00"
+   ],
+   "REZ-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 09:45 after 2026-11-11 09:00"
+   ],
+   "RLC-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 09:45"
+   ],
+   "RSR-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 09:45"
+   ],
+   "RUNE-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 10:00"
+   ],
+   "S-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "S-USD.CC@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "S-USD.CC@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "S-USD.CC@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "SAGA-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "SAGA-USD.CC@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "SAGA-USD.CC@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "SAGA-USD.CC@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "SAND-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 10:00"
+   ],
+   "SAND-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 10:00"
+   ],
+   "SAND-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 10:00"
+   ],
+   "SAND-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 10:00"
+   ],
+   "SAR.US@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-18 21:00 after 2026-11-10 20:55"
+   ],
+   "SAR.US@1d": [
+    "UNDETERMINED",
+    "p=0.000 k=5 p^k=0"
+   ],
+   "SAR.US@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-19 after 2026-11-18 21:00"
+   ],
+   "SAR.US@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-19 after 2026-11-18 21:00"
+   ],
+   "SAR.US@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-19 after 2026-11-18 21:00"
+   ],
+   "SC-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 10:00"
+   ],
+   "SEI-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 02:30"
+   ],
+   "SEI-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "SEI-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "SEI-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "SEKAUD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "SEKCAD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "SEKCHF.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:10"
+   ],
+   "SEKEUR.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:10"
+   ],
+   "SEKGBP.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "SEKJPY.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:10"
+   ],
+   "SEKNOK.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:10"
+   ],
+   "SEKUSD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "SEKZAR.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "SGDAUD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "SGDCHF.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:10"
+   ],
+   "SGDEUR.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:10"
+   ],
+   "SGDGBP.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "SGDJPY.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:10"
+   ],
+   "SGDMXN.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:10"
+   ],
+   "SGDNZD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "SGDSEK.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "SGDUSD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "SGDZAR.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "SHZHY.US@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-25 21:00 after 2026-11-12 15:15"
+   ],
+   "SIGN-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "SIGN-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:15 after 2026-11-11 10:00"
+   ],
+   "SIGN-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:15 after 2026-11-11 10:00"
+   ],
+   "SIGN-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:15 after 2026-11-11 10:00"
+   ],
+   "SNX-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 10:30"
+   ],
+   "SOL-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 01:15"
+   ],
+   "SOLV-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "SOLV-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:30 after 2026-11-11 10:00"
+   ],
+   "SOLV-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:30 after 2026-11-11 10:00"
+   ],
+   "SOLV-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:30 after 2026-11-11 10:00"
+   ],
+   "SSV-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 10:30"
+   ],
+   "SSV-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:30 after 2026-11-11 10:00"
+   ],
+   "SSV-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:30 after 2026-11-11 10:00"
+   ],
+   "SSV-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:30 after 2026-11-11 10:00"
+   ],
+   "STRK-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 10:45"
+   ],
+   "STRK-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:45 after 2026-11-11 10:00"
+   ],
+   "STRK-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:45 after 2026-11-11 10:00"
+   ],
+   "STRK-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:45 after 2026-11-11 10:00"
+   ],
+   "STX-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 02:15"
+   ],
+   "SUN-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 10:45"
+   ],
+   "SUN-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:45 after 2026-11-11 10:00"
+   ],
+   "SUN-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:45 after 2026-11-11 10:00"
+   ],
+   "SUN-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:45 after 2026-11-11 10:00"
+   ],
+   "SUPER-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "SUPER-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:45 after 2026-11-11 10:00"
+   ],
+   "SUPER-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:45 after 2026-11-11 10:00"
+   ],
+   "SUPER-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 10:45 after 2026-11-11 10:00"
+   ],
+   "SUSHI-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-26 23:15"
+   ],
+   "SXT-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 11:00"
+   ],
+   "SXT-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 11:00"
+   ],
+   "SXT-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 11:00"
+   ],
+   "SXT-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 11:00"
+   ],
+   "SYN-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "SYN-USD.CC@1h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "SYN-USD.CC@4h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "SYN-USD.CC@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "T-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 11:00"
+   ],
+   "T-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 11:00"
+   ],
+   "T-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 11:00"
+   ],
+   "T-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-29 after 2026-11-11 11:00"
+   ],
+   "TAO-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 02:30"
+   ],
+   "TAO-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "TAO-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "TAO-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "THETA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 02:30"
+   ],
+   "THETA-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "THETA-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "THETA-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "TIA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 02:30"
+   ],
+   "TIA-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "TIA-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "TIA-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "TRX-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 01:45"
+   ],
+   "UMA-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 11:15"
+   ],
+   "UMA-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:15 after 2026-11-11 11:00"
+   ],
+   "UMA-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:15 after 2026-11-11 11:00"
+   ],
+   "UMA-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:15 after 2026-11-11 11:00"
+   ],
+   "UNI-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "UNI-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:15 after 2026-11-11 11:00"
+   ],
+   "UNI-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:15 after 2026-11-11 11:00"
+   ],
+   "UNI-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:15 after 2026-11-11 11:00"
+   ],
+   "USD1-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "USD1-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:30 after 2026-11-11 11:00"
+   ],
+   "USD1-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:30 after 2026-11-11 11:00"
+   ],
+   "USD1-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:30 after 2026-11-11 11:00"
+   ],
+   "USDAUD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:10"
+   ],
+   "USDC-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 11:30"
+   ],
+   "USDC-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:30 after 2026-11-11 11:00"
+   ],
+   "USDC-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:30 after 2026-11-11 11:00"
+   ],
+   "USDC-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:30 after 2026-11-11 11:00"
+   ],
+   "USDEUR.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:25"
+   ],
+   "USDGBP.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:25"
+   ],
+   "USDNZD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:25"
+   ],
+   "USDUSD.FOREX@1d": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-19 02:00 after 2026-11-18"
+   ],
+   "USDUSD.FOREX@8h": [
+    "UNDETERMINED",
+    "p=0.000 k=6 p^k=0"
+   ],
+   "USUAL-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 11:30"
+   ],
+   "VELODROME-USD.CC@15m": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "VELODROME-USD.CC@1h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "VELODROME-USD.CC@4h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "VELODROME-USD.CC@8h": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "VET-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 02:15"
+   ],
+   "VTHO-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 11:45"
+   ],
+   "W-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 11:45"
+   ],
+   "W-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:45 after 2026-11-11 11:00"
+   ],
+   "W-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:45 after 2026-11-11 11:00"
+   ],
+   "W-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:45 after 2026-11-11 11:00"
+   ],
+   "WBTC-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 11:45"
+   ],
+   "WBTC-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:45 after 2026-11-11 11:00"
+   ],
+   "WBTC-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:45 after 2026-11-11 11:00"
+   ],
+   "WBTC-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:45 after 2026-11-11 11:00"
+   ],
+   "WCT-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "WCT-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:45 after 2026-11-11 11:00"
+   ],
+   "WCT-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:45 after 2026-11-11 11:00"
+   ],
+   "WCT-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 11:45 after 2026-11-11 11:00"
+   ],
+   "WIN-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 12:00"
+   ],
+   "WIN-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 12:00"
+   ],
+   "WIN-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 12:00"
+   ],
+   "WIN-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 12:00"
+   ],
+   "WLD-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 12:00"
+   ],
+   "XLM-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 11:00 after 2026-11-11 01:45"
+   ],
+   "XRP-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-22 16:45"
+   ],
+   "XTZ-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 07:00 after 2026-11-11 03:00"
+   ],
+   "XTZ-USD.CC@1h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "XTZ-USD.CC@4h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "XTZ-USD.CC@8h": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-27 07:00"
+   ],
+   "YGG-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-29 10:00 after 2026-11-11 12:15"
+   ],
+   "ZARAUD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:25"
+   ],
+   "ZARCAD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:25"
+   ],
+   "ZARCHF.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:25"
+   ],
+   "ZAREUR.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 01:55"
+   ],
+   "ZARGBP.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:25"
+   ],
+   "ZARJPY.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:25"
+   ],
+   "ZARMXN.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:25"
+   ],
+   "ZARNOK.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 22:00 after 2026-11-23 02:25"
+   ],
+   "ZARNZD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:25"
+   ],
+   "ZARSEK.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:25"
+   ],
+   "ZARSGD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:25"
+   ],
+   "ZARUSD.FOREX@15m": [
+    "DEFECT_LAG",
+    "1h file ends 2026-11-27 23:00 after 2026-11-23 02:25"
+   ],
+   "ZEC-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 12:15"
+   ],
+   "ZEC-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 12:15 after 2026-11-11 12:00"
+   ],
+   "ZEC-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 12:15 after 2026-11-11 12:00"
+   ],
+   "ZEC-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 12:15 after 2026-11-11 12:00"
+   ],
+   "ZK-USD.CC@15m": [
+    "UNDETERMINED",
+    "p=0.000 k=18 p^k=0"
+   ],
+   "ZK-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 12:30 after 2026-11-11 12:00"
+   ],
+   "ZK-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 12:30 after 2026-11-11 12:00"
+   ],
+   "ZK-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 12:30 after 2026-11-11 12:00"
+   ],
+   "ZRO-USD.CC@15m": [
+    "DEFECT_DEAD",
+    "a 404/NotFound no-data outcome on record"
+   ],
+   "ZRO-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 12:30 after 2026-11-11 12:00"
+   ],
+   "ZRO-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 12:30 after 2026-11-11 12:00"
+   ],
+   "ZRO-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 12:30 after 2026-11-11 12:00"
+   ],
+   "ZRX-USD.CC@15m": [
+    "DEFECT_LAG",
+    "1d file ends 2026-11-28 after 2026-11-11 12:30"
+   ],
+   "ZRX-USD.CC@1h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 12:30 after 2026-11-11 12:00"
+   ],
+   "ZRX-USD.CC@4h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 12:30 after 2026-11-11 12:00"
+   ],
+   "ZRX-USD.CC@8h": [
+    "DEFECT_LAG",
+    "15m file ends 2026-11-11 12:30 after 2026-11-11 12:00"
+   ]
+  },
+  "clean_false_alarms": [],
+  "gap_only": [
+   "1INCH-USD.CC@15m",
+   "1INCH-USD.CC@1h",
+   "1INCH-USD.CC@4h",
+   "1INCH-USD.CC@8h",
+   "A-USD.CC@15m",
+   "A-USD.CC@1h",
+   "A-USD.CC@4h",
+   "A-USD.CC@8h",
+   "ACT-USD.CC@15m",
+   "ACT-USD.CC@1h",
+   "ACT-USD.CC@4h",
+   "ACT-USD.CC@8h",
+   "ADA-USD.CC@15m",
+   "AI-USD.CC@15m",
+   "AI-USD.CC@1h",
+   "AI-USD.CC@4h",
+   "AI-USD.CC@8h",
+   "ALGO-USD.CC@15m",
+   "ALICE-USD.CC@15m",
+   "ALICE-USD.CC@1h",
+   "ALICE-USD.CC@4h",
+   "ALICE-USD.CC@8h",
+   "ALT-USD.CC@15m",
+   "ALT-USD.CC@1h",
+   "ALT-USD.CC@4h",
+   "ALT-USD.CC@8h",
+   "ANKR-USD.CC@15m",
+   "ANKR-USD.CC@1h",
+   "ANKR-USD.CC@4h",
+   "ANKR-USD.CC@8h",
+   "APE-USD.CC@15m",
+   "APE-USD.CC@1h",
+   "APE-USD.CC@4h",
+   "APE-USD.CC@8h",
+   "API3-USD.CC@15m",
+   "APT-USD.CC@15m",
+   "AR-USD.CC@15m",
+   "ARB-USD.CC@15m",
+   "ARKM-USD.CC@15m",
+   "ARKM-USD.CC@1h",
+   "ARKM-USD.CC@4h",
+   "ARKM-USD.CC@8h",
+   "ARPA-USD.CC@15m",
+   "ARPA-USD.CC@1h",
+   "ARPA-USD.CC@4h",
+   "ARPA-USD.CC@8h",
+   "ASTR-USD.CC@15m",
+   "ASTR-USD.CC@1h",
+   "ASTR-USD.CC@4h",
+   "ASTR-USD.CC@8h",
+   "ATOM-USD.CC@15m",
+   "AUCTION-USD.CC@15m",
+   "AUDIO-USD.CC@15m",
+   "AUDIO-USD.CC@1h",
+   "AUDIO-USD.CC@4h",
+   "AUDIO-USD.CC@8h",
+   "AVA-USD.CC@15m",
+   "AVA-USD.CC@1h",
+   "AVA-USD.CC@4h",
+   "AVA-USD.CC@8h",
+   "AVAX-USD.CC@15m",
+   "AXS-USD.CC@15m",
+   "AXS-USD.CC@1h",
+   "AXS-USD.CC@4h",
+   "AXS-USD.CC@8h",
+   "BABY-USD.CC@15m",
+   "BABY-USD.CC@1h",
+   "BABY-USD.CC@4h",
+   "BABY-USD.CC@8h",
+   "BAND-USD.CC@15m",
+   "BAND-USD.CC@1h",
+   "BAND-USD.CC@4h",
+   "BAND-USD.CC@8h",
+   "BAT-USD.CC@15m",
+   "BAT-USD.CC@1h",
+   "BAT-USD.CC@4h",
+   "BAT-USD.CC@8h",
+   "BCH-USD.CC@15m",
+   "BERA-USD.CC@15m",
+   "BICO-USD.CC@15m",
+   "BICO-USD.CC@1h",
+   "BICO-USD.CC@4h",
+   "BICO-USD.CC@8h",
+   "BIGTIME-USD.CC@15m",
+   "BIO-USD.CC@15m",
+   "BIO-USD.CC@1h",
+   "BIO-USD.CC@4h",
+   "BIO-USD.CC@8h",
+   "BLUR-USD.CC@15m",
+   "BLUR-USD.CC@1h",
+   "BLUR-USD.CC@4h",
+   "BLUR-USD.CC@8h",
+   "BMT-USD.CC@15m",
+   "BMT-USD.CC@1h",
+   "BMT-USD.CC@4h",
+   "BMT-USD.CC@8h",
+   "BNT-USD.CC@15m",
+   "BNT-USD.CC@1h",
+   "BNT-USD.CC@4h",
+   "BNT-USD.CC@8h",
+   "BTC-USD.CC@15m",
+   "C98-USD.CC@15m",
+   "C98-USD.CC@1h",
+   "C98-USD.CC@4h",
+   "C98-USD.CC@8h",
+   "CAKE-USD.CC@15m",
+   "CAKE-USD.CC@1h",
+   "CAKE-USD.CC@4h",
+   "CAKE-USD.CC@8h",
+   "CELO-USD.CC@15m",
+   "CELO-USD.CC@1h",
+   "CELO-USD.CC@4h",
+   "CELO-USD.CC@8h",
+   "CELR-USD.CC@15m",
+   "CELR-USD.CC@1h",
+   "CELR-USD.CC@4h",
+   "CELR-USD.CC@8h",
+   "CHR-USD.CC@15m",
+   "CHZ-USD.CC@15m",
+   "CHZ-USD.CC@1h",
+   "CHZ-USD.CC@4h",
+   "CHZ-USD.CC@8h",
+   "CKB-USD.CC@15m",
+   "CKB-USD.CC@1h",
+   "CKB-USD.CC@4h",
+   "CKB-USD.CC@8h",
+   "COOKIE-USD.CC@15m",
+   "COOKIE-USD.CC@1h",
+   "COOKIE-USD.CC@4h",
+   "COOKIE-USD.CC@8h",
+   "COTI-USD.CC@15m",
+   "COW-USD.CC@15m",
+   "COW-USD.CC@1h",
+   "COW-USD.CC@4h",
+   "COW-USD.CC@8h",
+   "CTSI-USD.CC@15m",
+   "CVC-USD.CC@15m",
+   "CVX-USD.CC@15m",
+   "CYBER-USD.CC@15m",
+   "CYBER-USD.CC@1h",
+   "CYBER-USD.CC@4h",
+   "CYBER-USD.CC@8h",
+   "DASH-USD.CC@15m",
+   "DASH-USD.CC@1h",
+   "DASH-USD.CC@4h",
+   "DASH-USD.CC@8h",
+   "DCR-USD.CC@15m",
+   "DCR-USD.CC@1h",
+   "DCR-USD.CC@4h",
+   "DCR-USD.CC@8h",
+   "DOT-USD.CC@15m",
+   "DYM-USD.CC@15m",
+   "DYM-USD.CC@1h",
+   "DYM-USD.CC@4h",
+   "DYM-USD.CC@8h",
+   "EDU-USD.CC@15m",
+   "EDU-USD.CC@1h",
+   "EDU-USD.CC@4h",
+   "EDU-USD.CC@8h",
+   "EGLD-USD.CC@15m",
+   "EGLD-USD.CC@1h",
+   "EGLD-USD.CC@4h",
+   "EGLD-USD.CC@8h",
+   "EIGEN-USD.CC@15m",
+   "EIGEN-USD.CC@1h",
+   "EIGEN-USD.CC@4h",
+   "EIGEN-USD.CC@8h",
+   "ENJ-USD.CC@15m",
+   "ENS-USD.CC@15m",
+   "ENS-USD.CC@1h",
+   "ENS-USD.CC@4h",
+   "ENS-USD.CC@8h",
+   "ETC-USD.CC@15m",
+   "ETH-USD.CC@15m",
+   "ETHFI-USD.CC@15m",
+   "ETHFI-USD.CC@1h",
+   "ETHFI-USD.CC@4h",
+   "ETHFI-USD.CC@8h",
+   "EUR-USD.CC@15m",
+   "EUR-USD.CC@1h",
+   "EUR-USD.CC@4h",
+   "EUR-USD.CC@8h",
+   "EUREUR.FOREX@15m",
+   "EUREUR.FOREX@1d",
+   "EUREUR.FOREX@1h",
+   "EUREUR.FOREX@4h",
+   "EUREUR.FOREX@8h",
+   "FET-USD.CC@15m",
+   "FIDA-USD.CC@15m",
+   "FIDA-USD.CC@1h",
+   "FIDA-USD.CC@4h",
+   "FIDA-USD.CC@8h",
+   "FLOW-USD.CC@15m",
+   "FLOW-USD.CC@1h",
+   "FLOW-USD.CC@4h",
+   "FLOW-USD.CC@8h",
+   "FLUX-USD.CC@15m",
+   "G-USD.CC@15m",
+   "G-USD.CC@1h",
+   "G-USD.CC@4h",
+   "G-USD.CC@8h",
+   "GALA-USD.CC@15m",
+   "GALA-USD.CC@1h",
+   "GALA-USD.CC@4h",
+   "GALA-USD.CC@8h",
+   "GAS-USD.CC@15m",
+   "GBPGBP.FOREX@15m",
+   "GBPGBP.FOREX@1d",
+   "GBPGBP.FOREX@1h",
+   "GBPGBP.FOREX@4h",
+   "GBPGBP.FOREX@8h",
+   "GLMR-USD.CC@15m",
+   "GLMR-USD.CC@1h",
+   "GLMR-USD.CC@4h",
+   "GLMR-USD.CC@8h",
+   "GMT-USD.CC@15m",
+   "GMT-USD.CC@1h",
+   "GMT-USD.CC@4h",
+   "GMT-USD.CC@8h",
+   "GNO-USD.CC@15m",
+   "GNO-USD.CC@1h",
+   "GNO-USD.CC@4h",
+   "GNO-USD.CC@8h",
+   "GRT-USD.CC@15m",
+   "GRT-USD.CC@1h",
+   "GRT-USD.CC@4h",
+   "GRT-USD.CC@8h",
+   "GTC-USD.CC@15m",
+   "GTC-USD.CC@1h",
+   "GTC-USD.CC@4h",
+   "GTC-USD.CC@8h",
+   "GUN-USD.CC@15m",
+   "GUN-USD.CC@1h",
+   "GUN-USD.CC@4h",
+   "GUN-USD.CC@8h",
+   "HBAR-USD.CC@15m",
+   "HKD.US@15m",
+   "HKD.US@1d",
+   "HKD.US@1h",
+   "HKD.US@4h",
+   "HKD.US@8h",
+   "HMSTR-USD.CC@15m",
+   "HMSTR-USD.CC@1h",
+   "HMSTR-USD.CC@4h",
+   "HMSTR-USD.CC@8h",
+   "IMX-USD.CC@15m",
+   "IMX-USD.CC@1h",
+   "IMX-USD.CC@4h",
+   "IMX-USD.CC@8h",
+   "IOTA-USD.CC@15m",
+   "IOTA-USD.CC@1h",
+   "IOTA-USD.CC@4h",
+   "IOTA-USD.CC@8h",
+   "JOE-USD.CC@15m",
+   "JTO-USD.CC@15m",
+   "JTO-USD.CC@1h",
+   "JTO-USD.CC@4h",
+   "JTO-USD.CC@8h",
+   "JUP-USD.CC@15m",
+   "JUP-USD.CC@1h",
+   "JUP-USD.CC@4h",
+   "JUP-USD.CC@8h",
+   "KAITO-USD.CC@15m",
+   "KAITO-USD.CC@1h",
+   "KAITO-USD.CC@4h",
+   "KAITO-USD.CC@8h",
+   "KERNEL-USD.CC@15m",
+   "KERNEL-USD.CC@1h",
+   "KERNEL-USD.CC@4h",
+   "KERNEL-USD.CC@8h",
+   "KNC-USD.CC@15m",
+   "KNC-USD.CC@1h",
+   "KNC-USD.CC@4h",
+   "KNC-USD.CC@8h",
+   "KSM-USD.CC@15m",
+   "KSM-USD.CC@1h",
+   "KSM-USD.CC@4h",
+   "KSM-USD.CC@8h",
+   "LAYER-USD.CC@15m",
+   "LAYER-USD.CC@1h",
+   "LAYER-USD.CC@4h",
+   "LAYER-USD.CC@8h",
+   "LINK-USD.CC@15m",
+   "LTC-USD.CC@15m",
+   "LUNA-USD.CC@15m",
+   "LUNA-USD.CC@1h",
+   "LUNA-USD.CC@4h",
+   "LUNA-USD.CC@8h",
+   "MANA-USD.CC@15m",
+   "MASK-USD.CC@15m",
+   "MASK-USD.CC@1h",
+   "MASK-USD.CC@4h",
+   "MASK-USD.CC@8h",
+   "ME-USD.CC@15m",
+   "ME-USD.CC@1h",
+   "ME-USD.CC@4h",
+   "ME-USD.CC@8h",
+   "METIS-USD.CC@15m",
+   "MINA-USD.CC@15m",
+   "MINA-USD.CC@1h",
+   "MINA-USD.CC@4h",
+   "MINA-USD.CC@8h",
+   "MOVR-USD.CC@15m",
+   "NEAR-USD.CC@15m",
+   "NEO-USD.CC@15m",
+   "NEO-USD.CC@1h",
+   "NEO-USD.CC@4h",
+   "NEO-USD.CC@8h",
+   "NIL-USD.CC@15m",
+   "NIL-USD.CC@1h",
+   "NIL-USD.CC@4h",
+   "NIL-USD.CC@8h",
+   "NOKUSD.FOREX@15m",
+   "NOKZAR.FOREX@15m",
+   "NZDAUD.FOREX@15m",
+   "NZDCAD.FOREX@15m",
+   "NZDCHF.FOREX@15m",
+   "NZDEUR.FOREX@15m",
+   "NZDGBP.FOREX@15m",
+   "NZDMXN.FOREX@15m",
+   "NZDNOK.FOREX@15m",
+   "NZDSGD.FOREX@15m",
+   "NZDZAR.FOREX@15m",
+   "OGN-USD.CC@15m",
+   "ONE-USD.CC@15m",
+   "ONE-USD.CC@1h",
+   "ONE-USD.CC@4h",
+   "ONE-USD.CC@8h",
+   "OP-USD.CC@15m",
+   "ORCA-USD.CC@15m",
+   "OSMO-USD.CC@15m",
+   "OSMO-USD.CC@1h",
+   "OSMO-USD.CC@4h",
+   "OSMO-USD.CC@8h",
+   "PARTI-USD.CC@15m",
+   "PARTI-USD.CC@1h",
+   "PARTI-USD.CC@4h",
+   "PARTI-USD.CC@8h",
+   "PAXG-USD.CC@15m",
+   "POL-USD.CC@15m",
+   "PORTAL-USD.CC@15m",
+   "PORTAL-USD.CC@1h",
+   "PORTAL-USD.CC@4h",
+   "PORTAL-USD.CC@8h",
+   "POWR-USD.CC@15m",
+   "POWR-USD.CC@1h",
+   "POWR-USD.CC@4h",
+   "POWR-USD.CC@8h",
+   "PYTH-USD.CC@15m",
+   "PYTH-USD.CC@1h",
+   "PYTH-USD.CC@4h",
+   "PYTH-USD.CC@8h",
+   "QNT-USD.CC@15m",
+   "QNT-USD.CC@1h",
+   "QNT-USD.CC@4h",
+   "QNT-USD.CC@8h",
+   "QTUM-USD.CC@15m",
+   "QTUM-USD.CC@1h",
+   "QTUM-USD.CC@4h",
+   "QTUM-USD.CC@8h",
+   "RAD-USD.CC@15m",
+   "RAD-USD.CC@1h",
+   "RAD-USD.CC@4h",
+   "RAD-USD.CC@8h",
+   "RARE-USD.CC@15m",
+   "RARE-USD.CC@1h",
+   "RARE-USD.CC@4h",
+   "RARE-USD.CC@8h",
+   "RAY-USD.CC@15m",
+   "RED-USD.CC@15m",
+   "RED-USD.CC@1h",
+   "RED-USD.CC@4h",
+   "RED-USD.CC@8h",
+   "REQ-USD.CC@15m",
+   "REZ-USD.CC@15m",
+   "REZ-USD.CC@1h",
+   "REZ-USD.CC@4h",
+   "REZ-USD.CC@8h",
+   "RLC-USD.CC@15m",
+   "RSR-USD.CC@15m",
+   "RUNE-USD.CC@15m",
+   "S-USD.CC@15m",
+   "S-USD.CC@1h",
+   "S-USD.CC@4h",
+   "S-USD.CC@8h",
+   "SAGA-USD.CC@15m",
+   "SAGA-USD.CC@1h",
+   "SAGA-USD.CC@4h",
+   "SAGA-USD.CC@8h",
+   "SAND-USD.CC@15m",
+   "SAND-USD.CC@1h",
+   "SAND-USD.CC@4h",
+   "SAND-USD.CC@8h",
+   "SAR.US@15m",
+   "SAR.US@1d",
+   "SAR.US@1h",
+   "SAR.US@4h",
+   "SAR.US@8h",
+   "SC-USD.CC@15m",
+   "SEI-USD.CC@15m",
+   "SEI-USD.CC@1h",
+   "SEI-USD.CC@4h",
+   "SEI-USD.CC@8h",
+   "SEKAUD.FOREX@15m",
+   "SEKCAD.FOREX@15m",
+   "SEKCHF.FOREX@15m",
+   "SEKEUR.FOREX@15m",
+   "SEKGBP.FOREX@15m",
+   "SEKJPY.FOREX@15m",
+   "SEKNOK.FOREX@15m",
+   "SEKUSD.FOREX@15m",
+   "SEKZAR.FOREX@15m",
+   "SGDAUD.FOREX@15m",
+   "SGDCHF.FOREX@15m",
+   "SGDEUR.FOREX@15m",
+   "SGDGBP.FOREX@15m",
+   "SGDJPY.FOREX@15m",
+   "SGDMXN.FOREX@15m",
+   "SGDNZD.FOREX@15m",
+   "SGDSEK.FOREX@15m",
+   "SGDUSD.FOREX@15m",
+   "SGDZAR.FOREX@15m",
+   "SIGN-USD.CC@15m",
+   "SIGN-USD.CC@1h",
+   "SIGN-USD.CC@4h",
+   "SIGN-USD.CC@8h",
+   "SNX-USD.CC@15m",
+   "SOL-USD.CC@15m",
+   "SOLV-USD.CC@15m",
+   "SOLV-USD.CC@1h",
+   "SOLV-USD.CC@4h",
+   "SOLV-USD.CC@8h",
+   "SSV-USD.CC@15m",
+   "SSV-USD.CC@1h",
+   "SSV-USD.CC@4h",
+   "SSV-USD.CC@8h",
+   "STRK-USD.CC@15m",
+   "STRK-USD.CC@1h",
+   "STRK-USD.CC@4h",
+   "STRK-USD.CC@8h",
+   "STX-USD.CC@15m",
+   "SUN-USD.CC@15m",
+   "SUN-USD.CC@1h",
+   "SUN-USD.CC@4h",
+   "SUN-USD.CC@8h",
+   "SUPER-USD.CC@15m",
+   "SUPER-USD.CC@1h",
+   "SUPER-USD.CC@4h",
+   "SUPER-USD.CC@8h",
+   "SUSHI-USD.CC@15m",
+   "SXT-USD.CC@15m",
+   "SXT-USD.CC@1h",
+   "SXT-USD.CC@4h",
+   "SXT-USD.CC@8h",
+   "SYN-USD.CC@15m",
+   "SYN-USD.CC@1h",
+   "SYN-USD.CC@4h",
+   "SYN-USD.CC@8h",
+   "T-USD.CC@15m",
+   "T-USD.CC@1h",
+   "T-USD.CC@4h",
+   "T-USD.CC@8h",
+   "TAO-USD.CC@15m",
+   "TAO-USD.CC@1h",
+   "TAO-USD.CC@4h",
+   "TAO-USD.CC@8h",
+   "THETA-USD.CC@15m",
+   "THETA-USD.CC@1h",
+   "THETA-USD.CC@4h",
+   "THETA-USD.CC@8h",
+   "TIA-USD.CC@15m",
+   "TIA-USD.CC@1h",
+   "TIA-USD.CC@4h",
+   "TIA-USD.CC@8h",
+   "TRX-USD.CC@15m",
+   "UMA-USD.CC@15m",
+   "UMA-USD.CC@1h",
+   "UMA-USD.CC@4h",
+   "UMA-USD.CC@8h",
+   "UNI-USD.CC@15m",
+   "UNI-USD.CC@1h",
+   "UNI-USD.CC@4h",
+   "UNI-USD.CC@8h",
+   "USD1-USD.CC@15m",
+   "USD1-USD.CC@1h",
+   "USD1-USD.CC@4h",
+   "USD1-USD.CC@8h",
+   "USDAUD.FOREX@15m",
+   "USDC-USD.CC@15m",
+   "USDC-USD.CC@1h",
+   "USDC-USD.CC@4h",
+   "USDC-USD.CC@8h",
+   "USDEUR.FOREX@15m",
+   "USDGBP.FOREX@15m",
+   "USDNZD.FOREX@15m",
+   "USDUSD.FOREX@1d",
+   "USDUSD.FOREX@8h",
+   "USUAL-USD.CC@15m",
+   "VET-USD.CC@15m",
+   "VTHO-USD.CC@15m",
+   "W-USD.CC@15m",
+   "W-USD.CC@1h",
+   "W-USD.CC@4h",
+   "W-USD.CC@8h",
+   "WBTC-USD.CC@15m",
+   "WBTC-USD.CC@1h",
+   "WBTC-USD.CC@4h",
+   "WBTC-USD.CC@8h",
+   "WCT-USD.CC@15m",
+   "WCT-USD.CC@1h",
+   "WCT-USD.CC@4h",
+   "WCT-USD.CC@8h",
+   "WIN-USD.CC@15m",
+   "WIN-USD.CC@1h",
+   "WIN-USD.CC@4h",
+   "WIN-USD.CC@8h",
+   "WLD-USD.CC@15m",
+   "XLM-USD.CC@15m",
+   "XRP-USD.CC@15m",
+   "XTZ-USD.CC@15m",
+   "XTZ-USD.CC@1h",
+   "XTZ-USD.CC@4h",
+   "XTZ-USD.CC@8h",
+   "YGG-USD.CC@15m",
+   "ZARAUD.FOREX@15m",
+   "ZARCAD.FOREX@15m",
+   "ZARCHF.FOREX@15m",
+   "ZAREUR.FOREX@15m",
+   "ZARGBP.FOREX@15m",
+   "ZARJPY.FOREX@15m",
+   "ZARMXN.FOREX@15m",
+   "ZARNOK.FOREX@15m",
+   "ZARNZD.FOREX@15m",
+   "ZARSEK.FOREX@15m",
+   "ZARSGD.FOREX@15m",
+   "ZARUSD.FOREX@15m",
+   "ZEC-USD.CC@15m",
+   "ZEC-USD.CC@1h",
+   "ZEC-USD.CC@4h",
+   "ZEC-USD.CC@8h",
+   "ZK-USD.CC@15m",
+   "ZK-USD.CC@1h",
+   "ZK-USD.CC@4h",
+   "ZK-USD.CC@8h",
+   "ZRO-USD.CC@15m",
+   "ZRO-USD.CC@1h",
+   "ZRO-USD.CC@4h",
+   "ZRO-USD.CC@8h",
+   "ZRX-USD.CC@15m",
+   "ZRX-USD.CC@1h",
+   "ZRX-USD.CC@4h",
+   "ZRX-USD.CC@8h"
+  ],
+  "gap_rate": 0.12174680194089105,
+  "passes_on_new": [
+   "JUP-USD.CC@15m",
+   "JUP-USD.CC@1h",
+   "JUP-USD.CC@4h",
+   "JUP-USD.CC@8h"
+  ],
+  "invariants": {
+   "I1": true,
+   "I2": true,
+   "I3": false,
+   "I4": false
+  },
+  "void": false
+ },
+ "plants": {
+  "20261129": {
+   "n_drawn": 50,
+   "n_healthy": 3686,
+   "P1_I5_on_O4": false,
+   "P1_O5_refuses_all": true,
+   "P2_O2_false_alarms": 67,
+   "P2_twin_O5_refusals": 0,
+   "P3_I6_on_O1": false,
+   "P3_O5_refuses_all": true,
+   "twin_refusals": 0,
+   "plants_red": true,
+   "twins_green": true
+  },
+  "7": {
+   "n_drawn": 50,
+   "n_healthy": 3686,
+   "P1_I5_on_O4": false,
+   "P1_O5_refuses_all": true,
+   "P2_O2_false_alarms": 67,
+   "P2_twin_O5_refusals": 0,
+   "P3_I6_on_O1": false,
+   "P3_O5_refuses_all": true,
+   "twin_refusals": 0,
+   "plants_red": true,
+   "twins_green": true
+  }
+ },
+ "verdict": "RED"
+}

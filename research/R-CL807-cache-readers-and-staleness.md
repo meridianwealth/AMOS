@@ -11,7 +11,7 @@ before landing. `git log 2da51155..8de791c0` touches none of `config/data_gate_c
 `research/data_defects.py`, `data_vendors/freshness.py` or `prospecting/sentinel.py`. Each script under
 `research/data/R-CL807/` is read-only and writes only its printed output beside itself.*
 
-**Four-step: step 3 of 4**
+**Simulation leg:** scripts/mc_cl807_staleness_sessions.py (pre-registered at cb700c59, committed alone at ff0b42ea)
 
 The simulation leg is declared in Step 4's pre-registration once Steps 1 to 3 have landed. Nothing is
 simulated before it.
@@ -242,17 +242,17 @@ they bound how much this step can carry:
 Grades are on addendum 411's scale. A preprint fits no grade on it, so each one is named as a preprint, its
 interest stated, and given **E** (worth pre-registering) rather than A.
 
-| Grade | Source | Quote (verbatim, full text unless marked) | Bears on | Scope limit |
-|---|---|---|---|---|
-| A (normative standard, read through OnixS's rendering; OnixS sells FIX engines) | FIX Protocol 4.4, Heartbeat <0> | *"When either end of a FIX connection has not sent any data for HeartBtInt <108> seconds, it will transmit a Heartbeat <0>"* | The standard proves liveness with a SEPARATE probe, never by inferring it from absent data. A quiet market and a dead link are told apart by a signal, not a count | Live sessions only. A cached REST file has no heartbeat |
-| B (Massive, formerly Polygon.io, documenting its own product; sells market data) | Massive Knowledge Base, "How does Massive create aggregate bars?" | *"Condition 2 adds to volume and touches no price, so a minute holding only average-price trades produces no bar at all."* | At a real vendor, a minute without an eligible trade yields NO bar. So a missing bar can be no trading, not a fault, and a raw count cannot tell them apart | Massive's own rules. Whether EODHD (our vendor) builds intraday bars this way is unchecked |
-| B (same vendor) | Bell, "Understanding Aggregate Bar Delays", Massive blog, 2020-06-29 | *"FINRA, for example, has up to 15 minutes to report a trade that happened on any of the dark pools."* | Late reporting is minutes, revised by end of day. A gap of several SESSIONS is outside any reporting lag, so it is either no trades or a dead or lagging feed | 2020; FINRA and dark pools; OTC Link ADR timing unconfirmed |
-| A (an exchange documenting its own calendar) | NYSE, "Holidays and Trading Hours" | *"Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Friday, November 27, 2026"* | An expected-bar count for that week must model a closed Thursday and an early close. That changes the 15m expectation more than the 1h. **This is a calendar input the count depends on, and the step-1 window is exactly this week** | NYSE only. The OTC Markets calendar for the three ADRs was not fetched |
-| E (arXiv preprint, not peer-reviewed, sells nothing) | Kong, Wu & Ye, "Staleness Factors and Volatility Estimation at High Frequencies", arXiv:2410.07607v2 (2025) | *"Our empirical analysis reveals that staleness factor series exhibit clear time variation and non-stationary patterns."* | Zero-return staleness in thin names comes from low volume and varies over time. A few quiet sessions in a thin name are expected, not a defect, and any tolerance would differ by instrument | Zero returns, not missing bars or outages; liquid panels; no OTC ADRs |
-| B (Google sells cloud and SRE services; O'Reilly) — **ARGUES THE OTHER WAY** | Google, *The Site Reliability Workbook*, "Data Processing Pipelines" | *"For example, the Shave the Yak mobile game could choose to target an SLO requiring 99% of all user actions that impact the user score to be reflected in the scoreboard within 30 minutes."* | A leading practitioner text states freshness purely as AGE IN TIME against one bound, with no calendar and no expected count. **This supports O1's form** | Continuous-inflow pipelines. Silent on sources that are legitimately quiet (holidays, thin names), which is exactly where O1 and O3 disagree |
-| E (arXiv preprint; the authors present their own metric library) — **ARGUES THE OTHER WAY** | Becker, Oppelt et al., "Metric Hub", arXiv:2601.22702 (2026) | *"Currency by Heinrich (value range: [0,1]) appears relatively low with 0.36; note the dependence on parameter choice"* | Relative timeliness metrics move with their chosen parameters. A per-interval tolerance is the same class of choice | Medical-AI datasets; one figure under its own parameters |
-| A, abstract-only, **NOT USED** | Lesmond, Ogden & Trzcinka 1999, RFS 12(5) | abstract-only: *"The feature of the data that allows for the estimation of transaction costs is the incidence of zero returns."* | — | Not read in full |
-| A, abstract-only, **NOT USED** | Heinrich, Kaiser & Klier 2007, ICSOFT | abstract-only: *"the authors discuss existing approaches for measuring data quality and illustrate their weaknesses."* | — | Not read in full; which weaknesses is unknown |
+| Grade | Interest | Source | Quote (verbatim, full text unless marked) | Bears on | Scope limit |
+|---|---|---|---|---|---|
+| A | (normative standard, read through OnixS's rendering; OnixS sells FIX engines) | FIX Protocol 4.4, Heartbeat <0> | *"When either end of a FIX connection has not sent any data for HeartBtInt <108> seconds, it will transmit a Heartbeat <0>"* | The standard proves liveness with a SEPARATE probe, never by inferring it from absent data. A quiet market and a dead link are told apart by a signal, not a count | Live sessions only. A cached REST file has no heartbeat |
+| B | (Massive, formerly Polygon.io, documenting its own product; sells market data) | Massive Knowledge Base, "How does Massive create aggregate bars?" | *"Condition 2 adds to volume and touches no price, so a minute holding only average-price trades produces no bar at all."* | At a real vendor, a minute without an eligible trade yields NO bar. So a missing bar can be no trading, not a fault, and a raw count cannot tell them apart | Massive's own rules. Whether EODHD (our vendor) builds intraday bars this way is unchecked |
+| B | (same vendor) | Bell, "Understanding Aggregate Bar Delays", Massive blog, 2020-06-29 | *"FINRA, for example, has up to 15 minutes to report a trade that happened on any of the dark pools."* | Late reporting is minutes, revised by end of day. A gap of several SESSIONS is outside any reporting lag, so it is either no trades or a dead or lagging feed | 2020; FINRA and dark pools; OTC Link ADR timing unconfirmed |
+| A | (an exchange documenting its own calendar) | NYSE, "Holidays and Trading Hours" | *"Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Friday, November 27, 2026"* | An expected-bar count for that week must model a closed Thursday and an early close. That changes the 15m expectation more than the 1h. **This is a calendar input the count depends on, and the step-1 window is exactly this week** | NYSE only. The OTC Markets calendar for the three ADRs was not fetched |
+| E | (arXiv preprint, not peer-reviewed, sells nothing) | Kong, Wu & Ye, "Staleness Factors and Volatility Estimation at High Frequencies", arXiv:2410.07607v2 (2025) | *"Our empirical analysis reveals that staleness factor series exhibit clear time variation and non-stationary patterns."* | Zero-return staleness in thin names comes from low volume and varies over time. A few quiet sessions in a thin name are expected, not a defect, and any tolerance would differ by instrument | Zero returns, not missing bars or outages; liquid panels; no OTC ADRs |
+| B | (Google sells cloud and SRE services; O'Reilly) — **ARGUES THE OTHER WAY** | Google, *The Site Reliability Workbook*, "Data Processing Pipelines" | *"For example, the Shave the Yak mobile game could choose to target an SLO requiring 99% of all user actions that impact the user score to be reflected in the scoreboard within 30 minutes."* | A leading practitioner text states freshness purely as AGE IN TIME against one bound, with no calendar and no expected count. **This supports O1's form** | Continuous-inflow pipelines. Silent on sources that are legitimately quiet (holidays, thin names), which is exactly where O1 and O3 disagree |
+| E | (arXiv preprint; the authors present their own metric library) — **ARGUES THE OTHER WAY** | Becker, Oppelt et al., "Metric Hub", arXiv:2601.22702 (2026) | *"Currency by Heinrich (value range: [0,1]) appears relatively low with 0.36; note the dependence on parameter choice"* | Relative timeliness metrics move with their chosen parameters. A per-interval tolerance is the same class of choice | Medical-AI datasets; one figure under its own parameters |
+| A | abstract-only, **NOT USED** | Lesmond, Ogden & Trzcinka 1999, RFS 12(5) | abstract-only: *"The feature of the data that allows for the estimation of transaction costs is the incidence of zero returns."* | — | Not read in full |
+| A | abstract-only, **NOT USED** | Heinrich, Kaiser & Klier 2007, ICSOFT | abstract-only: *"the authors discuss existing approaches for measuring data quality and illustrate their weaknesses."* | — | Not read in full; which weaknesses is unknown |
 
 **What step 2 changes against step 1.**
 1. **The contrary sources are real, and they are scoped.** The SRE Workbook's time-age freshness supports
@@ -418,3 +418,65 @@ files per plant. The census is deterministic.
 Not covered: venue outages (no source and no record), and venues `session_calendar` does not register. A
 sidecar naming an unregistered venue is counted and reported by the gate, and `freshness.assess`'s own
 fallback is left as it is.
+
+## 12. Results of the pre-registration (cb700c59), gate ff0b42ea
+
+Run 2026-11-29 on the live tree (9270eb7c's stores, read at the run), seeds 20261129 and 7. The record is
+`artifacts/mc_cl807_staleness_sessions/run_2026-11-29_seeds_20261129_7.json`. **VERDICT RED**, by the
+pre-registered rule: I3 and I4 FAIL. The gate is not VOID: 4,534 judged (floor 4,000), every plant RED and
+every twin GREEN on both seeds.
+
+| | result |
+|---|---|
+| population | 4,534 judged, 1 record with no sidecar, 156 on a venue `session_calendar` does not register (binance, counted, not judged apart) |
+| refusals | O1 280, O4 296, O5 848; O5 newly refuses 568 that O1 passes |
+| **I1 coverage** | **PASS**: no O1 refusal missed by O5; all 16 of step 1's series-intervals refused |
+| **I2 clean false alarms** | **PASS**: 0. Of the 568: DEFECT_LAG 474, DEFECT_DEAD 25, UNDETERMINED 69. The thin-OTC three (AHCHY, ANPDY, NCLTY 15m) read DEFECT_LAG, as step 3's reading said |
+| **I3 fetch-to-judge gap** | **FAIL**: 552 gap-only, rate 12.2% against the 1% bar |
+| **I4 no pass refused** | **FAIL**: one symbol, JUP-USD.CC, on four intervals |
+| P1 never-refetched | O4 reads every copy fresh (RED as planted); O5 refuses all 50 |
+| P2 day line | O2 raises 67 false alarms on 3,686 healthy files at J (RED as planted); O5 raises 0 |
+| P3 dead tail | O1 passes every 20-day-dead copy (RED as planted); O5 refuses all 50 |
+| twins | 0 refusals by any arm, both seeds |
+
+**What the FAILs are, read after the verdict and not used to change it.**
+- **I3 measured carried records, not judgments.** All 552 gap-only refusals are records with
+  `"carried": true`: 3,998 of the file's 4,535 records are carried forward from earlier runs, each judged on
+  its own day. The pre-registration set J to the file's top-level `run_on` for every record. So I3 counted
+  caches that were not re-judged at J and had not been refetched since, which is the condition a carried
+  record already implies. **Among the 537 records judged at J, the gap-only count is 0.** That is a
+  defect in the pre-registration's population, stated here and not repaired in place.
+- **I4 keyed on the symbol, not the series-interval.** The one hit is `JUP-USD.CC|value|2026-09-01`,
+  `judged: PASSED`, a DAILY cell. JUP's daily file is fresh (EODHD, last 2026-11-28, fetched 2026-11-29).
+  O5 newly refuses only JUP's binance 15m and 1h files, last 2026-11-11, and the 4h and 8h cells built from
+  the 1h file. The pass does not stand on any series O5 refuses. Step 3's plan read *"whose data date is on
+  or after the series' last"*, and section 11 dropped that clause. The rule as registered fires, so I4
+  FAILS as registered.
+- **An observation, not routed here:** JUP's binance 15m sidecar reads `last` 2026-11-11 07:15 with
+  `fetched_on` 2026-11-10, a last bar a day after its own fetch day. Clock or labelling, unread; it is named
+  so the next reader routes it (R4) rather than inheriting it.
+
+**What the result says about O5, as registered: NOT recommended.** By section 11's own rule ("Over 1%, I3
+FAILS and the recommendation is overturned, not adjusted"), O5 at the file's run day is overturned. **What
+the result does not show:** that O5 refuses healthy series at a real judging day. Both FAILs come from how
+the population and the pass key were written, and neither invariant was evaluated on what it was meant to
+measure.
+
+**What follows, by the method, before any ask.**
+- A SECOND pre-registration, committed alone, with a NEW gate (this one stays as committed):
+  - J is each record's own judging day;
+  - I3 is evaluated on the records judged at the file's run day (the 537), with carried records reported
+    separately;
+  - I4 is keyed by series-interval, with the data-date clause.
+- Its other invariants, plants and bars stay as here: no line moves after a result.
+- If it is GREEN, the ask goes to Hussain with both runs. If it is RED, the recommendation falls to step
+  3's fallback (the check kept in SHADOW at the judging day).
+
+**Agreement:** the three legs agree that a day count is the wrong unit: the code reads the bound in
+sessions, P2 shows a 3-day intraday line raising 67 false alarms over the holiday week, and the NYSE calendar
+puts a closure and an early close inside that same week. They agree that a dead or lagging feed passes the
+30-day line: KVUE on five intervals and VELODROME on four, with P3 passing every dead copy. They DISAGREE on
+whether a judging-day reading is safe to gate on. The contrary source (SRE Workbook) and the measured
+fetch-to-judge gap both warn that a cache's age is not its vendor's staleness. This run could not settle it,
+because its population was the file's carried records and not the day's judgments. That disagreement is
+what the second pre-registration exists to decide.
