@@ -4,7 +4,7 @@ Session A1, worktree wt-A1, cluster F199-PIT-REPLAY-PROOFS, row CL-972 (K05/evid
 2026-11-29. The route, the first measurement and the finding are in
 `research/R-F199-pit-replay-proofs.md` Part 7 (commit 17c86e30); this note carries the four steps.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **The ruling the ask is about.** Ledger note 905f4bc5, decision 3, taken as recommended (*"yes for
 items 12"*): *"A strict as-of leg for the PIT replay. Recommend yes, record-only. The replay is live
@@ -108,3 +108,47 @@ The obstacle the ruling named ("reads today's series") is not the one that binds
 already reads exactly the judged bars, inside the judge's act. **Ninety percent of the history
 any window covers was never recorded as first published, and no build on our stores can recover
 it.** Any option except (c) answers LF01.10 only for bars published after the build lands.
+
+## 2. Step 2 — the sources, graded, read at each of step 1's breaks (2026-11-29, session A1)
+
+Fetched 2026-11-29 by a research-leg agent. The two sources that decide options (b) and (c),
+EODHD's methodology page and Norgate's price page, were fetched AGAIN by a second agent and
+every quote below from them matches that second read word for word. S1 and S2 were read from
+the PDF text. S6 was reachable only as an abstract and is NOT USED.
+
+| # | Source | Read | Grade | Finding, quoted | Scope, and where it stops short of our case |
+|---|---|---|---|---|---|
+| S1 | Croushore & Stark, "A Funny Thing Happened on the Way to the Data Bank", Philadelphia Fed *Business Review*, Sep/Oct 2000, https://www.philadelphiafed.org/-/media/FRBP/Assets/Economy/Articles/business-review/2000/september-october/brso00dc.pdf | full text (PDF) | B-level as a source here: the authors' own non-refereed summary of their refereed real-time data set (*J. Econometrics* 2001, not fetched) | *"the results of empirical research in macroeconomics sometimes change significantly when revised data are used."* and, the other way, *"we concluded that most empirical work in macroeconomics holds up fairly well when the vintage of the data is changed, but some empirical methods ... are more sensitive to vintage than others."* | Estimated macro aggregates, not traded prices. It establishes that vintage can matter and that how much depends on the method. It does not say how much for a trading rule. |
+| S2 | Schwarz, Walter & Weiss, "Rewriting CRSP's History", *JFQA*, 2026-02-24, https://jfqa.org/wp-content/uploads/2026/02/26501_Rewriting_CRSP_History.pdf | full text (PDF) | A-minus: peer-reviewed, one study, not replicated | **Against the ask's premise:** *"Reassuringly, average premia and their significance remain largely unaffected, suggesting CRSP changes mainly introduce unsystematic variation without altering key asset pricing conclusions."* Its own limit: *"we cannot rule out that specific asset pricing applications with specific methodological choices might yield significantly different conclusions about the cyclicality of premia."* Measured: 9.62% of monthly US stock returns rewritten by more than 1 bp, 97.7% of it from dividend reinvestment timing | Monthly cross-sectional sorts averaged over 1968-2023, and one vendor's methodology change, not value corrections. Our rules are single-instrument timing rules judged on short holdouts, where unsystematic variation does not average out. It does not reach crypto, FX or intraday. |
+| S3 | EODHD, "Data Methodology", https://eodhd.com/help/methodology | full page, read twice | B: EODHD sells end-of-day, intraday and fundamentals data, and is our vendor | Under "Is the data versioned? ...": *"No. We provide only the current version of the data."* and *"A correction overwrites the existing record, and change timestamps are not stored."* Under "Can historical data be corrected later?": *"Yes. Previously published bars, splits and dividends can be corrected, and there is no fixed correction window."* and *"adjusted_close is recalculated across the whole history every time a new split or dividend is added"*. On the remedy: *"Because raw OHLC is not rewritten for corporate actions, you can also rebuild an as-of adjusted series yourself"* and *"To reproduce what was available on a given date, keep dated snapshots of your downloads and compare them."* | The vendor's own statement of its process; no measurement. It is decisive on availability, and it says the same as step 1's measurement. |
+| S4 | Norgate Data, US stock market packages, https://norgatedata.com/stockmarketpackages.php | full page, read twice | B: Norgate sells end-of-day equity data subscriptions | *"12 months = USD 630"* (Platinum, *"Historical data back to 1990."*, *"Also includes access to delisted securities and historical index constituents."*); *"12 months = USD 787.50"* (Diamond, back to 1950). The phrases "as first published", "point-in-time" and "unrevised" do not appear on the page. | Buys survivorship-free US end-of-day history (CL-58's question), NOT first-release prices. US equities only, daily only. |
+| S5 | Portfolio Optimizer, "Adjusted Prices Without Look-Ahead Bias", https://portfoliooptimizer.io/blog/adjusted-prices-without-look-ahead-bias/ | full page, through the fetch tool's summariser (one read) | B: sells a portfolio API including forward-adjusted prices, the remedy it argues for | *"the backward-adjusted price on any given past date depends on all future events."* SPY's 2021-12-31 adjusted close read 473.50 on 2022-05-04 and 471.47 on 2022-06-18 | One ETF and the price series only, no rule result. Also cited by A11 in R-CL984-1 step 2. |
+| S6 | Ince & Porter 2006, *J. Financial Research* | ABSTRACT ONLY, NOT USED | — | — | — |
+
+**Searched and not found:** a vendor that sells as-first-published daily price vintages, with a
+published price. Norgate (S4) is the nearest published price, and it buys something else.
+Sharadar's only figure came from a third-party listing and is not used. No public WRDS/CRSP price
+page was read. **So (c) has no cost figure with a primary source: no vendor page read offers the
+product.**
+
+### Each step-1 break, read against the sources
+
+- **(a)** S3 is the vendor confirming step 1: there are no vintages to fetch, and the remedy it
+  names (*"keep dated snapshots of your downloads"*) is exactly what the vintage ledger plus
+  `kept_blocks` does. (a) is the vendor's own recommended route, and it covers history only from
+  when the snapshots began.
+- **(b)** S3 supports the mechanism for the back-adjustment share: *"rebuild an as-of adjusted
+  series yourself"* from raw OHLC and dated splits and dividends. The same page bounds it:
+  corrections overwrite *"and change timestamps are not stored"*, so the 70% of losses that are
+  corrections stay lost. S5 and S2 agree that back-adjustment changes the past series. S2 says
+  the effect on long-run averages is small, and step 1 says it is 30% of 4% of the bars.
+- **(c)** No source offers it. S4's USD 630 a year is the price of survivorship-free US history,
+  not of first prints. Stated plainly: (c) has no product to buy among the vendors read.
+- **(d)** S2 is the strongest source for (d): if restatements mostly add unsystematic variation,
+  the verdict-change share may be small, but its own limit and our setting (single-rule timing,
+  short holdouts) leave that unmeasured. S1: the effect depends on the method, so it is ours to
+  measure, not to assume.
+- **E (worth pre-registering):** on the few windows where it can be done, replay on today's
+  adjusted series and on a series rebuilt from raw OHLC and dividends dated before each bar.
+  That measures the back-adjustment share's effect on a verdict, the one part of the question our
+  stores and S3's remedy can reach.
