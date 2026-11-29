@@ -332,3 +332,89 @@ before adoption.
 **Materiality, stated with the recommendation.** On today's record no pass and no stale-window trial stands on
 any series O5 would newly refuse (M4). The gain is refusing dead series earlier (KVUE at 1 session rather
 than 30 days) and the creation budget that saves. It is not a correction of any verdict.
+
+## 11. Step 4 — the pre-registration (committed alone, before any code)
+
+**Hypothesis.** O5 (step 3) refuses every dead or lagging series that O1 passes, refuses no healthy series,
+and its judging-day reading creates no refusals out of the fetch-to-judge gap alone. Each of these is
+measured on our stores at one judging day.
+
+**Gate:** `scripts/mc_cl807_staleness_sessions.py`, committed ALONE after this section and before any scored
+run. It is read-only over the live tree's `data/cache/*.provenance.json` (through `read_shared_text`),
+`data/loop_state/bg_data_gate.json` and `data/loop_state/bg_progress.jsonl`. It writes one record through
+`gate_report.write_record` under `artifacts/mc_cl807_staleness_sessions/`.
+
+**The arms, all on the SHIPPED readers.**
+- **O1:** `stale_age_days`, 30 calendar days from the sidecar's `last` to the judging day.
+- **O4:** `data_defects.staleness(sidecar)` as shipped, at fetch.
+- **O5:** O1 OR (`freshness.assess(sidecar, as_of=J)` excess over its own tolerance > 0), where J is the
+  judging day.
+No arm introduces a figure. The 30 and the one-session tolerance are the existing ones.
+
+**Population.** Every price-series sidecar (`freshness.not_a_series` is None) of every series-interval with a
+record in `bg_data_gate.json`, matched by symbol and declared interval. J = that file's top-level `run_on`.
+The 4h and 8h records read the sidecar the loop reads for them: the one whose declared `interval` the cache
+holds. A record with no matching sidecar is counted and reported, never judged.
+
+**Invariants (each PASS or FAIL; all must pass for GREEN):**
+- **I1 coverage:** every series-interval O1 refuses, O5 refuses (the backstop holds by construction; tested,
+  not assumed). Every one of step 1's 16 (`m2_out.txt`) that is still in the record is refused by O5.
+- **I2 no clean false alarm.** For every series-interval O5 refuses and O1 passes, the adjudication rule
+  below must return DEFECT or UNDETERMINED. CLEAN-FALSE-ALARM must be 0.
+- **I3 the fetch-to-judge gap is immaterial.** Count the series-intervals O5 refuses at J whose at-fetch
+  reading is within tolerance AND whose `last` is the newest open session at or before `fetched_on`. Those
+  are refused only because the cache aged. **Bar, chosen a priori:** at most 1% of the population. Basis: a
+  refusal routes to DEFECT_REFETCH, whose cure is one fetch, so a small rate costs a refetch, not a verdict.
+  1% is the line above which a refetch-before-judge route would be the better mechanism (the step-3
+  overturn). Over 1%, I3 FAILS and the recommendation is overturned, not adjusted.
+- **I4 no pass refused.** No series-interval O5 newly refuses carries a `judged: PASSED` or `FINAL PASS`
+  outcome in `bg_progress.jsonl` on its symbol. Each hit is listed, and any hit FAILS I4.
+
+**The adjudication rule (I2), fixed here.** For a series S that O5 refuses and O1 passes:
+1. **DEFECT (feed lag):** another cached file of the SAME symbol, from any endpoint, has a bar strictly later
+   than S's `last`. The instrument traded after S's feed stopped.
+2. **DEFECT (vendor dead):** `bg_progress.jsonl` records a `no data:` outcome naming a 404 or NotFound for the
+   symbol.
+3. **CLEAN-FALSE-ALARM (thin):** neither of the above holds, and S's own history makes the gap unsurprising.
+   Over the 60 venue-open days before S's `last`, let p be the fraction with no bar in S's CSV. The run of k
+   missing open days at J is unsurprising when p^k >= 0.05. The 0.05 is chosen a priori: the conventional
+   level at which an observed run is not evidence against "no trading".
+4. **UNDETERMINED:** neither DEFECT test fires and p^k < 0.05. That is a stall the history says is unusual,
+   with no proof of lag or death. It is counted and listed, never folded into either side, under the
+   standing hold-only rule for indistinguishable states.
+
+**Plants (RED) and twins (GREEN), on the same readers.** The planted sidecars are copies of real ones, drawn
+by seed from the population, with only `last` and `fetched_on` changed. They are held in memory, and nothing
+under the live tree is written.
+- **P1 `--plant-never-refetched`:** `fetched_on` = J - 40 days and `last` = that same day. O4 must read it
+  fresh (the defect O4 has) and O5 must refuse it.
+  - *RED condition:* I5 ("a never-refetched cache is refused by the evaluated arm") is evaluated on O4 and
+    must read FAIL.
+  - *Twin:* the same file with `fetched_on` = J and `last` = J - 1 day. Every arm quiet.
+- **P2 `--plant-day-line`:** the evaluated arm swapped for O2, with an intraday line of 3 calendar days, on
+  the healthy population at J (2026-11-29, the Thanksgiving week). The false-alarm count on healthy files
+  must be above zero (RED).
+  - *Twin:* the same healthy files under O5, which must read 0 refusals. Healthy = at-fetch tolerance met
+    AND `last` within one venue-open day of J.
+- **P3 `--plant-dead-tail`:** a copy per drawn file with `last` = J - 20 days and `fetched_on` = J. I6 ("a
+  dead tail is refused") evaluated on O1 must FAIL, and O5 must refuse every copy.
+  - *Twin:* `last` = J - 1 day, refused by no arm.
+
+**Seeds.** Fixed 20261129 and 7. Fresh: the run day passed as `--seed`. The seed only draws the 50 planted
+files per plant. The census is deterministic.
+
+**What counts as a fail.**
+- Any of I1-I4 FAIL on the clean run: O5 is NOT recommended, and the note says which invariant broke.
+- A plant reading GREEN, or a twin reading RED: the gate is VOID. It is repaired under a NEW
+  pre-registration, never by editing this one.
+- Fewer than 4,000 series-intervals judged: VOID (the record is 4,535 today).
+
+**Scenario coverage (owed by the method).** The research covered:
+- the holiday-week calendar (P2, at the real J);
+- a dead feed (P3, plus the KVUE and VELODROME records);
+- a lagging feed (adjudication rule 1, plus AHCHY, ANPDY and NCLTY);
+- thin trading (rule 3);
+- the never-refetched cache (P1).
+Not covered: venue outages (no source and no record), and venues `session_calendar` does not register. A
+sidecar naming an unregistered venue is counted and reported by the gate, and `freshness.assess`'s own
+fallback is left as it is.
