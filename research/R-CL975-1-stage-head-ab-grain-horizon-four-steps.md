@@ -117,3 +117,84 @@ record. That figure was an assertion, not a measurement (R1).
 * (ii) What do sequential tests require, and does peeking at a fixed-horizon
   test bias it (H1 against H2)?
 * (ii) What exact test fits two rare rates (H1)?
+
+
+## 2. Step 2 — graded sources, full text, at each break
+
+Read by a research leg on 2026-11-29. Grades are on addendum 411's scale. **Limits
+that apply to every row:**
+- No PDF decoded in this run. Every arXiv source was read as ar5iv HTML, first
+  100,000 characters only, so each paper's later sections are unread.
+- Each quote passed through the fetch tool's extractor, and several are clause
+  fragments.
+- Venues and affiliations marked "from memory" were not verified here.
+
+Sources whose full text did not load are listed, and **no quote is drawn from
+them**: VanderWeele 2013 (Biometrics; reCAPTCHA and 403), Prentice 1989 (a
+scanned PDF), Gu, Ng, Tang & Schucany 2008 (404), and Krishnamoorthy & Thomson
+2004 (did not decode). Fleming & DeMets 1996, cited at station 3, is
+second-hand only and is not used here.
+
+### At the breaks of CM-S and F: a switchback on a shared pool
+
+| Grade | Source | Quote (section) | Scope, and what it says here |
+|---|---|---|---|
+| A | Bojinov, Simchi-Levi & Zhao, "Design and Analysis of Switchback Experiments", Management Science 2023, ar5iv 2009.00148 (first 100k of 222k characters) | §2.1: m-carryover *"requires practitioners to use their domain knowledge to choose an appropriate m"*. After Theorem 2: *"practitioners should set each period to be almost as long as the order of the carryover effect"*. §5.1.2: *"it is better to select p to be slightly larger than the true m as opposed to significantly smaller"* | Its model assumes carryover dies within m periods. Here, a treatment sweep marks cells done for 21 bars (21 days at 1d), so carryover lasts the re-ask floor and the switch period would have to be weeks. **Arguing the other way, same paper (§4.3):** under misspecification *"the exact inference procedure as in Section 4.1 remains valid"*, only the asymptotic one is off-centre. |
+| A | Johari, Li, Liskovich & Weintraub, "Experimental Design in Two-Sided Platforms", arXiv 2002.05670 (first 100k of 222k characters; Management Science, from memory) | §1: *"In a TSR design, both customers and listings are randomized to treatment and control."* TSR gains come *"albeit at the cost of moderate increases in variance"* | Randomizing both sides blocks the competition, at a variance cost. The extractor reports no budget split in the part read. |
+| B | Liu, Mao & Kang, "Trustworthy Online Marketplace Experimentation with Budget-split Design", arXiv 2012.08724 (full page; an industry team testing its own platform, from memory LinkedIn) | §3: *"If these interactions are blocked, the cannibalization bias will not exist."* §4: *"Effectively every treatment now owns a standalone marketplace."* §6: *"Future work is need to accurately compute the variance estimators under the budget-split design."* | The remedy for shared-pool interference is the split (CM-B). Its cost is half-sized arms and an unquantified variance. **Arguing the other way on cost (§5.1):** better power than switchback designs in their tests. |
+
+### At the break of CM-B: greedy ordering starves what it does not rank
+
+| Grade | Source | Quote (section) | Scope, and what it says here |
+|---|---|---|---|
+| A | Russo, Van Roy, Kazerouni, Osband & Wen, "A Tutorial on Thompson Sampling", arXiv 1707.02038 (first 100k of 261k characters; FnT ML, from memory) | §2: *"A shortcoming of the greedy approach, which can severely curtail performance, is that it does not actively explore."* §3: *"the algorithm can get stuck, repeatedly applying a poor action."* On probability matching (§3): *"the probability that the random estimate drawn for the action exceeds those drawn for other actions"* | Bernoulli bandits with independent arms. The remedy it names is to select in proportion to the probability of being best, not greedily. |
+| A | Bastani, Bayati & Khosravi, "Mostly Exploration-Free Algorithms for Contextual Bandits", arXiv 1704.09011 (first 100k of 226k characters; Management Science, from memory). **Argues the other way.** | §1: greedy is asymptotically optimal under covariate diversity, *"the covariance matrix of the observed contexts conditioned on any half space is positive definite"*. Their own limit (§1): greedy *"may achieve linear regret some fraction of the time"* | Linear rewards, continuous contexts. Ours are discrete family keys, and the condition was not checked against them. Greedy-First adds exploration *"only when it is confident"* greedy is failing. |
+| A | Perdomo, Zrnic, Mendler-Dünner & Hardt, "Performative Prediction", ICML 2020, ar5iv 2002.06673 (first 100k of 141k characters) | Theorem 3.5: with a β-jointly smooth, γ-strongly convex loss and ε < γ/β, *"the iterates θ_t of RRM converge to a unique performatively stable point"*. Proposition 3.6(c): *"RRM does not contract if ε⩾γ/β=1"* | A head retrained each sweep on the cells it chose converges only under conditions nobody has checked here. A stable point need not be optimal. **Arguing the other way, same theorem:** where the conditions hold, it converges at a linear rate. |
+
+### At the break of H3: a surrogate for a rare endpoint
+
+| Grade | Source | Quote (section) | Scope, and what it says here |
+|---|---|---|---|
+| A | Athey, Chetty, Imbens & Kang, "The Surrogate Index", arXiv 1603.09326 (first 100k of 201k characters). **Argues FOR surrogates.** | Abstract: *"Under the Prentice surrogacy assumption, which requires that the primary outcome is independent of the treatment conditional on the surrogates, we show that the average treatment effect on the surrogate index equals the treatment effect on the long-term outcome."* | **Its own case against, same paper:** Remark 1, *"this assumption has no testable implications"*; §5, *"in practice Surrogacy may not be satisfied"*; §5.2, bounds under violation are *"in general... uninformative"*. The head is fitted to P(judged), so ordering by it acts on the judged rate directly. That is exactly the route by which surrogacy fails. |
+
+### At the breaks of H1 and H2: peeking, and sequential validity
+
+| Grade | Source | Quote (section) | Scope, and what it says here |
+|---|---|---|---|
+| B | Johari, Pekelis & Walsh, "Always Valid Inference", arXiv 1512.04922 (first 100k of 155k characters; authors tied to a commercial A/B platform, from memory Optimizely) | §1: *"Type I error can easily increase fivefold."* §3: *"independent observations from an exponential family"*. §6.1: *"Extensions to other allocation policies, such as data-dependent bandit schemes, will be the subject of future work."* | Peeking at H1 is the fivefold hazard. H2 covers data-dependent STOPPING, not data-dependent ALLOCATION, and a sweep-refitted head is the latter. |
+| B | Deng, Lu & Chen, "Continuous Monitoring of A/B Tests without Pain", arXiv 1602.05549 (full page; a platform team describing its own practice, from memory Microsoft). **Argues the other way.** | *"we formally prove the validity of Bayesian testing with continuous monitoring when proper stopping rules are used"*. Own caveats: *"Bayesian test makes extra assumption that prior odds are also known"*; *"continuous monitoring is not always recommended."* | Monitoring can be valid under a known prior. We have no prior for an ordering lift that is not itself a guess. |
+
+### At the break of H1: an exact test for two rare rates
+
+| Grade | Source | Quote (section) | Scope, and what it says here |
+|---|---|---|---|
+| B | Pandey, Dang, Shafriri, Chintalapati & Kim, "Breaking hypothesis testing for failure rates", arXiv 2001.04045 (first 100k of 144k characters; an unrefereed industry preprint, nothing sold) | §2.1.2: *"We have thus reduced the two sample rate test to a one sample Binomial test on the probability of success, p."* §2.1: *"This test is mathematically proven to produce the best false negative rate (power) given any false positive rate"* | One-sided. Conditioning on the total passes and testing their split between the arms is the exact test H1 needs. |
+| B | statsmodels, `test_poisson_2indep` documentation (a library documenting itself, nothing sold) | *"exact conditional test based on binomial distribution"* (`exact-cond`); *"midpoint-pvalue of exact conditional test"* (`cond-midp`) | An implementation exists, citing Gu et al. 2008 (unread). The library recommends no method. |
+| C | ptools R documentation, `e_test` (second-hand). **Argues the other way.** | Cites Krishnamoorthy & Thomson 2004's title, *"A more powerful test for comparing two Poisson means"* | The conditional test may not be the most powerful. Never leaned on: the paper was not read. |
+
+### What the sources give each option
+
+* **F.** Nothing in the sources bears on two priors sharing one seam. That stays
+  a question about the estate's own rulings (D7 §3.2), not the literature. Its
+  switchback inherits Bojinov et al.'s carryover rule: a period as long as the
+  21-bar re-ask floor.
+* **I.** No source rescues an instrument key with a median of 2 looks.
+* **CM-S.** Bojinov et al.'s model assumes carryover dissipates. Depletion by
+  the done-set lasts the re-ask floor, so the switch period would be weeks and
+  the number of independent periods few. Johari et al. and Liu et al. name
+  blocking the interaction as the remedy. Weakened.
+* **CM-B.** Liu et al.'s split is the named remedy, at an unquantified variance
+  cost. Russo et al. name greedy starvation and probability matching as its
+  remedy. Bastani et al. argue greedy can be fine, under a condition our
+  discrete keys were not checked against. Perdomo et al. make the head's
+  refit-on-own-choices a convergence question. **The refinement left open:
+  probability-proportional selection, or a fixed random slice, in place of
+  pure greedy.**
+* **H1.** Peeking is the hazard (Johari, Pekelis & Walsh). An exact
+  conditional test exists (Pandey et al.; statsmodels). The horizon stays S4's.
+* **H2.** Outside its own validity conditions: the head's allocation is
+  data-dependent.
+* **H3.** The surrogate's condition *"has no testable implications"* (Athey et
+  al.), and the head is fitted to the surrogate. It can stand beside the
+  endpoint, never in its place.
+* **H4.** A ruling act, not a literature question.
