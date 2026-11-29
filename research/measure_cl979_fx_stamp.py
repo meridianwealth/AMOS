@@ -9,6 +9,7 @@ Read only, on a cache folder (the live one is passed). For each pair, over the l
 Prints medians, p90 and max to stdout; writes nothing.
 
     py -3.14 research/measure_cl979_fx_stamp.py <cache dir> [PAIR ...]
+    py -3.14 research/measure_cl979_fx_stamp.py <cache dir> --scan [PAIR ...]
 """
 import csv
 import datetime as dt
@@ -32,8 +33,32 @@ def _rows(path):
     return out
 
 
+def scan(cache: Path, syms) -> None:
+    """Which 1h close the daily row dated D matches best: for each offset h in
+    hours from 00:00 UTC of D (-26..+25), the median |row D / 1h close at
+    00:00 UTC D + h - 1|; the three best printed."""
+    for sym in syms:
+        px = _rows(cache / f"{sym}_FOREX_1h.csv")
+        daily = {k[:10]: v for k, v in _rows(cache / f"{sym}_FOREX_daily.csv").items()}
+        res = []
+        for h in range(-26, 26):
+            g = []
+            for ds in sorted(daily)[-260:]:
+                d = dt.datetime.fromisoformat(ds)
+                v = px.get((d + dt.timedelta(hours=h - 1)).strftime("%Y-%m-%d %H:%M"))
+                if v:
+                    g.append(abs(daily[ds] / v - 1))
+            if len(g) > 50:
+                res.append((round(st.median(g), 6), h, len(g)))
+        res.sort()
+        print(f"{sym}: best (median, hours from 00:00 UTC of D, n): {res[:3]}")
+
+
 def main() -> int:
     cache = Path(sys.argv[1])
+    if len(sys.argv) > 2 and sys.argv[2] == "--scan":
+        scan(cache, sys.argv[3:] or PAIRS)
+        return 0
     for sym in (sys.argv[2:] or PAIRS):
         px = _rows(cache / f"{sym}_FOREX_1h.csv")
         daily = {k[:10]: v for k, v in _rows(cache / f"{sym}_FOREX_daily.csv").items()}

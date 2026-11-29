@@ -94,3 +94,59 @@ also enters the order tag (`_order_identity(strategy_id, bar_close, ...)`).
 (o1)(ii)); what the Perold and delay literature define the decision price and decision time to be;
 and whether the per-period clock reading (`series_clock.reading_for`) can be asked on the live
 path at send time.
+
+## 3. Step 1, continued — the clock is per SYMBOL, and two refinements of (o1) broken alone (2026-11-29)
+
+**Measured, which hour a daily row dated D is.** `research/measure_cl979_fx_stamp.py --scan`
+(live cache, read only, last 260 days per pair). For each pair, the median |row D / the 1h close
+at 00:00 UTC of D + h| over h from -26 to +25 hours, best h kept:
+
+| Pair | Best h (hours from 00:00 UTC of D) | Median gap |
+|---|---|---|
+| CHFZAR | 0 | 0.035% |
+| CHFSGD | 0 | 0.013% |
+| MXNZAR | 0 | 0.032% |
+| EURUSD | +21 | 0.027% |
+| GBPUSD | +21 | 0.011% |
+| USDJPY | +21 | 0.016% |
+| AUDUSD | +21 | 0.033% |
+
+Across all 152 pairs with both a 1h and a daily file:
+
+| Best h | Pairs | Examples |
+|---|---|---|
+| 00:00 UTC of D (h −1 to +1), gap ≤ 0.1% | 35 | AUDMXN, AUDZAR, CADZAR, CHFNOK |
+| about 17:00 NY of D (h +20 to +23), gap ≤ 0.1% | 66 | AUDUSD, AUDJPY, CADCHF |
+| about 17:00 NY of D, weak (gap > 0.1%) | 8 | the JPY crosses |
+| another hour or no clean match | 32 | MXN and SEK crosses, self-pairs like EUREUR |
+| too few rows to read | 11 | |
+
+So the vendor's daily row is the 17:00 New York close for the majors and most liquid crosses. For
+the crosses it builds (CHFZAR, CHFSGD, MXNZAR, all three on the live T2 list), it is the price at
+00:00 UTC of D. **The row's claim is right for the live T2 FX strategies and wrong as a general
+statement**: on 66 pairs the 17:00 NY stamp is correct. This is CL-410's finding again: the clock
+belongs to the symbol and the period, not to the asset class (`series_clock` header: *"One lag per
+symbol, which the row's measurement reads, is wrong for every year it does not cover"*).
+
+**A third clock on the same row.** The completeness calendar (`runtime/session_calendar.py`, venue
+`fx`) closes an FX daily bar at 00:00 UTC of D+1: *"the latest candidate is the one that never
+trusts an open bar. Provisional R-F14-1."* So the forward stage admits row D a day after the price
+is final for the crosses, and about 2-3 hours after it for the majors. That is a declared,
+deliberately late choice, not this row's defect, and it bounds every option below: T2's
+closed-by-send check must not admit a row the forward stage would still withhold.
+
+**(o1) splits in two. Each is broken alone:**
+- **(o1c) Re-stamp every `.FOREX` row at 00:00 UTC of D, a constant.** Broken by the table: on the
+  66 + 8 pairs whose row is the 17:00 NY close, it would stamp the price 21-22 hours EARLY. That is
+  the same error in the other direction, on more pairs than it fixes.
+- **(o1r) Re-stamp at the symbol's measured clock** (`series_clock.reading_for(symbol)`, the
+  per-quarter reading CL-410 built), and keep the ADMISSION time at the completeness calendar's
+  close. Breaks: (i) where the reading is UNMEASURED or the pair reads no clean hour (43 of 152),
+  no stamp is known, so the record must say UNMEASURED rather than guess (clause (c)). (ii)
+  `reading_for` computes correlations over the cache when asked. Whether that is affordable at
+  send time on the live path, or must be read from a stored reading, is not yet measured. (iii)
+  Two stamps per decision (the price's own time, and the time the row was admitted) change the
+  journal's row shape, which `execution_delay` and the shortfall reader would have to read.
+
+(o2) and (o3) are unchanged by this. (o2)'s re-label is wrong on 74 pairs for the same reason as
+(o1c). (o3) is not affected by the clock, since it reads a 1h bar by its own stamp.
