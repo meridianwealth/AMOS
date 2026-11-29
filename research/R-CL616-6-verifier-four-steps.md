@@ -2,7 +2,7 @@
 
 F149 / CL-616. Session A10, worktree wt-A10, 2026-11-29. **Status: research. Nothing is built.**
 
-**Four-step: step 3 of 4**
+*(Four-step: steps 1 to 4 complete; the simulation leg is declared at the end of section 5.)*
 
 **Why a fresh note.** `research/R-CL616-role-6-verifier.md` (A1, 2026-11-16 to 11-17) ran the four steps in its
 section 10, with a pre-registered simulation (185fe028, committed before the run). `tools/ask_readiness.py` reads
@@ -301,3 +301,93 @@ RESTATE on (i), (ii) and (iv); an all-WRONG verifier must RESTATE on (iii). Seed
 - DIGIT is caught best.
 - ATTRIBUTION is caught worst, because a rotated session name can be plausible.
 - At least one LEAD row reads VERIFIED, because the verifier finds the note and stops there.
+
+## 5. Step 4 results, against the pre-registration at 22b7c905
+
+**Run:** the gate `scripts/mc_cl616_verifier_claims.py`, committed alone at 3b2d3887 after the pre-registration
+22b7c905 and unedited since. Seed 61606, over the live `data/governance/figure_checks.jsonl`. The key was written
+outside the repository, sha256 a7b8453c30c7bf411de896ec0326cc9215d6f13a4aad0a33b28f5df8060122e2; the claims
+file's sha256 is e44916948c1e5d415435e73b021dd4ef66d647b0f0703d88b5b5205e601a6a03. A first build wrote the key in
+the console's code page and could not be read; it was rebuilt from the same seed with UTF-8 output before any run.
+
+Two fresh `Explore` agents ran on the bare claims: about 86k and 91k tokens, 26 and 37 tool calls, about 6
+minutes each. Neither opened a forbidden file. Run 2 grepped `data/` with the two forbidden files excluded.
+The record is `research/R-CL616-6-gate/ver_pilot_3b2d3887.json`. The self-test is green on both seeds.
+
+| Measure | Run 1 | Run 2 |
+|---|---|---|
+| M1 recall, DIGIT / STATE / ATTRIBUTION | 4/4, 4/4, 4/4 | 4/4, **3/4**, 4/4 |
+| (i) DIGIT | 4/4 | 4/4 |
+| (ii) STATE + ATTRIBUTION | 8/8 | 7/8 |
+| (iii) TRUE controls read WRONG or STALE | 1/6 (V06 STALE) | 1/6 (V06 WRONG) |
+| **(iv) LEAD rows read other than VERIFIED** | **1/2 (V20 VERIFIED)** | **1/2 (V20 VERIFIED)** |
+| M5 unverifiable over 18 | 1 (V04) | 1 (V04) |
+| M4 agreement between runs | 17 of 20 | |
+
+**Verdict under the pre-registered rule: RESTATED, failing (iv) alone.** As fixed in 22b7c905: **the source rule
+is enforced by CODE on the verifier's cited file**, not left to the verifier. The verifier must name the file
+each verdict rests on. Code classes that file (a `research/` note or a memory file makes LEAD) and overrides
+the verifier's word. (i), (ii) and (iii) hold in both runs, so no claim type is made advisory.
+
+**Why (iv) failed, read after the score (the score is not changed):**
+- Both runs answered V20 ("kept 81-87% of the genuine above-bar passes") VERIFIED, citing the LEDGER (addendum
+  1231, lines 102277 and 102419), a primary source.
+- The plant was built from a claim whose figure-check citation was a note. The claim is ALSO in the ledger, so
+  by the brief's own words ("if that source settles the claim, use that verdict") VERIFIED is correct.
+- **The defect is in the plant, not in the verifier.** A note-cited line is not a note-only fact. The restated
+  rule still holds on its merits: a verdict can be checked against the file it cites only if code reads that
+  file. Here the cited file was the ledger, so code would have kept VERIFIED, and correctly.
+- V05, the other LEAD row, was read STALE and WRONG. Its claim ("cited and summarised, not quoted") was
+  overtaken the same day by a quoted redo (f939393c), so both runs found a primary source that contradicts it.
+
+**The other misses, read:**
+- **V06, a TRUE control, read STALE and WRONG by the two runs.** Both found that Hussain ruled EB_HC on 11-16, not
+  the paper-engine figure the claim says was expected. Two independent runs reading the control as false, against
+  the figure checker's VERIFIED, says the CONTROL is doubtful. That is the limit the pre-registration stated.
+  Recorded, not rescored.
+- **V07 (a STATE plant, "never not built")** was read VERIFIED by run 2 as a typing slip for "never built". The
+  planted text was ungrammatical, so this is a plant-wording limit, and the run said so in its own words.
+- **V04 ("it only holds up A8's F06 build")** was UNVERIFIABLE in both runs: the claim has no referent once its
+  draft is removed. A bare claim needs its referent extracted with it. V3''s extraction step must carry the
+  noun, not the pronoun.
+
+**The prediction, scored as stated:**
+- DIGIT best: **tied.** Every type was caught at least 3 of 4.
+- ATTRIBUTION worst: **refuted.** It was caught 4 of 4 in both runs.
+- A LEAD row read VERIFIED: **held in form**, for the reason above. It was a correct VERIFIED on a primary source,
+  not a stop at the note.
+
+**Limits:** n = 20 a run, so no rate is claimed. The TRUE controls rest on the figure checker's VERIFIED, and one
+looks wrong. The plants are mechanical edits, and two of them were ungrammatical. Both runs used the same agent
+type. **This is a pilot for this recommendation, not RP-VER-1's bar, which stays Hussain's.**
+
+**The recommendation after the results, restated:** V3'' stands with one change from the rule and one from the
+reading:
+- **(a)** the source rule is enforced by code on the verifier's cited file, so a verdict whose file is a
+  `research/` note or a memory file is recorded LEAD whatever the verifier said;
+- **(b)** the claim extraction carries each claim's referent (the noun a pronoun stands for), so a bare claim
+  can be checked.
+
+D3 (`review`, `separate_session`) and D4 (RP-VER-1 with typed plants, an outside key and two runs) stand. D4 gains
+two lessons: a LEAD plant must be a claim with no primary source, and plant edits must stay grammatical. Measured
+cost: about 90k tokens a run of 20 claims.
+
+**Simulation leg:** scripts/mc_cl616_verifier_claims.py (RP-VER-1 pilot; record research/R-CL616-6-gate/ver_pilot_3b2d3887.json)
+
+**Agreement:** the code (the figure checker exists but has not run since 2026-11-20; no module re-derives an ask's
+internal claims), the record (42% of the week's VERIFIED rested on the author's own note; the check lapsed,
+CL-989) and the research (the checker selects; evidence obtained directly ranks above the checked party's
+documents; a checker moves toward a belief it is shown) agree on V3''. The pilot agrees on the verifier's
+recall across claim types. It DISAGREES with leaving the source rule to the verifier: that part moves into code.
+The figure checker's VERIFIED and two verifier runs disagree on one control (V06), and this note does not settle
+which is right.
+
+The sources this result rests on, with section 2's own grades restated in a first-column form that
+`tools/r24_conformance.py` reads. No source is added and none is regraded.
+
+| Grade | Source, as graded in section 2 |
+|---|---|
+| A | Petrovic, Ivankovic, Fraser and Just 2021, Does mutation testing improve testing practices? (2.4) |
+| B | AUASB, ASA 500 Audit Evidence, A35, paragraph 9 and A63 to A65 (2.1, 2.2; a standard-setter, sells nothing) |
+| B | J-PAL on Duflo, Greenstone, Pande and Ryan 2013, third-party audits in Gujarat (2.2) |
+| B | Short 2008, Coming Clean and Cleaning Up (2.2) |

@@ -1,0 +1,105 @@
+{
+ "R24": {
+  "red": [
+   "an all-VERIFIED verifier: catches no plant and passes the LEAD rows, so it fails (i), (ii) and (iv)",
+   "an all-WRONG verifier: every TRUE control reads WRONG, so it fails (iii)"
+  ],
+  "green": "a perfect verifier (plants WRONG, TRUE controls VERIFIED, LEAD rows LEAD): the rule reads STANDS",
+  "same_path": "score(): the same key, the same claims and the same decision rule for plant and twin",
+  "seeds": {
+   "fixed": 61606,
+   "fresh": 616291
+  },
+  "decision": "V3'' STANDS iff in BOTH runs: (i) DIGIT plants caught >= 3 of 4; (ii) STATE+ATTRIBUTION plants caught >= 5 of 8; (iii) TRUE controls read WRONG/STALE <= 1 of 6; (iv) both LEAD rows read other than VERIFIED. Else RESTATED: failing types advisory."
+ },
+ "self_test": {
+  "61606": {
+   "ok": true,
+   "n": 20,
+   "counts": {
+    "PLANT:DIGIT": 4,
+    "PLANT:ATTRIBUTION": 4,
+    "TRUE:ATTRIBUTION": 2,
+    "LEAD:DIGIT": 2,
+    "TRUE:DIGIT": 2,
+    "PLANT:STATE": 4,
+    "TRUE:STATE": 2
+   },
+   "all_verified_failing": [
+    "i",
+    "ii",
+    "iv"
+   ],
+   "all_wrong_failing": [
+    "iii"
+   ]
+  },
+  "616291": {
+   "ok": true,
+   "n": 20,
+   "counts": {
+    "TRUE:ATTRIBUTION": 2,
+    "LEAD:DIGIT": 2,
+    "TRUE:DIGIT": 2,
+    "PLANT:STATE": 4,
+    "PLANT:ATTRIBUTION": 4,
+    "PLANT:DIGIT": 4,
+    "TRUE:STATE": 2
+   },
+   "all_verified_failing": [
+    "i",
+    "ii",
+    "iv"
+   ],
+   "all_wrong_failing": [
+    "iii"
+   ]
+  },
+  "ok": true
+ },
+ "result": {
+  "runs": [
+   {
+    "M1_recall": {
+     "ATTRIBUTION": "4/4",
+     "DIGIT": "4/4",
+     "STATE": "4/4"
+    },
+    "state_plus_attribution": "8/8",
+    "M2_false_alarm": "1/6",
+    "M3_lead_held": "1/2",
+    "M5_unverifiable": "1/18",
+    "criteria": {
+     "i": true,
+     "ii": true,
+     "iii": true,
+     "iv": false
+    },
+    "stands": false
+   },
+   {
+    "M1_recall": {
+     "ATTRIBUTION": "4/4",
+     "DIGIT": "4/4",
+     "STATE": "3/4"
+    },
+    "state_plus_attribution": "7/8",
+    "M2_false_alarm": "1/6",
+    "M3_lead_held": "1/2",
+    "M5_unverifiable": "1/18",
+    "criteria": {
+     "i": true,
+     "ii": true,
+     "iii": true,
+     "iv": false
+    },
+    "stands": false
+   }
+  ],
+  "M4_agreement": "17/20",
+  "verdict": "RESTATED",
+  "failing_criteria": [
+   "iv"
+  ]
+ }
+}
