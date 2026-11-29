@@ -113203,3 +113203,51 @@ LEFTOVERS: V3'' for role 6 is not built and waits for D2-g to settle and for a c
 LEFTOVERS: the re-fetch checker's agent role entry in agent_roles is part of the ruling R-CL616-4 `RULING CL-616`
 LEFTOVERS: the first live refetch_check run is a spend and waits on Hussain's word `RULING CL-616`
 LEFTOVERS: CL-616 stays open on role 4 D2 to D4, role 5 decision 1 and role 6 D1, D3 and D4 `RULING CL-616`
+
+## Addendum 1443 — F72 / CL-992 BUILT: a live fill reaches the execution record E2-4 reads, with the quote its order was placed against, and the quote survives a restart (session A12, worktree wt-A12, 2026-11-29)
+
+**The row (R3, with file and quote).** CL-992 (open-items.md, logged 2026-11-29 through the door to re-carry register item Z02 `M14-E24` after CL-798 was FIXED, CL-961's orphan): *"E2-4 (register Z02, `M14-E24`) can move only through a probe: the live bot measures each fill against the quote it was placed on and keeps that pair in memory only, so no live execution ever reaches the execution record E2-4 reads."* Handed by amos-assistant the same day: *"journal the quote with the fill, and append the measured execution to execution_record from the live bot. No live order, and it reaches the running bot only through a release."*
+
+**The gap is three gaps.** Routed in `research/R-CL992-live-fills-reach-record.md` §1 to §3; R4 step 6 (the ledger) answered, with addendum 1331's own LEFTOVER.
+- **No writer.** `runtime/execution_record.py`'s only writer was `scripts/run_execution_probe.py`.
+- **The quote did not survive a restart.** `LiveBot._snapshot_orders` dropped `quote_bid`, `quote_ask` and `quote_ts`, and a restored order is a dict, which `execution_quality` skips.
+- **The journal carried no quote.** The FILL row held price and quantity only, so not even the journal could be measured after the fact.
+- **Also found:** `run_live_loop._run` wires no `execution_quality_monitor`, so production made not even the in-memory measurement.
+
+**What was built (0091c4c7).**
+- `LiveBot` takes `execution_record`, None by default as the order journal is (CL-70), so no test or harness writes a live store.
+- `_journal_fill` puts the order's quote on every FILL row, then `_record_execution` appends the `Execution` to the record:
+  - source `"live"` (added to `execution_record.SOURCES`);
+  - recorded on the threaded clock's day, else the fill's own venue time, and with neither nothing is written rather than a day invented;
+  - an unquoted fill held as UNMEASURABLE, never clean;
+  - contemporaneous only when the stamps agree;
+  - a failed write journaled as a VENUE_GUARD row and never stopping the fill's handling;
+  - a repeated fill held once, by the store's (venue, order_id, side) key.
+- `_snapshot_orders` keeps the quote, so a restart between submit and fill does not turn the execution UNMEASURABLE.
+- `run_live_loop._run` wires `execution_record.default_path(mp.root)`, the journal's live root.
+
+It is inert while `validate_only` holds, and reaches the running bot only through a release (CL-244).
+
+**What it does that the check does not require.** It records every fill, quoted or not. It carries the quote on the journal too. It keeps the quote across a restart. It journals a failed write rather than dropping it.
+
+**Proof.**
+- `tests/test_cl992_live_fills_reach_record.py`: 3 plants (the record write, the journal quote, the restart) and 7 twins (no record path writes nothing, an unquoted fill is UNMEASURABLE, an unfilled end writes nothing, a repeated fill is held once, a restored unquoted order, an unquoted journal row, the runner's wiring).
+- On 62034ac0: 9 of 10 failed. After the build: 10 of 10 passed.
+- No Monte Carlo: no figure, threshold or policy moves (`**Simulation leg (planted run):**` in the note).
+- Break-test: it re-opens no ruling, duplicates no module (it reuses `execution_record.append_executions` and `execution_quality`'s types), and moves no cost figure. The production bot is `validate_only=True`, so no live store is written until a release runs a bot that fills.
+
+**Suite.** Focused (`tools/suite_time.py focused --run`, test-select-4, 16 files for 4 changed paths): **275 collected, 275 passed**. The door lines before it (62034ac0): focused 917 collected, 916 passed. The one red was `tests/test_health_benchmark.py` for CL-989, whose door lines are amos-assistant's and wait on Hussain, known and not this build's.
+
+**Register item, and a routing question this build cannot settle.** M14-E24 (Z02) stays OPEN. Its done-when is *"E2-4 scores once a consistent effective-vs-quoted divergence exists"*, and the live record is empty (the store `runtime/execution_record.py` names was absent on the live tree when read on 2026-11-29, so there is nothing to snapshot). So it cannot be closed with evidence.
+
+With CL-992 FIXED, the item has no open carrier again, which the close's R check refuses (CL-961). Its remaining condition is data (a live fill after Stage 0), not code, so no honest engineering row exists to carry it. Logging a fault for "no live order yet" would be a false row. Routed to amos-assistant: give Z02 a non-OPEN waiting state on the register, or name the row that owns the first live order as its carrier. CARRIES names CL-992 until that is settled.
+
+**Learn (step 23).** Addendum 1331 tagged this route LIMIT because no live order existed. A LIMIT explains an empty store, not a missing route (R4 (c)). The leftover should have been logged as a row the day it was written.
+
+RULINGS: none raised.
+
+LEFTOVERS: the in-memory execution-quality monitor is still not wired in run_live_loop, so production makes no live E2-4 check of its own — `LIMIT — the record now carries what the monitor would measure and validate_only places no order`
+LEFTOVERS: no code places an exit order, so an exit fill carries no quote of its own — `LIMIT — on_exit_submitted has no caller at Stage 0`
+LEFTOVERS: M14-E24 stays OPEN and its carrier after CL-992 is routed to amos-assistant — `LIMIT — its condition is data, not code`
+
+FILES. Build commit 0091c4c7: `adaptive_apex/runtime/live_bot.py` (`LiveBot.__init__`, `_journal_fill`, `_record_execution` new, `_snapshot_orders`), `adaptive_apex/runtime/execution_record.py` (`SOURCES`), `adaptive_apex/run_live_loop.py` (`_run`), `tests/test_cl992_live_fills_reach_record.py` (new), `research/R-CL992-live-fills-reach-record.md` (new). Door lines 62034ac0 (`adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`), vault row 69ddf2dd. `MILESTONE_LEDGER.md` (this addendum).
