@@ -110,3 +110,86 @@ the other field from the cache; it re-fetches its own. Measured cost: the 15 alt
 changed field 1 to 13 times in twenty days, so at most a few extra vendor requests a day. It does
 not stop the file from flipping and does not decide what a reader that names no field reads;
 that is (c), stated in the ask.
+
+## 6. Differential (2026-11-29, session A11)
+
+- **(G1) The vendor returns the wrong field.** Refuted by section 4: the two fields differ in the
+  way the vendor documents (source 2 below), and each file's sidecar names the field it was
+  written with.
+- **(G2) Two readers name different fields for one symbol and the cache cannot tell them apart.**
+  Confirmed in the code: `get_daily` keys `<safe>_daily.csv` by symbol alone and, on HEAD, serves
+  any existing file to any caller (`if path.exists() and not refresh:`), whatever field the
+  caller passed. The creation path names `adjusted_close` (`prospecting/catalogue_discovery.py`
+  lines 462 and 488, `prospecting/creation_universe_sync.py` lines 68 and 75); the default
+  field outside the US is `close`.
+- **(G3) The default field is wrong.** Not separable here: that is option (c), a choice of which
+  series a non-US strategy is judged on, and it goes to Hussain as an ask.
+
+## 7. Gap
+
+**Missing:** a check, on reading the cache, that the file holds the field the caller asked for.
+Today a caller that names `adjusted_close` is served raw closes whenever a no-field reader wrote
+last, with no error and no mark: up to a 96% one-day gap and 11.4% of annual return (section 4).
+
+**Built:** `market_data._field_changed` and its use in `get_daily`. A caller that NAMES a field
+and finds a file whose sidecar names a DIFFERENT field gets a cache MISS. It re-fetches its own
+field and publishes it through the existing single write site. The sidecar is read through
+`durable_replace.read_shared_text` (CL-351). A file with no sidecar, or no `field` in it, is not
+judged here. A caller that names no field is unchanged: what it reads is option (c).
+
+**What it does that the row's check does not require:** it protects EVERY caller that names a
+field, through any path (library, research, tester, loop), not just the three R-CL814-2
+verdicts the row names. It also reads the mark the writer already writes, so it needs no new
+field, no new file and no list of bad symbols.
+
+## 8. Classification
+
+Not money, a venue order, the universe or compliance; not an amendment; not an append-only
+rewrite; no new number in a decision path. The only external act is the vendor fetch the cache
+already makes. Engineering. It does not decide (c), which goes as an ask (the assistant's
+routing of 2026-11-20).
+
+## 9. Pre-mortem
+
+Assume it failed in a month. (1) *Two readers that name different fields thrash the vendor:*
+the 15 alternating files changed field 1 to 13 times in twenty days (section 2), so at most a
+few extra requests a day against 100,000. A caller that names no field never triggers a miss.
+(2) *A test fixture writes one field and names the other, so it now asks the network:* the
+fixtures that write a daily `field` (tests/test_f57_isus_research_proxy.py,
+tests/test_cl557_tester_bar_refresh.py, tests/test_cl279_money_path_source.py) are in the
+focused set. (3) *A refetch fails and the reader gets nothing where it used to get the other
+field:* the miss path is the existing fetch path, with its existing errors. Serving the wrong
+series silently is the defect, so failing loudly is the intended trade. (4) *The file keeps
+flipping:* stated, not fixed. Only (c) settles that.
+
+## 10. Research, graded
+
+| Grade | # | Source (and, for a B, what its publisher sells) | What it says | Bears on |
+|---|---|---|---|---|
+| B | 1 | IETF RFC 9111, HTTP Caching, section 4.1, rfc-editor.org/rfc/rfc9111.html (a standards document; it sells nothing, graded as primary documentation, as R-CL963 graded pandas) | the cache *"MUST NOT use that stored response without revalidation unless"* *"all the presented request header fields nominated by that Vary field value match those fields in the original request"* | the settled rule for a cache keyed coarser than the request: a stored answer is reused only when the request's selecting fields match, otherwise it is a miss. That is option (b) |
+| B | 2 | EODHD, End-of-Day Historical Stock Market Data API, eodhd.com/financial-apis/api-for-historical-data-and-volumes (EODHD sells the data) | `adjusted_close`: *"Closing price adjusted for both splits and dividends"*; `close`: *"Closing price, as traded — not adjusted"* | the two fields are different quantities by the vendor's own definition, as section 4 measured |
+| B | 2' | **Contrary**, same page, under "Raw, Split-Adjusted and Fully Adjusted Prices": the raw fields are *"the prices as they printed on the tape that day, with no adjustment for anything."* | raw close is the true traded price, so a reader that wants it (fill prices) is right to ask for it | argues against settling CL-984 by making every reader take `adjusted_close`. Neither field can be dropped, which is why (b) serves both and leaves (c) to the ask |
+
+No source arguing against miss-on-mismatch as a cache rule was found. The cost argued against it
+is the refetch, measured in section 9. Not used: anything on vendor caching beyond these two.
+
+## 11. Reconciliation, simulation and break test
+
+**Code** serves any cached field to any caller. **Vault** (the row, door ca36d8d0) says the file
+alternates and three live verdicts read a raw-close vintage. **Research** says the fields are
+different quantities and a cache keyed coarser than the request must miss on mismatch. They
+disagree only in the code, which assumed one field per symbol: an unbuilt intent from before the
+creation path named `adjusted_close` for every symbol. No figure, threshold or policy moves, so no
+Monte Carlo is owed. The plant and twins are `tests/test_cl984_field_miss.py`; the plant failed on
+HEAD (2026-11-29: 1 failed, 2 passed; with the build 3 passed). Break test: no holdout, label,
+count or cost figure is touched. No settled ruling is re-opened: (c) is not decided. Duplication:
+`tools/capability_inventory.py --check "field change"` and `--check "cache miss"` name
+`runtime/power_gate.py` and `testing/forward_series.py`, neither a cache reader. The miss reuses
+the existing fetch and `_publish`, and the sidecar read reuses `durable_replace.read_shared_text`.
+
+**Simulation leg (planted run):** tests/test_cl984_field_miss.py
+
+**Agreement:** code, vault and research agree that the two fields are different series and that
+the cache keys them by symbol alone. They DISAGREE on whether a named field is honoured; the
+build makes it so. They do not settle which field a no-field reader should get: that is (c), the
+ask.

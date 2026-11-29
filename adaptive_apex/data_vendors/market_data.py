@@ -996,6 +996,26 @@ def split_adjustment(symbol: str, series: list):
                   witness=_sr.adjusted_daily_witness(symbol, series))
 
 
+def _field_changed(path, field: str) -> bool:
+    """True when the cached daily file's sidecar names a DIFFERENT price field
+    from `field`. F14 / CL-984: the daily cache is keyed by symbol only, and the
+    creation path names `adjusted_close` for every symbol while the default reads
+    `close` outside the US, so the same file alternated between the two (15
+    non-US files since 2026-11-01; up to 96% one-day and 11.4% annual return
+    gaps between the fields: research/R-CL984-daily-field-alternation.md). A
+    caller that NAMES its field is never served the other one: this makes that
+    a cache MISS. Read through the shared reader (CL-351); an unreadable or
+    absent sidecar is not judged here."""
+    side = pathlib.Path(path).with_suffix(".provenance.json")
+    from adaptive_apex.runtime import durable_replace as _dr
+    try:
+        meta = json.loads(_dr.read_shared_text(side, encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    held = meta.get("field")
+    return bool(held) and held != field
+
+
 def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
               refresh: bool = False,
               observed_at: Optional[str] = None) -> list:
@@ -1020,7 +1040,11 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
 
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_daily.csv"
-    if path.exists() and not refresh:
+    # F14 / CL-984: only a caller that NAMES its field is protected; a caller
+    # that names none reads whatever the file holds, which is the open choice
+    # of which field a symbol's daily file means (an ask, not this build).
+    named = bool(spec.get("field"))
+    if path.exists() and not refresh and not (named and _field_changed(path, field)):
         try:
             return _split_adjusted(symbol, _read_cached(
                 path, lambda rows: [(r["date"], float(r["value"])) for r in rows]))
