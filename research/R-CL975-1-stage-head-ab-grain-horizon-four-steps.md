@@ -419,3 +419,23 @@ gate runs (R3). Where a criterion seems wrong, that goes in a new note.
 the head is not refitted inside a world (Perdomo et al.'s feedback is not
 simulated); the 38% dilution is not modelled (one arm with 13 families);
 instruments are exchangeable within a family.
+
+*Dated amendment, 2026-11-29, committed BEFORE the gate script exists (no run
+has been made; found by reading C1 against the world it is run in):* **C1 as
+written above tests the wrong null.**
+
+With a no-skill head but unequal true family rates (w_f lognormal), PP still
+changes which families run. So the treatment half's true pass rate differs
+from the control's in each world, by chance, not by skill. A rejection there is
+a correct reading of a real difference in that world, not a type I error, and
+C1 would count it as one.
+
+**C1 is amended to run on the exact null:**
+- every family has the same true rate (w_f = 1, so every r_f = 1.61e-4);
+- the head is the no-skill p_f = exp(N(0, 1));
+- in that world no ordering can change the expected pass rate, so every
+  rejection IS a type I error.
+
+The threshold (at most 0.072) and what a miss means are unchanged. The
+no-skill, unequal-rates world is still run and **reported**, read for nothing,
+so the reshuffling effect is visible. No other criterion changes.
