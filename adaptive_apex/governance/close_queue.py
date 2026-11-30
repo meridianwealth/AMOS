@@ -42,7 +42,7 @@ import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Dict, Iterable, List, Optional, Tuple
+from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 RECORD_REL = "data/governance/close_queue.jsonl"
 RUNS_REL = "data/governance/close_runs"
@@ -200,6 +200,9 @@ class Job:
     explicit_at: bool = False
     #: CL-861: runs ended by a machine stop (`MACHINE_STOP`), which do not count toward `MAX_ATTEMPTS`
     env_deaths: int = 0
+    #: F265 / CL-1001: the cluster's rows the runner last found OPEN while this close waited (its `staled` event),
+    #: [] when none or after an `unstaled` event. A close with open rows is certain to fail R, so it is not started.
+    stale: List[str] = field(default_factory=list)
 
 
 def record_path(root=None) -> Path:
@@ -262,6 +265,10 @@ def fold(rows: Iterable[dict]) -> Dict[str, Job]:
             j.state, j.why = CANCELED, r.get("why", "")
         elif ev == "repinned" and r.get("at_head"):
             j.at_head = r["at_head"]        # CL-673, CL-861: a run starts at the tip as of its start
+        elif ev == "staled":                # F265 / CL-1001
+            j.stale = [str(x) for x in r.get("rows") or []]
+        elif ev == "unstaled":
+            j.stale = []
 
         elif ev == "reported":
             j.reported = True
@@ -357,14 +364,41 @@ def _machine_stop(job: Job, boot_time: Optional[float]) -> Optional[str]:
     return None
 
 
+#: F265 / CL-1001: how often the runner re-reads the register for a waiting close's open rows. The read costs
+#: 6-12 s (measured 2026-11-30, `dispatcher.open_rows_now`, twice on the live vault), and a close waits hours to
+#: days (the queue drains about 2 a day), so a row folded is noticed well inside one close's wait. Chosen a priori,
+#: equal to `RERUN_CHECK_S`, the runner's other slow re-read.
+STALE_CHECK_S = 1800
+
+
+def stale_rows(job: Job, open_of: Callable[[str], Optional[Sequence[str]]]) -> Optional[List[str]]:
+    """Pure (F265 / CL-1001). The cluster's rows OPEN now (`open_of(cluster)`), sorted, [] when none; None when
+    the register could not be read. Unread is never read as stale: the close then runs as before, and its own R
+    check decides. A close passes R only with every row folded, and `submit` refuses one whose cheap checks fail,
+    so a row open here joined (or was reopened) after the submit, and this close is certain to fail R."""
+    rows = open_of(job.cluster)
+    if rows is None:
+        return None
+    return sorted({str(r).replace("CL-", "") for r in rows}, key=lambda s: (len(s), s))
+
+
 def tick(path, *, alive: Callable[[Job], bool], start: Callable[[Job], dict],
          read_output: Callable[[Job], str], now: Callable[[], str], cap: Optional[int] = None,
-         cleanup: Optional[Callable[[Job], None]] = None, boot_time: Optional[float] = None) -> List[Job]:
+         cleanup: Optional[Callable[[Job], None]] = None, boot_time: Optional[float] = None,
+         open_of: Optional[Callable[[str], Optional[Sequence[str]]]] = None) -> List[Job]:
     """One pass of the runner: settle every RUNNING close whose process has gone, then start
     the oldest QUEUED ones up to `cap`. Returns the jobs still active. `cleanup` removes a settled
     close's clean tree (F140 / CL-599), after its row is written, so a failed removal loses no verdict.
     `boot_time` (CL-861) is the machine's last boot, read by the caller: a DIED run whose process predates it
-    carries `env: MACHINE_STOP` and is queued again (`fold`). A verdict is never relabelled (R-F91-7)."""
+    carries `env: MACHINE_STOP` and is queued again (`fold`). A verdict is never relabelled (R-F91-7).
+
+    STALE (F265 / CL-1001): `open_of` (cluster -> its OPEN rows now, None unread) is asked for each QUEUED close
+    as its turn comes. One with open rows is SKIPPED, not started and not canceled: it would spend a run slot on a
+    certain R failure. The first time (or when its rows change) a `staled` row names them, so the record shows why
+    it waits; when its rows are folded an `unstaled` row is written and it starts in its turn, at the tip (CL-673).
+    A skipped close keeps no slot, so the closes behind it start. Returned active excludes a close skipped this
+    pass, so a runner holding only stale closes stops, and the next command starts it again (the module docstring).
+    Cancelling a stale close is NOT done here: whose act that is waits on the ruling R-CL1001-1. None: no check."""
     jobs = fold(read(path))
     for j in jobs.values():
         if j.state == RUNNING and not alive(j):
@@ -383,12 +417,22 @@ def tick(path, *, alive: Callable[[Job], bool], start: Callable[[Job], dict],
     if cap is None:
         cap = slots(rows, now())          # F257 / CL-946: trial E, bounded by itself
     running = sum(j.state == RUNNING for j in jobs.values())
+    skipped = set()
     for j in sorted((x for x in jobs.values() if x.state == QUEUED), key=lambda x: x.submitted):
         if running >= cap:
             break
+        if open_of is not None:                     # F265 / CL-1001
+            rows = stale_rows(j, open_of)
+            if rows:
+                if rows != j.stale:
+                    write(path, {"event": "staled", "id": j.id, "rows": rows, "t": now()})
+                skipped.add(j.id)
+                continue
+            if rows is not None and j.stale:
+                write(path, {"event": "unstaled", "id": j.id, "t": now()})
         write(path, {"event": "started", "id": j.id, **start(j), "concurrent": running + 1, "t": now()})
         running += 1
-    return [j for j in fold(read(path)).values() if j.state in ACTIVE]
+    return [j for j in fold(read(path)).values() if j.state in ACTIVE and j.id not in skipped]
 
 
 # ------------------------------------------------------------------ CL-611: the ruled re-run

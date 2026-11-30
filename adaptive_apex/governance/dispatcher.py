@@ -327,6 +327,127 @@ def busy_hands(session: str, state: dict, jobs: dict) -> List[Tuple[str, str]]:
     return out
 
 
+#: F265 / CL-1001: the words a REOPENED cluster's skip and proposal carry, the route that returns it to the pool.
+REOPENED = "REOPENED"
+REOPEN_ROUTE = ("its stale close is skipped by the runner (CL-1001); to hand the open rows, cancel the close "
+                "(tools/close_queue.py cancel) and release the hand (tools/assignments.py release), whose act "
+                "that is waits on R-CL1001-1")
+
+
+def _rowkey(r) -> Tuple[int, str]:
+    s = str(r).replace("CL-", "")
+    return (int(s) if s.isdigit() else 0, s)
+
+
+def held_reading(a, hist, jobs: dict, open_rows: Optional[Sequence[str]]) -> Tuple[str, str]:
+    """Pure (F265 / CL-1001). (kind, words) for OPEN hand `a`, read from its OWN closes (`closes_of`) AND the
+    cluster's open rows now, never from the OPEN state alone:
+      REOPENED     a close of its own is QUEUED or RUNNING while rows are open: the close is certain to fail R and
+                   the open rows are work nobody is building;
+      CLOSING      a close of its own is active and no row is open;
+      IN_PROGRESS  no active close and rows are open: the holder's build;
+      CLOSE_OWED   no active close and no row open: folded, the close not submitted (or it came back red);
+      UNREAD       the open rows could not be read: the hand reads as OPEN, as before."""
+    from adaptive_apex.governance import close_queue as CQ
+    mine, _unplaced = closes_of(a, jobs, hist)
+    act = sorted((j for j in mine if j.state in CQ.ACTIVE), key=lambda j: j.submitted or "")
+    if open_rows is None:
+        return "UNREAD", f"OPEN to {a.session} (its open rows could not be read)"
+    rows = sorted({str(r).replace("CL-", "") for r in open_rows}, key=_rowkey)
+    named = ", ".join(f"CL-{r}" for r in rows)
+    if act and rows:
+        j = act[-1]
+        return REOPENED, (f"OPEN to {a.session}, {REOPENED}: its close {j.id} is {j.state} while {named} "
+                          f"{'is' if len(rows) == 1 else 'are'} open, so it is certain to fail R; {REOPEN_ROUTE}")
+    if act:
+        return "CLOSING", f"OPEN to {a.session}, closing: {act[-1].id} is {act[-1].state} and no row is open"
+    if rows:
+        return "IN_PROGRESS", f"OPEN to {a.session}, in progress: {named} open, no close of its own active"
+    return "CLOSE_OWED", (f"OPEN to {a.session}, every row folded and no close of its own active: "
+                          f"the close is owed{(hand_busy(a, hist, jobs) or '').rstrip()}")
+
+
+def held_readings(state: dict, jobs: dict, open_of) -> Dict[str, Tuple[str, str]]:
+    """F265 / CL-1001: cluster -> `held_reading` for every cluster whose last hand is OPEN. `open_of(key)` is the
+    cluster's open rows now, None when unread or the cluster is not on the board."""
+    out = {}
+    for k, hist in state.items():
+        a = hist[-1] if hist else None
+        if a is not None and a.state == "OPEN":
+            out[k] = held_reading(a, hist, jobs, open_of(k))
+    return out
+
+
+@dataclass
+class Proposal:
+    """F265 / CL-1001: a DRAFT batch, never an approval: what may be put to Hussain and what is left out, why."""
+    available: List[Tuple[str, str, str]] = field(default_factory=list)   # (key, kind, words), in build order
+    excluded: List[Tuple[str, str]] = field(default_factory=list)         # (key, reason)
+    finished: int = 0
+
+
+def propose_batch(keys: Sequence[str], waves: Sequence[Sequence[str]], *, blocked: Dict[str, List[str]],
+                  finished: Iterable[str], held: Dict[str, Tuple[str, str]],
+                  pooled: Optional[Dict[str, str]] = None, deferred: Optional[Dict[str, List[str]]] = None,
+                  disputed: Optional[Dict[str, List[str]]] = None,
+                  researched: Optional[Dict[str, List[str]]] = None,
+                  open_of=None) -> Proposal:
+    """Pure (F265 / CL-1001). The batch the coordinator puts to Hussain, drafted from the register (`keys`, the
+    board; `open_of`, its open rows) and `waves_view` (`waves`, `blocked`), with every cluster left out NAMED with
+    its reason. Hand-drafting from assignment state left out every cluster OPEN to anyone, so 26 of 28 with a
+    queued close and newly joined rows were read as owned (measured 2026-11-30, vault CL-1001).
+
+    `held` is `held_readings`: a REOPENED cluster is AVAILABLE (kind REOPENED, its words naming the stale close and
+    the route back to the pool); any other OPEN hand is excluded with its own reading (in progress, closing, close
+    owed). Kinds: BUILD (ready in `waves`), REOPENED, RESEARCH (ruling-blocked, no recorded note citing every open
+    row), and none other. Excluded: pooled, deferred, disputed, held, researched (waiting only on rulings), and a
+    cluster with no open row that is not finished. Finished clusters are counted, not listed."""
+    pooled, deferred, disputed = dict(pooled or {}), dict(deferred or {}), dict(disputed or {})
+    researched, finished = dict(researched or {}), set(finished)
+    rank = {k: (n, i) for n, w in enumerate(waves, 1) for i, k in enumerate(w)}
+    out = Proposal()
+    avail = []
+    for pos, key in enumerate(keys):
+        rows = open_of(key) if open_of is not None else None
+        if key in finished:
+            out.finished += 1
+            continue
+        kind, words = held.get(key, ("", ""))
+        if key in pooled:
+            out.excluded.append((key, f"POOLED by his ruling ({pooled[key]})"))
+        elif key in disputed:
+            out.excluded.append((key, f"{DISPUTED} ({'; '.join(disputed[key])})"))
+        elif key in deferred:
+            out.excluded.append((key, f"DEFERRED by his ruling ({', '.join(deferred[key])})"))
+        elif key in held and kind != REOPENED:
+            out.excluded.append((key, words))
+        elif kind == REOPENED:
+            extra = f"; research only, blocked by {', '.join(blocked[key])}" if key in blocked else ""
+            avail.append(((0, rank.get(key, (len(waves) + 1, pos))), key, REOPENED, words + extra))
+        elif key in blocked and key in researched:
+            out.excluded.append((key, f"{RESEARCHED} ({', '.join(researched[key])}): waits only on "
+                                      f"{', '.join(blocked[key])}"))
+        elif key in blocked:
+            avail.append(((2, (0, pos)), key, "RESEARCH", f"research only, blocked by {', '.join(blocked[key])}"))
+        elif key in rank:
+            avail.append(((1, rank[key]), key, "BUILD", f"ready, wave {rank[key][0]}"))
+        else:
+            out.excluded.append((key, "no open row" if not rows else "not in the build waves"))
+    out.available = [(k, kind, w) for _o, k, kind, w in sorted(avail, key=lambda t: t[0])]
+    return out
+
+
+def proposal_lines(p: Proposal) -> List[str]:
+    """F265 / CL-1001: the draft as `tools/dispatch.py batch propose` prints it."""
+    out = [f"DRAFT BATCH (not approved; for amos-assistant to put to Hussain): {len(p.available)} available, "
+           f"{len(p.excluded)} excluded, {p.finished} finished"]
+    out += [f"  {kind:<8} {k}: {w}" for k, kind, w in p.available]
+    out.append("EXCLUDED, with the reason:")
+    out += [f"  {k}: {why}" for k, why in p.excluded]
+    out.append("clusters: " + " ".join(k for k, _kind, _w in p.available))
+    return out
+
+
 def extra_hands(state: dict, jobs: dict) -> Dict[str, List[str]]:
     """F191 / CL-730: session -> its busy hand keys, for every session holding MORE than one. A hand written
     before the writer refused (2026-11-16: A2, A7 and A10 held three each) or around it shows here."""
@@ -403,7 +524,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
               researched: Optional[Dict[str, List[str]]] = None,
               pooled: Optional[Dict[str, str]] = None,
               disputed: Optional[Dict[str, List[str]]] = None,
-              provisional: Optional[Dict[str, str]] = None) -> Pick:
+              provisional: Optional[Dict[str, str]] = None,
+              held_why: Optional[Dict[str, Tuple[str, str]]] = None) -> Pick:
     """Pure. The first cluster of `batch` in build-wave order that is on the
     board, not finished, not OPEN to any session (`held`: key -> session) and
     READY. When no batch cluster is ready, the first ruling-blocked one is
@@ -491,7 +613,9 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
                                  + (f"; its hand is still OPEN to {held[key]} and its release is owed"
                                     if key in held else "")))
         elif key in held:
-            skipped.append((key, f"OPEN to {held[key]}"))
+            # F265 / CL-1001: the hand's reading (`held_readings`), never the OPEN state alone; a REOPENED cluster
+            # is still not handed here, because the board refuses a second hand while one is OPEN (`assignments.hand`)
+            skipped.append((key, (held_why or {}).get(key, ("", f"OPEN to {held[key]}"))[1]))
         elif key in disputed:
             skipped.append((key, f"{DISPUTED} ({'; '.join(disputed[key])}): not handed until they agree"))
         elif key in deferred:
@@ -814,6 +938,8 @@ class Reading:
     #: F238 / CL-890: one line per fault row the register's two copies read differently (`copies_view`), every
     #: row and not the batch's alone, so a stale cell anywhere is named at every dispatch.
     disputes: List[str] = field(default_factory=list)
+    #: F265 / CL-1001: the draft batch (`propose_batch`) from the same reading, when `read_world` is asked for it
+    proposal: Optional[Proposal] = None
 
 
 #: F238 / CL-890: the words a disputed cluster's skip and the dispatch's own lines carry.
@@ -888,7 +1014,8 @@ def open_rows_now() -> Optional[set]:
         return None
 
 
-def read_world(session: str, *, live=None, assign_root=None, notes=None, provisional=None) -> Reading:
+def read_world(session: str, *, live=None, assign_root=None, notes=None, provisional=None,
+               propose: bool = False) -> Reading:
     """Everything `next` needs, read once, from the live records: the batch,
     the board, the close queue, the claims, the waves and the sitting.
 
@@ -962,14 +1089,14 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None, provisi
     # CL-751: per open row, is the research of a ruling-blocked batch cluster already on record? Notes are read
     # from the LIVE root, where committed notes land; one missing there counts as absent
     researched: Dict[str, List[str]] = {}
-    if notes is not None and batch is not None:
+    if notes is not None and (batch is not None or propose):
         def _text(rel):
             try:
                 return (live / rel).read_text(encoding="utf-8", errors="replace")
             except OSError:
                 return None
         try:
-            keys = [k for k in batch.clusters if k in blocked and k in table]
+            keys = [k for k in (table if propose else batch.clusters) if k in blocked and k in table]
             researched = researched_clusters({k: list(fc.open_in(table[k], live_rows)) for k in keys},
                                              {k: list(notes(k) or []) for k in keys}, _text)
         except Exception as exc:          # noqa: BLE001 - named in `unread`; the offer is then today's
@@ -989,15 +1116,23 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None, provisi
                 continue
             if adm.admitted:
                 admitted[k] = ", ".join(adm.notes)
+    # F265 / CL-1001: each OPEN hand read against its own closes AND the cluster's open rows now
+    def open_of(k):
+        return list(fc.open_in(table[k], live_rows)) if k in table else None
+    held_why = held_readings(state, jobs, open_of)
     # CL-669 / CL-670: the tier gate and ALONE, which `--waves` prints, are ALWAYS given here
     pick = pick_next(batch, waves, blocked=blocked, finished=finished, held=held, known=table,
                      tiers={k: c.tier for k, c in table.items()},
                      alone={k for k, c in table.items() if c.alone},
                      building=building(state, jobs), gate=dict(getattr(fc, "TIER_GATE", {3: (1, 2)})),
                      deferred=deferred, trading=trading, researched=researched, pooled=pooled,
-                     disputed=disputed, provisional=admitted)
+                     disputed=disputed, provisional=admitted, held_why=held_why)
     out = Reading(session, free, why, batch, pick, unread=unread, trading=trading, trading_note=trading_note,
                   disputes=disputes)
+    if propose:
+        out.proposal = propose_batch(list(table), waves, blocked=blocked, finished=finished, held=held_why,
+                                     pooled=pooled, deferred=deferred, disputed=disputed,
+                                     researched=researched if notes is not None else None, open_of=open_of)
     if pick.cluster:
         c = table[pick.cluster]
         out.rows = [f"CL-{r}" for r in fc.open_in(c, live_rows)]

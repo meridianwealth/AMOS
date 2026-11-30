@@ -340,12 +340,46 @@ def cleared_head(job: CQ.Job, repo: Path = REPO):
     return head
 
 
+def _register_open():
+    """F265 / CL-1001: (cluster key -> its open rows now) from the register as the dispatcher reads it (both copies,
+    `dispatcher.open_rows_now`), or None when it cannot be read. IO."""
+    from adaptive_apex.governance import dispatcher as D
+    rows = D.open_rows_now()
+    if rows is None:
+        return None
+    fc = D._tools_module("fold_clusters")
+    return {c.key: list(fc.open_in(c, rows)) for c in fc.CLUSTERS}
+
+
+def stale_reader(clock, read=_register_open):
+    """F265 / CL-1001: `open_of(cluster)` for `CQ.tick`, the register re-read at most every `CQ.STALE_CHECK_S` by
+    `clock`. A cluster not on the board, or a register that could not be read, answers None (never stale)."""
+    memo = {"t": None, "by": None}
+
+    def open_of(cluster):
+        now = clock()
+        if memo["t"] is None or now - memo["t"] >= CQ.STALE_CHECK_S:
+            memo["t"] = now
+            try:
+                memo["by"] = read()
+            except Exception as exc:                            # noqa: BLE001 - unread is never stale
+                print(f"runner: the register could not be read for stale closes ({type(exc).__name__}: {exc})")
+                memo["by"] = None
+        by = memo["by"]
+        return None if by is None else by.get(cluster)
+    return open_of
+
+
 def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, watch_code: bool = True,
-               successor=None, cleared=None, clock=time.time, blind_starter=None, folder=None) -> int:
+               successor=None, cleared=None, clock=time.time, blind_starter=None, folder=None,
+               open_of=None) -> int:
     """The runner: holds the lock, runs closes up to the cap, and exits when none is left. `folder(cluster, on)`
     (CL-676) folds a CLOSED cluster; the real runner folds through `fold_runner.live_seams`, a runner given
-    `argv_for` (a test) folds only through a `folder` it is given."""
+    `argv_for` (a test) folds only through a `folder` it is given. `open_of` (F265 / CL-1001) is the stale-close
+    reading `CQ.tick` skips by; the real runner reads the register (`stale_reader`), a test only what it is given."""
     live = live or _live()
+    if open_of is None and not argv_for:
+        open_of = stale_reader(clock)
     fh = _try_runner_lock(live)
     if fh is None:
         print("a runner already holds the lock")
@@ -426,7 +460,8 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
     try:
         while True:
             active = CQ.tick(path, alive=alive, start=start, read_output=read_output, now=_now, cleanup=drop_tree,
-                             boot_time=_quiet(_boot_time))      # CL-861: a machine stop is not the close dying
+                             boot_time=_quiet(_boot_time),      # CL-861: a machine stop is not the close dying
+                             open_of=open_of)                   # F265 / CL-1001: a stale close is skipped
             waiting = reruns()                                  # every pass, busy or not (CL-611)
             try:                                                # every pass (CL-619); never stops a close
                 start_blind_reads(live, blind_launched, blind_starter)

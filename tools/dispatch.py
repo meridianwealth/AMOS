@@ -4,6 +4,7 @@ session, and the hand in one act.
     py -3.14 tools/dispatch.py next --session A3                 # read-only: what it WOULD hand, and would its claim wait
     py -3.14 tools/dispatch.py hand --session A3 --by amos-assistant [--on DATE]   # worktree + hand with tree, one act
     py -3.14 tools/dispatch.py batch show
+    py -3.14 tools/dispatch.py batch propose                      # read-only: a DRAFT batch, exclusions named (CL-1001)
     py -3.14 tools/dispatch.py batch approve --id B-2026-11-11 --on 2026-11-11 --by amos-assistant \
         --quote "<Hussain's word, verbatim>" F14-VENDOR-FETCH-AND-TIME F135-T2-UNKNOWN-ORDER ...
     py -3.14 tools/dispatch.py batch withdraw --id B-2026-11-11 --by amos-assistant --why TEXT
@@ -81,6 +82,8 @@ def main(argv=None) -> int:
     b = sub.add_parser("batch")
     bs = b.add_subparsers(dest="bcmd", required=True)
     bs.add_parser("show")
+    bs.add_parser("propose", help="read-only (F265 / CL-1001): a DRAFT batch from the register and the waves, "
+                                  "every excluded cluster named with its reason")
     ba = bs.add_parser("approve")
     ba.add_argument("--id", required=True); ba.add_argument("--on", required=True)
     ba.add_argument("--by", required=True); ba.add_argument("--quote", required=True)
@@ -125,6 +128,13 @@ def main(argv=None) -> int:
                 print(f'{mark}{bid} ({bb.on}, by {bb.by}): {", ".join(bb.clusters)}; Hussain: "{bb.quote}"')
             if cur is None:
                 print("no approved batch stands: the dispatcher hands nothing")
+            return 0
+        if a.bcmd == "propose":                                 # F265 / CL-1001: writes nothing
+            r = D.read_world(D.BATCH_WRITER, live=live, notes=_notes(live), propose=True)
+            for line in D.proposal_lines(r.proposal):
+                print(line)
+            for u in r.unread:
+                print(f"COULD NOT READ: {u}")
             return 0
         why_not, name = _actor()
         if why_not:
