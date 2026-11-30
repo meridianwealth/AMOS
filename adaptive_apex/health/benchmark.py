@@ -2678,6 +2678,9 @@ FAULT_CLASS: Dict[str, str] = {
     # assignment state read as work state; a queued close never re-read
     # against later rows
     "CL-1001": "K00:design",
+    # assignment_health RELEASED_OPEN reads rows open that the fold note
+    # disposed (check R subtracts them)
+    "CL-1002": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
