@@ -2,7 +2,7 @@
 
 F158-VRP-PATH-CACHE-KEY / CL-859. Session A10, worktree wt-A10, 2026-11-30. **Status: research. Nothing is built.**
 
-**Four-step: step 4 of 4**
+*(Four-step: steps 1 to 4 complete; the simulation leg is declared at the end of section 4 and restated in section 5.)*
 
 **Why this note.** `research/R-CL859-timing-verdict.md` section 11 (addendum 1398) left R-CL859-1 as a
 self-resolved provisional: the gate reads its D1/D2 decision on the POINT ratio (P, in force as built, 442dc8eb),
@@ -334,3 +334,76 @@ but possibly I-r. So I-m is the likely adoption, overturning the I+m recommendat
 **Simulation leg:** scripts/mc_cl859_rule_n.py (pre-registered in this section, committed with it before its first run; results in section 5)
 
 **Agreement:** before the run, the code (the gate decides on P, with the paired interval reported beside it, 442dc8eb), the vault (CL-655's 0.10 line and rule, unchanged; R-CL859-1 (P) in force as a provisional) and the research (paired, same-instance, randomized order and a one-sided bound at 2.5%: Laaber, Bulej, ICH E9, all A) agree that the line stands and that a single unpaired ratio cannot be read against it. They disagree on the estimator inside a leg (the minimum, Chen and Revels, B, against the median across pairs) and on the count (B's a-priori 30, no A source); section 5 is where our measurement settles both, by the adoption rule above.
+
+## 5. Step 4 results, against the pre-registration at b810c0bc
+
+**Run:** `py -3.14 scripts/mc_cl859_rule_n.py --seed 20261130`, the gate as committed at b810c0bc, unchanged, run
+2026-11-30 ~15:20Z to ~15:35Z (831.5 s). Record kept whole: `research/R-CL859-1-gate/run1_b810c0bc.json`. Seeds 655,
+20261111, 20261130; 20 runs a seed, 60 a state; 24 burners; 64 CPUs. Derived from data.
+
+**Gate: GREEN.** V1 holds (quiet I+m median of medians: f05 0.039, f20 0.155). K0 fired: P picked D2 in **12 of
+120** runs. Options meeting K1, K2 and K3, cheapest first: I+r, I-m, I+m. **Adopted by the pre-registered rule: I+r**
+(31 pairs, seeded random leg order, one walk a leg; 62 walks a call).
+
+D2 picks out of 60, per option and design:
+
+| Option (walks) | D2 quiet / loaded | cheap quiet / loaded | f05 quiet / loaded | f20 quiet / loaded | K1 K2 K3 |
+|---|---|---|---|---|---|
+| I-r (30) | 0 / 0 | **59** / 58 | 56 / 55 | 0 / 0 | yes, **no**, yes |
+| I+r (62) | 0 / 0 | 60 / 59 | 60 / 59 | 0 / 0 | yes, yes, yes |
+| I-m (90) | 0 / 0 | 60 / 58 | 60 / 43 | 0 / 0 | yes, yes, yes |
+| I+m (186) | 0 / 0 | 60 / 59 | 60 / 58 | 0 / 0 | yes, yes, yes |
+
+Upper bound, min to max, and the median width, quiet then loaded:
+
+| Option | cheap upper, quiet / loaded | f20 upper, quiet / loaded | width median (cheap), quiet / loaded |
+|---|---|---|---|
+| I-r | -0.005 to 0.130 / 0.001 to 0.148 | 0.140 to 0.239 / 0.113 to 0.426 | 0.028 / 0.043 |
+| I+r | 0.000 to 0.053 / 0.002 to 0.106 | 0.145 to 0.210 / 0.111 to 0.318 | 0.010 / 0.022 |
+| I-m | 0.000 to 0.056 / -0.002 to 0.132 | 0.153 to 0.233 / 0.135 to 0.494 | 0.008 / 0.036 |
+| I+m | -0.002 to 0.012 / -0.001 to 0.100 | 0.112 to 0.178 / 0.104 to 0.271 | 0.005 / 0.021 |
+
+**The prediction, scored as stated at b810c0bc:** I-r fails K2: **held** (59 of 60). I+r fails K2 by 1 to 3:
+**wrong** (60 of 60). I-m and I+m pass K2: held. Every option passes K1: held. K3 passes for all: held. "I-m is the
+likely adoption": **wrong**; I+r is. Step 3's recommendation (I+m) is overturned by the pre-registered adoption
+rule, as section 4 said it could be.
+
+**Read after the score (the score is not changed):**
+
+- **Today's widths are far narrower than the source record's.** I-r's median cheap width is 0.028 quiet, against
+  0.115 for the source note's I (fixed alternation, n = 15) on 2026-11-20. This run cannot separate the random order
+  from a quieter machine today: the two were not run side by side. So the run does NOT show that randomization
+  cured J3; it shows that on today's machine 31 pairs met every bar and 15 did not.
+- **K3's margin is thin.** The f20 design's measured overhead is 0.155, not 0.20 (V1 admits it); its lowest upper
+  bound was 0.104 loaded under I+m and 0.111 under I+r, so a design truly at about 0.15 came within 0.01 of being
+  picked under load. A design truly at 0.11 to 0.12 would be picked some of the time; that is what a one-sided 2.5%
+  bound at the line does, and it is reported, not barred.
+- **Best-of-3 within a leg did not earn its cost.** I-m (90 walks) lost f05 picks under load (43 of 60) where I+r (62)
+  kept 59; I+m matched I+r at three times the walks. The E-graded lever (2.2) is not supported by this run.
+- **P (as built) picked a ~30% dearer design 12 times in 120**, against 10 in 120 on 2026-11-20: the defect stands
+  on a second day.
+
+**Limits:** one machine, one day; 60 runs a state cannot separate a miss rate under about 1%; the f-designs are a
+busy-wait, a different instruction mix from a real design; the "quiet" state is not idle.
+
+**The recommendation after the results, restated:** adopt **I+r** in place of (P): `_paired_overhead` at 31 pairs
+with the leg order drawn from `random.Random(seed)`, `run` passing the paired interval to `decide`, the decision
+outside the digest as now, the test asserting the construction on fixed samples. No line, scenario or threshold of
+CL-655 moves.
+
+**Simulation leg restated:** scripts/mc_cl859_rule_n.py, run 1 against b810c0bc, GREEN, record research/R-CL859-1-gate/run1_b810c0bc.json
+
+**Agreement after the results:** the code (P, as built), the vault (CL-655's line) and the research (paired, same
+instance, random order, a one-sided bound; A) now agree on I+r: the line stands, P misreads it (12 of 120 today),
+and a paired one-sided bound over 31 randomly ordered pairs reads it without a wrong pick. They DISAGREE on two
+points, both recorded: the minimum within a leg (B, Chen and Revels; E as applied) did not help here; and the count
+that suffices is shown only on this machine today (B's 30 agrees; no A source sets it).
+
+Graded restatement of what the decision rests on:
+
+| Grade | What | Where |
+|---|---|---|
+| A | one-margin question, one-sided bound at 2.5% | ICH E9, section 2 |
+| A | same instance, randomized order | Laaber et al. 2019, abstract, section 2 |
+| B | start at 30 repetitions | Kalibera and Jones 2012, section 2 |
+| D | I+r meets K1, K2, K3; P picks wrong 12 of 120 | this run, b810c0bc |
