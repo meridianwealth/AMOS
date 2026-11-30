@@ -113579,3 +113579,32 @@ FILES. `adaptive_apex/research/first_print.py`, `adaptive_apex/research/pit_repl
 LEFTOVERS: the as-of figure stays UNKNOWN for every window whose bars predate `kept_blocks` in the running release, and RESTATED_KEPT is 0 until R-F14L-1's `kept_blocks` reaches a release — `LIMIT — the ruled correction to decision 3 (addendum 1445)`
 LEFTOVERS: the leg is as complete as the vintage ledger, and a restating row lost to a failed append would leave a bar read as FIRST_PRINT — `LIMIT — _record_vintage never raises, by design`
 LEFTOVERS: the as-of series keeps today's per-bar read transform by ratio and does not re-decide it on the as-of data — `LIMIT — stated in first_print.py`
+
+## Addendum 1452 — F10 / CL-913 BUILT: the F10 gate's I8 plants its own world, and a tree without stores reads UNMEASURED (session A3, worktree wt-A3; 2026-11-30)
+
+**The gap (R3).** `scripts/mc_f10_cost_input.py` `i8` took its plant and its invariant from the LIVE `data/tester/t2_status.json` (`tmpl.instrument_id = refused[0] if refused else "NONE"`). The live store holds 49 status rows and 0 'cost dial ABSENT' refusals (read 2026-11-30). So the plant could not fire, the gate read RED on healthy code in every close and release that selected it, and `got == refused` held on two empty lists. In a tree without the live stores, `i3_i4` died on `min()` of no measured fx block. The gate's first record (`artifacts/f10_cost_input_2026-10-12/result.json`, 9f8f39e2) held 5 refusals and was GREEN, so the borrowed plant went unnoticed while the store happened to hold them.
+
+**What was built (799cb54f).**
+- `i8` runs on its OWN planted T2 file under a temporary root (`i8_world_status`). It holds the five instruments of that first record (`I8_WORLD_REFUSED`, derived from data), a second strategy on one of them, so one entry per instrument is tested, and a refusal for another reason, so "exactly" is tested.
+- A world with no refusal is VACUOUS and never holds.
+- The live store is a separate leg (`_i8_live`). It reports what the store holds, says when it is vacuous, and fails the gate only on a need that no refusal stands behind.
+- `missing_stores` turns a tree without the stores I3, I4 and I7 measure into "F10 GATE UNMEASURED: no verdict", exit 1.
+- `adaptive_apex/governance/gate_report.py` `NON_RECORD_SITES` declares the temporary write (census CL-255).
+
+The R24 literal and every invariant's criterion are unchanged. What the mechanism does that the check does not require: the vacuity guard makes I8 stricter, and the live leg can still fail on real data. No `--root` was built: four modules bind the stores to `REPO`, and a partial redirect would read two trees in one verdict.
+
+**Measured.** Derived from data, the live T2 store (49 rows, 0 ABSENT refusals, no creation-needs file; evidence@8b512deeb7ef) and the 9f8f39e2 record (5 refusals), read 2026-11-30.
+
+**Proof.**
+- New `tests/test_cl913_gate_plant_own_world.py`: 8 collected. All 8 failed on HEAD 5d30b8a8 code (plant False on the live shape; FileNotFoundError with no store; no `world` argument; no `live` leg; an invariant ran on absent stores; no `missing_stores`); 8 passed after.
+- The whole gate, run from this source against the live stores (live tree ebb7b559, record write off): **GREEN, 8 of 8 invariants hold, 8 of 8 plants RED, sha1 e02a84176f2d**. The repeat run gave the same sha1, and fresh seed 20261130 is GREEN. In wt-A3 the gate reads UNMEASURED, exit 1.
+- Focused (`tools/suite_time.py focused --run`, 15 files): 274 collected, 274 passed.
+- Research: `research/R-CL913-gate-plant-own-world.md`, graded. A: Ball and Kupferman on vacuity, and Luo et al. FSE 2014 on shared external state. One C source argues the other way.
+
+RULINGS: none yet. CL-913 needs no ruling (K01, eng); nothing in this build asked for one.
+
+LEFTOVERS: no --root argument for the gate — `LIMIT — four modules bind their stores to REPO and a partial redirect would read two trees in one verdict, named in the note`
+
+LEFTOVERS: no full-text A source arguing for live-state checks was read — `LIMIT — Sridharan and Basiri et al. could not be read in full, recorded as NOT USED in the note`
+
+FILES. `scripts/mc_f10_cost_input.py` (`i8`, `_i8_world`, `_i8_live`, `_refused_absent`, `i8_world_status`, `missing_stores`, `main`), `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`), `tests/test_cl913_gate_plant_own_world.py` (new), `research/R-CL913-gate-plant-own-world.md` (new), all at 799cb54f.
