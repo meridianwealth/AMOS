@@ -359,10 +359,12 @@ options are restated against it.**
   not read.
 
 **(d) The pinned output.**
-- **Measured: the outputs are stable enough to pin.** Four result gates were run twice each
+- ~~**Measured: the outputs are stable enough to pin.** Four result gates were run twice each
   through `release_gates._default_runner` at 0e2dbdb3. Their outputs were byte-identical on both
   runs: mc_cl743_final_read, mc_cl946_verdict_first, mc_cl910_fresh_step4 and
-  mc_cl917_reused_symbols.
+  mc_cl917_reused_symbols.~~ *(Struck 2026-11-30, the same session: that run passed `--run-on`,
+  which none of those four declares. Each exited 2 on an argparse usage error, so the "identical"
+  outputs were two usage messages. The measurement is re-run in the dated correction below.)*
 - **It breaks on maintenance.** Any change of wording, column or rounding in a gate's print fails
   the release, even where the result is unchanged. That is S3's *"manual blessing"* load, and the
   re-blessing would have no owner.
@@ -445,3 +447,15 @@ entry. The materiality bar is pre-registered in step 4a.
 - It changes no verdict of the 4 OPEN-row gates or the 2 P gates.
 - Q2, the 9 never-GREEN timeouts, is separate.
 - Nothing is built before the ruling (S10). The 7 stay red in the promotion until he rules.
+
+*Dated correction, 2026-11-30 (session A6, before any pre-registration):* 3.3 (d)'s determinism
+measurement was re-run with the argv the release builds. A gate gets `--run-on` only where it
+declares it (`release_gates`, *"Only flags the gate DECLARES"*).
+- **What was run.** Five result gates, each twice through `_default_runner` at cabb6b32:
+  mc_cl743_final_read, mc_cl946_verdict_first, mc_cl910_fresh_step4, mc_cl917_reused_symbols and
+  mc_cl767.
+- **What it read.** Every run was a real RED (rc 1), in 4.7 to 20.1 s, and each gate's two outputs
+  were byte-identical (913 to 2,186 bytes).
+- **What stands.** (d)'s premise stands, now on a measurement, and so does the recommendation.
+- **Which step was skipped (R4's honest limit):** the leg did not read each run's exit code before
+  comparing outputs. Two identical usage messages read as two identical results.
