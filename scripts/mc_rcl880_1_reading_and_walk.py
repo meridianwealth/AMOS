@@ -134,7 +134,9 @@ def k1b(seed):
 
     def engine(rule):
         def step(state, tele, *, strategy_id, family, instrument, params, series, cost_side, start_after):
-            pts, eq, pos_prev = [], 1.0, 0.0
+            # 2026-11-30 correction (note section 6, dated): replay_window reads r["trades"] as well as
+            # r["equity_points"]; the first round-2 run omitted it (KeyError: 'trades'). No bar moved.
+            pts, eq, pos_prev, trades = [], 1.0, 0.0, []
             for i in range(1, len(series)):
                 d = series[i][0]
                 pos = 1.0 if rule(series, i - 1) else 0.0          # causal: decided on the prior close
@@ -144,9 +146,11 @@ def k1b(seed):
                 if not pts:
                     pts.append({"date": series[i - 1][0], "equity": eq})
                 eq *= 1.0 + pos * (series[i][1] / series[i - 1][1] - 1.0) - abs(pos - pos_prev) * cost_side
+                if pos != pos_prev:
+                    trades.append({"date": d, "position": pos})
                 pos_prev = pos
                 pts.append({"date": d, "equity": eq, "position": pos})
-            return {"equity_points": pts}
+            return {"equity_points": pts, "trades": trades}
         return step
 
     rules = {"plant_path_dependent": lambda s, i: s[i][1] > s[0][1],

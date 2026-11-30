@@ -449,3 +449,12 @@ attempt at K1, and both are reported.
   with K1b in K1's place.
 - **What this round can and cannot show.** K1b shows the census flags a walk whose output depends on bars
   older than the window. It does not show the real engine is bounded: that is K3's job, on every walked cell.
+
+*Dated correction, 2026-11-30 (after round 2's first run, before any live run):* the replacement engine
+returned `equity_points` only; `replay_window` also reads `r["trades"]`, so both walks raised
+(`KeyError: 'trades'`) and read BOTH_EMPTY: a broken plant world again, not a verdict. The plant's own check
+showed the fault DID occur (positions differ on 22 and 34 forward bars; 0 for the twin, as it should). The
+engine now returns its position changes as `trades`. No bar, seed or rule moved. Every key `replay_window`
+reads from an engine's result was listed from its source first this time: `equity_points` and `trades`
+only. **Lesson for the record:** two plant worlds broke on the engine's interface in a row; a plant that
+replaces a function must be built from that function's consumer's reads, listed, not from its name.
