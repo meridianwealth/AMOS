@@ -168,3 +168,77 @@ So "kept by its owner" (B2) almost always means *behind the owner's current buil
 - It never cancels on a disputed register.
 
 B is the closest alternative, and it is A without the owner-first branch and without R3. Step 4 tests whether A beats B on the stores' own figures.
+
+**Four-step: step 4 of 4**
+
+## 5. Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists. The gate will be `scripts/mc_cl1001_stale_close_policy.py`, committed
+alone after this section. It is pure simulation: it reads no store, prints to stdout only and writes no file.
+
+**Simulation leg:** scripts/mc_cl1001_stale_close_policy.py
+
+**THE WORLD.** Each figure's grade is given: D = derived from our stores (step 1 and step 3), E = chosen a priori,
+with the reason.
+
+* **Stale events.** They arrive as a Poisson process at **1.5 a day**, over **60 days** per world.
+  - D: 16 to 26 arose over the 13 days of pins, 2026-11-17 to 11-29.
+* **Owner availability.** The owner is FREE at the stale moment with probability **1/15**. Otherwise it is busy for
+  a further Exp(mean **48 h**).
+  - D for the 1/15 (step 3: 14 of 15 busy).
+  - E for the 48 h: about two working sessions. Swept over {24, 48, 96}.
+* **Pool pickup.** A released cluster is handed after Exp(mean **12 h**).
+  - E: the batch is re-drafted daily, now by `batch propose`, and 15 builders were idle on 11-30. Swept over
+    {6, 12, 48}.
+* **Reaction times.**
+  - amos-assistant: Exp(mean **2 h**). E: it is woken by the close queue.
+  - Hussain: Exp(mean **24 h**). E: one sitting a day. Swept over {8, 24, 72}.
+  - The runner: **0.5 h**. That is `STALE_CHECK_S`.
+* **Building the reopened rows: 8 h.** E: one build.
+* **Queue place.**
+  - The original close would start at T0 = stale time + Wq. Wq is lognormal with median **84 h** and p90
+    **268 h**, so sigma = ln(268/84) / 1.2816. D: step 1, n = 61.
+  - A close that KEEPS its place starts at max(ready, T0).
+  - A close that is cancelled and resubmitted WITHOUT R3 starts at ready + a fresh Wq.
+* **Disputed readings.** A fraction **δ = 0.05** of stale readings are register disagreements: the rows are
+  really folded (CL-890).
+  - E: the dispatcher names such rows as they arise. Swept over {0, 0.05, 0.2}.
+  - A disputed close that is cancelled is a **WRONG CANCEL**. It loses its place, and its hand goes to the pool for
+    nothing.
+
+**THE POLICIES (step 3):**
+* **S**, the skip alone: the owner builds when its busy time ends, and the close keeps its place.
+* **A**:
+  - owner free: it builds now and the close keeps its place;
+  - owner busy, not disputed: the assistant cancels and releases, pool pickup, build, and the close keeps its
+    place (R3);
+  - disputed: never cancelled; the close starts at T0 (R4).
+* **B**: the assistant always cancels and releases, then pool pickup and build, with a fresh Wq.
+* **B+R3**: B with the place kept, which isolates R1 and R4.
+* **C**: Hussain cancels and releases, then pool and build, with a fresh Wq. Every event is one ask.
+* **D**: the runner cancels at 0.5 h and releases, then pool and build, with a fresh Wq.
+
+**METRICS, per stale event:**
+* **M1:** hours from stale to the start of building the rows (non-disputed events only).
+* **M2:** hours by which the cluster's close starts later than T0.
+* **M3:** wrong cancels.
+* **M4:** asks of Hussain.
+
+**CRITERIA**, fixed now. Each must hold at EVERY sweep point (each swept figure varied alone, the others at base)
+and on BOTH seeds. The 2 h tolerance is E: a quarter of one build, so anything smaller is immaterial against a
+day-scale queue.
+* **C1:** A's median M1 is at most B's median M1 + 2 h. Owner-first must not slow the rows.
+* **C2:** A's mean M2 is below B's mean M2. A must cost the queue less than B.
+* **C3:** A's mean M2 is at most (B+R3)'s mean M2 + 2 h. The owner-first branch must not cost the close.
+* **C4:** A's M3 is 0. B's and D's M3 are above 0 wherever δ > 0.
+* **C5:** A's M4 is 0. C's M4 equals the number of its events.
+
+**The recommendation stands if C1-C5 all hold.** If C1 or C3 fails, the owner-first branch is dropped and the ask
+becomes B+R3 (a fourth option, recommended in its place). If C2 fails, R3 does not pay, and the ask says so.
+
+**PLANTS (must hold before scoring):**
+* **P1, twin:** δ = 0 and every owner free (p = 1). A and S give identical M1 and M2, and A's M3 is 0.
+* **P2:** δ = 1. A's M3 is 0, and B's M3 equals B's event count.
+* **P3:** Wq = 0 (no queue). B+R3 and B give identical M2.
+
+**SEEDS:** fixed 1001 and 20261130, 200 worlds each. A fresh seed can be given with `--seed`.
