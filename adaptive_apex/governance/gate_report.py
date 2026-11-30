@@ -2220,6 +2220,11 @@ NON_RECORD_SITES = {
         'os.replace(tmp, path)':
             'the same register copy: the temp file above replaces it whole, after the proof; never under artifacts/, and the tool writes no record',
     },
+    # F10 / CL-913 (2026-11-30, A3): I8's own planted world, the T2 status file of five ABSENT refusals
+    'scripts/mc_f10_cost_input.py': {
+        '(Path(td) / "data" / "tester" / "t2_status.json").write_text(':
+            "I8's planted T2 status file, inside the tempfile.TemporaryDirectory i8 opens and removes; never a live store, never under artifacts/ (the record goes through write_record)",
+    },
 }
 
 

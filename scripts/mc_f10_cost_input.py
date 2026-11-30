@@ -458,14 +458,77 @@ def i7():
 
 
 # ----------------------------------------------------------------- I8
-def i8(cc):
+#: CL-913 (F10, session A3, 2026-11-30): I8's OWN world. Until then the plant and
+#: the invariant read the LIVE `data/tester/t2_status.json`: with no 'cost dial
+#: ABSENT' refusal in the store (2026-11-20: 49 rows, 0 refusals) the plant could
+#: not fire and `got == refused` held on two empty lists. These are the five
+#: instruments T2 had refused for ABSENT in the gate's first record
+#: (`artifacts/f10_cost_input_2026-10-12/result.json` at 9f8f39e2,
+#: `t2_refused_absent`), derived from data, planted under a temporary root.
+I8_WORLD_REFUSED = ("009150.KO", "ABBN.SW", "DPLM.LSE", "MCK.US", "PSO.US")
+
+
+def _refused_absent(t2):
+    """The instruments a T2 status file names as refused for 'cost dial ABSENT'."""
+    return sorted({r["why"].split("for '")[1].split("'")[0]
+                   for r in (t2.get("status") or {}).values()
+                   if r.get("state") == "REFUSED" and "cost dial ABSENT" in str(r.get("why"))
+                   and "for '" in str(r.get("why"))})
+
+
+def i8_world_status(refused):
+    """A T2 status file refusing each of `refused` for ABSENT, with a SECOND
+    strategy on one of them (one entry per instrument is tested, not assumed), a
+    refusal for another reason and a holding row (exactly is tested)."""
+    st = {f"PLANT-{n}": {"state": "REFUSED", "why": f"cost dial ABSENT: no cost schedule "
+                                                    f"for '{inst}' on any venue"}
+          for n, inst in enumerate(refused)}
+    if refused:
+        st["PLANT-SECOND"] = dict(st[f"PLANT-{len(refused) - 1}"])
+    st["PLANT-OTHER"] = {"state": "REFUSED",
+                         "why": "data gate: series too short for 'EURUSD.FOREX'"}
+    st["PLANT-HOLD"] = {"state": "HOLDING_AT_T1", "why": ""}
+    return {"status": st}
+
+
+def _i8_live(cc, root):
+    """The live store, a separate leg: it reports what the store holds and fails
+    only on a real disagreement (a T2-origin need no refusal stands behind); with
+    no refusal in the store it is vacuous and SAYS so, deciding nothing."""
+    f = Path(root) / "data" / "tester" / "t2_status.json"
+    if not f.exists():
+        return {"read": False, "refused": [], "t2_needs": [], "invented": [],
+                "vacuous": True, "holds": None}
+    refused = _refused_absent(json.loads(f.read_text(encoding="utf-8")))
+    t2_needs = sorted(n["instrument"] for n in cc.open_registration_needs(on=AS_OF, root=str(root))
+                      if "T2 refusal" in (n.get("origins") or []))
+    invented = [x for x in t2_needs if x not in refused]
+    return {"read": True, "refused": refused, "t2_needs": t2_needs, "invented": invented,
+            "vacuous": not refused,
+            "holds": (not invented) if (refused or invented) else None}
+
+
+def i8(cc, world=I8_WORLD_REFUSED):
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="mc_f10_i8_") as td:
+        (Path(td) / "data" / "tester").mkdir(parents=True)
+        (Path(td) / "data" / "tester" / "t2_status.json").write_text(
+            json.dumps(i8_world_status(tuple(world))), encoding="utf-8")
+        w = _i8_world(cc, td)
+    live = _i8_live(cc, REPO)
+    return {"world": w, "live": live,
+            "t2_refused_absent": w["t2_refused_absent"], "open_needs": w["open_needs"],
+            "I8_GREEN": w["holds"] and live["holds"] is not False,
+            "plant_registered_drops_out": w["plant_registered_drops_out"],
+            "I8_plant_RED": w["plant_RED"]}
+
+
+def _i8_world(cc, root):
     import copy
     from adaptive_apex.execution.cost_registry import CostRegistry, build_default_registry
-    t2 = json.loads((REPO / "data/tester/t2_status.json").read_text(encoding="utf-8"))
-    refused = sorted({r["why"].split("for '")[1].split("'")[0]
-                      for r in (t2.get("status") or {}).values()
-                      if r.get("state") == "REFUSED" and "cost dial ABSENT" in str(r.get("why"))})
-    needs = cc.open_registration_needs(on=AS_OF, root=str(REPO))
+    t2 = json.loads((Path(root) / "data/tester/t2_status.json").read_text(encoding="utf-8"))
+    refused = _refused_absent(t2)
+    needs = cc.open_registration_needs(on=AS_OF, root=str(root))
     got = sorted(n["instrument"] for n in needs)
     reg = build_default_registry()
     scratch = CostRegistry()
@@ -485,11 +548,28 @@ def i8(cc):
     tmpl.schedule_id = "PLANT_REGISTERED"
     scratch.register(tmpl)
     after = sorted(n["instrument"] for n in cc.open_registration_needs(
-        on=AS_OF, root=str(REPO), registry=scratch))
-    return {"t2_refused_absent": refused, "open_needs": got,
-            "I8_GREEN": got == refused and len(got) == len(set(got)),
+        on=AS_OF, root=str(root), registry=scratch))
+    # CL-913: a world with no refusal holds on nothing; it is VACUOUS, never GREEN
+    return {"t2_refused_absent": refused, "open_needs": got, "vacuous": not refused,
+            "holds": bool(refused) and got == refused and len(got) == len(set(got)),
             "plant_registered_drops_out": refused[0] not in after if refused else None,
-            "I8_plant_RED": bool(refused) and refused[0] not in after}
+            "plant_RED": bool(refused) and refused[0] not in after}
+
+
+# ----------------------------------------------------------------- stores
+def missing_stores(blocks, fee_rows):
+    """CL-913: the live stores I3, I4 and I7 cannot be measured without. A tree
+    without them (a worktree) gets a stated UNMEASURED verdict, not a crash in
+    `min()` of nothing, and never a GREEN."""
+    miss = []
+    if not any(isinstance(b, dict) and b.get("asset_class") == "forex"
+               and b.get("source") == "venue_measurement" and b.get("round_trip") is not None
+               for b in (blocks or {}).values()):
+        miss.append("measured fx cost blocks (loop_background.cost_blocks_for: "
+                    "data/prospecting/targeting_table.json, data/health/per_instrument_cost.jsonl)")
+    if not fee_rows:
+        miss.append("venue fee measurements (venue_fee_measure.latest_measurements: data/health)")
+    return miss
 
 
 # ----------------------------------------------------------------- main
@@ -501,6 +581,13 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     import loop_background as lb
     from adaptive_apex.research import cell_cost as cc
+    from adaptive_apex.execution import venue_fee_measure as _v
+    miss = missing_stores(lb.cost_blocks_for(AS_OF),
+                          _v.latest_measurements(str(REPO / "data" / "health")))
+    if miss:
+        print(f"F10 GATE UNMEASURED: no verdict, the stores this gate measures are absent "
+              f"under {REPO}: " + "; ".join(miss) + ". Run it where the live stores are.")
+        return 1
     res = {"as_of": AS_OF, "seed": a.seed, "reps": a.reps,
            "creation_notional_usd": cc.CREATION_NOTIONAL_USD}
     res["I1_I2"] = i1_i2(lb, cc)
