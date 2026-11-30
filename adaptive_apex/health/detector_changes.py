@@ -1323,6 +1323,32 @@ CHANGES: Tuple[Registered, ...] = (
         prospective_by_hand=(False, "no unseen instance yet - shadow until the "
                                     "benchmark or the live book produces one"),
         can_shadow=True),
+    Registered(
+        _c("F243", "protocol P1.1 ex-ante foundation, planted",
+           "CL-910: protocol item P1.1 (AHM 2019, 'Establish an Ex Ante "
+           "Economic Foundation') named no exercise, so the lens could only "
+           "read it UNEXERCISED; R-CL99-4 4c (RULED, ledger 10592b6b) asks "
+           "for a planted exercise of both clauses",
+           "HC.plants.ex_ante: is the newest registration row dated by the "
+           "run's clock, and does the judge read the row it writes - each "
+           "detector run on its RED plants and GREEN twin first"),
+        ("HC.plants.ex_ante",), (), 0,
+        (True, "on the tree of 2026-11-30: judge_survivor calls "
+               "_registration_record as a bare statement (its docstring: 'No "
+               "verdict reads it') and the judge module never opens the "
+               "record - read AMBER, the finding R-CL99-4 named"),
+        (True, "tests/test_cl910_registration_exercise.py: a stamped row "
+               "before scoring reads BEFORE, the bound-and-passed twin reads "
+               "as read (capped, named), an empty store is UNMEASURED, never "
+               "GREEN"),
+        (True, "one receipt a night, in shadow until adopted; a blind "
+               "detector files ERROR, never a reading of the estate"),
+        adjacent_by_hand=(True, "the four clock and four judgement plants, "
+                                "including a row from another run ordered by "
+                                "its clock and a row bound but never read"),
+        prospective_by_hand=(False, "no unseen instance yet - shadow until a "
+                                    "registration or judge change produces one"),
+        can_shadow=True),
 )
 
 

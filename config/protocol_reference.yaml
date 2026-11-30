@@ -99,9 +99,22 @@ items:
       first backtest, that the judge reads — not a story written after the
       number.
     modules:
+      - adaptive_apex/research/registration_record.py
       - adaptive_apex/governance/hypothesis_registry.py
       - adaptive_apex/research/family_mechanism.py
-    exercise: null
+    exercise:
+      receipt: HC.plants.ex_ante
+      passed_when: [GREEN]
+      reads: >-
+        adaptive_apex/health/registration_exercise.py plants both clauses on
+        the shipped registration_record.build: dated before the first
+        backtest by the run's own stamp (a row stamped after scoring and a
+        row with no stamp are RED plants), and read at judgement (a judge
+        that discards the row it writes is the RED plant). On the 2026-11-30
+        tree judge_survivor discards it, so this item reads FAILING once the
+        detector gate adopts the question, and UNEXERCISED in shadow until
+        then, the receipt naming what it would read. A judge that passes the
+        row on is capped until a behavioural plant exists — stated.
     faults: [CL-34]
     note: >-
       ~~hypothesis_registry.py is UNREACHED on the 2026-10-04 closure (ESTATE):
@@ -120,6 +133,11 @@ items:
       not read it, and its date is not yet the run's clock, so this item
       stays UNEXERCISED. The modules and exercise are re-pointed as their own
       act after R-CL99-2 is built (4c).)
+      (Dated note, 2026-11-30, F243 / CL-910 act (c), R-CL99-4 4c RULED,
+      ledger note 10592b6b: re-pointed. research/registration_record.py, the
+      record R-CL99-1 to -3 built (26f8b0b2), is named first, and the exercise
+      is HC.plants.ex_ante, above; was "exercise: null". All three modules
+      read REACHED on the 2026-11-30 census.)
 
   - id: P1.2
     category: "1 Research Motivation"

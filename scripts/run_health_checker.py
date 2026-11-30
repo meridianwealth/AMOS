@@ -138,6 +138,25 @@ def run_weekly_heavy(run_on: str, receipts: list, ladder) -> None:
             outcome="ERROR", seed=None, inputs_note="plant_weekly raised",
             detail=f"could not run: {type(exc).__name__}: {exc}"))
 
+    # F243 / CL-910 act (c) (R-CL99-4 4c RULED, ledger 10592b6b): the planted
+    # exercises protocol items P1.1 and P1.2 name. Each detector reads its
+    # plants first; a question the detector gate (H68) has not adopted is
+    # asked in shadow. Guarded: never breaks the nightly.
+    try:
+        from adaptive_apex.health import registration_exercise as _rx
+        from adaptive_apex.health.detector_changes import refused_questions as _refused
+        in_shadow = set(_refused("."))
+        _rx_shadow = []
+        if "HC.plants.ex_ante" in in_shadow:
+            _rx_shadow.append("HC.plants.ex_ante")
+        receipts.extend(_rx.receipts(run_on, ".", shadow=tuple(_rx_shadow)))
+    except Exception as exc:                                 # noqa: BLE001
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="CORRECT", component_no=30,
+            component_label="Judge gates 1–5", question_id="HC.plants.ex_ante",
+            outcome="ERROR", seed=None, inputs_note="registration_exercise raised",
+            detail=f"could not run: {type(exc).__name__}: {exc}"))
+
     ladder.reset_week()   # H31: the false-alarm budget is weekly.
 
 
