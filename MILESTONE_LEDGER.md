@@ -113364,3 +113364,50 @@ LEFTOVERS:
 - a behavioural plant for the judgement clause (two candidates whose record differs, verdicts differing) is owed before P1.1 may read PRESENT on it `LIMIT — stated in adaptive_apex/health/registration_exercise.py`
 - HC.plants.ex_ante and HC.plants.ex_post run in shadow until the detector gate adopts them on an unseen instance `LIMIT — the gate's own rule (H68)`
 FILES. `adaptive_apex/health/registration_exercise.py`, `tests/test_cl910_registration_exercise.py`, `config/protocol_reference.yaml`, `adaptive_apex/health/detector_changes.py`, `scripts/run_health_checker.py` (892a17c1, b814ca36). `amos_health_checker_v10.yaml` (bc8a9961). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1447 — F32 / CL-973 BUILT as RULED: the cross-asset loop back-labels the panel's bars before its historical sweep with CROSS-2, each label tagged by ARCH-06 §35 information set and never forward-scored. The ruled "from 1993" cannot be met with CROSS-2 and is held open as R-CL973-1 (session A4, worktree wt-A4, 2026-11-30)
+
+**The ruling built.** Run-5 decision 5, RULED by Hussain as recommended (ledger note 905f4bc5, "yes for items 12"): *"Back-label regime history from 1993 with CROSS-2."*
+
+**The gap (R3).**
+- **What is missing.** `scripts/cross_asset_loop.py` `main` sweeps `range(cut + WINDOW, len(panel))`, so its first label is 2021-07-22. The panel's first ten years carry no CROSS-2 label.
+- **What the system does in its absence.** HIGH_VOLATILITY_DISLOCATION had 22 labelled days, about one episode, which is all S1-7 had to read a rare regime on.
+- **A hole inside that.** The held-out bars 2020-05-14 .. 2021-07-21 were unlabelled too. The model had nothing against them: the sweep's window was taken wholly after the cut, and `estimate` reads only the window's last row.
+
+**Build, f782c9ab.** `scripts/cross_asset_loop.py`:
+- `back_label_rows` labels every panel bar from the first full window up to the sweep's first bar. Each row carries `phase` `back-label`, its §35 `information_set` and `fit_span_end`:
+  - **SMOOTHED** for bars inside the fit span (≤ 2020-05-13). These use the fitted set's own arithmetic, the path `C.dislocation_days` already takes. The store refuses those dates, correctly, because no set was in force then.
+  - **FILTERED** for the held-out bars, answered by the store-backed estimator exactly as the sweep answers its bars.
+- `back_labelled_bars` is the back-label's restart guard, per definition and version.
+- `score_recorded_calls` skips every back-label, so a label can never shadow the call for its bar. This is CL-123's stall-row trap, met here by construction.
+- `main` writes the back-label after the sweep, so the sweep, its fragility fit (CL-04 / CL-725), its guard (CL-123) and F33's pinned fit do not move.
+
+**What it does that the check does not require.** The check asks only for labels, and the build adds three things:
+- every label says what the model could have known, and a reader can redraw the line from `fit_span_end` without trusting the tag;
+- the forward score is made immune to the labels;
+- a later estimator version back-labels afresh, rather than being read as already done.
+
+**Measured on the live panel, 2026-11-30, read-only.** The build's `back_label_rows` was run over `data/loop_state/cross_asset_panel_i2.json`, with the set fitted exactly as `main` fits it.
+- **Labels:** 2,351 bars, 2012-03-19 .. 2021-07-21. 2,052 are SMOOTHED and 299 FILTERED.
+- **HVD added:** 115 days, 109 SMOOTHED and 6 FILTERED, in about 25 episodes, among them 2015-08, 2018-02, 2018-12 and 2020-02..04.
+- **CROSS-2 HVD on the record:** 22 → 137 days in all. Verdict-grade (FILTERED) HVD is 22 → 28.
+- **NEW-run5-1's prediction** ("CROSS-2 dislocation days stay below 30"): it holds for FILTERED days and fails for all days. Both figures are stated so neither is read alone.
+
+**What could not be built (R-CL973-1).** "From 1993 with CROSS-2" cannot be met as worded:
+- CROSS-2's term input is VIXCLS/VXVCLS, and FRED raises `FredSeriesTruncated` (*"VXVCLS: asked from 1990-01-01, earliest returned is 2007-12-04"*);
+- its two breadth inputs need point-in-time membership, and `adaptive_apex/data_vendors/index_membership.py:296` raises (*"the change log starts 2011-01-01"*);
+- HVD is the conjunction of the term input and co-movement, so no CROSS-2 HVD label can exist before 2007-12.
+
+The 2026-11-18 correction (`governance/question_register/answers/r20261111-b88fad4-run5.jsonl`, record NEW-run5-1-correction) turned b88fad4's *"use the existing causal labeller over existing caches"* into CROSS-2 from 1993. It measured label counts, not the depth of the inputs. Recommendation, with options and break-test, in `research/R-CL973-cross2-back-label.md`: (a) take 2012-03-19 as CROSS-2's floor and close decision 5 there. **Default implemented:** (a)'s extent. The 1993 clause is held open (S10), not marked done.
+
+**Tests.** `tests/test_cl973_back_label.py` (new): 6 collected.
+- On HEAD 6a48c008 all 6 are RED, the twin included (the function is absent). After the build, all 6 pass.
+- Focused (`tools/suite_time.py focused --paths`, 2 paths, 11 files, loop census added): before, 191 collected and 185 passed (the 6 plants red); after, 191 collected and 191 passed.
+- Live lane: 4 collected and 4 passed, both runs.
+
+RULINGS: R-CL973-1 — "from 1993 with CROSS-2" cannot be met (VXVCLS from 2007-12-04, PIT membership from 2011-01-01). Recommendation (a): a 2012-03-19 floor, decision 5 closed there. (b), membership and prices for 2007-12 .. 2010, reaches 2008 only and is a vendor spend. (c), a single-asset SPY back-label from 1993, cannot emit HVD (R-VOC-4). Routed to amos-assistant for Hussain.
+LEFTOVERS:
+- the ruled 1993 extent of decision 5 waits on R-CL973-1 `RULING — R-CL973-1, with amos-assistant`
+- regime_sizing_shadow.label_asof takes the newest label at or before a paper day without reading information_set, and every paper day is 2026, so it never reaches a back-label today `LIMIT — stated in research/R-CL973-cross2-back-label.md`
+- the standing loop writes the back-label only once a release containing f782c9ab is adopted `LIMIT — the CL-244 release model`
+FILES. `scripts/cross_asset_loop.py`, `tests/test_cl973_back_label.py`, `research/R-CL973-cross2-back-label.md` (f782c9ab). `MILESTONE_LEDGER.md` (this addendum).
