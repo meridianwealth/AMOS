@@ -113407,10 +113407,11 @@ The 2026-11-18 correction (`governance/question_register/answers/r20261111-b88fa
 
 RULINGS: R-CL973-1 — "from 1993 with CROSS-2" cannot be met (VXVCLS from 2007-12-04, PIT membership from 2011-01-01). Recommendation (a): a 2012-03-19 floor, decision 5 closed there. (b), membership and prices for 2007-12 .. 2010, reaches 2008 only and is a vendor spend. (c), a single-asset SPY back-label from 1993, cannot emit HVD (R-VOC-4). Routed to amos-assistant for Hussain.
 LEFTOVERS:
-- the ruled 1993 extent of decision 5 waits on R-CL973-1 `RULING — R-CL973-1, with amos-assistant`
+- the ruled 1993 extent of decision 5 waits on R-CL973-1 ~~`RULING — R-CL973-1, with amos-assistant`~~ `RULING CL-973`
 - regime_sizing_shadow.label_asof takes the newest label at or before a paper day without reading information_set, and every paper day is 2026, so it never reaches a back-label today `LIMIT — stated in research/R-CL973-cross2-back-label.md`
 - the standing loop writes the back-label only once a release containing f782c9ab is adopted `LIMIT — the CL-244 release model`
 FILES. `scripts/cross_asset_loop.py`, `tests/test_cl973_back_label.py`, `research/R-CL973-cross2-back-label.md` (f782c9ab). `MILESTONE_LEDGER.md` (this addendum).
+*Dated note, 2026-11-30 (session A4, worktree wt-A4):* the first LEFTOVERS line's tag is struck in place and corrected on the same line, at amos-assistant's word. `RULING — R-CL973-1` is not a form handoff_check L accepts (addendum 700's tags, read since CL-1000, c499d622), so L read the line untagged. The accepted form is `RULING CL-973`. That tag also needs the row's ask to be visible to the sitting, so CL-973's Needs-a-ruling cell now reads yes, R-CL973-1 (vault 9a23f04a; `alerts/rulings.ruling_cell` reads it OWED). No fact changes.
 
 ## Addendum 1448 — F35 / CL-999 BUILT: record_ruling's history walk reads only the vault versions where the row CHANGED, newest first, and stops at the first that holds the `**YES** — ...` lead; a dry run on a row with no lead goes from 364 s to 8.6 s with the same refusal (session A9, worktree wt-A9, 2026-11-30)
 
