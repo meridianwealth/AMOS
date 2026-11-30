@@ -389,3 +389,41 @@ The sources the results lean on, by grade (from section 2; the abstract-only A s
 - the gate's fresh seed kept distinct from its fixed ones.
 
 Until a run adopts a K, aux_trend reads as built, and the defect stands, measured.
+
+## 6. Step 4: pre-registration, run 2, out of sample (committed BEFORE its gate's run-2 form)
+
+Routed by amos-assistant, 2026-11-30, after section 5's NO ASK: *"do the fresh out-of-sample pre-registration, with B2 restated and its reason given"*. This section changes nothing in sections 1 to 5 and does not re-score run 1.
+
+**Data, out of sample.**
+
+- Only sightings logged AFTER commit 41411a52 (2026-11-30, about 17:40Z) count. The gate reads its committer time from git and takes sightings with T strictly after it.
+- Run 1's 45 sightings are excluded, so no holdout is reused.
+- Every other definition is as in section 4, unchanged: LIVE, k, the near-midnight subset at hour < 6, K, the options, a violation, B1, and the plants.
+
+**When it runs.**
+
+- It runs once the near-midnight subset of NEW sightings reaches 29 (`publication_lag.min_observations()`).
+- The measured rate is 30 near-midnight sightings over 32 days (2026-10-29 to 2026-11-30), about 0.94 a day. So 29 are due **about 2026-12-31**. Derived from data; the date is an estimate, not a bar.
+- Run earlier, the gate prints NOT YET with the count, and it is not a run.
+
+**B2, restated, with its reason.**
+
+- B2 exists to refute the PREMISE, that as built aux_trend reads a hash-rate date the store did not hold. It does not grade the cure.
+- The premise holds if O0 violates on MORE THAN HALF of the near-midnight subset: then a same-day read is wrong more often than right.
+- **B2: O0's near-midnight violation share is above 0.50.** Chosen a priori from that reason.
+- Run 1's 0.90 was fixed from a one-hour reading and applied to a six-hour subset (section 5). 0.50 is the premise's own line, not a value fitted to run 1's 0.833.
+- It is applied to data not yet logged.
+
+**B1 is unchanged:** R's violation share is at most 0.10, on all new sightings and on the near-midnight subset.
+
+**Seeds.** The fixed seeds are 856 and 20261130. The fresh seed is passed as `--seed` and must differ from both; the gate refuses a fresh seed equal to a fixed one, which is the fault of run 1.
+
+**Rule.** ADOPT R with run 2's K iff:
+
+- the plants hold;
+- B1 and the restated B2 hold;
+- run 2's K is at most run 1's K + 2 days.
+
+The last clause, chosen a priori, is one bootstrap step of run 1's instability. A K that moves further means the lag drifts, and nothing is adopted. A disagreement goes to the record, never to a third run in the same act.
+
+**Simulation leg:** `scripts/mc_cl856_aux_availability.py` in its run-2 form (`--after-commit 41411a52`), committed ALONE after this section.
