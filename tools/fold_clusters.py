@@ -2391,7 +2391,7 @@ CLUSTERS = (
     Cluster(
         key="F236-R24-SIM-LEG-FROM-WORDS",
         mechanism="the R-24 (c) conformance reader counts a research note's simulation leg from words (a planned or scratchpad mc_ script, \"simulated\", \"N worlds\") rather than from an existing script, run record or artifact, so a note passes on a plan alone; 59 landed notes conform on text alone",
-        rows=("888",),
+        rows=("888", "1004"),
         founded_on=("888",),
         files=("tools/r24_conformance.py", "adaptive_apex/governance/safe_commit.py", "tests/test_r24_proposal_legs.py"),
         tier=2,

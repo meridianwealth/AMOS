@@ -2687,6 +2687,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a cell's charge held on the row (absent before 2026-10-12) and in the
     # cost registry; the forward walk reads only the row
     "CL-1003": "K05",
+    # R-24 fresh-seed leg absent from a run: fresh seed collided with a fixed
+    # seed
+    "CL-1004": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
