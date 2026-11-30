@@ -252,13 +252,15 @@ nothing.
 
 ### 2.5 NOT USED (abstract-only or not read in full)
 
-- Zakamulin (2014), J. Asset Management 15(4): paywalled, abstract only.
-- Zakamulin's book: not found open.
-- Glabadanidis (2015, IRF; 2017): no open full text, and disputed by 2.4.
-- Merton (1981) Part I: the copy refused the fetch (HTTP 429).
-- Faber (2007), Asness-Ilmanen-Maloney (2017) and Liu-Tsyvinski (2021): abstract or summary only.
-- Swedroe's, CXO's and Alpha Architect's summaries: grade C.
-- The published versions of 2.1 and 2.3: working papers were read in their place.
+- Zakamulin (2014), J. Asset Management 15(4): paywalled, abstract only. NOT USED.
+- Zakamulin's book: not found open. NOT USED.
+- Glabadanidis (2015, IRF; 2017): no open full text, and disputed by 2.4. NOT USED.
+- Merton (1981) Part I: the copy refused the fetch (HTTP 429). NOT USED.
+- Faber (2007), Asness-Ilmanen-Maloney (2017) and Liu-Tsyvinski (2021): abstract or summary only. NOT USED.
+- Swedroe's, CXO's and Alpha Architect's summaries: grade C. NOT USED.
+- The published versions of 2.1 and 2.3: working papers were read in their place. NOT USED.
+
+*Dated note, 2026-11-30, after the results (0628f5bc): each line above now carries "NOT USED" in its own words, as ask_readiness Q1 reads per line. Labelling only; the list was already headed NOT USED and no source was added, dropped or used.*
 
 ### 2.6 What step 2 changes
 
