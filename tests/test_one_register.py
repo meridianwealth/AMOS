@@ -1488,8 +1488,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "4d16d5c7780dab49a33fac70f5f253dcac01e007"~~   # its pin, struck 2026-11-30 by the F199 fold below
 #: ~~UNFOLDED_CL_BASELINE = 119~~   # struck 2026-11-30 by the F10 / CL-913 fold below; was: 2026-11-30 by the F199 / CL-969 + CL-972 fold (A1, ledger addenda 1434 and 1451; left since the pin 4d16d5c: CL-969, CL-972; arrived: none) MEASURED with tools/ratchet_pin.py at vault 183b966
 #: ~~UNFOLDED_CL_VAULT = "183b9667cd6dc7b7ff6b4c6dd8f01ab8ca4c6a9e"~~   # its pin, struck 2026-11-30 by the F10 fold below
-UNFOLDED_CL_BASELINE = 124   # 2026-11-30 by the F10 / CL-913 fold (A3, ledger addendum 1452; left since the pin 183b966: CL-913; arrived: CL-1002 to CL-1007, peers' door rows) MEASURED with tools/ratchet_pin.py at vault 76a89cc
-UNFOLDED_CL_VAULT = "76a89cc89b78a8589b10112935dbfcd47eb6e8fe"
+#: ~~UNFOLDED_CL_BASELINE = 124~~   # struck 2026-11-30 by the F10 / CL-1005 fold below; was: 2026-11-30 by the F10 / CL-913 fold (A3, ledger addendum 1452; left since the pin 183b966: CL-913; arrived: CL-1002 to CL-1007, peers' door rows) MEASURED with tools/ratchet_pin.py at vault 76a89cc
+#: ~~UNFOLDED_CL_VAULT = "76a89cc89b78a8589b10112935dbfcd47eb6e8fe"~~   # its pin, struck 2026-11-30 by the F10 / CL-1005 fold below
+UNFOLDED_CL_BASELINE = 124   # 2026-11-30 by the F10 / CL-1005 fold (A3, ledger addendum 1462; left since the pin 76a89cc: CL-1005; arrived: CL-1008) MEASURED with tools/ratchet_pin.py at vault 392360f
+UNFOLDED_CL_VAULT = "392360fb932c187cc9a7f614dd14d103c0cacbfe"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2886,6 +2888,7 @@ FOLDED_CL_IDS = frozenset({
     "969",    # FOLDED_DONE - a stale family fix register fails CLOSED wherever it is read (F199, 3db8d2f2, addendum 1434)
     "972",    # FOLDED_DONE - the PIT replay's strict as-of leg, R-CL972-1 (a'), record-only (F199, b04827d8, addendum 1451)
     "913",    # FOLDED_DONE - the F10 gate's I8 plants its own world; UNMEASURED without stores (F10, 799cb54f, addendum 1452)
+    "1005",   # FOLDED_DONE - the knowledge-and-bounds gate names a missing series UNMEASURED (F10, 6b06b4d3, addendum 1462)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

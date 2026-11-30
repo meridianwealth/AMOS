@@ -3291,6 +3291,9 @@ CL_DISPOSITION: dict = {
     # F10 (2026-11-30, A3): CL-913 the F10 gate's I8 plants its own world, a vacuous world never holds, and a
     # tree without stores reads UNMEASURED (799cb54f; ledger addendum 1452; vault 8d756f6d)
     "913": FOLDED_DONE,
+    # F10 (2026-11-30, A3): CL-1005 the F10 knowledge-and-bounds gate names a missing 15-minute series
+    # UNMEASURED instead of crashing (6b06b4d3; ledger addendum 1462; vault 392360fb)
+    "1005": FOLDED_DONE,
 }
 
 
