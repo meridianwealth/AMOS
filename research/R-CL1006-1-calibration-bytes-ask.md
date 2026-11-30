@@ -100,3 +100,42 @@ summariser, was not checked word for word, and is not leaned on.
    interim estimates. The sources point past both, to a direct measurement of the quoted spread. That is option
    (F), which step 1 again breaks on our records.
 4. **No source supports (D) or (E).**
+
+## 3. Step 1 again — the refined options, broken on our records (2026-11-30)
+
+Step 2 points past both Roll figures to a direct measurement, and to recording the vintage. Measured on this
+tree and the live tree, 2026-11-30.
+
+- **(F) Measure the quoted spread directly, one regular-session day per name.** This is the route CL-286 took
+  for AMD and CHRW: the registry closes their v1 at `US_EQUITY_QUOTE_EFFECTIVE` (2026-10-16) and opens a v2 on
+  the account's own quote record at the p90 statistic (`US_EQUITY_QUOTE_STATISTIC`).
+  - The record for these two names: `data/health/ibkr_quote_spreads.jsonl` holds one run each, 2026-09-30, both
+    stopped on *"HTTPError: 401 Client Error: Unauthorized"* after 64 attempts, with `counted` 0, stamped 13:31
+    UTC (before the US open). AIQUY had 15 two-sided delayed quotes (median 5.18 bps), ATEYY none. So
+    `cell_cost.quote_record` reads None for both, correctly.
+  - Broken: it needs the IBKR Client Portal session authorised during US hours. That is Hussain's act (CL-286 is
+    his), not engineering's.
+  - Broken: both are thinly traded ADRs, and AIQUY's pre-open delayed quotes were one-sided half the time. One day
+    may not reach the reader's minimum (`MIN_QUOTE_SAMPLES` = 5 counted); if it does not, the name stays on the
+    interim figure.
+  - Not broken: it is the estate's own ruled route, and it ends the dependence on vendor bars for these figures.
+- **(F) alone leaves I5 RED.** Even with a v2 registered, I5's v1 legs still ask today's bytes to reproduce the
+  2026-09-22 vintage, and they cannot.
+- **(C+S) Pin the vintage, and read a moved vintage as STATE.** Each derivation the registry rests on records
+  the per-year `content_blocks` digests of its window, which the cache writer already computes. When the cache's
+  digests differ from the pin, the I5 leg reads that the vintage moved, names the digests, and reports neither a
+  hold nor a rule failure. This reuses the RULED CL-424 vocabulary (addendum 951): *"a gate failing while a
+  live-state file it DECLARES is absent from the copy it ran on reads STATE with the file named, never FAIL;
+  the release reads STATE (never PASS)"*.
+  - Broken: for v1 itself there is no pin, because the bytes are gone. The first pin is today's bytes. For v1 the
+    evidence that the vintage moved is the same-commit discordance (c1991be5, GREEN on 2026-11-12 and RED on
+    2026-11-24), which a code reading cannot recompute. So reading v1 as STATE rests on a recorded observation,
+    not a digest.
+  - Broken: STATE never reads PASS, so the release still does not read PASS on this gate until v1's legs are
+    retired or re-pinned. That is a check change with its own route, and the ask names it.
+- **(K) Keep v1 as registered until F lands.** ATEYY: 56.00 against 47.36 is the conservative direction (it
+  charges more). AIQUY: 14.91 against 15.38 under-charges by 0.47 bps of spread, small against its round trip.
+  Croushore and Stark support keeping a vintage's figure as the fact of its vintage.
+
+**Where step 1 again leaves it:** (K) now, (F) as the measurement that supersedes the interim, and (C+S) so the next
+vendor move is dated and named instead of silent. (A), (B), (D) and (E) stay broken as in step 1.
