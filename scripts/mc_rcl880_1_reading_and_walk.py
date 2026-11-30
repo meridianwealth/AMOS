@@ -1,0 +1,212 @@
+"""R-CL880-1 step 4 gate: does A5's minimum detectable separation mean what it says, and does B5's short
+walk equal the full walk family by family? (session A9, 2026-11-30; pre-registered in
+research/R-CL880-1-forward-reading-ask.md section 4, committed with this script BEFORE its first run.)
+
+    py -3.14 -W ignore scripts/mc_rcl880_1_reading_and_walk.py plants [--seed N]
+    py -3.14 -W ignore scripts/mc_rcl880_1_reading_and_walk.py live --live <live root> --as-of 2026-11-29 \
+        --record-in <the step-1 record>
+
+plants (synthetic, no store read):
+  K1  the census catches a window that changes positions: the SHIPPED forward_separation.follow on a seeded
+      synthetic series, with the engine's position function replaced by a PATH-DEPENDENT one (long when the
+      close is above the series' FIRST close) must read WINDOW_DIFFERS at 500 bars (RED plant); the twin, a
+      bounded lookback (long when the close is above the close 20 bars back), must read EQUAL (green).
+  K2  A5's figure is calibrated: synthetic records read through the SHIPPED forward_separation.separation;
+      at a true separation of 0 the share of runs reading a separation is at most 0.08; at a true
+      separation equal to the median MDS (2.8 x se) of the null runs, the share detected is 0.70 to 0.90.
+live (read-only on the live tree, the step-1 record):
+  K3  per family, every walked cell's 500-bar walk equals the record's full walk; a cell that differs is
+      re-walked full on today's cache, and is WINDOW_DIFFERS only if the full walk still differs from the
+      short one (else SERIES_MOVED, which is no fault of the window).
+  K4  the short-walk census's time, projected to all 3,393 judged cells (x 3,393 / walked).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import pathlib
+import random
+import statistics
+import sys
+import time
+
+REPO = pathlib.Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
+from adaptive_apex.health import forward_separation as FS  # noqa: E402
+
+R24 = 20261111              # the estate's fixed seed (R24); the fresh seed is passed with --seed
+FRESH = 20261202            # chosen a priori, used by nothing before this gate
+WINDOW = 500                # step 3's recommendation (section 3.5)
+SERIES_BARS = 3000
+Z80 = 1.96 + 0.84
+NULL_RUNS = 400
+DATES, CELLS_A_SIDE, SIGMA = 30, 25, 0.02    # a synthetic record: chosen a priori, near today's MEASURED shape
+JUDGED_TOTAL = 3393                          # step 1's cells_total
+
+
+# ------------------------------------------------------------------ the census (shared by K1 and K3)
+
+def compare(full_fwd, short_fwd, tol=1e-12):
+    f, s = dict((d, x) for d, x in full_fwd or []), dict((d, x) for d, x in short_fwd or [])
+    if not f and not s:
+        return "BOTH_EMPTY"
+    if set(f) != set(s):
+        return "DIFFERS"
+    return "EQUAL" if max(abs(f[d] - s[d]) for d in f) <= tol else "DIFFERS"
+
+
+def short_walk(row, series, window=WINDOW):
+    last = ((row.get("data") or {}).get("consumed") or {}).get("last") or str(row.get("run_on"))[:10]
+    idx = max(i for i, b in enumerate(series) if b[0] <= last)
+    return FS.follow(row, series[max(0, idx - window):])
+
+
+# ------------------------------------------------------------------ K1
+
+def _synthetic_series(rng, n=SERIES_BARS):
+    import datetime as dt
+    d0, px, out = dt.date(2010, 1, 4), 100.0, []
+    k = 0
+    while len(out) < n:
+        day = d0 + dt.timedelta(days=k)
+        k += 1
+        if day.weekday() >= 5:
+            continue
+        px *= math.exp(rng.gauss(0.0002, 0.012))
+        out.append((day.isoformat(), px))
+    return out
+
+
+def k1(seed):
+    import scripts.run_specifications as rs
+    from adaptive_apex.research import pit_replay as PR
+    from adaptive_apex.testing import averaged_position as AP
+    rng = random.Random(seed)
+    series = _synthetic_series(rng)
+    last_i = SERIES_BARS - 40
+    row = {"strategy_id": "SYN-PLANT", "family": "rsi2_trend", "instrument": "SYN", "interval": "1d",
+           "run_on": series[last_i][0], "data": {"consumed": {"last": series[last_i][0]}},
+           "cost": {"round_trip_bps": 20.0}, "judged_object": None, "g1_doors": {}, "g1_state": "FAILED"}
+
+    def path_dependent(family, params, ser):
+        return [1.0 if ser[i][1] > ser[0][1] else 0.0 for i in range(rs.WARMUP, len(ser))]
+
+    def bounded(family, params, ser):
+        return [1.0 if ser[i][1] > ser[i - 20][1] else 0.0 for i in range(rs.WARMUP, len(ser))]
+
+    orig_pos, orig_dp = PR.judged_positions, AP.derived_params
+    out = {}
+    try:
+        AP.derived_params = lambda *a, **k: {}
+        for name, fn in (("plant_path_dependent", path_dependent), ("twin_bounded_lookback", bounded)):
+            PR.judged_positions = fn
+            full = FS.follow(row, series)
+            short = short_walk(row, series)
+            out[name] = {"verdict": compare(full.get("forward"), short.get("forward")),
+                         "full_n": len(full.get("forward") or []), "short_n": len(short.get("forward") or []),
+                         "reason": full.get("reason") or short.get("reason")}
+    finally:
+        PR.judged_positions, AP.derived_params = orig_pos, orig_dp
+    ok = (out["plant_path_dependent"]["verdict"] == "DIFFERS"
+          and out["twin_bounded_lookback"]["verdict"] == "EQUAL")
+    return {"seed": seed, "cases": out, "pass": ok}
+
+
+# ------------------------------------------------------------------ K2
+
+def _record(rng, delta):
+    dates = [f"2026-01-{i + 1:02d}" for i in range(DATES)]
+    cells = []
+    for side, mu in ((False, delta), (True, 0.0)):        # False = refused, carrying the true separation
+        for _ in range(CELLS_A_SIDE):
+            cells.append({"passed": {"g": side}, "forward": [[d, rng.gauss(mu, SIGMA)] for d in dates]})
+    return cells
+
+
+def k2(seed):
+    rng = random.Random(seed)
+    null = [FS.separation(_record(rng, 0.0), "g", floor=20) for _ in range(NULL_RUNS)]
+    false = sum(1 for s in null if s["state"] == "MEASURED" and s["reading"] != "no separation at the 95% level")
+    ses = [abs(s["mean_diff_per_bar"]) / abs(s["t"]) for s in null if s.get("t")]
+    mds = Z80 * statistics.median(ses)
+    alt = [FS.separation(_record(rng, mds), "g", floor=20) for _ in range(NULL_RUNS)]
+    hit = sum(1 for s in alt if s["state"] == "MEASURED" and s["reading"].startswith("REFUSED cells did BETTER"))
+    fr, dr = false / NULL_RUNS, hit / NULL_RUNS
+    return {"seed": seed, "null_false_rate": fr, "mds": mds, "detection_at_mds": dr,
+            "pass": fr <= 0.08 and 0.70 <= dr <= 0.90}
+
+
+# ------------------------------------------------------------------ K3 / K4
+
+def live(root, as_of, record_in):
+    rec = json.loads(pathlib.Path(record_in).read_text(encoding="utf-8"))
+    rows = []
+    for s in FS.STORES:
+        rows.extend(FS._rows(root / s))
+    by = {(str(v.get("strategy_id")), str(v.get("instrument"))): v for v in FS.verdicts_of_record(rows)}
+    cache, fam, secs, walked = {}, {}, 0.0, 0
+    for c in rec["cells"]:
+        if not c.get("forward"):
+            continue
+        walked += 1
+        v = by.get((str(c.get("strategy_id")), str(c.get("instrument"))))
+        f = fam.setdefault(str(c.get("family")), {"cells": 0, "EQUAL": 0, "SERIES_MOVED": 0,
+                                                  "WINDOW_DIFFERS": 0, "NO_ROW": 0})
+        f["cells"] += 1
+        if v is None:
+            f["NO_ROW"] += 1
+            continue
+        sym = str(v.get("instrument"))
+        if sym not in cache:
+            cache[sym] = FS.cached_daily(root, sym, as_of)
+        t0 = time.perf_counter()
+        short = short_walk(v, cache[sym])
+        secs += time.perf_counter() - t0
+        if compare(c["forward"], short.get("forward")) == "EQUAL":
+            f["EQUAL"] += 1
+            continue
+        full_now = FS.follow(v, cache[sym])
+        if compare(full_now.get("forward"), short.get("forward")) == "EQUAL":
+            f["SERIES_MOVED"] += 1
+        else:
+            f["WINDOW_DIFFERS"] += 1
+    adopt = sorted(k for k, f in fam.items() if f["WINDOW_DIFFERS"] == 0 and f["NO_ROW"] == 0)
+    projected = secs * JUDGED_TOTAL / walked if walked else None
+    return {"walked": walked, "families": fam, "families_adopting_window": adopt,
+            "families_total": len(fam), "short_walk_seconds": round(secs, 1),
+            "projected_seconds_all_judged": round(projected, 1) if projected else None,
+            "K3_prediction_met": len(adopt) >= 18,
+            "K4_under_20_min": projected is not None and projected <= 1200,
+            "K4_under_slack_36_min": projected is not None and projected <= 2160}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("mode", choices=("plants", "live"))
+    ap.add_argument("--seed", type=int, default=R24)
+    ap.add_argument("--live", default=None)
+    ap.add_argument("--as-of", default=None)
+    ap.add_argument("--record-in", default=None)
+    a = ap.parse_args(argv)
+    from adaptive_apex.governance.gate_report import write_record
+    outdir = REPO / "artifacts" / "mc_rcl880_1"
+    if a.mode == "plants":
+        res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "plants", "seed": a.seed,
+               "K1": k1(a.seed), "K2": k2(a.seed)}
+        res["pass"] = res["K1"]["pass"] and res["K2"]["pass"]
+        out = outdir / f"plants_seed{a.seed}.json"
+    else:
+        res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "live", "as_of": a.as_of,
+               **live(pathlib.Path(a.live), a.as_of, a.record_in)}
+        out = outdir / f"live_{a.as_of}.json"
+    write_record(json.dumps(res, indent=1, sort_keys=True) + "\n", out)
+    print(json.dumps(res, indent=1)[:4000])
+    print(out)
+    return 0 if res.get("pass", True) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

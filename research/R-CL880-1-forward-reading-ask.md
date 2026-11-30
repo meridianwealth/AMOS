@@ -369,3 +369,40 @@ lengthens it"*. That was not read in the source and is unverified; struck in sub
 on. **Correction 2, to step 1 (1.4).** The 682 bars used the normal-returns form; the source's own form
 adjusts for skew and kurtosis, and fat-tailed, negatively skewed daily returns lengthen it. 682 is therefore a
 floor, and A3's "about three years" an understatement; A3's verdict does not move.
+
+## 4. Step 4 — pre-registration of the gate, committed with it before its first run
+
+**Simulation leg:** `scripts/mc_rcl880_1_reading_and_walk.py` (compile-checked, never run before this commit);
+its records go to `artifacts/mc_rcl880_1/`.
+
+What it decides: whether the step-3 recommendation (A5, and B7 per family) may be put to Hussain as tested.
+Seeds: **20261111** (R24, fixed) and **20261202** (fresh, chosen a priori and used by nothing before). Every
+bar below is fixed now and is not moved after a run (R3).
+
+- **K1, the census catches what it must.** On a seeded synthetic series of 3,000 bars, the SHIPPED
+  `forward_separation.follow`, with the engine's position function replaced: a path-dependent rule (long when
+  the close is above the series' FIRST close) must read **DIFFERS** between the full walk and the 500-bar walk
+  (RED plant); a bounded-lookback twin (long when above the close 20 bars back) must read **EQUAL**. Both
+  seeds. If K1 fails, the census is not a test of the window, and B5 is not put forward.
+- **K2, A5's figure means what it says.** Synthetic records of 30 dates, 25 cells a side, sigma 0.02 a bar,
+  read through the SHIPPED `forward_separation.separation`, 400 runs a state. At a true separation of 0 the
+  share of runs reading a separation is **at most 0.08** (the reading uses 1.96 over about 30 dates, where a
+  Student t would use 2.05, so slightly above 0.05 is expected and is the reading's, not A5's). At a true
+  separation equal to the null runs' median MDS (2.8 x se), the share detected is **0.70 to 0.90**. Both seeds.
+  If K2 fails, A5 is not put forward as stated; the MDS multiplier is a §46.3-route question, not changed here.
+- **K3, the live census.** Read-only, the step-1 record: every walked cell's 500-bar walk against the record's
+  full walk; a difference is re-walked full on today's cache and counts WINDOW_DIFFERS only if the full walk
+  still differs from the short one (otherwise SERIES_MOVED). **A family adopts the window only with 0
+  WINDOW_DIFFERS and every cell's row found.** Prediction (section 3.8): **at least 18 of the 22 families**.
+- **K4, the time.** The census's short-walk seconds projected to all 3,393 judged cells: the prediction is
+  **under 20 minutes**; B7 is put forward only **under the nightly's 36-minute slack**, else B4 is the
+  recommendation.
+
+**The decision rule.** K1 and K2 pass on both seeds, and K4 is under 36 minutes: the ask goes to Hussain as
+section 3.8 states it, with the families K3 adopts named. K1 fails: B5 is dropped and B4 recommended. K2 fails:
+A2 as built is recommended with the MDS failure stated. A missed prediction (fewer than 18 families, or over 20
+minutes) is recorded as missed and changes only the list of families, not the bars.
+
+**Materiality.** K1 decides whether a 500-bar window can be trusted at all; K3 decides which families get it;
+K4 decides between B7 and asking Hussain to start a task; K2 decides whether a receipt may print a figure a
+reader will act on. Each bar changes what is asked, so none is decorative.
