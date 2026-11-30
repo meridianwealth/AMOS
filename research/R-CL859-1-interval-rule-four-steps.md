@@ -2,7 +2,7 @@
 
 F158-VRP-PATH-CACHE-KEY / CL-859. Session A10, worktree wt-A10, 2026-11-30. **Status: research. Nothing is built.**
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Why this note.** `research/R-CL859-timing-verdict.md` section 11 (addendum 1398) left R-CL859-1 as a
 self-resolved provisional: the gate reads its D1/D2 decision on the POINT ratio (P, in force as built, 442dc8eb),
@@ -185,3 +185,81 @@ against. Nothing found rescues P's 10 in 120.
   1/sqrt(n) cure optimistic (2.2).
 - **Levers step 3 may refine with:** randomized leg order (A), best-of-m within each leg before the ratio (E),
   more pairs (B). The level stays at E9's 2.5% one-sided; the 0.10 line stays CL-655's.
+
+## 3. Step 3: refined options and the recommendation
+
+Written 2026-11-30 from sections 1 and 2. `tools/capability_inventory.py --check interleave` and `--check "best of"`
+match no paired or interleaved timing helper (run 2026-11-30); the gate's own `_paired_overhead` is the one seam.
+
+### 3.1 What every refined option keeps
+
+- CL-655's line, 0.10, and its rule's shape: D2 only if exact on S1-S8 AND its added cost is shown under the line.
+- `decide` as the one function every rule goes through (442dc8eb), and the decision kept OUT of the digest.
+- E9's level (A, 2.1): the upper bound is a one-sided 2.5% bound on the median paired overhead, the order statistic
+  `median_interval` already returns (12th of 15, 22nd of 31).
+
+### 3.2 The refined options
+
+Each is a change inside `_paired_overhead` only; `median_interval` and `decide` are unchanged.
+
+- **I-r** (I refined): n = 15 pairs, the leg that goes first in each pair drawn from `random.Random(seed)` (S8:
+  seeded, not the clock), replacing the fixed alternation (Laaber, A; Google, B). 30 walks.
+- **I+r** (I+ refined): the same at n = 31. 62 walks.
+- **I-m** (new, E): n = 15 pairs, randomized order, and each leg the best of m = 3 back-to-back walks of that
+  design, so a preemption inside one walk (the 15.625 ms tick, about five walks, 2.2) is trimmed before the ratio is
+  formed; the median across pairs handles what remains. m = 3 is chosen a priori: the smallest m whose minimum
+  survives one disturbed walk in a leg. 90 walks.
+- **I+m** (new, E): n = 31 pairs, randomized order, best of 3 a leg. 186 walks, about 0.6 s a call at 3 ms a walk
+  (derived from the walk cost in 1.1); the gate calls it once a run, twice a gate.
+
+P stays as the status quo it is (in force as built, R-CL859-1 (P)); O4 is out (1.5).
+
+### 3.3 Break-test before adopting (the seven items of addendum 411)
+
+- **Reused holdout.** The J3 failure was seen on seeds 655, 20261111, 20261120 on this machine. Step 4 runs on the
+  R24 fixed seeds 655 and 20261111 (the world, not the noise, is what a seed fixes) plus a FRESH seed, and its runs
+  are new timings; the bars are fixed before the run. What is reused is the machine, which is the machine the gate
+  runs on: the question is this machine's.
+- **Hindsight labels.** None: the truth is by construction (the cheap design's overhead is 0; D2's is about 0.32,
+  paired, 1.1). Step 4 adds one design whose truth sits NEAR the line (3.4), constructed, not labelled after.
+- **Small N per cell.** 60 runs per state per option. A bar of 60 of 60 catches a miss rate of 5% with probability
+  1 - 0.95^60 = 0.954 (chosen a priori as the resolution the question needs). A miss rate under about 1% is not
+  separable at this N; stated, not claimed.
+- **Uncounted trials.** Four options are tried, not one. The adoption rule (3.5) is fixed before the run and picks
+  the CHEAPEST option that meets every bar, so the choice among four is a pre-registered rule, not a pick of the best
+  looking; all four results are reported whichever is adopted.
+- **Cost differences.** 30 to 186 walks a call, 0.1 to 0.6 s a call; the gate takes minutes over 30 worlds already.
+  Not a break. Reported per option.
+- **A settled ruling it re-opens.** None. CL-655's line and rule shape are kept; (P) is a provisional in force,
+  which this act exists to replace or confirm.
+- **An existing module it duplicates.** None (inventory above); it edits the gate's own seam.
+
+### 3.4 One gap the source note's bars did not cover: a design near the line
+
+Section 10 of the source note tested a design at 0 and one at about 0.32. Neither tests whether a rule reads the
+LINE, as opposed to telling 0 from 0.3. Step 4 adds two constructed designs: the shipped walk plus a busy-wait of
+a fixed fraction f of the shipped walk's own median time, measured once per run before the pairs, with f = 0.05
+(truly under the line) and f = 0.20 (truly over). A busy-wait, not a sleep, so it costs CPU as the walk does (a
+sleep yields and would be timed differently under load). Chosen a priori: 0.05 and 0.20 sit a half-line either side
+of the line, near enough to stress it and far enough that a correct rule can separate them at this N.
+
+### 3.5 The recommendation
+
+**Recommended: I+m** (31 pairs, randomized order, each leg the best of 3), subject to step 4, whose rule may
+replace it with a cheaper option that meets every bar.
+
+Why, at each break:
+- It answers J3's cause on both legs section 2 found: width (more pairs; Kalibera and Jones, B, start at 30) and
+  the single-preemption tail (best-of within a leg; Chen and Revels, B, used where their model holds, one design's
+  undisturbed time; E, untested in combination).
+- Randomized order is the A-backed construction (Laaber); the minimum inside a pair keeps the comparison paired.
+- A wrong pick changes which design a record says the evidence supports; a miss keeps the shipped design. The
+  rule stays strict at E9's 2.5%, so the cost of strictness is paid in walks, not in error rate.
+
+**What I+m does that the check does not require (R3):** it makes the D2 pick a statement with a stated error rate
+under load (2.5% one-sided per gate run, at the bound), reports the per-pair ratios so a later reader can see
+the spread a record's decision rests on, and is tested against designs near the line, not only far from it.
+
+**The adoption rule, to be fixed in step 4's pre-registration before any run:** the bars apply to every option;
+the cheapest option (fewest walks: I-r 30, I+r 62, I-m 90, I+m 186) that meets all of them is adopted; if none
+does, P stays in force and the result goes to amos-assistant.
