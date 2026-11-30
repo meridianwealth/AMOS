@@ -3,7 +3,7 @@
 - **Session:** A6, worktree wt-A6, 2026-11-20.
 - **Row:** CL-978 (K05, F184), logged by amos-assistant from live-review batch 6 (vault 07b04a90, door lines 9f1417bf), marked needs-a-ruling: no.
 - **Read at:** HEAD f24c219f.
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 - **State of this note:** IN PROGRESS, before step 1's results (the marker above admits the note under CL-863 while the four steps run). The route, the differential and the classification are done. The four steps (options, research, recommendation, gate) are owed, and nothing is built.
 
@@ -133,3 +133,131 @@ judged rows, read only. That script is committed with this step, and it measures
 - The size of the bias in (d) against a TRUE walk-forward cannot be measured on our stores, because
   (a)'s figure is absent (R4 (c): an absence of measurement places no bound). That needs step 4's
   simulation.
+
+## 2. Step 2 — the sources, fetched and quoted in full text
+
+A research leg of session A6 fetched these on 2026-11-30. Every quote below is from a full text
+fetched in this run. Grades follow addendum 411: **A** peer-reviewed and replicated; **B**
+practitioner-measured and self-published, with the seller named; **C** marketing or anecdote;
+**E** worth pre-registering.
+
+| Grade | Source | Used |
+|---|---|---|
+| A | Bailey, Borwein, López de Prado & Zhu, "The Probability of Backtest Overfitting", *J. Computational Finance* 20(4), 2017, escholarship.org qt4w1110bb | yes |
+| A | Harvey & Liu, "Backtesting", *J. Portfolio Management*, Fall 2015, 13-28, people.duke.edu/~charvey (graded B elsewhere in our records, see 2.4) | yes |
+| B | Wiecki, Campbell, Lent & Stauth, "All that glitters is not gold", SSRN 2745220, 2016 (Quantopian sold the platform the strategies ran on, and allocated capital from it) | yes |
+| A | Efron, "Tweedie's Formula and Selection Bias", *JASA* 106, 2011 | yes |
+| A | Valassi & Chierici, "Information and treatment of unknown correlations in the combination of measurements using the BLUE method", *Eur. Phys. J. C*, arXiv 1307.4003 (100k of 141k characters read) | yes |
+| B | Rej, Seager & Bouchaud, "How should you discount your backtest PnL?", arXiv 1902.01802, 2019 (Capital Fund Management sells fund management) | yes |
+| C | Palomar, *Portfolio Optimization*, §8.4, Cambridge UP online edition (the author's stated opinion, no measurement) | yes |
+| C | Nguyet, Chan & Anh (AlgoXpert Lab), arXiv 2603.09219, 2026 (a vendor lab; one case, no significance test) | yes |
+| — | Suhonen, Lennkh & Perez 2017 (alphaarchitect returned 403; its figures reached us second-hand) | **NOT USED** |
+| — | López de Prado, *AFML* ch. 11-12 (O'Reilly returned 403) | **NOT USED** |
+| — | Arian et al., *Knowledge-Based Systems* 2024 (SSRN returned 403; only a search summary was seen) | **NOT USED** |
+| — | Bailey & López de Prado, "The Deflated Sharpe Ratio" 2014 (downloaded, not read) | **NOT USED** |
+
+### 2.1 Against leaning on the in-sample figure (bears on (d))
+
+**Wiecki et al.** (B), measured on 888 algorithms, all US equities, backtested 2010-2015 with at
+least 6 months out of sample:
+- *"Sharpe ratio IS was positively correlated with Sharpe ratio OOS (Pearson R²=0.02; p < 0.0001)"*
+- *"using only the last backtest year to compute IS Sharpe ratio increased predictability of OOS
+  Sharpe ratio suggesting a recency effect (Pearson R²=0.05...)"*
+- *"the more backtests a quant ran, the higher the IS Sharpe ratio, the lower the OOS Sharpe ratio,
+  and the larger the shortfall."*
+- Scope: no walk-forward, one regime change, platform users.
+
+**Rej, Seager & Bouchaud** (B):
+- *"In-sample overfitting is a drawback of any backtest-based investment strategy."*
+- *"the discounting factor is ≃2, which is in line with our experience and seems to be the industry
+  standard"*
+- This is a model plus their experience. They show no data.
+
+**Harvey & Liu** (A): their haircut *"is almost always more than and sometimes much larger than 50%
+when the annualized Sharpe ratio is less than 0.4"*.
+
+No fetched source supports giving an in-sample figure double weight. Our own medians agree with the
+decay these sources measure: dev 0.27, walk-forward plus holdout 0.11, holdout -0.04 (route step 5).
+
+### 2.2 On walk-forward and holdout as test windows (bears on (a) and (b))
+
+**Bailey et al.** (A):
+- *"Standard statistical techniques designed to prevent regression overfitting, such as hold-out,
+  tend to be unreliable and inaccurate in the context of investment backtests."*
+- *"Van Belle and Kerr [33] point out the high variance of hold-out estimation errors. If one is
+  unlucky, the chosen hold-out section may be the one that refutes a valid strategy or supports an
+  invalid strategy."*
+- *"If the OOS is taken from the end of a time series, we are losing the most recent observations,
+  which often are the most representative going forward."*
+- *"The hold-out method does not take into account the number of trials attempted before selecting a
+  particular strategy configuration."*
+
+**Harvey & Liu** (A):
+- *"an OOS test may not be truly out of sample... This trial and error approach is not truly OOS, but
+  the difference is hard for outsiders to see."*
+- *"given that the researcher has experienced the data, there is no true OOS that uses historical
+  data."*
+- *"the shorter out-of-sample period provides too little information to truly discriminate among
+  the factors that are found significant in-sample."*
+
+**The other way: walk-forward is one path, and noisy** (Palomar, C):
+- *"It still represents a single backtest, in the sense that a single historical path is evaluated"*,
+  with *"the danger of overfitting"*.
+- *"It is not uncommon to make some mistake with the time alignment and generate leakage."*
+
+**AlgoXpert** (C):
+- *"WFA is truly useful for deployment decisions only when accompanied by leakage-control rules"*.
+- Its one case shows three walk-forward fold Sharpe ratios of 3.81, 1.36 and 6.20, mean 3.79,
+  against an in-sample 2.12 and a holdout 2.34. With few folds, the fold mean is dispersed.
+
+**Not measured by any source fetched:** how much a purged walk-forward adds over a single holdout
+when forecasting live Sharpe. That is grade E, and step 4's experiment is owed for it.
+
+### 2.3 On weighting correlated tests and shrinking them (bears on v in every option)
+
+**Valassi & Chierici** (A):
+- Weights *"are determined as those that minimize its variance"*, *"using as weighting matrix the
+  input covariance matrix of the measurements"*.
+- *"assuming fully correlated systematic uncertainties is not a truly conservative choice"*
+- *"determining the correlation with high accuracy is mandatory so as not to bias the combination"*
+- Scope: unbiased measurements of one quantity. Our tests are biased by different amounts.
+
+**Efron** (A):
+- *"The largest few of the zi's are likely to substantially overestimate their corresponding µi's,
+  this being an example of selection bias"*
+- *"Bayes rule is immune to selection bias"*
+- In the James-Stein form *"E{µ|z} = (1 − 1/V)z"*, the shrinkage depends on each case's noise.
+  So a v that over-counts the noise drives tau2 toward 0 and shrinks every cell to the prior. That
+  is the collapse measured for option (c) in step 1 (tau2 0.0145).
+- Remark C, *"the empirical Bayes information per 'other' observation is reduced by correlation"*,
+  concerns correlation ACROSS cells. It is a separate matter from the tests within one cell.
+
+**Reading (ours, not a source's):**
+- The variance of a weighted mean Σwᵢxᵢ is w′Σw.
+- EB_HC's `c_dev = (2 + n_dev/n)/5` treats dev's two appearances as perfectly correlated. That is
+  exact for (d), where the second dev is a duplicate.
+- A true walk-forward (a) shares market bars with dev, so its covariance with dev is partial and
+  unknown. Valassi says that covariance must be measured, not assumed.
+
+### 2.4 Contradictions between owners inside our own records (R4 clause (a)), recorded
+
+- Suhonen et al. 2017 is graded A in `research/R-CL242-sitting-reach.md` line 42 and B in
+  `research/R-L023-forward-expectation.md` line 53.
+- Harvey & Liu 2015 is graded A in R-L023 line 51 and R-CL242, and B in
+  `research/R-CL246-CL247-breadth-ruling-words.md` line 118 (*"Harvey advises an asset manager
+  (Man Group)"*). This note grades it A, as peer-reviewed, and names the interest.
+- Wiecki is summarised in R-L023 line 54 as "R² 0.01 to 0.02". The full text read today gives 0.02
+  over the full in-sample period and 0.05 for the last year.
+
+None of these changes this ask. They are left for their notes' owners.
+
+### 2.5 What step 3 takes from this
+
+- **(d):** contradicted by every source on in-sample decay. Nothing supports it.
+- **(b):** no source addresses four tests against five. Every remaining input stays. The dev figure
+  keeps one weight plus its share of full history.
+- **(a):** supported in direction (more out-of-sample bars), and warned against on two counts:
+  - selection bias at the strategy level remains in folds inside dev;
+  - walk-forward is one path and noisy with few folds.
+  Its covariance with dev must be measured, not assumed. Step 4 should measure the information it
+  adds.
