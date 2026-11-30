@@ -19,6 +19,9 @@ live (read-only on the live tree, the step-1 record):
       re-walked full on today's cache, and is WINDOW_DIFFERS only if the full walk still differs from the
       short one (else SERIES_MOVED, which is no fault of the window).
   K4  the short-walk census's time, projected to all 3,393 judged cells (x 3,393 / walked).
+
+Round 3 (note section 8, pre-registration 00a0cd23): this file committed ALONE after that commit and before
+any round-3 run; `plants --round 3` runs K1b and K2 together, `live --round 3` writes live_round3_<as-of>.
 """
 from __future__ import annotations
 
@@ -253,7 +256,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=("plants", "live"))
     ap.add_argument("--seed", type=int, default=R24)
-    ap.add_argument("--round", type=int, choices=(1, 2), default=2)
+    ap.add_argument("--round", type=int, choices=(1, 2, 3), default=3)
     ap.add_argument("--live", default=None)
     ap.add_argument("--as-of", default=None)
     ap.add_argument("--record-in", default=None)
@@ -266,6 +269,11 @@ def main(argv=None) -> int:
                    "K1": k1(a.seed), "K2": k2(a.seed)}
             res["pass"] = res["K1"]["pass"] and res["K2"]["pass"]
             out = outdir / f"plants_seed{a.seed}.json"
+        elif a.round == 3:                      # round 3 (note section 8, prereg 00a0cd23): K1b and K2 together
+            res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "plants", "round": 3, "seed": a.seed,
+                   "K1b": k1b(a.seed), "K2": k2(a.seed)}
+            res["pass"] = res["K1b"]["pass"] and res["K2"]["pass"]
+            out = outdir / f"plants_round3_seed{a.seed}.json"
         else:                                   # round 2: K1b only; K2 stands as read in round 1
             res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "plants", "round": 2, "seed": a.seed,
                    "K1b": k1b(a.seed)}
@@ -274,7 +282,7 @@ def main(argv=None) -> int:
     else:
         res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "live", "as_of": a.as_of,
                **live(pathlib.Path(a.live), a.as_of, a.record_in)}
-        out = outdir / f"live_{a.as_of}.json"
+        out = outdir / (f"live_round3_{a.as_of}.json" if a.round == 3 else f"live_{a.as_of}.json")
     write_record(json.dumps(res, indent=1, sort_keys=True) + "\n", out)
     print(json.dumps(res, indent=1)[:4000])
     print(out)
