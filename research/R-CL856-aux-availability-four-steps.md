@@ -2,7 +2,7 @@
 
 F14-VENDOR-FETCH-AND-TIME / CL-856. Session A10, worktree wt-A10, 2026-11-30. **Status: research. Nothing is built.**
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 *(One commit per step. Built provisionally afterwards under Hussain's direction of ledger 0766b79b, since the fix
 puts a new number, a publication lag, on a decision path.)*
@@ -130,3 +130,55 @@ At each fetch, the producer records the first instant each (series, date) was se
   - (a) what a hash-rate point's timestamp means, which fixes end(D);
   - (b) whether the vendors state a publication delay or a revision policy;
   - (c) what the vintage literature does with history that predates the stamps.
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+Fetched 2026-11-30 by a research leg. Grades follow addendum 411. Each source is placed at the break of section 1 that it bears on.
+
+| # | Source | Read | Grade | Verbatim | Scope: what it does NOT cover |
+|---|---|---|---|---|---|
+| S1 | blockchain.com chart page, https://www.blockchain.com/explorer/charts/hash-rate | full text | C (the vendor on its own chart, not measured) | *"The estimated number of terahashes per second the bitcoin network is performing in the last 24 hours."* and *"Real-time data is obtained from multiple sources and may be delayed due to system performance issues."* | Which 24 hours a 00:00 timestamp names, any publication delay, any revision policy |
+| S2 | blockchain.info API, https://api.blockchain.info/charts/hash-rate?timespan=10days&format=json&sampled=false | full response | E (one observation) | `"period":"day"`; the newest point x=1795651200, **2026-11-26 00:00 UTC**, fetched on 2026-11-30 | One fetch; no window definition |
+| S3 | DefiLlama API, https://api.llama.fi/v2/historicalChainTvl/Ethereum | full response | E (one observation) | last entry `{"date":1795996800,"tvl":35833664340}`, **2026-11-30 00:00 UTC**, on the fetch day | Whether that point is live or final |
+| S4 | DefiLlama adapter guide, mirrored at https://docs.astar.network/docs/build/integrations/dapp-listing/defillama | full text, a mirror | C | *"when we backfill chart data for your protocol, past timestamps will also be input."* | How often existing points are overwritten |
+| S5 | ALFRED API documentation, https://fred.stlouisfed.org/docs/api/fred/alfred.html | full text | B (the St. Louis Fed documents its own archive; it sells nothing) | *"ALFRED® archives FRED® data by adding the real-time period when values were originally released and later revised."* Its example: January 1990 unemployment, first reported on February 2, 1990 at 5.3%, *"was revised to 5.4 percent"* on March 8, 1996 | Macro data; it stores release dates the PUBLISHER gives, which our vendors do not |
+| S6 | Croushore & Stark (2001), *J. Econometrics* 105(1) | abstract only | A | *"This paper presents the concept and uses of a real-time data set"* | **NOT USED** for any claim (abstract only) |
+| S7 | Stark & Croushore, Philadelphia Fed WP 01-10, **argues the other way** | abstract only | A (authors) | *"the use of real-time data matters for some forecasting issues but not for others."* | **NOT USED** for any claim (abstract only); recorded as the counter-position the step searched for |
+| S8 | López de Prado, *Advances in Financial ML* (via a search snippet) | second-hand | not graded | *"indexed by the last date included in the report, which precedes the date of the release"* | **NOT USED** (not read) |
+
+### 2.1 At O0's break (M1, M2)
+
+- S1 calls the value an estimate over *"the last 24 hours"* that *"may be delayed"*. No vendor text sets a delay we could declare instead of measuring.
+- S2 is one more sighting of the same shape as M1: four days behind on 2026-11-30.
+- **The sources give no bound. M1 is the only measurement of the lag.**
+- S1 does not say whether point D covers the 24 hours ending at 00:00 D or the day D that begins there.
+  - Under the second reading, a value is knowable at the earliest 00:00 D+1, which is the SAME_CLOSE decision instant.
+  - Under the first reading it could be knowable earlier, but M1 sees no point dated D in any of 10 sightings just after D+1 begins.
+  - **Either way, the sighting (when the value was in our hands) is what governs. The label does not.**
+
+### 2.2 At O2's break (a lag that is a distribution)
+
+- S5's model is a real-time PERIOD per value, starting at its release. That is O3's shape, not O2's.
+- ALFRED holds release dates because the publisher states them. Our vendors state none (S1, S3), so a declared lag would be a number we chose.
+- S7 is the counter-position: vintage matters *"for some forecasting issues but not for others"*.
+  - It is abstract-only and cannot decide anything here.
+  - M2 measures that for aux_trend it does matter: every N loses return when the look-ahead is removed.
+
+### 2.3 At O3's break (no stamps before the first stamped fetch)
+
+- S5 keeps every vintage from its archive's start and has no answer for history before it. Its series begin where its archive begins.
+- So the literature offers no cure for unstamped history. A history read must declare its assumption, or not be read.
+
+### 2.4 At M4 (revisions) and the forming TVL point
+
+- S4 documents backfill of past timestamps. S3 shows today's TVL point existing at 00:00 today, so the newest point is forming.
+- Together with M4 (up to 15% moved), a TVL value dated D is neither final when first seen nor fixed afterwards.
+- **O3's first-seen value is the only one of the options that keeps what a reader could have had.**
+
+### 2.5 What the sources say at each break
+
+- **O0:** no source defends a same-day read of a vendor series with no stated release.
+- **O1:** no source supports one lag for every series. S5 is per value.
+- **O2:** sources give no lag to declare. A declared lag for history must therefore come from our own sightings (M1), stated as derived from data, with its small N.
+- **O3:** the established shape (S5) for every value from the first stamp forward.
+- No source covers history before stamping.
