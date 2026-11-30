@@ -135,11 +135,41 @@ def i3_session_calendar(rng) -> bool:
             and after.basis == "SESSION_CALENDAR")
 
 
+#: The symbols I4's world treats as UNDETERMINED (no calendar in
+#: `bc.EQUITY_SUFFIX_VENUE`). R1 — BASIS: the suite's own list
+#: (`tests/test_bar_completeness.py`), as cd93f6e2 and aae23b25 chose it. A
+#: ruled registration of one of these suffixes STALES this world (CL-421,
+#: CL-957), and `world_check` names it.
+I4_UNDETERMINED = ("ASML.AS", "ABBN.SW", "7203.TSE", "D05.SG")
+
+
+def world_check() -> dict:
+    """Which of I4's examples the module's RULED table now registers.
+
+    REPORTED, never part of the verdict. A suffix in `EQUITY_SUFFIX_VENUE`
+    got there by a ruling (addendum 768, CL-62), so an I4 RED on it is this
+    gate's world gone stale, and its repair is R-F118-1's (addendum 939).
+    This reads the TABLE, not `venue_for`'s answer: a `venue_for` that gives
+    a venue to a suffix the table does not hold (plant P1's shape, a real
+    defect) is NOT named here, and stays the module's. Mirrors `venue_for`'s
+    equity match (a suffix match on the upper-cased symbol). CL-957,
+    `research/R-CL957-barclose-stale-world.md`.
+    """
+    stale = [s for s in I4_UNDETERMINED
+             if any(s.strip().upper().endswith(suffix)
+                    for suffix in bc.EQUITY_SUFFIX_VENUE)]
+    return {"i4_examples": list(I4_UNDETERMINED),
+            "registered_in_table": stale,
+            "reading": ("STALE WORLD: an I4 RED on these is the gate's, not "
+                        "the module's; repair the draw under R-F118-1"
+                        if stale else "every I4 example is unregistered")}
+
+
 def i4_undetermined_is_conservative(rng) -> bool:
     """No calendar and no vendor close: the final bar is WITHHELD. Never
     trusted, whatever the observation moment — including one years later,
     because the absence is of evidence, not of time."""
-    symbol = rng.choice(["ASML.AS", "ABBN.SW", "7203.TSE", "D05.SG"])
+    symbol = rng.choice(list(I4_UNDETERMINED))
     bars, end_day = _daily_world(rng, symbol=symbol)
     late = _dt.datetime.combine(end_day + _dt.timedelta(days=rng.randrange(
         1, 900)), _dt.time(12, 0), tzinfo=_dt.timezone.utc)
@@ -270,10 +300,10 @@ def break_tests() -> list:
     old = [((_dt.date(2019, 1, 10) + _dt.timedelta(days=i)).isoformat(),
             100.0 + i) for i in range(10)]
     r = bc.completeness(old, observed_at="2026-10-05T00:00:00+00:00",
-                        symbol="ASML.AS", interval="1d", calendar=CAL)
+                        symbol=I4_UNDETERMINED[0], interval="1d", calendar=CAL)
     out.append({
         "attack": "I4 against a seven-year-old series on an uncalendared venue",
-        "world": "ASML.AS, last bar 2019-01-19, observed 2026-10-05",
+        "world": f"{I4_UNDETERMINED[0]}, last bar 2019-01-19, observed 2026-10-05",
         "trusted": r.trusted_bars, "present": r.bars_present,
         "verdict": "still withheld — the gap is evidence, not time; this is "
                    "the COST of the conservative default and is stated, not "
@@ -437,6 +467,7 @@ def policy_arm(seed: int, worlds: int) -> dict:
 
 
 def main() -> int:
+    world = world_check()      # read before any plant mutates the module
     breaks = break_tests()
     inv = {}
     for name, fn in INVARIANTS.items():
@@ -478,13 +509,18 @@ def main() -> int:
            "break_tests_run_first": breaks,
            "invariants": inv, "plants": plant_red,
            "policy_arm_no_edge_sharpe": policy,
-           "verdict": verdict}
+           "verdict": verdict,
+           "world_check": world}
     art = REPO / "artifacts" / "mc_barclose.json"
     art.parent.mkdir(parents=True, exist_ok=True)
     art.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps({k: out[k] for k in
                       ("verdict", "invariants", "plants",
                        "policy_arm_no_edge_sharpe")}, indent=2))
+    print(f"\nWORLD CHECK (CL-957, reported, not in the verdict): "
+          f"{world['reading']}"
+          + (f" {world['registered_in_table']}"
+             if world["registered_in_table"] else ""))
     print("\nBREAK TESTS (run before the plants):")
     for b in breaks:
         print(" -", b["attack"], "->", b["verdict"])

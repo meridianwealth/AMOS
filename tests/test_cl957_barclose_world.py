@@ -78,3 +78,25 @@ def test_every_i4_example_the_gate_draws_is_an_unregistered_venue():
     assert registered == [], f"I4's world holds registered venues {registered}"
     verdicts = [b["verdict"] for b in gate.break_tests()]
     assert not any("does not hold" in v for v in verdicts), verdicts
+
+
+def test_world_check_names_an_i4_example_a_ruling_registers(monkeypatch):
+    """Act 2's plant (RED before world_check exists): register `.AS` in the
+    ruled table, as the next ruling might, and the gate names `ASML.AS` as
+    a STALE WORLD, so the I4 RED it causes reads as the gate's."""
+    gate = _gate()
+    assert gate.world_check()["registered_in_table"] == []
+    monkeypatch.setitem(bc.EQUITY_SUFFIX_VENUE, ".AS", "euronext")
+    wc = gate.world_check()
+    assert wc["registered_in_table"] == ["ASML.AS"]
+    assert wc["reading"].startswith("STALE WORLD")
+
+
+def test_world_check_leaves_a_permissive_venue_for_to_the_module(monkeypatch):
+    """The twin: plant P1's shape, a real defect (`venue_for` gives every
+    symbol a venue while the ruled table is unchanged). I4 goes RED, and the
+    world check names NOTHING, so the defect is not blamed on the harness."""
+    gate = _gate()
+    monkeypatch.setattr(bc, "venue_for", lambda symbol: "kraken")
+    assert gate.i4_undetermined_is_conservative(_Forced(1, "ABBN.SW")) is False
+    assert gate.world_check()["registered_in_table"] == []

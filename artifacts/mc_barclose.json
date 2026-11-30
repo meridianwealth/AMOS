@@ -155,5 +155,15 @@
       }
     }
   },
-  "verdict": "GREEN"
+  "verdict": "GREEN",
+  "world_check": {
+    "i4_examples": [
+      "ASML.AS",
+      "ABBN.SW",
+      "7203.TSE",
+      "D05.SG"
+    ],
+    "registered_in_table": [],
+    "reading": "every I4 example is unregistered"
+  }
 }

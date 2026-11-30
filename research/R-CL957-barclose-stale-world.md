@@ -178,3 +178,29 @@ Act 2, the world check, follows in its own commit. Prediction for it: the
 verdict is unchanged (GREEN), the record gains `world_check` with an empty
 `registered_in_table`, and its test plants (`.AS` added to the table, and a
 permissive `venue_for` with the table unchanged) read as stated in section 5.
+
+## 11. Results, dated 2026-11-30 (written after each act; sections 1-10 stand as registered)
+
+**Act 1, the repair (aae23b25), as predicted.** GREEN, rc 0. I1-I7 pass,
+P1-P5 are RED, and the old-series break test reads `still withheld`. The
+record differs from cd93f6e2's only in `measured_on` and the world line. The
+new plant `test_every_i4_example_the_gate_draws_is_an_unregistered_venue` is
+RED on the unrepaired gate (*"I4's world holds registered venues
+['000270.KO']"*) and GREEN after.
+
+**Act 2, the world check (its own commit).** The I4 list becomes the constant
+`I4_UNDETERMINED`. The draw and the break-test world read it: same symbols,
+same order, same RNG calls. `world_check()` runs before any plant and is
+recorded as `world_check`. The verdict formula is untouched. Measured:
+
+- Verdict GREEN, rc 0, on two runs (same sha1, 5daf1ade2959). The record
+  equals act 1's plus the `world_check` key, which reads
+  `registered_in_table: []`.
+- Planted next ruling (`.AS` added to `EQUITY_SUFFIX_VENUE`, in process, no
+  record written): I4 is false in 109 of 400 seeded worlds (about the quarter
+  expected from one symbol in four), the break test reads
+  `I4 does not hold here`, and `world_check` names `['ASML.AS']`. So the RED
+  stays RED and is attributed in one read.
+- The P1-shaped twin (`venue_for` permissive, table unchanged) leaves I4 False
+  and the world check names nothing, so a real defect stays the module's.
+- Tests: `tests/test_cl957_barclose_world.py`, 5 collected, 5 passed.
