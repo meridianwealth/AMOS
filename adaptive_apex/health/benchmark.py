@@ -2657,6 +2657,10 @@ FAULT_CLASS: Dict[str, str] = {
     # the figure-check week's record was written and never read for its
     # keep-or-drop
     "CL-989": "K07",
+    # the hand-off verifier stops a LEFTOVERS block at FILES: only, so the
+    # drill's FILES. seam glues onto the last bullet and hides its tag (F243,
+    # found at its close)
+    "CL-1000": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
