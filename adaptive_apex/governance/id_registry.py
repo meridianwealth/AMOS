@@ -3288,6 +3288,9 @@ CL_DISPOSITION: dict = {
     # record-only, as ruled in addendum 1445 (b04827d8; ledger addendum 1451; vault 183b9667)
     "969": FOLDED_DONE,
     "972": FOLDED_DONE,
+    # F10 (2026-11-30, A3): CL-913 the F10 gate's I8 plants its own world, a vacuous world never holds, and a
+    # tree without stores reads UNMEASURED (799cb54f; ledger addendum 1452; vault 8d756f6d)
+    "913": FOLDED_DONE,
 }
 
 
