@@ -2355,7 +2355,7 @@ CLUSTERS = (
     Cluster(
         key="F232-COMMIT-STARVATION",
         mechanism="the commit route refuses any landing whose working line moved during its own ~70-85 s check cycle, so under concurrent landings a long commit (a ledger addendum) is overtaken every try and starves; no turn, queue or lock orders landings, and a hold sent by message cannot stop a retry loop already in flight",
-        rows=("874",),
+        rows=("874", "991"),
         founded_on=("874",),
         files=("adaptive_apex/governance/safe_commit.py", "tools/safe_commit.py"),
         tier=1,
