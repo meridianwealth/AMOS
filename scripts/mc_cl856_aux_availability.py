@@ -8,6 +8,17 @@ written before this file existed. Nothing here changes a bar, a subset or a stat
 Reads the live stores (bg_run.log, data/aux/onchain_series.csv, the BTC daily cache) and git
 (b0bfc7f's frozen artifact); writes nothing but stdout. Deterministic for a given seed (S8: no
 clock is read; the fresh seed is passed in).
+
+RUN-2 FORM (pre-registration: the same note, section 6, commit 35f2b871, written before this form):
+
+    py -3.14 scripts/mc_cl856_aux_availability.py --after-commit 41411a52 --seed N > research/R-CL856-1-gate/run2_<sha>.json
+
+Only sightings logged strictly after that commit's committer time (read from git, UTC) count, so
+run 1's 45 are out. Below the statistic's floor on the near-midnight subset it prints NOT YET with
+the count and is not a run. The fresh seed must differ from both fixed seeds, or the gate refuses
+(run 1's fault, CL-1004). B2 is section 6's: O0's near-midnight violation share ABOVE 0.50. ADOPT R
+iff plants, B1 and B2 hold and K <= run 1's K (8, research/R-CL856-1-gate/run_ceadecff.json) + 2.
+Without --after-commit the gate is run 1's form, unchanged.
 """
 from __future__ import annotations
 
@@ -31,7 +42,8 @@ from adaptive_apex.runtime.publication_lag import min_observations  # noqa: E402
 
 R24 = {
     "red": ["P1: 40 synthetic sightings at k = 3: K must read >= 3, R 0 violations, O0 40 of 40 violations",
-            "B2 on the real store: O0 (read D at D's close) must violate on >= 90% of near-midnight sightings"],
+            "B2 on the real store: O0 (read D at D's close) must violate on >= 90% of near-midnight sightings",
+            "B2, run 2 (section 6, 35f2b871): O0 must violate on MORE THAN 50% of NEW near-midnight sightings"],
     "green": ["P1 twin: the same 40 sightings at k = 0: K reads 0 and O0 has no violation"],
     "negative": "P2: 10 sightings, below the statistic's floor: UNMEASURED and K = their maximum, never zero",
     "same_path": "plants and the live sightings go through the same `k_of`, `declared_k` and `violations`",
@@ -43,6 +55,9 @@ LIVE_FROM = dt.date(2026, 10, 19)
 FROZEN_COMMIT = "b0bfc7f"
 NEAR_HOUR = 6                      # aux_feeds.RETRY_AFTER_S / 3600, chosen a priori in section 3.3
 B1_MAX, B2_MIN = 0.10, 0.90
+B2_RUN2_ABOVE = 0.50               # section 6: the premise's own line, chosen a priori
+RUN1_K, K_DRIFT = 8, 2             # run 1's K (run_ceadecff.json); section 6's one bootstrap step
+PREREG_RUN1, PREREG_RUN2 = "6cef2510", "35f2b871"
 BOOT = 1000
 LINE = re.compile(r"feeds last hash-rate (\d{4}-\d\d-\d\d)")
 
@@ -146,18 +161,58 @@ def m2_at(live: Path, K: int):
     return out
 
 
+def commit_time(sha: str) -> dt.datetime:
+    """The commit's committer time, naive UTC, read from git (the sightings' clock is UTC, 'Z')."""
+    iso = subprocess.run(["git", "-C", str(REPO), "show", "-s", "--format=%cI", sha],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    return dt.datetime.fromisoformat(iso).astimezone(dt.timezone.utc).replace(tzinfo=None)
+
+
+def run2_verdict(plants_hold: bool, b1: bool, b2: bool, K: int) -> str:
+    """Section 6's rule, in its order."""
+    if not plants_hold:
+        return "VOID"
+    if not b2:
+        return "NO ASK: B2 (run 2) failed, the premise did not reproduce out of sample"
+    if not b1:
+        return "NOT ADOPTED: B1 failed"
+    if K > RUN1_K + K_DRIFT:
+        return f"NOT ADOPTED: K {K} > run 1's K {RUN1_K} + {K_DRIFT}, the lag drifts"
+    return "ADOPT R"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, required=True, help="the fresh seed (the run day)")
     ap.add_argument("--live", default=r"C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod")
+    ap.add_argument("--after-commit", default=None,
+                    help="run 2: count only sightings logged strictly after this commit (section 6)")
     a = ap.parse_args(argv)
+    run2 = a.after_commit is not None
+    if run2 and a.seed in R24["seeds"]["fixed"]:
+        print(f"REFUSED: fresh seed {a.seed} equals a fixed seed {R24['seeds']['fixed']}; "
+              "it would collapse into it (section 6, CL-1004)", file=sys.stderr)
+        return 2
     live = Path(a.live)
     pl = plants()
     frozen = frozen_newest()
     allrows = read_sightings(live)
     rows = [(t, n) for t, n in allrows if t.date() >= LIVE_FROM and n.isoformat() != frozen]
+    after = None
+    if run2:
+        after = commit_time(a.after_commit)
+        rows = [(t, n) for t, n in rows if t > after]
     ks = [k_of(t, n) for t, n in rows]
     near = [k_of(t, n) for t, n in rows if t.hour < NEAR_HOUR]
+    if run2 and len(near) < min_observations(Q, CONF):
+        print(json.dumps({
+            "gate": "mc_cl856_aux_availability", "form": "run 2", "prereg": PREREG_RUN2,
+            "after_commit": a.after_commit, "after_time_utc": after.isoformat(),
+            "sightings": {"logged": len(allrows), "new": len(rows), "near_midnight": len(near)},
+            "floor": min_observations(Q, CONF),
+            "verdict": f"NOT YET: {len(near)} of {min_observations(Q, CONF)} new near-midnight sightings; not a run",
+        }, indent=1))
+        return 0
     k_all, s_all = declared_k(ks)
     k_near, s_near = declared_k(near)
     K = max(x for x in (k_all, k_near) if x is not None)
@@ -165,7 +220,10 @@ def main(argv=None):
     share = {o: {"all": violations(ks, lag) / len(ks), "near": violations(near, lag) / len(near) if near else None}
              for o, lag in opts.items()}
     b1 = share["R"]["all"] <= B1_MAX and share["R"]["near"] is not None and share["R"]["near"] <= B1_MAX
-    b2 = share["O0"]["near"] is not None and share["O0"]["near"] >= B2_MIN
+    if run2:
+        b2 = share["O0"]["near"] is not None and share["O0"]["near"] > B2_RUN2_ABOVE
+    else:
+        b2 = share["O0"]["near"] is not None and share["O0"]["near"] >= B2_MIN
     boot = {}
     for seed in R24["seeds"]["fixed"] + [a.seed]:
         rng = random.Random(seed)
@@ -176,11 +234,17 @@ def main(argv=None):
             kk = max(x for x in (declared_k(ra)[0], declared_k(rn)[0]) if x is not None)
             same += kk == K
         boot[str(seed)] = same / BOOT
-    verdict = ("VOID" if not pl["all_hold"] else
-               "NO ASK: B2 failed, the defect did not reproduce" if not b2 else
-               "NOT ADOPTED: B1 failed" if not b1 else "ADOPT R")
+    if run2:
+        verdict = run2_verdict(pl["all_hold"], b1, b2, K)
+    else:
+        verdict = ("VOID" if not pl["all_hold"] else
+                   "NO ASK: B2 failed, the defect did not reproduce" if not b2 else
+                   "NOT ADOPTED: B1 failed" if not b1 else "ADOPT R")
     rec = {
-        "gate": "mc_cl856_aux_availability", "prereg": "6cef2510", "seed_fresh": a.seed,
+        "gate": "mc_cl856_aux_availability", "prereg": PREREG_RUN2 if run2 else PREREG_RUN1,
+        "form": "run 2" if run2 else "run 1", "seed_fresh": a.seed,
+        "after_commit": a.after_commit, "after_time_utc": after.isoformat() if after else None,
+        "run1_K": RUN1_K if run2 else None,
         "plants": pl, "frozen_newest_excluded": frozen,
         "sightings": {"logged": len(allrows), "live": len(rows), "near_midnight": len(near),
                       "first": rows[0][0].isoformat() if rows else None,
