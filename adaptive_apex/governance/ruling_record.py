@@ -132,7 +132,7 @@ import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass, field
-from typing import Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Callable, Dict, Iterable, Iterator, List, Optional, Sequence, Tuple
 
 OPEN_ITEMS_REL = os.path.join("05-build", "open-items.md")
 OPEN_ITEMS_GIT = "05-build/open-items.md"
@@ -894,9 +894,10 @@ def _cited(cell: str, n: int) -> bool:
     return False
 
 
-def recover_lead(cell: str, history: Callable[[], Sequence[str]]) -> str:
+def recover_lead(cell: str, history: Callable[[], Iterable[str]]) -> str:
     """The original `**YES** — ...` cell: as it is, from its own `- was:` tail,
-    or from the newest historical version (`history` yields cells, newest first)."""
+    or from the newest historical version (`history` yields cells, newest first; read lazily,
+    so the walk stops at the first that holds it, CL-999)."""
     if _lead_ok(cell):
         return cell
     k = cell.find(" - was: ")
@@ -977,18 +978,37 @@ def head_text(vault: str) -> Tuple[str, str]:
     return head, _git(vault, "show", f"{head}:{OPEN_ITEMS_GIT}").decode("utf-8")
 
 
-def history_cells(vault: str, row: str, depth: int = HISTORY_DEPTH) -> Callable[[], List[str]]:
-    def walk() -> List[str]:
+def history_cells(vault: str, row: str, depth: int = HISTORY_DEPTH) -> Callable[[], Iterator[str]]:
+    """The row's Needs-a-ruling cell in each historical version, newest first, read LAZILY.
+
+    CL-999 (F35, 2026-11-30): this walk ran `git show` on every one of `depth` versions of the 2.6 MB
+    fault log before `recover_lead` read any, so a row with no lead cost 303 spawns (133 s profiled,
+    364 s measured on the live vault). Now one `git log -G` names the commits in the same window whose
+    diff touches the row's own line; only those versions, and the window's oldest (whose row may be
+    older than the window), can differ, so only those are shown, newest first, and the walk stops
+    at the first that holds the lead (`recover_lead` consumes it lazily). The window, the order and
+    the refusal are unchanged. LIMIT: on a history with merges, `git log -G` reads no diff of a merge
+    commit, so a row changed ONLY in a merge's own resolution is read at its side commits' versions
+    (the vault's open-items log carried no merge in its newest 300 commits, measured 2026-11-30)."""
+    def walk() -> Iterator[str]:
         hs = _git(vault, "log", f"-n{depth}", "--format=%H", "--", OPEN_ITEMS_GIT).decode().split()
-        out = []
+        if not hs:
+            return
+        # the row's own line, whole id: `| **CL-1** |` never matches CL-10 (bracket classes read the
+        # same as basic or extended regex)
+        rid = re.escape(row.upper()).replace("\\-", "-")
+        pat = rf"^[|] [*][*]{rid}[*][*] [|]"
+        touched = set(_git(vault, "log", "--format=%H", "-G", pat, f"{hs[-1]}..{hs[0]}", "--",
+                           OPEN_ITEMS_GIT).decode().split())
         for h in hs:
+            if h not in touched and h != hs[-1]:
+                continue
             try:
                 t = _git(vault, "show", f"{h}:{OPEN_ITEMS_GIT}").decode("utf-8")
                 _, line = find_row(t, row)
-                out.append(row_cells(line)[NEEDS_COL])
             except RulingRefused:
                 continue
-        return out
+            yield row_cells(line)[NEEDS_COL]
     return walk
 
 

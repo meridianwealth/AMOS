@@ -1,0 +1,17 @@
+{
+ "vault_head": "9959df5cf10a422df4c52f7216c64ee1ea56f169",
+ "rows": {
+  "CL-972": {
+   "new": "REFUSED: the cell's `**YES** \u2014 ...` lead is gone and neither its own `- was:` tail nor the vault's history holds it",
+   "new_seconds": 8.6
+  }
+ },
+ "cache_seconds": 321.9,
+ "census": {
+  "rows": 40,
+  "rows_with_a_lead_in_history": 7,
+  "mismatches": [],
+  "new_seconds_median": 9.6,
+  "new_seconds_max": 29.45
+ }
+}

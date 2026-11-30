@@ -113411,3 +113411,23 @@ LEFTOVERS:
 - regime_sizing_shadow.label_asof takes the newest label at or before a paper day without reading information_set, and every paper day is 2026, so it never reaches a back-label today `LIMIT — stated in research/R-CL973-cross2-back-label.md`
 - the standing loop writes the back-label only once a release containing f782c9ab is adopted `LIMIT — the CL-244 release model`
 FILES. `scripts/cross_asset_loop.py`, `tests/test_cl973_back_label.py`, `research/R-CL973-cross2-back-label.md` (f782c9ab). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1448 — F35 / CL-999 BUILT: record_ruling's history walk reads only the vault versions where the row CHANGED, newest first, and stops at the first that holds the `**YES** — ...` lead; a dry run on a row with no lead goes from 364 s to 8.6 s with the same refusal (session A9, worktree wt-A9, 2026-11-30)
+
+Session A9, worktree wt-A9. Row CL-999, logged by amos-assistant 2026-11-30 and handed at Hussain's word ahead of R-CL880-1. Research: `research/R-CL999-history-walk.md` (route, differential, gap, classification, pre-mortem, graded sources, reconciliation, own measurement, contract, plant, break-test).
+
+**The gap (R3).** `ruling_record.history_cells` ran `git show` on every one of HISTORY_DEPTH (300) versions of the 2.6 MB fault log before `recover_lead` read any. A row with no lead cost 300 process spawns: 133 s profiled by the assistant, 364 s measured here on the live vault (CL-972, dry run). The cost grew with vault history and stalled the sitting, which runs `record_ruling` in the same turn Hussain rules.
+
+**Built.** `history_cells` now returns a lazy walk. One `git log -n300` gives the window. One `git log -G '^[|] [*][*]ROW[*][*] [|]'` over that window gives the commits whose diff touches the row's own line. Only those versions, plus the window's oldest (whose row may predate the window), are shown, newest first. Each yields its cell, and `recover_lead` stops at the first that holds the lead. The window, the order and the refusal text are unchanged. **What it does that the check does not require:** the early stop also cuts a row that HAS a lead in its history to the versions before it, not only the no-lead case the row measured.
+
+**Measured** (`research/measure_cl999_history_walk.py`, read-only on the live vault; `artifacts/cl999_history_walk/before_2026-11-30.json`, `after_2026-11-30.json`): CL-972 364.25 s before, 8.6 s after, the same refusal word for word. Equivalence census: 40 rows sampled evenly from the fault log (7 with a lead in the window), the old walk's first lead read from one cached copy of all 300 versions against the new walk's: 0 mismatches. New walk median 9.6 s, max 29.5 s a row, under load.
+
+**Tests.** `tests/test_cl999_history_walk.py` (new, 9 nodes, each on a throwaway git vault counting `git show` spawns). Plants `test_plant_a_row_with_no_lead_still_refuses_with_the_same_words` (green on HEAD and after: the refusal must not move), `test_plant_a_row_with_no_lead_does_not_show_every_version` and `test_plant_a_lead_three_commits_back_is_recovered` (RED on HEAD by their spawn bounds). Of 9, 4 RED on HEAD (bee20dfa code), all on spawn counts; 9 of 9 with the build. Focused (`tools/suite_time.py focused --run`, test-select-4 direct, 18 files for 2 paths, loop census added): 323 collected, 323 passed.
+
+**Limit, stated.** `git log -G` matches no merge commit unless `--diff-merges` is given (git-log(1)). A row changed ONLY in a merge's own resolution is therefore read at its side commits' versions. The newest 300 commits of the file carry no merge (measured).
+
+RULINGS: none asked, none owed (the row needs no ruling).
+
+LEFTOVERS: CL-999's vault row and its door line (`adaptive_apex/health/benchmark.py` FAULT_CLASS) are uncommitted in the shared copies behind CL-994 to CL-998, so the row's Built and Status cells are not written here — `LIMIT — the row lands in the door's order, then its cells cite this addendum`
+
+FILES. `adaptive_apex/governance/ruling_record.py`, `tests/test_cl999_history_walk.py` (new), `research/R-CL999-history-walk.md` (new), `research/measure_cl999_history_walk.py` (new), `artifacts/cl999_history_walk/before_2026-11-30.json`, `artifacts/cl999_history_walk/after_2026-11-30.json`. `MILESTONE_LEDGER.md` (this addendum).
