@@ -3273,6 +3273,10 @@ CL_DISPOSITION: dict = {
     "963": FOLDED_DONE,
     "966": FOLDED_DONE,
     "967": FOLDED_DONE,
+    # F243 (session A7, 2026-11-30, ledger addenda 1441 and 1446; vault 50ac8cc5): section 18's registration record
+    # carries the ruled level and count z, the power of a one-hypothesis bar, the run's stamp and the ex-post mark
+    # (26f8b0b2); protocol items P1.1 and P1.2 re-pointed with planted exercises (892a17c1, b814ca36) (CL-910)
+    "910": FOLDED_DONE,
     # F21 (2026-11-29, A5): CL-981 every scripts/*.py with a non-ASCII output path sets UTF-8 standard streams
     # first in main(), in CL-853's form (251 scripts, 9c06f151). Ledger addendum 1444; vault e011d435
     "981": FOLDED_DONE,
