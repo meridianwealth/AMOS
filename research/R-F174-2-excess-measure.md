@@ -224,3 +224,65 @@ R-CL695-1, once step 4 reads**, as amos-assistant routed.
   0.10) on the fixed-hold no-edge timer at T 60.
 - E1 over-rejects at T 60.
 - The power of every option at T 60 is below 0.4.
+
+## 4. Step 4 — pre-registration
+
+*2026-11-30, session A15.* This section is committed BEFORE the gate script `scripts/mc_f174_excess_null.py` exists.
+Every number the gate uses is set here with its basis (R1). Each criterion says what a miss means.
+
+**What the gate tests:**
+- whether E3, the recommendation, holds its type I on no-edge timers, including two that are NOT Markov;
+- whether E3 finds a planted edge in three years;
+- whether E2, the fallback, holds its type I.
+
+**What it does not test:** whether any live strategy has an edge.
+
+### 4.1 The world and the timers
+
+| Figure | Value | Basis |
+|---|---|---|
+| Instrument | the first note's world: two-state Markov regime, P(stay) 0.975, mu ±0.002, sd 0.02, daily | carried from the first note's pre-registration fc14dec3, a priori there |
+| Timer N1, no edge, Markov | exposure a Markov chain, time in market 0.45, mean spell 10, independent of the regime | E3's exact null; 0.45 is derived from data (first note 1.5) |
+| Timer N2, no edge, fixed holds | holds of exactly 20 days, gaps geometric with mean 24 days (time in market about 0.45), independent of the regime | chosen a priori: a rule whose exits are set by a time stop, so the spells are not geometric |
+| Timer N3, no edge, sparse short holds | holds of exactly 4 days, gaps geometric with mean 36 days (time in market about 0.10), independent of the regime | derived from data: the shape of S-BG-7685 (time in market 0.10, spell 3.5; 1.3) |
+| Timer EDGE | held = (regime is bull) XOR noise, noise a Markov chain with P(1) 0.30 and spell 10 | carried from fc14dec3: accuracy 0.70 |
+| Timer EDGE-weak (reported only) | the same with noise P(1) 0.40 | chosen a priori: accuracy 0.60 |
+| Cost | 10 bps per side on every change of exposure; the observed strategy is net of it, and the E3 null is gross | carried from fc14dec3; the conservative pairing recommended in 1.2 |
+| Statistic | x_d = r_d − ē × r_instrument,d, its mean, one-sided | 1.1 |
+| E1 / E2 | `screen_core.hac_t_mean`, the textbook and LLSW rules, normal p | 1.2 |
+| E3 | K = 999 Markov timers fitted to the window's own time in market and mean held spell, run on the same returns; p = (1 + #null ≥ observed) / 1000 | 3.1 |
+| Windows | T = 60, 250, 750 | carried from fc14dec3 |
+| Worlds | 400 per timer and window | a priori; the Monte-Carlo SE on a 0.05 rate is 0.011 |
+| Level | alpha 0.05, one-sided | a priori |
+| Seeds | fixed 17421 and 174212; fresh 202611302, run once after both fixed seeds pass | a priori |
+
+A window with no held day is not testable. It is counted as a non-rejection and reported.
+
+### 4.2 The criteria (every fixed seed must meet every one)
+
+| # | Criterion | Threshold | What a miss means |
+|---|---|---|---|
+| C1 | E3's type I on N1 at T 60, 250 and 750 | at most 0.072 each | E3 fails on its own exact null: unsound, and the recommendation is withdrawn |
+| C2 | E3's type I on N2 and N3 at T 60 and 750 | at most 0.072 each | E3 is liberal for a non-Markov no-edge timer: E3 is withdrawn, and the fallback is judged by C4 |
+| C3 | E3's power on EDGE at T 750 | at least 0.80 | E3 cannot show a real edge in three years: the recommendation is withdrawn |
+| C4 | E2's type I on N1, N2 and N3 at T 60 and 750 | at most 0.072 each | the fallback is not admissible. If C2 also missed, neither option stands and the whole measuring recommendation is withdrawn |
+
+**The decision rule, stated now:**
+- C1, C2 and C3 pass: **E3 stands**.
+- C1 and C3 pass but C2 misses: **E2 stands if C4 passes and its power on EDGE at T 750 is at least 0.80** (reported
+  under C4's row). Otherwise nothing stands.
+- C1 or C3 misses: **nothing stands**.
+
+**Reported, and read for nothing:**
+- E1's type I on all three no-edge timers.
+- Every option's power on EDGE and EDGE-weak at T 60, 250 and 750. The prediction is below 0.4 at T 60.
+- The count of untestable windows.
+
+**If the rule says nothing stands on a fixed seed, the recommendation is withdrawn.** Nothing here is changed after the
+gate runs (R3).
+
+**Limits declared now:**
+- Gaussian returns.
+- Planted timers, not rules run on prices.
+- One instrument; the family control is not simulated. Its draw-count need is settled analytically in 3.1.
+- E3 fits a Markov chain. A real timer of some other shape outside N2 and N3 is not covered.
