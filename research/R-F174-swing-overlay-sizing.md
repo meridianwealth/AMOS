@@ -271,3 +271,97 @@ nothing.
   no-edge control, walk-forward.
 - The literature is US equity and monthly. Ours is mixed-asset, daily and short. None of it was measured on a
   single traded crypto instrument.
+
+## 3. Step 3 — options refined, each broken, and the recommendation
+
+*2026-11-30, session A15. Built on step 1 (5cd5a351) and step 2 (9575d4a1). Each option is broken on its own, against
+the seven break-test items and against step 1's measurement on our stores.*
+
+### 3.1 The options
+
+| Option | What it is |
+|---|---|
+| O1 | Keep things as they are: standalone long/flat, and no reading of edge against exposure |
+| O2 | Add core-plus-overlay as a fifth sizing form: position = w_c + (1 - w_c) x signal, with w_c in {0.25, 0.5, 0.75} |
+| O3 | Build G2 as a READING, not a gate: for each strategy, the capture spread (up-capture minus down-capture, the Henriksson-Merton p1 + p2 - 1 shape) and the excess over an exposure-matched holding. The p-value comes from a circular-shift null, which keeps the strategy's own persistence and time in market. It is reported on paper legs and judged replays |
+| O4 | O3 now, and O2 only later: the overlay is asked again for a named strategy only once that strategy's G2 shows alpha out of sample, as an R-CL-09 amendment put on its own |
+
+### 3.2 Each option broken alone
+
+**O1, the status quo.**
+- It breaks on the row's own finding. CL-695's diagnosis ("an exposure cut, not yet an edge") cannot be computed by
+  the estate. Its author worked it out by hand, and step 1 had to write a script to repeat it.
+- A strategy that only cuts exposure still reads as a modest edge to the Sharpe- and PSR-based judges.
+- **Not recommended.**
+
+**O2, the overlay form.**
+- **It cannot add alpha.** Return is linear: w_c x hold + (1 - w_c) x standalone (1.3). On our record the 50% arm made
+  -3.83%, against -2.89% for the standalone.
+- **Sharpe gains need alpha.** A blend beats both of its parts on Sharpe only when the timer carries alpha (2.2, 2.3).
+  The gain was ex post and failed out of sample (Cederburg et al., 0.42 against 0.46).
+- **It re-opens a settled ruling, R-CL-09.** The form is not signal x w, so spawn's closed W_FORMS would need amending.
+- **Cost differences.** The core pays its entry and the timer pays its turnover: two cost schedules on one instrument.
+- **Universe.** CHFSGD and MXNZAR are RESEARCH-ONLY (G26). A permanent core on either is a live-money act on an
+  instrument with no contract.
+- **Existing module.** `size_book` would see the core and the timer as two cells with correlation 1 on one name, and
+  the gap budget would double up.
+- **Small N.** Nothing on our stores says any timer has alpha: the spread is +0.051, t 1.22, across 11 strategies of
+  45-67 days.
+- **Not recommended now.**
+
+**O3, the G2 reading.**
+- *Small N per cell:* on a 45-67 day paper leg the reading has little power. That limit is stated, not a defect.
+  Step 4 measures the power by window length, so the reading reports it and nobody reads silence as "no edge".
+- *Uncounted trials:* read across ~14 paper strategies and many replays, some will look skilled by chance. It
+  therefore stays a reading. Any gate on it would be a new number in a decision path, and that is Hussain's.
+- *Hindsight labels:* the exposure decided at d0 is applied to the return from d0 to d1. It is causal, the same
+  alignment as `forward_exposure.bar_path`.
+- *Reused holdout:* none. It reads paper legs forward, and replays as they are judged.
+- *Duplicate module:* `promotion_judge.capture_ratio` measures extraction against PERFECT timing over detected
+  episodes, which is a different quantity. The inventory finds no up/down capture and no exposure-matched benchmark.
+- *Settled ruling:* none re-opened. It measures and decides nothing.
+- *Cost differences:* the strategy's equity is net of registry costs, and the exposure-matched holding is charged
+  nothing. So the reading is conservative AGAINST the timer, and it says so.
+- **It survives**, provided it stays a reading and reports its power.
+
+**O4, O3 now and O2 conditional.**
+- It inherits O3's limits.
+- The overlay is never adopted on today's evidence. It is re-asked per strategy, with out-of-sample G2 alpha in hand,
+  which is the condition 2.2 and 2.3 put on any blend.
+- Nothing settled is re-opened now.
+- **It survives.**
+
+### 3.3 What G2 does that the check does not require (R3)
+
+- CL-695 asks for "a pre-registered simulation of overlay against standalone". A simulation would answer that once.
+  G2 is a standing mechanism and keeps answering:
+- it reads EVERY live paper leg and every judged replay, not the 12 the row looked at, and keeps reading them as the
+  record grows;
+- it gives each strategy a null built from its OWN persistence and time in market (the circular shift), so a timer
+  that sits out 84% of the time (S-BG-10696) is not compared with a coin flip;
+- it answers the overlay question per strategy, which is what any future overlay ask has to carry;
+- it states its own power at the strategy's window length, so a short record reads "cannot tell", never "no edge".
+
+### 3.4 Recommendation, with its reason
+
+**Recommended: O4.**
+1. Do not adopt the core-plus-overlay form now.
+2. Build G2 (O3) as an engineering reading. It needs no ruling, because it measures and decides nothing.
+3. Ask about an overlay again only for a named strategy whose G2 shows alpha out of sample, as its own R-CL-09
+   amendment.
+
+**The reason:**
+- The overlay cannot add alpha (1.3).
+- Its only route to a better Sharpe runs through an alpha the timer must have (2.2, 2.3), and that route failed out
+  of sample in the one A-graded direct test (2.2).
+- Our record shows no measurable alpha: the spread is +0.051, t 1.22 (1.5).
+- O2 also re-opens R-CL-09, adds a second cost schedule, and would place cores on research-only instruments.
+
+**The ask (R-CL695-1, for Hussain through amos-assistant once step 4's results land):** adopt O4. That means no
+overlay sizing form now, the edge-against-exposure reading built as engineering, and an overlay re-asked per
+strategy only on out-of-sample evidence. Yes or no.
+
+**Prediction for step 4, stated before it is run:**
+- On the planted no-edge timer, no overlay arm beats its exposure-matched holding on return or Sharpe beyond chance.
+- On the planted edge timer, the overlay's excess return is (1 - w_c) x the standalone's.
+- At 60 days G2's power is low (below 0.3). Our paper record is therefore too short to decide.
