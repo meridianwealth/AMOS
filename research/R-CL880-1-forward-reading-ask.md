@@ -234,3 +234,138 @@ session; the exact passages are read before step 3 relies on any of them.
 
 Step 3 re-breaks A2, A5, A6, A7 and B3, B4, B5, B6, B7 on our stores and recommends; A1, A3, A4, A8, B1 and
 B2 are broken and are not carried forward except as the baseline each survivor is read against.
+
+## 3. Step 3 — the survivors re-broken on our stores, and the recommendation
+
+### 3.1 The measurement
+
+`research/measure_rcl880_1_step3.py`, read-only on the live tree, on the step-1 record (sha256 95b8b815...);
+summary `artifacts/rcl880_1_options/step3_2026-11-29.json` (seed 20261130). Derived from data.
+
+### 3.2 A2 and A5: the built reading, and what it could have seen
+
+The four MEASURED doors' standard errors, recovered from their own readings (|mean| / |t|), are 6.3 to 7.9
+bps a bar. **The minimum detectable separation at 80% power is 17.7 to 22.1 bps a bar** (kc1 17.7, kc2 18.9,
+parameter_plateau 20.9, cost_speed_limit 22.1). A forward return 20 bps a bar better on the refused side is
+about 50% a year: today's reading cannot see any separation that matters to a strategy, and says "no
+separation" in words a reader takes as a clean bill. To see the separation it reads at 80% power, kc2 needs
+about 408 dates, kc1 825, parameter_plateau 3,031, cost_speed_limit 7,674.
+
+**A2 breaks on exactly this; A5 does not.** A5 changes nothing in the reading and adds one figure to each
+receipt. Its own break: a reader may take the MDS as a promise of what the door does (Cohen's argument
+against power statements read as findings); the receipt says it is a bound on the reading, not on the door.
+
+### 3.3 A6: the cell as the unit
+
+Cells with 20+ returns: 121. Three doors MEASURED (20+ a side): parameter_plateau +0.9 bps (t 0.19),
+cost_speed_limit +3.6 (t 0.39), kc2 -4.4 (t -0.49); kc1 is UNMEASURED (19 passed), and five others with it.
+MDS 13.3 to 25.8 bps a bar. **It breaks on its clusters: 17 verdict dates**, below the range Cameron and
+Miller (2015) treat as few, where the clustered error is biased down and over-rejects; the remedy (a wild
+cluster bootstrap) is a new mechanism for a reading that, at 121 cells, measures fewer doors than A2. It
+does not add a door A2 lacks, and it reads no better. Not adopted now; it is the reading for when cells are
+deep, and that is stated as a LIMIT.
+
+### 3.4 A7: near the threshold
+
+Walked cells of 20+ returns within 10% of a door's threshold, refused and passed: sample_sufficiency 2 and
+2, cost_speed_limit 3 and 4, kc1 2 and 2, kc2 3 and 2, kc3 1 and 0, regime_lag 0 and 0; within 25%, at most
+16 and 5 (cost_speed_limit). **Dead at this N**: a local linear fit either side needs tens of cells a side
+(Imbens and Lemieux 2008). It also reads only verdicts from late 2026-09 on, which CL-1003 already halves. It
+stays the best-designed reading for a door's own question and is named for when the record is deep.
+
+### 3.5 B5: the short walk
+
+On 20 walked cells (seed 20261130), the shipped `follow` on the series truncated to start K bars before the
+cell's last consumed bar, against the full walk:
+
+| K bars | forward returns EQUAL to the full walk | mean seconds a cell |
+|---|---|---|
+| 250 | 0 of 20 (every one "no forward bar yet": the engine's WARMUP is 252, so the walk never starts) | 0.00 |
+| 500 | **20 of 20**, max absolute difference 0 | **0.17** |
+| 1000 | 20 of 20 | 0.49 |
+| 2000 | 20 of 20 | 1.12 |
+| full (about 7,600) | the reference | 3.24 on this run (13.8 in the step-2 profile, under heavier load) |
+
+At 500 bars a cell costs about one twentieth of the full walk. **The whole record after CL-1003 (3,393 cells)
+would cost about 10 minutes**, which fits the nightly's 36-minute slack.
+
+**Its break: the sample covers 10 of the 22 families that walk** (rsi2_trend, stoch_rsi, opex_week,
+volume_spike, ma_crossover, vcp, dead_cat, divergence, rsi_reversion, ma_cross). It does not cover
+seasonality (123 walked cells), aux_extreme (52), macd, stretch_reversion, hull_ma, bollinger_squeeze,
+breakout, ts_momentum, lead_lag, abnormal_fall_fx, abnormal_drop or martingale_dca, and a martingale or an
+auxiliary-series family is exactly where a position could depend on state older than 500 bars. Equality on
+20 cells is evidence, not proof: the window may be adopted only per family, on a census of EVERY walked cell
+of that family, and a family that differs on any cell keeps the full walk. That census is the step-4 gate.
+
+### 3.6 B3, B4, B6, B7: who writes the record, and when
+
+- **B3 (detached)** survives step 1 only because the build was three hours. With B5 the build is minutes and
+  the detached process buys nothing but a day's lag and a launcher the nightly's contract does not name.
+  Dropped in favour of B7.
+- **B4 (a new standing task)** is Hussain's to start and remains correct if B5's census fails for most cells;
+  it is the fallback, not the recommendation.
+- **B6 (budgeted accrual)** alone keeps the three-hour walk and spreads it; at 13.8 s a cell a 20-minute
+  budget walks about 90 cells a night and the post-CL-1003 record takes over a month to cover once. As a
+  GUARD on B7 it is what makes the inline run safe: the nightly stops walking at its budget and the next
+  night continues.
+- **B7 (B5 inline, with B6's budget as its guard)**: about 10 minutes a night, inside the nightly's slack,
+  needing no new standing task. Its breaks: it adds a step to the nightly whose time grows with the judged
+  cells (the 2.1 lesson, so the step records its own time on its receipt and the budget caps it); and it is
+  correct only for the families the census passes.
+
+### 3.7 The pre-adoption break-test (addendum 411's seven items), on A5 with B7
+
+- **Reused holdout**: nothing chosen on the record reaches a verdict (`decides: False`, as built).
+- **Hindsight labels**: none; A5 labels no cell.
+- **Small N per cell**: the reason A1, A4, A6 and A7 fail; A5 states its own resolution instead of hiding it.
+- **Uncounted trials**: no trial is registered and nothing is re-judged; the 500-bar window is one parameter
+  and is chosen by the census, not by fit to a reading.
+- **Cost differences**: the walk charges the row's own cost, as built; CL-1003 is the separate row that
+  decides where the charge of a pre-2026-10-12 row comes from, and this ask does not prejudge it.
+- **A settled ruling it re-opens**: H45's floor of 20 and its no-path rule (addendum 222), CL-140 (a)'s
+  verdict of record, M-R1, all kept. The nightly gains a step; health-checker upgrades need no ruling (Hussain,
+  2026-10-05), but the schedule is the question this ask puts to him, so it is not assumed.
+- **An existing module it duplicates**: the engine (`pit_replay`), the candidate derivation and the reader
+  (`forward_separation`) are reused; B5 is a slice of the series handed to the same `follow`.
+
+### 3.8 Recommendation
+
+**Part A: A5.** H45's live half keeps reading the pooled per-door separation as built (A2), and every receipt
+also states the minimum detectable separation at its own dates, as a bound on the reading. A6 and A7 are
+named LIMITS, the readings for when the record is deep.
+
+**Part B: B7, adopted per family.** The forward record is written inside the nightly, each cell walked from
+a 500-bar window wherever a census of every walked cell of its family reads the window equal to the full
+walk, the full walk elsewhere, under a time budget that stops and resumes the next night. **If the census
+passes too few families for the record to fit the budget, B4 (a standing task Hussain starts) is the
+fallback.**
+
+Prediction, stated before step 4: the census passes at least 18 of the 22 families, and the nightly step
+runs under 20 minutes on today's 1,019 walkable cells.
+
+### 3.9 The sources, as read for this step (and two corrections to section 2.4)
+
+Read 2026-11-30 by a research leg. Bibliographic details and abstracts were read directly; the body text of
+all four PDFs could not be extracted on this machine, so **every passage below beyond an abstract is
+SECONDARY** (a search engine's snippet of the full text), and is graded as such here.
+
+- Imbens and Lemieux (2008), *J. Econometrics* 142(2), 615-635. Abstract read; local linear estimation near
+  the threshold and a cross-validated bandwidth: snippet only. A7's verdict (3.4) does not rest on it: it
+  rests on the counts (2 to 16 cells a side).
+- Lee and Lemieux (2010), *J. Econ. Literature* 48(2), 281-355. Abstract read (*"details when RD is likely to
+  be valid or invalid given economic incentives"*); the imprecise-control condition: snippet only.
+- Cameron and Miller (2015), *J. Human Resources* 50(2), 317-372. Abstract read (*"default standard errors
+  can greatly overstate estimator precision"*). The snippet reads *"Depending on the situation 'few' may
+  range from less than 20 to less than 50 clusters in the balanced case"*, with over-rejection. **A6's 17
+  verdict dates are below both ends**, and the dates are not balanced (cells cluster on batch days), which
+  MacKinnon and Webb (2017), *J. Applied Econometrics* 32(2), 233-254 (A, abstract read), show makes a
+  cluster-count rule optimistic: unbalanced clusters over-reject more, and the wild cluster bootstrap that
+  repairs it *"fails when a small number of clusters is treated"*. This strengthens 3.3, it does not move it.
+- Bailey and Lopez de Prado (2012), *J. Risk* 15(2), 3-44. Abstract read: the PSR and the track-record
+  length it implies model *"negative skewness with positive excess kurtosis"*.
+
+**Correction 1, to section 2.4's last A row.** It said the MinTRL *"assumes iid returns; serial correlation
+lengthens it"*. That was not read in the source and is unverified; struck in substance here, and not relied
+on. **Correction 2, to step 1 (1.4).** The 682 bars used the normal-returns form; the source's own form
+adjusts for skew and kurtosis, and fat-tailed, negatively skewed daily returns lengthen it. 682 is therefore a
+floor, and A3's "about three years" an understatement; A3's verdict does not move.
