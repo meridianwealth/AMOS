@@ -94,7 +94,7 @@ Two further breaks, each alone:
 engineering's, made by a rule fixed before the run"*). Removing the reading changes the check to accommodate the
 build, which R3 forbids in the same act; it would go through section 46.3's route with its own evidence. Out.
 
-### 1.6 What survives step 1, and what step 2 must answer
+### 1.6 What survives, and what the sources must answer
 
 - **P** survives only as the status quo whose harm is bounded by nobody acting on the field; it keeps writing a
   wrong design pick into about 1 record in 12.
