@@ -1,0 +1,413 @@
+{
+ "A1_P": {
+  "G1": {
+   "fn_rate_reported": null,
+   "fp_rate_reported": 0.0,
+   "labelled_cells": 83,
+   "labelled_positive": 0,
+   "null_expects_positive": 2.1,
+   "refusal_rate_among_labelled": 1.0
+  },
+  "cost_speed_limit": {
+   "fn_rate_reported": null,
+   "fp_rate_reported": 0.4819277108433735,
+   "labelled_cells": 83,
+   "labelled_positive": 0,
+   "null_expects_positive": 2.1,
+   "refusal_rate_among_labelled": 0.5180722891566265
+  },
+  "final": {
+   "fn_rate_reported": null,
+   "fp_rate_reported": 0.0,
+   "labelled_cells": 83,
+   "labelled_positive": 0,
+   "null_expects_positive": 2.1,
+   "refusal_rate_among_labelled": 1.0
+  },
+  "kc1_risk_gate": {
+   "fn_rate_reported": null,
+   "fp_rate_reported": 0.1927710843373494,
+   "labelled_cells": 83,
+   "labelled_positive": 0,
+   "null_expects_positive": 2.1,
+   "refusal_rate_among_labelled": 0.8072289156626506
+  },
+  "kc2_return_floor": {
+   "fn_rate_reported": null,
+   "fp_rate_reported": 0.20481927710843373,
+   "labelled_cells": 83,
+   "labelled_positive": 0,
+   "null_expects_positive": 2.1,
+   "refusal_rate_among_labelled": 0.7951807228915663
+  },
+  "kc3_fragility": {
+   "fn_rate_reported": null,
+   "fp_rate_reported": 0.10843373493975904,
+   "labelled_cells": 83,
+   "labelled_positive": 0,
+   "null_expects_positive": 2.1,
+   "refusal_rate_among_labelled": 0.891566265060241
+  },
+  "parameter_plateau": {
+   "fn_rate_reported": null,
+   "fp_rate_reported": 0.6385542168674698,
+   "labelled_cells": 83,
+   "labelled_positive": 0,
+   "null_expects_positive": 2.1,
+   "refusal_rate_among_labelled": 0.3614457831325301
+  },
+  "regime_lag": {
+   "fn_rate_reported": null,
+   "fp_rate_reported": 1.0,
+   "labelled_cells": 83,
+   "labelled_positive": 0,
+   "null_expects_positive": 2.1,
+   "refusal_rate_among_labelled": 0.0
+  },
+  "sample_sufficiency": {
+   "fn_rate_reported": null,
+   "fp_rate_reported": 0.060240963855421686,
+   "labelled_cells": 83,
+   "labelled_positive": 0,
+   "null_expects_positive": 2.1,
+   "refusal_rate_among_labelled": 0.9397590361445783
+  }
+ },
+ "A2_D": {
+  "G1": {
+   "dates": 0,
+   "floor": 20,
+   "gate": "G1",
+   "passed_cells": 62,
+   "reason": "0 dates hold 20+ forward returns on BOTH sides, below the floor of 20 dates (3331 refused / 62 passed cells)",
+   "refused_cells": 3331,
+   "state": "UNMEASURED"
+  },
+  "cost_speed_limit": {
+   "dates": 25,
+   "floor": 20,
+   "gate": "cost_speed_limit",
+   "mean_diff_per_bar": -0.00012597075483089689,
+   "passed_cells": 2264,
+   "reading": "no separation at the 95% level",
+   "refused_cells": 1129,
+   "state": "MEASURED",
+   "t": -0.1598203695730873
+  },
+  "final": {
+   "dates": 0,
+   "floor": 20,
+   "gate": "final",
+   "passed_cells": 48,
+   "reason": "0 dates hold 20+ forward returns on BOTH sides, below the floor of 20 dates (3345 refused / 48 passed cells)",
+   "refused_cells": 3345,
+   "state": "UNMEASURED"
+  },
+  "kc1_risk_gate": {
+   "dates": 22,
+   "floor": 20,
+   "gate": "kc1_risk_gate",
+   "mean_diff_per_bar": -0.0002895766174607303,
+   "passed_cells": 1165,
+   "reading": "no separation at the 95% level",
+   "refused_cells": 2228,
+   "state": "MEASURED",
+   "t": -0.4573835916307481
+  },
+  "kc2_return_floor": {
+   "dates": 23,
+   "floor": 20,
+   "gate": "kc2_return_floor",
+   "mean_diff_per_bar": -0.00044835166605674024,
+   "passed_cells": 1233,
+   "reading": "no separation at the 95% level",
+   "refused_cells": 2160,
+   "state": "MEASURED",
+   "t": -0.6651180104214429
+  },
+  "kc3_fragility": {
+   "dates": 12,
+   "floor": 20,
+   "gate": "kc3_fragility",
+   "passed_cells": 657,
+   "reason": "12 dates hold 20+ forward returns on BOTH sides, below the floor of 20 dates (2736 refused / 657 passed cells)",
+   "refused_cells": 2736,
+   "state": "UNMEASURED"
+  },
+  "parameter_plateau": {
+   "dates": 28,
+   "floor": 20,
+   "gate": "parameter_plateau",
+   "mean_diff_per_bar": 0.0002010890464797496,
+   "passed_cells": 2562,
+   "reading": "no separation at the 95% level",
+   "refused_cells": 831,
+   "state": "MEASURED",
+   "t": 0.26914516671459826
+  },
+  "regime_lag": {
+   "dates": 0,
+   "floor": 20,
+   "gate": "regime_lag",
+   "passed_cells": 3393,
+   "reason": "0 dates hold 20+ forward returns on BOTH sides, below the floor of 20 dates (0 refused / 3393 passed cells)",
+   "refused_cells": 0,
+   "state": "UNMEASURED"
+  },
+  "sample_sufficiency": {
+   "dates": 11,
+   "floor": 20,
+   "gate": "sample_sufficiency",
+   "passed_cells": 280,
+   "reason": "11 dates hold 20+ forward returns on BOTH sides, below the floor of 20 dates (3113 refused / 280 passed cells)",
+   "refused_cells": 3113,
+   "state": "UNMEASURED"
+  }
+ },
+ "A3_M": {
+  "cells_mature": 0,
+  "earliest_data_last": "2026-10-12",
+  "first_maturity_bars_from_earliest": 682,
+  "max_depth": 47,
+  "mintrl_bars": 682
+ },
+ "A4_S": {
+  "G1": {
+   "bootstrap_null": {
+    "passed": {
+     "draws": 0,
+     "n": 0
+    },
+    "refused": {
+     "draws": 200,
+     "mean": 0.04046003344906274,
+     "n": 83,
+     "p95": 0.15662650602409633,
+     "share_zero": 0.515
+    }
+   },
+   "record": {
+    "passed_n": 0,
+    "pi1_passed": null,
+    "pi1_refused": 0.03614457831325302,
+    "refused_n": 83
+   }
+  },
+  "cost_speed_limit": {
+   "bootstrap_null": {
+    "passed": {
+     "draws": 200,
+     "mean": 0.05846153846153847,
+     "n": 40,
+     "p95": 0.25,
+     "share_zero": 0.53
+    },
+    "refused": {
+     "draws": 200,
+     "mean": 0.05652270210409746,
+     "n": 43,
+     "p95": 0.2558139534883721,
+     "share_zero": 0.515
+    }
+   },
+   "record": {
+    "passed_n": 40,
+    "pi1_passed": 0.0,
+    "pi1_refused": 0.06976744186046513,
+    "refused_n": 43
+   }
+  },
+  "final": {
+   "bootstrap_null": {
+    "passed": {
+     "draws": 0,
+     "n": 0
+    },
+    "refused": {
+     "draws": 200,
+     "mean": 0.04046003344906274,
+     "n": 83,
+     "p95": 0.15662650602409633,
+     "share_zero": 0.515
+    }
+   },
+   "record": {
+    "passed_n": 0,
+    "pi1_passed": null,
+    "pi1_refused": 0.03614457831325302,
+    "refused_n": 83
+   }
+  },
+  "kc1_risk_gate": {
+   "bootstrap_null": {
+    "passed": {
+     "draws": 200,
+     "mean": 0.09912499999999999,
+     "n": 16,
+     "p95": 0.375,
+     "share_zero": 0.565
+    },
+    "refused": {
+     "draws": 200,
+     "mean": 0.050943012211668935,
+     "n": 67,
+     "p95": 0.22388059701492535,
+     "share_zero": 0.525
+    }
+   },
+   "record": {
+    "passed_n": 16,
+    "pi1_passed": 0.0,
+    "pi1_refused": 0.04477611940298509,
+    "refused_n": 67
+   }
+  },
+  "kc2_return_floor": {
+   "bootstrap_null": {
+    "passed": {
+     "draws": 200,
+     "mean": 0.09338235294117647,
+     "n": 17,
+     "p95": 0.4117647058823529,
+     "share_zero": 0.505
+    },
+    "refused": {
+     "draws": 200,
+     "mean": 0.05266666666666666,
+     "n": 66,
+     "p95": 0.21212121212121215,
+     "share_zero": 0.5
+    }
+   },
+   "record": {
+    "passed_n": 17,
+    "pi1_passed": 0.05882352941176472,
+    "pi1_refused": 0.030303030303030276,
+    "refused_n": 66
+   }
+  },
+  "kc3_fragility": {
+   "bootstrap_null": {
+    "passed": {
+     "draws": 200,
+     "mean": 0.1477777777777778,
+     "n": 9,
+     "p95": 0.5555555555555556,
+     "share_zero": 0.49
+    },
+    "refused": {
+     "draws": 200,
+     "mean": 0.05384127277962894,
+     "n": 74,
+     "p95": 0.21621621621621623,
+     "share_zero": 0.545
+    }
+   },
+   "record": {
+    "passed_n": 9,
+    "pi1_passed": 0.0,
+    "pi1_refused": 0.08108108108108103,
+    "refused_n": 74
+   }
+  },
+  "parameter_plateau": {
+   "bootstrap_null": {
+    "passed": {
+     "draws": 200,
+     "mean": 0.05597605224963715,
+     "n": 53,
+     "p95": 0.2075471698113207,
+     "share_zero": 0.495
+    },
+    "refused": {
+     "draws": 200,
+     "mean": 0.07686206896551724,
+     "n": 30,
+     "p95": 0.33333333333333337,
+     "share_zero": 0.545
+    }
+   },
+   "record": {
+    "passed_n": 53,
+    "pi1_passed": 0.09433962264150941,
+    "pi1_refused": 0.0,
+    "refused_n": 30
+   }
+  },
+  "regime_lag": {
+   "bootstrap_null": {
+    "passed": {
+     "draws": 200,
+     "mean": 0.04046003344906274,
+     "n": 83,
+     "p95": 0.15662650602409633,
+     "share_zero": 0.515
+    },
+    "refused": {
+     "draws": 0,
+     "n": 0
+    }
+   },
+   "record": {
+    "passed_n": 83,
+    "pi1_passed": 0.03614457831325302,
+    "pi1_refused": null,
+    "refused_n": 0
+   }
+  },
+  "sample_sufficiency": {
+   "bootstrap_null": {
+    "passed": {
+     "draws": 200,
+     "mean": 0.19599999999999998,
+     "n": 5,
+     "p95": 0.6,
+     "share_zero": 0.51
+    },
+    "refused": {
+     "draws": 200,
+     "mean": 0.04300261142366406,
+     "n": 78,
+     "p95": 0.17948717948717952,
+     "share_zero": 0.55
+    }
+   },
+   "record": {
+    "passed_n": 5,
+    "pi1_passed": 0.0,
+    "pi1_refused": 0.05128205128205132,
+    "refused_n": 78
+   }
+  }
+ },
+ "B_cost": {
+  "build_seconds": 10980.7,
+  "carried_from": "C:\\Users\\info\\AppData\\Local\\Temp\\claude\\f1322a47ce305f2c\\5effba59-138c-4910-9d38-bfbc387f9e37\\scratchpad\\step1_first_run.json",
+  "record_bytes": 2035919,
+  "record_in": "C:\\Users\\info\\AppData\\Local\\Temp\\claude\\f1322a47ce305f2c\\5effba59-138c-4910-9d38-bfbc387f9e37\\scratchpad\\rcl880_record_2026-11-29.json"
+ },
+ "as_of": "2026-11-29",
+ "candidate_from": {
+  "derived": 91,
+  "judged_object": 928
+ },
+ "cells_total": 3393,
+ "depth": {
+  "at_least_20": 121,
+  "at_least_60": 0,
+  "max": 47,
+  "median": 0,
+  "p75": 7,
+  "p90": 11
+ },
+ "excluded_and_counted": {
+  "PaperMisuse: cost_side must be positive: a zero or negative ": 2355,
+  "no forward bar yet": 19
+ },
+ "live_root": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+ "null_draws": 200,
+ "question": "R-CL880-1",
+ "record_sha256": "95b8b8154350c60f1a1ef442555fe15591396b64d07f12a1b5d68a7f93c95850",
+ "seed": 20261130,
+ "step": 1
+}
