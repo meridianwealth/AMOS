@@ -147,3 +147,90 @@ through CL-1003: fixing the excluded cells changes N by a factor of about three,
 
 Step 2 brainstorms what none of these covers; step 3 re-breaks the survivors and recommends; step 4
 pre-registers a simulation before any run.
+
+## 2. Step 2 — what none of the options covers, and the options it adds
+
+### 2.1 Two facts step 1 did not have
+
+Read 2026-11-30 ~17:40Z, derived from data, read-only on the live tree (a scratchpad profile of the shipped
+`forward_separation.follow` on 40 verdicts drawn with seed 20261130):
+
+- **Where the three hours go.** A walked cell costs **13.8 s** on average (15 of the 40), about half of it
+  `pit_replay.judged_positions` over the instrument's WHOLE cached history (mean 7,605 bars, from the 1990s)
+  and the rest `replay_window` over the same span. A cell excluded by CL-1003 costs **0.08 s** (24 of 40).
+  So the build's cost is almost all walked cells: 1,019 x 13.8 s is about 14,000 s, which is the 10,981 s
+  measured, to the machine's load. **When CL-1003 is fixed and its 2,355 cells walk, one build is about
+  13 hours.** Every schedule option in step 1 was broken at one third of its real cost.
+- **A contradiction between two owners (R4 clause (a)).** Addendum 1405 says of
+  `scripts/forward_follow_record.py`: *"writes the record, about 20 minutes over today's cells."* Step 1
+  measured 3 h 03 min ten days later. The two are not a question of which is right; they are a finding: the
+  cost grows with every judged cell (869 new verdicts in November alone), and nothing in the record says how
+  fast. A schedule chosen on either figure is chosen on a number that has already moved.
+- **What the rows carry for a near-threshold reading.** 1,892 of the 3,393 verdicts (those from late
+  2026-09 on) carry `g1_door_values` with both a `value` and a `threshold` for cost_speed_limit, kc1_risk_gate
+  and kc2_return_floor (1,892 each); kc3_fragility 1,029, sample_sufficiency 1,171, regime_lag 1,800;
+  parameter_plateau **none** (its reading is a grid shape, not a number).
+
+### 2.2 What none of A1 to A4 and B1 to B4 covers
+
+1. **A reading that says how large a separation it could have seen.** A2's "no separation at the 95% level"
+   at 22 dates and at 2,200 dates read the same words. Nothing reports the smallest separation the reading
+   could detect; so "not yet distinguishable" (1.3 (iii)) is invisible on the receipt.
+2. **A unit of analysis that is not overlapping dates.** A2 counts dates; a cell walked 40 bars sits in 40
+   of them (1.3 (iv)). No option takes the CELL as the unit.
+3. **The cells that tell the most about a door are the ones near its threshold.** A door's question is
+   whether it refused cells that were nearly as good as those it passed; far from the threshold the two sides
+   differ for reasons that have nothing to do with the door (family, instrument, regime). No option compares
+   like with like.
+4. **The cost of the writer is treated as fixed.** B1 to B4 differ only in WHEN a 3-hour (and, after
+   CL-1003, 13-hour) build runs. None asks why a forward walk of at most 47 new bars replays 7,600.
+5. **Nothing accrues the record a little at a time.** Every B option builds the whole record in one run or
+   not at all.
+6. **CL-1003 is upstream of every reading.** Each A option reads under a third of the cells, all judged
+   since 2026-10-12; none says so on its receipt.
+
+### 2.3 The options this adds
+
+Part A:
+
+- **A5 (D+power)**: A2 as built, and every MEASURED or UNMEASURED receipt also states the **minimum detectable
+  separation** at its dates (the separation that would read t = 1.96 + 0.84, 80% power, at the reading's own
+  standard error; Cohen 1988). Covers 1.
+- **A6 (cells)**: the cell as the unit: each walked cell's mean forward return a bar, refused against passed,
+  a two-sample comparison with standard errors clustered by verdict date (Cameron and Miller 2015), floor of
+  20 cells a side as H45's. Covers 2. Its cost: a 2-bar cell and a 47-bar cell weigh the same unless weighted.
+- **A7 (near threshold)**: a regression-discontinuity reading per door that carries a numeric value and
+  threshold: the forward return of cells just either side of the threshold, within a bandwidth, local linear
+  (Imbens and Lemieux 2008; Lee and Lemieux 2010). Covers 3. Possible on six doors, not on
+  parameter_plateau, and only on verdicts from late 2026-09.
+- **A8 (sequence)**: read nothing new until CL-1003 lands; the receipt names it as the reason. Named so it
+  is broken: it is A3 with a nearer date.
+
+Part B:
+
+- **B5 (short walk)**: walk each cell from the start of the window its positions actually depend on (the
+  warm-up and the family's longest lookback before `data_last`), not from the first cached bar; the forward
+  returns must equal the full walk's, proved by an equivalence census before adoption. Covers 4. If the
+  window is a few hundred bars, a cell costs a fraction of a second and the whole record fits the nightly's
+  slack, even after CL-1003.
+- **B6 (accrue)**: each night walks cells for a fixed budget (oldest-unwalked first, then the stalest),
+  writes them, and the reader reads the newest walk of each cell. The record accrues without a new task and
+  never overruns the nightly. Covers 5. Its cost: a cell's walk can be days staler than its neighbours'.
+- **B7 (B5 then B2)**: the short walk, inline in the nightly, measured against its slack, with B6's budget
+  as the guard. Named so step 3 breaks the combination rather than its parts.
+
+### 2.4 Sources for the added options
+
+Graded on the A/B/C/E source scale (addendum 411). These are cited from the literature as known to this
+session; the exact passages are read before step 3 relies on any of them.
+
+| Grade | Source | What it supports here | What argues the other way |
+|---|---|---|---|
+| A | Imbens and Lemieux (2008), *J. Econometrics* 142, "Regression discontinuity designs: a guide to practice" | A7: local linear estimation either side of a known threshold, bandwidth choice | Lee and Lemieux (2010): the design needs units unable to sort precisely around the threshold; a door's value is computed, not chosen, so sorting is unlikely, but the sample near the threshold is small |
+| A | Cameron and Miller (2015), *J. Human Resources* 50, "A practitioner's guide to cluster-robust inference" | A6: clustering by verdict date; few clusters bias the standard error down | the same paper: below about 30 to 50 clusters the clustered error is unreliable; 22 to 28 dates is below that |
+| A | Cohen (1988), *Statistical Power Analysis for the Behavioral Sciences* | A5: the minimum detectable effect at 80% power | none against the arithmetic; the argument is only that a power statement is read as a promise |
+| A | Bailey and Lopez de Prado (2012), *J. Risk* 15, "The Sharpe ratio efficient frontier" | A3's MinTRL (step 1) | the MinTRL assumes iid returns; serial correlation lengthens it |
+| E | B5's short walk | that positions depend only on a bounded window | worth pre-registering: a family whose state is path-dependent (a trailing stop, a regime filter fitted on all history) would read a different position on a truncated series, which is exactly what the equivalence census must catch |
+
+Step 3 re-breaks A2, A5, A6, A7 and B3, B4, B5, B6, B7 on our stores and recommends; A1, A3, A4, A8, B1 and
+B2 are broken and are not carried forward except as the baseline each survivor is read against.
