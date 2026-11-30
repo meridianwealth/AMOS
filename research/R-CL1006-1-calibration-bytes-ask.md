@@ -162,3 +162,47 @@ the gate expects FLOOR_OR_CONSTANT. Which owner is right is asked, not assumed (
 **What would change this recommendation:** an (F) result far from both Roll figures would show the interim rule is
 not a usable bound for thin ADRs, which is a wider question for the creation loop. A pin showing the cache moving
 again within weeks would argue that vendor intraday history should never be a calibration source.
+
+## 5. Step 4 — pre-registration (2026-11-30; committed before any gate code is written or run)
+
+**Gate:** `scripts/mc_cl1006_calibration_bytes.py`. It is pure simulation: it reads no live store and writes only
+its own record through `gate_report.write_record`.
+
+**Worlds.** Each world is a synthetic 15-minute close series built by Roll's model: an efficient price as a random
+walk, with each trade at half a planted spread from it, the side chosen at random. The planted spread is drawn
+from {15, 30, 56} bps, a priori: AIQUY's and ATEYY's scale. Each world has 9,000 bars, a priori, the order of one
+year of a thin ADR's regular-session 15-minute bars. A registered figure is derived over a closed window that ends
+before the newest bar. Then one event happens:
+- **N, nothing:** only new bars are appended after the window, as the daily re-fetch does.
+- **R, a vendor revision inside the window:** a fraction q of the window's closes is re-drawn on a new side draw,
+  q from {0.02, 0.10, 0.30}, a priori. Bars after the window are also appended.
+- **M, a rule move:** the derivation code changes, by a window shift of 30 days or a sampling change (every
+  second bar); the bytes are unchanged.
+
+**Policies,** each reading I5's leg for the world:
+- (D) strict compare to the registered figure (today's I5);
+- (E) pass within ±20% of it, a priori, just wider than the observed 15.4%;
+- (CS) the recommended one: a window-exact digest pin, so a moved digest reads STATE; an unmoved digest with
+  the figure reproduced reads PASS; an unmoved digest with the figure not reproduced reads FAIL.
+
+**Invariants, the criteria fixed now:**
+- I1: CS reads STATE on 100% of R worlds.
+- I2: CS reads FAIL on 100% of M worlds.
+- I3: CS reads PASS on 100% of N worlds.
+- I4: (E) reads PASS on at least one M world. This shows the band misses a rule move, step 1's break of (E),
+  confirmed rather than assumed.
+- I5: (D) reads the same verdict on R as on M. This shows strict comparison cannot tell a vendor revision from a
+  rule move, which is today's defect.
+- I6: the Roll estimate's relative move under R at q = 0.10 is reported as a distribution (median and 95th
+  percentile), and its median must be at least 5%. That shows a revision of the 11-13 to 11-17 kind can move the
+  figure by the observed order (15.4%). It is reported, not tuned.
+
+**Plants, each of which must turn the gate RED:**
+- **no-pin:** CS ignores the digest, so I1 fails.
+- **year-block-pin:** the pin is per calendar year, as the sidecar's `content_blocks` are, so appends inside the
+  window's last year read as moved and I3 fails.
+- **tolerance:** CS compares within ±20%, so I2 fails.
+
+**Seeds:** fixed 1006 and 20261130, plus one fresh seed recorded at run. **Worlds:** 200 per cell, a priori.
+**Materiality:** the gate decides only whether the recommended mechanism separates the three events. It does not
+decide any cost figure.
