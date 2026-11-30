@@ -113530,3 +113530,20 @@ RULINGS: none yet. Engineering, needs no ruling (as logged); no provisional. No 
 LEFTOVERS: CL-995 (F35, A9), CL-996 (F142, A3), CL-997 (F03, A2), CL-998 (F239, A3), CL-990 (its Where cell to name its gates by path), CL-956 (its Where cell to name the four baskets by path).
 
 FILES. `adaptive_apex/governance/red_routing.py` (new); `adaptive_apex/health/release_promotion.py`; `tests/test_cl958_red_routing.py` (new); `research/R-CL958-promotion-reds-owners.md` (new); `research/measure_cl958_census.py` (new) (96d55447). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1450 — F235 / CL-869 RE-HANDED after its stale close was cancelled: nothing rebuilt, the build of addendum 1400 re-verified at HEAD, and the cluster re-submitted for close (session A11, worktree wt-A11, 2026-11-30)
+
+**The hand.** F235-EXECUTION-DELAY-REFRESH#2, rows CL-869, dispatched to A11 on 2026-11-30 from batch B-2026-11-30 (Hussain, 2026-11-30: "approved"). Why it came back: A12's close F235-20261120T144037Z-332 sat queued from 2026-11-20 and was cancelled by amos-assistant on 2026-11-30T15:14:11Z as stale, *"rows reopened after submit; cancel approved by Hussain 2026-11-30"* (the close queue's `canceled` event for that id, by amos-assistant). The build itself is addendum 1400 (A12, build 48447cf0).
+
+**What was checked, and how (no code changed).**
+- The row: vault `05-build/open-items.md` CL-869's Status cell reads *"FIXED 2026-11-20 (session A12, worktree wt-A12, cluster F235-EXECUTION-DELAY-REFRESH; build 48447cf0, ledger addendum 1400)"*; the fold note `adaptive_apex/governance/fold_notes/F235-EXECUTION-DELAY-REFRESH.json` carries `"869": "DONE"`.
+- The code: `git log 48447cf0..HEAD` on `adaptive_apex/runtime/execution_delay.py` and `scripts/measure_execution_delay.py` lists no commit, so the mechanism stands as built.
+- The plants: `tests/test_cl869_delay_on_read.py` at 5d30b8a8, 14 collected, 14 passed.
+- `tools/handoff_check.py F235-EXECUTION-DELAY-REFRESH --no-tests` before this addendum: R (every row folded) ok, B (board DONE) ok; A, L and H owed, which this addendum and the hand-off supply.
+- The nightly's shadow finding `HC.governance.assignments.RELEASED_OPEN.F235-EXECUTION-DELAY-REFRESH` (SKIPPED, shadow, 2026-11-21 to 2026-11-30: *"A12 released its claim ... with row(s) ['CL-869'] still open"*) reads the row as open although its fold note says DONE and handoff_check's R reads it folded. Not diagnosed here: recorded so the next reader of that check sees the two disagree (R4 clause (a)).
+
+RULINGS: none yet; none taken and none asked.
+
+LEFTOVERS: none
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
