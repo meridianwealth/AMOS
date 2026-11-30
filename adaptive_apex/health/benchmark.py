@@ -2684,6 +2684,9 @@ FAULT_CLASS: Dict[str, str] = {
     # R-CL-09's one counted nested trial vs pool_deflation's SCREEN-only
     # EPISODE count
     "CL-994": "K05",
+    # a cell's charge held on the row (absent before 2026-10-12) and in the
+    # cost registry; the forward walk reads only the row
+    "CL-1003": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
