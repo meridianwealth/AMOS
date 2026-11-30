@@ -113780,3 +113780,27 @@ LEFTOVERS:
 - FEES_OR_CONSTANT under-charges a genuine small spread on a clean series, FP 0.016 to 0.0245 at s = 5 in the gate (carried from addendum 1424) — `LIMIT — the declared gap of F82's ruled case, outside CL-331`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Build commit f4af83ed as addendum 1424 records. Tests: `tests/test_cl331_quote_witness.py` 10 collected, 10 passed; the gate as above.
+
+## Addendum 1459 — F257 / CL-946 cycle 4: Hussain ACCEPTS "no change". The batch close (nightly W3n or weekly W3w) is not adopted, the per-cluster close stays as it is, CL-946 stays OPEN, and the effort goes on the standing reds (session amos-assistant, live tree, 2026-11-30)
+
+**What was presented.** A13's cycle-4 result (research/R-CL946-close-queue-backlog.md section 29, results commit 99bf0577; pre-registration a0211088, gate 5d30b8a8, ask_readiness READY) was presented alone, in plain terms:
+- A single weekly pass/fail cannot work. The nightly promotion reads 128 to 139 non-GREEN gates every night, and 0 of 24 promotions passed.
+- A per-cluster batch list gives a verdict sooner: 1.40 days nightly, 3.32 days weekly, against W0's 10.27+ days.
+- But only about 3 clusters come out clean (2.1% nightly, 0% weekly), with about 1,500 cluster-gate reds to troubleshoot.
+- Bisecting those reds costs 456 gate-h in the week of 11-16, against W0's 269.5.
+- Weekly is worse than nightly on every measure.
+- By the pre-registered rule, NO RECOMMENDATION.
+
+The proposal put to him had four parts:
+- (1) adopt nothing;
+- (2) CL-946 stays OPEN;
+- (3) the lever stays the standing reds: K1 CL-990 (F118 / A7) and K2, the never-green default-budget timeouts (F74 / A6);
+- (4) the per-cluster close is unchanged.
+
+The known gap was disclosed: B counted non-GREEN, not FAILING, so 206 of 1,493 pairs were NO_SIGNAL or NEEDS_ARGS. It cannot plausibly lift 2% clean to 50%. A re-run would define B by FAILING. The separate issue R-CL1001-1 was named and not decided.
+
+**Hussain's answer, verbatim:** *"yes"*.
+
+RULINGS: CL-946 cycle 4, ruled by Hussain 2026-11-30 ("yes"): no batch close is adopted, the per-cluster close is unchanged, and CL-946 stays OPEN with its lever on the standing reds (K1 CL-990 under F118 / A7; K2 the default-budget timeouts under F74 / A6). Nothing is built. R-CL1001-1 is not decided by this answer.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Evidence: research/R-CL946-close-queue-backlog.md sections 25 to 29 (commits 35a807f3, f12946d0, 592eab92, a0211088, 5d30b8a8, 99bf0577). Tests: none run (a ruling record).
