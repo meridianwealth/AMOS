@@ -2613,6 +2613,15 @@ CLUSTERS = (
         tier=3,
         note="F254 leftover (R-CL895-1 F5); key F260 because F258 and F259 are taken DECLINED PROPOSALS at intake — F06-TRIAL-REGISTRY-BLANK-SLOTS: trial registry slots, not turnover figures; F198-PILOT-TRADE-UNIT-WIRING: the pilot's trade unit, not the table's currency; F240-PILOT-UNIT-OTHER-CALLERS: callers' unit (flips vs trips), not whether the figures are current; its close is queued.",
     ),
+    Cluster(
+        key="F263-FIGURE-CHECK-WEEK-EXIT",
+        mechanism="a time-boxed trial ends by its own window with no keep-or-drop put to Hussain, so the check silently stops and nothing notices",
+        rows=("989",),
+        founded_on=("989",),
+        files=("adaptive_apex/governance/coordinator_figure_check.py", "tools/hooks/coordinator_figure_check.py"),
+        tier=3,
+        note="pooled by amos-assistant on 2026-11-30, kept out of F149 so A10's provisional F149 builds stay claimable (CL-875 -> F218 precedent); logged by A10 through the door, vault row 874ce50c; the keep-or-drop is with Hussain; key F263 because F261 and F262 are unlogged drafts (A15's privileged-temp-entry, A1's stage re-score); placeholder owner amos-assistant",
+    ),
 )
 
 

@@ -2654,6 +2654,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the benchmark's own K03 detection regressed between two runs 56 days
     # apart
     "CL-993": "K05",
+    # the figure-check week's record was written and never read for its
+    # keep-or-drop
+    "CL-989": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
