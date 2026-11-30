@@ -411,6 +411,9 @@ def score_recorded_calls(rows, definition=None, version=None) -> dict:
         # bar and drop it from the score.
         if "as_of_bar" not in r:
             continue
+        # CL-973: a back-label is a label, not a call: never forward-scored.
+        if r.get("phase") == BACK_LABEL:
+            continue
         if definition is not None and row_definition(r) != definition:
             continue
         if version is not None and row_version(r) != version:
@@ -534,6 +537,102 @@ def sweep_bars_to_skip(present: set, complete: set, *,
     if effective_from is None:
         return set(present)
     return set(complete) | {b for b in present if b < effective_from}
+
+
+#: CL-973 (F32; RULED by Hussain, ledger note 905f4bc5, run-5 decision 5,
+#: "back-label regime history ... with CROSS-2"): the `phase` of a LABEL the
+#: loop writes for a panel bar BEFORE its historical sweep begins. A back-label
+#: is not a call the model could have made that day, and nothing scores it:
+#: `score_recorded_calls` skips it. See `back_label_rows`.
+BACK_LABEL = "back-label"
+
+
+def back_label_rows(panel, est, params, *, recorded_at: str,
+                    effective_from: str = None, fit_span_end: str = None,
+                    window: int = WINDOW) -> list:
+    """CROSS-2 labels for every panel bar the historical sweep does not reach.
+
+    **THE GAP (CL-973).** The sweep emits from `panel[cut + window - 1]`
+    (2021-07-22 on the live panel), so the panel's first ten years carry no
+    CROSS-2 label at all, HIGH_VOLATILITY_DISLOCATION had 22 labelled days
+    (about one episode), and S1-7 has no history to read a rare regime on.
+
+    **TWO KINDS OF BAR, AND THEY ARE NOT THE SAME EVIDENCE.** Each row carries
+    ARCH-06 §35's `information_set`:
+
+    * bars on or after `effective_from` (held out of the fit, 2020-05-14 ..
+      the sweep's first bar) are answered by the ESTIMATOR through its
+      parameter store, exactly as the sweep answers its bars: `FILTERED`. They
+      lay unlabelled only because the sweep's window was taken wholly after
+      the cut, and `estimate` reads the window's last row alone;
+    * bars before `effective_from` lie inside the span the thresholds and
+      scales were FITTED on. The store refuses them, correctly: no set was in
+      force then. They are labelled by the same arithmetic over the same
+      fitted set (`params`) - the path `C.dislocation_days` already takes for
+      inspection - and are `SMOOTHED`: hindsight labels in §35's sense, which
+      never reach a decision path. They say how often and when the regime
+      occurred; they do not say what the model would have called then.
+
+    A row also carries `fit_span_end`, so a reader can draw the line again
+    without trusting the tag. A bar missing a required column is a
+    `DATA_GAP` call, as `estimate` returns one. Nothing here reads a clock.
+    """
+    effective_from = effective_from or CP.EFFECTIVE_FROM
+    fit_span_end = fit_span_end or CP.FIT_SPAN_END
+    pos_of = {r["ts"]: i for i, r in enumerate(panel)}
+    cut = pos_of.get(effective_from)
+    if cut is None:
+        return []
+    out = []
+    for j in range(window, min(cut + window, len(panel) + 1)):
+        w = panel[j - window:j]
+        ts = w[-1]["ts"]
+        if ts >= effective_from:
+            dist, note = est.estimate(w, computed_at=ts)
+            info = "FILTERED"
+        elif any(c not in w[-1] for c in C.REQUIRED):
+            dist, note = ({s: 1.0 / len(C.EMITTED) for s in C.EMITTED},
+                          "DATA_GAP")
+            info = "SMOOTHED"
+        else:
+            dist, note = C._distribute(w[-1], params)
+            info = "SMOOTHED"
+        vals = sorted(dist.values())
+        out.append({
+            "recorded_at": recorded_at, "as_of_bar": ts,
+            "declared_regime": max(dist, key=dist.get), "distribution": dist,
+            "margin": round(vals[-1] - vals[-2], 4), "note": note,
+            "phase": BACK_LABEL, "information_set": info,
+            "fit_span_end": fit_span_end,
+            "panel_definition": DEFINITION,
+            "estimator_version": ESTIMATOR_VERSION,
+        })
+    return out
+
+
+def back_labelled_bars(log=None, *, definition=None, version=None) -> set:
+    """Bars already carrying a `BACK_LABEL` row of this definition and
+    version: the back-label's restart guard (CL-123's reason: `main` runs it
+    on every start, and an appending label would duplicate per restart)."""
+    p = log or LOG
+    if not p.exists():
+        return set()
+    out = set()
+    with p.open(encoding="utf-8") as fh:
+        for line in _jsonl_rows.lines(fh):
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(row, dict) or row.get("phase") != BACK_LABEL:
+                continue
+            if definition is not None and row_definition(row) != definition:
+                continue
+            if version is not None and row_version(row) != version:
+                continue
+            if row.get("as_of_bar"):
+                out.add(row["as_of_bar"])
+    return out
 
 
 #: The `phase` a stalled-panel diagnostic carries. Not a call: no `as_of_bar`.
@@ -764,6 +863,23 @@ def main(argv=None) -> int:
         else None
     print(f"  historical sweep: {len(sweep)} calls ({written} newly "
           f"written), last {last}")
+
+    # CL-973: the panel's bars before the sweep, labelled once and tagged by
+    # §35 information set (see `back_label_rows`). Written after the sweep so
+    # nothing about the sweep, its fit or its guard moves.
+    labels = back_label_rows(panel, est, ps.parameters, recorded_at=now)
+    have = back_labelled_bars(definition=DEFINITION,
+                              version=ESTIMATOR_VERSION)
+    new = [r for r in labels if r["as_of_bar"] not in have]
+    if new:
+        from adaptive_apex.governance.locked_append import open_append
+        with open_append(LOG, "a", encoding="utf-8") as fh:
+            for rec in new:
+                fh.write(json.dumps(_stamp(rec)) + "\n")
+                fh.flush()  # F98 / CL-336: one write call per record
+    print(f"  back-label (CL-973): {len(labels)} bars "
+          f"({sum(r['information_set'] == 'SMOOTHED' for r in labels)} "
+          f"SMOOTHED), {len(new)} newly written")
 
     print(f"  now polling every {POLL_SECONDS}s for new panel bars\n")
     seen = len(panel)
