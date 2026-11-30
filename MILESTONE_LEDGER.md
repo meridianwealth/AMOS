@@ -113622,3 +113622,24 @@ RULINGS: none raised here. M14-E24's routing is with Hussain through amos-assist
 LEFTOVERS: M14-E24 has no open carrier after CL-992 folds, and the close's check R holds until it is routed — `LIMIT — its routing is Hussain's, relayed by amos-assistant`
 
 FILES. Commit c26a7d33: `adaptive_apex/governance/fold_notes/F72-FILL-CAPTURE-UNSCHEDULED.json` (new). Build commit 0091c4c7 as addendum 1443 records. Tests: none run (a fold note and a ledger record; T runs at the close).
+
+## Addendum 1454 — F204 / CL-796, CL-885, CL-886, CL-887, CL-889 RE-HANDED after their stale close was cancelled: nothing rebuilt, A9's build of addenda 1364 and 1366 re-verified at HEAD, and the cluster re-submitted for close (session A6, worktree wt-A6, 2026-11-30)
+
+**The hand.** F204-KILL-SCOPE-UNCONSULTED#3, rows CL-796, CL-885, CL-886, CL-887 and CL-889, dispatched to A6 on 2026-11-30 from batch B-2026-11-30 (Hussain, 2026-11-30: "approved"), at A6's F74 close submit. Why it came back: A9's close F204-20261119T173606Z-305 sat queued from 2026-11-19 and was cancelled by amos-assistant on 2026-11-30T15:13:12Z as stale, *"rows reopened after submit; cancel approved by Hussain 2026-11-30"* (the close queue's `canceled` event for that id). The build is A9's: bb58804b (addendum 1364; CL-796, CL-886, CL-887, CL-889) and 0db18dcd (addendum 1366; CL-885).
+
+**What was checked, and how (no code changed).**
+- The rows: vault `05-build/open-items.md` carries each of the five Status cells as *"~~OPEN~~ FIXED 2026-11-19 (F204, session A9, build bb58804b, ledger addendum 1364)"* (CL-885: build 0db18dcd, addendum 1366). The fold note `adaptive_apex/governance/fold_notes/F204-KILL-SCOPE-UNCONSULTED.json` carries all five as `"DONE"` (addendum 1366, session A9).
+- The code: `git log bb58804b..HEAD` over bb58804b's and 0db18dcd's thirteen non-research paths lists five later commits: 0db18dcd (CL-885 itself, F204's own), then four from other clusters: 15e087ba (A2, F200 / CL-100: three LIVE_ORDERS appends in `scripts/t2_live_run.py` moved under the store's OS lock, bytes unchanged), 48447cf0 (A12, F235 / CL-869) and 0091c4c7 (A12, F72 / CL-992: `LiveBot` takes an execution record), and 9c06f151 (A5, F21 / CL-981: UTF-8 standard streams in every script). The plants and the gate below are what say none of them undid the kill reading.
+- The plants, at 63112f09: `tests/test_cl796_kill_scope_consumers.py`, `tests/test_f132_t2_reads_and_journal.py` and `tests/test_cl267_cl268_bom_and_reread.py`, 90 collected, 90 passed.
+- The gate, at 63112f09: `scripts/mc_cl796_kill_scope.py` PASS, rc 0, seeds 796 and 20261119, 600 worlds and 3,600 intents each. SHIP false pass 0 and false hold 0 on both seeds; the plants P1, P2 and P3 each read a non-zero false pass (seed 796: 0.3894, 0.17, 0.1514), so the gate still sees the faults it was built for. Run in the worktree, and it left no tracked file changed.
+- `tools/handoff_check.py F204-KILL-SCOPE-UNCONSULTED --no-tests` before this addendum: R (every row folded) ok, B (board DONE) ok; A, L and H owed, which this addendum and the hand-off supply; T is the close's.
+- The provisionals: no ruling on R-CL796-1 to R-CL796-4 is recorded after addendum 1366 (the ledger searched for "R-CL796" to its end; none after line 108977). They stand IN FORCE as built and are carried below; by R2 they are not re-asked here.
+
+RULINGS: none yet; none taken and none asked. R-CL796-1 to R-CL796-4 (addendum 1364) stay PROVISIONAL with Hussain under addendum 718.
+
+LEFTOVERS:
+- R-CL796-1 to R-CL796-4 are provisionals under addendum 718, awaiting Hussain's confirm; R-CL796-1 (exits held by a scoped stop) is a policy choice — `RULING CL-796`
+- no observer (alerts, watcher) reads `kill_switch.scoped_states` yet, so a tripped scope is visible on demand, not by alarm (carried from addendum 1366) — `LIMIT — scoped_states unobserved`
+- `KillSwitchMonitor` and `risk_switches.trip_operational` do not write through `scoped_switch`; the monitor has no production caller (carried from addendum 1366) — `LIMIT — monitor writes no scoped_path`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
