@@ -2,7 +2,7 @@
 
 F14-VENDOR-FETCH-AND-TIME / CL-856. Session A10, worktree wt-A10, 2026-11-30. **Status: research. Nothing is built.**
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 *(One commit per step. Built provisionally afterwards under Hussain's direction of ledger 0766b79b, since the fix
 puts a new number, a publication lag, on a decision path.)*
@@ -182,3 +182,80 @@ Fetched 2026-11-30 by a research leg. Grades follow addendum 411. Each source is
 - **O2:** sources give no lag to declare. A declared lag for history must therefore come from our own sightings (M1), stated as derived from data, with its small N.
 - **O3:** the established shape (S5) for every value from the first stamp forward.
 - No source covers history before stamping.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What every refined option keeps
+
+- **The readers M3 found correct do not move.**
+  - `vol.<own>`, the same-clock leader, `lvrank`, `trin` and the VIX's `_aux_before` change no verdict.
+- **The fill convention does not move.** SAME_CLOSE is CL-476's ruling; this is about which aux value is in hand at that fill.
+- **The lag is read in DATES, at the decision.**
+  - The question at bar D's decision is which hash-rate date the store held then. M1's k is exactly that, read from the sightings.
+  - This keeps out the open question of what a point's 00:00 label means (2.1).
+
+### 3.2 The refined options
+
+- **R-a (O2 refined): one owner declares, per aux series, how it becomes known.**
+  - The owner is a new `adaptive_apex/series/aux_availability.py`.
+  - **SAME_CLOCK** series (own bar, same-clock leader, peer panel, TRIN) read at D, as today.
+  - **PRIOR_CLOSE** (the VIX) reads before D, as today.
+  - **PUBLISHED** (vendor series with no stated release: hash-rate) reads the newest value dated at or before D - K.
+    - K is DERIVED FROM DATA: the 0.90-quantile 95% upper bound of the sightings' k.
+    - That statistic is `runtime/execution_delay.quantile_upper_bound`, the one `runtime/publication_lag` already uses for a source's publication lag (F131, R-CL521-1 clause (ii)).
+    - Re-using it means choosing no new statistic, only measuring.
+  - `r_aux_trend` reads through the owner.
+  - A name the owner does not declare is reported as UNDECLARED, never read as known.
+- **R-b (O3 refined to what history allows): the producer records a sighting per series.**
+  - Each onchain vintage row (`data/aux/vintages.jsonl`) gains the newest date of EACH series it wrote, so K is re-measured from the store and not from a log line.
+  - A first-seen VALUE store (full ALFRED) is not built.
+    - Its only reader would be TVL's `xs_aux_momentum`, a library rule retired by CL-575.
+    - Its value for history is nil (2.3).
+- **R-c (R-a + R-b):** the declaration decides, and the sightings keep its K measurable.
+
+### 3.3 Break-test before adopting (the seven items of addendum 411)
+
+- **Reused holdout.** K is measured on fetch sightings, never on a return series. It is chosen before any aux_trend verdict is re-read, and the gate (step 4) reads no return.
+- **Hindsight labels.** None. A sighting is what the store held at the instant, logged then.
+- **Small N per cell.**
+  - 45 live sightings.
+  - The estate's own floor for this statistic (`publication_lag.min_observations`) is read in step 4.
+  - Below it, K is UNMEASURED and the series is read at the sightings' maximum, stated, never zero (R4 clause (c)).
+- **Uncounted trials.** One declaration and one statistic. No K is tried against returns; M2's k = 1..3 table is a size measurement, not a search.
+- **Cost differences.** No cost moves. A one-to-several-day later read changes the dates aux_trend acts on, not what a trade costs.
+- **A settled ruling it re-opens.**
+  - CL-476's fill convention is unchanged, and so is CL-851's (a), the step-view cut.
+  - The F131 statistic is re-used, not re-ruled.
+- **An existing module it duplicates.**
+  - `runtime/publication_lag` measures a bar SOURCE's lag in seconds from poll sightings. Its unit and its sightings differ from these: a polled live bar versus a daily fetch of a vendor history.
+  - So R-a calls its statistic and adds no second one.
+  - `series/vintage_arrival` reads EODHD intraday arrival, not the aux store.
+  - `series/series_clock` gives a SAME_CLOCK series its close and is reused, not copied.
+
+**Further break found.** A sighting can be taken hours after midnight, so its k is a LOWER bound on the k at that day's 00:00 decision: data may arrive after midnight.
+
+- The upper quantile bound softens this but does not remove it.
+- Step 4 therefore also reads K on the subset of sightings within six hours after a midnight (chosen a priori: the producer's retry interval, `aux_feeds.RETRY_AFTER_S`).
+- The larger of the two K's is the one declared.
+
+### 3.4 The recommendation
+
+**Recommend R-c**, built provisionally:
+
+- the availability owner with three kinds;
+- aux_trend reading hash-rate at D - K, with K = max(p90-upper on all live sightings, p90-upper on the near-midnight subset), each UNMEASURED below the statistic's floor;
+- per-series newest dates on the onchain vintage row.
+
+**Why:**
+
+- It is the only option that covers history (R-a) and stays measurable (R-b).
+- It moves no verdict that M3 found correct.
+- It uses the estate's existing lag statistic, not a new one.
+
+**The cost:** aux_trend reads a value several days old, and gives up the M2 premium. That premium was the look-ahead.
+
+**Not recommended:**
+
+- O0 (M1: 0 of 10).
+- O1 (38% of sightings beyond one day, and it breaks correct readers).
+- O3 alone (no history).
