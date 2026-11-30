@@ -183,6 +183,14 @@ def audit(repo, live, *, run_on: str, anchor: Optional[Tuple[int, str]] = None) 
             day = (f"RED DAY: the attempt on {str(ev.get('commit'))[:12]} ({newest.get('t')}) FAILED — "
                    f"{len(nf)} uncarried failure(s){': ' + shown if shown else ''}; "
                    + " | ".join(str(x) for x in (ev.get("reasons") or [])[:3]))
+            # F74 / CL-958: every failing node gets an owner and a kind; an UNOWNED red is a finding every
+            # night it holds (it changes no outcome: the day is RED already)
+            try:
+                routed, unowned = route_day(repo, live, ev, [r for r in attempts if r.get("kind") == P.FAIL])
+                notes.append(routed)
+                findings.extend(unowned)
+            except Exception as exc:                    # noqa: BLE001 - a routing read never breaks the receipt
+                notes.append(f"ROUTED (CL-958): unreadable ({type(exc).__name__}: {exc})")
         else:
             reasons = " ".join(str(x) for x in ev.get("reasons") or [])
             if "nothing to promote" in reasons:
@@ -204,6 +212,38 @@ def audit(repo, live, *, run_on: str, anchor: Optional[Tuple[int, str]] = None) 
         notes.append(f"HEAD {hd[:12]} is {lag} commit(s) past {'live-ready' if tip else 'the anchor'} {base[:12]}")
     return {"findings": findings, "red_day": red, "day": day, "head": head, "notes": notes,
             "rows": len(rows), "posture": post["posture"], "tip": tip}
+
+
+def live_open_rows(repo, live) -> dict:
+    """{"CL-n": declaring cells} for the OPEN fault rows, read from the vault — on the LIVE tree only. A worktree,
+    an estate copy or a test's scratch repository reads none, so it never reads the live register."""
+    from adaptive_apex.governance import live_tree as LT
+    if not LT.is_live_tree(str(repo)):
+        return {}
+    from adaptive_apex.governance import red_routing as RR
+    from adaptive_apex.governance.id_registry import build_index
+    return RR.open_rows_from_index(build_index())
+
+
+#: The seam the receipt reads the open rows through (tests hand in their own).
+OPEN_ROWS = live_open_rows
+
+
+def route_day(repo, live, ev: dict, failed: List[dict]) -> Tuple[str, List[str]]:
+    """F74 / CL-958: (the ROUTED line, a finding per UNOWNED red) for a FAILED attempt's event `ev`.
+    `failed` is every FAIL row of the chain, oldest first (the node's age counts back from the newest)."""
+    from adaptive_apex.governance import red_routing as RR
+    rec = ev.get("record") or {}
+    nf = ev.get("new_failures") or []
+
+    def source_of(path: str) -> str:
+        try:
+            return (Path(repo) / path).read_text(encoding="utf-8", errors="replace")[:4000]
+        except OSError:
+            return ""
+    attempts = [(r.get("event") or {}).get("new_failures") or [] for r in reversed(failed)]
+    routes = RR.route(nf, rec, open_rows=OPEN_ROWS(repo, live), source_of=source_of, failed_attempts=attempts)
+    return RR.summary(routes)
 
 
 def reading_for(repo: str, live: Optional[str] = None, *, run_on: str,
