@@ -113643,3 +113643,58 @@ LEFTOVERS:
 - `KillSwitchMonitor` and `risk_switches.trip_operational` do not write through `scoped_switch`; the monitor has no production caller (carried from addendum 1366) — `LIMIT — monitor writes no scoped_path`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
+
+## Addendum 1455 — F265 / CL-1001 BUILT: a queued close whose cluster has open rows is skipped by the runner, each OPEN hand is read against its own closes and the cluster's open rows, and a draft batch names every cluster it leaves out (session A2, worktree wt-A2, 2026-11-30)
+
+Cluster F265-QUEUED-CLOSE-REOPEN-ROUTE, row CL-1001 (vault fc692209, door fe071ea5), handed by amos-assistant at Hussain's word to attack the root. Research: `research/R-CL1001-queued-close-reopen.md`.
+
+**The row (R4, with file and quote).**
+* `adaptive_apex/governance/close_queue.py` `tick` would *"start the oldest QUEUED ones up to `cap`"*: nothing re-read a queued close against the rows open now.
+* `adaptive_apex/governance/dispatcher.py` `pick_next` skipped every held cluster as `f"OPEN to {held[key]}"`, where `held` is every cluster whose last hand reads OPEN.
+* `write_batch` takes a hand-made cluster list, and no tool drafted one.
+
+So a row that joined a cluster with a queued close had three effects:
+* the close was certain to fail R;
+* the cluster was invisible to dispatch, while its owner read free (`hand_busy`);
+* the hand-drafted batch dropped it.
+
+**Measured** (derived from data, the live close queue, the board and the register, `research/measure_cl1001_stale_closes.py`):
+* at about 13:50Z, 16 of 99 active closes had open rows. The vault's 26 of 28 read rows CL-994 to CL-999, which were not then committed in this tree.
+* at 15:42Z, after Hussain's one-time cancel of the 26, 0 of 83.
+* the register read costs 5.8 s and 12.2 s on the live vault.
+
+**Built (967b1dfe).**
+* `close_queue.stale_rows` and `tick(open_of=...)`.
+  * A QUEUED close whose cluster has open rows is SKIPPED: not started, never canceled. A `staled` row names its rows the first time and whenever they change.
+  * When its rows are folded, an `unstaled` row is written and the close starts in its turn, at the tip (CL-673).
+  * A skipped close keeps no slot.
+  * An unread register is never stale.
+  * `Job.stale` is new. `STALE_CHECK_S = 1800` is chosen a priori, equal to `RERUN_CHECK_S`, and paces a re-read, not a verdict.
+* `tools/close_queue.py`: `stale_reader` / `_register_open`. The runner reads the register (both copies, `dispatcher.open_rows_now`) at most once per `STALE_CHECK_S`.
+* `dispatcher.held_reading` / `held_readings` read each OPEN hand against its own closes (`closes_of`, CL-668) AND the cluster's open rows. There are five states: REOPENED, CLOSING, IN_PROGRESS, CLOSE_OWED, UNREAD.
+  * `pick_next(held_why=...)` names a held cluster by that reading. It still hands nothing REOPENED, because `assignments.hand` refuses a second hand.
+* `dispatcher.propose_batch`, `proposal_lines`, `read_world(propose=True)`, and `tools/dispatch.py batch propose` (read-only).
+  * A DRAFT batch from the register and `waves_view`: BUILD, REOPENED and RESEARCH are available, and every exclusion carries its reason.
+  * Live after the cancels: 44 available (22 BUILD, 22 RESEARCH), 26 excluded, 169 finished.
+
+**What the mechanism does that the check does not require.** No check exists. The reading also separates a folded hand whose close is owed (CLOSE_OWED) from one in progress, which the bare OPEN could not. The draft names every exclusion, so a cluster left out of a batch is visible with its reason.
+
+**Not done, and why.** Cancelling a stale close and releasing its hand end another session's standing act. They stay acts by hand, as on 2026-11-30. The sources favour cancel and return the work to its owner (Zuul's default, GitHub's merge queue). The ledger's precedents (F160 -77 at line 99111, and Hussain's cancel of the 26) are one-time acts with his word. The skip is the one act that needs no authority. It is not the sources' choice, and the note says so.
+
+**Simulation:** none owed, since no verdict-deciding figure moves. Leg: `tests/test_cl1001_stale_close.py` (planted run).
+
+**Tests.**
+* `tests/test_cl1001_stale_close.py` (new) has 14 tests. On fe071ea5, 13 are RED (the seams are absent) and 1 twin is GREEN (the tick without a reading is unchanged). With the build, all 14 pass.
+* Focused set: the 42 test files that name the dispatcher or the close queue, `-n 6`, 782 collected, 781 passed, 1 failed. The failure is `tests/test_session_start_hook.py::test_what_it_cannot_read_is_named_in_one_line`, under parallel load only. That test and `tests/test_cl878_close_localisation_cost.py::test_plant_an_earlier_close_s_turn_is_tried_first_and_reproved` (an ERROR in an earlier `-x` run) both PASS run alone, on the build and on fe071ea5. The hook reaches none of the changed functions.
+* Blast: `artifacts/fix_blast/cl1001_2026-11-30.json` read 0 moved beyond noise, 0 appeared, 0 vanished. Both its runs exited rc=1 in about 3.5 s, so it measured little. Peers' commits since fe071ea5 are in the compared code too. It is recorded as weak evidence, not as proof that nothing moved.
+
+RULINGS: none yet. One is owed: **R-CL1001-1**, to Hussain through amos-assistant.
+1. Who may cancel a stale queued close: the runner, the assistant on the `staled` row, or only he, each time?
+2. Is a cancelled close's hand released to the pool or kept by its owner?
+3. Does the skip stand as the default meanwhile? As built, yes: PROVISIONAL.
+
+PROVISIONALS: the skip-not-cancel default, from research/R-CL1001-queued-close-reopen.md, "The open choice". Its break-test is pre-mortem 1: a close skipped forever on a row nobody folds stays named on the record and in the dispatcher's REOPENED words.
+LEFTOVERS:
+- R-CL1001-1, whose act ends a stale close and where its hand goes `CL-1001`
+
+FILES. `adaptive_apex/governance/close_queue.py`, `adaptive_apex/governance/dispatcher.py`, `tools/close_queue.py`, `tools/dispatch.py`, `tests/test_cl1001_stale_close.py` (new), `research/R-CL1001-queued-close-reopen.md` (new), `research/measure_cl1001_stale_closes.py` (new) (967b1dfe). `artifacts/fix_blast/cl1001_2026-11-30.json` (new). `MILESTONE_LEDGER.md` (this addendum).

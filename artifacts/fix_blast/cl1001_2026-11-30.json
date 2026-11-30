@@ -1,0 +1,48 @@
+{
+ "after_run": {
+  "rc": 1,
+  "seconds": 3.2,
+  "stderr_tail": "in main\n    apply_to_ladder(ladder, run_on, _fa_new, recalls)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\info\\AppData\\Local\\Temp\\fix_blast_2xja7327\\after\\adaptive_apex\\health\\false_alarms.py\", line 310, in apply_to_ladder\n    ladder.week_false_alarms = week_count(run_on, health_root)\n                               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\info\\AppData\\Local\\Temp\\fix_blast_2xja7327\\after\\adaptive_apex\\health\\false_alarms.py\", line 218, in week_count\n    end = _dt.date.fromisoformat(run_on[:10])\nValueError: Invalid isoformat string: '967b1dfe'\n"
+ },
+ "after_run_2": {
+  "rc": 1,
+  "seconds": 6.7,
+  "stderr_tail": "in main\n    apply_to_ladder(ladder, run_on, _fa_new, recalls)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\info\\AppData\\Local\\Temp\\fix_blast_2xja7327\\after\\adaptive_apex\\health\\false_alarms.py\", line 310, in apply_to_ladder\n    ladder.week_false_alarms = week_count(run_on, health_root)\n                               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\info\\AppData\\Local\\Temp\\fix_blast_2xja7327\\after\\adaptive_apex\\health\\false_alarms.py\", line 218, in week_count\n    end = _dt.date.fromisoformat(run_on[:10])\nValueError: Invalid isoformat string: '967b1dfe'\n"
+ },
+ "appeared": [],
+ "base": "fe071ea5",
+ "base_sha": "fe071ea5",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the working tree",
+ "before_run": {
+  "rc": 1,
+  "seconds": 3.8,
+  "stderr_tail": " main\n    apply_to_ladder(ladder, run_on, _fa_new, recalls)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\info\\AppData\\Local\\Temp\\fix_blast_2xja7327\\before\\adaptive_apex\\health\\false_alarms.py\", line 310, in apply_to_ladder\n    ladder.week_false_alarms = week_count(run_on, health_root)\n                               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\info\\AppData\\Local\\Temp\\fix_blast_2xja7327\\before\\adaptive_apex\\health\\false_alarms.py\", line 218, in week_count\n    end = _dt.date.fromisoformat(run_on[:10])\nValueError: Invalid isoformat string: '967b1dfe'\n"
+ },
+ "code_files_differing": [
+  "adaptive_apex/data_vendors/market_data.py",
+  "adaptive_apex/governance/close_queue.py",
+  "adaptive_apex/governance/dispatcher.py",
+  "adaptive_apex/governance/gate_report.py",
+  "adaptive_apex/governance/id_registry.py",
+  "adaptive_apex/health/benchmark.py",
+  "adaptive_apex/research/first_print.py",
+  "adaptive_apex/research/pit_replay.py",
+  "scripts/loop_background.py",
+  "scripts/mc_f10_cost_input.py",
+  "tests/test_cl1001_stale_close.py",
+  "tests/test_cl913_gate_plant_own_world.py",
+  "tests/test_cl972_first_print_leg.py",
+  "tests/test_one_register.py",
+  "tools/close_queue.py",
+  "tools/dispatch.py",
+  "tools/fold_clusters.py"
+ ],
+ "moved": {},
+ "noise": [],
+ "questions_after": 0,
+ "questions_before": 0,
+ "run_on": "967b1dfe",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}
