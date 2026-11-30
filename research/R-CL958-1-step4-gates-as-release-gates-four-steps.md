@@ -8,7 +8,7 @@ release would amend the selection ruled in ledger addendum 717 (ruling 1, *"Rele
 new test failures since the last release"*, the gate being "each changed module's simulation gate
 passing"), and only Hussain amends a ruled selection (S10).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -292,3 +292,156 @@ lack. The expectation is the gate's recorded OUTPUT, not its verdict word:
 - it FAILS when it reproduces anything else.
 
 That is the distinction step 1 found no option draws (1.4, last paragraph).
+
+## 3. Step 3 — the options refined from the sources, each broken again on our stores, and the recommendation
+
+### 3.1 What step 1 missed: an existing module (break-test item "an existing module it duplicates")
+
+`adaptive_apex/governance/accepted_reds.py` is already the estate's ONE list of *"the gates that
+are RED by ruling, and the clauses each ruling accepts"*. It was RULED as R-CL474-1 in ledger
+addendum 1010.
+
+**What it does.** Its docstring says:
+- *"A selected gate reads ACCEPTED only when: its verdict is RED ... and the clauses its output
+  reads RED are a non-empty SUBSET of the entry's accepted clauses. Otherwise it FAILS, naming each
+  clause outside the set."*
+- *"An entry is added only under a ruling that names its clauses. It is removed when its gate is
+  GREEN again"*.
+
+**Who reads it.** `release_gates.reading` reads it (line 537), and so does the hand-off close.
+
+**How it behaves, measured on `promotion_acts.jsonl`.**
+- All 6 entries were read ACCEPTED across the promotions that selected them:
+  - mc_cl410_series_clock 22;
+  - mc_size_by_evidence 22;
+  - mc_f59_regime_proposals 18;
+  - mc_cl245_weekly_cadence 13;
+  - mc_cl721_replay_gate 9;
+  - mc_f183_shadow_comparator 9.
+- No `accepted_refused` clause appears on the record.
+- One entry left by its own rule when its gate went GREEN (mc_cl415, 2026-10-29).
+
+So the route options (b), (c) and (d) would build already exists. It was ruled for exactly this,
+and it is fail-closed per clause. A new class mechanism beside it would duplicate it. **Step 1's
+options are restated against it.**
+
+### 3.2 The options, refined
+
+- **(a) As it stands.** Every selected red fails. CL-958's routing names the owner.
+- **(b) Row-state exemption.** Unchanged from 1.4.
+- **(c) A declared kind.** Unchanged from 1.4.
+- **(d) A pinned output.** This is S9's strict xfail and S3's blessed diff.
+  - The ruling records a digest of the result gate's whole output at its results commit.
+  - The release passes the gate while it reproduces that digest exactly, and fails on any other
+    output.
+- **(e) The existing route, one ruling per gate.** Each result gate enters `accepted_reds`
+  under its own ruling, which names its clauses. Each entry needs a reader for that gate's output.
+- **(e+) The existing route, under one class ruling.**
+  - A step-4 result gate becomes eligible for an entry when its row is RULED or CLOSED and its
+    results section recorded the RED clauses.
+  - Engineering then makes the entry: its clauses are exactly those the recorded results run read
+    RED, and its reader is fail-closed.
+  - The entry cites the row's ruling or closing addendum, and it carries the four-step note's
+    results commit.
+  - It leaves by the module's own rule when the gate turns GREEN.
+  - Blob-pin reds (class P) are never eligible. Neither is a gate on a row that is still OPEN.
+
+### 3.3 Each broken again on our stores
+
+**(a)**
+- Broken as in 1.4: 14 nodes have been permanently RED by design, with zero detection on the record.
+- The source arguing the other way (S8, *"the pipeline would be broken off"*) holds for checks of
+  the product's fitness. A NOT CONFIRMED hypothesis is not such a check.
+
+**(b), (c)**
+- Broken as in 1.4.
+- Both also duplicate 3.1. Each builds a second list of exempt reds that the hand-off close would
+  not read.
+
+**(d) The pinned output.**
+- **Measured: the outputs are stable enough to pin.** Four result gates were run twice each
+  through `release_gates._default_runner` at 0e2dbdb3. Their outputs were byte-identical on both
+  runs: mc_cl743_final_read, mc_cl946_verdict_first, mc_cl910_fresh_step4 and
+  mc_cl917_reused_symbols.
+- **It breaks on maintenance.** Any change of wording, column or rounding in a gate's print fails
+  the release, even where the result is unchanged. That is S3's *"manual blessing"* load, and the
+  re-blessing would have no owner.
+- **It is a new mechanism beside 3.1.** A second list of reds the release accepts is the duplication
+  that break-test item names.
+- **It holds where** it catches a change of value inside a clause. Clause subset (e) does not catch
+  that.
+
+**(e) One ruling per gate.**
+- It cannot be entered as it stands. Of the 12 class-R gates, only CL-917's R-CL917-1 and CL-697's
+  ruling (addendum 1243) are rulings at all. Neither names clauses.
+- CL-742, CL-762 and CL-767 closed with "no" in their ruling cell, so there is no ruling to cite.
+- Each gate would therefore cost Hussain one ruling, with no new information in any of them: the
+  four-step results already recorded what the RED is.
+- **It holds where** it is fully inside the ruled route. The precedent is mc_cl721_replay_gate's
+  entry, added by this session as a provisional under an existing ruling (addendum 1222).
+
+**(e+) One class ruling.**
+
+*Which of the 14 it would admit today* (cells read 2026-11-30):
+
+| Admitted | Why |
+|---|---|
+| cl742_disk_watch_redo, cl762_delay_sweep, cl767, cl743_final_read | their rows are FIXED or CLOSED |
+| cl917 x2 | R-CL917-1 RATIFIED |
+| cl697_fold_refit | CL-697 RULED |
+
+| Stays failing | Why |
+|---|---|
+| cl910 x2 | R-CL99-1..5 not ruled |
+| cl946_verdict_first | CL-946 OPEN |
+| cl955_turnover_basis | CL-955 OPEN |
+| s13_neff | its row is not read (it names a register item, not a CL row) |
+| cl762_redo, f14_lookahead_latency | class P, never eligible |
+
+So it admits 7 of the 14. The 7 that stay are each owned or routed: the 4 by their OPEN rows, and
+the 2 P and s13_neff to their owners.
+
+*Cost:* one reader per output shape. The 7 print 5 shapes:
+- "VERDICT: NOT CONFIRMED ... H1 True H1b False" (cl767);
+- JSON ending "FAIL" (cl917 x2);
+- "VERDICT (a) RED: ..." (cl742);
+- "VERDICT RED" with an invariant table (cl762_delay_sweep);
+- "RED: rule 1: ..." (cl743);
+- a JSON verdict (cl697_fold_refit).
+
+The 6 existing readers took one each.
+
+*Broken where:*
+- **Clause subset does not catch a change of value inside an accepted clause** (3.3 (d)). Whether
+  that happens to a result gate's clauses under a real regression is UNMEASURED (R4 (c)). Step 4
+  measures it.
+- **The rot the sources warn of** (S1, S7) is bounded by the module's own rules, not by a new
+  number:
+  - an entry leaves on GREEN;
+  - a clause outside the set fails;
+  - the close names a STALE entry.
+- **No count or time cap is proposed.** S1's 8 tests and one week are his examples and are not
+  calibrated, so a cap would be a new number in a decision path.
+
+*Re-opens:* nothing ruled. It extends who may add an entry, from "a ruling that names its clauses"
+to "a class ruling plus the recorded results". **That extension is the ask.**
+
+### 3.4 The recommendation
+
+**(e+)**, asked as one class ruling R-CL958-1.
+
+The reason: it uses the route Hussain already ruled for reds that are RED by ruling (3.1), and it
+admits only gates whose rows are settled. Every other red keeps failing and keeps its owner. It
+costs one ruling where (e) costs one ruling per gate, and the per-gate rulings would add nothing
+the four-step results did not already record.
+
+**What would overturn it.** (e+)'s one measured weakness is that it cannot see a change of value
+inside an accepted clause. If step 4's simulation shows that a planted regression in the code under
+a result gate is missed by clause subset and caught by (d)'s digest on a material share of
+plants, the recommendation becomes (e+) with (d)'s digest as a second, stricter condition on each
+entry. The materiality bar is pre-registered in step 4a.
+
+**What it does not do.**
+- It changes no verdict of the 4 OPEN-row gates or the 2 P gates.
+- Q2, the 9 never-GREEN timeouts, is separate.
+- Nothing is built before the ruling (S10). The 7 stay red in the promotion until he rules.
