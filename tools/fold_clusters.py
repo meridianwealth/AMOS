@@ -784,7 +784,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105", "876", "945", "968", "971"),
+        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105", "876", "945", "968", "971", "999"),
         founded_on=("132",),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
@@ -2621,6 +2621,15 @@ CLUSTERS = (
         files=("adaptive_apex/governance/coordinator_figure_check.py", "tools/hooks/coordinator_figure_check.py"),
         tier=3,
         note="pooled by amos-assistant on 2026-11-30, kept out of F149 so A10's provisional F149 builds stay claimable (CL-875 -> F218 precedent); logged by A10 through the door, vault row 874ce50c; the keep-or-drop is with Hussain; key F263 because F261 and F262 are unlogged drafts (A15's privileged-temp-entry, A1's stage re-score); placeholder owner amos-assistant",
+    ),
+    Cluster(
+        key="F265-QUEUED-CLOSE-REOPEN-ROUTE",
+        mechanism="a cluster reopened after its close was queued stays assigned and queued, so dispatch never sees it and the stale close runs to a certain failure",
+        rows=("1001",),
+        founded_on=("1001",),
+        files=("adaptive_apex/governance/dispatcher.py", "adaptive_apex/governance/close_queue.py", "adaptive_apex/governance/assignments.py"),
+        tier=1,
+        note="logged by amos-assistant on 2026-11-30 at Hussain's word: attack the root, not the instance DECLINED PROPOSALS at intake — F140-CLOSE-COST: F140 measures what a close costs in gate time; this fault is about which clusters reach dispatch, not close cost; F149-AGENT-ROLE-REGISTRY: F149 is the agent role registry; it shares files by accident, not this mechanism; F160-LIVE-DISPATCHER: F160 built the dispatcher and its own close is queued (-269); joining would reproduce this very fault on it.",
     ),
 )
 

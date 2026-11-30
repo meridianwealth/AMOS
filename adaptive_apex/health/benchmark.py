@@ -2657,10 +2657,15 @@ FAULT_CLASS: Dict[str, str] = {
     # the figure-check week's record was written and never read for its
     # keep-or-drop
     "CL-989": "K07",
+    # a history walk materialises every version before the first match
+    "CL-999": "K00:design",
     # the hand-off verifier stops a LEFTOVERS block at FILES: only, so the
     # drill's FILES. seam glues onto the last bullet and hides its tag (F243,
     # found at its close)
     "CL-1000": "K05",
+    # assignment state read as work state; a queued close never re-read
+    # against later rows
+    "CL-1001": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
