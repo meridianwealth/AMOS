@@ -552,3 +552,31 @@ above and the seeds.
 
 **Overturn of the step-3 recommendation:** the decision rule above, read once on all three seeds.
 Nothing is re-run to move it.
+
+*Dated correction to 4a, 2026-11-30 (session A6). Written BEFORE the gate script's commit and
+before any counted run. The only runs so far were smoke runs of the uncommitted script, with
+`--n` of 0 to 2 on two to three gates; none of them is a result.* Three things move, each found by
+those smoke runs:
+1. **The world is the release's own export.**
+   - A bare `git archive` is under no release and no git tree, so
+     `governance/live_root.root_of` raises LookupError. mc_cl946's baseline crashed on it.
+   - The world is now built by `governance/release.export`, the function the promotion's release
+     is built with. It carries RELEASE.json, uses `junctions=()` (no link onto any store, S16/S17),
+     and is linked to an empty scratch folder.
+2. **mc_cl946_verdict_first is dropped from the gates under test.**
+   - Its own docstring: *"TRACE (fixed, derived from data): every `submitted` row of the live
+     record"*.
+   - In a world with no stores it crashes (StatisticsError). Reaching the live record would need a
+     junction onto the live stores, which S16/S17 rule out.
+   - So four gates are under test: mc_cl743_final_read, mc_cl910_fresh_step4,
+     mc_cl917_reused_symbols and mc_cl767. That is 4 × 20 × 3 = 240 mutant runs. The decision
+     rule and both bars are unchanged.
+3. **The reader and P1 for an output with no printed boolean.**
+   - mc_cl743_final_read prints its clauses as a list (*"RED: rule 1: a read is honest for
+     build_method P-O3, ..."*) and an arrow word (*"-> holds"*), with no True or False. The generic
+     reader read only its verdict word, so P1 could not be built.
+   - The reader now also reads each listed item of a `rule N: ... for a, b, c` line as a clause,
+     and each `... -> word` as a clause.
+   - P1, for an output with no printed boolean, drops one listed item instead of flipping a
+     boolean.
+   - On all four outputs, P1 and P2 read as required and the twin is quiet.
