@@ -139,3 +139,26 @@ tree and the live tree, 2026-11-30.
 
 **Where step 1 again leaves it:** (K) now, (F) as the measurement that supersedes the interim, and (C+S) so the next
 vendor move is dated and named instead of silent. (A), (B), (D) and (E) stay broken as in step 1.
+
+## 4. Step 3 — the recommendation, stated before any pre-registration (2026-11-30)
+
+**Recommend K + F + C+S, in that order. Each part is for Hussain to rule, one by one.**
+
+1. **(K) Keep ATEYY 56.00 and AIQUY 14.91 as registered.** No restatement. Basis: Croushore and Stark (A), a
+   figure is the fact of its vintage. ATEYY's figure is the conservative direction. AIQUY's under-charge is 0.47
+   bps of spread (derived from data, section 1.1).
+2. **(F) Hussain authorises one regular-session quote-sampling day for ATEYY.US and AIQUY.US**, CL-286's route.
+   On a result that meets `MIN_QUOTE_SAMPLES`, each name gets a v2 at the p90 statistic, as AMD and CHRW did. A
+   name that falls short stays on (K) and says so. This is his act (an authorised venue read), and it moves a cost
+   figure, so it is his ruling.
+3. **(C+S) Engineering builds the vintage pin, and I5 reads a moved vintage as STATE**, never PASS and never
+   FAIL, in CL-424's ruled vocabulary. It is built as its own act after his ruling, because it changes what the
+   check reports. For v1, which has no pin, the leg reads STATE on the recorded same-commit discordance
+   (c1991be5) until (F) supersedes it, or until he rules v1's legs retired.
+
+**The second discrepancy goes with the ask, not into a build:** the registry carries AIQUY's spread as 14.91 while
+the gate expects FLOOR_OR_CONSTANT. Which owner is right is asked, not assumed (R4 a).
+
+**What would change this recommendation:** an (F) result far from both Roll figures would show the interim rule is
+not a usable bound for thin ADRs, which is a wider question for the creation loop. A pin showing the cache moving
+again within weeks would argue that vendor intraday history should never be a calibration source.
