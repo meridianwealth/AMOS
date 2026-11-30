@@ -113804,3 +113804,30 @@ The known gap was disclosed: B counted non-GREEN, not FAILING, so 206 of 1,493 p
 RULINGS: CL-946 cycle 4, ruled by Hussain 2026-11-30 ("yes"): no batch close is adopted, the per-cluster close is unchanged, and CL-946 stays OPEN with its lever on the standing reds (K1 CL-990 under F118 / A7; K2 the default-budget timeouts under F74 / A6). Nothing is built. R-CL1001-1 is not decided by this answer.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Evidence: research/R-CL946-close-queue-backlog.md sections 25 to 29 (commits 35a807f3, f12946d0, 592eab92, a0211088, 5d30b8a8, 99bf0577). Tests: none run (a ruling record).
+
+## Addendum 1460 — F234 / CL-837 RE-HANDED after its stale close was cancelled: nothing rebuilt, A12's build of addendum 1387 re-verified at HEAD, the ratification's owed measurement E1 taken (no live-state node flipped in 548 run pairs, phi below 0.0055 at 95%), and the cluster re-submitted for close (session A1, worktree wt-A1, 2026-11-30)
+
+**The hand.** F234-LIVE-LANE-UNCHECKED#2, row CL-837, dispatched to A1 on 2026-11-30 from batch B-2026-11-30 (Hussain, 2026-11-30: "approved"), at A1's F199 close submit. Why it came back: A12's close F234-20261120T131512Z-324 sat queued from 2026-11-20 and was cancelled by amos-assistant at 2026-11-30T15:13:44Z, *"stale: rows reopened after submit; cancel approved by Hussain 2026-11-30 (batch B-2026-11-30, \"approved\")"* (the close queue's `canceled` event for that id). The build is A12's: 3e4ef7b5 and f4d88ee7 (addendum 1387).
+
+**What was checked, and how (no code changed).**
+- The row: vault `05-build/open-items.md` carries CL-837's Status cell as *"~~OPEN~~ FIXED 2026-11-20 (session A12, worktree wt-A12, cluster F234-LIVE-LANE-UNCHECKED; build 3e4ef7b5, ledger addendum 1387)"*, and its ruling cell carries the ratification. The fold note `adaptive_apex/governance/fold_notes/F234-LIVE-LANE-UNCHECKED.json` carries `"837": "DONE"`.
+- The ruling: R-CL837-1 option B is RATIFIED, ledger note 618e2c53 (*"CL-837 RATIFIED by Hussain, "yes": R-CL837-1 option B as built"*). By R2 it is not re-asked.
+- The code: `git log 3e4ef7b5..HEAD` over `adaptive_apex/governance/live_lane_check.py`, `adaptive_apex/governance/sealed_suite.py`, `tools/suite_time.py` and `tests/test_cl837_live_lane_check.py` lists no commit. The build stands unchanged.
+- The plants: `tests/test_cl837_live_lane_check.py`, 27 collected, 27 passed at 130e9f06 and again at 14aef885 after the sync (A12's 27/27); the four files are unchanged since 3e4ef7b5 at 14aef885 too.
+- `tools/handoff_check.py F234-LIVE-LANE-UNCHECKED --no-tests` before this addendum: R (every row folded) ok, B (board DONE) ok; A, L and H owed, which this addendum and the hand-off supply; T is the close's.
+
+**E1, the owed measurement, taken** (`research/R-CL837-E1-flake-rate.md`, derived from data, `research/measure_cl837_e1_flake.py`, raw `research/measure_cl837_e1_flake.json`). The ratification carried *"the run-to-run flake rate E1 is owed"*. The whole sealed live lane (67 files, 137 declared nodes, 186 collected outcomes) was run five times back to back at 130e9f06, read-only, on 2026-11-30 between about 17:10Z and 17:47Z.
+- Result: every run RAN with 186 passed. 0 moves in 548 consecutive declared-node pairs. phi is 0.0 at the point, under 3/548 = 0.0055 at 95% (rule of three, Hanley & Lippman-Hand 1983, grade A).
+- Limit: the bound does not exclude phi = 0.001, the grid point where the step-4 gate found K3 failing for B and G. So the label stays a HINT, as ratified; nothing changes. Excluding 0.001 needs about 22 more runs (about 2.4 hours), chosen a priori from the same rule. That is not run, because no decision waits on the label (K4).
+- Limit: with no red in the window it measures green-to-red flips only.
+
+RULINGS: none yet; none taken and none asked. R-CL837-1 is RATIFIED (618e2c53).
+
+LEFTOVERS:
+- the close's check T still records the live-state tests of its closure as not run (F155 / CL-648), so a builder who skips the focused run is first read by the nightly promotion's live lane (carried from addendum 1387) — `LIMIT — the close's design since CL-648 and the routing is amos-assistant's`
+- no tool checks that a hand-off's SUITE line carries the live lane count when its set holds a live-state node (carried from addendum 1387) — `LIMIT — the same standing as the focused count, which no tool checks either`
+- how often a red is labelled this change's when a moving store caused it is unmeasured (carried from addendum 1387) — `LIMIT — grade E and worth pre-registering only if a label is ever used to decide anything`
+- E1 is bounded at phi under 0.0055 and does not reach the 0.001 grid point; the label stays a hint — `LIMIT — about 22 more runs would decide it and no decision waits on it`
+- a manifest change selecting the nodes it declares would close the f132 case the focused set misses; R-CL837-1's step 3 named it as needing its own four steps — `LIMIT — named in the ratified note and not an option of it`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). `research/R-CL837-E1-flake-rate.md`, `research/measure_cl837_e1_flake.py` and `research/measure_cl837_e1_flake.json` (new). No code, test or vault file.
