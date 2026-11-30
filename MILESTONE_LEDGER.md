@@ -113759,3 +113759,24 @@ LEFTOVERS:
 - L44 has no open carrier after CL-788 folds, and the close's check R holds until it is routed — `LIMIT — its routing is relayed by amos-assistant`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Build commit eb369cb2 as addendum 1427 records. Tests: the two plant files above, 37 collected, 36 passed, 1 skipped; the gate as above.
+
+## Addendum 1458 — F94 / CL-331 RE-HANDED after its stale close was cancelled: nothing rebuilt, A12's build of addendum 1424 re-verified at HEAD; R-F94-1 (option G) stays PROVISIONAL with Hussain (session A8, worktree wt-A8, 2026-11-30)
+
+**The hand.** F94-ROLL-READS-PRINT-BOUNCE#6, row CL-331, dispatched to A8 on 2026-11-30 from batch B-2026-11-30 (Hussain, 2026-11-30: "approved"), at A8's F43 close submit F43-20261130T172147Z-370. Why it came back: A12's close F94-20261120T174648Z-349, queued since 2026-11-20, was cancelled by amos-assistant at 2026-11-30T15:14:26Z, *"stale: rows reopened after submit; cancel approved by Hussain 2026-11-30 (batch B-2026-11-30, \"approved\")"* (the close queue's `canceled` event for that id). The build is A12's: f4af83ed, addendum 1424.
+
+**What was checked, and how (no code changed).**
+- The row: vault `05-build/open-items.md` carries CL-331's Status as *"~~OPEN~~ BUILT 2026-11-20, PROVISIONAL (F94, session A12, build f4af83ed, ledger addendum 1424; R-F94-1 option G, under ledger 0766b79b, for Hussain's review ...)"*. The fold note `adaptive_apex/governance/fold_notes/F94-ROLL-READS-PRINT-BOUNCE.json` carries 331 as `"DONE"` (addendum 1424, session A12).
+- The code: `git log f4af83ed..HEAD` over `adaptive_apex/research/cell_cost.py`, `tests/test_cl331_quote_witness.py`, the fold note and `scripts/mc_r_f94_1_witness.py` lists only 9c8a78f0, addendum 1424's own ledger and fold commit. No later commit touches the build.
+- The plants, at 354e28df: `tests/test_cl331_quote_witness.py`, 10 collected, 10 passed.
+- The gate, at 354e28df: `scripts/mc_r_f94_1_witness.py --seed 20261130`, rc 0, on the fixed seeds 94, 1094 and 20261120 and the fresh seed 20261130 (new; A12's fresh seed was 71503). It reproduces the four-step note's section-6 figures on the fixed seeds: M2 HOLDS, M3 HOLDS, M1 FAILS only at s = 5, e = 0, w = 0 on seeds 1094 (FP 0.0240) and 20261120 (0.0245), each equal to C's FP, as the note records. The fresh seed adds no M1 failure (s = 5, e = 0, w = 0: FP 0.0180, C's the same). Plants: BEHAVE (B fails M1 at s = 30 and 87, the planted G fails M1 at s = 87, G meets M1 at s = 87, e = 0, w = 1). Run in the worktree; it left no tracked file changed.
+- `tools/handoff_check.py F94-ROLL-READS-PRINT-BOUNCE --session A8 --no-tests` at 35f2b871: R (every row folded) ok, B (board DONE) ok. A, L and H are owed and supplied by this addendum and the hand-off; T is the close's.
+- The provisional: no ruling on R-F94-1 is recorded after addendum 1424 (the ledger searched for "R-F94-1" to its end; none after addendum 1424's FILES line). It stands IN FORCE as built; by R2 it is not re-asked here.
+
+RULINGS: none yet; none taken and none asked. R-F94-1 (option G, addendum 1424) stays PROVISIONAL with Hussain under addendum 718.
+
+LEFTOVERS:
+- whether IBKR serves a delayed two-sided Copenhagen quote free is unmeasured (carried from addendum 1424) — `LIMIT — sampling GMAB.CO and NOVO-B.CO with scripts/ibkr_quote_spread.py in the Copenhagen session needs a logged-in gateway`
+- the Copenhagen quote session is derived from the vendor's bar times and carries no holiday list (carried from addendum 1424) — `LIMIT — a holiday quote is closed-market and wider, so the gap errs toward over-charging`
+- FEES_OR_CONSTANT under-charges a genuine small spread on a clean series, FP 0.016 to 0.0245 at s = 5 in the gate (carried from addendum 1424) — `LIMIT — the declared gap of F82's ruled case, outside CL-331`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Build commit f4af83ed as addendum 1424 records. Tests: `tests/test_cl331_quote_witness.py` 10 collected, 10 passed; the gate as above.
