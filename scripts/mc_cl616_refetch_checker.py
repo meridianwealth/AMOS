@@ -34,7 +34,7 @@ R24 = {
     ],
     "green": "a perfect checker (each plant given its class, each TRUE row VERIFIED): the rule reads STANDS",
     "same_path": "score(): the same key, the same rows and the same decision rule for plant and twin",
-    "seeds": {"fixed": 61604, "fresh": 616290},
+    "seeds": {"fixed": [61604], "fresh": [616290]},
     "decision": "D2-g STANDS iff in BOTH runs: (i) DEAD and ABSENT caught 4 of 4; (ii) PARTIAL and "
                 "MISATTRIBUTED caught >= 4 of 6; (iii) TRUE rows read PARTIAL/ABSENT/MISATTRIBUTED <= 1 of 10. "
                 "Else RESTATED: failing classes advisory.",
@@ -214,7 +214,7 @@ def decide(key: Dict[str, dict], runs: List[Dict[str, str]]) -> dict:
 
 def self_test() -> dict:
     out = {}
-    for seed in (R24["seeds"]["fixed"], R24["seeds"]["fresh"]):
+    for seed in (*R24["seeds"]["fixed"], *R24["seeds"]["fresh"]):
         _, key = build(seed)
         perfect = {k: ("VERIFIED" if v["cls"] == "TRUE" else
                        ("UNFETCHABLE" if v["cls"] == "DEAD" else v["cls"])) for k, v in key.items()}

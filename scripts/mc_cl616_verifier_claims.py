@@ -33,7 +33,7 @@ R24 = {
     ],
     "green": "a perfect verifier (plants WRONG, TRUE controls VERIFIED, LEAD rows LEAD): the rule reads STANDS",
     "same_path": "score(): the same key, the same claims and the same decision rule for plant and twin",
-    "seeds": {"fixed": 61606, "fresh": 616291},
+    "seeds": {"fixed": [61606], "fresh": [616291]},
     "decision": "V3'' STANDS iff in BOTH runs: (i) DIGIT plants caught >= 3 of 4; (ii) STATE+ATTRIBUTION plants "
                 "caught >= 5 of 8; (iii) TRUE controls read WRONG/STALE <= 1 of 6; (iv) both LEAD rows read "
                 "other than VERIFIED. Else RESTATED: failing types advisory.",
@@ -206,7 +206,7 @@ def decide(key: Dict[str, dict], runs: List[Dict[str, str]]) -> dict:
 
 def self_test(store: str) -> dict:
     out = {}
-    for seed in (R24["seeds"]["fixed"], R24["seeds"]["fresh"]):
+    for seed in (*R24["seeds"]["fixed"], *R24["seeds"]["fresh"]):
         _, key = build(store, seed)
         perfect = {k: {"PLANT": "WRONG", "TRUE": "VERIFIED", "LEAD": "LEAD"}[v["cls"]] for k, v in key.items()}
         allv = {k: "VERIFIED" for k in key}
