@@ -1553,6 +1553,85 @@ cluster." Then a hybrid, "e.g. a weekly G with per-cluster R/B/T". Research only
 - **Not decided here.** Whether a nightly or weekly width, with bisection, holds few enough innocent clusters is not
   in the record or in the sources. It is the question for the gate (step 4).
 
+## 27. Step 3 (cycle 4) — the options refined, and the recommendation
+
+**Four-step: step 3 of 4 (cycle 4).**
+- **Built on:** step 1 part K (section 25) and step 2 (section 26).
+- **The gap (R3):** the system has a full G at one pinned commit every night (the promotion) and a culprit search
+  that scales by bisection (red_cause, for tests). Closes use neither.
+- **What it does in their absence:** each close pins its own head and re-runs its selected gates. Gate reds are
+  attributed by linear pairs. Per-cluster G was 213 to 510 gate-hours a week, and the queue is about 40 days behind.
+
+**One refinement, read on the code before the options.** The hybrid's "per-cluster R/B" already exists at submit.
+- `tools/close_queue.py` (line 22): "`submit` runs the cheap checks now and refuses if they already fail". Line 537
+  calls `HC.verify(... run_tests=False, run_gates=False, static_tests=True)`.
+- Section 25 (d)'s stale R/B failures happened after a median 5.2 days in the queue, when the hand had moved.
+- **So the fix for (d) is a short wait to the verdict, not moving R/B.** At the verdict the cheap checks are read
+  again, in minutes.
+
+| Option | What it is | Carries | Ruling questions |
+|---|---|---|---|
+| **W0** | today: a close per cluster at its own head | 213 to 510 gate-h a week; backlog about 40 days | none |
+| **W3n** (the hybrid, nightly) | the cluster is enrolled at submit (cheap checks, as today). Its verdict is read at the first promotion night whose commit holds its fold: R/B/A/L/H re-read; T run per cluster at that commit (median 0.68 h); G read from that night's record against the base night before the cluster's first commit. A gate GREEN at base and non-GREEN at the verdict night is bisected, flake-aware (head probed first, located pair re-run), over the nights' commits that select it. Out each night: the CLOSED list and the red list with culprits or UNKNOWN | 0 to 23 gate-h of bisection a night; the night's record read, not re-run | 990 (bisection in place of pairs); head non-GREEN read from the record at the same commit and day; the verdict waits for the night |
+| **W3w** (the hybrid, weekly: Hussain's cadence) | the same, read once a week at the week's last promotion night | 4 to 72 gate-h of bisection a week | the same three, and a 7-day wait |
+| **W1** (one verdict for the week) | — | — | **dropped in section 25**: 0 of 24 promotions passed, so one verdict fails every week |
+
+**Each option broken (step 14's checklist):**
+- **W3n and W3w alike.**
+  - **An existing module it duplicates:** none, if it READS the promotion's record. It reuses `promotion.py`'s run,
+    `gate_verdicts`' record and `red_cause`'s bisection with its FACF guards. What is new is a gate leg for the
+    bisection, and the enrolment and the read.
+  - **A settled ruling it re-opens:**
+    - 990's linear pairs. At a night's width they cost up to 1,748 gate-hours a week, so they cannot stay.
+    - The head-side read of a non-GREEN (it extends R-CL592-2 from base to head). Without it, about 130
+      non-GREEN gates re-run at every verdict, most of them TIMEOUTs.
+    - **Both are asked, not assumed.**
+  - **1116** holds: the promotion runs every gate in its tree.
+  - **1113** holds for GREENs. Cycle 3's two live-state or load-dependent gates (section 24) are read as they are
+    today: a gate that declares live state is never read from the record, so it runs at the verdict.
+  - **773 / CL-572** holds: the owner's submit is still the act, and the verdict is read later. It is the same shape
+    as today's queue, only shorter.
+  - **Reused holdout and hindsight labels:** the gate replays 11-09..29, which every figure in section 25 also read.
+    There is no clean hold-out, and the replay is read as a bound, not a forecast. A trial in shadow is the honest
+    next measure.
+  - **Small N:** 3 weeks, about 200 clusters, 17 promotion nights. Per-week figures are reported, not only pooled.
+  - **Uncounted trials:** this is cycle 4 of CL-946. Cycles 1 to 3 each failed their pre-registered rule (A, trial E,
+    H), and each is on record.
+  - **Cost differences:** bisection costs gate-hours that compete with the promotion's 44 a night in a 96-a-night
+    pool. That is counted in the gate.
+- **W3w against W3n.**
+  - **Latency:** up to 7 days against 1 night. SafeRevert: acting on a culprit "is critically dependent on its
+    latency" (section 3).
+  - **Width:** a median 28 to 53 clusters per new red at a week's width, against 0 to 74 per night but mostly fewer.
+    Zuul's lesson is to narrow the window when failures are frequent.
+  - **What W3w could gain:** a cluster whose own red is fixed within the week by a later commit reads clean at the
+    week's end. The gate measures whether that happens enough to matter (its clause on W3w).
+- **The unmeasurable part, named:** a gate bisection has never run here, so its UNKNOWN rate is not on the record.
+  - The test causes' 44% UNKNOWN is the nearest reading, of a different kind.
+  - The gate therefore reports a **G-clean share**: clusters with nothing to attribute, whose verdict needs no
+    bisection at all.
+  - The adoption clause rests on that share, not on a guessed bisection accuracy.
+
+**RECOMMENDATION.**
+1. **W3n, the nightly hybrid,** subject to the gate's pre-registered rule (section 28).
+   - It is Hussain's idea at a nightly width: a batch read from one pinned commit, a list of what closed, and the
+     reds troubleshot with their culprits.
+   - Its cost is the same order as the weekly form's.
+   - It has a seventh of the wait and narrower windows.
+2. **W3w** only if the gate shows its clean share materially higher than W3n's (the clause is in section 28).
+3. **If the gate passes, the ask is PROVISIONAL R-CL946-4,** with three parts for Hussain:
+   - (i) 990: gates new between two promotion nights are attributed by flake-aware bisection over the nights'
+     commits, not by pairs per fold commit;
+   - (ii) a promotion's non-GREEN is read at the head, at the same commit on the same day;
+   - (iii) the build starts in SHADOW beside today's closes for two weeks, writing its list without closing
+     anything, so that the gate bisection's UNKNOWN rate is measured before any verdict depends on it.
+4. **If the gate fails, no ask.** The figures are recorded.
+
+**What the recommendation does not claim:**
+- The gate's figures are bounds from a replay of 3 weeks, not a measured saving.
+- The bisection's accuracy on gates is unknown until the shadow runs.
+- The promotion's own 44 gate-hours a night are untouched (1079).
+
 ## Sources
 
 | Grade | Source | Used for |
