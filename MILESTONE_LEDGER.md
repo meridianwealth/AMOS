@@ -113856,3 +113856,23 @@ FILES. `MILESTONE_LEDGER.md` (this addendum). `research/R-CL837-E1-flake-rate.md
 RULINGS: none owed. Every row's Needs-a-ruling cell reads `no`. One policy is carried from claims to commits (CL-985, under CL-701 and CL-930), and the note's Classification states it for the assistant to weigh.
 
 FILES. `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/fold_claims.py`, `tools/assignments.py`, `scripts/backfill_external_discoveries.py`, `scripts/rescore_fault_log.py`, `tests/test_cl1000_files_seam.py`, `tests/test_cl982_misshaped_open_rows.py`, `tests/test_cl983_backfill_split_row.py`, `tests/test_cl985_reserved_commit.py`, `tests/test_cl908_report_form.py`, `research/R-CL1000-close-verifier-five-rows.md` (c499d622). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1462 — F10 / CL-1005 BUILT: the knowledge-and-bounds gate names a missing series instead of crashing, and the release lane's RED is routed to CL-1006 (session A3, worktree wt-A3; 2026-11-30)
+
+**The gap (R3).** `scripts/mc_f10_cost_knowledge_and_bounds.py` `inv_calibration` read `d.case`, and `inv_floor` read `d.share_price`, before any `d is not None` guard. Where a registered US name's 15-minute series cannot be read, `cell_cost.derive_us_equity` returns None and the run died with "'NoneType' object has no attribute 'case'". The row said this crash was also the release lane's verdict.
+
+**The routing corrects that (R4, clause a: a contradiction between owners is the finding).** The four series are declared live state for this gate (`scripts/gate_state_manifest.json`, CL-424, RULED in addendum 951), and the release lane carries them. The promotion log of 2026-11-30 reads *"declared gate state carried: 14; absent from live: none"*, and the gate reads *"RED rc 1 in 51.7 s"*. A6's live-tree run was RED on I5 only. So the release RED is CL-1006's calibration miss, and the crash belongs to a worktree or any copy without a series. Recorded in `research/R-CL1005-1006-f10-knowledge-gate.md` (7cd9cf6a, then 6b06b4d3).
+
+**What was built (6b06b4d3).** A name with no readable series reads `UNMEASURED (no readable 15-minute series, data/cache/<SYM>_15m.csv)`, `ok` False, in `inv_calibration` (v1 and v2) and in `inv_floor`. It never raises an AttributeError and never holds. No criterion moves, and the CL-424 manifest is untouched. What the mechanism does that the check does not require: every other invariant in the same run keeps its reading, where before the traceback took them all.
+
+**Measured.** Derived from data, the promotion log of 2026-11-30 and the gate's verdict rows (RED at release_gate on 2026-11-28, -29 and -30). The v1 bytes under ATEYY's registered 56.00 are in no commit, in no evidence snapshot and in no fingerprint record. In wt-A3, which has no series, the gate now reads "RED: 6 of 10 invariants hold", with each missing file named; before, it crashed.
+
+**Proof.** New `tests/test_cl1005_knowledge_gate_absent_series.py`: 3 collected. Two plants were RED on 7cd9cf6a (the two logged AttributeErrors) and the twin was GREEN; 3 passed after. Focused (`tools/suite_time.py focused --run`, 2 files): 38 collected, 38 passed.
+
+**CL-1006 is PARKED for the sitting (FIX_DRILL step 6).** Every way to make I5 green moves a cost figure creation charges (restating ATEYY and AIQUY v1) or the check itself (R3: never in the act of a build). Its four steps begin at section 1 of the note, and the ask will be R-CL1006-1 through amos-assistant. F10's close waits on it.
+
+RULINGS: none yet. CL-1005 needs none (eng). CL-1006 will carry R-CL1006-1 after its four steps.
+
+LEFTOVERS: CL-1006 the calibration miss is the release lane's RED for this gate — `RULING — R-CL1006-1, its four steps under way in research/R-CL1005-1006-f10-knowledge-gate.md`
+
+FILES. `scripts/mc_f10_cost_knowledge_and_bounds.py` (`_unmeasured`, `inv_calibration`, `inv_floor`), `tests/test_cl1005_knowledge_gate_absent_series.py` (new), `research/R-CL1005-1006-f10-knowledge-gate.md` (new), at 7cd9cf6a and 6b06b4d3.
