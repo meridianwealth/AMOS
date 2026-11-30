@@ -161,7 +161,7 @@ Fetched 2026-11-30 by a research leg. Grades follow addendum 411. Each source is
 - S5's model is a real-time PERIOD per value, starting at its release. That is O3's shape, not O2's.
 - ALFRED holds release dates because the publisher states them. Our vendors state none (S1, S3), so a declared lag would be a number we chose.
 - S7 is the counter-position: vintage matters *"for some forecasting issues but not for others"*.
-  - It is abstract-only and cannot decide anything here.
+  - It is abstract-only and NOT USED: it cannot decide anything here.
   - M2 measures that for aux_trend it does matter: every N loses return when the look-ahead is removed.
 
 ### 2.3 At O3's break (no stamps before the first stamped fetch)

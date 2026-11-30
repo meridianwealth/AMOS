@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL856-aux-availability-four-steps.md",
+ "rows": [
+  {
+   "key": "0cb37a69878f9af6",
+   "url": "https://www.blockchain.com/explorer/charts/hash-rate",
+   "verdict": "SUMMARY-ONLY",
+   "why": "both quotes seen only via extractor output",
+   "run": "a3f28365-9369-4327-8368-944ab60ba723"
+  },
+  {
+   "key": "218207839e9ea7a7",
+   "url": "https://docs.astar.network/docs/build/integrations/dapp-listing/defillama",
+   "verdict": "SUMMARY-ONLY",
+   "why": "clause returned only through extractor, not verbatim text",
+   "run": "a3f28365-9369-4327-8368-944ab60ba723"
+  },
+  {
+   "key": "858b1641a13ce966",
+   "url": "https://fred.stlouisfed.org/docs/api/fred/alfred.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote and example seen only via extractor output",
+   "run": "a3f28365-9369-4327-8368-944ab60ba723"
+  },
+  {
+   "key": "ad88d620339c68b9",
+   "url": "https://api.blockchain.info/charts/hash-rate?timespan=10days&format=json&sampled=false",
+   "verdict": "SUMMARY-ONLY",
+   "why": "JSON via extractor; x=1795651200 is 2026-11-26, fetch date unverifiable",
+   "run": "a3f28365-9369-4327-8368-944ab60ba723"
+  },
+  {
+   "key": "dc1161da85fb9cd5",
+   "url": "https://api.llama.fi/v2/historicalChainTvl/Ethereum",
+   "verdict": "PARTIAL",
+   "why": "date matches; live tvl now 35823139093, row says 35833664340",
+   "run": "a3f28365-9369-4327-8368-944ab60ba723"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a3f28365-9369-4327-8368-944ab60ba723",
+   "cost_usd": 0.12557700000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}
