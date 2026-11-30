@@ -2690,6 +2690,15 @@ FAULT_CLASS: Dict[str, str] = {
     # R-24 fresh-seed leg absent from a run: fresh seed collided with a fixed
     # seed
     "CL-1004": "K00:design",
+    # F10 cost gate reads live stores relative to its repo and dereferences
+    # None before its guard; crashes in a release export
+    "CL-1005": "K00:design",
+    # US-equity interim no longer reproduces its v1 calibration (ATEYY 47.36
+    # vs 56.00) on a closed window of the live cache
+    "CL-1006": "K00:design",
+    # promotion red with no owner: the shipped ruling reader drops four
+    # owed-as-worded raises through the provisional blanket
+    "CL-1007": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
