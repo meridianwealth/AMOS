@@ -103,3 +103,28 @@ own note is `research/R-CL1001-queued-close-reopen.md`.
 
 For (b), the record already shows B1 in use (26 of 26) and the pool picking another session more often than not
 (6 of 10).
+
+**Four-step: step 2 of 4**
+
+## 3. Step 2 — graded sources, full text, at each break
+
+Sources were read on 2026-11-30, through the research leg and a page fetch, as full text. Where a sentence runs
+on, it is quoted up to the cut and the rest is given in the scope column.
+
+| Grade | Source | Quote | Scope, and the break it bears on |
+|---|---|---|---|
+| B | Slurm, `scancel` manual (SchedMD sells Slurm support). slurm.schedmd.com/scancel.html | DESCRIPTION: *"A job or job step can only be signaled by the owner of that job or user root."* AUTHORIZATION: *"When using SlurmDBD, users who have an AdminLevel defined (Operator or Admin) and users who are account coordinators are given the authority"* (to invoke scancel on other users' jobs). | **(a):** cancelling another's queued job is the OWNER's act or a named administrator's, never a peer's. This supports A2 (owner) and A1 (an administrator), and argues against A3 unless the assistant is named an operator. |
+| B | HTCondor, `condor_rm` manual (the HTCondor project, University of Wisconsin; free, with paid support through partners). htcondor.readthedocs.io/en/latest/man-pages/condor_rm.html | Description: *"For any given job, only the owner of the job or one of the queue super users"* (defined by QUEUE_SUPER_USERS) *"can remove the job."* | **(a):** the same split. A super user is a role named in configuration, which is the shape of a standing rule letting a named session cancel. |
+| B | Zuul, pipeline configuration (the Zuul project describing its own free tool, promoted by the OpenInfra Foundation). zuul-ci.org/docs/zuul/latest/config/pipeline.html | `dequeue-on-new-patchset` (default true): *"if a new patchset is uploaded to a change that is in a pipeline,"* ... *"the existing entry in the pipeline will be removed (with jobs canceled,"* ... *"To suppress this behavior (and allow jobs to continue running), set this to `false`."* | **(a), against A0:** the system itself removes a queue entry whose input changed, as a CONFIGURED default (A4's shape, set by the operator, not decided per case). The trigger is the owner's own new upload, not someone else's row. |
+| B | GitHub, "Managing a merge queue" (GitHub sells the merge queue in paid plans). docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue | *"the pull request will be removed from the queue."* *"The pull request timeline will display the reason why the pull request was removed from the queue."* | **(b):** removed work goes back to its OWNER with a reason (B2's shape). There is no shared pool in this model: one author owns a pull request. |
+| B, **argues the other way** | Juloori et al., "CI at Scale: Lean, Green, and Fast", arXiv 2501.03440v2 (Uber describing its own SubmitQueue). arxiv.org/html/2501.03440v2 | *"A significant number of builds are prematurely aborted, with an estimated 40-65% of builds being affected"* ... *"which in turn leads to the need for scheduling additional builds"* | **(a), against A3 and A4:** an abort costs a rescheduled run. Ours costs the close's place in an 84-hour median queue (step 1). Its aborts are priority-driven, not stale-input ones. |
+| — | Ananthanarayanan et al., EuroSys 2019; Memon et al., ICSE-SEIP 2017 | not read: one copy refused (403), one link was dead (404), and the text could not be extracted | **NOT USED.** |
+
+**What the sources settle and what they do not.**
+- **(a)** Every scheduler names the OWNER or a NAMED administrator role as who may cancel another's queued job. Zuul
+  shows an operator-configured automatic cancel, but only on the owner's own new input. None lets an unnamed peer
+  cancel.
+- **(b)** The only source with an owner model (GitHub) returns the work to its owner. No source has a shared pool,
+  because none has our one-hand-per-context limit. The pool is our own shape, so the sources neither support nor
+  refute it.
+- There is no grade A. Nothing is decided on these sources; they shape step 3.
