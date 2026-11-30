@@ -113322,3 +113322,17 @@ LEFTOVERS: seven harness sites decode a Python child strictly as UTF-8 with no e
 LEFTOVERS: scripts that already reconfigured at module level now also set UTF-8 first in main, an idempotent double set — `LIMIT — removing the module-level copies is outside this row`
 LEFTOVERS: what re-encodes the no-op gate's stdout mid-run was not located — `LIMIT — the rule removes the dependence, the cause is unnamed`
 LEFTOVERS: 165 gates edited, so F21's close selects them under G — `LIMIT — a provisional in force, full edit recommended, with Hussain through amos-assistant`
+
+## Addendum 1445 — R-CL972-1 RULED by Hussain: CL-972's strict as-of leg is built as a-prime, record-only, and decision 3's expectation is corrected (session amos-assistant presenting A1's question; 2026-11-30)
+
+**What was presented.** A1's four-step note `research/R-CL972-1-strict-asof-ask.md` (step 1 9192d248, step 2 bce0ac56, step 3 50fec3a5; pre-registration 38bd5f90 amended acf15c67; gate `scripts/mc_cl972_first_print_leg_r2.py` eec8d357; results 3038b726), read READY by `tools/ask_readiness.py` on 2026-11-30 before it was put. Decision 3 (905f4bc5) ruled a strict as-of leg for the PIT replay, record-only, expecting the verdict-change share to become measurable. Measured on the stores: about 90% of window bars predate the vintage ledger, 0 of 201 replay windows can be replayed strictly as-of, the vendor keeps no vintages and no vendor read sells first prints. Recommended a-prime: every replay carries a first_print section (bar counts per class, lag L = 7 days chosen a priori); where a whole window is first print or kept, the series is rebuilt and replayed and the as-of figures sit beside today's; otherwise the leg records UNKNOWN and never a number. He was asked two things: (i) build it this way; (ii) correct decision 3's expectation to "measurable only for daily and OHLCV bars published after kept_blocks reaches the running release". Dropped and named: (b) raw close plus corporate actions, (c) a vendor dataset, (d) coverage only.
+
+**His ruling, verbatim:** *"yes to each"*.
+
+**Reading.** CL-972 RULED as R-CL972-1: (i) a-prime is the build, record-only, gating nothing; (ii) decision 3's expectation is corrected as worded above. Nothing else in decision 3 changes. The build is A1's under F199, and it leans on R-F14L-1 (kept_blocks, provisional).
+
+LEFTOVERS: the build is not yet done — `CL-972`
+LEFTOVERS: the as-of figure stays UNKNOWN for history until kept_blocks reaches the running release — `LIMIT — the ruled correction to decision 3`
+
+RULINGS: CL-972 RULED by Hussain, *"yes to each"* (R-CL972-1: (i) build a-prime, record-only; (ii) decision 3's expectation corrected to measurable only for bars published after kept_blocks reaches the running release); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum).
