@@ -286,3 +286,77 @@ gate runs (R3).
 - Planted timers, not rules run on prices.
 - One instrument; the family control is not simulated. Its draw-count need is settled analytically in 3.1.
 - E3 fits a Markov chain. A real timer of some other shape outside N2 and N3 is not covered.
+
+## 5. Step 4 — results, against the pre-registration 96aefe6a
+
+*2026-11-30, session A15.* The gate is `scripts/mc_f174_excess_null.py`, committed alone at a90d6491 after
+96aefe6a and not edited since. Before that commit it had one mechanics dry run: an unregistered seed (1), 4 worlds,
+written to the scratchpad. Records: `artifacts/f174_swing_overlay/excess_gate_seed17421.json` and
+`excess_gate_seed174212.json`. The fresh seed was **not run**, because neither fixed seed stood.
+
+### 5.1 The criteria
+
+| # | Seed 17421 | Seed 174212 | Verdict |
+|---|---|---|---|
+| C1 E3 type I, N1, T 60/250/750 (at most 0.072) | 0.0425 / 0.040 / 0.0425 | 0.040 / 0.040 / 0.025 | pass |
+| C2 E3 type I, N2 and N3, T 60 and 750 (at most 0.072) | N2 0.0425, 0.0375; N3 0.035, 0.035 | N2 0.040, 0.0425; N3 0.0325, 0.030 | pass |
+| C3 E3 power, EDGE, T 750 (at least 0.80) | **0.19** | **0.2625** | **MISS** |
+| C4 E2 type I, N1-N3, T 60 and 750 (at most 0.072) | **0.075** (N2, T 60), the rest at most 0.055 | at most 0.0675 | MISS / pass |
+
+**VERDICT by the registered rule: NOTHING STANDS on either seed.** C3 misses, and the rule says *"C1 or C3 misses:
+nothing stands"*. **The measuring recommendation (E3) is withdrawn as registered.**
+
+**Disclosed and read for nothing:**
+- **Untestable windows** (no held day, counted as non-rejections by the pre-registration): N2 at T 60, 85 and 112 of
+  400; N3 at T 60, 144 and 137.
+- On testable windows only, E3's type I at T 60 is about 0.054 (N2) and 0.055 (N3) on seed 17421, still under 0.072.
+  This arithmetic is derived from the record.
+
+**Reported:**
+- E1's type I at most 0.0525 everywhere. The prediction that "E1 over-rejects at T 60" is refuted.
+- **Power on EDGE**: about 0.07-0.12 at T 60 for every option, 0.13-0.17 at T 250 and 0.19-0.29 at T 750. On
+  EDGE-weak it sits at about the level of the test (0.03-0.11).
+- The prediction "below 0.4 at T 60" holds.
+- The prediction "E3 somewhat liberal on fixed holds" is refuted: E3 is at or under nominal on N2 and N3.
+
+### 5.2 What the result means
+
+- **E3's null is SOUND.** It holds its type I on its own null and on both non-Markov no-edge timers, at every
+  window. Step 1's worry that S-BG-7685's 0.010 might be an artefact of a non-geometric hold is answered on N3, which
+  copies that shape, at 0.030-0.035.
+- **No option has power, and that is a limit of information, not of the test.** All three options sit within 0.03
+  of each other at every window.
+- Approximate arithmetic, derived and a priori:
+  - the EDGE timer's excess is about +7% a year (the first note's 5.2);
+  - the daily sd of x is about 0.5 × 0.02, so about 16% a year;
+  - the excess's Sharpe is therefore about 0.45, and t after three years is about 0.45 × √3 ≈ 0.78;
+  - one-sided power at 5% is Φ(0.78 − 1.645) ≈ 0.19, which is what the gate measured;
+  - 80% power would need about (2.49 / 0.45)² ≈ 31 years.
+- **C3's 0.80 was unattainable for this planted edge by any test.** That is recorded, not amended (R3): the criterion
+  stands as registered, and the miss is the finding.
+- **What this says about CL-695:**
+  - A timing edge as strong as a 0.70-accurate regime call cannot be told from an exposure cut on one strategy's
+    record in 60 days, or in three years.
+  - The paper record cannot answer CL-695's question for any single strategy, and neither can a better statistic.
+  - What can answer it: pooling across strategies (power grows with the count, under the BHY control of 3.1), or
+    the long replay history the creation loop already judges, not the paper window.
+
+### 5.3 What goes to Hussain (amos-assistant's to route, as one ask with the first note)
+
+- **The overlay half** (first note, C2 and C5 pass): do not adopt the core-plus-overlay form. It cannot add excess
+  without an edge, and it keeps only (1 − w_c) of an edge.
+- **The measuring half:** no per-strategy reading is recommended, because nothing stood.
+  - The positive finding is E3's sound null and the information limit.
+  - A pooled reading across strategies is the next design. It would be a new note with its own four steps, not
+    built here.
+- **CL-695's diagnosis**, "an exposure cut, not yet an edge", **cannot be supported or refuted** by any
+  per-strategy statistic on the paper record. That itself is the answer to the row's question.
+- No recommendation stands on the measuring half, so the joint ask is the assistant's to frame or hold.
+
+**Agreement:**
+- The gate and the arithmetic agree on the information limit: measured power 0.19-0.26 against about 0.19 derived.
+- The literature agrees that single-rule significance is weak, and STW put the best rule out of sample at p ≈ 0.12.
+- Step 3 DISAGREED: it expected E3 to clear power at three years. The reason is the error corrected in the first
+  note's dated correction. A mean across 400 worlds is not the power of a test inside one world.
+
+RULINGS: none asked. R-CL695-1 is the assistant's to frame. Nothing stands on the measuring half.

@@ -504,3 +504,10 @@ On both seeds:
   lengths. That is the reason they disagree.
 
 RULINGS: none asked. R-CL695-1 is not presented, because the recommendation was withdrawn by C3 and C4.
+
+*Dated correction, 2026-11-30, session A15, after the second note's results (`research/R-F174-2-excess-measure.md`
+section 5):* section 5.3's line *"the excess return over the exposure-matched holding separated the edge timer clearly
+(+7% a year against -1.5% to -2.8%)"* compared MEANS ACROSS 400 WORLDS. That separation is real for the mean, but it
+is **not** the power of a test inside one world. The second note's gate measured that power at 0.19-0.26 at T 750,
+about what the arithmetic gives (an excess Sharpe near 0.45). The pointer it gave was right to try, and it was wrong
+to expect power. The finding stands as the second note's: the limit is information, not the statistic.

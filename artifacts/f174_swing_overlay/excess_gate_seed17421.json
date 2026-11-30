@@ -1,0 +1,124 @@
+{
+ "gate": "scripts/mc_f174_excess_null.py",
+ "preregistration": "96aefe6a",
+ "r24": {
+  "green": [
+   "EDGE TIMER (regime accuracy 0.70): C3 needs E3's power at least 0.80 at T 750."
+  ],
+  "red": [
+   "NO-EDGE TIMERS N1 (Markov 0.45, spell 10), N2 (fixed 20-day holds), N3 (fixed 4-day holds at 0.10): C1 needs E3's type I at most 0.072 on N1 at T 60/250/750; C2 the same on N2 and N3 at T 60 and 750; C4 needs E2's type I at most 0.072 on all three at T 60 and 750."
+  ],
+  "same_path": "Every option in a world reads the same regime path, instrument returns and timer exposure.",
+  "seeds": {
+   "fixed": [
+    17421,
+    174212
+   ],
+   "fresh": "202611302, run once after both fixed seeds pass"
+  }
+ },
+ "run": {
+  "criteria": {
+   "C1": {
+    "pass": true,
+    "value": [
+     0.0425,
+     0.04,
+     0.0425
+    ]
+   },
+   "C2": {
+    "pass": true,
+    "value": {
+     "N2|T60": 0.0425,
+     "N2|T750": 0.0375,
+     "N3|T60": 0.035,
+     "N3|T750": 0.035
+    }
+   },
+   "C3": {
+    "pass": false,
+    "value": 0.19
+   },
+   "C4": {
+    "e2_power_T750": 0.1975,
+    "pass": false,
+    "value": {
+     "N1|T60": 0.055,
+     "N1|T750": 0.0475,
+     "N2|T60": 0.075,
+     "N2|T750": 0.0425,
+     "N3|T60": 0.0525,
+     "N3|T750": 0.04
+    }
+   }
+  },
+  "rates": {
+   "EDGE_WEAK|T250|E1": 0.0775,
+   "EDGE_WEAK|T250|E2": 0.0975,
+   "EDGE_WEAK|T250|E3": 0.07,
+   "EDGE_WEAK|T60|E1": 0.065,
+   "EDGE_WEAK|T60|E2": 0.0825,
+   "EDGE_WEAK|T60|E3": 0.05,
+   "EDGE_WEAK|T750|E1": 0.0975,
+   "EDGE_WEAK|T750|E2": 0.105,
+   "EDGE_WEAK|T750|E3": 0.095,
+   "EDGE|T250|E1": 0.1375,
+   "EDGE|T250|E2": 0.145,
+   "EDGE|T250|E3": 0.13,
+   "EDGE|T60|E1": 0.0925,
+   "EDGE|T60|E2": 0.12,
+   "EDGE|T60|E3": 0.0675,
+   "EDGE|T750|E1": 0.2025,
+   "EDGE|T750|E2": 0.1975,
+   "EDGE|T750|E3": 0.19,
+   "N1|T250|E1": 0.0425,
+   "N1|T250|E2": 0.04,
+   "N1|T250|E3": 0.04,
+   "N1|T60|E1": 0.0425,
+   "N1|T60|E2": 0.055,
+   "N1|T60|E3": 0.0425,
+   "N1|T750|E1": 0.04,
+   "N1|T750|E2": 0.0475,
+   "N1|T750|E3": 0.0425,
+   "N2|T250|E1": 0.0475,
+   "N2|T250|E2": 0.06,
+   "N2|T250|E3": 0.04,
+   "N2|T60|E1": 0.05,
+   "N2|T60|E2": 0.075,
+   "N2|T60|E3": 0.0425,
+   "N2|T750|E1": 0.0375,
+   "N2|T750|E2": 0.0425,
+   "N2|T750|E3": 0.0375,
+   "N3|T250|E1": 0.0325,
+   "N3|T250|E2": 0.0525,
+   "N3|T250|E3": 0.0275,
+   "N3|T60|E1": 0.03,
+   "N3|T60|E2": 0.0525,
+   "N3|T60|E3": 0.035,
+   "N3|T750|E1": 0.035,
+   "N3|T750|E2": 0.04,
+   "N3|T750|E3": 0.035
+  },
+  "seed": 17421,
+  "stands": "nothing",
+  "untestable": {
+   "EDGE_WEAK|T250": 0,
+   "EDGE_WEAK|T60": 2,
+   "EDGE_WEAK|T750": 0,
+   "EDGE|T250": 0,
+   "EDGE|T60": 6,
+   "EDGE|T750": 0,
+   "N1|T250": 0,
+   "N1|T60": 0,
+   "N1|T750": 0,
+   "N2|T250": 1,
+   "N2|T60": 85,
+   "N2|T750": 0,
+   "N3|T250": 0,
+   "N3|T60": 144,
+   "N3|T750": 0
+  },
+  "worlds": 400
+ }
+}
