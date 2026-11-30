@@ -242,3 +242,63 @@ becomes B+R3 (a fourth option, recommended in its place). If C2 fails, R3 does n
 * **P3:** Wq = 0 (no queue). B+R3 and B give identical M2.
 
 **SEEDS:** fixed 1001 and 20261130, 200 worlds each. A fresh seed can be given with `--seed`.
+
+## 6. Step 4 — results
+
+The gate is `scripts/mc_cl1001_stale_close_policy.py` (4e872366), committed alone after the pre-registration
+(7faaf406). It was compiled, never run, before commit. Run once at the fixed seeds 1001 and 20261130, 200 worlds
+each: **GREEN**.
+* Plants P1, P2 and P3 hold on both seeds.
+* C1-C5 hold at every sweep point on both seeds.
+* Nothing was re-run or amended.
+
+**Base point, seed 1001.** M1 is the median hours to start building the rows. M2 is the mean hours the close
+starts later than its place. M3 is wrong cancels. M4 is asks of Hussain. Out of 18,087 events:
+
+| policy | M1 | M2 | M3 | M4 |
+|---|---|---|---|---|
+| S, skip alone | 29.3 | 11.6 | 0 | 0 |
+| **A, recommended** | **9.6** | **0.8** | **0** | **0** |
+| B | 10.5 | 22.9 | 889 | 0 |
+| B+R3 | 10.5 | 0.9 | 889 | 0 |
+| C, Hussain each time | 29.1 | 44.4 | 889 | 18,087 |
+| D, the runner | 8.8 | 21.4 | 889 | 0 |
+
+**Read against the criteria.**
+* **C1 (A's M1 within 2 h of B's) holds everywhere.** A is faster than B, because a free owner starts at once.
+* **C2 (A's M2 below B's) holds everywhere.** At base, 0.8 h against 22.9 h: R3's kept place is what pays.
+* **C3 (A within 2 h of B+R3) holds.** The owner-first branch costs the close nothing: 0.8 against 0.9.
+* **C4 holds.** A makes 0 wrong cancels at every point. B and D make 889 at δ 0.05, and 3,572 at δ 0.2.
+* **C5 holds.** A asks him nothing, and C asks him once per stale event.
+
+**Where the record must not overclaim.**
+1. **D's M1 is the lowest** (8.8 against A's 9.6). D reacts in 0.5 h, where the assistant takes about 2 h. That gap
+   is under the 2 h tolerance and is immaterial. D pays for it with every wrong cancel and every lost place.
+2. **At a slow pool (pool = 48 h), S's M1 beats A's** (29.3 against 32.0). When handing out from the pool is slower
+   than the owner's own remaining build, waiting for the owner is quicker. No criterion covered this, and it is
+   recorded, not scored. It argues for keeping the batch re-drafted promptly (`batch propose` now exists).
+3. **Every figure in the world except the queue wait and the owner-free share is grade E** (a priori). The sweeps
+   bound them, but measure none of them.
+4. **A's advantage over B rests mostly on R3 (the kept place) and R4 (no cancel on a disputed register).** Both
+   are builds owed, so A's numbers hold only once they are built.
+
+**The ask, as it goes to Hussain (R-CL1001-1).**
+
+The options:
+* **A (recommended):**
+  - when a queued close goes stale and its owner is free, the owner keeps the hand and builds the rows, and the
+    close keeps its place with no cancel;
+  - when the owner is busy, amos-assistant, NAMED by him as the close queue's operator, cancels the close and
+    releases the hand to the pool, citing the `staled` rows;
+  - the successor's close keeps the cancelled close's queue place (R3);
+  - a reading the register's two copies disagree on is never cancelled (R4).
+* **B:** the assistant always cancels and releases (today's act, made standing).
+* **C:** he decides each time.
+* **D:** the runner cancels automatically.
+
+The build owed under A has three parts:
+* `hand_busy` reads a REOPENED hand as the owner's work;
+* R3's kept place in `submit` and `tick`;
+* R4's disputed check before any cancel.
+
+Until he rules, the skip stands PROVISIONALLY (967b1dfe), and a cancel or release stays an act done by hand.
