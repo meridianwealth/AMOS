@@ -1,0 +1,28 @@
+{
+ "K1b": {
+  "cases": {
+   "plant_path_dependent": {
+    "full_n": 0,
+    "positions_differ_on": 34,
+    "reason": "KeyError: 'trades'",
+    "short_n": 0,
+    "verdict": "BOTH_EMPTY"
+   },
+   "twin_bounded_lookback": {
+    "full_n": 0,
+    "positions_differ_on": 0,
+    "reason": "KeyError: 'trades'",
+    "short_n": 0,
+    "verdict": "BOTH_EMPTY"
+   }
+  },
+  "pass": false,
+  "round": 2,
+  "seed": 20261202
+ },
+ "gate": "mc_rcl880_1_reading_and_walk",
+ "mode": "plants",
+ "pass": false,
+ "round": 2,
+ "seed": 20261202
+}

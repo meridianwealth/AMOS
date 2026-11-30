@@ -458,3 +458,54 @@ engine now returns its position changes as `trades`. No bar, seed or rule moved.
 reads from an engine's result was listed from its source first this time: `equity_points` and `trades`
 only. **Lesson for the record:** two plant worlds broke on the engine's interface in a row; a plant that
 replaces a function must be built from that function's consumer's reads, listed, not from its name.
+
+## 7. Results, round 2 — every bar met; the recommendation stands, with two families on the full walk
+
+Read 2026-11-30 ~19:10Z, the gate at e0c3566a. Records: `artifacts/mc_rcl880_1/plants_round2_seed*.json`
+(the broken first run, kept as read), `plants_round2_fixed_seed20261111.json` and
+`plants_round2_fixed_seed20261202.json`, and `live_2026-11-29.json`.
+
+- **K1b PASSES on both seeds.** The path-dependent engine reads DIFFERS (its positions differ on 22 and 34
+  forward bars); the bounded-lookback twin reads EQUAL (0 differ), 39 forward returns each. The census flags a
+  walk whose output depends on bars older than the window.
+- **K2 PASSES on both seeds** (round 1, kept as read).
+- **K3, the live census, 1,015 walked cells.** **20 of the 22 families adopt the 500-bar window**: every
+  cell EQUAL to the record's full walk, or SERIES_MOVED (2 cells, bollinger_squeeze and rsi2_trend: the full
+  walk on today's cache equals the short one, so the cache moved, not the window). **Two families keep the full
+  walk:** ma_crossover (1 of 32 cells WINDOW_DIFFERS) and rsi_reversion (2 of 25). Prediction (18 or more):
+  **met**.
+- **K4.** The short walks took 314 s over 1,015 cells; projected to all 3,393 judged cells, **1,050 s (17.5
+  minutes)**. Prediction (under 20 minutes): **met**; the adoption bar (under 36): met.
+
+**Disclosed after the run, not a bar moved:** K4 as pre-registered counted only the short walks. The two
+full-walk families are 57 of 1,015 cells today; scaled to 3,393 that is about 190 cells at 3.2 s (a quiet
+machine, section 3.5) to 13.8 s (a loaded one, section 2.1): **about 10 to 44 more minutes**, so the nightly
+step is about 28 minutes quiet and over the 36-minute slack loaded. That is exactly what B6's budget guard
+(section 3.6) is for: the step stops at its budget and the next night continues. It is why the guard is part
+of B7, not an option beside it.
+
+**Limits, carried with the result.**
+- Equality is per family on the cells that exist: martingale_dca adopts on 1 cell, abnormal_drop on 3,
+  dead_cat on 8. A family's later cells may differ. **B7 must therefore re-check**: each night a rotating
+  sample of short walks is compared with the full walk, and a family that differs once falls back to the full
+  walk (the census becomes the guard, not a one-off).
+- The window is a property of the engine's code as of this run; an engine change re-opens it (the nightly
+  re-check above catches it within the rotation's period).
+- Every reading still stands on under a third of the cells until CL-1003 lands; that row is separate.
+
+### 7.1 The ask, as it goes to Hussain
+
+**R-CL880-1** (F230 / CL-880). The forward record of judged cells, which H45's live half reads, has no writer:
+ten nights of SKIPPED receipts (2026-11-21 to 11-30). Recommendation, tested by the four steps above:
+
+- **Part A — A5.** H45's live half keeps the pooled per-door separation as built, and every receipt also
+  prints the smallest separation its dates could detect (today 18 to 22 bps a bar). Gate: K2 passed both seeds.
+- **Part B — B7.** The record is written inside the nightly health checker: each cell walked from a 500-bar
+  window (20 of 22 families; ma_crossover and rsi_reversion on the full walk), under a time budget that stops
+  and resumes the next night, with a nightly rotating re-check that sends a family back to the full walk on any
+  difference. Gates: K1b, K3, K4 passed. Projected 17.5 minutes of short walks after CL-1003.
+- **Fallback — B4:** a new standing scheduled task, which only Hussain can start, if he would rather keep the
+  nightly's run time unchanged.
+
+The other options and why each was dropped are in sections 1 to 3. Two plant worlds failed on the engine's
+interface before the census was tested (sections 5 and 6); both are recorded, and the round is counted.
