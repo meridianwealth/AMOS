@@ -2699,6 +2699,9 @@ FAULT_CLASS: Dict[str, str] = {
     # promotion red with no owner: the shipped ruling reader drops four
     # owed-as-worded raises through the provisional blanket
     "CL-1007": "K05",
+    # notices at slot never filled and on read once at arming: the waiter
+    # omits utc() on post and delivery
+    "CL-1008": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
