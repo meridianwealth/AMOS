@@ -8,7 +8,7 @@ release would amend the selection ruled in ledger addendum 717 (ruling 1, *"Rele
 new test failures since the last release"*, the gate being "each changed module's simulation gate
 passing"), and only Hussain amends a ruled selection (S10).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -159,3 +159,136 @@ apart from a DIFFERENT red from the same gate.
   it would look like. That is what the 16 catchers in 1.3 did.
 - Nothing records a gate's output, only its verdict. So that distinction is UNMEASURED today
   (R4 (c)), and it is carried to step 3.
+
+## 2. Step 2 — the sources, fetched and quoted in full text
+
+**How the sources were fetched**
+- Fetched 2026-11-30 by a research leg of session A6.
+- Every quote below is from a page fetched in this run.
+- Where a sentence reached the leg split, its parts are joined with " / ".
+
+**How they are graded.** The build method's scale (addendum 411):
+- **A** peer-reviewed and replicated;
+- **B** practitioner-measured, self-published, with the seller named;
+- **C** marketing or anecdote;
+- **E** worth pre-registering.
+
+**What none of them covers.** No source found addresses this exact case: a DETERMINISTIC gate whose
+red is a correct negative result. Every source below bears on it by analogy. Each one's scope is
+stated, so that it is not over-applied.
+
+| # | Source | Grade | Used |
+|---|---|---|---|
+| S1 | Fowler, "Eradicating Non-Determinism in Tests", 2011, martinfowler.com/articles/nonDeterminism.html | C (ThoughtWorks sells consulting) | yes |
+| S2 | Winters, Manshreck, Wright, *Software Engineering at Google*, ch. 23, O'Reilly 2020, abseil.io/resources/swe-book/html/ch23.html | B (Google sells cloud build and CI) | yes |
+| S3 | the same book, ch. 14 "Larger Testing", abseil.io/resources/swe-book/html/ch14.html | B (as S2) | yes |
+| S4 | Schultzberg, Ankargren, Frånberg, "Risk-aware product decisions in A/B tests with multiple metrics", arXiv:2402.11609, 2024 | B (Spotify sells the Confidence experimentation platform); preprint, 100k of 137k characters read | yes |
+| S5 | Nosek, Ebersole, DeHaven, Mellor, "The preregistration revolution", PNAS 115(11), 2018 | A, partly | **NOT USED** (abstract only; the full text sat behind a captcha) |
+| S6 | Kim, Yang, Yang, Chen, "How Disabled Tests Manifest in Test Maintainability Challenges?", ESEC/FSE 2021 | A, partly | **NOT USED** (abstract only; the PDF would not render) |
+| S7 | Habchi, Haben, Papadakis, Cordy, Le Traon, "A Qualitative Study on the Sources, Impacts, and Mitigation Strategies of Flaky Tests", ICST 2022, arXiv 2112.04919 | A, partly (qualitative: 14 interviews, 38 grey-literature articles) | yes |
+| S8 | Wolff, *A Practical Guide to Continuous Delivery*, Addison-Wesley 2017, section 1.5, informit.com excerpt p=2765001 | C (INNOQ consultancy; the book is sold) | yes |
+| S9 | pytest documentation, "How to use skip and xfail", docs.pytest.org/en/stable/how-to/skipping.html | C for any effect; authoritative for what the mechanism does (sells nothing) | yes |
+
+**Fetched and not usable:**
+- Luo et al. FSE 2014: no render, empty abstract.
+- Google Testing Blog 2016-05-27: the body did not render.
+- Kohavi, Tang & Xu 2020: HTTP 500, and paywalled.
+
+So the guardrail framing usually cited to Kohavi is taken from S4, which was read.
+
+### 2.1 Sources that argue for keeping every red blocking (the other way)
+
+**S8 (Wolff)**
+- *"In such a case the release is never going to be promoted into the following phases, like
+  explorative testing or production."*
+- *"As a consequence, the pipeline would be broken off."*
+- On capacity tests: *"an automated test should be used that unambiguously indicates whether the
+  software is sufficiently fast."*
+- Bears on (a). Scope: checks of the product's own fitness. It does not consider a check whose red
+  is a correct finding.
+
+**S1 (Fowler)**
+- *"Once you start ignoring a regression test failure, then that test is useless and you might as
+  well throw it away."*
+- *"A danger here is that tests keep getting thrown into quarantine and forgotten," / "which means
+  your bug detection system is eroding."*
+- Scope: non-deterministic tests.
+
+**S7 (Habchi et al.)**
+- *"it's a dangerous way to go because then suddenly the number of tests goes down."*
+- *"You move the problem from the developer, who will not see the flaky failures anymore,"*
+- *"many flaky tests remain unaddressed or removed"*
+- Scope: flaky tests. Already in the CL-958 note.
+
+### 2.2 Sources that class some checks apart
+
+**S2 (Google, ch. 23)** sets the norm and then limits it.
+- The norm: *"We have established a cultural norm that strongly discourages committing any new work
+  on top of known failing tests,"*
+- The limit: *"Policies that say, "Nobody can commit if our latest CI results aren't green" are
+  probably misguided."*
+- And: *"Some teams rely on a tool to remove such flaky tests from presubmit temporarily" / "while
+  the flakiness is investigated and fixed."*
+- Scope: code regression tests at Google scale.
+
+**S3 (Google, ch. 14)**
+- *"Unlike a typical test, it is not clear whether diffs are a good or bad thing"*
+- *"Any deviations in behavior must be reconciled as either anticipated or unanticipated
+  (regressions)."*
+- *"Tests that require human investigation, like A/B diff tests, require special handling to be
+  meaningful"*
+- *"A/B diff tests that require manual blessing of diffs can also be incorporated into such a
+  workflow."*
+- This is the closest analogue found: a check whose output a person must classify, and whose
+  blessed output is then the expectation.
+- Scope: behaviour diffs between two versions, not a hypothesis test.
+
+**S4 (Spotify)**
+- Success metrics are *"Metrics that we aim to improve, tested with superiority tests."*
+- Guardrail metrics are *"Metrics that we do not want to see deteriorate more than a certain
+  threshold,"*. Also: *"guardrail metrics are metrics where we want to make sure no regression
+  happens."*
+- Ship *"if and only if"* *"at least one success metric is significantly superior"* and *"all
+  guardrail metrics are significantly non-inferior"*.
+- So the class is declared before the experiment, and only the regression class vetoes.
+- Scope: product ship decisions in online experiments, validated by the authors' own simulation,
+  not by real experiments.
+
+**S9 (pytest)**
+- *"An xfail means that you expect a test to fail for some reason."*
+- *"Both `XFAIL` and `XPASS` don't fail the test suite by default."*
+- `strict=True` *"will make `XPASS` ("unexpectedly passing") results from this test to fail the
+  test suite."*
+- *"the test will be reported as a regular failure if it fails with an exception not mentioned in
+  `raises`."*
+- The mechanism, as its owner states it: a DECLARED expected failure stops failing the suite. It
+  still fails the suite when the outcome CHANGES shape (`raises`) or turns over (`strict`).
+- Scope: a test-framework feature, not release policy.
+
+### 2.3 What the sources agree on and where they part
+
+**Where they agree:**
+- A regression red of shipped behaviour blocks (S2's norm, S8, S1).
+- Every exemption found is tied to a declared reason (S1, S2, S9).
+- Every separate class rots unless something forces it back to a reader (S1, S7). S6 points the
+  same way but is abstract-only and NOT USED.
+
+**Where they part:**
+- S8 blocks on every stage.
+- S2 calls the all-green rule *"probably misguided"*.
+- S3 and S4 describe checks whose outcome is not a verdict on a defect at all.
+
+**The defences against the rot that the sources name:**
+- a cap on numbers or on time. S1: *"One is a simple numeric limit: e.g. only allow 8 tests in
+  quarantine"*; his week is an example, not calibrated;
+- an owner;
+- a declared expected outcome that still fails when the outcome changes (S9, and S3's blessed diff).
+
+None of these defences is measured, so their effect is grade E.
+
+**What this gives step 3.** S3 and S9 together describe a fourth option that the three in step 1
+lack. The expectation is the gate's recorded OUTPUT, not its verdict word:
+- a result gate passes the release while it reproduces the result its ruling stood on;
+- it FAILS when it reproduces anything else.
+
+That is the distinction step 1 found no option draws (1.4, last paragraph).
