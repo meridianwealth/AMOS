@@ -664,6 +664,54 @@ def judged_positions(family: str, params: Mapping, series: Sequence) -> list:
     return out
 
 
+_AS_OF_FIGURES = ("paper_trades", "paper_sharpe", "paper_net_return", "round_trips_completed")
+
+
+def first_print_leg(source: Optional[Mapping], *, sid: str, family: str, instrument: str,
+                    params: Mapping, candidate_basis: str, series: Sequence, dev_n: int,
+                    cost_side: float, labels: Mapping, admissibility: Admissibility,
+                    today: "ReplayResult") -> dict:
+    """The strict as-of leg (F199 / CL-972, R-CL972-1 (a′), RECORD-ONLY): the window's
+    first-print classes and, where the window is wholly first-printed or kept, the paper
+    figures on the rebuilt as-of series beside today's. Never raises."""
+    from adaptive_apex.research import first_print as _fpr
+    if not source or not source.get("path"):
+        return {"decides": False, "state": _fpr.UNKNOWN, "lag_days": _fpr.LAG_DAYS,
+                "reason": "no served cache file was handed to the replay (a direct caller, a "
+                          "test, or a series the data layer did not serve)"}
+    import scripts.run_specifications as rs
+    warm = rs.WARMUP
+    win = [str(series[warm + k][0]) for k in range(dev_n, len(series) - warm)]
+    rd = _fpr.reading(source["path"], served_digest=source.get("digest"), window_dates=win,
+                      consumed_dates=[str(b[0]) for b in series])
+    rec = rd.record
+    if rec.get("state") != _fpr.COMPLETE:
+        return rec
+    try:
+        today_figs = {f: getattr(today, f) for f in _AS_OF_FIGURES}
+        rec["today"] = today_figs
+        if not rec.get("bars_differing"):
+            rec.update(as_of=dict(today_figs), as_of_equals_today=True,
+                       figures_differ=False, as_of_basis="every consumed bar is as first printed: "
+                                                          "the as-of series IS today's")
+            return rec
+        aseries = _fpr.as_of_series(series, rd.ratios)
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix="pit_replay_asof_") as td:
+            res = replay_window(
+                strategy_id=sid, family=family, instrument=instrument, candidate=dict(params),
+                candidate_basis=candidate_basis, series=aseries, dev_n=dev_n,
+                cost_side=cost_side, positions=judged_positions(family, params, aseries),
+                regime_labels=labels, admissibility=admissibility, replay_store_dir=td)
+        as_of = {f: getattr(res, f) for f in _AS_OF_FIGURES}
+        rec.update(as_of=as_of, as_of_equals_today=False, figures_differ=as_of != today_figs,
+                   as_of_basis="the paper engine on the rebuilt vintage, positions recomputed on it")
+    except Exception as exc:                        # noqa: BLE001 - a record never stops a judgement
+        rec.update(state="error", reason=f"as-of replay: {type(exc).__name__}: {exc}"[:400])
+        rec.pop("as_of", None)
+    return rec
+
+
 def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
                   series: Sequence, dev_end_i: int, params: Mapping,
                   cost_side: float, labels: Mapping,
@@ -674,7 +722,8 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
                   looks: Optional[ReplayLedgerIndex] = None,
                   station_record: Optional[Mapping] = None,
                   fix_register: Optional[Mapping] = None, conventions: Optional[Mapping] = None,
-                  uses_map: bool = False, companion_provider=None) -> dict:
+                  uses_map: bool = False, companion_provider=None,
+                  first_print_source: Optional[Mapping] = None) -> dict:
     """The replay the creation judge runs in its own act (R-L02-1): the paper
     engine over exactly the holdout it just read, one look recorded in the
     replay ledger, and the block for the judged row. RECORDS ONLY: nothing in
@@ -692,7 +741,14 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
     F199 / CL-59 R1 (RULED, addendum 1316): the label is `admissibility_r1`, with the family's last
     fix read from `fix_register` (default: the committed `config/family_fixes.json` beside this
     code) and `conventions` (`family_convention.read_versions`). The UNSEEN span's own paper
-    figures are recorded beside the whole window's."""
+    figures are recorded beside the whole window's.
+
+    F199 / CL-972 (R-CL972-1, RULED "yes to each", ledger addendum 1445): `first_print_source`
+    is the served cache file, `{"path": ..., "digest": ...}` (the judged row's `data.source`
+    digest). The block's `first_print` section classifies every window bar against that file's
+    vintage ledger (`research.first_print`) and, only where the whole window is first-printed
+    or kept, replays the rebuilt as-of series and records its figures beside today's. Otherwise
+    it is UNKNOWN with the counts and never a figure. Record-only, like the rest of the block."""
     import scripts.run_specifications as rs
     from adaptive_apex.research.holdout_reservation import lookup
     from adaptive_apex.testing.averaged_position import derived_params, is_station
@@ -771,6 +827,10 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
             family, instrument, dict(params), result.window_start, result.window_end,
             ledger=_pc.ledger_beside(ledger_path), provider=companion_provider, on=run_on)
         block["timing"] = timing_report(sid, result, series, dev_n)
+        block["first_print"] = first_print_leg(
+            first_print_source, sid=sid, family=family, instrument=instrument,
+            params=params, candidate_basis=candidate_basis, series=series, dev_n=dev_n,
+            cost_side=cost_side, labels=labels, admissibility=adm, today=result)
         key = (result.strategy_id, result.window_start, result.window_end)
         prior = (known.get(key, 0) if known is not None else
                  sum(1 for r in _rows(ledger_path)

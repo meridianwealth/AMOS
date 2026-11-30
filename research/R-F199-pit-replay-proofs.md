@@ -1800,3 +1800,148 @@ listed by `py -3.14 tools/fold_clusters.py --check` at 4d8a87ee with every carri
  }
 }
 ```
+
+## Part 9 — CL-972 BUILT: the strict as-of leg as (a′), record-only (written 2026-11-30, session A1)
+
+**The ruling, quoted.** Ledger addendum 1445 (277796f9), R-CL972-1, Hussain: *"yes to each"*:
+(i) the leg is built as (a′), record-only, gating nothing; (ii) decision 3's expectation is
+corrected to "measurable only for bars published after `kept_blocks` reaches the running
+release". The four steps are `research/R-CL972-1-strict-asof-ask.md` (READY), and the gate this
+build reproduces is `scripts/mc_cl972_first_print_leg_r2.py` (eec8d357, GREEN 20 of 20 on both
+seeds, 3038b726).
+
+### Route (R4)
+
+**The claim, with its file and quote.** `adaptive_apex/research/pit_replay.py`, `replay_judged`:
+*"the paper engine over exactly the holdout it just read"*. Step 1 (our own data) and step 5 (the
+store of what happened) answered in Part 7: the replay reads today's file, the vintage ledger
+records digests only, and about 90% of window bars predate it. Step 6 (the ledger): R-CL972-1
+ruled the build. Nothing in the routing explains the gap away; it is the ruled build.
+
+### Check what exists (S3)
+
+`tools/capability_inventory.py --check first_print` (only the two gates), `--check kept_blocks`
+(`series/kept_blocks.py`, the writer, and the gates), `--check rebuild_vintage` (none), `--check
+as-of` (28 modules, none reading a kept block; `series/split_adjust.py` read for the per-bar
+transform the as-of series keeps). A grep for `kept/` and `"kept"` across `adaptive_apex/` and
+`scripts/` finds the writer (`market_data._record_vintage`, `kept_blocks.keep`) and no reader.
+**No module rebuilds a kept vintage or classifies a bar's first print; this build adds the one
+reader, `adaptive_apex/research/first_print.py`.** The served file is asked of the data layer
+through a new `market_data.served_path` (None where this process served no file), beside
+`source_identity`. The first wiring re-derived `cache_path` in `prepare_instrument`, and the
+focused run caught it red: `tests/test_f29_restated_caches.py`
+`test_plant_the_loop_asks_the_data_layer_and_opens_no_live_sidecar_itself` (*"assert
+'cache_path' not in seg"*), F29's I5 rule. That was corrected before landing. The step skipped
+was S3's read of the consumers of `source_identity`.
+
+### Differential (step 4)
+
+1. **The replay reads today's series** (decision 3's premise). Against it being the whole gap:
+   the replay runs in the judge's act on the judged bars (Part 7), so "as of the judging" already
+   holds; changing what it reads changes nothing without a record of first prints.
+2. **The estate keeps no first prints** (Part 7's finding, R-CL972-1 step 1). This is the gap the
+   ruling answered: a classifier that never reads a restated, backfilled or flipped bar as a first
+   print, and a rebuild from what `kept_blocks` keeps. Evidence that separates them: the run-2
+   measurement, 0 of 201 windows complete whatever the replay reads.
+
+### Gap (R3)
+
+**Missing:** a per-replay record of which window bars are first prints, and a replay on the
+series as first published where that series exists. **What the system does today in its
+absence:** every replay figure is on today's file; whether a value was ever restated is not
+recorded on the replay, and no as-of figure exists. **What the mechanism does that the check does
+not require:** it says WHY each window cannot be replayed as-of (the class counts and the reason),
+it records the served vintage it read, and from the day `kept_blocks` runs in the release it
+replays rebuilt vintages with no further build; the plants require only the classes and the
+rebuild.
+
+### Classification (step 6)
+
+Not money, a venue order, the universe or compliance, an amendment, an append-only rewrite or an
+external send. **New number:** `LAG_DAYS` = 7, CHOSEN A PRIORI (R-CL972-1 step 1, run 2;
+sensitivity 3 and 14 recorded there), shapes a record field only; the block is `decides: False`
+and `replay_judged` is read by no verdict (CL-721 "a"). Ruled; K05.
+
+### Pre-mortem (step 7): "it failed in a month. Why?"
+
+- **A COMPLETE window whose as-of figure is wrong because the file was republished between serve
+  and replay.** Closed: the leg reads the file's digest and is UNKNOWN unless it equals the served
+  digest (`test_plant_file_republished_since_served_is_unknown`).
+- **A transform on read (split, seam) differs on the as-of data.** Not re-decided: the as-of
+  series keeps today's per-bar transform by ratio. Stated in the module and on the record.
+- **Intraday windows read COMPLETE on a date-grain truncation.** Intraday is never kept
+  (`KEEP_SUFFIXES`), so a restated intraday year is LOST and an all-first-print window has today's
+  values by construction (SAME and EXTENDED never change an existing block); no rebuilt value
+  differs.
+- **A ledger row was lost** (a failed append; `_record_vintage` never raises). A missing EXTENDED
+  row makes bars look SEEN_LATE (closed, UNKNOWN); a missing restating row would leave a bar read
+  as FIRST_PRINT. Stated as the limit: the leg is as complete as the ledger.
+- **Cost:** measured below, about 12 ms a row.
+
+### Research (step 8), graded
+
+The step-2 sources of `research/R-CL972-1-strict-asof-ask.md` stand and are not re-researched:
+
+| Grade | Source | Bears on |
+|---|---|---|
+| A | Schwarz, Walter & Weiss, "Rewriting CRSP's History", JFQA 2026 (peer-reviewed, one study, not replicated) | restatements move cyclical results; **the other way:** the averages mostly not |
+| B | EODHD, "Data Methodology" (our vendor; sells the data) | no vintages are kept and corrections overwrite, so snapshots are the only route |
+
+Decided on A: whether vintage matters depends on the method, so it is measured, never assumed
+small. B shapes the design (keep dated snapshots).
+
+### Reconciliation (step 9)
+
+The code kept replaced years with no reader; the vault (decision 3, as corrected by R-CL972-1)
+asks for the as-of leg record-only; the research says dated snapshots are the only route. **They
+disagreed** on decision 3's expectation, and the ruling corrected it. Reconciled: the reader is
+built, and history before `kept_blocks` stays UNKNOWN.
+
+### Measured on our stores (step 10)
+
+`research/measure_cl972_built_leg.py --live-root` the live tree, record
+`artifacts/cl972_built_leg/run1.json`, measured on the live stores read-only, derived from data:
+the BUILT `first_print.reading` over every live replay row as if judged today. **203 of 203 rows
+UNKNOWN**; bars PRE_LEDGER 543,243, RESTATED_LOST 24,721, SEEN_LATE 11,842, FIRST_PRINT 17,124,
+RESTATED_KEPT 0 (no `kept/` folder exists under the running release). **Time per row: median
+0.012 s, p95 0.039 s, max 0.067 s** (3.06 s for all 203), the figure R-CL972-1 section 3 owed. It
+agrees with step 1's run 2 (0 of 201).
+
+### Simulation (step 13)
+
+**Simulation leg:** scripts/mc_cl972_first_print_leg_r2.py (pre-registered 38bd5f90, amended
+acf15c67, GREEN 20/20 both seeds, 3038b726). The build carries its classifier and rebuild in
+`first_print.classify` and `first_print.rebuild`, read on the date part of each stamp and on the
+row's observation time; the tests below run its plants through the built code and the estate's
+own writer.
+
+### Plants (step 12), run on the base before the fix
+
+`tests/test_cl972_first_print_leg.py`, 14 collected: P1 backfill (SEEN_LATE, none FIRST_PRINT),
+P2 correction with nothing kept (LOST, UNKNOWN), P3 correction kept (the as-of series equals the
+first-printed series bar for bar) and its truncation rule, P5 field flip, the
+republished-since-served and no-ledger plants; twins T1 daily appends (COMPLETE), T2 identical
+republish, T3 rebuild of an unrestated file; end to end through `replay_judged`: a kept
+correction's as-of figures equal the paper engine's on the first-printed series and differ from
+today's, a lost one records UNKNOWN and no figure, no source records its reason; and the judge's
+call passes `first_print_source`; `market_data.served_path` answers only for a served file. **On
+the base 24840555 (an export of it with the first 14 tests copied in): 14 failed, 0 passed** (no
+module, no argument; the twins test the same new mechanism). The 15th test, `served_path`, was
+added with the correction above and fails on the base by construction (no such function).
+**Built: 15 of 15 passed.**
+
+### Break-test (step 14)
+
+Reused holdout: the as-of replay reads the same window in the same act, one more paper run, never
+a new look on the replay ledger (it writes only into a temporary store). Hindsight labels: the
+same FILTERED labels as today's replay. Small N per cell: no statistic is formed from the leg.
+Uncounted trials: none; nothing selects on the as-of figure. Cost differences: the same
+`cost_side`. **A settled ruling it re-opens:** none; it is R-CL972-1 as ruled, and record-only per
+CL-721 "a". **An existing module it duplicates:** none (S3 above); the gate's reference code moves
+into one module and the gate stays as committed.
+
+**Agreement:** the code (the built reader over the estate's own writer), the vault (R-CL972-1 as
+ruled, decision 3 as corrected) and the research (no vendor vintages; snapshots the only route)
+agree: the leg is honest and is UNKNOWN for every live window today. **Where they disagree:**
+nowhere left on the build. The one open point is outside it: `kept_blocks` (R-F14L-1,
+provisional) is not in the running release, so RESTATED_KEPT stays 0 until it is.

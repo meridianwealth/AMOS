@@ -112,6 +112,7 @@ _TRUSTED_READINGS = {}       # F43: R-TB-4 readings by (instrument@iv)
 _FIRST_BLOCK_READINGS = {}   # F03 / CL-941, CL-948: what `series/first_block` neutralised, by (symbol, interval) (PROVISIONAL, ledger 0766b79b)
 _HOURLY_ROWS = {}            # F02 / CL-409: the 1h rows a 4h/8h series was resampled from, per (symbol, interval) — read by `prepare_instrument`, split into hourly P&L for g4 by `judge_survivor`
 _SOURCE_READINGS = {}        # F29 (CL-120): the cache file's published identity per (symbol, interval) — read from its sidecar by `prepare_instrument`, carried onto the judged row's `data.source` by `judge_survivor`
+_SOURCE_PATHS = {}           # F199 / CL-972 (R-CL972-1): the cache file the data layer served per (symbol, interval), for the PIT replay's first-print leg only; set only where `source_identity` named a file
 #: Build order line 8 (item 5, 2026-09-18): the sweep's prediction seam —
 #: fitted ONCE per sweep pass from the record as it stood at sweep start,
 #: registers an expectation for every cell BEFORE it runs, resolves it in
@@ -2711,7 +2712,12 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # the convention version in force included
         conventions=_conventions(),
         # F199 / CL-58 (b): the point-in-time companion reads the live breadth cache, never fetches
-        companion_provider=_pit_companion.live_provider())
+        companion_provider=_pit_companion.live_provider(),
+        # F199 / CL-972 (R-CL972-1, ledger 1445): the served file and digest, so the replay's
+        # first-print leg reads that file's vintage ledger (record-only)
+        first_print_source=({"path": _SOURCE_PATHS[(inst_key, interval)],
+                             "digest": (_SOURCE_READINGS.get((inst_key, interval)) or {}).get("digest")}
+                            if (inst_key, interval) in _SOURCE_PATHS else None))
 
     # F176 / CL-697 (RULED f5c169cc): the sample-size door reads the
     # walk-forward WITH per-fold refit plus the holdout, as one look; purge
@@ -5141,6 +5147,13 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
             source_identity as _source_identity)
         _SOURCE_READINGS[(sym, hunt_iv)] = _source_identity(
             spec.get("symbol") or sym, hunt_iv)
+        # F199 / CL-972: the served file itself, for the replay's first-print leg,
+        # ASKED of the data layer (None where it served none), never re-derived here
+        _SOURCE_PATHS.pop((sym, hunt_iv), None)
+        from adaptive_apex.data_vendors.market_data import served_path as _served_path
+        _sp = _served_path(spec.get("symbol") or sym, hunt_iv)
+        if _sp:
+            _SOURCE_PATHS[(sym, hunt_iv)] = _sp
     except Exception as exc:                            # noqa: BLE001
         _SOURCE_READINGS[(sym, hunt_iv)] = {
             "file": None, "digest": None,

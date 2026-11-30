@@ -500,6 +500,16 @@ def source_identity(symbol: str, interval: str) -> dict:
     return out
 
 
+def served_path(symbol: str, interval: str) -> Optional[str]:
+    """The cache file this process's data layer served for `symbol`@`interval`,
+    or None where it served none (a faked `get_bars`, a series from elsewhere).
+    F199 / CL-972 (R-CL972-1): the PIT replay's first-print leg reads that
+    file's vintage ledger. ASKED of the data layer, like `source_identity`,
+    never re-derived by a caller beside the live cache (F29's I5 rule)."""
+    p = cache_path(symbol, interval)
+    return str(p) if str(p) in _TOUCHED else None
+
+
 def cache_path(symbol: str, interval: str) -> pathlib.Path:
     """The cache file `get_bars(spec, interval=...)` reads or writes for
     `symbol` — the one spelling of the stem, so a reader can name the file a
