@@ -407,3 +407,5 @@ Graded restatement of what the decision rests on:
 | A | same instance, randomized order | Laaber et al. 2019, abstract, section 2 |
 | B | start at 30 repetitions | Kalibera and Jones 2012, section 2 |
 | D | I+r meets K1, K2, K3; P picks wrong 12 of 120 | this run, b810c0bc |
+
+**Dated note, 2026-11-30 ~15:45Z, written after run 1 and BEFORE run 2 (it changes no bar, design, seed or option):** tools/ask_readiness.py reads run 1 NOT READY on G1, because the gate landed in the pre-registration's own commit b810c0bc instead of alone after it. Run 1 stands as recorded in section 5 and is not re-scored. The gate is now committed ALONE, with a docstring line only (no logic change), and run again (run 2) with the same command, seeds and bars. **Fixed now for the two runs together:** an option is adopted only if it meets K1, K2 and K3 in BOTH runs, and V1 and K0 hold in both; the cheapest such option is adopted; if run 1 and run 2 disagree on an option, that option is not adopted, and the disagreement is reported. This is stricter than section 4's rule read on one run, never looser.
