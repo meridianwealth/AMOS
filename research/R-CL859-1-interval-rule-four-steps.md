@@ -1,0 +1,110 @@
+# R-CL859-1: which rule reads the CL-655 gate's design decision, the four steps run fresh
+
+F158-VRP-PATH-CACHE-KEY / CL-859. Session A10, worktree wt-A10, 2026-11-30. **Status: research. Nothing is built.**
+
+**Four-step: step 1 of 4**
+
+**Why this note.** `research/R-CL859-timing-verdict.md` section 11 (addendum 1398) left R-CL859-1 as a
+self-resolved provisional: the gate reads its D1/D2 decision on the POINT ratio (P, in force as built, 442dc8eb),
+and the paired-interval rule pre-registered in that note's section 10 (prereg 5febc1b1) failed its J3. It named
+three options and recommended (I+). amos-assistant (2026-11-20 ~14:40Z) recorded (P) in force and asked for the
+four steps on (I+) as their own act, one commit per step, in a fresh note. That note is the source here; nothing
+in it is changed.
+
+**The decision.** What reads CL-655's pre-registered rule *"prefer one that is also exact on S8 only if its added
+per-config cost is under 10% of D1's whole walk"* (`research/R-CL655-vrp-path-key.md` section 7) on a machine
+whose load moves:
+
+- **P**: the point ratio `(cost["D2"] - cost["shipped"]) / cost["shipped"]`, each cost a best-of-15 timed in two
+  sequential blocks (as built, `scripts/mc_cl655_vrp_path_key.py` `run`).
+- **I**: the paired interval, n = 15 alternating pairs, order statistics 4 and 12, D2 only if the upper end is
+  under 0.10 (section 10.1 of the source note).
+- **I+**: the same with n = 31, order statistics 10 and 22.
+- **O4** (named so it is broken, not silently passed over): the gate stops deciding and only reports the costs.
+
+The 0.10 line is CL-655's and does not move under any option (R3).
+
+## 1. Step 1: break each option alone, on our stores
+
+### 1.1 What the stores say
+
+Read 2026-11-30 ~13:30Z. Derived from data:
+
+- **The gate's own records** (`artifacts/mc_cl655_vrp_path_key/`, six records of 2026-11-11, the live tree): every
+  one reads `decision` D1_shipped, with `d2_overhead_vs_shipped` 0.317 to 0.386. Walk cost at seed 655: shipped
+  0.00275 s, D2 0.00381 s, D0 0.00273 s per 1733-bar walk.
+- **The CL-859 run record** (`research/R-CL859-gate/mc_cl859_run1_5febc1b1.json`, 120 runs per rule, seeds 655,
+  20261111, 20261120): the point rule's 60 quiet readings run from **-0.038 to 0.835**, its 60 loaded readings from
+  0.079 to 0.579. The paired interval's lowest upper end was 0.287 in both states. The cheap design (true
+  overhead 0) was picked 54 of 60 quiet and 57 of 60 loaded; its highest upper end was 0.165 quiet and 0.147
+  loaded; the median interval width 0.115 quiet and 0.052 loaded (cheap) and 0.136 and 0.061 (D2).
+- **Who consumes `decision`** (R4 step 4): a grep of `adaptive_apex/`, `tools/` and `scripts/` for `cl655` finds
+  only the gate, the CL-859 simulation and `tests/test_cl655_vrp_path_key.py`; the test asserts `decision` is one of
+  the two designs and asserts `decide` on fixed samples, never the live value (442dc8eb). No code acts on the
+  decision. Its reader is a person, or a later session, reading a record to know which design the evidence picks.
+- **The digest**: `decision` and I3 are already outside it (442dc8eb), so no option here can move I6.
+
+### 1.2 P, the point ratio (as built)
+
+**Breaks.** On the record it picked a design that is about 30% dearer (paired 0.30 to 0.35) in **10 of 120** runs, 9
+of them on a machine without my burners. A single reading on this machine spans -0.04 to 0.84 for one true value
+near 0.32; it is not a measurement of the overhead, it is a sample of the load. Georges et al. (A, cited in the
+source note section 8) name exactly this: single-number comparisons *"can even lead to incorrect conclusions."*
+
+**What limits the damage:** nothing acts on `decision` (1.1), and the six standing records all read D1_shipped.
+A wrong pick lands only in a record, where a reader may take it as the evidence choosing D2. That is the harm: a
+record that states a design choice the evidence does not support, at about 1 run in 12.
+
+### 1.3 I, the paired interval at n = 15
+
+**Breaks on J3.** It never picked D2 wrongly (0 of 120), but it failed to pick a free design in 6 of 60 quiet and 3
+of 60 loaded runs. Its upper end for a zero-overhead design reached 0.165. The interval's own sampling error is
+the cause the record supports: at n = 15 the upper end is the 12th of 15 per-pair ratios, and a median width of
+0.115 puts the upper end near 0.06 on a typical run and above 0.10 on the wide ones. It fails toward the status
+quo (D1_shipped stays), never toward a dearer design.
+
+### 1.4 I+, the paired interval at n = 31
+
+**Breaks on its own premise, read from the record, unless the width falls faster than sampling theory says.** The
+source note's case for I+ is that narrowing cures J3. For an order-statistic interval the width falls about as
+1/sqrt(n): 15 to 31 pairs scales it by sqrt(15/31) = 0.70 (chosen a priori: the standard rate for a quantile
+interval of i.i.d. draws; whether our pairs are i.i.d. is exactly what is unmeasured). Applied to the record, the
+cheap design's highest upper end 0.165 becomes about 0.115, still above 0.10. So **I+ as stated is not shown to
+reach 60 of 60**; on the record's own spread it would still miss on the widest runs, perhaps 1 to 3 in 60
+(derived from data, by that scaling; not measured at n = 31).
+
+Two further breaks, each alone:
+
+- **Coverage is not the cure's only lever.** The miss is a one-sided question (is the overhead shown UNDER 0.10?),
+  but the rule spends a two-sided 96.5% interval on it: at n = 15 the upper end alone misses high with
+  probability 0.0176 (the source note, 10.1), and at n = 31 0.0147. A one-sided bound at the same 2.5% miss would
+  sit lower. I+ keeps the two-sided construction, so part of its width is spent on the lower end, which the rule
+  never reads.
+- **Pairs are not independent if load arrives in bursts longer than a pair.** A pair is two walks of about 3 ms;
+  a scheduler time slice is, to my knowledge, of the same order or longer (unsourced here; step 2 is to source
+  it). A burst covering several consecutive pairs moves several
+  ratios at once, which more pairs dilutes but does not remove. The record holds no per-pair ratios, so this is
+  unmeasured here; step 4 must record them.
+
+**Cost is not a break:** 31 pairs of 3 ms walks add about 0.1 s a gate run (derived from the walk cost in 1.1).
+
+### 1.5 O4, the gate stops deciding
+
+**Breaks on R3 and on CL-655's own record.** CL-655 fixed the rule before its run (*"the choice here ... is
+engineering's, made by a rule fixed before the run"*). Removing the reading changes the check to accommodate the
+build, which R3 forbids in the same act; it would go through section 46.3's route with its own evidence. Out.
+
+### 1.6 What survives step 1, and what step 2 must answer
+
+- **P** survives only as the status quo whose harm is bounded by nobody acting on the field; it keeps writing a
+  wrong design pick into about 1 record in 12.
+- **I** survives, with a measured conservative miss of 6 in 60 quiet.
+- **I+** survives as a direction, not as stated: the record's own spread says n = 31 alone may not reach 60 of 60.
+- **O4** is out.
+
+Step 2 must find, quoted from primary sources: (a) whether a one-sided distribution-free bound on a median (or on
+a paired difference) is the standard construction for a "shown below a line" question, and what it costs in
+coverage; (b) how per-pair timing ratios behave on a loaded machine (independence, bursts), and what the
+literature does about it (repetitions per pair, interleaving, outlier handling); (c) a source arguing the other
+way, for the point minimum (Chen and Revels, already in the source note) or against equivalence-style testing of
+performance; (d) how many repetitions the benchmarking literature finds sufficient to detect a 10% difference.
