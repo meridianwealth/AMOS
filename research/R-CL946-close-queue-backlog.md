@@ -1343,6 +1343,131 @@ one.
 - **Not done here:** the measurement J needs (whether attributing timeouts is what lets CLOSED runs close) stays
   owed, if J is ever asked.
 
+## 25. Step 1, part K (cycle 4) — a weekly full close against a close per cluster, measured on the record
+
+**Four-step: step 1 of 4 (cycle 4).** Asked for by amos-assistant, 2026-11-30, at Hussain's ask: "is one WEEKLY FULL
+CLOSE, over every cluster built that week at one pinned commit, better than a close per cluster? His aim: if the
+weekly close fails, we get the list of clusters solved and troubleshoot the reds, rather than reopening each
+cluster." Then a hybrid, "e.g. a weekly G with per-cluster R/B/T". Research only; nothing is claimed.
+- **How it was read:** read-only, 2026-11-30 ~14:50Z (`date -u` 14:52Z), by `research/measure_cl946_weekly_close.py`
+  (committed with this section). The script reads `data/governance/close_queue.jsonl`,
+  `data/governance/gate_verdicts.jsonl` and `data/governance/promotion_acts.jsonl` under the live root, plus
+  `git log --first-parent` of the live line.
+- **The weeks:** Monday 00:00Z to Monday, 11-09, 11-16 and 11-23. The closure digest begins 11-09 (CL-592), so
+  nothing earlier is read.
+- **One approximation, stated:** a commit's gates are selected with `release_gates.select` over the gate index of
+  THIS tree (568 gates), not each week's own index. The selection counts below are therefore approximate.
+
+**What the record already holds: a full G at one pinned commit, every night.**
+- The nightly promotion (`adaptive_apex/governance/promotion.py`, ARCH-06 §28.A-D) runs the gates at ONE commit a
+  night. It writes them to the gate record with `source` `release_gate`.
+- From 11-21 it ran 524 gates a night (568 are in the tree today). That cost 40.9 to 45.6 gate-hours a night,
+  median about 44.
+- **It read 128 to 139 gates non-GREEN on every night.**
+- **None of the 24 promotion acts on record promoted.** Each carries 8 to 105 `new_failures` (gates and tests) "not
+  carried by name with a fault id".
+- **So a weekly close read as ONE verdict would fail every week on the record.** The all-or-nothing form is broken
+  before it starts. Only the form Hussain named can work: a per-cluster list, with the reds sent to troubleshooting.
+
+**Per week, the two designs side by side** (derived from data):
+
+| Week of | Closes submitted (clusters) | Runs CLOSED / NOT / DIED | Per-cluster G today, h (close + attribution) | Promotion G, h | Commits on the line | Clusters named in subjects |
+|---|---|---|---|---|---|---|
+| 11-09 | 129 (71) | 39 / 32 / 2 | 213.4 (185.9 + 27.5) | 158.7 | 740 | 104 |
+| 11-16 | 220 (126) | 6 / 34 / 24 | 269.5 (172.7 + 96.8) | 218.5 | 1,631 | 137 |
+| 11-23 | 8 (8) | 4 / 12 / 0 | 510.2 (281.2 + 229.0) | 309.1 | 103 | 21 |
+
+- **The weekly design's G, if its pin is the week's last promotion commit:**
+  - The head side is that night's record: no new runs.
+  - The base side is the week's first night: no new runs.
+  - What remains is attributing the gates new in the week: non-GREEN on the last night, GREEN on the first.
+
+| Week of | Non-GREEN on the last night | of which standing (non-GREEN on the first night too) | absent on the first night (new gates) | NEW in the week | Linear pairs (CL-441), gate-h | Bisection, gate-h | Clusters touched by a new red | Clusters per new red, median |
+|---|---|---|---|---|---|---|---|---|
+| 11-09 | 66 | 60 | 4 | 2 | 214.8 | 4.3 | 83 of 104 | 53 |
+| 11-16 | 130 | 65 | 42 | 23 | 1,747.5 | 72.0 | 113 of 137 | 28 |
+| 11-23 | 138 | 130 | 0 | 8 | 10.0 | 3.5 | 12 of 21 | 3 |
+
+- **How the two culprit-search costs are computed:**
+  - Linear is 990's rule as built: two runs per commit that selects the gate.
+  - Bisection is red_cause's model for tests: ceil(log2(n+1)) + 2 runs per gate, at the gate's median GREEN time.
+- **What the weekly form saves, read as a ceiling:**
+  - Bisection: 4 to 72 gate-hours a week, against 213 to 510 today.
+  - Linear attribution at a week's width costs up to 1,748 gate-hours. That is more than the pool's 672 a week (96 a
+    day), so **the weekly form is affordable only with bisection, which re-opens 990**.
+
+**Each break, measured on the stores.**
+- **(a) The noise floor: a "new red" is often not a change.** On consecutive promotion nights at the SAME commit
+  (11-21/22, 11-23/24, 11-25/26/27/28), 2 to 8 gates went GREEN to non-GREEN on the same bytes, a median of 4 a
+  night. Most were TIMEOUT. A week's "new" reds therefore include flips that no commit made.
+  - red_cause's guard, the head probed first, catches these, at one gate run each.
+  - Section 21 found that a head TIMEOUT re-run times out again about 9 in 10 times. So the guard will often read
+    such a red as still red, with no culprit.
+- **(b) The blast radius: an unattributed red holds most of a busy week.**
+  - In the weeks of 11-09 and 11-16, a new red was selected by a median of 53 and 28 clusters' commits.
+  - 83 of 104 and 113 of 137 clusters were touched by at least one.
+  - Attribution's success rate on the record, from the test causes of 11-09..29 (211 causes): OWN 3, PEER 43, ENV
+    72, UNKNOWN 93. **44% UNKNOWN.**
+  - Applied to the weekly list, an UNKNOWN red either holds every cluster it touches (most of the week) or holds none
+    of them, and the second hides a regression.
+- **(c) The culprit windows widen.**
+  - Today's test-red windows (the first probe of each cause, n 135) have a median of 292 commits (quartiles 92 and
+    660, max 1,304).
+  - A week is 103 to 1,631 commits, inside MAX_PROBES 14 for bisection. But UNKNOWN's recorded reasons ("the probe at
+    the window's start could not run", "1304 commits in the window need 15 probes, over the budget of 14", "red
+    already at the window's start") grow with the window.
+- **(d) R/B go stale while a close waits.**
+  - Of the 130 finished runs from 11-09 that read a verdict, 7 failed R or B. Their median wait from submit to start
+    was 5.2 days, against 0.4 days for the other 123.
+  - The hand moved under the queued close (for example F184's CL-978, F104's CL-974).
+  - A weekly close checked R/B up to 7 days late would do the same. **R, B, A, L and H are minutes of reading and
+    belong at submit.**
+- **(e) T is already proved nightly.**
+  - The promotion's sealed suite runs every test (1079), and its acts name 1 to 44 failing tests a night.
+  - Per-cluster T is a median 0.68 h (section 17), 3.3% of verify. **T is not where a weekly design saves.**
+- **(f) It duplicates an existing module unless it reads it.**
+  - A weekly G that ran its own 44 h at its pin would duplicate the night's promotion run.
+  - Reading the promotion's record by commit key is what `gate_verdicts.split` already does for a GREEN.
+  - But a head-side non-GREEN is never read (`side="head"` returns no failing row). So a close pinned at the
+    promotion's commit would still re-run about 130 non-GREEN gates, many of them TIMEOUTs at 900 to 13,000 s.
+  - **Reading a head non-GREEN at the same commit on the same day is a new rule.** It is option I of section 22,
+    moved to the head side. Reading a RED or a TIMEOUT never hides one (it blocks or is attributed); what it changes
+    is a flake that a re-run would have passed.
+- **(g) The same measures, night to night** (the nightly variant). 10 pairs of consecutive promotion nights on
+  different commits:
+  - New non-GREEN per night: 1 to 13. Commits between: 1 to 650. Bisection: 0 to 23.1 gate-hours a night.
+  - Clusters touched by a new red: 0 to 74.
+  - On three quiet nights, 13 new reds (all but two TIMEOUT) were selected by NO commit in the window. Those read ENV
+    without a run.
+
+**The options, for step 2 and step 3** (each broken above; none recommended yet):
+
+| Option | What it is | G cost a week, ceiling (derived from data) | Latency to a verdict | Breaks carried to step 3 |
+|---|---|---|---|---|
+| **W0** | today: a close per cluster | 213 to 510 gate-h | backlog about 40 days (section 17) | — |
+| **W1** | Hussain's form: one weekly close at the week's last promotion commit; G read from that night and the week's first; new reds bisected over the week; R/B/A/L/H/T per cluster at the pin; out: a CLOSED list and a red list with culprits | 4 to 72 gate-h of bisection (plus re-runs of the head non-GREEN unless (f) is ruled) | up to 7 days, then bisection | (a), (b) at the week's width, (c), (d), 990 (bisection), (f) |
+| **W2** | the nightly variant: each cluster's close is judged on the first promotion night whose commit holds its fold; new reds bisected over that night's commits | 0 to 23 gate-h a night, the same total, smaller windows | at most one night, then bisection | (a), (b) per night, 990, (f) |
+| **W3** | the assistant's hybrid: R/B/A/L/H (and T) per cluster at submit; G from W1 or W2 | as W1 or W2 | R/B at submit; G as W1 or W2 | the same as its G; fixes (d) |
+
+**Settled rulings each option meets** (R2: read, not re-asked):
+- **1116 (every selected gate runs).** Kept by W1 to W3: the promotion runs every gate in its tree.
+- **1113 / R-CL604-1 (same-day GREEN reuse).** Kept for the GREENs. Cycle 3 found one hidden RED in each window for
+  same-day reuse on two live-state or load-dependent gates (section 24). Those gates would need excluding or a
+  re-run.
+- **990 / R-CL441-1 (re-run per fold commit against its parent).** Every W option needs bisection in place of pairs at
+  this width. **A ruling question.**
+- **773 / CL-572 (the owner's submit is the close).** W2 and W3 keep it: the submit enrols the cluster, and the
+  verdict comes at the night's or the week's read. W1 batches the verdict; whether that is still the owner's close is
+  for step 3 to state.
+- **1079 (the nightly promotion is the one full-suite proof).** W1 to W3 read it rather than duplicate it.
+- **1110 (one automatic re-run of an all-PEER/ENV close).** Under W2, the re-run is the next night.
+
+**Not measured here, owed to the gate:**
+- How many clusters W1 and W2 would CLOSE. That needs the record replayed in order: each cluster's fold placed at
+  the first promotion commit that holds it, and its selected gates read from that night.
+- How a bisection over gates would label reds. No gate bisection has ever run here, so its UNKNOWN rate is not on
+  the record. The test causes' 44% is the nearest reading, and it is a reading of a different kind.
+
 ## Sources
 
 | Grade | Source | Used for |
@@ -1361,6 +1486,7 @@ one.
 | D | `data/governance/gate_verdicts.jsonl` TIMEOUT rows by closure digest; WAIT-versus-TIMEOUT over 32 run and promotion logs; `release_gates.py` `GATE_BUDGETS_S` and its CL-423 (C) comment; register row CL-423 | section 19 |
 | A | the five peer-reviewed sources graded in section 20 (cycle 3, Step 2); B the Bazel specifications; E one preprint | section 20 |
 | D | `scripts/mc_cl946_attribution_reuse.py` (gate 17ee3851), one scored run 2026-11-29 over `gate_verdicts.jsonl` sha256 706314de71016ad4 | section 24 |
+| D | `research/measure_cl946_weekly_close.py`, run 2026-11-30 ~14:52Z over `close_queue.jsonl`, `gate_verdicts.jsonl`, `promotion_acts.jsonl` and `git log --first-parent` of the live line; same-commit night flips read with its `gate_side` | section 25 |
 
 **Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py; scripts/mc_cl946_attribution_reuse.py
 
