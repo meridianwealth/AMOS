@@ -514,3 +514,72 @@ but never asked what v does in the EB form. That is the question Efron's shrinka
      this world: an UNSHRUNK H must lose to D. The decision compares A against D.
   3. The gate, then the results.
 - **The register row:** CL-978's defect stands, since wf = dev is still not what the system's walk-forward is. Its fix is now (a), not (b).
+
+## 6. Step 3 (round 2) — the recommendation restated after the round-1 results
+
+Round 1's results (523f2976) contradict the round-1 recommendation (b). This step restates the
+options in that light. Steps 1 and 2 stand as written; their measurements were not wrong, only
+their reading of (b) was (5.1).
+
+### 6.1 Each option, broken again
+
+**(b) four tests: DROPPED.**
+- In A7's world with a real walk-forward, its RMSE is 1.70 to 2.39 times the shipped estimator's in
+  every world on every seed, with a bias of about +0.6 (5).
+- On our stores, its tau2 rose from 0.134 to 0.449 (step 1). That is the same under-shrinkage, seen
+  on our own cells.
+- It cannot be made honest without a new v, and that new v would be a new estimator, not this
+  option.
+
+**(d) keep wf = dev: the INTERIM.**
+- In the world it is beaten by (a) in 11 of 12 world-seeds, but only by 0 to 16%. It is far ahead
+  of (b).
+- Its v, with dev counted twice, is what does the shrinking.
+- Its record says *"dev (the gate's wf = dev)"*, which is true of the gate and false of the system
+  since CL-697. Interim fix: the words change to say that wf is the development figure standing in
+  for a walk-forward reading the rows do not yet carry. No figure moves.
+- **Holds where:**
+  - it re-opens nothing ruled;
+  - 0 of 49 predictions of record are fixed, so nothing yet stands on it;
+  - and it is what the world scores second best.
+
+**(a) the real walk-forward with the shipped v: the TARGET.** Three parts:
+- **Recording (engineering, no decision path).**
+  - `fold_refit.RefitReading.oos` already holds the folds' out-of-sample returns apart from the
+    holdout's.
+  - `scripts/loop_background.py` (around line 2736) concatenates them (`_wr = list(_rr.returns)`)
+    and records only the concatenation.
+  - The build records `sharpe(_rr.oos)` and `len(_rr.oos)` beside it on each new row. That is a
+    field added, no reading changed.
+- **Re-admission (an ask):** once at least PRIOR_MIN_CELLS (30, the estate's existing floor) cells
+  carry the figure, EB_HC's fifth test reads it, with v unchanged.
+- **Broken where:**
+  - In the world, (a)'s gain over (d) is small. A/D is 0.967 in MAIN on two seeds and 0.993 on the
+    third, and the gain comes mostly from DECAY (0.84).
+  - Its v assumes the walk-forward's noise equals dev's (perfect correlation). The world measured
+    the correlation at 0.75 to 0.80. Valassi says assuming full correlation is not conservative.
+    Round 2 measures whether that matters.
+  - 27 of 183 cells read `oos_bars = 0` today, so a fallback is owed: on such a row, wf = dev, and
+    the row is labelled as such (pre-mortem 2).
+
+### 6.2 The recommendation (round 2)
+
+**(d) now, with the record's words corrected; (a)'s recording built now; (a)'s re-admission asked
+when 30 cells carry it.**
+
+**Asked of Hussain:** nothing changes the ruled estimator this round. R-CL978-1 becomes a ruling
+on the PLAN:
+- keep EB_HC as ruled, interim;
+- record the true walk-forward;
+- re-admit it, with v unchanged, at 30 cells.
+
+**Round 2's simulation decides whether "v unchanged" is good enough.**
+- In A7's world: does A, with the shipped v, beat D in MAIN on every fresh seed?
+- And does A, with a v that carries the walk-forward's measured correlation, do no better than A
+  with the shipped v, within A7's 5% band?
+- If the correlation-aware v is materially better, the re-admission carries it instead, and the
+  correlation becomes a measured figure owed with the recording.
+
+**What would overturn it:** if A with the shipped v loses to D in MAIN on any fresh seed, then (a)
+is not worth re-admitting in this world. The recommendation becomes (d) alone, with the words
+corrected and the walk-forward recorded for later study only.
