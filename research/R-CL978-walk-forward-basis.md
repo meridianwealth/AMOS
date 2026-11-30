@@ -59,3 +59,77 @@
 2. **Step 2: research at the breaks, graded.** Walk-forward versus in-sample as forecasts of out-of-sample Sharpe (Bailey, Borwein, Lopez de Prado and Zhu on backtest overfitting; Lopez de Prado on purged walk-forward; at least one source arguing that walk-forward adds little over a single holdout).
 3. **Step 3: a recommendation.**
 4. **Step 4: a pre-registration, then the gate,** extending A7's world with a refit walk-forward (each fold's variant chosen on its training bars, read on its test bars inside dev), scored on all four worlds at fixed and fresh seeds.
+
+## 1. Step 1 — every option broken alone on our stores
+
+Session A6, 2026-11-30, at 0708476d. Measured with `research/measure_rcl978_1_options.py` on the live
+judged rows, read only. That script is committed with this step, and it measures; it decides nothing.
+
+**The stores, now:**
+- 7,067 judged rows. 203 of them carry the replay that `figures` needs (the measured state).
+- All 203 carry `sample_reading.reading == "walk_forward_refit_plus_holdout"`. On 2026-11-20 it was
+  69 of 6,933.
+- Taking the earliest measured row per strategy (the cells EB_HC's prior is fitted on) gives 183
+  cells. 27 of them read `oos_bars = 0`, so their reading is the holdout alone.
+- **A walk-forward-ONLY Sharpe is recorded on 0 rows.** `sample_reading` carries only the
+  concatenation of walk-forward and holdout returns (route step 5).
+
+**The options, each against (d) as shipped, over the 183 cells.** Same prior fit (moments,
+`fit_prior`'s rule), same conversion.
+
+| Option | Prior m | tau2 | eb_hc median [IQR] | Cells > 0 | Cells moving > 0.1 vs (d) | Sign flips vs (d) | Spearman vs (d) |
+|---|---|---|---|---|---|---|---|
+| (d) wf = dev, as shipped | 0.298 | 0.134 | 0.290 [0.148, 0.382] | 159 | — | — | — |
+| (b) four tests (wf dropped, v re-weighted) | 0.240 | 0.449 | 0.215 [-0.064, 0.489] | 124 | 120 | 35 | 0.962 |
+| (c) wf := the recorded wf+holdout reading | 0.233 | 0.0145 | 0.232 [0.210, 0.244] | 183 | 103 | 24 | 0.946 |
+| (a) wf := a walk-forward-only Sharpe | not computable: recorded on 0 rows | | | | | | |
+
+**(d) Keep wf = dev, and say so in the record.**
+- **Broken:** it counts the in-sample figure twice (2 of 5 weights).
+- On our cells, its prior mean (0.298) is the highest of the three options, and it reads 159 of 183
+  cells positive.
+- The development Sharpe is the figure most inflated by selection. On the 66 rows of 2026-11-20 the
+  medians were dev 0.27, wf+holdout 0.11 and holdout -0.04 (route step 5).
+- So (d) holds every new strategy's prediction of record nearer its in-sample figure than the
+  measured out-of-sample readings support.
+- Its basis expired with CL-697 (route step 3).
+- **Holds where:** it re-opens nothing ruled. Today it reaches no decision (route step 4).
+
+**(b) Drop the walk-forward test (four tests).**
+- **Broken:** it moves 120 of 183 cells by more than 0.1 and flips the sign of 35.
+- It changes the estimator that R-L02-3 (a) ruled, both its tests and its v. That is the settled
+  ruling it re-opens, and it is an ask, not a build.
+- Its larger tau2 (0.449 against 0.134) shrinks less, so the spread of expectations triples (IQR
+  0.55 against 0.23).
+- **Holds where:** it uses only figures the rows already carry, and no test is double-counted.
+
+**(c) Use the recorded wf+holdout reading as the walk-forward.**
+- **Broken:** the reading contains the holdout's own bars, so the holdout's noise enters H three
+  times (holdout, full history, this).
+- Carried in v, that collapses tau2 to 0.0145. Every cell is then shrunk to about 0.23 (IQR 0.034),
+  and all 183 read positive, which erases the differences between strategies that the estimator
+  exists to rank.
+- In 27 cells the "walk-forward" is the holdout alone (`oos_bars = 0`).
+- This is G3 of the differential, measured.
+- **Holds where:** nothing.
+
+**(a) Record a walk-forward-ONLY Sharpe and re-derive EB_HC.**
+- **Broken today:** the figure does not exist on any row.
+- It needs a change to `scripts/loop_background.py`'s reading (`fold_refit.refit_reading` keeps
+  the walk-forward returns before they are concatenated), and new rows to accumulate.
+- It needs v re-derived for a reading whose bars lie inside dev but were traded by fold-selected
+  variants.
+- And it needs a re-gate (differential G2 (iii)).
+- Until enough rows carry it, the fifth test needs a declared fallback for older rows (pre-mortem
+  2).
+- **Holds where:** it is the only option that gives the fifth test the meaning Hussain's five tests
+  give it.
+
+**What step 1 settles.**
+- (c) is dropped: it cannot be made honest, by the break-test's own rule.
+- (d) is the do-nothing baseline, and it is measured as biased toward in-sample.
+- (a) and (b) are the live candidates. (a) costs a build plus accumulation time; (b) is available now.
+- A combination is the obvious refinement for step 3: (b) now, and (a) when its rows exist.
+- The size of the bias in (d) against a TRUE walk-forward cannot be measured on our stores, because
+  (a)'s figure is absent (R4 (c): an absence of measurement places no bound). That needs step 4's
+  simulation.
