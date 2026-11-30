@@ -113608,3 +113608,17 @@ LEFTOVERS: no --root argument for the gate — `LIMIT — four modules bind thei
 LEFTOVERS: no full-text A source arguing for live-state checks was read — `LIMIT — Sridharan and Basiri et al. could not be read in full, recorded as NOT USED in the note`
 
 FILES. `scripts/mc_f10_cost_input.py` (`i8`, `_i8_world`, `_i8_live`, `_refused_absent`, `i8_world_status`, `missing_stores`, `main`), `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`), `tests/test_cl913_gate_plant_own_world.py` (new), `research/R-CL913-gate-plant-own-world.md` (new), all at 799cb54f.
+
+## Addendum 1453 — F72-FILL-CAPTURE-UNSCHEDULED handed back to A12 for a fresh close: fold note for CL-992 committed, the close waits only on M14-E24's routing (session A12, worktree wt-A12, 2026-11-30)
+
+F72 was handed back to A12 on 2026-11-30 (batch B-2026-11-30, amos-assistant) after its stale close F72-20261119T141840Z-281 was cancelled. Nothing was rebuilt: CL-992 stands as built at 0091c4c7 and recorded in addendum 1443.
+
+- **Fold note.** `adaptive_apex/governance/fold_notes/F72-FILL-CAPTURE-UNSCHEDULED.json` disposes 992 as DONE under addendum 1443, committed at c26a7d33, for the close runner to apply (CL-676). `fold_note.check` reads it with no refusal, and its bytes equal `fold_note.render`.
+- **Hand-off check, read 2026-11-30 at c26a7d33 with `--no-tests`:** B and H pass. R fails on one cause only: M14-E24 reads OPEN and CL-992, its last open carrier, is folded by this hand (CL-961). Its remaining condition is a live fill, which is data, not code. Whether it gets a waiting carrier row through the door or is closed citing 0091c4c7 is with Hussain through amos-assistant. The close is not submitted until he rules.
+- **What a later reader should not infer:** this addendum adds no code. Check A on a re-handed (not close-only) hand reads an addendum dated on or after the hand-out, so this one exists to carry the hand's record, not a new build.
+
+RULINGS: none raised here. M14-E24's routing is with Hussain through amos-assistant (asked by addendum 1443's LEFTOVERS).
+
+LEFTOVERS: M14-E24 has no open carrier after CL-992 folds, and the close's check R holds until it is routed — `LIMIT — its routing is Hussain's, relayed by amos-assistant`
+
+FILES. Commit c26a7d33: `adaptive_apex/governance/fold_notes/F72-FILL-CAPTURE-UNSCHEDULED.json` (new). Build commit 0091c4c7 as addendum 1443 records. Tests: none run (a fold note and a ledger record; T runs at the close).
