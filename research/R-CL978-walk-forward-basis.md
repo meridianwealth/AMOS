@@ -3,7 +3,6 @@
 - **Session:** A6, worktree wt-A6, 2026-11-20.
 - **Row:** CL-978 (K05, F184), logged by amos-assistant from live-review batch 6 (vault 07b04a90, door lines 9f1417bf), marked needs-a-ruling: no.
 - **Read at:** HEAD f24c219f.
-**Four-step: step 3 of 4**
 
 - **State of this note:** IN PROGRESS, before step 1's results (the marker above admits the note under CL-863 while the four steps run). The route, the differential and the classification are done. The four steps (options, research, recommendation, gate) are owed, and nothing is built.
 
@@ -637,3 +636,83 @@ primary.
 
 **The limit:** the same as round 1's. This is A7's stylised world, with fold noise independent
 across folds. It is not a measurement on our stores.
+
+## 8. Step 4c (round 2) — results, against the pre-registration at 55bc7f84
+
+**The run:**
+- the command: `scripts/mc_rcl978_1_round2.py --seed 20261201 --out research/R-CL978-1-gate/run_round2.json`;
+- the gate was committed alone at fa651908, after the round-2 pre-registration 55bc7f84;
+- seeds: fixed 9782 and 9783, fresh 20261201 (the run day + 1);
+- 20,000 cells per world per seed;
+- record sha1 243220f8ad3e;
+- this is the single counted run, and no smoke run came before it.
+
+**The plants held.** The gate prints *"plants {'P-SAME': True, 'P-UNSHRUNK': True, 'P-FOLDS': True}
+(P-SAME max diff 0.00e+00)"*. The unshrunk mean scored RMSE 1.13 to 1.14 in MAIN against D's
+0.43, so the world rewards the shrinkage.
+
+**The gate's verdict, verbatim:** *"VERDICT: (a) stands, shipped v (A<=D by seed [True, True,
+True]; AC beats A by 5% by seed [False, False, False])"*.
+
+**RMSE / bias / Spearman, MAIN and DECAY** (the record carries all four worlds):
+
+| Seed | World | D (shipped) | A (real wf, shipped v) | AC (correlation-aware v) |
+|---|---|---|---|---|
+| 9782 | MAIN | 0.4314 / +0.111 / 0.480 | 0.4144 / +0.031 / 0.472 | 0.4146 / +0.028 / 0.472 |
+| 9783 | MAIN | 0.4298 / +0.094 / 0.475 | 0.4160 / +0.014 / 0.464 | 0.4165 / +0.010 / 0.464 |
+| 20261201 | MAIN | 0.4335 / +0.084 / 0.479 | 0.4221 / +0.001 / 0.472 | 0.4226 / -0.003 / 0.472 |
+| 9782 | DECAY | 0.3716 / +0.283 / 0.415 | 0.3147 / +0.203 / 0.399 | 0.3125 / +0.199 / 0.399 |
+| 9783 | DECAY | 0.3659 / +0.266 / 0.447 | 0.3102 / +0.185 / 0.437 | 0.3084 / +0.182 / 0.437 |
+| 20261201 | DECAY | 0.3583 / +0.258 / 0.446 | 0.3035 / +0.178 / 0.437 | 0.3018 / +0.174 / 0.437 |
+
+**Read against the pre-registered rule:**
+- A's RMSE is at or below D's in MAIN on every seed, 2.6 to 3.9% lower. So **(a) stands**.
+- AC is never 5% better than A. The measured correlation rho_w is 0.852 to 0.858, which moves v
+  only from 0.3158 to about 0.3170. So **the shipped v is carried**.
+
+**Reported, not decided:**
+- A cuts D's bias in MAIN from about +0.09 to about +0.02, and D's DECAY RMSE by about 15%.
+- A's Spearman is about 0.01 below D's on every seed. It ranks marginally worse while erring less,
+  which is the expected price of a noisier fifth input.
+
+**Agreement:** the three legs agree.
+- **Code:** `fold_refit.RefitReading.oos` already holds the walk-forward returns, and only the
+  recording discards them.
+- **Vault and ledger:** R-L02-3 (a) ruled the gated EB_HC, and "wf = dev" was true of the folds when
+  it was ruled.
+- **Research:** in-sample decay is measured (Wiecki, B), and a walk-forward adds out-of-sample bars
+  (PBO, A; Harvey & Liu, A). Efron's shrinkage factor explains round 1's failure of (b).
+
+Where they disagree: Palomar (C), arguing the other way, warns that walk-forward is a single noisy
+path. That shows here as A's slightly lower Spearman. It does not outweigh the RMSE and bias gains,
+and it is stated in the ask.
+
+**Simulation leg:** scripts/mc_rcl978_1_round2.py
+
+### 8.1 The ask, as it goes to Hussain (R-CL978-1)
+
+**Question.** The forward expectation, EB_HC (your R-L02-3 (a), CL-722), counts its walk-forward
+test as the development Sharpe ("wf = dev"). That was true when you ruled it. Since CL-697 the
+walk-forward refits per fold, but the rows record only walk-forward plus holdout together, so a
+true walk-forward-only figure does not exist yet.
+
+**Recommendation, a plan in three parts:**
+1. **Interim, no ruling needed:** keep EB_HC exactly as ruled, and correct its record's words, which
+   say wf is "the gate's wf = dev". No figure moves.
+2. **Engineering, no ruling needed:** record the walk-forward-only Sharpe and its bar count on every
+   new judged row. The figure already exists inside the loop, and only the record drops it.
+3. **The ruling asked:** once 30 cells carry the walk-forward-only figure (the estate's existing
+   prior floor), EB_HC's walk-forward test reads it, with v unchanged. VERSION changes, and new rows
+   only are affected. A row with no folds (oos_bars 0, 27 of 183 today) keeps wf = dev and is
+   labelled so.
+
+**Why:**
+- In A7's world with a real walk-forward, on fresh seeds, the change lowers RMSE in MAIN by 2.6 to
+  3.9% and in DECAY by about 15%.
+- It cuts the bias from about +0.09 to about +0.02.
+- No prediction of record stands on the current figure yet (0 of 49).
+
+**Rejected, with the reason measured:** dropping the walk-forward test altogether (four tests).
+Round 1 showed its RMSE at 1.7 to 2.4 times the shipped estimator's, because its smaller v
+under-shrinks a selected sample. That was my round-1 recommendation, and the record keeps the
+failure (section 5).
