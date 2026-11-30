@@ -2657,6 +2657,18 @@ FAULT_CLASS: Dict[str, str] = {
     # the figure-check week's record was written and never read for its
     # keep-or-drop
     "CL-989": "K07",
+    # promotion red with no owner: the sitting-route gate reads its shipped
+    # reader as misrouting
+    "CL-995": "K05",
+    # promotion red with no owner: rule-programme gate fails I1 (checks
+    # nothing), I4, I5
+    "CL-996": "K05",
+    # gate reads a live store relative to the repo; crashes in a release
+    # export
+    "CL-997": "K00:design",
+    # test passes in a worktree, fails only in the sealed export (vendor reach
+    # not recorded)
+    "CL-998": "K00:design",
     # a history walk materialises every version before the first match
     "CL-999": "K00:design",
     # the hand-off verifier stops a LEFTOVERS block at FILES: only, so the
