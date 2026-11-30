@@ -340,3 +340,87 @@ with a refit walk-forward. If EB_HC over four tests scores WORSE than EB_HC with
 pre-registered criterion in any of the four worlds, the recommendation is (d) with the record
 corrected. That would make the double weight an accidental good regulariser, and it would be the
 finding.
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+**The question.** Step 3 recommends dropping EB_HC's walk-forward test, option (b). Does EB_HC
+over four tests forecast a pass's true forward engine Sharpe at least as well as EB_HC as shipped,
+with wf = dev, once the world has a REAL refit walk-forward? The fifth test with a true walk-forward
+(option (a)) is scored as well. It is reported for the later ask and does not decide this one.
+
+**The gate:** `scripts/mc_rcl978_1_walk_forward_basis.py`. It is committed in a commit of its own
+after this section and before the results.
+
+**The world.** A7's gate world (`scripts/mc_rl023_forward_expectation.py`), with its constants
+reused unchanged:
+- N_DEV 750, N_HO 250, K 10 and RHO 0.6;
+- the judge: dev above 1.0 and held-out t above 1.65;
+- the four worlds MAIN, SPARSE, NOBOUNCE and DECAY;
+- the target: the pass's true forward engine Sharpe.
+
+**The one change: dev is built from F = 5 folds of 150 bars.**
+- Each fold f carries a noise e[f, j] for each variant j, with sd sqrt(252/150). Across variants it
+  has correlation RHO, from one common part per fold.
+- A variant's development Sharpe is s + b + eta_j + mean_f e[f, j]. Its noise therefore has
+  exactly A7's sd, sqrt(252/750).
+- The selected variant is argmax over j, as A7 selects it.
+
+**The walk-forward is purged and refit, with an expanding window:**
+- For each test fold f = 2..5, the variant is chosen as argmax over j of its training-span estimate
+  s + b + eta_j + mean_{g<f} e[g, j].
+- That variant is read on fold f: s + b + eta_{j_f} + e[f, j_f].
+- wf is the mean over the 4 test folds.
+- Its bars lie inside dev, it carries the backtest bounce b, and each fold's choice is out of sample
+  to the fold it trades.
+
+Holdout, replay and full are A7's, built from this dev.
+
+**The candidates.** Each is convention-converted by the replay's measured gap
+(gap = holdout - replay), as EB_HC is, and each is shrunk by `_eb` with a prior fitted on ALL cells:
+- **D**, EB_HC as shipped: tests dev, holdout, replay, wf := dev and full. The v is A7's:
+  c_dev = (2 + n_dev/n)/5 and c_ho = (2 + n_ho/n)/5, plus 0.01.
+- **B**, four tests: dev, holdout, replay and full. v uses c_dev = (1 + n_dev/n)/4 and
+  c_ho = (1 + n_ho/n)/4, plus 0.01.
+- **A**, five tests with the REAL wf, and v as gated, the same as D's. Reported only.
+
+**The criterion (PRIMARY, A7's):** the RMSE of each candidate against the true forward engine
+Sharpe over the passes, per world and per seed. Bias and Spearman are reported.
+
+**The decision.**
+- **(b) stands** iff, on every seed:
+  - in MAIN, RMSE(B) ≤ RMSE(D); and
+  - in no world does RMSE(B) exceed 1.05 × RMSE(D).
+- **Otherwise the recommendation is overturned to (d)**, with the record corrected.
+- **The basis of the 1.05 band:** A7's own tie band, *"A candidate within 5% of the winner on
+  every seed ties"*. It is reused, not chosen anew.
+
+**The plants.** Each must read as stated, or the run is void (GATE UNSOUND):
+- **P-SAME (the twin, GREEN).**
+  - Inputs: A7's `world()` figures with wf = dev.
+  - This gate's D function must equal A7's `candidates()["EB_HC"]` on them to 1e-12.
+  - That proves D is the shipped estimator, on the same path.
+- **P-DEV3 (RED).**
+  - Input: a candidate that counts dev three times (dev, wf := dev, and dev again in place of full).
+  - In MAIN it must score a HIGHER RMSE than B on every seed.
+  - That proves the world punishes in-sample weight. If it did not, the world could not tell (b)
+    from (d).
+- **P-FOLDS (RED).**
+  - Check: the wf this world builds must differ from dev on more than 99% of passes.
+  - Check: its correlation with dev must be below 1.
+  - That proves the walk-forward is real, not wf = dev again.
+
+**The seeds:**
+- Fixed: 978 and 9781.
+- Fresh: the run day as YYYYMMDD, passed with `--seed`.
+- **The gate refuses a fresh seed equal to a fixed one** (CL-1004).
+- Cells: 20,000 per world per seed, A7's default.
+
+**R24 literal:** the gate carries one, naming the red (P-DEV3, P-FOLDS), the green (P-SAME), the
+decision and the seeds.
+
+**The limit, stated before the run.** This world is A7's stylisation.
+- The fold noise is independent across folds.
+- Real walk-forward folds share regime and drift, and selection at the strategy level (the creation
+  loop's) is not modelled beyond K variants.
+- So a (b)-stands verdict says the double weight is not a hidden regulariser IN THIS WORLD. It is
+  not a measurement on our stores, which is impossible until option (a)'s figure is recorded.
