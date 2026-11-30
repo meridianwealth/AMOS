@@ -2,7 +2,7 @@
 
 F14-VENDOR-FETCH-AND-TIME / CL-856. Session A10, worktree wt-A10, 2026-11-30. **Status: research. Nothing is built.**
 
-**Four-step: step 3 of 4**
+**Four-step: steps 1 to 4 complete (results: NO ASK by the registered rule; section 5)**
 
 *(One commit per step. Built provisionally afterwards under Hussain's direction of ledger 0766b79b, since the fix
 puts a new number, a publication lag, on a decision path.)*
@@ -310,3 +310,82 @@ Every plant must hold, or the run is VOID.
 - If B1 fails, the statistic does not protect, and nothing is adopted. A further K is NOT tried in the same act (R3).
 
 **Simulation leg:** `scripts/mc_cl856_aux_availability.py` (R24 literal; plants P1 red, P1 twin green, P2; fixed seeds 856 and 20261130, a fresh seed).
+
+## 5. Step 4 results, against the pre-registration at 6cef2510 (gate committed alone at ceadecff)
+
+The record is kept whole: `research/R-CL856-1-gate/run_ceadecff.json`. It is one run, `--seed 20261130`.
+
+**Plants: 3 of 3 hold.**
+
+- P1 red: K = 3, R 0 violations, O0 40 of 40.
+- P1 twin: K = 0, O0 0 violations.
+- P2: UNMEASURED, K = 5, the maximum.
+
+**Sightings.** 115 logged and 45 live (2026-10-29 to 2026-11-30, after excluding the 12 that read the August file). 30 are near-midnight (hour < 6).
+
+**K.**
+
+- K_all = 8, MEASURED.
+- K_near = 7, MEASURED.
+- **K = 8 days.**
+
+**Violation shares (a read after the store's newest date).**
+
+| option | all live | near-midnight |
+|---|---|---|
+| O0 (D, as built) | 0.867 | **0.833** |
+| O1 (D - 1) | 0.378 | 0.333 |
+| R (D - 8) | 0.000 | 0.000 |
+
+**Bars.** B1 holds (R: 0.000 and 0.000). **B2 fails** (O0 near-midnight 0.833 against a bar of at least 0.90).
+
+**Verdict by the registered rule: NO ASK. Nothing is adopted.** The rule reads *"If B2 fails, there is no ask: the defect did not reproduce."*
+
+**What the failure is, stated without moving the bar (R3).**
+
+- B2 was meant to catch a premise that does not hold on the real store. It was set at 0.90 from M1's first-hour reading (0 of 10 sightings carrying D), then applied to a six-hour subset.
+- 5 of that subset's 30 sightings, all taken hours after midnight, carried D.
+- So the bar measured my choice of subset as much as the defect. **That is a fault of the pre-registration, mine.** The step skipped: reading the subset's own k distribution before fixing a bar on it.
+- The defect itself is not in doubt on this record: as built, aux_trend reads a date the store did not hold on 39 of 45 live sightings.
+- It stays recorded as measured, not adopted. It is NOT re-scored in this act.
+
+**Reported, not barred.**
+
+- **Bootstrap, the share of 1,000 resamples giving K = 8:** 0.658 (seed 856) and 0.637 (seed 20261130).
+  - **The fresh seed did not run as a third seed.** The run day, 20261130, is also a fixed seed, so it collapsed into one key.
+  - That is a gate fault, recorded. With 45 sightings, K is not stable: about a third of resamples read another value.
+- **M2 at K = 8**, aux_trend on BTC-USD.CC, 5,985 bars:
+
+  | N | positions moved | held log-return, as built | held log-return, at K |
+  |---|---|---|---|
+  | 63 | 1,306 | +14.018 | +13.430 |
+  | 126 | 722 | +11.245 | +11.062 |
+  | 252 | 395 | +10.830 | +9.576 |
+
+The sources the results lean on, by grade (from section 2; the abstract-only A sources are NOT USED):
+
+| grade | source | what the result takes from it |
+|---|---|---|
+| B | S5, ALFRED (the St. Louis Fed documents its own archive; sells nothing) | the per-value release period: a value is read only from when it was in hand, the shape R-b records |
+| E | S2, S3, the vendors' own APIs on 2026-11-30 | one more sighting each: hash-rate four days behind, TVL's point for today already present |
+| C | S1, S4, the vendors' own pages | no release time, no delay, backfill of past timestamps: nothing to declare instead of measuring |
+
+**Simulation leg:** `scripts/mc_cl856_aux_availability.py` (R24 literal; plants P1 red, P1 twin green, P2; fixed seeds 856 and 20261130; the fresh seed collapsed into a fixed one, see above).
+
+**Agreement:**
+
+- **The legs agree on the DEFECT.**
+  - Our store: M1, and O0 violating on 0.867 of live sightings.
+  - The sources: no vendor states a release time or a delay (S1, S3), so no declared same-day read is defensible.
+  - The code: `_aux_at` reads D, at a SAME_CLOSE fill.
+- **They DISAGREE on the cure's number.**
+  - K = 8 rests on 45 sightings and holds in only about 0.64 of resamples.
+  - The rule that would have adopted it failed on a bar I mis-set.
+
+**Next, as a separate act.** A fresh pre-registration, fixed before any new data exists, with:
+
+- B2 restated with its reason;
+- a run on sightings logged AFTER this commit only (out of sample, no reused holdout);
+- the gate's fresh seed kept distinct from its fixed ones.
+
+Until a run adopts a K, aux_trend reads as built, and the defect stands, measured.

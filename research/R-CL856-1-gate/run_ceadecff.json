@@ -1,0 +1,164 @@
+{
+ "gate": "mc_cl856_aux_availability",
+ "prereg": "6cef2510",
+ "seed_fresh": 20261130,
+ "plants": {
+  "floor": 29,
+  "P1_red": {
+   "K": 3,
+   "state": "MEASURED",
+   "R_violations": 0,
+   "O0_violations": 40,
+   "holds": true
+  },
+  "P1_twin": {
+   "K": 0,
+   "state": "MEASURED",
+   "O0_violations": 0,
+   "holds": true
+  },
+  "P2": {
+   "K": 5,
+   "state": "UNMEASURED",
+   "holds": true
+  },
+  "all_hold": true
+ },
+ "frozen_newest_excluded": "2026-08-24",
+ "sightings": {
+  "logged": 115,
+  "live": 45,
+  "near_midnight": 30,
+  "first": "2026-10-29T00:52:46.934000",
+  "last": "2026-11-30T02:42:28.029000"
+ },
+ "k_all": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  4,
+  5,
+  5,
+  6,
+  6,
+  7,
+  8
+ ],
+ "k_near": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  4,
+  5,
+  7
+ ],
+ "K_all": [
+  8,
+  "MEASURED"
+ ],
+ "K_near": [
+  7,
+  "MEASURED"
+ ],
+ "K": 8,
+ "violation_share": {
+  "O0": {
+   "all": 0.8666666666666667,
+   "near": 0.8333333333333334
+  },
+  "O1": {
+   "all": 0.37777777777777777,
+   "near": 0.3333333333333333
+  },
+  "R": {
+   "all": 0.0,
+   "near": 0.0
+  }
+ },
+ "B1": true,
+ "B2": false,
+ "bootstrap_same_K": {
+  "856": 0.658,
+  "20261130": 0.637
+ },
+ "m2_at_K": {
+  "63": {
+   "bars": 5985,
+   "moved": 1306,
+   "held_logret_as_built": 14.0181,
+   "held_logret_at_K": 13.4299
+  },
+  "126": {
+   "bars": 5985,
+   "moved": 722,
+   "held_logret_as_built": 11.2445,
+   "held_logret_at_K": 11.0624
+  },
+  "252": {
+   "bars": 5985,
+   "moved": 395,
+   "held_logret_as_built": 10.8302,
+   "held_logret_at_K": 9.5755
+  }
+ },
+ "verdict": "NO ASK: B2 failed, the defect did not reproduce"
+}
