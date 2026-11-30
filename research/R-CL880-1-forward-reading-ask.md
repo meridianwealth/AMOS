@@ -509,3 +509,23 @@ ten nights of SKIPPED receipts (2026-11-21 to 11-30). Recommendation, tested by 
 
 The other options and why each was dropped are in sections 1 to 3. Two plant worlds failed on the engine's
 interface before the census was tested (sections 5 and 6); both are recorded, and the round is counted.
+
+## 8. Step 4 — pre-registration, round 3: the same gate, committed alone, run again
+
+**Why a third round.** `tools/ask_readiness.py` read the note NOT READY after section 7 on two findings, both
+correct: C1, section 7 cited no pre-registration commit; G1, every commit of the gate (86d4dbc9, 14aef885,
+0f29ed8f, e0c3566a) also carried this note, and the estate's rule is that a gate is committed ALONE, after its
+pre-registration and before any scored run. History cannot be renamed into compliance, so the gate is run
+again in the form the rule asks: this section alone, then the gate alone, then the run, then the results
+citing this commit.
+
+**Pre-registered, unchanged from sections 4 and 6:** K1b (the engine-layer plant and its twin), K2 (null at most
+0.08, detection 0.70 to 0.90 at the null's median MDS), K3 (a family adopts the 500-bar window only with 0
+WINDOW_DIFFERS), K4 (projected time under 36 minutes; the prediction under 20), the decision rule, seeds
+20261111 and 20261202, the step-1 record as of 2026-11-29. The gate's only change, in its own commit: a
+`--round 3` that runs K1b and K2 together and writes records named `round3`.
+
+**Prediction: the round-3 records reproduce rounds 1 and 2 exactly** (K1b and K2 figures to the digit;
+20 of 22 families, the same two on the full walk, the same 3 non-EQUAL cells). The gate is deterministic in
+its seeds and the record; **any difference is a finding**, stated, and is not averaged with the earlier
+rounds. The time (K4) will move with the machine's load and is reported as read.
