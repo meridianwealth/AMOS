@@ -409,3 +409,61 @@ Graded restatement of what the decision rests on:
 | D | I+r meets K1, K2, K3; P picks wrong 12 of 120 | this run, b810c0bc |
 
 **Dated note, 2026-11-30 ~15:45Z, written after run 1 and BEFORE run 2 (it changes no bar, design, seed or option):** tools/ask_readiness.py reads run 1 NOT READY on G1, because the gate landed in the pre-registration's own commit b810c0bc instead of alone after it. Run 1 stands as recorded in section 5 and is not re-scored. The gate is now committed ALONE, with a docstring line only (no logic change), and run again (run 2) with the same command, seeds and bars. **Fixed now for the two runs together:** an option is adopted only if it meets K1, K2 and K3 in BOTH runs, and V1 and K0 hold in both; the cheapest such option is adopted; if run 1 and run 2 disagree on an option, that option is not adopted, and the disagreement is reported. This is stricter than section 4's rule read on one run, never looser.
+
+## 6. Step 4 results, run 2, against the pre-registration at b810c0bc (gate as committed alone at 573ceeeb)
+
+**Run:** `py -3.14 scripts/mc_cl859_rule_n.py --seed 20261130`, the gate as committed alone at 573ceeeb (logic
+unchanged from b810c0bc), run 2026-11-30 ~15:55Z to ~16:10Z (853.6 s). Record kept whole:
+`research/R-CL859-1-gate/run2_573ceeeb.json`. Same seeds, runs, burners and bars as run 1. Derived from data.
+
+**Run 2: GREEN.** V1 holds (quiet I+m median of medians: f05 0.040, f20 0.159). K0 fired: P picked D2 in **7 of 120**.
+Options meeting K1, K2 and K3: I+r and I+m. I-r failed K2 (59 of 60 quiet), and **I-m failed K2 (58 of 60 quiet)**,
+which it had met in run 1.
+
+D2 picks out of 60, run 2:
+
+| Option (walks) | D2 quiet / loaded | cheap quiet / loaded | f05 quiet / loaded | f20 quiet / loaded | K1 K2 K3 |
+|---|---|---|---|---|---|
+| I-r (30) | 0 / 0 | **59** / 57 | 57 / 53 | 0 / 0 | yes, **no**, yes |
+| I+r (62) | 0 / 0 | 60 / 60 | 59 / 58 | 0 / 0 | yes, yes, yes |
+| I-m (90) | 0 / 0 | **58** / 54 | 59 / 51 | 0 / 0 | yes, **no**, yes |
+| I+m (186) | 0 / 0 | 60 / 60 | 59 / 60 | 0 / 0 | yes, yes, yes |
+
+Lowest f20 upper bound (the K3 margin), run 2: I+r 0.144 quiet, 0.112 loaded; I+m 0.118 quiet, 0.108 loaded.
+
+**The two runs together, by the dated rule under section 4 (e51ea5fa, fixed before run 2):**
+
+| Option | run 1 | run 2 | both |
+|---|---|---|---|
+| I-r | fails K2 | fails K2 | not adopted |
+| I+r | meets all | meets all | **meets all** |
+| I-m | meets all | fails K2 | disagreement: not adopted |
+| I+m | meets all | meets all | meets all |
+
+V1 and K0 hold in both (K0: 12 and 7 of 120). **ADOPTED: I+r**, the cheapest option meeting every bar in both runs.
+The verdict of run 1 stands; run 2 confirms it, and narrows the passing set by dropping I-m.
+
+**Read after the score (the score is not changed):**
+
+- **n is what carries the result, not the minimum within a leg.** Both 15-pair options failed K2 in at least one run;
+  both 31-pair options passed both. Best-of-3 bought nothing I+r did not already have, at three times the walks.
+- **K3's margin stays thin under load** (lowest f20 upper bound 0.112 for I+r, run 2): a design whose true overhead
+  is about 0.15 came within 0.012 of the line. Reported, not barred; it is what a one-sided 2.5% bound at the line is.
+- **I+r's f05 misses** (1 quiet and 2 loaded of 60 in run 2) are a design truly under the line not shown under it;
+  they keep the shipped design, the conservative failure.
+- **The narrower widths than 2026-11-20 recur in run 2,** so the J3 failure of the source note is not reproduced at
+  either n today; this run does not attribute that to the random order. The one-day, one-machine limit stands.
+
+**The recommendation after both results, restated:** replace (P) with **I+r**: in `scripts/mc_cl655_vrp_path_key.py`,
+`_paired_overhead` takes 31 pairs with the leg order drawn from a seeded generator, `run` passes the paired interval
+to `decide` instead of `(p, p)`, the decision stays outside the digest, and `tests/test_cl655_vrp_path_key.py`
+asserts the construction on fixed samples. CL-655's 0.10 line, its scenarios and its rule are unchanged.
+
+**Simulation leg restated:** scripts/mc_cl859_rule_n.py, run 2 against the gate committed alone at 573ceeeb, GREEN, record research/R-CL859-1-gate/run2_573ceeeb.json
+
+**Agreement after both runs:** the code (P, as built), the vault (CL-655's line, unchanged) and the research
+(paired, same instance, randomized order, a one-sided 2.5% bound; A) agree on I+r: the line stands, P misreads it
+(12 and 7 of 120), and 31 randomly ordered pairs read it without a wrong pick in 480 decisions over the two runs
+(D2 and f20, quiet and loaded). They DISAGREE on two points, both recorded: the minimum within a leg (B; E as
+applied) did not help; and the sufficient count is shown only on this machine today (B's a-priori 30 agrees; no A
+source sets it).
