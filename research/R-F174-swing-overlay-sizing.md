@@ -423,3 +423,82 @@ and why. Nothing here is changed after the gate runs (R3). If a criterion looks 
 - A single instrument: no ERC book or gap budget.
 - The edge is planted as regime accuracy, not as a rule run on prices.
 - Excess is measured in sample, against the window's own mean exposure.
+
+## 5. Step 4 — results, against the pre-registration fc14dec3
+
+*2026-11-30, session A15.* The gate is `scripts/mc_f174_swing_overlay.py`, committed alone at 4afc9215 after the
+pre-registration fc14dec3 and not edited since. Before that commit it had one mechanics dry run: an unregistered
+seed (1), 6 worlds, written to the scratchpad. Records: `artifacts/f174_swing_overlay/gate_seed6951.json` and
+`gate_seed69512.json`. The fresh seed 202611301 was **not run**, because the pre-registration runs it only after both
+fixed seeds pass.
+
+### 5.1 The criteria
+
+| # | Seed 6951 | Seed 69512 | Verdict |
+|---|---|---|---|
+| C1 identity (at most 1e-12) | 0.0 | 0.0 | pass |
+| C2 no-edge: 50% overlay excess above 0 (share at most 0.55) | 0.4225 | 0.3825 | pass |
+| C3 G2 type I at T 60 / T 750 (at most 0.072 each) | **0.1525** / 0.060 | **0.1425** / 0.0375 | **MISS** at T 60 |
+| C4 G2 power, edge timer, T 750 (at least 0.80) | **0.24** | **0.27** | **MISS** |
+| C5 overlay over standalone excess, edge, T 750 (0.40 to 0.60) | 0.498 | 0.498 | pass |
+
+**VERDICT: RED by the registered rule.** C3 and C4 miss on both fixed seeds, so **the recommendation (O4) is
+withdrawn as registered**: *"G2's null is unsound: O3 as designed is withdrawn"* and *"G2 cannot show a real edge in
+three years: O4's re-ask condition cannot be met"*.
+
+### 5.2 Reported, read for nothing
+
+On both seeds:
+- **G2 power**, edge timer: 0.23 and 0.19 at T 60, 0.155 and 0.1525 at T 250. The prediction (below 0.3 at T 60)
+  holds, but so does the low power at every length.
+- **The 50% overlay's Sharpe beats both its parts** in 4.5% to 7% of worlds, whether or not the timer has an edge.
+- **Edge timer, T 750:**
+  - standalone excess +7.09% and +7.34% a year, Sharpe 0.30 and 0.31;
+  - 50% overlay excess +3.53% and +3.65%, Sharpe 0.10 and 0.11;
+  - hold Sharpe -0.04 on both seeds.
+- **No-edge timer, T 750:** standalone excess -1.53% and -2.79% a year (the costs), and the overlay half that.
+
+### 5.3 What stands and what falls
+
+- **STANDS, the overlay half of step 3.**
+  - C1, C2 and C5 pass. Without an edge the overlay makes no excess, and with one it keeps (1 − w_c) of the
+    standalone's: 0.498 against 0.5.
+  - In this world the overlay's Sharpe also falls below the standalone's when the timer has an edge, and beats both
+    parts only about as often as chance allows.
+  - Not adopting O2 rests on C2 and C5, which passed.
+- **FALLS, G2 as designed (the daily capture spread with a circular-shift null).**
+  - Its null is too liberal at 60 days (0.14 to 0.15 against 0.05). With T = 60 the only admissible shifts are 20
+    to 40 days, too few to form a null.
+  - At three years it finds a planted 0.70-accuracy timer only one time in four, although that timer earns about 7%
+    a year over its exposure-matched holding.
+  - The ratio of daily up and down sums is dominated by daily noise (sd 0.02 against a drift of 0.002).
+  - **So O3 and O4, as registered, are withdrawn.**
+- **FINDING (R3: the build did not move the verdict, so the gap is larger than the build):**
+  - On a 45-67 day paper record, the shape CL-695 read (0.55 of rises and 0.55 of falls) cannot tell an edge from
+    an exposure cut. Nor can this statistic at three years.
+  - CL-695's own words, "an exposure cut, not yet an edge", are therefore a reading the record cannot support either
+    way. R4 (c) applies: a gap in measurement places no bound on the value.
+  - In the same worlds the excess return over the exposure-matched holding separated the edge timer clearly (+7% a
+    year against -1.5% to -2.8%). That points to the statistic a NEW note should register: an excess test on the
+    exposure-matched holding, with a null that holds at short windows. It is not adopted here. Changing the check
+    after the run is exactly what R3 forbids.
+
+### 5.4 What goes to Hussain
+
+- **No ask is ready.** Step 3's recommendation is withdrawn by its own rule, and an ask with no standing
+  recommendation is not presented.
+- The overlay part is settled by C2 and C5 and needs no new run. Do not adopt the core-plus-overlay form.
+- The part about how to measure edge against exposure goes into a new pre-registration in a new note, with the
+  excess statistic and a null that holds at 60 days. The four steps run again for that part only.
+- **This is the assistant's to route.** CL-695 stays OPEN and ruling-blocked. The overlay design alone could be
+  asked once the measuring half is settled, or now as its own ask on C2 and C5. That choice is the assistant's.
+
+**Agreement:**
+- Code, research and the gate agree that a core-plus-overlay form cannot add excess without an edge. They pass C2
+  and C5, and they match Cederburg et al. out of sample.
+- They DISAGREE on whether the estate can measure edge against exposure from paper. Step 3 assumed G2 could; the
+  gate shows that the capture spread cannot.
+- The literature's version of the test (Henriksson-Merton, monthly, decades of data) never faced our window
+  lengths. That is the reason they disagree.
+
+RULINGS: none asked. R-CL695-1 is not presented, because the recommendation was withdrawn by C3 and C4.

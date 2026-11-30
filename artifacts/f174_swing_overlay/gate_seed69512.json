@@ -1,0 +1,168 @@
+{
+ "gate": "scripts/mc_f174_swing_overlay.py",
+ "preregistration": "fc14dec3",
+ "r24": {
+  "green": [
+   "EDGE TIMER (regime accuracy 0.70): C4 needs G2's power at least 0.80 at T 750; C5 needs the 50% overlay's mean excess over the standalone's between 0.40 and 0.60.",
+   "C1: the overlay's gross return equals w x hold + (1 - w) x standalone within 1e-12."
+  ],
+  "red": [
+   "NO-EDGE TIMER (Markov exposure independent of the regime, time in market 0.45): C2 needs the 50% overlay's excess after costs above 0 in at most 0.55 of worlds at T 750; C3 needs G2's type I at most 0.072 at T 60 and T 750."
+  ],
+  "same_path": "Every arm in a world reads the same regime path, instrument returns and timer exposure.",
+  "seeds": {
+   "fixed": [
+    6951,
+    69512
+   ],
+   "fresh": "202611301, run once after both fixed seeds pass"
+  }
+ },
+ "run": {
+  "all_pass": false,
+  "criteria": {
+   "C1": {
+    "pass": true,
+    "value": 0.0
+   },
+   "C2": {
+    "pass": true,
+    "value": 0.3825
+   },
+   "C3": {
+    "pass": false,
+    "value": [
+     0.1425,
+     0.0375
+    ]
+   },
+   "C4": {
+    "pass": false,
+    "value": 0.27
+   },
+   "C5": {
+    "pass": true,
+    "value": 0.49771125673698474
+   }
+  },
+  "seed": 69512,
+  "summary": {
+   "T250_edge": {
+    "g2_reject_rate": 0.1525,
+    "mean_excess": {
+     "hold": -4.0000000000000015e-06,
+     "overlay_0.25": 0.0001875374182091532,
+     "overlay_0.5": 0.00012369161213943546,
+     "overlay_0.75": 5.9845806069717715e-05,
+     "standalone": 0.00025138322427887096
+    },
+    "mean_sharpe": {
+     "hold": -0.030995353123441694,
+     "overlay_0.25": 0.19658280619781415,
+     "overlay_0.5": 0.10149024508633955,
+     "overlay_0.75": 0.026383981274208552,
+     "standalone": 0.3031379640490778
+    },
+    "overlay0.5_excess_pos_share": 0.65,
+    "overlay0.5_sharpe_beats_both_share": 0.07
+   },
+   "T250_none": {
+    "g2_reject_rate": 0.05,
+    "mean_excess": {
+     "hold": -4.0000000000000015e-06,
+     "overlay_0.25": -0.00010013794461892856,
+     "overlay_0.5": -6.809196307928571e-05,
+     "overlay_0.75": -3.604598153964287e-05,
+     "standalone": -0.00013218392615857143
+    },
+    "mean_sharpe": {
+     "hold": -0.030995353123441694,
+     "overlay_0.25": -0.1417893493772936,
+     "overlay_0.5": -0.09940909281083186,
+     "overlay_0.75": -0.061527117031846226,
+     "standalone": -0.17865468860960462
+    },
+    "overlay0.5_excess_pos_share": 0.415,
+    "overlay0.5_sharpe_beats_both_share": 0.0475
+   },
+   "T60_edge": {
+    "g2_reject_rate": 0.19,
+    "mean_excess": {
+     "hold": -1.6666666666666674e-05,
+     "overlay_0.25": 0.00013224462226539752,
+     "overlay_0.5": 8.260752595470945e-05,
+     "overlay_0.75": 3.297042964402139e-05,
+     "standalone": 0.00018188171857608557
+    },
+    "mean_sharpe": {
+     "hold": -0.049727632938722496,
+     "overlay_0.25": 0.12812602936519107,
+     "overlay_0.5": 0.04298664999662757,
+     "overlay_0.75": -0.010683451922485343,
+     "standalone": 0.2885620087652675
+    },
+    "overlay0.5_excess_pos_share": 0.54,
+    "overlay0.5_sharpe_beats_both_share": 0.045
+   },
+   "T60_none": {
+    "g2_reject_rate": 0.1425,
+    "mean_excess": {
+     "hold": -1.6666666666666674e-05,
+     "overlay_0.25": -9.766236008545409e-05,
+     "overlay_0.5": -7.066379561252498e-05,
+     "overlay_0.75": -4.366523113959585e-05,
+     "standalone": -0.00012466092455838327
+    },
+    "mean_sharpe": {
+     "hold": -0.049727632938722496,
+     "overlay_0.25": -0.16681015053163464,
+     "overlay_0.5": -0.11562843085025236,
+     "overlay_0.75": -0.07764459091645774,
+     "standalone": -0.2169304154586694
+    },
+    "overlay0.5_excess_pos_share": 0.445,
+    "overlay0.5_sharpe_beats_both_share": 0.0675
+   },
+   "T750_edge": {
+    "g2_reject_rate": 0.27,
+    "mean_excess": {
+     "hold": -1.3333333333333338e-06,
+     "overlay_0.25": 0.0002181271677109406,
+     "overlay_0.5": 0.00014497366736284926,
+     "overlay_0.75": 7.182016701475797e-05,
+     "standalone": 0.0002912806680590319
+    },
+    "mean_sharpe": {
+     "hold": -0.041919759967665914,
+     "overlay_0.25": 0.2075108423192416,
+     "overlay_0.5": 0.1071935577957129,
+     "overlay_0.75": 0.023555480499252893,
+     "standalone": 0.31218593302314296
+    },
+    "overlay0.5_excess_pos_share": 0.7625,
+    "overlay0.5_sharpe_beats_both_share": 0.05
+   },
+   "T750_none": {
+    "g2_reject_rate": 0.0375,
+    "mean_excess": {
+     "hold": -1.3333333333333338e-06,
+     "overlay_0.25": -8.347626239947503e-05,
+     "overlay_0.5": -5.609528604409447e-05,
+     "overlay_0.75": -2.871430968871391e-05,
+     "standalone": -0.0001108572387548556
+    },
+    "mean_sharpe": {
+     "hold": -0.041919759967665914,
+     "overlay_0.25": -0.1289315815315341,
+     "overlay_0.5": -0.09659212902567482,
+     "overlay_0.75": -0.06659950903038733,
+     "standalone": -0.15626458129741774
+    },
+    "overlay0.5_excess_pos_share": 0.3825,
+    "overlay0.5_sharpe_beats_both_share": 0.0675
+   },
+   "c1_max_abs": 0.0
+  },
+  "worlds": 400
+ }
+}
