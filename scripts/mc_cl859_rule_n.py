@@ -5,7 +5,8 @@ under load.
     py -3.14 scripts/mc_cl859_rule_n.py --seed N [--runs 20] [--burners 24] [--out]
 
 Pre-registered in research/R-CL859-1-interval-rule-four-steps.md section 4 (committed with this file, before it
-ran). This gate MEASURES wall time on purpose (it is a gate about timing), reads no store, and prints JSON; exit 0
+ran). Re-committed ALONE after it, with this docstring line only (no logic change), so ask_readiness G1 reads the
+order; run 2 is scored against both runs by the dated note under section 4. This gate MEASURES wall time on purpose (it is a gate about timing), reads no store, and prints JSON; exit 0
 when the run is valid, the plant fired and at least one option meets every bar, 1 otherwise.
 """
 from __future__ import annotations
