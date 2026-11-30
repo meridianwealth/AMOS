@@ -530,6 +530,12 @@ WINDOW_DIFFERS), K4 (projected time under 36 minutes; the prediction under 20), 
 its seeds and the record; **any difference is a finding**, stated, and is not averaged with the earlier
 rounds. The time (K4) will move with the machine's load and is reported as read.
 
+*Dated addition, 2026-11-30, after the round-3 results (e7aac3ef), changing nothing above:* "the same gate"
+in this section is `scripts/mc_rcl880_1_reading_and_walk.py`, as sections 4 and 6 name it and as the gate's
+own round-3 commit db116912 says; the section did not repeat the path, and `tools/ask_readiness.py` reads a
+pre-registration's gate from its own section only (finding G1). Named here so the record says which file was
+pre-registered; no bar, seed, rule or result moves.
+
 ## 9. Results, round 3 — reproduced; the time prediction missed under load
 
 Read 2026-11-30 ~19:45Z. **Pre-registration 00a0cd23; the gate as run db116912, committed alone after it.**
