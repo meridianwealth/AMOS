@@ -128,3 +128,43 @@ on, it is quoted up to the cut and the rest is given in the scope column.
   because none has our one-hand-per-context limit. The pool is our own shape, so the sources neither support nor
   refute it.
 - There is no grade A. Nothing is decided on these sources; they shape step 3.
+
+**Four-step: step 3 of 4**
+
+## 4. Step 3 — refine, and the recommendation
+
+**One more measurement, taken for this step** (derived from data, the live board and close queue, `dispatcher.busy_hands`, 2026-11-30 about 17:20Z): **14 of the 15** A-sessions holding an OPEN hand are BUSY, meaning they hold a hand that is still their work.
+
+So "kept by its owner" (B2) almost always means *behind the owner's current build*. Where the owner is free, B2 costs nothing and keeps the context.
+
+**The refinements, each answering a step 1 break:**
+
+1. **R1, no cancel when the owner can build at once.**
+   - The skip (967b1dfe) already keeps the close's place.
+   - If the owner is FREE when its close goes stale, the owner keeps the hand and builds the rows. The close stays queued and starts in its place once they fold. No cancel, so no authority is needed and no place is lost (A0's break is gone, because someone builds).
+   - Build owed: `hand_busy` reads a REOPENED hand as the owner's work, so the dispatcher does not hand that owner another cluster meanwhile.
+2. **R2, a named role for the other case, as in Slurm and HTCondor.**
+   - Where the owner is busy, the stale close is cancelled and the hand released to the pool by a NAMED operator: amos-assistant, as Hussain names it, never a peer. The assistant already writes the batches (R-CL658-1).
+   - The cancel's reason names the `staled` rows.
+3. **R3, the place is kept across the hand-over.**
+   - The successor hand's close is ordered by the cancelled close's submit time, not its own. That makes the cancel cost no queue place.
+   - Today the 26 lost a median of 84 h each in queue terms.
+   - Build owed: `submit` records `place_of` (the cancelled close's id), and `tick` orders by the inherited time.
+4. **R4, a register disagreement never triggers R2.** A `staled` row whose rows read open in only ONE of the register's two copies (CL-890) is named and skipped, never cancelled. The same rule as the dispatcher's DISPUTED.
+
+**The options put to Hussain:**
+
+| | (a) who ends the stale close | (b) where the hand goes | what it costs |
+|---|---|---|---|
+| **A (recommended)** | the owner, by building, when free (no cancel); else amos-assistant as the NAMED operator cancels, with R3 and R4 | owner if free, else the pool | two builds (the REOPENED hand_busy reading, and R3's kept place); one standing naming of the assistant |
+| B | amos-assistant always cancels on `staled` (today's act made standing) | the pool | the owner's context is lost even when it is free; the place is lost unless R3 is built too |
+| C | Hussain each time (no standing rule; the skip stands meanwhile) | as he says each time | his attention, 1-2 asks a day at the recent rate |
+| D | the runner cancels automatically | the pool | all of B's costs, unseen, and a cancel on one register reading |
+
+**Recommendation: A.**
+- It is the only option where nobody's standing act is ended while its owner could finish it (Slurm, HTCondor: owner first).
+- Where a cancel is needed, it is done by one named role (their administrator or super-user shape).
+- It loses no queue place.
+- It never cancels on a disputed register.
+
+B is the closest alternative, and it is A without the owner-first branch and without R3. Step 4 tests whether A beats B on the stores' own figures.
