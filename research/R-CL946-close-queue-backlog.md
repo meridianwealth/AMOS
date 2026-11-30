@@ -1632,6 +1632,114 @@ cluster." Then a hybrid, "e.g. a weekly G with per-cluster R/B/T". Research only
 - The bisection's accuracy on gates is unknown until the shadow runs.
 - The promotion's own 44 gate-hours a night are untouched (1079).
 
+## 28. Step 4 (cycle 4) — pre-registration of the batch-close replay (committed alone, before its gate exists)
+
+**Four-step: step 4 of 4 (cycle 4), the pre-registration.**
+- **What it fixes:** what the gate `scripts/mc_cl946_batch_close.py` will read, compute and decide.
+- **When it is committed:** before that script is written or run.
+- **The designs replayed:** W3n and W3w (section 27), against W0 as the record shows it.
+
+**Data, fixed now.**
+- **Window:** submissions with `t` from 2026-11-09T00:00Z to 2026-11-30T00:00Z, read from
+  `data/governance/close_queue.jsonl`.
+  - **One job per cluster:** its FIRST `submitted` row in the window. A cluster's later submissions are dropped.
+  - Both the byte length and sha256 of the record are printed.
+- **The nights:** rows of `data/governance/gate_verdicts.jsonl` with `source` `release_gate`, grouped by `on`.
+  - A night's commit is its most common commit, and each gate's verdict is its newest row on that commit.
+  - **A FULL night has at least 300 gates.** Only full nights are verdict or base nights.
+  - A night's verdict is taken as available at `on` + 1 day, 00:00Z. That is an upper bound, because the record
+    carries no clock time.
+  - The byte length and sha256 of the record are printed.
+- **A job's fold:** commits on the live line (`git log --first-parent`) that meet all of these:
+  - committed in the 14 days up to the job's submit time;
+  - an ancestor of the job's `at_head`;
+  - carrying `Commit-Session` equal to the job's session;
+  - naming the cluster's F-number (the key's leading `F\d+`) as a whole word in the subject.
+  - A job with no fold commit is counted as NO-FOLD and left out of every share.
+- **A job's selected gates:** `release_gates.select` over the union of its fold commits' changed paths, with the gate
+  index of THIS tree (the approximation stated in section 25). Only gates present in the verdict night's record
+  count.
+
+**The replay, for each design.**
+- **The base night:** the latest full night whose commit is NOT a descendant of the job's earliest fold commit, and
+  that comes before the verdict night. A job with no such night is NO-BASE and left out of every share.
+- **The verdict night:**
+  - **W3n:** the earliest full night with `on` >= the submit date whose commit is a descendant of, or equal to, every
+    fold commit.
+  - **W3w:** the last full night of the ISO week (Monday to Sunday) that holds W3n's verdict night. If that night
+    does not hold the fold, the next week's last full night.
+  - A job with no verdict night is CENSORED (at 2026-11-30T00:00Z).
+- **The blocking set B:** the selected gates that read non-GREEN on the verdict night, and GREEN or absent on the
+  base night. An absent gate is new in the fold and blocks, as CL-567 reads it today.
+- **G-CLEAN:** B is empty, so the job's G needs no attribution.
+- **Attribution windows:** each distinct (gate, base commit, verdict commit) in any job's B.
+  - n is the number of first-parent commits in base..verdict that select the gate.
+  - **The cost** is (ceil(log2(n+1)) + 2) runs at the gate's median GREEN seconds over the whole record, or 900 s
+    when the gate has no GREEN. When n = 0 it costs 0: the red reads ENV without a run.
+  - Each window is costed once, however many jobs share it, and in the week of its verdict night.
+
+**W0, from the record, for the same jobs.**
+- **Latency:** from submit to the job's first `finished` row with outcome CLOSED or NOT_CLOSED. Without one, the job
+  is censored at 2026-11-30T00:00Z.
+- **G-hours a week:** the `close` plus `attribution` rows of `gate_verdicts.jsonl`, by the week of `on`.
+
+**Metrics, per design (W0, W3n, W3w), per week and pooled.**
+- **M1:** G gate-hours. For W3n and W3w this is the summed attribution-window cost. The verdict nights' own runs are
+  the promotion's, and they are not counted (1079).
+- **M2:** median latency in days, censored jobs included at their censor time, with the censored share reported.
+- **M3:** the G-CLEAN share, of jobs with a fold, a base and a verdict night.
+- **M4, reported:**
+  - the median number of jobs per attribution window;
+  - the share of (job, gate) pairs in B where the job's own fold commits are the ONLY commits in the window that
+    select the gate ("sole selector": the culprit is the job, with no bisection precision needed);
+  - the NO-FOLD, NO-BASE and CENSORED counts.
+
+**The rule, all clauses fixed now.**
+- **Recommend W3n (the ask PROVISIONAL R-CL946-4) iff all of these hold:**
+  - **(a)** W3n's M1 <= 25% of W0's M1 in each of the three weeks;
+  - **(b)** W3n's pooled M2 <= 2.0 days;
+  - **(c)** W3n's pooled M3 >= 50%.
+- **Recommend W3w instead iff:**
+  - it meets (a);
+  - its pooled M2 <= 7.0 days;
+  - its pooled M3 >= W3n's pooled M3 + 10 percentage points.
+- **If neither, no recommendation and no ask.** The figures are recorded.
+- **The bases, each chosen a priori:**
+  - **(a) 25%.** Close plus attribution was 649 of the 1,041 gate-hours demanded over 11-21..29, against 840 of
+    capacity (section 17). Cutting three quarters of it removes about 487 h, more than twice the 201-h excess. A
+    smaller cut does not clear the oversubscription with margin.
+  - **(b) 2.0 days.** One night, plus one day for the bisection. A slower verdict loses the nightly form's reason to
+    exist against W3w.
+  - **(c) 50%.** Below half, most clusters' verdicts would rest on a gate bisection whose accuracy is unmeasured here
+    (grade E). The recommendation would then stand on its unmeasured part.
+  - **W3w's +10 points.** A week's wait has to buy a material rise in clean closes. Ten points is about one cluster
+    in ten.
+- **Materiality.** Each clause decides between asking and not asking, and each threshold names the quantity it
+  protects. No clause is decided by a bootstrap interval. The weekly figures are printed so the spread is visible.
+
+**Plants: synthetic jobs, nights and commits, run first.** The gate's figures are not read unless every plant
+behaves.
+- **P1:** a selected gate GREEN on the base night and RED on the verdict night is in B (not clean). **Twin:** RED on
+  both nights, so not in B (clean).
+- **P2:** a gate that turns RED but is not selected by the job's paths is not in B.
+- **P3:** a gate absent on the base night and RED on the verdict night is in B.
+- **P4:** a job whose fold no full night holds is CENSORED.
+- **P5:** W3w's verdict night is the last full night of W3n's verdict week, and is never earlier than W3n's.
+- **P6:** a window with n = 0 costs 0; one with n = 3 costs 4 runs at the median; two jobs sharing a window cost it
+  once.
+- **P7:** a job with no fold commit is NO-FOLD and enters no share.
+- **Plant power:** every plant must give its expected outcome. Plants are deterministic, so one failure stops the
+  gate.
+
+**Runs.**
+- One scored run, with `--json`, its time read from `date -u` and stated.
+- There are no seeds: the replay is deterministic.
+- A smoke run on the real record is a scored run and is counted as one.
+
+**What is not changed by the results.** The data, the replay, the metrics, the thresholds and the plants stand as
+written. A result that suggests a different threshold or definition is recorded as a finding for a new
+pre-registration, and is not applied to this one.
+
 ## Sources
 
 | Grade | Source | Used for |
