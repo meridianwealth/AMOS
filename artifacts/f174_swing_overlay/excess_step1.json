@@ -1,0 +1,273 @@
+{
+ "k": 199,
+ "rows": [
+  {
+   "E1": {
+    "bandwidth": 3,
+    "p": 0.42717048756746734,
+    "t": 0.18358252246049198
+   },
+   "E2": {
+    "bandwidth": 10,
+    "p": 0.4056274487969633,
+    "t": 0.2388074441902246
+   },
+   "E3": {
+    "p": 0.5
+   },
+   "excess_ann_pct": 17.187243843669428,
+   "instrument": "AMD.US",
+   "mean_spell": 14.5,
+   "n": 56,
+   "strategy_id": "S-BG-0238",
+   "time_in_market": 0.5178571428571429
+  },
+  {
+   "E1": {
+    "bandwidth": 3,
+    "p": 0.7419707631586595,
+    "t": -0.6494331022379798
+   },
+   "E2": {
+    "bandwidth": 10,
+    "p": 0.7533830888851507,
+    "t": -0.6851744854304479
+   },
+   "E3": {
+    "p": 0.78
+   },
+   "excess_ann_pct": -41.096190467822545,
+   "instrument": "AMD.US",
+   "mean_spell": 17.666666666666668,
+   "n": 56,
+   "strategy_id": "S-BG-0239",
+   "time_in_market": 0.9464285714285714
+  },
+  {
+   "E1": {
+    "bandwidth": 3,
+    "p": 0.4204544020974529,
+    "t": 0.2007311462314935
+   },
+   "E2": {
+    "bandwidth": 9,
+    "p": 0.3900365387926011,
+    "t": 0.2792238030870639
+   },
+   "E3": {
+    "p": 0.35
+   },
+   "excess_ann_pct": 15.951967502661246,
+   "instrument": "009150.KO",
+   "mean_spell": 11.0,
+   "n": 45,
+   "strategy_id": "S-BG-10385",
+   "time_in_market": 0.24444444444444444
+  },
+  {
+   "instrument": "AIQUY.US",
+   "mean_spell": 0.0,
+   "n": 48,
+   "skipped": "never held",
+   "strategy_id": "S-BG-10696",
+   "time_in_market": 0.0
+  },
+  {
+   "E1": {
+    "bandwidth": 3,
+    "p": 0.6633241830767086,
+    "t": -0.4215525676457067
+   },
+   "E2": {
+    "bandwidth": 10,
+    "p": 0.6822090286264262,
+    "t": -0.4738849629282557
+   },
+   "E3": {
+    "p": 0.725
+   },
+   "excess_ann_pct": -48.35627339081844,
+   "instrument": "ATEYY.US",
+   "mean_spell": 10.0,
+   "n": 48,
+   "strategy_id": "S-BG-10924",
+   "time_in_market": 0.4166666666666667
+  },
+  {
+   "E1": {
+    "bandwidth": 3,
+    "p": 0.4516577310732511,
+    "t": 0.12147418311559556
+   },
+   "E2": {
+    "bandwidth": 9,
+    "p": 0.4492346076395994,
+    "t": 0.12759534486553883
+   },
+   "E3": {
+    "p": 0.36
+   },
+   "excess_ann_pct": 7.164072170863305,
+   "instrument": "CHRW.US",
+   "mean_spell": 32.0,
+   "n": 47,
+   "strategy_id": "S-BG-11265",
+   "time_in_market": 0.6808510638297872
+  },
+  {
+   "E1": {
+    "bandwidth": 3,
+    "p": 0.833507292449869,
+    "t": -0.9681180523475342
+   },
+   "E2": {
+    "bandwidth": 10,
+    "p": 0.8962615713810789,
+    "t": -1.2605338152669316
+   },
+   "E3": {
+    "p": 0.665
+   },
+   "excess_ann_pct": -1.319938631521829,
+   "instrument": "DPLM.LSE",
+   "mean_spell": 47.0,
+   "n": 48,
+   "strategy_id": "S-BG-12567",
+   "time_in_market": 0.9791666666666666
+  },
+  {
+   "E1": {
+    "bandwidth": 3,
+    "p": 0.07472887516258264,
+    "t": 1.4414494438207672
+   },
+   "E2": {
+    "bandwidth": 9,
+    "p": 0.09662934557049245,
+    "t": 1.3009993093201133
+   },
+   "E3": {
+    "p": 0.07
+   },
+   "excess_ann_pct": 54.13446911552094,
+   "instrument": "MCK.US",
+   "mean_spell": 7.0,
+   "n": 45,
+   "strategy_id": "S-BG-14325",
+   "time_in_market": 0.4666666666666667
+  },
+  {
+   "instrument": "PSO.US",
+   "mean_spell": 0.0,
+   "n": 43,
+   "skipped": "never held",
+   "strategy_id": "S-BG-15164",
+   "time_in_market": 0.0
+  },
+  {
+   "E1": {
+    "bandwidth": 3,
+    "p": 0.440578647508334,
+    "t": 0.14950229950594035
+   },
+   "E2": {
+    "bandwidth": 11,
+    "p": 0.42409685175771156,
+    "t": 0.19142363610696517
+   },
+   "E3": {
+    "p": 0.315
+   },
+   "excess_ann_pct": 1.21735190478305,
+   "instrument": "CHFSGD.FOREX",
+   "mean_spell": 17.5,
+   "n": 66,
+   "strategy_id": "S-BG-7669",
+   "time_in_market": 0.5303030303030303
+  },
+  {
+   "E1": {
+    "bandwidth": 3,
+    "p": 0.12113097640757979,
+    "t": 1.16935172100256
+   },
+   "E2": {
+    "bandwidth": 11,
+    "p": 0.09838684017161488,
+    "t": 1.2907981475023709
+   },
+   "E3": {
+    "p": 0.01
+   },
+   "excess_ann_pct": 15.947944713992785,
+   "instrument": "CHFZAR.FOREX",
+   "mean_spell": 3.5,
+   "n": 67,
+   "strategy_id": "S-BG-7685",
+   "time_in_market": 0.1044776119402985
+  },
+  {
+   "skipped": "VOID: MXNZAR 1000x re-scale in the paper equity (CL-308; addendum 665's owed void act)",
+   "strategy_id": "S-BG-7900"
+  },
+  {
+   "E1": {
+    "bandwidth": 2,
+    "p": 0.42967591713774195,
+    "t": 0.17719931426855762
+   },
+   "E2": {
+    "bandwidth": 7,
+    "p": 0.44120354698131475,
+    "t": 0.1479184923501051
+   },
+   "E3": {
+    "p": 0.29
+   },
+   "excess_ann_pct": 3.9016201986481183,
+   "instrument": "MXNZAR.FOREX",
+   "mean_spell": 14.0,
+   "n": 26,
+   "strategy_id": "S-BG-7903",
+   "time_in_market": 0.5384615384615384
+  },
+  {
+   "E1": {
+    "bandwidth": 3,
+    "p": 0.5628020088990907,
+    "t": -0.1580771800349751
+   },
+   "E2": {
+    "bandwidth": 10,
+    "p": 0.564619168533493,
+    "t": -0.16269108966873994
+   },
+   "E3": {
+    "p": 0.66
+   },
+   "excess_ann_pct": -5.629485058837519,
+   "instrument": "ABBN.SW",
+   "mean_spell": 25.0,
+   "n": 53,
+   "strategy_id": "S-BG-8878",
+   "time_in_market": 0.4716981132075472
+  }
+ ],
+ "seed": 1742,
+ "summary": {
+  "E1": {
+   "p_below_0.05": 0,
+   "p_below_0.10": 1
+  },
+  "E1_vs_E3_p_gap_mean": 0.04018193495806704,
+  "E2": {
+   "p_below_0.05": 0,
+   "p_below_0.10": 2
+  },
+  "E3": {
+   "p_below_0.05": 1,
+   "p_below_0.10": 2
+  },
+  "n": 11
+ }
+}
