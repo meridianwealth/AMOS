@@ -70,6 +70,32 @@ if str(REPO) not in sys.path:                                  # pragma: no cove
 from adaptive_apex.governance import assignments as AS        # noqa: E402
 
 
+#: F91 / CL-908: the one statement of the report file's form, read by `--help` and by every refusal.
+REPORT_FORM = ("a JSON object (not headed text) with the keys " + ", ".join(AS.SECTIONS)
+               + ", each a string ('none' when empty), plus an optional 'tests' list of test files, e.g. "
+               + json.dumps({**{s: "none" for s in AS.SECTIONS}, "tests": ["tests/test_x.py"]}))
+
+
+def _report_body(path: Path) -> dict:
+    """F91 / CL-908: the report file read as `REPORT_FORM`, or refused naming it.
+
+    ~~`json.loads(...)` unguarded~~ (struck 2026-11-30, session A14): a file of the five sections written as
+    headed text ended in a bare JSONDecodeError traceback, a JSON list in an AttributeError, and a key spelled
+    otherwise was dropped in silence. Nothing is written on a refusal."""
+    try:
+        body = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise AS.AssignmentRefused(f"{path} could not be read as the report ({type(exc).__name__}: {exc}); "
+                                   f"--file is {REPORT_FORM}")
+    if not isinstance(body, dict):
+        raise AS.AssignmentRefused(f"{path} holds a JSON {type(body).__name__}; --file is {REPORT_FORM}")
+    unknown = sorted(k for k in body if k not in AS.SECTIONS and k != "tests")
+    if unknown:
+        raise AS.AssignmentRefused(f"{path} carries key(s) {unknown} outside the form, which would be dropped; "
+                                   f"--file is {REPORT_FORM}")
+    return body
+
+
 def _open_rows(cluster: str):
     from adaptive_apex.governance.handoff_check import cluster_table, live_open_rows
     c = cluster_table().get(cluster)
@@ -208,7 +234,9 @@ def main(argv=None) -> int:
                    help="the build is finished by the previous holder; this hand only closes it")
     r = sub.add_parser("report")
     r.add_argument("cluster"); r.add_argument("--session", required=True)
-    r.add_argument("--by", required=True); r.add_argument("--file", required=True, type=Path)
+    r.add_argument("--by", required=True)
+    # F91 / CL-908: the form is named where the verb is read, not only in the module docstring
+    r.add_argument("--file", required=True, type=Path, help=REPORT_FORM)
     r.add_argument("--on")
     r.add_argument("--for-hand", dest="for_hand",
                    help="the hand date of the reporter's own ordinary hand this report covers "
@@ -287,7 +315,7 @@ def main(argv=None) -> int:
             print(f"BOUND {a.session} -> {tree} ({on}, by {a.by}"
                   + (f", role {a.role}" if a.cmd == "bind" else "") + ")")
         elif a.cmd == "report":
-            body = json.loads(a.file.read_text(encoding="utf-8"))
+            body = _report_body(a.file)
             AS.record_handoff(a.cluster, a.session, on=on, by=a.by,
                               sections={k: body.get(k, "") for k in AS.SECTIONS},
                               tests=body.get("tests") or [], for_hand=a.for_hand)

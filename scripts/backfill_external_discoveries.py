@@ -62,9 +62,23 @@ LEADING = 4
 
 
 def split_row(line: str, width: Optional[int] = None) -> List[str]:
-    """Cells of a markdown table row, pipes inside backticks kept; with
-    ``width`` (the header's cell count) surplus cells are rejoined with
-    their pipe inside the free-prose middle."""
+    """Cells of a markdown table row, read by the register's own parser.
+
+    *Dated note, 2026-11-30 (F91 / CL-983, session A14):* ~~pipes inside
+    backticks kept; with ``width`` surplus cells rejoined inside the
+    free-prose middle~~ - struck. That split honoured backticks and not the
+    register's ESCAPED pipe, so 12 of 997 live rows were read unlike
+    `id_registry._cells` (CL-306's Needs and Status from shifted columns;
+    11 rows' Fault, Where or What-happens cells). Cells now come from
+    `_cells` (an escaped pipe never splits); a row at another width is
+    returned as read, and `fault_rows` refuses it by name, never guessed at.
+    The old body is kept below, unreachable, as the record of what ran."""
+    from adaptive_apex.governance.id_registry import _cells
+    return [c.strip() for c in _cells(line)]
+
+
+def _split_row_before_cl983(line: str, width: Optional[int] = None) -> List[str]:
+    """CL-983: the struck reader, kept as the record; nothing calls it."""
     cells, buf, in_code = [], [], False
     for ch in line.strip().strip("|"):
         if ch == "`":

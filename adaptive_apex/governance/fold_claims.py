@@ -544,6 +544,47 @@ def touched_symbols(old: str, new: str) -> Tuple[Set[str], Set[str]]:
 # the commit-time check
 # --------------------------------------------------------------------------
 
+def reserved_by_waiting(st: State, session: Optional[str], path: str,
+                        touched: Optional[Set[str]]) -> List[str]:
+    """F91 / CL-985: reasons to refuse committing UNHELD units of `path` that
+    another session's waiting claim WANTS - the commit-side twin of the
+    reservation `decide` applies to a new claimant (CL-701, CL-930).
+
+    The committer's units are `path` whole (`touched=None`) or `path::name`
+    per touched name, the import block excepted; they collide with a wait's
+    wanted units by `overlap` (so a proven append-only record collides with
+    nothing, CL-437). As in `decide`, a wait that queued AFTER the committer's
+    own earliest wait does not bind it, a waiting session is never bound by
+    its own wait, and a wait whose key also holds is a holder, not a waiter.
+    An ALONE wait reserves here only the units it wants: `decide`'s wider
+    reach (an ALONE wait binds every new claim) orders CLAIMS, and refusing
+    every unclaimed commit while one waits would stop the estate, which no
+    ruling asked."""
+    path = norm_path(path)
+    if touched is None:
+        units = [path]
+    else:
+        units = [f"{path}{SEP}{t}" for t in touched if t and t != IMPORTS]
+    if not units:
+        return []
+    mine = [w.get("seq", 0) for k, w in st.waiting.items() if k[0] == session]
+    my_seq = min(mine) if mine else None
+    out = []
+    for wk, w in sorted(st.waiting.items(), key=lambda kv: kv[1].get("seq", 0)):
+        if wk[0] == session or wk in st.active:
+            continue
+        if my_seq is not None and w.get("seq", -1) >= my_seq:
+            continue
+        hit = overlap(units, w.get("want", []))
+        if hit:
+            kind = "ALONE " if w.get("alone") else ""
+            out.append(f"{', '.join(sorted(hit))} is reserved by the waiting {kind}claim of "
+                       f"{wk[0]}/{wk[1]} (CL-985: the commit route honours the reservation the "
+                       f"claim route does, CL-701/CL-930); commit it once that claim is granted "
+                       f"and released, or ask {wk[0]} through amos-assistant")
+    return out
+
+
 def check_commit(st: State, session: Optional[str], path: str,
                  touched: Optional[Set[str]], new: Set[str] = frozenset()
                  ) -> List[str]:
@@ -561,7 +602,11 @@ def check_commit(st: State, session: Optional[str], path: str,
         touched = {name_key(t) for t in touched}
     new = {name_key(t) for t in new}
     if not held:
-        return []
+        # F91 / CL-985 (2026-11-30, session A14): ~~`return []`~~ - a path nobody
+        # holds can still be RESERVED by a waiting claim (CL-701, CL-930), and the
+        # claim route honoured that while this route did not (ca36d8d0 landed the
+        # units A3's waiting ALONE claim wanted). See `reserved_by_waiting`.
+        return reserved_by_waiting(st, session, path, touched)
     if session is None:
         who = sorted({f"{h.session}/{h.cluster}" for h, _ in held})
         return [f"{path} is claimed ({', '.join(who)}); pass --session to "

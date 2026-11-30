@@ -714,21 +714,49 @@ def rerun_at_head(node_ids: Sequence[str], repo: Path = REPO) -> List[str]:
 
 
 def open_fault_rows(vault: Optional[Path] = None) -> Dict[str, str]:
-    """CL id -> the row's text, for every fault-log row with NO disposition."""
-    from adaptive_apex.governance.id_registry import (CL_DISPOSITION, FAULT_LOG_HEADER,
-                                                      _cells)
+    """CL id -> the row's text, for every fault-log row with NO disposition.
+
+    *Dated note, 2026-11-30 (F91 / CL-982, session A14):* ~~a row was kept only
+    when written `| **CL-` and at `FAULT_LOG_HEADER`'s width~~ - struck. Open
+    is read from the id (no disposition), never from the cells, so a row an
+    editor re-rendered unpadded (`|**CL-n**|`) or one carrying a bare `|` was
+    dropped in silence and its consumers (`_judge_reds`, `tools/promote.py`,
+    the fold gates) read it as CLOSED. Every undisposed row is now returned,
+    and `misshaped_open_rows` NAMES the ones whose cells cannot be read, as
+    CL-788 made `alerts/rulings.misshaped_fault_rows` do."""
+    return {cid: line for cid, line, _n in _fault_log_rows(vault, open_only=True)}
+
+
+#: CL-982: a fault row is any line whose first cell is a bold CL id, padded or
+#: not (the same grammar as `alerts/rulings._fault_rows`, CL-788).
+_FAULT_ROW_ID = re.compile(r"^\|\s*\*\*(CL-\d+)\*\*")
+
+
+def _fault_log_rows(vault: Optional[Path], *, open_only: bool) -> List[Tuple[str, str, int]]:
+    """(CL id, the row's text, its cell count by `id_registry._cells`) per fault-log row."""
+    from adaptive_apex.governance.id_registry import CL_DISPOSITION, _cells
     from adaptive_apex.governance.vault_path import vault_root
-    v = vault or vault_root()
+    v = Path(vault) if vault else vault_root()
     text = (v / FAULT_LOG_REL).read_text(encoding="utf-8")
-    out: Dict[str, str] = {}
+    out = []
     for line in text.splitlines():
-        if not line.startswith("| **CL-"):
+        m = _FAULT_ROW_ID.match(line)
+        if not m:
             continue
-        c = [x.strip() for x in _cells(line)]
-        cid = c[0].strip("*")
-        if len(c) == len(FAULT_LOG_HEADER) and cid.replace("CL-", "") not in CL_DISPOSITION:
-            out[cid] = line
+        cid = m.group(1)
+        if open_only and cid.replace("CL-", "") in CL_DISPOSITION:
+            continue
+        out.append((cid, line, len(_cells(line))))
     return out
+
+
+def misshaped_open_rows(vault: Optional[Path] = None) -> List[Tuple[str, str, int]]:
+    """F91 / CL-982: every OPEN fault-log row NOT at `FAULT_LOG_HEADER`'s width,
+    as (id, text, cell count). Its cells cannot be read (a bare `|` is not
+    told from a separator), so it is named for a person - repair it with
+    `tools/register_shape.py` - and never guessed at; it is still OPEN."""
+    from adaptive_apex.governance.id_registry import FAULT_LOG_HEADER
+    return [r for r in _fault_log_rows(vault, open_only=True) if r[2] != len(FAULT_LOG_HEADER)]
 
 
 #: E0 (R-F91-7's closure): a node id is named only as a whole token, so a
@@ -1067,7 +1095,15 @@ def leftovers_lines(block: str) -> Optional[List[str]]:
     """Every LEFTOVERS item in the block - an addendum and its dated notes may
     each carry a block (776 does), and every one is read. An item is the rest
     of a marker line, or a bullet after it until a blank line followed by a
-    non-bullet, or RULINGS:/FILES:. None when the block has no marker."""
+    non-bullet, or RULINGS:/FILES:. None when the block has no marker.
+
+    *Dated note, 2026-11-30 (F91 / CL-1000, session A14):* ~~stops at
+    `FILES:` with a colon only~~ - struck. FIX_DRILL.md step 19 names the seam
+    `FILES.` and the ledger holds both spellings, so a last bullet followed
+    directly by `FILES. ...` ran on into it and L read its trailing tag as
+    gone (addendum 1446). The seams are read through their one owner,
+    `ledger_stage.RULINGS_SEAM` and `FILES_SEAM` (`^FILES[.:]`)."""
+    from adaptive_apex.governance.ledger_stage import FILES_SEAM, RULINGS_SEAM
     marks = list(_LEFTOVERS.finditer(block))
     if not marks:
         return None
@@ -1083,7 +1119,8 @@ def leftovers_lines(block: str) -> Optional[List[str]]:
                 if own:
                     break
                 continue
-            if s.startswith(("RULINGS:", "FILES:", "*Dated", "## ")) or _LEFTOVERS.match(s):
+            if (RULINGS_SEAM.match(s) or FILES_SEAM.match(s) or s.startswith(("*Dated", "## "))
+                    or _LEFTOVERS.match(s)):
                 break
             if s.startswith(("- ", "* ")):
                 own.append(s[2:].strip())
@@ -1331,9 +1368,14 @@ def check_handoff(records: Iterable[dict], cluster: str, session: str, since: st
 
 
 def _files_line_tests(block: Optional[Tuple[int, str, str]]) -> List[str]:
+    """The test files the addendum's FILES line names. *Dated note, 2026-11-30
+    (F91 / CL-1000):* ~~`^FILES:` only~~ - struck: the seam is read through its
+    one owner, `ledger_stage.FILES_SEAM`, so a `FILES.` line (185 addenda
+    measured naming tests on one) reaches the close's selection too."""
     if block is None:
         return []
-    m = re.search(r"^FILES:(.*)$", block[2], re.M)
+    from adaptive_apex.governance.ledger_stage import FILES_SEAM
+    m = re.search(FILES_SEAM.pattern + r"(.*)$", block[2], re.M | re.I)
     return sorted(set(_TESTREF.findall(m.group(1)))) if m else []
 
 

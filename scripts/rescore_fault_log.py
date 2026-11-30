@@ -68,6 +68,19 @@ _STOP = {"data", "scripts", "adaptive_apex", "health", "research", "json", "json
 
 
 def split_row(line: str, width: int) -> List[str]:
+    """Cells of a fault-log row, read by the register's own parser.
+
+    *Dated note, 2026-11-30 (F91 / CL-983, session A14):* the copy below
+    (`_split_row_before_cl983`) honoured backticks and not the register's
+    ESCAPED pipe, so the Where tokens and Status of 12 of 997 live rows were
+    read from shifted cells. Cells now come from `id_registry._cells`; a row
+    at another width is dropped by `fault_rows`, as before."""
+    from adaptive_apex.governance.id_registry import _cells
+    return [c.strip() for c in _cells(line)]
+
+
+def _split_row_before_cl983(line: str, width: int) -> List[str]:
+    """CL-983: the struck reader, kept as the record; nothing calls it."""
     cells, buf, in_code = [], [], False
     for ch in line.strip().strip("|"):
         if ch == "`":
