@@ -414,3 +414,38 @@ so K1 compared nothing and read BOTH_EMPTY: a broken plant, not a verdict. The g
 `derived_params` (offline for a synthetic instrument: `{'trend': 200, 'entry': 10, 'exit_ma': 5}`). No bar,
 seed or decision rule moved. K2 ran on that first run and is kept as read. The rerun's records are kept
 alongside the first.
+
+## 5. Results, round 1 — K2 passes, K1 fails on an inert plant
+
+Read 2026-11-30, the gate at 14aef885, both seeds. Records: `artifacts/mc_rcl880_1/plants_seed20261111.json`
+and `plants_seed20261202.json` (the first run), and the rerun after the dated correction, kept as
+`plants_rerun_seed20261111.json` and `plants_rerun_seed20261202.json`.
+
+- **K2 PASSES on both seeds.** Null share reading a separation 0.0625 (R24) and 0.04 (fresh), bar at most
+  0.08; detection at the null's median MDS (0.0029 a bar) 0.785 on both, bar 0.70 to 0.90. A5's figure means
+  what it says on records of this shape.
+- **K1 FAILS on both seeds, as pre-registered.** The RED plant read EQUAL (38 forward returns each side). The
+  planted rule DID change positions (on 27 and 38 of the last 45 bars, checked directly), yet the walks were
+  equal; an all-long and an all-flat position read the same zero returns. **Cause, read in the code:**
+  `pit_replay.replay_window` takes its equity from the paper engine (`step_paper`, driven by family and
+  params); the `positions` argument the plant replaced only counts round trips. **The plant was put in a
+  layer the walk does not read**, so it was inert. It says nothing about the census, and nothing about the
+  window.
+- **What the decision rule says, as of round 1:** K1 failed, so B5 is not put forward on this round. K3 and K4
+  were not run.
+
+## 6. Round 2 pre-registration — the K1 plant in the layer the walk reads
+
+Committed with the gate change BEFORE the round's first run. The round is counted: this is the second
+attempt at K1, and both are reported.
+
+- **K1b** (`scripts/mc_rcl880_1_reading_and_walk.py` `k1b`, run with `plants --round 2`): the engine itself is
+  replaced (`PR.step_paper` and `PR.step_paper_averaged`): a path-dependent engine (long when the prior close
+  is above the FIRST close of the series it is handed) must read **DIFFERS** between the full and the 500-bar
+  walk; a bounded-lookback engine (long when above the close 20 bars back) must read **EQUAL**, with forward
+  returns present. The plant checks its own fault occurred (positions differ on at least one forward bar),
+  else it reads PLANT_INERT, which is a failure. Same seeds, 20261111 and 20261202.
+- **Unchanged:** K2 as read in round 1; K3, K4, the bars, the prediction and the decision rule of section 4,
+  with K1b in K1's place.
+- **What this round can and cannot show.** K1b shows the census flags a walk whose output depends on bars
+  older than the window. It does not show the real engine is bounded: that is K3's job, on every walked cell.

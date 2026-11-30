@@ -117,6 +117,66 @@ def k1(seed):
     return {"seed": seed, "cases": out, "pass": ok}
 
 
+def k1b(seed):
+    """ROUND 2 (note section 6, pre-registered before this ran): the fault planted in the layer the walk
+    reads. replay_window takes its equity from the paper engine (`PR.step_paper`), not from `positions`
+    (round 1's inert plant). Here the engine itself is replaced: a path-dependent engine (long when the
+    close is above the FIRST close of the series it is handed) must read DIFFERS; a bounded-lookback engine
+    (long when above the close 20 bars back) must read EQUAL. The plant also verifies its own fault
+    occurred: the two walks' positions must differ on at least one forward bar, else it reads PLANT_INERT."""
+    from adaptive_apex.research import pit_replay as PR
+    rng = random.Random(seed)
+    series = _synthetic_series(rng)
+    last_i = SERIES_BARS - 40
+    row = {"strategy_id": "SYN-PLANT", "family": "rsi2_trend", "instrument": "SYN", "interval": "1d",
+           "run_on": series[last_i][0], "data": {"consumed": {"last": series[last_i][0]}},
+           "cost": {"round_trip_bps": 20.0}, "judged_object": None, "g1_doors": {}, "g1_state": "FAILED"}
+
+    def engine(rule):
+        def step(state, tele, *, strategy_id, family, instrument, params, series, cost_side, start_after):
+            pts, eq, pos_prev = [], 1.0, 0.0
+            for i in range(1, len(series)):
+                d = series[i][0]
+                pos = 1.0 if rule(series, i - 1) else 0.0          # causal: decided on the prior close
+                if d <= start_after:
+                    pos_prev = pos
+                    continue
+                if not pts:
+                    pts.append({"date": series[i - 1][0], "equity": eq})
+                eq *= 1.0 + pos * (series[i][1] / series[i - 1][1] - 1.0) - abs(pos - pos_prev) * cost_side
+                pos_prev = pos
+                pts.append({"date": d, "equity": eq, "position": pos})
+            return {"equity_points": pts}
+        return step
+
+    rules = {"plant_path_dependent": lambda s, i: s[i][1] > s[0][1],
+             "twin_bounded_lookback": lambda s, i: i >= 20 and s[i][1] > s[i - 20][1]}
+    orig, orig_avg = PR.step_paper, PR.step_paper_averaged
+    out = {}
+    try:
+        for name, rule in rules.items():
+            PR.step_paper = PR.step_paper_averaged = engine(rule)   # a station takes the averaged engine
+            full = FS.follow(row, series)
+            short = short_walk(row, series)
+            idx = last_i
+            start = max(0, idx - WINDOW)
+            sub = series[start:]
+            pos_full = [rule(series, i) for i in range(idx, len(series) - 1)]
+            pos_short = [rule(sub, i - start) for i in range(idx, len(series) - 1)]
+            occurred = sum(1 for a, b in zip(pos_full, pos_short) if a != b)
+            v = compare(full.get("forward"), short.get("forward"))
+            out[name] = {"verdict": v, "positions_differ_on": occurred,
+                         "full_n": len(full.get("forward") or []), "short_n": len(short.get("forward") or []),
+                         "reason": full.get("reason") or short.get("reason")}
+    finally:
+        PR.step_paper, PR.step_paper_averaged = orig, orig_avg
+    p, t = out["plant_path_dependent"], out["twin_bounded_lookback"]
+    if p["positions_differ_on"] == 0:
+        p["verdict"] = "PLANT_INERT"
+    ok = p["verdict"] == "DIFFERS" and t["verdict"] == "EQUAL" and t["full_n"] > 0
+    return {"seed": seed, "round": 2, "cases": out, "pass": ok}
+
+
 # ------------------------------------------------------------------ K2
 
 def _record(rng, delta):
@@ -189,6 +249,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=("plants", "live"))
     ap.add_argument("--seed", type=int, default=R24)
+    ap.add_argument("--round", type=int, choices=(1, 2), default=2)
     ap.add_argument("--live", default=None)
     ap.add_argument("--as-of", default=None)
     ap.add_argument("--record-in", default=None)
@@ -196,10 +257,16 @@ def main(argv=None) -> int:
     from adaptive_apex.governance.gate_report import write_record
     outdir = REPO / "artifacts" / "mc_rcl880_1"
     if a.mode == "plants":
-        res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "plants", "seed": a.seed,
-               "K1": k1(a.seed), "K2": k2(a.seed)}
-        res["pass"] = res["K1"]["pass"] and res["K2"]["pass"]
-        out = outdir / f"plants_seed{a.seed}.json"
+        if a.round == 1:
+            res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "plants", "seed": a.seed,
+                   "K1": k1(a.seed), "K2": k2(a.seed)}
+            res["pass"] = res["K1"]["pass"] and res["K2"]["pass"]
+            out = outdir / f"plants_seed{a.seed}.json"
+        else:                                   # round 2: K1b only; K2 stands as read in round 1
+            res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "plants", "round": 2, "seed": a.seed,
+                   "K1b": k1b(a.seed)}
+            res["pass"] = res["K1b"]["pass"]
+            out = outdir / f"plants_round2_seed{a.seed}.json"
     else:
         res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "live", "as_of": a.as_of,
                **live(pathlib.Path(a.live), a.as_of, a.record_in)}
