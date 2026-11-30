@@ -2681,6 +2681,9 @@ FAULT_CLASS: Dict[str, str] = {
     # assignment_health RELEASED_OPEN reads rows open that the fold note
     # disposed (check R subtracts them)
     "CL-1002": "K05",
+    # R-CL-09's one counted nested trial vs pool_deflation's SCREEN-only
+    # EPISODE count
+    "CL-994": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
