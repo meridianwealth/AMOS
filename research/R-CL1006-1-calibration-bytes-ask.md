@@ -69,3 +69,34 @@ for ATEYY stands on bytes that no longer exist. Step 2 researches how point-in-t
 governed elsewhere; step 3 recommends.
 
 RULINGS: none yet. This note will carry the ask R-CL1006-1.
+
+## 2. Step 2 — research at each break, graded, quoted from full text (2026-11-30)
+
+The sources were read by one research leg of this session on 2026-11-30, through a fetch tool, in full text unless
+marked. Grades: A peer-reviewed or a working paper of a central bank research department; B practitioner selling
+something (named); C anecdote or unrefereed. A quote marked *(summariser)* came back through the fetch tool's
+summariser, was not checked word for word, and is not leaned on.
+
+| Grade | Source | Verbatim | What it settles |
+|---|---|---|---|
+| A | Croushore and Stark, "A real-time data set for macroeconomists", FRB Philadelphia WP 99-4 (1999; J. Econometrics 2001), philadelphiafed.org wp99-4.pdf | "the data that should be used in these studies are not the (final, revised) data available from government statistical agencies today, but rather the original, unrevised data available to economic agents who were around at the time."; "We refer to each data set corresponding to the information set at a particular date as a 'vintage'" | A figure is a fact of its VINTAGE. The registered 56.00 was true of the bytes of 2026-09-22. That supports keeping it as registered (B) and recording vintages (C). Scope: macro aggregates revised on a published schedule |
+| A | the same | "if the empirical method is one that leads to very different results for minor variations in the data, a researcher should be skeptical." | Against trusting either figure as THE spread: a 15% move from a vendor re-cut is a fragility finding about the estimator on this series, which bears on (A) and (E) |
+| A, argues the other way | Croushore, "Frontiers of Real-Time Data Analysis", FRB Philadelphia WP 08-4 (2008; JEL 2011) | "The best overall measure of the 'truth' may be the latest available data, as such data presumably reflect the best economic methodology"; "Generally, revisions improve the quality of the data." | For (A): restate on the latest. Scope: an agency with better source data. Nothing read says a vendor's re-cut intraday bars are better rather than different |
+| A, definitions | Jensen, Dyreson et al., "The Consensus Glossary of Temporal Database Concepts" (LNCS 1399, 1998) | "The valid time of a fact is the time when the fact is true in the modeled reality."; "as it is impossible to change the past, (past) transaction times cannot be changed." | How (A) must be recorded if taken: a correction with its own known-by date, never an overwrite. The registry's bitemporal resolution already does this. It does not say which value is right |
+| A | Roll, "A Simple Implicit Measure of the Effective Bid-Ask Spread in an Efficient Market", J. Finance 39(4), 1984 | "Due to Jensen's inequality, the sample estimator (2) of spread will be biased in small samples."; "The mean spreads derived from weekly data are larger in every year and are about six times as large on average as those derived from daily data." | The estimator is biased and depends on sampling frequency. A Roll figure on vendor bars is an INTERIM estimate, which is what the registry already calls it ("TIERED_INTERIM_UNMEASURED"). Against (E): no band follows from the theory without a new number |
+| C (unrefereed working paper, sells nothing) | Christopoulos, "The Absolute Roll Measure", Yeshiva University WP 2020 | "instances of positive autocovariance are frequently observed in ranges of 28% to as much as 50% in prior studies" (second-hand) | The estimator is often undefined or unstable. Not leaned on |
+| A, *(summariser)* | Sandve et al., "Ten Simple Rules for Reproducible Computational Research", PLoS Comput Biol 2013 | Rule 5, *(summariser)*: "archive any intermediate result files ..."; Rule 7, *(summariser)*: "note which data formed the basis of a given plot and how this data could be reconstructed." | For (C), by analogy only. Not leaned on until checked word for word |
+| NOT USED | Harris 1990 (J. Finance, JSTOR only); Hasbrouck 2009 (404); Snodgrass's book (about 500 pages, not read) | — | Not read in full text |
+
+### 2.1 What step 2 changes against step 1
+
+1. **The literature treats a figure as a fact of its vintage** (Croushore and Stark). The registered 56.00 is not
+   refuted by today's bytes; it is a different vintage's answer. What is wrong is that the vintage was never
+   recorded (C), and that the check compares across vintages without knowing it.
+2. **The one source for restating on the latest (Croushore 2008) rests on revisions being improvements by an
+   agency.** Nothing shows the vendor's November re-cut is an improvement. (A) has no A-grade support for THIS
+   kind of revision.
+3. **Roll's estimator is biased and frequency-dependent by its author's own account.** Both 56.00 and 47.36 are
+   interim estimates. The sources point past both, to a direct measurement of the quoted spread. That is option
+   (F), which step 1 again breaks on our records.
+4. **No source supports (D) or (E).**
