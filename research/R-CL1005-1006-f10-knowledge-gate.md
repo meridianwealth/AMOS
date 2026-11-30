@@ -62,3 +62,53 @@ The defect claims, as logged in vault `05-build/open-items.md`:
   The money question (is 56.00 or 47.36 the better charge for ATEYY) is Hussain's.
 
 RULINGS: none yet. CL-1006 will carry one ask, R-CL1006-1, after its four steps.
+
+## 3. CL-1005, the build (2026-11-30)
+
+**Differential.**
+- (G1, chosen) The invariants dereference a None derivation before guarding. Evidence: line 330
+  `got = (d.case, ...)` and line 424 `share_price_usd=d.share_price`, with the guard after or absent. Both plants
+  raised exactly the logged AttributeError on HEAD 7cd9cf6a.
+- (G2) The gate cannot reach its stores in the release lane. Ruled out by section 1: the declared series are
+  carried, none absent.
+
+**Gap.** What is missing: a verdict for a registered name whose series cannot be read. Today the invariant
+raises, the gate exits through a traceback, and every other invariant's reading in that run is lost with it.
+
+**Classification.** Eng. No number moves, and no criterion moves: a missing series could never hold before, and
+it cannot now. Only the form of the failure changes, from a crash to a named UNMEASURED.
+
+**Pre-mortem.** (a) UNMEASURED is read as a pass. It returns `ok False` and the gate reads RED. (b) A partial
+series makes `derive_us_equity` return an object, not None. That is the derivation's own case and is not changed
+here. (c) The release lane's RED persists, because it is CL-1006, which is named.
+
+**Research.** The vacuity and shared-state sources are graded and quoted in
+`research/R-CL913-gate-plant-own-world.md` (Ball and Kupferman A; Luo et al. FSE 2014 A; one C source arguing the
+other way). Nothing new is claimed here beyond them.
+
+| Grade | Source | What it carries here |
+|---|---|---|
+| A | Ball and Kupferman, "Vacuity in Testing" (via R-CL913) | a check with nothing to check must say so, not pass |
+| A | Luo et al., FSE 2014 (via R-CL913) | a check whose result depends on external files fails by the file's state |
+
+**Reconciliation.** The code crashed. The vault row read the crash into the release lane. The release log
+contradicts that reading (section 1). The research says to name the missing input. The build names it, and the
+row's release-lane claim is corrected here, not silently dropped.
+
+**Measured on this tree.** Derived from data, the promotion log of 2026-11-30 (section 1). wt-A3 has no series.
+The gate on HEAD crashed. After the build: "RED: 6 of 10 invariants hold", with I5 and I6 naming each missing
+file as UNMEASURED.
+
+**Simulation leg (planted run):** tests/test_cl1005_knowledge_gate_absent_series.py
+
+Two plants RED on HEAD 7cd9cf6a ("'NoneType' object has no attribute 'case'" and "'share_price'"), and the twin
+GREEN. After the build all 3 pass. Focused: 38 collected, 38 passed.
+
+**Break-test.** Reused holdout: none. Hindsight labels: none. Small N: not a rate. Uncounted trials: one build.
+Cost differences: none. A settled ruling it re-opens: none, and the CL-424 manifest is untouched. An existing module
+it duplicates: none (`_unmeasured` is a message helper).
+
+**Agreement:** the code (the plants' AttributeErrors on HEAD, a named UNMEASURED after), the record (the promotion
+log carries the declared series, so the release RED is not this crash) and the research (a check must say when it
+has nothing to check) agree that CL-1005 is the worktree's crash only. **They disagree with the row's own release
+claim**, which this note corrects. CL-1006 stays the release lane's RED, parked for its ask.

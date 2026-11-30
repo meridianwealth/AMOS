@@ -322,11 +322,23 @@ def inv_strike():
 
 # ───────────────────────────────────────────────────────────── CL-224
 
+def _unmeasured(sym):
+    """CL-1005 (F10, A3, 2026-11-30): a registered name whose 15-minute series
+    cannot be read is UNMEASURED, with the file named. Until then the
+    invariants read `d.case` / `d.share_price` before any None guard and died
+    with an AttributeError. It never reads as a hold."""
+    return f"UNMEASURED (no readable 15-minute series, data/cache/{sym.replace('.', '_')}_15m.csv)"
+
+
 def inv_calibration():
     out, ok = [], True
     reg = cr.build_default_registry()
     for sym, case, spread in REGISTERED_US:
         d = cl.derive_us_equity(sym, as_of=date(2026, 9, 22), equity_rt=CONSTANT_RT)
+        if d is None:
+            ok = False
+            out.append(f"{sym}@v1 {_unmeasured(sym)}")
+            continue
         got = (d.case, round(d.spread_bps, 2) if d and d.spread_bps is not None else None)
         hit = d is not None and d.case == case and (
             spread is None or abs(d.spread_bps - spread) <= 0.01)
@@ -335,6 +347,10 @@ def inv_calibration():
     v2_day = cr.US_EQUITY_QUOTE_EFFECTIVE
     for sym, case, spread in REGISTERED_US_V2:
         d = cl.derive_us_equity(sym, as_of=v2_day, equity_rt=CONSTANT_RT)
+        if d is None:
+            ok = False
+            out.append(f"{sym}@v2 {_unmeasured(sym)}")
+            continue
         got = (d.case, round(d.spread_bps, 2) if d and d.spread_bps is not None else None)
         hit = d is not None and d.case == case and abs(d.spread_bps - spread) <= 0.01
         if hit:
@@ -414,10 +430,13 @@ def inv_floor():
         n += 1
         if d.round_trip < d.floor - 1e-12:
             below.append(sym)
-    over = []
+    over, unmeasured = [], []
     reg_day = cr.US_EQUITY_TIERED_RECORDED          # the registry's own derivation day
     for sym, _c, _s in REGISTERED_US:
         d = cl.derive_us_equity(sym, as_of=reg_day, equity_rt=CONSTANT_RT)
+        if d is None:                               # CL-1005: named, never an AttributeError
+            unmeasured.append(f"{sym} {_unmeasured(sym)}")
+            continue
         allin = sum(reg.resolve(instrument_id=sym, venue_id="ibkr",
                                 account_class="retail_spot", side=s,
                                 size_usd=cl.CREATION_NOTIONAL_USD, as_of_timestamp=reg_day,
@@ -430,9 +449,9 @@ def inv_floor():
         # rounded figure. The tolerance is the registry's stated precision.
         if d.floor * 1e4 > allin + 0.01:
             over.append((sym, round(d.floor * 1e4, 3), round(allin, 3)))
-    return (not below and not over and n > 0,
+    return (not below and not over and not unmeasured and n > 0,
             f"{n} US names: charge below floor on {below[:5]}; floor above the "
-            f"registry's all-in on {over}")
+            f"registry's all-in on {over}" + (f"; {'; '.join(unmeasured)}" if unmeasured else ""))
 
 
 def _planted_closes(rng, s_bps, sigma, n, px=50.0):
