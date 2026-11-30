@@ -3,7 +3,7 @@
 - **Session:** A6, worktree wt-A6, 2026-11-20.
 - **Row:** CL-978 (K05, F184), logged by amos-assistant from live-review batch 6 (vault 07b04a90, door lines 9f1417bf), marked needs-a-ruling: no.
 - **Read at:** HEAD f24c219f.
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 - **State of this note:** IN PROGRESS, before step 1's results (the marker above admits the note under CL-863 while the four steps run). The route, the differential and the classification are done. The four steps (options, research, recommendation, gate) are owed, and nothing is built.
 
@@ -261,3 +261,82 @@ None of these changes this ask. They are left for their notes' owners.
   - walk-forward is one path and noisy with few folds.
   Its covariance with dev must be measured, not assumed. Step 4 should measure the information it
   adds.
+
+## 3. Step 3 — the options refined from the sources, each broken again on our stores, and the recommendation
+
+### 3.1 The options, refined
+
+- **(d)** keep wf = dev. Unchanged.
+- **(b)** four tests now. The walk-forward test is dropped from H, and v is re-weighted to four tests
+  (`c_dev = (1 + n_dev/n)/4`, `c_ho = (1 + n_ho/n)/4`). VERSION changes, so new verdict rows can be
+  told apart (pre-mortem 4).
+- **(b+a)** (b) now, plus a recording build. `fold_refit.refit_reading` keeps the walk-forward
+  returns before they are concatenated, so a walk-forward-only Sharpe and its bar count go onto the
+  row's `sample_reading`. The recording reaches no decision.
+  - A fifth test is NOT re-admitted until enough rows carry the figure and its covariance with dev is
+    measured (Valassi, 2.3). That re-admission is a later ask with its own four steps.
+- **(b-BLUE)** four tests weighted by inverse covariance instead of equally (from Valassi).
+- **(c)** dropped in step 1: it cannot be made honest.
+
+### 3.2 Each broken again on our stores
+
+**(d)**
+- Broken in step 1: it reads 159 of 183 cells positive and has the highest prior mean, because the
+  in-sample figure carries two weights.
+- Every fetched source on in-sample decay is against it (2.1), and none supports it.
+
+**(b)**
+- **Broken where:** it moves 120 of 183 cells by more than 0.1 and flips 35. It changes a RULED
+  estimator (R-L02-3 (a)), so it is the settled ruling it re-opens. That is why this is an ask.
+- **Measured now: the move costs nothing already recorded.**
+  - `forward_expectation.predictions_of_record` on the live stores reads 49 strategies, every one
+    `no_prediction`: *"no verdict row of this strategy carries a measured expectation yet"*.
+  - So no prediction of record (CL-722 P1) stands on (d) today. Each week (d) stays shipped risks
+    fixing new predictions on the biased figure for good.
+- **Holds where:** it uses only figures every row carries, and no test is counted twice.
+- **Its own weakness:**
+  - With wf gone, H is dev, holdout, replay and full history. The holdout and replay are the two
+    shortest and noisiest windows (Bailey et al., *"the high variance of hold-out estimation
+    errors"*).
+  - tau2 rises from 0.134 to 0.449 and the IQR widens from 0.23 to 0.55. That is less shrinkage, so
+    each cell's own noise reaches its expectation more.
+  - It is the honest reading of what the four figures support. It is not a defect of (b).
+
+**(b+a)**
+- **Broken where:** the recording build touches `scripts/loop_background.py`, a shared standing
+  loop, and `fold_refit`. It adds a field and changes no reading.
+- The fifth test stays off until a later ask, so this ask cannot settle the full design.
+- **Holds where:** it starts the accumulation now, without which (a) can never be measured (R4 (c)).
+  It is engineering inside the interval: a recorded figure, no decision path.
+
+**(b-BLUE)**
+- **Broken:**
+  - Valassi's scope is unbiased inputs, and ours are selection-biased by different amounts (2.3).
+  - Smith & Wallis, already in the estate, find equal weights often beat fitted weights.
+  - The weights would be new numbers in a decision path, fitted on 183 cells.
+- **Dropped:** the break-test's rule says drop a fix that cannot be made honest at this sample.
+
+### 3.3 The recommendation
+
+**(b+a), asked as R-CL978-1.**
+
+1. **The ruling asked: EB_HC's walk-forward test is dropped.**
+   - EB_HC becomes the mean of four tests (dev, holdout, replay, full history), with v re-weighted
+     to four.
+   - VERSION changes, and new verdict rows only are affected.
+   - This amends R-L02-3 (a)'s estimator because its walk-forward input's basis (wf = dev, true of
+     in-sample folds) expired when CL-697 made the walk-forward refit per fold.
+2. **Engineering, no ruling:**
+   - the walk-forward-only Sharpe and its bar count are recorded on each new row;
+   - when at least PRIOR_MIN_CELLS (30, the estate's existing floor) cells carry it, a separate ask
+     brings its four steps for re-admitting a fifth test, with its covariance with dev measured.
+
+**Why now:**
+- 0 of 49 predictions of record are fixed yet, so the change re-writes nothing recorded.
+- Nothing supports double-counting the in-sample figure.
+
+**What would overturn it:** step 4 extends A7's gate world (`scripts/mc_rl023_forward_expectation.py`)
+with a refit walk-forward. If EB_HC over four tests scores WORSE than EB_HC with wf = dev on the
+pre-registered criterion in any of the four worlds, the recommendation is (d) with the record
+corrected. That would make the double weight an accidental good regulariser, and it would be the
+finding.
