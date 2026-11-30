@@ -170,3 +170,104 @@ identity refutes as an edge fix. Where they could still disagree: the literature
 mixed daily and short; the simulation is what settles it.
 
 RULINGS: none yet. CL-695 waits on Hussain (sizing; kept for himself under F247).
+
+## 2. Step 2 — sources fetched and quoted from full text
+
+*2026-11-30, session A15. Research leg run the same day. Each quote below is copied from the full text at the URL
+given, and the reading depth is stated. A source read only as an abstract or as a third party's summary is listed at
+the end as NOT USED. Step 1's table in 1.8 is abstract-level, and nothing there decides anything.*
+
+### 2.1 Henriksson & Merton, "On Market Timing and Investment Performance II" — grade A (published J. Business 54(4), 1981)
+
+Read: MIT Sloan working paper #1202-81 (April 1981), OCR full text,
+https://archive.org/stream/onmarkettimingin00henr/onmarkettimingin00henr_djvu.txt. The OCR errors are kept as printed.
+
+> "In Part I, it was shown that a necessary and sufficient condition for a forecaster's predictions to have no value is that" [p1(t) + p2(t) = 1] (p.8)
+
+> "a sufficient condition for a positive value is that p, (t) + p^Ct) > 1" (p.8)
+
+p1 is the conditional probability of a correct forecast when the market falls, and p2 when it rises (p.6).
+**Bearing:** this is the test G2 is built on. A long/flat timer that holds through the same share of up days as of
+down days has p1 + p2 = 1: it has no skill, however much it lowers volatility. CL-695's 0.55 / 0.55 sits on that
+line. **Scope:** binary forecasts, with probabilities independent of the size of the move. It says nothing on scaled
+positions.
+
+### 2.2 Cederburg, O'Doherty, Wang & Yan (2020), JFE 138, 95–117 — grade A, DISSENT on scaled exposure
+
+Read: the published version on an author's page, https://www.lehigh.edu/~xuy219/research/COWY.pdf, full text.
+
+> "Volatility-managed portfolios do not systematically outperform their corresponding unmanaged portfolios in direct comparisons." (abstract)
+
+> "the increased Sharpe ratios and utility gains referenced in Moreira and Muir (2017) are earned by combinations of two strategies rather than by the volatility-managed portfolios themselves." (p.97)
+
+> "attempting to use volatility management in real time tends to degrade performance relative to constraining the investment universe to the original factors and anomaly portfolios." (p.110)
+
+**Bearing, and it corrects step 1:**
+- A FIXED BLEND of the scaled strategy and the original, which is the overlay's shape, can raise Sharpe ex post above
+  both parts. The paper's market example is 72% scaled and 28% original, Sharpe 0.53 against 0.42 (p.103).
+- Out of sample the blend lost: 0.42 against 0.46.
+- So step 1's identity holds for RETURN and ALPHA, which are linear in w. It does NOT mean a blend's Sharpe can
+  never beat the standalone's.
+- Mean-variance arithmetic says when a blend can win: only when the timer carries alpha against the instrument.
+  A zero-alpha timer gets zero weight in the tangency portfolio.
+- The overlay's case therefore rests on the same quantity G2 measures, and that quantity has to survive out of
+  sample. **Scope:** 103 US equity factors, monthly, variance-scaled rather than long/flat.
+
+### 2.3 Moreira & Muir, "Volatility Managed Portfolios" — grade A (published J. Finance 72, 2017), the PROPONENT
+
+Read: NBER w22208 (revised June 2016), https://www.nber.org/system/files/working_papers/w22208/w22208.pdf, full text.
+That copy says it has not been peer-reviewed. Its in-sample results are replicated in 2.2.
+
+> "Volatility timing increases Sharpe ratios because changes in factor volatilities are not offset by proportional changes in expected returns." (abstract)
+
+> "In the case where expected returns and volatility move together, i.e. µt = γσ²t, then trivially α = 0. Intuitively, by avoiding high volatility times you avoid risk, but if the risk-return tradeoff is strong you also sacrifice expected returns" (§4)
+
+**Bearing:**
+- This is the strongest case FOR a core-plus-overlay form. Appendix A.6.4 says the efficient portfolio "can be
+  replicated by a constant position of the factors and the volatility managed factors". For the market that is
+  [0.14; 0.86].
+- Its own condition is an alpha: stepping aside pays only if the return given up is less than the risk given up.
+- That is G2's question once more. A timer with a capture spread of zero has, on its own §4 terms, α = 0.
+
+### 2.4 Zakamulin, "Revisiting the Profitability of Market Timing with Moving Averages" — not graded A or B, DISSENT on long/flat timing
+
+Read: the SSRN 2743119 revision of 7 March 2016, from a third-party copy,
+https://c.mql5.com/forextsd/forum/205/Revisiting%20the%20Profitability%20of%20Market%20Timing%20with%20Moving%20Averages__1.pdf,
+full text. It is a working paper that has not been peer-reviewed in this form. It ships replication code and sells
+nothing.
+
+> "In statistical terms, the performance of the moving average strategy is indistinguishable from the performance of the buy-and-hold strategy." (abstract)
+
+> "whereas the standard deviation of returns of the MA strategies is still substantially lower than the standard deviation of returns of the respective BH strategies, the average returns of the MA strategies are also lower" (§3)
+
+> "the sole 'driver of abnormal performance' of the moving average strategies, reported in the empirical study by Glabadanidis (2015), is look-ahead bias." (§4)
+
+**Bearing:**
+- This is the exposure-cut reading: lower volatility AND lower mean, with no difference that survives a test. That is
+  CL-695's own diagnosis.
+- It also withdraws step 1's support from Glabadanidis, whose "timing ability" it attributes to look-ahead bias.
+- **Scope:** monthly MA(10) and MA(24), US decile portfolios 1960–2011, 0.5% one-way cost.
+- **Correction to step 1:** the line *"about equally likely to outperform and underperform"* (1.8) came from a CXO
+  summary and is NOT in this text. It is not used.
+
+### 2.5 NOT USED (abstract-only or not read in full)
+
+- Zakamulin (2014), J. Asset Management 15(4): paywalled, abstract only.
+- Zakamulin's book: not found open.
+- Glabadanidis (2015, IRF; 2017): no open full text, and disputed by 2.4.
+- Merton (1981) Part I: the copy refused the fetch (HTTP 429).
+- Faber (2007), Asness-Ilmanen-Maloney (2017) and Liu-Tsyvinski (2021): abstract or summary only.
+- Swedroe's, CXO's and Alpha Architect's summaries: grade C.
+- The published versions of 2.1 and 2.3: working papers were read in their place.
+
+### 2.6 What step 2 changes
+
+- **The identity holds, but its reach was stated too strongly.** An overlay cannot add ALPHA, so a timer without an
+  edge gains nothing from one. A blend can raise SHARPE when, and only when, the timer has alpha (2.2, 2.3). That
+  happened ex post and failed out of sample (2.2).
+- **The question for the overlay is therefore G2's question.** Does the timer beat an exposure-matched holding,
+  out of sample? The no-skill line is p1 + p2 = 1 (2.1).
+- The simulation in step 4 has to test the overlay's Sharpe as well as its return, on an edge control and on a
+  no-edge control, walk-forward.
+- The literature is US equity and monthly. Ours is mixed-asset, daily and short. None of it was measured on a
+  single traded crypto instrument.
