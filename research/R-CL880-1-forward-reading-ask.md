@@ -406,3 +406,11 @@ minutes) is recorded as missed and changes only the list of families, not the ba
 **Materiality.** K1 decides whether a 500-bar window can be trusted at all; K3 decides which families get it;
 K4 decides between B7 and asking Hussain to start a task; K2 decides whether a receipt may print a figure a
 reader will act on. Each bar changes what is asked, so none is decorative.
+
+*Dated correction, 2026-11-30 (after the first plants run, before any live run):* K1's plant world stubbed
+the engine's parameter derivation to an empty map; the engine read `params["entry"]` and both walks raised
+(`KeyError: 'entry'`, recorded in `artifacts/mc_rcl880_1/plants_seed20261111.json` and `_seed20261202.json`),
+so K1 compared nothing and read BOTH_EMPTY: a broken plant, not a verdict. The gate now uses the real
+`derived_params` (offline for a synthetic instrument: `{'trend': 200, 'entry': 10, 'exit_ma': 5}`). No bar,
+seed or decision rule moved. K2 ran on that first run and is kept as read. The rerun's records are kept
+alongside the first.

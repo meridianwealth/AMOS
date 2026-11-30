@@ -97,10 +97,12 @@ def k1(seed):
     def bounded(family, params, ser):
         return [1.0 if ser[i][1] > ser[i - 20][1] else 0.0 for i in range(rs.WARMUP, len(ser))]
 
+    # 2026-11-30 correction (note section 4, dated): the first run stubbed AP.derived_params to {}, and the
+    # engine read params["entry"] and raised on both walks (KeyError), so K1 never compared anything. The
+    # real derived_params is used now; it reads no store for a synthetic instrument. No bar moved.
     orig_pos, orig_dp = PR.judged_positions, AP.derived_params
     out = {}
     try:
-        AP.derived_params = lambda *a, **k: {}
         for name, fn in (("plant_path_dependent", path_dependent), ("twin_bounded_lookback", bounded)):
             PR.judged_positions = fn
             full = FS.follow(row, series)
