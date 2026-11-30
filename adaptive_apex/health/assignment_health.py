@@ -243,9 +243,17 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
            reopen_f: Optional[Callable[[str, dict], None]] = None,
            ruled: Optional[Dict[str, dict]] = None,
            weak_f: Optional[Callable[[str, Sequence[str], str, str], Dict[str, List[str]]]] = None,
-           red_f: Optional[Callable[[List[str]], set]] = None) -> dict:
+           red_f: Optional[Callable[[List[str]], set]] = None,
+           noted_f: Optional[Callable[[str, set], set]] = None) -> dict:
     """Pure over its inputs (except `reopen_f`, the ruled act). Returns
-    {findings, half_finished, waiting_on_ruling, checked}."""
+    {findings, half_finished, waiting_on_ruling, checked}.
+
+    `noted_f(cluster, open rows)` (F91 / CL-1002, 2026-11-30, session A14): the rows the cluster's committed
+    fold note disposes, the close's own reader (`handoff_check.noted_rows`, CL-676). They are subtracted from
+    the cluster's open rows here as check R subtracts them, so a finished cluster waiting on the close runner
+    no longer reads RELEASED_OPEN or ORPHAN (F235 read RELEASED_OPEN on CL-869 for ten nights). STALL reads the
+    hand, not its rows, and is unchanged: a hand whose rows are all disposed still owes its close. Without it
+    nothing is subtracted, as before."""
     findings: List[dict] = []
     waiting: List[str] = []
     for cluster, hist in sorted(state.items()):
@@ -253,6 +261,9 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
         c = clusters.get(cluster)
         rows_all = [str(r).replace("CL-", "") for r in (list(getattr(c, "rows", ()) or ()) + a.all_rows)]
         open_now = sorted({r for r in rows_all if r in open_rows})
+        if open_now and noted_f is not None:                    # CL-1002: as check R reads it
+            done = set(noted_f(cluster, set(open_now)) or ())
+            open_now = [r for r in open_now if r not in done]
         findings += moved_unheld(cluster, a, state=state, clusters=clusters, open_rows=open_rows)
         if a.state == "WITHDRAWN":
             # CL-343: a retired KEY is never re-verified (its cluster is gone);
@@ -612,6 +623,18 @@ def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
         def reopen(cluster, v):
             AS.reopen(cluster, by=f"nightly {QUESTION}", on=run_on, verdict=v)
 
+        # F91 / CL-1002: the close's own reader of a fold note's rows (`handoff_check.noted_rows`, CL-676), so
+        # the nightly reads "is this row open" as check R does; one register index serves every cluster's call
+        _idx: list = []
+
+        def _noted(cluster, live_rows):
+            fc = HC._tools_module("fold_clusters")
+            if not _idx:
+                from adaptive_apex.governance.id_registry import build_index
+                _idx.append(build_index())
+            with fc.one_read(_idx[0]):
+                return HC.noted_rows(cluster, live_rows, root)
+
         result = assess(run_on, state=state, clusters=clusters, open_rows=open_now,
                         verify_f=lambda c: HC.verify(c, state=state, clusters=clusters,
                                                      open_rows=open_now, run_tests=run_tests,
@@ -623,7 +646,8 @@ def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
                         claims=claims_rows(root), ruling_rows=ruling,
                         reopen_f=reopen if live else None, ruled=ruled,
                         red_f=(lambda ns: set(HC.run_pytest(ns, root)[2]) if ns else set())
-                        if run_tests else None)
+                        if run_tests else None,
+                        noted_f=_noted)
         from adaptive_apex.governance import sanction_ladder as LAD
         standings = LAD.live_standings(on=run_on, live=root)
         result["findings"] += rung_two_holding(state, standings)
