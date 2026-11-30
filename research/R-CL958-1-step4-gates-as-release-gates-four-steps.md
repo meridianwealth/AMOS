@@ -459,3 +459,96 @@ declares it (`release_gates`, *"Only flags the gate DECLARES"*).
 - **What stands.** (d)'s premise stands, now on a measurement, and so does the recommendation.
 - **Which step was skipped (R4's honest limit):** the leg did not read each run's exit code before
   comparing outputs. Two identical usage messages read as two identical results.
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+**The question.** Step 3's one measured weakness of (e+): clause subset cannot see a change of
+value inside an accepted clause. When the code under a ruled result gate changes, how often does
+the gate's output change while (e+)'s clause reading does not? This is the change (d)'s digest
+would catch. The share decides whether (e+) stands alone or needs (d) beside it.
+
+**The gate:** `scripts/mc_rcl958_1_result_gate_detection.py`. It is committed in a commit of its
+own after this section and before the results.
+
+**The gates under test** (derived from data: all five are class R at seq 23, their outputs were
+byte-identical across two runs, and each runs in 4.7 to 20.1 s):
+- mc_cl743_final_read;
+- mc_cl946_verdict_first;
+- mc_cl910_fresh_step4;
+- mc_cl917_reused_symbols;
+- mc_cl767.
+
+Each is run with the argv the release builds: `--run-on` only where the gate declares it.
+
+**One world, built the same way for every arm:**
+- A scratch export of the commit under test, made with `git archive`, never a checkout (CL-167).
+- One mutant applied to one module that the gate imports directly from `adaptive_apex`. These are
+  the code under test.
+- The gate is run once in the export through `release_gates._default_runner`, and its output is
+  read by each arm.
+- The mutant is drawn by a seeded RNG from five operators, each applied at one site:
+  - a comparison flipped (`<`↔`<=`, `>`↔`>=`, `==`↔`!=`);
+  - an arithmetic `+`↔`-`;
+  - an integer literal plus or minus 1;
+  - a float literal times 1.1;
+  - `and`↔`or`.
+- A mutant whose source does not compile is redrawn, so it is never counted.
+
+**Each mutant is classified against the unmutated baseline of the same export:**
+- **UNREACHED:** output byte-identical and rc equal.
+- **REACHED:** anything else.
+
+**The arms, each scored on REACHED mutants only:**
+- **(e+) clause subset.** It flags a mutant when the clause set differs from the baseline's, or
+  the output cannot be read, or the rc is not 1.
+  - The clause set comes from one generic, fail-closed reader: every name printed with a boolean
+    False, from Python or JSON dicts or `Name True/False` pairs, plus the final verdict line's
+    first word.
+  - That reader stands in for the per-gate readers (e+) would build. The approximation is stated.
+- **(d) digest.** It flags a mutant when the output or the rc differs from the baseline's. By
+  construction it flags every REACHED mutant.
+- **(a)** fails every run, mutated or not, so it is not scored. It is reported as "fails always,
+  detects nothing beyond that".
+
+**The metric.** MISS = among REACHED mutants, the share (e+) does not flag. It is pooled over all
+gates and seeds, and reported per gate as well.
+
+**The decision.**
+- **(e+)+(d)** iff pooled MISS ≥ 0.25 AND at least 10 REACHED mutants are missed. The
+  recommendation then becomes (e+) with (d)'s digest as a second condition on each entry.
+- **(e+)** stands otherwise.
+- **The basis of 0.25 (chosen a priori):**
+  - at one reached code change in four going unseen, the digest's cost is worth paying;
+  - that cost is that every print or rounding change fails the release and needs a re-blessing
+    with no owner (3.3 (d));
+  - below it, the clauses carry what the rulings stood on.
+- **The basis of the 10-mutant floor (chosen a priori):** a share over fewer misses would rest on
+  one or two gates' quirks.
+
+**The limit, stated before any run.**
+- A REACHED mutant is a change, not necessarily a regression. The simulation cannot tell harmful
+  from harmless.
+- So MISS bounds what (e+) does not see. It does not measure what it should see.
+
+**Seeds:**
+- **Fixed:** 958 and 9581.
+- **Fresh:** the run day as YYYYMMDD, passed with `--seed`.
+- **The gate REFUSES a fresh seed equal to a fixed one** (CL-1004).
+- **Per gate per seed:** 20 mutants (chosen a priori: 5 gates × 20 × 3 seeds = 300 runs, about an
+  hour at the measured run times).
+
+**Plants**, each run on every gate, mutating the OUTPUT text only, never the code. They prove the
+arms read the case:
+- **P1 a clause flipped:** one `True` turned to `False` in a boolean the reader reads. (e+) MUST
+  flag it and (d) MUST flag it.
+- **P2 a number moved:** one digit changed in a number that is not a boolean. (e+) MUST NOT flag
+  it and (d) MUST flag it. This is the case the question is about.
+- **Green twin:** the unmutated output re-run. Neither arm may flag it.
+
+A plant that fails voids the run: no verdict is read, and that is reported as GATE UNSOUND.
+
+**R24 literal:** the gate carries one, naming the red (P1, P2), the green (the twin), the decision
+above and the seeds.
+
+**Overturn of the step-3 recommendation:** the decision rule above, read once on all three seeds.
+Nothing is re-run to move it.
