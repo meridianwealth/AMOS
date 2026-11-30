@@ -3280,6 +3280,9 @@ CL_DISPOSITION: dict = {
     # F21 (2026-11-29, A5): CL-981 every scripts/*.py with a non-ASCII output path sets UTF-8 standard streams
     # first in main(), in CL-853's form (251 scripts, 9c06f151). Ledger addendum 1444; vault e011d435
     "981": FOLDED_DONE,
+    # F74 (session A6, 2026-11-30, ledger addendum 1449; vault 4d16d5c7): every failing promotion node is routed to
+    # an owner by a declared key and given a kind; HC.release.promotion names each UNOWNED red nightly. Build 96d55447
+    "958": FOLDED_DONE,
 }
 
 

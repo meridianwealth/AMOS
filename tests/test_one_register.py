@@ -1482,8 +1482,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "e5175bd731feeee4d456c0dbf6f8fd730848cfe6"~~   # its pin, struck 2026-11-29 by the F21 fold below
 #: ~~UNFOLDED_CL_BASELINE = 114~~   # struck 2026-11-30 by the F243 / CL-910 fold below; was: 2026-11-29 by the F21 / CL-981 fold (A5, ledger addendum 1444; left since the pin e5175bd: CL-981; arrived: CL-992, CL-993) MEASURED with tools/ratchet_pin.py at vault e011d43
 #: ~~UNFOLDED_CL_VAULT = "e011d4350958ef036f2674d0b24dac28b759d7b5"~~   # its pin, struck 2026-11-30 by the F243 fold below
-UNFOLDED_CL_BASELINE = 114   # 2026-11-30 by the F243 / CL-910 fold (A7, ledger addenda 1441 and 1446; left since the pin e011d43: CL-910; arrived: CL-991) MEASURED with tools/ratchet_pin.py at vault 50ac8cc
-UNFOLDED_CL_VAULT = "50ac8cc55fb8f0cb95c20da933b6d8d9487c3674"
+#: ~~UNFOLDED_CL_BASELINE = 114~~   # struck 2026-11-30 by the F74 / CL-958 fold below; was: 2026-11-30 by the F243 / CL-910 fold (A7, ledger addenda 1441 and 1446; left since the pin e011d43: CL-910; arrived: CL-991) MEASURED with tools/ratchet_pin.py at vault 50ac8cc
+#: ~~UNFOLDED_CL_VAULT = "50ac8cc55fb8f0cb95c20da933b6d8d9487c3674"~~   # its pin, struck 2026-11-30 by the F74 / CL-958 fold below
+UNFOLDED_CL_BASELINE = 121   # 2026-11-30 by the F74 / CL-958 fold (A6, ledger addendum 1449; left since the pin 50ac8cc: CL-958; arrived: CL-994, CL-995, CL-996, CL-997, CL-998, CL-999, CL-1000, CL-1001) MEASURED with tools/ratchet_pin.py at vault 4d16d5c
+UNFOLDED_CL_VAULT = "4d16d5c7780dab49a33fac70f5f253dcac01e007"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2875,6 +2877,7 @@ FOLDED_CL_IDS = frozenset({
     "980",    # FOLDED_DONE - the close reads a package subfolder built at run time, so an arrival meets the decline tripwire at its own close (F74, fa0f03df, addendum 1429)
     "961",    # FOLDED_DONE - the close refuses a hand whose fold left a register item OPEN with no open carrier (F74, e99effff, addendum 1439)
     "981",    # FOLDED_DONE - scripts with a non-ASCII output path set UTF-8 stdio first in main (F21, 9c06f151, addendum 1444)
+    "958",    # FOLDED_DONE - every failing promotion node routed to an owner by a declared key and a kind; UNOWNED named nightly (F74, 96d55447, addendum 1449)
     "910",    # FOLDED_DONE - section 18's registration record populated as ruled, P1.1/P1.2 re-pointed with planted exercises (F243, 26f8b0b2 + 892a17c1 + b814ca36, addenda 1441 and 1446)
 })
 
