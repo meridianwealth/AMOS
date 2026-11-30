@@ -8,7 +8,6 @@ release would amend the selection ruled in ledger addendum 717 (ruling 1, *"Rele
 new test failures since the last release"*, the gate being "each changed module's simulation gate
 passing"), and only Hussain amends a ruled selection (S10).
 
-**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -580,3 +579,119 @@ those smoke runs:
    - P1, for an output with no printed boolean, drops one listed item instead of flipping a
      boolean.
    - On all four outputs, P1 and P2 read as required and the twin is quiet.
+
+## 5. Step 4c — results, against the pre-registration at 72e5413c (and its dated correction 698368af)
+
+**The run (derived from data):**
+- `scripts/mc_rcl958_1_result_gate_detection.py --seed 20261130 --n 20 --commit 5aaabc05`.
+- The gate was committed alone at 5aaabc05, after the pre-registration 72e5413c and its dated
+  correction 698368af.
+- Seeds were fixed 958 and 9581 and fresh 20261130. The fresh seed is not a fixed seed.
+- The record is `research/R-CL958-1-gate/run_5aaabc05.json` (sha1 8310686d73bf). It is the single
+  counted run and nothing was re-run.
+
+**The plants and the twin held on all four gates.** The baselines were all RED (rc 1): mc_cl743 in
+3.7 s, mc_cl910 in 7.7 s, mc_cl917 in 7.7 s and mc_cl767 in 20.4 s. On every gate:
+- P1 (a clause flipped) was flagged by both arms;
+- P2 (a number moved) was flagged by (d) only;
+- the twin was flagged by neither.
+
+So the gate is sound and the verdict is read.
+
+**The gate's own words:**
+- *"mutants 240, REACHED 15, missed by (e+) 0, MISS 0.0; record sha1 8310686d73bf"*
+- *"VERDICT: (e+) stands (MISS 0.0000 vs 0.25, missed 0 vs floor 10)"*
+
+| Gate | Mutants | REACHED | Missed by (e+) |
+|---|---|---|---|
+| mc_cl743_final_read | 60 | 0 | 0 |
+| mc_cl910_fresh_step4 | 60 | 6 | 0 |
+| mc_cl917_reused_symbols | 60 | 0 | 0 |
+| mc_cl767 | 60 | 9 | 0 |
+
+**What the 15 REACHED mutants were:**
+- mc_cl910: 6 mutants in `research/sesoi.py` (a float scaled, a `-` turned to `+`) and in
+  `research/registration_record.py` (a float scaled). One of them turned the gate GREEN (rc 0):
+  `sesoi.py` line 95, 0.05 to 0.055.
+- mc_cl767: 9 mutants in `governance/session_identity.py` (`and` to `or`, `==` to `!=`, at lines
+  296 to 392).
+- Every one changed the clause set, so (e+) flagged all 15.
+- None was a change of value alone. No REACHED mutant was of P2's kind.
+
+**Against the decision rule.** MISS 0.0 is below 0.25, and 0 missed is under the floor of 10, so
+**(e+) stands.** The step-3 recommendation is not overturned.
+
+**The limit, read from the record.** Three things limit how much weight this result can carry:
+- **The test was weak.**
+  - 137 of the 240 mutants were drawn in `governance/gate_report.py`. That is a reporting helper
+    the gates import directly; it is not the code their results stand on.
+  - mc_cl743 and mc_cl917 reached nothing.
+  - The pre-registered draw (a module chosen uniformly from the direct imports) put most mutants
+    where they could not move a result.
+- **The floor could not be crossed at this reach.**
+  - With 15 REACHED, the floor of 10 missed could have been met only by a MISS of 0.67 or more.
+  - So the run could have overturned the recommendation only on a large effect.
+  - It **found none**, and the 15 it did reach were all seen by (e+).
+- **This is grade E evidence, recorded as such.** It is not a bound on (e+)'s miss rate. A
+  stronger test would draw mutants from each gate's import CLOSURE, weighted to the modules its
+  result stands on.
+  - That would be a new pre-registration. It is not a re-run of this one.
+  - It is not needed for the ask, because (e+) is fail-closed per clause and keeps every existing
+    rule of `accepted_reds` (an entry leaves on GREEN; a clause outside the set fails).
+
+### 5.1 The ask, as it goes to Hussain (R-CL958-1)
+
+**Question.** Fourteen gates are permanently RED by design, and they block every nightly promotion
+that selects them. Each is a step-4 research simulation whose pre-registered hypothesis lost
+(class R), or a replay pinned to a module that has since moved (class P). None of them has ever
+changed its verdict, so none detects anything as a release gate.
+
+**Recommendation (e+), one class ruling:**
+- A step-4 result gate whose row is RULED or CLOSED may be entered by engineering in the existing
+  accepted-reds list (`adaptive_apex/governance/accepted_reds.py`, which you ruled as R-CL474-1 in
+  addendum 1010).
+- Its accepted clauses are exactly those its recorded results run read RED, with a fail-closed
+  reader. The entry cites the row's ruling or closing addendum.
+- Any other clause, a crash or a GREEN still surfaces by that module's existing rules.
+- Blob-pinned replays and gates on OPEN rows are never eligible.
+- Today it admits 7 of the 14: cl742_disk_watch_redo, cl762_delay_sweep, cl767, cl743_final_read,
+  cl917 ×2 and cl697_fold_refit.
+- The other 7 keep failing and keep their owners: cl910 ×2, cl946_verdict_first,
+  cl955_turnover_basis, s13_neff, cl762_redo and f14_lookahead_latency.
+
+**The other options and why not:**
+- **(a) keep blocking:** the line cannot pass while they are selected, and it buys no detection.
+- **(b) a row-state exemption** and **(c) a self-declared kind:** each duplicates the ruled list,
+  and (c) is self-made by the session whose gate went red.
+- **(d) a whole-output digest:** a second list, and it fails on any print change.
+- **(e) one ruling per gate:** the same result for 7 rulings instead of 1.
+
+**Break-test:** step 4. The detection gate missed 0 of the 15 reached code changes. Its reach was
+weak and is stated (section 5).
+
+**The materiality bar:** MISS of 0.25 or more with at least 10 missed would have added (d). It was
+chosen a priori, and its basis is in 4a.
+
+**The sources leaned on, by grade (from section 2):**
+
+| Grade | Source | What it carries here |
+|---|---|---|
+| B | S2, *Software Engineering at Google* ch. 23 (Google sells cloud build and CI) | the all-green rule called *"probably misguided"*; the norm that a regression red blocks |
+| B | S3, the same book ch. 14 | a check whose blessed output is its expectation |
+| B | S4, Schultzberg et al. 2024 (Spotify sells Confidence) | classes declared before the experiment; only the regression class vetoes |
+| A | S7, Habchi et al. ICST 2022 (qualitative) | the other way: a non-blocking class moves the red away from whoever could act on it |
+| C | S1 Fowler, S8 Wolff, S9 pytest | shaping only; never leaned on |
+
+**Simulation leg:** scripts/mc_rcl958_1_result_gate_detection.py
+
+**Agreement:** the three legs agree on the shape.
+- **Code:** `accepted_reds` is already the ruled, fail-closed route the release and the close both
+  read.
+- **Vault and ledger:** addendum 1010 ruled that route for reds that are RED by ruling, and
+  addendum 717's selection never distinguished result gates.
+- **Research:** S3 (blessed diffs) and S4 (classes declared before the experiment, only guardrails
+  veto) describe a declared class that reports rather than blocks, under a named expectation.
+
+They disagree on one point, the rot that S1 and S7 warn of. On our record that rot is bounded by the
+module's own exit rules, not by a new cap. The sources' caps (8 tests, a week) are uncalibrated
+examples and are not adopted. The step-4 measurement agrees with (e+) and is weak (grade E).
