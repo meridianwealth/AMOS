@@ -64,3 +64,17 @@ def test_i4_holds_when_its_draw_is_an_unregistered_venue():
     gate = _gate()
     assert bc.venue_for("ASML.AS") is None
     assert gate.i4_undetermined_is_conservative(_Forced(20261005, "ASML.AS")) is True
+
+
+def test_every_i4_example_the_gate_draws_is_an_unregistered_venue():
+    """The repair's plant (RED on 5d30b8a8, which draws `000270.KO`; GREEN
+    after): every symbol I4 can draw resolves to NO venue, and the
+    old-series break test no longer reads 'I4 does not hold here'."""
+    gate = _gate()
+    rng = _Forced(20261005, "ASML.AS")
+    gate.i4_undetermined_is_conservative(rng)
+    assert rng.offered, "I4 drew no equity symbol: the stub no longer sees its draw"
+    registered = [s for s in rng.offered[0] if bc.venue_for(s) is not None]
+    assert registered == [], f"I4's world holds registered venues {registered}"
+    verdicts = [b["verdict"] for b in gate.break_tests()]
+    assert not any("does not hold" in v for v in verdicts), verdicts

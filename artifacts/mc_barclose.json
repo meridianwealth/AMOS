@@ -1,5 +1,5 @@
 {
-  "measured_on": "2026-10-28",
+  "measured_on": "2026-11-30",
   "worlds_per_seed": 4000,
   "seeds": [
     20261005,
@@ -24,7 +24,7 @@
     },
     {
       "attack": "I4 against a seven-year-old series on an uncalendared venue",
-      "world": "000270.KO, last bar 2019-01-19, observed 2026-10-05",
+      "world": "ASML.AS, last bar 2019-01-19, observed 2026-10-05",
       "trusted": 9,
       "present": 10,
       "verdict": "still withheld \u2014 the gap is evidence, not time; this is the COST of the conservative default and is stated, not hidden"
