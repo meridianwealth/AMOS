@@ -1740,6 +1740,84 @@ behaves.
 written. A result that suggests a different threshold or definition is recorded as a finding for a new
 pre-registration, and is not applied to this one.
 
+## 29. Step 4 (cycle 4) — results (pre-registration a0211088, gate 5d30b8a8, every run counted): NO RECOMMENDATION
+
+**The runs.**
+- **The plants:** 8 of 8 as registered, on synthetic data, before the gate's commit and again at the start of the
+  scored run.
+- **The one scored run:** `py -3.14 scripts/mc_cl946_batch_close.py --json`, started 2026-11-30T15:11:57Z (`date -u`),
+  exit 0. It is deterministic, with no seeds.
+- **The records it read:**
+  - `close_queue.jsonl`: 978,774 bytes, sha256 cbbe5e9576523149.
+  - `gate_verdicts.jsonl`: 8,186,007 bytes, sha256 608511a8f4add44b.
+- **What it covered:** 150 jobs, one per cluster, and 16 full promotion nights.
+- **No other scored run was made.** One diagnostic run followed. It is labelled below, and it scores nothing.
+
+| Design | G gate-h, weeks of 11-09 / 11-16 / 11-23 | M2 median latency, days (censored share) | M3 G-CLEAN share | Status (CLEAN / BLOCKED / NO-BASE / CENSORED / NO-FOLD) | M4: windows; jobs per window, median; commits per window, median; sole selector |
+|---|---|---|---|---|---|
+| **W0** (the record) | 213.4 / 269.5 / 510.2 | 10.27 (69.3%); CLOSED 17.3% | — | — | — |
+| **W3n** (nightly) | 28.4 / **456.0** / 0.0 | **1.40** (0.7%) | **2.1%** | 3 / 138 / 8 / 1 / 0 | 266; 2.5; 29; 0.1% |
+| **W3w** (weekly) | 27.1 / **452.0** / 0.0 | 3.32 (0.7%) | **0.0%** | 0 / 141 / 8 / 1 / 0 | 231; 5; 46; 0.1% |
+
+- **The clauses:**
+  - **W3n:** (a) FAILS, because 456.0 > 0.25 x 269.5 = 67.4 in the week of 11-16. (b) holds, at 1.40 <= 2.0. (c) FAILS,
+    at 2.1% < 50%.
+  - **W3w:** (a) FAILS. Its latency holds, at 3.32 <= 7.0. Its clean share FAILS, at 0.0% < 2.1% + 10.
+- **VERDICT by the rule: NO RECOMMENDATION. No ask.** PROVISIONAL R-CL946-4 is not raised.
+- **W0's latency is understated.** 69% of W0's jobs had no verdict by 11-30, and they are counted at their censor time,
+  so W0's true median is above 10.3 days. That changes nothing, because only clause (b), which both designs pass,
+  reads latency.
+
+**Why the clean share is near zero: a diagnostic, run after the scored run.** It imported the same gate's `load` and
+`replay`, unchanged, for W3n, and split each BLOCKED job's B. It decides nothing, and the rule is not re-applied to it.
+- **Each blocked job carried a median of 7 blocking gates** (quartiles 6 and 12). In all there were 1,493 (job, gate)
+  pairs.
+- **By the base night's reading:**
+  - GREEN at base in 920 pairs (62%). Those are real GREEN to failing turns inside the job's window.
+  - ABSENT at base in 573 pairs (38%). Those gates were new on the verdict night: the promotion grew from about 350
+    gates to 524 between 11-12 and 11-21.
+  - **Only 1 blocked job was blocked by absent gates alone.** So the promotion's growth does not explain the result.
+- **By the verdict night's reading:** RED 908, TIMEOUT 379, NO_SIGNAL 125, NEEDS_ARGS 81.
+- **The windows are wide because a cluster's base is the night before its EARLIEST fold commit.**
+  - The most common windows were 11-12 to 11-17 (51 jobs, 633 commits between) and 11-19 to 11-21 (38 jobs).
+  - In such windows, every red a cluster's broad selection reaches lands on that cluster.
+  - **The cluster's own commits were the only selector in 0.1% of pairs.** Every other red window also held other
+    sessions' commits.
+- **So the batch's reading cannot clear a cluster without the culprit search,** and the search, costed once per
+  window, came to 456 gate-hours in the busy week. That is section 25 (b)'s blast radius, now measured per cluster
+  rather than per gate.
+
+**A defect of the pre-registration, recorded and not applied.**
+- Section 28 defines B over "non-GREEN". Today's close blocks only on `release_gates.FAILING` (RED, TIMEOUT, ERROR;
+  `check_gates`' `bad`).
+- So 206 of the 1,493 pairs (NO_SIGNAL 125 and NEEDS_ARGS 81) are blocks that W0 itself would not make.
+- How many jobs those pairs alone block was not computed. With a median of 7 blocking gates a job, and RED plus
+  TIMEOUT making 86% of pairs, they cannot plausibly lift the clean share from 2% to 50%.
+- **A new pre-registration would define B by FAILING.** This one stands as written, and its verdict is unchanged.
+
+**What the result says (R3: where a design does not move the verdict, that is the finding).**
+- **Hussain's aim holds in part.**
+  - A batch read from one pinned commit does give a verdict sooner: 1.4 days nightly or 3.3 days weekly, against
+    10+ days today.
+  - It also gives a single list.
+- **But the list would be almost all red.**
+  - Of 141 clusters with a verdict, 138 (nightly) or 141 (weekly) carry at least one gate that turned red in their
+    window.
+  - In 99.9% of pairs, other sessions' commits share the window.
+  - So "the clusters solved" would be about 3, and "the reds to troubleshoot" would be about 1,500 cluster-gate
+    pairs over 266 windows.
+- **Troubleshooting those reds by bisection costs more than today's closes in a busy week:** 456 h against 270 h. In
+  a quiet week it costs almost nothing.
+- **The weekly cadence is the worse of the two on every measure.**
+  - Its windows are wider: a median of 46 commits against 29.
+  - Its clean share is lower: 0% against 2%.
+  - Its wait is longer: 3.3 days against 1.4.
+- **The lever under both designs is the same one cycles 1 to 3 found: the reds themselves.**
+  - Gates turn red faster than they are fixed: 128 to 139 non-GREEN on every night, and 1 to 13 new ones a night.
+  - A batch exposes that more plainly, but does not reduce it.
+  - The routings stand: K1 (CL-990, F118 / A7) and K2 (the standing default-budget timeouts, F74 / A6).
+- **CL-946 stays OPEN.**
+
 ## Sources
 
 | Grade | Source | Used for |
@@ -1760,8 +1838,9 @@ pre-registration, and is not applied to this one.
 | D | `scripts/mc_cl946_attribution_reuse.py` (gate 17ee3851), one scored run 2026-11-29 over `gate_verdicts.jsonl` sha256 706314de71016ad4 | section 24 |
 | D | `research/measure_cl946_weekly_close.py`, run 2026-11-30 ~14:52Z over `close_queue.jsonl`, `gate_verdicts.jsonl`, `promotion_acts.jsonl` and `git log --first-parent` of the live line; same-commit night flips read with its `gate_side` | section 25 |
 | A | the three peer-reviewed sources graded in section 26 (cycle 4, Step 2); B the Zuul documentation; C one encyclopedia entry | section 26 |
+| D | `scripts/mc_cl946_batch_close.py` (gate 5d30b8a8), one scored run 2026-11-30 15:11:57Z over `close_queue.jsonl` sha256 cbbe5e9576523149 and `gate_verdicts.jsonl` sha256 608511a8f4add44b; one labelled diagnostic run of its own `load`/`replay` | section 29 |
 
-**Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py; scripts/mc_cl946_attribution_reuse.py
+**Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py; scripts/mc_cl946_attribution_reuse.py; scripts/mc_cl946_batch_close.py
 
 **Agreement:** see section 7 (cycle 1), section 13 (cycle 2), and section 24 (cycle 3), the results. In cycle 3 the
 legs agree that the gate pool is the bottleneck. They disagree on timeouts: the research reads them as mostly
