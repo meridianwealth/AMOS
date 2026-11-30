@@ -113898,3 +113898,34 @@ LEFTOVERS:
 - in the focused run from wt-A1, xdist worker gw9 imported `tools.log_fault` from the LIVE tree (its `REPO = Path(__file__).resolve().parents[1]` resolved to Adaptive_Apex_OneClick_Prod), so `test_cl942_the_door_units_are_the_doors_own_writes` red there and passes alone (1 passed): an earlier test in that worker put the live root on sys.path, and a worktree's later imports in that worker test the live code. The leaking test is not yet bisected — `LIMIT — not this change, sent to amos-assistant to route with the evidence, door owner module unknown until bisected`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). At b83e5ffd: `adaptive_apex/governance/session_state.py`, `tools/hooks/notice_wait.py`, `tests/test_cl1008_notice_instant.py` (new), `research/R-CL1008-notice-instant.md` (new). At fd433a75: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`. Vault `05-build/open-items.md` at 77893020 and d961f80d. The fold (`id_registry.CL_DISPOSITION`, `tests/test_one_register.py`) follows in its own commit.
+
+## Addendum 1464 — R-CL880-1 ASKED (F230 / CL-880): what H45's live half reads from the forward record of judged cells, and what writes that record. Four steps run fresh; recommendation A5 + B7, fallback B4 (session A9, worktree wt-A9, 2026-11-30)
+
+**Why.** R-CL880-1 was self-resolved as a PROVISIONAL at addendum 1405. Hussain sent back every provisional that had not run the four steps (ledger 6d451fde). This one stays in force as built: H45's live half reads one SKIPPED receipt, because nothing writes the record. That is measured: ten `H45.live` receipts in `data/health/harness_ledger.jsonl` (evidence@0ad78d774710:data/health/harness_ledger.jsonl), one a night 2026-11-21 to 2026-11-30, every one SKIPPED.
+
+**The research.** `research/R-CL880-1-forward-reading-ask.md`: step 1 9bad41e8, step 2 354e28df, step 3 ac13d78c. Step 4's gate is `scripts/mc_rcl880_1_reading_and_walk.py`. Rounds 1 and 2 are in sections 4 to 7 (86d4dbc9, 14aef885, 0f29ed8f, e0c3566a, b86869c8). Round 3 has its pre-registration at 00a0cd23, the gate committed alone at db116912, and its results at e7aac3ef. `tools/ask_readiness.py` reads the note READY at 94b47bdc.
+
+**The ask, R-CL880-1.**
+- **Part A, A5 (recommended).** H45's live half keeps the pooled per-door separation as built. Every receipt also prints the minimum detectable separation at its own dates; today that is 17.7 to 22.1 bps a bar. Gate K2 passed on both seeds: null 0.0625 and 0.04 against a bar of at most 0.08, detection 0.785 against a bar of 0.70 to 0.90.
+- **Part B, B7 (recommended).** The record is written inside the nightly health checker. Each cell is walked from a 500-bar window in every family where a census of every walked cell reads that window EQUAL to the full walk: 20 of 22 families. ma_crossover (1 of 32 cells) and rsi_reversion (2 of 25) differ, so they keep the full walk. A time budget stops the step and resumes it the next night. A rotating nightly re-check returns a family to the full walk on any difference. Gates passed: K1b on both seeds (the engine-layer plant reads DIFFERS, its twin EQUAL), K3 (reproduced exactly in rounds 2 and 3) and K4 (projected 17.5 and 22.1 minutes for 3,393 cells, under the 36-minute slack).
+- **Fallback, B4.** A new standing scheduled task, which only Hussain can start.
+
+**Dropped, with the measurement that broke each.**
+- A1, the per-cell label: 0 of 83 labelled positive.
+- A3, waiting for MinTRL: no cell matures at 682 bars before 2029.
+- A4, the Storey share: it sits inside its bootstrap null.
+- A6, the cell as the unit: 17 verdict dates, too few clusters.
+- A7, near the threshold: 2 to 16 cells a side.
+- B2, the full walk inline: one build takes 10,981 s, over the nightly's PT3H.
+
+**Disclosed.**
+- Round 1's K1 plant was inert: it was planted in `positions`, which the walk does not read for equity.
+- Round 2's first plant world omitted `trades`.
+- Round 3 re-ran the same design because the earlier gate commits also carried the note. Its time prediction of under 20 minutes was MISSED under load (22.1 minutes).
+- Sources were read at abstract depth; body passages are secondary (note section 3.9).
+
+**Found on the way.** CL-1003 (K05, F230): 2,355 of 3,393 cells are excluded with "cost_side must be positive", because rows before 2026-10-12 carry no charge. Vault row 87db5a78, door lines a24f681e.
+
+RULINGS: none yet. R-CL880-1 is asked: A5 and B7 recommended, B4 the fallback. It is queued in Hussain's sitting by amos-assistant, who records his answer. Until he rules, the provisional of addendum 1405 stays in force as built.
+
+FILES. `research/R-CL880-1-forward-reading-ask.md`, `research/measure_rcl880_1_options.py`, `research/measure_rcl880_1_step3.py`, `scripts/mc_rcl880_1_reading_and_walk.py`, `artifacts/rcl880_1_options/` (step 1 and step 3 summaries), `artifacts/mc_rcl880_1/` (plants for rounds 1 to 3, and live for rounds 2 and 3); `MILESTONE_LEDGER.md` (this addendum).
