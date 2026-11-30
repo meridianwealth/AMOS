@@ -583,3 +583,57 @@ on the PLAN:
 **What would overturn it:** if A with the shipped v loses to D in MAIN on any fresh seed, then (a)
 is not worth re-admitting in this world. The recommendation becomes (d) alone, with the words
 corrected and the walk-forward recorded for later study only.
+
+## 7. Step 4a (round 2) — pre-registration (committed before the round-2 gate script exists)
+
+**The question.** In A7's world, extended with the real refit walk-forward (round 1's world,
+unchanged), does EB_HC with the real walk-forward and the SHIPPED v (A) forecast at least as well
+as EB_HC as shipped (D) in MAIN, on fresh seeds? And does a correlation-aware v (AC) improve on A
+materially?
+
+**The gate:** `scripts/mc_rcl978_1_round2.py`. It is committed alone after this section. It imports
+round 1's world and estimators unchanged from `scripts/mc_rcl978_1_walk_forward_basis.py`
+(committed 2b30e4fa), and adds only AC and the round-2 plant.
+
+**The candidates:**
+- **D:** EB_HC as shipped (wf = dev).
+- **A:** five tests with the real wf, shrunk with the shipped v.
+- **AC:** the same mean as A, but with v carrying the walk-forward's own noise and its correlation
+  with dev. The noise shares are:
+  - dev: c_dev = (1 + n_dev/n)/5, with variance 252/n_dev;
+  - walk-forward: weight 1/5, with variance 252/(4 × 150);
+  - their covariance term: 2 × c_dev × (1/5) × rho_w × sqrt(v_dev × v_wf);
+  - holdout: c_ho = (2 + n_ho/n)/5, with variance 252/n_ho;
+  - plus 0.01.
+- **rho_w is MEASURED** in each world as the correlation of wf and dev over ALL cells, before
+  selection. It is the figure our recording would let us measure.
+
+**The decision**, each part read once:
+
+| Outcome | Condition (in MAIN) | Recommendation |
+|---|---|---|
+| (a) stands | RMSE(A) ≤ RMSE(D) on every seed | re-admit the real walk-forward with the shipped v |
+| (a) with AC | as above, and RMSE(AC) ≤ RMSE(A) / 1.05 on every seed | the re-admission carries AC's v; rho_w becomes a figure owed with the recording |
+| overturned to (d) alone | RMSE(A) > RMSE(D) on any seed | (d) alone, the walk-forward recorded for study only |
+
+The 1.05 is A7's tie band, reused. The other worlds are reported and decide nothing: MAIN is A7's
+primary.
+
+**The plants.** Each must read as stated, or no verdict is read:
+- **P-SAME (GREEN):** D equals A7's shipped EB_HC on A7's own figures, to 1e-12. Unchanged.
+- **P-UNSHRUNK (RED):** D's mean of five tests, left UNSHRUNK, must score a higher RMSE than D in
+  MAIN on every seed. That proves the world rewards the shrinkage this question turns on. This
+  replaces round 1's P-DEV3, whose premise was false.
+- **P-FOLDS (RED):** the real wf differs from dev on more than 99% of passes and correlates below 1.
+  Unchanged.
+
+**The seeds are FRESH to this question**, because round 1's three are spent:
+- fixed: 9782 and 9783;
+- fresh: the run day as YYYYMMDD plus 1, passed with `--seed`;
+- the gate refuses a seed that equals a fixed seed, or any of round 1's seeds (978, 9781 and
+  20261130).
+
+**Cells:** 20,000 per world per seed.
+
+**The limit:** the same as round 1's. This is A7's stylised world, with fold noise independent
+across folds. It is not a measurement on our stores.
