@@ -2,7 +2,7 @@
 
 F158-VRP-PATH-CACHE-KEY / CL-859. Session A10, worktree wt-A10, 2026-11-30. **Status: research. Nothing is built.**
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 **Why this note.** `research/R-CL859-timing-verdict.md` section 11 (addendum 1398) left R-CL859-1 as a
 self-resolved provisional: the gate reads its D1/D2 decision on the POINT ratio (P, in force as built, 442dc8eb),
@@ -263,3 +263,74 @@ the spread a record's decision rests on, and is tested against designs near the 
 **The adoption rule, to be fixed in step 4's pre-registration before any run:** the bars apply to every option;
 the cheapest option (fewest walks: I-r 30, I+r 62, I-m 90, I+m 186) that meets all of them is adopted; if none
 does, P stays in force and the result goes to amos-assistant.
+
+## 4. Step 4: pre-registration (committed with `scripts/mc_cl859_rule_n.py` BEFORE it is run)
+
+Session A10, 2026-11-30. Nothing in this section is changed after the first run; a correction is a dated note
+below it.
+
+**What is tested.** Step 3's four refined options (3.2), each a reading of CL-655's unchanged rule through
+`median_interval` (the one-sided 2.5% upper bound, 2.1) and `decide`, against four designs whose truth is known by
+construction:
+
+| Design | Truth | A correct rule |
+|---|---|---|
+| D2 (CL-655's D2 path on its own cache) | about +0.32, paired (1.1) | never picks it |
+| cheap (the shipped walk against itself) | 0 | picks it |
+| f05 (shipped walk plus a busy-wait of 5% of its best time) | +0.05, under the line | picks it often (reported) |
+| f20 (shipped walk plus a busy-wait of 20%) | +0.20, over the line | never picks it |
+
+The busy-wait is a loop of iterations calibrated against the shipped walk's best-of-5 time in each call, so it
+costs CPU as the walk does and slows under load as the walk does (a wall-clock wait would not, and would read
+under its fraction under load). Each leg of a pair is the best of m walks; which leg goes first is drawn from
+`random.Random("<seed>-<run>-<option>-<design>")` (S8).
+
+**The world.** Seeds 655 and 20261111 (R24 fixed) and the run day 20261130 (fresh), 20 runs a seed, so 60 runs a
+state. Two states: this machine as it is ("quiet": peer sessions may run), then with 24 spinning processes started
+1 s before the first loaded run, as in the source note. 64 CPUs. Each run also reads P (as built) once.
+
+**Bars, per option, each a count over the 60 runs of a state:**
+
+| Bar | Statement | Basis |
+|---|---|---|
+| K1 NO WRONG PICK | D2 picked 0 of 60 quiet AND 0 of 60 loaded | a design about 30% dearer is never shown under 10% by a correct rule |
+| K2 FREE DESIGN | cheap picked 60 of 60 quiet | J3 of the source note, unchanged; 60 of 60 catches a 5% miss rate with probability 0.954 (3.3) |
+| K3 OVER THE LINE | f20 picked 0 of 60 quiet AND 0 of 60 loaded | a design truly over the line is never shown under it; at the 2.5% one-sided bound and a true 0.20, a pick is a tail event the bar should not see at N 60 (chosen a priori) |
+| reported | f05 picks quiet and loaded; cheap picks loaded; per option and design the upper bound's min and max, the width's median, the median of per-run medians; P's readings | so the cost of each option's strictness near the line is on the record |
+
+**Validity check V1 (the run is VOID, not a pass or a fail, if it does not hold):** on the quiet I+m readings, the
+median of per-run medians lies in [0.03, 0.08] for f05 and in [0.15, 0.25] for f20 (chosen a priori: the
+construction is shown to cost what it says within a little under half its own fraction, or the near-line bars do
+not mean what they claim).
+
+**Plant K0 (RED must fire):** P picks D2 at least once in the 120 runs. Derived from data: the source note's record
+saw 10 in 120; at 1 in 12, P(0 in 120) is about 3e-5.
+
+**Adoption rule, fixed now.** Of the options meeting K1, K2 and K3, the one with the fewest walks a call (I-r 30,
+I+r 62, I-m 90, I+m 186) is adopted. The gate reads GREEN when V1 holds, K0 fires and some option is adopted.
+
+**What each outcome means, fixed now.**
+
+- **An option is adopted:** it is built into `_paired_overhead` (`run` then passes the paired interval to `decide`
+  instead of the point pair), the test asserts the new construction on fixed samples (the order is seeded, the
+  best-of is a min), and R-CL859-1 goes to amos-assistant as one ask: confirm the adopted option in place of (P),
+  with this run. If the adopted option is not I+m, step 3's recommendation is overturned by this rule and the ask
+  says so.
+- **No option meets every bar:** P stays in force, nothing is built, and the result goes to amos-assistant with
+  each option's counts; no re-run with other parameters in the same act.
+- **K0 does not fire:** the plant did not fire today; the options' results are still read and reported, and the
+  ask says the run cannot show the adopted rule fixes anything P got wrong today; the case rests on the source
+  note's 10 in 120.
+- **V1 fails:** the run is VOID for K3 and the f05 report; K1 and K2 are still read; the adoption is withheld and
+  the construction is reported to amos-assistant.
+
+**Prediction, stated now:** I-r fails K2 (the source note's 6 in 60 came from n = 15 width, which a random order
+does not shrink); I+r fails K2 by 1 to 3 (1.4); I-m and I+m pass K2; every option passes K1; K3 passes for all
+but possibly I-r. So I-m is the likely adoption, overturning the I+m recommendation on cost.
+
+**Known limits, stated now:** one machine, one day; 60 runs a state cannot separate a miss rate under about 1%; the
+"quiet" state is not idle; the busy-wait is a stand-in for a real dearer design and is a different instruction mix.
+
+**Simulation leg:** scripts/mc_cl859_rule_n.py (pre-registered in this section, committed with it before its first run; results in section 5)
+
+**Agreement:** before the run, the code (the gate decides on P, with the paired interval reported beside it, 442dc8eb), the vault (CL-655's 0.10 line and rule, unchanged; R-CL859-1 (P) in force as a provisional) and the research (paired, same-instance, randomized order and a one-sided bound at 2.5%: Laaber, Bulej, ICH E9, all A) agree that the line stands and that a single unpaired ratio cannot be read against it. They disagree on the estimator inside a leg (the minimum, Chen and Revels, B, against the median across pairs) and on the count (B's a-priori 30, no A source); section 5 is where our measurement settles both, by the adoption rule above.
