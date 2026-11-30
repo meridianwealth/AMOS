@@ -1,0 +1,100 @@
+{
+ "detail": {
+  "CS": {
+   "M": {
+    "FAIL": 0.9733,
+    "PASS": 0.0267,
+    "STATE": 0.0
+   },
+   "N": {
+    "FAIL": 0.0,
+    "PASS": 1.0,
+    "STATE": 0.0
+   },
+   "R@q0.02": {
+    "FAIL": 0.0,
+    "PASS": 0.0,
+    "STATE": 1.0
+   },
+   "R@q0.1": {
+    "FAIL": 0.0,
+    "PASS": 0.0,
+    "STATE": 1.0
+   },
+   "R@q0.3": {
+    "FAIL": 0.0,
+    "PASS": 0.0,
+    "STATE": 1.0
+   }
+  },
+  "D": {
+   "M": {
+    "FAIL": 0.9733,
+    "PASS": 0.0267
+   },
+   "N": {
+    "FAIL": 0.0,
+    "PASS": 1.0
+   },
+   "R@q0.02": {
+    "FAIL": 0.9408,
+    "PASS": 0.0592
+   },
+   "R@q0.1": {
+    "FAIL": 0.9683,
+    "PASS": 0.0317
+   },
+   "R@q0.3": {
+    "FAIL": 0.9875,
+    "PASS": 0.0125
+   }
+  },
+  "E": {
+   "M": {
+    "FAIL": 0.0,
+    "PASS": 1.0
+   },
+   "N": {
+    "FAIL": 0.0,
+    "PASS": 1.0
+   },
+   "R@q0.02": {
+    "FAIL": 0.0,
+    "PASS": 1.0
+   },
+   "R@q0.1": {
+    "FAIL": 0.0,
+    "PASS": 1.0
+   },
+   "R@q0.3": {
+    "FAIL": 0.0,
+    "PASS": 1.0
+   }
+  },
+  "I6_rel_move_q0.10": {
+   "median": 0.0066,
+   "n": 1200,
+   "p95": 0.022
+  },
+  "worlds": {
+   "M": 1200,
+   "N": 1200,
+   "R@q0.02": 1200,
+   "R@q0.1": 1200,
+   "R@q0.3": 1200
+  }
+ },
+ "invariants": {
+  "I1_CS_state_on_every_revision": true,
+  "I2_CS_fail_on_every_rule_move": false,
+  "I3_CS_pass_on_every_append": true,
+  "I4_band_passes_a_rule_move": true,
+  "I5_strict_cannot_tell_R_from_M": true,
+  "I6_revision_moves_figure_by_observed_order": false
+ },
+ "plant": null,
+ "seeds": [
+  1006,
+  20261130
+ ]
+}
