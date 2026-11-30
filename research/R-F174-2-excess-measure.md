@@ -161,3 +161,66 @@ covers T below 200.
 - **The family view is required.** Across strategies, a per-strategy p is read through the family control, never
   alone (2.1). Step 3 must name where that control lives.
 - **E1 is expected to over-reject at small T** (2.2, and 2.3 in direction).
+
+## 3. Step 3 — options refined, and the recommendation
+
+*2026-11-30, session A15. Built on step 1 (ad02e38e) and step 2 (da6b37d5).*
+
+### 3.1 A break found while refining, measured: E3 at K 199 can never pass the family control
+
+The family control across strategies is the estate's BHY step-up: `adaptive_apex/research/look_ledger.py`
+`step_up`, `harmonic`, `PHASE_FDR_LEVEL` (0.05). It is needed because 2.1 says a per-strategy p is not read alone.
+
+Its own helper says how many draws a simulated p needs before it can pass. Measured this session:
+
+| m | `draws_needed(m)` | `calibration_can_reach(m, 199)` |
+|---|---|---|
+| 11 | 664 | False |
+| 14 | 910 | — |
+
+E3 as measured in step 1 (K 199, smallest p 0.005) **can never reach a BHY pass across 11 strategies**. Refined:
+**E3 runs K = 999** (smallest p 0.001). That covers m up to 14, today's paper count. The draws needed grow with m,
+so a reading over more strategies takes `draws_needed(m)` from the helper, never a literal. E1 and E2 give
+continuous p-values and are not limited this way.
+
+### 3.2 The options refined, each against its break
+
+| Option | Refined form | What still breaks it | Verdict |
+|---|---|---|---|
+| E1 | HAC, textbook bandwidth, normal p | over-rejects at small T (2.2: mean 0.077 even at large T); no size known at T 45-67 | survives only if the gate measures its size at or below 0.072 |
+| E2 | HAC, LLSW bandwidth, normal p | half of LLSW's rule (no fixed-b critical values); no size known at small T | same |
+| E3 | Markov-timer null fitted to the strategy's own time in market and spell, K 999, gross null against net observed | **liberal if the true no-edge timer is not Markov** (1.4, S-BG-7685) | survives only if its type I holds on a planted NON-Markov no-edge timer as well |
+| E4 | circular shift | the first note's C3 (0.14-0.15 at T 60) | dropped |
+
+### 3.3 What the mechanism does that the check does not require (R3)
+
+The check asks whether a statistic tells an edge from an exposure cut. Beyond that, the mechanism:
+- reads every paper leg and every judged replay, and keeps reading them as the record grows;
+- builds its null from the strategy's OWN exposure profile, its time in market and spell, so a timer that holds 10%
+  of the time in short spells is compared with timers like itself, not with a coin;
+- routes every per-strategy p through the existing BHY family control (`look_ledger.step_up`), with its draw count
+  taken from `draws_needed(m)`, so a reading over many strategies cannot call luck skill (2.1);
+- states its power at the strategy's own window length (from the gate), so a 60-day record reads "cannot tell" and
+  never "no edge".
+
+It stays a READING. A gate on it would be a new number in a decision path, and that is Hussain's.
+
+### 3.4 Recommendation, with its reason
+
+**Recommended: E3, the Markov-timer null at K 999, read through the BHY family control. E2 is the fallback if E3
+fails its robustness criterion.**
+
+**The reason:**
+- E3 is the estate's own declared principle, *"a null fitted to that cell's own"* data (`screen_core.py`), with a
+  published precedent: BLL's model-based bootstrap (2.1).
+- E1 and E2 depend on asymptotic critical values, and the literature says those over-reject at small T (2.2).
+- E3's one known risk, a non-Markov no-edge timer, is planted in the gate, so the recommendation stands or falls on it.
+
+**This half is joined to the overlay half (the first note: do not adopt the core-plus-overlay form) in ONE ask,
+R-CL695-1, once step 4 reads**, as amos-assistant routed.
+
+**Prediction, stated before the gate exists:**
+- E3's type I holds (at most 0.072) on the Markov no-edge timer at every T, and is somewhat liberal (up to about
+  0.10) on the fixed-hold no-edge timer at T 60.
+- E1 over-rejects at T 60.
+- The power of every option at T 60 is below 0.4.
