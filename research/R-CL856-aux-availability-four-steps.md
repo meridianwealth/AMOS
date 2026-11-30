@@ -259,3 +259,54 @@ Fetched 2026-11-30 by a research leg. Grades follow addendum 411. Each source is
 - O0 (M1: 0 of 10).
 - O1 (38% of sightings beyond one day, and it breaks correct readers).
 - O3 alone (no history).
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl856_aux_availability.py` exists)
+
+**Gate:** `scripts/mc_cl856_aux_availability.py`. It is committed ALONE after this section and run once, deterministically, on its fixed seeds plus one fresh seed. It reads the live stores and writes nothing but its record under `research/R-CL856-1-gate/`.
+
+**Data.**
+
+- Every line of `data/loop_state/bg_run.log` carrying *"feeds last hash-rate <date>"* is a sighting (T, N).
+- LIVE sightings are those with T on or after 2026-10-19 and N not equal to the frozen artifact's newest hash-rate date (2026-08-24, read from b0bfc7f). Those excluded read the August file, not the producer.
+- k = (date(T) - 1 day) - N, in days.
+- The NEAR-MIDNIGHT subset is T's UTC hour below 6. That is `aux_feeds.RETRY_AFTER_S`, chosen a priori in 3.3.
+
+**The statistic, as built elsewhere and only called.**
+
+- K_s = `execution_delay.quantile_upper_bound(k over subset s, 0.90, 0.95)`.
+- When subset s has fewer than `publication_lag.min_observations()` (29 at 0.90/0.95), it is UNMEASURED. Its K_s is then the subset's maximum k, named, never zero.
+- **K = max(K_all, K_near).**
+
+**The options replayed on every live sighting.** The read date at decision D* = date(T) - 1 is:
+
+- O0: D* (as built);
+- O1: D* - 1;
+- R: D* - K.
+
+A read is a VIOLATION when the read date is after N: the store did not hold it.
+
+**Bars, fixed now.**
+
+- **B1:** R's violation share is at most 0.10 on all live sightings AND on the near-midnight subset.
+- **B2:** O0's violation share on the near-midnight subset is at least 0.90. The defect must reproduce on the real store, or the premise is wrong and nothing is adopted.
+
+**Plants, on synthetic sightings only (R24).**
+
+- **P1 red:** 40 sightings at k = 3. K must read at least 3, R's violations must be 0, and O0's violations must be 40 of 40.
+- **P1 twin, green:** the same 40 at k = 0. K must read 0, and O0 must have no violations.
+- **P2:** 10 sightings (below the floor). The subset must read UNMEASURED and K must equal their maximum.
+
+Every plant must hold, or the run is VOID.
+
+**Reported, not barred.**
+
+- **Bootstrap stability.** 1,000 resamples of the live sightings per seed, on the fixed seeds 856 and 20261130 and the fresh run-day seed. The share of resamples whose K equals the point K is reported.
+- **M2 at the adopted K.** aux_trend's positions moved and held log-return on BTC-USD.CC.
+
+**Rule.**
+
+- **ADOPT** R with the computed K iff the plants hold, B1 holds and B2 holds.
+- If B2 fails, there is no ask: the defect did not reproduce.
+- If B1 fails, the statistic does not protect, and nothing is adopted. A further K is NOT tried in the same act (R3).
+
+**Simulation leg:** `scripts/mc_cl856_aux_availability.py` (R24 literal; plants P1 red, P1 twin green, P2; fixed seeds 856 and 20261130, a fresh seed).
