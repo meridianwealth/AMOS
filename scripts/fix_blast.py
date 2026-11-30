@@ -97,9 +97,17 @@ def tracked_at(rev: str, dest: str, include_config: bool) -> List[str]:
     return names
 
 
-def make_before(live: str, dest: str, rev: str, include_config: bool = False) -> None:
+def make_before(live: str, dest: str, rev: str, include_config: bool = False,
+                stores: str = None) -> None:
     """A copy whose code is the revision's and whose stores — and config,
-    unless asked — are tonight's, with the live tree's file times."""
+    unless asked — are tonight's, with the live tree's file times.
+
+    F20 / CL-993 (2026-11-30): ``data/`` comes from ``stores`` (default
+    `benchmark.stores_root(live)`, the §28.F live tree), the same root the
+    after-copy's `make_estate_copy` takes it from, so a blast run from a
+    session's worktree compares two copies of the LIVE stores, not two copies
+    of the worktree's store-less residue."""
+    stores = stores or bm.stores_root(live)
     os.makedirs(dest)
     names = tracked_at(rev, dest, include_config)
     for rel in names:
@@ -108,7 +116,7 @@ def make_before(live: str, dest: str, rev: str, include_config: bool = False) ->
             st = os.stat(src)
             os.utime(os.path.join(dest, rel), (st.st_atime, st.st_mtime))
     for d in ("data",) + (() if include_config else ("config",)) + bm.EXTRA_DIRS:
-        src = os.path.join(live, d)
+        src = os.path.join(stores if d in bm.STORE_DIRS else live, d)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(dest, d), ignore=bm._ignore, dirs_exist_ok=True)
     # data-like root files (the scorecard workbook, pages) are the live tree's

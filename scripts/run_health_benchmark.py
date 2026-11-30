@@ -16,7 +16,11 @@ Two halves, printed separately:
   * the FRESH seed is drawn from the run day, has never been planted before,
     and is the figure that answers the owner's standard.
 
-It reads the live estate and writes only a temporary directory and, unless
+~~It reads the live estate~~ *(struck 2026-11-30, F20 / CL-993: it read the tree it was run from, and a
+session's worktree carries no live stores under ARCH-06 §28.F; the 2026-11-29 row, d2eb8a15, was such a run.)*
+It copies its OWN tree's code and the LIVE tree's stores (`benchmark.stores_root`, the §28.F resolver), refuses
+to record a run whose stores are not the live tree's, and records the store root on every row; the ratchet
+reads only rows taken on the live stores (`benchmark.ratchet_previous`). It writes only a temporary directory and, unless
 `--no-record` is given, one appended row in
 `artifacts/health_benchmark/history.jsonl`. The live health store is never
 written: the nightly runs with the copy as its working directory. Git is
@@ -50,6 +54,8 @@ from adaptive_apex.governance import git_env, repo_watch  # noqa: E402
 from adaptive_apex.health import benchmark as bm            # noqa: E402
 
 HISTORY = os.path.join(REPO, "artifacts", "health_benchmark", "history.jsonl")
+#: F20 / CL-993: the root the copies take their stores from (the live tree, from a worktree or a release).
+STORES = bm.stores_root(REPO)
 NIGHTLY = os.path.join("scripts", "run_health_checker.py")
 #: The nightly's own seed is held fixed so a control and a plant differ in
 #: the plant alone. (Its fresh-seed rule, H9, is about its drills.)
@@ -130,11 +136,17 @@ def main() -> int:
     fresh = None if args.no_fresh else int(run_on.replace("-", ""))
     classes = [c for c in args.classes.split(",") if c.strip()]
 
+    stores_live = bm.stores_are_live(STORES)
+    refusal = bm.record_refusal(STORES)
+    if refusal and not args.no_record:                 # CL-993: never record a store-less run
+        print("REFUSED to record: " + refusal)
+        return 4
     scratch = tempfile.mkdtemp(prefix="hc_bench_")
     base = os.path.join(scratch, "base")
     t0 = time.time()
-    bm.make_estate_copy(REPO, base)
-    print(f"estate copied to {base} in {time.time() - t0:.0f}s", flush=True)
+    bm.make_estate_copy(REPO, base, stores=STORES)
+    print(f"estate copied to {base} in {time.time() - t0:.0f}s "
+          f"(code {REPO}, stores {STORES}, live stores: {stores_live})", flush=True)
 
     jobs = [("ctlA", None, None, False)]
     for seed in fixed + ([fresh] if fresh is not None else []):
@@ -196,13 +208,12 @@ def main() -> int:
 
     fixed_rows = [r for r in rows if not r["fresh"]]
     fresh_rows = [r for r in rows if r["fresh"]]
-    previous = []
+    hist = []
     if os.path.exists(HISTORY):
         with open(HISTORY, encoding="utf-8") as fh:
             hist = [json.loads(line) for line in fh if line.strip()]
-        for h in hist:
-            previous.extend(r for r in h["rows"] if not r.get("fresh"))
-    fell = bm.regressions(previous, fixed_rows)
+    previous = bm.ratchet_previous(hist)                # CL-993: rows on the live stores only
+    fell = bm.regressions(previous, fixed_rows) if stores_live else []
 
     print()
     for r in sorted(rows, key=lambda r: (r["fresh"], r["seed"], r["klass"])):
@@ -240,7 +251,9 @@ def main() -> int:
                 "noise_receipts": len(noise),
                 "control_seconds": results["ctlA"]["seconds"],
                 "figure_fixed": ff, "figure_fresh": fr,
-                "regressions": fell, "rows": rows}, sort_keys=True) + "\n")
+                "regressions": fell, "rows": rows,
+                "stores": {"root": STORES, "live": stores_live, "code_root": REPO}},
+                sort_keys=True) + "\n")
         print(f"recorded: {os.path.relpath(HISTORY, REPO)}")
         # H68 on the record as it now stands (I21).
         from adaptive_apex.health import detector_changes as dc

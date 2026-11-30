@@ -6,7 +6,8 @@ target flipped >= 1, other family ids flipped == 0, family ids alarming on the c
     py -3.14 scripts/run_aimed_plants.py --seeds 20261119,20261120 --prereg SHA [--families F,..]
                                           [--live PATH] [--run-on DATE] [--no-record] [--keep]
 
-The copy is made from `--live` (default: this tree), read only (`benchmark.make_estate_copy`); each copy
+The copy is made from `--live` (default: this tree), read only (`benchmark.make_estate_copy`); its `data/`
+comes from `benchmark.stores_root(--live)`, the live tree when run from a worktree (F20 / CL-993); each copy
 gets its own git history (`git_env.private_clone`, CL-358). One row per (family, seed) is appended to
 `artifacts/aimed_plants/history.jsonl` of THIS tree through `locked_append.append_line`, which
 `question_proof` reads. `--run-on` is a parameter, never the clock inside the scoring (S8); its default

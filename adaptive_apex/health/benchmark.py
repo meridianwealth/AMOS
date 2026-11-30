@@ -2790,18 +2790,87 @@ def _ignore(dirpath: str, names: List[str]) -> List[str]:
     return out
 
 
-def make_estate_copy(live: str, dest: str) -> None:
-    """Code, config, specs and stores into ``dest``. Reads ``live`` only."""
+#: F20 / CL-993 (session A8, 2026-11-30; research/R-CL993-benchmark-copied-a-worktree.md). The one folder
+#: whose source is the STORE root, not the code root. Everything else a copy takes (code, config, tests, the
+#: two artifact folders, the root pages) is the tree's own, tracked or edited by the session that runs it.
+STORE_DIRS = ("data",)
+#: ARCH-06 §28.F (v1.7, ruled 2026-10-28, ledger addendum 932): from this day a session's worktree carries NO
+#: link onto the live stores. A history row written before the runner recorded its store root (no "stores"
+#: key) is read as taken on the live stores only if it is dated before this day; chosen a priori from the
+#: ruling's date, and checked against the record: the rows before it (2026-10-02 to 10-04) planted 2 of 2
+#: store-reading classes, the one row after it (2026-11-29, wt-A1) planted 5 of 18.
+LIVE_STORES_UNPROVEN_FROM = "2026-10-28"
+
+
+def stores_root(code_root: str) -> str:
+    """CL-993: where a copy of ``code_root`` takes its STORES from — the live tree that owns them
+    (`governance.live_root.live_root`, the §28.F resolver): a linked worktree answers its repository's main
+    tree, a release its stamp's live tree, anything else itself. Before this the copier took ``data/`` from
+    the code root, so a benchmark run from a session's worktree copied a tree with no live stores and its
+    nightly ran a first night on every stateful check (the 2026-11-29 row, d2eb8a15)."""
+    from adaptive_apex.governance.live_root import live_root
+    return os.path.abspath(str(live_root(code_root)))
+
+
+def stores_are_live(root: str) -> bool:
+    """Is ``root`` the tree that OWNS the live stores (`governance.live_tree.is_live_tree`)? A plain folder,
+    a fixture, an estate copy (its private clone is marked) and a linked worktree are not."""
+    from adaptive_apex.governance.live_tree import is_live_tree
+    try:
+        return bool(is_live_tree(root))
+    except Exception:
+        return False
+
+
+def record_refusal(stores: str) -> Optional[str]:
+    """Why a benchmark run on ``stores`` may not be RECORDED, or None. A run whose copy did not hold the
+    live stores measures its copy, not the estate: its MISSED and NOT PLANTED rows are not evidence about
+    the checker, and the ratchet must never read them (R4 clause (c): the absence of a store explains the
+    absence of a catch, never a miss)."""
+    if stores_are_live(stores):
+        return None
+    return (f"the stores come from {stores}, which is not the live tree (no git working tree owning its "
+            f"stores): run from the live tree or a worktree of it, or pass --no-record")
+
+
+def on_live_stores(history_row: dict) -> bool:
+    """Was this history row taken on the live stores? A row that records its store root says so itself
+    (``stores.live``); an older row is admitted only if dated before `LIVE_STORES_UNPROVEN_FROM`."""
+    s = history_row.get("stores")
+    if isinstance(s, dict):
+        return bool(s.get("live"))
+    return str(history_row.get("run_on", "")) < LIVE_STORES_UNPROVEN_FROM
+
+
+def ratchet_previous(history: Sequence[dict]) -> List[dict]:
+    """The fixed-seed rows the ratchet (`regressions`) compares against: those of every history row taken
+    on the live stores. A store-less row is left out, so it can neither raise a false regression nor mask
+    a real one (its MISSED would otherwise overwrite an earlier CAUGHT and a later MISSED would pass)."""
+    out: List[dict] = []
+    for h in history:
+        if on_live_stores(h):
+            out.extend(r for r in h.get("rows", ()) if not r.get("fresh"))
+    return out
+
+
+def make_estate_copy(live: str, dest: str, stores: Optional[str] = None) -> None:
+    """Code, config, specs and stores into ``dest``. Reads ``live`` (the code root) and ``stores`` only.
+
+    ``stores`` is the root ``data/`` is taken from; by default `stores_root(live)` (F20 / CL-993), so a copy
+    made from a session's worktree carries its code and the LIVE stores, and a copy made from the live tree
+    or from a plain folder is exactly what it was."""
     live, dest = os.path.abspath(live), os.path.abspath(dest)
+    stores = os.path.abspath(stores) if stores else stores_root(live)
     if os.path.exists(dest):
         raise FileExistsError(dest)
-    if os.path.commonpath([live, dest]) == live:
-        raise ValueError("the copy must sit outside the estate it copies")
-    seed_tamper_baseline = _seed_tamper_baseline(live)     # CL-896: read BEFORE the stores are copied
+    for root in (live, stores):
+        if os.path.commonpath([root, dest]) == root:
+            raise ValueError("the copy must sit outside the estate it copies")
+    seed_tamper_baseline = _seed_tamper_baseline(stores)   # CL-896: read BEFORE the stores are copied
     os.makedirs(dest)
     took_dirs, took_files = [], []
     for d in COPY_DIRS + EXTRA_DIRS:
-        src = os.path.join(live, d)
+        src = os.path.join(stores if d in STORE_DIRS else live, d)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(dest, d), ignore=_ignore)
             took_dirs.append(d)
@@ -2820,7 +2889,7 @@ def make_estate_copy(live: str, dest: str) -> None:
     # cannot send an order anyway, because its root is not the registered one.
     from adaptive_apex.runtime.money_path import scrub_copy
     scrub_copy(dest)
-    _write_births(live, dest)
+    _write_births(stores, dest)                            # the births are the stores' own (CL-993)
     seed_tamper_baseline(dest)
 
 
