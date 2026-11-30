@@ -2,7 +2,7 @@
 
 F158-VRP-PATH-CACHE-KEY / CL-859. Session A10, worktree wt-A10, 2026-11-30. **Status: research. Nothing is built.**
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **Why this note.** `research/R-CL859-timing-verdict.md` section 11 (addendum 1398) left R-CL859-1 as a
 self-resolved provisional: the gate reads its D1/D2 decision on the POINT ratio (P, in force as built, 442dc8eb),
@@ -108,3 +108,80 @@ coverage; (b) how per-pair timing ratios behave on a loaded machine (independenc
 literature does about it (repetitions per pair, interleaving, outlier handling); (c) a source arguing the other
 way, for the point minimum (Chen and Revels, already in the source note) or against equivalence-style testing of
 performance; (d) how many repetitions the benchmarking literature finds sufficient to detect a 10% difference.
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+Fetched 2026-11-30 by a research-leg agent (WebSearch, WebFetch). Read failures, each limiting what follows: Abedi
+and Brecht 2017 (ICPE, randomized multiple interleaved trials) and Kalibera and Jones 2013 (ISMM) could not be read
+(undecodable PDF, ACM 403), so nothing from either is cited; Laaber et al. 2019 was read at the abstract only. The
+fetch tool caps a verbatim quote at about 125 characters, so some quotes are one sentence or exact consecutive
+fragments. Each row says where it was read.
+
+| Grade | Source | Verbatim | Scope against our case |
+|---|---|---|---|
+| A | ICH E9, Statistical Principles for Clinical Trials, Fed. Reg. 63(179), 1998-09-16 (govinfo HTML, full text) | "For noninferiority trials, a one-sided interval should be used." "The approach of setting Type I errors for one-sided tests at half the conventional Type I error used in two-sided tests is preferable in regulatory settings." Also: "The issue of one-sided or two-sided approaches to inference is controversial" | A regulators' consensus guideline, graded A as its field's governing standard (the leg flags it: downgrade if preferred). Independent subjects; nothing on medians or serial dependence |
+| A | Schuirmann 1987, J Pharmacokinet Biopharm 15(6):657-680 (abstract, Zenodo and Europe PMC) | "the Two One-Sided Tests Procedure, which leads to the same conclusion as the approach proposed by Westlake"; "uniformly superior" | Parametric, means, independent subjects; equivalence (two margins), ours is one margin |
+| A | Hauschke, Steinijans, Diletti 1990, Int J Clin Pharmacol Ther Toxicol 28(2):72-78 (abstract, Europe PMC) | "the rejection of the two one-sided hypotheses at nominal alpha-level by means of nonparametric Mann-Whitney-Wilcoxon tests" | The distribution-free form, a Hodges-Lehmann shift in a crossover, not a sign-test bound on a median of ratios; replication not checked |
+| A | Bulej, Horky, Tuma, Farquet, Prokopec 2020, ICPE, "Duet Benchmarking" (arXiv 2001.05811, ar5iv full text) | "performance fluctuations due to interference tend to impact similar tenants equally." "the duet procedure may not improve accuracy when comparing workloads with very different bottleneck resources" | Both designs at the SAME moment, not alternately; minute-long runs on cloud VMs; two-sided decision |
+| A | Laaber, Scheuner, Leitner 2019, EMSE 24(4):2469-2508 (abstract) | "executing test and control experiments on the same instances (in randomized order) allows us to detect slowdowns of 10%" ... "or less with high confidence"; "Wilcoxon rank-sum manages to detect smaller slowdowns in cloud environments." | Two-sample difference tests on cloud VMs; the repetition counts behind "high confidence" not read |
+| A | Barrett, Bolz-Tereick, Killick, Mount, Tratt 2017, OOPSLA, "Virtual Machine Warmup Blows Hot and Cold" (arXiv 1602.00602, ar5iv full text) | "11.8% of process executions showed some form of dependence" | A machine made quiet on purpose, JIT VMs; dependence exists even quiet; load-driven dependence not measured |
+| B | (argues the other way; the authors maintain BenchmarkTools.jl, which uses this estimator) Chen and Revels 2016, arXiv 1608.04295 (ar5iv full text) | "using the minimum estimator for the true run time of a benchmark, rather than the mean or median, is robust to nonideal statistics"; "Consecutive timing measurements can fluctuate, possibly in a correlated manner," | One program's own time, not a paired ratio against a margin |
+| B | (a self-published technical report; nothing sold) Kalibera and Jones 2012, arXiv 2007.10899 (ar5iv full text) | "We assume that measurements from a single execution are independent identically distributed." "For the initial experiment, we can set all these counts to the same value, say 30." "if at all possible, we should not use such small counts." | Mean ratio, i.i.d. assumed; 30 is the authors' a-priori start, not a measurement |
+| B | (an unreviewed single-author preprint, June 2026; nothing sold) Melis 2026, arXiv 2606.17261 (abstract) | "adaptive mechanisms introduce temporal dependencies between measurements"; "we call for prioritizing performance differentials over absolute measures" | CPU adaptive mechanisms, not other tenants' load; its designs not read |
+| B | (Microsoft sells Windows; a vendor's specification of its own OS) Microsoft Learn, "Acquiring high-resolution time stamps" | "PC RTC, 64 Hz, 15.625 milliseconds" (a table row, cells joined by commas here); for "a resolution of 1 microsecond or better ... choose QueryPerformanceCounter" | Timer resolution, not the scheduler quantum; the quantum's length on Windows 10/11 was NOT found in any fetched Microsoft document |
+| B | (the PSF maintains CPython; a vendor note) Python docs, timeit | "the min() of the result is probably the only number you should be interested in." | One program's time; no evidence given |
+| B | (the maintainers of pyperf, the CPython benchmark suite's tool) pyperf docs, "Analyze benchmark results" | "If you run a benchmark without tuning the system, it's likely that you will get outliers"; "Median and median absolute deviation (MAD) are robust statistics which ignore outliers." | No margin decision |
+| B | (Google maintains the library) Google Benchmark docs, "Random Interleaving" | "Data shows it is able to lower run-to-run variance by 40% on average." | Second-hand: the data sits in an issue not fetched; variance, not coverage |
+
+### 2.1 At the one-sided break (1.4, first further break): a correction, and what E9 says
+
+E9 (A) answers the form: a one-margin question takes a one-sided bound, at half the two-sided level, 2.5%.
+
+**Dated correction to 1.4, 2026-11-30, found writing this step: the "two-sided spend" break is WITHDRAWN at n = 15
+and at n = 31 at E9's level.** Computed from Binomial(n, 0.5): the one-sided 2.5% upper bound on a median is the
+12th of 15 (coverage 0.9824) and the 22nd of 31 (0.9853), the same order statistics the two-sided rule already
+reads. It spends nothing on the lower end at these n. A one-sided bound sits lower only at a 5% miss (the 21st of
+31), looser than E9's preferred level. So "go one-sided" is no lever unless the miss rate is relaxed, and E9 says
+not to. Section 1.4's bullet stands in the text and is corrected by this note.
+
+### 2.2 At the independence break (1.4, second further break)
+
+Two A sources and two B find timing dependence (Barrett et al. measured it on a quiet machine; Chen and Revels and
+Melis state it); one B assumes it away (Kalibera and Jones). Microsoft's own table puts the default tick at 15.625
+ms, about five 3 ms walks, so one tick-driven preemption lands inside one walk and inflates one leg of one pair:
+a heavy right tail on single ratios. The median is robust to such single outliers (pyperf, B); bursts spanning
+several pairs are not, and widen the interval beyond the i.i.d. 1/sqrt(n) rate. **So 1.4's scaling argument (I+
+reaching about 0.115) is if anything optimistic, and stands.** The remedies the sources use:
+
+- **Same moment (duet; Bulej, A):** both designs run concurrently so interference hits both alike. Not taken:
+  CPython runs one walk per process at a time, so a duet needs two processes the gate does not have, and Bulej
+  warns it fails when the designs bottleneck differently (D2 adds hashing, a different cost).
+- **Randomized order (Laaber, A; Google, B):** our order alternates deterministically, which ties a periodic
+  burst's phase to the order. Randomizing which leg goes first, from a seeded generator (S8), is cheap.
+- **The minimum within a leg (Chen and Revels, B; timeit, B):** argued for one design's undisturbed time. Applied
+  INSIDE a pair (each leg a best-of-m), it trims the single-preemption tail before the ratio is formed, and the
+  median across pairs handles what remains. No source tested this combination: **E**, worth pre-registering.
+
+### 2.3 At the count (I+'s n = 31)
+
+Kalibera and Jones (B) start at 30 a priori and warn against fewer; Bulej (A) used 10 runs of minutes each; Laaber
+(A, abstract) detects 10% with randomized same-instance trials at counts not read. **No source gives the n a
+one-sided bound against a margin needs for 3 ms paired walks.** n = 31 is consistent with B's a-priori start and
+is not shown by any A source to suffice; that is left to our own measurement (step 4).
+
+### 2.4 At P (1.2)
+
+The sources arguing the other way (Chen and Revels, timeit) defend the minimum as an estimator of ONE design's
+time. P uses exactly that, best-of-15 per design, but in two sequential blocks, which none of them covers, and which
+Laaber's "same instances (in randomized order)" (A) and Bulej's "impact similar tenants equally" (A) both speak
+against. Nothing found rescues P's 10 in 120.
+
+### 2.5 What the sources say at each break
+
+- **P:** still broken; no source covers unpaired sequential blocks.
+- **I:** stands as the A-shaped construction (paired, same instance, a one-sided bound at E9's level, which the
+  12th of 15 already is); its J3 miss is sampling width plus dependence.
+- **I+:** the count is B-consistent, not A-shown; the one-sided lever is withdrawn (2.1); dependence makes the
+  1/sqrt(n) cure optimistic (2.2).
+- **Levers step 3 may refine with:** randomized leg order (A), best-of-m within each leg before the ratio (E),
+  more pairs (B). The level stays at E9's 2.5% one-sided; the 0.10 line stays CL-655's.
