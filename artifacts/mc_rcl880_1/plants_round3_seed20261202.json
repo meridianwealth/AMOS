@@ -1,0 +1,35 @@
+{
+ "K1b": {
+  "cases": {
+   "plant_path_dependent": {
+    "full_n": 39,
+    "positions_differ_on": 34,
+    "reason": null,
+    "short_n": 39,
+    "verdict": "DIFFERS"
+   },
+   "twin_bounded_lookback": {
+    "full_n": 39,
+    "positions_differ_on": 0,
+    "reason": null,
+    "short_n": 39,
+    "verdict": "EQUAL"
+   }
+  },
+  "pass": true,
+  "round": 2,
+  "seed": 20261202
+ },
+ "K2": {
+  "detection_at_mds": 0.785,
+  "mds": 0.002866169197828935,
+  "null_false_rate": 0.04,
+  "pass": true,
+  "seed": 20261202
+ },
+ "gate": "mc_rcl880_1_reading_and_walk",
+ "mode": "plants",
+ "pass": true,
+ "round": 3,
+ "seed": 20261202
+}

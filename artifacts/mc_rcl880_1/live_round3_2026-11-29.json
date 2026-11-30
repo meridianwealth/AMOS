@@ -1,0 +1,190 @@
+{
+ "K3_prediction_met": true,
+ "K4_under_20_min": false,
+ "K4_under_slack_36_min": true,
+ "as_of": "2026-11-29",
+ "families": {
+  "abnormal_drop": {
+   "EQUAL": 3,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 3
+  },
+  "abnormal_fall_fx": {
+   "EQUAL": 9,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 9
+  },
+  "aux_extreme": {
+   "EQUAL": 52,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 52
+  },
+  "bollinger_squeeze": {
+   "EQUAL": 23,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 1,
+   "WINDOW_DIFFERS": 0,
+   "cells": 24
+  },
+  "breakout": {
+   "EQUAL": 20,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 20
+  },
+  "dead_cat": {
+   "EQUAL": 8,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 8
+  },
+  "divergence": {
+   "EQUAL": 44,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 44
+  },
+  "hull_ma": {
+   "EQUAL": 35,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 35
+  },
+  "lead_lag": {
+   "EQUAL": 12,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 12
+  },
+  "ma_cross": {
+   "EQUAL": 17,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 17
+  },
+  "ma_crossover": {
+   "EQUAL": 31,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 1,
+   "cells": 32
+  },
+  "macd": {
+   "EQUAL": 39,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 39
+  },
+  "martingale_dca": {
+   "EQUAL": 1,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 1
+  },
+  "opex_week": {
+   "EQUAL": 120,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 120
+  },
+  "rsi2_trend": {
+   "EQUAL": 186,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 1,
+   "WINDOW_DIFFERS": 0,
+   "cells": 187
+  },
+  "rsi_reversion": {
+   "EQUAL": 23,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 2,
+   "cells": 25
+  },
+  "seasonality": {
+   "EQUAL": 123,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 123
+  },
+  "stoch_rsi": {
+   "EQUAL": 93,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 93
+  },
+  "stretch_reversion": {
+   "EQUAL": 37,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 37
+  },
+  "ts_momentum": {
+   "EQUAL": 19,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 19
+  },
+  "vcp": {
+   "EQUAL": 55,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 55
+  },
+  "volume_spike": {
+   "EQUAL": 60,
+   "NO_ROW": 0,
+   "SERIES_MOVED": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 60
+  }
+ },
+ "families_adopting_window": [
+  "abnormal_drop",
+  "abnormal_fall_fx",
+  "aux_extreme",
+  "bollinger_squeeze",
+  "breakout",
+  "dead_cat",
+  "divergence",
+  "hull_ma",
+  "lead_lag",
+  "ma_cross",
+  "macd",
+  "martingale_dca",
+  "opex_week",
+  "rsi2_trend",
+  "seasonality",
+  "stoch_rsi",
+  "stretch_reversion",
+  "ts_momentum",
+  "vcp",
+  "volume_spike"
+ ],
+ "families_total": 22,
+ "gate": "mc_rcl880_1_reading_and_walk",
+ "mode": "live",
+ "projected_seconds_all_judged": 1324.1,
+ "short_walk_seconds": 396.1,
+ "walked": 1015
+}

@@ -529,3 +529,28 @@ WINDOW_DIFFERS), K4 (projected time under 36 minutes; the prediction under 20), 
 20 of 22 families, the same two on the full walk, the same 3 non-EQUAL cells). The gate is deterministic in
 its seeds and the record; **any difference is a finding**, stated, and is not averaged with the earlier
 rounds. The time (K4) will move with the machine's load and is reported as read.
+
+## 9. Results, round 3 — reproduced; the time prediction missed under load
+
+Read 2026-11-30 ~19:45Z. **Pre-registration 00a0cd23; the gate as run db116912, committed alone after it.**
+Records: `artifacts/mc_rcl880_1/plants_round3_seed20261111.json`, `plants_round3_seed20261202.json` and
+`live_round3_2026-11-29.json`.
+
+- **K1b PASSES on both seeds**, identical to round 2: the plant reads DIFFERS (positions differ on 22 and 34
+  forward bars), the twin EQUAL (0).
+- **K2 PASSES on both seeds**, identical to round 1: null share 0.0625 and 0.04 (bar at most 0.08); MDS
+  0.00287 and 0.00287 a bar; detection 0.785 and 0.785 (bar 0.70 to 0.90).
+- **K3 reproduces exactly**: the per-family counts are equal to round 2's, key for key. **20 of 22 families
+  adopt the 500-bar window**; ma_crossover (1 of 32) and rsi_reversion (2 of 25) keep the full walk.
+  Prediction (18 or more): met.
+- **K4: 396 s of short walks over 1,015 cells, projected 1,324 s (22.1 minutes) for 3,393 cells.** The
+  adoption bar (under 36 minutes): **met**. The prediction (under 20 minutes): **MISSED on this round** (it
+  read 17.5 minutes in round 2 on the same cells). The difference is the machine's load: the walks are
+  identical and only their time moved by 26%. Recorded as missed; it changes nothing in the decision rule,
+  and it is the same fact section 7 disclosed: a nightly step's time moves with load, which is why B7 carries
+  a budget that stops and resumes.
+
+**The decision rule, read on round 3:** K1b and K2 pass on both seeds, and K4 is under 36 minutes, so the ask
+goes to Hussain as section 7.1 states it, with the 20 families named in `live_round3_2026-11-29.json`. The
+projected time in 7.1 reads **17.5 to 22.1 minutes of short walks** (rounds 2 and 3), plus the two full-walk
+families, under the budget.
