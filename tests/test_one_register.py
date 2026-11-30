@@ -1484,8 +1484,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "e011d4350958ef036f2674d0b24dac28b759d7b5"~~   # its pin, struck 2026-11-30 by the F243 fold below
 #: ~~UNFOLDED_CL_BASELINE = 114~~   # struck 2026-11-30 by the F74 / CL-958 fold below; was: 2026-11-30 by the F243 / CL-910 fold (A7, ledger addenda 1441 and 1446; left since the pin e011d43: CL-910; arrived: CL-991) MEASURED with tools/ratchet_pin.py at vault 50ac8cc
 #: ~~UNFOLDED_CL_VAULT = "50ac8cc55fb8f0cb95c20da933b6d8d9487c3674"~~   # its pin, struck 2026-11-30 by the F74 / CL-958 fold below
-UNFOLDED_CL_BASELINE = 121   # 2026-11-30 by the F74 / CL-958 fold (A6, ledger addendum 1449; left since the pin 50ac8cc: CL-958; arrived: CL-994, CL-995, CL-996, CL-997, CL-998, CL-999, CL-1000, CL-1001) MEASURED with tools/ratchet_pin.py at vault 4d16d5c
-UNFOLDED_CL_VAULT = "4d16d5c7780dab49a33fac70f5f253dcac01e007"
+#: ~~UNFOLDED_CL_BASELINE = 121~~   # struck 2026-11-30 by the F199 fold below; was: 2026-11-30 by the F74 / CL-958 fold (A6, ledger addendum 1449; left since the pin 50ac8cc: CL-958; arrived: CL-994, CL-995, CL-996, CL-997, CL-998, CL-999, CL-1000, CL-1001) MEASURED with tools/ratchet_pin.py at vault 4d16d5c
+#: ~~UNFOLDED_CL_VAULT = "4d16d5c7780dab49a33fac70f5f253dcac01e007"~~   # its pin, struck 2026-11-30 by the F199 fold below
+UNFOLDED_CL_BASELINE = 119   # 2026-11-30 by the F199 / CL-969 + CL-972 fold (A1, ledger addenda 1434 and 1451; left since the pin 4d16d5c: CL-969, CL-972; arrived: none) MEASURED with tools/ratchet_pin.py at vault 183b966
+UNFOLDED_CL_VAULT = "183b9667cd6dc7b7ff6b4c6dd8f01ab8ca4c6a9e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2879,6 +2881,8 @@ FOLDED_CL_IDS = frozenset({
     "981",    # FOLDED_DONE - scripts with a non-ASCII output path set UTF-8 stdio first in main (F21, 9c06f151, addendum 1444)
     "958",    # FOLDED_DONE - every failing promotion node routed to an owner by a declared key and a kind; UNOWNED named nightly (F74, 96d55447, addendum 1449)
     "910",    # FOLDED_DONE - section 18's registration record populated as ruled, P1.1/P1.2 re-pointed with planted exercises (F243, 26f8b0b2 + 892a17c1 + b814ca36, addenda 1441 and 1446)
+    "969",    # FOLDED_DONE - a stale family fix register fails CLOSED wherever it is read (F199, 3db8d2f2, addendum 1434)
+    "972",    # FOLDED_DONE - the PIT replay's strict as-of leg, R-CL972-1 (a'), record-only (F199, b04827d8, addendum 1451)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

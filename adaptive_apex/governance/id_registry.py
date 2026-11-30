@@ -3283,6 +3283,11 @@ CL_DISPOSITION: dict = {
     # F74 (session A6, 2026-11-30, ledger addendum 1449; vault 4d16d5c7): every failing promotion node is routed to
     # an owner by a declared key and given a kind; HC.release.promotion names each UNOWNED red nightly. Build 96d55447
     "958": FOLDED_DONE,
+    # F199 (2026-11-30, A1): CL-969 a stale family fix register fails CLOSED wherever it is read (3db8d2f2;
+    # ledger addendum 1434; vault 0e3ee25d); CL-972 the PIT replay's strict as-of leg, built as R-CL972-1 (a′),
+    # record-only, as ruled in addendum 1445 (b04827d8; ledger addendum 1451; vault 183b9667)
+    "969": FOLDED_DONE,
+    "972": FOLDED_DONE,
 }
 
 
