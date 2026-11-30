@@ -113431,3 +113431,102 @@ RULINGS: none asked, none owed (the row needs no ruling).
 LEFTOVERS: CL-999's vault row and its door line (`adaptive_apex/health/benchmark.py` FAULT_CLASS) are uncommitted in the shared copies behind CL-994 to CL-998, so the row's Built and Status cells are not written here — `LIMIT — the row lands in the door's order, then its cells cite this addendum`
 
 FILES. `adaptive_apex/governance/ruling_record.py`, `tests/test_cl999_history_walk.py` (new), `research/R-CL999-history-walk.md` (new), `research/measure_cl999_history_walk.py` (new), `artifacts/cl999_history_walk/before_2026-11-30.json`, `artifacts/cl999_history_walk/after_2026-11-30.json`. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1449 — F74 / CL-958 BUILT at 96d55447: every failing promotion node is routed to an owner by a declared key and given a kind read from its own run, and HC.release.promotion names each UNOWNED red every night it holds; the census of 56 standing reds, and four unowned ones logged through the door as CL-995 to CL-998 (session A6, worktree wt-A6, 2026-11-30)
+
+Session A6, worktree wt-A6, 2026-11-30.
+- **Row:** CL-958, logged by live-review into F74 (A6). It needs no ruling, as logged.
+- **Inputs:** from the assistant, 2026-11-21 to 2026-11-29:
+  - the stable census over promotion seq 15, 16 and 17;
+  - the flicker set;
+  - the unowned timeouts;
+  - K2's 17 gates (`research/R-CL946-close-queue-backlog.md` step 3).
+- **Constraint:** no gate re-budget (addendum 984).
+- **Research note:** `research/R-CL958-promotion-reds-owners.md`.
+
+**The gap (R3).** A failed promotion records its failing nodes and, under §28.D, the changed modules each one reaches. It never names a row.
+- On seq 15 to 23 each node reached 42 to 137 changed modules, so §28.D's key could not pick one owner.
+- 56 nodes stood red in all of seq 15, 16 and 17, and 54 of them in every seq 18 to 23.
+- Each stood until a human read the log by hand: CL-855, CL-956, CL-957, and CL-958 itself.
+
+**Measured (derived from data).** Sources: `data/governance/promotion_acts.jsonl` seq 15 to 23, and `data/governance/gate_verdicts.jsonl` from 2026-11-21. Snapshot: evidence@df8b962c27e4 (taken 2026-11-30 at this addendum). Each unowned RED was re-run once in wt-A6 through `release_gates._default_runner`.
+
+The 56 by kind, read from each run's own words:
+
+| Kind | Count | Examples |
+|---|---|---|
+| a pre-registered step-4 result reading RED or NOT CONFIRMED | 12 | cl697_fold_refit, cl767, s13_neff, cl910 x2, cl917 x2 |
+| blob pins | 2 | |
+| refusals to run | 6 | the five cl697 baskets (CL-956), cl946_slot_trial |
+| timeouts | — | |
+| defect readings | — | |
+
+**The timeouts.**
+- 8 of K2's 17 were GREEN through 2026-11-19 and have timed out on every run since, including base-side runs of commits older than their last GREEN head.
+  - So the verdict moved while the code did not: load and store growth.
+  - The GREEN p90 across all gates went from about 470 s to 800 to 1,400 s from 11-20.
+- 9 of the 17 were never GREEN on the record.
+
+**Owned reds persist too:** 14 of 15 owned reds and 41 of 41 unowned ones were still red six nights later. An owner is necessary, not sufficient, so the build reports each owned red's age as well.
+
+**What was built (96d55447).**
+- `adaptive_apex/governance/red_routing.py` (new). For each failing node it reads:
+  - **OWNER**, by declared key only, in this order:
+    1. carried;
+    2. accepted;
+    3. an OPEN fault row whose `Where` or `Fault` cell names the node's exact path;
+    4. the gate's own OPEN row, from its file name or its docstring's first line;
+    5. UNOWNED.
+  - **KIND:** TIMEOUT, REFUSED, BLOB_PIN, CRASH or RED, fail-closed. RED includes a step-4 result, which words cannot tell apart from a defect.
+  - **AGE** in consecutive failed attempts.
+  - It also carries CL-770's Status reading, pinned equal to `tools/fold_clusters.py`'s by test.
+- `adaptive_apex/health/release_promotion.py`:
+  - `route_day` puts a `ROUTED (CL-958)` line in the receipt on a FAILED day, and one finding per UNOWNED red.
+  - `live_open_rows` reads the register on the live tree only.
+  - It changes no verdict.
+- `tests/test_cl958_red_routing.py` (new).
+- `research/R-CL958-promotion-reds-owners.md` and its read-only `research/measure_cl958_census.py` (new).
+
+**What the mechanism does that the check does not require.** The row named six reds. The mechanism:
+- routes every red, present and future, by declared key, never by prose;
+- names the UNOWNED out loud every night;
+- reports age, so an owned red that is not being worked is visible;
+- gives each red a kind, so a refusal, a blob pin or a timeout is not read as a code defect by the person who picks it up.
+
+**Proof.**
+- **Plants:** `tests/test_cl958_red_routing.py`, 28 collected, 28 passed.
+  - On HEAD 0e6cf665's bytes, exported by `git archive` with only the new module added, the three receipt nodes FAILED. Without the module, every node fails at import.
+  - The receipt plant caught a real defect in the first wiring: the routing line was bound to `audit`'s own `head`, and the receipt raised TypeError.
+  - The `.py.bak` plant caught the path matcher reading a longer file name as the path.
+- **Focused:** focused: 78 collected, 78 passed (`tools/suite_time.py focused`, test-select-4 direct).
+- **Read on seq 23** (ac8dccde, 76 new failures), with the live register: 25 owned, 51 UNOWNED.
+- **Where the strict key departs from the hand reading, and why:**
+  - `mc_cl245_weekly_cadence` is ACCEPTED (R-CL245-1). The hand census missed it, so the routing is right.
+  - CL-990's four budgeted gates read UNOWNED, because its `Where` cell names the gates in prose only.
+  - Four of CL-956's five baskets read UNOWNED, because that row names them by suffix.
+  - Both rows' owners cure this by naming the paths. The finding says how.
+
+**Door.** Four of the class-D reds with no owner were logged on 2026-11-30, each joined to its mechanism's cluster:
+- **CL-995** (K05, F35, A9): `mc_cl132_sitting_route`, *"8 of 8 plants RED; shipped reader MISROUTES"*.
+- **CL-996** (K05, F142, A3): `mc_cl577_rule_programme`. I1 checks 0 bars; I4 and I5 fail.
+- **CL-997** (K00:design, F03, A2): `mc_f03_data_gate`. It reads the live `data/loop_state/bg_passes.jsonl` relative to the repository and crashes in any export.
+- **CL-998** (K00:design, F239, A3): the `test_cl894` network-leak plant. It fails only in the sealed hermetic lane.
+
+The assistant lands their vault rows behind CL-994.
+
+**Not a new fault, and corrected the same day:** `mc_build_sandbox`'s RED is CL-616 RP-BUILD-1's own recorded state.
+- Commit 46bca5dc: *"the live .env and the Claude credentials are readable and egress is open ... until the OS act Hussain chooses closes them"*.
+- It waits on Hussain's OS act under F149.
+- I first called it unowned. The step skipped was R4 step 3: the provenance was not read before the claim. The note strikes it.
+
+**Two questions this build does not settle.** They go as asks, through the four steps:
+- **Q1:** should a pre-registered step-4 simulation, or a blob-pinned gate, stand as a release gate under 717? 14 of the 56 ride on it.
+- **Q2:** owners or budgets for the 9 never-GREEN default-budget timeouts.
+
+The 8 load-flipped timeouts are CL-946's (contention) and are not re-budgeted.
+
+RULINGS: none yet. Engineering, needs no ruling (as logged); no provisional. No gate budget was changed. Q1 and Q2 will be asked through the four steps before anything is built on them.
+
+LEFTOVERS: CL-995 (F35, A9), CL-996 (F142, A3), CL-997 (F03, A2), CL-998 (F239, A3), CL-990 (its Where cell to name its gates by path), CL-956 (its Where cell to name the four baskets by path).
+
+FILES. `adaptive_apex/governance/red_routing.py` (new); `adaptive_apex/health/release_promotion.py`; `tests/test_cl958_red_routing.py` (new); `research/R-CL958-promotion-reds-owners.md` (new); `research/measure_cl958_census.py` (new) (96d55447). `MILESTONE_LEDGER.md` (this addendum).
