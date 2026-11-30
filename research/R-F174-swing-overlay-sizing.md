@@ -365,3 +365,61 @@ strategy only on out-of-sample evidence. Yes or no.
 - On the planted no-edge timer, no overlay arm beats its exposure-matched holding on return or Sharpe beyond chance.
 - On the planted edge timer, the overlay's excess return is (1 - w_c) x the standalone's.
 - At 60 days G2's power is low (below 0.3). Our paper record is therefore too short to decide.
+
+## 4. Step 4 — pre-registration
+
+*2026-11-30, session A15.* This section is committed BEFORE the gate script `scripts/mc_f174_swing_overlay.py`
+exists. Every number the gate uses is set here with its basis (R1). Each criterion says what a miss means.
+
+**What the gate tests.** Two claims from step 3, on simulated worlds where the truth is planted:
+- (a) an overlay adds no excess over an exposure-matched holding unless the timer has an edge;
+- (b) the G2 reading (capture spread with a circular-shift null) holds its type I error, and has the power O4's
+  re-ask condition relies on.
+
+**What it does not test:** whether any live strategy has an edge.
+
+### 4.1 The simulated world (one instrument, daily)
+
+| Figure | Value | Basis |
+|---|---|---|
+| Regime | two-state Markov, bull and bear, P(stay) 0.975, so a mean spell of 40 days; starts at the stationary 50/50 | chosen a priori: swing strategies of weeks to months (R-CL473 swing horizon); symmetric so that the drift is zero |
+| Daily return | N(mu_state, 0.02); mu_bull +0.002, mu_bear -0.002 | chosen a priori: 0.02 daily is about 32% a year, inside the range of our paper instruments (FX lower, single equities higher; not measured per instrument here) |
+| No-edge timer (plant) | exposure follows its own two-state Markov chain, independent of the regime: time in market 0.45, mean holding spell 10 days | time in market derived from data: 0.4536 measured in step 1 (1.5); the spell is chosen a priori |
+| Edge timer | held = (regime is bull) XOR noise, where noise is a Markov chain with stationary P(1) = 0.30 and a mean spell of 10 days, independent of the regime. Accuracy 0.70 | chosen a priori: a modest, persistent skill; p1 + p2 = 1.4 by construction |
+| Causality | exposure at day d earns the return from d to d+1 | the alignment of `forward_exposure.bar_path` |
+| Cost | 10 bps per side, charged on every change of exposure, scaled by the size of the change; the core pays one entry | chosen a priori, near the registry's liquid-equity figures; the same for every arm |
+| Arms | standalone (w_c = 0), overlay w_c in {0.25, 0.5, 0.75}, hold (w_c = 1) | step 3's O2 grid |
+| Windows | T = 60, 250 and 750 trading days | 60 is our paper record's length (45-67 days, 1.5); 250 and 750 are one and three years, a priori |
+| Worlds per condition | 400 | chosen a priori: the Monte-Carlo standard error on a 0.05 rate is 0.011 |
+| G2 null | 199 circular shifts of the exposure series against the returns, each shift at least 20 days; one-sided (spread greater than the null), alpha 0.05 | chosen a priori: the shift keeps the timer's own persistence and time in market (3.3) |
+| Seeds | fixed 6951 and 69512; fresh 202611301, run once after both fixed seeds pass | chosen a priori |
+
+**The statistics, per world, arm and window:**
+- **G2 spread:** sum of the arm's return on up days over the instrument's sum on up days, minus the same ratio on
+  down days.
+- **Excess:** the mean daily (r_arm − ē_arm × r_instrument), where ē_arm is the arm's mean exposure in the window.
+- **Sharpe:** annualised on 252 days.
+
+### 4.2 The criteria (every fixed seed must meet every one)
+
+| # | Criterion | Threshold | What a miss means |
+|---|---|---|---|
+| C1 (identity) | Every world: the overlay's daily return, before costs, minus (w_c × r_instrument + (1 − w_c) × r_standalone, before costs) | max abs at most 1e-12 | the gate's arithmetic is wrong: unsound |
+| C2 (plant RED: no edge, no overlay benefit) | No-edge timer, T = 750, overlay w_c = 0.5: the share of worlds whose excess after costs is above 0 | at most 0.55 | an overlay makes excess without an edge: step 3's reason falls and the recommendation is withdrawn |
+| C3 (G2 type I) | No-edge timer, standalone: the G2 rejection rate at alpha 0.05, at T = 60 and at T = 750 | at most 0.072 at each (0.05 + 2 SE) | G2's null is unsound: O3 as designed is withdrawn |
+| C4 (GREEN: G2 power) | Edge timer, standalone, T = 750: the G2 rejection rate | at least 0.80 | G2 cannot show a real edge in three years: O4's re-ask condition cannot be met, and the recommendation is withdrawn |
+| C5 (GREEN: overlay excess) | Edge timer, T = 750: the mean over worlds of the overlay's excess after costs at w_c = 0.5, divided by the standalone's | between 0.40 and 0.60 | the overlay's excess is not about (1 − w_c) of the standalone's: step 1's identity does not carry through costs as claimed |
+
+**Reported, and read for nothing:**
+- G2's power at T = 60 and T = 250. The prediction is below 0.3 at 60.
+- The share of worlds where the 50% overlay's Sharpe beats both of its parts, for each timer at each T.
+- Every arm's mean excess and Sharpe.
+
+**If any criterion misses on a fixed seed, the recommendation is withdrawn** and the results say which criterion
+and why. Nothing here is changed after the gate runs (R3). If a criterion looks wrong, that goes in a new note.
+
+**Limits declared now:**
+- Gaussian returns: no fat tails or jumps.
+- A single instrument: no ERC book or gap budget.
+- The edge is planted as regime accuracy, not as a rule run on prices.
+- Excess is measured in sample, against the window's own mean exposure.
