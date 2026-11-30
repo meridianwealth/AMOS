@@ -91,3 +91,73 @@ E3's p is +0.040.
   - A reading across many strategies needs the family control the estate already has, the BHY of
     `batch_control.py` and `look_ledger.py`. That is a step-3 question.
 - **Small N:** 26 to 67 days. The power at these lengths is the gate's to measure, and step 3 must not assume it.
+
+## 2. Step 2 — sources fetched and quoted from full text
+
+*2026-11-30, session A15.* Each source is marked with how it was read: fetched this run, or carried from our own
+store. A source read only as an abstract or a snippet is listed at the end, and each line says NOT USED.
+
+### 2.1 Sullivan, Timmermann & White, "Data-Snooping, Technical Trading Rule Performance, and the Bootstrap" — grade A (J. Finance 54, 1999), DISSENT
+
+Read: the LSE discussion paper dp303 (October 1998, "Journal of Finance, Forthcoming"),
+https://researchonline.lse.ac.uk/id/eprint/119144/1/dp303.pdf. Fetched this run, with the PDF text extracted locally
+(pypdf).
+
+> "They go on to evaluate their results by fitting several models to the raw data and resampling the residuals to create numerous bootstrap samples." (p.1, on Brock, Lakonishok & LeBaron 1992)
+
+> "If enough trading rules are considered over time, some rules are bound by pure luck, even in a very large sample, to produce superior performance even if they do not genuinely possess predictive power over asset returns." (p.2)
+
+> "the probability that the best-performing trading rule did not outperform the benchmark during this period is nearly 12 percent, suggesting that, at conventional levels of significance, there is scant evidence that technical trading rules were of any economic value during the period 1987–1996." (p.3)
+
+**Bearing:**
+- **For E3's form.** BLL's model-based null, which fits a model and resamples it, is the precedent for E3's
+  fitted-timer null, and STW accept it as a way to test one rule.
+- **The dissent.** One rule's p is not the reading across many. Across our paper strategies a per-strategy p must go
+  through the family control. One strategy at p < 0.05 out of 11 (1.4) is what STW call luck.
+- **Scope:** the DJIA, daily, 100 years, rules against a benchmark. It does not cover single instruments at 60 days.
+
+### 2.2 Lazarus, Lewis, Stock & Watson (2018), "HAR Inference: Recommendations for Practice", JBES 36(4) — grade A
+
+Read: NOT fetched this run. The UCL PDF could not be read as text and Harvard refused the fetch (HTTP 403). The
+quotes are carried from our own store, `research/R-CL22-76-screen-core.md` lines 85-124, where they were *"Read from
+source (PDF text extracted locally)"* by an earlier session.
+
+> "If Newey-West tests are used, we recommend the truncation parameter rule S = 1.3T^(1/2) and (nonstandard) fixed-b critical values."
+
+> "In the 23 regressions with empirical errors and the unrestricted NW estimator using the textbook rule, the 95th percentile of size distortions ranges from 0.04 to 0.14, with a mean of 0.077."
+
+> "The textbook rule represents an extreme case of low power loss but high size distortion." (the contrary case, in the same paper)
+
+**Bearing:**
+- E1, the textbook rule, is expected to over-reject. E2 uses LLSW's bandwidth without their fixed-b critical values,
+  so its size is unknown.
+- Neither has a published size figure at T = 60. The gate has to measure them.
+
+### 2.3 Belotti, Casini, Catania, Grassi & Perron (2021), arXiv:2103.00060 — not graded A or B (a preprint, peer review not established, sells nothing)
+
+Read: https://arxiv.org/html/2103.00060v1, HTML full text, fetched this run.
+
+> "test statistics normalized by classical HAC estimators may exhibit size distortions and substantial power losses" (§1)
+
+**Bearing:** it agrees in direction with 2.2. It gives Newey-West's empirical size above nominal at T = 200 and 400 on
+AR(1) errors. The figure came from the fetcher's transcription of a table, so it is NOT USED as a number. Nothing in it
+covers T below 200.
+
+### 2.4 NOT USED (each line, abstract or snippet only, or not reached)
+
+- Brock, Lakonishok & LeBaron (1992), J. Finance 47(5): search snippets only; 2.1 carries its method second-hand. NOT USED.
+- Newey & West (1987), Andrews (1991) and Kiefer, Vogelsang & Bunzel (2000): abstract or catalogue only. NOT USED.
+- White (2000), "A Reality Check for Data Snooping": not fetched this run. NOT USED.
+- Casini, arXiv:2111.14590 (fixed-b "can be conservative"): abstract only. NOT USED.
+- FEDS 1997-06, random-timing bootstrap: the PDF could not be read as text. NOT USED.
+- Metcalfe, arXiv:1712.05031: fetched, but it does not test against exposure-matched random timers. NOT USED.
+- Alpha Architect (2019), Hambuckers & Heuchenne (2016), Park & Irwin (2004): snippets only. NOT USED.
+- 2.3's table figures (Newey-West size 0.101 and 0.086): transcribed, not checked. NOT USED.
+
+### 2.5 What step 2 changes
+
+- **No source gives the size of any of E1, E2 or E3 at T = 45-67.** Only the gate can.
+- **E3's form has a precedent:** BLL's model-based bootstrap, as described in 2.1.
+- **The family view is required.** Across strategies, a per-strategy p is read through the family control, never
+  alone (2.1). Step 3 must name where that control lives.
+- **E1 is expected to over-reject at small T** (2.2, and 2.3 in direction).
