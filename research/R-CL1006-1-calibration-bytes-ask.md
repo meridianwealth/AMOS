@@ -206,3 +206,49 @@ before the newest bar. Then one event happens:
 **Seeds:** fixed 1006 and 20261130, plus one fresh seed recorded at run. **Worlds:** 200 per cell, a priori.
 **Materiality:** the gate decides only whether the recommended mechanism separates the three events. It does not
 decide any cost figure.
+
+## 6. Step 4 results (2026-11-30; these answer the pre-registration committed at 02f57467, gate alone at 9d749fe0)
+
+**Simulation leg:** scripts/mc_cl1006_calibration_bytes.py
+
+Runs, with their outputs copied to `research/cl1006_1/`:
+- Fixed seeds 1006 and 20261130: **RED, 4 of 6 invariants hold**, sha1 de51494bfb9a.
+- Fresh seed 631706937, run with the fixed seeds: RED, 4 of 6, sha1 a1d1d742aa54.
+- Each plant reads RED.
+
+| Invariant (as pre-registered) | Result |
+|---|---|
+| I1 CS reads STATE on every revision | **holds**: 1.0 at q 0.02, 0.10 and 0.30 (3,600 worlds) |
+| I2 CS reads FAIL on every rule move | **FAILS**: 0.9733. 2.67% of the 30-day window shifts reproduce the registered figure within 0.01 bps (D reads the same) |
+| I3 CS reads PASS on every append | **holds**: 1.0 (1,200 worlds) |
+| I4 the ±20% band passes a rule move | **holds**: the band passes 100% of rule moves AND 100% of revisions |
+| I5 strict compare cannot tell R from M | **holds**: D reads {PASS, FAIL} on both, failing 94-99% of each |
+| I6 a q = 0.10 revision moves the figure by at least 5% (median) | **FAILS**: median 0.66%, p95 2.2% (1,200 worlds; 1,800 with the fresh seed) |
+
+Plants: **no-pin** RED (I1 fails: revisions read FAIL); **year-block-pin** RED (I3 fails: appends read STATE);
+**tolerance** RED. Tolerance's own target, I2, already fails unplanted, so this plant is not separable on I2: under
+it CS passes 100% of rule moves, against 2.67% unplanted, which is the plant's effect.
+
+**The verdict, by the pre-registered rule: RED.** The rule is not changed after the fact. What each failure
+shows, NAMED:
+1. **I2's 100% was too strict, and the miss is a property of any output check.** A rule move that leaves the
+   figure within 0.01 bps cannot be seen from the figure. CS still separates the two events it is for:
+   revisions read STATE on 100% of worlds, against the strict check's FAIL on 94-99%.
+2. **I6 is the substantive finding.** Re-drawing trade sides inside the window, even 30% of them, moves Roll's
+   figure by about 1%. The observed move of 15.4% (ATEYY, 56.00 to 47.36) is far outside that, so the vendor's
+   November change was structural, not a resampling of the same market. The sidecar's `cut` (clock-v1) and
+   `native_interval` (5m) name a construction step that a structural re-cut would touch. This strengthens
+   (F), a direct measurement of the quoted spread, against any figure derived from vendor bars, and it is
+   **why the recommendation does not change.**
+
+**Agreement:** the code (I5's figures on today's bytes; same-commit discordance c1991be5), the record (registry
+v1 and the 10-17 record) and the research (a vintage's figure is its own fact; Roll's estimator is biased and
+frequency-dependent) agree that the registered figures cannot be re-proved from today's bytes and that the next
+move should be dated. The simulation agrees that a digest pin separates a revision from a rule move (I1, I3), and
+that a band hides both (I4). **They disagree in two places:** the gate is RED on its own pre-registered I2 and I6,
+and I6 says the move was not noise. So the honest reading is that the recommendation's mechanism (C+S) is sound
+for what it claims, while the fragility of Roll on vendor bars is larger than a tolerance or a restatement could
+fix. That points to (F).
+
+RULINGS: R-CL1006-1 to Hussain via amos-assistant: (1) K, keep v1; (2) F, authorise one regular-session quote day
+per name; (3) C+S, built in its own act; plus the AIQUY 14.91 versus FLOOR_OR_CONSTANT question.

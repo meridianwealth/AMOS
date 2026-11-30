@@ -1,0 +1,9 @@
+  FAIL I1_CS_state_on_every_revision
+  FAIL I2_CS_fail_on_every_rule_move
+  OK   I3_CS_pass_on_every_append
+  OK   I4_band_passes_a_rule_move
+  OK   I5_strict_cannot_tell_R_from_M
+  FAIL I6_revision_moves_figure_by_observed_order
+  I6 relative move at q=0.10: {'median': 0.0066, 'p95': 0.022, 'n': 1200}
+PLANT no-pin: RED (plant seen) ['I1_CS_state_on_every_revision', 'I2_CS_fail_on_every_rule_move', 'I6_revision_moves_figure_by_observed_order']
+rc 1
