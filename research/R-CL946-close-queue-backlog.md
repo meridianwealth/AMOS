@@ -1468,6 +1468,91 @@ cluster." Then a hybrid, "e.g. a weekly G with per-cluster R/B/T". Research only
 - How a bisection over gates would label reds. No gate bisection has ever run here, so its UNKNOWN rate is not on
   the record. The test causes' 44% is the nearest reading, and it is a reading of a different kind.
 
+## 26. Step 2 (cycle 4) — graded sources on periodic batch verification, culprit finding and its noise
+
+**Four-step: step 2 of 4 (cycle 4).**
+- **How the sources were found and read:** by a research leg on 2026-11-30. Every quote below was then checked
+  verbatim against the page text by a second, separate fetch: 14 of 15 FOUND.
+- **The one miss:** the FACF sentence reads "... than all versions of Bisect (Figure 2)." It is quoted below with
+  its figure reference, as the page has it.
+- **Not used (no full text read):**
+  - Najafi, Rigby and Shang, ESEC/FSE 2019 (the PDF did not render).
+  - Beheshtian, Bavand and Rigby, TSE 2021 (no open copy).
+  - Memon et al. 2017 (it was read in cycle 1, section 3, and is not re-quoted here).
+  - Dorfman 1943 (read only through Wikipedia, grade C, not leaned on).
+- **The second-hand figure:** a search snippet attributes a flakiness claim to Najafi et al. It was not read and is
+  not used.
+
+| Grade | Source | Used for |
+|---|---|---|
+| A, single site per dataset (a replay of historical results, not live runs) | Fallahzadeh, Bavand, Rigby, "Accelerating Continuous Integration with Parallel Batch Testing", ESEC/FSE 2023, ar5iv.labs.arxiv.org/html/2308.13129 | batching's saving, and its limit at a high failure rate |
+| A, single site | Henderson et al., "Flake Aware Culprit Finding", ICST 2023 Industry (Google), hackthology.com/flake-aware-culprit-finding.html | culprit finding over periodic postsubmit ranges, and flaky ranges |
+| A, single site | Henderson et al., "SafeRevert", ICST 2024 Industry (Google), hackthology.com/saferevert-when-can-breaking-changes-be-automatically-reverted.html | per-change culprit accuracy in production; the retest cost of a failed batch |
+| B (the Zuul project documenting its own gate; the OpenInfra Foundation promotes Zuul) | Zuul, "Project Gating" documentation, zuul-ci.org/docs/zuul/latest/gating.html | the contrary case: frequent failures |
+| C | Wikipedia, "Group testing" (Dorfman 1943, Ungar 1960, second-hand) | not leaned on: the classic pooling threshold, as orientation only |
+
+**At each break, with the quotes:**
+
+- **Batching pays, at low failure rates.** Fallahzadeh et al.: batching "provides a constant execution reduction of up
+  to 75%". That figure is for Chrome, where "The rate of failures for the builds in this project is about 8.5%."
+  - The paper names its own limit: "the reduction is limited by the number of failing tests because a failure
+    requires additional executions"; and, under threats to validity, "the higher the failure rate is, the higher the
+    cost of culprit finding would become".
+  - It carries the one threshold found, from the TSE paper (not read here): "when fewer than 40% of builds fail,
+    batching and bisection effectively reduce overall feedback time".
+  - **Scope:** flakiness is not modelled. "Therefore, we only batch tests that Ericsson guarantees are independent."
+  - **Reconciled with section 25:** our failure rate depends on what is counted.
+    - Counted as non-GREEN gates, it is about 25% (130 of 524), all standing reds.
+    - Counted as changes that break something new, it is small: 1 to 13 new non-GREEN a night over 1 to 650
+      commits.
+    - Counted as clusters, an OWN red appeared in 9 of the 153 runs that finished from 11-09 (about 6%).
+    - **The rate that governs bisection's cost is the second.** The first is the standing set, which a base reading
+      removes, and the third is under the 40% threshold. On those two readings, batching is inside the region where
+      the source found it pays.
+- **Periodic postsubmit is what Google runs, and its noise is ours.** Henderson et al. (FACF): "This means that TAP
+  does not run every test at every version." "At Google, we consider all tests to be at least slightly flaky".
+  - On real search ranges: "we actually see approximately twice as many flaky ranges as non-flaky ones". "All versions
+    of FACF were more accurate overall than all versions of Bisect (Figure 2)."
+  - **Reconciled:** section 25 (a) found a median of 4 same-bytes flips a night against 1 to 13 new non-GREEN on
+    changed nights. A ratio near Google's is plausible here, but it is not measured.
+  - red_cause already carries FACF's two guards (its docstring: "the head is probed first", "the located pair is
+    re-run once"). A gate bisection would need the same two.
+- **Culprit accuracy in production, and the retest cost of a failed batch.** SafeRevert: per-change culprit accuracy
+  "is only 77.37% in the last 28 day window as of this writing" (against a configured 99.99%).
+  - When a batch is rejected, "the remaining changes in the batch must be retested (at least doubling the total
+    testing time)".
+  - Batches grow: "the number of changes per batch will continue to grow".
+  - **Reconciled:** this is section 25 (b) from the other side. A wrong or missing culprit either holds the innocent
+    or passes the guilty.
+  - Hussain's form does not retest the batch. It lists the clusters and troubleshoots the reds, so the doubling does
+    not apply as such. The cost moves into the held list instead.
+- **The contrary source.** Zuul: "In the worst case, changes are tested one at a time", and "If this happens
+  frequently, then Zuul can end up using increasingly large amounts of test resources for little gain". "Each time a
+  change fails, the window is halved."
+  - **Scope:** Zuul gates speculatively in series before merge. Periodic batching after merge, which is our
+    promotion, is not what Zuul describes.
+  - The lesson that transfers is adaptive width: **a narrower batch when failures are frequent.** That is the case for
+    W2's night over W1's week.
+- **Width, in the sources' terms.** Fallahzadeh et al. studied batch sizes of 2, 4 and dynamic. Henderson's FACF
+  searched single test ranges. None measured a week-wide batch of 100 to 1,600 commits, or gates of minutes to hours.
+  **That is our case, so the sources shape the design and do not decide it** (grade E: worth pre-registering).
+
+**Reconciliation of the three legs** (cycle 4).
+- **Code:** the promotion already runs a full G at one commit nightly, and red_cause already bisects tests with
+  FACF's guards. But gates are attributed only by CL-441's linear pairs. A head non-GREEN is never read from the
+  record.
+- **Rulings:** 990 (pairs per fold commit), 1113 (same-day GREEN), 1116 (every gate), 1079 (the promotion as the
+  full proof), 773 / CL-572 (the owner's submit is the close).
+- **Research:** periodic batching with bisection pays at a low new-failure rate, degrades with width and failure
+  rate, and must be flake-aware.
+- **Where they disagree, and why:**
+  - **An unbuilt intent:** the promotion's nightly record is the batch the literature describes, but closes do not
+    read it. They pin their own heads and re-run.
+  - **A rule older than the batch:** 990's linear pairs are affordable at one cluster's width (a handful of commits)
+    and not at a night's or a week's (section 25: 1,748 gate-hours at a week's width).
+- **Not decided here.** Whether a nightly or weekly width, with bisection, holds few enough innocent clusters is not
+  in the record or in the sources. It is the question for the gate (step 4).
+
 ## Sources
 
 | Grade | Source | Used for |
@@ -1487,6 +1572,7 @@ cluster." Then a hybrid, "e.g. a weekly G with per-cluster R/B/T". Research only
 | A | the five peer-reviewed sources graded in section 20 (cycle 3, Step 2); B the Bazel specifications; E one preprint | section 20 |
 | D | `scripts/mc_cl946_attribution_reuse.py` (gate 17ee3851), one scored run 2026-11-29 over `gate_verdicts.jsonl` sha256 706314de71016ad4 | section 24 |
 | D | `research/measure_cl946_weekly_close.py`, run 2026-11-30 ~14:52Z over `close_queue.jsonl`, `gate_verdicts.jsonl`, `promotion_acts.jsonl` and `git log --first-parent` of the live line; same-commit night flips read with its `gate_side` | section 25 |
+| A | the three peer-reviewed sources graded in section 26 (cycle 4, Step 2); B the Zuul documentation; C one encyclopedia entry | section 26 |
 
 **Simulation leg:** scripts/mc_cl946_verdict_first.py; scripts/mc_cl946_slot_trial.py; scripts/mc_cl946_attribution_reuse.py
 
