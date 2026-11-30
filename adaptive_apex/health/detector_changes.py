@@ -1349,6 +1349,32 @@ CHANGES: Tuple[Registered, ...] = (
         prospective_by_hand=(False, "no unseen instance yet - shadow until a "
                                     "registration or judge change produces one"),
         can_shadow=True),
+    Registered(
+        _c("F243", "protocol P1.2 ex-post foundation, planted",
+           "CL-910: protocol item P1.2 (AHM 2019, 'Beware an Ex Post Economic "
+           "Foundation') named no exercise; R-CL99-4 4c (RULED, ledger "
+           "10592b6b) asks that a family ruled after its first trial be "
+           "planted and seen marked",
+           "HC.plants.ex_post: does the shipped registration row mark a family "
+           "ruled after its first trial (and one never ruled) as not recorded "
+           "first, and does the newest live row carry its family's mark"),
+        ("HC.plants.ex_post",), (), 0,
+        (True, "on the live store of 2026-11-30 the newest registration row "
+               "is version 1 and carries no ex-post mark (the standing loops "
+               "run a release before 26f8b0b2) - read AMBER"),
+        (True, "tests/test_cl910_registration_exercise.py: a version-2 row "
+               "carrying its family's mark reads GREEN; a family ruled after "
+               "the table reads CANNOT_BE_DATED and is counted, never AMBER"),
+        (True, "one receipt a night, in shadow until adopted; misread plants "
+               "file ERROR, never a reading of the estate"),
+        adjacent_by_hand=(True, "the RECORDED_AFTER, never-ruled and "
+                                "ruled-after-the-table plants and the "
+                                "RECORDED_FIRST twin, all through the shipped "
+                                "build"),
+        prospective_by_hand=(False, "no unseen instance yet - shadow until a "
+                                    "family is ruled after its trial on the "
+                                    "live store"),
+        can_shadow=True),
 )
 
 

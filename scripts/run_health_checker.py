@@ -149,6 +149,8 @@ def run_weekly_heavy(run_on: str, receipts: list, ladder) -> None:
         _rx_shadow = []
         if "HC.plants.ex_ante" in in_shadow:
             _rx_shadow.append("HC.plants.ex_ante")
+        if "HC.plants.ex_post" in in_shadow:
+            _rx_shadow.append("HC.plants.ex_post")
         receipts.extend(_rx.receipts(run_on, ".", shadow=tuple(_rx_shadow)))
     except Exception as exc:                                 # noqa: BLE001
         receipts.append(CheckReceipt(

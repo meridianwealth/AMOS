@@ -175,3 +175,71 @@ def test_the_question_is_registered_with_the_detector_gate():
 def test_the_nightly_asks_it():
     src = (REPO / "scripts" / "run_health_checker.py").read_text(encoding="utf-8")
     assert "registration_exercise" in src and '"HC.plants.ex_ante" in in_shadow' in src
+
+
+# -- P1.2: the ex-post mark (act (c)'s second commit) -------------------------------
+
+def test_p12_names_the_record_the_mark_and_its_planted_exercise():
+    p12 = _items()["P1.2"]
+    assert p12["exercise"] and p12["exercise"]["receipt"] == rx.QID_EX_POST
+    assert "adaptive_apex/research/family_mechanism.py" in p12["modules"]
+    assert "adaptive_apex/research/registration_record.py" in p12["modules"]
+    for m in p12["modules"]:
+        assert (REPO / m).exists(), m
+
+
+def test_a_family_ruled_after_its_first_trial_is_marked_through_the_shipped_build():
+    from adaptive_apex.research import family_mechanism as fm
+    got = rx.ex_post_plants()
+    marks = {w for _n, w, _r, _wf, _rf in got}
+    assert fm.RECORDED_AFTER in marks and fm.RECORDED_FIRST in marks
+    for name, want, read, want_first, read_first in got:
+        assert (read, read_first) == (want, want_first), name
+    assert sum(1 for _n, _w, _r, wf, _rf in got if wf) == 1
+
+
+def _v2(family):
+    from adaptive_apex.research import registration_record as rr
+    return rr.build(trial_id="B2", registered_on="2026-11-30", pool_date="2026-11-30",
+                    family=family, instrument_bar_size="X 1d", planned_holdout_bars=504,
+                    bars_per_year=252, pool_trials_before=3)
+
+
+def test_ex_post_receipt_green_on_a_row_carrying_its_mark(tmp_path):
+    root = _estate(tmp_path, rx._PLANT_DISCARDS, [_v2("lead_lag")])
+    r = rx.ex_post_receipt(RUN_ON, str(root))
+    assert r.question_id == rx.QID_EX_POST and r.outcome == "GREEN", r.detail
+    assert "RECORDED_AFTER" in r.detail
+
+
+def test_ex_post_receipt_amber_on_a_row_with_no_mark_and_capped_in_shadow(tmp_path):
+    root = _estate(tmp_path, rx._PLANT_DISCARDS, [{"trial_id": "B0", "family": "trend", "version": 1}])
+    r = rx.ex_post_receipt(RUN_ON, str(root))
+    assert r.outcome == "AMBER" and "carries no ex-post mark" in r.detail
+    s = rx.ex_post_receipt(RUN_ON, str(root), shadow=True)
+    assert s.outcome == "SKIPPED" and s.detail.startswith("SHADOW")
+
+
+def test_ex_post_receipt_amber_on_a_row_read_as_first_against_its_family(tmp_path):
+    row = _v2("lead_lag")
+    row["ex_post_mark"] = {**row["ex_post_mark"], "mark": "RECORDED_FIRST",
+                           "read_as_recorded_first": True}
+    root = _estate(tmp_path, rx._PLANT_DISCARDS, [row])
+    r = rx.ex_post_receipt(RUN_ON, str(root))
+    assert r.outcome == "AMBER" and "where its family reads RECORDED_AFTER" in r.detail
+
+
+def test_ex_post_misread_plants_read_nothing_about_the_estate(tmp_path, monkeypatch):
+    root = _estate(tmp_path, rx._PLANT_DISCARDS, [_v2("lead_lag")])
+    monkeypatch.setattr(rx, "_mark_of", lambda fam: {"mark": "RECORDED_FIRST",
+                                                     "read_as_recorded_first": True})
+    r = rx.ex_post_receipt(RUN_ON, str(root))
+    assert r.outcome == "ERROR" and "MISREAD" in r.detail
+
+
+def test_ex_post_question_is_registered_and_asked():
+    from adaptive_apex.health import detector_changes as dc
+    assert rx.QID_EX_POST in {q for reg in dc.CHANGES for q in reg.questions}
+    src = (REPO / "scripts" / "run_health_checker.py").read_text(encoding="utf-8")
+    assert '"HC.plants.ex_post" in in_shadow' in src
+    assert [r.question_id for r in rx.receipts(RUN_ON, str(REPO))] == [rx.QID_EX_ANTE, rx.QID_EX_POST]

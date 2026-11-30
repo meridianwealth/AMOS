@@ -148,10 +148,29 @@ items:
       family on the record, and a mechanism added after a pass is marked as
       such rather than read as the foundation.
     modules:
+      - adaptive_apex/research/registration_record.py
+      - adaptive_apex/research/family_mechanism.py
       - adaptive_apex/governance/hypothesis_registry.py
       - adaptive_apex/research/trial_registry.py
-    exercise: null
+    exercise:
+      receipt: HC.plants.ex_post
+      passed_when: [GREEN]
+      reads: >-
+        adaptive_apex/health/registration_exercise.py runs the shipped
+        registration_record.build over a family the dated table measured as
+        ruled after its first trial (the RED plant the ruling names), a
+        family never ruled and one ruled after the table (both must read
+        CANNOT_BE_DATED, never recorded first), and a family ruled first (the
+        GREEN twin); then asks whether the newest live row carries its
+        family's mark. A version-1 row carries none, so this reads AMBER
+        (SKIPPED in shadow) until the standing loops run 26f8b0b2 or later.
     faults: [CL-34]
+    note: >-
+      (Dated note, 2026-11-30, F243 / CL-910 act (c), R-CL99-4 4c RULED,
+      ledger note 10592b6b: re-pointed at the registration record and
+      family_mechanism.ex_post_mark (R-CL99-2, built 26f8b0b2), with the
+      planted exercise HC.plants.ex_post; was "exercise: null". All four
+      modules read REACHED on the 2026-11-30 census.)
 
   # ---- 2  Multiple Testing and Statistical Methods ---------------------------
   - id: P2.1

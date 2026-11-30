@@ -288,6 +288,117 @@ def ex_ante_receipt(run_on: str, repo_root: str = ".", shadow: bool = False) -> 
     return _receipt(run_on, QID_EX_ANTE, outcome, note, detail)
 
 
+# -- P1.2: a family ruled after its first trial is marked ----------------------
+#
+# HC.plants.ex_post (added in act (c)'s second commit, same ruling). The mark is
+# `family_mechanism.ex_post_mark`, carried on every version-2 row by the shipped
+# `registration_record.build`. The past was marked ONCE from the record (R-CL99-2
+# 2e, `DATING_TABLE`), so the plants are the table's own families, run through
+# the shipped build: a family the table measured as ruled AFTER its first trial
+# (the RED plant the ruling names), a family never ruled and one ruled after the
+# table was measured (both must read CANNOT_BE_DATED, never recorded first), and
+# a family ruled first (the GREEN twin). On the estate: the newest live row must
+# carry the mark its family reads today. A family ruled after the table reads
+# CANNOT_BE_DATED until the table is re-measured: the ruled reading (not ex ante,
+# refuses nothing), counted in the receipt, never an AMBER.
+
+QID_EX_POST = "HC.plants.ex_post"
+PLANT_UNRULED = "plant_family_never_ruled"
+
+
+def _mark_of(family: str) -> dict:
+    from adaptive_apex.research import registration_record as rr
+    row = rr.build(trial_id="PLANT-EXPOST", registered_on="2026-01-02",
+                   pool_date="2026-01-02", family=family,
+                   instrument_bar_size="PLANT 1d", planned_holdout_bars=504,
+                   bars_per_year=252, pool_trials_before=0)
+    return row.get("ex_post_mark") or {}
+
+
+def ex_post_plants() -> List[Tuple[str, str, str, bool, bool]]:
+    """(plant, expected mark, read mark, expected first, read first)."""
+    from adaptive_apex.research import family_mechanism as fm
+    table = fm.DATING_TABLE
+    after = sorted(k for k, (m, _w) in table.items() if m == fm.RECORDED_AFTER)
+    first = sorted(k for k, (m, _w) in table.items() if m == fm.RECORDED_FIRST)
+    late = sorted(k for k in fm.RULED_ON if k not in table)
+    cases = []
+    if after:
+        cases.append((f"ruled after its first trial: {after[0]} (RED plant)",
+                      after[0], fm.RECORDED_AFTER, False))
+    cases.append((f"never ruled: {PLANT_UNRULED} (RED plant)",
+                  PLANT_UNRULED, fm.CANNOT_BE_DATED, False))
+    if late:
+        cases.append((f"ruled after the table was measured: {late[0]} (RED plant)",
+                      late[0], fm.CANNOT_BE_DATED, False))
+    if first:
+        cases.append((f"ruled first: {first[0]} (GREEN twin)",
+                      first[0], fm.RECORDED_FIRST, True))
+    out = []
+    for name, fam, want, want_first in cases:
+        m = _mark_of(fam)
+        out.append((name, want, str(m.get("mark")), want_first,
+                    m.get("read_as_recorded_first") is True))
+    return out
+
+
+def ex_post_receipt(run_on: str, repo_root: str = ".", shadow: bool = False) -> CheckReceipt:
+    """P1.2's exercise; `shadow` as in `ex_ante_receipt`."""
+    from adaptive_apex.research import family_mechanism as fm
+    plants = ex_post_plants()
+    note = (f"plants: {len(plants)} families through registration_record.build; "
+            f"estate {REG_STORE}; dated table of {fm.DATING_TABLE_MEASURED_ON}")
+    kinds = {w for _n, w, _r, _wf, _rf in plants}
+    misses = [f"{n} read {r} (first={rf}), planted {w} (first={wf})"
+              for n, w, r, wf, rf in plants if r != w or rf != wf]
+    if fm.RECORDED_AFTER not in kinds:
+        misses.append("the dated table holds no family ruled after its first "
+                      "trial, so the plant the ruling names cannot be run")
+    if misses:
+        return _receipt(run_on, QID_EX_POST, "ERROR", note,
+                        "THE EXERCISE'S OWN PLANTS MISREAD — read nothing about the "
+                        "estate from it: " + "; ".join(misses))
+    late = sorted(k for k in fm.RULED_ON if k not in fm.DATING_TABLE)
+    counts = {}
+    for _k, (m, _w) in fm.DATING_TABLE.items():
+        counts[m] = counts.get(m, 0) + 1
+    tail = (f"plants read right ({len(plants)}); table {counts.get(fm.RECORDED_FIRST, 0)} "
+            f"first / {counts.get(fm.RECORDED_AFTER, 0)} after / "
+            f"{counts.get(fm.CANNOT_BE_DATED, 0)} cannot be dated; "
+            + (f"{len(late)} family(ies) ruled after the table read CANNOT_BE_DATED "
+               f"until it is re-measured ({', '.join(late)})" if late
+               else "every ruled family is in the table"))
+    row = newest_registration(repo_root)
+    if row is None:
+        outcome, detail = "SKIPPED", "UNMEASURED — no registration row on the store || " + tail
+    else:
+        fam = str(row.get("family"))
+        carried = row.get("ex_post_mark")
+        today = fm.ex_post_mark(fam)
+        if not isinstance(carried, dict) or not carried.get("mark"):
+            outcome = "AMBER"
+            detail = (f"P1.2 NOT MET ON THE ESTATE — the newest row ({row.get('trial_id')}, "
+                      f"{fam}, version {row.get('version')}) carries no ex-post mark: a "
+                      f"family ruled after its trial would be read as the foundation || " + tail)
+        elif carried.get("mark") != today["mark"] or (
+                carried.get("read_as_recorded_first") is True and today["mark"] != fm.RECORDED_FIRST):
+            outcome = "AMBER"
+            detail = (f"P1.2 NOT MET ON THE ESTATE — the newest row ({row.get('trial_id')}, "
+                      f"{fam}) carries {carried.get('mark')} (first="
+                      f"{carried.get('read_as_recorded_first')}) where its family reads "
+                      f"{today['mark']} || " + tail)
+        else:
+            outcome = "GREEN"
+            detail = (f"the newest row ({row.get('trial_id')}, {fam}) carries "
+                      f"{carried.get('mark')}, its family's mark || " + tail)
+    if shadow and outcome == "AMBER":
+        outcome, detail = "SKIPPED", (
+            "SHADOW — not adopted by the detector gate, so not raised; it would "
+            "read AMBER: " + detail)
+    return _receipt(run_on, QID_EX_POST, outcome, note, detail)
+
+
 def receipts(run_on: str, repo_root: str = ".", shadow: Iterable[str] = ()) -> List[CheckReceipt]:
     shadow = set(shadow)
-    return [ex_ante_receipt(run_on, repo_root, shadow=QID_EX_ANTE in shadow)]
+    return [ex_ante_receipt(run_on, repo_root, shadow=QID_EX_ANTE in shadow),
+            ex_post_receipt(run_on, repo_root, shadow=QID_EX_POST in shadow)]
