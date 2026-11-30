@@ -113698,3 +113698,43 @@ LEFTOVERS:
 - R-CL1001-1, whose act ends a stale close and where its hand goes `CL-1001`
 
 FILES. `adaptive_apex/governance/close_queue.py`, `adaptive_apex/governance/dispatcher.py`, `tools/close_queue.py`, `tools/dispatch.py`, `tests/test_cl1001_stale_close.py` (new), `research/R-CL1001-queued-close-reopen.md` (new), `research/measure_cl1001_stale_closes.py` (new) (967b1dfe). `artifacts/fix_blast/cl1001_2026-11-30.json` (new). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1456 — F43 / CL-957 REPAIRED and BUILT: `scripts/mc_barclose.py` I4 no longer draws the venue CL-62 registered (a §46.3 repair under R-F118-1, predicted first), and the gate now names a stale I4 world in its record instead of reading as plant P1 (session A8, worktree wt-A8, 2026-11-30)
+
+**The hand.** F43-TRUSTED-PREFIX-UNENFORCED, row CL-957, dispatched to A8 on 2026-11-30 from batch B-2026-11-30 (Hussain, 2026-11-30: "approved").
+
+**The fault, routed (R4, answered at step 3).** `scripts/mc_barclose.py` I4 drew `symbol = rng.choice(["000270.KO", "ABBN.SW", "7203.TSE", "D05.SG"])`, and its old-series break test used `symbol="000270.KO"`. acc626a2 (F43 / CL-62, RULED (a), ledger note fe8a297e) mapped `".KO": "krx"` in `bar_completeness.EQUITY_SUFFIX_VENUE`. It moved the suite's example to `ASML.AS` but not the gate's. So the gate read RED on a correct, ruled change, in a way indistinguishable from plant P1, and it redded every promotion that selected the bar-completeness modules.
+
+**The gap (R3).** The gate held its own frozen copy of what the ruled table leaves UNDETERMINED, and nothing tied the two together. Every ruled registration silently staled the gate: addendum 768 caused CL-421, and CL-62 caused CL-957.
+
+**Act 1: §46.3 repair (aae23b25), prediction committed first at 13c93bfd.** This falls under R-F118-1's four clauses (RATIFIED, addendum 939), each measured from git archives (`research/R-CL957-barclose-stale-world.md` sections 8 and 9):
+1. GREEN at `acc626a2~1`.
+2. RED first at acc626a2, which removed the stressor.
+3. The oracle is byte-identical: three string literals change, `000270.KO` to `ASML.AS`.
+4. P1-P5 are all RED.
+
+Verdict GREEN, rc 0, as predicted. `artifacts/mc_barclose.json` is re-recorded, and it differs from cd93f6e2's record only in `measured_on` and the one world line.
+
+**Act 2: the build (130e9f06), its own act.** The list becomes `I4_UNDETERMINED`, with the same symbols, order and RNG calls. `world_check()` runs before any plant and reads the RULED TABLE, not `venue_for`'s answer. It is recorded as `world_check` and printed. It is REPORTED and never in the verdict, which stays byte-identical. **What it does that the check does not require:** it attributes the next registration's RED to the gate's world in one read, while a permissive `venue_for` (P1's shape, a real defect) stays the module's.
+
+Measured, in process: with `.AS` planted into the table, I4 is false in 109 of 400 worlds, the break test reads `I4 does not hold here`, and `world_check` names `['ASML.AS']`.
+
+**Proof.**
+- `tests/test_cl957_barclose_world.py` (new): 2, then 3, then 5 collected, all passing at each commit.
+- `test_every_i4_example_the_gate_draws_is_an_unregistered_venue` is RED on the unrepaired gate (*"I4's world holds registered venues ['000270.KO']"*).
+- `test_world_check_names_an_i4_example_a_ruling_registers` is RED before act 2. Its twin is `test_world_check_leaves_a_permissive_venue_for_to_the_module`.
+- Gate GREEN, rc 0, on two runs: sha1 3bf9790e54b0 after act 1 and 5daf1ade2959 after act 2.
+- Focused (`tools/suite_time.py focused --run`): 26 collected, 26 passed after act 1, and 28 collected, 28 passed after act 2. Bar-completeness, KRX calendar and CL-957 together: 34 collected, 34 passed.
+- Research is graded. A: Jia and Harman, IEEE TSE 2011, on equivalent mutants. B, arguing the other way: Meszaros 2007, on conditional test logic. That B source is why the world check stays out of the verdict.
+
+**Fold note.** `adaptive_apex/governance/fold_notes/F43-TRUSTED-PREFIX-UNENFORCED.json` disposes 957 as DONE under this addendum, for the close runner to apply (CL-676). `fold_note.check` reads it with no refusal.
+
+**Learn (step 23).** The CL-62 build moved the example in the suite by function identity but did not search the gates for the same literal. A `grep` for `000270.KO` across `scripts/` would have found it. That is step 3 (check what exists) skipped on the CONSUMERS of a changed table.
+
+RULINGS: none yet. CL-957 needs no ruling (eng). The §46.3 repair stands on R-F118-1, RATIFIED in addendum 939, which is cited here and not re-asked (R2).
+
+LEFTOVERS: the next ruled registration of an I4 suffix still needs a §46.3 repair by hand, because world_check names it and does not fix it — `LIMIT — the repair is R-F118-1's route by design`
+
+LEFTOVERS: tests/test_bar_completeness.py and the gate each carry their own list of undetermined examples — `LIMIT — one list for both would make the module's own suite import a gate, not done`
+
+FILES. Prediction 13c93bfd: `research/R-CL957-barclose-stale-world.md` (new) and `tests/test_cl957_barclose_world.py` (new). Repair aae23b25: `scripts/mc_barclose.py` (`i4_undetermined_is_conservative` and `break_tests`, literals only), `artifacts/mc_barclose.json`, and `tests/test_cl957_barclose_world.py`. Build 130e9f06: `scripts/mc_barclose.py` (`I4_UNDETERMINED`, `world_check`, `i4_undetermined_is_conservative`, `break_tests` and `main`), `artifacts/mc_barclose.json`, `tests/test_cl957_barclose_world.py`, and the note's section 11. This commit: `adaptive_apex/governance/fold_notes/F43-TRUSTED-PREFIX-UNENFORCED.json` (new) and this addendum.
