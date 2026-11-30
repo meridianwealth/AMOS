@@ -114,11 +114,16 @@ def run(session, *, live, still_wanted, now, sleep, pid_alive, on: str, deadline
     timed = session == SS.ASSISTANT and utc is not None and last_turn_end is not None
     try:
         while True:
+            # F250 / CL-1008: the date and instant of THIS poll, not of the arming (the waiter lives up to 12 h,
+            # so a date read once filed the first wake after midnight under the day before, and `at` was empty
+            # on every row). Without an injected `utc` the core reads no clock (S8) and keeps the given date.
+            at = SS.utc_stamp(utc()) if utc is not None else ""
+            day = at[:10] or on
             if timed:
-                SS.post_timer_if_due(live, last_turn_end=last_turn_end(), now_epoch=utc(), on=on)
+                SS.post_timer_if_due(live, last_turn_end=last_turn_end(), now_epoch=utc(), on=day, at=at)
             got = SS.pending(live, session)
             if got:
-                SS.mark_delivered(live, [n["id"] for n in got], by=session, on=on)
+                SS.mark_delivered(live, [n["id"] for n in got], by=session, on=day, at=at)
                 text = "\n".join(f"NOTICE {n['id']} ({n['kind']}, from {n['from']}): {n['text']}" for n in got)
                 return 2, text + "\n(F250 / CL-926 part 4: this waiter re-arms when this turn ends.)"
             if not still_wanted() or now() - t0 >= deadline_s:

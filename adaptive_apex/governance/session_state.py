@@ -162,6 +162,14 @@ def on_stop(event: dict, *, session: str, live, at: str) -> dict:
 
 # ------------------------------------------------------------------------------------------------ notices (part 4)
 
+def utc_stamp(epoch: float) -> str:
+    """The instant `epoch` (seconds, passed in: S8) in the turn record's form, `YYYY-MM-DDTHH:MM:SSZ`, which
+    `tools/hooks/turn_state.py` writes on every `session_states.jsonl` row. F250 / CL-1008: the notices record
+    carried an `at` on every row and filled none; the waiter stamps each post and delivery with this."""
+    import datetime as _dt
+    return _dt.datetime.fromtimestamp(int(epoch), _dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def post_notice(live, *, to: str, frm: str, kind: str, text: str, on: str, at: str = "", ref: str = "") -> dict:
     """Append one notice addressed to session `to`. Its id is the record's row count at the time of writing plus
     its addressee, so ids are unique within the record without a clock."""
