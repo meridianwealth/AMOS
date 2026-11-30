@@ -424,3 +424,93 @@ decision and the seeds.
   loop's) is not modelled beyond K variants.
 - So a (b)-stands verdict says the double weight is not a hidden regulariser IN THIS WORLD. It is
   not a measurement on our stores, which is impossible until option (a)'s figure is recorded.
+
+## 5. Step 4c — results, against the pre-registration at a7351cbf
+
+**The run.**
+- Command: `scripts/mc_rcl978_1_walk_forward_basis.py --seed 20261130`, 20,000 cells per world per seed.
+- The gate was committed alone at 2b30e4fa, after the pre-registration a7351cbf.
+- Seeds were 978 and 9781 (fixed) and 20261130 (fresh).
+- Record: `research/R-CL978-1-gate/run_counted.json`, sha1 e83f158593fa. This is the single counted run.
+- One uncounted smoke run came before it, on the uncommitted script with 2,000 cells. It showed the
+  same direction. It is declared here, and nothing was changed after it.
+
+**The gate's own words:** *"plants {'P-SAME': True, 'P-DEV3': False, 'P-FOLDS': True} (P-SAME max
+diff 0.00e+00)"*, then *"GATE UNSOUND: a plant failed; no verdict is read"*.
+
+**By the pre-registered rule, no verdict is read.** P-DEV3 failed. Its premise was that the world
+punishes extra in-sample weight, so a dev-three-times candidate must lose to B. The premise is
+false in this world: DEV3 beat B on every seed in MAIN (0.611, 0.610 and 0.581 against 0.757, 0.755
+and 0.727). Why is in the finding below. The plant was mis-specified, and that is recorded rather
+than re-run.
+
+**The figures, read as figures, not as a verdict** (RMSE against the true forward engine Sharpe over
+the passes):
+
+| Seed | World | Passes | D (shipped) | B (four tests) | A (real wf) | B/D | A/D |
+|---|---|---|---|---|---|---|---|
+| 978 | MAIN | 1282 | 0.4288 | 0.7567 | 0.4147 | 1.76 | 0.967 |
+| 978 | SPARSE | 896 | 0.3769 | 0.7875 | 0.3599 | 2.09 | 0.955 |
+| 978 | NOBOUNCE | 791 | 0.4287 | 0.7798 | 0.4310 | 1.82 | 1.005 |
+| 978 | DECAY | 1287 | 0.3631 | 0.8667 | 0.3051 | 2.39 | 0.840 |
+| 9781 | MAIN | 1284 | 0.4249 | 0.7549 | 0.4108 | 1.78 | 0.967 |
+| 9781 | SPARSE | 985 | 0.3863 | 0.8201 | 0.3641 | 2.12 | 0.943 |
+| 9781 | NOBOUNCE | 791 | 0.4266 | 0.7847 | 0.4258 | 1.84 | 0.998 |
+| 9781 | DECAY | 1321 | 0.3748 | 0.8792 | 0.3165 | 2.35 | 0.844 |
+| 20261130 | MAIN | 1197 | 0.4268 | 0.7273 | 0.4238 | 1.70 | 0.993 |
+| 20261130 | SPARSE | 904 | 0.3835 | 0.7858 | 0.3715 | 2.05 | 0.969 |
+| 20261130 | NOBOUNCE | 773 | 0.4344 | 0.7996 | 0.4332 | 1.84 | 0.997 |
+| 20261130 | DECAY | 1265 | 0.3716 | 0.8843 | 0.3145 | 2.38 | 0.846 |
+
+**Biases in MAIN:**
+
+| Seed | D | B | A |
+|---|---|---|---|
+| 978 | +0.099 | +0.643 | +0.018 |
+| 9781 | +0.096 | +0.645 | +0.014 |
+| 20261130 | +0.035 | +0.611 | -0.045 |
+
+**P-FOLDS held:**
+- the real walk-forward differs from dev on every pass;
+- its correlation with dev is 0.75 to 0.80;
+- its mean over the passes sits about 0.5 below dev's (MAIN, seed 978: dev 1.565, wf 1.049).
+
+### 5.1 The finding (R3: a build that does not move the verdict is the finding)
+
+**The step-3 recommendation (b) is contradicted.** It would have failed its own pre-registered
+rule by a wide margin: B's RMSE is 1.70 to 2.39 times D's in every world on every seed, against the
+1.05 band. B's bias is about +0.6 to +0.9. So the four-test EB_HC overstates a pass's forward Sharpe
+far more than the shipped one does.
+
+**Why.** EB_HC corrects selection bias through its shrinkage, and the shrinkage is set by v.
+- D's v counts dev's noise twice (c_dev = (2 + n_dev/n)/5), so it shrinks hard.
+- B's four-test v is smaller, so tau2 is larger and the shrinkage weaker. The passes, selected on a
+  high dev, keep their inflation.
+- The "double count" in D is therefore not only a weight on the in-sample figure. Through v it is
+  the estimator's main defence against selection bias.
+- Step 1 saw the same thing on our stores and read it the wrong way: B's tau2 rose from 0.134 to
+  0.449 and its IQR widened. Step 3 called that "the honest reading of what the four figures
+  support". It is under-shrinkage of a selected sample.
+
+**The real walk-forward with the shipped v (A) is at least as good as D in 11 of 12 world-seeds.**
+- A/D runs from 0.840 to 1.005, and it is best in DECAY at 0.84.
+- Its MAIN bias is near zero (+0.018, +0.014, -0.045).
+- This is reported, not decided: A was pre-registered as reported only.
+
+**Which step was skipped (FIX_DRILL step 23).** Step 3 broke (b) on its spread and its sign flips,
+but never asked what v does in the EB form. That is the question Efron's shrinkage factor answers
+(2.3, *"E{µ|z} = (1 − 1/V)z"*). The source was quoted, and its consequence for (b) was not drawn.
+
+### 5.2 What follows (no ask is sent on this round)
+
+- R-CL978-1 is NOT READY to ask. Its recommendation was contradicted and its verdict is unreadable.
+- **The next round, in order, each step committed alone:**
+  1. A restated step 3. Candidates:
+     - (d) as the interim: keep wf = dev, and correct the record's words;
+     - plus (a) recorded on new rows;
+     - plus the re-admission of the real walk-forward with the shipped v, once 30 cells carry it.
+     - (b) is dropped.
+  2. A round-2 pre-registration on fresh seeds. P-DEV3 is replaced by a plant whose premise holds in
+     this world: an UNSHRUNK H must lose to D. The decision compares A against D.
+  3. The gate, then the results.
+- **The register row:** CL-978's defect stands, since wf = dev is still not what the system's walk-forward is. Its fix is now (a), not (b).
