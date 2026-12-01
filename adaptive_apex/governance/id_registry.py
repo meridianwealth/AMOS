@@ -3332,6 +3332,14 @@ CL_DISPOSITION: dict = {
     # F239 (session A3, 2026-12-01, ledger addendum 1470; vault bd041fdd): CL-998 the loop no-op gate's world
     # holds its own credential, so a cache miss is named at the socket with or without a caller key. Build 5a72378c
     "998": FOLDED_DONE,
+    # F265 (session A2, 2026-12-01, ledger addenda 1455 and 1483; vault 6a85605e): CL-1001 a stale queued close is
+    # skipped (967b1dfe), and R-CL1001-1 option A is built (977f0182): a stale close's hand stays its owner's work,
+    # a stale-cancelled close's successor keeps its queue place, no cancel on a disputed register. PROVISIONAL under
+    # the standing rule "a ruling never parks a build" (0766b79b); R-CL1001-1 stays with Hussain
+    "1001": FOLDED_DONE,
+    # F265 (session A2, 2026-12-01, ledger addendum 1485; vault 657ac0c7): CL-1019 the runner's stale test and the
+    # dispatcher's REOPENED reading subtract the rows a committed fold note disposes, as check R does. Build d0158250
+    "1019": FOLDED_DONE,
 }
 
 
