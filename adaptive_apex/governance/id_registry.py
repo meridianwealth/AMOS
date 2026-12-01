@@ -3315,6 +3315,10 @@ CL_DISPOSITION: dict = {
     # worktree carried no live stores; the benchmark now copies the LIVE stores (stores_root/live_root).
     # Build 72805209, door dcd62e8d
     "1011": FOLDED_DONE,
+    # F22 (session A5, 2026-12-01, ledger addendum 1472; vault a7fd079f): CL-1010 both gate runners arm a record
+    # shield, so a gate run sends a write over an existing record under artifacts/ or data/runs/ to scratch.
+    # Build ef7ae37b
+    "1010": FOLDED_DONE,
 }
 
 
