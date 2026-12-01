@@ -114121,3 +114121,26 @@ RULINGS: none yet; none needed (engineering, the row's own cell).
 LEFTOVERS: none
 
 FILES. Build 90976e57: `tools/verify_citations.py` (`_refused_citations`, `main`), `tests/test_cl1013_verify_citations_rc.py` (new), `research/R-CL1013-verify-citations-rc.md` (new). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1469 — F46 / CL-1014 BUILT: the vault commit route refuses a register write whose Order column is not the one `tools/register_order.py` derives; the drift it closes was this session's own CL-1009 cell fix (session A11, worktree wt-A11, 2026-12-01)
+
+**The row (R4, with file and quote).** CL-1014 (vault, logged by A2 into F46): `tests/test_register_order_is_derived.py` read 2 failed, 7 passed, *"I30: Status says settled=True but Order says done=False"*. F122's close -264 failed on it. Route step 1 (own data): the drift was mine. Vault 18d91c5, addendum 1465's cell fix, rewrote I30's DONE as CLOSED, and `tools/register.py` `SETTLED_STATUS` holds CLOSED and not DONE, so the row became settled while its Order cell still read it live. amos-assistant regenerated the column by hand at a43649ca (40 cells). The same drift happened on I60/I61 at a2502085 (2026-11-18), until 2c59517e and d7f45685. Step 2: the test's docstring says the column *"must never be fixed by editing the column, which is the stored copy"*.
+
+**The gap, named (R3).** The vault route read the register's schema (CL-1009) but not its one derived column, so every Status write that settles a row could drift the Order column into other sessions' closes. What the mechanism does that the check does not require: the test reads the column at suite time; the guard stops the drift at the write and names the Seqs.
+
+**The build.** f8518195. `adaptive_apex/governance/register_schema.py`: `order_drift` asks `tools/register_order.py` `plan_write`, the tool's own derivation and never a copy, which Seqs' Order cells it would rewrite. `regressions` refuses a Seq drifted in the commit and not at HEAD as `order-derived`. A derivation the tool cannot prove is refused by name (`OrderUnderivable`). The route REFUSES and never regenerates: it lands only bytes the committer reviewed. The committer runs `tools/register_order.py --write` on the working copy, or builds a blob through `plan_write`. `adaptive_apex/governance/safe_commit.py` is unchanged; its existing call carries the new check. Note `research/R-CL1009-register-schema-route.md` section 11.
+
+**Proof.** `tests/test_cl1014_register_order_on_route.py`: 5 collected, 5 passed. On HEAD's module the two real replays are RED (18d91c5 at I30; a2502085 at the live rows its write renumbered, L21, L24, X09 and others) and the three planted-world tests error for want of `order_drift`. Focused set (the 11 test files naming `register_schema` or `register_order`): 152 collected, 151 passed, 1 skipped. `tests/test_register_order_is_derived.py` reads 9 passed, 1 skipped at the live vault after a43649ca.
+
+**Break-test, the seven items.** Nothing fitted, no holdout, no labels, no trials, no cost. No settled ruling re-opened: the column stays stored and derived as ruled on 2026-10-02. No module duplicated: the derivation is `tools/register_order.py`'s own.
+
+**Claim.** `--no-ruling-check`, for the same reason as addendum 1465: F46's only ruling-queue row is CL-788's confirm of built provisionals.
+
+**Learn (step 23).** My own correction: CL-1009's cell fix chose CLOSED by the schema test's vocabulary and did not run `tests/test_register_order_is_derived.py`, which reads the same Status cells through a second derived fact. Drill step 3 (check what exists) was skipped for the test files that read the cells I wrote. The guard now runs both.
+
+RULINGS: none yet; none needed. CL-788's R-F46-1/2 stay PROVISIONAL with Hussain (addendum 1427); L44's routing is with Hussain via amos-assistant (addendum 1457).
+
+LEFTOVERS:
+- L44 has no open carrier after CL-788 folds, and the close's check R holds until it is routed — `LIMIT — its routing is relayed by amos-assistant`
+
+FILES. Build f8518195: `adaptive_apex/governance/register_schema.py` (`order_drift`, `OrderUnderivable`, `regressions`, `CHECKS`, docstring), `tests/test_cl1014_register_order_on_route.py` (new), `research/R-CL1009-register-schema-route.md` (section 11). `MILESTONE_LEDGER.md` (this addendum).
