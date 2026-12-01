@@ -114583,3 +114583,19 @@ RULINGS: none yet. None asked: all four rows' needs-ruling cells read no, and no
 FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: LIMIT — an ACTIVE ALONE build still holds a door-only record claim back, as it holds every claim, which is CL-701's design for a live F21 build, kept (carried from addendum 1433)
+
+## Addendum 1482 — F253-MOVED-REFUSAL-OUTSIDE-TURN CLOSE (CL-872): nothing built; the row closed PROVISIONALLY as a duplicate, FIXED by CL-874's landing turn at 953d53cf, re-measured on the working line (session A15, worktree wt-A15, 2026-12-01)
+
+Session A15, worktree wt-A15. Cluster F253-MOVED-REFUSAL-OUTSIDE-TURN, dispatched to A15 from batch B-2026-12-01 (Hussain, 2026-12-01: "12 ready clusters are approved and tell me which sessions need a clear from me"). One row, CL-872.
+
+**What the hand found.** CL-872 (a worktree landing refused "MOVED since" on any move of the line, measured by A13 on 2026-11-19 before CL-874's turn existed) was researched by A10 in addendum 1392, which found it built by the landing turn at 953d53cf (addendum 1350) and asked its close. The re-measurement is the dated note under addendum 1392, committed at e3fcc63a: on the working line 1,049 of 1,049 commits since 953d53cf carry `Commit-Route: safe_commit`, every reflog move of the line since the turn (1,050) is a `safe_commit:` update-ref, and the turn's lock is one file for every worktree. `tests/test_cl874_landing_turn.py` with `tests/test_cl991_landing_turn_timing.py` read 18 collected, 18 passed in each of three runs at 6cf11bd4. The reds met first were CL-991's, already FIXED by A4 at f6affd36 (addendum 1479), on this tree before its sync.
+
+**Closed PROVISIONALLY at amos-assistant's word** (relayed 2026-12-01 under Hussain's standing rule that a ruling never parks the work): vault Status cell "FIXED by 953d53cf (CL-874, addendum 1350), duplicate close, PROVISIONAL with Hussain", vault 67792225; fold note 872 DONE at e39e8a5a. It is on Hussain's provisionals list; a duplicate close is the sitting's act, as CL-152's was (the rulings sitting's dated note of 2026-10-12, under addendum 665).
+
+**Learn (step 23).** I ran the row's evidence test on an unsynced worktree and chased CL-991's fixed flake for five runs; step 3 (check what exists) against the register would have found it first.
+
+RULINGS: none yet. One PROVISIONAL close (CL-872 FIXED by 953d53cf as a duplicate) waits on Hussain's confirm, through amos-assistant.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum, and the dated note under addendum 1392 at e3fcc63a); `adaptive_apex/governance/fold_notes/F253-MOVED-REFUSAL-OUTSIDE-TURN.json` at e39e8a5a; vault `05-build/open-items.md` (CL-872 Status cell, vault 67792225).
+
+LEFTOVERS: LIMIT — how often a lander waits for the landing turn or is refused by TurnTimeout is recorded by no store, which is the turn's own bounded residual (landing_turn.py, F232) and not CL-872's MOVED refusal
