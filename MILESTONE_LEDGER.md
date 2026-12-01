@@ -114416,7 +114416,7 @@ FILES. Build e79c909f:
 RULINGS: R-CL962-1 is PROVISIONAL with Hussain. Built as recommended (K3R, with the 797 census line), and sent to amos-assistant with this break-test.
 
 LEFTOVERS:
-- R-CL962-1 is built provisionally and waits on Hussain's confirm — `RULING — R-CL962-1, provisional, the census line and fx_member_series revert together on a no`
+- R-CL962-1 is built provisionally and waits on Hussain's confirm — ~~`RULING — R-CL962-1, provisional, the census line and fx_member_series revert together on a no`~~ (struck 2026-12-01, A1: the close reads a RULING tag only as RULING CL-n) — `RULING CL-962`
 - The own FX candle store has no refresh schedule and ends 2026-10-16, and CL-967 left the schedule to the store's first reader, which basket_lane now is — `LIMIT — named on FxSeries.newest, no decision caller reads it yet`
 
 FILES. Build df2881b3: `adaptive_apex/research/basket_lane.py` (`FX_CALENDAR`, `FxSeries`, `_is_fx`, `fx_member_series`, `basket_returns`), `tests/test_cl962_fx_basket_calendar.py` (new), `tests/test_fx_candle.py` (`test_nothing_outside_the_build_reads_the_store`, its allowed list), `research/R-CL962-basket-calendar.md` (section 7). `MILESTONE_LEDGER.md` (this addendum).
