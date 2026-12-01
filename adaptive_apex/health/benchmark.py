@@ -2712,6 +2712,9 @@ FAULT_CLASS: Dict[str, str] = {
     # benchmark copies took data/ from a worktree, not the section 28.F live
     # tree; runner docstring vs code
     "CL-1011": "K05",
+    # r24_conformance.conforms crashes on a non-dict seeds field instead of
+    # naming it
+    "CL-1012": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
