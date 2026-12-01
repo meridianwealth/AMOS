@@ -334,3 +334,71 @@ unbudgeted gate with at least 5 finished release runs through 2026-11-19:
 The four go to **CL-946's contention row** if their 0 of 57 is probable under that pool's slowdown,
 at a pre-registered bar. If it is improbable, they go to their **owners**, because something
 specific to them differs in the lane.
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+**The question.** Is the load-only four's 0 of 57 release finishes probable under the slowdown that
+UNBUDGETED gates have suffered in the release lane since 2026-11-20?
+- If it is, their timeouts are pool contention, and they go to CL-946.
+- If it is not, something specific to these four differs in the lane, and they go to their owners.
+
+**The gate:** `scripts/mc_rcl958_2_unbudgeted_slowdown.py`. It is committed alone after this
+section. It is a replay of `data/governance/gate_verdicts.jsonl`, read only, with no randomness and
+no gate run.
+
+**Snapshot:** only rows dated through 2026-11-30 are read, so the result is reproducible as the
+store grows.
+
+**The population U (the pool's slowdown):**
+- every gate NOT in `release_gates.GATE_BUDGETS_S`, and not one of R-CL958-2's nine;
+- with at least 5 finished (GREEN or RED) `source == "release_gate"` runs dated through 2026-11-19.
+
+The figures:
+- Each gate's **baseline** is the median seconds of those pre-period finished runs.
+- Each of its release runs dated 2026-11-20 to 2026-11-30 gives a **ratio**: its seconds over that
+  baseline. A TIMEOUT is a ratio of infinity.
+- The pooled post-period ratios are the pool's slowdown distribution R.
+
+**For each of the four:**
+
+| Gate | Solo (s, measured in step 1) | Release runs on record (n_g) |
+|---|---|---|
+| cl245 | 810.5 | 14 |
+| f12_station_four_step | 869.9 | 15 |
+| f12_station_refined | 843.5 | 14 |
+| f12_station_rejudge | 507.1 | 14 |
+
+The gate recounts n_g from the snapshot, using all its release runs dated 2026-11-20 to 2026-11-30
+(the 1.1 counts span the whole record), and prints both counts.
+- p_g = the share of R at or below 900 / solo_g, which is the chance one run finishes in the
+  default budget.
+- The probability of the observed 0 finishes is (1 - p_g)^n_g, and the joint P is the product over
+  the four.
+
+**The decision (read once):**
+- **joint P ≥ 0.05:** CONTENTION. The four go to CL-946 with this record, and no budget is asked.
+- **joint P < 0.05:** LANE-SPECIFIC. The four go to their owners as door rows, with this record:
+  - cl245 to R-CL245-1's carrier;
+  - the f12 three to F12-ENSEMBLE-STATION, whose owner is with Hussain.
+
+**The basis of the 0.05 (chosen a priori):** the conventional bar for calling an observation
+improbable under a model. The two outcomes route to different owners and are reversible, so a
+stricter bar buys nothing.
+
+**The plants.** Each must read as stated, or no verdict is read:
+- **P-FAST (RED):** a synthetic gate with solo 100 s and 14 runs, all unfinished. Its P must be
+  below 0.05. That proves the replay can call an observation improbable.
+- **P-SLOW (the green twin):** a synthetic gate with solo 5,000 s and 14 runs, all unfinished. Its
+  P must be at least 0.95. That proves a gate that cannot finish in 900 s is read as consistent.
+- **P-EXCLUDED:** none of the nine R-CL958-2 gates, and no budgeted gate, is in U.
+- **P-POPULATED:** U holds at least 30 gates and R at least 300 post-period runs. Otherwise the
+  replay has too little to stand on, and no verdict is read.
+
+**R24 literal:** the gate carries the red (P-FAST), the green (P-SLOW), the decision and *"seeds:
+none; a deterministic replay of a snapshot"*.
+
+**The limits, stated before the run:**
+- The baseline is each gate's own pre-period RELEASE median. Before 11-20 that ran at about solo
+  speed: the budgeted pool's median ratio was 1.00 then (3.1).
+- The four's solo figures come from wt-A6. A CONTENTION reading says the pool's load is enough. A
+  LANE-SPECIFIC reading says it is not, and does not say what else it is.
