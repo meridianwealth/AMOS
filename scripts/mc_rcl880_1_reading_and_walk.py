@@ -22,6 +22,18 @@ live (read-only on the live tree, the step-1 record):
 
 Round 3 (note section 8, pre-registration 00a0cd23): this file committed ALONE after that commit and before
 any round-3 run; `plants --round 3` runs K1b and K2 together, `live --round 3` writes live_round3_<as-of>.
+
+Round 4 (F230 / CL-1016, note section 9, pre-registered before this edit was committed and before any
+round-4 run): rounds 1-3 ran in a worktree, where the rules' aux reads resolved against the HOSTING tree's
+frozen artifacts/*_raw.csv (last rows 2026-08-24/25), not the --live root's data/aux. Every leg now reads
+aux through `t0_parity.bound_aux(<live root>)` (the live leg) or `t0_parity.hermetic_aux` (the plants,
+a synthetic price family that reads none). `live --round 4 --record-out <corrected record>` re-walks ONLY
+the aux-fed cells (family_scope.AUX_FED_FAMILIES) on live aux and writes live_round4_<as-of>:
+  K5  per aux-fed family, the full walk on live aux against the 500-bar walk on live aux (K3's rule:
+      WINDOW_DIFFERS 0 and NO_ROW 0 to adopt), and AUX_MOVED, the cells whose full walk on live aux
+      differs from the record's (the size of the defect); the corrected record (aux cells' forwards
+      replaced) is written to --record-out, for step 1's options to be re-read with
+      research/measure_rcl880_1_options.py --record-in.
 """
 from __future__ import annotations
 
@@ -211,6 +223,64 @@ def k2(seed):
 # ------------------------------------------------------------------ K3 / K4
 
 def live(root, as_of, record_in):
+    from adaptive_apex.testing import t0_parity as T0
+    with T0.bound_aux(root):            # CL-1016: the rules read root's aux, not this tree's frozen copies
+        return _live(root, as_of, record_in)
+
+
+def live_aux(root, as_of, record_in, record_out):
+    """Round 4 (K5, note section 9): the aux-fed cells only, re-walked on the live root's aux."""
+    from adaptive_apex.research import family_scope as fsc
+    from adaptive_apex.testing import t0_parity as T0
+    rec = json.loads(pathlib.Path(record_in).read_text(encoding="utf-8"))
+    rows = []
+    for s in FS.STORES:
+        rows.extend(FS._rows(root / s))
+    by = {(str(v.get("strategy_id")), str(v.get("instrument"))): v for v in FS.verdicts_of_record(rows)}
+    cache, fam, secs, cells = {}, {}, 0.0, []
+    import scripts.run_specifications as rs
+    with T0.bound_aux(root) as bound:
+        aux_paths = [str(p) for p in rs._aux_paths()]
+        for c in rec["cells"]:
+            if c.get("family") not in fsc.AUX_FED_FAMILIES:
+                cells.append(c)
+                continue
+            f = fam.setdefault(str(c.get("family")), {"cells": 0, "walked_live": 0, "EQUAL": 0,
+                                                      "WINDOW_DIFFERS": 0, "NO_ROW": 0, "AUX_MOVED": 0,
+                                                      "EMPTY_ON_LIVE": 0})
+            f["cells"] += 1
+            v = by.get((str(c.get("strategy_id")), str(c.get("instrument"))))
+            if v is None:
+                f["NO_ROW"] += 1
+                cells.append(c)
+                continue
+            sym = str(v.get("instrument"))
+            if sym not in cache:
+                cache[sym] = FS.cached_daily(root, sym, as_of)
+            full = FS.follow(v, cache[sym])
+            t0 = time.perf_counter()
+            short = short_walk(v, cache[sym])
+            secs += time.perf_counter() - t0
+            cells.append(full)
+            if compare(c.get("forward"), full.get("forward")) != "EQUAL":
+                f["AUX_MOVED"] += 1
+            if not full.get("forward"):
+                f["EMPTY_ON_LIVE"] += 1
+                continue
+            f["walked_live"] += 1
+            f["EQUAL" if compare(full.get("forward"), short.get("forward")) == "EQUAL"
+              else "WINDOW_DIFFERS"] += 1
+    corrected = dict(rec, cells=cells, corrected_by="CL-1016 round 4: aux-fed cells re-walked on " + bound)
+    from adaptive_apex.governance.gate_report import write_record
+    write_record(json.dumps(corrected, sort_keys=True) + "\n", pathlib.Path(record_out))
+    adopt = sorted(k for k, f in fam.items()
+                   if f["WINDOW_DIFFERS"] == 0 and f["NO_ROW"] == 0 and f["walked_live"] > 0)
+    return {"aux_root": bound, "aux_paths": aux_paths, "families": fam,
+            "aux_families_adopting_window": adopt, "short_walk_seconds": round(secs, 1),
+            "record_out": str(record_out)}
+
+
+def _live(root, as_of, record_in):
     rec = json.loads(pathlib.Path(record_in).read_text(encoding="utf-8"))
     rows = []
     for s in FS.STORES:
@@ -256,33 +326,54 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=("plants", "live"))
     ap.add_argument("--seed", type=int, default=R24)
-    ap.add_argument("--round", type=int, choices=(1, 2, 3), default=3)
+    ap.add_argument("--round", type=int, choices=(1, 2, 3, 4), default=3)
     ap.add_argument("--live", default=None)
     ap.add_argument("--as-of", default=None)
     ap.add_argument("--record-in", default=None)
+    ap.add_argument("--record-out", default=None, help="round 4: where the corrected record is written")
     a = ap.parse_args(argv)
     from adaptive_apex.governance.gate_report import write_record
+    from adaptive_apex.testing import t0_parity as T0
     outdir = REPO / "artifacts" / "mc_rcl880_1"
+    if a.mode == "live" and a.round == 4:
+        if not a.record_out:
+            ap.error("--record-out is required for round 4")
+        res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "live", "round": 4, "as_of": a.as_of,
+               **live_aux(pathlib.Path(a.live), a.as_of, a.record_in, a.record_out)}
+        return _write(res, outdir / f"live_round4_{a.as_of}.json", write_record)
     if a.mode == "plants":
-        if a.round == 1:
-            res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "plants", "seed": a.seed,
-                   "K1": k1(a.seed), "K2": k2(a.seed)}
-            res["pass"] = res["K1"]["pass"] and res["K2"]["pass"]
-            out = outdir / f"plants_seed{a.seed}.json"
-        elif a.round == 3:                      # round 3 (note section 8, prereg 00a0cd23): K1b and K2 together
-            res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "plants", "round": 3, "seed": a.seed,
-                   "K1b": k1b(a.seed), "K2": k2(a.seed)}
-            res["pass"] = res["K1b"]["pass"] and res["K2"]["pass"]
-            out = outdir / f"plants_round3_seed{a.seed}.json"
-        else:                                   # round 2: K1b only; K2 stands as read in round 1
-            res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "plants", "round": 2, "seed": a.seed,
-                   "K1b": k1b(a.seed)}
-            res["pass"] = res["K1b"]["pass"]
-            out = outdir / f"plants_round2_seed{a.seed}.json"
-    else:
-        res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "live", "as_of": a.as_of,
-               **live(pathlib.Path(a.live), a.as_of, a.record_in)}
-        out = outdir / (f"live_round3_{a.as_of}.json" if a.round == 3 else f"live_{a.as_of}.json")
+        with T0.hermetic_aux():     # CL-1016: synthetic price family; no aux read, beside any tree
+            return _plants(a, outdir, write_record)
+    return _live_main(a, outdir, write_record)
+
+
+def _plants(a, outdir, write_record):
+    if a.round == 1:
+        res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "plants", "seed": a.seed,
+               "K1": k1(a.seed), "K2": k2(a.seed)}
+        res["pass"] = res["K1"]["pass"] and res["K2"]["pass"]
+        out = outdir / f"plants_seed{a.seed}.json"
+    elif a.round == 3:                      # round 3 (note section 8, prereg 00a0cd23): K1b and K2 together
+        res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "plants", "round": 3, "seed": a.seed,
+               "K1b": k1b(a.seed), "K2": k2(a.seed)}
+        res["pass"] = res["K1b"]["pass"] and res["K2"]["pass"]
+        out = outdir / f"plants_round3_seed{a.seed}.json"
+    else:                                   # round 2: K1b only; K2 stands as read in round 1
+        res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "plants", "round": 2, "seed": a.seed,
+               "K1b": k1b(a.seed)}
+        res["pass"] = res["K1b"]["pass"]
+        out = outdir / f"plants_round2_seed{a.seed}.json"
+    return _write(res, out, write_record)
+
+
+def _live_main(a, outdir, write_record):
+    res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "live", "as_of": a.as_of,
+           **live(pathlib.Path(a.live), a.as_of, a.record_in)}
+    out = outdir / (f"live_round3_{a.as_of}.json" if a.round == 3 else f"live_{a.as_of}.json")
+    return _write(res, out, write_record)
+
+
+def _write(res, out, write_record):
     write_record(json.dumps(res, indent=1, sort_keys=True) + "\n", out)
     print(json.dumps(res, indent=1)[:4000])
     print(out)

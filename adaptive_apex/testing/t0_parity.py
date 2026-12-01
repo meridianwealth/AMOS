@@ -313,6 +313,47 @@ def hermetic_aux():
             AUX_ROOT = saved
 
 
+@contextlib.contextmanager
+def bound_aux(root):
+    """F230 / CL-1016: for the duration, every aux read goes to `root`: the
+    rules' own `run_specifications.load_aux()` files (`aux_feeds.resolve(root,
+    ...)`: root's live `data/aux` copy, else root's frozen original) AND the
+    forward's input registration (`AUX_ROOT`). All of it is restored on exit,
+    raise or not, and the module's aux caches are emptied on the way in and
+    the way out, so no dict read under one root is served under the other.
+
+    **For a read-only measurement run from a tree other than the one it names**
+    (a worktree reading `--live <root>`). Outside it, `load_aux` resolves
+    against the tree the rules module lives in, which in a worktree is the
+    frozen `artifacts/*_raw.csv` originals: measured 2026-12-01, last rows
+    2026-08-24/25 against the live copies' 2026-11-30 (CL-1016). The daily
+    runners need none of this (a release's `data/` is the live tree's). The
+    other half of `hermetic_aux`: that seam reads NO input, this one reads
+    the named root's. LIMIT: `family_scope.live_vix` and `forward_peers`
+    take their root from their callers and are not rebound here (no
+    vrp_timing or low_vol_rank cell is in the record CL-1016 measured)."""
+    import scripts.run_specifications as rs
+    from adaptive_apex.data_vendors import aux_feeds as af
+    global AUX_ROOT
+    r = str(root)
+    saved = (AUX_ROOT, rs._aux_paths, rs._AUX, rs._AUX_STAMP, dict(rs._VRP_CACHE))
+    names = ("onchain", "breadth", "etf_volume", "leader_prices")
+
+    def _clear():
+        rs._AUX, rs._AUX_STAMP = {}, ()
+        rs._VRP_CACHE.clear()
+
+    AUX_ROOT = r
+    rs._aux_paths = lambda: tuple(pathlib.Path(af.resolve(r, n)) for n in names)
+    _clear()
+    try:
+        yield r
+    finally:
+        _clear()
+        AUX_ROOT, rs._aux_paths, rs._AUX, rs._AUX_STAMP, vrp = saved
+        rs._VRP_CACHE.update(vrp)
+
+
 def _inputs(family: str, params: Mapping):
     from adaptive_apex.research import family_scope as fs
     if family not in fs.AUX_FED_FAMILIES:

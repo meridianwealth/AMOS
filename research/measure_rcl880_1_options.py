@@ -179,6 +179,7 @@ def main(argv=None) -> int:
                          "the build's cost is then carried from --cost-from")
     ap.add_argument("--cost-from", default=None, help="the earlier run's summary, for B_cost")
     ap.add_argument("--seed", type=int, default=R24)
+    ap.add_argument("--tag", default="", help="CL-1016: a suffix for the summary's name (a corrected record)")
     a = ap.parse_args(argv)
     root = pathlib.Path(a.live)
     if a.record_in:
@@ -189,8 +190,10 @@ def main(argv=None) -> int:
     else:
         if not a.record_out:
             ap.error("--record-out is required when the record is built")
+        from adaptive_apex.testing import t0_parity as T0
         t0 = time.perf_counter()
-        rec = FS.build_record(root, as_of=a.as_of, run_on=a.as_of)
+        with T0.bound_aux(root):    # CL-1016: aux-fed rules read root's aux, not the hosting tree's frozen copy
+            rec = FS.build_record(root, as_of=a.as_of, run_on=a.as_of)
         secs = time.perf_counter() - t0
         body = json.dumps(rec, sort_keys=True) + "\n"
         from adaptive_apex.governance.gate_report import write_record as _wr
@@ -215,7 +218,7 @@ def main(argv=None) -> int:
         "A4_S": {g: {"record": option_s(cells, g), "bootstrap_null": option_s_null(cells, g, seed=a.seed)}
                  for g in FS.LIVE_GATES},
     }
-    tag = "" if a.seed == R24 else f"_seed{a.seed}"
+    tag = ("" if a.seed == R24 else f"_seed{a.seed}") + (f"_{a.tag}" if a.tag else "")
     out = REPO / "artifacts" / "rcl880_1_options" / f"step1_{a.as_of}{tag}.json"
     from adaptive_apex.governance.gate_report import write_record
     write_record(json.dumps(summary, indent=1, sort_keys=True) + "\n", out)
