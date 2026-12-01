@@ -29,6 +29,16 @@ any NEW offending row, which is the test docstring's own stated intent
 a new breach. It also refuses a row the commit makes MIS-SHAPED (a cell count
 unlike the header), which the test only meets as an exception from `cell()`.
 
+**THE ORDER COLUMN (F46 / CL-1014, 2026-12-01).** `Order` is DERIVED from
+`Status` by `tools/register_order.py` (DONE exactly when the Status leads with
+a settled word); a Status write that settles a row moves it, and nothing on
+the route regenerated or refused it. I30 drifted so when CL-1009's own cell
+fix (vault 18d91c5) rewrote its DONE (not a settled word) as CLOSED (one), as
+I60/I61 had on 2026-11-18. `order_drift` asks the tool's own `plan_write`
+which Order cells it would rewrite; a Seq drifted in the commit and not at
+HEAD is refused as `order-derived`. The route REFUSES rather than
+regenerates: it lands only bytes the committer reviewed (the pin rule).
+
 **WHAT IT DOES NOT DO, stated.** It reads only the table the test reads;
 the legacy and superseded tables and `retired-items.md` are not the test's
 and are not read here. It keys a breach on (check, row id), so a row that
@@ -69,6 +79,9 @@ CHECKS = {
     "built-item-one-line": "test_every_row_built_today_is_one_line",
     "built-names-verifier": "test_a_built_claim_names_what_verified_it",
     "no-copied-verdict": "test_no_row_copies_back_a_computed_verdict",
+    "order-derived": ("tests/test_register_order_is_derived.py: the Order column "
+                      "is not what tools/register_order.py derives; regenerate it "
+                      "(--write on the working copy, or plan_write on a blob)"),
 }
 
 Breach = Tuple[str, str]
@@ -95,6 +108,25 @@ def violations(text: str) -> Set[Breach]:
     return out
 
 
+class OrderUnderivable(ValueError):
+    """`tools/register_order.py` could not prove an Order-only rewrite."""
+
+
+def order_drift(text: str) -> List[str]:
+    """The Seqs whose WRITTEN `Order` cell differs from the one
+    `tools/register_order.py` derives from the same text (F46 / CL-1014).
+
+    The derivation is that tool's own `plan_write`, never a copy of it: the
+    Seqs it would rewrite are exactly the drifted ones. `--write` regenerates
+    the working copy; for a HEAD-plus-mine blob, `plan_write(text)[0]` is the
+    blob with only the moved Order cells rewritten."""
+    from tools.register_order import WriteRefused, plan_write
+    try:
+        return list(plan_write(text)[1])
+    except WriteRefused as e:
+        raise OrderUnderivable(str(e)) from e
+
+
 def regressions(head_txt: Optional[str], new_txt: Optional[str],
                 allow: Iterable[str] = ()) -> List[str]:
     """Refusal reasons for the breaches `new_txt` adds over `head_txt`.
@@ -116,6 +148,13 @@ def regressions(head_txt: Optional[str], new_txt: Optional[str],
     except RegisterShapeChanged:
         old = set()
     allowed = set(allow)
+    try:
+        new |= {("order-derived", s) for s in order_drift(new_txt)}
+        old |= {("order-derived", s) for s in
+                (order_drift(head_txt) if head_txt is not None else [])}
+    except OrderUnderivable as e:
+        return [f"{REGISTER_PATH}: the Order column cannot be derived from the "
+                f"commit's register ({e})"]
     added = sorted(b for b in new - old if b[1] not in allowed)
     return [f"{REGISTER_PATH}: row {rid} breaks the register schema ({check}: "
             f"{CHECKS[check]}); HEAD's row did not. Write the cell in the "

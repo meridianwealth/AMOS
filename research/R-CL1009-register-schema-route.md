@@ -60,3 +60,19 @@ No figure, threshold or policy moves (the constants are the test's), so no MC ga
 Plants in `tests/test_cl1009_register_schema_route.py`: three RED plants (a closing word outside the vocabulary; a BUILT row with a long Item and no verifier; a struck word at the start), the allow and mis-shape tests, all five RED on HEAD's `safe_commit.py`; the GREEN twin (the same close in the declared form) and the inherited-breach test green on both. Break-test: no holdout, no labels, no fitting, no trials, no cost; no settled ruling re-opened (the schema is applied as ruled); no module duplicated (`register_shape` reads the table's shape for alarms, not row claims; the test stays the content check).
 
 **Agreement:** code, vault and research agree the check belongs at the write; they disagree only on the closing word, and the ruled schema wins over habit (section 7).
+
+## 11. CL-1014 — the Order column on the same route (2026-12-01)
+
+**Route.** CL-1014 (vault, logged by A2): `tests/test_register_order_is_derived.py` read red, *"I30: Status says settled=True but Order says done=False"*. Step 1 (own data): the drift was MINE. Vault 18d91c5, this note's own cell fix, rewrote I30's DONE as CLOSED. `tools/register.py` `SETTLED_STATUS` holds CLOSED and not DONE, so the row became settled and its Order cell did not follow. amos-assistant regenerated it by hand at a43649ca (40 cells). I60/I61 drifted the same way at a2502085 (2026-11-18). Step 2 (the test's docstring): the column *"must never be fixed by editing the column, which is the stored copy"*; `tools/register_order.py --write` derives it.
+
+**Differential.** (1) The writer forgot `--write`: true each time, and it will recur, because nothing on the route asks. (2) The column should not be stored: that would re-open the ruling that put it in the register (addendum of 2026-10-02, `Order` after `Seq`); not taken. (3) The route is the gap: it reads the schema (CL-1009) but not the derived column.
+
+**Gap.** Nothing on the vault route compares the written Order column with its derivation. `register_schema.order_drift` asks `register_order.plan_write`, the tool's own derivation, never a copy, which Seqs it would rewrite. A Seq drifted in the commit and not at HEAD is refused as `order-derived`. The route REFUSES and does not regenerate, because it lands only bytes the committer reviewed (the CL-302 pin rule). What it does that the check does not require: the test reads the column at suite time, while the guard stops the drift at the write and names the Seqs.
+
+**Classification.** Engineering; no figure, no ruling. **Pre-mortem:** a regenerated column renumbers every live row behind the one that settled (a2502085's replay is refused at L21, L24, X09 and others, not at I60/I61), so a committer may read the refusal as naming the wrong rows. The message says to regenerate, not to edit those cells.
+
+**Simulation leg (planted run):** tests/test_cl1014_register_order_on_route.py
+
+Plant: a settling Status with the Order unregenerated is refused. Twin: the same write after `plan_write` passes. Inherited drift passes. The real writes 18d91c5 (I30) and a2502085 are replayed and refused; both are RED on HEAD's module.
+
+**Agreement:** code (the route ignores the column), vault (the column is derived and never hand-edited) and the tool (`plan_write` is the derivation) agree the check belongs at the write. They disagree only on DONE: the fault log's word is not a settled one, which is why a word fix moved the Order.
