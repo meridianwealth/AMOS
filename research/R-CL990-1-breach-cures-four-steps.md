@@ -5,7 +5,7 @@ addendum 1474). It reads 10 of 26 budgeted gates BREACHED on the live verdict st
 is what to do about each. Coordinated with A6 (R-CL958-2): no gate is in both. A6 is not re-measuring mc_f91 or
 mc_f12_station.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -111,3 +111,55 @@ The fastest finished run per gate file (gate digest), in order of first appearan
 
 **Agreement:** the store and the 984 rule agree that ten budgets no longer hold. They disagree on the cure: the
 rule's only instrument is a fresh measurement x3, and the store shows that it breaks on two of the three groups.
+
+## 2. Step 2 — the sources, fetched and quoted in full text
+
+**How each was read.** A research leg found and graded these. I then fetched each paper's whole HTML body
+(arxiv.org/html or ar5iv), stripped the markup, and found every quote below verbatim in that text myself
+(2026-12-01). A quote I could not find there is dropped, and said so.
+
+### 2.1 Sources used
+
+| Grade | Source (full HTML body) | Finding, verbatim | Scope | Bears on |
+|---|---|---|---|---|
+| A | Eck, Palomba, Castelluccio, Bacchelli, ESEC/FSE 2019, ar5iv 1907.01466 | *"the size of a single test grew over time without adjusting the max runtime value"*; *"finding the right timeout is unexpectedly hard. The increase of the timeout time is, obviously, the most frequent solution to this type of flakiness (85%), however other fixing strategies such as (i) the addition of code that make the test faster"*; for suite timeouts *"developers frequently decide to take actions able to fasten the execution of the test suite (75% of the cases)"*, and that cause *"appears very rarely (only 4 cases in our dataset)"* | What developers did, not whether it worked. **The 75% rests on 4 cases**, which R-CL932 and R-CL958-2 did not say. | O2 against O4 |
+| B | Berndt, Baltes, Bach, ICSE-SEIP 2024, arxiv 2402.05223 (SAP; sells HANA, whose tests these are) | *"Normally, the distribution of a test's execution time is bounded by the respective timeout value. By executing tests with a timeout value of ten hours, we extend this bound"*; *"the new max duration cannot be larger than twice the value of the highest previous execution time"*; *"increasing timeout values to tackle test flakiness results in cost increases with respect to two different aspects. First, if a test execution is stuck, it is interrupted later"* | They removed censoring by re-running each of 709 tests 100 times under a ten-hour cap. They did not model it. The "33% to 100%" figure R-CL958-2 quotes was not found in this paper's text, so it is not used. | O3 (censoring), O2's cost |
+| A | Hutter, Xu, Hoos, Leyton-Brown, *Artificial Intelligence* (journal), ar5iv 1211.0906 | *"Capped runs only yield a lower bound on algorithm runtime, but are typically treated as having succeeded at the captime"*; *"simply dropping censored data yielded consistent underestimates ..., while treating censored data as uncensored at [the captime] yielded good predictions up to [it] (but not above)"*; Kaplan–Meier estimators *"are undefined beyond the largest uncensored data point"* | Solver runtimes, not CI gates. It tells which direction each treatment errs. | O3 breaks (step 1) |
+| A (direction; one study) | Xu, Papka, Lan, "SafeWall", arxiv 2610.26577v1 (states JSSPP 2026, not verified) | *"Jobs whose recorded runtime reaches or exceeds the requested walltime are effectively right-censored: the true runtime may be longer, but the log provides only the walltime limit"*; *"we therefore cap the runtime label at the requested walltime"*; *"more conservative buffers reduce the underestimation rate at the cost of increased prediction slack"*; *"a small walltime may cause premature job termination, wasting all previously performed computation"* | HPC walltime requests, the nearest analogue to a gate budget. Even this paper caps censored runs and does not model them. | O2 against O3; the cost of a timeout |
+| B | Daly, Brown, Ingo, O'Leary, Bradford, ICPE 2020, ar5iv 2003.00584 (MongoDB Inc.; sells the database) | the old system was built for *"Multiple small changes over time causing a drift down in performance"*; a static threshold *"led to a lot of alerts for changes on noisy tests. At the same time it would either miss real changes that were less than the threshold"*; *"The algorithm is very good at accounting for IID noise, but not for correlated noise"* | Run time is tracked apart from pass/fail, over 100 to 500 results. | O4 (find the growth), the G-SPREAD reading |
+| B (form; a preprint, not confirmed peer reviewed, sells nothing) | Pei, Sohn, Habchi, Papadakis, arxiv 2305.08592 | *"although the time-based fix strategy of increasing or adding a timeout cannot completely remove flakiness, it is one of the most adopted by developers"*; *"in approximately 63% of them (31 out of 49), developers addressed Asynchronous Wait flaky tests by adapting the wait time"* | 49 web-UI waits of seconds, not whole-run budgets | against O2 alone |
+
+### 2.2 Against, as the step requires
+
+- **Against raising (O2):** Pei, *"cannot completely remove flakiness"*; Berndt, the cost of a stuck run; SafeWall,
+  the slack.
+- **Against reading the record as the distribution (O3):** Hutter and SafeWall.
+- **Against chasing the growth (O4):** Eck's "made faster" share rests on 4 cases.
+- **Against isolation:** R-CL958-2 holds Berndt et al. 2024b (*"the load on the testing infrastructure was not
+  correlated with test flakiness"*), not re-read here.
+- **No source studies a k × one-run budget rule** (also R-CL958-2 §2.2).
+
+### 2.3 NOT USED (not read in full text here)
+
+- **Lam et al., ICSE 2020:** abstract only this time. Its two quotes in R-CL932 are not re-confirmed and are not
+  relied on.
+- Two sources the research leg read only by machine extraction, never confirmed in full text here:
+  - **MongoDB's EC2 variability blog**, on isolation;
+  - **Shahedi et al. 2025 and Besbes et al. 2025**, on slowdowns arriving with intended changes and on regression
+    alerts.
+- Krüger et al. 2022; Rothermel et al. 2002.
+
+### 2.4 What step 2 changes in step 1
+
+- **O3 is dropped.** Two A-direction sources say capped runs bound the runtime only from below, and that reading
+  them as finished is good only up to the cap. Our slowest/budget figures of 0.91 to 1.00 are exactly that cap.
+- **O2 is a cost, not a cure.** Berndt and SafeWall both price a larger limit. Eck shows raising is what
+  developers do most, with no evidence it lasts.
+- **O4 is the direction the sources favour for growth** (Eck's growth cause, Daly's drift), but on thin counts.
+  On our store it is per gate: f102 and f12 slowed with their own edits, hunt and f100 on unchanged files.
+- **The only way to see past the cap is a run without it** (Berndt's ten hours). The solo runs of the G-GROWN
+  gates owed in 1.4 are that measurement, so they move from "owed" to the step-3 hinge.
+
+**Agreement:** the sources and the store agree that the record is censored and cannot set a budget. They disagree
+on the cure: the sources' most common practice is to raise, their best evidence is to find the growth, and our
+store says which applies per gate.
