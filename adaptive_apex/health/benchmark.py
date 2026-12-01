@@ -2726,6 +2726,9 @@ FAULT_CLASS: Dict[str, str] = {
     # R-CL880-1 gate live leg reads the hosting tree's frozen aux, not the
     # --live root's
     "CL-1016": "K05",
+    # a register item's residue is data, not code, and no open row holds it to
+    # re-score its scenario
+    "CL-1017": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

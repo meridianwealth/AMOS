@@ -1108,7 +1108,7 @@ CLUSTERS = (
     Cluster(
         key="F72-FILL-CAPTURE-UNSCHEDULED",
         mechanism="the venue fill capture (`scripts/capture_venue_telemetry.py`) has no scheduled runner, so every reader of the captured fills (the book ladder in `adaptive_apex/testing/venue_book.py`) reads UNMEASURED",
-        rows=("227", "530", "798", "904", "992"),
+        rows=("227", "530", "798", "904", "992", "1017"),
         founded_on=("227",),
         files=("scripts/capture_venue_telemetry.py", "adaptive_apex/testing/venue_book.py"),
         tier=2,
