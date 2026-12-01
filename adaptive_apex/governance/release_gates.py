@@ -475,6 +475,7 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
     if slots is None and runner is None:
         slots = slot_dir()
     results: Dict[str, dict] = {}
+    collapsed: Dict[str, str] = {}                      # F236 / CL-1004: gate -> why its fresh leg collapsed
 
     def tell(gate: str, result: dict) -> None:
         if on_result is not None:
@@ -498,6 +499,13 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
         argv = [python, g]
         for f in sig["date_flags"]:
             argv += [f, on]
+        # F236 / CL-1004: a run day that collapses the gate's fresh seed into a fixed one is NAMED on its
+        # result (no verdict changes; a missing fresh leg is recorded, not failed)
+        if sig["date_flags"]:
+            from adaptive_apex.governance import r24_seeds as _rs
+            _col = _rs.collision_on(_rs.r24_of_source(src_path.read_text(encoding="utf-8", errors="replace")), on)
+            if _col:
+                collapsed[g] = _col
         todo.append((g, argv, why))
 
     def one(item):
@@ -542,6 +550,8 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
         print(f"  gate {g}: {verdict} rc {r.get('rc')} in {r.get('seconds')} s", flush=True)
         res = {"verdict": verdict, "argv": argv[1:], "selected_for": why,
                "budget_s": budget, **extra, **r}
+        if g in collapsed:
+            res["fresh_collapsed"] = collapsed[g]
         tell(g, res)
         return g, res
 

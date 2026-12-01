@@ -118,15 +118,20 @@ def conforms(decl: Optional[dict]) -> List[str]:
         why.append("no GREEN twin declared")
     if not str(decl.get("same_path", "")).strip():
         why.append("the shared path of plant and twin is not stated")
-    seeds = decl.get("seeds") or {}
-    if not seeds.get("fixed"):
+    # F236 / CL-1012: a malformed seeds field is NAMED, never a crash (governance/r24_seeds)
+    from adaptive_apex.governance import r24_seeds as RS
+    _fx, _fr, bad = RS.seeds_of(decl)
+    why.extend(bad)
+    seeds = decl.get("seeds") if isinstance(decl.get("seeds"), dict) else {}
+    if not bad and not seeds.get("fixed"):
         why.append("no fixed seed (no ratchet)")
-    if not seeds.get("fresh"):
+    if not bad and not seeds.get("fresh"):
         why.append("no fresh seed")
     return why
 
 
 def survey(repo: str = REPO) -> Dict[str, object]:
+    from adaptive_apex.governance import r24_seeds as RS
     gates: Dict[str, dict] = {}
     sdir = os.path.join(repo, "scripts")
     for name in sorted(os.listdir(sdir)):
@@ -139,7 +144,10 @@ def survey(repo: str = REPO) -> Dict[str, object]:
             "conforms": not why, "why_not": why,
             "red": len(decl.get("red", [])) if decl and not decl.get("malformed") else 0,
             "green": len(decl.get("green", [])) if decl and not decl.get("malformed") else 0,
-            "fixed_seeds": sorted((decl.get("seeds") or {}).get("fixed", [])) if decl and not decl.get("malformed") else [],
+            # F236 / CL-1012: the integer seeds, or a seedless replay's stated reason as ONE entry, never characters
+            "fixed_seeds": RS.fixed_declared(decl) if decl and not decl.get("malformed") else [],
+            # F236 / CL-1004: the run days on which the fresh seed equals a fixed one
+            "collision_days": RS.collision_days(decl) if decl and not decl.get("malformed") else [],
         }
     from adaptive_apex.health.benchmark import CLASSES, TWINNED
     classes = {k: {"twinned": k in TWINNED, "name": v[0]} for k, v in sorted(CLASSES.items())}
