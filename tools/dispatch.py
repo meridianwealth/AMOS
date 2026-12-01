@@ -68,6 +68,16 @@ def _notes(live):
         return _unread
 
 
+def _noted():
+    """F265 / CL-1019: check R's reading of the rows a committed fold note disposes (`handoff_check.noted_reader`),
+    so a finished cluster's hand reads CLOSING, not REOPENED. None when it cannot be made: rows read as before."""
+    try:
+        from adaptive_apex.governance import handoff_check as HC
+        return HC.noted_reader()
+    except Exception:                           # noqa: BLE001 - the reading of before
+        return None
+
+
 def main(argv=None) -> int:
     from adaptive_apex.governance.console import utf8_stdio  # CL-853
     utf8_stdio()
@@ -98,7 +108,8 @@ def main(argv=None) -> int:
     path = D.batch_path(live)
     try:
         if a.cmd == "next":
-            for line in D.render(D.read_world(a.session, live=live, notes=_notes(live), provisional=_provisional(live))):
+            for line in D.render(D.read_world(a.session, live=live, notes=_notes(live), provisional=_provisional(live),
+                                              noted=_noted())):
                 print(line)
             return 0
         if a.cmd == "hand":
@@ -108,7 +119,8 @@ def main(argv=None) -> int:
                 return 1
             on = a.on or _dt.date.today().isoformat()
             with D.hand_lock(live):      # CL-667: the read and the hand are one act
-                r = D.read_world(a.session, live=live, notes=_notes(live), provisional=_provisional(live))
+                r = D.read_world(a.session, live=live, notes=_notes(live), provisional=_provisional(live),
+                                 noted=_noted())
                 for line in D.render(r):
                     print(line)
                 done = D.dispatch(a.session, by=a.by, on=on, main=live, live=live,
@@ -130,7 +142,7 @@ def main(argv=None) -> int:
                 print("no approved batch stands: the dispatcher hands nothing")
             return 0
         if a.bcmd == "propose":                                 # F265 / CL-1001: writes nothing
-            r = D.read_world(D.BATCH_WRITER, live=live, notes=_notes(live), propose=True)
+            r = D.read_world(D.BATCH_WRITER, live=live, notes=_notes(live), propose=True, noted=_noted())
             for line in D.proposal_lines(r.proposal):
                 print(line)
             for u in r.unread:

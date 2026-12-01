@@ -351,22 +351,45 @@ def _register_open():
     return {c.key: list(fc.open_in(c, rows)) for c in fc.CLUSTERS}
 
 
-def stale_reader(clock, read=_register_open):
+def _fold_noted():
+    """F265 / CL-1019: check R's own reader of the rows a committed fold note disposes (`handoff_check.noted_rows`,
+    CL-676), with one register index per call of the returned reader's refresh, as the nightly reads it (CL-1002)."""
+    from adaptive_apex.governance import handoff_check as HC
+    return HC.noted_reader()
+
+
+def stale_reader(clock, read=_register_open, noted=None):
     """F265 / CL-1001: `open_of(cluster)` for `CQ.tick`, the register re-read at most every `CQ.STALE_CHECK_S` by
-    `clock`. A cluster not on the board, or a register that could not be read, answers None (never stale)."""
-    memo = {"t": None, "by": None}
+    `clock`. A cluster not on the board, or a register that could not be read, answers None (never stale).
+
+    CL-1019: `noted(cluster, rows)` is check R's own reading of the rows the cluster's committed fold note disposes
+    (`handoff_check.noted_rows`); they are subtracted, so a cluster built, fold-noted and closed is not read stale
+    and its close runs, as check R would pass it. A note that cannot be read answers None (never stale). None: the
+    estate's reader (`_fold_noted`), made fresh at each register re-read."""
+    memo = {"t": None, "by": None, "noted": None, "done": {}}
 
     def open_of(cluster):
         now = clock()
         if memo["t"] is None or now - memo["t"] >= CQ.STALE_CHECK_S:
-            memo["t"] = now
+            memo["t"], memo["done"] = now, {}
             try:
                 memo["by"] = read()
+                memo["noted"] = noted if noted is not None else _fold_noted()
             except Exception as exc:                            # noqa: BLE001 - unread is never stale
                 print(f"runner: the register could not be read for stale closes ({type(exc).__name__}: {exc})")
                 memo["by"] = None
         by = memo["by"]
-        return None if by is None else by.get(cluster)
+        rows = None if by is None else by.get(cluster)
+        if not rows:
+            return rows
+        if cluster not in memo["done"]:
+            try:
+                memo["done"][cluster] = set(memo["noted"](cluster, set(rows)) or ())
+            except Exception as exc:                            # noqa: BLE001 - an unread note is never stale
+                print(f"runner: {cluster}'s fold note could not be read ({type(exc).__name__}: {exc})")
+                memo["done"][cluster] = None
+        done = memo["done"][cluster]
+        return None if done is None else [r for r in rows if r not in done]
     return open_of
 
 
@@ -628,8 +651,12 @@ def submit_hand(session: str, *, owner, job_id: str, live: Path) -> list:
         except Exception as exc:                            # noqa: BLE001 - raised at first admission, named there
             def provisional(*_a, exc=exc, **_k):
                 raise exc
+        try:                                                # F265 / CL-1019: check R's reading of fold-noted rows
+            noted = _fold_noted()
+        except Exception:                                   # noqa: BLE001 - the reading of before
+            noted = None
         return DSP.hand_on_submit(session, owner=owner, job_id=job_id, on=_now()[:10], main=live, live=live,
-                                  line=line, notes=notes, provisional=provisional)
+                                  line=line, notes=notes, provisional=provisional, noted=noted)
     except Exception as exc:                                # noqa: BLE001 - H7: the submit stands
         return [f"NEXT: nothing handed - {type(exc).__name__}: {exc}; the submit stands"]
 

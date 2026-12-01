@@ -160,6 +160,22 @@ def noted_rows(cluster: str, live: set, repo=None) -> set:
     return {r for r in live if r in note.dispositions and r not in open_cell}
 
 
+def noted_reader(repo=None):
+    """F265 / CL-1019: `noted(cluster, rows)` -> `noted_rows(cluster, rows, repo)`, the register indexed ONCE, at the
+    first call, for every later call (the nightly's reading, CL-1002). For the readers outside the close that must
+    read "is this row open" as check R does: the runner's stale test and the dispatcher's REOPENED reading."""
+    idx: list = []
+
+    def noted(cluster: str, rows: set) -> set:
+        fc = _tools_module("fold_clusters")
+        if not idx:
+            from adaptive_apex.governance.id_registry import build_index
+            idx.append(build_index())
+        with fc.one_read(idx[0]):
+            return noted_rows(cluster, set(rows), repo)
+    return noted
+
+
 def git(*args, repo: Path = REPO) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=str(repo), capture_output=True,
                           text=True, encoding="utf-8", errors="replace")

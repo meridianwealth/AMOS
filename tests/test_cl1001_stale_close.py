@@ -307,6 +307,54 @@ def test_r4_the_tools_cancel_reads_the_register_and_refuses_a_disputed_stale_clo
     assert "keeps its queue place" in capsys.readouterr().out
 
 
+# ------------------------------- CL-1019: a row the committed fold note disposes is not open (check R's own reading)
+
+def _tool_cq(name):
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).resolve().parents[1] / "tools" / "close_queue.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_plant_cl1019_the_runner_does_not_read_a_fold_noted_row_as_stale():
+    mod = _tool_cq("_t1019_cq")
+    asked = []
+
+    def noted(cluster, rows):
+        asked.append((cluster, sorted(rows)))
+        return {"991"}
+    open_of = mod.stale_reader(lambda: 0.0, read=lambda: {"F232-X": ["991"], "F1-A": ["5", "991"]}, noted=noted)
+    assert open_of("F232-X") == []                     # folded by its note, as check R reads it: the close runs
+    assert open_of("F1-A") == ["5"]                    # a row the note does not dispose still stands
+    assert ("F232-X", ["991"]) in asked
+
+
+def test_twin_cl1019_without_a_note_the_runner_reads_the_rows_as_before_and_an_unread_note_is_never_stale():
+    mod = _tool_cq("_t1019_cq2")
+    open_of = mod.stale_reader(lambda: 0.0, read=lambda: {"F1-A": ["5"]}, noted=lambda c, r: set())
+    assert open_of("F1-A") == ["5"]
+    bad = mod.stale_reader(lambda: 0.0, read=lambda: {"F1-A": ["5"]},
+                           noted=lambda c, r: (_ for _ in ()).throw(OSError("note")))
+    assert bad("F1-A") is None
+
+
+def test_plant_cl1019_the_dispatcher_reads_a_fold_noted_cluster_as_closing_not_reopened():
+    a = _Hand("F232-X", "A4")
+    open_of = D.open_rows_reader({"F232-X": "c"}, {"991"}, lambda c, live: ["991"], noted=lambda k, rows: {"991"})
+    assert open_of("F232-X") == [] and open_of("F9-Z") is None
+    assert D.held_reading(a, [a], _jobs(("F232-X", CQ.QUEUED)), open_of("F232-X"))[0] == "CLOSING"
+
+
+def test_twin_cl1019_with_no_note_reader_the_dispatcher_reads_the_rows_as_before():
+    open_of = D.open_rows_reader({"F1-A": "c"}, {"5"}, lambda c, live: ["5"], noted=None)
+    assert open_of("F1-A") == ["5"]
+    open_of = D.open_rows_reader({"F1-A": "c"}, {"5"}, lambda c, live: ["5"],
+                                 noted=lambda k, r: (_ for _ in ()).throw(OSError("note")))
+    assert open_of("F1-A") == ["5"]                     # an unread note subtracts nothing (the dispatcher's reading)
+
+
 def test_twin_r4_a_close_with_rows_open_in_both_copies_is_canceled_naming_them(tmp_path):
     p = tmp_path / "q.jsonl"
     _submit(p, "F1-A", "2026-11-30T01:00:00Z")          # not yet staled by the runner: the cancel's own reading counts

@@ -1037,8 +1037,34 @@ def open_rows_now() -> Optional[set]:
         return None
 
 
+def open_rows_reader(table: dict, live_rows, open_in, *, noted=None, unread: Optional[List[str]] = None):
+    """Pure but for `noted` (F265 / CL-1001, CL-1019). `open_of(key)` -> the cluster's open rows (`open_in(cluster,
+    live_rows)`), None for a key not on the board, less the rows `noted(key, rows)` says its committed fold note
+    disposes: check R's own reading (`handoff_check.noted_rows`, CL-676), so a cluster built, fold-noted and closed
+    reads CLOSING, not REOPENED. `noted` is a parameter, given by the tool routes, because this module is in the
+    loops' import closure (CL-731). None, or a note that cannot be read (named once in `unread`): nothing is
+    subtracted, the reading of before."""
+    memo: Dict[str, List[str]] = {}
+
+    def open_of(k):
+        if k not in table:
+            return None
+        if k not in memo:
+            rows = list(open_in(table[k], live_rows))
+            if rows and noted is not None:
+                try:
+                    done = set(noted(k, set(rows)) or ())
+                    rows = [r for r in rows if r not in done]
+                except Exception as exc:          # noqa: BLE001 - named; the rows then read as before
+                    if unread is not None:
+                        unread.append(f"{k}'s fold note ({type(exc).__name__}: {exc}): its rows read open")
+            memo[k] = rows
+        return list(memo[k])
+    return open_of
+
+
 def read_world(session: str, *, live=None, assign_root=None, notes=None, provisional=None,
-               propose: bool = False) -> Reading:
+               propose: bool = False, noted=None) -> Reading:
     """Everything `next` needs, read once, from the live records: the batch,
     the board, the close queue, the claims, the waves and the sitting.
 
@@ -1049,7 +1075,10 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None, provisi
 
     `provisional` (F247 / CL-947): `provisional_build.dispatch_reader(live)`'s `admit_for`, given by the same two
     routes for the same reason. Each researched ruling-blocked batch cluster it ADMITS is handed for a
-    provisional build (`pick_next`); a refusal leaves it skipped as before. None: none is admitted."""
+    provisional build (`pick_next`); a refusal leaves it skipped as before. None: none is admitted.
+
+    `noted` (F265 / CL-1019): `handoff_check.noted_reader()`, given by the same routes: the rows a committed fold
+    note disposes are not read open (`open_rows_reader`), as check R reads them. None: they are, as before."""
     from adaptive_apex.governance import assignments as AS
     from adaptive_apex.governance import close_queue as CQ
     from adaptive_apex.governance import fold_claims as FC
@@ -1139,9 +1168,9 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None, provisi
                 continue
             if adm.admitted:
                 admitted[k] = ", ".join(adm.notes)
-    # F265 / CL-1001: each OPEN hand read against its own closes AND the cluster's open rows now
-    def open_of(k):
-        return list(fc.open_in(table[k], live_rows)) if k in table else None
+    # F265 / CL-1001: each OPEN hand read against its own closes AND the cluster's open rows now, less the rows its
+    # committed fold note disposes (CL-1019, check R's reading, given by the tool routes as `noted`)
+    open_of = open_rows_reader(table, live_rows, fc.open_in, noted=noted, unread=unread)
     held_why = held_readings(state, jobs, open_of)
     # CL-669 / CL-670: the tier gate and ALONE, which `--waves` prints, are ALWAYS given here
     pick = pick_next(batch, waves, blocked=blocked, finished=finished, held=held, known=table,
@@ -1299,7 +1328,8 @@ def red_back_lines(events: Iterable[dict], jobs: dict, session: Optional[str]) -
 
 def hand_on_submit(session: str, *, owner: Optional[str], job_id: str, on: str, main, live=None,
                    assign_root=None, line: Optional[dict] = None, read=None, act=None,
-                   timeout: float = HAND_LOCK_TIMEOUT_S, notes=None, provisional=None) -> List[str]:
+                   timeout: float = HAND_LOCK_TIMEOUT_S, notes=None, provisional=None,
+                   noted=None) -> List[str]:
     """CL-667: the hand at the moment the owner's close is ACCEPTED into the queue. Called by
     `tools/close_queue.py submit` only after the queue row is written, so a refused submit never reaches it (H2).
     It hands only when the reading, taken under the hand lock, says the session is FREE (`freedom`: every open
@@ -1313,7 +1343,8 @@ def hand_on_submit(session: str, *, owner: Optional[str], job_id: str, on: str, 
     try:
         with hand_lock(live, timeout):
             r = (read(session, live=live, assign_root=assign_root) if read is not None else
-                 read_world(session, live=live, assign_root=assign_root, notes=notes, provisional=provisional))
+                 read_world(session, live=live, assign_root=assign_root, notes=notes, provisional=provisional,
+                            noted=noted))
             unread = [f"COULD NOT READ: {u}" for u in r.unread] + dispute_lines(r)
             if not r.free:
                 return unread + [f"NEXT: no new cluster - {r.free_why}"]
