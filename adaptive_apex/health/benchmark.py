@@ -2709,6 +2709,9 @@ FAULT_CLASS: Dict[str, str] = {
     # tracked artifacts in place, which in a release is the live tree via the
     # junction
     "CL-1010": "K00:design",
+    # benchmark copies took data/ from a worktree, not the section 28.F live
+    # tree; runner docstring vs code
+    "CL-1011": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
