@@ -671,3 +671,24 @@ sha256 equal to round 4's; K6 states and figures to the digit on both seeds), **
 volume_spike 35, lead_lag 0, aux_extreme 0**, the cell-by-cell count section 11 made by hand. Any difference
 is a finding, stated, and is not averaged with round 4. The time will move with the machine's load and is
 reported as read.
+
+## 13. Results, round 5 — round 4 reproduced; the recommendation stands
+
+Read 2026-12-01. **Pre-registration 962a9b00 (section 12); the gate as run b4cf0b48, committed alone after it.**
+Records: `artifacts/mc_rcl880_1/live_round5_2026-11-29.json` and
+`artifacts/rcl880_1_options/step1_2026-11-29_seed20261111_cl1016r5.json`, `..._seed20261202_cl1016r5.json`.
+
+- **The corrected record is byte-identical to round 4's** (sha256 aecfed63c4bcaa2d...).
+- **K5 reproduces key for key**: aux_extreme 52 of 52 EQUAL, lead_lag 12 of 12, volume_spike 60 of 60; 0
+  WINDOW_DIFFERS, 0 NO_ROW; **all three adopt the 500-bar window.** Short walks: 192.7 s (185.0 s in round 4;
+  load).
+- **AUX_MOVED reads volume_spike 35, lead_lag 0, aux_extreme 0**, as predicted: the gate's count now equals
+  the cell-by-cell count section 11 made by hand.
+- **K6 reproduces to the digit on both seeds**: every field of the two step-1 summaries except the carried
+  cost equals round 4's; no option changes state.
+
+**Prediction: met in full. The decision rule, read on round 5:** no aux-fed family fails K5 and no option
+changes state, so **the recommendation in 7.1 stands as written: A5 + B7, with B4 as the fallback. B7's 20
+families are now measured on live inputs** (19 price families in rounds 2 and 3, 3 aux-fed families here).
+Round 4 (section 11) is kept as read. Its figures are the same as this round's, but this round is the one run
+in the order the rule asks.
