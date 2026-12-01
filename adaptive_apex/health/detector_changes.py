@@ -1375,6 +1375,34 @@ CHANGES: Tuple[Registered, ...] = (
                                     "family is ruled after its trial on the "
                                     "live store"),
         can_shadow=True),
+    Registered(
+        _c("F118", "budgeted gate timed out under its budget",
+           "CL-990: addendum 984's trigger ('the first TIMEOUT under a "
+           "three-times budget re-opens CL-423') had no reader; 10 of 26 "
+           "budgeted gates timed out under their budgets 212 times, 363.2 "
+           "gate-hours, 2026-11-09 to 11-30, with CL-423 FIXED and no row",
+           "HC.gates.budget_breach: per GATE_BUDGETS_S entry, BREACHED (a "
+           "TIMEOUT that ran the whole budget, since the entry's recorded "
+           "date) or HOLDS, OFF_RULE beside either when the budget is not "
+           "ceil(3 x measured); AMBER on any BREACHED or OFF_RULE"),
+        ("HC.gates.budget_breach",), (), 0,
+        (True, "on the live verdict store of 2026-11-30: AMBER, 10 BREACHED "
+               "(mc_f102 27, mc_f100 46, mc_f12 27, mc_f91 60, "
+               "mc_hunt_by_shape 21, mc_f21 27, four with one each on "
+               "11-30), 12 short timeouts set apart"),
+        (True, "tests/test_cl990_gate_budgets.py: a budget-reaching TIMEOUT "
+               "reads BREACHED and its finishing twin GREEN; a short "
+               "TIMEOUT, one before the recorded date and one after run_on "
+               "are not read"),
+        (True, "one receipt a night, in shadow until adopted; an unreadable "
+               "store or source files ERROR, a missing store SKIPPED"),
+        adjacent_by_hand=(True, "the short-timeout, pre-date, post-run_on, "
+                                "off-rule, undated-entry and undated-row "
+                                "plants, all through the shipped reader"),
+        prospective_by_hand=(False, "no unseen instance yet - shadow until a "
+                                    "budget is re-measured and a later "
+                                    "timeout breaches it"),
+        can_shadow=True),
 )
 
 

@@ -676,6 +676,21 @@ def main() -> int:
     receipts.append(commit_route_receipt(
         run_on, ".", shadow="HC.governance.commit_route" in in_shadow)[0])
 
+    # F118 / CL-990 (2026-12-01): CL-423 (C)'s ruled trigger, "the first
+    # TIMEOUT under a three-times budget re-opens CL-423" (addendum 984), read
+    # from the verdict store per budgeted gate. Changes no budget and no
+    # verdict. Born in shadow (H68). Guarded: never breaks the nightly.
+    try:
+        from adaptive_apex.health.gate_budgets import budget_breach_receipt
+        receipts.append(budget_breach_receipt(
+            run_on, ".", shadow="HC.gates.budget_breach" in in_shadow)[0])
+    except Exception as exc:                                 # noqa: BLE001
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="CAPABILITY", component_no=50,
+            component_label="Harness itself", question_id="HC.gates.budget_breach",
+            outcome="ERROR", seed=None, inputs_note="gate_budgets raised",
+            detail=f"could not run: {type(exc).__name__}: {exc}"))
+
     # 6y. F66 / CL-205 (2026-10-12): the artifacts folder is append-only by
     # standing rule and nothing watched it - 27 committed records lost a word
     # or were deleted in its history, 12 in one plain commit, each found by
