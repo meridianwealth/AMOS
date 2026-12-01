@@ -152,7 +152,56 @@ Three candidate gaps, and what separates them:
 
 ## 8. Own measurement: the confirmation on the live stores
 
-(Filled in below once the run ends; see the dated result.)
+*Dated result, 2026-12-01 03:44Z (session A8).* **The prediction FAILED: K03 seed 1 is MISSED on the live stores
+too.** The run was `py -3.14 scripts/run_health_benchmark.py --classes K03 --seeds 1 --no-fresh` from wt-A8 at
+72805209, with code from wt-A8 and stores from the live tree ("live stores: True"). The control took 6590.9 s and
+produced 1306 receipts. Noise was 1 receipt. Evidence was empty, and the run recorded the REGRESSION again
+(`artifacts/health_benchmark/history.jsonl`, the row with `"head": "72805209"`). By section 3's own rule, **this
+routing was wrong about the K03 miss**, and the detector is the suspect.
+
+**The detector, routed on the stores (measured on this tree and the live one).**
+- I planted K03 seed 1 into the kept live-stores control copy and called `reach.survey` and
+  `reach.reach_receipt(read_only=True)` directly (`scratchpad k03_probe.py`). `fold_agreement.py` IS in the
+  survey's unreached list. It is NOT in the record's (`reach_state.json`, recorded_on 2026-10-02, 105 modules
+  unreached). So it is a new module, and the receipt reads **AMBER, "208 built and not reached since the record
+  of 2026-10-02"**.
+- `reach_receipt` names only the first 6 of those (`named[:6]` + "(+N more)"). Sorted, `adaptive_apex/research/
+  fold_agreement.py` comes after compliance, data_vendors, execution and governance. **The plant is inside the
+  alarm, but no receipt text names it**, so `bm.judge` finds no alarm naming the plant: MISSED.
+- **The live estate's own record of what the detector did** (`data/health/harness_ledger.jsonl`, `HC.reach`):
+  AMBER every night since 2026-10-04. The count was 6 on 10-04, then 79 (10-09), 111 (10-14), 128 (10-24),
+  135 (11-03), 144 (11-08), 181 (11-17) and 205 (11-22 to 11-27). The record "shrinks as things are wired; it
+  never grows by itself" (reach.py), so every module built since 2026-10-02 and not reached is re-alarmed
+  nightly. The comment at the nightly's call site says *"The backlog is recorded, not re-alarmed"*
+  (`scripts/run_health_checker.py`, step 6j). **R4 (a): two owners disagree.** The intent is that only what joins
+  is raised. The code raises everything that has joined since one fixed night, 59 nights ago.
+- The benchmark caught K03 on 2026-10-02 and 10-03 because the list was then empty, or nearly so. It has been
+  unable to since about 10-04. Nobody ran it until 11-29.
+
+**Correction of sections 1-3 and 7 (R4 step skipped, named for the LEARN step):** step 5, *the store that records
+what actually happened*, was answered from the benchmark's history and the copy's store counts. **The live store
+of what the detector itself said, `harness_ledger.jsonl`, was not read.** Reading it would have shown a
+saturated AMBER at once. The worktree finding stands on its own evidence: 13 of 18 classes NOT PLANTED, a first
+night on every stateful check, 481 s against 6590.9 s. It is a REAL second defect, and 72805209 fixes it. **It is
+not the cause of the K03 miss.** G1 is retained as a separate defect. G2 is confirmed in a form not listed: not
+the 10-07 change, but **G4, a saturated alarm**. The record never re-bases, and the receipt truncates at 6, so a
+new instance is undistinguishable from 205 standing ones.
+
+**What CL-993 now owes (not built here; R3: a build that does not move the verdict is the finding).** HC.reach
+must name what joined SINCE THE LAST NIGHT apart from the standing backlog. The likely shape is a per-night diff
+against the previous report (`REPORT_BASENAME`), keeping the 10-02 record as the backlog count, with the new
+names listed first and never truncated away. It also needs a route for the 205-module backlog itself: wire, retire,
+or acknowledge each one. Some of the 205 may be false. `entries()` lists 16 `scripts/` files and no `tools/`, and
+some of the named modules (`governance/append_census.py`, `governance/claude_md_mapping.py`) are, by their
+names, tools-side. That shape is a policy for an alarm, so it goes through the four steps before any code.
+
+**Measured limit, carried:** one nightly in a live-stores copy took 6590.9 s and 8830.4 s on 2026-11-30,
+against 55.7-103.5 s in October. A full benchmark run (about 40 nightlies, 3 at a time) is now about a day
+or more.
+
+**Agreement (revised):** code (`named[:6]`, a record that never re-bases), the live detector record
+(`harness_ledger.jsonl`, AMBER at 205) and the planted probe (in the list, not in the text) agree on the K03
+cause. The only disagreement is the call-site comment against `reach_receipt`'s code, which is the finding.
 
 ## 9. Research, graded
 
