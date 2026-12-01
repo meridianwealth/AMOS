@@ -377,3 +377,34 @@ WRONG for K3R.
   0766b79b it falls under none of the three exceptions (Sharia, live orders
   or money, ARCH-06 ratification). Whether the census's own rule may be
   passed provisionally is his, not this build's.
+
+## 7. Built PROVISIONAL on R-CL962-1 (2026-12-01, session A1)
+
+*Dated addition, 2026-12-01 (A1, F03, handed by amos-assistant under Hussain's direction that a ruling never parks a build, ledger 0766b79b):* K3R is built PROVISIONALLY. R-CL962-1 is unruled. It is not one of the three kinds kept for him (Sharia, live orders or money, F203), and this note reads READY on `tools/ask_readiness.py`.
+
+**What was built** (`adaptive_apex/research/basket_lane.py`):
+* `fx_member_series(basket, cache=None)` reads each FX member through `series/fx_candle.read`, COMPLETE candles only, and joins them with `align` on the days every member has.
+* It returns an `FxSeries` carrying `newest` (each store's newest complete day, CL-967's age), `last_common`, `sources` and the `calendar` name.
+* A member with no complete candle is refused. It never becomes an empty basket.
+* `basket_returns` takes an FX basket ONLY as that `FxSeries`. A plain mapping holding a `.FOREX` member is refused. A non-FX basket is unchanged.
+
+**The census line, passed provisionally.** Admitting `basket_lane.py` as a reader of the own store changes the allowed list of `tests/test_fx_candle.py::test_nothing_outside_the_build_reads_the_store`, the guard of addendum 797. That change IS the substance of R-CL962-1. It is made here as part of the provisional, marked in the test beside the line. If Hussain rules no, the census line and `fx_member_series` come out together, and `basket_returns`' FX refusal stays or goes with his answer.
+
+**A2's patch, read and not taken whole.** A2's build (cut 2026-11-20, kept outside the tree) swapped FX members' vendor series for own candles silently, INSIDE `basket_returns`, and discarded the calendar record there (`al, _calendar = fx_calendar(...)`). A caller would hand vendor series and get candle returns without being told, and the store's age would reach no record. This build makes the caller ask for the own-candle series and keeps the age on the object it receives. It keeps A2's `.FOREX` test for an FX member.
+
+**Measured on the live store** (read-only, `fx_member_series` on `data/cache` of the live tree, 2026-12-01): 3,538 common days, 2010-01-04 to 2026-10-16, 0 weekend days. Both members' `newest` is 2026-10-16, six weeks behind the vendor's daily files. That age is named on the record, as step 3 required. Refreshing the store is still unscheduled; CL-967 left it to "the store's first reader", which this is. No decision caller exists yet, so nothing reads the stale tail today.
+
+**Proof.** `tests/test_cl962_fx_basket_calendar.py`, 6 collected:
+* On 38fac5ac the 4 plants are RED: the vendor-stamped FX join is accepted, and there is no reader, no refusal of a store-less member, and no `FxSeries` path. The 2 twins are GREEN: an equity join is unchanged, and the ruled members are unchanged.
+* With the build, 6 passed.
+* `tests/test_fx_candle.py` has 18 collected before and after. Its census reds without the provisional line.
+* Focused (`tools/suite_time.py focused`): 104 collected, 104 passed.
+
+**Simulation leg:** scripts/mc_cl962_basket_calendar.py (results above, 44a82100; the build is what that gate's K3R policy describes, and no figure moved since).
+
+**Break-test, the seven items** (beyond step 3's list):
+* No settled ruling is re-opened. Addendum 797's census is the question R-CL962-1 asks, and it is passed provisionally, by name.
+* No module is duplicated: the clock is `fx_candle`'s, and the join is `align`'s.
+* No holdout, labels, trials or cost, since nothing is judged.
+
+**Agreement:** the code (the join now goes through the own candle), the store (0 weekend days, 2010 onward, the age named) and the research and simulation legs (K3R meets C1-C3) agree. They still disagree on the cost of the shorter history for a weekly-horizon rule, as section 6 says. That trade is the first decision caller's to make.

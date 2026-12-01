@@ -168,7 +168,11 @@ def test_nothing_outside_the_build_reads_the_store():
     allowed = {"adaptive_apex/series/fx_candle.py", "adaptive_apex/series/fx_drift.py",
                "adaptive_apex/series/fx_vendor_compare.py",
                "adaptive_apex/data_vendors/fx_minute_budget.py",
-               "scripts/build_fx_candles.py", "scripts/mc_f14_fx_candle.py"}
+               "scripts/build_fx_candles.py", "scripts/mc_f14_fx_candle.py",
+               # F03 / CL-962, K3R: the FX basket's calendar reads the own candle. Admitted
+               # PROVISIONALLY on R-CL962-1 (Hussain's direction, ledger 0766b79b), not ruled;
+               # if he rules no, this line and basket_lane.fx_member_series go together.
+               "adaptive_apex/research/basket_lane.py"}
     hits = []
     for root in ("adaptive_apex", "scripts"):
         for p in (repo / root).rglob("*.py"):

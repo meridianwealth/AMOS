@@ -161,16 +161,77 @@ def align(series_by_member: Mapping[str, Sequence[Tuple[str, float]]]
             for m, s in series_by_member.items()}
 
 
-def basket_returns(series_by_member: Mapping[str, Sequence[Tuple[str, float]]],
-                   family: str, params, costs: Mapping[str, float],
+#: F03 / CL-962, K3R, PROVISIONAL on R-CL962-1 (research/R-CL962-basket-calendar.md, READY; gate
+#: scripts/mc_cl962_basket_calendar.py at 48a53573, results 44a82100). The name of the FX basket's calendar.
+FX_CALENDAR = ("own FX candle (series/fx_candle): one 17:00 New York day, weekdays, the days every member "
+               "has a COMPLETE candle; no vendor bar spliced in")
+
+
+@dataclass(frozen=True)
+class FxSeries:
+    """An FX basket's members on the own-candle calendar, with the store's age on the record.
+
+    `series`: member -> [(date, close)] on the common days. `newest`: each member store's newest
+    complete candle day (CL-967: the store has no refresh schedule, so a reader compares this with its
+    OWN decision day; no clock is read here). `last_common`: the basket's last day. `sources`: the files."""
+    series: Dict[str, list]
+    newest: Dict[str, Optional[str]]
+    last_common: Optional[str]
+    sources: Dict[str, Optional[str]]
+    calendar: str = FX_CALENDAR
+
+
+def _is_fx(member: str) -> bool:
+    return str(member).upper().endswith(".FOREX")
+
+
+def fx_member_series(basket: "Basket", cache=None) -> FxSeries:
+    """The FX basket's members read from the estate's OWN FX candle, joined on true common days.
+
+    F03 / CL-962 (K3R), PROVISIONAL on R-CL962-1. THE GAP: `align` intersects whatever stamps it is
+    handed, and the vendor's FX daily files are on two clocks (CHFZAR offset by a day in all 23 of its
+    measured quarters) and carry weekend bars since 2025 (CL-966), so a plain date join pairs returns a
+    day apart; step 4 measured the joined correlation at about half the truth (bias 0.17-0.34, against
+    0.011-0.018 on the own candle). Each member is read through `series/fx_candle.read` (COMPLETE candles
+    only); the calendar is their intersection, so a HOLE on one member drops the day for the basket and
+    is never filled from the vendor. A member with no complete candle is REFUSED, never an empty basket.
+    It is a reader of the own store, admitted by the provisional build (addendum 797's census)."""
+    if basket.lane != "fx":
+        raise BasketLaneMisuse(f"fx_member_series reads an FX basket, not {basket.lane!r}")
+    from adaptive_apex.series import fx_candle as FC
+    per: Dict[str, list] = {}
+    newest: Dict[str, Optional[str]] = {}
+    sources: Dict[str, Optional[str]] = {}
+    for m in basket.members:
+        cl = FC.read(m, cache)
+        rows = [(c.date, float(c.close)) for c in cl if c.close is not None]
+        if not rows:
+            raise BasketLaneMisuse(f"{m}: no complete own candle in {cl.source}; an FX member is never "
+                                   "joined on the vendor's date stamps (CL-962)")
+        per[m], newest[m], sources[m] = rows, cl.newest, cl.source
+    al = align(per)
+    days = [d for d, _ in next(iter(al.values()))]
+    return FxSeries(al, newest, days[-1] if days else None, sources)
+
+
+def basket_returns(series_by_member, family: str, params, costs: Mapping[str, float],
                    *, fills=None) -> list:
     """The equal-weight basket's per-bar NET returns on the common calendar.
 
     Each member runs the SAME rule on its own prices through
     `run_specifications.single_returns` (the creation path's own function, so
     nothing is re-implemented) with ITS OWN cost at N/B; the basket's bar is
-    the mean of its members' bars. Returned as [(date, return)]."""
+    the mean of its members' bars. Returned as [(date, return)].
+
+    F03 / CL-962 (PROVISIONAL on R-CL962-1): an FX basket is taken ONLY as the `FxSeries` that
+    `fx_member_series` returns. A plain mapping holding a `.FOREX` member is refused: its stamps are
+    the vendor's, which this function cannot put on one clock."""
     import scripts.run_specifications as rs
+    if isinstance(series_by_member, FxSeries):
+        series_by_member = series_by_member.series
+    elif any(_is_fx(m) for m in series_by_member):
+        raise BasketLaneMisuse("an FX basket is read from the own FX candle: pass "
+                               "fx_member_series(basket), never the vendor's daily series (CL-962)")
     al = align(series_by_member)
     missing = [m for m in al if m not in costs]
     if missing:
