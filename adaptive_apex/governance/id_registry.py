@@ -3302,6 +3302,11 @@ CL_DISPOSITION: dict = {
     "926": FOLDED_DONE,
     "940": FOLDED_DONE,
     "1008": FOLDED_DONE,
+    # F236 (session A6, 2026-12-01, ledger addendum 1467; vault 16bbdfb4): a run day whose derived fresh seed equals a
+    # fixed seed is named on the gate's release result (fresh_collapsed); a malformed R24 seeds field is named, never a
+    # crash. Build 02b1e619
+    "1004": FOLDED_DONE,
+    "1012": FOLDED_DONE,
 }
 
 

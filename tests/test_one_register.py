@@ -1492,8 +1492,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "76a89cc89b78a8589b10112935dbfcd47eb6e8fe"~~   # its pin, struck 2026-11-30 by the F10 / CL-1005 fold below
 #: ~~UNFOLDED_CL_BASELINE = 124~~   # struck 2026-12-01 by the F250 fold below; was: 2026-11-30 by the F10 / CL-1005 fold (A3, ledger addendum 1462; left since the pin 76a89cc: CL-1005; arrived: CL-1008) MEASURED with tools/ratchet_pin.py at vault 392360f
 #: ~~UNFOLDED_CL_VAULT = "392360fb932c187cc9a7f614dd14d103c0cacbfe"~~   # its pin, struck 2026-12-01 by the F250 fold below
-UNFOLDED_CL_BASELINE = 122   # 2026-12-01 by the F250 / CL-926 + CL-940 + CL-1008 fold (A1, ledger addendum 1463; left since the pin 392360f: CL-926, CL-940, CL-1008; arrived: CL-1009) MEASURED with tools/ratchet_pin.py at vault 18d91c5
-UNFOLDED_CL_VAULT = "18d91c5a277749c70a7631a2658cf6f1b56497e3"
+#: ~~UNFOLDED_CL_BASELINE = 122~~   # struck 2026-12-01 by the F236 / CL-1004 + CL-1012 fold below; was: 2026-12-01 by the F250 / CL-926 + CL-940 + CL-1008 fold (A1, ledger addendum 1463; left since the pin 392360f: CL-926, CL-940, CL-1008; arrived: CL-1009) MEASURED with tools/ratchet_pin.py at vault 18d91c5
+#: ~~UNFOLDED_CL_VAULT = "18d91c5a277749c70a7631a2658cf6f1b56497e3"~~   # its pin, struck 2026-12-01 by the F236 fold below
+UNFOLDED_CL_BASELINE = 123   # 2026-12-01 by the F236 / CL-1004 + CL-1012 fold (A6, ledger addendum 1467; left since the pin 18d91c5: CL-1004 (CL-1012 arrived and folded); arrived: CL-1010, CL-1011) MEASURED with tools/ratchet_pin.py at vault 16bbdfb
+UNFOLDED_CL_VAULT = "16bbdfb4e9891f723894a75b8b952a54ad9fc673"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2894,6 +2896,8 @@ FOLDED_CL_IDS = frozenset({
     "926",    # FOLDED_DONE - declared turn states, the RUNNABLE re-prompt, release notices; wired 66d48b6d (F250, af8ab8af, addenda 1397 and 1463)
     "940",    # FOLDED_DONE - the ruled 30/55-minute timer waking amos-assistant; wired 66d48b6d (F250, 0f4cc3f4, addenda 1406 and 1463)
     "1008",   # FOLDED_DONE - the notices record stamps each post and delivery with the poll's instant and date (F250, b83e5ffd, addendum 1463)
+    "1004",   # FOLDED_DONE - a run day collapsing the fresh seed into a fixed one is named on the gate's result (F236, 02b1e619, addendum 1467)
+    "1012",   # FOLDED_DONE - a malformed R24 seeds field is named, never a crash (F236, 02b1e619, addendum 1467)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
