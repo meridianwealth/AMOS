@@ -33,6 +33,10 @@ is read once, by `scripts/run_backup.py`):
   `restore_drill` the copy restored into a scratch directory: each bundle
                   cloned and every recorded head and tree compared, every store
                   re-hashed against the manifest.
+  `store_restore_drill` (CL-974, quarterly as ruled) every copied live store
+                  restored into a scratch tree and diffed against the LIVE
+                  tree: row count, last-row hash and byte prefix for `.jsonl`,
+                  sha256 or a write after the copy began for the rest.
   `remote_drill`  (CL-749) the off-site remote restored: the declared ref
                   cloned BACK from the declared URL, the acknowledged head
                   found and reachable in it, every object re-hashed by fsck.
@@ -40,7 +44,8 @@ is read once, by `scripts/run_backup.py`):
                   copy, never a directory this module did not write.
   `reading`       the record's verdict for the watcher: OK, NEVER_RUN, STALE,
                   REFUSED, FAILED, REMOTE_MISMATCH, REMOTE_DRILL_FAILED,
-                  DRILL_FAILED, DRILL_OVERDUE, REMOTE_DRILL_OVERDUE.
+                  DRILL_FAILED, DRILL_OVERDUE, REMOTE_DRILL_OVERDUE,
+                  STORE_DRILL_FAILED, STORE_DRILL_OVERDUE.
 
 WHAT IT DOES THAT THE ROW'S CHECK DOES NOT REQUIRE (R3). (1) G5(b) and G5(c):
 the 2026-10-22 poisoning (fb81af0, author `t <t@t>`) was REPAIRED inside the same
@@ -105,6 +110,11 @@ KEEP_DAILY, KEEP_WEEKLY, KEEP_MONTHLY = 7, 0, 0
 #: is due when the newest drill on record is this many days old; a nightly drill
 #: (every_days 1, about ten seconds at the real size) is PROPOSED as R-CL368-2.
 DRILL_EVERY_DAYS = 30
+#: The STORE-restore drill (F104 / CL-974). RULED: "a QUARTERLY scratch-restore
+#: drill" (run-5 decision 6, ledger note 905f4bc5). 91 = 365.25 / 4 rounded
+#: down, chosen a priori to turn the ruled word into days; it runs beside the
+#: monthly drill above (863), which it does not replace.
+STORE_DRILL_EVERY_DAYS = 91
 #: Free space kept back on the destination beyond the estimated copy, a priori.
 RESERVE_BYTES = 5 * 1024 ** 3
 #: A working-copy file above this size is named and not copied, a priori: the
@@ -790,6 +800,115 @@ def restore_drill(copy_dir: str, scratch: str) -> DrillResult:
 
 
 @dataclass
+class StoreDrillResult:
+    stamp: str
+    ok: bool
+    seconds: float
+    stores: int = 0            # store entries the copy's manifest holds
+    restored: int = 0          # written to the scratch tree and re-hashed equal
+    held: int = 0              # `.jsonl`: the restored rows are a byte prefix of live
+    grown_rows: int = 0        # rows live appended after the copy, summed
+    unchanged: int = 0         # whole-file: same sha256 as live
+    changed_since: int = 0     # whole-file: differs, live written after the copy began
+    born_since: int = 0        # live store the copy lacks, written after the copy began
+    gone_since: int = 0        # copied store no longer in the live tree
+    problems: List[str] = field(default_factory=list)
+
+
+def _last_row_sha(data: bytes) -> Optional[str]:
+    rows = data.splitlines(keepends=True)
+    return hashlib.sha256(rows[-1]).hexdigest()[:16] if rows else None
+
+
+def store_restore_drill(copy_dir: str, live: str, scratch: str, *,
+                        copy_started_epoch: float) -> StoreDrillResult:
+    """F104 / CL-974, RULED (ledger note 905f4bc5, run-5 decision 6): restore
+    the copy's every live store to `scratch` at its own `data/` path, then diff
+    each against the LIVE tree. `restore_drill` tests the copy against its own
+    manifest; this tests it against the thing it is a copy of.
+
+    Per store. RESTORE: written to `<scratch>/<data path>` and re-hashed from
+    there against the manifest. `.jsonl` (append-only): the restored row count
+    and last-row hash are compared with the live store's row at the same
+    position, and the restored bytes must be a byte PREFIX of live (rows
+    appended since the copy are the one allowed difference; a live store with
+    fewer rows than its copy is a problem, whenever written). Any other file:
+    an equal sha256, or a live file written AFTER `copy_started_epoch` (the
+    caller's clock, S8). A live store the copy lacks is a problem unless born
+    after the copy began; a copied store gone from live is counted, not judged
+    (`live_stores.lost_stores` owns live loss).
+
+    WHAT IT DOES NOT DO: read the stores through their loaders, or restore
+    the vendor cache, which the copy excludes (SKIP_DATA_DIRS)."""
+    t0 = time.perf_counter()
+    stamp = os.path.basename(os.path.normpath(copy_dir))
+    res = StoreDrillResult(stamp, False, 0.0)
+    probs = res.problems
+    try:
+        man = json.loads(Path(copy_dir, MANIFEST).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        probs.append(f"manifest unreadable: {exc}")
+        res.seconds = round(time.perf_counter() - t0, 2)
+        return res
+    copied = {k[len("stores/"):]: v for k, v in man.get("files", {}).items() if k.startswith("stores/")}
+    res.stores = len(copied)
+    live_set = set(_store_files(live))
+
+    def written_after(rel: str) -> bool:
+        try:
+            return os.path.getmtime(os.path.join(live, rel)) > copy_started_epoch
+        except OSError:
+            return False
+
+    for rel, entry in sorted(copied.items()):
+        src = os.path.join(copy_dir, "stores", rel)
+        dst = os.path.join(scratch, rel)
+        if not os.path.isfile(src):
+            probs.append(f"{rel}: missing from the copy")
+            continue
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst)
+        with open(dst, "rb") as fh:
+            got = fh.read()
+        if hashlib.sha256(got).hexdigest() != entry.get("sha256"):
+            probs.append(f"{rel}: restored bytes differ from the manifest")
+            continue
+        res.restored += 1
+        if rel not in live_set:
+            res.gone_since += 1
+            continue
+        lv, note = _read_store(os.path.join(live, rel))
+        if lv is None:
+            res.gone_since += 1
+            continue
+        if rel.endswith(".jsonl"):
+            nr, nl = got.count(b"\n"), lv.count(b"\n")
+            if nl < nr:
+                probs.append(f"{rel}: live holds {nl} row(s), its copy {nr}")
+            elif lv[:len(got)] != got:
+                live_at = _last_row_sha(lv[:len(got)]) if got else None
+                probs.append(f"{rel}: restored rows are not a prefix of live "
+                             f"({nr} rows, last-row {_last_row_sha(got)}, live row {nr} {live_at})")
+            else:
+                res.held += 1
+                res.grown_rows += nl - nr
+        elif hashlib.sha256(lv).hexdigest() == entry.get("sha256"):
+            res.unchanged += 1
+        elif written_after(rel):
+            res.changed_since += 1
+        else:
+            probs.append(f"{rel}: differs from live, and live was last written before the copy began")
+    for rel in sorted(live_set - set(copied)):
+        if written_after(rel):
+            res.born_since += 1
+        else:
+            probs.append(f"{rel}: a live store not in the copy, written before the copy began")
+    res.ok = not probs
+    res.seconds = round(time.perf_counter() - t0, 2)
+    return res
+
+
+@dataclass
 class RemoteDrillResult:
     target: str
     ok: bool
@@ -947,7 +1066,7 @@ def reading(rows: Sequence[dict], now_epoch: float, *, stale_hours: float = STAL
             drill_every_days: int = DRILL_EVERY_DAYS) -> dict:
     """The record's verdict. `state` is one of OK, NEVER_RUN, STALE, REFUSED,
     FAILED, REMOTE_MISMATCH, REMOTE_DRILL_FAILED, DRILL_FAILED, DRILL_OVERDUE,
-    REMOTE_DRILL_OVERDUE; `severity` RED for a secret refused or a remote that
+    REMOTE_DRILL_OVERDUE, STORE_DRILL_FAILED, STORE_DRILL_OVERDUE (CL-974); `severity` RED for a secret refused or a remote that
     does not hold, or cannot give back, what was pushed, AMBER otherwise, None for
     OK. A run that pushed nothing because push was not enabled is a COPY-only
     run, not a failure: whether to push nightly is Hussain's (859)."""
@@ -976,6 +1095,12 @@ def reading(rows: Sequence[dict], now_epoch: float, *, stale_hours: float = STAL
     if last.get("drill_ok") is False:
         return {"state": "DRILL_FAILED", "severity": "AMBER",
                 "why": f"{last.get('stamp')}: the restore drill failed: {str(last.get('drill_problems'))[:200]}"}
+    if last.get("store_drill_ok") is False:
+        # CL-974: AMBER like DRILL_FAILED (chosen a priori): the same claim,
+        # that the copy gives the estate back, tested against the live tree.
+        return {"state": "STORE_DRILL_FAILED", "severity": "AMBER",
+                "why": f"{last.get('stamp')}: the store-restore drill failed: "
+                       f"{str(last.get('store_drill_problems'))[:200]}"}
     refused = [p["target"] for p in pushes if p.get("refused")]
     if refused:
         return {"state": "REFUSED", "severity": "AMBER",
@@ -994,6 +1119,10 @@ def reading(rows: Sequence[dict], now_epoch: float, *, stale_hours: float = STAL
     if now_epoch - (max(drills) if drills else first) > grace:
         return {"state": "DRILL_OVERDUE", "severity": "AMBER",
                 "why": "no passing restore drill within " + f"{drill_every_days + 2} days"}
+    sdrills = [float(r.get("epoch") or 0) for r in runs if r.get("store_drill_ok") is True]
+    if now_epoch - (max(sdrills) if sdrills else first) > (STORE_DRILL_EVERY_DAYS + 2) * 86400:
+        return {"state": "STORE_DRILL_OVERDUE", "severity": "AMBER",
+                "why": f"no passing store-restore drill within {STORE_DRILL_EVERY_DAYS + 2} days (CL-974)"}
     pushing = [float(r.get("epoch") or 0) for r in runs if any(p.get("pushed") for p in r.get("pushes", []))]
     if pushing:
         rdrills = [float(r.get("epoch") or 0) for r in runs if r.get("remote_drill_ok") is True]

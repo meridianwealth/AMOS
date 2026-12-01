@@ -57,6 +57,8 @@ def main(argv=None) -> int:
     ap.add_argument("--no-copy", action="store_true")
     ap.add_argument("--drill", choices=("due", "always", "never"), default="due")
     ap.add_argument("--drill-every-days", type=int, default=B.DRILL_EVERY_DAYS)
+    ap.add_argument("--store-drill", choices=("due", "always", "never"), default="due",
+                    help="the quarterly store-restore drill against the live tree (CL-974)")
     ap.add_argument("--keep-daily", type=int, default=B.KEEP_DAILY)
     ap.add_argument("--keep-weekly", type=int, default=B.KEEP_WEEKLY)
     ap.add_argument("--keep-monthly", type=int, default=B.KEEP_MONTHLY)
@@ -109,6 +111,18 @@ def main(argv=None) -> int:
             with tempfile.TemporaryDirectory(prefix="amos_drill_") as scratch:
                 d = B.restore_drill(c.path, scratch)
             row.update(drill_ok=d.ok, drill_s=d.seconds, drill_checked=d.checked, drill_problems=d.problems[:10])
+        # CL-974: the quarterly store-restore drill, the night's own copy diffed
+        # against the live tree minutes after it was taken ("now" is its start)
+        sdue = a.store_drill == "always" or (a.store_drill == "due" and B.drill_due(
+            rows, stamp, B.STORE_DRILL_EVERY_DAYS, key="store_drill_ok"))
+        if c.ok and sdue:
+            with tempfile.TemporaryDirectory(prefix="amos_sdrill_") as scratch:
+                s = B.store_restore_drill(c.path, live, scratch, copy_started_epoch=now)
+            row.update(store_drill_ok=s.ok, store_drill_s=s.seconds, store_drill_problems=s.problems[:10],
+                       store_drill_problem_count=len(s.problems),
+                       store_drill={k: getattr(s, k) for k in ("stores", "restored", "held", "grown_rows",
+                                                               "unchanged", "changed_since", "born_since",
+                                                               "gone_since")})
         if c.ok:
             verified = [r["stamp"] for r in rows if r.get("copy_ok") and r.get("drill_ok") is not False]
             verified.append(stamp)
@@ -153,6 +167,7 @@ def main(argv=None) -> int:
     B.append_record(row, rec_path)
     print(json.dumps(B.reading(B.read_records(rec_path), now, drill_every_days=a.drill_every_days), indent=1))
     bad = (row["copy_ok"] is False or row.get("drill_ok") is False or row.get("remote_drill_ok") is False
+           or row.get("store_drill_ok") is False
            or any(p.get("refused") or (p.get("attempted") and not p.get("matches")) for p in row["pushes"]))
     return 1 if bad else 0
 

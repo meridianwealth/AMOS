@@ -1,0 +1,15 @@
+{
+ "stamp": "2026-12-01",
+ "ok": true,
+ "seconds": 13.57,
+ "stores": 1463,
+ "restored": 1463,
+ "held": 314,
+ "grown_rows": 6090,
+ "unchanged": 1091,
+ "changed_since": 36,
+ "born_since": 35,
+ "gone_since": 22,
+ "problems": [],
+ "problem_count": 0
+}

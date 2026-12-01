@@ -1,0 +1,26 @@
+seed 974 healthy             drill PASS  manifest-only PASS  ruled-only PASS
+seed 974 appended            drill PASS  manifest-only PASS  ruled-only PASS
+seed 974 rewritten_after     drill PASS  manifest-only PASS  ruled-only PASS
+seed 974 born_after          drill PASS  manifest-only PASS  ruled-only PASS
+seed 974 gone_after          drill PASS  manifest-only PASS  ruled-only PASS
+seed 974 copy_row_lost       drill FAIL  manifest-only PASS  ruled-only FAIL
+seed 974 middle_row_changed  drill FAIL  manifest-only PASS  ruled-only PASS
+seed 974 flipped_restore     drill FAIL  manifest-only FAIL  ruled-only FAIL
+seed 974 missing_from_copy   drill FAIL  manifest-only FAIL  ruled-only FAIL
+seed 974 live_not_copied     drill FAIL  manifest-only PASS  ruled-only FAIL
+seed 974 stale_whole_file    drill FAIL  manifest-only PASS  ruled-only FAIL
+seed 974 live_shrunk         drill FAIL  manifest-only PASS  ruled-only FAIL
+seed 20261201 healthy             drill PASS  manifest-only PASS  ruled-only PASS
+seed 20261201 appended            drill PASS  manifest-only PASS  ruled-only PASS
+seed 20261201 rewritten_after     drill PASS  manifest-only PASS  ruled-only PASS
+seed 20261201 born_after          drill PASS  manifest-only PASS  ruled-only PASS
+seed 20261201 gone_after          drill PASS  manifest-only PASS  ruled-only PASS
+seed 20261201 copy_row_lost       drill FAIL  manifest-only PASS  ruled-only FAIL
+seed 20261201 middle_row_changed  drill FAIL  manifest-only PASS  ruled-only PASS
+seed 20261201 flipped_restore     drill FAIL  manifest-only FAIL  ruled-only FAIL
+seed 20261201 missing_from_copy   drill FAIL  manifest-only FAIL  ruled-only FAIL
+seed 20261201 live_not_copied     drill FAIL  manifest-only PASS  ruled-only FAIL
+seed 20261201 stale_whole_file    drill FAIL  manifest-only PASS  ruled-only FAIL
+seed 20261201 live_shrunk         drill FAIL  manifest-only PASS  ruled-only FAIL
+manifest-only passed 10 fault world(s); ruled-only passed 2 middle_row_changed
+GREEN
