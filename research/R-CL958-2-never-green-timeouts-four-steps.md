@@ -11,7 +11,6 @@ Session A6, F74-STANDING-REDS-UNOWNED / CL-958, 2026-12-01.
   - A dated note under 984 raised the budgeted cap to 4.
   - Whether a gate's red is a budget or an owner's defect is not a call a session makes alone (S10).
 
-**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -436,3 +435,81 @@ checks that.
 - **One added check, which reads nothing new:** the gate prints the joint P and the per-gate P of
   round 1's printed run. It then states whether the two runs are equal, so a difference between
   the rounds would be visible.
+
+## 5. Step 4c — results, against the pre-registration at 5b4b27ed as re-registered at 272bda6f
+
+**The run:**
+- `scripts/mc_rcl958_2_unbudgeted_slowdown_r2.py`, committed alone at 939e45cc after the
+  re-registration 272bda6f.
+- It is round 1's replay (af6ba8f0), with the R24 literal's form corrected (section 4b).
+- It printed *"round 1 compared: EQUAL (round 1 joint P 0.000412)"*.
+- Read only, on the live `gate_verdicts.jsonl`, rows through 2026-11-30.
+- One run, deterministic, so a re-run reads the same figures.
+
+**The gate's own words, in full:**
+- *"U 402 gates; R 1611 post-period runs (70 TIMEOUT); finished-ratio median 1.82 p90 4.42"*
+- *"mc_cl245_weekly_cadence: solo 810.5 s, post-period release runs 0 (finished 0; all release
+  runs 25); p(finish <= 900 s) 0.119; P(0 of 0) 1"*
+- *"mc_f12_station_four_step: solo 869.9 s, post-period release runs 10 (finished 0; all release
+  runs 15); p(finish <= 900 s) 0.062; P(0 of 10) 0.527"*
+- *"mc_f12_station_refined: solo 843.5 s, post-period release runs 10 (finished 0; all release
+  runs 14); p(finish <= 900 s) 0.085; P(0 of 10) 0.411"*
+- *"mc_f12_station_rejudge: solo 507.1 s, post-period release runs 10 (finished 0; all release
+  runs 14); p(finish <= 900 s) 0.466; P(0 of 10) 0.0019"*
+- *"plants {'P-FAST': True, 'P-SLOW': True, 'P-EXCLUDED': True, 'P-POPULATED': True}"*
+- *"VERDICT: LANE-SPECIFIC (route to owners) (joint P 0.000412 vs 0.05)"*
+
+**Read against the rule:** the plants held, and the joint P is 0.000412, below 0.05. So the verdict
+is **LANE-SPECIFIC**, read once, and nothing was re-run.
+
+**Reported, not decided** (the joint rule decides; this is what it is made of):
+- **The unbudgeted pool slowed far more than the budgeted pool.** Its median ratio is 1.82 and its
+  p90 4.42, against 1.27 and 2.69 (3.1). So 3.1's mismatch is mostly that the budgeted gates'
+  slowdown understated the pool's.
+- **f12_station_four_step and f12_station_refined ARE consistent with contention** under the pool's
+  own slowdown (P 0.53 and 0.41).
+- **The joint verdict is carried by f12_station_rejudge alone.** It should finish about half the
+  time, and it finished 0 of 10 (P 0.0019). Something about rejudge in the lane differs from its
+  wt-A6 solo run.
+  - Its own docstring reads the live `bg_failures.jsonl`.
+  - That store is 47 MB and growing, which is one candidate. It is not tested here.
+- **cl245** has no release run dated in the period: its 25 release rows carry no date. So it adds
+  nothing to the verdict, and its 810.5 s solo figure stands untested against the lane.
+
+**Agreement:**
+- The record leg, the research leg and the code leg agree that contention is real and measured
+  here: the pool's p90 is 4.42 times its own pre-period median, the RAFT and Shaker direction (A),
+  and the cap at 4 budgeted gates.
+- They disagree only on f12_station_rejudge. The pool's load does not explain its timeouts, and
+  Luo (A) warns that such a timing failure is sometimes a real defect.
+
+**Simulation leg:** scripts/mc_rcl958_2_unbudgeted_slowdown_r2.py
+
+### 5.1 The ask, as it goes to Hussain (R-CL958-2)
+
+**Question.** Nine simulation gates have never passed at the nightly promotion. Each times out at
+the 900 s default. Do they get time budgets, owners, or neither? Your rule (addendum 984) gives a
+gate that outruns 900 s alone a budget of three times its solo runtime.
+
+**Recommendation, per gate:**
+
+| Gate(s) | Recommendation |
+|---|---|
+| cl616_robust_szz, cl894_world_inputs | **Budget by your 984 rule**: 20,912 s and 18,436 s (three times solo 6,970.6 s and 6,145.3 s, both GREEN alone). They are exactly the rule's scope, gates that outrun 900 s solo. **This is the ruling asked**, because each holds a budgeted slot for 5 to 6 hours. |
+| cl490_whole_window | Route to its owner, OPEN CL-588 (it reads RED by the day's seed). No budget: a budget would only turn its timeout into its own red. |
+| cl880_forward_label | Route to its owner, A9's R-CL880-1 under F230 (a step-4 result in progress). No budget, for the same reason. |
+| meta_plants_fire | Route to CL-1010's holder (A5). It has no finite solo time (3 h and more), and it rewrites tracked artifacts in place. No budget. |
+| f12_station_rejudge | Route to its owner (F12-ENSEMBLE-STATION, owner with you): the lane slows it beyond what the machine's load explains. No budget. |
+| f12_station_four_step, f12_station_refined | No budget. Their timeouts are consistent with the machine's contention since 2026-11-20, which is CL-946's. The step-4 verdict routes the four as a group to owners, and that is carried as written; it is reported here that for these two the per-gate figures point at contention. |
+| cl245_weekly_cadence | No budget. No release run is dated in the period, so its solo 810.5 s is untested against the lane. Its RED is your accepted R-CL245-1 clause. |
+
+**A LEFTOVER for your attention.** The 984 rule's own re-open condition (*"the first TIMEOUT under
+a three-times budget re-opens this"*) has fired 32 times since 2026-11-20: 20% of budgeted release
+runs. Re-opening it is CL-423's route, not this ask's.
+
+**Why not the others:**
+- **Budgets for all nine:** two would only turn their timeouts into their own reds. One has no
+  finite time, and four have solo figures that do not predict the lane.
+- **The status quo:** nobody can tell a slow gate from a loaded machine from a defect.
+- **Running the slow-under-load group solo (SOLO_GATES):** your ruling for SOLO_GATES covers one
+  timing-ratio gate. Running them solo also removes only the release's own batch, not peers.
