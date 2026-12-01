@@ -1496,8 +1496,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "18d91c5a277749c70a7631a2658cf6f1b56497e3"~~   # its pin, struck 2026-12-01 by the F236 fold below
 #: ~~UNFOLDED_CL_BASELINE = 123   # 2026-12-01 by the F236 / CL-1004 + CL-1012 fold (A6, ledger addendum 1467; left since the pin 18d91c5: CL-1004 (CL-1012 arrived and folded); arrived: CL-1010, CL-1011) MEASURED with tools/ratchet_pin.py at vault 16bbdfb~~   # struck 2026-12-01 by the F45 / CL-1013 fold below
 #: ~~UNFOLDED_CL_VAULT = "16bbdfb4e9891f723894a75b8b952a54ad9fc673"~~   # its pin, struck 2026-12-01 by the F45 fold below
-UNFOLDED_CL_BASELINE = 123   # 2026-12-01 by the F45 / CL-1013 fold (A10, ledger addendum 1468; CL-1013 arrived and folded, so nothing left or arrived since the pin 16bbdfb) MEASURED with tools/ratchet_pin.py at vault e350fbc
-UNFOLDED_CL_VAULT = "e350fbc5406de8bed103a5f3529838aebd76dc5f"
+#: ~~UNFOLDED_CL_BASELINE = 123   # 2026-12-01 by the F45 / CL-1013 fold (A10, ledger addendum 1468; CL-1013 arrived and folded, so nothing left or arrived since the pin 16bbdfb) MEASURED with tools/ratchet_pin.py at vault e350fbc~~   # struck 2026-12-01 by the F20 / CL-1011 fold below
+#: ~~UNFOLDED_CL_VAULT = "e350fbc5406de8bed103a5f3529838aebd76dc5f"~~   # its pin, struck 2026-12-01 by the F20 fold below
+UNFOLDED_CL_BASELINE = 124   # 2026-12-01 by the F20 / CL-1011 fold (A8, ledger addendum 1466; left since the pin e350fbc: CL-1011; arrived: CL-1014, CL-1015) MEASURED with tools/ratchet_pin.py at vault 627abab
+UNFOLDED_CL_VAULT = "627abab94b1bd6f567044dbaa3ecd3a0b15f0abb"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2901,6 +2903,7 @@ FOLDED_CL_IDS = frozenset({
     "1004",   # FOLDED_DONE - a run day collapsing the fresh seed into a fixed one is named on the gate's result (F236, 02b1e619, addendum 1467)
     "1012",   # FOLDED_DONE - a malformed R24 seeds field is named, never a crash (F236, 02b1e619, addendum 1467)
     "1013",   # FOLDED_DONE - verify_citations fails an addendum citing a file a clone cannot carry (F45, 90976e57, addendum 1468)
+    "1011",   # FOLDED_DONE - the health benchmark copies the LIVE stores, never a worktree's empty ones (F20, 72805209, addendum 1466)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

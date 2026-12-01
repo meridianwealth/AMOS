@@ -3311,6 +3311,10 @@ CL_DISPOSITION: dict = {
     # an addendum citing a file a clone cannot carry, reading the same unresolvable_paths as the suite node.
     # Build 90976e57
     "1013": FOLDED_DONE,
+    # F20 (session A8, 2026-12-01, ledger addendum 1466; vault ad537e50): CL-1011 a benchmark copy made from a
+    # worktree carried no live stores; the benchmark now copies the LIVE stores (stores_root/live_root).
+    # Build 72805209, door dcd62e8d
+    "1011": FOLDED_DONE,
 }
 
 
