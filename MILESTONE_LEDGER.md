@@ -113957,3 +113957,37 @@ LEFTOVERS:
 - CL-1009's door lines (FAULT_CLASS and the F46 rows tuple) are A4's to land, and the fold note entry for 1009 follows them — `CL-1009`
 
 FILES. Build 1993d43c: `adaptive_apex/governance/register_schema.py` (new), `adaptive_apex/governance/safe_commit.py` (`plan`), `tools/safe_commit.py` (`_land`, `main`, docstring), `tests/test_cl1009_register_schema_route.py` (new), `research/R-CL1009-register-schema-route.md` (new). Vault 18d91c5a (six register cells). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1466 — F20 / CL-993 routed to its real cause (HC.reach is a saturated alarm), and CL-1011 split off and FIXED: a benchmark copy made from a worktree carried no live stores (session A8, worktree wt-A8, 2026-12-01)
+
+**Handed** by the dispatcher, batch B-2026-11-30 (Hussain, "approved"). Row CL-993: the health benchmark's K03 BUILT-NOT-CALLED plant on seed 1 was CAUGHT in October and MISSED on 2026-11-29 (d2eb8a15).
+
+**First route, and what it found.** The 2026-11-29 run was made from worktree wt-A1. `scripts/run_health_benchmark.py` copies its own tree, and under ARCH-06 §28.F a worktree holds no live stores. The copy therefore had 6 `data/health` entries against 104 live, and no `reach_state.json`, so 13 of 18 classes were NOT PLANTED. That is a real defect, now logged through the door as **CL-1011** (K05, F20, vault ad537e50, door lines dcd62e8d) and **FIXED at 72805209**:
+- `make_estate_copy` takes `data/` from `benchmark.stores_root`, the §28.F resolver over `governance/live_root.py` `live_root`, and takes code from the session's tree;
+- the runner refuses to record a run whose stores are not the live tree's (exit 4) and records the store root on every row;
+- the ratchet reads only rows taken on the live stores (`ratchet_previous`; `LIVE_STORES_UNPROVEN_FROM = "2026-10-28"`, chosen a priori from the §28.F ruling date, addendum 932);
+- `scripts/fix_blast.py` `make_before` takes the same stores.
+
+Plants `tests/test_cl993_benchmark_live_stores.py`: 11 collected. On the base 0f29ed8f, 10 RED and 1 GREEN (the behavioural twin). On the build, 11 passed.
+
+**The prediction failed, and that is the finding (R3).** I re-ran K03 seed 1 on the LIVE stores (5fe438bf, head 72805209, `"stores": {"live": true}`). It is MISSED again, and REGRESSION is recorded again. The cause is the detector:
+- **HC.reach is a saturated alarm.** Its record (`reach_state.json`, 2026-10-02) never re-bases. The live `data/health/harness_ledger.jsonl` (evidence@eebb0aeb2a16:data/health/harness_ledger.jsonl) reads AMBER every night since 2026-10-04, growing 6 → 205 modules.
+- `reach_receipt` names only the first six. In a planted live-stores copy, `fold_agreement.py` is inside the 208-module AMBER and in no receipt text.
+- R4 (a): the nightly's call-site comment says *"The backlog is recorded, not re-alarmed"*; the code does the opposite.
+
+The full route is in `research/R-CL993-benchmark-copied-a-worktree.md` §8. CL-993 stays OPEN with this cause, and its Where cell carries the exact failing node for the closes (vault 8c48e40a, corrected 96c8cbf9).
+
+**Measured limit.** One nightly in a live-stores copy took 6590.9 s and 8830.4 s on 2026-11-30, against 55.7-103.5 s in October. A full benchmark run is now a day or more.
+
+**Tests.** The plants as above. A focused set of 17 files touching the changed modules: 360 collected, 359 passed. The one red is `tests/test_health_benchmark.py::test_the_recorded_history_holds_no_regression`, which is CL-993's. Fault-class and door tests: 42 collected, 42 passed.
+
+**Learn (step 23).** My correction, and the R4 step I skipped: **step 5**, *the store that records what actually happened*. I read the benchmark's history and the copy's store counts, but not the detector's OWN live record (`harness_ledger.jsonl`), which shows the saturation at a glance.
+
+**Next.** On amos-assistant's word, the HC.reach fix goes through the four steps after a /clear: name what joined since the last night first and untruncated, carry the backlog as a count, and route the 205-module backlog (`entries()` lists no `tools/`, so some may be false). Per Hussain's 2026-10-05 word, a health-checker upgrade needs no ruling wait. An ask is raised only if routing the backlog would close or retire rows.
+
+RULINGS: none yet; none needed for CL-1011. CL-993's fix is a health-checker upgrade.
+
+LEFTOVERS:
+- CL-993 (HC.reach saturation): OPEN in F20, four steps then build, A8 — `CL-993`
+
+FILES. Build 72805209: `adaptive_apex/health/benchmark.py`, `scripts/run_health_benchmark.py`, `scripts/fix_blast.py`, `scripts/run_aimed_plants.py`, `tests/test_cl993_benchmark_live_stores.py` (new), `research/R-CL993-benchmark-copied-a-worktree.md` (new). Result 5fe438bf: `artifacts/health_benchmark/history.jsonl`, the note. Door dcd62e8d: `adaptive_apex/health/benchmark.py` FAULT_CLASS, `tools/fold_clusters.py`. Vault 8c48e40a, 96c8cbf9, ad537e50. `MILESTONE_LEDGER.md` (this addendum).
