@@ -3319,6 +3319,12 @@ CL_DISPOSITION: dict = {
     # shield, so a gate run sends a write over an existing record under artifacts/ or data/runs/ to scratch.
     # Build ef7ae37b
     "1010": FOLDED_DONE,
+    # F03 (session A1, 2026-12-01; vault 3e50f94d and 71a7bc4c): CL-997 the F03 data gate REFUSES (exit 2)
+    # where its live stores are absent, never a crash or a vacuous pass (03042391, addendum 1471); CL-962 the
+    # FX basket is read from the own FX candle on true common days, PROVISIONAL on R-CL962-1 (df2881b3,
+    # addendum 1476)
+    "997": FOLDED_DONE,
+    "962": FOLDED_DONE,
 }
 
 
