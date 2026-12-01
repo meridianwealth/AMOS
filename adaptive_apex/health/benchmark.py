@@ -2705,6 +2705,10 @@ FAULT_CLASS: Dict[str, str] = {
     # register Status cells landed in breach of the register's own schema;
     # only a close-time test sees it
     "CL-1009": "K05",
+    # meta_plants_fire runs every gate in its own tree; 9 gates rewrite
+    # tracked artifacts in place, which in a release is the live tree via the
+    # junction
+    "CL-1010": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
