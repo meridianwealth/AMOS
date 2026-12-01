@@ -48,8 +48,14 @@ def test_a_new_slot_that_arrives_blank_on_every_row_is_named(tmp_path):
     assert joined == ["data/trials/pool.jsonl::liquidity_bucket"]
     assert "data/trials/pool.jsonl: `liquidity_bucket`" in r.detail
     assert "cluster_id" not in r.detail             # recorded on the first night
-    # it stays named until it is filled or accepted by a recorded act
-    assert _ask(tmp_path, day="2026-10-04")[0].outcome == "AMBER"
+    # ~~it stays named until it is filled or accepted by a recorded act~~
+    # ~~assert _ask(tmp_path, day="2026-10-04")[0].outcome == "AMBER"~~
+    # Dated correction, 2026-12-01 (F20 / CL-1018, session A8; research/
+    # R-CL993-2-saturated-record-alarms-four-steps.md, gate BUILD R3): named the
+    # night it joins, then COUNTED in the backlog (HC.blank_field read AMBER
+    # 51 of 54 live nights under "stays named").
+    r, _ = _ask(tmp_path, day="2026-10-04")
+    assert r.outcome == "GREEN" and "backlog 1 slot(s)" in r.detail
 
 
 def test_the_same_slot_filled_even_once_is_not_named(tmp_path):

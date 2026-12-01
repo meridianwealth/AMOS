@@ -122,12 +122,20 @@ def structure_receipt(run_on: str, root: str = ".", health_root: Optional[str] =
         state = {"recorded_on": run_on, "over": sorted(over)}
     recorded = set(state["over"])
     joined = sorted(k for k in over if k not in recorded)
+    # TWO TIERS (F20 / CL-1018, 2026-12-01, `record_diff.py`): raise what joined
+    # since the previous run's report, in full; count the backlog since the record.
+    from .record_diff import baseline, describe, two_tiers
+    report_path = os.path.join(health_root, REPORT_BASENAME)
+    prev, prev_on = baseline(report_path, ("over",), run_on)
+    tiers = two_tiers(list(over), prev, recorded, prev_on)
     kept = {"recorded_on": state["recorded_on"], "over": sorted(recorded & set(over))}
     if not read_only:
         os.makedirs(health_root, exist_ok=True)
         for path, obj in ((state_path, kept),
-                          (os.path.join(health_root, REPORT_BASENAME),
+                          (report_path,
                            dict(got, run_on=run_on, joined=joined,
+                                joined_since_last_run=list(tiers.raised),
+                                backlog=tiers.backlog, previous_run_on=tiers.previous_run_on,
                                 length_threshold=LENGTH, locals_threshold=LOCALS))):
             tmp = path + ".tmp"
             with open(tmp, "w", encoding="utf-8") as fh:
@@ -141,16 +149,22 @@ def structure_receipt(run_on: str, root: str = ".", health_root: Optional[str] =
         outcome, detail = "SKIPPED", "UNMEASURED — no function found to survey"
     elif first:
         outcome, detail = "SKIPPED", f"recorded tonight, nothing to compare with yet: {counts}"
-    elif joined:
-        named = "; ".join(f"{k} ({over[k]['length']} lines, {over[k]['locals']} locals)" for k in joined[:6])
-        more = f" (+{len(joined) - 6} more)" if len(joined) > 6 else ""
+    elif not tiers.compared:
+        outcome, detail = "SKIPPED", (
+            "no previous report to compare with, so nothing is raised tonight and tonight's "
+            "is recorded; " + describe(tiers, "function(s)", state["recorded_on"], REPORT_BASENAME)
+            + f" || {counts}")
+    elif tiers.raised:
+        named = "; ".join(f"{k} ({over[k]['length']} lines, {over[k]['locals']} locals)"
+                          for k in tiers.raised)
         outcome, detail = "AMBER", (
-            f"{len(joined)} function(s) joined the over-{LENGTH} set since the record of "
-            f"{state['recorded_on']}: {named}{more} || {counts}")
+            f"{len(tiers.raised)} function(s) joined the over-{LENGTH} set since the last run "
+            f"({tiers.previous_run_on}): {named} || "
+            + describe(tiers, "function(s)", state["recorded_on"], REPORT_BASENAME) + f" || {counts}")
     else:
         outcome, detail = "GREEN", (
-            f"nothing joined the over-{LENGTH} set since {state['recorded_on']}; {counts} "
-            f"(listed in {REPORT_BASENAME})")
+            f"nothing joined the over-{LENGTH} set since {tiers.previous_run_on}; "
+            + describe(tiers, "function(s)", state["recorded_on"], REPORT_BASENAME) + f"; {counts}")
     if shadow and outcome == "AMBER":
         outcome, detail = "SKIPPED", (
             "SHADOW — not adopted by the detector gate, so not raised; it would read AMBER: " + detail)

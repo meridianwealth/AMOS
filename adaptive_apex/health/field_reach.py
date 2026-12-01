@@ -166,14 +166,23 @@ def field_reach_receipt(run_on: str, root: str = ".",
     if first:
         state = {"recorded_on": run_on, "unread": unread}
     joined = sorted(set(unread) - set(state["unread"]))
+    # TWO TIERS (F20 / CL-1018, 2026-12-01, `record_diff.py`): raise what joined
+    # since the previous run's report, in full; count the backlog since the record.
+    from .record_diff import baseline, describe, two_tiers
+    report_path = os.path.join(health_root, REPORT_BASENAME)
+    prev, prev_on = baseline(report_path, ("unread",), run_on)
+    tiers = two_tiers(unread, prev, state["unread"], prev_on)
     kept = {"recorded_on": state["recorded_on"],
             "unread": sorted(set(state["unread"]) & set(unread))}
     if not read_only:
         os.makedirs(health_root, exist_ok=True)
         for path, obj in ((state_path, kept),
-                          (os.path.join(health_root, REPORT_BASENAME),
+                          (report_path,
                            {"run_on": run_on, "judged": judged, "prose": prose,
-                            "unread": unread, "joined": joined})):
+                            "unread": unread, "joined": joined,
+                            "joined_since_last_run": list(tiers.raised),
+                            "backlog": tiers.backlog,
+                            "previous_run_on": tiers.previous_run_on})):
             tmp = path + ".tmp"
             with open(tmp, "w", encoding="utf-8") as fh:
                 json.dump(obj, fh, indent=1, sort_keys=True)
@@ -186,16 +195,22 @@ def field_reach_receipt(run_on: str, root: str = ".",
     elif first:
         outcome, detail = "SKIPPED", (
             f"recorded tonight, nothing to compare with yet: {counts}")
-    elif joined:
-        named = [f"{j.split('::')[0]}: `{j.split('::')[1]}`" for j in joined]
-        more = f" (+{len(named) - 40} more)" if len(named) > 40 else ""
+    elif not tiers.compared:
+        outcome, detail = "SKIPPED", (
+            "no previous report to compare with, so nothing is raised tonight and "
+            "tonight's is recorded; "
+            + describe(tiers, "field(s)", state["recorded_on"], REPORT_BASENAME) + f"; {counts}")
+    elif tiers.raised:
+        named = [f"{j.split('::')[0]}: `{j.split('::')[1]}`" if "::" in j else j
+                 for j in tiers.raised]
         outcome, detail = "AMBER", (
             f"{len(named)} field(s) written and read by nothing, new since the "
-            f"record of {state['recorded_on']}: " + "; ".join(named[:40]) + more)
+            f"last run ({tiers.previous_run_on}): " + "; ".join(named)
+            + " || " + describe(tiers, "field(s)", state["recorded_on"], REPORT_BASENAME))
     else:
         outcome, detail = "GREEN", (
-            f"no field has joined since {state['recorded_on']}; {counts} "
-            f"(listed in {REPORT_BASENAME})")
+            f"no field has joined since {tiers.previous_run_on}; "
+            + describe(tiers, "field(s)", state["recorded_on"], REPORT_BASENAME) + f"; {counts}")
     if shadow and outcome == "AMBER":
         outcome, detail = "SKIPPED", (
             "SHADOW — not adopted by the detector gate, so not raised; it "

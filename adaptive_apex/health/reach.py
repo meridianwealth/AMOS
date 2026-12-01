@@ -27,8 +27,19 @@ An alarm on 258 modules would be a storm and would say nothing new each
 night. So the lists are RECORDED the first night, and what the nightly raises
 is a module or a function that has JOINED them since: built and not wired, or
 wired and since cut off. The record shrinks when something is wired; it never
-grows by itself — a new unreached module is named until a recorded act
-accepts it.
+grows by itself — ~~a new unreached module is named until a recorded act
+accepts it~~.
+
+*Dated correction, 2026-12-01 (F20 / CL-993, session A8):* no recorded act
+was ever built, so "named until accepted" meant AMBER every night from
+2026-10-04 (54 of 54, 6 -> 206 since the record). The six names a receipt
+printed hid whatever joined tonight; the benchmark's K03 plant was missed
+for it. What is RAISED is now what joined since the PREVIOUS RUN, named in
+full. What joined since the record is the BACKLOG, counted in every receipt
+and listed in `reach.json`. A module or function only a `tools/` or
+`scripts/` file reaches is listed as HAND-RUN, not raised (`hand_run`). See
+`record_diff.py`, and research/R-CL993-2-saturated-record-alarms-four-steps.md
+(gate `scripts/mc_cl993_reach_two_tiers.py`).
 
 WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE. The benchmark planted one
 module. This lists every module and function nothing reaches, which is the
@@ -220,6 +231,39 @@ def verified_reach(root: str, census: Optional[dict]) -> ReachView:
                      "reads uncensused")
 
 
+HAND_ROOTS = ("tools", "scripts")
+
+
+def hand_run(joined: List[str], root: str = ".") -> List[str]:
+    """Of ``joined`` (modules and ``module::name`` entries), those that a
+    session's tool or a script reaches: a module in the import closure of every
+    ``tools/`` and ``scripts/`` file, or a function whose name a file in that
+    closure uses. They are run by hand, not by what runs nightly, so HC.reach
+    lists them in a lower tier and does not raise them (F20 / CL-993; measured
+    2026-12-01, 13 of the 16 modules new since the record were in this tier).
+
+    LIMIT, stated: a module a tool imports, but that a standing loop was MEANT
+    to call, reads hand-run and is not raised. The docstring's LIMITS already
+    conceded it; it stays listed in the report's ``hand_run``."""
+    from ..governance.import_closure import closure_relpaths
+
+    base = Path(root)
+    ents = sorted(f"{d}/{p.name}" for d in HAND_ROOTS if (base / d).is_dir()
+                  for p in (base / d).glob("*.py"))
+    if not ents or not joined:
+        return []
+    reached = set(closure_relpaths(ents, root))
+    names: Set[str] = set()
+    if any("::" in j for j in joined):
+        for rel in reached:
+            try:
+                names |= _names(ast.parse((base / rel).read_text(encoding="utf-8")))
+            except (OSError, SyntaxError, UnicodeDecodeError):
+                continue
+    return [j for j in joined
+            if (j.split("::", 1)[1] in names if "::" in j else j in reached)]
+
+
 def _load(path: str) -> Optional[dict]:
     try:
         with open(path, encoding="utf-8") as fh:
@@ -237,6 +281,7 @@ def reach_receipt(run_on: str, root: str = ".",
     health_root = health_root or os.path.join(root, "data", "health")
     got = survey(root)
     state_path = os.path.join(health_root, STATE_BASENAME)
+    report_path = os.path.join(health_root, REPORT_BASENAME)
     state = _load(state_path)
     first = state is None
     if first:
@@ -244,6 +289,15 @@ def reach_receipt(run_on: str, root: str = ".",
                  "uncalled": got["uncalled"]}
     new_modules = sorted(set(got["unreached"]) - set(state["unreached"]))
     new_defs = sorted(set(got["uncalled"]) - set(state["uncalled"]))
+    # TWO TIERS (F20 / CL-993, 2026-12-01, `record_diff.py`): what is RAISED is
+    # what joined since the PREVIOUS run's report, named in full; what joined
+    # since the frozen record is the BACKLOG, counted. Read before the report
+    # is overwritten below.
+    from .record_diff import baseline, describe, two_tiers
+    previous, prev_on = baseline(report_path, ("unreached", "uncalled"), run_on)
+    tiers = two_tiers(got["unreached"] + got["uncalled"], previous,
+                      list(state["unreached"]) + list(state["uncalled"]),
+                      prev_on, hand_run=lambda joined: hand_run(joined, root))
     # the record shrinks as things are wired; it never grows by itself
     kept = {"recorded_on": state["recorded_on"],
             "unreached": sorted(set(state["unreached"]) & set(got["unreached"])),
@@ -251,9 +305,12 @@ def reach_receipt(run_on: str, root: str = ".",
     if not read_only:
         os.makedirs(health_root, exist_ok=True)
         for path, obj in ((state_path, kept),
-                          (os.path.join(health_root, REPORT_BASENAME),
+                          (report_path,
                            dict(got, run_on=run_on, new_modules=new_modules,
-                                new_functions=new_defs))):
+                                new_functions=new_defs,
+                                joined_since_last_run=list(tiers.raised),
+                                hand_run=list(tiers.hand), backlog=tiers.backlog,
+                                previous_run_on=tiers.previous_run_on))):
             tmp = path + ".tmp"
             with open(tmp, "w", encoding="utf-8") as fh:
                 json.dump(obj, fh, indent=1, sort_keys=True)
@@ -263,23 +320,32 @@ def reach_receipt(run_on: str, root: str = ".",
               f"reached by nothing that runs, and {len(got['uncalled'])} of "
               f"{got['defs']} public functions in reached modules are used by "
               "no reached file")
+
+    def _named(e: str) -> str:
+        if "::" in e:
+            mod, name = e.split("::", 1)
+            return f"{name} in {mod} (used by no reached file)"
+        return f"{e} (module, in no closure)"
+
+    tail = describe(tiers, "built and not reached", state["recorded_on"], REPORT_BASENAME, _named)
     if got["modules"] == 0:
         outcome, detail = "SKIPPED", "UNMEASURED — no module found to survey"
     elif first:
         outcome, detail = "SKIPPED", (
             f"recorded tonight, nothing to compare with yet: {counts}")
-    elif new_modules or new_defs:
-        named = ([f"{m} (module, in no closure)" for m in new_modules]
-                 + [f"{d.split('::')[1]} in {d.split('::')[0]} (used by no "
-                    "reached file)" for d in new_defs])
-        more = f" (+{len(named) - 6} more)" if len(named) > 6 else ""
+    elif not tiers.compared:
+        outcome, detail = "SKIPPED", (
+            f"no previous report to compare with, so nothing is raised tonight "
+            f"and tonight's is recorded; {tail}; {counts}")
+    elif tiers.raised:
         outcome, detail = "AMBER", (
-            f"{len(named)} built and not reached since the record of "
-            f"{state['recorded_on']}: " + "; ".join(named[:6]) + more)
+            f"{len(tiers.raised)} built and not reached since the last run "
+            f"({tiers.previous_run_on}): " + "; ".join(_named(e) for e in tiers.raised)
+            + f" || {tail}")
     else:
         outcome, detail = "GREEN", (
-            f"nothing has joined the unreached since {state['recorded_on']}; "
-            f"{counts} (listed in {REPORT_BASENAME})")
+            f"nothing has joined the unreached since {tiers.previous_run_on}; "
+            f"{tail}; {counts}")
     if shadow and outcome == "AMBER":
         outcome, detail = "SKIPPED", (
             "SHADOW — not adopted by the detector gate, so not raised; it "

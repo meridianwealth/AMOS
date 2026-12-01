@@ -65,8 +65,15 @@ def test_a_module_built_and_wired_to_nothing_is_named(tmp_path):
     r, _ = _ask(tmp_path, day="2026-10-03")
     assert r.outcome == "AMBER"
     assert "adaptive_apex/fold_agreement.py (module, in no closure)" in r.detail
-    # ... and it stays named: the record never grows by itself
-    assert _ask(tmp_path, day="2026-10-04")[0].outcome == "AMBER"
+    # ~~... and it stays named: the record never grows by itself~~
+    # ~~assert _ask(tmp_path, day="2026-10-04")[0].outcome == "AMBER"~~
+    # Dated correction, 2026-12-01 (F20 / CL-993, session A8; the four steps in
+    # research/R-CL993-2-saturated-record-alarms-four-steps.md, gate
+    # scripts/mc_cl993_reach_two_tiers.py BUILD R3): "stays named" was the
+    # saturation itself (AMBER 54 of 54 live nights). It is named the night it
+    # joins; on the next quiet night it is COUNTED in the backlog, not re-raised.
+    r, _ = _ask(tmp_path, day="2026-10-04")
+    assert r.outcome == "GREEN" and "backlog 1 built and not reached" in r.detail
 
 
 def test_the_same_module_with_a_caller_in_a_standing_loop_is_not(tmp_path):

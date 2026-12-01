@@ -63,7 +63,13 @@ def test_a_field_that_joins_the_unread_is_named_and_stays_named(tmp_path):
     assert r.outcome == "AMBER" and joined == ["data/tester/telemetry.jsonl::fill_quality"]
     assert "data/tester/telemetry.jsonl: `fill_quality`" in r.detail
     assert "exit_code" not in r.detail
-    assert _ask(tmp_path, day="2026-10-04")[0].outcome == "AMBER"
+    # ~~assert _ask(tmp_path, day="2026-10-04")[0].outcome == "AMBER"~~
+    # Dated correction, 2026-12-01 (F20 / CL-1018, session A8; research/
+    # R-CL993-2-saturated-record-alarms-four-steps.md, gate BUILD R3): named the
+    # night it joins, then COUNTED in the backlog (HC.field_reach read AMBER
+    # 54 of 54 live nights under "stays named").
+    r, _ = _ask(tmp_path, day="2026-10-04")
+    assert r.outcome == "GREEN" and "backlog 1 field(s)" in r.detail
 
 
 def test_the_same_field_with_a_reader_in_code_or_on_a_page_is_not_named(tmp_path):
