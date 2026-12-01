@@ -114067,3 +114067,57 @@ FILES:
 - all at 02b1e619. `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-12-01 (session A6, the same day, before the close):* the first LEFTOVERS line was tagged `RULING`, but no fault row carries the question. `handoff_check` L reads a RULING tag only where the rulings sitting can see a row, and a ledger sentence alone is not that. The build RECORDS a collapsed fresh leg and fails nothing, which needs no ruling. Whether it should fail is a possible amendment of R-24's reading. It is carried as a LIMIT, and the question goes to amos-assistant to route. The old tag is struck in place.
+
+## Addendum 1468 — F45 / CL-1013 BUILT at 90976e57: the step-19 citation gate fails an addendum that cites a file a clone cannot carry, as the suite node already did (session A10, worktree wt-A10, 2026-12-01)
+
+**Handed** by amos-assistant, 2026-12-01: *"take CL-1013 now through /build-method"*. A11 logged the row (vault 07e9e998, door lines e2c667f7). It needs no ruling.
+
+**The row (R4, with file and quote).** `tools/verify_citations.py` `main` took its exit code from the quote verdict alone (`rc = rc or (0 if v.ok else 1)`). The unresolvable citations were only printed (`CITES FILES A CLONE CANNOT CARRY`). Meanwhile `tests/test_addendum_citations_are_quote_verified.py` `test_every_code_path_the_newest_addendum_names_resolves` asserts `not bad` on the same text.
+
+Reproduced at e2c667f7: `--number 1465` read VERIFIED, rc 0. The question was answered at route step 4 by clause (a): two owners of one check contradict.
+
+**The gap, named (R3).** No step-19 verdict equalled the suite node's verdict on the same addendum. In its absence, an addendum with a bare or ambiguous `.py` name landed on PASS. It then turned the newest-addendum node red in every other session's close (F141's, on 1465).
+
+**What the mechanism does that the check does not require:**
+- it reads the same `adaptive_apex/governance/citation_check.py` `unresolvable_paths` the suite node reads, so the two cannot drift apart;
+- it names each refused token with its state and its cure (`REFUSED, a clone cannot carry`, then e.g. "AMBIGUOUS: write the full path").
+
+**Differential.**
+- G2 (the fix belongs in `Verdict.ok`) is rejected. The suite keeps the two checks apart on purpose, and `scripts/mc_cl244_release_model.py` reads `verify(...).ok`.
+- G3 (the suite node is too strict) is rejected. It is CL-145's settled criterion, and R3 forbids changing the check.
+
+**Measured on the live ledger** (derived from data, `MILESTONE_LEDGER.md` at e2c667f7):
+- 60 of 1403 addenda passed the old gate while citing 89 unresolvable tokens: 23 AMBIGUOUS, 66 MISSING, 0 IGNORED.
+- Seven of them are since 1400: 1404, 1416, 1422, 1442, 1446, 1465 and 1466. 1442 is mine.
+- These are records and are not corrected here. An old MISSING is often a file that moved later.
+
+**The build.** 90976e57.
+- `tools/verify_citations.py` gains `_refused_citations`.
+- `--number` adds `rc = rc or (1 if _refused_citations(a) else 0)` after the unchanged quote line, which `tests/test_r24_landing_check.py` pins.
+- The newest path reads PASS only if the quote gate passes and nothing is refused.
+- `--audit` still exits 0, and the R-24 legs stay report-only.
+- UNTRACKED is not refused, so a note committed with its own addendum still passes.
+
+Note: `research/R-CL1013-verify-citations-rc.md`.
+
+**Proof.**
+- Plants: `tests/test_cl1013_verify_citations_rc.py`, 7 collected. On HEAD e2c667f7, 4 RED (each `assert 0 == 1`) and 3 green (the twins and the audit). After the build, 7 passed.
+- With `tests/test_r24_landing_check.py` and `tests/test_addendum_citations_are_quote_verified.py`: 28 collected, 28 passed.
+- Focused (`tools/suite_time.py focused`, test-select-4): 15 collected, 15 passed.
+- Live: `--number 1465` now exits 1. The newest addendum at the build exits 0.
+
+**Break-test, the seven items.**
+- Nothing is fitted: no holdout, no labels, no trials, no cost.
+- No settled ruling is re-opened. CL-145's refusal set and CL-581's struck-token rule are unchanged.
+- No module is duplicated.
+- Simulation leg: a planted run, because no figure moves.
+
+**Claim.** F45-CITATION-ARTIFACTS-PATH, taken at build start with no ruling check skipped (F45 has no ruling row).
+
+**Learn (step 23).** A session found this, not a human. My own share: addendum 1442 is one of the seven. The old gate read PASS on it, so the step was not skipped; the gate was wrong, which is this row.
+
+RULINGS: none yet; none needed (engineering, the row's own cell).
+
+LEFTOVERS: none
+
+FILES. Build 90976e57: `tools/verify_citations.py` (`_refused_citations`, `main`), `tests/test_cl1013_verify_citations_rc.py` (new), `research/R-CL1013-verify-citations-rc.md` (new). `MILESTONE_LEDGER.md` (this addendum).
