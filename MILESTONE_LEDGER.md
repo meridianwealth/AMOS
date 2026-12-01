@@ -114179,3 +114179,36 @@ LEFTOVERS:
 - the sealed hermetic lane was not re-run from this build, and a run of `tools/sealed_suite.py` was cut by a shell timeout before it wrote a record, and is not cited — `LIMIT — the nightly promotion's sealed lane is the proof, read it on the first promotion after master reaches 5a72378c`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). At 5a72378c: `scripts/mc_loop_stage_noop.py` (`WORLD_CREDENTIALS`, `_credential_files`, `_CREDENTIAL_FILES`, `_estate_hook`, `drive`), `tests/test_cl894_noop_gate_data_layer.py` (six new tests), `research/R-CL998-noop-gate-credential.md` (new).
+
+## Addendum 1471 — F03 / CL-997 BUILT at 03042391: the F03 data gate REFUSES on a root without its live stores, where it crashed or passed vacuously; the row's promotion clause is wrong, its REDs are CL-984's seam (session A1, worktree wt-A1, 2026-12-01)
+
+**The hand.** F03-DATA-GATE-GATES-NOTHING, rows CL-962 and CL-997, dispatched to A1 on 2026-12-01 from batch B-2026-11-30 (Hussain, 2026-11-30: "approved"). CL-962 is held on R-CL962-1 (A2's reader ruling for K3R, `research/R-CL962-basket-calendar.md`, the dated correction of 2026-11-20). The ledger carries no ruling on it, so it is not touched here.
+
+**The row (R4, with file and quote).** CL-997 (A6, F74 / CL-958): `scripts/mc_f03_data_gate.py` `pass_series`, `open(os.path.join(REPO, "data", "loop_state", "bg_passes.jsonl"), ...)`, *"crashes with FileNotFoundError wherever that store is absent: in a release export, in a worktree, and so in every nightly promotion since seq 15, where it reads RED with no owner."* Step 1 (own data): reproduced in wt-A1 at b961c81a, rc 1, the same FileNotFoundError. **Step 5 (the store of what happened) contradicts the promotion clause, R4 (a):** `data/governance/gate_verdicts.jsonl` (evidence@ccca0b478263) holds 45 rows for this gate, and every promotion run took 130 to 148 s (release_gate RED 9 and GREEN on 11-30 since 11-21). The gate ran to a verdict there. It did not crash.
+
+**What the promotion RED is, measured.** `tools/worktree.py gate` (CL-605's estate copy, snapshot 5d691fea): RED rc 1, 102.5 s, 7 of 8, digest e61b242c47e9. The one failing invariant is I2: `005930.KO`, refused by `splice_seam`. The live `data/cache/005930_KO_daily.csv` (written 2026-12-01 08:43Z, vintage field `close`, digest 58a1b2c1) carries Samsung's 2018 50:1 split unadjusted: 2018-04-27 at 2,649,999.95, then 2018-05-04 at 51,900.0. Its vintage ledger alternates `adjusted_close` and `close` several times a day from 11-19 to 12-01. **This is CL-984 (OPEN, R-CL984-1 with Hussain), and I2 is right to refuse it.** It stays RED after this build. Not measured: which vintage each promotion's copy held, because a verdict row carries a date and no time. So the 11-30 GREEN is consistent with an `adjusted_close` copy, but not shown to be one.
+
+**The gap, named (R3).** The gate had no precondition that the live stores its invariants read are under its root. Where they were absent it crashed at I2. It also PASSED VACUOUSLY: over an empty cache I1 read OK on 0 of the 12 series it samples, I2 marked rows UNREAD and stayed OK, and I3's census of zero files was OK. A crash-only fix (catch or skip the passes) would have turned the worktree crash into a GREEN on no data. That is F03's own name. **What the mechanism does that the check does not require:** it names every absent store, not only the one that crashed. It closes the vacuous GREEN that a crash-only fix would open. And it names the route that does carry the stores.
+
+**The build.** 03042391. `scripts/mc_f03_data_gate.py` gains:
+- `STORES`: `bg_passes.jsonl` for I2, `MXNZAR_FOREX_daily.csv` for I2 and I3, `screening_register.jsonl` for I5.
+- `POOL`: I1 12 and I3 24. These are the counts the invariants already sampled, chosen a priori by the gate's 2026-10-12 author, so no number is new.
+- `stores_absent()`, `StoresAbsent`, and `_pool()`, under which a short `clean_pool` refuses.
+- `main()` checks first. When a store is absent it prints two REFUSED lines (what is absent, then the route `tools/worktree.py gate`) and exits 2. `release_gates.read_run` keeps that failing, and `red_routing.kind_of` reads it as REFUSED.
+- `pass_series` reads the new `PASSES` constant.
+
+Reading the stores through `live_root` from a worktree was dropped. §28.F gives a worktree no link onto the live stores (addendum 932), and CL-605 is the route for such gates, so it would duplicate a module. Making the gate hermetic was dropped too: Breck et al. 2017 (A) argue live-data checks are worth keeping.
+
+**Proof.** `tests/test_cl997_f03_gate_stores.py`: 4 collected. On b961c81a's gate the 2 plants are RED: the FileNotFoundError at I2, and I1 ok on a 3-series pool. The 2 twins are GREEN. With the build, 4 passed. The same kept estate copy with the build reads RED, 7 of 8, with the identical digest e61b242c47e9, so the reading is unchanged wherever the stores are present. `release_gates.signal_of` still reads RUN. Focused (`tools/suite_time.py focused`): 48 collected, 48 passed. Note `research/R-CL997-f03-gate-stores.md`.
+
+**Break-test, the seven items.** Nothing fitted, judged or sized: no holdout, labels, small N, trials or cost. No settled ruling re-opened: §28.F and CL-605 are followed, and CL-424's shrink-only manifest is untouched, because the copier already carries `data/`. No module duplicated: the gate reuses the REFUSED convention `red_routing` reads.
+
+**Learn (step 23).** The row generalised one worktree run to the promotion. R4 step 3 (the provenance's scope) and step 5 (the verdict store) were skipped at intake. The measure that would have caught it is a run's `seconds` in `gate_verdicts.jsonl`.
+
+RULINGS: none yet; none needed for CL-997. CL-962 waits on R-CL962-1 (Hussain, via amos-assistant).
+
+LEFTOVERS:
+- CL-962 (the FX basket calendar, K3R) is built only on Hussain's word on R-CL962-1 — `RULING — R-CL962-1, A2's four steps READY in research/R-CL962-basket-calendar.md`
+- The promotion RED on scripts/mc_f03_data_gate.py is CL-984's seam on 005930.KO and has no declared owner key for red_routing once CL-997 closes, since CL-984's Where cell does not name the gate — `LIMIT — routed to amos-assistant, the owner key is CL-984's row to carry`
+
+FILES. Build 03042391: `scripts/mc_f03_data_gate.py` (`STORES`, `POOL`, `ROUTE`, `PASSES`, `StoresAbsent`, `stores_absent`, `_pool`, `i1_detectors`, `i3_repair`, `pass_series`, `main`), `tests/test_cl997_f03_gate_stores.py` (new), `research/R-CL997-f03-gate-stores.md` (new). `MILESTONE_LEDGER.md` (this addendum).
