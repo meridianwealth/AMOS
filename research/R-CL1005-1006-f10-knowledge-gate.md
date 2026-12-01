@@ -112,3 +112,78 @@ it duplicates: none (`_unmeasured` is a message helper).
 log carries the declared series, so the release RED is not this crash) and the research (a check must say when it
 has nothing to check) agree that CL-1005 is the worktree's crash only. **They disagree with the row's own release
 claim**, which this note corrects. CL-1006 stays the release lane's RED, parked for its ask.
+
+## 4. CL-1006, the provisional build (2026-12-01, session A11, worktree wt-A11)
+
+Built PROVISIONAL under Hussain's standing rule that a ruling never parks a build: R-CL1006-1 is READY
+(`tools/ask_readiness.py`: prereg 02f57467, results 1fdb3f00) and unruled. Built: part (1) K (nothing restated) and
+part (3) C+S. Part (2) F, one regular-session quote-sampling day per name, is Hussain's act and is only recorded
+here. The four steps are `research/R-CL1006-1-calibration-bytes-ask.md`; this section is the build only.
+
+**Route.** Section 1 of this note, unchanged: the claim, its FILE (`scripts/mc_f10_cost_knowledge_and_bounds.py`
+I5) and its QUOTE (*"ATEYY.US@v1 ('THIN_ROLL', 47.36) MISS want THIN_ROLL56.0"*), answered at step 5 (the gate
+verdict store: commit c1991be5 GREEN 2026-11-12, RED 2026-11-24).
+
+**Differential.**
+- (G1, chosen) No record of the bytes a derived figure stood on: a vendor revision inside a closed window and a
+  rule move read the same FAIL. Evidence: the same-commit discordance; `cell_cost.py` and `spread_estimate.py` at
+  2e8dc1cf read 47.36 on today's bytes (A6, the row's evidence).
+- (G2) The rule moved. Ruled out by the same evidence: one commit, two verdicts.
+- (G3) The registered figure was wrong when registered. Ruled out: the 2026-10-17 record
+  (`artifacts/f10_cost_knowledge_and_bounds_2026-10-17_cl311/result.json`) reproduced 56.0 then.
+
+**Gap.** What is missing: the VINTAGE of a derived cost figure, the identity of the rows its derivation consumed.
+What the system does today in its absence: I5 compares today's bytes with a figure of another vintage and reads
+FAIL, the verdict it also gives a rule move, so the gate is RED nightly with no owner and the next vendor move
+lands undated.
+
+**Classification.** A check change and a ruling item, so PROVISIONAL (not eng-only). No registered figure moves
+(`cost_registry.py` untouched), no venue order, no new number in a decision path: the one tolerance read is the
+gate's own 0.01 bps (CL-224), and the observed pins charge nothing.
+
+**Pre-mortem.** (a) STATE read as a hold: it reads `ok False` and the gate exits RED; the release still reads
+FAIL until the ruling's accepted-reds entry (CL-474 route; entries only under a ruling naming the clause).
+(b) A vendor that re-cuts the closed window every fetch makes the observed legs read STATE daily: that is surfaced
+with both digests, not hidden, and would argue for (F) (the note's own "what would change this"). (c) A rule move
+hidden under a STATE: the observed pins keep the rule under test on known bytes, and a rule move there reads
+FAIL; a rule move that also lands on moved bytes reads STATE, the residual the prereg's I2 named (an output check
+cannot see every rule move). (d) A window read with no digest dated as STATE: refused, an unread window fails
+closed. (e) A registered row with no pin read by nothing: the gate fails I5 on any REGISTERED_US row without a
+pin, and a test pins the sets equal.
+
+**Research.** Graded and quoted in `research/R-CL1006-1-calibration-bytes-ask.md` section 2 (Croushore and Stark A:
+a figure is a fact of its vintage; Croushore 2008 A, arguing the other way, for restating on the latest; Jensen et
+al. A, transaction time is never rewritten; Roll 1984 A, biased and frequency-dependent). Nothing new is claimed.
+
+**Reconciliation.** Code: I5 read FAIL across vintages. Vault: CL-1006 OPEN, the ask's recommendation K + F + C+S.
+Research: record the vintage, keep the vintage's figure. Disagreement and why: the code predates any vintage
+record (unbuilt intent); the build supplies it.
+
+**Measured on this tree.** Derived from data: the live tree's `data/cache/<SYM>_US_15m.csv` (written 2026-11-30),
+read 2026-12-01 by `calibration_pins.observe` over [2025-09-22, 2026-09-22): AMD 009dd03433ca9f90 (6,484 bars,
+FLOOR_OR_CONSTANT), CHRW f9c5d25556229ddf (6,478, FLOOR_OR_CONSTANT), ATEYY 71d1dc93e97c6d36 (4,851, THIN_ROLL
+47.36), AIQUY ed1e1bbd888e8fe2 (4,319, THIN_ROLL 15.38). I5 on the live cache after the build: STATE on ATEYY
+and AIQUY v1 (the recorded move named), PASS on AMD and CHRW v1, PASS on all four observed pins and both v2 legs;
+the plants case-collapsed, quote-ignored and future-quote still read I5 False.
+
+**Simulation leg (planted run):** tests/test_cl1006_calibration_vintage.py, the prereg's three events on a
+planted Roll world (gate `scripts/mc_cl1006_calibration_bytes.py` holds the Monte Carlo: CS reads STATE on 100% of
+revisions and PASS on 100% of appends). The plant (a q = 0.10 revision inside the window) reads STATE with both
+digests; the twin (an append after the window) reads PASS; a 30-day rule move on the pinned bytes reads FAIL. On
+HEAD the module does not exist and I5 read the revision as a MISS. 7 collected, 7 passed.
+
+**Break-test.** Reused holdout: none. Hindsight labels: the v1 STATE rests on a recorded observation made before
+this build (A3, 2026-11-30), not on today's reading. Small N: four names, stated, not a rate. Uncounted trials: one
+build. Cost differences: none, nothing charged changes. A settled ruling it re-opens: none; CL-424's STATE word is
+reused as ruled (never PASS), and accepted_reds is untouched. An existing module it duplicates: none;
+`series/fingerprint.fingerprint_rows` is reused for the digest, and `cell_cost.window_rows` is now the one window
+reader (`_read_window` reads through it).
+
+**What it does that the check does not require (R3).** `calibration_pins` is a record of derived figures' vintages
+any charging reader can use, and `observe` dates the next vintage; the check needed only a STATE word.
+
+**Agreement:** the code (I5 now names the moved vintage and still FAILs a rule move on pinned bytes), the record
+(the same-commit discordance and the 10-17 record) and the research (a figure is a fact of its vintage) agree.
+**They disagree on the release:** the gate still exits RED and the release reads FAIL until Hussain rules
+R-CL1006-1 (3) and its accepted-reds entry names the I5 STATE clause; and the AIQUY 14.91 against
+FLOOR_OR_CONSTANT contradiction stays his question.

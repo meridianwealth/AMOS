@@ -26,6 +26,11 @@ I5 EQUITY_CALIBRATED      on the four registered US names the derivation
                           registry's ALL-IN round trip within 1e-6 bps
                           (CL-224, amended by CL-284 — addendum 765).
                           ~~AMD 0.16 / CHRW 0.65 one tick~~ struck 2026-10-17.
+                          F10 / CL-1006 (2026-12-01, PROVISIONAL on
+                          R-CL1006-1 C+S): the v1 legs read through
+                          `adaptive_apex/research/calibration_pins.py`; a
+                          vintage moved reads STATE (never a hold), a rule
+                          move on pinned bytes reads FAIL.
 I6 FLOOR_IS_A_BOUND       on every US name the estate caches, the charge is at
                           or above the floor, and on the registered names the
                           floor is at or below the registry's own all-in.
@@ -101,6 +106,7 @@ from adaptive_apex.execution.spread_estimate import roll_identification  # noqa:
 from adaptive_apex.governance import gate_report  # noqa: E402
 from adaptive_apex.research import backtest_costs as bc  # noqa: E402
 from adaptive_apex.research import cell_cost as cl  # noqa: E402
+from adaptive_apex.research import calibration_pins as pins  # noqa: E402
 
 R24 = {
     "red": ["--plant-known-by-ignored: price_window drops known_by -> I1",
@@ -331,19 +337,31 @@ def _unmeasured(sym):
 
 
 def inv_calibration():
+    """I5. The v1 legs read through `calibration_pins` (F10 / CL-1006, R-CL1006-1
+    part (C+S), PROVISIONAL): each registered v1 figure AND each observed
+    vintage of the same window, so a moved vintage reads STATE with its
+    digests or its recorded move named, while the rule stays under test on
+    the observed bytes (a rule move there reads FAIL). Until 2026-12-01 a
+    moved vintage read FAIL, the same verdict as a rule move. STATE is never
+    a hold: the invariant reads False with its what beginning "STATE"."""
     out, ok = [], True
     reg = cr.build_default_registry()
-    for sym, case, spread in REGISTERED_US:
-        d = cl.derive_us_equity(sym, as_of=date(2026, 9, 22), equity_rt=CONSTANT_RT)
-        if d is None:
+    words = []
+    for p in pins.PINS:
+        if (p.symbol, p.case, p.spread) not in REGISTERED_US and p.source == "registry v1":
+            ok = False                     # the record and the gate's own table disagree
+            out.append(f"{p.symbol}@v1 pin {(p.case, p.spread)} is not in REGISTERED_US")
+        d = cl.derive_us_equity(p.symbol, as_of=p.as_of, equity_rt=CONSTANT_RT)
+        word, what = pins.read_leg(p, d, pins.window_fingerprint(p.symbol, p.as_of))
+        words.append(word)
+        out.append(what)
+    pinned = {(p.symbol, p.case, p.spread) for p in pins.PINS if p.source == "registry v1"}
+    for row in REGISTERED_US:
+        if row not in pinned:      # a registered figure with no pin is read by nothing
             ok = False
-            out.append(f"{sym}@v1 {_unmeasured(sym)}")
-            continue
-        got = (d.case, round(d.spread_bps, 2) if d and d.spread_bps is not None else None)
-        hit = d is not None and d.case == case and (
-            spread is None or abs(d.spread_bps - spread) <= 0.01)
-        ok &= hit
-        out.append(f"{sym}@v1 {got}{'' if hit else ' MISS want ' + case + str(spread)}")
+            out.append(f"{row[0]}@v1 {row[1:]} has no pin in calibration_pins.REGISTERED_V1")
+    v1 = pins.verdict(words)
+    ok &= v1 == pins.PASS
     v2_day = cr.US_EQUITY_QUOTE_EFFECTIVE
     for sym, case, spread in REGISTERED_US_V2:
         d = cl.derive_us_equity(sym, as_of=v2_day, equity_rt=CONSTANT_RT)
@@ -363,7 +381,11 @@ def inv_calibration():
             got = got + (round(d.round_trip * 1e4, 4), round(allin, 4))
         ok &= hit
         out.append(f"{sym}@v2 {got}{'' if hit else ' MISS want ' + case + str(spread)}")
-    return ok, "; ".join(out)
+    # STATE only where v1 alone is STATE and everything else holds; any FAIL reads plainly
+    lead = "STATE (a calibration vintage moved; not a rule failure): " if (
+        v1 == pins.STATE and all("MISS" not in o and "UNMEASURED" not in o and "no pin" not in o
+                                  and "not in REGISTERED_US" not in o for o in out)) else ""
+    return ok, lead + "; ".join(out)
 
 
 def inv_liquid_retired(cache):

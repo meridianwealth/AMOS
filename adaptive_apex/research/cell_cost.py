@@ -607,6 +607,14 @@ def _cache_file(symbol: str, suffix: str, cache_dir: Optional[str] = None) -> st
 
 def _read_window(path: str, day: date, column: str) -> List[float]:
     """`column` from the cache rows dated inside the window ending at `day`."""
+    return [v for _d, v in window_rows(path, day, column)]
+
+
+def window_rows(path: str, day: date, column: str) -> List[tuple]:
+    """`(date, value)` for exactly the rows `_read_window` consumes, in order:
+    the one reader of the derivation window, so a fingerprint of these rows
+    (`calibration_pins`, F10 / CL-1006) is the identity of the bytes a derived
+    figure stood on, and never of a second, drifting reading of the file."""
     if not os.path.exists(path):
         return []
     import csv
@@ -623,7 +631,7 @@ def _read_window(path: str, day: date, column: str) -> List[float]:
             # after the cell's day is read.
             if lo <= d < hi:
                 try:
-                    out.append(float(r[column]))
+                    out.append((str(r.get("date")), float(r[column])))
                 except (KeyError, TypeError, ValueError):
                     continue
     return out
