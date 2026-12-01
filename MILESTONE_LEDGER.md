@@ -114692,3 +114692,53 @@ LEFTOVERS:
 - the quote-sampling day for ATEYY.US and AIQUY.US — `RULING — R-CL1006-1 part 2, Hussain act`
 
 FILES. Build b7a0daec: `adaptive_apex/research/calibration_pins.py` (new), `adaptive_apex/research/cell_cost.py` (`window_rows`, `_read_window`), `scripts/mc_f10_cost_knowledge_and_bounds.py` (`inv_calibration`, imports, docstring), `tests/test_cl1006_calibration_vintage.py` (new), `research/R-CL1005-1006-f10-knowledge-gate.md` (section 4). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1485 — F265 / CL-1019 FIXED at d0158250: the runner's stale test and the dispatcher's REOPENED reading read a fold-noted row as check R does, so 13 finished clusters' closes are no longer read stale (session A2, worktree wt-A2, 2026-12-01)
+
+Cluster F265-QUEUED-CLOSE-REOPEN-ROUTE, row CL-1019 (vault a1950527, door e5e6e103). The row was reported by amos-assistant on 2026-12-01 as URGENT, verified here against F232 -383, logged through the door and fixed before CL-1001's fold. Research: `research/R-CL1019-stale-reader-noted-rows.md`.
+
+**The gap.**
+* `tools/close_queue.py` `_register_open` (the runner's stale test, 967b1dfe) and `dispatcher.read_world`'s `open_of` read `dispatcher.open_rows_now` through `fold_clusters.open_in`.
+* Neither subtracts the rows a committed fold note disposes. Check R does subtract them (`handoff_check.noted_rows`, CL-676): *"The close counts them as folded"*.
+* So a cluster that was built, fold-noted and submitted read stale, the runner would skip its close at every turn, and the dispatcher called it REOPENED and *"certain to fail R"*.
+* This is the mismatch CL-1002 fixed in the nightly. The skip's own docstring (`stale_rows`) contradicts R, and under R4 clause (a) that contradiction is the finding.
+
+**Measured on the live stores** (`research/measure_cl1019_noted_rows.py`, reads only, 2026-12-01):
+* **The runner:** of 92 QUEUED closes, 14 read stale before the fix and 1 after.
+* **The dispatcher:** REOPENED went from 14 to 1.
+* **The one that remains** is F142-20261119T112346Z-274, on CL-996, which is genuinely stale.
+* **The 13 false readings:** F235 -367, F204 -368, F43 -370, F94 -371, F234 -372, F91 -373, F46 -379, F104 -380, F119 -381, F241 -382, F232 -383, F27 -384 and F253 -385.
+* None of them had been staled on the record. The only `staled` row is F22-262, at 06:45Z.
+
+**Built (d0158250).**
+* `adaptive_apex/governance/handoff_check.py` `noted_reader`: `noted_rows` with one register index, as the nightly reads it.
+* `tools/close_queue.py` `stale_reader(noted=...)` subtracts the noted rows, defaulting to `_fold_noted`.
+  * An unread note answers None, so it is never read stale.
+  * The submit's hand passes `noted`.
+* `adaptive_apex/governance/dispatcher.py` `open_rows_reader(..., noted=...)`, through `read_world(noted=)` and `hand_on_submit(noted=)`.
+  * `tools/dispatch.py` passes it (`_noted`).
+  * It stays a parameter because of CL-731.
+  * An unread note subtracts nothing and is named in `unread`.
+
+**What the mechanism does that the check does not require.**
+* The dispatcher's proposal and REOPENED words read the same rows the runner skips on.
+* The note is read once per cluster per refresh, never per pass.
+
+**Simulation:** none owed, because no figure, threshold or policy moves. The leg is a planted run: `tests/test_cl1001_stale_close.py`.
+
+**Tests.**
+* `tests/test_cl1001_stale_close.py`: 23 collected before, 27 after.
+  * On HEAD e5e6e103, the 4 `cl1019` tests were RED (the seams are absent).
+  * With the fix: 27 passed.
+* Focused: `tools/suite_time.py focused --paths` over the 5 changed files, `--run -n 6`, test-select-4 direct, 62 files: 1,144 collected, 1,144 passed.
+
+**Learn (step 23).** CL-1002's lesson, that every reader of "is this row open" must read what check R reads, did not reach F265's two new readers when they were built (967b1dfe). The step skipped was step 3, CHECK WHAT EXISTS: `handoff_check.noted_rows` was the existing reader. A human found it (amos-assistant), so it is K05, a benchmark planter class.
+
+**Live only through a release (CL-244).** amos-assistant was asked to build, verify and adopt from d0158250 or later.
+
+RULINGS: none yet. None is owed for CL-1019: it is a reader fix with no new figure.
+
+LEFTOVERS:
+- the release that carries d0158250 to the runner, amos-assistant's to queue `CL-1019`
+
+FILES. `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/dispatcher.py`, `tools/close_queue.py`, `tools/dispatch.py`, `tests/test_cl1001_stale_close.py`, `research/R-CL1019-stale-reader-noted-rows.md` (new), `research/measure_cl1019_noted_rows.py` (new) (d0158250). `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (door lines, e5e6e103). `MILESTONE_LEDGER.md` (this addendum).
