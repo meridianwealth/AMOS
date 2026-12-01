@@ -114290,3 +114290,30 @@ The drill starts green, with no false alarm.
 RULINGS: none yet. No ruling is needed. The act and its cadence are ruled (905f4bc5); 91 days is that word in days, and the two AMBER states and the prefix are within the delegation interval (note, Classification).
 FILES. `adaptive_apex/governance/backup.py`, `scripts/run_backup.py`, `tests/test_backup_store_restore.py` (new), `scripts/mc_cl974_store_restore_drill.py` (new), `research/R-CL974-store-restore-drill.md` (new), `research/measure_cl974_store_prefix.py` (new) and the records under `research/cl974/` (new), all at cc822dec; `adaptive_apex/governance/fold_notes/F104-NO-BACKUP.json` (new, 974 DONE) and `MILESTONE_LEDGER.md` (this addendum).
 LEFTOVERS: the restored stores are not read through their loaders, the run-5 first record's wider proposal, outside decision 6's words — `LIMIT — named in the note's Gap, no row logged, the assistant may route it if wanted`
+
+## Addendum 1474 — F118 / CL-990 BUILT: CL-423 (C)'s ruled trigger ("the first TIMEOUT under a three-times budget re-opens CL-423") gets a reader, HC.gates.budget_breach, in shadow; the live store reads 10 of 26 budgeted gates BREACHED, 212 timeouts, 363.2 gate-hours, and no budget moves (session A7, worktree wt-A7, 2026-12-01)
+
+**The row.** CL-990, handed with F118 to A7 on 2026-11-30; addendum 1459 (CL-946 cycle 4, Hussain, *"yes"*) names it the lever on the standing reds (K1). The handing's limit, no budget moved before a ruling, is kept: this build moves none.
+
+**The gap (R3).** `adaptive_apex/governance/release_gates.py`, the CL-423 (C) block: *"the first TIMEOUT under a three-times budget re-opens CL-423. A budget is never widened to pass one run."* Nothing read a budgeted gate's TIMEOUT against it (R4 answered at step 4, consumers: `GATE_BUDGETS_S` is read for the budget and the slot only). In its absence the timeout reads FAIL in close and promotion, ENV in red cause, UNOWNED in red routing, and recurs; CL-423 read FIXED throughout.
+
+**Build, ac1a667a.** New `adaptive_apex/health/gate_budgets.py`, question `HC.gates.budget_breach`, asked in the nightly (`scripts/run_health_checker.py`, beside HC.governance.commit_route, guarded), born in shadow (H68); registered in `adaptive_apex/health/detector_changes.py`; master line in `amos_health_checker_v10.yaml`. Per `GATE_BUDGETS_S` entry, from `data/governance/gate_verdicts.jsonl` rows dated from the entry's recorded date (read from its own comment) to run_on:
+* **BREACHED** when a TIMEOUT ran the whole budget (`seconds >= budget`); else **HOLDS**.
+* A TIMEOUT **short** of the budget ran under a smaller limit (a base side or older commit without the entry, or the 900 s default) and is counted apart: 12 rows on the record, 900.3 s to 946.4 s; every budget timeout ran 0.8 s to 124.7 s past its budget, so no tolerance is introduced.
+* **OFF_RULE** beside either when the budget is not ceil(`BUDGET_MULTIPLE` x measured); **UNDATED** entries are named, never dropped.
+* Each breach carries the fastest finished run before and after its first TIMEOUT, so a SLOWED gate reads apart from a LOADED machine. Reported, not decided.
+
+**What it does that the check does not require.** It reads every entry present and future, separates slowed from loaded, sets apart short timeouts, and raises a budget widened off the 984 rule.
+
+**Measured, live store, run_on 2026-11-30 (evidence@33ac76ccd21c:data/governance/gate_verdicts.jsonl).** AMBER: mc_f102 27 timeouts / 97.6 h (fastest finished 997 s before, 9,314 s after), mc_f100 46 / 93.4 h, mc_f12 27 / 70.7 h (710 s / 6,278 s), mc_f91 60 / 46.9 h, mc_hunt_by_shape 21 / 30.2 h (2,002 s / 4,474 s), mc_f21 27 / 19.5 h, and mc_f56, mc_f36, mc_f109, mc_f46 one each on 2026-11-30 with no finish since. Six gates slowed on unchanged gate files (D2); four single timeouts on one loaded day (D3). Research: `research/R-CL990-budget-timeout-trigger.md` (Route, Differential, Gap, Classification, Pre-mortem, graded sources with two arguing the other way, Reconciliation: the cause is an unbuilt intent), `research/measure_cl990_budget_timeouts.py`.
+
+**Tests.** `tests/test_cl990_gate_budgets.py` (new): 12 collected, 12 passed; on HEAD 2b448ebc's code every node fails at import. Focused (`tools/suite_time.py focused`, test-select-4 direct, 42 files): before, the new file did not exist; after, 687 collected, 685 passed, 2 failed, neither this build's: `tests/test_cl726_nightly_bound_and_page.py::test_plant_a_hung_pool_is_ended_whole` passes alone (a lost temp file under load), and `tests/test_health_benchmark.py::test_the_recorded_history_holds_no_regression` reads *"K03 seed 1: was CAUGHT, now MISSED"*, CL-993's (F20, A8). Live lane: 4 collected, 4 passed.
+
+RULINGS: none yet. Engineering inside the delegation: no number in a decision path moves. The cure of the ten breaches (a fresh measurement, a ruled re-budget under 984, or a fix of the gate) is a ruled number per gate and goes as an ask through the four steps, via amos-assistant.
+
+LEFTOVERS:
+- the ten breaches' cure, per gate, by CL-423's route `CL-990`
+- red routing does not yet use this reader to own a budgeted gate's TIMEOUT; the interim is CL-990's Where cell naming the gates by path `CL-990`
+- HC.gates.budget_breach runs in shadow until the detector gate adopts it `LIMIT — the gate's own rule (H68)`
+
+FILES. `adaptive_apex/health/gate_budgets.py`, `tests/test_cl990_gate_budgets.py`, `scripts/run_health_checker.py`, `adaptive_apex/health/detector_changes.py`, `amos_health_checker_v10.yaml`, `research/R-CL990-budget-timeout-trigger.md`, `research/measure_cl990_budget_timeouts.py` (ac1a667a). `MILESTONE_LEDGER.md` (this addendum).
