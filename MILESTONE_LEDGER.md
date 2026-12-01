@@ -114492,3 +114492,65 @@ RULINGS: none yet; none taken and none asked.
 LEFTOVERS: none
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
+
+## Addendum 1479 — F232 / CL-991 BUILT at f6affd36: the landing-turn tests order events by signal, not by elapsed time, so a loaded machine no longer reds closes on them (session A4, worktree wt-A4, 2026-12-01)
+
+**Handed** by amos-assistant, 2026-12-01, from batch B-2026-12-01 (Hussain: "12 ready clusters are approved"): *"F232-COMMIT-STARVATION, row CL-991 ... the test_cl874_landing_turn timing races that have been redding every close"*. A4 logged the row on 2026-11-29. It needs no ruling.
+
+**The row (R4, with file and quote).**
+- `tests/test_cl874_landing_turn.py` `test_a_waiter_lands_after_the_holder_lets_go` asserted `waited > 0.2` against `_hold_in_child(repo, 1.0)`.
+- It failed as `assert 0.0009651000145822763 > 0.2` in `data/governance/close_runs/F141-20261118T173644Z-260-run1.txt`.
+- The same close output shows the twin red too: `assert ['land b.md'] == ['land a.md', 'land b.md']`.
+- Route step 2 answered. `adaptive_apex/governance/landing_turn.py` `turn` "Yields the seconds waited", with its clock started after `turn_dir`'s git call. So the yield is the wait for the LOCK, and the test read it as the time the holder kept the waiter out.
+
+**The gap, named (R3).** Three tests whose job is to prove an ORDER proved it by durations that load can invert:
+- the waiter's 0.2 s floor;
+- the plant's `sleep(0.3)`;
+- the twin's `join(30)`.
+In the gap's absence today, any close whose T selection carries the file comes back NOT_CLOSED on a red that is not its fold's, and is booked UNKNOWN.
+
+**Differential, measured on this tree.**
+- At 5a72378c, 8 concurrent runs of the file gave **23 reds**: waiter 9, twin 9, plant 5.
+- Every twin red had one lander still running at the join, not REFUSED.
+- Every plant red had the FIRST lander refused, because its landing outran the sleep.
+- No red was a breach of exclusion (G2 rejected).
+- G3 is rejected: start `turn`'s clock before `turn_dir`. Under the same load it would spend `test_a_wait_past_the_bound...`'s 1.0 s bound on setup, so the test would refuse after one try without a WAIT line, and a real short-bound caller would too. It is documented in the docstring instead.
+
+**What the mechanism does that the check does not require.**
+- It proves exclusion directly: the waiter is seen waiting on the NAMED holder, and seen not to enter while that holder holds the turn.
+- On entry the waiter must find the release mark the holder wrote inside its own turn.
+- A lander that raises or hangs is named in the failure, whatever the cause, instead of reading as one that never landed.
+
+**The build.** f6affd36.
+- `tests/test_cl874_landing_turn.py`:
+  - `JOIN_S = LT.TURN_WAIT_S`, a loud bound and never an ordering.
+  - `_two_landers`: the second lander lands only after the first lander's event; a lander that raised is recorded as RAISED; a lander still running is named.
+  - `test_a_waiter_lands_after_the_holder_lets_go` with the `_HOLD_UNTIL_TOLD` child: the holder keeps the turn until told.
+  - Collected 12 before and 12 after, edited by function identity.
+- `adaptive_apex/governance/landing_turn.py` `turn`: a dated docstring paragraph only, on what `waited` and the bound count.
+
+Note: `research/R-CL991-landing-turn-timing.md`. Its graded sources are Luo et al. 2014 (A), Lam et al. 2020 (A), Gruber et al. 2021 (A), and arguing the other way Micco 2016 (B, Google's own tooling) and Pei et al. (E).
+
+**Proof.**
+- Plants: `tests/test_cl991_landing_turn_timing.py`, 6 collected. Each plant injects the slow step where the machine was slow: setup 1.5 s against the hold, a 0.8 s first landing, and a lander blocked past `JOIN_S`.
+- On the cl874 build the 3 plants are RED: `assert 0.00088 > 0.2`; `{'a.md': 'REFUSED ... MOVED'}`; `Regex pattern did not match ... 'still running'`.
+- After the build: 6 passed.
+- The same 8 concurrent runs after the build: **0 reds**, 8 × "12 passed". That was the expectation written in the note before the run's result was read.
+- Focused (`tools/suite_time.py focused`, test-select-4): 18 collected, 18 passed.
+
+**Break-test, the seven items.**
+- Nothing is fitted: no holdout, labels, trials or cost.
+- n = 8 runs per side is small, so the deterministic plants carry the proof.
+- No settled ruling is re-opened. CL-874's turn, bounds and non-FIFO statement are unchanged.
+- No module is duplicated. `capability_inventory --check flaky` names classifiers, not an ordering helper.
+- Simulation leg: a planted run, because no figure moves.
+
+**Claim.** F232-COMMIT-STARVATION, taken at build start; the cluster has no ruling row.
+
+**Learn (step 23).** A session found this, not a human. My own correction is that the row as I logged it on 2026-11-29 named only the waiter. The twin's red was already in the close outputs (F128 -256, F141 -260). I skipped route step 1, our own cached data, for the other tests in the same file.
+
+RULINGS: none yet; none needed (engineering, the row's own cell).
+
+LEFTOVERS: none
+
+FILES. Build f6affd36: `tests/test_cl874_landing_turn.py` (`JOIN_S`, `_two_landers`, `_HOLD_UNTIL_TOLD`, `test_a_waiter_lands_after_the_holder_lets_go`), `tests/test_cl991_landing_turn_timing.py` (new), `adaptive_apex/governance/landing_turn.py` (`turn` docstring), `research/R-CL991-landing-turn-timing.md` (new). `MILESTONE_LEDGER.md` (this addendum).
