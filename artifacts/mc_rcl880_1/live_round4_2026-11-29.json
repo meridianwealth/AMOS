@@ -1,0 +1,49 @@
+{
+ "as_of": "2026-11-29",
+ "aux_families_adopting_window": [
+  "aux_extreme",
+  "lead_lag",
+  "volume_spike"
+ ],
+ "aux_paths": [
+  "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\aux\\onchain_series.csv",
+  "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\aux\\breadth_series.csv",
+  "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\aux\\etf_volume.csv",
+  "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\aux\\leader_prices.csv"
+ ],
+ "aux_root": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+ "families": {
+  "aux_extreme": {
+   "AUX_MOVED": 0,
+   "EMPTY_ON_LIVE": 0,
+   "EQUAL": 52,
+   "NO_ROW": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 52,
+   "walked_live": 52
+  },
+  "lead_lag": {
+   "AUX_MOVED": 1,
+   "EMPTY_ON_LIVE": 1,
+   "EQUAL": 12,
+   "NO_ROW": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 13,
+   "walked_live": 12
+  },
+  "volume_spike": {
+   "AUX_MOVED": 36,
+   "EMPTY_ON_LIVE": 1,
+   "EQUAL": 60,
+   "NO_ROW": 0,
+   "WINDOW_DIFFERS": 0,
+   "cells": 61,
+   "walked_live": 60
+  }
+ },
+ "gate": "mc_rcl880_1_reading_and_walk",
+ "mode": "live",
+ "record_out": "C:/Users/info/AppData/Local/Temp/claude/f1322a47ce305f2c/3e3dbbf5-75a8-4f3c-baa9-318bce3d405d/scratchpad/rcl880_record_2026-11-29_cl1016.json",
+ "round": 4,
+ "short_walk_seconds": 185.0
+}

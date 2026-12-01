@@ -510,6 +510,16 @@ ten nights of SKIPPED receipts (2026-11-21 to 11-30). Recommendation, tested by 
 The other options and why each was dropped are in sections 1 to 3. Two plant worlds failed on the engine's
 interface before the census was tested (sections 5 and 6); both are recorded, and the round is counted.
 
+*Dated correction, 2026-12-01 (F230 / CL-1016, session A9), changing no figure above but stating what those figures rest on:*
+the K3 readings in this section and in section 9 were taken in worktree wt-A9, where the aux-fed rules read the
+frozen `artifacts/*_raw.csv` aux (last rows 2026-08-24/25) instead of the live root's `data/aux`. **For the 19
+price families nothing moves.** For the three aux-fed families (aux_extreme, lead_lag, volume_spike), "20 of
+22" stood on stale inputs until round 4 re-walked them on live aux (pre-registration section 10, 2cc00d66; gate
+3d0db7eb; results section 11). **Round 4 confirms all three adopt the 500-bar window (0 WINDOW_DIFFERS on 124
+cells walked on live aux), so 7.1's "20 of 22" stands, now measured on live inputs for all 20**; 35 volume_spike
+cells' forward returns did change on live aux, and step 1's options read the same states on the corrected
+record (section 11, K6).
+
 ## 8. Step 4 — pre-registration, round 3: the same gate, committed alone, run again
 
 **Why a third round.** `tools/ask_readiness.py` read the note NOT READY after section 7 on two findings, both
@@ -607,3 +617,34 @@ any option sends the recommendation back to step 3, stated, before the ask retur
 result is written as section 11, and a dated correction under section 7 points to it. Seeds, bars, K1b to K4
 and their round-3 readings are unchanged and are not re-run: the plants read no aux (K1b, K2), and K3/K4's
 price families read none.
+
+## 11. Results, round 4 — the aux-fed families on live aux: all three adopt; the recommendation stands
+
+Read 2026-12-01. **Pre-registration 2cc00d66 (section 10); the gate as run 3d0db7eb, committed after it.**
+Records: `artifacts/mc_rcl880_1/live_round4_2026-11-29.json` (its `aux_paths` name the live root's four
+`data/aux` files, so the seam took), and step 1 re-read as `artifacts/rcl880_1_options/step1_2026-11-29_*cl1016.json`.
+The corrected record itself (the step-1 record with the 126 aux-fed cells re-walked) is in the session's
+scratchpad, as the step-1 record is; the summaries carry its sha256.
+
+- **K5, all three aux-fed families ADOPT the 500-bar window**: aux_extreme 52 of 52 walked on live aux EQUAL,
+  lead_lag 12 of 12, volume_spike 60 of 60; 0 WINDOW_DIFFERS, 0 NO_ROW. One lead_lag cell and one volume_spike
+  cell are empty on both records (no forward, as before). Prediction (b): **met.** Short walks on live aux:
+  185 s for the 124 cells.
+- **AUX_MOVED, the size of the defect.** The gate reads lead_lag 1, volume_spike 36, aux_extreme 0, **but its
+  count takes a cell that is empty on both records (BOTH_EMPTY) as moved**, so it over-counts by one in lead_lag
+  and one in volume_spike. Comparing the two records cell by cell: **volume_spike 35 cells' forward returns
+  changed on live aux (same dates, different values), 25 unchanged; lead_lag 0; aux_extreme 0; the 3,267 price
+  cells byte-identical.** Prediction (a), moved in every family: **MISSED for aux_extreme and lead_lag.** Not
+  explained in this round. Read on the rule's code, one candidate for aux_extreme is a position held flat on
+  both inputs (`r_aux_extreme` holds its position when a date has no value, and enters only at the trailing
+  95th percentile). It is not verified, and it is recorded as a miss, not as a reason.
+- **K6, step 1's options on the corrected record: no state changes on any seed** (the pre-registered 20261111
+  and 20261202, plus step 1's own 20261130 and 655 for a like-for-like reading, beyond the pre-registration).
+  A1: 88 labelled cells (was 83), 0 labelled positive (null expects 2.2), FN still below the floor. A2: every
+  measured gate still reads no separation at the 95% level (t: kc1 -0.40, was -0.46; kc2 -0.61, was -0.67;
+  cost_speed_limit -0.17, was -0.16; parameter_plateau +0.27, was +0.27). A3: unchanged. A4: no record share
+  above its bootstrap null's 95th percentile on any gate, side or seed. Prediction (c): **met.**
+
+**The decision rule, read on round 4:** no aux-fed family fails K5 and no option changes state, so **the
+recommendation in 7.1 stands as written (A5 + B7, B4 the fallback), with its 20 families now measured on live
+inputs.** The dated correction under section 7 says so where 7.1 is read.
