@@ -132,3 +132,22 @@ machine, or a defect.
 - whether the machine's load since 2026-11-20 (CL-946's trial E, three-wide closes) is the real
   cause of the load-only group. If it is, every option here treats a symptom.
 - CL-946 owns that question. It is not re-opened here.
+
+*Dated correction to step 1, 2026-12-01 (session A6, the same day, before step 2):* two rows of the
+1.2 table said "**no**" under "Faithful to the release?". On reading the gates, both runs reached
+their stores:
+- **mc_f12_station_rejudge** reads `live_root() / "data" / "loop_state" / "bg_failures.jsonl"`
+  (its line 243, *"read-only"*). `governance/live_root.live_root()` resolves to the LIVE tree even
+  from wt-A6: run in wt-A6 it printed `C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod`. So its
+  507.1 s GREEN read the live store, and it is faithful.
+- **mc_cl894_world_inputs** drives `scripts/mc_loop_stage_noop.py`, and its run reported *"the
+  extraction is a no-op on 234 recorded calls and 60 ledgers"*. Its world was built from recorded
+  inputs it found, not from an empty cache. So its 6,145.3 s GREEN stands as faithful, and the
+  grep hit on `"data" / "cache"` was the gate's own planted world (*"option E"*).
+
+**What this changes:**
+- Every figure in 1.2 is now faithful.
+- f12_rejudge joins the load-only group: it is GREEN in 507 s alone.
+- 1.3's "breaks (4)" of option (b) falls away. The breaks that remain stand.
+
+**The step skipped:** I read the store paths by grep before reading how each path is rooted.
