@@ -114234,3 +114234,59 @@ FILES. Build 03042391: `scripts/mc_f03_data_gate.py` (`STORES`, `POOL`, `ROUTE`,
 RULINGS: none yet; none needed (the row: `eng`, no).
 
 FILES. Build ef7ae37b: `adaptive_apex/governance/record_shield.py` (new), `adaptive_apex/governance/release_gates.py` (`_default_runner`), `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`), `scripts/mc_meta_plants_fire.py` (`run`), `tests/test_cl1010_record_shield.py` (new), `research/R-CL1010-record-shield.md` (new). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1473 — F104 / CL-974 BUILT at cc822dec: the QUARTERLY store-restore drill as RULED (run-5 decision 6, ledger note 905f4bc5): every live store the night's copy holds is restored into a scratch tree and diffed against the LIVE tree, by row count and last-row hash as ruled and by the whole byte prefix besides (session A15, worktree wt-A15, 2026-12-01)
+
+Session A15, worktree wt-A15. Cluster F104-NO-BACKUP, row CL-974, dispatched from batch B-2026-11-30 (Hussain, 2026-11-30: "approved"). The row was RULED, NOT BUILT. Ledger note 905f4bc5 records Hussain's "yes for items 12" on run-5 decision 6, *"A scratch-restore drill for every live store. Recommend a quarterly drill."*, with its own scope line, *"Decision 6 is a QUARTERLY scratch-restore drill (not 30-day)"*. The specification is the run-5 record B6-restore: *"restore the newest copy of every live store to a scratch tree, then diff each store's row count and last-row hash against the live tree."* Research: `research/R-CL974-store-restore-drill.md`, committed with the build at cc822dec.
+
+**The gap (R3).** No drill compared a copied store with the live store it copies. `restore_drill` re-hashes the copy IN PLACE against the copy's OWN manifest; its docstring says *"The manifest itself is the claim being tested."* So a copy that is internally consistent but wrong about live passes: a row lost before sealing, a store never selected, a stale whole-file store. The 2026-11-27 drill ran as ruled (863) and passed, 2,359 checked. It still compared nothing with live. No record showed a restore of the stores had ever worked.
+
+**Built (cc822dec).**
+- `adaptive_apex/governance/backup.py`, `store_restore_drill(copy_dir, live, scratch, *, copy_started_epoch)` and `StoreDrillResult`. Each store in the copy's manifest is written to `<scratch>/<its data path>` and re-hashed there against the manifest. Then:
+  - a `.jsonl` store: the restored row count and last-row hash are read against live as ruled, and the restored bytes must be a byte PREFIX of live. Rows appended after the copy are the one allowed difference. A live store with fewer rows than its copy is a problem, whenever it was written.
+  - any other file: an equal sha256, or a live write after the copy began.
+  - a live store the copy lacks: a problem unless born after the copy began.
+  - a copied store gone from live: counted, not judged. `live_stores.lost_stores` owns live loss.
+- The copy's start is the caller's clock (S8).
+- `STORE_DRILL_EVERY_DAYS = 91`: the ruled "quarterly" in days (365.25 / 4, rounded down), chosen a priori. It runs BESIDE the monthly drill (863), whose cadence is unchanged. R-CL368-2 (a nightly drill) stays open.
+- `reading()` gains `STORE_DRILL_FAILED` and `STORE_DRILL_OVERDUE`, both AMBER (chosen a priori, as `DRILL_FAILED`). Overdue fires 93 days after the newest passing store drill, or after the first run if none has passed. The watcher reads them through `reading()` unchanged.
+- `scripts/run_backup.py` runs the drill on the night's own copy when it is due (none on record, so the next nightly), with `--store-drill due|always|never`. It writes into a temporary directory and records `store_drill_ok`, the counts and up to 10 problems. A failed drill makes the run exit 1.
+
+**What it does that the check does not require.** The ruled check is a row count and a last-row hash. The build adds four things:
+- The whole-prefix comparison. RFC 9162 §2.1.4 (A) defines append-only consistency as the first m inputs being equal. The gate's ruled-only proof passes every corrupted-middle-row world; the drill fails them.
+- The reverse direction: a live store the copy never held.
+- Whole-file stores, judged by digest against the copy's start.
+- The restore leg itself, tested by re-hashing the restored bytes.
+
+Not built, stated: reading restored stores through their loaders (outside the ruled words); restoring `data/cache` (ruled scope, `SKIP_DATA_DIRS`).
+
+**Measured on our stores** (derived from data: the D: copies against the live tree, read only):
+- The 12-01 copy: all 314 `.jsonl` stores are byte prefixes of live, with 0 differences unexplained by a write after the copy began.
+- The 11-25 copy: 313 of 313 shared `.jsonl` stores held, with 0 unexplained.
+- The shipped drill on the 12-01 copy: ok in 13.57 s. 1,463 stores were restored: 314 held (6,090 rows grown since), 1,091 unchanged, 36 changed since, 35 born since, 22 gone since, 0 problems.
+
+The drill starts green, with no false alarm.
+
+**Proof.**
+- `tests/test_backup_store_restore.py`, 14 tests:
+  - Seven plants: a copy that lost a row although its own manifest agrees, where the existing drill is asserted to pass it; a middle row changed with count and last row equal; a byte flipped on the way back; a store missing from the copy; a live store the copy never held; a stale whole-file store; a live store with fewer rows than its copy.
+  - Two green twins: untouched; live moved on after the copy.
+  - The quarterly cadence and the two reading states.
+  - All were RED on 2b448ebc (`research/cl974/plants_on_head_2b448ebc.txt`) and pass at cc822dec.
+- Gate `scripts/mc_cl974_store_restore_drill.py` (R24 literal), on the shipped function, with 12 worlds per seed:
+  - GREEN on fixed seeds 1-3 and fresh seeds 974 and 20261201.
+  - Plant `--plant-manifest-only` (the pre-CL-974 proof) is RED: it passed 15 fault worlds.
+  - Plant `--plant-ruled-only` is RED on every `middle_row_changed`.
+  - Records are under `research/cl974/`.
+- `drill_note_gaps` on the note returns `[]`.
+- **The fix loop.** `fix_loop.py take`, `diagnose` and `contract` refused CL-974#0 with *"not a live row in the queue (state absent); only the checker opens rows"*, as for CL-749 (addendum 1274) and CL-727. So the route, differential, gap, contract and proof are in the note and this addendum, and `prove` was not run.
+
+**Suite.** Focused (`tools/suite_time.py focused --paths` over the four changed paths, test-select-4, 4 files): 69 collected, 69 passed. `tests/test_backup.py` with the new file: 43 collected, 43 passed. No closure set was run; landing owes the focused set (FIX_DRILL.md, dated rule of 2026-11-13).
+
+**Learn (step 23).** Two lessons from this build:
+- The first commit was refused on a `record_writers` lead: `gate_report.argv_path_lines` read a local variable named `a` as argparse's namespace. The variable was renamed and no site was declared; the gate was re-run with the same results.
+- A bare `py -3.14 -` without a heredoc opened the REPL in the background; it was stopped. That is the trap already in memory, repeated.
+
+RULINGS: none yet. No ruling is needed. The act and its cadence are ruled (905f4bc5); 91 days is that word in days, and the two AMBER states and the prefix are within the delegation interval (note, Classification).
+FILES. `adaptive_apex/governance/backup.py`, `scripts/run_backup.py`, `tests/test_backup_store_restore.py` (new), `scripts/mc_cl974_store_restore_drill.py` (new), `research/R-CL974-store-restore-drill.md` (new), `research/measure_cl974_store_prefix.py` (new) and the records under `research/cl974/` (new), all at cc822dec; `adaptive_apex/governance/fold_notes/F104-NO-BACKUP.json` (new, 974 DONE) and `MILESTONE_LEDGER.md` (this addendum).
+LEFTOVERS: the restored stores are not read through their loaders, the run-5 first record's wider proposal, outside decision 6's words — `LIMIT — named in the note's Gap, no row logged, the assistant may route it if wanted`
