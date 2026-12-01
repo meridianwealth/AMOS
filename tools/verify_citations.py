@@ -101,6 +101,28 @@ def _show(addendum, verdict) -> None:
         print("  UNVERIFIED and not 'false'.")
 
 
+def _refused_citations(addendum) -> tuple:
+    """F45 / CL-1013: the citations a clone cannot carry, which FAIL the gate.
+
+    Before 2026-12-01 they were printed by `_show` and never entered the exit code, so this
+    gate passed addendum 1465 (a bare `safe_commit.py`, AMBIGUOUS) while the suite's
+    `test_every_code_path_the_newest_addendum_names_resolves` failed it, and the red landed in
+    every other session's close (R4 clause (a): two owners of one check contradicted). The
+    suite node asserts `not unresolvable_paths(head.text)`; this reads the same function, so
+    the two cannot drift apart. Each refused token is named with the cure for its state.
+    """
+    bad = unresolvable_paths(addendum.text)
+    if bad:
+        cure = {"AMBIGUOUS": "write the full path", "MISSING": "fix or strike the citation",
+                "IGNORED": "cite a tracked file; an ignored one is in no clone"}
+        states = {ps.token: ps.state for ps in path_states(addendum.text)}
+        print(f"  REFUSED, a clone cannot carry {len(bad)} cited file(s) (CL-1013):")
+        for tok in bad:
+            st = states.get(tok, "?")
+            print(f"      {tok}  {st}: {cure.get(st, 'cite a file this tree carries')}")
+    return bad
+
+
 def _show_r24_legs(addendum) -> None:
     """F74 / CL-322 step 3: name every research note this addendum cites that
     lacks an R-24 (c) leg. A report: it never changes the exit code."""
@@ -157,6 +179,7 @@ def main(argv=None) -> int:
             _show(a, v)
             _show_r24_legs(a)
             rc = rc or (0 if v.ok else 1)
+            rc = rc or (1 if _refused_citations(a) else 0)       # CL-1013
         return rc
 
     head = newest(text)
@@ -166,8 +189,9 @@ def main(argv=None) -> int:
     verdict = verify(head)
     _show(head, verdict)
     _show_r24_legs(head)
+    refused = _refused_citations(head)                            # CL-1013
     print("\n" + "=" * 72)
-    if verdict.ok:
+    if verdict.ok and not refused:
         print("PASS. One verified quote does not make an addendum true —")
         print("this lowers the floor, it does not raise the ceiling.")
         return 0
