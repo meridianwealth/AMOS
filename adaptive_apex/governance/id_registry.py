@@ -3325,6 +3325,10 @@ CL_DISPOSITION: dict = {
     # addendum 1476)
     "997": FOLDED_DONE,
     "962": FOLDED_DONE,
+    # F184 (session A6, 2026-12-01, ledger addendum 1477; vault 4796b9dd, d0955d4e): CL-978 the judged row records
+    # the walk-forward-only Sharpe; the forward expectation names what its walk-forward test stands on; the
+    # re-admission is built OFF (WALK_FORWARD_READMITTED), PROVISIONAL R-CL978-1. Build a9014685
+    "978": FOLDED_DONE,
 }
 
 
