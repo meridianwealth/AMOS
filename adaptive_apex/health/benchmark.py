@@ -2723,6 +2723,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-1015: red_cause hint re-proves an old turn after a red-green-red
     # history
     "CL-1015": "K04",
+    # R-CL880-1 gate live leg reads the hosting tree's frozen aux, not the
+    # --live root's
+    "CL-1016": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

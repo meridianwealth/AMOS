@@ -2328,7 +2328,7 @@ CLUSTERS = (
     Cluster(
         key="F230-REJECTED-CELL-OUTCOMES",
         mechanism="no rejected creation cell is followed forward to a matured outcome, so no gate's false rejection on live cells can be measured",
-        rows=("880", "1003"),
+        rows=("880", "1003", "1016"),
         founded_on=("880",),
         files=("adaptive_apex/research/pit_replay.py",),
         tier=2,
