@@ -453,3 +453,30 @@ nothing re-graded):
 | B | S2 Sadowski et al., CACM 2018 (same basis) | the raise; the backlog shown apart; R2's cost |
 | C | S5 ISA-18.2 via Siemens; S7 Google SRE book | shapes only, never leaned on |
 | below A (peer-reviewed single studies) | S3 Johnson et al. 2013; S4 Hu et al. FSE 2025 (the other way); S6 Drew et al. 2014 | the backlog kept visible; R2 dropped |
+
+## 6. The shipped-path proof (after the build eb6ea4bf)
+
+**Plants.** `tests/test_cl993_reach_two_tiers.py`, 14 tests. The 13 written
+first ran on the base module as 12 RED and 1 GREEN; each red is the defect,
+AMBER with the plant past the truncation. Built, 14 passed. A 14th test, for
+the same-night re-run, was added during the build: `baseline()` closes what
+3.3 had only stated as a limit.
+
+**The benchmark, on the live stores.** Command: `py -3.14
+scripts/run_health_benchmark.py --classes K03 --seeds 1 --no-fresh`, run from
+wt-A8 at head eb6ea4bf, 2026-12-01. The control took 8231.1 s with 1302
+receipts; noise was 1 receipt. **K03 seed 1: CAUGHT, twinned, no
+regressions.** HC.reach's receipt read AMBER, "4 built and not reached since
+the last run (2026-12-01)". It named the plant alongside three entries that
+landed on the trunk that day (`record_shield.py::arm_from_env`,
+`basket_lane.py::fx_member_series`, ...), which the control also named, so
+those were set aside. The row is appended to
+`artifacts/health_benchmark/history.jsonl`. `tests/test_health_benchmark.py::test_the_recorded_history_holds_no_regression`,
+red since the 2026-11-30 rows, now passes.
+
+**What stays unproven.** The siblings (HC.field_reach, HC.blank_field and
+HC.structure) are proven by plants, not by a benchmark class run: no class
+plants an unread field or a long function on this run. Their live receipts
+will first read on the two-tier rule at the next nightly, once a release
+carries eb6ea4bf. The first such night compares with a report of the old
+format, which carries the list keys, so it diffs at once and does not storm.
