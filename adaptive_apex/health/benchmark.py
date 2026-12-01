@@ -2729,6 +2729,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a register item's residue is data, not code, and no open row holds it to
     # re-score its scenario
     "CL-1017": "K16",
+    # three record-and-diff health questions saturated like HC.reach: frozen
+    # record, no re-base, truncated names (F20)
+    "CL-1018": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
