@@ -2732,6 +2732,9 @@ FAULT_CLASS: Dict[str, str] = {
     # three record-and-diff health questions saturated like HC.reach: frozen
     # record, no re-base, truncated names (F20)
     "CL-1018": "K00:design",
+    # the runner's stale reader and the dispatcher's REOPENED reading count
+    # fold-noted rows open (check R subtracts them)
+    "CL-1019": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

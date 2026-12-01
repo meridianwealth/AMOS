@@ -2625,7 +2625,7 @@ CLUSTERS = (
     Cluster(
         key="F265-QUEUED-CLOSE-REOPEN-ROUTE",
         mechanism="a cluster reopened after its close was queued stays assigned and queued, so dispatch never sees it and the stale close runs to a certain failure",
-        rows=("1001",),
+        rows=("1001", "1019"),
         founded_on=("1001",),
         files=("adaptive_apex/governance/dispatcher.py", "adaptive_apex/governance/close_queue.py", "adaptive_apex/governance/assignments.py"),
         tier=1,
