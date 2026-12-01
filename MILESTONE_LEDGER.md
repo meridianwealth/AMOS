@@ -114776,3 +114776,62 @@ RULINGS: none asked, none owed (the row needs no ruling). R-CL880-1 stays with H
 LEFTOVERS: CL-1016's vault Status cell is written in this act. The two code-lane reds above belong to CL-993 (A8) and to CL-967's fx_candle cache read (A11's F14). They are reported to amos-assistant, not fixed here.
 
 FILES. `adaptive_apex/testing/t0_parity.py`, `scripts/mc_rcl880_1_reading_and_walk.py`, `research/measure_rcl880_1_options.py`, `tests/test_cl1016_bound_aux.py` (new), `research/R-CL1016-bound-aux.md` (new), `research/R-CL880-1-forward-reading-ask.md` (sections 10 to 13, and a dated correction under section 7), `artifacts/mc_rcl880_1/live_round4_2026-11-29.json`, `live_round5_2026-11-29.json`, `artifacts/rcl880_1_options/step1_2026-11-29_*cl1016*.json` (6), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1487 — F20 / CL-993 and CL-1018 BUILT at eb6ea4bf: the four record-and-diff health questions raise what joined since the last run, named in full, and count their backlog; K03 seed 1 is CAUGHT again on the live stores (session A8, worktree wt-A8, 2026-12-01)
+
+**Handed** by the dispatcher, batch B-2026-11-30 (Hussain, "approved"). It continues addendum 1466, which routed CL-993 to HC.reach being a saturated alarm. The work is a health-checker upgrade, built without a ruling wait (Hussain, 2026-10-05). It closes no row and retires none.
+
+**The class (R4 (a), measured).** On the live `data/health/harness_ledger.jsonl` (evidence@9ec0be9d201a:data/health/harness_ledger.jsonl), four questions share HC.reach's design: a frozen first-night record, no re-base, no acceptance act, and truncated names. Measured 2026-12-01:
+
+| Question | AMBER nights since 2026-10-04 |
+|---|---|
+| HC.reach | 54 of 54 (6 -> 206) |
+| HC.field_reach | 54 of 54 (16 -> 283) |
+| HC.blank_field | 51 of 54 |
+| HC.structure | 51 of 53 |
+
+The three siblings were logged through the door as **CL-1018** (K00:design, F20, owned by A8; vault b96a79e9, door lines d84dcf56).
+
+**Four steps, in order, READY** (`tools/ask_readiness.py`). The note is `research/R-CL993-2-saturated-record-alarms-four-steps.md`:
+- step 1, 7b1e0ad3: five options, each broken alone on the stores;
+- step 2, 4e461d65: seven sources, full text, graded. B: Distefano et al. CACM 2019; Sadowski et al. CACM 2018. The other way: Hu, Wang, Rubin and Pradel FSE 2025 (suppressions grow and are forgotten). C, shapes only: ISA-18.2 via Siemens; the SRE book;
+- step 3, 1c58e44c: HC.reach replayed on 14 nightly trunk trees by `git archive` outside the repo. Today's rule is AMBER on 14 of 14. New-since-last-run is AMBER on 5 of 13, every one a build night. Identity is stable: 0 entries left and returned. Recommendation R3;
+- pre-registration 09ab21c3, with the replay (`research/R-CL993-2-replay.py` and `.jsonl`, each night's own hand tiers) and the record copy;
+- gate `scripts/mc_cl993_reach_two_tiers.py` committed alone at 733e81be, then run once;
+- results d2addf1f: C1-C5 52/52 and 13/13. C6: today's shipped `reach_receipt` misses the K03-shaped plant on 39 of 52 worlds. **BUILD R3.**
+
+**Built at eb6ea4bf (R3).** `adaptive_apex/health/record_diff.py` (new):
+- `baseline()`: the previous run's list. A same-night re-run is unwound to what the first run compared with.
+- `two_tiers()`: **raised** is what joined since the previous run, named sorted and untruncated. **Backlog** is what joined since the frozen record, counted in every receipt and listed in the report, never re-raised. With no previous report the run is SKIPPED and recorded, never a storm.
+- `hand_run` tier, HC.reach only (`reach.hand_run`): a module or function reached only by a `tools/` or `scripts/` closure is listed, not raised. In the step-1 measurement, 13 of the 16 modules new since the record were in this tier.
+- `reach.json` keeps every field its readers use (`component_vetting`, `protocol_lens`, `verified_reach`) and adds `joined_since_last_run`, `hand_run`, `backlog` and `previous_run_on`.
+- `field_reach.py`, `blank_fields.py` and `structure.py` (CL-1018) use the same helper.
+
+**What it does that the check does not require (R3).** The benchmark needed one plant named. This makes all four AMBERs mean "joined since the last run", keeps four backlogs visible as counts, and separates hand-run code from dead code.
+
+**Proof on the shipped path.**
+- Plants `tests/test_cl993_reach_two_tiers.py`, 14 tests: the 13 written first were 12 RED and 1 GREEN on the base module; built, 14 passed.
+- Three tests that pinned "stays named the next night" were corrected by function identity, with dated notes: `test_health_reach::test_a_module_built_and_wired_to_nothing_is_named`, `test_health_blank_fields::test_a_new_slot_that_arrives_blank_on_every_row_is_named` and `test_health_field_reach::test_a_field_that_joins_the_unread_is_named_and_stays_named`. Collected per file is unchanged (11, 10, 8; `test_structure.py` 4).
+- **K03 seed 1 on the live stores, head eb6ea4bf (12c5d7e4): CAUGHT, twinned, no regressions** (control 8231.1 s, 1302 receipts, noise 1). `tests/test_health_benchmark.py::test_the_recorded_history_holds_no_regression` is green again.
+
+**Limits, carried.**
+- An entry raised once and not acted on lives on only in the backlog count and the report's list. That is the contrary source's risk, mitigated, not cured.
+- A module a tool imports but a standing loop was MEANT to call reads hand-run.
+- The siblings are proven by plants, not by a benchmark class.
+- The live receipts move to two tiers at the first nightly whose release carries eb6ea4bf.
+- `hand_run` costs about 20-40 s, and only on a night something joined.
+
+**Tests.**
+- Focused set, 13 files naming the four questions, their readers or the benchmark: 254 collected, 253 passed before the re-run. The red was CL-993's history node, red at base, now passing (1 collected, 1 passed).
+- Door: 42 collected, 42 passed.
+- CL-1011 fold 20ee29bb: 86 collected, 86 passed.
+
+**Learn (step 23).**
+- A first route that names one question can miss its class. Step 1 measured every question built on the same design, which is R4 step 4's *who consumes* turned sideways: who else is BUILT this way.
+- A replay must take labels from each night's own tree. The first pass's function hand tier used today's tree, a hindsight label (addendum 411's checklist), and was re-run before the pre-registration.
+
+RULINGS: none yet; none needed (a health-checker upgrade, Hussain 2026-10-05; no row is closed or retired by it).
+
+LEFTOVERS: none
+
+FILES. Four steps: `research/R-CL993-2-saturated-record-alarms-four-steps.md`, `research/R-CL993-2-replay.py`, `research/R-CL993-2-replay.jsonl`, `research/R-CL993-2-reach-record.json`, `research/R-CL993-2-gate-run-20261201.json`, `scripts/mc_cl993_reach_two_tiers.py`. Build eb6ea4bf: `adaptive_apex/health/record_diff.py` (new), `adaptive_apex/health/reach.py`, `adaptive_apex/health/field_reach.py`, `adaptive_apex/health/blank_fields.py`, `adaptive_apex/health/structure.py`, `tests/test_cl993_reach_two_tiers.py` (new), `tests/test_health_reach.py`, `tests/test_health_blank_fields.py`, `tests/test_health_field_reach.py`. Result 12c5d7e4: `artifacts/health_benchmark/history.jsonl`. CL-1018 door d84dcf56: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; vault b96a79e9. CL-1011 fold 20ee29bb: `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`. `MILESTONE_LEDGER.md` (this addendum).
