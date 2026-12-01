@@ -262,7 +262,8 @@ def live_aux(root, as_of, record_in, record_out):
             short = short_walk(v, cache[sym])
             secs += time.perf_counter() - t0
             cells.append(full)
-            if compare(c.get("forward"), full.get("forward")) != "EQUAL":
+            # round 5 (note section 12): a cell empty on both records did not move (section 11's over-count)
+            if compare(c.get("forward"), full.get("forward")) not in ("EQUAL", "BOTH_EMPTY"):
                 f["AUX_MOVED"] += 1
             if not full.get("forward"):
                 f["EMPTY_ON_LIVE"] += 1
@@ -326,7 +327,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=("plants", "live"))
     ap.add_argument("--seed", type=int, default=R24)
-    ap.add_argument("--round", type=int, choices=(1, 2, 3, 4), default=3)
+    ap.add_argument("--round", type=int, choices=(1, 2, 3, 4, 5), default=3)
     ap.add_argument("--live", default=None)
     ap.add_argument("--as-of", default=None)
     ap.add_argument("--record-in", default=None)
@@ -335,12 +336,12 @@ def main(argv=None) -> int:
     from adaptive_apex.governance.gate_report import write_record
     from adaptive_apex.testing import t0_parity as T0
     outdir = REPO / "artifacts" / "mc_rcl880_1"
-    if a.mode == "live" and a.round == 4:
+    if a.mode == "live" and a.round in (4, 5):    # round 5 (note section 12): round 4, gate committed alone
         if not a.record_out:
-            ap.error("--record-out is required for round 4")
-        res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "live", "round": 4, "as_of": a.as_of,
+            ap.error("--record-out is required for rounds 4 and 5")
+        res = {"gate": "mc_rcl880_1_reading_and_walk", "mode": "live", "round": a.round, "as_of": a.as_of,
                **live_aux(pathlib.Path(a.live), a.as_of, a.record_in, a.record_out)}
-        return _write(res, outdir / f"live_round4_{a.as_of}.json", write_record)
+        return _write(res, outdir / f"live_round{a.round}_{a.as_of}.json", write_record)
     if a.mode == "plants":
         with T0.hermetic_aux():     # CL-1016: synthetic price family; no aux read, beside any tree
             return _plants(a, outdir, write_record)
