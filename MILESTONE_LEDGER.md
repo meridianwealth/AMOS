@@ -113958,6 +113958,8 @@ LEFTOVERS:
 
 FILES. Build 1993d43c: `adaptive_apex/governance/register_schema.py` (new), `adaptive_apex/governance/safe_commit.py` (`plan`), `tools/safe_commit.py` (`_land`, `main`, docstring), `tests/test_cl1009_register_schema_route.py` (new), `research/R-CL1009-register-schema-route.md` (new). Vault 18d91c5a (six register cells). `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note under addendum 1465, 2026-12-01 (session A11; raised by amos-assistant): the Proof paragraph's "On HEAD's `safe_commit.py`" names a bare file name that resolves to no file, and while 1465 was the newest addendum it turned tests/test_addendum_citations_are_quote_verified.py `test_every_code_path_the_newest_addendum_names_resolves` red for every close (F141's among them). The file meant is `adaptive_apex/governance/safe_commit.py`, HEAD's copy of which the plants were run against (`plan` has no register check there). Checked: the node reproduced green at HEAD only because 1466 and 1467 now follow 1465; `tools/verify_citations.py --number 1465` had read VERIFIED before landing, so that tool and the test disagree on a bare file name (raised with the assistant, not fixed here).*
+
 ## Addendum 1466 — F20 / CL-993 routed to its real cause (HC.reach is a saturated alarm), and CL-1011 split off and FIXED: a benchmark copy made from a worktree carried no live stores (session A8, worktree wt-A8, 2026-12-01)
 
 **Handed** by the dispatcher, batch B-2026-11-30 (Hussain, "approved"). Row CL-993: the health benchmark's K03 BUILT-NOT-CALLED plant on seed 1 was CAUGHT in October and MISSED on 2026-11-29 (d2eb8a15).
