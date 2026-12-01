@@ -3294,6 +3294,14 @@ CL_DISPOSITION: dict = {
     # F10 (2026-11-30, A3): CL-1005 the F10 knowledge-and-bounds gate names a missing 15-minute series
     # UNMEASURED instead of crashing (6b06b4d3; ledger addendum 1462; vault 392360fb)
     "1005": FOLDED_DONE,
+    # F250 (2026-12-01, A1, third hand; ledger addendum 1463): CL-926 parts (1), (2), (4) every turn ends with a
+    # declared state, a RUNNABLE session is re-prompted at most twice, a release tells its waiters (af8ab8af;
+    # addendum 1397); CL-940 the ruled timer wakes amos-assistant 30/55 minutes after its last turn (0f4cc3f4;
+    # addendum 1406); both wired at 66d48b6d and measured live (vault d961f80d); CL-1008 the notices record
+    # stamps each post and delivery with the poll's instant and its date (b83e5ffd; vault d961f80d)
+    "926": FOLDED_DONE,
+    "940": FOLDED_DONE,
+    "1008": FOLDED_DONE,
 }
 
 

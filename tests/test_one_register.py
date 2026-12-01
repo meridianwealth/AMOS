@@ -1490,8 +1490,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "183b9667cd6dc7b7ff6b4c6dd8f01ab8ca4c6a9e"~~   # its pin, struck 2026-11-30 by the F10 fold below
 #: ~~UNFOLDED_CL_BASELINE = 124~~   # struck 2026-11-30 by the F10 / CL-1005 fold below; was: 2026-11-30 by the F10 / CL-913 fold (A3, ledger addendum 1452; left since the pin 183b966: CL-913; arrived: CL-1002 to CL-1007, peers' door rows) MEASURED with tools/ratchet_pin.py at vault 76a89cc
 #: ~~UNFOLDED_CL_VAULT = "76a89cc89b78a8589b10112935dbfcd47eb6e8fe"~~   # its pin, struck 2026-11-30 by the F10 / CL-1005 fold below
-UNFOLDED_CL_BASELINE = 124   # 2026-11-30 by the F10 / CL-1005 fold (A3, ledger addendum 1462; left since the pin 76a89cc: CL-1005; arrived: CL-1008) MEASURED with tools/ratchet_pin.py at vault 392360f
-UNFOLDED_CL_VAULT = "392360fb932c187cc9a7f614dd14d103c0cacbfe"
+#: ~~UNFOLDED_CL_BASELINE = 124~~   # struck 2026-12-01 by the F250 fold below; was: 2026-11-30 by the F10 / CL-1005 fold (A3, ledger addendum 1462; left since the pin 76a89cc: CL-1005; arrived: CL-1008) MEASURED with tools/ratchet_pin.py at vault 392360f
+#: ~~UNFOLDED_CL_VAULT = "392360fb932c187cc9a7f614dd14d103c0cacbfe"~~   # its pin, struck 2026-12-01 by the F250 fold below
+UNFOLDED_CL_BASELINE = 122   # 2026-12-01 by the F250 / CL-926 + CL-940 + CL-1008 fold (A1, ledger addendum 1463; left since the pin 392360f: CL-926, CL-940, CL-1008; arrived: CL-1009) MEASURED with tools/ratchet_pin.py at vault 18d91c5
+UNFOLDED_CL_VAULT = "18d91c5a277749c70a7631a2658cf6f1b56497e3"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2889,6 +2891,9 @@ FOLDED_CL_IDS = frozenset({
     "972",    # FOLDED_DONE - the PIT replay's strict as-of leg, R-CL972-1 (a'), record-only (F199, b04827d8, addendum 1451)
     "913",    # FOLDED_DONE - the F10 gate's I8 plants its own world; UNMEASURED without stores (F10, 799cb54f, addendum 1452)
     "1005",   # FOLDED_DONE - the knowledge-and-bounds gate names a missing series UNMEASURED (F10, 6b06b4d3, addendum 1462)
+    "926",    # FOLDED_DONE - declared turn states, the RUNNABLE re-prompt, release notices; wired 66d48b6d (F250, af8ab8af, addenda 1397 and 1463)
+    "940",    # FOLDED_DONE - the ruled 30/55-minute timer waking amos-assistant; wired 66d48b6d (F250, 0f4cc3f4, addenda 1406 and 1463)
+    "1008",   # FOLDED_DONE - the notices record stamps each post and delivery with the poll's instant and date (F250, b83e5ffd, addendum 1463)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
