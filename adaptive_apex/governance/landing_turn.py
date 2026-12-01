@@ -105,7 +105,19 @@ def turn(repo, *, label: str = "", timeout: Optional[float] = None, poll: float 
          clock: Callable[[], float] = time.monotonic, directory=None):
     """Hold the repository's landing turn for the life of the block.
     Yields the seconds waited. Raises `TurnTimeout` (naming the holder) when
-    the turn is not obtained within `timeout` seconds (default `TURN_WAIT_S`)."""
+    the turn is not obtained within `timeout` seconds (default `TURN_WAIT_S`).
+
+    *(F232 / CL-991, 2026-12-01:)* both the seconds waited and the bound are
+    counted from AFTER the turn directory is resolved (`turn_dir`, a git call
+    of about 1 s on a loaded machine). They measure the wait for the LOCK,
+    not the call's whole duration, so a caller may not read the yield as
+    "how long another holder kept me out": a hold shorter than the setup
+    yields about 0. Proving exclusion takes an ORDER, as
+    `tests/test_cl874_landing_turn.py` now does, not a duration. Kept so,
+    rather than starting the clock before `turn_dir`, because a short bound
+    that counted setup would be spent by the setup itself: on a loaded
+    machine it refuses after ONE try of the lock, without having waited or
+    said who holds it (research/R-CL991-landing-turn-timing.md)."""
     from adaptive_apex.governance import gate_slots as GS
     from adaptive_apex.governance.locked_append import _lock, _unlock
     timeout = TURN_WAIT_S if timeout is None else timeout     # read at call time

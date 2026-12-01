@@ -59,13 +59,26 @@ def _blob(d, name, text):
     return f
 
 
+#: F232 / CL-991: the bound on any wait in these scenarios. Chosen a priori:
+#: the turn's own bound (`LT.TURN_WAIT_S`), past which the route itself refuses.
+#: It is a bound that FAILS LOUDLY, never an ordering: every order below is
+#: made by an explicit signal, so the verdict does not depend on machine speed.
+JOIN_S = LT.TURN_WAIT_S
+
+
 def _two_landers(d, *, with_turn: bool):
-    """Two landers on DISJOINT files, each planning, then 'checking' (a pause
-    that overlaps the other's), then landing. Returns {name: outcome}."""
+    """Two landers on DISJOINT files, each planning, then 'checking', then
+    landing. Returns {name: outcome}.
+
+    Without the turn, both plan on one head (a barrier) and b lands only AFTER
+    a has landed (an event, not a sleep: CL-991), so b is the one refused
+    whatever the machine's speed. A lander that raised says so in its outcome,
+    and one still running at the bound is named, not read as never landed."""
     claims = os.path.join(d, ".git", "claims.jsonl")
     Path(claims).touch()
     head = SC.rev(d, "HEAD")
     planned = threading.Barrier(2) if not with_turn else None
+    a_done = threading.Event()
     out = {}
 
     def lander(name):
@@ -73,23 +86,35 @@ def _two_landers(d, *, with_turn: bool):
             p = SC.plan(d, [name], blobs={name: _blob(d, name, f"{name}\nmine\n")},
                         base=SC.rev(d, "HEAD"), claims_ledger=claims, estate=False)
             if planned is not None:
-                planned.wait(10)            # both planned on the same head
-            time.sleep(0.3 if name == "b.md" else 0.0)   # the check window
+                planned.wait(JOIN_S)        # both planned on the same head
+                if name == "b.md":
+                    a_done.wait(JOIN_S)     # the check window ends after a has landed
+            elif name == "b.md":
+                time.sleep(0.3)             # a check window inside the turn
             try:
                 out[name] = SC.land(d, p, f"land {name}")
             except SC.Refused as exc:
                 out[name] = f"REFUSED {exc}"
-        if with_turn:
-            with LT.turn(d, label=name, poll=0.02, say=lambda _l: None):
+        try:
+            if with_turn:
+                with LT.turn(d, label=name, poll=0.02, say=lambda _l: None):
+                    body()
+            else:
                 body()
-        else:
-            body()
+        except BaseException as exc:        # a thread's error is otherwise silent
+            out[name] = f"RAISED {exc!r}"
+        finally:
+            if name == "a.md":
+                a_done.set()
 
-    ts = [threading.Thread(target=lander, args=(n,)) for n in ("a.md", "b.md")]
+    names = ("a.md", "b.md")
+    ts = [threading.Thread(target=lander, args=(n,), daemon=True) for n in names]
     for t in ts:
         t.start()
     for t in ts:
-        t.join(30)
+        t.join(JOIN_S)
+    running = [n for n, t in zip(names, ts) if t.is_alive()]
+    assert not running, f"lander(s) {running} still running after {JOIN_S:.0f} s: {out}"
     return head, out
 
 
@@ -161,12 +186,61 @@ def test_a_dead_holder_releases_the_turn(repo):
         assert waited < 5.0
 
 
+_HOLD_UNTIL_TOLD = r"""
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from adaptive_apex.governance import landing_turn as LT
+with LT.turn(sys.argv[2], label="holder-proc"):
+    print("HELD", flush=True)
+    sys.stdin.readline()
+    Path(sys.argv[3]).write_text("released", encoding="utf-8")
+"""
+
+
 def test_a_waiter_lands_after_the_holder_lets_go(repo):
-    p = _hold_in_child(repo, 1.0)
+    """F232 / CL-991: ordered by signals, not by a hold's length. The holder
+    keeps the turn until TOLD; the waiter must report waiting on it, must not
+    enter while it holds, and on entry must find the holder's release mark,
+    written inside the holder's turn. Was `waited > 0.2` against a 1.0 s hold,
+    which the waiter's own setup (a git call) could consume under load."""
+    marker = Path(repo, ".git", "cl991-released")
+    p = subprocess.Popen([sys.executable, "-c", _HOLD_UNTIL_TOLD, str(REPO), repo, str(marker)],
+                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+                         env=git_env.scrubbed())
+    got, lines = {}, []
+    contended = threading.Event()
+
+    def say(line):
+        lines.append(line)
+        contended.set()
+
+    def waiter():
+        try:
+            with LT.turn(repo, label="me", timeout=JOIN_S, poll=0.05, line_every=0.05,
+                         say=say) as waited:
+                got["waited"] = waited
+                got["released_first"] = marker.exists()
+        except BaseException as exc:
+            got["raised"] = repr(exc)
+
+    t = threading.Thread(target=waiter, daemon=True)
     try:
-        with LT.turn(repo, label="me", timeout=20.0, poll=0.05, say=lambda _l: None) as waited:
-            assert waited > 0.2
+        assert p.stdout.readline().strip() == "HELD"
+        t.start()
+        assert contended.wait(JOIN_S), f"the waiter never reported waiting: {got}"
+        assert not got, f"the waiter entered while the holder held the turn: {got}"
+        assert any("holder-proc" in ln for ln in lines), lines     # it named the holder
+        p.stdin.write("go\n")
+        p.stdin.flush()
+        t.join(JOIN_S)
+        assert not t.is_alive(), f"the waiter is still waiting after {JOIN_S:.0f} s"
+        assert got.get("released_first") is True and got.get("waited", 0) > 0, got
     finally:
+        for s in (p.stdin, p.stdout):
+            with contextlib.suppress(Exception):
+                s.close()
+        p.kill()
         p.wait()
 
 
