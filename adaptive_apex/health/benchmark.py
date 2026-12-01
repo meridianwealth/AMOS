@@ -2702,6 +2702,9 @@ FAULT_CLASS: Dict[str, str] = {
     # notices at slot never filled and on read once at arming: the waiter
     # omits utc() on post and delivery
     "CL-1008": "K16",
+    # register Status cells landed in breach of the register's own schema;
+    # only a close-time test sees it
+    "CL-1009": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

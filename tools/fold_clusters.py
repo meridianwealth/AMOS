@@ -883,7 +883,7 @@ CLUSTERS = (
     Cluster(
         key="F46-REGISTER-SHAPE-UNWATCHED",
         mechanism="the one register's SHAPE is watched by nothing on its own account: an external writer can re-render `05-build/open-items.md` wholesale and every append-only monitor passes because no content is lost, while every register reader fails at once and the obvious repair, a git checkout of the file, destroys uncommitted rows",
-        rows=("146", "161", "788"),
+        rows=("146", "161", "788", "1009"),
         founded_on=("146",),
         files=("adaptive_apex/governance/id_registry.py",),
         tier=2,
