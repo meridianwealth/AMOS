@@ -716,3 +716,109 @@ true walk-forward-only figure does not exist yet.
 Round 1 showed its RMSE at 1.7 to 2.4 times the shipped estimator's, because its smaller v
 under-shrinks a selected sample. That was my round-1 recommendation, and the record keeps the
 failure (section 5).
+
+## 9. Build — PROVISIONAL (R-CL978-1 option (a), parts 1 and 2 live, part 3 built OFF)
+
+**The authority.** Hussain's standing rule, relayed by amos-assistant on 2026-12-01: *"a ruling
+never parks a build. Build the recommendation as PROVISIONAL, send me the provisional with its
+break-test, and only the live act waits."* F184 was handed to A6 the same day with the order:
+*"Build R-CL978-1 option (a) PROVISIONAL under F184: words fix, record the walk-forward-only
+Sharpe, re-admit at 30 cells as its own act."* The claim is recorded as a provisional build on
+this note (READY on `tools/ask_readiness.py`, ledger 0766b79b). Read at HEAD 4e461d65.
+
+### 9.1 Check what exists
+
+- `tools/capability_inventory.py --check walk_forward_only` and `--check "walk-forward sharpe"`:
+  no module. A Grep for `walk_forward_only|wf_only|oos_sharpe` over `adaptive_apex/`, `scripts/`
+  and `tools/` finds only this build's two files.
+- `fold_refit.RefitReading.oos` already holds the folds' out-of-sample returns apart from the
+  holdout's, and `scripts/loop_background.py` `judge_survivor` writes `_rr.record()` onto the row as
+  `sample_reading`. So the recording belongs in `RefitReading.record()`, and the loop needs no edit.
+  Nothing is duplicated.
+
+### 9.2 Gap (R3)
+
+**Missing:** the walk-forward-only Sharpe on the judged row, and a forward expectation whose record
+says what its walk-forward test stands on.
+
+**What the system does today in its absence:** the loop records only walk-forward PLUS holdout
+(`sharpe_per_bar`). EB_HC's walk-forward test is dev, and its record says *"dev (the gate's wf =
+dev)"*, which is true of the gate and false of the system since CL-697.
+
+**What the mechanism does that the check does not require:**
+- The figure is `None`, never 0, on a row with fewer than two fold bars.
+- The prior counts the cells that carry it (`prior.walk_forward.cells`), so the 30-cell condition is
+  visible on every reading before anyone rules the switch.
+- With the switch on, the prior and the reading are fitted on the SAME `hc`, so the two definitions
+  never mix.
+- A row with no fold keeps dev and is labelled so.
+- A reading that read the walk-forward carries `VERSION_WF`, so a prediction of record says which
+  estimator made it (pre-mortem 4).
+
+### 9.3 What was built
+
+- `adaptive_apex/research/fold_refit.py`: `RefitReading.walk_forward_only()` uses the judge's own
+  estimator (mean over sample sd, ddof 1, per bar, `performance_profile.CONVENTION`). It is written
+  into `record()` as `walk_forward_only`.
+- `adaptive_apex/research/forward_expectation.py`:
+  - `Figures.wf` and `Figures.wf_bars` hold the walk-forward-only figure, annualised by
+    `sqrt(bars_per_year)` exactly as dev and holdout are.
+  - `parts(read_wf)` and `hc_at(read_wf)`; `hc` is unchanged, and is `hc_at(False)`.
+  - `Prior.wf_cells` and `Prior.wf_read`, and `fit_prior(..., readmit=None)`.
+  - `WALK_FORWARD_READMITTED = False` and `VERSION_WF`.
+  - The record's words are corrected, and the record carries a `walk_forward_only` block.
+  - `v` is unchanged, as round 2 recommended.
+
+**PROVISIONAL, and OFF.** `WALK_FORWARD_READMITTED = False`. Turning it on changes the RULED
+estimator (R-L02-3 (a)), and that act is Hussain's: R-CL978-1 part 3, once 30 cells carry the
+figure. Parts 1 (the words) and 2 (the recording) move no figure.
+
+### 9.4 Measured on our stores
+
+Measured on this tree, read only, against the live judged stores (`data/loop_state/bg_passes.jsonl`
+and `bg_failures.jsonl` under the live tree, 2026-12-01 ~12:10Z), by
+`research/measure_cl978_build_unmoved.py --base 4e461d65 --live <live tree>`. The HEAD module and
+the built module were each run on the same rows:
+- 210 rows carry a replay, giving 190 cells.
+- The prior is IDENTICAL (m, tau2, mean_v).
+- EB_HC, the parts and the version differ on **0 of 210** strategies.
+- **0 cells** carry the walk-forward-only figure today, so even forced on the switch reads dev
+  (wf_cells 0 < floor 30). New rows begin carrying it at the first creation cycle on a release that
+  contains this build.
+
+### 9.5 Reconciliation
+
+- **Code:** the figure existed in the loop (`RefitReading.oos`) and was dropped at recording.
+- **Vault and ledger:** EB_HC is ruled as gated (wf = dev), and the ruling stands untouched while
+  the switch is off.
+- **Research:** round 2's gate (29be24a8) scores the real walk-forward with the shipped v at or
+  below D's RMSE in MAIN on every seed.
+
+The three agree on building the recording now and holding the read for the ruling.
+
+### 9.6 Break-test before adopting
+
+- **Reused holdout:** the walk-forward-only figure EXCLUDES the holdout by construction, and the
+  plant asserts it differs from the concatenation.
+- **Hindsight labels:** none. The figure is the fold's refit read on bars after its own training
+  span (CL-697).
+- **Small N per cell:** fewer than two fold bars gives `None`, and the re-admission waits for 30
+  cells.
+- **Uncounted trials:** none. No threshold or figure was tuned here; the 30 is the estate's existing
+  PRIOR_MIN_CELLS.
+- **Cost differences:** the fold returns are the station's NET returns (`station_net_on`), the same
+  convention as dev and holdout, and the gap converts all three alike.
+- **A settled ruling it re-opens:** R-L02-3 (a). It is NOT re-opened while the switch is off, and
+  turning it on is the ruling asked (R-CL978-1 part 3).
+- **An existing module it duplicates:** none (9.1).
+
+**Simulation leg (planted run):** tests/test_cl978_walk_forward_recorded.py
+
+On HEAD 4e461d65 the plants fail: 5 failed and 1 passed (the passing one is the gated-EB_HC twin).
+After the build, 6 of 6 pass, and with `tests/test_cl722_forward_expectation.py` and
+`tests/test_cl697_fold_refit.py` the total is 28 of 28. The figure's simulation is round 2's gate,
+`scripts/mc_rcl978_1_round2.py` (results 29be24a8). This build moves no figure while OFF.
+
+**Agreement:** code, vault and research agree. The one disagreement stands as in section 8: Palomar
+(C) warns that the walk-forward is a single noisy path, and that is why the read waits for 30 cells
+and a ruling.

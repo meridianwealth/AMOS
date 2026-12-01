@@ -112,6 +112,32 @@ MEASURED = "measured"
 
 VERSION = "forward_expectation v1 (F184 CL-722, EB_HC as gated, 2026-11-16)"
 
+#: F184 / CL-978 (R-CL978-1 option (a), BUILT PROVISIONAL under ledger 0766b79b,
+#: session A6, 2026-12-01). Since CL-697 the walk-forward refits per fold, so
+#: its test bars are out-of-sample to the selection that traded them and "wf =
+#: dev" (the gate's, true when R-L02-3 (a) was ruled) is no longer true of the
+#: system. The rows now RECORD the walk-forward-only Sharpe
+#: (`fold_refit.RefitReading.walk_forward_only`). With this switch ON, and once
+#: PRIOR_MIN_CELLS cells carry that figure, EB_HC's walk-forward test reads it,
+#: with ``v`` UNCHANGED (round-2 gate `scripts/mc_rcl978_1_round2.py`, results
+#: 29be24a8: RMSE 2.6-3.9% below the shipped estimator in MAIN on every seed;
+#: the correlation-aware v gained under 5%). OFF: turning it on changes the
+#: RULED estimator, which is Hussain's act (R-CL978-1 part 3), never a build's.
+WALK_FORWARD_READMITTED = False
+
+#: The version a reading carries when it read the real walk-forward, so a
+#: prediction of record says which estimator made it (pre-mortem 4).
+VERSION_WF = ("forward_expectation v2 (F184 CL-978, EB_HC with the walk-forward-only "
+              "Sharpe, shipped v)")
+
+_WF_WORDS_DEV = ("dev, standing in for a walk-forward reading: the gate set wf = dev (folds "
+                 "inside dev, parameters chosen on all of dev), which stopped being true of "
+                 "the system when CL-697 made the folds refit; the walk-forward-only Sharpe "
+                 "is recorded beside it and is not read (R-CL978-1)")
+_WF_WORDS_READ = "the walk-forward-only Sharpe the row records (CL-978), gap-converted"
+_WF_WORDS_NOFOLD = ("dev: no fold was read on this row (oos_bars 0 or no walk-forward-only "
+                    "figure recorded), so the walk-forward test stands on dev, labelled")
+
 
 @dataclass(frozen=True)
 class Figures:
@@ -122,24 +148,35 @@ class Figures:
     n_dev: int
     n_ho: int
     bars_per_year: float
+    #: CL-978: the walk-forward-only Sharpe, ANNUALISED at bars_per_year, and
+    #: its bar count; None where the row records none (before CL-978, or no
+    #: fold read).
+    wf: Optional[float] = None
+    wf_bars: Optional[int] = None
 
     @property
     def gap(self) -> float:
         """The convention gap the replay MEASURES on the same bars."""
         return self.holdout - self.replay
 
-    def parts(self) -> Dict[str, float]:
-        """The five tests, each converted to the engine's convention."""
+    def parts(self, read_wf: bool = False) -> Dict[str, float]:
+        """The five tests, each converted to the engine's convention. The
+        walk-forward test is dev unless ``read_wf`` and the row carries one."""
         g = self.gap
         full = (self.n_dev * self.dev + self.n_ho * self.holdout) / (self.n_dev + self.n_ho)
+        wf = self.wf if (read_wf and self.wf is not None) else self.dev
         return {"dev": self.dev - g, "holdout": self.holdout - g, "replay": self.replay,
-                "walk_forward": self.dev - g, "full_history": full - g}
+                "walk_forward": wf - g, "full_history": full - g}
+
+    def hc_at(self, read_wf: bool = False) -> float:
+        """Hussain's mean of all the tests, convention-converted."""
+        p = self.parts(read_wf)
+        return sum(p[k] for k in TESTS) / len(TESTS)
 
     @property
     def hc(self) -> float:
-        """Hussain's mean of all the tests, convention-converted."""
-        p = self.parts()
-        return sum(p[k] for k in TESTS) / len(TESTS)
+        """Hussain's mean of all the tests, as ruled (wf = dev)."""
+        return self.hc_at(False)
 
     @property
     def v(self) -> float:
@@ -178,7 +215,14 @@ def figures(row: Mapping) -> tuple:
         return None, NO_REPLAY, (f"no paper-engine replay of the holdout on the row "
                                  f"(paper_replay {why}; CL-721 wired 2026-11-16)")
     replay = raw * math.sqrt(bpy / REPLAY_ANNUALISATION)
-    return Figures(dev, ho, replay, n_dev, n_ho, bpy), MEASURED, ""
+    wfo = (row.get("sample_reading") or {}).get("walk_forward_only") or {}
+    wf_pb, wf_bars = _num(wfo.get("sharpe_per_bar")), wfo.get("bars")
+    if not isinstance(wf_bars, int) or isinstance(wf_bars, bool) or wf_bars < 2:
+        wf_pb = None
+    wf = None if wf_pb is None else wf_pb * math.sqrt(bpy)
+    return (Figures(dev, ho, replay, n_dev, n_ho, bpy, wf,
+                    wf_bars if isinstance(wf_bars, int) and not isinstance(wf_bars, bool) else None),
+            MEASURED, "")
 
 
 @dataclass(frozen=True)
@@ -188,6 +232,10 @@ class Prior:
     m: Optional[float]
     tau2: Optional[float]
     mean_v: Optional[float]
+    #: CL-978: cells carrying the walk-forward-only figure, and whether the
+    #: walk-forward test READ it (switch ON and at least PRIOR_MIN_CELLS).
+    wf_cells: int = 0
+    wf_read: bool = False
 
     @property
     def fitted(self) -> bool:
@@ -198,7 +246,9 @@ class Prior:
                 "mean_v": self.mean_v, "fitted": self.fitted,
                 "floor": PRIOR_MIN_CELLS,
                 "basis": ("moments on every judged cell carrying dev, holdout and replay, "
-                          "passes and failures, earliest row per strategy (Efron 2011)")}
+                          "passes and failures, earliest row per strategy (Efron 2011)"),
+                "walk_forward": {"cells": self.wf_cells, "floor": PRIOR_MIN_CELLS,
+                                 "switch": WALK_FORWARD_READMITTED, "read": self.wf_read}}
 
 
 def cells(rows: Iterable[Mapping]) -> Dict[str, Figures]:
@@ -215,18 +265,26 @@ def cells(rows: Iterable[Mapping]) -> Dict[str, Figures]:
     return out
 
 
-def fit_prior(figs: Sequence[Figures]) -> Prior:
+def fit_prior(figs: Sequence[Figures], readmit: Optional[bool] = None) -> Prior:
     """``m`` = the mean of ``hc``; ``tau2`` = its variance less the mean
     sampling variance, floored at 1e-9 as the gate floored it. The gate's
-    variance is the population one (numpy's default), kept."""
+    variance is the population one (numpy's default), kept.
+
+    CL-978: ``readmit`` (default `WALK_FORWARD_READMITTED`) lets the
+    walk-forward test read the recorded walk-forward-only figure once
+    PRIOR_MIN_CELLS cells carry it; the prior is then fitted on that same
+    ``hc``, so prior and reading never mix two definitions."""
     n = len(figs)
+    wf_cells = sum(1 for f in figs if f.wf is not None)
+    on = WALK_FORWARD_READMITTED if readmit is None else bool(readmit)
+    read = on and wf_cells >= PRIOR_MIN_CELLS
     if n < 2:
-        return Prior(n, None, None, None)
-    hs = [f.hc for f in figs]
+        return Prior(n, None, None, None, wf_cells, read)
+    hs = [f.hc_at(read) for f in figs]
     m = sum(hs) / n
     var = sum((x - m) ** 2 for x in hs) / n
     mean_v = sum(f.v for f in figs) / n
-    return Prior(n, m, max(var - mean_v, 1e-9), mean_v)
+    return Prior(n, m, max(var - mean_v, 1e-9), mean_v, wf_cells, read)
 
 
 def expectation(row: Optional[Mapping], prior: Prior) -> dict:
@@ -237,12 +295,20 @@ def expectation(row: Optional[Mapping], prior: Prior) -> dict:
     f, state, why = figures(row)
     if f is None:
         return {"state": state, "eb_hc": None, "reason": why, "version": VERSION}
-    rec = {"hc": round(f.hc, 6), "v": round(f.v, 6), "gap": round(f.gap, 6),
-           "parts": {k: round(x, 6) for k, x in f.parts().items()},
-           "carried_as": {"walk_forward": "dev (the gate's wf = dev)",
+    read = prior.wf_read
+    hc = f.hc_at(read)
+    # F184 / CL-978: ~~"dev (the gate's wf = dev)"~~, true of the gate and false
+    # of the system since CL-697; the words now say what the test stands on.
+    words = (_WF_WORDS_DEV if not read
+             else _WF_WORDS_READ if f.wf is not None else _WF_WORDS_NOFOLD)
+    rec = {"hc": round(hc, 6), "v": round(f.v, 6), "gap": round(f.gap, 6),
+           "parts": {k: round(x, 6) for k, x in f.parts(read).items()},
+           "carried_as": {"walk_forward": words,
                           "full_history": "the bar-weighted pool of dev and holdout"},
+           "walk_forward_only": {"annualised": None if f.wf is None else round(f.wf, 6),
+                                 "bars": f.wf_bars, "read": bool(read and f.wf is not None)},
            "replay_rescaled": f"x sqrt({f.bars_per_year:g}/{REPLAY_ANNUALISATION})",
-           "prior": prior.record(), "version": VERSION}
+           "prior": prior.record(), "version": VERSION_WF if read else VERSION}
     if not prior.fitted:
         rec.update(state=PRIOR_UNFITTED, eb_hc=None, z=None,
                    reason=(f"the prior is fitted on {prior.n_cells} judged cell(s) carrying a "
@@ -252,7 +318,7 @@ def expectation(row: Optional[Mapping], prior: Prior) -> dict:
         return rec
     z = prior.tau2 / (prior.tau2 + f.v)
     rec.update(state=MEASURED, z=round(z, 6),
-               eb_hc=round(prior.m + z * (f.hc - prior.m), 6),
+               eb_hc=round(prior.m + z * (hc - prior.m), 6),
                reason="EB_HC: the engine-converted mean of all tests, credibility-shrunk")
     return rec
 

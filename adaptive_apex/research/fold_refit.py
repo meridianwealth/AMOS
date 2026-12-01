@@ -198,6 +198,20 @@ class RefitReading:
     def observations(self) -> int:
         return len(self.returns)
 
+    def walk_forward_only(self) -> dict:
+        """The folds' out-of-sample returns alone, read with the judge's own
+        estimator (mean over sample sd, ddof 1, per bar: `performance_profile`
+        CONVENTION), so it annualises as dev and holdout do."""
+        xs = self.oos
+        sr = None
+        if len(xs) > 1:
+            m = sum(xs) / len(xs)
+            var = sum((x - m) ** 2 for x in xs) / (len(xs) - 1)
+            sr = m / math.sqrt(var) if var > 0 else 0.0
+        return {"sharpe_per_bar": sr, "bars": len(xs),
+                "basis": "folds' refit out-of-sample returns only, holdout excluded "
+                         "(CL-978); mean / sample sd, ddof 1, per bar"}
+
     def record(self) -> dict:
         return {
             "reading": READING,
@@ -212,6 +226,12 @@ class RefitReading:
                        "read_bars": len(f.returns)} for f in self.folds],
             "oos_bars": len(self.oos), "holdout_bars": len(self.held),
             "observations": self.observations,
+            # F184 / CL-978 (R-CL978-1 (a), PROVISIONAL, session A6): the folds'
+            # OWN Sharpe, apart from the holdout. The door reads the two
+            # concatenated; the forward expectation needs the walk-forward alone
+            # (`forward_expectation.WALK_FORWARD_READMITTED`). None, never 0,
+            # where fewer than two fold bars were read.
+            "walk_forward_only": self.walk_forward_only(),
             "refit": ["toll gate", "cost band NOT SURE", "screen",
                       "window feasibility", "station merge"],
             "not_refit": {"pilot": "reads trade counts and regimes spanned, "
