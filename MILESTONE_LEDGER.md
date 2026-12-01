@@ -114668,3 +114668,27 @@ LEFTOVERS:
 - R-CL1001-1, the ruling owed on the provisional option A `CL-1001`
 
 FILES. `adaptive_apex/governance/close_queue.py`, `adaptive_apex/governance/dispatcher.py`, `tools/close_queue.py`, `tests/test_cl1001_stale_close.py`, `research/R-CL1001-1-stale-close-authority.md` (section 7), `research/measure_cl1001_1_option_a.py` (new) (977f0182). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1484 — F10 / CL-1006 BUILT PROVISIONAL at b7a0daec: a derived cost figure's vintage is pinned, and the knowledge gate's I5 reads a moved vintage as STATE with its evidence named, while a rule move on pinned bytes still reads FAIL; nothing restated (session A11, worktree wt-A11, 2026-12-01)
+
+**The row (R4, with file and quote).** CL-1006 (vault, logged by A6, routed by A3 in `research/R-CL1005-1006-f10-knowledge-gate.md` section 1): `scripts/mc_f10_cost_knowledge_and_bounds.py` I5 read *"ATEYY.US@v1 ('THIN_ROLL', 47.36) MISS want THIN_ROLL56.0; AIQUY.US@v1 ('THIN_ROLL', 15.38) MISS want FLOOR_OR_CONSTANTNone"*. Answered at route step 5: the gate verdict store shows the same gate commit c1991be5 GREEN on 2026-11-12 and RED on 2026-11-24, so the bytes inside the closed window [2025-09-22, 2026-09-22) moved, not the rule.
+
+**Why it is built now.** R-CL1006-1 is READY (`tools/ask_readiness.py`: prereg 02f57467, results 1fdb3f00; the four steps are `research/R-CL1006-1-calibration-bytes-ask.md`) and unruled. Under Hussain's standing rule that a ruling never parks a build, its recommendation is built PROVISIONAL: part (1) K, keep ATEYY 56.00 and AIQUY 14.91 as registered (`adaptive_apex/execution/cost_registry.py` untouched), and part (3) C+S. Part (2) F, one regular-session quote-sampling day per name on CL-286's route, is his act and is recorded, not done.
+
+**The gap, named (R3).** Nothing recorded the bytes a derived cost figure stood on, so I5 compared today's bytes with a figure of another vintage and read FAIL, the verdict a rule move also gets; the gate read RED nightly with no owner and the next vendor move would land undated. What the mechanism does that the check does not require: `adaptive_apex/research/calibration_pins.py` is a record of derived figures' vintages any charging reader can use, and its `observe` dates the next vintage.
+
+**The build.** b7a0daec. `calibration_pins.window_fingerprint` is `series/fingerprint.fingerprint_rows` over exactly the rows `derive_us_equity` consumes (`cell_cost.window_rows`, now the one window reader). `PINS` holds the four registered v1 figures (no digest: their bytes were never kept; ATEYY and AIQUY cite the recorded discordance) and four OBSERVED vintages read 2026-12-01 on the live cache, derived from data: ATEYY 71d1dc93e97c6d36 (4,851 bars, THIN_ROLL 47.36), AIQUY ed1e1bbd888e8fe2 (4,319, THIN_ROLL 15.38), AMD 009dd03433ca9f90 and CHRW f9c5d25556229ddf (FLOOR_OR_CONSTANT). A moved digest reads STATE with both digests; pinned bytes that do not reproduce read FAIL; an unread window fails closed. I5 fails on any REGISTERED_US row without a pin. On the live cache I5 now reads *"STATE (a calibration vintage moved; not a rule failure)"*. Note: `research/R-CL1005-1006-f10-knowledge-gate.md` section 4.
+
+**Proof.** `tests/test_cl1006_calibration_vintage.py` 7 collected, 7 passed: the plant (a q = 0.10 revision inside the window, the prereg's R) reads STATE with both digests, the twin (an append, N) reads PASS, a 30-day window shift (M) reads FAIL; the module is absent on HEAD 83265cea. Focused set (the 23 test files naming `adaptive_apex/research/cell_cost.py`, `scripts/mc_f10_cost_knowledge_and_bounds.py` or `adaptive_apex/research/calibration_pins.py`): 382 collected, 382 passed after; the before figure is 375, derived as 382 less the 7 new tests, not a separate run.
+
+**Break-test, the seven items.** No holdout, no fit. Hindsight labels: the v1 STATE rests on A3's recorded observation of 2026-11-30, not on today's reading. Small N: four names, not a rate. Uncounted trials: one build. Cost differences: none charged change. Settled ruling re-opened: none; CL-424's STATE word (addendum 951) is reused as ruled, never PASS. Module duplicated: none; the digest is `fingerprint_rows`.
+
+**The limit, stated.** The gate still exits RED and the release lane reads FAIL: a gate-level STATE has no release reading, and the route for one, `adaptive_apex/governance/accepted_reds.py` (CL-474), adds an entry only under a ruling naming the clause. That entry, with a reader for this gate's output, belongs to R-CL1006-1 (3) when ruled.
+
+RULINGS: none yet. R-CL1006-1 (K, F, C+S, and the AIQUY 14.91 against FLOOR_OR_CONSTANT question) is READY with Hussain via amos-assistant; K and C+S are built PROVISIONAL here, F waits on his act.
+
+LEFTOVERS:
+- the release lane still reads mc_f10_cost_knowledge_and_bounds FAIL until an accepted-reds entry names the I5 STATE clause — `RULING — R-CL1006-1 part 3`
+- the quote-sampling day for ATEYY.US and AIQUY.US — `RULING — R-CL1006-1 part 2, Hussain act`
+
+FILES. Build b7a0daec: `adaptive_apex/research/calibration_pins.py` (new), `adaptive_apex/research/cell_cost.py` (`window_rows`, `_read_window`), `scripts/mc_f10_cost_knowledge_and_bounds.py` (`inv_calibration`, imports, docstring), `tests/test_cl1006_calibration_vintage.py` (new), `research/R-CL1005-1006-f10-knowledge-gate.md` (section 4). `MILESTONE_LEDGER.md` (this addendum).
