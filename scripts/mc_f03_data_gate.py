@@ -79,8 +79,50 @@ R24 = {
 }
 
 CACHE = os.path.join(REPO, "data", "cache")
+PASSES = os.path.join(REPO, "data", "loop_state", "bg_passes.jsonl")
 OUT = os.path.join(REPO, "artifacts", "f03_data_gate_2026-10-12")
 VOID_SIDS = {"S-BG-7900", "S-BG-7903", "S-BG-17968", "S-BG-17971"}
+
+# F03 / CL-997 (2026-12-01, session A1; research/R-CL997-f03-gate-stores.md). The
+# invariants read LIVE stores under this root. Where one is absent the gate used to
+# crash (I2's open of the passes, rc 1, read by the release as a code RED) or pass
+# vacuously (I1 over a clean pool of zero series read OK). Neither is a verdict on
+# the data gate, so the gate now REFUSES: exit 2 with a REFUSED line, the class
+# `governance/red_routing.py` reads as "no verdict on code". The stores and the
+# pool sizes are the invariants' own (I1 samples 12 series, I3 24); none is new.
+STORES = (
+    ("data/loop_state/bg_passes.jsonl", "I2 re-gates every live pass"),
+    ("data/cache/MXNZAR_FOREX_daily.csv", "I2 and I3: the one series the gating checks must refuse"),
+    ("data/compliance/screening_register.jsonl", "I5 reads each instrument's standing verdict"),
+)
+POOL = {"I1": 12, "I3": 24}
+ROUTE = ("run it where the live stores are: py -3.14 tools/worktree.py gate "
+         "scripts/mc_f03_data_gate.py (the close's estate copy, CL-605), or from a release")
+
+
+class StoresAbsent(Exception):
+    """A store this gate reads is not under its root: no verdict can be given."""
+
+
+def stores_absent():
+    """Each store the invariants read that this root does not hold, with why it is read."""
+    out = [f"{rel} ({why})" for rel, why in STORES
+           if not os.path.isfile(os.path.join(REPO, *rel.split("/")))]
+    n = (sum(1 for f in os.listdir(CACHE) if f.endswith("_daily.csv"))
+         if os.path.isdir(CACHE) else 0)
+    if n < max(POOL.values()):
+        out.append(f"data/cache holds {n} daily series, fewer than the {max(POOL.values())} "
+                   "I3 samples")
+    return out
+
+
+def _pool(rng, n, inv):
+    """`clean_pool`, refused when it comes up short: a short pool would pass vacuously."""
+    pool = clean_pool(rng, n)
+    if len(pool) < n:
+        raise StoresAbsent(f"{inv} samples {n} clean daily series and data/cache yields "
+                           f"{len(pool)}")
+    return pool
 
 
 def read_csv(path):
@@ -124,7 +166,7 @@ def clean_pool(rng, n):
 
 def i1_detectors(rng, registry, plant):
     rows, ok = [], True
-    for name, s in clean_pool(rng, 12):
+    for name, s in _pool(rng, POOL["I1"], "I1"):
         px = [p for _, p in s]
         n = len(px)
         k = rng.randrange(n // 4, n // 2)
@@ -167,8 +209,8 @@ def i1_detectors(rng, registry, plant):
 
 
 def pass_series():
-    rows = [json.loads(l) for l in open(os.path.join(
-        REPO, "data", "loop_state", "bg_passes.jsonl"), encoding="utf-8") if l.strip()]
+    with open(PASSES, encoding="utf-8") as fh:
+        rows = [json.loads(l) for l in fh if l.strip()]
     seen = {}
     for r in rows:
         key = (r["instrument"], r.get("interval") or "1d", r["family"])
@@ -222,7 +264,7 @@ def _swap_plant(s, k, f):
 
 def i3_repair(rng, plant):
     rows, ok = [], True
-    for name, s in clean_pool(rng, 24):
+    for name, s in _pool(rng, POOL["I3"], "I3"):
         n = len(s)
         k = rng.randrange(n // 4, n // 2)
         f = 0.01
@@ -435,9 +477,18 @@ def main(argv=None):
     ap.add_argument("--plant", default=None)
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args(argv)
-    ok, res = run(a.seed, a.plant)
-    blob = json.dumps(res, sort_keys=True, default=str)
-    ok2, res2 = run(a.seed, a.plant)
+    absent = stores_absent()
+    try:
+        if absent:
+            raise StoresAbsent("; ".join(absent))
+        ok, res = run(a.seed, a.plant)
+        blob = json.dumps(res, sort_keys=True, default=str)
+        ok2, res2 = run(a.seed, a.plant)
+    except StoresAbsent as exc:
+        print(f"REFUSED: no verdict on the data gate, {REPO} does not hold the live stores "
+              f"its invariants read: {exc}")
+        print(f"REFUSED: {ROUTE}")
+        return 2
     ok["I8"] = blob == json.dumps(res2, sort_keys=True, default=str)
     digest = hashlib.sha1(blob.encode()).hexdigest()[:12]
     for k in sorted(ok):
