@@ -114554,3 +114554,16 @@ RULINGS: none yet; none needed (engineering, the row's own cell).
 LEFTOVERS: none
 
 FILES. Build f6affd36: `tests/test_cl874_landing_turn.py` (`JOIN_S`, `_two_landers`, `_HOLD_UNTIL_TOLD`, `test_a_waiter_lands_after_the_holder_lets_go`), `tests/test_cl991_landing_turn_timing.py` (new), `adaptive_apex/governance/landing_turn.py` (`turn` docstring), `research/R-CL991-landing-turn-timing.md` (new). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1480 — two refused shell acts of session A1 explained (R-LAW-4): both the R-LAW-2 write-before-read refusal, in a vault Status-cell mirror (session A1, worktree wt-A1, 2026-12-01)
+
+R-LAW-4 (addendum 943) held A1's F03 fold claim on rung 1: there were two refused acts in 14 days. Both are in `data/governance/shell_refusals.jsonl` (evidence@9ec0be9d201a), both are rule `write_before_read`, and both are the same line, the one that mirrors a vault register cell into the working copy: `open(wc, "wb").write(edit(open(wc, "rb").read()))`. Python evaluates `open(wc, "wb")` before the inner read, so the file is truncated first. That is CL-620's mechanism. The hook refused both before anything ran, and no file was touched. Each mirror was then redone by reading into a variable first: F199's in 2026-11-29's session, and today CL-962's, landed at vault 71a7bc4c.
+
+REFUSAL EXPLAINED: ef292e4c2a2d-0 — 2026-11-29 19:58Z, the F199 / CL-972 vault Status-cell mirror. The hook refused it correctly. Redone with read-then-write.
+REFUSAL EXPLAINED: 63f5d01319cb-0 — 2026-12-01 13:22Z, the F03 / CL-962 vault Status-cell mirror. The hook refused it correctly. Redone with read-then-write (vault 71a7bc4c).
+
+**Learn (step 23).** The same error twice. My session memory already named the trap after the first time, and I rewrote the mirror script from memory anyway. The skipped step is drill step 3 (check what exists): the mirror is a reusable act, and it must be taken from the last script that worked, never retyped.
+
+RULINGS: none yet; none needed.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
