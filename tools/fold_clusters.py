@@ -1626,7 +1626,7 @@ CLUSTERS = (
     Cluster(
         key="F128-UNPRICED-T2-REGISTRATIONS",
         mechanism="creation strategies held at T2 stand on instruments with no registered cost schedule; the unblock is a dated registration per instrument, which puts a new number in T2's decision path, so each waits on Hussain's ruling",
-        rows=("504", "694", "823"),
+        rows=("504", "694", "823", "1020"),
         founded_on=("504",),
         files=("adaptive_apex/execution/cost_registry.py",),
         tier=2,

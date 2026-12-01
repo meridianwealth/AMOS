@@ -2735,6 +2735,8 @@ FAULT_CLASS: Dict[str, str] = {
     # the runner's stale reader and the dispatcher's REOPENED reading count
     # fold-noted rows open (check R subtracts them)
     "CL-1019": "K05",
+    # fx-cross live-lane cost-coverage reds unowned (stores vs pins)
+    "CL-1020": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
