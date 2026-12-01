@@ -11,7 +11,7 @@ Session A6, F74-STANDING-REDS-UNOWNED / CL-958, 2026-12-01.
   - A dated note under 984 raised the budgeted cap to 4.
   - Whether a gate's red is a budget or an owner's defect is not a call a session makes alone (S10).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -151,3 +151,82 @@ their stores:
 - 1.3's "breaks (4)" of option (b) falls away. The breaks that remain stand.
 
 **The step skipped:** I read the store paths by grep before reading how each path is rooted.
+
+## 2. Step 2 — the sources, fetched and quoted in full text
+
+**How the sources were read.**
+- A research leg of session A6 fetched them on 2026-12-01.
+- Luo 2014 and Shaker 2020 were read from their full PDFs.
+- The rest were read through the fetch tool's extraction of the full page. Its quoted spans are
+  short, and each is quoted as given.
+- Grades follow addendum 411.
+
+| Grade | Source | Used |
+|---|---|---|
+| A | Luo, Hariri, Eloussi, Marinov, "An Empirical Analysis of Flaky Tests", FSE 2014 (huang.isis.vanderbilt.edu, flakytest.pdf) | yes |
+| A | Silva, Teixeira, d'Amorim, "Shake It! Detecting Flaky Tests Caused by Concurrency with Shaker", ICSME 2020 (cin.ufpe.br) | yes (direction; counts single-study) |
+| A | Eck, Palomba, Castelluccio, Bacchelli, "Understanding Flaky Tests: The Developer's Perspective", arXiv 1907.01466 (FSE 2019 as reported) | yes |
+| A | Silva, Gruber, Gokhale et al., "The Effects of Computational Resources on Flaky Tests", arXiv 2310.12132 | yes (direction; the 46.5% share is single-study) |
+| B | Berndt, Baltes, Bach, "Taming Timeout Flakiness: An Empirical Study of SAP HANA", arXiv 2402.05223 (single company; SAP sells HANA, and the study measures its own tests) | yes |
+| B | Berndt, Bach, Baltes et al., "Do Test and Environmental Complexity Increase Flakiness? An Empirical Study of SAP HANA", arXiv 2409.10062 (as above) | yes, argues the other way |
+| C | Bazel test encyclopedia and common definitions, bazel.build (Google publishes Bazel; a specification, no measurement) | yes, for the mechanism only |
+| C | Winters, Manshreck, Wright, *Software Engineering at Google*, ch. 11 (abseil.io) | yes |
+| C | Fowler, "Eradicating Non-Determinism in Tests" (Thoughtworks sells delivery services) | yes, argues the other way |
+| — | Leal, Silva, Teixeira, arXiv 2609.25528, 2026 | **NOT USED** (abstract only) |
+| — | Ghaleb, da Costa, Zou, EMSE 2019 | **NOT USED** (abstract only) |
+| — | Google Testing Blog 2017; the Chromium test launcher review | **NOT USED** (no body rendered, or no rationale stated) |
+
+### 2.1 How often contention, not code, is the cause (bears on the load-only group)
+
+- **Silva et al. 2023 (A, direction):**
+  - *"We find that 46.5% of the flaky tests in our dataset are RAFTs"*
+  - *"We find that CPU availability has higher importance compared to memory"*
+  - *"reducing resources available to a test suite increases the number of flaky tests detected."*
+  - Scope: unit-scale suites under container throttling, with flaky tests as the denominator.
+- **Shaker 2020 (A, direction):**
+  - *"The average rate of failures in a noisy execution is 0.37. In contrast, regular executions
+    have average failure rate of 0.09"*
+  - *"If the machine running the test is heavy-loaded, the 1 second limit may not be reached."*
+  - One test's slowdown under load: *"11.08s whereas ... under SHAKER's noisy environment takes
+    20.2s"*.
+- **Berndt et al. 2024a (B):**
+  - *"Test timeouts account for 70% of flaky test failures."*
+  - Scope: industrial C++ tests with a median timeout of 15 minutes, the scale closest to our gates.
+- **The other way: Berndt et al. 2024b (B):**
+  - *"Interestingly, the load on the testing infrastructure was not correlated with test
+    flakiness."* (r = 0.08)
+  - Scope: infrastructure-wide load, not one machine's co-scheduling, over 12 bins.
+- **Luo et al. 2014 (A)**, warning that a timing failure can be real:
+  - *"Some fixes to flaky tests (24%) modify the CUT, and most of these cases (94%) fix a bug in
+    the CUT."*
+  - *"Flaky tests should not simply be removed or disabled because they can help uncover bugs in
+    the CUT."*
+
+### 2.2 How a budget is set (bears on the 984 multiple)
+
+- **No source studies a k × solo-runtime rule.**
+- **Berndt et al. 2024a (B):**
+  - Developers raise timeouts with a *"median value of 1.67"*, *"increases of 33 % to 100 % are
+    common"*.
+  - Their own optimiser caps the budget: *"the new max duration cannot be larger than twice the
+    value of the highest previous execution time."*
+  - Against generous budgets: *"increasing timeout values to tackle test flakiness results in cost
+    increases"*, and *"if a test execution is stuck, it is interrupted later, and therefore more
+    resources are consumed."*
+- **Bazel (C, mechanism):**
+  - *"you should generally set your timeout as tight as you can without incurring any
+    flakiness."*
+  - The tiers are short 60, moderate 300, long 900 and eternal 3,600 s.
+- **The other way: Fowler (C):** *"however long you sleep, sometimes it won't be enough."*
+
+### 2.3 A larger budget, isolation, or less load (bears on options (b), (c) and (d))
+
+- **Eck et al. 2019 (A):**
+  - *"The increase of the timeout time is, obviously, the most frequent solution to this type of
+    flakiness (85%)"*.
+  - For suite timeouts, developers *"take actions able to fasten the execution of the test suite
+    (75% of the cases)"*.
+- **Bazel ships serial isolation as a first-class option:** *"exclusive will force the test to be
+  run in the "exclusive" mode, ensuring that no other tests are running at the same time."*
+- **No source compares a larger budget, isolation and load reduction head to head.** That is grade
+  E, and step 4 is owed it.
