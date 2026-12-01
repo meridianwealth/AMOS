@@ -3329,6 +3329,9 @@ CL_DISPOSITION: dict = {
     # the walk-forward-only Sharpe; the forward expectation names what its walk-forward test stands on; the
     # re-admission is built OFF (WALK_FORWARD_READMITTED), PROVISIONAL R-CL978-1. Build a9014685
     "978": FOLDED_DONE,
+    # F239 (session A3, 2026-12-01, ledger addendum 1470; vault bd041fdd): CL-998 the loop no-op gate's world
+    # holds its own credential, so a cache miss is named at the socket with or without a caller key. Build 5a72378c
+    "998": FOLDED_DONE,
 }
 
 

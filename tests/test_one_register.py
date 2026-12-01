@@ -1504,8 +1504,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "3eb8bf1a009419585f35550aae78f3bd866c6c59"~~   # its pin, struck 2026-12-01 by the F03 fold below
 #: ~~UNFOLDED_CL_BASELINE = 124~~   # struck 2026-12-01 by the F184 / CL-978 fold below; was: 2026-12-01 by the F03 / CL-962 + CL-997 fold (A1, ledger addenda 1471 and 1476; left since the pin 3eb8bf1: CL-962, CL-997; arrived: none) MEASURED with tools/ratchet_pin.py at vault 6779222
 #: ~~UNFOLDED_CL_VAULT = "67792225ca67d0cea95bea428f734b7905b19306"~~   # its pin, struck 2026-12-01 by the F184 fold below
-UNFOLDED_CL_BASELINE = 124   # 2026-12-01 by the F184 / CL-978 fold (A6, ledger addendum 1477; left since the pin 6779222: CL-978; arrived: CL-1019) MEASURED with tools/ratchet_pin.py at vault a195052
-UNFOLDED_CL_VAULT = "a19505275edc9ab8658d88e6298c351c2aa13c52"
+#: ~~UNFOLDED_CL_BASELINE = 124~~   # struck 2026-12-01 by the F239 / CL-998 fold below; was: 2026-12-01 by the F184 / CL-978 fold (A6, ledger addendum 1477; left since the pin 6779222: CL-978; arrived: CL-1019) MEASURED with tools/ratchet_pin.py at vault a195052
+#: ~~UNFOLDED_CL_VAULT = "a19505275edc9ab8658d88e6298c351c2aa13c52"~~   # its pin, struck 2026-12-01 by the F239 / CL-998 fold below
+UNFOLDED_CL_BASELINE = 123   # 2026-12-01 by the F239 / CL-998 fold (A3, ledger addendum 1470; left since the pin a195052: CL-998; arrived: none) MEASURED with tools/ratchet_pin.py at vault 657ac0c
+UNFOLDED_CL_VAULT = "657ac0c7f1addef9e3166bab0621b6dc123768dc"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2914,6 +2916,7 @@ FOLDED_CL_IDS = frozenset({
     "997",    # FOLDED_DONE - the F03 data gate refuses where its live stores are absent (F03, 03042391, addendum 1471)
     "962",    # FOLDED_DONE - the FX basket on the own FX candle, PROVISIONAL on R-CL962-1 (F03, df2881b3, addendum 1476)
     "978",    # FOLDED_DONE - the walk-forward-only Sharpe recorded; the re-admission built OFF, PROVISIONAL R-CL978-1 (F184, a9014685, addendum 1477)
+    "998",    # FOLDED_DONE - the loop no-op gate's world holds its own credential (F239, 5a72378c, addendum 1470)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
