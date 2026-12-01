@@ -560,3 +560,50 @@ Records: `artifacts/mc_rcl880_1/plants_round3_seed20261111.json`, `plants_round3
 goes to Hussain as section 7.1 states it, with the 20 families named in `live_round3_2026-11-29.json`. The
 projected time in 7.1 reads **17.5 to 22.1 minutes of short walks** (rounds 2 and 3), plus the two full-walk
 families, under the budget.
+
+## 10. Step 4 — pre-registration, round 4: the aux-fed cells on the live root's aux (F230 / CL-1016)
+
+Written 2026-12-01 by session A9, **before any round-4 run and before the gate's round-4 edit is committed.**
+
+**The defect this round exists for (CL-1016, vault row a9c645f5, door lines 83265cea).** Rounds 1 to 3 and the
+step-1 record ran in worktree wt-A9. The rows and series came from `--live`, but the rules'
+`scripts/run_specifications.py` `load_aux()` resolves `aux_feeds.resolve(str(REPO), ...)` on the HOSTING
+tree, and in a worktree that is the frozen `artifacts/*_raw.csv` originals: last rows 2026-08-25 (onchain),
+2026-08-24 (breadth), 2026-08-24 (etf_volume), 2026-08-25 (leader_prices), where the live `data/aux` copies
+run to 2026-12-01, 2026-11-27, 2026-11-30 and 2026-11-30 (measured 2026-12-01). Both legs read the same stale
+aux, so each comparison was internally consistent, **but the 126 aux-fed cells in the step-1 record
+(aux_extreme 52, lead_lag 13, volume_spike 61; 124 of them walked) were not walked on live inputs.** The 19
+price families read no aux and are untouched. The nightly forward itself is not affected: a release's `data/`
+is the live tree's.
+
+**The gate:** `scripts/mc_rcl880_1_reading_and_walk.py`, edited for round 4 and committed in its own commit
+after this section: the live leg runs under the new seam `adaptive_apex/testing/t0_parity.py`
+`bound_aux(<live root>)` (every aux read bound to the named root, restored on exit), the plants under
+`t0_parity.hermetic_aux` (a synthetic price family; no aux read). `live --round 4` re-walks ONLY the cells of
+`family_scope.AUX_FED_FAMILIES` in the step-1 record, on the live root's aux, as of 2026-11-29, and writes
+`artifacts/mc_rcl880_1/live_round4_2026-11-29.json` and the corrected record (the aux cells' forwards
+replaced; the price cells carried byte for byte).
+
+**K5, pre-registered (K3's rule, unchanged):** per aux-fed family, the full walk on live aux against the
+500-bar walk on live aux. A family adopts the window only with 0 WINDOW_DIFFERS, 0 NO_ROW and at least one cell
+walked on live aux. **AUX_MOVED** counts the cells whose full walk on live aux differs from the record's: it is
+the size of the defect, read, not scored.
+
+**K6, pre-registered:** step 1's options re-read on the corrected record with
+`research/measure_rcl880_1_options.py --record-in <corrected> --tag cl1016`, both seeds (20261111 and
+20261202), beside the original step-1 summaries.
+
+**Predictions, chosen a priori from the rules' code read 2026-12-01:** (a) **AUX_MOVED > 0 in every one of
+the three families**, because their forward bars lie after 2026-08-25, where the frozen inputs stop and the
+rules held their last position (`r_aux_extreme`: `if now is None: return pos`); (b) **all three adopt**:
+volume_spike's `look` is 63 bars and lead_lag's `N` at most 21, both under 500, and aux_extreme's 252/756-bar
+`look` is read from the aux dict by date, not from the price window, so the 500-bar cut reaches it only through
+its entry/exit hysteresis; (c) **no option of step 1 changes state** (A2 stays no separation at the 95% level
+on every gate).
+
+**The decision rule:** a family that fails K5 moves from B7's 500-bar list to its full-walk list, and the
+recommendation in section 7.1 is restated with the new lists and the round-4 time added; a K6 state change on
+any option sends the recommendation back to step 3, stated, before the ask returns to READY. Either way the
+result is written as section 11, and a dated correction under section 7 points to it. Seeds, bars, K1b to K4
+and their round-3 readings are unchanged and are not re-run: the plants read no aux (K1b, K2), and K3/K4's
+price families read none.
