@@ -3307,6 +3307,10 @@ CL_DISPOSITION: dict = {
     # crash. Build 02b1e619
     "1004": FOLDED_DONE,
     "1012": FOLDED_DONE,
+    # F45 (session A10, 2026-12-01, ledger addendum 1468; vault e350fbc5): CL-1013 tools/verify_citations.py fails
+    # an addendum citing a file a clone cannot carry, reading the same unresolvable_paths as the suite node.
+    # Build 90976e57
+    "1013": FOLDED_DONE,
 }
 
 
