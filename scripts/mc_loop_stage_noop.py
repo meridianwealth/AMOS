@@ -405,6 +405,38 @@ _ESTATE_ROOTS = tuple(os.path.normcase(os.path.realpath(str(REPO / d))) + os.sep
 _TRACE: Dict[str, Any] = {"installed": False, "armed": False, "reads": []}
 
 
+#: CL-998 (F239, session A3, 2026-12-01): THE WORLD HOLDS ITS OWN CREDENTIAL.
+#: A cache miss reaches `market_data._api_key`, which read the CALLER's key: in
+#: a tree the live `.env` (an open the roots above never saw), in the sealed
+#: export none at all, so `MarketDataMisuse` was raised before any socket and
+#: the network half below named nothing (the CL-894 plant RED every sealed
+#: night, seq 15 on). One world, whatever the caller holds: the drive plants
+#: these values in the environment (which wins over the file, `secret_env`
+#: clause 1), re-points `secret_env.env_file_path` at the world's own root
+#: (which carries no `.env`, so any other key is absent there, not the
+#: caller's), and traces an open of a credential file below as an estate read.
+#: The value is a marker, never a key: the tripwire refuses the socket before a
+#: request carrying it is sent.
+WORLD_CREDENTIALS: Dict[str, str] = {
+    "EODHD_API_KEY": "mc-loop-stage-noop-world-credential-not-a-key",
+}
+
+
+def _credential_files() -> tuple:
+    """The `.env` files a drive must never open: the live tree's (where
+    `secret_env` resolves it) and this checkout's own. Named, never refused."""
+    out = {os.path.normcase(os.path.realpath(str(REPO / ".env")))}
+    try:
+        from adaptive_apex import secret_env as _se
+        out.add(os.path.normcase(os.path.realpath(str(_se.env_file_path(REPO)))))
+    except Exception:                                          # noqa: BLE001
+        pass
+    return tuple(sorted(out))
+
+
+_CREDENTIAL_FILES = _credential_files()
+
+
 def _estate_hook(event: str, args) -> None:
     if not _TRACE["armed"] or event != "open":
         return
@@ -415,7 +447,7 @@ def _estate_hook(event: str, args) -> None:
         p = os.path.normcase(os.path.realpath(os.path.abspath(os.fsdecode(path))))
     except (TypeError, ValueError, OSError):
         return
-    if p.startswith(_ESTATE_ROOTS):
+    if p.startswith(_ESTATE_ROOTS) or p in _CREDENTIAL_FILES:
         _TRACE["reads"].append(p)
 
 
@@ -875,6 +907,12 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
     from adaptive_apex.data_vendors import market_data as _md894
     _cache_saved = _md894.CACHE
     _md894.CACHE = root / "data" / "cache"
+    # CL-998: the world's credential, and the world's (absent) `.env`.
+    from adaptive_apex import secret_env as _se998
+    _env_saved = {k: os.environ.get(k) for k in WORLD_CREDENTIALS}
+    _envfile_saved = _se998.env_file_path
+    os.environ.update(WORLD_CREDENTIALS)
+    _se998.env_file_path = lambda root_=None, _w=root: _w / _se998.ENV_FILE
     _net_arm()
     network: List[str] = []
     # F118 / CL-551: a temporary folder the loop makes (pit_replay's) lands
@@ -906,6 +944,12 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
         _af.refresh_due, _kref.refresh_due = _pinned
         network = _net_disarm()
         _md894.CACHE = _cache_saved
+        _se998.env_file_path = _envfile_saved
+        for _k, _v in _env_saved.items():
+            if _v is None:
+                os.environ.pop(_k, None)
+            else:
+                os.environ[_k] = _v
         _tempfile.tempdir, _tempfile._name_sequence = _tmp_saved
         reads = _trace_disarm()
         fence = write_fence.disarm()

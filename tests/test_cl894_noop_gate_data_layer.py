@@ -133,6 +133,106 @@ def test_plant_a_series_the_world_lacks_is_a_named_network_leak(tmp_path):
     assert not list((tmp_path / "w" / "data" / "cache").glob("NOTPLANTED*"))
 
 
+#: CL-998 (F239, session A3, 2026-12-01): a stage that reports which
+#: credential the data layer resolved, and one that opens the live `.env`
+#: itself, as a module that bypasses `secret_env` would.
+KEY_PROBE = '''
+import pathlib
+REPO = pathlib.Path(__file__).resolve().parents[1]
+RESULT = {}
+
+
+def main():
+    # Never the value (S11): only whether it is the world's planted one.
+    from adaptive_apex.data_vendors import market_data as md
+    try:
+        RESULT["is_world"] = md._api_key().startswith("mc-loop-stage-noop-world-")
+    except Exception as exc:
+        RESULT["is_world"] = type(exc).__name__
+'''
+
+LIVE_ENV_OPEN = '''
+import pathlib
+REPO = pathlib.Path(__file__).resolve().parents[1]
+RESULT = {}
+
+
+def main():
+    try:
+        with open(r"%s", "rb"):
+            pass
+        RESULT["opened"] = True
+    except OSError as exc:
+        RESULT["opened"] = type(exc).__name__
+'''
+
+
+def _no_caller_credential(monkeypatch, tmp_path):
+    """The sealed lane's environment, made in a tree: no key exported and no
+    `.env` the resolver can find (`sealed_suite`: the export never carries one)."""
+    from adaptive_apex import secret_env
+    monkeypatch.delenv("EODHD_API_KEY", raising=False)
+    monkeypatch.setattr(secret_env, "env_file_path",
+                        lambda root=None: tmp_path / "caller-has-none" / ".env")
+
+
+def test_plant_cl998_a_series_the_world_lacks_is_named_with_no_caller_credential(
+        tmp_path, monkeypatch):
+    """CL-998 plant. RED on 2b448ebc: with no credential the caller can reach,
+    the vendor path raised `MarketDataMisuse` before any socket, so the reach
+    was never named and the CL-894 plant above failed every sealed night."""
+    _no_caller_credential(monkeypatch, tmp_path)
+    mod, got = _drive(tmp_path, UNPLANTED_SERIES, "cl998_unplanted_nokey")
+    assert got["hermetic"]["network"], "a vendor reach must be on the record"
+    assert mod.RESULT.get("raised") not in (None, "MarketDataMisuse")
+
+
+def test_plant_cl998_the_world_resolves_its_own_credential(tmp_path):
+    """CL-998 plant. RED on 2b448ebc: a drive resolved the CALLER's key (the
+    live `.env` in a tree), so the world's behaviour was the caller's."""
+    mod, _ = _drive(tmp_path, KEY_PROBE, "cl998_key_probe")
+    assert mod.RESULT["is_world"] is True
+
+
+def test_plant_cl998_the_world_credential_is_the_same_with_none_outside(
+        tmp_path, monkeypatch):
+    """CL-998 plant. RED on 2b448ebc (`MarketDataMisuse`): the same probe
+    with no caller credential reads the same planted value, so the two
+    environments drive one world."""
+    _no_caller_credential(monkeypatch, tmp_path)
+    mod, _ = _drive(tmp_path, KEY_PROBE, "cl998_key_probe_nokey")
+    assert mod.RESULT["is_world"] is True
+
+
+def test_twin_cl998_a_stage_that_stays_home_reads_no_credential_file(tmp_path):
+    """CL-998 twin, GREEN before and after: the same drive and trace, a stage
+    that touches no credential, records no estate read."""
+    _, got = _drive(tmp_path, QUIET_STAGE, "cl998_quiet_twin")
+    assert got["hermetic"]["estate_reads"] == []
+    assert got["hermetic"]["network"] == []
+
+
+def test_plant_cl998_an_open_of_the_live_env_is_an_estate_read(tmp_path):
+    """CL-998 plant. RED on 2b448ebc: the estate trace's roots were `data/`,
+    `config/` and `artifacts/`, so a direct open of the live credential file
+    was on no record. Named, never refused, like every estate read."""
+    from adaptive_apex import secret_env
+    import os
+    live = secret_env.env_file_path(G.REPO)
+    mod, got = _drive(tmp_path, LIVE_ENV_OPEN % live, "cl998_live_env")
+    want = os.path.normcase(os.path.realpath(str(live)))
+    assert want in got["hermetic"]["estate_reads"]
+
+
+def test_cl998_the_drive_hands_the_caller_s_credential_route_back(tmp_path):
+    """The planted key and the re-pointed file are the drive's alone."""
+    import os
+    from adaptive_apex import secret_env
+    before = (os.environ.get("EODHD_API_KEY"), secret_env.env_file_path)
+    _drive(tmp_path, QUIET_STAGE, "cl998_quiet")
+    assert (os.environ.get("EODHD_API_KEY"), secret_env.env_file_path) == before
+
+
 def test_plant_a_raw_connect_is_refused_and_named(tmp_path):
     mod, got = _drive(tmp_path, RAW_CONNECT, "cl894_raw_connect")
     assert got["hermetic"]["network"] == ["192.0.2.1"]
