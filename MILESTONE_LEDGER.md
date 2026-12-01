@@ -113991,3 +113991,75 @@ LEFTOVERS:
 - CL-993 (HC.reach saturation): OPEN in F20, four steps then build, A8 — `CL-993`
 
 FILES. Build 72805209: `adaptive_apex/health/benchmark.py`, `scripts/run_health_benchmark.py`, `scripts/fix_blast.py`, `scripts/run_aimed_plants.py`, `tests/test_cl993_benchmark_live_stores.py` (new), `research/R-CL993-benchmark-copied-a-worktree.md` (new). Result 5fe438bf: `artifacts/health_benchmark/history.jsonl`, the note. Door dcd62e8d: `adaptive_apex/health/benchmark.py` FAULT_CLASS, `tools/fold_clusters.py`. Vault 8c48e40a, 96c8cbf9, ad537e50. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1467 — F236 / CL-1004 and CL-1012 BUILT at 02b1e619: a fresh seed that collapses into a fixed one is named where the release runs the gate, and a malformed R24 seeds field is named, never a crash (session A6, worktree wt-A6, 2026-12-01)
+
+Session A6, worktree wt-A6, 2026-12-01. The cluster was handed by amos-assistant on 2026-12-01
+(*"Yes, take F236's CL-1004 and CL-1012 now"*).
+- **CL-1004:** logged by A10 from F14 / CL-856.
+- **CL-1012:** logged by A6 at R-CL958-2 step 4c.
+
+Neither row needs a ruling. The research note is `research/R-CL1004-fresh-seed-collision.md`.
+
+**The gaps (R3).**
+- **CL-1004.** R-24 (addendum 549) requires a fresh seed beside the fixed ones. A gate that derives
+  its fresh seed from the run day (YYYYMMDD, or the date's ordinal) silently runs no fresh leg on the
+  day that value equals a fixed seed. mc_cl856's run of 2026-11-30 is the case: fixed [856,
+  20261130], and the bootstrap held two keys. Nothing that runs a gate read whether its fresh leg
+  ran.
+- **CL-1012.** `tools/r24_conformance.conforms` crashed with AttributeError on a non-dict `seeds`.
+  The commit route's note admission died on it at R-CL958-2 step 4c. `survey` sorted a prose
+  `fixed` into its characters.
+
+**What was built (02b1e619).**
+- **`adaptive_apex/governance/r24_seeds.py` (new):**
+  - `seeds_of` reads every shape the estate writes and names a malformed field;
+  - `fresh_kind` and `collision_on` read how the fresh seed derives from the run day, from the
+    declaration's own words;
+  - `collision_days` lists every day a declaration collides;
+  - `fixed_declared` gives the census the integer seeds, or a seedless replay's stated reason as one
+    entry.
+- **`tools/r24_conformance.py`:**
+  - `conforms` names *"seeds is not a dict (str)"*;
+  - `survey` records `fixed_seeds` by `fixed_declared`, and `collision_days`.
+- **`adaptive_apex/governance/release_gates.py` `run_gates`:**
+  - a gate run with a `--run-on` day that collapses its fresh seed carries `fresh_collapsed` on its
+    result, naming the seed;
+  - no verdict changes.
+
+**What it does that the checks do not require.** The rows ask for one gate to refuse, and for the
+census not to crash. The build names a collision for ANY gate on ANY run day, at the point the
+release and every close run gates. It also reads every seeds form the estate writes. One of them is
+`mc_f100`'s list of prose, which `test_r24_two_way` would have failed on had the reader dropped it.
+
+**Measured (derived from data):** the census over `scripts/mc_*.py` at 02b1e619 found:
+- 404 R24 declarations;
+- 126 with a collision day, every one before 2026-12-01, and typically the gate's writing day: the
+  author fixed that day as a seed beside a run-day fresh seed, so the gate's first-day runs collapse;
+- 1 malformed `seeds`: `mc_rcl958_2_unbudgeted_slowdown.py`, superseded by `_r2`.
+
+**Tests:**
+- `tests/test_cl1004_fresh_seed_collision.py`: 8 collected, with 4 RED plants and 4 GREEN twins.
+  - On base 9c743bb5 the 4 plants failed and the 4 twins passed.
+  - After the build, 8 passed.
+- **Focused** (48 test files naming release_gates, r24_conformance or r24_seeds): 691 collected, 690
+  passed, 1 failed (`test_r24_two_way`, on a prose `fixed`). That failure is fixed in the same build
+  by `fixed_declared`.
+- **The 22 r24-importing files:** 353 collected, 353 passed.
+
+RULINGS: none yet. Engineering, and it needs no ruling (as logged). No verdict changes. Whether a
+run carrying `fresh_collapsed` should FAIL is R-24's reading, and that is Hussain's: it is not taken
+here.
+
+LEFTOVERS:
+- whether a fresh_collapsed run should fail — `RULING — R-24's reading is Hussain's, presented by amos-assistant`
+- a commit-time warning for a fixed seed equal to the writing day — `LIMIT — not built here, a future row if the record shows recurrences`
+- a result read from the record (before) carries no annotation — `LIMIT — the earlier run's result is replayed as recorded`
+
+FILES:
+- `adaptive_apex/governance/r24_seeds.py` (new);
+- `tools/r24_conformance.py`;
+- `adaptive_apex/governance/release_gates.py`;
+- `tests/test_cl1004_fresh_seed_collision.py` (new);
+- `research/R-CL1004-fresh-seed-collision.md` (new);
+- all at 02b1e619. `MILESTONE_LEDGER.md` (this addendum).
