@@ -402,3 +402,37 @@ none; a deterministic replay of a snapshot"*.
   speed: the budgeted pool's median ratio was 1.00 then (3.1).
 - The four's solo figures come from wt-A6. A CONTENTION reading says the pool's load is enough. A
   LANE-SPECIFIC reading says it is not, and does not say what else it is.
+
+## 4b. Step 4a (round 2) — pre-registration, re-registered for the gate's R24 literal form only (committed before the round-2 gate exists)
+
+*Dated 2026-12-01, session A6.*
+
+**Why there is a round 2.** The round-1 gate `scripts/mc_rcl958_2_unbudgeted_slowdown.py` (af6ba8f0)
+declared `"seeds"` as a plain string: *"none: a deterministic replay of a snapshot"*.
+`tools/r24_conformance.py` reads `seeds` as a dict, so the commit route's admission check could not
+admit this note.
+- It crashed with *"AttributeError: 'str' object has no attribute 'get'"*. That is a separate defect
+  in that tool: it should name the malformed field, not crash.
+- The estate's other replay gates declare a dict:
+  - `scripts/mc_cl834_k17_door.py`: *"fixed": "none: a deterministic replay of git history up to
+    PIN", "fresh": "not applicable"*;
+  - likewise `mc_cl939` and `mc_cl942`.
+- A gate may not be edited between its commit and its results (`ask_readiness` G1), so the fix is a
+  NEW gate file under this re-registration.
+
+**The round-1 run is declared, not hidden.** It was run once and printed *"VERDICT: LANE-SPECIFIC
+(route to owners) (joint P 0.000412 vs 0.05)"*. Its results were never committed. The replay is
+deterministic on a fixed snapshot, so round 2 cannot differ unless the code differs, and the gate
+checks that.
+
+**Re-registered, unchanged except as stated:**
+- Every clause of section 4 stands: the population, baseline, ratio, decision, bar, plants and
+  limits.
+- **The gate is** `scripts/mc_rcl958_2_unbudgeted_slowdown_r2.py`. It is round 1's file with two
+  changes only:
+  - its R24 `"seeds"` becomes `{"fixed": "none: a deterministic replay of gate_verdicts.jsonl rows
+    through 2026-11-30", "fresh": "not applicable: a later snapshot is the fresh leg"}`;
+  - its docstring cites this section.
+- **One added check, which reads nothing new:** the gate prints the joint P and the per-gate P of
+  round 1's printed run. It then states whether the two runs are equal, so a difference between
+  the rounds would be visible.
