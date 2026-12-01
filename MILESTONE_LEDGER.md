@@ -114476,3 +114476,19 @@ FILES:
 - `research/measure_cl978_build_unmoved.py` (new);
 - `research/R-CL978-walk-forward-basis.md` (section 9);
 - all at a9014685. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1478 — F241 / CL-899 and CL-900 RE-HANDED after their stale close was cancelled: nothing rebuilt, the build of addendum 1375 re-verified at HEAD, and the cluster re-submitted for close (session A13, worktree wt-A13, 2026-12-01)
+
+**The hand.** F241-CLOSE-READS-ITS-ENVIRONMENT#2, rows CL-899 and CL-900, dispatched to A13 on 2026-12-01 from batch B-2026-12-01 (Hussain, 2026-12-01: "12 ready clusters are approved and tell me which sessions need a clear from me"). Why it came back: A13's close F241-20261120T113316Z-313, queued since 2026-11-20, was cancelled by amos-assistant at 2026-11-30T15:14:09Z, *"stale: rows reopened after submit; cancel approved by Hussain 2026-11-30 (batch B-2026-11-30, \"approved\")"* (the close queue's `canceled` event for that id, by amos-assistant). The build is A13's: a1fc1929, addendum 1375.
+
+**What was checked, and how (no code changed).**
+- The rows: vault `05-build/open-items.md` (vault HEAD bd041fd) CL-899's and CL-900's Status cells each read *"FIXED 2026-11-20 (F241, session A13, build a1fc1929, ledger addendum 1375)"*; the fold note `adaptive_apex/governance/fold_notes/F241-CLOSE-READS-ITS-ENVIRONMENT.json` carries `"899": "DONE"` and `"900": "DONE"`.
+- The code since the build: `git log a1fc1929..HEAD` over the build's files names six peer commits (c499d622 F91, e99effff F74, 5302fee3, bf4d01b2 F238, 3e4ef7b5 F234, 9879c1c9 F237). One of them, 5302fee3 (A12), is the S1 repair of the census pin after 3e4ef7b5 merged two by-file launch sites into one (6 -> 5); every launch still passes its selection by file. No commit from 5a72378c to HEAD e5e62083 touches a build file.
+- The tests: at 5a72378c, `tests/test_cl899_selection_by_file.py`, `tests/test_cl900_assurance_own_estate.py` and `tests/test_health_receipt_findings.py` 25 collected, 25 passed; at ef7ae37b (after `tools/worktree.py sync`) `tests/test_cl899_selection_by_file.py` 10 collected, 10 passed, so the census reads no new command-line splat in the commits synced since.
+- `tools/handoff_check.py F241-CLOSE-READS-ITS-ENVIRONMENT --no-tests` at 5a72378c before this addendum: R (every row folded) ok, B (board DONE) ok; A, L and H owed, which this addendum and the hand-off supply; T is the close's.
+
+RULINGS: none yet; none taken and none asked.
+
+LEFTOVERS: none
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
