@@ -410,6 +410,10 @@ def _default_runner(argv: Sequence[str], cwd: str, timeout: int) -> dict:
     # whose runner died is swept by the next run (scratch.scoped_root)
     with scratch.scoped_root(scratch.GATE_PREFIX) as root, tempfile.TemporaryFile() as out:
         env = scratch.child_env(env, root)
+        # F22 / CL-1010: the gate and its descendants never replace an existing record under
+        # `artifacts/` or `data/runs/` of the tree they run in; their bytes go to this run's scratch
+        from adaptive_apex.governance import record_shield
+        env = record_shield.child_env(env, Path(root) / "record_shield", cwd)
         try:
             kw = ({"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt"
                   else {"start_new_session": True})

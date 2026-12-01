@@ -128,11 +128,28 @@ def run(path: str, extra: list, *, worlds: int, timeout: int):
     if m and worlds and "type=int" in m.group(0):
         cmd += ["--worlds", str(worlds)]
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    # F22 / CL-1010: a sweep runs every gate clean and once per plant, and 124 gates write
+    # their record in place; armed here, the gate and its children never replace an existing
+    # record of the gate's own tree (`adaptive_apex/governance/record_shield.py`). Loaded by
+    # file path: this script imports nothing from the tree.
+    import importlib.util
+    import shutil
+    import tempfile
+    tree = os.path.dirname(os.path.dirname(os.path.abspath(path)))
+    shield = os.path.join(REPO, "adaptive_apex", "governance", "record_shield.py")
+    spec = importlib.util.spec_from_file_location("_amos_record_shield_runner", shield)
+    rs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rs)
+    scratch = tempfile.mkdtemp(prefix="amos-meta-shield-")
     try:
-        p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True,
-                           timeout=timeout, env=env, errors="replace")
-    except subprocess.TimeoutExpired:
-        return "TIMEOUT", f"exceeded {timeout}s"
+        env = rs.child_env(env, scratch, tree)
+        try:
+            p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True,
+                               timeout=timeout, env=env, errors="replace")
+        except subprocess.TimeoutExpired:
+            return "TIMEOUT", f"exceeded {timeout}s"
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
     blob = (p.stdout or "") + (p.stderr or "")
     lines = [l.strip() for l in blob.splitlines() if l.strip()]
     # the gate's OWN verdict line, for the detail only — never for the verdict

@@ -1491,6 +1491,10 @@ NON_RECORD_SITES = {
         '(g / "sitecustomize.py").write_text(guard_source(root, work, fence_roots, lane), encoding="utf-8")':
             "the generated guard sitecustomize, inside the run's work folder (a tempfile.mkdtemp or the caller's --work); never the live tree, never under artifacts/",
     },
+    'adaptive_apex/governance/record_shield.py': {
+        'shutil.copyfile(src, dest)':
+            "the scratch stand-in of an EXISTING record, copied FROM it into the run's own scratch folder (`dest` is under the runner's scoped root or the sweep's mkdtemp); the record is read, never written (CL-1010)",
+    },
     'tools/sealed_suite.py': {
         'out.write_text(json.dumps(rec, indent=1, sort_keys=True), encoding="utf-8")':
             "the sealed run's JSON record at --out, default inside the run's own temporary work folder; the tool writes nothing under the live tree",
