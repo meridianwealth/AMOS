@@ -114567,3 +114567,17 @@ REFUSAL EXPLAINED: 63f5d01319cb-0 — 2026-12-01 13:22Z, the F03 / CL-962 vault 
 RULINGS: none yet; none needed.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1481 — F27-FAULT-INTAKE CLOSE (CL-834, CL-939, CL-942, CL-986): nothing built; the four rows A9 built on 2026-11-20 re-verified at HEAD 6cf11bd4 and handed to the close (session A10, worktree wt-A10, 2026-12-01)
+
+Session A10, worktree wt-A10. Cluster F27-FAULT-INTAKE, dispatched to A10 from batch B-2026-12-01 (Hussain, 2026-12-01: "12 ready clusters are approved"). Rows CL-834, CL-939, CL-942, CL-986.
+
+**What the hand found.** All four rows were already built by A9 on 2026-11-20, and each vault Status cell reads FIXED with its build and addendum: CL-942 at 9c6c6d8b (addendum 1420), CL-939 at 07956b4a (addendum 1423), CL-834 at 4a57fe0f (addendum 1426), CL-986 at be4a4175 (addendum 1433). Each of the four commits is an ancestor of HEAD (`git merge-base --is-ancestor`, run 2026-12-01 at 03042391). The fold is recorded: `adaptive_apex/governance/fold_notes/F27-FAULT-INTAKE.json` names all four DONE (addendum 1433's fold paragraph), and `tools/handoff_check.py` reads R (every row folded) and B (board DONE) ok. What was missing is the close itself: A9's two earlier submits (F27-20261113T195438Z-125 and F27-20261116T134335Z-167) were CANCELED before these builds, and no submit followed addendum 1433. So nothing is built here; this addendum, the hand-off report and the close are the whole act.
+
+**Re-verified at HEAD, not taken on the record's word.** The four rows' own tests plus the K17 pin CL-834 exists to protect, `tests/test_cl834_k17_at_the_door.py`, `tests/test_cl939_move_number_space.py`, `tests/test_cl942_record_claim.py`, `tests/test_cl986_record_claim_not_alone.py` and `tests/test_protocol_lens.py`: 62 collected, 62 passed. The close's own selection (`tools/handoff_check.py F27-FAULT-INTAKE`, check T, 31 test files), run at 03042391: 423 passed in 2658.53 s, none failed. HEAD then moved to 6cf11bd4; `git diff 03042391 6cf11bd4` touches none of the F27 build files (`tools/fold_claim.py`, `adaptive_apex/governance/fault_intake.py`, `adaptive_apex/governance/assignments.py`, `adaptive_apex/governance/fold_claims.py`, `adaptive_apex/governance/protocol_class.py`, `adaptive_apex/governance/cluster_numbers.py`), and the five files above re-run at 6cf11bd4: 62 collected, 62 passed.
+
+RULINGS: none yet. None asked: all four rows' needs-ruling cells read no, and nothing is built.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: LIMIT — an ACTIVE ALONE build still holds a door-only record claim back, as it holds every claim, which is CL-701's design for a live F21 build, kept (carried from addendum 1433)
