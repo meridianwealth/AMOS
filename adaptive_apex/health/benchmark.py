@@ -2717,6 +2717,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1012": "K00:design",
     # a pre-commit gate passes a citation the suite's own test refuses
     "CL-1013": "K05",
+    # CL-1014: register Status vs Order column, no regeneration after a Status
+    # write
+    "CL-1014": "K05",
+    # CL-1015: red_cause hint re-proves an old turn after a red-green-red
+    # history
+    "CL-1015": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
