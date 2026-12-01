@@ -2939,6 +2939,7 @@ CARRIES: dict = {
     "816": ("CR-DATA-ACTS",),                 # L58 (i)-(iii) (class K00:design)
     "824": ("HC-GOV-INTERVAL",),          # I52: governance_interval receipt grades X24 as unratified (A5, 2026-11-17)
     "992": ("M14-E24",),                  # Z02: carried again after CL-798 FIXED, live fills never reach the execution record (A12, 2026-11-29, CL-961)
+    "1017": ("M14-E24",),                 # Z02: carried after CL-992 FIXED, waits on live fills for E2-4's re-score; PROVISIONAL with Hussain (A12, 2026-12-01, CL-961)
 }
 
 
