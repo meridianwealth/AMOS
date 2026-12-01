@@ -114601,3 +114601,70 @@ RULINGS: none yet. One PROVISIONAL close (CL-872 FIXED by 953d53cf as a duplicat
 FILES. `MILESTONE_LEDGER.md` (this addendum, and the dated note under addendum 1392 at e3fcc63a); `adaptive_apex/governance/fold_notes/F253-MOVED-REFUSAL-OUTSIDE-TURN.json` at e39e8a5a; vault `05-build/open-items.md` (CL-872 Status cell, vault 67792225).
 
 LEFTOVERS: LIMIT — how often a lander waits for the landing turn or is refused by TurnTimeout is recorded by no store, which is the turn's own bounded residual (landing_turn.py, F232) and not CL-872's MOVED refusal
+
+## Addendum 1483 — F265 / CL-1001 R-CL1001-1 option A BUILT PROVISIONAL at 977f0182: a hand whose close went stale stays its owner's work, a stale-cancelled close's successor keeps its queue place, and no stale close is cancelled while the register's two copies disagree (session A2, worktree wt-A2, 2026-12-01)
+
+Cluster F265-QUEUED-CLOSE-REOPEN-ROUTE, row CL-1001, continuing addendum 1455. R-CL1001-1 is still unruled.
+
+amos-assistant relayed Hussain's new standing rule on 2026-12-01: *"a ruling never parks a build; build the recommendation PROVISIONAL"*. On that rule, option A is built: the recommendation of `research/R-CL1001-1-stale-close-authority.md`, whose four steps closed GREEN at 74f30980. The build is that note's section 7. The claim was taken with `--provisional` on the note.
+
+**The gap.** Before this build:
+* A queued close whose rows reopened was skipped by the runner (967b1dfe). Its hand still read FREE, so its owner could be handed another cluster.
+* A stale close that someone cancelled lost its queue place: the successor waited a fresh queue, a median of 84 h (step 1, n = 61).
+* Nothing stopped a cancel on a reading the register's two copies disagree on (CL-890).
+
+**What was built (977f0182).**
+* **R1, owner-first.** `adaptive_apex/governance/dispatcher.py` `hand_busy` reads a hand whose own active close is STALED (`Job.stale`) as busy, naming the close and its rows.
+  * `freedom`, `busy_hands`, `assignments.hand` and `extra_hands` therefore see it. An owner who is busy elsewhere shows in `extra_hands`, which is option A's cancel-and-release case.
+  * `close_standing` keeps the old reading (`_hand_busy_by_closes`), so the start lines still name the joined rows.
+  * `REOPEN_ROUTE` now states option A.
+* **R3, the kept place.** `adaptive_apex/governance/close_queue.py` adds `kept_place`, `place_t` and `Job.place_of`.
+  * A submit keeps the place of the cluster's newest close when that close was CANCELED while stale, and only once.
+  * `tick` orders by the kept place.
+* **R4, the disputed check.** `close_queue.cancel` and `cancel_refusal`, and `tools/close_queue.py` `cancel` through `_cancel_reading`, which reads both register copies once.
+  * A stale cancel is refused when the register is unread, when its copies disagree, or when the rows are now folded.
+  * The cancel row carries `stale`.
+
+**What the mechanism does that the check does not require.** The plants cover one stale close. The build also covers:
+* chained places;
+* a cancel the runner never staled, when its own reading finds the rows open;
+* a place passed on once only;
+* the route words every REOPENED line carries.
+
+**Measured on the live stores** (`research/measure_cl1001_1_option_a.py`, reads only, 2026-12-01):
+* There are 379 closes, 88 of them active. **0 active closes are staled**, so R1 frees or binds no session today, and `extra_hands` is unchanged (A5, A8).
+* One close was cancelled while stale: `F22-20261118T182311Z-262` (A5), cancelled by amos-assistant on Hussain's *"cancel the stale closes"*.
+* When A5 resubmits F22 after building CL-1010, the new close keeps that close's 2026-11-18 place. This is option A's owner-first case, on the record.
+
+**Simulation:** the gate `scripts/mc_cl1001_stale_close_policy.py` (4e872366) was pre-registered at 7faaf406 and run once, GREEN, at 74f30980 (the note's section 6). It was not re-run. A's figures there hold only with R3 and R4 built, and they now are.
+
+**Tests.**
+* `tests/test_cl1001_stale_close.py`: 14 collected before, 23 after.
+  * On HEAD 37bac51b, the 6 new plants were RED and the twins GREEN.
+  * One twin, `close_standing`, failed first on HEAD because its test stand-in lacked `all_rows`. The stand-in was fixed, not the code.
+  * With the build: 23 passed.
+* Closure set: `tools/suite_time.py select --paths` over the four changed code and test files, `--run -n 6`. This is test-select-4: 311 of 1,134 files.
+  * Result: 1 failed, 4,990 passed, 2 skipped.
+  * The failure is `tests/test_cl726_nightly_bound_and_page.py::test_plant_a_hung_pool_is_ended_whole`. It passes alone (1 passed) and imports neither changed module, so it is load timing under `-n 6`, not this build.
+  * Live lane: 13 collected, 13 passed (sealed, snapshot cbbf7455c05a).
+* `scripts/fix_blast.py` was not run. Its 2026-11-30 run for this row exited in 3.5 s and measured little (addendum 1455), and the closure set stands in its place.
+
+**Break-test and stated limits** (the note's section 7):
+1. **A kept place has no expiry.** Bounding it would be a new number in a decision path, so it is left for the ruling.
+2. **A cancel inside the runner's 30-minute window, after the rows were folded, is refused.** It waits for `unstaled`.
+3. **Who cancels is recorded (`--by`), never enforced.** Naming amos-assistant as the operator is Hussain's act, not code.
+4. **`propose_batch` still offers a REOPENED cluster.** Its words now say it reaches the pool only after the cancel and release.
+5. **Nothing is live until a release is adopted (CL-244).**
+6. **The commit's shared-index re-sync was skipped.** Another process held `.git/index.lock` in the shared tree. The commit itself landed whole.
+
+RULINGS: none yet. **R-CL1001-1** is still owed to Hussain through amos-assistant. Option A is BUILT PROVISIONAL in its place.
+
+PROVISIONALS: R-CL1001-1 option A (owner-first R1, kept place R3, disputed check R4), built on the standing rule *"a ruling never parks a build"*. Recommendation: A, as the note's step 3.
+* **Break-test:** the gate's C1-C5 at every sweep point on both seeds (74f30980), and the live measure above: no session flips, and the one stale cancel on record keeps its place.
+* **If he rules B, C or D:** R1 and R3 come out, and R4 stays as the cancel's safety.
+The skip-not-cancel default of addendum 1455 stands under it.
+
+LEFTOVERS:
+- R-CL1001-1, the ruling owed on the provisional option A `CL-1001`
+
+FILES. `adaptive_apex/governance/close_queue.py`, `adaptive_apex/governance/dispatcher.py`, `tools/close_queue.py`, `tests/test_cl1001_stale_close.py`, `research/R-CL1001-1-stale-close-authority.md` (section 7), `research/measure_cl1001_1_option_a.py` (new) (977f0182). `MILESTONE_LEDGER.md` (this addendum).
