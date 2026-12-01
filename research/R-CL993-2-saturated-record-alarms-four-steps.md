@@ -8,7 +8,7 @@ saturated alarm. Policy for an alarm is four steps before a build (addendum 1466
 "Nothing built for the saturation"). A health-checker upgrade: no ruling wait
 (Hussain, 2026-10-05), unless an option retires or closes register rows.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — the claim routed, the class measured, and every option broken alone on our stores
 
@@ -152,3 +152,38 @@ cluster F20-HEALTH-ESTATE, owner module `adaptive_apex/health/field_reach.py`).
 The `--write` waits: A9 / F230 holds `FAULT_CLASS` and `CLUSTERS`
 (`tools/fold_claim.py status`, 2026-12-01). Its id is the door's at write time,
 recorded in a dated line below when it lands.
+
+## 2. Step 2 — the sources, fetched and quoted in full text, graded
+
+Read for this note on 2026-12-01 by a research leg run from session A8 (full
+text unless stated). Grades on addendum 411's scale. None is carried over from
+another note.
+
+| # | Source | Depth | Grade | Quote(s) | Scope | Bears on |
+|---|---|---|---|---|---|---|
+| S1 | Distefano, Fähndrich, Logozzo, O'Hearn, "Scaling Static Analyses at Facebook", CACM 62(8), 2019 (author copy, discovery.ucl.ac.uk/10084236) | full text | **B** — the authors' own internal tools, measured by them; nothing sold (Infer is open source); the 0% -> 70% figure is one episode, not replicated | "In the default mode used most often it reports only regressions: new issues introduced by a diff." / batch reporting: "the fix rate ... was near zero"; at diff time "the fix rate rocketed to over 70%" | batch list of assigned issues vs a diff-time bot; "new" by a bug hash stable under line moves | supports O1, O5; the master analysis that "expose[s] all alarms found" beside the diff report is O5's two tiers |
+| S2 | Sadowski, Aftandilian, Eagle, Miller-Cushon, Jaspan, "Lessons from Building Static Analysis Tools at Google", CACM 61(4), 2018 | full text | **B**, same basis as S1 | the nightly FindBugs dashboard "saw little use because ... distinguishing between new and existing static-analysis issues was distracting" / "sometimes miscategorized issues as new" / "first fixing all the existing issues ... allowing us to 'ratchet'" | monorepo, review on every commit; Fixit week 3,954 reviewed, 16% fixed | the dashboard failure IS our state; supports O1/O5; the miscategorisation quote breaks any option whose entry identity is unstable; 16% warns a one-by-one O3 over 545 entries is costly |
+| S3 | Johnson, Song, Murphy-Hill, Bowdidge, "Why Don't Software Developers Use Static Analysis Tools to Find Bugs?", ICSE 2013, 672-681 | full text | peer-reviewed, n = 20 interviews, replication not checked: **below A**, shapes only | a developer "is afraid that he may not remember to turn it back on" / "would prefer ... a way of recording his judgement about that warning" | IDE users, qualitative | supports O3 (a recorded judgement), with a way back; supports report-at-change |
+| S4 (**the other way**) | Hu, Wang, Rubin, Pradel, "An Empirical Study of Suppressed Static Analysis Warnings", FSE 2025, doi 10.1145/3715729 | full text | peer-reviewed, single study: **below A** | "the number of suppressions in a project tends to continuously increase over time" / "50.8% of all suppressions do not affect any warning" / "a risk of overlooking problems that a developer wanted to temporarily suppress, but then forgot about" | in-code Pylint suppressions, 10 Python projects; baselines not measured | BREAKS an O3 whose acceptances never expire or are keyed coarsely; by our inference, O2 is the same forgetting with no act on record |
+| S5 | ISA-18.2 as described by Siemens, "Improving alarm management with ISA-18.2: Part 2", 2014 | secondary (the standard and EEMUA 191 not read) | **C** — Siemens sells control systems with alarm management | "Alarms that are shelved will reappear after a preset time period so that they are not forgotten." / "must provide a display which lists all shelved alarms" / stale alarms "remain in the alarm state for an extended period of time (more than 24 hours)" | process-plant operators | shapes only (never leaned on): O3 needs an expiry and a visible shelf; a stale list is O5's backlog tier |
+| S6 | Drew et al., "Insights into the Problem of Alarm Fatigue with Physiologic Monitor Devices", PLoS ONE 9(10): e110274, 2014 | primary, read through a fetch summary; the last ~1,500 characters unread | peer-reviewed observational: **below A** | "88.8% of the 12,671 annotated arrhythmia alarms were false positives" / AF alarms "should be limited to new onset and termination" / alarms "silenced ... or permanently disabled" | five ICUs, 461 patients | alarm on change of state: O1/O5; silencing is what eight weeks of AMBER produces |
+| S7 | Beyer et al. (eds.), *Site Reliability Engineering*, ch. 6 "Monitoring Distributed Systems" (sre.google) | primary, through a fetch summary | **C** — guidance, no measurement; Google sells cloud | "Pages should be about a novel problem or an event that hasn't been seen before." / "Every page should be actionable." / "it's easy to build layers of unmaintainable technical debt by patching over problems" | paging humans | O1/O5 for the raise; against hiding the backlog altogether |
+
+NOT USED: Cvach 2012 (BI&T; paywalled, only a search snippet seen); EEMUA 191
+(not fetched); Liargkovas et al. arXiv 2311.07482 (would not render).
+
+**What the sources say together, and their limit.** No source is grade A: the
+two measured outcomes (S1, S2) are practitioner-measured, and the peer-reviewed
+ones (S3, S4, S6) are single studies. So nothing is DECIDED on the literature;
+it shapes. Every source that favours new-only reporting (S1, S2, S6, S7)
+assumes (i) an entry's identity is stable night to night and (ii) the backlog
+lives somewhere a person reads. Every source against (S4, S5, S3's quote) says
+the same thing: what is accepted, shelved or baselined is forgotten unless it
+comes back by itself or stays on a visible list. No source measured O2 directly.
+
+Against our options: O2 drops (ii) by construction. O3 alone is S4's failure
+unless acceptance EXPIRES (S5). O1 alone fails (ii) unless the backlog is shown.
+O5 is the only option that carries both (i)-(ii) conditions and the contrary
+sources' condition, if its acceptance resurfaces after a set time. Step 3 must
+break that refinement on the stores, and check (i): is an entry's identity
+(module path, `module::name`, field key) stable across nights in our record?
