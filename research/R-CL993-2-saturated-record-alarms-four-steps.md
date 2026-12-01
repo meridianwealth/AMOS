@@ -8,7 +8,7 @@ saturated alarm. Policy for an alarm is four steps before a build (addendum 1466
 "Nothing built for the saturation"). A health-checker upgrade: no ruling wait
 (Hussain, 2026-10-05), unless an option retires or closes register rows.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, the class measured, and every option broken alone on our stores
 
@@ -187,3 +187,130 @@ O5 is the only option that carries both (i)-(ii) conditions and the contrary
 sources' condition, if its acceptance resurfaces after a set time. Step 3 must
 break that refinement on the stores, and check (i): is an entry's identity
 (module path, `module::name`, field key) stable across nights in our record?
+
+## 3. Step 3 — the options refined from the sources, each broken again on our stores, and the recommendation
+
+### 3.1 New measurement: HC.reach replayed on 14 nightly trees
+
+**Derived from data.** `HC.reach`'s own `survey()` was run on the trunk
+(`refs/heads/m14/kc4-spa-and-library-backtesting`) as it stood at 02:00 UTC each
+night from 2026-11-18 to 2026-12-01. Each tree was taken with `git archive` into
+the scratchpad, never a checkout (S16). The script is `replay_reach.py`
+(scratchpad, session A8; about 100 s a night). For each night it also recorded
+which unreached modules the import closure of every `tools/` and `scripts/` file
+reaches (836 entries, one `closure_relpaths` call). The replay is faithful to
+the live census: its 12-01 tree gives 121 unreached, exactly the live
+`data/health/reach.json` of 2026-12-01. The trunk was quiet from 11-21 to 11-28
+(trunk commits per day: 11-20 650, 11-22 1, 11-24 2, 11-29 101), which this
+replay shows as flat nights. It is a real quiet week, not a fault of the replay.
+
+| Rule | AMBER nights (of 13 night pairs) | Names raised per night |
+|---|---|---|
+| today's (vs the 10-02 record) | 14 of 14 | 199, 206, 209, 206 ... 207, 209 (all backlog) |
+| O1 / O5, new since last night, today's universe | 5 | 12, 17, 9, 0 x8, 2, 3 |
+| the same, with a hand-run tier (modules AND functions a `tools/`/`scripts/` closure reaches or names) | 4 | about 5, 9, 6 (uncalled functions 12-7, 15-6, 8-2), 0 on 11-30 (both hand-run), 3 |
+
+**Identity is stable (the S1/S2 condition (i)).** No entry LEFT the list and
+CAME BACK across the 14 nights (0 such). Entry identity is the path itself
+(`module path`, `module::name`), with no hash to miscategorise, so S2's
+"sometimes miscategorized issues as new" does not bite on this window.
+
+**The hand-run share, today's tree.** 85 of the 304 uncalled functions are named
+by a file in the `tools/`+`scripts/` closure, and 23 of the 121 unreached
+modules are reached by it. **The K03 plant** (`adaptive_apex/research/fold_agreement.py`)
+has no `tools/` or `scripts/` user (`git grep fold_agreement -- tools scripts`:
+none), so a hand-run tier does not hide it.
+
+**Who READS the census (R4 step 4).** `health/component_vetting.py` (line 201)
+and `health/protocol_lens.py` (line 89, its `get("unreached")`) read
+`reach.json`; `benchmark.py`, `component_vetting.py` and `protocol_lens.py`
+call `verified_reach`. The meaning of `unreached` and `reached_files` must not
+move: a hand-run tier goes in a NEW field and changes only what is RAISED.
+
+### 3.2 The refined options
+
+From step 1's breaks and step 2's two conditions (stable identity; a backlog
+someone can see), three refined options:
+
+- **R1** — two tiers: AMBER iff something is in tonight's list that the
+  PREVIOUS report (the last `reach.json` written) did not hold; those named
+  FIRST and UNTRUNCATED; the backlog since the frozen record reported in every
+  receipt as a count with its record date, and listed in full in the report.
+  No acceptance act.
+- **R2** — R1 plus O3's acceptance act WITH an expiry (S5's resurfacing).
+- **R3** — R1, plus a hand-run tier for HC.reach only (an entry the
+  `tools/`+`scripts/` closure reaches or names is reported as hand-run, not
+  raised), plus ONE shared helper used by all four record-and-diff questions
+  (HC.reach, HC.field_reach, HC.blank_field, HC.structure; CL-1018).
+
+### 3.3 Each refined option broken alone, on our stores
+
+**R1.**
+- *Loudness, measured:* AMBER on 5 of 13 replay nights, every one a build
+  night, naming 2 to 17. Each name was really new that night (diff time, S1),
+  unlike today's 199 to 209.
+- *No previous report:* the first night after the change, or a copy with no
+  `reach.json`. Fall back to recording and raising nothing (as today's first
+  night does). Never diff against the 10-02 record, or the first night is a
+  206-name storm. The benchmark's copies carry the live report since CL-1011
+  (72805209), so the plant is diffed against last night's live list.
+- *Benchmark control noise:* the copy holds today's trunk against last night's
+  report, so the control names what landed during the day (up to 17,
+  measured). `_alarms_naming` sets aside what the control also names. The plant
+  is in the planted run only, so it is not set aside.
+- *Raised once, then backlog (S4):* the contrary source's failure. Bounded,
+  not removed: the count is in every receipt and the list is in the report,
+  which is S5's "a display which lists all shelved alarms". It does change the
+  docstring's "named until a recorded act accepts it" into "named the night it
+  joins". That is a health-checker design change, no ruling wait (2026-10-05);
+  it re-opens no ruling (R-12 "AMBER only" stands).
+- *A second run the same night:* it diffs against the report the first run
+  wrote, so it raises nothing new. The first run's AMBER is in the ledger.
+  Stated, not fixed.
+
+**R2.**
+- *All of R1's breaks*, plus S4's measured growth and staleness of
+  acceptances. Under R1 the backlog raises nothing, so an acceptance would
+  only shrink a COUNT. It adds a store, a tool and an expiry (a new a-priori
+  number) for no change in what is raised. **Dropped: it cannot be made to
+  matter, so building it is a change, not a fix.** If a later reader wants the
+  backlog worked down, S2's ratchet is the measured route, and that is a
+  separate row.
+
+**R3.**
+- *Hand-run tier, measured:* 5 to 4 AMBER nights, and 2 to 7 fewer names on
+  each build night. It does not hide the K03 plant.
+- *It hides a real case:* a module that a `tools/` script imports, but that the
+  standing loops were meant to call, reads hand-run and is not raised. The
+  docstring's LIMITS already concede it ("a module only such a script uses
+  reads unreached"). The tier is listed by name in the report, so it is a
+  lower tier, not a deletion.
+- *The siblings have no hand-run analogue:* field_reach's "no code and no page
+  reads" and blank_field's "no row fills" have no tools/ question. The helper
+  is shared; the tier is HC.reach's alone.
+- *A module it duplicates:* each of the four questions carries its own copy of
+  record-and-diff today, which is the duplication the helper removes;
+  `tools/capability_inventory.py --check` for an existing helper is run at
+  build start.
+- *Small N:* 13 night pairs, 8 of them quiet. The AMBER-night rate is a
+  property of the build pace, not of the rule, and is not a claim about any
+  other fortnight.
+
+### 3.4 Recommendation, and why (stated before any pre-registration)
+
+**R3.** R1 is the gap: an alarm that raises what is NEW, by name, every time,
+while the backlog stays visible as a count and a list. It meets the only
+conditions the graded sources agree on (S1, S2, S6 and S7 for the raise; S4 and
+S5 for a backlog that is visible, not forgotten). On 14 measured nights it
+goes from 14 of 14 AMBER to 5 of 13, every one naming that night's arrivals.
+The hand-run tier takes 2 to 7 names off each build night without hiding the
+plant. The shared helper is what makes CL-1018 the same fix, not three more
+copies. R2 is dropped (3.3).
+
+**What R3 does that the check does not require (R3, the rule):** the benchmark
+needs only the plant named. R3 also (a) makes the AMBER mean "new tonight" for
+all four questions, (b) keeps the backlog visible in every receipt, and (c)
+separates hand-run code from dead code in the report.
+
+Pooling for the step-4 criteria: per question, per night. No pooling across the
+four questions. Fixed now, before any prediction.
