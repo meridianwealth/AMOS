@@ -114319,3 +114319,74 @@ LEFTOVERS:
 - HC.gates.budget_breach runs in shadow until the detector gate adopts it `LIMIT — the gate's own rule (H68)`
 
 FILES. `adaptive_apex/health/gate_budgets.py`, `tests/test_cl990_gate_budgets.py`, `scripts/run_health_checker.py`, `adaptive_apex/health/detector_changes.py`, `amos_health_checker_v10.yaml`, `research/R-CL990-budget-timeout-trigger.md`, `research/measure_cl990_budget_timeouts.py` (ac1a667a). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1475 — F119 / CL-953 and CL-960 BUILT at e79c909f: a promotion attempt killed before its verdict is recorded and read as LOST, never as "no attempt"; and only the adopted release's inventory reaches the live stores (session A14, worktree wt-A14, 2026-12-01)
+
+**The rows (R4, with file and quote).**
+- CL-953. `adaptive_apex/governance/promotion.py` `attempt_lock`, in its stale branch, did only `os.remove(str(self.p))  # stale: its pid is dead`. `adaptive_apex/health/release_promotion.py` `audit` read THE DAY from PROMOTE, FAIL and REFUSED rows only, so it wrote *"RED DAY: no promotion attempt in the 2 run days"*.
+  - Route step 5, the store: the marker is removed by `__exit__` on every ending a process sees, so a marker that outlives its pid is a kill.
+  - On the live chain, 2 of the 15 logged attempts have no row: 2026-11-19, whose log ends at a GREEN gate at 10:11, and 2026-11-20, whose log ends at 04:14. Both were restarts.
+  - Clause (b): no owner recorded the loss.
+- CL-960. `tools/release.py` `_inventory` called `PI.run_loop_inventory(..., live_root=str(live), ...)` for any release, and `build --inventory` passed a fresh, unadopted build to it.
+  - The live `data/loop_state/bg_events.jsonl` and `data/tester/probe_runs.jsonl` each hold 1 row from r20261119-784e31a, which was never adopted (evidence@8fdb400118d0, snapshot taken at this addendum).
+  - Clause (a): ARCH-06 §28.A(iii) and the tool's default path contradict.
+
+**The gap, named (R3).**
+- CL-953: no record or reading of an attempt killed before its verdict. A killed night read the same as a disabled nightly.
+- CL-960: no refusal of the live root to a release that is not the adopted current one.
+
+What the mechanism does that the checks do not require:
+- the LOST row carries the dead attempt's evidence: its commit, its pid, and its log's last line and time;
+- an unreaped dead marker is named the SAME night, because the receipt runs before the next attempt starts;
+- a candidate's inventory still RUNS, on an estate copy of its own stamped commit, so the pre-adoption check people use it for survives.
+
+**The build.** e79c909f.
+
+`adaptive_apex/governance/promotion.py`:
+- `LOST = "promotion_lost"`;
+- `lost_attempt` (read-only);
+- `record_lost`;
+- `attempt_lock` records the loss before it removes the marker. A broken chain is printed to the attempt's log and does not wedge the line.
+
+`adaptive_apex/health/release_promotion.py`:
+- `audit` names LOST rows in the window and a dead marker on disk: *"no promotion VERDICT ... N attempt(s) LOST"*;
+- after a recent verdict, a LOST attempt is a note;
+- `reading_for` does not read SKIPPED while a dead marker exists.
+
+`tools/release.py` `_inventory`:
+- a release that is not `releases.json`'s current one runs HERMETIC on its stamped commit, said out loud;
+- a stamp with no commit is refused;
+- the record carries `adopted` and `asked_for`;
+- the CONDITION line says where the loops ran.
+
+The verdict kinds, CL-427's two-day window and CL-537's copier are unchanged. Note `research/R-CL953-CL960-release-flow.md` (`drill_note_gaps` empty).
+
+**Proof.**
+- Plants first: `tests/test_cl953_lost_promotion_attempt.py` and `tests/test_cl960_inventory_live_root.py`. On HEAD 2b448ebc, 6 of 8 and 4 of 5 were RED for the named reasons, and the twins were green. After the build: 8/8 and 5/5.
+- Focused set (28 test files naming the promotion or release modules): 423 collected and 423 passed before (HEAD bytes); 436 collected and 436 passed after.
+
+**Break-test, the seven items.**
+- Nothing is fitted: no holdout, no labels, no trials.
+- Cost: a pre-adoption inventory now builds an estate copy. Stated and accepted.
+- No settled ruling is re-opened: 28.A(iii), CL-427 and F109's adoption authority are kept.
+- No module is duplicated: the build reuses `_hermetic_release`, `append_act`, `_pid_alive` and `release_state`.
+
+**Claim.** F119, five files, with the ruling check run (granted at 2b448ebc).
+
+**Learn (step 23).** No correction of my own. The first landing attempt waited 900 s for the landing turn, which other sessions held, and landed nothing. The retry landed.
+
+RULINGS: none yet; none needed (both rows `eng`, `no`).
+
+LEFTOVERS:
+- A reused pid reads a dead attempt as running (LWN 794707), which is `running_attempt`'s existing limit. Chubby-style leases are the route if it ever bites. — `LIMIT — pid liveness is the marker's test`
+- The CURRENT release's inventory still writes live ledgers beside the standing loops; that code is authorised (28.A(iii)). — `LIMIT — authorised code`
+- A same-night retry after a restart is not built. The next night attempts HEAD, as the CronJob skip-and-record design does. — `LIMIT — each attempt costs about 8 hours`
+
+FILES. Build e79c909f:
+- `adaptive_apex/governance/promotion.py` (`LOST`, `RUNS_DIR`, `lost_attempt`, `_dt_utc`, `record_lost`, `attempt_lock`);
+- `adaptive_apex/health/release_promotion.py` (`audit`, `reading_for`);
+- `tools/release.py` (`_inventory`);
+- `tests/test_cl953_lost_promotion_attempt.py` (new);
+- `tests/test_cl960_inventory_live_root.py` (new);
+- `research/R-CL953-CL960-release-flow.md` (new);
+- `MILESTONE_LEDGER.md` (this addendum).
