@@ -1,0 +1,44 @@
+{
+ "gate": "mc_cl993_reach_two_tiers",
+ "R24": {
+  "red": [
+   "today's rule, shipped reach_receipt, MISSES a K03 module plant on at least 1 of 52 worlds (C6)"
+  ],
+  "green": "R3 names every module and function plant (C1, C2 52/52), leaves the twin unmoved (C3 52/52), keeps the backlog count (C4 13/13), and does not raise the hand plant (C5 52/52)",
+  "same_path": "one replay of 14 nightly trunk trees (research/R-CL993-2-replay.jsonl); both rules over the same night pairs and the same plants",
+  "decision": "C1-C5 all pass and C6 passes -> build R3; any of C1-C5 fails -> back to step 3, no build; C6 fails -> the instrument cannot fail, redesign the plant",
+  "seeds": {
+   "fixed": [
+    1,
+    2,
+    3
+   ],
+   "fresh": "the run day as YYYYMMDD"
+  }
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  20261201
+ ],
+ "worlds": 52,
+ "pairs": 13,
+ "C1": 52,
+ "C2": 52,
+ "C3": 52,
+ "C5": 52,
+ "C6": 39,
+ "C4": 13,
+ "amber_nights_r3": 4,
+ "amber_nights_today": 13,
+ "verdict": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "C5": true,
+  "C6": true
+ },
+ "decision": "BUILD R3"
+}

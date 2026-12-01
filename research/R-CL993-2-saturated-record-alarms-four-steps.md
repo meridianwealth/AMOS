@@ -8,7 +8,6 @@ saturated alarm. Policy for an alarm is four steps before a build (addendum 1466
 "Nothing built for the saturation"). A health-checker upgrade: no ruling wait
 (Hussain, 2026-10-05), unless an option retires or closes register rows.
 
-**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, the class measured, and every option broken alone on our stores
 
@@ -407,3 +406,50 @@ plant tests, then the benchmark's K03 seed-1 re-run on the live stores, which
 must grade CAUGHT. The gate cannot show the latter.
 
 **Simulation leg:** scripts/mc_cl993_reach_two_tiers.py
+
+## 5. Step 4c — results, against the pre-registration at 09ab21c3, gate 733e81be
+
+Run once, 2026-12-01, `py -3.14 scripts/mc_cl993_reach_two_tiers.py --json`,
+exit 0. Seeds 1, 2, 3 and the fresh 20261201. 13 night pairs, 52 worlds per
+plant.
+
+| # | Criterion | Pass mark | Result | |
+|---|---|---|---|---|
+| C1 | R3 names the module plant | 52 of 52 | 52 | PASS |
+| C2 | R3 names the function plant | 52 of 52 | 52 | PASS |
+| C3 | the twin leaves R3's outcome and raised set unmoved | 52 of 52 | 52 | PASS |
+| C4 | R3's backlog count equals today's count | 13 of 13 | 13 | PASS |
+| C5 | the hand plant is not raised, and is listed in the hand tier | 52 of 52 | 52 | PASS |
+| C6 | today's rule (shipped `reach_receipt`) MISSES the module plant | at least 1 | 39 of 52 | PASS: the instrument can fail |
+
+Descriptive: R3 is AMBER on 4 of 13 night pairs, today's rule on 13 of 13.
+
+**Decision, read once: BUILD R3.**
+
+**What C6 measures, stated plainly.** Through the shipped code, today's rule
+named the K03-shaped plant on 13 of 52 worlds: those where the plant's random
+name sorted into the first six new names. It missed on 39, behind an AMBER that
+was raised either way. That is CL-993's miss reproduced on 13 real nights, not
+on one seed.
+
+**Agreement:** the three legs agree. The code leg (the shipped receipt's frozen
+record and its `[:6]`) and the store leg (the live ledger's 54 of 54 AMBER
+nights, and this replay's 13 of 13) both show a saturated alarm that hides
+what joins. The research leg (S1, S2, S6 and S7, new-only at change time; S4 and
+S5, a backlog kept visible) points to two tiers, and the gate shows R3 does
+what the research asks on our nights. Where they disagree: the docstring's
+"named until a recorded act accepts it" (the vault-side intent) against
+S4's measured forgetting of acceptances. R3 sides with the measurement and
+drops the acceptance act (3.3, R2), keeping the backlog visible instead. The
+limit stays: R3 is simulated here, and the shipped-path proof is the build's
+plant tests and the K03 seed-1 re-run on the live stores.
+
+**The step-2 sources by grade** (an index of section 2's table, grade first,
+nothing re-graded):
+
+| Grade | Source | What it shaped |
+|---|---|---|
+| B | S1 Distefano et al., CACM 2019 (internal tools, nothing sold) | the raise at diff time (R1) |
+| B | S2 Sadowski et al., CACM 2018 (same basis) | the raise; the backlog shown apart; R2's cost |
+| C | S5 ISA-18.2 via Siemens; S7 Google SRE book | shapes only, never leaned on |
+| below A (peer-reviewed single studies) | S3 Johnson et al. 2013; S4 Hu et al. FSE 2025 (the other way); S6 Drew et al. 2014 | the backlog kept visible; R2 dropped |
