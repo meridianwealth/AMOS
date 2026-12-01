@@ -114420,3 +114420,59 @@ LEFTOVERS:
 - The own FX candle store has no refresh schedule and ends 2026-10-16, and CL-967 left the schedule to the store's first reader, which basket_lane now is — `LIMIT — named on FxSeries.newest, no decision caller reads it yet`
 
 FILES. Build df2881b3: `adaptive_apex/research/basket_lane.py` (`FX_CALENDAR`, `FxSeries`, `_is_fx`, `fx_member_series`, `basket_returns`), `tests/test_cl962_fx_basket_calendar.py` (new), `tests/test_fx_candle.py` (`test_nothing_outside_the_build_reads_the_store`, its allowed list), `research/R-CL962-basket-calendar.md` (section 7). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1477 — F184 / CL-978 BUILT PROVISIONAL at a9014685: the judged row records the walk-forward-only Sharpe, the forward expectation's record says truly what its walk-forward test stands on, and the re-admission is built OFF (session A6, worktree wt-A6, 2026-12-01)
+
+Session A6, worktree wt-A6, 2026-12-01. F184 was HANDED by amos-assistant on 2026-12-01: *"F184 is now HANDED to you, with row CL-978. ... Build R-CL978-1 option (a) PROVISIONAL under F184: words fix, record the walk-forward-only Sharpe, re-admit at 30 cells as its own act."* That followed Hussain's standing rule, relayed the same day: *"a ruling never parks a build. Build the recommendation as PROVISIONAL, send me the provisional with its break-test, and only the live act waits."* The claim is recorded as a PROVISIONAL BUILD on `research/R-CL978-walk-forward-basis.md` (READY on ask_readiness, ledger 0766b79b). The note's section 9 is the build's record.
+
+**The gap (R3).**
+- **Missing:** the walk-forward-only Sharpe on the judged row, and a forward expectation whose record says truly what its walk-forward test stands on.
+- **What the system does today in its absence:** the loop records only walk-forward PLUS holdout (`sample_reading.sharpe_per_bar`), though `fold_refit.RefitReading.oos` holds the folds' returns apart. EB_HC counts dev as its walk-forward test, and its record says *"dev (the gate's wf = dev)"*, which is true of the gate and false of the system since CL-697.
+
+**What was built (a9014685).**
+- **`adaptive_apex/research/fold_refit.py`:**
+  - `RefitReading.walk_forward_only()` gives the folds' own Sharpe, using the judge's estimator (ddof 1, per bar), or `None` with fewer than two fold bars;
+  - `record()` writes it as `walk_forward_only`, so every new judged row carries it through `judge_survivor`'s `_rr.record()`. The loop is not edited.
+- **`adaptive_apex/research/forward_expectation.py`:**
+  - the record's walk-forward words are corrected, and the record carries a `walk_forward_only` block;
+  - the prior counts the cells that carry the figure (`prior.walk_forward.cells`);
+  - the re-admission is BUILT and held OFF: with `WALK_FORWARD_READMITTED`, and once PRIOR_MIN_CELLS (30) cells carry the figure, EB_HC's walk-forward test reads it, gap-converted, with `v` UNCHANGED;
+  - a fold-less row keeps dev, labelled; such a reading carries `VERSION_WF`.
+
+**What it does that the check does not require:**
+- it names absence as `None`, never 0;
+- it fits the prior on the same `hc` the reading uses, so two definitions never mix;
+- it makes the 30-cell condition visible on every reading;
+- its version string tells a prediction of record which estimator made it.
+
+**Measured (derived from data).** `research/measure_cl978_build_unmoved.py --base 4e461d65` was run read-only against the live judged stores:
+- 210 rows, 190 cells;
+- the prior is IDENTICAL;
+- EB_HC, the parts and the version differ on 0 of 210 strategies;
+- 0 cells carry the walk-forward-only figure yet, so even forced on, the switch reads dev.
+
+**Tests:**
+- `tests/test_cl978_walk_forward_recorded.py`: 6 collected.
+  - On base 4e461d65, 5 failed (the plants, and the twins that need the switch) and 1 passed (the gated-EB_HC twin).
+  - After the build, 6 passed.
+- With `tests/test_cl722_forward_expectation.py` and `tests/test_cl697_fold_refit.py`: 28 collected, 28 passed.
+- Focused (tools/suite_time.py focused, 9 test files for the 4 changed paths): 131 collected, 131 passed
+
+RULINGS: none yet. PROVISIONAL R-CL978-1 (option (a), the plan), built under Hussain's standing rule of 2026-12-01 and ledger 0766b79b:
+- parts 1 (the words) and 2 (the recording) are live and move no figure;
+- part 3 (re-admission with v unchanged) is built OFF behind `forward_expectation.WALK_FORWARD_READMITTED`. Turning it on changes the RULED estimator (R-L02-3 (a)), and that act is Hussain's, once `prior.walk_forward.cells` reaches 30.
+
+The provisional and its break-test (note section 9.6) go to amos-assistant.
+
+LEFTOVERS:
+- turning on the walk-forward re-admission at 30 cells — `RULING CL-978`
+- rows judged before this build carry no walk-forward-only figure — `LIMIT — the figure starts on new rows only, never reconstructed from the concatenation (pre-mortem 1)`
+- the correlation-aware v (AC) — `LIMIT — round 2 found it under 5 percent better, so not built`
+
+FILES:
+- `adaptive_apex/research/fold_refit.py`;
+- `adaptive_apex/research/forward_expectation.py`;
+- `tests/test_cl978_walk_forward_recorded.py` (new);
+- `research/measure_cl978_build_unmoved.py` (new);
+- `research/R-CL978-walk-forward-basis.md` (section 9);
+- all at a9014685. `MILESTONE_LEDGER.md` (this addendum).
