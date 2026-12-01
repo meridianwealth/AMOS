@@ -314,3 +314,96 @@ separates hand-run code from dead code in the report.
 
 Pooling for the step-4 criteria: per question, per night. No pooling across the
 four questions. Fixed now, before any prediction.
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+**The question.** On the nights the estate actually had, does R3 (section 3.4)
+name a K03-shaped plant, module or function, every night it lands? Does it
+leave a healthy twin's verdict unmoved, keep the backlog visible, and hide only
+what it says it hides? And does today's rule, replayed through the shipped
+`reach_receipt`, fail the same plant (so the gate can tell the two apart)?
+
+**The data.** `research/R-CL993-2-replay.jsonl`, written by
+`research/R-CL993-2-replay.py` (committed with this section). It holds 14
+nightly trunk trees, 2026-11-18 to 2026-12-01, at 02:00 UTC. Each row holds
+`unreached`, `uncalled`, `hand_reached` and `hand_named` as that night's tree
+computed them: no label comes from a later tree. This answers 3.1's
+hindsight risk: the first replay computed the function hand-tier on today's
+tree only, and this re-run computes it per night. The frozen record is
+`research/R-CL993-2-reach-record.json`, a byte copy of the live
+`data/health/reach_state.json` taken 2026-12-01 (sha256 dd59e3b04474acbb...;
+recorded_on 2026-10-02, 105 unreached, 111 uncalled), committed with this
+section so the gate reads no live store.
+
+**The gate:** `scripts/mc_cl993_reach_two_tiers.py`. It is committed ALONE
+after this section and before any scored run. It is read only.
+
+**The worlds.** The 13 consecutive night pairs (a, b). For each pair and each
+seed, `random.Random(seed * 1000 + pair_index)` draws:
+- a **module plant**: a path `adaptive_apex/<an existing package dir>/<a
+  random 8-letter name>.py`, added to b's `unreached` only. It is the K03
+  shape: no closure reaches it, and no tools/ or scripts/ file does either;
+- a **function plant**: `<a random reached module>::<a random 8-letter
+  name>`, added to b's `uncalled` only;
+- a **hand plant**: a module path drawn the same way, added to b's
+  `unreached` AND `hand_reached`;
+- a **twin**: the same draw as the module plant, added to nothing. A wired
+  module is in no list, so the twin world equals the unplanted world.
+
+**The two rules.**
+- **Today's rule** is run through the SHIPPED `adaptive_apex/health/reach.py`
+  `reach_receipt`. `survey` is replaced by the night's lists, and the
+  `health_root` is a temp dir holding a copy of the frozen record, rewritten
+  before every call (`read_only=True`).
+- **R3** is simulated as specified in 3.2 and 3.4:
+  - raised = (b.unreached - a.unreached - b.hand_reached) ∪ (b.uncalled -
+    a.uncalled - b.hand_named);
+  - AMBER iff raised is non-empty;
+  - the detail names every raised entry, sorted and untruncated, first;
+  - then the backlog: the count today's rule raises, with the record date;
+  - the hand tier (hand-reached plus hand-named entries new since a) is listed
+    after it.
+
+**The seeds (R-24).** Fixed: 1, 2, 3. Fresh: the run day as YYYYMMDD. It
+cannot equal 1, 2 or 3.
+
+**Criteria, per question per night (pooling fixed in 3.4), counted over 13
+pairs x 4 seeds = 52 worlds per plant:**
+
+| # | Criterion | Pass |
+|---|---|---|
+| C1 | R3 names the module plant in its detail | 52 of 52 |
+| C2 | R3 names the function plant in its detail | 52 of 52 |
+| C3 | R3 on the twin world gives the unplanted outcome and the unplanted raised set | 52 of 52 |
+| C4 | R3's backlog count equals today's rule's count on that night | 13 of 13 |
+| C5 | R3 does NOT raise the hand plant, and lists it in the hand tier | 52 of 52 |
+| C6 (the gate can fail) | today's rule, shipped path, MISSES the module plant (AMBER, but the plant is in no receipt text) | at least 1 of 52 |
+
+**Descriptive, not scored:** R3's AMBER nights on the unplanted replay. Step 3
+already measured them as 4 of 13 on the first replay, so this is DISCLOSED as
+known and not used as a criterion. Today's rule's AMBER nights are also
+reported, expected 13 of 13.
+
+**The decision (read once):**
+- C1 to C5 all pass AND C6 passes: build R3 as specified. The shared
+  helper's sibling wiring (CL-1018) is proven by plant tests in the build,
+  because no per-night lists exist for the siblings.
+- Any of C1 to C5 fails: back to step 3. No build on this reading (R3, the
+  rule).
+- C6 fails (today's rule names the plant on every world): the gate cannot
+  tell the rules apart and proves nothing. Record it and redesign the plant.
+  This is not a pass.
+
+**Basis of each pass mark (chosen a priori).**
+- C1, C2, C3 and C5 are mechanical properties of a set rule. Anything short
+  of all is a defect in the rule, not sampling, so the bar is all.
+- C4 is identity with the shipped count, by construction.
+- C6's "at least 1" only asks that the instrument can fail. 6 of 52 or 52 of
+  52 would say the same.
+
+**The limit, carried.** R3 is simulated here and not run on the shipped path,
+because it is not built. The shipped-path proof comes after the build: the
+plant tests, then the benchmark's K03 seed-1 re-run on the live stores, which
+must grade CAUGHT. The gate cannot show the latter.
+
+**Simulation leg:** scripts/mc_cl993_reach_two_tiers.py
