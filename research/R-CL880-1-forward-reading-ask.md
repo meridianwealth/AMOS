@@ -648,3 +648,26 @@ scratchpad, as the step-1 record is; the summaries carry its sha256.
 **The decision rule, read on round 4:** no aux-fed family fails K5 and no option changes state, so **the
 recommendation in 7.1 stands as written (A5 + B7, B4 the fallback), with its 20 families now measured on live
 inputs.** The dated correction under section 7 says so where 7.1 is read.
+
+## 12. Step 4 — pre-registration, round 5: round 4 again, with the gate committed alone
+
+Written 2026-12-01 by session A9, **before the gate's round-5 commit and before any round-5 run.**
+`tools/ask_readiness.py` read round 4 NOT READY (finding G1): the gate's commit 3d0db7eb also carried the seam
+(`adaptive_apex/testing/t0_parity.py` `bound_aux`), the step-1 script and the CL-1016 tests. The estate's rule
+is that a gate is committed ALONE. History cannot be renamed into compliance, so, as round 3 did, the round is
+run again in the order the rule asks: this section alone, then the gate alone, then the run, then the results.
+
+**The gate:** `scripts/mc_rcl880_1_reading_and_walk.py`. Its only change, in its own commit: (i) `--round 5`,
+which runs round 4's `live_aux` unchanged and writes `live_round5_<as-of>.json`; (ii) **AUX_MOVED no longer
+counts a cell that is empty on both records** (BOTH_EMPTY), the over-count section 11 read and stated before
+this section was written. No other line moves; the seam, the record, the as-of date and the live root are
+round 4's.
+
+**Pre-registered, unchanged from section 10:** K5 (K3's rule per aux-fed family), K6 (step 1's options re-read
+on the corrected record, seeds 20261111 and 20261202, written with `--tag cl1016r5`), the decision rule.
+
+**Prediction: round 5 reproduces round 4 exactly** (K5 per-family counts key for key; the corrected record's
+sha256 equal to round 4's; K6 states and figures to the digit on both seeds), **and AUX_MOVED reads
+volume_spike 35, lead_lag 0, aux_extreme 0**, the cell-by-cell count section 11 made by hand. Any difference
+is a finding, stated, and is not averaged with round 4. The time will move with the machine's load and is
+reported as read.
