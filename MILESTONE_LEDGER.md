@@ -114742,3 +114742,37 @@ LEFTOVERS:
 - the release that carries d0158250 to the runner, amos-assistant's to queue `CL-1019`
 
 FILES. `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/dispatcher.py`, `tools/close_queue.py`, `tools/dispatch.py`, `tests/test_cl1001_stale_close.py`, `research/R-CL1019-stale-reader-noted-rows.md` (new), `research/measure_cl1019_noted_rows.py` (new) (d0158250). `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (door lines, e5e6e103). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1486 — F230 / CL-1016 BUILT: `t0_parity.bound_aux(root)` binds every aux read to the root a measurement names; the R-CL880-1 gate and its step-1 script read the live root's aux, and the 3 aux-fed families re-walked on live aux still adopt the 500-bar window (session A9, worktree wt-A9, 2026-12-01)
+
+Session A9, worktree wt-A9. Row CL-1016, logged by A9 2026-12-01 through the door (vault a9c645f5, door lines 83265cea) while fixing the S1 red amos-assistant sent: `tests/test_cl699_hermetic_aux.py::test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only`, red on `scripts/mc_rcl880_1_reading_and_walk.py`, which failed F141's close. Order set by amos-assistant: CL-1016 before CL-1003. Research: `research/R-CL1016-bound-aux.md` (route, differential, gap, classification, pre-mortem, graded sources, reconciliation, measurement, contract, plants, break-test, triangulation).
+
+**The gap (R3).** Nothing let a read-only measurement run from one tree bind its aux reads to the root it names. `scripts/run_specifications.py` `_aux_paths()` resolves `aux_feeds.resolve(str(REPO), ...)` on the hosting tree. In a worktree that resolves to the frozen `artifacts/*_raw.csv`, last rows 2026-08-24/25; the live root's `data/aux` runs to 2026-11-30 (measured 2026-12-01). So the R-CL880-1 gate's live leg and its step-1 record stepped the 126 aux-fed cells (aux_extreme 52, lead_lag 13, volume_spike 61) on stale inputs on both legs, with no error. The nightly forward is not affected: a release's `data/` is the live tree's.
+
+**Built.**
+- `adaptive_apex/testing/t0_parity.py` `bound_aux(root)`, beside `hermetic_aux`. For its duration it rebinds `run_specifications._aux_paths` to `root` and sets `AUX_ROOT`. It empties `_AUX`, `_AUX_STAMP` and `_VRP_CACHE` on the way in and on the way out, and restores everything on exit, raise or not.
+- `scripts/mc_rcl880_1_reading_and_walk.py`: the live leg runs under `bound_aux`, and the plants under `hermetic_aux` (a synthetic price family). New `live --round 4|5` (`live_aux`) re-walks only the aux-fed cells.
+- `research/measure_rcl880_1_options.py`: the record build runs under `bound_aux`; new `--tag`.
+
+What the mechanism does that the check does not require: the census needs only the text `AUX_ROOT` in the gate. The seam moves the actual file resolution, and that moved 35 volume_spike cells' forward returns.
+
+**Measured (derived from data; live tree read-only, as of 2026-11-29; R-CL880-1 note sections 10 to 13):**
+- Round 4: pre-registration 2cc00d66, gate 3d0db7eb. ask_readiness then read NOT READY on G1, because the gate's commit also carried the seam and the tests. Round 5 was therefore run in the rule's order: pre-registration 962a9b00, gate ALONE b4cf0b48, results 2fade588. It reproduced round 4 byte for byte (corrected record sha256 aecfed63...).
+- All three aux-fed families adopt the 500-bar window: 124 cells walked on live aux, 0 WINDOW_DIFFERS.
+- AUX_MOVED: volume_spike 35, lead_lag 0, aux_extreme 0. The 3,267 price cells are byte-identical.
+- Step 1's options, re-read on four seeds, change no state.
+- R-CL880-1's recommendation (A5 + B7, B4 fallback) stands, its 20 families now measured on live inputs. A dated correction under note section 7 says so. ask_readiness: READY at 2fade588. amos-assistant has returned the ask to Hussain's queue.
+
+**Tests.**
+- `tests/test_cl1016_bound_aux.py` (new, 6 nodes). Five plants were RED on 83265cea's code (its three files restored on disk and run), and the census was red with them. The twin `test_cl1016_twin_without_the_seam_the_hosting_tree_is_read` was green on both.
+- After the build, with the census: 14 collected, 14 passed. Focused (t0_parity, aux, forward-separation, hermetic tests): 73 collected, 73 passed.
+- Closure set, `tools/suite_time.py select --base 83265cea --run` (selector test-select-4; 1035 of 1143 files for 95 changed paths): 15,720 collected, 15,689 passed, 2 failed, 29 skipped. Neither failure is this change: `test_health_benchmark.py::test_the_recorded_history_holds_no_regression` (K03 seed 1, CL-993) and `test_cl351_cache_pair_journal.py::test_no_standing_loop_reads_the_cache_with_a_plain_open` (`adaptive_apex/series/fx_candle.py` line 391, from f08f2d02, CL-967).
+- Live lane: 178 collected, 172 passed, 6 failed, all six RED BEFORE THIS CHANGE TOO at 2fade588 (`test_cost_coverage.py` and `test_fx_per_pair_cost.py`, fx crosses).
+
+**Limit, stated.** `bound_aux` does not rebind `family_scope.live_vix` or `forward_peers`, which take their root from their callers (vrp_timing, low_vol_rank; neither is in the record). Its four feed names mirror `_aux_paths`, so a fifth feed added to one and not the other would diverge.
+
+RULINGS: none asked, none owed (the row needs no ruling). R-CL880-1 stays with Hussain, READY.
+
+LEFTOVERS: CL-1016's vault Status cell is written in this act. The two code-lane reds above belong to CL-993 (A8) and to CL-967's fx_candle cache read (A11's F14). They are reported to amos-assistant, not fixed here.
+
+FILES. `adaptive_apex/testing/t0_parity.py`, `scripts/mc_rcl880_1_reading_and_walk.py`, `research/measure_rcl880_1_options.py`, `tests/test_cl1016_bound_aux.py` (new), `research/R-CL1016-bound-aux.md` (new), `research/R-CL880-1-forward-reading-ask.md` (sections 10 to 13, and a dated correction under section 7), `artifacts/mc_rcl880_1/live_round4_2026-11-29.json`, `live_round5_2026-11-29.json`, `artifacts/rcl880_1_options/step1_2026-11-29_*cl1016*.json` (6), `MILESTONE_LEDGER.md` (this addendum).
