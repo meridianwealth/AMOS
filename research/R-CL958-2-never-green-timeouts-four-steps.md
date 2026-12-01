@@ -1,0 +1,134 @@
+# R-CL958-2 — the nine default-budget gates that have never read GREEN at the promotion: budgets, owners or neither? (four steps)
+
+Session A6, F74-STANDING-REDS-UNOWNED / CL-958, 2026-12-01.
+- **Where the question comes from:** it is Q2 of `research/R-CL958-promotion-reds-owners.md`, owed
+  after CL-958's build (96d55447, ledger addendum 1449).
+- **Who ordered it:** amos-assistant, as item 3 of its order of 2026-11-30.
+- **Why it is an ask:** a gate's budget is a ruled number.
+  - Addendum 950 set the per-gate budgets at twice the measured runtime.
+  - Addendum 984 (CL-423, RULED, option (C)) changed them: *"each declared budget becomes THREE
+    times its measured solo runtime; 900 s stays the default and TIMEOUT still reads"*.
+  - A dated note under 984 raised the budgeted cap to 4.
+  - Whether a gate's red is a budget or an owner's defect is not a call a session makes alone (S10).
+
+**Four-step: step 1 of 4**
+
+## 1. Step 1 — the claim routed, then every option broken alone on our stores
+
+### 1.1 The claim, with its file and its quote (R4)
+
+**The claim:** nine `scripts/mc_*.py` gates time out at the release's default budget on every
+promotion run, so each is a standing red. Nothing says whether that red is a slow gate, a loaded
+machine, or a defect.
+
+- **File:** `adaptive_apex/governance/release_gates.py`.
+  - `TIMEOUT_S = 900` is the default.
+  - `GATE_BUDGETS_S` lists the gates with a declared budget, *"measured 2739.4 s, recorded
+    2026-10-28"* and so on. None of the nine is in it.
+- **The routing:**
+  - **Step 1, our cached data:** `gate_verdicts.jsonl`, where the release_gate rows for each gate
+    are all TIMEOUT, except cl245 (14 RED and 11 TIMEOUT), cl490 (13 RED and 11 TIMEOUT) and cl616
+    (1 RED and 14 TIMEOUT).
+  - **Step 5, the store of what happened:** the solo runs below.
+- **The step that answered:** step 5. The record holds no solo measurement for any of the nine, and
+  the 984 rule asks for exactly that measurement.
+
+### 1.2 Measured: each gate run SOLO (derived from data)
+
+**How it was measured:**
+- Each gate ran once, serially, through `release_gates._default_runner`.
+- The argv was the release's own: `--run-on` only where the gate declares it.
+- The cap was 10,800 s.
+- Tree: wt-A6 at 29be24a8, from 2026-11-30 19:54Z to 2026-12-01 04:13Z.
+- Records: `C:/t/a6q2/solo.jsonl` and `solo2.jsonl`, quoted here in full, since the scratch copies
+  are not durable.
+
+| Gate | Solo verdict | Solo seconds | Faithful to the release? | Its own last words |
+|---|---|---|---|---|
+| mc_cl245_weekly_cadence | RED | 810.5 | yes (reads no store) | *"'broke': 'I3' ... 'I3': False"*; I3 is the clause R-CL245-1 ACCEPTS (`accepted_reds`) |
+| mc_cl490_whole_window | RED | 1,331.3 | yes | *"J5 hermetic ... True \| RED — 3 seed(s), 3 plant(s) run"* |
+| mc_cl616_robust_szz | GREEN | 6,970.6 | yes | *"every clause HOLDS"* |
+| mc_cl880_forward_label | RED | 908.9 | yes | *"C5 D better [2, 0, 0] M unmeasured [200, 10, 5]"* |
+| mc_cl894_world_inputs | GREEN | 6,145.3 | **no**: reads `data/cache` relative to its repo, and wt-A6 has none | *"verdict": "PASS"* |
+| mc_f12_station_four_step | GREEN | 869.9 | yes, with `--cache-dir` the live cache (read-only) | *"GREEN: I1-I4 OK"* |
+| mc_f12_station_refined | GREEN | 843.5 | yes, the same | *"GREEN: I1, I2 OK; R8 FAIL"* (R8 a reported decision, not an invariant) |
+| mc_f12_station_rejudge | GREEN | 507.1 | **no**: reads `data/loop_state/bg_failures.jsonl` relative to its repo | the record's `plant: null` |
+| mc_meta_plants_fire | TIMEOUT | > 10,845.5 | yes | none: killed at the cap |
+
+**What else the runs found, each logged or routed:**
+- `mc_f12_station_four_step` with no cache crashes on KeyError instead of refusing by name. That
+  void reading led to the 5.1 s crash. The door draft is held by amos-assistant, and its owner is
+  with Hussain.
+- `mc_meta_plants_fire` rewrote 9 tracked `artifacts/` files in place. This is CL-1010 (F22, A5).
+
+**The nine sort into four groups by what the solo measurement says:**
+- **Load only. Finishes alone under 900 s, so it times out only beside other work:**
+  - cl245 (810.5, and its RED is the ACCEPTED clause);
+  - f12_station_four_step (869.9);
+  - f12_station_refined (843.5).
+  - f12_station_rejudge (507.1) would join them, but its reading is not faithful.
+  - All of them are within 10% of the default except rejudge, so a small slowdown times them out.
+    The GREEN p90 across all gates went from about 470 s to 800 to 1,400 s after 2026-11-20 (CL-958
+    note, G-c).
+- **A budget would turn TIMEOUT into RED, because the gate is red on its own:**
+  - cl490 (RED, 1,331 s);
+  - cl880 (RED, 909 s).
+  - A budget exposes the red. It does not clear it, and neither gate has an OPEN row.
+- **Slow and GREEN:**
+  - cl616_robust_szz (6,971 s; by the 984 rule its budget would be 20,912 s, 5.8 hours);
+  - cl894_world_inputs (6,145 s, not faithful).
+- **No finite solo time:** meta_plants_fire, killed at 3 hours, and found rewriting live artifacts
+  (CL-1010).
+
+### 1.3 Every option, broken alone on those stores
+
+**(a) Leave all nine at the 900 s default.**
+- **Breaks:** all nine stay red on every promotion they are selected for. That includes four that
+  pass, or read an accepted red, when given the machine to themselves.
+- TIMEOUT tells nobody which group a gate is in, and the record has said nothing for 10 to 25
+  promotions each.
+- **Holds where:** it re-opens nothing.
+
+**(b) Give every one a budget by addendum 984's rule (three times its solo runtime).**
+- **Breaks (1): cl490 and cl880 would read RED, not GREEN.** It changes the kind of red and clears
+  none.
+- **Breaks (2): cl616 would hold a budgeted slot for up to 5.8 hours.**
+  - The cap is 4 budgeted gates at once, and 2 per run.
+  - A 5.8-hour gate holds a slot for most of a nightly promotion.
+- **Breaks (3): meta_plants_fire has no solo figure to triple.** It is also the gate CL-1010 found
+  rewriting live artifacts, and a longer budget means more rewriting.
+- **Breaks (4): two of the nine (cl894, f12_rejudge) have no faithful solo figure yet.** A budget
+  on an unfaithful figure is a number with no basis (R1).
+- **Holds where:** the rule is already ruled. Applying it to measured gates is the ruled method.
+
+**(c) Budget by group:**
+- the load-only group gets the 984 budget from its solo figure;
+- the RED-on-its-own pair go to owners as door rows;
+- meta_plants_fire goes to its owner;
+- the unfaithful two are re-measured before anything.
+- **Breaks:** it still budgets the load-only three at about 2,500 s each (810.5, 869.9 and 843.5,
+  times three). That treats contention as slowness:
+  - their solo times are under the default;
+  - the 984 budget was ruled for gates that OUTRUN 900 s solo (950's heading: *"the nine
+    release-gate simulation gates that outrun the 900 s budget"*);
+  - so applying it here stretches the ruling's own scope.
+- **Holds where:** it never turns a timeout into a hidden red, and it sends every defect to an owner.
+
+**(d) The load-only group runs SOLO, not budgeted.**
+- The release already has the mechanism: `release_gates.SOLO_GATES`, CL-469, RULED. *"`run_gates`
+  runs each after every other gate of its batch has finished, one at a time"*.
+- The load-only gates would be added there, with the default budget kept.
+- **Breaks (1): SOLO_GATES was ruled for ONE gate whose verdict is a timing ratio** (*"J5's 10x
+  shared-publish bar is read solo"*). Adding gates because they are slow under load stretches that
+  ruling too.
+- **Breaks (2):** each solo gate runs after the batch, so it lengthens the promotion by its own
+  runtime. That is about 2,200 s for the three, measured solo.
+- **Breaks (3):** solo inside the release's own batch does not exclude peers' sessions (*"Peers'
+  sessions are outside this rule"*), so a loaded machine can still time them out.
+- **Holds where:** it treats contention as contention and adds no number.
+
+**What none of the four settles:**
+- the two unfaithful figures (cl894, f12_rejudge);
+- whether the machine's load since 2026-11-20 (CL-946's trial E, three-wide closes) is the real
+  cause of the load-only group. If it is, every option here treats a symptom.
+- CL-946 owns that question. It is not re-opened here.
