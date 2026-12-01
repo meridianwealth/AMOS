@@ -278,7 +278,28 @@ def closes_of(a, jobs: dict, hist: Sequence = ()) -> Tuple[list, list]:
 
 def hand_busy(a, hist, jobs: dict) -> Optional[str]:
     """None when OPEN hand `a` has a close of its own QUEUED, RUNNING or CLOSED (handed back), else the words
-    saying why it is still the session's work. The one per-hand reading behind `freedom` and `building`."""
+    saying why it is still the session's work. The one per-hand reading behind `freedom` and `building`.
+
+    F265 / CL-1001, R-CL1001-1 option A, R1 (PROVISIONAL, research/R-CL1001-1-stale-close-authority.md): an active
+    close the runner found STALE (its `staled` rows, `Job.stale`) does not hand the work back. Its rows are open,
+    so the close is certain to fail R, and building them is the owner's work: the hand reads busy, so no second
+    hand goes to the owner meanwhile (`freedom`, `assignments.hand`), and an owner who also holds another busy hand
+    shows in `extra_hands`, the case where the stale close is cancelled and its hand released (REOPEN_ROUTE)."""
+    from adaptive_apex.governance import close_queue as CQ
+    mine, _unplaced = closes_of(a, jobs, hist)
+    stale = sorted((j for j in mine if j.state in CQ.ACTIVE and j.stale), key=lambda j: j.submitted or "")
+    if stale:
+        j = stale[-1]
+        named = ", ".join(f"CL-{r}" for r in sorted(set(j.stale), key=_rowkey))
+        return (f" ({REOPENED}: its close {j.id} is {j.state} while {named} "
+                f"{'is' if len(j.stale) == 1 else 'are'} open; the owner builds them and the close keeps its "
+                "place, CL-1001)")
+    return _hand_busy_by_closes(a, hist, jobs)
+
+
+def _hand_busy_by_closes(a, hist, jobs: dict) -> Optional[str]:
+    """`hand_busy` read from the closes' states alone, as before F265's R1: `close_standing` reads this, so a stale
+    close still names its joined rows on the start lines."""
     from adaptive_apex.governance import close_queue as CQ
     mine, unplaced = closes_of(a, jobs, hist)
     if any(j.state in CQ.ACTIVE for j in mine):
@@ -329,9 +350,11 @@ def busy_hands(session: str, state: dict, jobs: dict) -> List[Tuple[str, str]]:
 
 #: F265 / CL-1001: the words a REOPENED cluster's skip and proposal carry, the route that returns it to the pool.
 REOPENED = "REOPENED"
-REOPEN_ROUTE = ("its stale close is skipped by the runner (CL-1001); to hand the open rows, cancel the close "
-                "(tools/close_queue.py cancel) and release the hand (tools/assignments.py release), whose act "
-                "that is waits on R-CL1001-1")
+REOPEN_ROUTE = ("its stale close is skipped by the runner (CL-1001); the owner builds the open rows when free and "
+                "the close keeps its place; if the owner is busy elsewhere, amos-assistant cancels the close "
+                "(tools/close_queue.py cancel, refused while the register's two copies disagree) and releases the "
+                "hand (tools/assignments.py release), and the successor's close keeps the cancelled one's place "
+                "(R-CL1001-1 option A, PROVISIONAL)")
 
 
 def _rowkey(r) -> Tuple[int, str]:
@@ -824,7 +847,7 @@ def close_standing(a, hist, jobs: dict):
     The board's rows carry a date and no time (`closes_of`), so a row added on the submit's own day cannot be
     ordered against the submit: it is returned apart, and the caller says so, never guesses."""
     from adaptive_apex.governance import close_queue as CQ
-    if hand_busy(a, hist, jobs) is not None:
+    if _hand_busy_by_closes(a, hist, jobs) is not None:     # F265 R1: a stale close still names its joined rows
         return None, [], []
     mine, _unplaced = closes_of(a, jobs, hist)
     active = [j for j in mine if j.state in CQ.ACTIVE]

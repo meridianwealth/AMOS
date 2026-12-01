@@ -598,6 +598,8 @@ def cmd_submit(a) -> int:
     ensure_runner(live)
     print(f"QUEUED {row['id']}: {a.cluster} at {(a.at or head)[:10]}. This session may clear its context. "
           "amos-assistant reads the result from `tools/close_queue.py report`.")
+    if row.get("place_of"):                             # F265 / CL-1001 R3
+        print(f"  it keeps the queue place of {row['place_of']}, cancelled while stale (R-CL1001-1 R3, PROVISIONAL)")
     for ln in submit_hand(a.session, owner=cur.session if cur else None, job_id=row["id"], live=live):
         print(ln)
     return 0
@@ -730,14 +732,41 @@ def cmd_wait(a, poll: float = WAIT_POLL_S, max_polls=None, *, still_wanted=None,
         fh.close()
 
 
-def cmd_cancel(a) -> int:
+def _cancel_reading(cluster: str):
+    """F265 / CL-1001 R4: (the cluster's open rows now in BOTH register copies, the lines naming its disputed rows),
+    each None when the register could not be read. IO; read once, under `one_read`, as the dispatcher reads it."""
+    try:
+        from adaptive_apex.governance import dispatcher as D
+        fc = D._tools_module("fold_clusters")
+        with fc.one_read():
+            rows = set(fc.open_rows())
+            copies = D.copies_view(fc)
+        if copies.unread or copies.open_committed is None:
+            return None, None
+        c = next((c for c in fc.CLUSTERS if c.key == cluster), None)
+        if c is None:
+            return None, None
+        return list(fc.open_in(c, rows | set(copies.open_committed))), list(
+            copies.by_cluster(fc.CLUSTERS).get(cluster) or [])
+    except Exception as exc:                            # noqa: BLE001 - unread: a stale cancel is then refused
+        print(f"the register could not be read ({type(exc).__name__}: {exc})")
+        return None, None
+
+
+def cmd_cancel(a, reading=_cancel_reading) -> int:
     path = _live() / CQ.RECORD_REL
     j = CQ.fold(CQ.read(path)).get(a.job)
     if j is None or j.state != CQ.QUEUED:
         print(f"REFUSED: {a.job} is {j.state if j else 'unknown'}; only a QUEUED close can be canceled")
         return 1
-    CQ.write(path, {"event": "canceled", "id": j.id, "by": a.by, "why": a.why, "t": _now()})
-    print(f"CANCELED {j.id}")
+    open_now, disputed = reading(j.cluster)
+    try:
+        row = CQ.cancel(path, job_id=j.id, by=a.by, why=a.why, t=_now(), open_now=open_now, disputed=disputed)
+    except CQ.QueueRefused as e:
+        print(f"REFUSED: {e}")
+        return 1
+    print(f"CANCELED {j.id}" + (f" while stale ({', '.join('CL-' + r for r in row['stale'])}): the cluster's next "
+                                "close keeps its queue place (R-CL1001-1 R3, PROVISIONAL)" if row.get("stale") else ""))
     return 0
 
 

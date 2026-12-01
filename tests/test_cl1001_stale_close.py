@@ -125,6 +125,7 @@ class _Hand:
     handed_on: str = "2026-11-20"
     events: List[dict] = field(default_factory=list)
     closed_on: Optional[str] = None
+    all_rows: List[str] = field(default_factory=list)
 
     @property
     def key(self):
@@ -201,3 +202,116 @@ def test_twin_with_no_open_hand_the_draft_is_the_waves_alone():
     p = D.propose_batch(["F4-D", "F5-E"], [["F5-E"], ["F4-D"]], blocked={}, finished=(), held={},
                         open_of=lambda k: ["1"])
     assert [k for k, _kind, _w in p.available] == ["F5-E", "F4-D"] and p.excluded == []
+
+
+# ------------------------------------------- R-CL1001-1 option A, PROVISIONAL (R1 owner-first, R3 place, R4 dispute)
+
+def _stale_job(cluster="F35-X", state=CQ.QUEUED, stale=("999",)):
+    return {"J0": CQ.Job(id="J0", cluster=cluster, session="A9", at_head="x", submitted="2026-11-21T00:00:00Z",
+                         state=state, hand=f"{cluster}#1", stale=list(stale))}
+
+
+def test_plant_r1_a_hand_whose_queued_close_went_stale_is_still_its_owners_work():
+    a = _Hand("F35-X", "A9")
+    jobs = _stale_job()
+    why = D.hand_busy(a, [a], jobs)
+    assert why is not None and D.REOPENED in why and "CL-999" in why and "J0" in why
+    assert D.freedom("A9", {"F35-X": [a]}, jobs)[0] is False          # no second hand while the rows wait
+    assert D.busy_hands("A9", {"F35-X": [a]}, jobs) == [("F35-X#1", why)]
+
+
+def test_twin_r1_a_queued_close_not_stale_frees_its_owner_as_before():
+    a = _Hand("F35-X", "A9")
+    jobs = _stale_job(stale=())
+    assert D.hand_busy(a, [a], jobs) is None and D.freedom("A9", {"F35-X": [a]}, jobs)[0] is True
+
+
+def test_r1_close_standing_still_names_the_stale_close_for_the_start_lines():
+    a = _Hand("F35-X", "A9")
+    j, _later, _same = D.close_standing(a, [a], _stale_job())
+    assert j is not None and j.id == "J0"
+
+
+def _stale_and_cancel(p, t="2026-11-30T01:00:00Z"):
+    _submit(p, "F1-A", t)
+    _tick(p, lambda c: ["999"] if c == "F1-A" else [])
+    jid = next(iter(CQ.fold(CQ.read(p))))
+    return CQ.cancel(p, job_id=jid, by="amos-assistant", why="stale: CL-999 open", t=T,
+                     open_now=["CL-999"], disputed=[])
+
+
+def test_plant_r3_the_successor_close_keeps_the_canceled_stale_close_place(tmp_path):
+    p = tmp_path / "q.jsonl"
+    row = _stale_and_cancel(p)
+    assert row["event"] == "canceled" and row["stale"] == ["999"]
+    _submit(p, "F2-B", "2026-11-30T02:00:00Z")
+    succ = CQ.submit(p, cluster="F1-A", session="A5", owner="A5", state="OPEN", at_head="def",
+                     t="2026-11-30T09:00:00Z", preflight=())
+    assert succ["place_of"] == row["id"]
+    _left, started = _tick(p, lambda c: [], cap=1)
+    assert started == [succ["id"]]                     # ahead of F2-B, though submitted after it
+
+
+def test_twin_r3_a_close_canceled_while_not_stale_passes_on_no_place(tmp_path):
+    p = tmp_path / "q.jsonl"
+    first = _submit(p, "F1-A", "2026-11-30T01:00:00Z")
+    CQ.cancel(p, job_id=first["id"], by="A2", why="owner withdrew it", t=T, open_now=None, disputed=None)
+    _submit(p, "F2-B", "2026-11-30T02:00:00Z")
+    succ = _submit(p, "F1-A", "2026-11-30T09:00:00Z")
+    assert "place_of" not in succ
+    _left, started = _tick(p, lambda c: [], cap=1)
+    assert started[0].startswith("F2-")
+
+
+def test_r3_a_place_is_passed_on_once_and_only_by_the_clusters_newest_close(tmp_path):
+    p = tmp_path / "q.jsonl"
+    row = _stale_and_cancel(p)
+    succ = _submit(p, "F1-A", "2026-11-30T09:00:00Z")
+    assert succ["place_of"] == row["id"]
+    CQ.write(p, {"event": "canceled", "id": succ["id"], "by": "s", "why": "x", "t": T})
+    again = _submit(p, "F1-A", "2026-11-30T10:00:00Z")
+    assert "place_of" not in again                    # the newest close was not stale; the old place is spent
+
+
+def test_plant_r4_a_stale_close_is_never_canceled_on_a_disputed_or_unread_register(tmp_path):
+    p = tmp_path / "q.jsonl"
+    _submit(p, "F1-A", "2026-11-30T01:00:00Z")
+    _tick(p, lambda c: ["999"])
+    jid = next(iter(CQ.fold(CQ.read(p))))
+    n = len(CQ.read(p))
+    import pytest
+    for open_now, disputed, word in ((["999"], ["CL-999: working FIXED, committed OPEN"], "disagree"),
+                                     (None, None, "could not be read"),
+                                     ([], [], "starts in its turn")):
+        with pytest.raises(CQ.QueueRefused, match=word):
+            CQ.cancel(p, job_id=jid, by="amos-assistant", why="stale", t=T, open_now=open_now, disputed=disputed)
+    assert len(CQ.read(p)) == n                       # a refused cancel writes nothing
+
+
+def test_r4_the_tools_cancel_reads_the_register_and_refuses_a_disputed_stale_close(tmp_path, capsys):
+    import importlib.util
+    import types
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location(
+        "_t1001_cq_cancel", Path(__file__).resolve().parents[1] / "tools" / "close_queue.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod._live = lambda: tmp_path
+    p = tmp_path / CQ.RECORD_REL
+    p.parent.mkdir(parents=True, exist_ok=True)
+    jid = _submit(p, "F1-A", "2026-11-30T01:00:00Z")["id"]
+    a = types.SimpleNamespace(job=jid, by="amos-assistant", why="stale")
+    assert mod.cmd_cancel(a, reading=lambda c: (["5"], ["CL-5: copies differ"])) == 1
+    assert "disagree" in capsys.readouterr().out
+    assert mod.cmd_cancel(a, reading=lambda c: (["5"], [])) == 0
+    assert "keeps its queue place" in capsys.readouterr().out
+
+
+def test_twin_r4_a_close_with_rows_open_in_both_copies_is_canceled_naming_them(tmp_path):
+    p = tmp_path / "q.jsonl"
+    _submit(p, "F1-A", "2026-11-30T01:00:00Z")          # not yet staled by the runner: the cancel's own reading counts
+    jid = next(iter(CQ.fold(CQ.read(p))))
+    row = CQ.cancel(p, job_id=jid, by="amos-assistant", why="stale", t=T, open_now=["CL-7"], disputed=[])
+    assert row["stale"] == ["7"]
+    j = CQ.fold(CQ.read(p))[jid]
+    assert j.state == CQ.CANCELED and j.stale == ["7"]

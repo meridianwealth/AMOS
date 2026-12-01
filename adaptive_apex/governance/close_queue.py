@@ -203,6 +203,9 @@ class Job:
     #: F265 / CL-1001: the cluster's rows the runner last found OPEN while this close waited (its `staled` event),
     #: [] when none or after an `unstaled` event. A close with open rows is certain to fail R, so it is not started.
     stale: List[str] = field(default_factory=list)
+    #: F265 / CL-1001 R3 (R-CL1001-1 option A, PROVISIONAL): the cancelled stale close whose queue place this close
+    #: keeps (`submit`), None when it took its own. `tick` orders by `place_t`.
+    place_of: Optional[str] = None
 
 
 def record_path(root=None) -> Path:
@@ -245,7 +248,8 @@ def fold(rows: Iterable[dict]) -> Dict[str, Job]:
         if ev == "submitted":
             jobs[jid] = Job(id=jid, cluster=r["cluster"], session=r["session"],
                             at_head=r.get("at_head"), submitted=r.get("t", ""), rerun_of=r.get("rerun_of"),
-                            hand=r.get("hand"), explicit_at=bool(r.get("explicit_at")))
+                            hand=r.get("hand"), explicit_at=bool(r.get("explicit_at")),
+                            place_of=r.get("place_of"))
             continue
         j = jobs.get(jid)
         if j is None:
@@ -263,6 +267,8 @@ def fold(rows: Iterable[dict]) -> Dict[str, Job]:
             j.state = QUEUED if j.outcome == DIED and (env or j.attempts - j.env_deaths < MAX_ATTEMPTS) else DONE
         elif ev == "canceled":
             j.state, j.why = CANCELED, r.get("why", "")
+            if r.get("stale"):              # F265 R3: cancelled while stale, so its place passes on (`submit`)
+                j.stale = [str(x) for x in r["stale"]]
         elif ev == "repinned" and r.get("at_head"):
             j.at_head = r["at_head"]        # CL-673, CL-861: a run starts at the tip as of its start
         elif ev == "staled":                # F265 / CL-1001
@@ -314,6 +320,9 @@ def submit(path, *, cluster: str, session: str, owner: Optional[str], state: Opt
             raise QueueRefused(f"{cluster} is already {cur.state} as {cur.id}")
         jid = f"{cluster.split('-')[0]}-{t.replace(':', '').replace('-', '')}-{len(jobs) + 1}"
         row = {"event": "submitted", "id": jid, "cluster": cluster, "session": session, "at_head": at_head, "t": t}
+        kept = kept_place(jobs, cluster)                # F265 / CL-1001 R3
+        if kept:
+            row["place_of"] = kept
         if hand:
             row["hand"] = hand
         if explicit_at:
@@ -321,7 +330,75 @@ def submit(path, *, cluster: str, session: str, owner: Optional[str], state: Opt
         return write(path, row)
 
 
-_VERDICTS: Tuple[Tuple[str, str], ...] = ((r"^CLOSED ", CLOSED), (r"^NOT CLOSED", NOT_CLOSED),
+def kept_place(jobs: Dict[str, Job], cluster: str) -> Optional[str]:
+    """Pure (F265 / CL-1001 R3, R-CL1001-1 option A, PROVISIONAL). The id of the close whose queue place a new
+    submit for `cluster` keeps, or None. Only the cluster's NEWEST close passes a place on, only when it was
+    CANCELED while stale (its rows open, `cancel`), and only once: a cancel for any other reason, or a place
+    already taken, gives none. Why: a stale close is cancelled because its rows joined after it was queued, not
+    because its owner's work was late, so the hand's successor should not wait a fresh queue (step 1 measured a
+    median of 84 h)."""
+    mine = [j for j in jobs.values() if j.cluster == cluster]
+    if not mine:
+        return None
+    newest = max(mine, key=lambda j: j.submitted or "")
+    if newest.state != CANCELED or not newest.stale:
+        return None
+    if any(j.place_of == newest.id for j in jobs.values()):
+        return None
+    return newest.id
+
+
+def place_t(jobs: Dict[str, Job], job: Job) -> str:
+    """The submit time `job` is ordered by: its own, or, along `place_of`, the first close whose place it keeps."""
+    seen, j = {job.id}, job
+    while j.place_of and j.place_of in jobs and j.place_of not in seen:
+        seen.add(j.place_of)
+        j = jobs[j.place_of]
+    return j.submitted or ""
+
+
+def cancel_refusal(job: Optional[Job], open_now: Optional[Sequence[str]],
+                   disputed: Optional[Sequence[str]]) -> Optional[str]:
+    """Pure (F265 / CL-1001 R4, R-CL1001-1 option A, PROVISIONAL). Why `job` may not be cancelled, or None.
+    `open_now` is the cluster's open rows read now in BOTH copies of the register (None: unread); `disputed` the
+    lines naming its rows the two copies disagree on (None: unread). A close is a STALE cancel when the runner
+    staled it or its rows read open now; that cancel is refused on an unread or disputed register (the
+    dispatcher's DISPUTED rule, CL-890: a row that may really be folded is no reason to lose a place), and when its
+    rows have since been folded (it starts in its turn). Any other cancel of a QUEUED close stands, as before."""
+    if job is None or job.state != QUEUED:
+        return f"{job.id if job else 'that close'} is {job.state if job else 'unknown'}; only a QUEUED close can be canceled"
+    if not (job.stale or open_now):
+        return None
+    if open_now is None or disputed is None:
+        return (f"{job.id} is stale ({', '.join('CL-' + r for r in job.stale)}) and the register's two copies could "
+                "not be read: a stale close is never cancelled on one reading (R-CL1001-1 R4)")
+    if disputed:
+        return (f"{job.id}: the register's two copies disagree on its rows ({'; '.join(disputed)}): never cancelled "
+                "while they disagree, settle the copies first (R-CL1001-1 R4, CL-890)")
+    if not open_now:
+        return (f"{job.id}: its rows are folded now, so it is no longer stale and starts in its turn "
+                "(the runner writes `unstaled`)")
+    return None
+
+
+def cancel(path, *, job_id: str, by: str, why: str, t: str, open_now: Optional[Sequence[str]],
+           disputed: Optional[Sequence[str]]) -> dict:
+    """Cancel QUEUED close `job_id`, or refuse (`QueueRefused`, `cancel_refusal`) and write nothing. A stale
+    cancel's row carries the rows read open now (`stale`), which is what lets its successor keep its place."""
+    from adaptive_apex.governance.locked_append import pair_lock
+    with pair_lock(str(path)):
+        job = fold(read(path)).get(job_id)
+        bad = cancel_refusal(job, open_now, disputed)
+        if bad:
+            raise QueueRefused(bad)
+        row = {"event": "canceled", "id": job.id, "by": by, "why": why, "t": t}
+        rows = open_now if open_now else (job.stale if open_now is None else [])
+        if rows:
+            row["stale"] = sorted({str(r).replace("CL-", "") for r in rows}, key=lambda s: (len(s), s))
+        return write(path, row)
+
+
+_VERDICTS: Tuple[Tuple[str, str], ...] =((r"^CLOSED ", CLOSED), (r"^NOT CLOSED", NOT_CLOSED),
                                           (r"^ALREADY ", ALREADY), (r"^REFUSED", REFUSED))
 
 
@@ -398,7 +475,8 @@ def tick(path, *, alive: Callable[[Job], bool], start: Callable[[Job], dict],
     it waits; when its rows are folded an `unstaled` row is written and it starts in its turn, at the tip (CL-673).
     A skipped close keeps no slot, so the closes behind it start. Returned active excludes a close skipped this
     pass, so a runner holding only stale closes stops, and the next command starts it again (the module docstring).
-    Cancelling a stale close is NOT done here: whose act that is waits on the ruling R-CL1001-1. None: no check."""
+    Cancelling a stale close is NOT done here: under R-CL1001-1 option A (PROVISIONAL) it is a named operator's act
+    by `cancel`, refused on a disputed register, and the successor keeps its place (`place_t`). None: no check."""
     jobs = fold(read(path))
     for j in jobs.values():
         if j.state == RUNNING and not alive(j):
@@ -418,7 +496,8 @@ def tick(path, *, alive: Callable[[Job], bool], start: Callable[[Job], dict],
         cap = slots(rows, now())          # F257 / CL-946: trial E, bounded by itself
     running = sum(j.state == RUNNING for j in jobs.values())
     skipped = set()
-    for j in sorted((x for x in jobs.values() if x.state == QUEUED), key=lambda x: x.submitted):
+    for j in sorted((x for x in jobs.values() if x.state == QUEUED),       # F265 R3: a kept place
+                    key=lambda x: (place_t(jobs, x), x.submitted or "")):
         if running >= cap:
             break
         if open_of is not None:                     # F265 / CL-1001

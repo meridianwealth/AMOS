@@ -302,3 +302,74 @@ The build owed under A has three parts:
 * R4's disputed check before any cancel.
 
 Until he rules, the skip stands PROVISIONALLY (967b1dfe), and a cancel or release stays an act done by hand.
+
+## 7. Option A built PROVISIONAL (2026-12-01, A2)
+
+*Dated addition, 2026-12-01.* R-CL1001-1 is still unruled. On Hussain's new standing rule, relayed by amos-assistant
+("a ruling never parks a build; build the recommendation PROVISIONAL"), option A's three owed pieces are built
+PROVISIONAL under F265, on base 37bac51b.
+
+**What was built.**
+* **R1, owner-first.** `dispatcher.hand_busy` reads an OPEN hand whose own active close the runner STALED
+  (`Job.stale`) as still the owner's work, with words naming the close and its rows. `freedom`, `busy_hands`,
+  `assignments.hand`'s one-hand refusal and `extra_hands` all read it. `close_standing` reads the old close-state
+  reading (`_hand_busy_by_closes`), so the start lines still name the joined rows.
+* **R3, the kept place.** `close_queue.kept_place`: a submit for a cluster whose NEWEST close was CANCELED while
+  stale records `place_of`, once. `place_t` follows the chain, and `tick` orders QUEUED closes by it.
+* **R4, no cancel on a disputed register.** `close_queue.cancel` and `cancel_refusal`: a stale cancel (staled by the
+  runner, or with rows open now) is refused when the register's two copies could not be read, when they disagree on
+  the cluster's rows (CL-890's `by_cluster`), or when the rows have since been folded. The cancel row carries
+  `stale`, which is what R3 reads. `tools/close_queue.py cancel` reads both copies once (`_cancel_reading`).
+
+**What the mechanism does that the checks do not require (R3 of CLAUDE.md).** The plants check one stale close.
+The build also covers:
+* a chain of kept places (`place_t`);
+* a cancel the runner never staled, when the cancel's own reading finds the rows open;
+* a place passed on once only;
+* the reworded route (`REOPEN_ROUTE`) that every REOPENED skip and proposal line carries.
+
+**Plants** (`tests/test_cl1001_stale_close.py`, 14 before, 23 after):
+* On HEAD 37bac51b, the 6 plants were RED and the twins GREEN.
+* One twin, `close_standing`, first failed on HEAD on a test stand-in that lacked `all_rows`. The stand-in was
+  fixed, not the code.
+* With the build: 23 passed.
+
+**Measured on the live stores** (`research/measure_cl1001_1_option_a.py`, reads only, 2026-12-01 about 12:00Z):
+* The close queue holds 379 closes, 88 active, and **0 active closes are staled**. So R1 flips no session from
+  free to busy today, and `extra_hands` is unchanged (A5, A8 before and after).
+* **1** close on record was cancelled while stale: F22-20261118T182311Z-262 (A5). amos-assistant cancelled it on
+  2026-12-01 on Hussain's "cancel the stale closes", because CL-1010 joined F22 after the close was queued.
+* Under R3, A5's resubmit of F22 keeps that close's place of 2026-11-18. This is option A's owner-first case, and
+  it is exercised on the record.
+
+**Break-test, the seven items.**
+* **Reused holdout, hindsight labels, small N per cell:** not applicable to a queue policy. The MC world's grades
+  stand as stated in section 6 (all E except the queue wait and the owner-free share).
+* **Uncounted trials:** one pre-registered gate run, nothing re-run.
+* **Cost differences:** none; no money or venue is touched.
+* **A settled ruling it re-opens:**
+  - R1 tightens CL-730 / R-CL667-1 (one hand per session) rather than re-opening it.
+  - R4 reuses CL-890's DISPUTED rule.
+  - Addendum 773's owner-only submit is unchanged: the successor submits its own close.
+  - **Queue order is no longer pure submit order.** No ruling sets that order. It is R3's own content, so it is
+    PROVISIONAL with A.
+* **An existing module it duplicates:** none. The cancel extends `cmd_cancel`. The reading reuses `copies_view`,
+  `open_rows` and `open_in`. No new store is added.
+
+**Breaks found, and kept as stated limits:**
+1. **A kept place has no expiry.** A successor submitted weeks after the cancel still jumps every close queued
+   since. That is R3's intent (the MC's M2), but it is unbounded. Bounding it would be a NEW NUMBER in a decision
+   path, so it is left for the ruling.
+2. **A cancel of a staled close whose rows were folded within the runner's 30-minute window is refused.** The
+   operator waits for `unstaled`. This is a deliberate fail-safe.
+3. **Nothing enforces who cancels.** Option A names amos-assistant as the operator. The tool records `--by` and
+   does not check it, as before: the naming is a standing act of Hussain's, not code.
+4. **`propose_batch` still offers a REOPENED cluster as AVAILABLE.** Under A, it goes to the pool only after the
+   cancel and release. Its words now say so, and the offer itself is unchanged.
+5. **None of this is live until a release is adopted (CL-244).** The runner and the dispatcher run from
+   `releases\current`.
+
+**Agreement:**
+* The code, the vault and the research agree that a stale close is skipped, never started.
+* They disagree only on who ends it, which is the open ruling. The build takes A and marks it PROVISIONAL.
+* If Hussain rules B, C or D, R1 and R3 come out, and R4 stays as the cancel's safety under any option.
