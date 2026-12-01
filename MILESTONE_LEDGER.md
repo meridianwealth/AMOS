@@ -114052,7 +114052,7 @@ run carrying `fresh_collapsed` should FAIL is R-24's reading, and that is Hussai
 here.
 
 LEFTOVERS:
-- whether a fresh_collapsed run should fail — `RULING — R-24's reading is Hussain's, presented by amos-assistant`
+- whether a fresh_collapsed run should fail — ~~RULING — R-24's reading is Hussain's, presented by amos-assistant~~ `LIMIT — recorded not failed, and failing it would amend R-24's reading, a question for Hussain through amos-assistant`
 - a commit-time warning for a fixed seed equal to the writing day — `LIMIT — not built here, a future row if the record shows recurrences`
 - a result read from the record (before) carries no annotation — `LIMIT — the earlier run's result is replayed as recorded`
 
@@ -114063,3 +114063,5 @@ FILES:
 - `tests/test_cl1004_fresh_seed_collision.py` (new);
 - `research/R-CL1004-fresh-seed-collision.md` (new);
 - all at 02b1e619. `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-01 (session A6, the same day, before the close):* the first LEFTOVERS line was tagged `RULING`, but no fault row carries the question. `handoff_check` L reads a RULING tag only where the rulings sitting can see a row, and a ledger sentence alone is not that. The build RECORDS a collapsed fresh leg and fails nothing, which needs no ruling. Whether it should fail is a possible amendment of R-24's reading. It is carried as a LIMIT, and the question goes to amos-assistant to route. The old tag is struck in place.
