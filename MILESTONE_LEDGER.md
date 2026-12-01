@@ -114390,3 +114390,33 @@ FILES. Build e79c909f:
 - `tests/test_cl960_inventory_live_root.py` (new);
 - `research/R-CL953-CL960-release-flow.md` (new);
 - `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1476 — F03 / CL-962 BUILT PROVISIONAL at df2881b3 on R-CL962-1: the FX basket's members are read from the own FX candle and joined on true common days (K3R); addendum 797's reader census admits basket_lane provisionally (session A1, worktree wt-A1, 2026-12-01)
+
+**The hand.** F03-DATA-GATE-GATES-NOTHING, second row. amos-assistant handed it on 2026-12-01 under Hussain's direction that a ruling never parks a build (ledger note 0766b79b, *"they should get built on with provisional rulings using four step methods and then i will be looking at them once done"*). R-CL962-1 is unruled and in his queue. It is none of the three kinds kept for him. The four steps are A2's, READY on `tools/ask_readiness.py` (prereg c67e71f6, gate 48a53573, results 44a82100). The claim was taken with `--provisional`. CL-997, the cluster's other row, is addendum 1471.
+
+**The row (R4, with file and quote).** CL-962: `adaptive_apex/research/basket_lane.py` `align` *"intersects the vendor's date stamps"*. Step 1 measured the vendor's FX files on two clocks: CHFZAR is offset by a day in all 23 of its measured quarters, and weekend bars appear since 2025 (CL-966). Step 4 measured the plain join's correlation bias at 0.17-0.34 against 0.011-0.018 on the own candle.
+
+**The gap, named (R3).** The basket lane had no FX reader on one clock. Its join took whatever stamps the caller handed it, so the first decision caller would inherit mis-paired returns. **What the mechanism does that the check does not require:** it names each store's newest complete day on the object the caller receives (the store has no refresh schedule, CL-967). It refuses a member with no complete candle rather than return an empty basket. And it refuses a vendor-stamped FX mapping at `basket_returns`, so a later caller cannot bypass it.
+
+**The build.** df2881b3, in `adaptive_apex/research/basket_lane.py`:
+- `fx_member_series(basket, cache=None)` reads each FX member through `series/fx_candle.read`, COMPLETE candles only. It joins them with `align` on the days every member has.
+- It returns an `FxSeries`, carrying `newest`, `last_common`, `sources` and `calendar`.
+- `basket_returns` takes an FX basket only as that `FxSeries`. A plain mapping holding a `.FOREX` member is refused. A non-FX basket is unchanged.
+- A2's unlanded patch of 2026-11-20 was read. Its in-place swap inside `basket_returns`, which discarded the calendar record, was not taken. Its `.FOREX` test was.
+
+**THE CENSUS, PASSED PROVISIONALLY.** `tests/test_fx_candle.py::test_nothing_outside_the_build_reads_the_store` pins addendum 797: *"a reader of the own store needs a ruling"*. Its allowed list gains `adaptive_apex/research/basket_lane.py`, with a comment beside the line marking it provisional. That admission is the substance of R-CL962-1. It is made here only under 0766b79b. On a no, the census line and `fx_member_series` come out together.
+
+**Measured on the live store** (read-only, 2026-12-01): 3,538 common days, 2010-01-04 to 2026-10-16, with 0 weekend days. Both stores' newest day is 2026-10-16, six weeks behind the vendor, and that age is named on the record. No decision caller reads `basket_returns` yet.
+
+**Proof.** `tests/test_cl962_fx_basket_calendar.py`: 6 collected. On 38fac5ac the 4 plants are RED and the 2 twins GREEN. With the build, 6 passed. `tests/test_fx_candle.py`: 18 collected before and after. Focused (`tools/suite_time.py focused`): 104 collected, 104 passed. Note `research/R-CL962-basket-calendar.md` section 7.
+
+**Break-test, the seven items.** No holdout, labels, trials or cost: nothing is judged. A settled ruling it touches: addendum 797's census. That is the ruling asked, and it is passed provisionally by name, not silently. No module is duplicated: the clock is `fx_candle`'s and the join is `align`'s.
+
+RULINGS: R-CL962-1 is PROVISIONAL with Hussain. Built as recommended (K3R, with the 797 census line), and sent to amos-assistant with this break-test.
+
+LEFTOVERS:
+- R-CL962-1 is built provisionally and waits on Hussain's confirm — `RULING — R-CL962-1, provisional, the census line and fx_member_series revert together on a no`
+- The own FX candle store has no refresh schedule and ends 2026-10-16, and CL-967 left the schedule to the store's first reader, which basket_lane now is — `LIMIT — named on FxSeries.newest, no decision caller reads it yet`
+
+FILES. Build df2881b3: `adaptive_apex/research/basket_lane.py` (`FX_CALENDAR`, `FxSeries`, `_is_fx`, `fx_member_series`, `basket_returns`), `tests/test_cl962_fx_basket_calendar.py` (new), `tests/test_fx_candle.py` (`test_nothing_outside_the_build_reads_the_store`, its allowed list), `research/R-CL962-basket-calendar.md` (section 7). `MILESTONE_LEDGER.md` (this addendum).
