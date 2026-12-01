@@ -414,7 +414,8 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
          allow_revert: Optional[List[str]] = None,
          estate: bool = True,
          allow_eol_rewrite: Optional[List[str]] = None,
-         allow_control_byte: Optional[List[str]] = None) -> Plan:
+         allow_control_byte: Optional[List[str]] = None,
+         allow_register_schema: Optional[List[str]] = None) -> Plan:
     """Everything decided BEFORE anything is written. `reasons` empty = ok.
 
     F58 / CL-167 (2026-10-12). `untrack`: tracked paths to take OUT of the
@@ -438,10 +439,17 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
     F192 / CL-736 (2026-11-19): a raw control byte this commit ADDS to a text
     path (`control_byte_change`) is refused unless the path is in
     `allow_control_byte`; one HEAD already carries there is named, never
-    refused."""
+    refused.
+
+    F46 / CL-1009 (2026-12-01): a commit of the vault register
+    (`register_schema.REGISTER_PATH`) that adds a breach of the register's
+    declared schema — a row HEAD's text did not break — is refused
+    (`register_schema.regressions`), unless the row id is named in
+    `allow_register_schema`. A breach HEAD already carries is inherited."""
     from adaptive_apex.governance import commit_guard as CG
     from adaptive_apex.governance import live_stores as LS
-    blobs = {FCL.norm_path(k): v for k, v in (blobs or {}).items()}
+    from adaptive_apex.governance import register_schema as RS
+    blobs ={FCL.norm_path(k): v for k, v in (blobs or {}).items()}
     untrack = [FCL.norm_path(u) for u in (untrack or [])]
     allow_eol = {FCL.norm_path(x) for x in (allow_eol_rewrite or [])}
     allow_ctl = {FCL.norm_path(x) for x in (allow_control_byte or [])}
@@ -546,6 +554,11 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
         elif cb is not None and cb.inherited and not cb.added:
             print(f"  {p}: already carries {cb.inherited} raw control byte(s) at "
                   "HEAD; this commit adds none (named, not refused)")
+        # F46 / CL-1009: six register Status cells of 2026-11-29 broke the
+        # register's own schema test and landed through this route unread
+        if p == RS.REGISTER_PATH and not estate:
+            reasons += RS.regressions(head_txt, new_txt,
+                                      allow=allow_register_schema or ())
         if bc.eol_lines and p not in allow_eol:
             reasons.append(
                 f"{p}: re-terminates {bc.eol_lines:,} line(s) whose text it keeps "

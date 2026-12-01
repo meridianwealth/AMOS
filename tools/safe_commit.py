@@ -37,6 +37,11 @@ F21 (2026-10-17; `adaptive_apex/governance/commit_guard.py`, research note
   * a raw control byte (C0 other than TAB, LF and CR, or DEL) that the commit
     ADDS to a text path is refused; `--allow-control-byte PATH` names a
     deliberate one, and the message records it (F192 / CL-736).
+  * a vault commit of the register (`05-build/open-items.md`) that adds a
+    breach of the register's declared schema (a Status word outside the
+    vocabulary, a BUILT row with a long Item or no verifier, a copied
+    verdict, a mis-shaped row) is refused; `--allow-register-schema ROW-ID`
+    names a deliberate one, and the message records it (F46 / CL-1009).
   * `--repo PATH` commits another repository through the same route — the
     vault (CL-241). Claims still come from this estate's claims ledger; the
     live-store classes (this tree's `data/`) do not apply there.
@@ -149,6 +154,10 @@ def main(argv=None, repo: str = None) -> int:
     ap.add_argument("--allow-control-byte", action="append", default=[],
                     help="PATH: a text path this commit deliberately adds a raw "
                          "control byte to (F192 / CL-736; refused otherwise)")
+    ap.add_argument("--allow-register-schema", action="append", default=[],
+                    help="ROW-ID: a vault register row whose breach of the register "
+                         "schema this commit deliberately adds (F46 / CL-1009; "
+                         "refused otherwise)")
     ap.add_argument("--allow-import-break", action="append", default=[],
                     help="PATH: a module this commit knowingly leaves failing to "
                     "import in the landed tree (CL-533); recorded in the message")
@@ -241,7 +250,8 @@ def _land(a, repo: str, estate: bool, message, blobs, ledger, base, in_turn: boo
                     claims_ledger=ledger, untrack=untrack,
                     allow_revert=a.allow_revert, estate=estate,
                     allow_eol_rewrite=a.allow_eol_rewrite,
-                    allow_control_byte=a.allow_control_byte)
+                    allow_control_byte=a.allow_control_byte,
+                    allow_register_schema=a.allow_register_schema)
     except SC.Refused as exc:
         print(f"REFUSED: {exc}")
         return 1
@@ -342,6 +352,10 @@ def _land(a, repo: str, estate: bool, message, blobs, ledger, base, in_turn: boo
     if a.allow_control_byte:
         message = (message.rstrip("\n") + "\n\nAcknowledged control byte(s), named "
                    "with --allow-control-byte: " + ", ".join(a.allow_control_byte) + "\n")
+    if a.allow_register_schema:
+        message = (message.rstrip("\n") + "\n\nAcknowledged register-schema breach(es), "
+                   "named with --allow-register-schema: "
+                   + ", ".join(a.allow_register_schema) + "\n")
     if a.allow_import_break:
         message = (message.rstrip("\n") + "\n\nAcknowledged import break(s), named with "
                    "--allow-import-break: " + ", ".join(a.allow_import_break) + "\n")
