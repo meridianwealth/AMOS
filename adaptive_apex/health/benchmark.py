@@ -2715,6 +2715,8 @@ FAULT_CLASS: Dict[str, str] = {
     # r24_conformance.conforms crashes on a non-dict seeds field instead of
     # naming it
     "CL-1012": "K00:design",
+    # a pre-commit gate passes a citation the suite's own test refuses
+    "CL-1013": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

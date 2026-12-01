@@ -874,7 +874,7 @@ CLUSTERS = (
     Cluster(
         key="F45-CITATION-ARTIFACTS-PATH",
         mechanism="`citation_check.unresolvable_paths` reports a span as naming no file whenever `resolve_code_path` (code roots only) returns None, so a tracked `.py` under `artifacts/` reads as missing",
-        rows=("145", "397", "581"),
+        rows=("145", "397", "581", "1013"),
         founded_on=("145",),
         files=("adaptive_apex/governance/citation_check.py",),
         tier=3,
