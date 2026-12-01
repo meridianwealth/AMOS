@@ -198,10 +198,33 @@ def audit(repo, live, *, run_on: str, anchor: Optional[Tuple[int, str]] = None) 
             else:
                 red = True
                 day = f"RED DAY: the attempt on {str(ev.get('commit'))[:12]} was REFUSED ({newest.get('t')}): {reasons[:200]}"
+    # F119 / CL-953: an attempt KILLED before its verdict is a LOST attempt, never "no attempt": the
+    # chain's LOST rows in the window, and a marker still on disk whose pid is dead (not yet reaped)
+    lost = [dict(r.get("event") or {}, found=r.get("t")) for r in rows if r.get("kind") == P.LOST
+            and window & {str((r.get("event") or {}).get("started_on")), str(r.get("t"))}]
+    stale = P.lost_attempt(live)
+    if stale is not None:
+        lost.append(dict(stale, started_on=stale.get("on"), found=None))
+    lost_text = "; ".join(
+        f"the attempt on {str(x.get('commit'))[:12]} started {x.get('started_on')} was LOST (pid {x.get('pid')}, "
+        f"killed before a verdict; its log last written {x.get('log_last_written') or 'unknown'}: "
+        f"{x.get('log_last_line') or 'no log line'})"
+        + ("" if x.get("found") else " [its marker is still on disk]") for x in lost)
+    if newest is not None:
         if not recent:
             red = True
-            day = (f"RED DAY: no promotion attempt in the {ATTEMPT_WINDOW_DAYS} run days up to {run_on} "
-                   f"(28.E: at least once a day); the newest was {newest.get('t')} — " + day)
+            if lost:
+                day = (f"RED DAY: no promotion VERDICT in the {ATTEMPT_WINDOW_DAYS} run days up to {run_on} "
+                       f"(28.E: at least once a day): {len(lost)} attempt(s) LOST — {lost_text}; "
+                       f"the newest verdict was {newest.get('t')} — " + day)
+            else:
+                day = (f"RED DAY: no promotion attempt in the {ATTEMPT_WINDOW_DAYS} run days up to {run_on} "
+                       f"(28.E: at least once a day); the newest was {newest.get('t')} — " + day)
+        elif lost:
+            notes.append(f"LOST (CL-953): {lost_text}")
+    elif lost:
+        red = True
+        day = f"RED DAY: no promotion verdict yet: {len(lost)} attempt(s) LOST — {lost_text}"
     from adaptive_apex.governance import git_env
     hd = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True,
                         env=git_env.scrubbed()).stdout.strip()
@@ -253,7 +276,7 @@ def reading_for(repo: str, live: Optional[str] = None, *, run_on: str,
     live = live or repo
     note = f"live-ready ref, live/ tags, promotion chain and release stamps of {live}"
     rows, _ = P.read_acts(live)
-    if not rows and not P.live_ready_tip(repo) and not P.tags(repo):
+    if not rows and not P.live_ready_tip(repo) and not P.tags(repo) and P.lost_attempt(live) is None:
         return "SKIPPED", note, "no promotion was ever attempted: the chain is empty and no live-ready ref or tag exists"
     if anchor is None:
         anchor = prior_anchor(health_root or os.path.join(live, "data", "health"), run_on)

@@ -84,6 +84,8 @@ ACTS_REL = os.path.join("data", "governance", "promotion_acts.jsonl")
 CARRIED_REL = "config/promotion_carried.json"
 
 PROMOTE, FAIL, REFUSED = "promotion", "promotion_fail", "promotion_refused"
+#: F119 / CL-953: an attempt killed before its verdict (its marker outlived its pid). Not a verdict.
+LOST = "promotion_lost"
 PASS = "PASS"
 #: `release_gates.reading` statuses a promotion accepts: a PASS, or NONE —
 #: nothing changed that a gate is owed for (docs, config, records only).
@@ -684,6 +686,54 @@ def running_attempt(live) -> Optional[dict]:
     return doc if _pid_alive(int(doc.get("pid") or 0)) else None
 
 
+RUNS_DIR = os.path.join("data", "governance", "promotion_runs")
+
+
+def lost_attempt(live) -> Optional[dict]:
+    """F119 / CL-953: the marker of an attempt that was KILLED, or None. `attempt_lock` removes its
+    marker on every ending a process sees (a pass, a failure, an exception), so a marker whose pid is
+    dead was left by an ending it never saw: a restart, a kill. Read-only. The pid test is the one
+    `running_attempt` uses, with its limit: a reused pid reads as running (LWN 794707)."""
+    p = attempt_path(live)
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(doc, dict) or _pid_alive(int(doc.get("pid") or 0)):
+        return None
+    out = dict(doc)
+    try:
+        out["marker_written"] = _dt_utc(p.stat().st_mtime)
+    except OSError:
+        out["marker_written"] = None
+    log = Path(live) / RUNS_DIR / f"{doc.get('on')}.log"
+    out["log"], out["log_last_written"], out["log_last_line"] = str(log), None, None
+    try:
+        out["log_last_written"] = _dt_utc(log.stat().st_mtime)
+        lines = [x for x in log.read_text(encoding="utf-8", errors="replace").splitlines() if x.strip()]
+        out["log_last_line"] = lines[-1].strip()[:MESSAGE_CHARS] if lines else None
+    except OSError:
+        pass
+    return out
+
+
+def _dt_utc(ts: float) -> str:
+    """A file's own mtime as UTC text: evidence of when the dead attempt last wrote, never a decision."""
+    import datetime as _dt
+    return _dt.datetime.fromtimestamp(ts, _dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def record_lost(live, doc: Mapping, *, on: str, found_by: str) -> dict:
+    """One LOST row on the chain for the killed attempt `doc` (from `lost_attempt`), dated `on`, the
+    day it was found; `started_on` is the day it began. It is never a verdict (THE DAY's attempt
+    kinds stay PROMOTE, FAIL and REFUSED): it says the line went without one, and why."""
+    ev = {"commit": doc.get("commit"), "started_on": doc.get("on"), "pid": doc.get("pid"),
+          "session": doc.get("session"), "found_by": found_by,
+          "marker_written": doc.get("marker_written"), "log": doc.get("log"),
+          "log_last_written": doc.get("log_last_written"), "log_last_line": doc.get("log_last_line")}
+    return append_act(live, kind=LOST, event=ev, on=on)
+
+
 class AttemptRunning(Exception):
     """Another promotion attempt holds the lock; nothing was started."""
 
@@ -706,6 +756,17 @@ class attempt_lock:
                 if cur is not None:
                     raise AttemptRunning(f"attempt on {str(cur.get('commit'))[:12]} by pid {cur.get('pid')} "
                                          f"(session {cur.get('session')}) is running")
+                # F119 / CL-953: a stale marker IS a lost attempt (attempt_lock's own exit removes the
+                # marker on every ending but a kill): record it on the chain BEFORE the marker goes
+                stale = lost_attempt(self.p.parent.parent.parent)
+                if stale is not None:
+                    try:
+                        record_lost(self.p.parent.parent.parent, stale, on=self.doc["on"],
+                                    found_by=self.doc["session"])
+                    except Exception as exc:        # noqa: BLE001 - a broken chain must not wedge the line
+                        import sys
+                        print(f"  CL-953: the lost attempt (pid {stale.get('pid')}) could NOT be recorded: "
+                              f"{type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
                 try:
                     os.remove(str(self.p))                    # stale: its pid is dead
                 except OSError:

@@ -652,10 +652,28 @@ def cmd_inventory(a) -> int:
 def _inventory(a) -> int:
     from adaptive_apex.governance import path_inventory as PI
     hermetic = bool(getattr(a, "hermetic", None))
+    adopted, asked = None, None
     if hermetic:
         rel = _hermetic_release(a.hermetic, dt.date.today())
     else:
         rel = _resolve(a.release)
+        # F119 / CL-960 (ARCH-06 §28.A(iii), F109): only the ADOPTED current release runs against the
+        # live stores. Any other release - a fresh build, a candidate, a NO-GO - runs its one pass on
+        # an estate copy of its OWN stamped commit, never on the live root (r20261119-784e31a wrote a
+        # live bg_events run_start and a live probe_runs row this way, 2026-11-20)
+        cst = LR.stamp(rel) or {}
+        asked = cst.get("release_id") or rel.name
+        current = (LR.release_state(_live()) or {}).get("current")
+        adopted = bool(current) and cst.get("release_id") == current
+        if not adopted:
+            if not cst.get("commit"):
+                raise SystemExit(f"CL-960: {rel} is not the adopted release ({current}) and its stamp names "
+                                 "no commit to run hermetic: refused, nothing ran")
+            print(f"  {cst.get('release_id') or rel.name} is NOT the adopted release (current {current}): "
+                  "its loops never run against the live stores (ARCH-06 §28.A(iii), CL-960); "
+                  f"running HERMETIC on its own commit {str(cst['commit'])[:12]}")
+            hermetic = True
+            rel = _hermetic_release(cst["commit"], dt.date.today())
     st = LR.stamp(rel) or {}
     live = Path(st["live_root"])
     env = {}
@@ -709,12 +727,15 @@ def _inventory(a) -> int:
         results.append(r)
     verdict = PI.condition_holds(results)
     record = {"release_id": st.get("release_id"), "commit": st.get("commit"), "on": today,
-              "budget_seconds": a.budget, "hermetic": hermetic, "release_root": str(rel),
+              "budget_seconds": a.budget, "hermetic": hermetic, "adopted": adopted, "asked_for": asked, "release_root": str(rel),
               "live_root": str(live), "env_carried": sorted(env),
               "condition": verdict, "loops": [r.to_json() for r in results]}
     from adaptive_apex.governance import gate_report
     written = gate_report.write_record(json.dumps(record, indent=1, sort_keys=True), record_path)
-    print(f"CONDITION {'HOLDS' if verdict['holds'] else 'DOES NOT HOLD'}: "
+    # CL-960: the line a reviewer relays says WHERE the loops ran, not only the record's flag
+    where = ("on an estate copy (hermetic)" if hermetic
+             else f"against the LIVE stores (the adopted release {st.get('release_id')})")
+    print(f"CONDITION {'HOLDS' if verdict['holds'] else 'DOES NOT HOLD'} {where}: "
           f"writes into the release {verdict['inside_writes'] or 'none'}; "
           f"git subprocesses {list(verdict['git_subprocesses']) or 'none'}; "
           f"live-direct reads in {list(verdict['live_direct']) or 'none'}; never ran {verdict['never_ran'] or 'none'}")
