@@ -3340,6 +3340,11 @@ CL_DISPOSITION: dict = {
     # F265 (session A2, 2026-12-01, ledger addendum 1485; vault 657ac0c7): CL-1019 the runner's stale test and the
     # dispatcher's REOPENED reading subtract the rows a committed fold note disposes, as check R does. Build d0158250
     "1019": FOLDED_DONE,
+    # F20 (session A8, 2026-12-01, ledger addendum 1487; vault 7fa3282d): CL-993 and CL-1018 the four record-and-diff
+    # health questions raise what joined since the last run, untruncated, and count their backlog (record_diff.py);
+    # K03 seed 1 CAUGHT on the live stores (12c5d7e4). Build eb6ea4bf
+    "993": FOLDED_DONE,
+    "1018": FOLDED_DONE,
 }
 
 

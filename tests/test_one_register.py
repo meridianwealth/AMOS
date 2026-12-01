@@ -1508,8 +1508,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a19505275edc9ab8658d88e6298c351c2aa13c52"~~   # its pin, struck 2026-12-01 by the F239 / CL-998 fold below
 #: ~~UNFOLDED_CL_BASELINE = 123   # 2026-12-01 by the F239 / CL-998 fold (A3, ledger addendum 1470; left since the pin a195052: CL-998; arrived: none) MEASURED with tools/ratchet_pin.py at vault 657ac0c~~   # struck 2026-12-01 by the F265 / CL-1001 + CL-1019 fold below
 #: ~~UNFOLDED_CL_VAULT = "657ac0c7f1addef9e3166bab0621b6dc123768dc"~~   # its pin, struck 2026-12-01 by the F265 fold below
-UNFOLDED_CL_BASELINE = 121   # 2026-12-01 by the F265 / CL-1001 + CL-1019 fold (A2, ledger addenda 1483 and 1485; left since the pin 657ac0c: CL-1001, CL-1019; arrived: none) MEASURED with tools/ratchet_pin.py at vault 657ac0c
-UNFOLDED_CL_VAULT = "657ac0c7f1addef9e3166bab0621b6dc123768dc"
+#: ~~UNFOLDED_CL_BASELINE = 121   # 2026-12-01 by the F265 / CL-1001 + CL-1019 fold (A2, ledger addenda 1483 and 1485; left since the pin 657ac0c: CL-1001, CL-1019; arrived: none) MEASURED with tools/ratchet_pin.py at vault 657ac0c~~   # struck 2026-12-01 by the F20 / CL-993 + CL-1018 fold below
+#: ~~UNFOLDED_CL_VAULT = "657ac0c7f1addef9e3166bab0621b6dc123768dc"~~   # its pin, struck 2026-12-01 by the F20 fold below
+UNFOLDED_CL_BASELINE = 120   # 2026-12-01 by the F20 / CL-993 + CL-1018 fold (A8, ledger addendum 1487; left since the pin 657ac0c: CL-993, CL-1018; arrived: CL-1020) MEASURED with tools/ratchet_pin.py at vault 7fa3282
+UNFOLDED_CL_VAULT = "7fa3282dbd792647709ad8acb1b24fd06e37607b"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2921,6 +2923,8 @@ FOLDED_CL_IDS = frozenset({
     "998",    # FOLDED_DONE - the loop no-op gate's world holds its own credential (F239, 5a72378c, addendum 1470)
     "1001",   # FOLDED_DONE - a stale queued close is skipped; option A built PROVISIONAL (F265, 967b1dfe + 977f0182, addenda 1455, 1483)
     "1019",   # FOLDED_DONE - the stale test and REOPENED reading read fold-noted rows as check R does (F265, d0158250, addendum 1485)
+    "993",    # FOLDED_DONE - HC.reach raises what joined since the last run, backlog counted; K03 CAUGHT live (F20, eb6ea4bf, addendum 1487)
+    "1018",   # FOLDED_DONE - field_reach, blank_fields, structure on the same two tiers (F20, eb6ea4bf, addendum 1487)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
