@@ -114144,3 +114144,38 @@ LEFTOVERS:
 - L44 has no open carrier after CL-788 folds, and the close's check R holds until it is routed — `LIMIT — its routing is relayed by amos-assistant`
 
 FILES. Build f8518195: `adaptive_apex/governance/register_schema.py` (`order_drift`, `OrderUnderivable`, `regressions`, `CHECKS`, docstring), `tests/test_cl1014_register_order_on_route.py` (new), `research/R-CL1009-register-schema-route.md` (section 11). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1470 — F239 / CL-998 BUILT at 5a72378c: the loop no-op gate's world holds its own credential, so a cache miss is named at the socket in every environment and a drive never reads the caller's `.env` (session A3, worktree wt-A3, 2026-12-01)
+
+**The row.** CL-998 (K00:design, F239, logged by A6 under addendum 1449): `tests/test_cl894_noop_gate_data_layer.py::test_plant_a_series_the_world_lacks_is_a_named_network_leak` fails in the promotion's sealed hermetic lane every night since seq 15 (*"AssertionError: a vendor reach must be on the record assert []"*, quoted from the row's Evidence cell), and passes in a worktree.
+
+**Route (R4 step 3).** `adaptive_apex/data_vendors/market_data.py` `_api_key` reads the environment, then `.env` through `secret_env`, else *"raise MarketDataMisuse("EODHD_API_KEY not found")"*. `adaptive_apex/governance/sealed_suite.py` line 25: the export *"never carries"* a `.env`. In the export the miss raised before any socket, so the tripwire had nothing to name. Reproduced in wt-A3 with no reachable credential: the same assertion, 1 failed and 7 passed.
+
+**The gap is wider than the test (R3).** Measured with an audit hook during one unplanted drive in wt-A3: the drive opened the LIVE tree's `.env`, and `estate_reads` was empty, because the trace's roots are `data/`, `config/` and `artifacts/`. So the world took the caller's credential: a secret read unrecorded in a tree, and no named reach in the export, where the release gate runs. The CL-894 comment in `drive` (*"A series the world lacks falls through to the vendor, which the tripwire refuses and names"*) held only where a key existed.
+
+**What was built (5a72378c).** In `scripts/mc_loop_stage_noop.py`:
+- `drive` plants `WORLD_CREDENTIALS` (`EODHD_API_KEY`, a marker string and never a key) in the environment, which wins over the file by `secret_env`'s clause 1;
+- it re-points `secret_env.env_file_path` at the world's root, which has no `.env`, so any other key is absent there rather than the caller's;
+- it restores both in its `finally`;
+- `_estate_hook` now records an open of a credential file (`_CREDENTIAL_FILES`: the live tree's `.env` and this checkout's) as an estate read, RED under I5 like any untracked live read.
+
+What the mechanism does that the check does not require: every stage's vendor path is now the same in every environment, not only the plant's stand-in, and a module that bypasses `secret_env` to read `.env` is named.
+
+**Proof.**
+- `tests/test_cl894_noop_gate_data_layer.py`: 8 collected before, 14 after.
+- Four plants were RED on 2b448ebc, each for the fault's own reason: no named reach; the caller's key; `MarketDataMisuse`; the live `.env` open missing from `estate_reads`. The twin was GREEN.
+- 14 passed with a caller credential, and 14 passed with none.
+- The gate on the real loop, fixed seed: *"I5 HERMETIC: HOLDS — no write outside the world, no unmediated child, no untracked estate read, no reach for the network"*, HEAD vs working tree IDENTICAL on 228 calls and 62 ledgers.
+- Fresh seed 904952211: I5 HOLDS, IDENTICAL on 226 calls and 58 ledgers.
+- Focused (`tools/suite_time.py focused --run`, 6 files): 55 collected, 55 passed.
+- `scripts/fix_blast.py` was not run: the change touches the gate and its test, no code the loop runs.
+
+The note is `research/R-CL998-noop-gate-credential.md`.
+
+RULINGS: none yet. CL-998 needs none (eng: no money, order, universe, compliance, amendment or new number in a decision path). It extends R-CL894-1's option P (the world is the fixture), which is still PROVISIONAL at addendum 1391; it stands under every option there.
+
+LEFTOVERS:
+- a key the loop reads from the environment alone (`connectors/kraken_adapter.py` `KRAKEN_API_KEY`) is still the caller's inside a drive, though the tripwire refuses any socket it would open — `LIMIT — only the data layer's key and the secret_env file route are the world's`
+- the sealed hermetic lane was not re-run from this build, and a run of `tools/sealed_suite.py` was cut by a shell timeout before it wrote a record, and is not cited — `LIMIT — the nightly promotion's sealed lane is the proof, read it on the first promotion after master reaches 5a72378c`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). At 5a72378c: `scripts/mc_loop_stage_noop.py` (`WORLD_CREDENTIALS`, `_credential_files`, `_CREDENTIAL_FILES`, `_estate_hook`, `drive`), `tests/test_cl894_noop_gate_data_layer.py` (six new tests), `research/R-CL998-noop-gate-credential.md` (new).
