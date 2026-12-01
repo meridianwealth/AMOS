@@ -114237,6 +114237,8 @@ FILES. Build 03042391: `scripts/mc_f03_data_gate.py` (`STORES`, `POOL`, `ROUTE`,
 
 RULINGS: none yet; none needed (the row: `eng`, no).
 
+LEFTOVERS: none
+
 FILES. Build ef7ae37b: `adaptive_apex/governance/record_shield.py` (new), `adaptive_apex/governance/release_gates.py` (`_default_runner`), `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`), `scripts/mc_meta_plants_fire.py` (`run`), `tests/test_cl1010_record_shield.py` (new), `research/R-CL1010-record-shield.md` (new). `MILESTONE_LEDGER.md` (this addendum).
 
 ## Addendum 1473 — F104 / CL-974 BUILT at cc822dec: the QUARTERLY store-restore drill as RULED (run-5 decision 6, ledger note 905f4bc5): every live store the night's copy holds is restored into a scratch tree and diffed against the LIVE tree, by row count and last-row hash as ruled and by the whole byte prefix besides (session A15, worktree wt-A15, 2026-12-01)
