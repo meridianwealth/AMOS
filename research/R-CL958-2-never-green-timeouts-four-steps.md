@@ -11,7 +11,7 @@ Session A6, F74-STANDING-REDS-UNOWNED / CL-958, 2026-12-01.
   - A dated note under 984 raised the budgeted cap to 4.
   - Whether a gate's red is a budget or an owner's defect is not a call a session makes alone (S10).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -230,3 +230,107 @@ their stores:
   run in the "exclusive" mode, ensuring that no other tests are running at the same time."*
 - **No source compares a larger budget, isolation and load reduction head to head.** That is grade
   E, and step 4 is owed it.
+
+## 3. Step 3 — the options refined from the sources, each broken again on our stores, and the recommendation
+
+### 3.1 A measurement that breaks the "load only" reading (derived from data)
+
+**What was measured.** How much slower a gate runs in the release than alone, from:
+- `release_gates.GATE_BUDGETS_S`: 26 budgeted gates, each with a recorded solo runtime (*"measured
+  ... s"*);
+- their `source == "release_gate"` rows in `gate_verdicts.jsonl`.
+
+The ratio is release seconds over solo seconds. A TIMEOUT counts as a ratio above 3.
+
+| Period | Runs | Ratio median | Ratio p90 | Timed out, even at three times solo |
+|---|---|---|---|---|
+| through 2026-11-19 | 209 | 1.00 | 1.73 | 11 of 209 |
+| from 2026-11-20 | 160 | 1.27 | 2.69 | 32 of 160 (20%) |
+
+**Applied to the load-only group** (finishes alone under 900 s), the share of release runs expected to
+finish inside the default 900 s from 2026-11-20:
+- cl245: 0.29
+- f12_station_four_step: 0.28
+- f12_station_refined: 0.29
+- f12_station_rejudge: 0.58
+
+**Observed:** 0 of 14, 15, 14 and 14 release runs finished, so 0 of 57 in all.
+
+**The odds of that under this distribution:**
+- 0.71^14 ≈ 0.008 for each of the first three;
+- 0.42^14 ≈ 5 × 10^-6 for rejudge.
+
+**So the budgeted pool's slowdown does not explain these four.** Either:
+- the unbudgeted pool, which runs `WORKERS` wide beside the budgeted cap of 4, is far more loaded
+  than the budgeted gates' own runs show; or
+- the release lane differs from wt-A6 in a way that slows these gates, for example store size,
+  the junctioned `data/` or the export.
+
+The solo figure measured in a worktree **does not transfer** to the release lane for them.
+
+**This is also a finding about the 984 rule.** 20% of budgeted runs time out at three times solo
+since 2026-11-20. The rule's own LEFTOVERS line reads *"the first TIMEOUT under a three-times
+budget re-opens this"*. That has happened 32 times. Re-opening it is CL-423's route, not this note's,
+and it is carried as a LEFTOVER.
+
+### 3.2 The options, refined and broken again
+
+**(a) Status quo.** Broken in step 1, and unchanged.
+
+**(b) The 984 rule for every gate.**
+- Broken in step 1.
+- Now also broken by 3.1: for the load-only group, a budget built from a non-transferring solo
+  figure is a number with no basis.
+
+**(c) By group.** Restated with 3.1:
+- **cl490 and cl880:** owners, no budget.
+  - cl490's red is owned by OPEN CL-588: *"`scripts/mc_cl490_whole_window.py` reads RED or GREEN
+    by the day's fresh seed"*.
+  - cl880 is A9's step-4 gate, with R-CL880-1 in round 3 under F230 (OPEN). Its red is a
+    pre-registered result in progress, which is Q1's class (R-CL958-1), not a budget question.
+- **cl616 and cl894:** they OUTRUN 900 s solo (6,971 and 6,145 s), which is exactly the scope of
+  950 and 984 (*"gates that outrun the 900 s budget"*). Their budgets by the ruled rule are 20,912
+  and 18,436 s.
+  - **Broken where:** a 5 to 6 hour budgeted slot, with 2 per run and 4 across sessions. On 3.1,
+    20% of three-times budgets still time out.
+- **meta_plants_fire:** no finite solo time, and it rewrites live artifacts (CL-1010). It goes to
+  its owner: A5 holds CL-1010.
+  - A gate that runs every gate is selected by every changed module, so it can never fit a budget.
+    Whether it belongs in the release lane at all is its owner's question.
+- **The load-only four:** no budget, until 3.1's mismatch is explained.
+
+**(d) The load-only group to SOLO_GATES.**
+- Broken in step 1, since the ruling's scope is a timing-ratio gate.
+- Now broken again: SOLO_GATES removes only the release's own batch. If 3.1's cause is the lane
+  itself, solo does not fix it.
+
+**(e) New, from 3.1: measure the load-only four IN the release lane before any budget.** The
+measurement is the release's own record:
+- the four's per-run start times against the concurrent gates;
+- or one promotion run with them selected solo.
+- **Breaks:** a promotion run is the line's act, not a session's. The first form needs no run.
+- **Holds where:** it is the only option that answers 3.1 rather than guessing past it.
+
+### 3.3 The recommendation
+
+**By gate:**
+
+| Gate(s) | Recommendation |
+|---|---|
+| cl490, cl880 | Route to their owners (CL-588 OPEN; A9's R-CL880-1 under F230). No budget. |
+| meta_plants_fire | Route to CL-1010's holder (A5). Its place in the release lane is that owner's question. No budget. |
+| cl616, cl894 | Budget by the ruled 984 rule (three times solo: 20,912 and 18,436 s). They are inside the ruling's scope. **This is the ruling asked of Hussain**, because the slots are 5 to 6 hours. |
+| the load-only four (cl245, f12_station_four_step, _refined, _rejudge) | No budget. Step 4 tests whether 3.1's mismatch is the unbudgeted pool's load or something in the lane, using the record alone. |
+
+**LEFTOVER:** 984's own re-open condition has fired 32 times since 2026-11-20. That goes to
+CL-423's route via amos-assistant.
+
+**What step 4 decides.** It is a replay on `gate_verdicts.jsonl`, with no new gate runs. Take every
+unbudgeted gate with at least 5 finished release runs through 2026-11-19:
+- each gate's own pre-11-20 median release runtime is its baseline;
+- the post-11-20 ratio over that baseline is the unbudgeted pool's slowdown;
+- that slowdown is applied to the four's solo figures.
+
+The four go to **CL-946's contention row** if their 0 of 57 is probable under that pool's slowdown,
+at a pre-registered bar. If it is improbable, they go to their **owners**, because something
+specific to them differs in the lane.
