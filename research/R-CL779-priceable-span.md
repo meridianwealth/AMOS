@@ -134,3 +134,57 @@ itself would be a HALT-class proposal, not a build.
 
 **Step-1 reading:** O1, O2, O3 and O4 break on our stores. O5 survives and closes G39's first Done clause
 without a new number. O6 is open on step 2.
+
+## 2. Step 2 — graded sources, quoted from full text, at each break
+
+**Four-step: step 2 of 4** (this section; the header line above stays as written at step 1).
+
+The question asked of the literature: *when judging whether a strategy will pay going forward, should a
+backtest charge each past bar the cost of its own era, or the cost the account will pay now, and what is the
+risk of each?* A research-leg agent searched on 2026-12-02 (sources below); it could fetch no new full text
+(SSRN, Wiley and the Wayback Machine refused; no PDF reader). **Every quote used to decide is therefore one
+already read in full text and page-cited in this tree's `research/F10-literature-leg.md`** (F10 / CL-06,
+2026-10-12), re-checked here against that file. The new finds are abstract or second-hand and are listed
+NOT USED, as context only.
+
+| Grade | Source | Quote (verbatim, from full text) | Bears on |
+|---|---|---|---|
+| A | Patton, A.J. & Weller, B.M. (2020), *JFE* 137(2):515-549, Duke WP p.31 (via `F10-literature-leg.md`) | "...suggesting that the firm examined in Frazzini, Israel, and Moskowitz (2015) is exceptional ... the longstanding disagreement on the profitability of momentum strategies likely arises in part because market-wide and single-firm analyses ... focus on different sets of institutions with different factor implementation technologies." | **Whose cost.** The cost that decides is the one facing the trader who will trade. For a forward decision that is this account's, which is the registry's figure on the decision day: O1's published historical fee is another trader's. |
+| A | Chen, A.Y. & Velikov, M. (2023), *JFQA* 58(3), printed p.28 (via `F10-literature-leg.md`) | "FIM's conclusions, however, come from examining long historical samples going back to 1926, and mean net returns are highly sensitive to the sample period. Indeed, FIM's results for the 1998-2013 sample show more of a mixed result." | **The era risk.** A net result over a long sample can be carried by its early part. Applying today's cost to all bars does not remove that: it is a statement about gross edge across eras, which the cost leg cannot settle. |
+| A | Chen & Velikov (2023), printed p.5 (via `F10-literature-leg.md`) | "Spreads are a lower bound trading cost because they correspond to the smallest market orders, but one might argue that even lower costs can be obtained with the strategic use of limit orders." | The cost a small taker pays is at least the spread; a backward fee page alone (O1) is a floor of a floor. |
+| A | Hasbrouck, J. (2009), *JF* 64(3), p.1457 (via `F10-literature-leg.md`) | "The second important feature is that cross-sectional variation is larger than the aggregate time-series variation." | **Against O4 and O6's need.** For US equities the cost difference across instruments exceeds the difference across years; the estate already prices per instrument (`cell_cost`), which is where the larger error lives. |
+| A | Abdi, F. & Ranaldo, A. (2017), *RFS* 30(12), St. Gallen WP p.5 (via `F10-literature-leg.md`) | "...the high-low estimator proposed by Corwin and Schultz (2012) further underestimates effective costs when the daily number of trades are lower, that is, when stocks (and markets) are less liquid." | **O4 broken twice.** Daily-bar estimators are biased low exactly in the illiquid early eras whose cost O4 would need; our own readings (1.3) track volatility instead. |
+| B | Frazzini, A., Israel, R. & Moskowitz, T.J. (2018), "Trading Costs", AQR WP, SSRN 3229719; **AQR sells factor and style funds whose viability is the paper's conclusion** (via `F10-literature-leg.md`) | "We find actual trading costs to be an order of magnitude smaller than previous studies suggest" | **The source that argues the other way**: estimated historical costs overstate what a skilled trader pays, so era costs charged from estimators would be too dear. Scope: a large limit-order institution; Patton & Weller (A) find that firm exceptional. Shapes, does not decide. |
+
+**Found on 2026-12-02 and NOT USED** (abstract-only or second-hand; context, never a basis):
+- Jones, C.M. (2002), "A Century of Stock Market Liquidity and Trading Costs": abstract-only via a third-party page, figure second-hand (CXO, a subscription site). NOT USED. It would say US equity costs fell over the century; nothing below rests on it.
+- McLean, R.D. & Pontiff, J. (2016), *JF* 71(1): read only through the CFA Institute digest. NOT USED. Its claim, that an edge can persist where frictions block arbitrage, is the mechanism behind the era risk.
+- Chordia, Subrahmanyam & Tong (2014), *J. Acct. Econ.* 58(1): abstract-only. NOT USED. Anomaly returns *"approximately halved after decimalization"* per its abstract.
+- Auer & Rottmann (2019), *J. Econ. & Business* 103: abstract-only, the replication that argues against Chordia et al. outside the US. NOT USED.
+- Ardia, Guidotti & Kroencke (2024), *JFE* 161 (EDGE): abstract-only in this run. NOT USED here (the estimator itself is in `spread_estimate.py` and was used in 1.3 as code, not as a claim).
+- Galati (2024), *JBF* 165 (Binance zero-fee pilot): search snippet only. NOT USED. It would say a fee cut can widen the spread, so a fee page alone does not give an era's cost.
+- Kraken's historical fee schedule: not reachable (current page carries no dated history; archive refused). NOT USED. Our own registry is the only dated Kraken record, and it shows the fee RISING 40 to 80 bps a side in 2026, so for crypto "today's cost" is not the generous choice by construction.
+
+### 2.1 What the sources change against step 1
+
+1. **O1 is broken by the literature as well as the stores**: the cost that governs a forward decision is the
+   trader's own (Patton & Weller, A). A published historical page is neither this account's past (it had
+   none) nor its future.
+2. **The decision-date convention (creation's) is the right cost for the forward question, and it is not a
+   full answer.** Chen & Velikov (A) show the residual: net results over long samples are sample-period
+   sensitive. That risk is in the *gross* edge's stability across eras, not in which cost figure is charged,
+   so it belongs to the estate's existing era/holdout machinery (`forward_edge_check`, walk-forward with
+   holdout, `regime_conditional`), not to the cost registry.
+3. **O4 and O6 have no A-graded input.** No full-text source available here gives an era cost figure for
+   this account's instruments, and the only quantitative era sources found (Jones, Chordia et al.) are
+   abstract-only. O6's multiple would be a new number with no A basis: dropped for now, reopened only if an
+   A source is read in full.
+4. **The bar-date convention (price_window's) answers "what did it cost then"**, the question CL-222 ruled
+   for library backtests. It stands (R2). What both owners lack is the sentence saying which question was
+   answered, over how much of the span.
+
+**Agreement:** the stores (1.3) and the full-text sources agree that historical cost cannot be measured
+honestly from our bars and that the deciding cost is the account's own; they DISAGREE with nothing in the
+code's creation convention, and they expose one gap the code does not close: no judged row states its priced
+span or the convention its cost was charged under. The legs disagree only on the era risk, which the
+sources raise and the cost leg cannot answer.
