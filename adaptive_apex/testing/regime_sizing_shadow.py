@@ -219,8 +219,31 @@ def measure(root: str, on: str, *, series_for=None, cost_for=None, write: bool =
     late = lateness_summary(_rows(store) if write else new_rows, summary["episodes"])
     summary["book"] = late["book"]
     summary["rebound"] = late["rebound"]
-    summary["reask_due"] = summary["episode_count"] >= 2
+    # ~~summary["reask_due"] = summary["episode_count"] >= 2~~ (2026-12-02, F11 / CL-04, A1:
+    # it counted episodes from BEFORE the ruling too, and once a re-ask was answered it would
+    # stay due for ever. It now counts from the ruling: `reask_state`.)
+    due, since = reask_state(summary["episodes"])
+    summary["reask_ruling"] = REASK_RULING
+    summary["reask_since"] = since
+    summary["reask_episodes"] = [list(e) for e in due]
+    summary["reask_due"] = len(due) >= REASK_EPISODES
     return summary
+
+
+#: F11 / CL-04 (2026-12-02, session A1). The ruling whose re-ask this record counts toward, and
+#: the date it was given or last re-ruled. R1, basis: PRIMARY SOURCE CITED. R-CL04-1, Hussain,
+#: 2026-11-16, ledger note under addendum 1222: "re-asked after 2 dislocation episodes". The 2 is
+#: his number. The date is moved ONLY by a later ruling of R-CL04-1, cited beside it, so an
+#: answered re-ask stops being due.
+REASK_RULING = "R-CL04-1"
+REASK_SINCE = "2026-11-16"
+REASK_EPISODES = 2
+
+
+def reask_state(episodes, *, since: str = REASK_SINCE):
+    """The DISLOCATION episodes that BEGAN after the ruling, and the ruling date. The re-ask is
+    due when there are `REASK_EPISODES` of them. `rules.reask_due` raises it."""
+    return [tuple(e) for e in episodes if str(e[0]) > since], since
 
 
 def _series_for(root: str, instrument: str):

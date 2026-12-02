@@ -632,6 +632,44 @@ def stale_traded_series(root: str, *, day: str) -> Tuple[List[Candidate], List[s
     return out, []
 
 
+def reask_due(root: str) -> Tuple[List[Candidate], List[str]]:
+    """F11 / CL-04 (2026-12-02, session A1): a ruled re-ask whose trigger has fired.
+
+    R-CL04-1 (option A) set its own re-ask: *"re-asked after 2 dislocation episodes"*.
+    `regime_sizing_shadow.measure` counts them from the ruling date on every tester cycle and
+    writes `reask_due` on the tester row. Until this rule, nothing read that flag: it read True
+    on 2026-12-02 and nobody had been told. This rule raises one candidate per due re-ask from
+    the NEWEST tester row. Its key carries the ruling and the newest episode, so a new episode
+    is a new alert and one condition is never two."""
+    p = os.path.join(root, "data", "tester", "loop_progress.jsonl")
+    if not os.path.exists(p):
+        return [], [f"tester progress absent: {p}"]
+    last = None
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        for l in fh:
+            if '"regime_sizing_shadow"' in l:
+                last = l
+    if last is None:
+        return [], ["no tester row carries regime_sizing_shadow"]
+    try:
+        s = json.loads(last).get("regime_sizing_shadow") or {}
+    except ValueError:
+        return [], ["the newest regime_sizing_shadow row is torn"]
+    if not (isinstance(s, dict) and s.get("reask_due") is True):
+        return [], []
+    ruling = str(s.get("reask_ruling") or "R-CL04-1")
+    eps = s.get("reask_episodes") or s.get("episodes") or []
+    newest = str(eps[-1][-1]) if eps and eps[-1] else "?"
+    shown = ", ".join(f"{e[0]} to {e[-1]}" for e in eps if e)
+    return [Candidate(P2, f"reask:{ruling}:{newest}", ruling, "RE-ASK DUE",
+                      (f"{ruling}'s own trigger has fired: {len(eps)} DISLOCATION episode(s) "
+                       f"since {s.get('reask_since') or 'the ruling'} ({shown})",
+                       "the ruling said to re-ask; the shadow record "
+                       "(data/tester/regime_sizing_shadow.jsonl) is the evidence",
+                       "the tester row's regime_sizing_shadow block"),
+                      "data/tester/loop_progress.jsonl", 50)], []
+
+
 def ruling_raised(root: str) -> Tuple[List[Candidate], List[str]]:
     """The NEWEST addendum's RULINGS line, when it does not say none / resolved."""
     try:
@@ -1113,7 +1151,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  input_tasks(root), t2_verdicts(root),
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),
                  cost_fidelity(root),
-                 stale_traded_series(root, day=day), ruling_raised(root),
+                 stale_traded_series(root, day=day), ruling_raised(root), reask_due(root),
                  executor_faults(root, now=now), register_shape(root, daemon_alive=daemon_alive), shared_file_loss(root),
                  assignment_conditions(root), receipt_chain(root),
                  convention_proposals(root), close_results(root, now=now), clear_rule(root, now=now),

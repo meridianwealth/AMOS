@@ -506,3 +506,60 @@ No source is added and none is regraded.
 |---|---|
 | A | Daniel & Moskowitz 2016, JFE (PRIMARY) (line 218) |
 | A | Barroso & Santa-Clara 2015, JFE (SECONDARY, unverified numbers) (line 219) |
+
+## 14. The live trigger FIRED, and nothing read it (2026-12-02, session A1, F11 handed from batch B-2026-12-02)
+
+**Route (R4), the claim with its file and quote.** `adaptive_apex/testing/regime_sizing_shadow.py`
+`measure`: *"summary["reask_due"] = summary["episode_count"] >= 2"*. Step 5, the store that
+records what happened: the newest `data/tester/loop_progress.jsonl` row on the live tree
+(cycle of 2026-12-02) reads `episode_count: 2, reask_due: True`, with episodes
+`2026-11-20 to 2026-11-23` and `2026-11-25 to 2026-11-25`. Step 4, who consumes the value: grep of
+`reask_due` in `adaptive_apex/`, `scripts/` and `tools/` finds only its writer. No rule, tester
+station, emitter or ask reads it. **The ruling's second trigger fired a week ago and reached
+nobody.**
+
+**Differential.** (G1) The gap is only a missing reader. (G2) The trigger itself is wrong. G2
+holds in part: it counted every episode ever recorded, those before the ruling of 2026-11-16
+included, so an answered re-ask could never stop being due. Both the reader and the count are
+missing. The two live episodes both began after 2026-11-16, so the count's defect did not change
+today's answer.
+
+**Gap (R3).** Missing: a reader that raises a ruled re-ask when its trigger fires, and a trigger
+counted from the ruling. Today, in their absence, the shadow computes the flag every cycle and
+nobody is told. The mechanism does what no check requires: an answered re-ask goes quiet, because
+`REASK_SINCE` moves with the re-ruling, and a new episode is a new alert.
+
+**Classification.** Not money, an order, the universe or compliance. An alert to the existing
+ruling channel (`adaptive_apex/alerts/rules.py`, P2) is a health upgrade (Hussain, 2026-10-05: those
+need no ruling). The 2 is HIS number, cited. `REASK_SINCE` is the ruling's own date. No new
+number enters a decision path.
+
+**Built.** `regime_sizing_shadow.reask_state` with `REASK_RULING`, `REASK_SINCE = "2026-11-16"`
+and `REASK_EPISODES = 2`; the summary carries `reask_ruling`, `reask_since` and
+`reask_episodes`. `rules.reask_due` reads the newest tester row and is carried in `evaluate`.
+Plants `tests/test_cl04_reask_due.py`: 4, all RED on b18de256, all 4 pass. On the live tree the
+rule raises `reask:R-CL04-1:2026-11-25`.
+
+**The forward evidence for the re-ask (measured on the live store, 2026-12-02 cycle, 47
+strategies, none without a series; grade D, our own measurement).**
+- Equal-weight book over the shadow record, as (cumulative return, max drawdown):
+  - paper: −9.71 %, −13.81 %;
+  - c1: −10.12 %, −12.71 %;
+  - inverse vol: −8.72 %, −11.18 %.
+- c1 minus paper over the bars after each episode: −0.69 pts (9 bars) and −0.83 pts (7 bars).
+  That is E3's finding forward: the crisis tier pays for the rebound.
+- Inverse vol shows less loss and less drawdown forward, which E4 did not find on history. It is
+  NOT read as evidence. The book fell, and on a falling book any de-risking shows less loss.
+  E4's own criterion is the comparison against the exposure-matched constant, and the shadow
+  record does not compute that forward. Two episodes is small N.
+
+**Recommendation for the re-ask (R-CL04-1, re-asked): A stands, provisionally.** The multipliers
+stay at 1.0. Re-arm the same trigger from the re-ruling date by moving `REASK_SINCE` there, with
+the ruling cited. A stands as already ruled, so nothing is built on it. Break-test of
+recommending A:
+- reused holdout: none, the shadow is forward;
+- small N: yes, 2 episodes, which is why the recommendation is to wait and not to act;
+- cost: shadow returns are net of the registry figures (13.1);
+- a settled ruling re-opened: the re-ask is the ruling's own clause, not a re-opening.
+The case against A is inverse vol's forward drawdown, −11.18 % against −13.81 %. Its test, the
+forward exposure-matched constant, is named in LEFTOVERS and not built here.
