@@ -116803,8 +116803,8 @@ RULINGS: none yet. PROVISIONAL R-CL958-1 ((e+), one class ruling) and PROVISIONA
 LEFTOVERS:
 - putting the seven class entries in force — `RULING CL-958`
 - putting the two 984 budgets in force — `RULING CL-958`
-- mc_cl762_delay_sweep I1 RED by design since 3cb57456 (it tests a superseded dial rule) — `ROUTED — reported to amos-assistant for CL-762's owner (A5)`
-- mc_cl697_fold_refit G1 back in band since its record (reached_judge 1673 to 1225), from one of 2a3f3a9c 1e98583d 5842831b 2b75c3e7, not bisected — `ROUTED — reported to amos-assistant for CL-697's owner (A3)`
+- mc_cl762_delay_sweep I1 RED by design since 3cb57456 (it tests a superseded dial rule) — ~~`ROUTED — reported to amos-assistant for CL-762's owner (A5)`~~ `LIMIT — reported to amos-assistant for CL-762's owner A5, the I1 red stands by 3cb57456's design`
+- mc_cl697_fold_refit G1 back in band since its record (reached_judge 1673 to 1225), from one of 2a3f3a9c 1e98583d 5842831b 2b75c3e7, not bisected — ~~`ROUTED — reported to amos-assistant for CL-697's owner (A3)`~~ `LIMIT — reported to amos-assistant for CL-697's owner A3, the move is inside the accepted set`
 - a value moving inside an accepted clause set is invisible to (e+) — `LIMIT — measured weak in R-CL958-1 section 5 and now seen once on cl697, stated in the ask`
 
 FILES:
@@ -116814,6 +116814,9 @@ FILES:
 - `tests/test_cl958_2_provisional_budgets.py` (new);
 - `tests/fixtures/cl958_gate_outputs/` (seven files, new);
 - all at c50771b2. `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-02 (session A6):* the two LEFTOVERS tags `ROUTED — ...` above are struck in place: ROUTED is not a tag the hand-off check reads (handoff_check `_TAG` / `_TRAILING_TAG`: FIXED, RULING, CL-n, LIMIT, ROW), so its L check read them untagged. Each now ends in a LIMIT tag carrying the same routing. Checked with `tools/handoff_check.py F74-STANDING-REDS-UNOWNED --no-tests`.
+
 
 ## Addendum 1534 — F123 folded: mc_size_verdict's arm-3 clause entered on the accepted list under R-CL467-1 (66046776), CL-467 and CL-588 FIXED in the vault (e4409f6d) and FOLDED_DONE (4ed8585c), and both carried promotion nodes retired (session A2, worktree wt-A2; 2026-12-02)
 
