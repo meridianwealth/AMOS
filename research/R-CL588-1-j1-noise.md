@@ -5,6 +5,8 @@ rule of 2026-12-01/02 (a ruling never parks a build: only a live, money or compl
 
 **Four-step: step 1 of 4**
 
+*(Dated 2026-12-02: the line above was true at step 1. All four steps have run since; see sections 2 to 6.)*
+
 ## 1. The question
 
 `scripts/mc_cl490_whole_window.py` `invariants` reads `"J1": x["a2_fpr"] is not None and x["a2_fpr"] <= 0.01`,
@@ -185,3 +187,35 @@ recommendation, and nothing is built. The gate writes its record through `gate_r
 - Seed 5 under O0: 3 of 200, RED.
 - Seed 5 under D': 0 of 171.
 - C3: RED on 3 of 3.
+
+## 6. Step 4 — results (pre-registration b3229e6f, gate d481319c committed alone)
+
+The gate is `py -3.14 scripts/mc_cl588_1_j1_domain.py`, run once at d481319c. Its record is
+`artifacts/mc_cl588_1_j1_domain.json` and its print is `research/R-CL588-1-data/gate_run.txt`.
+**Verdict GREEN: C1, C2, C3, C4 and C5 all hold.**
+
+| seed | D' in-domain | O0 whole world | out of domain | INFLATE under D' |
+|---|---|---|---|---|
+| 5 (fixed twin) | 0 of 171, holds | 3 of 200 = 0.015, RED | 3 of 29 | 8 of 171, RED |
+| 2026120301 (fresh) | 0 of 172, holds | 0 of 200 | 0 of 28 | 5 of 172, RED |
+| 2026120302 (fresh) | 0 of 148, holds | 2 of 200 = 0.010, holds at the edge | 2 of 52 | 4 of 148, RED |
+| 2026120303 (fresh) | 0 of 169, holds | 0 of 200 | 0 of 31 | 4 of 169, RED |
+
+**Predictions against the run.** All were met:
+- C1 predicted 0 or 1 in-domain alarm a seed; the run gave 0, 0 and 0.
+- Seed 5 under O0 was predicted at 3 of 200, RED; it read 3 of 200, RED.
+- Seed 5 under D' was predicted at 0 of 171; it read 0 of 171.
+- C3 was predicted RED on 3 of 3; it read RED on 3 of 3.
+
+Fresh seed 2026120302 reads exactly 0.010 under O0, so it holds only at the bar's edge, on two out-of-domain worlds.
+That is the flip the row describes, on a fresh seed. Under D' it reads 0 of 148.
+
+**Agreement:** the three legs agree. The code shows the alarms are where the ruling says the bar does not hold. The
+vault and ledger (1052) declare the bar's domain. The research (Gandy) says no fixed-n reading removes the flip, and
+D' does not claim to: it moves the reading onto the population the promise covers, where the measured rate (2 of
+2,802 over 17 seeds, now 0 of 489 more) sits about 14 times under the bar. **Disagreement:** CL-588's own text
+blames the fresh seed. The measurement shows the FIXED seed 5 keeps the gate RED on every run. That correction goes
+up with the provisional.
+
+**Recommendation stands: D', built PROVISIONAL** under the standing rule. A ruling never parks a build, and this is
+not a live, money or compliance act. Hussain confirms or reverts it through amos-assistant.

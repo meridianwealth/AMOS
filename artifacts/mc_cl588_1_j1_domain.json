@@ -1,0 +1,117 @@
+{
+ "criteria": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "C5": true
+ },
+ "domain_bp": 5.0,
+ "gate": "mc_cl588_1_j1_domain",
+ "per_seed": {
+  "2026120301": {
+   "D": {
+    "holds": true,
+    "n": 172,
+    "rate": 0.0,
+    "x": 0
+   },
+   "INFLATE_D": {
+    "holds": false,
+    "n": 172,
+    "rate": 0.029069767441860465,
+    "x": 5
+   },
+   "O0": {
+    "holds": true,
+    "n": 200,
+    "rate": 0.0,
+    "x": 0
+   },
+   "out_of_domain": {
+    "n": 28,
+    "x": 0
+   }
+  },
+  "2026120302": {
+   "D": {
+    "holds": true,
+    "n": 148,
+    "rate": 0.0,
+    "x": 0
+   },
+   "INFLATE_D": {
+    "holds": false,
+    "n": 148,
+    "rate": 0.02702702702702703,
+    "x": 4
+   },
+   "O0": {
+    "holds": true,
+    "n": 200,
+    "rate": 0.01,
+    "x": 2
+   },
+   "out_of_domain": {
+    "n": 52,
+    "x": 2
+   }
+  },
+  "2026120303": {
+   "D": {
+    "holds": true,
+    "n": 169,
+    "rate": 0.0,
+    "x": 0
+   },
+   "INFLATE_D": {
+    "holds": false,
+    "n": 169,
+    "rate": 0.023668639053254437,
+    "x": 4
+   },
+   "O0": {
+    "holds": true,
+    "n": 200,
+    "rate": 0.0,
+    "x": 0
+   },
+   "out_of_domain": {
+    "n": 31,
+    "x": 0
+   }
+  },
+  "5": {
+   "D": {
+    "holds": true,
+    "n": 171,
+    "rate": 0.0,
+    "x": 0
+   },
+   "INFLATE_D": {
+    "holds": false,
+    "n": 171,
+    "rate": 0.04678362573099415,
+    "x": 8
+   },
+   "O0": {
+    "holds": false,
+    "n": 200,
+    "rate": 0.015,
+    "x": 3
+   },
+   "out_of_domain": {
+    "n": 29,
+    "x": 3
+   }
+  }
+ },
+ "prereg": "b3229e6f",
+ "seeds": [
+  5,
+  2026120301,
+  2026120302,
+  2026120303
+ ],
+ "verdict": "GREEN"
+}

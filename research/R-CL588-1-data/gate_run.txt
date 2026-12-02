@@ -1,0 +1,6 @@
+seed 5: {'D': {'n': 171, 'x': 0, 'rate': 0.0, 'holds': True}, 'O0': {'n': 200, 'x': 3, 'rate': 0.015, 'holds': False}, 'out_of_domain': {'n': 29, 'x': 3}, 'INFLATE_D': {'n': 171, 'x': 8, 'rate': 0.04678362573099415, 'holds': False}}
+seed 2026120301: {'D': {'n': 172, 'x': 0, 'rate': 0.0, 'holds': True}, 'O0': {'n': 200, 'x': 0, 'rate': 0.0, 'holds': True}, 'out_of_domain': {'n': 28, 'x': 0}, 'INFLATE_D': {'n': 172, 'x': 5, 'rate': 0.029069767441860465, 'holds': False}}
+seed 2026120302: {'D': {'n': 148, 'x': 0, 'rate': 0.0, 'holds': True}, 'O0': {'n': 200, 'x': 2, 'rate': 0.01, 'holds': True}, 'out_of_domain': {'n': 52, 'x': 2}, 'INFLATE_D': {'n': 148, 'x': 4, 'rate': 0.02702702702702703, 'holds': False}}
+seed 2026120303: {'D': {'n': 169, 'x': 0, 'rate': 0.0, 'holds': True}, 'O0': {'n': 200, 'x': 0, 'rate': 0.0, 'holds': True}, 'out_of_domain': {'n': 31, 'x': 0}, 'INFLATE_D': {'n': 169, 'x': 4, 'rate': 0.023668639053254437, 'holds': False}}
+criteria {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True}
+VERDICT GREEN
