@@ -7,7 +7,7 @@ money row (parking capital or generating venue volume), so a provisional build i
 not admitted (`tools/fold_claim.py`: "Sharia, live-order-or-money and F203 rows
 still wait for him").
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4 (gate RED; a fresh pre-registration is owed)**
 
 ## 1. Station 1 — RE-VERIFY (R4 steps 1–6 run today)
 
@@ -225,9 +225,9 @@ step 1, deliberately.**
 3. The volume routes are not organic (54.16 max ever against 2,500) and, made by
    churn, run into Kraken's wash-trading rule (S7).
 
-**Simulation leg:** owed at step 4 (`scripts/mc_cl778_kraken_tier_route.py`, a cell
+~~**Simulation leg:** owed at step 4 (`scripts/mc_cl778_kraken_tier_route.py`, a cell
 re-judgement across the 160 / 120 / 76 RT routes with an R24 literal). Not written
-in step 1.
+in step 1.~~ *(struck 2026-12-02, step 4: the gate is named in section 16.)*
 
 **Agreement:** the venue (S1, S2), the ruling's record (369, 379) and the account's
 own TradeVolume agree on the rungs. They **disagree** with 479 / CL-778 / F212 (the
@@ -443,3 +443,62 @@ has no window filter and the gate must run on the shipped path, not a new one.
   - small N per cell: pooled, one count;
   - cost differences: an absolute 76 RT ignores each cell's own spread (section 12.1),
     which is stated in the results as the run's known bias toward MORE passes.
+
+## 15. Step 4 results — the gate is RED, and the scored run is NOT made
+
+`py -3.14 scripts/mc_cl778_tier_pass_power.py` (gate 05c3b690, after the pre-registration
+fcc0b77c), 20,000 worlds per seed:
+
+| seed | RED: n=11 censored (need >= 0.95) | p=0 false k | GREEN: n=374 resolved (need >= 0.80) | P(judged >= 373), 680 sampled | P(sees a pass), reference rate |
+|---|---|---|---|---|---|
+| 778 | 0.9152 | 0 | 1.0 | 0.496 | 0.935 |
+| 1778 | 0.9152 | 0 | 1.0 | 0.494 | 0.943 |
+| 20261202 | 0.9154 | 0 | 1.0 | 0.498 | 0.939 |
+| 4242 (fresh) | 0.9171 | 0 | 1.0 | 0.496 | 0.942 |
+
+**GATE RED, on its own RED arm, and the fault is the pre-registration's.** At n = 11 and
+the reference rate, a draw sees at least one pass with probability 1 - (1 - 0.00806)^11
+= 0.085, and `judged_point` reads any k >= 1 as RESOLVED. So CENSORED cannot exceed
+0.915, and the 95% bar I set a priori was unreachable by arithmetic. **R3: the
+threshold is not changed in the same act.** The scored run at 76 RT is not made on
+this pre-registration.
+
+**What the gate did establish, and it bears on the redesign:**
+1. GREEN is true by construction (`judged_point` resolves any zero once judged >= 373),
+   as the gate's docstring predicted. It is a vacuity, not evidence.
+2. **The design is under-powered in the way that matters:** 680 sampled reaches 373
+   judged only about 50% of the time, because the judged share (11 of 20) is itself
+   uncertain. A redesign needs about 900+ sampled. That figure is not adopted here; it
+   goes into a fresh pre-registration.
+3. In the worlds where the reference rate holds, the run would see a pass about 94%
+   of the time. So the run would probably have answered, but this pre-registration
+   cannot claim that.
+
+**Correction of my own, naming the step (drill step 23 / four-step memory):** step 4's
+RED threshold was chosen a priori without computing the arm's analytic ceiling.
+Breaking the gate's own claimed invariant before committing it would have caught
+this. The fix is a fresh pre-registration, its own commit: RED at the analytic
+(1 - p)^n - 0.01, and SAMPLED sized so P(judged >= 373) >= 0.9.
+
+**The recommendation in 13.2 stands unchanged.** By the decision rule this step only
+ever informed it. The tier's judged-pass gain stays **UNMEASURED**, which is rule (a)'s
+wording, reached here by a RED gate rather than a censored run.
+
+**Agreement (updated):** the venue, the ruling's record and the account agree on the
+rungs. 479 / CL-778 disagree, and are restated. 369's cell counts are rows (step 2).
+The pass gain is unmeasured: neither the standing leg nor this gate resolves it.
+
+## 16. Conformance lines (R-24 (c)), added 2026-12-02 with the step 4 results
+
+**Simulation leg:** scripts/mc_cl778_tier_pass_power.py (gate 05c3b690, after pre-registration fcc0b77c; RED, section 15)
+
+The graded sources of section 7, grade first:
+
+| grade | source | what it settles |
+|---|---|---|
+| A | Kraken Pro fee page (S1) | the tier ladder, AoP 20K at tier 3 |
+| A | Kraken cross-platform tier article (S2, S5, S6) | AoP N/A at tier 2; point-in-time AoP; 30-day volume rule |
+| A | Kraken Pro tier blog 2026-07-09 (S3, S4) | best-of-three; what counts as AoP |
+| A | Kraken exchange trading rules (S7) | wash trading prohibited; STP |
+| A | Kraken proof of reserves (S8) | fiat outside the attestation |
+| C | SMU release on Moore & Christin (S9); FTX filing via CNBC (S10) | exchange failure, named not sized |
