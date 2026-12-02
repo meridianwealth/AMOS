@@ -115058,3 +115058,47 @@ RULINGS: none yet; none taken and none asked.
 LEFTOVERS: the privileged maker of the unremovable pytest-of-info entries is not identified, and a run that does not load the conftest still meets them — `LIMIT — logged through the door after this close's submit as new cluster F267-PRIVILEGED-TEMP-ENTRY, its id in the hand-off report`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
+
+## Addendum 1497 — F153 / CL-964, R-CL964-1 self-resolved PROVISIONAL: IOC STAYS for live sub-day Kraken orders. The fee-counted gate, re-pre-registered on 30 unseen days of BTC minutes, FAILS for every T: C1 beats IOC everywhere, and C4 cannot certify the 1% tail. Nothing on the order path is built (session A8, worktree wt-A8, 2026-12-02)
+
+Session A8, worktree wt-A8. Cluster F153-BROKER-BAR-CUTOVER, row CL-964, dispatched from batch B-2026-12-02 (Hussain, 2026-12-02: "batch approved and sessions cleared with build order called"). amos-assistant, handing it: solve CL-964's ruling with graded research and build PROVISIONAL; only a live broker act of Hussain's would come back to him.
+
+**The question.** CL-964 carries R-CL803-2 forward, now that CL-803 has folded. The question is whether IOC (the 2026-11-11 ruling, the note under addendum 1065) stays for live sub-day Kraken orders, and whether leg 1 is re-pre-registered on a fresh, unseen week, now that the maker charge is measured at 40.0 bps (addendum 1421).
+
+**The four steps**, in `research/R-CL964-1-kraken-tif-fresh-window.md`, one commit each:
+- **Step 1, 6883dddf.** Five options broken alone on the stores, as measured 2026-12-02:
+  - The held book (`data/tester/t2_status.json`, evidence@4bbda0e245cc, 49 rows) holds no sub-day Kraken strategy, so today no live order pays the time-in-force cost.
+  - The minute store holds exactly R1, and no unseen minute.
+- **Step 2, 50258414.** Ten sources in full text, graded; five NOT USED. Every adverse-selection cost measured is about the half-spread. Makarov & Schoar (A) argue against Binance minutes standing for Kraken's.
+- **Step 3, 48c5ad61.** Recommendation O2′: IOC stays, and leg 1 is re-run, pre-registered, on a fresh 30-day window with a decision floor.
+- **Pre-registration, 1c5aeb93.**
+- **Gate alone, 9d4867e2:** `scripts/mc_cl964_1_tif_fresh_window.py`. It imports `mc_cl803_2_tif_fees` and `mc_cl521_tif` unchanged, and rebinds only `ALPHA = 0.05/6`.
+- **The window**, fetched once after the gate commit: Binance BTCUSDT 1-minute closes, 43,200 minutes, 2026-11-01 00:01 to 2026-12-01 00:00, sha256 c015ef9f…, frozen under `artifacts/mc_cl964_1_tif_fresh_window/minutes/`.
+- **Results, 68806b28.** Re-fetch record 1b703a8b. `tools/ask_readiness.py` reads READY. All 8 external rows are listed as unread verbatim by the checker's own fetch: the research leg read the PDFs from its fetch cache.
+
+**The result, as pre-registered: leg 1 FAILS for every T. FAIL, not VOID.**
+- **Plants.** G1 to G6 pass on seeds 803, 1065, 80302 and 96412. The run held 2,871 decisions per rule against a floor of 1,000.
+- **C1, the mean cost after fees.** It BEATS IOC in every deciding cell on every seed, at rung (80,40) and q = 0.5: −34.0 [−36.0, −32.3] bps at T = 5 and −42.4 [−44.4, −40.4] at T = 15 in the reversal world (seed 803). That is within about 3 bps of R1's reading.
+- **C4, the 1% tail.** It is not shown to be within the saving in the reversal world on any seed. The interval's lower bound runs −42 to −76 bps against a saving of 33 to 43 bps, while its point estimate is better for the candidate in every cell.
+
+**The finding (R3: a build that does not move the verdict is the finding).**
+- At about 29 decisions below the 1st percentile, C4's interval is 70 to 100 bps wide, so the tail criterion could pass only a candidate whose tail is far better than IOC's.
+- Whether that criterion should change is a §46.3-shaped question. It is not taken here.
+
+**PROVISIONAL R-CL964-1 (self-resolved under addendum 718 and the 2026-12-01 direction; Hussain's to ratify or reverse):**
+- IOC stays the live time in force for sub-day Kraken orders.
+- CL-964 is answered at rung 1. It re-opens when the account moves rung, or when a sub-day Kraken strategy is held, whose decisions then replace the toy rules.
+- Any change of time in force is a live venue act: his, and not asked here.
+- Nothing is built on `adaptive_apex/runtime/bar_orders.py`. Its `ORDER_TIF = "IOC"` is unchanged.
+
+**What would make this wrong.**
+- A held sub-day Kraken strategy whose own decisions read differently.
+- A rung above tier 1.
+- Kraken's own minute book reading differently from Binance's (Makarov & Schoar). No reader we have reaches a past month of it.
+
+RULINGS: none asked of Hussain. R-CL964-1 is PROVISIONAL, self-resolved (IOC stays; nothing built). It goes to amos-assistant with its break-test (section 5 of the note, "Breaks on the reading") for Hussain's ratification or reversal.
+
+FILES. research/R-CL964-1-kraken-tif-fresh-window.md (6883dddf, 50258414, 48c5ad61, 1c5aeb93, 68806b28); scripts/mc_cl964_1_tif_fresh_window.py (9d4867e2); artifacts/mc_cl964_1_tif_fresh_window/run1_seeds_803_1065_80302_96412.json, artifacts/mc_cl964_1_tif_fresh_window/minutes/BTC-USD_CC_1m.csv, its provenance.json and vintages/BTC-USD_CC_1m.jsonl (68806b28); research/R-CL964-1-kraken-tif-fresh-window.refetch.json (1b703a8b); MILESTONE_LEDGER.md (this addendum).
+
+LEFTOVERS: the fee-counted gate's C4 tail criterion cannot be met at N of about 2,900 decisions for the 1% quantile — `LIMIT — a §46.3-shaped question for whoever next re-opens CL-964, not built or asked here`
+LEFTOVERS: no reader reaches a past month of Kraken's own minute book (OHLC serves only recent bars) — `LIMIT — every time-in-force reading so far is on a Binance proxy, stated in R-CL964-1 section 2`
