@@ -688,3 +688,70 @@ sampling; a seed is carried for the R24 form and must not change any figure):
 - **B (R-CL794-1):** each of the five shipped oracles must (B1) pass NONE, except G2-4,
   which must fail NONE, (B2) fail RED, and (B3) pass GREEN. A plant oracle that ignores
   orders must read RED on B2.
+
+## 14. Step 4 — pre-registration (committed alone, before any gate code or run)
+
+**Gate:** `scripts/mc_f203_arch_readings.py`. It is written after this commit, committed
+alone, and not edited before the results. The results cite this section's commit.
+
+**Inputs.** The SHIPPED `adaptive_apex/governance/authority.py` (`STAGE_RULES`,
+`AuthorityModel.resolve`) and the five SHIPPED oracles (`a1_3_oracle`, `a5_3_oracle`,
+`b3_1_oracle`, `j1_1_oracle`, `g2_4_oracle`). The worlds come from
+`research/measure_f203_oracle_plants.py` `worlds()` (imported, unchanged). §28 D5's table is
+transcribed from `research/measure_f203_step1.py` `D5_ENV_MAX` (imported, unchanged).
+
+**R24.** Fixed seed 203; fresh seeds 2026120203 and 2026120204. Both arms are
+deterministic: a seed only shuffles the order in which cells and worlds are read, and
+**every figure must be identical on every seed**, which is itself criterion X1.
+
+**Arm E — R-CL790-1 (the environment ceiling).**
+- **E1:** on the shipped resolver, exactly **25** of the (stage, permitted environment)
+  cells have a ceiling above `min(stage, D5)`. The basis is step 1's measurement and item
+  #16's count of 2026-08-05.
+- **E2:** under the D5 cap, the highest authority reachable at each of stages 0, 1, 2 and 3
+  equals that stage's own ceiling (A1, A2, A3, A4).
+- **E3:** under the D5 cap, Stage 3 in CONTROLLED resolves a ceiling of A4.
+- **Plant E-DERIVED (RED):** addendum 531's route, where an environment's ceiling is that
+  of the first stage admitting it (CONTROLLED becomes A3). E2 must read FALSE for it.
+
+**Arm B — R-CL794-1 (the order-only oracles).**
+- **B1:** with NONE (no order), A1-3, A5-3, B3-1 and J1-1 pass and G2-4 fails.
+- **B2:** with RED, all five fail.
+- **B3:** with GREEN, all five pass.
+- **Plant B-ORDER-BLIND (RED):** each oracle replaced by one that ignores the record and
+  passes. B2 must read FALSE for it.
+
+**Verdict.** GREEN if and only if E1, E2, E3, B1, B2, B3 and X1 all hold on the fixed seed
+and on both fresh seeds, and both plants read RED. Anything else is RED, and a RED gate
+means the recommendation in section 13 is not presented as READY.
+
+**Materiality** (each clause states what it moves). E1 failing means step 1's 25 was
+wrong, and 13.1's statement of what D5 changes is restated. E2 or E3 failing means D5
+kills a reachable stage ceiling, and 13.1 falls to O2. B2 or B3 failing for a scenario
+means that scenario cannot give a true verdict once ordering; it is then DEFECTIVE under
+§46.3 and leaves 13.2's BLOCKED list. B1 is descriptive: it confirms today's vacuity and
+G2-4's false Class 3, and moves no recommendation.
+
+## 15. Conformance lines (R-24 (c)), added with the pre-registration
+
+| Grade | Source (section 12, quoted there from full text) | Bears on |
+|---|---|---|
+| A | Saltzer & Schroeder 1975, Proc. IEEE 63(9), least privilege and §I.A.3(c) | R-CL790-1, for O1 |
+| A | NIST SP 800-53 Rev. 5 AC-2(11), AC-6 | R-CL790-1, for O1 |
+| A | Povey 1999, USENIX Security, the availability cost | R-CL790-1, against O1 |
+| A | Dokhanchi, Hoxha & Fainekos 2016, arXiv:1607.02549, antecedent-failure traces | R-CL794-1, for O1 |
+| A | Chockler, Halpern & Kupferman 2003, arXiv:cs/0312036, vacuity of a valid specification | R-CL794-1, partly against |
+| A | Gurfinkel & Chechik 2010, arXiv:1002.4616 | R-CL794-1, vacuity misleads |
+| B | pytest documentation, skip and xfail (an open-source project; it sells nothing) | R-CL794-1, shapes only |
+
+**Simulation leg:** scripts/mc_f203_arch_readings.py
+
+**Agreement:** the three legs AGREE on R-CL790-1 and R-CL794-1. On R-CL790-1, the code
+(the 25 cells above D5; 388 of 389 tests unmoved under a cap), the vault (§28 D5;
+addendum 256) and the research (least privilege, A) all point to O1. They DISAGREE only
+with the record: item #16 and M14-38, which are his and are why this is an ask. On
+R-CL794-1, the code (RED fails and GREEN passes for all five), the vault (§46.3 BLOCKED)
+and the research (vacuous traces are reported apart and the requirement is kept, A) agree.
+The one source against (Chockler et al.) covers the valid-specification case, which RED
+measures is not ours. On R-CL795-1 and R-CL790-2 there is no research leg; the code and
+vault legs carry them, and that is stated as their limit.
