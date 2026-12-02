@@ -549,7 +549,7 @@ CLUSTERS = (
                   "nothing decides what happens while our link or feed is "
                   "down; plus the order-race candidate list, which declares "
                   "ITSELF incomplete",
-        rows=("64", "67", "68", "70", "71", "73", "785", "809"),
+        rows=("64", "67", "68", "70", "71", "73", "785"),
         founded_on=("64", "67", "68", "70", "71", "73"),
         files=("adaptive_apex/runtime/live_bot.py",
                "adaptive_apex/execution/live_kraken_adapter.py",
@@ -2639,6 +2639,15 @@ CLUSTERS = (
         files=("adaptive_apex/research/pool_deflation.py", "adaptive_apex/research/regime_weight_test.py"),
         tier=3,
         note="logged 2026-11-30 by A5 from F11 / CL-782's research (research/R-CL782-regime-station-wire.md, defect 4); first joined F17 by mechanism, moved to its own cluster at amos-assistant's word (option (a), 2026-11-30) so its needs-ruling does not hold A6's F17; key F266 because F264 is unseen in any register and is skipped as a possible unlogged draft (the F261/F262 precedent); placeholder owner amos-assistant DECLINED PROPOSALS at intake — F11-REGIME-MODULES-UNREACHED: F11 wires the regime modules; this row is how a look is COUNTED, a property of the trial pool's reader, and F11 is itself ruling-held; F17-CREATION-FEEDBACK-CIRCUIT: same counting mechanism (CL-07's programme count), declined only so a YES row does not block A6's live hand.",
+    ),
+    Cluster(
+        key="F268-LIVE-ORDER-PATH-RESIDUE",
+        mechanism="the live order path still has no cash ledger leg, no venue-held stop, no outage classifier in use and no neutral probe, and IBKR's client-id echo on a resting unfilled order is undecided (register row L19 (b)-(e), CR-LIVE-ORDER-PATH)",
+        rows=("809",),
+        founded_on=("809",),
+        files=("adaptive_apex/runtime/live_bot.py", "adaptive_apex/runtime/reconciler.py", "adaptive_apex/runtime/venue_guard.py", "adaptive_apex/execution/live_ibkr_adapter.py"),
+        tier=2,
+        note="split on 2026-12-02 by session A4 under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a; amos-assistant's word to A4 the same day): a ruling-pending row joined by the F202 / CL-771 sweep (door lines aa9e1f0f) left F23-TESTING-ENGINE-LOG ruling-blocked while CL-785, which needs no ruling, waited; re-cluster only, no row, cell or ruling changes; left unheld (pooled). Its ruling (CL-174's exit design; R-F23-1; hand-trading a quarantined book) is on the live order path, which a provisional build may not cover (ledger 0766b79b); F267 is skipped as reserved for A4's held residual draft (CL-915).",
     ),
 )
 
