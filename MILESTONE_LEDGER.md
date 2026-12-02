@@ -114980,3 +114980,63 @@ LEFTOVERS: RULING CL-04 — `RULING CL-04`
 LEFTOVERS: the forward exposure-matched constant for the shadow candidates is not computed — `LIMIT — named in R-CL04 section 14, not built`
 LEFTOVERS: whether a -NESTED trial is counted in effective N — `LIMIT — CL-994 under F266, not this cluster`
 FILES. `adaptive_apex/research/regime_weight_test.py`, `scripts/loop_background.py`, `adaptive_apex/health/station_footprint.py`, `adaptive_apex/research/judged_replay.py`, `tests/test_cl782_regime_station_wire.py` (new), `tests/test_station_footprint.py`, `tests/test_health_wired_reach.py`, `research/R-CL782-regime-station-wire.md` (new), `research/R-CL782-measure.py` (new), `adaptive_apex/testing/regime_sizing_shadow.py`, `adaptive_apex/alerts/rules.py`, `tests/test_cl04_reask_due.py` (new), `research/R-CL04-regime-sizing-multipliers.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1495 — F149 / CL-616 role 6 decision 1, V3'' BUILT PROVISIONAL at 28553616 on R-CL616-6: before an ask is READY, a read-only checker that sees only the bare claims re-derives every internal claim of the ask, and code applies the source rule (session A14, worktree wt-A14, 2026-12-02)
+
+**The hand.** F149-AGENT-ROLE-REGISTRY (CL-616, CL-690, CL-763), handed from batch B-2026-12-01. CL-690 and CL-763 are already FIXED (7a0e2473 and be6cfd10, recorded under addendum 1358). CL-616 is the open row. Its asks from addendum 1442, R-CL616-4, R-CL616-5, R-CL616-6 and CL-989, are unruled: no later ledger entry rules any of them, read 2026-12-02. Hussain's direction of 2026-12-01 is that a ruling never parks a build, so this builds R-CL616-6's recommendation PROVISIONALLY. It is not one of the kinds kept for him (money, a venue order, Sharia, ARCH-06, an external send).
+
+**The gap (R3).** Nothing that runs checks an ask's INTERNAL claims (a figure, date, count, state or attribution about our estate) before Hussain reads them. The coordinator's figure check was the one check there was, and `research/R-CL616-6-verifier-four-steps.md` section 1 records three faults in it:
+- 175 of its 416 VERIFIED verdicts (42%) rested on the author's own note (M2).
+- In the one verifier simulation, the author chose which claims were checked (M7).
+- It stopped when its window closed on 2026-11-20, and nobody decided that (M5, CL-989).
+
+**What is built (V3'', with the two parts the pilot's restatement added, note section 5).**
+- `adaptive_apex/governance/verify_record.py`:
+  - `claims()` extracts every internal claim of the note's newest step 3 and results: a sentence or table row with a digit (note-local structure such as "step 3", "section 2.4" or "D1" is set aside), a commit hash, an id or a state word. The author selects nothing.
+  - A sentence opening on a pronoun carries the sentence before it as its referent: part (b), from the pilot's V04.
+  - A claim is keyed by its text and its referent, so an edit reopens it.
+  - `apply_source_rule` puts the source rule in code: part (a), the route pre-registered at 22b7c905 for a failed (iv). A verdict resting on a `research/` note or a session memory file is recorded LEAD whatever the checker said, and a VERIFIED that names no file is recorded LEAD. The checker's own word is kept beside it as `said`.
+  - `owed()` is obligation V1. No record, a claim with no verdict for its current text, or a WRONG or STALE verdict holds the ask. LEAD and UNVERIFIABLE claims are listed, never held.
+- `ask_readiness.judge` reads V1 (`verify=`, `verify_reader`) for notes first committed on or after `OBLIGATION_FROM` = 2026-12-03. That date is chosen a priori, the day after this build, so no note in flight turns NOT READY. It is compared with commit dates from git, never the wall clock. The tool and the gate read the same text through `verify_record.ask_text`.
+- `tools/verify_claims.py` (`claims`, `run`) does the checking. Each run is a separate headless `claude -p`, read-only (Read, Grep, Glob and the read-only git verbs; no write, no web; `dontAsk`), in the live tree. It is given the bare claims, never the note. Its caps are all chosen a priori: 25 claims and USD 3.00 a run, 80 turns, model `claude-sonnet-5-5`, provisional until RP-VER-1 qualifies a holder. It writes `research/<note>.verify.json`, and the write is refused anywhere else.
+- It is NOT an `agent_roles` entry: entering role 6 there is the ruling R-CL616-6 asks for. No live run was made.
+
+**What it does that the check does not require.**
+- The selection moves from the author to a tool.
+- A note-sourced verdict cannot read VERIFIED, because code, not the checker, classes the file.
+- Verdicts come only from the checker's own reply.
+- The obligation cannot lapse: an ask without a current record is held.
+
+**Measured (step 10), on this tree, 2026-12-02.** This build's extractor was run over the newest step 3 and results of 24 four-step notes under `research/`. Median 52 claims an ask, max 106 (R-CL958-1); at 25 claims a run, that is 3 runs for the median ask and 5 for the largest. Step 1's "about 15 claims a presentation" counted the coordinator's reworded presentation, not the note. At the pilot's measured ~90k tokens a run of 20 claims, the median ask is an a priori ~235k tokens. **That is the cost the ruling should see.** The fallback, if it is too dear, is a seeded tool-drawn sample instead of every claim: the author still selects nothing, but an unsampled wrong claim can reach Hussain.
+
+**Proof.**
+- `tests/test_cl616_verifier_obligation.py`: 15 collected. On HEAD's `ask_readiness` (unfixed): 4 failed, 11 passed. The RED plant `test_red_plant_no_verify_record_after_the_obligation_date_is_not_ready` fails, and the GREEN twin `test_green_twin_current_clean_record_is_ready` passes. After the change: 15 passed.
+- Focused set (`tools/suite_time.py focused`, test-select-4, 4 files): 47 collected and 47 passed before (HEAD bytes); 62 collected and 62 passed after.
+- `gate_report.record_writers` over the new files: no new writer. The checker brief names gate records without the folder's literal name, which the census reads as a record site.
+- The existing note `research/R-CL616-6-verifier-four-steps.md` still reads READY: it was begun before the obligation date.
+
+**Break-test, the seven items.**
+- Reused holdout, hindsight labels: none; nothing is fitted to a verdict.
+- Small N: the checker rests on one 20-claim pilot of two runs. The bar is Hussain's (D4).
+- Uncounted trials: the extractor was revised three times against the same 24 notes (note-local structure digits; source-grade tables; gate verdict words GREEN, RED, passed, failed). All three are counted here, and none was tuned to a verdict.
+- Cost: the break above, surfaced.
+- Settled rulings: none re-opened. Role 2's ruled step is served at the gate, CL-989's keep-or-drop stays his, and R-CL616-1 holds: the record carries the run's exact model ids.
+- Duplicates: none. `refetch_record` checks EXTERNAL rows (D2-g), `coordinator_figure_check` checks the coordinator's presentation, and `citation_check` checks an addendum's quote of code. This module follows `refetch_record`'s shape over a different object.
+
+**Claim.** F149, `--provisional` on the READY note. It WAITED on A11/F259's whole-file hold on `adaptive_apex/governance/ask_readiness.py`, converted when that hold was released, and was released after the landing (A11 told).
+
+**Learn (step 23).** No correction of my own. The step-1 figure of ~15 claims was the coordinator's count, not the note's. A figure carried from another object should be re-measured on the object the build reads.
+
+RULINGS: none yet. PROVISIONAL R-CL616-6 (D1 V3'' with parts (a) and (b), D3 `review` / `separate_session`), built as recommended and withdrawn or changed by his ruling. Still asked: R-CL616-4, R-CL616-5 and CL-989 (addendum 1442).
+
+LEFTOVERS:
+- Role 6's `agent_roles` entry and the checker's tier and model wait on the ruling. — `RULING CL-616`
+- The cost per ask (median 52 claims, about 3 runs) is a priori in USD. The first live run measures it. — `LIMIT — USD unmeasured`
+- The extractor under-collects a claim with no marker ("the gate is green" is caught; "the loop stopped" is not). — `LIMIT — regex extraction`
+
+FILES. Build 28553616:
+- `adaptive_apex/governance/verify_record.py` (new);
+- `adaptive_apex/governance/ask_readiness.py` (`judge`, `verify_reader`, `check`);
+- `tools/verify_claims.py` (new);
+- `tests/test_cl616_verifier_obligation.py` (new);
+- `MILESTONE_LEDGER.md` (this addendum).
