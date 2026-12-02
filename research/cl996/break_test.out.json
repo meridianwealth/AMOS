@@ -1,0 +1,18 @@
+{
+ "control": {
+  "new_I5": true,
+  "owed": [],
+  "unaccounted": [],
+  "obvious_fix_I5": true
+ },
+ "reopen_1h_crypto": {
+  "new_I5": true,
+  "owed": [
+   "RESEARCH 1h crypto"
+  ],
+  "unaccounted": [],
+  "obvious_fix_I5": false
+ },
+ "world_one_series_missing": "no daily bars for XOM.US under data/cache",
+ "world_listing_missing": "no US listing record (data/cache/catalogue_us_listing.json)"
+}

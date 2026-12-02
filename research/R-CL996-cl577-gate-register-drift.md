@@ -154,3 +154,17 @@ on I1 and I4, because that run had no data/cache; the gate now says so itself.
   twins); after the change 9 collected, 9 passed.
 - Focused set, `tools/suite_time.py select --paths scripts/mc_cl577_rule_programme.py
   tests/test_cl996_rule_programme_gate.py --run`: 82 collected, 82 passed; live lane 1 collected, 1 passed.
+
+## 14. Break test
+
+The section `tools/breaktest_register.py prescribe` asked for, 2026-12-02. Script `research/cl996/break_test.py`,
+output `research/cl996/break_test.out.json`.
+
+### Break test F142-RULE-BREADTH#1
+- attack the check's own claim :: `research/cl996/break_test.out.json` — a ruled reopening of a closed cell (1h crypto's closure dropped) leaves the new I5 GREEN with "RESEARCH 1h crypto" owed and nothing unaccounted; the claim "a ruled register change cannot red it" holds on a change the old I5 also pinned.
+- include files I did not write :: `config/rule_programme.yaml` — the committed register (waves 3 and 4, 111def18 and 016c6e5f) and the live stores' daily bars and `data/cache/catalogue_us_listing.json`, read by `research/cl996/gate_on_live_world.py`.
+- vary the world size :: `research/cl996/break_test.out.json` — five series present, one missing (XOM.US named), all present with no listing record (named); `research/cl996/gate_on_live_world.out.txt` on the whole live world and the empty worktree world.
+- try the obvious fix and show it is wrong :: `research/cl996/break_test.out.json` — re-pinning today's states (15 cells FULL or CLOSED, owed empty) reads RED on the 1h crypto reopening ("obvious_fix_I5": false), the same false RED this row is about, one wave later.
+- run it where I did not write the tests :: `tools/suite_time.py select --paths scripts/mc_cl577_rule_programme.py tests/test_cl996_rule_programme_gate.py --run` — 82 collected, 82 passed; live lane 1 of 1; and `tests/test_one_register.py` 19 of 19 after the fold (529c640f).
+- reproduce on the unchanged code first :: `88437fee` — `research/cl996/measure_cl996_live.out.json`, I5 FAIL with owed [] on the live world, and the seven plants of `tests/test_cl996_rule_programme_gate.py` fail there while the two twins pass.
+- walk it on the AST, not on a string :: NOT PERFORMED — the change reads the register through `rule_programme.programme_from` and `coverage`, typed objects, not text; no source is matched by string.
