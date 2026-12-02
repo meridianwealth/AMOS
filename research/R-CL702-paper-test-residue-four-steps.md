@@ -140,3 +140,34 @@ Nothing breaks that cannot be made honest. The one item that R-A cannot settle b
 **R-A**, with the archive and its proof built now and PROVISIONAL, and the removal waiting for his word. Reason, from steps 1 and 2: the folder's founding ruling says it holds no evidence; the only evidence it does hold is preserved byte-exact by the archive (17a-4's re-creation test, GA48's tested migration); disposal of clear non-record material needs no further authority once the organisation has drawn the line (36 CFR 1222.16(b)(3)), and the line is his to draw because our two owners disagree (1222.16(b)(1)). If he rules the folder a record, **R-K** follows with nothing built in vain: the archive is its off-disk copy.
 
 Built PROVISIONAL now (engineering, no live byte touched): a store archiver and verifier (zstd frames, a manifest of bytes, rows and sha256 for source and frame, refusing to overwrite an existing archive and refusing a source that changes while it is read), its tests and gate, and the committed archive of the four files with the manifest. Waits for his word: the S6 dated note, and the removal of the original.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl702_store_archive.py` exists)
+
+### 4.1 The mechanism under test (M)
+
+`archive(files)`: for each file, one zstd frame (stdlib `compression.zstd`, level 19, streamed in 1 MiB chunks), and one manifest naming every file with `bytes`, `lines` (count of b"\n"), `sha256_src`, `sha256_frame`, `level`. The source's (size, mtime_ns) is read before and after; any change REFUSES the archive. Writing into a destination that already holds an archive REFUSES (append-only, S6). `verify(manifest, frames, source=None)`: each frame decompressed by streaming; its byte count and sha256 must equal the manifest's, and the frame's own sha256 must equal `sha256_frame`; the manifest's file set must equal the frame set. With `source` given (the pre-removal proof), each restored file's sha256 must also equal the SOURCE file's freshly read sha256, and the source's file set must equal the manifest's. **Only the source-comparing form can catch an archiver that alters bytes before it hashes them** (plants P1-P3), which is why R-A's removal requires it.
+
+### 4.2 Healthy worlds (each must be GREEN)
+
+200 synthetic stores per seed. Each store: 1 to 6 files; each file 0 to 50,000 lines drawn with repetition (runs of 1 to 5,000) from a vocabulary of 1 to 200 distinct lines of 1 to 5,000 bytes; per line terminator LF or CRLF; torn lines (two lines cut and joined) at rate 0 to 1%; the final line unterminated in 30% of files; 5% of files empty; 10% of vocabulary lines random bytes including invalid UTF-8 and NUL. GREEN: `archive` succeeds and `verify(..., source=...)` passes on every file, with the restored sha256 equal to the source's.
+
+### 4.3 Plants (each must be caught in every trial)
+
+At least 50 trials each, drawn on the healthy worlds. Caught = `archive` REFUSES or `verify(..., source=...)` FAILS.
+
+- P1 the archiver normalises CRLF to LF before hashing and compressing (trials drawn only on files holding a CRLF).
+- P2 the archiver drops a final unterminated line (files with one).
+- P3 the archiver drops blank lines (files with one; a blank line is planted where absent).
+- P4 a frame truncated by k bytes, k uniform in 1 to len-1.
+- P5 one byte of a frame flipped.
+- P6 the source appended to between the archiver's first and last stat.
+- P7 one file omitted from the archive.
+- P8 an archive written into a destination that already holds one.
+
+### 4.4 Replay on the live store (read-only)
+
+`archive` and `verify(..., source=...)` on the live `artifacts/paper_test/` four files, frames held in memory, nothing written. GREEN: all four verify, restored sha256 equal to step 1's digests (eca41a8e4b1b8435…, f0842851fd220f3f…, 2c36f5552dbc482a…, c6f8e963bceb79fa…).
+
+### 4.5 The decision rule (fixed now)
+
+Seeds: fixed `[702]`, fresh `[20261202]`. **ADOPT M** (the archiver R-A and R-K both rely on) iff, on both seeds, 200 of 200 healthy worlds are GREEN, each of P1-P8 is caught in 100% of its trials, and the live replay is GREEN on all four files. Any miss: M is NOT adopted, the archive is not committed, the recommendation falls back to R-K's marking alone (no archive), and the miss is reported as the finding. No figure here may be changed after the gate exists (R3).
