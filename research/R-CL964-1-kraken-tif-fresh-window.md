@@ -6,6 +6,8 @@
 
 **Four-step: step 2 of 4** *(added with step 2; the line above is left as it landed)*
 
+**Four-step: step 3 of 4** *(added with step 3)*
+
 ## 1. Step 1: each option broken alone on our stores
 
 ### What is measured today (derived from data, 2026-12-02, read-only, live tree `Adaptive_Apex_OneClick_Prod`)
@@ -111,3 +113,46 @@
 **Few day-blocks (O2 break 5, O4 break 2).** Politis & White: *"available results typically offer little guidance on how to choose b"*, and *"N = 800 does not seem to be a sample size large enough"* for the finite-sample results to approach the asymptotic ones. Their Table 4 shows the bootstrap variance UNDER-estimated in small samples under positive dependence (7.0 to 7.8 against a true 11.1 at N = 200), so intervals come out too narrow.
 - **Derived by the research leg from their Theorem 3.1, not a source figure:** the relative standard deviation of the variance estimate is about √(4/(3K)) for K blocks. That is about 0.52 at K = 5 (R1), 0.21 at K = 30 and 0.15 at K = 60.
 - No source gives a minimum number of blocks. A window length is therefore chosen a priori with that derivation as its reason, never sourced as a threshold.
+
+## 3. Step 3: the refined set and the recommendation
+
+### What steps 1 and 2 removed
+
+- **O3 (post-then-take live now) is put aside.** It is a venue-order change, Hussain's under step 6. It rests on a gate that FAILED as pre-registered and a seen week. It needs a sender path the code lacks: re-send as a taker when the venue cancels a post with `Post only order` (P803A act 3). The trading rules confirm the order *"will not execute"*, but no spot document says whether it is refused or cancelled. And it would serve no strategy, because none is held.
+- **O4 (drop R2, adopt R1) is put aside.** It changes the criterion after the result was read, which R3 forbids. Its 5 day-blocks give a variance estimate with a relative error of about 0.5 (Politis & White, derived), and in the direction of intervals that are too narrow.
+- **O1 (close with no re-test) is put aside.** The term the 2026-11-11 test omitted is now measured on this account (40.0 bps a side). Every source that argues against resting measures a cost about 1 bp in size. None of them reaches a 40 bps gap, so the literature cannot settle the size, and only a test can.
+- **O5's own form (defer the whole test) is put aside.** Its trigger does not exist, and the fresh window costs nothing to read now. Its one real strength is kept below as a condition: a held strategy's decisions, once one exists, replace the toy.
+
+### The refined option, O2′: IOC stays the rule; leg 1 is re-run, pre-registered, on a fresh window; any change waits for a held sub-day Kraken strategy and Hussain's word
+
+Each refinement answers a break from step 1 or step 2, and each figure has its basis:
+
+- **The window (O2 break 1, break 5).** Binance BTCUSDT 1-minute closes from 2026-11-01 00:00 to 2026-12-01 00:00 UTC, 30 days.
+  - Basis: chosen a priori. It is the first whole calendar month after R1, it ends before today, and no gate has scored it.
+  - It gives 30 day-blocks against R1's 5. Using the research leg's derivation, the bootstrap variance's relative error falls from about 0.52 to about 0.21.
+  - The dates are fixed in the pre-registration before the bytes exist in this tree. The bytes are fetched by `scripts/fetch_minute_bars.py`'s own call (`minute_bars.fetch_window`) into a frozen copy under `artifacts/`, never into the live store, and their digest is recorded with the results.
+- **The decision floor, which cures R2's defect.** Derived from data: R1 gave 474 decisions per rule over its 5 decision days, about 95 a day (`artifacts/mc_cl803_2_tif_fees/run1_seeds_803_1065_80302.json`). So 30 days should hold about 2,850 per rule.
+  - The floor is 1,000 decisions per rule, chosen a priori at about a third of the expected count, so that a vendor gap of up to two-thirds of the month still lets the run decide.
+  - A window under the floor makes the run VOID, not FAIL. That plant is new, and it is the one R2 lacked.
+- **The trials (O2 break 3).** The three arms were scored once on R1. This run scores them again, six in all, so the interval level is 1 − 0.05/6. Basis: Bonferroni over every scoring of these arms on real data.
+- **The proxy (O2 break 2, Makarov & Schoar).** It is kept, and stated as a limit. R1 used the same Binance proxy, so the two runs are comparable. Neither run is a Kraken measurement, and no reader we have reaches a past month of Kraken minutes.
+- **The toy decisions (O2 break 4).** Kept, and stated as a limit (R-CL803-2 section 104, re-measured today: no sub-day Kraken holder).
+- **What the result means, fixed now so that it cannot be bent after reading:**
+  - **PASS for one or more T:** the evidence for post-then-take survives a fresh, longer window. Nothing changes live. The re-ask condition becomes: when the first sub-day Kraken strategy is held, its decisions replace the toy rules in one more run, and the sender path for a venue-cancelled post is built and planted. Then the time in force for that strategy goes to Hussain as a live act. CL-964 stays OPEN carrying that condition, so the ask keeps a home.
+  - **FAIL (no T holds):** IOC stays and is no longer only a ruled default. CL-964 is closed for rung 1. A rung change (the account crossing tier 2 or 3) or a held strategy is what re-opens it.
+  - **VOID** (the floor or a plant fails): nothing is concluded, and the defect is reported, as section 106 of R-CL803-2 did.
+
+### The recommendation (PROVISIONAL, self-resolved under the 2026-12-01 direction; the live act is Hussain's)
+
+**O2′.**
+- IOC stays the live rule for sub-day Kraken orders.
+- Leg 1 is re-pre-registered on the fresh 30-day window above, with the decision floor and the six-trial interval, and run.
+- No code on the order path changes in this build.
+
+**Reason.** The fee the ruling left out is measured. The sources give the sign of adverse selection but not its size at a 40 bps gap. The only reading for a change sits on 5 day-blocks of a seen week. And no strategy is held for which the answer would change a single order today. The cheapest honest act is to measure on unseen data now, and leave the rule where it was ruled until a strategy needs it.
+
+**What would change this recommendation.**
+- A sub-day Kraken strategy is promoted before the run.
+- The account's rung is found above tier 1: the gate is then read at that rung, and its margin decides, as R-CL803-2's step 3 said.
+
+**No new number enters a decision path.** The window, the floor and the interval level are the gate's, not the order path's.
