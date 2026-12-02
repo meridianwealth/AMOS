@@ -22,6 +22,8 @@ from adaptive_apex.governance import store_archive as SA  # noqa: E402
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="verb", required=True)
     w = sub.add_parser("write")
