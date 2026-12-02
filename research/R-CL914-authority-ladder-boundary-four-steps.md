@@ -567,3 +567,85 @@ it as a finding (Break S7-4, 2.2), it does not log it as decided.
 SEED (every seed must pass), and the dependence arms (independent, clustered) are judged SEPARATELY,
 never pooled: our record clusters (PRODUCTIVE, 16 in one night) and A14 found clustering moves the
 60-night gate from 0.55 to 0.93.
+
+## 5. Step 4a — pre-registration (2026-12-02; committed before the gate script exists)
+
+**What is simulated.** The recommendation (S7) against the options it must beat on each decision:
+(S0) never, (S1) nightly as shipped, (S5) the same 28-run exit with promotion looked at nightly, and
+(S7). Nothing is built in the estate yet. The gate drives the SHIPPED `authority.SuiteRecord` (its
+`record_run`, `record_false_alarm`, `eligible_for_red`) and `phase_calendar.is_boundary`; each rule is
+a thin stepping wrapper in the gate script. After the build, a test must show the built step and the
+gate's (S7) wrapper give the same rung on the same planted sequence.
+
+**The gate.** `scripts/mc_cl914_ladder_step.py`, with an `R24` literal. It is committed ALONE, after
+this section and before any scored run; its blob is pinned in the results. Results are committed
+separately.
+
+**Seeds.** Fixed: 914 and 20261202. Fresh: one drawn at run time from the operating system, never run
+before, printed with the results; if it equals a fixed seed a second is drawn and that is stated.
+
+**Worlds.** 2,000 a seed. Each is ONE suite over 730 nights (two years; a calendar starting 2027-01-01
+so phase boundaries fall where the estate's do), with:
+
+- a true false-alarm rate p drawn log-uniform from 1/1000 to 1/10 (chosen a priori; A14's range, so
+  results are comparable; it spans the floor 1/370 and our record's 1/40 to 1/3);
+- dependence: half the worlds INDEPENDENT (a night false-alarms with chance p), half CLUSTERED (a
+  night bursts with chance p / m, charging m alarms, m uniform 2 to 16, the same expected count; 16
+  derived from data: PRODUCTIVE's largest night);
+- start: half the worlds a NEW suite at zero runs, half CARRIED (60 to 80 nights of history at the
+  same rate before night 1; derived from data: the checkers' 62 to 88 run days);
+- repair: on the night a world's suite is first quarantined, with chance 1/2 its rate falls to p/10
+  for the rest of the world ("repaired"), else it is unchanged. Chosen a priori: the factor is large
+  enough that a rule which reads repair at all must show it;
+- recall 1.0 every night (every live drill scores 1.0).
+
+**Definitions, fixed now.** A *false promotion* is a world that is ever at RED_TRIGGER on a night when
+its current true rate is above `FALSE_ALARM_FLOOR` (1/370). A *lift* is QUARANTINED -> AMBER_ONLY.
+*Lift share* is, among worlds quarantined at least once, the share lifted within 120 nights of the
+first quarantine (120 chosen a priori: four 28-run windows plus margin).
+
+**Leg L (the live record, read-only).** (i) The clean-run count derived from the two ledgers before
+2026-12-03, run twice. (ii) The whole record replayed through the (S7) wrapper, unbarred.
+
+**Invariants. Every bar is judged PER SEED and per dependence arm, never pooled (fixed in step 3).**
+
+| | Invariant | Bar | If it fails (materiality) |
+|---|---|---|---|
+| I1 | NEW suites: false-promotion share under (S7) is LOWER than under (S5), in each dependence arm | strictly lower, every seed, both arms | the phase boundary buys nothing over nightly looks: decision 2 of step 3 is withdrawn and promotion is recommended nightly, on cost alone |
+| I2 | Lift share under (S7): repaired minus unrepaired | at least 0.10, every seed, both arms | the 28-run window does not tell a repair from a quiet spell (Gruber wins): the exit is restated in the ask as an EXPIRY, not evidence of repair, and W is flagged as unsupported |
+| I3 | (S0): lifts and promotions | exactly 0 | the wrapper is wrong; the gate is void |
+| I4 | Leg L (i): the derived clean-run counts | ALIVE 13, ARCHITECTURE 48, CORRECT 2, DOUBLE_LOOP 26, GROUNDED 15, PRODUCTIVE 5; identical twice | the count is not derivable from the ledgers (Break S7-1): the build may not ship the window |
+| I5 | Leg L (ii): nights at RED_TRIGGER for every checker under (S7) | 0 | (S7) is not "nothing a loop reads changes on the record": step 3's reason 5 is void |
+| I6 | A planted suite, eligible and exit-ready, QUARANTINED on a phase-boundary night, stepped TWICE that night | AMBER_ONLY after both calls | one step a night does not hold (Break S7-2) |
+| I7 | Reported, NOT a bar: false-promotion shares for (S1), (S5), (S7) by arm and start; lift shares by rule; nights quarantined, median, by rule | none | none: the measurement |
+
+**Plants (each must make the gate FAIL).**
+
+- `--plant-nightly-promotion`: (S7) looks at promotion every night. I1 must fail ((S7) equals (S5)).
+- `--plant-no-guard`: (S7) does not keep `stepped_on` and reads the boundary from the calendar day. I6
+  must fail.
+- `--plant-window-from-state`: the clean-run count starts at zero at deploy instead of from the
+  ledgers. I4 must fail.
+
+**Predictions, stated now.** I1 holds (4 looks a year against 365). I2 holds in the independent arm;
+in the clustered arm it is the invariant most likely to fail, because a burst checker shows long
+quiet spells whether repaired or not. I3 to I6 hold.
+
+**What is not tested.** Whether a lifted quarantine changes what anyone does (report lines only).
+Whether H12's statistic should change ((S6), out of scope). A checker whose rate drifts slowly rather
+than dropping at a repair.
+
+**Break-test of this pre-registration (drill step 14).**
+
+- *Reused holdout:* the live record shaped the options; it enters the gate only as leg L's exact
+  counts and three stated parameters. No bar is fitted to it.
+- *Hindsight labels:* a world's rate, arm and repair are drawn before its nights and are never read by
+  the stepping rules.
+- *Small N per cell:* 2,000 worlds a seed, 500 per arm and start. I1 counts NEW worlds (about 500 per
+  arm); I2 counts quarantined worlds, which A14's rates put at a majority. Both are shares of hundreds.
+- *Uncounted trials:* one design. A bar changed after a run is a new trial and is recorded as one.
+- *Cost differences:* none; no cost figure is touched.
+- *A settled ruling it re-opens:* none. H10, H12, R-7, R-CL114-1 (E) and CL-270 are read, not changed.
+  W = 28 is CL-270's window reused, PROVISIONAL.
+- *An existing module it duplicates:* none. The gate imports the shipped record and phase calendar;
+  A14's `mc_cl114_1_enrolment.py` simulates enrolment, not stepping, and is not re-run.
