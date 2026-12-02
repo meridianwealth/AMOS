@@ -373,7 +373,7 @@ def fragility_fields(models, *, ts: str, state: str, margin: float, age: int,
                        "candidate_basis": ca.basis,
                        "candidate_version": RF.ALIGNED_VERSION,
                        "note": "recorded, not acted on; candidate is not "
-                               "the ruled forecaster (R-EST-9)"},
+                               "the ruled forecaster (R-EST-16)"},
     }
 
 

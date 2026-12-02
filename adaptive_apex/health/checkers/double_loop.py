@@ -30,9 +30,11 @@ from ..ledger import CheckReceipt
 
 CONTRACT_BASENAME = "goal_contract.json"
 
-#: Ambiguity floor for asking the owner (H19's threshold, reused: if a
-#: weighted-sum goal's ambiguity exceeds 0.10 the checker refuses to
-#: optimise and asks). Nothing new is chosen.
+#: Ambiguity floor for asking the owner: if a weighted-sum goal's ambiguity
+#: exceeds 0.10 the checker refuses to optimise and asks. CHOSEN A PRIORI by
+#: the health checker v8 build (9836fa79, 2026-09-09); no ruling sets it. The
+#: H19 block measured an ambiguity of 0.20 for weighted sums and states no
+#: threshold (CL-106, R-CL106-1, provisional).
 AMBIGUITY_FLOOR = 0.10
 
 

@@ -83,7 +83,7 @@ R24 = {
     "same_path": "every arm and plant reads the same worlds, legs, floors and check days in one run_part",
     "seeds": {"fixed": [61009201, 61009202], "fresh": "--part WORLD SEED with any new seed"},
 }
-SIZE_MAX = 0.05       # criterion S: R-CL-16's ruled 95% confidence
+SIZE_MAX = 0.05       # criterion S: 1 - 0.95, the drawdown limit's confidence (Bailey & López de Prado's 95%, adopted; CL-106)
 POWER_MIN = 0.40      # criterion P: the peer's H1 floor, adopted unchanged
 Z = _norm_ppf(1.0 - DRAWDOWN_CONFIDENCE)
 

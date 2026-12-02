@@ -112,7 +112,7 @@ def test_the_aligned_candidate_spreads_its_exit_over_where_the_state_goes():
 
 
 def test_the_candidate_is_not_the_ruled_forecaster():
-    """Adopting it would re-open R-EST-9; it must not borrow the ruled
+    """Adopting it would re-open R-EST-16; it must not borrow the ruled
     version string or apply the ruled haircut silently."""
     assert rf.ALIGNED_VERSION != rf.MODEL_VERSION
     assert "haircut" not in inspect.signature(

@@ -86,8 +86,10 @@ from adaptive_apex.research.deflated_sharpe import _norm_ppf
 
 #: The confidence for the loss and time quantiles.
 #:
-#: R1 — BASIS: **primary source cited.** R-CL-16: "the 95% confidence is the
-#: same level used for MinTRL and PSR; nothing new is chosen."
+#: R1 — BASIS: **primary source cited.** The 95% of Bailey & López de Prado
+#: (2012, 2014), adopted, the same level as MinTRL's. *(Corrected 2026-12-02,
+#: CL-106 / R-CL106-1, provisional: this comment quoted R-CL-16 as stating the
+#: level; the register text of R-CL-16 states none.)*
 DRAWDOWN_CONFIDENCE = 0.95
 
 #: The penance multiple: recovery takes this many times the fall.

@@ -6,7 +6,7 @@ THE MEASURED OUTCOME — READ THIS BEFORE THE DESIGN BELOW (dated 2026-10-07)
 Nothing below this block was deleted; where it is contradicted, this block
 says so and the older text stays as written.*
 
-**`RegimeForecaster` as ruled (FORECAST-2, R-EST-9 haircut 0.5) LOSES to the
+**`RegimeForecaster` as ruled (FORECAST-2, R-EST-16 haircut 0.5) LOSES to the
 right baseline, in every world measured.** `scripts/mc_f11_regime_modules.py`
 re-measured it from this file's own code (seed 7; byte-identical on re-run;
 artifact `artifacts/mc_f11_regime_modules.json`), 40/20/40 calendar split,
@@ -44,7 +44,7 @@ monitor on the forecaster's own target and beats `HorizonClimatology` in all
 three worlds (+3.3%, +1.4%, and +4.8% on the untouched holdout — the
 pre-registered criterion, intervals clear of zero). It is a CANDIDATE, wired
 to no consumer: adopting it in place of the ruled composition is a question
-about R-EST-9, which is Hussain's (ledger, F11 addendum).
+about R-EST-16, which is Hussain's (ledger, F11 addendum).
 
 **The 96.4% in the next section is ONE-BAR persistence** on the cross-asset
 detector. This forecaster answers at five bars, where persistence measured
@@ -112,7 +112,8 @@ FAMILY = "regime.forecast.transition"
 #: reason the field exists.
 MODEL_VERSION = "FORECAST-2"
 
-#: **R-EST-9 — THE CALIBRATION HAIRCUT. Ruled by Hussain, 2026-08-25.**
+#: **R-EST-16 — THE CALIBRATION HAIRCUT. Ruled by Hussain, 2026-08-25.** (Titled R-EST-9 in
+#: ledger addendum 82; the register's R-EST-9 is the 2026-08-14 oracle ruling.)
 #:
 #: The exit monitor's probability is shrunk toward the base rate before it is
 #: allowed to move the forecast:
@@ -171,7 +172,7 @@ DEFAULT_BASE_RATE = 0.5
 class Forecast:
     """A distribution over states at `horizon_bars` ahead."""
 
-    #: **READ THIS, NOT `most_likely`, WHERE YOU CAN** (R-EST-9, 2026-08-25).
+    #: **READ THIS, NOT `most_likely`, WHERE YOU CAN** (R-EST-16, 2026-08-25).
     #: The entire measured value of this forecaster lives in the distribution.
     #: On the held-out 40% of 23 instruments the distribution beats persistence
     #: by 17.6% on Brier score, while the argmax beats it by exactly 0.00% —
@@ -293,7 +294,7 @@ class RegimeForecaster:
         not treated as "no chance of exit", which would be a confident claim
         made out of an absence.
 
-        **THE HAIRCUT IS APPLIED HERE, NOT IN THE MONITOR** (R-EST-9, ruled
+        **THE HAIRCUT IS APPLIED HERE, NOT IN THE MONITOR** (R-EST-16, ruled
         2026-08-25). The monitor's job is to report what it believes; shrinking
         its output at the source would destroy the raw probability that
         `ExitAssessment.probability` is supposed to carry, and would silently
@@ -341,12 +342,12 @@ class RegimeForecaster:
             # Reporting the raw figure here would describe a forecast nobody
             # made. The raw value is recoverable from the note.
             exit_probability=p_exit,
-            note=(f"R-EST-9 haircut {haircut} applied: raw {raw:.4f} shrunk "
+            note=(f"R-EST-16 haircut {haircut} applied: raw {raw:.4f} shrunk "
                   f"toward base {base:.4f} giving {p_exit:.4f}. The monitor "
                   "discriminates (AUC 0.814) but overstates loud alarms by up "
                   "to 42pp; the haircut corrects the level, not the ranking."
                   if haircut != 1.0 else
-                  f"R-EST-9 haircut DISABLED (1.0); raw probability {raw:.4f} "
+                  f"R-EST-16 haircut DISABLED (1.0); raw probability {raw:.4f} "
                   "used unshrunk. This is the pre-ruling behaviour and loses "
                   "6.02% accuracy against persistence."))
 
@@ -520,7 +521,7 @@ class AlignedForecaster:
     The design came AFTER the first two worlds' test slices were read, so
     only the third is a clean test of it; one design, counted as one trial.
 
-    **NO HAIRCUT, AND THAT IS WHY IT IS NOT THE DEFAULT.** R-EST-9 rules that
+    **NO HAIRCUT, AND THAT IS WHY IT IS NOT THE DEFAULT.** R-EST-16 rules that
     the exit monitor's probability is shrunk by 0.5 before it moves a
     forecast. This monitor answers a different question, and validation chose
     three different haircuts in three worlds (0.5, 0.4, 1.0). A haircut is a
@@ -560,7 +561,7 @@ class AlignedForecaster:
                         exit_probability=p,
                         note=("monitor fitted on P(state differs at H); mass "
                               "spread over the climatology's off-diagonal; "
-                              "no R-EST-9 haircut — a candidate, not the "
+                              "no R-EST-16 haircut — a candidate, not the "
                               "ruled forecaster"))
 
 

@@ -8,7 +8,7 @@ runs until stopped and the log is the simulation record.
 **WHY THE DETECTION HALF ONLY.** The forecasting half is not wired in, and
 that is deliberate: measured 2026-08-25, the forecaster reproduces persistence
 exactly (lift +0.00%, turn accuracy 0.0% across 2,337 turns) unless the decay
-monitor feeds it, and even wired it loses 4.02% to persistence. R-EST-9's
+monitor feeds it, and even wired it loses 4.02% to persistence. R-EST-16's
 haircut recovers that on Brier score but the gain lives in the DISTRIBUTION,
 and nothing downstream reads distributions yet. So this records what the
 market IS, not what it will be.

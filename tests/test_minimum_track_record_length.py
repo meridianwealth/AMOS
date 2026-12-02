@@ -145,9 +145,10 @@ def test_a_confidence_outside_zero_to_one_is_refused(bad):
 
 
 def test_the_confidence_matches_the_level_the_estate_already_uses():
-    """R-CL-16: 'the 95% confidence is the same level used for MinTRL and PSR;
-    nothing new is chosen'. Two confidence levels in one gate would be a
-    threshold nobody ruled."""
+    """The 95% of Bailey & Lopez de Prado (2012), adopted, the same level as the
+    drawdown stop-out's. Two confidence levels in one gate would be a threshold
+    nobody ruled. (Corrected 2026-12-02, F25 / CL-106, R-CL106-1 provisional:
+    this docstring quoted R-CL-16 as stating the level; R-CL-16 states none.)"""
     assert MINTRL_CONFIDENCE == 0.95
 
 

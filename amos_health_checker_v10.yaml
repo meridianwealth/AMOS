@@ -1461,6 +1461,13 @@ rulings:
       provided this surface reports "unmeasured - awaiting ruled opportunity
       list". Weekly cadence against the list; new list entries are I-class
       inputs, never scraped in by the checker itself.
+      (Dated note 2026-12-02, F25 / CL-1032, session A1: the "until provided"
+      clause above is STALE and stands corrected by this note, not rewritten.
+      The definition and the seed list were PROVIDED on 2026-09-09, ledger
+      addendum 223: Hussain's ruled criterion "top gainers of the day for the
+      past week on Kraken spot, as opportunities we should have captured",
+      mechanised by the ledger as top 3 per UTC day on the screened
+      tradeable universe. The 3 is the ledger's count, not his words.)
     provenance: v2.1 ss35-36, s57; grade E until the step-16 planted world exists
   H38a:
     title: REMEDIATION CONTROLLER v0 - ORCHESTRATE-ONLY (RATIFIED 2026-09-08)

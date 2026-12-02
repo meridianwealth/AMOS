@@ -223,11 +223,13 @@ def probabilistic_sharpe(*, sharpe: float, threshold: float,
 
 #: Confidence for the minimum track record length.
 #:
-#: R1 — BASIS: **primary source cited**, and it is not a new choice. R-CL-16
-#: states in terms that *"the 95% confidence is the same level used for MinTRL
-#: and PSR; nothing new is chosen"*, and the drawdown stop-out quantile uses
-#: the same level. Picking a different one here would put two confidence
-#: levels in one gate.
+#: R1 — BASIS: **primary source cited.** Bailey & López de Prado (2012), "The
+#: Sharpe Ratio Efficient Frontier", state MinTRL "subject to a confidence level
+#: of 95%": the level is their choice, adopted here, and the drawdown stop-out
+#: quantile uses the same level. Picking a different one here would put two
+#: confidence levels in one gate. *(Corrected 2026-12-02, CL-106 / R-CL106-1,
+#: provisional: this comment quoted R-CL-16 as stating the level; the register
+#: text of R-CL-16 states none.)*
 MINTRL_CONFIDENCE = 0.95
 
 

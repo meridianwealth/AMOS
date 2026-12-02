@@ -115610,3 +115610,160 @@ LEFTOVERS: intraday flags stay watch-only, with no finer file to refute them —
 LEFTOVERS: NOVO-B.CO zero-volume holiday bars reach the judged series — `CL-1026`
 
 FILES. `adaptive_apex/series/print_repair.py` (new), `scripts/loop_background.py`, `tests/test_cl97_print_repair.py` (new), `research/R-CL97-1-bad-print-alter.md`, `research/measure_cl97_shadow_flags.py`, `research/measure_cl97_zero_volume_bars.py`, `scripts/mc_cl97_1_corroborated_repair.py`; vault `05-build/open-items.md` (the CL-15 and CL-97 Status cells; row CL-1026); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1508 — F25 GOV-CITED-RULINGS: CL-1032 BUILT (the H37 master's stale "awaited" corrected by dated note); CL-106 BUILT PROVISIONAL on R-CL106-1 (each figure's comment now cites the record that carries it; the calibration haircut registered as R-EST-16), and CL-918 BUILT as RULED (R-COV-12 is the ledger's formulation; EVT-013's 0.10 stays PROPOSED) (2026-12-02, session A1, worktree wt-A1)
+
+### 1. What was wrong (R4, with file and quote)
+
+`HC.arch.cited_values` (addendum 594) read 7 UNBACKED and 1 MISNAMED on the tree at 4ae6c300. Seven
+constants cited an owner that does not state their figure, for example
+`adaptive_apex/health/checkers/double_loop.py` *"H19's threshold, reused: if a weighted-sum goal's
+ambiguity exceeds 0.10"*, where H19 says only *"ambiguity 0.20"*. `regime_forecast.py` titled
+*"R-EST-9 — THE CALIBRATION HAIRCUT"*, while the register's R-EST-9 is the 2026-08-14 statsmodels
+oracle ruling.
+
+CL-918: R-COV-12 called EVT-013's criterion *"ratified"* and was stored as `OPERATOR_VERBATIM`.
+Nothing ratifies the criterion, and the ruling has no quoted original.
+
+### 2. The ruling (R-CL106-1), self-resolved PROVISIONAL, four steps READY
+
+The research is `research/R-CL106-1-cited-owners-ask.md`:
+
+| Step | Commit |
+|---|---|
+| step 1 | 99a19534 |
+| step 2 | 3d105e88 |
+| step 3 | 71c3c652 |
+| pre-registration | 51d20350, amended 59b19a18, ff581482, cba30446 |
+| gate r1 | c1bed4b5, VOID |
+| gate r2 | 0d5babe7 |
+| results | 129e3f4e |
+
+`tools/ask_readiness.py` reads READY at 1e9f6b17. Step 1 read the ledger for each pair, and the row's
+premise held for only four of the eight:
+
+- **The two 28-day windows are RULED.** Addendum 257 records Hussain's *"confirm"* on *"the SAME
+  3-in-28-day escalation"*. The code was right and cited the wrong record.
+- **MOVER_RATE 3/day.** Addendum 223 holds his ruled criterion *"top gainers of the day"*. The
+  count is the ledger's own: it records *"top 3 per UTC day"*.
+- **AMBIGUITY_FLOOR 0.10 has no ruling.** It was chosen a priori in 9836fa79.
+- **The three 0.95/0.05 figures** are Bailey & López de Prado's 95%, adopted. Bailey & López de
+  Prado (2012) give it as *"subject to a confidence level of 95%"*, grade A, read in full. R-CL-16
+  states no level.
+- **The haircut is ruled** (addendum 82) and had no register entry.
+
+Recommended and built: option 1′. Each citation now names the record that carries the figure, and
+no figure moves.
+
+Gate r2 read GREEN on seeds 106, 20261202 and 3250508981, with all four plants RED:
+
+| Check | Result |
+|---|---|
+| UNBACKED after the change | 0 |
+| values unchanged | 7 of 7 |
+| misnamed | 0 |
+| R-EST-9 left | only in the two-line alias |
+| R-EST-9 lines elsewhere | 24 untouched |
+
+### 3. What was built (the gap, R3)
+
+- Seven comments carry the wording the gate scored, byte for byte (W1-W7 of the pre-registration).
+- `ruling_register.py` gains **R-EST-16**, the calibration haircut (2026-08-25, LEDGER_FORMULATION),
+  with a FORWARD alias from addendum 82's R-EST-9. This follows R-CL-16 / R-EST-3o's precedent.
+- Every haircut citer in `regime_forecast.py`, `scripts/cross_asset_loop.py`,
+  `scripts/regime_loop.py`, `tests/test_forecast_haircut.py` and `tests/test_f11_regime_modules.py`
+  now reads R-EST-16.
+- Forecast notes written from now on say R-EST-16. Older records keep R-EST-9, which the alias
+  covers.
+- The docstring of `tests/test_minimum_track_record_length.py`
+  `test_the_confidence_matches_the_level_the_estate_already_uses` is corrected by function
+  identity. Its assertion is unchanged.
+
+**What it does that the check does not require.** The detector needed only the seven comments to
+stop claiming. The build also:
+
+- registers the haircut, so the register can answer for it;
+- moves every citer, not only the titled one;
+- corrects the one ruling that leaned on the false quote (section 5);
+- logs the stale H37 master as its own row.
+
+CL-918, as RULED (ledger note 6d451fde, R-CL918-1 option (a)):
+
+- R-COV-12's `text_provenance` is now `LEDGER_FORMULATION`. A dated correction in its basis says
+  "ratified" was the ledger's own word, and that the criterion is PROPOSED until a production
+  consumer is wired with a measured rate of fires.
+- The text and substance of R-COV-12 stand.
+- `ruled_figures.py` notes that R-COV-12 mentions the 0.10 and does not set it.
+- `regime_events.py` carries the dated note.
+- No number, scenario or code path changes.
+
+### 4. Proof
+
+- `tests/test_cl106_cited_owners.py`, 10 tests: 9 plants and 1 twin.
+  - On a HEAD export: **9 failed, 1 passed** (the plants RED, the twin GREEN).
+  - On the build: **10 passed**.
+- The live detector over the whole tree reads **0 UNBACKED, 0 misnamed**, so the condition behind
+  WO-2026-10-06-0003 goes quiet. The nightly scores that.
+- Focused set (`tools/suite_time.py focused`, the 16 changed paths): 776 collected, 775 passed, 1 failed. The failure was `tests/test_ruling_register_conformance.py::test_every_ruling_in_force_appears_in_the_ledger`, which wants R-EST-16 named in the ledger. This addendum names it, and the test was re-run after it was appended (section 7).
+- CL-1032's two files: `tests/test_health_spec_true_up.py`, `tests/test_cl106_cited_owners.py`, `tests/test_cl761_paper_book.py` and `tests/test_cl990_gate_budgets.py`, 56 passed. The derived build MD is byte-identical after `tools/gen_health_build_md.py`.
+
+### 5. Dated notes on earlier addenda (append-only; the earlier text stands as written)
+
+- **Under addendum 477, item (a):** the quote *"PSR's 0.95 and MinTRL's confidence the same level by
+  R-CL-16's own words ("nothing new is chosen")"* is not R-CL-16's. R-CL-16's register text states
+  no confidence level. The 95% is Bailey & López de Prado's, adopted. Item (a)'s 5% stands on its
+  first ground alone: R-KILL-4's *"Significance level ALPHA = 0.05"*, which the register carries.
+- **Under addendum 82 (the second heading of that number, the calibration haircut):** the id this
+  addendum gives the haircut, R-EST-9, was already the 2026-08-14 oracle ruling. The haircut is
+  registered as R-EST-16, and R-EST-9 here remains a valid alias.
+
+### 6. Named and not done
+
+- (a) **CL-1032, logged and BUILT in this hand.** The H37 block of `amos_health_checker_v10.yaml`
+  still said the opportunity list is awaited, 84 days after addendum 223 landed it. It was logged
+  through the door (vault 918dc27, door lines 0d07092e). A dated note in the H37 text now corrects
+  it, and the stale clause stands as written. Health-checker upgrades need no ruling (Hussain,
+  2026-10-05). The derived MD is unchanged.
+- (b) **The detector does not read a false claim within 100 characters of any basis word.** Run 1
+  of the gate was VOID for exactly this reason. This is `CLAIM_REACH`, chosen a priori in addendum
+  594. It is stated here and not changed.
+- (c) **Limit 1a.** A ruling given only in chat and never written down cannot be recovered. Four
+  figures are labelled as chosen a priori or source-adopted on the record as it stands.
+
+RULINGS: R-CL106-1 SELF-RESOLVED, PROVISIONAL. It is built as recommended in
+research/R-CL106-1-cited-owners-ask.md and sent to amos-assistant for Hussain's confirm. On a "no"
+for any pair, that pair's comment is restored, and nothing else depends on it. The claim was taken with `--no-ruling-check`. The provisional route refused it because `provisional_build.kept_kinds` read the word "Sharia" in CL-918's row. That word is only an analogy to S13, and the row is about EVT-013's regime threshold. Hussain was asked at A1's terminal, "may I build F25 now (CL-918 as ruled, CL-106 provisional on R-CL106-1)", and answered verbatim *"yes"*, 2026-12-02 ~17:09Z. CL-1032 is engineering's and needs no ruling. CL-918 was RULED
+by Hussain (ledger note 6d451fde, "the ones which are ready are ratified") and is built as ruled.
+
+FILES:
+
+- Edited:
+  - `adaptive_apex/governance/ruling_register.py`
+  - `adaptive_apex/health/checkers/double_loop.py`
+  - `adaptive_apex/health/closure_chain.py`
+  - `adaptive_apex/health/gap_escalation.py`
+  - `adaptive_apex/health/ruled_figures.py`
+  - `adaptive_apex/research/deflated_sharpe.py`
+  - `adaptive_apex/research/design_sims/tablesim.py`
+  - `adaptive_apex/research/drawdown_limit.py`
+  - `adaptive_apex/runtime/regime_events.py`
+  - `adaptive_apex/runtime/regime_forecast.py`
+  - `scripts/cross_asset_loop.py`
+  - `scripts/mc_cl199_forward_stopout.py`
+  - `scripts/regime_loop.py`
+  - `tests/test_f11_regime_modules.py`
+  - `tests/test_forecast_haircut.py`
+  - `tests/test_minimum_track_record_length.py`
+- Edited for CL-1032: `amos_health_checker_v10.yaml`.
+- New: `tests/test_cl106_cited_owners.py`.
+- Research, committed earlier:
+  - `research/R-CL106-1-cited-owners-ask.md`
+  - `research/measure_cl106_owners.py`
+  - `scripts/mc_cl106_cited_owners.py`
+  - `scripts/mc_cl106_cited_owners_r2.py`
+  - `artifacts/cl106_owners/`
+  - `artifacts/mc_cl106/`
+
+### 7. After appending
+
+`tests/test_ruling_register_conformance.py`, the whole file: 32 collected, 32 passed after this addendum was appended (the one focused failure is cured).

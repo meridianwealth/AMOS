@@ -58,7 +58,11 @@ from adaptive_apex.runtime.regime_assess import RegimeCall
 
 EVENT_REGIME_STATE_CHANGED = "REGIME_STATE_CHANGED"
 
-#: PROPOSED 2026-08-13, awaiting ratification. See the module docstring for the
+#: PROPOSED 2026-08-13, awaiting ratification. *(Dated note, 2026-12-02, F25 / CL-918: R-CL918-1
+#: option (a), RULED by Hussain, ledger note 6d451fde: it stays PROPOSED until a production consumer
+#: is first wired to EVT-013 with a measured rate of fires under an unchanged regime. Ruling R-COV-12
+#: MENTIONS this 0.10 and does not set it; its "ratified" was the ledger's word, corrected in the
+#: register. research/R-CL918-evt013-criterion-proposed-or-ratified.md.)* See the module docstring for the
 #: derivation; the floor's job is to make an unsubstantiated label switch
 #: impossible to fire, and any value strictly above zero achieves that.
 TOTAL_VARIATION_THRESHOLD = 0.10

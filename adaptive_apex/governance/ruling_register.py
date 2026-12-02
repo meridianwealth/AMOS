@@ -1046,6 +1046,32 @@ RULINGS: tuple = (
                "BEFORE registration, and the kind of text stored is "
                "declared in `text_provenance` rather than assumed."),
     ),
+    # F25 / CL-106 (session A1, 2026-12-02; R-CL106-1, PROVISIONAL, research/R-CL106-1-cited-owners-ask.md):
+    # the calibration haircut was ruled in ledger addendum 82 under the id R-EST-9, which the 2026-08-14
+    # backfill had already given the oracle ruling above. One id named two rulings and the haircut had no
+    # entry. It is registered here under its own id; the mapping is FORWARD, as R-CL-16 / R-EST-3o's.
+    Ruling(
+        ruling_id="R-EST-16",
+        ratified_on="2026-08-25",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "The exit monitor's probability is shrunk toward a base rate before "
+              "it is allowed to move a regime forecast: p_adj = base + 0.5 * "
+              "(p_raw - base)"),
+        basis=("THE CALIBRATION HAIRCUT. Ledger addendum 82 (the second heading "
+               "numbered 82), 'R-EST-9, the calibration haircut. RULED 2026-08-25 "
+               "(Hussain)', 'Proposed by Hussain during the library re-run'; the "
+               "formula is the ledger's own line, so the text is a formulation, not "
+               "a quote. Alias: R-EST-9 as titled in addendum 82 and in code before "
+               "2026-12-02, which remains valid there - the mapping is FORWARD, not a "
+               "rewrite. The register's R-EST-9 is the 2026-08-14 oracle ruling. "
+               "Registered by F25 / CL-106 (R-CL106-1, provisional). The F11 fold "
+               "(regime_forecast.py's dated block) measured that the ruled "
+               "composition loses to HorizonClimatology; adopting another is "
+               "Hussain's, and this entry changes nothing about that."),
+    ),
     Ruling(
         ruling_id="R-EST-14",
         ratified_on="2026-08-14",
@@ -1272,7 +1298,9 @@ RULINGS: tuple = (
         ratified_on="2026-08-14",
         ratified_by="Hussain",
         status=RulingStatus.IN_FORCE,
-        text_provenance="OPERATOR_VERBATIM",
+        # ~~OPERATOR_VERBATIM~~ corrected 2026-12-02 (F25 / CL-918, R-CL918-1 option (a), RULED by
+        # Hussain, ledger note 6d451fde): no quoted original of this text exists in the ledger.
+        text_provenance="LEDGER_FORMULATION",
         text=(
               "build_rg1_1 drives a real distribution change through detect so "
               "REGIME_STATE_CHANGED is emitted by Apex's own machinery under "
@@ -1284,7 +1312,17 @@ RULINGS: tuple = (
         basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
                "ledger record was located by word-boundary search "
                "BEFORE registration, and the kind of text stored is "
-               "declared in `text_provenance` rather than assumed."),
+               "declared in `text_provenance` rather than assumed. "
+               "DATED CORRECTION 2026-12-02 (F25 / CL-918, R-CL918-1 option (a), "
+               "RULED by Hussain, ledger note 6d451fde, 'the ones which are ready "
+               "are ratified'): the word 'ratified' in this text is the ledger's "
+               "own, not Hussain's. EVT-013's criterion (support-set change OR "
+               "total variation >= 0.10) is PROPOSED, as addendum 46 and "
+               "regime_events.py say, until a production consumer is first wired "
+               "to it with a measured rate of fires under an unchanged regime. "
+               "This ruling MENTIONS the 0.10 and does not set it. Its substance "
+               "stands: the builder drives a real change through detect and never "
+               "writes the event. research/R-CL918-evt013-criterion-proposed-or-ratified.md."),
     ),
     # ══════════════ ADDENDA 77-78's RULINGS, REGISTERED (act 2, 2026-08-18)
     #

@@ -1,4 +1,4 @@
-"""R-EST-9 — the calibration haircut, ruled by Hussain 2026-08-25.
+"""R-EST-16 — the calibration haircut, ruled by Hussain 2026-08-25.
 
 **WHY THIS FILE EXISTS AT ALL.** The haircut changed what
 `RegimeForecaster.forecast` returns for every exit-weighted call, and the 16

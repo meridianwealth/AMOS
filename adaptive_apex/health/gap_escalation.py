@@ -47,7 +47,8 @@ from adaptive_apex.health.learning_health import (PROCESS_ROOTS,
 FINDINGS = "data/health/findings.jsonl"
 WORK_ORDERS = "data/health/work_orders.jsonl"
 
-#: H33's own window (the class_maturity note: "recurring past 3 in 28 days").
+#: The window of the H33 recurrence escalation, 28 days: RATIFIED in ledger
+#: addendum 257 (Hussain, "confirm", "3-in-28-day"); the H33 block states none (CL-106).
 WINDOW_DAYS = 28
 
 #: The one mapping ruled on 2026-09-22. A gap class absent from this map

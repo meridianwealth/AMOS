@@ -75,6 +75,8 @@ BINDINGS: Tuple[Binding, ...] = (
     _b("R-REG-3", 0.40, "The ICC ceiling is pinned at 0.4000",
        ("adaptive_apex/scenarios/gate_review.py", "PLANNING_ICC")),
     _b("R-COV-9", 160.0, "the round-trip cost basis is 160.0 bps", ("config/system.yaml", "round_trip_cost_bps")),
+    # F25 / CL-918 (R-CL918-1, RULED, ledger note 6d451fde): R-COV-12 MENTIONS EVT-013's 0.10 and does
+    # not set it; the criterion is PROPOSED. Kept bound so the site is still compared with the quote.
     _b("R-COV-12", 0.10, "total variation >= 0.10",
        ("adaptive_apex/runtime/regime_events.py", "TOTAL_VARIATION_THRESHOLD")),
     _b("R-KILL-4", 0.05, "Significance level ALPHA = 0.05",

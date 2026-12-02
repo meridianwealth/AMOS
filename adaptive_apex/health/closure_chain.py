@@ -103,7 +103,9 @@ LESSONS_BASENAME = "closure_lessons.jsonl"
 #: reads RESOLVED — the estate's persistence figure, reused (3).
 RESOLVED_GREEN_DAYS = AMBER_PERSISTENCE_DAYS
 
-#: H33's window: "3 in a 4-week window" (learning_health.RECURRENCE_LIMIT).
+#: The window of the H33 recurrence escalation, 28 days: RATIFIED in ledger
+#: addendum 257 (Hussain, "confirm", on "the SAME 3-in-28-day escalation every
+#: other class uses"). The H33 block in the master states no window (CL-106).
 CHART_WINDOW_DAYS = 28
 
 #: H38a: the route each fix class lands through. C and I diagnostic-only
