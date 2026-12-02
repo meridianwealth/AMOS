@@ -115873,3 +115873,47 @@ Its Status cell is written as CLOSED with that evidence. But `tools/register_ord
 RULINGS: none.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum); `adaptive_apex/governance/fold_notes/F25-GOV-CITED-RULINGS.json` (CL-106 line withdrawn).
+
+## Addendum 1512 — F230 / CL-1003 BUILT at fd2727d2: the forward record charges a verdict of record the cost of ITS OWN DAY when its row carries none, through creation's own pricing, now one function (`loop_background.price_cell`); 2,371 of 2,372 cost-less verdicts are walked instead of refused (session A9, worktree wt-A9, 2026-12-02)
+
+Session A9, worktree wt-A9. Row CL-1003 (vault `05-build/open-items.md`, OPEN, eng, ruling "no"), on F230-REJECTED-CELL-OUTCOMES, in the order amos-assistant set: CL-1016, the R-CL880-1 provisional build, then this row. Note `research/R-CL1003-forward-charge.md`, every drill section.
+
+**The gap (R3).** `adaptive_apex/health/forward_separation.py` `follow` read a cell's charge only from its row: `cost_side = float((row.get("cost") or {}).get("round_trip_bps") or 0.0) / 2e4`. The `cost` block was born in the F10 fold (9f8f39e2, addendum 685). Every judged row before 2026-10-12 has none, and neither do the hold route's rows to 2026-10-29 (given the charge by CL-503). Those cells were charged 0, refused by the shipped engine (`PaperMisuse: cost_side must be positive`), and excluded. That was 2,355 of 3,393 verdicts of record (69%, the row's own measurement), so the doors were read on the cells judged after October only.
+
+**Built.**
+- `scripts/loop_background.py` `price_cell` (and `CellPrice`). Creation's F10 pricing block was MOVED out of `prepare_instrument` VERBATIM, with its ruled history: 163 lines, byte-equal to the block at d955ce73 (CRLF normalised, checked line by line). `prepare_instrument` now calls it. One function prices a cell for creation and for any reader of an old verdict.
+- `adaptive_apex/health/forward_separation.py` `charge_for`. It takes the row's charge where the row carries one. Otherwise it asks `price_cell` AS OF the verdict's day, on the bars up to that day only. `universe_specs` merges the root's universe in `main`'s precedence. `follow` records `charge_source` (`row` or `repriced_at_verdict`) and `charge_basis`. A cell that cannot be priced is excluded with its own reason ("no charge at the verdict's day: ..."), never charged 0. `build_record` prices from its own root's universe. The B7 nightly calls are unchanged: they run from the release, whose REPO is the root.
+
+What it does that the check does not require: the plants need a cost-less verdict walked at a supplied charge. The build makes that charge creation's own, as of the verdict's day, through the same code that charges a new cell. Every cell also says which kind of charge it carries, so a reading can be taken on recorded charges alone.
+
+**Measured (derived from data; live stores read-only, 2026-12-02, `research/measure_cl1003_charge.py` and `research/measure_cl1003_reprice.py`, as of 2026-12-01):**
+- 3,403 verdicts of record; 1,031 carry a row charge, 2,372 do not.
+- The registry alone prices 4 of the 2,372 as of their own day, and 209 more only by a schedule registered later; 2,159 on neither date. So a registry-only re-price (CL-219's precedent, `scripts/replay_cl219_passes.py`) would leave 91% of the gap. It was ruled out in the differential.
+- Reach of the chain: 2,371 of 2,372 priced (class_interim 2,362, venue_measurement 5, registry 4). SAR.US has no universe entry and is excluded with that reason.
+- Fidelity, on the 1,031 recorded charges (the charge removed, re-priced at the row's own day):
+
+  | recorded source | n | within 1 bps | max abs bps |
+  |---|---|---|---|
+  | registry | 18 | 16 | 3.46 |
+  | venue_measurement | 30 | 28 | 3.00 |
+  | class_interim | 983 | 704 | 170.88 |
+
+  By ISO week, agreement is exact (31 of 31 within 1 bps, max 0.16) from 2026-W48, when the interim rules stopped changing. Every earlier miss is a verdict judged under an interim rule ruled LATER (CL-284, F82 / CL-282), or a registry schedule since restated (XAUUSD, CHFZAR; CL-779's ground, A13).
+- **So a re-priced charge is today's ratified rules on the day's dated inputs, never the day's own charge.** Before the fold, the day's own charge was the bucket-keyed constant, ruled wrong in addendum 685. On average today's rules charge more (+4.08 bps mean on the interim cells): the conservative side. Pricing costs a median of 0.042 s a cell.
+
+**Tests.**
+- `tests/test_cl1003_forward_charge.py` (new, 5 nodes). The four plants were RED on 065d11ec: three on `follow`'s missing pricer (TypeError), and `price_cell` absent by construction. The twin calls `follow` exactly as before, and its first HEAD run failed only on a new constant, fixed in the twin. All 5 pass.
+- Focused, `tools/suite_time.py focused --run` on the five paths: 2,049 collected, 2,044 passed, 4 failed, 1 skipped. None of the four is in this build's files:
+  - `test_cl115_cited_rulings.py` x2: R-EST-16, cited by `scripts/mc_cl106_cited_owners.py` and `scripts/mc_cl106_cited_owners_r2.py`;
+  - `test_done_index.py` x2: vault row CR-GOV-READINGS (line 276, BUILT with no date), and `scripts/mc_cost_block_symbol_ns.py`, held by no commit.
+- Live lane: 41 collected, 41 passed.
+- The focused set first caught a red of mine: `test_cl282_non_us_equity_cost.py::test_the_creation_loop_opts_in_at_both_calls` counts exactly two opted-in interim calls in the file, and a condensed copy of the chain beside the inline block made three. The test was not touched. The fold-in, possible once A2 released `prepare_instrument` after landing F18 at d955ce73, restores two.
+- After the re-sync onto 30673be5 (A10's 4b018cf78 in the same file, applied cleanly), the five directly affected files: 43 collected, 43 passed.
+
+**Limit, stated.** The rules applied are today's. The targeting table's membership and the universe's `trade_via` are read as they stand. The fidelity table is the measured size of that. `fix_loop.py diagnose` refused this door-logged row (*"not a live row in the queue"*), so the contract is in the note and is scored by hand: the `PaperMisuse` exclusion key goes quiet on the first record built after this lands.
+
+RULINGS: none yet; none owed (the row needs no ruling, and the reading decides nothing). R-CL880-1 stays with Hussain, READY, and its live act stays held behind `forward_separation.NIGHTLY_WRITES = False`.
+
+LEFTOVERS: none of this row's. The four focused reds above are reported to amos-assistant with their files, not fixed here.
+
+FILES. `scripts/loop_background.py` (`price_cell`, `CellPrice`, `prepare_instrument`), `adaptive_apex/health/forward_separation.py`, `tests/test_cl1003_forward_charge.py` (new), `research/R-CL1003-forward-charge.md` (new), `research/measure_cl1003_charge.py` (new), `research/measure_cl1003_reprice.py` (new), vault `05-build/open-items.md` (CL-1003 Status), `MILESTONE_LEDGER.md` (this addendum).
