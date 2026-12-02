@@ -7,7 +7,7 @@ build"*) the four steps are run here, the recommendation is built PROVISIONAL
 where it is not an act of Hussain's own, and it goes to the assistant with its
 break-test. One commit per step.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 
 ## The question
@@ -176,3 +176,179 @@ it is the measured case for step 7, and it is reported to amos-assistant.
 4. The per-file size guidance for a CLAUDE.md (S1, S1b).
 5. A source that argues AGAINST path-scoped files or hook-served context
    (S1b, S2).
+
+*Dated correction, 2026-12-02 (session A12):* step 1 dates its live-tree read
+"~18:30Z". That is wrong. The progress record that followed the step-1
+commit reads 17:49:18Z, so the read was about 17:45Z. The figure it reports
+is unchanged.
+
+
+## 2. Step 2 — graded sources, full text, at each break
+
+The vendor pages were fetched on 2026-12-02 by a research leg (a subagent
+with fetch tools) and read whole: hooks, memory, the `.claude` directory,
+data usage and cross-session messaging. The hooks quotes came through the
+fetch tool's extractor, so they are as exact as it returns them. The arXiv
+quotes are marked second-hand where the leg could not get the exact sentence.
+Grades follow addendum 411. A vendor's own technical documentation of its own
+product's behaviour is graded A, because it IS the specification. It is not
+a measurement.
+
+| Grade | Source | Read | What it bears on |
+|---|---|---|---|
+| A | Anthropic, Claude Code hooks reference, https://code.claude.com/docs/en/hooks | full page | P0/P1 (who fires the prompt hook); L1 (InstructionsLoaded) |
+| A | Anthropic, Claude Code memory, https://code.claude.com/docs/en/memory | full page | S1, S1b (when a nested file loads, its cap, size guidance) |
+| A | Anthropic, `.claude` directory, https://code.claude.com/docs/en/claude-directory, and data usage, https://code.claude.com/docs/en/data-usage | full pages | L2 (retention) |
+| A | Anthropic, cross-session messaging, https://code.claude.com/docs/en/cross-session-messaging | full page | P1 (what a peer message is) |
+| E | Gloaguen et al. (ETH Zurich / LogicStar.ai), "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?", arXiv 2602.11988 (preprint, not replicated) | full HTML, through the extractor | the source that argues AGAINST more context (S1, S1b, S2) |
+| E | Jaroslawicz et al. (Distyl AI, which sells AI services), "How Many Instructions Can LLMs Follow at Once?" (IFScale), arXiv 2507.11538 (preprint) | full HTML, through the extractor | how far adherence falls as instructions grow |
+| — | Liu et al., "Lost in the Middle" (TACL); Chroma, "Context Rot" | not fetched | **NOT USED** |
+
+### At the breaks of P0 and P1: what fires the prompt hook, and what it receives
+
+*"`UserPromptSubmit` hooks don't fire only on prompts you type. Claude Code
+also runs them on: ... A session-scoped scheduled task firing, including a
+`/loop` iteration; A background subagent reporting back to the session that
+started it; A message another session sends to your main conversation"*
+(hooks, A). **That confirms P0's cost:** the hook RUNS on every peer, task and
+subagent message, which are 4,163 of 5,218 prompts since the fix (step 1, M1).
+
+*"In addition to the common input fields, UserPromptSubmit hooks receive the
+`prompt` field containing the submitted text"* (hooks, A). No documented
+field names a prompt's ORIGIN. The page does not say what `prompt` holds for
+a peer message. Cross-session messaging says *"Claude Code tells B's Claude
+that the message came from another session, not from you"* and *"Claude
+reads the full message"* (A). That describes the model's view, not the
+hook's input.
+
+**So P1 rests on our own evidence, not the vendor's.** Of the 2,841 peer
+messages, 0 draw a row on replay against the transcript text, and 0 drew one
+in life once E5's queued prompts are reattributed. Had the hook received only
+the inner text, without the *"Another Claude session sent a message:"* line
+and the tag, the share would still be low, so silence alone does not prove
+which text it got. P1 therefore needs a matcher that works on EITHER form,
+and a planted run that shows it (step 4).
+
+### At the break of L1: what InstructionsLoaded would add
+
+*"Fires when a `CLAUDE.md` or `.claude/rules/*.md` file is loaded into
+context. This event fires at session start for eagerly loaded files and
+again later when files are lazily loaded, for example when Claude accesses a
+subdirectory that contains a nested `CLAUDE.md` or when conditional rules
+with `paths:` frontmatter match"* (hooks, A). Its fields: `file_path`,
+`memory_type`, `load_reason` (*"`session_start`", "`nested_traversal`",
+"`path_glob_match`", "`include`", or "`compact`"*), `globs`,
+`trigger_file_path`, `parent_file_path`. *"InstructionsLoaded hooks have no
+decision control. They can't block or modify instruction loading ... It runs
+asynchronously for observability purposes."*
+
+**Step 1's break holds, with one addition.** L1's extra over the transcript
+record (L2) is the load REASON and the TRIGGER file, and those matter only for
+lazy loads, of which the estate has none. It also does not cover auto-memory
+(`MEMORY.md`), which the transcript record does (M2: 2,784 AutoMem). If S1b
+ever lands, L1 is what would show which file pulled which index in, and that
+is the only case where it is worth a `.claude` change.
+
+### At the breaks of S1 and S1b: when a folder file loads, and its size
+
+*"Instead of loading them at launch, Claude Code loads each one once Claude
+reads, writes, or edits another file in that subdirectory. Reading includes
+viewing the file with a Bash command that counts as a read, such as `cat` or
+`head` on a single file"* (memory, A). Step 1's folder count (M3) read only
+Read/Edit/Write, so it UNDER-counts loads (a `cat`, `sed -n` or `head` in the
+shell also loads one). The S1b cost is therefore a floor.
+
+*"target under 200 lines per CLAUDE.md file. Longer files consume more
+context and reduce adherence"* (memory, A, guidance and not a measurement).
+On-demand files are capped: *"200K context window: 40,000 characters"*, and
+over the cap *"Claude receives only the start of it"* (memory, A). **S1's
+break is confirmed by the vendor.** `scripts` at 92,468 chars would be cut
+to its first 40,000 in a 200K session, so most of its rows would never arrive.
+S1b's largest index, `scripts` at 16,586, fits. In lines, though, it is 93
+rows plus headings, inside the 200-line target.
+
+*"Project-root CLAUDE.md survives compaction ... Nested CLAUDE.md files in
+subdirectories and rules with `paths:` frontmatter load again on demand"*
+(memory, A). So an index is paid again after every compaction that is
+followed by a touch.
+
+### At the break of L2: is the existing record kept?
+
+*"Claude Code deletes the files in the paths below once they're older than
+`cleanupPeriodDays` ... The default is 30 days"*, and the paths include
+`projects/<project>/<session>.jsonl` (`.claude` directory, A). *"Claude Code
+clients store session transcripts locally in plaintext under
+`~/.claude/projects/` for 30 days by default"* (data usage, A). No settings
+file read here sets `cleanupPeriodDays` (step 1, E6). **L2's break (i) is
+confirmed.** The record lives about 30 days, so a reader that wants history
+must keep a digest of what it read. Step 1's oldest record (2026-10-23) is
+older than 30 days because the sweep goes by file age (modification), not
+first record.
+
+### At the breaks of S1b and S2: the source that argues the other way
+
+The AGENTS.md study (E, a preprint) reads: *"LLM-generated context files
+cause performance drops in 5 out of 8 settings across SWE-bench and
+CTXbench"*, with *"the average resolution rate ... reduced by 0.5% and 2% on
+average"*. Its cost rise (about 20% and 23%) is second-hand and was not quoted
+exactly. It also argues the other way: *"Developer-provided context files
+improve agent performance by 2.4% on average"*, at a cost of up to 19%.
+Scope: Python repositories; it measures task resolution, not rule-following.
+The extractor flagged an internal inconsistency (7% against 2.4%) that the
+leg could not resolve. **Bearing:** a GENERATED index (S1b is generated from
+`POINTERS.md`) is closer to the study's LLM-generated case than to its
+developer-written one only in form. Its content is the developer-written
+rows verbatim. The study cannot settle S1b either way. It does say that
+added context costs steps whether or not it helps, which is S2's break at
+five times the prompt hook's volume.
+
+IFScale (E, a preprint by a seller of AI services): at 500 instructions the
+best models score *"o3 (62.8%)"* and *"grok-3 (61.9% at 500 instructions)"*.
+Scope: *"We focus exclusively on professional report generation with simple
+keyword-inclusion instructions"*. Its bearing is only directional: more
+simultaneous instructions, lower adherence.
+
+### At the breaks of H0, H1 and H2: the record, read before any external source (R2, R4 step 6)
+
+**Step 7 is not unruled.** The ledger holds **R-LAW-3, RULED by Hussain,
+*"yes"*, addendum 942 (2026-10-28)**, carried in
+`adaptive_apex/governance/ruling_register.py` as IN_FORCE: *"the governance
+hooks and deny rules live in the Windows managed settings file with
+allowManagedHooksOnly and permissions.disableBypassPermissionsMode set,
+Hussain's act as the machine's administrator, and the nightly fingerprints
+that file."* Its leftovers (ledger lines 91488-91489) read *"the managed file
+does not exist yet, so the hooks start in the project file — `LIMIT — his
+elevated act when the build is ready to move`"*. A later leftover (line 92746)
+reads *"the hooks sit in a project settings file a session can edit — `LIMIT —
+R-LAW-3's managed file is Hussain's elevated act, and repo_watch fingerprints
+both meanwhile`"*. Read on this machine 2026-12-02: `C:\Program
+Files\ClaudeCode\` does not exist. `adaptive_apex/governance/repo_watch.py`
+`hook_files` hashes the project and managed files, and `compare` raises
+`HOOKS_CHANGED` when the hash moves BETWEEN TWO FINGERPRINTS of one run (a
+close, a gate copy). Nothing compares the live tree's settings or hook files
+against the COMMITTED bytes, so an uncommitted change made before a window
+opens (today's) reads as no change.
+
+R-F164B 11.5 called step 7 *"NEW, Hussain's"* without citing R-LAW-3, which
+predates it by fifteen days. That is R4 clause (a), two owners, and the
+finding is that the record answers: **hook trust is ruled, and its open act
+is Hussain's managed file.** H2, a ConfigChange guard, is a second mechanism
+for a ruled one, and it would block his own route. H1 is NOT ruled. It is a
+narrow detector for the "meanwhile" that R-LAW-3's leftover says repo_watch
+covers and that, measured, it covers only within a window.
+
+### After the sources, by option
+
+| Option | After step 2 |
+|---|---|
+| P0 | holds; its cost (the hook runs on every non-typed prompt) confirmed by A |
+| P1 | holds as a latency fix; the hook's input for a peer message is UNDOCUMENTED, so the matcher must work on either form and be shown in a planted run |
+| N0 | holds |
+| L1 | dropped, unless S1b lands (its only extra is the reason for lazy loads; it misses auto-memory) |
+| L2 | holds; retention of about 30 days CONFIRMED (A), so the digest is part of the option, not an extra |
+| S1 | dropped, confirmed by A (the 40,000-character cap cuts `scripts` to under half) |
+| S1b | holds as an EXPERIMENT only; benefit unmeasured; cost a floor (shell reads also load) |
+| S2 | dropped as built; the contrary source's step cost applies at five times the hook's volume |
+| K0, G0, R0 | hold (no source bears; the breaks were duplication and a settled ruling) |
+| H1 | holds, report-only, as R-LAW-3's "meanwhile" made true against committed bytes |
+| H2 | dropped (blocks the ruled route; R-LAW-3 is the ruled mechanism) |
