@@ -188,3 +188,56 @@ honestly from our bars and that the deciding cost is the account's own; they DIS
 code's creation convention, and they expose one gap the code does not close: no judged row states its priced
 span or the convention its cost was charged under. The legs disagree only on the era risk, which the
 sources raise and the cost leg cannot answer.
+
+## 3. Step 3 — the options refined, and the recommendation
+
+**Four-step: step 3 of 4** (this section).
+
+Refined against steps 1 and 2:
+
+| Option | Step 1 (stores) | Step 2 (sources) | Standing |
+|---|---|---|---|
+| O1 register backward | broken: no fill to verify against; changes no creation judgement; loosens `price_window` | broken: the deciding cost is the trader's own (Patton & Weller, A) | **drop** |
+| O2 refuse outside the priced span | broken: 0.19 years at most, below the sample door | — | **drop** |
+| O3 truncate to a like-cost era | broken: needs an era cost our stores cannot measure | era sources abstract-only | **drop** |
+| O4 era cost from our own bars | broken: readings track volatility; 157 of 370 equity name-years unidentified | broken: daily estimators biased low in illiquid eras (Abdi & Ranaldo, A) | **drop** |
+| O5 state the priced span and the convention on every judged row | survives; moves no figure | consistent: the forward cost is the account's own, and the record should say which question its cost answered | **recommend, build** |
+| O6 O5 plus an era cost multiple | needs a new number | no A source for the multiple | **drop for now**; reopens only on an A source read in full |
+
+### The recommendation (PROVISIONAL R-CL779-1, self-resolved under the 2026-12-01 word; Hussain confirms)
+
+**I recommend** that the row's two undecided questions be dated as follows, and that O5 be built:
+
+1. **No backward registration.** The registry remains the record of what THIS account pays, from its first
+   verified fill. A historical schedule could not be checked against a fill, would change no creation
+   judgement, and would charge library backtests less than the account pays. *This is the HALT-class act
+   G39 names as the operator's; recommending NOT to take it adds no number to any decision path.*
+2. **The priced span research needs is the decision date, not a historical span.** A forward judgement
+   needs one figure priced: what the account would pay on the judgement day, which is what T2's oracle
+   prices and what the creation loop already charges (`cell_cost.registry_cost(as_of=run_on)`). The
+   bar-date convention of `price_window` stands for library backtests, as CL-222 ruled (R2). The available
+   span stays as long as the data gate allows; nothing is cut.
+3. **Build O5**: every judged row's `cost` record carries a `span` block: the convention the figure was
+   charged under (`decision_date`), the date it was charged as of, the first date any schedule for the
+   instrument is effective (`registered_from`, None where the registry holds none), the series' first and
+   last dates and bar count, the bars on or after `registered_from` (exact, counted from the series dates
+   the judge consumed), and their share. RECORDED, `gates: false`, like `performance` and `trade_unit`.
+4. **The era risk is not a cost question** and is routed, not built: a long sample's net result can be
+   carried by its early part (Chen & Velikov, A). That is the stability of the GROSS edge across eras, which
+   the estate's walk-forward with holdout, `regime_conditional` and `forward_edge_check` already read. No
+   new mechanism and no new number here.
+
+**What the build does that the check does not require:** G39's Done cell asks for the priced span *"as a
+figure beside the available span"*. The block also names the CONVENTION, so a reader can no longer take a
+decision-date figure charged to 1990 for a figure measured in 1990 (the confusion step 1.2 found between
+the two owners), and it counts priced bars from the very dates the judge consumed rather than from a
+calendar approximation, so the figure is exact on every row.
+
+**Break-test of the recommendation (the seven items):** reused holdout: none, nothing is judged. Hindsight
+labels: none, the span is computed from the row's own series and the registry as of the judgement date.
+Small N per cell: not applicable, a count per row. Uncounted trials: none, no trial is run or retried.
+Cost differences: none, the charged figure is unchanged by construction (the gate proves it). A settled
+ruling it re-opens: CL-222 is kept (`price_window` untouched); addendum 291 is kept (research still runs on
+a declared figure). An existing module it duplicates: `backtest_costs.CostBasis` counts resolved and
+assumed bars for the bar-date convention; the build REUSES its vocabulary and does not re-implement
+resolution, it reads the registry's schedules once through `testing.cost_dial`'s own candidate match.
