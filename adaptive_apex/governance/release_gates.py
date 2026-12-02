@@ -192,6 +192,10 @@ WORKERS = 4
 # d1a92fb1's code in a fresh estate copy through gate_copy and run_gates, all three GREEN: 1891.7 s, 3819.2 s and
 # 1088.4 s. Loaded, not solo: the three ran beside each other and beside peers' sessions and gate copies, so these
 # are generous. cl686's 3.2 h budget is the largest here; its first TIMEOUT re-opens it, as for every entry.
+# mc_f109_adopt_authority and mc_f36_stage_report_notes RE-MEASURED 2026-12-02 (F118 / CL-990, session A7,
+# R-CL990-1 item 1, research/R-CL990-1-breach-cures-four-steps.md section 6): each run ALONE through
+# gate_copy.run at 065d11ec with ZERO gate-slot waits, both GREEN, 1690.2 s and 2590.8 s; 984 applied as written
+# (three times a fresh measurement), each budget WIDER than before. Their earlier 11-04 figures were loaded.
 #: the first measurement day; each entry now carries its own date
 GATE_BUDGETS_MEASURED_ON = "2026-10-28"
 #: CL-423 (C): the multiple of the recorded measurement each budget is
@@ -232,12 +236,12 @@ GATE_BUDGETS_S = {
     "scripts/mc_executor.py": 3349,                 # measured 1116.1 s, recorded 2026-10-28
     "scripts/mc_f100_vault_readers.py": 7230,      # measured 2409.8 s, recorded 2026-11-16
     "scripts/mc_f102_averaged_trading.py": 13005,   # measured 4334.8 s, recorded 2026-10-28
-    "scripts/mc_f109_adopt_authority.py": 4112,     # measured 1370.5 s, recorded 2026-11-04
+    "scripts/mc_f109_adopt_authority.py": 5071,     # measured 1690.2 s, recorded 2026-12-02
     "scripts/mc_f12_station.py": 9427,              # measured 3142.1 s, recorded 2026-10-28
     "scripts/mc_f13_breadth.py": 3042,              # measured 1013.7 s, recorded 2026-10-28
     "scripts/mc_f21_commit_route.py": 2601,         # measured 867 s, recorded 2026-10-28
     "scripts/mc_f29_restated_caches.py": 6337,      # measured 2112.2 s, recorded 2026-10-28
-    "scripts/mc_f36_stage_report_notes.py": 4725,   # measured 1574.7 s, recorded 2026-11-04
+    "scripts/mc_f36_stage_report_notes.py": 7773,   # measured 2590.8 s, recorded 2026-12-02
     "scripts/mc_f46_register_shape.py": 3218,       # measured 1072.5 s, recorded 2026-10-28
     "scripts/mc_f56_done_credit.py": 5694,          # measured 1898.0 s, recorded 2026-10-28
     "scripts/mc_f66b_scratch_and_sites.py": 7039,   # measured 2346.2 s, recorded 2026-11-04
