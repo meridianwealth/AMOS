@@ -95,6 +95,10 @@ _SOURCE_ROW = re.compile(r"^\s*(\||[-*]\s|\d+[.)]\s)")   # a table row or a list
 _NOT_USED = re.compile(r"not used", re.I)
 _RECOMMEND = re.compile(r"recommend", re.I)
 _SHA = re.compile(r"\b[0-9a-f]{7,40}\b")
+_RECORD = re.compile(r"artifacts/[A-Za-z0-9_./\-]+?\.json")
+# F259 / CL-951, R-CL951-1 PROVISIONAL: chosen a priori, the day after the build (2026-12-02), as
+# refetch_record.OBLIGATION_FROM was, so no pre-registration already committed turns NOT READY on F2
+FEASIBILITY_FROM = "2026-12-03"
 
 
 def classify(heading: str, level: int) -> Optional[str]:
@@ -306,11 +310,13 @@ def _miss_text(miss: Sequence[Tuple[str, str]]) -> str:
 def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommit],
           is_before: Optional[Callable[[str, str], bool]] = None,
           refetch: Optional[Callable[[], Optional[dict]]] = None,
-          verify: Optional[Callable[[], Optional[dict]]] = None) -> Verdict:
+          verify: Optional[Callable[[], Optional[dict]]] = None,
+          records: Optional[Callable[[str, str], Dict[str, object]]] = None) -> Verdict:
     """The verdict on `note`, its history `commits` oldest first. `gates(path)` reads a gate's
     commits; `is_before(a, b)` is True when commit a is a strict ancestor of b; `refetch()` reads the
     note's re-fetch record (`refetch_record`), or None when it has none; `verify()` reads its verify
-    record (`verify_record`), or None.
+    record (`verify_record`), or None; `records(results_sha, results_text)` reads the gate records the
+    results stand on ({path: parsed JSON}), for F1 and F2 (F259 / CL-951).
 
     R1 (F149 / CL-616 role 4 decision 2, D2-g, PROVISIONAL): a note first committed on or after
     `refetch_record.OBLIGATION_FROM` owes a current, clean re-fetch verdict for every external source
@@ -454,8 +460,40 @@ def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommi
             v.findings.append(f"G1: the gate {path}'s commit {_short(sha)} also carries "
                               f"{', '.join(other[:4])}{' ...' if len(other) > 4 else ''}; the gate is "
                               f"committed alone")
+    _feasibility(v, records(r_sha, r_text) if records else None, commits[p].date or "")
     v.ready = not v.findings
     return v
+
+
+def _feasibility(v: Verdict, recs: Optional[Dict[str, object]], p_date: str) -> None:
+    """F1 and F2 (F259 / CL-951) on the gate records the results stand on.
+      F1  no gate record the results stand on shows a DECIDING input that held no decisions (or fewer
+          than its declared floor): such a verdict was foregone, whatever the data said
+          (`prereg_feasibility.empty_deciding`; R-CL803-2's R2 is the instance);
+      F2  PROVISIONAL (R-CL951-1): a pre-registration landing on or after FEASIBILITY_FROM has its
+          results carry a record whose `feasibility` block was read before scoring
+          (`prereg_feasibility.require`), so the count is taken where an amendment is still honest.
+    Both are read only when the reader is given `records`; this module's docstring lists O1-C1."""
+    from adaptive_apex.governance import prereg_feasibility as PF
+    if recs is None:
+        return
+    blocks = []
+    for path in sorted(recs):
+        empty = PF.empty_deciding(recs[path])
+        if empty:
+            v.findings.append(f"F1: the record {path} shows a deciding input with no decisions "
+                              f"({'; '.join(empty[:3])}{' ...' if len(empty) > 3 else ''}): the verdict was "
+                              f"foregone whatever the data said; amend the pre-registration on a feasible "
+                              f"input and run again (`prereg_feasibility.require`, before scoring)")
+        b = PF.declared(recs[path])
+        if b is not None:
+            blocks.append(b)
+    v.facts["feasibility"] = ("read before scoring" if any(b.get("read_before_scoring") is True for b in blocks)
+                              else "not declared")
+    if p_date[:10] >= FEASIBILITY_FROM and not any(b.get("read_before_scoring") is True for b in blocks):
+        v.findings.append(f"F2: the pre-registration landed on or after {FEASIBILITY_FROM} and no record of "
+                          f"its results carries a `feasibility` block read before scoring "
+                          f"(`prereg_feasibility.require`) (R-CL951-1, PROVISIONAL)")
 
 
 # ---------------------------------------------------------------------- the git reader
@@ -515,6 +553,23 @@ def gate_reader(root, rev: str = "HEAD") -> Callable[[str], GateCommit]:
     return read
 
 
+def record_reader(root) -> Callable[[str, str], Dict[str, object]]:
+    """The gate records the results stand on, read AT the results commit: every `artifacts/*.json` the
+    results commit changed, and every one the results section or its message names (F259 / CL-951).
+    A path that does not parse as JSON at that commit is skipped; it is not a gate record."""
+    def read(r_sha: str, r_text: str) -> Dict[str, object]:
+        paths = {x for x in _changed(root, r_sha) if x.startswith("artifacts/") and x.endswith(".json")}
+        paths |= set(_RECORD.findall(r_text))
+        out: Dict[str, object] = {}
+        for path in sorted(paths):
+            try:
+                out[path] = json.loads(_git(root, "show", f"{r_sha}:{path}"))
+            except (RuntimeError, ValueError):
+                continue
+        return out
+    return read
+
+
 def ancestry(root) -> Callable[[str, str], bool]:
     from adaptive_apex.governance.git_env import scrubbed
 
@@ -532,7 +587,7 @@ def check(root, note: str, rev: str = "HEAD") -> Verdict:
     if Path(note).is_absolute():
         note = Path(note).resolve().relative_to(Path(root).resolve()).as_posix()
     return judge(note, history(root, note, rev), gate_reader(root, rev), ancestry(root),
-                 refetch_reader(root, note, rev), verify_reader(root, note, rev))
+                 refetch_reader(root, note, rev), verify_reader(root, note, rev), record_reader(root))
 
 
 _NOTE_REF = re.compile(r"research/R-[A-Za-z0-9_.\-]+?\.md")
