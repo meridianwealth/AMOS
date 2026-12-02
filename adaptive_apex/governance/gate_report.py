@@ -1149,6 +1149,12 @@ NON_RECORD_SITES = {
         'with open(os.path.join(d6, n), "wb") as f:':
             "plant P6's copy of a synthetic world, under the gate's TemporaryDirectory, removed per world; never a live store",
     },
+    # F177 / CL-702 (2026-12-02, A10): an archive folder published WHOLE by one rename of an exclusive
+    # sibling; refused before it runs when the destination exists, and the rename itself refuses an existing one
+    'adaptive_apex/governance/store_archive.py': {
+        'os.rename(tmp, dest_dir)                        # refused if dest_dir appeared meanwhile':
+            "publishes a NEW archive folder, never over one: publish() refuses an existing dest_dir and os.rename refuses one that appeared meanwhile (write_record's create-exclusive rule, for binary frames); never a live store",
+    },
     # F251 / CL-931 (2026-11-20, A12): an estate copy's declared scope and its private clone's own files. The
     # file names the artifacts folder only in prose (the question this fixes); none of its writes is a record
     'adaptive_apex/governance/git_env.py': {

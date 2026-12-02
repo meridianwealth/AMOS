@@ -1,0 +1,33 @@
+{
+ "files": {
+  "decisions.jsonl": {
+   "bytes": 4405447413,
+   "lines": 1529463,
+   "sha256_frame": "a52eee2f4bedb51db967f010b25c30c435d3917afb43cf81d73232f3f53852ee",
+   "sha256_src": "eca41a8e4b1b8435cf5f2ff1edb92b1a10377efe6c4e2f56ae39e682333dbf80"
+  },
+  "entries.jsonl": {
+   "bytes": 1235000,
+   "lines": 1900,
+   "sha256_frame": "0b8e33bdd8058f9dd50efd649288b9281c782217103be02f182a373917b584e7",
+   "sha256_src": "f0842851fd220f3f89daf4ef5958a4938150a47af865ad747e12c9d3d24b38b1"
+  },
+  "exits.jsonl": {
+   "bytes": 1041200,
+   "lines": 1900,
+   "sha256_frame": "62ae7d370bdae082935958f3b7c118ac66edd642235fc1bfe2301469daa5f390",
+   "sha256_src": "2c36f5552dbc482a8ca22a7d64529854d554ddc07e332400b3774d22de1542e0"
+  },
+  "realized_trades.jsonl": {
+   "bytes": 1468700,
+   "lines": 1900,
+   "sha256_frame": "02a4cd76cb11c783c2e0bc2d80277e9e4313b1fa6c1510874af32b1e4fab013f",
+   "sha256_src": "c6f8e963bceb79faa238d45b196460d585415b9d56a33dad2d1a25135c288f96"
+  }
+ },
+ "format": "zstd frame per file (RFC 8878), restore with any zstd tool",
+ "level": 19,
+ "source": "artifacts/paper_test",
+ "taken_on": "2026-12-02",
+ "why": "F177 / CL-702: planted M11 scenario and test-fixture rows appended by the suite and the harness until CL-386's fix (6a45c7a3); a test sink by Hussain's ruling of 2026-08-05 (04768810); read by nothing; archived PROVISIONALLY under R-CL702-1 (asked), the source untouched"
+}
