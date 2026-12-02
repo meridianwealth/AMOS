@@ -117389,3 +117389,37 @@ RULINGS: none. CL-1035 is needs_ruling no, and nothing here is raised.
 FILES. `adaptive_apex/governance/assignments.py`, `adaptive_apex/governance/dispatcher.py`, `tools/assignments.py`, `tests/test_cl1035_parked_release.py`, `scripts/mc_cl1035_parked_release.py`, `research/R-CL1035-parked-release.md`, `research/measure_cl1035_rehands.py`, `artifacts/mc_cl1035_parked_release/` (run1_fixed_seeds.json, run2_fresh_seed.json), `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: LIMIT CL-1035 (a wake nobody records leaves a park standing until a typed hand or any board event, named in every empty pick, no timed wake by design)
+
+## Addendum 1553 — F160 / CL-1025 BUILT at 4f07718c: a ruling hold is now written and printed in the route Hussain ruled (the four steps, then a PROVISIONAL build), no longer "research only to station 3" (session A5, worktree wt-A5, 2026-12-02)
+
+Session A5, worktree wt-A5. Cluster F160-LIVE-DISPATCHER, row CL-1025 (needs_ruling no). Build 4f07718c.
+
+**The row (R4, file and quote).**
+- `adaptive_apex/governance/dispatcher.py` held `RESEARCH_ONLY = "RESEARCH ONLY to station 3 (ruling-blocked)"`. It was written into every ruling-held hand. It was printed on the close-submit hand line, at the start hook and by `tools/fold_clusters.py --waves` (*"RULING-BLOCKED — research to station 3 only, no build claim"*).
+- Hussain ruled the opposite. Ledger note 0766b79b: *"they should get built on with provisional rulings using four step methods"*. The 2026-12-01 relay quoted in addendum 1483: *"a ruling never parks a build; build the recommendation PROVISIONAL"*.
+- R4 clause (a): the contradiction between the two owners is the finding, and step 6 (the ledger) says which owner governs.
+- No external research bears on it, so none was run: this row is a routing line brought into line with a ruling already given (R2), not a new mechanism.
+
+**The gap (R3).** The words a ruling hold is written with did not carry the ruled route. A session that followed them parked a build Hussain had ruled must be built, as A10 did with F217 and A15 on 2026-12-02.
+
+**Built (4f07718c).**
+- `RESEARCH_ONLY` now says: *"RULING-HELD: research it by the four steps, then BUILD the recommendation PROVISIONAL (fold_claim --provisional NOTE, READY on ask_readiness), only a kept kind waits at the ask"*. It has no ';', because the hand and start lines split on it. The name is kept for its readers: four test files and two gates use it by symbol.
+- `LEGACY_RULING_HOLD` keeps the old words verbatim and is read-only. `hold_reading` still parses a hand row written with them, and still releases it on a recorded ruling. `start_lines` prints such a row in the new words. The board is not rewritten (append-only).
+- `propose_batch`'s RESEARCH kind and its REOPENED extra name the same route. `pick_next`'s docstring carries the correction.
+- `tools/fold_clusters.py --waves` prints *"RULING-HELD — four steps, then a PROVISIONAL build ..."* for its three lines.
+- `ORDER_HOLD` is untouched: an ALONE wave is not a ruling, and research while it builds is right (CL-681, CL-822).
+
+**What it does that the check does not require:**
+- old hand rows on the board are read and printed in the ruled words, with no rewrite;
+- the kept kinds, which do wait at the ask, are named in the same words, so the correction does not overshoot into building a kept kind.
+
+**Proof.**
+- `tests/test_cl1025_ruling_hold_words.py`: 8 collected. 4 were RED on e223c3f9 (the words, the pick and hand line, the proposed batch, the start line of an old row). The 4 twins were GREEN before and after (an old row still read, still released by a ruling, reads the same as a new one, and the order hold keeps its words). 8 passed after the build.
+- Focused set, the dispatcher and board files plus cl697, live_route_research_only and the fold_clusters tests: 494 collected, 494 passed.
+- `--waves` printed the new lines (CL-778, CL-935, CL-810).
+
+RULINGS: none. CL-1025 is needs_ruling no, and the ruling it follows is 0766b79b, already given.
+
+FILES. `adaptive_apex/governance/dispatcher.py`, `tools/fold_clusters.py` (main), `tests/test_cl1025_ruling_hold_words.py`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
