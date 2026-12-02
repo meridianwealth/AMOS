@@ -1,0 +1,117 @@
+{
+ "VERDICT": "GREEN",
+ "pre_registration": "51d20350 (amended 59b19a18)",
+ "runs": [
+  {
+   "H1_target_pairs_unbacked_after": [],
+   "H1_unbacked_after": 0,
+   "H2_values_unchanged": 7,
+   "H3_alias_lines": 2,
+   "H3_lines_left": 2,
+   "H3_misnamed_after": 0,
+   "H3_tokens_left": 2,
+   "H4_lines_elsewhere_after": 24,
+   "H4_lines_elsewhere_before": 24,
+   "P1_original_unbacked": 7,
+   "P2_plant_unbacked": true,
+   "P3_original_title_misnamed": 1,
+   "P4_dropped": "adaptive_apex/runtime/regime_forecast.py: f\"R-EST-9 haircut DISABLED (1.0); raw probability {raw:.4f} \"",
+   "P4_tokens_left": 3,
+   "order": [
+    "adaptive_apex/health/gap_escalation.py",
+    "adaptive_apex/health/closure_chain.py",
+    "adaptive_apex/research/design_sims/tablesim.py",
+    "scripts/mc_cl199_forward_stopout.py",
+    "adaptive_apex/health/checkers/double_loop.py",
+    "adaptive_apex/research/deflated_sharpe.py",
+    "adaptive_apex/research/drawdown_limit.py"
+   ],
+   "seed": 106,
+   "verdict": {
+    "H1": true,
+    "H2": true,
+    "H3": true,
+    "H4": true,
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "VERDICT": "GREEN"
+   }
+  },
+  {
+   "H1_target_pairs_unbacked_after": [],
+   "H1_unbacked_after": 0,
+   "H2_values_unchanged": 7,
+   "H3_alias_lines": 2,
+   "H3_lines_left": 2,
+   "H3_misnamed_after": 0,
+   "H3_tokens_left": 2,
+   "H4_lines_elsewhere_after": 24,
+   "H4_lines_elsewhere_before": 24,
+   "P1_original_unbacked": 7,
+   "P2_plant_unbacked": true,
+   "P3_original_title_misnamed": 1,
+   "P4_dropped": "scripts/cross_asset_loop.py: \"the ruled forecaster (R-EST-9)\"},",
+   "P4_tokens_left": 3,
+   "order": [
+    "scripts/mc_cl199_forward_stopout.py",
+    "adaptive_apex/research/deflated_sharpe.py",
+    "adaptive_apex/research/drawdown_limit.py",
+    "adaptive_apex/health/checkers/double_loop.py",
+    "adaptive_apex/health/gap_escalation.py",
+    "adaptive_apex/research/design_sims/tablesim.py",
+    "adaptive_apex/health/closure_chain.py"
+   ],
+   "seed": 20261202,
+   "verdict": {
+    "H1": true,
+    "H2": true,
+    "H3": true,
+    "H4": true,
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "VERDICT": "GREEN"
+   }
+  },
+  {
+   "H1_target_pairs_unbacked_after": [],
+   "H1_unbacked_after": 0,
+   "H2_values_unchanged": 7,
+   "H3_alias_lines": 2,
+   "H3_lines_left": 2,
+   "H3_misnamed_after": 0,
+   "H3_tokens_left": 2,
+   "H4_lines_elsewhere_after": 24,
+   "H4_lines_elsewhere_before": 24,
+   "P1_original_unbacked": 7,
+   "P2_plant_unbacked": true,
+   "P3_original_title_misnamed": 1,
+   "P4_dropped": "adaptive_apex/runtime/regime_forecast.py: #: **READ THIS, NOT `most_likely`, WHERE YOU CAN** (R-EST-9, 2026-08-25).",
+   "P4_tokens_left": 3,
+   "order": [
+    "adaptive_apex/research/drawdown_limit.py",
+    "scripts/mc_cl199_forward_stopout.py",
+    "adaptive_apex/research/design_sims/tablesim.py",
+    "adaptive_apex/research/deflated_sharpe.py",
+    "adaptive_apex/health/gap_escalation.py",
+    "adaptive_apex/health/checkers/double_loop.py",
+    "adaptive_apex/health/closure_chain.py"
+   ],
+   "seed": 3250508981,
+   "verdict": {
+    "H1": true,
+    "H2": true,
+    "H3": true,
+    "H4": true,
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "VERDICT": "GREEN"
+   }
+  }
+ ]
+}

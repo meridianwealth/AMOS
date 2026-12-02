@@ -7,7 +7,8 @@ ruling with the four steps and build the recommendation PROVISIONAL (memory note
 6d451fde, *"the ones which are ready are ratified"*, R-CL918-1 option (a)) and is built in the same
 hand; it is not part of this ask.
 
-**Four-step: step 3 of 4**
+
+**Simulation leg:** scripts/mc_cl106_cited_owners_r2.py
 
 **The row's own words** (`05-build/open-items.md`, CL-106, Blocked-on cell): *"**YES** — per pair,
 which owner is right; for R-EST-9, the haircut's own id (a renumber is the register's act)"*. Its
@@ -470,3 +471,50 @@ is r1 with two changes only: **P2** now appends `#: R-CL-16's level, reused: 0.9
 W5's block in `deflated_sharpe.py`, where no basis word is within reach, and must read
 `MINTRL_CONFIDENCE` UNBACKED; the **fresh seed** is `int("c1bed4b5", 16)`, the r1 gate's commit,
 chosen a priori. Hypotheses, the other plants, the wordings and the decision rule are unchanged.
+
+## 5. Step 4 results against the pre-registration at 51d20350, as amended at 59b19a18, ff581482 and cba30446 (2026-12-02, session A1)
+
+**Runs, all disclosed.** (1) One smoke run of the uncommitted r1 gate, seed 106, VOID: it found
+the H3 wording error and two gate defects, all fixed before r1's commit by the second amendment.
+(2) Run 1, r1 at c1bed4b5, `artifacts/mc_cl106/run1.json`: **VOID** on every seed (P2 not RED;
+third amendment). (3) Run 2, gate r2 at 0d5babe7, `artifacts/mc_cl106/run2_r2.json`, seeds 106,
+20261202 and fresh 3250508981 (`int("c1bed4b5", 16)`): **GREEN on every seed.** No other run was
+made.
+
+| | Pre-registered | Run 2, each of three seeds |
+|---|---|---|
+| P1 original seven read UNBACKED | 7 of 7 (RED) | 7 of 7 |
+| P2 residual R-CL-16 claim in W5 | UNBACKED (RED) | UNBACKED |
+| P3 original title, no R-EST-16 | 1 misnamed (RED) | 1 |
+| P4 one citer dropped | 3 tokens (RED) | 3 (dropped: a runtime note string, a loop label, a docstring line, by seed) |
+| H1 UNBACKED after W1-W7 | 0 | 0 |
+| H2 values unchanged | 7 of 7 | 7 of 7 |
+| H3 misnamed / tokens / lines left | 0 / 2 / 2 | 0 / 2 / 2 |
+| H4 R-EST-9 lines elsewhere | 24 before and after | 24 and 24 |
+
+**The decision rule, applied.** All four plants RED and H1-H4 held on every seed: **build 1′
+exactly as worded.** The recommendation of step 3 stands unchanged.
+
+**What the runs showed beyond the hypotheses.** Run 1's VOID is a finding about the detector, not
+the recommendation: a false claim written within 100 characters of ANY basis word (`measured`,
+`a priori`, `at least`, …) is not read, so a comment that states one honest basis can carry a
+dishonest second one unseen. It is the detector's `CLAIM_REACH`, chosen a priori in addendum 594
+and stated there; this note does not change it (R3), and names it for whoever next tunes the
+detector.
+
+**Did the simulation miss a scenario the research covered?** Wen et al.'s commonest failure, a
+citer left behind, is P4 and H3, over every citer by seed. Tan et al.'s "bad comment" is P1. The
+case no source covers, an owner-citing comment, is the whole gate. Not covered: a ruling given
+only in chat and never written down (limit 1a), which no gate over our records can test.
+
+**The seven checks, after the run.** Reused holdout, hindsight labels, small N, cost differences:
+not engaged (no figure, no data split). Uncounted trials: all three runs reported. A settled
+ruling re-opened: none; the 28-day ruling is affirmed and cited. An existing module duplicated:
+none; the build edits comments and registers one ruling in the existing register.
+
+**Agreement:** the three legs agree that the code's figures stand and its citations are what is
+wrong. The code (step 1) shows four citations with no record behind them and three that cite the
+wrong record; the ledger shows two rulings (addenda 257 and 223) the owners' blocks never absorbed;
+the research (Bailey & López de Prado) gives the 0.95s an A-graded basis of their own. They
+DISAGREE in one place: Parnas & Clements would have the governing document amended to match, and
+for the H37 master that is right, so the stale H37 block is logged as its own row rather than left.
