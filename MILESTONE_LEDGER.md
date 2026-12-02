@@ -116057,7 +116057,7 @@ LEFTOVERS: CL-825 stays OPEN, the reader unchanged, until R-CL825-2 is answered 
 RULINGS: none yet; none taken and none asked. R-CL1006-1 (K, F, C+S, and the AIQUY 14.91 against FLOOR_OR_CONSTANT question) stays READY with Hussain through amos-assistant as addendum 1484 sent it, and is not re-raised here (R2).
 
 LEFTOVERS:
-- the release lane still reads mc_f10_cost_knowledge_and_bounds FAIL until an accepted-reds entry names the I5 STATE clause — `RULING — R-CL1006-1 part 3`
-- the quote-sampling day for ATEYY.US and AIQUY.US — `RULING — R-CL1006-1 part 2, Hussain act`
+- ~~the release lane still reads mc_f10_cost_knowledge_and_bounds FAIL until an accepted-reds entry names the I5 STATE clause — `RULING — R-CL1006-1 part 3`~~ *(struck 2026-12-02: the tag form, handoff_check reads RULING CL-n)* the release lane still reads mc_f10_cost_knowledge_and_bounds FAIL until an accepted-reds entry names the I5 STATE clause, ask R-CL1006-1 part 3 — `RULING CL-1006`
+- ~~the quote-sampling day for ATEYY.US and AIQUY.US — `RULING — R-CL1006-1 part 2, Hussain act`~~ *(struck 2026-12-02: the tag form, handoff_check reads RULING CL-n)* the quote-sampling day for ATEYY.US and AIQUY.US, ask R-CL1006-1 part 2, Hussain act — `RULING CL-1006`
 
 FILES. `adaptive_apex/governance/fold_notes/F10-LOOP-COST-INPUT.json` (new, dbb2d590). `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
