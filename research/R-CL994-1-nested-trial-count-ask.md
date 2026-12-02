@@ -229,4 +229,62 @@ carrying the writer's own basis format `(w=<form>)`. Derived from data.
 (addendum 621), so no verdict moves while the ruling waits. **If he rules C1 instead**, the change is one term in the
 same reader: each look adds one, and `nested_looks` is already counted.
 
+## 5. Step 4 — pre-registration (2026-12-02; committed before any gate code is written or run)
+
+**The gate:** `scripts/mc_cl994_nested_count.py`. It is committed ALONE after this section and before any scored run.
+Its blob is named in the results.
+
+**The arms.** Each reads the same planted pools.
+- **O0:** the shipped `pool_deflation.read_pool`, as it is at this commit.
+- **R:** the recommended reader. It is written in the gate as a wrapper over the shipped reader: three terms, the same
+  as `research/cl994/measure_cl994_refined.py`.
+- **C1:** each look adds one. Its result is recorded, not judged.
+
+**The plants.** Each is R with one term removed or broken, and each must turn the invariant named beside it RED.
+- **PLANT_SILENT** is O0 itself; it must fail I4.
+- **PLANT_RAW** is C1; it must fail I1.
+- **PLANT_NO_NEW_CELL** drops the cell term; it must fail I2.
+- **PLANT_FLAT_ONLY** drops the non-flat term; it must fail I3.
+- **PLANT_LATE** reads looks dated after `as_of`; it must fail I5.
+
+**The worlds.** 200 per seed.
+- Each world is a planted pool of 40 to 400 sweep cells. Each cell has 1 to 3 measured clusters, or none (cluster
+  ids absent on a share 0.5 of cells, as the live pool mostly is).
+- Each cell has one parent EPISODE per judged strategy, and judged strategies run 1 to 3 a cell.
+- Each world has hold screens and SCREEN keys, as `read_pool` reads them.
+- Each judged strategy gets one `-NESTED` look, written with the writer's own basis wording, dated on a day in a
+  30-day span.
+- The grid has three axes:
+  - share of looks in a cell with no sweep rows q ∈ {0, 0.01, 0.05};
+  - share of non-flat looks v ∈ {0, 0.5, 1};
+  - share of looks with an unreadable basis u ∈ {0, 0.02}.
+
+All of these figures are **chosen a priori** to bracket the measured live shapes: 2 of about 1,222 judged looks in
+an uncounted cell, every w flat, 40.7 looks a day (step 1).
+
+**The invariants.** Fixed here, before the gate exists.
+- **I1:** a flat, readable look in a counted cell adds 0 to R's count.
+- **I2:** each cell present only through looks adds `UNMEASURED_CELL_K` exactly once, however many looks it holds.
+- **I3:** each non-flat or unreadable look adds exactly 1.
+- **I4:** R's reading names every look dated on or before `as_of` (`nested_looks`), the cells they added, and the
+  non-flat looks counted. Each of the three equals the planted truth.
+- **I5:** a later `as_of` never lowers R's count, and a look dated after `as_of` is not read. Five seeded
+  permutations of the trial order give the same count.
+- **I6, the writer leg:**
+  - the real `run_nested_test`, on a scratch pool in a temporary directory, writes a basis that R reads as the
+    strategy's own `w_form`, for both `flat` and `volatility-scaled`;
+  - the real `run_station`'s `as_record()` reads `"gates": False`.
+- **I7, the scale:** at N0 = 17,732, 40.7 looks a day and 365 days (step 1, measured), all flat, the bar ratio
+  `expected_bar_change(N0, R)` stays below 1.001. C1's ratio is recorded beside it.
+
+**Seeds.** Fixed: 994 and 20261202. One fresh seed is drawn at run time and recorded, and it is no seed an earlier
+run used.
+
+**PASS** means I1 to I7 hold on every world of all three seeds, AND every plant fails its own invariant in at least
+one world of each seed. Anything else is RED, and the RED is kept in the results.
+
+**Materiality.** The count gates nothing (g2 ranks; addendum 621). The gate's job is that R counts what it says it
+counts. A RED on I1 to I5 means the build is wrong; a RED on I7 means R moves the bar and the recommendation is
+restated.
+
 RULINGS: none yet. This note will carry the ask R-CL994-1.
