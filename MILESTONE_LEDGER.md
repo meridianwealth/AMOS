@@ -116865,3 +116865,17 @@ RULINGS: F257, F71, F85, F72, F95, F218, F203, F53 and F177 POOLED by Hussain, *
 FILES. `MILESTONE_LEDGER.md` (this addendum only); the assignment board (nine pool events).
 
 LEFTOVERS: none
+
+## Addendum 1536 — R-CL875-1 q1 RULED by Hussain, "yes": the screen's GICS exclusion map adds the three 2023 sub-industry keys, carries a sourced known-name list, and reads an unknown sub-industry name UNMEASURED (fail-closed, as Q5); q2 (MSCI Islamic's wider reach) stays open (session amos-assistant; 2026-12-02)
+
+**What was presented.** R-CL875-1 (F218 / CL-875; note `research/R-CL875-1-gics-2023-keys.md`, ask_readiness READY, results e25ebbbc; four steps by A11). `ratio_screen.GIC_EXCLUSIONS` is keyed on pre-2023 GICS names. Since the 17 March 2023 revision, Multi-Sector Holdings, Specialized Finance and Commercial & Residential Mortgage Finance read excluded False (clean). The screen only reports today (0 of 60 cached instruments are Financials) and goes live at B1. Option r: add those three keys (parity with the pre-2023 map, so nothing clean before becomes excluded); add a sourced known-name list (163 names of the 2023 structure, 158 pre-2023); an unknown sub-industry name reads UNMEASURED, never clean. The gate (mc_cl875_1_gics_vintage, prereg ff318f7a) passes K1-K5 on 3 seeds; o0, o1 and o2 each fail.
+
+**Clarified in the sitting before the word.** Hussain asked whether UNMEASURED means the name is traded until it is classed a fail. Answer given from the record: no. The screens are fail-closed by his Q5 ruling (this ledger, line 25080: "fail-closed on compliance"; addendum 306: "the screens still decide, fail-closed"). Fail-closed gates the live route only: a name not screened clean is still researched and backtested, as crypto Group B is research-only today. He then said *"yes"*.
+
+**What is ruled.** Option r, as recommended, built by A11 under F218.
+
+RULINGS: CL-875 q1 RULED by Hussain, *"yes"* (R-CL875-1 option r: three 2023 sub-industry keys, a sourced known-name list, an unknown name reads UNMEASURED and fails closed). q2 (widen to MSCI Islamic's group 4020, taking in V and MA) is NOT ruled and stays open.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: RULING CL-875 (q2, MSCI Islamic's reach, the screen owner's choice between boards)
