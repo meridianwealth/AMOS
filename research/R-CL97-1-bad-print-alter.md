@@ -311,3 +311,14 @@ at all, so A alters 25 bars there. That gap is the stated limit, not a
 reason to widen the rule.
 
 **ADOPTED: A**, built PROVISIONAL (section 7), under R-CL97-1.
+
+## 7. Step 4 — results, re-run on the gate committed alone
+
+The gate first landed together with section 6's results (dec83fed), which the
+readiness check refuses. It was recommitted ALONE at 49359ce4 (logic
+unchanged, one docstring note) after the pre-registration **593adf9b**, and
+both seeds were re-run on that commit, 2026-12-02: **fixed seed 20261202
+GREEN, fresh seed 20261203 GREEN**, each output JSON identical to the
+section 6 run. Section 6's figures and its **Agreement:** line stand as
+written; this section adds only the run on the lone gate commit. ADOPTED: A,
+PROVISIONAL.
