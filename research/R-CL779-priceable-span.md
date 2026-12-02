@@ -1,0 +1,136 @@
+# R-CL779 — the priceable span: how much priced history research needs, and whether to register backward (F213 / CL-779, G39 CP-PRICEABLE-SPAN)
+
+**Four-step: step 1 of 4**
+
+Session A13, worktree wt-A13, 2026-12-02. Handed by the dispatcher (F160 / CL-658) from batch B-2026-12-02
+(Hussain, 2026-12-02: "batch approved and sessions cleared with build order called"), labelled RESEARCH ONLY
+to station 3 because the row needs a ruling. amos-assistant's standing word (2026-12-01, memory
+`feedback_ruling_never_parks_a_build`): solve the ruling with graded research, build the recommendation
+PROVISIONAL with its break-test, and stop only at an act that is Hussain's own. A backward registration is
+such an act (a new number a decision path reads, HALT class under `config/delegation_interval.yaml`; G39's
+own cell: *"a schedule extended backwards carries its own provenance and is the operator's act, never
+engineering's"*). Nothing in this note registers a schedule.
+
+**The row, quoted** (vault `05-build/open-items.md`, CL-779): *"History before 2026-05-31 cannot be costed:
+how much priced span research needs, and whether the operator registers backward, are both undecided."*
+G39's Done cell: *"the priced span is stated as a figure beside the available span, and whichever route is
+taken is DATED"*.
+
+**Settled rulings this note does not re-open** (R2): CL-222 / L67 (addendum 753): an EDGE backtest through
+`price_window` prices each bar at what the trade COST, with the run's own `known_by`; addendum 291 (R-B):
+research may run on a DECLARED interim, promotion may not; F10 / CL-06 (`cell_cost`): the creation loop
+asks T2's own oracle, so `cost_source == registry` IS T2 priceability; addendum 293 item 10: the crypto
+cost grid of `research/cost_sensitivity.py`; ratified 3070381a (F12 / CL-361): a registry-priced cell's
+station pays the registry per order.
+
+## 1. Step 1 — the measurement, and every option broken alone on our stores
+
+`research/measure_cl779_priced_span.py` (read-only; run 2026-12-02 ~11:10Z against the live tree
+`C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod`). Every figure below is **derived from data** from it.
+
+### 1.1 What the registry can price, and what research stands on
+
+* **Registry:** 70 schedules over 50 instruments; earliest `effective_from` 2026-05-31 (BTC-USD v1), newest
+  2026-11-16. By the month each instrument's FIRST schedule begins: 2026-05: 1, 2026-07: 1, 2026-09: 8,
+  2026-10: 3, 2026-11: 37. G39's 16 schedules (2026-10-06) are now 70; its earliest date has not moved.
+* **BTC history** (`data/BTCUSDT_1d_full.csv`, 3,180 bars, 2017-08-17..2026-05-31): 3,179 bars (100.0%)
+  lie before BTC-USD's first schedule. G39's "8.8 years" holds.
+* **The creation loop's judged rows** (`data/loop_state/bg_failures.jsonl`, `bg_passes.jsonl`,
+  `bg_pending.jsonl`, judged on or after 2026-10-12, 1,410 rows, 1,396 with a recorded series span in
+  `data.consumed`): series span median **26.7 years** (min 4.8, max 36.9). The share of each series that
+  lies on or after its instrument's first schedule (calendar share of [first, last]; bars are not dated one
+  by one in the row, an approximation): **median 0.00%, mean 0.01%, max 2.83%**; no row reaches 10%. The
+  longest priced span any judged row stands on is 0.19 years. Charged cost source: class interim 1,310,
+  venue measurement 63, registry 37.
+* **The 37 registry-priced rows are no exception:** each charged a schedule that began in 2026 to a series
+  that began decades before it. Example, the newest: COST.US judged 2026-12-01 at *"registry
+  USEQ_COST_IBKR_TIERED_INTERIM_UNMEASURED@1 ... as of 2026-12-01 ... ALL-IN round trip 16.28 bps"* over
+  9,297 bars from 1990-01-02. Median priced share of the 37: 0.27%.
+
+**So G39 understates the gap.** It is not that BTC's history before 2026-05-31 cannot be costed; it is that
+**no judged series in the creation loop has more than 2.83% of its span inside any registered schedule**,
+for every asset class. The registry cannot price the past of anything research judges.
+
+### 1.2 What the estate does today in the gap's absence — two conventions, one per owner
+
+* **The creation loop** (`adaptive_apex/research/cell_cost.py` `registry_cost`, called with
+  `as_of=run_on`): resolves ONE figure through `testing.cost_dial.resolve_cost_dial(on=run_on)` and charges
+  it to every bar of the series. That is a **decision-date convention**: every past bar is charged what the
+  trade would cost if placed on the judgement day. The judged row's `cost` record
+  (`cell_cost.cost_record`) carries `round_trip_bps`, `notional_usd`, `source`, `basis`, `t2_priceable`,
+  and nothing about the span: the basis text says *"as of 2026-12-01"* and never that the figure was charged
+  to 36 years that predate the schedule.
+* **The library backtests** (`adaptive_apex/research/backtest_costs.py` `price_window`, called by
+  `scripts/library_backtest.py`, `backtest_all_runnable.py`, `backtest_s023_breadth.py`,
+  `backtest_s054_crisis.py`, `backtest_s210_index_add.py`, `loop_first_pass.py`,
+  `loop_open_universe.py`, `loop_extended_pilots.py`): resolves EACH BAR at its own date, and where the
+  registry refuses (every bar before the first schedule) charges a declared interim and COUNTS the bar as
+  ASSUMED. That is a **bar-date convention**, and its count is exactly G39's "priced span beside the
+  available span", but only on these scripts, and only in a summary string
+  (`CostBasis.summary()`); the `post_test.jsonl` row (newest read: `data/backtests/s276`) carries
+  `cost_model_version: "11.0bps round-trip"` and no count.
+
+R4 clause (a): **a contradiction between two owners is the finding.** The two conventions answer different
+questions (what the trade would cost now; what it cost then) and neither owner states which question it
+answered, beside the span it could answer it for.
+
+### 1.3 Every option, broken alone on our stores
+
+**O1 — register backward** (dated schedules reaching before 2026-05-31, from venues' published historical
+fee pages). Broken on three counts:
+* *The registry's own standard cannot be met.* Every registered crypto schedule is *"Measured against
+  real fills routed through the real compliance pipeline"* (BTC-USD v2's docstring) or declared interim and
+  unmeasured; BTC-USD v1's own stated gap records that *"The actual measurement fills are both dated
+  2026-06-01"*. Before 2026-05-31 this account has no fill to measure against, so a backward schedule would
+  be the first in the registry that cannot be checked against what the account paid. The account's fee
+  doubled within two months of opening (40 to 80 bps a side, both schedules verified): a published base-tier
+  page does not say what THIS account class would have paid.
+* *It changes no creation judgement.* The creation loop resolves at `run_on` (1.2), so a schedule dated
+  2019 is never read by `registry_cost`; 1,396 of 1,396 judged rows would charge what they charge today.
+* *Where it does bite, it loosens.* In `price_window` an assumed bar becomes a resolved one at the historical
+  fee. Where that fee is below today's (Kraken's: the account now pays 80 bps a side), history is charged
+  less than the account will pay. On the cost-sensitivity record (`data/health/cost_sensitivity_latest.json`,
+  run_on 2026-12-01, crypto toll leg) 686 cells clear the toll at 160 bps a round trip and 1,933 at 50: a
+  cheaper historical charge is not a refinement, it roughly triples the crypto cells that clear the toll.
+  The past fee is the right answer to *"what did it cost then"*; it is the wrong answer to *"will it pay
+  now"*, which is the decision research feeds.
+
+**O2 — refuse to judge outside the priced span** (research needs its whole series priced). Broken at once:
+the longest priced span any judged row stands on is 0.19 years (about 48 daily bars); every judged series
+would shrink below the judge's own `sample_sufficiency` door. It is the outage `cell_cost`'s docstring
+already measured for refusing unpriceable instruments (*"1,252 of the 1,265 universe members are ABSENT to
+T2's oracle today; refusing them is the outage"*), in the time dimension.
+
+**O3 — judge the recent span only** (truncate each series to an era whose cost resembles today's). Breaks
+on the measurement it needs: which era resembles today is an era-cost measurement, and O4 shows our stores
+cannot make one. Truncating to the priced span is O2.
+
+**O4 — estimate each era's cost from our own bars** (a historical spread series from the cached daily
+bars, charged per era, kept OUT of the registry). Measured, part B of the script, through the estate's one
+implementation `adaptive_apex/execution/spread_estimate.py`:
+* BTC, EDGE (Ardia, Guidotti & Kroencke 2024) per year on daily OHLC: 37.1, 6.4, 9.1, 0.8, 8.7, 5.3, 1.5,
+  0.3, **45.2** (2025), 0.2 bps for 2017..2026. No trend; 2025 reads as wide as 2017.
+* Ten US large caps (AAPL, MSFT, JPM, XOM, KO, PG, IBM, GE, WMT, JNJ), Roll (1984) per year on the cached
+  close (the caches hold one adjusted close a day, no high or low): median 72.6 bps in 1990, 52.6 in 1999,
+  **199.3 in 2008**, 28.8 in 2024, **207.3 in 2020**; in 157 of 370 name-years the serial covariance is
+  non-negative and the spread is not identified at all.
+* The readings track volatility events (2008, 2020), not trading cost. `spread_estimate.py`'s own
+  docstring predicted it from its planted worlds: *"at daily frequency on a 3%-vol name the range
+  estimators read volatility as spread and the close estimators read nothing"*. **Our stores cannot
+  measure a historical cost**; O4 has no honest input here. Era costs, if needed, can only come from the
+  literature (step 2).
+
+**O5 — keep the decision-date convention and STATE the priced span on every judged row** (the figure G39's
+Done cell asks for, beside the available span; recorded, gating nothing). Not broken on the stores: it
+changes no charged figure and no verdict (1,396 rows charge what they charge today). What it does not do:
+it says nothing about whether the past was cheaper or dearer than today. Its break-test is whether stating
+the span is enough for the decision, which depends on step 2's answer to *does charging today's cost to
+the past mislead a forward decision?*
+
+**O6 — O5 plus a declared era stress** (each judged row also records whether its verdict survives a
+pre-span cost multiple taken from graded era-cost literature, recorded, gating nothing). Needs a NEW
+number (the multiple); kept open for step 3, where its source would have to be graded A and the number
+itself would be a HALT-class proposal, not a build.
+
+**Step-1 reading:** O1, O2, O3 and O4 break on our stores. O5 survives and closes G39's first Done clause
+without a new number. O6 is open on step 2.
