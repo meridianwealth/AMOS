@@ -150,3 +150,38 @@ false-alarm promise is "<= 0.01 for prints no coarser than 5 bp" (1052), and D' 
 
 X24's claim-typed lens (`tools/breaktest_register.py`) is NOT PERFORMED here, because it is advisory while
 PROVISIONAL (R-CL881-1). The seven items above are the ruled ones.
+
+## 5. Step 4 — pre-registration (written before the gate exists)
+
+**Simulation leg:** scripts/mc_cl588_1_j1_domain.py
+
+**The gate.** It re-draws `scripts/mc_cl490_whole_window.py`'s immaterial worlds per seed through the SHIPPED
+`run_parity`, using `research/measure_rcl588_1_options.py`'s `immaterial_rows`, which is imported and not copied.
+It reads J1 under D' and under today's O0.
+
+**Seeds.** Fresh seeds, never run before: 2026120301, 2026120302 and 2026120303. Fixed seed 5 is added as the
+known-RED twin. The seeds run in parallel processes.
+
+**Criteria, fixed now:**
+- **C1 (D' holds):** J1 under D' holds on each of the three fresh seeds.
+- **C2 (the domain does the work), on seed 5:**
+  - The plant DOMAIN-BLIND (O0, J1 on every world) reads RED.
+  - The twin (D' on the same rows) reads GREEN.
+- **C3 (D' still fails a real rise), plant INFLATE:** on each fresh seed's in-domain immaterial worlds, an alarm is
+  ADDED to each world with probability 0.03, from `random.Random(seed)`. D' must read RED on at least 2 of the 3
+  seeds.
+  - Basis, derived from data: at about 165 worlds a seed, the per-seed chance of more than 1.65 alarms at a true
+    0.03 plus the measured 0.0007 is about 0.96, so 2 of 3 holds with probability about 0.995.
+- **C4 (no copy):** the gate's domain bar IS `t0_parity.VERDICT_DOMAIN_MAX_TICK_BP`, checked by identity at run
+  time.
+- **C5 (determinism):** two draws of a seed's rows on a short world count are equal.
+
+**GREEN iff C1 to C5 all hold.** If C1 fails on any fresh seed, D' is withdrawn, the finding goes up without a
+recommendation, and nothing is built. The gate writes its record through `gate_report.write_record` to
+`artifacts/mc_cl588_1_j1_domain.json`.
+
+**Predictions (before the run):**
+- C1: 0 or 1 in-domain alarm a seed.
+- Seed 5 under O0: 3 of 200, RED.
+- Seed 5 under D': 0 of 171.
+- C3: RED on 3 of 3.
