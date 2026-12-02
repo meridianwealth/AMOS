@@ -117254,3 +117254,72 @@ RULINGS: CL-1017 RULED by Hussain, *"ys"*: deferred, and taken up again once the
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1550 — F128 / CL-1020 FIXED: the six live-lane cost pins that went red on 2026-12-01 were stale against a store that is right by design; each is now an invariant of every focus cut of the fabric's targeting table, with hermetic plants on both cuts (session A4, worktree wt-A4, 2026-12-02)
+
+**The defect (CL-1020, measured by A9 2026-12-01).** In the sealed live lane at 2fade588, six nodes of
+`tests/test_cost_coverage.py` and `tests/test_fx_per_pair_cost.py` were red. Every close reads them as pre-existing,
+so nobody owned them.
+
+**Routed (R4).** Step 1 answered it from our own stores. The live `data/prospecting/targeting_table.json` is the top
+120 in *"allocator focus order across patches"*, and the fabric's `forex/global/majors` patch looks at 76 fx pairs
+every day (`fabric_ledger.jsonl` sentinel LOOKs, 76 on each of 11-30, 12-01 and 12-02). On a day the focus cut admits
+that patch, registered crosses (CHFSGD, CHFZAR, MXNZAR) are targeted by design. The creation loop spawned from those
+table rows on 11-20, 11-22, 11-27 and 11-29.
+
+The six pins encoded G20's premise, *"the fabric prospects crypto — so no fx instrument has ever appeared in it"*,
+which the fx patch has since overturned. Clause (a) applies: the owners contradict, and the pins are the stale one.
+
+The consumer confirms it. `loop_background`'s cell pricing asks the registry first, never reads a registry block, and
+takes a band only off a non-registry block. A `registry`-sourced CHFZAR block with no band is therefore correct
+seniority. BTC-USD's registry block is bandless in exactly the same way.
+
+**Differential.**
+- (A) A stray writer: refuted, because the rows are the fabric's own patch.
+- (B) A code change since 2fade588: refuted by replay at HEAD 925b4dde. Today's live table with the 12-01 fx pairs
+  planted back in reproduces all six reds; without them, all six pass.
+- (C) Stale pins: confirmed.
+
+**Built (64ba3626).** Each pin is factored into a check that both the live test and new hermetic plants call:
+- **The meeting set.** The non-fx side stays pinned BY NAME (`SPY.US`, option (D)), so a crypto prospect the registry
+  holds still fails. An fx meeting pair must be an ibkr cross.
+- **Priceability.** Zero of the fabric's own crypto and equity prospects is priceable. The line says ZERO exactly when
+  nothing is costed, and otherwise names the count.
+- **The gap by class.** Every unpriced class is carried with its count, and `crypto > equity` still holds.
+- **Costed fx blocks.** Each is `registry` (and the pair is registered) or `venue_measurement` (dearer than the class
+  constant, between 20 and 200 bps).
+- **Bands.** A band is required of every measured fx block.
+- **After an fx loader failure.** The fx blocks left are exactly the table's, each unchanged.
+
+What the mechanism does that the check does not require: the fx-in-focus world is now exercised hermetically on every
+run, along with planted faults, instead of only on the days the live focus produces it, and then only as a red. The
+11 new nodes:
+- GREEN on the no-fx cut and the fx-in-focus cut, in each file.
+- RED on these planted faults:
+  - a crypto prospect meeting the registry;
+  - a priced crypto prospect;
+  - a class dropped from the report;
+  - a registry block for an unregistered pair;
+  - a measured block with no band;
+  - a cheap measured block;
+  - an fx failure dropping the table's fx, and one leaking the hand file's.
+
+The note is `research/R-CL1020-fx-in-focus-pins.md`. Its graded sources are Luo et al., FSE 2014 (A) and Fowler (B).
+The source arguing the other way, data-contract testing on live data, is honoured: the live tests still read the live
+store.
+
+**Tests.**
+- The two files' hermetic lane went from 17 collected (16 passed, 1 skipped) to 28 collected (27 passed, 1 skipped).
+  The sealed live lane gives 10 collected, 10 passed at 88437fee before and at 64ba3626 after.
+- Closure set (`tools/suite_time.py select --base 925b4dde --run`, test-select-4, 379 files): 6071 collected, 6065
+  passed, 3 skipped, 3 errors.
+  - The errors are fixture `git commit` exit 128 in `test_cl820_merged_line_endings`, `test_adopt_authority` and
+    `test_commit_route`.
+  - All three are ENV: re-run alone they give 17 of 17 passed, and this change touches no git path.
+- Closure-set live lane: 25 collected, 25 passed.
+
+RULINGS: none.
+
+FILES. `tests/test_cost_coverage.py`, `tests/test_fx_per_pair_cost.py`, `research/R-CL1020-fx-in-focus-pins.md` (64ba3626); `adaptive_apex/governance/fold_notes/F128-UNPRICED-T2-REGISTRATIONS.json` (the fold note, CL-1020 DONE); vault `05-build/open-items.md` (CL-1020 Status cell); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: `LIMIT — the G20 comment in scripts/loop_background.py cost_blocks_for still says no fx instrument has ever appeared in the targeting table; stale since the fabric's fx patch, a comment only, left for that function's next claimant`
