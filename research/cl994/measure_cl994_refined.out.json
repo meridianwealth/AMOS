@@ -1,0 +1,42 @@
+{
+ "flat": {
+  "synthetic_looks": 1222,
+  "O0": 17732,
+  "R": 17736,
+  "R_minus_O0": 4,
+  "record": {
+   "looks": 1222,
+   "cells_added": 2,
+   "non_flat_counted": 0
+  },
+  "order_free": true,
+  "monotonic_series": [
+   11077,
+   15323,
+   17554,
+   17736
+  ],
+  "monotonic": true,
+  "bar_ratio": 1.000011527712442
+ },
+ "volatility-scaled": {
+  "synthetic_looks": 1222,
+  "O0": 17732,
+  "R": 18958,
+  "R_minus_O0": 1226,
+  "record": {
+   "looks": 1222,
+   "cells_added": 2,
+   "non_flat_counted": 1222
+  },
+  "order_free": true,
+  "monotonic_series": [
+   11131,
+   16062,
+   18736,
+   18958
+  ],
+  "monotonic": true,
+  "bar_ratio": 1.0034110395425913
+ }
+}

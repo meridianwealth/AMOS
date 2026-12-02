@@ -144,4 +144,55 @@ DSR quote, and both were fetched again here. Grades follow addendum 411.
 - **New option F, carried into step 1 again.** Count the look as C2 or C3 does, and also label the station's
   `spa_significant` as uncorrected for the programme's N, as the FDA's rule on presentation requires.
 
+## 3. Step 1 again — the refined options, broken on our records (2026-12-02)
+
+The refined set, from steps 1 and 2:
+- **R:** C2, C3 and disclosure together.
+  - A `-NESTED` EPISODE joins its cell, and a cell present only through a look counts `UNMEASURED_CELL_K`.
+  - A look whose basis reads a w other than `flat`, or whose w cannot be read, adds one trial of its own.
+  - The reading records the looks it read, the cells they added, and the non-flat looks it counted.
+- **F:** R, plus the station's record labels `spa_significant` as uncorrected for the programme's N.
+- **G as a guard, not a count:** a test pins `StationRecord.as_record()["gates"]` to False and names this ruling, so
+  the day the station gates, the count rule fails a test instead of drifting.
+
+Measured on the live pool by `research/cl994/measure_cl994_refined.py` (output beside it), 2026-12-02. The script
+wraps the shipped `read_pool` and adds R's terms. It plants one synthetic look per judged row of the last 30 days,
+excluding the hold route, which never calls the station. That is 1,222 looks, dated on each row's `run_on` and
+carrying the writer's own basis format `(w=<form>)`. Derived from data.
+
+| Run | O0 | R | R minus O0 | Looks read / cells added / non-flat counted | Order-free | Monotonic in as_of |
+|---|---|---|---|---|---|---|
+| looks with w flat (as every row on record) | 17,732 | 17,736 | +4 | 1,222 / 2 / 0 | yes | yes (11,077, 15,323, 17,554, 17,736 on 11-05, 11-15, 11-25, 12-02) |
+| the same looks with w volatility-scaled | 17,732 | 18,958 | +1,226 | 1,222 / 2 / 1,222 | yes | yes |
+
+- **(R) broken?**
+  - **Not broken on today's records.** It moves the count by 4 in 30 days, the two November cells that have no sweep
+    rows, and it says it saw 1,222 looks. That is the silence closed. The bar moves by a factor of 1.00001.
+  - **Broken: a free-text contract.** R reads w from `basis` (`(w=flat)`). If the writer's wording changes, every look
+    fails closed to +1, which is C1 by accident: the bar moves by 3% a year (step 1) and nothing says why.
+    - The fix is a test that runs the writer (`run_nested_test`) and the reader on the same trial, so a wording change
+      fails one named test.
+    - The failure direction is the conservative one: it overcounts and never hides.
+  - **Broken in part: a scaled look counted +1 each is an overcount wherever a look does fall in its parent's
+    cluster.** 0.93 to 0.99 of full-sample correlation says most will. No source covers lower-tail dependence (step
+    2), so the +1 is chosen a priori, and it is the side that cannot understate N. Today it acts on nothing, because
+    spawn writes `flat` always (CL-56).
+  - **Not broken: a settled ruling.** R-CL-09's "ONE trial" is kept as the registry row, and R-CL-23's clustered count
+    is applied to it. Addendum 642's "re-reads out of the count" is respected, because a flat look is a re-read of
+    the development window KC4 already read.
+  - **Not broken: an existing module.** `pool_deflation` is the one owner of the programme count, and R is three
+    terms inside its own reader. No second reader is built.
+- **(F) broken?**
+  - **Broken as part of THIS build.** The label is a presentation gap in the station's record (`regime_weight_test`
+    `StationRecord.as_record`), not a counting gap. It is the surface CL-782 landed today (b18de256).
+  - Folding it in would widen the build past the gap this row names (R3).
+  - Nothing reads `spa_significant` outside the module: grep across `adaptive_apex/`, `scripts/` and `tools/`,
+    2026-12-02. So the harm today is presentation only.
+  - It is carried to LEFTOVERS as a candidate row, not built here.
+- **(G guard) broken?**
+  - **Broken alone:** step 1 found it. As a count it is O0 under another name.
+  - **As a guard it holds:** the pin costs one test and turns a silent change of meaning into a named failure.
+  - It cannot see a reader that consults the record without flipping `gates`. The estate's
+    `adaptive_apex/health/station_footprint.py` already watches the row key, so a new reader is visible there.
+
 RULINGS: none yet. This note will carry the ask R-CL994-1.
