@@ -7,7 +7,7 @@ money row (parking capital or generating venue volume), so a provisional build i
 not admitted (`tools/fold_claim.py`: "Sharia, live-order-or-money and F203 rows
 still wait for him").
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Station 1 — RE-VERIFY (R4 steps 1–6 run today)
 
@@ -273,3 +273,66 @@ all: it cannot (arm C).
  }
 }
 ```
+
+## 12. Step 2 — research at each break, measured on the stores
+
+Step 2 of the four steps: research at each break of section 9, measured on the stores.
+
+### 12.1 The cell counts were rows, not cells (break on O0/O1/O2's stated value)
+
+`py -3.14 scripts/measure_f212_tier_cells.py` (read-only; the estate's own toll leg,
+`research/cost_sensitivity.py` `fold_toll_rows` / `toll_curve` / `TOLL`, over the live
+`data/loop_state/bg_progress.jsonl`, 106,046 toll rows, read 2026-12-02):
+
+| measure | tier 1 today (160 RT) | tier 2, volume (120) | tier 3, AoP or 10K volume (76) | of |
+|---|---|---|---|---|
+| **addendum 369's unit reproduced**: crypto toll ROWS priced 160 whose capture clears | 1 | **1,007** (369: 996) | **2,542** (369: 2,512) | 73,291 rows |
+| distinct crypto CELLS, fee leg moved on each cell's own priced cost, all rows | 2 | **301** | **771** | 16,015 cells |
+| the same, before 2026-11-06 (the library era) | 1 | 285 | 709 | 14,988 |
+| the same, **since 2026-11-06 (the creation loop, per-instrument costs 180-13,394 RT)** | 2 | **70** | **172** | 2,356 |
+
+**Finding:** addendum 369's "2,512 cells" and "996 cells" are refusal **rows**; the
+same cell refused on many cycles counts many times (73,291 rows over about 15,000
+cells). Counted as cells, the AoP route clears **771**, not 2,512 (3.3x fewer), and in
+the creation loop's own window **172 of 2,356 (7.3%)** against 70 (3.0%) for the
+volume tier. The ranking 369 drew (tier 3 > tier 2 > tier 1) holds; the size does
+not. **And clearing the toll is not passing:** the judged leg's recorded rate was 1
+pass in 1,240 judged cells at 33 RT (`cost_sensitivity.py` docstring, rt33_full). So
+the expected number of PASSES the tier buys is small and unmeasured; the toll count
+bounds how many cells may be tried, not how many survive. Sampling the judged leg
+at 76 and 120 is step 4's simulation, not a figure claimed here.
+
+A small discrepancy, stated: the cell key here is the row's first three `|` fields,
+and `fold_toll_rows` parses the interval, so the cell totals differ (16,015 against
+15,125). Neither count is used to decide; both are printed.
+
+### 12.2 The FX buffer (break on O1 "the tier drops below 20,000")
+
+`py -3.14 scripts/measure_f212_fx_buffer.py` (read-only; `data/cache/GBPUSD_FOREX_daily.csv`,
+9,628 rows, 1990-01-02 .. 2026-12-02, last 1.302). The buffer a GBP balance needs, over
+20,000 USD, to stay at or above 20,000 USD through every day of the window, as a share of
+start days (daily closes, so a LOWER bound on point-in-time assessment):
+
+| span | 21 days q95 / q99 | 63 days q95 / q99 | 252 days q95 / q99 |
+|---|---|---|---|
+| 1990 onward | 5.2% / 10.0% | 9.9% / 19.1% | 24.8% / 42.8% |
+| 2016 onward | 4.8% / 10.6% | 11.2% / 13.8% | 22.3% / 27.3% |
+
+**Finding:** held as GBP, a year at tier 3 with 95% confidence needs roughly USD
+25,000 of value parked, not 20,000. Held as **USD** fiat (what addendum 379's words
+say: "USD 20,000 OF PLAIN FIAT"), the FX buffer is zero, but converting GBP to USD is
+its own cost (not measured here: Kraken's conversion pricing is outside this note,
+and an FX pair is excluded from 30-day volume, S6). Whether the account's fiat is GBP
+or USD is not in any store; the IBKR account is GBP (`config/system.yaml`), and the
+Kraken account's is unknown. **The currency is part of the act, so it is Hussain's.**
+
+### 12.3 What each other break needed, and what it found
+
+| break | research | result |
+|---|---|---|
+| O1 without P (registry refuses) | own code, arm C | stands. P is engineering under addendum 369 item 26; door row drafted, held by amos-assistant (section 11) |
+| O1: TradeVolume may not report an AoP tier (D4) | Kraken's documentation names AoP in the tier rule (S2, S3) but no source read says what TradeVolume's `fee` returns under an AoP tier | **open, grade E**: measurable only after the act; P must therefore accept EITHER the venue's stated AoP rung OR a measured balance, and refuse a rate on neither |
+| O1: counterparty | S8 (fiat outside proof of reserves), S9/S10 (C) | stands as a stated price. The only primary source (S8) is the venue on its own limits; the base-rate source is C as read, so **nothing here sizes the risk**; it is named, not measured |
+| O1: yield-bearing balance | S4 | stands; P can record the composition only if a balance read reports it, which is unread |
+| O2/O3: organic volume | the fee store: max 30-day volume ever 54.16 | stands: 46x short of 2,500 at the best month on record, 136x today |
+| O2/O3: churn | S7 | stands; a legal and venue question. Even at arm's length the cost, about USD 20 a month for tier 2 and about USD 60-80 for tier 3, is small. The terms, not the price, break it |
