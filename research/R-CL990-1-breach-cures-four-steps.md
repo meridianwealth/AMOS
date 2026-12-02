@@ -357,3 +357,33 @@ replay of a snapshot (rows dated through 2026-11-30)"*.
 - That is why the decision is (i') only while a growth row is OPEN. The row's owner runs the gate solo, and
   the withhold hides nothing the owner does not see.
 - `saved_h` counts the past. It is no forecast: closes select a gate by what changed, and that mix moves.
+
+## 4b. Step 4a (round 2) — pre-registration, re-registered for the gate's R24 literal form only (committed before the round-2 gate exists)
+
+*Dated 2026-12-02, session A7.*
+
+**Why there is a round 2.**
+- The round-1 gate, `scripts/mc_rcl990_1_withhold_replay.py` (c3d7e1b3), declared `"seeds"` as a plain string:
+  *"none: a deterministic replay of a snapshot (rows dated through 2026-11-30)"*.
+- The commit route refused the results commit: *"its gate scripts/mc_rcl990_1_withhold_replay.py carries no
+  conforming R24 literal (seeds is not a dict (str))"*.
+- A6 hit the same refusal on R-CL958-2 (section 4b of that note) and took this route. A gate may not be edited
+  between its commit and its results (`ask_readiness` G1), so the fix is a NEW gate file.
+
+**The round-1 run is declared, not hidden.**
+- It was run once, rc 0, with all five plants True and the reader's gate-h at 291.92.
+- It printed *"VERDICT SPLIT: WITHHOLD-CANDIDATE ['mc_hunt_by_shape']; their saved gate-h 32.7"*.
+- The per-gate readings were: hunt WITHHOLD-CANDIDATE, f12 RUN-ON (HIDES RED), f102 RUN-ON (HIDES RED), f100
+  RUN-ON.
+- Its results were never committed. The replay is deterministic on a fixed snapshot, so round 2 cannot differ
+  unless the code differs, and the gate checks that.
+
+**Re-registered, unchanged except as stated:**
+- Every clause of section 4 stands: the window, the figures, the decision, the 0.10 bar, the plants, the
+  consequences and the limits.
+- **The gate is** `scripts/mc_rcl990_1_withhold_replay_r2.py`. It is round 1's file with three changes only:
+  - its R24 `"seeds"` becomes `{"fixed": "none: a deterministic replay of gate_verdicts.jsonl rows through
+    2026-11-30", "fresh": "not applicable: a later snapshot is the fresh leg"}`;
+  - its docstring cites this section;
+  - **one added check, which reads nothing new:** it prints round 1's printed readings and saved gate-h. It
+    then states whether round 2 equals them, so a difference between the rounds would be visible.
