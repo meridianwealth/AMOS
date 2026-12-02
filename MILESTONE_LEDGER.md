@@ -116915,3 +116915,15 @@ RULINGS: CL-702 RULED by Hussain, *"yes for item 8"* (R-CL702-1 option (1): test
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: RULING CL-702 (the removal, his recorded word after the hold)
+
+## Addendum 1540 — R-CL825-2 RULED by Hussain, "yes": the CL-825 gate's D1 leg is re-registered to compare R's MET with the completed record's truth, and the gate is re-run; R is built only if the re-registered gate passes (session amos-assistant; 2026-12-02)
+
+**What was presented.** R-CL825-2 (F53 / CL-825; note `research/R-F53-CL825-CL828-rule-a-reader-and-gate.md` section 5, ask_readiness READY; by A8). Rule A's reader (`milestone_score.rule_a_class`) reads AWAITING_HORIZON whenever any due proposal is open, about 78% of fair worlds under a steady flow, and 3 of 16 nights on the stores. The refined reader R was DROPPED by its pre-registered rule: D1 (R's MET against O0's MET on the same date) failed, worst cell +0.140 / +0.163, results 687844c7. D1 as registered counts every removed block as an added MET, wrong or not. A post-hoc count, not pre-registered and deciding nothing, found 246 of R's 419 extra METs MET on the completed record, with 173 unexplained. The proposal: re-register D1 as D1′ (an R MET where the completed record does not read MET) and re-run. A change to a check is its own item, never done in the same act as a build. Presented a second time at Hussain's request in plain words ("im a kid").
+
+**What is ruled.** Hussain, in amos-assistant's session, verbatim: *"yes"*. D1 is re-registered as D1′ against the completed record's truth, in its own pre-registration committed before the run, and the gate is re-run on fixed seeds and a fresh one. R is built PROVISIONAL only if D1′, D2, D3 and the twin all hold. If D1′ fails, R stays dropped and that is the finding. No other leg, threshold or world changes.
+
+RULINGS: CL-825 RULED by Hussain, *"yes"* (R-CL825-2: D1 re-registered as D1′ against the completed record, the gate re-run, R built only on a pass).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
