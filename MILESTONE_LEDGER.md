@@ -116903,3 +116903,15 @@ RULINGS: CL-801 RULED by Hussain, *"approved"* (R-CL801-1 option T′, items 1-5
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1539 — R-CL702-1 RULED by Hussain, "yes for item 8": artifacts/paper_test/ is test output, not a record; S6 is carved for that folder alone; it is removed after a committed archive is proven to restore from the remote and a 7-day hold, on his recorded word (session amos-assistant; 2026-12-02)
+
+**What was presented.** R-CL702-1 (F177 / CL-702; note `research/R-CL702-paper-test-residue-four-steps.md`, ask_readiness READY; four steps by A10, prereg 9032827f, gate c4b2137c / f0a9411c ADOPT on two identical runs, results 44d3fe4d). `artifacts/paper_test/` holds 4,409,192,313 bytes in four files but only 123 distinct planted lines. Nothing reads it, the nightly backup skips it (gitignored), and nothing has written to it since 2026-11-13 (release 9af1181 carries CL-386's fix). Two owners disagree (R4 clause (a)): his 2026-08-05 ruling (04768810, config/system.yaml), "artifacts/paper_test/ test output. Gitignored. Nothing there is evidence.", and S6, all of artifacts/ append-only. Proposal: (1) it is test output; a dated note carves artifacts/paper_test/ alone out of S6; (2) the 640,203-byte zstd archive (committed at 6c153f5f, artifacts/cl702_paper_test_archive/) is kept; (3) its restore is proven from a fresh clone of the remote; (4) after a 7-day hold (A10's choice a priori, not from a source) the original is removed on his recorded word. S6 is unchanged for every other folder. The alternative was option (2): treat it as a record and keep it forever.
+
+**What is ruled.** Hussain, in amos-assistant's session, verbatim: *"yes for item 8"*. Option (1). The removal itself is still a separate act on his recorded word, after the remote restore proof and the 7-day hold; this ruling does not remove anything.
+
+RULINGS: CL-702 RULED by Hussain, *"yes for item 8"* (R-CL702-1 option (1): test output; S6 carved for artifacts/paper_test/ alone; archive kept; remote restore proven; removal after a 7-day hold on his recorded word).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: RULING CL-702 (the removal, his recorded word after the hold)
