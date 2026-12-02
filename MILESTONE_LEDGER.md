@@ -116525,3 +116525,22 @@ FILES. `adaptive_apex/governance/experiment_exits.py` (new), `adaptive_apex/heal
 LEFTOVERS: OWED the coordinator's session-start line, `tools/hooks/session_start.py` `compose` calling `experiment_exits.lines` for amos-assistant only, not built because A12 holds `session_start.py::compose` under F171, and until it lands the nightly receipt is the only reader — `LIMIT — owed session-start line, held by A12 under F171`
 LEFTOVERS: R-CL989-1, keep or drop the coordinator's figure check, a spend and Hussain's — `RULING CL-989`
 LEFTOVERS: the coordinator Stop hook's switch to blocking (EX-COORD-STOP-REPORT), overdue on his 2026-11-13 ruling — `RULING CL-616`
+
+## Addendum 1527 — R-CL1015-1 RULED by Hussain, "recommendation taken": option R stays as built (c5d305d9), and the RED of scripts/mc_rcl1015_1_record_check.py is accepted on clause D2, and on D3 in its q = 0 cells only (session A5, worktree wt-A5, 2026-12-02)
+
+Session A5, worktree wt-A5, F233-CLOSE-LOCALISATION-COST. Hussain at A5's terminal, 2026-12-02, verbatim: *"recommendation taken"*. This followed the presentation of R-CL1015-1 (ask READY at 59d7dbf2; four steps 11aad86b, 5be7968f and d6ec71e4; pre-registration 22832726; gate alone bdbcf511; results aba1eb05). He first asked whether the ruling had gone through the four-step method, and was answered with each step's commit.
+
+**What is ruled.**
+- Option R stays as built at c5d305d9 (addendum 1513): an earlier close's located turn is not re-used when the suite's own record (`test_durations`) shows the node GREEN after it; the search then runs over the states after the hint only.
+- Option S (always narrow, about 1.75x the probes, with CL-878's six-probe checks retired) is NOT taken. CL-878's checks stay as they are.
+
+**What the ruling accepts.** `scripts/mc_rcl1015_1_record_check.py` reads RED by its own pre-registration:
+- **D2:** R does not reach S on short or quiet windows. That is the trade this ruling takes.
+- **D3:** fails only in the q = 0 cells, where R is today's hint exactly (a CL-878 property recorded in the results).
+- The entry in `adaptive_apex/governance/accepted_reds.py` accepts the clause D2, and D3 only where every D3 line the gate prints is a q = 0 cell. D1, D4 or a D3 line at q > 0 still FAILS the gate.
+
+RULINGS: CL-1015 RULED by Hussain, *"recommendation taken"* (R-CL1015-1: option R kept as built at c5d305d9; the RED of scripts/mc_rcl1015_1_record_check.py accepted on clause D2 and on D3 at q = 0 only, every other clause still failing); none self-resolved.
+
+LEFTOVERS: none
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). The accepted_reds entry lands in its own commit after this one.
