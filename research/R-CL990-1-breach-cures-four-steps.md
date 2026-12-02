@@ -511,3 +511,54 @@ under the kickoff's rule (a self-resolved provisional, addendum 718). It goes on
   budget stands.
 - **f46 is NOT G-GROWN.** Solo, it now runs at 0.78x its recorded 1,072.5 s. Its contended 4,042.7 s in
   round A, and its 12-01 TIMEOUTs, are the pool's load (CL-946's lever), not the gate's growth.
+
+## 7. CL-1024 (mc_f100_vault_readers) routed: where its time goes (2026-12-02, session A7; derived from data)
+
+**R4 step 2, the gate's own docstring and `run()`.** In each state, f100 runs its 24 vault-reading test files
+plus 2 probes:
+- the states are S0, S1, S2, S3 and S9, each in two modes (live and gate);
+- every raw flip is then CONFIRMED by two serial pytest subprocesses per flipped node;
+- S9 deletes the register, so every register reader flips there.
+So S9 costs about two pytest start-ups per flipped node, on top of the raw runs.
+
+**The test count is not the growth.**
+- The 8 register-reader files define 144 test functions on 11-16 (2e900207) and 144 at HEAD.
+- All 24 files collect 580 nodes at HEAD and 544 on 11-16 (that export had 3 collection errors): about 7%.
+
+**Where the time is, measured.** The 24 files were run serially at HEAD (c43f4339 to 95f2f123, wt-A7, against
+the live vault):
+- 641.5 s in total: 577 passed, 2 skipped;
+- **298.2 s of that is ONE fixture's setup:** `tests/test_register_row_shape.py`'s module fixture
+  `done_verdicts`, which calls `done_index.build_done_index()`;
+- the next slowest node is 63.6 s.
+
+**Inside `build_done_index` (cProfile, 313.7 s, 1,398 verdicts):**
+- **234.4 s is `_blamed_commits`.** That is one `git blame -w -M --porcelain HEAD -- <file>` per (rev, file)
+  the rows cite.
+- 40.5 s is `_subject_ties`, and 19.1 s is `_addendum_files`.
+- The blame cache `_BLAME_CACHE` lives in process memory, so every pytest process that builds the index pays
+  the whole cost again.
+- **Under f100 the cost multiplies:** the file runs in every state × mode, and again in each per-node serial
+  confirmation in S9.
+
+**What grows:**
+- the rows graded, one per issuance with a cell (1,398 today);
+- the history `git blame` walks, which grows with every commit.
+Both grow daily, without any gate edit. That matches the record: f100's budget was set on 11-16, and it now
+runs past twice that.
+
+**Differential, stated, not yet closed:**
+- **H-BLAME:** the index's blame cost grew.
+- **H-FLIPS:** S9's confirmation count grew.
+- **What separates them:** the S9 raw flip count at 11-16 against today. f100's own record would give it (the
+  S9/live raw flips), but the 11-16 run's record is not in the store.
+- **Next measure:** S9's raw flips today, and the confirmation's share of S9.
+
+**Candidate cures (none built; the owner is to be named):**
+- (a) Cache blame by the RESOLVED commit id, on disk, outside the tree. The same head in every state of one
+  f100 run, and in every suite process, would pay once. That is `done_index`'s own module (F21 / F56 owners).
+- (b) Have f100 confirm flips by FILE in one serial process, not one process per node. But that changes the
+  gate's "alone" (note §9 of its research), which makes it a check change: §46.3's route, not this build's.
+- (c) Make the done-index fixture lighter in `test_register_row_shape.py`. But that changes what the test
+  reads (also a check change).
+- **(a) is the only cure that leaves every check as it is.**
