@@ -3371,6 +3371,9 @@ CL_DISPOSITION: dict = {
     # F130 (session A4, 2026-12-02, ledger addendum 1519; vault d002a236): CL-516 F59's regime-proposal gate
     # re-registered on the live labeller with a registration pin, GREEN; R-CL516-1 PROVISIONAL. Build 4abfcd5d
     "516": FOLDED_DONE,
+    # F245 (session A8, 2026-12-02, ledger addendum 1525; vault 7e24ebaf): CL-914 the authority ladder steps
+    # once a night (SuiteRecord.step_night); R-CL914-1 (S7) PROVISIONAL. Build fce3c8e1
+    "914": FOLDED_DONE,
 }
 
 
