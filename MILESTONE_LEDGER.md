@@ -116231,3 +116231,60 @@ LEFTOVERS: re-tier F130 from 3 to 2 (undetectable by the health estate, note sec
 
 RULINGS: R-CL516-1 PROVISIONAL, self-resolved under Hussain's rule of 2026-12-02 for research-only hands and routed to amos-assistant for his confirm. It re-registers F59's gate as O5 (the pin, the size top, power at a x3 level step over 750 bars at least 0.75, raw at least 0.25, hindsight drift -0.0003, the dead-statistic and mismatch plants), with the accepted-reds entry removed on his confirm. Break-test: note section 7 (O0-O4) and section 10 (O5), decided by the pre-registered run 9bf3209d. O-1 raised to him as the Rule A owner's question; none ruled by him in this act.
 FILES: scripts/mc_f59_regime_proposals.py; tests/test_f59_regime_proposals.py; artifacts/mc_f59_regime_proposals.json; MILESTONE_LEDGER.md (this addendum). Earlier in this hand: research/R-F130-f59-gate-registration.md, scripts/measure_f130_gate_labeller.py, scripts/mc_cl516_registration.py, artifacts/mc_cl516_registration/run_2026-12-02.json.
+
+## Addendum 1520 — F123 CL-467 BUILT as ruled (R-CL467-1, addendum 1011): mc_size_verdict's arm 2 reads the farthest bin's 95% upper limit below 0.005, and the gate is RED on arm 3's accepted clause alone; CL-588 BUILT PROVISIONAL as R-CL588-1 option D': mc_cl490_whole_window's J1 reads its 0.01 bar on the domain R-CL490-2 ruled for it, and the gate, RED on every run since 2026-11-03, reads GREEN on seeds 5, 77 and 20261202 (session A2, worktree wt-A2; 2026-12-02)
+
+**CL-467 (ruled).** `scripts/mc_size_verdict.py`, 0df636be. This is the ARCH-06 §46.3 repair Hussain ruled in addendum
+1011 ("yes", option 1).
+- Arm 2 no longer asks the farthest-from-breakeven bin for an exact 0.0. Its one-sided 95% Clopper-Pearson upper
+  limit, at the run's own n, must be below 0.005 (`arm2_shape`, `ucl95`, `ARM2_FAR_UPPER_BOUND`). The shape's other
+  two clauses and arms 1, 3 and 6 are unchanged.
+- Measured: n=200 is 28 of 19,986 (limit 0.00192); n=30 is 0 of 7,080 (limit 0.00042).
+- The gate now reads RED on ONE clause: `arm3 n=200 window_within_one_step 0.881 < 0.95`. That is the clause 1011
+  rules an accepted RED.
+- artifacts/ is append-only (S6), so the gate writes `artifacts/mc_size_verdict_rcl467.json`, and the 2026-09-22
+  RED record stays as history.
+- Plants first: `tests/test_cl467_size_verdict_arm2.py`, 6 collected, 6 RED on 8c03cd6b, 6 passed after. Note
+  `research/R-CL467-1-arm2-bound.md`.
+- The claim was taken with `--no-ruling-check`, because CL-467 is ruled and the cluster's ruling-held row was
+  CL-588.
+
+**CL-588 (PROVISIONAL, R-CL588-1).** Four steps READY on `tools/ask_readiness.py` (`research/R-CL588-1-j1-noise.md`:
+step 1 cd2c4202, step 2 d3497a9b, step 3 6b142a0a, pre-registration b3229e6f, gate d481319c committed alone, results
+57a88d9f GREEN). Built at 6de4c302.
+- **The finding, R4 clause (a).** The row blames the fresh seed. Measured over 17 seeds of the gate's own worlds,
+  driven through the shipped `run_parity`:
+  - the FIXED seed 5 reads 3 of 200 on every run, so the gate was RED on every run;
+  - all three of seed 5's alarms are on prints of 9.5 to 88 bp, outside the 5 bp domain R-CL490-2 (addendum 1052)
+    declared for this very bar;
+  - in the domain, 2 of 2,802 alarm (upper limit 0.0022); outside it, 13 of 598.
+- **Options broken alone:**
+  - O0 (today) is RED every run.
+  - U (upper limit <= 0.01) cannot pass at n=200.
+  - L (exact test) passes a doubled rate four times in five.
+  - DU (pooled limit) reads RED about 5% of the time at the measured rate and also changes "every seed".
+  - D' was RED on none of the 17 seeds.
+- **Recommendation D', built.** J1's 0.01 point bar, every seed, is read on the immaterial worlds inside
+  `t0_parity.VERDICT_DOMAIN_MAX_TICK_BP` (imported, never copied). It is False with no in-domain world. The
+  out-of-domain rate and the in-domain upper limit are recorded and decide nothing. No new number.
+- **Step 4 on fresh seeds 2026120301 to 2026120303:**
+  - 0 in-domain alarms on each;
+  - seed 5 is RED under O0 and GREEN under D';
+  - an INFLATE plant at 0.03 is RED under D' on 3 of 3.
+- **The shipped gate after the build:**
+  - seed 5: whole world 0.015, in-domain 0.0. GREEN.
+  - seed 77: in-domain 0.0. GREEN.
+  - 20261202: in-domain 0.0. GREEN.
+  - P1-P3 RED on each seed, and every run hermetic.
+- Plants first: `tests/test_cl588_j1_domain.py`, 5 collected, 5 RED on 57a88d9f, 5 passed after.
+- **Limit (Gandy 2009):** a true in-domain rate AT the bar would still flip by draw. At the measured rate that is
+  about 2% of runs, and the printed upper limit shows when a RED is the draw.
+
+Tests: focused (both gates and their tests) 25 collected, 25 passed.
+
+LEFTOVERS: mc_size_verdict's arm-3 clause is not yet on the accepted list — `CL-467`
+LEFTOVERS: R-CL588-1 is PROVISIONAL until Hussain confirms or reverts it — `CL-588`
+
+RULINGS: R-CL588-1 option D' self-resolved PROVISIONAL (four steps READY, results 57a88d9f), sent to amos-assistant for Hussain's confirm; CL-467 built as RULED in addendum 1011 (R-CL467-1), nothing new asked.
+
+FILES. scripts/mc_size_verdict.py, tests/test_cl467_size_verdict_arm2.py, artifacts/mc_size_verdict_rcl467.json, research/R-CL467-1-arm2-bound.md (0df636be); research/R-CL588-1-j1-noise.md, research/measure_rcl588_1_options.py, research/score_rcl588_1_options.py, research/R-CL588-1-data/ (cd2c4202 to 57a88d9f); scripts/mc_cl588_1_j1_domain.py (d481319c), artifacts/mc_cl588_1_j1_domain.json (57a88d9f); scripts/mc_cl490_whole_window.py, tests/test_cl588_j1_domain.py (6de4c302); MILESTONE_LEDGER.md (this addendum).
