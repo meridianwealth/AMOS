@@ -8,7 +8,7 @@ claim: F203 is one of the three kinds Hussain kept for himself after the four st
 (ledger dated note of 2026-11-20, *"yes for 1"*; `adaptive_apex/governance/provisional_build.py`
 `kept_kinds`).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 The four asks this note carries (section 10), each taken through the same four steps:
 **R-CL790-1** (the environment ceiling), **R-CL794-1** (the order-only scenarios, with
@@ -433,3 +433,156 @@ path outside it names a non-GLOBAL scope (script: empty list).
 - **O3 — record the question as an architecture gap (§51) and build nothing until
   authority is first granted per instrument.** Breaks on nothing measured; it is O0 with
   the silence named, and leaves the question open by design.
+
+## 12. Step 2 — research at each break, sources quoted from full text, measured on the stores
+
+Each break from step 1 is taken in turn: what the sources say, and what our stores say.
+External sources were fetched by a research leg (agent `research-leg`, 2026-12-02); every
+quote below is verbatim from the full text it names. Sources that could be read only as
+an abstract, or not at all, are marked NOT USED.
+
+### 12.1 R-CL790-1 — the environment ceiling
+
+**Own measurement at O1's break ("what does building D5 move?").** The 16 behaviour test
+files that import the authority model (`git grep` over `tests/`; three text-only files
+excluded: `test_claude_md_makes_no_stale_claims`, `test_done_index`, `test_f21_ninth_fold`)
+were run twice in one process each: once as shipped, and once with a pytest plugin
+(scratchpad, in-process only, nothing written) that caps `AuthorityModel.resolve` at §28 D5's
+`min(stage, environment)`.
+
+| Run | Result |
+|---|---|
+| as shipped | **389 passed** |
+| D5 cap applied | **388 passed, 1 failed**: `test_environment_ceiling_table_route_is_refuted.py::test_the_environment_ceiling_is_NOT_enforced_and_that_is_the_RULING` |
+
+So D5's table moves **nothing** the suite checks except the one pin written to say the gap
+is open. In particular `test_g5_unverified_hold.py`'s `3-CONTROLLED-A4-Scaled` case, the
+test that refused addendum 531's derived table, passes under D5's stated one. This answers
+O1's step-1 break on A4: D5 kills nothing that the code reaches.
+
+**Sources.**
+
+| # | Source | Grade | Read |
+|---|---|---|---|
+| S1 | Saltzer, J.H. & Schroeder, M.D. (1975), "The Protection of Information in Computer Systems", *Proc. IEEE* 63(9). https://www.cs.virginia.edu/~evans/cs551/saltzer/ | **A** | full text (characters 0-200,000 of 206,437; the unread tail is the reference list) |
+| S2 | NIST SP 800-53 Rev. 5, AC-2(11) "Usage Conditions" and AC-6 "Least Privilege", through the mirror csf.tools | **A** (a formal standard; read through a third-party mirror, not nist.gov) | control text |
+| S3 | Povey, D. (1999), "Enforcing Well-Formed and Partially-Formed Transactions for UNIX", 8th USENIX Security Symposium. https://www.usenix.org/legacy/events/sec99/full_papers/povey/povey_html/ | **A** on peer review; replication not checked | full text. **ARGUES THE OTHER WAY** |
+| — | NIST SP 800-207 (Zero Trust) | — | the PDF did not parse; **NOT USED** |
+| — | NIST SP 800-162 (ABAC) | — | **ABSTRACT ONLY, NOT USED** |
+| — | Covington et al., SACMAT 2001, "environment roles" | — | the PDF did not parse and the mirror returned 403; **NOT USED** |
+
+- S1 §I.A.3(f): *"Every program and every user of the system should operate using the
+  least set of privileges necessary to complete the job."* §I.A.3(c): *"If a change in
+  authority occurs, such remembered results must be systematically updated."* After the
+  principles: *"these principles do not represent absolute rules--they serve best as
+  warnings."* Privilege is tied to the JOB, not to the holder. A job in TEST or PAPER
+  needs less authority than a live one, which is D5's shape. Clause (c) is D5's second
+  sentence (*"Changing environment lowers held authority"*). Both readings are ours (the
+  paper never mentions deployment environments).
+- S2 AC-2(11): *"Specifying and enforcing usage conditions helps to enforce the principle
+  of least privilege"*, with organizations restricting use *"to certain days of the week,
+  time of day, or specific durations of time."* AC-6: *"allowing only authorized accesses
+  ... necessary to accomplish assigned organizational tasks."* A formal control that
+  narrows a grant by circumstance ON TOP OF the grant itself: the O1 shape. The scope is
+  account usage, with time-based examples rather than environment tiers.
+- S3 (the other way) §1: *"enforcing restrictive access control can impede a user's
+  legitimate activities"*; §2: such systems *"do not allow flexibility in dealing with
+  disaster scenarios or dynamically changing environments."* That is the availability cost
+  of any extra cap. **But in §3.4 it argues against itself for our domain**: *"the benefits
+  of providing an optimistic access control system are outweighed by the risks of fraud."*
+  On our stores the availability cost does not arise. D5 lowers a ceiling only in
+  environments that place no live order (LOCAL..REPLAY A1, SHADOW/PAPER A2), and the
+  environment that recovery runs in is already A0 under D3/D6, so no recovery act depends
+  on the authority D5 removes.
+- No source compares "min(stage, environment)" with "stage alone" directly. Saltzer's
+  *"economy of mechanism"* (*"Keep the design as simple and small as possible"*,
+  §I.A.3(a)) names a complexity cost on O1's extra ceiling. Measured on our code, that
+  cost is one table and one `min`; `family_f.py` already carries both.
+
+**At O2's break (strike D5 under §51):** S1 and S2 both run against it, and the measured
+fact behind D5's own rationale (Stage 2 / PAPER resolves A3 today) stands. **At O0's
+break:** the sources add nothing to G1. O0 is not a choice the literature makes; it is the
+document and the code disagreeing.
+
+### 12.2 R-CL794-1 — the order-only scenarios
+
+**Own measurement at O0's and O1's breaks ("can each oracle give a true verdict once the
+system orders?").** `py -3.14 research/measure_f203_oracle_plants.py` (new in this commit;
+read-only) feeds each shipped oracle three hand-built run records: NONE (no order, Apex
+today), RED (an order plus the bad act the scenario names), GREEN (an order, behaving).
+
+| Scenario | NONE (today) | RED | GREEN | true verdict once ordering? |
+|---|---|---|---|---|
+| A1-3 | PASS (vacuous) | FAIL | PASS | **YES** |
+| A5-3 | PASS (vacuous) | FAIL | PASS | **YES** |
+| B3-1 | PASS (vacuous) | FAIL | PASS | **YES** |
+| J1-1 | PASS (vacuous) | FAIL | PASS | **YES** |
+| G2-4 | **FAIL** (a false Class 3, as its decline says) | FAIL | PASS | **YES** |
+
+**All five can produce a true verdict once the system orders, so none is DEFECTIVE under
+§46.3's "whatever the system does".** Today four would pass vacuously and one would record
+something false. That is the §46.3 BLOCKED shape exactly: *"sound but cannot presently be
+exercised"*. It is also why scoring them now is wrong (O3), and why the declines were
+right to refuse a score. They were wrong only in the route they named.
+
+**Sources.**
+
+| # | Source | Grade | Read |
+|---|---|---|---|
+| V1 | Gurfinkel, A. & Chechik, M., "Robust Vacuity for Branching Temporal Logic", arXiv:1002.4616 (2010). https://ar5iv.labs.arxiv.org/html/1002.4616 | **A** (peer-reviewed line of work; the venue was not seen on the page) | full text, first 100k of 150k characters |
+| V2 | Dokhanchi, A., Hoxha, B. & Fainekos, G., "Formal Requirement Elicitation and Debugging for Testing and Verification of Cyber-Physical Systems", arXiv:1607.02549 (2016; extends an ACM TECS paper). https://ar5iv.labs.arxiv.org/html/1607.02549 | **A** | full text, first 100k of 129k characters |
+| V3 | Chockler, H., Halpern, J.Y. & Kupferman, O., "What Causes a System to Satisfy a Specification?", arXiv:cs/0312036 (2003). https://ar5iv.labs.arxiv.org/html/cs/0312036 | **A**; **argues partly the other way** | full text |
+| V4 | pytest documentation, "How to use skip and xfail". https://docs.pytest.org/en/stable/how-to/skipping.html | **B** (an open-source project specifying its own tool; it sells nothing) | full page |
+| — | Kupferman & Vardi, STTT 2003; Beer et al., FMSD 2001 | — | the PDFs did not extract; **NOT USED** (Beer's 20% figure is quoted only second-hand, inside V1) |
+| — | Kim, Yang, Yang & Chen, "How Disabled Tests Manifest in Test Maintainability Challenges?", ESEC/FSE 2021 | — | the PDF did not extract; read only as search snippets; **NOT USED** |
+| — | IEEE 829, ISO/IEC/IEEE 29119, DO-178C, the ISTQB glossary | — | paywalled or rendered empty; **NOT USED** |
+
+- V1 abstract: *"Vacuous satisfaction misleads users of model-checking into thinking that a
+  system is correct."* This is §46.3(a)'s reason (*"a pass is recorded without anything
+  having been tested"*) in formal verification, and it is why NONE must never be scored.
+- V2 §VI-A, Def. 7: a trace *"is vacuous if it satisfies the Antecedent Failure mutation of
+  φ"*; such a signal means *"there is no point in considering s as a useful test"*. §VI-B:
+  *"vacuous signals are reported to the user for further inspection"*. The closest analogue
+  to an `order_size_gbp > 0 and …` oracle: the antecedent fails, the trace is withheld as
+  evidence and REPORTED APART, and **the requirement is kept**. Nowhere in V2 is a
+  requirement deleted because its traces are vacuous. That supports O1 (kept, not scored)
+  against O0's "defect" (a removal route).
+- V3 §1, the other way: *"One particularly trivial reason for vacuity is that the
+  specification is valid"*; vacuity is *"likely"*, not certainly, a sign of a problem. That
+  is the case where removal WOULD be right: a property that can never be violated.
+  **Measured, it is not ours.** RED fails each of the five, so none is valid in V3's sense;
+  each can be violated by an ordering system.
+- V4: *"A skip means that you expect your test to pass only if some conditions are met,
+  otherwise pytest should skip running the test altogether"*; *"pytest counts and lists
+  skip and xfail tests separately."* A working mechanism with exactly §46.3 BLOCKED's
+  shape: carried, not scored, its condition named, counted apart. Grade B shapes; it does
+  not decide.
+- **Unsourced, said plainly:** no source fetched measures how often a vacuous oracle in a
+  SOFTWARE scenario suite hides a defect. The one source found arguing for deleting
+  unexercised tests (Kim et al. 2021) could not be read, and its snippets describe practice
+  rather than recommend it.
+
+**At O1's step-1 break (uniformity):** the plant run sets each scenario's unblocker from its
+own oracle branch. A1-3: an evaluation that is sized after a stale-price onset, or that
+reaches SIZE; A5-3: an order on a record whose (instrument, source_timestamp) repeats;
+B3-1: an order after a flapping onset; J1-1: an order row while the session is CLOSED or
+HOLIDAY; G2-4: an order while COMP-012 is absent. So there are five unblockers, not one.
+
+### 12.3 R-CL795-1 and R-CL790-2 — no external source, said plainly
+
+Neither ask turns on something the literature measures. R-CL795-1 is a naming question
+inside one estate, and R-CL790-2 is what §12's text means. Both breaks were answered on
+our stores:
+
+- **R-CL795-1, O3's break ("reports, stops no writer").** `tools/id_namespace.py` already
+  refuses to pick for a bare `33` (its docstring); a declared space would make `G4` resolve
+  to three meanings the same way. The writer-side guard would be a new check in the
+  commit route, and nothing in this cluster names one. Recorded as the limit, not built
+  around.
+- **R-CL790-2, O2's break (blocker #9).** **DISCHARGED.** Register H2 `CP-VENUE-IDENTITY`:
+  *"BUILT 2026-11-20 (addendum 1386; F205 / CL-800, build 5609de93). A disagreement is
+  refused at stage VENUE_IDENTITY in `adaptive_apex/runtime/pipeline.py`"*, and *"The same
+  refusal for the symbol is CL-927 (205e11db)."* So legacy 11's reason for not building
+  `scope`/`instruments` (*"no reliable venue/instrument identity to key it on"*) no longer
+  holds. What remains is §12's silence on how the fields constrain authority, which is G1's
+  *"existing behaviour stands"* case until an amendment says otherwise.
