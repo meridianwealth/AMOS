@@ -115102,3 +115102,73 @@ FILES. research/R-CL964-1-kraken-tif-fresh-window.md (6883dddf, 50258414, 48c5ad
 
 LEFTOVERS: the fee-counted gate's C4 tail criterion cannot be met at N of about 2,900 decisions for the 1% quantile — `LIMIT — a §46.3-shaped question for whoever next re-opens CL-964, not built or asked here`
 LEFTOVERS: no reader reaches a past month of Kraken's own minute book (OHLC serves only recent bars) — `LIMIT — every time-in-force reading so far is on a Binance proxy, stated in R-CL964-1 section 2`
+
+## Addendum 1498 — F70 / CL-784 BUILT and D9 repaired: a holed continuous-calendar series is refused at load, the BTC archive's 2025-11 restored from its own vendor, the 44 trials the hole fed named; CL-816 (i) an intraday tier-1 cell named instead of dropped; CL-816 (ii) R-CL816-1 researched, gate COST-A-FEED, PROVISIONAL buy-nothing (session A3, worktree wt-A3, 2026-12-02)
+
+Cluster F70-DATA-GAP-OPEN-ITEMS, rows CL-784 (carries D9 `HC-DQ-BTC-NOV2025`) and CL-816 (carries L58 `CR-DATA-ACTS` (i)-(iii)). Dispatched from batch B-2026-12-02 (Hussain: "batch approved and sessions cleared with build order called"); amos-assistant's kickoff said to solve CL-816's ruling with graded research and build PROVISIONAL. Research: `research/R-F70-CL784-CL816-data-gap-rows.md`. Build f3db4d16.
+
+**The gap (CL-784).**
+* `scripts/loop_first_pass.py` `_load_btc` opened `data/BTCUSDT_1d_full.csv` directly. The archive had no bar for 2025-11: one run of 30 bars at index 2997 of 3180, inside the held-out quarter (boundary index 2385, 2024-02-27).
+* Its sidecar already said so, and `series.provenance.load_and_verify` reports `multiples_seen` (1, 31). No reader called it.
+* Six scripts read it through `fp.INSTRUMENTS`, not the three the row named: `loop_first_pass`, `loop_kk_queue`, `loop_extended_pilots`, `loop_ku_pass`, `loop_ku_continue` and `loop_open_universe`.
+* Nothing named the runs it fed.
+
+**Built (f3db4d16).**
+* `adaptive_apex/series/provenance.py`: `SeriesHoled`, `MissingRun`, `missing_runs`, `require_continuous`. The refusal is opt-in for a continuous calendar, so a weekend still passes `load_and_verify`.
+* `_load_btc` runs `require_continuous`. Its refusal names `data/cache/BTC-USD_CC_daily.csv` as the whole series a caller may use instead, and never splices it in: two feeds are two quantities.
+* **D9's repair.** The 30 bars of 2025-11 were fetched from the archive's own vendor (Binance BTCUSDT 1d klines, one public GET, 2026-12-02).
+  * The bars either side, 2025-10-31 and 2025-12-01, matched the archive byte for byte.
+  * The 30 closes sit within 0.21% of the EODHD cache, against the 2% tolerance in `fetch_crypto_universe.BTC_TOLERANCE`.
+  * The archive now has 3,210 bars, every spacing 86400s.
+  * The sidecar carries a dated note, `trusted_bars` 3210, and the holed bytes' sha256 90ff1a63.
+* `artifacts/cl784_btc_archive_hole/fed_trials.json` names the 44 `kc4_pool` trials of 2026-08-28 that read the holed bytes. The development-window reads end before the hole. The one held-out read is a judge row, and it FAILED, so no PASS stands on the hole. Every BTC trial since reads `BTC-USD.CC`.
+* **CL-816 (i).** `presample_rejudge.targets_from_rows` dropped every non-1d failure with a bare `continue`. An intraday tier-1 cell is now LISTED, never run and never handed the daily block, with its skip naming the missing intraday pre-sample.
+  * Measured: 0 tier-1 US intraday cells of 212. The ruled re-judgement is tier 1 only (R-F70-4).
+  * So the 1m pre-sample has no reader today. It stays a STATED LIMIT, with its trigger now visible.
+* **CL-816 (iii).** The 174 exhausted instruments wait on calendar, as the row says. No build.
+
+**What the mechanism does that the check does not require.**
+* `missing_runs` and `require_continuous` serve any 24/7 series, not only BTC.
+* The refusal names a whole alternate and refuses to splice it.
+* An intraday target can never be served the instrument's daily block, which a naive un-drop would have done.
+
+**R-CL816-1 (CL-816 (ii): would another vendor mean buying a feed?).** Four steps, each in its own commit:
+* step 1 at 55acf8da;
+* step 2 at 69e54b63;
+* step 3 at da20de40, recommending buy nothing;
+* pre-registration at c633ebf9;
+* the gate `scripts/mc_rcl816_1_alternate_coverage.py` alone at 5a5d9364;
+* results at 82176345 (heading renamed at 9517abb0);
+* re-fetch record at 2e1a149d.
+
+`tools/ask_readiness.py` reads READY. Both external quotes are SUMMARY-ONLY on re-fetch, and the ask says so.
+
+Measured on the live tree, read-only: 351 CLEAN_SERIES parks on 178 series.
+* All 141 crypto series have a free declared source: Kraken 134, the Binance cache 86, neither 0.
+* Gate on the store: FREE_ALTERNATE 141, UNIVERSE_DEFECT 9, DATED_RECORD 10, PURCHASE_ONLY 18.
+* Share 0.1011 against the pre-registered 0.10 line: **COST-A-FEED, by one series, against step 3's recommendation, reported as it fell.**
+* The P-FLIP plant could not show a flip, because the twin was already COST-A-FEED. Stated, not re-run.
+* 12 of the 18 are JPY- or MXN-base crosses. Deriving them from their direct pair is recorded as E and NOT applied to the verdict.
+
+**Simulation:** for CL-784 and (i), none is owed: no figure, threshold or policy moves. The leg is a planted run, `tests/test_cl784_cl816_data_gap_rows.py`. For R-CL816-1, the gate above.
+
+**Tests.**
+* `tests/test_cl784_cl816_data_gap_rows.py` (new): RED on HEAD 55acf8da, 6 failed and the 2 healthy twins passed. Now 9 passed.
+* Three tests pinned the hole and were edited by function identity, with the old figure struck: `test_csv_replay_adapter.py`, `test_trusted_bar_count.py`, and `test_series_provenance_and_alignment.py` (which now re-makes the hole in a copy). 69 collected before and after.
+* With them: 78 collected, 78 passed.
+* Focused (`tools/suite_time.py focused --paths`, 8 paths, `--run`): 478 collected, 476 passed, 2 skipped. Live lane: 2 collected, 2 passed.
+
+**Not through fix_loop.** `diagnose` and `contract` refused CL-784 and CL-816 ("not a live row in the queue (state absent); only the checker opens rows"), so the drill's sections are in the note's section 6.
+
+**Split out, to log through the door once this close is submitted** (the door refused it now: "ONE HAND PER SESSION ... A3 still holds F70"): new cluster F270-VENUE-ROUTE-CLEAN-SERIES. It is R-CL816-1's refined O-B:
+* a crypto 1d CLEAN_SERIES park gets the venue route (Binance, then Kraken) as its OWN vendor-keyed series, never spliced;
+* the inverted-cross derivation is pre-registered first.
+
+**Learn (step 23).** The row said three readers and there were six. The step that would have caught it is step 3, CHECK WHAT EXISTS: read every caller of the loader (`fp.INSTRUMENTS[...]["load"]`), not only the files that name the path.
+
+RULINGS: R-CL816-1 PROVISIONAL, self-resolved and sent to amos-assistant with its break-test:
+* Buy no feed until Hussain costs the 18 PURCHASE_ONLY series the gate names (COST-A-FEED, 0.1011).
+* The nine degenerate universe entries (`AUD.US`, `BRL.US`, `MYR.US`, `SEK.US`, `THB.US`, `TWD.US`, `EUREUR.FOREX`, `GBPGBP.FOREX`, `USDUSD.FOREX`) are named for his removal. The universe is his.
+* No other ruling.
+
+FILES. `adaptive_apex/series/provenance.py`, `scripts/loop_first_pass.py`, `adaptive_apex/research/presample_rejudge.py`, `data/BTCUSDT_1d_full.csv`, `data/BTCUSDT_1d_full.csv.provenance.json`, `artifacts/cl784_btc_archive_hole/fed_trials.json` (new), `tests/test_cl784_cl816_data_gap_rows.py` (new), `tests/test_csv_replay_adapter.py`, `tests/test_series_provenance_and_alignment.py`, `tests/test_trusted_bar_count.py`, `scripts/mc_rcl816_1_alternate_coverage.py` (new), `research/R-F70-CL784-CL816-data-gap-rows.md` (new), `research/R-F70-CL784-CL816-data-gap-rows.refetch.json` (new), `MILESTONE_LEDGER.md` (this addendum).
