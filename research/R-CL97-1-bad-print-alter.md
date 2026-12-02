@@ -208,3 +208,55 @@ confirms. It is not O2's recall, and it does not pretend to be: the 97
 unreadable spikes are named as a stated limit. **What would overturn it:**
 step 4's gate finding that A alters a planted real move, or that its Sharpe
 error is not below B's where glitches are planted.
+
+**Four-step: step 4 of 4**
+
+## 5. Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists.
+
+**Simulation leg:** scripts/mc_cl97_1_corroborated_repair.py
+
+**Worlds** (each 40 series of 2,000 daily bars, Student-t(4) returns at
+daily sd 0.02, unless named; every series carries a 1h day-return reading
+equal to the true day return plus noise of sd 0.1 x the daily sd):
+
+| World | What is planted, per series | What a right rule does |
+|---|---|---|
+| W1 glitch | 3 one-bar daily glitches, log size U(0.3, 1.5), sign random, reverting next bar; the 1h reading shows the TRUE day | repairs them |
+| W2 real | 3 one-bar REAL spike-and-reverts of the same sizes, in the true price, so the 1h reading shows them | alters none |
+| W3 replicated | W1's glitches copied into the 1h reading too | alters none (a miss, not harm) |
+| W4 uncovered | W1's glitches, with the 1h reading absent for the first 1,000 bars | repairs only the covered half |
+| W5 stablecoin | daily sd 0.0005, 3 REAL depegs of log size U(0.02, 0.06) reverting next bar, the 1h reading showing them | alters none |
+| W0 clean | nothing planted (the twin) | alters none |
+
+**Options run:** A (flag by `outlier_policy.scan_with_policy` at
+`config/outlier_policy.yaml`; one-bar spike, ≥80% undone; 1h refutes at
+HALF; previous close), B (watch, nothing altered), C (every flagged one-bar
+spike, previous close, no 1h test). A is also run at refute thresholds 1/3
+and 2/3 as a REPORTED sensitivity, never a choice.
+
+**Measures:** bars altered that are real (W2, W5) or replicated (W3); share
+of W1 glitches repaired; bars altered in W0; the mean |Sharpe error| of a
+one-day reversal rule (position = -sign of yesterday's return) against the
+same rule on the TRUE series, per world.
+
+**Criteria, fixed now (each with its basis, R1):**
+
+- **C1** A alters **0** bars in W2, W3 and W5, on both seeds. Basis: the
+  sitting's question (*"whether it ever mistakes a real crash-and-recovery
+  for an error"*); zero because one real move erased is the failure named.
+- **C2** A repairs **≥ 90%** of W1's glitches. Chosen a priori: the 1h
+  reading refutes every W1 glitch by construction, so a lower share is a
+  defect in the rule's shape or flag test, not in the second reading.
+- **C3** A's mean |Sharpe error| is **below** B's in W1 and W4. Basis: the
+  point of altering at all; equal or worse means do nothing.
+- **C4** A alters **0** bars in W0. Basis: the twin; any alteration of a
+  clean series is a false repair.
+- **Plant, must read RED:** C alters **> 0** bars in W2 or W5 (the store's
+  NOK.US case, planted). If C passes C1, the worlds cannot tell A from C and
+  the gate is vacuous.
+
+**Seeds:** 20261202 (fixed) and 20261203 (fresh). Two runs on one seed must
+be byte-identical. **Adopt A only if C1-C4 hold on both seeds and the plant
+reads RED.** Otherwise A is not built and the finding is recorded.
