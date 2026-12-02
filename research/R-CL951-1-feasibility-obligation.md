@@ -83,3 +83,31 @@
 - o4 is the only option that breaks on no measured row so far, and its gap (opting out) has a counter-measure to test.
 
 Step 2 reads the sources in full text. Step 3 states the recommendation.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — the sources, read in full text and graded
+
+*Added 2026-12-02 in its own commit. Each quote below was checked byte for byte against the raw text fetched on 2026-12-02. The PDFs were converted with `pdftotext`. The research leg's earlier quotes came through a summarising tool; none of them is used here unless re-checked. An abstract-only source is marked NOT USED.*
+
+| Grade | Source | Read | Verbatim quote | What it bears on |
+|---|---|---|---|---|
+| A | Eldridge SM et al. 2016, CONSORT 2010 statement: extension to randomised pilot and feasibility trials, *BMJ* 355:i5239, https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5076380/fullTextXML | full text (Europe PMC XML) | *"In that framework, a feasibility study for a future definitive RCT asks whether the future trial can be done, should be done, and, if so, how."* and *"In many pilot studies, however, such criteria may be best viewed as guidelines rather than strict thresholds that determine progression."* | Whether a trial CAN be run is a question settled before the definitive trial. The second quote argues against a hard floor beyond the logical one |
+| B | Center for Open Science, Registered Reports, https://www.cos.io/initiatives/registered-reports (the format's main advocate, promoting its adoption: the interest named) | full page | *"Stage 1 submissions generally require the inclusion of outcome-neutral conditions for ensuring that the proposed methods are capable of testing the stated hypotheses"* and *"Stage 2 submissions that fail any critical outcome-neutral tests can be rejected for publication"* | The nearest published practice: whether the method CAN test the hypothesis is reviewed before the data (Stage 1), and failing it voids the result (Stage 2). This is F1 and F2's split |
+| A | Lakens D 2024, When and How to Deviate From a Preregistration, *Collabra: Psychology* 10(1):117094; preprint read, https://osf.io/ha29k/download (PsyArXiv ha29k) | full text of the preprint (the published version returned 403) | *"Sometimes deviations to the preregistration can be made before the data is available. Updating a preregistration can transparently communicate that these decisions were unlikely to suffer from biasing selection effects, as the data was not available when these decisions were made. Updating the preregistration has no consequences for the severity of a test, as long as the updates are independent of the data that is used to test the hypothesis."* | The amendment F2 makes possible is honest exactly when it is made before the scored data and independent of it |
+| A (argues the other way) | Rubin M, Preregistration does not improve the transparent evaluation of severity in Popper's philosophy of science or when deviations are allowed, *Synthese* 206:111; arXiv 2408.12347, https://arxiv.org/pdf/2408.12347 | full text (arXiv v13 PDF) | *"In particular, I argue that a test procedure that permits sample-based validity-enhancing deviations from its preregistered plan will include an unknown number of deviations during a hypothetical long run of its repetitions."* | A deviation triggered by the SAMPLE costs severity by an unknown amount. A feasibility count read from the scored sample is such a trigger |
+| — | Button KS et al. 2013, Power failure, *Nat Rev Neurosci* 14:365 | abstract only, NOT USED | — | low N, not N = 0 |
+| — | Chambers CD, Tzavella L 2022, *Nat Hum Behav* 6:29; Szollosi A et al. 2020, *Trends Cogn Sci* 24:94 | not fetched (login / 403), NOT USED | — | — |
+
+### What the full texts change against step 1
+
+1. **Lakens and Rubin agree on the condition, and it sharpens o4.**
+   - Lakens: an update is free *"as long as the updates are independent of the data that is used to test the hypothesis"*.
+   - Rubin: a *"sample-based"* deviation costs severity.
+   - The count F2 asks for must therefore come from the deciding input's EXTENT, not its OUTCOMES. Examples: the window's span and the decision rule's look-back and horizon, or the number of decision times the rule finds before any return after them is read.
+   - R-CL803-2's R2 was decidable this way: `R2.seconds` = 720.98 against a 75-minute need, read from `data/health/maker_fill_windows.jsonl`'s `collected_from` and `collected_to`.
+   - The block as built (da97856b) takes counts and cannot tell where they came from. Step 3 must say how the count is kept outcome-blind, or say that it cannot be.
+2. **COS supports the two-stage split, B-grade.** An outcome-neutral check reviewed before the data, and a result voided when it fails. That is F2 before the run and F1 after. The source is the format's advocate, so it shapes the design and does not decide it.
+3. **Eldridge argues against any floor above the logical one.** Progression criteria are *"guidelines rather than strict thresholds"*. That supports `FLOOR = 1` (logical, not chosen) and leaves any power floor to a pre-registration that states its own basis, as built.
+4. **Rubin is the one that argues the other way.** Read against o0: F1 alone invites exactly the sample-based deviation he warns about. The amendment happens AFTER the empty input is seen in the scored run. o0 is the option his argument breaks hardest.
+5. **No source speaks to a deciding input with zero units directly.** The literature is about power and feasibility of whole trials. The zero-unit case is the degenerate end of both, recorded as a gap, not filled.
