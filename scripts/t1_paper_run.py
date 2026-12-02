@@ -297,6 +297,15 @@ def main() -> None:
             # `scripts/mc_cl482_forward_trusted_prefix.py`. Never raises.
             fs = consumable(series, (spec or {}).get("symbol") or inst, interval)
             tail_exclusion[key] = fs.record()
+            # F14 / CL-984 (r1), R-CL984-1 provisional: the leg's record names
+            # the daily price field it stepped on, and whether its entry named
+            # it or the declaration supplied it, so the day the non-US legs
+            # move from `close` to `adjusted_close` is a dated seam on the
+            # record itself; past rows are never rewritten.
+            if interval == "1d" and spec:
+                from adaptive_apex.data_vendors.market_data import field_of
+                _fld, _how = field_of(spec)
+                tail_exclusion[key].update(field=_fld, field_from=_how)
             # CL-486 (F125, R-CL486-3): an aux-fed rule whose input is absent
             # or stale would step as held or flat — a QUIET leg that is really
             # a missing input. Blocked by name before anything is consumed.

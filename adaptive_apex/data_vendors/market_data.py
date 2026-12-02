@@ -956,12 +956,49 @@ def binance_minutes(symbol: str, start_ms: int, end_ms: int) -> list:
     return out
 
 
+#: F14 / CL-984, R-CL984-1 option (c1), BUILT PROVISIONAL 2026-12-02 (session A9;
+#: research/R-CL984-daily-field-alternation.md sections 14-16). When True, a
+#: non-US EQUITY's daily file means `adjusted_close` for every reader, the field
+#: creation judged it on, so the 14 non-US forward legs and the judge stand on one
+#: series. HELD False: flipping it moves what the live forward legs step on, which
+#: waits for Hussain's yes on R-CL984-1. On his yes, set True and retire
+#: `tests/test_cl984_c1_adjusted_default.py::test_the_live_act_is_held_until_the_ruling`.
+NON_US_ADJUSTED_DEFAULT = False
+
+
+def _declared_adjusted(symbol: str) -> bool:
+    """True where (c1) declares `adjusted_close` for a non-US equity: the
+    declaration is on, and the symbol carries corporate actions
+    (`split_records.applies_to`: an exchange suffix that is not FX, crypto,
+    an index, a commodity, a bond or money)."""
+    if not NON_US_ADJUSTED_DEFAULT or not symbol or symbol.upper().endswith(".US"):
+        return False
+    from adaptive_apex.data_vendors import split_records as _sr
+    return _sr.applies_to(symbol)
+
+
 def default_field(symbol: str) -> str:
     """The daily price field read when a universe entry names none — ONE
     declaration, read by `get_daily` and by the pre-sample block
     (`series/presample.py`), so a block is the same quantity as the series it
-    precedes. Behaviour unchanged: `adjusted_close` for `.US`, else `close`."""
-    return "adjusted_close" if symbol.upper().endswith(".US") else "close"
+    precedes. `adjusted_close` for `.US`; `adjusted_close` for a non-US equity
+    once (c1) is declared (`NON_US_ADJUSTED_DEFAULT`, held False until ruled);
+    else `close`."""
+    if symbol.upper().endswith(".US") or _declared_adjusted(symbol):
+        return "adjusted_close"
+    return "close"
+
+
+def field_of(spec: dict):
+    """(field, how) for one universe entry: the field a daily read of it reads,
+    and whether the entry NAMED it ("named") or the declaration supplied it
+    ("default"). The one resolution `get_daily` uses, so a runner that records
+    the field it stepped on (CL-984 (r1), the forward legs' dated seam) records
+    what was read."""
+    named = (spec or {}).get("field")
+    if named:
+        return named, "named"
+    return default_field(((spec or {}).get("symbol") or "").strip()), "default"
 
 
 def _split_adjusted(symbol: str, series: list) -> list:
@@ -1037,7 +1074,7 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     """
     symbol = (spec.get("symbol") or "").strip()
     source = (spec.get("source") or "eodhd").strip().lower()
-    field = spec.get("field") or default_field(symbol)
+    field, _how = field_of(dict(spec, symbol=symbol))
     if not symbol:
         raise MarketDataMisuse("a universe entry needs a symbol")
     if source == "kraken":
@@ -1053,7 +1090,11 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     # F14 / CL-984: only a caller that NAMES its field is protected; a caller
     # that names none reads whatever the file holds, which is the open choice
     # of which field a symbol's daily file means (an ask, not this build).
-    named = bool(spec.get("field"))
+    # R-CL984-1 (c1), provisional: once the default is a DECLARATION for a
+    # non-US equity, it is protected like a named field, so a no-field reader
+    # of a file the other field left behind re-fetches rather than keep the
+    # alternation alive from the stale side.
+    named = bool(spec.get("field")) or _declared_adjusted(symbol)
     if path.exists() and not refresh and not (named and _field_changed(path, field)):
         try:
             return _split_adjusted(symbol, _read_cached(

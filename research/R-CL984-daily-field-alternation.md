@@ -564,3 +564,38 @@ ma_crossover): 0.7% and 1.5 points.
 
 **The ask, R-CL984-1 (to amos-assistant).** (c1) as section 14 states it, with (r1) and (r2), and
 with the plant shortfall and both stated limits put in front of Hussain.
+
+## 17. Provisional build of (c1), (r1) (2026-12-02, session A9, worktree wt-A9)
+
+Dispatched in batch B-2026-12-02b (Hussain, 2026-12-02: "all 14 with the four research ones built
+provisionally"). Built PROVISIONAL on section 14's recommendation; R-CL984-1 is still his.
+
+- **Built.** `market_data.NON_US_ADJUSTED_DEFAULT` (held False), `_declared_adjusted`, `default_field`
+  (a non-US equity, `split_records.applies_to` True, resolves `adjusted_close` once declared; FX,
+  crypto, indices, commodities, bonds and money unchanged) and `field_of(spec)`, the one resolution
+  `get_daily` now uses. Under the declaration a no-field reader of a non-US equity is protected like
+  a named one: a file the other field left behind is a cache MISS.
+- **(r1).** `scripts/t1_paper_run.py` puts `field` and `field_from` (named / default) on each daily
+  leg's record (`tail_exclusion`), so the day the 14 legs move to `adjusted_close` is a dated seam on
+  the record, and past rows are never rewritten.
+- **What the mechanism does that the check does not require (R3).** The plant asks only that
+  `default_field` resolve `adjusted_close`. The build also closes the stale side: a no-field reader
+  can no longer keep serving a `close` file once the default is a declaration. The leg record also
+  names the field it stepped on. A split-adjustment is never applied over the vendor's adjusted daily
+  close, because `split_adjustment` and `adjusted_daily_witness` read the same declaration.
+- **Held.** Flipping the constant moves what the live forward legs step on, so that is Hussain's act.
+  On his yes: set True, retire `test_the_live_act_is_held_until_the_ruling`, and re-check (r2)'s three
+  HOLDs on `adjusted_close`. (r2) is not built. It is a re-check and waits on the same word.
+- **Tests.** `tests/test_cl984_c1_adjusted_default.py`. On HEAD: 8 collected, 4 failed (the plants), 4
+  passed (the twins). The r1 pair failed with the runner change reverted. Build: 10 collected, 10 passed.
+- **Break-test (addendum 411's seven).** Reused holdout: none, as no figure is fitted. Hindsight labels:
+  none. Small N: section 16's per-cell K1-K4 hold. Uncounted trials: one option. Cost: none moves.
+  Settled ruling re-opened: none, and (b) stays as built. Duplicate module: none, as it extends the one
+  declaration `default_field` already was.
+- **Not built, named.** The field-mismatch check between a judged row and its forward leg, from
+  section 14's engineering list. With (c1) on, both resolve `adjusted_close` by construction. The check
+  would guard a future divergence, and it is left open for the hand-off.
+
+**Agreement:** the code (one resolution, `field_of`), the vault row (alternation by last writer) and
+the research (A: price-only understates performance; B contrary: restatement, measured 0.34%) agree
+on (c1). They disagree only on restatement risk, which the vintage store keeps visible.
