@@ -450,3 +450,23 @@ showed are fixed in the gate before its commit and change no hypothesis: H4 coun
 file (it now excludes itself), and P2's planted clause sat beside W1's "CHOSEN A PRIORI", which the
 detector correctly reads as a stated basis; the plant now goes at the end of the block, more than
 100 characters from it, where only the plant can be read.
+
+### Pre-registration amended a third time (2026-12-02, session A1): run 1 VOID, gate r2
+
+**Run 1** (`scripts/mc_cl106_cited_owners.py` at c1bed4b5, record `artifacts/mc_cl106/run1.json`)
+read **VOID** on every seed: P1, P3 and P4 RED as required, **P2 not RED**. H1-H4 all held, but a
+VOID run is not read for its hypotheses, by the decision rule. Two defects of the gate, not of the
+recommendation:
+
+- **P2 cannot be planted in W1.** W1 itself carries the honest clause *"The H19 block measured an
+  ambiguity of 0.20"*, and the detector exempts any claim within 100 characters (`CLAIM_REACH`) of
+  a basis word, `measured` among them. Every place in W1's five lines is within reach of either
+  "A PRIORI" or "measured". This is the detector's rule working as built, and it is also a stated
+  limit of it: a false claim written beside any basis word is not read. Named in the results.
+- **The fresh seed equalled a fixed one.** "The run day" on 2026-12-02 is 20261202, already fixed.
+
+**Gate r2** (`scripts/mc_cl106_cited_owners_r2.py`, to be committed alone after this amendment)
+is r1 with two changes only: **P2** now appends `#: R-CL-16's level, reused: 0.95.` to the end of
+W5's block in `deflated_sharpe.py`, where no basis word is within reach, and must read
+`MINTRL_CONFIDENCE` UNBACKED; the **fresh seed** is `int("c1bed4b5", 16)`, the r1 gate's commit,
+chosen a priori. Hypotheses, the other plants, the wordings and the decision rule are unchanged.
