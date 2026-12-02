@@ -27,7 +27,7 @@
 - `scripts/mc_cl964_1_tif_fresh_window.py`, committed alone at 9d4867e2 today by A8 for R-CL964-1, the re-test on a fresh window. It carries the same shape: `cells[f"F|{rule}"] = ("NO DECISIONS" if w.get("NO_DECISIONS") ...)` and `"holds": all(v is True for v in cells.values())`.
   - Its deciding world F is one input, so an empty F again yields a foregone FAIL.
   - F1 reads that shape (`prereg_feasibility.empty_deciding`).
-  - Nothing counted F before its pre-registration was committed.
+  - ~~Nothing counted F before its pre-registration was committed.~~ *(struck 2026-12-02 in step 3's commit: wrong. R-CL964-1 section 3 pre-registers G5, a floor of 1,000 decisions per rule, derived from R1's 474 per rule over 5 days. A run under it reads VOID, not FAIL. Its record, artifacts/mc_cl964_1_tif_fresh_window/run1_seeds_803_1065_80302_96412.json, carries floor 1000 and F's extent, and F held decisions. Checked by reading the gate's source lines 55, 72 and 134, and the record.)*
 
 ### Option o0 — F1 only, no F2
 
@@ -111,3 +111,83 @@ Step 2 reads the sources in full text. Step 3 states the recommendation.
 3. **Eldridge argues against any floor above the logical one.** Progression criteria are *"guidelines rather than strict thresholds"*. That supports `FLOOR = 1` (logical, not chosen) and leaves any power floor to a pre-registration that states its own basis, as built.
 4. **Rubin is the one that argues the other way.** Read against o0: F1 alone invites exactly the sample-based deviation he warns about. The amendment happens AFTER the empty input is seen in the scored run. o0 is the option his argument breaks hardest.
 5. **No source speaks to a deciding input with zero units directly.** The literature is about power and feasibility of whole trials. The zero-unit case is the degenerate end of both, recorded as a gap, not filled.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — the refined options and the recommendation
+
+*Added 2026-12-02 in its own commit, after step 2 (b27611e8).*
+
+### What the breaks removed
+
+- **o0 (F1 only).** It checks after the run. Rubin's full text says an amendment made then is a sample-based deviation, and it costs severity by an unknown amount. The two live gates of the class (9d4867e2 and 483c372b) would each spend their trial first. **Dropped** as the whole answer, kept as F1 (live), which still voids a foregone verdict.
+- **o2 (every note, no date).** 0 of 595 gates carry the block, so every ask on record turns NOT READY at once. **Dropped.**
+- **o1 (F2 from a date, as built) and o3 (a census of the gates).** Both reach the 151 of 273 recent gates that read no store and decide on no data. **Dropped**, each for over-reach.
+
+### The refined option, o4e: F2 scoped by declaration, counted from the extent
+
+Four parts. Each answers one break.
+
+1. **Scope by declaration.**
+   - A pre-registration names its deciding inputs on one line, `Deciding inputs: R1, R2`.
+   - F2 asks for a block only where such a line stands.
+   - A plant-only or census gate names none and owes nothing. That answers o1's and o3's over-reach.
+2. **The same names.**
+   - The results record's `feasibility` block must name exactly the declared inputs.
+   - A declared input missing from the block is a finding, and so is a block input that was never declared.
+   - That stops a block written for some other count.
+3. **Counted from the extent, never the outcomes (step 2, Lakens and Rubin).**
+   - Each block entry carries the input's extent and the rule's need, and the count is derived from them, not handed in.
+   - The extent is the first and last decision-eligible time of the input, from its timestamps or its record's own window fields.
+   - The need is the decision rule's look-back plus horizon.
+   - `prereg_feasibility` gains one function that turns (extent, step, look-back, horizon) into a count and records all four. A block whose count disagrees with its own extent arithmetic is refused.
+   - Limit: the module cannot prove the gate read the extent before the returns. The gate is committed alone (G1), so a reviewer can read that order in its code.
+4. **The opt-out closed.**
+   - Where the pre-registration declares no deciding input but the results record shows deciding keys (F1's legacy reading finds a 'decid' key), that is a finding.
+   - This is the counter-measure step 1 named for o4's one break.
+
+**What stays as built:**
+- F1, live.
+- `FLOOR = 1`, logical. Eldridge's *"guidelines rather than strict thresholds"* argues against defaulting any higher number.
+- A declared minimum may only raise the floor, and only with its stated basis.
+- The obligation date: the day after the o4e build lands, chosen a priori as `refetch_record.OBLIGATION_FROM` was, so no pre-registration already committed turns NOT READY.
+
+### o4e broken alone on the stores
+
+**R-CL803-2.**
+- R2's extent is in its own record: `R2.seconds` = 720.98.
+- The rule's need is 75 minutes (a 15-minute look-back plus 4 bars of 15 minutes).
+- Extent arithmetic gives 0 decisions before any return is read, so o4e refuses the run. o4e holds here.
+
+**R-CL964-1 (A8, 1c5aeb93 / 9d4867e2 / 68806b28).**
+- Its pre-registration already declares one deciding input (F) and a floor, G5: 1,000 decisions per rule, derived from data.
+- Its record carries F's extent: `minutes`, `utc_days`, `coverage`.
+- F held decisions, the floor passed, and F1 reads nothing. o4e would have asked for one declaration line and a block it could fill from fields it already writes.
+- The break: G5 counts decisions IN the scored run, from the rule over the price path. That is sample-based in Rubin's sense, though it reads no forward return, so it is outcome-blind in Lakens' sense.
+- **Refinement:** o4e accepts a count by the rule's decision times, read without any forward return, as well as pure extent arithmetic. Either way the block records which one it used (`count_from`: `extent` or `decision_times`).
+
+**The 35 recent gates that read a store and name a deciding input** are the ones o4e would reach. The 151 store-less ones it would not.
+- Not measured: how many of the 35 can fill the block from fields they already write.
+- That is step 4's real-data arm. A gate that cannot is a cost of o4e, reported there, not hidden.
+
+### The recommendation
+
+**Build o4e, PROVISIONAL, replacing F2 as built in da97856b, and keep F1 live.**
+
+**The reason:** it is the only option that survives every break on the stores. It holds the count where Lakens places an honest amendment, before the data and independent of the test data. It answers Rubin's objection, because the count comes from the extent, not the sample's outcomes. And it does not reach the gates that decide on no data.
+
+**What it costs:**
+- One declaration line per pre-registration that decides on data.
+- One `require_extent` call per such gate, before scoring.
+
+**For Hussain, one question:** may a pre-registration that decides on data be held NOT READY when it declares its deciding inputs but its results carry no extent-counted block?
+
+### Criteria for step 4, fixed here
+
+Each criterion is chosen a priori, and none is a new threshold in a decision path.
+
+- **K1, reach.** o4e owes nothing on any planted gate that declares no deciding input. Its false NOT READY rate on the 151 store-less recent gates must be 0, against o1's 151.
+- **K2, catch before scoring.** On planted R-CL803-2 and R-CL964-1 shapes, with one deciding input empty by its extent, the gate refuses before any outcome is read, in every planted world.
+- **K3, honest count.** A block whose count disagrees with its extent arithmetic is refused, on every plant.
+- **K4, opt-out.** A planted record with deciding keys and no declaration reads a finding.
+- **K5, green twin.** The same paths, with every declared input holding decisions by its extent, read READY on every planted world.

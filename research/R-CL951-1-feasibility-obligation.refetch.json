@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL951-1-feasibility-obligation.md",
+ "rows": [
+  {
+   "key": "04eac3303ad23f3a",
+   "url": "https://www.cos.io/initiatives/registered-reports",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Stage 2 quote via summary; Stage 1 quote truncated",
+   "run": "0b6051dd-2f93-4343-b026-611ac842e31f"
+  },
+  {
+   "key": "cbb677e4a1eb8f46",
+   "url": "https://osf.io/ha29k/download",
+   "verdict": "UNFETCHABLE",
+   "why": "OSF PDF binary unreadable; Collabra published version 403",
+   "run": "0b6051dd-2f93-4343-b026-611ac842e31f"
+  },
+  {
+   "key": "f134effcf12ac87f",
+   "url": "https://arxiv.org/pdf/2408.12347",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF unreadable; v13 abstract lacks quote, body unread",
+   "run": "0b6051dd-2f93-4343-b026-611ac842e31f"
+  },
+  {
+   "key": "ff169c396839d3ff",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5076380/fullTextXML",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported found, only via tool summary",
+   "run": "0b6051dd-2f93-4343-b026-611ac842e31f"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "0b6051dd-2f93-4343-b026-611ac842e31f",
+   "cost_usd": 0.2018313,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
