@@ -224,8 +224,8 @@ store says which applies per gate.
   - f12 and f102 slowed with their own gate edits of 11-10, then again on unchanged files. hunt and f100 slowed
     on unchanged files.
   - **The interim is the open question:** while those rows are open, each of the four still burns its whole
-    budget, on both sides, in every close and promotion that selects it. That was 210 of the 363.2 gate-hours
-    in 22 days.
+    budget, on both sides, in every close and promotion that selects it. That was ~~210~~ 291.9 of the 363.2
+    gate-hours in 22 days (corrected below).
   - **Two interims, broken:**
     - **(i) carry each as a known red with its fault id, CL-474's accepted-red form.** It stops the burn and
       keeps the gate selected and named. Breaks on: an accepted red needs Hussain's ruling per gate (CL-474),
@@ -243,7 +243,7 @@ store says which applies per gate.
    Where cell.
 3. **G-GROWN:** no re-budget. One door row per gate for its growth (f12's carries its S1 RED too), and time S9
    of f100 alone. **The ask (R-CL990-1): carry each of the four as a known red, with its own fault id, only while
-   its growth row is open (interim (i)), so it stops costing about 9.5 gate-hours a day.** The alternative is to
+   its growth row is open (interim (i)), so it stops costing ~~about 9.5~~ about 13.3 gate-hours a day.** The alternative is to
    leave them until fixed (interim (ii)).
 
 **Agreement:**
@@ -251,3 +251,9 @@ store says which applies per gate.
   (3x a fresh measurement) is the wrong cure there.
 - They disagree only on the interim. The sources' most common practice is to raise (Eck's 85%). Our cost
   measure rules that out, and the one alternative left is a carry, which is a ruling.
+
+*Dated correction, 2026-12-02 (session A7):* step 3 first said the four G-GROWN gates cost "210 of the 363.2
+gate-hours" and "about 9.5 gate-hours a day". Re-adding the table in section 1.2 / the reader's output gives
+97.6 + 93.4 + 70.7 + 30.2 = **291.9 gate-hours, about 13.3 a day over 22 days**. Found while drafting the door rows
+CL-1021..CL-1024, which carry the corrected figure. The recommendation does not change. Those four rows were
+logged through the door on 2026-12-02 (vault f2fd5e44, code f1785d77), each joined to F118.
