@@ -5,7 +5,7 @@ addendum 1474). It reads 10 of 26 budgeted gates BREACHED on the live verdict st
 is what to do about each. Coordinated with A6 (R-CL958-2): no gate is in both. A6 is not re-measuring mc_f91 or
 mc_f12_station.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -163,3 +163,91 @@ rule's only instrument is a fresh measurement x3, and the store shows that it br
 **Agreement:** the sources and the store agree that the record is censored and cannot set a budget. They disagree
 on the cure: the sources' most common practice is to raise, their best evidence is to find the growth, and our
 store says which applies per gate.
+
+## 3. Step 3 — the options refined from the sources, broken again on our stores, and the recommendation
+
+### 3.1 The run past the cap, measured (derived from data)
+
+**How it was measured:**
+- The four G-GROWN gates, each ALONE and serially, through `adaptive_apex/governance/gate_copy.run`. That is a
+  close's own harness: a fresh estate copy, the export of 41f5a49a, history carried, and `run_gates`.
+- Each cap was raised, in the measuring process only, to TWICE its budget. That is Berndt's way of seeing past the
+  cap (§2.1); nothing in the tree changed.
+- The script and its output were kept in the session scratchpad; every figure is quoted here.
+- The run lasted from 2026-12-01 13:46Z to 2026-12-02 04:30Z.
+- **Not a quiet machine.** Peers' sessions ran throughout. The nightly's gates held all four slots from about
+  22:25Z, beside the end of f12's run and all of f102's.
+
+| Gate | Budget | Solo verdict | Solo seconds | Over budget | 984's 3x of it | Its own last words |
+|---|---|---|---|---|---|---|
+| mc_hunt_by_shape | 5,170 | GREEN | 5,780.1 | 1.12x | 17,341 | — |
+| mc_f12_station | 9,427 | **RED** rc 1 | 12,166.6 | 1.29x | 36,500 | *"RED: S1"* |
+| mc_f102_averaged_trading | 13,005 | GREEN | 18,001.3 | 1.38x | 54,004 (15.0 h) | *"GREEN: I1-I7 OK"* |
+| mc_f100_vault_readers | 7,230 | TIMEOUT at the 2x cap | > 14,548.2 | > 2.0x | > 43,645 | the tail ends at S3's result; killed in the next stage (S9) |
+
+**What it settles:**
+- **G-GROWN is growth, not load.** Each gate outruns its budget alone. Every recorded solo base (2026-10-28 to
+  11-16) is now 1.1x to more than 2x too small.
+- **O2 is not feasible for this group.** 984's rule would give f102 a 15-hour budget and f12 10 hours, each
+  holding one of 4 slots on both sides of every close that selects it. CL-946 measured those slots already
+  oversubscribed.
+- **f12's problem is not only time.** It reads RED (S1) when it does finish, so a bigger budget would only turn
+  its TIMEOUT into its own red.
+- **f100 has no finite figure yet.** Its record shows S3 done and the run ended in S9. Whether S9 has grown or
+  hangs is not yet separated: one run, under the cap. (I first called this an "S3 hang" to amos-assistant and
+  corrected it the same turn: R4 step 2, the gate's own code, answered it.)
+
+### 3.2 The options, refined and broken again
+
+**O6, refined per group:**
+
+- **G-ONCE (f56, f36, f109, f46): keep the budgets and re-measure once on a quiet slot.**
+  - Every earlier finish was under budget: mc_f46's slowest 1,521 s against 3,218 s; f56 2,658 s against 5,694 s;
+    f109 2,604 s against 4,112 s; f36 4,013 s against 4,725 s.
+  - A finish inside the budget clears the breach when its recorded date moves. That is 984 applied as written to
+    a fresh measurement, as every entry since 2026-10-28 was added.
+  - **Breaks on:** f36's 4,013 s against 4,725 s leaves 15% headroom. A quiet-slot figure under 1,575 s would
+    give a 3x budget smaller than its recorded slowest run. Answer: 984 is "never widened to pass one run", and
+    narrowing is not forbidden. But a narrower budget that its lane runs exceed would breach at once. So a
+    re-measure that narrows is reported and NOT applied without asking.
+
+- **G-SPREAD (f21, f91): no budget change.**
+  - f21's fastest 302 s against a 2,601 s budget means the budget is 8.6x its fastest run. Its timeouts are the
+    contention CL-946 owns, and that row's cycle-4 ruling (addendum 1459) put the lever on the standing reds.
+  - f91 grows with the assignments ledger, CL-832's stated limit (F74).
+  - **Breaks on:** neither owner is held to it. Answer: each gets its owner named in CL-990's Where cell, and
+    the reader keeps them AMBER, so the breach stays visible.
+
+- **G-GROWN (hunt, f12, f102, f100): no 984 re-budget, since O2 breaks on cost (3.1). Find the growth instead
+  (O4), one fault row per gate, logged through the door to its own cluster, each with its solo figure and its
+  digest history (§1.2).**
+  - f12 and f102 slowed with their own gate edits of 11-10, then again on unchanged files. hunt and f100 slowed
+    on unchanged files.
+  - **The interim is the open question:** while those rows are open, each of the four still burns its whole
+    budget, on both sides, in every close and promotion that selects it. That was 210 of the 363.2 gate-hours
+    in 22 days.
+  - **Two interims, broken:**
+    - **(i) carry each as a known red with its fault id, CL-474's accepted-red form.** It stops the burn and
+      keeps the gate selected and named. Breaks on: an accepted red needs Hussain's ruling per gate (CL-474),
+      and a carried gate stops testing its code while it is carried. Answer: the carry lasts only while the
+      growth row is OPEN, and the nightly reader (HC.gates.budget_breach) keeps the gate's timeouts counted.
+    - **(ii) leave them as they are until each growth is fixed.** Breaks on: the record, about 9.5 gate-hours
+      a day.
+
+### 3.3 The recommendation
+
+1. **G-ONCE:** re-measure each of the four once on a quiet slot. Apply 984 as written where the result keeps
+   or widens the budget, and report any narrowing without applying it. No ruling is needed: 984 is the rule,
+   applied to a measurement.
+2. **G-SPREAD:** no budget change. f21 goes to CL-946's lever and f91 to CL-832 (F74), each named in CL-990's
+   Where cell.
+3. **G-GROWN:** no re-budget. One door row per gate for its growth (f12's carries its S1 RED too), and time S9
+   of f100 alone. **The ask (R-CL990-1): carry each of the four as a known red, with its own fault id, only while
+   its growth row is open (interim (i)), so it stops costing about 9.5 gate-hours a day.** The alternative is to
+   leave them until fixed (interim (ii)).
+
+**Agreement:**
+- The store, the sources and the solo runs agree that G-GROWN outgrew its budgets, and that 984's instrument
+  (3x a fresh measurement) is the wrong cure there.
+- They disagree only on the interim. The sources' most common practice is to raise (Eck's 85%). Our cost
+  measure rules that out, and the one alternative left is a carry, which is a ruling.
