@@ -1,0 +1,68 @@
+{
+ "I1": {
+  "ok": false,
+  "res": {
+   "moved": 0,
+   "checked": 0,
+   "leak_caught_at": 0,
+   "per": {
+    "opex_week|SPY.US": {
+     "checked": 0,
+     "of_decision_bars": 0,
+     "moved": 0,
+     "first_moved": []
+    },
+    "opex_week|AAPL.US": {
+     "checked": 0,
+     "of_decision_bars": 0,
+     "moved": 0,
+     "first_moved": []
+    },
+    "nr7_close|SPY.US": {
+     "checked": 0,
+     "of_decision_bars": 0,
+     "moved": 0,
+     "first_moved": []
+    },
+    "nr7_close|XOM.US": {
+     "checked": 0,
+     "of_decision_bars": 0,
+     "moved": 0,
+     "first_moved": []
+    },
+    "abnormal_drop|BTC-USD.CC": {
+     "checked": 0,
+     "of_decision_bars": 0,
+     "moved": 0,
+     "first_moved": []
+    },
+    "abnormal_drop|ETH-USD.CC": {
+     "checked": 0,
+     "of_decision_bars": 0,
+     "moved": 0,
+     "first_moved": []
+    }
+   }
+  }
+ },
+ "I4": {
+  "ok": false,
+  "res": {
+   "cases": 18,
+   "wrong": {
+    "nr7_close|SPY.US|1d": false
+   },
+   "params": null
+  }
+ },
+ "I5": {
+  "ok": false,
+  "res": {
+   "admitted_on_record": true,
+   "reproposal_refused": true,
+   "refusal_needs_evidence": true,
+   "line": "4 cells at the target of 2, 0 thin, 0 empty, 11 closed with a reason; owed: 0 bench, 0 research; hunt state not read (every admitted rule counted)",
+   "owed": []
+  }
+ }
+}

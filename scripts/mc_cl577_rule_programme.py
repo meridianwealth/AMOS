@@ -11,6 +11,18 @@ Invariants, on the SHIPPED code:
   I4  SCOPE: each rule on its admitted cells only; seasonality off FX and on equity and crypto (CL-576).
   I5  THE REGISTER: a refused structure cannot return, a refusal without its evidence cannot stand, every admitted
       family reads ADMITTED there and every library admission is on its record, and an empty cell owes research.
+      *(Dated note, 2026-12-02, F142 / CL-996, session A3; research/R-CL996-cl577-gate-register-drift.md:)* I5
+      pinned two STATES of the live register, "1d fx owes RESEARCH" and "1h crypto is CLOSED", where it meant the
+      RULE "an empty cell owes research". Wave 3 (111def18, 2026-11-18) admitted abnormal_fall_fx on fx 1d, so the
+      ruled register read RED in every promotion from 2026-11-21. I5 now reads the rule on the live register (every
+      cell is FULL, or CLOSED with its reason and what reopens it, or owes work) and proves it on a planted register
+      with empty and short cells, so a ruled change to the register cannot red it and a broken `owed` still does
+      (--plant noowe). CL-577's own admissions are still pinned: 1d equity reads FULL.
+
+  THE WORLD (same note): I1 and I4 read the daily bars and the US listing record under data/cache. Where those are
+  absent (a session's worktree carries no data/, ARCH-06 28.F) no check means anything: before this I1 read
+  "checked 0" and I4 "no listing record", a RED that named the rule programme. The gate now names the absence and
+  exits release_gates.HARNESS_ERROR_RC, which the release reader reads ERROR, still failing, never a pass.
   I6  ADMISSION (pre-registered): CL-254's family false pass at the admitted count, per (cell, theme), read from
       the bench's own book and median phi. The bar is the ruled 0.05 on its one-sided 95% upper bound.
   I7  THE PRE-REGISTRATION is the file its hash says.
@@ -23,7 +35,8 @@ Plants (each must read RED):
   --plant wide      every programme family runs everywhere (I4)
   --plant fxback    seasonality returns to FX (I4)
   --plant reprop    a refused structure may be re-proposed (I5)
-  --plant nodoor    the door's bar is a single look's one-sided 5% (I6)
+  --plant noowe     `owed` names no work for a short cell (I5; CL-996, 2026-12-02)
+  --plant nodoor   the door's bar is a single look's one-sided 5% (I6)
 """
 from __future__ import annotations
 
@@ -51,6 +64,7 @@ R24 = {
             "--plant wide: every family everywhere breaks I4",
             "--plant fxback: seasonality back on FX breaks I4",
             "--plant reprop: a refused structure re-proposed breaks I5",
+            "--plant noowe: an owed list that forgets a short cell breaks I5 (CL-996)",
             "--plant nodoor: a single-look bar breaks CL-254's 0.05 (I6)"],
     "green": ["I1-I8 on the shipped rules, bench, scope, register and door, on the same series and seeds"],
     "same_path": "each plant swaps exactly one shipped function or number; everything else is shared",
@@ -245,14 +259,59 @@ def i5_register(plant):
              "intervals": ["1d"]}]})
     except rp.ProgrammeMisuse:
         unevidenced = True
-    work = rp.owed(prog)
+    owed = rp.owed
+    if plant == "noowe":                    # the work list forgets every short cell
+        owed = lambda prog_, holds=None: ()    # noqa: E731
+    work = owed(prog)
     cells = {(c.interval, c.market): c.state for c in rp.coverage(prog)}
+    # CL-996: the RULE on the live register, never a pinned state of it (a ruled wave moves the states)
+    unaccounted = _unaccounted(prog, work)
+    # ... and the rule PROVEN on a planted register, since the live one may hold no short cell to prove it on
+    planted = rp.programme_from(_PLANTED_SHORT)
+    planted_work = owed(planted)
+    planted_unaccounted = _unaccounted(planted, planted_work)
+    planted_research = any(o.act == "RESEARCH" and (o.interval, o.market) == ("1d", "fx") for o in planted_work)
     ok = (named and refused_reproposal and unevidenced and cells[("1d", "equity")] == rp.FULL
-          and cells[("1h", "crypto")] == rp.CLOSED
-          and any(o.act == "RESEARCH" and (o.interval, o.market) == ("1d", "fx") for o in work))
+          and not unaccounted and not planted_unaccounted and planted_research)
     return ok, {"admitted_on_record": named, "reproposal_refused": refused_reproposal,
                 "refusal_needs_evidence": unevidenced, "line": rp.summary_line(prog),
-                "owed": [f"{o.act} {o.interval} {o.market}" for o in work]}
+                "owed": [f"{o.act} {o.interval} {o.market}" for o in work],
+                "unaccounted": unaccounted,
+                "planted_owed": [f"{o.act} {o.interval} {o.market}" for o in planted_work],
+                "planted_unaccounted": planted_unaccounted}
+
+
+#: CL-996: a planted register with one admitted rule on 1d equity (target 2), so 1d equity is THIN and every other
+#: cell EMPTY with no candidate: each must owe RESEARCH, 1d fx among them.
+_PLANTED_SHORT = {"target_designed_per_cell": 2, "target_basis": "planted (CL-996)", "candidates": [
+    {"id": "P1", "structure": "S1", "state": "ADMITTED", "dated": "2026-12-02", "markets": ["equity"],
+     "intervals": ["1d"], "family": "planted_family", "evidence": "planted"}]}
+
+
+def _unaccounted(prog, work):
+    """Every cell that is neither FULL, nor CLOSED with its reason and what reopens it, nor owed work."""
+    owed_at = {(o.interval, o.market) for o in work}
+    out = []
+    for c in rp.coverage(prog):
+        if c.state == rp.FULL:
+            continue
+        if c.state == rp.CLOSED and c.closed_reason and c.reopen_when:
+            continue
+        if (c.interval, c.market) not in owed_at:
+            out.append(f"{c.interval} {c.market}")
+    return out
+
+
+def absent_world():
+    """CL-996: the cause, in words, when the gate's world is not on disk, else None. I1 and I4 read the daily bars
+    and the US listing record under data/cache; a session's worktree carries neither (ARCH-06 28.F)."""
+    missing = [s for syms in SERIES.values() for s in syms if not _bars(s, 300)]
+    if missing:
+        return f"no daily bars for {', '.join(sorted(set(missing)))} under data/cache"
+    from adaptive_apex.series import range_input as ri
+    if not ri._venues():
+        return "no US listing record (data/cache/catalogue_us_listing.json)"
+    return None
 
 
 def _door_inputs():
@@ -313,9 +372,14 @@ def run(seed, plant, door=True, reps=rb.DOOR_REPS):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=R24["seeds"]["fixed"][0])
-    ap.add_argument("--plant", choices=["leak", "holiday", "nocost", "wide", "fxback", "reprop", "nodoor"])
+    ap.add_argument("--plant", choices=["leak", "holiday", "nocost", "wide", "fxback", "reprop", "noowe", "nodoor"])
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args(argv)
+    why = absent_world()                    # CL-996: no world, no verdict on the rule programme
+    if why:
+        from adaptive_apex.governance import release_gates as RG
+        print(f"VERDICT ERROR: the gate's own world is absent, so no check ran: {why}")
+        return RG.HARNESS_ERROR_RC
     ok, res = run(a.seed, a.plant, door=a.plant in (None, "nodoor"))
     blob = json.dumps({k: v for k, v in res.items() if k != "I6"}, sort_keys=True, default=str)
     if a.plant is None:

@@ -1,0 +1,77 @@
+{
+ "live": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod",
+ "bars": {
+  "SPY.US": 6000,
+  "AAPL.US": 6000,
+  "XOM.US": 6000,
+  "BTC-USD.CC": 5986,
+  "ETH-USD.CC": 4135
+ },
+ "I1": {
+  "ok": true,
+  "res": {
+   "moved": 0,
+   "checked": 536,
+   "leak_caught_at": 43,
+   "per": {
+    "opex_week|SPY.US": {
+     "checked": 90,
+     "of_decision_bars": 359,
+     "moved": 0,
+     "first_moved": []
+    },
+    "opex_week|AAPL.US": {
+     "checked": 90,
+     "of_decision_bars": 359,
+     "moved": 0,
+     "first_moved": []
+    },
+    "nr7_close|SPY.US": {
+     "checked": 90,
+     "of_decision_bars": 450,
+     "moved": 0,
+     "first_moved": []
+    },
+    "nr7_close|XOM.US": {
+     "checked": 99,
+     "of_decision_bars": 394,
+     "moved": 0,
+     "first_moved": []
+    },
+    "abnormal_drop|BTC-USD.CC": {
+     "checked": 84,
+     "of_decision_bars": 334,
+     "moved": 0,
+     "first_moved": []
+    },
+    "abnormal_drop|ETH-USD.CC": {
+     "checked": 83,
+     "of_decision_bars": 330,
+     "moved": 0,
+     "first_moved": []
+    }
+   }
+  }
+ },
+ "I4": {
+  "ok": true,
+  "res": {
+   "cases": 18,
+   "wrong": {},
+   "params": {
+    "symbol": "SPY.US",
+    "interval": "1d"
+   }
+  }
+ },
+ "I5": {
+  "ok": false,
+  "res": {
+   "admitted_on_record": true,
+   "reproposal_refused": true,
+   "refusal_needs_evidence": true,
+   "line": "4 cells at the target of 2, 0 thin, 0 empty, 11 closed with a reason; owed: 0 bench, 0 research; hunt state not read (every admitted rule counted)",
+   "owed": []
+  }
+ }
+}

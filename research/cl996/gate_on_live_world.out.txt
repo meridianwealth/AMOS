@@ -1,0 +1,35 @@
+plant=none seed=20261106 rc=0 VERDICT GREEN (8 of 8; plant=None; seed=20261106; digest 607d9a6e2edc)
+plant=none seed=577 rc=0 VERDICT GREEN (8 of 8; plant=None; seed=577; digest 064d74cc6e5c)
+plant=leak seed=20261106 rc=1 VERDICT RED (5 of 6; plant=leak; seed=20261106; digest 73a25aa42c9d)
+  I1: FAIL  {"moved": 0, "checked": 536, "leak_caught_at": 0, "per": {"opex_week|SPY.US": {"checked": 90, "of_decision_bars": 359, "moved": 0, "first_moved": []
+plant=leak seed=577 rc=1 VERDICT RED (5 of 6; plant=leak; seed=577; digest 73a25aa42c9d)
+  I1: FAIL  {"moved": 0, "checked": 536, "leak_caught_at": 0, "per": {"opex_week|SPY.US": {"checked": 90, "of_decision_bars": 359, "moved": 0, "first_moved": []
+plant=holiday seed=20261106 rc=1 VERDICT RED (5 of 6; plant=holiday; seed=20261106; digest 0466611cdd9f)
+  I2: FAIL  {"expiry_wrong": {"2019-4": "2019-04-19", "2025-4": "2025-04-18", "2022-4": "2022-04-15", "2026-6": "2026-06-19"}, "abnormal_mismatch": 0, "nr7_mism
+plant=holiday seed=577 rc=1 VERDICT RED (5 of 6; plant=holiday; seed=577; digest 0466611cdd9f)
+  I2: FAIL  {"expiry_wrong": {"2019-4": "2019-04-19", "2025-4": "2025-04-18", "2022-4": "2022-04-15", "2026-6": "2026-06-19"}, "abnormal_mismatch": 0, "nr7_mism
+plant=nocost seed=20261106 rc=1 VERDICT RED (5 of 6; plant=nocost; seed=20261106; digest fb01a803da26)
+  I3: FAIL  {"states": {"clean": "ADMIT", "leak": "REFUSE_CAUSAL", "turner": "ADMIT", "rare": "REFUSE_THIN", "copy": "REFUSE_DUPLICATE", "no_breadth": "REFUSE_B
+plant=nocost seed=577 rc=1 VERDICT RED (5 of 6; plant=nocost; seed=577; digest fb01a803da26)
+  I3: FAIL  {"states": {"clean": "ADMIT", "leak": "REFUSE_CAUSAL", "turner": "ADMIT", "rare": "REFUSE_THIN", "copy": "REFUSE_DUPLICATE", "no_breadth": "REFUSE_B
+plant=wide seed=20261106 rc=1 VERDICT RED (5 of 6; plant=wide; seed=20261106; digest b8871c390125)
+  I4: FAIL  {"cases": 18, "wrong": {"opex_week|ISUS.LSE|1d": true, "opex_week|BTC-USD.CC|1d": true, "opex_week|SPY.US|1h": true, "nr7_close|BTC-USD.CC|1d": true
+plant=wide seed=577 rc=1 VERDICT RED (5 of 6; plant=wide; seed=577; digest b8871c390125)
+  I4: FAIL  {"cases": 18, "wrong": {"opex_week|ISUS.LSE|1d": true, "opex_week|BTC-USD.CC|1d": true, "opex_week|SPY.US|1h": true, "nr7_close|BTC-USD.CC|1d": true
+plant=fxback seed=20261106 rc=1 VERDICT RED (5 of 6; plant=fxback; seed=20261106; digest a81b6a659115)
+  I4: FAIL  {"cases": 18, "wrong": {"seasonality|EURUSD.FOREX|1d": true, "seasonality|CHFZAR.FOREX|1d": true}, "params": {"symbol": "SPY.US", "interval": "1d"}}
+plant=fxback seed=577 rc=1 VERDICT RED (5 of 6; plant=fxback; seed=577; digest a81b6a659115)
+  I4: FAIL  {"cases": 18, "wrong": {"seasonality|EURUSD.FOREX|1d": true, "seasonality|CHFZAR.FOREX|1d": true}, "params": {"symbol": "SPY.US", "interval": "1d"}}
+plant=reprop seed=20261106 rc=1 VERDICT RED (5 of 6; plant=reprop; seed=20261106; digest 6c3b6ead3a5c)
+  I5: FAIL  {"admitted_on_record": true, "reproposal_refused": false, "refusal_needs_evidence": true, "line": "4 cells at the target of 2, 0 thin, 0 empty, 11 c
+plant=reprop seed=577 rc=1 VERDICT RED (5 of 6; plant=reprop; seed=577; digest 6c3b6ead3a5c)
+  I5: FAIL  {"admitted_on_record": true, "reproposal_refused": false, "refusal_needs_evidence": true, "line": "4 cells at the target of 2, 0 thin, 0 empty, 11 c
+plant=noowe seed=20261106 rc=1 VERDICT RED (5 of 6; plant=noowe; seed=20261106; digest c9fbd9a69eb0)
+  I5: FAIL  {"admitted_on_record": true, "reproposal_refused": true, "refusal_needs_evidence": true, "line": "4 cells at the target of 2, 0 thin, 0 empty, 11 cl
+plant=noowe seed=577 rc=1 VERDICT RED (5 of 6; plant=noowe; seed=577; digest c9fbd9a69eb0)
+  I5: FAIL  {"admitted_on_record": true, "reproposal_refused": true, "refusal_needs_evidence": true, "line": "4 cells at the target of 2, 0 thin, 0 empty, 11 cl
+plant=nodoor seed=20261106 rc=1 VERDICT RED (6 of 7; plant=nodoor; seed=20261106; digest d6ce247658b7)
+  I6: FAIL  {"opex_week": {"family": "opex_week", "cell": "equity 1d", "theme": "seasonality", "k_old": 1, "others": 15, "rho_new_old": 0.25, "world": {"k_old":
+plant=nodoor seed=577 rc=1 VERDICT RED (6 of 7; plant=nodoor; seed=577; digest e4fa24ae197f)
+  I6: FAIL  {"opex_week": {"family": "opex_week", "cell": "equity 1d", "theme": "seasonality", "k_old": 1, "others": 15, "rho_new_old": 0.25, "world": {"k_old":
+plant=none seed=739952 (fresh, the run day's ordinal) rc=0 VERDICT GREEN (8 of 8; plant=None; seed=739952; digest aecd88790f14)
