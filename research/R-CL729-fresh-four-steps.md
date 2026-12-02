@@ -7,7 +7,7 @@ here, the recommendation built PROVISIONAL (`tools/fold_claim.py claim --provisi
 direction of 2026-11-20, ledger 0766b79b), and the provisional and its break-test sent to
 amos-assistant. Only the live act (the standing loop running the new index from a release) waits.
 
-**Four-step: step 3 of 4**
+**Simulation leg:** scripts/mc_cl729_fresh_step4.py
 
 **Why this note exists.** A2's note, `research/R-CL729-index-terms.md`, did the research and asks
 R-CL729-1 (adopt `fh|300`), but `tools/ask_readiness.py` reads it NOT READY, and that cannot be
@@ -265,3 +265,63 @@ whose edge patch K flags; and fhK − fh per kind and seed.
 
 **What would change the recommendation, named now:** a fhK loss against fh above NO_LOSS in any kind
 on any seed is reported as K's cost even where rule (iv) chooses fhK.
+
+## 5. Step 4 — Results, against the pre-registration at 76daaf4c
+
+Run 2026-12-02 after the gate was committed alone at 25a1ad0b, unedited. Seeds 1729, 2208 and
+1994043212 = int("76daaf4c", 16); 60 worlds per kind per seed. Records
+`artifacts/cl729_fresh/gate_step4.json` (with `.log`) and the twin run
+`artifacts/cl729_fresh/gate_step4_twin.json` (with `.log`). **RESULT GREEN. Rule (iv) chooses
+`fh|300`, not `fhK|300`, so by rule (v) the recommendation reverts to A2's `fh|300` with A2's report
+(iv), and K is dropped as a finding.**
+
+- **(i) Plant: RED on every seed** (shipped `hit|24` in mixed_wide 0.49 against the best ≥ 0.80).
+- **(ii) Twin: holds.** With `--k-level 0`, fhK equals fh in every kind and seed ("twin fhK == fh:
+  True"), so the K arm is fh plus K and nothing else.
+- **(iii) Qualifying on every seed:** `post|300`, `fh|300`, `fhK|300`.
+- **(iv) Chosen: `fh|300`.** Mean VoO over seven kinds and three seeds: fhK 0.7807, fh 0.7805, post
+  0.7350, shipped 0.4852. fhK leads fh by 0.0002, inside 0.01, so the simpler `fh` wins.
+
+Mean VoO over the three seeds:
+
+| variant | confounded | aligned | mixed | mixed_flat | mixed_wide | sparse_class | **edge** |
+|---|---|---|---|---|---|---|---|
+| hit\|24 (SHIPPED) | 0.467 | 0.578 | 0.486 | 0.379 | 0.493 | 0.497 | 0.497 |
+| post\|300 | **0.739** | 0.757 | 0.743 | 0.718 | 0.746 | 0.697 | 0.746 |
+| fh\|300 | 0.708 | **0.885** | **0.781** | **0.792** | **0.800** | **0.731** | 0.767 |
+| fhK\|300 | 0.708 | 0.885 | 0.780 | 0.792 | 0.800 | 0.731 | **0.768** |
+
+**Reported whichever way it went.**
+- **fhK − fh** per kind and seed lies in −0.0008 to +0.0015; the largest gain is edge's (+0.0007 to
+  +0.0013). No loss approaches NO_LOSS. **K costs nothing and buys nothing material.**
+- **K fires rarely where it should and sometimes where it should not.** Mean flagged patches per
+  world 0.22 to 0.33 in edge, but **0.07 to 0.45 in aligned and mixed_flat**, where a flag is a false
+  fire by construction. **The edge patch is flagged in only 15 to 18% of edge worlds**: with ≥ 150
+  prior attempts at the class rate, its own count is seldom improbable enough at the 0.05 level
+  before the phase starts.
+- **F2's symptom is real in the edge world, and costs little value.** The planted patch is in the focus
+  on 33% of ticks under fh (30% under fhK, 8.5% under shipped), but edge VoO is 0.767 for fh
+  against 0.800 in mixed_wide without the plant: about 0.03, inside what fh gains over shipped (+0.27).
+- **Zero-pass focus share** in mixed_wide: shipped 0.41, post 0.15, fh 0.13, fhK 0.13 (A2's 0.41 /
+  0.15 / 0.13 confirmed on new seeds).
+- **The edge patch moves β, as Sinha & Rao warn and step 3 measured:** fh's median β is 4.1 to 5.1 in
+  edge against 7.4 to 8.2 in mixed_wide.
+- **A2's figures confirmed on new seeds** (a confirmation, not an independent test): fh|300 against
+  shipped, post leading only in confounded (by 0.03).
+
+**What step 4 changes.** By R3, a remedy that does not move the verdict is the finding: K is right
+about the store's HK (P 0.0047), but across worlds it fires on as many healthy patches as conflicted
+ones and the conflict it targets costs ≈ 0.03 of value. **R-CL729-1 stands as A2 asked it: adopt
+`fh|300`**, with A2's (i) to (v), and report (iv) — the boundary fit lists every patch whose synthetic
+rate predicts ≥ 3 passes where it has 0 (HK today) — as a report, not a rule. Remedy H (a heavy-tailed
+prior) stays LIMIT L8, unbuilt.
+
+**Agreement:** the store (step 1: the index ranks least-mined first, ρ 0.982; no depletion rejected
+forward, p 0.008; the within-class slope's sign holds, β 11.0), the research (A2's T1–T7 and U1–U6:
+fit the cheap rung to the costly one within class, keep the costly rung in the estimate, infer
+depletion from the forager's own finds; step 2: conflict remedies exist and each has a cost) and the
+simulation (fh|300 chosen on new seeds, GREEN, plant RED, twin holds) agree that `fh|300` replaces the
+shipped index. They DISAGREE on HK: the store calls it a conflict, the literature names remedies, and
+the simulation shows the remedy immaterial across worlds and noisy in the coverage twins. The
+recommendation follows the simulation and keeps the store's case as report (iv), where a sitting can
+see it.
