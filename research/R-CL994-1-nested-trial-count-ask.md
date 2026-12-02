@@ -345,4 +345,77 @@ follow, each in its own commit.
 field, and that change does not move the count on any record measured. F's label still goes to LEFTOVERS. The build
 is PROVISIONAL (batch B-2026-12-02b), and g2 gates nothing (addendum 621).
 
+## 8. Step 4 — pre-registration of R2 (2026-12-02; committed before any gate code is written or run)
+
+This section supersedes section 5. Section 5 was never run.
+
+**The gate.** `scripts/mc_cl994_nested_count.py`. It is committed ALONE after this section and before any scored run,
+and its blob is named in the results.
+
+**The arms.** Every arm reads the same planted pools.
+- **O0:** the shipped `pool_deflation.read_pool`.
+- **R2:** the recommended reader, written in the gate as a wrapper over the shipped reader. It has three terms:
+  - the cell term;
+  - the `w_form` field term (None or not `flat` adds one);
+  - the disclosure record.
+- **C1:** each look adds one. Its result is recorded, not judged.
+
+**The plants.** Each is R2 with one term removed or broken. Each must turn its named invariant RED.
+
+| Plant | What it is | Must fail |
+|---|---|---|
+| PLANT_SILENT | O0 itself | I4 |
+| PLANT_RAW | C1 | I1 |
+| PLANT_NO_NEW_CELL | the cell term dropped | I2 |
+| PLANT_FLAT_ONLY | the w term dropped | I3 |
+| PLANT_LATE | reads looks dated after `as_of` | I5 |
+
+**The worlds.** 200 per seed.
+- A planted pool of 40 to 400 sweep cells. Each cell has 1 to 3 measured clusters, or none: cluster ids are absent on
+  a share 0.5 of cells.
+- One parent EPISODE per judged strategy, at 1 to 3 judged strategies a cell.
+- Hold screens and SCREEN keys.
+- One `-NESTED` look per judged strategy, dated in a 30-day span, carrying `w_form`.
+- The grid:
+  - q, the share of looks in a cell with no sweep rows: {0, 0.01, 0.05};
+  - v, the share of non-flat looks: {0, 0.5, 1};
+  - u, the share of looks with `w_form` None: {0, 0.02}.
+- All of these are **chosen a priori**, to bracket the measured live shapes. Those shapes are 2 of about 1,222 looks
+  in an uncounted cell, every w flat, and 40.7 looks a day (step 1).
+
+**The invariants.** Fixed here, before the gate exists.
+- **I1.** A look with `w_form` `flat`, in a counted cell, adds 0 to R2's count.
+- **I2.** Each cell present only through looks adds `UNMEASURED_CELL_K` exactly once, however many looks it holds.
+- **I3.** Each look with `w_form` None or not `flat` adds exactly 1.
+- **I4.** R2's reading matches the planted truth on three counts:
+  - `nested_looks`, every look dated on or before `as_of`;
+  - the cells those looks added;
+  - the non-flat looks counted.
+- **I5.** Three properties:
+  - a later `as_of` never lowers R2's count;
+  - a look dated after `as_of` is not read;
+  - five seeded permutations of the trial order give the same count.
+- **I6, the writer leg: a BUILD plant, expected RED on HEAD.**
+  - The real `run_nested_test`, on a scratch pool in a temporary directory, for a `flat` strategy, must write a
+    `-NESTED` trial whose `w_form` reads `flat`. On HEAD it writes None, so R2 counts that flat look +1.
+  - The gate records I6 and requires it RED on HEAD. The build's own test must turn it green, and so must a re-run of
+    this gate after the build.
+  - The same leg reads `run_station(...).as_record()["gates"]` and requires False, on HEAD and after the build.
+- **I7, the scale.** At N0 = 17,732, 40.7 looks a day and 365 days (step 1, measured), with every look flat, the bar
+  ratio `expected_bar_change(N0, R2)` stays below 1.001. C1's ratio is recorded beside it.
+
+**The seeds.** Fixed: 994 and 20261202. One fresh seed is drawn at run time, recorded, and must be one no earlier run
+used.
+
+**PASS on HEAD** needs all of:
+- I1 to I5 and I7 hold on every world of all three seeds;
+- every plant fails its own invariant in at least one world of each seed;
+- I6's writer half reads RED, and its `gates` half reads False.
+
+Anything else is RED, and the RED is kept in the results.
+
+**Materiality.** The count gates nothing, because g2 ranks (addendum 621). This gate shows that R2 counts what it
+says it counts. A RED on I1 to I5 means the reader is wrong. A RED on I7 means R2 moves the bar, and the
+recommendation is restated.
+
 RULINGS: none yet. This note will carry the ask R-CL994-1.
