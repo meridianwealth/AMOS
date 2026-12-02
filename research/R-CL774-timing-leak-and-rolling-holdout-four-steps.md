@@ -2,7 +2,7 @@
 
 Session A10, worktree wt-A10, 2026-12-02. F217-TIMING-LEAK-AND-ROLLING-HOLDOUT, row CL-774 (carries register L28 (a) and (d), `CR-SELECTION-SHADOW`; L32 (c) is the same item as (d)). Dispatched from batch B-2026-12-02. Ruling cell: *"YES — (a)'s second half: whether the timing permutation becomes the gate's criterion"*.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -92,3 +92,34 @@ The retry bar as built is the failing row's OWN MinTRL, from its holdout Sharpe.
 
 - (a): A3 survives; A1 breaks on direction; A2 breaks on information. The open question for step 2: does any source use a permutation statistic as a leak detector, and must the selection run inside the null?
 - (d): D2 and D3 survive. The open question for step 2: is MinTRL a window-sizing rule at a target Sharpe or an ex post test, and what holdout size do the sources support?
+
+*Dated correction, 2026-12-02, same session:* the MinTRL figures above were taken from a run of `research/measure_cl774_mintrl_window.py` made before its write was routed through `gate_report.write_record`, which the commit route required. The committed `research/R-CL774-gate/mintrl_window.json` is a re-run a few minutes later, and the live store had gained one judged row in between: **7,086 rows, 1,409 cells, 1,074 daily cells** (not 7,085, 1,408 and 1,073), and "whole series could host it" reads 1,074 at daily. Every other figure in the table, and every conclusion drawn from it, is unchanged.
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+The graded table, with each quote's location, is `research/R-CL774-gate/sources.md`. It is a research leg's return, fetched 2026-12-02. **Not reached** (paywalled or blocked): Masters 2018 and 2020, Aronson 2006, Hansen 2005, López de Prado AFML ch. 7 and 11. Masters stays *cited and not quoted*, as `research/R-F01-selection-overfit.md` already recorded.
+
+### 2.1 At A1's and A2's breaks: is a permutation statistic a leak detector?
+
+- **A, White 2000 (Econometrica 68(5)).** Data snooping *"occurs when a given set of data is used more than once for purposes of inference or model selection"* (abstract, p.1097). The Reality Check is valid over *"a collection of l model specifications"* that *"has been specified"* (s3, p.1109). A per-candidate permutation that holds the selection fixed is outside that condition. This is what the plant store shows: a leaked pick's p falls even on the NULL pairs (18 of 24).
+- **A, Bailey, Borwein, López de Prado and Zhu (PBO).** *"we refer to overfitting in relation to the strategy selection process, not a strategy"* (s2.1); *"this procedure does nothing to evaluate the correctness of a backtest"* (s5.2). This agrees with R-F01's bit-identical PBO.
+- **A, Kaufman, Rosset and Perlich, Leakage in Data Mining.** Detection *"is often infeasible"* by brute force and needs domain knowledge (s5). Time-based separation *"is physically impossible to circumvent"* (s4.2). Avoidance comes first.
+- **E, bioLeak (arXiv 2604.10965, preprint) — the nearest thing to the other side.** It is the one source found that uses a permutation statistic as a leakage diagnostic, and it says it is not leak-specific: *"the permutation-gap test detects prediction-label association rather than leakage specifically"* (s6.2).
+- **C, practitioner code and newsletters (mcpt; Malizzi).** These re-run the optimiser inside each permutation: *"You must allow it to search again."* That is practice only, never leaned on.
+
+**What the sources say at A1 and A2:** no source read uses a permutation statistic to detect a holdout leak, and none argues one can. The one that tries says it measures association. The estate's +1.326 sd is our own D, measured on a construction the plant store now shows to have the opposite sign. A2's paired reading is a harness measurement, not a detector, and the sources say nothing against recording it (A3).
+
+### 2.2 At D0, D1 and D2's breaks: what MinTRL is, and how big a holdout
+
+- **A, Bailey and López de Prado 2012, The Sharpe Ratio Efficient Frontier (J. of Risk 15(2)).** MinTRL answers *"How long should a track record be in order to have statistical confidence that its Sharpe ratio is above a given threshold?"* (s4, p.11). It is computed on an OBSERVED Sharpe, eq. 13: 1 + [1 - g3 SR + (g4 - 1)/4 SR^2](Z/(SR - SR*))^2, infinite where SR <= SR*. The paper sizes a track record a priori only in its s5 example, at hypothetical Sharpe ratios: *"a 2.73 years track record is required for an annualized Sharpe of 2 to be considered greater than 1 at a 95% confidence level."* D0's retry bar applies the ex post form to the FAILING read, so a fail can never earn its retry. D2 applies the s5 form at a stated target, which is the paper's only sizing use, illustrated rather than set out as a method.
+- **A, Bailey and López de Prado 2014, The Deflated Sharpe Ratio.** *"The more times we apply holdout, the more likely an invalid strategy will pass the test."* Each retry is a trial, which is addendum 643 (3), already built (`COUNTED_RETRIES`).
+- **A, Dwork et al. 2015, the reusable holdout.** *"in practice the holdout dataset is rarely used only once."* Reuse is admissible under a budget, and tolerance *"scales as 1/sqrt(n)"*. That supports a retry that is counted and spaced, not a ban.
+- **A, Harvey and Liu 2015; Arnott, Harvey and Markowitz 2019 — argue against.** *"In holding out some data, researchers increase the chance of missing true discoveries"*; *"the only true out of sample is the live trading experience"*; *"The sample should never change after the research begins."* That last quote cuts against D1, which redefines the sample, and not against D2, which adds new data after the verdict of record.
+- **A (preprint read), Cerqueira, Torgo and Mozetič — argues for the status quo.** A fixed, time-ordered split (70/30 by design) gives the most accurate estimates for non-stationary series. That supports keeping the 25% first-read boundary (D0's first half, D2's).
+- **A, second-hand:** the PBO paper's floor, *"hold-out should not be applied to an analysis with less than 1,000 observations"*. The median 25% holdout is 1,985 bars at daily and 694 at 4h, so the 4h median is under that floor. That is recorded here, not acted on.
+
+**What the sources say at D0 to D3:** no source derives 75/25, and no source sizes a holdout by MinTRL. MinTRL sizes a TRACK RECORD, and its a priori use needs a target Sharpe the paper treats as hypothetical. D0's use of it ex post on the failing read is the one use the paper's own algebra makes impossible (infinite at SR <= 0). D2 is the paper's s5 form, plus Dwork's counted reuse, plus addendum 643's embargo. Its target Sharpe has no source and is a number for Hussain.
+
+### 2.3 What the sources change against step 1
+
+Nothing step 1 broke is rescued. A1 breaks on direction, and the sources add that the method was never a detector. A2 breaks on information, and the sources add that no criterion of this kind exists in the literature. A3, D2 and D3 survive. D1 now also breaks on Arnott, Harvey and Markowitz s3(a).
