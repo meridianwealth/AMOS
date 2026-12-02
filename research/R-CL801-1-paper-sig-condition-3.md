@@ -478,3 +478,8 @@ The simulation confirms T′ exactly and refutes the additive reading. **They di
   cost-paper practice; that is unverified, because the PDFs were NOT USED.
 - **The judge-day price of an earlier unpriced fill rests on our own reading.** No source rules on
   evaluation-only valid-time pricing, so it is graded E. It is the convention T2 already applies to every fill.
+
+## 7. LEFTOVERS (2026-12-02, session A3. On amos-assistant's word the hand is released. R-CL801-1 is READY and with Hussain.)
+
+- RULING CL-801: R-CL801-1 is Hussain's. `fold_claim.py claim --provisional` REFUSED the build before 17:49Z, because CL-801 is a kept kind ("live orders or money (notional)", ledger 0766b79b). T′ is NOT built. The build design is in the builder log, progress row of 17:49:14Z.
+- DRAFT F101 cross-term LIMIT: `research/cl801/f101_cross_draft.json` (uncommitted, in wt-A3). It is the door row for F101-SIZER-OMITS-DEPLOYED-FLAT (K05). The door REFUSED it OWNER_UNNAMED, and it is held by amos-assistant until the pool-owner door fix lands.
