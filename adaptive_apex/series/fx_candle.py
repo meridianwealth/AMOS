@@ -388,7 +388,10 @@ def read_sidecar(symbol: str, cache=None) -> Optional[dict]:
     p = path_for(symbol, cache).with_suffix(".provenance.json")
     if not p.exists():
         return None
-    return json.loads(p.read_text(encoding="utf-8"))
+    # CL-351: through the shared reader, which shares delete with the publisher
+    # (a plain open is the census finding this replaced).
+    from adaptive_apex.runtime import durable_replace as _dr
+    return json.loads(_dr.read_shared_text(p, encoding="utf-8"))
 
 
 def _num(v) -> Optional[float]:
