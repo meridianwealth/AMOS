@@ -1139,6 +1139,15 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F118 / CL-1024 (2026-12-02, A7): done_index's on-disk blame cache, one JSON entry per (resolved commit,
+    # path), written to a temp name and replaced; it lives outside the tree (AMOS_BLAME_CACHE, default the
+    # user's local cache folder), never under data/ or artifacts/, and is no record of a run
+    'adaptive_apex/governance/done_index.py': {
+        'tmp.write_text(json.dumps({"format": _BLAME_FORMAT, "commit": full, "path": rel,':
+            "a blame-cache entry's temp file outside the tree (CL-1024); a cache, not a record",
+        'os.replace(tmp, target)':
+            "the blame-cache entry's atomic rename into place outside the tree (CL-1024); a cache, not a record",
+    },
     # F177 / CL-702 (2026-12-02, A10): the gate's synthetic source stores, written inside its own
     # tempfile.TemporaryDirectory and removed per world; the live store is only ever read
     'scripts/mc_cl702_store_archive.py': {

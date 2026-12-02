@@ -562,3 +562,55 @@ runs past twice that.
 - (c) Make the done-index fixture lighter in `test_register_row_shape.py`. But that changes what the test
   reads (also a check change).
 - **(a) is the only cure that leaves every check as it is.**
+
+## 8. CL-1024 BUILT: done_index's blame cached on disk by commit and file (2026-12-02, session A7)
+
+Taken under CL-1024 on amos-assistant's word: "take it ... key the on-disk blame cache by the resolved commit and
+file, never by a clock".
+
+**The change, in `adaptive_apex/governance/done_index.py`:**
+- `_blamed_commits` reads, and writes, one JSON entry per (resolved commit, path, blame args, format).
+- An unreadable or mismatched entry is a MISS.
+- A failed blame (a non-zero exit or a timeout, read through the new `_git_rc`) is never stored.
+- The revision is resolved ONCE per index, by `build_done_index` (`_pin_rev`), keyed by (repository,
+  revision).
+- A direct `verify_item` or `_survives` call blames as before: no extra git call, and no disk.
+
+**PROVISIONAL, the store's location:**
+- The assistant asked for the governance data dir. The suite's store guard (`suite_store_guard.py`) refuses
+  every test write under `data/` and `artifacts/`, so a cache there could never be filled by the processes
+  that pay the cost.
+- So the default is `%LOCALAPPDATA%\amos\blame_cache`, outside the tree and every guarded root.
+  `AMOS_BLAME_CACHE` names another location, and `off` disables the cache.
+- The location is not part of correctness: a key is a commit id, and its content never changes.
+
+**Plant, `tests/test_cl1024_blame_disk_cache.py`:**
+- 7 ERRORS on HEAD f8731031, before the change;
+- 9 passed after: a second process reads the disk; a changed blob gets a fresh blame; corrupt, other-commit
+  and other-path entries are misses; cold equals warm; a failed blame is not stored; off writes nothing; an
+  unpinned call runs no rev-parse; a pin is per repository.
+
+**On the shipped path (derived from data):** `build_done_index` on the live register, 1,398 verdicts, every
+verdict digest identical (57b1053ddf3c891c):
+
+| Round | off | cold | warm |
+|---|---|---|---|
+| 1 (per-file rev-parse, since fixed) | 278.3 s | 434.3 s | 150.8 s |
+| 2 (resolved once per index) | 376.6 s | 366.6 s | **92.6 s** |
+
+**Suite-wide, measured:** the focused set of the 9 files through `pytest -n 4`:
+- HEAD's code took 623 s and 863 s;
+- this build took 312 s and 405 s, warm.
+
+**The failure found on the way (logged CL-1040, F22, vault f0663ff3):**
+- `test_done_index`'s misdated-claim test fails under load on HEAD's OWN code: through `suite_time focused`,
+  1 failed and 171 passed.
+- The cause: `done_index` reads a failed git call as an empty answer ("never held").
+- Through the same runner, this build passed 181 of 181.
+
+**Tests:**
+- focused 181 collected, 181 passed (`tools/suite_time.py focused`, both paths);
+- `test_cl698_done_index_cost` and the plant were rerun after the sync to c4c6143d.
+
+**Not done:** CL-1024's f100 still re-runs `test_register_row_shape` per state and per node. The cache makes
+each re-run cheap after the first. f100's own solo time is to be re-measured.

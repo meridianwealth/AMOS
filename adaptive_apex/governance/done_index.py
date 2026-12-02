@@ -148,6 +148,9 @@ register's own text or from a commit, never from `today`.
 
 from __future__ import annotations
 
+import hashlib
+import json
+import os
 import re
 import subprocess
 from dataclasses import dataclass
@@ -279,12 +282,18 @@ BASIS_TOUCH = "TOUCH"
 
 
 def _git(*args: str) -> str:
+    return _git_rc(*args)[1]
+
+
+def _git_rc(*args: str) -> tuple:
+    """(return code, stripped stdout); (None, "") when git could not be run or timed out."""
     try:
-        return subprocess.run(["git", *args], cwd=REPO_ROOT, text=True,
-                              encoding="utf-8", errors="replace",
-                              capture_output=True, timeout=30).stdout.strip()
+        r = subprocess.run(["git", *args], cwd=REPO_ROOT, text=True,
+                           encoding="utf-8", errors="replace",
+                           capture_output=True, timeout=30)
+        return r.returncode, r.stdout.strip()
     except Exception:                                          # pragma: no cover
-        return ""
+        return None, ""
 
 
 #: **F21 / CL-101 (2026-10-06): A COMMIT VERIFIES A CLAIM ONLY IF SOMETHING
@@ -314,13 +323,93 @@ _BLAME_CACHE: dict = {}
 _TRIVIAL = re.compile(r"^\s*(?:$|[^\w]*$|import\s|from\s+\S+\s+import\s)")
 
 
+#: **F118 / CL-1024 (session A7, 2026-12-02): THE BLAME IS CACHED ON DISK, BY
+#: COMMIT AND FILE.** Profiled on the live register (1,398 verdicts), 234 of the
+#: index's 314 s was this function, and `_BLAME_CACHE` lives in process memory, so
+#: every pytest process that builds the index (`tests/test_register_row_shape.py`'s
+#: fixture, in every state and mode of `scripts/mc_f100_vault_readers.py`) paid it
+#: again (research/R-CL990-1-breach-cures-four-steps.md section 7). A blame of one
+#: file at one COMMIT never changes, so the entry is keyed by the RESOLVED commit
+#: id, the path and the blame arguments: never by a clock, never by a ref name.
+#: A changed blob is a new commit and so a new key. An entry that cannot be read,
+#: or names another commit, path, argument list or format, is a MISS. A blame that
+#: failed (non-zero exit, timeout) is never stored. The store sits outside the
+#: tree and outside every root the suite's store guard refuses (`data/`,
+#: `artifacts/`), so the suite and the gates can fill it: `AMOS_BLAME_CACHE`
+#: names it, "off" disables it, and the default is the user's local cache folder.
+BLAME_CACHE_ENV = "AMOS_BLAME_CACHE"
+BLAME_ARGS = ("blame", "-w", "-M", "--porcelain")
+_BLAME_FORMAT = 1
+_HEX40 = re.compile(r"^[0-9a-f]{40}$")
+#: the commit each graded revision resolved to, keyed by (repository, revision). Only `build_done_index`
+#: pins it, once per index, so the disk cache serves an index build; a direct `verify_item` or `_survives`
+#: call (a replay, a test) blames as before, with no extra git call.
+_REV_CACHE: dict = {}
+
+
+def _pin_rev(rev: str) -> None:
+    """Resolve the revision an index grades, once, for the disk cache (CL-1024)."""
+    if blame_cache_dir() is not None:
+        _REV_CACHE[(str(REPO_ROOT), rev)] = _git("rev-parse", "--verify", "--quiet", f"{rev}^{{commit}}")
+
+
+def blame_cache_dir() -> Optional[Path]:
+    v = os.environ.get(BLAME_CACHE_ENV, "").strip()
+    if v.lower() == "off":
+        return None
+    if v:
+        return Path(v)
+    base = os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), ".cache")
+    return Path(base) / "amos" / "blame_cache"
+
+
+def _disk_entry(d: Path, full: str, rel: str) -> Path:
+    h = hashlib.sha256(f"{_BLAME_FORMAT}\0{full}\0{rel}\0{' '.join(BLAME_ARGS)}".encode("utf-8")).hexdigest()
+    return d / f"{h}.json"
+
+
+def _disk_read(d: Path, full: str, rel: str) -> Optional[frozenset]:
+    try:
+        obj = json.loads(_disk_entry(d, full, rel).read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if (not isinstance(obj, dict) or obj.get("format") != _BLAME_FORMAT or obj.get("commit") != full
+            or obj.get("path") != rel or obj.get("args") != list(BLAME_ARGS)):
+        return None
+    found = obj.get("found")
+    if not isinstance(found, list) or not all(isinstance(x, str) and _HEX40.match(x) for x in found):
+        return None
+    return frozenset(found)
+
+
+def _disk_write(d: Path, full: str, rel: str, found: frozenset) -> None:
+    target = _disk_entry(d, full, rel)
+    tmp = target.with_name(f"{target.stem}.{os.getpid()}.tmp")
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+        tmp.write_text(json.dumps({"format": _BLAME_FORMAT, "commit": full, "path": rel,
+                                   "args": list(BLAME_ARGS), "found": sorted(found)}), encoding="utf-8")
+        os.replace(tmp, target)
+    except Exception:
+        try:
+            tmp.unlink()
+        except Exception:
+            pass
+
+
 def _blamed_commits(rel: str, rev: str) -> frozenset:
     """Full hashes of every commit that wrote a SUBSTANTIVE line of `rel` at
     `rev`. Porcelain output: a header line per line group whose first field
     is the hash, then the line's content prefixed by a tab."""
     key = (rev, rel)
     if key not in _BLAME_CACHE:
-        out = _git("blame", "-w", "-M", "--porcelain", rev, "--", rel)
+        d = blame_cache_dir()
+        full = _REV_CACHE.get((str(REPO_ROOT), rev), "") if d else ""
+        cached = _disk_read(d, full, rel) if d and _HEX40.match(full or "") else None
+        if cached is not None:
+            _BLAME_CACHE[key] = cached
+            return cached
+        rc, out = _git_rc(*BLAME_ARGS, full or rev, "--", rel)
         found, current = set(), None
         for line in out.splitlines():
             if line.startswith("\t"):
@@ -331,6 +420,8 @@ def _blamed_commits(rel: str, rev: str) -> frozenset:
             if len(head) == 40 and all(c in "0123456789abcdef" for c in head):
                 current = head
         _BLAME_CACHE[key] = frozenset(found)
+        if d and rc == 0 and _HEX40.match(full or ""):
+            _disk_write(d, full, rel, _BLAME_CACHE[key])
     return _BLAME_CACHE[key]
 
 
@@ -668,6 +759,7 @@ def _clear_caches() -> None:
     _REF_CACHE.clear()
     _PATH_LOG_CACHE.clear()
     _FULL_CACHE.clear()
+    _REV_CACHE.clear()
 
 
 def _dirty() -> set:
@@ -870,6 +962,7 @@ def build_done_index(vault: Optional[Path] = None,
     """Every issuance with a row, verified. Generated — never hand-written."""
     from .citation_check import ledger_text
     _clear_caches()             # one reading of git per index, never a stale one
+    _pin_rev(rev)               # CL-1024: the disk blame cache's key for this index
     text = ledger if ledger is not None else ledger_text()
     index = build_index(vault or DEFAULT_VAULT)
     return tuple(verify_item(i, text, rev) for i in index.issuances if i.cells)
