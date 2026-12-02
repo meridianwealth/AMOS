@@ -116,3 +116,46 @@ here.
 
 **What a NO would cost.** If Hussain rules to buy a feed, the only series it could serve are the
 residue named in point 2. The recommendation carries the list so that ruling can be costed.
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+**Gate:** `scripts/mc_rcl816_1_alternate_coverage.py`, committed ALONE after this section. It is a
+deterministic replay of the stores, not a Monte Carlo: no randomness, so no seed.
+
+**What it reads, at run time and read-only:** `data/loop_state/bg_parked.jsonl` through
+`data_gaps.current`, the PARKED rows of kind CLEAN_SERIES; `data/cache/kraken_reference_prices.json`
+`prices`; and the file names under `data/cache/binance_ohlcv/`. `--root` names the tree, default
+the live tree.
+
+**Classes, one per distinct series, fixed here before any run:**
+- FREE_ALTERNATE: a `-USD.CC` symbol whose base is priced in the Kraken snapshot, or has a
+  `binance_ohlcv` file whose name starts with the base.
+- UNIVERSE_DEFECT: a `.US` symbol whose stem is an ISO 4217 code in the gate's fixed list
+  (AUD BRL CAD CHF CNY EUR GBP HKD INR JPY KRW MXN MYR NOK NZD SEK SGD THB TWD USD ZAR), or a
+  `.FOREX` symbol of six letters whose base equals its quote.
+- DATED_RECORD: a non-crypto series whose every parked check is `splice_seam` (route 5 cures it
+  with a dated record and no vendor).
+- PURCHASE_ONLY: everything else.
+
+**Criterion, chosen a priori:** the verdict is **NO-PURCHASE** when PURCHASE_ONLY is at most 0.10 of
+the distinct series. Otherwise it is **COST-A-FEED**, which means the purchase question is worth
+costing and is put to Hussain. The reasoning for 0.10: a recurring feed fee bought to cure a
+research-data defect is worth costing only if it reaches a material share of what is parked. One
+series in ten is the line below which the residue is better named and left parked. This is not
+measured.
+
+**Plants:**
+- P-NOALT: one crypto series with neither source is added; it must read PURCHASE_ONLY.
+- P-DEGEN: `USDUSD.FOREX` and `TWD.US` are added; both must read UNIVERSE_DEFECT.
+- P-FLIP: thirty synthetic PURCHASE_ONLY series are added; the verdict must flip to COST-A-FEED.
+- TWIN: the store as read, no plant.
+
+**Outcome:** the gate prints the counts per class, the PURCHASE_ONLY list and the verdict. Its
+result is reported against this section's commit, whichever way it goes.
+
+
+**Agreement:** stated before the gate runs, and restated with its results. The measured leg (Step
+1: 141 of 141 crypto series have a free source) and the A source (venues stay apart, so a venue
+series is its own series) agree on O-B. The B source DISAGREES: it argues for a paid
+consolidated rate. It does so as a benchmark for BTC, not as a research series for a one-venue
+account, and that scope is why it does not decide here.
