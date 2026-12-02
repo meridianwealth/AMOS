@@ -193,6 +193,8 @@ PRICE_ONLY = {
     "mc_cl412_carried_decisions": "no rs.GRIDS / rs.SINGLE draw",
     "mc_cl482_forward_trusted_prefix": "draws from its own FAMILIES tuple, price families only",
     "mc_cl490_whole_window": "reads mc_cl482's worlds, so its FAMILIES tuple",
+    # F123 / CL-588 (session A2, 2026-12-02, reported by amos-assistant): R-CL588-1's step-4 gate
+    "mc_cl588_1_j1_domain": "re-draws mc_cl490_whole_window's worlds, so mc_cl482's FAMILIES tuple",
     "mc_cl521_judge_late_fill": "fixed family ma_cross",
     # F01 / CL-721 (session A2, 2026-11-16, found by the F38 / CL-724 build):
     "mc_cl721_replay_gate": "its PROCESSES tuple, ts_momentum and stretch_reversion only",
