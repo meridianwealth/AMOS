@@ -1520,8 +1520,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "3d8e68f0a02ace925b1e61704fa4ca11419d90c0"~~   # its pin, struck 2026-12-02 by the F233 / CL-1015 fold below
 #: ~~UNFOLDED_CL_BASELINE = 128~~   # struck 2026-12-02 by the F53 / CL-828 fold below; was: 2026-12-02 by the F233 / CL-1015 fold (A5, ledger addendum 1513; left since the pin 3d8e68f: CL-1015; arrived: CL-1032, CL-1033, CL-1034) MEASURED with tools/ratchet_pin.py at vault 369be44
 #: ~~UNFOLDED_CL_VAULT = "369be44c328d4cc2335179fbadea9cfd29927417"~~   # its pin, struck 2026-12-02 by the F53 fold below
-UNFOLDED_CL_BASELINE = 127   # 2026-12-02 by the F53 / CL-828 fold (A8, ledger addendum 1515; left since the pin 369be44: CL-828; arrived: none) MEASURED with tools/ratchet_pin.py at vault b0b8e19
-UNFOLDED_CL_VAULT = "b0b8e1984f67f6e2053dca5ca5dac79af43797f4"
+#: ~~UNFOLDED_CL_BASELINE = 127   # 2026-12-02 by the F53 / CL-828 fold (A8, ledger addendum 1515; left since the pin 369be44: CL-828; arrived: none) MEASURED with tools/ratchet_pin.py at vault b0b8e19~~
+#: ~~UNFOLDED_CL_VAULT = "b0b8e1984f67f6e2053dca5ca5dac79af43797f4"~~   # its pin, struck 2026-12-02 by the F130 / CL-516 fold below
+UNFOLDED_CL_BASELINE = 126   # 2026-12-02 by the F130 / CL-516 fold (A4, ledger addendum 1519; left since the pin b0b8e19: CL-516; arrived: none) MEASURED with tools/ratchet_pin.py at vault d002a23
+UNFOLDED_CL_VAULT = "d002a236a2fccb9572eccb844ff7bc21924b42de"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2942,6 +2944,7 @@ FOLDED_CL_IDS = frozenset({
     "964",    # FOLDED_DONE - R-CL964-1 PROVISIONAL, IOC stays; fresh-window gate FAILS all T (F153, 68806b28, addendum 1497)
     "1028",   # FOLDED_DONE - HC.plants.harness names a dark harness, ages its reading (F20, f2a6c950, addendum 1503)
     "828",    # FOLDED_DONE - the F53 gate's oracle and worlds match the readers; GREEN (F53, 0c0b7f26, addendum 1515)
+    "516",    # FOLDED_DONE - F59's gate re-registered on the live labeller, GREEN; R-CL516-1 PROVISIONAL (F130, 4abfcd5d, addendum 1519)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -3368,6 +3368,9 @@ CL_DISPOSITION: dict = {
     # F53 (session A8, 2026-12-02, ledger addendum 1515; vault b0b8e198): CL-828 the milestone-score gate's oracle and
     # worlds brought up to the readers they guard; GREEN on both fixed seeds. Build 0c0b7f26
     "828": FOLDED_DONE,
+    # F130 (session A4, 2026-12-02, ledger addendum 1519; vault d002a236): CL-516 F59's regime-proposal gate
+    # re-registered on the live labeller with a registration pin, GREEN; R-CL516-1 PROVISIONAL. Build 4abfcd5d
+    "516": FOLDED_DONE,
 }
 
 
