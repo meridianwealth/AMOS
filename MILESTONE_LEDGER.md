@@ -117134,3 +117134,68 @@ LEFTOVERS: F101's flat netting is additive and misses the cross term g x flat, a
 LEFTOVERS: `forward_judge` and `health/milestone_score` read `bar_path` unrestated, and neither was among the decision readers the ruling named — `LIMIT — reported to amos-assistant`
 
 FILES. `adaptive_apex/testing/paper_rate.py` (new), `adaptive_apex/testing/t1_paper.py`, `adaptive_apex/testing/telemetry_store.py`, `adaptive_apex/testing/averaged_position.py`, `adaptive_apex/testing/forward_exposure.py`, `adaptive_apex/reporting/trading_headline.py`, `scripts/t1_paper_run.py`, `scripts/t2_live_run.py`, `tests/test_cl801_paper_rate.py` (new), all in 5e967ea2; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1039 door lines, 3556c3f9); the vault's `05-build/open-items.md` (CL-1039 row, 77f55e88); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1547 — F118 / CL-1024 BUILT (session A7, worktree wt-A7, 2026-12-02): done_index's git blame cached on disk by commit and file; the G-ONCE budgets landed; CL-1040 logged
+
+**CL-1024 routed (research/R-CL990-1-breach-cures-four-steps.md section 7, f8731031).**
+- f100's growth is one fixture. A serial run of its 24 files took 641.5 s, and 298.2 s of it is
+  `tests/test_register_row_shape.py`'s `done_verdicts`, i.e. `done_index.build_done_index()`.
+- Profiled, 234.4 of that build's 313.7 s is `_blamed_commits`: one `git blame` per cited file, cached in
+  process memory only, so it is paid again in every pytest process, in every f100 state and mode, and in each
+  S9 per-node confirmation.
+- The test count is not the growth: 144 = 144 functions, and 580 nodes against 544.
+
+**CL-1024 BUILT (37c87ca4; section 8), on amos-assistant's word "take it".**
+- `_blamed_commits` reads and writes one JSON entry per (resolved commit, path, blame args, format). It is
+  never keyed by a clock.
+- An unreadable or mismatched entry is a MISS, and a failed blame (via the new `_git_rc`) is never stored.
+- The revision is resolved once per index by `build_done_index` (`_pin_rev`, keyed by repository and
+  revision). Direct calls blame as before.
+- Its two write sites are declared in `gate_report.NON_RECORD_SITES`.
+- **PROVISIONAL, the store's location:** the default is `%LOCALAPPDATA%\amos\blame_cache`, not the governance
+  data dir. The suite's store guard refuses test writes under `data/`, so a cache there could not be filled
+  by the processes that pay. `AMOS_BLAME_CACHE` moves it, or turns it off. The location does not bear on
+  correctness: a key is a commit id.
+- **What it does that the check does not require:** every process that grades the index (the suite, closes,
+  gates, nightly) pays a blame once per commit, instead of once per process.
+
+**Proof.**
+- Plant `tests/test_cl1024_blame_disk_cache.py`: 7 ERRORS on f8731031, 9 passed after.
+- Live register: `build_done_index` gave identical verdicts with the cache off, cold and warm (1,398
+  verdicts, digest 57b1053ddf3c891c), taking 376.6, 366.6 and **92.6 s**.
+- Suite-wide, the 9 focused files: HEAD's code took 623 s and 863 s; the build took 312 s and 405 s.
+- focused: 181 collected, 181 passed. `test_artifact_records`: 23 passed after the site declaration.
+
+**CL-1040 logged through the door (vault f0663ff3, code f09e0bd5; F22, owner A5).**
+- `test_done_index`'s misdated-claim test fails under load on HEAD's OWN code: through `suite_time
+  focused`, 1 failed and 171 passed.
+- The cause: `done_index` reads a failed git call as an empty answer ("never held").
+- Found during the build. Through the same runner, the build passed 181 of 181.
+
+**G-ONCE budgets landed (37276ac3; R-CL990-1 item 1, 984 as written).**
+- mc_f109_adopt_authority: 4,112 to 5,071 (1,690.2 s).
+- mc_f36_stage_report_notes: 4,725 to 7,773 (2,590.8 s).
+- Each was run alone with zero slot waits, and both were GREEN.
+- f56 (it narrows) and f46 (835.9 s solo, so load, not growth) are reported, not applied.
+- `test_release_gate_budgets` and `test_cl990_gate_budgets`: 20 collected, 20 passed.
+
+**Break-test, the seven items:**
+- No holdout, labels, trials or cost.
+- No small N: the equality is exact, on 1,398 verdicts.
+- A settled ruling it re-opens: none. The cache reads what the blame read, and the budgets apply 984 as ruled.
+- An existing module it duplicates: none. The in-memory `_BLAME_CACHE` stays, and the disk only lengthens
+  its life.
+
+**Learn (step 23):** my first version added a rev-parse per file, which made a cold build 156 s slower.
+`test_cl698`'s call count caught the extra git call. I fixed the design (one resolution per index), not the
+check.
+
+RULINGS: the blame cache's location is PROVISIONAL (with amos-assistant). R-CL990-1 (a) stays provisional
+with Hussain.
+
+LEFTOVERS: f100 solo re-measure owed after CL-1024; CL-1021 (f12 S1 red and growth), CL-1022 (f102)
+
+FILES. adaptive_apex/governance/done_index.py, adaptive_apex/governance/gate_report.py,
+tests/test_cl1024_blame_disk_cache.py, research/R-CL990-1-breach-cures-four-steps.md (37c87ca4, f8731031,
+95f2f123); adaptive_apex/governance/release_gates.py (37276ac3); adaptive_apex/health/benchmark.py and
+tools/fold_clusters.py (f09e0bd5); vault 05-build/open-items.md (f0663ff3).
