@@ -195,4 +195,38 @@ carrying the writer's own basis format `(w=<form>)`. Derived from data.
   - It cannot see a reader that consults the record without flipping `gates`. The estate's
     `adaptive_apex/health/station_footprint.py` already watches the row key, so a new reader is visible there.
 
+## 4. Step 3 — the recommendation, stated before any pre-registration (2026-12-02)
+
+**Four-step: step 3 of 4.**
+
+**RECOMMEND R, with G as a guard.** In `pool_deflation.read_pool`:
+- A `-NESTED` EPISODE joins its (family, instrument, bar size) cell. A cell already counted adds nothing, and a cell
+  present only through looks counts `UNMEASURED_CELL_K`.
+- A look whose w is not `flat`, or cannot be read, adds one trial.
+- `PoolReading` carries `nested_looks`, `nested_cells_added` and `nested_non_flat`, so `g2_pool` on every judged row
+  says what it saw.
+- A dated note in `regime_weight_test`'s "ONE TRIAL, NESTED" block says how the one trial is counted.
+- Tests pin the writer's basis format against the reader, and `gates` False against this ruling.
+
+**Why, from steps 1 and 2.**
+1. **The defect real today is silence (R4 b).** On the live records R moves the count by +4 in 30 days, the two
+   November cells with no sweep rows, and against that it makes the reading name 1,222 looks it would otherwise skip
+   without a word.
+2. **C1 is the raw count every A and B source rules out.** Bailey and López de Prado: *"using M instead of N will
+   overstate E[max{SR_n}]"*. A flat look is the development stream KC4 already tested, at correlation 1.0 by code
+   identity. C1 would add about 14,868 trials a year and move every g2 bar by 3.1% for no new configuration.
+3. **The sources that argue the other way are satisfied.** White and Hansen say a look that selects nothing is still
+   in the family. Under R it is in the family, counted at the weight R-CL-23's clustered rule gives it: inside its
+   parent's cell, which is how that parent's own EPISODE is counted today.
+4. **A scaled look is counted on the side that cannot understate N.** Lower-tail correlation can fall to 0.53, and no
+   source covers tail dependence. This choice is made a priori and acts on nothing until spawn writes a w other than
+   `flat` (CL-56).
+5. **The guard turns the one thing that would change the answer into a named test failure.** That thing is the
+   station gating (Hansen). F's label is a separate presentation gap on CL-782's record and goes to LEFTOVERS.
+
+**Who rules, and what waits.** The row is a YES: a number in a decision path. Under Hussain's direction of 2026-11-20
+(ledger 0766b79b) and batch B-2026-12-02b (*"built provisionally"*), R is built PROVISIONAL. g2 ranks and gates nothing
+(addendum 621), so no verdict moves while the ruling waits. **If he rules C1 instead**, the change is one term in the
+same reader: each look adds one, and `nested_looks` is already counted.
+
 RULINGS: none yet. This note will carry the ask R-CL994-1.
