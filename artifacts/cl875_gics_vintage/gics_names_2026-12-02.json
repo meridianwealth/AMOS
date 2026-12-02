@@ -1,0 +1,2290 @@
+{
+ "built_by": "research/build_cl875_gics_names.py",
+ "sources": {
+  "structure_xlsx": {
+   "what": "MSCI GICS structure and sub-industry definitions, sheet 'Effective close of Mar 17 2023'",
+   "sha256_16": "920ef08194aa79f3"
+  },
+  "s4_methodology_2026": {
+   "what": "MSCI GICS Methodology April 2026, section 1.2, parsed",
+   "codes": 163
+  },
+  "s1_change_doc": {
+   "what": "S&P DJI and MSCI, Changes to the GICS structure effective March 2023 (31 March 2022), summary pages 10-12, sha256_16 5ff9c8cd300f7259"
+  }
+ },
+ "v2023": [
+  {
+   "code": "10101010",
+   "name": "Oil & Gas Drilling",
+   "industry": "Energy Equipment & Services",
+   "industry_code": "101010",
+   "group": "Energy",
+   "sector": "Energy"
+  },
+  {
+   "code": "10101020",
+   "name": "Oil & Gas Equipment & Services",
+   "industry": "Energy Equipment & Services",
+   "industry_code": "101010",
+   "group": "Energy",
+   "sector": "Energy"
+  },
+  {
+   "code": "10102010",
+   "name": "Integrated Oil & Gas",
+   "industry": "Oil, Gas & Consumable Fuels",
+   "industry_code": "101020",
+   "group": "Energy",
+   "sector": "Energy"
+  },
+  {
+   "code": "10102020",
+   "name": "Oil & Gas Exploration & Production",
+   "industry": "Oil, Gas & Consumable Fuels",
+   "industry_code": "101020",
+   "group": "Energy",
+   "sector": "Energy"
+  },
+  {
+   "code": "10102030",
+   "name": "Oil & Gas Refining & Marketing",
+   "industry": "Oil, Gas & Consumable Fuels",
+   "industry_code": "101020",
+   "group": "Energy",
+   "sector": "Energy"
+  },
+  {
+   "code": "10102040",
+   "name": "Oil & Gas Storage & Transportation",
+   "industry": "Oil, Gas & Consumable Fuels",
+   "industry_code": "101020",
+   "group": "Energy",
+   "sector": "Energy"
+  },
+  {
+   "code": "10102050",
+   "name": "Coal & Consumable Fuels",
+   "industry": "Oil, Gas & Consumable Fuels",
+   "industry_code": "101020",
+   "group": "Energy",
+   "sector": "Energy"
+  },
+  {
+   "code": "15101010",
+   "name": "Commodity Chemicals",
+   "industry": "Chemicals",
+   "industry_code": "151010",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15101020",
+   "name": "Diversified Chemicals",
+   "industry": "Chemicals",
+   "industry_code": "151010",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15101030",
+   "name": "Fertilizers & Agricultural Chemicals",
+   "industry": "Chemicals",
+   "industry_code": "151010",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15101040",
+   "name": "Industrial Gases",
+   "industry": "Chemicals",
+   "industry_code": "151010",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15101050",
+   "name": "Specialty Chemicals",
+   "industry": "Chemicals",
+   "industry_code": "151010",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15102010",
+   "name": "Construction Materials",
+   "industry": "Construction Materials",
+   "industry_code": "151020",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15103010",
+   "name": "Metal, Glass & Plastic Containers",
+   "industry": "Containers & Packaging",
+   "industry_code": "151030",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15103020",
+   "name": "Paper & Plastic Packaging Products & Materials",
+   "industry": "Containers & Packaging",
+   "industry_code": "151030",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15104010",
+   "name": "Aluminum",
+   "industry": "Metals & Mining",
+   "industry_code": "151040",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15104020",
+   "name": "Diversified Metals & Mining",
+   "industry": "Metals & Mining",
+   "industry_code": "151040",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15104025",
+   "name": "Copper",
+   "industry": "Metals & Mining",
+   "industry_code": "151040",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15104030",
+   "name": "Gold",
+   "industry": "Metals & Mining",
+   "industry_code": "151040",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15104040",
+   "name": "Precious Metals & Minerals",
+   "industry": "Metals & Mining",
+   "industry_code": "151040",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15104045",
+   "name": "Silver",
+   "industry": "Metals & Mining",
+   "industry_code": "151040",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15104050",
+   "name": "Steel",
+   "industry": "Metals & Mining",
+   "industry_code": "151040",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15105010",
+   "name": "Forest Products",
+   "industry": "Paper & Forest Products",
+   "industry_code": "151050",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "15105020",
+   "name": "Paper Products",
+   "industry": "Paper & Forest Products",
+   "industry_code": "151050",
+   "group": "Materials",
+   "sector": "Materials"
+  },
+  {
+   "code": "20101010",
+   "name": "Aerospace & Defense",
+   "industry": "Aerospace & Defense",
+   "industry_code": "201010",
+   "group": "Capital Goods",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20102010",
+   "name": "Building Products",
+   "industry": "Building Products",
+   "industry_code": "201020",
+   "group": "Capital Goods",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20103010",
+   "name": "Construction & Engineering",
+   "industry": "Construction & Engineering",
+   "industry_code": "201030",
+   "group": "Capital Goods",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20104010",
+   "name": "Electrical Components & Equipment",
+   "industry": "Electrical Equipment",
+   "industry_code": "201040",
+   "group": "Capital Goods",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20104020",
+   "name": "Heavy Electrical Equipment",
+   "industry": "Electrical Equipment",
+   "industry_code": "201040",
+   "group": "Capital Goods",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20105010",
+   "name": "Industrial Conglomerates",
+   "industry": "Industrial Conglomerates",
+   "industry_code": "201050",
+   "group": "Capital Goods",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20106010",
+   "name": "Construction Machinery & Heavy Transportation Equipment",
+   "industry": "Machinery",
+   "industry_code": "201060",
+   "group": "Capital Goods",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20106015",
+   "name": "Agricultural & Farm Machinery",
+   "industry": "Machinery",
+   "industry_code": "201060",
+   "group": "Capital Goods",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20106020",
+   "name": "Industrial Machinery & Supplies & Components",
+   "industry": "Machinery",
+   "industry_code": "201060",
+   "group": "Capital Goods",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20107010",
+   "name": "Trading Companies & Distributors",
+   "industry": "Trading Companies & Distributors",
+   "industry_code": "201070",
+   "group": "Capital Goods",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20201010",
+   "name": "Commercial Printing",
+   "industry": "Commercial Services & Supplies",
+   "industry_code": "202010",
+   "group": "Commercial & Professional Services",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20201050",
+   "name": "Environmental & Facilities Services",
+   "industry": "Commercial Services & Supplies",
+   "industry_code": "202010",
+   "group": "Commercial & Professional Services",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20201060",
+   "name": "Office Services & Supplies",
+   "industry": "Commercial Services & Supplies",
+   "industry_code": "202010",
+   "group": "Commercial & Professional Services",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20201070",
+   "name": "Diversified Support Services",
+   "industry": "Commercial Services & Supplies",
+   "industry_code": "202010",
+   "group": "Commercial & Professional Services",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20201080",
+   "name": "Security & Alarm Services",
+   "industry": "Commercial Services & Supplies",
+   "industry_code": "202010",
+   "group": "Commercial & Professional Services",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20202010",
+   "name": "Human Resource & Employment Services",
+   "industry": "Professional Services",
+   "industry_code": "202020",
+   "group": "Commercial & Professional Services",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20202020",
+   "name": "Research & Consulting Services",
+   "industry": "Professional Services",
+   "industry_code": "202020",
+   "group": "Commercial & Professional Services",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20202030",
+   "name": "Data Processing & Outsourced Services",
+   "industry": "Professional Services",
+   "industry_code": "202020",
+   "group": "Commercial & Professional Services",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20301010",
+   "name": "Air Freight & Logistics",
+   "industry": "Air Freight & Logistics",
+   "industry_code": "203010",
+   "group": "Transportation",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20302010",
+   "name": "Passenger Airlines",
+   "industry": "Passenger Airlines",
+   "industry_code": "203020",
+   "group": "Transportation",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20303010",
+   "name": "Marine Transportation",
+   "industry": "Marine Transportation",
+   "industry_code": "203030",
+   "group": "Transportation",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20304010",
+   "name": "Rail Transportation",
+   "industry": "Ground Transportation",
+   "industry_code": "203040",
+   "group": "Transportation",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20304030",
+   "name": "Cargo Ground Transportation",
+   "industry": "Ground Transportation",
+   "industry_code": "203040",
+   "group": "Transportation",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20304040",
+   "name": "Passenger Ground Transportation",
+   "industry": "Ground Transportation",
+   "industry_code": "203040",
+   "group": "Transportation",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20305010",
+   "name": "Airport Services",
+   "industry": "Transportation Infrastructure",
+   "industry_code": "203050",
+   "group": "Transportation",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20305020",
+   "name": "Highways & Railtracks",
+   "industry": "Transportation Infrastructure",
+   "industry_code": "203050",
+   "group": "Transportation",
+   "sector": "Industrials"
+  },
+  {
+   "code": "20305030",
+   "name": "Marine Ports & Services",
+   "industry": "Transportation Infrastructure",
+   "industry_code": "203050",
+   "group": "Transportation",
+   "sector": "Industrials"
+  },
+  {
+   "code": "25101010",
+   "name": "Automotive Parts & Equipment",
+   "industry": "Automobile Components",
+   "industry_code": "251010",
+   "group": "Automobiles & Components",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25101020",
+   "name": "Tires & Rubber",
+   "industry": "Automobile Components",
+   "industry_code": "251010",
+   "group": "Automobiles & Components",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25102010",
+   "name": "Automobile Manufacturers",
+   "industry": "Automobiles",
+   "industry_code": "251020",
+   "group": "Automobiles & Components",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25102020",
+   "name": "Motorcycle Manufacturers",
+   "industry": "Automobiles",
+   "industry_code": "251020",
+   "group": "Automobiles & Components",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25201010",
+   "name": "Consumer Electronics",
+   "industry": "Household Durables",
+   "industry_code": "252010",
+   "group": "Consumer Durables & Apparel",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25201020",
+   "name": "Home Furnishings",
+   "industry": "Household Durables",
+   "industry_code": "252010",
+   "group": "Consumer Durables & Apparel",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25201030",
+   "name": "Homebuilding",
+   "industry": "Household Durables",
+   "industry_code": "252010",
+   "group": "Consumer Durables & Apparel",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25201040",
+   "name": "Household Appliances",
+   "industry": "Household Durables",
+   "industry_code": "252010",
+   "group": "Consumer Durables & Apparel",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25201050",
+   "name": "Housewares & Specialties",
+   "industry": "Household Durables",
+   "industry_code": "252010",
+   "group": "Consumer Durables & Apparel",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25202010",
+   "name": "Leisure Products",
+   "industry": "Leisure Products",
+   "industry_code": "252020",
+   "group": "Consumer Durables & Apparel",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25203010",
+   "name": "Apparel, Accessories & Luxury Goods",
+   "industry": "Textiles, Apparel & Luxury Goods",
+   "industry_code": "252030",
+   "group": "Consumer Durables & Apparel",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25203020",
+   "name": "Footwear",
+   "industry": "Textiles, Apparel & Luxury Goods",
+   "industry_code": "252030",
+   "group": "Consumer Durables & Apparel",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25203030",
+   "name": "Textiles",
+   "industry": "Textiles, Apparel & Luxury Goods",
+   "industry_code": "252030",
+   "group": "Consumer Durables & Apparel",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25301010",
+   "name": "Casinos & Gaming",
+   "industry": "Hotels, Restaurants & Leisure",
+   "industry_code": "253010",
+   "group": "Consumer Services",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25301020",
+   "name": "Hotels, Resorts & Cruise Lines",
+   "industry": "Hotels, Restaurants & Leisure",
+   "industry_code": "253010",
+   "group": "Consumer Services",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25301030",
+   "name": "Leisure Facilities",
+   "industry": "Hotels, Restaurants & Leisure",
+   "industry_code": "253010",
+   "group": "Consumer Services",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25301040",
+   "name": "Restaurants",
+   "industry": "Hotels, Restaurants & Leisure",
+   "industry_code": "253010",
+   "group": "Consumer Services",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25302010",
+   "name": "Education Services",
+   "industry": "Diversified Consumer Services",
+   "industry_code": "253020",
+   "group": "Consumer Services",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25302020",
+   "name": "Specialized Consumer Services",
+   "industry": "Diversified Consumer Services",
+   "industry_code": "253020",
+   "group": "Consumer Services",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25501010",
+   "name": "Distributors",
+   "industry": "Distributors",
+   "industry_code": "255010",
+   "group": "Consumer Discretionary Distribution & Retail",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25503030",
+   "name": "Broadline Retail",
+   "industry": "Broadline Retail",
+   "industry_code": "255030",
+   "group": "Consumer Discretionary Distribution & Retail",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25504010",
+   "name": "Apparel Retail",
+   "industry": "Specialty Retail",
+   "industry_code": "255040",
+   "group": "Consumer Discretionary Distribution & Retail",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25504020",
+   "name": "Computer & Electronics Retail",
+   "industry": "Specialty Retail",
+   "industry_code": "255040",
+   "group": "Consumer Discretionary Distribution & Retail",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25504030",
+   "name": "Home Improvement Retail",
+   "industry": "Specialty Retail",
+   "industry_code": "255040",
+   "group": "Consumer Discretionary Distribution & Retail",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25504040",
+   "name": "Other Specialty Retail",
+   "industry": "Specialty Retail",
+   "industry_code": "255040",
+   "group": "Consumer Discretionary Distribution & Retail",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25504050",
+   "name": "Automotive Retail",
+   "industry": "Specialty Retail",
+   "industry_code": "255040",
+   "group": "Consumer Discretionary Distribution & Retail",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "25504060",
+   "name": "Homefurnishing Retail",
+   "industry": "Specialty Retail",
+   "industry_code": "255040",
+   "group": "Consumer Discretionary Distribution & Retail",
+   "sector": "Consumer Discretionary"
+  },
+  {
+   "code": "30101010",
+   "name": "Drug Retail",
+   "industry": "Consumer Staples Distribution & Retail",
+   "industry_code": "301010",
+   "group": "Consumer Staples Distribution & Retail",
+   "sector": "Consumer Staples"
+  },
+  {
+   "code": "30101020",
+   "name": "Food Distributors",
+   "industry": "Consumer Staples Distribution & Retail",
+   "industry_code": "301010",
+   "group": "Consumer Staples Distribution & Retail",
+   "sector": "Consumer Staples"
+  },
+  {
+   "code": "30101030",
+   "name": "Food Retail",
+   "industry": "Consumer Staples Distribution & Retail",
+   "industry_code": "301010",
+   "group": "Consumer Staples Distribution & Retail",
+   "sector": "Consumer Staples"
+  },
+  {
+   "code": "30101040",
+   "name": "Consumer Staples Merchandise Retail",
+   "industry": "Consumer Staples Distribution & Retail",
+   "industry_code": "301010",
+   "group": "Consumer Staples Distribution & Retail",
+   "sector": "Consumer Staples"
+  },
+  {
+   "code": "30201010",
+   "name": "Brewers",
+   "industry": "Beverages",
+   "industry_code": "302010",
+   "group": "Food, Beverage & Tobacco",
+   "sector": "Consumer Staples"
+  },
+  {
+   "code": "30201020",
+   "name": "Distillers & Vintners",
+   "industry": "Beverages",
+   "industry_code": "302010",
+   "group": "Food, Beverage & Tobacco",
+   "sector": "Consumer Staples"
+  },
+  {
+   "code": "30201030",
+   "name": "Soft Drinks & Non-alcoholic Beverages",
+   "industry": "Beverages",
+   "industry_code": "302010",
+   "group": "Food, Beverage & Tobacco",
+   "sector": "Consumer Staples"
+  },
+  {
+   "code": "30202010",
+   "name": "Agricultural Products & Services",
+   "industry": "Food Products",
+   "industry_code": "302020",
+   "group": "Food, Beverage & Tobacco",
+   "sector": "Consumer Staples"
+  },
+  {
+   "code": "30202030",
+   "name": "Packaged Foods & Meats",
+   "industry": "Food Products",
+   "industry_code": "302020",
+   "group": "Food, Beverage & Tobacco",
+   "sector": "Consumer Staples"
+  },
+  {
+   "code": "30203010",
+   "name": "Tobacco",
+   "industry": "Tobacco",
+   "industry_code": "302030",
+   "group": "Food, Beverage & Tobacco",
+   "sector": "Consumer Staples"
+  },
+  {
+   "code": "30301010",
+   "name": "Household Products",
+   "industry": "Household Products",
+   "industry_code": "303010",
+   "group": "Household & Personal Products",
+   "sector": "Consumer Staples"
+  },
+  {
+   "code": "30302010",
+   "name": "Personal Care Products",
+   "industry": "Personal Care Products",
+   "industry_code": "303020",
+   "group": "Household & Personal Products",
+   "sector": "Consumer Staples"
+  },
+  {
+   "code": "35101010",
+   "name": "Health Care Equipment",
+   "industry": "Health Care Equipment & Supplies",
+   "industry_code": "351010",
+   "group": "Health Care Equipment & Services",
+   "sector": "Health Care"
+  },
+  {
+   "code": "35101020",
+   "name": "Health Care Supplies",
+   "industry": "Health Care Equipment & Supplies",
+   "industry_code": "351010",
+   "group": "Health Care Equipment & Services",
+   "sector": "Health Care"
+  },
+  {
+   "code": "35102010",
+   "name": "Health Care Distributors",
+   "industry": "Health Care Providers & Services",
+   "industry_code": "351020",
+   "group": "Health Care Equipment & Services",
+   "sector": "Health Care"
+  },
+  {
+   "code": "35102015",
+   "name": "Health Care Services",
+   "industry": "Health Care Providers & Services",
+   "industry_code": "351020",
+   "group": "Health Care Equipment & Services",
+   "sector": "Health Care"
+  },
+  {
+   "code": "35102020",
+   "name": "Health Care Facilities",
+   "industry": "Health Care Providers & Services",
+   "industry_code": "351020",
+   "group": "Health Care Equipment & Services",
+   "sector": "Health Care"
+  },
+  {
+   "code": "35102030",
+   "name": "Managed Health Care",
+   "industry": "Health Care Providers & Services",
+   "industry_code": "351020",
+   "group": "Health Care Equipment & Services",
+   "sector": "Health Care"
+  },
+  {
+   "code": "35103010",
+   "name": "Health Care Technology",
+   "industry": "Health Care Technology",
+   "industry_code": "351030",
+   "group": "Health Care Equipment & Services",
+   "sector": "Health Care"
+  },
+  {
+   "code": "35201010",
+   "name": "Biotechnology",
+   "industry": "Biotechnology",
+   "industry_code": "352010",
+   "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+   "sector": "Health Care"
+  },
+  {
+   "code": "35202010",
+   "name": "Pharmaceuticals",
+   "industry": "Pharmaceuticals",
+   "industry_code": "352020",
+   "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+   "sector": "Health Care"
+  },
+  {
+   "code": "35203010",
+   "name": "Life Sciences Tools & Services",
+   "industry": "Life Sciences Tools & Services",
+   "industry_code": "352030",
+   "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+   "sector": "Health Care"
+  },
+  {
+   "code": "40101010",
+   "name": "Diversified Banks",
+   "industry": "Banks",
+   "industry_code": "401010",
+   "group": "Banks",
+   "sector": "Financials"
+  },
+  {
+   "code": "40101015",
+   "name": "Regional Banks",
+   "industry": "Banks",
+   "industry_code": "401010",
+   "group": "Banks",
+   "sector": "Financials"
+  },
+  {
+   "code": "40201020",
+   "name": "Diversified Financial Services",
+   "industry": "Financial Services",
+   "industry_code": "402010",
+   "group": "Financial Services",
+   "sector": "Financials"
+  },
+  {
+   "code": "40201030",
+   "name": "Multi-Sector Holdings",
+   "industry": "Financial Services",
+   "industry_code": "402010",
+   "group": "Financial Services",
+   "sector": "Financials"
+  },
+  {
+   "code": "40201040",
+   "name": "Specialized Finance",
+   "industry": "Financial Services",
+   "industry_code": "402010",
+   "group": "Financial Services",
+   "sector": "Financials"
+  },
+  {
+   "code": "40201050",
+   "name": "Commercial & Residential Mortgage Finance",
+   "industry": "Financial Services",
+   "industry_code": "402010",
+   "group": "Financial Services",
+   "sector": "Financials"
+  },
+  {
+   "code": "40201060",
+   "name": "Transaction & Payment Processing Services",
+   "industry": "Financial Services",
+   "industry_code": "402010",
+   "group": "Financial Services",
+   "sector": "Financials"
+  },
+  {
+   "code": "40202010",
+   "name": "Consumer Finance",
+   "industry": "Consumer Finance",
+   "industry_code": "402020",
+   "group": "Financial Services",
+   "sector": "Financials"
+  },
+  {
+   "code": "40203010",
+   "name": "Asset Management & Custody Banks",
+   "industry": "Capital Markets",
+   "industry_code": "402030",
+   "group": "Financial Services",
+   "sector": "Financials"
+  },
+  {
+   "code": "40203020",
+   "name": "Investment Banking & Brokerage",
+   "industry": "Capital Markets",
+   "industry_code": "402030",
+   "group": "Financial Services",
+   "sector": "Financials"
+  },
+  {
+   "code": "40203030",
+   "name": "Diversified Capital Markets",
+   "industry": "Capital Markets",
+   "industry_code": "402030",
+   "group": "Financial Services",
+   "sector": "Financials"
+  },
+  {
+   "code": "40203040",
+   "name": "Financial Exchanges & Data",
+   "industry": "Capital Markets",
+   "industry_code": "402030",
+   "group": "Financial Services",
+   "sector": "Financials"
+  },
+  {
+   "code": "40204010",
+   "name": "Mortgage REITs",
+   "industry": "Mortgage Real Estate Investment Trusts (REITs)",
+   "industry_code": "402040",
+   "group": "Financial Services",
+   "sector": "Financials"
+  },
+  {
+   "code": "40301010",
+   "name": "Insurance Brokers",
+   "industry": "Insurance",
+   "industry_code": "403010",
+   "group": "Insurance",
+   "sector": "Financials"
+  },
+  {
+   "code": "40301020",
+   "name": "Life & Health Insurance",
+   "industry": "Insurance",
+   "industry_code": "403010",
+   "group": "Insurance",
+   "sector": "Financials"
+  },
+  {
+   "code": "40301030",
+   "name": "Multi-line Insurance",
+   "industry": "Insurance",
+   "industry_code": "403010",
+   "group": "Insurance",
+   "sector": "Financials"
+  },
+  {
+   "code": "40301040",
+   "name": "Property & Casualty Insurance",
+   "industry": "Insurance",
+   "industry_code": "403010",
+   "group": "Insurance",
+   "sector": "Financials"
+  },
+  {
+   "code": "40301050",
+   "name": "Reinsurance",
+   "industry": "Insurance",
+   "industry_code": "403010",
+   "group": "Insurance",
+   "sector": "Financials"
+  },
+  {
+   "code": "45102010",
+   "name": "IT Consulting & Other Services",
+   "industry": "IT Services",
+   "industry_code": "451020",
+   "group": "Software & Services",
+   "sector": "Information Technology"
+  },
+  {
+   "code": "45102030",
+   "name": "Internet Services & Infrastructure",
+   "industry": "IT Services",
+   "industry_code": "451020",
+   "group": "Software & Services",
+   "sector": "Information Technology"
+  },
+  {
+   "code": "45103010",
+   "name": "Application Software",
+   "industry": "Software",
+   "industry_code": "451030",
+   "group": "Software & Services",
+   "sector": "Information Technology"
+  },
+  {
+   "code": "45103020",
+   "name": "Systems Software",
+   "industry": "Software",
+   "industry_code": "451030",
+   "group": "Software & Services",
+   "sector": "Information Technology"
+  },
+  {
+   "code": "45201020",
+   "name": "Communications Equipment",
+   "industry": "Communications Equipment",
+   "industry_code": "452010",
+   "group": "Technology Hardware & Equipment",
+   "sector": "Information Technology"
+  },
+  {
+   "code": "45202030",
+   "name": "Technology Hardware, Storage & Peripherals",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "industry_code": "452020",
+   "group": "Technology Hardware & Equipment",
+   "sector": "Information Technology"
+  },
+  {
+   "code": "45203010",
+   "name": "Electronic Equipment & Instruments",
+   "industry": "Electronic Equipment, Instruments & Components",
+   "industry_code": "452030",
+   "group": "Technology Hardware & Equipment",
+   "sector": "Information Technology"
+  },
+  {
+   "code": "45203015",
+   "name": "Electronic Components",
+   "industry": "Electronic Equipment, Instruments & Components",
+   "industry_code": "452030",
+   "group": "Technology Hardware & Equipment",
+   "sector": "Information Technology"
+  },
+  {
+   "code": "45203020",
+   "name": "Electronic Manufacturing Services",
+   "industry": "Electronic Equipment, Instruments & Components",
+   "industry_code": "452030",
+   "group": "Technology Hardware & Equipment",
+   "sector": "Information Technology"
+  },
+  {
+   "code": "45203030",
+   "name": "Technology Distributors",
+   "industry": "Electronic Equipment, Instruments & Components",
+   "industry_code": "452030",
+   "group": "Technology Hardware & Equipment",
+   "sector": "Information Technology"
+  },
+  {
+   "code": "45301010",
+   "name": "Semiconductor Materials & Equipment",
+   "industry": "Semiconductors & Semiconductor Equipment",
+   "industry_code": "453010",
+   "group": "Semiconductors & Semiconductor Equipment",
+   "sector": "Information Technology"
+  },
+  {
+   "code": "45301020",
+   "name": "Semiconductors",
+   "industry": "Semiconductors & Semiconductor Equipment",
+   "industry_code": "453010",
+   "group": "Semiconductors & Semiconductor Equipment",
+   "sector": "Information Technology"
+  },
+  {
+   "code": "50101010",
+   "name": "Alternative Carriers",
+   "industry": "Diversified Telecommunication Services",
+   "industry_code": "501010",
+   "group": "Telecommunication Services",
+   "sector": "Communication Services"
+  },
+  {
+   "code": "50101020",
+   "name": "Integrated Telecommunication Services",
+   "industry": "Diversified Telecommunication Services",
+   "industry_code": "501010",
+   "group": "Telecommunication Services",
+   "sector": "Communication Services"
+  },
+  {
+   "code": "50102010",
+   "name": "Wireless Telecommunication Services",
+   "industry": "Wireless Telecommunication Services",
+   "industry_code": "501020",
+   "group": "Telecommunication Services",
+   "sector": "Communication Services"
+  },
+  {
+   "code": "50201010",
+   "name": "Advertising",
+   "industry": "Media",
+   "industry_code": "502010",
+   "group": "Media & Entertainment",
+   "sector": "Communication Services"
+  },
+  {
+   "code": "50201020",
+   "name": "Broadcasting",
+   "industry": "Media",
+   "industry_code": "502010",
+   "group": "Media & Entertainment",
+   "sector": "Communication Services"
+  },
+  {
+   "code": "50201030",
+   "name": "Cable & Satellite",
+   "industry": "Media",
+   "industry_code": "502010",
+   "group": "Media & Entertainment",
+   "sector": "Communication Services"
+  },
+  {
+   "code": "50201040",
+   "name": "Publishing",
+   "industry": "Media",
+   "industry_code": "502010",
+   "group": "Media & Entertainment",
+   "sector": "Communication Services"
+  },
+  {
+   "code": "50202010",
+   "name": "Movies & Entertainment",
+   "industry": "Entertainment",
+   "industry_code": "502020",
+   "group": "Media & Entertainment",
+   "sector": "Communication Services"
+  },
+  {
+   "code": "50202020",
+   "name": "Interactive Home Entertainment",
+   "industry": "Entertainment",
+   "industry_code": "502020",
+   "group": "Media & Entertainment",
+   "sector": "Communication Services"
+  },
+  {
+   "code": "50203010",
+   "name": "Interactive Media & Services",
+   "industry": "Interactive Media & Services",
+   "industry_code": "502030",
+   "group": "Media & Entertainment",
+   "sector": "Communication Services"
+  },
+  {
+   "code": "55101010",
+   "name": "Electric Utilities",
+   "industry": "Electric Utilities",
+   "industry_code": "551010",
+   "group": "Utilities",
+   "sector": "Utilities"
+  },
+  {
+   "code": "55102010",
+   "name": "Gas Utilities",
+   "industry": "Gas Utilities",
+   "industry_code": "551020",
+   "group": "Utilities",
+   "sector": "Utilities"
+  },
+  {
+   "code": "55103010",
+   "name": "Multi-Utilities",
+   "industry": "Multi-Utilities",
+   "industry_code": "551030",
+   "group": "Utilities",
+   "sector": "Utilities"
+  },
+  {
+   "code": "55104010",
+   "name": "Water Utilities",
+   "industry": "Water Utilities",
+   "industry_code": "551040",
+   "group": "Utilities",
+   "sector": "Utilities"
+  },
+  {
+   "code": "55105010",
+   "name": "Independent Power Producers & Energy Traders",
+   "industry": "Independent Power and Renewable Electricity Producers",
+   "industry_code": "551050",
+   "group": "Utilities",
+   "sector": "Utilities"
+  },
+  {
+   "code": "55105020",
+   "name": "Renewable Electricity",
+   "industry": "Independent Power and Renewable Electricity Producers",
+   "industry_code": "551050",
+   "group": "Utilities",
+   "sector": "Utilities"
+  },
+  {
+   "code": "60101010",
+   "name": "Diversified REITs",
+   "industry": "Diversified REITs",
+   "industry_code": "601010",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60102510",
+   "name": "Industrial REITs",
+   "industry": "Industrial REITs",
+   "industry_code": "601025",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60103010",
+   "name": "Hotel & Resort REITs",
+   "industry": "Hotel & Resort REITs",
+   "industry_code": "601030",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60104010",
+   "name": "Office REITs",
+   "industry": "Office REITs",
+   "industry_code": "601040",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60105010",
+   "name": "Health Care REITs",
+   "industry": "Health Care REITs",
+   "industry_code": "601050",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60106010",
+   "name": "Multi-Family Residential REITs",
+   "industry": "Residential REITs",
+   "industry_code": "601060",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60106020",
+   "name": "Single-Family Residential REITs",
+   "industry": "Residential REITs",
+   "industry_code": "601060",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60107010",
+   "name": "Retail REITs",
+   "industry": "Retail REITs",
+   "industry_code": "601070",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60108010",
+   "name": "Other Specialized REITs",
+   "industry": "Specialized REITs",
+   "industry_code": "601080",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60108020",
+   "name": "Self-Storage REITs",
+   "industry": "Specialized REITs",
+   "industry_code": "601080",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60108030",
+   "name": "Telecom Tower REITs",
+   "industry": "Specialized REITs",
+   "industry_code": "601080",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60108040",
+   "name": "Timber REITs",
+   "industry": "Specialized REITs",
+   "industry_code": "601080",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60108050",
+   "name": "Data Center REITs",
+   "industry": "Specialized REITs",
+   "industry_code": "601080",
+   "group": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60201010",
+   "name": "Diversified Real Estate Activities",
+   "industry": "Real Estate Management & Development",
+   "industry_code": "602010",
+   "group": "Real Estate Management & Development",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60201020",
+   "name": "Real Estate Operating Companies",
+   "industry": "Real Estate Management & Development",
+   "industry_code": "602010",
+   "group": "Real Estate Management & Development",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60201030",
+   "name": "Real Estate Development",
+   "industry": "Real Estate Management & Development",
+   "industry_code": "602010",
+   "group": "Real Estate Management & Development",
+   "sector": "Real Estate"
+  },
+  {
+   "code": "60201040",
+   "name": "Real Estate Services",
+   "industry": "Real Estate Management & Development",
+   "industry_code": "602010",
+   "group": "Real Estate Management & Development",
+   "sector": "Real Estate"
+  }
+ ],
+ "pre2023": [
+  {
+   "name": "Oil & Gas Drilling",
+   "industry": "Energy Equipment & Services",
+   "sector": "Energy",
+   "code_2023": "10101010"
+  },
+  {
+   "name": "Oil & Gas Equipment & Services",
+   "industry": "Energy Equipment & Services",
+   "sector": "Energy",
+   "code_2023": "10101020"
+  },
+  {
+   "name": "Integrated Oil & Gas",
+   "industry": "Oil, Gas & Consumable Fuels",
+   "sector": "Energy",
+   "code_2023": "10102010"
+  },
+  {
+   "name": "Oil & Gas Exploration & Production",
+   "industry": "Oil, Gas & Consumable Fuels",
+   "sector": "Energy",
+   "code_2023": "10102020"
+  },
+  {
+   "name": "Oil & Gas Refining & Marketing",
+   "industry": "Oil, Gas & Consumable Fuels",
+   "sector": "Energy",
+   "code_2023": "10102030"
+  },
+  {
+   "name": "Oil & Gas Storage & Transportation",
+   "industry": "Oil, Gas & Consumable Fuels",
+   "sector": "Energy",
+   "code_2023": "10102040"
+  },
+  {
+   "name": "Coal & Consumable Fuels",
+   "industry": "Oil, Gas & Consumable Fuels",
+   "sector": "Energy",
+   "code_2023": "10102050"
+  },
+  {
+   "name": "Commodity Chemicals",
+   "industry": "Chemicals",
+   "sector": "Materials",
+   "code_2023": "15101010"
+  },
+  {
+   "name": "Diversified Chemicals",
+   "industry": "Chemicals",
+   "sector": "Materials",
+   "code_2023": "15101020"
+  },
+  {
+   "name": "Fertilizers & Agricultural Chemicals",
+   "industry": "Chemicals",
+   "sector": "Materials",
+   "code_2023": "15101030"
+  },
+  {
+   "name": "Industrial Gases",
+   "industry": "Chemicals",
+   "sector": "Materials",
+   "code_2023": "15101040"
+  },
+  {
+   "name": "Specialty Chemicals",
+   "industry": "Chemicals",
+   "sector": "Materials",
+   "code_2023": "15101050"
+  },
+  {
+   "name": "Construction Materials",
+   "industry": "Construction Materials",
+   "sector": "Materials",
+   "code_2023": "15102010"
+  },
+  {
+   "name": "Metal & Glass Containers",
+   "industry": "Containers & Packaging",
+   "sector": "Materials",
+   "code_2023": "15103010"
+  },
+  {
+   "name": "Paper Packaging",
+   "industry": "Containers & Packaging",
+   "sector": "Materials",
+   "code_2023": "15103020"
+  },
+  {
+   "name": "Aluminum",
+   "industry": "Metals & Mining",
+   "sector": "Materials",
+   "code_2023": "15104010"
+  },
+  {
+   "name": "Diversified Metals & Mining",
+   "industry": "Metals & Mining",
+   "sector": "Materials",
+   "code_2023": "15104020"
+  },
+  {
+   "name": "Copper",
+   "industry": "Metals & Mining",
+   "sector": "Materials",
+   "code_2023": "15104025"
+  },
+  {
+   "name": "Gold",
+   "industry": "Metals & Mining",
+   "sector": "Materials",
+   "code_2023": "15104030"
+  },
+  {
+   "name": "Precious Metals & Minerals",
+   "industry": "Metals & Mining",
+   "sector": "Materials",
+   "code_2023": "15104040"
+  },
+  {
+   "name": "Silver",
+   "industry": "Metals & Mining",
+   "sector": "Materials",
+   "code_2023": "15104045"
+  },
+  {
+   "name": "Steel",
+   "industry": "Metals & Mining",
+   "sector": "Materials",
+   "code_2023": "15104050"
+  },
+  {
+   "name": "Forest Products",
+   "industry": "Paper & Forest Products",
+   "sector": "Materials",
+   "code_2023": "15105010"
+  },
+  {
+   "name": "Paper Products",
+   "industry": "Paper & Forest Products",
+   "sector": "Materials",
+   "code_2023": "15105020"
+  },
+  {
+   "name": "Aerospace & Defense",
+   "industry": "Aerospace & Defense",
+   "sector": "Industrials",
+   "code_2023": "20101010"
+  },
+  {
+   "name": "Building Products",
+   "industry": "Building Products",
+   "sector": "Industrials",
+   "code_2023": "20102010"
+  },
+  {
+   "name": "Construction & Engineering",
+   "industry": "Construction & Engineering",
+   "sector": "Industrials",
+   "code_2023": "20103010"
+  },
+  {
+   "name": "Electrical Components & Equipment",
+   "industry": "Electrical Equipment",
+   "sector": "Industrials",
+   "code_2023": "20104010"
+  },
+  {
+   "name": "Heavy Electrical Equipment",
+   "industry": "Electrical Equipment",
+   "sector": "Industrials",
+   "code_2023": "20104020"
+  },
+  {
+   "name": "Industrial Conglomerates",
+   "industry": "Industrial Conglomerates",
+   "sector": "Industrials",
+   "code_2023": "20105010"
+  },
+  {
+   "name": "Construction Machinery & Heavy Trucks",
+   "industry": "Machinery",
+   "sector": "Industrials",
+   "code_2023": "20106010"
+  },
+  {
+   "name": "Agricultural & Farm Machinery",
+   "industry": "Machinery",
+   "sector": "Industrials",
+   "code_2023": "20106015"
+  },
+  {
+   "name": "Industrial Machinery",
+   "industry": "Machinery",
+   "sector": "Industrials",
+   "code_2023": "20106020"
+  },
+  {
+   "name": "Trading Companies & Distributors",
+   "industry": "Trading Companies & Distributors",
+   "sector": "Industrials",
+   "code_2023": "20107010"
+  },
+  {
+   "name": "Commercial Printing",
+   "industry": "Commercial Services & Supplies",
+   "sector": "Industrials",
+   "code_2023": "20201010"
+  },
+  {
+   "name": "Environmental & Facilities Services",
+   "industry": "Commercial Services & Supplies",
+   "sector": "Industrials",
+   "code_2023": "20201050"
+  },
+  {
+   "name": "Office Services & Supplies",
+   "industry": "Commercial Services & Supplies",
+   "sector": "Industrials",
+   "code_2023": "20201060"
+  },
+  {
+   "name": "Diversified Support Services",
+   "industry": "Commercial Services & Supplies",
+   "sector": "Industrials",
+   "code_2023": "20201070"
+  },
+  {
+   "name": "Security & Alarm Services",
+   "industry": "Commercial Services & Supplies",
+   "sector": "Industrials",
+   "code_2023": "20201080"
+  },
+  {
+   "name": "Human Resource & Employment Services",
+   "industry": "Professional Services",
+   "sector": "Industrials",
+   "code_2023": "20202010"
+  },
+  {
+   "name": "Research & Consulting Services",
+   "industry": "Professional Services",
+   "sector": "Industrials",
+   "code_2023": "20202020"
+  },
+  {
+   "name": "Data Processing & Outsourced Services",
+   "industry": "Professional Services",
+   "sector": "Industrials",
+   "code_2023": "20202030"
+  },
+  {
+   "name": "Air Freight & Logistics",
+   "industry": "Air Freight & Logistics",
+   "sector": "Industrials",
+   "code_2023": "20301010"
+  },
+  {
+   "name": "Airlines",
+   "industry": "Airlines",
+   "sector": "Industrials",
+   "code_2023": "20302010"
+  },
+  {
+   "name": "Marine",
+   "industry": "Marine",
+   "sector": "Industrials",
+   "code_2023": "20303010"
+  },
+  {
+   "name": "Railroads",
+   "industry": "Road & Rail",
+   "sector": "Industrials",
+   "code_2023": "20304010"
+  },
+  {
+   "name": "Airport Services",
+   "industry": "Transportation Infrastructure",
+   "sector": "Industrials",
+   "code_2023": "20305010"
+  },
+  {
+   "name": "Highways & Railtracks",
+   "industry": "Transportation Infrastructure",
+   "sector": "Industrials",
+   "code_2023": "20305020"
+  },
+  {
+   "name": "Marine Ports & Services",
+   "industry": "Transportation Infrastructure",
+   "sector": "Industrials",
+   "code_2023": "20305030"
+  },
+  {
+   "name": "Auto Parts & Equipment",
+   "industry": "Auto Components",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25101010"
+  },
+  {
+   "name": "Tires & Rubber",
+   "industry": "Auto Components",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25101020"
+  },
+  {
+   "name": "Automobile Manufacturers",
+   "industry": "Automobiles",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25102010"
+  },
+  {
+   "name": "Motorcycle Manufacturers",
+   "industry": "Automobiles",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25102020"
+  },
+  {
+   "name": "Consumer Electronics",
+   "industry": "Household Durables",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25201010"
+  },
+  {
+   "name": "Home Furnishings",
+   "industry": "Household Durables",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25201020"
+  },
+  {
+   "name": "Homebuilding",
+   "industry": "Household Durables",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25201030"
+  },
+  {
+   "name": "Household Appliances",
+   "industry": "Household Durables",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25201040"
+  },
+  {
+   "name": "Housewares & Specialties",
+   "industry": "Household Durables",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25201050"
+  },
+  {
+   "name": "Leisure Products",
+   "industry": "Leisure Products",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25202010"
+  },
+  {
+   "name": "Apparel, Accessories & Luxury Goods",
+   "industry": "Textiles, Apparel & Luxury Goods",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25203010"
+  },
+  {
+   "name": "Footwear",
+   "industry": "Textiles, Apparel & Luxury Goods",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25203020"
+  },
+  {
+   "name": "Textiles",
+   "industry": "Textiles, Apparel & Luxury Goods",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25203030"
+  },
+  {
+   "name": "Casinos & Gaming",
+   "industry": "Hotels, Restaurants & Leisure",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25301010"
+  },
+  {
+   "name": "Hotels, Resorts & Cruise Lines",
+   "industry": "Hotels, Restaurants & Leisure",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25301020"
+  },
+  {
+   "name": "Leisure Facilities",
+   "industry": "Hotels, Restaurants & Leisure",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25301030"
+  },
+  {
+   "name": "Restaurants",
+   "industry": "Hotels, Restaurants & Leisure",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25301040"
+  },
+  {
+   "name": "Education Services",
+   "industry": "Diversified Consumer Services",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25302010"
+  },
+  {
+   "name": "Specialized Consumer Services",
+   "industry": "Diversified Consumer Services",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25302020"
+  },
+  {
+   "name": "Distributors",
+   "industry": "Distributors",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25501010"
+  },
+  {
+   "name": "Apparel Retail",
+   "industry": "Specialty Retail",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25504010"
+  },
+  {
+   "name": "Computer & Electronics Retail",
+   "industry": "Specialty Retail",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25504020"
+  },
+  {
+   "name": "Home Improvement Retail",
+   "industry": "Specialty Retail",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25504030"
+  },
+  {
+   "name": "Specialty Stores",
+   "industry": "Specialty Retail",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25504040"
+  },
+  {
+   "name": "Automotive Retail",
+   "industry": "Specialty Retail",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25504050"
+  },
+  {
+   "name": "Homefurnishing Retail",
+   "industry": "Specialty Retail",
+   "sector": "Consumer Discretionary",
+   "code_2023": "25504060"
+  },
+  {
+   "name": "Drug Retail",
+   "industry": "Food & Staples Retailing",
+   "sector": "Consumer Staples",
+   "code_2023": "30101010"
+  },
+  {
+   "name": "Food Distributors",
+   "industry": "Food & Staples Retailing",
+   "sector": "Consumer Staples",
+   "code_2023": "30101020"
+  },
+  {
+   "name": "Food Retail",
+   "industry": "Food & Staples Retailing",
+   "sector": "Consumer Staples",
+   "code_2023": "30101030"
+  },
+  {
+   "name": "Hypermarkets & Super Centers",
+   "industry": "Food & Staples Retailing",
+   "sector": "Consumer Staples",
+   "code_2023": "30101040"
+  },
+  {
+   "name": "Brewers",
+   "industry": "Beverages",
+   "sector": "Consumer Staples",
+   "code_2023": "30201010"
+  },
+  {
+   "name": "Distillers & Vintners",
+   "industry": "Beverages",
+   "sector": "Consumer Staples",
+   "code_2023": "30201020"
+  },
+  {
+   "name": "Soft Drinks",
+   "industry": "Beverages",
+   "sector": "Consumer Staples",
+   "code_2023": "30201030"
+  },
+  {
+   "name": "Agricultural Products",
+   "industry": "Food Products",
+   "sector": "Consumer Staples",
+   "code_2023": "30202010"
+  },
+  {
+   "name": "Packaged Foods & Meats",
+   "industry": "Food Products",
+   "sector": "Consumer Staples",
+   "code_2023": "30202030"
+  },
+  {
+   "name": "Tobacco",
+   "industry": "Tobacco",
+   "sector": "Consumer Staples",
+   "code_2023": "30203010"
+  },
+  {
+   "name": "Household Products",
+   "industry": "Household Products",
+   "sector": "Consumer Staples",
+   "code_2023": "30301010"
+  },
+  {
+   "name": "Personal Products",
+   "industry": "Personal Products",
+   "sector": "Consumer Staples",
+   "code_2023": "30302010"
+  },
+  {
+   "name": "Health Care Equipment",
+   "industry": "Health Care Equipment & Supplies",
+   "sector": "Health Care",
+   "code_2023": "35101010"
+  },
+  {
+   "name": "Health Care Supplies",
+   "industry": "Health Care Equipment & Supplies",
+   "sector": "Health Care",
+   "code_2023": "35101020"
+  },
+  {
+   "name": "Health Care Distributors",
+   "industry": "Health Care Providers & Services",
+   "sector": "Health Care",
+   "code_2023": "35102010"
+  },
+  {
+   "name": "Health Care Services",
+   "industry": "Health Care Providers & Services",
+   "sector": "Health Care",
+   "code_2023": "35102015"
+  },
+  {
+   "name": "Health Care Facilities",
+   "industry": "Health Care Providers & Services",
+   "sector": "Health Care",
+   "code_2023": "35102020"
+  },
+  {
+   "name": "Managed Health Care",
+   "industry": "Health Care Providers & Services",
+   "sector": "Health Care",
+   "code_2023": "35102030"
+  },
+  {
+   "name": "Health Care Technology",
+   "industry": "Health Care Technology",
+   "sector": "Health Care",
+   "code_2023": "35103010"
+  },
+  {
+   "name": "Biotechnology",
+   "industry": "Biotechnology",
+   "sector": "Health Care",
+   "code_2023": "35201010"
+  },
+  {
+   "name": "Pharmaceuticals",
+   "industry": "Pharmaceuticals",
+   "sector": "Health Care",
+   "code_2023": "35202010"
+  },
+  {
+   "name": "Life Sciences Tools & Services",
+   "industry": "Life Sciences Tools & Services",
+   "sector": "Health Care",
+   "code_2023": "35203010"
+  },
+  {
+   "name": "Diversified Banks",
+   "industry": "Banks",
+   "sector": "Financials",
+   "code_2023": "40101010"
+  },
+  {
+   "name": "Regional Banks",
+   "industry": "Banks",
+   "sector": "Financials",
+   "code_2023": "40101015"
+  },
+  {
+   "name": "Other Diversified Financial Services",
+   "industry": "Diversified Financial Services",
+   "sector": "Financials",
+   "code_2023": "40201020"
+  },
+  {
+   "name": "Multi-Sector Holdings",
+   "industry": "Diversified Financial Services",
+   "sector": "Financials",
+   "code_2023": "40201030"
+  },
+  {
+   "name": "Specialized Finance",
+   "industry": "Diversified Financial Services",
+   "sector": "Financials",
+   "code_2023": "40201040"
+  },
+  {
+   "name": "Consumer Finance",
+   "industry": "Consumer Finance",
+   "sector": "Financials",
+   "code_2023": "40202010"
+  },
+  {
+   "name": "Asset Management & Custody Banks",
+   "industry": "Capital Markets",
+   "sector": "Financials",
+   "code_2023": "40203010"
+  },
+  {
+   "name": "Investment Banking & Brokerage",
+   "industry": "Capital Markets",
+   "sector": "Financials",
+   "code_2023": "40203020"
+  },
+  {
+   "name": "Diversified Capital Markets",
+   "industry": "Capital Markets",
+   "sector": "Financials",
+   "code_2023": "40203030"
+  },
+  {
+   "name": "Financial Exchanges & Data",
+   "industry": "Capital Markets",
+   "sector": "Financials",
+   "code_2023": "40203040"
+  },
+  {
+   "name": "Mortgage REITs",
+   "industry": "Mortgage Real Estate Investment Trusts (REITs)",
+   "sector": "Financials",
+   "code_2023": "40204010"
+  },
+  {
+   "name": "Insurance Brokers",
+   "industry": "Insurance",
+   "sector": "Financials",
+   "code_2023": "40301010"
+  },
+  {
+   "name": "Life & Health Insurance",
+   "industry": "Insurance",
+   "sector": "Financials",
+   "code_2023": "40301020"
+  },
+  {
+   "name": "Multi-line Insurance",
+   "industry": "Insurance",
+   "sector": "Financials",
+   "code_2023": "40301030"
+  },
+  {
+   "name": "Property & Casualty Insurance",
+   "industry": "Insurance",
+   "sector": "Financials",
+   "code_2023": "40301040"
+  },
+  {
+   "name": "Reinsurance",
+   "industry": "Insurance",
+   "sector": "Financials",
+   "code_2023": "40301050"
+  },
+  {
+   "name": "IT Consulting & Other Services",
+   "industry": "IT Services",
+   "sector": "Information Technology",
+   "code_2023": "45102010"
+  },
+  {
+   "name": "Internet Services & Infrastructure",
+   "industry": "IT Services",
+   "sector": "Information Technology",
+   "code_2023": "45102030"
+  },
+  {
+   "name": "Application Software",
+   "industry": "Software",
+   "sector": "Information Technology",
+   "code_2023": "45103010"
+  },
+  {
+   "name": "Systems Software",
+   "industry": "Software",
+   "sector": "Information Technology",
+   "code_2023": "45103020"
+  },
+  {
+   "name": "Communications Equipment",
+   "industry": "Communications Equipment",
+   "sector": "Information Technology",
+   "code_2023": "45201020"
+  },
+  {
+   "name": "Technology Hardware, Storage & Peripherals",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "sector": "Information Technology",
+   "code_2023": "45202030"
+  },
+  {
+   "name": "Electronic Equipment & Instruments",
+   "industry": "Electronic Equipment, Instruments & Components",
+   "sector": "Information Technology",
+   "code_2023": "45203010"
+  },
+  {
+   "name": "Electronic Components",
+   "industry": "Electronic Equipment, Instruments & Components",
+   "sector": "Information Technology",
+   "code_2023": "45203015"
+  },
+  {
+   "name": "Electronic Manufacturing Services",
+   "industry": "Electronic Equipment, Instruments & Components",
+   "sector": "Information Technology",
+   "code_2023": "45203020"
+  },
+  {
+   "name": "Technology Distributors",
+   "industry": "Electronic Equipment, Instruments & Components",
+   "sector": "Information Technology",
+   "code_2023": "45203030"
+  },
+  {
+   "name": "Semiconductor Equipment",
+   "industry": "Semiconductors & Semiconductor Equipment",
+   "sector": "Information Technology",
+   "code_2023": "45301010"
+  },
+  {
+   "name": "Semiconductors",
+   "industry": "Semiconductors & Semiconductor Equipment",
+   "sector": "Information Technology",
+   "code_2023": "45301020"
+  },
+  {
+   "name": "Alternative Carriers",
+   "industry": "Diversified Telecommunication Services",
+   "sector": "Communication Services",
+   "code_2023": "50101010"
+  },
+  {
+   "name": "Integrated Telecommunication Services",
+   "industry": "Diversified Telecommunication Services",
+   "sector": "Communication Services",
+   "code_2023": "50101020"
+  },
+  {
+   "name": "Wireless Telecommunication Services",
+   "industry": "Wireless Telecommunication Services",
+   "sector": "Communication Services",
+   "code_2023": "50102010"
+  },
+  {
+   "name": "Advertising",
+   "industry": "Media",
+   "sector": "Communication Services",
+   "code_2023": "50201010"
+  },
+  {
+   "name": "Broadcasting",
+   "industry": "Media",
+   "sector": "Communication Services",
+   "code_2023": "50201020"
+  },
+  {
+   "name": "Cable & Satellite",
+   "industry": "Media",
+   "sector": "Communication Services",
+   "code_2023": "50201030"
+  },
+  {
+   "name": "Publishing",
+   "industry": "Media",
+   "sector": "Communication Services",
+   "code_2023": "50201040"
+  },
+  {
+   "name": "Movies & Entertainment",
+   "industry": "Entertainment",
+   "sector": "Communication Services",
+   "code_2023": "50202010"
+  },
+  {
+   "name": "Interactive Home Entertainment",
+   "industry": "Entertainment",
+   "sector": "Communication Services",
+   "code_2023": "50202020"
+  },
+  {
+   "name": "Interactive Media & Services",
+   "industry": "Interactive Media & Services",
+   "sector": "Communication Services",
+   "code_2023": "50203010"
+  },
+  {
+   "name": "Electric Utilities",
+   "industry": "Electric Utilities",
+   "sector": "Utilities",
+   "code_2023": "55101010"
+  },
+  {
+   "name": "Gas Utilities",
+   "industry": "Gas Utilities",
+   "sector": "Utilities",
+   "code_2023": "55102010"
+  },
+  {
+   "name": "Multi-Utilities",
+   "industry": "Multi-Utilities",
+   "sector": "Utilities",
+   "code_2023": "55103010"
+  },
+  {
+   "name": "Water Utilities",
+   "industry": "Water Utilities",
+   "sector": "Utilities",
+   "code_2023": "55104010"
+  },
+  {
+   "name": "Independent Power Producers & Energy Traders",
+   "industry": "Independent Power and Renewable Electricity Producers",
+   "sector": "Utilities",
+   "code_2023": "55105010"
+  },
+  {
+   "name": "Renewable Electricity",
+   "industry": "Independent Power and Renewable Electricity Producers",
+   "sector": "Utilities",
+   "code_2023": "55105020"
+  },
+  {
+   "name": "Diversified REITs",
+   "industry": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate",
+   "code_2023": "60101010"
+  },
+  {
+   "name": "Industrial REITs",
+   "industry": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate",
+   "code_2023": "60102510"
+  },
+  {
+   "name": "Hotel & Resort REITs",
+   "industry": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate",
+   "code_2023": "60103010"
+  },
+  {
+   "name": "Office REITs",
+   "industry": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate",
+   "code_2023": "60104010"
+  },
+  {
+   "name": "Health Care REITs",
+   "industry": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate",
+   "code_2023": "60105010"
+  },
+  {
+   "name": "Retail REITs",
+   "industry": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate",
+   "code_2023": "60107010"
+  },
+  {
+   "name": "Specialized REITs",
+   "industry": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate",
+   "code_2023": "60108010"
+  },
+  {
+   "name": "Diversified Real Estate Activities",
+   "industry": "Real Estate Management & Development",
+   "sector": "Real Estate",
+   "code_2023": "60201010"
+  },
+  {
+   "name": "Real Estate Operating Companies",
+   "industry": "Real Estate Management & Development",
+   "sector": "Real Estate",
+   "code_2023": "60201020"
+  },
+  {
+   "name": "Real Estate Development",
+   "industry": "Real Estate Management & Development",
+   "sector": "Real Estate",
+   "code_2023": "60201030"
+  },
+  {
+   "name": "Real Estate Services",
+   "industry": "Real Estate Management & Development",
+   "sector": "Real Estate",
+   "code_2023": "60201040"
+  },
+  {
+   "name": "Trucking",
+   "industry": "Road & Rail",
+   "sector": "Industrials",
+   "code_2023": null,
+   "code_pre2023": "20304020"
+  },
+  {
+   "name": "Internet & Direct Marketing Retail",
+   "industry": "Internet & Direct Marketing Retail",
+   "sector": "Consumer Discretionary",
+   "code_2023": null,
+   "code_pre2023": "25502020"
+  },
+  {
+   "name": "Department Stores",
+   "industry": "Multiline Retail",
+   "sector": "Consumer Discretionary",
+   "code_2023": null,
+   "code_pre2023": "25503010"
+  },
+  {
+   "name": "General Merchandise Stores",
+   "industry": "Multiline Retail",
+   "sector": "Consumer Discretionary",
+   "code_2023": null,
+   "code_pre2023": "25503020"
+  },
+  {
+   "name": "Thrifts & Mortgage Finance",
+   "industry": "Thrifts & Mortgage Finance",
+   "sector": "Financials",
+   "code_2023": null,
+   "code_pre2023": "40102010"
+  },
+  {
+   "name": "Data Processing & Outsourced Services",
+   "industry": "IT Services",
+   "sector": "Information Technology",
+   "code_2023": null,
+   "code_pre2023": "45102020"
+  },
+  {
+   "name": "Residential REITs",
+   "industry": "Equity Real Estate Investment Trusts (REITs)",
+   "sector": "Real Estate",
+   "code_2023": null,
+   "code_pre2023": "60101060"
+  }
+ ],
+ "counts": {
+  "v2023": 163,
+  "pre2023": 159,
+  "pre2023_distinct_names": 158
+ }
+}
