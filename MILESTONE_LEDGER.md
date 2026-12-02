@@ -116317,3 +116317,55 @@ LEFTOVERS: the probe reads one name, SPY.US; a feed live for some names only rea
 LEFTOVERS: E2-3 waits on a realtime record and a registry intraday dimension, a new number in a decision path — `RULING CL-797`
 
 FILES. `adaptive_apex/connectors/ibkr_entitlement.py` (new), `adaptive_apex/alerts/rules.py`, `scripts/capture_venue_telemetry.py`, `tests/test_cl286_entitlement_probe.py` (new), `research/R-CL286-entitlement-reader.md` (new), `adaptive_apex/governance/fold_notes/F85-US-REALTIME-ENTITLEMENT.json` (new), and this addendum.
+
+## Addendum 1522 — F14 / CL-984, CL-979 and CL-856 BUILT PROVISIONAL, each live act HELD behind its own flag for Hussain: a non-US equity's daily file means `adjusted_close` once declared (c1), an FX decision price records the time it is FROM (o1r), and one owner declares when each aux series is knowable (R-c); and the CL-351 census red in `fx_candle` fixed (session A9, worktree wt-A9, 2026-12-02)
+
+**Handed.** F14-VENDOR-FETCH-AND-TIME (CL-856, CL-979, CL-984), batch B-2026-12-02b (Hussain, 2026-12-02: *"all 14 with the four research ones built provisionally"*). Built under the standing rule that neither a ruling nor evidence parks a build. **Only the live acts wait**: each is held by one constant, and a test pins the hold and is retired in the act that flips it.
+
+**CL-984, R-CL984-1 (c1) with (r1), at cd1243ef.**
+- **The gap (R3).** One daily cache file served two price fields, last writer wins. (b), at 9270eb7c, protected a caller that names its field. A no-field reader of a non-US equity still read `close`, while creation judged `adjusted_close`.
+- **Built.** `market_data.NON_US_ADJUSTED_DEFAULT` (held False), `_declared_adjusted`, `default_field` (a non-US equity resolves `adjusted_close` once declared; FX, crypto and the other non-equity suffixes are unchanged) and `field_of`, the one resolution `get_daily` uses.
+- Under the declaration, a no-field reader is protected like a named one.
+- (r1): `scripts/t1_paper_run.py` puts `field` and `field_from` on each daily leg's record, the dated seam. Past rows are never rewritten.
+- **Proof.** `tests/test_cl984_c1_adjusted_default.py`: on HEAD 8 collected, 4 failed (the plants), 4 passed. The (r1) pair failed with the runner change reverted. After the build, 10 collected, 10 passed.
+- Note: `research/R-CL984-daily-field-alternation.md` section 17.
+
+**CL-979, R-CL979-1 (o1r), at 5c8f0f85.**
+- **The gap.** T2 filed every FX decision price at the 17:00 New York close. The vendor's clock is per symbol, and on OFFSET pairs the value is the 00:00 UTC price, about 22 hours earlier.
+- **Built.** `series_clock.price_from_utc` reads the symbol's own clock for the period covering the date:
+  - OFFSET lag -1 gives 00:00 UTC of D;
+  - ALIGNED lag 0 gives the ruled close;
+  - anything else gives UNMEASURED and never a guess.
+- `t2_live_run.DECISION_PRICE_TIME` (held False) adds `price_from` and `price_clock` to the SUBMIT_INTENT. `bar_close`, which serves admission and the order identity, is unchanged.
+- `execution_delay._bar_start` measures from `price_from` where it is present. An unmeasured clock counts decision-to-fill only.
+- **Measured, live cache, read-only.** CHFZAR and CHFSGD read OFFSET at 2026-11-20 and 2026-09-15. EURUSD and GBPUSD read ALIGNED.
+- **Proof.** `tests/test_cl979_price_from.py`: on HEAD 14 collected, 13 failed, 1 passed. After the build, 14 passed. With the T2 neighbours, 79 passed.
+- Note: `research/R-CL979-fx-decision-stamp.md` section 8.
+
+**CL-856, R-CL856-1 (R-c), at b9bfd4a0.**
+- **The gap.** An aux row carries its reference date only. `aux_trend` read a hash-rate date the store did not yet hold on 39 of 45 live sightings (note section 5).
+- **Built.** `adaptive_apex/series/aux_availability.py` is the one owner. Its kinds are SAME_CLOCK, PRIOR_CLOSE, PUBLISHED and UNDECLARED.
+- K is the larger of the p90 95% upper bounds over all sightings and over the near-midnight subset, using `execution_delay.quantile_upper_bound` with `publication_lag.min_observations` as the floor. Below the floor it is UNMEASURED and takes the maximum, never zero.
+- Sightings come from the vintage rows and the loop log, less the frozen artifact's 2026-08-24, which is the pre-registration's own exclusion.
+- `run_specifications.AUX_AVAILABILITY` (held False) routes `r_aux_trend` through the owner.
+- R-b is LIVE because it decides nothing: `aux_feeds.newest_by_column` puts `newest_by_series` on every vintage row.
+- **Measured, live, read-only.** There are 60 hash-rate sightings since 2026-10-19. K is 63 with the frozen-artifact sightings and K = 7 MEASURED without them (48 sightings, 32 near midnight), against run 1's K = 8 on 45.
+- **Proof.** `tests/test_cl856_aux_availability.py`: 11 collected, 11 passed. Before wiring, its 3 plants were RED. `tests/test_aux_feeds.py` is green.
+- **Stated, not cured.** The note reads NOT READY on `tools/ask_readiness.py` (R1: re-fetch row S3 PARTIAL). Run 1's registered rule read "NO ASK", because B2, O0's premise bar, failed while R's own B1 held. Run 2 (section 6, about 2026-12-31) still governs adoption.
+- Note: section 7.
+
+**fx_candle, at 52aa521f.** `fx_candle.read_sidecar` read the sidecar with a plain `read_text`. That is the CL-351 census finding (`tests/test_cl351_cache_pair_journal.py::test_no_standing_loop_reads_the_cache_with_a_plain_open`), RED at HEAD in this hand's first focused run. It now reads through `durable_replace.read_shared_text`: census and candle age 30 collected, 30 passed; `tests/test_fx_candle.py` 18 passed. The fault draft amos-assistant held for this line (from 2026-12-01) is answered by this fix.
+
+**Suite.**
+- Focused (CL-984 + CL-979 paths): 1423 collected, 1422 passed, 1 failed. The one failure was the fx_candle census red above, since fixed. Live lane 7 collected, 7 passed.
+- Focused (CL-856 paths): 883 collected, 881 passed, 2 failed.
+  - `tests/test_cl544_nul_tail_readers.py` was mine. The owner's vintage read was not through `jsonl_rows.lines`. It is fixed before the commit, and the census plus the CL-856 tests are 25 collected, 25 passed.
+  - `tests/test_cl699_hermetic_aux.py::test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only` names two PEER gates landed today, neither touched here: `scripts/mc_cl588_1_j1_domain.py` (A2, d481319c) and `scripts/mc_cl801_paper_rate.py` (A3, 244c0f4a). It is routed to amos-assistant.
+- Live lane: 2 collected, 2 passed.
+
+RULINGS: none yet. R-CL984-1 (c1, r1, r2), R-CL979-1 (o1r, and its second question with no recommendation) and R-CL856-1 (R-c, run 2 pending) stay with Hussain. Each build here is PROVISIONAL under its ask. Each live act waits on his answer, and a test pins each hold: `NON_US_ADJUSTED_DEFAULT`, `DECISION_PRICE_TIME`, `AUX_AVAILABILITY`.
+LEFTOVERS: RULING CL-984 — `RULING CL-984`
+LEFTOVERS: RULING CL-979 — `RULING CL-979`
+LEFTOVERS: RULING CL-856 — `RULING CL-856`
+LEFTOVERS: the field-mismatch check between a judged row and its forward leg is not built (with c1 on both resolve adjusted_close by construction) — `LIMIT — named in R-CL984 section 17, not built`
+FILES. `adaptive_apex/data_vendors/market_data.py`, `scripts/t1_paper_run.py`, `tests/test_cl984_c1_adjusted_default.py` (new), `research/R-CL984-daily-field-alternation.md` (section 17); `adaptive_apex/series/series_clock.py`, `scripts/t2_live_run.py`, `adaptive_apex/runtime/execution_delay.py`, `tests/test_cl979_price_from.py` (new), `research/R-CL979-fx-decision-stamp.md` (section 8); `adaptive_apex/series/aux_availability.py` (new), `scripts/run_specifications.py`, `adaptive_apex/data_vendors/aux_feeds.py`, `tests/test_cl856_aux_availability.py` (new), `research/R-CL856-aux-availability-four-steps.md` (section 7); `adaptive_apex/series/fx_candle.py`; `MILESTONE_LEDGER.md` (this addendum).
