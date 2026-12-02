@@ -115040,3 +115040,21 @@ FILES. Build 28553616:
 - `tools/verify_claims.py` (new);
 - `tests/test_cl616_verifier_obligation.py` (new);
 - `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1496 — F244 / CL-915 RE-HANDED after its stale close was cancelled: nothing rebuilt, A15's build of addendum 1436 re-verified at HEAD, the residual fault it drafted re-measured and still standing, and the cluster re-submitted for close (session A4, worktree wt-A4, 2026-12-02)
+
+**The hand.** F244-PYTEST-SHARED-BASETEMP#3, row CL-915, dispatched to A4 on 2026-12-01 from batch B-2026-12-01 (Hussain, 2026-12-01: "12 ready clusters are approved and tell me which sessions need a clear from me"), at A4's F232 close submit. Why it came back: A15's close F244-20261129T192606Z-361 was cancelled by amos-assistant at 2026-11-30T15:14:14Z, *"stale: rows reopened after submit; cancel approved by Hussain 2026-11-30 (batch B-2026-11-30, \"approved\")"* (the close queue's `canceled` event for that id). The build is A15's: 105c169e, addendum 1436; the record and fold note 24c338f7.
+
+**What was checked, and how (no code changed).**
+- The row: vault `05-build/open-items.md`, CL-915's Status cell reads *"FIXED 2026-11-29 (A15, F244, build 105c169e, ledger addendum 1436)"* at the vault HEAD. The fold note `adaptive_apex/governance/fold_notes/F244-PYTEST-SHARED-BASETEMP.json` carries `"915": "DONE"` under addendum 1436.
+- The code since the build: `git log 105c169e..HEAD` over the build's files (`adaptive_apex/governance/scratch.py`, `conftest.py`, `tests/test_cl915_pytest_temproot.py`) and the row's named locus `tools/suite_time.py` names no commit. The build stands as landed.
+- The tests: `tests/test_cl915_pytest_temproot.py` 5 collected, 5 passed at 2e1a149d.
+- `tools/handoff_check.py F244-PYTEST-SHARED-BASETEMP --no-tests` at 2fe5ae9b before this addendum: R (every row folded) ok, B (board DONE) ok; A, L and H owed, which this addendum and the hand-off supply; T is the close's.
+
+**The residual, re-measured (R4 step 5, the store that records what happened: the temp folder itself).** Addendum 1436 drafted the entries' unidentified privileged maker as its own fault at `research/cl915_residual_fault_draft.json` and sent it to amos-assistant; no register row carries it (the vault register searched for `pytest-of-info`: CL-915 only). Measured 2026-12-02 ~10:58Z: `%TEMP%/pytest-of-info` still holds `pytest-12625`, `pytest-12626`, `pytest-12627` (2026-11-29 04:26-04:27) and `pytest-12671`, `pytest-12672` (2026-11-30); `os.readlink` on `pytest-current` raised `[WinError 5] Access is denied`; a bare `py -3.14 -m pytest test_bare.py` in a scratch folder outside the repo printed `1 passed`, then `PermissionError: [WinError 5] Access is denied: '...\pytest-of-info\pytest-current'` from `left_dir.unlink()`, exit 0. So the residual stands. The door refused it twice today with nothing written: OWNER_UNNAMED (a new cluster needs an owner), then OWNER_BUSY for amos-assistant (*"ONE HAND PER SESSION (CL-692 / R-CL667-1, CL-730): amos-assistant still holds F35-SITTING-RULING-ROUTE#11"*). A4 is busy the same way until this close is submitted, so it is logged through the door right after the submit, as new cluster F267-PRIVILEGED-TEMP-ENTRY, and its id goes in the hand-off report.
+
+RULINGS: none yet; none taken and none asked.
+
+LEFTOVERS: the privileged maker of the unremovable pytest-of-info entries is not identified, and a run that does not load the conftest still meets them — `LIMIT — logged through the door after this close's submit as new cluster F267-PRIVILEGED-TEMP-ENTRY, its id in the hand-off report`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
