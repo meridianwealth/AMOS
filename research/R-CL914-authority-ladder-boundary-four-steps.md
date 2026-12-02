@@ -514,3 +514,56 @@ suite on the record is eligible then: every one carries two or more false alarms
 - *Not a break, checked:* the authority gate, the freeze board and storm mode read the ladder after
   the step and are unchanged. With every suite at least 740 runs from eligibility and two barred,
   tonight's effective outcomes are the same under (S7) as under (S0) on every night of the record.
+
+## 4. Step 3 — the recommendation, stated before any pre-registration (2026-12-02)
+
+**Recommended for R-CL914-1: (S7), with the four fixes its step-1-again breaks named.** A boundary for
+a nightly suite is two things, one per decision:
+
+1. **Every night is a boundary for leaving quarantine and for demotion.** The nightly steps every
+   drilled suite once, after `apply_to_ladder` and before `authority_gate.effective_outcomes`, and
+   never twice on one `run_on`. A QUARANTINED suite returns to AMBER_ONLY when its recall is 1.0 and
+   it has **28 clean runs since its last false alarm**, counted from the ledgers (the checker's own
+   run days on `harness_ledger.jsonl`, its false alarms by checker on `false_alarms.jsonl`), not from
+   the ladder's state. A RED_TRIGGER suite that is no longer eligible falls to AMBER_ONLY that night.
+2. **The first night of a new phase is the boundary for promotion.** AMBER_ONLY -> RED_TRIGGER is
+   looked at only when `phase_calendar.is_boundary(run_on, the suite's last stepped night)` is true.
+
+**`NOT_ELIGIBLE_FOR_RED` stays as it is.** Ruling (S7) does not by itself empty the bar on
+ARCHITECTURE and DOUBLE_LOOP. That is asked separately, as **R-CL914-2**, recommended "keep the bar":
+with their records carried, both are at least 740 runs from eligibility, so emptying it gains nothing
+for two years, and every one of DOUBLE_LOOP's REDs on record was a false alarm (A14 STEP 1.1).
+
+**Why, from steps 1 and 2.**
+
+- *It ends the state the literature and the estate both call a defect* (2.1: "forgotten ... eroding";
+  CL-270: "absorbing"), without making quarantine a one-night penalty as (S1) does (Break S1-1).
+- *It reads a signal the record actually has.* (S2) and (S4) read a repair the estate does not record
+  where a ladder can see it, or records falsely (Breaks S2-1, S2-2, S4-1). A clean window reads the
+  ledgers the ladder already trusts.
+- *It reuses a ruled shape and a ruled module:* CL-270's clean-window exit (addendum 728) and the
+  phase calendar. It adds no module (the step lives in `authority.py`, beside `step_at_boundary`).
+- *It looks at the promotion gate on a pre-set schedule* (2.2, the A sources) instead of 365 times a
+  year, without re-opening H12's working ((S6), Break S6-1).
+- *It changes nothing a loop reads, on any night of the record* (Step 1 again, "not a break, checked"):
+  every suite is at least 740 runs from eligibility and two are barred. What changes tonight is that
+  four quarantines have an end, and R-7's *"until"* becomes a path that exists.
+
+**What it costs, stated.** A number in a decision path, W = 28, reused from another tier's ruled
+window: PROVISIONAL, and Gruber (2.1, the other way) says a clean window is weak evidence of repair.
+The H12 statistic's weakness for a NEW clean suite is reduced, not removed (Break S7-4). Two fields on
+`SuiteRecord` (`stepped_on`, and the derived clean count) and one call in the nightly.
+
+**Why not the others.** (S0) leaves R-7 false and four quarantines without end. (S1) empties H10.
+(S2), (S4) read a repair that is not recorded, or not a repair. (S3) alone ties demotion and exit to a
+quarter. (S5) is (S7)'s exit with nightly promotion, which 2.2 argues against. (S6) is an amendment of
+H12, not a boundary, and is (S0) for three years.
+
+**Not decided here, stated.** Whether H12's 60-run point-rate gate should become a bound valid under
+repeated looks (S6). It is a change to a settled design and would go by its own row; this note raises
+it as a finding (Break S7-4, 2.2), it does not log it as decided.
+
+**Criteria fixed now, before any prediction, with their pooling.** Each step-4 criterion is judged PER
+SEED (every seed must pass), and the dependence arms (independent, clustered) are judged SEPARATELY,
+never pooled: our record clusters (PRODUCTIVE, 16 in one night) and A14 found clustering moves the
+60-night gate from 0.55 to 0.93.
