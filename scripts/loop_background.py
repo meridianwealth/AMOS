@@ -5111,6 +5111,203 @@ def _cached_hourly_rows(spec: dict, run_on: str) -> list:
     return list(get_bars(spec, interval="1h", fetched_on=run_on))
 
 
+class CellPrice(NamedTuple):
+    """What creation charges ONE cell, and why (`price_cell`). A NamedTuple, as
+    `InstrumentCell` is, so the lift adds nothing to the module's imports."""
+    cost: float                  # round trip, a fraction, at the creation notional
+    source: str                  # registry | a block's source | class_interim[_loader_failed]
+    basis: str
+    band: Optional[dict]         # the block's band, beside a block or interim only
+    measured_on: str             # the band's measurement date, else ""
+
+
+def price_cell(sym: str, spec: dict, *, cls: str, run_on: str,
+               series: list) -> CellPrice:
+    """The charge creation puts on one cell, AS OF `run_on` (F230 / CL-1003).
+
+    The F10 chain (ledger addendum 685, R-F10-1..3 ratified), LIFTED from
+    `prepare_instrument` so that ONE function prices a cell for creation and for
+    any reader of an old verdict: the registry first (T2's own oracle), then a
+    venue-measured block, then the declared interim keyed on what the instrument
+    IS, then the F93 / CL-330 conversion for a non-registry charge. `series` is
+    the cell's own (date, close) bars; only its last close is read (the share
+    price a per-share schedule needs).
+
+    Every input is asked AS OF `run_on`: the registry resolves by `known_by`,
+    `cost_coverage.measured_index` reads no measurement taken after it, and
+    `cost_blocks_for` is keyed on the day. One input is not dated: the
+    targeting table's membership, read as it stands (named in
+    `research/R-CL1003-forward-charge.md`, Pre-mortem (ii)). The body below is
+    `prepare_instrument`'s own block, moved here VERBATIM with its ruled history;
+    `prepare_instrument` now calls this.
+    """
+    # F10 `LOOP-COST-INPUT` (fault rows CL-17 and CL-06, ledger addendum of
+    # 2026-10-12; `adaptive_apex/research/cell_cost.py` carries the rules and
+    # `research/R-F10-loop-cost-input.md` the evidence). MOVED here from above
+    # the series fetch, unchanged in what it reads, because a per-share
+    # schedule (the four registered US equities) is not a number without the
+    # share price, and the series' last close is the price this cell has.
+    # Nothing between the old site and this one read `cost`.
+    #
+    # THREE SOURCES, SENIOR FIRST, priced at the ONE notional every published
+    # block already uses (`cost_coverage.BLOCK_NOTIONAL_USD`):
+    #   1. the REGISTRY, asked through T2's own oracle (`resolve_cost_dial`), so
+    #      `cost_source == "registry"` IS "the order edge can price this" —
+    #      before F10 the registry was never asked about an instrument the
+    #      fabric did not target, and all nine it can price were charged the
+    #      class interim (ATEYY 11.02 bps against 66.5; CHFSGD 11.02 against
+    #      81.4);
+    #   2. a venue-measured fabric block (strictly junior, as `G09` rules);
+    #   3. the declared interim, keyed on WHAT THE INSTRUMENT IS and not on the
+    #      universe bucket: 125 fx pairs sit in `equities_singles` and four
+    #      crypto pairs in `research_only`, and both were charged the EQUITY
+    #      figure.
+    from adaptive_apex.research import cell_cost as _ccm
+    _px = series[-1][1] if series and series[-1][1] else None
+    _reg = _ccm.registry_cost(sym, as_of=run_on, share_price_usd=_px)
+    # `G09 CP-FABRIC-COST` (2026-10-02): the fabric publishes a
+    # per-instrument cost block and creation reads it. The flat
+    # per-class constant was never laziness — it was *"the only thing
+    # that can price a 120-row universe against a 10-row registry"*
+    # (`prospecting/cost_coverage.py`). Coverage is now 105 of 120, so
+    # the constant becomes the declared FALLBACK rather than the answer.
+    #
+    # Measured over those 105: the all-in round trip runs 160.24 to
+    # 13,373.70 bps and **every one is DEARER than the 160 bps
+    # constant**, because `CLASS_COST["crypto"]` is `2 x 80` — fee only,
+    # with no spread term at all.
+    # `G34 CP-SYMBOL-NS` (2026-10-03): the block is resolved across
+    # TWO namespaces. This loop hunts the DATA-VENDOR spelling
+    # (`ACA-USD.CC`) and every published block keys on the VENUE's own
+    # symbol (`ACA-USD`), so a direct `.get(sym)` found 38 of the 148
+    # published blocks and missed 110. **No suffix is stripped**: the
+    # translation is READ from this entry's own operator-ruled
+    # `trade_via`, and the venue it names is CHECKED against the
+    # block's. See `cost_coverage.resolve_block_for_symbol`.
+    from adaptive_apex.prospecting.cost_coverage import (
+        resolve_block_for_symbol)
+    _blocks = cost_blocks_for(run_on)
+    _route = resolve_block_for_symbol(
+        _blocks, symbol=sym,
+        trade_via=spec.get("trade_via"))
+    _blk = _route.block
+    # **THE LOADER'S OWN FAILURE, READ RATHER THAN INFERRED
+    # (addendum 549).** `cost_blocks_error` was written so a caller
+    # could not read the sentinel as an instrument, and until this
+    # date NOTHING CALLED IT. So when the loader died the fallback
+    # basis said *"no cost block published for <sym>"* — true of the
+    # map in hand and false about the world, since 148 blocks were
+    # published and the loader had crashed before reading them. **A
+    # per-class fallback that cannot say WHY is indistinguishable
+    # from the feature being absent**, which is the exact sentence
+    # the `except` in `cost_blocks_for` carries about the last time
+    # this happened. Named here so the next loader failure is one
+    # grep away instead of one build away.
+    _loader_error = cost_blocks_error(run_on)
+    if _reg.priced:
+        cost = _reg.round_trip
+        cost_source = _ccm.REGISTRY
+        cost_basis = _reg.basis
+    elif (_blk is not None and _blk.get("round_trip") is not None
+          and _blk.get("source") != _ccm.REGISTRY):
+        # A REGISTRY block is never read here: the registry was asked
+        # directly above and refused, and a published registry block's
+        # ~~`round_trip` is ONE leg (`cost_block` prices `side="BUY"` only),~~
+        # ~~half the round trip — measured 2026-10-12 on CHFZAR, BTC and AMD.~~
+        #
+        # *Struck 2026-10-13 by the `CL-207` fold.* The halving is FIXED:
+        # `cost_coverage.coverage_for` resolves both legs and a PRICED block's
+        # round trip now equals T2's own dial exactly (40 of 40 cells, every
+        # registered schedule at every grid size). **The guard stays and this
+        # branch is unchanged**, on the reason that was always the other half
+        # of it: a block is resolved at `cost_coverage.BLOCK_NOTIONAL_USD`
+        # (USD 1,000) and creation prices at `cell_cost.CREATION_NOTIONAL_USD`
+        # (USD 5,000, `R-F10-1`), and only a venue-measured fx block has a
+        # declared carry to the second (`cell_cost.block_round_trip`). Reading
+        # a registry block here would charge a cell at the wrong notional —
+        # for AMD.US that is 7.78 bps against 2.18, 3.6x — so the registry is
+        # asked directly, at the creation notional, or not at all.
+        # The block is published at USD 1,000; an fx block is carried to the
+        # creation notional (`cell_cost.block_round_trip` says how).
+        cost, _carry = _ccm.block_round_trip(
+            _blk, _ccm.cost_kind(sym, trade_via=spec.get("trade_via")),
+            as_of=run_on)
+        cost_source = _blk["source"]
+        cost_basis = (_blk["basis"] + ("; " + _carry if _carry else "")
+                      + "; " + _reg.absence_note)
+    else:
+        _kind = _ccm.cost_kind(sym, trade_via=spec.get("trade_via"))
+        # CL-224: the trade route and the cell's own last close reach the
+        # interim, and `derive_us=True` asks for the per-instrument derivation
+        # of an unregistered US equity (published commission + one tick, or an
+        # identified Roll-15m's 99% upper bound) in place of the constant.
+        # F82 / CL-282: `derive_non_us=True` does the same for an unregistered
+        # NON-US equity (the exchange's published tiered commission, its
+        # levies and conditional taxes, and an identified Roll-15m's bound).
+        cost = _ccm.kind_interim(
+            _kind, symbol=sym, as_of=run_on, crypto_rt=CLASS_COST["crypto"],
+            equity_rt=DEFAULT_COST,
+            peers=_ccm.peer_round_trips(_blocks, _kind, as_of=run_on),
+            trade_via=spec.get("trade_via"), share_price_usd=_px,
+            derive_us=True, derive_non_us=True).round_trip
+        _kind_basis = _ccm.kind_interim(
+            _kind, symbol=sym, as_of=run_on, crypto_rt=CLASS_COST["crypto"],
+            equity_rt=DEFAULT_COST,
+            peers=_ccm.peer_round_trips(_blocks, _kind, as_of=run_on),
+            trade_via=spec.get("trade_via"), share_price_usd=_px,
+            derive_us=True, derive_non_us=True).basis
+        cost_source = "class_interim"
+        if _loader_error:
+            # A DISTINCT source, because "no block for this symbol"
+            # and "no blocks for anything" are different facts and
+            # only one of them is about this instrument. Kept as a
+            # REFINEMENT of the declared fallback rather than a
+            # ternary, so `test_the_FALLBACK_is_declared_and_names_
+            # itself_as_not_a_measurement`'s pin on the literal
+            # assignment still holds — the check is right and does
+            # not move for this build (R3).
+            cost_source = "class_interim_loader_failed"
+            _why = (f"THE COST BLOCK LOADER FAILED and no block could "
+                    f"be read for ANY instrument: {_loader_error}")
+        elif _blk is not None:
+            _why = (_blk.get("reason")
+                    or f"no cost block published for {sym}")
+        else:
+            # `G34`: the ROUTE's own reason, which names what was
+            # tried — the symbol, the declared trade route, or the
+            # venue contradiction that was refused. The old sentence
+            # said only "no cost block published for <sym>" and could
+            # not tell a missing block from a refused one.
+            _why = _route.reason
+        cost_basis = (
+            f"declared per-class interim {cost*1e4:.0f}bps for class "
+            f"{_kind!r} (universe bucket {cls!r}) — "
+            "NOT a measurement of this instrument. "
+            f"{_kind_basis}. " + _why + "; " + _reg.absence_note)
+    if cost_source != _ccm.REGISTRY:
+        # F93 / CL-330 (ruling 838, 2026-10-26): the currency conversion a
+        # non-GBP buy pays, charged ONCE here for a block or an interim - the
+        # same function the registry calls at lookup, so a registry-priced
+        # cell (above) already carries it and never reaches this line.
+        _conv, _conv_note = _ccm.conversion_for_cell(
+            sym, kind=_ccm.cost_kind(sym, trade_via=spec.get("trade_via")),
+            as_of=run_on, trade_via=spec.get("trade_via"))
+        cost = cost + _conv
+        cost_basis = cost_basis + "; " + _conv_note
+    _cost_band = None
+    if _blk is not None and cost_source != _ccm.REGISTRY:
+        from adaptive_apex.prospecting.cost_coverage import (
+            band_from_block)
+        _cost_band = band_from_block(_blk)
+    # F10 / CL-802 (pin 3): the MEASUREMENT a park is judged on, and the one
+    # a relook compares against. Set only beside a band, so a class interim
+    # or a registry figure can never trigger a relook.
+    _cost_measured_on = (str(_blk.get("measured_on") or "")
+                         if _cost_band is not None else "")
+    return CellPrice(cost=cost, source=cost_source, basis=cost_basis,
+                     band=_cost_band, measured_on=_cost_measured_on)
+
+
 def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
                        hunt_ivs: dict) -> "Optional[InstrumentCell]":
     """ONE instrument at ONE interval, prepared and gated — or `None`.
@@ -5487,169 +5684,14 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     except Exception:
         pass
 
-    # F10 `LOOP-COST-INPUT` (fault rows CL-17 and CL-06, ledger addendum of
-    # 2026-10-12; `adaptive_apex/research/cell_cost.py` carries the rules and
-    # `research/R-F10-loop-cost-input.md` the evidence). MOVED here from above
-    # the series fetch, unchanged in what it reads, because a per-share
-    # schedule (the four registered US equities) is not a number without the
-    # share price, and the series' last close is the price this cell has.
-    # Nothing between the old site and this one read `cost`.
-    #
-    # THREE SOURCES, SENIOR FIRST, priced at the ONE notional every published
-    # block already uses (`cost_coverage.BLOCK_NOTIONAL_USD`):
-    #   1. the REGISTRY, asked through T2's own oracle (`resolve_cost_dial`), so
-    #      `cost_source == "registry"` IS "the order edge can price this" —
-    #      before F10 the registry was never asked about an instrument the
-    #      fabric did not target, and all nine it can price were charged the
-    #      class interim (ATEYY 11.02 bps against 66.5; CHFSGD 11.02 against
-    #      81.4);
-    #   2. a venue-measured fabric block (strictly junior, as `G09` rules);
-    #   3. the declared interim, keyed on WHAT THE INSTRUMENT IS and not on the
-    #      universe bucket: 125 fx pairs sit in `equities_singles` and four
-    #      crypto pairs in `research_only`, and both were charged the EQUITY
-    #      figure.
-    from adaptive_apex.research import cell_cost as _ccm
-    _px = series[-1][1] if series and series[-1][1] else None
-    _reg = _ccm.registry_cost(sym, as_of=run_on, share_price_usd=_px)
-    # `G09 CP-FABRIC-COST` (2026-10-02): the fabric publishes a
-    # per-instrument cost block and creation reads it. The flat
-    # per-class constant was never laziness — it was *"the only thing
-    # that can price a 120-row universe against a 10-row registry"*
-    # (`prospecting/cost_coverage.py`). Coverage is now 105 of 120, so
-    # the constant becomes the declared FALLBACK rather than the answer.
-    #
-    # Measured over those 105: the all-in round trip runs 160.24 to
-    # 13,373.70 bps and **every one is DEARER than the 160 bps
-    # constant**, because `CLASS_COST["crypto"]` is `2 x 80` — fee only,
-    # with no spread term at all.
-    # `G34 CP-SYMBOL-NS` (2026-10-03): the block is resolved across
-    # TWO namespaces. This loop hunts the DATA-VENDOR spelling
-    # (`ACA-USD.CC`) and every published block keys on the VENUE's own
-    # symbol (`ACA-USD`), so a direct `.get(sym)` found 38 of the 148
-    # published blocks and missed 110. **No suffix is stripped**: the
-    # translation is READ from this entry's own operator-ruled
-    # `trade_via`, and the venue it names is CHECKED against the
-    # block's. See `cost_coverage.resolve_block_for_symbol`.
-    from adaptive_apex.prospecting.cost_coverage import (
-        resolve_block_for_symbol)
-    _blocks = cost_blocks_for(run_on)
-    _route = resolve_block_for_symbol(
-        _blocks, symbol=sym,
-        trade_via=spec.get("trade_via"))
-    _blk = _route.block
-    # **THE LOADER'S OWN FAILURE, READ RATHER THAN INFERRED
-    # (addendum 549).** `cost_blocks_error` was written so a caller
-    # could not read the sentinel as an instrument, and until this
-    # date NOTHING CALLED IT. So when the loader died the fallback
-    # basis said *"no cost block published for <sym>"* — true of the
-    # map in hand and false about the world, since 148 blocks were
-    # published and the loader had crashed before reading them. **A
-    # per-class fallback that cannot say WHY is indistinguishable
-    # from the feature being absent**, which is the exact sentence
-    # the `except` in `cost_blocks_for` carries about the last time
-    # this happened. Named here so the next loader failure is one
-    # grep away instead of one build away.
-    _loader_error = cost_blocks_error(run_on)
-    if _reg.priced:
-        cost = _reg.round_trip
-        cost_source = _ccm.REGISTRY
-        cost_basis = _reg.basis
-    elif (_blk is not None and _blk.get("round_trip") is not None
-          and _blk.get("source") != _ccm.REGISTRY):
-        # A REGISTRY block is never read here: the registry was asked
-        # directly above and refused, and a published registry block's
-        # ~~`round_trip` is ONE leg (`cost_block` prices `side="BUY"` only),~~
-        # ~~half the round trip — measured 2026-10-12 on CHFZAR, BTC and AMD.~~
-        #
-        # *Struck 2026-10-13 by the `CL-207` fold.* The halving is FIXED:
-        # `cost_coverage.coverage_for` resolves both legs and a PRICED block's
-        # round trip now equals T2's own dial exactly (40 of 40 cells, every
-        # registered schedule at every grid size). **The guard stays and this
-        # branch is unchanged**, on the reason that was always the other half
-        # of it: a block is resolved at `cost_coverage.BLOCK_NOTIONAL_USD`
-        # (USD 1,000) and creation prices at `cell_cost.CREATION_NOTIONAL_USD`
-        # (USD 5,000, `R-F10-1`), and only a venue-measured fx block has a
-        # declared carry to the second (`cell_cost.block_round_trip`). Reading
-        # a registry block here would charge a cell at the wrong notional —
-        # for AMD.US that is 7.78 bps against 2.18, 3.6x — so the registry is
-        # asked directly, at the creation notional, or not at all.
-        # The block is published at USD 1,000; an fx block is carried to the
-        # creation notional (`cell_cost.block_round_trip` says how).
-        cost, _carry = _ccm.block_round_trip(
-            _blk, _ccm.cost_kind(sym, trade_via=spec.get("trade_via")),
-            as_of=run_on)
-        cost_source = _blk["source"]
-        cost_basis = (_blk["basis"] + ("; " + _carry if _carry else "")
-                      + "; " + _reg.absence_note)
-    else:
-        _kind = _ccm.cost_kind(sym, trade_via=spec.get("trade_via"))
-        # CL-224: the trade route and the cell's own last close reach the
-        # interim, and `derive_us=True` asks for the per-instrument derivation
-        # of an unregistered US equity (published commission + one tick, or an
-        # identified Roll-15m's 99% upper bound) in place of the constant.
-        # F82 / CL-282: `derive_non_us=True` does the same for an unregistered
-        # NON-US equity (the exchange's published tiered commission, its
-        # levies and conditional taxes, and an identified Roll-15m's bound).
-        cost = _ccm.kind_interim(
-            _kind, symbol=sym, as_of=run_on, crypto_rt=CLASS_COST["crypto"],
-            equity_rt=DEFAULT_COST,
-            peers=_ccm.peer_round_trips(_blocks, _kind, as_of=run_on),
-            trade_via=spec.get("trade_via"), share_price_usd=_px,
-            derive_us=True, derive_non_us=True).round_trip
-        _kind_basis = _ccm.kind_interim(
-            _kind, symbol=sym, as_of=run_on, crypto_rt=CLASS_COST["crypto"],
-            equity_rt=DEFAULT_COST,
-            peers=_ccm.peer_round_trips(_blocks, _kind, as_of=run_on),
-            trade_via=spec.get("trade_via"), share_price_usd=_px,
-            derive_us=True, derive_non_us=True).basis
-        cost_source = "class_interim"
-        if _loader_error:
-            # A DISTINCT source, because "no block for this symbol"
-            # and "no blocks for anything" are different facts and
-            # only one of them is about this instrument. Kept as a
-            # REFINEMENT of the declared fallback rather than a
-            # ternary, so `test_the_FALLBACK_is_declared_and_names_
-            # itself_as_not_a_measurement`'s pin on the literal
-            # assignment still holds — the check is right and does
-            # not move for this build (R3).
-            cost_source = "class_interim_loader_failed"
-            _why = (f"THE COST BLOCK LOADER FAILED and no block could "
-                    f"be read for ANY instrument: {_loader_error}")
-        elif _blk is not None:
-            _why = (_blk.get("reason")
-                    or f"no cost block published for {sym}")
-        else:
-            # `G34`: the ROUTE's own reason, which names what was
-            # tried — the symbol, the declared trade route, or the
-            # venue contradiction that was refused. The old sentence
-            # said only "no cost block published for <sym>" and could
-            # not tell a missing block from a refused one.
-            _why = _route.reason
-        cost_basis = (
-            f"declared per-class interim {cost*1e4:.0f}bps for class "
-            f"{_kind!r} (universe bucket {cls!r}) — "
-            "NOT a measurement of this instrument. "
-            f"{_kind_basis}. " + _why + "; " + _reg.absence_note)
-    if cost_source != _ccm.REGISTRY:
-        # F93 / CL-330 (ruling 838, 2026-10-26): the currency conversion a
-        # non-GBP buy pays, charged ONCE here for a block or an interim - the
-        # same function the registry calls at lookup, so a registry-priced
-        # cell (above) already carries it and never reaches this line.
-        _conv, _conv_note = _ccm.conversion_for_cell(
-            sym, kind=_ccm.cost_kind(sym, trade_via=spec.get("trade_via")),
-            as_of=run_on, trade_via=spec.get("trade_via"))
-        cost = cost + _conv
-        cost_basis = cost_basis + "; " + _conv_note
-    _cost_band = None
-    if _blk is not None and cost_source != _ccm.REGISTRY:
-        from adaptive_apex.prospecting.cost_coverage import (
-            band_from_block)
-        _cost_band = band_from_block(_blk)
-    # F10 / CL-802 (pin 3): the MEASUREMENT a park is judged on, and the one
-    # a relook compares against. Set only beside a band, so a class interim
-    # or a registry figure can never trigger a relook.
-    _cost_measured_on = (str(_blk.get("measured_on") or "")
-                         if _cost_band is not None else "")
+    # F10 `LOOP-COST-INPUT` (ledger addendum 685): the cell's charge. MOVED,
+    # verbatim with its ruled history, into `price_cell` (F230 / CL-1003), so
+    # creation and any reader of an old verdict price a cell through ONE
+    # function; it is asked here exactly as the inline block was, after the
+    # series fetch (a per-share schedule needs the cell's last close).
+    _price = price_cell(sym, spec, cls=cls, run_on=run_on, series=series)
+    cost, cost_source, cost_basis = _price.cost, _price.source, _price.basis
+    _cost_band, _cost_measured_on = _price.band, _price.measured_on
 
     data_date = series[-1][0]
     cell_run_on = data_date if args.continuous else run_on

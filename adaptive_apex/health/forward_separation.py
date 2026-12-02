@@ -283,10 +283,84 @@ def cached_daily(root: pathlib.Path, symbol: str, as_of: str) -> Optional[list]:
     return out
 
 
-def follow(row: Mapping, series: Sequence) -> dict:
+#: F230 / CL-1003: where a cell's charge came from. A row judged since the F10 fold (2026-10-12) records
+#: the charge creation put on it; one judged before records none, and is RE-PRICED through creation's own
+#: chain (`scripts/loop_background.py` `price_cell`) AS OF its own day. A reconstruction, never the day's
+#: record: every cell says which it is, so a reading can be taken on recorded charges alone.
+CHARGE_ROW = "row"
+CHARGE_REPRICED = "repriced_at_verdict"
+NO_CHARGE_REASON = "no charge at the verdict's day"
+
+_SPECS: Dict[str, Dict[str, Tuple[dict, str]]] = {}
+
+
+def universe_specs(root: pathlib.Path) -> Dict[str, Tuple[dict, str]]:
+    """`symbol -> (universe entry, bucket)` as the creation loop merges it in `main`: the hand file wins,
+    then the fabric's synced file, then the discovered one (`creation_universe_sync.merge_universes`, the
+    library's own merge; machine files under data/, R-CL244-5). Read once per root. The entry is read as it
+    stands: only its `trade_via` reaches a charge (R-CL1003 Pre-mortem (ii))."""
+    key = str(pathlib.Path(root).resolve())
+    if key in _SPECS:
+        return _SPECS[key]
+    import yaml
+    from adaptive_apex.prospecting import universe_files as UF
+    from adaptive_apex.prospecting.creation_universe_sync import merge_universes
+    root = pathlib.Path(root)
+    hand = root / "config" / "instrument_universe.yaml"
+    # A root with no universe file prices nothing: each cost-less cell then carries "no universe entry"
+    # as its own reason, excluded AND counted, never a crash of the whole record.
+    uni = (yaml.safe_load(hand.read_text(encoding="utf-8")) if hand.is_file() else None) or {}
+    for name in (UF.SYNCED, UF.DISCOVERED):
+        p = UF.machine_path(name, root)
+        if p.exists():
+            extra = yaml.safe_load(p.read_text(encoding="utf-8"))
+            if extra:
+                uni = merge_universes(uni, extra)
+    out: Dict[str, Tuple[dict, str]] = {}
+    for cls, entries in (uni or {}).items():
+        for e in entries if isinstance(entries, list) else ():
+            if isinstance(e, dict) and e.get("symbol"):
+                out.setdefault(str(e["symbol"]), (e, str(cls)))
+    _SPECS[key] = out
+    return out
+
+
+def charge_for(row: Mapping, series: Sequence, *, specs: Optional[Mapping] = None,
+               pricer=None) -> Tuple[Optional[float], str, str]:
+    """(cost per side as a fraction, its source, its basis) for one verdict of record, or
+    (None, "", reason) when no charge can be given. The row's own charge where it carries one; else creation's
+    chain asked AS OF the verdict's day, on the bars up to that day only. Raises nothing."""
+    rt = (row.get("cost") or {}).get("round_trip_bps") if isinstance(row.get("cost"), Mapping) else None
+    try:
+        if rt is not None and float(rt) > 0:
+            return float(rt) / 2e4, CHARGE_ROW, ""
+    except (TypeError, ValueError):
+        pass
+    sym, on = str(row.get("instrument")), str(row.get("run_on"))[:10]
+    try:
+        if specs is None:
+            import scripts.run_specifications as rs
+            specs = universe_specs(rs.REPO)
+        if sym not in specs:
+            return None, "", f"{NO_CHARGE_REASON}: {sym} has no universe entry to price it by"
+        spec, cls = specs[sym]
+        if pricer is None:
+            import scripts.loop_background as lb
+            pricer = lb.price_cell
+        bars = [b for b in series if str(b[0])[:10] <= on]
+        p = pricer(sym, spec, cls=cls, run_on=on, series=bars)
+        if not p.cost or float(p.cost) <= 0:
+            return None, "", f"{NO_CHARGE_REASON}: the chain returned {p.cost!r} ({p.source})"
+        return float(p.cost) / 2.0, CHARGE_REPRICED, f"{p.source}: {p.basis}"[:400]
+    except Exception as exc:                                          # noqa: BLE001
+        return None, "", f"{NO_CHARGE_REASON}: {type(exc).__name__}: {exc}"[:200]
+
+
+def follow(row: Mapping, series: Sequence, *, specs: Optional[Mapping] = None, pricer=None) -> dict:
     """One cell's forward record: the shipped paper engine over the bars after the row's last consumed
-    bar, with the candidate the intake would trade, frozen at the row's own date. Never raises: a cell
-    that cannot be walked carries its reason, and is excluded AND counted by the reader."""
+    bar, with the candidate the intake would trade, frozen at the row's own date, charged by `charge_for`
+    (CL-1003). Never raises: a cell that cannot be walked carries its reason, and is excluded AND counted
+    by the reader."""
     import tempfile
     import scripts.run_specifications as rs
     from adaptive_apex.research import pit_replay as PR
@@ -306,7 +380,9 @@ def follow(row: Mapping, series: Sequence) -> dict:
                                  "judged_object": row.get("judged_object")}, on=on)
         positions = ([1.0] * (len(series) - rs.WARMUP) if family == "buy_and_hold"
                      else PR.judged_positions(family, params, series))
-        cost_side = float((row.get("cost") or {}).get("round_trip_bps") or 0.0) / 2e4
+        cost_side, charge_source, charge_basis = charge_for(row, series, specs=specs, pricer=pricer)
+        if cost_side is None:
+            return {**base, "forward": [], "reason": charge_basis}
         adm = PR.admissibility(None, first_look_on=None, first_look_id=None)
         with tempfile.TemporaryDirectory(prefix="forward_follow_") as td:
             res = PR.replay_window(strategy_id=str(row.get("strategy_id")), family=family,
@@ -318,7 +394,8 @@ def follow(row: Mapping, series: Sequence) -> dict:
         fwd = [[dates[i], eq[i] / eq[i - 1] - 1.0] for i in range(1, len(eq)) if eq[i - 1]]
         return {**base, "forward": fwd,
                 "candidate_from": "judged_object" if row.get("judged_object") else "derived",
-                "cost_side": cost_side}
+                "cost_side": cost_side, "charge_source": charge_source,
+                **({"charge_basis": charge_basis} if charge_basis else {})}
     except Exception as exc:                                          # noqa: BLE001
         return {**base, "forward": [], "reason": f"{type(exc).__name__}: {exc}"[:200]}
 
@@ -329,6 +406,7 @@ def build_record(root: pathlib.Path, *, as_of: str, run_on: str) -> dict:
     for s in STORES:
         rows.extend(_rows(root / s))
     cells, skipped, cache = [], {}, {}
+    specs = universe_specs(root)          # CL-1003: the root's own universe prices a cost-less verdict
     for r in verdicts_of_record(rows):
         sym = str(r.get("instrument"))
         if sym not in cache:
@@ -336,7 +414,7 @@ def build_record(root: pathlib.Path, *, as_of: str, run_on: str) -> dict:
         if not cache[sym]:
             skipped["no cached daily series"] = skipped.get("no cached daily series", 0) + 1
             continue
-        c = follow(r, cache[sym])
+        c = follow(r, cache[sym], specs=specs)
         if c.get("reason") and not c["forward"]:
             skipped[c["reason"][:60]] = skipped.get(c["reason"][:60], 0) + 1
         cells.append(c)
@@ -357,13 +435,13 @@ def write_forward_record(record: Mapping, root: pathlib.Path) -> pathlib.Path:
 
 # ------------------------------------------------------------------ B7: the nightly writer (PROVISIONAL)
 
-def follow_windowed(row: Mapping, series: Sequence, window: int = WINDOW_BARS) -> dict:
+def follow_windowed(row: Mapping, series: Sequence, window: int = WINDOW_BARS, **kw) -> dict:
     """`follow` on the series cut to start `window` bars before the row's last consumed bar: the walk
     the census measured (the gate's `short_walk`, the same three lines). Equal to the full walk for the
     families in WINDOW_FAMILIES on every cell the census walked; nowhere else is it assumed."""
     last = ((row.get("data") or {}).get("consumed") or {}).get("last") or str(row.get("run_on"))[:10]
     idx = [i for i, b in enumerate(series) if b[0] <= last]
-    return follow(row, series[max(0, idx[-1] - window):] if idx else series)
+    return follow(row, series[max(0, idx[-1] - window):] if idx else series, **kw)
 
 
 def _same_forward(a: Sequence, b: Sequence, tol: float = 1e-12) -> bool:
