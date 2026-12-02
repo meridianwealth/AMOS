@@ -116180,3 +116180,54 @@ LEFTOVERS:
 - a state-conditioned wait estimator (the average realised wait at a similar depth), worth pre-registering against this backtest and not built — `LIMIT`
 
 FILES. `adaptive_apex/governance/close_queue.py`, `tools/close_queue.py`, `tests/test_cl946_wait_told.py` (new), `research/R-CL946-O6-wait-figures.md` (new), `research/measure_cl946_wait_estimate.py` (new), all at d89f5e35. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1519 — F130 / CL-516 BUILT PROVISIONAL as R-CL516-1: F59's regime-proposal gate re-registered on the code it gates (labeller FILTERED-2 and F87's rule E). A registration pin names any labeller or occasion version change, size is gated on its top, "alive" is power at a named level step with a dead-statistic plant, and the hindsight plant meets its own precondition. The gate reads GREEN at live code, 16 of 16 plants RED. The accepted-reds entry stays until Hussain confirms (session A4, worktree wt-A4; 2026-12-02)
+
+**Hand.** F130-F59-GATE-REGISTRATION (CL-516), dispatched from batch B-2026-12-02 as research only to station 3. Built PROVISIONAL under Hussain's rule of 2026-12-02, relayed by amos-assistant: *"all 14 with the four research ones built provisionally"*. Claimed with `--provisional` on the READY note (ledger 0766b79b), on explicit files only, because the forecast's `adaptive_apex/governance/accepted_reds.py` is held by A6/F74 and this build does not touch it.
+
+**The gap (R3).** Missing: a standing check of the regime-proposal occasion on the labeller and occasion versions the live code runs, and a gate that knows which versions it was measured on. In its absence the gate was ACCEPTED RED by check name (R-CL203-1, addendum 1046; R-CL203-2, addendum 1058). A real under-fire regression inside those names, or a further code change, passed unseen. The record still read GREEN for a labeller no caller runs. Station 1 (`scripts/measure_f130_gate_labeller.py`, research/R-F130-f59-gate-registration.md section 1):
+- the gate had drifted from the code TWICE: at F60 (48fe2413), and again at F87's rule E (7c543daa);
+- on FILTERED-1 it read RED as well (bound-removed 0/2), so no code that ever ran reproduced its record;
+- the hindsight plant failed its own precondition, not the seam.
+
+**What the mechanism does that the check does not require.** The registration pin. No check asked the gate to know which code it was measured on. `REGISTERED` pins the labeller version and depth, the evidence depth, the median floor, alpha, `vol_quantile` and the probe's status vocabulary. A live value that differs reads RED `STALE REGISTRATION` and names the field. Replayed on the history it catches both behaviour changes (F60, F87) and trips on none of the 6 other commits to the two modules. `release_gates.select` runs this gate at the close of any change to them.
+
+**The four steps** (research/R-F130-f59-gate-registration.md, READY by `tools/ask_readiness.py`):
+- step 1 b4eaf623, plus 87e5a733 for the option step 3 added;
+- step 2 142bd05a: Basel Committee 1996 backtesting framework, full text, grade A. SR 11-7 NOT USED (404);
+- step 3 402fbdac: recommendation O5;
+- pre-registration 6d8e8000;
+- gate `scripts/mc_cl516_registration.py` committed alone at b7b7da8b;
+- results 9bf3209d: GREEN, C1-C6 on deciding seeds 5160001-3 and 5160101-20.
+
+**What was built** (`scripts/mc_f59_regime_proposals.py`, with the dated re-registration in its docstring):
+- `REGISTERED`, `live_registration`, `registration_mismatches`; the verdict is RED on any mismatch.
+- Size gated on `SIZE_BAND[1]` only. The 0.01 floor is recorded (Basel III(c): no single threshold gives low type 1 and type 2 together).
+- `check_discrimination`: power at a volatility LEVEL x3.0 over the last 750 bars at least 0.75, non-decreasing across x1.5 / x2 / x3. The slow drifts are recorded, because a 1,008-bar threshold absorbs them by design.
+- `uncorrected`: raw at least 0.25 (5 alpha), corrected at most the band top.
+- `hindsight`: drift -0.0003 by the pre-registered rule, the first of ten worlds a seed that RAISEs.
+- New plants `dead-statistic` and `registration-mismatch` (R24 red list 6 -> 8).
+- `step_world` added beside an unchanged `world()`, so F65's and the other gates' imports are unmoved.
+
+**Proof.**
+- Gate, at live code: **GREEN**. 16 of 16 plants RED on fixed seeds 7 and 11. Twin 0.0% at most 0.10, mean share 0.3038. Power 26 / 66 / 92%, rising. Two runs byte-identical. Record `artifacts/mc_f59_regime_proposals.json` rewritten by this run.
+- Tests, plant first: `tests/test_f59_regime_proposals.py` `test_cl516_a_changed_labeller_reads_stale_registration` (RED plant; the F60 and pre-F87 registrations replayed) and `test_cl516_registration_matches_the_live_code` (GREEN twin). Both fail at HEAD, where the gate has no pin, and pass after.
+- Focused set before: 81 collected, 81 passed (`test_f59_regime_proposals.py`, `test_cl474_accepted_reds.py`, `test_f65_occasion_size.py`).
+- Focused set after: 104 collected, 104 passed (the same three with the 2 new tests, plus `test_cl683_trading_constraint.py`, 21).
+- One test edited by function identity: `test_the_gate_declares_both_directions_and_the_shared_path`, R24 red count 6 -> 8, dated in place.
+
+**Deviation from the recommendation's part (g), stated.** The accepted-reds entry for this gate in `adaptive_apex/governance/accepted_reds.py` is LEFT in place. The file is held by A6/F74, `tests/test_cl474_accepted_reds.py` pins the entry, and removing a ruling's accepted RED is that ruling's own act. A GREEN gate is unaffected by an entry that excuses RED clauses only. On Hussain's confirm of R-CL516-1, three things go together: the entry leaves, `_f59_print` is updated to the new discrimination line (it now reads UNREADABLE on a future RED and fails closed), and test_cl474's GF59 fixtures move.
+
+**Found on the way, an owner's question, not logged (O-1, note sections 2, 10 and 13).**
+- The regime class has raised nothing since 2026-10-09, and S1-7 reads it *"0 of 5 occasions"*.
+- On the estate's real level changes the occasion fires on 2-17% of worlds (ratios 0.73-1.45 on the ten regime instruments, the live cache, read-only).
+- Whether a self-recalibrating labeller with a low-power occasion may hold Rule A's regime class BELOW_FLOOR indefinitely is the Rule A owner's question (ruling 03c8f3b0).
+
+LEFTOVERS: F59's accepted-reds entry, its print parser and test_cl474's fixtures — `RULING R-CL516-1`
+LEFTOVERS: a body-only change to the occasion statistic escapes the registration pin — `LIMIT — 0 such changes in the module's history; the gate still runs at that change's close`
+LEFTOVERS: GREEN says the occasion is alive at a x3 level step, not useful on the estate (2-17% at real ratios) — `LIMIT — handed to O-1 with the figure`
+LEFTOVERS: O-1, the regime class BELOW_FLOOR under Rule A — `RULING O-1`
+LEFTOVERS: re-tier F130 from 3 to 2 (undetectable by the health estate, note section 3) — `RECOMMENDED to amos-assistant, not edited`
+
+RULINGS: R-CL516-1 PROVISIONAL, self-resolved under Hussain's rule of 2026-12-02 for research-only hands and routed to amos-assistant for his confirm. It re-registers F59's gate as O5 (the pin, the size top, power at a x3 level step over 750 bars at least 0.75, raw at least 0.25, hindsight drift -0.0003, the dead-statistic and mismatch plants), with the accepted-reds entry removed on his confirm. Break-test: note section 7 (O0-O4) and section 10 (O5), decided by the pre-registered run 9bf3209d. O-1 raised to him as the Rule A owner's question; none ruled by him in this act.
+FILES: scripts/mc_f59_regime_proposals.py; tests/test_f59_regime_proposals.py; artifacts/mc_f59_regime_proposals.json; MILESTONE_LEDGER.md (this addendum). Earlier in this hand: research/R-F130-f59-gate-registration.md, scripts/measure_f130_gate_labeller.py, scripts/mc_cl516_registration.py, artifacts/mc_cl516_registration/run_2026-12-02.json.

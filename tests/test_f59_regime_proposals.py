@@ -534,7 +534,9 @@ def test_the_gate_declares_both_directions_and_the_shared_path():
     decl = read_r24(os.path.join(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__))), "scripts", "mc_f59_regime_proposals.py"))
     assert conforms(decl) == []
-    assert len(decl["red"]) == 6
+    # 6 -> 8 on 2026-12-02 (F130 / CL-516, PROVISIONAL R-CL516-1): the dead-statistic and
+    # registration-mismatch plants replace the retired size floor and pin the labeller version
+    assert len(decl["red"]) == 8
     assert decl["seeds"]["fixed"] == [7, 11]
 
 
@@ -552,3 +554,33 @@ def test_the_gate_measures_rates_and_not_single_worlds():
     assert g.SIZE_BAND[0] < RP.COVERAGE_ALPHA < g.SIZE_BAND[1]
     assert len(g.POWER_DRIFTS) >= 3
     assert all(d < 0 for d in g.POWER_DRIFTS)
+
+
+def _f59_gate():
+    import importlib.util as iu
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                     "scripts", "mc_f59_regime_proposals.py")
+    spec = iu.spec_from_file_location("mc_f59_pin", p)
+    g = iu.module_from_spec(spec)
+    spec.loader.exec_module(g)
+    return g
+
+
+def test_cl516_registration_matches_the_live_code():
+    """GREEN twin (F130 / CL-516, PROVISIONAL R-CL516-1): the gate's REGISTERED versions equal
+    the live labeller and occasion, so its record describes the code it gates."""
+    g = _f59_gate()
+    assert g.registration_mismatches(g.REGISTERED, g.live_registration()) == []
+
+
+def test_cl516_a_changed_labeller_reads_stale_registration():
+    """RED plant (F130 / CL-516): the gate was measured on FILTERED-1 and nothing said so when F60
+    bounded the labeller, nor when F87 added STALE_EVIDENCE. Each of those changes, replayed on the
+    live registration, must be named."""
+    g = _f59_gate()
+    live = g.live_registration()
+    f60 = dict(live, LABELLER_VERSION="FILTERED-1", THRESHOLD_DEPTH_BARS=None)
+    assert g.registration_mismatches(g.REGISTERED, f60) == ["LABELLER_VERSION", "THRESHOLD_DEPTH_BARS"]
+    pre_f87 = dict(live, statuses=tuple(s for s in live["statuses"] if s != "STALE_EVIDENCE"))
+    pre_f87.pop("EVIDENCE_DEPTH")
+    assert g.registration_mismatches(g.REGISTERED, pre_f87) == ["EVIDENCE_DEPTH", "statuses"]

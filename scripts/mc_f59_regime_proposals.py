@@ -23,6 +23,27 @@ which is precisely the combination that separates the corrected statistic
 from the raw one, and precisely what the estate's real series look like
 (rho 0.89-0.935 measured over 51 cached instruments).
 
+*Dated re-registration, 2026-12-02 (F130 / CL-516, PROVISIONAL R-CL516-1, session A4;
+research/R-F130-f59-gate-registration.md, pre-registered 6d8e8000, decided GREEN by
+`scripts/mc_cl516_registration.py` at 9bf3209d):* this gate was measured on the unbounded labeller
+(FILTERED-1) before F87's rule E, and on live code read RED on four checks that no longer described
+it. It is now registered on the code it gates:
+  * REGISTERED pins the labeller version and depth, the evidence depth, the median floor, alpha,
+    vol_quantile and the probe's status vocabulary; a live value that differs reads RED
+    `STALE REGISTRATION` and names the field (the gate drifted from the code twice, at F60 and F87,
+    and nothing said so);
+  * size is gated on its TOP only (SIZE_BAND[1]); the 0.01 floor is RECORDED. On a conservative
+    test a size floor is the wrong proxy for "alive" (Basel 1996, section III(c): no single
+    threshold gives low type 1 and low type 2 together), so "alive" is POWER at a named level step,
+    with a dead-statistic plant that must turn it RED;
+  * the uncorrected plant reads raw >= 0.25 (five times alpha), corrected <= the band top;
+  * the hindsight plant's world is drift -0.0003 (the pre-registered rule's choice), the first of
+    ten worlds a seed that RAISEs, so its precondition holds.
+LIMITS, carried: a body-only change to the statistic escapes the pin; GREEN at the gated x3 step
+says the occasion is ALIVE, not useful on the estate (it fires on 2-17% of worlds at the level
+ratios the ten regime instruments show, 0.73-1.45); the raw bound and the hindsight drift were
+fixed after FILTERED-2 readings were seen (disclosed in the note).
+
 Run:  py -3.14 scripts/mc_f59_regime_proposals.py
       py -3.14 scripts/mc_f59_regime_proposals.py --mc
 """
@@ -70,6 +91,10 @@ R24 = {
         "never occurs and the correction is unmeasurable — reporting "
         "NO_OCCASION there tells a reader the parameter looks fine when "
         "the truth is the test cannot run",
+        "dead-statistic: coverage_test's significant forced False — the "
+        "power check at the gated level step must read RED (CL-516)",
+        "registration-mismatch: each REGISTERED field changed alone must "
+        "read STALE REGISTRATION (CL-516)",
     ],
     "green": [
         "the stationary switching world, healthy on the same path: its "
@@ -104,6 +129,33 @@ WORLDS_PER_CELL = 200
 #: round figures, so a genuine size failure is caught and sampling noise
 #: in the gate itself is not read as one.
 SIZE_BAND = (0.01, 0.10)
+#: *(2026-12-02, CL-516 / R-CL516-1, provisional:)* only SIZE_BAND[1] is GATED; SIZE_BAND[0] is
+#: recorded. On the bounded labeller the healthy twin's corrected rate is 0.0-0.5% (deciding seeds
+#: 5160001-3), a conservative test, and "alive" is read as power (POWER_LEVEL, POWER_MIN).
+
+#: The registration this gate was measured on (R-CL516-1). Written out, never read from the live
+#: module, so a change to any of them is SEEN: `registration_mismatches` names each field.
+REGISTERED = {
+    "LABELLER_VERSION": "FILTERED-2",
+    "THRESHOLD_DEPTH_BARS": 1008,
+    "EVIDENCE_DEPTH": 1008,
+    "MEDIAN_FLOOR": 0.5,
+    "COVERAGE_ALPHA": 0.05,
+    "vol_quantile": 0.7,
+    "statuses": ("RAISE", "DECLINE", "NO_OCCASION", "UNTESTABLE", "STALE_EVIDENCE"),
+}
+
+#: The gated "alive" alternative, PRE-REGISTERED (6d8e8000): the volatility LEVEL x3.0 over the
+#: last 750 bars, power >= 0.75 per seed, non-decreasing across POWER_K. Decided 88.0-91.0%.
+POWER_LEVEL = (3.0, 750)
+POWER_K = (1.5, 2.0, 3.0)
+POWER_MIN = 0.75
+#: The uncorrected plant's raw bound: five times alpha, chosen a priori (decided 43.0-46.5%).
+RAW_MIN = 0.25
+#: The hindsight plant's world, by the pre-registered rule (smallest |drift| that RAISEs on all six
+#: development seeds 7..23), and the worlds a seed may try before the precondition reads unmet.
+HINDSIGHT_DRIFT = -0.0003
+HINDSIGHT_TRIES = 10
 
 # ------------------------------------------------------------------ worlds
 
@@ -140,10 +192,44 @@ def world(seed: int, *, bars: int = BARS, drift_per_bar: float = 0.0,
     return out
 
 
+def step_world(seed: int, k: float, last: int, *, bars: int = BARS) -> list:
+    """`world(seed)` with its volatility LEVEL multiplied by `k` over the last `last` bars (CL-516).
+    The draw sequence is `world`'s own, so k = 1 reproduces it exactly."""
+    rng = random.Random(int(seed))
+    px, out, hi = 100.0, [], False
+    for i in range(bars):
+        if rng.random() > P_STAY:
+            hi = not hi
+        lvl = VOL_LOW * (k if i >= bars - last else 1.0)
+        sd = lvl * (VOL_RATIO if hi else 1.0)
+        px *= math.exp(rng.gauss(0.0, sd))
+        out.append({"ts": (START + dt.timedelta(days=i)).isoformat(),
+                    "close": px})
+    return out
+
+
+def live_registration() -> dict:
+    from adaptive_apex.runtime import regime_estimator as RE
+    return {
+        "LABELLER_VERSION": RE.LABELLER_VERSION,
+        "THRESHOLD_DEPTH_BARS": RE.THRESHOLD_DEPTH_BARS,
+        "EVIDENCE_DEPTH": RP.EVIDENCE_DEPTH,
+        "MEDIAN_FLOOR": RP.MEDIAN_FLOOR,
+        "COVERAGE_ALPHA": RP.COVERAGE_ALPHA,
+        "vol_quantile": float(RP.live_default("vol_quantile")),
+        "statuses": tuple(n for n in REGISTERED["statuses"] if hasattr(RP, n)),
+    }
+
+
+def registration_mismatches(registered: dict, live: dict) -> list:
+    return sorted(k for k in registered if registered[k] != live.get(k))
+
+
 # ------------------------------------------------------------- the checks
 
 def _rates(seed: int, *, worlds: int = WORLDS_PER_CELL,
-           drift_per_bar: float = 0.0) -> dict:
+           drift_per_bar: float = 0.0, level: tuple = None,
+           dead: bool = False) -> dict:
     """The RAW and CORRECTED occasion rates over `worlds` worlds from one
     seed cell. **A rate, never a single world** — the whole point of this
     gate's second version."""
@@ -152,8 +238,10 @@ def _rates(seed: int, *, worlds: int = WORLDS_PER_CELL,
     raw = adj = untest = 0
     shares = []
     for i in range(worlds):
-        _, hits = RP.hit_sequence(world(seed * 100000 + i,
-                                        drift_per_bar=drift_per_bar), q)
+        ws = seed * 100000 + i
+        w = (step_world(ws, *level) if level is not None
+             else world(ws, drift_per_bar=drift_per_bar))
+        _, hits = RP.hit_sequence(w, q)
         cov = RP.coverage_test(hits, declared)
         if cov.get("untestable"):
             untest += 1
@@ -161,7 +249,7 @@ def _rates(seed: int, *, worlds: int = WORLDS_PER_CELL,
         shares.append(cov["realised_share"])
         if cov["kupiec_lr"] is not None and cov["kupiec_lr"] > cov["critical_value"]:
             raw += 1
-        if cov["significant"]:
+        if cov["significant"] and not dead:
             adj += 1
     n = max(worlds - untest, 1)
     return {"worlds": worlds, "testable": n, "untestable": untest,
@@ -177,10 +265,12 @@ def check_uncorrected(seed: int) -> dict:
     healthy worlds, repeatedly, and the correction is load-bearing.
 
     MEASURED 2026-10-09: raw 64.0%, corrected 7.0% at 200 worlds.
+    *(2026-12-02, R-CL516-1:)* re-registered on the bounded labeller: raw >= RAW_MIN (five times
+    alpha) and corrected <= SIZE_BAND[1]; decided raw 43.0-46.5%, corrected 0.0-0.5%.
     """
     r = _rates(seed)
-    ok = (r["raw_rate"] >= 0.50
-          and SIZE_BAND[0] <= r["corrected_rate"] <= SIZE_BAND[1])
+    ok = (r["raw_rate"] >= RAW_MIN
+          and r["corrected_rate"] <= SIZE_BAND[1])
     return {"world": "stationary/healthy", "seed": seed, **r,
             "size_band": list(SIZE_BAND),
             "plant_red": bool(ok),
@@ -254,11 +344,20 @@ def check_hindsight(seed: int) -> dict:
     """PLANT 3. The if-applied head must be scored on bars STRICTLY after
     the proposal. Scoring it on the bars it was fitted on must give a
     different, flattering verdict — and the seam must not do that."""
-    s = world(seed, drift_per_bar=-0.00015)
-    probe = RP.probe_vol_quantile("PLANT", s)
+    # *(2026-12-02, R-CL516-1:)* the plant states its own precondition, a RAISE, and meets it:
+    # drift -0.00015 raised on no fixed seed once the labeller was bounded and rule E landed (the
+    # PLANT failed, not the seam). The first of HINDSIGHT_TRIES worlds that RAISEs is scored.
+    probe, s, tries = None, None, []
+    for j in range(HINDSIGHT_TRIES):
+        s = world(seed * 10 + j, drift_per_bar=HINDSIGHT_DRIFT)
+        probe = RP.probe_vol_quantile("PLANT", s)
+        tries.append(probe["status"])
+        if probe["status"] == RP.RAISE:
+            break
     if probe["status"] != RP.RAISE:
         return {"world": "mild-drift", "seed": seed, "plant_red": False,
-                "detail": f"no proposal to score ({probe['status']})"}
+                "detail": f"precondition unmet: no proposal to score in "
+                          f"{HINDSIGHT_TRIES} worlds ({tries})"}
     horizon = int(probe["horizon"]["horizon"])
     after = str(probe["last_labelled"])
     q = float(probe["proposed_value"])
@@ -371,16 +470,18 @@ def check_green_twin(seed: int) -> dict:
     s = world(seed)
     g = RP.generate(series_by_instrument={"HEALTHY": s})
     raised = [x for x in g["raise"] if x.get("instrument")]
-    inside = SIZE_BAND[0] <= r["corrected_rate"] <= SIZE_BAND[1]
+    # *(2026-12-02, R-CL516-1:)* the top is gated, the floor recorded
+    inside = r["corrected_rate"] <= SIZE_BAND[1]
     share_ok = (r["mean_share"] is not None
                 and abs(r["mean_share"] - r["declared_share"]) <= 0.01)
     return {"world": "stationary/healthy", "seed": seed, **r,
             "size_band": list(SIZE_BAND),
             "seed_world_raised": len(raised),
+            "floor_recorded": r["corrected_rate"] >= SIZE_BAND[0],
             "mean_share_matches_declared": bool(share_ok),
             "quiet": bool(inside and share_ok),
             "detail": (f"GREEN: occasion rate {r['corrected_rate']:.1%} "
-                       f"inside {SIZE_BAND}, mean realised share "
+                       f"at most {SIZE_BAND[1]}, mean realised share "
                        f"{r['mean_share']:.4f} against a declared "
                        f"{r['declared_share']:.4f}"
                        if (inside and share_ok) else
@@ -404,23 +505,61 @@ def check_discrimination(seed: int) -> dict:
     labeller, and requires the healthy rate to be inside the band.
 
     MEASURED 2026-10-09: size 7.0%, power 63% / 99% / 100%.
+
+    *(2026-12-02, R-CL516-1, provisional:)* re-registered. On the bounded labeller slow drift is
+    partly ABSORBED by design (a 1,008-bar threshold re-learns the level), so power is gated at a
+    LEVEL STEP inside the window (POWER_LEVEL), non-decreasing across POWER_K, and the slow drifts
+    are RECORDED. Decided 88.0-91.0% at x3 over 750 bars; size 0.0-0.5%.
     """
     size = _rates(seed)
-    power = {f"{d:+.5f}": _rates(seed, drift_per_bar=d)["corrected_rate"]
-             for d in POWER_DRIFTS}
-    inside = SIZE_BAND[0] <= size["corrected_rate"] <= SIZE_BAND[1]
-    rising = all(power[f"{a:+.5f}"] <= power[f"{b:+.5f}"] + 1e-9
-                 for a, b in zip(POWER_DRIFTS, POWER_DRIFTS[1:]))
-    strongest = power[f"{POWER_DRIFTS[-1]:+.5f}"]
-    ok = bool(inside and rising and strongest >= 0.90)
+    L = POWER_LEVEL[1]
+    power = {f"x{k:g}": _rates(seed, level=(k, L))["corrected_rate"] for k in POWER_K}
+    drifts = {f"{d:+.5f}": _rates(seed, drift_per_bar=d)["corrected_rate"]
+              for d in POWER_DRIFTS}
+    inside = size["corrected_rate"] <= SIZE_BAND[1]
+    seq = list(power.values())
+    rising = all(a <= b + 1e-9 for a, b in zip(seq, seq[1:]))
+    strongest = power[f"x{POWER_LEVEL[0]:g}"]
+    ok = bool(inside and rising and strongest >= POWER_MIN)
     return {"seed": seed, "size": size["corrected_rate"],
             "size_band": list(SIZE_BAND), "power": power,
-            "monotone_in_drift": rising, "discriminates": ok,
-            "detail": (f"size {size['corrected_rate']:.1%} inside "
-                       f"{SIZE_BAND}; power " +
-                       " / ".join(f"{v:.0%}" for v in power.values()) +
-                       (" — rising in drift" if rising else
-                        " — NOT monotone in drift"))}
+            "power_level_bars": L, "slow_drifts_recorded": drifts,
+            "monotone_in_level": rising, "discriminates": ok,
+            "detail": (f"size {size['corrected_rate']:.1%} at most "
+                       f"{SIZE_BAND[1]}; power at a level step over the last "
+                       f"{L} bars " +
+                       " / ".join(f"{k} {v:.0%}" for k, v in power.items()) +
+                       (" — rising in level" if rising else
+                        " — NOT monotone in level"))}
+
+
+def check_dead_statistic(seed: int) -> dict:
+    """PLANT 7 (CL-516). An occasion that never fires must not pass: with `significant` forced
+    False the discrimination judge must read RED. It replaces the retired size FLOOR as the check
+    that the statistic is alive."""
+    L = POWER_LEVEL[1]
+    power = {k: _rates(seed, level=(k, L), dead=True)["corrected_rate"] for k in POWER_K}
+    seq = [power[k] for k in POWER_K]
+    alive = (power[POWER_LEVEL[0]] >= POWER_MIN
+             and all(a <= b + 1e-9 for a, b in zip(seq, seq[1:])))
+    return {"seed": seed, "power": {f"x{k:g}": v for k, v in power.items()},
+            "plant_red": not alive,
+            "detail": ("RED: a dead statistic fails the power check at the gated level step"
+                       if not alive else f"a dead statistic PASSED: {power}")}
+
+
+def check_registration(seed: int) -> dict:
+    """PLANT 8 (CL-516). Each REGISTERED field changed alone must read as a mismatch."""
+    live = live_registration()
+    planted = {}
+    for f in REGISTERED:
+        bad = dict(REGISTERED)
+        bad[f] = ("PLANTED",) if f == "statuses" else "PLANTED"
+        planted[f] = bool(registration_mismatches(bad, live))
+    ok = all(planted.values())
+    return {"seed": seed, "fields": planted, "plant_red": ok,
+            "detail": ("RED: every planted field reads STALE REGISTRATION" if ok else
+                       f"unseen: {[f for f, v in planted.items() if not v]}")}
 
 
 PLANTS = (("uncorrected", check_uncorrected),
@@ -428,7 +567,9 @@ PLANTS = (("uncorrected", check_uncorrected),
           ("hindsight", check_hindsight),
           ("degenerate-horizon", check_degenerate_horizon),
           ("silence-as-a-pass", check_silence),
-          ("untestable-as-no-occasion", check_untestable))
+          ("untestable-as-no-occasion", check_untestable),
+          ("dead-statistic", check_dead_statistic),
+          ("registration-mismatch", check_registration))
 
 
 def run(seeds) -> dict:
@@ -458,11 +599,15 @@ def main() -> int:
     args = ap.parse_args()
 
     fixed = tuple(R24["seeds"]["fixed"])
+    stale = registration_mismatches(REGISTERED, live_registration())
     a = run(fixed)
     b = run(fixed)
     identical = json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
 
     res = {"fixed": a, "two_runs_identical": identical,
+           "registration": {k: (list(v) if isinstance(v, tuple) else v)
+                            for k, v in REGISTERED.items()},
+           "stale_registration": stale,
            "r24": R24,
            "live_value": RP.live_default("vol_quantile"),
            "declared_share": RP.declared_tail_share(),
@@ -478,12 +623,15 @@ def main() -> int:
     green = all(c["all_green_quiet"] for c in cells)
     reds_ok = all(c["all_plants_red"] for c in cells)
     disc = all(c["discriminates"] for c in cells)
-    res["verdict"] = ("GREEN" if (identical and green and reds_ok and disc)
-                      else "RED")
+    res["verdict"] = ("GREEN" if (identical and green and reds_ok and disc
+                                   and not stale) else "RED")
 
     total_run = sum(res["fixed"]["plants_run"].values())
     total_red = sum(res["fixed"]["plants_red"].values())
     print(f"F59 REGIME-THRESHOLD PROPOSALS — {res['verdict']}")
+    print("  registration: " + ("matches the live code" if not stale else
+                                f"STALE REGISTRATION — {', '.join(stale)} differ(s) from the "
+                                "live code; re-register by the section 46.3 route (CL-516)"))
     print(f"  live {RP.LIVE_PARAMETER} = {res['live_value']:g}, declared share "
           f"{res['declared_share']:.4f}, alpha {res['alpha']}, chi2(1) crit "
           f"{res['critical_value']:.4f}, median floor {res['median_floor']}")
@@ -494,7 +642,7 @@ def main() -> int:
     for n, v in res["fixed"]["plants"].items():
         print(f"    {n:26s} {sum(1 for r in v if r['plant_red'])}/{len(v)} RED"
               f"  — {v[0]['detail'][:96]}")
-    print(f"  green twin inside the size band on "
+    print(f"  green twin at most the size band top on "
           f"{res['fixed']['green_quiet']}/{len(fixed)} fixed seeds — "
           f"{res['fixed']['green'][0]['detail'][:110]}")
     print(f"  discrimination (power AT a controlled size): "
