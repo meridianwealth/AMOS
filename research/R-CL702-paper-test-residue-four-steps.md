@@ -2,7 +2,7 @@
 
 Session A10, worktree wt-A10, 2026-12-02. F177-PAPER-TEST-LOG-RESIDUE, row CL-702. Dispatched from batch B-2026-12-02. Ruling cell (vault `05-build/open-items.md`, row CL-702): *"YES — whether the planted rows already in the append-only paper log are archived, marked or kept as they are"*.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -94,3 +94,19 @@ NOT USED (could not be read in full text in this run): ISO 15489-1:2016 (paywall
 2. **A1 is legitimate preservation only in its staged form.** GA48 and 17a-4(f)(2)(i)(A) agree that a migrated source may go if the migration is tested before and after, the original is re-creatable, it is held a while, and the removal is approved and recorded. Step 1's A1 removed the original in the same act; that form is not supported. A staged A1 is: write the archive as a NEW file (no live byte touched), prove the reconstruction byte-exact against the four digests, hold the original, and remove it only on his recorded word.
 3. **K1 stands but cannot settle the question.** Marking (the CL-686 pattern) satisfies 1222.16 (b)(2)'s *"readily identified ... segregable"* without settling (a); it leaves the contradiction in force.
 4. **NARA's counter-view narrows A2 further**: even worthless transitory output goes through a schedule. Deletion without a recorded act stays dropped.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 The option step 2 added, A1s (staged archive), broken alone on the stores
+
+A1s: write a lossless archive as a NEW file, prove the reconstruction byte-exact against the source digests, keep the original for a hold period, and remove the original only on Hussain's recorded word, the removal itself recorded (GA48 s3; 17a-4(f)(2)(i)(A)). Measured 2026-12-02 on the live tree, read-only, by `research/measure_cl702_zstd_roundtrip.py` (results `research/measure_cl702_zstd_roundtrip.json`; the archive held in memory, nothing written).
+
+- **Format: the bespoke run-length form of step 1 is replaced by STANDARD zstd.** Python 3.14's stdlib `compression.zstd`, level 19, streaming: the four files (4,409,192,313 bytes) compress to **640,203 bytes** (decisions 638,978; entries 411; exits 359; realized 455), in 19.2 s, and decompress in 5.1 s to sha256 **identical on all four** (eca41a8e…, f0842851…, 2c36f555…, c6f8e963…, the step-1 digests). The run-length form was 71 KB but needs our own decoder to restore; plain zstd is restored by any zstd tool. Break of step 1's form: a restore that depends on this estate's code is a restore that dies with it. Dropped in favour of zstd; 569 KB is the price.
+- **Location.** `artifacts/cl702_paper_test_archive/` is not gitignored (`git check-ignore` returns nothing), so the archive is COMMITTED: it reaches the remote with the trunk and is append-only under S6 itself, which is the right home for evidence. Placed under `data/`, it would reach only the nightly D: copy. A 640 KB binary in git is acceptable; nothing larger is proposed.
+- **Interpreter.** `compression.zstd` exists from Python 3.14, the estate's pinned interpreter (`adaptive_apex/governance/environment.py`); a restore without it uses the zstd command-line tool on the same frames. Holds.
+- **The one door after removal.** `trade_recorder.read_decisions` returns an empty read for an absent file (*"if not os.path.exists(path): return out"*) and `count_decisions` then counts 0, so removal passes the door; a partial or rewritten file would be refused (*"shorter than its declared unkeyable prefix ... Refused"*), which is correct. The declaration `UNKEYABLE_DECLARED["artifacts/paper_test/decisions.jsonl"]` would then describe bytes that live only in the archive: it must name the archive in the same act. `tests/test_cl785_decision_key.py` pins the declaration's figures (lines 165-166), not the live file, so it does not move.
+- **Re-pollution.** The release the standing loops run is `r20261118-9af1181` (`releases/current/RELEASE.json`, commit 9af1181e, 2026-11-18), which carries CL-386's fix 6a45c7a3 (`git merge-base --is-ancestor`). The release before it (`r20261111-b88fad4`) did not, which fits the unexplained write of 2026-11-13 16:31 (route step 5) without proving it. Nothing current writes the folder.
+- **No live byte touched before the word.** Writing the archive READS the live files (no writer since 2026-11-13) and writes only the new archive. The removal is the only act on an existing live byte, and it is the act that waits.
+- **Duplication (addendum 411 item 7).** `adaptive_apex/governance/shared_watch.py` copies small shared files gzip-compressed, whole in memory, as a watcher; it is not an archiver for a 4.4 GB store and is not duplicated. No module archives a store (`capability_inventory --check` compress, zstd, run-length, migrate). Holds.
+
+A1s survives every break measured. Its hold period is a new figure but not in a decision path; it is set in 3.3 with its basis.

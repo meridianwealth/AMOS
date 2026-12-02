@@ -1,0 +1,53 @@
+{
+ "root": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod",
+ "files": {
+  "decisions.jsonl": {
+   "src_bytes": 4405447413,
+   "zstd_bytes": 638978,
+   "back_bytes": 4405447413,
+   "sha256_src": "eca41a8e4b1b8435cf5f2ff1edb92b1a10377efe6c4e2f56ae39e682333dbf80",
+   "sha256_back": "eca41a8e4b1b8435cf5f2ff1edb92b1a10377efe6c4e2f56ae39e682333dbf80",
+   "sha256_zstd": "a52eee2f4bedb51db967f010b25c30c435d3917afb43cf81d73232f3f53852ee",
+   "identical": true,
+   "compress_s": 19.2,
+   "decompress_s": 5.1,
+   "level": 19
+  },
+  "entries.jsonl": {
+   "src_bytes": 1235000,
+   "zstd_bytes": 411,
+   "back_bytes": 1235000,
+   "sha256_src": "f0842851fd220f3f89daf4ef5958a4938150a47af865ad747e12c9d3d24b38b1",
+   "sha256_back": "f0842851fd220f3f89daf4ef5958a4938150a47af865ad747e12c9d3d24b38b1",
+   "sha256_zstd": "0b8e33bdd8058f9dd50efd649288b9281c782217103be02f182a373917b584e7",
+   "identical": true,
+   "compress_s": 0.0,
+   "decompress_s": 0.0,
+   "level": 19
+  },
+  "exits.jsonl": {
+   "src_bytes": 1041200,
+   "zstd_bytes": 359,
+   "back_bytes": 1041200,
+   "sha256_src": "2c36f5552dbc482a8ca22a7d64529854d554ddc07e332400b3774d22de1542e0",
+   "sha256_back": "2c36f5552dbc482a8ca22a7d64529854d554ddc07e332400b3774d22de1542e0",
+   "sha256_zstd": "62ae7d370bdae082935958f3b7c118ac66edd642235fc1bfe2301469daa5f390",
+   "identical": true,
+   "compress_s": 0.0,
+   "decompress_s": 0.0,
+   "level": 19
+  },
+  "realized_trades.jsonl": {
+   "src_bytes": 1468700,
+   "zstd_bytes": 455,
+   "back_bytes": 1468700,
+   "sha256_src": "c6f8e963bceb79faa238d45b196460d585415b9d56a33dad2d1a25135c288f96",
+   "sha256_back": "c6f8e963bceb79faa238d45b196460d585415b9d56a33dad2d1a25135c288f96",
+   "sha256_zstd": "02a4cd76cb11c783c2e0bc2d80277e9e4313b1fa6c1510874af32b1e4fab013f",
+   "identical": true,
+   "compress_s": 0.0,
+   "decompress_s": 0.0,
+   "level": 19
+  }
+ }
+}
