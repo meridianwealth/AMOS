@@ -1,0 +1,98 @@
+{
+ "C1": true,
+ "C2": true,
+ "C3": true,
+ "C4": {
+  "count": 0,
+  "evidence": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\forward\\execution_quotes.jsonl: no measurable live or probe execution (absent)",
+  "held": true,
+  "state": "NOT_YET"
+ },
+ "R24": {
+  "green": [
+   "occasion_readers.read_execution_record as shipped"
+  ],
+  "red": [
+   "P1: an unquoted live or probe row counts as the event (pre-mortem (i))",
+   "P2: an unreadable store reads NOT_YET and hides a fill (pre-mortem (ii))",
+   "P3: a history-sourced row counts as the event (step 2's reader-confuses-who-acted misfire)"
+  ],
+  "same_path": "every arm reads the same scratch store through read_execution_record; a plant replaces exactly one shipped name and nothing else",
+  "seeds": {
+   "fixed": [
+    1017
+   ],
+   "fresh": [
+    2026120219
+   ]
+  }
+ },
+ "gate": "mc_cl1017_occasion_reader",
+ "prereg": "36f801cc",
+ "seeds": {
+  "1017": {
+   "P1": {
+    "false_arrived": 155,
+    "false_not_yet": 0,
+    "right": 1845,
+    "unreadable_missed": 0
+   },
+   "P2": {
+    "false_arrived": 0,
+    "false_not_yet": 0,
+    "right": 1575,
+    "unreadable_missed": 425
+   },
+   "P3": {
+    "false_arrived": 143,
+    "false_not_yet": 0,
+    "right": 1857,
+    "unreadable_missed": 0
+   },
+   "SHIPPED": {
+    "false_arrived": 0,
+    "false_not_yet": 0,
+    "right": 2000,
+    "unreadable_missed": 0
+   },
+   "truth": {
+    "ARRIVED": 901,
+    "NOT_YET": 674,
+    "UNREADABLE": 425
+   }
+  },
+  "2026120219": {
+   "P1": {
+    "false_arrived": 148,
+    "false_not_yet": 0,
+    "right": 1852,
+    "unreadable_missed": 0
+   },
+   "P2": {
+    "false_arrived": 0,
+    "false_not_yet": 0,
+    "right": 1584,
+    "unreadable_missed": 416
+   },
+   "P3": {
+    "false_arrived": 136,
+    "false_not_yet": 0,
+    "right": 1864,
+    "unreadable_missed": 0
+   },
+   "SHIPPED": {
+    "false_arrived": 0,
+    "false_not_yet": 0,
+    "right": 2000,
+    "unreadable_missed": 0
+   },
+   "truth": {
+    "ARRIVED": 905,
+    "NOT_YET": 679,
+    "UNREADABLE": 416
+   }
+  }
+ },
+ "verdict": "ADOPT",
+ "worlds": 2000
+}

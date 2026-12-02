@@ -277,3 +277,32 @@ error path:
 adopted and the provisional build is withdrawn, not tuned against the gate. A C4 mismatch is a finding
 about the store and is reported, not fixed in the reader. Every run is counted in the results, and a
 smoke run counts as a run.
+
+## 5. Step 4 — results (pre-registration 36f801cc, gate 86d4a5b6, every run counted): ADOPT
+
+One scored run, 2026-12-02, of `scripts/mc_cl1017_occasion_reader.py` at its committed bytes, driving
+`adaptive_apex/governance/occasion_readers.py` as committed in fca29cb8 (built after the gate, unchanged
+since the run). No other run, smoke or scored, was made. Record:
+`artifacts/mc_cl1017_occasion_reader/mc_cl1017_1017_2026120219.json`. Exit 0.
+
+| Seed | Truth (ARRIVED / NOT_YET / UNREADABLE) | SHIPPED wrong | P1 false ARRIVED | P2 UNREADABLE missed | P3 false ARRIVED |
+|---|---|---|---|---|---|
+| 1017 (fixed) | 901 / 674 / 425 | 0 of 2,000 | 155 | 425 | 143 |
+| 2026120219 (fresh) | 905 / 679 / 416 | 0 of 2,000 | 148 | 416 | 136 |
+
+- **C1 HELD.** SHIPPED read truth in all 4,000 worlds: 0 false ARRIVED, 0 false NOT_YET, 0 UNREADABLE
+  missed.
+- **C2 HELD.** Every plant read worlds wrong on both seeds (136 to 425), so the gate sees each fault it was
+  built for.
+- **C3 HELD.** The second run of seed 1017 reproduced the per-arm counts exactly.
+- **C4 HELD.** On the live tree, CL-1017 reads NOT_YET with 0 qualifying rows (*"no measurable live or
+  probe execution (absent)"*), matching step 1's M1.
+
+**Verdict: ADOPT**, by the rule fixed in section 4. The reader is adopted PROVISIONALLY under
+R-CL1017-1. The deferral itself is still his to record.
+
+**A finding the build met (logged through the door, not fixed here).** `execution_record.read_rows`
+returns `[]` for any path that is not a file, a directory included. Its own docstring says *"[] when the
+store is absent"*: a directory is not absent, so a store that cannot be read reads as empty, and E2-4
+would score on the historical legs alone. The reader does not inherit this: it reads such a path as
+UNREADABLE, which is the gate's "directory" fault.
