@@ -4,7 +4,9 @@ Session A4, worktree wt-A4, 2026-12-02. The hand is F130-F59-GATE-REGISTRATION (
 
 Head measured: 01c8b294 (wt-A4 after `tools/worktree.py sync`).
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
+
+**Simulation leg:** scripts/mc_cl516_registration.py
 
 Section 7 is step 1 of the four steps for ruling CL-516: each option broken alone, measured on the stores. Steps 2 to 4 are owed (section 8).
 
@@ -254,3 +256,35 @@ O5 changes one check, keeps F65 unmoved, and answers each pre-mortem item:
 - All of C1-C6 hold: O5 is adopted as registered, and section 11's build carries exactly these numbers into `scripts/mc_f59_regime_proposals.py`.
 - Any criterion fails: O5 is NOT adopted as registered. The failure is reported, the gate is not re-tuned on these seeds, and the accepted-reds entry stays.
 - Nothing in this section is amended after the gate script is committed. An amendment before that is struck in place with its reason.
+
+## 13. Step 4 results: the deciding run against the pre-registration (6d8e8000)
+
+The gate `scripts/mc_cl516_registration.py` was committed alone at b7b7da8b, after the pre-registration 6d8e8000 and before any scored run, and was not edited after it. Run once at b7b7da8b on the live labeller (FILTERED-2 plus rule E). Record: `artifacts/mc_cl516_registration/run_2026-12-02.json`. **Verdict GREEN: C1-C6 all hold.**
+
+| Deciding seed | twin raw / corrected | C1 size at most 0.10 | C2 power at L 750, k 1.5 / 2.0 / 3.0 (bound 0.75 at 3.0) | C3 raw at least 0.25 | C5 dead RED | over-size RED |
+|---|---|---|---|---|---|---|
+| 5160001 | 44.0% / 0.0% | yes | 31.0 / 63.0 / **90.5%** | yes | yes | yes |
+| 5160002 | 46.5% / 0.5% | yes | 28.0 / 63.5 / **88.0%** | yes | yes | yes |
+| 5160003 | 43.0% / 0.0% | yes | 29.5 / 68.0 / **91.0%** | yes | yes | yes |
+
+Plants and pin:
+- **C4.** The rule chose drift **-0.0003**, as section 1 predicted. A raising world was found on 20 of 20 plant seeds, and the hindsight plant read RED on 20 of 20.
+- **C6.** No live mismatch. Each single-field planted mismatch, 7 of 7, read STALE REGISTRATION.
+
+RECORDED, not judged:
+- Size floor: the twin's corrected rate is 0.0-0.5%, so the retired 0.01 floor would fail, as section 7 said.
+- Power at the estate's measured level ratios: k 0.75 at 2.0-4.5% (L 500) and 8.5-11% (L 750); k 1.25 at 2.5-5% and 5.5-6.5%; k 1.5 at L 500 at 13.5-16.5%.
+- Fresh seed 39952: twin 0.0%, power 28.5 / 67.5 / 90.5%.
+
+**Reading by the decision rule: O5 is adopted as registered, PROVISIONAL as R-CL516-1.** Section 11's build carries these numbers into `scripts/mc_f59_regime_proposals.py`:
+- the size top 0.10, with the floor recorded;
+- power at a level x3.0 over the last 750 bars at least 0.75, monotone across k 1.5 / 2.0 / 3.0;
+- raw at least 0.25;
+- hindsight drift -0.0003 with ten tries a seed;
+- the registration pin.
+
+**Finding carried to O-1 (this run).** At the level changes the estate actually shows, the live occasion fires on 2-17% of worlds. On the k 0.75 cells that is roughly its size. The regime class's silence since 2026-10-09 is what this statistic produces on real changes.
+
+**One deviation from O5 (g), stated before the build.** The accepted-reds entry for F59's gate is LEFT in place in the provisional build. `tests/test_cl474_accepted_reds.py` pins it by name (its `GF59` fixtures), and removing a ruling's accepted RED is the ruling's own act. It leaves on Hussain's confirm of R-CL516-1, with those fixtures moved in the same act. A GREEN gate is not affected by an entry that only excuses RED clauses.
+
+**Agreement (step 4):** the deciding run agrees with the development figures (power 88-91% against 88-89%, hindsight -0.0003). It disagrees with nothing pre-registered.
