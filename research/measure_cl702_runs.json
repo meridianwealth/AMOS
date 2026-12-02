@@ -1,0 +1,130 @@
+{
+ "root": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod",
+ "files": {
+  "decisions.jsonl": {
+   "path": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod\\artifacts\\paper_test\\decisions.jsonl",
+   "distinct": 123,
+   "runs": 1129008,
+   "rle_json_bytes": 10674029,
+   "rle_gzip9_bytes": 73574,
+   "unparseable_distinct_count": 17,
+   "unparseable_distinct": [
+    {
+     "id": 106,
+     "len": 3519,
+     "head": "\": \"taker\", \"schedule_id\": \"KRAKEN_BTC_USD_SPOT_TAKER\", \"schedule_version\": \"1\",",
+     "tail": "00000000003, \"realistic_edge_to_cost\": 0.8775000000000001}\r\n",
+     "rows": 5
+    },
+    {
+     "id": 107,
+     "len": 3519,
+     "head": "\": \"taker\", \"schedule_id\": \"KRAKEN_BTC_USD_SPOT_TAKER\", \"schedule_version\": \"1\",",
+     "tail": "00000000003, \"realistic_edge_to_cost\": 0.8775000000000001}\r\n",
+     "rows": 8
+    },
+    {
+     "id": 108,
+     "len": 3519,
+     "head": "\": \"taker\", \"schedule_id\": \"KRAKEN_BTC_USD_SPOT_TAKER\", \"schedule_version\": \"1\",",
+     "tail": "00000000003, \"realistic_edge_to_cost\": 0.8775000000000001}\r\n",
+     "rows": 2
+    },
+    {
+     "id": 109,
+     "len": 3519,
+     "head": "\": \"taker\", \"schedule_id\": \"KRAKEN_BTC_USD_SPOT_TAKER\", \"schedule_version\": \"1\",",
+     "tail": "00000000003, \"realistic_edge_to_cost\": 0.8775000000000001}\r\n",
+     "rows": 7
+    },
+    {
+     "id": 110,
+     "len": 3482,
+     "head": "C_USD_SPOT_TAKER\", \"schedule_version\": \"1\", \"schedule_effective_from\": \"2026-05-",
+     "tail": "00000000003, \"realistic_edge_to_cost\": 0.8775000000000001}\r\n",
+     "rows": 2
+    },
+    {
+     "id": 111,
+     "len": 3519,
+     "head": "\": \"taker\", \"schedule_id\": \"KRAKEN_BTC_USD_SPOT_TAKER\", \"schedule_version\": \"1\",",
+     "tail": "00000000003, \"realistic_edge_to_cost\": 0.8775000000000001}\r\n",
+     "rows": 3
+    },
+    {
+     "id": 112,
+     "len": 3519,
+     "head": "\": \"taker\", \"schedule_id\": \"KRAKEN_BTC_USD_SPOT_TAKER\", \"schedule_version\": \"1\",",
+     "tail": "00000000003, \"realistic_edge_to_cost\": 0.8775000000000001}\r\n",
+     "rows": 4
+    },
+    {
+     "id": 113,
+     "len": 3519,
+     "head": "\": \"taker\", \"schedule_id\": \"KRAKEN_BTC_USD_SPOT_TAKER\", \"schedule_version\": \"1\",",
+     "tail": "00000000003, \"realistic_edge_to_cost\": 0.8775000000000001}\r\n",
+     "rows": 1
+    },
+    {
+     "id": 114,
+     "len": 3519,
+     "head": "\": \"taker\", \"schedule_id\": \"KRAKEN_BTC_USD_SPOT_TAKER\", \"schedule_version\": \"1\",",
+     "tail": "00000000003, \"realistic_edge_to_cost\": 0.8775000000000001}\r\n",
+     "rows": 2
+    },
+    {
+     "id": 115,
+     "len": 37,
+     "head": "ll, \"realistic_edge_to_cost\": null}\r\n",
+     "tail": "ll, \"realistic_edge_to_cost\": null}\r\n",
+     "rows": 2
+    },
+    {
+     "id": 116,
+     "len": 3519,
+     "head": "\": \"taker\", \"schedule_id\": \"KRAKEN_BTC_USD_SPOT_TAKER\", \"schedule_version\": \"1\",",
+     "tail": "00000000003, \"realistic_edge_to_cost\": 0.8775000000000001}\r\n",
+     "rows": 1
+    },
+    {
+     "id": 117,
+     "len": 3519,
+     "head": "\": \"taker\", \"schedule_id\": \"KRAKEN_BTC_USD_SPOT_TAKER\", \"schedule_version\": \"1\",",
+     "tail": "00000000003, \"realistic_edge_to_cost\": 0.8775000000000001}\r\n",
+     "rows": 5
+    }
+   ],
+   "rle_zstd_bytes": 70047
+  },
+  "entries.jsonl": {
+   "path": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod\\artifacts\\paper_test\\entries.jsonl",
+   "distinct": 1,
+   "runs": 1,
+   "rle_json_bytes": 756,
+   "rle_gzip9_bytes": 339,
+   "unparseable_distinct_count": 0,
+   "unparseable_distinct": [],
+   "rle_zstd_bytes": 357
+  },
+  "exits.jsonl": {
+   "path": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod\\artifacts\\paper_test\\exits.jsonl",
+   "distinct": 1,
+   "runs": 1,
+   "rle_json_bytes": 644,
+   "rle_gzip9_bytes": 316,
+   "unparseable_distinct_count": 0,
+   "unparseable_distinct": [],
+   "rle_zstd_bytes": 325
+  },
+  "realized_trades.jsonl": {
+   "path": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod\\artifacts\\paper_test\\realized_trades.jsonl",
+   "distinct": 1,
+   "runs": 1,
+   "rle_json_bytes": 881,
+   "rle_gzip9_bytes": 362,
+   "unparseable_distinct_count": 0,
+   "unparseable_distinct": [],
+   "rle_zstd_bytes": 390
+  }
+ }
+}
