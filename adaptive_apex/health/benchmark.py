@@ -2758,6 +2758,9 @@ FAULT_CLASS: Dict[str, str] = {
     # blob landing's merge-forward doubles a row the working copy already
     # holds at another point
     "CL-1027": "K08",
+    # CL-NEW: HC.plants.harness reads GREEN on a 21-day-old plant seed; the
+    # launched runs leave a 0-byte log
+    "CL-1028": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
