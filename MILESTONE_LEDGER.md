@@ -115366,3 +115366,42 @@ LEFTOVERS: ~~a reader that opens a decisions.jsonl with its own json loop bypass
 FILES. Build 3a4799cf: `adaptive_apex/runtime/trade_recorder.py` (module docstring, `DECISION_SCHEMA_VERSION`, `DecisionKeyAbsent`, `decision_key`, `Unkeyable`, `UNKEYABLE_DECLARED`, `DecisionRead`, `read_decisions`, `count_decisions`, `TradeRecorder.record_decision`), `adaptive_apex/runtime/paper_bot.py` (`PaperBot.on_market_event` decision payload), `tests/test_cl785_decision_key.py` (new), `research/R-CL785-decision-key.md` (new). Split 2ad82033: `tools/fold_clusters.py` (CLUSTERS). Vault `05-build/open-items.md` (the CL-785 and D10 Status cells). `adaptive_apex/governance/fold_notes/F23-TESTING-ENGINE-LOG.json`. `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-12-02 (session A4):* the two LEFTOVERS lines above each carried a semicolon, which tools/handoff_check.py leftovers_lines splits on ("re.split(r";\s+(?=\S)""), so L read three untagged fragments. Each line is rewritten after its struck original, without the semicolon, and each bare tag, which L does not admit (a LIMIT tag must read LIMIT and a dash and a reason), is replaced by a well-formed one; the old words stay struck in order on the same line, with each strike closed after the semicolon so the splitter does not cut inside it. Checked by tools/handoff_check.py F23-TESTING-ENGINE-LOG --no-tests, L before BAD (3 untagged), after re-run below.
+
+## Addendum 1503 — F20 / CL-1028 BUILT: HC.plants.harness reads whether each weekly launch COMPLETED and names a dark harness, never GREEN off an old seed; the launcher breaks away from the nightly's job, as its two sister launchers do (session A8, worktree wt-A8, 2026-12-02)
+
+Session A8, worktree wt-A8. Row CL-1028 (K04) was logged by A10 into F20 and handed by amos-assistant on 2026-12-02. Its needs-ruling cell reads "no"; it is a health upgrade (Hussain, 2026-10-05: no ruling wait).
+
+**The defect, routed (R4 step 5, the store; `research/R-CL1028-plant-harness-dark.md`).**
+- `adaptive_apex/health/plant_weekly.py`'s docstring says *"the receipt names the seed and its age. No complete seed is UNMEASURED, never a stale reading passed off as fresh."*
+- The live harness ledger (evidence@b9c960798f43) reads HC.plants.harness GREEN on 2026-11-22 and 2026-11-29 from seed 20261108, *"fresh seed 20261129 launched: yes"*.
+- On the live `data/plants`, read 2026-12-02:
+  - Manifests exist for every weekly seed up to 20261108, and none after.
+  - Runs 20261122 and 20261129 were launched, and left no manifest anywhere under `C:\dev\AdaptiveApex`.
+  - EVERY run log is 0 bytes, including 20261108, whose run completed. So the missing manifest is the failure sign, not the empty log.
+  - No nightly ran from 2026-11-13 to 2026-11-16, so there is no 20261115 run.
+
+**What was built, at f2a6c950.**
+- **The reader (the named gap).** `dark_seeds` names every run launched on an earlier run day, newer than the newest sound seed, that left no complete seed.
+  - The receipt then reads AMBER *"HARNESS DARK"*, with every dark seed named and the reading aged in days, in place of GREEN.
+  - Tonight's own launch is not judged: a detached run is read the week after.
+  - No new number: "dark" is structural.
+- **The launcher (the probable cause).** `launch_harness` adds `CREATE_BREAKAWAY_FROM_JOB`, as `release_promotion._DETACHED` (2026-10-28, *"so the task's one-hour limit cannot take it down with the nightly"*) and `ruled_behaviour._DETACHED` already launch.
+  - The promotion runs launched on the same nights survived. The plant runs did not.
+  - It is NOT proven to be the cause, because seeds 20261011 to 20261108 completed without the flag. The 2026-12-06 weekly tier reads it, through the new receipt.
+
+**Proof.**
+- `tests/test_cl1028_plant_harness_dark.py`: the RED plant (the live 11-29 layout) fails on HEAD, reading GREEN *"every one of 192 cells was judged; none raised"*. The GREEN twin (last week's launch completed) passes before and after. After the build: 2 collected, 2 passed.
+- Every test file importing `plant_weekly`: 29 collected, 29 passed.
+- Replayed read-only on the live `data/plants`:
+  - 2026-11-29 reads AMBER: *"HARNESS DARK — 1 launched run(s) left no complete seed: 20261122; this week's doors/power/leak readings are read from seed 20261108, 21 days old."*
+  - 2026-12-06 reads AMBER, with 20261122 and 20261129 named, 28 days old.
+  - 2026-11-08 and 2026-11-22 read GREEN.
+
+**Learn (step 23).** A launcher written beside two siblings that already carried the job-breakaway flag did not carry it. The receipt read the launch's return value as "ran". The step skipped was R4 step 4 (who CONSUMES the value): "launched: yes" was consumed as evidence of a run.
+
+RULINGS: none yet; none needed (a health upgrade, and the row reads "no").
+
+FILES. adaptive_apex/health/plant_weekly.py, tests/test_cl1028_plant_harness_dark.py, research/R-CL1028-plant-harness-dark.md (f2a6c950); MILESTONE_LEDGER.md (this addendum).
+
+LEFTOVERS: whether CREATE_BREAKAWAY_FROM_JOB ends the darkness is unproven — `LIMIT — the 2026-12-06 weekly tier reads it through HC.plants.harness, and a second AMBER week means the cause is still open`
+LEFTOVERS: HC.plants.leak and the CAPABILITY items P3.1 and P4.2 still read the newest sound seed as the week's exercise with no age of their own — `LIMIT — the harness receipt now names the age beside them, and each reader's own aging is not built here`
