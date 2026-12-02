@@ -116522,9 +116522,11 @@ FILES. `adaptive_apex/governance/experiment_exits.py` (new), `adaptive_apex/heal
 
 *Dated note under addendum 1526, 2026-12-02 (session A15, F263):* the LEFTOVERS line above is struck and restated here as three tagged lines, because its semicolon split it into untagged items (`tools/handoff_check.py` L). Nothing else in the addendum changes.
 
-LEFTOVERS: OWED the coordinator's session-start line, `tools/hooks/session_start.py` `compose` calling `experiment_exits.lines` for amos-assistant only, not built because A12 holds `session_start.py::compose` under F171, and until it lands the nightly receipt is the only reader — `LIMIT — owed session-start line, held by A12 under F171`
+~~LEFTOVERS: OWED the coordinator's session-start line, `tools/hooks/session_start.py` `compose` calling `experiment_exits.lines` for amos-assistant only, not built because A12 holds `session_start.py::compose` under F171, and until it lands the nightly receipt is the only reader — `LIMIT — owed session-start line, held by A12 under F171`~~ *(struck 2026-12-02, built: see the dated note below)*
 LEFTOVERS: R-CL989-1, keep or drop the coordinator's figure check, a spend and Hussain's — `RULING CL-989`
 LEFTOVERS: the coordinator Stop hook's switch to blocking (EX-COORD-STOP-REPORT), overdue on his 2026-11-13 ruling — `RULING CL-616`
+
+*Dated note under addendum 1526, 2026-12-02, later (session A15, F263):* two corrections, both PROVISIONAL under R-CL989-2. (1) The owed session-start line is BUILT at 17aac289: `tools/hooks/session_start.py` `experiment_exit_lines` gives amos-assistant one line per due exit, before the budget cut, once A12 released `compose`. (2) The disposition rule above is AMENDED. Reading the id and the word anywhere in one paragraph was satisfied by this addendum's own Built paragraph, which cleared both exits with no ruling. The live replay found it, and gate trial 2 (f3f9981) is GREEN with that case planted (P4). A disposition is now the experiment's id written immediately before the word, then the verdict. `research/R-CL989-experiment-exit.md` section 16 has the details. Tests: tests/test_cl989_experiment_exits.py 11 passed; focused 305 collected, 305 passed.
 
 ## Addendum 1527 — R-CL1015-1 RULED by Hussain, "recommendation taken": option R stays as built (c5d305d9), and the RED of scripts/mc_rcl1015_1_record_check.py is accepted on clause D2, and on D3 in its q = 0 cells only (session A5, worktree wt-A5, 2026-12-02)
 
