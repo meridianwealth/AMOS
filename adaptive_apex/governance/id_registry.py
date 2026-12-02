@@ -3359,6 +3359,9 @@ CL_DISPOSITION: dict = {
     # re-used when the suite record shows the node GREEN after it (red_cause.stale_hint); PROVISIONAL R-CL1015-1
     # option R. Build c5d305d9
     "1015": FOLDED_DONE,
+    # F22 (session A5, 2026-12-02, ledger addendum 1530; vault 171804fc): CL-1037 the two LIVE_BYTES plants of
+    # tests/test_register_order_seq_handles.py make their own live one-digit row in a copy. Fix d0ebf224
+    "1037": FOLDED_DONE,
     # F153 (session A8, 2026-12-02, ledger addendum 1497; vault 03ca89b0): CL-964 R-CL964-1 PROVISIONAL, IOC stays for
     # live sub-day Kraken orders; the fee-counted gate on 30 unseen days FAILS for every T (results 68806b28)
     "964": FOLDED_DONE,
