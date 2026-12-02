@@ -269,3 +269,47 @@ sizer, both read from paper equity, which the class figure overstates for 41 str
 2. Does any reader read UNPRICED as zero?
 3. Under the registration lags observed (6 to 50 days), how much error does the gross stretch put into the
    forward score and the sizer before the judge-time price arrives, compared with the class figure today?
+
+## 4. Step 3 — the recommendation, stated before any pre-registration (2026-12-02)
+
+**RECOMMEND T.** Condition 3 is answered with no new number, as follows.
+
+1. **Condition 3 is MET for the instruments.** All 46 of 46 live paper strategies resolve a registry rate
+   (section 1.2). The list of eight from 2026-10-15 is dissolved by registration (the five ABSENT), by void
+   (MXNZAR x2), and by the rate's size invariance (ISUS). Nothing is left to register before the build.
+2. **The residual is ruled as "UNPRICED, never zero, priced at the judge day".**
+   - A paper bar with no schedule known on its date steps as usual. Its fill records an UNPRICED charge, carrying
+     the registry's reason.
+   - Every decision reader either prices that fill from the registry as of the judge day, or reads the strategy
+     UNMEASURED.
+   - The decision readers are: `t2_live_run._paper_fills_bps`; the three `evidence_sizing` callers without a fee
+     series (`budget_estimator`, `dynamic_envelope`, `trading_headline`); and the T2 sizer's own call.
+   - There is no class fallback and no skipped bar.
+3. **The build follows ruling 737's condition 2.**
+   - `step_paper` and `step_paper_averaged` take the per-instrument registry RATE a side, resolved on each fill's
+     bar date. The registry call is `cost_dial.resolve_cost_dial`, with the bar's close as the share price for a
+     per-share leg. The notional is a placeholder: the rate is size-invariant by the module's contract.
+   - T2 keeps adding the flat and the impact (`restate`), unchanged.
+4. **The fills recorded before the build stay as stored (append-only).** Judge-time readers apply a signed
+   per-fill difference (judge-day rate minus recorded charge) through a signed variant of F101's
+   `fixed_fee_series` seam.
+
+**The basis of each choice (R1).**
+- **Judge day as the price date for an unpriced fill:** derived from the code. It is what `framework_deployment`
+  already does for every fill, so no new convention is introduced.
+- **Bar close as the share price:** chosen a priori. The fill is at the bar, and paper's pessimistic fill price
+  is derived from that close.
+- **Placeholder notional:** cited. `cost_dial._rate_and_size_terms` says *"the rate dial must be EXACTLY
+  size-invariant"*. The gate must show that the rate is equal at two notionals.
+
+**What T does that the check does not require (R3).** Condition 3 asks only that unpriceable instruments be
+registered or ruled. T goes further in two ways:
+- it gives a rule for every FUTURE admission that precedes its registration;
+- it corrects the 41 overstated forward scores already on the record, at read time, without rewriting a stored
+  row.
+
+**What stays Hussain's.** This is a provisional build, under the directions of 2026-11-20 (0766b79b) and
+2026-12-01. Two things remain his:
+- **re-opening 737 for a declared class fallback (T-F)** instead of UNPRICED;
+- **whether the 68 recorded fills should instead restart the forward window.** Addendum 789's rule restarts
+  nothing, because rule signals are unchanged (R-F95 W5).
