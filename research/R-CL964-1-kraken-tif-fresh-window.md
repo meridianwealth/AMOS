@@ -8,6 +8,8 @@
 
 **Four-step: step 3 of 4** *(added with step 3)*
 
+**Four-step: step 4 of 4** *(added with the pre-registration)*
+
 ## 1. Step 1: each option broken alone on our stores
 
 ### What is measured today (derived from data, 2026-12-02, read-only, live tree `Adaptive_Apex_OneClick_Prod`)
@@ -156,3 +158,64 @@ Each refinement answers a break from step 1 or step 2, and each figure has its b
 - The account's rung is found above tier 1: the gate is then read at that rung, and its margin decides, as R-CL803-2's step 3 said.
 
 **No new number enters a decision path.** The window, the floor and the interval level are the gate's, not the order path's.
+
+## 4. Step 4: pre-registration of the fresh-window time-in-force gate (R-CL964-1)
+
+*Committed 2026-12-02 by session A8 before any gate code exists and before the window's bytes are in this tree. The gate script gets its own commit, then the fetch and the run, then the results. It measures only. The 2026-11-11 ruling (IOC) stands whatever it reads, and nothing on the order path is built.*
+
+### The gate
+
+`scripts/mc_cl964_1_tif_fresh_window.py`.
+- It imports `scripts/mc_cl803_2_tif_fees.py` (as M) and `scripts/mc_cl521_tif.py` (as G), both UNCHANGED. That covers the fills, the latency arm, the fee arithmetic, the cells, `judge`, the plants' worlds and the day-block bootstrap.
+- It rebinds one constant at run time, `M.ALPHA = 0.05 / 6`, and says so in its output.
+- It writes only its record under `artifacts/mc_cl964_1_tif_fresh_window/` and carries an `R24` literal.
+
+### The window, F (the one real world, and the only one that decides)
+
+- BTC-USD.CC, through `adaptive_apex/series/minute_bars.fetch_window`: Binance public BTCUSDT 1-minute klines, keyed by each minute's close.
+- From 2026-11-01 00:00 UTC (inclusive) to 2026-12-01 00:00 UTC (exclusive).
+- Fetched ONCE, after the gate's commit, into `artifacts/mc_cl964_1_tif_fresh_window/minutes/` (`cache_dir`), never into the live store. That frozen file is what the gate reads.
+- Its sha256 is printed and written with the results. Expected: 43,200 minutes.
+- The gate does not read R1 or R2.
+
+### Arms, rungs, worlds
+
+- **Arms.** IOC (the baseline) against post-then-take at T = 1, 5 and 15. Three candidates, scored for the second time on real data (R1 was the first), so **six scorings**.
+- **Rungs.** (80,40), (60,30), (38,22), (30,15) and the zero plant (0,0), as in M. The fourth rung of Kraken's table is not run, as before.
+- **Latency.** q = 0, 0.5 and 1, as in M.
+- **Synthetic worlds.** S-twin, S-mom and S-rev (`G.synth`, 60 days), and the runaway S-run per T and rung (`M.synth_run`), at F's own minute volatility, exactly as `M.gate` builds them from its real world.
+- **Rules.** Reversal and momentum, 15-minute bars, H = 4: the toy rules, a stated limit (section 1).
+
+### Criteria (the same as R-CL803-2 section 105, with only these changes)
+
+- **C1, C4 and HOLDS** as `M.judge` computes them, at the interval level **1 − 0.05/6**.
+- **Leg 1 PASSES for a T** when every one of these holds:
+  - T HOLDS on F under both rules, at rung (80,40) and q = 0.5, on EVERY seed;
+  - all plants pass on every seed.
+- **More than one T may pass**, and none is preferred. The other rungs and q values are reported and do not decide.
+- **FAIL** when no T passes and every plant passes.
+- **VOID** when any plant fails. Nothing is concluded from a void run.
+
+### Plants
+
+- **G1 to G4, M's own, unchanged:** the zero-fee reproduction, S-rev must win, S-run must lose, and the fee-omission twin is caught.
+- **G5, the decision floor (new; R2's defect).** F holds at least 1,000 decisions under EACH rule. The basis is section 3.
+- **G6, the frozen bytes (new).** The sha256 of the window file read at scoring equals the sha256 printed at fetch, and the file's first and last minutes are 2026-11-01 00:01 and 2026-12-01 00:00.
+
+### Seeds
+
+- Fixed: 803, 1065 and 80302 (R-CL803-2's three).
+- Fresh: 96412, drawn now.
+- 2,000 bootstrap resamples per cell, as in M.
+
+### What the gate does not show
+
+- Kraken's own book (the proxy, Makarov & Schoar).
+- Adverse selection inside a minute.
+- Any held strategy.
+- The fourth rung.
+- The sender path for a post the venue cancels at arrival.
+
+**Simulation leg:** scripts/mc_cl964_1_tif_fresh_window.py
+
+**Agreement:** (as of this pre-registration) our one scored week and the step-2 sources agree on the SIGN: a resting order saves the fee spread and loses something to adverse selection. They disagree on the SIZE at a 40 bps gap. The sources measure about 1 bp, and our week measures a net saving of 33 to 46 bps at T = 5 and 15 on 5 day-blocks. This gate exists to test that size on 30 unseen days.
