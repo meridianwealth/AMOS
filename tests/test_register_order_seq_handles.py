@@ -106,21 +106,45 @@ def _set_blocked_cell(text, seq, value):
     return "".join(b + e for b, (_o, e) in zip(lines, pairs))
 
 
-def _live_one_digit_and_a_free_row(rows):
-    _by, _b, live_blockers, _u = RO.analyse(rows)
-    one = sorted(r.seq for r in rows if not r.settled and len(r.seq) == 2
-                 and r.seq[1].isdigit())
-    free = sorted(r.seq for r in rows if not r.settled and r.seq not in one
-                  and not live_blockers[r.seq])
-    assert one and free, "the live register has no live one-digit row"
-    return one[0], free[0]
+def _set_status_cell(text, seq, value):
+    pairs = RO.split_lines(text)
+    lines = [b for b, _e in pairs]
+    _start, header, rows, idx = RO._parse_lines(lines)
+    at = header.index("Status")
+    (i,) = [i for i, r in zip(idx, rows) if r.seq == seq]
+    lines[i] = RO._replace_cell(lines[i], at, value)
+    return "".join(b + e for b, (_o, e) in zip(lines, pairs))
+
+
+def _copy_with_a_live_one_digit_row(text, tmp_path):
+    """(text, handle, free row) on a COPY of the live register's bytes.
+
+    *(F22 / CL-1037, session A5, 2026-12-02; origin A1's F242 / CL-928, 90966f23:)* the plants needed the LIVE
+    register to hold an unsettled one-digit row, and red when it rightly settled its last one (D9, vault 97f79b2).
+    When the copy holds none, a settled one-digit row of the copy is reopened (its Status set to OPEN), so the plant
+    tests the handle reader on live bytes whatever the register's state. The vault is never written."""
+    def pick(t):
+        p = tmp_path / "pick.md"
+        p.write_bytes(t.encode("utf-8"))
+        rows = RO.parse(p)[2]
+        _by, _b, live_blockers, _u = RO.analyse(rows)
+        one = sorted(r.seq for r in rows if not r.settled and len(r.seq) == 2 and r.seq[1].isdigit())
+        free = sorted(r.seq for r in rows if not r.settled and r.seq not in one and not live_blockers[r.seq])
+        return rows, one, free
+    rows, one, free = pick(text)
+    if not one:
+        settled = sorted(r.seq for r in rows if r.settled and len(r.seq) == 2 and r.seq[1].isdigit())
+        assert settled, "the register holds no one-digit row at all"
+        text = _set_status_cell(text, settled[0], "OPEN")
+        rows, one, free = pick(text)
+    assert one and free, "no one-digit row could be made live in the copy"
+    return text, one[0], free[0]
 
 
 @live
 def test_LIVE_BYTES_a_row_planted_to_wait_on_a_live_one_digit_handle_is_held(
         tmp_path):
-    text = REGISTER.read_bytes().decode("utf-8")
-    handle, row = _live_one_digit_and_a_free_row(RO.parse(REGISTER)[2])
+    text, handle, row = _copy_with_a_live_one_digit_row(REGISTER.read_bytes().decode("utf-8"), tmp_path)
     p = tmp_path / "open-items.md"
     p.write_bytes(_set_blocked_cell(text, row, f"waits on {handle}.")
                   .encode("utf-8"))
@@ -133,8 +157,7 @@ def test_LIVE_BYTES_a_row_planted_to_wait_on_a_live_one_digit_handle_is_held(
 
 @live
 def test_LIVE_BYTES_TWIN_the_same_cell_naming_no_row_holds_nothing(tmp_path):
-    text = REGISTER.read_bytes().decode("utf-8")
-    handle, row = _live_one_digit_and_a_free_row(RO.parse(REGISTER)[2])
+    text, handle, row = _copy_with_a_live_one_digit_row(REGISTER.read_bytes().decode("utf-8"), tmp_path)
     ghost = next(f"{c}{d}" for c in "QVW" for d in "123456789"
                  if f"{c}{d}" not in {r.seq for r in RO.parse(REGISTER)[2]})
     p = tmp_path / "open-items.md"
