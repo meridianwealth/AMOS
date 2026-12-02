@@ -556,3 +556,22 @@ step 3 recommends. C1 fails: P1 is not built until the form test is narrowed
 and re-registered. C2r below 99%: the forms are re-measured before building
 P1, and L2 and H1 proceed. C3 or C4 fails: that mechanism is not built until
 its specification is repaired, re-registered and re-run.
+
+*Dated amendment to this pre-registration, 2026-12-02 (session A12),
+committed alone BEFORE the gate exists in any commit, as the method allows.*
+**H1's specification was wrong.** It said *"from `git status --porcelain
+--untracked-files=all` ... Git's own comparison is used, so a change in line
+endings alone (`core.autocrlf`) reads clean."* A smoke run of the gate's
+PLANTED parts only (no transcript or store was read, so this is not a result)
+showed otherwise. In a repository with `core.autocrlf=true`, a committed LF
+file rewritten with CRLF reads ` M` under `git status --porcelain`, while
+`git diff` reports no change. It was reproduced by hand in a scratch
+repository: `git status --porcelain` printed ` M f.py`, `git diff --stat`
+printed nothing, and `git ls-files --eol` read `i/lf w/crlf`. Status compares
+stat data and size; diff compares content after git's normalisation. **H1 is
+re-specified:** the tracked paths whose CONTENT differs from HEAD after
+normalisation (`git diff --name-status HEAD -- .claude/settings.json
+tools/hooks`), plus the untracked ones (`git ls-files --others
+--exclude-standard -- .claude/settings.json tools/hooks`). The criteria,
+plants (the RED arm still compares raw bytes), predictions and decision rule
+are unchanged.
