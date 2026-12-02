@@ -116061,3 +116061,80 @@ LEFTOVERS:
 - ~~the quote-sampling day for ATEYY.US and AIQUY.US — `RULING — R-CL1006-1 part 2, Hussain act`~~ *(struck 2026-12-02: the tag form, handoff_check reads RULING CL-n)* the quote-sampling day for ATEYY.US and AIQUY.US, ask R-CL1006-1 part 2, Hussain act — `RULING CL-1006`
 
 FILES. `adaptive_apex/governance/fold_notes/F10-LOOP-COST-INPUT.json` (new, dbb2d590). `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
+
+## Addendum 1517 — F203 / CL-790..795 researched to station 3: four of six "unratified" architecture rows are already stated in ARCH-06; CL-791 and CL-792 are closed on the record; two asks are READY (the §28 D5 environment ceiling, and §46.3 BLOCKED for five order-only scenarios); nothing is built (session A15, worktree wt-A15, 2026-12-02)
+
+Dispatched from batch B-2026-12-02, RESEARCH ONLY to station 3. F203 is a kept kind (Hussain,
+2026-11-20, *"yes for 1"*); amos-assistant confirmed on 2026-12-02: *"Take CL-790 and CL-794
+through the four steps and present them. Close CL-791 and CL-792 on the record, citing §21
+v1.1 and §28 D6. Build nothing."* The note is `research/R-F203-arch-ratifications.md`,
+READY on `tools/ask_readiness.py`. Its commits: stations and step 1 7dafcd14, step 2
+57fca2bc, step 3 8214d05d, pre-registration 0a755870, gate 17663b72, results 879b9394,
+re-fetch record 74383465.
+
+**Why the rows read "unratified".** They were written from `adaptive_apex/governance/authority.py`'s docstring of
+2026-07-28 (*"it is flagged for ratification, not settled here"*), which predates the
+ARCH-06 text that answers them: present at the vault's first snapshot (195d53c, 2026-08-05)
+or landed with §46.3's removal and blocked paths (5f0bd61, 2026-08-12). This is a stale
+document (addendum 411's first named cause).
+
+**CLOSED ON THE RECORD (amos-assistant's direction, 2026-12-02; no ask raised, R2):**
+- **CL-791 (`GOV-G3`)**: ARCH-06 §21, *"A4 is conferred by G6 and by no earlier gate
+  [AMENDED v1.1]"*. The code conforms: `adaptive_apex/governance/authority.py` `gates_required=(Gate.G6,)`.
+- **CL-792 (`GOV-G4`)**: ARCH-06 §28, *"[AMENDED v1.3] D6. RECOVERY is an environment
+  reachable from every stage, not a stage in its own right."* The code conforms
+  (`adaptive_apex/governance/authority.py`, docstring point 3 and `resolve`).
+
+**FOUND, and put to Hussain as asks:**
+- **R-CL790-1, the environment ceiling.** §28 *"[AMENDED v1.3] D5. Authority is capped by
+  ENVIRONMENT as well as by stage. The effective ceiling is the lower of the two."* is
+  unbuilt. The shipped resolver grants above D5 in **25 of 34** (stage, environment) cells,
+  for example Stage 1 / LOCAL A2 where D5 gives A1. Two of his records disagree: item #16
+  (M14 pre-registration, 2026-08-05, *"FIX3 GOVERNS"*, decided on the reading that the
+  suite's model was superseded) and addendum 256 (2026-09-11, *"D5 environment ceilings bind
+  regardless"*); M14-38's *"leave the gap open"* (2026-09-24) sits with item #16. Under a D5
+  cap the 16 authority test files ran **388 of 389**; the one failure is the pin that the
+  gap is open. Gate GREEN: A4 is reached at Stage 3 in CONTROLLED, so addendum 531's
+  refutation (a DERIVED table) does not reach D5's stated one. **Recommendation: build D5
+  as written; the question for him is D5, or strike it under §51.**
+- **R-CL794-1 (with CL-793), the order-only scenarios.** A1-3, A5-3, B3-1, J1-1 and G2-4 are
+  routed `SCENARIO_DEFECT` case (a) with no unblocker. Measured: each shipped oracle fails a
+  planted bad order and passes a good one, so none *"cannot produce a true verdict … whatever
+  the system does"* (§46.3); each is *"sound but cannot presently be exercised"*, which is
+  §46.3 BLOCKED. The gate verdict cannot move, because neither route is scored. The register
+  of CL-793 holds ONE NOT_APPLICABLE today (G4-3, already `Route.BLOCKED`), not ten.
+  **Recommendation: re-route the five to BLOCKED with five named unblockers, drop G4-3's
+  NOT_APPLICABLE label, and close GOV-Q2 and GOV-G5 together on §46.3.**
+- **R-CL795-1, the namespace** (READY as part of the note, recommendation only): 12 scenario
+  families (D1-D5, E1-E3, G1-G4) share codes with design decisions, Fix 3 escalation paths
+  and gates; `id_namespace.py --check G4` returns only GOV-G4. **Recommendation: declare four
+  spaces in `governance/id_registry.py`; rename nothing.**
+- **R-CL790-2, `scope` and `instruments`**: legacy 11's blocker #9 is discharged
+  (CP-VENUE-IDENTITY, addendum 1386). §12 is silent on how the fields constrain authority, so
+  G1's *"existing behaviour stands"* applies. **Recommendation: name the silence as a §51 gap
+  and keep authority global until he commissions the amendment.**
+
+**A correction made inside the note, struck there:** section 4 first said §46.3's REGISTER
+SIZE counts the five against the 180. Measured false: `removal.py` keeps SCENARIO_DEFECT
+declines in the register.
+
+**What this does that the check does not require (R3).** Nothing is built. The research
+names, with the measurement, which record governs each row. Two built pins become owed
+retirements once he rules: `test_the_environment_ceiling_is_NOT_enforced_and_that_is_the_RULING`,
+and the five `_DEMOTED` declines.
+
+RULINGS: none taken. Asked, through amos-assistant: R-CL790-1 (D5 governs, or strike it
+under §51), R-CL794-1 (BLOCKED for the five, closing GOV-Q2 and GOV-G5), R-CL795-1 (declare
+the id spaces), R-CL790-2 (name the §12 silence as a §51 gap). CL-791 and CL-792 closed on
+the record, not asked (R2).
+
+LEFTOVERS:
+- the environment ceiling of §28 D5, unbuilt until he rules R-CL790-1 — `RULING CL-790`
+- the five order-only scenarios re-routed to §46.3 BLOCKED, and G4-3's label, held until he rules R-CL794-1 — `RULING CL-794`
+- GOV-G5's close, ruled together with R-CL794-1 — `RULING CL-793`
+- the id spaces of R-CL795-1 — `RULING CL-795`
+
+FILES. `research/R-F203-arch-ratifications.md` (new), `research/R-F203-arch-ratifications.refetch.json`
+(new), `research/measure_f203_step1.py` (new), `research/measure_f203_oracle_plants.py` (new),
+`scripts/mc_f203_arch_readings.py` (new), `artifacts/mc_f203_arch_readings.json` (new),
+`MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
