@@ -115545,3 +115545,68 @@ RULINGS: none yet. PROVISIONAL R-CL881-1, self-resolved under amos-assistant's c
 LEFTOVERS: none
 
 FILES. `adaptive_apex/research/breaktest_record.py`, `adaptive_apex/health/lens_record.py`, `tools/breaktest_register.py` (new), `tools/handoff_check.py`, `FIX_DRILL.md` (dated addition), `tests/test_cl881_lens_registration.py` (new), `scripts/mc_r_cl881_1_lens_record.py` (new, f9531af0), `research/measure_r_cl881_1_options.py` (new, 9b1fa9a4), `research/R-CL881-1-breaktest-lens-record-four-steps.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1507 — F18-STATISTICAL-POLICY / CL-97 BUILT PROVISIONAL as R-CL97-1 option A: a daily bad print is repaired only where the instrument's own 1h record refutes it, because the watch-only neighbour rule was measured flagging real moves; CL-15 closed DONE on its 2026-10-07 build, re-measured (session A2, worktree wt-A2, 2026-12-02)
+
+Session A2, worktree wt-A2. Cluster F18-STATISTICAL-POLICY, rows CL-15 and CL-97, handed from batch B-2026-12-02. Research: `research/R-CL97-1-bad-print-alter.md` (four steps READY on `tools/ask_readiness.py`: step 1 a6acc940, step 2 2816195a, step 3 8a38084b, pre-registration 593adf9b, gate 49359ce4, results 77da4ebe). Build d955ce73.
+
+**CL-97, what was still owed.** The policy's form was ratified (addendum 1095, *"accepting all the provisionals as built."*, naming CL-97). What stayed open was the 2026-10-09 sitting's CL-39 sub-ruling 6: the neighbour rule runs watch-only *"until evidence shows what it catches and whether it ever mistakes a real crash-and-recovery for an error; it then returns to him before it may fix data."* Nothing had returned.
+
+**Measured on the live tree, 2026-12-02** (derived from data: `data/loop_state/bg_data_gate.json` and `data/cache`, by `research/measure_cl97_shadow_flags.py`). The rule flags 170 daily bars in 67 series (and 149 at 1h, 38 at 4h, 12 at 8h, 1,258 at 15m). Of the 170, 125 are one-bar spikes that the next bar undoes by at least 80%. **It does mistake real moves:** NOK.US 2021-01-27 (+0.326 then −0.334, and the 1h file reads +0.338 that day) and stablecoin depegs (24 of the 170 bars are USDT, USDS, USDQ, USDC, PYUSD, RLUSD or USD1).
+
+**R-CL97-1, self-resolved PROVISIONALLY (A):** a daily bar is set to the PREVIOUS close, with its date kept and an `outlier_policy.Exclusion` recorded, only when three conditions hold:
+- the neighbour rule flags it, at the policy file's values;
+- it is a one-bar spike, at least 80% undone by the next bar;
+- the instrument's own CACHED 1h record refutes it: the 1h day return is under half the daily jump, or of the opposite sign.
+
+Every other flag is recorded with the reason it was left. Arnott, Harvey & Markowitz (2019) 3(d), grade A: *"Assuming the observation is based on valid data, the model should explain all data"*. No source found gates a repair on a second reading; that part is the estate's own proposal, graded E and pre-registered.
+
+**The gate** is `scripts/mc_cl97_1_corroborated_repair.py`: GREEN on the fixed seed 20261202 and the fresh seed 20261203, byte-identical on a rerun.
+- A alters 0 planted real, replicated or stablecoin moves.
+- A repairs 90.0% and 95.0% of planted glitches on the two seeds.
+- A's reversal-rule Sharpe error is about a seventh of watch-only's.
+- The plant reads RED: altering every flagged spike erases every planted real move.
+
+**Built (d955ce73).**
+- `adaptive_apex/series/print_repair.py` is new.
+- `scripts/loop_background.py`:
+  - `prepare_instrument` runs the repair on every 1d series, after the first-block neutraliser and before TRUNCATE.
+  - The 1h rows are read only from an existing cache file, by `_cached_hourly_rows`; a missing file is never fetched.
+  - `_PRINT_REPAIR_READINGS` holds the reading, and `judge_survivor` writes it to the judged row as `print_repair`.
+- `tests/test_cl97_print_repair.py` has 10 tests. Its 2 loop plants read RED before the wiring and GREEN after; the twins (a real spike the 1h record shows, no 1h reading, a persisting level, a clean series) read GREEN throughout.
+
+**What the mechanism does that the check does not require (R3):** every flag left alone is recorded with its reason, so the watch record the sitting asked for keeps growing on the judged rows. Every repair carries the 1h reading that refuted it, so a wrong refutation can be found and undone.
+
+**CL-15.** It was built 2026-10-07 under addendum 614: `minimum_detectable_sharpe`, `research/sufficiency_attribution.py`, and the calendar reading R-F18-1. The calendar reading is consumed by `required_depth.near_miss` through `sufficiency_attribution.read_row`. CL-128's NEVER/FAILED contradiction was resolved under addendum 661.
+
+Re-measured 2026-12-02 on the live tree (derived from data: the loop's failure store, via `sufficiency_attribution.attribute`), over 7,028 rows, of which 3,723 carry a door record:
+
+| Reading | Rows |
+|---|---|
+| NEVER | 1,590 |
+| SHORT | 1,892 |
+| SUFFICIENT | 241 |
+
+The October split (39 / 53 / 7 per cent) holds. DONE, no new build; R-F18-1 stays PROVISIONAL.
+
+**Found and logged:** CL-1026 (K04, F03, owner A1).
+- NOVO-B.CO holds 32 zero-volume Danish-holiday bars, 2001-2006, 30 of them at exactly 2x the previous close.
+- The neighbour rule sees only 4 of them, and no check reads volume.
+- Vault row 369c93c1, door lines 2fe5ae9b. Measuring script: `research/measure_cl97_zero_volume_bars.py`.
+
+**Tests.**
+- `tests/test_cl97_print_repair.py` and `tests/test_cl941_cl948_first_block.py`: 20 collected, 20 passed, at the tip before landing.
+- Focused set (`tools/suite_time.py focused`): 2,016 collected, 2,014 passed, 2 failed. Both failures pass alone (2 collected, 2 passed):
+  - `test_wave_claims::test_a_stale_blob_is_refused_even_under_a_wrong_base`: git object permission denied in a temp repo.
+  - `test_done_index::test_no_row_in_the_register_is_a_false_done`: register row CR-GOV-READINGS read while A12 rewrote it at vault 3d8e68f.
+- Live lane: 41 collected, 41 passed.
+
+RULINGS: self-resolved PROVISIONALLY, both awaiting Hussain's confirm or overturn: R-CL97-1 = A on CL-97 (the neighbour rule may set a daily print to the previous close only where the instrument's own cached 1h record refutes it; everything else stays recorded, watch-only), built d955ce73; R-F18-1 on CL-15 stands as addendum 614 resolved it. None ruled by him in this act.
+
+LEFTOVERS: R-CL97-1 is provisional and its live effect is about 25 daily bars in judged series (20 crypto, 5 FX) — `RULING CL-97`
+LEFTOVERS: R-F18-1 is provisional since addendum 614 — `RULING CL-15`
+LEFTOVERS: 97 flagged daily spikes have no 1h reading and stay watch-only — `LIMIT — stated in research/R-CL97-1-bad-print-alter.md`
+LEFTOVERS: intraday flags stay watch-only, with no finer file to refute them — `LIMIT — stated in research/R-CL97-1-bad-print-alter.md`
+LEFTOVERS: NOVO-B.CO zero-volume holiday bars reach the judged series — `CL-1026`
+
+FILES. `adaptive_apex/series/print_repair.py` (new), `scripts/loop_background.py`, `tests/test_cl97_print_repair.py` (new), `research/R-CL97-1-bad-print-alter.md`, `research/measure_cl97_shadow_flags.py`, `research/measure_cl97_zero_volume_bars.py`, `scripts/mc_cl97_1_corroborated_repair.py`; vault `05-build/open-items.md` (the CL-15 and CL-97 Status cells; row CL-1026); `MILESTONE_LEDGER.md` (this addendum).
