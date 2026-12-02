@@ -2737,6 +2737,18 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1019": "K05",
     # fx-cross live-lane cost-coverage reds unowned (stores vs pins)
     "CL-1020": "K05",
+    # mc_f12_station outgrew its 984 budget (stale solo base); found by
+    # CL-990's reader, measured solo
+    "CL-1021": "K04",
+    # mc_f102_averaged_trading outgrew its 984 budget (stale solo base); found
+    # by CL-990's reader, measured solo
+    "CL-1022": "K04",
+    # mc_hunt_by_shape outgrew its 984 budget (stale solo base); found by
+    # CL-990's reader, measured solo
+    "CL-1023": "K04",
+    # mc_f100_vault_readers outgrew its 984 budget (stale solo base); found by
+    # CL-990's reader, measured solo
+    "CL-1024": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
