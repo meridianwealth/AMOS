@@ -159,7 +159,7 @@ series is its own series) agree on O-B. The B source DISAGREES: it argues for a 
 consolidated rate. It does so as a benchmark for BTC, not as a research series for a one-venue
 account, and that scope is why it does not decide here.
 
-## 5. Step 4c — the gate's verdict, against the pre-registration at c633ebf9, gate 5a5d9364
+## 5. Step 4c — results, against the pre-registration at c633ebf9, gate 5a5d9364
 
 Run 2026-12-02 on the live tree, read-only. `py -3.14 scripts/mc_rcl816_1_alternate_coverage.py --plant P`:
 
