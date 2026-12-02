@@ -596,6 +596,19 @@ def main() -> int:
     from adaptive_apex.health.ruled_behaviour import ruled_behaviour_receipt
     receipts.append(ruled_behaviour_receipt(
         run_on, ".", shadow="HC.arch.ruled_behaviour" in in_shadow)[0])
+
+    # 6t-d. F263 / CL-989 (2026-12-02, PROVISIONAL R-CL989-2): is a ruled
+    # experiment's window over with its reserved exit decision undecided?
+    # Reads each declared store under the live root and this tree's ledger;
+    # decides nothing, acts on no experiment. Born in shadow.
+    try:
+        from adaptive_apex.governance import experiment_exits as _EE, live_root as _ee_lr
+        receipts.append(_EE.receipt(
+            run_on, _ee_lr.live_root("."),
+            open("MILESTONE_LEDGER.md", encoding="utf-8", errors="replace").read(),
+            shadow="HC.governance.experiment_exit" in in_shadow))
+    except Exception as _ee_exc:            # noqa: BLE001 - named on the run's output, never silent
+        print(f"EXPERIMENT EXITS ({run_on}): could not be read — {type(_ee_exc).__name__}: {_ee_exc}")
     # F256 / CL-944: the record is RENEWED here. The plants due tonight (new,
     # a moved site or node set, a flake, or a week old) are run by ONE
     # detached scripts/run_ruled_behaviour.py --due of HEAD, only on the live

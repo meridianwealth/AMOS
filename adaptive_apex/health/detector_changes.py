@@ -1403,6 +1403,31 @@ CHANGES: Tuple[Registered, ...] = (
                                     "budget is re-measured and a later "
                                     "timeout breaches it"),
         can_shadow=True),
+    Registered(
+        _c("CL-989", "ruled experiment exit raised",
+           "CL-989: the figure-check week ended 2026-11-20 and its keep-or-"
+           "drop was never put to Hussain (17 presentations skipped as "
+           "window_closed to 2026-12-02); the coordinator Stop hook's "
+           "report-only week lapsed the same way (135 report rows)",
+           "HC.governance.experiment_exit: each declared experiment in "
+           "experiment_exits.EXPERIMENTS whose window has ended with no "
+           "ledger paragraph naming its id and RULED; AMBER while any is due"),
+        ("HC.governance.experiment_exit",), (), 0,
+        (True, "on the live stores of 2026-12-02: both EX-FIGURE-CHECK and "
+               "EX-COORD-STOP-REPORT due, ended 2026-11-20, 12 days over "
+               "(scripts/mc_cl989_experiment_exit.py --module --live)"),
+        (True, "tests/test_cl989_experiment_exits.py: a window not yet ended, "
+               "a RULED disposition naming the id, and an empty store each "
+               "read not due; a bare mention does not clear"),
+        (True, "one receipt a night, in shadow until adopted; one line per "
+               "due experiment, none when nothing is due"),
+        adjacent_by_hand=(True, "the gate's three plants (never fires, bare "
+                                "mention, double-counted spend) through the "
+                                "shipped functions"),
+        prospective_by_hand=(False, "no unseen instance yet - shadow until a "
+                                    "newly declared experiment's exit is "
+                                    "raised"),
+        can_shadow=True),
 )
 
 
