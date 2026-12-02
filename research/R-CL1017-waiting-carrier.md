@@ -135,3 +135,42 @@ the first half needs his words.
 pre-registration and before any scored run).
 
 **Agreement:** owed at step 3, after the sources are read in full.
+
+## 2. Step 2 — graded sources, quoted from full text, at each break of step 1
+
+*Dated correction, 2026-12-02 (A13):* step 1 says the measurement ran *"~18:40Z"*. That is wrong. It ran
+before step 1's commit 3c84a2f0, which landed at ~18:24Z, and the progress row recording it reads
+`"at": "18:25:39Z"`. The figures are unchanged. Separately, the vault register `05-build/open-items.md`
+was emptied at 18:25:23Z and restored from vault HEAD 7d8e9d5 (amos-assistant, 2026-12-02). Step 1 read
+it before that, and the restored copy still carries CL-1017's row (checked 18:26Z).
+
+The sources were fetched by a research-leg reader on 2026-12-02. Each row says how deep it was read.
+
+| Grade | Source | Read | Quote (verbatim) | Scope, and the break it bears on |
+|---|---|---|---|---|
+| E | Khatoonabadi, Costa, Mujahid & Shihab, *Understanding the Helpfulness of Stale Bot for Pull-based Development: An Empirical Study of 20 Large Open-Source Projects*, ACM TOSEM (DOI 10.1145/3624739; arXiv 2305.18150). Peer-reviewed, no independent replication found, so it is not A on the 411 scale: a single study, worth pre-registering against | full text, first 100,000 of 118,699 characters (sections 7–8 tail unread) | §5.2: *"overall 14% fewer contributors were active each month during the first year of adoption."* §5.2: *"closed PRs had 22% lower resolution time in the last month of the first year of adoption."* §7: auto-closing *"could wrongly close PRs that may still be under progress despite being inactive for some time"* | **ARGUES THE OTHER WAY** (for O5-style closing): auto-closing waiting items cut the backlog's latency, and it cost contributors. Measured on GitHub pull requests that were INACTIVE, not on items waiting on a named external event. Bears on O5 (close) and O2 (drop the carrier) |
+| C | Apache Airflow, *Deferrable Operators & Triggers* (stable docs, the project's own specification). The Apache project sells nothing; hosted vendors sell managed Airflow | full text | *"When it has nothing to do but wait, an operator can suspend itself and free up the worker for other processes by deferring."* *"the task no longer occupies a worker slot, and you have more free workload capacity."* *"The trigger runs until it fires, at which point its source task is re-scheduled by the scheduler."* | A mechanism description with no measured effect, so C as evidence. It shapes the design only: a waiting item holds no worker (O1 breaks), and a TRIGGER, not a person, ends the wait (O3's missing half). R-CL703 graded the same source B; read in full here, it carries no measurement, so C is the honest grade for an effect claim |
+| C | Atlassian KB, *Comments not updating status in Jira Service Management Cloud* (vendor documentation; Atlassian sells Jira) | full text | the default rule *"When a comment is added → update the status"*; detection fails when *"the assignee or agent who added the comment is also assigned a customer-side role on the same request."* | A vendor's waiting state ends on the EVENT, not on a person noticing, and the vendor documents a way the event reader misfires (the reader confuses who acted). Bears on the pre-mortem (i): a reader must not count a row from the wrong SOURCE as the event |
+| A | Valdivia Garcia & Shihab, *Characterizing and predicting blocking bugs in open source projects*, MSR 2014 (extended in JSS 143, 2018) | **abstract-only** (the full-text PDFs returned 403) — **NOT USED** | *"These bugs may increase maintenance costs, reduce overall quality and delay the release of the software systems."* | Not used: abstract-only. Its second-hand figures (median days to fix) were NOT read and are not cited |
+
+Carried from step 1 (R-CL703's reading, A): Chapman 2001 (NegEx) and Harkema 2009 (ConText): a
+future-conditional status is a distinct state, neither asserted nor negated.
+
+### 2.1 What the sources change against step 1
+
+- **O1 (handed carrier)** is broken again by the C-grade mechanism. A waiting item that holds a worker
+  slot is the cost a deferred state exists to remove, and here the slot is a session's hand (M4: six
+  hands). This is shaping only; no measured figure rests on it.
+- **O5 / O2 (close, or drop the carrier)**: the one source that argues for automatic closing measured a
+  real gain in latency and backlog, and a real loss of contributors. Its own §7 names the failure that
+  matters here: an item can be closed while its work is still alive. Z02's done-when is a measurement
+  that has not happened yet (M1), so closing it is the §7 failure by construction. The source does not
+  rescue O5. It does argue against leaving waiting items OPEN AND ASSIGNED, which supports holding them
+  out of the dispatch (O3).
+- **O3's missing half**: both the C-grade mechanisms end the wait on the EVENT (a trigger fires; a
+  comment moves the status), and one documents a misfire where the reader confuses who acted. That
+  shapes the reader: it must read the store, count only a measurable row from a live or probe SOURCE
+  (never `HISTORICAL`, never an unquoted row), and say UNREADABLE rather than "not yet" when the store
+  cannot be read.
+- **What no source covers:** nothing found measures held-unassigned against open-assigned for items
+  waiting on data. That comparison is E, our own to run: the step-4 gate.
