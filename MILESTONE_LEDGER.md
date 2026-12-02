@@ -116224,14 +116224,14 @@ FILES. `adaptive_apex/governance/close_queue.py`, `tools/close_queue.py`, `tests
 - Whether a self-recalibrating labeller with a low-power occasion may hold Rule A's regime class BELOW_FLOOR indefinitely is the Rule A owner's question (ruling 03c8f3b0).
 
 ~~LEFTOVERS: F59's accepted-reds entry, its print parser and test_cl474's fixtures — `RULING R-CL516-1`~~
-LEFTOVERS: F59's accepted-reds entry, its print parser and the GF59 fixtures of test_cl474 — `LIMIT — they move together on Hussain's confirm of R-CL516-1, and the file is held by A6/F74`
 ~~LEFTOVERS: a body-only change to the occasion statistic escapes the registration pin — `LIMIT — 0 such changes in the module's history; the gate still runs at that change's close`~~
-LEFTOVERS: a body-only change to the occasion statistic escapes the registration pin — `LIMIT — 0 such changes in the module's history, and the gate still runs at that change's close`
 ~~LEFTOVERS: GREEN says the occasion is alive at a x3 level step, not useful on the estate (2-17% at real ratios) — `LIMIT — handed to O-1 with the figure`~~
-LEFTOVERS: GREEN says the occasion is alive at a x3 level step, not useful on the estate (2-17% at real ratios) — `LIMIT — handed to amos-assistant as O-1 with the figure`
 ~~LEFTOVERS: O-1, the regime class BELOW_FLOOR under Rule A — `RULING O-1`~~
-LEFTOVERS: O-1, the regime class BELOW_FLOOR under Rule A — `LIMIT — an owner's question routed to amos-assistant, not a confirmed defect, so not logged`
 ~~LEFTOVERS: re-tier F130 from 3 to 2 (undetectable by the health estate, note section 3) — `RECOMMENDED to amos-assistant, not edited`~~
+LEFTOVERS: F59's accepted-reds entry, its print parser and the GF59 fixtures of test_cl474 — `LIMIT — they move together on Hussain's confirm of R-CL516-1, and the file is held by A6/F74`
+LEFTOVERS: a body-only change to the occasion statistic escapes the registration pin — `LIMIT — 0 such changes in the module's history, and the gate still runs at that change's close`
+LEFTOVERS: GREEN says the occasion is alive at a x3 level step, not useful on the estate (2-17% at real ratios) — `LIMIT — handed to amos-assistant as O-1 with the figure`
+LEFTOVERS: O-1, the regime class BELOW_FLOOR under Rule A — `LIMIT — an owner's question routed to amos-assistant, not a confirmed defect, so not logged`
 LEFTOVERS: re-tier F130 from 3 to 2 (undetectable by the health estate, note section 3) — `LIMIT — recommended to amos-assistant, not edited by this build`
 
 RULINGS: R-CL516-1 PROVISIONAL, self-resolved under Hussain's rule of 2026-12-02 for research-only hands and routed to amos-assistant for his confirm. It re-registers F59's gate as O5 (the pin, the size top, power at a x3 level step over 750 bars at least 0.75, raw at least 0.25, hindsight drift -0.0003, the dead-statistic and mismatch plants), with the accepted-reds entry removed on his confirm. Break-test: note section 7 (O0-O4) and section 10 (O5), decided by the pre-registered run 9bf3209d. O-1 raised to him as the Rule A owner's question; none ruled by him in this act.
