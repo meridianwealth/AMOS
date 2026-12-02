@@ -2788,6 +2788,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a plant reads a live register state that rightly went away (no live
     # one-digit row)
     "CL-1037": "K04",
+    # remote_drill's clear-before-clone rmtree fails on read-only git objects
+    # (Windows); not plantable in a store copy
+    "CL-1038": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
