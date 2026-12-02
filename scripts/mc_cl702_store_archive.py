@@ -37,7 +37,14 @@ from compression import zstd
 
 FIXED_SEED = 702
 R24 = {"plants": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"], "twin": "T-HEALTHY",
-       "seeds": {"fixed": [FIXED_SEED], "fresh": "20261202, passed as --seed (pre-registered at 9032827f)"},
+       "red": ["P1 CRLF normalised, P2 unterminated last line dropped, P3 blank lines dropped: verify against the source must FAIL",
+               "P4 frame truncated, P5 frame byte flipped, P7 file omitted: verify must FAIL",
+               "P6 source appended mid-read, P8 archive over an existing one: archive must REFUSE",
+               "each caught in every trial, at least 50 trials each per seed"],
+       "green": ["T-HEALTHY: 200 synthetic worlds per seed archive and verify against the source, sha256 identical",
+                 "live replay: the four live artifacts/paper_test/ files, read-only, frames in memory, digests equal to step 1's"],
+       "same_path": "plants, healthy worlds and the live replay all go through the same `archive` and `verify`",
+       "seeds": {"fixed": [702], "fresh": "20261202, passed as --seed (pre-registered at 9032827f)"},
        "live": "artifacts/paper_test/ read-only, frames in memory"}
 PREREG = "9032827f"
 LEVEL = 19
