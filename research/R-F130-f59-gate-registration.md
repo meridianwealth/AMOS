@@ -4,7 +4,7 @@ Session A4, worktree wt-A4, 2026-12-02. The hand is F130-F59-GATE-REGISTRATION (
 
 Head measured: 01c8b294 (wt-A4 after `tools/worktree.py sync`).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Section 7 is step 1 of the four steps for ruling CL-516: each option broken alone, measured on the stores. Steps 2 to 4 are owed (section 8).
 
@@ -124,3 +124,33 @@ What separates them:
 - **Station 3:** recommend re-tiering F130 from 3 to 2 (undetectable).
 - **O-1:** a candidate for routing (§2). Not logged; it needs a ruling-owner read of whether a correctly quiet regime class may hold S1-7 BELOW_FLOOR.
 - **The row's Evidence cell** is owed the dated RESTATED note (§1 (a), (b)) at the fold. The vault is not written in this research act.
+
+## 9. Step 2: research at each break (full text only)
+
+Sources read in full for this step:
+- **Basel Committee on Banking Supervision (1996)**, *Supervisory framework for the use of "backtesting" in conjunction with the internal models approach to market risk capital requirements*. 15 pages, bis.org PDF, text extracted with pypdf in this session. Grade **A**: a primary regulator standard, adopted across the Basel jurisdictions (that is what "replicated" means for a standard). It is not a peer-reviewed paper.
+- The three section-5 sources already read in full: Bank Underground (B), Rainsberger (C), Sampson (C).
+
+**SR 11-7 / SR 26-2: NOT USED.** Both SR 11-7 attachment URLs (federalreserve.gov `sr1107a1.pdf`, occ.gov `bulletin-2011-12a.pdf`) returned 404 this session. SR 26-2 was read only at summary depth. Nothing below rests on either.
+
+| Break (section 7) | What the full-text research says | Grade | What it changes |
+|---|---|---|---|
+| O0: the under-fire side unwatched; re-staled silently at F87 | No full-text source covers leaving a stale validation in place. Rainsberger: *"there's no risk of accidentally generating a new, possibly wrong, golden master"* only when generation is separate from the run. That supports a re-registration taken as its own act; it does not support keeping a stale one | C | none beyond §46.3's own route. The silent re-staling is our own measurement (D, section 1) |
+| O1: pinning to FILTERED-1 gates code no caller runs | Basel p.5 (Introduction): the framework is *"a methodology for testing the accuracy of the models used by banks"*, so validation is of the model in use. The R3 rule (*"Build what the gap needs, not the narrowest thing that turns a check green"*) is the governing text | A (scope) and ruled | confirms O1 is dropped |
+| O2: the size floor must go to 0, and then cannot see a dead statistic | Basel p.8, (c): *"there is no threshold number of exceptions that yields both a low probability of erroneously rejecting an accurate model and a low probability of erroneously accepting all of the relevant inaccurate models. It is for this reason that the Committee has rejected an approach that contains only a single threshold."* Basel p.7 reports type 2 error against NAMED inaccurate models (97%, 96%, 95% coverage) and argues the alternatives' economic size: *"the 97th percentile corresponds to 1.88 standard deviations, while the 99th percentile corresponds to 2.33 standard deviations, an increase of nearly 25%"*. Bank Underground: *"the test will struggle to reject a risk model producing zero breaches"* | A; B (Bank Underground staff, sells nothing, not peer-reviewed) | **shapes step 3.** A dead statistic is a type-2 property. Read it as power against a NAMED, economically sized alternative, not as a floor on size. A size floor is a proxy for power, and on a conservative test it is the wrong one |
+| O2/O4: what power to require | Basel p.6: *"tests of this type are limited in their power to distinguish an accurate model from an inaccurate model ... it is not possible to calibrate the test so that it correctly signals all the problematic models without giving false signals of trouble at many others"*. And the primary assumption *"that each day's test (exception/no exception) is independent"*, which our hits are not (rho 0.89-0.93), is why the Markov correction exists | A | power is RECORDED at every named alternative and GATED only at one stated in advance. Basel gives no figure to copy |
+| O3: small N per cell (AR0.97 at 1.5% = 3 of 200) | Basel p.7 sets its zones from exact binomial cumulative probabilities (*"the yellow zone begins at the point such that the probability of obtaining that number or fewer exceptions equals or exceeds 95%"*). Our arithmetic: SE at 1.5% and n 200 is 0.86 points, so a 0.01 floor sits 0.6 SE below | A (method) and D | confirms O3's break. Any rate bound the gate keeps is read at its exact binomial tail, not as a bare point |
+| O4: two checks under one ruling; world chosen by sweeping | Rainsberger as above. Addendum 411's pre-adoption list names *"uncounted trials"*. The section 1 drift sweep is DEVELOPMENT and is counted as such | C; ruled | step 3 keeps F65's gate untouched, and step 4 chooses worlds by a rule pre-registered before the deciding seeds |
+
+**Development measurements for step 3.** Seeds 8800000+, 100 worlds a cell, the live labeller (FILTERED-2 plus rule E), the gate's own world with the volatility LEVEL multiplied by k over the last L bars. These are never pooled with a decision.
+
+| L | k = 0.5 | 1.0 | 1.25 | 1.5 | 2.0 | 3.0 | 4.0 |
+|---|---|---|---|---|---|---|---|
+| 250, whole-history `coverage_test` / probe RAISE | 1% / 0 | 0% / 0 | 3% / 1 | 4% / 2 | 10% / 8 | – | – |
+| 500 | 19% / 6 (DECLINE 12) | 0% / 0 | 4% / 3 | 20% / 16 | 46% / 43 | 73% / 71 | 80% / 79 |
+| 750 | – | – | – | – | – | 88% / 88 | 89% / 89 |
+
+What the development runs show:
+- **The live occasion is a weak detector of a level change.** At R-EST-3's economic separation floor (1.5) it fires on 16-20% of worlds with a 500-bar step. It reaches about 90% only at a 3x step held 750 bars.
+- Past the labeller's depth (1,008 bars) the threshold has re-learned the level, so no occasion is the design.
+- This is a property of the statistic A0, kept by R-CL203-1. It is not this gate's to change. It is recorded as the finding, and the gate must state it rather than demand a power the statistic does not have.
