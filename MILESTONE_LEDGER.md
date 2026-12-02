@@ -117323,3 +117323,15 @@ RULINGS: none.
 FILES. `tests/test_cost_coverage.py`, `tests/test_fx_per_pair_cost.py`, `research/R-CL1020-fx-in-focus-pins.md` (64ba3626); `adaptive_apex/governance/fold_notes/F128-UNPRICED-T2-REGISTRATIONS.json` (the fold note, CL-1020 DONE); vault `05-build/open-items.md` (CL-1020 Status cell); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: ~~`LIMIT — the G20 comment in scripts/loop_background.py cost_blocks_for still says no fx instrument has ever appeared in the targeting table;~~ `LIMIT — the G20 comment in loop_background cost_blocks_for is stale (struck 2026-12-02, A4: a semicolon split this item and the close read it untagged)`; ~~stale since the fabric's fx patch, a comment only, left for that function's next claimant`~~ `LIMIT — a comment only, left for that function's next claimant`
+
+## Addendum 1551 — Hussain sends every remaining unready ruling back to finish its four steps, "send all the remaining rulings to finish th four step methods"; F85 is unpooled for that work (session amos-assistant; 2026-12-02)
+
+**What was presented.** After addendum 1542 ratified the twenty READY rulings, five read NOT READY on ask_readiness: R-F28-1 (F26 / CL-810, step 4 not run), R-CL914-2 (F245 / CL-914, results cite no pre-registration), R-CL856-1 (F14 / CL-856, R1 re-fetch row S3 PARTIAL, and its run 2 is due about 2026-12-31), R-CL286-3 and R-CL797-1 (F85 / CL-286 and CL-797, no four-step headings). F85 was pooled under addendum 1535.
+
+**What is ruled.** Hussain, in amos-assistant's session, verbatim: *"send all the remaining rulings to finish th four step methods"*. Each of the five goes back to its builder to finish the four steps and read READY before it is presented. F85 is unpooled on these words, so its builder can hold the hand. No ruling's substance is decided here.
+
+RULINGS: F85-US-REALTIME-ENTITLEMENT unpooled by Hussain, *"send all the remaining rulings to finish th four step methods"* (R-CL286-3 and R-CL797-1 to finish their four steps). R-F28-1, R-CL914-2 and R-CL856-1 likewise sent back to finish. None is ruled on its substance.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only); the assignment board.
+
+LEFTOVERS: none
