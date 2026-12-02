@@ -110,3 +110,33 @@ A1s: write a lossless archive as a NEW file, prove the reconstruction byte-exact
 - **Duplication (addendum 411 item 7).** `adaptive_apex/governance/shared_watch.py` copies small shared files gzip-compressed, whole in memory, as a watcher; it is not an archiver for a 4.4 GB store and is not duplicated. No module archives a store (`capability_inventory --check` compress, zstd, run-length, migrate). Holds.
 
 A1s survives every break measured. Its hold period is a new figure but not in a decision path; it is set in 3.3 with its basis.
+
+### 3.2 The refined options
+
+Every surviving option shares one act that touches no live byte and is useful under every ruling: **the archive** (A1s's first half). Without it the folder's only evidence (the 48 torn lines, the run structure of CL-386's leak) has no copy off the disk (1.1, backup); with it, 640,203 bytes carry all 4,409,192,313 byte-exact to the remote.
+
+- **R-K (keep, marked, archived).** Hussain rules the folder a record (S6 governs it). The original stays as it is; the archive is a committed copy; the folder is marked by a committed manifest (all four files: bytes, rows, sha256, provenance), and `UNKEYABLE_DECLARED` cites it. No live byte touched, ever.
+- **R-A (archive, hold, then remove on his word).** Hussain rules the folder test output and not a record, confirming 2026-08-05 by name and carving `artifacts/paper_test/` (only) out of S6 by dated note. The archive is committed and its restore proven from a fresh clone of the remote; the original is held at least 7 days after that proof; then removed by his recorded act, the removal and the digests written in an addendum, and `UNKEYABLE_DECLARED` amended in the same commit to name the archive. 4.4 GB freed.
+- K0 (no act) is dominated by both: it keeps the contradiction and leaves the evidence with no off-disk copy, for no saving.
+
+Hold period, R1: **7 days after a byte-exact restore from a fresh clone of the remote, CHOSEN A PRIORI.** The risk a hold covers is a bad archive (GA48: *"Source records are kept for an appropriate length of time after the migration"*, length left to *"organisational risk assessment"*); a restore proven from the remote removes that risk directly, so the hold only gives a reader time to object. 7 days spans one full weekly cycle of the estate's reviews. It is not in a decision path.
+
+### 3.3 Break-test before adopting (addendum 411's seven items)
+
+| Item | R-K | R-A |
+|---|---|---|
+| reused holdout | none: no statistical selection is made | none |
+| hindsight labels | "planted" is read from each writer's code and `git log -S paper_test` (1.1), not from the rows' content after the fact | same |
+| small N per cell | four files, each judged by an exact digest, not a sample | same |
+| uncounted trials | two archive forms tried, both reported (run-length 71 KB, needs our decoder; zstd 640 KB, standard); zstd kept on restorability, not size | same |
+| cost differences | +640 KB in git, 25 s CPU once; frees nothing | +640 KB in git; frees 4,409,192,313 bytes (0.24% of free disk); one removal act |
+| a settled ruling it re-opens | none: S6 and 2026-08-05 both stand, unreconciled | **re-reads S6 for one folder**: a change to a standing rule, his alone; it CONFIRMS 2026-08-05 rather than re-opening it. CL-686's *"not to be done: deleting rows"* was scoped to the vintage ledgers; R-A removes no content (every byte re-creatable), but the removal is flagged to him beside that precedent |
+| an existing module it duplicates | the manifest must not become a second owner of the decisions file's rows and bytes: `UNKEYABLE_DECLARED` stays the reader's owner and cites the manifest. `backup.copy_estate`'s sha256 manifest is the pattern followed, not a module duplicated (it copies to D:, not to git) | same |
+
+Nothing breaks that cannot be made honest. The one item that R-A cannot settle by engineering, a standing rule read for one folder, is exactly the ruling.
+
+### 3.4 The recommendation
+
+**R-A**, with the archive and its proof built now and PROVISIONAL, and the removal waiting for his word. Reason, from steps 1 and 2: the folder's founding ruling says it holds no evidence; the only evidence it does hold is preserved byte-exact by the archive (17a-4's re-creation test, GA48's tested migration); disposal of clear non-record material needs no further authority once the organisation has drawn the line (36 CFR 1222.16(b)(3)), and the line is his to draw because our two owners disagree (1222.16(b)(1)). If he rules the folder a record, **R-K** follows with nothing built in vain: the archive is its off-disk copy.
+
+Built PROVISIONAL now (engineering, no live byte touched): a store archiver and verifier (zstd frames, a manifest of bytes, rows and sha256 for source and frame, refusing to overwrite an existing archive and refusing a source that changes while it is read), its tests and gate, and the committed archive of the four files with the manifest. Waits for his word: the S6 dated note, and the removal of the original.
