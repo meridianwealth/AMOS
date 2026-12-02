@@ -264,3 +264,34 @@ present, absent or a mention without RULED), scoring `due()` against planted tru
 `due()` that never fires; a disposition matcher that accepts a bare mention; a summary that counts a reserved and
 its finished row twice) and the healthy build GREEN on a fixed and a fresh seed; plus a live replay whose
 predictions are written in the pre-registration.
+
+## 13. Step 4 — pre-registration (committed alone, before any gate code or run)
+
+**Gate:** `scripts/mc_cl989_experiment_exit.py`, written after this commit and committed alone, then run once.
+It imports the built `adaptive_apex/governance/experiment_exits.py` (`due`, `disposed`, the summaries).
+
+**Worlds (planted, R24 literal in the gate):** N = 400 per seed; seeds 989 (fixed) and 20261202 (fresh).
+Each world: a start day uniform in 2026-10-01..2026-11-30, a window of 1..14 days, a run day from start-5 to
+start+30, a store of 0..40 runs (each a reserved row and, with chance 0.9, a finished row with a cost in
+0.01..0.10), and a ledger of three kinds with equal chance: no mention; a paragraph naming the id with `RULED`;
+a paragraph naming the id without `RULED`. Truth: DUE iff run day >= start + window and the ledger kind is not
+"RULED"; spend = each run once, its finished cost else the reservation.
+
+**Criteria (each chosen a priori, the ceilings computed from the world design before the run):**
+- C1 healthy: `due()` agrees with truth on **every** world, both seeds (the logic is deterministic; one miss is a defect).
+- C2 healthy: the figure-check summary's spend equals truth to 1e-9 on every world.
+- C3 plant P1 (a `due()` that never fires, the status quo E0): disagrees on >= 0.10 of worlds. Ceiling: the
+  share of truly due worlds, about (2/3) x P(run day >= end) ~ 0.45.
+- C4 plant P2 (a matcher that clears on a bare mention): disagrees on >= 0.05. Ceiling ~ (1/3) x 0.68 ~ 0.23.
+- C5 plant P3 (a summary counting the reserved and the finished row both): spend wrong on >= 0.50. Ceiling: the
+  share of worlds with a finished run, ~ 0.97.
+- **GREEN** iff C1-C5 all hold on both seeds. Anything else is RED and is reported as found, with no bar moved.
+
+**Live replay predictions (read-only, the live stores and this tree's ledger, run day 2026-12-02), written before
+the read:**
+- L1 both `EX-FIGURE-CHECK` and `EX-COORD-STOP-REPORT` read DUE, each ended 2026-11-20, 12 days over.
+- L2 the figure-check summary reads spend USD 1.899061 and verdicts 508 VERIFIED, 263 UNVERIFIABLE, 96 WRONG,
+  8 STALE, with at least 17 `window_closed` skips.
+- L3 the Stop-hook summary reads at least 127 would-block and 8 would-note rows, all in report mode.
+- L4 the census finds no undeclared module (a prediction; a find is reported and declared, not explained away).
+The live replay informs; GREEN or RED is C1-C5 alone.
