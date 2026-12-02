@@ -231,3 +231,116 @@ defect to the item that should have caught it.
 - Open for the recommendation: PERFORMED read from the note's artefacts
   rather than asserted, and CAUGHT kept to faults found later, as the
   module's own docstring defines it.
+
+## 3. Step 3 — refine, and the recommendation
+
+### Found while refining (read on this tree, 2026-12-02)
+
+- **A would raise a false withdrawal within two builds.** The lens is
+  justified only ABOVE 6% skim (`delegation_interval.yaml`; below it *"the
+  FIXED list is better"*). The store reads 0 skipped of 19. Under A, a
+  builder reporting every item performed (the self-completed form, 96.8% in
+  Salgado) adds about 6.3 items a build, so the skim floor of 30 is reached
+  at about two builds and `HC.governance.lens_record` reads AMBER, *"the
+  record says the fixed list is better than the lens"*, from self-report
+  alone (`adaptive_apex/health/lens_record.py` `reading_for`).
+- **A would also read the misclassification limit GREEN by construction.**
+  The 13 in-test catches average 4.3 a test; at that pace the found-fault
+  floor of 30 is reached in about four builds, at 0.0%, because a catch by a
+  performed item is never outside the prescription (M1b, 13 of 13).
+- **`breaktest_record`'s own docstring already defines CAUGHT as a later
+  find**: *"written only when a fault is later found, naming what ACTUALLY
+  caught it."* The 13 rows are the other kind. Separating them follows the
+  module's stated definition; it changes neither threshold nor floor.
+
+### Dropped, with the step that dropped them
+
+- **K** (step 1): the receipt misdescribes an unpractised policy as waiting
+  for data.
+- **W** (steps 1 and 2): the fixed list is the same 12 items, equally
+  unpractised; no source read shows a fixed list beats a tailored one; it
+  would re-open X24 on no measurement (pre-adoption item: a settled ruling it
+  re-opens).
+- **A as worded** (steps 1, 2 and above): self-reported PERFORMED is the
+  form the sources measure as overstated, and it would fire a false AMBER;
+  in-test catches would read the 20% limit GREEN by construction.
+- **B** (step 1): §25 refuses it, and there is nothing to backfill.
+
+### Kept, and what refining them found
+
+- **T** survives only as the enforcement half of J below: enforcing A's rows
+  enforces the defects; enforcing J's rows does not.
+- **J — join the lens to step 14, read PERFORMED from the note's artefacts,
+  keep CAUGHT to later finds.** Built from A, with each break repaired:
+  1. Step 14 (a dated addition to `FIX_DRILL.md`, never a rewrite): the
+     seven pre-adoption items stay as ruled (addendum 411); the build ALSO
+     names its claim type and runs the lens's items for that type
+     (X24, ratified). The two lists grade different objects (a proposal's
+     evidence; a claim by its type) and share no item (M3), so neither
+     replaces the other.
+  2. PRESCRIBED is written by a tool from the claim type BEFORE the break
+     test, through `breaktest_record.record` (the §25 order check).
+  3. PERFORMED is NOT asserted. The tool reads the note's break-test
+     section and counts an item performed only where its line carries an
+     artefact (a command, a file and line, or a commit). An item with no
+     artefact counts as skipped. This is the audio-audit form (Salgado; the
+     direction replicated in Treadwell and Hrisos), not the self-completed
+     one.
+  4. CAUGHT rows carry where the catch was made: `found: in_test` or
+     `found: later`. The misclassification rate counts only `later` (the
+     docstring's definition); in-test catches are reported beside it. Rows
+     with no field (the 13) read as in-test, since every one was written in
+     its test's own seq run. A later find is written by whoever finds it,
+     through the same tool, naming the test id and the catcher.
+  5. `fix_loop.py prove` reports whether the row registered a break test.
+     While PROVISIONAL it WARNS and does not refuse (refusing would stop
+     builds in flight on an unconfirmed rule); the nightly receipt adds the
+     share of proved builds since the dated addition that registered one,
+     so an unwritten record is visible as a coverage figure rather than as
+     a bare UNMEASURED. Refusal is the end state on Hussain's confirm and is
+     one switch.
+
+  What J does that the check does not require (R3): the check asks only that
+  the store grow; J makes what grows a measurement (artefact-read skim,
+  later-only misclassification) and makes non-registration visible.
+
+### Pre-adoption checklist on J (addendum 411)
+
+- reused holdout: none; no fitted figure.
+- hindsight labels: the 13 legacy rows are labelled in-test by the seq-run
+  fact (M1), not by opinion; stated.
+- small N per cell: items within one test are correlated, so 30 items from
+  about five tests is fewer than 30 independent observations; the floor is
+  ruled and unchanged, the correlation is declared in the receipt.
+- uncounted trials: none.
+- cost differences: about 6 more items a build at step 14 (4 universal + 1
+  to 3 by type); whether that degrades the seven is unsettled in the sources
+  (Ancker vs Timm-Holzer) and is exactly what the artefact-read skim will
+  measure.
+- a settled ruling it re-opens: none; X24's lens, thresholds and floor stand,
+  and addendum 411's seven stand.
+- an existing module it duplicates: none; it writes through
+  `breaktest_record.record`, is read by `lens_record`, and hooks
+  `fix_loop.py prove`.
+
+### The recommendation
+
+**Recommend J**, built PROVISIONAL (prove warns; refusal on confirm). It
+answers the ruling cell's question "yes" with two corrections the evidence
+forces: PERFORMED is read from artefacts, not reported, and the
+misclassification rate counts later finds only.
+
+### The criteria's form, fixed now, before any prediction
+
+The step-4 simulation scores A and J on the lens receipt's VERDICT against
+the true verdict, per world and seed, never pooled:
+
+* **V1, skim verdict:** the receipt's skim reading (AMBER below 6%, inside
+  otherwise) matches the truth's.
+* **V2, misclassification verdict:** the receipt's misclassification
+  reading (AMBER above 20%) matches the truth's, or reads UNMEASURED.
+* **V3, no false GREEN:** the receipt never reads the 20% limit as met when
+  the truth exceeds it.
+
+The thresholds of the criteria are set in the pre-registration with their
+reasons, before the gate is written.
