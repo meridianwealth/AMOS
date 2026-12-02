@@ -2794,6 +2794,9 @@ FAULT_CLASS: Dict[str, str] = {
     # F101 netting is additive; the restated paper path is multiplicative
     # (cross term g x flat)
     "CL-1039": "K05",
+    # done_index reads a failed git call as an empty answer (never held) under
+    # load
+    "CL-1040": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
