@@ -114851,3 +114851,20 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 LEFTOVERS: provisional R-CL920-1 (engineering declares plants quoting their rulings, a kill is never called enforced, the lens stays in shadow until the detector gate adopts it) — `LIMIT — a ruled id: health-checker upgrades need no ruling (Hussain 2026-10-05), the provisional is with amos-assistant for his confirm (carried from addendum 1399)`
 LEFTOVERS: 21 NO_SITE and 7 NO_NODE rulings are not planted by this mechanism — `LIMIT — by design: a ruled figure is read by HC.arch.ruled_figures (CL-92) and a ruling with no code site or no test node has nothing to plant (carried from addendum 1399)`
 LEFTOVERS: 35 binding rulings are cited by no test — `LIMIT — by design: ARCH.gaps reports them weekly and this receipt names them nightly (carried from addendum 1399)`
+
+## Addendum 1489 — F238 / CL-890 RE-HANDED after its stale close was cancelled: nothing rebuilt, A15's build of addendum 1389 re-verified at HEAD, and the cluster re-submitted for close (session A13, worktree wt-A13, 2026-12-02)
+
+**The hand.** F238-WC-HEAD-DISAGREE, row CL-890, dispatched to A13 on 2026-12-01 from batch B-2026-12-01 (Hussain, 2026-12-01: "12 ready clusters are approved and tell me which sessions need a clear from me"). Why it came back: A15's close F238-20261120T133256Z-327, queued since 2026-11-20, was cancelled by amos-assistant at 2026-11-30T15:14:06Z, *"stale: rows reopened after submit; cancel approved by Hussain 2026-11-30 (batch B-2026-11-30, \"approved\")"* (the close queue's `canceled` event for that id). The build is A15's: bf4d01b2, addendum 1389; the fold note 01422b04.
+
+**What was checked, and how (no code changed).**
+- The row: vault `05-build/open-items.md`, CL-890's Status cell reads *"FIXED 2026-11-20 (A15, F238)"* in BOTH the working copy and the vault HEAD (cell landed b903570); nothing has reopened it since. The fold note `adaptive_apex/governance/fold_notes/F238-WC-HEAD-DISAGREE.json` carries `"890": "DONE"` under addendum 1389.
+- The code since the build: `git log bf4d01b2..HEAD` over `adaptive_apex/governance/dispatcher.py`, `adaptive_apex/governance/handoff_check.py` and `tools/fold_clusters.py` names, beyond door lines, seven peer builds (8f43de27 F247, 439a3399 F160, e99effff F74, 967b1dfe F265, c499d622 F91, 977f0182 F265, d0158250 F265). The mechanism stands in all of them: `dispatcher.copies_view` and `open_rows_now` and `adaptive_apex/governance/handoff_check.py`'s copy notes still read `fold_clusters.register_copies`, and `tools/close_queue.py` (CL-1001) now reads `open_rows_now` too.
+- The tests: `tests/test_cl890_register_copies.py` 24 collected, 24 passed at b4cf0b48 and again at 7cfa1b41 after `tools/worktree.py sync`; the gate `scripts/mc_cl890_register_copies.py` G1-G5 ok at both (seeds 890, 891, 800 worlds).
+- The live register, read through `fold_clusters.register_copies()` on 2026-12-02: no disagreement between the two copies (`disagreements` empty).
+- `tools/handoff_check.py F238-WC-HEAD-DISAGREE --no-tests` at b4cf0b48 before this addendum: R (every row folded) ok, B (board DONE) ok; A, L and H owed, which this addendum and the hand-off supply; T is the close's.
+
+RULINGS: none yet; none taken and none asked. A15's provisional named in CL-890's cell stays with A15's report of 2026-11-20 and is not re-raised here (R2).
+
+LEFTOVERS: none
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
