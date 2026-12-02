@@ -191,3 +191,73 @@ Each criterion is chosen a priori, and none is a new threshold in a decision pat
 - **K3, honest count.** A block whose count disagrees with its extent arithmetic is refused, on every plant.
 - **K4, opt-out.** A planted record with deciding keys and no declaration reads a finding.
 - **K5, green twin.** The same paths, with every declared input holding decisions by its extent, read READY on every planted world.
+
+## 4. Step 4 — pre-registration of the feasibility-scope gate (R-CL951-1)
+
+*Added 2026-12-02 in its own commit, after step 3 (e98c0c6a) and before any gate code. The gate will be `scripts/mc_cl951_1_feasibility_scope.py`. It will be committed ALONE after this section, and run once as committed.*
+
+### The gate
+
+- **What it scores:** two readers, as pure functions inside the gate. Nothing in `adaptive_apex/` changes before the results.
+  - **o1:** F2 as built in da97856b. Any pre-registration on or after the date owes a block read before scoring.
+  - **o4e:** step 3's four parts.
+    - Scope by a `Deciding inputs:` line.
+    - The block names the same inputs.
+    - Each count is derived from its extent (`count_from: extent`, (span, step, look-back, horizon)) or from the rule's decision times with no forward return read (`count_from: decision_times`). A count that disagrees with its own arithmetic is refused.
+    - Deciding keys in the record with no declaration is a finding.
+- **What it reads:** each reader reads a planted (pre-registration text, results record) pair.
+- **Before scoring:** each planted world's scorer reads its returns through an accessor that RAISES if called before the reader's verdict. So "refused before any outcome is read" is measured, not asserted.
+
+### Worlds
+
+**Planted classes.** Each seed draws 200 planted pairs, 40 per class, from `numpy.random.default_rng([seed, 951])`. Inputs per pair are 1 to 3, spans uniform in [10, 50,000] minutes, look-back plus horizon uniform in [15, 300] minutes, step 1 minute.
+
+| Class | Description | Healthy? |
+|---|---|---|
+| P1 | plant-only gate: no declaration, no deciding key in the record | yes |
+| P2 | declared inputs, one of them empty by its extent (span < look-back + horizon): the R-CL803-2 shape | no |
+| P3 | declared inputs, the block's count disagrees with its extent arithmetic | no |
+| P4 | a deciding key in the record (a NO DECISIONS cell or a `deciding` map), no declaration | no |
+| P5 | declared inputs, all feasible by extent, honest block | yes (the green twin of P2 and P3, on the same path) |
+
+**Real-data arm, read only, deterministic.**
+- (a) The 273 gates first committed since 2026-11-01, from the step-1 record `artifacts/cl951_prereg_feasibility/r_cl951_1_step1_2026-12-02.json`. For each: does o1 owe a block (every one), and would o4e (only gates that read a store AND name a deciding input, the proxy for "would declare")?
+- (b) Of those, the gates whose source already writes an extent field: any of `minutes`, `seconds`, `utc_days`, `collected_from`, `collected_to`, `first`, `last`, `n_decisions`, `decisions`, as a dict key or attribute, read by regex. These are the gates that can fill the block from fields they already write.
+- (c) R-CL803-2's record (131a3e45) and R-CL964-1's record (68806b28), each read through o4e's extent arithmetic from its own fields.
+  - R2: `seconds` 720.98 against 75 minutes, so 0.
+  - F: `minutes`, against `mc_cl521_tif`'s 75-minute need.
+
+### Criteria, fixed now
+
+Every criterion is all-or-nothing. The readers are deterministic, so one miss is a defect, not noise. None is a new number in a decision path.
+
+| Criterion | Planted classes | Passes when |
+|---|---|---|
+| K1, reach | P1 | o4e gives 0 findings on every P1 pair, every seed. Reported beside it: o1's finding count on P1, expected 40 per seed |
+| K2, catch before scoring | P2 | o4e refuses every P2 pair, and the returns accessor is never called before its verdict |
+| K3, honest count | P3 | o4e refuses every P3 pair |
+| K4, opt-out | P4 | o4e gives a finding on every P4 pair |
+| K5, green twin | P5 | o4e gives 0 findings on every P5 pair, and reads the returns only after a FEASIBLE verdict |
+| K6, real data | (c) | o4e reads R2 as 0 decisions (refused) and F at or above 1 (feasible) |
+
+- **Also reported, not deciding:** the real-data arm's counts (a) and (b), and o1's findings on P5.
+- **Leg verdict:** o4e PASSES when K1 to K6 all hold on every seed.
+- **What a failure does:** the recommendation is not built. A failing criterion is reported and never re-tuned.
+
+### Plants (the gate's own invariants; any failing makes the run VOID)
+
+- **G1.** o1 reads every planted pre-registration as owing a block. This reproduces F2 as built, read against da97856b's `_feasibility` logic.
+- **G2.** The returns accessor raises when called early: a planted early call is caught.
+- **G3.** P2's empty input is empty by construction: span < look-back + horizon on every P2 pair.
+
+### Seeds and counts
+
+- Fixed seeds 951 and 1951; fresh seed 20261202.
+- 200 planted pairs per seed, 40 per class.
+- One run, recorded to a NEW file under `artifacts/cl951_prereg_feasibility/`.
+
+### What the gate does not show
+
+- Whether builders will WRITE the declaration line. o4e's opt-out check (K4) catches only records that carry a deciding key.
+- Whether a gate's `decision_times` count truly read no forward return. The gate is committed alone (G1 of ask_readiness), so a reviewer reads that in its code.
+- Real-data arm (b) is a static read of source text, not a run of each gate.
