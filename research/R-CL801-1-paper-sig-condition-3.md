@@ -313,3 +313,66 @@ registered or ruled. T goes further in two ways:
 - **re-opening 737 for a declared class fallback (T-F)** instead of UNPRICED;
 - **whether the 68 recorded fills should instead restart the forward window.** Addendum 789's rule restarts
   nothing, because rule signals are unchanged (R-F95 W5).
+
+## 5. Step 4 — pre-registration (2026-12-02; committed before any gate code is written or run)
+
+**Gate:** `scripts/mc_cl801_paper_rate.py`. It is written after this section is committed and is committed
+alone. Its record goes to `artifacts/mc_cl801_paper_rate/` through `gate_report`.
+
+**Worlds.** 2,000 worlds per seed. Each world draws one paper strategy:
+- **Registry rate a side** `r`: resampled from the 46 live rates in `research/cl801/measure_cl801.out.json`.
+  Derived from data.
+- **Class figure** `c`: from the same strategy's class. Derived from data.
+- **Registration lag** `L` days after the first paper bar: resampled from the 39 live lags of 6 to 50 days, with
+  `L = 0` in the remaining 7/46 of worlds. Derived from data.
+- **Horizon:** 120 daily bars. Chosen a priori: four times Z01's 30-observation floor.
+- **Fills:** at each bar with probability 68/2,020. Derived from data: 68 live fills over the 2,020 calendar
+  days the 46 live strategies have paper-stepped, first to last paper day, summed.
+- **Gross bar returns:** N(0, 0.015). Chosen a priori: a daily equity scale. The invariants are identities
+  and do not depend on it.
+- **Version step:** in 20% of worlds the schedule has a step on a random day, from `r` to `r x U(0.5, 2)`.
+  Chosen a priori, after Kraken's 40-to-80 step.
+- **Judge day:** a random bar, either before or after registration.
+
+**Policies.**
+- **CURRENT:** the class figure on every fill.
+- **T:** as section 4.
+- **T-F:** the class fallback is stored, and the judge replaces it.
+- **T-B:** bars are skipped until registration.
+- **M0:** raises at the first unpriced bar.
+
+**Reference net path.** Each fill is charged the rate in force on its bar date where a schedule covers that date.
+Where none does, it is charged the judge-day rate. That is the estate's convention (`framework_deployment` on
+`as_of`), graded E.
+
+**Invariants. All must hold on every seed.**
+- **I1, exactness.** Where the judge day is on or after registration, T's judge-read net equity equals the
+  reference to within 1e-9 in 100% of worlds. Two readers are checked: the exact multiplicative replay, and
+  the sizer's additive signed netting. For the sizer, the bar is a per-step difference from the exact path
+  under 0.5 bps (chosen a priori, at about 1/10 of the smallest live rate gap).
+- **I2, never zero.** No reader under T turns an UNPRICED fill into a number before registration. Where the
+  judge day is before registration, the strategy reads UNMEASURED in 100% of worlds.
+- **I3, bar date in the store.** In worlds with a version step, every charge T stores for a priced bar equals the
+  rate in force on that bar's date, never the judge day's.
+- **I4, no lost bars.** T keeps every bar. T-B loses exactly the pre-registration bars, and their count is
+  reported.
+- **I5, size invariance.** On the real registry at the synced HEAD, `resolve_cost_dial` for each of the 46 live
+  instruments returns the same `dial_bps` at USD 100 and USD 10,000, exactly. Instruments are dated 2026-12-02,
+  and per-share legs use the share price stored on the row.
+- **I6, materiality.** Over the worlds with `r != c`, T's mean absolute error in the forward score against the
+  reference is at most half of CURRENT's. The bar is chosen a priori: one half, so a build that fixes less than
+  half the error does not count.
+
+**Plants. Each must go RED on its named invariant, on both fixed seeds.**
+- **P1 `numeric_reader`:** `_paper_fills_bps`'s numeric-only read is applied to an UNPRICED fill. Must fail I2.
+- **P2 `fallback_kept`:** T-F with no judge replacement. Must fail I1.
+- **P3 `judge_day_in_store`:** the store charges the judge-day rate for a priced bar. Must fail I3.
+- **P4 `size_variant`:** the I5 check run against a dial whose rate takes in the flat. Must fail I5.
+
+**Seeds.** Fixed seeds 801 and 20261202, plus one fresh seed drawn from `os.urandom` and recorded in the record.
+
+**Decision rule, fixed here.**
+- Every invariant GREEN on all three seeds, with every plant RED on its own invariant on both fixed seeds:
+  **build T PROVISIONAL**, with this note as the `--provisional` note.
+- Any invariant RED: T is not built. The failure is reported with the ask.
+- A plant GREEN: the gate is void, and is repaired before any verdict.
