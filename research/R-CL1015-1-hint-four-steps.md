@@ -88,3 +88,83 @@ F122 -264).
   - a load flake's false GREEN is possible, but cannot name a wrong commit: it only sends the search to S or B.
 - **The cost-against-correctness trade is the ruling.** None of T, S, G or B is both cheaper than B and safe on
   re-turns.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — the sources, fetched and quoted in full text
+
+Research leg, 2026-12-02, on Q1: re-using a culprit located by an EARLIER run, how long it stays valid, and dropping
+it when the test's stored history shows passes after it. The build note's legs (Henderson 2023, Saha and Gligoric 2017,
+Najafi 2019, Couder 2009; Haben 2023, Gruber 2021, Lam 2020) are not repeated here. **Replication** is not met for any
+source below: each is single-site, so none is a full A on addendum 411's scale.
+
+### 2.1 What a located culprit is: one last-pass to first-fail range
+
+**(S1) Ziftci and Reardon, *Who Broke the Build?*, ICSE-SEIP 2017 (Google), full text, A- (peer-reviewed, not
+replicated).**
+- Quote (Sec. II, Fig. 2): *"CLG denotes the version of HEAD when tests were passing. CLR denotes the version of HEAD
+  when tests are failing. ... Any CL submitted within (CLG, CLR] can be the CL that caused the tests to fail, called
+  the culprit CL."*
+- A culprit is defined only inside one green-to-red window. A red after a later green is a new window. Nothing in the
+  paper reuses a culprit across windows.
+
+**(S2) Henderson, Kondareddy, Azad and Nickell, *SafeRevert* (Google), full text, A- (peer review stated; venue
+unconfirmed in the fetched text).**
+- Quote (Sec. II-B): *"culprit finding is performed on a test t when it has an observed failure at some version β when
+  it was previously passing at a prior version α. The range (α, β] is referred to as the search-range and the key
+  {t × (α, β]} is the search-key."*
+- A located culprit belongs to its search-key. A red after a later pass has a new α, so a new key.
+
+**(S6) Chromium Findit docs, B (the team's own description of its own tool, unmeasured, selling nothing).**
+- Quotes: *"The regression range is narrowed down to the first red build since last known green"*; *"In a series of
+  red builds, the culprit was likely introduced in the earliest one."*
+- Re-use is scoped to one unbroken red series; a green ends it.
+
+### 2.2 Dropping a culprit on stored passes, with no new runs
+
+**(S4) LUCI Bisection (Chromium), source code, B (the vendor's own open-source tool, code not measurement; read at
+refs/heads/main, a moving ref).**
+- Quote (doc comment, `lucianalysis/client.go`): *"TestIsUnexpectedConsistently queries LUCI Analysis to see if a
+  test is still unexpected deterministically since a commit position."* and *"This is to be called before we take a
+  culprit action, in case a test status has changed."*
+- Quote (SQL, `ReadTestFailures`): *"-- The passing tail is allowed to be slightly non-deterministic, with failure rate
+  less than 0.5%."*
+- **The one primary source that does exactly candidate (R):** stored verdicts after the culprit, no new runs, checked
+  before acting. Note that it tests a SEGMENT with a failure-rate tolerance, not a single pass.
+- Its windows (7 days, 24 hours, 3 days) are its own choices and give no figure for us.
+
+### 2.3 The other way
+
+**(S3) Memon et al., *Taming Google-Scale Continuous Testing*, ICSE-SEIP 2017, full text, A- (the authors: "supported by
+our preliminary data but not yet fully tested").**
+- Table II: of 115,160 targets that both passed and failed, 46,694 (about 41%) were flakes.
+- Quote (Sec. I): *"we could not rely on regression test selection heuristics such as 'rerun tests that failed
+  recently' [14] [15] as we would end up mostly re-running flaky tests"*.
+- One recorded pass after a fail is often a flake, not a fix: a single green is weak evidence.
+
+**(S9) An et al., *Just-in-Time Flaky Test Detection via Abstracted Failure Symptom Matching* (SAP HANA), arXiv
+2310.06298, full text, B (a preprint; SAP sells HANA, though the paper is not marketing).**
+- Quote (Abstract): *"we can identify recurring flaky failures, without rerunning the tests, by matching the failure
+  symptoms to those of historical flaky runs."* Precision at least 0.958; about 62% of rerun time saved.
+- Re-using a stored prior diagnosis without new runs paid off there. But it reuses flakiness labels, not culprit
+  commits, and its section 5.3 relies on a later stage to catch errors: *"any false positives can be rectified through
+  reruns in the post-submit testing."*
+
+**(S7, S8) Mozilla's Treeherder docs (B) and bug 1301795 (C, one incident).**
+- Quote (S7): *"It is easy to assume if there is a bug that the failure is an intermittent."*
+- S8, titled *"Autoclassify calls 100% occurring failures on a push intermittent if it has ever seen a push where they
+  were intermittent"*, records a reused earlier diagnosis for a later, differently caused red: our failure mode,
+  in another tool.
+
+### 2.4 What the sources do to the options of section 1.2
+
+- **T is against every culprit-finding source.** S1, S2 and S6 define a culprit inside one last-pass to first-fail
+  range; no source reuses one across an intervening green. S8 is a recorded failure of the same kind.
+- **(R) has one primary precedent, S4**, and S4's form matters. It reads a passing segment with a failure-rate
+  tolerance, not a single pass, because one pass is often a flake (S3: about 41%).
+- **No source gives a validity period** for a located culprit. Any time bound would be a new number, and R1 would
+  need its basis.
+- **The cost argument (Najafi 2019; S9) survives only where errors are caught downstream.** In our close, a wrong
+  culprit becomes a peer fault draft (F122 -264's), and nothing downstream re-checks it.
+- No source measures how often an old culprit is wrongly re-blamed after a fix and re-break. Unsourced: nothing
+  found measures it.
