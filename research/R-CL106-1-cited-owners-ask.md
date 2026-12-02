@@ -492,6 +492,8 @@ made.
 | H3 misnamed / tokens / lines left | 0 / 2 / 2 | 0 / 2 / 2 |
 | H4 R-EST-9 lines elsewhere | 24 before and after | 24 and 24 |
 
+*Dated note, 2026-12-02, same session, form only:* the gates run are `scripts/mc_cl106_cited_owners.py` (r1, run 1, VOID) and `scripts/mc_cl106_cited_owners_r2.py` (r2, run 2, GREEN). The pre-registration's other `mc_` paths are files the haircut move leaves untouched, not gates; named here because `tools/ask_readiness.py` reads as gates the paths both sections name. No figure, hypothesis or verdict changed.
+
 **The decision rule, applied.** All four plants RED and H1-H4 held on every seed: **build 1′
 exactly as worded.** The recommendation of step 3 stands unchanged.
 
