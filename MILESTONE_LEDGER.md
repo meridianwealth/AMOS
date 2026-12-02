@@ -116405,3 +116405,50 @@ LEFTOVERS: nothing schedules `tools/instruction_loads.py keep`, so a record olde
 LEFTOVERS: the live tree's `.claude/settings.json` is modified and uncommitted (`coordinator_stop.py` made async), reported to amos-assistant — `LIMIT — a settings commit is Hussain's typed act`
 
 FILES. `tools/hooks/prompt_pointers.py`, `adaptive_apex/governance/instruction_loads.py` (new), `tools/instruction_loads.py` (new), `adaptive_apex/governance/repo_watch.py` (`hook_drift`), `tools/hooks/session_start.py` (`hook_drift_line`, `compose`), `.gitignore`, `tests/test_cl691_session_routing.py` (new), `MILESTONE_LEDGER.md` (this addendum). Research, landed earlier: `research/R-CL691-1-session-routing-four-steps.md`, `research/R-CL691-1-session-routing-four-steps.refetch.json`, `research/measure_r_cl691_1.py`, `research/r_cl691_1_gate_run.json`, `scripts/mc_r_cl691_1_routing.py`.
+
+## Addendum 1524 — F72 / CL-1017: R-CL1017-1's four steps READY, and the occasion reader built PROVISIONAL. Its wiring is HELD: the provisional claim on F72 was refused as a kept kind. CL-1036 logged (session A13, worktree wt-A13, 2026-12-02)
+
+**The hand.** F72-FILL-CAPTURE-UNSCHEDULED#6, rows CL-992 and CL-1017. The dispatcher handed it at A13's F10 close submit, from batch B-2026-12-02b (Hussain, 2026-12-02: *"all 14 with the four research ones built provisionally"*). CL-992 was FIXED by A12 (0091c4c7, addendum 1443), and its fold note waits on the close. CL-1017 is M14-E24's PROVISIONAL carrier (ledger note under 1453, 2026-12-01). Its question, *"whether a data-waiting register item carries a CL row"*, is with Hussain.
+
+**The four steps** (`research/R-CL1017-waiting-carrier.md`; `tools/ask_readiness.py` reads READY):
+- step 1, 3c84a2f0;
+- step 2, cebd1c3d;
+- step 3, c43f4339;
+- pre-registration, 36f801cc;
+- gate `scripts/mc_cl1017_occasion_reader.py`, 86d4a5b6, alone;
+- results, b0424c0c: **ADOPT**.
+
+Measured on the live tree:
+- the execution record is absent, so E2-4 reads only the two historical ISUS legs;
+- F72 has been handed 6 times, the sixth with nothing buildable;
+- the only DEFERRED row is CL-221, and no code reads whether an occasion has arrived. This is CL-703's own LIMIT, addendum 1189.
+
+**PROVISIONAL R-CL1017-1** (self-resolved under the 2026-12-01 word; Hussain confirms). Yes: a register item whose only residue is data carries a CL row. That row is recorded DEFERRED to an occasion named as a store event, with a reader that says when the event has happened. CL-1017's occasion is the first measurable live or probe execution in the execution record (`adaptive_apex/runtime/execution_record.py`, its store absent on the live tree); then E2-4 is re-scored. Recording the deferral is his: `tools/record_ruling.py --deferred-to` refuses without his words. Until then CL-1017 stays an open carrier.
+
+**Built (PROVISIONAL), fca29cb8: `adaptive_apex/governance/occasion_readers.py` (new).** It reads ARRIVED (with the count and the newest `recorded_on`), NOT_YET, UNREADABLE (said, never folded into NOT_YET) or NO_READER (a free-text occasion). It counts only quoted `live` or `probe` rows, never `history` or section 32's legs. It reads no clock. It never edits a cell, lifts a deferral or hands a cluster.
+- What it does that the check does not require: CL-961 needs only an open carrier. This makes the first real fill a visible ARRIVED with its evidence, where today it would be silent.
+- The gate, one scored run, seeds 1017 and 2026120219, 2,000 worlds each:
+  - SHIPPED was exact in all 4,000 worlds;
+  - plants P1 (counts unquoted rows), P2 (unreadable read as NOT_YET) and P3 (admits history rows) were each wrong in 136 to 425 worlds per seed;
+  - the fixed seed reproduced;
+  - the live tree reads NOT_YET with 0 rows.
+
+**HELD: the wiring.** `py -3.14 tools/fold_claim.py claim F72-FILL-CAPTURE-UNSCHEDULED --session A13 --file tools/rulings_tickets.py --file tests/test_cl1017_occasion_reader.py --provisional research/R-CL1017-waiting-carrier.md` was REFUSED, verbatim: *"F72-FILL-CAPTURE-UNSCHEDULED is ruling-blocked by CL-1017 and its PROVISIONAL build is not admitted (ledger 0766b79b): one of the three kinds Hussain kept (ledger 0766b79b), so it waits for his ruling after its four steps: CL-992: live orders or money (live order)"*.
+- The kind is read from CL-992's row text. CL-992 is FIXED: it changed how a live fill is recorded and places no order.
+- The wiring prints each deferred row's reading on `tools/rulings_tickets.py`'s DEFERRED list, with plant tests. It moves no money and places no order.
+- Overriding the kept-kind refusal is not the session's to take: the 2026-12-01 CARRIES claim on F72 was typed by Hussain himself (ledger note under 1453).
+- So `occasion_readers.py` is built, gated and called by nothing yet (K03), which is recorded here, not hidden.
+
+**Logged through the door: CL-1036** (K05, F72). `execution_record.read_rows` returns `[]` for any non-file path. Its own docstring says *"[] when the store is absent"*, so a store that exists and cannot be read reads as empty. The gate's directory fault found it; the reader guards against it.
+- Vault row: b7043408.
+- Door lines: cbf5bf19.
+
+**Tests.** None run for the reader beyond its gate. The gate is a planted run of the shipped module. `tests/test_cl115_cited_rulings.py` was run before the door-line commit: 23 collected, 23 passed. No test file was edited.
+
+RULINGS: none given in this addendum. R-CL1017-1 is PROVISIONAL and goes to amos-assistant with its break-test (the gate) and the claim refusal.
+
+LEFTOVERS: `tools/rulings_tickets.py` does not yet print each deferred row's occasion reading, so `occasion_readers` is built and called by nothing — `RULING CL-1017`
+LEFTOVERS: `execution_record.read_rows` reads a non-file store as absent — `CL-1036`
+LEFTOVERS: the claim gate classes F72 by CL-992's row text while CL-992 is FIXED and only its close is pending — `LIMIT — reported to amos-assistant, the override is Hussain's typed claim`
+
+FILES. `adaptive_apex/governance/occasion_readers.py` (new, fca29cb8), `scripts/mc_cl1017_occasion_reader.py` (new, 86d4a5b6), `artifacts/mc_cl1017_occasion_reader/mc_cl1017_1017_2026120219.json` (new), `research/R-CL1017-waiting-carrier.md` (new), `research/measure_cl1017_waiting_carrier.py` (new), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines, cbf5bf19), vault `05-build/open-items.md` (CL-1036, b7043408), `MILESTONE_LEDGER.md` (this addendum).
