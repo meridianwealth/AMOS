@@ -115767,3 +115767,9 @@ FILES:
 ### 7. After appending
 
 `tests/test_ruling_register_conformance.py`, the whole file: 32 collected, 32 passed after this addendum was appended (the one focused failure is cured).
+
+*Dated note, 2026-12-02, same session (A1, F25), under addendum 1508 - LEFTOVERS:*
+LEFTOVERS: the H37 block of the governing master said the opportunity list was awaited - `FIXED CL-1032`
+LEFTOVERS: R-CL106-1 is self-resolved and waits on Hussain's confirm - `RULING CL-106`
+LEFTOVERS: the cited-values detector does not read a false claim within 100 characters of any basis word - `LIMIT - CLAIM_REACH chosen a priori in addendum 594, stated and not changed under R3`
+LEFTOVERS: a ruling given only in chat and never written down cannot be recovered for the four figures labelled a priori or source-adopted - `LIMIT - by design, the written record is the only owner a reader can follow`
