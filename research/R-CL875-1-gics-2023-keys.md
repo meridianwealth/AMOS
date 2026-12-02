@@ -90,3 +90,44 @@
 **Reconciliation, code, vault and research (drill step 9).** Code: the map is keyed on pre-2023 names and reads an unknown name as clean. Vault: the CL-760 row says "any change to what the screen excludes stays the screen owner's"; the CL-875 row marks its ruling YES. Research: S1 and S4 settle the taxonomy; S6 shows a board that excludes more than the old map did. **Why they disagree:** a stale document (the map predates the revision), not an overturned assumption. Parity (o2) changes nothing the owner decided before 2023. Widening to S6's reach (o1) is a new decision about V and MA, which the TABLE already reserves.
 
 **Lean after step 2:** o2 + o4, unchanged. S6 makes the V and MA question explicit. It goes to Hussain as a second question, with no engineering recommendation, because it is a choice between boards.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — the refined options and the recommendation
+
+**Recommendation: o2 + o4 (call it r).** Reason: o2 restores, name for name, what the map excluded before the 17 March 2023 revision (S1, step 2 item 2), so it changes no decision the owner made, and it keeps V and MA where the TABLE holds them. o4 closes the mechanism: an unknown name reads UNMEASURED, so the next rename fails closed instead of reading clean. o4 is what the build does that the check does not require (R3): `KNOWN_GICS_MISSES` asks for three names; o4 makes every name outside the sourced list fail closed.
+
+**r, specified.**
+- **(r-a) Keys.** `GIC_EXCLUSIONS` gains `"Commercial & Residential Mortgage Finance"`, `"Specialized Finance"` and `"Multi-Sector Holdings"`, each `"conventional finance"`. The pre-2023 keys stay, because a vendor may serve an old-vintage row. Basis: S1 (B), step 2 items 1 to 3.
+- **(r-b) The known-name list.** A new constant holds every GICS sub-industry name the screen has a verdict for: the 163 names of the structure in force (S4 section 1.2) plus the pre-2023 names S1's summary renames or discontinues. Each carries its vintage and its source (document, sha256 prefix). It is data, read from the documents named, not chosen.
+- **(r-c) Fail closed on an unknown name.** `gic_exclusion` keeps its order (an excluded sub-industry or industry name returns excluded True). A row is CLEAN only when its sub-industry name is on the known list. A row whose sub-industry is absent or unknown, and that no key excludes, returns `excluded: None`, basis naming the name and "not a GICS sub-industry name this screen knows (vintage unknown): UNMEASURED, fail-closed". This extends the docstring's own rule, *"Absent code -> UNMEASURED (None), never clean"*, from an absent code to an unknown one.
+- **(r-d) The test set.** `KNOWN_GICS_MISSES` retires into `KNOWN_EXCLUDED`, as its own test asks ("On the fix, retire KNOWN_GICS_MISSES into KNOWN_EXCLUDED"). A plant: a renamed-away name reads None, never False.
+
+**What r changes on our stores (step 1's measurement):** nothing today. 0 of the 60 cached instruments are Financials, and all 30 cached sub-industry names are on S4's list, so no cached report moves from False to None. It changes what the GICS leg would say at B1.
+
+**The two questions for Hussain.**
+1. **R-CL875-1 (q1):** adopt r, built PROVISIONAL? Engineering recommends yes.
+2. **R-CL875-1 (q2):** should the GICS leg go further, to S6's reach, and exclude all of 2023 industry group 4020 (which takes in Transaction & Payment Processing Services, the 2023 home of V and MA)? **No engineering recommendation.** It is a choice between boards, the TABLE holds V and MA at LOOK ("boards split"), and the CL-760 row reserves it: "any change to what the screen excludes stays the screen owner's". Under r the answer stays "not excluded on this leg", as it was before 2023.
+
+**Out of scope, noted for the owner:** S6 excludes Hotels, Resorts & Cruise Lines, Restaurants, Broadcasting and Cable & Satellite, none of which our map carries. CL-760's note section 8 already carried the hotels and music question to the owner. Not this row.
+
+**The criteria the gate scores (step 4).** The gate is a simulation over planted GICS rows, every name drawn from the sourced lists, scored per option. "Parity truth" for a 2023 row is the shipped map's verdict on its pre-2023 predecessor (S1): every Financials sub-industry except 40201060 is excluded, plus Tobacco, Brewers, Distillers & Vintners, Casinos & Gaming, Aerospace & Defense, Movies & Entertainment.
+
+| # | Criterion | Threshold | Provenance |
+|---|---|---|---|
+| K1 | no row whose parity truth is excluded reads clean (False) | 0 rows | chosen a priori: a clean reading of an excluded business on a Sharia leg is a breach at any count |
+| K2 | no row whose parity truth is clean reads excluded (True) | 0 rows | chosen a priori: parity means nothing the owner left clean becomes excluded (the V and MA posture) |
+| K3 | a planted unknown name (a known name renamed, or invented) never reads clean | 0 rows reading False | chosen a priori: the mechanism's own claim; one silent rename is the defect |
+| K4 | every row with a known sub-industry name reads True or False, never None | 0 rows reading None | chosen a priori: fail-closed must not swallow names the screen knows (it would turn today's 60 clean reports UNMEASURED) |
+| K5 | on the live cache, no report changes verdict | 0 of 60 | derived from data: step 1 measured 0 Financials and 30 known names |
+
+Pooling: each criterion is scored per option, per vintage (2023 rows; pre-2023 rows), per seed; a criterion holds only if it holds in every cell. Expected by construction: o0 fails K1 and K3; o1 fails K2 (40201060) and, on an unknown name under the Financial Services industry, passes K3 only there; o2 fails K3; r passes K1 to K5. **A plant that does not fail where expected is a finding against the gate, not a pass for the option.**
+
+**Break-test before adopting r (drill step 14).**
+- **Reused holdout / hindsight labels:** the truth is S1's change list applied to the shipped map, fixed before any option is scored. Holds.
+- **Small N per cell:** the name lists are complete populations (163 and the pre-2023 set), not samples; every name is scored in every world, and the random part is only which unknown names are planted. Holds.
+- **Uncounted trials:** five options and one gate; no search over keys. Holds.
+- **Cost differences:** none; no money path.
+- **A settled ruling it re-opens:** r keeps V and MA where the TABLE has them; q2 is asked, not decided. r-c turns an unknown name from clean to UNMEASURED, which is a change in what the screen ADMITS on this leg, not in what it excludes; it is the docstring's own rule extended. Carried to Hussain inside q1, not assumed.
+- **An existing module it duplicates:** `tools/capability_inventory.py --check gics` names only `compliance/ratio_screen.py`. The known-name list is new data beside it.
+- **Extra break, a vendor that serves a name in neither vintage** (a typo, a vendor's own label): r reads it UNMEASURED. That is the intended failure, and the basis names the string so it can be found.
