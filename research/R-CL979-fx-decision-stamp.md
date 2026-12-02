@@ -364,3 +364,38 @@ symbol, which is what (o1r) does.
 **The ask, R-CL979-1 (to amos-assistant):** (o1r) as section 5 states it, on the live path; and
 separately, whether a 17:00 NY benchmark should be recorded BESIDE the decision price (o3 as a
 second benchmark), with no recommendation.
+
+## 8. Provisional build of (o1r) (2026-12-02, session A9, worktree wt-A9)
+
+Dispatched in batch B-2026-12-02b (Hussain, 2026-12-02: "all 14 with the four research ones built
+provisionally"). The row is tagged LIVE PATH, so the wiring is HELD behind a flag. The decision is his.
+
+- **Built.** `series_clock.price_from_utc(symbol, day, reading=None)`: for `.FOREX`, the period
+  covering `day` gives OFFSET lag -1 -> 00:00 UTC of D, and ALIGNED lag 0 -> the ruled close (17:00 NY).
+  Any other verdict or lag, or no covering period, gives (None, verdict / UNMEASURED). Other suffixes
+  give their ruled close, unchanged. `t2_live_run.DECISION_PRICE_TIME` is held False, and
+  `_decision_price_time` adds `price_from` and `price_clock` to the SUBMIT_INTENT. `bar_close`
+  (admission, order identity) is unchanged. `execution_delay._bar_start` measures from `price_from`
+  where the intent carries it, and None (unmeasured) counts decision-to-fill only, as a missing bar
+  already does.
+- **What the mechanism does that the check does not require (R3).** The row asks only for a correct
+  stamp. The build also reads the clock per period, so a pair whose clock changed (CHFZAR lag 0 to
+  2010, -1 from 2011) is stamped per date. A clock that cannot be read is recorded with its reason
+  rather than dropped. The delay reader is moved onto the same field, so the shortfall and the delay
+  stand on one instant.
+- **Measured on our stores** (live cache, read-only, 2026-12-02). CHFZAR and CHFSGD read OFFSET at
+  2026-11-20 and 2026-09-15, so their price is from 00:00 UTC (22 h and 21 h before the 17:00 NY stamp).
+  EURUSD and GBPUSD read ALIGNED, at 22:00 and 21:00 UTC. This agrees with section 3.
+- **Tests.** `tests/test_cl979_price_from.py`. On HEAD: 14 collected, 13 failed, 1 passed (the
+  absent-field twin). Build: 14 passed. Neighbours `test_f132_t2_reads_and_journal.py` and
+  `test_cl536_t2_unknown_order.py` are green (79 passed with the new file).
+- **Break-test (seven items).** No figure is fitted, no label is read in hindsight, and the per-cell
+  bars are section 7's. One option. No cost figure moves (the registry is untouched). Addendum 768's
+  FX day is re-used, not re-ruled. `reading_for` is re-used, and no second clock reader is added.
+- **Held, and still open for Hussain.** Flipping `DECISION_PRICE_TIME`, and the second question
+  (record a 17:00 NY benchmark beside the decision price), which has no recommendation.
+
+**Agreement:** the code (the clock reading per symbol), the vault row (stamp 22 h late) and the
+sources (decision price = the price the decision was made at) agree. The disagreement is the row's
+generality: majors are ALIGNED, so a constant re-stamp would be wrong on them. The per-symbol reading
+is the reconciliation.

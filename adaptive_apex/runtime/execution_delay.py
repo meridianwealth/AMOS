@@ -290,6 +290,16 @@ def _num(v) -> Optional[float]:
         return None
 
 
+def _bar_start(r: Mapping) -> Optional[float]:
+    """Where the delay starts: the time the decision price is FROM where the
+    intent records one (F14 / CL-979, R-CL979-1 (o1r): `price_from`, None when
+    its clock is unmeasured, which counts the order as decision-to-fill only),
+    else the ruled close it is filed under (`bar_close`), as before."""
+    if "price_from" in r:
+        return _num(r.get("price_from"))
+    return _num(r.get("bar_close"))
+
+
 def legs_from_journal(rows: Iterable[Mapping]) -> List[Leg]:
     """One Leg per SUBMIT_INTENT, joined by client id and venue order id.
 
@@ -310,11 +320,14 @@ def legs_from_journal(rows: Iterable[Mapping]) -> List[Leg]:
             legs[cid] = Leg(
                 client_order_id=str(cid), venue=str(r.get("venue") or "UNSTATED"),
                 path=str(r.get("path") or ENTRY), side=str(r.get("side") or "BUY"),
-                bar_close_s=_num(r.get("bar_close")), decision_s=_num(r.get("ts_origin")),
+                bar_close_s=_bar_start(r), decision_s=_num(r.get("ts_origin")),
                 intent_s=_num(r.get("ts_observed")), skew_s=_num(r.get("clock_skew_s")),
                 decision_price=_num(r.get("decision_price")))
             if legs[cid].skew_s is None:
                 legs[cid].notes.append("skew_unmeasured")
+            if "price_from" in r and _num(r.get("price_from")) is None:
+                legs[cid].notes.append(f"price_clock {r.get('price_clock')}: "
+                                       "decision-to-fill only")
         elif kind in ("SUBMIT_ACK", "RESOLVED_ADOPTED") and cid in legs:
             vid = r.get("venue_order_id")
             if vid:

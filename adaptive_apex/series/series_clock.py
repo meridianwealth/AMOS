@@ -258,6 +258,39 @@ def anchor_close_utc(symbol: str, day: _dt.date) -> _dt.datetime:
 
 _CAL: Dict[str, object] = {}
 
+#: The `how` `price_from_utc` gives a series that is not `.FOREX`: its ruled close.
+RULED_CLOSE = "RULED_CLOSE"
+
+
+def price_from_utc(symbol: str, day: _dt.date, *, reading: Optional["ClockReading"] = None
+                   ) -> Tuple[Optional[_dt.datetime], str]:
+    """(instant, how): the time the value of `symbol`'s daily row dated `day` is
+    FROM, never the time it is filed under. F14 / CL-979, R-CL979-1 (o1r),
+    provisional: the vendor's FX daily clock is per symbol (35 of 152 pairs read
+    the 00:00 UTC price of D, 74 the 17:00 New York close, the rest unclear:
+    research/R-CL979-fx-decision-stamp.md section 3), so a constant stamp is
+    wrong on one class or the other.
+
+    `.FOREX`: the symbol's own measured clock (`reading_for`, or `reading` when
+    passed) for the period covering `day`: OFFSET with lag -1 -> 00:00 UTC of
+    `day`; ALIGNED with lag 0 -> `anchor_close_utc` (17:00 New York, addendum
+    768). Any other verdict or lag, or no period covering `day` -> (None, the
+    verdict or UNMEASURED): no measurement, so no instant (R4 clause (c)). Every
+    other suffix -> (`anchor_close_utc`, RULED_CLOSE), unchanged. May raise
+    where the clock cannot be read; the caller says UNMEASURED."""
+    if not symbol.endswith(".FOREX"):
+        return anchor_close_utc(symbol, day), RULED_CLOSE
+    r = reading if reading is not None else reading_for(symbol)
+    p = r.period_of(day.isoformat())
+    if p is None:
+        return None, UNMEASURED
+    if p.verdict == OFFSET and p.lag == -1:
+        return _dt.datetime.combine(day, _dt.time(0), UTC), OFFSET
+    if p.verdict == ALIGNED and p.lag == 0:
+        return anchor_close_utc(symbol, day), ALIGNED
+    return None, (p.verdict if p.verdict not in (OFFSET, ALIGNED)
+                  else f"{UNMEASURED}:{p.verdict} lag {p.lag}")
+
 
 def intraday_anchor(rows: Sequence[Tuple[str, float]], symbol: Optional[str] = None
                     ) -> Dict[str, float]:

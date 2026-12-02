@@ -216,6 +216,37 @@ def _decision_bar(instrument: str, on, at_epoch=None) -> tuple:
     return None, None, None
 
 
+#: F14 / CL-979, R-CL979-1 option (o1r), BUILT PROVISIONAL 2026-12-02 (session
+#: A9; research/R-CL979-fx-decision-stamp.md sections 5-7). When True, the
+#: order intent carries the time its decision price is FROM (`price_from`, the
+#: symbol's own measured clock) beside the ruled close it is filed under
+#: (`bar_close`, unchanged: admission and the order identity keep it), and the
+#: delay reader measures from `price_from`. HELD False: this is the live order
+#: path's journal, which waits for Hussain's yes on R-CL979-1. On his yes, set
+#: True and retire `tests/test_cl979_price_from.py::test_the_live_act_is_held_until_the_ruling`.
+DECISION_PRICE_TIME = False
+
+
+def _decision_price_time(instrument: str, bar_day) -> dict:
+    """{} while (o1r) is held; else {"price_from": epoch or None, "price_clock":
+    how}. No decision bar -> NO_DECISION_BAR; a clock that cannot be read ->
+    UNMEASURED with its reason, never a guessed instant. Never raises: the
+    intent is journaled whether or not the reading could be taken."""
+    if not DECISION_PRICE_TIME:
+        return {}
+    if not bar_day:
+        return {"price_from": None, "price_clock": "NO_DECISION_BAR"}
+    import datetime as _d
+    from adaptive_apex.series import series_clock as _sc
+    try:
+        when, how = _sc.price_from_utc(instrument, _d.date.fromisoformat(str(bar_day)[:10]))
+    except Exception as exc:                                # noqa: BLE001
+        return {"price_from": None,
+                "price_clock": f"{_sc.UNMEASURED}: {type(exc).__name__}: {str(exc)[:80]}"}
+    return {"price_from": when.timestamp() if when is not None else None,
+            "price_clock": how}
+
+
 def _order_identity(strategy_id: str, signal_epoch, send_epoch) -> tuple:
     """(AMOS1 tag, venue client id), as `runtime/live_bot` makes them. The tag
     carries the strategy id verbatim (CL-538: the grammar admits a registered
@@ -597,7 +628,8 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
                                decision_bar=bar_day, decision_price=bar_px,
                                reference_px=ref_px, reference_basis=ref_basis,
                                clock_skew_s=None, strategy_id=strategy_id,
-                               notional_gbp=notional_gbp, sender="t2_live_run")
+                               notional_gbp=notional_gbp, sender="t2_live_run",
+                               **_decision_price_time(instrument, bar_day))
             except Exception as exc:                        # noqa: BLE001
                 return {"state": "REFUSED",
                         "why": "CL-524: the order intent could not be journaled, "
