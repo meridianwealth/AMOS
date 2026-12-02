@@ -217,3 +217,106 @@ the order.
   fault (a double-counted or restated execution), sometimes a venue error. Either way the venue's executed
   quantity is the truth to book (CumQty; K3 `vol_exec`), and it is an event a person must see. Silent
   adoption (1.3) is the one answer no source gives.
+
+## 3. Step 3 — the options refined, and the recommendation
+
+No option is added in this step that step 1 did not break on the stores. Hummingbot's UNWIND-after-a-time
+(H1) is UNWIND with a delay, broken in 1.5 (below 38.8% filled the sell is under `ordermin` and refused;
+above it the round trip is paid for no exposure). Freqtrade's "refuse an unexitable trade" (T1) is not open
+to us: our entry is ended by the VENUE (K1, K2), so there is no cancel to refuse; its intent is our DUST
+arm.
+
+### 3.1 (a) R-F28-1 — RECOMMENDATION: CONFIRM HOLD (in force since addendum 628), on two conditions
+
+**Recommended to Hussain: confirm R-F28-1 as built** — a confirmed short entry at or above the venue's
+`ordermin` opens at its filled quantity and average price; below it, DUST, a person's to clear.
+
+* **Why HOLD over ERROR** (1.5, R3 Art. 17, R1 ¶25): ERROR stops the bot on 6,411 of 23,020 short
+  orderings and books 0 while the venue holds the fill, so every exposure figure read from the book is wrong
+  until a person acts. HOLD books what filled (FIX CumQty, F5; Kraken `vol_exec`, K3), and the bar loop's
+  own next decision exits it (`bar_orders.intents`: a 1 -> 0 is an exit). Neither leaves venue ≠ book
+  behind a released gate (1.5), so the choice is who ends the position, not whether it is watched.
+* **Why not COMPLETE:** at live size the remainder is under `ordermin` whenever more than 61.2% filled
+  (1.4), and a second marketable order seconds later is a decision on a price the strategy never saw
+  (L2: *"to avoid trade on non-updated information"*). No engine read completes by default (T2).
+* **Why not UNWIND:** below 38.8% the sell is refused (1.4); above, it pays the registry's taker fee twice
+  for nothing. Hummingbot (H1) is the one source for it, B-grade, and about an executor's time limit.
+* **Condition 1 — the DUST arm must read its floor.** CL-1034: an unread `ordermin` becomes 0.0 and every
+  short fill adopts. The fix (return None, so the lifecycle records UNKNOWN as its docstring says) is
+  engineering and needs no ruling; it should land before this ruling is presented as safe.
+* **Condition 2 — the ground is restated.** Addendum 628's *"today's ERROR records the held quantity as
+  zero and watches nothing"* is half right: the gate IS held (1.5). The ground that survives is Art. 17's
+  exposure, not Knight's unwatched account.
+* **What would overturn it:** a real short fill on our own entries (g, grade E) that the exit could not sell
+  above `ordermin` — which is the DUST arm working — or a measured rate of short fills high enough that
+  HOLD's under-sized positions distort the strategy's evidence. Neither is measurable today (N = 2 fills,
+  0 short).
+
+**Revert remains one word**: `PARTIAL_ENTRY_POLICY = "ERROR"` (`live_lifecycle.py:107`), pinned by
+`tests/test_f28_live_path_residue.py`. A live-order ruling: no provisional build beyond what is in force.
+
+### 3.2 (d) the harness — split the grade into safety now and liveness after (engineering, no ruling)
+
+Add one outcome, `IN_FLIGHT`, to `order_race_harness._classify`, granted ONLY when every feature measured
+in 1.1 holds: the lifecycle's entry is still OPEN at the venue; venue quantity equals that order's executed
+quantity; the last reconcile reported the mismatch; the gate is held; no accept on committed exposure. Any
+one missing stays DIVERGED (or RECONCILER_BLIND, which already outranks it). **Then the liveness leg**
+(S1, S3; Jepsen's heal-then-judge, Q1): the harness ends the order (an IOC's remainder cancel, K1) and
+settles again, and IN_FLIGHT stands only if the continuation is CLEAN at the executed quantity or a named
+DUST; otherwise it is DIVERGED with the continuation's detail. The defined end answers Q2's endless wait.
+
+**What it does that the check does not require (R3):** it fails a partial whose reconciler goes blind, or
+whose gate is released mid-flight, both of which today's DIVERGED would also have hidden inside one count;
+and it proves convergence instead of asserting it. Plants for step 4: a released gate on a working partial
+(must not be IN_FLIGHT), a lifecycle that never adopts after the cancel (continuation must red).
+
+### 3.3 (e) the triangle — probe behaviour, not literals (engineering, no ruling)
+
+* The lock probe becomes `mc_f28_live_path.order_sending_entry_points()`, WIDENED from "calls
+  `build_live_adapter(` and `LiveBot(`" to every non-test module that builds a live adapter and sends an
+  order (1.2: 6 senders, L4 sees 2). The existing module is reused, not duplicated (checklist item 7).
+* The partial probe reads `live_lifecycle.PARTIAL_ENTRY_POLICY` itself instead of grepping a refusal
+  string that now serves only a non-entry report.
+* The triangle has no scheduled caller (CL-181); this note does not give it one. Stated, not taken.
+
+### 3.4 (f) OVERFILLED — book the venue's truth, journal it, hold the gate (engineering, no ruling)
+
+Owner: `LiveBot.sync_order_into_lifecycle`, the one transition every fill passes (`live_bot.py:1691` already
+calls `assess_fill`). On `FillState.OVERFILLED`: book the venue's executed quantity (unchanged, it is
+CumQty), journal a fill-anomaly row naming requested and executed, and set `reconciliation_required` so
+no new entry is sent until a person or a clean reconcile with the trade ledger
+(`fill_executions`, F16 / CL-808) clears it. Not clamped: booking less than the venue holds is exactly
+CL-180's stated harm. Follows N2's default (raise) without crashing the loop, and R3 Art. 16's alert.
+**Classification:** it sends no order and moves no money; it can only hold the gate. Not a HALT class.
+
+### 3.5 (g) stays grade E
+
+Pre-registered as worth measuring: the share of our own IOC entries ending `vol_exec < vol`, and of those
+below `ordermin`, from the bar loop's journal once it fills. Nothing is measurable today (1.4).
+
+## 4. The drill's sections, for the build that follows
+
+* **Route** (R4): the claims, with file and quote, are in 1.1-1.4; (d) answered at step 4 (who consumes:
+  the reconciler and gate see it), (e) at step 2 (the probe's own text), (f) at step 4 and clause (a)
+  (CL-180's cell vs the code), CL-1034 at clause (a) (adapter vs `_dust_floor`'s docstring).
+* **Differential:** (d) G1 the classifier grades an in-flight order (evidence: all 2,678 share the seven
+  features and converge when ended) vs G2 the bot leaves executed exposure unbooked and unwatched
+  (evidence against: the gate is held and the reconciler reports it in all 2,678; live window bounded by
+  IOC). G1 holds. (f) G1 the book disagrees with the venue (CL-180's cell; refuted, MATCHED in 1.3) vs G2
+  the excess is adopted silently (measured). G2 holds.
+* **Gap:** (d) the harness has no in-flight grade and no liveness leg; today it counts every working
+  partial as a divergence. (e) the triangle answers from literals; today it reads both probes wrongly.
+  (f) nothing records or gates an overfill; today it is booked and forgotten.
+* **Classification:** (a) is a live-order ruling, Hussain's. (d), (e) are CHECK repairs; (f) and CL-1034
+  change the live bot's handling of a fill but send no order, move no money and add no number to a
+  decision path. None is a HALT class.
+* **Pre-mortem:** (d) IN_FLIGHT becomes a hiding place: a later change makes a real divergence look in
+  flight; the plants in 3.2 are the guard. (f) a benign venue rounding reads OVERFILLED and holds the gate
+  every fill: `FILL_TOLERANCE = 1e-9` is the existing judgement, and step 4 must measure it against
+  Kraken's `lot_decimals` 8.
+* **Reconciliation:** code (1.1-1.4) vs vault (CL-180's cell: stale; L23's (d)-(f): accurate) vs research
+  (2.1). The one three-way disagreement: CL-180's harm, which the code refutes.
+* **Agreement:** all three legs agree that a short fill's position is what filled (FIX F5, Kraken K3, the
+  arena), that an in-flight order is graded only after it ends (S1/S3, J3, the twin in 1.1), and that an
+  overfill must be seen (N2, R3, 1.3). They DISAGREE on the remedy for a short entry (Hummingbot unwinds;
+  freqtrade and QuantConnect hold), and that is the ruling.
