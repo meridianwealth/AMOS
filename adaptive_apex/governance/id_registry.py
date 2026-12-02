@@ -3387,6 +3387,9 @@ CL_DISPOSITION: dict = {
     # F123 (session A2, 2026-12-02, ledger addendum 1520; vault e4409f6d): CL-588 mc_cl490's J1 reads its bar on
     # R-CL490-2's ruled domain; R-CL588-1 (D') PROVISIONAL. Build 6de4c302
     "588": FOLDED_DONE,
+    # F142 (session A3, 2026-12-02, ledger addendum 1543; vault 47bfc2ea): CL-996 the CL-577 gate's I5 checks the
+    # register rule on the live register and a planted one, and an absent world reads ERROR. Build dc59b782
+    "996": FOLDED_DONE,
 }
 
 
