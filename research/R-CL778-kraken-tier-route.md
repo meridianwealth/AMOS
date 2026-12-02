@@ -130,6 +130,107 @@ before its own `recorded_at` (the ladder's existing gate).
 
 ## 7. Research (graded)
 
-Pending: the external leg (Kraken's current schedule, what counts as AoP, the
-30-day volume rule, terms on self-generated volume, and a source against holding
-assets on an exchange) lands in the next commit of this note.
+Read 2026-12-02 by a research leg of this session; every quote is from page text
+read in full; pages rendered GB/EN. Grades: A = the venue's own primary document
+(or peer-reviewed), B = practitioner selling something, C = press or anecdote,
+E = worth pre-registering. **Depth** says whether the full text was read.
+
+| # | finding | quote | source | grade, depth |
+|---|---|---|---|---|
+| S1 | Kraken Pro spot ladder, tiers 1-4: T1 USD 0 → 0.40/0.80; T2 USD 2.5K spot (or 5M futures), **no AoP** → 0.30/0.60; T3 USD 10K **or USD 20K AoP** → 0.22/0.38; T4 USD 25K or USD 50K AoP → 0.20/0.35; to T17 at 0.05 taker | table, read whole; "across all 17 Kraken Pro volume tiers" | https://www.kraken.com/pro/fees | A, full |
+| S2 | **AoP is "N/A" at tiers 1 and 2.** The only routes to 0.60 are USD 2.5K of 30-day spot volume or USD 5M of futures volume | AoP column: "Tier 2 … N/A" | https://support.kraken.com/articles/cross-platform-fee-tier-changes (last updated 2026-10-30) | A, full |
+| S3 | The tier is the best of three measures, introduced 2026-07-09; in the US, CA and NZ only spot volume and AoP count | "Kraken Pro fee tiers are based on the best of three measures." / "On July 9, 2026, we changed how your fee tier is determined" | https://blog.kraken.com/product/pro/new-kraken-pro-fee-tiers (2026-07-09); S2 | A, full |
+| S4 | **What counts as AoP:** current USD value of eligible holdings, including fiat; **staking, Opt-In Rewards and Dual Investment balances count**; loans and equities do not | "The current USD value of eligible holdings in your Kraken wallet, including crypto, tokenized assets, and fiat." / "Loans, Embed parent client balances, and equities are not included in AOP." | S3 | A, full |
+| S5 | **AoP is point-in-time, in USD, and the tier moves at once** | "Your AoP is assessed point-in-time — it reflects your current balance, not a 30-day rolling average." / "If the market drops, your AoP value drops and your tier adjusts immediately." | S2, S3 | A, full |
+| S6 | 30-day volume: rolling 30 days, USD, Kraken Pro markets only; FX, stablecoin/fiat pairs, Instant Buy and conversions excluded | "Spot trading volume encompasses trades executed in a 30-day rolling period on Kraken Pro markets." | S2 | A, full |
+| S7 | **Generating volume:** wash trading prohibited; self-trade prevention on every order; Kraken may stop a client trading | "Clients are prohibited from engaging in any activity that amounts to market abuse and or manipulation on the exchange" … "examples include wash trading, layering and spoofing" / "STP is applied to all orders." | https://kraken.com/legal/exchangetradingrules; definition at https://www.kraken.com/compliance/market-integrity | A, full |
+| S8 | **Against parking (the venue's own limits):** proof of reserves covers BTC, ETH, SOL, USDC, USDT, XRP; **fiat is not in scope**; it does not address liabilities | "The procedure cannot identify any hidden encumbrances" / "keys may have been lost or funds stolen since the latest review." | https://www.kraken.com/en-gb/proof-of-reserves (snapshot 2026-09-30) | A as the venue's statement of its limits, full |
+| S9 | **Against parking (failure base rate):** of 40 Bitcoin exchanges studied, 18 closed; of the 11 closures with a known outcome, 5 did not reimburse | "Of those 40, 18 have gone out of business." | SMU press release on Moore & Christin, FC 2013 (https://www.eurekalert.org/news-releases/693775) | **C as read**: the paper's PDF did not parse, so the figures are second-hand. Scope is 2010-2013 exchanges and says nothing of Kraken today |
+| S10 | **Against parking (a single failure):** FTX first-day declaration | "such a complete failure of corporate controls" / "the use of software to conceal the misuse of customer funds." | court filing as quoted by CNBC, 2022-11-17 | C as read (press) |
+| — | NOT USED: Moore & Christin full text (unreadable); an undated older page said to show 0.25/0.40 at tier 1 (not fetched); localised help pages said to show other mid-tier figures (not fetched) | | | |
+
+**Not found:** an AoP minimum holding period; an AoP snapshot schedule; how often
+volume updates; whether "Earn" balances count; any Kraken fee change after
+2026-07-31 (an absence after limited search, not proof).
+
+## 8. Reconciliation — code, vault, research; where two disagree, why
+
+| question | code (what runs) | vault / ledger (what was ruled) | research | why they disagree |
+|---|---|---|---|---|
+| Which tier does USD 20K of AoP buy? | not representable (no AoP anywhere in `adaptive_apex/`) | 369/379: tier 3, 38 bps. 479, CL-778, F212: "the 60 bps tier" | S1, S2: tier 3, 0.38; AoP N/A at tier 2 | **A stale or careless document**: 479 read the TradeVolume `nextfee 0.60 at 2,500` and attached the AoP route to it. 369/379 and the venue agree. **CL-778's and F212's mechanism text is RESTATED**: the two routes reach different rungs, and the "8x" compares 2,500 of volume (tier 2) with 20,000 of AoP (tier 3); the like-for-like is 10,000 of volume against 20,000 of AoP |
+| Does Kraken's public page apply to this account? | `fee_ladder.py` / `cost_registry.py`: *"Kraken's PUBLIC retail schedule is refuted for this account by addendum 360 and is deliberately not a source."* | 360: *"That public schedule does not apply to this account."* | S1 publishes 0.40/0.80 at T1 and 0.60 at 2.5K, **matching the account's TradeVolume response exactly** | **An assumption that has since been overturned**: 360 (2026-09-23) compared against an older 0.25/0.40 schedule; the venue moved Pro to 0.40/0.80 and the best-of-three tiers (S3 dates the tier change 2026-07-09). Today the public page is a usable A source for the rungs the response does not name, and that is how item 26's AoP rungs can be registered without inventing them |
+| Must the parked balance be plain fiat? | nothing checks it | 379: *"PLAIN CASH ONLY: not staked, not in rewards, not dual investment"* (§8 screening) | S4: staked, Opt-In Rewards and Dual Investment **do count** toward AoP | **No conflict with the ruling; it raises the stakes of it.** The venue would let a yield-bearing balance buy the tier, so nothing at the venue enforces 379's restriction; only the operator does |
+| When the taker fee became 80 | `cost_registry`: BTC-USD v2 effective 2026-07-31 | STRATEGY_HISTORY §29/§30, measured on fills | S3: the tier-determination change is dated 2026-07-09 | **Not resolved here, and outside CL-778's scope**: the record dates the 40 → 80 change by the venue's own fills, which is the right owner for "what we were charged"; whether 0.40 → 0.80 was announced on 07-09 is unread (NOT USED source). Flagged, not acted on |
+
+**Own measurement leg** (measured on this tree, store named): `data/health/venue_fee_measurements.jsonl`
+under the live root, via `scripts/measure_f212_kraken_tier_route.py` (sections 1 and 3).
+
+## 9. Step 1 — break each option alone, on our stores
+
+The options for the ruling, restated from the reconciled picture:
+
+- **O0** — status quo: taker 80 (tier 1).
+- **O1** — the ruled act (R3, addendum 379): park USD 20,000 of plain fiat, tier 3, **38**.
+- **O2** — reach USD 2,500 of 30-day Kraken Pro spot volume, tier 2, **60**.
+- **O3** — reach USD 10,000 of 30-day volume, tier 3, **38** without parking.
+- **P** — a precondition of O1, not an option: item 26 built (the registry can express an AoP rung).
+
+| option | break | measured on the stores / read | holds? |
+|---|---|---|---|
+| O0 | prices correctly today, at a cost | 155 TradeVolume reads, only 80 ever (section 1). Addendum 360/369 cell counts at 160 RT: 0 cells clear | holds; the cost of standing still is the cell count, which is **owed a re-measure** (below) |
+| O1 | **the registry refuses after the act** | arm C: `LadderContradiction` at 38 bps / vol 18.34 | **BREAKS without P.** With P built, holds |
+| O1 | **the tier drops the moment the USD value dips below 20,000** (S5, point-in-time) | the account's base currency and the currency parked are not in any store; a non-USD fiat balance moves with its USD cross every day | **BREAKS at exactly 20,000.** It needs a buffer sized from the parked currency's USD drawdown, or USD itself. The figure is owed in step 2, from the cached FX series |
+| O1 | counterparty exposure is unverified for fiat | S8: fiat is outside the proof of reserves | holds as a stated, accepted price (379: *"USD 20,000 of exchange counterparty exposure, stated rather than buried"*); S8 sharpens it: fiat is the part the venue does not attest |
+| O1 | a yield-bearing balance could buy the tier | S4: the venue counts staked/rewards/dual-investment | holds only by operator discipline; nothing in code or at the venue enforces 379. A registry build can at least RECORD the AoP composition, if TradeVolume or Balance reports it (D4, E) |
+| O2 | the system's own trading cannot reach 2,500 | max 30-day volume ever recorded: **USD 54.16**; today 18.34, **136x short** | **BREAKS as an organic route**: today's paper and live cadence will not reach it |
+| O2 | reaching it by churn | S7: wash trading is prohibited and STP is on every order. Even an arm's-length round trip costs 80 bps a side: about USD 20 of fee per USD 2,500 of volume each 30 days, before spread (median BTC-USD quoted spread 0.017 bps, today's row) | **BREAKS as stated**: volume made to buy a tier is the "artificial market activity" S7's definition names. It is a legal and venue-relationship question, not an arithmetic one, and is Hussain's |
+| O2 | the registry follows it | arm B: resolves to 60 with no new act | holds |
+| O3 | same as O2 at 4x the volume | 10,000 / 54.16 max = 185x short; churn about USD 60-80 of fee per 30 days | **BREAKS** as O2 does |
+| P | could duplicate an existing module | `fee_ladder.py` and `account_fee_state.py` own the rung; item 26 extends the ladder, never a second source | holds if built inside `fee_ladder` (R-002) |
+
+**Owed before step 2 closes (stated, not done here):** (i) re-measure the cell counts
+at 160 / 120 / 76 RT on today's creation-loop refusals (addendum 369's 2,512 and 996
+are from 73,178 refusals on 2026-09-23, before the library was retired on 2026-11-06,
+addendum 1089), naming the store; (ii) the buffer above 20,000 from the parked
+currency's cached USD series. These are research, not a build, and they stay inside
+station 3.
+
+## 10. Stations 2 and 3
+
+**Station 2 — cluster.** The Where module is `cost_registry.py`, but the gap
+found here (D2) is in `fee_ladder.py` (`resolve_rung` / `FeeLadder`), the ladder's
+owner. **The cluster attaches to register row X17**, as station 2 requires; nothing
+new is created. D2 is a separate defect from the route choice: it fails on the ruled
+act whichever way Hussain decides the route. It wants its own row through the door
+(`tools/log_fault.py`), so that the build of P is not ruling-blocked behind a money
+decision. Addendum 369 already ruled P as engineering (item 26). It is drafted, not
+written, in this note: the door is the next act.
+
+**Station 3 — rank.** **Tier 1** for P: it is on the money path (the ruled act would
+halt Kraken pricing), and the health estate cannot see it before the act (no
+question reads an AoP rung; `HC` COST DRIFT needs fills). CL-778 itself stays at
+**tier 2** (frees X17). Size: P is one module (`fee_ladder.py`) plus the registry's
+ladder constant and its tests.
+
+**Stop here (ruling-blocked).** Steps 2-4 of the four steps (research at each break,
+the refined recommendation, the pre-registered simulation of the cell counts) are
+the next session's or this one's after the clear. **No recommendation is stated in
+step 1, deliberately.**
+
+**What goes to Hussain via amos-assistant (CL-167 shape), already clear from step 1:**
+1. **Do not park the fiat before P is built.** Measured: the registry would refuse
+   every Kraken price on the next fee read.
+2. CL-778's "8x, same tier" framing is wrong: USD 20K of AoP buys 38 bps (tier 3),
+   while USD 2,500 of volume buys 60 (tier 2). The like-for-like is 10K of volume.
+3. The volume routes are not organic (54.16 max ever against 2,500) and, made by
+   churn, run into Kraken's wash-trading rule (S7).
+
+**Simulation leg:** owed at step 4 (`scripts/mc_cl778_kraken_tier_route.py`, a cell
+re-judgement across the 160 / 120 / 76 RT routes with an R24 literal). Not written
+in step 1.
+
+**Agreement:** the venue (S1, S2), the ruling's record (369, 379) and the account's
+own TradeVolume agree on the rungs. They **disagree** with 479 / CL-778 / F212 (the
+AoP route and the tier) and with 360 / the code's docstrings (whether the public page
+applies). The code and the ruling disagree on whether the ruled act can be priced at
+all: it cannot (arm C).
