@@ -143,6 +143,8 @@ Built PROVISIONAL now (engineering, no live byte touched): a store archiver and 
 
 ## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl702_store_archive.py` exists)
 
+*Dated note, 2026-12-02, after the results (session A10): this pre-registration's gate is `scripts/mc_cl702_store_archive.py`, named in the heading above as committed at 9032827f; it is restated in the body because `tools/ask_readiness.py` G1 reads the body only. Nothing pre-registered below is changed.*
+
 ### 4.1 The mechanism under test (M)
 
 `archive(files)`: for each file, one zstd frame (stdlib `compression.zstd`, level 19, streamed in 1 MiB chunks), and one manifest naming every file with `bytes`, `lines` (count of b"\n"), `sha256_src`, `sha256_frame`, `level`. The source's (size, mtime_ns) is read before and after; any change REFUSES the archive. Writing into a destination that already holds an archive REFUSES (append-only, S6). `verify(manifest, frames, source=None)`: each frame decompressed by streaming; its byte count and sha256 must equal the manifest's, and the frame's own sha256 must equal `sha256_frame`; the manifest's file set must equal the frame set. With `source` given (the pre-removal proof), each restored file's sha256 must also equal the SOURCE file's freshly read sha256, and the source's file set must equal the manifest's. **Only the source-comparing form can catch an archiver that alters bytes before it hashes them** (plants P1-P3), which is why R-A's removal requires it.
