@@ -1526,7 +1526,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "d002a236a2fccb9572eccb844ff7bc21924b42de"~~   # its pin, struck 2026-12-02 by the F245 / CL-914 fold below
 #: ~~UNFOLDED_CL_BASELINE = 128~~   # struck 2026-12-02 by the F22 / CL-1037 fold below; was: 2026-12-02 by the F245 / CL-914 fold (A8, ledger addendum 1525; left since the pin d002a23: CL-914; arrived: CL-1035, CL-1036, CL-1037) MEASURED with tools/ratchet_pin.py at vault 6c41cdc
 #: ~~UNFOLDED_CL_VAULT = "6c41cdc9b8038dfd10478fdcaca6578e349cb470"~~   # its pin, struck 2026-12-02 by the F22 / CL-1037 fold below
-UNFOLDED_CL_BASELINE = 127   # 2026-12-02 by the F22 / CL-1037 fold (A5, ledger addendum 1530; left since the pin 6c41cdc: CL-1037; arrived: none) MEASURED with tools/ratchet_pin.py at vault 171804f
+#: ~~UNFOLDED_CL_BASELINE = 127~~   # struck 2026-12-02 by the F266 / CL-994 fold below; was: 2026-12-02 by the F22 / CL-1037 fold (A5, ledger addendum 1530; left since the pin 6c41cdc: CL-1037; arrived: none) MEASURED with tools/ratchet_pin.py at vault 171804f
+#: ~~UNFOLDED_CL_VAULT = "171804fc32ad07c7b2668a951584ff478451849b"~~   # its pin, struck 2026-12-02 by the F266 / CL-994 fold below
+UNFOLDED_CL_BASELINE = 126   # 2026-12-02 by the F266 / CL-994 fold (A3, ledger addendum 1529; left since the pin 171804f: CL-994; arrived: none) MEASURED with tools/ratchet_pin.py at vault 171804f
 UNFOLDED_CL_VAULT = "171804fc32ad07c7b2668a951584ff478451849b"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -2951,6 +2953,7 @@ FOLDED_CL_IDS = frozenset({
     "828",    # FOLDED_DONE - the F53 gate's oracle and worlds match the readers; GREEN (F53, 0c0b7f26, addendum 1515)
     "516",    # FOLDED_DONE - F59's gate re-registered on the live labeller, GREEN; R-CL516-1 PROVISIONAL (F130, 4abfcd5d, addendum 1519)
     "914",    # FOLDED_DONE - the authority ladder steps once a night; R-CL914-1 (S7) PROVISIONAL (F245, fce3c8e1, addendum 1525)
+    "994",    # FOLDED_DONE - the nested look counted in its own cell, named on every reading; R-CL994-1 PROVISIONAL (F266, 9c64a5a5, addendum 1529)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
