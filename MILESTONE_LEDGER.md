@@ -116289,7 +116289,7 @@ step 1 cd2c4202, step 2 d3497a9b, step 3 6b142a0a, pre-registration b3229e6f, ga
 
 Tests: focused (both gates and their tests) 25 collected, 25 passed.
 
-LEFTOVERS: mc_size_verdict's arm-3 clause is not yet on the accepted list — `CL-467`
+~~LEFTOVERS: mc_size_verdict's arm-3 clause is not yet on the accepted list — CL-467~~ *(struck 2026-12-02 by session A2: the entry landed at 66046776, see addendum 1534)*
 LEFTOVERS: R-CL588-1 is PROVISIONAL until Hussain confirms or reverts it — `CL-588`
 
 RULINGS: R-CL588-1 option D' self-resolved PROVISIONAL (four steps READY, results 57a88d9f), sent to amos-assistant for Hussain's confirm; CL-467 built as RULED in addendum 1011 (R-CL467-1), nothing new asked.
@@ -116814,3 +116814,37 @@ FILES:
 - `tests/test_cl958_2_provisional_budgets.py` (new);
 - `tests/fixtures/cl958_gate_outputs/` (seven files, new);
 - all at c50771b2. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1534 — F123 folded: mc_size_verdict's arm-3 clause entered on the accepted list under R-CL467-1 (66046776), CL-467 and CL-588 FIXED in the vault (e4409f6d) and FOLDED_DONE (4ed8585c), and both carried promotion nodes retired (session A2, worktree wt-A2; 2026-12-02)
+
+**The arm-3 entry.** `adaptive_apex/governance/accepted_reds.py` (66046776) gains `scripts/mc_size_verdict.py`, RED by
+ruling on ONE clause: `arm3 n=200 within-one-step`. That is R-CL467-1, addendum 1011, which ruled arm 3's 0.95 bar
+STANDS and its 0.881 an accepted RED.
+- It is read through a new reader, `size_verdict_print`. The reader reads the gate's `MC RED — ..., k arm(s):`
+  line and its k WHY lines by the clause each opens with.
+- It fails closed on an unrecognised line, a miscounted print or no verdict line.
+- On the gate's own print after 0df636be it reads exactly the ruled clause.
+- A RED on arm 1, arm 2, arm 6 or arm 3 at n=30 still FAILS. No gate, threshold or criterion changed.
+- A6's c50771b2 left the entry shape unchanged, and its class entries skip a gate already listed.
+- Tests: `tests/test_cl474_accepted_reds.py`, 31 collected and 31 passed before; 35 collected and 35 passed after
+  (4 new by name). Focused: 83 collected, 83 passed.
+
+**The fold.**
+- Vault cells (e4409f6d): CL-467 FIXED; CL-588 FIXED PROVISIONAL.
+- `id_registry.CL_DISPOSITION` and `FOLDED_CL_IDS` gain 467 and 588 (4ed8585c).
+- The ratchet is re-pinned 126 -> 124 at vault e4409f6 (left: CL-467, CL-588; arrived: none).
+- `config/promotion_carried.json` retires both nodes with `tools/carried.py` (2 -> 0):
+  - `gate:scripts/mc_size_verdict.py` now reads ACCEPTED;
+  - `gate:scripts/mc_cl490_whole_window.py` now reads GREEN.
+- `tests/test_one_register.py`: 19 collected, 19 passed.
+
+**Also landed under this hand.** `tests/test_cl699_hermetic_aux.py` PRICE_ONLY declares A2's step-4 gate
+`mc_cl588_1_j1_domain` (b941de93). It also declares A3's `mc_cl801_paper_rate` in A3's words, at amos-assistant's
+request (bc769242). The test went from 7 of 8 passing to 8 passed.
+
+1520's first LEFTOVERS line is struck in place above, because its entry has landed. Its second line, R-CL588-1
+PROVISIONAL, stands.
+
+RULINGS: none asked by this act; R-CL588-1 (D') stays PROVISIONAL with Hussain through amos-assistant; R-CL467-1 applied as ruled in 1011.
+
+FILES. adaptive_apex/governance/accepted_reds.py, tests/test_cl474_accepted_reds.py (66046776); vault 05-build/open-items.md (e4409f6d); adaptive_apex/governance/id_registry.py, tests/test_one_register.py, config/promotion_carried.json (4ed8585c); tests/test_cl699_hermetic_aux.py (b941de93, bc769242); MILESTONE_LEDGER.md (this addendum, and the strike under 1520).
