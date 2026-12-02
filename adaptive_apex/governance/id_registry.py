@@ -3351,6 +3351,10 @@ CL_DISPOSITION: dict = {
     # gate COST-A-FEED 18/178), the venue route split to F270, (iii) calendar. Build f3db4d16
     "784": FOLDED_DONE,
     "816": FOLDED_DONE,
+    # F233 (session A5, 2026-12-02, ledger addendum 1500; vault a023867b): CL-987 a gate turn that a later
+    # (parent, commit) pair contradicts reads UNATTRIBUTED (still blocking) and is labelled UNKNOWN, not OWN
+    # (red_cause.contradicted_turns). Build 97ff9599
+    "987": FOLDED_DONE,
     # F153 (session A8, 2026-12-02, ledger addendum 1497; vault 03ca89b0): CL-964 R-CL964-1 PROVISIONAL, IOC stays for
     # live sub-day Kraken orders; the fee-counted gate on 30 unseen days FAILS for every T (results 68806b28)
     "964": FOLDED_DONE,
