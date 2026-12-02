@@ -153,6 +153,11 @@ def main() -> int:
                          "indices and focus decisions land in the fabric "
                          "ledger, the frontier is saved, and the table "
                          "ranks by focus order instead of raw volatility")
+    ap.add_argument("--index-terms", choices=("fh300", "shipped"),
+                    default="fh300",
+                    help="F208 / CL-729 PROVISIONAL: fh300 (judged-pass "
+                         "yield, depletion 300) or shipped (rung-1 yield, "
+                         "depletion 24 a priori)")
     ap.add_argument("--top-k", type=int, default=8,
                     help="focused patches when --allocate is set (a priori "
                          "default, declared in the focus basis)")
@@ -375,10 +380,36 @@ def main() -> int:
                                detail=f"allocate_attention skipped for tick {tick}",
                                health_root=str(REPO / "data" / "health"))
                 return 0
+            # F208 / CL-729, PROVISIONAL (R-CL729-1 unruled; built under
+            # ledger 0766b79b from research/R-CL729-fresh-four-steps.md):
+            # the index's yield becomes fh, each patch's judged-pass rate
+            # shrunk toward a within-class regression on its hit yield,
+            # fitted once per phase and frozen, and depletion uses the
+            # measured scale 300. --index-terms shipped restores the
+            # rung-1 yield and the a-priori 24 exactly. A fit that cannot
+            # be made (no measured patch) falls back to shipped, said.
+            dscale = dbasis = None
+            if args.index_terms == "fh300":
+                from adaptive_apex.prospecting import pass_yield as _py
+                from adaptive_apex.prospecting.phase_calendar import phase_of
+                try:
+                    _fit = _py.frozen_fit(OUT / "index_boundary_fits.jsonl",
+                                          evidence, phase=phase_of(on), on=on)
+                except _py.PassYieldMisuse as _exc:
+                    print(f"index terms: shipped, because {_exc}")
+                else:
+                    evidence = _py.apply(evidence, _fit)
+                    dscale = _py.DEPLETION_SCALE_MEASURED
+                    dbasis = "derived from data (CL-729 M6), PROVISIONAL"
+                    print(f"index terms: {_fit.basis}")
+                    for _r in _fit.report:
+                        print(f"index report (iv): {_r['patch_id']} 0 passes in "
+                              f"{_r['attempts']}, {_r['expected']} expected")
             result = allocate_attention(
                 evidence=evidence, governor=gov, spend_so_far=spend,
                 ledger=ledger, on=on, tick_id=tick, top_k=args.top_k,
-                rotation_seed=sum(ord(c) for c in tick))
+                rotation_seed=sum(ord(c) for c in tick),
+                depletion_scale=dscale, depletion_basis=dbasis)
             save_frontier(result.frontier, OUT / "frontier.json")
             print("focus:", list(result.focus))
             if result.applied:

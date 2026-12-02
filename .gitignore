@@ -244,6 +244,7 @@ data/governance/backup/
 /data/prospecting/fabric_run.log
 /data/prospecting/frontier.json
 /data/prospecting/gate_feedback.json
+/data/prospecting/index_boundary_fits.jsonl
 /data/prospecting/instrument_universe_discovered.yaml
 /data/prospecting/instrument_universe_synced.yaml
 /data/prospecting/loop_progress.jsonl

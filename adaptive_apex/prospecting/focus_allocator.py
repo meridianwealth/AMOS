@@ -301,8 +301,13 @@ def allocate_attention(*, evidence: Sequence[PatchEvidence],
                        ledger: FabricLedger,
                        on: str, tick_id: str, top_k: int,
                        rotation_seed: int,
-                       next_level_cost: Optional[Mapping[str, float]] = None
+                       next_level_cost: Optional[Mapping[str, float]] = None,
+                       depletion_scale: Optional[float] = None,
+                       depletion_basis: Optional[str] = None
                        ) -> AllocationResult:
+    """`depletion_scale` and `depletion_basis` (F208 / CL-729, PROVISIONAL)
+    pass through to every `attention_index` call; None keeps the index's own
+    a-priori scale, exactly as before."""
     if top_k < 1:
         raise AllocatorMisuse(f"top_k {top_k} must be at least 1")
     if not evidence:
@@ -316,7 +321,9 @@ def allocate_attention(*, evidence: Sequence[PatchEvidence],
     indexed = []
     for ev in evidence:
         iv = attention_index(ev, pool_yield_per_cost=pool,
-                             window_looks=window_looks)
+                             window_looks=window_looks,
+                             depletion_scale=depletion_scale,
+                             depletion_basis=depletion_basis)
         indexed.append((ev, iv))
         ledger.append(FabricEntry(
             entry_id=f"{tick_id}-idx-{ev.patch_id}",

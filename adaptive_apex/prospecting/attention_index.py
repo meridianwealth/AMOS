@@ -156,10 +156,17 @@ def _factor(x: Optional[float], name: str, gaps: list) -> float:
 
 def attention_index(evidence: PatchEvidence, *,
                     pool_yield_per_cost: float,
-                    window_looks: int) -> IndexValue:
+                    window_looks: int,
+                    depletion_scale: Optional[float] = None,
+                    depletion_basis: Optional[str] = None) -> IndexValue:
     """The per-patch index. `pool_yield_per_cost` is the fabric-wide mean
     the shrinkage pulls toward; `window_looks` the total looks in the
-    sliding window (exploration denominator)."""
+    sliding window (exploration denominator).
+
+    `depletion_scale` (F208 / CL-729, PROVISIONAL): None reads the module's
+    DEPLETION_SCALE (24, a priori) at call time, as every caller did before;
+    a caller that passes a scale passes its basis too, and the basis is
+    written into the index's own basis (R1)."""
     if evidence.looks < 0 or evidence.spend < 0:
         raise AttentionIndexMisuse(f"{evidence.patch_id}: negative evidence")
     gaps: list = []
@@ -182,7 +189,15 @@ def attention_index(evidence: PatchEvidence, *,
         raise AttentionIndexMisuse(
             f"{evidence.patch_id}: crowding {crowding} outside [0,1)")
 
-    depletion = 1.0 / (1.0 + evidence.trials_in_cluster / DEPLETION_SCALE)
+    if depletion_scale is None:
+        scale, scale_basis = DEPLETION_SCALE, "a priori"
+    else:
+        if depletion_scale <= 0:
+            raise AttentionIndexMisuse(f"depletion_scale {depletion_scale} must be positive")
+        if not depletion_basis:
+            raise AttentionIndexMisuse("a passed depletion_scale needs its basis (R1)")
+        scale, scale_basis = depletion_scale, depletion_basis
+    depletion = 1.0 / (1.0 + evidence.trials_in_cluster / scale)
 
     if evidence.looks > 0 and window_looks > 1:
         bonus = min(EXPLORATION_CAP,
@@ -198,7 +213,7 @@ def attention_index(evidence: PatchEvidence, *,
              f"{pool_yield_per_cost:.4f}, K={SHRINKAGE_K} a priori) x "
              f"extractability {extract:.3f} x (1-crowding {crowding:.2f})^"
              f"{CROWDING_EXPONENT} (P-R13 clarification) x depletion "
-             f"{depletion:.3f} (scale {DEPLETION_SCALE} a priori) + "
+             f"{depletion:.3f} (scale {scale} {scale_basis}) + "
              f"exploration {bonus:.3f} (c={EXPLORATION_C}, cap "
              f"{EXPLORATION_CAP}); SW-UCB form, grade E until routed"
              + ("; " + "; ".join(gaps) if gaps else ""))
