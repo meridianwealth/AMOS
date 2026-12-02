@@ -4,7 +4,7 @@ Session A4, worktree wt-A4, 2026-12-02. The hand is F130-F59-GATE-REGISTRATION (
 
 Head measured: 01c8b294 (wt-A4 after `tools/worktree.py sync`).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Section 7 is step 1 of the four steps for ruling CL-516: each option broken alone, measured on the stores. Steps 2 to 4 are owed (section 8).
 
@@ -183,3 +183,42 @@ What the development runs show:
 | (f) | Choosing the drift by sweeping until RED is an uncounted trial | section 1's sweep (9 drifts x 6 seeds) is counted as development. The rule is fixed in step 4 and checked on the deciding seeds |
 
 **What this adds to O-1.** On real level changes the occasion is nearly blind, and past 1,008 bars the threshold has re-learned the level. The regime class's zero raises since 2026-10-09 are what a low-power statistic on a self-recalibrating labeller produces. They are not evidence that nothing changed. The question stays the Rule A owner's, and it now carries this figure.
+
+## 11. Step 3: refine and recommend
+
+**RECOMMENDATION: O5**, built PROVISIONAL under Hussain's rule of 2026-12-02 (research-only hands are built provisionally, relayed by amos-assistant). It goes to him for confirm as **R-CL516-1**.
+
+**Why O5.**
+- **O0** leaves the under-fire side unwatched, and it already re-staled silently once (F87).
+- **O1** is RED even on the retired labeller, and gates code no caller runs.
+- **O2** must floor size at 0 on the one world class the estate does not resemble.
+- **O3** duplicates F65's J1 and flaps at 3 of 200.
+- **O4** changes two checks under one ruling.
+
+O5 changes one check, keeps F65 unmoved, and answers each pre-mortem item:
+- (a) the floor is replaced by a named-alternative power gate and a dead-statistic plant, as Basel reads type 2;
+- (b) the registration pin stops the next silent re-stale at the change's own close, measured 2 of 2 on history;
+- (c) `world()` is unmoved, so F65 does not move;
+- (d) worlds and thresholds are fixed in a step-4 pre-registration before the deciding seeds.
+
+**What O5 does that the check does not require (R3).** The registration pin. No current check asks the gate to know which code it was measured on, and its absence is how this row arose twice.
+
+**Criterion forms, fixed here before any deciding run (per seed, never pooled across seeds, matching the gate's existing per-seed form):**
+1. **size**: the corrected rate on the healthy twin is at most `SIZE_BAND[1]` (0.10), per seed. The floor is recorded.
+2. **power**: the corrected rate at the gated strong alternative is at least a bound fixed in step 4, per seed. Monotone non-decreasing across the recorded step sizes at that L, per seed.
+3. **uncorrected plant**: raw at least a multiple of `SIZE_BAND[1]` fixed in step 4, and corrected at most `SIZE_BAND[1]`, per seed.
+4. **hindsight plant**: its world meets its precondition (a RAISE) by the step-4 rule on each seed, then reads RED as before.
+5. **dead-statistic plant**: with `coverage_test`'s `significant` forced False, criterion 2 reads RED on every seed.
+6. **pin**: the live values equal the registered ones; a planted mismatch reads `STALE REGISTRATION` RED.
+7. Every other plant and the two-run determinism check are as before.
+
+**Breaks carried, as LIMITS in the gate's docstring:**
+- a body-only change to the statistic escapes the pin;
+- GREEN at the strong alternative says alive, not useful on the estate (section 10);
+- the raw bar and the hindsight drift were set after FILTERED-2 readings were seen (disclosed).
+
+**Not in this act:**
+- F65's gate;
+- the occasion statistic A0 (R-CL203-1);
+- Rule A and S1-7 (O-1, the owner's question);
+- re-tiering F130, which is recommended to the assistant.
