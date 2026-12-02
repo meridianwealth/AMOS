@@ -1,0 +1,29 @@
+seed 762: I1 RED (1200/1500 dials None where truth crosses) | I2 RED chosen lower_band_crossing (in force curve_only) NO RULE MEETS THE EARLY CAP | I3 GREEN
+    first_point_crossing   worst_late 0.387 worst_early 0.400 mae 0.80
+    isotonic_crossing      worst_late 0.513 worst_early 0.360 mae 1.00
+    lower_band_crossing    worst_late 0.087 worst_early 0.767 mae 0.75
+    S1_fast/N40    k* 0.35 first L0.14/E0.00 isoto L0.15/E0.00 lower L0.02/E0.00
+    S1_fast/N120   k* 0.35 first L0.01/E0.00 isoto L0.01/E0.00 lower L0.00/E0.00
+    S2_slow/N40    k* 1.19 first L0.39/E0.40 isoto L0.46/E0.36 lower L0.07/E0.77
+    S2_slow/N120   k* 1.19 first L0.29/E0.33 isoto L0.31/E0.32 lower L0.06/E0.72
+    S3_none/N40    k* None first L0.00/E0.13 isoto L0.00/E0.09 lower L0.00/E0.47
+    S3_none/N120   k* None first L0.00/E0.00 isoto L0.00/E0.00 lower L0.00/E0.13
+    S4_bounce/N40  k* 0.0 first L0.36/E0.00 isoto L0.51/E0.00 lower L0.09/E0.00
+    S4_bounce/N120 k* 0.0 first L0.27/E0.00 isoto L0.46/E0.00 lower L0.06/E0.00
+    S5_thin/N40    k* 0.0 first L0.15/E0.00 isoto L0.23/E0.00 lower L0.01/E0.00
+    S5_thin/N120   k* 0.0 first L0.05/E0.00 isoto L0.06/E0.00 lower L0.01/E0.00
+seed 20261119: I1 RED (1200/1500 dials None where truth crosses) | I2 RED chosen lower_band_crossing (in force curve_only) NO RULE MEETS THE EARLY CAP | I3 GREEN
+    first_point_crossing   worst_late 0.447 worst_early 0.313 mae 0.83
+    isotonic_crossing      worst_late 0.520 worst_early 0.300 mae 1.03
+    lower_band_crossing    worst_late 0.127 worst_early 0.713 mae 0.71
+    S1_fast/N40    k* 0.35 first L0.24/E0.00 isoto L0.25/E0.00 lower L0.02/E0.00
+    S1_fast/N120   k* 0.35 first L0.02/E0.00 isoto L0.02/E0.00 lower L0.00/E0.00
+    S2_slow/N40    k* 1.19 first L0.45/E0.31 isoto L0.50/E0.30 lower L0.13/E0.71
+    S2_slow/N120   k* 1.19 first L0.34/E0.31 isoto L0.37/E0.30 lower L0.04/E0.71
+    S3_none/N40    k* None first L0.00/E0.15 isoto L0.00/E0.09 lower L0.00/E0.47
+    S3_none/N120   k* None first L0.00/E0.00 isoto L0.00/E0.00 lower L0.00/E0.11
+    S4_bounce/N40  k* 0.0 first L0.34/E0.00 isoto L0.52/E0.00 lower L0.03/E0.00
+    S4_bounce/N120 k* 0.0 first L0.21/E0.00 isoto L0.45/E0.00 lower L0.05/E0.00
+    S5_thin/N40    k* 0.0 first L0.22/E0.00 isoto L0.26/E0.00 lower L0.03/E0.00
+    S5_thin/N120   k* 0.0 first L0.07/E0.00 isoto L0.09/E0.00 lower L0.00/E0.00
+VERDICT RED

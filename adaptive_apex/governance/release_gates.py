@@ -246,6 +246,22 @@ GATE_BUDGETS_S = {
     "scripts/mc_hunt_by_shape.py": 5170,            # measured 1723.3 s, recorded 2026-10-28
     "scripts/mc_uu_finder.py": 3480,                # measured 1160 s, recorded 2026-11-10
 }
+#: F74 / CL-958, R-CL958-2, PROVISIONAL (session A6, 2026-12-02; Hussain's standing rule, ledger 0766b79b:
+#: a ruling never parks a build, only the live act waits). The two never-GREEN default-budget gates that
+#: read GREEN alone, budgeted by addendum 984's rule (BUDGET_MULTIPLE times one solo measurement): each
+#: ran once, serially, through `_default_runner` with the release's argv, in wt-A6 at 29be24a8 between
+#: 2026-11-30 19:54Z and 2026-12-01 04:13Z (research/R-CL958-2-never-green-timeouts-four-steps.md
+#: section 1.2, derived from data). gate -> (budget s, solo s). The live act is giving each a budgeted
+#: slot of five to six hours, and that waits on the ruling: while `R_CL958_2_ADDENDUM` is None they are
+#: NOT in GATE_BUDGETS_S. On the ruling: set it, and move each into GATE_BUDGETS_S in that table's own
+#: "measured ... s, recorded ..." form, which `tests/test_release_gate_budgets.py` reads.
+R_CL958_2_ADDENDUM = None
+PROVISIONAL_BUDGETS_S = {
+    "scripts/mc_cl616_robust_szz.py": (20912, 6970.6),      # solo GREEN, "every clause HOLDS"
+    "scripts/mc_cl894_world_inputs.py": (18436, 6145.3),    # solo GREEN, "verdict": "PASS"
+}
+if R_CL958_2_ADDENDUM is not None:                          # pragma: no cover - off until ruled
+    GATE_BUDGETS_S.update({g: b for g, (b, _s) in PROVISIONAL_BUDGETS_S.items()})
 DATE_FLAGS = ("--run-on", "--recorded-on", "--on", "--as-of")
 
 GREEN, RED, TIMEOUT, ERROR = "GREEN", "RED", "TIMEOUT", "ERROR"

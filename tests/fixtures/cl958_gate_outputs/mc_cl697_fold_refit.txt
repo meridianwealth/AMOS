@@ -1,0 +1,42 @@
+[gate_report] artifacts/mc_cl697_fold_refit.json is a record and this run differs from it: the record is kept and this run is at C:\Users\info\AppData\Local\Temp\ag-eipftzo6\amos_gate_runs\mc_cl697_fold_refit.json. To keep this run as a NEW record: py -3.14 -m adaptive_apex.governance.gate_report keep mc_cl697_fold_refit.json artifacts/<new name> (CL-205)
+{
+  "G1_wfr_in_band": true,
+  "G2_h_in_band": false,
+  "R24": {
+    "green": [
+      "unplanted: WFR and H null false pass inside the 99% binomial band of 0.05 among judge-reaching cells; exit 0"
+    ],
+    "red": [
+      "--plant-peek-fold: each fold's selector also reads its own test span; WFR null false pass leaves the 99% band -> RED"
+    ],
+    "same_path": "station_doors.build, fold_refit, deflated_sharpe.minimum_track_record_length: the judge's own code",
+    "seeds": {
+      "fixed": [
+        20261116
+      ],
+      "fresh": "--seed <run day> on demand"
+    }
+  },
+  "band99": [
+    0.03428571428571429,
+    0.06693877551020408
+  ],
+  "edge": {
+    "H_pass": 0.06386292834890965,
+    "WFN_pass_reported": 0.205607476635514,
+    "WFR_pass": 0.11993769470404984,
+    "cells": 1500,
+    "reached_judge": 642
+  },
+  "null": {
+    "H_pass": 0.03183673469387755,
+    "WFN_pass_reported": 0.06775510204081632,
+    "WFR_pass": 0.04081632653061224,
+    "cells": 6000,
+    "reached_judge": 1225
+  },
+  "plant_peek_fold": false,
+  "quick": false,
+  "seed": 20261116,
+  "verdict": "RED"
+}

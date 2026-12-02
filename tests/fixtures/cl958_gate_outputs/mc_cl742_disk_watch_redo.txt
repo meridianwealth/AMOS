@@ -1,0 +1,5 @@
+O1 I1=17/24 I2=37/54 I3o=11/30 I4o=0/30 I1F=28/30 I5=12/30 I7=0/10 I8=0/28 I3r=9/28 I4r=0/30 LB=2/29 lead {'min': 0.5, 'median': 43.2}
+O2 I1=0/24 I2=3/54 I3o=2/30 I4o=0/30 I1F=2/30 I5=15/30 I7=0/10 I8=0/28 I3r=0/28 I4r=0/30 LB=2/29 lead {'min': 59.8, 'median': 100.2}
+O3 I1=24/24 I2=38/54 I3o=2/30 I4o=2/30 I1F=30/30 I5=0/30 I7=0/10 I8=0/28 I3r=0/28 I4r=0/28 LB=0/29 lead {'min': 0.2, 'median': 3.5}
+O4 I1=0/24 I2=0/54 I3o=2/30 I4o=0/30 I1F=0/30 I5=2/30 I7=0/10 I8=0/28 I3r=0/28 I4r=0/30 LB=0/29 lead {'min': 63.5, 'median': 141.8}
+VERDICT (a) RED: O4 holds the break invariants False; worse than O2 on I3o/I4o False; options passing I3o and I4o: none

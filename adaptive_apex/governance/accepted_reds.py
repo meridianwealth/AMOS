@@ -215,7 +215,150 @@ def _cl721_print(out: str) -> Set[str]:
     return red or {UNREADABLE}
 
 
+# ---- F74 / CL-958, R-CL958-1 (e+): the readers of the seven step-4 result gates the class admits.
+# Each reads its gate's print as it stands (no gate changed to be read) and is fail-closed: a line of
+# a shape it does not know, or a verdict its own clauses contradict, reads UNREADABLE.
+def _verdict_agrees(green: bool, red: Set[str]) -> Set[str]:
+    """A RED with no clause read, or a GREEN with one, is a print the reader does not understand."""
+    if green == bool(red):
+        return {UNREADABLE}
+    return red
+
+
+def _cl767_print(out: str) -> Set[str]:
+    """`scripts/mc_cl767.py`: per `seed N`, one `H1 B  H1b B  H2 B  plants: H3 RED B  H4 RED B` line,
+    then `VERDICT: CONFIRM O1` or `VERDICT: NOT CONFIRMED: read the hypotheses above`. A False
+    hypothesis is its own name; a False plant is `plant H3` / `plant H4`."""
+    seeds = re.findall(r"^seed \S+\s*$", out, re.M)
+    hs = re.findall(r"^\s*H1 (True|False)\s+H1b (True|False)\s+H2 (True|False)\s+plants: "
+                    r"H3 RED (True|False)\s+H4 RED (True|False)\s*$", out, re.M)
+    v = re.search(r"^VERDICT: (CONFIRM O1|NOT CONFIRMED: read the hypotheses above)\s*$", out, re.M)
+    if not seeds or len(hs) != len(seeds) or v is None:
+        return {UNREADABLE}
+    red: Set[str] = set()
+    for row in hs:
+        for name, val in zip(("H1", "H1b", "H2", "plant H3", "plant H4"), row):
+            if val != "True":
+                red.add(name)
+    return _verdict_agrees(v.group(1) == "CONFIRM O1", red)
+
+
+def _cl762_print(out: str) -> Set[str]:
+    """`scripts/mc_cl762_delay_sweep.py`: per seed, `seed N: I1 G|R (...) | I2 G|R chosen ... | I3 G|R`,
+    then `VERDICT GREEN|RED`. A RED invariant is its own name."""
+    rows = re.findall(r"^seed \S+: I1 (GREEN|RED) .*\| I2 (GREEN|RED) .*\| I3 (GREEN|RED)\s*$", out, re.M)
+    seeds = re.findall(r"^seed \S+:", out, re.M)
+    v = re.search(r"^VERDICT (GREEN|RED)\s*$", out, re.M)
+    if not rows or len(rows) != len(seeds) or v is None:
+        return {UNREADABLE}
+    red = {n for row in rows for n, s in zip(("I1", "I2", "I3"), row) if s != "GREEN"}
+    return _verdict_agrees(v.group(1) == "GREEN", red)
+
+
+#: `scripts/mc_cl742_disk_watch_redo.py`'s break invariants, the ones `holds` is computed over
+_CL742_BREAK = ("I1", "I2", "I1F", "I5", "I7", "I8")
+
+
+def _cl742_print(out: str) -> Set[str]:
+    """`scripts/mc_cl742_disk_watch_redo.py` (options mode, as the release runs it): one `O4 I1=f/n ...
+    lead {...}` line and `VERDICT (a) G|R: O4 holds the break invariants B; worse than O2 on I3o/I4o B;
+    ...`. Each break invariant O4 fails is `O4 <inv>`; `worse` True is `worse than O2`. A printed
+    `holds` that disagrees with the O4 line reads UNREADABLE."""
+    o4 = re.search(r"^O4 (.*) lead ", out, re.M)
+    v = re.search(r"^VERDICT \(a\) (GREEN|RED): O4 holds the break invariants (True|False); worse than O2 "
+                  r"on I3o/I4o (True|False); options passing I3o and I4o: .+$", out, re.M)
+    if o4 is None or v is None:
+        return {UNREADABLE}
+    cells = dict(re.findall(r"(\w+)=(\d+)/\d+", o4.group(1)))
+    if not all(c in cells for c in _CL742_BREAK):
+        return {UNREADABLE}
+    red = {f"O4 {c}" for c in _CL742_BREAK if int(cells[c])}
+    if (v.group(2) == "True") == bool(red):
+        return {UNREADABLE}
+    if v.group(3) == "True":
+        red.add("worse than O2")
+    return _verdict_agrees(v.group(1) == "GREEN", red)
+
+
+def _cl743_print(out: str) -> Set[str]:
+    """`scripts/mc_cl743_final_read.py` (run 1, as the release runs it): its last line is `GREEN` or
+    `RED: <seg>; <seg>`, each segment `rule 1: a read is honest for A, B` (one clause per policy,
+    `rule 1 <policy>`) or `rule 2: reproduction fails on seed N` (`rule 2`)."""
+    last = re.findall(r"^(GREEN|RED: .+?)\s*$", out, re.M)
+    if not last:
+        return {UNREADABLE}
+    if last[-1] == "GREEN":
+        return set()
+    red: Set[str] = set()
+    for seg in last[-1][len("RED: "):].split("; "):
+        if seg.startswith("rule 1: a read is honest for "):
+            items = [x.strip() for x in seg[len("rule 1: a read is honest for "):].split(",")]
+            if not all(items):
+                return {UNREADABLE}
+            red |= {f"rule 1 {x}" for x in items}
+        elif re.fullmatch(r"rule 2: reproduction fails on seed -?\d+", seg):
+            red.add("rule 2")
+        else:
+            return {UNREADABLE}
+    return red or {UNREADABLE}
+
+
+def _json_body(out: str) -> Optional[dict]:
+    try:
+        rep = json.loads(out[out.index("{"):out.rindex("}") + 1])
+    except ValueError:
+        return None
+    return rep if isinstance(rep, dict) else None
+
+
+def _cl917_print(out: str) -> Set[str]:
+    """`scripts/mc_cl917_reused_symbols.py` and `_v2.py`: one JSON object whose `runs` each carry the
+    booleans S1..S4, S5_plant_red, GATE_SOUND (= S5_plant_red) and PASS (= GATE_SOUND and S1..S4),
+    then a last line `PASS` or `FAIL`. Every False boolean of a run other than the two derived ones is
+    its own clause, a key the reader has never seen included; a derived one that disagrees with what
+    it is derived from reads UNREADABLE."""
+    lines = [ln.strip() for ln in out.splitlines() if ln.strip()]
+    rep = _json_body(out)
+    if not lines or lines[-1] not in ("PASS", "FAIL") or rep is None:
+        return {UNREADABLE}
+    runs = rep.get("runs")
+    if not isinstance(runs, list) or not runs:
+        return {UNREADABLE}
+    red: Set[str] = set()
+    for r in runs:
+        need = ("S1", "S2", "S3", "S4", "S5_plant_red", "GATE_SOUND", "PASS")
+        if not isinstance(r, dict) or not all(isinstance(r.get(k), bool) for k in need):
+            return {UNREADABLE}
+        if r["GATE_SOUND"] != r["S5_plant_red"] or \
+                r["PASS"] != (r["GATE_SOUND"] and r["S1"] and r["S2"] and r["S3"] and r["S4"]):
+            return {UNREADABLE}
+        red |= {k for k, v in r.items() if isinstance(v, bool) and v is not True
+                and k not in ("GATE_SOUND", "PASS")}
+    if (lines[-1] == "PASS") != all(r["PASS"] for r in runs):
+        return {UNREADABLE}
+    return _verdict_agrees(lines[-1] == "PASS", red)
+
+
+def _cl697_print(out: str) -> Set[str]:
+    """`scripts/mc_cl697_fold_refit.py`: one JSON object carrying `G1_wfr_in_band`, `G2_h_in_band` and
+    `verdict`. Each `G<n>_...` key that is not True is `G<n>`."""
+    rep = _json_body(out)
+    if rep is None or rep.get("verdict") not in ("GREEN", "RED"):
+        return {UNREADABLE}
+    gs = {k: v for k, v in rep.items() if re.match(r"G\d+_", k)}
+    if not {"G1_wfr_in_band", "G2_h_in_band"} <= set(gs):
+        return {UNREADABLE}
+    red = {k.split("_", 1)[0] for k, v in gs.items() if v is not True}
+    return _verdict_agrees(rep["verdict"] == "GREEN", red)
+
+
 READERS: Dict[str, Callable[[str], Set[str]]] = {
+    "cl697_print": _cl697_print,
+    "cl742_print": _cl742_print,
+    "cl743_print": _cl743_print,
+    "cl762_print": _cl762_print,
+    "cl767_print": _cl767_print,
+    "cl917_print": _cl917_print,
     "cl721_print": _cl721_print,
     "f183_print": _f183_print,
     "f59_print": _f59_print,
@@ -265,6 +408,82 @@ ACCEPTED: Dict[str, AcceptedRed] = {
     # L1 false alarm it accepted (AHCHY.US) is gone from the live leg, a state change, f1b5f554 the
     # only code commit. A RED on L1 again is re-listed by citing R-CL415-1.
 }
+
+
+# ------------------------------------------------------------------ the class entries (R-CL958-1 (e+))
+#: F74 / CL-958, session A6, 2026-12-02: PROVISIONAL R-CL958-1 under Hussain's 2026-12-01 standing rule
+#: (ledger 0766b79b: a ruling never parks a build; only the live act waits). The ask
+#: (research/R-CL958-1-step4-gates-as-release-gates-four-steps.md section 5.1): a step-4 result gate whose
+#: row is RULED or CLOSED may be entered here by engineering, its clauses exactly those its RECORDED
+#: results run read RED, citing the row's settling addendum; blob-pinned replays and gates on OPEN rows
+#: are never eligible. The live act is putting them in force, and that waits on the ruling:
+#: `CLASS_RULING_ADDENDUM` is None until the committed ledger records R-CL958-1 RULED, and while it is
+#: None no class entry is in ACCEPTED, so the release and the close read exactly as before.
+CLASS_RULING = "R-CL958-1"
+CLASS_DECLARED = "2026-12-02"
+#: the addendum that records R-CL958-1 RULED; set it (one literal) only when that addendum is committed
+CLASS_RULING_ADDENDUM: Optional[int] = None
+#: the row states a class entry may stand on (an OPEN row's gate is never eligible)
+CLASS_SETTLED = frozenset({"FIXED", "CLOSED", "RULED", "RATIFIED"})
+
+
+@dataclass(frozen=True)
+class ClassEntry:
+    row: str                       #: the register row the gate's four steps belong to
+    settled: str                   #: its state, one of CLASS_SETTLED, read in the vault register 2026-12-02
+    row_addendum: int              #: the ledger addendum recording that state
+    record: str                    #: the recorded results run (repo path) the clauses are read from
+    clauses: FrozenSet[str]        #: exactly the clauses that recorded run reads RED
+    reader: str                    #: the reader of this gate's output, in `READERS`
+
+
+CLASS_ENTRIES: Dict[str, ClassEntry] = {
+    # CL-742 FIXED, addendum 1280: O4's one break invariant RED is I5 (2 of 30 worlds), worse False
+    "scripts/mc_cl742_disk_watch_redo.py": ClassEntry(
+        "CL-742", "FIXED", 1280, "artifacts/mc_cl742_disk_watch_redo/gate_options_20261113_717_182_20261117.json",
+        frozenset({"O4 I5"}), "cl742_print"),
+    # CL-762 FIXED, addendum 1335: the recorded run read I2 alone (I1 0 of 1500 dials None). Since 3cb57456
+    # (curve only, 2026-11-19) every dial is None by design and today's run reads I1 too: outside the set,
+    # so it still FAILS and names I1 for its owner. That is the rule working, not a gap in the entry.
+    "scripts/mc_cl762_delay_sweep.py": ClassEntry(
+        "CL-762", "FIXED", 1335, "artifacts/mc_cl762_delay_sweep.json", frozenset({"I2"}), "cl762_print"),
+    # CL-767 FIXED, addendum 1315: H1b and H2 False on all four seeds, both plants RED
+    "scripts/mc_cl767.py": ClassEntry(
+        "CL-767", "FIXED", 1315, "research/R-CL767-gate/mc_cl767_run1_b4963cf0.log",
+        frozenset({"H1b", "H2"}), "cl767_print"),
+    # CL-743 CLOSED, addendum 1329 (R-CL743-1 RULED (A)): rule 1 on eight policies, one clause each
+    "scripts/mc_cl743_final_read.py": ClassEntry(
+        "CL-743", "CLOSED", 1329, "artifacts/mc_cl743_final_read/run_2026-11-19.json",
+        frozenset(f"rule 1 {p}" for p in (
+            "build_method P-O3", "build_method P-O4", "build_method P-RB", "handoff_check P-RB",
+            "log_fault P-O3", "log_fault P-O4", "log_fault P-RB", "record_ruling P-RB")), "cl743_print"),
+    # CL-917 R-CL917-1 RATIFIED, addendum 1396: the plant S5 (option C) does not read RED; S1..S4 hold
+    "scripts/mc_cl917_reused_symbols.py": ClassEntry(
+        "CL-917", "RATIFIED", 1396, "artifacts/mc_cl917_reused_symbols_fixed.json",
+        frozenset({"S5_plant_red"}), "cl917_print"),
+    "scripts/mc_cl917_reused_symbols_v2.py": ClassEntry(
+        "CL-917", "RATIFIED", 1396, "artifacts/mc_cl917_reused_symbols_v2_fixed.json",
+        frozenset({"S5_plant_red"}), "cl917_print"),
+    # CL-697 RULED ("yes with two conditions"), built as ruled in addendum 1249 with this gate: G1 and G2
+    # out of band. Today's run reads G2 alone (null reached_judge 1673 -> 1225, a code move between
+    # 8e499361 and a9014685^, not a9014685): inside the set, so accepted; the move is reported, not hidden.
+    "scripts/mc_cl697_fold_refit.py": ClassEntry(
+        "CL-697", "RULED", 1249, "artifacts/mc_cl697_fold_refit.json", frozenset({"G1", "G2"}), "cl697_print"),
+}
+
+
+def class_entries(ruling_addendum: Optional[int] = None) -> Dict[str, AcceptedRed]:
+    """The class entries as AcceptedRed, under R-CL958-1 recorded in `ruling_addendum` (default
+    `CLASS_RULING_ADDENDUM`); empty while that is None. An entry on a row not in CLASS_SETTLED is
+    never returned."""
+    n = CLASS_RULING_ADDENDUM if ruling_addendum is None else ruling_addendum
+    if n is None:
+        return {}
+    return {g: AcceptedRed(CLASS_RULING, n, CLASS_DECLARED, e.clauses, e.reader)
+            for g, e in CLASS_ENTRIES.items() if e.settled in CLASS_SETTLED and g not in ACCEPTED}
+
+
+ACCEPTED.update(class_entries())
 
 
 def red_clauses(gate: str, out: str, accepted: Optional[Mapping[str, AcceptedRed]] = None) -> Optional[List[str]]:

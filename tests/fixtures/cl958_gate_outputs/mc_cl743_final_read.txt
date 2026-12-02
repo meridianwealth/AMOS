@@ -1,0 +1,22 @@
+seed 743 build_method P-O2            a 0.000  b15 0.000  b25 0.000  c15 1.000  d0 1.000
+seed 743 build_method P-O3            a 0.005  b15 0.415  b25 0.882  c15 0.028  d0 0.828
+seed 743 build_method P-O4            a 0.000  b15 0.000  b25 0.000  c15 0.028  d0 0.828
+seed 743 build_method P-RA            a 0.000  b15 0.000  b25 0.000  c15 0.000  d0 0.000
+seed 743 build_method P-RB            a 0.025  b15 0.562  b25 0.917  c15 0.055  d0 0.713
+seed 743 handoff_check P-O2           a 0.158  b15 0.453  b25 0.623  c15 0.547  d0 0.843
+seed 743 handoff_check P-O3           a 0.550  b15 0.970  b25 0.995  c15 0.000  d0 0.010
+seed 743 handoff_check P-O4           a 0.158  b15 0.453  b25 0.623  c15 0.000  d0 0.010
+seed 743 handoff_check P-RA           a 0.000  b15 0.000  b25 0.000  c15 0.000  d0 0.000
+seed 743 handoff_check P-RB           a 0.055  b15 0.585  b25 0.943  c15 0.037  d0 0.755
+seed 743 log_fault P-O2               a 0.060  b15 0.642  b25 0.885  c15 0.357  d0 0.940
+seed 743 log_fault P-O3               a 0.020  b15 0.505  b25 0.930  c15 0.040  d0 0.782
+seed 743 log_fault P-O4               a 0.060  b15 0.642  b25 0.885  c15 0.040  d0 0.782
+seed 743 log_fault P-RA               a 0.000  b15 0.000  b25 0.000  c15 0.000  d0 0.000
+seed 743 log_fault P-RB               a 0.035  b15 0.535  b25 0.938  c15 0.045  d0 0.718
+seed 743 record_ruling P-O2           a 0.013  b15 0.630  b25 0.760  c15 0.370  d0 0.953
+seed 743 record_ruling P-O3           a 0.000  b15 0.645  b25 0.980  c15 0.182  d0 0.958
+seed 743 record_ruling P-O4           a 0.013  b15 0.630  b25 0.760  c15 0.175  d0 0.953
+seed 743 record_ruling P-RA           a 0.000  b15 0.000  b25 0.000  c15 0.000  d0 0.000
+seed 743 record_ruling P-RB           a 0.007  b15 0.960  b25 0.970  c15 0.037  d0 0.860
+seed 743 reproduction (W-A4 handoff_check P-O3): useful 0.775, wrong 0.075 -> holds
+RED: rule 1: a read is honest for build_method P-O3, build_method P-O4, build_method P-RB, handoff_check P-RB, log_fault P-O3, log_fault P-O4, log_fault P-RB, record_ruling P-RB
