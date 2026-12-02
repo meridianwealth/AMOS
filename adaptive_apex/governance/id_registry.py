@@ -3365,6 +3365,9 @@ CL_DISPOSITION: dict = {
     # F20 (session A8, 2026-12-02, ledger addendum 1503; vault 2e076a8d): CL-1028 HC.plants.harness names a dark
     # harness and ages its reading; launch_harness breaks away from the nightly job. Build f2a6c950
     "1028": FOLDED_DONE,
+    # F53 (session A8, 2026-12-02, ledger addendum 1515; vault b0b8e198): CL-828 the milestone-score gate's oracle and
+    # worlds brought up to the readers they guard; GREEN on both fixed seeds. Build 0c0b7f26
+    "828": FOLDED_DONE,
 }
 
 
