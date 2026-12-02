@@ -154,3 +154,66 @@ of `QTY`), each policy patched in by `mc_f28_live_path._patched`:
 **What all four share, measured:** none leaves venue ≠ book with the gate released, in any ordering. The
 choice between them is not a safety choice in this arena; it is what the bot holds afterwards and whose act
 ends it.
+
+## 2. Step 2 — graded sources, quoted from full text, at each break
+
+Read 2026-12-02 by a research leg of this session (read-only; it decides nothing). **Depth is stated per
+source; fragments are as the page extractor returned them.** The SEC order and RTS 6 were read through a
+text proxy with sentences truncated; the FIX "with or without executions" wording was read only on a
+third-party host (B2BITS). No source read at less than full depth carries a recommendation alone.
+
+| # | grade | source (depth) | quote | scope | bears on |
+|---|---|---|---|---|---|
+| K1 | A (venue's own spec) | Kraken, docs.kraken.com/exchange/guides/general/order-lifecycle.md (full) | IOC: *"the unfilled remainder is instantly canceled with `reason: "Immediate or cancel"`"*; partially_filled is *"One or more partial fills have occurred; remainder is still open"* | does not name spot vs derivatives; nothing on market orders | (d): the live window of a working partial |
+| K2 | A | Kraken REST AddOrder (full) | IOC *"will immediately execute the amount possible and cancel any remaining balance rather than resting in the book"* | no status values | (d) |
+| K3 | A | Kraken REST ClosedOrders (full) | *"closed = closed order"*, *"canceled = order canceled"*; `vol_exec` *"Volume executed (base currency)"*; misc *"`partial` partial fill"* | does not say which status an IOC partial ends in | (a), (d) |
+| K6 | A | Kraken REST AssetPairs schema (full) | `ordermin` *"Minimum order size (in terms of base currency)"*; `costmin` *"Minimum order cost (in terms of quote currency)"* | whether required is not shown | (a) DUST arm, CL-1034 |
+| K8 | A | support.kraken.com article 205893708 (full) | *"There is no way for us to make exceptions to the minimums"*; *"If you are trading BTC, the volume of the order must be 0.0001 BTC or larger."* | **disagrees with the API**: AssetPairs read 2026-12-02 says 0.00006 (1.4) | (a) |
+| K5 | A | Kraken unified FIX ExecutionReport (full) | *"It can happen in some scenario that trades are not reported in time through the FIX API."* ... *"send a ExecType=Restated execution report"* | FIX API only | (f): a fill report can change after the fact |
+| K9 | A | Kraken exchange trading rules (full) | *"Market orders do not have time-in-force options."*; *"All executed trades are final and binding."* | nothing on a market order's remainder | (d) |
+| F5 | A content, B host (B2BITS sells FIX engines) | FIX Latest ExecutionReport, B2BITS Fixopaedia (full, two passes) | Canceled: *"Canceled order with or without executions"*; *"The general rule is: OrderQty(38) = CumQty(14) + LeavesQty."*; Trade Correct *"is used to modify an incorrectly reported fill."* | precedence numbers vary by version | (a), (f): an overfill breaks FIX's own invariant |
+| F3 | A | FIX Latest ExecType code set, orchimate (full) | G *"Trade Correct"*, H *"Trade Cancel"* | defined only for executions reported in error | (f) |
+| F7 | A for Bybit's own behaviour | Bybit FIX cancel-order (full) | *"`4` (Canceled) if the order had no fills;"* / *"`F` (PartiallyFilledCanceled) if it had partial fills."* | **against** F5; a venue extension | (a): "canceled" alone does not say whether anything filled |
+| T1 | B (freqtrade: volunteer project, sells nothing) | freqtradebot.py, develop (read to 100k of 122k chars; the function whole) | *"Partial {trade.entry_side} order timeout for {trade}. Filled: {filled_amount}"*; refuses a cancel *"as the filled amount of {filled_val} would result in an unexitable trade."* | no exits | (a): HOLD, and refuse dust |
+| T2 | B | freqtrade strategy callbacks (full) | *"If the order has been partially filled, the order will not be replaced."*; resizing only through opt-in `adjust_trade_position()` | strategy opt-in | (a): COMPLETE is no default read |
+| H1 | B (Hummingbot: funded by exchange partnerships) | condor.hummingbot.org position-executor (full) | *"keep_position=false (the default) cancels the open orders and closes the filled amount at market."* | an executor's stop/time limit, not a partial-entry rule | (a): **against HOLD, UNWIND by default** |
+| L2 | B (QuantConnect sells hosted backtesting and live trading) | QuantConnect order-events docs (full) | *"If an order is only partially filled, we cancel the rest to avoid trade on non-updated information."* | an example algorithm, not a default | (a): hold the filled part, never complete |
+| N2 | B (Nautech Systems; commercial offering believed, not verified) | nautilus_execution engine `config.rs` (full) | *"If order fills exceeding order quantity are allowed (logs warning instead of raising)."* / *"Useful when position reconciliation races with exchange fill events."* (default false) | one engine flag | (f): an overfill RAISES by default |
+| R1 | A (the regulator's finding; one settled case) | SEC Release 34-70694 (proxy, truncated) | ¶25 *"PMON relied entirely on human monitoring and did not generate automated alerts regarding the firm's financial exposure."*; ¶24 the 33 Account *"began accumulating an unusually large position"* | US Rule 15c3-5; **limits its weight** (press release 2013-222): *"Without admitting or denying the findings"* | (a): exposure outside the controls |
+| R3 | A (legislative text) | Delegated Regulation (EU) 2017/589, Art. 15-17 (proxy, truncated) | Art. 17: *"The investment firm shall reconcile its own electronic trading logs with information about its outstanding orders"* ... *"shall have the capability to calculate in real time its outstanding exposure"*; Art. 16: *"Real-time alerts shall be generated within five seconds after the relevant event."* | binds MiFID II algorithmic firms; whether it binds this system is not established and not mine; read as practice | (a), (f) |
+| J3 | B (Jepsen sells analyses and training) | Jepsen tutorial, 03-client (full) | *"`:info` if we're not sure."*; *"allow that it might or might not have taken place."* | distributed databases | (d): an in-flight op is indeterminate, never failed |
+| S3 | A | Alpern & Schneider 1985, "Defining Liveness" (proxy; formal definitions partly paraphrased) | *"a safety property stipulates that some 'bad thing' does not happen"*; liveness *"cannot stipulate that some 'good thing' always happens, only that it eventually happens."* | | (d) |
+| S1 | A | Lamport 1977, "Proving the Correctness of Multiprocess Programs" (proxy) | *"A safety property is one which states that something will not happen."* / *"A liveness property is one which states that something must happen."* | Lamport does not say "bad"/"good" here | (d) |
+| Q1 | B (Jepsen) | Jepsen, Hazelcast 3.8.3 analysis (full) | *"At the end of the test, we heal all network partitions, wait 500 seconds to allow the cluster time to recover"* | **against** a bare in-flight grade: judge after recovery | (d) |
+| Q2 | B (Jepsen) | Jepsen, NATS 2.12.1 analysis (full) | *"we waited 10,000 seconds for the cluster to recover, but the stream never returned."* | the limit of waiting | (d) |
+
+**Not used:** the FIX Order-State-Changes PDF (binary, not rendered); two fixtrading.org pages (404); an
+Altrady summary (not fetched); FIX forum thread 5652 (C, second-hand; shapes nothing). **No source found**
+says what Kraken does with a SPOT MARKET order's remainder, or what FIX or Kraken say of CumQty > OrderQty.
+**Two owners in the estate grade Knight differently** (R-CL230: the order, A; R-CL616 line 167 and
+R-CL808 line 144: the press release, B). They grade different documents, so both stand; this note cites
+the order.
+
+### 2.1 What the sources change against step 1
+
+* **(d)** Jepsen's practice (J3, Q1, Q2) does two things at once: an in-flight op is `:info`, never a
+  failure, and the final judgement is taken after the faults heal. S1 and S3 give the split. The bad thing
+  that must not have happened (exposure behind a released gate, a second send) is a SAFETY property,
+  graded at settle. The good thing (the order ends and the book agrees) is a LIVENESS property, graded only
+  after the venue ends the order. Today's harness grades a liveness property as a safety failure. Q2 is
+  the counter-weight: a wait can be endless, so the liveness leg needs a defined end, the IOC remainder
+  cancel (K1, K2), not "wait longer".
+* **(a)** No engine read REFUSES and stops for a human (ERROR). Two hold (freqtrade; QuantConnect's
+  example), one unwinds by default (Hummingbot), none completes by default. R3 Art. 17's *"calculate in
+  real time its outstanding exposure"* separates HOLD from ERROR on our own measurement: under ERROR the
+  book records 0 while the venue holds the fill (1.5), so any exposure read from the book is wrong until a
+  person acts; R1 ¶25 is that failure's shape. Step 1 corrected addendum 628's "watches nothing" (the gate
+  IS held); the Art. 17 ground stands without it.
+* **(a) DUST.** K8 and K6 disagree on BTC's minimum (0.0001 vs the API's 0.00006). The engine's own field
+  is what refuses an order, so the code is right to read the API and right never to guess: which makes
+  CL-1034's silent 0.0 the arm's one real break.
+* **(f)** FIX's invariant `OrderQty = CumQty + LeavesQty` (F5) has no overfill branch; Kraken restates late
+  reports (K5); Nautilus raises by default and names the cause (N2). An overfill is most likely a REPORT
+  fault (a double-counted or restated execution), sometimes a venue error. Either way the venue's executed
+  quantity is the truth to book (CumQty; K3 `vol_exec`), and it is an event a person must see. Silent
+  adoption (1.3) is the one answer no source gives.
