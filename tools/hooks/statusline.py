@@ -19,7 +19,24 @@ from __future__ import annotations
 import json
 import os
 import sys
+import threading
 from pathlib import Path
+
+#: Hard wall-clock deadline (seconds) for the whole status line. Chosen a priori:
+#: the line is re-run after every assistant message, so a run that blocks (stdin
+#: never closed, or an import stalled under load) must not outlive a few seconds.
+#: 2026-12-02: 41 hung copies, the oldest 67 h, were found piling up across the
+#: sessions and slowing Claude Code; this deadline is the cure (Hussain: "fix 2 now").
+DEADLINE_S = 3.0
+
+
+def _give_up() -> None:
+    """Called by the watchdog: print a plain line and end the process at once."""
+    try:
+        sys.stdout.write("status: timed out\n")
+        sys.stdout.flush()
+    finally:
+        os._exit(0)
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -40,6 +57,9 @@ def line(event: dict, cache) -> str:
 
 
 def main() -> int:
+    watchdog = threading.Timer(DEADLINE_S, _give_up)
+    watchdog.daemon = True
+    watchdog.start()
     try:
         event = json.loads(sys.stdin.read() or "{}")
         cache = None
@@ -51,6 +71,7 @@ def main() -> int:
         sys.stdout.write(line(event, cache) + "\n")
     except Exception as e:            # noqa: BLE001 - a status line never fails the session
         sys.stdout.write(f"status: could not read ({type(e).__name__})\n")
+    watchdog.cancel()
     return 0
 
 
