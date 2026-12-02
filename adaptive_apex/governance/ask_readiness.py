@@ -305,14 +305,20 @@ def _miss_text(miss: Sequence[Tuple[str, str]]) -> str:
 
 def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommit],
           is_before: Optional[Callable[[str, str], bool]] = None,
-          refetch: Optional[Callable[[], Optional[dict]]] = None) -> Verdict:
+          refetch: Optional[Callable[[], Optional[dict]]] = None,
+          verify: Optional[Callable[[], Optional[dict]]] = None) -> Verdict:
     """The verdict on `note`, its history `commits` oldest first. `gates(path)` reads a gate's
     commits; `is_before(a, b)` is True when commit a is a strict ancestor of b; `refetch()` reads the
-    note's re-fetch record (`refetch_record`), or None when it has none.
+    note's re-fetch record (`refetch_record`), or None when it has none; `verify()` reads its verify
+    record (`verify_record`), or None.
 
     R1 (F149 / CL-616 role 4 decision 2, D2-g, PROVISIONAL): a note first committed on or after
     `refetch_record.OBLIGATION_FROM` owes a current, clean re-fetch verdict for every external source
-    row of its newest step 2 (`refetch_record.owed`)."""
+    row of its newest step 2 (`refetch_record.owed`).
+
+    V1 (F149 / CL-616 role 6 decision 1, V3'', PROVISIONAL; session A14, 2026-12-02): a note first
+    committed on or after `verify_record.OBLIGATION_FROM` owes a current verifier verdict, none WRONG
+    or STALE, for every internal claim of its newest step 3 and results (`verify_record.owed`)."""
     v = Verdict(note=note, ready=False)
     if not commits:
         v.findings.append("the note has no committed history: an uncommitted note has no order to read")
@@ -413,6 +419,11 @@ def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommi
         body = "\n".join(section(head_text, h) for h in named[S3])
         if not _RECOMMEND.search(body):
             v.findings.append("Q2: step 3 states no recommendation")
+    from adaptive_apex.governance import verify_record as VR
+    if (commits[0].date or "")[:10] >= VR.OBLIGATION_FROM:
+        found, facts = VR.owed(VR.ask_text(head_text), verify() if verify else None)
+        v.findings.extend(found)
+        v.facts.update(facts)
 
     p_text = section(head_text, p_head)
     named_p = {"scripts/" + g for g in _GATE.findall(p_text)}
@@ -486,6 +497,17 @@ def refetch_reader(root, note: str, rev: str = "HEAD") -> Callable[[], Optional[
     return read
 
 
+def verify_reader(root, note: str, rev: str = "HEAD") -> Callable[[], Optional[dict]]:
+    """Reads the note's verify record (`verify_record.record_path`) as committed at `rev`, or None."""
+    def read() -> Optional[dict]:
+        from adaptive_apex.governance import verify_record as VR
+        try:
+            return json.loads(_git(root, "show", f"{rev}:{VR.record_path(note)}"))
+        except (RuntimeError, ValueError):
+            return None
+    return read
+
+
 def gate_reader(root, rev: str = "HEAD") -> Callable[[str], GateCommit]:
     def read(path: str) -> GateCommit:
         shas = _git(root, "log", "--reverse", "--format=%H", rev, "--", path).split()
@@ -510,7 +532,7 @@ def check(root, note: str, rev: str = "HEAD") -> Verdict:
     if Path(note).is_absolute():
         note = Path(note).resolve().relative_to(Path(root).resolve()).as_posix()
     return judge(note, history(root, note, rev), gate_reader(root, rev), ancestry(root),
-                 refetch_reader(root, note, rev))
+                 refetch_reader(root, note, rev), verify_reader(root, note, rev))
 
 
 _NOTE_REF = re.compile(r"research/R-[A-Za-z0-9_.\-]+?\.md")
