@@ -110,6 +110,7 @@ _GATE_RECORDS = {}           # C10: data-gate verdicts by (instrument@iv)
 #: this is only its record, folded at sweep end into one line.
 _TRUSTED_READINGS = {}       # F43: R-TB-4 readings by (instrument@iv)
 _FIRST_BLOCK_READINGS = {}   # F03 / CL-941, CL-948: what `series/first_block` neutralised, by (symbol, interval) (PROVISIONAL, ledger 0766b79b)
+_PRINT_REPAIR_READINGS = {}  # F18 / CL-97 (R-CL97-1): what `series/print_repair` repaired or only watched, by (symbol, interval) (PROVISIONAL, ledger 0766b79b)
 _HOURLY_ROWS = {}            # F02 / CL-409: the 1h rows a 4h/8h series was resampled from, per (symbol, interval) — read by `prepare_instrument`, split into hourly P&L for g4 by `judge_survivor`
 _SOURCE_READINGS = {}        # F29 (CL-120): the cache file's published identity per (symbol, interval) — read from its sidecar by `prepare_instrument`, carried onto the judged row's `data.source` by `judge_survivor`
 _SOURCE_PATHS = {}           # F199 / CL-972 (R-CL972-1): the cache file the data layer served per (symbol, interval), for the PIT replay's first-print leg only; set only where `source_identity` named a file
@@ -3267,6 +3268,11 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # neutralised at its start (state, block, original values). Recorded,
         # never gating. None: the series was not prepared here.
         "first_block": _FIRST_BLOCK_READINGS.get((inst_key, interval)),
+        # F18 / CL-97 (R-CL97-1): the daily bad prints the series had set to
+        # the previous close (each with its original value and the 1h day
+        # return that refuted it) and the flags left alone, with why.
+        # Recorded, never gating. None: the series was not prepared here.
+        "print_repair": _PRINT_REPAIR_READINGS.get((inst_key, interval)),
         # CL-476 (R-CL476-1, ledger addendum 1019): the fill this verdict was
         # PRICED at — the plan, bar counts executable and fallback with the
         # reasons — and its sensitivity to the paper twin's next close.
@@ -5086,6 +5092,18 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
     return n_next, cells_run
 
 
+def _cached_hourly_rows(spec: dict, run_on: str) -> list:
+    """F18 / CL-97 (R-CL97-1): the instrument's 1h rows ONLY where its 1h
+    cache file already exists; [] otherwise. A missing file is never fetched
+    here: `get_bars` on a cache miss would call the vendor, and the print
+    repair must not spend a request to read a second opinion."""
+    from adaptive_apex.data_vendors.market_data import cache_path
+    sym = (spec.get("symbol") or "").strip()
+    if not sym or not cache_path(sym, "1h").exists():
+        return []
+    return list(get_bars(spec, interval="1h", fetched_on=run_on))
+
+
 def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
                        hunt_ivs: dict) -> "Optional[InstrumentCell]":
     """ONE instrument at ONE interval, prepared and gated — or `None`.
@@ -5298,6 +5316,31 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
             log(f"  [{sym}|{hunt_iv}] first block: {_fb_reading['block_bars']} leading "
                 f"bar(s) neutralised, jump x{_fb_reading['jump_factor']:.2f} at "
                 f"{_fb_reading['jump_between'][1]} (CL-941, CL-948)")
+    # F18 / CL-97, R-CL97-1 (session A2, 2026-12-02; BUILT PROVISIONALLY under
+    # ledger note 0766b79b, Hussain reviews after): a daily print the outlier
+    # policy's neighbour rule flags, that the next bar undoes, AND that the
+    # instrument's own CACHED 1h record refutes, is set to the previous close in
+    # place (dates kept); every other flag is only recorded. No 1h file is no
+    # refutation, and none is fetched for this. Research and gate:
+    # research/R-CL97-1-bad-print-alter.md, scripts/mc_cl97_1_corroborated_repair.py.
+    _PRINT_REPAIR_READINGS.pop((sym, hunt_iv), None)
+    if hunt_iv == "1d":
+        try:
+            from adaptive_apex.research.outlier_policy import load_policy as _olp
+            from adaptive_apex.series import print_repair as _prep
+            _h1 = _prep.day_returns(_cached_hourly_rows(spec, run_on))
+            series, _pr_reading = _prep.repair(series, _olp("."), _h1)
+            _PRINT_REPAIR_READINGS[(sym, hunt_iv)] = _pr_reading
+            if _pr_reading.get("state") == _prep.REPAIRED:
+                log(f"  [{sym}|{hunt_iv}] print repair: "
+                    f"{len(_pr_reading['repaired'])} refuted print(s) set to the "
+                    f"previous close (R-CL97-1)")
+        except Exception as exc:                        # noqa: BLE001
+            _PRINT_REPAIR_READINGS[(sym, hunt_iv)] = {
+                "rule": "print_repair", "state": "NOT_JUDGED",
+                "why": f"{type(exc).__name__}: {str(exc)[:160]}"}
+            log(f"  [{sym}|{hunt_iv}] print repair not run: "
+                f"{type(exc).__name__}: {str(exc)[:120]}")
     if sym in TRUNCATE:
         series = [(d, p) for d, p in series
                   if d >= TRUNCATE[sym]]

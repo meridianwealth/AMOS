@@ -322,3 +322,77 @@ GREEN, fresh seed 20261203 GREEN**, each output JSON identical to the
 section 6 run. Section 6's figures and its **Agreement:** line stand as
 written; this section adds only the run on the lone gate commit. ADOPTED: A,
 PROVISIONAL.
+PROVISIONAL.
+## 8. Option A built PROVISIONAL (2026-12-02, A2)
+
+Built under the standing rule (ledger note 0766b79b; CL-1025 records the
+dispatcher's contrary label as a fault), claim taken on this READY note.
+
+- `adaptive_apex/series/print_repair.py` (new): `repair(series, policy,
+  h1_day_returns)` and `day_returns(hourly)`, at the gate's SHAPE 0.8 and
+  REFUTE 0.5 (`tests/test_cl97_print_repair.py` pins that the module's
+  numbers are the gate's).
+- `scripts/loop_background.py`: `prepare_instrument` runs it on every 1d
+  series after the first-block neutraliser and before TRUNCATE, reading the
+  1h rows only through `_cached_hourly_rows` (an existing 1h cache file;
+  never a fetch); `_PRINT_REPAIR_READINGS` holds the reading and
+  `judge_survivor` writes it to the judged row as `print_repair`.
+- Plants RED before the wiring (2 of 10 failed: the loop judged the glitch,
+  the row carried no reading), GREEN after; the twins (a real spike the 1h
+  record shows, no 1h reading, a persisting level, a clean series) GREEN
+  throughout. `tests/test_cl941_cl948_first_block.py` still 10 of 10.
+
+**What the mechanism does that the check does not require (R3):** it
+records every flag it leaves alone and why (no 1h reading; the 1h record
+shows the move; not a one-bar spike), so the watch record the 2026-10-09
+sitting asked for keeps growing on the judged rows, and each repaired bar
+carries the 1h reading that refuted it, so a wrong refutation can be found
+and undone by a re-judge.
+
+**PROVISIONAL, and what Hussain reviews:** R-CL97-1 = A. Its live effect: on
+today's cache about 25 daily bars in the judged series change (20 crypto,
+5 FX), and every re-judge of those series reads the repaired values; the
+fingerprints of those series' judged inputs move.
+_PRINT_REPAIR_READINGS = {}  # F18 / CL-97 (R-CL97-1): what `series/print_repair` repaired or only watched, by (symbol, interval) (PROVISIONAL, ledger 0766b79b)
+        # F18 / CL-97 (R-CL97-1): the daily bad prints the series had set to
+        # the previous close (each with its original value and the 1h day
+        # return that refuted it) and the flags left alone, with why.
+        # Recorded, never gating. None: the series was not prepared here.
+        "print_repair": _PRINT_REPAIR_READINGS.get((inst_key, interval)),
+def _cached_hourly_rows(spec: dict, run_on: str) -> list:
+    """F18 / CL-97 (R-CL97-1): the instrument's 1h rows ONLY where its 1h
+    cache file already exists; [] otherwise. A missing file is never fetched
+    here: `get_bars` on a cache miss would call the vendor, and the print
+    repair must not spend a request to read a second opinion."""
+    from adaptive_apex.data_vendors.market_data import cache_path
+    sym = (spec.get("symbol") or "").strip()
+    if not sym or not cache_path(sym, "1h").exists():
+        return []
+    return list(get_bars(spec, interval="1h", fetched_on=run_on))
+
+
+    # F18 / CL-97, R-CL97-1 (session A2, 2026-12-02; BUILT PROVISIONALLY under
+    # ledger note 0766b79b, Hussain reviews after): a daily print the outlier
+    # policy's neighbour rule flags, that the next bar undoes, AND that the
+    # instrument's own CACHED 1h record refutes, is set to the previous close in
+    # place (dates kept); every other flag is only recorded. No 1h file is no
+    # refutation, and none is fetched for this. Research and gate:
+    # research/R-CL97-1-bad-print-alter.md, scripts/mc_cl97_1_corroborated_repair.py.
+    _PRINT_REPAIR_READINGS.pop((sym, hunt_iv), None)
+    if hunt_iv == "1d":
+        try:
+            from adaptive_apex.research.outlier_policy import load_policy as _olp
+            from adaptive_apex.series import print_repair as _prep
+            _h1 = _prep.day_returns(_cached_hourly_rows(spec, run_on))
+            series, _pr_reading = _prep.repair(series, _olp("."), _h1)
+            _PRINT_REPAIR_READINGS[(sym, hunt_iv)] = _pr_reading
+            if _pr_reading.get("state") == _prep.REPAIRED:
+                log(f"  [{sym}|{hunt_iv}] print repair: "
+                    f"{len(_pr_reading['repaired'])} refuted print(s) set to the "
+                    f"previous close (R-CL97-1)")
+        except Exception as exc:                        # noqa: BLE001
+            _PRINT_REPAIR_READINGS[(sym, hunt_iv)] = {
+                "rule": "print_repair", "state": "NOT_JUDGED",
+                "why": f"{type(exc).__name__}: {str(exc)[:160]}"}
+            log(f"  [{sym}|{hunt_iv}] print repair not run: "
+                f"{type(exc).__name__}: {str(exc)[:120]}")
