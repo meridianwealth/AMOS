@@ -11,6 +11,11 @@ changed here.
     py -3.14 scripts/mc_cl97_1_corroborated_repair.py [--seed N] [--series 40]
 
 Deterministic: numpy Generator on the seed; no clock. Prints one JSON verdict.
+
+Form correction, 2026-12-02: this gate first landed in the same commit as its
+results (dec83fed), which `tools/ask_readiness.py` refuses (G1: a gate is
+committed alone, after the pre-registration and before any scored run). It is
+recommitted alone here, logic unchanged, and both seeds are re-run on it.
 """
 from __future__ import annotations
 
