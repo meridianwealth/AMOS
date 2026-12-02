@@ -116560,3 +116560,67 @@ RULINGS: R-LAW-4 rung 2 on A1 RULED by Hussain, *"a"* (A1 keeps working; refusal
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1529 — F266 / CL-994 BUILT PROVISIONAL as R-CL994-1 option R2: the nested regime-weight look is counted in g2's programme count inside its own cell, one more where its w is not flat, and named on every reading; until now `read_pool` skipped it without a word (session A3, worktree wt-A3; 2026-12-02)
+
+**The hand.** F266-NESTED-TRIAL-UNCOUNTED (CL-994), dispatched from batch B-2026-12-02b (Hussain, 2026-12-02: "all 14 with the four research ones built provisionally"). The row was logged by A5 under F11 / CL-782 (`research/R-CL782-regime-station-wire.md`, defect 4). The research note is `research/R-CL994-1-nested-trial-count-ask.md`. Its commits, in order:
+- step 1: 19a364ca
+- step 2: 1e6f551d
+- step 1 again: d748c951, and again at d8672071 for the `w_form` field
+- step 3: a01886a9, restated at d1910b83
+- pre-registration: dd40d5e9 (section 8; section 5 superseded, never run)
+- gate alone: ddcf5ad4
+- results: a1e4ed9c
+
+`tools/ask_readiness.py` reads READY. The ask went to amos-assistant 2026-12-02.
+
+**The finding (R4 clause (a)).** `regime_weight_test` says *"R-CL-09: the nested test counts as ONE trial in the KC4 pool, not three"*. `pool_deflation.read_pool`'s EPISODE branch counted only `SCREEN-` keys, so a `<sid>-NESTED` look entered `effective_trials` nowhere and the reading never said so. The spec (`amos_creation_loop_v21.yaml` line 13, *"every try is counted in the KC4 trial pool"*) and R-CL-23's clustered count reconcile the two owners. The look is registered once. It is counted at its clustered weight, inside the cell its parent EPISODE is already counted in.
+
+**Measured on the live stores, 2026-12-02 (evidence@32ef171d1d1f).**
+- `data/trials/kc4_pool.jsonl`: 0 `-NESTED` of 128,034 folded trials. The 1d `effective_trials` is 17,732.
+- `data/loop_state/bg_passes.jsonl` and `bg_failures.jsonl`: 40.7 judged cells a day over 30 days, and every `w_form` on record is `flat`.
+- 6,869 of 7,086 judged rows sit in a counted cell. 204 of the rest are the hold route, which never calls the station.
+- 3,661 EPISODE trials carry the registry's `w_form`. The `-NESTED` writer set none.
+- A volatility-scaled look correlates with its flat parent at 0.93 to 0.99 overall, but only 0.53 to 0.94 on the worst decile.
+- On 1,222 synthetic looks from the last 30 days of judged rows, R2 adds +4 (two November cells with no sweep rows). C1, +1 per look, would add about 14,868 a year (bar ×1.031).
+
+**Built (PROVISIONAL R-CL994-1, option R2 with G as a guard), at 9c64a5a5.**
+- `adaptive_apex/research/pool_deflation.py` `read_pool`:
+  - a `-NESTED` EPISODE joins its (family, instrument, bar size) cell;
+  - a cell present only through looks counts `UNMEASURED_CELL_K`;
+  - a look whose `w_form` is not `flat`, or is None, adds one.
+- `PoolReading` and `as_record` carry `nested_looks`, `nested_cells_added` and `nested_non_flat`, so `g2_pool` on every judged row names what it saw. The module carries a dated "THE NESTED LOOK" section.
+- `adaptive_apex/research/regime_weight_test.py` `run_nested_test` sets `w_form=strategy.w_form` on the look. The module carries a dated note under the CL-782 block.
+- `tests/test_cl994_nested_trial_count.py` has 7 tests.
+  - Plants, RED on cfc55ab7: the reading names its looks; a look-only cell counts K once; a non-flat or unknown look adds one; the writer records `w_form`.
+  - Twins: a flat look in a counted cell adds nothing; a later look is unread and the count is order-free.
+  - Guard: the station's `gates` is False. That test fails by name the day the station gates, which is the day Hansen (2005) counts the look as exploration.
+
+**What it does that the check does not require.** It names every look on the reading, so "seen and absorbed" is told from "never seen". It counts a look in a cell with no sweep rows. It counts a non-flat look as a configuration of its own. It pins the condition (`gates` False) that the whole count rule stands on.
+
+**Never done here.** No verdict moves: g2 ranks and gates nothing (addendum 621). The station's `spa_significant` label is not changed (LEFTOVERS). No ruling is re-opened: R-CL-09's one trial is kept as the registry row.
+
+**Proof.**
+- Gate `scripts/mc_cl994_nested_count.py` (blob f0f296a4): PASS on HEAD on seeds 994, 20261202 and fresh 474876493. R2 held I1 to I5 in 600 worlds, every plant read RED, and I6's writer half read RED on HEAD, as pre-registered.
+- After the build the gate's own `--after-build` re-run reads I2 and I3 RED by construction: its R2 arm wraps the shipped reader, which now carries the terms itself. The gate is NOT edited. `research/cl994/after_build_equivalence.py` instead builds the pre-registered R2 over O0 loaded from cfc55ab7 and compares it with the shipped reader: 0 mismatches in 2,400 readings, I6 writer half GREEN (flat 0, volatility-scaled +1), `gates` False.
+
+**Pre-adoption checklist (addendum 411).**
+- No reused holdout or hindsight labels: the worlds are planted, and the live figures are counts, not fits.
+- Small N: two live cells drive R2's +4, and no rate is claimed from them.
+- Uncounted trials: this row's own subject. The look is now counted at its clustered weight.
+- Cost differences: none.
+- Settled rulings: none re-opened. R-CL-09 and R-CL-23 are both kept.
+- Duplicates: none. `pool_deflation` is the one owner of the count (S3: `capability_inventory --check` nested, trial count).
+
+**Suite.**
+- `tests/test_cl994_nested_trial_count.py`: on HEAD 7 collected, 4 failed, 3 passed; after the build 7 collected, 7 passed.
+- Focused set (`tools/suite_time.py select --paths` the three files `--run`): 3,262 collected, 3,260 passed, 1 skipped, 1 failed. The failure is `tests/test_cl699_hermetic_aux.py`, a peer red cured by A2 at bc769242; after the sync, test_cl699 and test_cl994 read 15 passed.
+- Live lane: 50 collected, 50 passed.
+
+RULINGS: none taken. PROVISIONAL R-CL994-1 (option R2 with G as a guard), built as recommended, and withdrawn or changed by his ruling. Asked through amos-assistant: R-CL994-1, whether a recorded-only nested look enters g2's effective trials. If he rules C1 (+1 per look), the change is one term in the same reader.
+
+LEFTOVERS: R-CL994-1, the count of the nested look, Hussain's — `RULING CL-994`
+LEFTOVERS: the station's record writes spa_significant and "significant at 0.05" uncorrected for the programme's N, which FDA 2022 says a descriptive look must not imply, a separate presentation gap on CL-782's record, not built — `LIMIT — station significance label uncorrected`
+LEFTOVERS: the gate's --after-build reads I2 and I3 RED by construction once read_pool carries the terms, and equivalence is proven by research/cl994/after_build_equivalence.py instead — `LIMIT — gate wraps the shipped reader`
+
+FILES. `adaptive_apex/research/pool_deflation.py`, `adaptive_apex/research/regime_weight_test.py`, `tests/test_cl994_nested_trial_count.py` (new), `scripts/mc_cl994_nested_count.py` (new, ddcf5ad4), `research/R-CL994-1-nested-trial-count-ask.md` (new), `research/cl994/` (measurements, gate runs, equivalence), `MILESTONE_LEDGER.md` (this addendum).
