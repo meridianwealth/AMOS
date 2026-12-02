@@ -115973,7 +115973,9 @@ RULINGS:
 - **R-CL1015-1** (raised; sent to amos-assistant, READY at 59d7dbf2). Option R built PROVISIONAL (ledger 0766b79b). The question: keep R, or go to S (bisection after every hint; about 1.75x the probes; retire CL-878's six-probe checks by a dated note).
 - **R-CL987-1** (provisional, under addendum 1500): unchanged.
 
-LEFTOVERS: mc_rcl1015_1_record_check reads RED at head until R-CL1015-1 is ruled (an accepted_reds entry or S)
+~~LEFTOVERS: mc_rcl1015_1_record_check reads RED at head until R-CL1015-1 is ruled (an accepted_reds entry or S)~~ *(struck 2026-12-02 by A5, the same session: the line carried no tag, which tools/handoff_check.py's check L reads; the tagged line below replaces it, words unchanged)*
+
+LEFTOVERS: mc_rcl1015_1_record_check reads RED at head until R-CL1015-1 is ruled (an accepted_reds entry or S) - `RULING CL-1015`
 
 FILES. Four steps and gate: `research/R-CL1015-1-hint-four-steps.md`, `research/measure_rcl1015_1_options.py`, `research/measure_rcl1015_1_record_greens.py`, `research/measure_rcl1015_1_record_check.py`, `scripts/mc_rcl1015_1_record_check.py`, `artifacts/mc_rcl1015_1_record_check/` (run1 to run3). Build c5d305d9: `adaptive_apex/governance/red_cause.py`, `adaptive_apex/governance/red_cause_probe.py` (`close_causes`), `tests/test_cl1015_record_stale_hint.py`, `artifacts/mc_rcl1015_1_record_check/run3_shipped.json`.
 
