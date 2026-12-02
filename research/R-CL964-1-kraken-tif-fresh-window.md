@@ -4,6 +4,8 @@
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4** *(added with step 2; the line above is left as it landed)*
+
 ## 1. Step 1: each option broken alone on our stores
 
 ### What is measured today (derived from data, 2026-12-02, read-only, live tree `Adaptive_Apex_OneClick_Prod`)
@@ -57,3 +59,55 @@
 - **Break 1, the deferral has no trigger.** Nothing on the record watches for the first sub-day Kraken holder and re-opens this question. CL-964 itself exists because the ask hung only off a folding row.
 - **Break 2, the strategy's own decisions need a window of minutes the store does not hold either.** The fetch problem of O2 break 1 is the same, only later.
 - **What it keeps.** It is the only option whose gate could replace the toy rules with a held strategy's decisions.
+
+## 2. Step 2: every source in full text, graded, at each break
+
+*Read on 2026-12-02 by a research leg briefed for full text only. It fetched the pages and read the PDFs as cached by its fetch tool. Quotes are as it relayed them from the full text. Where the tool restated a figure rather than quoting it, that is said. Each A means peer-reviewed; replication was not checked. Sources graded in `research/R-CL803-2-kraken-tif-with-fees.md` step 2 are not carried over. Only what was re-read on this date is used here.*
+
+| Grade | Source | Read | Bears on | Direction |
+|---|---|---|---|---|
+| B | Kraken Pro fee schedule, https://www.kraken.com/pro/fees (Kraken sells the execution service; authoritative for its own rule, not a measurement) | full page | O1, O3 (the fee spread) | n/a |
+| B | Kraken Exchange Trading Rules, https://kraken.com/legal/exchangetradingrules (same seller) | full page | O3 break 4 (post-only at arrival) | n/a |
+| B | Kraken Add Order API, https://docs.kraken.com/api/docs/rest-api/add-order/ (same seller) | full page | O3 break 4 | n/a |
+| B | Kraken Spot API rate limits, https://docs.kraken.com/api/docs/guides/spot-ratelimits/ (same seller) | full page | the cancel penalty at T | n/a |
+| A | Handa, P. & Schwartz, R. A., "Limit Order Trading", J. Finance 51(5), 1996; read as the NYU Stern working paper FD-94-35, January 1995 draft, https://archive.nyu.edu/bitstream/2451/27249/2/wpa94035.pdf | full text of the DRAFT (a scan) | O2, O3: a limit order converted to market | mixed: theory AGAINST, its data FOR |
+| A | Chung, K. H., Van Ness, B. F. & Van Ness, R. A., "Limit orders and the bid-ask spread", J. Financial Economics 53, 1999, https://www.acsu.buffalo.edu/~keechung/limit%20orders.pdf | full text | O2 (Harris & Hasbrouck second-hand only) | FOR |
+| C | DeLise, T., "The Negative Drift of a Limit Order Fill", arXiv:2407.16527v1, 2024 (unrefereed, sells nothing; E: worth pre-registering the same post-fill drift on Kraken) | full text | adverse selection of a fill | AGAINST |
+| C | Albers, J., Cucuringu, M., Howison, S. & Shestopaloff, A. Y., "The Market Maker's Dilemma", arXiv:2502.18625v2, 2025 (unrefereed, sells nothing; E) | HTML, first 100,000 of 161,799 characters | adverse selection, crypto | AGAINST |
+| A | Makarov, I. & Schoar, A., "Trading and arbitrage in cryptocurrency markets", J. Financial Economics 135(2), 2020, accepted version https://researchonline.lse.ac.uk/id/eprint/100409/1/Cryptocurrency_Markets_JFE_final_v4.pdf | full text | O2 break 2 (Binance minutes stand for Kraken's) | AGAINST the proxy |
+| A | Politis, D. N. & White, H., "Automatic Block-Length Selection for the Dependent Bootstrap", Econometric Reviews 23(1), 2004 (corrected by Patton, Politis & White 2009, NOT read), https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Politiswhite.pdf | full text | O2 break 5, O4 break 2 (few day-blocks) | cautions on small samples |
+
+**NOT USED:**
+- Linnainmaa 2010 (J. Finance 65(4)): paywalled, no open copy found.
+- Harris & Hasbrouck 1996 (JFQA 31): paywalled, reached only through Chung et al.
+- Künsch 1989, Lahiri 1999, Hall, Horowitz & Jing 1995, Politis & Romano 1994: not fetched.
+- Kraken futures "maker protection" pages: seen in a search summary only, and they cover futures.
+- Plazuelo Pascual et al., arXiv:2506.08718: no Kraken spot data.
+
+### At each break
+
+**The fee spread (O1 break 1, O3).** The Kraken fee schedule bases its tiers on *"the qualifying 30-day spot volume, 30-day futures volume and assets-on-platform threshold for each tier."* The tool restated the tier rows rather than quoting them: tier 1 maker 0.40% and taker 0.80%; tier 2 ($2.5K+) 0.30% and 0.60%; tier 3 ($10K+) 0.22% and 0.38%. Rung 1 matches P803A's 40.0 bps. The Trading Rules: *"A client can ensure that a maker fee is applied by placing limit orders as post-only."* and *"Clients have the ability to cancel any order that is placed and not yet filled without incurring fees."*
+
+**Post-only at arrival (O3 break 4).** The Trading Rules: *"A post-only order will not execute if the limit price matches against the buy or sell side of the order book immediately."* The Add Order page: *"post-only order (available when ordertype = limit)"*. No spot document states whether such an order is refused at submit or cancelled after acceptance. P803A measured it: accepted, then cancelled with reason `Post only order`. A sender must read that cancel; it cannot rely on a refusal.
+
+**The cancel penalty at T.** The rate-limit page: *"Each client has a rate counter per pair, the count starts at 0"* and *"The count is decremented over time by a decay rate based on client tier."* The tool restated the cancel penalty by order age as: under 90 s, +2; under 300 s, +1; 300 s or older, 0. The tier floor is 60. One order per 15-minute bar makes this immaterial at every T tested. It is not a cost in bps.
+
+**Adverse selection (O2, O3 break 5): the sources that argue the other way.**
+- Handa & Schwartz's theory: *"Trading via limit order is, in fact, sub-optimal when transaction prices change solely in response to new information."*
+- Their test is the design closest to post-then-take: *"The limit order strategy involves placing an experimental limit order which is subsequently converted to a market order if it does not execute within a specified period of time."*
+- Their data reads the other way: *"bagging is not a cost to limit order traders, but that non-execution is."* That is NYSE Dow 30, 1988, daily windows, one-share replayed orders, no fees.
+- DeLise: *"limit order fills are caused by and coincide with adverse price movements"*, with a penalty *"very close to 1/2 tick"*. That is one day of Treasury futures in a simulator.
+- Albers et al.: *"a negative correlation between maker fill likelihood and post-fill returns"*, on a Binance BTC perpetual at a 1.5 bp taker fee.
+- Chung et al., relaying Harris & Hasbrouck: *"limit orders placed at, or better than, the prevailing quote perform better compared to market orders."*
+- **Scope, all of them:** every adverse-selection cost measured is about the half-spread, roughly 1 bp or half a tick. None is measured at a 40 bps maker-taker gap, on spot crypto, or at a 15-minute horizon with a cross on non-fill.
+- So the sources give the sign of the effect, not its size here. That is why a fresh-window test is worth more than a reading off the literature.
+
+**One venue's minutes for another's (O2 break 2).** Makarov & Schoar, against the proxy: *"at the five-minute level the correlation between exchanges is quite low, only 57%, while at higher frequencies the correlation increases: it is 83% at the hourly level and 95% for daily returns."* And: *"Even at the five-minute frequency, the common component in returns explains about 80% of exchange returns on exchanges where the US dollar and tether are a base currency. The only exception is Kraken, where the R-squared is only 40%."*
+- **Scope:** January 2017 to February 2018, Kaiko data, with Binance outside the factor analysis. It does not measure 2026 Binance BTCUSDT against Kraken BTC-USD or BTC-GBP.
+- No source found argues that substitution is fine.
+- **The consequence:** a resting-fill rule that reads Binance's minute mid crossing a level decides Kraken fills with a noisy proxy. R1 had the same proxy, so a new run is comparable to R1. Neither run is a Kraken measurement.
+- Kraken's own OHLC, which `adaptive_apex/runtime/broker_bars.py` reads at `KRAKEN_OHLC_URL`, serves only recent bars, so no reader we have reaches a past month of Kraken minutes.
+
+**Few day-blocks (O2 break 5, O4 break 2).** Politis & White: *"available results typically offer little guidance on how to choose b"*, and *"N = 800 does not seem to be a sample size large enough"* for the finite-sample results to approach the asymptotic ones. Their Table 4 shows the bootstrap variance UNDER-estimated in small samples under positive dependence (7.0 to 7.8 against a true 11.1 at N = 200), so intervals come out too narrow.
+- **Derived by the research leg from their Theorem 3.1, not a source figure:** the relative standard deviation of the variance estimate is about √(4/(3K)) for K blocks. That is about 0.52 at K = 5 (R1), 0.21 at K = 30 and 0.15 at K = 60.
+- No source gives a minimum number of blocks. A window length is therefore chosen a priori with that derivation as its reason, never sourced as a threshold.
