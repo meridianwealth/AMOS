@@ -1306,7 +1306,7 @@ CLUSTERS = (
     Cluster(
         key="F95-PAPER-FX-NOTIONAL-FREE",
         mechanism="paper charges fx a notional-free class fraction, so a per-order minimum that binds at the traded size never reaches the charge",
-        rows=("332", "345", "801"),
+        rows=("332", "345", "801", "1039"),
         founded_on=("332",),
         files=("scripts/t1_paper_run.py", "adaptive_apex/testing/asset_access.py"),
         tier=2,

@@ -2791,6 +2791,9 @@ FAULT_CLASS: Dict[str, str] = {
     # remote_drill's clear-before-clone rmtree fails on read-only git objects
     # (Windows); not plantable in a store copy
     "CL-1038": "K00:design",
+    # F101 netting is additive; the restated paper path is multiplicative
+    # (cross term g x flat)
+    "CL-1039": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
