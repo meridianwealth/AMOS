@@ -5015,7 +5015,14 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # the registry was asked through T2's own oracle (`cell_cost`).
         from adaptive_apex.research import cell_cost as _ccm
         row["cost"] = _ccm.cost_record(cost=cost, source=cost_source,
-                                       basis=cost_basis)
+                                       basis=cost_basis,
+                                       # F213 / CL-779 (PROVISIONAL R-CL779-1):
+                                       # the priced span beside the available
+                                       # span, over the bars the judge consumed
+                                       span=_ccm.priced_span(
+                                           instrument=sym,
+                                           dates=[d for d, _v in series],
+                                           as_of=run_on))
         # F05 / CL-43: HOW this strategy was born, as a key the judged row
         # shares with its frozen record and its KC4 row, so a fold by route
         # (`creation_route.fold_judged`) reads a field and never prose.

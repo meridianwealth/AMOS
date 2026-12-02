@@ -1408,13 +1408,73 @@ def kind_interim(kind: str, *, symbol: str, as_of, crypto_rt: float,
 
 # ─────────────────────────────────────────────────────────── the record
 
-def cost_record(*, cost: float, source: str, basis: str) -> dict:
+#: F213 / CL-779 (G39 CP-PRICEABLE-SPAN), PROVISIONAL R-CL779-1: the convention
+#: every creation cell's cost is charged under: ONE figure, resolved as of the
+#: judgement day, charged to every bar of the series.
+SPAN_CONVENTION = "decision_date"
+
+
+def priced_span(*, instrument: str, dates, as_of, registry=None) -> dict:
+    """How much of the series the judge consumed lies inside a registered
+    schedule for this instrument: the priced span beside the available span
+    (G39's Done cell). F213 / CL-779, PROVISIONAL R-CL779-1; the rule is the
+    one pre-registered in `research/R-CL779-priceable-span.md` section 4 and
+    passed by `scripts/mc_cl779_priced_span.py`.
+
+    `registered_from` is the earliest `effective_from` among the schedules
+    T2's own matcher (`testing.cost_dial._candidates`: exact spelling, then
+    the crypto vendor alias) finds for the instrument, counting only schedules
+    KNOWN by `as_of` (`recorded_at <= as_of`), and None where there is none.
+    `priced_bars` counts the consumed dates on or after it, exactly, never a
+    calendar share. RECORDED, never gating: it reads no cost and moves none.
+
+    It says which question the charged figure answered (`convention`): what
+    the trade would cost on the judgement day, charged to every bar. A
+    decision-date figure charged to 1990 is not a figure measured in 1990,
+    and before this block no judged row said so (research note section 1.2).
+    """
+    from adaptive_apex.testing.cost_dial import _candidates
+    reg = registry if registry is not None else _default_registry()
+    day = _day(as_of)
+    days = [_day(d) for d in dates]
+    _matched, cands = _candidates(reg, instrument)
+    known = [s for s in cands if s.recorded_at <= day]
+    reg_from = min((s.effective_from for s in known), default=None)
+    priced = 0 if reg_from is None else sum(1 for d in days if d >= reg_from)
+    avail = len(days)
+    return {"convention": SPAN_CONVENTION,
+            "charged_as_of": day.isoformat(),
+            "registered_from": reg_from.isoformat() if reg_from else None,
+            "series_first": min(days).isoformat() if days else None,
+            "series_last": max(days).isoformat() if days else None,
+            "available_bars": avail,
+            "priced_bars": priced,
+            "priced_share": (round(priced / avail, 6) if avail else None),
+            "gates": False,
+            "basis": ("F213 / CL-779, PROVISIONAL R-CL779-1: one figure "
+                      "resolved as of charged_as_of and charged to every bar; "
+                      "priced_bars are the consumed bars on or after the first "
+                      "registered schedule for this instrument known by that "
+                      "day. Bars before it were never priced by the registry: "
+                      "their charge is the decision-day figure, not a "
+                      "measurement of that era's cost")}
+
+
+def cost_record(*, cost: float, source: str, basis: str,
+                span: Optional[dict] = None) -> dict:
     """The charged cost as a judged row carries it (health ask item 1: *"the
-    charged cost per judged cell, bps and basis, as the judge used them"*)."""
-    return {"round_trip_bps": round(float(cost) * 1e4, 6),
-            "notional_usd": float(CREATION_NOTIONAL_USD),
-            "source": str(source), "basis": str(basis),
-            "t2_priceable": source == REGISTRY}
+    charged cost per judged cell, bps and basis, as the judge used them"*).
+
+    F213 / CL-779: `span`, where the caller has the consumed series, is the
+    `priced_span` block, carried under its own key so the four fields above
+    are unchanged with or without it."""
+    out = {"round_trip_bps": round(float(cost) * 1e4, 6),
+           "notional_usd": float(CREATION_NOTIONAL_USD),
+           "source": str(source), "basis": str(basis),
+           "t2_priceable": source == REGISTRY}
+    if span is not None:
+        out["span"] = dict(span)
+    return out
 
 
 def registration_need(*, run_on: str, instrument: str, interval: str,
