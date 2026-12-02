@@ -26,7 +26,7 @@ R24 = {
     "same_path": "the same drawn worlds under every policy, plant or not",
     "seeds": {"fixed": [801, 20261202], "fresh": "--seed"},
 }
-PREREG = "b6f24992"
+PREREG = "b6f24992, amended 30673be5"
 MEASURE = REPO / "research" / "cl801" / "measure_cl801.out.json"
 HORIZON = 120                 # a priori: four times Z01's 30-observation floor (prereg section 5)
 P_FILL = 68 / 2020            # derived from data: 68 live fills over 2,020 strategy paper days
@@ -97,7 +97,8 @@ def store(w, policy, plant):
             out.append(w["c"])
             continue
         if plant == "judge_day_in_store":
-            r = rate_on(w, i, HORIZON) if i >= w["reg"] else None
+            # amendment 5.1: the NEWEST rate known at the horizon, whatever the bar's date
+            r = rate_on(w, HORIZON, HORIZON) if i >= w["reg"] else None
         else:
             r = rate_on(w, i, i)
         if r is not None:
@@ -184,7 +185,8 @@ def run_seed(seed, n_worlds, plant, pairs, lags):
     rng = random.Random(seed)
     worlds = [draw_world(rng, pairs, lags) for _ in range(n_worlds)]
     i1_bad = i1_n = i2_bad = i2_n = i3_bad = 0
-    sizer_max = 0.0
+    sizer_max = 0.0               # run 1's additive netting, still reported (amendment 5.1)
+    exact_max = 0.0               # T': the sizer replays the path exactly from the judge-time charges
     lost_tb = 0
     err_t, err_cur = [], []
     m0_crash = 0
@@ -215,6 +217,10 @@ def run_seed(seed, n_worlds, plant, pairs, lags):
                             s0 = st[i] if isinstance(st[i], float) else 0.0
                             adj = ref[i] - s0
                         sizer_max = max(sizer_max, abs((rr - adj) - re_))
+                    replay = path(w, jc, w["judge"])
+                    for k in range(1, len(replay)):
+                        exact_max = max(exact_max, abs((replay[k] / replay[k - 1] - 1.0)
+                                                       - (exact[k] / exact[k - 1] - 1.0)))
             elif pol == "T":
                 i2_n += 1                             # no schedule known at the judge day: must read UNMEASURED
                 if jc is not None:
@@ -234,13 +240,14 @@ def run_seed(seed, n_worlds, plant, pairs, lags):
             err_t.append(abs(path(w, jc, w["judge"])[-1] - b) if jc is not None else abs(cur - b))
     mean = lambda xs: sum(xs) / len(xs) if xs else 0.0
     inv = {
-        "I1": i1_bad == 0 and sizer_max < TOL_SIZER,
+        "I1": i1_bad == 0 and exact_max <= TOL_EXACT,     # amendment 5.1: the exact replay, 1e-9
         "I2": i2_bad == 0,
         "I3": i3_bad == 0,
         "I4": True,                                   # T keeps every bar by construction; T-B's loss is reported
         "I6": mean(err_t) <= 0.5 * mean(err_cur),
     }
     return {"invariants": inv, "I1_bad": i1_bad, "I1_n": i1_n, "I1_sizer_max_bps": sizer_max * 1e4,
+            "I1_additive_within_0p5bps": sizer_max < TOL_SIZER, "I1_exact_replay_max": exact_max,
             "I2_bad": i2_bad, "I2_n": i2_n, "I3_bad": i3_bad, "I4_T_lost_bars": 0,
             "I4_TB_lost_bars_per_world": lost_tb / n_worlds, "M0_worlds_that_raise": m0_crash,
             "I6_mean_abs_err_T": mean(err_t), "I6_mean_abs_err_CURRENT": mean(err_cur), "I6_n": len(err_t)}
