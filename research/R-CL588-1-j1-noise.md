@@ -1,0 +1,87 @@
+# R-CL588-1 — mc_cl490_whole_window's J1: a point bar with no allowance for its noise (F123 / CL-588)
+
+Session A2, worktree wt-A2, 2026-12-02. Four steps, then the recommendation is built PROVISIONAL under Hussain's
+rule of 2026-12-01/02 (a ruling never parks a build: only a live, money or compliance act waits).
+
+**Four-step: step 1 of 4**
+
+## 1. The question
+
+`scripts/mc_cl490_whole_window.py` `invariants` reads `"J1": x["a2_fpr"] is not None and x["a2_fpr"] <= 0.01`,
+on 200 immaterial worlds a seed, every seed (the fixed seeds 5 and 77 and the run day). The row (CL-588) says that
+"reads RED or GREEN by the day's fresh seed". The question: what should J1 read, so that the gate's verdict is
+about the code and not the draw? This is a §46.3 repair of a pre-registered bar, so it is a ruling, and R3 bars
+changing it in the same act as a build.
+
+## 2. Step 1 — each option broken alone on the stores
+
+### Route (R4, in order)
+
+The claim, with its FILE and QUOTE: `scripts/mc_cl490_whole_window.py` `invariants`, `x["a2_fpr"] <= 0.01`.
+The row says: "seed 5 a2_fpr 0.015 (J1 False), seed 77 a2_fpr 0.005 (J1 True)".
+
+1. **Our own cached data.** `artifacts/mc_cl490_whole_window_2026-11-03.json` gives seed 5 3 of 200, seed 77 1,
+   and 20261103 1. This tree reproduces them: `research/R-CL588-1-data/seed_5.json` has 3,
+   `seed_77.json` 1 and `seed_20261103.json` 1. The per-world re-draw is faithful to the gate.
+2. **The gate's docstring.** J1 is pre-registered in `research/R-CL490-whole-window-parity.md` §0: "A2's alarm
+   rate on IMMATERIAL worlds <= 0.01, every seed".
+3. **Provenance and its scope: ANSWERS PART.**
+   - The 0.01 is "the F16 gate's 0.01 bar" (R-CL490-1 item iii).
+   - The bar's SCOPE was ruled afterwards. R-CL490-2 (addendum 1052) adopted the verdict "with its domain
+     declared": the bar holds "for prints no coarser than 5 bp of price".
+   - That domain ships as `t0_parity.VERDICT_DOMAIN_MAX_TICK_BP = 5.0`. Its confirmation ran the gate with
+     `--max-tick-bp 5` and read 0 alarms in 489 worlds.
+   - The gate's DEFAULT run still applies J1 to every world, including the coarse prints the ruling put outside
+     the bar.
+4. **Consumer.** The nightly promotion and the release gate run it with the day's seed. `max_tick_bp` is None, so
+   every world is driven.
+5. **The store of what happened.** See the measurement below.
+6. **Ledger.** CL-588 was raised to Hussain by amos-assistant at the addendum that logged it (line `RULING
+   CL-588`). No ruling is on record; the board says the same.
+
+**R4 clause (a), a contradiction between two owners, IS the finding.** The pre-registration (J1 on every immaterial
+world) and the adoption ruling (the bar holds only up to 5 bp) disagree about where the bar applies. The gate
+encodes the first, the shipped verdict the second.
+
+**And the row's mechanism is not the measured one.** The gate runs the FIXED seed 5 every time, and seed 5 reads 3
+of 200 on every run. So the gate is RED on EVERY run, not "by the day's fresh seed". All three of seed 5's alarms
+are on prints of 9.46, 50.96 and 88.05 bp, outside the ruled domain. The row's binomial arithmetic (about 0.32 at a
+true 1%) is right for a fresh seed. It is not why the gate is red.
+
+### Measurement — measured on this tree, derived from data
+
+Script: `research/measure_rcl588_1_options.py`, at 8c03cd6b. For each seed it re-draws the gate's worlds in the
+gate's own order and drives the SHIPPED `run_parity` under `every_recorded` on every immaterial world. It records
+each world's print tick in bp (`tick_bp`) and whether it alarmed. There were 17 seeds:
+- the two fixed seeds;
+- 20261103, the original fresh seed;
+- 20261109, the day the row was logged;
+- every date from 20261120 to 20261202.
+
+Data is in `research/R-CL588-1-data/`. Scores come from `research/score_rcl588_1_options.py`.
+
+| | worlds | false alarms | rate | 95% upper limit |
+|---|---|---|---|---|
+| in the ruled domain (tick <= 5 bp) | 2,802 | 2 (ticks 0.8 and 4.95 bp) | 0.0007 | 0.0022 |
+| outside it (tick > 5 bp) | 598 | 13 | 0.0217 | — |
+
+The bar's failures sit almost entirely where R-CL490-2 says the bar does not hold. That is the same split prod-c5
+found on 2026-11-03, now measured on 17 seeds.
+
+### The options, each broken alone
+
+These are J1's options, each scored on the same 17 seeds. P(RED) is per seed, exact binomial, at the measured n
+(200 all worlds, about 165 in-domain, about 495 pooled in-domain over one run's three seeds).
+
+| option | what J1 reads | seeds RED of 17 | P(RED) at true 0.002 / 0.01 / 0.02 | how it breaks |
+|---|---|---|---|---|
+| O0 (today) | point rate <= 0.01, every world | 1 (seed 5, FIXED, so every run) | 0.008 / 0.32 / 0.77 | RED on every run, from out-of-domain worlds the adoption ruling excluded; a true rate at the bar flips a fresh seed one time in three |
+| U | 95% Clopper-Pearson UPPER limit <= 0.01, every world | 17 | 1.0 / 1.0 / 1.0 | unmeetable at n=200: zero alarms in 200 gives an upper limit of 0.0149. It is CL-467's exact-zero defect again |
+| L | RED only when an exact one-sided test rejects "rate <= 0.01" at 5% | 0 | 0.000 / 0.016 / 0.21 | passes a doubled rate (0.02) four times in five; it cannot fail a mechanism whose false alarms double |
+| D | R-CL490-2's domain applied to J1: point rate <= 0.01 on in-domain worlds, every seed; out-of-domain rate reported | 0 | 0.044 / 0.49 / 0.84 | the noise is unchanged in kind. A true in-domain rate near the bar still flips. At the measured 0.0007, a seed reads RED about 0.6% of the time and a three-seed run about 2% |
+| DU | D, with the 95% upper limit pooled over the run's seeds <= 0.01 | 0 | 0.26 / 0.96 / 1.0 | strict. It reads RED on about 26% of runs at a true 0.002, five times under the bar, and about 5% at the measured 0.0007. It changes "every seed" to "pooled", which is a second edit to the pre-registration |
+
+Every option leaves J2, J3, J4, J5 and the plants as they are.
+
+**Not an option: drop the fixed seed 5.** That fits the check to the build, because it removes the draw that fails.
+It is the same move R3 forbids.
