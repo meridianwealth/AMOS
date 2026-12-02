@@ -22,7 +22,14 @@ sys.path.insert(0, str(ROOT))
 
 R24 = {"N": 400, "SEEDS": (989, 20261202), "START": ("2026-10-01", "2026-11-30"), "WINDOW": (1, 14),
        "RUN_OFFSET": (-5, 30), "RUNS": (0, 40), "P_FINISHED": 0.9, "COST": (0.01, 0.10),
-       "BARS": {"C3": 0.10, "C4": 0.05, "C5": 0.50}}
+       "BARS": {"C3": 0.10, "C4": 0.05, "C5": 0.50},
+       "red": ["P1 NEVER-FIRES: a due() that never fires (the status quo E0) must fail C3",
+               "P2 BARE-MENTION: a disposition matcher that clears on the id without RULED must fail C4",
+               "P3 DOUBLE-COUNT: a summary counting the reserved and the finished row both must fail C5"],
+       "green": ["the candidate (and, with --module, the built experiment_exits) agrees with planted truth on every world"],
+       "same_path": ("plants and twin read the SAME worlds (world(), one rng per seed) and the same end_day; a plant "
+                     "replaces only due(), disposed() or spend()"),
+       "seeds": {"fixed": [989], "fresh": [20261202]}}
 EX_ID = "EX-PLANTED"
 
 
