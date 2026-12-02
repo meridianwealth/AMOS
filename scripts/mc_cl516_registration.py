@@ -251,8 +251,8 @@ def seed_cell(seed: int, *, judged: bool) -> dict:
 
 def main() -> int:
     from adaptive_apex.governance.console import utf8_stdio
-    from adaptive_apex.governance import gate_report as GR
     utf8_stdio()
+    from adaptive_apex.governance import gate_report as GR
     if RE.LABELLER_VERSION != "FILTERED-2":
         print(f"REFUSED: live labeller is {RE.LABELLER_VERSION}, the pre-registration names FILTERED-2")
         return 2
