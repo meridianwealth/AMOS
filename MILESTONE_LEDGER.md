@@ -117335,3 +117335,57 @@ RULINGS: F85-US-REALTIME-ENTITLEMENT unpooled by Hussain, *"send all the remaini
 FILES. `MILESTONE_LEDGER.md` (this addendum only); the assignment board.
 
 LEFTOVERS: none
+
+## Addendum 1552 — F160 / CL-1035 BUILT at 96f4f700: a release may PARK a cluster on what every open row waits for, and the dispatcher does not hand it again until the record moves (session A5, worktree wt-A5, 2026-12-02)
+
+Session A5, worktree wt-A5. Cluster F160-LIVE-DISPATCHER, row CL-1035 (needs_ruling no). Note `research/R-CL1035-parked-release.md`. The pre-registration, with the gate alone and the board measure, is 4f0453af. The build and the results are 96f4f700.
+
+**The row (R4, file and quote).** `tools/assignments.py` `release` printed *"it is pooled and may now be handed again"*. `assignments.release` wrote its reason only as free text, and `dispatcher.pick_next` reads no free text. So F257 was released as *"nothing in it is buildable until K1 (F118/A7) and K2 (F74/A6) land"*, and the dispatcher then handed it again at three close submits as *"the first approved cluster in build order (wave 1)"*. The only stop was a pooling, which needs Hussain's word (addendum 1535, *"pool them ys"*).
+
+**Measured on the live board** (`research/measure_cl1035_rehands.py`, since 2026-11-01):
+- 139 dispatcher hands followed a release of the same cluster.
+- 136 of those had no record move in between.
+- 67 of the 136 bounced, and 69 were wanted.
+- So parking every release by default (H3) is refuted, because only the releaser knows which kind a release is. Widening the sitting by inference (H2) cannot see waits on a peer or on his act.
+
+**The gap (R3).** A release had no field the pick reads.
+
+**Built (96f4f700).**
+- `assignments.release(waits_on=, open_rows=)` parks the release. Each wait must be R-CLn-k, CL-n, a cluster key or *act: TEXT*. Free text is refused (`wait_refusal`), as CL-911 refused a ruling given only in a sentence.
+- The park is written on the release row, so old readers still read a release.
+- `fold_parked` and `parked_reading` are pure. A park stands only while all of these hold: no later board event touches the cluster; its open rows are unchanged; no named row has closed or been recorded `ruled`, on any cluster; and no named cluster has finished.
+- An unreadable register leaves no park standing.
+- `pick_next(parked=)` skips a parked cluster for build and for research, and never names it OUTSIDE. When it hands nothing, the why names each park with its release.
+- `propose_batch` leaves a parked cluster out of a batch, with its words.
+- `read_world` reads parks from the same board and register as everything else.
+- `tools/assignments.py release --waits-on` can be given more than once. A plain release now prints the hint.
+
+**What it does that the check does not require:**
+- the park lifts itself on the record, so nobody has to remember to un-park;
+- free-text waits are refused at the writer;
+- a typed hand is still admitted and ends the park, so a park is not a pooling and R-CL911-1 is not re-opened.
+
+**Research, graded.**
+- Lampson and Redell 1980 (A): a notify is a hint and the waiter re-checks. A broadcast wake is always correct. Each of their waits carries a timeout, and a naked notify can be lost.
+- POSIX (consensus standard): re-check in a loop.
+- Magennis and Leopold (B; they sell agile-forecasting and kanban consulting and books): blocked work stays visible with its reason.
+- The timeout is declined here. It would be a new number in a decision path, and it re-creates the bounced window this row removes. Visibility answers the risk instead.
+
+**The gate**, `scripts/mc_cl1035_parked_release.py`. Seeds 1035 and 20261202 (200 worlds each) and fresh seed 804155158 (200 worlds). One 5-world smoke run on seed 7 was unscored.
+- GREEN on both runs.
+- P: 0 bounces, 0 clusters starved after a recorded wake, 0 wanted re-hands refused, 0 parks left unnamed.
+- S (today) bounces 4,436 times on the fixed seeds.
+- H3 refuses 17,202 wanted re-hands.
+- H2 still bounces 4,145 times on act or peer waits.
+- P builds 2,269 clusters against S's 1,158.
+- Stated limit: P holds 1,195 cluster-steps parked after a wake nobody recorded. That is the lost-wakeup case, carried as LEFTOVERS.
+
+**Proof.**
+- `tests/test_cl1035_parked_release.py`: 21 collected. 20 were RED on f66f5caa; 21 passed after the build.
+- Focused set, the dispatcher and board files (cl658, cl667, cl751/822, cl911/897, cl952, cl1001, cl756, cl926, f91, cl682, cl1002, cl701, cl847, f247 and this one): 447 collected, 447 passed.
+
+RULINGS: none. CL-1035 is needs_ruling no, and nothing here is raised.
+
+FILES. `adaptive_apex/governance/assignments.py`, `adaptive_apex/governance/dispatcher.py`, `tools/assignments.py`, `tests/test_cl1035_parked_release.py`, `scripts/mc_cl1035_parked_release.py`, `research/R-CL1035-parked-release.md`, `research/measure_cl1035_rehands.py`, `artifacts/mc_cl1035_parked_release/` (run1_fixed_seeds.json, run2_fresh_seed.json), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: LIMIT CL-1035 (a wake nobody records leaves a park standing until a typed hand or any board event, named in every empty pick, no timed wake by design)
