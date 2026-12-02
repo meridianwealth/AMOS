@@ -266,3 +266,59 @@ state reads GREEN if it is green. A red state reads GREEN with probability fg (a
   - a flake read as a fix (fg; S3);
   - a culprit reused across a later green (W2, W2R; S1, S2);
   - an unobserved re-turn (q = 0; the stated limit).
+
+## 5. Step 4c — results, against the pre-registration at 22832726
+
+**Every run counted.** One smoke run (10 worlds, seed 1, unscored) before bdbcf511. Then:
+- Run 1, seeds 1015 and 10151 (`artifacts/mc_rcl1015_1_record_check/run1_fixed_seeds.json`).
+- Run 2, fresh seed 20261202 (`run2_fresh_seed_20261202.json`).
+
+**Verdict: RED** on every seed. Nothing in the gate or the criteria was changed after seeing it.
+
+| | seed 1015 | seed 10151 | seed 20261202 |
+|---|---|---|---|
+| D1 the plant | PASS | PASS | PASS |
+| D2 R fixes where the record sees | FAIL | FAIL | FAIL |
+| D3 R never worse than bisection on W1 | FAIL | FAIL | PASS |
+| D4 identity with T, CL-878's saving kept | PASS | PASS | PASS |
+
+**Readings, seed 1015, flake 0, fg 0** (wrong turn rate):
+
+| n, q | W2: T / S / R | W2R: T / S / R | W1 CORRECT probes: R / B |
+|---|---|---|---|
+| 200, 0.016 | 1.0 / 0.56 / 0.82 | 1.0 / 0.42 / 0.67 | 6.0 / 11.7 |
+| 600, 0.016 | 1.0 / 0.57 / 0.71 | 1.0 / 0.44 / 0.51 | 6.0 / 13.3 |
+| 1200, 0.016 | 1.0 / 0.54 / 0.62 | 1.0 / 0.41 / 0.45 | 6.0 / 14.3 |
+| 1200, 0.05 | 1.0 / 0.57 / 0.59 | 1.0 / 0.43 / 0.44 | 6.0 / 14.3 |
+
+### What the results say
+
+- **D2 FAILS: R does not reach S.**
+  - It cuts the wrong-blame rate on re-turns from today's 1.0 to between 0.44 and 0.82.
+  - It reaches S only where the record is busy and the window long (n = 1200, q = 0.05).
+  - On short windows the record misses short green spells, and R keeps the stale hint.
+  - D2b's bar (at most half of T on W2R at q = 0.016) fails at n = 200 and 600 and passes at 1200.
+- **D3's failures are not R's.** They fall only in q = 0 cells, where R equals T by D4's identity (seed 1015: n = 1200, flake 0.10, W1 WRONG). They are TODAY's hint naming a wrong commit slightly more often than bisection under flake on a wrong hint. That is a CL-878 finding, recorded here, outside this row.
+- **D4 PASSES:** R is T exactly when the record is silent, and costs 6 to 9 probes on a correct hint against bisection's 11.7 to 14.3. CL-878's saving survives.
+- **Scenario coverage:**
+  - The unobserved re-turn (q = 0) is the stated limit: there R = T.
+  - The flake read as a fix (fg = 0.02) costs probes (up to 9.1 against 6.0 on a correct hint) and moves no wrong rate up.
+
+### The recommendation, as the results leave it
+
+The pre-registered test of R FAILED, so R is **not** offered as a fix that reaches S. What the results support is a
+choice between two honest options. Neither dominates:
+
+- **R** strictly improves on today in every cell; it never names a wrong commit more often than T or B. It keeps
+  CL-878's saving and its pinned checks, but leaves about half the re-turn blame in place on short or quiet windows.
+- **S** reaches the correctness ceiling of bisection on every window, but gives back CL-878's saving (140 against
+  about 80 probes on the record) and turns red CL-878's pinned checks.
+
+**Recommended: R, built PROVISIONAL now** (it breaks nothing, and the live act is only the close's labels), **with the
+choice of S raised to Hussain as R-CL1015-1.** The cost of a probe against a wrong blame is his trade.
+
+**Agreement:** all three legs agree that today's hint is wrong on a red-green-red history: the code probes nothing
+after it, the sources define a culprit inside one green range, and the store (test_durations) shows F122's 11 green
+days. They DISAGREE on the remedy. The sources (S4) support a record check; the gate shows that our record is too
+sparse for it to match a probe-based search (D2 FAILS). Resolved toward the measurement: the record check is adopted
+only as the cheap improvement, and the probe-based remedy stays a ruling.

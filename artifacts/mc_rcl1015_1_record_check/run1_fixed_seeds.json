@@ -1,0 +1,8152 @@
+{
+ "r24": {
+  "red": [
+   "D1: TODAY's hint (T) on a re-turn world at flake 0 names the old turn in every world."
+  ],
+  "green": [
+   "D2-D4: R fixes the re-turn where the record sees a green, is never worse than bisection on single-turn worlds, and equals T exactly where the record is silent; D5 the shipped find_turn equals R."
+  ],
+  "same_path": "One world per draw (turns, per-probe flake draws and the record's readings fixed by the seed); B, T and S are the earlier gate's arms; SHIP is the shipped red_cause.find_turn.",
+  "seeds": {
+   "fixed": [
+    1015,
+    10151
+   ],
+   "fresh": "the run day as YYYYMMDD, passed with --seed, run once after the fixed seeds"
+  }
+ },
+ "runs": [
+  {
+   "seed": 1015,
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": true,
+    "D5": true
+   },
+   "why": [
+    "D2b n=200 flake=0.0 q=0.016 fg=0.0",
+    "D2b n=200 flake=0.0 q=0.016 fg=0.02",
+    "D2a n=200 flake=0.0 q=0.05 fg=0.0 W2",
+    "D2a n=200 flake=0.0 q=0.05 fg=0.0 W2R",
+    "D2a n=200 flake=0.0 q=0.05 fg=0.02 W2",
+    "D2a n=200 flake=0.0 q=0.05 fg=0.02 W2R",
+    "D2a n=200 flake=0.1 q=0.05 fg=0.0 W2",
+    "D2a n=200 flake=0.1 q=0.05 fg=0.0 W2R",
+    "D2a n=200 flake=0.1 q=0.05 fg=0.02 W2",
+    "D2a n=200 flake=0.1 q=0.05 fg=0.02 W2R",
+    "D2b n=600 flake=0.0 q=0.016 fg=0.0",
+    "D2b n=600 flake=0.0 q=0.016 fg=0.02",
+    "D2a n=600 flake=0.0 q=0.05 fg=0.0 W2",
+    "D2a n=600 flake=0.0 q=0.05 fg=0.02 W2",
+    "D2a n=600 flake=0.1 q=0.05 fg=0.0 W2",
+    "D2a n=600 flake=0.1 q=0.05 fg=0.0 W2R",
+    "D2a n=600 flake=0.1 q=0.05 fg=0.02 W2",
+    "D3 n=1200 flake=0.1 q=0.0 fg=0.0 W1_WRONG",
+    "D2a n=1200 flake=0.1 q=0.05 fg=0.0 W2",
+    "D2a n=1200 flake=0.1 q=0.05 fg=0.02 W2"
+   ],
+   "table": {
+    "n=200 flake=0.0 q=0.0 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 10.71
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.71
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.35
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.95
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.721,
+       "se": 0.01,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5575,
+       "se": 0.0111,
+       "mean_probes": 11.1
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6655,
+       "se": 0.0106,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4375,
+       "se": 0.0111,
+       "mean_probes": 11.46
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     }
+    },
+    "n=200 flake=0.0 q=0.0 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.74
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 10.77
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.24
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.32
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.24
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.2
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.9
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.2
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.711,
+       "se": 0.0101,
+       "mean_probes": 11.74
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5605,
+       "se": 0.0111,
+       "mean_probes": 11.09
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.65,
+       "se": 0.0107,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4155,
+       "se": 0.011,
+       "mean_probes": 11.45
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     }
+    },
+    "n=200 flake=0.0 q=0.016 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.71
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 10.79
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.71
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.36
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.76
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.2
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.91
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.2
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7365,
+       "se": 0.0099,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5645,
+       "se": 0.0111,
+       "mean_probes": 11.03
+      },
+      "R": {
+       "wrong": 0.819,
+       "se": 0.0086,
+       "mean_probes": 7.49
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.648,
+       "se": 0.0107,
+       "mean_probes": 11.74
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.42,
+       "se": 0.011,
+       "mean_probes": 11.47
+      },
+      "R": {
+       "wrong": 0.6695,
+       "se": 0.0105,
+       "mean_probes": 8.66
+      }
+     }
+    },
+    "n=200 flake=0.0 q=0.016 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.71
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 10.76
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.17
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.71
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.2
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.36
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.77
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.7
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.17
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.93
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.13
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7395,
+       "se": 0.0098,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5635,
+       "se": 0.0111,
+       "mean_probes": 11.08
+      },
+      "R": {
+       "wrong": 0.8085,
+       "se": 0.0088,
+       "mean_probes": 7.66
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.66,
+       "se": 0.0106,
+       "mean_probes": 11.74
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.425,
+       "se": 0.0111,
+       "mean_probes": 11.43
+      },
+      "R": {
+       "wrong": 0.658,
+       "se": 0.0106,
+       "mean_probes": 8.73
+      }
+     }
+    },
+    "n=200 flake=0.0 q=0.05 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.71
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 10.8
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.71
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.35
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.52
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.71
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.16
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.86
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.16
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7365,
+       "se": 0.0099,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5575,
+       "se": 0.0111,
+       "mean_probes": 11.06
+      },
+      "R": {
+       "wrong": 0.678,
+       "se": 0.0104,
+       "mean_probes": 9.01
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.647,
+       "se": 0.0107,
+       "mean_probes": 11.75
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.436,
+       "se": 0.0111,
+       "mean_probes": 11.47
+      },
+      "R": {
+       "wrong": 0.5045,
+       "se": 0.0112,
+       "mean_probes": 10.3
+      }
+     }
+    },
+    "n=200 flake=0.0 q=0.05 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.71
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 10.76
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.46
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.71
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.2
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.35
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.5
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.88
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.12
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.725,
+       "se": 0.01,
+       "mean_probes": 11.75
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5545,
+       "se": 0.0111,
+       "mean_probes": 11.03
+      },
+      "R": {
+       "wrong": 0.6715,
+       "se": 0.0105,
+       "mean_probes": 9.06
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.642,
+       "se": 0.0107,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4335,
+       "se": 0.0111,
+       "mean_probes": 11.46
+      },
+      "R": {
+       "wrong": 0.507,
+       "se": 0.0112,
+       "mean_probes": 10.27
+      }
+     }
+    },
+    "n=200 flake=0.1 q=0.0 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0415,
+       "se": 0.0045,
+       "mean_probes": 9.38
+      },
+      "T": {
+       "wrong": 0.0145,
+       "se": 0.0027,
+       "mean_probes": 7.15
+      },
+      "S": {
+       "wrong": 0.0275,
+       "se": 0.0037,
+       "mean_probes": 8.77
+      },
+      "R": {
+       "wrong": 0.0145,
+       "se": 0.0027,
+       "mean_probes": 7.15
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.041,
+       "se": 0.0044,
+       "mean_probes": 9.48
+      },
+      "T": {
+       "wrong": 0.053,
+       "se": 0.005,
+       "mean_probes": 10.77
+      },
+      "S": {
+       "wrong": 0.042,
+       "se": 0.0045,
+       "mean_probes": 9.92
+      },
+      "R": {
+       "wrong": 0.053,
+       "se": 0.005,
+       "mean_probes": 10.77
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.035,
+       "se": 0.0041,
+       "mean_probes": 9.59
+      },
+      "T": {
+       "wrong": 0.044,
+       "se": 0.0046,
+       "mean_probes": 10.89
+      },
+      "S": {
+       "wrong": 0.034,
+       "se": 0.0041,
+       "mean_probes": 9.71
+      },
+      "R": {
+       "wrong": 0.044,
+       "se": 0.0046,
+       "mean_probes": 10.89
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.271,
+       "se": 0.0099,
+       "mean_probes": 9.55
+      },
+      "T": {
+       "wrong": 0.6085,
+       "se": 0.0109,
+       "mean_probes": 7.4
+      },
+      "S": {
+       "wrong": 0.259,
+       "se": 0.0098,
+       "mean_probes": 9.15
+      },
+      "R": {
+       "wrong": 0.6085,
+       "se": 0.0109,
+       "mean_probes": 7.4
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.225,
+       "se": 0.0093,
+       "mean_probes": 9.59
+      },
+      "T": {
+       "wrong": 0.5945,
+       "se": 0.011,
+       "mean_probes": 7.49
+      },
+      "S": {
+       "wrong": 0.1915,
+       "se": 0.0088,
+       "mean_probes": 9.47
+      },
+      "R": {
+       "wrong": 0.5945,
+       "se": 0.011,
+       "mean_probes": 7.49
+      }
+     }
+    },
+    "n=200 flake=0.1 q=0.0 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 9.42
+      },
+      "T": {
+       "wrong": 0.0135,
+       "se": 0.0026,
+       "mean_probes": 7.18
+      },
+      "S": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 8.82
+      },
+      "R": {
+       "wrong": 0.0135,
+       "se": 0.0026,
+       "mean_probes": 7.18
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.049,
+       "se": 0.0048,
+       "mean_probes": 9.47
+      },
+      "T": {
+       "wrong": 0.048,
+       "se": 0.0048,
+       "mean_probes": 10.72
+      },
+      "S": {
+       "wrong": 0.0465,
+       "se": 0.0047,
+       "mean_probes": 9.88
+      },
+      "R": {
+       "wrong": 0.048,
+       "se": 0.0048,
+       "mean_probes": 10.72
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0395,
+       "se": 0.0044,
+       "mean_probes": 9.42
+      },
+      "T": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 10.68
+      },
+      "S": {
+       "wrong": 0.0345,
+       "se": 0.0041,
+       "mean_probes": 9.47
+      },
+      "R": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 10.68
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2555,
+       "se": 0.0098,
+       "mean_probes": 9.53
+      },
+      "T": {
+       "wrong": 0.612,
+       "se": 0.0109,
+       "mean_probes": 7.42
+      },
+      "S": {
+       "wrong": 0.248,
+       "se": 0.0097,
+       "mean_probes": 9.12
+      },
+      "R": {
+       "wrong": 0.612,
+       "se": 0.0109,
+       "mean_probes": 7.42
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.236,
+       "se": 0.0095,
+       "mean_probes": 9.63
+      },
+      "T": {
+       "wrong": 0.6295,
+       "se": 0.0108,
+       "mean_probes": 7.25
+      },
+      "S": {
+       "wrong": 0.1985,
+       "se": 0.0089,
+       "mean_probes": 9.5
+      },
+      "R": {
+       "wrong": 0.6295,
+       "se": 0.0108,
+       "mean_probes": 7.25
+      }
+     }
+    },
+    "n=200 flake=0.1 q=0.016 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0415,
+       "se": 0.0045,
+       "mean_probes": 9.48
+      },
+      "T": {
+       "wrong": 0.0135,
+       "se": 0.0026,
+       "mean_probes": 7.37
+      },
+      "S": {
+       "wrong": 0.033,
+       "se": 0.004,
+       "mean_probes": 8.88
+      },
+      "R": {
+       "wrong": 0.0135,
+       "se": 0.0026,
+       "mean_probes": 7.37
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.047,
+       "se": 0.0047,
+       "mean_probes": 9.24
+      },
+      "T": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 10.45
+      },
+      "S": {
+       "wrong": 0.041,
+       "se": 0.0044,
+       "mean_probes": 9.64
+      },
+      "R": {
+       "wrong": 0.043,
+       "se": 0.0045,
+       "mean_probes": 10.14
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 9.43
+      },
+      "T": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 10.65
+      },
+      "S": {
+       "wrong": 0.043,
+       "se": 0.0045,
+       "mean_probes": 9.49
+      },
+      "R": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 10.65
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2515,
+       "se": 0.0097,
+       "mean_probes": 9.36
+      },
+      "T": {
+       "wrong": 0.5965,
+       "se": 0.011,
+       "mean_probes": 7.25
+      },
+      "S": {
+       "wrong": 0.2345,
+       "se": 0.0095,
+       "mean_probes": 8.98
+      },
+      "R": {
+       "wrong": 0.4825,
+       "se": 0.0112,
+       "mean_probes": 7.88
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.248,
+       "se": 0.0097,
+       "mean_probes": 9.45
+      },
+      "T": {
+       "wrong": 0.605,
+       "se": 0.0109,
+       "mean_probes": 7.24
+      },
+      "S": {
+       "wrong": 0.206,
+       "se": 0.009,
+       "mean_probes": 9.32
+      },
+      "R": {
+       "wrong": 0.403,
+       "se": 0.011,
+       "mean_probes": 8.29
+      }
+     }
+    },
+    "n=200 flake=0.1 q=0.016 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 9.62
+      },
+      "T": {
+       "wrong": 0.0125,
+       "se": 0.0025,
+       "mean_probes": 7.42
+      },
+      "S": {
+       "wrong": 0.03,
+       "se": 0.0038,
+       "mean_probes": 9.03
+      },
+      "R": {
+       "wrong": 0.013,
+       "se": 0.0025,
+       "mean_probes": 7.51
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.037,
+       "se": 0.0042,
+       "mean_probes": 9.37
+      },
+      "T": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 10.63
+      },
+      "S": {
+       "wrong": 0.0415,
+       "se": 0.0045,
+       "mean_probes": 9.8
+      },
+      "R": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 10.27
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.043,
+       "se": 0.0045,
+       "mean_probes": 9.54
+      },
+      "T": {
+       "wrong": 0.052,
+       "se": 0.005,
+       "mean_probes": 10.76
+      },
+      "S": {
+       "wrong": 0.0405,
+       "se": 0.0044,
+       "mean_probes": 9.62
+      },
+      "R": {
+       "wrong": 0.0505,
+       "se": 0.0049,
+       "mean_probes": 10.73
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.256,
+       "se": 0.0098,
+       "mean_probes": 9.54
+      },
+      "T": {
+       "wrong": 0.616,
+       "se": 0.0109,
+       "mean_probes": 7.44
+      },
+      "S": {
+       "wrong": 0.2545,
+       "se": 0.0097,
+       "mean_probes": 9.12
+      },
+      "R": {
+       "wrong": 0.497,
+       "se": 0.0112,
+       "mean_probes": 8.07
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.244,
+       "se": 0.0096,
+       "mean_probes": 9.64
+      },
+      "T": {
+       "wrong": 0.62,
+       "se": 0.0109,
+       "mean_probes": 7.39
+      },
+      "S": {
+       "wrong": 0.202,
+       "se": 0.009,
+       "mean_probes": 9.49
+      },
+      "R": {
+       "wrong": 0.396,
+       "se": 0.0109,
+       "mean_probes": 8.55
+      }
+     }
+    },
+    "n=200 flake=0.1 q=0.05 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.044,
+       "se": 0.0046,
+       "mean_probes": 9.46
+      },
+      "T": {
+       "wrong": 0.015,
+       "se": 0.0027,
+       "mean_probes": 7.03
+      },
+      "S": {
+       "wrong": 0.0385,
+       "se": 0.0043,
+       "mean_probes": 8.82
+      },
+      "R": {
+       "wrong": 0.015,
+       "se": 0.0027,
+       "mean_probes": 7.03
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0375,
+       "se": 0.0042,
+       "mean_probes": 9.43
+      },
+      "T": {
+       "wrong": 0.0435,
+       "se": 0.0046,
+       "mean_probes": 10.69
+      },
+      "S": {
+       "wrong": 0.042,
+       "se": 0.0045,
+       "mean_probes": 9.89
+      },
+      "R": {
+       "wrong": 0.0435,
+       "se": 0.0046,
+       "mean_probes": 10.19
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 9.31
+      },
+      "T": {
+       "wrong": 0.0435,
+       "se": 0.0046,
+       "mean_probes": 10.61
+      },
+      "S": {
+       "wrong": 0.044,
+       "se": 0.0046,
+       "mean_probes": 9.43
+      },
+      "R": {
+       "wrong": 0.0435,
+       "se": 0.0046,
+       "mean_probes": 10.61
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2515,
+       "se": 0.0097,
+       "mean_probes": 9.39
+      },
+      "T": {
+       "wrong": 0.597,
+       "se": 0.011,
+       "mean_probes": 7.35
+      },
+      "S": {
+       "wrong": 0.232,
+       "se": 0.0094,
+       "mean_probes": 9.02
+      },
+      "R": {
+       "wrong": 0.385,
+       "se": 0.0109,
+       "mean_probes": 8.44
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.2495,
+       "se": 0.0097,
+       "mean_probes": 9.71
+      },
+      "T": {
+       "wrong": 0.627,
+       "se": 0.0108,
+       "mean_probes": 7.49
+      },
+      "S": {
+       "wrong": 0.2055,
+       "se": 0.009,
+       "mean_probes": 9.57
+      },
+      "R": {
+       "wrong": 0.2955,
+       "se": 0.0102,
+       "mean_probes": 9.15
+      }
+     }
+    },
+    "n=200 flake=0.1 q=0.05 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.044,
+       "se": 0.0046,
+       "mean_probes": 9.53
+      },
+      "T": {
+       "wrong": 0.015,
+       "se": 0.0027,
+       "mean_probes": 7.33
+      },
+      "S": {
+       "wrong": 0.038,
+       "se": 0.0043,
+       "mean_probes": 8.97
+      },
+      "R": {
+       "wrong": 0.0175,
+       "se": 0.0029,
+       "mean_probes": 7.51
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0395,
+       "se": 0.0044,
+       "mean_probes": 9.45
+      },
+      "T": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 10.69
+      },
+      "S": {
+       "wrong": 0.048,
+       "se": 0.0048,
+       "mean_probes": 9.86
+      },
+      "R": {
+       "wrong": 0.0465,
+       "se": 0.0047,
+       "mean_probes": 10.12
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0385,
+       "se": 0.0043,
+       "mean_probes": 9.45
+      },
+      "T": {
+       "wrong": 0.041,
+       "se": 0.0044,
+       "mean_probes": 10.7
+      },
+      "S": {
+       "wrong": 0.043,
+       "se": 0.0045,
+       "mean_probes": 9.57
+      },
+      "R": {
+       "wrong": 0.043,
+       "se": 0.0045,
+       "mean_probes": 10.61
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.255,
+       "se": 0.0097,
+       "mean_probes": 9.51
+      },
+      "T": {
+       "wrong": 0.622,
+       "se": 0.0108,
+       "mean_probes": 7.28
+      },
+      "S": {
+       "wrong": 0.237,
+       "se": 0.0095,
+       "mean_probes": 9.09
+      },
+      "R": {
+       "wrong": 0.377,
+       "se": 0.0108,
+       "mean_probes": 8.51
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.2375,
+       "se": 0.0095,
+       "mean_probes": 9.63
+      },
+      "T": {
+       "wrong": 0.628,
+       "se": 0.0108,
+       "mean_probes": 7.31
+      },
+      "S": {
+       "wrong": 0.1985,
+       "se": 0.0089,
+       "mean_probes": 9.47
+      },
+      "R": {
+       "wrong": 0.298,
+       "se": 0.0102,
+       "mean_probes": 9.04
+      }
+     }
+    },
+    "n=600 flake=0.0 q=0.0 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.29
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.8
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.94
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.8
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.76
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.53
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.76
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.729,
+       "se": 0.0099,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5555,
+       "se": 0.0111,
+       "mean_probes": 12.57
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.655,
+       "se": 0.0106,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4365,
+       "se": 0.0111,
+       "mean_probes": 12.99
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     }
+    },
+    "n=600 flake=0.0 q=0.0 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.32
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.28
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.77
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.93
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.77
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.81
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.48
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.81
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7235,
+       "se": 0.01,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.551,
+       "se": 0.0111,
+       "mean_probes": 12.57
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6455,
+       "se": 0.0107,
+       "mean_probes": 13.32
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4325,
+       "se": 0.0111,
+       "mean_probes": 12.97
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     }
+    },
+    "n=600 flake=0.0 q=0.016 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.24
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.8
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.94
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.14
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.79
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.47
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.79
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7365,
+       "se": 0.0099,
+       "mean_probes": 13.3
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.57,
+       "se": 0.0111,
+       "mean_probes": 12.59
+      },
+      "R": {
+       "wrong": 0.706,
+       "se": 0.0102,
+       "mean_probes": 9.45
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6505,
+       "se": 0.0107,
+       "mean_probes": 13.32
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.435,
+       "se": 0.0111,
+       "mean_probes": 13.0
+      },
+      "R": {
+       "wrong": 0.5145,
+       "se": 0.0112,
+       "mean_probes": 11.34
+      }
+     }
+    },
+    "n=600 flake=0.0 q=0.016 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.32
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.7
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.82
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.9
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.1
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.28
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.78
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.48
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.68
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7245,
+       "se": 0.01,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.558,
+       "se": 0.0111,
+       "mean_probes": 12.54
+      },
+      "R": {
+       "wrong": 0.698,
+       "se": 0.0103,
+       "mean_probes": 9.8
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.637,
+       "se": 0.0108,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.436,
+       "se": 0.0111,
+       "mean_probes": 13.04
+      },
+      "R": {
+       "wrong": 0.516,
+       "se": 0.0112,
+       "mean_probes": 11.38
+      }
+     }
+    },
+    "n=600 flake=0.0 q=0.05 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.28
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.3
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.78
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.94
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.01
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.28
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.78
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.5
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.78
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7315,
+       "se": 0.0099,
+       "mean_probes": 13.3
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.564,
+       "se": 0.0111,
+       "mean_probes": 12.56
+      },
+      "R": {
+       "wrong": 0.6175,
+       "se": 0.0109,
+       "mean_probes": 11.08
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.634,
+       "se": 0.0108,
+       "mean_probes": 13.32
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4195,
+       "se": 0.011,
+       "mean_probes": 13.03
+      },
+      "R": {
+       "wrong": 0.444,
+       "se": 0.0111,
+       "mean_probes": 12.44
+      }
+     }
+    },
+    "n=600 flake=0.0 q=0.05 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.34
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 7.69
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.78
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.94
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.97
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.79
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.54
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.56
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7275,
+       "se": 0.01,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.562,
+       "se": 0.0111,
+       "mean_probes": 12.65
+      },
+      "R": {
+       "wrong": 0.6055,
+       "se": 0.0109,
+       "mean_probes": 11.39
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6165,
+       "se": 0.0109,
+       "mean_probes": 13.33
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4075,
+       "se": 0.011,
+       "mean_probes": 12.99
+      },
+      "R": {
+       "wrong": 0.4255,
+       "se": 0.0111,
+       "mean_probes": 12.51
+      }
+     }
+    },
+    "n=600 flake=0.1 q=0.0 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.047,
+       "se": 0.0047,
+       "mean_probes": 10.92
+      },
+      "T": {
+       "wrong": 0.015,
+       "se": 0.0027,
+       "mean_probes": 7.8
+      },
+      "S": {
+       "wrong": 0.0445,
+       "se": 0.0046,
+       "mean_probes": 10.19
+      },
+      "R": {
+       "wrong": 0.015,
+       "se": 0.0027,
+       "mean_probes": 7.8
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0475,
+       "se": 0.0048,
+       "mean_probes": 10.75
+      },
+      "T": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 11.99
+      },
+      "S": {
+       "wrong": 0.0405,
+       "se": 0.0044,
+       "mean_probes": 11.14
+      },
+      "R": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 11.99
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 10.45
+      },
+      "T": {
+       "wrong": 0.0445,
+       "se": 0.0046,
+       "mean_probes": 11.62
+      },
+      "S": {
+       "wrong": 0.039,
+       "se": 0.0043,
+       "mean_probes": 10.43
+      },
+      "R": {
+       "wrong": 0.0445,
+       "se": 0.0046,
+       "mean_probes": 11.62
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2345,
+       "se": 0.0095,
+       "mean_probes": 10.99
+      },
+      "T": {
+       "wrong": 0.6095,
+       "se": 0.0109,
+       "mean_probes": 7.83
+      },
+      "S": {
+       "wrong": 0.233,
+       "se": 0.0095,
+       "mean_probes": 10.42
+      },
+      "R": {
+       "wrong": 0.6095,
+       "se": 0.0109,
+       "mean_probes": 7.83
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.2095,
+       "se": 0.0091,
+       "mean_probes": 10.96
+      },
+      "T": {
+       "wrong": 0.618,
+       "se": 0.0109,
+       "mean_probes": 7.77
+      },
+      "S": {
+       "wrong": 0.173,
+       "se": 0.0085,
+       "mean_probes": 10.72
+      },
+      "R": {
+       "wrong": 0.618,
+       "se": 0.0109,
+       "mean_probes": 7.77
+      }
+     }
+    },
+    "n=600 flake=0.1 q=0.0 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.044,
+       "se": 0.0046,
+       "mean_probes": 10.68
+      },
+      "T": {
+       "wrong": 0.0175,
+       "se": 0.0029,
+       "mean_probes": 7.76
+      },
+      "S": {
+       "wrong": 0.0405,
+       "se": 0.0044,
+       "mean_probes": 9.98
+      },
+      "R": {
+       "wrong": 0.0175,
+       "se": 0.0029,
+       "mean_probes": 7.76
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.043,
+       "se": 0.0045,
+       "mean_probes": 10.76
+      },
+      "T": {
+       "wrong": 0.056,
+       "se": 0.0051,
+       "mean_probes": 11.98
+      },
+      "S": {
+       "wrong": 0.0445,
+       "se": 0.0046,
+       "mean_probes": 11.13
+      },
+      "R": {
+       "wrong": 0.056,
+       "se": 0.0051,
+       "mean_probes": 11.98
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0385,
+       "se": 0.0043,
+       "mean_probes": 10.81
+      },
+      "T": {
+       "wrong": 0.0515,
+       "se": 0.0049,
+       "mean_probes": 12.05
+      },
+      "S": {
+       "wrong": 0.042,
+       "se": 0.0045,
+       "mean_probes": 10.83
+      },
+      "R": {
+       "wrong": 0.0515,
+       "se": 0.0049,
+       "mean_probes": 12.05
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.245,
+       "se": 0.0096,
+       "mean_probes": 10.9
+      },
+      "T": {
+       "wrong": 0.633,
+       "se": 0.0108,
+       "mean_probes": 7.57
+      },
+      "S": {
+       "wrong": 0.234,
+       "se": 0.0095,
+       "mean_probes": 10.32
+      },
+      "R": {
+       "wrong": 0.633,
+       "se": 0.0108,
+       "mean_probes": 7.57
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.2235,
+       "se": 0.0093,
+       "mean_probes": 10.89
+      },
+      "T": {
+       "wrong": 0.606,
+       "se": 0.0109,
+       "mean_probes": 7.77
+      },
+      "S": {
+       "wrong": 0.197,
+       "se": 0.0089,
+       "mean_probes": 10.66
+      },
+      "R": {
+       "wrong": 0.606,
+       "se": 0.0109,
+       "mean_probes": 7.77
+      }
+     }
+    },
+    "n=600 flake=0.1 q=0.016 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 10.94
+      },
+      "T": {
+       "wrong": 0.014,
+       "se": 0.0026,
+       "mean_probes": 7.78
+      },
+      "S": {
+       "wrong": 0.0395,
+       "se": 0.0044,
+       "mean_probes": 10.24
+      },
+      "R": {
+       "wrong": 0.014,
+       "se": 0.0026,
+       "mean_probes": 7.78
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 10.7
+      },
+      "T": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 11.86
+      },
+      "S": {
+       "wrong": 0.04,
+       "se": 0.0044,
+       "mean_probes": 11.06
+      },
+      "R": {
+       "wrong": 0.0435,
+       "se": 0.0046,
+       "mean_probes": 11.38
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.043,
+       "se": 0.0045,
+       "mean_probes": 10.81
+      },
+      "T": {
+       "wrong": 0.0475,
+       "se": 0.0048,
+       "mean_probes": 12.06
+      },
+      "S": {
+       "wrong": 0.0405,
+       "se": 0.0044,
+       "mean_probes": 10.85
+      },
+      "R": {
+       "wrong": 0.0475,
+       "se": 0.0048,
+       "mean_probes": 12.06
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.22,
+       "se": 0.0093,
+       "mean_probes": 10.78
+      },
+      "T": {
+       "wrong": 0.617,
+       "se": 0.0109,
+       "mean_probes": 7.66
+      },
+      "S": {
+       "wrong": 0.2095,
+       "se": 0.0091,
+       "mean_probes": 10.23
+      },
+      "R": {
+       "wrong": 0.38,
+       "se": 0.0109,
+       "mean_probes": 9.22
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.182,
+       "se": 0.0086,
+       "mean_probes": 10.76
+      },
+      "T": {
+       "wrong": 0.608,
+       "se": 0.0109,
+       "mean_probes": 7.8
+      },
+      "S": {
+       "wrong": 0.173,
+       "se": 0.0085,
+       "mean_probes": 10.53
+      },
+      "R": {
+       "wrong": 0.278,
+       "se": 0.01,
+       "mean_probes": 9.92
+      }
+     }
+    },
+    "n=600 flake=0.1 q=0.016 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.046,
+       "se": 0.0047,
+       "mean_probes": 11.06
+      },
+      "T": {
+       "wrong": 0.0155,
+       "se": 0.0028,
+       "mean_probes": 7.96
+      },
+      "S": {
+       "wrong": 0.031,
+       "se": 0.0039,
+       "mean_probes": 10.28
+      },
+      "R": {
+       "wrong": 0.0165,
+       "se": 0.0028,
+       "mean_probes": 8.27
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0515,
+       "se": 0.0049,
+       "mean_probes": 10.8
+      },
+      "T": {
+       "wrong": 0.0535,
+       "se": 0.005,
+       "mean_probes": 12.07
+      },
+      "S": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 11.18
+      },
+      "R": {
+       "wrong": 0.05,
+       "se": 0.0049,
+       "mean_probes": 11.5
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.041,
+       "se": 0.0044,
+       "mean_probes": 10.81
+      },
+      "T": {
+       "wrong": 0.05,
+       "se": 0.0049,
+       "mean_probes": 12.02
+      },
+      "S": {
+       "wrong": 0.0405,
+       "se": 0.0044,
+       "mean_probes": 10.81
+      },
+      "R": {
+       "wrong": 0.0495,
+       "se": 0.0049,
+       "mean_probes": 11.94
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2305,
+       "se": 0.0094,
+       "mean_probes": 10.84
+      },
+      "T": {
+       "wrong": 0.607,
+       "se": 0.0109,
+       "mean_probes": 7.79
+      },
+      "S": {
+       "wrong": 0.244,
+       "se": 0.0096,
+       "mean_probes": 10.3
+      },
+      "R": {
+       "wrong": 0.4,
+       "se": 0.011,
+       "mean_probes": 9.35
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.209,
+       "se": 0.0091,
+       "mean_probes": 10.79
+      },
+      "T": {
+       "wrong": 0.6,
+       "se": 0.011,
+       "mean_probes": 7.71
+      },
+      "S": {
+       "wrong": 0.1765,
+       "se": 0.0085,
+       "mean_probes": 10.57
+      },
+      "R": {
+       "wrong": 0.2645,
+       "se": 0.0099,
+       "mean_probes": 10.02
+      }
+     }
+    },
+    "n=600 flake=0.1 q=0.05 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.048,
+       "se": 0.0048,
+       "mean_probes": 10.75
+      },
+      "T": {
+       "wrong": 0.018,
+       "se": 0.003,
+       "mean_probes": 7.82
+      },
+      "S": {
+       "wrong": 0.0345,
+       "se": 0.0041,
+       "mean_probes": 10.08
+      },
+      "R": {
+       "wrong": 0.018,
+       "se": 0.003,
+       "mean_probes": 7.82
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.052,
+       "se": 0.005,
+       "mean_probes": 10.86
+      },
+      "T": {
+       "wrong": 0.0515,
+       "se": 0.0049,
+       "mean_probes": 12.17
+      },
+      "S": {
+       "wrong": 0.052,
+       "se": 0.005,
+       "mean_probes": 11.24
+      },
+      "R": {
+       "wrong": 0.053,
+       "se": 0.005,
+       "mean_probes": 11.48
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0475,
+       "se": 0.0048,
+       "mean_probes": 10.91
+      },
+      "T": {
+       "wrong": 0.06,
+       "se": 0.0053,
+       "mean_probes": 12.18
+      },
+      "S": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 10.89
+      },
+      "R": {
+       "wrong": 0.06,
+       "se": 0.0053,
+       "mean_probes": 12.18
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.231,
+       "se": 0.0094,
+       "mean_probes": 10.85
+      },
+      "T": {
+       "wrong": 0.6075,
+       "se": 0.0109,
+       "mean_probes": 7.68
+      },
+      "S": {
+       "wrong": 0.214,
+       "se": 0.0092,
+       "mean_probes": 10.37
+      },
+      "R": {
+       "wrong": 0.3055,
+       "se": 0.0103,
+       "mean_probes": 9.79
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.193,
+       "se": 0.0088,
+       "mean_probes": 10.76
+      },
+      "T": {
+       "wrong": 0.579,
+       "se": 0.011,
+       "mean_probes": 7.82
+      },
+      "S": {
+       "wrong": 0.167,
+       "se": 0.0083,
+       "mean_probes": 10.62
+      },
+      "R": {
+       "wrong": 0.2065,
+       "se": 0.0091,
+       "mean_probes": 10.4
+      }
+     }
+    },
+    "n=600 flake=0.1 q=0.05 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.047,
+       "se": 0.0047,
+       "mean_probes": 10.84
+      },
+      "T": {
+       "wrong": 0.016,
+       "se": 0.0028,
+       "mean_probes": 7.81
+      },
+      "S": {
+       "wrong": 0.0415,
+       "se": 0.0045,
+       "mean_probes": 10.11
+      },
+      "R": {
+       "wrong": 0.021,
+       "se": 0.0032,
+       "mean_probes": 8.48
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0375,
+       "se": 0.0042,
+       "mean_probes": 10.79
+      },
+      "T": {
+       "wrong": 0.06,
+       "se": 0.0053,
+       "mean_probes": 12.05
+      },
+      "S": {
+       "wrong": 0.048,
+       "se": 0.0048,
+       "mean_probes": 11.19
+      },
+      "R": {
+       "wrong": 0.0465,
+       "se": 0.0047,
+       "mean_probes": 11.39
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 10.83
+      },
+      "T": {
+       "wrong": 0.049,
+       "se": 0.0048,
+       "mean_probes": 12.06
+      },
+      "S": {
+       "wrong": 0.0435,
+       "se": 0.0046,
+       "mean_probes": 10.82
+      },
+      "R": {
+       "wrong": 0.0505,
+       "se": 0.0049,
+       "mean_probes": 11.86
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.217,
+       "se": 0.0092,
+       "mean_probes": 10.77
+      },
+      "T": {
+       "wrong": 0.605,
+       "se": 0.0109,
+       "mean_probes": 7.75
+      },
+      "S": {
+       "wrong": 0.225,
+       "se": 0.0093,
+       "mean_probes": 10.29
+      },
+      "R": {
+       "wrong": 0.2915,
+       "se": 0.0102,
+       "mean_probes": 9.92
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.2095,
+       "se": 0.0091,
+       "mean_probes": 10.94
+      },
+      "T": {
+       "wrong": 0.617,
+       "se": 0.0109,
+       "mean_probes": 7.77
+      },
+      "S": {
+       "wrong": 0.1825,
+       "se": 0.0086,
+       "mean_probes": 10.71
+      },
+      "R": {
+       "wrong": 0.212,
+       "se": 0.0091,
+       "mean_probes": 10.52
+      }
+     }
+    },
+    "n=1200 flake=0.0 q=0.0 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.38
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.78
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.94
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.78
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.28
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.8
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.48
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.8
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.735,
+       "se": 0.0099,
+       "mean_probes": 14.28
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5655,
+       "se": 0.0111,
+       "mean_probes": 13.52
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6545,
+       "se": 0.0106,
+       "mean_probes": 14.32
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4375,
+       "se": 0.0111,
+       "mean_probes": 13.99
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     }
+    },
+    "n=1200 flake=0.0 q=0.0 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.78
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.92
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.78
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.78
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.55
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.78
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7365,
+       "se": 0.0099,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.561,
+       "se": 0.0111,
+       "mean_probes": 13.58
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6525,
+       "se": 0.0106,
+       "mean_probes": 14.32
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4425,
+       "se": 0.0111,
+       "mean_probes": 14.01
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     }
+    },
+    "n=1200 flake=0.0 q=0.016 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.24
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.8
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.9
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.02
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.8
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.55
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.8
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.727,
+       "se": 0.01,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5425,
+       "se": 0.0111,
+       "mean_probes": 13.57
+      },
+      "R": {
+       "wrong": 0.616,
+       "se": 0.0109,
+       "mean_probes": 11.14
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.64,
+       "se": 0.0107,
+       "mean_probes": 14.28
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4125,
+       "se": 0.011,
+       "mean_probes": 14.0
+      },
+      "R": {
+       "wrong": 0.451,
+       "se": 0.0111,
+       "mean_probes": 12.9
+      }
+     }
+    },
+    "n=1200 flake=0.0 q=0.016 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 7.45
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.28
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.75
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.92
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.0
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.79
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.49
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.65
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7465,
+       "se": 0.0097,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5695,
+       "se": 0.0111,
+       "mean_probes": 13.55
+      },
+      "R": {
+       "wrong": 0.6375,
+       "se": 0.0107,
+       "mean_probes": 11.5
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.659,
+       "se": 0.0106,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4375,
+       "se": 0.0111,
+       "mean_probes": 13.99
+      },
+      "R": {
+       "wrong": 0.465,
+       "se": 0.0112,
+       "mean_probes": 13.11
+      }
+     }
+    },
+    "n=1200 flake=0.0 q=0.05 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.28
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.81
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.93
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.98
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.79
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.52
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.79
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7255,
+       "se": 0.01,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.571,
+       "se": 0.0111,
+       "mean_probes": 13.58
+      },
+      "R": {
+       "wrong": 0.5945,
+       "se": 0.011,
+       "mean_probes": 12.49
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6455,
+       "se": 0.0107,
+       "mean_probes": 14.33
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4345,
+       "se": 0.0111,
+       "mean_probes": 14.02
+      },
+      "R": {
+       "wrong": 0.44,
+       "se": 0.0111,
+       "mean_probes": 13.66
+      }
+     }
+    },
+    "n=1200 flake=0.0 q=0.05 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 9.12
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.81
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.93
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.96
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.78
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.53
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.38
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.712,
+       "se": 0.0101,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5445,
+       "se": 0.0111,
+       "mean_probes": 13.56
+      },
+      "R": {
+       "wrong": 0.565,
+       "se": 0.0111,
+       "mean_probes": 12.81
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6415,
+       "se": 0.0107,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4325,
+       "se": 0.0111,
+       "mean_probes": 13.98
+      },
+      "R": {
+       "wrong": 0.439,
+       "se": 0.0111,
+       "mean_probes": 13.68
+      }
+     }
+    },
+    "n=1200 flake=0.1 q=0.0 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 11.39
+      },
+      "T": {
+       "wrong": 0.022,
+       "se": 0.0033,
+       "mean_probes": 7.86
+      },
+      "S": {
+       "wrong": 0.0435,
+       "se": 0.0046,
+       "mean_probes": 10.65
+      },
+      "R": {
+       "wrong": 0.022,
+       "se": 0.0033,
+       "mean_probes": 7.86
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0375,
+       "se": 0.0042,
+       "mean_probes": 11.41
+      },
+      "T": {
+       "wrong": 0.058,
+       "se": 0.0052,
+       "mean_probes": 12.7
+      },
+      "S": {
+       "wrong": 0.054,
+       "se": 0.0051,
+       "mean_probes": 11.82
+      },
+      "R": {
+       "wrong": 0.058,
+       "se": 0.0052,
+       "mean_probes": 12.7
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0375,
+       "se": 0.0042,
+       "mean_probes": 11.41
+      },
+      "T": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 12.64
+      },
+      "S": {
+       "wrong": 0.0465,
+       "se": 0.0047,
+       "mean_probes": 11.38
+      },
+      "R": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 12.64
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.23,
+       "se": 0.0094,
+       "mean_probes": 11.65
+      },
+      "T": {
+       "wrong": 0.618,
+       "se": 0.0109,
+       "mean_probes": 7.95
+      },
+      "S": {
+       "wrong": 0.227,
+       "se": 0.0094,
+       "mean_probes": 11.06
+      },
+      "R": {
+       "wrong": 0.618,
+       "se": 0.0109,
+       "mean_probes": 7.95
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.19,
+       "se": 0.0088,
+       "mean_probes": 11.74
+      },
+      "T": {
+       "wrong": 0.595,
+       "se": 0.011,
+       "mean_probes": 8.07
+      },
+      "S": {
+       "wrong": 0.164,
+       "se": 0.0083,
+       "mean_probes": 11.49
+      },
+      "R": {
+       "wrong": 0.595,
+       "se": 0.011,
+       "mean_probes": 8.07
+      }
+     }
+    },
+    "n=1200 flake=0.1 q=0.0 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 11.62
+      },
+      "T": {
+       "wrong": 0.0135,
+       "se": 0.0026,
+       "mean_probes": 7.91
+      },
+      "S": {
+       "wrong": 0.0365,
+       "se": 0.0042,
+       "mean_probes": 10.88
+      },
+      "R": {
+       "wrong": 0.0135,
+       "se": 0.0026,
+       "mean_probes": 7.91
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 11.53
+      },
+      "T": {
+       "wrong": 0.0555,
+       "se": 0.0051,
+       "mean_probes": 12.69
+      },
+      "S": {
+       "wrong": 0.0525,
+       "se": 0.005,
+       "mean_probes": 11.89
+      },
+      "R": {
+       "wrong": 0.0555,
+       "se": 0.0051,
+       "mean_probes": 12.69
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 11.69
+      },
+      "T": {
+       "wrong": 0.0545,
+       "se": 0.0051,
+       "mean_probes": 12.93
+      },
+      "S": {
+       "wrong": 0.042,
+       "se": 0.0045,
+       "mean_probes": 11.68
+      },
+      "R": {
+       "wrong": 0.0545,
+       "se": 0.0051,
+       "mean_probes": 12.93
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2115,
+       "se": 0.0091,
+       "mean_probes": 11.53
+      },
+      "T": {
+       "wrong": 0.61,
+       "se": 0.0109,
+       "mean_probes": 7.89
+      },
+      "S": {
+       "wrong": 0.215,
+       "se": 0.0092,
+       "mean_probes": 10.95
+      },
+      "R": {
+       "wrong": 0.61,
+       "se": 0.0109,
+       "mean_probes": 7.89
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.196,
+       "se": 0.0089,
+       "mean_probes": 11.88
+      },
+      "T": {
+       "wrong": 0.61,
+       "se": 0.0109,
+       "mean_probes": 8.33
+      },
+      "S": {
+       "wrong": 0.1835,
+       "se": 0.0087,
+       "mean_probes": 11.67
+      },
+      "R": {
+       "wrong": 0.61,
+       "se": 0.0109,
+       "mean_probes": 8.33
+      }
+     }
+    },
+    "n=1200 flake=0.1 q=0.016 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0555,
+       "se": 0.0051,
+       "mean_probes": 11.49
+      },
+      "T": {
+       "wrong": 0.015,
+       "se": 0.0027,
+       "mean_probes": 8.0
+      },
+      "S": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 10.82
+      },
+      "R": {
+       "wrong": 0.015,
+       "se": 0.0027,
+       "mean_probes": 8.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0515,
+       "se": 0.0049,
+       "mean_probes": 11.58
+      },
+      "T": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 12.84
+      },
+      "S": {
+       "wrong": 0.046,
+       "se": 0.0047,
+       "mean_probes": 11.95
+      },
+      "R": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 12.21
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.05,
+       "se": 0.0049,
+       "mean_probes": 11.45
+      },
+      "T": {
+       "wrong": 0.056,
+       "se": 0.0051,
+       "mean_probes": 12.67
+      },
+      "S": {
+       "wrong": 0.0495,
+       "se": 0.0049,
+       "mean_probes": 11.45
+      },
+      "R": {
+       "wrong": 0.056,
+       "se": 0.0051,
+       "mean_probes": 12.67
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2035,
+       "se": 0.009,
+       "mean_probes": 11.46
+      },
+      "T": {
+       "wrong": 0.6085,
+       "se": 0.0109,
+       "mean_probes": 7.97
+      },
+      "S": {
+       "wrong": 0.206,
+       "se": 0.009,
+       "mean_probes": 10.89
+      },
+      "R": {
+       "wrong": 0.328,
+       "se": 0.0105,
+       "mean_probes": 10.07
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.192,
+       "se": 0.0088,
+       "mean_probes": 11.83
+      },
+      "T": {
+       "wrong": 0.6075,
+       "se": 0.0109,
+       "mean_probes": 8.17
+      },
+      "S": {
+       "wrong": 0.1695,
+       "se": 0.0084,
+       "mean_probes": 11.65
+      },
+      "R": {
+       "wrong": 0.2245,
+       "se": 0.0093,
+       "mean_probes": 11.21
+      }
+     }
+    },
+    "n=1200 flake=0.1 q=0.016 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.046,
+       "se": 0.0047,
+       "mean_probes": 11.57
+      },
+      "T": {
+       "wrong": 0.021,
+       "se": 0.0032,
+       "mean_probes": 7.96
+      },
+      "S": {
+       "wrong": 0.044,
+       "se": 0.0046,
+       "mean_probes": 10.84
+      },
+      "R": {
+       "wrong": 0.027,
+       "se": 0.0036,
+       "mean_probes": 8.57
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.053,
+       "se": 0.005,
+       "mean_probes": 11.6
+      },
+      "T": {
+       "wrong": 0.0415,
+       "se": 0.0045,
+       "mean_probes": 12.8
+      },
+      "S": {
+       "wrong": 0.0405,
+       "se": 0.0044,
+       "mean_probes": 11.93
+      },
+      "R": {
+       "wrong": 0.04,
+       "se": 0.0044,
+       "mean_probes": 12.17
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 11.6
+      },
+      "T": {
+       "wrong": 0.0525,
+       "se": 0.005,
+       "mean_probes": 12.84
+      },
+      "S": {
+       "wrong": 0.0495,
+       "se": 0.0049,
+       "mean_probes": 11.65
+      },
+      "R": {
+       "wrong": 0.0505,
+       "se": 0.0049,
+       "mean_probes": 12.71
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.218,
+       "se": 0.0092,
+       "mean_probes": 11.59
+      },
+      "T": {
+       "wrong": 0.603,
+       "se": 0.0109,
+       "mean_probes": 8.05
+      },
+      "S": {
+       "wrong": 0.197,
+       "se": 0.0089,
+       "mean_probes": 11.06
+      },
+      "R": {
+       "wrong": 0.3075,
+       "se": 0.0103,
+       "mean_probes": 10.3
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.1965,
+       "se": 0.0089,
+       "mean_probes": 11.58
+      },
+      "T": {
+       "wrong": 0.5775,
+       "se": 0.011,
+       "mean_probes": 8.05
+      },
+      "S": {
+       "wrong": 0.1655,
+       "se": 0.0083,
+       "mean_probes": 11.35
+      },
+      "R": {
+       "wrong": 0.2145,
+       "se": 0.0092,
+       "mean_probes": 10.99
+      }
+     }
+    },
+    "n=1200 flake=0.1 q=0.05 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 11.66
+      },
+      "T": {
+       "wrong": 0.0145,
+       "se": 0.0027,
+       "mean_probes": 7.94
+      },
+      "S": {
+       "wrong": 0.042,
+       "se": 0.0045,
+       "mean_probes": 10.86
+      },
+      "R": {
+       "wrong": 0.0145,
+       "se": 0.0027,
+       "mean_probes": 7.94
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0515,
+       "se": 0.0049,
+       "mean_probes": 11.64
+      },
+      "T": {
+       "wrong": 0.0555,
+       "se": 0.0051,
+       "mean_probes": 12.86
+      },
+      "S": {
+       "wrong": 0.048,
+       "se": 0.0048,
+       "mean_probes": 11.99
+      },
+      "R": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 12.2
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 11.52
+      },
+      "T": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 12.76
+      },
+      "S": {
+       "wrong": 0.0445,
+       "se": 0.0046,
+       "mean_probes": 11.51
+      },
+      "R": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 12.76
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.1955,
+       "se": 0.0089,
+       "mean_probes": 11.48
+      },
+      "T": {
+       "wrong": 0.6115,
+       "se": 0.0109,
+       "mean_probes": 7.82
+      },
+      "S": {
+       "wrong": 0.1975,
+       "se": 0.0089,
+       "mean_probes": 10.89
+      },
+      "R": {
+       "wrong": 0.2625,
+       "se": 0.0098,
+       "mean_probes": 10.57
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.193,
+       "se": 0.0088,
+       "mean_probes": 11.64
+      },
+      "T": {
+       "wrong": 0.623,
+       "se": 0.0108,
+       "mean_probes": 7.74
+      },
+      "S": {
+       "wrong": 0.155,
+       "se": 0.0081,
+       "mean_probes": 11.36
+      },
+      "R": {
+       "wrong": 0.1735,
+       "se": 0.0085,
+       "mean_probes": 11.22
+      }
+     }
+    },
+    "n=1200 flake=0.1 q=0.05 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0415,
+       "se": 0.0045,
+       "mean_probes": 11.77
+      },
+      "T": {
+       "wrong": 0.017,
+       "se": 0.0029,
+       "mean_probes": 8.12
+      },
+      "S": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 11.03
+      },
+      "R": {
+       "wrong": 0.0285,
+       "se": 0.0037,
+       "mean_probes": 9.59
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.042,
+       "se": 0.0045,
+       "mean_probes": 11.52
+      },
+      "T": {
+       "wrong": 0.0565,
+       "se": 0.0052,
+       "mean_probes": 12.74
+      },
+      "S": {
+       "wrong": 0.0465,
+       "se": 0.0047,
+       "mean_probes": 11.92
+      },
+      "R": {
+       "wrong": 0.046,
+       "se": 0.0047,
+       "mean_probes": 12.05
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.047,
+       "se": 0.0047,
+       "mean_probes": 11.53
+      },
+      "T": {
+       "wrong": 0.0525,
+       "se": 0.005,
+       "mean_probes": 12.75
+      },
+      "S": {
+       "wrong": 0.043,
+       "se": 0.0045,
+       "mean_probes": 11.53
+      },
+      "R": {
+       "wrong": 0.048,
+       "se": 0.0048,
+       "mean_probes": 12.34
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.216,
+       "se": 0.0092,
+       "mean_probes": 11.61
+      },
+      "T": {
+       "wrong": 0.614,
+       "se": 0.0109,
+       "mean_probes": 7.88
+      },
+      "S": {
+       "wrong": 0.1935,
+       "se": 0.0088,
+       "mean_probes": 10.98
+      },
+      "R": {
+       "wrong": 0.233,
+       "se": 0.0095,
+       "mean_probes": 10.71
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.2075,
+       "se": 0.0091,
+       "mean_probes": 11.69
+      },
+      "T": {
+       "wrong": 0.5925,
+       "se": 0.011,
+       "mean_probes": 8.13
+      },
+      "S": {
+       "wrong": 0.166,
+       "se": 0.0083,
+       "mean_probes": 11.48
+      },
+      "R": {
+       "wrong": 0.175,
+       "se": 0.0085,
+       "mean_probes": 11.43
+      }
+     }
+    }
+   }
+  },
+  {
+   "seed": 10151,
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": true,
+    "D5": true
+   },
+   "why": [
+    "D2b n=200 flake=0.0 q=0.016 fg=0.0",
+    "D2b n=200 flake=0.0 q=0.016 fg=0.02",
+    "D2a n=200 flake=0.0 q=0.05 fg=0.0 W2",
+    "D2a n=200 flake=0.0 q=0.05 fg=0.0 W2R",
+    "D2a n=200 flake=0.0 q=0.05 fg=0.02 W2",
+    "D2a n=200 flake=0.0 q=0.05 fg=0.02 W2R",
+    "D3 n=200 flake=0.1 q=0.0 fg=0.02 W1_WRONG",
+    "D2a n=200 flake=0.1 q=0.05 fg=0.0 W2",
+    "D2a n=200 flake=0.1 q=0.05 fg=0.0 W2R",
+    "D2a n=200 flake=0.1 q=0.05 fg=0.02 W2",
+    "D2a n=200 flake=0.1 q=0.05 fg=0.02 W2R",
+    "D2b n=600 flake=0.0 q=0.016 fg=0.02",
+    "D2a n=600 flake=0.0 q=0.05 fg=0.0 W2",
+    "D2a n=600 flake=0.0 q=0.05 fg=0.02 W2",
+    "D2a n=600 flake=0.1 q=0.05 fg=0.0 W2",
+    "D2a n=600 flake=0.1 q=0.05 fg=0.0 W2R",
+    "D2a n=600 flake=0.1 q=0.05 fg=0.02 W2",
+    "D2a n=600 flake=0.1 q=0.05 fg=0.02 W2R",
+    "D2a n=1200 flake=0.1 q=0.05 fg=0.0 W2",
+    "D2a n=1200 flake=0.1 q=0.05 fg=0.02 W2"
+   ],
+   "table": {
+    "n=200 flake=0.0 q=0.0 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 10.76
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.22
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.37
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.22
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.91
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.733,
+       "se": 0.0099,
+       "mean_probes": 11.75
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.569,
+       "se": 0.0111,
+       "mean_probes": 11.05
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.649,
+       "se": 0.0107,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.428,
+       "se": 0.0111,
+       "mean_probes": 11.48
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     }
+    },
+    "n=200 flake=0.0 q=0.0 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 10.72
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.23
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.37
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.23
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.7
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.17
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.95
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.17
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.724,
+       "se": 0.01,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.552,
+       "se": 0.0111,
+       "mean_probes": 10.96
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.643,
+       "se": 0.0107,
+       "mean_probes": 11.75
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4295,
+       "se": 0.0111,
+       "mean_probes": 11.43
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     }
+    },
+    "n=200 flake=0.0 q=0.016 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 10.73
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.38
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.78
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.88
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.71,
+       "se": 0.0101,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.547,
+       "se": 0.0111,
+       "mean_probes": 11.02
+      },
+      "R": {
+       "wrong": 0.796,
+       "se": 0.009,
+       "mean_probes": 7.63
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.638,
+       "se": 0.0107,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.438,
+       "se": 0.0111,
+       "mean_probes": 11.46
+      },
+      "R": {
+       "wrong": 0.664,
+       "se": 0.0106,
+       "mean_probes": 8.72
+      }
+     }
+    },
+    "n=200 flake=0.0 q=0.016 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 10.75
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.18
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.74
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.23
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.38
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.81
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.14
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.89
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.11
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.73,
+       "se": 0.0099,
+       "mean_probes": 11.74
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5595,
+       "se": 0.0111,
+       "mean_probes": 11.03
+      },
+      "R": {
+       "wrong": 0.808,
+       "se": 0.0088,
+       "mean_probes": 7.67
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.648,
+       "se": 0.0107,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.427,
+       "se": 0.0111,
+       "mean_probes": 11.46
+      },
+      "R": {
+       "wrong": 0.6575,
+       "se": 0.0106,
+       "mean_probes": 8.78
+      }
+     }
+    },
+    "n=200 flake=0.0 q=0.05 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 10.81
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.23
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.35
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.54
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.15
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.96
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.15
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.745,
+       "se": 0.0097,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5795,
+       "se": 0.011,
+       "mean_probes": 11.06
+      },
+      "R": {
+       "wrong": 0.694,
+       "se": 0.0103,
+       "mean_probes": 8.89
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6495,
+       "se": 0.0107,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.437,
+       "se": 0.0111,
+       "mean_probes": 11.49
+      },
+      "R": {
+       "wrong": 0.5105,
+       "se": 0.0112,
+       "mean_probes": 10.26
+      }
+     }
+    },
+    "n=200 flake=0.0 q=0.05 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 10.78
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.55
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.71
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.21
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.35
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.52
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.16
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.0
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.07
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7485,
+       "se": 0.0097,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5695,
+       "se": 0.0111,
+       "mean_probes": 11.07
+      },
+      "R": {
+       "wrong": 0.6875,
+       "se": 0.0104,
+       "mean_probes": 9.12
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6325,
+       "se": 0.0108,
+       "mean_probes": 11.73
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.434,
+       "se": 0.0111,
+       "mean_probes": 11.45
+      },
+      "R": {
+       "wrong": 0.501,
+       "se": 0.0112,
+       "mean_probes": 10.27
+      }
+     }
+    },
+    "n=200 flake=0.1 q=0.0 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0335,
+       "se": 0.004,
+       "mean_probes": 9.43
+      },
+      "T": {
+       "wrong": 0.014,
+       "se": 0.0026,
+       "mean_probes": 7.31
+      },
+      "S": {
+       "wrong": 0.025,
+       "se": 0.0035,
+       "mean_probes": 8.75
+      },
+      "R": {
+       "wrong": 0.014,
+       "se": 0.0026,
+       "mean_probes": 7.31
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.048,
+       "se": 0.0048,
+       "mean_probes": 9.45
+      },
+      "T": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 10.7
+      },
+      "S": {
+       "wrong": 0.0385,
+       "se": 0.0043,
+       "mean_probes": 9.83
+      },
+      "R": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 10.7
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.04,
+       "se": 0.0044,
+       "mean_probes": 9.51
+      },
+      "T": {
+       "wrong": 0.047,
+       "se": 0.0047,
+       "mean_probes": 10.73
+      },
+      "S": {
+       "wrong": 0.0395,
+       "se": 0.0044,
+       "mean_probes": 9.59
+      },
+      "R": {
+       "wrong": 0.047,
+       "se": 0.0047,
+       "mean_probes": 10.73
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2645,
+       "se": 0.0099,
+       "mean_probes": 9.57
+      },
+      "T": {
+       "wrong": 0.63,
+       "se": 0.0108,
+       "mean_probes": 7.34
+      },
+      "S": {
+       "wrong": 0.248,
+       "se": 0.0097,
+       "mean_probes": 9.19
+      },
+      "R": {
+       "wrong": 0.63,
+       "se": 0.0108,
+       "mean_probes": 7.34
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.245,
+       "se": 0.0096,
+       "mean_probes": 9.48
+      },
+      "T": {
+       "wrong": 0.6105,
+       "se": 0.0109,
+       "mean_probes": 7.19
+      },
+      "S": {
+       "wrong": 0.21,
+       "se": 0.0091,
+       "mean_probes": 9.34
+      },
+      "R": {
+       "wrong": 0.6105,
+       "se": 0.0109,
+       "mean_probes": 7.19
+      }
+     }
+    },
+    "n=200 flake=0.1 q=0.0 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0475,
+       "se": 0.0048,
+       "mean_probes": 9.54
+      },
+      "T": {
+       "wrong": 0.0135,
+       "se": 0.0026,
+       "mean_probes": 7.43
+      },
+      "S": {
+       "wrong": 0.038,
+       "se": 0.0043,
+       "mean_probes": 8.96
+      },
+      "R": {
+       "wrong": 0.0135,
+       "se": 0.0026,
+       "mean_probes": 7.43
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0375,
+       "se": 0.0042,
+       "mean_probes": 9.53
+      },
+      "T": {
+       "wrong": 0.0575,
+       "se": 0.0052,
+       "mean_probes": 10.85
+      },
+      "S": {
+       "wrong": 0.0385,
+       "se": 0.0043,
+       "mean_probes": 9.97
+      },
+      "R": {
+       "wrong": 0.0575,
+       "se": 0.0052,
+       "mean_probes": 10.85
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0355,
+       "se": 0.0041,
+       "mean_probes": 9.4
+      },
+      "T": {
+       "wrong": 0.0435,
+       "se": 0.0046,
+       "mean_probes": 10.64
+      },
+      "S": {
+       "wrong": 0.0365,
+       "se": 0.0042,
+       "mean_probes": 9.49
+      },
+      "R": {
+       "wrong": 0.0435,
+       "se": 0.0046,
+       "mean_probes": 10.64
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.262,
+       "se": 0.0098,
+       "mean_probes": 9.48
+      },
+      "T": {
+       "wrong": 0.6155,
+       "se": 0.0109,
+       "mean_probes": 7.25
+      },
+      "S": {
+       "wrong": 0.244,
+       "se": 0.0096,
+       "mean_probes": 9.09
+      },
+      "R": {
+       "wrong": 0.6155,
+       "se": 0.0109,
+       "mean_probes": 7.25
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.233,
+       "se": 0.0095,
+       "mean_probes": 9.41
+      },
+      "T": {
+       "wrong": 0.5995,
+       "se": 0.011,
+       "mean_probes": 7.21
+      },
+      "S": {
+       "wrong": 0.1895,
+       "se": 0.0088,
+       "mean_probes": 9.27
+      },
+      "R": {
+       "wrong": 0.5995,
+       "se": 0.011,
+       "mean_probes": 7.21
+      }
+     }
+    },
+    "n=200 flake=0.1 q=0.016 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0475,
+       "se": 0.0048,
+       "mean_probes": 9.36
+      },
+      "T": {
+       "wrong": 0.0145,
+       "se": 0.0027,
+       "mean_probes": 7.16
+      },
+      "S": {
+       "wrong": 0.0395,
+       "se": 0.0044,
+       "mean_probes": 8.8
+      },
+      "R": {
+       "wrong": 0.0145,
+       "se": 0.0027,
+       "mean_probes": 7.16
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.036,
+       "se": 0.0042,
+       "mean_probes": 9.38
+      },
+      "T": {
+       "wrong": 0.0465,
+       "se": 0.0047,
+       "mean_probes": 10.63
+      },
+      "S": {
+       "wrong": 0.048,
+       "se": 0.0048,
+       "mean_probes": 9.81
+      },
+      "R": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 10.3
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0415,
+       "se": 0.0045,
+       "mean_probes": 9.41
+      },
+      "T": {
+       "wrong": 0.046,
+       "se": 0.0047,
+       "mean_probes": 10.69
+      },
+      "S": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 9.53
+      },
+      "R": {
+       "wrong": 0.046,
+       "se": 0.0047,
+       "mean_probes": 10.69
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.252,
+       "se": 0.0097,
+       "mean_probes": 9.44
+      },
+      "T": {
+       "wrong": 0.6255,
+       "se": 0.0108,
+       "mean_probes": 7.17
+      },
+      "S": {
+       "wrong": 0.246,
+       "se": 0.0096,
+       "mean_probes": 9.02
+      },
+      "R": {
+       "wrong": 0.4955,
+       "se": 0.0112,
+       "mean_probes": 7.85
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.237,
+       "se": 0.0095,
+       "mean_probes": 9.49
+      },
+      "T": {
+       "wrong": 0.6155,
+       "se": 0.0109,
+       "mean_probes": 7.15
+      },
+      "S": {
+       "wrong": 0.196,
+       "se": 0.0089,
+       "mean_probes": 9.39
+      },
+      "R": {
+       "wrong": 0.394,
+       "se": 0.0109,
+       "mean_probes": 8.38
+      }
+     }
+    },
+    "n=200 flake=0.1 q=0.016 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.036,
+       "se": 0.0042,
+       "mean_probes": 9.56
+      },
+      "T": {
+       "wrong": 0.014,
+       "se": 0.0026,
+       "mean_probes": 7.35
+      },
+      "S": {
+       "wrong": 0.032,
+       "se": 0.0039,
+       "mean_probes": 8.93
+      },
+      "R": {
+       "wrong": 0.0165,
+       "se": 0.0028,
+       "mean_probes": 7.42
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 9.59
+      },
+      "T": {
+       "wrong": 0.0445,
+       "se": 0.0046,
+       "mean_probes": 10.87
+      },
+      "S": {
+       "wrong": 0.0345,
+       "se": 0.0041,
+       "mean_probes": 9.99
+      },
+      "R": {
+       "wrong": 0.036,
+       "se": 0.0042,
+       "mean_probes": 10.5
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 9.39
+      },
+      "T": {
+       "wrong": 0.04,
+       "se": 0.0044,
+       "mean_probes": 10.66
+      },
+      "S": {
+       "wrong": 0.035,
+       "se": 0.0041,
+       "mean_probes": 9.48
+      },
+      "R": {
+       "wrong": 0.04,
+       "se": 0.0044,
+       "mean_probes": 10.63
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.246,
+       "se": 0.0096,
+       "mean_probes": 9.49
+      },
+      "T": {
+       "wrong": 0.6245,
+       "se": 0.0108,
+       "mean_probes": 7.25
+      },
+      "S": {
+       "wrong": 0.229,
+       "se": 0.0094,
+       "mean_probes": 9.0
+      },
+      "R": {
+       "wrong": 0.496,
+       "se": 0.0112,
+       "mean_probes": 7.92
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.2345,
+       "se": 0.0095,
+       "mean_probes": 9.54
+      },
+      "T": {
+       "wrong": 0.616,
+       "se": 0.0109,
+       "mean_probes": 7.26
+      },
+      "S": {
+       "wrong": 0.195,
+       "se": 0.0089,
+       "mean_probes": 9.41
+      },
+      "R": {
+       "wrong": 0.3845,
+       "se": 0.0109,
+       "mean_probes": 8.49
+      }
+     }
+    },
+    "n=200 flake=0.1 q=0.05 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0445,
+       "se": 0.0046,
+       "mean_probes": 9.49
+      },
+      "T": {
+       "wrong": 0.011,
+       "se": 0.0023,
+       "mean_probes": 7.26
+      },
+      "S": {
+       "wrong": 0.0325,
+       "se": 0.004,
+       "mean_probes": 8.88
+      },
+      "R": {
+       "wrong": 0.011,
+       "se": 0.0023,
+       "mean_probes": 7.26
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.035,
+       "se": 0.0041,
+       "mean_probes": 9.55
+      },
+      "T": {
+       "wrong": 0.0575,
+       "se": 0.0052,
+       "mean_probes": 10.76
+      },
+      "S": {
+       "wrong": 0.0435,
+       "se": 0.0046,
+       "mean_probes": 10.01
+      },
+      "R": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 10.27
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.038,
+       "se": 0.0043,
+       "mean_probes": 9.44
+      },
+      "T": {
+       "wrong": 0.049,
+       "se": 0.0048,
+       "mean_probes": 10.67
+      },
+      "S": {
+       "wrong": 0.0385,
+       "se": 0.0043,
+       "mean_probes": 9.51
+      },
+      "R": {
+       "wrong": 0.049,
+       "se": 0.0048,
+       "mean_probes": 10.67
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2765,
+       "se": 0.01,
+       "mean_probes": 9.58
+      },
+      "T": {
+       "wrong": 0.615,
+       "se": 0.0109,
+       "mean_probes": 7.35
+      },
+      "S": {
+       "wrong": 0.2545,
+       "se": 0.0097,
+       "mean_probes": 9.12
+      },
+      "R": {
+       "wrong": 0.3925,
+       "se": 0.0109,
+       "mean_probes": 8.53
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.242,
+       "se": 0.0096,
+       "mean_probes": 9.52
+      },
+      "T": {
+       "wrong": 0.6055,
+       "se": 0.0109,
+       "mean_probes": 7.25
+      },
+      "S": {
+       "wrong": 0.201,
+       "se": 0.009,
+       "mean_probes": 9.41
+      },
+      "R": {
+       "wrong": 0.2835,
+       "se": 0.0101,
+       "mean_probes": 9.02
+      }
+     }
+    },
+    "n=200 flake=0.1 q=0.05 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.043,
+       "se": 0.0045,
+       "mean_probes": 9.21
+      },
+      "T": {
+       "wrong": 0.0165,
+       "se": 0.0028,
+       "mean_probes": 7.07
+      },
+      "S": {
+       "wrong": 0.0315,
+       "se": 0.0039,
+       "mean_probes": 8.63
+      },
+      "R": {
+       "wrong": 0.018,
+       "se": 0.003,
+       "mean_probes": 7.25
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.04,
+       "se": 0.0044,
+       "mean_probes": 9.52
+      },
+      "T": {
+       "wrong": 0.049,
+       "se": 0.0048,
+       "mean_probes": 10.76
+      },
+      "S": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 9.95
+      },
+      "R": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 10.24
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0505,
+       "se": 0.0049,
+       "mean_probes": 9.63
+      },
+      "T": {
+       "wrong": 0.0395,
+       "se": 0.0044,
+       "mean_probes": 10.84
+      },
+      "S": {
+       "wrong": 0.0385,
+       "se": 0.0043,
+       "mean_probes": 9.73
+      },
+      "R": {
+       "wrong": 0.039,
+       "se": 0.0043,
+       "mean_probes": 10.76
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2495,
+       "se": 0.0097,
+       "mean_probes": 9.47
+      },
+      "T": {
+       "wrong": 0.609,
+       "se": 0.0109,
+       "mean_probes": 7.33
+      },
+      "S": {
+       "wrong": 0.2375,
+       "se": 0.0095,
+       "mean_probes": 9.06
+      },
+      "R": {
+       "wrong": 0.386,
+       "se": 0.0109,
+       "mean_probes": 8.43
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.251,
+       "se": 0.0097,
+       "mean_probes": 9.5
+      },
+      "T": {
+       "wrong": 0.6055,
+       "se": 0.0109,
+       "mean_probes": 7.28
+      },
+      "S": {
+       "wrong": 0.2035,
+       "se": 0.009,
+       "mean_probes": 9.37
+      },
+      "R": {
+       "wrong": 0.2775,
+       "se": 0.01,
+       "mean_probes": 9.01
+      }
+     }
+    },
+    "n=600 flake=0.0 q=0.0 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.3
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.8
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.92
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.8
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.75
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.48
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.75
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.74,
+       "se": 0.0098,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.569,
+       "se": 0.0111,
+       "mean_probes": 12.61
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6555,
+       "se": 0.0106,
+       "mean_probes": 13.32
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4275,
+       "se": 0.0111,
+       "mean_probes": 12.97
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     }
+    },
+    "n=600 flake=0.0 q=0.0 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.36
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.28
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.76
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.94
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.76
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.78
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.54
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.78
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7175,
+       "se": 0.0101,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5435,
+       "se": 0.0111,
+       "mean_probes": 12.53
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6505,
+       "se": 0.0107,
+       "mean_probes": 13.3
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.431,
+       "se": 0.0111,
+       "mean_probes": 13.01
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     }
+    },
+    "n=600 flake=0.0 q=0.016 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.26
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.81
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.96
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.15
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.77
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.55
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.77
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.724,
+       "se": 0.01,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5325,
+       "se": 0.0112,
+       "mean_probes": 12.59
+      },
+      "R": {
+       "wrong": 0.69,
+       "se": 0.0103,
+       "mean_probes": 9.62
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6255,
+       "se": 0.0108,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.419,
+       "se": 0.011,
+       "mean_probes": 13.01
+      },
+      "R": {
+       "wrong": 0.499,
+       "se": 0.0112,
+       "mean_probes": 11.41
+      }
+     }
+    },
+    "n=600 flake=0.0 q=0.016 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.3
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.71
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.83
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.91
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.12
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.77
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.49
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.68
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7425,
+       "se": 0.0098,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5755,
+       "se": 0.0111,
+       "mean_probes": 12.57
+      },
+      "R": {
+       "wrong": 0.7025,
+       "se": 0.0102,
+       "mean_probes": 9.75
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.658,
+       "se": 0.0106,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.442,
+       "se": 0.0111,
+       "mean_probes": 12.97
+      },
+      "R": {
+       "wrong": 0.52,
+       "se": 0.0112,
+       "mean_probes": 11.38
+      }
+     }
+    },
+    "n=600 flake=0.0 q=0.05 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.32
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.31
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.32
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.81
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.94
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.01
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.79
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.52
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.79
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.732,
+       "se": 0.0099,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.572,
+       "se": 0.0111,
+       "mean_probes": 12.55
+      },
+      "R": {
+       "wrong": 0.626,
+       "se": 0.0108,
+       "mean_probes": 10.89
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.643,
+       "se": 0.0107,
+       "mean_probes": 13.32
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4315,
+       "se": 0.0111,
+       "mean_probes": 12.96
+      },
+      "R": {
+       "wrong": 0.453,
+       "se": 0.0111,
+       "mean_probes": 12.27
+      }
+     }
+    },
+    "n=600 flake=0.0 q=0.05 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 12.36
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 7.83
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.77
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.95
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.0
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.79
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.46
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.57
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.721,
+       "se": 0.01,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.563,
+       "se": 0.0111,
+       "mean_probes": 12.63
+      },
+      "R": {
+       "wrong": 0.601,
+       "se": 0.0109,
+       "mean_probes": 11.4
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.629,
+       "se": 0.0108,
+       "mean_probes": 13.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4175,
+       "se": 0.011,
+       "mean_probes": 13.01
+      },
+      "R": {
+       "wrong": 0.438,
+       "se": 0.0111,
+       "mean_probes": 12.53
+      }
+     }
+    },
+    "n=600 flake=0.1 q=0.0 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.048,
+       "se": 0.0048,
+       "mean_probes": 10.77
+      },
+      "T": {
+       "wrong": 0.0195,
+       "se": 0.0031,
+       "mean_probes": 7.8
+      },
+      "S": {
+       "wrong": 0.046,
+       "se": 0.0047,
+       "mean_probes": 10.1
+      },
+      "R": {
+       "wrong": 0.0195,
+       "se": 0.0031,
+       "mean_probes": 7.8
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.046,
+       "se": 0.0047,
+       "mean_probes": 10.78
+      },
+      "T": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 12.06
+      },
+      "S": {
+       "wrong": 0.042,
+       "se": 0.0045,
+       "mean_probes": 11.19
+      },
+      "R": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 12.06
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.049,
+       "se": 0.0048,
+       "mean_probes": 10.86
+      },
+      "T": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 12.06
+      },
+      "S": {
+       "wrong": 0.0445,
+       "se": 0.0046,
+       "mean_probes": 10.88
+      },
+      "R": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 12.06
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2465,
+       "se": 0.0096,
+       "mean_probes": 10.8
+      },
+      "T": {
+       "wrong": 0.6065,
+       "se": 0.0109,
+       "mean_probes": 7.67
+      },
+      "S": {
+       "wrong": 0.2215,
+       "se": 0.0093,
+       "mean_probes": 10.23
+      },
+      "R": {
+       "wrong": 0.6065,
+       "se": 0.0109,
+       "mean_probes": 7.67
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.212,
+       "se": 0.0091,
+       "mean_probes": 10.98
+      },
+      "T": {
+       "wrong": 0.609,
+       "se": 0.0109,
+       "mean_probes": 7.89
+      },
+      "S": {
+       "wrong": 0.181,
+       "se": 0.0086,
+       "mean_probes": 10.76
+      },
+      "R": {
+       "wrong": 0.609,
+       "se": 0.0109,
+       "mean_probes": 7.89
+      }
+     }
+    },
+    "n=600 flake=0.1 q=0.0 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.041,
+       "se": 0.0044,
+       "mean_probes": 10.85
+      },
+      "T": {
+       "wrong": 0.014,
+       "se": 0.0026,
+       "mean_probes": 7.84
+      },
+      "S": {
+       "wrong": 0.0335,
+       "se": 0.004,
+       "mean_probes": 10.17
+      },
+      "R": {
+       "wrong": 0.014,
+       "se": 0.0026,
+       "mean_probes": 7.84
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.052,
+       "se": 0.005,
+       "mean_probes": 10.68
+      },
+      "T": {
+       "wrong": 0.0505,
+       "se": 0.0049,
+       "mean_probes": 11.91
+      },
+      "S": {
+       "wrong": 0.0465,
+       "se": 0.0047,
+       "mean_probes": 11.02
+      },
+      "R": {
+       "wrong": 0.0505,
+       "se": 0.0049,
+       "mean_probes": 11.91
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 10.76
+      },
+      "T": {
+       "wrong": 0.054,
+       "se": 0.0051,
+       "mean_probes": 11.97
+      },
+      "S": {
+       "wrong": 0.0375,
+       "se": 0.0042,
+       "mean_probes": 10.82
+      },
+      "R": {
+       "wrong": 0.054,
+       "se": 0.0051,
+       "mean_probes": 11.97
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2315,
+       "se": 0.0094,
+       "mean_probes": 10.7
+      },
+      "T": {
+       "wrong": 0.5965,
+       "se": 0.011,
+       "mean_probes": 7.75
+      },
+      "S": {
+       "wrong": 0.2105,
+       "se": 0.0091,
+       "mean_probes": 10.08
+      },
+      "R": {
+       "wrong": 0.5965,
+       "se": 0.011,
+       "mean_probes": 7.75
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.199,
+       "se": 0.0089,
+       "mean_probes": 10.94
+      },
+      "T": {
+       "wrong": 0.583,
+       "se": 0.011,
+       "mean_probes": 8.02
+      },
+      "S": {
+       "wrong": 0.1745,
+       "se": 0.0085,
+       "mean_probes": 10.72
+      },
+      "R": {
+       "wrong": 0.583,
+       "se": 0.011,
+       "mean_probes": 8.02
+      }
+     }
+    },
+    "n=600 flake=0.1 q=0.016 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 10.93
+      },
+      "T": {
+       "wrong": 0.013,
+       "se": 0.0025,
+       "mean_probes": 7.75
+      },
+      "S": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 10.21
+      },
+      "R": {
+       "wrong": 0.013,
+       "se": 0.0025,
+       "mean_probes": 7.75
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 10.73
+      },
+      "T": {
+       "wrong": 0.0595,
+       "se": 0.0053,
+       "mean_probes": 11.99
+      },
+      "S": {
+       "wrong": 0.048,
+       "se": 0.0048,
+       "mean_probes": 11.13
+      },
+      "R": {
+       "wrong": 0.0525,
+       "se": 0.005,
+       "mean_probes": 11.41
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 10.54
+      },
+      "T": {
+       "wrong": 0.0595,
+       "se": 0.0053,
+       "mean_probes": 11.73
+      },
+      "S": {
+       "wrong": 0.044,
+       "se": 0.0046,
+       "mean_probes": 10.51
+      },
+      "R": {
+       "wrong": 0.0595,
+       "se": 0.0053,
+       "mean_probes": 11.73
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.236,
+       "se": 0.0095,
+       "mean_probes": 10.99
+      },
+      "T": {
+       "wrong": 0.6275,
+       "se": 0.0108,
+       "mean_probes": 7.72
+      },
+      "S": {
+       "wrong": 0.213,
+       "se": 0.0092,
+       "mean_probes": 10.39
+      },
+      "R": {
+       "wrong": 0.4065,
+       "se": 0.011,
+       "mean_probes": 9.14
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.2325,
+       "se": 0.0094,
+       "mean_probes": 10.93
+      },
+      "T": {
+       "wrong": 0.602,
+       "se": 0.0109,
+       "mean_probes": 7.81
+      },
+      "S": {
+       "wrong": 0.1865,
+       "se": 0.0087,
+       "mean_probes": 10.68
+      },
+      "R": {
+       "wrong": 0.2825,
+       "se": 0.0101,
+       "mean_probes": 10.04
+      }
+     }
+    },
+    "n=600 flake=0.1 q=0.016 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0395,
+       "se": 0.0044,
+       "mean_probes": 10.65
+      },
+      "T": {
+       "wrong": 0.014,
+       "se": 0.0026,
+       "mean_probes": 7.64
+      },
+      "S": {
+       "wrong": 0.0355,
+       "se": 0.0041,
+       "mean_probes": 9.91
+      },
+      "R": {
+       "wrong": 0.0165,
+       "se": 0.0028,
+       "mean_probes": 7.94
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.044,
+       "se": 0.0046,
+       "mean_probes": 10.8
+      },
+      "T": {
+       "wrong": 0.0545,
+       "se": 0.0051,
+       "mean_probes": 12.11
+      },
+      "S": {
+       "wrong": 0.0475,
+       "se": 0.0048,
+       "mean_probes": 11.18
+      },
+      "R": {
+       "wrong": 0.0475,
+       "se": 0.0048,
+       "mean_probes": 11.51
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0445,
+       "se": 0.0046,
+       "mean_probes": 10.81
+      },
+      "T": {
+       "wrong": 0.0525,
+       "se": 0.005,
+       "mean_probes": 12.04
+      },
+      "S": {
+       "wrong": 0.0435,
+       "se": 0.0046,
+       "mean_probes": 10.81
+      },
+      "R": {
+       "wrong": 0.0525,
+       "se": 0.005,
+       "mean_probes": 11.97
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.214,
+       "se": 0.0092,
+       "mean_probes": 10.68
+      },
+      "T": {
+       "wrong": 0.5925,
+       "se": 0.011,
+       "mean_probes": 7.76
+      },
+      "S": {
+       "wrong": 0.2065,
+       "se": 0.0091,
+       "mean_probes": 10.17
+      },
+      "R": {
+       "wrong": 0.371,
+       "se": 0.0108,
+       "mean_probes": 9.27
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.206,
+       "se": 0.009,
+       "mean_probes": 10.81
+      },
+      "T": {
+       "wrong": 0.575,
+       "se": 0.0111,
+       "mean_probes": 7.9
+      },
+      "S": {
+       "wrong": 0.1775,
+       "se": 0.0085,
+       "mean_probes": 10.57
+      },
+      "R": {
+       "wrong": 0.2595,
+       "se": 0.0098,
+       "mean_probes": 10.07
+      }
+     }
+    },
+    "n=600 flake=0.1 q=0.05 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.046,
+       "se": 0.0047,
+       "mean_probes": 10.79
+      },
+      "T": {
+       "wrong": 0.0145,
+       "se": 0.0027,
+       "mean_probes": 7.91
+      },
+      "S": {
+       "wrong": 0.042,
+       "se": 0.0045,
+       "mean_probes": 10.11
+      },
+      "R": {
+       "wrong": 0.0145,
+       "se": 0.0027,
+       "mean_probes": 7.91
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.038,
+       "se": 0.0043,
+       "mean_probes": 10.65
+      },
+      "T": {
+       "wrong": 0.0505,
+       "se": 0.0049,
+       "mean_probes": 11.89
+      },
+      "S": {
+       "wrong": 0.044,
+       "se": 0.0046,
+       "mean_probes": 11.02
+      },
+      "R": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 11.24
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0475,
+       "se": 0.0048,
+       "mean_probes": 10.79
+      },
+      "T": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 12.09
+      },
+      "S": {
+       "wrong": 0.0495,
+       "se": 0.0049,
+       "mean_probes": 10.78
+      },
+      "R": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 12.09
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2295,
+       "se": 0.0094,
+       "mean_probes": 10.96
+      },
+      "T": {
+       "wrong": 0.6225,
+       "se": 0.0108,
+       "mean_probes": 7.86
+      },
+      "S": {
+       "wrong": 0.2325,
+       "se": 0.0094,
+       "mean_probes": 10.42
+      },
+      "R": {
+       "wrong": 0.33,
+       "se": 0.0105,
+       "mean_probes": 9.85
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.212,
+       "se": 0.0091,
+       "mean_probes": 10.77
+      },
+      "T": {
+       "wrong": 0.5935,
+       "se": 0.011,
+       "mean_probes": 7.71
+      },
+      "S": {
+       "wrong": 0.179,
+       "se": 0.0086,
+       "mean_probes": 10.52
+      },
+      "R": {
+       "wrong": 0.2125,
+       "se": 0.0091,
+       "mean_probes": 10.3
+      }
+     }
+    },
+    "n=600 flake=0.1 q=0.05 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 10.77
+      },
+      "T": {
+       "wrong": 0.014,
+       "se": 0.0026,
+       "mean_probes": 7.52
+      },
+      "S": {
+       "wrong": 0.0375,
+       "se": 0.0042,
+       "mean_probes": 10.09
+      },
+      "R": {
+       "wrong": 0.021,
+       "se": 0.0032,
+       "mean_probes": 8.32
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0545,
+       "se": 0.0051,
+       "mean_probes": 10.88
+      },
+      "T": {
+       "wrong": 0.052,
+       "se": 0.005,
+       "mean_probes": 12.14
+      },
+      "S": {
+       "wrong": 0.05,
+       "se": 0.0049,
+       "mean_probes": 11.22
+      },
+      "R": {
+       "wrong": 0.0515,
+       "se": 0.0049,
+       "mean_probes": 11.38
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0505,
+       "se": 0.0049,
+       "mean_probes": 10.84
+      },
+      "T": {
+       "wrong": 0.062,
+       "se": 0.0054,
+       "mean_probes": 12.07
+      },
+      "S": {
+       "wrong": 0.0555,
+       "se": 0.0051,
+       "mean_probes": 10.86
+      },
+      "R": {
+       "wrong": 0.0655,
+       "se": 0.0055,
+       "mean_probes": 11.84
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.246,
+       "se": 0.0096,
+       "mean_probes": 10.86
+      },
+      "T": {
+       "wrong": 0.608,
+       "se": 0.0109,
+       "mean_probes": 7.75
+      },
+      "S": {
+       "wrong": 0.235,
+       "se": 0.0095,
+       "mean_probes": 10.3
+      },
+      "R": {
+       "wrong": 0.309,
+       "se": 0.0103,
+       "mean_probes": 9.89
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.2105,
+       "se": 0.0091,
+       "mean_probes": 10.78
+      },
+      "T": {
+       "wrong": 0.5935,
+       "se": 0.011,
+       "mean_probes": 7.79
+      },
+      "S": {
+       "wrong": 0.171,
+       "se": 0.0084,
+       "mean_probes": 10.59
+      },
+      "R": {
+       "wrong": 0.2045,
+       "se": 0.009,
+       "mean_probes": 10.4
+      }
+     }
+    },
+    "n=1200 flake=0.0 q=0.0 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.32
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.81
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.95
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.81
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.79
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.53
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.79
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.736,
+       "se": 0.0099,
+       "mean_probes": 14.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5575,
+       "se": 0.0111,
+       "mean_probes": 13.57
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6435,
+       "se": 0.0107,
+       "mean_probes": 14.33
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.42,
+       "se": 0.011,
+       "mean_probes": 13.98
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     }
+    },
+    "n=1200 flake=0.0 q=0.0 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.8
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.93
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.8
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.78
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.54
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.78
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.734,
+       "se": 0.0099,
+       "mean_probes": 14.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.568,
+       "se": 0.0111,
+       "mean_probes": 13.53
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.636,
+       "se": 0.0108,
+       "mean_probes": 14.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.419,
+       "se": 0.011,
+       "mean_probes": 13.98
+      },
+      "R": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     }
+    },
+    "n=1200 flake=0.0 q=0.016 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.28
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.78
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.93
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.04
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.78
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.53
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.78
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7365,
+       "se": 0.0099,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5765,
+       "se": 0.011,
+       "mean_probes": 13.57
+      },
+      "R": {
+       "wrong": 0.6565,
+       "se": 0.0106,
+       "mean_probes": 11.01
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6395,
+       "se": 0.0107,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4175,
+       "se": 0.011,
+       "mean_probes": 13.98
+      },
+      "R": {
+       "wrong": 0.4595,
+       "se": 0.0111,
+       "mean_probes": 12.85
+      }
+     }
+    },
+    "n=1200 flake=0.0 q=0.016 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.3
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 7.34
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.79
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.94
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.04
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.79
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.52
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.62
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7265,
+       "se": 0.01,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.5525,
+       "se": 0.0111,
+       "mean_probes": 13.63
+      },
+      "R": {
+       "wrong": 0.6185,
+       "se": 0.0109,
+       "mean_probes": 11.6
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.619,
+       "se": 0.0109,
+       "mean_probes": 14.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.42,
+       "se": 0.011,
+       "mean_probes": 14.01
+      },
+      "R": {
+       "wrong": 0.4565,
+       "se": 0.0111,
+       "mean_probes": 13.02
+      }
+     }
+    },
+    "n=1200 flake=0.0 q=0.05 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.29
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.8
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.89
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.93
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.31
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.81
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.5
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.81
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.729,
+       "se": 0.0099,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.557,
+       "se": 0.0111,
+       "mean_probes": 13.55
+      },
+      "R": {
+       "wrong": 0.586,
+       "se": 0.011,
+       "mean_probes": 12.46
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.6495,
+       "se": 0.0107,
+       "mean_probes": 14.32
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.426,
+       "se": 0.0111,
+       "mean_probes": 13.96
+      },
+      "R": {
+       "wrong": 0.4365,
+       "se": 0.0111,
+       "mean_probes": 13.57
+      }
+     }
+    },
+    "n=1200 flake=0.0 q=0.05 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 13.31
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 9.26
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.3
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.79
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.95
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.98
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.28
+      },
+      "T": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.77
+      },
+      "S": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 14.49
+      },
+      "R": {
+       "wrong": 0.0,
+       "se": 0.0,
+       "mean_probes": 15.39
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.7105,
+       "se": 0.0101,
+       "mean_probes": 14.29
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.543,
+       "se": 0.0111,
+       "mean_probes": 13.57
+      },
+      "R": {
+       "wrong": 0.564,
+       "se": 0.0111,
+       "mean_probes": 12.76
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.655,
+       "se": 0.0106,
+       "mean_probes": 14.31
+      },
+      "T": {
+       "wrong": 1.0,
+       "se": 0.0,
+       "mean_probes": 6.0
+      },
+      "S": {
+       "wrong": 0.4385,
+       "se": 0.0111,
+       "mean_probes": 14.02
+      },
+      "R": {
+       "wrong": 0.445,
+       "se": 0.0111,
+       "mean_probes": 13.83
+      }
+     }
+    },
+    "n=1200 flake=0.1 q=0.0 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0465,
+       "se": 0.0047,
+       "mean_probes": 11.67
+      },
+      "T": {
+       "wrong": 0.0175,
+       "se": 0.0029,
+       "mean_probes": 7.99
+      },
+      "S": {
+       "wrong": 0.0445,
+       "se": 0.0046,
+       "mean_probes": 10.89
+      },
+      "R": {
+       "wrong": 0.0175,
+       "se": 0.0029,
+       "mean_probes": 7.99
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0495,
+       "se": 0.0049,
+       "mean_probes": 11.45
+      },
+      "T": {
+       "wrong": 0.056,
+       "se": 0.0051,
+       "mean_probes": 12.65
+      },
+      "S": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 11.77
+      },
+      "R": {
+       "wrong": 0.056,
+       "se": 0.0051,
+       "mean_probes": 12.65
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 11.85
+      },
+      "T": {
+       "wrong": 0.058,
+       "se": 0.0052,
+       "mean_probes": 13.12
+      },
+      "S": {
+       "wrong": 0.05,
+       "se": 0.0049,
+       "mean_probes": 11.84
+      },
+      "R": {
+       "wrong": 0.058,
+       "se": 0.0052,
+       "mean_probes": 13.12
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2075,
+       "se": 0.0091,
+       "mean_probes": 11.83
+      },
+      "T": {
+       "wrong": 0.6055,
+       "se": 0.0109,
+       "mean_probes": 8.22
+      },
+      "S": {
+       "wrong": 0.2035,
+       "se": 0.009,
+       "mean_probes": 11.2
+      },
+      "R": {
+       "wrong": 0.6055,
+       "se": 0.0109,
+       "mean_probes": 8.22
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.201,
+       "se": 0.009,
+       "mean_probes": 11.57
+      },
+      "T": {
+       "wrong": 0.6005,
+       "se": 0.011,
+       "mean_probes": 7.85
+      },
+      "S": {
+       "wrong": 0.173,
+       "se": 0.0085,
+       "mean_probes": 11.34
+      },
+      "R": {
+       "wrong": 0.6005,
+       "se": 0.011,
+       "mean_probes": 7.85
+      }
+     }
+    },
+    "n=1200 flake=0.1 q=0.0 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0465,
+       "se": 0.0047,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.0165,
+       "se": 0.0028,
+       "mean_probes": 8.14
+      },
+      "S": {
+       "wrong": 0.0405,
+       "se": 0.0044,
+       "mean_probes": 10.94
+      },
+      "R": {
+       "wrong": 0.0165,
+       "se": 0.0028,
+       "mean_probes": 8.14
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.052,
+       "se": 0.005,
+       "mean_probes": 11.47
+      },
+      "T": {
+       "wrong": 0.0575,
+       "se": 0.0052,
+       "mean_probes": 12.7
+      },
+      "S": {
+       "wrong": 0.0435,
+       "se": 0.0046,
+       "mean_probes": 11.81
+      },
+      "R": {
+       "wrong": 0.0575,
+       "se": 0.0052,
+       "mean_probes": 12.7
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.046,
+       "se": 0.0047,
+       "mean_probes": 11.39
+      },
+      "T": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 12.65
+      },
+      "S": {
+       "wrong": 0.0465,
+       "se": 0.0047,
+       "mean_probes": 11.41
+      },
+      "R": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 12.65
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.218,
+       "se": 0.0092,
+       "mean_probes": 11.8
+      },
+      "T": {
+       "wrong": 0.623,
+       "se": 0.0108,
+       "mean_probes": 8.06
+      },
+      "S": {
+       "wrong": 0.208,
+       "se": 0.0091,
+       "mean_probes": 11.23
+      },
+      "R": {
+       "wrong": 0.623,
+       "se": 0.0108,
+       "mean_probes": 8.06
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.198,
+       "se": 0.0089,
+       "mean_probes": 11.68
+      },
+      "T": {
+       "wrong": 0.595,
+       "se": 0.011,
+       "mean_probes": 8.07
+      },
+      "S": {
+       "wrong": 0.1635,
+       "se": 0.0083,
+       "mean_probes": 11.45
+      },
+      "R": {
+       "wrong": 0.595,
+       "se": 0.011,
+       "mean_probes": 8.07
+      }
+     }
+    },
+    "n=1200 flake=0.1 q=0.016 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.048,
+       "se": 0.0048,
+       "mean_probes": 11.67
+      },
+      "T": {
+       "wrong": 0.0165,
+       "se": 0.0028,
+       "mean_probes": 7.86
+      },
+      "S": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 10.88
+      },
+      "R": {
+       "wrong": 0.0165,
+       "se": 0.0028,
+       "mean_probes": 7.86
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0485,
+       "se": 0.0048,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.042,
+       "se": 0.0045,
+       "mean_probes": 13.0
+      },
+      "S": {
+       "wrong": 0.0425,
+       "se": 0.0045,
+       "mean_probes": 12.07
+      },
+      "R": {
+       "wrong": 0.043,
+       "se": 0.0045,
+       "mean_probes": 12.35
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.044,
+       "se": 0.0046,
+       "mean_probes": 11.59
+      },
+      "T": {
+       "wrong": 0.0525,
+       "se": 0.005,
+       "mean_probes": 12.9
+      },
+      "S": {
+       "wrong": 0.047,
+       "se": 0.0047,
+       "mean_probes": 11.6
+      },
+      "R": {
+       "wrong": 0.0525,
+       "se": 0.005,
+       "mean_probes": 12.9
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2065,
+       "se": 0.0091,
+       "mean_probes": 11.83
+      },
+      "T": {
+       "wrong": 0.6165,
+       "se": 0.0109,
+       "mean_probes": 8.14
+      },
+      "S": {
+       "wrong": 0.199,
+       "se": 0.0089,
+       "mean_probes": 11.22
+      },
+      "R": {
+       "wrong": 0.336,
+       "se": 0.0106,
+       "mean_probes": 10.34
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.181,
+       "se": 0.0086,
+       "mean_probes": 11.56
+      },
+      "T": {
+       "wrong": 0.6075,
+       "se": 0.0109,
+       "mean_probes": 7.83
+      },
+      "S": {
+       "wrong": 0.1395,
+       "se": 0.0077,
+       "mean_probes": 11.31
+      },
+      "R": {
+       "wrong": 0.214,
+       "se": 0.0092,
+       "mean_probes": 10.87
+      }
+     }
+    },
+    "n=1200 flake=0.1 q=0.016 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.05,
+       "se": 0.0049,
+       "mean_probes": 11.59
+      },
+      "T": {
+       "wrong": 0.0145,
+       "se": 0.0027,
+       "mean_probes": 8.1
+      },
+      "S": {
+       "wrong": 0.057,
+       "se": 0.0052,
+       "mean_probes": 10.81
+      },
+      "R": {
+       "wrong": 0.0185,
+       "se": 0.003,
+       "mean_probes": 8.59
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0445,
+       "se": 0.0046,
+       "mean_probes": 11.54
+      },
+      "T": {
+       "wrong": 0.054,
+       "se": 0.0051,
+       "mean_probes": 12.78
+      },
+      "S": {
+       "wrong": 0.0535,
+       "se": 0.005,
+       "mean_probes": 11.86
+      },
+      "R": {
+       "wrong": 0.0515,
+       "se": 0.0049,
+       "mean_probes": 12.12
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0455,
+       "se": 0.0047,
+       "mean_probes": 11.83
+      },
+      "T": {
+       "wrong": 0.0565,
+       "se": 0.0052,
+       "mean_probes": 13.07
+      },
+      "S": {
+       "wrong": 0.045,
+       "se": 0.0046,
+       "mean_probes": 11.87
+      },
+      "R": {
+       "wrong": 0.0565,
+       "se": 0.0052,
+       "mean_probes": 12.91
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.209,
+       "se": 0.0091,
+       "mean_probes": 11.77
+      },
+      "T": {
+       "wrong": 0.612,
+       "se": 0.0109,
+       "mean_probes": 7.93
+      },
+      "S": {
+       "wrong": 0.206,
+       "se": 0.009,
+       "mean_probes": 11.15
+      },
+      "R": {
+       "wrong": 0.323,
+       "se": 0.0105,
+       "mean_probes": 10.37
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.193,
+       "se": 0.0088,
+       "mean_probes": 11.7
+      },
+      "T": {
+       "wrong": 0.599,
+       "se": 0.011,
+       "mean_probes": 7.99
+      },
+      "S": {
+       "wrong": 0.163,
+       "se": 0.0083,
+       "mean_probes": 11.45
+      },
+      "R": {
+       "wrong": 0.21,
+       "se": 0.0091,
+       "mean_probes": 11.1
+      }
+     }
+    },
+    "n=1200 flake=0.1 q=0.05 fg=0.0": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.0535,
+       "se": 0.005,
+       "mean_probes": 11.63
+      },
+      "T": {
+       "wrong": 0.016,
+       "se": 0.0028,
+       "mean_probes": 8.12
+      },
+      "S": {
+       "wrong": 0.047,
+       "se": 0.0047,
+       "mean_probes": 10.84
+      },
+      "R": {
+       "wrong": 0.016,
+       "se": 0.0028,
+       "mean_probes": 8.12
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.0505,
+       "se": 0.0049,
+       "mean_probes": 11.92
+      },
+      "T": {
+       "wrong": 0.0575,
+       "se": 0.0052,
+       "mean_probes": 13.27
+      },
+      "S": {
+       "wrong": 0.0475,
+       "se": 0.0048,
+       "mean_probes": 12.3
+      },
+      "R": {
+       "wrong": 0.0555,
+       "se": 0.0051,
+       "mean_probes": 12.51
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.0415,
+       "se": 0.0045,
+       "mean_probes": 11.55
+      },
+      "T": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 12.79
+      },
+      "S": {
+       "wrong": 0.044,
+       "se": 0.0046,
+       "mean_probes": 11.57
+      },
+      "R": {
+       "wrong": 0.051,
+       "se": 0.0049,
+       "mean_probes": 12.79
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2125,
+       "se": 0.0091,
+       "mean_probes": 11.72
+      },
+      "T": {
+       "wrong": 0.615,
+       "se": 0.0109,
+       "mean_probes": 8.05
+      },
+      "S": {
+       "wrong": 0.207,
+       "se": 0.0091,
+       "mean_probes": 11.12
+      },
+      "R": {
+       "wrong": 0.2725,
+       "se": 0.01,
+       "mean_probes": 10.76
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.1935,
+       "se": 0.0088,
+       "mean_probes": 11.58
+      },
+      "T": {
+       "wrong": 0.585,
+       "se": 0.011,
+       "mean_probes": 8.02
+      },
+      "S": {
+       "wrong": 0.155,
+       "se": 0.0081,
+       "mean_probes": 11.35
+      },
+      "R": {
+       "wrong": 0.175,
+       "se": 0.0085,
+       "mean_probes": 11.18
+      }
+     }
+    },
+    "n=1200 flake=0.1 q=0.05 fg=0.02": {
+     "W1_CORRECT": {
+      "B": {
+       "wrong": 0.046,
+       "se": 0.0047,
+       "mean_probes": 11.62
+      },
+      "T": {
+       "wrong": 0.015,
+       "se": 0.0027,
+       "mean_probes": 8.02
+      },
+      "S": {
+       "wrong": 0.049,
+       "se": 0.0048,
+       "mean_probes": 10.87
+      },
+      "R": {
+       "wrong": 0.0305,
+       "se": 0.0038,
+       "mean_probes": 9.42
+      }
+     },
+     "W1_WRONG": {
+      "B": {
+       "wrong": 0.054,
+       "se": 0.0051,
+       "mean_probes": 11.46
+      },
+      "T": {
+       "wrong": 0.0555,
+       "se": 0.0051,
+       "mean_probes": 12.7
+      },
+      "S": {
+       "wrong": 0.0495,
+       "se": 0.0049,
+       "mean_probes": 11.82
+      },
+      "R": {
+       "wrong": 0.0505,
+       "se": 0.0049,
+       "mean_probes": 11.96
+      }
+     },
+     "W1_NEAR": {
+      "B": {
+       "wrong": 0.054,
+       "se": 0.0051,
+       "mean_probes": 11.52
+      },
+      "T": {
+       "wrong": 0.0575,
+       "se": 0.0052,
+       "mean_probes": 12.76
+      },
+      "S": {
+       "wrong": 0.052,
+       "se": 0.005,
+       "mean_probes": 11.51
+      },
+      "R": {
+       "wrong": 0.0545,
+       "se": 0.0051,
+       "mean_probes": 12.37
+      }
+     },
+     "W2": {
+      "B": {
+       "wrong": 0.2045,
+       "se": 0.009,
+       "mean_probes": 11.56
+      },
+      "T": {
+       "wrong": 0.6125,
+       "se": 0.0109,
+       "mean_probes": 7.99
+      },
+      "S": {
+       "wrong": 0.204,
+       "se": 0.009,
+       "mean_probes": 10.96
+      },
+      "R": {
+       "wrong": 0.2475,
+       "se": 0.0096,
+       "mean_probes": 10.75
+      }
+     },
+     "W2R": {
+      "B": {
+       "wrong": 0.198,
+       "se": 0.0089,
+       "mean_probes": 11.85
+      },
+      "T": {
+       "wrong": 0.6155,
+       "se": 0.0109,
+       "mean_probes": 8.12
+      },
+      "S": {
+       "wrong": 0.1585,
+       "se": 0.0082,
+       "mean_probes": 11.68
+      },
+      "R": {
+       "wrong": 0.174,
+       "se": 0.0085,
+       "mean_probes": 11.59
+      }
+     }
+    }
+   }
+  }
+ ]
+}
