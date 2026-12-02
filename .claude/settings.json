@@ -7,7 +7,13 @@
       "Bash(py -3.14 tools/fold_claim.py status:*)",
       "Bash(py -3.14 tools/capability_inventory.py --check:*)",
       "Bash(py -3.14 tools/agent_law.py:*)",
-      "Bash(py -3.14 tools/where.py:*)"
+      "Bash(py -3.14 tools/where.py:*)",
+      "Bash(py -3.14 tools/record_ruling.py:*)",
+      "PowerShell(py -3.14 tools/record_ruling.py:*)",
+      "Bash(py -3.14 tools/fold_claim.py:*)",
+      "PowerShell(py -3.14 tools/fold_claim.py:*)",
+      "Bash(py -3.14 tools/safe_commit.py:*)",
+      "PowerShell(py -3.14 tools/safe_commit.py:*)"
     ]
   },
   "hooks": {
@@ -88,8 +94,8 @@
       }
     ],
     "UserPromptSubmit": [
-  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/prompt_pointers.py"], "timeout": 30}]},
-  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/coordinator_stop.py", "--mode", "report"], "timeout": 30}]}
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/prompt_pointers.py"], "timeout": 90}]},
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/coordinator_stop.py", "--mode", "report"], "timeout": 90}]}
 ]
 ,
     "PreCompact": [
