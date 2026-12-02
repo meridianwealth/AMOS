@@ -224,3 +224,45 @@ our preliminary data but not yet fully tested").**
 is k = 1 GREEN, chosen a priori on the asymmetry above. Arm S's patches (`research/R-CL1015-S-arm-*.patch`) become R's
 fallback branch rather than its whole rule. Step 4 pre-registers a gate extending `scripts/mc_cl1015_hint_persistence.py`'s
 worlds with a sampled record (runs per day, a false-GREEN rate), before any code.
+
+**Four-step: step 4 of 4**
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+**Simulation leg:** scripts/mc_rcl1015_1_record_check.py
+
+**Worlds.** The worlds are those of `scripts/mc_cl1015_hint_persistence.py`, at n = 200, 600 and 1200 and flake 0 and
+0.10:
+- W1: one turn; the hint is CORRECT, WRONG or NEAR.
+- W2: a re-turn; the hint is the old turn.
+- W2R: a recent re-turn.
+
+Each world gains a RECORD. Every state after the hint is observed by one suite run with probability q. An observed
+state reads GREEN if it is green. A red state reads GREEN with probability fg (a false green).
+- **q ∈ {0, 0.016, 0.05}.** 0.016 is derived from data: F122's node had 24 clean whole-file runs over 12.7 days of a
+  1,699-state window, so about 0.016 runs per state. 0.05 is a busier node. 0 is no record.
+- **fg ∈ {0, 0.02}**, chosen a priori at the gates' flake level.
+
+**Arms.**
+- B, T and S, as in the earlier gate.
+- **R**: when the record shows any GREEN after the hint, run S; otherwise run T.
+- **SHIP**, after the build only: the shipped `find_turn` given the record's stale flag, which must equal R.
+
+**Criteria (pre-registered; 2,000 worlds per cell).**
+- **D1, the plant:** T's wrong rate on W2 at flake 0 is 1.0 at every n.
+- **D2, R fixes CL-1015 where the record can see:**
+  - At q = 0.05, R's wrong rate on W2 and on W2R is at most S's + 2 combined SE + 0.005, in every (n, flake, fg).
+  - At q = 0.016, R's wrong rate on W2R is at most 0.5 × T's at flake 0, at every n.
+- **D3, R never names a wrong commit more often than plain bisection:** on every W1 cell (all q, fg, hint kinds), R's
+  wrong rate is at most B's + 2 combined SE + 0.005.
+- **D4, R keeps CL-878's saving where the record is silent:**
+  - At q = 0 and fg = 0, R's returns and probe counts equal T's on every world (identity).
+  - On W1 CORRECT at fg = 0, every q and flake 0, R's mean probes are at most 0.6 × B's at n ≥ 200.
+- **D5 (shipped leg, after the build):** SHIP equals R on every world of every cell.
+- Seeds 1015 and 10151, then the run day as YYYYMMDD, run once.
+- **Materiality:** D2's 0.5 × T bar is the least improvement worth a new branch; a smaller gain would not pay for
+  reading the record. Each D's failure is a finding, written whichever way it goes.
+- **Not missed:** the scenarios the sources covered:
+  - a flake read as a fix (fg; S3);
+  - a culprit reused across a later green (W2, W2R; S1, S2);
+  - an unobserved re-turn (q = 0; the stated limit).
