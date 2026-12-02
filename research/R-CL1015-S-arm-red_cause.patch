@@ -1,0 +1,53 @@
+--- a/adaptive_apex/governance/red_cause.py
++++ b/adaptive_apex/governance/red_cause.py
+@@ -174,13 +174,23 @@
+     if start:
+         return {"label": UNKNOWN, "why": "already red at the window's start (the hand-out day): the turn is older "
+                                          "than this close reads", "probes": probes}
++    lo = 0
+     if hinted:
+-        if probe(hint - 1) is False and probe(hint) is True and probe(hint - 1) is False and probe(hint) is True:
+-            return {"turn": hint, "probes": probes, "hinted": True}
+-        if over:
++        # F233 / CL-1015: the hint NARROWS the bisection to the states after it, never ends it. Accepting the hint's
++        # pair alone named an old turn for a red that went green and red again (F122 -264: a2502085 for I30); the
++        # bisection over (hint-1, n] reads every probe above its turn red, as plain bisection does. Arm S of the
++        # pre-registered gate scripts/mc_cl1015_hint_persistence.py (dcd8b4ce), PROVISIONAL R-CL1015-1.
++        if probe(hint - 1) is False:
++            lo = hint - 1
++            if probes_needed(n - lo) > max_probes:
++                return {"label": UNKNOWN, "why": f"an earlier close's turn at state {hint} narrows the window to "
++                                                 f"{n - lo} commits, which need {probes_needed(n - lo)} probes, "
++                                                 f"over the budget of {max_probes}", "probes": probes}
++        elif over:
+             return {"label": UNKNOWN, "why": f"an earlier close's turn at state {hint} did not reproduce here, and "
+                                              + over_why, "probes": probes}
+-    lo, hi = 0, n
++    narrowed = lo > 0
++    hi = n
+     while hi - lo > 1:
+         mid = (lo + hi) // 2
+         r = probe(mid)
+@@ -190,6 +200,8 @@
+     if probe(lo) is not False or probe(hi) is not True:
+         return {"label": UNKNOWN, "why": f"the turn between states {lo} and {hi} did not reproduce on the "
+                                          "confirming re-run (a flake, or more than one cause)", "probes": probes}
++    if narrowed:
++        return {"turn": hi, "probes": probes, "hinted": hi == hint, "narrowed_by": hint}
+     return {"turn": hi, "probes": probes}
+ 
+ 
+@@ -258,8 +270,11 @@
+     if "turn" not in r:
+         return Cause(node, "test", r["label"], r["why"], probes=r["probes"])
+     k = r["turn"]
+-    e, probes, note = events[k - 1], list(r["probes"]), ("; an earlier close's turn, re-proved here"
+-                                                         if r.get("hinted") else "")
++    # CL-1015: "re-proved here" only when the bisection over the states after the hint came back to it
++    note = ("; an earlier close's turn, re-proved here by bisection over the states after it" if r.get("hinted")
++            else f"; an earlier close's turn at {hint_sha[:10]} was not today's: the search after it found a later "
++                 f"turn" if r.get("narrowed_by") else "")
++    e, probes = events[k - 1], list(r["probes"])
+     if e.repo == "code" and between is not None:
+         found, more, rnote, cands = refine_code_turn(node, states[k - 1][0], e, states[k][1], between=between,
+                                                      probe=probe)

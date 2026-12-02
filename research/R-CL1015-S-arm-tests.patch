@@ -1,0 +1,71 @@
+diff --git a/tests/test_cl1015_hint_persistence.py b/tests/test_cl1015_hint_persistence.py
+new file mode 100644
+index 00000000..97e72682
+--- /dev/null
++++ b/tests/test_cl1015_hint_persistence.py
+@@ -0,0 +1,65 @@
++"""F233 / CL-1015: a hint must not name an old turn for a red that went green and red again (arm S, R-CL1015-1).
++
++Plants (RED on the code before the build) and their GREEN twins (same path, healthy history). The note is
++research/R-CL987-CL1015-turn-persistence.md; the arm built in find_turn is the one its pre-registered gate selected
++(scripts/mc_cl1015_hint_persistence.py: S, the hint narrows bisection to the states after it).
++"""
++from __future__ import annotations
++
++from adaptive_apex.governance import red_cause as RC
++
++
++def colours(*red_runs):
++    """red_at(i) for a history red on each half-open [a, b) run (b None = to the head)."""
++    def red_at(i):
++        return any(a <= i and (b is None or i < b) for a, b in red_runs)
++    return red_at
++
++
++# ------------------------------------------------------------------ CL-1015: the hinted branch of find_turn
++def test_plant_a_hint_on_a_red_green_red_history_names_the_later_turn():
++    """F122 -264's shape: an earlier close proved state 20; the red was cleared at 40; today's red turned at 90."""
++    r = RC.find_turn(100, colours((20, 40), (90, None)), hint=20)
++    assert r.get("turn") == 90, r
++
++
++def test_plant_an_over_budget_window_does_not_fall_back_to_an_old_hint():
++    """Over the bisection budget, today accepts the old hint's pair. The narrowed window (hint-1, n] is what must fit
++    the budget, and here it does not: the answer is UNKNOWN, never the old turn."""
++    r = RC.find_turn(5000, colours((10, 40), (4990, None)), hint=10)
++    assert r.get("turn") != 10, r
++    assert r.get("label") == RC.UNKNOWN, r
++
++
++def test_twin_a_correct_hint_on_a_monotone_history_is_still_found():
++    r = RC.find_turn(100, colours((20, None)), hint=20)
++    assert r.get("turn") == 20 and r.get("hinted"), r
++
++
++def test_twin_a_hint_narrows_the_search_and_costs_no_more_than_bisection():
++    red_at = colours((20, None))
++    with_hint = RC.find_turn(1000, red_at, max_probes=10 ** 6, hint=20)
++    without = RC.find_turn(1000, red_at, max_probes=10 ** 6)
++    assert with_hint["turn"] == without["turn"] == 20
++    assert len(with_hint["probes"]) <= len(without["probes"]) + 1, (with_hint["probes"], without["probes"])
++
++
++def test_twin_a_wrong_hint_whose_parent_reads_red_falls_back_to_plain_bisection():
++    red_at = colours((20, None))
++    with_hint = RC.find_turn(100, red_at, hint=60)
++    assert with_hint.get("turn") == 20 and not with_hint.get("hinted"), with_hint
++
++
++def test_twin_bisection_without_a_hint_is_unchanged():
++    r = RC.find_turn(100, colours((37, None)))
++    assert r["turn"] == 37 and r["probes"][:2] == ["100:red", "0:green"]
++
++
++def test_locate_names_the_later_commit_and_says_the_hint_was_not_todays():
++    events = [RC.Event("code", f"{i:040x}", i, "S-old" if i < 50 else "S-new") for i in range(1, 101)]
++    red = colours((20, 40), (90, None))
++    c = RC.locate_test_red("t::x", closer="S-me", before=("c0", "v0"), events=events,
++                           probe=lambda node, code, vault: red(0 if code == "c0" else int(code, 16)),
++                           cluster_of=lambda s, t: None, hint_sha=events[19].sha)
++    assert c.commit == events[89].sha and c.session == "S-new", c
++    assert "re-proved here" not in c.evidence, c.evidence

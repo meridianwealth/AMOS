@@ -51,6 +51,14 @@ printed and carried on its cause (`Cause.seconds`); a turn an EARLIER close loca
 first as a `hint` and re-proved here, never taken (38% of the record's probes were spent re-locating such turns);
 and the selector runs once per commit per close (`red_cause_probe.close_causes`). No time budget decides a label.
 That would be a new number gating CL-611's re-run, so it is Hussain's to set.
+
+*(Dated note, 2026-12-02, F233 / CL-987, session A5:)* a gate the window read as the fold's own regression was
+labelled OWN on ANY green-to-red pair, even when a later pair's state, carrying that commit, read GREEN (F182 -247:
+da3d8f64, then 1fb578b6). `contradicted_turns` finds such turns; `handoff_check.attribution_of` reads a gate whose
+every turn is contradicted UNATTRIBUTED (which blocks exactly as FOLD does: no verdict moves), and `gate_causes`
+labels it UNKNOWN with the contradicting state named. Not ENV, and not excused: a commit can make a gate flaky (Lam
+et al. 2020; Haben et al. 2023). The test path's hint has the same flaw (CL-1015): its fix gives back CL-878's saving
+and waits on R-CL1015-1 (`research/R-CL987-CL1015-turn-persistence.md`).
 """
 from __future__ import annotations
 
@@ -289,6 +297,25 @@ def _gate_name(item: str) -> str:
     return item.split(":", 1)[0].split(" (", 1)[0].strip()
 
 
+def contradicted_turns(pairs: Sequence[dict], *, failing: Iterable[str], green: str = "GREEN"
+                       ) -> Dict[str, List[str]]:
+    """F233 / CL-987: each turn of a gate's (parent, commit) pairs (`handoff_check.attribute_fold_gates`, first-parent
+    order, oldest first) that a LATER pair contradicts: turn commit -> the later commits whose parent or own state
+    read `green`. Such a state carries the turning commit and passed, so the turn is not shown to cause the head's
+    red (F182 -247: da3d8f64 GREEN->RED, then 1fb578b6 GREEN->GREEN). A turn with no later GREEN is not here: it
+    persisted, or nothing after it ran. A later green is weak evidence of innocence (Gruber et al. 2021; Haben et al.
+    2023), so a contradicted turn reads UNKNOWN, never ENV or PEER."""
+    failing = set(failing)
+    out: Dict[str, List[str]] = {}
+    for i, p in enumerate(pairs):
+        if p.get("at_parent") in failing or p.get("at_commit") not in failing:
+            continue
+        later = [q["commit"] for q in pairs[i + 1:] if green in (q.get("at_parent"), q.get("at_commit"))]
+        if later:
+            out[p["commit"]] = later
+    return out
+
+
 def gate_causes(detail: dict, *, closer: str, commits: Sequence[dict],
                 selects: Callable[[Sequence[str], str], bool],
                 cluster_of: Callable[[str, int], Optional[str]]) -> List[Cause]:
@@ -302,6 +329,16 @@ def gate_causes(detail: dict, *, closer: str, commits: Sequence[dict],
             out.append(Cause(g, "gate", UNKNOWN, f"no result at the fold's head: {item[:200]}"))
         elif any(w in item for w in ("TIMEOUT", "ERROR")):
             out.append(Cause(g, "gate", ENV, f"timed out or errored, not a verdict on the code: {item[:200]}"))
+        elif ((detail.get("attribution") or {}).get(g) or {}).get("verdict") == "UNATTRIBUTED" and \
+                contradicted_turns(detail["attribution"][g].get("pairs") or [], failing=("RED", "TIMEOUT", "ERROR")):
+            # CL-987: every turn the window found was contradicted by a later GREEN state carrying it; the close
+            # still blocks (UNATTRIBUTED, as FOLD did), but no fold commit is named as the cause
+            ct = contradicted_turns(detail["attribution"][g]["pairs"], failing=("RED", "TIMEOUT", "ERROR"))
+            said = "; ".join(f"{c[:10]} turned it failing, then {', '.join(x[:10] for x in later)} (carrying it) "
+                             f"read GREEN" for c, later in ct.items())
+            out.append(Cause(g, "gate", UNKNOWN, f"no fold commit is shown to cause it: {said}; a flake under load "
+                                                 f"or a later turn. Still blocking: {item[:160]}",
+                             candidates=[c[:10] for c in ct]))
         else:
             out.append(Cause(g, "gate", OWN, f"the fold's own regression by its (parent, commit) window: "
                                              f"{item[:200]}"))

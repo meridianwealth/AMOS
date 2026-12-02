@@ -1873,6 +1873,9 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
 #: appends to (the ledger, benchmark.py, fold_clusters.py, id_registry.py).
 #: Known gap: a fold commit that is GREEN on its own parent and RED only with
 #: a LATER peer commit reads NOT_FOLD. PROVISIONAL, with the assistant (CL-105).
+#: *(Dated note, 2026-12-02, F233 / CL-987, session A5:)* a turn a LATER pair contradicts (its parent or its commit,
+#: a state carrying the turn, read GREEN) does not make the gate the fold's: with every turn contradicted the gate
+#: reads UNATTRIBUTED, which blocks as FOLD does (`red_cause.contradicted_turns`).
 FOLD, NOT_FOLD, UNATTRIBUTED = "FOLD", "NOT_FOLD", "UNATTRIBUTED"
 #: F118 / CL-567 (2026-11-06): a gate the commit does not hold. A gate peers added after a long fold's
 #: base read "new in the fold" and blocked its close unattributed, because a missing gate read as ERROR
@@ -1900,8 +1903,12 @@ def _attr_note(att: dict) -> str:
 def attribution_of(pairs: List[dict]) -> str:
     """Pure: FOLD, NOT_FOLD or UNATTRIBUTED from one gate's (parent, commit) pairs."""
     from adaptive_apex.governance import release_gates as RG
-    if any(p["at_parent"] not in RG.FAILING and p["at_commit"] in RG.FAILING for p in pairs):
-        return FOLD
+    from adaptive_apex.governance import red_cause as RC
+    turns = [p for p in pairs if p["at_parent"] not in RG.FAILING and p["at_commit"] in RG.FAILING]
+    if turns:
+        # F233 / CL-987: a turn a LATER pair contradicts (a state carrying it read GREEN) does not make the gate
+        # the fold's; with every turn contradicted it is UNATTRIBUTED, which blocks exactly as FOLD does
+        return FOLD if len(RC.contradicted_turns(pairs, failing=RG.FAILING)) < len(turns) else UNATTRIBUTED
     if not pairs or any(v in (RG.TIMEOUT, RG.ERROR) for p in pairs
                         for v in (p["at_parent"], p["at_commit"])):
         return UNATTRIBUTED

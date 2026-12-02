@@ -168,5 +168,81 @@ The gate side (CL-987) moves no figure and needs no simulation: its proof is a r
 
 *(results appended after the scored runs)*
 
-**Agreement:**
-*(appended after the build)*
+### Results (2026-12-02, appended; nothing above is changed)
+
+**Every run counted.** Two smoke runs at 20 worlds, seed 1, unscored, before dcd8b4ce (above). Then:
+- **Run 1**, fixed seeds 987 and 1015, 2,000 worlds per cell
+  (`artifacts/mc_cl1015_hint_persistence/run1_fixed_seeds.json`): GREEN. C1 PASS on both seeds: TODAY's hint names
+  the old turn in every W2 and W2R world at flake 0 (wrong rate 1.0 at every n). Selection: **S** on both seeds; C4
+  LOST.
+- **Run 2**, fresh seed 20261202 (`run2_fresh_seed_20261202.json`): GREEN, S, C4 LOST.
+- **Run 3**, `--shipped S` on all three seeds after the build (`run3_shipped_S.json`): **RED as committed**. C5 PASS
+  (the shipped find_turn equals S on every world), but C1 FAIL, because the gate's T arm read the SHIPPED function,
+  which was then S. The gate is at fault, not the build. Fixed ALONE: T is `arm_T`, a frozen copy of the hinted
+  branch at 347b573d, which is exactly what runs 1 and 2 scored. No criterion, world or seed moved.
+- **Run 4**, `--shipped S` with the frozen T, all three seeds (`run4_shipped_S_frozen_T.json`): GREEN. C1 PASS, C5
+  PASS, S.
+
+**Readings, seed 987, flake 0.** Wrong turn on W2 / W2R, by arm:
+
+| n | B | T (today) | S | P1 | P2 | G |
+|---|---|---|---|---|---|---|
+| 200 | 0.73 / 0.66 | 1.0 / 1.0 | 0.55 / 0.44 | 0.63 / 0.45 | 0.47 / 0.28 | 0.25 / 0.08 |
+| 1200 | 0.71 / 0.63 | 1.0 / 1.0 | 0.56 / 0.43 | 0.66 / 0.44 | 0.50 / 0.27 | 0.26 / 0.06 |
+
+Mean probes on a CORRECT hint (W1), n = 200 / 1200: B 11.7 / 14.3, T 6.0 / 6.0, S 10.8 / 13.3, P1 7.0 / 7.0,
+P2 8.0 / 8.0, G 12.7 / 15.3.
+
+Why the other arms fell:
+- P1 and P2 failed C2 at flake 0.10 (W2 wrong 0.41 and 0.31 against B's 0.21 to 0.31).
+- G failed C3 on the max-probe bound under flake: a falsely confirmed pair gallops, 28 against B's 15 + 4 + 2.
+- No arm passed C4.
+
+### THE FINDING: the fix gives back CL-878's saving, so the CL-1015 half is NOT built live
+
+S costs about one probe less than plain bisection on a correct hint, where CL-878's shortcut cost 6. **CL-878's
+saving was only honest under monotonicity**, which no source supports for this estate's histories and F122 refutes.
+Shipping S would turn red tests CL-878 pinned to the shortcut (`tests/test_cl878_close_localisation_cost.py`:
+`test_plant_a_proven_hint_is_found_in_six_probes`, `test_a_hint_locates_a_window_past_the_bisection_budget`,
+`test_plant_an_earlier_close_s_turn_is_tried_first_and_reproved`: 17 collected, 14 passed, these 3 failed under S,
+measured in wt-A5 2026-12-02, 32 min), and its gate's
+H2 and H4 (`scripts/mc_cl878_turn_hint.py`). Three rules forbid landing it now:
+- S1: never land a known regression.
+- R3: never change another check in the same act as a build.
+- S10: the trade is cost against correctness on a mechanism another build pre-registered.
+
+So:
+- **CL-987 is BUILT live** (below).
+- **CL-1015's arm S is built and proved, and kept as two patches** that apply at the build's base:
+  - `research/R-CL1015-S-arm-red_cause.patch` (find_turn, locate_test_red);
+  - `research/R-CL1015-S-arm-tests.patch` (3 plants RED on the live code, 4 twins).
+- **R-CL1015-1**, for Hussain via amos-assistant, recommendation **(a)**:
+  - **(a)** adopt S, and retire CL-878's six-probe tests and the gate's H2 and H4 by a dated note, as superseded.
+  - **(b)** keep today's hint and record CL-1015 as a stated limit: the cause's evidence would say "pair re-proved
+    only", and the peer draft would hold rather than name the commit.
+  - **(c)** G: it names the latest turn best (6 to 8% wrong on recent re-turns) at more probes than plain bisection.
+
+### CL-987 built (live)
+
+`red_cause.contradicted_turns` (pure), `handoff_check.attribution_of` (a gate whose every turn is contradicted reads
+UNATTRIBUTED), `red_cause.gate_causes` (labels it UNKNOWN, naming the contradicting states). Plants
+`tests/test_cl987_gate_turn_persistence.py`: 3 RED on the code before the build
+(`test_plant_a_fold_turn_a_later_state_contradicts_is_not_FOLD`, `test_contradicted_turns_names_the_later_green_state`,
+`test_plant_an_unpersisted_turn_is_labelled_UNKNOWN_not_OWN_and_the_close_stays_blocked`), and 7 of 7 GREEN after.
+
+**Replay R2** (`research/replay_cl987_attribution.py`, over the 171 close outputs): 21 FOLD lines; 18 unchanged; 3
+moved FOLD -> UNATTRIBUTED (F140 -24 and F15 -244 `mc_commit_route`, F182 -247 `mc_f52_executor_writes`); **0 close
+verdicts moved**. Exactly as pre-registered. Consumer gates `mc_cl572_close_queue`, `mc_cl599_close_results` and
+`mc_cl689_line_room`: rc 0.
+
+**What the mechanism does that the check does not require:**
+- The evidence names the contradicting states, so an owner can see why the cause is not theirs to revert.
+- It reads every turn: a later persisted turn keeps FOLD.
+
+**Agreement:** the three legs AGREE on CL-987. The code's own pairs show the contradiction. The research says a
+later green is weak evidence of innocence, so the label is UNKNOWN and never an excuse. The record replay moves
+exactly the 3 lines measured and no verdict. They agree on the CL-1015 DEFECT: the code probes nothing above the
+hint; Saha and Gligoric, FACF and Couder all assume monotonicity; the record's F122 is a re-turn. They DISAGREE on
+the cost. CL-878's measured saving (38% of probes, A13's replay) assumed what the literature only assumes and F122
+refutes, and the gate shows that no arm keeps the saving without losing correctness on re-turns. Resolved toward the
+measurement, and routed as R-CL1015-1 rather than built over another build's pre-registration.
