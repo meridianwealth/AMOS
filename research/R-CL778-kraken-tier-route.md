@@ -502,3 +502,9 @@ The graded sources of section 7, grade first:
 | A | Kraken exchange trading rules (S7) | wash trading prohibited; STP |
 | A | Kraken proof of reserves (S8) | fiat outside the attestation |
 | C | SMU release on Moore & Christin (S9); FTX filing via CNBC (S10) | exchange failure, named not sized |
+
+## 17. LEFTOVERS (2026-12-02, session A15; the hand stops here on amos-assistant's word, research to station 3 done)
+
+- DRAFT F269-KRAKEN-AOP-RUNG: the door row for P (the fee ladder cannot express an AoP rung; K09; tier 1), REFUSED OWNER_BUSY and held by amos-assistant. The draft is whole in section 11.
+- LIMIT — a fresh step-4 pre-registration is owed and NOT made. The RED-at-ceiling finding: the first pre-registration's RED arm (n=11 CENSORED >= 0.95) is unreachable, because (1 - 0.00806)^11 = 0.915 caps it. The fresh one should set RED at the analytic ceiling minus 0.01 and size SAMPLED at about 900 so that P(judged >= 373) >= 0.9 (680 gave about 0.50). It informs only: the 13.2 recommendation does not move on it.
+- RULING CL-778: the act (when, and in which currency) is Hussain's, after P lands; no route ruling is asked (379 stands).
