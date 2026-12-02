@@ -116891,3 +116891,15 @@ RULINGS: CL-875 q2 RULED by Hussain, *"no"* (R-CL875-1 q2: not widened to MSCI I
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1538 — R-CL801-1 RULED by Hussain, "approved": a paper fill is charged its instrument's registry rate on its own bar date, and a date with no schedule is recorded UNPRICED, never zero (option T′) (session amos-assistant; 2026-12-02)
+
+**What was presented.** R-CL801-1 (F95 / CL-801; G10 CP-PAPER-SIG, ruling 737's condition 3; note `research/R-CL801-1-paper-sig-condition-3.md`, ask_readiness READY; four steps by A3, prereg b6f24992 amended 30673be5, gate b4fa0acf / 244c0f4a, results 0f196d24). Paper charged a class figure (5.51 bps a side) that under-charges 41 of 43 equity strategies, with ATEYY the worst at x0.9886 over 5 fills. 41 of 68 live paper fills predate their schedule's recorded_at. 46 of 46 live paper strategies resolve a registry rate today, so condition 3 is met for the instruments and the gap is temporal. Proposal T′: (1) from the build on, step_paper charges the registry rate on each fill's bar date (737 condition 2); (2) a bar with no schedule known on its date is recorded UNPRICED, never zero; (3) every decision reader prices an UNPRICED fill at the judge-day registry (T2's restate convention) or reads the strategy UNMEASURED; (4) the sizer replays the paper path exactly, not by additive netting; (5) the 68 stored fills stay (append-only) and are corrected by readers at judge time. Break-test: gate run 2 PASSES on seeds 801, 20261202 and 3034705327, and each of its 4 plants reads RED (run 1 VOID on a mis-built plant, kept and disclosed). Known gap: a new admission runs UNPRICED until its schedule is registered. Not decided here: (a) re-opening 737 for a declared class fallback; (b) restarting the forward window for the 68 recorded fills.
+
+**What is ruled.** Hussain, in amos-assistant's session, verbatim: *"approved"*. T′ is to be built by A3 under F95. CL-801 was a kept kind (live orders or money, notional; ledger 0766b79b), so this word is the build's authority.
+
+RULINGS: CL-801 RULED by Hussain, *"approved"* (R-CL801-1 option T′, items 1-5 as presented). Questions (a) and (b) are not ruled.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
