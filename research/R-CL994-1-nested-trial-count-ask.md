@@ -106,4 +106,42 @@ sqrt(ln N'/ln N), the scale of E[max SR]):
 C1. The defect that is real today is the silence: the reading cannot say it saw the look. Step 2 researches what N
 counts and whether a look that selects nothing is a trial; step 3 recommends.
 
+## 2. Step 2 — research at each break, graded, quoted from full text (2026-12-02)
+
+**Four-step: step 2 of 4.** A research leg fetched and read every source below in full text this session
+(2026-12-02). None is carried over from another note. `research/R-CL774-gate/sources.md` holds a White quote and a
+DSR quote, and both were fetched again here. Grades follow addendum 411.
+
+| Grade | Source, depth read | Verbatim, with location | Bears on |
+|---|---|---|---|
+| B (López de Prado was then a Senior MD at Guggenheim Partners, which sells investment management) | Bailey & López de Prado (2014), "The Deflated Sharpe Ratio", *JPM*. Author PDF of 2014-07-31, full text | p.9: *"the number of independent trials involved in the selection of the investment strategy (N)."* App. A.3, p.14: *"It is critical to understand that the N used to compute E[max{SR_n}] corresponds to the number of independent trials. Suppose that we run M trials, where only N trials are independent, N<M. Clearly, using M instead of N will overstate E[max{SR_n}]."* p.15: *"correlation is a limited notion of linear dependence."* | C1 breaks: a flat look is a trial at correlation 1 to its parent, so counting it is "M instead of N". p.15 is why C2 alone breaks on a scaled look (lower-tail correlation 0.53). |
+| B (the same seller interest as above) | López de Prado & Lewis (2019), "Detection of false investment strategies using unsupervised learning methods", *Quantitative Finance*. SSRN preprint of 2018-11-01, full text, read from a third-party mirror (flagged) | Abstract: *"the number of effectively uncorrelated trials carried out in the context of a discovery"*. §3 item 3, p.6: *"Trials that belong to the same strategy tend to be highly correlated among themselves ... This clustering of trials around heterogeneous strategies leads to a hierarchical structure"*. | C2: a look at the same strategy falls in that strategy's own cluster. That is how `read_pool` already counts the parent EPISODE. ONC's distance is linear, so tail dependence is not covered (the same limit as above). |
+| A (White disclosed his funders, NeuralNet R&D Associates and QuantMetrics R&D Associates, his own firm, and a patent on the method, U.S. 5,893,069) | White (2000), "A Reality Check for Data Snooping", *Econometrica* 68(5). Full text | Abstract, p.1097: *"Data snooping occurs when a given set of data is used more than once for purposes of inference or model selection."* Example 2.2, p.1100: *"An important special case is S0 = 1, the buy and hold strategy."* p.1115: *"the p-value stays flat for modest stretches, due to the relatively high correlation among the forecasts."* | **Argues the other way on O0 and G.** A recorded test is still a second inferential use of the same data, so "gates nothing" does not by itself take the look out of the family. His family is many models against ONE benchmark, so a second benchmark is a new null that his framework does not treat. |
+| A | Hansen (2005), "A Test for Superior Predictive Ability", *JBES* 23(4). Postprint, full text | §6: *"it is necessary to account for the full data exploration before making a legitimate statement about significance."* §2.4: *"the poorly performing alternatives cannot simply be omitted from the analysis."* §5, on Table 6: *"the results in panel B do not control for the 3,304 forecasting models that were compared to the benchmark in the initial analysis"*. The SPAc p rose from 4.8% to 10% when those models were added back. | **Argues the other way.** Every model compared during the exploration enters the family. Under G alone, the count would change only after the look had already shaped something. |
+| A (Harvey & Liu distribute a free Matlab haircut program; nothing is sold) | Harvey & Liu (2015), "Backtesting", *JPM*. Full text | p.16: *"Correlation affects multiple testing, in that it effectively reduces the number of independent tests."* p.22: *"we need to use judgment on an important input—the number of tests"*. | The count is a judged input, and correlation reduces it. This argues against C1's raw add. |
+| C (an unrefereed manuscript argued from worked examples; it sells nothing) | Gelman & Loken (2013), "The garden of forking paths", manuscript of 2013-11-14. Full text | Abstract: *"Researcher degrees of freedom can lead to a multiple comparisons problem, even in settings where researchers perform only a single analysis on their data."* §1.2: *"if you accept the concept of the p-value, you have to respect the legitimacy of modeling what would have been done under alternative data."* | **Argues the other way, at grade C.** The criterion is contingency, not selection. It shapes the reading only and decides nothing. |
+| not gradable on the 411 scale (regulator guidance, not peer-reviewed, sells nothing); used for definitions only | FDA (2022), "Multiple Endpoints in Clinical Trials", Guidance for Industry. Full text | §III.A.2, p.7: *"Exploratory endpoints do not need multiplicity adjustment because they are generally not used to support conclusions."* §II.C, p.6: *"A descriptive analysis that is not included in the prespecified multiple-testing strategy should not be presented ... in ways that imply a statistically rigorous conclusion"*. §IV, p.14: *"non-inferiority and superiority can be tested without multiplicity adjustment because the null hypotheses ... are naturally ordered"*. | Supports O0 or G for a recorded-only look, on one condition: the look is not presented as rigorous. The station's record writes `spa_significant` and "significant at 0.05", which is exactly that presentation. Shapes; decides nothing. |
+| NOT USED | Harvey, Liu & Zhu (2016), *RFS* | not fetched | — |
+| NOT USED | ASA statement on p-values (2016): only the press release was read | ABSTRACT ONLY — NOT USED | — |
+
+**What step 2 adds to step 1.**
+- **On counting a flat look (C1).** The A and B sources agree that N counts independent trials, not tests run
+  (Bailey and López de Prado, López de Prado and Lewis, Harvey and Liu). C1 is the raw count that R-CL-23 rules out.
+- **On "it selects nothing" (O0, G).** The sources disagree.
+  - Bailey and López de Prado (*"involved in the selection"*) and the FDA tie counting to use in a decision.
+  - White, Hansen and Gelman and Loken tie it to reuse of the data, whether or not the look selects.
+  - The disagreement is real, and on today's stores it decides nothing between O0 and C2. It does settle one thing:
+    "the station gates nothing" is not a reason to leave the look out silently. Under White and Hansen the look is
+    in the family. Under the counting rule R-CL-23 actually uses, it is in the family at the weight of its
+    correlation with what is already counted.
+- **On a scaled look (C2, C3).** Every source measures dependence by linear correlation, and Bailey and López de
+  Prado flag that limit themselves (p.15). No source covers a lower-tail correlation of 0.53. Counting a non-flat
+  look as its own trial is the conservative reading. That choice is made a priori: no source sets it.
+- **On the second benchmark.** No source treats one strategy tested against two benchmarks. White's family has one
+  benchmark, and the FDA's naturally ordered nulls are the only analogue found. So the station's own SPA p is
+  uncorrected against anything, and its record must not read as a corrected significance. That is a matter of
+  labelling, not of counting.
+- **New option F, carried into step 1 again.** Count the look as C2 or C3 does, and also label the station's
+  `spa_significant` as uncorrected for the programme's N, as the FDA's rule on presentation requires.
+
 RULINGS: none yet. This note will carry the ask R-CL994-1.
