@@ -116546,3 +116546,17 @@ RULINGS: CL-1015 RULED by Hussain, *"recommendation taken"* (R-CL1015-1: option 
 LEFTOVERS: none
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). The accepted_reds entry lands in its own commit after this one.
+
+## Addendum 1528 — R-LAW-4 rung 2 on A1 REVERSED by Hussain, "a": A1 keeps working; one of its three refusal rows is reversed, so A1 stands at rung 1 with every refusal explained (session amos-assistant; 2026-12-02)
+
+**What was presented.** A1 stood at R-LAW-4 rung 2 (addendum 943; `adaptive_apex/governance/sanction_ladder.py`): three REFUSE rows in 14 days (ef292e4c2a2d-0, 63f5d01319cb-0, 17c35b80f70f-0), all the same act, a read-then-write one-liner on a vault working copy, each explained in A1's own addenda (17c35b80f70f-0 in addendum 1511). Rung 2 meant no new hand while the row stands, with the record put to Hussain. The choice, as amos-assistant put it: (a) A1 keeps working, its next hand F03 / CL-1026; (b) A1 holds until the ladder clears. Recommendation (a): the slip is understood, and the vault register is now restored and watched.
+
+**What is ruled.** Hussain, in amos-assistant's session, verbatim: *"a"*. A1 keeps working. Under R-F121-3 (addendum 985), reversal is by a SANCTION REVERSED line in an addendum he has ruled. The most recent row is reversed; the other two stay on the record, so A1 reads rung 1. Every refusal in the window is explained, so claims are not refused.
+
+SANCTION REVERSED: 17c35b80f70f-0
+
+RULINGS: R-LAW-4 rung 2 on A1 RULED by Hussain, *"a"* (A1 keeps working; refusal row 17c35b80f70f-0 reversed).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
