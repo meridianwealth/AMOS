@@ -7,7 +7,7 @@ here, the recommendation built PROVISIONAL (`tools/fold_claim.py claim --provisi
 direction of 2026-11-20, ledger 0766b79b), and the provisional and its break-test sent to
 amos-assistant. Only the live act (the standing loop running the new index from a release) waits.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Why this note exists.** A2's note, `research/R-CL729-index-terms.md`, did the research and asks
 R-CL729-1 (adopt `fh|300`), but `tools/ask_readiness.py` reads it NOT READY, and that cannot be
@@ -161,3 +161,56 @@ behaves on a RANKING rather than on estimation error. Both are for the simulatio
   the tilt's move (no trigger; one new constant); (H) a heavy-tailed prior (no trigger; no
   Poisson-gamma form read). A2's (A), a derived prior strength, stays rejected (A2 §14, harmful).
 - **F2's scope, from Sinha & Rao:** the edge patch also moves β. Measured in step 3.
+
+## 3. Step 3 — the refined set and the recommendation
+
+### 3.1 Each step-2 remedy broken on the store before it is carried
+
+Measured in session on step 1's record (`artifacts/cl729_fresh/step1_forward_run1.json`, F5 rows: the
+23 patches with ≥ 100 attempts; hit yields rounded there to three places, so the pooled β reads 11.25
+here against F5's 11.0).
+
+| remedy | on today's store | break | carried? |
+|---|---|---|---|
+| **K** — a patch whose own count is improbable under its synthetic prior (prior-predictive P(≤ own count) < 0.05, synthetic above its class mean) loses its tilt: its prior becomes the class mean (β → 0 for that patch alone), β itself is unchanged, and the patch is REPORTED | HK falls from 1st (0.0157) to 0.0017; the top five become US/semis 0.0117 (9 in 569), KR 0.0064, CH 0.0057, UK 0.0045, forex 0.0043, each with passes of its own | uses the data twice (Nott et al. 2020); 0.05 is a conventional level, chosen a priori, not fitted; it is a one-sided switch (only a prior ABOVE the class mean is dropped) | **yes**, as `fhK` |
+| **K2** — K, and β re-fitted without the conflicted patches | β moves from 11.25 (6.25–15.75) to **26.25 (17.5–35.25)**: the two intervals do not overlap. One patch holds β down (Sinha & Rao's point, measured) | a re-fit on one exclusion doubles every other patch's tilt: F2 moves to the next edge patch instead of being cured; small N (one patch decides β) | **no** (breaks on the store) |
+| **L** — limited translation: no patch's yield above the one-sided 95% Poisson upper bound of its own rate (3/n at 0 passes) | HK capped at 3/233 = 0.0129, **still first** above US/semis 0.0117 | the cap binds (0.0129 < 0.0157) but does not cure the measured case: at 0 passes, 3/n falls below US/semis's 0.0117 only past n ≈ 257 | **no** (does not move the verdict on the store: by R3 that is the finding) |
+| **H** — a heavy-tailed prior | not built: no Poisson-gamma form was read (O'Hagan & Pericchi's formal results "do not begin to address" such models) | an unread construction would be an a-priori model | **no**; recorded as LIMIT L8 |
+| A2's **A** (derived prior strength) | — | measured harmful (A2 §14) | no |
+| A2's **C** (two-level class means) | commodity's prior 0.00123 instead of the floor | +0.018 where a class shows no passes, below MATERIAL (A2 §14) | carried as a build-time option, as A2 offered |
+
+### 3.2 The recommendation, stated before anything is pre-registered
+
+**R-CL729-1, restated: adopt `fhK|300`** — A2's `fh|300` with remedy K:
+
+1. the index's yield is each patch's judged-pass rate shrunk (N0 = 500, A2's a-priori strength)
+   toward its class mean × exp(β(h_p − h_c)); β and the class means fitted within class by Poisson
+   ML at each phase boundary and frozen for the phase; the first fit at the adoption tick;
+2. **K**: at the same boundary fit, a patch whose own count has prior-predictive probability < 0.05
+   under its synthetic rate, where that rate exceeds its class mean, takes the class mean as its
+   prior for the phase, and the fit record lists it by name with its expected and observed passes
+   (A2's report (iv) becomes the rule's own record);
+3. the yield rescaled to rung-1 units (its attempt-weighted pool mean equals the pool hit yield), so
+   the exploration bonus (P-R15) and the cost step keep their units;
+4. P-R24's depletion scale moves 24 → 300 (derived from data, A2 M6, confirmed forward at §1.3 F2);
+5. a boundary fit whose β interval covers 0 is recorded and the index then behaves as `post`;
+6. C (two-level class means) is NOT taken in the provisional build (below MATERIAL); it stays an
+   option for Hussain.
+
+**What decides between `fhK` and A2's `fh` in step 4:** K must not lose more than NO_LOSS anywhere
+and must cut the zero-pass focus share where F2 bites. If `fhK` does not qualify, or ties `fh` within
+0.01 (the simpler wins), the recommendation reverts to A2's `fh|300` with report (iv), and that is the
+finding.
+
+**Alternatives carried for the ask:** B `post|300` (no slope; best only where the store had no
+within-class signal); C status quo (the index ranks least-mined first, §1.2).
+
+### 3.3 What step 4 must test, and the worlds it needs
+
+- A2's six worlds (confounded, aligned, mixed, mixed_flat, mixed_wide, sparse_class), draw for draw
+  (imported), and one new world **edge**: mixed_wide with one equity patch per world moved to the
+  top of its class's hit range with its true rate at the class mean (the HK case, derived from data:
+  HK's hit 0.815 against equity's 0.61, its observed 0 in 233). It is F2's scenario, which A2's
+  worlds made rare.
+- Variants: `hit|24` (shipped, the plant), `post|300`, `fh|300`, `fhK|300`.
+- New seeds; MATERIAL and NO_LOSS as A2 §8.
