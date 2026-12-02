@@ -139,7 +139,7 @@ Fetched 2026-11-30 by a research leg. Grades follow addendum 411. Each source is
 |---|---|---|---|---|---|
 | S1 | blockchain.com chart page, https://www.blockchain.com/explorer/charts/hash-rate | full text | C (the vendor on its own chart, not measured) | *"The estimated number of terahashes per second the bitcoin network is performing in the last 24 hours."* and *"Real-time data is obtained from multiple sources and may be delayed due to system performance issues."* | Which 24 hours a 00:00 timestamp names, any publication delay, any revision policy |
 | S2 | blockchain.info API, https://api.blockchain.info/charts/hash-rate?timespan=10days&format=json&sampled=false | full response | E (one observation) | `"period":"day"`; the newest point x=1795651200, **2026-11-26 00:00 UTC**, fetched on 2026-11-30 | One fetch; no window definition |
-| S3 | DefiLlama API, https://api.llama.fi/v2/historicalChainTvl/Ethereum | full response | E (one observation) | last entry `{"date":1795996800,"tvl":35833664340}`, **2026-11-30 00:00 UTC**, on the fetch day | Whether that point is live or final |
+| S3 | DefiLlama API, https://api.llama.fi/v2/historicalChainTvl/Ethereum | full response | E (one observation) | last entry `{"date":1795996800,"tvl":35833664340}`, **2026-11-30 00:00 UTC**, on the fetch day | Whether that point is live or final ; **NOT USED** (dated 2026-12-02, session A9: the endpoint's newest value is LIVE, so no quote of it can be re-read verbatim. The checker's re-fetch (run a3f28365) read the same date at tvl 35823139093 against this row's 35833664340, PARTIAL by construction. The claims that leaned on S3 are restated in section 8 on their remaining support) |
 | S4 | DefiLlama adapter guide, mirrored at https://docs.astar.network/docs/build/integrations/dapp-listing/defillama | full text, a mirror | C | *"when we backfill chart data for your protocol, past timestamps will also be input."* | How often existing points are overwritten |
 | S5 | ALFRED API documentation, https://fred.stlouisfed.org/docs/api/fred/alfred.html | full text | B (the St. Louis Fed documents its own archive; it sells nothing) | *"ALFRED® archives FRED® data by adding the real-time period when values were originally released and later revised."* Its example: January 1990 unemployment, first reported on February 2, 1990 at 5.3%, *"was revised to 5.4 percent"* on March 8, 1996 | Macro data; it stores release dates the PUBLISHER gives, which our vendors do not |
 | S6 | Croushore & Stark (2001), *J. Econometrics* 105(1) | abstract only | A | *"This paper presents the concept and uses of a real-time data set"* | **NOT USED** for any claim (abstract only) |
@@ -480,3 +480,44 @@ PARTIAL). That is stated here and left for the ask, not cured in this act.
 the research (B: QuantConnect, custom data has no market hours; E: Fonseca, source stamps out of scope)
 agree that the stamp must be declared, not inferred. They disagree on the size of K: run 1 measured 8,
 and today's store gives 7. That is inside sampling, and run 2 is the out-of-sample reading.
+
+## 8. Status of R-CL856-1: what is READY now, and what waits on run 2 (2026-12-02, session A9, on Hussain's word, addendum 1551)
+
+**R1 cured by marking S3 NOT USED** (its row in section 2 says why). A live endpoint's newest value cannot
+be quoted so that a checker re-reads it verbatim: every re-fetch reads a later value. The two claims that
+leaned on S3 are restated here on what remains:
+
+- "Our vendors state no release time (S1, S3)", in sections 2 and 5. This rests on S1 (C, the vendor's own
+  chart page, which states a 24-hour estimate and no release time) and on the absence of any stated
+  release in S4 (C, DefiLlama's adapter guide). It is unchanged in substance, and now carries one fewer
+  source.
+- "TVL's newest point is forming", in section 2. The evidence is now the re-fetch record itself: two reads
+  of the same date (2026-11-30) gave two values, 35833664340 then 35823139093. Grade E, our own two
+  observations. TVL's lag enters no K: R-c's K is the hash-rate sightings', and TVL's only reader,
+  `xs_aux_momentum`, was retired by CL-575 (section 3.2).
+
+**READY now (steps 1 to 3, and the provisional build):**
+
+- **Option R-c, recommended in section 3.4.** Its break-test is in 3.3 and its run-1 plants in section 5:
+  3 of 3 hold, and B1 holds, with R's violation share 0 of 45, and 0 of 30 near midnight.
+- **Built PROVISIONAL at b9bfd4a0** (section 7, ledger addendum 1522). The owner is
+  `series/aux_availability.py`. K is measured from the store: K = 7 days on 48 sightings, 2026-12-02.
+- **R-b (`newest_by_series` on every vintage row) is LIVE**, because it decides nothing.
+
+**What the ask is now:** may `r_aux_trend` read through the owner? That is, flip
+`run_specifications.AUX_AVAILABILITY` to True.
+
+**WAITS on run 2 (section 6, pre-registered at 35f2b871; due when the near-midnight subset of new
+sightings reaches 29, about 2026-12-31 at the measured 0.94 a day):**
+
+- **Adoption by the registered rule.** Run 1's rule read NO ASK, because B2 failed: O0's near-midnight
+  violation share was 0.833, below the 0.90 bar. The note records that the bar was the
+  pre-registration's own fault, and it was not re-scored. Run 2 restates B2 with its reason and runs out
+  of sample.
+- **What run 2 decides:** adopt R iff the plants, B1 and B2 hold and run 2's K is at most run 1's K + 2.
+- **Until then the flag stays False and no aux_trend verdict moves.** A yes now would flip it ahead of
+  run 2. The recommendation is to wait for run 2, because it cannot be hurried and costs only the time
+  it takes.
+
+**The defect stands measured either way.** aux_trend read a date the store did not hold on 39 of 45
+run-1 sightings. The held flag means that defect still runs in the library backtest until the flip.
