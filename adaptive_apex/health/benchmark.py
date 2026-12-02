@@ -2776,6 +2776,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the H37 master says the opportunity list is awaited; addendum 223 landed
     # it under a ruled criterion
     "CL-1032": "K05",
+    # Kraken dust_floor returns 0.0 for an unread ordermin; consumer says
+    # None, never zero (L23 a)
+    "CL-1034": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

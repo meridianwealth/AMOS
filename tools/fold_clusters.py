@@ -616,7 +616,7 @@ CLUSTERS = (
                   "reachable only since L12 fixed F1 (73 exhaustive schedules "
                   "moved STUCK->DOUBLE_SEND, every one at venue quantity <= one "
                   "order)",
-        rows=("116", "181", "465", "810"),
+        rows=("116", "181", "465", "810", "1034"),
         founded_on=("116",),
         files=("adaptive_apex/runtime/order_race_harness.py",
                "scripts/mc_order_races.py"),
