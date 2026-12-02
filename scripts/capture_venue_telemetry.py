@@ -198,10 +198,24 @@ def main(argv=None) -> int:
         one_cycle(captured_on, captured_at)
         return 0
     while True:
+        reading = None
         try:
-            session_poll(captured_at)
+            reading = session_poll(captured_at)
         except Exception as exc:                        # the loop outlives a poll
             print(f"[fill_capture] session poll failed: {type(exc).__name__}", flush=True)
+        # F85 / CL-286: on an authenticated US session day, read the US quote's
+        # grade once (connectors/ibkr_entitlement.py). Never raises.
+        if reading is not None:
+            try:
+                from adaptive_apex.connectors import ibkr_entitlement as ibe
+                row = ibe.maybe_probe(_http(), _gateway(), REPO / ibe.RECORD_REL,
+                                      observed_at=captured_at, session_state=reading.state)
+                if row is not None:
+                    print(f"[fill_capture] us entitlement probe: {row['verdict']} "
+                          f"({row['grade'] or 'no grade'})", flush=True)
+            except Exception as exc:                    # the loop outlives the probe
+                print(f"[fill_capture] us entitlement probe failed: {type(exc).__name__}",
+                      flush=True)
         try:
             one_cycle(captured_on, captured_at)
         except Exception as exc:                        # the loop outlives a cycle

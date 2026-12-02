@@ -879,6 +879,58 @@ def ibkr_session(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
         IBS.SESSION_REL, 50)], []
 
 
+def _sampler_realtime_us_since(root: str, day: str) -> bool:
+    """Whether the IBKR quote sampler's store holds a US row with a realtime
+    sample dated on or after `day`: addendum 1045 (ii)'s comparison begun."""
+    rows = _read_jsonl(os.path.join(root, "data", "health", "ibkr_quote_spreads.jsonl")) or []
+    return any(str(r.get("symbol", "")).upper().endswith(".US")
+               and int(r.get("realtime") or 0) > 0
+               and str(r.get("run_on") or "") >= day for r in rows)
+
+
+def ibkr_entitlement(root: str) -> Tuple[List[Candidate], List[str]]:
+    """F85 / CL-286: the account serves a US quote REALTIME on the API, as the
+    fill-capture loop's probe RECORDED it (`connectors/ibkr_entitlement.py`;
+    this rule asks the gateway nothing). Addendum 1045 (R-CL286-1) waits on
+    *"the account reports the entitlement"*. P2, two episodes, each keyed on
+    its own instant: the ARRIVAL, raised until the sampler's store holds a
+    realtime US row from that day on (clause (ii)'s comparison begun); and a
+    LAPSE, a settled non-realtime read after the newest realtime one. A
+    delayed or not-subscribed read with no realtime before it raises nothing:
+    that waits on Hussain's account act, already on the record as a ruling."""
+    try:
+        from adaptive_apex.connectors import ibkr_entitlement as IBE
+        st = IBE.state(IBE.read_rows(os.path.join(root, IBE.RECORD_REL)))
+    except Exception as e:
+        return [], [f"us entitlement probe record unreadable: {e!r}"]
+    if not st["n"]:
+        return [], ["us entitlement probe: no row yet (the fill-capture loop writes it "
+                    "on an authenticated US session day)"]
+    newest = st["newest"] or {}
+    diag = [f"us entitlement probe: newest {newest.get('verdict')} "
+            f"({newest.get('grade') or 'no grade'}) at {newest.get('observed_at')}"]
+    if st["lapsed_at"]:
+        return [Candidate(
+            P2, f"us_entitlement:LAPSED:{st['lapsed_at']}", "US_ENTITLEMENT_LAPSED",
+            "US REALTIME QUOTES LAPSED",
+            (f"the IBKR API served SPY.US realtime, then read {st['lapsed_verdict']} at "
+             f"{st['lapsed_at']}",
+             "a US quote sampled now is not realtime; the 1045 (ii) comparison cannot run",
+             "check the account's market-data subscriptions and API acknowledgement"),
+            IBE.RECORD_REL, 50)], diag
+    first = st["first_realtime"]
+    if first and not _sampler_realtime_us_since(root, str(first)[:10]):
+        return [Candidate(
+            P2, f"us_entitlement:REALTIME:{first}", "US_ENTITLEMENT_LIVE",
+            "US REALTIME QUOTES READ: ADDENDUM 1045 (ii) OWED",
+            (f"the IBKR API served SPY.US realtime at {first}",
+             "addendum 1045 (ii) is owed: the delayed-against-realtime comparison and the "
+             "US spread re-measurement (scripts/ibkr_quote_spread.py on the stratified subset)",
+             "the session handed F85 runs it; this clears when the sampler records a realtime US row"),
+            IBE.RECORD_REL, 50)], diag
+    return [], diag
+
+
 #: F116 / CL-405 — what the operator does about each refusal cause. Read from
 #: the module's own refusal texts and tools; no repair here is automatic, by
 #: `receipts.py`'s rule that repair is an operator act.
@@ -1155,7 +1207,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  executor_faults(root, now=now), register_shape(root, daemon_alive=daemon_alive), shared_file_loss(root),
                  assignment_conditions(root), receipt_chain(root),
                  convention_proposals(root), close_results(root, now=now), clear_rule(root, now=now),
-                 ibkr_session(root, now=now), disk_space(root, now=now)):
+                 ibkr_session(root, now=now), ibkr_entitlement(root), disk_space(root, now=now)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []
     for c in cands:                      # one candidate per key, first wins
