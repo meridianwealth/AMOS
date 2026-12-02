@@ -119,7 +119,7 @@ kind.
   its result was known, which `check_order`'s rule and §25 refuse; and there
   is nothing to backfill, since 0 notes name the lens's items.
 
-### What step 1 leaves for step 2
+### Left open for the sources
 
 1. Does the literature support a claim-typed (risk-based) checklist over a
    fixed one, and does it say how compliance with a checklist should be
