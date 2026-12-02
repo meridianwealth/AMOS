@@ -1,0 +1,81 @@
+{
+ "gate": "mc_cl994_nested_count",
+ "prereg": "dd40d5e9",
+ "mode": "on HEAD",
+ "r24": {
+  "red": [
+   "PLANT_SILENT: R2 with one term removed or broken, must fail I4",
+   "PLANT_RAW: R2 with one term removed or broken, must fail I1",
+   "PLANT_NO_NEW_CELL: R2 with one term removed or broken, must fail I2",
+   "PLANT_FLAT_ONLY: R2 with one term removed or broken, must fail I3",
+   "PLANT_LATE: R2 with one term removed or broken, must fail I5",
+   "I6 writer leg on HEAD: run_nested_test leaves w_form None (a BUILD plant)"
+  ],
+  "green": [
+   "R2: the cell term, the w_form term and the disclosure record over the shipped read_pool"
+  ],
+  "same_path": "every arm reads the same planted Trial rows through the shipped pool_deflation.read_pool; the writer leg runs the real run_nested_test and run_station",
+  "seeds": {
+   "fixed": [
+    994,
+    20261202
+   ],
+   "fresh": "--seed, recorded"
+  }
+ },
+ "seeds": [
+  {
+   "seed": 994,
+   "worlds": 200,
+   "r2_failures": {},
+   "r2_failure_examples": [],
+   "plant_worlds_red": {
+    "PLANT_SILENT": 200,
+    "PLANT_RAW": 134,
+    "PLANT_NO_NEW_CELL": 123,
+    "PLANT_FLAT_ONLY": 165,
+    "PLANT_LATE": 183
+   }
+  },
+  {
+   "seed": 20261202,
+   "worlds": 200,
+   "r2_failures": {},
+   "r2_failure_examples": [],
+   "plant_worlds_red": {
+    "PLANT_SILENT": 200,
+    "PLANT_RAW": 134,
+    "PLANT_NO_NEW_CELL": 113,
+    "PLANT_FLAT_ONLY": 165,
+    "PLANT_LATE": 178
+   }
+  }
+ ],
+ "writer_leg": {
+  "flat": {
+   "status": "RAN",
+   "gates": false,
+   "nested_w_form": null,
+   "r2_adds_for_this_look": 1
+  },
+  "volatility-scaled": {
+   "status": "RAN",
+   "gates": false,
+   "nested_w_form": null,
+   "r2_adds_for_this_look": 1
+  }
+ },
+ "i6_writer_green": false,
+ "i6_gates_false": true,
+ "i7": true,
+ "scale": {
+  "n0": 17732,
+  "looks": 14856,
+  "r2_flat_count": 17732,
+  "r2_bar_ratio": 1.0,
+  "c1_count": 32588,
+  "c1_bar_ratio": 1.030633986795081,
+  "note": "every look flat and in a counted cell adds 0 under R2 (I1); the measured +4 a month from uncounted cells is 1.000138 a year"
+ },
+ "verdict": "PASS"
+}

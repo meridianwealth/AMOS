@@ -418,4 +418,54 @@ Anything else is RED, and the RED is kept in the results.
 says it counts. A RED on I1 to I5 means the reader is wrong. A RED on I7 means R2 moves the bar, and the
 recommendation is restated.
 
-RULINGS: none yet. This note will carry the ask R-CL994-1.
+## 9. Step 4 results (2026-12-02; these answer the pre-registration committed at dd40d5e9, gate alone at ddcf5ad4)
+
+**Simulation leg:** scripts/mc_cl994_nested_count.py (blob f0f296a4, unchanged since ddcf5ad4). The run records are
+`research/cl994/gate_run_fixed.json` and `research/cl994/gate_run_fresh_474876493.json`, printed by the gate and
+copied as they stood.
+
+**Verdict on HEAD: PASS on all three seeds**, by section 8's rule. The seeds were 994, 20261202 and fresh 474876493;
+the fresh one was drawn with `secrets.randbelow`, and no earlier run used it.
+
+| Seed | Worlds | R2 failures (I1–I5) | PLANT_SILENT (I4) | PLANT_RAW (I1) | PLANT_NO_NEW_CELL (I2) | PLANT_FLAT_ONLY (I3) | PLANT_LATE (I5) |
+|---|---|---|---|---|---|---|---|
+| 994 | 200 | none | 200 RED | 134 RED | 123 RED | 165 RED | 183 RED |
+| 20261202 | 200 | none | 200 RED | 134 RED | 113 RED | 165 RED | 178 RED |
+| 474876493 | 200 | none | 200 RED | 134 RED | 116 RED | 164 RED | 186 RED |
+
+The plants that are not RED in every world are the expected ones. PLANT_RAW, PLANT_NO_NEW_CELL and PLANT_FLAT_ONLY
+can only fail where the world has a look of the kind they mishandle. For example, q = 0 worlds have no uncounted cell,
+and v = u = 0 worlds have no non-flat look.
+
+- **I6, the writer leg, on the real `run_station`.**
+  - Both strategies (`flat` and `volatility-scaled`) RAN, and `as_record()["gates"]` reads False.
+  - The `-NESTED` trial's `w_form` reads **None for both**, so R2 counts each look +1.
+  - That is the build plant, RED on HEAD, as pre-registered: today's writer would make R2 overcount every flat look.
+  - The build's test must turn it green, and so must `--after-build`.
+- **I7, the scale.** At the measured N0 = 17,732 and 14,856 looks a year, all flat:
+  - R2 adds 0 for a look in a counted cell;
+  - the measured +4 a month from uncounted cells moves the bar by 1.000138 a year, under 1.001;
+  - C1 would take N to 32,588, a bar ratio of 1.0306.
+
+**What the results do not show.** They show that R2 counts what it says it counts. They do not show that a scaled
+look IS a new cluster: that +1 was chosen a priori in step 3, and no source covers lower-tail dependence. They also do
+not test C1 against R2 as a ruling. That choice is Hussain's, and the gate records C1's scale for him.
+
+**Agreement:**
+- **The code:** `read_pool` already counts the parent EPISODE only through its cell, and a flat look's stream is the
+  development stream by code identity.
+- **The record:** the live pool and judged rows give +4 in 30 days under R2, against +1,222 under C1. 3,661 EPISODE
+  trials carry `w_form`, and the `-NESTED` writer sets none.
+- **The research:** the A and B sources count independent trials, not tests run.
+- **These three agree on R2 for a flat look.**
+- **They DISAGREE on a look that selects nothing.** White, Hansen and Gelman–Loken would count it whatever its use;
+  Bailey and López de Prado and the FDA tie counting to selection. R2 sits between them: the look is in the family,
+  at R-CL-23's clustered weight, and it is named on every reading.
+- **They also disagree on tail dependence.** No source covers it, and R2 takes the side that cannot understate N.
+
+**The ask, R-CL994-1.** Does a recorded-only nested look enter g2's effective trials?
+- **Recommended: R2 with G as a guard**, built PROVISIONAL.
+- **The alternative is C1:** +1 per look, about +14,868 a year, with the bar ×1.031.
+- If he rules C1, the change is one term in the same reader.
+
+RULINGS: none yet. R-CL994-1 goes to amos-assistant for Hussain, READY on `tools/ask_readiness.py`. This note will carry the ask R-CL994-1.
