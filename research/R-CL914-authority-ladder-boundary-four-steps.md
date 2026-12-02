@@ -1,0 +1,370 @@
+# R-CL914-1 — the authority ladder never steps: what a boundary is for a nightly suite (F245-AUTHORITY-LADDER-NEVER-STEPS, CL-914): four steps
+
+**Four-step: step 1 of 4**
+
+Session A8, worktree wt-A8, from 2026-12-02. Handed from batch B-2026-12-02b (Hussain, 2026-12-02:
+"all 14 with the four research ones built provisionally"): the four steps, then the recommendation
+built PROVISIONAL with its break-test, sent to amos-assistant. Only a live act waits on his word.
+
+Carried, and read in full before this note was written (not re-researched; cited by section):
+`research/R-CL114-freeze-board-unread.md` (session A14), its STEP 1 section 1.0, STEP 2, the "STEP 1
+AGAIN" section's layer 2 (S0), (S1), (S2), and STEP 4 RESULTS items 2 and 3. That note named CL-914's
+three options and broke each; it made no recommendation on them ("It is its own ask with its own four
+steps").
+
+## Route (R4, in order; the claim with its FILE and QUOTE)
+
+**The claim.** `adaptive_apex/health/authority.py` `SuiteRecord.step_at_boundary`, docstring:
+*"One step per phase, at boundaries only (M-R2/M-R3 pattern). Demotion is immediate via quarantine;
+promotion is stepped."*, and in its body *"Repair path: recall re-measured at 1.0 lifts to
+AMBER_ONLY"*. It is the only code that sets a rung to RED_TRIGGER and the only code that lifts
+QUARANTINED. `grep -rn step_at_boundary --include=*.py .` on 2026-12-02 (wt-A8 at 0a72353a) finds it
+in `authority.py`, three test files and `scripts/mc_cl114_1_enrolment.py` (a gate), and in no nightly,
+loop or tool. `scripts/run_health_checker.py` builds the ladder (line 308), applies the night's runs
+(`apply_to_ladder`, line 352) and persists it (line 948), and never steps it.
+
+1. *Our own cached data:* `data/health/authority_ladder.json` (live, 2026-12-02 04:29): FOUR of six
+   suites QUARANTINED, every one with `mutation_recall` 1.0 and `consecutive_false_alarms` 0, which are
+   the repair path's own conditions: `correct.mutation_drill` since 2026-10-23, `double_loop.reask`
+   since 2026-11-01, `alive.deadlines` since 2026-11-19, `productive.charts` since 2026-11-26. On
+   2026-11-20 A14 measured two. The claim survives and has grown.
+2. *The function's own docstring* says the rung moves at boundaries. It names no caller and no
+   boundary.
+3. *Provenance and its scope:* the module docstring: *"The ladder is the same one the testing loop
+   rules for channels (M-R2/M-R3): one step per phase, at boundaries, shrunk toward initial."* The
+   estate's ONE definition of a phase boundary is `adaptive_apex/prospecting/phase_calendar.py`
+   (*"The phase calendar — the ONE place a "phase boundary" is decided."*; `PHASE_BASIS` = *"phase =
+   calendar quarter; chosen a priori, UNRULED"*). Its scope is the prospecting fabric and the testing
+   loop's composition wire; the health ladder does not import it.
+4. *Who consumes the rung:* `SuiteRecord.eligible_for_red` (a QUARANTINED suite is not eligible),
+   `effective_outcome` (only RED_TRIGGER lets a RED stand), `authority_gate.effective_outcomes`, and
+   from there `freeze_board.build_board` (the only automatic stop the estate has). Report lines:
+   `false_alarms.false_alarm_receipt` (*"quarantined: [...]"*) and `reporting/crew_activity.py`.
+5. *The store of what happened:* `freeze_board_history.jsonl`: every board empty since the board was
+   built (addendum 541; A14 counted 44 rows on 2026-11-20).
+6. *The ledger:* addendum 541 carries R-7 (Hussain, "1. yes"): a freeze board *"inert until a suite
+   earns RED under H12"*. No addendum names `step_at_boundary` (grep, 2026-12-02).
+7. External research: STEP 2 below.
+
+**The step that answered:** none explained it. Steps 2 and 6 returned silence about a caller, which
+under clause (b) is the claim SURVIVING. Clause (a) applies too: R-7's *"until"* and the code (no path
+to RED_TRIGGER) are two owners that disagree, and that contradiction is the finding.
+
+## Differential
+
+- **G1: the step was never wired** (an unbuilt intent). Evidence for: the function, its tests and the
+  docstring's "at boundaries" exist; nothing calls it; the ladder's persist sits after the night's
+  runs with no step between.
+- **G2: the step was deliberately left unwired** (a ruled inert state). Evidence against: R-7 rules
+  the board inert *until* a suite earns RED, which presumes a path; no ledger entry rules the ladder
+  frozen (grep); the quarantine note itself says *"repair and re-measure mutation recall before any
+  rung above QUARANTINED"*, which presumes an exit.
+- **G3: the step is wired somewhere this grep misses** (a dynamic call, a release copy). Evidence
+  against: the live ladder is the separator: four suites meet the exit conditions and sit
+  QUARANTINED for 6 to 40 days.
+- **Separating evidence:** the live ladder (G3 out) and the ledger's silence (G2 out). G1 stands. What
+  G1 does not settle is WHEN a step should happen, which is the ruling CL-914 names.
+
+## Gap (R3)
+
+**Missing:** a call that moves a suite's rung, and a stated meaning of "boundary" for a suite drilled
+every night. **What the system does today in its absence:** every RED from every checker is AMBER by
+`authority_gate`, for a reason that cannot change; a suite quarantined by H10 stays quarantined after
+its repair conditions are met; the false-alarm receipt reports four quarantines that nothing can end;
+and R-7's freeze board is inert with no "until".
+
+## Classification (drill step 6)
+
+A **NEW NUMBER in a decision path** if the answer carries a cadence or a cool-down that is not
+already ruled, and the decision path is the estate's only automatic stop (a freeze of
+`spawn_and_judge`, `promotions` or `level_moves`). That class parks a row for the sitting. Under
+Hussain's batch word of 2026-12-02 it is built PROVISIONAL instead, and the recommendation goes to
+amos-assistant with its break-test. Not money, not a venue order, not the universe, not compliance,
+not an append-only rewrite, not an external send.
+
+## Pre-mortem — "this was built and failed within a month: why?"
+
+1. A suite reached RED_TRIGGER on a quiet stretch and froze the creation loop on a false alarm, the
+   case A14's gate measured at about 64% of worlds for an unbarred DOUBLE_LOOP under nightly stepping.
+2. Quarantine became a one-night penalty (A14 layer 2, (S1)), so H10 stopped meaning anything.
+3. The step was wired in the nightly but a second writer (a re-run, a drill scratch ladder) stepped a
+   different file, or a same-night rerun stepped twice.
+4. A "repair" signal was read from something that is not a repair (a sweep commit touching the file).
+5. The step ran BEFORE tonight's false alarms were charged, so a suite was promoted on a night that
+   should have demoted it.
+
+## 1. Step 1 — each option broken alone, on the live record (2026-12-02)
+
+**Method.** A read-only replay of the live `data/health/harness_ledger.jsonl` (2026-09-04 to
+2026-12-02), `false_alarms.jsonl` and `closure_chain.jsonl`, per checker on its OWN receipt days,
+false alarms charged BY CHECKER (as `false_alarms.carried_record` does), through the SHIPPED
+`authority.SuiteRecord` with recall 1.0 (every drill scores 1.0 on the live ladder). The two barred
+suites are replayed UNBARRED (`NOT_ELIGIBLE_FOR_RED` cleared in the replay only), so each option's
+effect on them is visible. The script is at the end of this step, verbatim. All figures are derived
+from data, those three stores, read 2026-12-02 ~18:20Z.
+
+**The options.** A14's three, re-measured on twelve more nights, and four new ones:
+
+- **(S0)** never step (shipped).
+- **(S1)** step every night (`step_at_boundary` after the night's runs are applied).
+- **(S2)** step on a night one of the checker's orders reached REMEDIATION_APPLIED.
+- **(S3) NEW:** step at the estate's own phase boundary, `phase_calendar.is_boundary` (calendar
+  quarter), both ways. The literal reading of *"one step per phase"*, reusing the one module that
+  decides a boundary.
+- **(S4) NEW:** quarantine lifts on the first night after a commit to the checker's own module dated
+  on or after the quarantine (recall 1.0, consecutive 0); promotion at (S3). A repair read from git,
+  which A14 named as the missing fourth ("a repair recorded where the ladder can read it").
+- **(S5) NEW:** quarantine lifts after k consecutive clean nights with recall 1.0, evaluated nightly;
+  promotion at (S3). k = 20, the estate's matured-N floor (M-R2/M-R3, reused, nothing new chosen),
+  and k = 30, NIST 6.3.2's *"at least 30 more data points"* (A14 STEP 2.1, grade A, by analogy).
+- **(S6) NEW:** promotion on a statistically valid bound instead of the point rate: RED_TRIGGER only
+  when the one-sided 95% upper bound on the false-alarm rate is under `FALSE_ALARM_FLOOR`.
+
+### 1.1 The record, per checker
+
+| checker | run days | raw RED nights | false alarms (nights; most in one night) | rate vs floor 1/370 |
+|---|---|---|---|---|
+| ALIVE | 88 | 0 | 4 (2; 2) | 0.045, 17x |
+| ARCHITECTURE (barred) | 81 | 13 | 2 (2; 1) | 0.025, 9x |
+| CORRECT | 88 | 83 | 6 (5; 2) | 0.068, 25x |
+| DOUBLE_LOOP (barred) | 73 | 5 | 3 (2; 2) | 0.041, 15x |
+| GROUNDED | 83 | 58 | 5 (5; 1) | 0.048, 18x |
+| PRODUCTIVE | 83 | 11 | 31 (10; 16) | 0.37, 138x |
+
+Derived from data. Every suite carries at least two false alarms, so under the shipped H12 gate each
+needs more than 370 x k runs before its point rate is under the floor: ARCHITECTURE more than 740,
+the others more. **No suite on the record can reach RED_TRIGGER under any stepping rule for at least
+two years of clean nights.**
+
+### 1.2 Nights QUARANTINED, by option (nights at RED_TRIGGER: 0 for every checker under every option)
+
+| checker | (S0) never | (S1) nightly | (S2) on a change | (S3) quarter | (S4) git repair | (S5) k=20 | (S5) k=30 |
+|---|---|---|---|---|---|---|---|
+| ALIVE | 60 | 2 | 60 | 60 | 31 (1 lift) | 34 (1 lift) | 44 (1 lift) |
+| ARCHITECTURE | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CORRECT | 41 | 1 | 41 | 41 | 41 | 37 (1 lift) | 41 |
+| DOUBLE_LOOP | 27 | 1 | 27 | 27 | 27 | 20 (1 lift) | 27 |
+| GROUNDED | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PRODUCTIVE | 55 | 5 (4 lifts) | 55 | 55 | 55 | 55 | 55 |
+
+(The replay dates a quarantine from the checker's own record; the live ladder, younger than the
+harness ledger, dates ALIVE's from 2026-11-19. Derived from data.)
+
+### 1.3 Each option, broken alone
+
+**(S0) never.**
+- *Break S0-1:* R-7's ruled words are false as shipped (the Route, clause (a)).
+- *Break S0-2:* four of six suites are now in a quarantine with no exit (two on 2026-11-20). The
+  false-alarm receipt names them every night as if the state could end.
+- *Not a break, checked:* (S0) freezes nothing and promotes nobody, so on the record it is the safest
+  option for the loops.
+
+**(S1) nightly.**
+- *Break S1-1 (carried, A14 layer 2, re-measured):* quarantine lasts 1 to 5 nights in total. The
+  drills re-measure recall at 1.0 every night and one clean night zeroes the consecutive count, so
+  H10's *"until repaired"* is checked by nothing. PRODUCTIVE, 31 false alarms in 10 nights, is
+  released four times.
+- *Break S1-2 (carried, A14 STEP 4 RESULTS 1 and 2):* for a suite with NO false alarms on record,
+  nightly stepping promotes on night 60. The shipped H12 gate is passed at some night by about two
+  units in three of A14's simulated detectors, whose true rates span 1/1000 to 1/10.
+- *Break S1-3:* a same-night re-run of the nightly steps twice. `step_at_boundary` moves one rung a
+  call, so two calls carry QUARANTINED -> AMBER_ONLY -> RED_TRIGGER in one night for a suite that is
+  eligible. (On the record no suite is.)
+
+**(S2) on a documented change.**
+- *Break S2-1 (carried, re-measured):* one order in the whole closure chain reached
+  REMEDIATION_APPLIED (a CORRECT order, 2026-09-19), before CORRECT's quarantine. (S2) is (S0) on the
+  record.
+- *Break S2-2:* REMEDIATION_APPLIED records a remediation of what the order found, which for a false
+  alarm is nothing; a false alarm is CLEARED with *"no remediation applied"* (the false-alarm ledger's
+  basis, A14 STEP 1.1). The signal (S2) reads is the one a false-alarm order never carries.
+
+**(S3) quarter.**
+- *Break S3-1:* on the record it is (S0). Every quarantine began after the 2026-10-01 boundary; the
+  next boundary is 2027-01-01. A suite quarantined on 2 January waits 89 nights.
+- *Break S3-2:* it ties demotion to the quarter too, which the docstring forbids (*"Demotion is
+  immediate"*). Only promotion may wait for a boundary.
+- *Break S3-3:* the phase calendar's basis is *"chosen a priori, UNRULED"*. Reusing it adds no new
+  number, and it carries an unruled one into the stop path.
+
+**(S4) git repair.**
+- *Break S4-1, measured:* the one lift it gives (ALIVE) is commit b2eace58 of 2026-10-20, *"F98 /
+  CL-336 DONE ... no standing loop rewrites a store in place any more"*, a sweep of 71 write sites that
+  repaired nothing about ALIVE's false alarms. The commit that would lift DOUBLE_LOOP tomorrow is
+  8ccc9431 of 2026-12-02, *"F25 GOV-CITED-RULINGS BUILT"*, again unrelated. A touch is not a repair.
+- *Break S4-2:* a checker's behaviour lives outside its module too (the questions under
+  `adaptive_apex/health/`, its drill in `self_test.py`, the stores it reads), so a real repair can
+  land with no commit to the module and lift nothing.
+- *Break S4-3:* the nightly runs from a release (CL-244), so "a commit" must mean "a commit in the
+  adopted release"; dates in a working tree are not what ran.
+
+**(S5) a cool-down of k clean nights.**
+- *Break S5-1:* it measures quiet, not repair. A checker whose false alarms come in bursts passes a
+  cool-down between bursts (A14 STEP 4 RESULTS 3: a clustered checker shows a clean 60 nights 93% of
+  the time against 55% when independent). On the record PRODUCTIVE (16 in one night) never lifts at
+  k = 20 because its gaps are shorter, so here the cool-down holds the suite that most needs holding.
+- *Break S5-2:* k is a number in a decision path. k = 20 reuses the matured-N floor, ruled for
+  precision at matured N, not for a quiet spell; k = 30 is NIST's chart-limit rule by analogy (grade
+  A source, weak transfer). Neither is ruled for this use.
+- *Break S5-3:* at k = 30 only ALIVE lifts on the record; at k = 20 three suites lift after 20 to 37
+  nights. The choice moves real report lines.
+- *Not a break, checked:* a lift returns the suite to AMBER_ONLY, which turns a RED into AMBER exactly
+  as QUARANTINED does. On the record a lift changes report lines and nothing a loop reads.
+
+**(S6) promotion on a 95% upper bound.**
+- *Break S6-1:* it re-opens a settled design. `authority.py`'s docstring states the small-N honesty
+  rule (*"1/370 cannot be CERTIFIED from a short history. Authority therefore requires zero false
+  alarms over >= MIN_RUNS_FOR_RED recorded runs (the observable), while the floor governs
+  REVOCATION"*). Replacing it amends H12's working; it is not a choice of boundary.
+- *Break S6-2:* zero false alarms in n runs puts the 95% upper bound under 1/370 at n of about 1,107
+  (A14 STEP 2.4). It is (S0) for three years for a new suite and longer for every suite on record.
+- *Not a break, checked:* it is the only option under which a suite enrolled clean cannot reach RED
+  on 60 nights of quiet (Break S1-2).
+
+### 1.4 What is left for the research
+
+The options split into two independent decisions, and every option so far fixes both together:
+**(a) how quarantine ends** ((S1) one night, (S4) a touch, (S5) a quiet spell, (S0)/(S2)/(S3) never on
+the record) and **(b) when promotion is evaluated** ((S1) nightly, (S3) a quarter, (S6) on a bound).
+Decision (b) has no effect on any of the six suites for at least two years; decision (a) moves four
+of them now. Step 2 researches each separately: what ends a quarantine of a detector, and how often a
+criterion for authority may be looked at.
+
+### 1.5 The replay, verbatim (`py -3.14 replay_cl914.py <repo> <live data/health>`)
+
+```python
+"""R-CL914-1 step 1: each stepping option replayed on the live record. Read-only; prints JSON.
+
+    py -3.14 replay_cl914.py <repo with the code> <live data/health dir>
+
+Per checker, on its OWN receipt days of harness_ledger.jsonl, charging false_alarms.jsonl BY CHECKER
+(as false_alarms.carried_record does), through the SHIPPED authority.SuiteRecord with recall 1.0
+(every drill scores 1.0 on the live ladder, 2026-12-02). Barred suites (NOT_ELIGIBLE_FOR_RED) are
+replayed UNBARRED as well, so an option's effect is visible on the two checkers it would one day reach.
+
+Rules (when step_at_boundary, or a variant of it, is called):
+  S0 never        nothing steps (shipped)
+  S1 nightly      step_at_boundary after every night
+  S2 on_change    step only on a night one of the checker's orders reached REMEDIATION_APPLIED
+  S3 quarter      step only on the first night of a new phase (prospecting.phase_calendar.is_boundary)
+  S4 repair_git   quarantine lifts on the first night after a commit to the checker's own module
+                  dated on or after the quarantine date (recall 1.0, consecutive 0); promotion at S3
+  S5 cooldown_k   quarantine lifts after k consecutive clean nights (k = 20, 30); promotion at S3
+Each also reports raw-RED nights and the nights a raw RED would have been EFFECTIVE (rung RED_TRIGGER).
+"""
+import collections, json, os, subprocess, sys
+
+REPO, HEALTH = sys.argv[1], sys.argv[2]
+sys.path.insert(0, REPO)
+from adaptive_apex.health import authority as A  # noqa: E402
+from adaptive_apex.health.authority import QUARANTINED, RED_TRIGGER, AMBER_ONLY, SuiteRecord  # noqa: E402
+from adaptive_apex.health.false_alarms import SUITE_OF_CHECKER  # noqa: E402
+from adaptive_apex.prospecting.phase_calendar import is_boundary  # noqa: E402
+
+A.NOT_ELIGIBLE_FOR_RED.clear()   # replay unbarred: the bar is reported, not replayed
+
+
+def rows(name):
+    p = os.path.join(HEALTH, name)
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            line = line.strip().strip("\x00")
+            if line:
+                try:
+                    yield json.loads(line)
+                except ValueError:
+                    pass
+
+
+days_of = collections.defaultdict(set)
+red_days = collections.defaultdict(set)
+q_checker = {}
+for r in rows("harness_ledger.jsonl"):
+    c = r.get("checker")
+    if c in SUITE_OF_CHECKER:
+        d = str(r.get("run_on"))[:10]
+        days_of[c].add(d)
+        q_checker[r.get("question_id")] = c
+        if r.get("outcome") == "RED":
+            red_days[c].add(d)
+fa = collections.defaultdict(lambda: collections.defaultdict(int))
+for r in rows("false_alarms.jsonl"):
+    fa[r.get("checker")][str(r.get("recorded_on"))[:10]] += 1
+
+order_checker, remediated = {}, collections.defaultdict(set)
+for r in rows("closure_chain.jsonl"):
+    oid = r.get("order_id") or r.get("id")
+    qs = r.get("question_ids") or ([r.get("question_id")] if r.get("question_id") else [])
+    for q in qs:
+        if q in q_checker:
+            order_checker.setdefault(oid, q_checker[q])
+    st = r.get("state") or r.get("to") or r.get("status")
+    if st == "REMEDIATION_APPLIED" and oid in order_checker:
+        remediated[order_checker[oid]].add(str(r.get("on") or r.get("run_on") or r.get("at") or r.get("recorded_on"))[:10])
+
+
+def commit_days(checker):
+    path = f"adaptive_apex/health/checkers/{checker.lower()}.py"
+    out = subprocess.run(["git", "-C", REPO, "log", "--format=%cs", "--", path],
+                         capture_output=True, text=True).stdout.split()
+    return sorted(set(out))
+
+
+def lift(s):
+    s.rung = AMBER_ONLY
+    s.quarantine_note = None
+
+
+def replay(c, rule, k=None):
+    s = SuiteRecord(suite=SUITE_OF_CHECKER[c], mutation_recall=1.0)
+    commits = commit_days(c) if rule == "repair_git" else []
+    q_on = None
+    clean = 0
+    prev = None
+    qn = trig = eff = lifts = 0
+    for d in sorted(days_of[c]):
+        n = fa[c].get(d, 0)
+        was_q = s.rung == QUARANTINED
+        s.record_run(false_alarm=n > 0, run_on=d)
+        for _ in range(n - 1):
+            s.record_false_alarm(d)
+        if s.rung == QUARANTINED and not was_q:
+            q_on, clean = d, 0
+        clean = 0 if n else clean + 1
+        boundary = is_boundary(d, prev)
+        if rule == "nightly" or (rule == "on_change" and d in remediated[c]) or (rule == "quarter" and boundary):
+            before = s.rung
+            s.step_at_boundary()
+            lifts += before == QUARANTINED and s.rung != QUARANTINED
+        elif rule in ("repair_git", "cooldown"):
+            if s.rung == QUARANTINED:
+                ok = (any(q_on <= cd < d for cd in commits) if rule == "repair_git" else clean >= k)
+                if ok and s.consecutive_false_alarms == 0 and s.mutation_recall == 1.0:
+                    lift(s)
+                    lifts += 1
+            elif boundary:
+                s.step_at_boundary()
+        qn += s.rung == QUARANTINED
+        trig += s.rung == RED_TRIGGER
+        eff += s.rung == RED_TRIGGER and d in red_days[c]
+        prev = d
+    ok, why = s.eligible_for_red()
+    return {"final_rung": s.rung, "nights_quarantined": qn, "lifts": lifts, "nights_red_trigger": trig,
+            "effective_red_nights": eff, "runs": s.runs, "false_alarms": s.false_alarms,
+            "eligible_at_end": ok, "why": why}
+
+
+out = {"checkers": {}}
+for c in sorted(SUITE_OF_CHECKER):
+    d = sorted(days_of[c])
+    out["checkers"][c] = {
+        "first": d[0], "last": d[-1], "run_days": len(d), "raw_red_nights": len(red_days[c]),
+        "fa_total": sum(fa[c].values()), "fa_nights": len(fa[c]),
+        "max_fa_one_night": max(fa[c].values()) if fa[c] else 0,
+        "remediation_days": sorted(remediated[c]), "checker_commit_days": commit_days(c),
+        "S0_never": replay(c, "never"), "S1_nightly": replay(c, "nightly"),
+        "S2_on_change": replay(c, "on_change"), "S3_quarter": replay(c, "quarter"),
+        "S4_repair_git": replay(c, "repair_git"), "S5_cooldown20": replay(c, "cooldown", 20),
+        "S5_cooldown30": replay(c, "cooldown", 30)}
+print(json.dumps(out, indent=1))
+```
