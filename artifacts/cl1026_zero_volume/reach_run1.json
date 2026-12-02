@@ -1,0 +1,866 @@
+{
+ "summary": {
+  "files": 441,
+  "zero_volume_interior": 45006,
+  "zero_volume_close_moved": 26124,
+  "far_from_both": 104,
+  "series": {
+   "ARB-USD_CC": 19,
+   "ATLCY_US": 1,
+   "DNPLY_US": 2,
+   "DOGE-USD_CC": 2,
+   "FERG_US": 2,
+   "IMPUY_US": 2,
+   "LTC-USD_CC": 40,
+   "NOVO-B_CO": 32,
+   "XRP-USD_CC": 4
+  },
+  "with_daily_file": 104,
+  "date_in_daily": 73,
+  "far_in_daily": 23,
+  "reach_by_series": {
+   "ARB-USD_CC": 6,
+   "ATLCY_US": 1,
+   "DNPLY_US": 1,
+   "DOGE-USD_CC": 1,
+   "IMPUY_US": 1,
+   "LTC-USD_CC": 12,
+   "XRP-USD_CC": 1
+  },
+  "no_daily_file_series": []
+ },
+ "hits": [
+  {
+   "series": "ARB-USD_CC",
+   "date": "2015-09-09",
+   "ratio": 1.764,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2016-01-01",
+   "ratio": 2.168,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2016-01-19",
+   "ratio": 0.549,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2016-03-27",
+   "ratio": 0.554,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2016-05-02",
+   "ratio": 1.586,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2016-05-05",
+   "ratio": 1.992,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2016-07-05",
+   "ratio": 0.638,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2020-12-27",
+   "ratio": 0.498,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2021-01-28",
+   "ratio": 1.836,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2021-02-13",
+   "ratio": 1.651,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2021-03-13",
+   "ratio": 1.424,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2021-04-03",
+   "ratio": 0.728,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2021-04-16",
+   "ratio": 0.731,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2021-07-25",
+   "ratio": 1.375,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2021-09-02",
+   "ratio": 1.769,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2021-09-03",
+   "ratio": 1.594,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2021-09-17",
+   "ratio": 0.719,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2021-09-28",
+   "ratio": 0.243,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ARB-USD_CC",
+   "date": "2021-10-13",
+   "ratio": 3.584,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "ATLCY_US",
+   "date": "2002-01-23",
+   "ratio": 2.122,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "DNPLY_US",
+   "date": "2002-04-12",
+   "ratio": 0.468,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "DNPLY_US",
+   "date": "2002-04-23",
+   "ratio": 2.142,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "DOGE-USD_CC",
+   "date": "2013-12-16",
+   "ratio": 0.687,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "DOGE-USD_CC",
+   "date": "2013-12-19",
+   "ratio": 3.215,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "FERG_US",
+   "date": "2002-07-17",
+   "ratio": 0.573,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "FERG_US",
+   "date": "2002-09-13",
+   "ratio": 1.5,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "IMPUY_US",
+   "date": "2002-02-26",
+   "ratio": 1.535,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "IMPUY_US",
+   "date": "2002-12-23",
+   "ratio": 0.518,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2011-10-26",
+   "ratio": 0.733,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2011-10-27",
+   "ratio": 1.591,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2011-10-29",
+   "ratio": 1.438,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2011-11-06",
+   "ratio": 0.739,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2011-12-14",
+   "ratio": 1.377,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2011-12-20",
+   "ratio": 1.355,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-01-01",
+   "ratio": 1.597,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-01-04",
+   "ratio": 1.453,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-01-06",
+   "ratio": 0.643,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-01-22",
+   "ratio": 0.725,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-01-23",
+   "ratio": 0.73,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-01-26",
+   "ratio": 1.852,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-01-30",
+   "ratio": 1.396,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-02-01",
+   "ratio": 1.94,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-02-02",
+   "ratio": 1.689,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-02-04",
+   "ratio": 0.718,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-02-25",
+   "ratio": 0.632,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-02-26",
+   "ratio": 1.458,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-03-05",
+   "ratio": 1.462,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-05-28",
+   "ratio": 0.657,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-06-22",
+   "ratio": 1.447,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-07-04",
+   "ratio": 1.386,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-07-05",
+   "ratio": 1.4,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-07-07",
+   "ratio": 1.817,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-07-08",
+   "ratio": 1.422,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-07-10",
+   "ratio": 0.702,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-08-15",
+   "ratio": 0.696,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2012-08-16",
+   "ratio": 1.438,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2013-03-05",
+   "ratio": 1.399,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2013-03-10",
+   "ratio": 1.482,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2013-03-12",
+   "ratio": 1.499,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2013-04-01",
+   "ratio": 2.183,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2013-04-02",
+   "ratio": 1.732,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2013-04-03",
+   "ratio": 1.396,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2013-04-10",
+   "ratio": 0.665,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2013-04-11",
+   "ratio": 0.496,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2013-04-12",
+   "ratio": 1.503,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2013-11-18",
+   "ratio": 2.292,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2013-11-27",
+   "ratio": 1.918,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "LTC-USD_CC",
+   "date": "2013-12-18",
+   "ratio": 0.61,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2001-12-24",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2001-12-31",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2002-04-26",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2002-05-09",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2002-05-20",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2002-06-05",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2002-06-24",
+   "ratio": 1.996,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2002-12-24",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2002-12-31",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2003-04-17",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2003-05-16",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2003-05-29",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2003-06-05",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2003-06-09",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2003-12-24",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2003-12-31",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2004-04-08",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2004-05-07",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2004-05-20",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2004-05-31",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2004-12-24",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2004-12-31",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2005-03-24",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2005-04-22",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2005-05-05",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2005-05-16",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2005-12-26",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2006-04-13",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2006-05-12",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2006-05-25",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2006-06-05",
+   "ratio": 2.0,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "NOVO-B_CO",
+   "date": "2010-05-14",
+   "ratio": 1.998,
+   "daily_file": true,
+   "in_daily": false,
+   "far_in_daily": null
+  },
+  {
+   "series": "XRP-USD_CC",
+   "date": "2013-08-17",
+   "ratio": 1.81,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "XRP-USD_CC",
+   "date": "2013-09-17",
+   "ratio": 1.362,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "XRP-USD_CC",
+   "date": "2013-11-19",
+   "ratio": 0.662,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": false
+  },
+  {
+   "series": "XRP-USD_CC",
+   "date": "2013-11-25",
+   "ratio": 1.561,
+   "daily_file": true,
+   "in_daily": true,
+   "far_in_daily": true
+  }
+ ]
+}

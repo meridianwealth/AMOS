@@ -152,6 +152,10 @@ class AdjustedSource:
     superseded: Tuple[Candidate, ...] = ()
     ineligible: Tuple[Candidate, ...] = ()
     reason: str = ""
+    #: F03 / CL-1026: what `vendor_non_trading.drop` did to an `_ohlcv`
+    #: file's rows (None where the `_daily` file was chosen: the rule does
+    #: not run there, the daily product already omits those dates).
+    non_trading: Optional[dict] = None
 
     @property
     def adjusted(self) -> bool:
@@ -164,10 +168,13 @@ class AdjustedSource:
     def as_record(self) -> dict:
         """The block a record carries so it can be reproduced from the file
         it names (never from whichever file wins at read time)."""
-        return {"state": self.state, "reason": self.reason,
-                "chosen": self.chosen.as_dict() if self.chosen else None,
-                "superseded": [c.as_dict() for c in self.superseded],
-                "ineligible": [c.as_dict() for c in self.ineligible]}
+        rec = {"state": self.state, "reason": self.reason,
+               "chosen": self.chosen.as_dict() if self.chosen else None,
+               "superseded": [c.as_dict() for c in self.superseded],
+               "ineligible": [c.as_dict() for c in self.ineligible]}
+        if self.non_trading is not None:      # CL-1026: only where the rule ran
+            rec["non_trading"] = self.non_trading
+        return rec
 
 
 def symbol_from_stem(stem: str) -> str:
@@ -279,9 +286,23 @@ def resolve(stem: str, cache_dir) -> AdjustedSource:
         if ineligible:
             why += "; not eligible " + ", ".join(
                 f"{pathlib.Path(c.path).name} ({c.adjusted_basis})" for c in ineligible)
-        return AdjustedSource(stem, ADJUSTED_NEWEST, chosen,
-                              _rows(pathlib.Path(chosen.path), chosen.column),
-                              superseded, ineligible, why)
+        rows, nt = _rows(pathlib.Path(chosen.path), chosen.column), None
+        if chosen.suffix == "_ohlcv.csv":
+            # F03 / CL-1026: a bar the vendor's own two records agree was no
+            # trading day (zero volume here, absent from its daily product)
+            # is dropped and recorded. NOVO-B.CO's 55 holiday bars, 48 at 2x,
+            # reached this reader whenever the tie took `_ohlcv`.
+            from . import vendor_non_trading as _vnt
+            sib = next((c for c in cands if c.suffix != "_ohlcv.csv" and c.bars > 0), None)
+            rows, nt = _vnt.drop(
+                rows, _vnt.read_volumes(chosen.path),
+                [d for d, _ in _rows(pathlib.Path(sib.path), sib.column)] if sib else None,
+                sibling=pathlib.Path(sib.path).name if sib else "")
+            if nt["state"] == _vnt.DROPPED:
+                why += (f"; {len(nt['dropped'])} vendor non-trading day(s) dropped "
+                        f"(zero volume, absent from {nt['sibling']}; CL-1026)")
+        return AdjustedSource(stem, ADJUSTED_NEWEST, chosen, rows,
+                              superseded, ineligible, why, nt)
     raw = [c for c in cands if c.bars > 0]
     if raw:
         chosen = raw[-1]      # the daily file: the only raw candidate the order knows

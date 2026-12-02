@@ -1,0 +1,8072 @@
+{
+"000270_KO": [
+"ADJUSTED_NEWEST",
+"000270_KO_daily.csv",
+7612,
+"a87572f2551e1cfa"
+],
+"000660_KO": [
+"ADJUSTED_NEWEST",
+"000660_KO_daily.csv",
+7358,
+"55278c636fc8a86d"
+],
+"005930_KO": [
+"RAW_ONLY",
+"005930_KO_daily.csv",
+7632,
+"146ec8863011a97d"
+],
+"009150_KO": [
+"RAW_ONLY",
+"009150_KO_daily.csv",
+7633,
+"0ba66bc6d947ed5f"
+],
+"009540_KO": [
+"ADJUSTED_NEWEST",
+"009540_KO_daily.csv",
+6671,
+"0af4b50a10ef0d19"
+],
+"012330_KO": [
+"ADJUSTED_NEWEST",
+"012330_KO_daily.csv",
+7621,
+"e8e9356914779711"
+],
+"028260_KO": [
+"ADJUSTED_NEWEST",
+"028260_KO_daily.csv",
+2933,
+"4bbbc990b08ab27c"
+],
+"068270_KO": [
+"ADJUSTED_NEWEST",
+"068270_KO_daily.csv",
+5256,
+"66b7651ed503dad2"
+],
+"0G-USD_CC": [
+"ADJUSTED_NEWEST",
+"0G-USD_CC_daily.csv",
+437,
+"f4e8f17be138de68"
+],
+"1093_HK": [
+"ADJUSTED_NEWEST",
+"1093_HK_daily.csv",
+7947,
+"34a3f3ceed43b7fb"
+],
+"1177_HK": [
+"ADJUSTED_NEWEST",
+"1177_HK_daily.csv",
+6117,
+"1466064dccfb843d"
+],
+"1308_HK": [
+"RAW_ONLY",
+"1308_HK_daily.csv",
+3979,
+"fccfa2d4515f9254"
+],
+"1357_HK": [
+"ADJUSTED_NEWEST",
+"1357_HK_daily.csv",
+2451,
+"fb5ea8eeece252b9"
+],
+"1530_HK": [
+"ADJUSTED_NEWEST",
+"1530_HK_daily.csv",
+2826,
+"d3ae9218bc65c875"
+],
+"1801_HK": [
+"ADJUSTED_NEWEST",
+"1801_HK_daily.csv",
+1992,
+"f1c2fc909ec58d4a"
+],
+"1INCH-USD_CC": [
+"ADJUSTED_NEWEST",
+"1INCH-USD_CC_daily.csv",
+2168,
+"cb7f6bc2ba88f0b1"
+],
+"2015_HK": [
+"ADJUSTED_NEWEST",
+"2015_HK_daily.csv",
+1305,
+"bdaae859e173a029"
+],
+"2057_HK": [
+"ADJUSTED_NEWEST",
+"2057_HK_daily.csv",
+1518,
+"7c421c7c9b25a236"
+],
+"207940_KO": [
+"ADJUSTED_NEWEST",
+"207940_KO_daily.csv",
+2432,
+"2da25bde18316a79"
+],
+"2359_HK": [
+"ADJUSTED_NEWEST",
+"2359_HK_daily.csv",
+1960,
+"e9221a11c1a89e76"
+],
+"2367_HK": [
+"ADJUSTED_NEWEST",
+"2367_HK_daily.csv",
+1001,
+"54fc820856e38847"
+],
+"2423_HK": [
+"ADJUSTED_NEWEST",
+"2423_HK_daily.csv",
+1124,
+"24f515f3bd677faf"
+],
+"267260_KO": [
+"ADJUSTED_NEWEST",
+"267260_KO_daily.csv",
+2346,
+"7c9a006c77ffa1e7"
+],
+"2Z-USD_CC": [
+"ADJUSTED_NEWEST",
+"2Z-USD_CC_daily.csv",
+427,
+"e805dee3d53ef4d6"
+],
+"3606_HK": [
+"ADJUSTED_NEWEST",
+"3606_HK_daily.csv",
+2873,
+"3f643eee024fd4b8"
+],
+"373220_KO": [
+"ADJUSTED_NEWEST",
+"373220_KO_daily.csv",
+1184,
+"80a8c6b5a9ee3341"
+],
+"3750_HK": [
+"ADJUSTED_NEWEST",
+"3750_HK_daily.csv",
+383,
+"ee768c5534dc8539"
+],
+"3993_HK": [
+"ADJUSTED_NEWEST",
+"3993_HK_daily.csv",
+4813,
+"f0445a76daf1eb10"
+],
+"6181_HK": [
+"ADJUSTED_NEWEST",
+"6181_HK_daily.csv",
+599,
+"4b7d92ab12d29dbb"
+],
+"6618_HK": [
+"ADJUSTED_NEWEST",
+"6618_HK_daily.csv",
+1471,
+"caaff4c7f9907ce2"
+],
+"9633_HK": [
+"ADJUSTED_NEWEST",
+"9633_HK_daily.csv",
+1533,
+"5e4c3cd46f00da70"
+],
+"9863_HK": [
+"ADJUSTED_NEWEST",
+"9863_HK_daily.csv",
+1027,
+"6c87b94fef451fb7"
+],
+"9866_HK": [
+"ADJUSTED_NEWEST",
+"9866_HK_daily.csv",
+1163,
+"cd9c99baa935e7ca"
+],
+"9961_HK": [
+"ADJUSTED_NEWEST",
+"9961_HK_daily.csv",
+1385,
+"24238134814e6663"
+],
+"9992_HK": [
+"ADJUSTED_NEWEST",
+"9992_HK_daily.csv",
+1469,
+"031f98332af6fbca"
+],
+"A-USD_CC": [
+"ADJUSTED_NEWEST",
+"A-USD_CC_daily.csv",
+2065,
+"e705b348a869f989"
+],
+"AAAU_US": [
+"ADJUSTED_NEWEST",
+"AAAU_US_daily.csv",
+2085,
+"a9ff4893c05f04ea"
+],
+"AAPL_US": [
+"ADJUSTED_NEWEST",
+"AAPL_US_daily.csv",
+9298,
+"98b65a01ac619bc6"
+],
+"AB-USD_CC": [
+"ADJUSTED_NEWEST",
+"AB-USD_CC_daily.csv",
+885,
+"866e33308b0e3acd"
+],
+"ABBN_SW": [
+"RAW_ONLY",
+"ABBN_SW_daily.csv",
+7874,
+"a2cbcca8f047e276"
+],
+"ABBV_US": [
+"ADJUSTED_NEWEST",
+"ABBV_US_daily.csv",
+3516,
+"5939c40267fb5931"
+],
+"ABNB_US": [
+"ADJUSTED_NEWEST",
+"ABNB_US_daily.csv",
+1500,
+"e4d90e432fdbb414"
+],
+"ABT_US": [
+"ADJUSTED_NEWEST",
+"ABT_US_ohlcv.csv",
+9297,
+"6509aa56bb2854c1"
+],
+"ACA-USD_CC": [
+"ADJUSTED_NEWEST",
+"ACA-USD_CC_daily.csv",
+1772,
+"07643f6f81d114e2"
+],
+"ACGL_US": [
+"ADJUSTED_NEWEST",
+"ACGL_US_daily.csv",
+7855,
+"c540878215285be8"
+],
+"ACH-USD_CC": [
+"ADJUSTED_NEWEST",
+"ACH-USD_CC_daily.csv",
+2275,
+"d8713fd87d96bd5a"
+],
+"ACN_US": [
+"ADJUSTED_NEWEST",
+"ACN_US_ohlcv.csv",
+6380,
+"337db3f08e78866b"
+],
+"ACT-USD_CC": [
+"ADJUSTED_NEWEST",
+"ACT-USD_CC_daily.csv",
+3354,
+"3546c36188988b27"
+],
+"ADA-USD_CC": [
+"ADJUSTED_NEWEST",
+"ADA-USD_CC_ohlcv.csv",
+3348,
+"e4926421eab01f9b"
+],
+"ADBE_US": [
+"ADJUSTED_NEWEST",
+"ADBE_US_daily.csv",
+9298,
+"e1f9f70a9d2da249"
+],
+"ADDYY_US": [
+"ADJUSTED_NEWEST",
+"ADDYY_US_ohlcv.csv",
+5357,
+"8af1bacf60e6aaf4"
+],
+"ADI-USD_CC": [
+"ADJUSTED_NEWEST",
+"ADI-USD_CC_daily.csv",
+2422,
+"5bbdd7f87fb27c14"
+],
+"ADI_US": [
+"ADJUSTED_NEWEST",
+"ADI_US_daily.csv",
+9298,
+"f933e585af200e84"
+],
+"ADM_US": [
+"ADJUSTED_NEWEST",
+"ADM_US_ohlcv.csv",
+9297,
+"557c6f47f3e5c145"
+],
+"ADP_US": [
+"ADJUSTED_NEWEST",
+"ADP_US_daily.csv",
+9297,
+"d1c4bf59d3f92e98"
+],
+"ADSK_US": [
+"ADJUSTED_NEWEST",
+"ADSK_US_ohlcv.csv",
+9297,
+"41c598579793e300"
+],
+"ADX-USD_CC": [
+"ADJUSTED_NEWEST",
+"ADX-USD_CC_daily.csv",
+3440,
+"7beede315f0852e8"
+],
+"AEE_US": [
+"ADJUSTED_NEWEST",
+"AEE_US_daily.csv",
+9297,
+"fefe580380d3ed5e"
+],
+"AEM_TO": [
+"ADJUSTED_NEWEST",
+"AEM_TO_ohlcv.csv",
+9224,
+"4451597493fe07ab"
+],
+"AEP_US": [
+"ADJUSTED_NEWEST",
+"AEP_US_daily.csv",
+9297,
+"99c66ecd3adbbea7"
+],
+"AES_US": [
+"ADJUSTED_NEWEST",
+"AES_US_daily.csv",
+8922,
+"93aa876f511a56f0"
+],
+"AFL_US": [
+"ADJUSTED_NEWEST",
+"AFL_US_daily.csv",
+9297,
+"7b88cd75b65271c5"
+],
+"AHCHY_US": [
+"ADJUSTED_NEWEST",
+"AHCHY_US_daily.csv",
+3901,
+"5696f2459b2da408"
+],
+"AIG_US": [
+"ADJUSTED_NEWEST",
+"AIG_US_daily.csv",
+9297,
+"4a4e700c010951e4"
+],
+"AIN-USD_CC": [
+"ADJUSTED_NEWEST",
+"AIN-USD_CC_daily.csv",
+630,
+"2a5dee2dea550e28"
+],
+"AIOZ-USD_CC": [
+"ADJUSTED_NEWEST",
+"AIOZ-USD_CC_daily.csv",
+2071,
+"859174639aff0025"
+],
+"AIQUY_US": [
+"ADJUSTED_NEWEST",
+"AIQUY_US_ohlcv.csv",
+6383,
+"5fee5034371ff552"
+],
+"AIZ_US": [
+"ADJUSTED_NEWEST",
+"AIZ_US_daily.csv",
+5742,
+"c681b9a228f8cb5d"
+],
+"AI_PA": [
+"RAW_ONLY",
+"AI_PA_daily.csv",
+8924,
+"cd45f49fe7354732"
+],
+"AJG_US": [
+"ADJUSTED_NEWEST",
+"AJG_US_daily.csv",
+9297,
+"392b2e1b91d76aec"
+],
+"AJNMY_US": [
+"ADJUSTED_NEWEST",
+"AJNMY_US_daily.csv",
+4868,
+"33b0517ae28a97e5"
+],
+"AKAM_US": [
+"ADJUSTED_NEWEST",
+"AKAM_US_ohlcv.csv",
+6813,
+"f2ee97f9cd9411b3"
+],
+"AKT-USD_CC": [
+"ADJUSTED_NEWEST",
+"AKT-USD_CC_ohlcv.csv",
+2234,
+"71cef20df090cfac"
+],
+"ALB_US": [
+"ADJUSTED_NEWEST",
+"ALB_US_ohlcv.csv",
+8249,
+"3b5a4caae68c6f62"
+],
+"ALC_SW": [
+"ADJUSTED_NEWEST",
+"ALC_SW_daily.csv",
+1924,
+"12e8fd52ac5bea45"
+],
+"ALEO-USD_CC": [
+"ADJUSTED_NEWEST",
+"ALEO-USD_CC_daily.csv",
+806,
+"8389c59b2b0cc856"
+],
+"ALFVY_US": [
+"ADJUSTED_NEWEST",
+"ALFVY_US_daily.csv",
+3069,
+"2a568ef275064fda"
+],
+"ALGN_US": [
+"ADJUSTED_NEWEST",
+"ALGN_US_ohlcv.csv",
+6500,
+"e1b62d78e4a913d3"
+],
+"ALGO-USD_CC": [
+"ADJUSTED_NEWEST",
+"ALGO-USD_CC_ohlcv.csv",
+2720,
+"92b7a20dabdf9255"
+],
+"ALICE-USD_CC": [
+"ADJUSTED_NEWEST",
+"ALICE-USD_CC_daily.csv",
+2088,
+"2b3b5aa3354ef0a6"
+],
+"ALLE_US": [
+"ADJUSTED_NEWEST",
+"ALLE_US_daily.csv",
+3278,
+"b7925585fd4e8576"
+],
+"ALL_US": [
+"ADJUSTED_NEWEST",
+"ALL_US_daily.csv",
+8432,
+"2f723136c6ffd682"
+],
+"ALPHA-USD_CC": [
+"ADJUSTED_NEWEST",
+"ALPHA-USD_CC_daily.csv",
+2246,
+"5c803421c3e797d6"
+],
+"ALPMY_US": [
+"ADJUSTED_NEWEST",
+"ALPMY_US_daily.csv",
+4427,
+"20ad26e5557ac1f0"
+],
+"ALT-USD_CC": [
+"ADJUSTED_NEWEST",
+"ALT-USD_CC_daily.csv",
+1243,
+"3a735b364e16dfe0"
+],
+"AMADY_US": [
+"ADJUSTED_NEWEST",
+"AMADY_US_ohlcv.csv",
+3871,
+"a760ac947d90dbb7"
+],
+"AMAT_US": [
+"ADJUSTED_NEWEST",
+"AMAT_US_daily.csv",
+9298,
+"5b207b95ec26258c"
+],
+"AMCR_US": [
+"ADJUSTED_NEWEST",
+"AMCR_US_daily.csv",
+1880,
+"0d5ff36edba3e33c"
+],
+"AMD_US": [
+"ADJUSTED_NEWEST",
+"AMD_US_daily.csv",
+9297,
+"73c06c8b599d734b"
+],
+"AME_US": [
+"ADJUSTED_NEWEST",
+"AME_US_daily.csv",
+9297,
+"ceabbdc857cc7911"
+],
+"AMGN_US": [
+"ADJUSTED_NEWEST",
+"AMGN_US_ohlcv.csv",
+9297,
+"b109978d9f7dc7d7"
+],
+"AMP_US": [
+"ADJUSTED_NEWEST",
+"AMP_US_daily.csv",
+5336,
+"3767ec48ed47f59e"
+],
+"AMT_US": [
+"ADJUSTED_NEWEST",
+"AMT_US_daily.csv",
+7235,
+"c29ab2f44f2df077"
+],
+"AMZN_US": [
+"ADJUSTED_NEWEST",
+"AMZN_US_daily.csv",
+7433,
+"df69919c0b9a2493"
+],
+"ANET_US": [
+"ADJUSTED_NEWEST",
+"ANET_US_ohlcv.csv",
+3141,
+"be6420d753f3e8c2"
+],
+"ANKR-USD_CC": [
+"ADJUSTED_NEWEST",
+"ANKR-USD_CC_daily.csv",
+2827,
+"a8500fe413790631"
+],
+"ANON-USD_CC": [
+"ADJUSTED_NEWEST",
+"ANON-USD_CC_daily.csv",
+1336,
+"15a37d319dc4cb20"
+],
+"ANPDY_US": [
+"ADJUSTED_NEWEST",
+"ANPDY_US_ohlcv.csv",
+2616,
+"fdc27017cbb889a0"
+],
+"ANTO_LSE": [
+"ADJUSTED_NEWEST",
+"ANTO_LSE_daily.csv",
+9463,
+"1658dcfff3ddea39"
+],
+"AON_US": [
+"ADJUSTED_NEWEST",
+"AON_US_daily.csv",
+9297,
+"b57d902ca13cbdf9"
+],
+"AOS_US": [
+"ADJUSTED_NEWEST",
+"AOS_US_ohlcv.csv",
+9297,
+"b409f3e9cc053cee"
+],
+"APA_US": [
+"ADJUSTED_NEWEST",
+"APA_US_daily.csv",
+9297,
+"efd1b4a3a0c91a77"
+],
+"APD_US": [
+"ADJUSTED_NEWEST",
+"APD_US_ohlcv.csv",
+9297,
+"49cd1e0a2fd026b0"
+],
+"APE-USD_CC": [
+"ADJUSTED_NEWEST",
+"APE-USD_CC_daily.csv",
+2239,
+"2fd1335aaf45eb30"
+],
+"APH_US": [
+"ADJUSTED_NEWEST",
+"APH_US_daily.csv",
+8825,
+"714c7c7901c74007"
+],
+"API3-USD_CC": [
+"ADJUSTED_NEWEST",
+"API3-USD_CC_daily.csv",
+2191,
+"166c6168ed70a686"
+],
+"APO_US": [
+"ADJUSTED_NEWEST",
+"APO_US_daily.csv",
+3942,
+"e058f5c8ddbb575d"
+],
+"APP_US": [
+"ADJUSTED_NEWEST",
+"APP_US_daily.csv",
+1415,
+"5f04a8869deb7206"
+],
+"APR-USD_CC": [
+"ADJUSTED_NEWEST",
+"APR-USD_CC_daily.csv",
+1351,
+"bd6cbd85b503b965"
+],
+"APT-USD_CC": [
+"ADJUSTED_NEWEST",
+"APT-USD_CC_ohlcv.csv",
+1308,
+"63a31407d1f893f0"
+],
+"APTV_US": [
+"ADJUSTED_NEWEST",
+"APTV_US_daily.csv",
+3780,
+"8bdd22a54b5f2f32"
+],
+"AR-USD_CC": [
+"ADJUSTED_NEWEST",
+"AR-USD_CC_ohlcv.csv",
+2379,
+"321e79cbf1872d22"
+],
+"ARB-USD_CC": [
+"ADJUSTED_NEWEST",
+"ARB-USD_CC_ohlcv.csv",
+4141,
+"9631663cbf8ef694"
+],
+"ARC-USD_CC": [
+"ADJUSTED_NEWEST",
+"ARC-USD_CC_daily.csv",
+1892,
+"34aecdd042eb0e9d"
+],
+"ARES_US": [
+"ADJUSTED_NEWEST",
+"ARES_US_daily.csv",
+3165,
+"dcd919b55d329e51"
+],
+"ARE_US": [
+"ADJUSTED_NEWEST",
+"ARE_US_daily.csv",
+7425,
+"e889a82fa3e51678"
+],
+"ARKM-USD_CC": [
+"ADJUSTED_NEWEST",
+"ARKM-USD_CC_daily.csv",
+1234,
+"762c11a443a0cc8b"
+],
+"ARM_US": [
+"ADJUSTED_NEWEST",
+"ARM_US_daily.csv",
+807,
+"eb84c8d4d74eb953"
+],
+"ARPA-USD_CC": [
+"ADJUSTED_NEWEST",
+"ARPA-USD_CC_daily.csv",
+2696,
+"3d4a3d27631f9b14"
+],
+"ARX-USD_CC": [
+"ADJUSTED_NEWEST",
+"ARX-USD_CC_daily.csv",
+2495,
+"7e62cc24911c4d16"
+],
+"ASAZY_US": [
+"ADJUSTED_NEWEST",
+"ASAZY_US_ohlcv.csv",
+4232,
+"8bfd2a4ea562369c"
+],
+"ASBFY_US": [
+"ADJUSTED_NEWEST",
+"ASBFY_US_daily.csv",
+5582,
+"ad80a8e9ae1442d3"
+],
+"ASCCY_US": [
+"ADJUSTED_NEWEST",
+"ASCCY_US_ohlcv.csv",
+2423,
+"6a26c7a787700b5e"
+],
+"ASML_AS": [
+"ADJUSTED_NEWEST",
+"ASML_AS_ohlcv.csv",
+8090,
+"22f46edffbfeb2d1"
+],
+"ASML_US": [
+"ADJUSTED_NEWEST",
+"ASML_US_daily.csv",
+7983,
+"a8d8d307f30c4d97"
+],
+"ASM_AS": [
+"ADJUSTED_NEWEST",
+"ASM_AS_daily.csv",
+7655,
+"fec2042e2a5b3bbd"
+],
+"ASR_US": [
+"ADJUSTED_NEWEST",
+"ASR_US_ohlcv.csv",
+6582,
+"88789cba72acf6e0"
+],
+"ASTR-USD_CC": [
+"ADJUSTED_NEWEST",
+"ASTR-USD_CC_daily.csv",
+1780,
+"da4e0d6f43a538d7"
+],
+"ATDRY_US": [
+"ADJUSTED_NEWEST",
+"ATDRY_US_daily.csv",
+2627,
+"eeb88a532611a7ff"
+],
+"ATEYY_US": [
+"ADJUSTED_NEWEST",
+"ATEYY_US_ohlcv.csv",
+6295,
+"843aa67b52e75cfc"
+],
+"ATH-USD_CC": [
+"ADJUSTED_NEWEST",
+"ATH-USD_CC_daily.csv",
+1312,
+"32d41b94b15b7e3c"
+],
+"ATLAS-USD_CC": [
+"ADJUSTED_NEWEST",
+"ATLAS-USD_CC_daily.csv",
+1918,
+"6112c0e489b8ed1d"
+],
+"ATLCY_US": [
+"ADJUSTED_NEWEST",
+"ATLCY_US_ohlcv.csv",
+4931,
+"90a987e509f58161"
+],
+"ATLKY_US": [
+"ADJUSTED_NEWEST",
+"ATLKY_US_daily.csv",
+7556,
+"379c989e9db87b12"
+],
+"ATOM-USD_CC": [
+"ADJUSTED_NEWEST",
+"ATOM-USD_CC_ohlcv.csv",
+2819,
+"3245c9530749851b"
+],
+"ATO_US": [
+"ADJUSTED_NEWEST",
+"ATO_US_daily.csv",
+9297,
+"2459ed15d643997e"
+],
+"ATRL_TO": [
+"ADJUSTED_NEWEST",
+"ATRL_TO_daily.csv",
+8870,
+"1e52cf2b071e27ea"
+],
+"ATVI_US": [
+"ADJUSTED_NEWEST",
+"ATVI_US_daily.csv",
+7487,
+"28547eb83724808a"
+],
+"AUCTION-USD_CC": [
+"ADJUSTED_NEWEST",
+"AUCTION-USD_CC_daily.csv",
+2105,
+"ee3b5b1ed8c929c5"
+],
+"AUD-USD_CC": [
+"ADJUSTED_NEWEST",
+"AUD-USD_CC_daily.csv",
+742,
+"97c979af132a0dc9"
+],
+"AUDCAD_FOREX": [
+"ADJUSTED_NEWEST",
+"AUDCAD_FOREX_daily.csv",
+9764,
+"577c258999f4d7d8"
+],
+"AUDCHF_FOREX": [
+"ADJUSTED_NEWEST",
+"AUDCHF_FOREX_daily.csv",
+9704,
+"661b243960938f68"
+],
+"AUDEUR_FOREX": [
+"ADJUSTED_NEWEST",
+"AUDEUR_FOREX_daily.csv",
+9704,
+"5b8a729165f2847f"
+],
+"AUDGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"AUDGBP_FOREX_daily.csv",
+9705,
+"c29b8a12fede2ac2"
+],
+"AUDIO-USD_CC": [
+"ADJUSTED_NEWEST",
+"AUDIO-USD_CC_daily.csv",
+2231,
+"3e95f877a6c0e600"
+],
+"AUDJPY_FOREX": [
+"ADJUSTED_NEWEST",
+"AUDJPY_FOREX_daily.csv",
+9705,
+"512ea7bf39ec38d5"
+],
+"AUDMXN_FOREX": [
+"ADJUSTED_NEWEST",
+"AUDMXN_FOREX_daily.csv",
+7378,
+"31059378cc76435a"
+],
+"AUDNOK_FOREX": [
+"ADJUSTED_NEWEST",
+"AUDNOK_FOREX_daily.csv",
+9768,
+"567a15265a7555eb"
+],
+"AUDNZD_FOREX": [
+"ADJUSTED_NEWEST",
+"AUDNZD_FOREX_daily.csv",
+9705,
+"c3bb372a23bb9f18"
+],
+"AUDSEK_FOREX": [
+"ADJUSTED_NEWEST",
+"AUDSEK_FOREX_daily.csv",
+7417,
+"bb99cea7de312485"
+],
+"AUDSGD_FOREX": [
+"ADJUSTED_NEWEST",
+"AUDSGD_FOREX_daily.csv",
+9705,
+"961a1ab1ab116542"
+],
+"AUDUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"AUDUSD_FOREX_daily.csv",
+10875,
+"ea29c2e0b0f98569"
+],
+"AUDZAR_FOREX": [
+"ADJUSTED_NEWEST",
+"AUDZAR_FOREX_daily.csv",
+7456,
+"02fbd0cfd7551aca"
+],
+"AUD_US": [
+"ADJUSTED_NEWEST",
+"AUD_US_daily.csv",
+5384,
+"130631cd28d9dae9"
+],
+"AUSD-USD_CC": [
+"ADJUSTED_NEWEST",
+"AUSD-USD_CC_daily.csv",
+279,
+"4408c92184a56d17"
+],
+"AVA-USD_CC": [
+"ADJUSTED_NEWEST",
+"AVA-USD_CC_daily.csv",
+2697,
+"c7270baf88e882d7"
+],
+"AVAX-USD_CC": [
+"ADJUSTED_NEWEST",
+"AVAX-USD_CC_ohlcv.csv",
+2308,
+"01536e162962b3de"
+],
+"AVB_US": [
+"ADJUSTED_NEWEST",
+"AVB_US_daily.csv",
+8161,
+"3cadc5f5c5d80fda"
+],
+"AVGO_US": [
+"ADJUSTED_NEWEST",
+"AVGO_US_daily.csv",
+4358,
+"1d3f991bb28aa249"
+],
+"AVL-USD_CC": [
+"ADJUSTED_NEWEST",
+"AVL-USD_CC_daily.csv",
+1835,
+"ad24abce19458679"
+],
+"AVNT-USD_CC": [
+"ADJUSTED_NEWEST",
+"AVNT-USD_CC_daily.csv",
+450,
+"5f14b9114efbe68d"
+],
+"AVY_US": [
+"ADJUSTED_NEWEST",
+"AVY_US_ohlcv.csv",
+9297,
+"1dee29828d9a73a4"
+],
+"AWK_US": [
+"ADJUSTED_NEWEST",
+"AWK_US_daily.csv",
+4682,
+"5259df86069bafe5"
+],
+"AXON_US": [
+"ADJUSTED_NEWEST",
+"AXON_US_daily.csv",
+6409,
+"54bf057e7dde1e0d"
+],
+"AXP_US": [
+"ADJUSTED_NEWEST",
+"AXP_US_daily.csv",
+9297,
+"8d9121b985ff1191"
+],
+"AXS-USD_CC": [
+"ADJUSTED_NEWEST",
+"AXS-USD_CC_daily.csv",
+2219,
+"9221b796f28e7f3f"
+],
+"AZN_LSE": [
+"ADJUSTED_NEWEST",
+"AZN_LSE_daily.csv",
+8579,
+"ace8fd2ba5f51279"
+],
+"AZN_US": [
+"ADJUSTED_NEWEST",
+"AZN_US_daily.csv",
+3300,
+"941704930552deff"
+],
+"AZO_US": [
+"ADJUSTED_NEWEST",
+"AZO_US_daily.csv",
+8983,
+"62cb2c60ebb14015"
+],
+"A_US": [
+"ADJUSTED_NEWEST",
+"A_US_ohlcv.csv",
+6799,
+"649b34e05dc1796e"
+],
+"BABA_US": [
+"ADJUSTED_NEWEST",
+"BABA_US_ohlcv.csv",
+3069,
+"0c15b96f65c3ab70"
+],
+"BABY-USD_CC": [
+"ADJUSTED_NEWEST",
+"BABY-USD_CC_daily.csv",
+567,
+"928c5e1468ae901e"
+],
+"BAC_US": [
+"ADJUSTED_NEWEST",
+"BAC_US_ohlcv.csv",
+9297,
+"6134943ec9c162fe"
+],
+"BADGER-USD_CC": [
+"ADJUSTED_NEWEST",
+"BADGER-USD_CC_daily.csv",
+2189,
+"bc0a2defdf8899e7"
+],
+"BAL-USD_CC": [
+"ADJUSTED_NEWEST",
+"BAL-USD_CC_daily.csv",
+2351,
+"4fe7cad175b1e7fe"
+],
+"BALL_US": [
+"ADJUSTED_NEWEST",
+"BALL_US_daily.csv",
+9297,
+"7b01dc0ac05f83e5"
+],
+"BAND-USD_CC": [
+"ADJUSTED_NEWEST",
+"BAND-USD_CC_daily.csv",
+2632,
+"c7bef0eb5a166172"
+],
+"BAR_US": [
+"ADJUSTED_NEWEST",
+"BAR_US_ohlcv.csv",
+2308,
+"59f61fae21ef80d1"
+],
+"BAT-USD_CC": [
+"ADJUSTED_NEWEST",
+"BAT-USD_CC_daily.csv",
+3470,
+"6c2dbeea8e6a325f"
+],
+"BAX_US": [
+"ADJUSTED_NEWEST",
+"BAX_US_daily.csv",
+9297,
+"37f26584c01e1075"
+],
+"BA_US": [
+"ADJUSTED_NEWEST",
+"BA_US_ohlcv.csv",
+9297,
+"03829a5c3c9a1067"
+],
+"BBY_US": [
+"ADJUSTED_NEWEST",
+"BBY_US_daily.csv",
+9297,
+"98ef6c75e31e3e4d"
+],
+"BCH-USD_CC": [
+"ADJUSTED_NEWEST",
+"BCH-USD_CC_ohlcv.csv",
+3418,
+"59aafd42a1c2211d"
+],
+"BDNNY_US": [
+"ADJUSTED_NEWEST",
+"BDNNY_US_daily.csv",
+2029,
+"31f42c5f6bd06765"
+],
+"BDRFY_US": [
+"ADJUSTED_NEWEST",
+"BDRFY_US_daily.csv",
+2521,
+"dd749216a95462e6"
+],
+"BDX_US": [
+"ADJUSTED_NEWEST",
+"BDX_US_ohlcv.csv",
+9297,
+"a3d12d8799d33902"
+],
+"BEAM-USD_CC": [
+"ADJUSTED_NEWEST",
+"BEAM-USD_CC_daily.csv",
+2875,
+"6128cb2d53b4fb93"
+],
+"BEN_US": [
+"ADJUSTED_NEWEST",
+"BEN_US_daily.csv",
+9297,
+"d1fe982933cb94a2"
+],
+"BERA-USD_CC": [
+"ADJUSTED_NEWEST",
+"BERA-USD_CC_daily.csv",
+665,
+"f631e5c9b60f4203"
+],
+"BF-B_US": [
+"ADJUSTED_NEWEST",
+"BF-B_US_daily.csv",
+9297,
+"a605ced7b174981b"
+],
+"BG_US": [
+"ADJUSTED_NEWEST",
+"BG_US_daily.csv",
+6370,
+"3b1b5f458e2742b3"
+],
+"BHP_AU": [
+"RAW_ONLY",
+"BHP_AU_daily.csv",
+9346,
+"798b72bdb9b5060a"
+],
+"BHP_US": [
+"ADJUSTED_NEWEST",
+"BHP_US_ohlcv.csv",
+9297,
+"9bb922afc4f2a1e5"
+],
+"BICO-USD_CC": [
+"ADJUSTED_NEWEST",
+"BICO-USD_CC_daily.csv",
+1828,
+"a6077ea35e8a07d0"
+],
+"BIGTIME-USD_CC": [
+"ADJUSTED_NEWEST",
+"BIGTIME-USD_CC_daily.csv",
+1149,
+"dc243616d8c4f810"
+],
+"BIIB_US": [
+"ADJUSTED_NEWEST",
+"BIIB_US_ohlcv.csv",
+8859,
+"cf82e6c820ba5ca0"
+],
+"BILL-USD_CC": [
+"ADJUSTED_NEWEST",
+"BILL-USD_CC_daily.csv",
+251,
+"82d8f59060cf38ce"
+],
+"BIO-USD_CC": [
+"ADJUSTED_NEWEST",
+"BIO-USD_CC_daily.csv",
+1435,
+"8bbed0807a32d10d"
+],
+"BKNG_US": [
+"ADJUSTED_NEWEST",
+"BKNG_US_daily.csv",
+6962,
+"bf07a658c2f00ebe"
+],
+"BKR_US": [
+"ADJUSTED_NEWEST",
+"BKR_US_daily.csv",
+9297,
+"f420ad7b7875efcd"
+],
+"BLDR_US": [
+"ADJUSTED_NEWEST",
+"BLDR_US_daily.csv",
+5395,
+"ef59b4d05cf4ac1e"
+],
+"BLESS-USD_CC": [
+"ADJUSTED_NEWEST",
+"BLESS-USD_CC_daily.csv",
+436,
+"5f4c3511759b7f66"
+],
+"BLK_US": [
+"ADJUSTED_NEWEST",
+"BLK_US_daily.csv",
+6833,
+"2c5985ef392efa04"
+],
+"BLUE-USD_CC": [
+"ADJUSTED_NEWEST",
+"BLUE-USD_CC_daily.csv",
+2044,
+"995d05cfedae6120"
+],
+"BLUR-USD_CC": [
+"ADJUSTED_NEWEST",
+"BLUR-USD_CC_daily.csv",
+1388,
+"6ae4026a65082416"
+],
+"BLZ-USD_CC": [
+"ADJUSTED_NEWEST",
+"BLZ-USD_CC_daily.csv",
+3221,
+"f885a9a51d439efc"
+],
+"BMY_US": [
+"ADJUSTED_NEWEST",
+"BMY_US_daily.csv",
+9297,
+"33a2d72b3ac8743e"
+],
+"BNC-USD_CC": [
+"ADJUSTED_NEWEST",
+"BNC-USD_CC_daily.csv",
+1343,
+"7ba6eaa24dc0dc6d"
+],
+"BNKR-USD_CC": [
+"ADJUSTED_NEWEST",
+"BNKR-USD_CC_daily.csv",
+290,
+"4856286ecbcf5d6b"
+],
+"BNT-USD_CC": [
+"ADJUSTED_NEWEST",
+"BNT-USD_CC_daily.csv",
+3453,
+"d8dd4575cd915f60"
+],
+"BNY_US": [
+"ADJUSTED_NEWEST",
+"BNY_US_daily.csv",
+9297,
+"5fe5498e7747411f"
+],
+"BOB-USD_CC": [
+"ADJUSTED_NEWEST",
+"BOB-USD_CC_daily.csv",
+1803,
+"3d2a9ccbf4e2f0ac"
+],
+"BOBA-USD_CC": [
+"ADJUSTED_NEWEST",
+"BOBA-USD_CC_daily.csv",
+1838,
+"be9be4fbfa3663a2"
+],
+"BRDCY_US": [
+"ADJUSTED_NEWEST",
+"BRDCY_US_daily.csv",
+6010,
+"74865c3f9e564c5c"
+],
+"BRK-B_US": [
+"ADJUSTED_NEWEST",
+"BRK-B_US_daily.csv",
+7690,
+"533efe5b469d0772"
+],
+"BRL_US": [
+"ADJUSTED_NEWEST",
+"BRL_US_daily.csv",
+2762,
+"6e143af3b4fba533"
+],
+"BRO_US": [
+"ADJUSTED_NEWEST",
+"BRO_US_daily.csv",
+9297,
+"80e63596832c775b"
+],
+"BR_US": [
+"ADJUSTED_NEWEST",
+"BR_US_daily.csv",
+4956,
+"c08f63dd613d59c1"
+],
+"BSL_AU": [
+"ADJUSTED_NEWEST",
+"BSL_AU_daily.csv",
+6168,
+"3c00ea28b1be5de7"
+],
+"BSX_US": [
+"ADJUSTED_NEWEST",
+"BSX_US_ohlcv.csv",
+8695,
+"f704ad8316aaeca1"
+],
+"BTC-USD_CC": [
+"ADJUSTED_NEWEST",
+"BTC-USD_CC_daily.csv",
+5987,
+"f9ef5724f6acda34"
+],
+"BTR-USD_CC": [
+"ADJUSTED_NEWEST",
+"BTR-USD_CC_daily.csv",
+2686,
+"4304efc48c569d70"
+],
+"BTT-USD_CC": [
+"ADJUSTED_NEWEST",
+"BTT-USD_CC_daily.csv",
+2862,
+"2aa26f8fd4177ccd"
+],
+"BUD_US": [
+"ADJUSTED_NEWEST",
+"BUD_US_ohlcv.csv",
+4382,
+"71914b64d5cf678c"
+],
+"BXBLY_US": [
+"ADJUSTED_NEWEST",
+"BXBLY_US_ohlcv.csv",
+4347,
+"d62488faafb729eb"
+],
+"BXP_US": [
+"ADJUSTED_NEWEST",
+"BXP_US_daily.csv",
+7410,
+"272b941c1896e958"
+],
+"BX_US": [
+"ADJUSTED_NEWEST",
+"BX_US_daily.csv",
+4892,
+"43df648296d83515"
+],
+"BYDDY_US": [
+"ADJUSTED_NEWEST",
+"BYDDY_US_daily.csv",
+4546,
+"faf3a6c604cc7f89"
+],
+"BZ_US": [
+"ADJUSTED_NEWEST",
+"BZ_US_daily.csv",
+1375,
+"aa6109d74537fb86"
+],
+"C98-USD_CC": [
+"ADJUSTED_NEWEST",
+"C98-USD_CC_daily.csv",
+1957,
+"124b7d8f2c9d9945"
+],
+"CADAUD_FOREX": [
+"ADJUSTED_NEWEST",
+"CADAUD_FOREX_daily.csv",
+9705,
+"817bdd5941e8ded9"
+],
+"CADCHF_FOREX": [
+"ADJUSTED_NEWEST",
+"CADCHF_FOREX_daily.csv",
+9705,
+"3c95f191b8e38b58"
+],
+"CADEUR_FOREX": [
+"ADJUSTED_NEWEST",
+"CADEUR_FOREX_daily.csv",
+9705,
+"eccccb52f9aa8362"
+],
+"CADGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"CADGBP_FOREX_daily.csv",
+9705,
+"5b9223c265d317ed"
+],
+"CADJPY_FOREX": [
+"ADJUSTED_NEWEST",
+"CADJPY_FOREX_daily.csv",
+9704,
+"18bcc1f046054f26"
+],
+"CADMXN_FOREX": [
+"ADJUSTED_NEWEST",
+"CADMXN_FOREX_daily.csv",
+7407,
+"ac0a8480c275fe37"
+],
+"CADNOK_FOREX": [
+"ADJUSTED_NEWEST",
+"CADNOK_FOREX_daily.csv",
+9771,
+"34dee8b1ef430949"
+],
+"CADNZD_FOREX": [
+"ADJUSTED_NEWEST",
+"CADNZD_FOREX_daily.csv",
+9705,
+"09327af4e72bae42"
+],
+"CADSEK_FOREX": [
+"ADJUSTED_NEWEST",
+"CADSEK_FOREX_daily.csv",
+7248,
+"ac10ce0bf572a3c3"
+],
+"CADSGD_FOREX": [
+"ADJUSTED_NEWEST",
+"CADSGD_FOREX_daily.csv",
+7457,
+"92af1b8e4948de8a"
+],
+"CADUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"CADUSD_FOREX_daily.csv",
+9702,
+"055bff1c543f6a20"
+],
+"CADZAR_FOREX": [
+"ADJUSTED_NEWEST",
+"CADZAR_FOREX_daily.csv",
+7458,
+"f9d652787156f0c1"
+],
+"CAD_US": [
+"ADJUSTED_NEWEST",
+"CAD_US_daily.csv",
+3,
+"1c821c88c01494c0"
+],
+"CAG_US": [
+"ADJUSTED_NEWEST",
+"CAG_US_daily.csv",
+9297,
+"c2bba469d4f8591b"
+],
+"CAH_US": [
+"ADJUSTED_NEWEST",
+"CAH_US_daily.csv",
+9298,
+"b719bf2bba67538c"
+],
+"CAJPY_US": [
+"ADJUSTED_NEWEST",
+"CAJPY_US_ohlcv.csv",
+9243,
+"2827d0b85aac7bd1"
+],
+"CAKE-USD_CC": [
+"ADJUSTED_NEWEST",
+"CAKE-USD_CC_daily.csv",
+2255,
+"5946c9f7182da9b6"
+],
+"CAMP-USD_CC": [
+"ADJUSTED_NEWEST",
+"CAMP-USD_CC_daily.csv",
+1633,
+"268d6473e05df06c"
+],
+"CANE_US": [
+"ADJUSTED_NEWEST",
+"CANE_US_daily.csv",
+3676,
+"d25d49b2cad0c21b"
+],
+"CAP-USD_CC": [
+"ADJUSTED_NEWEST",
+"CAP-USD_CC_daily.csv",
+159,
+"d6c1f13a8402844b"
+],
+"CARR_US": [
+"ADJUSTED_NEWEST",
+"CARR_US_daily.csv",
+1685,
+"697570eae1827485"
+],
+"CAR_AU": [
+"ADJUSTED_NEWEST",
+"CAR_AU_daily.csv",
+4363,
+"eb88966782705442"
+],
+"CASH-USD_CC": [
+"ADJUSTED_NEWEST",
+"CASH-USD_CC_daily.csv",
+1891,
+"4c53df91bfc24c12"
+],
+"CASY_US": [
+"ADJUSTED_NEWEST",
+"CASY_US_daily.csv",
+9297,
+"84c646d2dee22a76"
+],
+"CAT_US": [
+"ADJUSTED_NEWEST",
+"CAT_US_daily.csv",
+9298,
+"c52308b8f7ee75e5"
+],
+"CBRE_US": [
+"ADJUSTED_NEWEST",
+"CBRE_US_daily.csv",
+5655,
+"bf3af7c8b04269b6"
+],
+"CB_US": [
+"ADJUSTED_NEWEST",
+"CB_US_daily.csv",
+8480,
+"2be5126335c6073a"
+],
+"CC-USD_CC": [
+"ADJUSTED_NEWEST",
+"CC-USD_CC_daily.csv",
+1083,
+"1a44ed487502c766"
+],
+"CCD-USD_CC": [
+"ADJUSTED_NEWEST",
+"CCD-USD_CC_daily.csv",
+1752,
+"f556475e1f7cc983"
+],
+"CCI_US": [
+"ADJUSTED_NEWEST",
+"CCI_US_daily.csv",
+7116,
+"3a49b048c3b0a2fe"
+],
+"CCL_US": [
+"ADJUSTED_NEWEST",
+"CCL_US_daily.csv",
+9297,
+"4e07ded9840d8115"
+],
+"CCO_TO": [
+"ADJUSTED_NEWEST",
+"CCO_TO_ohlcv.csv",
+8879,
+"7688bd63a20f24a5"
+],
+"CDNS_US": [
+"ADJUSTED_NEWEST",
+"CDNS_US_ohlcv.csv",
+9297,
+"eb9422bc5496d414"
+],
+"CDW_US": [
+"ADJUSTED_NEWEST",
+"CDW_US_ohlcv.csv",
+3378,
+"46a41ddd3a691bc0"
+],
+"CEF_US": [
+"ADJUSTED_NEWEST",
+"CEF_US_ohlcv.csv",
+9291,
+"dc9ddcc94580f840"
+],
+"CEG_US": [
+"ADJUSTED_NEWEST",
+"CEG_US_daily.csv",
+1222,
+"ea729e5cd973b873"
+],
+"CELO-USD_CC": [
+"ADJUSTED_NEWEST",
+"CELO-USD_CC_ohlcv.csv",
+2384,
+"dae16675f2a3927b"
+],
+"CELR-USD_CC": [
+"ADJUSTED_NEWEST",
+"CELR-USD_CC_daily.csv",
+2809,
+"d2ffb50738aeae98"
+],
+"CFG_US": [
+"ADJUSTED_NEWEST",
+"CFG_US_daily.csv",
+3065,
+"8f2807a5f4331407"
+],
+"CFRUY_US": [
+"ADJUSTED_NEWEST",
+"CFRUY_US_daily.csv",
+4496,
+"410139f771239478"
+],
+"CFR_SW": [
+"ADJUSTED_NEWEST",
+"CFR_SW_daily.csv",
+8073,
+"3294932634d7cfbe"
+],
+"CFX-USD_CC": [
+"ADJUSTED_NEWEST",
+"CFX-USD_CC_ohlcv.csv",
+2212,
+"5aeab046b9b5afa3"
+],
+"CF_US": [
+"ADJUSTED_NEWEST",
+"CF_US_ohlcv.csv",
+5360,
+"871b22acd1d23d62"
+],
+"CHD_US": [
+"ADJUSTED_NEWEST",
+"CHD_US_ohlcv.csv",
+9297,
+"0ba82c564eecc4fe"
+],
+"CHEOY_US": [
+"ADJUSTED_NEWEST",
+"CHEOY_US_ohlcv.csv",
+4052,
+"d9101bd55b450090"
+],
+"CHEX-USD_CC": [
+"ADJUSTED_NEWEST",
+"CHEX-USD_CC_daily.csv",
+940,
+"73d87ca69af2fcf1"
+],
+"CHFAUD_FOREX": [
+"ADJUSTED_NEWEST",
+"CHFAUD_FOREX_daily.csv",
+9704,
+"1bc10c5a0fadc3b1"
+],
+"CHFCAD_FOREX": [
+"ADJUSTED_NEWEST",
+"CHFCAD_FOREX_daily.csv",
+9705,
+"5e78cf45198e9d4f"
+],
+"CHFEUR_FOREX": [
+"ADJUSTED_NEWEST",
+"CHFEUR_FOREX_daily.csv",
+9708,
+"43872e05b9b93107"
+],
+"CHFGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"CHFGBP_FOREX_daily.csv",
+9704,
+"ef3db652ea006871"
+],
+"CHFJPY_FOREX": [
+"ADJUSTED_NEWEST",
+"CHFJPY_FOREX_daily.csv",
+9705,
+"340c215cb6e688fd"
+],
+"CHFMXN_FOREX": [
+"ADJUSTED_NEWEST",
+"CHFMXN_FOREX_daily.csv",
+6352,
+"395360e005fc4230"
+],
+"CHFNOK_FOREX": [
+"ADJUSTED_NEWEST",
+"CHFNOK_FOREX_daily.csv",
+9724,
+"11b85256938726ad"
+],
+"CHFNZD_FOREX": [
+"ADJUSTED_NEWEST",
+"CHFNZD_FOREX_daily.csv",
+9704,
+"9f1d2beaa28eb290"
+],
+"CHFSEK_FOREX": [
+"ADJUSTED_NEWEST",
+"CHFSEK_FOREX_daily.csv",
+7362,
+"f8c08d8189ea7264"
+],
+"CHFSGD_FOREX": [
+"ADJUSTED_NEWEST",
+"CHFSGD_FOREX_ohlcv.csv",
+7397,
+"d0861f2275ca2d9e"
+],
+"CHFUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"CHFUSD_FOREX_daily.csv",
+9698,
+"f08288a8a6da6994"
+],
+"CHFZAR_FOREX": [
+"ADJUSTED_NEWEST",
+"CHFZAR_FOREX_ohlcv.csv",
+6380,
+"ade343b1559233d0"
+],
+"CHF_US": [
+"ADJUSTED_NEWEST",
+"CHF_US_daily.csv",
+452,
+"948baea104050a22"
+],
+"CHGCY_US": [
+"ADJUSTED_NEWEST",
+"CHGCY_US_daily.csv",
+2615,
+"0234e0cd4774b9d6"
+],
+"CHR-USD_CC": [
+"ADJUSTED_NEWEST",
+"CHR-USD_CC_daily.csv",
+2744,
+"d04f29da7c9a2d4c"
+],
+"CHRW_US": [
+"ADJUSTED_NEWEST",
+"CHRW_US_daily.csv",
+7327,
+"4dcc8f268a64c4cb"
+],
+"CHTR_US": [
+"ADJUSTED_NEWEST",
+"CHTR_US_daily.csv",
+4253,
+"9598733ed9c81170"
+],
+"CHT_US": [
+"ADJUSTED_NEWEST",
+"CHT_US_daily.csv",
+5882,
+"d657a04d98b40bf1"
+],
+"CHZ-USD_CC": [
+"ADJUSTED_NEWEST",
+"CHZ-USD_CC_daily.csv",
+2711,
+"5ccccb9dec740a86"
+],
+"CIEN_US": [
+"ADJUSTED_NEWEST",
+"CIEN_US_ohlcv.csv",
+7500,
+"65765a3e7f93b694"
+],
+"CINF_US": [
+"ADJUSTED_NEWEST",
+"CINF_US_daily.csv",
+9297,
+"f1aa19ca68b96399"
+],
+"CI_US": [
+"ADJUSTED_NEWEST",
+"CI_US_daily.csv",
+9297,
+"eff7165ad6766054"
+],
+"CKB-USD_CC": [
+"ADJUSTED_NEWEST",
+"CKB-USD_CC_ohlcv.csv",
+2569,
+"99c4f939e485780b"
+],
+"CLCGY_US": [
+"ADJUSTED_NEWEST",
+"CLCGY_US_daily.csv",
+3777,
+"5bd0b6ac5af36126"
+],
+"CLPBY_US": [
+"ADJUSTED_NEWEST",
+"CLPBY_US_daily.csv",
+3094,
+"9f801349b3c93af6"
+],
+"CLS_TO": [
+"ADJUSTED_NEWEST",
+"CLS_TO_ohlcv.csv",
+7139,
+"d32ca02e77f9fe13"
+],
+"CLV-USD_CC": [
+"ADJUSTED_NEWEST",
+"CLV-USD_CC_daily.csv",
+1965,
+"eff335606c599625"
+],
+"CLX_US": [
+"ADJUSTED_NEWEST",
+"CLX_US_ohlcv.csv",
+9297,
+"8e49e14a82cb09ab"
+],
+"CL_US": [
+"ADJUSTED_NEWEST",
+"CL_US_daily.csv",
+9298,
+"0925d608bdbde556"
+],
+"CMCSA_US": [
+"ADJUSTED_NEWEST",
+"CMCSA_US_daily.csv",
+9297,
+"c12d75d7950f0f67"
+],
+"CME_US": [
+"ADJUSTED_NEWEST",
+"CME_US_daily.csv",
+6034,
+"e357eb1edc64ca26"
+],
+"CMG_US": [
+"ADJUSTED_NEWEST",
+"CMG_US_daily.csv",
+5245,
+"571cc2e94ae8065e"
+],
+"CMI_US": [
+"ADJUSTED_NEWEST",
+"CMI_US_daily.csv",
+9297,
+"bb703130269c9826"
+],
+"CMS_US": [
+"ADJUSTED_NEWEST",
+"CMS_US_daily.csv",
+9297,
+"7755aa4eb25f53bd"
+],
+"CNC_US": [
+"ADJUSTED_NEWEST",
+"CNC_US_daily.csv",
+6281,
+"e7a2625de382f3e1"
+],
+"CNP_US": [
+"ADJUSTED_NEWEST",
+"CNP_US_daily.csv",
+9297,
+"e71eb013d82c6748"
+],
+"CNQ_TO": [
+"ADJUSTED_NEWEST",
+"CNQ_TO_daily.csv",
+9229,
+"26c9b78633de1271"
+],
+"CNR_TO": [
+"ADJUSTED_NEWEST",
+"CNR_TO_daily.csv",
+7772,
+"53b00df943cf0559"
+],
+"CNY_US": [
+"ADJUSTED_NEWEST",
+"CNY_US_daily.csv",
+4,
+"8c3d9c287de8b118"
+],
+"COF_US": [
+"ADJUSTED_NEWEST",
+"COF_US_daily.csv",
+8063,
+"328cabd7e08af495"
+],
+"COHR_US": [
+"ADJUSTED_NEWEST",
+"COHR_US_daily.csv",
+9297,
+"a214fb887cb0f132"
+],
+"COIN_US": [
+"ADJUSTED_NEWEST",
+"COIN_US_daily.csv",
+1416,
+"9db09d8e755a6532"
+],
+"COO_US": [
+"ADJUSTED_NEWEST",
+"COO_US_ohlcv.csv",
+9297,
+"d3353f786f7d5dd0"
+],
+"COP_US": [
+"ADJUSTED_NEWEST",
+"COP_US_daily.csv",
+9298,
+"e08f4af66d36a448"
+],
+"CORN-USD_CC": [
+"ADJUSTED_NEWEST",
+"CORN-USD_CC_daily.csv",
+1642,
+"59844de487bd941a"
+],
+"CORN_US": [
+"ADJUSTED_NEWEST",
+"CORN_US_daily.csv",
+4146,
+"e0cf49a11ff2d224"
+],
+"COR_US": [
+"ADJUSTED_NEWEST",
+"COR_US_daily.csv",
+7969,
+"f658133b2f22a27f"
+],
+"COST_US": [
+"ADJUSTED_NEWEST",
+"COST_US_daily.csv",
+9298,
+"cf434d6eadb8c4ad"
+],
+"COTI-USD_CC": [
+"ADJUSTED_NEWEST",
+"COTI-USD_CC_daily.csv",
+2737,
+"ab93759f29319d0c"
+],
+"COW-USD_CC": [
+"ADJUSTED_NEWEST",
+"COW-USD_CC_daily.csv",
+1082,
+"17dc840e533ce23f"
+],
+"CPAY_US": [
+"ADJUSTED_NEWEST",
+"CPAY_US_daily.csv",
+4014,
+"4a4d882337bbfd91"
+],
+"CPB_US": [
+"ADJUSTED_NEWEST",
+"CPB_US_daily.csv",
+9297,
+"02e77232b727f242"
+],
+"CPER_US": [
+"ADJUSTED_NEWEST",
+"CPER_US_daily.csv",
+3782,
+"f75b5dcc97d0ffa3"
+],
+"CPRT_US": [
+"ADJUSTED_NEWEST",
+"CPRT_US_daily.csv",
+8232,
+"f0ea80301cc6fff5"
+],
+"CPT_US": [
+"ADJUSTED_NEWEST",
+"CPT_US_daily.csv",
+8398,
+"dc98b8c5c8b35ded"
+],
+"CP_TO": [
+"ADJUSTED_NEWEST",
+"CP_TO_ohlcv.csv",
+6379,
+"3fb4d58e65d1007e"
+],
+"CQT-USD_CC": [
+"ADJUSTED_NEWEST",
+"CQT-USD_CC_daily.csv",
+1572,
+"7aab01450c797281"
+],
+"CRH_US": [
+"ADJUSTED_NEWEST",
+"CRH_US_ohlcv.csv",
+9297,
+"dea0e696139726fa"
+],
+"CRL_US": [
+"ADJUSTED_NEWEST",
+"CRL_US_daily.csv",
+6649,
+"5eae09323dbe57be"
+],
+"CRM_US": [
+"ADJUSTED_NEWEST",
+"CRM_US_ohlcv.csv",
+5647,
+"9f08524d0040ecbf"
+],
+"CRWD_US": [
+"ADJUSTED_NEWEST",
+"CRWD_US_daily.csv",
+1880,
+"82b6bb2f3b9fe801"
+],
+"CSCO_US": [
+"ADJUSTED_NEWEST",
+"CSCO_US_ohlcv.csv",
+9264,
+"6b9f83979f5e59e9"
+],
+"CSGP_US": [
+"ADJUSTED_NEWEST",
+"CSGP_US_daily.csv",
+7149,
+"fdaef03cad2deaad"
+],
+"CSLLY_US": [
+"ADJUSTED_NEWEST",
+"CSLLY_US_ohlcv.csv",
+4521,
+"6f33da1489732af3"
+],
+"CSPR-USD_CC": [
+"ADJUSTED_NEWEST",
+"CSPR-USD_CC_daily.csv",
+2031,
+"0f818277be570169"
+],
+"CSUAY_US": [
+"ADJUSTED_NEWEST",
+"CSUAY_US_daily.csv",
+4278,
+"145a63fcb2d8e9fa"
+],
+"CSU_TO": [
+"ADJUSTED_NEWEST",
+"CSU_TO_daily.csv",
+5051,
+"d95e3f8419f0d305"
+],
+"CSX_US": [
+"ADJUSTED_NEWEST",
+"CSX_US_ohlcv.csv",
+9297,
+"f3f9410b6ca2796d"
+],
+"CTAS_US": [
+"ADJUSTED_NEWEST",
+"CTAS_US_daily.csv",
+9298,
+"d84d7c3a64cdceaa"
+],
+"CTSH_US": [
+"ADJUSTED_NEWEST",
+"CTSH_US_ohlcv.csv",
+7157,
+"57ec3d4a3a89f991"
+],
+"CTSI-USD_CC": [
+"ADJUSTED_NEWEST",
+"CTSI-USD_CC_daily.csv",
+2414,
+"a4a24bbb34f76ec1"
+],
+"CTVA_US": [
+"ADJUSTED_NEWEST",
+"CTVA_US_ohlcv.csv",
+1891,
+"775a35b107e401b9"
+],
+"CVC-USD_CC": [
+"ADJUSTED_NEWEST",
+"CVC-USD_CC_daily.csv",
+3424,
+"a045ed398698808c"
+],
+"CVE_TO": [
+"ADJUSTED_NEWEST",
+"CVE_TO_daily.csv",
+4287,
+"643fec9a17559e38"
+],
+"CVNA_US": [
+"ADJUSTED_NEWEST",
+"CVNA_US_daily.csv",
+2412,
+"f1125699d9a70762"
+],
+"CVS_US": [
+"ADJUSTED_NEWEST",
+"CVS_US_daily.csv",
+9297,
+"bb94486760425398"
+],
+"CVX-USD_CC": [
+"ADJUSTED_NEWEST",
+"CVX-USD_CC_daily.csv",
+2023,
+"d74511a2bbe5c2e0"
+],
+"CVX_US": [
+"ADJUSTED_NEWEST",
+"CVX_US_daily.csv",
+9298,
+"3668b825ff59c47c"
+],
+"CXT-USD_CC": [
+"ADJUSTED_NEWEST",
+"CXT-USD_CC_daily.csv",
+3506,
+"569b9889669471a3"
+],
+"CYBER-USD_CC": [
+"ADJUSTED_NEWEST",
+"CYBER-USD_CC_daily.csv",
+1357,
+"3f3c72382b719d4e"
+],
+"C_US": [
+"ADJUSTED_NEWEST",
+"C_US_daily.csv",
+9297,
+"d0d739cf89e3b8f0"
+],
+"DAG-USD_CC": [
+"ADJUSTED_NEWEST",
+"DAG-USD_CC_daily.csv",
+3087,
+"841d9c9d7392a3de"
+],
+"DAL_US": [
+"ADJUSTED_NEWEST",
+"DAL_US_daily.csv",
+4932,
+"ee339cb48569c680"
+],
+"DASH-USD_CC": [
+"ADJUSTED_NEWEST",
+"DASH-USD_CC_ohlcv.csv",
+4673,
+"4f16344b2d9c9ff4"
+],
+"DASH_US": [
+"ADJUSTED_NEWEST",
+"DASH_US_daily.csv",
+1501,
+"08772f1beb0449dc"
+],
+"DASTY_US": [
+"ADJUSTED_NEWEST",
+"DASTY_US_daily.csv",
+7640,
+"5c52a16cca683789"
+],
+"DBA_US": [
+"ADJUSTED_NEWEST",
+"DBA_US_daily.csv",
+4943,
+"5b4f39057d08f142"
+],
+"DBC_US": [
+"ADJUSTED_NEWEST",
+"DBC_US_ohlcv.csv",
+5239,
+"54fd277ce6448ac0"
+],
+"DCR-USD_CC": [
+"ADJUSTED_NEWEST",
+"DCR-USD_CC_daily.csv",
+3947,
+"a22238abbe7c8442"
+],
+"DDOG_US": [
+"ADJUSTED_NEWEST",
+"DDOG_US_daily.csv",
+1810,
+"9c81751a3ab41ded"
+],
+"DD_US": [
+"ADJUSTED_NEWEST",
+"DD_US_daily.csv",
+9297,
+"5d18b583c41c4aa1"
+],
+"DECK_US": [
+"ADJUSTED_NEWEST",
+"DECK_US_daily.csv",
+8338,
+"77866ec640f816bd"
+],
+"DEEP-USD_CC": [
+"ADJUSTED_NEWEST",
+"DEEP-USD_CC_daily.csv",
+1060,
+"6547083d4327a4cd"
+],
+"DELL_US": [
+"ADJUSTED_NEWEST",
+"DELL_US_daily.csv",
+2587,
+"116ad01b523cedd0"
+],
+"DENT-USD_CC": [
+"ADJUSTED_NEWEST",
+"DENT-USD_CC_daily.csv",
+3399,
+"2a9b2f064216cd42"
+],
+"DEO_US": [
+"ADJUSTED_NEWEST",
+"DEO_US_ohlcv.csv",
+8994,
+"61db2273370725bd"
+],
+"DE_US": [
+"ADJUSTED_NEWEST",
+"DE_US_daily.csv",
+9298,
+"1960900558eb8f69"
+],
+"DGX_US": [
+"ADJUSTED_NEWEST",
+"DGX_US_daily.csv",
+7536,
+"3f9a19628d8a8a38"
+],
+"DG_US": [
+"ADJUSTED_NEWEST",
+"DG_US_daily.csv",
+4287,
+"4f48f05aac4de887"
+],
+"DHI_US": [
+"ADJUSTED_NEWEST",
+"DHI_US_ohlcv.csv",
+8683,
+"95355a2413341634"
+],
+"DHR_US": [
+"ADJUSTED_NEWEST",
+"DHR_US_ohlcv.csv",
+9296,
+"58e2733160b3dde9"
+],
+"DIFTY_US": [
+"ADJUSTED_NEWEST",
+"DIFTY_US_daily.csv",
+3996,
+"56856ad8df2c7f54"
+],
+"DIS_US": [
+"ADJUSTED_NEWEST",
+"DIS_US_ohlcv.csv",
+9297,
+"b93323a3ac907526"
+],
+"DLR_US": [
+"ADJUSTED_NEWEST",
+"DLR_US_daily.csv",
+5557,
+"f8e6c2754eeb77e3"
+],
+"DLTR_US": [
+"ADJUSTED_NEWEST",
+"DLTR_US_daily.csv",
+7988,
+"2bbb8290438a0548"
+],
+"DNPLY_US": [
+"ADJUSTED_NEWEST",
+"DNPLY_US_ohlcv.csv",
+6109,
+"7221a05cb5b2c27f"
+],
+"DNZOY_US": [
+"ADJUSTED_NEWEST",
+"DNZOY_US_daily.csv",
+5861,
+"2dc5c218aabd10c9"
+],
+"DOC_US": [
+"ADJUSTED_NEWEST",
+"DOC_US_daily.csv",
+9297,
+"d1450851ba5a04e9"
+],
+"DOGE-USD_CC": [
+"ADJUSTED_NEWEST",
+"DOGE-USD_CC_ohlcv.csv",
+4735,
+"a83712abc3918d5f"
+],
+"DOLO-USD_CC": [
+"ADJUSTED_NEWEST",
+"DOLO-USD_CC_daily.csv",
+588,
+"cf3c8c922b70f2b1"
+],
+"DOL_TO": [
+"RAW_ONLY",
+"DOL_TO_daily.csv",
+4302,
+"6c6517348bbbd747"
+],
+"DOS-USD_CC": [
+"ADJUSTED_NEWEST",
+"DOS-USD_CC_daily.csv",
+1503,
+"86b3ad7b7273e07a"
+],
+"DOT-USD_CC": [
+"ADJUSTED_NEWEST",
+"DOT-USD_CC_ohlcv.csv",
+2294,
+"6170621528eed098"
+],
+"DOV_US": [
+"ADJUSTED_NEWEST",
+"DOV_US_ohlcv.csv",
+9297,
+"6f6bb232c2a53c88"
+],
+"DOW_US": [
+"ADJUSTED_NEWEST",
+"DOW_US_daily.csv",
+1937,
+"28ebeaeb72368bb7"
+],
+"DPLM_LSE": [
+"RAW_ONLY",
+"DPLM_LSE_daily.csv",
+9462,
+"3124804a1f59ce92"
+],
+"DPZ_US": [
+"ADJUSTED_NEWEST",
+"DPZ_US_daily.csv",
+5634,
+"ec860ebfddc1f928"
+],
+"DQJCY_US": [
+"ADJUSTED_NEWEST",
+"DQJCY_US_daily.csv",
+3596,
+"6fc71a0500cca717"
+],
+"DRI_US": [
+"ADJUSTED_NEWEST",
+"DRI_US_daily.csv",
+7944,
+"41372b4064832e55"
+],
+"DSCSY_US": [
+"ADJUSTED_NEWEST",
+"DSCSY_US_ohlcv.csv",
+2618,
+"ac788332a53a81c8"
+],
+"DSFIR_AS": [
+"ADJUSTED_NEWEST",
+"DSFIR_AS_daily.csv",
+928,
+"fecd84b9d5bc57ce"
+],
+"DSG_TO": [
+"ADJUSTED_NEWEST",
+"DSG_TO_ohlcv.csv",
+7250,
+"5997886ee3ceb471"
+],
+"DSNKY_US": [
+"ADJUSTED_NEWEST",
+"DSNKY_US_ohlcv.csv",
+4427,
+"aeefc8ad7a245a93"
+],
+"DTE_US": [
+"ADJUSTED_NEWEST",
+"DTE_US_daily.csv",
+9297,
+"98fc4f4e7592b237"
+],
+"DUCK-USD_CC": [
+"ADJUSTED_NEWEST",
+"DUCK-USD_CC_daily.csv",
+2171,
+"c534a8c71c08987b"
+],
+"DUK_US": [
+"ADJUSTED_NEWEST",
+"DUK_US_daily.csv",
+9297,
+"283223dadc389c45"
+],
+"DVA_US": [
+"ADJUSTED_NEWEST",
+"DVA_US_daily.csv",
+7822,
+"b553baa1892dca96"
+],
+"DVN_US": [
+"ADJUSTED_NEWEST",
+"DVN_US_daily.csv",
+9297,
+"31dafe0f7b55099a"
+],
+"DXCM_US": [
+"ADJUSTED_NEWEST",
+"DXCM_US_ohlcv.csv",
+5442,
+"68b7c18b97705b36"
+],
+"DYM-USD_CC": [
+"ADJUSTED_NEWEST",
+"DYM-USD_CC_daily.csv",
+1039,
+"a7b155fbeaedd617"
+],
+"D_US": [
+"ADJUSTED_NEWEST",
+"D_US_daily.csv",
+9297,
+"7c413367f9b7d63a"
+],
+"EA_US": [
+"ADJUSTED_NEWEST",
+"EA_US_daily.csv",
+9214,
+"bbf58deaa98b9f69"
+],
+"EBAY_US": [
+"ADJUSTED_NEWEST",
+"EBAY_US_ohlcv.csv",
+7090,
+"b1175d624a12e7ce"
+],
+"ECHO_US": [
+"ADJUSTED_NEWEST",
+"ECHO_US_daily.csv",
+4759,
+"2ae7cbfae518d88c"
+],
+"ECL_US": [
+"ADJUSTED_NEWEST",
+"ECL_US_ohlcv.csv",
+9297,
+"6dda20530872d395"
+],
+"EDGE-USD_CC": [
+"ADJUSTED_NEWEST",
+"EDGE-USD_CC_daily.csv",
+2940,
+"6c14ac197109c7df"
+],
+"EDU-USD_CC": [
+"ADJUSTED_NEWEST",
+"EDU-USD_CC_daily.csv",
+1445,
+"fb18c98ec47c0b56"
+],
+"EDU_US": [
+"ADJUSTED_NEWEST",
+"EDU_US_ohlcv.csv",
+5089,
+"3847be72ac5d5c62"
+],
+"ED_US": [
+"ADJUSTED_NEWEST",
+"ED_US_daily.csv",
+9297,
+"e6216e67313d749f"
+],
+"EEM_US": [
+"ADJUSTED_NEWEST",
+"EEM_US_daily.csv",
+5948,
+"bf325034f015fb7d"
+],
+"EFA_US": [
+"ADJUSTED_NEWEST",
+"EFA_US_ohlcv.csv",
+6359,
+"78483466bf591d82"
+],
+"EFX_US": [
+"ADJUSTED_NEWEST",
+"EFX_US_ohlcv.csv",
+9297,
+"de35359eb84390e4"
+],
+"EGLD-USD_CC": [
+"ADJUSTED_NEWEST",
+"EGLD-USD_CC_ohlcv.csv",
+2279,
+"c25b8c1678b84597"
+],
+"EG_US": [
+"ADJUSTED_NEWEST",
+"EG_US_daily.csv",
+7842,
+"c9cc83ff223733da"
+],
+"EIGEN-USD_CC": [
+"ADJUSTED_NEWEST",
+"EIGEN-USD_CC_daily.csv",
+790,
+"5790caf3f3c280e1"
+],
+"EIX_US": [
+"ADJUSTED_NEWEST",
+"EIX_US_daily.csv",
+9297,
+"e40dbf3c323525bc"
+],
+"ELV_US": [
+"ADJUSTED_NEWEST",
+"ELV_US_daily.csv",
+6312,
+"464aaada5d2bd704"
+],
+"ELX-USD_CC": [
+"ADJUSTED_NEWEST",
+"ELX-USD_CC_daily.csv",
+518,
+"ab803ddab2db6d1e"
+],
+"EL_US": [
+"ADJUSTED_NEWEST",
+"EL_US_ohlcv.csv",
+7809,
+"5e71e530aba28837"
+],
+"EME_US": [
+"ADJUSTED_NEWEST",
+"EME_US_daily.csv",
+8027,
+"1237f0744867a210"
+],
+"EMR_US": [
+"ADJUSTED_NEWEST",
+"EMR_US_ohlcv.csv",
+9297,
+"a4b3278b691c0b56"
+],
+"ENJ-USD_CC": [
+"ADJUSTED_NEWEST",
+"ENJ-USD_CC_daily.csv",
+3318,
+"da07167c39a33708"
+],
+"ENS-USD_CC": [
+"ADJUSTED_NEWEST",
+"ENS-USD_CC_ohlcv.csv",
+1848,
+"9f0ace7b4408175f"
+],
+"ENSO-USD_CC": [
+"ADJUSTED_NEWEST",
+"ENSO-USD_CC_daily.csv",
+415,
+"8b1c48a1acf16ac7"
+],
+"EOG_US": [
+"ADJUSTED_NEWEST",
+"EOG_US_ohlcv.csv",
+9297,
+"eb204dbd86a004ab"
+],
+"EOS-USD_CC": [
+"ADJUSTED_NEWEST",
+"EOS-USD_CC_ohlcv.csv",
+3440,
+"3f97933f5b502f86"
+],
+"EPAM_US": [
+"ADJUSTED_NEWEST",
+"EPAM_US_daily.csv",
+3725,
+"dbd92d06402f1157"
+],
+"EPOAY_US": [
+"ADJUSTED_NEWEST",
+"EPOAY_US_ohlcv.csv",
+2047,
+"a09a786b97f6672e"
+],
+"EPT-USD_CC": [
+"ADJUSTED_NEWEST",
+"EPT-USD_CC_daily.csv",
+592,
+"c4ea3ae21ef22320"
+],
+"EQIX_US": [
+"ADJUSTED_NEWEST",
+"EQIX_US_ohlcv.csv",
+6615,
+"7407a0b753884997"
+],
+"EQT_US": [
+"ADJUSTED_NEWEST",
+"EQT_US_daily.csv",
+9297,
+"1096dd96ece2808f"
+],
+"ERIC_US": [
+"ADJUSTED_NEWEST",
+"ERIC_US_ohlcv.csv",
+9297,
+"adcf24734df09666"
+],
+"ERIE_US": [
+"ADJUSTED_NEWEST",
+"ERIE_US_daily.csv",
+7843,
+"0b58dd60076f7996"
+],
+"ES-USD_CC": [
+"ADJUSTED_NEWEST",
+"ES-USD_CC_daily.csv",
+1655,
+"e5b09bc11cbdae1a"
+],
+"ESLOY_US": [
+"ADJUSTED_NEWEST",
+"ESLOY_US_ohlcv.csv",
+5579,
+"33ee9baa6773f21a"
+],
+"ESS_US": [
+"ADJUSTED_NEWEST",
+"ESS_US_daily.csv",
+8177,
+"cc2c29047a540b21"
+],
+"ES_US": [
+"ADJUSTED_NEWEST",
+"ES_US_daily.csv",
+9297,
+"9325c5691006fdef"
+],
+"ETC-USD_CC": [
+"ADJUSTED_NEWEST",
+"ETC-USD_CC_ohlcv.csv",
+3782,
+"b3ee168afd665e40"
+],
+"ETH-USD_CC": [
+"ADJUSTED_NEWEST",
+"ETH-USD_CC_daily.csv",
+4136,
+"8c33ec79c96f9690"
+],
+"ETHFI-USD_CC": [
+"ADJUSTED_NEWEST",
+"ETHFI-USD_CC_daily.csv",
+990,
+"66a2c3cc940f3a93"
+],
+"ETN_US": [
+"ADJUSTED_NEWEST",
+"ETN_US_daily.csv",
+9297,
+"7dbeb14bc30874d9"
+],
+"ETR_US": [
+"ADJUSTED_NEWEST",
+"ETR_US_daily.csv",
+9297,
+"37b97e013011bc8c"
+],
+"EUR-USD_CC": [
+"ADJUSTED_NEWEST",
+"EUR-USD_CC_daily.csv",
+746,
+"cfeeb3a745f19e4c"
+],
+"EURAUD_FOREX": [
+"ADJUSTED_NEWEST",
+"EURAUD_FOREX_daily.csv",
+5416,
+"a9cedce55587e9c5"
+],
+"EURC-USD_CC": [
+"ADJUSTED_NEWEST",
+"EURC-USD_CC_daily.csv",
+1169,
+"ed3830f3c1058c76"
+],
+"EURCAD_FOREX": [
+"ADJUSTED_NEWEST",
+"EURCAD_FOREX_daily.csv",
+9705,
+"d43e31ee1b969191"
+],
+"EURCHF_FOREX": [
+"ADJUSTED_NEWEST",
+"EURCHF_FOREX_daily.csv",
+9706,
+"a5a951851d6a0d85"
+],
+"EUREUR_FOREX": [
+"ADJUSTED_NEWEST",
+"EUREUR_FOREX_daily.csv",
+13427,
+"51044976dd86c184"
+],
+"EURGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"EURGBP_FOREX_daily.csv",
+9704,
+"95b6ca5cb73b720e"
+],
+"EURJPY_FOREX": [
+"ADJUSTED_NEWEST",
+"EURJPY_FOREX_daily.csv",
+9718,
+"dbba2860af7e0b90"
+],
+"EURMXN_FOREX": [
+"ADJUSTED_NEWEST",
+"EURMXN_FOREX_daily.csv",
+7370,
+"53af3daa8f025ba8"
+],
+"EURNOK_FOREX": [
+"ADJUSTED_NEWEST",
+"EURNOK_FOREX_daily.csv",
+9703,
+"82c82ed8c6f660fa"
+],
+"EURNZD_FOREX": [
+"ADJUSTED_NEWEST",
+"EURNZD_FOREX_daily.csv",
+9745,
+"85dbbc24cd7e3b40"
+],
+"EURSEK_FOREX": [
+"ADJUSTED_NEWEST",
+"EURSEK_FOREX_daily.csv",
+9705,
+"fc70a89f19f423c2"
+],
+"EURSGD_FOREX": [
+"ADJUSTED_NEWEST",
+"EURSGD_FOREX_daily.csv",
+9705,
+"abff85ba441c6e70"
+],
+"EURUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"EURUSD_FOREX_daily.csv",
+9745,
+"adf8bd419ab2c48e"
+],
+"EURZAR_FOREX": [
+"ADJUSTED_NEWEST",
+"EURZAR_FOREX_daily.csv",
+10177,
+"d27d3e7c8db8637e"
+],
+"EUR_US": [
+"ADJUSTED_NEWEST",
+"EUR_US_daily.csv",
+489,
+"06847c0e2a320228"
+],
+"EV-USD_CC": [
+"ADJUSTED_NEWEST",
+"EV-USD_CC_daily.csv",
+1088,
+"c368f25d3ce25b33"
+],
+"EVRG_US": [
+"ADJUSTED_NEWEST",
+"EVRG_US_daily.csv",
+9297,
+"a792a470656e8aff"
+],
+"EWT-USD_CC": [
+"ADJUSTED_NEWEST",
+"EWT-USD_CC_daily.csv",
+2437,
+"9060ecee5c1d6506"
+],
+"EW_US": [
+"ADJUSTED_NEWEST",
+"EW_US_ohlcv.csv",
+6711,
+"81cfad9a1ad61750"
+],
+"EXC_US": [
+"ADJUSTED_NEWEST",
+"EXC_US_daily.csv",
+9297,
+"195d4ce38a200e8a"
+],
+"EXE_US": [
+"ADJUSTED_NEWEST",
+"EXE_US_daily.csv",
+1459,
+"9e368b3625eaf4ad"
+],
+"EXPD_US": [
+"ADJUSTED_NEWEST",
+"EXPD_US_daily.csv",
+9298,
+"a9b1ce3cf6c45679"
+],
+"EXPE_US": [
+"ADJUSTED_NEWEST",
+"EXPE_US_ohlcv.csv",
+5376,
+"5f93a30cf68bcf78"
+],
+"EXPGY_US": [
+"ADJUSTED_NEWEST",
+"EXPGY_US_ohlcv.csv",
+5261,
+"e00344f348ab64af"
+],
+"EXR_US": [
+"ADJUSTED_NEWEST",
+"EXR_US_daily.csv",
+5612,
+"793c36fac2fe0181"
+],
+"FANG_US": [
+"ADJUSTED_NEWEST",
+"FANG_US_ohlcv.csv",
+3553,
+"802deb5a8a6843ce"
+],
+"FANUY_US": [
+"ADJUSTED_NEWEST",
+"FANUY_US_ohlcv.csv",
+4543,
+"dd450d0da99ce90c"
+],
+"FAST_US": [
+"ADJUSTED_NEWEST",
+"FAST_US_daily.csv",
+9298,
+"c26544bc05b8d538"
+],
+"FCX_US": [
+"ADJUSTED_NEWEST",
+"FCX_US_daily.csv",
+7903,
+"44b4deab81a03b77"
+],
+"FDS_US": [
+"ADJUSTED_NEWEST",
+"FDS_US_daily.csv",
+7645,
+"ab6b51643cddf75e"
+],
+"FDXF_US": [
+"ADJUSTED_NEWEST",
+"FDXF_US_daily.csv",
+132,
+"14b3b224a292485f"
+],
+"FDX_US": [
+"ADJUSTED_NEWEST",
+"FDX_US_daily.csv",
+9297,
+"f2ae712c45845516"
+],
+"FERG_US": [
+"ADJUSTED_NEWEST",
+"FERG_US_ohlcv.csv",
+4516,
+"4f78ec30534e4433"
+],
+"FET-USD_CC": [
+"ADJUSTED_NEWEST",
+"FET-USD_CC_ohlcv.csv",
+2834,
+"f3f7fd9b5c8ee8ca"
+],
+"FE_US": [
+"ADJUSTED_NEWEST",
+"FE_US_daily.csv",
+9297,
+"d5cf0e0f7cc1e4c0"
+],
+"FFIV_US": [
+"ADJUSTED_NEWEST",
+"FFIV_US_ohlcv.csv",
+6916,
+"30dc176b86a12395"
+],
+"FICO_US": [
+"ADJUSTED_NEWEST",
+"FICO_US_ohlcv.csv",
+9297,
+"bca727ef14ef7f97"
+],
+"FIDA-USD_CC": [
+"ADJUSTED_NEWEST",
+"FIDA-USD_CC_daily.csv",
+2170,
+"22d337bdc4727fd1"
+],
+"FIL-USD_CC": [
+"ADJUSTED_NEWEST",
+"FIL-USD_CC_ohlcv.csv",
+3276,
+"0571a49e537edb14"
+],
+"FIS-USD_CC": [
+"ADJUSTED_NEWEST",
+"FIS-USD_CC_daily.csv",
+2271,
+"edc13c87653c9f19"
+],
+"FISV_US": [
+"ADJUSTED_NEWEST",
+"FISV_US_daily.csv",
+9297,
+"e8a9ce166049a39a"
+],
+"FIS_US": [
+"ADJUSTED_NEWEST",
+"FIS_US_daily.csv",
+6400,
+"72205106e58211d6"
+],
+"FITB_US": [
+"ADJUSTED_NEWEST",
+"FITB_US_daily.csv",
+9297,
+"71abc23e9a4d26f4"
+],
+"FIX_US": [
+"ADJUSTED_NEWEST",
+"FIX_US_ohlcv.csv",
+7403,
+"1becb78d6d250c5d"
+],
+"FJTSY_US": [
+"ADJUSTED_NEWEST",
+"FJTSY_US_ohlcv.csv",
+6009,
+"772266a61b1f02ae"
+],
+"FLEX_US": [
+"ADJUSTED_NEWEST",
+"FLEX_US_ohlcv.csv",
+8231,
+"07f492238d2e7fb8"
+],
+"FLOW-USD_CC": [
+"ADJUSTED_NEWEST",
+"FLOW-USD_CC_ohlcv.csv",
+2135,
+"79b76be85b6ce417"
+],
+"FLR-USD_CC": [
+"ADJUSTED_NEWEST",
+"FLR-USD_CC_daily.csv",
+1424,
+"e28d0f89151e7703"
+],
+"FLUX-USD_CC": [
+"ADJUSTED_NEWEST",
+"FLUX-USD_CC_daily.csv",
+3045,
+"a1cacc64403db1d6"
+],
+"FORTH-USD_CC": [
+"ADJUSTED_NEWEST",
+"FORTH-USD_CC_daily.csv",
+2051,
+"55c442fb69d0cf8b"
+],
+"FOXA_US": [
+"ADJUSTED_NEWEST",
+"FOXA_US_daily.csv",
+1943,
+"f732c9f22e97f783"
+],
+"FOX_US": [
+"ADJUSTED_NEWEST",
+"FOX_US_daily.csv",
+1942,
+"1132c195cc439f54"
+],
+"FRCOY_US": [
+"ADJUSTED_NEWEST",
+"FRCOY_US_daily.csv",
+4519,
+"9f5ec156fafe9012"
+],
+"FRC_US": [
+"ADJUSTED_NEWEST",
+"FRC_US_daily.csv",
+3109,
+"22a8cab4277839c7"
+],
+"FRT_US": [
+"ADJUSTED_NEWEST",
+"FRT_US_daily.csv",
+9297,
+"1a0730e327aaa537"
+],
+"FSLR_US": [
+"ADJUSTED_NEWEST",
+"FSLR_US_daily.csv",
+5039,
+"9440fd5d774a08df"
+],
+"FSUGY_US": [
+"ADJUSTED_NEWEST",
+"FSUGY_US_ohlcv.csv",
+3639,
+"6781aa24f30b73f8"
+],
+"FSV_TO": [
+"ADJUSTED_NEWEST",
+"FSV_TO_ohlcv.csv",
+2891,
+"ccd2c93e57f64b24"
+],
+"FTNT_US": [
+"ADJUSTED_NEWEST",
+"FTNT_US_ohlcv.csv",
+4284,
+"2b42a8959badcaf3"
+],
+"FTV_US": [
+"ADJUSTED_NEWEST",
+"FTV_US_daily.csv",
+2628,
+"435d22e40090eff4"
+],
+"FUJHY_US": [
+"ADJUSTED_NEWEST",
+"FUJHY_US_ohlcv.csv",
+5835,
+"fb1e35d00725d7e1"
+],
+"FUJIY_US": [
+"ADJUSTED_NEWEST",
+"FUJIY_US_daily.csv",
+9273,
+"f306ed3b16759376"
+],
+"F_US": [
+"ADJUSTED_NEWEST",
+"F_US_daily.csv",
+9297,
+"cf1f7c8ac9046c71"
+],
+"GALA-USD_CC": [
+"ADJUSTED_NEWEST",
+"GALA-USD_CC_daily.csv",
+2267,
+"41af58562a269909"
+],
+"GALD_SW": [
+"ADJUSTED_NEWEST",
+"GALD_SW_daily.csv",
+676,
+"f4494e92914de97a"
+],
+"GAS-USD_CC": [
+"ADJUSTED_NEWEST",
+"GAS-USD_CC_daily.csv",
+3435,
+"96ad0086368779d4"
+],
+"GBERY_US": [
+"ADJUSTED_NEWEST",
+"GBERY_US_ohlcv.csv",
+2573,
+"33b4180d083dec0d"
+],
+"GBP-USD_CC": [
+"ADJUSTED_NEWEST",
+"GBP-USD_CC_daily.csv",
+742,
+"955a3a3e60470585"
+],
+"GBPAUD_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPAUD_FOREX_daily.csv",
+9705,
+"a805651117ed5829"
+],
+"GBPCAD_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPCAD_FOREX_daily.csv",
+9705,
+"7f60a72eab04b9a9"
+],
+"GBPCHF_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPCHF_FOREX_daily.csv",
+9704,
+"723b98b1f1848df8"
+],
+"GBPEUR_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPEUR_FOREX_daily.csv",
+9705,
+"08a8b1903ce40565"
+],
+"GBPGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPGBP_FOREX_daily.csv",
+2496,
+"45100fb00c4cf626"
+],
+"GBPJPY_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPJPY_FOREX_daily.csv",
+9704,
+"7a62c78585643883"
+],
+"GBPMXN_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPMXN_FOREX_daily.csv",
+7350,
+"5c7bac1e4a62bca0"
+],
+"GBPNOK_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPNOK_FOREX_daily.csv",
+9705,
+"a8d546c33d154c5b"
+],
+"GBPNZD_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPNZD_FOREX_daily.csv",
+9768,
+"92076b9a0f0edf5a"
+],
+"GBPSEK_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPSEK_FOREX_daily.csv",
+9705,
+"2e6bee3ea5b73813"
+],
+"GBPSGD_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPSGD_FOREX_daily.csv",
+7441,
+"bbc75e802c4a17fc"
+],
+"GBPUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPUSD_FOREX_daily.csv",
+9628,
+"88d97e85e281a013"
+],
+"GBPZAR_FOREX": [
+"ADJUSTED_NEWEST",
+"GBPZAR_FOREX_daily.csv",
+7181,
+"d21d199dd4bbf485"
+],
+"GDDY_US": [
+"ADJUSTED_NEWEST",
+"GDDY_US_ohlcv.csv",
+2936,
+"41983910a6aa5ca0"
+],
+"GD_US": [
+"ADJUSTED_NEWEST",
+"GD_US_daily.csv",
+9297,
+"e1ce28c26ca5ac79"
+],
+"GEHC_US": [
+"ADJUSTED_NEWEST",
+"GEHC_US_daily.csv",
+993,
+"db5cfef1e72682e9"
+],
+"GENIUS-USD_CC": [
+"ADJUSTED_NEWEST",
+"GENIUS-USD_CC_daily.csv",
+211,
+"c0d75085c39d0943"
+],
+"GEN_US": [
+"ADJUSTED_NEWEST",
+"GEN_US_daily.csv",
+9296,
+"c7195829ebf7dbbd"
+],
+"GEV_US": [
+"ADJUSTED_NEWEST",
+"GEV_US_daily.csv",
+674,
+"e587314124fd35f3"
+],
+"GE_US": [
+"ADJUSTED_NEWEST",
+"GE_US_daily.csv",
+9297,
+"5bfffb5c8cf85f61"
+],
+"GFI_US": [
+"ADJUSTED_NEWEST",
+"GFI_US_ohlcv.csv",
+9297,
+"b7b5ddb989d897a5"
+],
+"GHST-USD_CC": [
+"ADJUSTED_NEWEST",
+"GHST-USD_CC_daily.csv",
+2269,
+"98f30d736be1847d"
+],
+"GILD_US": [
+"ADJUSTED_NEWEST",
+"GILD_US_ohlcv.csv",
+8777,
+"a9772976124b8d9a"
+],
+"GIS_US": [
+"ADJUSTED_NEWEST",
+"GIS_US_daily.csv",
+9297,
+"74d252cfd18dc5a8"
+],
+"GLD_US": [
+"ADJUSTED_NEWEST",
+"GLD_US_ohlcv.csv",
+5543,
+"aac2d4db47f26ce5"
+],
+"GLMR-USD_CC": [
+"ADJUSTED_NEWEST",
+"GLMR-USD_CC_ohlcv.csv",
+1786,
+"9352f542a05bca5f"
+],
+"GLTR_US": [
+"ADJUSTED_NEWEST",
+"GLTR_US_ohlcv.csv",
+4051,
+"ea810da19ccf0c31"
+],
+"GLW_US": [
+"ADJUSTED_NEWEST",
+"GLW_US_ohlcv.csv",
+9297,
+"2948c50bd4fc91ed"
+],
+"GL_US": [
+"ADJUSTED_NEWEST",
+"GL_US_daily.csv",
+9297,
+"19733bb1876fb0d6"
+],
+"GMAB_CO": [
+"ADJUSTED_NEWEST",
+"GMAB_CO_daily.csv",
+6531,
+"fb5226cf2d23d75e"
+],
+"GMG_AU": [
+"ADJUSTED_NEWEST",
+"GMG_AU_daily.csv",
+5525,
+"d913e7a43c4ede2e"
+],
+"GMT-USD_CC": [
+"ADJUSTED_NEWEST",
+"GMT-USD_CC_daily.csv",
+313,
+"677f5d0e582a891d"
+],
+"GM_US": [
+"ADJUSTED_NEWEST",
+"GM_US_daily.csv",
+4032,
+"ca1dfc7eda3c87ac"
+],
+"GNO-USD_CC": [
+"ADJUSTED_NEWEST",
+"GNO-USD_CC_daily.csv",
+3501,
+"8456dab47c5e2867"
+],
+"GNRC_US": [
+"ADJUSTED_NEWEST",
+"GNRC_US_ohlcv.csv",
+4227,
+"d51b7cd8b8b62db2"
+],
+"GOMINING-USD_CC": [
+"ADJUSTED_NEWEST",
+"GOMINING-USD_CC_daily.csv",
+949,
+"57601cbdd1e11c49"
+],
+"GOOGL_US": [
+"ADJUSTED_NEWEST",
+"GOOGL_US_daily.csv",
+5608,
+"7a2e30be7e48f931"
+],
+"GOOG_US": [
+"ADJUSTED_NEWEST",
+"GOOG_US_ohlcv.csv",
+5607,
+"73f38f265e919a5d"
+],
+"GPC_US": [
+"ADJUSTED_NEWEST",
+"GPC_US_ohlcv.csv",
+9297,
+"070ee9fd422f5643"
+],
+"GPN_US": [
+"ADJUSTED_NEWEST",
+"GPN_US_daily.csv",
+6508,
+"31256db4127ca298"
+],
+"GRIFFAIN-USD_CC": [
+"ADJUSTED_NEWEST",
+"GRIFFAIN-USD_CC_daily.csv",
+657,
+"c9b9f07f24d3610c"
+],
+"GRMN_US": [
+"ADJUSTED_NEWEST",
+"GRMN_US_ohlcv.csv",
+6532,
+"9a5afb83fb148bdc"
+],
+"GSG_US": [
+"ADJUSTED_NEWEST",
+"GSG_US_ohlcv.csv",
+5123,
+"294a09ee41285880"
+],
+"GSK_US": [
+"ADJUSTED_NEWEST",
+"GSK_US_ohlcv.csv",
+9297,
+"6c899d77bf4d440a"
+],
+"GST-USD_CC": [
+"ADJUSTED_NEWEST",
+"GST-USD_CC_daily.csv",
+1400,
+"1e633862a780c54f"
+],
+"GS_US": [
+"ADJUSTED_NEWEST",
+"GS_US_ohlcv.csv",
+6938,
+"95c0d5cea84a684d"
+],
+"GTC-USD_CC": [
+"ADJUSTED_NEWEST",
+"GTC-USD_CC_daily.csv",
+2947,
+"2584f0772679659e"
+],
+"GVDNY_US": [
+"ADJUSTED_NEWEST",
+"GVDNY_US_ohlcv.csv",
+4520,
+"f043a2556702520e"
+],
+"GWEI-USD_CC": [
+"ADJUSTED_NEWEST",
+"GWEI-USD_CC_daily.csv",
+211,
+"dd965c7144b4a54a"
+],
+"GWW_US": [
+"ADJUSTED_NEWEST",
+"GWW_US_daily.csv",
+9298,
+"565f23971e2722f1"
+],
+"HALMY_US": [
+"ADJUSTED_NEWEST",
+"HALMY_US_daily.csv",
+1787,
+"1b8f07473b367c4f"
+],
+"HAL_US": [
+"ADJUSTED_NEWEST",
+"HAL_US_ohlcv.csv",
+9297,
+"c761c790176b8ce4"
+],
+"HAS_US": [
+"ADJUSTED_NEWEST",
+"HAS_US_daily.csv",
+9297,
+"1caa5473eed2d067"
+],
+"HBAN_US": [
+"ADJUSTED_NEWEST",
+"HBAN_US_daily.csv",
+9297,
+"0d05b17bf106b20b"
+],
+"HBAR-USD_CC": [
+"ADJUSTED_NEWEST",
+"HBAR-USD_CC_ohlcv.csv",
+2633,
+"c2e3f64a45ac9516"
+],
+"HCA_US": [
+"ADJUSTED_NEWEST",
+"HCA_US_daily.csv",
+3956,
+"ee4833df882c59a8"
+],
+"HD_US": [
+"ADJUSTED_NEWEST",
+"HD_US_daily.csv",
+9298,
+"b8c5ac84ca8221e7"
+],
+"HENKY_US": [
+"ADJUSTED_NEWEST",
+"HENKY_US_daily.csv",
+5745,
+"cb2627ea14188cc4"
+],
+"HESAY_US": [
+"ADJUSTED_NEWEST",
+"HESAY_US_ohlcv.csv",
+3786,
+"eed41f2b855109b3"
+],
+"HFT-USD_CC": [
+"ADJUSTED_NEWEST",
+"HFT-USD_CC_daily.csv",
+337,
+"2dba844e8c6da42b"
+],
+"HIG_US": [
+"ADJUSTED_NEWEST",
+"HIG_US_daily.csv",
+7790,
+"cbb84d8e377aa2b6"
+],
+"HII_US": [
+"ADJUSTED_NEWEST",
+"HII_US_daily.csv",
+3948,
+"7ac944351d9ad863"
+],
+"HKD_US": [
+"ADJUSTED_NEWEST",
+"HKD_US_daily.csv",
+1093,
+"cb123fd980291e5b"
+],
+"HLAL_US": [
+"ADJUSTED_NEWEST",
+"HLAL_US_daily.csv",
+1856,
+"c570afff1f8d70a8"
+],
+"HLN_US": [
+"ADJUSTED_NEWEST",
+"HLN_US_daily.csv",
+1099,
+"1c661848aafa7fe9"
+],
+"HLTOY_US": [
+"ADJUSTED_NEWEST",
+"HLTOY_US_ohlcv.csv",
+7063,
+"033aaddadde0d96b"
+],
+"HLT_US": [
+"ADJUSTED_NEWEST",
+"HLT_US_daily.csv",
+3260,
+"fea7d656cfe4e995"
+],
+"HMSTR-USD_CC": [
+"ADJUSTED_NEWEST",
+"HMSTR-USD_CC_daily.csv",
+798,
+"a41bf8daccc0a367"
+],
+"HNNMY_US": [
+"ADJUSTED_NEWEST",
+"HNNMY_US_daily.csv",
+4652,
+"1951f3a1e2b8fbb0"
+],
+"HNT-USD_CC": [
+"ADJUSTED_NEWEST",
+"HNT-USD_CC_ohlcv.csv",
+2367,
+"9b926c2d2fe0e626"
+],
+"HOCPY_US": [
+"ADJUSTED_NEWEST",
+"HOCPY_US_ohlcv.csv",
+5337,
+"fa59916d0b24957b"
+],
+"HONA_US": [
+"ADJUSTED_NEWEST",
+"HONA_US_daily.csv",
+118,
+"f7b0fdedd7f06ebc"
+],
+"HONEY-USD_CC": [
+"ADJUSTED_NEWEST",
+"HONEY-USD_CC_daily.csv",
+351,
+"32eb568dbee40e77"
+],
+"HON_US": [
+"ADJUSTED_NEWEST",
+"HON_US_daily.csv",
+9298,
+"e7aa745ea9b42842"
+],
+"HOOD_US": [
+"ADJUSTED_NEWEST",
+"HOOD_US_daily.csv",
+1342,
+"0e44ee0bea91f306"
+],
+"HPE_US": [
+"ADJUSTED_NEWEST",
+"HPE_US_daily.csv",
+2796,
+"566448dd4c2e7b3b"
+],
+"HPQ_US": [
+"ADJUSTED_NEWEST",
+"HPQ_US_daily.csv",
+9297,
+"311f4a1bf71c9e18"
+],
+"HRL_US": [
+"ADJUSTED_NEWEST",
+"HRL_US_daily.csv",
+9297,
+"41afd6d41a97f6e1"
+],
+"HSBA_LSE": [
+"RAW_ONLY",
+"HSBA_LSE_daily.csv",
+8638,
+"237ab99286ad20f7"
+],
+"HSBC_US": [
+"ADJUSTED_NEWEST",
+"HSBC_US_ohlcv.csv",
+6887,
+"aab62318292b0a10"
+],
+"HSHCY_US": [
+"ADJUSTED_NEWEST",
+"HSHCY_US_daily.csv",
+1281,
+"50de612bc1d07f79"
+],
+"HSIC_US": [
+"ADJUSTED_NEWEST",
+"HSIC_US_daily.csv",
+7819,
+"bbbb499420da9c4f"
+],
+"HST_US": [
+"ADJUSTED_NEWEST",
+"HST_US_daily.csv",
+9297,
+"e6d8501fe8b0a1a5"
+],
+"HSY_US": [
+"ADJUSTED_NEWEST",
+"HSY_US_ohlcv.csv",
+9297,
+"6c415252bca8b7a3"
+],
+"HTHIY_US": [
+"ADJUSTED_NEWEST",
+"HTHIY_US_ohlcv.csv",
+9289,
+"2cc65519c3d8d2c3"
+],
+"HTHT_US": [
+"ADJUSTED_NEWEST",
+"HTHT_US_ohlcv.csv",
+4197,
+"08404242f23dbf2f"
+],
+"HUBB_US": [
+"ADJUSTED_NEWEST",
+"HUBB_US_daily.csv",
+9297,
+"f543749b5c762241"
+],
+"HUM_US": [
+"ADJUSTED_NEWEST",
+"HUM_US_daily.csv",
+9297,
+"131aa2ad0d8f9849"
+],
+"HWM_US": [
+"ADJUSTED_NEWEST",
+"HWM_US_daily.csv",
+2534,
+"9d7c9972d8739fd6"
+],
+"HXGBY_US": [
+"ADJUSTED_NEWEST",
+"HXGBY_US_daily.csv",
+3004,
+"c7a15cd6cf2acef1"
+],
+"IAUM_US": [
+"ADJUSTED_NEWEST",
+"IAUM_US_ohlcv.csv",
+1362,
+"c0ba124820b8127e"
+],
+"IAU_US": [
+"ADJUSTED_NEWEST",
+"IAU_US_ohlcv.csv",
+5495,
+"a6ab7e8dc4d3983c"
+],
+"IBKR_US": [
+"ADJUSTED_NEWEST",
+"IBKR_US_daily.csv",
+4926,
+"1281867ff8a4717b"
+],
+"IBM_US": [
+"ADJUSTED_NEWEST",
+"IBM_US_ohlcv.csv",
+9297,
+"92d6e9970ecd892c"
+],
+"ICE_US": [
+"ADJUSTED_NEWEST",
+"ICE_US_daily.csv",
+5292,
+"62062a7269190300"
+],
+"ICLR_US": [
+"ADJUSTED_NEWEST",
+"ICLR_US_ohlcv.csv",
+7181,
+"4ae8187e67cc6ca2"
+],
+"ICP-USD_CC": [
+"ADJUSTED_NEWEST",
+"ICP-USD_CC_ohlcv.csv",
+2033,
+"5651d485889a04e3"
+],
+"IDEX-USD_CC": [
+"ADJUSTED_NEWEST",
+"IDEX-USD_CC_daily.csv",
+2763,
+"04b6cbdb41b38a47"
+],
+"IDEXY_US": [
+"ADJUSTED_NEWEST",
+"IDEXY_US_ohlcv.csv",
+4273,
+"24282ae51cb109ee"
+],
+"IDXX_US": [
+"ADJUSTED_NEWEST",
+"IDXX_US_ohlcv.csv",
+8925,
+"3a56bdc45a059faa"
+],
+"IEF_US": [
+"ADJUSTED_NEWEST",
+"IEF_US_ohlcv.csv",
+6127,
+"a361927ec17a6df2"
+],
+"IEX_US": [
+"ADJUSTED_NEWEST",
+"IEX_US_ohlcv.csv",
+9297,
+"a048b6e03f006fef"
+],
+"IFF_US": [
+"ADJUSTED_NEWEST",
+"IFF_US_daily.csv",
+9297,
+"9a7b8dbcec219fa2"
+],
+"IFNNY_US": [
+"ADJUSTED_NEWEST",
+"IFNNY_US_ohlcv.csv",
+6720,
+"aeda01450e963917"
+],
+"IFX_XETRA": [
+"ADJUSTED_NEWEST",
+"IFX_XETRA_daily.csv",
+6790,
+"dcfe77943aafa9e1"
+],
+"IKTSY_US": [
+"ADJUSTED_NEWEST",
+"IKTSY_US_daily.csv",
+3310,
+"f464891b9105258a"
+],
+"IMO_TO": [
+"RAW_ONLY",
+"IMO_TO_daily.csv",
+9215,
+"96fe46a15fbadfce"
+],
+"IMPUY_US": [
+"ADJUSTED_NEWEST",
+"IMPUY_US_ohlcv.csv",
+6312,
+"376cb393c3538ff5"
+],
+"INCY_US": [
+"ADJUSTED_NEWEST",
+"INCY_US_ohlcv.csv",
+8324,
+"7b6c9d8362ff01a6"
+],
+"INFY_US": [
+"ADJUSTED_NEWEST",
+"INFY_US_ohlcv.csv",
+6975,
+"7a3fe428c63d852e"
+],
+"INIT-USD_CC": [
+"ADJUSTED_NEWEST",
+"INIT-USD_CC_daily.csv",
+588,
+"4ea038af9b94a06e"
+],
+"INTC_US": [
+"ADJUSTED_NEWEST",
+"INTC_US_ohlcv.csv",
+9297,
+"fe6986d941240bab"
+],
+"INTU_US": [
+"ADJUSTED_NEWEST",
+"INTU_US_daily.csv",
+8489,
+"07228e34f4f5f9ef"
+],
+"INVH_US": [
+"ADJUSTED_NEWEST",
+"INVH_US_daily.csv",
+2473,
+"46524c8d9de6b5f5"
+],
+"IOTA-USD_CC": [
+"ADJUSTED_NEWEST",
+"IOTA-USD_CC_ohlcv.csv",
+3459,
+"95f7657ecef8451f"
+],
+"IP-USD_CC": [
+"ADJUSTED_NEWEST",
+"IP-USD_CC_daily.csv",
+656,
+"27a339a2e98cdcc7"
+],
+"IP_US": [
+"ADJUSTED_NEWEST",
+"IP_US_daily.csv",
+9297,
+"631fbf651e24a089"
+],
+"IQV_US": [
+"ADJUSTED_NEWEST",
+"IQV_US_daily.csv",
+3412,
+"1ae6c195d7cd4acf"
+],
+"IRM_US": [
+"ADJUSTED_NEWEST",
+"IRM_US_daily.csv",
+7758,
+"fbbef3ab03f3c066"
+],
+"IR_US": [
+"ADJUSTED_NEWEST",
+"IR_US_daily.csv",
+2402,
+"274a37f4577c94a7"
+],
+"ISDE_LSE": [
+"RAW_ONLY",
+"ISDE_LSE_daily.csv",
+3898,
+"80bbce37406a1e05"
+],
+"ISDW_LSE": [
+"RAW_ONLY",
+"ISDW_LSE_daily.csv",
+3706,
+"3aefb8b0faab449f"
+],
+"ISRG_US": [
+"ADJUSTED_NEWEST",
+"ISRG_US_daily.csv",
+6658,
+"e263ae0e4c2a85d3"
+],
+"ISUS_LSE": [
+"ADJUSTED_NEWEST",
+"ISUS_LSE_ohlcv.csv",
+3759,
+"6a115ee2b6b576c9"
+],
+"ITW_US": [
+"ADJUSTED_NEWEST",
+"ITW_US_ohlcv.csv",
+9297,
+"d1bb0838a9e5b202"
+],
+"IT_US": [
+"ADJUSTED_NEWEST",
+"IT_US_ohlcv.csv",
+8346,
+"ea4a413b52d8f76e"
+],
+"IVZ_US": [
+"ADJUSTED_NEWEST",
+"IVZ_US_daily.csv",
+7868,
+"dbf1463ec6d0a67e"
+],
+"IWM_US": [
+"ADJUSTED_NEWEST",
+"IWM_US_ohlcv.csv",
+6668,
+"4693e14ca1b53fdf"
+],
+"JASMY-USD_CC": [
+"ADJUSTED_NEWEST",
+"JASMY-USD_CC_daily.csv",
+2120,
+"01af61f7bf7b4c3f"
+],
+"JBHT_US": [
+"ADJUSTED_NEWEST",
+"JBHT_US_ohlcv.csv",
+9297,
+"64579f79ab05db20"
+],
+"JBL_US": [
+"ADJUSTED_NEWEST",
+"JBL_US_ohlcv.csv",
+8454,
+"104bdd7a8ed6dc55"
+],
+"JCI_US": [
+"ADJUSTED_NEWEST",
+"JCI_US_ohlcv.csv",
+9297,
+"23b96c6434ce7475"
+],
+"JD_US": [
+"ADJUSTED_NEWEST",
+"JD_US_ohlcv.csv",
+3151,
+"67332f97ffda0c81"
+],
+"JITOSOL-USD_CC": [
+"ADJUSTED_NEWEST",
+"JITOSOL-USD_CC_daily.csv",
+1490,
+"fdfb0f29672f043c"
+],
+"JKHY_US": [
+"ADJUSTED_NEWEST",
+"JKHY_US_daily.csv",
+9297,
+"3244a0a486c92703"
+],
+"JNJ_US": [
+"ADJUSTED_NEWEST",
+"JNJ_US_daily.csv",
+9299,
+"7f9037b900cc2b04"
+],
+"JOE-USD_CC": [
+"ADJUSTED_NEWEST",
+"JOE-USD_CC_daily.csv",
+1924,
+"90ebfb878089d233"
+],
+"JO_US": [
+"ADJUSTED_NEWEST",
+"JO_US_daily.csv",
+1372,
+"98e984876df3c890"
+],
+"JPM_US": [
+"ADJUSTED_NEWEST",
+"JPM_US_ohlcv.csv",
+9297,
+"eddd902c8b2fd4b5"
+],
+"JPYAUD_FOREX": [
+"ADJUSTED_NEWEST",
+"JPYAUD_FOREX_daily.csv",
+9703,
+"49c92637f2e62591"
+],
+"JPYCAD_FOREX": [
+"ADJUSTED_NEWEST",
+"JPYCAD_FOREX_daily.csv",
+9690,
+"8ecca4b8e5a6472d"
+],
+"JPYCHF_FOREX": [
+"ADJUSTED_NEWEST",
+"JPYCHF_FOREX_daily.csv",
+9690,
+"0fb23b7b6304e01d"
+],
+"JPYEUR_FOREX": [
+"ADJUSTED_NEWEST",
+"JPYEUR_FOREX_daily.csv",
+9703,
+"23c06bafde333ab8"
+],
+"JPYGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"JPYGBP_FOREX_daily.csv",
+9703,
+"79e6fa4d3dd23a31"
+],
+"JPYMXN_FOREX": [
+"ADJUSTED_NEWEST",
+"JPYMXN_FOREX_daily.csv",
+9694,
+"67c992a816ae7baf"
+],
+"JPYNOK_FOREX": [
+"ADJUSTED_NEWEST",
+"JPYNOK_FOREX_daily.csv",
+9704,
+"2b2a3b80516dac5b"
+],
+"JPYNZD_FOREX": [
+"ADJUSTED_NEWEST",
+"JPYNZD_FOREX_daily.csv",
+9704,
+"ef6c13a9b8acd022"
+],
+"JPYSEK_FOREX": [
+"ADJUSTED_NEWEST",
+"JPYSEK_FOREX_daily.csv",
+9704,
+"8001f6904c4d7d2b"
+],
+"JPYSGD_FOREX": [
+"ADJUSTED_NEWEST",
+"JPYSGD_FOREX_daily.csv",
+9689,
+"6b26ffdfd29db95b"
+],
+"JPYUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"JPYUSD_FOREX_daily.csv",
+8070,
+"8df5a7e3c220d5aa"
+],
+"JPYZAR_FOREX": [
+"ADJUSTED_NEWEST",
+"JPYZAR_FOREX_daily.csv",
+6378,
+"ae4860e877f1cb6d"
+],
+"JPY_US": [
+"ADJUSTED_NEWEST",
+"JPY_US_daily.csv",
+409,
+"968bf2989d3069df"
+],
+"JTO-USD_CC": [
+"ADJUSTED_NEWEST",
+"JTO-USD_CC_daily.csv",
+1092,
+"4d6fe19c2794c511"
+],
+"JUNO-USD_CC": [
+"ADJUSTED_NEWEST",
+"JUNO-USD_CC_daily.csv",
+1829,
+"ff8ba3135cd32102"
+],
+"JUP-USD_CC": [
+"ADJUSTED_NEWEST",
+"JUP-USD_CC_daily.csv",
+3545,
+"f1c3563beec24db2"
+],
+"J_US": [
+"ADJUSTED_NEWEST",
+"J_US_daily.csv",
+9297,
+"044c89b38291153f"
+],
+"KAITO-USD_CC": [
+"ADJUSTED_NEWEST",
+"KAITO-USD_CC_daily.csv",
+611,
+"04d56fd1c6ff865f"
+],
+"KAOOY_US": [
+"ADJUSTED_NEWEST",
+"KAOOY_US_daily.csv",
+2157,
+"e3e5be155fae4c11"
+],
+"KAS-USD_CC": [
+"ADJUSTED_NEWEST",
+"KAS-USD_CC_ohlcv.csv",
+1645,
+"34d6d6974f6be6a5"
+],
+"KAT-USD_CC": [
+"ADJUSTED_NEWEST",
+"KAT-USD_CC_daily.csv",
+2527,
+"d53ee98132982e86"
+],
+"KDP_US": [
+"ADJUSTED_NEWEST",
+"KDP_US_daily.csv",
+4672,
+"5aa6b40f29b8bf1a"
+],
+"KEEP-USD_CC": [
+"ADJUSTED_NEWEST",
+"KEEP-USD_CC_daily.csv",
+2394,
+"f525c360ebee2929"
+],
+"KEY-USD_CC": [
+"ADJUSTED_NEWEST",
+"KEY-USD_CC_daily.csv",
+3158,
+"97fb483cfef63761"
+],
+"KEYS_US": [
+"ADJUSTED_NEWEST",
+"KEYS_US_daily.csv",
+3047,
+"b5fea3c3d761b77b"
+],
+"KEY_US": [
+"ADJUSTED_NEWEST",
+"KEY_US_daily.csv",
+9297,
+"c08dfba162c74941"
+],
+"KGSPY_US": [
+"ADJUSTED_NEWEST",
+"KGSPY_US_daily.csv",
+2349,
+"2aa5d6cfdcd2475c"
+],
+"KHC_US": [
+"ADJUSTED_NEWEST",
+"KHC_US_daily.csv",
+3572,
+"e82e62137d505ec4"
+],
+"KHNGY_US": [
+"ADJUSTED_NEWEST",
+"KHNGY_US_ohlcv.csv",
+3454,
+"16b7bfb706cb3846"
+],
+"KIM_US": [
+"ADJUSTED_NEWEST",
+"KIM_US_daily.csv",
+8817,
+"0206433c7b4817a7"
+],
+"KIN-USD_CC": [
+"ADJUSTED_NEWEST",
+"KIN-USD_CC_daily.csv",
+3352,
+"c596f4aad11c4af0"
+],
+"KKR_US": [
+"ADJUSTED_NEWEST",
+"KKR_US_daily.csv",
+4824,
+"009a90eed44967d3"
+],
+"KLAC_US": [
+"ADJUSTED_NEWEST",
+"KLAC_US_daily.csv",
+9298,
+"a5a5e9be5f0c67a7"
+],
+"KMB_US": [
+"ADJUSTED_NEWEST",
+"KMB_US_ohlcv.csv",
+9297,
+"63cc0261fb083717"
+],
+"KMI_US": [
+"ADJUSTED_NEWEST",
+"KMI_US_daily.csv",
+3974,
+"2a58f0b01c50d480"
+],
+"KNC-USD_CC": [
+"ADJUSTED_NEWEST",
+"KNC-USD_CC_daily.csv",
+3868,
+"590edc70807a78f7"
+],
+"KNYJY_US": [
+"ADJUSTED_NEWEST",
+"KNYJY_US_ohlcv.csv",
+3334,
+"7c7629eab03ed518"
+],
+"KOF_US": [
+"ADJUSTED_NEWEST",
+"KOF_US_ohlcv.csv",
+8361,
+"51948abcbd2cd69f"
+],
+"KO_US": [
+"ADJUSTED_NEWEST",
+"KO_US_daily.csv",
+9298,
+"32926e55be079aaf"
+],
+"KP3R-USD_CC": [
+"ADJUSTED_NEWEST",
+"KP3R-USD_CC_daily.csv",
+2226,
+"c8f0e857d7a654b7"
+],
+"KRYAY_US": [
+"ADJUSTED_NEWEST",
+"KRYAY_US_ohlcv.csv",
+3559,
+"e675a07277da5b90"
+],
+"KR_US": [
+"ADJUSTED_NEWEST",
+"KR_US_daily.csv",
+9297,
+"4cd6e09e896b3719"
+],
+"KSM-USD_CC": [
+"ADJUSTED_NEWEST",
+"KSM-USD_CC_daily.csv",
+2546,
+"ce05093668c16e43"
+],
+"KTA-USD_CC": [
+"ADJUSTED_NEWEST",
+"KTA-USD_CC_daily.csv",
+611,
+"f8c3f653f43108c6"
+],
+"KVUE_US": [
+"ADJUSTED_NEWEST",
+"KVUE_US_daily.csv",
+877,
+"bb95b226f3948e1f"
+],
+"K_TO": [
+"ADJUSTED_NEWEST",
+"K_TO_ohlcv.csv",
+9035,
+"fccd73bb398f6607"
+],
+"LAVA-USD_CC": [
+"ADJUSTED_NEWEST",
+"LAVA-USD_CC_daily.csv",
+838,
+"0211d427447292ba"
+],
+"LAYER-USD_CC": [
+"ADJUSTED_NEWEST",
+"LAYER-USD_CC_daily.csv",
+2283,
+"f1215506334872a7"
+],
+"LCX-USD_CC": [
+"ADJUSTED_NEWEST",
+"LCX-USD_CC_daily.csv",
+2555,
+"297ffd8c84405c03"
+],
+"LDO-USD_CC": [
+"ADJUSTED_NEWEST",
+"LDO-USD_CC_daily.csv",
+2157,
+"987dc380ee378d88"
+],
+"LDOS_US": [
+"ADJUSTED_NEWEST",
+"LDOS_US_daily.csv",
+5062,
+"5f31916b8b23e11a"
+],
+"LEN_US": [
+"ADJUSTED_NEWEST",
+"LEN_US_daily.csv",
+9297,
+"b837923332a7efca"
+],
+"LGRDY_US": [
+"ADJUSTED_NEWEST",
+"LGRDY_US_ohlcv.csv",
+2171,
+"9bebbed6c39f8de4"
+],
+"LHX_US": [
+"ADJUSTED_NEWEST",
+"LHX_US_daily.csv",
+9297,
+"f3dd6af5bba7c9c6"
+],
+"LH_US": [
+"ADJUSTED_NEWEST",
+"LH_US_ohlcv.csv",
+9274,
+"2183f3f67b8fff30"
+],
+"LII_US": [
+"ADJUSTED_NEWEST",
+"LII_US_ohlcv.csv",
+6878,
+"f5f755cbb895380e"
+],
+"LINEA-USD_CC": [
+"ADJUSTED_NEWEST",
+"LINEA-USD_CC_daily.csv",
+447,
+"d9cfd2680ba8b3ab"
+],
+"LINK-USD_CC": [
+"ADJUSTED_NEWEST",
+"LINK-USD_CC_ohlcv.csv",
+3360,
+"451c9012d5a0f41b"
+],
+"LIN_US": [
+"ADJUSTED_NEWEST",
+"LIN_US_daily.csv",
+8676,
+"96d223ba0b94c2db"
+],
+"LION-USD_CC": [
+"ADJUSTED_NEWEST",
+"LION-USD_CC_daily.csv",
+1101,
+"61adf680c4fd5ecb"
+],
+"LISN_SW": [
+"ADJUSTED_NEWEST",
+"LISN_SW_daily.csv",
+7720,
+"f9c850d9aaa928f9"
+],
+"LISP_SW": [
+"ADJUSTED_NEWEST",
+"LISP_SW_daily.csv",
+7834,
+"2d0946537193b1cd"
+],
+"LIT-USD_CC": [
+"ADJUSTED_NEWEST",
+"LIT-USD_CC_daily.csv",
+1599,
+"cc96ad9c9fc7cdc5"
+],
+"LITE_US": [
+"ADJUSTED_NEWEST",
+"LITE_US_daily.csv",
+2857,
+"c4f3c172192e4985"
+],
+"LLY_US": [
+"ADJUSTED_NEWEST",
+"LLY_US_daily.csv",
+9298,
+"9495a96501ae6472"
+],
+"LMT_US": [
+"ADJUSTED_NEWEST",
+"LMT_US_ohlcv.csv",
+9297,
+"e22382977c27378d"
+],
+"LMWR-USD_CC": [
+"ADJUSTED_NEWEST",
+"LMWR-USD_CC_daily.csv",
+1298,
+"5a048fbdb71516da"
+],
+"LNNGY_US": [
+"ADJUSTED_NEWEST",
+"LNNGY_US_ohlcv.csv",
+1853,
+"8e96ec438b14974a"
+],
+"LNT_US": [
+"ADJUSTED_NEWEST",
+"LNT_US_daily.csv",
+9297,
+"ccc8d312e982b752"
+],
+"LOGN_SW": [
+"ADJUSTED_NEWEST",
+"LOGN_SW_daily.csv",
+8226,
+"760100cf4c61ba6c"
+],
+"LOW_US": [
+"ADJUSTED_NEWEST",
+"LOW_US_ohlcv.csv",
+9297,
+"ef0f90cc4553aa65"
+],
+"LPT-USD_CC": [
+"ADJUSTED_NEWEST",
+"LPT-USD_CC_daily.csv",
+2904,
+"f0b543f0de578080"
+],
+"LRC-USD_CC": [
+"ADJUSTED_NEWEST",
+"LRC-USD_CC_daily.csv",
+3380,
+"d6b2165c8b6ddf19"
+],
+"LRCX_US": [
+"ADJUSTED_NEWEST",
+"LRCX_US_daily.csv",
+9298,
+"4345916a58c5c848"
+],
+"LRLCY_US": [
+"ADJUSTED_NEWEST",
+"LRLCY_US_ohlcv.csv",
+6374,
+"6e9dc6419be9b03d"
+],
+"LSK-USD_CC": [
+"ADJUSTED_NEWEST",
+"LSK-USD_CC_daily.csv",
+3891,
+"724b2a944d3b3e65"
+],
+"LSRCY_US": [
+"ADJUSTED_NEWEST",
+"LSRCY_US_daily.csv",
+1563,
+"9fc2233dc44e264c"
+],
+"LTC-USD_CC": [
+"ADJUSTED_NEWEST",
+"LTC-USD_CC_ohlcv.csv",
+5529,
+"869c72a991db866f"
+],
+"LULU_US": [
+"ADJUSTED_NEWEST",
+"LULU_US_ohlcv.csv",
+4868,
+"11a944b7985b9a88"
+],
+"LUNA-USD_CC": [
+"ADJUSTED_NEWEST",
+"LUNA-USD_CC_daily.csv",
+1009,
+"26a853aeee1c421f"
+],
+"LUV_US": [
+"ADJUSTED_NEWEST",
+"LUV_US_daily.csv",
+9297,
+"3ab37ffb18083942"
+],
+"LVMUY_US": [
+"ADJUSTED_NEWEST",
+"LVMUY_US_ohlcv.csv",
+5797,
+"1390d660cd0cbe3a"
+],
+"LVS_US": [
+"ADJUSTED_NEWEST",
+"LVS_US_ohlcv.csv",
+5525,
+"f984b1c9212db0f1"
+],
+"LYB_US": [
+"ADJUSTED_NEWEST",
+"LYB_US_daily.csv",
+4175,
+"0063c4bb5c148b98"
+],
+"LYV_US": [
+"ADJUSTED_NEWEST",
+"LYV_US_daily.csv",
+5273,
+"c29f1bc65eabccce"
+],
+"LZAGY_US": [
+"ADJUSTED_NEWEST",
+"LZAGY_US_ohlcv.csv",
+4508,
+"0dacc4d17f8ea000"
+],
+"L_US": [
+"ADJUSTED_NEWEST",
+"L_US_daily.csv",
+9297,
+"7e484233b655bc58"
+],
+"M-USD_CC": [
+"ADJUSTED_NEWEST",
+"M-USD_CC_daily.csv",
+522,
+"eefc688e1d65e374"
+],
+"MAA_US": [
+"ADJUSTED_NEWEST",
+"MAA_US_daily.csv",
+8265,
+"5951e4a3aac26e9e"
+],
+"MANA-USD_CC": [
+"ADJUSTED_NEWEST",
+"MANA-USD_CC_daily.csv",
+3363,
+"4b416e6b760e861b"
+],
+"MAR_US": [
+"ADJUSTED_NEWEST",
+"MAR_US_daily.csv",
+8348,
+"3e15d4919008845e"
+],
+"MASK-USD_CC": [
+"ADJUSTED_NEWEST",
+"MASK-USD_CC_daily.csv",
+558,
+"5f06f790048b5021"
+],
+"MAS_US": [
+"ADJUSTED_NEWEST",
+"MAS_US_ohlcv.csv",
+9297,
+"8053696d01886f22"
+],
+"MA_US": [
+"ADJUSTED_NEWEST",
+"MA_US_ohlcv.csv",
+5162,
+"e9d244e3ec80f8a4"
+],
+"MCD_US": [
+"ADJUSTED_NEWEST",
+"MCD_US_ohlcv.csv",
+9297,
+"7a52aba7983a523a"
+],
+"MCHP_US": [
+"ADJUSTED_NEWEST",
+"MCHP_US_daily.csv",
+8484,
+"f3b493d25ef7673e"
+],
+"MCK_US": [
+"ADJUSTED_NEWEST",
+"MCK_US_daily.csv",
+9298,
+"31bb7363a65b67cd"
+],
+"MCO_US": [
+"ADJUSTED_NEWEST",
+"MCO_US_daily.csv",
+9297,
+"2c0bd04164f6800b"
+],
+"MDLZ_US": [
+"ADJUSTED_NEWEST",
+"MDLZ_US_ohlcv.csv",
+6405,
+"238d7ae31236974c"
+],
+"MDT_US": [
+"ADJUSTED_NEWEST",
+"MDT_US_ohlcv.csv",
+9297,
+"526ecc0c47756df0"
+],
+"ME-USD_CC": [
+"ADJUSTED_NEWEST",
+"ME-USD_CC_daily.csv",
+659,
+"25e82e461ec1611e"
+],
+"MEGA-USD_CC": [
+"ADJUSTED_NEWEST",
+"MEGA-USD_CC_daily.csv",
+662,
+"b705f5a21ae04737"
+],
+"MERL-USD_CC": [
+"ADJUSTED_NEWEST",
+"MERL-USD_CC_daily.csv",
+957,
+"a524a0e7495c283e"
+],
+"MET-USD_CC": [
+"ADJUSTED_NEWEST",
+"MET-USD_CC_daily.csv",
+1809,
+"87bda0e3b3da2956"
+],
+"META_US": [
+"ADJUSTED_NEWEST",
+"META_US_daily.csv",
+3656,
+"464a450774c8fc97"
+],
+"METIS-USD_CC": [
+"ADJUSTED_NEWEST",
+"METIS-USD_CC_daily.csv",
+2029,
+"3c744138c3678f0b"
+],
+"MET_US": [
+"ADJUSTED_NEWEST",
+"MET_US_daily.csv",
+6704,
+"db49950c7cb1049f"
+],
+"MGM_US": [
+"ADJUSTED_NEWEST",
+"MGM_US_daily.csv",
+9297,
+"aa5aa497e4e59050"
+],
+"MIELY_US": [
+"ADJUSTED_NEWEST",
+"MIELY_US_daily.csv",
+4593,
+"d041fcbad3a81db1"
+],
+"MINA-USD_CC": [
+"ADJUSTED_NEWEST",
+"MINA-USD_CC_ohlcv.csv",
+2010,
+"ec40be08481ce4ae"
+],
+"MKC_US": [
+"ADJUSTED_NEWEST",
+"MKC_US_ohlcv.csv",
+9297,
+"002215f4d5bc23c7"
+],
+"MKKGY_US": [
+"ADJUSTED_NEWEST",
+"MKKGY_US_daily.csv",
+4716,
+"2a375eb0db3058c3"
+],
+"MKTAY_US": [
+"ADJUSTED_NEWEST",
+"MKTAY_US_ohlcv.csv",
+8237,
+"048218a21233e7f2"
+],
+"MLM_US": [
+"ADJUSTED_NEWEST",
+"MLM_US_ohlcv.csv",
+8251,
+"79328c0abc057b7e"
+],
+"MLN-USD_CC": [
+"ADJUSTED_NEWEST",
+"MLN-USD_CC_daily.csv",
+3569,
+"42c2d2162e6f0360"
+],
+"MMM_US": [
+"ADJUSTED_NEWEST",
+"MMM_US_ohlcv.csv",
+9297,
+"261910c9b101d6f4"
+],
+"MMYT_US": [
+"ADJUSTED_NEWEST",
+"MMYT_US_daily.csv",
+4101,
+"8e5f4db5af21edd2"
+],
+"MNST_US": [
+"ADJUSTED_NEWEST",
+"MNST_US_ohlcv.csv",
+9297,
+"34329ca1f2795445"
+],
+"MON-USD_CC": [
+"ADJUSTED_NEWEST",
+"MON-USD_CC_daily.csv",
+977,
+"3dd0eeb76aa31476"
+],
+"MOS_US": [
+"ADJUSTED_NEWEST",
+"MOS_US_daily.csv",
+9297,
+"03cd6227fb717582"
+],
+"MOVR-USD_CC": [
+"ADJUSTED_NEWEST",
+"MOVR-USD_CC_daily.csv",
+1923,
+"0ef22e7b962c53da"
+],
+"MO_US": [
+"ADJUSTED_NEWEST",
+"MO_US_ohlcv.csv",
+9297,
+"e90ecd8cde7eef6a"
+],
+"MPC_US": [
+"ADJUSTED_NEWEST",
+"MPC_US_daily.csv",
+3883,
+"1a7c0a8c64aae8bf"
+],
+"MPNGY_US": [
+"ADJUSTED_NEWEST",
+"MPNGY_US_daily.csv",
+1769,
+"23ad869dcfe7e117"
+],
+"MPWR_US": [
+"ADJUSTED_NEWEST",
+"MPWR_US_ohlcv.csv",
+5542,
+"b33e95b12f3baca4"
+],
+"MRAAY_US": [
+"ADJUSTED_NEWEST",
+"MRAAY_US_ohlcv.csv",
+4247,
+"9c5de681f36e7cee"
+],
+"MRK_US": [
+"ADJUSTED_NEWEST",
+"MRK_US_daily.csv",
+9298,
+"feead94eadcde25f"
+],
+"MRNA_US": [
+"ADJUSTED_NEWEST",
+"MRNA_US_daily.csv",
+2006,
+"2bacb6c363cbb111"
+],
+"MRSH_US": [
+"ADJUSTED_NEWEST",
+"MRSH_US_daily.csv",
+9297,
+"d0793ca299538c0d"
+],
+"MRVL_US": [
+"ADJUSTED_NEWEST",
+"MRVL_US_ohlcv.csv",
+6647,
+"2918df5b56f5881d"
+],
+"MSCI_US": [
+"ADJUSTED_NEWEST",
+"MSCI_US_daily.csv",
+4790,
+"5928af3cda6cbd51"
+],
+"MSFT_US": [
+"ADJUSTED_NEWEST",
+"MSFT_US_daily.csv",
+9298,
+"f793f4ef5bc70d41"
+],
+"MSI_US": [
+"ADJUSTED_NEWEST",
+"MSI_US_daily.csv",
+9297,
+"53451f23e5edac9c"
+],
+"MSOL-USD_CC": [
+"ADJUSTED_NEWEST",
+"MSOL-USD_CC_daily.csv",
+1878,
+"1bdd632a334f7c39"
+],
+"MS_US": [
+"ADJUSTED_NEWEST",
+"MS_US_daily.csv",
+8502,
+"3e8e6785aca86194"
+],
+"MTB_US": [
+"ADJUSTED_NEWEST",
+"MTB_US_daily.csv",
+9237,
+"478b1a785ad18027"
+],
+"MTD_US": [
+"ADJUSTED_NEWEST",
+"MTD_US_ohlcv.csv",
+7305,
+"cc24eee68a7662a1"
+],
+"MULTI-USD_CC": [
+"ADJUSTED_NEWEST",
+"MULTI-USD_CC_daily.csv",
+1769,
+"ef7e7faab045d5b7"
+],
+"MU_US": [
+"ADJUSTED_NEWEST",
+"MU_US_ohlcv.csv",
+9297,
+"efbec3d903aa94f2"
+],
+"MXNAUD_FOREX": [
+"ADJUSTED_NEWEST",
+"MXNAUD_FOREX_daily.csv",
+9595,
+"abdea28dfeb79b67"
+],
+"MXNCAD_FOREX": [
+"ADJUSTED_NEWEST",
+"MXNCAD_FOREX_daily.csv",
+9597,
+"91bfa062f11b4e88"
+],
+"MXNCHF_FOREX": [
+"ADJUSTED_NEWEST",
+"MXNCHF_FOREX_daily.csv",
+9589,
+"d001e43f78b73975"
+],
+"MXNEUR_FOREX": [
+"ADJUSTED_NEWEST",
+"MXNEUR_FOREX_daily.csv",
+9595,
+"b900dfba5370e433"
+],
+"MXNGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"MXNGBP_FOREX_daily.csv",
+9595,
+"3f8d5d274adf3fe9"
+],
+"MXNJPY_FOREX": [
+"ADJUSTED_NEWEST",
+"MXNJPY_FOREX_daily.csv",
+7376,
+"b1d5d0bfccb6d586"
+],
+"MXNSGD_FOREX": [
+"ADJUSTED_NEWEST",
+"MXNSGD_FOREX_daily.csv",
+9589,
+"01be2f22a14e8ce5"
+],
+"MXNUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"MXNUSD_FOREX_daily.csv",
+9538,
+"46835e42be21a604"
+],
+"MXNZAR_FOREX": [
+"ADJUSTED_NEWEST",
+"MXNZAR_FOREX_daily.csv",
+9634,
+"5a7d1b0a74f885e9"
+],
+"MYR_US": [
+"ADJUSTED_NEWEST",
+"MYR_US_daily.csv",
+1728,
+"6952e2eb23d75249"
+],
+"NANO-USD_CC": [
+"ADJUSTED_NEWEST",
+"NANO-USD_CC_daily.csv",
+1809,
+"d53527ff08b18b87"
+],
+"NCLH_US": [
+"ADJUSTED_NEWEST",
+"NCLH_US_daily.csv",
+3488,
+"4263bb804d342e24"
+],
+"NCLTY_US": [
+"ADJUSTED_NEWEST",
+"NCLTY_US_daily.csv",
+1699,
+"c4224146b41e01c2"
+],
+"NDAQ_US": [
+"ADJUSTED_NEWEST",
+"NDAQ_US_daily.csv",
+6145,
+"5abf21e88c8bee61"
+],
+"NDEKY_US": [
+"ADJUSTED_NEWEST",
+"NDEKY_US_ohlcv.csv",
+5166,
+"83df03f4646246ab"
+],
+"NDSN_US": [
+"ADJUSTED_NEWEST",
+"NDSN_US_ohlcv.csv",
+9297,
+"58fd61e909f690cb"
+],
+"NEAR-USD_CC": [
+"ADJUSTED_NEWEST",
+"NEAR-USD_CC_ohlcv.csv",
+2240,
+"efd85afdf2ec140f"
+],
+"NEE_US": [
+"ADJUSTED_NEWEST",
+"NEE_US_daily.csv",
+9297,
+"32ad59377775bd16"
+],
+"NEM_US": [
+"ADJUSTED_NEWEST",
+"NEM_US_ohlcv.csv",
+9297,
+"cc9a26baad7e4394"
+],
+"NEO-USD_CC": [
+"ADJUSTED_NEWEST",
+"NEO-USD_CC_daily.csv",
+3735,
+"41a3cdbd8214dced"
+],
+"NESN_SW": [
+"ADJUSTED_NEWEST",
+"NESN_SW_daily.csv",
+9266,
+"bb2bf5e19b2ee786"
+],
+"NFLX_US": [
+"ADJUSTED_NEWEST",
+"NFLX_US_ohlcv.csv",
+6171,
+"2c5cfd9f2bfa139f"
+],
+"NHYDY_US": [
+"ADJUSTED_NEWEST",
+"NHYDY_US_daily.csv",
+9295,
+"f977748c33835221"
+],
+"NIGHT-USD_CC": [
+"ADJUSTED_NEWEST",
+"NIGHT-USD_CC_daily.csv",
+923,
+"d7a2e6ddd363761c"
+],
+"NI_US": [
+"ADJUSTED_NEWEST",
+"NI_US_daily.csv",
+9297,
+"1850a88d5dfcbd22"
+],
+"NJDCY_US": [
+"ADJUSTED_NEWEST",
+"NJDCY_US_daily.csv",
+6330,
+"5ec5dc30e716483e"
+],
+"NKE_US": [
+"ADJUSTED_NEWEST",
+"NKE_US_daily.csv",
+9298,
+"ad240530a0c55112"
+],
+"NMR-USD_CC": [
+"ADJUSTED_NEWEST",
+"NMR-USD_CC_daily.csv",
+3449,
+"e72bc4bd748636f5"
+],
+"NOC_US": [
+"ADJUSTED_NEWEST",
+"NOC_US_daily.csv",
+9297,
+"f93b7f630dbf68b1"
+],
+"NODE-USD_CC": [
+"ADJUSTED_NEWEST",
+"NODE-USD_CC_daily.csv",
+1300,
+"abd12e3e7eb97b55"
+],
+"NOKAUD_FOREX": [
+"ADJUSTED_NEWEST",
+"NOKAUD_FOREX_daily.csv",
+9787,
+"278a580f14ada4d7"
+],
+"NOKCAD_FOREX": [
+"ADJUSTED_NEWEST",
+"NOKCAD_FOREX_daily.csv",
+7457,
+"c463ae37b8bb4d3e"
+],
+"NOKCHF_FOREX": [
+"ADJUSTED_NEWEST",
+"NOKCHF_FOREX_daily.csv",
+9705,
+"09953517f95a992d"
+],
+"NOKEUR_FOREX": [
+"ADJUSTED_NEWEST",
+"NOKEUR_FOREX_daily.csv",
+9703,
+"57926d779023aa82"
+],
+"NOKGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"NOKGBP_FOREX_daily.csv",
+9759,
+"15ac26a12e24c37e"
+],
+"NOKJPY_FOREX": [
+"ADJUSTED_NEWEST",
+"NOKJPY_FOREX_daily.csv",
+9704,
+"7b800e3f639442fa"
+],
+"NOKNZD_FOREX": [
+"ADJUSTED_NEWEST",
+"NOKNZD_FOREX_daily.csv",
+9789,
+"39c227dc07317b5e"
+],
+"NOKSEK_FOREX": [
+"ADJUSTED_NEWEST",
+"NOKSEK_FOREX_daily.csv",
+9704,
+"25803d580f6654f1"
+],
+"NOKSGD_FOREX": [
+"ADJUSTED_NEWEST",
+"NOKSGD_FOREX_daily.csv",
+9789,
+"2a7b895b78fa1cf5"
+],
+"NOKUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"NOKUSD_FOREX_daily.csv",
+9702,
+"453b23257dbc235e"
+],
+"NOKZAR_FOREX": [
+"ADJUSTED_NEWEST",
+"NOKZAR_FOREX_daily.csv",
+3060,
+"3532100e41c9940e"
+],
+"NOK_US": [
+"ADJUSTED_NEWEST",
+"NOK_US_ohlcv.csv",
+8159,
+"bbad10c8ff66113b"
+],
+"NOS-USD_CC": [
+"ADJUSTED_NEWEST",
+"NOS-USD_CC_daily.csv",
+1780,
+"5bad8eb50328af88"
+],
+"NOVN_SW": [
+"ADJUSTED_NEWEST",
+"NOVN_SW_daily.csv",
+8073,
+"d9be9cba69d93086"
+],
+"NOVO-B_CO": [
+"ADJUSTED_NEWEST",
+"NOVO-B_CO_daily.csv",
+9241,
+"385c4a7afd2f377d"
+],
+"NOW_US": [
+"ADJUSTED_NEWEST",
+"NOW_US_ohlcv.csv",
+3626,
+"fa9c38e9afc4ee80"
+],
+"NRG_US": [
+"ADJUSTED_NEWEST",
+"NRG_US_daily.csv",
+5786,
+"a117ec93355037e0"
+],
+"NRILY_US": [
+"ADJUSTED_NEWEST",
+"NRILY_US_ohlcv.csv",
+2536,
+"303556d88d0757f0"
+],
+"NSC_US": [
+"ADJUSTED_NEWEST",
+"NSC_US_ohlcv.csv",
+9297,
+"450fd3be9f08ec1d"
+],
+"NSRGY_US": [
+"ADJUSTED_NEWEST",
+"NSRGY_US_ohlcv.csv",
+7559,
+"bdc50aa4ab820283"
+],
+"NTAP_US": [
+"ADJUSTED_NEWEST",
+"NTAP_US_ohlcv.csv",
+7807,
+"499f8c222335d560"
+],
+"NTDOY_US": [
+"ADJUSTED_NEWEST",
+"NTDOY_US_ohlcv.csv",
+7556,
+"fe801d2c7f03a7a5"
+],
+"NTOIY_US": [
+"ADJUSTED_NEWEST",
+"NTOIY_US_ohlcv.csv",
+2671,
+"f24e45ff90ea9bb5"
+],
+"NTRN-USD_CC": [
+"ADJUSTED_NEWEST",
+"NTRN-USD_CC_daily.csv",
+3259,
+"c141d9cbefb3c406"
+],
+"NTRS_US": [
+"ADJUSTED_NEWEST",
+"NTRS_US_daily.csv",
+9297,
+"e973e30a27651ea8"
+],
+"NUE_US": [
+"ADJUSTED_NEWEST",
+"NUE_US_ohlcv.csv",
+9297,
+"3ddfafdb29cf4483"
+],
+"NVDA_US": [
+"ADJUSTED_NEWEST",
+"NVDA_US_daily.csv",
+7009,
+"e3b3a8ee2ac27f73"
+],
+"NVO_US": [
+"ADJUSTED_NEWEST",
+"NVO_US_daily.csv",
+9298,
+"9575b2fdeca78eb0"
+],
+"NVR_US": [
+"ADJUSTED_NEWEST",
+"NVR_US_daily.csv",
+9288,
+"0ef219743e7b9bfc"
+],
+"NVS_US": [
+"ADJUSTED_NEWEST",
+"NVS_US_daily.csv",
+7564,
+"ca9adc26f0722d17"
+],
+"NVZMY_US": [
+"ADJUSTED_NEWEST",
+"NVZMY_US_ohlcv.csv",
+4902,
+"bd916700b4780a8e"
+],
+"NWSA_US": [
+"ADJUSTED_NEWEST",
+"NWSA_US_daily.csv",
+3384,
+"2b8a4c7f9b1c3c03"
+],
+"NWS_US": [
+"ADJUSTED_NEWEST",
+"NWS_US_daily.csv",
+3384,
+"39659ee8b14c0110"
+],
+"NXPI_US": [
+"ADJUSTED_NEWEST",
+"NXPI_US_ohlcv.csv",
+4105,
+"40bc2cc1475b35d0"
+],
+"NZDAUD_FOREX": [
+"ADJUSTED_NEWEST",
+"NZDAUD_FOREX_daily.csv",
+9698,
+"5ac972b371e74a78"
+],
+"NZDCAD_FOREX": [
+"ADJUSTED_NEWEST",
+"NZDCAD_FOREX_daily.csv",
+9704,
+"dfe14ace2a4022c3"
+],
+"NZDCHF_FOREX": [
+"ADJUSTED_NEWEST",
+"NZDCHF_FOREX_daily.csv",
+9704,
+"dc4cd20b89b61fdd"
+],
+"NZDEUR_FOREX": [
+"ADJUSTED_NEWEST",
+"NZDEUR_FOREX_daily.csv",
+9705,
+"aba7d43d47036fd4"
+],
+"NZDGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"NZDGBP_FOREX_daily.csv",
+9704,
+"70eeb69abbf15eb3"
+],
+"NZDJPY_FOREX": [
+"ADJUSTED_NEWEST",
+"NZDJPY_FOREX_daily.csv",
+9704,
+"2b229ffb083078e2"
+],
+"NZDMXN_FOREX": [
+"ADJUSTED_NEWEST",
+"NZDMXN_FOREX_daily.csv",
+7370,
+"24ea608944028b10"
+],
+"NZDNOK_FOREX": [
+"ADJUSTED_NEWEST",
+"NZDNOK_FOREX_daily.csv",
+7440,
+"7502ed6cee11a405"
+],
+"NZDSEK_FOREX": [
+"ADJUSTED_NEWEST",
+"NZDSEK_FOREX_daily.csv",
+9704,
+"6018f3e0faaed1d0"
+],
+"NZDSGD_FOREX": [
+"ADJUSTED_NEWEST",
+"NZDSGD_FOREX_daily.csv",
+7454,
+"9e5f5be53690b309"
+],
+"NZDUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"NZDUSD_FOREX_daily.csv",
+10103,
+"409401c32dba4937"
+],
+"NZDZAR_FOREX": [
+"ADJUSTED_NEWEST",
+"NZDZAR_FOREX_daily.csv",
+6436,
+"18408a9a3d1582bc"
+],
+"OCEAN-USD_CC": [
+"ADJUSTED_NEWEST",
+"OCEAN-USD_CC_daily.csv",
+2766,
+"43883877464bae22"
+],
+"ODFL_US": [
+"ADJUSTED_NEWEST",
+"ODFL_US_ohlcv.csv",
+8838,
+"0d9556b691d7179a"
+],
+"OGN-USD_CC": [
+"ADJUSTED_NEWEST",
+"OGN-USD_CC_daily.csv",
+2518,
+"a428e4ba760f422d"
+],
+"OKE_US": [
+"ADJUSTED_NEWEST",
+"OKE_US_daily.csv",
+9297,
+"d6b891a7fa2a2f48"
+],
+"OMC_US": [
+"ADJUSTED_NEWEST",
+"OMC_US_daily.csv",
+9297,
+"c4e7bb7c95143670"
+],
+"OMG-USD_CC": [
+"ADJUSTED_NEWEST",
+"OMG-USD_CC_daily.csv",
+3427,
+"1e92491e465d8985"
+],
+"OMI-USD_CC": [
+"ADJUSTED_NEWEST",
+"OMI-USD_CC_daily.csv",
+403,
+"89a5c32e3929be36"
+],
+"OMNI-USD_CC": [
+"ADJUSTED_NEWEST",
+"OMNI-USD_CC_daily.csv",
+4575,
+"36c6d3c032ced941"
+],
+"ONC_US": [
+"ADJUSTED_NEWEST",
+"ONC_US_ohlcv.csv",
+2723,
+"ca50bc42e0cd3e02"
+],
+"ONE-USD_CC": [
+"ADJUSTED_NEWEST",
+"ONE-USD_CC_daily.csv",
+2992,
+"2b84ac65181b12ad"
+],
+"ON_US": [
+"ADJUSTED_NEWEST",
+"ON_US_ohlcv.csv",
+6688,
+"eb4a84c15be9d6ba"
+],
+"OOB-USD_CC": [
+"ADJUSTED_NEWEST",
+"OOB-USD_CC_daily.csv",
+386,
+"8bbcebe2d7c2188c"
+],
+"OP-USD_CC": [
+"ADJUSTED_NEWEST",
+"OP-USD_CC_ohlcv.csv",
+1645,
+"644a38e672dd353c"
+],
+"OPEN-USD_CC": [
+"ADJUSTED_NEWEST",
+"OPEN-USD_CC_daily.csv",
+641,
+"a12a54a9d36d81a0"
+],
+"ORCA-USD_CC": [
+"ADJUSTED_NEWEST",
+"ORCA-USD_CC_daily.csv",
+1941,
+"faefb26c221c03d0"
+],
+"ORCL_US": [
+"ADJUSTED_NEWEST",
+"ORCL_US_ohlcv.csv",
+9297,
+"60828a69c2277a08"
+],
+"ORG_AU": [
+"ADJUSTED_NEWEST",
+"ORG_AU_daily.csv",
+7075,
+"64e2bba551856528"
+],
+"ORKLY_US": [
+"ADJUSTED_NEWEST",
+"ORKLY_US_daily.csv",
+4780,
+"e0cdd6f7522a83c7"
+],
+"ORLY_US": [
+"ADJUSTED_NEWEST",
+"ORLY_US_daily.csv",
+8461,
+"cb6aba2e69ebb942"
+],
+"OSMO-USD_CC": [
+"ADJUSTED_NEWEST",
+"OSMO-USD_CC_daily.csv",
+1884,
+"da3008c78da8bd2b"
+],
+"OTIS_US": [
+"ADJUSTED_NEWEST",
+"OTIS_US_daily.csv",
+1685,
+"65dbdd7285e11aa2"
+],
+"OTSKY_US": [
+"ADJUSTED_NEWEST",
+"OTSKY_US_daily.csv",
+3574,
+"63950ef1fb751f98"
+],
+"OUNZ_US": [
+"ADJUSTED_NEWEST",
+"OUNZ_US_daily.csv",
+3155,
+"952a9599ecbc6db7"
+],
+"OXT-USD_CC": [
+"ADJUSTED_NEWEST",
+"OXT-USD_CC_daily.csv",
+2541,
+"81ede3c4f675e599"
+],
+"OXY_US": [
+"ADJUSTED_NEWEST",
+"OXY_US_ohlcv.csv",
+9297,
+"d2ddde4630dfec63"
+],
+"O_US": [
+"ADJUSTED_NEWEST",
+"O_US_daily.csv",
+8084,
+"1cba5ca505a3fe3c"
+],
+"PAAS_TO": [
+"ADJUSTED_NEWEST",
+"PAAS_TO_ohlcv.csv",
+8473,
+"5e11ed3e4e17a232"
+],
+"PALL_US": [
+"ADJUSTED_NEWEST",
+"PALL_US_daily.csv",
+4251,
+"babb0126effbd6e0"
+],
+"PANW_US": [
+"ADJUSTED_NEWEST",
+"PANW_US_daily.csv",
+3612,
+"c4dcac425d127e91"
+],
+"PAXG-USD_CC": [
+"ADJUSTED_NEWEST",
+"PAXG-USD_CC_daily.csv",
+2624,
+"701f818bc7fd5db6"
+],
+"PAYX_US": [
+"ADJUSTED_NEWEST",
+"PAYX_US_daily.csv",
+9297,
+"d4b318f151c0febc"
+],
+"PCAR_US": [
+"ADJUSTED_NEWEST",
+"PCAR_US_daily.csv",
+9297,
+"2c4a1e66d09b99e5"
+],
+"PCG_US": [
+"ADJUSTED_NEWEST",
+"PCG_US_daily.csv",
+9297,
+"1cbc820f14d6707d"
+],
+"PDD_US": [
+"ADJUSTED_NEWEST",
+"PDD_US_ohlcv.csv",
+2099,
+"9e7ef287a6a76c09"
+],
+"PEAQ-USD_CC": [
+"ADJUSTED_NEWEST",
+"PEAQ-USD_CC_daily.csv",
+749,
+"a5790b065e7c69d9"
+],
+"PEG_US": [
+"ADJUSTED_NEWEST",
+"PEG_US_daily.csv",
+9297,
+"e1513cbd61d46bb4"
+],
+"PEP_US": [
+"ADJUSTED_NEWEST",
+"PEP_US_daily.csv",
+9298,
+"4186aaf819c4562e"
+],
+"PFE_US": [
+"ADJUSTED_NEWEST",
+"PFE_US_daily.csv",
+9297,
+"dca6736e763c4329"
+],
+"PFG_US": [
+"ADJUSTED_NEWEST",
+"PFG_US_daily.csv",
+6317,
+"8c0b2f919e2e86b1"
+],
+"PGR_US": [
+"ADJUSTED_NEWEST",
+"PGR_US_daily.csv",
+9297,
+"e71d40b25c39e20e"
+],
+"PG_US": [
+"ADJUSTED_NEWEST",
+"PG_US_daily.csv",
+9298,
+"d500d43683d7e7b1"
+],
+"PHA-USD_CC": [
+"ADJUSTED_NEWEST",
+"PHA-USD_CC_daily.csv",
+2271,
+"1e51e69f99720666"
+],
+"PHM_US": [
+"ADJUSTED_NEWEST",
+"PHM_US_ohlcv.csv",
+9297,
+"5caae22d199f48dc"
+],
+"PHYS_US": [
+"ADJUSTED_NEWEST",
+"PHYS_US_daily.csv",
+4218,
+"280d3fb7efb94a21"
+],
+"PH_US": [
+"ADJUSTED_NEWEST",
+"PH_US_daily.csv",
+9297,
+"95f67737bea1c20b"
+],
+"PI-USD_CC": [
+"ADJUSTED_NEWEST",
+"PI-USD_CC_daily.csv",
+2503,
+"41f508f957d6712d"
+],
+"PIEVERSE-USD_CC": [
+"ADJUSTED_NEWEST",
+"PIEVERSE-USD_CC_daily.csv",
+211,
+"fc182a9521054b5f"
+],
+"PKG_US": [
+"ADJUSTED_NEWEST",
+"PKG_US_ohlcv.csv",
+6751,
+"392ca25ac7a1f95c"
+],
+"PLAY-USD_CC": [
+"ADJUSTED_NEWEST",
+"PLAY-USD_CC_daily.csv",
+2519,
+"9330b45928bebcae"
+],
+"PLD_US": [
+"ADJUSTED_NEWEST",
+"PLD_US_ohlcv.csv",
+7300,
+"ae2abf775745118e"
+],
+"PLTM_US": [
+"ADJUSTED_NEWEST",
+"PLTM_US_daily.csv",
+2144,
+"fe67ae6a9dc30885"
+],
+"PLTR_US": [
+"ADJUSTED_NEWEST",
+"PLTR_US_daily.csv",
+1550,
+"2c9caba5d99f7ccb"
+],
+"PLUME-USD_CC": [
+"ADJUSTED_NEWEST",
+"PLUME-USD_CC_daily.csv",
+680,
+"5bfc41d446694201"
+],
+"PME_AU": [
+"ADJUSTED_NEWEST",
+"PME_AU_ohlcv.csv",
+6650,
+"ca171a61e5944f31"
+],
+"PM_US": [
+"ADJUSTED_NEWEST",
+"PM_US_ohlcv.csv",
+4708,
+"f26797daecb8d82d"
+],
+"PNC_US": [
+"ADJUSTED_NEWEST",
+"PNC_US_daily.csv",
+9297,
+"b2609503c3819a8f"
+],
+"PNR_US": [
+"ADJUSTED_NEWEST",
+"PNR_US_ohlcv.csv",
+9297,
+"bfc876fccf191873"
+],
+"PNW_US": [
+"ADJUSTED_NEWEST",
+"PNW_US_daily.csv",
+9297,
+"b2d4dd12d1c86254"
+],
+"PODD_US": [
+"ADJUSTED_NEWEST",
+"PODD_US_ohlcv.csv",
+4919,
+"cbbbf7f740ec3846"
+],
+"POL-USD_CC": [
+"ADJUSTED_NEWEST",
+"POL-USD_CC_ohlcv.csv",
+1181,
+"4567de7a3438cca6"
+],
+"POLIS-USD_CC": [
+"ADJUSTED_NEWEST",
+"POLIS-USD_CC_daily.csv",
+3214,
+"59bc69a8cb1cc398"
+],
+"POLS-USD_CC": [
+"ADJUSTED_NEWEST",
+"POLS-USD_CC_daily.csv",
+2255,
+"3f31f59db7123109"
+],
+"POND-USD_CC": [
+"ADJUSTED_NEWEST",
+"POND-USD_CC_daily.csv",
+2172,
+"fc2087606d89cd14"
+],
+"POOL_US": [
+"ADJUSTED_NEWEST",
+"POOL_US_daily.csv",
+7834,
+"715348952ab025fa"
+],
+"POWR-USD_CC": [
+"ADJUSTED_NEWEST",
+"POWR-USD_CC_daily.csv",
+3318,
+"90478f269c1704b7"
+],
+"PPG_US": [
+"ADJUSTED_NEWEST",
+"PPG_US_ohlcv.csv",
+9297,
+"e65136e0abb5f916"
+],
+"PPLT_US": [
+"ADJUSTED_NEWEST",
+"PPLT_US_daily.csv",
+4251,
+"e82c1fa525e11dea"
+],
+"PPL_US": [
+"ADJUSTED_NEWEST",
+"PPL_US_daily.csv",
+9297,
+"bacb87b96388e095"
+],
+"PRO-USD_CC": [
+"ADJUSTED_NEWEST",
+"PRO-USD_CC_daily.csv",
+3361,
+"ee6d7d67d593f336"
+],
+"PROMPT-USD_CC": [
+"ADJUSTED_NEWEST",
+"PROMPT-USD_CC_daily.csv",
+602,
+"579f97c501e2c552"
+],
+"PROS-USD_CC": [
+"ADJUSTED_NEWEST",
+"PROS-USD_CC_daily.csv",
+2148,
+"025094c2ab0b2a89"
+],
+"PROVE-USD_CC": [
+"ADJUSTED_NEWEST",
+"PROVE-USD_CC_daily.csv",
+484,
+"1362a4da66f550ba"
+],
+"PRU_US": [
+"ADJUSTED_NEWEST",
+"PRU_US_daily.csv",
+6281,
+"7aa86a6046fef7ee"
+],
+"PSA_US": [
+"ADJUSTED_NEWEST",
+"PSA_US_daily.csv",
+9297,
+"2437e5ba2e9204f6"
+],
+"PSKY_US": [
+"ADJUSTED_NEWEST",
+"PSKY_US_daily.csv",
+9137,
+"e4c4d1b9d286fdd9"
+],
+"PSLV_US": [
+"ADJUSTED_NEWEST",
+"PSLV_US_daily.csv",
+4047,
+"3cb5f76bf2aa169b"
+],
+"PSO_US": [
+"ADJUSTED_NEWEST",
+"PSO_US_daily.csv",
+7557,
+"6719684efab69900"
+],
+"PSX_US": [
+"ADJUSTED_NEWEST",
+"PSX_US_daily.csv",
+3681,
+"ec1d0a72bfbfd849"
+],
+"PTC_US": [
+"ADJUSTED_NEWEST",
+"PTC_US_ohlcv.csv",
+9297,
+"ba9f6d3e92c7bd8f"
+],
+"PWR_US": [
+"ADJUSTED_NEWEST",
+"PWR_US_ohlcv.csv",
+7245,
+"d7db0c9f8c14f2f2"
+],
+"PYPL_US": [
+"ADJUSTED_NEWEST",
+"PYPL_US_daily.csv",
+2870,
+"f76ebaa951a14f62"
+],
+"PYTH-USD_CC": [
+"ADJUSTED_NEWEST",
+"PYTH-USD_CC_daily.csv",
+1109,
+"c5048ca768b19fa3"
+],
+"PYUSD-USD_CC": [
+"ADJUSTED_NEWEST",
+"PYUSD-USD_CC_daily.csv",
+1201,
+"20be4ff2a1cc148e"
+],
+"QCOM_US": [
+"ADJUSTED_NEWEST",
+"QCOM_US_daily.csv",
+8804,
+"76ecb8a8cba17acc"
+],
+"QNT-USD_CC": [
+"ADJUSTED_NEWEST",
+"QNT-USD_CC_ohlcv.csv",
+3036,
+"649c0a081b3bf651"
+],
+"QQQ_US": [
+"ADJUSTED_NEWEST",
+"QQQ_US_ohlcv.csv",
+6976,
+"62893fa18d0edd85"
+],
+"QTUM-USD_CC": [
+"ADJUSTED_NEWEST",
+"QTUM-USD_CC_daily.csv",
+3478,
+"afb402d2f318d566"
+],
+"QUAI-USD_CC": [
+"ADJUSTED_NEWEST",
+"QUAI-USD_CC_daily.csv",
+602,
+"1d982ea664c75adf"
+],
+"QUID-USD_CC": [
+"ADJUSTED_NEWEST",
+"QUID-USD_CC_daily.csv",
+240,
+"fd9fd2f55ef0bcbc"
+],
+"Q_US": [
+"ADJUSTED_NEWEST",
+"Q_US_daily.csv",
+277,
+"33921c2f6abb6cbf"
+],
+"RAD-USD_CC": [
+"ADJUSTED_NEWEST",
+"RAD-USD_CC_daily.csv",
+2104,
+"53a56c0a167dbc4e"
+],
+"RARE-USD_CC": [
+"ADJUSTED_NEWEST",
+"RARE-USD_CC_daily.csv",
+1768,
+"38619e71a3806166"
+],
+"RARI-USD_CC": [
+"ADJUSTED_NEWEST",
+"RARI-USD_CC_daily.csv",
+2326,
+"872eb66838defc13"
+],
+"RAY-USD_CC": [
+"ADJUSTED_NEWEST",
+"RAY-USD_CC_daily.csv",
+2110,
+"431eca69041a815e"
+],
+"RBC-USD_CC": [
+"ADJUSTED_NEWEST",
+"RBC-USD_CC_daily.csv",
+2241,
+"4b0ebc8fa8450843"
+],
+"RBGLY_US": [
+"ADJUSTED_NEWEST",
+"RBGLY_US_daily.csv",
+4495,
+"d9e38711ae59fdff"
+],
+"RCL_US": [
+"ADJUSTED_NEWEST",
+"RCL_US_daily.csv",
+8457,
+"78ca41b98788ebeb"
+],
+"RCRUY_US": [
+"ADJUSTED_NEWEST",
+"RCRUY_US_daily.csv",
+2006,
+"ac1c5c35a96fa26f"
+],
+"RDDT_US": [
+"ADJUSTED_NEWEST",
+"RDDT_US_daily.csv",
+677,
+"9f8cfb457d430613"
+],
+"RDY_US": [
+"ADJUSTED_NEWEST",
+"RDY_US_ohlcv.csv",
+6448,
+"b4b907e7d8a67a0c"
+],
+"RE-USD_CC": [
+"ADJUSTED_NEWEST",
+"RE-USD_CC_daily.csv",
+168,
+"08d29e6d83963069"
+],
+"RED-USD_CC": [
+"ADJUSTED_NEWEST",
+"RED-USD_CC_daily.csv",
+2515,
+"903707888ac03822"
+],
+"REGN_US": [
+"ADJUSTED_NEWEST",
+"REGN_US_ohlcv.csv",
+8982,
+"65d2bdd7d0fac2e5"
+],
+"REG_US": [
+"ADJUSTED_NEWEST",
+"REG_US_daily.csv",
+8328,
+"adf7395a7887f778"
+],
+"RELX_US": [
+"ADJUSTED_NEWEST",
+"RELX_US_ohlcv.csv",
+8092,
+"7a05a46516e5c290"
+],
+"REN-USD_CC": [
+"ADJUSTED_NEWEST",
+"REN-USD_CC_daily.csv",
+3205,
+"e640d847b43c60fd"
+],
+"RENDER-USD_CC": [
+"ADJUSTED_NEWEST",
+"RENDER-USD_CC_ohlcv.csv",
+2365,
+"4901324780ed40b4"
+],
+"REQ-USD_CC": [
+"ADJUSTED_NEWEST",
+"REQ-USD_CC_daily.csv",
+3330,
+"c81e14a88a5131b7"
+],
+"REZ-USD_CC": [
+"ADJUSTED_NEWEST",
+"REZ-USD_CC_daily.csv",
+947,
+"f94774c66495c52c"
+],
+"RF_US": [
+"ADJUSTED_NEWEST",
+"RF_US_daily.csv",
+9297,
+"61538df065a77ffc"
+],
+"RHHBY_US": [
+"ADJUSTED_NEWEST",
+"RHHBY_US_daily.csv",
+6386,
+"fdb0a1b4169da4d0"
+],
+"RIO_AU": [
+"ADJUSTED_NEWEST",
+"RIO_AU_daily.csv",
+8470,
+"330562eb2c33200f"
+],
+"RIO_US": [
+"ADJUSTED_NEWEST",
+"RIO_US_ohlcv.csv",
+9173,
+"9969b32b32fa214c"
+],
+"RIVER-USD_CC": [
+"ADJUSTED_NEWEST",
+"RIVER-USD_CC_daily.csv",
+437,
+"96d928c939d07111"
+],
+"RJF_US": [
+"ADJUSTED_NEWEST",
+"RJF_US_daily.csv",
+9297,
+"d7fd6d6f318e07c6"
+],
+"RLC-USD_CC": [
+"ADJUSTED_NEWEST",
+"RLC-USD_CC_daily.csv",
+3512,
+"df43372980d518ac"
+],
+"RLUSD-USD_CC": [
+"ADJUSTED_NEWEST",
+"RLUSD-USD_CC_daily.csv",
+708,
+"ffe607b749fd7d66"
+],
+"RL_US": [
+"ADJUSTED_NEWEST",
+"RL_US_ohlcv.csv",
+7414,
+"cc9cc68b87e71cf0"
+],
+"RMD_US": [
+"ADJUSTED_NEWEST",
+"RMD_US_ohlcv.csv",
+7927,
+"8512cdb4608f786c"
+],
+"RNBW-USD_CC": [
+"ADJUSTED_NEWEST",
+"RNBW-USD_CC_daily.csv",
+823,
+"89fc151a1bea3721"
+],
+"ROK_US": [
+"ADJUSTED_NEWEST",
+"ROK_US_ohlcv.csv",
+9297,
+"85397cc833d924f9"
+],
+"ROL_US": [
+"ADJUSTED_NEWEST",
+"ROL_US_ohlcv.csv",
+9297,
+"eb11431cc50faf5f"
+],
+"ROP_SW": [
+"ADJUSTED_NEWEST",
+"ROP_SW_daily.csv",
+9265,
+"82422d3866a25edd"
+],
+"ROP_US": [
+"ADJUSTED_NEWEST",
+"ROP_US_ohlcv.csv",
+8761,
+"fdd1d3e14b01ff9c"
+],
+"ROST_US": [
+"ADJUSTED_NEWEST",
+"ROST_US_ohlcv.csv",
+9297,
+"9f6a13fbba0422ec"
+],
+"RO_SW": [
+"ADJUSTED_NEWEST",
+"RO_SW_daily.csv",
+9263,
+"fc0d02a2b5894a6c"
+],
+"RPL-USD_CC": [
+"ADJUSTED_NEWEST",
+"RPL-USD_CC_daily.csv",
+3013,
+"aa192fd46f4f1aba"
+],
+"RSG_US": [
+"ADJUSTED_NEWEST",
+"RSG_US_daily.csv",
+7150,
+"4f6534e4908b3146"
+],
+"RSR-USD_CC": [
+"ADJUSTED_NEWEST",
+"RSR-USD_CC_daily.csv",
+2749,
+"9f7660f485339be6"
+],
+"RTX_US": [
+"ADJUSTED_NEWEST",
+"RTX_US_ohlcv.csv",
+9297,
+"09827e43f9c30314"
+],
+"RUNE-USD_CC": [
+"ADJUSTED_NEWEST",
+"RUNE-USD_CC_daily.csv",
+2688,
+"d06a1510fafe4f52"
+],
+"RVTY_US": [
+"ADJUSTED_NEWEST",
+"RVTY_US_ohlcv.csv",
+9297,
+"99df8298f1a1d990"
+],
+"RYAAY_US": [
+"ADJUSTED_NEWEST",
+"RYAAY_US_ohlcv.csv",
+7424,
+"36fdce7769077eab"
+],
+"S-USD_CC": [
+"ADJUSTED_NEWEST",
+"S-USD_CC_daily.csv",
+1153,
+"1a34f15dff67a4a3"
+],
+"SAFE-USD_CC": [
+"ADJUSTED_NEWEST",
+"SAFE-USD_CC_daily.csv",
+1606,
+"da59827358e58ce1"
+],
+"SAGA-USD_CC": [
+"ADJUSTED_NEWEST",
+"SAGA-USD_CC_daily.csv",
+854,
+"c986648a3b593c3c"
+],
+"SAHARA-USD_CC": [
+"ADJUSTED_NEWEST",
+"SAHARA-USD_CC_daily.csv",
+525,
+"44ec2ee04076a040"
+],
+"SAND-USD_CC": [
+"ADJUSTED_NEWEST",
+"SAND-USD_CC_daily.csv",
+2300,
+"176fbb8aab98a5b2"
+],
+"SAPIEN-USD_CC": [
+"ADJUSTED_NEWEST",
+"SAPIEN-USD_CC_daily.csv",
+470,
+"24bc6b6e0ccec51f"
+],
+"SAP_US": [
+"ADJUSTED_NEWEST",
+"SAP_US_daily.csv",
+7854,
+"c180682a5bf640e1"
+],
+"SAP_XETRA": [
+"ADJUSTED_NEWEST",
+"SAP_XETRA_daily.csv",
+8033,
+"9ddba0f2b8dafa6b"
+],
+"SAR_US": [
+"ADJUSTED_NEWEST",
+"SAR_US_daily.csv",
+4922,
+"f90b880b799a7bf9"
+],
+"SAUCE-USD_CC": [
+"ADJUSTED_NEWEST",
+"SAUCE-USD_CC_daily.csv",
+1533,
+"ec9ccd85567817fb"
+],
+"SAUHY_US": [
+"ADJUSTED_NEWEST",
+"SAUHY_US_daily.csv",
+2440,
+"5757f8f5fbff3056"
+],
+"SBAC_US": [
+"ADJUSTED_NEWEST",
+"SBAC_US_daily.csv",
+6908,
+"8c8861862f95460b"
+],
+"SBGSY_US": [
+"ADJUSTED_NEWEST",
+"SBGSY_US_ohlcv.csv",
+4470,
+"d7d4e312850a6ffc"
+],
+"SBUX_US": [
+"ADJUSTED_NEWEST",
+"SBUX_US_ohlcv.csv",
+8668,
+"df53a54a825fe0c9"
+],
+"SC-USD_CC": [
+"ADJUSTED_NEWEST",
+"SC-USD_CC_daily.csv",
+4114,
+"fd3cec0552b6d075"
+],
+"SCA-USD_CC": [
+"ADJUSTED_NEWEST",
+"SCA-USD_CC_daily.csv",
+646,
+"08ed8b17e07c1a65"
+],
+"SCCO_US": [
+"ADJUSTED_NEWEST",
+"SCCO_US_daily.csv",
+7777,
+"1044924980ad4368"
+],
+"SCHP_SW": [
+"ADJUSTED_NEWEST",
+"SCHP_SW_daily.csv",
+8922,
+"e6d9e487f47293bb"
+],
+"SCHW_US": [
+"ADJUSTED_NEWEST",
+"SCHW_US_daily.csv",
+9297,
+"a40693aef70cf99e"
+],
+"SCRT-USD_CC": [
+"ADJUSTED_NEWEST",
+"SCRT-USD_CC_daily.csv",
+2254,
+"05ebd74c20417482"
+],
+"SDVKY_US": [
+"ADJUSTED_NEWEST",
+"SDVKY_US_ohlcv.csv",
+5482,
+"541a05217a4b4f7b"
+],
+"SDZNY_US": [
+"ADJUSTED_NEWEST",
+"SDZNY_US_daily.csv",
+793,
+"9cae83fbe7628425"
+],
+"SEI-USD_CC": [
+"ADJUSTED_NEWEST",
+"SEI-USD_CC_ohlcv.csv",
+1205,
+"c1704b653a1873cd"
+],
+"SEKAUD_FOREX": [
+"ADJUSTED_NEWEST",
+"SEKAUD_FOREX_daily.csv",
+7418,
+"75724c547625698d"
+],
+"SEKCAD_FOREX": [
+"ADJUSTED_NEWEST",
+"SEKCAD_FOREX_daily.csv",
+7417,
+"a6100659f820fc54"
+],
+"SEKCHF_FOREX": [
+"ADJUSTED_NEWEST",
+"SEKCHF_FOREX_daily.csv",
+9704,
+"eeebc6717f75a845"
+],
+"SEKEUR_FOREX": [
+"ADJUSTED_NEWEST",
+"SEKEUR_FOREX_daily.csv",
+9704,
+"e92529ffd2f9d668"
+],
+"SEKGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"SEKGBP_FOREX_daily.csv",
+9704,
+"5da47fc2c0b569d0"
+],
+"SEKJPY_FOREX": [
+"ADJUSTED_NEWEST",
+"SEKJPY_FOREX_daily.csv",
+9717,
+"ff5e862b3e9f3da5"
+],
+"SEKNOK_FOREX": [
+"ADJUSTED_NEWEST",
+"SEKNOK_FOREX_daily.csv",
+9704,
+"89df143083017c4f"
+],
+"SEKSGD_FOREX": [
+"ADJUSTED_NEWEST",
+"SEKSGD_FOREX_daily.csv",
+9690,
+"a0c194530a14dc9b"
+],
+"SEKUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"SEKUSD_FOREX_daily.csv",
+9703,
+"205b88717c25c917"
+],
+"SEKZAR_FOREX": [
+"ADJUSTED_NEWEST",
+"SEKZAR_FOREX_daily.csv",
+4266,
+"274fa4249fde30ee"
+],
+"SEK_US": [
+"ADJUSTED_NEWEST",
+"SEK_US_daily.csv",
+2793,
+"cfdc1c2e03ae6bad"
+],
+"SENT-USD_CC": [
+"ADJUSTED_NEWEST",
+"SENT-USD_CC_daily.csv",
+1857,
+"1f0d1cdce3d752a3"
+],
+"SGAPY_US": [
+"ADJUSTED_NEWEST",
+"SGAPY_US_ohlcv.csv",
+5472,
+"66edcca4d1357b69"
+],
+"SGDAUD_FOREX": [
+"ADJUSTED_NEWEST",
+"SGDAUD_FOREX_daily.csv",
+7456,
+"ce2d937a67f91b84"
+],
+"SGDCAD_FOREX": [
+"ADJUSTED_NEWEST",
+"SGDCAD_FOREX_daily.csv",
+9690,
+"796d226663a06160"
+],
+"SGDCHF_FOREX": [
+"ADJUSTED_NEWEST",
+"SGDCHF_FOREX_daily.csv",
+7460,
+"620f9ff7fcaf1752"
+],
+"SGDEUR_FOREX": [
+"ADJUSTED_NEWEST",
+"SGDEUR_FOREX_daily.csv",
+9704,
+"5a5266960ec31a7b"
+],
+"SGDGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"SGDGBP_FOREX_daily.csv",
+9702,
+"f290f7f028e62876"
+],
+"SGDJPY_FOREX": [
+"ADJUSTED_NEWEST",
+"SGDJPY_FOREX_daily.csv",
+9703,
+"ca800c6741a1a5c6"
+],
+"SGDMXN_FOREX": [
+"ADJUSTED_NEWEST",
+"SGDMXN_FOREX_daily.csv",
+6356,
+"3187f5af96616964"
+],
+"SGDNOK_FOREX": [
+"ADJUSTED_NEWEST",
+"SGDNOK_FOREX_daily.csv",
+3007,
+"29bc22e79c6ae5eb"
+],
+"SGDNZD_FOREX": [
+"ADJUSTED_NEWEST",
+"SGDNZD_FOREX_daily.csv",
+7453,
+"5d56e5b00acb7ccc"
+],
+"SGDSEK_FOREX": [
+"ADJUSTED_NEWEST",
+"SGDSEK_FOREX_daily.csv",
+7224,
+"cf52c310b5916e79"
+],
+"SGDUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"SGDUSD_FOREX_daily.csv",
+9693,
+"72c647fabbf7349a"
+],
+"SGDZAR_FOREX": [
+"ADJUSTED_NEWEST",
+"SGDZAR_FOREX_daily.csv",
+5744,
+"5d3c245fc8e62966"
+],
+"SGIOY_US": [
+"ADJUSTED_NEWEST",
+"SGIOY_US_daily.csv",
+2404,
+"2e2a620e68ca5f09"
+],
+"SGLN_LSE": [
+"ADJUSTED_NEWEST",
+"SGLN_LSE_ohlcv.csv",
+3929,
+"be69aecbed642a61"
+],
+"SGOL_US": [
+"ADJUSTED_NEWEST",
+"SGOL_US_daily.csv",
+4335,
+"8bf4f970f5d6935d"
+],
+"SGPYY_US": [
+"ADJUSTED_NEWEST",
+"SGPYY_US_ohlcv.csv",
+4986,
+"d7ee968c7c5d0aa4"
+],
+"SGSOY_US": [
+"ADJUSTED_NEWEST",
+"SGSOY_US_daily.csv",
+4913,
+"7b77a75094510381"
+],
+"SHECY_US": [
+"ADJUSTED_NEWEST",
+"SHECY_US_daily.csv",
+4479,
+"7316c4d16357f8cb"
+],
+"SHEL_US": [
+"ADJUSTED_NEWEST",
+"SHEL_US_ohlcv.csv",
+9297,
+"8a1407b55b762893"
+],
+"SHW_US": [
+"ADJUSTED_NEWEST",
+"SHW_US_ohlcv.csv",
+9297,
+"33d1bb8bb3e20c2c"
+],
+"SHX-USD_CC": [
+"ADJUSTED_NEWEST",
+"SHX-USD_CC_daily.csv",
+2878,
+"ecb3242ab63c4d63"
+],
+"SHZHY_US": [
+"ADJUSTED_NEWEST",
+"SHZHY_US_daily.csv",
+2157,
+"049a6c9702f1e0b4"
+],
+"SIEGY_US": [
+"ADJUSTED_NEWEST",
+"SIEGY_US_daily.csv",
+6470,
+"cd4588b75d62048f"
+],
+"SIGN-USD_CC": [
+"ADJUSTED_NEWEST",
+"SIGN-USD_CC_daily.csv",
+1455,
+"fab18870fd02d9b8"
+],
+"SIG_AU": [
+"ADJUSTED_NEWEST",
+"SIG_AU_daily.csv",
+6058,
+"9694fd602b23ec65"
+],
+"SIVB_US": [
+"ADJUSTED_NEWEST",
+"SIVB_US_daily.csv",
+8306,
+"f8fb277b05724146"
+],
+"SIVR_US": [
+"ADJUSTED_NEWEST",
+"SIVR_US_daily.csv",
+4367,
+"69eb741cf95407e9"
+],
+"SJM_US": [
+"ADJUSTED_NEWEST",
+"SJM_US_daily.csv",
+9297,
+"5f2245f7305dc9b2"
+],
+"SKFRY_US": [
+"ADJUSTED_NEWEST",
+"SKFRY_US_ohlcv.csv",
+8896,
+"c9499f7d7b32f4a3"
+],
+"SLB_US": [
+"ADJUSTED_NEWEST",
+"SLB_US_ohlcv.csv",
+9297,
+"2672578e0442df85"
+],
+"SLV_US": [
+"ADJUSTED_NEWEST",
+"SLV_US_ohlcv.csv",
+5181,
+"c2ad8ede52c7ee4c"
+],
+"SMCAY_US": [
+"ADJUSTED_NEWEST",
+"SMCAY_US_ohlcv.csv",
+3291,
+"a6df478c17dbea08"
+],
+"SMCI_US": [
+"ADJUSTED_NEWEST",
+"SMCI_US_daily.csv",
+4951,
+"753e12048e7ee0ca"
+],
+"SMERY_US": [
+"ADJUSTED_NEWEST",
+"SMERY_US_ohlcv.csv",
+1498,
+"f82aaef07e5ee2b6"
+],
+"SMMNY_US": [
+"ADJUSTED_NEWEST",
+"SMMNY_US_daily.csv",
+2111,
+"8477587cc2de1f94"
+],
+"SMNNY_US": [
+"ADJUSTED_NEWEST",
+"SMNNY_US_daily.csv",
+2775,
+"1719ec03fc7ab0a3"
+],
+"SNA_US": [
+"ADJUSTED_NEWEST",
+"SNA_US_daily.csv",
+9297,
+"83452cbba1b3332e"
+],
+"SNDK_US": [
+"ADJUSTED_NEWEST",
+"SNDK_US_daily.csv",
+452,
+"4c69760db309247c"
+],
+"SNN_US": [
+"ADJUSTED_NEWEST",
+"SNN_US_daily.csv",
+6801,
+"5f05e30dda668063"
+],
+"SNPS_US": [
+"ADJUSTED_NEWEST",
+"SNPS_US_ohlcv.csv",
+8753,
+"5bee7d98e47fdda4"
+],
+"SNX-USD_CC": [
+"ADJUSTED_NEWEST",
+"SNX-USD_CC_daily.csv",
+3184,
+"6b69476403391987"
+],
+"SNY_US": [
+"ADJUSTED_NEWEST",
+"SNY_US_ohlcv.csv",
+6145,
+"c77d49a42d53e296"
+],
+"SOL-USD_CC": [
+"ADJUSTED_NEWEST",
+"SOL-USD_CC_ohlcv.csv",
+2426,
+"e8dce48fd0e7e1f7"
+],
+"SOLV-USD_CC": [
+"ADJUSTED_NEWEST",
+"SOLV-USD_CC_daily.csv",
+486,
+"742f170da2a1e104"
+],
+"SOLV_US": [
+"ADJUSTED_NEWEST",
+"SOLV_US_daily.csv",
+674,
+"41d47b1f3789d160"
+],
+"SOMI-USD_CC": [
+"ADJUSTED_NEWEST",
+"SOMI-USD_CC_daily.csv",
+457,
+"761eacffc1e8380b"
+],
+"SONVY_US": [
+"ADJUSTED_NEWEST",
+"SONVY_US_ohlcv.csv",
+4018,
+"9b52f57a96a1c3f4"
+],
+"SONY_US": [
+"ADJUSTED_NEWEST",
+"SONY_US_ohlcv.csv",
+9297,
+"f9d510a1f647cd08"
+],
+"SOTGY_US": [
+"ADJUSTED_NEWEST",
+"SOTGY_US_ohlcv.csv",
+2101,
+"6987bcf6669d1169"
+],
+"SOUHY_US": [
+"ADJUSTED_NEWEST",
+"SOUHY_US_ohlcv.csv",
+2903,
+"ae416d8c90bd67e2"
+],
+"SO_US": [
+"ADJUSTED_NEWEST",
+"SO_US_daily.csv",
+9297,
+"3464244e32547bd3"
+],
+"SPACE-USD_CC": [
+"ADJUSTED_NEWEST",
+"SPACE-USD_CC_daily.csv",
+1867,
+"0d4dd486c68c8ceb"
+],
+"SPGI_US": [
+"ADJUSTED_NEWEST",
+"SPGI_US_daily.csv",
+9297,
+"45f1da25c3a5703f"
+],
+"SPG_US": [
+"ADJUSTED_NEWEST",
+"SPG_US_daily.csv",
+8297,
+"41dc7e940f37f95e"
+],
+"SPPP_US": [
+"ADJUSTED_NEWEST",
+"SPPP_US_daily.csv",
+3507,
+"3b50be6170b16174"
+],
+"SPRE_US": [
+"ADJUSTED_NEWEST",
+"SPRE_US_daily.csv",
+1487,
+"a3f7aee1ce832a91"
+],
+"SPSK_US": [
+"ADJUSTED_NEWEST",
+"SPSK_US_daily.csv",
+1740,
+"5e9ee97ffa265960"
+],
+"SPUS_US": [
+"ADJUSTED_NEWEST",
+"SPUS_US_daily.csv",
+1747,
+"3a01cbccae5e7b12"
+],
+"SPY_US": [
+"ADJUSTED_NEWEST",
+"SPY_US_daily.csv",
+8519,
+"5df85af9befe95fa"
+],
+"SRE_US": [
+"ADJUSTED_NEWEST",
+"SRE_US_daily.csv",
+7151,
+"358a4560c4364963"
+],
+"SRM-USD_CC": [
+"ADJUSTED_NEWEST",
+"SRM-USD_CC_daily.csv",
+1910,
+"f49b791ab49f8724"
+],
+"SSDOY_US": [
+"ADJUSTED_NEWEST",
+"SSDOY_US_ohlcv.csv",
+6326,
+"27691cdb05a87d78"
+],
+"SSMXY_US": [
+"ADJUSTED_NEWEST",
+"SSMXY_US_daily.csv",
+3661,
+"94c12e1c15de0743"
+],
+"SSV-USD_CC": [
+"ADJUSTED_NEWEST",
+"SSV-USD_CC_daily.csv",
+1867,
+"0e4a42a1c2f2a224"
+],
+"STBL-USD_CC": [
+"ADJUSTED_NEWEST",
+"STBL-USD_CC_daily.csv",
+443,
+"bbbf9b29d3e37d97"
+],
+"STE_US": [
+"ADJUSTED_NEWEST",
+"STE_US_ohlcv.csv",
+8687,
+"a2a7b1668983eb79"
+],
+"STLD_US": [
+"ADJUSTED_NEWEST",
+"STLD_US_ohlcv.csv",
+7552,
+"beaf9cd850cc9483"
+],
+"STN_TO": [
+"ADJUSTED_NEWEST",
+"STN_TO_ohlcv.csv",
+7899,
+"7cb50f17dcd565b7"
+],
+"STORJ-USD_CC": [
+"ADJUSTED_NEWEST",
+"STORJ-USD_CC_daily.csv",
+3439,
+"de664299e5592906"
+],
+"STRK-USD_CC": [
+"ADJUSTED_NEWEST",
+"STRK-USD_CC_daily.csv",
+2072,
+"f4ef0f60e1612db1"
+],
+"STT_US": [
+"ADJUSTED_NEWEST",
+"STT_US_daily.csv",
+9297,
+"2a66739e226305e8"
+],
+"STX-USD_CC": [
+"ADJUSTED_NEWEST",
+"STX-USD_CC_ohlcv.csv",
+1443,
+"905433bcd8ea4db8"
+],
+"STX_US": [
+"ADJUSTED_NEWEST",
+"STX_US_ohlcv.csv",
+6031,
+"9b4bdadbe85cc825"
+],
+"STZ_US": [
+"ADJUSTED_NEWEST",
+"STZ_US_daily.csv",
+9143,
+"7e2196bae8f0aa52"
+],
+"SUKU-USD_CC": [
+"ADJUSTED_NEWEST",
+"SUKU-USD_CC_daily.csv",
+2311,
+"5a5a061e3566cf2e"
+],
+"SUN-USD_CC": [
+"ADJUSTED_NEWEST",
+"SUN-USD_CC_daily.csv",
+1991,
+"94326224c3bd70e4"
+],
+"SUP-USD_CC": [
+"ADJUSTED_NEWEST",
+"SUP-USD_CC_daily.csv",
+1642,
+"bd41600f62ab01a4"
+],
+"SUPER-USD_CC": [
+"ADJUSTED_NEWEST",
+"SUPER-USD_CC_daily.csv",
+2712,
+"9dd65dde20f8fc20"
+],
+"SUSHI-USD_CC": [
+"ADJUSTED_NEWEST",
+"SUSHI-USD_CC_daily.csv",
+2286,
+"f4a0459765c61845"
+],
+"SU_PA": [
+"ADJUSTED_NEWEST",
+"SU_PA_daily.csv",
+8894,
+"3fcb8d5dba0cb0ff"
+],
+"SU_TO": [
+"ADJUSTED_NEWEST",
+"SU_TO_daily.csv",
+8433,
+"054bb37f190355c1"
+],
+"SWEAT-USD_CC": [
+"ADJUSTED_NEWEST",
+"SWEAT-USD_CC_daily.csv",
+1543,
+"bc77b84a3a46d5fa"
+],
+"SWELL-USD_CC": [
+"ADJUSTED_NEWEST",
+"SWELL-USD_CC_daily.csv",
+754,
+"d9e667301ba3b468"
+],
+"SWKS_US": [
+"ADJUSTED_NEWEST",
+"SWKS_US_ohlcv.csv",
+9297,
+"0e7d1d1ba3b8ec40"
+],
+"SWK_US": [
+"ADJUSTED_NEWEST",
+"SWK_US_daily.csv",
+9297,
+"c1cd96ba6b6f8ae0"
+],
+"SW_US": [
+"ADJUSTED_NEWEST",
+"SW_US_daily.csv",
+604,
+"efd76db1858644c3"
+],
+"SXT-USD_CC": [
+"ADJUSTED_NEWEST",
+"SXT-USD_CC_daily.csv",
+574,
+"0db5e85a2d980441"
+],
+"SXYAY_US": [
+"ADJUSTED_NEWEST",
+"SXYAY_US_daily.csv",
+1923,
+"b33f80f1594b72f8"
+],
+"SYF_US": [
+"ADJUSTED_NEWEST",
+"SYF_US_daily.csv",
+3103,
+"24cdca98462120f8"
+],
+"SYK_US": [
+"ADJUSTED_NEWEST",
+"SYK_US_ohlcv.csv",
+9297,
+"064770f7656c41c9"
+],
+"SYN-USD_CC": [
+"ADJUSTED_NEWEST",
+"SYN-USD_CC_daily.csv",
+449,
+"f46f81d94c213cdf"
+],
+"SYND-USD_CC": [
+"ADJUSTED_NEWEST",
+"SYND-USD_CC_daily.csv",
+422,
+"3b141ea28a656d48"
+],
+"SYY_US": [
+"ADJUSTED_NEWEST",
+"SYY_US_daily.csv",
+9297,
+"4c9e0cbcfa71dfb9"
+],
+"SZKMY_US": [
+"ADJUSTED_NEWEST",
+"SZKMY_US_ohlcv.csv",
+2842,
+"a081394577e7d175"
+],
+"T-USD_CC": [
+"ADJUSTED_NEWEST",
+"T-USD_CC_daily.csv",
+1757,
+"0692e9d719302d7c"
+],
+"TAO-USD_CC": [
+"ADJUSTED_NEWEST",
+"TAO-USD_CC_ohlcv.csv",
+1368,
+"09fa6512881c643f"
+],
+"TAP_US": [
+"ADJUSTED_NEWEST",
+"TAP_US_daily.csv",
+9297,
+"c12b0454e2f5bffd"
+],
+"TBTC-USD_CC": [
+"ADJUSTED_NEWEST",
+"TBTC-USD_CC_daily.csv",
+1905,
+"cf837bac9bad7e8c"
+],
+"TCEHY_US": [
+"ADJUSTED_NEWEST",
+"TCEHY_US_ohlcv.csv",
+4393,
+"99e0bb93e0e72bed"
+],
+"TDG_US": [
+"ADJUSTED_NEWEST",
+"TDG_US_daily.csv",
+5212,
+"e03f328e105dcffe"
+],
+"TDY_US": [
+"ADJUSTED_NEWEST",
+"TDY_US_daily.csv",
+6796,
+"79a682b1ad4502eb"
+],
+"TECH_US": [
+"ADJUSTED_NEWEST",
+"TECH_US_ohlcv.csv",
+9297,
+"c45bd31f20ba8e0b"
+],
+"TEL-USD_CC": [
+"ADJUSTED_NEWEST",
+"TEL-USD_CC_daily.csv",
+3243,
+"ad993241ab0aae76"
+],
+"TELWY_US": [
+"ADJUSTED_NEWEST",
+"TELWY_US_ohlcv.csv",
+4123,
+"351480b64b79f8d0"
+],
+"TEL_US": [
+"ADJUSTED_NEWEST",
+"TEL_US_ohlcv.csv",
+4898,
+"6a37e9ac12e1ccab"
+],
+"TER_US": [
+"ADJUSTED_NEWEST",
+"TER_US_ohlcv.csv",
+9297,
+"2923e84a4b009e7d"
+],
+"TFC_US": [
+"ADJUSTED_NEWEST",
+"TFC_US_daily.csv",
+9297,
+"9f4a458e29140f23"
+],
+"TFII_TO": [
+"ADJUSTED_NEWEST",
+"TFII_TO_daily.csv",
+6071,
+"fe89120b61cb60f5"
+],
+"TGT_US": [
+"ADJUSTED_NEWEST",
+"TGT_US_ohlcv.csv",
+9297,
+"9279a795e808a779"
+],
+"THB_US": [
+"ADJUSTED_NEWEST",
+"THB_US_daily.csv",
+3949,
+"d29ff8b315076816"
+],
+"THETA-USD_CC": [
+"ADJUSTED_NEWEST",
+"THETA-USD_CC_ohlcv.csv",
+3241,
+"8d019ab4f3a786c2"
+],
+"THQ-USD_CC": [
+"ADJUSTED_NEWEST",
+"THQ-USD_CC_daily.csv",
+352,
+"8246a74048839b39"
+],
+"TIA-USD_CC": [
+"ADJUSTED_NEWEST",
+"TIA-USD_CC_ohlcv.csv",
+1127,
+"b92e6f1b177fd96e"
+],
+"TIH_TO": [
+"ADJUSTED_NEWEST",
+"TIH_TO_ohlcv.csv",
+8673,
+"28e95a91d3f31516"
+],
+"TJX_US": [
+"ADJUSTED_NEWEST",
+"TJX_US_daily.csv",
+9298,
+"5fc42b8e8d42c0b4"
+],
+"TKO_US": [
+"ADJUSTED_NEWEST",
+"TKO_US_daily.csv",
+6821,
+"0243f5a369f2225d"
+],
+"TLM-USD_CC": [
+"ADJUSTED_NEWEST",
+"TLM-USD_CC_daily.csv",
+2060,
+"bcd87cbb7fc2b9be"
+],
+"TLT_US": [
+"ADJUSTED_NEWEST",
+"TLT_US_ohlcv.csv",
+6127,
+"7722dcc8727cf3ea"
+],
+"TMICY_US": [
+"ADJUSTED_NEWEST",
+"TMICY_US_ohlcv.csv",
+6784,
+"986ce2d0d2c81ec8"
+],
+"TMO_US": [
+"ADJUSTED_NEWEST",
+"TMO_US_daily.csv",
+9298,
+"2a577a211e302a1f"
+],
+"TMUS_US": [
+"ADJUSTED_NEWEST",
+"TMUS_US_daily.csv",
+4937,
+"8340ad1871ace4ef"
+],
+"TM_US": [
+"ADJUSTED_NEWEST",
+"TM_US_ohlcv.csv",
+9293,
+"698ec95f340afbc9"
+],
+"TNSR-USD_CC": [
+"ADJUSTED_NEWEST",
+"TNSR-USD_CC_daily.csv",
+968,
+"008caf0d3ed9fd3c"
+],
+"TON-USD_CC": [
+"ADJUSTED_NEWEST",
+"TON-USD_CC_ohlcv.csv",
+443,
+"deec0334ebdec889"
+],
+"TOU_TO": [
+"ADJUSTED_NEWEST",
+"TOU_TO_daily.csv",
+4021,
+"0edd6f1d18c2b0f3"
+],
+"TPL_US": [
+"ADJUSTED_NEWEST",
+"TPL_US_ohlcv.csv",
+9297,
+"3006300ffd50b68b"
+],
+"TPR_US": [
+"ADJUSTED_NEWEST",
+"TPR_US_ohlcv.csv",
+6577,
+"f29dbfdd4b894e70"
+],
+"TRAC-USD_CC": [
+"ADJUSTED_NEWEST",
+"TRAC-USD_CC_daily.csv",
+3233,
+"b74f8c75c84e1162"
+],
+"TRGP_US": [
+"ADJUSTED_NEWEST",
+"TRGP_US_daily.csv",
+4020,
+"4161fec4d0603eb3"
+],
+"TRI_TO": [
+"ADJUSTED_NEWEST",
+"TRI_TO_ohlcv.csv",
+9230,
+"906456f0a82b1e71"
+],
+"TRMB_US": [
+"ADJUSTED_NEWEST",
+"TRMB_US_ohlcv.csv",
+9158,
+"6e5c35e84d59b86d"
+],
+"TROW_US": [
+"ADJUSTED_NEWEST",
+"TROW_US_daily.csv",
+9297,
+"5413a15bee630700"
+],
+"TRUMY_US": [
+"ADJUSTED_NEWEST",
+"TRUMY_US_ohlcv.csv",
+2806,
+"b9733f85fd9e3774"
+],
+"TRUST-USD_CC": [
+"ADJUSTED_NEWEST",
+"TRUST-USD_CC_daily.csv",
+755,
+"1461a8e3abf3f7a1"
+],
+"TRV_US": [
+"ADJUSTED_NEWEST",
+"TRV_US_daily.csv",
+9297,
+"c591423d2f59c949"
+],
+"TRX-USD_CC": [
+"ADJUSTED_NEWEST",
+"TRX-USD_CC_ohlcv.csv",
+3366,
+"de04257f9e98bbfb"
+],
+"TSCO_US": [
+"ADJUSTED_NEWEST",
+"TSCO_US_ohlcv.csv",
+8250,
+"776d5ef0376812d4"
+],
+"TSLA_US": [
+"ADJUSTED_NEWEST",
+"TSLA_US_daily.csv",
+4133,
+"20ff3e53ac7a9e56"
+],
+"TSM_US": [
+"ADJUSTED_NEWEST",
+"TSM_US_ohlcv.csv",
+7332,
+"e11d3f2396b8bbdb"
+],
+"TSN_US": [
+"ADJUSTED_NEWEST",
+"TSN_US_daily.csv",
+9297,
+"634cb69474ae57a9"
+],
+"TS_US": [
+"ADJUSTED_NEWEST",
+"TS_US_ohlcv.csv",
+6028,
+"f9d7d2aa7f5004d0"
+],
+"TTD_US": [
+"ADJUSTED_NEWEST",
+"TTD_US_daily.csv",
+2563,
+"bd85960aeb52863c"
+],
+"TTE_US": [
+"ADJUSTED_NEWEST",
+"TTE_US_ohlcv.csv",
+8838,
+"dd9464a093e22de3"
+],
+"TTNDY_US": [
+"ADJUSTED_NEWEST",
+"TTNDY_US_ohlcv.csv",
+6063,
+"46380911ccebc226"
+],
+"TTWO_US": [
+"ADJUSTED_NEWEST",
+"TTWO_US_daily.csv",
+7455,
+"833ccf1d9aae3382"
+],
+"TT_US": [
+"ADJUSTED_NEWEST",
+"TT_US_daily.csv",
+9298,
+"ee65e58af1fa6d72"
+],
+"TWD_US": [
+"ADJUSTED_NEWEST",
+"TWD_US_daily.csv",
+1324,
+"7346cec3446a28ec"
+],
+"TWTR_US": [
+"ADJUSTED_NEWEST",
+"TWTR_US_daily.csv",
+2259,
+"c8f5759274364d60"
+],
+"TX-USD_CC": [
+"ADJUSTED_NEWEST",
+"TX-USD_CC_daily.csv",
+4121,
+"3ac386f2ea51999d"
+],
+"TXN_US": [
+"ADJUSTED_NEWEST",
+"TXN_US_daily.csv",
+9298,
+"e64d6bfd4779de67"
+],
+"TXT_US": [
+"ADJUSTED_NEWEST",
+"TXT_US_daily.csv",
+9297,
+"ee82b75af393c040"
+],
+"TYL_US": [
+"ADJUSTED_NEWEST",
+"TYL_US_ohlcv.csv",
+9275,
+"c371998962146a8d"
+],
+"T_US": [
+"ADJUSTED_NEWEST",
+"T_US_daily.csv",
+9297,
+"1e65eed40514cec3"
+],
+"UAL_US": [
+"ADJUSTED_NEWEST",
+"UAL_US_daily.csv",
+5245,
+"44f0a45095c73b0c"
+],
+"UBER_US": [
+"ADJUSTED_NEWEST",
+"UBER_US_daily.csv",
+1901,
+"191230a02c0600da"
+],
+"UCBJY_US": [
+"ADJUSTED_NEWEST",
+"UCBJY_US_ohlcv.csv",
+3128,
+"8f38ef80c82a9731"
+],
+"UDR_US": [
+"ADJUSTED_NEWEST",
+"UDR_US_daily.csv",
+9297,
+"0e25d3df221fa982"
+],
+"UHS_US": [
+"ADJUSTED_NEWEST",
+"UHS_US_daily.csv",
+9297,
+"eb06dc8edc6da647"
+],
+"ULTA_US": [
+"ADJUSTED_NEWEST",
+"ULTA_US_ohlcv.csv",
+4805,
+"8373616f3ad76222"
+],
+"ULVR_LSE": [
+"ADJUSTED_NEWEST",
+"ULVR_LSE_daily.csv",
+9319,
+"0293ef0b4fb48691"
+],
+"UL_US": [
+"ADJUSTED_NEWEST",
+"UL_US_ohlcv.csv",
+9298,
+"56e30c5b6d696444"
+],
+"UMA-USD_CC": [
+"ADJUSTED_NEWEST",
+"UMA-USD_CC_daily.csv",
+2381,
+"84f2df8b119dcf07"
+],
+"UMC_US": [
+"ADJUSTED_NEWEST",
+"UMC_US_ohlcv.csv",
+6589,
+"11f25e63a4685067"
+],
+"UMMA_US": [
+"ADJUSTED_NEWEST",
+"UMMA_US_daily.csv",
+1229,
+"bb36b0b27a2923af"
+],
+"UNFI-USD_CC": [
+"ADJUSTED_NEWEST",
+"UNFI-USD_CC_daily.csv",
+2205,
+"f6fcff0515091519"
+],
+"UNG_US": [
+"ADJUSTED_NEWEST",
+"UNG_US_daily.csv",
+4938,
+"7ff5c2952b041b3f"
+],
+"UNH_US": [
+"ADJUSTED_NEWEST",
+"UNH_US_ohlcv.csv",
+9297,
+"ab70cf63e2ab1959"
+],
+"UNI-USD_CC": [
+"ADJUSTED_NEWEST",
+"UNI-USD_CC_daily.csv",
+2006,
+"e324e139354a5ec3"
+],
+"UNICY_US": [
+"ADJUSTED_NEWEST",
+"UNICY_US_daily.csv",
+4090,
+"8ddc116d29f2e2c8"
+],
+"UNP_US": [
+"ADJUSTED_NEWEST",
+"UNP_US_ohlcv.csv",
+9297,
+"80dad8435719b261"
+],
+"UPMMY_US": [
+"ADJUSTED_NEWEST",
+"UPMMY_US_daily.csv",
+1822,
+"6d51ee0ba03df45f"
+],
+"UPS_US": [
+"ADJUSTED_NEWEST",
+"UPS_US_ohlcv.csv",
+6806,
+"d882175bed3534c9"
+],
+"URI_US": [
+"ADJUSTED_NEWEST",
+"URI_US_ohlcv.csv",
+7282,
+"aebda92529a61b99"
+],
+"USB_US": [
+"ADJUSTED_NEWEST",
+"USB_US_daily.csv",
+9297,
+"7ae473ea54dfa7df"
+],
+"USD1-USD_CC": [
+"ADJUSTED_NEWEST",
+"USD1-USD_CC_daily.csv",
+524,
+"d0f724ac05d63b8a"
+],
+"USDAUD_FOREX": [
+"ADJUSTED_NEWEST",
+"USDAUD_FOREX_daily.csv",
+9695,
+"ca569445207705d7"
+],
+"USDC-USD_CC": [
+"ADJUSTED_NEWEST",
+"USDC-USD_CC_daily.csv",
+2976,
+"50e68d9cf3d5f1ed"
+],
+"USDCAD_FOREX": [
+"ADJUSTED_NEWEST",
+"USDCAD_FOREX_daily.csv",
+9705,
+"6d43ec59d58bf04a"
+],
+"USDCHF_FOREX": [
+"ADJUSTED_NEWEST",
+"USDCHF_FOREX_daily.csv",
+9696,
+"8e931dfaf43e13a4"
+],
+"USDD-USD_CC": [
+"ADJUSTED_NEWEST",
+"USDD-USD_CC_daily.csv",
+1676,
+"d8204636ec91ae12"
+],
+"USDEUR_FOREX": [
+"ADJUSTED_NEWEST",
+"USDEUR_FOREX_daily.csv",
+9635,
+"03b580cf301d332f"
+],
+"USDGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"USDGBP_FOREX_daily.csv",
+9637,
+"db3304b42b522646"
+],
+"USDJPY_FOREX": [
+"ADJUSTED_NEWEST",
+"USDJPY_FOREX_daily.csv",
+9632,
+"38a03d350ecb859e"
+],
+"USDMXN_FOREX": [
+"ADJUSTED_NEWEST",
+"USDMXN_FOREX_daily.csv",
+9642,
+"77759c34a576fa00"
+],
+"USDNOK_FOREX": [
+"ADJUSTED_NEWEST",
+"USDNOK_FOREX_daily.csv",
+9703,
+"c155d1b169fbf483"
+],
+"USDNZD_FOREX": [
+"ADJUSTED_NEWEST",
+"USDNZD_FOREX_daily.csv",
+9674,
+"847ffa04dcea6b55"
+],
+"USDQ-USD_CC": [
+"ADJUSTED_NEWEST",
+"USDQ-USD_CC_daily.csv",
+1004,
+"fb8b264739a5b263"
+],
+"USDS-USD_CC": [
+"ADJUSTED_NEWEST",
+"USDS-USD_CC_daily.csv",
+1524,
+"8743a855d4ced6ca"
+],
+"USDSEK_FOREX": [
+"ADJUSTED_NEWEST",
+"USDSEK_FOREX_daily.csv",
+9705,
+"2f079b2d2cf9917d"
+],
+"USDSGD_FOREX": [
+"ADJUSTED_NEWEST",
+"USDSGD_FOREX_daily.csv",
+9694,
+"bce4b5dcc37da796"
+],
+"USDT-USD_CC": [
+"ADJUSTED_NEWEST",
+"USDT-USD_CC_daily.csv",
+4292,
+"3dcccb8a4548b3ba"
+],
+"USDUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"USDUSD_FOREX_daily.csv",
+9619,
+"da9c73f553052129"
+],
+"USDZAR_FOREX": [
+"ADJUSTED_NEWEST",
+"USDZAR_FOREX_daily.csv",
+9656,
+"d8290dc255f402b2"
+],
+"USO_US": [
+"ADJUSTED_NEWEST",
+"USO_US_ohlcv.csv",
+5194,
+"1e7976cd8fd67f64"
+],
+"USUAL-USD_CC": [
+"ADJUSTED_NEWEST",
+"USUAL-USD_CC_daily.csv",
+742,
+"df1050bc7c9a77be"
+],
+"UUP_US": [
+"ADJUSTED_NEWEST",
+"UUP_US_daily.csv",
+4977,
+"827a42568d95725b"
+],
+"UXLINK-USD_CC": [
+"ADJUSTED_NEWEST",
+"UXLINK-USD_CC_daily.csv",
+868,
+"2970086a46d06c43"
+],
+"VALE_US": [
+"ADJUSTED_NEWEST",
+"VALE_US_ohlcv.csv",
+6215,
+"ef1fe6d2ddc5892b"
+],
+"VANRY-USD_CC": [
+"ADJUSTED_NEWEST",
+"VANRY-USD_CC_daily.csv",
+1117,
+"094564f0efc4cd55"
+],
+"VEEV_US": [
+"ADJUSTED_NEWEST",
+"VEEV_US_daily.csv",
+3301,
+"daa615e54e7e0aa1"
+],
+"VELO-USD_CC": [
+"ADJUSTED_NEWEST",
+"VELO-USD_CC_daily.csv",
+2263,
+"ff08ae48a696dc6c"
+],
+"VELVET-USD_CC": [
+"ADJUSTED_NEWEST",
+"VELVET-USD_CC_daily.csv",
+511,
+"22b45f5133a3e63c"
+],
+"VET-USD_CC": [
+"ADJUSTED_NEWEST",
+"VET-USD_CC_ohlcv.csv",
+3389,
+"60c554c7d1486dc7"
+],
+"VICI_US": [
+"ADJUSTED_NEWEST",
+"VICI_US_daily.csv",
+2289,
+"4bf2dbb210d10b33"
+],
+"VIPS_US": [
+"ADJUSTED_NEWEST",
+"VIPS_US_ohlcv.csv",
+3694,
+"b164a417d704e5b3"
+],
+"VIRTUAL-USD_CC": [
+"ADJUSTED_NEWEST",
+"VIRTUAL-USD_CC_daily.csv",
+1022,
+"5ac0776873451967"
+],
+"VLO_US": [
+"ADJUSTED_NEWEST",
+"VLO_US_daily.csv",
+9297,
+"008e8a931d54ad0d"
+],
+"VLTO_US": [
+"ADJUSTED_NEWEST",
+"VLTO_US_daily.csv",
+798,
+"765955a0792c9f69"
+],
+"VMC_US": [
+"ADJUSTED_NEWEST",
+"VMC_US_daily.csv",
+9297,
+"7c3f38c9f287a670"
+],
+"VMRK_US": [
+"ADJUSTED_NEWEST",
+"VMRK_US_daily.csv",
+8383,
+"d4288dcb872db701"
+],
+"VNQ_US": [
+"ADJUSTED_NEWEST",
+"VNQ_US_ohlcv.csv",
+5579,
+"bb211e1eb1f548aa"
+],
+"VRSK_US": [
+"ADJUSTED_NEWEST",
+"VRSK_US_daily.csv",
+4314,
+"1b2f6e9b85af1dae"
+],
+"VRSN_US": [
+"ADJUSTED_NEWEST",
+"VRSN_US_ohlcv.csv",
+7254,
+"6184754ddca700e6"
+],
+"VRTX_US": [
+"ADJUSTED_NEWEST",
+"VRTX_US_ohlcv.csv",
+8903,
+"ac319fa3db4058fc"
+],
+"VRT_US": [
+"ADJUSTED_NEWEST",
+"VRT_US_daily.csv",
+2097,
+"0951b1b765d8c02f"
+],
+"VSN-USD_CC": [
+"ADJUSTED_NEWEST",
+"VSN-USD_CC_daily.csv",
+972,
+"52baf35b6b00e6e4"
+],
+"VST_US": [
+"ADJUSTED_NEWEST",
+"VST_US_daily.csv",
+2553,
+"e170f3d46eedcf72"
+],
+"VTHO-USD_CC": [
+"ADJUSTED_NEWEST",
+"VTHO-USD_CC_daily.csv",
+3047,
+"b35cd528c53e937c"
+],
+"VTRS_US": [
+"ADJUSTED_NEWEST",
+"VTRS_US_daily.csv",
+9297,
+"fabf093172ad9296"
+],
+"VTR_US": [
+"ADJUSTED_NEWEST",
+"VTR_US_daily.csv",
+9295,
+"1ae9ab3d24883538"
+],
+"VWDRY_US": [
+"ADJUSTED_NEWEST",
+"VWDRY_US_ohlcv.csv",
+4929,
+"4996213af4a61a46"
+],
+"VZ_US": [
+"ADJUSTED_NEWEST",
+"VZ_US_daily.csv",
+9297,
+"0864a42845315af5"
+],
+"V_US": [
+"ADJUSTED_NEWEST",
+"V_US_ohlcv.csv",
+4706,
+"f39172136c0e0010"
+],
+"W-USD_CC": [
+"ADJUSTED_NEWEST",
+"W-USD_CC_daily.csv",
+973,
+"eb02d817a11d7a6c"
+],
+"WAB_US": [
+"ADJUSTED_NEWEST",
+"WAB_US_ohlcv.csv",
+7917,
+"77a6a638c3e0511b"
+],
+"WAT_US": [
+"ADJUSTED_NEWEST",
+"WAT_US_ohlcv.csv",
+7809,
+"965bc00c14f2eb40"
+],
+"WBD_US": [
+"ADJUSTED_NEWEST",
+"WBD_US_daily.csv",
+5346,
+"276bdcea68591296"
+],
+"WBTC-USD_CC": [
+"ADJUSTED_NEWEST",
+"WBTC-USD_CC_daily.csv",
+2862,
+"484332c9bb4924eb"
+],
+"WCN_TO": [
+"ADJUSTED_NEWEST",
+"WCN_TO_ohlcv.csv",
+6204,
+"315ca1b841602475"
+],
+"WCT-USD_CC": [
+"ADJUSTED_NEWEST",
+"WCT-USD_CC_daily.csv",
+1930,
+"0bb600bd477c5486"
+],
+"WDAY_US": [
+"ADJUSTED_NEWEST",
+"WDAY_US_ohlcv.csv",
+3553,
+"86bdd270ea0dd3cc"
+],
+"WDC_US": [
+"ADJUSTED_NEWEST",
+"WDC_US_daily.csv",
+9297,
+"b1af927b22f3fef4"
+],
+"WEAT_US": [
+"ADJUSTED_NEWEST",
+"WEAT_US_daily.csv",
+3816,
+"eb464f509a3c60b2"
+],
+"WEC_US": [
+"ADJUSTED_NEWEST",
+"WEC_US_daily.csv",
+9297,
+"0d4923a1a7894681"
+],
+"WELL-USD_CC": [
+"ADJUSTED_NEWEST",
+"WELL-USD_CC_daily.csv",
+672,
+"1e37434cc62f61c3"
+],
+"WELL_US": [
+"ADJUSTED_NEWEST",
+"WELL_US_ohlcv.csv",
+9297,
+"33d4a8a20df78a49"
+],
+"WEMIX-USD_CC": [
+"ADJUSTED_NEWEST",
+"WEMIX-USD_CC_daily.csv",
+2225,
+"d8c03a92a33f1ecf"
+],
+"WFAFY_US": [
+"ADJUSTED_NEWEST",
+"WFAFY_US_daily.csv",
+4110,
+"a092ff4d2c17b6da"
+],
+"WFC_US": [
+"ADJUSTED_NEWEST",
+"WFC_US_daily.csv",
+9297,
+"b4b73ac22083d577"
+],
+"WIN-USD_CC": [
+"ADJUSTED_NEWEST",
+"WIN-USD_CC_daily.csv",
+2679,
+"8ac0ad9461279621"
+],
+"WINGS-USD_CC": [
+"ADJUSTED_NEWEST",
+"WINGS-USD_CC_daily.csv",
+3611,
+"c2fd24f377151198"
+],
+"WIT_US": [
+"ADJUSTED_NEWEST",
+"WIT_US_ohlcv.csv",
+6567,
+"8cd2cb2344e63496"
+],
+"WLD-USD_CC": [
+"ADJUSTED_NEWEST",
+"WLD-USD_CC_daily.csv",
+1226,
+"b95f1696000cb633"
+],
+"WMB_US": [
+"ADJUSTED_NEWEST",
+"WMB_US_daily.csv",
+9297,
+"344a633814b3612b"
+],
+"WMT_US": [
+"ADJUSTED_NEWEST",
+"WMT_US_daily.csv",
+9297,
+"416720c0e449b4ac"
+],
+"WM_US": [
+"ADJUSTED_NEWEST",
+"WM_US_daily.csv",
+9276,
+"0539d9407115f293"
+],
+"WPM_TO": [
+"ADJUSTED_NEWEST",
+"WPM_TO_ohlcv.csv",
+5866,
+"3439d3a72a71185f"
+],
+"WRB_US": [
+"ADJUSTED_NEWEST",
+"WRB_US_daily.csv",
+9297,
+"7f7685856db2824a"
+],
+"WSM_US": [
+"ADJUSTED_NEWEST",
+"WSM_US_ohlcv.csv",
+9297,
+"64d1210c8a4555ff"
+],
+"WSP_TO": [
+"ADJUSTED_NEWEST",
+"WSP_TO_ohlcv.csv",
+5151,
+"3136a0fc1c0b91c8"
+],
+"WST_US": [
+"ADJUSTED_NEWEST",
+"WST_US_ohlcv.csv",
+9297,
+"89cdab3285c96b2c"
+],
+"WTC_AU": [
+"ADJUSTED_NEWEST",
+"WTC_AU_daily.csv",
+2698,
+"6b24610678fd5178"
+],
+"WTKWY_US": [
+"ADJUSTED_NEWEST",
+"WTKWY_US_daily.csv",
+6383,
+"0b3964d0fb021306"
+],
+"WTW_US": [
+"ADJUSTED_NEWEST",
+"WTW_US_daily.csv",
+6406,
+"0ea63981df0028ee"
+],
+"WXXWY_US": [
+"ADJUSTED_NEWEST",
+"WXXWY_US_daily.csv",
+2237,
+"bfd68be0341268a0"
+],
+"WYNN_US": [
+"ADJUSTED_NEWEST",
+"WYNN_US_daily.csv",
+6063,
+"14a4301c8e3414da"
+],
+"WY_US": [
+"ADJUSTED_NEWEST",
+"WY_US_ohlcv.csv",
+9297,
+"b62b8b128fb7ebaa"
+],
+"XAGUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"XAGUSD_FOREX_daily.csv",
+10596,
+"defe7e0e4f8d552a"
+],
+"XAUT-USD_CC": [
+"ADJUSTED_NEWEST",
+"XAUT-USD_CC_daily.csv",
+2491,
+"179fe1379dee35ab"
+],
+"XAUUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"XAUUSD_FOREX_daily.csv",
+9615,
+"0f3984263e5da5c2"
+],
+"XDC-USD_CC": [
+"ADJUSTED_NEWEST",
+"XDC-USD_CC_ohlcv.csv",
+3154,
+"34dd0b9078251a13"
+],
+"XEL_US": [
+"ADJUSTED_NEWEST",
+"XEL_US_daily.csv",
+9297,
+"fdebaad13fba6426"
+],
+"XIACY_US": [
+"ADJUSTED_NEWEST",
+"XIACY_US_ohlcv.csv",
+2016,
+"4b4ec4120451e81d"
+],
+"XION-USD_CC": [
+"ADJUSTED_NEWEST",
+"XION-USD_CC_daily.csv",
+630,
+"22599fed90450962"
+],
+"XLM-USD_CC": [
+"ADJUSTED_NEWEST",
+"XLM-USD_CC_ohlcv.csv",
+4501,
+"b467661e71eeeea5"
+],
+"XMR-USD_CC": [
+"ADJUSTED_NEWEST",
+"XMR-USD_CC_daily.csv",
+4576,
+"aae50a15f593856d"
+],
+"XOM_US": [
+"ADJUSTED_NEWEST",
+"XOM_US_daily.csv",
+9298,
+"4bc5dd27526e35f4"
+],
+"XPDUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"XPDUSD_FOREX_daily.csv",
+9680,
+"e9973cc1881df971"
+],
+"XPL-USD_CC": [
+"ADJUSTED_NEWEST",
+"XPL-USD_CC_daily.csv",
+432,
+"059005770cbb9d41"
+],
+"XPTUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"XPTUSD_FOREX_daily.csv",
+9687,
+"090ccb690c7f8427"
+],
+"XRO_AU": [
+"ADJUSTED_NEWEST",
+"XRO_AU_daily.csv",
+3562,
+"c29f85cd51b9eb63"
+],
+"XRP-USD_CC": [
+"ADJUSTED_NEWEST",
+"XRP-USD_CC_ohlcv.csv",
+4867,
+"2f66094df2d722db"
+],
+"XTZ-USD_CC": [
+"ADJUSTED_NEWEST",
+"XTZ-USD_CC_ohlcv.csv",
+3348,
+"edcbcb46cdfaa13e"
+],
+"XYL_US": [
+"ADJUSTED_NEWEST",
+"XYL_US_daily.csv",
+3805,
+"14ca17e490a1e421"
+],
+"XYO-USD_CC": [
+"ADJUSTED_NEWEST",
+"XYO-USD_CC_daily.csv",
+3116,
+"c5223319cb2bf9ca"
+],
+"XYZ_US": [
+"ADJUSTED_NEWEST",
+"XYZ_US_daily.csv",
+2773,
+"955e17c74009ad28"
+],
+"YB-USD_CC": [
+"ADJUSTED_NEWEST",
+"YB-USD_CC_daily.csv",
+414,
+"3c83bd6666e00045"
+],
+"YGG-USD_CC": [
+"ADJUSTED_NEWEST",
+"YGG-USD_CC_daily.csv",
+1953,
+"d1ea14b1b3e039da"
+],
+"YUM_US": [
+"ADJUSTED_NEWEST",
+"YUM_US_daily.csv",
+7347,
+"93aa0cb3ed78793a"
+],
+"ZAMA-USD_CC": [
+"ADJUSTED_NEWEST",
+"ZAMA-USD_CC_daily.csv",
+328,
+"b81f11ed53adea4f"
+],
+"ZARAUD_FOREX": [
+"ADJUSTED_NEWEST",
+"ZARAUD_FOREX_daily.csv",
+6438,
+"df70a1572de05a12"
+],
+"ZARCAD_FOREX": [
+"ADJUSTED_NEWEST",
+"ZARCAD_FOREX_daily.csv",
+6440,
+"6db65c4dad89a7a9"
+],
+"ZARCHF_FOREX": [
+"ADJUSTED_NEWEST",
+"ZARCHF_FOREX_daily.csv",
+7461,
+"52bf4049ff5eadec"
+],
+"ZAREUR_FOREX": [
+"ADJUSTED_NEWEST",
+"ZAREUR_FOREX_daily.csv",
+9699,
+"89795d755555d31f"
+],
+"ZARGBP_FOREX": [
+"ADJUSTED_NEWEST",
+"ZARGBP_FOREX_daily.csv",
+7440,
+"264faf58331a43f5"
+],
+"ZARJPY_FOREX": [
+"ADJUSTED_NEWEST",
+"ZARJPY_FOREX_daily.csv",
+9699,
+"24b23c9d974dd596"
+],
+"ZARMXN_FOREX": [
+"ADJUSTED_NEWEST",
+"ZARMXN_FOREX_daily.csv",
+6232,
+"6614051b2de87c4d"
+],
+"ZARNOK_FOREX": [
+"ADJUSTED_NEWEST",
+"ZARNOK_FOREX_daily.csv",
+7285,
+"8f7ad15a8e4a9018"
+],
+"ZARNZD_FOREX": [
+"ADJUSTED_NEWEST",
+"ZARNZD_FOREX_daily.csv",
+6435,
+"a3aa2e275a30e4cd"
+],
+"ZARSEK_FOREX": [
+"ADJUSTED_NEWEST",
+"ZARSEK_FOREX_daily.csv",
+7235,
+"47cb836dde838458"
+],
+"ZARSGD_FOREX": [
+"ADJUSTED_NEWEST",
+"ZARSGD_FOREX_daily.csv",
+9694,
+"c9d77fce3b194faf"
+],
+"ZARUSD_FOREX": [
+"ADJUSTED_NEWEST",
+"ZARUSD_FOREX_daily.csv",
+9654,
+"aaca142cf1162fd0"
+],
+"ZBCN-USD_CC": [
+"ADJUSTED_NEWEST",
+"ZBCN-USD_CC_daily.csv",
+971,
+"d3eb62f97602c6fc"
+],
+"ZBH_US": [
+"ADJUSTED_NEWEST",
+"ZBH_US_daily.csv",
+6376,
+"99960229296274e2"
+],
+"ZBRA_US": [
+"ADJUSTED_NEWEST",
+"ZBRA_US_ohlcv.csv",
+8887,
+"239833e46b476483"
+],
+"ZEC-USD_CC": [
+"ADJUSTED_NEWEST",
+"ZEC-USD_CC_daily.csv",
+3685,
+"739a9951a097a209"
+],
+"ZETA-USD_CC": [
+"ADJUSTED_NEWEST",
+"ZETA-USD_CC_daily.csv",
+1034,
+"412987206ded4b74"
+],
+"ZEUS-USD_CC": [
+"ADJUSTED_NEWEST",
+"ZEUS-USD_CC_daily.csv",
+1424,
+"30d36bf1677ee539"
+],
+"ZIG-USD_CC": [
+"ADJUSTED_NEWEST",
+"ZIG-USD_CC_daily.csv",
+2057,
+"74698704317db576"
+],
+"ZK-USD_CC": [
+"ADJUSTED_NEWEST",
+"ZK-USD_CC_daily.csv",
+64,
+"1b639cd86b6429dc"
+],
+"ZKP-USD_CC": [
+"ADJUSTED_NEWEST",
+"ZKP-USD_CC_daily.csv",
+1737,
+"47b01fe5b88a055d"
+],
+"ZORA-USD_CC": [
+"ADJUSTED_NEWEST",
+"ZORA-USD_CC_daily.csv",
+1392,
+"28c29bc90a4eace1"
+],
+"ZRC-USD_CC": [
+"ADJUSTED_NEWEST",
+"ZRC-USD_CC_daily.csv",
+1717,
+"1c73932acf51d02e"
+],
+"ZRX-USD_CC": [
+"ADJUSTED_NEWEST",
+"ZRX-USD_CC_daily.csv",
+3395,
+"4e88c71bfa8223a4"
+],
+"ZTS_US": [
+"ADJUSTED_NEWEST",
+"ZTS_US_daily.csv",
+3480,
+"a9113895fe6ec1f9"
+]
+}
