@@ -324,3 +324,14 @@ step (section 1), the ledger reserved the exit in words twice and both lapsed, a
 and the build answers with one line per due exit, at session start
 only, and a disposition that must carry RULED. Whether the coordinator acts on that line is not shown by any leg,
 and is what the nightly check records.
+
+## 15. Break test (FIX_DRILL step 14, registered after the build)
+
+### Break test F263-FIGURE-CHECK-WEEK-EXIT#1
+- attack the check's own claim :: `scripts/mc_cl989_experiment_exit.py` plant P2 (a matcher clearing on a bare mention) reads RED 0.225 and 0.17; `tests/test_cl989_experiment_exits.py::test_bare_mention_does_not_clear`
+- include files I did not write :: `scripts/mc_cl989_experiment_exit.py --module --live` read the hooks' own stores `data/governance/figure_checks.jsonl` and `data/governance/coordinator_checks.jsonl` (evidence@5b861e584cc8)
+- vary the world size :: NOT PERFORMED (400 worlds a seed, fixed; runs per world vary 0 to 40)
+- try the obvious fix and show it is wrong :: E1, the per-hook exit report, fixes 1 of 2: `tools/hooks/coordinator_stop.py` has modes and no end date, so there is nothing for a hook-local fix to fire on (section 10.2)
+- run it where I did not write the tests :: `tools/suite_time.py focused --run`, 696 collected, 695 passed (the one red was the vault's emptied open-items.md, passing on re-run), live lane 4 of 4
+- reproduce on the unchanged code first :: the lapse measured on the unchanged hooks, 17 `window_closed` rows and 135 report rows, commit a96c7fef
+- walk it on the AST, not on a string :: NOT PERFORMED (`census` reads two module-level markers by regex; its limit is stated in the module docstring)
