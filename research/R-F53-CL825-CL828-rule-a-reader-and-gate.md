@@ -461,3 +461,60 @@ and the twin hold and K1, K2 hold, and the plant reads RED (D1′ or D3) on both
 fails on any seed, R stays dropped and that is the finding. If D2 fails, the gap was
 misidentified (R3: recorded, not rebuilt). A K1 or K2 break stops the run as a gate defect: fixed
 in its own commit with this section's dated note, and the run started again.
+
+
+## 8. Step 4e — results of the re-registered gate, against section 7 at bc67dec3, gate c91c08d2
+
+Run 2026-12-02 ~22:12Z, session A12, on the fixed seeds 20261202 and 20261203 and the fresh seed
+2026120221, 400 worlds a cell, 32 cells; record
+`artifacts/mc_cl825_rule_a_open_proposals_d1prime_results.json` (sha256 8bdd857c63945ae7, a NEW
+record; section 5's is left as it is). The worlds are section 5's: the amendment draws no new random
+number.
+
+| seed | D1′ (worst R − O0) | D2 margins | D3 withdrawn | twin | K1 | K2 | verdict |
+|---|---|---|---|---|---|---|---|
+| 20261202 | holds, 0.000 | 0.27 to 0.65 | 0 | holds | holds | 0 | GREEN |
+| 20261203 | holds, 0.000 | 0.30 to 0.67 | 0 | holds | holds | 0 | GREEN |
+| 2026120221 | holds, 0.000 | 0.26 to 0.66 | 0 | holds | holds | 0 | GREEN |
+
+Plant `--plant-drop-open`: RED on all three seeds (D1′ worst +0.083 / +0.080 / +0.092; D3 260 /
+258 / 289 withdrawn). The gate tells the two rules apart under D1′ as it did under D1.
+
+**By section 7's decision rule, R is built PROVISIONAL** (D1′, D2, D3, the twin, K1 and K2 hold
+on both fixed seeds and the fresh one; the plant is RED on both fixed seeds).
+
+**What this does and does not show, as stated a priori in section 7.** K1 held: D1′'s R side
+equals D3's withdrawn count, so D1′ adds no evidence beyond D3. What the two show together: no MET
+that R reads is contradicted by the complete record on the same date.
+
+**Reported, deciding nothing.**
+- D1 as section 4 registered it still reads RED (worst +0.140 / +0.163 / +0.117): R reads MET
+  more often than O0 on the same date, which is the removed block, as section 5 said.
+- X2, the long run (the full generated record read at its end), worse cells summed per seed:
+
+  | seed | R MET | of which NOT_MET at the end | O0 MET | of which NOT_MET at the end |
+  |---|---|---|---|---|
+  | 20261202 | 2,282 | 1,406 (61.6%) | 1,883 | 1,138 (60.4%) |
+  | 20261203 | 2,349 | 1,361 (57.9%) | 1,932 | 1,073 (55.5%) |
+  | 2026120221 | 2,264 | 1,347 (59.5%) | 1,894 | 1,107 (58.4%) |
+
+  Per MET, R is about as reliable as today's reader: 1.1 to 2.4 points worse. In absolute
+  terms R reads such a MET more often, worst cell +0.105 of worlds, because it reads MET more
+  often. **In worse worlds about three in five of ANY early MET, today's included, are
+  overturned once the whole record is in.** That is Rule A's own stated limit (*"Rule A proves the
+  loop HONEST, not skilled"*, `read_adaptation_record`'s docstring) at small N. R does not create
+  it, and R adds 1 to 2 points to it. This is carried to Hussain with the build.
+- X1, a guess at A8's unreproduced 246 / 173: R METs contradicted on a completion that keeps true
+  dates (rows after the reading date left out), worse cells: 201 / 216 / 181. That is near 173
+  but not equal, so it is not shown to be A8's count. R's extra METs over O0 (net) are 399 /
+  417 / 370. A8's 419 was not reproduced either.
+
+**Agreement:** the code (an any-open-blocks reader), the ruling (Rule A, S4, R-CL825-2) and the
+research (EMA §7 and Coad §1.2 on curtailment; ICH E9(R1) on outcomes that cannot exist) agree
+that an open proposal which cannot change the verdict should not hold it, and the re-registered
+simulation now agrees: no R MET is contradicted by the complete record at its date. They still
+DISAGREE on one thing the gate measures and the ruling does not decide: over the long run R's
+earlier METs are overturned slightly more often than today's (X2, +1.1 to +2.4 points per MET).
+That is recorded as the build's stated limit, not resolved here.
+
+**Simulation leg (re-registered):** scripts/mc_cl825_rule_a_open_proposals.py
