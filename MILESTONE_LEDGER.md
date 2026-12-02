@@ -115197,3 +115197,62 @@ LEFTOVERS:
 - the F2 obligation date and its reach — `RULING — R-CL951-1`
 
 FILES. Build da97856b: `adaptive_apex/governance/prereg_feasibility.py` (new), `adaptive_apex/governance/ask_readiness.py` (`judge`, `check`, `_feasibility`, `record_reader`, `FEASIBILITY_FROM`, `_RECORD`), `tests/test_cl951_prereg_feasibility.py` (new), `research/R-CL951-prereg-feasibility.md` (new), `research/measure_cl951_empty_deciding.py` (new). The hold, with this addendum: `adaptive_apex/governance/ask_readiness.py` (`FEASIBILITY_FROM`, `_feasibility`), `tests/test_cl951_prereg_feasibility.py` (one test added, three edited by function). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1500 — F233 / CL-987 BUILT at 97ff9599: a gate turn a later state contradicts is no longer labelled the fold's own; CL-1015's fix built and proved but HELD as patches, because it gives back CL-878's saving (R-CL1015-1) (session A5, worktree wt-A5, 2026-12-02)
+
+Session A5, worktree wt-A5. Cluster F233-CLOSE-LOCALISATION-COST, rows CL-987 and CL-1015 (CL-878 was already FIXED by A13 at f22b377e, addendum 1353), dispatched from batch B-2026-11-30 (Hussain, 2026-11-30: "approved"). Research note `research/R-CL987-CL1015-turn-persistence.md`; pre-registration and gate dcd8b4ce; gate fix alone 8c55f191.
+
+**The rows (R4, file and quote).**
+- CL-987: `red_cause.gate_causes` labels every non-timeout block `OWN` ("the fold's own regression by its (parent, commit) window"), and `handoff_check.attribution_of` returns FOLD on `any(p["at_parent"] not in RG.FAILING and p["at_commit"] in RG.FAILING ...)`. On F182 -247 the pairs read `da3d8f64 GREEN->RED, 1fb578b6 GREEN->GREEN`: a later state carrying da3d8f64 passed.
+- CL-1015: `find_turn` returns the hint once `probe(hint - 1) is False and probe(hint) is True` reproduces twice, and probes nothing between the hint and the head. F122 -264 re-proved state 792 (vault a2502085) for an I30 red written 2026-11-29..12-01, 907 states later.
+- Step 2 corrected CL-987's wording. Its "no check that the commit touches anything the gate reads" is stale: `fold_pairs` selects by the commit's own paths. Its "re-run alone" is refuted by the research (Lam et al. ISSRE 2020: an isolated run hides failures seen under load).
+
+**The gap, named (R3).** One defect on two surfaces: a turn is named as today's red's cause with no reading of the states after it, on the two shortcuts that skip bisection (CL-878's hint; CL-441's pair attribution). Plain bisection does not have the flaw: every probe above its turn read red.
+
+**Measured on our stores** (`research/measure_cl987_cl1015.py`, the close record's 171 outputs):
+- 21 FOLD gate lines with a turn. In 3, every turn is contradicted by a later GREEN pair; in 10, nothing after the turn ran; 8 persisted.
+- 11 hinted test causes, 21 to 907 unprobed states above the hint. The state-792 hint was carried through F48 -205, F150 -207 and F122 -264.
+
+**Research, graded.**
+- Saha and Gligoric (FASE 2017, s6): the hint's acceptance rule holds only *"once a change introduces a bug, any subsequent version manifests the bug as well"*.
+- FACF (ICST 2023, Eq. 5) gives a pass after the culprit zero probability, and names multiple culprits as unsolved. **Its priors are build distance and flake rate, not an earlier run's turn: research/R-CL878 attributes to FACF a claim FACF does not make (recorded, R4 clause (a)).**
+- Haben et al. 2023, Gruber et al. 2021 and Lam et al. 2020: a later green is weak evidence of innocence, and a commit can introduce flakiness, so a contradicted turn reads UNKNOWN, never ENV and never excused.
+
+**Built (97ff9599), CL-987.**
+- `red_cause.contradicted_turns` (pure).
+- `handoff_check.attribution_of`: a gate whose every turn is contradicted reads UNATTRIBUTED, which blocks exactly as FOLD does.
+- `red_cause.gate_causes`: labels it UNKNOWN and names the contradicting states.
+- Dated notes in both docstrings.
+
+**What it does that the check does not require:** the evidence names the contradicting states, so an owner can see why the commit is not shown to be theirs; and every turn is read, so a later persisted turn keeps FOLD.
+
+**CL-1015: built, proved, NOT live.**
+- The pre-registered gate `scripts/mc_cl1015_hint_persistence.py` scored arms S, P1, P2 and G on single-turn and re-turn worlds. Runs 1 and 2 (seeds 987, 1015, fresh 20261202) were GREEN and selected **S**, the hint narrowing bisection to (hint-1, n]. C4 was LOST.
+- Run 3 (`--shipped S`) was RED as committed: the T arm read the shipped function. Fixed alone (8c55f191, T frozen). Run 4 was GREEN with C1 and C5.
+- On re-turn worlds at flake 0: today's hint is wrong 100%, bisection 63 to 73%, S 43 to 56%, G 6 to 26%.
+- On a correct hint, S costs about one probe less than bisection, against CL-878's 6. **CL-878's saving held only under monotonicity, which F122 refutes.**
+- S turns red CL-878's own tests and its gate's H2 and H4: tests/test_cl878_close_localisation_cost.py under S reads 17 collected, 14 passed, 3 failed (test_plant_a_proven_hint_is_found_in_six_probes, test_a_hint_locates_a_window_past_the_bisection_budget, test_plant_an_earlier_close_s_turn_is_tried_first_and_reproved), measured 2026-12-02 in wt-A5. S1 and R3 forbid landing that in this act, so S is kept as `research/R-CL1015-S-arm-red_cause.patch` and `research/R-CL1015-S-arm-tests.patch`, both applying at 97ff9599.
+
+**Proof.**
+- `tests/test_cl987_gate_turn_persistence.py`: 7 collected, 7 passed. Before the build, 3 plants were RED and 4 twins GREEN (run on 347b573d's code, in the combined file).
+- Replay R2 (`research/replay_cl987_attribution.py`): 21 FOLD lines, 3 moved FOLD -> UNATTRIBUTED, 18 unchanged, 0 close verdicts moved, as pre-registered.
+- Tests: 11 files reading `attribution_of`, `read_fold_gates` and `gate_causes`: 167 collected, 167 passed.
+- Focused set (`tools/suite_time.py focused --paths` red_cause, handoff_check, the new test): 758 collected, 757 passed, 1 error (tests/test_vault_path.py::test_plant_an_unsaved_row_is_not_in_the_committed_copy, a test temp repo refused a git object write under 8 workers, Permission denied; 1 passed alone in 121 s: environment, not this change).
+- Consumer gates `mc_cl572_close_queue`, `mc_cl599_close_results` and `mc_cl689_line_room`: rc 0.
+
+**Break-test, the seven items.** No holdout reused; W2's truth comes from the generator, not from a close; 2,000 worlds per cell; every run counted, including two unscored smoke runs and the RED run 3; no gate run is added for CL-987. No settled ruling is re-opened: CL-878's hint is unruled, and **R-CL1015-1 is raised precisely so this build does not override CL-878's pre-registration on its own**. No module is duplicated.
+
+**Stated limits.**
+- The 10 FOLD lines with no later pair stay FOLD/OWN; nothing on record can test them.
+- A gate that genuinely re-reds after a fix and a later re-break still reads UNATTRIBUTED, which still blocks.
+- Plain bisection keeps its single-turn premise (the module's LIMIT).
+
+**Learn (step 23).** A session found both rows, not a human. CL-878's note cited FACF for a prior it does not state: step 8 (read the source, not its abstract) was skipped there. My own first gate draft let the T arm read the shipped code: step 13's "plants RED" must name a frozen copy of today's rule, not the shipped one.
+
+RULINGS:
+- **R-CL1015-1** (raised; sent to amos-assistant with its break-test). Recommendation **(a)**: adopt arm S as patched, and retire CL-878's six-probe tests and the gate's H2/H4 by a dated note as superseded. **(b)**: keep today's hint as a stated limit. **(c)**: G.
+- **R-CL987-1** (self-resolved PROVISIONAL, recommendation NO, as built): an unpersisted FOLD turn keeps blocking (Haben et al. 2023).
+
+LEFTOVERS: CL-1015 waits on R-CL1015-1 (patches research/R-CL1015-S-arm-red_cause.patch and research/R-CL1015-S-arm-tests.patch)
+
+FILES. Pre-registration dcd8b4ce: `research/R-CL987-CL1015-turn-persistence.md`, `research/measure_cl987_cl1015.py`, `scripts/mc_cl1015_hint_persistence.py`. Gate fix 8c55f191: `scripts/mc_cl1015_hint_persistence.py`, `artifacts/mc_cl1015_hint_persistence/` (run1 to run4). Build 97ff9599: `adaptive_apex/governance/red_cause.py`, `adaptive_apex/governance/handoff_check.py` (`attribution_of`, the FOLD note), `tests/test_cl987_gate_turn_persistence.py`, `research/replay_cl987_attribution.py`, `research/R-CL1015-S-arm-red_cause.patch`, `research/R-CL1015-S-arm-tests.patch`, `research/R-CL987-CL1015-turn-persistence.md` (results appended).
