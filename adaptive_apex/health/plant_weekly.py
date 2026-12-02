@@ -89,7 +89,12 @@ def launch_harness(seed: int, repo_root: str = ".", python: Optional[str] = None
            f'"{py}" "{script}" judge --seed {seed} && '
            f'"{py}" "{script}" judge --seed {seed} --trap-leak')
     try:
-        flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+        # F20 / CL-1028 (2026-12-02): BREAKAWAY_FROM_JOB as well, as the promotion attempt
+        # (release_promotion._DETACHED) and the ruled-behaviour renewal already launch: without it the
+        # run stays in the nightly task's job, and no run launched on 2026-11-22 or 2026-11-29 left a
+        # manifest. The probable cause, not a proven one: research/R-CL1028-plant-harness-dark.md.
+        flags = (getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+                 | getattr(subprocess, "CREATE_BREAKAWAY_FROM_JOB", 0))
         subprocess.Popen(cmd, shell=True, cwd=repo_root, stdout=log, stderr=subprocess.STDOUT,
                          stdin=subprocess.DEVNULL, creationflags=flags)
     except OSError as exc:
@@ -234,6 +239,44 @@ def tally(seed: int, plants_dir: str) -> Dict[str, object]:
             "power_unmapped": {k: sorted(v) for k, v in sorted(unmapped.items())},
             "leak_pairs": len(pairs), "leak_lifted": lifted,
             "leak_mean_g2_shift": mean_shift, "leak_pass_shift": pass_shift}
+
+
+def dark_seeds(plants_dir: str, today_seed: int) -> Tuple[List[int], Optional[int]]:
+    """F20 / CL-1028: every run launched on an EARLIER run day (its `run_<seed>.log` exists) that is newer
+    than the newest sound seed and never completed (no seed `complete_seeds` accepts), oldest first, and
+    that newest sound seed. Tonight's own launch is not judged: a detached run is read the week after.
+    "Launched" means only that the launch was asked for; this is what reads whether it RAN."""
+    if not os.path.isdir(plants_dir):
+        return [], None
+    done = set(complete_seeds(plants_dir))
+    sound = complete_seeds(plants_dir, sound=True)
+    newest = sound[0] if sound else None
+    out = []
+    for name in os.listdir(plants_dir):
+        if name.startswith("run_") and name.endswith(".log"):
+            try:
+                s = int(name[len("run_"):-len(".log")])
+            except ValueError:
+                continue
+            if s < today_seed and s not in done and (newest is None or s > newest):
+                out.append(s)
+    return sorted(out), newest
+
+
+def _dark_receipt(run_on: str, dark: List[int], newest: Optional[int]) -> CheckReceipt:
+    read = (f"this week's doors/power/leak readings are read from seed {newest}, "
+            f"{(_day(run_on) - _day(str(newest))).days} days old" if newest is not None
+            else "no sound seed exists to read")
+    return _receipt(run_on, "HC.plants.harness", "AMBER",
+                    f"plants seed {newest}; launched runs never completed: {', '.join(map(str, dark))}",
+                    f"HARNESS DARK — {len(dark)} launched run(s) left no complete seed: "
+                    f"{', '.join(map(str, dark))}; {read}. A launch is asked for, not shown to run.")
+
+
+def _day(s: str):
+    import datetime as _dt
+    s = s.replace("-", "")[:8]
+    return _dt.date(int(s[:4]), int(s[4:6]), int(s[6:8]))
 
 
 def _receipt(run_on: str, qid: str, outcome: str, note: str, detail: str) -> CheckReceipt:
@@ -417,6 +460,10 @@ def plant_weekly_receipts(run_on: str, repo_root: str = ".",
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
         return extra + [_receipt(run_on, "HC.plants.doors", "SKIPPED", f"seed {complete}",
                                  f"UNMEASURED — the harness's files could not be read: {exc}")]
+    dark, _newest = dark_seeds(plants, seed)
+    if dark:
+        # F20 / CL-1028: a run that never completed is named, and the seed read is aged, never GREEN
+        extra.append(_dark_receipt(run_on, dark, complete))
     out = extra + ([harness_receipt(run_on, complete, t)] if not extra else []) + receipts_from_tally(run_on, t)
     age = (f"tonight's" if complete == seed else f"seed {complete}, the newest sound run")
     return [CheckReceipt(run_on=r.run_on, checker=r.checker, component_no=r.component_no,
