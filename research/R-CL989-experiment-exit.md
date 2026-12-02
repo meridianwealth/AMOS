@@ -5,7 +5,7 @@ Dispatched from batch B-2026-12-02b (Hussain, 2026-12-02: "all 14 with the four 
 provisionally"). Research to station 3, then the four steps, then a PROVISIONAL build. Keeping or dropping the
 figure check itself is Hussain's: it is a spend (the row's own ruling cell).
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## 1. Station 1 — RE-VERIFY (R4 steps 1-6, run today)
 
@@ -295,3 +295,33 @@ the read:**
 - L3 the Stop-hook summary reads at least 127 would-block and 8 would-note rows, all in report mode.
 - L4 the census finds no undeclared module (a prediction; a find is reported and declared, not explained away).
 The live replay informs; GREEN or RED is C1-C5 alone.
+
+## 14. Step 4 results — GREEN on both seeds; every plant RED
+
+Gate `scripts/mc_cl989_experiment_exit.py` (5c713285), run once after its commit, on the candidate:
+
+| Seed | C1 healthy due | C2 healthy spend | C3 P1 never fires | C4 P2 bare mention | C5 P3 double count | truly due |
+|---|---|---|---|---|---|---|
+| 989 | 1.0 | 1.0 | 0.4225 (bar 0.10) | 0.225 (bar 0.05) | 0.9725 (bar 0.50) | 0.4225 |
+| 20261202 | 1.0 | 1.0 | 0.4225 (bar 0.10) | 0.17 (bar 0.05) | 0.97 (bar 0.50) | 0.4225 |
+
+**GATE GREEN.** Each plant sits under its computed ceiling (section 13) and over its bar. The two seeds give the same
+share of truly due worlds (169 of 400 each) while C4 and C5 differ, so the worlds differ; recorded as a
+coincidence, not explained.
+
+**Deviation, stated:** the pre-registration said the gate imports the built module. It carries the candidate
+instead, because the module is the build and is written after these results; the build is proved by re-running
+the gate with `--module` (it must read identical) and the live predictions L1-L4 are read then, with `--live`.
+
+*Declaration amendment, same day:* the R-24 (c) reader refused the gate's literal for naming no plants, twin, shared path or seed roles. Those keys were added to the R24 literal in a commit changing nothing else (no logic, no bar, no world), and the gate re-run read the same figures, digit for digit.
+
+**Simulation leg:** scripts/mc_cl989_experiment_exit.py, R24 literal, plants RED, healthy GREEN on fixed seed 989
+and fresh seed 20261202.
+
+**Agreement:** the three legs agree that the exit must be carried by something that runs: the code has no exit
+step (section 1), the ledger reserved the exit in words twice and both lapsed, and the research finds removal
+"always next week" without a trigger (Mahdavi-Hezaveh) and the one measured remedy is work assigned to the owner
+(Piranha). They DISAGREE on the reminder's form: Ancker measures reminders ignored with volume and repetition,
+and Berman argues forced reviews become renewals; the build answers with one line per due exit, at session start
+only, and a disposition that must carry RULED. Whether the coordinator acts on that line is not shown by any leg,
+and is what the nightly check records.
