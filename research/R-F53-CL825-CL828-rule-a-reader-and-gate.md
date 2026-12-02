@@ -394,3 +394,70 @@ wrong scorer still RED) holds before and after.
 **What the mechanism does that the check does not require (R3):** the gate now exercises Rule A's
 NOT_MET and BELOW_FLOOR paths and a lookahead decoy on measure 7, which the green verdict alone
 does not need; measure 5's live-vault input is stated as outside any planted root.
+
+## 7. Step 4d — re-registration of D1 as D1′, RULED (R-CL825-2), committed before the gate changes
+
+**Four-step: step 4 of 4, re-registered**
+
+**Authority.** R-CL825-2, RULED by Hussain, *"yes"* (ledger addendum 1540, 88437fee): *"D1 is
+re-registered as D1′ against the completed record's truth, in its own pre-registration committed
+before the run, and the gate is re-run on fixed seeds and a fresh one. R is built PROVISIONAL only
+if D1′, D2, D3 and the twin all hold. If D1′ fails, R stays dropped and that is the finding. No
+other leg, threshold or world changes."* Session A12 (worktree wt-A12) takes the hand from A8
+(refused by R-LAW-4 rung 2). This section is committed ALONE; the gate's amendment is committed
+alone after it and before any scored run; nothing of D1′ has been run when this is written.
+
+**What does not change (section 4, verbatim in force).** The world generator, the 32 cells, 400
+worlds a cell, the fixed seeds 20261202 and 20261203, O0 (today's
+`milestone_score.rule_a_class`, called), R (`rule_a_r` in the gate), D2, D3, D4, the plant
+`--plant-drop-open` and the healthy twin, each exactly as section 4 states them and the gate at
+8c03cd6b computes them.
+
+**The completed record C** (D3's completion, unchanged and now named): for a world's record
+`rows`, reading date `on`, and the world's generated `truth`: every raised proposal whose
+`horizon_tick` is on or before `on`'s tick and which has no `resolved` row dated on or before `on`
+gets its TRUE generated `resolved` row, dated `on`; this includes stopped proposals (their
+generated outcome exists in `truth`) and late ones. Proposals not yet due are left as they are:
+Rule A does not wait on them at `on`. Resolved rows dated after `on` are left out, as the reader
+leaves them out.
+
+**D1′ (replaces D1 as a deciding leg).** The truth of a reading is T = O0 on C at `on` (the reader
+on the record judges, not the candidate). In each WORSE cell (w 0.15):
+`wrong_R` = the share of worlds where R reads MET and T is not MET; `wrong_O0` = the share where
+O0 reads MET and T is not MET. **D1′ holds on a seed if `wrong_R <= wrong_O0 + 0.02` in every
+worse cell** (D1's threshold, unchanged).
+
+**Stated before the run, a priori (reasoning, not measurement).** On C no due proposal is open,
+so O0 and R take the same branches (NOT_MET on observed; BELOW_FLOOR; MET), and wherever R read
+MET on `rows` the observed occasions already met the floor, which C only adds to. So on such a
+world T is MET or NOT_MET, and `wrong_R`'s count equals D3's withdrawn count over the worse cells,
+with R and O0 on C reading the same. **Under this completion D1′ is therefore not independent of
+D3**: if D3 holds (0 withdrawn), D1′'s R side is 0. This is stated now so that a GREEN D1′ is not
+read afterwards as more evidence than D3 already gives. It is what the ruling asked for: an R MET
+that the complete record at the same date contradicts. It does NOT measure whether a MET is
+"right" about a worse world in the long run; X2 below reports that, deciding nothing.
+
+**Consistency checks (each, if broken, makes the GATE red as a gate defect, not a finding on R):**
+- K1: per seed, the D1′ R-side count over worse cells equals D3's withdrawn count over worse cells.
+- K2: on every world where R reads MET, R on C and O0 on C give the same state.
+
+**Reported, deciding nothing (labelled diagnostics):**
+- D1 as section 4 registered it (R's MET rate against O0's, same date), so the two readings sit
+  side by side.
+- X1, one candidate reading of A8's post-hoc 246 / 173: T computed instead on a completion that
+  keeps the true resolved rows at their TRUE dates and reads as of `on` (so a row dated after
+  `on` stays out and its proposal stays open). A8's count is not reproducible: no script for it is
+  on record (searched `research/` and `scripts/` for `cl825`, and the cluster's commits
+  19cfbd39..687844c7). X1 is reported as a count, a guess at the cause, not a finding.
+- X2, the long run: T_end = O0 on the full generated record (every proposal resolved at its true
+  outcome) read at the last generated resolution date. Reported: the share of worse-cell worlds
+  where R reads MET at `on` and T_end is NOT_MET, against the same share for O0.
+
+**Seeds.** Fixed 20261202 and 20261203 (unchanged). **Fresh 2026120221**, chosen now and never run
+before this commit.
+
+**Decision rule.** R is built PROVISIONAL iff, on both fixed seeds AND the fresh seed, D1′, D2, D3
+and the twin hold and K1, K2 hold, and the plant reads RED (D1′ or D3) on both fixed seeds. If D1′
+fails on any seed, R stays dropped and that is the finding. If D2 fails, the gap was
+misidentified (R3: recorded, not rebuilt). A K1 or K2 break stops the run as a gate defect: fixed
+in its own commit with this section's dated note, and the run started again.
