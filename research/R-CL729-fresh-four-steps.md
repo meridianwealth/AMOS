@@ -7,7 +7,7 @@ here, the recommendation built PROVISIONAL (`tools/fold_claim.py claim --provisi
 direction of 2026-11-20, ledger 0766b79b), and the provisional and its break-test sent to
 amos-assistant. Only the live act (the standing loop running the new index from a release) waits.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **Why this note exists.** A2's note, `research/R-CL729-index-terms.md`, did the research and asks
 R-CL729-1 (adopt `fh|300`), but `tools/ask_readiness.py` reads it NOT READY, and that cannot be
@@ -113,3 +113,51 @@ fit side (17,811 attempts, 39 passes); everything after is the forward side.
 decides today's top slot. A2's refinement for it (A, a derived prior strength) was measured harmful
 (A2 §14). Step 2 researches other remedies at that break: a per-patch prior-data conflict check, a
 heavy-tailed prior, and limited translation.
+
+## 2. Step 2 — research at each break
+
+### 2.1 Carried by citation
+
+A2's graded sources stand for every break they were read for, with the corrections A2's §15
+(dc3f059e) made: T1 Fay & Herriot 1979 (A; shrink a rare direct rate toward a covariate regression,
+`fh`), T2 Peherstorfer et al. (A; weight the cheap rung by its measured relation to the costly one),
+T3 Kallus & Mao 2020 (A−; a surrogate supplements scarce outcomes, never replaces them: against `hit`
+and `sur`), T4 Green 1980 / Kilpatrick et al. 2020 (A / preprint; depletion inferred from the
+forager's finds: against `D = 24`), T5 VanderWeele 2013 and T6 Pearl & Bareinboim (A, against: a
+pooled surrogate relation can reverse; fit within class and re-fit each boundary), T7 Athey et al.
+(A, conditional; fit the surrogate where both rungs are seen) — A2 §9, 0f0204de. U1 to U6 for P3, P4
+and F2 — A2 §13.3 (511d674d) as corrected in §15 (U1 and U5 each lost a clause; U2 to U4 partial,
+U6 verified). Nothing in today's re-measure (§1.2) reverses any of them.
+
+### 2.2 New: remedies at the live break, F2 (the tilt outruns the patch's own evidence)
+
+Read 2026-12-02 by a delegated research leg (WebSearch, WebFetch). Several primary PDFs came back
+unreadable (Evans & Moshonov, Box, Bayarri & Berger, O'Hagan & Pericchi, Efron & Morris's JASA text);
+the depth reached is stated per row, and the fetch tool cut quotes at 125 characters.
+
+| Grade | Source | Reached | Verbatim | For the F2 remedy |
+|---|---|---|---|---|
+| A | Evans & Moshonov 2006, *Bayesian Analysis* 1(4):893, doi 10.1214/06-BA129 | abstract; the check's definition second-hand via Nott et al. | "the prior may place most of its mass on parameter values that are not feasible in light of the data"; "prior-data conflict can be overcome if sufficient data is available" | DETECTS conflict by the prior-predictive tail of a sufficient statistic (HK: P 0.0047). Prescribes no fallback in what was read |
+| A | Box 1980, *JRSS A* 143(4):383 | not read (scan unreadable); via Nott et al. | (Nott et al.:) "a prior-data conflict check is a prior predictive check" | the origin of the tail check; no content used beyond that |
+| A | Evans & Jang 2011, *Statistical Science* 26(3), doi 10.1214/11-STS357 | primary, 100k of 123k characters | "a substitute prior that is weakly informative relative to the base prior"; "Of course, we must still report the original conflict and how this was resolved."; "While selecting the prior based on the observed data is not ideal" | the sanctioned fallback is a WEAKER version of the same prior, from a hierarchy set before the data, and the conflict is reported. Falling to the class mean (β = 0) is a weaker prior in the regression part only |
+| A | Nott et al. 2020, *Bayesian Analysis*, doi 10.1214/20-BA1204 | primary, 100k characters | "how to handle a conflict depends on why the conflict occurred"; "It may seem problematic from a Bayesian point of view to change the prior after looking at the data."; "it is desirable to check the different parts of the prior separately" | **against a hard switch** (double use of the data). For a hierarchical prior, check the regression level apart from the class mean: HK's conflict is with the tilt, not the class mean |
+| A | O'Hagan & Pericchi 2012, *Braz J Prob Stat* 26(4):372, doi 10.1214/11-BJPS164 | abstract | "Bayesian modelling with heavy-tailed distributions has been shown to produce more reasonable conflict resolution"; "The less favoured source is ultimately wholly or partially rejected as the conflict becomes increasingly extreme." | **argues the other way**: a heavy-tailed prior discounts itself smoothly, with no data-dependent switch. Its formal results "do not begin to address" complex models; Poisson-gamma not seen |
+| E | Egidi, Pauli & Torelli, arXiv 1708.00099 | abstract; unrefereed | a mixture of informative and diffuse priors weighted to favour "the first component if a prior-data conflict arises" | a smooth middle between switch and heavy tail; worth pre-registering |
+| A | Efron & Morris 1971/1972, RAND R-647 / *JASA* 67:130 (limited translation) | abstract of the RAND report | "do nearly as well as their prototypes when the assumptions about the a priori information are valid"; "not subject to the gross errors of their prototypes when a priori information is misleading" | cap how far any patch's estimate moves from its own direct estimate; no trigger. Already cited in this repo (R-F07 line 94) |
+| A (venue; abstract not reached) | Sinha & Rao 2009, *Can J Stat* 37:381 | secondary snippets only | (not quoted: snippets only) | an outlying area can distort the fitted β itself: HK enters the β fit |
+| E | Kurisu, Ishihara & Sugasawa, arXiv 2108.11551; Chakraborty, Datta & Mandal, arXiv 1510.04482 | abstracts | (Chakraborty et al.:) "a two-component normal mixture model" | Fay-Herriot EB is unreliable with outlying areas; robust fits exist, each with a tuned constant |
+
+**Not covered by any source:** our scale (0 to 12 events, prior strength 500), and how any remedy
+behaves on a RANKING rather than on estimation error. Both are for the simulation.
+
+### 2.3 What step 2 settles and what it leaves
+
+- **Settled (A, both ways):** a fixed-strength regression prior can override contradicting data at
+  the edge of the covariate's support, and the literature treats this as a known failure with known
+  remedies (Evans & Moshonov detect it; Efron & Morris and O'Hagan & Pericchi bound it).
+- **Open, for step 3 to choose among and step 4 to test:** (K) a conflict check on the regression
+  level that drops that patch's tilt (β → 0, its class mean) and REPORTS it (Evans & Jang's form,
+  Nott et al.'s level-wise check; at the cost Nott et al. name); (L) limited translation, capping
+  the tilt's move (no trigger; one new constant); (H) a heavy-tailed prior (no trigger; no
+  Poisson-gamma form read). A2's (A), a derived prior strength, stays rejected (A2 §14, harmful).
+- **F2's scope, from Sinha & Rao:** the edge patch also moves β. Measured in step 3.
