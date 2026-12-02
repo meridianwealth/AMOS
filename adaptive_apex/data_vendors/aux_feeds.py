@@ -158,6 +158,21 @@ def newest_date(path: str) -> Optional[str]:
     return max(filled) if filled else None
 
 
+def newest_by_column(path: str) -> dict:
+    """{column: its own newest date with a value} for a wide aux CSV. F14 /
+    CL-856 (R-b, provisional): the feed's `newest` is the newest date of ANY
+    column, so a lagging series hid behind a fresh one; per column, each
+    vintage row is a sighting of every series it wrote
+    (`series/aux_availability`), so K stays measurable from the store."""
+    _cols, rows = _read_wide(path)
+    out = {}
+    for d, v in rows.items():
+        for c, x in v.items():
+            if x not in (None, "") and (c not in out or d > out[c]):
+                out[c] = d
+    return out
+
+
 # -- producers -----------------------------------------------------------------
 def produce_onchain(root: str, now: datetime) -> dict:
     """Hash rate and the two chain TVLs, into data/aux, merged over the
@@ -404,6 +419,7 @@ def refresh_due(root: str, now: datetime, *, only=None) -> List[dict]:
                         "t": now.isoformat(), "feed": feed.name,
                         "file": feed.marker,
                         "digest": hashlib.sha256(body).hexdigest()[:16],
-                        "newest": newest_date(p)})
+                        "newest": newest_date(p),
+                        "newest_by_series": newest_by_column(p)})
         out.append(row)
     return out

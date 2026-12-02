@@ -427,3 +427,56 @@ Routed by amos-assistant, 2026-11-30, after section 5's NO ASK: *"do the fresh o
 The last clause, chosen a priori, is one bootstrap step of run 1's instability. A K that moves further means the lag drifts, and nothing is adopted. A disagreement goes to the record, never to a third run in the same act.
 
 **Simulation leg:** `scripts/mc_cl856_aux_availability.py` in its run-2 form (`--after-commit 41411a52`), committed ALONE after this section.
+
+## 7. Provisional build of R-c (2026-12-02, session A9, worktree wt-A9)
+
+Dispatched in batch B-2026-12-02b (Hussain, 2026-12-02: "all 14 with the four research ones built
+provisionally"). Built under the 2026-12-01 re-ruling that no build waits on evidence or a ruling. The
+read is HELD, so no verdict moves before run 2 (section 6, about 2026-12-31) and his word. Run 1's
+registered rule said "NO ASK, nothing adopted" because B2 failed. B2 is the premise bar on O0. R's own
+bar B1 held (0 violations), so the provisional build stands on B1, and the failure is carried, not
+re-scored. **This note reads NOT READY on `tools/ask_readiness.py`** (R1: the re-fetch row S3 reads
+PARTIAL). That is stated here and left for the ask, not cured in this act.
+
+- **Built.** `adaptive_apex/series/aux_availability.py` is the one owner.
+  - Kinds are SAME_CLOCK, PRIOR_CLOSE and PUBLISHED. A name not declared is UNDECLARED and is never
+    read as known.
+  - `declared_lag` takes the larger of the p90 95% upper bound over all sightings and over the
+    near-midnight subset, using the `execution_delay.quantile_upper_bound` statistic and
+    `publication_lag.min_observations` as its floor. Below the floor it gives the maximum, stated as
+    UNMEASURED. With no sightings it gives no K.
+  - `read_date` / `read_at` never read past the cut.
+  - Sightings come from the vintage rows and the loop log, since 2026-10-19, less the frozen
+    artifact's 2026-08-24 (`FROZEN_NEWEST`, the pre-registration's own exclusion).
+- **Wiring.** `scripts/run_specifications.AUX_AVAILABILITY` is held False. When on, `r_aux_trend`
+  reads through the owner, with K from `_aux_lag` (memoised on the two files' stat).
+- **R-b.** `aux_feeds.newest_by_column` puts `newest_by_series` on every vintage row. This is LIVE,
+  not held: it records and decides nothing. A lagging series can then no longer hide behind a fresh
+  column's `newest`.
+- **Measured on our stores** (live, read-only, 2026-12-02). There are 60 hash-rate sightings since
+  2026-10-19. They give K = 63 with the frozen-artifact sightings and K = 7 without (48 sightings, 32
+  near midnight, MEASURED), against run 1's K = 8 on 45. At D = 2026-12-02 the owner reads hash-rate
+  dated at or before 2026-11-25.
+- **What the mechanism does that the check does not require (R3).** The plant asks only that one rule
+  stop reading an unheld date. The owner also declares every aux series' kind, so a new aux name is
+  UNDECLARED and not silently at-or-before. K is re-measured from the store as sightings arrive (R-b),
+  not fixed. Every K carries its own state, MEASURED or UNMEASURED.
+- **Tests.** `tests/test_cl856_aux_availability.py`, 11 collected, 11 passed. On HEAD the owner did not
+  exist, and the wiring and R-b plants failed (3 of 10) before they were wired. `tests/test_aux_feeds.py`
+  is green.
+- **Break-test (seven items).**
+  - Reused holdout: K is read from fetch sightings, never from returns.
+  - Hindsight labels: none, since a sighting is what the store held when it was logged.
+  - Small N: the floor is the statistic's own (29), and 48 / 32 clear it.
+  - Uncounted trials: one statistic and one exclusion. The exclusion is the pre-registration's, and K
+    was computed with and without it, both shown.
+  - Cost: none.
+  - Settled rulings: CL-476's fill and CL-851's cut are unchanged, and F131's statistic is re-used.
+  - Duplicate module: `publication_lag` (seconds, polled bars) is called, not copied.
+  - The gate's own parser is left as committed (a gate is committed alone).
+- **Not decided here.** Run 2 (section 6) still governs adoption. Flipping the flag is Hussain's.
+
+**Agreement:** the code (rules chose their lookup by hand), the vault row (no availability stamp) and
+the research (B: QuantConnect, custom data has no market hours; E: Fonseca, source stamps out of scope)
+agree that the stamp must be declared, not inferred. They disagree on the size of K: run 1 measured 8,
+and today's store gives 7. That is inside sampling, and run 2 is the out-of-sample reading.

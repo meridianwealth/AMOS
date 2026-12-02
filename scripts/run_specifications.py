@@ -293,6 +293,36 @@ def _aux_before(name, d, aux):
     return ser[keys[-1]] if keys else None
 
 
+#: F14 / CL-856, R-CL856-1 option R-c, BUILT PROVISIONAL 2026-12-02 (session A9;
+#: research/R-CL856-aux-availability-four-steps.md section 8). When True,
+#: `r_aux_trend` reads its series through `series/aux_availability` (a PUBLISHED
+#: series at D - K, K from the fetch sightings). HELD False: it moves aux_trend
+#: verdicts, which waits for Hussain's yes and the note's pre-registered run 2.
+#: On his yes, set True and retire
+#: `tests/test_cl856_aux_availability.py::test_the_live_act_is_held_until_the_ruling`.
+AUX_AVAILABILITY = False
+
+_AUX_LAG: dict = {}
+
+
+def _aux_lag(name: str):
+    """K for `name` from the store's sightings (the producer's vintage rows and
+    the loop log, from the note's live window, 2026-10-19), memoised on the two
+    files' (size, mtime) so a new sighting is read on the next call."""
+    import datetime as _d
+    from adaptive_apex.data_vendors import aux_feeds as _af
+    from adaptive_apex.series import aux_availability as _av
+    vint = REPO / _af.VINTAGES
+    log = REPO / "data" / "loop_state" / "bg_run.log"
+    key = (name,) + tuple((p.stat().st_size, p.stat().st_mtime) if p.exists() else None
+                          for p in (vint, log))
+    if key not in _AUX_LAG:
+        _AUX_LAG.clear()
+        _AUX_LAG[key] = _av.declared_lag(_av.sightings_from_store(
+            name, vintages=vint, log=log, since=_d.date(2026, 10, 19)))
+    return _AUX_LAG[key]
+
+
 def r_aux_trend(s, i, p, pos):
     """Hold while an AUXILIARY series is expanding. **The signal is not the
     price.**
@@ -311,8 +341,16 @@ def r_aux_trend(s, i, p, pos):
     aux = load_aux()
     name, n = p["series"], p["N"]
     d = s[i][0]
-    now = _aux_at(name, d, aux)
-    past = _aux_at(name, s[i - n][0], aux) if i >= n else None
+    if AUX_AVAILABILITY:
+        # F14 / CL-856 (R-c, provisional): read only what the store could have
+        # held at the decision, by the series' declared kind and measured K.
+        from adaptive_apex.series import aux_availability as _av
+        lag = _aux_lag(name)
+        now = _av.read_at(name, d, aux.get(name), lag)
+        past = _av.read_at(name, s[i - n][0], aux.get(name), lag) if i >= n else None
+    else:
+        now = _aux_at(name, d, aux)
+        past = _aux_at(name, s[i - n][0], aux) if i >= n else None
     if now is None or past is None or past <= 0:
         return 0
     return 1 if now > past else 0
