@@ -1,0 +1,137 @@
+# R-CL1017 — who holds a register item whose residue waits on data (F72 / CL-1017, register Z02 `M14-E24`)
+
+**Four-step: step 1 of 4**
+
+Session A13, worktree wt-A13, 2026-12-02. Handed by the dispatcher (F160 / CL-658) at A13's F10 close
+submit, from batch B-2026-12-02b (Hussain, 2026-12-02: *"all 14 with the four research ones built
+provisionally"*), labelled RESEARCH ONLY to station 3 because CL-1017's Needs-a-ruling cell reads YES.
+amos-assistant's standing word (2026-12-01): solve the ruling with graded research, build the
+recommendation PROVISIONAL with its break-test, and stop only at an act that is Hussain's own.
+
+**The row, quoted** (vault `05-build/open-items.md`, CL-1017): *"register item Z02 (`M14-E24`) reads OPEN
+with no open carrier once CL-992 folds: E2-4 scores only when a consistent effective-vs-quoted divergence
+exists, and since CL-992 every live fill reaches the execution record with its quote, but no live fill
+exists at Stage 0, so the item's residue is waiting on data and nobody holds it (CL-961)."* Its
+Needs-a-ruling cell: *"PROVISIONAL carrier (amos-assistant 2026-12-01, option 1): whether a data-waiting
+register item carries a CL row is with Hussain"*.
+
+**The register item, quoted** (vault `05-build/open-items.md`, Z02): remedy *"more fills — NOT live
+trading, and NOT an order"*, gate `m14-stage-1`, done-when *"E2-4 scores once a consistent
+effective-vs-quoted divergence exists"*.
+
+**Settled rulings this note does not re-open** (R2, each read at its line):
+- CL-39 sub-ruling 7 (ledger, dated note of 2026-10-09 under addendum 665): *"waiting on data is good but
+  the wiring has to be done properly so it comes into the fault log as a data issue or the capability
+  register as a missing item so we can see what the opportunity cost it and fix it."* Its scope as ruled
+  is *"the CL-39 build and every WAITING ON DATA state the gate writes"* — the creation gate's states, not
+  a register item; it is read here as the nearest ruled intent, not as already governing Z02.
+- CL-703 (addendum 1189): a ruling that holds a row's question to a named later occasion is the state
+  DEFERRED, written only by `tools/record_ruling.py --deferred-to` and *"REFUSED unless the addendum's own
+  RULINGS words defer the row"*; its LEFTOVER: *"no reader of an occasion's arrival; the watch lists it and
+  the assistant raises it ... LIMIT - measured: occasions are free text"*.
+- CL-961 (F74): a register item open with no open carrier is work nobody holds; the close's R check fails
+  a hand whose fold leaves one.
+- Ledger 113629 (A12, 2026-12-01): closing M14-E24 on the CL-992 build was relayed and WITHDRAWN as untrue.
+- Addendum 18/19 (2026-08-07): three IBKR execution probes at £100 notional each, RULED (basis (b)); none
+  has written the execution record (M1 below).
+
+## 1. Step 1 — the measurement, and every option broken alone on our stores
+
+`research/measure_cl1017_waiting_carrier.py` (read-only; run 2026-12-02 ~18:40Z against the live tree
+`C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod`, code at 7a20644f). Every figure below is **derived from
+data** from it.
+
+### 1.1 What the stores say today
+
+| # | Measured | Value |
+|---|---|---|
+| M1 | `data/forward/execution_quotes.jsonl` (the execution record E2-4 reads) | ABSENT; `read_executions` = 2 historical (§32's ISUS legs), 0 non-historical, 0 measurable non-historical |
+| M2 | E2-4's inputs | exactly §32's two legs, as before CL-798: it cannot move until a measurable non-historical execution exists |
+| M3 | F72's rows and their reading | rows 227, 530, 798, 904, 992, 1017; `open_rows` reads 992 and 1017 open. CL-992 is open only until the close's runner applies its committed fold note (`fold_notes/F72-FILL-CAPTURE-UNSCHEDULED.json`, `"992": "DONE"`, addendum 1443; the close subtracts a committed fold note, CL-676), so the hand's residue is CL-1017 alone |
+| M3 | DEFERRED ids on the record; clusters the dispatcher holds for a deferral | `CL-221` only; `deferred_held` = {} (F72 is not held) |
+| M4 | F72 in the live assignments store | handed 6 times, closed 5: amos-assistant, A9, amos-assistant, A12, A12, **A13 (today, at the F10 close submit)** |
+| M5 | register items open with no open carrier (CL-961) | 6 (CP-POSTONLY, CR-BARCLOSE-OWNER, CR-BOUNDARY-OWNER, CR-CHECK-CAN-ANSWER, CR-PILOT-TRADE-UNIT, HC-GOV-INTERVAL); M14-E24 is not among them because CL-1017 carries it |
+| M5 | `CARRIES` in `tools/fold_clusters.py` | 49 entries, 24 of them open; M14-E24's carriers 798, 992, 1017 (992 and 1017 open) |
+| M6 | DEFERRED occasions on the watch, and readers of their arrival | 1 (CL-221, *"once the first strategies are promoted to T2 and Stage 1 is exited (scripts/score_milestone.py reads the exit; declaring it is Hussain's)"*); no code anywhere reads whether an occasion has arrived (grep of `adaptive_apex/`, `scripts/`, `tools/` for an occasion-arrival reader: none; the CL-703 LEFTOVER says the same) |
+
+Where the event comes from: the production `LiveBot` defaults `validate_only=True`
+(`adaptive_apex/runtime/live_bot.py:91`), so no live order fills at Stage 0; the probe runner
+(`scripts/run_execution_probe.py --confirm`) places a REAL order and is Hussain's act. Either source
+writes the record (`SOURCES = ("probe", "history", "live")`, `execution_record.py:75`). The event E2-4's
+re-score waits on is therefore **a fact in one store**: the first measurable non-historical row.
+
+### 1.2 Route (R4), the gap and the differential
+
+- **Route.** Step 2, the failing thing's own docstring: `handoff_check.py:831`, *"close the item with its
+  evidence, or give its residue an open carrier"* — two exits, neither for a residue whose condition is
+  data. Step 4, who consumes: the dispatcher (`dispatcher.pick_next`) hands any cluster with an open,
+  undeferred row, so a data-only carrier is handed as work (M4). Step 6, the ledger: CL-703 built the
+  state for "ruled, held to an occasion", with no reader of arrival (its LIMIT). Answered at step 6.
+- **Differential.** (a) *A missing record state* for "waits on data": refuted — CL-703's DEFERRED is that
+  state for a question held to an occasion, and it already does what a waiting carrier needs (not asked,
+  not handed, stays an open carrier). (b) *A missing reader of the occasion's arrival*: supported — M6, and
+  for this row the occasion is machine-observable (M1), unlike CL-221's, which is Hussain's declaration.
+  (c) *A missing ruling*: supported — the deferral is written only from his words (CL-703's refusal), so
+  CL-1017 cannot enter the state without them.
+- **Gap (R3).** What is missing: a way for a register item whose only residue is data to be HELD without
+  being HANDED, and a reader that says, from the store, when that data has arrived. What the estate does
+  today in its absence: it hands the carrier to a session as work (six hands of F72, M4), the session can
+  build nothing, and when the first fill lands nothing notices — E2-4 would be re-scored only if someone
+  happened to run the harness.
+- **Classification** (delegation interval). Recording a deferral is Hussain's ruling (the ask). A reader
+  that REPORTS an occasion's arrival from a store moves no money, places no order, adds no number to a
+  decision path and amends nothing: engineering, buildable provisionally. Running a probe is his act and
+  is not proposed here.
+- **Pre-mortem** ("it failed in a month: why?"). (i) the reader said ARRIVED on a historical or unmeasurable
+  row, and a re-score ran on nothing new; (ii) the store was unreadable and the reader said "not yet",
+  hiding a fill; (iii) the reader was registered for a row whose cell was never deferred, so a live
+  question read as parked; (iv) the dispatcher released the cluster on ARRIVED without his word, re-opening
+  CL-703's design that the deferral is his to lift; (v) a second waiting item copied a free-text occasion
+  with no reader and the silent state returned.
+
+### 1.3 Every option, broken alone on our stores
+
+**O1 — keep CL-1017 as an open, handed carrier in F72 (today's state, amos-assistant's option 1).**
+Breaks: F72 is handed as work with nothing buildable — six hands, the sixth today (M4) — and the
+dispatcher re-hands it at every close submit, against the 2026-12-01 word that a ruling-held hand is
+released to the pool, not held idle. Its close can never pass R before a live fill, so the cluster is
+handed and returned indefinitely. And it reads no store: the first fill lands and nothing re-scores E2-4
+(M6). Holds the item; does not watch it.
+
+**O2 — no CL row: Z02 declares itself waiting, and the CL-961 orphan check exempts a declared item.**
+Breaks: CL-961 is the estate's fix for exactly "work nobody holds" (M5: still 6 orphans); an exemption
+class is a hole in its check, and the register cell's free text would be the only record — the silent
+state sub-ruling 7 refused (*"the wiring has to be done properly so it comes into the fault log"*).
+Nothing reads the store either. Breaks on both halves of the gap.
+
+**O3 — CL-1017 stays open and is recorded DEFERRED to an occasion (CL-703), the occasion named in text.**
+Measured on the code: with CL-992 folded, F72's only open row would be deferred, so `deferred_clusters`
+holds F72 and `pick_next` stops handing it; CL-1017 stays an open carrier, so CL-961 is satisfied; the
+watch lists it for the assistant. Breaks only on the second half: the occasion is free text and nothing
+reads its arrival (M6; CL-703's own LIMIT), so the first measurable fill is silent until a person reads
+the ticket list. And it needs his words: `record_ruling --deferred-to` refuses without them.
+
+**O4 — file it under `research/data_gaps.py` as a new missing-input kind ("live fills").**
+Breaks: `data_gaps.KINDS` is a closed set mapped from the creation gate's gap classes, its park store
+holds creation CELLS, and its opportunity cost is counted in parked cells; E2-4 is a scenario, not a cell.
+It would duplicate an owner (the register already carries Z02) and bend a module ruled for another
+purpose (the seventh pre-adoption check: an existing module it duplicates or distorts).
+
+**O5 — close M14-E24 citing the CL-992 build.** Already withdrawn on the record (ledger 113629): Z02's
+done-when is unmet (M1: zero measurable non-historical rows). Breaks R3. Listed so it is not re-proposed.
+
+**What step 1 leaves standing.** O3 alone survives its first half (held, not handed, still carried); every
+option fails the second half (nothing reads the store). The second half is buildable without a ruling;
+the first half needs his words.
+
+### 1.4 Prior research on record, as its note graded it (each read in full in the sources step)
+
+| Grade | Source | Finding, as `research/R-CL703-deferred-to-occasion.md` carries it |
+|---|---|---|
+| A | Chapman et al. 2001, NegEx, J Biomed Inform 34(5); and ConText (Harkema et al. 2009) | a hypothetical / future-conditional status is a distinct state, not a negation or an assertion |
+| B | Apache Airflow's `deferred` task state (the project sells nothing; hosted vendors sell managed Airflow) | a task waiting on a trigger is its own state, released when the trigger fires |
+
+**Simulation leg:** scripts/mc_cl1017_occasion_reader.py (owed at step 4: committed alone, after its
+pre-registration and before any scored run).
+
+**Agreement:** owed at step 3, after the sources are read in full.
