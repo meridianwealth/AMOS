@@ -1,0 +1,332 @@
+{
+ "row": "CL-784",
+ "cluster": "F70-DATA-GAP-OPEN-ITEMS",
+ "session": "A3",
+ "written_on": "2026-12-02",
+ "series": "data/BTCUSDT_1d_full.csv",
+ "hole": {
+  "after": "2025-10-31",
+  "before": "2025-12-01",
+  "bars_missing": 30,
+  "bar_index": 2997,
+  "of": 3180
+ },
+ "holdout_boundary": {
+  "index": 2385,
+  "date": "2024-02-27",
+  "owner": "research/holdout.boundary_for_dated"
+ },
+ "read_from": "data/trials/kc4_pool.jsonl on the live tree, read-only: REGISTERED and RESOLVED rows dated 2026-08-28 whose instrument_bar_size names BTC at 1d and not BTC-USD.CC",
+ "reading": "the hole is in the held-out quarter; a read confined to the development window (the 'dev ... over 2181 bars' and 'development window only' rows) ends before it; the one held-out read among these is a judge row that FAILED, so no PASS stands on the hole",
+ "trials": [
+  {
+   "trial_id": "BH-BTC-USD-001",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "judge FAILED; SPA p=0.0363 (pass); g2=0.4625; final no"
+  },
+  {
+   "trial_id": "ESTIMATOR-CONFIG-247-DAILY-2026-08-28",
+   "instrument_bar_size": "24/7 class, 1d (BTC-USD)",
+   "date": "2026-08-28",
+   "trial_type": "estimator config",
+   "result_summary": "24/7-class dial = 0.0 bars median (mean 0.48, worst 9, 67 unresolved of 164 transitions) on BTC-USD daily"
+  },
+  {
+   "trial_id": "S-CL-001",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "killed by its pilot: 11 completed trades against the 30 minimum over the 1705-bar window \u2014 the a-priori family turnover (0.0176, ETF-measured) over-estimated BTC turnover at N=252. Respawned as S-CL-002 (R-CL-20/22)."
+  },
+  {
+   "trial_id": "S-CL-001-PILOT",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "pilot adjustment",
+   "result_summary": "kill: 11 completed trades against a minimum of 30 \u2014 the a-priori sizing over-estimated turnover, and the actual count is the pilot's to verify"
+  },
+  {
+   "trial_id": "S-CL-002",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "killed by its pilot: 21 completed trades against the 30 minimum at N=63, the pre-registered sweep's highest-turnover member. Both remaining members (126, 189) have lower turnover, so the shortfall is structural: ts_momentum PARKS on BTC-USD (remedy route 4), shortfall recorded, budget goes elsewhere."
+  },
+  {
+   "trial_id": "S-CL-002-PILOT",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "pilot adjustment",
+   "result_summary": "kill: 21 completed trades against a minimum of 30 \u2014 the a-priori sizing over-estimated turnover, and the actual count is the pilot's to verify"
+  },
+  {
+   "trial_id": "S-CL-005",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "pilot kill: 21 completed trades against a minimum of 30 \u2014 the a-priori sizing over-estimated turnover, and the actual count is the pilot's to verify"
+  },
+  {
+   "trial_id": "S-CL-005-PILOT",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "pilot adjustment",
+   "result_summary": "kill: 21 completed trades against a minimum of 30 \u2014 the a-priori sizing over-estimated turnover, and the actual count is the pilot's to verify"
+  },
+  {
+   "trial_id": "S-CL-007",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "pilot kill: 24 completed trades against a minimum of 30 \u2014 the a-priori sizing over-estimated turnover, and the actual count is the pilot's to verify"
+  },
+  {
+   "trial_id": "S-CL-007-PILOT",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "pilot adjustment",
+   "result_summary": "kill: 24 completed trades against a minimum of 30 \u2014 the a-priori sizing over-estimated turnover, and the actual count is the pilot's to verify"
+  },
+  {
+   "trial_id": "S-CL-010",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "pilot continue: 30 trades over 889 bars spanning 3 regimes; performance recorded, threshold unruled"
+  },
+  {
+   "trial_id": "S-CL-010-PILOT",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "pilot adjustment",
+   "result_summary": "continue: 30 trades over 889 bars spanning 3 regimes; performance recorded, threshold unruled"
+  },
+  {
+   "trial_id": "S-CL-012",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "pilot continue: 31 trades over 1385 bars spanning 3 regimes; performance recorded, threshold unruled"
+  },
+  {
+   "trial_id": "S-CL-012-PILOT",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "pilot adjustment",
+   "result_summary": "continue: 31 trades over 1385 bars spanning 3 regimes; performance recorded, threshold unruled"
+  },
+  {
+   "trial_id": "S-CL-016",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "pilot kill: 9 completed trades against a minimum of 30 \u2014 the a-priori sizing over-estimated turnover, and the actual count is the pilot's to verify. Respawned at measured turnover 0.00663."
+  },
+  {
+   "trial_id": "S-CL-016-PILOT",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "pilot adjustment",
+   "result_summary": "kill: 9 completed trades against a minimum of 30 \u2014 the a-priori sizing over-estimated turnover, and the actual count is the pilot's to verify"
+  },
+  {
+   "trial_id": "S-CL-017",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "pilot REFUSED: the window rule needs 4527 bars immediately before the holdout and only 2181 exist. The remedy routes are the data gate's (pool wider, source longer, park) \u2014 the pilot does not shrink its own window to fit, which would be lowering a floor to fit available data.. The cell parks (route 4)."
+  },
+  {
+   "trial_id": "S-CL-018",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "pilot kill: 24 completed trades against a minimum of 30 \u2014 the a-priori sizing over-estimated turnover, and the actual count is the pilot's to verify. Respawned at measured turnover 0.01767."
+  },
+  {
+   "trial_id": "S-CL-018-PILOT",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "pilot adjustment",
+   "result_summary": "kill: 24 completed trades against a minimum of 30 \u2014 the a-priori sizing over-estimated turnover, and the actual count is the pilot's to verify"
+  },
+  {
+   "trial_id": "S-CL-019",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "pilot continue: 30 trades over 1698 bars spanning 3 regimes; performance recorded, threshold unruled"
+  },
+  {
+   "trial_id": "S-CL-019-PILOT",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "pilot adjustment",
+   "result_summary": "continue: 30 trades over 1698 bars spanning 3 regimes; performance recorded, threshold unruled"
+  },
+  {
+   "trial_id": "SCREEN-BTC-USD 1D (PROXY BTCUSDT)-BREAKOUT-2026-08-28-01",
+   "instrument_bar_size": "BTC-USD 1d (proxy BTCUSDT)",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "edge present in the published direction: on-signal 25.03 bps/day (n=896) vs off-signal -1.72 (n=1285), Welch t=1.75; dev window only; sign decides, no threshold is ruled"
+  },
+  {
+   "trial_id": "SCREEN-BTC-USD 1D (PROXY BTCUSDT)-CALENDAR-2026-08-28-01",
+   "instrument_bar_size": "BTC-USD 1d (proxy BTCUSDT)",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "edge present in the published direction: on-signal 13.00 bps/day (n=216) vs off-signal 8.86 (n=1965), Welch t=0.18; dev window only; sign decides, no threshold is ruled"
+  },
+  {
+   "trial_id": "SCREEN-BTC-USD 1D (PROXY BTCUSDT)-MA_CROSS-2026-08-28-01",
+   "instrument_bar_size": "BTC-USD 1d (proxy BTCUSDT)",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "edge present in the hypothesised direction: above-SMA mean 20.28 bps/day (n=1149) vs below -2.99 (n=1032), Welch t=1.51; dev window only"
+  },
+  {
+   "trial_id": "SCREEN-BTC-USD 1D (PROXY BTCUSDT)-STRETCH-2026-08-28-01",
+   "instrument_bar_size": "BTC-USD 1d (proxy BTCUSDT)",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "edge absent in the published direction: on-signal -8.95 bps/day (n=580) vs off-signal 15.87 (n=1601), Welch t=-1.23; dev window only; sign decides, no threshold is ruled"
+  },
+  {
+   "trial_id": "SCREEN-BTC-USD 1D (PROXY BTCUSDT)-TREND-2026-08-28-01",
+   "instrument_bar_size": "BTC-USD 1d (proxy BTCUSDT)",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "edge present in the published direction: on-signal mean 16.61 bps/day (n=1404), off-signal -4.00 bps/day (n=777), Welch t=1.24; development window only, 2181 bars; no significance threshold is ruled, the sign decides progression"
+  },
+  {
+   "trial_id": "SCREEN-ISUS/BTC-USD 1D (PROXIES SPY, BTCUSDT)-RATIO-2026-08-28-01",
+   "instrument_bar_size": "ISUS/BTC-USD 1d (proxies SPY, BTCUSDT)",
+   "date": "2026-08-28",
+   "trial_type": "episode",
+   "result_summary": "edge absent: chosen leg 11.08 bps/day vs unchosen 13.56 over 1320 held dev bars; measured turnover 0.00227 trips/bar (measured inside this trial); long-only rotation, NOT evidence about published carry (the entry's own caveat)"
+  },
+  {
+   "trial_id": "SWEEP-BREAKOUT-BTC-USD-M10-N100-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 5.59 bps/bar, dev Sharpe 0.0327 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-BREAKOUT-BTC-USD-M10-N40-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 7.51 bps/bar, dev Sharpe 0.0381 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-BREAKOUT-BTC-USD-M10-N55-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 5.79 bps/bar, dev Sharpe 0.0311 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-BREAKOUT-BTC-USD-M20-N100-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 8.62 bps/bar, dev Sharpe 0.0458 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-BREAKOUT-BTC-USD-M20-N20-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 10.68 bps/bar, dev Sharpe 0.0429 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-BREAKOUT-BTC-USD-M20-N40-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 12.45 bps/bar, dev Sharpe 0.0556 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-BREAKOUT-BTC-USD-M20-N55-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 10.10 bps/bar, dev Sharpe 0.0488 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-BREAKOUT-BTC-USD-M40-N100-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 9.06 bps/bar, dev Sharpe 0.0415 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-BREAKOUT-BTC-USD-M40-N40-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 10.85 bps/bar, dev Sharpe 0.0431 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-BREAKOUT-BTC-USD-M40-N55-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 9.09 bps/bar, dev Sharpe 0.0382 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-MA_CROSS-BTC-USD-N100-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 11.84 bps/bar, dev Sharpe 0.0475 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-MA_CROSS-BTC-USD-N150-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 12.28 bps/bar, dev Sharpe 0.0499 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-MA_CROSS-BTC-USD-N200-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 9.40 bps/bar, dev Sharpe 0.0382 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-MA_CROSS-BTC-USD-N250-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 8.25 bps/bar, dev Sharpe 0.0325 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-MA_CROSS-BTC-USD-N50-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean 9.80 bps/bar, dev Sharpe 0.0399 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-SEASONALITY-BTC-USD-D1-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean -4.30 bps/bar, dev Sharpe -0.0708 over 2181 bars"
+  },
+  {
+   "trial_id": "SWEEP-SEASONALITY-BTC-USD-D5-2026-08-28",
+   "instrument_bar_size": "BTC-USD 1d",
+   "date": "2026-08-28",
+   "trial_type": "sweep variant",
+   "result_summary": "dev mean -1.44 bps/bar, dev Sharpe -0.0111 over 2181 bars"
+  }
+ ],
+ "count": 44
+}

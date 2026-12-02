@@ -283,13 +283,27 @@ def test_a_measured_declaration_records_that_it_is_not_independent():
     assert isus.declaration_is_independent is True
 
 
-def test_a_whole_run_of_missing_bars_is_reported_not_smoothed():
-    """`BTCUSDT_1d_full.csv` has one 31-day hole. It is a whole multiple, so
-    the interval is right and the hole is real — and whether a 31-day hole is
-    acceptable is the caller's judgement, which is why it is reported."""
-    prov, verification = load_and_verify(_FULL)
+def test_a_whole_run_of_missing_bars_is_reported_not_smoothed(tmp_path):
+    """~~`BTCUSDT_1d_full.csv` has one 31-day hole.~~ *(F70 / CL-784,
+    2026-12-02: the archive's 2025-11 was restored from its own vendor, so the
+    real file is now whole; the hole is re-made here by dropping that month
+    from a copy, which keeps what this test pins.)* A 31-day step is a whole
+    multiple, so the interval is right and the hole is real — and whether a
+    31-day hole is acceptable is the caller's judgement, which is why it is
+    reported."""
+    lines = _FULL.read_text(encoding="utf-8").splitlines()
+    nov = (1761955200, 1764460800)          # 2025-11-01 .. 2025-11-30, open-stamped UTC
+    holed = tmp_path / "BTCUSDT_1d_full.csv"
+    holed.write_text("\n".join([lines[0]] + [ln for ln in lines[1:]
+                                             if not nov[0] <= int(ln.split(",")[0]) <= nov[1]]) + "\n",
+                     encoding="utf-8")
+    (tmp_path / (holed.name + ".provenance.json")).write_text(
+        (_FULL.parent / (_FULL.name + ".provenance.json")).read_text(encoding="utf-8"),
+        encoding="utf-8")
+    prov, verification = load_and_verify(holed)
     assert prov.resolution == "1d"
     assert 31 in verification.multiples_seen
+    assert load_and_verify(_FULL)[1].multiples_seen == (1,)      # the real archive, whole
 
 
 # ═════════════════════════════ R-TB-2: the N-timeframe structure

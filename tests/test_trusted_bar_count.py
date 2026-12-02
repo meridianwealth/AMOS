@@ -43,7 +43,7 @@ DATA = REPO / "data"
 #: its own ground, including where the ground is weak.
 SERIES = [
     (DATA / "btc_1m_march.csv", 186, 186),
-    (DATA / "BTCUSDT_1d_full.csv", 3180, 3180),
+    (DATA / "BTCUSDT_1d_full.csv", 3210, 3210),   # ~~3180~~: 2025-11 restored, F70 / CL-784, 2026-12-02
     (DATA / "backtests/s023/sp500_breadth_daily.csv", 2911, 2911),
     (DATA / "backtests/s023/isus_daily.csv", 2928, 2927),
     (DATA / "markets/real/BTCUSDT_BINANCE_1d.jsonl", 1238, 1237),
@@ -187,10 +187,11 @@ def test_a_complete_series_reports_nothing_excluded_rather_than_staying_silent()
     assert exclusion.any_excluded
 
     provenance = load_provenance(DATA / "BTCUSDT_1d_full.csv")
-    kept, complete = trusted_prefix(list(range(3180)), provenance)
-    assert len(kept) == 3180
+    # F70 / CL-784, 2026-12-02: ~~3180~~ -> 3210, 2025-11 restored from the archive's own vendor.
+    kept, complete = trusted_prefix(list(range(3210)), provenance)
+    assert len(kept) == 3210
     assert not complete.any_excluded
-    assert "all 3180 bars are declared complete" in complete.summary()
+    assert "all 3210 bars are declared complete" in complete.summary()
 
 
 # ═══════════════════════════ the replay path honours it too

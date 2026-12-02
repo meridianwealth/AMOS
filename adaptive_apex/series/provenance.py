@@ -706,3 +706,78 @@ def load_and_verify(data_path,
     prov = load_provenance(data_path)
     ts = list(timestamps) if timestamps is not None else read_timestamps(data_path)
     return prov, verify_spacing(ts, prov, data_path=data_path)
+
+
+# ──────────────────────────────────── a continuous (24/7) calendar: no hole passes
+
+class SeriesHoled(ValueError):
+    """A series on a CONTINUOUS calendar has a run of missing bars (F70 / CL-784).
+
+    `runs` carries every run, so a caller (or a record) can name them."""
+
+    def __init__(self, message: str, runs: Tuple["MissingRun", ...]):
+        super().__init__(message)
+        self.runs = runs
+
+
+@dataclass(frozen=True)
+class MissingRun:
+    """One run of missing bars: the last bar before it, the first after, how many are absent."""
+
+    after: str
+    before: str
+    bars_missing: int
+
+
+def iso_utc(seconds: float) -> str:
+    from datetime import datetime, timezone
+    return datetime.fromtimestamp(float(seconds), tz=timezone.utc).isoformat()
+
+
+def missing_runs(timestamps: Sequence[float],
+                 provenance: SeriesProvenance) -> Tuple[MissingRun, ...]:
+    """Every step of k > 1 declared intervals, as a run of k - 1 missing bars.
+
+    On a session calendar a weekend is such a step and is not a defect, so this
+    only DESCRIBES; `require_continuous` is the refusal, for a caller that
+    declares a continuous calendar."""
+    unit = provenance.seconds_per_timestamp_unit
+    declared = float(provenance.bar_interval_seconds)
+    secs = [float(t) * unit for t in timestamps]
+    out = []
+    for a, b in zip(secs, secs[1:]):
+        k = round((b - a) / declared)
+        if k > 1:
+            out.append(MissingRun(after=iso_utc(a), before=iso_utc(b), bars_missing=k - 1))
+    return tuple(out)
+
+
+def require_continuous(data_path,
+                       timestamps: Optional[Iterable[float]] = None,
+                       *, alternate: str = ""
+                       ) -> tuple[SeriesProvenance, SpacingVerification]:
+    """`load_and_verify` for a series on a CONTINUOUS (24/7) calendar: any run of
+    missing bars is REFUSED, each run named (F70 / CL-784).
+
+    R-TB-1's check permits whole-multiple gaps because a session calendar has
+    them, and leaves *"whether a 31-day hole is acceptable"* to the caller. A
+    crypto daily series has no closed day, so for it every multiple above one
+    is bars that exist at the venue and are absent from the file. The caller
+    declares the calendar by calling this; nothing infers it. `alternate` names
+    a whole series the caller may use instead; it is NAMED, never spliced in
+    (two feeds are two quantities)."""
+    ts = list(timestamps) if timestamps is not None else read_timestamps(data_path)
+    prov, ver = load_and_verify(data_path, ts)
+    runs = missing_runs(ts, prov)
+    if runs:
+        named = "; ".join(f"{r.after} .. {r.before}: {r.bars_missing} bar(s) missing"
+                          for r in runs)
+        raise SeriesHoled(
+            f"{prov.series_id} ({data_path}): a continuous-calendar series with "
+            f"{len(runs)} run(s) of missing bars, REFUSED: {named}. A hole is not "
+            "smoothed, filled or skipped over: a return across it is a multi-bar "
+            "move read as one bar."
+            + (f" A whole series is {alternate}; it is another feed, used whole "
+               "or not at all, never spliced into this one." if alternate else ""),
+            runs)
+    return prov, ver

@@ -131,7 +131,9 @@ def test_a_ts_file_still_loads_unchanged():
     to the existing path, not to the new one.
     """
     events = list(CSVReplayAdapter("data/BTCUSDT_1d_full.csv").iter_market_events())
-    assert len(events) == 3180
+    # F70 / CL-784, 2026-12-02: ~~3180~~ -> 3210, the 30 bars of 2025-11 restored
+    # from the archive's own vendor (research/R-F70-CL784-CL816-data-gap-rows.md).
+    assert len(events) == 3210
     assert events[0].ts == 1502928000.0
 
 

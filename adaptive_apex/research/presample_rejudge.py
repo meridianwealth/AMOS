@@ -102,7 +102,19 @@ def targets_from_rows(sufficiency_failures: Iterable[Mapping], allrows: Sequence
     seams = seams or {}
     out = []
     for f in sufficiency_failures:
-        if f["interval"] != "1d" or (tier1_only and not f["near_miss"]):
+        if tier1_only and not f["near_miss"]:
+            continue
+        if f["interval"] != "1d":
+            # F70 / CL-816 (i): an intraday tier-1 cell is LISTED, never run, and
+            # never handed the instrument's DAILY block. Before, a bare `continue`
+            # dropped it without a word.
+            out.append({"strategy_id": f["strategy_id"], "instrument": f["instrument"],
+                        "family": f["family"], "near_miss": f["near_miss"],
+                        "calendar_multiple": f["calendar_multiple"],
+                        "block": None, "seam": None, "prior_rows": [],
+                        "skip": (f"no intraday pre-sample block at {f['interval']}: "
+                                 "CL-816 (i), NOT BUILT (US 1m from 2004 would serve it; "
+                                 "FX 1m is another feed and never can)")})
             continue
         blk = blocks.get(f["instrument"])
         seam = seams.get(f["instrument"])

@@ -101,8 +101,25 @@ MIN_TRADES_BASIS = (
     "not ex ante")
 
 
-def _load_btc():
-    rows = list(csv.DictReader(open(REPO / "data" / "BTCUSDT_1d_full.csv")))
+#: F70 / CL-784: the archive, and the whole series NAMED (never spliced) when it is refused.
+BTC_ARCHIVE = REPO / "data" / "BTCUSDT_1d_full.csv"
+BTC_WHOLE = "data/cache/BTC-USD_CC_daily.csv (EODHD BTC-USD.CC, another feed)"
+
+
+def _load_btc(path=None):
+    """The BTC archive, through the continuous-calendar check (F70 / CL-784).
+
+    Six loop scripts load BTC through this one function. Until 2026-12-02 the
+    archive had no bar for 2025-11, and they read it as whole: a 31-day move
+    became one bar (the 44 trials it fed are named in
+    `artifacts/cl784_btc_archive_hole/fed_trials.json`). The month is restored
+    from the archive's own vendor; `require_continuous` refuses the next hole
+    and names each run. A return across a hole is never computed."""
+    from adaptive_apex.series import provenance as _pv
+    path = BTC_ARCHIVE if path is None else path
+    _pv.require_continuous(path, alternate=BTC_WHOLE)
+    with open(path, newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
     series = []
     for r in rows:
         day = datetime.fromtimestamp(int(r["ts"]), tz=timezone.utc).date()
@@ -156,9 +173,10 @@ INSTRUMENTS = (
                 "conservative option")),
         "provenance": (
             "Binance BTCUSDT daily klines 2017-2026, consolidated with "
-            "schema-v2 provenance sidecar (open-stamped UTC bars, one "
-            "documented 31-day hole reported by the interval rule, not "
-            "smoothed); research proxy for Kraken BTC-USD; single asset, "
+            "schema-v2 provenance sidecar (open-stamped UTC bars; the "
+            "2025-11 hole restored from the same vendor 2026-12-02, F70 / "
+            "CL-784, and a hole is refused at load); research proxy for "
+            "Kraken BTC-USD; single asset, "
             "survivorship-free; declared, not inferred"),
     },
 )

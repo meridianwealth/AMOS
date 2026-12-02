@@ -195,3 +195,93 @@ majority: 141 of 141 have a free venue source, kept as their own series. The gat
 Step 3 on the residue: 18 series, 0.1011, over the pre-registered 0.10. So the purchase question is
 costed rather than closed. The B source's case for a paid consolidated rate does not bear on the
 residue, which is FX crosses and three US names, not BTC.
+
+## 6. The drill for the build (CL-784, and CL-816 (i))
+
+**Route (R4).** CL-784's defect claim, file and quote: `scripts/loop_first_pass.py` `_load_btc` read
+`rows = list(csv.DictReader(open(REPO / "data" / "BTCUSDT_1d_full.csv")))`. Answered at step 2, the
+failing thing's own docstring: the archive's sidecar says *"whether a 31-day hole is acceptable for
+a given use is the caller's judgement"*, and the caller made no judgement. Step 5, the store
+(`kc4_pool.jsonl`), named the 44 runs. CL-816 (i), file and quote:
+`presample_rejudge.targets_from_rows`,
+`if f["interval"] != "1d" or (tier1_only and not f["near_miss"]): continue`. Answered at step 4,
+who consumes: the ruled tier-1 re-judgement, which has 0 intraday cells today.
+
+**Differential.** CL-784: (a) a defective archive that a Binance refetch cures; (b) readers with no
+continuity check on a 24/7 calendar; (c) readers pointed at a superseded source. All three are
+true. (b) is the gap because it is the one that RECURS: a refetched archive still has no reader
+that would refuse its next hole. (a) is a data act on a frozen file no runner has read since
+2026-08-28. (c) would change the identity of 44 recorded trials (`proxy BTCUSDT`). CL-816 (i):
+(a) a missing fetch; (b) no consumer for the fetch. The store separates them: 0 tier-1 intraday
+cells, so (b). Under (b), the defect that remains is the silent drop.
+
+**Gap (R3).** Missing: a refusal of a holed continuous-calendar series at the loader, naming each
+run; a record of the runs the hole fed; and a target list that names an intraday tier-1 cell. In
+their absence: six scripts computed a 31-day move as one daily return; nothing said which 44
+trials did; and an intraday near-miss would vanish from the re-judgement list. **What the mechanism
+does that the check does not require:** `missing_runs` and `require_continuous` live in
+`series/provenance.py`, for any 24/7 series, not only BTC. The refusal NAMES a whole alternate
+series and refuses to splice it. An intraday target is never handed the instrument's DAILY block,
+which a naive un-dropping would have done.
+
+**Classification.** No money, venue order, universe or compliance change. No §51/§46.3 amendment. No
+append-only rewrite, no external send. No new number in a decision path: the refusal is exact (any
+multiple above one), not a threshold. CL-816 (ii)'s spend is NOT built; it is R-CL816-1, Hussain's.
+
+**Pre-mortem.** If this fails in a month: (1) a script is re-run on the archive and refuses. That is
+the intent; the message names the whole series. (2) A caller puts a session-calendar series through
+`require_continuous` and refuses every weekend. It is opt-in and the docstring says so; pinned by
+`test_the_check_stays_opt_in_a_session_calendar_still_loads`. (3) A runner prints the intraday
+listing as a failure. `run_presample_rejudge` prints a skip as SKIPPED with its reason (:172).
+
+**Reconciliation.** Code: the check existed (`load_and_verify`) and was unwired, which is an
+unbuilt intent. Vault: D9 `HC-DQ-BTC-NOV2025` OPEN; CL-816's ruling cell holds only (ii). Research:
+venues stay apart (Makarov & Schoar), so the cache is named and never spliced. Two abstract-only
+sources argue that a gap can be modelled, not refused; NOT USED. The estate's rule against a return
+across a hole is the same rule F70 applied to splits.
+
+**Own measurement:** measured on the live tree, read-only, 2026-12-02. The stores were
+`data/BTCUSDT_1d_full.csv`, `data/cache/BTC-USD_CC_daily.csv`, `data/trials/kc4_pool.jsonl`, the
+`presample_rejudge` rows and `data/loop_state/bg_parked.jsonl`; the figures are in section 0. The
+record of the 44 fed trials is `artifacts/cl784_btc_archive_hole/fed_trials.json`.
+
+**Simulation leg (planted run):** tests/test_cl784_cl816_data_gap_rows.py. No figure, threshold or
+policy moves in this build, so no Monte Carlo. The plants ran RED on HEAD 55acf8da (6 failed,
+2 passed: the two passing are the healthy twins that HEAD already satisfied). After the fix,
+8 of 8 pass.
+
+## 7. The repair D9 asks for, done from the archive's own vendor
+
+D9's done-when reads *"November 2025 carries 30 bars from the vendor, the integrity gate passes on
+the repaired series, and the runs that used the holed series are NAMED"*. Section 6's differential
+put the refetch second. It is still done, because it is the row's own done-when and it is a FILL
+from the same feed, not a splice:
+
+* One public GET, 2026-12-02: `api.binance.com/api/v3/klines`, BTCUSDT, 1d, from 2025-10-31, 32
+  bars. The two bars either side of the hole, 2025-10-31 and 2025-12-01, matched the archive's rows
+  **byte for byte** in open, high, low, close and volume. So it is the same feed.
+* The 30 new closes sit within **0.21%** (median 0.04%) of `data/cache/BTC-USD_CC_daily.csv`,
+  against `fetch_crypto_universe.BTC_TOLERANCE` 0.02.
+* `data/BTCUSDT_1d_full.csv` grows from 3,180 to **3,210 bars**, every spacing 86400s, CRLF kept. The
+  sidecar carries a dated note and `trusted_bars` 3210. The holed bytes' sha256
+  `90ff1a6361cf2d3b578f2e8fab602043da3180f5f333eb6a7046a8c3499a016a` is in the note and in
+  `fed_trials.json`, so the 44 trials stay tied to the bytes they read.
+* Three tests pinned the hole, and each was edited by function identity, the old figure struck:
+  `test_csv_replay_adapter.py` (3180 to 3210),
+  `test_trusted_bar_count.py` (SERIES and the declared-complete test, 3180 to 3210), and
+  `test_series_provenance_and_alignment.py`
+  `test_a_whole_run_of_missing_bars_is_reported_not_smoothed`, which now re-makes the hole in a
+  copy, so what it pins is kept, and also asserts that the real file reads `(1,)`.
+  Collected before and after: **69 and 69**.
+
+**The planted run, restated.** `tests/test_cl784_cl816_data_gap_rows.py` has 9 tests. The
+real-archive test now plants the archive as it stood before the repair, and a new ninth test
+pins the repaired archive, 3,210 bars with 30 in 2025-11. With the three pinned files: 78
+collected, 78 passed.
+
+**Agreement:** the three legs agree for CL-784. The code leg: the check existed and was unwired.
+The measured leg: one 30-bar run in the held-out quarter, 44 trials fed, no PASS on it. The
+source leg: venues stay apart, so the fill is from the SAME vendor and never from the cache. They
+disagree only on whether a hole should be refused or modelled. The abstract-only sources say a
+model can carry a gap; the build refuses, because no model of a missing month is registered and a
+fill from the same feed exists.
