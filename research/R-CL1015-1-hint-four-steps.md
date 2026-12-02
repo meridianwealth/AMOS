@@ -322,3 +322,7 @@ after it, the sources define a culprit inside one green range, and the store (te
 days. They DISAGREE on the remedy. The sources (S4) support a record check; the gate shows that our record is too
 sparse for it to match a probe-based search (D2 FAILS). Resolved toward the measurement: the record check is adopted
 only as the cheap improvement, and the probe-based remedy stays a ruling.
+
+*(Appended 2026-12-02, same session, wording only:)* the gate these results score is scripts/mc_rcl1015_1_record_check.py,
+committed alone at bdbcf511 after the pre-registration 22832726. The earlier gate step 4a names is the source of the
+worlds, not the gate under test.
