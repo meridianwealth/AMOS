@@ -1,0 +1,136 @@
+{
+  "by_interval": {
+    "15m": {
+      "bars_per_year": 35040,
+      "cells": 13,
+      "holdout_n_median": 9665,
+      "own_mintrl_finite": 1,
+      "own_mintrl_median_finite": 49819.5,
+      "own_mintrl_rows": 1,
+      "passed_cells": 0,
+      "target_0.5": {
+        "holdout_already_long_enough": 0,
+        "mintrl_median_bars": 379799.3,
+        "mintrl_median_years": 10.84,
+        "mintrl_normal_bars": 379211.3,
+        "series_could_host_it": 0,
+        "series_could_host_it_and_keep_75pct_dev": 0
+      },
+      "target_1.0": {
+        "holdout_already_long_enough": 0,
+        "mintrl_median_bars": 95123.0,
+        "mintrl_median_years": 2.71,
+        "mintrl_normal_bars": 94804.6,
+        "series_could_host_it": 1,
+        "series_could_host_it_and_keep_75pct_dev": 0
+      },
+      "total_n_median": 38657
+    },
+    "1d": {
+      "bars_per_year": 252.0,
+      "cells": 1074,
+      "holdout_n_median": 1985.0,
+      "own_mintrl_finite": 592,
+      "own_mintrl_median_finite": 9909.9,
+      "own_mintrl_rows": 592,
+      "passed_cells": 0,
+      "target_0.5": {
+        "holdout_already_long_enough": 7,
+        "mintrl_median_bars": 2766.9,
+        "mintrl_median_years": 10.98,
+        "mintrl_normal_bars": 2729.5,
+        "series_could_host_it": 983,
+        "series_could_host_it_and_keep_75pct_dev": 7
+      },
+      "target_1.0": {
+        "holdout_already_long_enough": 957,
+        "mintrl_median_bars": 710.9,
+        "mintrl_median_years": 2.82,
+        "mintrl_normal_bars": 684.1,
+        "series_could_host_it": 1074,
+        "series_could_host_it_and_keep_75pct_dev": 957
+      },
+      "total_n_median": 7940.0
+    },
+    "1h": {
+      "bars_per_year": 8760.0,
+      "cells": 44,
+      "holdout_n_median": 2866.5,
+      "own_mintrl_finite": 24,
+      "own_mintrl_median_finite": 11463.2,
+      "own_mintrl_rows": 24,
+      "passed_cells": 0,
+      "target_0.5": {
+        "holdout_already_long_enough": 0,
+        "mintrl_median_bars": 94899.4,
+        "mintrl_median_years": 10.83,
+        "mintrl_normal_bars": 94804.6,
+        "series_could_host_it": 0,
+        "series_could_host_it_and_keep_75pct_dev": 0
+      },
+      "target_1.0": {
+        "holdout_already_long_enough": 0,
+        "mintrl_median_bars": 23766.8,
+        "mintrl_median_years": 2.71,
+        "mintrl_normal_bars": 23702.9,
+        "series_could_host_it": 0,
+        "series_could_host_it_and_keep_75pct_dev": 0
+      },
+      "total_n_median": 11465.0
+    },
+    "4h": {
+      "bars_per_year": 2190,
+      "cells": 141,
+      "holdout_n_median": 694,
+      "own_mintrl_finite": 84,
+      "own_mintrl_median_finite": 4421.9,
+      "own_mintrl_rows": 84,
+      "passed_cells": 0,
+      "target_0.5": {
+        "holdout_already_long_enough": 0,
+        "mintrl_median_bars": 23761.4,
+        "mintrl_median_years": 10.85,
+        "mintrl_normal_bars": 23702.9,
+        "series_could_host_it": 0,
+        "series_could_host_it_and_keep_75pct_dev": 0
+      },
+      "target_1.0": {
+        "holdout_already_long_enough": 0,
+        "mintrl_median_bars": 5960.0,
+        "mintrl_median_years": 2.72,
+        "mintrl_normal_bars": 5927.5,
+        "series_could_host_it": 20,
+        "series_could_host_it_and_keep_75pct_dev": 0
+      },
+      "total_n_median": 2774
+    },
+    "8h": {
+      "bars_per_year": 1095,
+      "cells": 137,
+      "holdout_n_median": 1121,
+      "own_mintrl_finite": 42,
+      "own_mintrl_median_finite": 10614.8,
+      "own_mintrl_rows": 42,
+      "passed_cells": 0,
+      "target_0.5": {
+        "holdout_already_long_enough": 0,
+        "mintrl_median_bars": 11852.6,
+        "mintrl_median_years": 10.82,
+        "mintrl_normal_bars": 11852.6,
+        "series_could_host_it": 0,
+        "series_could_host_it_and_keep_75pct_dev": 0
+      },
+      "target_1.0": {
+        "holdout_already_long_enough": 0,
+        "mintrl_median_bars": 2964.9,
+        "mintrl_median_years": 2.71,
+        "mintrl_normal_bars": 2964.9,
+        "series_could_host_it": 88,
+        "series_could_host_it_and_keep_75pct_dev": 0
+      },
+      "total_n_median": 4481
+    }
+  },
+  "cells_with_performance": 1409,
+  "rows_read": 7086
+}
