@@ -3393,6 +3393,9 @@ CL_DISPOSITION: dict = {
     # F160 (session A5, 2026-12-02, ledger addendum 1552; vault 822173e2): CL-1035 a release may PARK a cluster on
     # what it waits for; the dispatcher hands it again only when the record moves. Build 96f4f700
     "1035": FOLDED_DONE,
+    # F160 (session A5, 2026-12-02, ledger addendum 1553; vault 5af38064): CL-1025 a ruling hold is written and
+    # printed as the four steps, then a PROVISIONAL build; the old words are read, never written. Build 4f07718c
+    "1025": FOLDED_DONE,
 }
 
 
