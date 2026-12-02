@@ -154,3 +154,32 @@ What the development runs show:
 - **The live occasion is a weak detector of a level change.** At R-EST-3's economic separation floor (1.5) it fires on 16-20% of worlds with a 500-bar step. It reaches about 90% only at a 3x step held 750 bars.
 - Past the labeller's depth (1,008 bars) the threshold has re-learned the level, so no occasion is the design.
 - This is a property of the statistic A0, kept by R-CL203-1. It is not this gate's to change. It is recorded as the finding, and the gate must state it rather than demand a power the statistic does not have.
+
+## 10. Step 1, for the option step 3 adds: O5 broken alone on the stores
+
+**O5, the refined option (F59's gate alone; F65's gate untouched).**
+- (a) **Registration pin.** The gate declares the versions it was registered on and reads RED `STALE REGISTRATION`, naming the field, when the live code differs:
+  - `LABELLER_VERSION`, `THRESHOLD_DEPTH_BARS`, `EVIDENCE_DEPTH`;
+  - `MEDIAN_FLOOR`, `COVERAGE_ALPHA`, the live `vol_quantile`;
+  - the probe's status vocabulary.
+- (b) **Size, upper side only, as a gate.** The corrected rate on the healthy Markov twin must stay at or below 0.10. The 0.01 floor is RECORDED, not gated: Basel's type-2 reading in section 9.
+- (c) **Not-dead, as power at a named alternative.** A volatility-level step held over the last L bars. Gated at one strong alternative fixed in step 4. Power at the estate's measured range, R-EST-3's 1.5 and the slow drifts, is RECORDED.
+- (d) **A `dead-statistic` plant** (the occasion never significant) that must turn (c) RED.
+- (e) The `uncorrected` plant reads correction load-bearing as raw far above the band and corrected inside it, at bounds fixed in step 4.
+- (f) The `hindsight` plant's world is chosen by a rule pre-registered in step 4 so that its precondition (a RAISE) holds.
+- (g) The committed record is rewritten by a FILTERED-2 run, and the accepted-reds entry is removed when the gate is GREEN.
+- `world()` keeps its signature and defaults, so F65's `closes("MARKOV")` and its restated `SIZE_BAND` are unmoved.
+
+**Breaks, measured.**
+
+| Part | Break | Measured on |
+|---|---|---|
+| (a) | A behaviour change that moves no pinned constant passes unseen | `git log` of `regime_proposals.py` and `regime_estimator.py`, all 8 commits since F59. **2 behaviour changes, both caught by the pin**: 48fe2413 (F60 adds `LABELLER_VERSION = "FILTERED-2"` and `THRESHOLD_DEPTH_BARS = 1008`) and 7c543daa (F87 adds `STALE_EVIDENCE` and `EVIDENCE_DEPTH`). **0 of the 6 others trip it** (ac05e54f, 03d84815, 36fc351c, 7078e727, 84c4265d, afb6ac14). A body-only change to `coverage_test` would be missed: 0 in history, a stated LIMIT |
+| (a) | The pin fires only when the gate is run | `release_gates.select`: *"any changed .py a gate's closure holds selects it"*, so a change to either module selects this gate at its own close, which is the act the pin must stop. Nothing runs it nightly (section 3) |
+| (b) | Without a floor, a test that never fires passes size | covered by (c) and (d), which need the statistic to fire on a strong alternative |
+| (c) | The strong alternative is unlike anything the estate sees | **measured on the live cache** (`load_series`, fetched_on 2026-12-02, read-only), the 10 regime instruments: the volatility ratio of the last L bars to the L before is 0.73-1.01 at L 500 and 0.75-1.45 at L 750. At these sizes the occasion fires on 0-20% of worlds (section 9 development). So a GREEN at 3x proves the statistic is alive, NOT that it is useful on the estate. That is stated, and the usefulness figure is RECORDED and handed to O-1 |
+| (c) | A threshold set after seeing 88-89% development power is fitted to the data | development seeds stay apart. The threshold and the alternative are fixed in the step-4 pre-registration and judged on fresh deciding seeds. Disclosed: the development figure was seen first |
+| (e) | Lowering the raw bar from 0.50 is changing the check until it passes | the §46.3 route this row's ruling owns. Disclosed: FILTERED-2's raw 42.5-47% was seen first, and the bar is stated against the band (a multiple of its 0.10 top), not against the reading |
+| (f) | Choosing the drift by sweeping until RED is an uncounted trial | section 1's sweep (9 drifts x 6 seeds) is counted as development. The rule is fixed in step 4 and checked on the deciding seeds |
+
+**What this adds to O-1.** On real level changes the occasion is nearly blind, and past 1,008 bars the threshold has re-learned the level. The regime class's zero raises since 2026-10-09 are what a low-power statistic on a self-recalibrating labeller produces. They are not evidence that nothing changed. The question stays the Rule A owner's, and it now carries this figure.
