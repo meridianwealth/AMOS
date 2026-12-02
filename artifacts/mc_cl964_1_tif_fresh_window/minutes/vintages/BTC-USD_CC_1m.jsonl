@@ -1,0 +1,1 @@
+{"file": "BTC-USD_CC_1m.csv", "fetched_on": "2026-12-02", "observed_at": null, "vendor": "binance-public-klines-1m", "field": null, "algo": "sha256", "digest": "fe113163d7f24cb3", "bars": 43200, "first": "2026-11-01", "last": "2026-12-01", "basis": "csv-text", "blocks": {"2026": "fe113163"}, "previous_digest": null, "change": null, "last_stamp": "2026-12-01 00:00"}

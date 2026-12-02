@@ -1,0 +1,17 @@
+{
+ "symbol": "BTC-USD.CC",
+ "vendor": "binance-public-klines-1m",
+ "interval": "1m",
+ "keyed_by": "the minute's CLOSE instant, UTC (start + 1 minute)",
+ "fetched_on": "2026-12-02",
+ "bars": 43200,
+ "first": "2026-11-01 00:01",
+ "last": "2026-12-01 00:00",
+ "version": "minute-bars-1",
+ "note": "prices FILLS inside a bar of the series being judged (CL-517); never spliced into that series",
+ "content_algo": "sha256",
+ "content_digest": "fe113163d7f24cb3",
+ "content_blocks": {
+  "2026": "fe113163"
+ }
+}

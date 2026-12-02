@@ -219,3 +219,60 @@ Each refinement answers a break from step 1 or step 2, and each figure has its b
 **Simulation leg:** scripts/mc_cl964_1_tif_fresh_window.py
 
 **Agreement:** (as of this pre-registration) our one scored week and the step-2 sources agree on the SIGN: a resting order saves the fee spread and loses something to adverse selection. They disagree on the SIZE at a 40 bps gap. The sources measure about 1 bp, and our week measures a net saving of 33 to 46 bps at T = 5 and 15 on 5 day-blocks. This gate exists to test that size on 30 unseen days.
+
+## 5. Step 4: results of the fresh-window gate (R-CL964-1), against pre-registration 1c5aeb93
+
+*Added 2026-12-02 by session A8. The gate was committed alone at 9d4867e2, after the pre-registration 1c5aeb93. The window was fetched once after the gate commit (`--fetch 2026-12-02`): 43,200 minutes, `2026-11-01 00:01` to `2026-12-01 00:00`, sha256 `c015ef9f0c22d73cb0766a79361e66861408398cc433125f0ed6772114977996`, at `artifacts/mc_cl964_1_tif_fresh_window/minutes/BTC-USD_CC_1m.csv` and committed with these results. The gate was then run ONCE as committed, on seeds 803, 1065, 80302 and 96412. Record: `artifacts/mc_cl964_1_tif_fresh_window/run1_seeds_803_1065_80302_96412.json`, exit 0. There was no development run, so no scoring went unrecorded.*
+
+**Simulation leg:** scripts/mc_cl964_1_tif_fresh_window.py
+
+### The verdict, as pre-registered: leg 1 FAILS for every T (FAIL, not VOID)
+
+- **All plants pass on every seed.** G1 to G4 as in M. G5: 2,871 decisions under each rule against the floor of 1,000. G6: the bytes scored are the bytes fetched, and the span is exact.
+- **No T HOLDS on F under both rules on every seed**, so the verdict is FAIL for T = 1, 5 and 15.
+
+### Why it fails: C1 everywhere, C4 nowhere in the reversal world
+
+The cells are at rung (80,40), q = 0.5, interval level 1 − 0.05/6. Each figure is candidate minus IOC, in bps after fees, as point [lo, hi]. Seed 803 is shown; the other three seeds agree to within about 1 bp on C1.
+
+| T | Reversal C1 | Reversal C4, net 1% tail | Momentum C1 | Momentum C4, net 1% tail | Rested legs |
+|---|---|---|---|---|---|
+| 1 | −14.2 [−15.6, −12.7] | +16.3 [−41.9, 31.6]: not shown within the saving | −14.0 [−15.8, −12.1] | +9.4 [−26.3, 36.7]: not shown | 21% |
+| 5 | −34.0 [−36.0, −32.3] | +14.5 [−57.3, 47.3]: not shown | −33.4 [−35.4, −31.4] | +26.5 [−30.2, 54.5]: within | 47 to 48% |
+| 15 | −42.4 [−44.4, −40.4] | +34.3 [−42.9, 46.6]: not shown | −43.3 [−45.8, −40.7] | +18.0 [−18.0, 56.8]: within | 60 to 61% |
+
+- **C1 (the mean cost) BEATS IOC in every deciding cell, on every seed.** The interval is tight on 30 day-blocks, and the saving reproduces R1's within about 3 bps: −34 against R1's −36.9 at T = 5 reversal.
+- **C4 (the tail) is what fails.** The pre-registered test is that the interval's LOWER bound must lie above −S, where S is the cell's mean saving. In the reversal world the lower bound is −42 to −76 bps against an S of 33 to 43 bps, on every seed.
+- **The point estimate of the tail is BETTER for the candidate in every cell**, from +6 to +37 bps. The criterion fails on the width of a 1st-percentile interval, not on a measured worse tail.
+- In the momentum world T = 15 HOLDS on all four seeds. T = 5 HOLDS on three; on 96412 it misses.
+
+### The higher rungs (not deciding; seed 803, q = 0.5)
+
+| Rung | T = 5, C1 reversal / momentum | T = 15, C1 reversal / momentum |
+|---|---|---|
+| (60,30) | −24.5 / −23.9 | −30.4 / −31.1 (momentum HOLDS) |
+| (38,22) | −11.1 / −10.7 | −13.7 / −14.1 |
+| (30,15) | −10.1 / −9.7 | −12.5 / −12.8 |
+
+C1 still BEATS at every rung. HOLDS fails at every rung above (60,30), and again it fails on C4.
+
+### What the result means, read only as the pre-registration fixed it (section 3)
+
+- **FAIL: IOC stays** for live sub-day Kraken orders. Its standing is now that of a rule a fee-counted, fresh-window, pre-registered test did not overturn, not only that of a ruled default.
+- **CL-964's question is answered at rung 1.** It re-opens on either of two conditions: the account moves rung, or a sub-day Kraken strategy is held, whose decisions then replace the toy rules.
+- **Recorded as the finding (R3: a build that does not move the verdict is the finding).** The C4 criterion cannot be met at this sample size for the 1% tail. About 29 decisions sit below the 1st percentile out of 2,871, and their day-block interval is 70 to 100 bps wide, against a saving of 33 to 43 bps.
+  - So, at this N, this gate's tail test could pass only a candidate whose tail was far better than IOC's.
+  - Whether the tail criterion should be a different quantile, a different materiality or a larger N is a §46.3-shaped question. It is NOT taken here and NOT taken in the same act as any build.
+  - The criterion was not changed, and the verdict stands as FAIL.
+
+### Breaks on the reading (step 14)
+
+- **Reused holdout:** none. F was unscored, and fetched after the gate commit.
+- **Hindsight labels:** none. The toy rules decide from past closes only (`mc_cl521_tif`).
+- **Small N per cell:** 30 day-blocks for C1. C4's 1% tail rests on about 29 decisions, and that is its stated limit (above).
+- **Uncounted trials:** six scorings, counted in the interval level. There was no development run.
+- **Cost differences:** the rungs are the registry's and Kraken's own. The proxy feed (Makarov & Schoar) is a stated limit shared with R1.
+- **A settled ruling it re-opens:** none. The verdict leaves the 2026-11-11 ruling as it is.
+- **An existing module it duplicates:** none. The gate imports M and G unchanged.
+
+**Agreement:** (results, 2026-12-02) on the MEAN, all three legs agree that the fee spread dominates at rung 1: our 30 unseen days, R1 and the sources' sign all put a post-then-take saving of about 33 to 43 bps a decision at T = 5 to 15, far above the roughly 1 bp of adverse selection the sources measure. On the TAIL they DISAGREE with the decision rule. The point estimate says the candidate's 1% tail is no worse, but the pre-registered test cannot certify that at this N. The rule decides, so IOC stays.
