@@ -135,7 +135,8 @@ def probes_needed(n: int) -> int:
 
 
 def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int = MAX_PROBES,
-              layout: Optional[Callable[[int], Optional[bool]]] = None, hint: Optional[int] = None) -> dict:
+              layout: Optional[Callable[[int], Optional[bool]]] = None, hint: Optional[int] = None,
+              hint_stale: bool = False) -> dict:
     """Locate the first state that reads red among states 0..n, where state 0 is the window's start and state n
     the head. `red_at(i)` is True (red), False (green) or None (the probe could not run). Returns {"turn": k,
     "probes": [...]} with k in 1..n, or {"label": ENV|UNKNOWN, "why": ..., "probes": [...]}.
@@ -144,7 +145,13 @@ def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int =
     its pair (hint-1 green, hint red) is probed and re-run once; only a pair that reproduces both times is the
     turn. Anything else falls through to the unchanged bisection, at most `HINT_PROBES` probes later. A hint is
     tried even when the window is over the bisection budget, where a failed hint reads UNKNOWN, never the hint.
-    It is a prior to test (Henderson et al. 2023; Najafi et al. 2019), never a label to reuse (Haben et al. 2023)."""
+    It is a prior to test (Henderson et al. 2023; Najafi et al. 2019), never a label to reuse (Haben et al. 2023).
+
+    F233 / CL-1015, R-CL1015-1 option R (PROVISIONAL): `hint_stale` says the suite's own record read the node GREEN
+    after the hint (`stale_hint`). A stale hint is not re-proved as a pair: it only NARROWS the bisection to the
+    states after it (hint-1 probed green, then bisection over (hint-1, n]), because a culprit belongs to one
+    last-pass to first-fail range (Ziftci and Reardon 2017; SafeRevert). Without a green on record the hint is
+    tried as before, so a re-turn the suite never ran is still named the old turn: the stated limit."""
     probes: List[str] = []
 
     def probe(i: int) -> Optional[bool]:
@@ -182,13 +189,28 @@ def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int =
     if start:
         return {"label": UNKNOWN, "why": "already red at the window's start (the hand-out day): the turn is older "
                                          "than this close reads", "probes": probes}
-    if hinted:
+    lo = 0
+    if hinted and hint_stale:
+        # CL-1015 (R-CL1015-1 option R): GREEN on record after the hint, so the turn of today's red is at or after it
+        if probe(hint - 1) is False:
+            lo = hint - 1
+            if probes_needed(n - lo) > max_probes:
+                return {"label": UNKNOWN, "why": f"an earlier close's turn at state {hint}, GREEN since in the suite "
+                                                 f"record, narrows the window to {n - lo} commits, which need "
+                                                 f"{probes_needed(n - lo)} probes, over the budget of {max_probes}",
+                        "probes": probes}
+        elif over:
+            return {"label": UNKNOWN, "why": f"an earlier close's turn at state {hint} is GREEN since in the suite "
+                                             f"record and its parent did not read green here, and " + over_why,
+                    "probes": probes}
+    elif hinted:
         if probe(hint - 1) is False and probe(hint) is True and probe(hint - 1) is False and probe(hint) is True:
             return {"turn": hint, "probes": probes, "hinted": True}
         if over:
             return {"label": UNKNOWN, "why": f"an earlier close's turn at state {hint} did not reproduce here, and "
                                              + over_why, "probes": probes}
-    lo, hi = 0, n
+    narrowed = lo > 0
+    hi = n
     while hi - lo > 1:
         mid = (lo + hi) // 2
         r = probe(mid)
@@ -198,7 +220,32 @@ def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int =
     if probe(lo) is not False or probe(hi) is not True:
         return {"label": UNKNOWN, "why": f"the turn between states {lo} and {hi} did not reproduce on the "
                                          "confirming re-run (a flake, or more than one cause)", "probes": probes}
+    if narrowed:
+        return {"turn": hi, "probes": probes, "narrowed_by": hint}
     return {"turn": hi, "probes": probes}
+
+
+def stale_hint(node: str, hint_t: float, rows: Iterable[dict]) -> Optional[str]:
+    """F233 / CL-1015 (R-CL1015-1 option R, PROVISIONAL): why an earlier close's turn for `node` at time `hint_t` is
+    STALE, or None. `rows` are the suite's own run records (`test_durations.read()`): a run after `hint_t` that ran
+    the node's whole file on a clean tree, with its failed list whole and the node not in it, read the node GREEN.
+    One green is enough (k = 1, chosen a priori): a false green only costs probes, because the search then runs over
+    the states after the hint and names no commit it does not prove. The record carries the code commit only, so a
+    green is dated, not placed on the (code, vault) timeline."""
+    f = node.split("::", 1)[0]
+    greens = [r for r in rows
+              if (r.get("t") or 0) > hint_t and f in (r.get("files") or {}) and r.get("clean")
+              and r.get("whole_files") and not r.get("failed_cut") and node not in (r.get("failed") or [])]
+    if not greens:
+        return None
+    return f"{len(greens)} clean whole-file run{'s' if len(greens) != 1 else ''} read it GREEN after the hint"
+
+
+def hint_is_stale(node: str, hint_sha: Optional[str], events: Sequence[Event], rows: Iterable[dict]) -> bool:
+    """`stale_hint` at the hint commit's own committer time, found among this window's `events`; a hint the window
+    does not hold is never stale (it is not tried either)."""
+    e = next((x for x in events if hint_sha and x.sha == hint_sha), None)
+    return e is not None and stale_hint(node, float(e.t), rows) is not None
 
 
 def label_event(e: Event, closer: str, cluster_of: Callable[[str, int], Optional[str]]) -> Tuple[str, str]:
@@ -254,7 +301,7 @@ def locate_test_red(node: str, *, closer: str, before: Tuple[str, str], events: 
                     cluster_of: Callable[[str, int], Optional[str]], max_probes: int = MAX_PROBES,
                     layout_probe: Optional[Callable[[str, str, str], Optional[bool]]] = None,
                     between: Optional[Callable[[str, str], Sequence[Event]]] = None,
-                    hint_sha: Optional[str] = None) -> Cause:
+                    hint_sha: Optional[str] = None, hint_stale: bool = False) -> Cause:
     """One failing test node's cause. `probe(node, code_sha, vault_sha)` runs the node at that state in the close's
     linked layout; `layout_probe` runs it in an unlinked clean tree (CL-610); `between(a, b)` lists the unfiltered
     first-parent code commits after a up to b, oldest first (CL-609). `hint_sha` (CL-878) is the commit an earlier
@@ -262,12 +309,16 @@ def locate_test_red(node: str, *, closer: str, before: Tuple[str, str], events: 
     states = [state_at(before, events, i) for i in range(len(events) + 1)]
     hint = next((i + 1 for i, e in enumerate(events) if hint_sha and e.sha == hint_sha), None)
     r = find_turn(len(events), lambda i: probe(node, *states[i]), max_probes,
-                  layout=(lambda i: layout_probe(node, *states[i])) if layout_probe else None, hint=hint)
+                  layout=(lambda i: layout_probe(node, *states[i])) if layout_probe else None, hint=hint,
+                  hint_stale=hint_stale)
     if "turn" not in r:
         return Cause(node, "test", r["label"], r["why"], probes=r["probes"])
     k = r["turn"]
-    e, probes, note = events[k - 1], list(r["probes"]), ("; an earlier close's turn, re-proved here"
-                                                         if r.get("hinted") else "")
+    # CL-1015: a stale hint (GREEN since in the suite record) is searched past, never "re-proved"
+    note = ("; an earlier close's turn, re-proved here" if r.get("hinted")
+            else f"; an earlier close's turn at {str(hint_sha)[:10]} is GREEN since in the suite record, so only the "
+                 f"states after it were searched" if r.get("narrowed_by") else "")
+    e, probes = events[k - 1], list(r["probes"])
     if e.repo == "code" and between is not None:
         found, more, rnote, cands = refine_code_turn(node, states[k - 1][0], e, states[k][1], between=between,
                                                      probe=probe)

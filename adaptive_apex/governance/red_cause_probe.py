@@ -5,7 +5,8 @@ from __future__ import annotations
 
 from typing import Callable, Iterable, List, Optional, Sequence, Tuple
 
-from adaptive_apex.governance.red_cause import (MAX_REDS, UNKNOWN, Cause, Event, gate_causes, locate_test_red,
+from adaptive_apex.governance.red_cause import (MAX_REDS, UNKNOWN, Cause, Event, gate_causes, hint_is_stale,
+                                                locate_test_red,
                                                 merge_timeline)
 
 
@@ -149,14 +150,20 @@ def close_causes(v: dict, *, closer: str, handed_on: str, repo, vault=None, stat
                  layout_probe: Optional[Callable[[str, str, str], Optional[bool]]] = None,
                  select_tests: Optional[Callable[[Sequence[str]], Iterable[str]]] = None,
                  log: Callable[[str], None] = print, prior_causes: Optional[Iterable[dict]] = None,
-                 clock: Optional[Callable[[], float]] = None) -> List[Cause]:
+                 clock: Optional[Callable[[], float]] = None,
+                 durations: Optional[Iterable[dict]] = None) -> List[Cause]:
     """The causes of a NOT CLOSED close's reds, from its own verdict `v` (`handoff_check.verify`). Test reds are the
     unexcused node ids of `v["reds"]`, at most `MAX_REDS`; gate reds come from `v["gates"]`. Never raises past a
     red: a red whose location failed reads UNKNOWN with the reason.
 
     F233 / CL-878: `prior_causes` (default: the close queue's record, `prior_causes()`) supplies each node's newest
     earlier turn as a hint, re-proved here; the selector runs once per commit; `clock` (threaded from the edge, S8;
-    None leaves the close untimed) times each red and the whole, printed and carried on `Cause.seconds`."""
+    None leaves the close untimed) times each red and the whole, printed and carried on `Cause.seconds`.
+
+    F233 / CL-1015, R-CL1015-1 option R (PROVISIONAL): `durations` are the suite's own run records
+    (`test_durations.read()`, read once, only when a red has a hint). A hint whose node the record shows GREEN after
+    it is STALE (`red_cause.hint_is_stale`) and only narrows the search to the states after it. With `prior_causes`
+    passed in and no `durations`, no record is read: a caller's hints are judged on the probes alone, as before."""
     from adaptive_apex.governance import assignments as AS
     from adaptive_apex.governance import vault_path as VP
     state = state if state is not None else AS.load()
@@ -199,13 +206,23 @@ def close_causes(v: dict, *, closer: str, handed_on: str, repo, vault=None, stat
             picked, hint = with_hint([e for e in code_ev if f in selects(e.sha)], code_ev, vault_ev, hints.get(node))
             mine = ending_at_head(picked, code_ev)      # CL-674: the last state probed is the pinned head
             events = merge_timeline(mine, vault_ev)
+            if hint and durations is None and prior_causes is None:
+                from adaptive_apex.governance import test_durations as TD
+                try:
+                    durations = TD.read()
+                except Exception:                        # noqa: BLE001 - an unreadable record leaves today's hint
+                    durations = []
+            stale = bool(hint) and hint_is_stale(node, hint, events, durations or [])
             if cb is None or vb is None:
                 out.append(Cause(node, "test", UNKNOWN, "no commit before the hand-out day to start the window at"))
                 continue
             log(f"  red cause: locating {node} over {len(events)} commit(s) ({len(mine)} code, "
-                f"{len(vault_ev)} vault)" + (f", trying an earlier close's turn {hint[:10]} first" if hint else ""))
+                f"{len(vault_ev)} vault)"
+                + (f", an earlier close's turn {hint[:10]} is GREEN since in the suite record: searching after it"
+                   if stale else f", trying an earlier close's turn {hint[:10]} first" if hint else ""))
             c = locate_test_red(node, closer=closer, before=(cb, vb), events=events, probe=run,
-                                cluster_of=cluster_of, layout_probe=unlinked, between=between_of(repo), hint_sha=hint)
+                                cluster_of=cluster_of, layout_probe=unlinked, between=between_of(repo), hint_sha=hint,
+                                hint_stale=stale)
             c.seconds = took(t_red)
             n_probes += len(c.probes)
             log(f"  red cause: {node} finished in "
