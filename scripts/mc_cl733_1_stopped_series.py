@@ -138,6 +138,54 @@ def rows_for(props, policy, as_of):
     return rows, stopped_ids
 
 
+def _rule_a_frozen(rows, run_on, *, claim, tick_of, alpha=0.05):
+    """*Dated repair, 2026-12-02 (session A12, F53 / CL-825; PROVISIONAL, routed to
+    amos-assistant):* every policy here was read through the SHIPPED `rule_a_class`, so this
+    gate's baseline moved whenever the reader shipped: S4 shipping (R-CL733-1) already made S0
+    bounded rather than "defer unbounded", and F53 / CL-825 (R-CL825-2) would turn I3 RED with no
+    change to any policy here. This is `milestone_score.rule_a_class` as it stood at 8ba53c0d
+    (state and reason, all this gate reads), the reader this gate last passed against; the
+    gate's output on its fixed seed is byte for byte what HEAD printed before this edit."""
+    rows = [r for r in rows if str(r.get("run_on", "")) <= run_on]
+    if not rows:
+        return {"state": MS.UNMEASURED, "reason": "NO_RECORD"}
+    raised = {r["proposal_id"]: r for r in rows if r.get("kind") == "raised" and r.get("proposal_id")}
+    resolved = {r["proposal_id"]: r for r in rows if r.get("kind") == "resolved" and r.get("proposal_id")}
+    if not raised:
+        return {"state": MS.UNMEASURED, "reason": "NO_OCCASION"}
+    now = tick_of(run_on)
+    due_open = sorted(p for p, r in raised.items()
+                      if p not in resolved and int(r.get("horizon_tick") or 0) <= now)
+    occ = {}
+    for p, res in resolved.items():
+        if p not in raised:
+            continue
+        out, _ = claim(raised[p], res)
+        if out is None:
+            continue
+        occ.setdefault(str(raised[p].get("run_on", ""))[:10], []).append(
+            {MS.WIN: 1.0, MS.LOSS: -1.0, MS.TIE: 0.0}[out])
+    signs = [sum(v) / len(v) for v in occ.values()]
+    wins, losses = sum(x > 0 for x in signs), sum(x < 0 for x in signs)
+    if len(signs) >= MS.RULE_A_MIN_OCCASIONS and MS.sign_test_p(losses, wins) < alpha:
+        return {"state": MS.NOT_MET, "reason": "FAILED"}
+    stopped = [p for p in due_open if int(raised[p].get("horizon_bars") or 0) > 0
+               and now >= int(raised[p]["horizon_tick"]) + int(raised[p]["horizon_bars"])]
+    if [p for p in due_open if p not in stopped]:
+        return {"state": MS.UNMEASURED, "reason": "AWAITING_HORIZON"}
+    if len(signs) < MS.RULE_A_MIN_OCCASIONS:
+        return {"state": MS.UNMEASURED, "reason": "BELOW_FLOOR"}
+    if not stopped:
+        return {"state": MS.MET, "reason": "MET"}
+    worst = {k: list(v) for k, v in occ.items()}
+    for p in stopped:
+        worst.setdefault(str(raised[p].get("run_on", ""))[:10], []).append(-1.0)
+    ws = [sum(v) / len(v) for v in worst.values()]
+    if MS.sign_test_p(sum(x < 0 for x in ws), sum(x > 0 for x in ws)) < alpha:
+        return {"state": MS.UNMEASURED, "reason": "STOPPED_SERIES"}
+    return {"state": MS.MET, "reason": "MET"}
+
+
 def read(props, policy, as_of, plant=False):
     if policy == "S4":
         if plant:
@@ -153,7 +201,7 @@ def read(props, policy, as_of, plant=False):
             return {"state": MS.UNMEASURED, "reason": "STOPPED_SERIES"}
         return obs
     rows, _ = rows_for(props, policy, as_of)
-    return MS.rule_a_class(rows, as_of, claim=claim, tick_of=tick)
+    return _rule_a_frozen(rows, as_of, claim=claim, tick_of=tick)
 
 
 def run(seed, plant):
