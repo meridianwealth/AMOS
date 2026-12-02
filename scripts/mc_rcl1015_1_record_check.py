@@ -23,6 +23,10 @@ CRITERIA (verbatim from the pre-registration):
       flake 0, R's mean probes <= 0.6 x B's at n >= 200.
   D5  (--shipped) SHIP equals R on every world of every cell.
 
+*(Dated note, 2026-12-02, session A5, after R-CL1015-1 was RULED in addendum 1527: the print kept only the first
+10 reasons per seed and the record the first 40, so a seed's D3 reason could be cut, and the ruling accepts D3 only
+in q = 0 cells. Every D3 reason is now printed and kept. Print only: no criterion, world, seed or arm moved.)*
+
 Run: py -3.14 scripts/mc_rcl1015_1_record_check.py [--seed N ...] [--worlds N] [--shipped] [--write PATH]
 Exit 0 when D1-D4 hold on every seed (and D5 with --shipped); 1 otherwise.
 """
@@ -165,7 +169,9 @@ def run(seed, worlds=WORLDS, shipped=False):
                         if shipped and any(x[2] != y[2] for x, y in zip(res["SHIP"], res["R"])):
                             checks["D5"] = False
                             why.append(f"D5 {key} {kind}")
-    return {"seed": seed, "checks": checks, "why": why[:40], "table": table}
+    # every D3 reason is kept (R-CL1015-1 accepts D3 only in q = 0 cells, so each must be readable)
+    return {"seed": seed, "checks": checks, "why": why[:40] + [w for w in why[40:] if w.startswith("D3 ")],
+            "table": table}
 
 
 def main(argv=None):
@@ -185,7 +191,7 @@ def main(argv=None):
     for r in runs:
         keys = ("D1", "D2", "D3", "D4") + (("D5",) if a.shipped else ())
         print(f"seed {r['seed']}: " + ", ".join(f"{k} {'PASS' if r['checks'][k] else 'FAIL'}" for k in keys))
-        for w in r["why"][:10]:
+        for w in r["why"][:10] + [w for w in r["why"][10:] if w.startswith("D3 ")]:
             print("   ", w)
         for key, kinds in r["table"].items():
             if "flake=0.0" in key and "fg=0.0" in key:
