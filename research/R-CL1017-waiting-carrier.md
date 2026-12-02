@@ -174,3 +174,62 @@ future-conditional status is a distinct state, neither asserted nor negated.
   cannot be read.
 - **What no source covers:** nothing found measures held-unassigned against open-assigned for items
   waiting on data. That comparison is E, our own to run: the step-4 gate.
+
+## 3. Step 3 — the options refined, and the recommendation
+
+**What steps 1 and 2 leave.** The gap has two halves. **Hold:** the item must stay carried (CL-961) without
+being handed as work (M4). Only O3 does this, and it is CL-703's settled state. **Watch:** something must
+read the store and say when the data has arrived. No option does this today (M6), and both C-grade
+mechanisms say the EVENT should end the wait, not a person noticing. O1, O2, O4 and O5 stay broken as
+step 1 left them; step 2 adds nothing that rescues them, and the one contrary source makes O5 worse
+(its own §7).
+
+**Not an option, by a settled ruling (R2):** releasing the cluster automatically on arrival. CL-703
+(addendum 1189) keeps the lift of a deferral as his act, and the assistant raises it. A reader may
+REPORT arrival; only his word lifts the deferral.
+
+### The recommendation (PROVISIONAL R-CL1017-1, self-resolved under the 2026-12-01 word; Hussain confirms)
+
+**R-CL1017-1 (the ruling).** Yes: a register item whose only residue is data carries a CL row. That row is
+recorded **DEFERRED to an occasion**, the occasion is named as a **store event**, and a reader the estate
+runs says when the event has happened. For CL-1017 the occasion is *"the first measurable live or probe
+execution in the execution record (`data/forward/execution_quotes.jsonl`); then E2-4 is re-scored"*. The
+recording is his: `tools/record_ruling.py --deferred-to` refuses without his words in an addendum's
+RULINGS line, which is the ask. Until he rules, CL-1017 stays an open carrier, as it is today.
+
+**The provisional build (engineering, buildable now; it reports and decides nothing):**
+`adaptive_apex/governance/occasion_readers.py`, a reader of an occasion's arrival.
+- A registry, one entry per deferred row whose occasion is a store event. It names the row, the store,
+  and the predicate in words. Its first entry is CL-1017 → the execution record.
+- One reading per entry: **ARRIVED** (with its evidence: how many qualifying rows, and the newest
+  `recorded_on`), **NOT_YET** (the store was read and holds none), or **UNREADABLE** (the store could not
+  be read: said, never folded into NOT_YET; pre-mortem (ii)). A row on the watch with no registered
+  reader reads **NO_READER**, which says the occasion is free text (CL-221 today).
+- CL-1017's predicate counts only rows that are both **measurable** (carry a quote) and whose source is
+  `live` or `probe`, never `history` and never §32's `HISTORICAL` legs. This answers pre-mortem (i) and
+  the misfire step 2's Jira source documents.
+- It reads no clock (S8): arrival is a fact of the store, dated by the store's own `recorded_on`.
+- It is wired where the watch is already read: `tools/rulings_tickets.py`'s DEFERRED listing prints each
+  row's reading. A registered reader on a row that is NOT yet deferred is printed as such (pre-mortem
+  (iii)), so CL-1017's watch works today and keeps working after his ruling.
+- It never edits a cell, lifts a deferral or hands a cluster (pre-mortem (iv)).
+
+**What the mechanism does that the check does not require (R3).** CL-961's check needs only an open
+carrier, which CL-1017 already is. The reader adds what neither the check nor CL-703 has: the first real
+fill turns into a visible ARRIVED on the list the assistant reads, with its evidence. Without it, that
+fill would be silent.
+
+**The seven pre-adoption checks.** Reused holdout and hindsight labels: none (no fit, and the reader reads
+only what the store recorded). Small N per cell: one qualifying row is enough to say ARRIVED, but ARRIVED
+means "re-score E2-4 now", not "Z02 done"; the done-when (*"a consistent divergence"*) is still E2-4's to
+judge, and the evidence carries the count. Uncounted trials: none. Cost differences: none (no cost
+figure). A settled ruling it re-opens: none; CL-703's state and its lift are kept as ruled, and CL-39
+sub-ruling 7's intent is served, not widened. An existing module it duplicates: `research/data_gaps.py`
+(creation cells, closed KINDS) and `health/deferral.py` (HC-39c, a health finding's rung) are other
+objects; `alerts/rulings.py` owns the deferral STATE and is read, not changed.
+
+**Agreement:** the three legs AGREE on the gap. The code has no reader of arrival (M6), the vault records
+Z02 as waiting on fills and CL-703's LIMIT as unbuilt, and the research ends a wait on its event. They
+DISAGREE on closing: the one contrary source (E, Stale bot) found auto-closing waiting items shortened the
+backlog. It is reconciled, not overruled: that study measured INACTIVE items, and its own §7 names the
+failure closing Z02 would be, because Z02's measurement has not happened.
