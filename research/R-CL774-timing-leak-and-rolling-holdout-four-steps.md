@@ -226,3 +226,46 @@ Ra-1 builds a tally of the paired timing reading. That tally, run over `research
 - 31 against 10 at 0.05.
 
 It is a test in the build, not a gate, and it moves no state: `HC.plants.leak`'s outcome is still decided by the g2 level.
+
+## 5. Step 4 results, against the pre-registration at fe00af58 (gate committed alone at 8a815bd2)
+
+Run: `py -3.14 scripts/mc_cl774_retry_window.py --seed 20261202 > research/R-CL774-gate/run_8a815bd2.json`. The fresh seed is 20261202 (the run day), distinct from the fixed 774. Read-only over the live stores: 4,820 cells, 7,086 rows, and 1,365 distinct (skew, kurtosis) pairs in the plants' moment pool.
+
+**Verdict, by the rule in 4.4: BUILD Rd-1 PROVISIONAL.**
+
+- **Plants, both seeds, all as pre-registered:**
+  - P-ROLL: D0 FAIL_OF_RECORD_STANDS, Rd-1 RETRY_ALLOWED. This is the separation.
+  - P-SHORT: FAIL_OF_RECORD_STANDS under both.
+  - P-PASS: PASS_STANDS under both.
+  - P-NOMOMENTS: D0 FAIL_OF_RECORD_STANDS, Rd-1 UNDECIDABLE.
+  - T-HEALTHY: FAIL_OF_RECORD_STANDS under both, quiet.
+- **R1, verdicts the clamp changes under Rd-1: 0.**
+- **R2, passed cells: identical, 49 under both.**
+- **R3, RETRY_ALLOWED under Rd-1: 1**, the cell CTAS.US|stoch_rsi|1d. **D0 also allows it (D0 RETRY_ALLOWED 1, the same cell), so it is not Rd-1's live effect.** It is a defect in D0, reported as it fell:
+  - The cell's reads are 2026-09-18 (FAILED, 2,244 holdout observations), 2026-10-13 (a PRESAMPLE_RETRY with 335 observations, the pre-sample block) and 2026-11-06 (2,253 observations).
+  - `decide` rolls the 11-06 read against the most recent read, so rolled = 2,253 - 335 = 1,918, against a required 472: RETRY_ALLOWED.
+  - Against the forward holdout only 9 bars were new. The clamp kept the verdict FAILED, but the read happened and was counted as a retry.
+  - Logged through the door as its own row in this cluster (section 5.1).
+- **Decision counts:**
+  - D0: FIRST_READ 4,820, FAIL_OF_RECORD_STANDS 541, PASS_STANDS 9, RETRY_ALLOWED 1, UNDECIDABLE 1,715.
+  - Rd-1: FIRST_READ 4,820, PASS_STANDS 9, RETRY_ALLOWED 1, UNDECIDABLE 2,256.
+  - **All 541 of D0's fail-stands become UNDECIDABLE under Rd-1**, because the most recent row of each predates the `performance` block that carries the holdout moments: only 1,410 of 7,086 rows carry them.
+  - The refusal is the same (UNDECIDABLE is not in MAY_JUDGE), so no read is allowed that D0 refused. What changes is the reason recorded: "the moments are unknown" in place of "the fail stands".
+  - The pre-registration fixed "no default" for missing moments, and that is kept. From the first sweep after the build, every new row carries the moments, so the UNDECIDABLE share falls as cells are re-read.
+- **R4, bars still to roll before a failed cell's retry under Rd-1** (MinTRL at Sharpe 1.0 plus the embargo, median / minimum):
+
+  | interval | failed cells | median bars | minimum bars |
+  |---|---|---|---|
+  | 1d | 1,073 | 770.8 | 343.9 |
+  | 4h | 141 | 6,240.1 | 4,988.1 |
+  | 8h | 93 | 3,191.8 | 2,684.5 |
+  | 1h | 44 | 24,268.2 | 21,669.9 |
+  | 15m | 13 | 96,122.5 | 88,763.7 |
+
+  A daily failed cell waits a median of about 3 years of new bars and at least about 1.4 years. Measured against D0's median own-MinTRL of 9,910 bars (39 years), and infinite on every non-positive holdout, the window now rolls, as R-CL-18 says it should. **The live act, a retry actually judged, is at least 1.4 years away on every cell.**
+
+### 5.1 What the results add to the ask
+
+1. Rd-1's target (Sharpe 1.0) is the new number Hussain rules on. Its fallback is Rd-2 (record only).
+2. The one RETRY_ALLOWED on the record is D0's defect, the PRESAMPLE roll. It is fixed within this cluster as engineering (no ruling: a pre-sample read's length is not the forward holdout's, by CL-41 (i)'s own words *"strictly before every bar the cell's series held"*).
+3. Ra-1 (the timing reading recorded, not a criterion) needs no number. The ruling cell's question is answered NO on the store and on the sources.

@@ -1,0 +1,165 @@
+{
+ "R24": {
+  "fixed_seed": 774,
+  "fresh_seed": "--seed, distinct from 774",
+  "plants": [
+   "P-ROLL",
+   "P-SHORT",
+   "P-PASS",
+   "P-NOMOMENTS"
+  ],
+  "twin": "T-HEALTHY"
+ },
+ "R3_heads_the_ask": true,
+ "cells": 4820,
+ "gate": "mc_cl774_retry_window",
+ "moments_pool": 1365,
+ "plants": {
+  "20261202": {
+   "P-NOMOMENTS": {
+    "d0": "FAIL_OF_RECORD_STANDS",
+    "expected": [
+     "FAIL_OF_RECORD_STANDS",
+     "UNDECIDABLE"
+    ],
+    "holds": true,
+    "rd1": "UNDECIDABLE"
+   },
+   "P-PASS": {
+    "d0": "PASS_STANDS",
+    "expected": [
+     "PASS_STANDS",
+     "PASS_STANDS"
+    ],
+    "holds": true,
+    "rd1": "PASS_STANDS"
+   },
+   "P-ROLL": {
+    "d0": "FAIL_OF_RECORD_STANDS",
+    "expected": [
+     "FAIL_OF_RECORD_STANDS",
+     "RETRY_ALLOWED"
+    ],
+    "holds": true,
+    "rd1": "RETRY_ALLOWED"
+   },
+   "P-SHORT": {
+    "d0": "FAIL_OF_RECORD_STANDS",
+    "expected": [
+     "FAIL_OF_RECORD_STANDS",
+     "FAIL_OF_RECORD_STANDS"
+    ],
+    "holds": true,
+    "rd1": "FAIL_OF_RECORD_STANDS"
+   },
+   "T-HEALTHY": {
+    "d0": "FAIL_OF_RECORD_STANDS",
+    "expected": [
+     "FAIL_OF_RECORD_STANDS",
+     "FAIL_OF_RECORD_STANDS"
+    ],
+    "holds": true,
+    "rd1": "FAIL_OF_RECORD_STANDS"
+   }
+  },
+  "774": {
+   "P-NOMOMENTS": {
+    "d0": "FAIL_OF_RECORD_STANDS",
+    "expected": [
+     "FAIL_OF_RECORD_STANDS",
+     "UNDECIDABLE"
+    ],
+    "holds": true,
+    "rd1": "UNDECIDABLE"
+   },
+   "P-PASS": {
+    "d0": "PASS_STANDS",
+    "expected": [
+     "PASS_STANDS",
+     "PASS_STANDS"
+    ],
+    "holds": true,
+    "rd1": "PASS_STANDS"
+   },
+   "P-ROLL": {
+    "d0": "FAIL_OF_RECORD_STANDS",
+    "expected": [
+     "FAIL_OF_RECORD_STANDS",
+     "RETRY_ALLOWED"
+    ],
+    "holds": true,
+    "rd1": "RETRY_ALLOWED"
+   },
+   "P-SHORT": {
+    "d0": "FAIL_OF_RECORD_STANDS",
+    "expected": [
+     "FAIL_OF_RECORD_STANDS",
+     "FAIL_OF_RECORD_STANDS"
+    ],
+    "holds": true,
+    "rd1": "FAIL_OF_RECORD_STANDS"
+   },
+   "T-HEALTHY": {
+    "d0": "FAIL_OF_RECORD_STANDS",
+    "expected": [
+     "FAIL_OF_RECORD_STANDS",
+     "FAIL_OF_RECORD_STANDS"
+    ],
+    "holds": true,
+    "rd1": "FAIL_OF_RECORD_STANDS"
+   }
+  }
+ },
+ "plants_hold": true,
+ "replay": {
+  "R1_verdicts_changed": 0,
+  "R2_passed_cells": 49,
+  "R2_passed_cells_identical": true,
+  "R3_cells": [
+   "CTAS.US|stoch_rsi|1d"
+  ],
+  "R3_retry_allowed": 1,
+  "R4_bars_to_roll": {
+   "15m": {
+    "failed_cells": 13,
+    "median": 96122.5,
+    "min": 88763.7
+   },
+   "1d": {
+    "failed_cells": 1073,
+    "median": 770.8,
+    "min": 343.9
+   },
+   "1h": {
+    "failed_cells": 44,
+    "median": 24268.2,
+    "min": 21669.9
+   },
+   "4h": {
+    "failed_cells": 141,
+    "median": 6240.1,
+    "min": 4988.1
+   },
+   "8h": {
+    "failed_cells": 93,
+    "median": 3191.8,
+    "min": 2684.5
+   }
+  },
+  "d0": {
+   "FAIL_OF_RECORD_STANDS": 541,
+   "FIRST_READ": 4820,
+   "PASS_STANDS": 9,
+   "RETRY_ALLOWED": 1,
+   "UNDECIDABLE": 1715
+  },
+  "rd1": {
+   "FIRST_READ": 4820,
+   "PASS_STANDS": 9,
+   "RETRY_ALLOWED": 1,
+   "UNDECIDABLE": 2256
+  }
+ },
+ "target_sharpe_annual": 1.0,
+ "verdict": "BUILD Rd-1 PROVISIONAL"
+}
