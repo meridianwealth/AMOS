@@ -1,0 +1,66 @@
+# R-F70-CL784-CL816 — a holed BTC archive nothing refuses, and what CR-DATA-ACTS still owes
+
+*Cluster `F70-DATA-GAP-OPEN-ITEMS`, rows CL-784 and CL-816. Session A3, worktree wt-A3,
+from 2026-12-02 (batch B-2026-12-02, Hussain: "batch approved and sessions cleared with build
+order called"). The CL-816 ruling cell reads **YES — (ii) only if another vendor means buying a
+feed**; that question is R-CL816-1, researched below by the four ruled steps, each in its own
+commit. Every measurement here was read on the LIVE tree
+`C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod`, read-only, on 2026-12-02.*
+
+**Four-step: step 1 of 4**
+
+## 0. What the two rows say, and what was found on our stores
+
+| row | says | found |
+|---|---|---|
+| CL-784 (D9 `HC-DQ-BTC-NOV2025`) | `data/BTCUSDT_1d_full.csv` holds no bar for 2025-11; three loop scripts read it; nothing refuses the holed series or names the runs it fed | The hole is ONE run: 2025-10-31 then 2025-12-01, 30 bars missing, at bar index 2997 of 3180. The archive's own sidecar already says so (*"one at 2678400s — a 31-day gap ... whether a 31-day hole is acceptable for a given use is the caller's judgement"*), and `series.provenance.load_and_verify` reports `multiples_seen` (1, 31). **No reader calls it**: `scripts/loop_first_pass.py` `_load_btc` (:104) opens the CSV directly. The readers are **six** scripts, not three: `loop_first_pass`, `loop_kk_queue` (:165, :323), `loop_extended_pilots`, `loop_ku_pass` (:102), `loop_ku_continue` (:199), `loop_open_universe` (:133, :234), all through `fp.INSTRUMENTS[...]["load"]`. `scripts/fetch_crypto_universe.py` `_existing_btc` (:59) reads it only as an overlap cross-check against the vendor fetch, where a hole means 30 fewer overlap days and feeds no run. |
+| CL-784, the runs it fed | "nothing names the runs it fed" | `data/trials/kc4_pool.jsonl`: **44 trials** labelled `BTC-USD 1d`, `BTC-USD 1d (proxy BTCUSDT)`, `ISUS/BTC-USD 1d (proxies SPY, BTCUSDT)` and `24/7 class, 1d (BTC-USD)`, **all dated 2026-08-28**; the six scripts' outputs in `data/forward/` all carry mtimes of 2026-08-28. Every BTC trial after that date reads `BTC-USD.CC 1d` (the cache, 0 gaps, 30 bars in 2025-11). The holdout boundary of the archive (`holdout.boundary_for_dated`) is index 2385 (2024-02-27): the hole sits in the HELD-OUT quarter. The development-window reads (`dev ... over 2181 bars`, the edge screens' "development window only") end before it; the one row that read the held-out quarter is a judge row, **`judge FAILED`**. No PASS stands on the hole. |
+| CL-816 (i) | the US intraday pre-sample from 1m bars (before October 2020) is never fetched | The ruled re-judgement runs on **tier 1 only** (R-F70-4, RATIFIED in addendum 722). Measured with `presample_rejudge._rows` and `data_gaps._sufficiency_failures`: 1,422 sufficiency failures; US intraday 212 (15m 15, 1h 68, 4h 105, 8h 24), **tier-1 (near-miss) US intraday: 0**. And `presample_rejudge.targets_from_rows` drops every non-`1d` failure with `continue` — an intraday near-miss, the day one appears, would vanish from the target list without a word. |
+| CL-816 (ii) | 105 vendor-side stale or seam series stay parked with no alternate source | It is now **351 CLEAN_SERIES parks on 178 distinct series** (`data/loop_state/bg_parked.jsonl` through `data_gaps.current`): stale_age_days 249, splice_seam 73, frozen_feed 17, identity 10, quantised 2. Of them, **141 are crypto** and **37 are not**. |
+| CL-816 (iii) | 174 exhausted instruments wait on the calendar | No build (the row says so); the calendar is the cure (addendum 614). |
+
+## 1. Step 1 — each option for R-CL816-1 broken alone on our stores
+
+The ruled question: may a parked vendor-defect series be cured by ANOTHER vendor, where that means
+buying a feed? Four options, each broken against `bg_parked.jsonl`,
+`data/cache/kraken_reference_prices.json` (the venue snapshot the identity gate reads, F14 /
+CL-552) and `data/cache/binance_ohlcv/` (1,615 files; a file there means Binance served the coin).
+
+**O-A — buy a second commercial feed for every parked series.** Broken by what it could cure.
+Every one of the 141 crypto series already has a FREE source the estate declares: 134 are listed
+at Kraken today (our execution venue, `data_vendors/routing.py` names it the crypto fallback) and
+86 have Binance bars cached; **141 of 141 have at least one, 0 have neither**. Of the 37
+non-crypto, a purchase cannot cure the universe defects: six are ISO currency codes listed as US
+tickers (`AUD.US`, `BRL.US`, `MYR.US`, `SEK.US`, `THB.US`, `TWD.US`), three are self-crosses
+(`EUREUR`, `GBPGBP`, `USDUSD`.FOREX), and the JPY-base and MXN-base crosses (`JPYAUD` ... `JPYUSD`,
+`MXNAUD` ... `MXNZAR`) are quantised or frozen because the quote is a tiny number printed to fixed
+decimals — a property of the quote convention, which another vendor printing the same convention
+repeats. The splice seams on ADRs (`AJNMY`, `BYDDY`, `CSUAY`, `NJDCY`, `RHHBY`) and on
+`USDMXN`/`CHFMXN` (the 1993 peso redenomination, "record 1993-01-01 x100") are route 5's dated
+record, which needs no vendor. What is left for a purchase is a handful (`PHYS.US`, `PSLV.US`,
+`MCK.US` and the few un-explained crosses). **Breaks: it buys a feed for under a tenth of the
+problem.**
+
+**O-B — the free venue sources, kept as their OWN series.** Broken by depth and by basis. Kraken's
+public OHLC returns 720 candles per interval and cannot page back (measured, recorded in
+`kraken_ohlc_fallback.py`): 720 daily bars are 1.97 years, under the ruled pre-sample size
+`FRESH_BLOCK_YEARS` 2.71, so a Kraken-only daily series cannot pass the history floor for most
+families on day one. Binance klines page back to listing, but 55 of the 141 are not cached from
+Binance. And a venue series is ANOTHER QUANTITY from the EODHD composite: the BTC archive (Binance)
+against the cache (EODHD composite) measured median 0.09%, p95 1.27% and max 10.5% apart over 3,180
+shared days. **Breaks: never spliced; a venue series is a new series with its own vendor key, its
+own history floor and its own identity check, and the Kraken-only ones park on HISTORY, not on a
+defect.** That is a re-keyed park, not a cure that loses nothing.
+
+**O-C — leave all 351 parked (today).** Broken by the knock-again. The park's trigger is *"the
+series record changes (a refetch or a repair writes a new sidecar), never the passage of time
+alone"* (`remedy_routes.walk`). For a series the vendor has stopped updating (74 of 98 stale
+instruments are a year or more old, the oldest 1,017 days), no refetch ever changes it, so the park
+is permanent while the venue trades the coin. **Breaks: it keeps 141 tradeable crypto instruments
+out of the hunt for a fault in one vendor.**
+
+**O-D — drop the dead and the degenerate from the universe.** Broken by who decides. The nine
+degenerate symbols are universe-file defects and their removal is cheap and right; but removing a
+crypto instrument the venue still lists, because one vendor is stale, removes a tradeable
+instrument — the universe is in the delegation interval's STOP list (FIX_DRILL step 6). **Breaks:
+only the nine degenerate entries are a defect anyone can remove; the rest is not ours to drop.**
