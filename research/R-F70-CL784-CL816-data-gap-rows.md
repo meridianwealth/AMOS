@@ -7,7 +7,6 @@ feed**; that question is R-CL816-1, researched below by the four ruled steps, ea
 commit. Every measurement here was read on the LIVE tree
 `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod`, read-only, on 2026-12-02.*
 
-**Four-step: step 3 of 4**
 
 ## 0. What the two rows say, and what was found on our stores
 
@@ -159,3 +158,40 @@ result is reported against this section's commit, whichever way it goes.
 series is its own series) agree on O-B. The B source DISAGREES: it argues for a paid
 consolidated rate. It does so as a benchmark for BTC, not as a research series for a one-venue
 account, and that scope is why it does not decide here.
+
+## 5. Step 4c — the gate's verdict, against the pre-registration at c633ebf9, gate 5a5d9364
+
+Run 2026-12-02 on the live tree, read-only. `py -3.14 scripts/mc_rcl816_1_alternate_coverage.py --plant P`:
+
+| plant | total | FREE_ALTERNATE | UNIVERSE_DEFECT | DATED_RECORD | PURCHASE_ONLY | share | verdict | invariant |
+|---|---|---|---|---|---|---|---|---|
+| none (twin) | 178 | 141 | 9 | 10 | 18 | 0.1011 | **COST-A-FEED** | n/a |
+| noalt | 179 | 141 | 9 | 10 | 19 | 0.1061 | COST-A-FEED | held (the plant read PURCHASE_ONLY) |
+| degen | 178 | 141 | 9 | 10 | 18 | 0.1011 | COST-A-FEED | held (`USDUSD.FOREX` and `TWD.US` read UNIVERSE_DEFECT; both were already in the store, so the count did not move) |
+| flip | 208 | 141 | 9 | 10 | 48 | 0.2308 | COST-A-FEED | held, but **it proves nothing**: the twin was already COST-A-FEED, so this plant could not show a flip. Stated, not re-run. |
+
+PURCHASE_ONLY (18): `JPYAUD`, `JPYCAD`, `JPYCHF`, `JPYEUR`, `JPYGBP`, `JPYNZD`, `JPYSGD`, `JPYUSD`,
+`MXNAUD`, `MXNEUR`, `MXNGBP`, `MXNUSD`, `NZDSEK`, `ZARCHF`, `ZARGBP` (.FOREX), `NJDCY.US`, `PHYS.US`,
+`PSLV.US`.
+
+**The pre-registered verdict is COST-A-FEED, by 0.0011: one series over the line.** It goes against
+Step 3's recommendation and is reported as it fell. **The restated recommendation follows the
+gate**: the purchase question is worth COSTING, and it is Hussain's, because a spend is a live act.
+Until he rules, the PROVISIONAL default is to buy nothing and leave the 18 parked by name.
+
+**What the pre-registration missed, recorded and NOT applied to this verdict.** Step 1 argued that
+the JPY- and MXN-base crosses are quantised by their quote convention, which another vendor printing
+the same convention repeats. The classes did not carry that argument, so the 12 read PURCHASE_ONLY.
+Moving them now would change the check after seeing its result (R3). The argument is itself
+untested. **E, worth pre-registering:** derive each inverted cross from its direct pair
+(`JPYUSD` = 1 / `USDJPY`, which the vendor serves at full precision). That would cure all 12 with no
+vendor. If it holds, PURCHASE_ONLY falls to 6 of 178 (0.034). It is a new route with its own
+measurement, and it goes to the venue-route row, not into this verdict.
+
+**Simulation leg:** scripts/mc_rcl816_1_alternate_coverage.py
+
+**Agreement, restated with the gate.** The measured leg and the A source agree on the crypto
+majority: 141 of 141 have a free venue source, kept as their own series. The gate DISAGREES with
+Step 3 on the residue: 18 series, 0.1011, over the pre-registered 0.10. So the purchase question is
+costed rather than closed. The B source's case for a paid consolidated rate does not bear on the
+residue, which is FX crosses and three US names, not BTC.
