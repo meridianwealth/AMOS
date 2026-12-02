@@ -117,3 +117,33 @@ it.
   slice.
 - The build's planted run will be `tests/test_cl1023_hunt_i1_once.py`. It shows the old and the new gate print
   identical I1 readings, twin and plant, on a fixed slice, and the plant still RED.
+
+## Build and proof (2026-12-02, session A7)
+
+**The change, in `scripts/mc_hunt_by_shape.py`:**
+- `_i1_series_verdicts` computes each sampled series' verdicts once.
+- `_i1_reading` derives the twin's (rule-keyed) reading or the plant's (shape-keyed) reading from them.
+- `i1_both` returns both readings from one pass, and `main` calls it.
+- `i1_inherited_verdicts` keeps its signature and output.
+- The R24 literal, the plants, the readings and the verdict are unchanged.
+
+**The plant (FIX_DRILL step 12):** `tests/test_cl1023_hunt_i1_once.py`, with two tests on a synthetic cache of
+4 series.
+- **On HEAD 8c38c1f1 (before the change):** 2 FAILED. There was no `i1_both`, and the twice-run path read every
+  series twice.
+- **After the change:** 2 passed. The readings are equal field for field, the plant's disagreement is non-zero
+  (it still turns RED), and each series is read once.
+
+**On the shipped path (derived from data):** the committed HEAD gate's I1 run twice, against the new
+`i1_both`, on 12 real live-cache series (`every_k` 12):
+- equal twin readings, and equal plant readings;
+- plant disagreement 120;
+- **245.6 s old, against 130.3 s new (0.53x).**
+
+**Tests:**
+- focused: 16 collected, 16 passed (`tools/suite_time.py focused` on both paths);
+- `tests/test_artifact_records.py` and `tests/test_r24_two_way.py`: 28 collected, 28 passed.
+
+**What this does NOT do:** bound the growth. The sample is still every 12th cached series, so a cache that
+keeps growing will regrow the run. That bound would change what the check measures, which is §46.3's route.
+CL-1023 stays the record of it, and the budget is left as ruled.

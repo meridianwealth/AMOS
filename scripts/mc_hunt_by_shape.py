@@ -125,19 +125,21 @@ def _read_series(path):
 
 
 # ------------------------------------------------------------------ I1
-def i1_inherited_verdicts(lb, *, every_k, plant_shape_keyed=False, max_series=None):
+def _i1_series_verdicts(lb, *, every_k, max_series=None):
+    """F118 / CL-1023 (session A7, research/R-CL1023-hunt-by-shape-growth.md): each sampled series' verdict per
+    effect, computed ONCE. The twin and the plant read the same verdicts; only their keying differs. Returns
+    (series sampled, [verdict map per USED series])."""
     import scripts.run_specifications as rs
     from adaptive_apex.research.holdout import boundary_for_dated
     shapes = _effect_shapes(lb)
     files = sorted(p for p in CACHE.glob("*_daily.csv"))[::every_k]
     if max_series:
         files = files[:max_series]
-    disagree = 0; inherited = 0; cells = 0; used = 0; per_shape = Counter(); per_shape_n = Counter()
+    per_series = []
     for f in files:
         series = _read_series(f)
         if len(series) < rs.WARMUP + 400:
             continue
-        used += 1
         verdict = {}
         for eff, (fam, shape) in shapes.items():
             cand = rs.GRIDS[fam][1]; fn = rs.SINGLE[fam]
@@ -155,6 +157,15 @@ def i1_inherited_verdicts(lb, *, every_k, plant_shape_keyed=False, max_series=No
                 verdict[eff] = False
             else:
                 verdict[eff] = (sum(on_r) / len(on_r)) > (sum(off_r) / len(off_r))
+        per_series.append(verdict)
+    return len(files), per_series
+
+
+def _i1_reading(lb, sampled, per_series, *, every_k, plant_shape_keyed):
+    """One reading of I1 from the shared verdicts: rule-keyed (the twin) or shape-keyed (the plant)."""
+    shapes = _effect_shapes(lb)
+    disagree = 0; inherited = 0; cells = 0; per_shape = Counter(); per_shape_n = Counter()
+    for verdict in per_series:
         # the loop's iteration order: the first effect of a shape screens; later ones probe
         first_of = {}
         for eff, _ in lb.EFFECTS:
@@ -169,11 +180,24 @@ def i1_inherited_verdicts(lb, *, every_k, plant_shape_keyed=False, max_series=No
                     disagree += 1; per_shape[shape] += 1
             else:
                 first_of[key] = eff
-    return {"series_used": used, "series_sampled": len(files), "every_k": every_k,
+    return {"series_used": len(per_series), "series_sampled": sampled, "every_k": every_k,
             "cells": cells, "inherited": inherited, "disagree": disagree,
             "disagree_share_of_inherited": (disagree / inherited) if inherited else 0.0,
             "per_shape_disagree": dict(per_shape), "per_shape_inherited": dict(per_shape_n),
             "plant_shape_keyed": plant_shape_keyed}
+
+
+def i1_inherited_verdicts(lb, *, every_k, plant_shape_keyed=False, max_series=None):
+    sampled, per_series = _i1_series_verdicts(lb, every_k=every_k, max_series=max_series)
+    return _i1_reading(lb, sampled, per_series, every_k=every_k, plant_shape_keyed=plant_shape_keyed)
+
+
+def i1_both(lb, *, every_k, max_series=None):
+    """CL-1023: (twin, plant) from ONE pass over the series. Field for field what two separate
+    `i1_inherited_verdicts` calls return; the plant's own act, the shape keying, still runs apart."""
+    sampled, per_series = _i1_series_verdicts(lb, every_k=every_k, max_series=max_series)
+    return (_i1_reading(lb, sampled, per_series, every_k=every_k, plant_shape_keyed=False),
+            _i1_reading(lb, sampled, per_series, every_k=every_k, plant_shape_keyed=True))
 
 
 # ------------------------------------------------------------------ I2
@@ -305,8 +329,7 @@ def main(argv=None) -> int:
     lb = _load_loop()
     rep = {"seed": a.seed, "R24": R24}
 
-    i1 = i1_inherited_verdicts(lb, every_k=a.every_k)
-    i1_plant = i1_inherited_verdicts(lb, every_k=a.every_k, plant_shape_keyed=True)
+    i1, i1_plant = i1_both(lb, every_k=a.every_k)   # CL-1023: one pass, both readings
     rep["I1"] = {"rule_keyed": i1, "shape_keyed_PLANT": i1_plant,
                  "green": i1["disagree"] == 0 and i1["inherited"] == 0,
                  "plant_red": i1_plant["disagree"] > 0}
