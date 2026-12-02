@@ -5,7 +5,7 @@ Dispatched from batch B-2026-12-02b (Hussain, 2026-12-02: "all 14 with the four 
 provisionally"). Research to station 3, then the four steps, then a PROVISIONAL build. Keeping or dropping the
 figure check itself is Hussain's: it is a spend (the row's own ruling cell).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Station 1 — RE-VERIFY (R4 steps 1-6, run today)
 
@@ -204,3 +204,63 @@ A research leg (read-only, 2026-12-02) fetched and graded the sources. Grades on
 - **R-CL989-1 (keep or drop):** no source bears on the figure checker's value. The consumer break stays measured
   on our stores only (section 1): what is kept must reach the coordinator's next turn.
 - **Not found:** no peer-reviewed comparison of auto-expiry against reminder-and-review for software trials.
+
+## 12. Step 3 — refine, and the recommendation
+
+### 12.1 R-CL989-2 — RECOMMEND E2 as refined: a declared exit register, raised to the coordinator once per session start, and a nightly check
+
+- **The register** (`adaptive_apex/governance/experiment_exits.py`): each ruled time-boxed experiment is declared
+  with its id, the ledger commit of its ruling and the ruling's own exit sentence quoted, its store, its window
+  (read from the store's first row where the ruling says "from the day it is wired"), and a SUMMARY computed from
+  its own store. Two entries today: `EX-FIGURE-CHECK` (`figure_checks.jsonl`, 7 days) and `EX-COORD-STOP-REPORT`
+  (`coordinator_checks.jsonl`, 7 days). The end is fixed at the ruling (ICH E9).
+- **DUE:** on and after the end day, with no disposition on the ledger. A disposition is a ledger paragraph
+  that names the experiment's id AND carries `RULED`: the same reading the estate already uses for a ruling, so a
+  session's own mention does not clear it. A keep must name its next window (Berman's renewal warning, as shaping).
+- **Where it lands (Piranha: to the owner, with the work attached; Ancker: few, unrepeated):** ONE line per due
+  experiment in amos-assistant's session-start text only (`tools/hooks/session_start.py`), carrying the summary
+  and the question; nothing per turn; nothing when nothing is due. And `HC.governance.experiment_exit` in the
+  nightly, born in SHADOW, AMBER while any exit is due, so the lapse has a dated record even if the coordinator
+  does not start.
+- **Under-collection (pre-mortem 1):** a census test reads `tools/hooks/` and `adaptive_apex/governance/` for a
+  module-level `WINDOW_DAYS` or a report/block mode pair and fails on any module neither declared nor exempted by
+  name with its reason. It cannot see a trial with no such marker; that limit is stated in the module.
+- **Not built:** auto-exit (E3), a time-bomb test (breaks the suite on a date), and any act on either experiment.
+
+**What it does that the check does not require (R3):** it covers every declared experiment, not the figure
+check; the ask carries counts computed from the store, not a session's recollection; and a new hook with a
+window cannot be added undeclared without the census failing.
+
+### 12.2 R-CL989-1 — the keep-or-drop, Hussain's: RECOMMEND K2 with the consumer repaired, or drop
+
+Stated for him, with the measured basis:
+- The week: 44 checked runs, 96 WRONG and 8 STALE, USD 1.899 (about USD 0.27 a day). In a seeded sample of 8 WRONG,
+  3 rest only on `MEMORY.md` (a lead, not a store).
+- **As wired it had no reader**: the coordinator read the store 3 times, all on the wiring day; 0 of 33 RULED
+  notes cite a verdict. Keeping it as wired (K1) is spend with no effect.
+- **Recommendation:** keep it only with two repairs, as a new ask with its own window: (i) the source rule
+  (a verdict resting only on a `research/` note or a memory file reads LEAD), R-CL616-6's offer; (ii) the
+  coordinator's next turn reads the verdicts of its previous presentation (a session-start or prompt line of the
+  latest run's WRONG and STALE), so a WRONG reaches a correction. Otherwise drop it: V3'' (`verify_record`)
+  covers an ask's note claims from 2026-12-03, though not the coordinator's rewording.
+- This note builds neither repair: (ii) is a spend's consumer and only follows a keep.
+
+### 12.3 Pre-adoption checklist (addendum 411) on E2
+
+- reused holdout / hindsight labels: none; the gate plants its worlds, and the live replay is a prediction
+  written before it is read.
+- small N: 2 declared experiments, 3 weeks seen; no rate is claimed.
+- uncounted trials: one gate, run on a fixed and a fresh seed.
+- cost differences: none; the register reads two local files.
+- **a settled ruling it re-opens: none.** It raises the exit both rulings reserved; it decides neither.
+- **an existing module it duplicates: none found** (S3: `capability_inventory` for experiment window, figure check,
+  keep or drop, deadline, due date, expiry, sunset; `health/deferral.py` defers findings, `governance_interval`
+  ages provisionals, neither reads an experiment's end).
+
+### 12.4 What step 4 will pre-register (fixed here)
+
+A gate `scripts/mc_cl989_experiment_exit.py` over planted worlds (random start, window, run day, disposition
+present, absent or a mention without RULED), scoring `due()` against planted truth, with three RED plants (a
+`due()` that never fires; a disposition matcher that accepts a bare mention; a summary that counts a reserved and
+its finished row twice) and the healthy build GREEN on a fixed and a fresh seed; plus a live replay whose
+predictions are written in the pre-registration.
