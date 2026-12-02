@@ -117085,3 +117085,52 @@ LEFTOVERS:
 - research scripts reading `_ohlcv` closes through get_daily_ohlcv outside resolve do not apply the rule, no loop does — `LIMIT — stated in the note`
 
 FILES. Build 2cb13a03: `adaptive_apex/series/vendor_non_trading.py` (new), `adaptive_apex/series/adjusted_source.py` (`AdjustedSource.non_trading`, `as_record`, `resolve`), `tests/test_cl1026_zero_volume_bars.py` (new), `research/R-CL1026-zero-volume-bars.md` (new), `research/measure_cl1026_reach.py`, `research/measure_cl1026_held_reach.py`, `research/measure_cl1026_options.py`, `research/measure_cl1026_sibling_absent.py`, `research/measure_cl1026_before_after.py` (new), `artifacts/cl1026_zero_volume/` (new). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1546 — F95 / CL-801: T′ BUILT as ruled — the paper twin charges each fill its instrument's registry rate on the fill's own bar date, an UNPRICED fill is never a number, and every decision reader restates the paper path EXACTLY at the judge day (session A13, worktree wt-A13; 2026-12-02)
+
+**What was built, and on what authority.** R-CL801-1 option T′ was RULED by Hussain, *"approved"*, in addendum 1538. That word is the build's authority: CL-801 is a kept kind (live orders or money), so no provisional claim could take it. The four steps, the pre-registration and the gate are A3's: `research/R-CL801-1-paper-sig-condition-3.md` sections 4 to 6, and `scripts/mc_cl801_paper_rate.py` run 2, which PASSED on seeds 801, 20261202 and 3034705327 with each of its four plants RED. Build commit 5e967ea2. Each of the five ruled items, and where it is built:
+
+1. **The rate on the bar date.** `step_paper`, `step_paper_averaged` and both delayed paths take a per-fill rate source, `side_rate`. The source is the new `adaptive_apex/testing/paper_rate.py`, whose `registry_side_rate` reads `cost_dial.resolve_cost_dial` on the fill's bar date, known by that date. The rate a side is `dial_bps / 2`; the notional is a placeholder, because the rate is size-invariant. `scripts/t1_paper_run.py` hands every leg `registry_side_rate(inst)`. The class figure still gates admission and is no longer what a fill is charged.
+2. **UNPRICED, never zero.** A bar with no schedule known on its date fills with no charge to equity. Its trade row carries:
+   - `cost.status` UNPRICED, with the registry's reason;
+   - the explicit Perold part as `{"unpriced": reason}`, never a number;
+   - `venue_fees_bps` None;
+   - `cost.equity_charge_bps` 0.0, so a reader can undo exactly what was applied.
+
+   `telemetry_store.write_trade` takes the `cost` record. `averaged_position.rebalance` accepts a zero charge only with `unpriced=True`; any other zero is refused as before (T-R1).
+3. **Readers price at the judge day, or read UNMEASURED.**
+   - `t2_live_run._paper_fills_bps` prices an UNPRICED fill at the judge-day registry, or leaves it out where the judge day has no rate. In that case T2 has no dial for the strategy and gives no verdict.
+   - The T2 sizer (`_budget_for`) and `reporting/trading_headline` read `paper_rate.restated_bar_path`.
+   - A path that cannot be restated is UNMEASURED: the sizer's row says so and sizes nothing; the headline counts the leg in `unmeasured_legs` and in no edge figure.
+4. **The sizer replays the path exactly.** `restate_points` multiplies each point from a fill on by (1+s)/(1+t) for an entry and (1−t)/(1−s) for an exit, where s is the stored charge and t the judge charge. This is the engine's own identity, never an additive netting; the gate measured additive netting up to about 2 bps a step off. `forward_exposure.combine_legs` was extracted unchanged from `bar_path`, so restated legs combine by the one rule. A leg's instrument is read from its key, else from the runner's `bucket_fields` row.
+5. **The stored fills stay.** A row written before the build carries its class figure in `shortfall.explicit`. It is read as what the engine applied, and restated at read time. No stored row is rewritten.
+
+**What it does that the check does not require (R3).** Ruling 737's condition 3 asks only that unpriceable instruments be registered or ruled. The build goes further in three ways:
+- it gives every future admission that precedes its registration a rule (UNPRICED, then restated);
+- it corrects the 76 stored trade rows at read time, without rewriting a row;
+- it carries the same treatment into the averaged engine, which has no live fills yet.
+
+**Measured on our stores** (derived from data: `data/tester/t1_state.jsonl` and `data/tester/telemetry.jsonl`, read only, judge day 2026-12-02; the stores as read are evidence@f60c46768687):
+- 48 strategies have T1 fills, over 76 trade rows.
+- 48 of 48 restate, and 0 read UNMEASURED.
+- The final restated equity against the stored one moves from −113.98 bps (S-BG-10924) to +45.41 bps (S-BG-7669). The class figure under-charged most strategies and over-charged a few, as the note's section 1 found.
+
+**Tests.**
+- `tests/test_cl801_paper_rate.py` is new, with 10 tests:
+  - 8 plants RED on HEAD's engine and readers: I3 bar-date rate, I2 store and reader, I1 exact restatement, item 5's pre-build rows, the `_paper_fills_bps` reader, the rebalance guard and the runner's wiring;
+  - 2 GREEN on HEAD: the twin (no rate source, engine unchanged) and I5 (on the real registry, the side rate is the dial over two and equal at USD 100 and USD 10,000);
+  - all 10 GREEN on the build.
+- Focused set (`tools/suite_time.py focused --run` over the nine paths): 1104 collected, 1104 passed. Live lane: 5 collected, 5 passed.
+- Neighbouring set on the synced head: 243 passed.
+- One existing test pins the runner's call line by text (`tests/test_cl523_cl525_twin_delay.py`). The new argument was placed so that line is unchanged. No test file was edited.
+
+**Logged through the door: CL-1039** (K05, into F95 at amos-assistant's word, because F101-SIZER-OMITS-DEPLOYED-FLAT has no open owner and the door refused OWNER_UNNAMED). The row was drafted by A3 from the gate's run 2. F101's `evidence_sizing.net_of_fixed_fees` nets a fill's flat additively, while the restated path is multiplicative. The cross term is g x flat, about 0.015 bps a step at the live flats. It is a LIMIT, not fixed here: the flat netting is F101's seam (addendum 837). Vault row 77f55e88, door lines 3556c3f9. A3 has deleted its draft.
+
+RULINGS: CL-801 RULED by Hussain, *"approved"* (addendum 1538, R-CL801-1 option T′, items 1-5). This addendum gives no ruling. Questions (a) and (b) of 1538 are not ruled.
+
+LEFTOVERS: re-opening ruling 737 for a declared class fallback in place of UNPRICED is not ruled — `RULING CL-801`
+LEFTOVERS: whether the stored fills should restart the forward window instead of being restated at read time is not ruled — `RULING CL-801`
+LEFTOVERS: F101's flat netting is additive and misses the cross term g x flat, and the row sits in F95 until F101 has an owner — `CL-1039`
+LEFTOVERS: `forward_judge` and `health/milestone_score` read `bar_path` unrestated, and neither was among the decision readers the ruling named — `LIMIT — reported to amos-assistant`
+
+FILES. `adaptive_apex/testing/paper_rate.py` (new), `adaptive_apex/testing/t1_paper.py`, `adaptive_apex/testing/telemetry_store.py`, `adaptive_apex/testing/averaged_position.py`, `adaptive_apex/testing/forward_exposure.py`, `adaptive_apex/reporting/trading_headline.py`, `scripts/t1_paper_run.py`, `scripts/t2_live_run.py`, `tests/test_cl801_paper_rate.py` (new), all in 5e967ea2; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1039 door lines, 3556c3f9); the vault's `05-build/open-items.md` (CL-1039 row, 77f55e88); `MILESTONE_LEDGER.md` (this addendum).
