@@ -331,3 +331,66 @@ proposal; disagreements of any other kind are counted and must be 0.
 **Decision rule.** R is recommended for the build if D1, D2 and D3 hold on both seeds and the
 plant reads RED. If D1 fails, R is dropped (a wrong MET is the one failure this reader must not
 add). If D2 fails, the gap was misidentified (R3: recorded, not rebuilt on the same reading).
+
+
+## 5. Step 4c — results, against the pre-registration at 41b73e18, gate 8c03cd6b
+
+Run 2026-12-02 on the fixed seeds, 400 worlds a cell, 32 cells; record
+`artifacts/mc_cl825_rule_a_open_proposals_results.json`.
+
+| seed | D1 wrong MET (R <= O0 + 0.02) | D2 the block (O0 - R > 0.02) | D3 withdrawn | twin | verdict |
+|---|---|---|---|---|---|
+| 20261202 | **FAILS**, worst cell +0.140 | holds, margins 0.27 to 0.65 | 0 | holds | RED |
+| 20261203 | **FAILS**, worst cell +0.163 | holds, margins 0.30 to 0.67 | 0 | holds | RED |
+
+Plant `--plant-drop-open`: RED on both seeds (D1 worst +0.230 / +0.228; D3 260 / 258 withdrawn).
+The gate can tell the two rules apart.
+
+**By the pre-registered decision rule, R is DROPPED** (*"If D1 fails, R is dropped"*). It is not
+built. No leg, threshold or world is changed to admit it (R3).
+
+**What the result says, stated as a finding and not as a decision.** D2 shows the block is real
+and large under a steady flow with late sweeps, so the gap is not misidentified. D3 shows that no R
+MET was contradicted (NOT_MET) once the same open proposals resolved at their true outcomes. D1,
+as registered, compares R's MET with O0's MET **on the same date**, where O0 abstains; so every
+removed block counts against R as an added MET, whether or not that MET is wrong. A post-hoc
+count, **not pre-registered and deciding nothing**: in the worse worlds of seed 20261202, R read
+MET on 419 records where O0 did not; on 246 of them O0 itself reads MET once every open proposal is
+resolved at its true outcome. The other 173 are not explained by this count. So D1 measured
+something wider than "a wrong MET", and the remaining 173 are unexplained: the leg does not show
+R safe, and R stays dropped.
+
+**What happens next, routed and not taken in this act.** A re-registration with a D1 that
+compares R against the completed record's truth is a change to a check, so it goes as its own
+item (§46.3's spirit for gates), never in the same act as a build. That is offered to
+amos-assistant as R-CL825-2 with this section as its evidence. Until then CL-825 stays OPEN with
+the measured finding, and the reader is unchanged. On our stores this costs one AWAITING_HORIZON
+night per weekly universe proposal; the verdict on those nights would be UNMEASURED BELOW_FLOOR
+either way (section 1).
+
+**Agreement:** the code (an any-open-blocks reader), the ledger (Rule A's ruled clause and S4's
+stated limit) and the research (EMA §7 and Coad §1.2 for curtailment; ICH E9(R1) for outcomes
+that cannot exist) agree that an open proposal which cannot change the verdict should not hold it.
+They DISAGREE with the simulation as registered: D1 does not separate a removed block from a wrong
+MET, so the evidence does not yet show R adds no wrong MET. The disagreement is recorded, not
+resolved in this act.
+
+**Simulation leg:** scripts/mc_cl825_rule_a_open_proposals.py
+
+## 6. CL-828 — built (no ruling)
+
+**Simulation leg (planted run):** tests/test_cl828_f53_gate.py
+
+`scripts/mc_f53_milestone_score.py`: the oracle for measures 1, 5 and 6 reads AWAITING_HORIZON,
+true by construction because the gate's RUN_ON (2026-10-08) precedes the ruled S1-1 window
+(the first book date after 2026-11-16; asserted in code); measure 7's worlds are planted in Rule
+A's shape (`raised`/`resolved` rows), one store per class, with states absent, considered, raised,
+below, scored and failed, and decoys after RUN_ON; a class failing Rule A reads NOT_MET whatever
+the other class reads, as `read_adaptation_record` orders it. Each struck line is kept struck in
+place. Gate: seeds 20261008 and 20261009 GREEN, 0 disagreements, 5 of 5 plants RED; fresh seed
+20261202 GREEN. Plant on the HEAD gate (052d42cd): 60 of 60 worlds disagree (RED); twin (every
+wrong scorer still RED) holds before and after.
+
+**What the mechanism does that the check does not require (R3):** the gate now exercises Rule A's
+NOT_MET and BELOW_FLOOR paths and a lookahead decoy on measure 7, which the green verdict alone
+does not need; measure 5's live-vault input is stated as outside any planted root.
