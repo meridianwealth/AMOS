@@ -2779,6 +2779,9 @@ FAULT_CLASS: Dict[str, str] = {
     # Kraken dust_floor returns 0.0 for an unread ordermin; consumer says
     # None, never zero (L23 a)
     "CL-1034": "K05",
+    # design: a cluster whose open rows all wait on his act should read not
+    # handable, without needing a pool word
+    "CL-1035": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
