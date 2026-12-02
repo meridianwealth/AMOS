@@ -269,6 +269,20 @@ def hook_errors_line(live, on: str):
             f"PreToolUse hook raised ({', '.join(kinds)}); it fails open (addendum 996)")
 
 
+def hook_drift_line(tree: str):
+    """F171 / CL-691, R-CL691-1 H1 (PROVISIONAL): one line when this tree's hook settings or hook
+    files differ from its committed bytes, else None. Printed here, it TELLS the session and, as
+    this hook's output is kept in the session's own transcript, RECORDS the hook state it ran
+    under; nothing else records that (research/R-CL691-1-session-routing-four-steps.md)."""
+    from adaptive_apex.governance import repo_watch as RW
+    drift = RW.hook_drift(tree)
+    if not drift:
+        return None
+    names = ", ".join(f"{p} ({s})" for s, p in drift)
+    return (f"HOOKS UNCOMMITTED IN THIS TREE: {names}. This session runs hook settings no commit "
+            f"records; a settings change is Hussain's typed act, and R-LAW-3's managed file is his to install.")
+
+
 def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=None,
             now=None) -> str:
     from adaptive_apex.governance import shell_law as SL
@@ -287,6 +301,12 @@ def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=Non
         parts += collision_lines(event, session, sessions_dir)
     except Exception as e:                  # noqa: BLE001
         unread.append(f"the session registry ({type(e).__name__}: {e})")
+    try:                                    # F171 / CL-691 (R-CL691-1 H1): before the budget can cut it
+        line = hook_drift_line(project)
+        if line:
+            parts.append(line)
+    except Exception as e:                  # noqa: BLE001
+        unread.append(f"the hook drift ({type(e).__name__}: {e})")
     if session:
         try:                                # F148 / CL-615: where each open hand's build WAS
             parts += ["", progress_lines(session, cwd)]

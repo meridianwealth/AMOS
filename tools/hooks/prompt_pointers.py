@@ -11,6 +11,9 @@ note matched only on its own words is NOT attached here (measured live on
 session's context by Claude Code. Capped at `CAP` characters, under the
 documented 10,000-character hook output cap.
 
+WHAT IT SKIPS (F171 / CL-691, R-CL691-1 P1, PROVISIONAL): a prompt nobody typed, a peer
+message, a task notification or a subagent's report, read by its first line (`untyped`).
+
 WHAT IT NEVER DOES: block a prompt or fail one. A missing pointer file, a
 short prompt, no match, or ANY error prints nothing and exits 0: a pointer is
 help, and a broken helper must cost the session nothing. Writes nothing.
@@ -34,10 +37,30 @@ MIN_WORDS = 3
 #: 0.02 and 0.07. A raw-score floor cannot do this: a noisy hand-off scored 46
 #: and a correct answer 3.
 MIN_SHARE = 0.2
+#: F171 / CL-691, R-CL691-1 option P1 (PROVISIONAL; research/R-CL691-1-session-routing-four-steps.md):
+#: the first lines of a prompt nobody TYPED. Claude Code runs this hook on peer messages, task
+#: notifications and subagent reports too (hooks reference, grade A), and documents no field naming
+#: a prompt's origin, so the test reads the text. Measured on the estate's transcripts, not assumed:
+#: every one of 4,192 peer and task prompts since 14353a35 begins with one of these, and none of
+#: 1,055 typed ones does (gate scripts/mc_r_cl691_1_routing.py, C1 and C2r). The share floor already
+#: served none of them a row; this saves the hook's run (about 3 s unloaded) on each.
+UNTYPED_FORMS = ("Another Claude session sent a message", "<cross-session-message",
+                 "<agent-message", "<task-notification>")
+
+
+def untyped(prompt: str) -> bool:
+    """True when the prompt's first non-blank line begins with an UNTYPED_FORMS entry."""
+    for line in (prompt or "").splitlines():
+        s = line.strip()
+        if s:
+            return s.startswith(UNTYPED_FORMS)
+    return False
 
 
 def text_for(prompt: str, pointers_text: str) -> str:
     """What the hook prints for `prompt`, or "" when nothing should be said."""
+    if untyped(prompt):                     # R-CL691-1 P1: before any import or search
+        return ""
     sys.path.insert(0, ROOT)
     from adaptive_apex.governance import pointer_file as pf
     if len(prompt.split()) < MIN_WORDS:

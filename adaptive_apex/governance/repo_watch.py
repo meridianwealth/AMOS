@@ -119,6 +119,38 @@ def hook_files(repo, managed: str = MANAGED_SETTINGS) -> Dict[str, Optional[str]
     return out
 
 
+def hook_drift(tree, paths=(PROJECT_SETTINGS.replace(os.sep, "/"), "tools/hooks")) -> Optional[List[Tuple[str, str]]]:
+    """F171 / CL-691, R-CL691-1 option H1 (PROVISIONAL; research/R-CL691-1-session-routing-four-steps.md):
+    the hook settings and hook files of `tree` whose CONTENT differs from the tree's HEAD, as
+    (status, path), plus the untracked ones as ("??", path). [] when the tree runs exactly the
+    committed hooks; None when git could not be read.
+
+    THE GAP. `hook_files` hashes the same files, and `compare` names a change BETWEEN two
+    fingerprints of one run (R-LAW-3's "meanwhile"). A change made before a window opens, and
+    never committed, reads as no change: measured 2026-12-02, the live tree ran an uncommitted
+    `.claude/settings.json` (a hook made async) that no commit or record named. Every session in a
+    tree runs that tree's hooks (`${CLAUDE_PROJECT_DIR}`), so this is the hook state a session RAN.
+
+    Content after git's own normalisation (`git diff --name-status HEAD`), never `git status` or
+    raw bytes: under core.autocrlf a line-ending-only rewrite reads ` M` to status and to a byte
+    comparison while git's content comparison reads it clean (gate C4; pre-registration amended at
+    0ecefd33). Reports; refuses nothing; the managed file stays R-LAW-3's, Hussain's act."""
+    found: List[Tuple[str, str]] = []
+    try:
+        diff = _git(tree, "diff", "--name-status", "HEAD", "--", *paths)
+        others = _git(tree, "ls-files", "--others", "--exclude-standard", "--", *paths)
+    except OSError:                         # no such tree: unreadable, never "no drift"
+        return None
+    if diff is None or others is None:
+        return None
+    for ln in diff.splitlines():
+        if ln.strip():
+            st, _, p = ln.partition("\t")
+            found.append((st.strip(), p.strip()))
+    found += [("??", p.strip()) for p in others.splitlines() if p.strip()]
+    return found
+
+
 def _new_commits(repo, old: Optional[str], new: str, others: List[str]) -> List[dict]:
     """Commits reachable from `new` and not from `old` (or, for a created ref,
     from any ref that existed before)."""
