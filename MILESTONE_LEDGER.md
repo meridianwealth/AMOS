@@ -115773,3 +115773,48 @@ LEFTOVERS: the H37 block of the governing master said the opportunity list was a
 LEFTOVERS: R-CL106-1 is self-resolved and waits on Hussain's confirm - `RULING CL-106`
 LEFTOVERS: the cited-values detector does not read a false claim within 100 characters of any basis word - `LIMIT - CLAIM_REACH chosen a priori in addendum 594, stated and not changed under R3`
 LEFTOVERS: a ruling given only in chat and never written down cannot be recovered for the four figures labelled a priori or source-adopted - `LIMIT - by design, the written record is the only owner a reader can follow`
+
+## Addendum 1509 — F217-TIMING-LEAK-AND-ROLLING-HOLDOUT / CL-774 BUILT PROVISIONAL (R-CL774-1, four steps READY) and CL-1030 FIXED: the timing permutation is recorded on the plant pairs and is NOT the leak criterion; the MinTRL retry block at a target Sharpe is recorded, its bar waits on Hussain; a forward retry is no longer rolled from a pre-sample read (session A10, worktree wt-A10, 2026-12-02)
+
+Session A10, worktree wt-A10. Cluster F217-TIMING-LEAK-AND-ROLLING-HOLDOUT, dispatched from batch B-2026-12-02 (Hussain, 2026-12-02: "batch approved and sessions cleared with build order called"). Row CL-774 (register L28 (a) and (d); L32 (c) is the same item as (d)). Row CL-1030, logged by this hand during step 4.
+
+**The four steps** are in `research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md`, and `tools/ask_readiness.py` reads them READY at a2544305. Commits: step 1 29f6bbf3, step 2 a265bc4a, step 3 bc3c5c2f, pre-registration fe00af58, gate `scripts/mc_cl774_retry_window.py` committed alone at 8a815bd2, results 0c0a6723 (run `research/R-CL774-gate/run_8a815bd2.json`, fresh seed 20261202). The graded sources are in `research/R-CL774-gate/sources.md`.
+
+**(a) Measured on the sealed plant store's real pairs, as CL-191 asked.** `research/measure_cl774_plant_timing.py` re-ran the real judge on seed 20261108: 192 of 192 rows reproduce the stored g2 and final, and the truth hash matches the manifest. On the 82 pairs whose candidate differs:
+- the leaked candidate's development-window p is LOWER on 66 (shift -0.634 sd, AUC 0.69), the reverse of the synthetic +1.326 sd;
+- a 0.05 door would admit 31 leaked against 10 honest;
+- paired, timing carries the fact g2 already carries (66 against 65 of 82).
+
+No source read uses a permutation statistic as a leak detector: White 2000, PBO and Kaufman et al. are A; bioLeak (E) argues against.
+
+**(d) Measured on the live stores.** The retry block as built is the failing read's own MinTRL: a median of 9,910 bars daily, and infinite at a holdout Sharpe of zero or below. So no failed cell can ever roll. MinTRL at an annual Sharpe of 1.0 is about 2.7 years of bars at every interval. The gate reads BUILD Rd-1 PROVISIONAL by its registered rule:
+- every plant behaves as registered under both seeds;
+- 0 verdicts changed;
+- passed cells identical (49);
+- a daily failed cell would wait a median of 771 bars (minimum 344).
+
+**What was built, 4b018cf7 (re-landed after syncing over A2's d955ce73):**
+- **CL-1030 fixed.** `adaptive_apex/research/holdout_discipline.py` `decide` measures the forward roll from the last FORWARD read, and `read_prior` marks a PRESAMPLE_RETRY read `presample`. The one RETRY_ALLOWED on the record, CTAS.US stoch_rsi 1d on 2026-11-06, was rolled 2,253 - 335 when 9 bars were new.
+- **R-CL774-1 (d), Rd-2 (record only), PROVISIONAL.** Every decision carries `required_at_target`: MinTRL at `RETRY_TARGET_SHARPE_ANNUAL` = 1.0 (chosen a priori: the plant harness's strongest planted edge), by Bailey and López de Prado (2012) eq. 13, with the latest forward read's own holdout moments. `scripts/loop_background.py` `_prior_cell_rows` now carries those moments. **No bar moves.**
+- **Rd-1 (the bar itself) is NOT built**, against step 4's verdict, and the reason is stated here. `tests/test_cl140_holdout_discipline.py::test_a_failed_cell_retries_only_at_the_minTRL_block_plus_the_embargo` pins addendum 643's bar as built, and R3 forbids changing a check in the same act as a build. Rd-1 and that test's change are one act for Hussain's word.
+- **R-CL774-1 (a), Ra-1, PROVISIONAL.** `scripts/plant_strategies.py` keeps the judge's timing block on every verdict row (`timing_dev`), and `paired_timing` reproduces step 1. `adaptive_apex/research/selection_overfit.py`'s *"The timing permutation can"* is struck, with a dated note. The weekly print in `adaptive_apex/health/plant_weekly.py` is NOT built: A8 holds that file for CL-1028 (F20).
+
+**Tests.**
+- `tests/test_cl774_retry_window.py`: 7 passed. The CL-1030 plant read RETRY_ALLOWED on HEAD before the fix; its twin was GREEN on HEAD.
+- Focused set (`tools/suite_time.py focused`): 2,941 collected, 2,936 passed, 4 failed, 1 skipped. None of the 4 is this build's:
+  - `tests/test_cl115_cited_rulings.py` (two tests): R-EST-16 is cited in `scripts/mc_cl106_cited_owners.py`;
+  - `tests/test_done_index.py::test_no_row_in_the_register_is_a_false_done`: register rows CL-97 and CL-729;
+  - `tests/test_f21_ninth_fold.py::test_cl533_a_landing_with_no_code_is_not_relevant`: a git "Permission denied" writing an object, and it passes alone.
+- Live lane: 43 collected, 43 passed.
+- After the re-landing sync: the owning tests (`tests/test_cl774_retry_window.py`, `tests/test_cl140_holdout_discipline.py`, `tests/test_cl285_presample_seam.py`, `tests/test_f01_selection_overfit.py`), 71 passed.
+
+**Also logged by this hand:** CL-1028 (F20, owner A8): the weekly plant harness has been dark since seed 20261108 while `HC.plants.harness` read GREEN. Vault 9f72b477, door efb8db5c.
+
+RULINGS: R-CL774-1 PROVISIONAL, self-resolved and sent to amos-assistant with its break-test on 2026-12-02. (a) The timing permutation does NOT become the leak gate's criterion; it is recorded (Ra-1, built). (d) The retry block is MinTRL at an annual Sharpe of 1.0 (Rd-1). It is recorded only (Rd-2, built), and the bar waits on his word together with the test that pins 643's bar as built. Fallback: Rd-2 stands as built. CL-1030: none (eng, no).
+
+LEFTOVERS:
+- R-CL774-1 (d)'s bar, Rd-1, waits on Hussain together with the change to the test that pins 643's bar as built — `RULING CL-774`
+- the weekly paired timing print in plant_weekly waits on A8's release of that file (CL-1028, F20) — `LIMIT — weekly timing print unbuilt`
+- the 541 older failed reads carry no holdout moments, so their required_at_target reads None until each cell is re-read — `LIMIT — older rows carry no moments`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Build 4b018cf7: `adaptive_apex/research/holdout_discipline.py`, `adaptive_apex/research/selection_overfit.py`, `scripts/loop_background.py`, `scripts/plant_strategies.py`, `tests/test_cl774_retry_window.py`. Research: `research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md`, `research/R-CL774-gate/`, `research/measure_cl774_plant_timing.py`, `research/measure_cl774_mintrl_window.py`, `research/analyse_cl774_plant_timing.py`, `scripts/mc_cl774_retry_window.py`. Vault rows CL-1028 (9f72b477) and CL-1030 (e02dd6d5).
