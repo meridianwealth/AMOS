@@ -450,3 +450,15 @@ reading.
 - They still disagree on hunt alone, where the saving is small and the lost check is 2 GREENs in 23 runs.
 
 *Dated note, 2026-12-02 (session A7):* with step 4 done, the step-line near the top of this note is struck, because the note now carries its simulation leg and its Agreement line.
+
+*Dated note, 2026-12-02 (session A7): R-CL990-1 is taken PROVISIONALLY as recommendation (a), on amos-assistant's word
+under the kickoff's rule (a self-resolved provisional, addendum 718). It goes on Hussain's list, and (b) stays his option.*
+- **What (a) is:** interim (ii). The four G-GROWN gates keep running, and keep failing, until their growth rows
+  CL-1021..CL-1024 are fixed. No withhold mechanism is built.
+- **Nothing is built for it.** It is the status quo under addendum 984.
+- **The break-test:** section 5's replay. f12's 4 lane REDs (digest 1af15c2b, CL-1021) and f100's 22 GREENs
+  are verdicts a carry or a withhold would have hidden.
+- **What (a) costs:** about 13.3 gate-h a day (291.9 over 22 days), less what the growth fixes recover.
+- **What would overturn it:**
+  - Hussain ruling (b): withhold mc_hunt_by_shape alone, 32.7 gate-h saved and 2 GREENs hidden over 12 days.
+  - A growth row that stays open long enough that the burn outweighs the lost checks.
