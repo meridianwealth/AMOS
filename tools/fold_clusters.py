@@ -1306,7 +1306,7 @@ CLUSTERS = (
     Cluster(
         key="F95-PAPER-FX-NOTIONAL-FREE",
         mechanism="paper charges fx a notional-free class fraction, so a per-order minimum that binds at the traded size never reaches the charge",
-        rows=("332", "345", "801", "1039"),
+        rows=("332", "345", "801"),
         founded_on=("332",),
         files=("scripts/t1_paper_run.py", "adaptive_apex/testing/asset_access.py"),
         tier=2,
@@ -1378,7 +1378,7 @@ CLUSTERS = (
     Cluster(
         key="F101-SIZER-OMITS-DEPLOYED-FLAT",
         mechanism="the evidence sizer reads the paper path's returns, which carry the paper charge only, while T2 restates every fill with the deployed size's fixed fee; the two readers of one fill disagree on its cost",
-        rows=("346",),
+        rows=("346", "1039"),
         founded_on=("346",),
         files=("adaptive_apex/testing/evidence_sizing.py", "scripts/t2_live_run.py"),
         tier=3,
