@@ -234,3 +234,42 @@ own TradeVolume agree on the rungs. They **disagree** with 479 / CL-778 / F212 (
 AoP route and the tier) and with 360 / the code's docstrings (whether the public page
 applies). The code and the ruling disagree on whether the ruled act can be priced at
 all: it cannot (arm C).
+
+## 11. The door row for P, drafted and REFUSED OWNER_BUSY (2026-12-02)
+
+`tools/log_fault.py --draft ... --write` refused: *"ONE HAND PER SESSION (CL-692 / R-CL667-1, CL-730): A15 still holds F212-KRAKEN-TIER-ROUTE#1 ... hand F269-KRAKEN-AOP-RUNG to a free session"*. Nothing was written. The owner is the assistant's to choose; the draft is kept here whole so it survives a clear, and it is run as-is with `assign_to` set to the session the assistant names:
+
+```json
+{
+ "fault": "**[COST]** The committed Kraken fee ladder cannot express a rung reached through Assets on Platform. `KRAKEN_SPOT_RETAIL_LADDER` keys its rungs on 30-day volume alone, so after the act ruled YES in addendum 379 (USD 20,000 of plain fiat parked, Kraken Pro tier 3, 0.38% taker), the first TradeVolume read stating 38 bps at today's volume raises `LadderContradiction`, and every Kraken cost lookup refuses instead of getting cheaper. Addendum 369's build-order item 26 (the AoP-conditional tier schedule, ruled engineering: 'The capital decision itself is Hussain's and is NOT a build') was never built.",
+ "where": "`adaptive_apex/execution/fee_ladder.py` (`FeeLadder`, `resolve_rung`'s R4 (a) check); `adaptive_apex/execution/cost_registry.py` (`KRAKEN_SPOT_RETAIL_LADDER`, the lookup at ~1034)",
+ "today": "Prices Kraken at 80 bps, correctly while no AoP is held. The day the ruled act is taken, it refuses every Kraken price (measured). If the venue does not surface the AoP rung in TradeVolume, it silently over-charges 80 against 38.",
+ "evidence": "measured 2026-12-02 by A15, scripts/measure_f212_kraken_tier_route.py at 7395c7ae: arm C (planted same-day row, 38 bps at vol30 18.34087) raises 'the committed ladder puts a 30-day volume of 18.34087 on the 80.0 bps rung, and the venue measured 38.0 bps on 2026-12-02 ... R4 clause (a)'; arm B (60 at 2,600) and arm D (80 at 18.34) resolve. Grep AoP / assets-on-platform in adaptive_apex: 0. Venue: AoP is N/A at tiers 1-2 and USD 20K at tier 3 (https://support.kraken.com/articles/cross-platform-fee-tier-changes, read 2026-12-02); research/R-CL778-kraken-tier-route.md sections 3, 7, 9 (96dfca03).",
+ "why": "F212 / CL-778 step 1 (session A15): the precondition of the ruled act, separate from the route choice. It fails whichever route Hussain picks, if AoP is ever held, and it is ruled engineering (addendum 369 item 26), so it should not wait behind a money ruling.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K09",
+ "class_comment": "AoP-conditional Kraken rung ruled (add. 369 item 26) and never built; the ruled act would make the ladder refuse",
+ "owner_module": "adaptive_apex/execution/fee_ladder.py",
+ "new_cluster": {
+  "key": "F269-KRAKEN-AOP-RUNG",
+  "mechanism": "the fee ladder resolves a venue rung from 30-day volume alone, so a rung the venue grants through Assets on Platform (ruled act, addendum 379) is off-ladder and refuses every Kraken price",
+  "files": [
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/cost_registry.py"
+  ],
+  "tier": 1,
+  "note": "logged by A15 from F212 / CL-778 step 1 (research/R-CL778-kraken-tier-route.md 96dfca03); attaches to register row X17 as its engineering precondition; ruled engineering by addendum 369 item 26, so not ruling-blocked; do not take the act (park fiat) before this lands"
+ },
+ "not_joined": {
+  "F212-KRAKEN-TIER-ROUTE": "its mechanism is the operator's route choice and act (money, ruling-blocked); this is the registry's inability to price the ruled act, which is engineering and would be wrongly parked behind the ruling",
+  "F10-LOOP-COST-INPUT": "its mechanism is the loops' cost input; this is the ladder's rung resolution",
+  "F114-STATED-GAPS-SHAPE": "its mechanism is the shape of stated gaps; this is a missing rung route",
+  "F128-UNPRICED-T2-REGISTRATIONS": "its mechanism is unpriced T2 registrations; this is a registered venue whose ruled tier route cannot be priced"
+ },
+ "assign_to": {
+  "session": "A15",
+  "handed_by": "A15"
+ }
+}
+```
