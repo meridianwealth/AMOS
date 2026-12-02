@@ -222,3 +222,35 @@ O5 changes one check, keeps F65 unmoved, and answers each pre-mortem item:
 - the occasion statistic A0 (R-CL203-1);
 - Rule A and S1-7 (O-1, the owner's question);
 - re-tiering F130, which is recommended to the assistant.
+
+## 12. Step 4: pre-registration (committed before the gate script exists and before any deciding run)
+
+**Gate.** `scripts/mc_cl516_registration.py`. It is committed alone, after this section and before any scored run. It imports F59's `world()` unchanged and adds a level-step world beside it. It measures O5's criteria as section 11 fixed their forms. It writes nothing except an artifact under `artifacts/mc_cl516_registration/`.
+
+**Seeds.**
+- Development seeds already spent: 7, 11, 13, 17, 19, 23 (section 1), 8800000+ (section 9). None is reused below.
+- **Deciding rate seeds: 5160001, 5160002, 5160003**, 200 worlds a cell, the world seed `seed * 100000 + i` as F59's `_rates` does.
+- **Deciding plant seeds: 5160101..5160120** (20).
+- One fresh seed, the run day's ordinal, is RECORDED and never decides.
+
+**Labeller.** The live labeller only (FILTERED-2 plus rule E at the measured head). The run records `LABELLER_VERSION` and refuses if it is not `FILTERED-2`.
+
+**Criteria, per deciding rate seed. All must hold on all three seeds.**
+- **C1 size**: the corrected occasion rate on the healthy twin (drift 0) is at most 0.10 (`SIZE_BAND[1]`). Basis: F59's ruled band top, kept. The 0.01 floor is recorded and not judged.
+- **C2 power**:
+  - the corrected rate at the gated alternative (volatility level x3.0 over the last 750 bars) is at least **0.75**, and it is non-decreasing across k = 1.5, 2.0, 3.0 at L = 750.
+  - Basis, chosen a priori: 0.75 means the alarm fires on three healthy-to-broken transitions in four at a change twice R-EST-3's 1.5 separation floor. Disclosed: 88-89% was seen in development at 100 worlds. The bound sits about 5 SE (200 worlds) below that, so the decision tests "alive", not a fitted figure.
+  - RECORDED, never judged: k = 0.75, 1.25 and 1.5 at L = 500 and 750 (the estate's measured range is 0.73-1.45), and F59's three slow drifts.
+- **C3 uncorrected**: on the healthy twin, raw (uncorrected Kupiec) is at least **0.25** and corrected is at most 0.10. Basis, a priori: 0.25 is five times alpha (0.05), a statistic firing at five times its size is no alarm, and the bound is stated against alpha, not against the 42.5-47% seen.
+
+**Criteria, on the 20 deciding plant seeds.**
+- **C4 hindsight precondition rule.** The plant's drift is the smallest |d| in the grid -0.0001, -0.0002, ..., -0.0006 at which `probe_vol_quantile` RAISEs on all six development seeds (computed inside the gate from those seeds; section 1 predicts -0.0003). On each plant seed the plant takes the first of ten worlds (`seed * 10 + j`, j = 0..9) that RAISEs at that drift. Judged: a raising world is found on 20 of 20, and the plant reads RED (the seam returns INCONCLUSIVE and the hindsight read is scorable) on 20 of 20.
+- **C5 dead statistic.** With `coverage_test`'s `significant` forced False, C2 reads RED on every deciding rate seed.
+- **C6 pin.** The registered dict (`LABELLER_VERSION`, `THRESHOLD_DEPTH_BARS`, `EVIDENCE_DEPTH`, `MEDIAN_FLOOR`, `COVERAGE_ALPHA`, live `vol_quantile`, and the probe status vocabulary RAISE / DECLINE / NO_OCCASION / UNTESTABLE / STALE_EVIDENCE) equals the live one. Each single-field planted mismatch, one per field, reads STALE REGISTRATION RED.
+
+**R24.** RED plants: C5 dead statistic, C6 mismatches, the hindsight plant on its fitted window, and the over-size plant (the uncorrected statistic scored against C1, which must read above 0.10). GREEN: the healthy twin meeting C1 and C3 on the same worlds.
+
+**Decision rule.**
+- All of C1-C6 hold: O5 is adopted as registered, and section 11's build carries exactly these numbers into `scripts/mc_f59_regime_proposals.py`.
+- Any criterion fails: O5 is NOT adopted as registered. The failure is reported, the gate is not re-tuned on these seeds, and the accepted-reds entry stays.
+- Nothing in this section is amended after the gate script is committed. An amendment before that is struck in place with its reason.
