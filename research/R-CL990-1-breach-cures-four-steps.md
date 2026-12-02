@@ -257,3 +257,103 @@ gate-hours" and "about 9.5 gate-hours a day". Re-adding the table in section 1.2
 97.6 + 93.4 + 70.7 + 30.2 = **291.9 gate-hours, about 13.3 a day over 22 days**. Found while drafting the door rows
 CL-1021..CL-1024, which carry the corrected figure. The recommendation does not change. Those four rows were
 logged through the door on 2026-12-02 (vault f2fd5e44, code f1785d77), each joined to F118.
+
+*Dated correction, 2026-12-02 (session A7), found while drafting step 4a; R4 step 2 (the mechanism's own
+docstring) answered it, and step 3 skipped that step:* interim (i) above says a carry *"in CL-474's
+accepted-red form ... stops the burn"*. **It does not.** `adaptive_apex/governance/accepted_reds.py` says of
+itself: *"A selected gate reads ACCEPTED only when: its verdict is RED (a ruling that accepts a criterion says
+nothing of a TIMEOUT or an ERROR)"*. An accepted gate is still RUN: `release_gates.reading` reads its output
+after the run. So CL-474's form saves no gate-hour, and it accepts none of the four's TIMEOUTs. All four time
+out inside their budgets in the lane, and f12 does so even solo (12,167 s against 9,427 s).
+
+Searched before saying no other mechanism exists: `release_gates.py`, `promotion.py`, `gate_copy.py`,
+`accepted_reds.py` and `tools/suite_time.py`, grepped for quarantine / exempt / withheld / deselect / NOT_RUN.
+The only hits are `suite_time.py`'s deselection of live-state TESTS, which is not a gate. No release-gate
+mechanism leaves a selected gate unrun.
+
+**So the interim that stops the burn is a mechanism that does not exist yet:**
+- **(i') WITHHOLD:** a selected gate whose growth row is OPEN is not run. The reading names it WITHHELD with
+  its row, and it never reads GREEN.
+- It is a new mechanism in the release gate, and the ask changes with it. The ask is now: may a gate be
+  withheld while its growth row is open (i'), or does it run until fixed (ii)? CL-474's form (i) is dropped
+  as an interim: it cannot be made honest for a TIMEOUT.
+- **What (i') loses:** every verdict the gate would have given while withheld. A GREEN hidden is a check lost.
+  A RED hidden is a real defect on the code, unseen. Step 4 measures both on the record.
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+**The question.** For each G-GROWN gate, what would WITHHOLDING it (i') have saved on the record, and what
+verdicts would it have hidden? Is the answer the same for all four, or does it split?
+
+**The gate:** `scripts/mc_rcl990_1_withhold_replay.py`. It is committed alone, after this section. It is a
+replay of `data/governance/gate_verdicts.jsonl` in the LIVE tree (`governance/live_root`), read only. It has no
+randomness and runs no gate.
+
+**Snapshot:** only rows dated through 2026-11-30 are read, the same `run_on` as the reader's and step 1's
+figures.
+
+**The window, per gate:**
+- Rows of that gate, every source and both sides, dated from the entry's recorded date (read by
+  `adaptive_apex/health/gate_budgets.entries`, the reader's own parse) through 2026-11-30.
+- **The withhold window** starts on the gate's FIRST breach day: the first day of a TIMEOUT whose seconds
+  reached its budget. A growth row could exist no earlier, so a withhold could start no earlier. Nothing
+  before that day is counted as saved or hidden.
+
+**The figures, per gate, over its withhold window:**
+- `runs`: the rows.
+- `saved_h`: the sum of their seconds over 3,600. This is what withholding saves, every verdict included.
+- `hidden_green`, `hidden_red`: the GREEN and RED rows. These are the verdicts withholding would have hidden.
+- `finished_share` = (hidden_green + hidden_red) / runs.
+- The distinct `gate_digest`s of the hidden REDs are printed, so a RED is tied to the code it read.
+
+**The decision, read once per gate:**
+- **WITHHOLD-CANDIDATE:** `finished_share` ≤ 0.10 AND `hidden_red` = 0. The gate gave a verdict in at most
+  1 run in 10, and none of them was a red on the code. Withholding loses almost nothing the record shows it
+  gave.
+- **RUN-ON:** anything else. Withholding would have hidden verdicts the closes used.
+  - If `hidden_red` > 0, it is printed as **RUN-ON (HIDES RED)**: a withhold would have hidden a defect.
+
+**The basis of 0.10 (chosen a priori):**
+- A close that selects a gate runs it on up to two sides (head and base), so 1 in 10 runs is about one
+  verdict per five selecting closes. Below that, the lane is not using the gate as a check.
+- No verdict counts were read before choosing it; step 1's table counted TIMEOUTs and their hours only.
+- The bar is deliberately strict: a hidden verdict costs a check, a saved hour costs nothing but time.
+- Zero hidden REDs is not a threshold. It is the rule that a withhold must not hide a defect that the record
+  shows the gate found.
+
+**The plants.** Each must read as stated, or no verdict is read:
+- **P-ALLOUT (RED, must alarm as WITHHOLD-CANDIDATE):** a synthetic gate, budget 1,000 s, recorded
+  2026-11-01. It has one TIMEOUT at 1,000.5 s on 11-05, then 19 more TIMEOUTs. It must read
+  WITHHOLD-CANDIDATE, with saved_h = 20 × 1,000.5 / 3,600 (±0.01) and hidden 0/0.
+- **P-ANSWERS (the green twin, must stay RUN-ON):** the same gate and the same first breach. The 19 later
+  rows are GREEN at 400 s instead. It must read RUN-ON with hidden_green 19. That twin differs from the plant
+  only in whether the gate answers.
+- **P-HIDESRED:** the same as P-ALLOUT, with one of the 19 rows RED. It must read RUN-ON (HIDES RED), though
+  its finished_share is 1/20 ≤ 0.10.
+- **P-WINDOW:** P-ALLOUT, plus 5 GREEN rows dated BEFORE the first breach and 5 rows dated 2026-12-01. The
+  reading must equal P-ALLOUT's exactly. That proves the window bounds.
+- **P-RECONCILE:** the four gates' TIMEOUT-under-budget gate-hours, summed over each entry's window, equal the
+  reader's 291.9 (±0.2), recomputed by calling `gate_budgets.read` on the same snapshot. If they disagree, the
+  replay does not read the store as the reader does, and no verdict is read.
+
+**R24 literal:** red = P-ALLOUT and P-HIDESRED; green = P-ANSWERS. The same path: every plant and every live
+gate goes through one function, `withhold_reading(rows, budget, recorded)`. Seeds: *"none: a deterministic
+replay of a snapshot (rows dated through 2026-11-30)"*.
+
+**What each outcome does (stated before the run):**
+- **All four WITHHOLD-CANDIDATE:** the ask is (i') for all four, with the saved gate-hours and the hidden
+  counts.
+- **A split:** the ask is (i') only for the WITHHOLD-CANDIDATEs. The RUN-ON gates stay on (ii) and are named
+  with their hidden counts.
+- **None:** the ask is dropped. (ii) stands, and the door rows CL-1021..CL-1024 are the whole cure.
+- **f12:** its solo run is RED (S1). Any lane RED of f12 in its window makes it RUN-ON (HIDES RED). The
+  recommendation does not overrule that.
+
+**The limits, stated before the run:**
+- The record is the verdict a contended lane gave, not the gate's solo verdict. A TIMEOUT hides whatever the
+  gate would have said.
+- So a WITHHOLD-CANDIDATE is "the lane got almost nothing from it". It is not "the gate has nothing to say":
+  f12's solo RED shows the difference.
+- That is why the decision is (i') only while a growth row is OPEN. The row's owner runs the gate solo, and
+  the withhold hides nothing the owner does not see.
+- `saved_h` counts the past. It is no forecast: closes select a gate by what changed, and that mix moves.
