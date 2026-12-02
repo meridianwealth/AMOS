@@ -291,3 +291,43 @@ scheduler-order artefact to the real blocker. O3 (a grace period) is not carried
 nothing R lacks. The step 4 simulation must show R's wrong-MET rate no higher than today's reader
 plus 0.02 in worse worlds, a lower stuck-UNMEASURED rate in fair worlds under a steady flow with
 late sweeps, and that no R MET is withdrawn as NOT_MET by the same proposals' later resolution.
+
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+**Four-step: step 4 of 4**
+
+**Gate:** `scripts/mc_cl825_rule_a_open_proposals.py`, committed ALONE after this section and
+before any scored run, with an `R24` literal. **Seeds:** fixed 20261202 and 20261203; a fresh seed
+on demand. **Worlds:** 400 per cell per seed.
+
+**World generator.** A record of W = 26 weekly sweeps per class. Each sweep raises a proposal with
+probability q (0.5 or 1.0: the steady flow of the row). Horizon h = 1 week (universe, as on our
+stores) or 9 weeks (regime, 63 bars), window = h. Each resolution is late by one week with
+probability p_late (0, 0.3); a proposal stops (never resolves) with probability s (0, 0.10).
+Universe proposals are applied by hand before their horizon with probability a (1.0, 0.5); an
+unapplied one resolves UNRESOLVABLE. Outcome of a countable proposal: WIN with probability w
+(0.5 null/fair; 0.15 worse). Reading date: a uniform random sweep from week 10 to week 26; the
+record is cut at it, and `rule_a_class` reads it with the class's real claim function.
+
+**Readers.** O0: today's `rule_a_class` (HEAD a5dee80c), called. R: the step 3 rule, written in
+the gate as `rule_a_r` until the build; after the build the gate calls the shipped
+`rule_a_class` for R.
+
+**Legs (each a rate over worlds; a leg holds on a seed if it holds in every cell):**
+- **D1 wrong MET (safety):** in worse worlds (w 0.15), R's MET rate <= O0's + 0.02.
+- **D2 the block (the gap):** in fair worlds with q 1.0 and p_late 0.3 (s 0, and s 0.10), O0's
+  UNMEASURED rate with reason AWAITING_HORIZON or STOPPED_SERIES exceeds R's by more than 0.02.
+- **D3 no withdrawal (curtailment):** on every world where R reads MET at the reading date, the
+  same record with every open due proposal resolved at its TRUE generated outcome, read by R on
+  the same date, is never NOT_MET. Count must be 0.
+- **D4 cost:** R's MET rate in fair worlds, reported against O0's; no threshold.
+
+**Plant:** `--plant-drop-open` (R built without the worst case: open proposals simply ignored)
+must turn D3 or D1 RED on both seeds. **Healthy twin:** at p_late 0, s 0, a 1.0 the two readers
+agree on every world except where O0 reads AWAITING_HORIZON or a below-floor class with an open
+proposal; disagreements of any other kind are counted and must be 0.
+
+**Decision rule.** R is recommended for the build if D1, D2 and D3 hold on both seeds and the
+plant reads RED. If D1 fails, R is dropped (a wrong MET is the one failure this reader must not
+add). If D2 fails, the gap was misidentified (R3: recorded, not rebuilt on the same reading).
