@@ -116138,3 +116138,45 @@ FILES. `research/R-F203-arch-ratifications.md` (new), `research/R-F203-arch-rati
 (new), `research/measure_f203_step1.py` (new), `research/measure_f203_oracle_plants.py` (new),
 `scripts/mc_f203_arch_readings.py` (new), `artifacts/mc_f203_arch_readings.json` (new),
 `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
+
+## Addendum 1518 — F257 / CL-946 O6 BUILT at d89f5e35: the close queue measures its own lag and service rate and tells the submitting session the wait, stated as a rate and NOT a promise; the throughput gap stays OPEN on its routings (session A11, worktree wt-A11, 2026-12-02)
+
+**The hand.** F257-CLOSE-QUEUE-BACKLOG, row CL-946, dispatched to A11 on 2026-12-02 from batch B-2026-12-02b (Hussain, 2026-12-02: "all 14 with the four research ones built provisionally"). Four four-step cycles on the queue's throughput (`research/R-CL946-close-queue-backlog.md` sections 7, 15, 24 and 29; the last by A13 at 99bf0577) each failed their pre-registered rule, and the routings K1 (CL-990, F118) and K2 (F74) stand. The row names a second gap that none of them built: *"nothing in the queue measures that lag, bounds it, or tells a submitter how long the wait is"*. Option O6 (section 1: *"O6 is honest but moves no hour ... Touches no ruling"*) was carried inside recommendation A and fell with A's throughput clause, never on its own.
+
+**Built (d89f5e35, note `research/R-CL946-O6-wait-figures.md`).**
+- `adaptive_apex/governance/close_queue.py` gains three functions:
+  - `wait_figures` is pure (S8). It reads, from the record alone, the closes that start before a job in `tick`'s own order (`place_t`, stale closes skipped), how many are running and the slot count, the closes ended and submitted per day over `WAIT_WINDOW_DAYS` = 7 (chosen a priori), the median submit-to-end lag, the oldest wait, and an estimate of (running + ahead + 1) / ended-per-day. The estimate is None when nothing ended in the window.
+  - `_verdict_ends` counts an end the way `fold` does: a verdict, or the last death. A machine stop, or a death with runs left, ends nothing.
+  - `wait_lines` prints the estimate as *"the recent rate applied to the depth, NOT a promise"*.
+- `tools/close_queue.py` `told_wait` prints these lines at `submit`, after the hand (CL-667 H2), and at `status`. It never fails either command.
+- **Live at build:** 116 closes ahead; 2.7 ended a day against 8.4 submitted; median lag 290 h; the oldest close has waited 13.9 days; the estimate is about 43.8 days.
+- **The estimate's error, derived from data** (`research/measure_cl946_wait_estimate.py`, over 401 submits since 11-10, record sha256 9b67872f3e2bb674):
+  - realised wait over estimated wait has a median of 0.84, quartiles 0.17 / 0.84 / 1.69, and 39% within 2x;
+  - it errs with the trend of the rate: ×0.20 in ISO week 46 and ×1.51 in week 47;
+  - no close submitted since 11-24 has ended yet.
+- **Research, graded** (note section 7):
+  - A depth-over-rate estimator is optimal only *"with known and constant rates"* (GERAD G-2016-59, B, VERIFIED).
+  - The finite-window Little's law is exact *"after the fact ... the measurement business, not the forecasting business"* (Little 2011, A, VERIFIED).
+  - The contrary source: an announcement is acted on, and so can be wrong because of that (Armony, Shimkin & Whitt 2009, A, VERIFIED).
+  - So the build prints the measurements as facts and the estimate as a rate.
+- **No decision path moves.** `tick`, `slots`, `submit`'s refusals and the re-run rule are untouched, and no ruling is re-opened.
+
+**Tests.**
+- `tests/test_cl946_wait_told.py`: 6 collected, 6 passed. The plant reads RED on HEAD's module, 6 of 6.
+- The focused set (the 29 test files that import the close queue, plus the new file): 612 collected, 610 passed.
+  - `test_cl667_dispatch_on_submit.py::test_h2_...` was this build's. It was cured by the print order, and the test was not changed. On re-run, 74 collected, 74 passed.
+  - `tests/test_stop_hook_rearm.py::test_the_project_allow_rules_are_exactly_the_ruled_seven` fails identically on HEAD's bytes, so it is not this build's.
+
+**CL-946 stays OPEN.** Two of its gaps are not built:
+- G-b, throughput. Its routings are K1 (CL-990) and K2 (F74).
+- G-c, a bound on the lag. A bound would be a new number in a decision path, and section 1 broke O8 on this record.
+
+The register cell is unchanged.
+
+RULINGS: none yet; none taken and none asked. O6 is governed by no ruling. A bound on the lag (G-c) would be one, and none is raised here.
+
+LEFTOVERS:
+- the throughput gap: closes are submitted faster than they finish, and the levers are K1 CL-990 (F118) and K2 F74, not this cluster's files — `CL-946`
+- a state-conditioned wait estimator (the average realised wait at a similar depth), worth pre-registering against this backtest and not built — `LIMIT`
+
+FILES. `adaptive_apex/governance/close_queue.py`, `tools/close_queue.py`, `tests/test_cl946_wait_told.py` (new), `research/R-CL946-O6-wait-figures.md` (new), `research/measure_cl946_wait_estimate.py` (new), all at d89f5e35. `MILESTONE_LEDGER.md` (this addendum).
