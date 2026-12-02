@@ -5,7 +5,7 @@ addendum 1474). It reads 10 of 26 budgeted gates BREACHED on the live verdict st
 is what to do about each. Coordinated with A6 (R-CL958-2): no gate is in both. A6 is not re-measuring mc_f91 or
 mc_f12_station.
 
-**Four-step: step 3 of 4**
+~~Four-step: step 3 of 4~~ (struck 2026-12-02 at step 4c; see the dated note at the end of section 5)
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -387,3 +387,66 @@ replay of a snapshot (rows dated through 2026-11-30)"*.
   - its docstring cites this section;
   - **one added check, which reads nothing new:** it prints round 1's printed readings and saved gate-h. It
     then states whether round 2 equals them, so a difference between the rounds would be visible.
+
+## 5. Step 4c — results, against the pre-registration at 7cfa1b41 as re-registered at ddec74fd, gate 47b0c4b5
+
+**Simulation leg:** scripts/mc_rcl990_1_withhold_replay_r2.py
+
+Round 2 was run once, 2026-12-02, in wt-A7 against the live store (rows through 2026-11-30), rc 0. It printed
+*"round 1 (c3d7e1b3, declared in section 4b): EQUAL"*. Every plant read True:
+P-ALLOUT, P-ANSWERS, P-HIDESRED, P-WINDOW, and P-RECONCILE. For P-RECONCILE the reader's TIMEOUT-under-budget
+gate-hours for the four were **291.92**, against 291.9 pre-registered.
+
+| Gate | First breach | Runs in the withhold window | GREEN | RED | TIMEOUT | Saved gate-h | Finished share | Reading |
+|---|---|---|---|---|---|---|---|---|
+| mc_hunt_by_shape | 2026-11-19 | 23 | 2 | 0 | 21 | 32.7 | 0.087 | **WITHHOLD-CANDIDATE** |
+| mc_f12_station | 2026-11-19 | 42 | 11 | 4 | 27 | 103.8 | 0.357 | RUN-ON (HIDES RED) |
+| mc_f102_averaged_trading | 2026-11-19 | 36 | 8 | 1 | 27 | 125.1 | 0.250 | RUN-ON (HIDES RED) |
+| mc_f100_vault_readers | 2026-11-20 | 68 | 22 | 0 | 46 | 129.0 | 0.324 | RUN-ON |
+
+**VERDICT: SPLIT.** One gate, mc_hunt_by_shape, is a WITHHOLD-CANDIDATE, with 32.7 gate-hours saved over
+12 days (about 2.7 a day). The other three answered in a quarter to a third of their runs.
+
+**What the record shows beyond the reading.** Each point below was read from the same rows. None changes a
+reading.
+- **f12's 4 REDs** all ran one gate digest, `1af15c2b8e6c`, on head sides 11-19 to 11-29. A fifth, on
+  2026-12-01 (`2a4289bd12d5`), is outside the snapshot. That is the S1 red CL-1021 carries. A withhold would
+  have hidden it from every close.
+- **f102's one RED** is on a SUPERSEDED digest, `f63d9bedd4df`. It ran on the base side of a close on 11-23, at
+  base 9f41c6de. Every finished run on the current digest, `e54080b7e39d`, is GREEN: 8 runs, 11-19 to 11-29.
+  - The pre-registered rule reads it as HIDES RED, and that reading stands as registered.
+  - It would not have moved the reading anyway: f102's share of 0.25 is above 0.10.
+- **f100 is not hung in the lane.** It finished GREEN 22 times after its first breach. So the S9 question
+  (step 3) is slowness on some runs, not a hang. CL-1024 is reworded to say so when it is next touched.
+
+**Against the pre-registered consequences:**
+- The outcome is "a split". The ask is (i') for mc_hunt_by_shape only. f12, f102 and f100 stay on (ii), run
+  until their growth rows are fixed. Each is named here with its hidden counts.
+- f12 reads RUN-ON (HIDES RED), as pre-registered.
+
+**The size of the ask, stated plainly:**
+- (i') is a NEW release-gate mechanism, and on the record it would save about 2.7 gate-hours a day, on one
+  gate.
+- The step-3 burn of about 13.3 gate-hours a day falls only by that much. The other ~10.6 a day is the
+  price of three gates that still answer.
+- The cheaper cure for hunt may be its growth row, CL-1023: it is only 1.12x over budget solo (5,780 s
+  against 5,170 s).
+
+**Recommendation (replaces step 3's item 3; items 1 and 2 stand):**
+- G-GROWN: no re-budget. One door row per gate, already logged: CL-1021..CL-1024.
+- **No withhold mechanism now.** For one gate at about 2.7 gate-hours a day, a new release-gate path is the
+  larger risk: a gate that reads neither GREEN nor FAIL is a new state in every close's reading. And the
+  remedy that frees the hours is CL-1023's growth fix.
+- **The ask (R-CL990-1), recast:** confirm interim (ii) for all four: they run, and fail, until their growth
+  rows are fixed. Or rule (i') for mc_hunt_by_shape alone, which would be built PROVISIONAL on that word.
+- This recommendation re-opens no ruling. (ii) is the status quo under addendum 984.
+
+**Agreement:**
+- The store, the sources and the solo runs agree that G-GROWN outgrew its budgets, and that a 984 re-budget
+  is the wrong cure (3.1).
+- The replay now settles the interim the legs disagreed on. The lane still gets verdicts from three of the
+  four, and from f12 a real red. So a carry or a withhold would cost checks that the record shows were used.
+  The sources' "raise it" (Eck's 85%) and the record's cost both lose to that for those three.
+- They still disagree on hunt alone, where the saving is small and the lost check is 2 GREENs in 23 runs.
+
+*Dated note, 2026-12-02 (session A7):* with step 4 done, the step-line near the top of this note is struck, because the note now carries its simulation leg and its Agreement line.
