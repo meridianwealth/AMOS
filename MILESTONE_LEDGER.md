@@ -116624,3 +116624,33 @@ LEFTOVERS: the station's record writes spa_significant and "significant at 0.05"
 LEFTOVERS: the gate's --after-build reads I2 and I3 RED by construction once read_pool carries the terms, and equivalence is proven by research/cl994/after_build_equivalence.py instead — `LIMIT — gate wraps the shipped reader`
 
 FILES. `adaptive_apex/research/pool_deflation.py`, `adaptive_apex/research/regime_weight_test.py`, `tests/test_cl994_nested_trial_count.py` (new), `scripts/mc_cl994_nested_count.py` (new, ddcf5ad4), `research/R-CL994-1-nested-trial-count-ask.md` (new), `research/cl994/` (measurements, gate runs, equivalence), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1530 — F22 / CL-1037 FIXED at d0ebf224: two plants of the register's one-digit Seq handle needed a LIVE one-digit row in the live register, and went red when the register rightly settled its last one; they now make one in their own copy (session A5, worktree wt-A5, 2026-12-02)
+
+Session A5, worktree wt-A5. Cluster F22-HARNESS-HYGIENE (mine). F22's close -386 (run 2) came back NOT CLOSED, and amos-assistant routed this red to me: log it INTO F22 as a leftover found inside the hand, then fix it. Logged through the door: vault row e07e44cf, door lines 9dde04e8 (FAULT_CLASS K04).
+
+**The row (R4, file and quote).**
+- FILE `tests/test_register_order_seq_handles.py`, QUOTE (`_live_one_digit_and_a_free_row`): `assert one and free, "the live register has no live one-digit row"`.
+- Step 5 (the store): `tools.register_order.parse` over the live register gives one-digit rows D9, H2 and Z3, all settled. D9, the last live one, was settled by A3's F70 at vault 97f79b2 (2026-12-02 12:28), which is correct register work.
+- So the defect is the test's own precondition, not a regression by any commit. Origin: A1's F242 / CL-928 (90966f23).
+
+**The gap (R3).** A plant whose precondition is live state stops testing anything when that state changes for good reasons, and its red blocks unrelated closes.
+
+**Fixed (d0ebf224).**
+- `_copy_with_a_live_one_digit_row` replaces `_live_one_digit_and_a_free_row`. It works on a COPY of the live bytes; when the copy holds no live one-digit row, it reopens a settled one in the copy (Status OPEN, through the new `_set_status_cell`).
+- Both LIVE_BYTES tests call it.
+- The vault is never written: its git status was clean after the run.
+
+**What it does that the check does not require:** the plants keep testing the handle reader on the real register's bytes, whatever the register's state, instead of only while a one-digit row happens to be live.
+
+**Proof.** `tests/test_register_order_seq_handles.py`: before, 9 collected, 7 passed, 2 failed (the two LIVE_BYTES nodes); after, 9 collected, 9 passed.
+
+**Break-test, the seven items.** No holdout, labels, trials or cost. A settled ruling it re-opens: none (CL-928's fix is unchanged; only its plants' precondition moved). An existing module it duplicates: none (`_set_status_cell` mirrors the file's own `_set_blocked_cell`).
+
+**Learn (step 23).** A session's close found this, not a human. The CL-928 build planted on live state without a fallback: the plant's own healthy precondition (step 12) was a live fact, not a planted one.
+
+RULINGS: none yet; none needed (the row: eng, no).
+
+LEFTOVERS: none
+
+FILES. Door: vault e07e44cf, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (9dde04e8). Fix d0ebf224: `tests/test_register_order_seq_handles.py`.
