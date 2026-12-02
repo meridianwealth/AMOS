@@ -48,6 +48,23 @@ candidate's own bar size, so no annualisation enters.
 
 The score gates nothing (addendum 621); this changes what it says, never a
 verdict. DETERMINISM: a pure function of the trials and `as_of`. No clock, no I/O.
+
+THE NESTED LOOK (added 2026-12-02, F266 / CL-994, R-CL994-1 PROVISIONAL; nothing
+above changed)
+==================================================================================
+`regime_weight_test.run_nested_test` registers one EPISODE `<sid>-NESTED` per
+judged strategy (R-CL-09: *"ONE trial in KC4 (nested), not three"*). The EPISODE
+branch above reads only screen keys, so until this date the look was skipped without
+a word. It is now read as R-CL-23's clustered count reads its parent: **inside its
+own cell**. A flat look tests the development stream KC4 already tested (only the
+benchmark differs), so in a cell already counted it adds nothing; a cell present only
+through looks counts `UNMEASURED_CELL_K`; a look whose `w_form` is not `flat`, or is
+not recorded, is a configuration of its own and adds one (lower-tail correlation to
+its parent fell to 0.53 on live series, which no linear clustering covers). The
+reading names `nested_looks`, `nested_cells_added` and `nested_non_flat`. This rests
+on the station gating nothing; `tests/test_cl994_nested_trial_count.py` fails by name
+the day it does. The alternative, one per look (about +14,868 a year at the measured
+rate), is the ruling's other option: `research/R-CL994-1-nested-trial-count-ask.md`.
 """
 from __future__ import annotations
 
@@ -92,6 +109,12 @@ class PoolReading:
     dispersion: float
     dispersion_trials: int
     dispersion_basis: str
+    #: F266 / CL-994 (R-CL994-1, PROVISIONAL): the nested regime-weight looks
+    #: (`<sid>-NESTED`) read as of this date, the cells present only through
+    #: them, and the looks counted one each for a w that is not `flat`.
+    nested_looks: int = 0
+    nested_cells_added: int = 0
+    nested_non_flat: int = 0
 
     def variance_at(self, holdout_bars: int) -> float:
         """The variance of Sharpe a trial of this length would show."""
@@ -114,6 +137,9 @@ class PoolReading:
             "dispersion": self.dispersion,
             "dispersion_trials": self.dispersion_trials,
             "dispersion_basis": self.dispersion_basis,
+            "nested_looks": self.nested_looks,
+            "nested_cells_added": self.nested_cells_added,
+            "nested_non_flat": self.nested_non_flat,
         }
         if holdout_bars is not None:
             rec["holdout_bars"] = holdout_bars
@@ -147,8 +173,20 @@ def read_pool(trials: Iterable, *, as_of: str, interval: str) -> PoolReading:
     k_of_cell: dict = {}
     batches: dict = {}
     screens, holds = set(), set()
+    looks, look_cells, non_flat = 0, set(), 0
     for t in trials:
         if (t.date or "")[:10] > day:
+            continue
+        if t.trial_type is TrialType.EPISODE and t.trial_id.endswith("-NESTED"):
+            # F266 / CL-994: a nested look (the id run_nested_test registers)
+            # joins its own cell; a w other than flat, or none recorded, is a
+            # configuration of its own
+            looks += 1
+            cell = _cell_of(t)
+            if cell is not None:
+                look_cells.add(cell)
+            if t.w_form != "flat":
+                non_flat += 1
             continue
         if t.trial_type is TrialType.SWEEP_VARIANT:
             cell = _cell_of(t)
@@ -168,6 +206,7 @@ def read_pool(trials: Iterable, *, as_of: str, interval: str) -> PoolReading:
                 screens.add(found.group(1))
     measured = sum(1 for k in k_of_cell.values() if k)
     clusters = sum((k or UNMEASURED_CELL_K) for k in k_of_cell.values())
+    look_only = len(look_cells - set(k_of_cell))
     beyond = max(0, len(screens) - len(k_of_cell))
     # a cell's NEWEST batch only: a re-judgement re-reads an overlapping window
     # and would weight the dispersion by how often a cell was revisited
@@ -185,12 +224,14 @@ def read_pool(trials: Iterable, *, as_of: str, interval: str) -> PoolReading:
                  f"{len(sharpes)} {interval} trials")
     return PoolReading(
         as_of=day, interval=interval,
-        effective_trials=clusters + len(holds) + beyond,
+        effective_trials=(clusters + len(holds) + beyond
+                          + look_only * UNMEASURED_CELL_K + non_flat),
         sweep_cells=len(k_of_cell), cells_measured=measured,
         cells_unmeasured=len(k_of_cell) - measured, sweep_clusters=clusters,
         hold_screens=len(holds), screens_beyond_sweep=beyond,
         dispersion=dispersion, dispersion_trials=len(sharpes),
-        dispersion_basis=basis)
+        dispersion_basis=basis, nested_looks=looks,
+        nested_cells_added=look_only, nested_non_flat=non_flat)
 
 
 def expected_bar_change(n_from: int, n_to: int) -> float:

@@ -1,0 +1,23 @@
+{
+ "base": "cfc55ab7",
+ "worlds": 600,
+ "readings": 2400,
+ "mismatches": 0,
+ "examples": [],
+ "writer_leg": {
+  "flat": {
+   "status": "RAN",
+   "gates": false,
+   "nested_w_form": "flat",
+   "r2_adds_for_this_look": 0
+  },
+  "volatility-scaled": {
+   "status": "RAN",
+   "gates": false,
+   "nested_w_form": "volatility-scaled",
+   "r2_adds_for_this_look": 1
+  }
+ },
+ "i6_writer_green": true,
+ "gates_false": true
+}

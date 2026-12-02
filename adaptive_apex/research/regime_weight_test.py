@@ -136,6 +136,16 @@ REFUSED with its type. `StationRecord.as_record()` is the JSON form a judged
 row carries; it holds no series. Whether a `-NESTED` trial is COUNTED in
 `pool_deflation`'s effective N is a separate fault (CL-994, F266) and is
 not touched here.
+
+*Dated note, 2026-12-02 (F266 / CL-994, session A3; R-CL994-1 PROVISIONAL,
+`research/R-CL994-1-nested-trial-count-ask.md`):* "ONE TRIAL, NESTED" above
+is kept, and how the one trial is COUNTED is now stated. It is registered
+once (the pool row), and `pool_deflation.read_pool` counts it at R-CL-23's
+clustered weight: inside its own cell, which adds nothing where the cell is
+already counted and the w is flat, and one where the w is not flat. The
+registered trial now carries the registry's own `w_form` field, which the
+count reads. That reading rests on `gates` False (pinned by
+`tests/test_cl994_nested_trial_count.py`).
 """
 
 from __future__ import annotations
@@ -280,6 +290,7 @@ def run_nested_test(pool_path, *, strategy: SpawnedStrategy,
         trial_id=trial_id, date=run_on, trial_type=TrialType.EPISODE,
         strategy_id=strategy.strategy_id, family=strategy.binding.family,
         instrument_bar_size=f"{strategy.instrument} {strategy.bar_size}",
+        w_form=strategy.w_form,      # F266 / CL-994: the count reads the field
         basis=(f"nested regime test, default case (w={strategy.w_form}); "
                "ONE trial per R-CL-09 — the cases are nested, not separate; "
                f"controls: buy-and-hold null + SPA at alpha={SPA_ALPHA} "
