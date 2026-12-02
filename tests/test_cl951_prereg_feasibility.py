@@ -29,8 +29,8 @@ LEGACY_EMPTY = {"seeds": {"803": {"deciding": {"5": {"cells": {"R1|reversal": Tr
 LEGACY_FULL = {"seeds": {"803": {"deciding": {"5": {"cells": {"R1|reversal": True, "R2|reversal": False}}}}}}
 
 
-def _judge(record, pdate="2026-11-20T10:00:00+00:00", **kw):
-    steps = [("1000000a", S1), ("2000000a", S2), ("3000000a", S3), (PSHA, P),
+def _judge(record, pdate="2026-11-20T10:00:00+00:00", pre=P, **kw):
+    steps = [("1000000a", S1), ("2000000a", S2), ("3000000a", S3), (PSHA, pre),
              (RSHA, f"## Step 4 — RESULTS (pre-registration {PSHA}; gate `scripts/mc_demo.py`)\nFAIL.\n")]
     commits, text = [], "# R-DEMO\n"
     for sha, add in steps:
@@ -102,10 +102,72 @@ def test_f2_does_not_reach_a_prereg_before_the_obligation_date(monkeypatch):
 def test_f2_a_block_not_read_before_scoring_is_not_accepted(monkeypatch):
     monkeypatch.setattr(AR, "FEASIBILITY_FROM", F2_DAY)
     day = AR.FEASIBILITY_FROM + "T09:00:00+00:00"
-    b = PF.require({"R1": 3})
+    b = PF.require_inputs({"R1": PF.extent_entry(400, 1, 75)})
     b["read_before_scoring"] = False
-    v = _judge({PF.BLOCK: b}, pdate=day)
+    v = _judge({PF.BLOCK: b}, pdate=day, pre=P_DECL1)
     assert any(f.startswith("F2:") for f in v.findings), v.findings
+
+
+# ------------------------------------------------------------------ o4e (R-CL951-1, PROVISIONAL)
+P_DECL1 = P + "Deciding inputs: R1\n"
+P_DECL2 = P + "Deciding inputs: R1, R2\n"
+NEED = 75.0                                   # mc_cl521_tif: a 15-minute look-back plus 4 bars of 15
+
+
+def _on(monkeypatch):
+    monkeypatch.setattr(AR, "FEASIBILITY_FROM", F2_DAY)
+    return F2_DAY + "T09:00:00+00:00"
+
+
+def test_o4e_green_declared_inputs_counted_from_their_extent_read_ready(monkeypatch):
+    day = _on(monkeypatch)
+    b = PF.require_inputs({"R1": PF.extent_entry(7200, 1, NEED), "R2": PF.times_entry(474)})
+    v = _judge({PF.BLOCK: b}, pdate=day, pre=P_DECL2)
+    assert v.ready, v.findings
+    assert v.facts["deciding inputs"] == "R1, R2"
+
+
+def test_o4e_red_r2_empty_by_its_extent_is_refused_before_scoring(monkeypatch):
+    """R-CL803-2's R2: 720.98 s against a 75-minute need holds 0 decisions, read from the extent alone."""
+    with pytest.raises(PF.Infeasible) as e:
+        PF.require_inputs({"R1": PF.extent_entry(7200, 1, NEED), "R2": PF.extent_entry(720.98 / 60, 1, NEED)})
+    assert e.value.block["infeasible"] == ["R2"]
+    day = _on(monkeypatch)
+    rec = {PF.BLOCK: dict(e.value.block, read_before_scoring=True)}
+    v = _judge(rec, pdate=day, pre=P_DECL2)
+    assert any(f.startswith("F2:") and "R2 holds 0" in f for f in v.findings), v.findings
+
+
+def test_o4e_red_a_count_its_own_extent_does_not_give_is_refused(monkeypatch):
+    day = _on(monkeypatch)
+    b = PF.require_inputs({"R1": PF.extent_entry(7200, 1, NEED)})
+    b["inputs"]["R1"]["count"] += 100
+    v = _judge({PF.BLOCK: b}, pdate=day, pre=P_DECL1)
+    assert any("extent arithmetic" in f for f in v.findings), v.findings
+    with pytest.raises(ValueError):
+        PF.require_inputs({"R1": dict(PF.extent_entry(7200, 1, NEED), count=1)})
+
+
+def test_o4e_red_the_block_names_other_inputs_than_declared(monkeypatch):
+    day = _on(monkeypatch)
+    b = PF.require_inputs({"R1": PF.extent_entry(7200, 1, NEED)})
+    v = _judge({PF.BLOCK: b}, pdate=day, pre=P_DECL2)
+    assert any("declares ['R1', 'R2']" in f for f in v.findings), v.findings
+
+
+def test_o4e_reach_a_plant_only_gate_declaring_nothing_owes_nothing(monkeypatch):
+    """o1 (F2 as built in da97856b) flagged every plant-only gate; o4e asks nothing of one (K1)."""
+    day = _on(monkeypatch)
+    assert _judge({"plants": {"G1": True}}, pdate=day).ready
+
+
+def test_o4e_extent_count_arithmetic():
+    assert PF.extent_count(720.98 / 60, 1, NEED) == 0
+    assert PF.extent_count(43200, 1, NEED) == 43126
+    assert PF.extent_count(75, 1, NEED) == 1
+    assert PF.declared_inputs("x\n**Deciding inputs:** `R1`, R2\n") == ["R1", "R2"]
+    with pytest.raises(ValueError):
+        PF.extent_count(100, 0, NEED)
 
 
 # ------------------------------------------------------------------ the gate's half

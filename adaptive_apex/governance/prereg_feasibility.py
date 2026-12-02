@@ -151,3 +151,113 @@ def empty_deciding(record: Any) -> List[str]:
     rest = {k: v for k, v in record.items() if k != BLOCK} if isinstance(record, dict) else record
     _legacy(rest, (), out)
     return out
+
+
+# ---------------------------------------------------------------------- o4e (R-CL951-1, PROVISIONAL)
+# F259 / CL-951, R-CL951-1 o4e, built PROVISIONAL 2026-12-02 by session A11 from the four steps in
+# `research/R-CL951-1-feasibility-obligation.md` (READY: prereg 2b1c7349, results 0a05f3bf; gate
+# `scripts/mc_cl951_1_feasibility_scope.py` 2a57102c, its `read_o4e` ported here unchanged in meaning).
+# A pre-registration that decides on data DECLARES its deciding inputs on one line; its record's block
+# names the same inputs, each counted from its EXTENT, or from the rule's decision times with no forward
+# return read (Lakens 2024: an update before the data costs no severity if independent of the test data;
+# Rubin, contrary: a sample-based deviation does). A count that disagrees with its own arithmetic is
+# refused; deciding keys in a record that declares nothing is a finding. Enforced by `ask_readiness` F2
+# only from its FEASIBILITY_FROM, which stays None until Hussain's word.
+_DECLARED = re.compile(r"^\s*\**\s*Deciding inputs\s*:?\**\s*:?\s*(.+?)\s*$", re.M | re.I)
+COUNT_FROM = ("extent", "decision_times")
+
+
+def extent_count(span_min: float, step_min: float, need_min: float) -> int:
+    """Decision times whose look-back and horizon fit inside the span: floor((span - need) / step) + 1,
+    and 0 when the span is shorter than the need. Read from the input's extent, never its outcomes."""
+    if step_min <= 0:
+        raise ValueError("the decision step must be positive")
+    if span_min < need_min:
+        return 0
+    return int((span_min - need_min) // step_min) + 1
+
+
+def declared_inputs(prereg_text: str) -> List[str]:
+    """The deciding inputs a pre-registration declares on its `Deciding inputs:` line, in order."""
+    m = _DECLARED.search(prereg_text or "")
+    if not m:
+        return []
+    return [x.strip(" `*") for x in re.split(r"[,;]", m.group(1)) if x.strip(" `*")]
+
+
+def extent_entry(span_min: float, step_min: float, need_min: float, minimum: int = FLOOR) -> Dict[str, Any]:
+    """A block entry counted from the input's extent."""
+    return {"count_from": "extent", "span_min": float(span_min), "step_min": float(step_min),
+            "need_min": float(need_min), "count": extent_count(span_min, step_min, need_min),
+            "minimum": int(minimum)}
+
+
+def times_entry(count: int, minimum: int = FLOOR) -> Dict[str, Any]:
+    """A block entry counted from the rule's decision times, read with no forward return."""
+    return {"count_from": "decision_times", "count": int(count), "minimum": int(minimum)}
+
+
+def require_inputs(entries: Mapping[str, Mapping[str, Any]]) -> Dict[str, Any]:
+    """The gate's call BEFORE it scores, o4e form: each declared input's entry (`extent_entry` or
+    `times_entry`). Returns the block, or raises `Infeasible`; a dishonest entry raises ValueError."""
+    for k, e in entries.items():
+        if scope_entry_findings(k, e):
+            raise ValueError("; ".join(scope_entry_findings(k, e)))
+    counts = {k: int(e["count"]) for k, e in entries.items()}
+    b = block(preflight(counts, {k: int(e.get("minimum", FLOOR)) for k, e in entries.items()}))
+    b["inputs"] = {k: dict(e) for k, e in entries.items()}
+    if b["infeasible"]:
+        raise Infeasible(b)
+    return b
+
+
+def scope_entry_findings(name: str, e: Any) -> List[str]:
+    """What is wrong with one block entry: no stated source, or a count its own arithmetic does not give."""
+    if not isinstance(e, Mapping):
+        return [f"{name}: no entry"]
+    src = e.get("count_from")
+    if src not in COUNT_FROM:
+        return [f"{name}: the count names no source ({'/'.join(COUNT_FROM)})"]
+    if src == "extent":
+        try:
+            want = extent_count(float(e["span_min"]), float(e["step_min"]), float(e["need_min"]))
+        except (KeyError, TypeError, ValueError):
+            return [f"{name}: an extent count without span, step and need"]
+        if e.get("count") != want:
+            return [f"{name}: count {e.get('count')} is not its extent arithmetic {want}"]
+    return []
+
+
+def _deciding_keys(obj: Any) -> bool:
+    if isinstance(obj, dict):
+        return any(k != BLOCK and ("decid" in str(k).lower() or _deciding_keys(v)) for k, v in obj.items())
+    if isinstance(obj, list):
+        return any(_deciding_keys(v) for v in obj)
+    return False
+
+
+def scope_findings(prereg_text: str, records: Mapping[str, Any]) -> List[str]:
+    """o4e over a pre-registration's text and the records its results stand on ({path: parsed})."""
+    names = declared_inputs(prereg_text)
+    if not names:
+        keyed = sorted(p for p, r in records.items() if _deciding_keys(r))
+        return [f"the pre-registration declares no deciding input and {p} carries deciding keys" for p in keyed]
+    blocks = {p: declared(r) for p, r in records.items()}
+    blocks = {p: b for p, b in blocks.items() if b and b.get("read_before_scoring") is True and "inputs" in b}
+    if not blocks:
+        return [f"deciding inputs declared ({', '.join(names)}) and no record carries an o4e block read "
+                f"before scoring (`prereg_feasibility.require_inputs`)"]
+    out = []
+    for p, b in sorted(blocks.items()):
+        ent = b.get("inputs") or {}
+        if sorted(ent) != sorted(names):
+            out.append(f"{p}: the block names {sorted(ent)}, the pre-registration declares {sorted(names)}")
+        for name in names:
+            if name not in ent:
+                continue
+            bad = scope_entry_findings(name, ent[name])
+            if bad:
+                out += [f"{p}: {x}" for x in bad]
+            elif int(ent[name].get("count", 0)) < max(FLOOR, int(ent[name].get("minimum", FLOOR))):
+                out.append(f"{p}: {name} holds {ent[name].get('count')} decisions, below its floor")
+    return out

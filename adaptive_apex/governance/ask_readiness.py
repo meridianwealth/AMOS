@@ -461,19 +461,21 @@ def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommi
             v.findings.append(f"G1: the gate {path}'s commit {_short(sha)} also carries "
                               f"{', '.join(other[:4])}{' ...' if len(other) > 4 else ''}; the gate is "
                               f"committed alone")
-    _feasibility(v, records(r_sha, r_text) if records else None, commits[p].date or "")
+    _feasibility(v, records(r_sha, r_text) if records else None, commits[p].date or "", p_text)
     v.ready = not v.findings
     return v
 
 
-def _feasibility(v: Verdict, recs: Optional[Dict[str, object]], p_date: str) -> None:
+def _feasibility(v: Verdict, recs: Optional[Dict[str, object]], p_date: str, p_text: str = "") -> None:
     """F1 and F2 (F259 / CL-951) on the gate records the results stand on.
       F1  no gate record the results stand on shows a DECIDING input that held no decisions (or fewer
           than its declared floor): such a verdict was foregone, whatever the data said
           (`prereg_feasibility.empty_deciding`; R-CL803-2's R2 is the instance);
-      F2  PROVISIONAL (R-CL951-1): a pre-registration landing on or after FEASIBILITY_FROM has its
-          results carry a record whose `feasibility` block was read before scoring
-          (`prereg_feasibility.require`), so the count is taken where an amendment is still honest.
+      F2  PROVISIONAL (R-CL951-1, o4e, built 2026-12-02 from the READY four steps, results 0a05f3bf):
+          for a pre-registration landing on or after FEASIBILITY_FROM, `prereg_feasibility.scope_findings`.
+          One that DECLARES its deciding inputs has its results carry a block read before scoring that
+          names the same inputs, each counted from its extent or its decision times; one that declares
+          none carries no deciding keys. FEASIBILITY_FROM None enforces nothing.
     Both are read only when the reader is given `records`; this module's docstring lists O1-C1."""
     from adaptive_apex.governance import prereg_feasibility as PF
     if recs is None:
@@ -491,10 +493,10 @@ def _feasibility(v: Verdict, recs: Optional[Dict[str, object]], p_date: str) -> 
             blocks.append(b)
     v.facts["feasibility"] = ("read before scoring" if any(b.get("read_before_scoring") is True for b in blocks)
                               else "not declared")
-    if FEASIBILITY_FROM and p_date[:10] >= FEASIBILITY_FROM and not any(b.get("read_before_scoring") is True for b in blocks):
-        v.findings.append(f"F2: the pre-registration landed on or after {FEASIBILITY_FROM} and no record of "
-                          f"its results carries a `feasibility` block read before scoring "
-                          f"(`prereg_feasibility.require`) (R-CL951-1, PROVISIONAL)")
+    v.facts["deciding inputs"] = ", ".join(PF.declared_inputs(p_text)) or "none declared"
+    if FEASIBILITY_FROM and p_date[:10] >= FEASIBILITY_FROM:
+        for f in PF.scope_findings(p_text, recs):
+            v.findings.append(f"F2: {f} (R-CL951-1 o4e, PROVISIONAL)")
 
 
 # ---------------------------------------------------------------------- the git reader
