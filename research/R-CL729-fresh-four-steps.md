@@ -214,3 +214,54 @@ within-class signal); C status quo (the index ranks least-mined first, §1.2).
   worlds made rare.
 - Variants: `hit|24` (shipped, the plant), `post|300`, `fh|300`, `fhK|300`.
 - New seeds; MATERIAL and NO_LOSS as A2 §8.
+
+## 4. Step 4 — Pre-registration
+
+Written and committed before the gate script is committed. The gate is
+`scripts/mc_cl729_fresh_step4.py`; it is committed ALONE in the next commit and not edited between
+that commit and its run. A one-world smoke run (seed label 00000999, 1 world per kind) was made only
+to confirm every variant and world executes; its output went to /dev/null unread and its record was
+deleted.
+
+**What is reused, stated.** A2's two gates are imported unchanged (`scripts/mc_cl729_index_terms.py`,
+`scripts/mc_cl729_step1_refined.py`): the State, the depletion truth (300), the fh fit, the yields,
+and the six worlds. A2's `fh|300`, `post|300` and `hit|24` figures were measured there on seeds 7, 11,
+739936 and 739937; re-measuring them on new seeds is a confirmation, not an independent test. What is
+new is `fhK` and the `edge` world.
+
+**Variants:** `hit|24` (SHIPPED; the plant), `post|300`, `fh|300`, `fhK|300` (section 3.2).
+
+**Worlds:** A2's confounded, aligned, mixed, mixed_flat, mixed_wide, sparse_class, and `edge`
+(mixed_wide with one equity patch moved to its class's mean hit + 0.20, capped 0.95, true base rate
+the class parameter 0.0029; drawn after the world from the equity patches with ≥ 150 prior
+attempts). EDGE_LIFT 0.20 derived from data (HK 0.815 against equity 0.61); the 150 floor chosen a
+priori (A2's zero-pass report floor). 60 worlds per kind per seed; T = 90; K = 8.
+
+**Constants:** K_LEVEL 0.05 (chosen a priori, the conventional prior-predictive level); N0 500,
+MATERIAL 0.05, NO_LOSS 0.02 (A2 section 8, a priori).
+
+**Seeds:** fixed **1729** and **2208** (new, chosen a priori from the row and cluster numbers); fresh =
+int(the first 8 hex characters of THIS commit's sha, 16), passed as `--prereg <sha>`.
+
+**Score:** value over oracle (VoO), A2's.
+
+**Decision rule.**
+- (i) **Plant:** shipped `hit|24` in mixed_wide at or below the best other variant's VoO − MATERIAL
+  on every seed. If it does not read RED, the gate is not evidence and RESULT is RED.
+- (ii) **Twin:** a second run with `--k-level 0` (K never fires) must give `fhK|300` exactly `fh|300`'s
+  VoO in every kind and seed. If not, the K arm is not fh plus K, and no figure of fhK is used.
+- (iii) **Qualify:** on every seed, gain ≥ MATERIAL over shipped in mixed, confounded AND mixed_wide;
+  loss ≤ NO_LOSS against shipped in aligned, mixed_flat, sparse_class AND edge.
+- (iv) **Choose:** among qualifiers, the highest mean VoO over the seven kinds and three seeds; ties
+  within 0.01 go to the simpler, in the order `post|300`, `fh|300`, `fhK|300`.
+- (v) **What it changes:** R-CL729-1 recommends the chosen variant. If `fhK|300` is not chosen, the
+  provisional build is A2's `fh|300` (or the chosen one) with A2's report (iv), and K is dropped
+  as a finding (R3).
+
+**Reported whichever way it goes:** per variant, kind and seed, VoO, the zero-pass focus share, the
+edge patch's focus share (edge world), fhK's mean flagged count per world (a flag in `aligned` or
+`mixed_flat` is a false fire by construction of those worlds' slope) and the share of edge worlds
+whose edge patch K flags; and fhK − fh per kind and seed.
+
+**What would change the recommendation, named now:** a fhK loss against fh above NO_LOSS in any kind
+on any seed is reported as K's cost even where rule (iv) chooses fhK.
