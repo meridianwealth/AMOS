@@ -2767,6 +2767,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-NEW: decide rolls the forward holdout against a PRESAMPLE read's
     # block length
     "CL-1030": "K00:design",
+    # design: the own-session match keys on session_id, which a resume
+    # changes; match on pid or the parent process chain
+    "CL-1031": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
