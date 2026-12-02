@@ -335,3 +335,23 @@ and is what the nightly check records.
 - run it where I did not write the tests :: `tools/suite_time.py focused --run`, 696 collected, 695 passed (the one red was the vault's emptied open-items.md, passing on re-run), live lane 4 of 4
 - reproduce on the unchanged code first :: the lapse measured on the unchanged hooks, 17 `window_closed` rows and 135 report rows, commit a96c7fef
 - walk it on the AST, not on a string :: NOT PERFORMED (`census` reads two module-level markers by regex; its limit is stated in the module docstring)
+
+## 16. Trial 2 — a defect the live replay found after the addendum, and the amended rule (counted)
+
+**Found (R4 step 1, our own ledger):** after addendum 1526 landed, the coordinator's session-start line read empty.
+`disposed` (trial 1: the id and `RULED` anywhere in one paragraph) was satisfied by 1526's own "Built" paragraph,
+which names both ids and describes the rule, and so cleared both exits with no ruling. This is the false-clear
+class of plant P2, which the worlds of trial 1 never planted in this form. Step 14 did not catch it, because the
+"attack the check's own claim" item attacked a bare mention and never a note describing the rule.
+
+**Amended:** a disposition is now the id immediately followed by `RULED` ("<id> RULED by Hussain: <verdict>").
+Gate trial 2 (f3f9981) adds a "describes" world kind and plant P4 (trial 1's rule) with bar C6 0.05, chosen a
+priori, half of C4's. Every other bar is unchanged. Bars are not compared across trials, because the world mix moved.
+
+| Seed | C1 | C2 | C3 | C4 | C5 | C6 P4 describes-rule | truly due |
+|---|---|---|---|---|---|---|---|
+| 989 | 1.0 | 1.0 | 0.515 | 0.355 | 0.9675 | 0.2 | 0.515 |
+| 20261202 | 1.0 | 1.0 | 0.5175 | 0.3475 | 0.9675 | 0.1775 | 0.5175 |
+
+**GATE GREEN on trial 2**, with `--module`. Live replay with 1526 on the ledger: both exits DUE, 12 days over; the
+census reads empty. Two trials have now been run on this gate, and both are recorded.
