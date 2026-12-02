@@ -1139,6 +1139,16 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F177 / CL-702 (2026-12-02, A10): the gate's synthetic source stores, written inside its own
+    # tempfile.TemporaryDirectory and removed per world; the live store is only ever read
+    'scripts/mc_cl702_store_archive.py': {
+        'with open(path, "wb") as f:':
+            "a synthetic world's source file under the gate's TemporaryDirectory (make_file); never a live store, never under artifacts/",
+        'with open(os.path.join(d3, n), "wb") as f:':
+            "plant P3's copy of a synthetic world, under the gate's TemporaryDirectory, removed per world; never a live store",
+        'with open(os.path.join(d6, n), "wb") as f:':
+            "plant P6's copy of a synthetic world, under the gate's TemporaryDirectory, removed per world; never a live store",
+    },
     # F251 / CL-931 (2026-11-20, A12): an estate copy's declared scope and its private clone's own files. The
     # file names the artifacts folder only in prose (the question this fixes); none of its writes is a record
     'adaptive_apex/governance/git_env.py': {
