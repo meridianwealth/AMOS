@@ -500,6 +500,46 @@ def _sync_once(repo: str, path: str, base_txt: Optional[str],
             how = "MERGED_UNION"
         else:
             merged = r.stdout.decode("utf-8", "replace")     # CL-755: no second fold
+            # F119 / CL-1027: a NOVEL line (the base holds none) that each side
+            # inserted ONCE, at different points, is one line both sides landed,
+            # not two: git keeps both copies with no conflict (measured, CL-1025:
+            # a register row twice in the vault copy, reported MERGED). The
+            # commit's position is kept (HEAD is the record); the copy's own is
+            # dropped by merging again without it, and the result names it. A
+            # novel line either side inserted more than once is ambiguous: no
+            # copy is dropped by guess, and the copy is left as it was.
+            single, ambiguous = _both_landed(base, ours, committed_txt)
+            mc = collections.Counter(merged.split("\n"))
+            twice = [ln for ln in single if mc[ln] > 1]
+            unsure = [ln for ln, k in ambiguous.items() if mc[ln] > k]
+            if unsure:
+                return SyncResult(path, "UNVERIFIED",
+                                  f"a line both sides inserted is held {mc[unsure[0]]} times, "
+                                  f"more than either side put it, e.g. {unsure[0][:60]!r}; "
+                                  "which copy is the record is ambiguous; left as it was")
+            if twice:
+                drop = set(twice)
+                # the same private temp-file write as above (store_write_census
+                # declares it NOT_RUN by its line text), a new file in `tmp`
+                for k, txt in (("ours_once", "\n".join(
+                        ln for ln in ours.split("\n") if ln not in drop)),):
+                    names[k] = os.path.join(tmp, k)
+                    with open(names[k], "w", encoding="utf-8", newline="\n") as fh:
+                        fh.write(txt)
+                r2 = _git(repo, "merge-file", "-p", *labels,
+                          names["ours_once"], names["base"], names["theirs"])
+                merged = r2.stdout.decode("utf-8", "replace")
+                m2 = collections.Counter(merged.split("\n"))
+                if r2.returncode != 0 or any(m2[ln] != 1 for ln in twice):
+                    return SyncResult(path, "UNVERIFIED",
+                                      f"the working copy holds {len(twice)} line(s) the commit "
+                                      f"also landed at another point, e.g. {twice[0][:60]!r}, "
+                                      "and the merge without its copy did not hold each once; "
+                                      "left as it was")
+                note = "; ".join(x for x in (note, (
+                    f"{len(twice)} line(s) the working copy held at another point than "
+                    f"the commit kept once, at the commit's: "
+                    + ", ".join(repr(ln[:60]) for ln in twice[:3]))) if x)
     finally:
         import shutil
         shutil.rmtree(tmp, ignore_errors=True)
@@ -634,6 +674,31 @@ def _insertion_only_union(diff3: str) -> Optional[str]:
         else:
             out.append(ln)
     return None if state is not None else "\n".join(out)
+
+
+def _both_landed(base: str, ours: str, theirs: str
+                 ) -> Tuple[List[str], collections.Counter]:
+    """F119 / CL-1027: the non-blank lines the base does not hold and BOTH
+    sides insert. (single, ambiguous): `single` lists those each side holds
+    exactly once, one line both sides landed; `ambiguous` maps the rest to the
+    most copies either side holds. A line the base already holds is neither:
+    two inserted copies of a line that exists may be two real blocks (a code
+    fence, a table rule), and the route does not guess (research note §4)."""
+    b = base.split("\n")
+    in_base = collections.Counter(ln for ln in b if ln.strip())
+    o, t = ours.split("\n"), theirs.split("\n")
+    ao, at = _added(b, o), _added(b, t)
+    co, ct = collections.Counter(o), collections.Counter(t)
+    single: List[str] = []
+    ambiguous: collections.Counter = collections.Counter()
+    for ln in ao:
+        if not at[ln] or in_base[ln]:
+            continue
+        if co[ln] == 1 and ct[ln] == 1:
+            single.append(ln)
+        else:
+            ambiguous[ln] = max(co[ln], ct[ln])
+    return single, ambiguous
 
 
 def _removed(base: List[str], side: List[str]) -> collections.Counter:
