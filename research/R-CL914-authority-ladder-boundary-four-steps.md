@@ -769,6 +769,13 @@ build takes the exit as an expiry and says so; it does not claim the window read
 
 ## 7. BUILT PROVISIONAL — (S7), as the results restate it (session A8, 2026-12-02)
 
+*Dated note, 2026-12-02 (session A8, on amos-assistant's word under addendum 1551):* this section
+builds on the results of section 6, which answer the pre-registration committed at e8424bd1 ("5. Step
+4a — pre-registration"), in the order pre-registration e8424bd1, gate alone af0a8dfb, results
+44c45e08. `tools/ask_readiness.py` reads this section's heading as the newest results, and its text
+named no pre-registration commit (C1). This note supplies it. No figure, bar, verdict or build is
+changed.
+
 **Authority.** No ruling yet: R-CL914-1 and R-CL914-2 go to amos-assistant with this note as their
 break-test. Built PROVISIONAL under Hussain's batch word of 2026-12-02 ("all 14 with the four research
 ones built provisionally"), claim taken with `--provisional` on this note (READY at 44c45e08).
