@@ -11,7 +11,7 @@ EVERY unresolved due proposal ... It re-reads Rule A's ruled clause ... it has N
 break-tested"*), and `research/R-F53-cl740-745-746-747.md` (A10; Rule A built, the three §42
 instruments built).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 
 ## 1. Step 1 — the claims routed, our stores measured, and every option broken alone
@@ -181,3 +181,50 @@ CL-828 against the OLD reader, went red again the day CL-825 landed. Each is a t
 **What step 1 leaves standing:** O1 and O4, and their composition (O4's "cannot count" exclusion
 before O1's tipping point). O0 is the baseline; O2 is dominated; O3 adds a new number for nothing
 O1 lacks; O5 is outside the reader.
+
+
+## 2. Step 2 — the sources, read in full text, quoted and graded
+
+A research leg fetched the full texts on 2026-12-02 (cached PDFs in this session). This session
+checked each quote it uses below against the extracted text of the cached PDF, string for string.
+
+| Grade | Source | Verbatim quote | Bears on |
+|---|---|---|---|
+| A | EMA/CHMP (2010), *Guideline on Missing Data in Confirmatory Clinical Trials*, EMA/CPMP/EWP/1776/99 Rev.1, §7 p.12 | *"A worst case analysis: assigning the best possible outcome to missing values in the control group and the worst possible outcome to those of the experimental group. If this extreme analysis is still favourable then it can be confidently concluded that the results are robust to the handling of missing data."* | **For O1.** Scope: a sensitivity analysis beside a pre-specified primary, not a stopping rule. Our use is narrower still: the worst case only WITHHOLDS a verdict, never asserts one. |
+| A | ICH (2019), *E9(R1) Addendum on Estimands*, Glossary p.20 and A.3.2 p.9 | *"They should be distinguished from data that do not exist or data that are not considered meaningful because of an intercurrent event."* and *"It is important to distinguish 'principal stratification' ... which is based on potential intercurrent events ... from subsetting based on actual intercurrent events"* | **For O4, with a constraint.** An outcome that cannot exist is not missing and is not imputed. But the exclusion must belong to an estimand fixed in advance, never to a subset chosen from what happened. |
+| B (none sold; university lecture notes, replication not checked) | Coad, S. (2020), *Topics in the Design of Experiments Part 2: Sequential Design*, LTCC, §1.2 "Curtailed test" | *"their rejection regions, namely, {T ≤ m} and {Sm ≥ r}, are the same events, and hence the two tests have the same power function."* | **For O1's logic.** Stopping once the verdict cannot change leaves the error rates unchanged. Scope: the final total is fixed in advance; ours is a running record (see the disagreement below). |
+| B (none sold; NHS-funded, refereed, replication not checked) — **the source that argues the other way** | Carpenter, J. & Kenward, M. (2007), *Missing data in randomised controlled trials — a practical guide*, §1.5 p.13 | *"best/worst values, which often represent extremely implausible, degenerate probability distributions for the missing data, are more likely to mislead."* | **Against O1** as an ESTIMATE. |
+
+NOT USED: Lan, Simon & Halperin (1982), seen only second-hand in SAS documentation (abstract-only,
+NOT USED); NRC (2010) and Little et al. (2012), not fetched; a second Carpenter & Kenward quote
+(Ex. 1.1) the leg returned but this session could not find in the extracted text, so NOT USED.
+
+### What the research says at each break
+
+- **O1 B1 (imputing a LOSS on a claim that cannot count).** ICH E9(R1) settles it: an outcome that
+  does not exist is not missing, so it is neither imputed nor waited for. O1 must therefore skip
+  such proposals, which is O4.
+- **O1 B2 (it drops the literal "every proposal past its horizon resolved").** EMA §7: a
+  favourable worst case lets one *"confidently conclude"* the result is robust to the missing
+  outcomes. Coad §1.2: curtailing once the verdict cannot change leaves the test's error rates where
+  they were. The clause's purpose, a verdict not overturned by outcomes still to come, is kept.
+- **Against O1 (Carpenter & Kenward).** Their objection is to the worst value used as an ESTIMATE
+  of the missing outcome. Rule A's outcome is binary (win or loss of a sign), where the worst case is
+  a true bound, not a degenerate distribution, and O1 never reports it as an outcome: it can only
+  withhold MET. The objection does not reach this use. It does forbid one thing: reading NOT_MET
+  from imputed losses, which is S3, rejected under R-CL733-1 for the same reason.
+- **O4 B2 (hindsight).** ICH A.3.2's warning is about choosing the subset from events that
+  happened. Rule A's estimand already excludes an unapplied universe claim (*"only a claim that can
+  fail counts"*, ledger 03c8f3b0; `universe_claim` returns None on UNRESOLVABLE), fixed in advance
+  by the ruling. O4 applies that same exclusion at the horizon, when the fact is fixed, instead of
+  waiting a sweep for the resolved row to say so. It adds no new subset.
+
+### Where the sources disagree
+
+EMA and Coad support declaring a verdict that the pending outcomes cannot overturn. Carpenter &
+Kenward reject worst values as estimates. The disagreement is about estimating, and Rule A's
+reader does not estimate: it bounds a binary sign. A second disagreement, not resolved by any
+source: curtailment assumes a FIXED final total, and Rule A's record keeps growing. That matters
+only if a MET read with open proposals could later be withdrawn on the same proposals. Step 1's B3
+says it cannot (an imputed -1 is the minimum an occasion member can take), and the step 4
+simulation must test it.
