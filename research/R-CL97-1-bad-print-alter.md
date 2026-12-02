@@ -103,3 +103,48 @@ a print, which no one-bar repair touches (routed in step 3).
 
 No option survives whole. O3 is the only one that alters nothing the store
 itself confirms as real.
+
+**Four-step: step 2 of 4**
+
+## 3. Step 2 — graded sources, full text, at each break
+
+Sources read again from `research/R-F18-statistical-policy.md` §2 (read from
+source 2026-10-07, quoted there in full) and five read today by a source
+search (2026-12-02; the quotes are the fragments the fetch returned). An
+unrefereed preprint sells nothing and is not peer-reviewed: it is graded E,
+shapes a pre-registration, and decides nothing.
+
+| Grade | Source | What it says, at which break |
+|---|---|---|
+| A | Arnott, Harvey & Markowitz (2019), *J. Financial Data Science* 1(1), item 3(d) (SSRN 3275654), read 2026-10-07 | O1, O2: *"In general, no influential observations should be deleted. Assuming the observation is based on valid data, the model should explain all data"*. A rule that alters NOK.US 2021-01-27 alters valid data |
+| A | Barndorff-Nielsen, Hansen, Lunde & Shephard (2009), *Econometrics J.* 12(3), Q4 and footnote 8, read 2026-10-07 | the rule itself: *"Delete entries for which the mid-quote deviated by more than 10 mean absolute deviations from a rolling centered median ... of 50 observations"*: DELETE, from ONE series, at tick frequency |
+| A | Brownlees & Gallo (2006), *CSDA* 51, Florence WP §3.1, read 2026-10-07 | *"The procedure is inevitably heuristic"*: the source of the rule's own γ says it decides nothing for certain |
+| A | Verousis & ap Gwilym (2010), *J. Derivatives & Hedge Funds* 15(4), abstract only, NOT USED | its point that a return-only filter may overscrub is a paraphrase, not a quote |
+| E | Cipollini, Cruciani, Gallo, Insana, Otranto & Spagnolo, "VOLARE", arXiv 2602.19732 (unrefereed preprint, read in part) | delete vs replace: *"Observations identified as outliers are set to NaN"*, then *"each outlier is replaced by the mean of the two preceding and two following valid prices"*. Against: *"excessive filtering may remove small but informative price movements."* |
+| E | "Entropy and efficiency of the ETF market", arXiv 1609.04199, Appendix C.1 (unrefereed as fetched) | O1, O2, the counter-source: a Brownlees–Gallo filter *"spuriously identifies as outliers some genuine observations"*, at the open and close, on 1-minute ETF bars |
+| C | R package `highfrequency`, `rmOutliersQuotes` documentation (rdrr.io) | the package prefers its advanced method because *"it will not incorrectly remove large price jumps"*: an admission, at C, that the Q4-style rule can |
+| C | R. Maxwell, Quantpedia (the author directs FirstRate Data, which sells intraday data; Quantpedia sells research subscriptions) | *"over-cleaning is a problem"*; keep the cleaned set apart from the raw. Shapes nothing |
+| B | Tick Data Inc., "High Frequency Data Filtering" white paper (Tick Data sells historical tick data and TCA tools), behind a signup, NOT USED | its page says *"Tick Data is phasing out the filter described in this white paper"* |
+
+**At each break:**
+
+- **O1 and O2 erase real moves.** A (AHM 3(d)) says valid data must stay;
+  the store (step 1) shows the rule flags valid data (NOK.US, the 1h file
+  agreeing). The E and C sources agree that single-series filters flag
+  genuine observations. Nothing found argues the other way.
+- **O3's second reading has NO source.** Every source found decides from one
+  series; the search looked for a second-source gate in cleaning practice and
+  found none (an Olsen patent lead returned 403 and is not cited). O3 is our
+  own proposal, grade E: it is pre-registered and simulated before it is
+  adopted (step 4).
+- **Delete, replace or flag.** BNHLS delete (A); VOLARE replaces with the
+  mean of two prices each side (E); the estate's precedent (CL-941/CL-948,
+  addendum 1419) neutralises in place, keeping the date and recording an
+  `outlier_policy.Exclusion`. Deleting a daily bar merges the two returns
+  around it and moves every bar-count boundary (CL-941's finding: the holdout
+  is cut by count). Replacing in place keeps the count.
+- **O4, refusing a series, has no source.** BNHLS delete an entry, not an
+  instrument.
+- **O0, watch only,** is what Tick Data's retreat from its own filter and the
+  over-cleaning warnings would favour, at B and C: they shape, they do not
+  decide.
