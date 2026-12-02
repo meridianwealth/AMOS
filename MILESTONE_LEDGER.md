@@ -116320,8 +116320,14 @@ FILES. scripts/mc_size_verdict.py, tests/test_cl467_size_verdict_arm2.py, artifa
 RULINGS: none yet. PROVISIONAL R-CL286-2 (1045 (i)'s *"does nothing until the account reports"* read as permitting the read that lets it report), R-CL797-1 (E2-3 stays OPEN on the restated absence). ASKED R-CL286-3 (a fact: is the Market Data API Acknowledgement signed and the IBKR PRO / USD 500 condition met, given 454 says the feed is held). All through amos-assistant.
 
 LEFTOVERS: the US realtime grade waits on his account act, which R-CL286-3 asks him to name — `RULING CL-286`
-LEFTOVERS: the probe reads one name, SPY.US; a feed live for some names only reads on SPY alone — `LIMIT — one probe name`
+
+~~LEFTOVERS: the probe reads one name, SPY.US; a feed live for some names only reads on SPY alone — `LIMIT — one probe name`~~
+
 LEFTOVERS: E2-3 waits on a realtime record and a registry intraday dimension, a new number in a decision path — `RULING CL-797`
+
+*Dated note, 2026-12-02 (session A14, F85), correcting this addendum's LEFTOVERS:* the LIMIT line above is struck. It carried a semicolon, so the reader split it in two and read its first half as untagged (`handoff_check` L). Restated in one clause below. The `RULING CL-797` line stands: the row's Needs a ruling cell now asks R-CL797-1 (vault a2e4f8e, struck from "no (ruled)"), so the sitting can see it.
+
+LEFTOVERS: the probe reads one name, SPY.US, so a feed live for only some names reads on SPY alone — `LIMIT — one probe name`
 
 FILES. `adaptive_apex/connectors/ibkr_entitlement.py` (new), `adaptive_apex/alerts/rules.py`, `scripts/capture_venue_telemetry.py`, `tests/test_cl286_entitlement_probe.py` (new), `research/R-CL286-entitlement-reader.md` (new), `adaptive_apex/governance/fold_notes/F85-US-REALTIME-ENTITLEMENT.json` (new), and this addendum.
 
