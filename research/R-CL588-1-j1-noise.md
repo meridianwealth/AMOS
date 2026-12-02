@@ -108,3 +108,45 @@ notes: `research/R-CL136-shuffle-plant-bar.md` and `research/R-CL888-sim-leg-sco
   R-CL490-2 (addendum 1052) answers it for the shipped verdict.
 - None argues for a fixed seed as a validity device. The research leg searched for one and found none. It recorded
   that absence, not a quote.
+
+## 4. Step 3 — refine, and the recommendation
+
+**The refinement of D (D').**
+- J1 reads its 0.01 point bar on the immaterial worlds INSIDE R-CL490-2's domain, on every seed, as now. "Inside"
+  means a print tick at or under `t0_parity.VERDICT_DOMAIN_MAX_TICK_BP`. That value is IMPORTED, never copied, so
+  the gate and the shipped verdict cannot drift apart.
+- J1 is False when a seed has no in-domain immaterial world, because nothing was measured.
+- The out-of-domain rate is RECORDED and printed beside J1, but it decides nothing. The adoption ruling already says
+  the bar does not hold there, and 13 of 598 says the same.
+- Each seed's 95% upper limit is printed beside its point rate. This is Morris's "report the Monte Carlo error",
+  and it decides nothing.
+- J2 to J5, the plants, the seeds and the 0.01 bar are unchanged.
+
+**No new number.** The domain is the ruled 5 bp (addendum 1052), read from the shipped constant. The 0.01 is the
+pre-registered bar (R-CL490-1 item iii).
+
+**RECOMMENDATION: D'.** It is the only option that makes the gate test what was adopted. The shipped verdict's
+false-alarm promise is "<= 0.01 for prints no coarser than 5 bp" (1052), and D' tests exactly that promise.
+- **Why not O0:** it tests a promise nobody made, so it is RED every run on seed 5's coarse prints.
+- **Why not U:** it cannot pass at n=200.
+- **Why not L:** it passes a doubled rate four times in five.
+- **Why not DU:** it adds a second change to the pre-registration (pooling) and reads RED about 5% of the time at
+  the measured in-domain rate.
+- **What D' does NOT fix (Gandy):** a true in-domain rate at the bar would still flip by draw. At the measured
+  0.0007 the flip chance is about 2% of runs. That is stated as a limit, not hidden, and the printed upper limit
+  shows when a RED is the draw.
+
+### Break-test (the seven items, on D')
+
+| item | result |
+|---|---|
+| reused holdout | none. D' is confirmed in Step 4 on FRESH seeds never run (2026120301, 2026120302, 2026120303), under a rule written first |
+| hindsight labels | the domain is not chosen from the failures. It was ruled on 2026-11-03 (1052) from the live estate's coarsest print (1.88 bp, at 2.7x), before this row existed. Step 1 shows the failures fall outside it; it does not choose it |
+| small N per cell | about 165 in-domain worlds a seed. Zero alarms bounds a seed at about 1.8% one-sided, which a single seed cannot resolve against 0.01. That is why the bar stays a point bar, read on every seed, and why the limit is printed and not gated |
+| uncounted trials | five options, 17 seeds, all recorded in Step 1, data committed |
+| cost differences | none: no cost or money figure |
+| a settled ruling it re-opens | none re-opened. It APPLIES 1052's domain to the gate. R-CL490-1's bar is kept. It is still a §46.3 repair of a pre-registered invariant, so it is built PROVISIONAL and goes to Hussain |
+| an existing module it duplicates | none. The domain is `t0_parity.VERDICT_DOMAIN_MAX_TICK_BP` and the tick is the gate's own `tick_bp`, both reused |
+
+X24's claim-typed lens (`tools/breaktest_register.py`) is NOT PERFORMED here, because it is advisory while
+PROVISIONAL (R-CL881-1). The seven items above are the ruled ones.
