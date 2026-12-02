@@ -7,7 +7,7 @@ feed**; that question is R-CL816-1, researched below by the four ruled steps, ea
 commit. Every measurement here was read on the LIVE tree
 `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod`, read-only, on 2026-12-02.*
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 0. What the two rows say, and what was found on our stores
 
@@ -83,3 +83,36 @@ so, and are NOT USED to decide.
 gap handling for a daily 24/7 crypto series. Unreadable (403): *Aggregate Confusion in Crypto
 Market Data* (Management Science, doi 10.1287/mnsc.2025.00611) — on point, worth reading by
 another route before any purchase is ever argued.
+
+## 3. Step 3 — the options refined, and the recommendation
+
+**RECOMMENDATION (R-CL816-1, PROVISIONAL): buy no feed.** Grounds, each from Step 1 or Step 2:
+
+1. Every one of the 141 parked crypto series has a free source the estate already declares: the
+   execution venue (Kraken, 134) or Binance (86 cached); 0 have neither. A purchase buys nothing
+   for them.
+2. Of the 37 non-crypto, the six currency-code tickers and three self-crosses are universe-file
+   defects, and the JPY- and MXN-base crosses are quantised by their own quote convention. No
+   second vendor cures either; the ADR and peso-redenomination seams are route 5's dated record.
+   A purchase could cure at most the few left (`PHYS.US`, `PSLV.US`, `MCK.US`, two or three
+   crosses), which is under a tenth of the 178 series.
+3. The B source arguing for a paid consolidated rate argues it as a manipulation-robust BENCHMARK
+   for BTC. It is not evidence that a composite is the right research series for an account that
+   trades on one venue. The A source says venues stay apart for days, which is why O-B keeps a venue
+   series as its OWN series.
+
+**Refined O-B, the route this recommends, and NOT built in this cluster.** A crypto series parked
+CLEAN_SERIES at the daily vendor is offered the venue route: `data_vendors/routing.py`'s
+`Route(CRYPTO, "1d", "eodhd")` gains the fallback the intraday routes already carry (Binance, then
+Kraken). The venue series is keyed by its vendor, as `routing.refusal_key` already allows. It is
+judged as a NEW series, with its own history floor, identity check and holdout boundary, and is
+never spliced onto the composite. Kraken-only coins (720 daily bars, 1.97 years) park on HISTORY,
+which the calendar cures. This changes the creation loop's data path, so it is its own row (logged
+through the door, below), not a rider on this cluster.
+
+**O-D refined:** only the nine degenerate symbols are named for removal from the universe file,
+for Hussain, because the universe is in the delegation interval's STOP list. Nothing is removed
+here.
+
+**What a NO would cost.** If Hussain rules to buy a feed, the only series it could serve are the
+residue named in point 2. The recommendation carries the list so that ruling can be costed.
