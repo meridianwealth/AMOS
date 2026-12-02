@@ -227,6 +227,8 @@ Ra-1 builds a tally of the paired timing reading. That tally, run over `research
 
 It is a test in the build, not a gate, and it moves no state: `HC.plants.leak`'s outcome is still decided by the g2 level.
 
+*Dated note, 2026-12-02, after the results (session A10; `tools/ask_readiness.py` G1 reads the pre-registration's body, and the gate's path stood only in its heading):* the gate this pre-registration governs is `scripts/mc_cl774_retry_window.py`, as its heading above says, committed alone at 8a815bd2 after fe00af58. This note adds that pointer and changes no pre-registered term, plant, measure or rule.
+
 ## 5. Step 4 results, against the pre-registration at fe00af58 (gate committed alone at 8a815bd2)
 
 Run: `py -3.14 scripts/mc_cl774_retry_window.py --seed 20261202 > research/R-CL774-gate/run_8a815bd2.json`. The fresh seed is 20261202 (the run day), distinct from the fixed 774. Read-only over the live stores: 4,820 cells, 7,086 rows, and 1,365 distinct (skew, kurtosis) pairs in the plants' moment pool.
