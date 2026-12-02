@@ -2764,6 +2764,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the 2026-12-01 nightly cut at its PT3H limit after 280 receipts; same
     # mechanism as CL-434, measured, no planter class fits a run's total time
     "CL-1029": "K00:measured",
+    # CL-NEW: decide rolls the forward holdout against a PRESAMPLE read's
+    # block length
+    "CL-1030": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

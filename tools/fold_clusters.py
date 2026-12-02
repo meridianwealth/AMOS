@@ -2310,7 +2310,7 @@ CLUSTERS = (
     Cluster(
         key="F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
         mechanism="the judge's overfitting shadow (`research/selection_overfit.py`) has never run the timing-permutation leak reading on the sealed plant store's real pairs, and judging still uses a fixed 25% holdout where R-CL-18's MinTRL-sized rolling window is ruled (register row L28 (a), (d), CR-SELECTION-SHADOW)",
-        rows=("774",),
+        rows=("774", "1030"),
         founded_on=("774",),
         files=("adaptive_apex/research/selection_overfit.py", "adaptive_apex/research/holdout_discipline.py"),
         tier=1,
