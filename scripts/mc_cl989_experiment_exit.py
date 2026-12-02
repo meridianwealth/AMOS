@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -22,10 +23,12 @@ sys.path.insert(0, str(ROOT))
 
 R24 = {"N": 400, "SEEDS": (989, 20261202), "START": ("2026-10-01", "2026-11-30"), "WINDOW": (1, 14),
        "RUN_OFFSET": (-5, 30), "RUNS": (0, 40), "P_FINISHED": 0.9, "COST": (0.01, 0.10),
-       "BARS": {"C3": 0.10, "C4": 0.05, "C5": 0.50},
+       "BARS": {"C3": 0.10, "C4": 0.05, "C5": 0.50, "C6": 0.05},
+       "TRIAL": 2,
        "red": ["P1 NEVER-FIRES: a due() that never fires (the status quo E0) must fail C3",
                "P2 BARE-MENTION: a disposition matcher that clears on the id without RULED must fail C4",
-               "P3 DOUBLE-COUNT: a summary counting the reserved and the finished row both must fail C5"],
+               "P3 DOUBLE-COUNT: a summary counting the reserved and the finished row both must fail C5",
+               "P4 DESCRIBES-RULE: trial 1's paragraph rule, cleared by a note describing the rule, must fail C6"],
        "green": ["the candidate (and, with --module, the built experiment_exits) agrees with planted truth on every world"],
        "same_path": ("plants and twin read the SAME worlds (world(), one rng per seed) and the same end_day; a plant "
                      "replaces only due(), disposed() or spend()"),
@@ -35,11 +38,10 @@ EX_ID = "EX-PLANTED"
 
 # ---- the candidate (moved verbatim into the module at the build) -------------------------------------------
 def disposed(ledger_text: str, ex_id: str) -> bool:
-    """A disposition is a ledger paragraph naming the id AND carrying RULED."""
-    for para in (ledger_text or "").split("\n\n"):
-        if ex_id in para and "RULED" in para:
-            return True
-    return False
+    """A disposition is the id IMMEDIATELY followed by RULED ("<id> RULED by Hussain: <verdict>"). Amended
+    2026-12-02 (trial 2): the first rule, id and RULED anywhere in one paragraph, was cleared by addendum 1526's
+    own description of the rule (found at the live replay; plant P4)."""
+    return re.search(r"(?<![\w-])" + re.escape(ex_id) + r"\s+RULED\b", ledger_text or "") is not None
 
 
 def end_day(start: str, window_days: int) -> str:
@@ -76,6 +78,11 @@ def p2_disposed(ledger_text, ex_id):
     return ex_id in (ledger_text or "")
 
 
+def p4_disposed(ledger_text, ex_id):
+    """Trial 1's rule: the id and RULED anywhere in one paragraph."""
+    return any(ex_id in p and "RULED" in p for p in (ledger_text or "").split("\n\n"))
+
+
 def p3_spend(rows, expected):
     return round(sum(float(r.get("cost_usd") or expected) for r in rows if r.get("run_id")), 6)
 
@@ -96,10 +103,12 @@ def world(rng: random.Random):
             truth_spend += c
         else:
             truth_spend += 0.046
-    kind = rng.choice(("none", "ruled", "mention"))
+    kind = rng.choice(("none", "ruled", "mention", "describes"))
     ledger = {"none": "## Addendum 1\n\nnothing here.",
               "ruled": f"## Addendum 1\n\n*Dated note* {EX_ID} RULED by Hussain: keep, window 7 days.",
-              "mention": f"## Addendum 1\n\n{EX_ID} is due and was raised to the coordinator."}[kind]
+              "mention": f"## Addendum 1\n\n{EX_ID} is due and was raised to the coordinator.",
+              "describes": (f"## Addendum 1\n\nThe register declares `{EX_ID}`; a line clears when a ledger "
+                            f"paragraph names the id AND says RULED.")}[kind]
     due = run_on >= end_day(start, window) and kind != "ruled"
     return dict(start=start, window=window, run_on=run_on, rows=rows, ledger=ledger, truth_due=due,
                 truth_spend=round(truth_spend, 6))
@@ -123,8 +132,11 @@ def score(seed: int, impl) -> dict:
     p2 = due_with(None, p2_disposed)
     c4 = sum(x != w["truth_due"] for x, w in zip(p2, ws)) / n
     c5 = sum(abs(p3_spend(w["rows"], 0.046) - w["truth_spend"]) > 1e-9 for w in ws) / n
-    ok = c1 == 1.0 and c2 == 1.0 and c3 >= R24["BARS"]["C3"] and c4 >= R24["BARS"]["C4"] and c5 >= R24["BARS"]["C5"]
-    return dict(seed=seed, C1=c1, C2=c2, C3=c3, C4=c4, C5=c5, ok=ok,
+    p4 = due_with(None, p4_disposed)
+    c6 = sum(x != w["truth_due"] for x, w in zip(p4, ws)) / n
+    ok = (c1 == 1.0 and c2 == 1.0 and c3 >= R24["BARS"]["C3"] and c4 >= R24["BARS"]["C4"]
+          and c5 >= R24["BARS"]["C5"] and c6 >= R24["BARS"]["C6"])
+    return dict(seed=seed, C1=c1, C2=c2, C3=c3, C4=c4, C5=c5, C6=c6, ok=ok,
                 share_due=sum(w["truth_due"] for w in ws) / n)
 
 
