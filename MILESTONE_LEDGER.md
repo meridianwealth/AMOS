@@ -114942,3 +114942,41 @@ RULINGS: none new. R-CL880-1 stays with Hussain, READY; this build is PROVISIONA
 LEFTOVERS: none
 
 FILES. `adaptive_apex/health/forward_separation.py`, `scripts/run_health_checker.py`, `tests/test_rcl880_1_nightly_forward.py` (new), `research/measure_rcl880_1_nightly.py` (new), `research/R-CL880-1-forward-reading-ask.md` (section 14), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1494 — F11 / CL-782 and CL-04 BUILT, CL-52 recorded: the nested regime-weight station runs beside the creation judge, and R-CL04-1's re-ask, whose trigger fired a week ago unread, now reaches the ruling channel (session A1, worktree wt-A1, 2026-12-02)
+
+**Handed.** F11-REGIME-MODULES-UNREACHED (CL-04, CL-52, CL-782), batch B-2026-12-02.
+
+**CL-52, recorded rather than asked (R2).** Its three rulings were self-resolved in addendum 616 and ratified by addendum 1096 (Hussain *"yes"*). This is recorded in addendum 1490 and its dated note; the cell was written by `tools/record_ruling.py` at vault a1cd02c8. CL-52's mechanism (the station that returns a record) was built in 616, and its call site was CL-782.
+
+**CL-782, BUILT at b18de256.** Research, measurement and plants are A5's, copied whole into wt-A1 by sha256: `research/R-CL782-regime-station-wire.md` (build section added), `research/R-CL782-measure.py`, `tests/test_cl782_regime_station_wire.py`.
+- `regime_weight_test.run_station` refuses with a record, before any registration, the four loop inputs that used to raise or misread: an empty or misaligned pool, a benchmark missing a date, no measured hold, and a strategy's `-NESTED` id already registered. A misuse that escapes is REFUSED with its type. `StationRecord.as_record()` has `gates: False` and carries no series.
+- `scripts/loop_background.py`:
+  - `_dev_lag` is the one development-window lag measurement, shared with `stale_share_shadow_for`, whose output is unchanged.
+  - `_regime_weight_station` is the seam. It never raises; with no strategy it records NOT_CONSULTED and writes nothing to the pool.
+  - `judge_survivor(station_strategy=None)` calls the seam after KC4, on KC4's own stream and pool, against buy-and-hold on the development dates. It writes `row["regime_weight_station"]`.
+  - `run_cell_pipeline` passes `station_strategy=strategy`.
+  - **Found in the build by `scripts/mc_loop_stage_noop.py`:** `main`'s `n_next` counted `S-BG-0001-NESTED` as a strategy. It now excludes `-NESTED`, with its own plant.
+- Q29.C1 declares `regime_weight_station` (`adaptive_apex/health/station_footprint.py`). `judged_replay.EXEMPT` gains `station_strategy`.
+- What it does that the check does not require: it is total over the loop's inputs, every refusal consumes no trial, it reads the judged object's own stream and pool, and it leaves every other judge caller's pool untouched.
+- **Proof.**
+  - Plants: 25 collected, 25 passed. A5's 24 were 23 RED and 1 GREEN at ae5b979b.
+  - Two pinned tests corrected by function identity, with dated notes: `test_station_footprint` (22 collected, unchanged) and `test_health_wired_reach` (5, unchanged).
+  - Focused set: the 50 test files naming the touched modules and functions, 897 collected at the first run, 896 passed. The red was the wired-reach pin, since corrected; that file then ran 5 of 5.
+  - The loop no-op gate is RED by design on a behaviour change: the `-NESTED` registration, the registration record's pool count, and one try block.
+- **Cost, measured by A5 (note section "Measured"):** about 27 s added to a p50 106 s judgement. That is KC4's SPA run once more at R-KILL-4's ruled resamples, which are not cut.
+
+**CL-04, BUILT at 7ed8ea6e.** R-CL04-1 (option A, 2026-11-16) set its own re-ask: *"re-asked after 2 dislocation episodes"*. The tester row of the 2026-12-02 cycle reads `reask_due: True`, with episodes 2026-11-20 to 11-23 and 2026-11-25, and grep finds no reader of the flag. The trigger also counted episodes from before the ruling, so an answered re-ask could never go quiet.
+- `regime_sizing_shadow.reask_state` counts from `REASK_SINCE` (the ruling's date, cited). `rules.reask_due` (P2) raises the due re-ask from the newest tester row and is carried in `evaluate`.
+- Plants: `tests/test_cl04_reask_due.py`, 4, all RED on the base code and all 4 passed.
+- Focused set (every test naming the alert rules or the shadow): 664 passed, 1 skipped.
+- On the live tree the rule raises `reask:R-CL04-1:2026-11-25`.
+- The forward evidence and the recommendation are in `research/R-CL04-regime-sizing-multipliers.md` section 14. The equal-weight book, as cumulative return and max drawdown: paper −9.71 % and −13.81 %; c1 −10.12 % and −12.71 %; inverse vol −8.72 % and −11.18 %. c1 lost both rebounds (−0.69 and −0.83 pts). **Recommendation: A stands, provisionally, and the trigger is re-armed at the re-ruling's date.**
+
+**Deploy.** The standing loops run the release, not this tree. The wire and the alert reach them through the promotion route. Until then, Q29 reads DEPLOY_LAG from the running code, and that is the route's to clear, not a fault.
+
+RULINGS: none yet. R-CL04-1's re-ask (its own trigger fired) is sent to amos-assistant for Hussain, with the recommendation A and its break-test (note section 14); A is in force meanwhile, so nothing waits on it. CL-52 stands RATIFIED (addendum 1490).
+LEFTOVERS: RULING CL-04 — `RULING CL-04`
+LEFTOVERS: the forward exposure-matched constant for the shadow candidates is not computed — `LIMIT — named in R-CL04 section 14, not built`
+LEFTOVERS: whether a -NESTED trial is counted in effective N — `LIMIT — CL-994 under F266, not this cluster`
+FILES. `adaptive_apex/research/regime_weight_test.py`, `scripts/loop_background.py`, `adaptive_apex/health/station_footprint.py`, `adaptive_apex/research/judged_replay.py`, `tests/test_cl782_regime_station_wire.py` (new), `tests/test_station_footprint.py`, `tests/test_health_wired_reach.py`, `research/R-CL782-regime-station-wire.md` (new), `research/R-CL782-measure.py` (new), `adaptive_apex/testing/regime_sizing_shadow.py`, `adaptive_apex/alerts/rules.py`, `tests/test_cl04_reask_due.py` (new), `research/R-CL04-regime-sizing-multipliers.md`, `MILESTONE_LEDGER.md` (this addendum).
