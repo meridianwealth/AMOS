@@ -2,7 +2,7 @@
 
 Session A10, worktree wt-A10, 2026-12-02. F177-PAPER-TEST-LOG-RESIDUE, row CL-702. Dispatched from batch B-2026-12-02. Ruling cell (vault `05-build/open-items.md`, row CL-702): *"YES — whether the planted rows already in the append-only paper log are archived, marked or kept as they are"*.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -171,3 +171,31 @@ At least 50 trials each, drawn on the healthy worlds. Caught = `archive` REFUSES
 ### 4.5 The decision rule (fixed now)
 
 Seeds: fixed `[702]`, fresh `[20261202]`. **ADOPT M** (the archiver R-A and R-K both rely on) iff, on both seeds, 200 of 200 healthy worlds are GREEN, each of P1-P8 is caught in 100% of its trials, and the live replay is GREEN on all four files. Any miss: M is NOT adopted, the archive is not committed, the recommendation falls back to R-K's marking alone (no archive), and the miss is reported as the finding. No figure here may be changed after the gate exists (R3).
+
+## 5. Step 4 results, against the pre-registration at 9032827f (gate committed alone at c4b2137c, run 1; R24 declaration corrected alone at f0a9411c, run 2)
+
+Run twice, 2026-12-02, `py -3.14 scripts/mc_cl702_store_archive.py --seed 20261202`, exit 0 both. **Run 1** on the gate at c4b2137c, output `research/R-CL702-1-gate/run_c4b2137c.json`. The commit route then refused the note because the gate's R24 literal named its fixed seed by a variable and declared no red, green or same-path keys (`tools/r24_conformance.py`); the literal alone was corrected and committed alone at f0a9411c (archive, verify, worlds, plants, seeds and rule unchanged), and **run 2** ran on it, output `research/R-CL702-1-gate/run_f0a9411c.json`. The two runs are identical in every count below. Nothing in the pre-registration was changed. One smoke before run 1 (seed 5, three worlds, `run_seed` only) is not a result.
+
+| (runs 1 and 2, identical) | seed 702 (fixed) | seed 20261202 (fresh) |
+|---|---|---|
+| healthy worlds GREEN | 200 / 200 | 200 / 200 |
+| P1 CRLF normalised | 199 / 199 caught | 195 / 195 |
+| P2 unterminated last line dropped | 129 / 129 | 131 / 131 |
+| P3 blank lines dropped | 200 / 200 | 200 / 200 |
+| P4 frame truncated | 200 / 200 | 200 / 200 |
+| P5 frame byte flipped | 200 / 200 | 200 / 200 |
+| P6 source appended mid-read | 200 / 200 | 200 / 200 |
+| P7 file omitted | 200 / 200 | 200 / 200 |
+| P8 archive over an existing one | 200 / 200 | 200 / 200 |
+
+Every plant clears the pre-registered floor of 50 trials (fewest: P2, 129). Live replay: GREEN on all four files, restored sha256 equal to step 1's digests, frames 638,978 + 411 + 359 + 455 = **640,203 bytes**, the same as the step-3 measurement.
+
+**By the decision rule of section 4.5: M is ADOPTED.** R-A stands as recommended in 3.4; R-K remains the fallback if Hussain rules the folder a record.
+
+**Simulation leg:** scripts/mc_cl702_store_archive.py (R24 at f0a9411c: plants P1-P8 RED in every trial, twin 400 healthy worlds GREEN, fixed seed 702 and fresh 20261202, live replay read-only; runs 1 and 2 identical).
+
+**Agreement:** the three legs agree on the archive and disagree on nothing measured. The code (the stores, read on the live tree) shows 4.4 GB of 123 distinct planted lines that nothing reads and nothing backs up, which a standard zstd frame carries byte-exact in 640,203 bytes; the research (17a-4(f)(2)(i)(A) re-creation, GA48's tested migration, 36 CFR 1236.20(b)(6)) says such a migration preserves the content, and that disposal of the source needs a clear classification and a recorded, approved act; the vault and ledger (the 2026-08-05 ruling against S6) disagree with EACH OTHER on whether the folder is a record, and no measurement can settle that. That disagreement is the ruling R-CL702-1 asks for; the simulation settles only that the archive is safe to rely on whichever way he rules.
+
+### 5.1 What goes to Hussain (R-CL702-1)
+
+Is `artifacts/paper_test/` a record? (1) **No: test output, as ruled 2026-08-05** (recommended): a dated note carves that folder alone out of S6; the archive is committed and its restore proven from the remote; after 7 days (chosen a priori) the original is removed on his recorded word, freeing 4.4 GB. (2) **Yes: a record under S6**: the original stays untouched forever, marked by the committed manifest, with the archive as its first off-disk copy. Built now under either answer, PROVISIONAL: the archiver and verifier, their tests, and the committed archive with its manifest. No live byte is touched before his word.
