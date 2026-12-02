@@ -41,6 +41,11 @@ PRE-REGISTERED (the note's "Pre-registration", committed with this file before a
   finding (a cost CL-878 had counted as saved). If none passes C2 and C3, nothing is built and the row goes back.
   C5  (--shipped only) the shipped find_turn's returns equal the chosen arm's on every world of every cell.
 
+*(Dated note, 2026-12-02, session A5, after the build: T read the SHIPPED find_turn, so once S shipped, T was S and C1
+failed by construction on the shipped run (run 3, every seed: C1 FAIL, C5 PASS). T is now `arm_T`, a frozen copy of
+the hinted branch at 347b573d, which is what runs 1 and 2 scored as T. No criterion, world, seed or arm's rule moved;
+the fix is committed alone.)*
+
 Run: py -3.14 scripts/mc_cl1015_hint_persistence.py [--seed N ...] [--shipped ARM] [--write PATH]
 Exit 0 when C1 holds and an arm is selected (and C5 holds with --shipped); 1 otherwise.
 """
@@ -162,6 +167,17 @@ def arm_G(n, hint, probe):
     return hint
 
 
+def arm_T(n, hint, probe):
+    """CL-878's hinted branch as it stood before this row's build (red_cause at 347b573d), frozen here so that C1
+    stays a plant on TODAY's rule after the build ships S. Without a budget, as every arm here runs."""
+    if probe(n) is not True or probe(0) is not False:
+        return None
+    if 1 <= hint <= n and probe(hint - 1) is False and probe(hint) is True and probe(hint - 1) is False \
+            and probe(hint) is True:
+        return hint
+    return _bisect(0, n, probe, [])
+
+
 def run_shipped(n, hint, probe):
     r = RC.find_turn(n, probe, max_probes=10 ** 6, hint=hint)
     return r.get("turn")
@@ -208,7 +224,9 @@ def cell(n, flake, rng, worlds, ship=None):
                 p = Probe(colour, flake, seed)
                 if a == "B":
                     t = RC.find_turn(n, p, max_probes=10 ** 6).get("turn")
-                elif a == "T" or a == "SHIP":
+                elif a == "T":
+                    t = arm_T(n, hint, p)
+                elif a == "SHIP":
                     t = run_shipped(n, hint, p)
                 elif a == "S":
                     t = arm_S(n, hint, p)
