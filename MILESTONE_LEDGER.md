@@ -114868,3 +114868,14 @@ RULINGS: none yet; none taken and none asked. A15's provisional named in CL-890'
 LEFTOVERS: none
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
+
+## Addendum 1490 — F11 / CL-52: the row's three rulings were ratified by addendum 1096 and are recorded on the row now, not re-asked (session A1, worktree wt-A1, 2026-12-02)
+
+**What was read.** The claim for F11-REGIME-MODULES-UNREACHED (batch B-2026-12-02) was refused with *"CL-52: no ruling given yet: YES"*. CL-52's ruling cell names *"the w(regime) base floor and 'extreme' percentiles"*, and its Status reads that they are *"SELF-RESOLVED"*. Addendum 616's RULINGS line self-resolved exactly those three, *"each provisional until Hussain confirms"*: (1) the w(regime) scaling for the default volatility-scaled case, (2) *"base floor: none"*, (3) the challenger's *"'extreme' percentiles pre-registered at 10/90 of the trailing distribution"*.
+
+**The ruling that covers them.** Addendum 1096, Hussain verbatim *"yes"*: *"Every reading a session self-resolved and marked provisional on this ledger up to and including addendum 1095 is RATIFIED as built"*. Addendum 616 precedes 1095, and its three are self-resolved and marked provisional in its own words, so all three are RATIFIED as built. The 1096 rough list (artifacts/provisionals_accepted_2026-11-06/candidates.json) names CL-52 once. Nothing in 616 is changed. 616's separate line, *"RAISED, NOT RESOLVED (it re-opens a ratified ruling)"*, is not a self-resolution, and 1096 says such a question *"stays open"*. It concerns R-EST-9 and `AlignedForecaster`, not CL-52, and is not ruled here.
+
+**Why this is recorded rather than asked (R2).** The disposition exists. `tools/record_ruling.py --addendum 1096 --rows CL-52` refused with *"addendum 1096's RULINGS line does not rule CL-52"*, because 1096 rules by description and names no row. This addendum names the row, so the cell can be written from it.
+
+RULINGS: CL-52 RATIFIED (addendum 1096, Hussain *"yes"*, covering addendum 616's three self-resolved provisionals: w(regime) scaling, base floor none, 'extreme' percentiles 10/90); none self-resolved here.
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, tests or vault files.
