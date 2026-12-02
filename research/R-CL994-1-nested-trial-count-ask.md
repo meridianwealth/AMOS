@@ -324,4 +324,25 @@ follow, each in its own commit.
 - **R unchanged in the rest.** The cell term (+4 in 30 days) and the disclosure terms are measured in section 3 and
   carry over unchanged, because the w term was 0 for flat looks under both readings.
 
+## 7. Step 3 restated — the recommendation after section 6 (2026-12-02)
+
+**RECOMMEND R2, with G as a guard.** It is section 4's recommendation with one change: w is read from the look's own
+`w_form` field, and `run_nested_test` sets that field. In full:
+
+- In `pool_deflation.read_pool`, a `-NESTED` EPISODE joins its cell.
+  - A cell already counted adds nothing.
+  - A cell present only through looks counts `UNMEASURED_CELL_K`.
+  - A look whose `w_form` is None or not `flat` adds one.
+- `PoolReading` carries `nested_looks`, `nested_cells_added` and `nested_non_flat`.
+- `run_nested_test` passes `w_form=strategy.w_form` to the trial it registers.
+- A dated note goes into the "ONE TRIAL, NESTED" block.
+- Tests pin three things:
+  - the writer's field against the reader;
+  - `gates` False against this ruling;
+  - the plants of section 8.
+
+**Why.** Section 4's five reasons stand unchanged. Section 6 replaces a free-text contract with the registry's own
+field, and that change does not move the count on any record measured. F's label still goes to LEFTOVERS. The build
+is PROVISIONAL (batch B-2026-12-02b), and g2 gates nothing (addendum 621).
+
 RULINGS: none yet. This note will carry the ask R-CL994-1.
