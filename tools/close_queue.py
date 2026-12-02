@@ -625,7 +625,18 @@ def cmd_submit(a) -> int:
         print(f"  it keeps the queue place of {row['place_of']}, cancelled while stale (R-CL1001-1 R3, PROVISIONAL)")
     for ln in submit_hand(a.session, owner=cur.session if cur else None, job_id=row["id"], live=live):
         print(ln)
+    for ln in told_wait(live / CQ.RECORD_REL, row["id"], _now()):      # F257 / CL-946: the wait, told (O6),
+        print(ln)                                     # after the hand, which follows QUEUED (CL-667 H2)
     return 0
+
+
+def told_wait(path: Path, job_id: str | None, now: str) -> list:
+    """F257 / CL-946 (O6): the wait for `job_id` (None: for a close submitted now), read from the record by
+    `close_queue.wait_figures` and stated as a rate, not a promise. It never fails the command that prints it."""
+    try:
+        return CQ.wait_lines(CQ.wait_figures(CQ.read(path), now_t=now, job_id=job_id))
+    except Exception as exc:                                # noqa: BLE001 - a submit or status stands without it
+        return [f"WAIT: not read - {type(exc).__name__}: {exc}"]
 
 
 def submit_hand(session: str, *, owner, job_id: str, live: Path) -> list:
@@ -673,6 +684,8 @@ def cmd_status(a) -> int:
               + (f" {j.outcome}" if j.state == CQ.DONE else "") + (f" output {j.output}" if j.output else ""))
         if j.state == CQ.DONE and j.outcome != CQ.CLOSED:
             print("\n".join(f"    {ln}" for ln in j.lines))
+    for ln in told_wait(live / CQ.RECORD_REL, None, _now()):          # F257 / CL-946: the queue's lag, measured
+        print(ln.replace("before this one", "before a close submitted now"))
     return 0
 
 

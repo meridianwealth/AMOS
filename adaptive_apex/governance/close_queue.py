@@ -618,3 +618,109 @@ def session_lines(jobs: Dict[str, Job], session: Optional[str], limit: int = 6) 
         elif j.state == DONE and not j.reported:
             out.append(f"CLOSE QUEUE: {j.cluster} {j.outcome}; `tools/close_queue.py status` has the failing checks")
     return out[-limit:]
+
+
+# ------------------------------------------------------------------ F257 / CL-946: the wait, measured and told (O6)
+#: THE GAP (R3). The queue serves closes more slowly than they arrive (CL-946), and nothing in it measured the
+#: lag or told a submitter how long the wait was: `submit` said QUEUED and `status` listed jobs, so a session
+#: cleared expecting a verdict that came back days later (median 74 h on finish day 2026-11-20). Four research
+#: cycles found no change to the queue that cuts the lag on this machine (research/R-CL946-close-queue-backlog.md
+#: sections 7, 15, 24, 29); option O6, telling the wait, touches no ruling and moves no hour (section 1).
+#: WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE: it reads the queue's OWN recent service rate from the record, so
+#: the figure moves with the queue (a third slot, a cured timeout, a quiet week) with no number to re-tune, and it
+#: says how the figure has erred on this record (research/R-CL946-O6-wait-figures.md), so it is read as a rate.
+#: How far back the service and arrival rates are read. Chosen a priori: one week holds a weekday-and-weekend cycle,
+#: and the queue's rate moved within a fortnight (trial E, section 15). Its error on the record is in the note.
+WAIT_WINDOW_DAYS = 7
+
+
+def _verdict_ends(rows: Iterable[dict]) -> List[Tuple[str, str]]:
+    """(job id, time) for every `finished` row that ended a job: a verdict, or the last death `fold` allows. A run a
+    machine stop ended, or a death with runs left, puts the job back in the queue and ends nothing."""
+    attempts: Dict[str, int] = {}
+    env: Dict[str, int] = {}
+    out = []
+    for r in rows:
+        ev, jid = r.get("event"), r.get("id")
+        if ev == "started":
+            attempts[jid] = attempts.get(jid, 0) + 1
+        elif ev == "finished":
+            if r.get("outcome") == DIED:
+                if r.get("env") == MACHINE_STOP:
+                    env[jid] = env.get(jid, 0) + 1
+                    continue
+                if attempts.get(jid, 0) - env.get(jid, 0) < MAX_ATTEMPTS:
+                    continue
+            out.append((jid, r.get("t", "")))
+    return out
+
+
+def wait_figures(rows: Iterable[dict], *, now_t: str, job_id: Optional[str] = None,
+                 window_days: int = WAIT_WINDOW_DAYS) -> dict:
+    """Pure (S8: `now_t` is passed in). What the record says about the wait, for `job_id` or for a close submitted
+    now. `ahead`: closes that start before it (QUEUED, in `tick`'s order, less those held as stale, which `tick`
+    skips); `running`; `slots`; `ended_per_day` and `submitted_per_day` over the last `window_days`; `median_lag_h`,
+    submit to end, of the closes that ended in the window; `oldest_h`, the longest a QUEUED close has waited;
+    `estimate_days` = (running + ahead + 1) / ended_per_day, None when nothing ended in the window. The estimate
+    is the queue's recent rate applied to its depth, not a promise: deaths, cancels and stale skips move it."""
+    rows = list(rows)
+    jobs = fold(rows)
+    now = _epoch(now_t)
+    since = now - window_days * 86400 if now is not None else None
+    queued = sorted((j for j in jobs.values() if j.state == QUEUED),
+                    key=lambda x: (place_t(jobs, x), x.submitted or ""))
+    me = jobs.get(job_id) if job_id else None
+    before = queued
+    if me is not None and me.state == QUEUED:
+        before = queued[:next(i for i, j in enumerate(queued) if j.id == me.id)]
+    ahead = sum(1 for j in before if not j.stale)
+    held = sum(1 for j in before if j.stale)
+    running = sum(1 for j in jobs.values() if j.state == RUNNING)
+    ends = [(jid, t) for jid, t in _verdict_ends(rows)
+            if since is not None and (_epoch(t) or 0) >= since]
+    lags = []
+    for jid, t in ends:
+        a, b = _epoch(jobs[jid].submitted) if jid in jobs else None, _epoch(t)
+        if a is not None and b is not None:
+            lags.append((b - a) / 3600)
+    subs = sum(1 for r in rows if r.get("event") == "submitted" and since is not None
+               and (_epoch(r.get("t")) or 0) >= since)
+    rate = len(ends) / window_days
+    ages = [(now - _epoch(j.submitted)) / 3600 for j in queued if now is not None and _epoch(j.submitted) is not None]
+    lags.sort()
+    med = None
+    if lags:
+        n = len(lags)
+        med = lags[n // 2] if n % 2 else (lags[n // 2 - 1] + lags[n // 2]) / 2
+    if me is not None and me.state == RUNNING:
+        est = None
+    else:
+        est = (running + ahead + 1) / rate if rate > 0 else None
+    return {"job": job_id, "state": me.state if me is not None else None, "ahead": ahead, "held_stale": held,
+            "running": running, "slots": slots(rows, now_t), "window_days": window_days,
+            "ended": len(ends), "ended_per_day": rate, "submitted_per_day": subs / window_days,
+            "median_lag_h": med, "oldest_h": max(ages) if ages else None, "estimate_days": est}
+
+
+def wait_lines(fig: dict) -> List[str]:
+    """The wait, told: depth, the queue's own recent rates, and the estimate stated as a rate, never a promise."""
+    w = fig["window_days"]
+    out = [f"WAIT: {fig['ahead']} close(s) start before this one"
+           + (f" ({fig['held_stale']} more held as stale are skipped)" if fig["held_stale"] else "")
+           + f"; {fig['running']} running of {fig['slots']} slots."]
+    rate = (f"over the last {w} days the queue ended {fig['ended_per_day']:.1f} closes a day and took "
+            f"{fig['submitted_per_day']:.1f} a day")
+    if fig["median_lag_h"] is not None:
+        rate += f"; a close that ended waited {fig['median_lag_h']:.0f} h from submit, at the median"
+    out.append("  " + rate + ".")
+    if fig["oldest_h"] is not None:
+        out.append(f"  the oldest close still waiting was submitted {fig['oldest_h'] / 24:.1f} days ago.")
+    if fig["state"] == RUNNING:
+        out.append("  this close is running now.")
+    elif fig["estimate_days"] is None:
+        out.append("  no close ended in the window, so no rate: the wait cannot be estimated from the record.")
+    else:
+        out.append(f"  at that rate its verdict is about {fig['estimate_days']:.1f} days away. That is the recent "
+                   "rate applied to the depth, NOT a promise: deaths, cancels, stale skips and the rate's own drift "
+                   "move it.")
+    return out
