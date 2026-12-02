@@ -462,3 +462,43 @@ under the kickoff's rule (a self-resolved provisional, addendum 718). It goes on
 - **What would overturn it:**
   - Hussain ruling (b): withhold mc_hunt_by_shape alone, 32.7 gate-h saved and 2 GREENs hidden over 12 days.
   - A growth row that stays open long enough that the burn outweighs the lost checks.
+
+## 6. G-ONCE re-measured (recommendation item 1, carried out 2026-12-02, session A7)
+
+**How it was measured (derived from data):**
+- Each gate was run ALONE and serially through `adaptive_apex/governance/gate_copy.run`: a fresh estate copy,
+  history carried, and `run_gates`.
+- Each cap was raised to 2x its budget, in the measuring process only.
+- Round A ran at caebc587 from 10:21Z. It was cut at a session restart after two gates. Every gate slot was
+  held by closes running these same gates.
+- Round B ran at 065d11ec from 16:45Z to 18:25Z. It printed ZERO gate-slot waits.
+
+| Gate | Budget (measured, recorded) | Round | Verdict | Seconds | ceil(3x) | Act |
+|---|---|---|---|---|---|---|
+| mc_f46_register_shape | 3,218 (1,072.5 s, 10-28) | A, contended | GREEN | 4,042.7 | 12,129 | **not applied**: a contended run |
+| mc_f109_adopt_authority | 4,112 (1,370.5 s, 11-04) | A, contended | **RED** rc 1 | 2,747.8 | — | unreproduced (below) |
+| mc_f109_adopt_authority | 4,112 | B, no waits | GREEN | 1,690.2 | 5,071 | **apply** (widens) |
+| mc_f36_stage_report_notes | 4,725 (1,574.7 s, 11-04) | B, no waits | GREEN | 2,590.8 | 7,773 | **apply** (widens) |
+| mc_f56_done_credit | 5,694 (1,898.0 s, 10-28) | B, no waits | GREEN | 496.9 | 1,491 | **not applied**: it narrows |
+
+**The acts:**
+- **f109 and f36:** 984 is applied as written to a fresh measurement. The two budget lines are sent to A6, who
+  holds `release_gates.py` under F74 (2026-12-02). They land through that claim, or through mine once it is
+  released.
+- **f56:** the run narrows the budget below its recorded slowest finish, 2,658 s, so the new budget would breach
+  at once. As section 3.3 said, it is reported and NOT applied without asking. Its old budget stands, and the
+  entry's breach stays on CL-990.
+- **f46:** a run under full slot contention measures the pool, not the gate. Nothing is applied, and f46's
+  breach stays on CL-990.
+  - Its contended 4,042.7 s is 3.8x its recorded measurement, which would put it in G-GROWN.
+  - Whether that is growth is not settled by this run. An uncontended re-measure is owed.
+
+**f109's round-A RED is held as unreproduced, NOT a defect claim.**
+- R4's form requires a file and a quote, and there is none: the output was lost with the estate copy at the
+  restart.
+- Round B at 065d11ec ran GREEN.
+- Three files in f109's import closure changed between the two heads: `adaptive_apex/alerts/rules.py`,
+  `adaptive_apex/health/benchmark.py` and `adaptive_apex/series/provenance.py`. So a red fixed by a peer's
+  commit and a red caused by contention cannot be told apart from one run.
+- The verdict store holds no RED for f109 before this one (its digest is e625f960).
+- If a lane RED of f109 appears on the store, it is routed then, with its output.
