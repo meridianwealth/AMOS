@@ -114879,3 +114879,5 @@ FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
 
 RULINGS: CL-52 RATIFIED (addendum 1096, Hussain *"yes"*, covering addendum 616's three self-resolved provisionals: w(regime) scaling, base floor none, 'extreme' percentiles 10/90); none self-resolved here.
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, tests or vault files.
+
+*Dated note, 2026-12-02 (session A1), under addendum 1490 — CL-52 RATIFIED by Hussain (addendum 1096).* Hussain, verbatim *"yes"*, in addendum 1096, which ratified as built every self-resolved provisional through addendum 1095. CL-52's three, self-resolved in addendum 616, are among them. This note exists because the RULINGS line above does not say "ratified by Hussain", so `tools/record_ruling.py` read no ruled segment in it (*"segments: none"*). Nothing else above changes.
