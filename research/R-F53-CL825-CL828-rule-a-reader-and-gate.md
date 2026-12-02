@@ -228,3 +228,66 @@ source: curtailment assumes a FIXED final total, and Rule A's record keeps growi
 only if a MET read with open proposals could later be withdrawn on the same proposals. Step 1's B3
 says it cannot (an imputed -1 is the minimum an occasion member can take), and the step 4
 simulation must test it.
+
+
+## 3. Step 3 — the options refined from the sources, the refined option broken on our stores, and the recommendation
+
+**Four-step: step 3 of 4**
+
+### The refined option R (O4, then O1), stated whole
+
+`rule_a_class` reads, in order, exactly as today up to the waiting clause:
+
+1. NOT_MET on the observed occasions alone (unchanged).
+2. **The waiting set excludes a due proposal whose claim cannot count whatever its outcome**,
+   decided by the class's own rule from records fixed by its horizon. Universe class: no
+   `applied_by_hand` decision dated on or before its horizon tick (the latest `decided` row
+   stands), the same test `shadow_proposals` uses to resolve it UNRESOLVABLE; one helper in
+   `shadow_proposals` serves both, so the resolver and the reader cannot drift. Regime class:
+   none excluded (both heads are scored whatever a human does). Each exclusion is NAMED in the
+   detail line, never silent.
+3. BELOW_FLOOR on observed occasions only (unchanged; the floor never counts an open proposal).
+4. **MET with open proposals only if Rule A still holds with every remaining open due proposal,
+   in-wait AND stopped, counted a LOSS in its own sweep date's occasion** (S4's worst case,
+   extended to in-wait). Otherwise UNMEASURED, the reason AWAITING_HORIZON while any in-wait one
+   could tip it, else STOPPED_SERIES, each blocker named (A4's labelling rule).
+
+**Reason order changes once, deliberately:** today AWAITING_HORIZON is returned before
+BELOW_FLOOR. Under R a below-floor class with an open proposal reads BELOW_FLOOR, because no
+outcome of an open proposal can lift the observed count past the floor on this reading. That is
+the truthful blocker; the F53 gate's "raised" world (one open, 0 observed) moves from
+AWAITING_HORIZON to BELOW_FLOOR, and its oracle moves with the build, in the same commit, as a
+consequence of the rule and not to accommodate it (R3).
+
+### R broken alone, on our stores
+
+- **On the live record:** the 3 blocking nights (2026-11-18, 11-25, 12-02) each held one
+  universe proposal with no `decided` row in `bg_proposals.jsonl` (the record holds no `decided`
+  rows at all; kinds: considered, campaign, raised, offered, resolved). Under R each is excluded and
+  the night reads BELOW_FLOOR, as the other 13 did. **The live verdict does not change** (UNMEASURED
+  either way); the reason becomes the true one. Stated, so nobody reads R as moving S1-7.
+- **Hindsight:** a `decided` row is dated by its `on` field, not when it was written; a late
+  backdated decision would change a past reading. The resolver has the same property, and R reads
+  the identical rule, so R adds none of its own. Stated as a limit.
+- **Small N per cell:** the floor of 5 and the sign test at 0.05 are unchanged; with 5 to 8
+  occasions one imputed LOSS can tip MET only near significance (sign test p moves from P(X>=k) to
+  P(X>=k+1) over n+1). Measured in step 4.
+- **Uncounted trials:** every excluded and every imputed proposal is named in the reading.
+- **Cost differences:** none; a reading.
+- **A settled ruling it re-opens:** Rule A's *"every proposal past its horizon resolved"*
+  (03c8f3b0) — read as "no open proposal can overturn the verdict" (EMA §7, Coad §1.2), which is
+  the ruling decision this provisional asks for. S4 (0ba0a135) is kept and generalised, not
+  replaced. R-CL733-1's S3 (NOT_MET from imputed losses) stays rejected.
+- **An existing module it duplicates:** the "applied in time" test exists inside
+  `ShadowProposals`' resolver; R moves it into one named helper both call, rather than copy it.
+
+### Recommendation
+
+**R**, PROVISIONAL, for R-CL825-1. Reasons: it removes every block an open proposal cannot turn
+into a different verdict (O4 for those that cannot count, ICH E9(R1); O1 for those that can, EMA
+§7 and Coad §1.2); it never reads MET where any open outcome could make it NOT_MET or below Rule
+A; it keeps S4 and its naming; and on our stores it changes only the reason, from a
+scheduler-order artefact to the real blocker. O3 (a grace period) is not carried: a new number for
+nothing R lacks. The step 4 simulation must show R's wrong-MET rate no higher than today's reader
+plus 0.02 in worse worlds, a lower stuck-UNMEASURED rate in fair worlds under a steady flow with
+late sweeps, and that no R MET is withdrawn as NOT_MET by the same proposals' later resolution.
