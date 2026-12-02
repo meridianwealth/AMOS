@@ -337,3 +337,95 @@ shipped scanner over copies of the eight shipped files.
 **Provisional.** This is self-resolved under the 2026-12-01 route; it goes to amos-assistant with
 its break-test for Hussain's confirm. On a "no" for any pair, that pair's comment is restored and
 the register entry stays; nothing else depends on it.
+
+## 4. Pre-registration of the step-4 gate (committed BEFORE `scripts/mc_cl106_cited_owners.py` exists; 2026-12-02, session A1)
+
+**The question.** Does recommendation 1′, worded exactly as below, read clean on the SHIPPED
+detector, change no figure, and leave no haircut citer on R-EST-9 — while the same path still
+alarms on the faults it is meant to catch?
+
+**The path.** `adaptive_apex/health/cited_values.py` as shipped: `pairs_in` with an `Owners` built
+exactly as `scan` builds it (the register, `amos_health_checker_v10.yaml`, the vault, the ledger),
+and `misnamed_in` with the register dict `scan_misnamed` builds. The gate reads the seven shipped
+files and the haircut citers from the tree at its run, applies each replacement IN MEMORY (no
+file is written), and scans the edited text. A replacement whose old text is not found exactly
+once is a gate error, not a pass.
+
+**The wordings (W1-W7), fixed here; the gate carries them verbatim.**
+
+- W1 `double_loop.py`, the block above `AMBIGUITY_FLOOR`:
+  `#: Ambiguity floor for asking the owner: if a weighted-sum goal's ambiguity` /
+  `#: exceeds 0.10 the checker refuses to optimise and asks. CHOSEN A PRIORI by` /
+  `#: the health checker v8 build (9836fa79, 2026-09-09); no ruling sets it. The` /
+  `#: H19 block measured an ambiguity of 0.20 for weighted sums and states no` /
+  `#: threshold (CL-106, R-CL106-1, provisional).`
+- W2 `closure_chain.py`: `#: The window of the H33 recurrence escalation, 28 days: RATIFIED in ledger` /
+  `#: addendum 257 (Hussain, "confirm", on "the SAME 3-in-28-day escalation every` /
+  `#: other class uses"). The H33 block in the master states no window (CL-106).`
+- W3 `gap_escalation.py`: `#: The window of the H33 recurrence escalation, 28 days: RATIFIED in ledger` /
+  `#: addendum 257 (Hussain, "confirm", "3-in-28-day"); the H33 block states none (CL-106).`
+- W4 `tablesim.py`, the inline comment of `MOVER_RATE`: `# qualifying moves/day: addendum 223
+  mechanised Hussain's criterion "top gainers of the day" as top 3 per UTC day (CL-106)`
+- W5 `deflated_sharpe.py`, the R1 paragraph above `MINTRL_CONFIDENCE`:
+  `#: R1 — BASIS: **primary source cited.** Bailey & López de Prado (2012), "The` /
+  `#: Sharpe Ratio Efficient Frontier", state MinTRL "subject to a confidence level` /
+  `#: of 95%": the level is their choice, adopted here, and the drawdown stop-out` /
+  `#: quantile uses the same level. Picking a different one here would put two` /
+  `#: confidence levels in one gate. *(Corrected 2026-12-02, CL-106 / R-CL106-1,` /
+  `#: provisional: this comment quoted R-CL-16 as stating the level; the register` /
+  `#: text of R-CL-16 states none.)*`
+- W6 `drawdown_limit.py`, the R1 paragraph above `DRAWDOWN_CONFIDENCE`:
+  `#: R1 — BASIS: **primary source cited.** The 95% of Bailey & López de Prado` /
+  `#: (2012, 2014), adopted, the same level as MinTRL's. *(Corrected 2026-12-02,` /
+  `#: CL-106 / R-CL106-1, provisional: this comment quoted R-CL-16 as stating the` /
+  `#: level; the register text of R-CL-16 states none.)*`
+- W7 `mc_cl199_forward_stopout.py`, the inline comment of `SIZE_MAX`: `# criterion S: 1 - 0.95,
+  the drawdown limit's confidence (Bailey & López de Prado's 95%, adopted; CL-106)`
+- **H (the haircut):** in `adaptive_apex/runtime/regime_forecast.py`, `scripts/cross_asset_loop.py`,
+  `scripts/regime_loop.py`, `tests/test_forecast_haircut.py` and `tests/test_f11_regime_modules.py`,
+  every `R-EST-9` becomes `R-EST-16`; the titled line becomes
+  `#: **R-EST-16 — THE CALIBRATION HAIRCUT. Ruled by Hussain, 2026-08-25.** (Titled R-EST-9 in` /
+  `#: ledger addendum 82; the register's R-EST-9 is the 2026-08-14 oracle ruling.)`
+  and the register dict gains R-EST-16 with the text *"The exit monitor's probability is shrunk
+  toward a base rate before it is allowed to move a regime forecast: p_adj = base + 0.5 * (p_raw -
+  base)"* and a basis naming *"the calibration haircut, titled R-EST-9 in ledger addendum 82"*.
+  Left on R-EST-9 by design, as history of CL-106 or of addendum 82 under the alias:
+  `scripts/mc_cited_values.py`, `scripts/mc_f11_regime_modules.py`, `cited_values.py`,
+  `detector_changes.py`, `id_registry.py`, and the detector's own test fixtures.
+
+**Hypotheses, each with its number fixed now.**
+
+- **H1.** With W1-W7 applied, the shipped detector reads **0** UNBACKED among the seven pairs, and
+  **0** new UNBACKED anywhere in the seven edited files.
+- **H2.** Every constant's value, read by AST before and after, is **unchanged** (7 of 7).
+- **H3.** With H applied, `misnamed_in` over the five edited files reads **0**, and the count of
+  `R-EST-9` tokens left in those five files is **0**.
+- **H4 (no collateral).** Every `R-EST-9` line outside the five files (the oracle's citers in the
+  register, `declared_plants.py` and `tests/test_regime_filter.py`, and the history left by
+  design) is untouched: **24** lines before and after, of 37 in `adaptive_apex`, `scripts`, `tools`
+  and `tests`, the five files holding the other 13.
+
+**Plants, on the same path (RED must be seen, or the gate is void).**
+
+- **P1.** The ORIGINAL seven comment texts, scanned the same way: **7 of 7** read UNBACKED.
+- **P2.** W1 with one clause planted back, *"H19's threshold, reused: 0.10"*: reads UNBACKED.
+- **P3.** The haircut's original title against a register WITHOUT R-EST-16: `misnamed_in` reads
+  **1**.
+- **P4.** H applied to all but one citer (the gate drops the seed-chosen one): H3's count reads
+  **1**, not 0.
+
+The healthy twins are W1-W7 and H as worded; they differ from P1-P4 only by the correction.
+
+**Seeds.** The gate is deterministic in its verdict; the seed orders the files and chooses P4's
+dropped citer, so a verdict that depended on order would show. Fixed seeds **106** and
+**20261202**; one fresh seed, the run day as an integer, chosen at the run.
+
+**Decision rule.** All four plants RED and H1-H4 holding on every seed: build 1′ exactly as
+worded. Any plant not RED: the gate is void and is fixed before anything is read. H1 failing on a
+wording: that wording is revised by a dated amendment to this pre-registration and the gate re-run
+before the build; the detector is never changed to suit the wording (R3). H3 or H4 failing: the
+citer list is wrong and is corrected the same way.
+
+**R1, every number above.** 0, 7 and 1 are counts the hypotheses require exactly; 24 and 37 are
+measured on this tree (the per-file count `git grep -c -w R-EST-9` at 71c3c652). The seeds are
+chosen a priori (the row number and today's date).
