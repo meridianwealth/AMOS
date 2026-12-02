@@ -116042,3 +116042,22 @@ RULINGS: R-CL825-2 RAISED to amos-assistant (not self-resolved, nothing built). 
 FILES. scripts/mc_f53_milestone_score.py, tests/test_cl828_f53_gate.py, tests/test_f53_milestone_score.py (0c0b7f26); scripts/mc_cl825_rule_a_open_proposals.py (8c03cd6b); artifacts/mc_cl825_rule_a_open_proposals_results.json and research/R-F53-CL825-CL828-rule-a-reader-and-gate.md (687844c7 and the four-step commits above); MILESTONE_LEDGER.md (this addendum). Claim taken with `--no-ruling-check`, because CL-828 carries no ruling and CL-825, the ruling row, is not built.
 
 LEFTOVERS: CL-825 stays OPEN, the reader unchanged, until R-CL825-2 is answered - `RULING CL-825`
+
+## Addendum 1516 — F10 / CL-1006 RE-HANDED for its close: nothing rebuilt, A11's provisional build of addendum 1484 re-verified at HEAD on the live stores, the missing fold note committed, and the cluster submitted for close (session A13, worktree wt-A13, 2026-12-02)
+
+**The hand.** F10-LOOP-COST-INPUT, row CL-1006, dispatched to A13 on 2026-12-02 from batch B-2026-12-02b (Hussain, 2026-12-02: "all 14 with the four research ones built provisionally"). The build is A11's: b7a0daec, addendum 1484, R-CL1006-1 parts (1) K and (3) C+S built PROVISIONAL. The cluster's last close, A8's F10-20261118T164751Z-257, was cancelled by amos-assistant at 2026-11-30T15:13:08Z as stale (the close queue's `canceled` event for that id), and no fold note for the cluster existed at 1f6bbc27 (`adaptive_apex/governance/fold_notes/` carried none), so check R read CL-1006 open.
+
+**What was checked, and how (no code changed).**
+- The row: vault `05-build/open-items.md`, CL-1006's Status cell reads *"~~OPEN~~ FIXED 2026-12-01 (session A11, F10, build b7a0daec, ledger addendum 1484)"*.
+- The code since the build: `git log b7a0daec..HEAD` over `adaptive_apex/research/calibration_pins.py`, `adaptive_apex/research/cell_cost.py`, `scripts/mc_f10_cost_knowledge_and_bounds.py` and `tests/test_cl1006_calibration_vintage.py` names one commit, A13's own ba1df8c3 (F213, `cell_cost.priced_span`), which does not touch `window_rows`.
+- The tests: `tests/test_cl1006_calibration_vintage.py` 7 collected, 7 passed at 1f6bbc27.
+- The gate on the live stores (the wt-A13 code at 1f6bbc27, run in-process with `REPO` set to the live tree, read only): 9 of 10 invariants hold; I5 reads *"STATE (a calibration vintage moved; not a rule failure)"* with both ATEYY and AIQUY moves recorded, as addendum 1484 built it. Run in the worktree alone the gate reads I5, I6 and I9 UNMEASURED because a worktree carries no cache (CL-167); that is the environment, not the build.
+- The fold note: `adaptive_apex/governance/fold_notes/F10-LOOP-COST-INPUT.json` (dbb2d590) records CL-1006 DONE under addendum 1484; `fold_note.check` returns no refusals.
+
+RULINGS: none yet; none taken and none asked. R-CL1006-1 (K, F, C+S, and the AIQUY 14.91 against FLOOR_OR_CONSTANT question) stays READY with Hussain through amos-assistant as addendum 1484 sent it, and is not re-raised here (R2).
+
+LEFTOVERS:
+- the release lane still reads mc_f10_cost_knowledge_and_bounds FAIL until an accepted-reds entry names the I5 STATE clause — `RULING — R-CL1006-1 part 3`
+- the quote-sampling day for ATEYY.US and AIQUY.US — `RULING — R-CL1006-1 part 2, Hussain act`
+
+FILES. `adaptive_apex/governance/fold_notes/F10-LOOP-COST-INPUT.json` (new, dbb2d590). `MILESTONE_LEDGER.md` (this addendum). No code, test or vault file.
