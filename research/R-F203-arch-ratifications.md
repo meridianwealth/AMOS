@@ -8,7 +8,7 @@ claim: F203 is one of the three kinds Hussain kept for himself after the four st
 (ledger dated note of 2026-11-20, *"yes for 1"*; `adaptive_apex/governance/provisional_build.py`
 `kept_kinds`).
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 The four asks this note carries (section 10), each taken through the same four steps:
 **R-CL790-1** (the environment ceiling), **R-CL794-1** (the order-only scenarios, with
@@ -755,3 +755,30 @@ and the research (vacuous traces are reported apart and the requirement is kept,
 The one source against (Chockler et al.) covers the valid-specification case, which RED
 measures is not ours. On R-CL795-1 and R-CL790-2 there is no research leg; the code and
 vault legs carry them, and that is stated as their limit.
+
+## 16. Step 4 results — the gate is GREEN on every seed; both plants read RED
+
+Answers the pre-registration of section 14 (commit **0a755870**). The gate
+`scripts/mc_f203_arch_readings.py` was committed alone at **17663b72** and not edited
+since. The scored run was made 2026-12-02, and its record is `artifacts/mc_f203_arch_readings.json`.
+
+| Criterion | Seeds 203, 2026120203, 2026120204 |
+|---|---|
+| E1: cells above D5 on the shipped resolver = 25 | **25**, TRUE |
+| E2: stages 0-3 reach their own ceiling under D5 | TRUE (reach 0 A1, 1 A2, 2 A3, 3 A4, 4 A4) |
+| E3: Stage 3 / CONTROLLED under D5 = A4 | TRUE |
+| B1: NONE passes for four, fails for G2-4 | TRUE |
+| B2: RED fails all five | TRUE |
+| B3: GREEN passes all five | TRUE |
+| X1: identical figures on every seed | TRUE |
+| plant E-DERIVED (CONTROLLED -> A3) fails E2 | TRUE, RED as required |
+| plant B-ORDER-BLIND fails B2 | TRUE, RED as required |
+
+**Verdict GREEN.** Against section 14's materiality clauses: step 1's 25 stands, and 13.1's
+account of what D5 changes stands; D5 kills no reachable stage ceiling, so 13.1 does not
+fall to O2; all five scenarios can give a true verdict once ordering, so 13.2's BLOCKED list
+keeps all five. The recommendations of section 13 stand unchanged.
+
+**What the gate does not show.** It reads the resolver and the oracles, not the live loops.
+No standing loop grants above A1 today (Stage 0), so D5 moves no decision the system takes
+now. The arms are deterministic, so the "fresh" seeds test read order, not sampling.

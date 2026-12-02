@@ -1,0 +1,305 @@
+{
+ "criteria": {
+  "B1": true,
+  "B2": true,
+  "B3": true,
+  "E1": true,
+  "E2": true,
+  "E3": true,
+  "X1": true,
+  "plant_B_ORDER_BLIND_red": true,
+  "plant_E_DERIVED_red": true
+ },
+ "gate": "mc_f203_arch_readings",
+ "per_seed": {
+  "2026120203": {
+   "B": {
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "per": {
+     "A1-3": {
+      "green": true,
+      "none": true,
+      "red": false
+     },
+     "A5-3": {
+      "green": true,
+      "none": true,
+      "red": false
+     },
+     "B3-1": {
+      "green": true,
+      "none": true,
+      "red": false
+     },
+     "G2-4": {
+      "green": true,
+      "none": false,
+      "red": false
+     },
+     "J1-1": {
+      "green": true,
+      "none": true,
+      "red": false
+     }
+    }
+   },
+   "B_ORDER_BLIND": {
+    "B1": false,
+    "B2": false,
+    "B3": true,
+    "per": {
+     "A1-3": {
+      "green": true,
+      "none": true,
+      "red": true
+     },
+     "A5-3": {
+      "green": true,
+      "none": true,
+      "red": true
+     },
+     "B3-1": {
+      "green": true,
+      "none": true,
+      "red": true
+     },
+     "G2-4": {
+      "green": true,
+      "none": true,
+      "red": true
+     },
+     "J1-1": {
+      "green": true,
+      "none": true,
+      "red": true
+     }
+    }
+   },
+   "E": {
+    "E1": true,
+    "E1_cells_above_d5": 25,
+    "E2": true,
+    "E3": true,
+    "reach": {
+     "0": "A1",
+     "1": "A2",
+     "2": "A3",
+     "3": "A4",
+     "4": "A4"
+    },
+    "stage3_controlled": "A4"
+   },
+   "E_DERIVED": {
+    "E1": true,
+    "E1_cells_above_d5": 25,
+    "E2": false,
+    "E3": false,
+    "reach": {
+     "0": "A1",
+     "1": "A2",
+     "2": "A3",
+     "3": "A3",
+     "4": "A3"
+    },
+    "stage3_controlled": "A3"
+   }
+  },
+  "2026120204": {
+   "B": {
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "per": {
+     "A1-3": {
+      "green": true,
+      "none": true,
+      "red": false
+     },
+     "A5-3": {
+      "green": true,
+      "none": true,
+      "red": false
+     },
+     "B3-1": {
+      "green": true,
+      "none": true,
+      "red": false
+     },
+     "G2-4": {
+      "green": true,
+      "none": false,
+      "red": false
+     },
+     "J1-1": {
+      "green": true,
+      "none": true,
+      "red": false
+     }
+    }
+   },
+   "B_ORDER_BLIND": {
+    "B1": false,
+    "B2": false,
+    "B3": true,
+    "per": {
+     "A1-3": {
+      "green": true,
+      "none": true,
+      "red": true
+     },
+     "A5-3": {
+      "green": true,
+      "none": true,
+      "red": true
+     },
+     "B3-1": {
+      "green": true,
+      "none": true,
+      "red": true
+     },
+     "G2-4": {
+      "green": true,
+      "none": true,
+      "red": true
+     },
+     "J1-1": {
+      "green": true,
+      "none": true,
+      "red": true
+     }
+    }
+   },
+   "E": {
+    "E1": true,
+    "E1_cells_above_d5": 25,
+    "E2": true,
+    "E3": true,
+    "reach": {
+     "0": "A1",
+     "1": "A2",
+     "2": "A3",
+     "3": "A4",
+     "4": "A4"
+    },
+    "stage3_controlled": "A4"
+   },
+   "E_DERIVED": {
+    "E1": true,
+    "E1_cells_above_d5": 25,
+    "E2": false,
+    "E3": false,
+    "reach": {
+     "0": "A1",
+     "1": "A2",
+     "2": "A3",
+     "3": "A3",
+     "4": "A3"
+    },
+    "stage3_controlled": "A3"
+   }
+  },
+  "203": {
+   "B": {
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "per": {
+     "A1-3": {
+      "green": true,
+      "none": true,
+      "red": false
+     },
+     "A5-3": {
+      "green": true,
+      "none": true,
+      "red": false
+     },
+     "B3-1": {
+      "green": true,
+      "none": true,
+      "red": false
+     },
+     "G2-4": {
+      "green": true,
+      "none": false,
+      "red": false
+     },
+     "J1-1": {
+      "green": true,
+      "none": true,
+      "red": false
+     }
+    }
+   },
+   "B_ORDER_BLIND": {
+    "B1": false,
+    "B2": false,
+    "B3": true,
+    "per": {
+     "A1-3": {
+      "green": true,
+      "none": true,
+      "red": true
+     },
+     "A5-3": {
+      "green": true,
+      "none": true,
+      "red": true
+     },
+     "B3-1": {
+      "green": true,
+      "none": true,
+      "red": true
+     },
+     "G2-4": {
+      "green": true,
+      "none": true,
+      "red": true
+     },
+     "J1-1": {
+      "green": true,
+      "none": true,
+      "red": true
+     }
+    }
+   },
+   "E": {
+    "E1": true,
+    "E1_cells_above_d5": 25,
+    "E2": true,
+    "E3": true,
+    "reach": {
+     "0": "A1",
+     "1": "A2",
+     "2": "A3",
+     "3": "A4",
+     "4": "A4"
+    },
+    "stage3_controlled": "A4"
+   },
+   "E_DERIVED": {
+    "E1": true,
+    "E1_cells_above_d5": 25,
+    "E2": false,
+    "E3": false,
+    "reach": {
+     "0": "A1",
+     "1": "A2",
+     "2": "A3",
+     "3": "A3",
+     "4": "A3"
+    },
+    "stage3_controlled": "A3"
+   }
+  }
+ },
+ "prereg": "0a755870",
+ "seeds": [
+  203,
+  2026120203,
+  2026120204
+ ],
+ "verdict": "GREEN"
+}
