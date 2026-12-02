@@ -480,3 +480,79 @@ Its criteria will be:
   hook file modified, a new untracked hook file) is named, a clean tree
   prints nothing, and a tree whose drift is only line endings normalised by
   git prints nothing. The added session-start time is measured and reported.
+
+
+## 4. Step 4 — pre-registration
+
+Committed before the gate and before any code. Nothing below was run to
+write it.
+
+**The gate.** `scripts/mc_r_cl691_1_routing.py`, committed ALONE after this
+section and before any result, then not edited before the results. It prints
+to stdout only. Every planted repository and transcript is made in a
+temporary directory that it removes. It carries the three mechanisms of the
+recommendation AS SPECIFIED HERE, as functions of its own, because the
+build lands only after these results (the claim needs a READY note). The
+build then ports them, and its tests pin the ported functions to the gate's
+plants. There is no random sampling. The R24 seed block declares `691` for
+form, and nothing draws from it.
+
+**The mechanisms, as specified.**
+
+- **P1** `untyped(prompt)`: True when the prompt's first non-blank line,
+  stripped of leading whitespace, begins with one of FORMS = *"Another Claude
+  session sent a message"*, `<cross-session-message`, `<agent-message`,
+  `<task-notification>`. The hook returns "" before any search when it is
+  True. The 0.2 floor and `MIN_WORDS` are untouched.
+- **L2** `digest(records)`: one row per `instructions` attachment, as
+  (session id, the record's uuid, its timestamp, the tree from `cwd`, and,
+  per file, path, memory type, sha256 of the content, characters). `keep`
+  appends rows not already kept, keyed by (session id, uuid), so keeping
+  twice adds nothing. A line that does not parse is COUNTED and named by
+  file and line, never dropped silently.
+- **H1** `hook_drift(tree)`: from `git status --porcelain --untracked-files=all
+  -- .claude/settings.json tools/hooks`, every path whose status is not
+  clean, with its status letters. Git's own comparison is used, so a change
+  in line endings alone (`core.autocrlf`) reads clean. The session-start line
+  prints only when the list is non-empty.
+
+**Data.** The estate transcripts `~/.claude/projects/C--dev-AdaptiveApex-*/*.jsonl`,
+read as step 1 read them. Two windows of typed (`origin.kind` = `human`)
+prompts: the REUSED window, from the fix (2026-11-13T10:29:04Z) to
+2026-12-02T17:40:00Z, which step 1 read; and the FRESH window, from
+2026-12-02T18:00:00Z to the run, which no step read. `POINTERS.md` at the
+gate's own commit.
+
+**Criteria (fixed in step 3, thresholds here).**
+
+| # | Criterion | PASS when | Materiality |
+|---|---|---|---|
+| C1 | P1 changes no typed output | for EVERY typed prompt in each window, `text_for` with P1 prints byte for byte what it prints without P1 (0 differences) | one differing typed prompt is a skipped answer a person typed; a skip must cost a person nothing |
+| C1f | the fresh window is big enough to say something | it holds at least 20 typed prompts; if fewer, C1 is reported on the reused window ALONE and the result says so | chosen a priori: under 20, a zero-difference count on fresh data is no evidence beyond the reused set |
+| C2 | P1 skips every non-typed form | each planted form returns True (every FORM, wrapped after the *"Another Claude session sent a message:"* line and bare, with LF and with CRLF, and with leading blank lines: 4 × 2 × 2 × 2 = 32 plants); the GREEN twins return False (a typed prompt that quotes `<cross-session-message` on its second line; one that begins *"Another"*; one that mentions `<task-notification>` mid-sentence) | a missed form is a run the build claims to save; a skipped twin is C1's harm |
+| C2r | P1 on the record | of the peer and task prompts in both windows, the share that `untyped` marks True is reported (expected about 100%); every one it marks False is listed by its first 60 characters | informs only: it shows any form the plants missed |
+| C3 | L2 reads and keeps exactly | on a planted transcript of three segments (two files, one file, and two files including an AutoMem one) with one unparseable line, the digest is exactly the planted files and hashes, the bad line is counted once with its line number, and a second `keep` adds 0 rows; on the live transcripts, digest rows equal `instructions` attachments in readable files, with unreadable files counted | any mismatch means the record kept is not the record read |
+| C4 | H1 names drift and only drift | in a planted repository with `core.autocrlf=true`: a modified settings file, a modified hook file and a new untracked hook file are each named; a clean tree, and a tree whose only change is LF to CRLF in a committed file, give an empty list | a false line at every session start is noise in every session; a missed drift is the gap |
+| C4t | H1's cost | the median wall time of 5 calls on this worktree is REPORTED | informs only: no threshold is set, because none is in a decision path; the build states it |
+
+**Plants.** RED arm, the fault (each must FAIL its criterion when the
+mechanism is broken in the stated way, and the gate checks that it does):
+P1 with FORMS emptied fails C2; L2 without the de-duplication key fails C3's
+second keep; H1 comparing raw bytes instead of git's status fails C4's CRLF
+plant. GREEN arm: the mechanisms as specified pass C1 to C4.
+
+**Exit code.** 0 when every plant behaves (each RED fails, each GREEN
+passes); 1 otherwise. C1 to C4 are printed. C1, C2, C3 and C4 decide; C1f,
+C2r and C4t inform.
+
+**Predictions, written before the run.** C1: 0 differences in both windows,
+because no typed prompt of step 1's 1,055 begins with a FORM. C1f: met (the
+estate types more than 20 prompts in an evening). C2: all 32 plants and
+three twins behave. C2r: at least 99% of peer and task prompts marked True.
+C3 and C4: pass. C4t: under 200 ms.
+
+**Decision rule.** All four deciding criteria pass: the build goes ahead as
+step 3 recommends. C1 fails: P1 is not built until the form test is narrowed
+and re-registered. C2r below 99%: the forms are re-measured before building
+P1, and L2 and H1 proceed. C3 or C4 fails: that mechanism is not built until
+its specification is repaired, re-registered and re-run.
