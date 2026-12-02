@@ -153,3 +153,43 @@ once this note reads READY. No live act waits on it.
 **Open for step 2:** the bitemporal literature on first-registration versus correction (P's break); "unknown
 cost" handling in backtest and paper-trading practice (U's break); and at least one source arguing that a
 conservative fallback is better than a refusal (against U/M, for F).
+
+## 2. Step 2 — research at each break, graded (2026-12-02)
+
+A research-leg agent found, read and graded the sources this session, on the four questions section 1.6 left
+open.
+
+**How the text was read.**
+- The fetch tool's extractor caps each quote near 125 characters, so no quote below was compared against raw
+  bytes.
+- PDFs could not be read on this machine, so every PDF source is NOT USED, including the A-grade finance cost
+  papers.
+- Grades are on addendum 411's scale.
+
+| Grade | Source | Verbatim (as extracted), location | Bears on |
+|---|---|---|---|
+| A (general, not cost-specific) | Sterne et al. 2009, *Multiple imputation for missing data ...*, BMJ 338:b2393 (Europe PMC full text, PMC2714692) | "Statistical methods to handle missing data", on single-value fills: *"None of these approaches is statistically valid in general, and they can lead to serious bias."*; *"Single imputation of missing values usually causes standard errors to be too small."*; *"it is not possible to distinguish between missing at random and missing not at random using observed data."* | **Against F**, where one class figure stands in for an unknown cost. On B and U: dropping a value, or marking it missing, biases results only when the missingness relates to the outcome. Here the missingness is set by a registration date, which the data cannot clear. Scope: clinical data; no cost figure. |
+| B (QuantConnect sells the LEAN cloud platform and brokerage access) | LEAN docs, *Transaction Fees, Key Concepts* (quantconnect.com/docs/v2/writing-algorithms/reality-modeling/transaction-fees/key-concepts) | the default is *"the ConstantFeeModel with no fees for Forex, CFD, and Crypto assets"*; *"The fee that the brokerage charges can differ from the modeled fee."* | **Argues the other way:** a major engine fills an unknown per-instrument cost with a class default, which is zero for fx and crypto. That is practice evidence for F. It is also the silent zero that U exists to prevent. It shows practice, not accuracy. |
+| B (Quantopian ran a hosted platform; the ml4trading fork is a book author's) | zipline API reference (zipline.ml4trading.io/api-reference.html) | PerShare: *"This is zipline's default commission model for equities."* *"Default is one tenth of a cent per share."* | Argues the other way: a class-wide default, unless overridden, is established backtester practice (F). The figure has no stated basis. |
+| C | backtrader, *Commission Schemes* | `commission` *"(default: 0.0)"*; *"If left unset, the scheme will apply to any data present in the system."* | Practice: either zero, or one scheme for every instrument. |
+| C (secondary: Palomar, *Portfolio Optimization* 8.2, crediting Luo et al. 2014, which was not fetched) | portfoliooptimizationbook.com/book/8.2-seven-sins.html, Sins 2 and 5 | *"Look-ahead bias is the bias created by using information or data that were unknown or unavailable at the time when the backtesting was conducted."*; *"Backtesting is often conducted in an ideal world: no transaction cost ..."* | **On P:** look-ahead is using what was unavailable at the time. The text does not settle whether a cost used only for evaluation counts. It names zero cost as a sin, which argues against a naive reading of U. |
+| C (Fowler sells consulting and books) | Fowler, *Bitemporal History* (martinfowler.com/articles/bitemporal-history.html) | *"There is a difference between the actual history, and our record of the history."*; *"Retroactive changes are a problem when actions are based on a past state that's retroactively changed."*; *"However record history itself is append only."* | **On P:** pricing a past fill from a schedule recorded later uses actual (valid) time, not record time. He places the harm where *actions are based on* the earlier state. A judge-time reading that is re-derived each time and never written back is not that case. |
+| C (secondary) | Wikipedia, *Temporal database* (rev. 1371187726) | *"Transaction time is the time at which a fact was recorded in the database."*; two-axis example: *"the existing entry ... must be split into two separate records."* | **First registration versus correction.** A correction supersedes an existing record at a transaction time; a newly learned fact only adds a record. So a first registration has no earlier record, and as of the fill date the answer to "what did we know" is *nothing*, not another figure. This is the agent's inference from the definitions and is flagged as such. It agrees with the registry's own correction rule (POINTERS 584, addendum 677). |
+| B (XTDB sells the bitemporal database) | XTDB docs, *Key concepts* | *"'Valid time' is a user-managed dimension."*, used for *"out of order updates, backfilling data"* | Backfilling valid time is a supported use. The system-time row still shows that the record arrived late. |
+| NOT USED | Chen & McCoy 2022 (arXiv 2207.13071, abstract only); Novy-Marx & Velikov 2016 RFS; Chen & Velikov 2023 JFQA; Jensen et al. *Consensus Glossary*; Snodgrass TR-4rev; Lopez de Prado, AFML ch. 11 | PDF unreadable, abstract only, or paywalled | Search snippets suggest Chen & Velikov fall back to an average of low-frequency spread proxies where high-frequency spreads are missing. That would be F-like practice in the A-grade cost literature. **It is unverified and not leaned on.** |
+
+**What the research settles, and what it does not.**
+- **F.** Practice favours it (three engines, graded B and C). The only A source argues against it as a general
+  method. With 737's words on top, F stays out. The source arguing the other way is recorded: a proxy fallback
+  is common, and may be A-grade practice in the cost papers, though that is unverified here.
+- **P.** The temporal sources agree on the mechanics: pricing a past fill from a schedule first recorded later
+  is a reading in VALID time, with no support in record time.
+  - Written into the decision store, it is look-ahead.
+  - As a judge-time reading, it is what T2's `restate` already does: `framework_deployment` resolves the dial
+    `on=as_of`, the judge day, and restates every earlier fill with it.
+  - No source rules on evaluation-only use, so that reading is ours, graded E.
+- **B.** No source endorses skipping bars as practice. Sterne makes complete-case analysis unbiased only when the
+  missingness is unrelated to the outcome, which cannot be shown here.
+- **U.** Sound in principle (mark missing, never zero), with support from Sterne and from Palomar's zero-cost
+  sin. Broken in our code: `scripts/t2_live_run.py` `_paper_fills_bps` counts `explicit` only
+  `if isinstance(v, (int, float))`, so an UNPRICED mark reads there as 0.0, the silent zero.
