@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-F203-arch-ratifications.md",
+ "rows": [
+  {
+   "key": "1e2de9e1d8c3939e",
+   "url": "https://ar5iv.labs.arxiv.org/html/1002.4616",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Title, authors and abstract match, seen via summary only",
+   "run": "146fd190-cc96-4e9b-875c-1e6ec3ce1ad4"
+  },
+  {
+   "key": "2e1a2c86706c1a20",
+   "url": "https://docs.pytest.org/en/stable/how-to/skipping.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Skip and xfail definitions seen only via summary",
+   "run": "146fd190-cc96-4e9b-875c-1e6ec3ce1ad4"
+  },
+  {
+   "key": "3db8ed266bea74bf",
+   "url": "https://ar5iv.labs.arxiv.org/html/1607.02549",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Title, authors and abstract match, seen via summary only",
+   "run": "146fd190-cc96-4e9b-875c-1e6ec3ce1ad4"
+  },
+  {
+   "key": "682213a3c61788c6",
+   "url": "https://www.cs.virginia.edu/~evans/cs551/saltzer/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary shows SOSP/CACM venue, not Proc. IEEE; read incomplete",
+   "run": "146fd190-cc96-4e9b-875c-1e6ec3ce1ad4"
+  },
+  {
+   "key": "b519ad55c4c32f5d",
+   "url": "https://ar5iv.labs.arxiv.org/html/cs/0312036",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Title and authors match; abstract paraphrased by tool",
+   "run": "146fd190-cc96-4e9b-875c-1e6ec3ce1ad4"
+  },
+  {
+   "key": "e17d3dc04d53492a",
+   "url": "https://www.usenix.org/legacy/events/sec99/full_papers/povey/povey_html/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Bibliographic details match, but only via tool summary",
+   "run": "146fd190-cc96-4e9b-875c-1e6ec3ce1ad4"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "146fd190-cc96-4e9b-875c-1e6ec3ce1ad4",
+   "cost_usd": 0.1418526,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
