@@ -2749,6 +2749,9 @@ FAULT_CLASS: Dict[str, str] = {
     # mc_f100_vault_readers outgrew its 984 budget (stale solo base); found by
     # CL-990's reader, measured solo
     "CL-1024": "K04",
+    # the dispatcher's RESEARCH ONLY label vs Hussain's ruling-never-parks
+    # direction (0766b79b, add. 1483)
+    "CL-1025": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
