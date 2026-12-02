@@ -115976,3 +115976,33 @@ RULINGS:
 LEFTOVERS: mc_rcl1015_1_record_check reads RED at head until R-CL1015-1 is ruled (an accepted_reds entry or S)
 
 FILES. Four steps and gate: `research/R-CL1015-1-hint-four-steps.md`, `research/measure_rcl1015_1_options.py`, `research/measure_rcl1015_1_record_greens.py`, `research/measure_rcl1015_1_record_check.py`, `scripts/mc_rcl1015_1_record_check.py`, `artifacts/mc_rcl1015_1_record_check/` (run1 to run3). Build c5d305d9: `adaptive_apex/governance/red_cause.py`, `adaptive_apex/governance/red_cause_probe.py` (`close_causes`), `tests/test_cl1015_record_stale_hint.py`, `artifacts/mc_rcl1015_1_record_check/run3_shipped.json`.
+
+## Addendum 1514 — F119 / CL-1031 BUILT at df1eaa00: after a resume, /clear or compaction the SessionStart hook finds its own registry entry by process ancestry, as the commit route does, and no longer names the session's own pid as a namesake; a fresh start reads as before (session A14, worktree wt-A14, 2026-12-02)
+
+**The hand.** F119-S28-RELEASE-FLOW, row CL-1031 (logged by amos-assistant after the ~16:38Z restart), joined the hand after CL-1027 (addendum 1510). No ruling is needed: a hook's printed text, no number in a decision path.
+
+**The gap (R3).** `tools/hooks/session_start.py` `collision_lines` found its own entry only by `e.session_id == event.get("session_id")`. A resumed session's event carries a new session id while its registry entry keeps the original (measured on this machine: `~/.claude/sessions/53160.json` holds sessionId ce854873, this resumed session runs as acebacb2, one claude.exe 53160). With no own entry the hook counted itself and printed "NAME COLLISION: 1 other live session(s) also run as A14 (pid 53160)"; every resumed builder read the same, and A3 held its commits on it. The commit route finds its actor by ancestry (`session_identity.observed`) and was right: two owners of one question, two answers (R4 (a)).
+
+**What is built.** When no entry matches the event's session id AND the event's `source` is in `ANCESTRY_SOURCES` ("resume", "clear", "compact"), the own entry is `session_identity.observed(entries, ancestors(os.getpid(), process_table()))`, the route's own reading.
+
+**What it does that the check does not require.** The route and the hook find the actor the same way after a resume; at a fresh start (`startup`, `fork`, or no `source`) the nearest ancestor entry, which may be an OUTER session that launched this one, is never taken as self, so CL-883's twin reads as before; a live namesake that is not an ancestor is still printed, and only it.
+
+**Research (step 8).** Claude Code's hooks documentation (B, Anthropic's own docs for its product), SessionStart input: `source` is "How the session started: `"startup"` for new sessions, `"resume"` for resumed sessions, `"clear"` after `/clear`, `"compact"` after compaction, or `"fork"` for a new session forked from an existing one". The docs say only "Current session identifier" of `session_id`; that it changes on resume is our own measurement. Note `research/R-CL1031-resumed-session-collision.md`.
+
+**Proof.** Focused set (`tools/suite_time.py focused --paths tools/hooks/session_start.py`, 10 files, test-select-4 direct). BEFORE, HEAD's hook loaded through a scratch pytest plugin: 294 collected, 288 passed, 6 failed, all six the CL-1031 plants. AFTER: 294 collected, 294 passed. Plant and twin: HEAD 6 failed 4 passed (CL-883's 24 green); build 10 passed.
+
+**Break-test, the seven items.** Reused holdout, hindsight labels, small N, uncounted trials, cost differences: not applicable. A settled ruling it re-opens: none; CL-883's counting rule is unchanged and its 24 tests stay green. An existing module it duplicates: none; it calls the route's `observed` and `ancestors`.
+
+**Claim.** F119-S28-RELEASE-FLOW at dd1785d3 (`collision_lines`, `ANCESTRY_SOURCES`, the test, the note), released after the landing.
+
+**Learn (step 23).** A correction of my own, caught before landing: the first version applied ancestry to every start, which turned CL-883's twin red (an ancestor entry under another id stands for a working namesake at a fresh start). The step that caught it was step 18's focused set; gated on `source`. A fault a human did not find: the false line was seen by every resumed session and logged by amos-assistant.
+
+**Fold.** The cluster's fold note now also disposes CL-1027 (addendum 1510) and CL-1031 (this addendum) as DONE.
+
+RULINGS: none needed. No PROVISIONAL.
+
+LEFTOVERS:
+- A session launched from inside another session's shell under the same name, resumed before its own registry file exists, would take the outer entry as itself. — `LIMIT — nested same-name resume`
+- A forked session is read as a fresh start, so if its own file is not yet written it reads as before CL-1031. — `LIMIT — fork reads as startup`
+
+FILES. Build df1eaa00: `tools/hooks/session_start.py` (`collision_lines`, `ANCESTRY_SOURCES`), `tests/test_cl1031_resumed_session_collision.py` (new, 10 tests), `research/R-CL1031-resumed-session-collision.md` (new); `adaptive_apex/governance/fold_notes/F119-S28-RELEASE-FLOW.json`. This addendum.
