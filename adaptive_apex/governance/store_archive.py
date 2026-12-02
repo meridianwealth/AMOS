@@ -126,6 +126,18 @@ def load(dest_dir: str) -> Tuple[dict, Dict[str, bytes]]:
     return manifest, frames
 
 
+def from_blobs(blobs: Dict[str, bytes]) -> Tuple[dict, Dict[str, bytes]]:
+    """An archive's manifest and frames from raw bytes keyed by file name, as a restore reads them
+    out of a clone (`git cat-file blob`, no checkout and no line-ending filter between the remote's
+    bytes and the check). R-CL702-1, ruled option (1), addendum 1539: the restore is proven from
+    the remote, not from this disk."""
+    if MANIFEST not in blobs:
+        raise Refused(f"no {MANIFEST} among the restored files")
+    manifest = json.loads(blobs[MANIFEST].decode("utf-8"))
+    frames = {n[: -len(FRAME_SUFFIX)]: b for n, b in blobs.items() if n.endswith(FRAME_SUFFIX)}
+    return manifest, frames
+
+
 def _sha_file(p: str) -> str:
     h = hashlib.sha256()
     with open(p, "rb") as f:

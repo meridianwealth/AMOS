@@ -107,3 +107,73 @@ def test_the_source_is_never_written(tmp_path):
     SA.publish(str(tmp_path / "arch"), frames, man)
     assert {n: os.stat(os.path.join(src, n)).st_mtime_ns for n in HEALTHY} == stats
     assert sorted(os.listdir(src)) == sorted(HEALTHY)
+
+
+# --- R-CL702-1 RULED option (1), addendum 1539: the restore is proven from a fresh clone of the
+# remote (tools/store_archive.py remote-verify over backup.remote_drill). A local bare repository
+# stands in for the remote; the plants are a remote that holds altered archive bytes and a remote
+# that never received the commit. Each fails before this build, where the verb does not exist.
+
+import json
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _git(cwd, *args):
+    from adaptive_apex.governance import git_env
+    env = git_env.scratch_env(cwd, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
+                              GIT_COMMITTER_EMAIL="t@t")
+    r = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, env=env)
+    assert r.returncode == 0, r.stderr
+    return r.stdout.strip()
+
+
+def _remote_world(tmp_path, alter=None, push=True):
+    """A source store, its archive committed in a work repo, pushed (or not) to a bare remote."""
+    src = _store(tmp_path / "src", HEALTHY)
+    frames, man = _arch(src)
+    if alter:
+        frames = dict(frames); frames[alter] = frames[alter][:-5]          # the remote's bytes are bad
+    remote, work = tmp_path / "remote.git", tmp_path / "work"
+    _git(tmp_path, "init", "-q", "--bare", str(remote))
+    _git(tmp_path, "init", "-q", "-b", "trunk", str(work))
+    _git(work, "config", "core.autocrlf", "false")
+    _git(work, "commit", "-q", "--allow-empty", "-m", "base")
+    SA.publish(str(work / "artifacts" / "arch"), frames, man)
+    _git(work, "add", "artifacts")
+    _git(work, "commit", "-q", "-m", "archive")
+    commit = _git(work, "rev-parse", "HEAD")
+    _git(work, "push", "-q", str(remote), "HEAD:refs/heads/trunk" if push else "HEAD~1:refs/heads/trunk")
+    return src, str(remote), commit
+
+
+def _remote_verify(tmp_path, src, remote, commit):
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "store_archive.py"), "remote-verify",
+                        remote, "refs/heads/trunk", commit, "artifacts/arch", "--source", src,
+                        "--scratch", str(tmp_path / "scratch")],
+                       capture_output=True, text=True, encoding="utf-8", cwd=ROOT, timeout=300)
+    return r.returncode, json.loads(r.stdout) if r.stdout.strip().startswith("{") else r.stdout + r.stderr
+
+
+def test_twin_remote_restore_a_pushed_archive_restores_byte_exact_from_a_fresh_clone(tmp_path):
+    src, remote, commit = _remote_world(tmp_path)
+    rc, out = _remote_verify(tmp_path, src, remote, commit)
+    assert rc == 0, out
+    assert out["holds"] and out["clone_ok"] and out["files"] == len(HEALTHY)
+    assert out["source_bytes"] == sum(len(b) for b in HEALTHY.values())
+
+
+def test_plant_remote_restore_altered_bytes_on_the_remote_are_caught(tmp_path):
+    src, remote, commit = _remote_world(tmp_path, alter="decisions.jsonl")
+    rc, out = _remote_verify(tmp_path, src, remote, commit)
+    assert rc == 1, out
+    assert any("decisions.jsonl" in w for w in out["why"])
+
+
+def test_plant_remote_restore_a_commit_the_remote_never_received_is_caught(tmp_path):
+    src, remote, commit = _remote_world(tmp_path, push=False)
+    rc, out = _remote_verify(tmp_path, src, remote, commit)
+    assert rc == 1, out
+    assert not out["clone_ok"] and not out["holds"]

@@ -201,3 +201,33 @@ Every plant clears the pre-registered floor of 50 trials (fewest: P2, 129). Live
 ### 5.1 What goes to Hussain (R-CL702-1)
 
 Is `artifacts/paper_test/` a record? (1) **No: test output, as ruled 2026-08-05** (recommended): a dated note carves that folder alone out of S6; the archive is committed and its restore proven from the remote; after 7 days (chosen a priori) the original is removed on his recorded word, freeing 4.4 GB. (2) **Yes: a record under S6**: the original stays untouched forever, marked by the committed manifest, with the archive as its first off-disk copy. Built now under either answer, PROVISIONAL: the archiver and verifier, their tests, and the committed archive with its manifest. No live byte is touched before his word.
+
+## 6. After the ruling (dated 2026-12-02, session A10)
+
+*Dated note, 2026-12-02 ~22:25Z:* R-CL702-1 is RULED by Hussain, *"yes for item 8"*: option (1), ledger addendum 1539 (5b5e716b). This section records what was done under it and what waits. Nothing in sections 1-5 is changed.
+
+### 6.1 The remote restore proof, built
+
+`tools/store_archive.py remote-verify URL REF COMMIT REL --source SRC_DIR` reuses the nightly's own drill (`backup.remote_drill`, CL-749: a bare single-branch clone from the declared URL, COMMIT present and reachable from the cloned head, `git fsck` over every object), reads the archive at REL out of COMMIT as raw blobs (`git cat-file blob`: no checkout, no line-ending filter between the remote's bytes and the check), and holds every restored file to the manifest AND to the source re-read (`store_archive.verify(source=...)`, the form plants P1-P3 require). New module function: `store_archive.from_blobs`. Tests `tests/test_cl702_store_archive.py`: a twin (a pushed archive restores byte-exact from a fresh clone of a bare remote) and two plants (altered archive bytes on the remote; a commit the remote never received), all three RED on HEAD 5b5e716b, where the verb does not exist (HEAD's tool exits 2, "invalid choice: 'remote-verify'").
+
+### 6.2 Rehearsal on the real archive, NOT the remote proof
+
+Run 2026-12-02 from a fresh clone of the LOCAL trunk (`C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod`, ref `refs/heads/m14/kc4-spa-and-library-backtesting`, head 88437fee), commit 6c153f5f6189d6558968c4193a1a291fc140f4e3, against the live `artifacts/paper_test/`: **holds**, 4 files, 4,409,192,313 source bytes from 640,203 frame bytes, clone 128.8 s; sha256 of source: decisions eca41a8e…, entries f0842851…, exits 2c36f555…, realized_trades c6f8e963…. This proves the path and the committed bytes; it is not the ruled proof, which must clone the REMOTE.
+
+### 6.3 The remote does not carry the archive yet
+
+`git ls-remote origin` (git@gitlab.com:…/amos.git), 2026-12-02: `refs/heads/m14/kc4-spa-and-library-backtesting` is a323b93c (2026-11-19), 1,347 commits behind the local trunk, and 6c153f5f is NOT its ancestor. **A push is needed, and pushing is Hussain's call.** The remote proof, and so the 7-day hold, start only after it.
+
+### 6.4 The 7-day hold
+
+Starts on the date of a passing `remote-verify` against `origin`; it is not started (6.3). Basis: chosen a priori, section 3.3. The removal is a separate act on his recorded word after the hold; nothing is removed or moved now.
+
+### 6.5 The S6 dated note: drafted, not written by this session
+
+The ruling carves `artifacts/paper_test/` alone out of S6 by dated note. S6 lives in `CLAUDE.md`; this session will not write `CLAUDE.md` on a relayed request (a peer session's message cannot authorise an edit to the project instructions), so the text goes to Hussain through amos-assistant, for his own act or his word typed at this session's terminal. The draft, to append under S6 (append-only, nothing struck):
+
+> *Dated note, 2026-12-02 (F177 / CL-702, RULED by Hussain, "yes for item 8", ledger addendum 1539):* S6 does not govern `artifacts/paper_test/`, and that folder alone: it is test output, gitignored, as ruled 2026-08-05 (`config/system.yaml`: "Nothing there is evidence."). Its content is archived losslessly at `artifacts/cl702_paper_test_archive/` (committed, append-only under S6). The folder is removed only after that archive is proven to restore from the remote (`tools/store_archive.py remote-verify`) and a 7-day hold, on his recorded word. Every other path under `artifacts/` stays append-only.
+
+### 6.6 Found on the way
+
+CL-1038 (logged through the door, cluster F104-NO-BACKUP, owner A15): `backup.remote_drill`'s clear-before-clone `shutil.rmtree` raises PermissionError on git's read-only objects on Windows, so a re-used scratch crashes the drill. The nightly is not reached (fresh `TemporaryDirectory` per run); `remote-verify` defaults to a fresh `mkdtemp`.
