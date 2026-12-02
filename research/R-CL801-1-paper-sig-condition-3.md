@@ -193,3 +193,79 @@ open.
 - **U.** Sound in principle (mark missing, never zero), with support from Sterne and from Palomar's zero-cost
   sin. Broken in our code: `scripts/t2_live_run.py` `_paper_fills_bps` counts `explicit` only
   `if isinstance(v, (int, float))`, so an UNPRICED mark reads there as 0.0, the silent zero.
+
+## 3. Step 1 again — the refined options, broken on our records (2026-12-02)
+
+### 3.1 Three facts measured after step 2
+
+- **A schedule is registered by a ruled act, not by a tool.** The 32 hold-route schedules came from R-CL694-1
+  (addendum 1252, Hussain's *"yes"*). `tools/capability_inventory.py --check "register schedule"` finds no
+  module, and the registry's figures are numbers in a decision path. Registration therefore cannot be moved to
+  admission without a ruling per batch. The temporal gap recurs for every new admission, as long as its
+  registration takes. The last batch took 6 to 50 days, median 18 (section 1.2).
+- **T2 already prices at the judge day.** `adaptive_apex/testing/framework_deployment.py` resolves
+  `resolve_cost_dial(instrument=..., on=as_of, ...)`. `restate` adds `per_fill_restatement_bps` from that dial to
+  every paper fill, whatever the fill's date. A strategy with no schedule on the judge day gets no
+  `dial_at_deployed`, and T2 cannot judge it: *"None where the deployment has no dial — never the unrestated fills
+  under the restated name"*. An unpriced bar therefore never reaches a T2 verdict while its instrument is
+  unregistered. It does so only after registration, and then through a judge-day read.
+- **The sizer already has a per-fill netting seam.** `evidence_sizing.fixed_fee_series` with `net_of_fixed_fees`
+  is used by `scripts/t2_live_run.py` (F101 / CL-346). It refuses a negative figure
+  (*"flat_per_side must be finite and >= 0"*). Correcting an over-charge (AMD, the fx pair) needs a signed
+  series. That is a variant of the same seam, not a new module. Three readers call `evidence_sizing` with no fee
+  series at all: `budget_estimator`, `dynamic_envelope` and `reporting/trading_headline`.
+
+**Correction to section 1.2, by its own owner.** Section 1.2 said condition (c) is "vacuous for 41 equity
+strategies". That is true, but it is not the harm. Under ruling 737's condition 2 the twin charges exactly the
+dial's rate, so (c) is a ruler check by design (`t2_live_run._paper_fills_bps`: *"the CI gate is measuring the
+RULER until live fills arrive, which is the point"*). The decision harm is the forward score and the evidence
+sizer, both read from paper equity, which the class figure overstates for 41 strategies.
+
+### 3.2 The refined options
+
+- **T: forward rate, UNPRICED never zero, judge-time pricing.**
+  - From the build, `step_paper` charges the registry rate known on the bar date (instrument, bar date, and the
+    bar's close as share price for a per-share leg).
+  - Where none is known, the fill is written UNPRICED, with `CostDialAbsent`'s reason and no charge.
+  - Every reader that turns a fill or a paper return into a decision prices an UNPRICED fill at the judge-day
+    registry, or reads UNMEASURED: `_paper_fills_bps` and the sizer's three callers.
+  - Fills recorded before the build keep their stored class charge (append-only). Judge-time readers price them
+    the same way, through a signed per-fill difference.
+- **T-F:** as T, except that an unpriced bar charges the class figure, marked `CLASS_FALLBACK`, and judge-time
+  readers replace it.
+- **T-B:** as T, except that a bar with no schedule known is not stepped (B).
+- **M0:** the plain build with no residual rule. It raises at the first unpriced bar, because the registry has no
+  default.
+
+### 3.3 Each broken on the records
+
+- **T.**
+  - *Reused holdout:* none. Paper is forward-only, and nothing selects on it here.
+  - *Hindsight label:* the judge-day price of an earlier fill is a valid-time reading (section 2), never written
+    into the decision store. T2 does the same today, so this re-opens nothing. Graded E: no source rules on
+    evaluation-only use.
+  - *Silent zero:* an UNPRICED mark read numerically is 0.0 in `_paper_fills_bps` today. A plant must show that
+    reader refusing it.
+  - *Duplicated module:* none; the F101 seam is reused.
+  - *Settled ruling:* 737's condition 2 is kept for every priced bar, and there is no class fallback.
+  - *Cost difference:* the forward score stays gross on unpriced bars, which is the exposure.
+  - **Measured exposure on the records:** 41 of 68 live fills (38 strategies) are pre-registration. A judge-time
+    reader prices every one of them today, because all 46 resolve now.
+- **T-F.** The fallback sits in the decision store, and it is what 737 calls *"a silent default"*. Marking it
+  makes it declared, not silent, but it still re-opens the ruled specification. Broken unless Hussain re-rules.
+- **T-B.**
+  - It would have lost 6 to 50 forward days on 39 of 46 strategies, median 18.
+  - Every future admission waits on a ruled registration.
+  - The admission door is the universe, which is Hussain's.
+  - No source endorses the practice (section 2).
+  - Broken.
+- **M0.** The first new admission halts the paper loop's step for that strategy. That is the crash route,
+  refused by the drill (no silent zero, no crash).
+
+**Survives into step 3:** T.
+
+**The questions its gate must answer:**
+1. Do the judge-time readers see the same priced charge whether a fill was priced at the bar or later?
+2. Does any reader read UNPRICED as zero?
+3. Under the registration lags observed (6 to 50 days), how much error does the gross stretch put into the
+   forward score and the sizer before the judge-time price arrives, compared with the class figure today?
