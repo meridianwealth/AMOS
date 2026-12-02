@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "note": "research/R-CL964-1-kraken-tif-fresh-window.md",
+ "rows": [
+  {
+   "key": "39c3496bc8a98840",
+   "url": "https://docs.kraken.com/api/docs/guides/spot-ratelimits/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Decaying-count and +8 penalty seen only via summary",
+   "run": "efe6e085-8de8-4936-b9fd-2bc2b761fd35"
+  },
+  {
+   "key": "53bdd11e4bd4957e",
+   "url": "https://www.kraken.com/pro/fees",
+   "verdict": "UNFETCHABLE",
+   "why": "Fetch truncated before fee tables; only summary seen",
+   "run": "efe6e085-8de8-4936-b9fd-2bc2b761fd35"
+  },
+  {
+   "key": "9130eb49e3297766",
+   "url": "https://archive.nyu.edu/bitstream/2451/27249/2/wpa94035.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Scanned PDF returned as unreadable binary, no text layer",
+   "run": "efe6e085-8de8-4936-b9fd-2bc2b761fd35"
+  },
+  {
+   "key": "d0626b7f3ec6b9e8",
+   "url": "https://kraken.com/legal/exchangetradingrules",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Post-only cancel text seen only via tool summary",
+   "run": "efe6e085-8de8-4936-b9fd-2bc2b761fd35"
+  },
+  {
+   "key": "d1cb0d454b9827ab",
+   "url": "https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Politiswhite.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; text unreadable",
+   "run": "efe6e085-8de8-4936-b9fd-2bc2b761fd35"
+  },
+  {
+   "key": "d5345f03b448b96c",
+   "url": "https://researchonline.lse.ac.uk/id/eprint/100409/1/Cryptocurrency_Markets_JFE_final_v4.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; text unreadable",
+   "run": "efe6e085-8de8-4936-b9fd-2bc2b761fd35"
+  },
+  {
+   "key": "d7f9a0daff95a7a5",
+   "url": "https://docs.kraken.com/api/docs/rest-api/add-order/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Only a one-line post flag description, via summary",
+   "run": "efe6e085-8de8-4936-b9fd-2bc2b761fd35"
+  },
+  {
+   "key": "f62c19c9e51de8a3",
+   "url": "https://www.acsu.buffalo.edu/~keechung/limit%20orders.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; text unreadable",
+   "run": "efe6e085-8de8-4936-b9fd-2bc2b761fd35"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "efe6e085-8de8-4936-b9fd-2bc2b761fd35",
+   "cost_usd": 0.14238610000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  }
+ ]
+}
