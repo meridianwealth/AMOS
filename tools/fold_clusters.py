@@ -588,7 +588,7 @@ CLUSTERS = (
                   "attributed to `R-ECON-1` and `R-ECON-2`, and "
                   "`ruling_register.by_id` returns NOTHING for either: no "
                   "ledger entry, no register entry, no verbatim text",
-        rows=("115", "242", "106", "918"),
+        rows=("115", "242", "106", "918", "1032"),
         founded_on=("115",),
         files=("config/system.yaml",
                "adaptive_apex/runtime/economics.py",
