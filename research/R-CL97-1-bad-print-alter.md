@@ -148,3 +148,63 @@ shapes a pre-registration, and decides nothing.
 - **O0, watch only,** is what Tick Data's retreat from its own filter and the
   over-cleaning warnings would favour, at B and C: they shape, they do not
   decide.
+
+**Four-step: step 3 of 4**
+
+## 4. Step 3 — refine, and the recommendation
+
+**Refinements, each from a break above:**
+
+1. **The replacement value is the PREVIOUS close, not a neighbour mean.**
+   VOLARE's mean of two prices each side puts the next two days' prices into
+   bar t: a judged rule then trades on a value nobody had on day t, a
+   hindsight leak. The previous close says "no new price that day", which is
+   what the policy's own live rule does to a suspect print
+   (`live: quarantine_until_judged`: a quarantined bar is not acted on).
+   The date stays, so the bar count and every count-cut boundary stay
+   (CL-941's precedent).
+2. **The second reading must refute, not merely be absent.** A bar whose day
+   has no 1h reading stays watch-only, however junk it looks. That keeps the
+   97 unreadable spikes unaltered: low recall, chosen, because the sitting's
+   question was whether the rule ever mistakes a real move, and a bar with
+   one reading cannot answer it.
+3. **Refute is stated in the record's own units:** the 1h day return (last
+   1h close over the previous day's last 1h close) is under HALF the daily
+   jump in size, or of the opposite sign. Half is chosen a priori (R1): the
+   midpoint between "the 1h file saw the move" and "it saw none"; the gate in
+   step 4 measures how much the verdict moves at a third and two thirds.
+4. **Shape stays required** (≥80% of the jump undone by the next bar): a
+   persisting level is not a print, and the neighbour rule flags each bar of
+   a block (JUP, APE, SPACE, ARB, PLAY). Blocks are the seam and first-block
+   owners' (`series/seam_repair.py`, `series/first_block.py`), not this rule's.
+5. **Scope: daily series the creation loop judges, at its series
+   preparation, once.** Intraday intervals stay watch-only: there is no finer
+   file to refute them with, and 15m's 1,258 flags sit mostly on thin FX
+   crosses, where the 2026-10-07 note found holiday plateaus and rollover
+   prints ambiguous.
+6. **Every altered bar is an `outlier_policy.Exclusion`** carrying its
+   original value and the 1h reading, on the judged row beside CL-941's
+   `first_block` record, so a re-judge can undo it.
+
+**Side finding, routed and not built here:** zero-volume holiday bars at a
+level far from both neighbours (NOVO-B.CO, 32 bars, 30 at exactly 2x). The
+neighbour rule sees 4 of them; no check reads volume. Logged as **CL-1026**
+(K04, F03, owner A1) through the door, measured by
+`research/measure_cl97_zero_volume_bars.py`.
+
+**The options as refined:**
+
+| Option | What it alters, 1d, live cache | Real moves it alters | What it costs |
+|---|---|---|---|
+| **A, O3 refined** (spike, the 1h file refutes, previous close, Exclusion recorded) | 25 bars | none the store confirms (by construction) | 97 junk spikes stay; the 1h file is the same vendor's other product |
+| **B, O0** (watch only, today) | nothing | none | every junk spike stays in judged series; the sitting's "return to him" never comes |
+| **C, O2** (every spike) | 125 bars | NOK.US 2021-01-27 and two crypto spikes the 1h file confirms | breaks AHM 3(d) on the store's own evidence |
+| **D, O4** (refuse the series) | 67 series out | n/a | a series answer to a bar defect; no source |
+
+**RECOMMENDATION: A**, PROVISIONAL, built now under the standing rule
+(ledger 0766b79b; CL-1025 records the two owners' conflict). It is the only
+option that alters a bar the record contradicts and never a bar the record
+confirms. It is not O2's recall, and it does not pretend to be: the 97
+unreadable spikes are named as a stated limit. **What would overturn it:**
+step 4's gate finding that A alters a planted real move, or that its Sharpe
+error is not below B's where glitches are planted.
