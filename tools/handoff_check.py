@@ -107,6 +107,13 @@ def main(argv=None) -> int:
     if a.close and not a.json:
         phase("verify finished")
     print(json.dumps(v, indent=1, default=str) if a.json else "\n".join(HC.render(v)))
+    if not a.json:      # F231 / CL-881 (R-CL881-1, PROVISIONAL): told, never refused, while provisional
+        try:
+            from tools.breaktest_register import status_line, store_path
+            from adaptive_apex.research import breaktest_record as BR
+            print(status_line(BR._read(store_path()), a.cluster))
+        except Exception as exc:                               # an advisory never fails the check
+            print(f"BREAK TEST (R-CL881-1, advisory): unread ({type(exc).__name__}: {str(exc)[:120]})")
     if a.close:
         cur = AS.current(a.cluster, state=state)
         if not a.session:

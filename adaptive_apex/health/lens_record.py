@@ -84,7 +84,13 @@ def reading_for(repo_root: str = ".", *, store: Optional[str] = None,
             f"({r.misclassified} of {r.faults_found} found faults caught outside the "
             f"prescription) against {mis_t:.0%} (above it the lens is WORSE than the fixed "
             f"list) - a LOWER BOUND, over DISCOVERED faults only || "
-            f"store: {len(rows)} rows, {len({x.get('test_id') for x in rows})} tests")
+            f"store: {len(rows)} rows, {len({x.get('test_id') for x in rows})} tests"
+            # F231 / CL-881 (R-CL881-1, PROVISIONAL): a catch the break test made itself is never
+            # outside its prescription, so it is shown and not counted; an unmarked one is counted
+            + (f" || {r.in_test_catches} catch(es) by the break test itself, NOT counted"
+               if r.in_test_catches else "")
+            + (f" || {r.unmarked_catches} counted catch(es) carry no found mark and may be "
+               "in-test catches (written before R-CL881-1)" if r.unmarked_catches else ""))
     bad = []
     if r.inadmissible:
         bad.append(f"{len(r.inadmissible)} row(s) section 25 does not admit, NOT counted: "

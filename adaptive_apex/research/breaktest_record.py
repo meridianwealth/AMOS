@@ -102,6 +102,14 @@ CLAIM_TYPES: Tuple[str, ...] = tuple(sorted(ITEMS_BY_CLAIM))
 
 PRESCRIBED, PERFORMED, CAUGHT = "prescribed", "performed", "caught"
 
+#: F231 / CL-881 (R-CL881-1, PROVISIONAL): where a CAUGHT row's catch was made.
+#: A catch the break test made itself, by an item it performed, can never fall
+#: outside the prescription, so counting it can only lower the
+#: misclassification rate (13 of the record's first 13 were of that kind).
+#: A row marked IN_TEST is reported beside the rate and NOT counted in it; a
+#: row with no mark is counted, as every row was before this field existed.
+FOUND_IN_TEST, FOUND_LATER = "in_test", "later"
+
 
 class BreakTestRecordMisuse(Exception):
     """The record was written in an order §25 does not admit."""
@@ -155,6 +163,68 @@ def prescribe(test_id: str, *, claim: str, claim_type: str, seq: int
     return Prescription(test_id=str(test_id), claim=text,
                         claim_type=claim_type,
                         items=prescribed_items(claim_type), seq=int(seq))
+
+
+# --------------------------------------------------------------------------
+# PERFORMED, READ FROM THE NOTE'S ARTEFACTS (F231 / CL-881, R-CL881-1)
+# --------------------------------------------------------------------------
+#
+# A self-completed checklist overstates what was done (R-CL881-1 step 2:
+# Salgado, 96.8% self-completed against 74% by audio audit; Treadwell quoting
+# Levy, 100% recorded and 4 of 172 complete). So PERFORMED is not asserted: an
+# item counts as performed only where the research note's break-test section
+# carries, on that item's own line, an ARTEFACT a reader can check — a
+# backticked command or path, a file and line, or a commit. An item with no
+# artefact, or no line, is SKIPPED. The note's section reads:
+#
+#     ### Break test <test id>
+#     - attack the check's own claim :: `py -3.14 scripts/x.py` printed RED
+#     - vary the world size :: NOT PERFORMED, no second world exists
+#
+# What this cannot catch: an artefact that is written but false. A reader can
+# check one; this only refuses its absence.
+
+import re as _re
+
+_ARTEFACT = _re.compile(r"`[^`]+`|\b[0-9a-f]{7,40}\b|\b[\w./\\-]+\.\w+:\d+\b")
+_SECTION = _re.compile(r"^#{2,4}\s+Break test\s+(\S+)\s*$", _re.I)
+
+
+def note_section(text: str, test_id: str) -> Optional[List[str]]:
+    """The lines of the note's `Break test <test_id>` section, or None."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        m = _SECTION.match(line.strip())
+        if m and m.group(1) == test_id:
+            out = []
+            for nxt in lines[i + 1:]:
+                if _re.match(r"^#{1,4}\s", nxt.strip()):
+                    break
+                out.append(nxt)
+            return out
+    return None
+
+
+def performed_from_note(text: str, test_id: str, items: Sequence[str]) -> Tuple[str, ...]:
+    """The prescribed items the note EVIDENCES, each by an artefact on its own
+    line after `::`. Raises when the note has no section for the test, so a
+    missing section is a refusal, never a PERFORMED row of nothing."""
+    sec = note_section(text, test_id)
+    if sec is None:
+        raise BreakTestRecordMisuse(
+            f"the note has no '### Break test {test_id}' section: PERFORMED is read from "
+            "the note's artefacts and there is nothing to read")
+    done = []
+    for item in items:
+        for line in sec:
+            body = line.strip().lstrip("-*").strip()
+            if not body.lower().startswith(item.lower()) or "::" not in body:
+                continue
+            evidence = body.split("::", 1)[1]
+            if _ARTEFACT.search(evidence) and "NOT PERFORMED" not in evidence.upper():
+                done.append(item)
+                break
+    return tuple(done)
 
 
 def _read(path) -> List[dict]:
@@ -248,6 +318,10 @@ class Rates:
     unmapped_catchers: Tuple[str, ...] = field(default_factory=tuple)
     #: rows §25 does not admit, named and never counted (F193 / CL-781)
     inadmissible: Tuple[str, ...] = field(default_factory=tuple)
+    #: F231 / CL-881: catches marked FOUND_IN_TEST, reported, never counted
+    in_test_catches: int = 0
+    #: F231 / CL-881: counted catches that carry no `found` mark (legacy form)
+    unmarked_catches: int = 0
 
     @property
     def skim_rate(self) -> Optional[float]:
@@ -286,6 +360,10 @@ class Rates:
             + (f"\n  NOT COUNTED, §25 inadmissible: {len(self.inadmissible)} "
                f"row(s): {'; '.join(self.inadmissible)}"
                if self.inadmissible else "")
+            + (f"\n  NOT COUNTED, caught by the break test itself: "
+               f"{self.in_test_catches}" if self.in_test_catches else "")
+            + (f"\n  COUNTED with no found mark (may be in-test catches): "
+               f"{self.unmarked_catches}" if self.unmarked_catches else "")
         )
 
 
@@ -346,7 +424,7 @@ def rates(rows: Sequence[Mapping]) -> Rates:
         prescribed_n += len(want)
         skipped_n += len(want - did)
 
-    found = mis = 0
+    found = mis = in_test = unmarked = 0
     unmapped: List[str] = []
     for r in rows:
         if r.get("kind") != CAUGHT:
@@ -354,6 +432,10 @@ def rates(rows: Sequence[Mapping]) -> Rates:
         p = presc.get(str(r.get("test_id")))
         if not p:
             continue
+        if r.get("found") == FOUND_IN_TEST:      # F231 / CL-881: never outside, never counted
+            in_test += 1
+            continue
+        unmarked += r.get("found") != FOUND_LATER
         found += 1
         catcher = str(r.get("caught_by") or "")
         if catcher not in set(p.get("items") or ()):
@@ -363,7 +445,8 @@ def rates(rows: Sequence[Mapping]) -> Rates:
     return Rates(prescribed_items=prescribed_n, skipped_items=skipped_n,
                  tests=tests, faults_found=found, misclassified=mis,
                  unmapped_catchers=tuple(sorted(set(unmapped))),
-                 inadmissible=refused)
+                 inadmissible=refused, in_test_catches=in_test,
+                 unmarked_catches=unmarked)
 
 
 def rates_from_store(path) -> Rates:

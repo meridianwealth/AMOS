@@ -261,3 +261,12 @@ This rule changes only what a builder runs before landing. The `focused` verb in
 5. **`--no-live` declines the leg** and prints every node it did not run. Name them in the hand-off as not run.
 
 The close is unchanged: check T still runs the closure in its own worktree, where the same tests are recorded as not run (F155 / CL-648), and the nightly promotion's whole live lane stays the backstop.
+
+*Dated addition, 2026-12-02 (F231 / CL-881, session A12; PROVISIONAL R-CL881-1, self-resolved under amos-assistant's correction of 2026-12-02 and routed to amos-assistant for Hussain's confirm; research/R-CL881-1-breaktest-lens-record-four-steps.md):* **step 14 also runs X24's lens, and registers it.** The seven pre-adoption items stand as ruled (addendum 411). X24's claim-typed lens (ratified, addendum 602) is a different list, sharing no item with the seven, and no break test had used it: 0 of 487 since 2026-10-06. So the record it is measured from stayed at 3 tests. At step 14 a build now does the following:
+
+1. **Before the break test:** `py -3.14 tools/breaktest_register.py prescribe <cluster> --claim-type BUILD|ABSENCE|DOCUMENT|RULING|DEFECT --claim "<what must survive>" --session <id>`. It prints the section the note must carry.
+2. **In the research note, one line per prescribed item:** `- <item> :: <artefact>`. The artefact is a backticked command or path, a file:line, or a commit. Alternatively write `NOT PERFORMED` with the reason.
+3. **After the break test:** `py -3.14 tools/breaktest_register.py perform <test id> --note <note> --session <id>`. PERFORMED is READ from the artefacts and never asserted. An item with no artefact counts as skipped, and that gap is the skim rate.
+4. **A catch:** `caught <test id> --by "<item>" --found in_test` for a fault your own break test caught. That row is shown and never counted. Use `--found later` for a fault anyone finds afterwards in a build that registered a test, naming what actually caught it; this is what the misclassification rate counts.
+
+`tools/handoff_check.py` prints one advisory line per cluster, saying whether it registered a test. While PROVISIONAL it tells and never refuses.
