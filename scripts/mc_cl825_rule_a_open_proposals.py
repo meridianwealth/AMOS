@@ -113,6 +113,53 @@ def rule_a_r(rows, run_on, *, claim, tick_of, countable=None, alpha=None, drop_o
     return {"state": M.MET, "reason": "MET"}
 
 
+def rule_a_o0(rows, run_on, *, claim, tick_of, alpha=0.05):
+    """O0 FROZEN (dated addition 2026-12-02, session A12, after the scored run
+    8ba53c0d and before the build): `milestone_score.rule_a_class` as it stood
+    at 8ba53c0d, state and reason only, so that once R is shipped the gate
+    still compares R with TODAY's reader and `--shipped` proves the shipped
+    reader equals `rule_a_r`. Re-running the scored seeds through this copy
+    must reproduce the section 8 record byte for byte."""
+    rows = [r for r in rows if str(r.get("run_on", "")) <= run_on]
+    if not rows:
+        return {"state": M.UNMEASURED, "reason": "NO_RECORD"}
+    raised = {r["proposal_id"]: r for r in rows if r.get("kind") == "raised" and r.get("proposal_id")}
+    resolved = {r["proposal_id"]: r for r in rows if r.get("kind") == "resolved" and r.get("proposal_id")}
+    if not raised:
+        return {"state": M.UNMEASURED, "reason": "NO_OCCASION"}
+    now = tick_of(run_on)
+    due_open = sorted(p for p, r in raised.items()
+                      if p not in resolved and int(r.get("horizon_tick") or 0) <= now)
+    occ: Dict[str, List[float]] = {}
+    for p, res in resolved.items():
+        if p not in raised:
+            continue
+        out, _ = claim(raised[p], res)
+        if out is None:
+            continue
+        occ.setdefault(str(raised[p].get("run_on", ""))[:10], []).append(
+            {"win": 1.0, "loss": -1.0, "tie": 0.0}[out])
+    signs = [sum(v) / len(v) for v in occ.values()]
+    wins, losses = sum(s > 0 for s in signs), sum(s < 0 for s in signs)
+    if len(signs) >= FLOOR and M.sign_test_p(losses, wins) < alpha:
+        return {"state": M.NOT_MET, "reason": "FAILED"}
+    stopped = [p for p in due_open if int(raised[p].get("horizon_bars") or 0) > 0
+               and now >= int(raised[p]["horizon_tick"]) + int(raised[p]["horizon_bars"])]
+    if [p for p in due_open if p not in stopped]:
+        return {"state": M.UNMEASURED, "reason": "AWAITING_HORIZON"}
+    if len(signs) < FLOOR:
+        return {"state": M.UNMEASURED, "reason": "BELOW_FLOOR"}
+    if not stopped:
+        return {"state": M.MET, "reason": "MET"}
+    worst = {k: list(v) for k, v in occ.items()}
+    for p in stopped:
+        worst.setdefault(str(raised[p].get("run_on", ""))[:10], []).append(-1.0)
+    ws = [sum(v) / len(v) for v in worst.values()]
+    if M.sign_test_p(sum(s < 0 for s in ws), sum(s > 0 for s in ws)) < alpha:
+        return {"state": M.UNMEASURED, "reason": "STOPPED_SERIES"}
+    return {"state": M.MET, "reason": "MET"}
+
+
 def _pair_rows(cls, pid, raised_on, h_days, outcome, applied):
     raised = {"kind": "raised", "proposal_id": pid, "run_on": raised_on,
               "horizon_tick": tick(raised_on) + h_days, "horizon_bars": h_days}
@@ -174,7 +221,7 @@ def run(seed: int, worlds: int, drop_open: bool, shipped: bool) -> dict:
         for _ in range(worlds):
             rows, truth = world(rng, c["cls"], c["q"], c["h"], c["p_late"], c["s"], c["a"], c["w"])
             on = (BASE + timedelta(weeks=rng.randint(10, WEEKS - 1))).isoformat()
-            o0 = M.rule_a_class(rows, on, claim=claim, tick_of=tick)
+            o0 = rule_a_o0(rows, on, claim=claim, tick_of=tick)
             r = rule_a_r(rows, on, claim=claim, tick_of=tick, countable=cnt, drop_open=drop_open)
             if shipped:
                 sh = M.rule_a_class(rows, on, claim=claim, tick_of=tick)
@@ -192,13 +239,13 @@ def run(seed: int, worlds: int, drop_open: bool, shipped: bool) -> dict:
                 due = [p for p in truth if p not in have and raised_tick[p] <= tick(on)]
                 # C, the completed record (section 7): D3's completion, dated `on`.
                 done = kept + [dict(truth[p], run_on=on) for p in due]
-                t = M.rule_a_class(done, on, claim=claim, tick_of=tick)
+                t = rule_a_o0(done, on, claim=claim, tick_of=tick)
                 # X1: the same proposals at their TRUE dates, read as of `on`.
-                x1 = M.rule_a_class(kept + [truth[p] for p in due], on, claim=claim, tick_of=tick)
+                x1 = rule_a_o0(kept + [truth[p] for p in due], on, claim=claim, tick_of=tick)
                 # X2: the full generated record, read at its last resolution date.
                 end = max(v["run_on"] for v in truth.values())
                 allr = [x for x in rows if x.get("kind") != "resolved"] + list(truth.values())
-                x2 = M.rule_a_class(allr, end, claim=claim, tick_of=tick)
+                x2 = rule_a_o0(allr, end, claim=claim, tick_of=tick)
                 for who, rd in (("r", r), ("o0", o0)):
                     if rd["state"] == M.MET:
                         n["wrong_" + who] += t["state"] != M.MET
