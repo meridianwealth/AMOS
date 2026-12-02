@@ -241,3 +241,48 @@ ruling it re-opens: CL-222 is kept (`price_window` untouched); addendum 291 is k
 a declared figure). An existing module it duplicates: `backtest_costs.CostBasis` counts resolved and
 assumed bars for the bar-date convention; the build REUSES its vocabulary and does not re-implement
 resolution, it reads the registry's schedules once through `testing.cost_dial`'s own candidate match.
+
+## 4. Step 4 — pre-registration (committed alone, before its gate exists)
+
+**What is tested.** The priced-span rule of recommendation 3, as a pure function of (the series dates the
+judge consumed, the registry's schedules, the instrument, the charged-as-of date), and the claim that adding
+it moves no charged figure.
+
+**The rule, fixed here.** `registered_from` = the earliest `effective_from` among the schedules
+`testing.cost_dial._candidates` matches for the instrument (exact spelling, then the crypto vendor alias),
+counting only schedules with `recorded_at <= as_of`; None when there is none. `priced_bars` = the number of
+consumed series dates `d` with `d >= registered_from` (0 when None); `available_bars` = the number of
+consumed dates; `priced_share` = priced/available (None when available is 0). `convention` =
+`"decision_date"`, `charged_as_of` = the run's `run_on`. `gates` = False.
+
+**The gate:** `scripts/mc_cl779_priced_span.py`, committed ALONE after this section and before any run. It
+carries its own copy of the rule above (it may not import the build), an `R24` literal, and:
+* **GREEN worlds**: seeded random registries (1-5 schedules per instrument, effective dates 2016-2026,
+  random `recorded_at`) and seeded random daily date series (1990-2026 starts, gaps allowed); the rule's
+  counts must equal a brute-force count bar by bar on every world.
+* **RED plants**, each must be CAUGHT (the gate's comparison flags the planted recorder as wrong), each on
+  worlds SHAPED so that plant can differ (P1: `registered_from` inside the series and bar density after it
+  one fifth of before, the shape of a vendor gap or a 5-day to 7-day calendar; P2: a bar ON
+  `registered_from`; P3: an early schedule learned after `as_of`; P4: no schedule; P5: a vendor `.CC`
+  spelling):
+  P1 calendar share in place of a bar count (the step-1 script's approximation); P2 `d > registered_from`
+  (the effective date itself not counted); P3 a schedule recorded AFTER `as_of` admitted (hindsight);
+  P4 no schedule read as `registered_from = min(series)` (an unpriced instrument reported fully priced);
+  P5 the crypto alias not followed (a vendor spelling such as `BTC-USD.CC` read as unregistered when `BTC-USD` holds a schedule).
+* **Unmoved figure**: on the live judged rows (`data/loop_state/bg_failures.jsonl`, judged on or after
+  2026-10-12), recomputing each row's `cost.round_trip_bps` is out of the gate's reach; instead the gate
+  asserts the rule's signature takes no cost input and returns no cost field (a structural check), and the
+  build's twin test asserts `cost_record`'s existing four fields are byte-identical with and without the
+  span.
+* Seeds: `{"fixed": 779, "fixed2": 20261202, "fresh": "YYYYMMDDHH of the run, printed"}`; 2,000 worlds a
+  seed.
+
+**Decision rule, fixed now.** ADOPT the rule for the build only if: every GREEN world matches the brute
+force exactly on all three seeds (tolerance 0, a count); each of P1-P5 is caught on at least 99% of its
+worlds on every seed (basis, chosen a priori: a plant that slips past 1% of worlds is a recorder defect a
+reader would meet weekly at the loop's ~200 judged rows a day); the structural check passes. Anything else:
+DO NOT ADOPT, and the build waits on a re-registered rule. **Materiality:** the span block is a record, so
+the material outcome is a WRONG count read as right; exactness is therefore the bar, not an effect size.
+
+**What this cannot show**, stated now: that a reader acts better with the block (no reader study), and the
+era risk (routed, step 3 item 4).
