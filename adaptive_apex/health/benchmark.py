@@ -2782,6 +2782,9 @@ FAULT_CLASS: Dict[str, str] = {
     # design: a cluster whose open rows all wait on his act should read not
     # handable, without needing a pool word
     "CL-1035": "K00:design",
+    # execution_record.read_rows: docstring says [] when absent, code returns
+    # [] for any non-file
+    "CL-1036": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
