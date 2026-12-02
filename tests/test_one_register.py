@@ -1532,8 +1532,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "171804fc32ad07c7b2668a951584ff478451849b"~~   # its pin, struck 2026-12-02 by the F123 fold below
 #: ~~UNFOLDED_CL_BASELINE = 124~~   # struck 2026-12-02 by the F142 / CL-996 fold below; was: 2026-12-02 by the F123 / CL-467 + CL-588 fold (A2, ledger addendum 1520; left since the pin 171804f: CL-467, CL-588; arrived: none) MEASURED with tools/ratchet_pin.py at vault e4409f6
 #: ~~UNFOLDED_CL_VAULT = "e4409f6d369864450c5825d1328875f4b4dc656b"~~   # its pin, struck 2026-12-02 by the F142 / CL-996 fold below
-UNFOLDED_CL_BASELINE = 124   # 2026-12-02 by the F142 / CL-996 fold (A3, ledger addendum 1543; left since the pin e4409f6: CL-996; arrived: CL-1038) MEASURED with tools/ratchet_pin.py at vault 47bfc2e
-UNFOLDED_CL_VAULT = "47bfc2eaae2224150f01e4f802b8c0935b927a39"
+#: ~~UNFOLDED_CL_BASELINE = 124~~   # struck 2026-12-02 by the F160 / CL-1035 fold below; was: 2026-12-02 by the F142 / CL-996 fold (A3, ledger addendum 1543; left since the pin e4409f6: CL-996; arrived: CL-1038) MEASURED with tools/ratchet_pin.py at vault 47bfc2e
+#: ~~UNFOLDED_CL_VAULT = "47bfc2eaae2224150f01e4f802b8c0935b927a39"~~   # its pin, struck 2026-12-02 by the F160 / CL-1035 fold below
+UNFOLDED_CL_BASELINE = 126   # 2026-12-02 by the F160 / CL-1035 fold (A5, ledger addendum 1552; left since the pin 47bfc2e: CL-1035; arrived: CL-1039, CL-1040, CL-1041) MEASURED with tools/ratchet_pin.py at vault 822173e
+UNFOLDED_CL_VAULT = "822173e2406a7bdadd335f21d720aa53bda13719"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2961,6 +2963,7 @@ FOLDED_CL_IDS = frozenset({
     "467",    # FOLDED_DONE - mc_size_verdict arm 2 bound + arm 3 accepted RED; R-CL467-1 RULED (F123, 0df636be + 66046776, addendum 1520)
     "588",    # FOLDED_DONE - mc_cl490 J1 on the ruled 5 bp domain; R-CL588-1 PROVISIONAL (F123, 6de4c302, addendum 1520)
     "996",    # FOLDED_DONE - the CL-577 gate checks the register rule, not states a ruled wave moved; absent world ERROR (F142, dc59b782, addendum 1543)
+    "1035",   # FOLDED_DONE - a release parked on its waits is not re-handed until the record moves (F160, 96f4f700, addendum 1552)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

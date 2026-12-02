@@ -3390,6 +3390,9 @@ CL_DISPOSITION: dict = {
     # F142 (session A3, 2026-12-02, ledger addendum 1543; vault 47bfc2ea): CL-996 the CL-577 gate's I5 checks the
     # register rule on the live register and a planted one, and an absent world reads ERROR. Build dc59b782
     "996": FOLDED_DONE,
+    # F160 (session A5, 2026-12-02, ledger addendum 1552; vault 822173e2): CL-1035 a release may PARK a cluster on
+    # what it waits for; the dispatcher hands it again only when the record moves. Build 96f4f700
+    "1035": FOLDED_DONE,
 }
 
 
