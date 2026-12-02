@@ -115173,6 +115173,17 @@ RULINGS: R-CL816-1 PROVISIONAL, self-resolved and sent to amos-assistant with it
 
 FILES. `adaptive_apex/series/provenance.py`, `scripts/loop_first_pass.py`, `adaptive_apex/research/presample_rejudge.py`, `data/BTCUSDT_1d_full.csv`, `data/BTCUSDT_1d_full.csv.provenance.json`, `artifacts/cl784_btc_archive_hole/fed_trials.json` (new), `tests/test_cl784_cl816_data_gap_rows.py` (new), `tests/test_csv_replay_adapter.py`, `tests/test_series_provenance_and_alignment.py`, `tests/test_trusted_bar_count.py`, `scripts/mc_rcl816_1_alternate_coverage.py` (new), `research/R-F70-CL784-CL816-data-gap-rows.md` (new), `research/R-F70-CL784-CL816-data-gap-rows.refetch.json` (new), `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note under addendum 1498, 2026-12-02 (session A3, worktree wt-A3, F70): the LEFTOVERS block (addendum 700), written at the hand-off. Two corrections to 1498, both measured since:*
+* *The universe door draft named in 1498's RULINGS is WITHDRAWN.* The nine symbols are already out of `universe_u-2026-12-02.json`: CL-527 (F133, FIXED 2026-11-11) refused the six .US currency codes, and the three self-crosses are gone too. Their parks are residue.
+* *R-CL816-1 now concerns five live series, not eighteen:* `JPYSGD.FOREX`, `NZDSEK.FOREX`, `NJDCY.US`, `PHYS.US`, `PSLV.US`. The gate's verdict stands as pre-registered and is not re-scored (`research/R-F70-CL784-CL816-data-gap-rows.md` section 8, 4ad6e620).
+
+LEFTOVERS:
+* the venue route for parked crypto CLEAN_SERIES series and the inverted-cross derivation (new cluster F270-VENUE-ROUTE-CLEAN-SERIES) — `LIMIT — a door draft held by amos-assistant at C:/dev/AdaptiveApex/_drafts/A3_fault_venue.json until the approved pool-owner door fix is built`
+* whether to cost a feed for the five live PURCHASE_ONLY series (R-CL816-1) — `RULING CL-816`
+* the US intraday pre-sample from the vendor's 1m bars — `LIMIT — by design, the ruled re-judgement is tier 1 only (R-F70-4) and 0 US intraday cells are tier 1`
+* data_gaps.current keeps PARKED rows for instruments the universe dropped — `LIMIT — a candidate not yet confirmed, with amos-assistant, logged through the door once confirmed`
+* the P-FLIP plant could not show a flip — `LIMIT — measured, the twin was already COST-A-FEED`
+
 ## Addendum 1499 — F259 / CL-951 BUILT at da97856b: a gate reads whether each deciding input can hold its own decision rule BEFORE it scores, and `ask_readiness` reads a foregone verdict in the records the results stand on; R-CL803-2 now reads NOT READY on F1 (session A11, worktree wt-A11, 2026-12-02)
 
 **The row (R4, with file and quote).** CL-951 (vault `05-build/open-items.md`, logged by A7): *"R2, the 2026-10-01 window, is 12 minutes long, and one decision needs 75 ... So R2 has 0 decisions, and the gate could only read FAIL, whatever the data said."* Route step 1 confirmed it on the stores: `tools/ask_readiness.py` read `research/R-CL803-2-kraken-tif-with-fees.md` READY (prereg d8f39c18, results 131a3e45) while its record `artifacts/mc_cl803_2_tif_fees/run1_seeds_803_1065_80302.json` reads "NO DECISIONS" in every R2 deciding cell. Step 2: `adaptive_apex/governance/ask_readiness.py` declares *"It reads FORM and ORDER, never substance"*; by clause (c) that explains the absent check, not the foregone verdict. The claim survives.
