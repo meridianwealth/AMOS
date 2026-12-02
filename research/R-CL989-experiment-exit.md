@@ -171,7 +171,7 @@ line lands). E3 is dropped (a settled ruling it re-opens). E1 is a subset of E2.
 ## 11. Step 2 — research at each break, sources quoted from full text, measured on the stores
 
 A research leg (read-only, 2026-12-02) fetched and graded the sources. Grades on the A/B/C/E scale of addendum
-411. Quotes are verbatim from what the fetch returned; depth is stated, and an abstract-only source is said so.
+411. Quotes are verbatim from what the fetch returned; depth is stated per row.
 
 | Grade | Source | Depth | Quote | Scope (what it does not show) |
 |---|---|---|---|---|
@@ -180,7 +180,7 @@ A research leg (read-only, 2026-12-02) fetched and graded the sources. Grades on
 | A | Mahdavi-Hezaveh, Dremann & Williams, Empirical Software Engineering, doi 10.1007/s10664-020-09901-z (arXiv:1907.06157) | full text (ar5iv) | §5.1 C1.3, a practitioner: "Our feature flags tend to pile up and we have to occasionally have a 'purge' of flags that no longer seem relevant" ... "but it's always next week." §5.1 C1.1 time bombs: "We did not find any specific examples in company-specific artifacts." | practice frequencies (clean-up the least used: 3% of 38 company artifacts); does not measure whether expiry or reminders work |
 | B | Ramanathan et al., "Piranha: Reducing Feature Flag Debt at Uber", ICSE-SEIP 2020, and the Uber blog of 17 Mar 2020. Uber sells no tool but reports on its own open-source tool | abstract + blog in full | "generated code cleanup diffs for 1381 flags (17% of total flags)" ... "65% of the diffs landed without any changes". Blog: it "periodically (in our case, weekly) generates diffs and tasks to cleanup stale feature flags"; "The diff is assigned to the author of the flag for further inspection." | one company, no control arm; staleness by inactivity, not a declared end |
 | B | Hodgson, "Feature Toggles", martinfowler.com, 9 Oct 2017; an independent consultant selling software-delivery consulting | full text | "Other teams put 'expiration dates' on their toggles." Some create "'time bombs' which will fail a test" if "a feature flag is still around after its expiration date." | lists mechanisms with no evidence any works |
-| C | Berman, "The Paradox of Counterterrorism Sunset Provisions", 81 Fordham L. Rev. 1777 (2013) (ARGUES THE OTHER WAY) | abstract only | "the failure of sunsets to prompt meaningful reevaluation of post-crisis counterterrorism measures" ... "sunsets have the opposite effect." | an argument from US statutes; abstract only, so graded C here and not leaned on |
+| C | Berman, "The Paradox of Counterterrorism Sunset Provisions", 81 Fordham L. Rev. 1777 (2013) (ARGUES THE OTHER WAY); NOT USED: only its summary page was reachable | summary page; NOT USED | "the failure of sunsets to prompt meaningful reevaluation of post-crisis counterterrorism measures" ... "sunsets have the opposite effect." | an argument from US statutes; abstract only, so graded C here and not leaned on |
 
 **At each break of step 1:**
 
@@ -195,8 +195,7 @@ A research leg (read-only, 2026-12-02) fetched and graded the sources. Grades on
 - **E2's consumer break (pre-mortem 2 and 3): the other way, measured.** Ancker (A): acceptance falls with the
   NUMBER of reminders per encounter and with repetition, while a single new reminder did not fade. So: one line per
   due experiment, shown once per session start and only for the coordinator, never per turn, and none when nothing
-  is due. Berman (C, not leaned on) warns that a forced review becomes a rubber-stamp renewal; the shaping we take
-  is that a disposition must carry Hussain's words and a keep must carry its own next window, never a silent
+  is due. Berman is NOT USED (summary page only); on our own reasoning alone, a disposition must carry Hussain's words and a keep must carry its own next window, never a silent
   renewal.
 - **E3 (auto-exit) and time-bomb tests:** Hodgson (B) lists time bombs that fail a test; Mahdavi-Hezaveh found
   none in practice. Here a failing test would break the suite (S1) on a date, and auto-exit re-opens the two
@@ -216,7 +215,7 @@ A research leg (read-only, 2026-12-02) fetched and graded the sources. Grades on
   (`coordinator_checks.jsonl`, 7 days). The end is fixed at the ruling (ICH E9).
 - **DUE:** on and after the end day, with no disposition on the ledger. A disposition is a ledger paragraph
   that names the experiment's id AND carries `RULED`: the same reading the estate already uses for a ruling, so a
-  session's own mention does not clear it. A keep must name its next window (Berman's renewal warning, as shaping).
+  session's own mention does not clear it. A keep must name its next window, so a keep is never a silent renewal (chosen a priori).
 - **Where it lands (Piranha: to the owner, with the work attached; Ancker: few, unrepeated):** ONE line per due
   experiment in amos-assistant's session-start text only (`tools/hooks/session_start.py`), carrying the summary
   and the question; nothing per turn; nothing when nothing is due. And `HC.governance.experiment_exit` in the
@@ -322,6 +321,6 @@ and fresh seed 20261202.
 step (section 1), the ledger reserved the exit in words twice and both lapsed, and the research finds removal
 "always next week" without a trigger (Mahdavi-Hezaveh) and the one measured remedy is work assigned to the owner
 (Piranha). They DISAGREE on the reminder's form: Ancker measures reminders ignored with volume and repetition,
-and Berman argues forced reviews become renewals; the build answers with one line per due exit, at session start
+and the build answers with one line per due exit, at session start
 only, and a disposition that must carry RULED. Whether the coordinator acts on that line is not shown by any leg,
 and is what the nightly check records.
