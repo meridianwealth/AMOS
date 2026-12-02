@@ -1,0 +1,131 @@
+{
+ "R24": {
+  "red": [
+   "P1 with FORMS emptied fails C2 (a planted peer form is not skipped)",
+   "L2 without the (session, uuid) key fails C3 (a second keep adds rows)",
+   "H1 comparing raw bytes fails C4 (the LF-to-CRLF plant reads as drift)"
+  ],
+  "green": [
+   "P1, L2 and H1 as specified pass C1, C2, C3 and C4"
+  ],
+  "same_path": "the replay runs the shipped text_for with and without the skip on the same prompt",
+  "seeds": {
+   "fixed": [
+    691
+   ],
+   "fresh": "none: nothing is sampled"
+  }
+ },
+ "C1": {
+  "reused_typed": 1055,
+  "reused_diffs": [],
+  "fresh_typed": 0,
+  "fresh_diffs": [],
+  "PASS": true
+ },
+ "C1f": {
+  "fresh_typed": 0,
+  "met": false
+ },
+ "C2": {
+  "plants": 32,
+  "skipped": 32,
+  "twins_served": 3,
+  "PASS": true
+ },
+ "C2_red_empty_forms_skipped": 0,
+ "C2r": {
+  "peer_and_task": 4192,
+  "marked": 4192,
+  "share": 1.0,
+  "missed_first_60": [],
+  "missed_n": 0
+ },
+ "C3": {
+  "planted": {
+   "files_exact": true,
+   "bad": [
+    [
+     "planted.jsonl",
+     3
+    ]
+   ],
+   "first_keep": 3,
+   "second_keep": 0
+  },
+  "PASS_planted": true,
+  "red_unkeyed": {
+   "files_exact": true,
+   "bad": [
+    [
+     "planted.jsonl",
+     3
+    ]
+   ],
+   "first_keep": 3,
+   "second_keep": 3
+  },
+  "red_failed": true,
+  "PASS_live": true,
+  "PASS": true
+ },
+ "C3_live": {
+  "attachments_seen": 2818,
+  "digest_rows": 2818,
+  "unparseable_lines": 30,
+  "unreadable_files": 0
+ },
+ "C4": {
+  "planted": {
+   "clean": [],
+   "crlf_only": [],
+   "drift": [
+    [
+     "M",
+     ".claude/settings.json"
+    ],
+    [
+     "M",
+     "tools/hooks/a.py"
+    ],
+    [
+     "??",
+     "tools/hooks/new.py"
+    ]
+   ]
+  },
+  "PASS": true,
+  "red_raw": {
+   "clean": [],
+   "crlf_only": [
+    [
+     " M",
+     "tools/hooks/b.py"
+    ]
+   ],
+   "drift": [
+    [
+     " M",
+     ".claude/settings.json"
+    ],
+    [
+     " M",
+     "tools/hooks/a.py"
+    ]
+   ]
+  },
+  "red_failed": true
+ },
+ "C4t": {
+  "median_ms": 144.7,
+  "runs_ms": [
+   144.3,
+   154.3,
+   144.7,
+   139.2,
+   272.1
+  ],
+  "this_tree_drift": []
+ },
+ "plants_behaved": true
+}

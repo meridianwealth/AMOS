@@ -7,8 +7,6 @@ build"*) the four steps are run here, the recommendation is built PROVISIONAL
 where it is not an act of Hussain's own, and it goes to the assistant with its
 break-test. One commit per step.
 
-**Four-step: step 3 of 4**
-
 
 ## The question
 
@@ -575,3 +573,54 @@ tools/hooks`), plus the untracked ones (`git ls-files --others
 --exclude-standard -- .claude/settings.json tools/hooks`). The criteria,
 plants (the RED arm still compares raw bytes), predictions and decision rule
 are unchanged.
+
+
+## 5. Step 4 — results, against the pre-registration 8eacc842 (H1 amended at 0ecefd33)
+
+The gate `scripts/mc_r_cl691_1_routing.py` was committed alone at 0a72353a
+(blob 7fa36e84) and run once, unedited, on 2026-12-02 at about 18:45Z. It
+exited 0: every plant behaved. Its output is kept whole in
+`research/r_cl691_1_gate_run.json`.
+
+| # | Criterion | Predicted | Result | Reading |
+|---|---|---|---|---|
+| C1 | P1 changes no typed output | 0 differences in both windows | **0 differences on all 1,055 typed prompts of the reused window**; the fresh window held **0** typed prompts | PASS, on the reused window ALONE (see C1f) |
+| C1f | the fresh window holds 20 or more typed prompts | met | **NOT MET: 0** | **the prediction was wrong.** Between 18:00Z and the run, no typed prompt reached any estate session; the sessions got peer and task messages only. By the pre-registration, C1 is reported on the reused window alone, and that is what the build stands on: the window step 1 read |
+| C2 | 32 planted forms skipped; three typed twins served | all | **32 of 32 skipped, 3 of 3 twins served**; with FORMS emptied, 0 of 32 skipped (RED fails as it should) | PASS |
+| C2r | share of the record's peer and task prompts marked untyped | at least 99% | **4,192 of 4,192 (100%)** across both windows; none missed | informs: no form the plants lacked |
+| C3 | L2 reads and keeps exactly | pass | planted: files and hashes exact, the bad line counted once as line 3, first keep 3 rows, second keep **0**; the unkeyed RED's second keep added 3 (fails as it should). Live: **2,818 digest rows for 2,818 `instructions` attachments**, 30 unparseable lines counted, 0 unreadable files | PASS |
+| C4 | H1 names drift and only drift | pass | planted: clean `[]`, CRLF-only `[]`, drift names `.claude/settings.json` (M), `tools/hooks/a.py` (M), `tools/hooks/new.py` (??); the raw-byte RED flagged the CRLF-only file and missed the untracked one (fails as it should) | PASS |
+| C4t | H1's cost on this worktree | under 200 ms | median **144.7 ms** over 5 calls (139 to 272 ms); this tree has no drift | informs: about 0.15 s added to each session start |
+
+**Not predicted, and recorded:** the live digest count (2,818) is 17 above
+step 1's M2 (2,801). Step 1 read the files earlier, and the transcripts have
+grown since: the gate reads the record as it stands at its own run. The 30
+unparseable lines were not seen in step 1, which skipped any file that failed
+whole (13 files) rather than counting lines. Both are what C3 asks to be
+counted, not dropped.
+
+### The recommendation after the results
+
+**Unchanged: build P1, L2 and H1 PROVISIONAL, as step 3 recommends.** All
+four deciding criteria pass. C1f's miss narrows what C1 proves, without
+reversing it. P1's claim that it changes no typed output rests on 1,055
+prompts step 1 had already read. Step 1 read them to measure the forms, not
+to fit the form test against them. The form test itself is fixed by the
+pre-registration, and C2r found no peer or task prompt it misses in 4,192.
+The build's own tests pin the 32 plants and the three twins, so a later form
+change that touches a typed prompt fails a test.
+
+**Simulation leg:** scripts/mc_r_cl691_1_routing.py
+
+**Agreement:** the three legs agree. The code (the replay of the shipped
+hook) shows the hook's remaining cost on peer and task messages is run time,
+not output: 0 of 4,163 drew a row, and P1 removes the run without changing
+any of 1,055 typed answers. The vendor documentation (A) confirms the hook
+runs on every such message and documents no origin field, which is why P1
+matches the text forms and was planted on both. The record and the
+documentation agree that what a session receives is recorded but unread
+(2,818 load records) and is deleted at 30 days. The live tree's uncommitted
+settings show that hook state is not recorded at all. They disagree in one
+place: R-F164B 11.5 treated step 7 as a new question for Hussain, while the
+ledger had ruled it fifteen days earlier as R-LAW-3. The record governs, and
+its open act (the managed file) stays his.
