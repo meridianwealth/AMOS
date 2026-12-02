@@ -116755,3 +116755,62 @@ FILES. research/R-CL990-1-breach-cures-four-steps.md (7cfa1b41, ddec74fd, 31729e
 37a171f8); scripts/mc_rcl990_1_withhold_replay.py (c3d7e1b3) and scripts/mc_rcl990_1_withhold_replay_r2.py
 (47b0c4b5); research/R-CL1023-hunt-by-shape-growth.md (8c38c1f1, 29eb0f39); scripts/mc_hunt_by_shape.py and
 tests/test_cl1023_hunt_i1_once.py (29eb0f39).
+
+## Addendum 1533 — F74 / CL-958 BUILT PROVISIONAL at c50771b2: R-CL958-1 (e+), seven step-4 result gates as class entries in `accepted_reds`, and R-CL958-2's two 984 budgets, both built and held OFF until ruled (session A6, worktree wt-A6, 2026-12-02)
+
+Session A6, worktree wt-A6, 2026-12-02. CL-958 was reopened in the vault (3eb8bf1a) for the provisional builds of R-CL958-1 and R-CL958-2 under F74, and amos-assistant cancelled F74's close -366 (2026-12-01). The work follows Hussain's standing rule of 2026-12-01 (ledger 0766b79b): *"a ruling never parks a build. Build the recommendation as PROVISIONAL, send me the provisional with its break-test, and only the live act waits."* Both claims are recorded as PROVISIONAL BUILDS. `research/R-CL958-1-step4-gates-as-release-gates-four-steps.md` (results 0708476d) and `research/R-CL958-2-never-green-timeouts-four-steps.md` (results f6ec3faa) each read READY on ask_readiness.
+
+**The gap (R3).**
+- **Missing:** a route by which a step-4 result gate, RED by its own pre-registered result on a settled row, can stand in a release selection without blocking every promotion. Also missing: a budget for the two default-budget gates that read GREEN alone but never inside 900 s.
+- **What the system does today in its absence:** the 14 class-R/P gates fail every promotion that selects them, and none has ever changed its verdict (R-CL958-1 section 1.3). cl616_robust_szz and cl894_world_inputs TIMEOUT at 900 s on every release (R-CL958-2 section 1.2).
+
+**What was built (c50771b2).**
+- **`adaptive_apex/governance/accepted_reds.py`:**
+  - `CLASS_ENTRIES` lists the seven gates (e+) admits: cl742_disk_watch_redo, cl762_delay_sweep, cl767, cl743_final_read, cl917_reused_symbols, cl917_reused_symbols_v2 and cl697_fold_refit.
+    - Each entry names its row, the row's settled state, the addendum that settled it (1280, 1335, 1315, 1329, 1396, 1396, 1249) and its recorded results run.
+    - Its clauses are exactly those that recorded run reads RED.
+  - Six new fail-closed readers, one per print shape (cl917's two gates share one). Each reads a verdict that contradicts its own clauses as UNREADABLE.
+  - **Held OFF:** `class_entries()` returns nothing while `CLASS_RULING_ADDENDUM` is None, so `ACCEPTED`, the release and the close read exactly as before. The live act is one literal, set to the addendum that records R-CL958-1 RULED. Entries then carry ruling R-CL958-1, and the existing resolution test checks it on the committed ledger.
+  - A row outside `CLASS_SETTLED` (OPEN) is never returned.
+- **`adaptive_apex/governance/release_gates.py`:** `PROVISIONAL_BUDGETS_S` holds cl616_robust_szz at 20,912 s and cl894_world_inputs at 18,436 s. That is ceil(3 x solo), from solo GREEN runs of 6,970.6 s and 6,145.3 s (R-CL958-2 section 1.2, derived from data), by addendum 984's rule. Neither is in `GATE_BUDGETS_S` while `R_CL958_2_ADDENDUM` is None. Each would take a budgeted slot of five to six hours, and that is the act the ruling holds.
+- R-CL958-2's other seven gates are routed, not built, as its section 5.1 says: cl490 to CL-588, cl880 to A9's R-CL880-1, meta_plants_fire to CL-1010, f12_station_rejudge to its owner, and f12_station_four_step, f12_station_refined and cl245 left unbudgeted.
+
+**What it does that the check does not require:**
+- it reads each gate's print as it stands, so no gate was changed to be read;
+- it names a clause per policy, invariant or hypothesis, not one per gate, so a new failing policy inside rule 1 (cl743) fails;
+- it pins the recorded run's clauses from the record file in its own form, separately from today's output;
+- it refuses an OPEN row structurally.
+
+**Measured (derived from data).** Each of the seven gates was run once on 2026-12-02 at 347b573d, through `release_gates._default_runner` with the release's argv. All seven were RED (rc 1), in 5.8 to 217.2 s. Those outputs are the fixtures (`tests/fixtures/cl958_gate_outputs/`). Against each recorded results run:
+- **Same clauses:** cl742 (O4 I5), cl743 (rule 1, the same eight policies), cl767 (H1b and H2 on all four seeds), cl917 and cl917_v2 (S5_plant_red).
+- **cl762_delay_sweep MOVED, outside its set:** the record (artifacts/mc_cl762_delay_sweep.json, 5e4da2a3) reads I2 alone, with 0 of 1,500 dials None. Today it reads I1 and I2, with 1,200 of 1,500 None. The cause is 3cb57456 (A5, 2026-11-19, at amos-assistant's GO), which made `delay_sweep.DIAL_RULE` curve_only, so every dial is None by design. The entry keeps {I2}, and once in force the release still FAILS on I1 and names it. That is (e+)'s rule working. The gate still tests a superseded dial rule, and that goes to CL-762's owner (LEFTOVERS).
+- **cl697_fold_refit MOVED, inside its set:** the record (8e499361) reads G1 and G2 out of band, with null reached_judge 1,673. Today it reads G2 alone, with 1,225, so the accepted subset holds. The move is not a9014685 (this session's F184): the gate run on a `git archive` of a9014685^ gives byte-identical figures (G1 True, G2 False, 1,225). It came from a commit between 8e499361 and a9014685^ that touched the gate's code: 2a3f3a9c, 1e98583d, 5842831b or 2b75c3e7. It was not bisected. This is (e+)'s one stated weakness, a value moving inside an accepted set, now seen on a real gate. It is reported, not hidden (LEFTOVERS).
+
+**Tests:**
+- `tests/test_cl958_class_accepted_reds.py` (new): 48 collected.
+  - On HEAD 347b573d (a `git archive` copy) it fails at collection (AttributeError: no class mechanism).
+  - After the build, 48 passed.
+- `tests/test_cl958_2_provisional_budgets.py` (new): 3 collected, 3 passed.
+- With `tests/test_cl474_accepted_reds.py` and `tests/test_release_gate_budgets.py`: 90 collected, 90 passed at fe00af58.
+- Focused (`tools/suite_time.py focused --scanners`, 75 test files for the 4 changed paths): 1155 collected, 1155 passed. Live lane: 4 collected, 4 passed.
+- fix_blast fe00af58 -> tree (`artifacts/fix_blast/cl958_2026-12-02.json`): 111 moved, 0 appeared, 1 vanished.
+  - 110 are `ARCH.append_only.*` SKIPPED -> GREEN: the before run takes each store's first-sight snapshot (`health/checkers/architecture.py`, *"first sight in this format — snapshot taken"*), so the after run reads GREEN against it.
+  - `WATCH.heartbeat` GREEN -> RED is staleness over the two runs' four hours.
+  - Neither check reaches `accepted_reds` or `release_gates` (imported only by `handoff_check`, `release_gates` and `health/gate_budgets`). Nothing moved because of this build.
+
+RULINGS: none yet. PROVISIONAL R-CL958-1 ((e+), one class ruling) and PROVISIONAL R-CL958-2 (984 budgets for cl616_robust_szz and cl894_world_inputs, the rest routed), both built under Hussain's standing rule of 2026-12-01 (ledger 0766b79b) and both held OFF: `accepted_reds.CLASS_RULING_ADDENDUM` and `release_gates.R_CL958_2_ADDENDUM` are None. The provisionals and their break-tests (R-CL958-1 section 5, R-CL958-2 section 5) go to amos-assistant.
+
+LEFTOVERS:
+- putting the seven class entries in force — `RULING CL-958`
+- putting the two 984 budgets in force — `RULING CL-958`
+- mc_cl762_delay_sweep I1 RED by design since 3cb57456 (it tests a superseded dial rule) — `ROUTED — reported to amos-assistant for CL-762's owner (A5)`
+- mc_cl697_fold_refit G1 back in band since its record (reached_judge 1673 to 1225), from one of 2a3f3a9c 1e98583d 5842831b 2b75c3e7, not bisected — `ROUTED — reported to amos-assistant for CL-697's owner (A3)`
+- a value moving inside an accepted clause set is invisible to (e+) — `LIMIT — measured weak in R-CL958-1 section 5 and now seen once on cl697, stated in the ask`
+
+FILES:
+- `adaptive_apex/governance/accepted_reds.py`;
+- `adaptive_apex/governance/release_gates.py`;
+- `tests/test_cl958_class_accepted_reds.py` (new);
+- `tests/test_cl958_2_provisional_budgets.py` (new);
+- `tests/fixtures/cl958_gate_outputs/` (seven files, new);
+- all at c50771b2. `MILESTONE_LEDGER.md` (this addendum).
