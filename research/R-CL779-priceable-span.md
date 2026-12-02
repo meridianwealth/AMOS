@@ -286,3 +286,41 @@ the material outcome is a WRONG count read as right; exactness is therefore the 
 
 **What this cannot show**, stated now: that a reader acts better with the block (no reader study), and the
 era risk (routed, step 3 item 4).
+
+## 5. Step 4 — results (pre-registration 44b542e3, gate 70d6331a, every run counted): ADOPT
+
+One scored run, 2026-12-02 12:17Z, `py -3.14 scripts/mc_cl779_priced_span.py --json`, the gate exactly as
+committed at 70d6331a; no run before it (the gate was only byte-compiled before its commit). Output kept
+whole in `research/R-CL779-gate-run-20261202.json`.
+
+| Seed | GREEN mismatches (of 2,000) | P1 calendar share | P2 strict after | P3 hindsight | P4 absent as priced | P5 alias |
+|---|---|---|---|---|---|---|
+| 779 (fixed) | 0 | 99.95% | 100% | 99.90% | 100% | 100% |
+| 20261202 (fixed2) | 0 | 100% | 100% | 99.85% | 100% | 100% |
+| 2026120212 (fresh) | 0 | 99.95% | 100% | 99.80% | 100% | 99.90% |
+
+Structural check (the rule takes no cost input and returns no cost field): passed.
+
+**Against the pre-registered rule (section 4):** every GREEN world matched brute force exactly on all three
+seeds (tolerance 0: met); each plant was caught on at least 99% of its worlds on every seed (lowest 99.80%,
+P3 on the fresh seed: met); structural: met. **Verdict: ADOPT** the rule for the build.
+
+**What the misses are**, read and not hidden: P3's 0.1-0.2% are worlds whose series has no bar between the
+hindsight schedule's date and the known schedule's, so the wrong and the right recorder count the same bars;
+P1's 0.05% are worlds where the rounded calendar share happens to equal the bar count. Neither is a world in
+which the RULE is wrong (GREEN 0 of 6,000).
+
+**What this does not show** (as pre-registered): that a reader acts better with the block, and the era
+risk (step 3 item 4).
+
+**The build that follows** (PROVISIONAL R-CL779-1): `adaptive_apex/research/cell_cost.py` `priced_span`
+and `cost_record(span=...)`, called in `scripts/loop_background.py` `run_cell_pipeline` over the same
+`series` the judge's `data.consumed` digest covers; plant and twin in `tests/test_cl779_priced_span.py`
+(5 RED on HEAD 70d6331a's code, 5 GREEN with the build).
+
+**Simulation leg:** scripts/mc_cl779_priced_span.py
+
+**Agreement:** the three legs agree: the stores show no judged series priced beyond 2.83% of its span and no
+honest era cost from our bars; the full-text sources put the deciding cost on the account's own forward
+figure; the gate shows the span rule exact and every planted mis-count caught. They disagree only on the
+era risk, which the sources raise and neither the stores nor the gate can answer; it is routed, not built.

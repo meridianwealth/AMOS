@@ -1,0 +1,59 @@
+{
+ "R24": {
+  "row": "CL-779",
+  "prereg": "research/R-CL779-priceable-span.md section 4",
+  "seeds": {
+   "fixed": 779,
+   "fixed2": 20261202,
+   "fresh": "YYYYMMDDHH of the run, printed"
+  },
+  "worlds_per_seed": 2000,
+  "green_tolerance": 0,
+  "plant_catch_min": 0.99,
+  "plants": [
+   "P1_calendar_share",
+   "P2_strict_after",
+   "P3_hindsight_recorded_at",
+   "P4_absent_read_as_priced",
+   "P5_alias_not_followed"
+  ]
+ },
+ "fresh_seed": 2026120212,
+ "results": [
+  {
+   "seed": 779,
+   "green_mismatch": 0,
+   "caught": {
+    "P1_calendar_share": 0.9995,
+    "P2_strict_after": 1.0,
+    "P3_hindsight_recorded_at": 0.999,
+    "P4_absent_read_as_priced": 1.0,
+    "P5_alias_not_followed": 1.0
+   }
+  },
+  {
+   "seed": 20261202,
+   "green_mismatch": 0,
+   "caught": {
+    "P1_calendar_share": 1.0,
+    "P2_strict_after": 1.0,
+    "P3_hindsight_recorded_at": 0.9985,
+    "P4_absent_read_as_priced": 1.0,
+    "P5_alias_not_followed": 1.0
+   }
+  },
+  {
+   "seed": 2026120212,
+   "green_mismatch": 0,
+   "caught": {
+    "P1_calendar_share": 0.9995,
+    "P2_strict_after": 1.0,
+    "P3_hindsight_recorded_at": 0.998,
+    "P4_absent_read_as_priced": 1.0,
+    "P5_alias_not_followed": 0.999
+   }
+  }
+ ],
+ "structural": true,
+ "verdict": "ADOPT"
+}
