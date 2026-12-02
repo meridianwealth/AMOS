@@ -115854,3 +115854,22 @@ LEFTOVERS:
 - A base line both sides MOVED to different points is still left as git merged it. — `LIMIT — moved base line`
 
 FILES. Build 163df207: `adaptive_apex/governance/commit_guard.py` (`_both_landed`, `_sync_once`), `tests/test_cl1027_merge_forward_duplicate.py` (new, 6 tests), `research/R-CL1027-merge-forward-duplicate.md` (new). This addendum.
+
+## Addendum 1511 — F25 close-out corrections: a refused act explained (R-LAW-4), the fold note's CL-106 line withdrawn, and I51 HC-ARCH-DRIFT handed for its Order regeneration (2026-12-02, session A1, worktree wt-A1)
+
+REFUSAL EXPLAINED: 17c35b80f70f-0
+
+**The refusal.** At 17:24:43Z, R-LAW-2's `write_before_read` rule refused one of my heredocs. It opened the vault register for writing in the same expression that read it, while I mirrored a Status cell into the working copy. The hook stopped the command before it ran, so nothing was written or truncated. I redid it at once with the bytes read into a variable first. The drill step skipped was my own standing rule, "read into a variable first", which I knew and did not apply.
+
+**The fold note.** F25's note at b6b01f95 disposed CL-106 as DONE. `fold_note.check` then refused the whole note: *"CL-106 is already folded as 'HC-ARCH-DRIFT'; the note says 'DONE'"* (`id_registry.CL_DISPOSITION` has carried "106": "HC-ARCH-DRIFT" since addendum 594). The note is corrected to CL-918 and CL-1032 only, with the revert of b6b01f95's line declared.
+
+**I51 (HC-ARCH-DRIFT).** `tools/handoff_check.py` R reads it OPEN, with its last open carrier CL-106 folded by this hand (CL-961). Every carrier of I51 is now built:
+- CL-92's constant part, `HC.arch.ruled_figures` (1de7adb9, addendum 1380);
+- the behaviour part, split to CL-920, `ruled_behaviour.py` (1f8a5816, addendum 1399);
+- CL-106 (8ccc9431, addendum 1508).
+
+Its Status cell is written as CLOSED with that evidence. But `tools/register_order.py` `plan_write` measures that closing it moves **23 Order cells** (G04, G10, G24, I51, I52, L06, L13, L19, L23, L24, L29, L41, X01, X08-X12, X14, X17, Y03, Y07, Z02). An Order regeneration that moves the dispatch order is amos-assistant's to run, so the cell and the regeneration go to it in one landing.
+
+RULINGS: none.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); `adaptive_apex/governance/fold_notes/F25-GOV-CITED-RULINGS.json` (CL-106 line withdrawn).
