@@ -181,6 +181,29 @@ def tick_of(run_on: str) -> int:
     return _day(run_on).toordinal()
 
 
+def applied_in_time(raised: Mapping, decision: Optional[Mapping]) -> bool:
+    """Was the proposal applied by hand on or before its horizon? The one test
+    that decides whether a universe proposal's `if_applied` claim can be
+    scored at all: otherwise it resolves UNRESOLVABLE. `resolve_due` and Rule
+    A's reader (`milestone_score.rule_a_class`, through `claim_can_count`)
+    both call it, so the resolver and the reader cannot drift (F53 / CL-825,
+    R-CL825-2, session A12, 2026-12-02)."""
+    return bool(decision and decision.get("disposition") == APPLIED_BY_HAND
+                and tick_of(decision["on"]) <= int(raised["horizon_tick"]))
+
+
+def claim_can_count(raised: Mapping, rows: Sequence[Mapping]) -> bool:
+    """Can this due proposal's claim count under Rule A, whatever its outcome?
+    Read from the record as `ShadowProposals.decisions` reads it: the LATEST
+    `decided` row for the proposal stands. Fixed by the horizon, since a
+    decision dated after it cannot make the claim countable."""
+    dec = None
+    for r in rows:
+        if r.get("kind") == "decided" and r.get("proposal_id") == raised.get("proposal_id"):
+            dec = r
+    return applied_in_time(raised, dec)
+
+
 def proposal_id(run_on: str, parameter: str) -> str:
     return f"AP-{str(run_on)[:10]}-{_SLUG.sub('-', parameter.lower()).strip('-')}"
 
@@ -506,8 +529,7 @@ class ShadowProposalSeam:
                 "class": cls, "why": why}}
             dec = decisions.get(pid)
             ia = r["forecasts"]["if_applied"]
-            if dec and dec.get("disposition") == APPLIED_BY_HAND \
-                    and tick_of(dec["on"]) <= int(r["horizon_tick"]):
+            if applied_in_time(r, dec):
                 passes = (funnel or {}).get("passes_in_window")
                 if passes is None:
                     scores["if_applied"] = {"class": INCONCLUSIVE,

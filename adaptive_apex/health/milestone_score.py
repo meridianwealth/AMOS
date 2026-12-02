@@ -761,10 +761,22 @@ def _class_ticks(cls_index: int):
     return tick_of
 
 
+def class_countable() -> tuple:
+    """Each D7 Stage-1 class's rule for "can this due proposal's claim count,
+    whatever its outcome?", in `D7_STAGE1_CLASSES` order (F53 / CL-825).
+    Regime: None, as both heads are scored whatever a human does. Universe:
+    `shadow_proposals.claim_can_count`, the resolver's own applied-in-time
+    test."""
+    from adaptive_apex.research.shadow_proposals import claim_can_count
+    return (None, claim_can_count)
+
+
 def rule_a_class(rows: Sequence[Mapping], run_on: str, *,
                  claim: Callable[[Mapping, Mapping], Tuple[Optional[str], str]],
                  tick_of: Callable[[str], int],
-                 alpha: Optional[float] = None) -> dict:
+                 alpha: Optional[float] = None,
+                 countable: Optional[Callable[[Mapping, Sequence[Mapping]], bool]] = None
+                 ) -> dict:
     """Rule A on ONE D7 class's record, as of `run_on`. Pure.
 
     Returns {"state", "reason", "as_of", "detail"} — state MET / NOT_MET /
@@ -791,7 +803,26 @@ def rule_a_class(rows: Sequence[Mapping], run_on: str, *,
     raised row without `horizon_bars` is never bounded (fail closed: it
     waits, as before). Stated limit, carried with the ruling: under a steady
     flow at a 10% stop rate this reads UNMEASURED in about 78% of fair worlds
-    (research/R-CL733-1-defer-four-step.md, results 7d45fd94)."""
+    (research/R-CL733-1-defer-four-step.md, results 7d45fd94).
+
+    *Dated addition, 2026-12-02 (F53 / CL-825, built PROVISIONAL on
+    R-CL825-2, RULED by Hussain, "yes", ledger addendum 1540; session A12):*
+    any open due proposal used to hold the class at AWAITING_HORIZON, about
+    78% of fair worlds under a steady flow and 3 of 16 nights on the stores.
+    Now, after NOT_MET on the observed alone: a due proposal whose claim
+    cannot count whatever its outcome (`countable`, the class's own rule,
+    False) is not waited on and is NAMED; BELOW_FLOOR is read before the
+    wait (the floor counts observed occasions only); MET only if Rule A still
+    holds with EVERY remaining due open proposal, in-wait and stopped, counted
+    a LOSS in its own sweep date's occasion (S4 extended); otherwise
+    UNMEASURED, AWAITING_HORIZON while an in-wait one could tip it, else
+    STOPPED_SERIES. `countable` None excludes nothing. Gate:
+    scripts/mc_cl825_rule_a_open_proposals.py (re-registration bc67dec3,
+    results 8ba53c0d: no MET contradicted by the complete record at its
+    date). Stated limit, carried with the build: in worse worlds about three
+    in five of ANY early MET, before this change too, is overturned once the
+    whole record is in; this reader adds 1.1 to 2.4 points to that, per MET
+    (research/R-F53-CL825-CL828-rule-a-reader-and-gate.md section 8, X2)."""
     if alpha is None:
         from adaptive_apex.research.hansen_spa import KC4_SIGNIFICANCE_LEVEL
         alpha = KC4_SIGNIFICANCE_LEVEL
@@ -835,41 +866,59 @@ def rule_a_class(rows: Sequence[Mapping], run_on: str, *,
         return {"state": NOT_MET, "reason": "FAILED", "as_of": as_of,
                 "detail": f"{tally}; worse than the current value, sign test "
                           f"p {p:.4f} < {alpha}"}
+    # CL-825 (R-CL825-2, RULED; built PROVISIONAL): a due proposal whose claim
+    # cannot count whatever its outcome is not waited on, and is named.
+    excluded: List[str] = []
+    if countable is not None:
+        excluded = [pid for pid in due_open if not countable(raised[pid], rows)]
+        due_open = [pid for pid in due_open if pid not in excluded]
+    not_waited = (f"; {len(excluded)} due whose claim cannot count whatever its "
+                  f"outcome (not applied by hand by its horizon), so not waited "
+                  f"on: {', '.join(excluded[:4])}" if excluded else "")
     # S4 (R-CL733-1): a due proposal unresolved H past its horizon is stopped.
     stopped = [pid for pid in due_open
                if int(raised[pid].get("horizon_bars") or 0) > 0
                and now >= int(raised[pid]["horizon_tick"]) + int(raised[pid]["horizon_bars"])]
     waiting = [pid for pid in due_open if pid not in stopped]
-    if waiting:
-        return {"state": UNMEASURED, "reason": "AWAITING_HORIZON", "as_of": as_of,
-                "detail": f"{tally}; {len(waiting)} past the horizon and not "
-                          f"resolved: {', '.join(waiting[:4])}"}
+    # CL-825: the floor is read before the wait. It counts observed occasions
+    # only, so no outcome of an open proposal can lift a class past it.
     if len(signs) < RULE_A_MIN_OCCASIONS:
         return {"state": UNMEASURED, "reason": "BELOW_FLOOR", "as_of": as_of,
                 "detail": f"{tally}; {len(signs)} of {RULE_A_MIN_OCCASIONS} occasions"
-                          + (f" (not counting {len(stopped)} stopped: "
-                             f"{', '.join(stopped[:4])})" if stopped else "")}
-    if not stopped:
+                          + (f" (not counting {len(due_open)} due and open: "
+                             f"{', '.join(due_open[:4])}"
+                             + (f", of which {len(stopped)} stopped" if stopped else "")
+                             + ")" if due_open else "") + not_waited}
+    if not due_open:
         return {"state": MET, "reason": "MET", "as_of": as_of,
-                "detail": f"{tally}; not significantly worse (sign test p {p:.4f})"}
+                "detail": f"{tally}; not significantly worse (sign test p {p:.4f})"
+                          + not_waited}
+    # S4 extended by CL-825: MET only if Rule A still holds with EVERY due open
+    # proposal, in-wait and stopped, counted a LOSS in its own sweep date's
+    # occasion; otherwise withheld, naming what could tip it.
     worst: Dict[str, List[float]] = {k: list(v) for k, v in occasions.items()}
-    for pid in stopped:
+    for pid in due_open:
         worst.setdefault(str(raised[pid].get("run_on", ""))[:10], []).append(-1.0)
     w_signs = [sum(v) / len(v) for v in worst.values()]
     w_wins = sum(1 for s in w_signs if s > 0)
     w_losses = sum(1 for s in w_signs if s < 0)
     w_p = sign_test_p(w_losses, w_wins)
-    named = (f"{len(stopped)} stopped (unresolved {', '.join(stopped[:4])} at least "
-             f"their window length past the horizon); worst case {w_wins} won, "
-             f"{w_losses} lost, sign test p {w_p:.4f}")
+    named = ((f"{len(waiting)} past the horizon and not resolved: "
+              f"{', '.join(waiting[:4])}" if waiting else "")
+             + ("; " if waiting and stopped else "")
+             + (f"{len(stopped)} stopped (unresolved {', '.join(stopped[:4])} at "
+                f"least their window length past the horizon)" if stopped else "")
+             + f"; worst case {w_wins} won, {w_losses} lost, sign test p {w_p:.4f} "
+               f"(each open one counted a LOSS)")
     if w_p < alpha:
-        return {"state": UNMEASURED, "reason": "STOPPED_SERIES", "as_of": as_of,
-                "detail": f"{tally}; {named} < {alpha}: the stopped proposals "
-                          f"could tip Rule A, so MET is withheld"}
+        return {"state": UNMEASURED,
+                "reason": "AWAITING_HORIZON" if waiting else "STOPPED_SERIES",
+                "as_of": as_of,
+                "detail": f"{tally}; {named} < {alpha}: the open proposals could "
+                          f"tip Rule A, so MET is withheld" + not_waited}
     return {"state": MET, "reason": "MET", "as_of": as_of,
             "detail": f"{tally}; not significantly worse (sign test p {p:.4f}); "
-                      f"{named}, still not significantly worse"}
-
+                      f"{named}, still not significantly worse" + not_waited}
 
 def read_adaptation_record(root: str, run_on: str, measure: str) -> Reading:
     """~~R-F53-3 (provisional): at least one SCORED proposal in each of D7
@@ -893,6 +942,7 @@ def read_adaptation_record(root: str, run_on: str, measure: str) -> Reading:
             "significantly worse than the current value (one-sided sign test "
             f"at {KC4_SIGNIFICANCE_LEVEL})")
     claims = (regime_claim, universe_claim)
+    countables = class_countable()
     parts: List[str] = []
     states: List[Tuple[str, str]] = []
     dates: List[str] = []
@@ -905,7 +955,8 @@ def read_adaptation_record(root: str, run_on: str, measure: str) -> Reading:
             continue
         sources.append(rel)
         got = rule_a_class(_jsonl(os.path.join(root, rel)), run_on,
-                           claim=claims[i], tick_of=_class_ticks(i))
+                           claim=claims[i], tick_of=_class_ticks(i),
+                           countable=countables[i])
         if got["as_of"] and _age_days(got["as_of"], run_on) > SHELF_LIFE_DAYS:
             got = {"state": UNMEASURED, "reason": "STALE", "as_of": got["as_of"],
                    "detail": f"newest row {got['as_of']} is past the "

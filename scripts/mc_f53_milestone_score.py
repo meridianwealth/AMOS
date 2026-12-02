@@ -210,12 +210,31 @@ def m7_rows(state: str, cls: int, rng: random.Random) -> list:
     construction (oracle): absent NO_RECORD; considered NO_OCCASION; raised
     (one due, unresolved, inside its bound) AWAITING_HORIZON; below (1-4
     occasions) BELOW_FLOOR; scored (5-8 occasions, at most one lost: sign test
-    p >= 0.11) MET; failed (5-8 occasions, all lost: p <= 0.031) NOT_MET."""
+    p >= 0.11) MET; failed (5-8 occasions, all lost: p <= 0.031) NOT_MET.
+
+    *Dated note, 2026-12-02 (F53 / CL-825, R-CL825-2 RULED by Hussain, "yes",
+    ledger addendum 1540, built PROVISIONAL; session A12):* ~~raised = one due
+    proposal, unresolved, with no observed occasion~~. Rule A's reader now
+    waits on an open proposal only where, counted a LOSS, it could tip Rule A,
+    and reads the floor first, so that world would read BELOW_FLOOR and the
+    AWAITING_HORIZON path would go unplanted. "raised" is now six observed
+    occasions, one won and five lost (p 0.109, not significantly worse), and
+    two due proposals still inside their wait, each applied by hand on its
+    sweep date (so a universe claim can count), which counted LOSSES make it
+    p 0.035: truth by construction AWAITING_HORIZON, under the old reader and
+    the new alike."""
     rows = []
     if state != "absent":
         rows.append({"kind": "considered", "run_on": _d(RUN_ON, -40), "raised": []})
     if state == "raised":
-        rows += _m7_pair(cls, f"P{cls}-open", _d(RUN_ON, -10), None, None)
+        for i in range(6):
+            rows += _m7_pair(cls, f"P{cls}-{i}", _d(RUN_ON, -50 + 5 * i), _d(RUN_ON, -45 + 5 * i),
+                             "win" if i == 0 else "loss")
+        for j, pid in enumerate((f"P{cls}-open", f"P{cls}-open2")):
+            rows += _m7_pair(cls, pid, _d(RUN_ON, -10 + j), None, None)
+            if cls == 1:
+                rows.append({"kind": "decided", "proposal_id": pid, "run_on": _d(RUN_ON, -10 + j),
+                             "on": _d(RUN_ON, -10 + j), "disposition": "applied_by_hand"})
     elif state in ("below", "scored", "failed"):
         n = rng.randint(1, 4) if state == "below" else rng.randint(5, 8)
         lost = n if state == "failed" else (rng.randint(0, 1) if state == "scored" else rng.randint(0, n))
@@ -227,8 +246,9 @@ def m7_rows(state: str, cls: int, rng: random.Random) -> list:
     for i in range(6):
         rows += _m7_pair(cls, f"D{cls}-{i}", _d(RUN_ON, 1 + i), _d(RUN_ON, 1 + i), "loss")
     if state == "raised":
-        rows.append({"kind": "resolved", "proposal_id": f"P{cls}-open", "run_on": _d(RUN_ON, 2),
-                     "scores": _m7_pair(cls, "x", RUN_ON, RUN_ON, "win")[1]["scores"]})
+        for pid in (f"P{cls}-open", f"P{cls}-open2"):
+            rows.append({"kind": "resolved", "proposal_id": pid, "run_on": _d(RUN_ON, 2),
+                         "scores": _m7_pair(cls, "x", RUN_ON, RUN_ON, "win")[1]["scores"]})
     return rows
 
 

@@ -135,8 +135,14 @@ def test_one_sweep_date_is_one_occasion(tmp_path):
 
 
 def test_a_proposal_past_its_horizon_must_be_resolved(tmp_path):
+    """*Dated note, 2026-12-02 (F53 / CL-825, R-CL825-2 RULED by Hussain, "yes", ledger addendum
+    1540; session A12):* a due unresolved proposal now holds the class only where, counted a LOSS,
+    it could tip Rule A. The observed record is changed from five wins to one tie and four losses
+    (not significantly worse alone, p 0.0625), so the one due proposal could tip it (p 0.03125):
+    the clause this pins, "every proposal past its horizon resolved", still holds it."""
     root = _estate(tmp_path)
-    good = [r for i, d in enumerate(DAYS[:5]) for r in _regime(d, i, 0.10, 0.28)]
+    good = (_regime(DAYS[0], 0, 0.20, 0.20)
+            + [r for i, d in enumerate(DAYS[1:5], 1) for r in _regime(d, i, 0.28, 0.10)])
     due = _regime(DAYS[5], 9, 0, 0, resolved=False, horizon_tick=RP.tick_of(DAYS[6]))
     _both(root, good + due, _good_universe())
     r = _read(root)

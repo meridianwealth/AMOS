@@ -89,9 +89,17 @@ def test_plant_stopped_proposals_that_could_tip_the_verdict_read_stopped_series(
 
 def test_twin_a_proposal_inside_its_wait_still_reads_awaiting_horizon():
     """Green on HEAD and after: past its horizon but not yet H past it, the window may still fill
-    (a late sweep, a refresh outage). S4 changes nothing here."""
+    (a late sweep, a refresh outage). S4 changes nothing here.
+
+    *Dated note, 2026-12-02 (F53 / CL-825, R-CL825-2 RULED by Hussain, "yes", ledger addendum
+    1540; session A12):* an in-wait proposal now blocks MET only where, counted a LOSS, it could
+    tip Rule A. The world is changed to one where it could, so this still pins what it was for:
+    an in-wait proposal reads AWAITING_HORIZON, never STOPPED_SERIES."""
     d = _day(200)                         # 2026-12-18; horizon 2026-12-25; stopped from 2027-02-26
-    rows = _wins(5) + _open("W1", d, horizon_tick=tick("2026-12-25"))
+    rows = (_observed(0, M.WIN) + [r for i in range(1, 5) for r in _observed(i, M.LOSS)]
+            + _open("W1", d, horizon_tick=tick("2026-12-25"))
+            + _open("W2", _day(201), horizon_tick=tick("2026-12-25"))
+            + _open("W3", _day(202), horizon_tick=tick("2026-12-25")))
     r = _read(rows)
     assert (r["state"], r["reason"]) == (M.UNMEASURED, "AWAITING_HORIZON"), r["detail"]
     assert "W1" in r["detail"]
@@ -113,9 +121,17 @@ def test_a_stopped_proposal_does_not_count_towards_the_floor():
 
 def test_a_proposal_with_no_window_length_is_never_bounded():
     """Fail closed: without `horizon_bars` the bound cannot be computed, so the proposal waits
-    (AWAITING_HORIZON), as it did before S4."""
+    (AWAITING_HORIZON), as it did before S4.
+
+    *Dated note, 2026-12-02 (F53 / CL-825, R-CL825-2 RULED by Hussain, "yes", ledger addendum
+    1540; session A12):* an in-wait proposal now blocks MET only where, counted a LOSS, it could
+    tip Rule A. The world is changed to one where it could, so this still pins what it was for:
+    an in-wait proposal reads AWAITING_HORIZON, never STOPPED_SERIES."""
     d = _day(20)
-    rows = _wins(5) + _open("N1", d, horizon_tick=tick(d) + H, horizon_bars=None)
+    rows = (_observed(0, M.WIN) + [r for i in range(1, 5) for r in _observed(i, M.LOSS)]
+            + _open("N1", d, horizon_tick=tick(d) + H, horizon_bars=None)
+            + _open("N2", _day(21), horizon_tick=tick(d) + H, horizon_bars=None)
+            + _open("N3", _day(22), horizon_tick=tick(d) + H, horizon_bars=None))
     r = _read(rows)
     assert (r["state"], r["reason"]) == (M.UNMEASURED, "AWAITING_HORIZON"), r["detail"]
 

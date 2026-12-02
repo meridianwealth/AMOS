@@ -224,7 +224,9 @@ def run(seed: int, worlds: int, drop_open: bool, shipped: bool) -> dict:
             o0 = rule_a_o0(rows, on, claim=claim, tick_of=tick)
             r = rule_a_r(rows, on, claim=claim, tick_of=tick, countable=cnt, drop_open=drop_open)
             if shipped:
-                sh = M.rule_a_class(rows, on, claim=claim, tick_of=tick)
+                # the shipped path: the class's own `countable`, as read_adaptation_record passes it
+                sh = M.rule_a_class(rows, on, claim=claim, tick_of=tick,
+                                    countable=M.class_countable()[c["cls"]])
                 shipped_mismatch += (sh["state"], sh["reason"]) != (r["state"], r["reason"])
             n["o0_met"] += o0["state"] == M.MET
             n["r_met"] += r["state"] == M.MET
