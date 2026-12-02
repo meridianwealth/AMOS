@@ -276,7 +276,7 @@ RECORDED, not judged:
 - Power at the estate's measured level ratios: k 0.75 at 2.0-4.5% (L 500) and 8.5-11% (L 750); k 1.25 at 2.5-5% and 5.5-6.5%; k 1.5 at L 500 at 13.5-16.5%.
 - Fresh seed 39952: twin 0.0%, power 28.5 / 67.5 / 90.5%.
 
-**Reading by the decision rule: O5 is adopted as registered, PROVISIONAL as R-CL516-1.** Section 11's build carries these numbers into `scripts/mc_f59_regime_proposals.py`:
+**Reading by the decision rule: O5 is adopted as registered, PROVISIONAL as R-CL516-1.** Section 11's build carries these numbers into F59's gate, the build target named in section 0:
 - the size top 0.10, with the floor recorded;
 - power at a level x3.0 over the last 750 bars at least 0.75, monotone across k 1.5 / 2.0 / 3.0;
 - raw at least 0.25;
