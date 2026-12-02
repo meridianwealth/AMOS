@@ -114881,3 +114881,18 @@ RULINGS: CL-52 RATIFIED (addendum 1096, Hussain *"yes"*, covering addendum 616's
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, tests or vault files.
 
 *Dated note, 2026-12-02 (session A1), under addendum 1490 — CL-52 RATIFIED by Hussain (addendum 1096).* Hussain, verbatim *"yes"*, in addendum 1096, which ratified as built every self-resolved provisional through addendum 1095. CL-52's three, self-resolved in addendum 616, are among them. This note exists because the RULINGS line above does not say "ratified by Hussain", so `tools/record_ruling.py` read no ruled segment in it (*"segments: none"*). Nothing else above changes.
+
+## Addendum 1491 — F251-COPY-ARTIFACTS-UNCOPIED CLOSE (CL-931, CL-950): nothing built; the two rows A12 built on 2026-11-20 re-verified at HEAD 347b573d and handed to the close (session A10, worktree wt-A10, 2026-12-02)
+
+Session A10, worktree wt-A10. Cluster F251-COPY-ARTIFACTS-UNCOPIED, dispatched to A10 from batch B-2026-12-01 (Hussain, 2026-12-01: "12 ready clusters are approved and tell me which sessions need a clear from me"). Rows CL-931, CL-950.
+
+**What the hand found.** Both rows were already built by A12 on 2026-11-20 at aa0f2359 (addendum 1414), and each vault Status cell reads FIXED with that build and addendum. aa0f2359 is an ancestor of HEAD (`git merge-base --is-ancestor`, run 2026-12-02). The fold is recorded: `adaptive_apex/governance/fold_notes/F251-COPY-ARTIFACTS-UNCOPIED.json` names 931 and 950 DONE (addendum 1414), and `tools/handoff_check.py` reads R (every row folded) and B (board DONE) ok. A12's close F251-20261120T163931Z-343 was CANCELED on 2026-11-30 by amos-assistant as stale ("rows reopened after submit; cancel approved by Hussain 2026-11-30", the close queue's cancel row); both rows read FIXED in the register today, so nothing reopened remains, and no submit followed. So nothing is built here; this addendum, the hand-off report and the close are the whole act.
+
+**Re-verified at HEAD, not taken on the record's word.** `adaptive_apex/governance/git_env.py` is unchanged since aa0f2359 (`git log aa0f2359..HEAD` names no commit on it); `adaptive_apex/health/benchmark.py` moved by peers' lines since. The row's own tests with the copy's two neighbours, `tests/test_cl931_copy_scope.py`, `tests/test_git_env.py` and `tests/test_health_nightly_smoke.py`: 21 collected, 21 passed at 347b573d (1,018.77 s). The close's own selection (check T, 1,144 test files, because `git_env` and `benchmark` sit under most of the suite) is left to the close, which runs it.
+
+RULINGS: none yet. None asked: both rows' needs-ruling cells read no, and nothing is built.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: `HC.arch.artifact_records` has no planter in `adaptive_apex/health/benchmark.py`'s PLANTERS — `LIMIT — the question can now be benchmarked in a copy, and a planter is a separate build (carried from addendum 1414)`
+LEFTOVERS: a worktree-sourced copy's history questions now read the worktree's branch, not the main checkout's — `LIMIT — which verdicts move was not measured run by run (carried from addendum 1414)`
