@@ -1,0 +1,190 @@
+{
+ "O0_reading": {
+  "15m": {
+   "as_of": "2026-12-02",
+   "cells_measured": 1428,
+   "cells_unmeasured": 2931,
+   "dispersion": 0.00015996411210430697,
+   "dispersion_basis": "variance 0.00020391 less mean noise 4.39458e-05 across 530 15m trials",
+   "dispersion_trials": 530,
+   "hold_screens": 714,
+   "interval": "15m",
+   "pool_effective_trials": 17732,
+   "scope": "programme",
+   "screens_beyond_sweep": 7795,
+   "state": "MEASURED",
+   "sweep_cells": 4359,
+   "sweep_clusters": 9223
+  },
+  "1d": {
+   "as_of": "2026-12-02",
+   "cells_measured": 1428,
+   "cells_unmeasured": 2931,
+   "dispersion": 0.0,
+   "dispersion_basis": "variance 0.000248051 less mean noise 0.000251442 across 14501 1d trials",
+   "dispersion_trials": 14501,
+   "hold_screens": 714,
+   "interval": "1d",
+   "pool_effective_trials": 17732,
+   "scope": "programme",
+   "screens_beyond_sweep": 7795,
+   "state": "MEASURED",
+   "sweep_cells": 4359,
+   "sweep_clusters": 9223
+  },
+  "1h": {
+   "as_of": "2026-12-02",
+   "cells_measured": 1428,
+   "cells_unmeasured": 2931,
+   "dispersion": 0.00011134679570886184,
+   "dispersion_basis": "variance 0.00020441 less mean noise 9.30632e-05 across 1303 1h trials",
+   "dispersion_trials": 1303,
+   "hold_screens": 714,
+   "interval": "1h",
+   "pool_effective_trials": 17732,
+   "scope": "programme",
+   "screens_beyond_sweep": 7795,
+   "state": "MEASURED",
+   "sweep_cells": 4359,
+   "sweep_clusters": 9223
+  },
+  "4h": {
+   "as_of": "2026-12-02",
+   "cells_measured": 1428,
+   "cells_unmeasured": 2931,
+   "dispersion": 0.0,
+   "dispersion_basis": "variance 0.000295145 less mean noise 0.000306926 across 2540 4h trials",
+   "dispersion_trials": 2540,
+   "hold_screens": 714,
+   "interval": "4h",
+   "pool_effective_trials": 17732,
+   "scope": "programme",
+   "screens_beyond_sweep": 7795,
+   "state": "MEASURED",
+   "sweep_cells": 4359,
+   "sweep_clusters": 9223
+  }
+ },
+ "as_of": "2026-12-02",
+ "judged_cells_not_in_pool_sample": [
+  [
+   "buy_and_hold",
+   "LRCX.US",
+   "1d"
+  ],
+  [
+   "buy_and_hold",
+   "AAPL.US",
+   "1d"
+  ],
+  [
+   "buy_and_hold",
+   "MSFT.US",
+   "1d"
+  ],
+  [
+   "buy_and_hold",
+   "AVGO.US",
+   "1d"
+  ],
+  [
+   "buy_and_hold",
+   "BTC-USD.CC",
+   "1d"
+  ],
+  [
+   "buy_and_hold",
+   "COST.US",
+   "1d"
+  ],
+  [
+   "buy_and_hold",
+   "TJX.US",
+   "1d"
+  ],
+  [
+   "buy_and_hold",
+   "LIN.US",
+   "1d"
+  ]
+ ],
+ "judged_per_day_mean_last30": 40.733333333333334,
+ "judged_rows_last30_days": {
+  "2026-11-02": 20,
+  "2026-11-03": 20,
+  "2026-11-04": 5,
+  "2026-11-05": 9,
+  "2026-11-06": 31,
+  "2026-11-08": 2,
+  "2026-11-09": 10,
+  "2026-11-10": 180,
+  "2026-11-11": 121,
+  "2026-11-12": 105,
+  "2026-11-13": 232,
+  "2026-11-14": 3,
+  "2026-11-15": 1,
+  "2026-11-16": 102,
+  "2026-11-17": 92,
+  "2026-11-18": 94,
+  "2026-11-19": 43,
+  "2026-11-20": 41,
+  "2026-11-21": 4,
+  "2026-11-22": 5,
+  "2026-11-23": 25,
+  "2026-11-24": 20,
+  "2026-11-25": 17,
+  "2026-11-26": 5,
+  "2026-11-27": 12,
+  "2026-11-28": 1,
+  "2026-11-29": 3,
+  "2026-11-30": 7,
+  "2026-12-01": 12
+ },
+ "judged_rows_total": 7086,
+ "judged_rows_whose_cell_is_already_counted": [
+  6869,
+  7086
+ ],
+ "judged_sids_distinct": 7086,
+ "judged_sids_judged_twice_or_more": 0,
+ "n0_1d": 17732,
+ "nested_trials": 0,
+ "note": "bar ratio = sqrt(ln(N+add)/ln N), pool_deflation.expected_bar_change; the judged-row cell is (family, instrument, interval) and the pool cell is (family, instrument, bar size) from instrument_bar_size",
+ "option_effects_1d": {
+  "30": {
+   "C1_add": 1222,
+   "C1_bar_ratio": 1.0034002915070785,
+   "C2_add": 75,
+   "C3_add": 0,
+   "G_add": 0,
+   "O0_add": 0,
+   "looks": 1222
+  },
+  "365": {
+   "C1_add": 14868,
+   "C1_bar_ratio": 1.0306522437200991,
+   "C2_add": 911,
+   "C3_add": 0,
+   "G_add": 0,
+   "O0_add": 0,
+   "looks": 14868
+  }
+ },
+ "pool_trials_folded": 128034,
+ "station_status_on_rows": {
+  "absent": 7086
+ },
+ "trial_types": {
+  "episode": 53663,
+  "estimator config": 18,
+  "held-out batch": 7376,
+  "phase re-ruling": 1,
+  "pilot adjustment": 30664,
+  "sweep variant": 36312
+ },
+ "w_form_in_basis": {},
+ "w_form_on_judged_rows": {
+  "absent": 6864,
+  "flat": 222
+ }
+}

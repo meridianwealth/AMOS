@@ -1,0 +1,72 @@
+{
+ "SPY_US": {
+  "bars": 1499,
+  "corr": 0.9597,
+  "lower_decile_corr": 0.7243,
+  "share_w_below_1": 0.342,
+  "mean_w": 0.905
+ },
+ "AAPL_US": {
+  "bars": 1499,
+  "corr": 0.9742,
+  "lower_decile_corr": 0.7996,
+  "share_w_below_1": 0.39,
+  "mean_w": 0.915
+ },
+ "MSFT_US": {
+  "bars": 1499,
+  "corr": 0.9784,
+  "lower_decile_corr": 0.8505,
+  "share_w_below_1": 0.386,
+  "mean_w": 0.894
+ },
+ "BTC-USD_CC": {
+  "bars": 1499,
+  "corr": 0.9874,
+  "lower_decile_corr": 0.9393,
+  "share_w_below_1": 0.388,
+  "mean_w": 0.926
+ },
+ "ETH-USD_CC": {
+  "bars": 1499,
+  "corr": 0.9825,
+  "lower_decile_corr": 0.9136,
+  "share_w_below_1": 0.508,
+  "mean_w": 0.876
+ },
+ "XOM_US": {
+  "bars": 1499,
+  "corr": 0.993,
+  "lower_decile_corr": 0.9334,
+  "share_w_below_1": 0.266,
+  "mean_w": 0.953
+ },
+ "GLD_US": {
+  "bars": 1499,
+  "corr": 0.9514,
+  "lower_decile_corr": 0.7626,
+  "share_w_below_1": 0.514,
+  "mean_w": 0.853
+ },
+ "EURUSD_FOREX": {
+  "bars": 1499,
+  "corr": 0.9883,
+  "lower_decile_corr": 0.9057,
+  "share_w_below_1": 0.226,
+  "mean_w": 0.954
+ },
+ "000660_KO": {
+  "bars": 1499,
+  "corr": 0.9275,
+  "lower_decile_corr": 0.5307,
+  "share_w_below_1": 0.586,
+  "mean_w": 0.824
+ },
+ "CSCO_US": {
+  "bars": 1499,
+  "corr": 0.9612,
+  "lower_decile_corr": 0.8638,
+  "share_w_below_1": 0.459,
+  "mean_w": 0.859
+ }
+}
