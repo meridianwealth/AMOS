@@ -376,3 +376,38 @@ Where none does, it is charged the judge-day rate. That is the estate's conventi
   **build T PROVISIONAL**, with this note as the `--provisional` note.
 - Any invariant RED: T is not built. The failure is reported with the ask.
 - A plant GREEN: the gate is void, and is repaired before any verdict.
+
+### 5.1 Amendment, after run 1 and before run 2 (2026-12-02)
+
+**Run 1** was the gate alone at b4fa0acf, with records in `research/cl801/r1_*.json`. Fresh seed 3837874470.
+It is **VOID** under the rule above, and it carries one finding.
+
+- **The VOID: plant P3 `judge_day_in_store` went GREEN** (I3 0 bad on both fixed seeds). The plant was built
+  wrong: it stored `rate_on(w, i, HORIZON)`, which for a bar before the version step is that bar's own rate.
+  That is the bar-date rate, not the newest. **Repair:** the plant stores the newest rate known at the horizon,
+  `rate_on(w, HORIZON, HORIZON)`, for every priced bar. This is what "the store charges the newest rate for a
+  priced bar" means.
+- **The finding: I1's sizer clause went RED on all three seeds** (max 1.80, 2.04 and 1.04 bps a step, against
+  0.5). I1's exact clause held: 0 bad in 3,474 and 3,448 judged readings (T and T-F, per fixed seed).
+  - The miss is second order. An additive per-fill netting cannot carry the cross term `g x (ref - stored)`
+    on an exit fill held over a moving bar.
+  - **This is a property of F101's additive seam (`net_of_fixed_fees`), not of T**, and it is recorded as a
+    finding. Under the decision rule, T **as worded with additive netting is not built.**
+- **Unchanged and GREEN in run 1:**
+  - I2: 0 bad. P1 is RED on I2, 263 and 276.
+  - I3 (unplanted): 0 bad.
+  - I5: 46 of 46 equal. P4 is RED on I5, 45 of 46 unequal; the one equal instrument has no flat.
+  - I6: T 0.0 against CURRENT 0.0022 mean absolute error.
+  - P2 is RED on I1: 677 and 644.
+
+**The amended option T′, fixed before run 2.** T′ is T, except that the sizer's reader replays the paper path
+EXACTLY from the stored fills with the judge-time charges. It uses `t1_paper.step_paper`'s multiplicative
+identity (entry x 1/(1+c), exit x (1-c)), the same identity R-F95's W4 used. It does not net an additive
+per-fill series.
+- **I1's sizer clause becomes:** the sizer's replayed per-step returns equal the reference path's to within
+  1e-9, in every judged world.
+- The 0.5 bps bar is not loosened. It is replaced by the exact bar, which is stricter.
+- Every other invariant, plant, seed and the decision rule is unchanged.
+- The additive reader stays in the gate and is reported beside T′, so run 2 restates the finding.
+
+Run 2 uses fixed seeds 801 and 20261202 and a new fresh seed, with each plant run again.

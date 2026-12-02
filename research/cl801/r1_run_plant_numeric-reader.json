@@ -1,0 +1,55 @@
+{
+ "prereg": "b6f24992",
+ "plant": "numeric_reader",
+ "worlds": 2000,
+ "seeds": {
+  "801": {
+   "invariants": {
+    "I1": false,
+    "I2": false,
+    "I3": true,
+    "I4": true,
+    "I6": true
+   },
+   "I1_bad": 687,
+   "I1_n": 3474,
+   "I1_sizer_max_bps": 1.7994092525120546,
+   "I2_bad": 263,
+   "I2_n": 263,
+   "I3_bad": 0,
+   "I4_T_lost_bars": 0,
+   "I4_TB_lost_bars_per_world": 16.985,
+   "M0_worlds_that_raise": 823,
+   "I6_mean_abs_err_T": 0.0007731002978893504,
+   "I6_mean_abs_err_CURRENT": 0.002186821913410203,
+   "I6_n": 1711
+  },
+  "20261202": {
+   "invariants": {
+    "I1": false,
+    "I2": false,
+    "I3": true,
+    "I4": true,
+    "I6": true
+   },
+   "I1_bad": 653,
+   "I1_n": 3448,
+   "I1_sizer_max_bps": 2.03603539997068,
+   "I2_bad": 276,
+   "I2_n": 276,
+   "I3_bad": 0,
+   "I4_T_lost_bars": 0,
+   "I4_TB_lost_bars_per_world": 17.0335,
+   "M0_worlds_that_raise": 799,
+   "I6_mean_abs_err_T": 0.0007807278636497001,
+   "I6_mean_abs_err_CURRENT": 0.002247145157417379,
+   "I6_n": 1693
+  }
+ },
+ "I5": {
+  "instruments": 46,
+  "unequal_or_absent": [],
+  "holds": true
+ },
+ "verdict": "FAIL"
+}
