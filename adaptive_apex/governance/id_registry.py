@@ -3380,6 +3380,13 @@ CL_DISPOSITION: dict = {
     # F266 (session A3, 2026-12-02, ledger addendum 1529; vault 6c41cdc9): CL-994 the nested regime-weight look
     # is counted in its own cell and named on every pool reading; R-CL994-1 (R2) PROVISIONAL. Build 9c64a5a5
     "994": FOLDED_DONE,
+    # F123 (session A2, 2026-12-02, ledger addendum 1520; vault e4409f6d): CL-467 mc_size_verdict's arm 2 reads the
+    # farthest bin's 95% upper limit below 0.005 (R-CL467-1, RULED 1011; build 0df636be) and arm 3's clause is an
+    # accepted RED (66046776)
+    "467": FOLDED_DONE,
+    # F123 (session A2, 2026-12-02, ledger addendum 1520; vault e4409f6d): CL-588 mc_cl490's J1 reads its bar on
+    # R-CL490-2's ruled domain; R-CL588-1 (D') PROVISIONAL. Build 6de4c302
+    "588": FOLDED_DONE,
 }
 
 
