@@ -233,3 +233,47 @@ Z02 as waiting on fills and CL-703's LIMIT as unbuilt, and the research ends a w
 DISAGREE on closing: the one contrary source (E, Stale bot) found auto-closing waiting items shortened the
 backlog. It is reconciled, not overruled: that study measured INACTIVE items, and its own §7 names the
 failure closing Z02 would be, because Z02's measurement has not happened.
+
+## 4. Step 4 — pre-registration (committed alone, before its gate or any code exists)
+
+**Gate:** `scripts/mc_cl1017_occasion_reader.py`, with an `R24` literal. It is committed alone after this
+section and before any scored run. It drives the reader `adaptive_apex/governance/occasion_readers.py`,
+which is built after the gate commit and before the results.
+
+**Worlds.** Each world is a synthetic execution-record store written to a scratch directory. It is drawn
+from a seeded RNG over these row kinds:
+- quoted `live`;
+- quoted `probe`;
+- quoted `history`;
+- an unquoted `live` or `probe` row (unmeasurable);
+- a row repeating one of §32's `HISTORICAL` keys;
+- 0 to 6 rows per world.
+
+Each world also has a fixed share of store faults: the file absent (a valid empty store, so NOT_YET),
+one malformed JSON line, or a path that is a directory (both UNREADABLE). n = 2,000 worlds per seed,
+chosen a priori: it puts every kind combination in well over 100 worlds at these draw rates. **Truth,
+computed from the drawn rows and never from the reader:** ARRIVED iff at least one row is quoted, sourced
+`live` or `probe`, and not a `HISTORICAL` duplicate; UNREADABLE iff the store is malformed or unreadable;
+NOT_YET otherwise.
+
+**Seeds:** fixed 1017, and fresh 2026120219, chosen now and never run before.
+
+**Arms.** SHIPPED: the reader as built. Three plants, each one swap of the shipped predicate or its
+error path:
+- P1 counts any non-historical row, quoted or not;
+- P2 folds an unreadable store into NOT_YET;
+- P3 admits `history`-sourced rows.
+
+**Criteria.**
+- **C1** — SHIPPED reads truth in every world on both seeds: 0 false ARRIVED, 0 false NOT_YET, 0
+  UNREADABLE missed.
+- **C2** — each plant reads at least one world wrong on each seed: the gate sees the fault it was built
+  for.
+- **C3** — deterministic: a second run of the fixed seed reproduces the same per-arm counts.
+- **C4** — the live tree: the reader on `C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod` reads CL-1017
+  NOT_YET with 0 qualifying rows, matching step 1's M1. It reads the store only.
+
+**Verdict rule, fixed now.** ADOPT iff C1 to C4 all hold. If C1 fails on any seed, the reader is not
+adopted and the provisional build is withdrawn, not tuned against the gate. A C4 mismatch is a finding
+about the store and is reported, not fixed in the reader. Every run is counted in the results, and a
+smoke run counts as a run.
