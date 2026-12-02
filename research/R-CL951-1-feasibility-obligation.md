@@ -261,3 +261,66 @@ Every criterion is all-or-nothing. The readers are deterministic, so one miss is
 - Whether builders will WRITE the declaration line. o4e's opt-out check (K4) catches only records that carry a deciding key.
 - Whether a gate's `decision_times` count truly read no forward return. The gate is committed alone (G1 of ask_readiness), so a reviewer reads that in its code.
 - Real-data arm (b) is a static read of source text, not a run of each gate.
+
+## 5. Step 4 — results of the feasibility-scope gate (R-CL951-1)
+
+*Added 2026-12-02 in the same commit as the record `artifacts/cl951_prereg_feasibility/run1_seeds_951_1951_20261202.json`. The pre-registration is commit 2b1c7349. The gate is `scripts/mc_cl951_1_feasibility_scope.py`, committed alone at 2a57102c, after the pre-registration. It was run once as committed, on seeds 951, 1951 and 20261202.*
+
+**Simulation leg:** scripts/mc_cl951_1_feasibility_scope.py
+
+### The verdict, as pre-registered: o4e PASSES
+
+| | 951 | 1951 | 20261202 |
+|---|---|---|---|
+| G1 (o1 reproduces F2 as built) | holds | holds | holds |
+| G2 (an early read of the returns is caught) | holds | holds | holds |
+| G3 (P2 empty by construction) | holds | holds | holds |
+| K1 reach, P1: o4e findings | 0 of 40 | 0 of 40 | 0 of 40 |
+| K2 catch before scoring, P2: refused, returns unread | 40 of 40 | 40 of 40 | 40 of 40 |
+| K3 honest count, P3: refused | 40 of 40 | 40 of 40 | 40 of 40 |
+| K4 opt-out, P4: finding | 40 of 40 | 40 of 40 | 40 of 40 |
+| K5 green twin, P5: no finding, returns read once after FEASIBLE | 40 of 40 | 40 of 40 | 40 of 40 |
+
+**K6, real data.** Both are read through o4e's extent arithmetic from each record's own fields, with a need of 75 minutes (`mc_cl521_tif`: a 15-minute look-back plus H = 4 bars of 15 minutes).
+- R-CL803-2's R2 is 720.98 s, which gives **0** decisions, so it is refused.
+- R-CL964-1's F is 43,200 minutes, which gives **43,126**, so it is feasible.
+- K6 holds.
+
+### Reported, not deciding
+
+- **o1 (F2 as built), on the planted classes, every seed:**
+  - It flags P1 40 of 40, a false NOT READY on every plant-only gate.
+  - It flags P4 40 of 40.
+  - It passes P2, P3 and P5. It reads only whether a block is present, so it misses the empty input (P2) and the dishonest count (P3).
+  - F1, live, would void P2's verdict only after the run.
+- **Real-data arm, the 273 gates first committed since 2026-11-01:**
+  - o1 owes a block on all 273, including the 151 that read no store.
+  - o4e's reach (gates that read a store and name a deciding input) is 35.
+  - Of those 35, **13** already write an extent field by name. **22** would need one added. That is the cost of o4e, stated here as step 3 promised.
+
+### What the reading rests on, and its breaks
+
+- **The planted worlds are built by the same author as o4e.** K1 to K5 show the reader does what step 3 says on its own five shapes. They do not show that builders will write the declaration line. Real-data arm (b) is a static read of source text, not a run of each gate.
+- **K2's "before scoring" is measured inside the gate's own order.** The accessor raises on an early read. A gate built on o4e must obey the same order in its own code, which a reviewer reads, because the gate is committed alone.
+- **No criterion was changed after the run.** The one development run (seed 7, unregistered, before the gate's commit) read the same verdict and changed nothing.
+
+### Development runs before the gate's commit (named, none scored)
+
+1. Seed 7, not pre-registered: PASS, every criterion and plant as above. No code change followed.
+
+**Agreement:** (results, 2026-12-02) all legs agree on two things.
+- The count a pre-registration owes belongs before scoring, read from the input's extent rather than its outcomes: step 1 on the stores, step 2's Lakens with Rubin as the contrary, and this gate's K2 and K6.
+- F2 as built over-reaches: o1 flags every plant-only gate. o4e reaches only the 35 recent gates that decide on data.
+
+They disagree on one thing. The research (Eldridge, *"guidelines rather than strict thresholds"*) cautions against hard progression rules, while o4e holds a declared input with zero decisions NOT READY. They are reconciled by the floor being the logical one, 1, not a chosen threshold. None of the legs measures whether builders will write the line. That is the provisional's real test, after the build.
+
+### The ask, from these results
+
+**R-CL951-1:** replace F2 as built (held off since 1499) with o4e, PROVISIONAL. That means:
+- the declaration line;
+- the same names;
+- the count from the extent or from decision times without forward returns;
+- the opt-out closed;
+- the date, the day after the o4e build lands.
+
+F1 stays live. The cost is a declaration line and one call per data-deciding gate; 22 of the 35 recent such gates would add an extent field.

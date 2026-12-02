@@ -1,0 +1,136 @@
+{
+ "criteria_all_seeds": {
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "K4": true,
+  "K5": true,
+  "K6": true
+ },
+ "per_class": 40,
+ "plants_all_seeds": true,
+ "pre_registration": "see the note's section 4 commit",
+ "real": {
+  "F": {
+   "extent_count": 43126,
+   "minutes": 43200,
+   "need_min": 75.0
+  },
+  "K6": true,
+  "R2": {
+   "extent_count": 0,
+   "need_min": 75.0,
+   "seconds": 720.9791927337646
+  },
+  "can_fill": [
+   "scripts/mc_cl476_fill_convention.py",
+   "scripts/mc_cl486_forward_aux_replay.py",
+   "scripts/mc_cl487_bar_clock.py",
+   "scripts/mc_cl517_intraday_family.py",
+   "scripts/mc_cl536_t2_unknown_order.py",
+   "scripts/mc_cl554_suite_time.py",
+   "scripts/mc_cl557_tester_bar_refresh.py",
+   "scripts/mc_cl570_range_input.py",
+   "scripts/mc_cl761_paper_book.py",
+   "scripts/mc_cl803_2_tif_fees.py",
+   "scripts/mc_f12_station_four_step.py",
+   "scripts/mc_f132_t2_reads_and_journal.py",
+   "scripts/mc_rcl880_1_reading_and_walk.py"
+  ],
+  "o1_owes": 273,
+  "o1_owes_with_no_store": 151,
+  "o4e_reach": 35,
+  "o4e_reach_can_fill_from_existing_fields": 13,
+  "recent_gates": 273
+ },
+ "seeds": {
+  "1951": {
+   "criteria": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true
+   },
+   "o1_findings_by_class": {
+    "P1": 40,
+    "P2": 0,
+    "P3": 0,
+    "P4": 40,
+    "P5": 0
+   },
+   "o4e_findings_by_class": {
+    "P1": 0,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "P5": 0
+   },
+   "plants": {
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "seed": 1951
+  },
+  "20261202": {
+   "criteria": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true
+   },
+   "o1_findings_by_class": {
+    "P1": 40,
+    "P2": 0,
+    "P3": 0,
+    "P4": 40,
+    "P5": 0
+   },
+   "o4e_findings_by_class": {
+    "P1": 0,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "P5": 0
+   },
+   "plants": {
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "seed": 20261202
+  },
+  "951": {
+   "criteria": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true
+   },
+   "o1_findings_by_class": {
+    "P1": 40,
+    "P2": 0,
+    "P3": 0,
+    "P4": 40,
+    "P5": 0
+   },
+   "o4e_findings_by_class": {
+    "P1": 0,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "P5": 0
+   },
+   "plants": {
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "seed": 951
+  }
+ },
+ "verdict": "PASS"
+}
