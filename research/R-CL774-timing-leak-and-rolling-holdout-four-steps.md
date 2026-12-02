@@ -2,7 +2,7 @@
 
 Session A10, worktree wt-A10, 2026-12-02. F217-TIMING-LEAK-AND-ROLLING-HOLDOUT, row CL-774 (carries register L28 (a) and (d), `CR-SELECTION-SHADOW`; L32 (c) is the same item as (d)). Dispatched from batch B-2026-12-02. Ruling cell: *"YES — (a)'s second half: whether the timing permutation becomes the gate's criterion"*.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -123,3 +123,55 @@ The graded table, with each quote's location, is `research/R-CL774-gate/sources.
 ### 2.3 What the sources change against step 1
 
 Nothing step 1 broke is rescued. A1 breaks on direction, and the sources add that the method was never a detector. A2 breaks on information, and the sources add that no criterion of this kind exists in the literature. A3, D2 and D3 survive. D1 now also breaks on Arnott, Harvey and Markowitz s3(a).
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What every refined option keeps
+
+- The verdict of record is the first read (addendum 642). A later read of the same held-out data never turns a fail into a pass.
+- A PASSED cell is never re-judged on held-out data (643 (1)).
+- Every retry is a counted trial (643 (3); `holdout_discipline.COUNTED_RETRIES`).
+- The 25% first-read boundary (`holdout.boundary_for_dated`) is unmoved. Moving it re-judges every past verdict, which D1 broke on, and the one source for the status quo (Cerqueira et al.) supports a fixed time-ordered split.
+- `selection_overfit` stays SHADOW (`gates` is the literal False).
+
+### 3.2 The refined options
+
+**(a), the ruling's own question.**
+
+- **Ra-1, recommended: the timing permutation does NOT become the leak gate's criterion. It is recorded on the plant pairs weekly, beside the g2 level.**
+  - `scripts/plant_strategies.py` `judge` keeps the judge's own `selection_overfit.timing` block on every verdict row, plus the same test on the holdout window (the measuring script's form).
+  - `adaptive_apex/health/plant_weekly.py`'s tally reports the paired timing reading beside the g2 level: the pairs whose leaked p is lower, the shift in sd, and the 0.05 counts each side. `HC.plants.leak`'s state is still decided by the g2 level alone.
+  - `selection_overfit.py`'s claim *"The timing permutation can"* is struck in place, with a dated note citing this measurement. A struck claim is kept and corrected, not deleted.
+  - CL-29's disposition reads: the leak is PREVENTED by procedure (the candidate basis is a priori, `tests/test_f92_candidate_basis.py`; the replay-path proof, `adaptive_apex/research/replay_proof.py`), and MEASURED by the paired plant reading. No per-cell detector exists, in the estate or in the literature read.
+- **Ra-2: Ra-1 without the docstring correction.** Rejected. It leaves a refuted claim in the module that a later session would read as the reason to make timing a gate.
+- **Ra-3: a door at 0.05.** Broken in step 1: it admits 31 leaked against 10 honest.
+
+**(d).**
+
+- **Rd-1, recommended PROVISIONAL: the RETRY block is MinTRL at a stated target annual Sharpe, computed with the failing row's own holdout skew and kurtosis, behind addendum 643's one-maximum-holding-period embargo. The first-read boundary is unchanged.**
+  - The target is one named constant, `RETRY_TARGET_SHARPE_ANNUAL = 1.0`, chosen a priori: the plant harness's strongest DRIFT and its TREND perfect-follower strength (`scripts/plant_strategies.py` PLAN). It is the edge the judge is TESTED to find, so a window sized for it can see one.
+  - It is converted per interval by `bars_per_year` (iid scaling, the judge's own convention). Bailey and López de Prado's s5 sizes the same way, at a hypothetical Sharpe.
+  - At daily it is about 711 bars (2.8 years); at every interval, about 2.7 calendar years.
+  - Each row carries the bar it was held to, its basis, and the date a retry becomes possible.
+- **Rd-2, the record only (D3).** It carries the target-sized MinTRL and the retry date on each failed row and leaves the bar as built. This is the fallback if Hussain declines a target.
+- **Rd-3: the target is the G6-2 edge bar instead.** Not taken. §43 G6-2 is a lower 95% bound on realised NET Sharpe over a pre-registered window, not a point Sharpe, so turning it into a target would itself be a new number.
+
+### 3.3 Break-test before adopting (addendum 411's seven items)
+
+| Item | Ra-1 | Rd-1 |
+|---|---|---|
+| reused holdout | none: records only | a retry reads ONLY bars after the seam plus the embargo, which no earlier read saw (643 (2)) |
+| hindsight labels | the sealed truth is read after every verdict, as the harness does | none: the target is fixed before any retry exists |
+| small N per cell | the reading is paired over 82 to 96 pairs a week; it is never a per-cell verdict | the block IS the N guard: MinTRL at the target is the length a true edge of that size needs |
+| uncounted trials | none: it decides nothing | each retry is counted (643 (3), built) |
+| cost differences | none: same judge, same costs | the retry runs the whole judge with the registry's costs at its own date |
+| a settled ruling it re-opens | none. R-CL-23 and addendum 620 rule readings RECORDED, not doors; Ra-1 is one more recorded reading | **ADDRESSED, AND THE ASK.** 643 says *"a MinTRL-sized block"* and names no target. The code chose the failing row's own ex post MinTRL, which the source's algebra makes infinite at SR <= 0. Rd-1 changes WHICH MinTRL, not the ruling, so it is a reading of 643 put to Hussain, not a re-opening of it |
+| an existing module it duplicates | none. It extends `plant_strategies.judge`'s `rec` and `plant_weekly`'s tally; no new module | none. It changes `holdout_discipline`'s required-observations computation in place; `selection_overfit` and `walk_forward` are untouched |
+
+**Rd-1's live effect is measured by step 4, not assumed here.** `holdout_discipline` already measured the holdout rolling forward by a median of 7 observations between adjacent reads (min 5, max 122), against about 711 bars needed at daily. If that holds, no cell reaches RETRY_ALLOWED for years and a provisional build moves no verdict now. Step 4's pre-registered replay over every judgement on the stores counts the RETRY_ALLOWED decisions and the verdicts changed under Rd-1. Any count above zero is reported as it falls, and makes the build's live effect the thing Hussain rules on first. (A first draft of this paragraph dated the first reads from `run_on`. That field is the data's date, not the judgement's, so the claim was withdrawn before it was committed.)
+
+### 3.4 The recommendation
+
+**R-CL774-1 (a): Ra-1.** The timing permutation does not become the gate's criterion. It is recorded on the plant pairs weekly, beside the g2 level, and the refuted claim in `selection_overfit.py` is corrected. Basis: on the real judge the reading points the wrong way for a per-cell criterion (31 leaked against 10 honest at 0.05). Paired, it carries the same fact as g2 (66 against 65 of 82). No source read uses a permutation as a leak detector (White 2000, PBO, Kaufman et al., all A; bioLeak, E, argues against).
+
+**R-CL774-1 (d): Rd-1, PROVISIONAL.** Retry after MinTRL at a target of 1.0 annual Sharpe; first read unchanged. The target is the new number Hussain rules. Fallback if declined: Rd-2. Break-test: as in 3.3, and step 4's replay.
