@@ -429,3 +429,12 @@ citer list is wrong and is corrected the same way.
 **R1, every number above.** 0, 7 and 1 are counts the hypotheses require exactly; 24 and 37 are
 measured on this tree (the per-file count `git grep -c -w R-EST-9` at 71c3c652). The seeds are
 chosen a priori (the row number and today's date).
+
+### Pre-registration amended (2026-12-02, session A1), before the gate exists
+
+H3 as written at 51d20350 contradicts H's own wording: the alias line H prescribes, *"(Titled
+R-EST-9 in ledger addendum 82; the register's R-EST-9 is the 2026-08-14 oracle ruling.)"*, carries
+two `R-EST-9` tokens on purpose. **H3 now reads:** with H applied, `misnamed_in` over the five
+files reads **0**, and every `R-EST-9` token left in them is on that one alias line: **2** tokens,
+**1** line. P4's expected count becomes **3** tokens (the alias line's 2 plus the dropped citer's
+1). Nothing else changes; no gate code exists yet.
