@@ -13,6 +13,19 @@ never reads T0's scope.
 
     py -3.14 scripts/mc_cl490_whole_window.py [--run-on 2026-11-03]
         [--worlds 40] [--old 40] [--out PATH]
+
+J1 ON THE RULED DOMAIN, 2026-12-02 (R-CL588-1 option D', built PROVISIONAL by
+session A2 under F123 / CL-588; four steps READY in
+research/R-CL588-1-j1-noise.md, results 57a88d9f; Hussain confirms or reverts
+through amos-assistant). J1's pre-registered 0.01 point bar, every seed, is
+read on the immaterial worlds INSIDE the domain R-CL490-2 (addendum 1052)
+declared for this very bar: a print tick at or under
+`t0_parity.VERDICT_DOMAIN_MAX_TICK_BP`, imported, never copied. A seed with
+no in-domain world fails J1. The out-of-domain rate and the in-domain 95%
+upper limit are recorded and decide nothing. Measured over 17 seeds: in the
+domain 2 of 2,802 alarm; outside it 13 of 598; the FIXED seed 5's three
+alarms (9.5 to 88 bp) kept the gate RED on every run. J2-J5, the plants, the
+seeds and the 0.01 bar are unchanged.
 """
 from __future__ import annotations
 
@@ -51,6 +64,14 @@ R24 = {
         "old-flip worlds' own unrounded recomputation) never reads it"),
     "seeds": {"fixed": [5, 77], "fresh": "the run day"},
 }
+
+#: R-CL588-1: J1's domain is the shipped verdict's own (addendum 1052); read at call time, never copied
+J1_DOMAIN_SOURCE = t0_parity
+
+
+def j1_domain() -> float:
+    return J1_DOMAIN_SOURCE.VERDICT_DOMAIN_MAX_TICK_BP
+
 
 KINDS = tuple(k for k in g.KINDS if k != "W6_partial")   # CL-482 in: W6 consumes as W7
 WINDOW = 30
@@ -143,7 +164,9 @@ def run_seed(seed: int, per_kind: int, n_old: int,
     rnd = random.Random(seed)
     agg = {"imm": 0, "mat": 0, "below": 0, "a2_fp": 0, "a0_fp": 0, "a2_tp": 0,
            "a0_tp": 0, "old": 0, "old_a0_miss": 0, "old_a2_miss": 0,
-           "w6_imm": 0, "w6_a2_alarm": 0, "out_of_domain": 0}
+           "w6_imm": 0, "w6_a2_alarm": 0, "out_of_domain": 0,
+           "imm_in": 0, "a2_fp_in": 0, "imm_out": 0, "a2_fp_out": 0}
+    dom = j1_domain()
     for kind in KINDS + ("W6_partial",):
         for _ in range(per_kind):
             w = g.make_world(rnd, kind)
@@ -169,6 +192,9 @@ def run_seed(seed: int, per_kind: int, n_old: int,
                 agg["imm"] += 1
                 agg["a2_fp"] += a2
                 agg["a0_fp"] += a0
+                side = "in" if tick_bp(w) <= dom else "out"       # R-CL588-1
+                agg["imm_" + side] += 1
+                agg["a2_fp_" + side] += a2
     for _ in range(n_old):
         w = make_old_flip(rnd)
         if w is None:
@@ -176,19 +202,37 @@ def run_seed(seed: int, per_kind: int, n_old: int,
         agg["old"] += 1
         agg["old_a2_miss"] += not drive(w, "every_recorded")
         agg["old_a0_miss"] += not drive(w, "window")
+    return {"seed": seed, "counts": agg, "rates": rates_of(agg)}
+
+
+def _ucl95(x: int, n: int):
+    if not n:
+        return None
+    if x >= n:
+        return 1.0
+    from scipy.stats import beta
+    return float(beta.ppf(0.95, x + 1, n - x))
+
+
+def rates_of(agg: dict) -> dict:
     r = lambda a, b: (a / b) if b else None                         # noqa: E731
-    rates = {"a2_fpr": r(agg["a2_fp"], agg["imm"]), "a0_fpr": r(agg["a0_fp"], agg["imm"]),
+    return {"a2_fpr": r(agg["a2_fp"], agg["imm"]), "a0_fpr": r(agg["a0_fp"], agg["imm"]),
              "a2_tpr": r(agg["a2_tp"], agg["mat"]), "a0_tpr": r(agg["a0_tp"], agg["mat"]),
              "old_a0_miss_rate": r(agg["old_a0_miss"], agg["old"]),
              "old_a2_miss": agg["old_a2_miss"],
-             "w6_a2_alarm_rate_no_cl482": r(agg["w6_a2_alarm"], agg["w6_imm"])}
-    return {"seed": seed, "counts": agg, "rates": rates}
+             "w6_a2_alarm_rate_no_cl482": r(agg["w6_a2_alarm"], agg["w6_imm"]),
+             # R-CL588-1: J1 reads the first; the other two are recorded and decide nothing
+             "a2_fpr_in_domain": r(agg.get("a2_fp_in", 0), agg.get("imm_in", 0)),
+             "a2_fpr_in_domain_ucl95": _ucl95(agg.get("a2_fp_in", 0), agg.get("imm_in", 0)),
+             "a2_fpr_out_of_domain": r(agg.get("a2_fp_out", 0), agg.get("imm_out", 0))}
 
 
 def invariants(res: dict) -> dict:
     x, c = res["rates"], res["counts"]
     return {
-        "J1": x["a2_fpr"] is not None and x["a2_fpr"] <= 0.01,
+        # ~~"J1": x["a2_fpr"] is not None and x["a2_fpr"] <= 0.01~~ every world; R-CL588-1 (PROVISIONAL):
+        # the same bar on the worlds inside R-CL490-2's ruled domain
+        "J1": x["a2_fpr_in_domain"] is not None and x["a2_fpr_in_domain"] <= 0.01,
         "J2": (c["old"] > 0 and x["old_a0_miss_rate"] is not None
                and x["old_a0_miss_rate"] >= 0.95 and x["old_a2_miss"] == 0
                and x["a2_tpr"] is not None and x["a0_tpr"] is not None
