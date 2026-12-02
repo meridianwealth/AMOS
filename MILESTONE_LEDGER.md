@@ -116177,7 +116177,7 @@ RULINGS: none yet; none taken and none asked. O6 is governed by no ruling. A bou
 
 LEFTOVERS:
 - the throughput gap: closes are submitted faster than they finish, and the levers are K1 CL-990 (F118) and K2 F74, not this cluster's files — `CL-946`
-- a state-conditioned wait estimator (the average realised wait at a similar depth), worth pre-registering against this backtest and not built — `LIMIT`
+- ~~a state-conditioned wait estimator (the average realised wait at a similar depth), worth pre-registering against this backtest and not built — `LIMIT`~~ *(struck 2026-12-02: the tag form, handoff_check reads LIMIT — reason)* a state-conditioned wait estimator, worth pre-registering against this backtest and not built — `LIMIT — the told wait is depth over a trailing rate, and a state-conditioned estimator is an E-grade experiment, not owed by O6`
 
 FILES. `adaptive_apex/governance/close_queue.py`, `tools/close_queue.py`, `tests/test_cl946_wait_told.py` (new), `research/R-CL946-O6-wait-figures.md` (new), `research/measure_cl946_wait_estimate.py` (new), all at d89f5e35. `MILESTONE_LEDGER.md` (this addendum).
 
