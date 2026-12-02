@@ -99,8 +99,12 @@ class PaperBot:
             market_event=market_event,
         )
 
+        # CL-785 (D10): keyed like the live bot's CL-70 row, on the market
+        # event's own time; the recorder refuses a row without it.
         self.recorder.record_decision(
             {
+                "decision_id": f"{result.symbol}@{market_event.get('ts')}",
+                "ts_origin": market_event.get("ts"),
                 "symbol": result.symbol,
                 "venue": result.venue,
                 "status": result.status,
