@@ -411,3 +411,70 @@ per-fill series.
 - The additive reader stays in the gate and is reported beside T′, so run 2 restates the finding.
 
 Run 2 uses fixed seeds 801 and 20261202 and a new fresh seed, with each plant run again.
+
+## 6. Step 4 results (2026-12-02; these answer the pre-registration committed at b6f24992 as amended at 30673be5, gate alone at b4fa0acf, amended gate at 244c0f4a)
+
+**Simulation leg:** scripts/mc_cl801_paper_rate.py
+
+**Run records.** Run 1 is VOID (section 5.1) and is kept in `research/cl801/r1_*`. Run 2 is the result. Its
+outputs are in `research/cl801/r2_*`, with the fresh seed in `r2_fresh_seed.txt`.
+- Fixed seeds 801 and 20261202: **PASS**, sha1 adac522e8801.
+- Fresh seed 3034705327: **PASS**, sha1 5484fa8736e5.
+
+Two smoke runs are disclosed in their commit messages: 100 worlds on seed 1, before the gate commit, and 50
+worlds on seed 2 with P3, before the amended gate commit. Neither is a result.
+
+| Invariant (as pre-registered and amended) | Seeds 801, 20261202 and 3034705327 |
+|---|---|
+| I1 exactness after registration (T and T-F) | **holds**: 0 bad of 3,474, 3,448 and 3,450 readings |
+| I1 sizer, T′ exact replay (amendment 5.1) | **holds**: maximum difference 0.0 on all three seeds |
+| I1 sizer, additive netting (run 1's clause, reported) | **fails the 0.5 bps bar**: 1.80, 2.04 and 1.82 bps |
+| I2 UNPRICED never a number | **holds**: 0 of 263, 276 and 275 pre-registration judgements read a number |
+| I3 bar-date rate in the store | **holds**: 0 bad |
+| I4 no lost bars | **holds** for T. T-B loses 17.0, 17.0 and 16.8 bars a world; M0 raises in 823, 799 and 812 of 2,000 worlds |
+| I5 size invariance, real registry | **holds**: 46 of 46 instruments give an equal `dial_bps` at USD 100 and USD 10,000 |
+| I6 materiality | **holds**: mean absolute forward-score error 0.0 for T against 0.00219, 0.00225 and 0.00216 for CURRENT (1,711, 1,693 and 1,683 worlds) |
+
+Each plant reads RED on its own invariant, on both fixed seeds:
+
+| Plant | Fails |
+|---|---|
+| P1 numeric_reader | I2: 263 and 276, every pre-registration judgement |
+| P2 fallback_kept | I1: 677 and 644 |
+| P3 judge_day_in_store, as repaired | I3: 709 and 776 |
+| P4 size_variant | I5: 45 of 46 unequal |
+
+P1 and P3 also fail I1, which is consistent: a wrong store, or a wrong read, also misprices the judged path.
+
+**The verdict, by the pre-registered rule as amended: PASS. Build T′ PROVISIONAL.** Two things follow.
+
+1. **The additive finding stands.** Additive per-fill netting, the shape of F101's `net_of_fixed_fees`, misses
+   the exact path by up to about 2 bps a step at these rates. The build therefore uses the exact replay for the
+   rate difference.
+2. **F101's existing flat netting is not touched by this build.** It nets a flat fee, not a rate. The same cross
+   term applies there, scaled by the flat: up to `g x flat`, which is of the order of 0.4 bps a step at a
+   100 bps flat and a 1.5% bar. It is a LIMIT of that seam, to be logged as a fault through the door, not fixed
+   here.
+
+**Check against the scenarios the research covered.**
+- Look-ahead: I3 holds, and P3 is the hindsight plant.
+- The silent zero: I2 holds, and P1 is today's reader.
+- A class fallback: P2.
+- Complete-case loss: T-B's 17 bars a world.
+
+One scenario is NOT simulated:
+- **What it is:** a strategy whose schedule never arrives.
+- **How T treats it:** T reads UNMEASURED for as long as it lasts, which is the registry's no-default rule.
+- **Why it is unsimulated:** it waits on a ruled registration, as R-CL694-1 did.
+
+**Agreement:** the three legs agree that the registry rate belongs on every priced bar, and that an unpriced bar
+is a gap and never a number. The code says so through the registry's three rules and through T2's judge-day dial.
+The record says so through 737's condition 2 and its *"silent default"*. The research says so through Sterne and
+through the temporal sources' separation of first registration from correction.
+
+The simulation confirms T′ exactly and refutes the additive reading. **They disagree in two places:**
+- **Practice.** Every engine read (LEAN, zipline, backtrader) uses a class or zero default, which is option F.
+  It is rejected here on 737's words and on the A source. The other-way case is that this may also be A-grade
+  cost-paper practice; that is unverified, because the PDFs were NOT USED.
+- **The judge-day price of an earlier unpriced fill rests on our own reading.** No source rules on
+  evaluation-only valid-time pricing, so it is graded E. It is the convention T2 already applies to every fill.

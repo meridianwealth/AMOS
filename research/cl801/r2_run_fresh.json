@@ -1,0 +1,36 @@
+{
+ "prereg": "b6f24992, amended 30673be5",
+ "plant": null,
+ "worlds": 2000,
+ "seeds": {
+  "3034705327": {
+   "invariants": {
+    "I1": true,
+    "I2": true,
+    "I3": true,
+    "I4": true,
+    "I6": true
+   },
+   "I1_bad": 0,
+   "I1_n": 3450,
+   "I1_sizer_max_bps": 1.8215116695509923,
+   "I1_additive_within_0p5bps": false,
+   "I1_exact_replay_max": 0.0,
+   "I2_bad": 0,
+   "I2_n": 275,
+   "I3_bad": 0,
+   "I4_T_lost_bars": 0,
+   "I4_TB_lost_bars_per_world": 16.778,
+   "M0_worlds_that_raise": 812,
+   "I6_mean_abs_err_T": 0.0,
+   "I6_mean_abs_err_CURRENT": 0.0021547103707209763,
+   "I6_n": 1683
+  }
+ },
+ "I5": {
+  "instruments": 46,
+  "unequal_or_absent": [],
+  "holds": true
+ },
+ "verdict": "PASS"
+}
