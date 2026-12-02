@@ -1,0 +1,49 @@
+{
+ "GREEN": true,
+ "arms": {
+  "H2": {
+   "bounce": 4145,
+   "bounce_act": 755,
+   "bounce_peer": 3390,
+   "built": 1269,
+   "hands": 7356
+  },
+  "H3": {
+   "built": 1380,
+   "hands": 4179,
+   "parked_after_unrecorded_wake": 2630,
+   "starved_after_recorded_wake": 5867,
+   "wanted_refused": 17202
+  },
+  "P": {
+   "built": 2269,
+   "hands": 5900,
+   "parked_after_unrecorded_wake": 1195
+  },
+  "S": {
+   "bounce": 4436,
+   "bounce_act": 603,
+   "bounce_peer": 3138,
+   "bounce_ruling": 695,
+   "built": 1158,
+   "hands": 7546
+  }
+ },
+ "seeds": [
+  1035,
+  20261202
+ ],
+ "stated_limit": {
+  "P_parked_after_unrecorded_wake": 1195
+ },
+ "verdict": {
+  "green_P_no_bounce": true,
+  "green_P_no_starvation": true,
+  "green_P_no_wanted_refused": true,
+  "green_P_parks_named": true,
+  "red_H2_bounces_act_or_peer": true,
+  "red_H3_refuses_wanted": true,
+  "red_S_bounces": true
+ },
+ "worlds_per_seed": 200
+}

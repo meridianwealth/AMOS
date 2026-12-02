@@ -106,7 +106,7 @@ import json
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 from adaptive_apex.governance.locked_append import append_line, pair_lock
 
@@ -746,20 +746,109 @@ def correct_move(cluster: str, row: str, *, recorded_to: str, moved_to: str, by:
                                            "by": rec.get("by")}})
 
 
-def release(cluster: str, *, by: str, on: str, why: str, root=None) -> dict:
+def release(cluster: str, *, by: str, on: str, why: str, root=None,
+            waits_on: Optional[Sequence[str]] = None, open_rows: Optional[Sequence[str]] = None) -> dict:
     """F140 / CL-756: end the OPEN hand WITHOUT closing it. The cluster returns to the pool, held by nobody,
     for the dispatcher to offer and the nightly to name ORPHAN while rows are open; it is never reopened onto
-    the releaser, because nothing was claimed finished. `close` stays the act that claims a verified finish."""
+    the releaser, because nothing was claimed finished. `close` stays the act that claims a verified finish.
+
+    F160 / CL-1035: `waits_on` PARKS the release: what every open row waits on, each in a form the pick can
+    check (`wait_refusal`), with `open_rows`, the cluster's open rows at this moment. The dispatcher then does not
+    hand the cluster again until the record moves (`parked_reading`). Without it the release is as before."""
     if not why:
         raise AssignmentRefused("release refused: say why the hand is given back")
+    parked = None
+    if waits_on is not None:
+        waits = [str(w).strip() for w in waits_on]
+        bad = [w for w in waits if wait_refusal(w)] or ([] if waits else ["(none)"])
+        if bad:
+            raise AssignmentRefused("release refused: a park names each wait as R-CLn-k (a ruling), CL-n (a row), "
+                                    "a cluster key (F<n>-NAME) or 'act: <what he does>'; got "
+                                    + ", ".join(repr(b) for b in bad) + " (CL-1035)")
+        if not open_rows:
+            raise AssignmentRefused("release refused: a park records the cluster's open rows at the release, so "
+                                    "a row joining or folding lifts it (CL-1035)")
+        parked = {"waits_on": waits, "rows": sorted(str(r) for r in open_rows)}
     p = ledger_path(root)
     with pair_lock(str(p)):
         cur = current(cluster, root)
         if cur is None or cur.state != "OPEN":
             raise AssignmentRefused(f"{cluster} has no OPEN assignment to release")
-        return _append(root, {"event": "closed", "release": True, "cluster": cluster, "session": cur.session,
-                              "by": by, "on": on, "why": why,
-                              "verdict": {"passed": False, "missing": [RELEASE_MARK]}})
+        row = {"event": "closed", "release": True, "cluster": cluster, "session": cur.session,
+               "by": by, "on": on, "why": why,
+               "verdict": {"passed": False, "missing": [RELEASE_MARK]}}
+        if parked is not None:
+            row["parked"] = parked
+        return _append(root, row)
+
+
+# --------------------------------------------------------------------------
+# F160 / CL-1035: a release PARKED on what it waits for
+# --------------------------------------------------------------------------
+
+_WAIT_FORMS = (r"R-CL(\d+)-\d+", r"CL-(\d+)", r"F\d+-[A-Z0-9][A-Z0-9-]*", r"act:\s*\S.*")
+
+
+def wait_refusal(w: str) -> Optional[str]:
+    """Pure (CL-1035). Why `w` is not a wait the pick can check, or None. Free text is refused: the fault was a
+    release whose reason lived in a sentence no reader parses (as CL-911's was a ruling in a sentence)."""
+    import re
+    if any(re.fullmatch(f, str(w or "").strip()) for f in _WAIT_FORMS):
+        return None
+    return f"{w!r} is not R-CLn-k, CL-n, a cluster key or 'act: TEXT'"
+
+
+def _wait_row(w: str) -> Optional[str]:
+    import re
+    m = re.fullmatch(r"R-CL(\d+)-\d+|CL-(\d+)", w)
+    return f"CL-{int(m.group(1) or m.group(2))}" if m else None
+
+
+def fold_parked(events: Iterable[dict]) -> Dict[str, Tuple[int, dict]]:
+    """Pure (CL-1035). cluster -> (index, its parked release row) for every cluster whose LAST board event is a
+    parked release. Any later event on the cluster (a hand, a row added or moved, a `ruled`, a pooling, a plain
+    release) ends the park: the pick then reads the cluster afresh, as it does today."""
+    out: Dict[str, Tuple[int, dict]] = {}
+    for i, e in enumerate(events):
+        k = e.get("cluster")
+        if not k:
+            continue
+        if e.get("event") == "closed" and e.get("release") and e.get("parked"):
+            out[k] = (i, e)
+        else:
+            out.pop(k, None)
+    return out
+
+
+def parked_reading(events: Sequence[dict], *, open_of, finished: Iterable[str],
+                   open_now: Optional[Iterable[str]]) -> Dict[str, str]:
+    """Pure (CL-1035). cluster -> the words the pick prints, for each park that STANDS: the cluster's open rows
+    (`open_of(key)`, a set or None) are the rows recorded at the release; no named row (`CL-n`, or a ruling's
+    `R-CLn-k`) has closed (`open_now`, the register's open rows) or been recorded `ruled` on the board since,
+    on any cluster; and no named cluster is `finished`. Any of those is the record moving, and the cluster is
+    read afresh. An unreadable register (`open_of` None, or `open_now` None) stands no park: the pick is then
+    today's, never a cluster parked on a reading nobody made. `act: TEXT` waits lift only by the record moving."""
+    finished = set(finished)
+    open_now = None if open_now is None else set(open_now)
+    out: Dict[str, str] = {}
+    for k, (i, e) in fold_parked(events).items():
+        pk = e.get("parked") or {}
+        rows = open_of(k)
+        if rows is None or open_now is None or set(rows) != set(pk.get("rows") or []):
+            continue
+        ruled_since = {str(x.get("row")) for x in events[i + 1:] if x.get("event") == "ruled"}
+        met = []
+        for w in pk.get("waits_on") or []:
+            r = _wait_row(w)
+            if r is not None and (r not in open_now or r in ruled_since):
+                met.append(w)
+            elif r is None and not w.startswith("act:") and w in finished:
+                met.append(w)
+        if met:
+            continue
+        out[k] = (f"PARKED at its release ({e.get('by')}, {e.get('on')}): every open row waits on "
+                  f"{', '.join(pk.get('waits_on') or [])}; handed again when the record moves (CL-1035)")
+    return out
 
 
 # --------------------------------------------------------------------------

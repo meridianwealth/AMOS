@@ -252,6 +252,10 @@ def main(argv=None) -> int:
     rl.add_argument("--why", required=True); rl.add_argument("--on")
     rl.add_argument("--no-note", dest="no_note", default="",
                     help="F167 / CL-682: why the hand has no research note to carry")
+    rl.add_argument("--waits-on", dest="waits_on", action="append", default=None,
+                    help="F160 / CL-1035: PARK the release on what every open row waits for, once per wait: "
+                         "R-CLn-k (a ruling), CL-n (a row), a cluster key, or 'act: TEXT' (his act). The "
+                         "dispatcher then does not hand it again until the record moves")
     ru = sub.add_parser("ruled")
     ru.add_argument("cluster"); ru.add_argument("--row", required=True)
     ru.add_argument("--addendum", required=True); ru.add_argument("--by", required=True)
@@ -327,8 +331,15 @@ def main(argv=None) -> int:
             if refused:
                 raise AS.AssignmentRefused(refused)
             # F140 / CL-756: a release is its own act, pooled and never reopened onto the releaser
-            AS.release(a.cluster, by=a.by, on=on, why=a.why + suffix)
-            print(f"RELEASED {a.cluster} unverified ({a.why}); it is pooled and may now be handed again")
+            if a.waits_on:            # F160 / CL-1035: parked, with the open rows the wake is read against
+                AS.release(a.cluster, by=a.by, on=on, why=a.why + suffix, waits_on=a.waits_on,
+                           open_rows=_open_rows(a.cluster))
+                print(f"RELEASED {a.cluster} unverified ({a.why}), PARKED on {', '.join(a.waits_on)}: the "
+                      "dispatcher hands it again only when the record moves (CL-1035)")
+            else:
+                AS.release(a.cluster, by=a.by, on=on, why=a.why + suffix)
+                print(f"RELEASED {a.cluster} unverified ({a.why}); it is pooled and may now be handed again"
+                      " (if every open row waits on Hussain or a peer, release with --waits-on: CL-1035)")
         elif a.cmd in ("pool", "unpool"):
             refusal, actor = _pool_actor()
             if refusal:

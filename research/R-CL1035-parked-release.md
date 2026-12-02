@@ -133,3 +133,31 @@ is unscored.
 **Agreement:** the board measure and the graded research agree on the mechanism (a recorded wait, re-read on any
 event); they disagree on the timeout, which the research carries and this build declines for the reason under
 Reconciliation. The simulation's verdict is recorded in the Results section below once run.
+
+## Results (scored after the pre-registration 4f0453af; nothing changed since)
+
+Run 2026-12-02, the shipped build in the tree. Records: `artifacts/mc_cl1035_parked_release/run1_fixed_seeds.json`
+(seeds 1035 and 20261202, 200 worlds each) and `run2_fresh_seed.json` (fresh seed 804155158, 200 worlds).
+**GATE GREEN on both**: every RED criterion fires and every GREEN criterion holds.
+
+| | fixed (400 worlds) | fresh (200 worlds) |
+|---|---|---|
+| S bounces (RED, > 0) | 4,436 (ruling 695, act 603, peer 3,138) | 2,356 |
+| H3 wanted re-hands refused (RED, > 0) | 17,202 | 8,917 |
+| H2 bounces on act or peer (RED, > 0) | 4,145 | 2,238 |
+| P bounces / starved after a recorded wake / wanted refused / parks unnamed (GREEN, all 0) | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| clusters built, S vs P | 1,158 vs 2,269 | 556 vs 1,151 |
+| **stated limit:** P cluster-steps parked after a wake NOBODY RECORDED | 1,195 | 604 |
+
+**What the stated limit says, and why it is not a criterion.** In the world, 20 to 40 per cent of wakes are
+never recorded, and a park does not see them: it is Lampson-Redell's lost notify, as the research named it. It is
+bounded in practice by two things the build does: every empty pick's why names each park with its release, and
+a typed hand ends a park at once. A timed wake would remove it at the cost the build exists to remove (one bounced
+session window per tick), and is a new number in a decision path (Classification). The gap is carried forward as
+LEFTOVERS, not closed by this row.
+
+**Agreement (final):** the three legs agree that a recorded wait, re-read on any event, stops the bounce without
+losing a wanted hand: the board measure (136 unmoved re-hands, 69 of them wanted), the graded research (Mesa
+hint semantics, A) and the simulation (P GREEN on fixed and fresh seeds; H3 and H2 refuted as RED). They
+DISAGREE on the timeout: the research carries one, the simulation measures what its absence costs (the stated
+limit above), and this build declines it, for the reason under Reconciliation.
