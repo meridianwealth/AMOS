@@ -468,4 +468,15 @@ not test C1 against R2 as a ruling. That choice is Hussain's, and the gate recor
 - **The alternative is C1:** +1 per look, about +14,868 a year, with the bar ×1.031.
 - If he rules C1, the change is one term in the same reader.
 
-RULINGS: none yet. R-CL994-1 goes to amos-assistant for Hussain, READY on `tools/ask_readiness.py`. This note will carry the ask R-CL994-1.
+RULINGS: none yet. R-CL994-1 goes to amos-assistant for Hussain, READY on `tools/ask_readiness.py`.
+
+## 10. The build's break test (2026-12-02, after build 9c64a5a5)
+
+### Break test F266-NESTED-TRIAL-UNCOUNTED#1
+- attack the check's own claim :: `research/cl994/after_build_equivalence.py` — the shipped reader against the pre-registered R2, built over O0 from cfc55ab7, gives 0 mismatches in 2,400 readings. The gate's own `--after-build` reads RED by construction, and that is recorded, not hidden (addendum 1529).
+- include files I did not write :: `research/cl994/measure_cl994_refined.py` — R2 over the live `data/trials/kc4_pool.jsonl` and the loop's judged rows (`data/loop_state/bg_*.jsonl`), +4 in 30 days.
+- vary the world size :: `scripts/mc_cl994_nested_count.py` — 40 to 400 cells a world, grid q × v × u, 600 worlds.
+- try the obvious fix and show it is wrong :: `research/cl994/gate_run_fixed.json` — C1 (+1 per look) is PLANT_RAW, RED on I1 in 134 of 200 worlds per seed. At the live scale it adds +14,868 a year for no new configuration.
+- run it where I did not write the tests :: `tools/suite_time.py select --paths adaptive_apex/research/pool_deflation.py adaptive_apex/research/regime_weight_test.py tests/test_cl994_nested_trial_count.py --run` — 3,262 collected, 3,260 passed, 1 skipped, 1 peer red cured at bc769242. Live lane 50 of 50.
+- reproduce on the unchanged code first :: `cfc55ab7` — the four plants of `tests/test_cl994_nested_trial_count.py` fail there, and the three twins pass.
+- walk it on the AST, not on a string :: NOT PERFORMED — the reader matches the registry's own id form (`<sid>-NESTED`, written by `run_nested_test`). The `w` is read from the registry's `w_form` field, not from text. This note will carry the ask R-CL994-1.
