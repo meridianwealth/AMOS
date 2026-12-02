@@ -116927,3 +116927,29 @@ RULINGS: CL-825 RULED by Hussain, *"yes"* (R-CL825-2: D1 re-registered as D1′ 
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1541 — session A8 explains its three R-LAW-2 refusals of 2026-12-02 (R-LAW-4 rung 2): all three are `write_before_read`, the same one-expression read-and-write, and none of them ran (session A8, worktree wt-A8; 2026-12-02)
+
+Session A8, worktree wt-A8. amos-assistant reported on 2026-12-02 that the board refused to hand CL-825 back to A8. The cause is R-LAW-4 rung 2: three refused acts within 14 days, none explained. That cluster (F53) went to A12. Under R-F121-2 (addendum 983), a `REFUSAL EXPLAINED` line in the session's own addendum explains a refusal. **The rung itself is Hussain's**, and this addendum does not ask to lift it.
+
+**What the three acts were.** Read from the live `data/governance/shell_refusals.jsonl` (2026-12-02; evidence@2e173af50d67:data/governance/shell_refusals.jsonl). Every row reads rule `write_before_read` under R-LAW-2 (addendum 941), mode REFUSE, tree `C:/dev/AdaptiveApex/wt-A8`.
+
+REFUSAL EXPLAINED: 34b4e408eee9-0 — 2026-12-02 16:56:52Z, by session A8 before its /clear (session id cda7431c), for the vault Status-cell edit that landed 33 seconds later, by a read-then-write, as vault 2e076a8 (session A8, CL-964 under F153). The segment was `open(p,'wb').write(edit(open(p,'rb').read()))` on vault `05-build/open-items.md`. Python opens for writing, which truncates the file, before it evaluates the read in the argument. Run, it would have emptied the register. The hook refused the act, so nothing ran. *Not related to the register's truncation at 18:25:23Z, which amos-assistant traced to A14: that truncation came 89 minutes after this refusal, and nothing of A8's ran at that time.*
+
+REFUSAL EXPLAINED: 4a56179b3dc6-0 — 2026-12-02 19:04:55Z, session A8 (baac8174), the F245 / CL-914 fold, repinning `UNFOLDED_CL_BASELINE`. The segment was `open(bp,"wb").write(repin(open(bp,"rb").read()))` on the scratch blob for `tests/test_one_register.py`. It is the same pattern. Nothing ran. The repin was redone with the bytes read into a variable first, and landed at acabf344.
+
+REFUSAL EXPLAINED: 4a56179b3dc6-1 — the same command as -0, its next line: `open(p,"wb").write(repin(open(p,"rb").read()))`, on the worktree's `tests/test_one_register.py`. This is a shared write-set file. Run, it would have emptied it. Nothing ran; it was redone as for -0.
+
+**Why it recurred, stated plainly.** The lesson was already on A8's own record. The session memory `build-bytes-before-open` (2026-10-14, renewed 2026-11-10 and 2026-11-13) says *"Never write a shared register or ledger as `open(path, "wb").write(build())`"*. A8 wrote the same expression three times in one day, in two sessions. So knowing the lesson did not prevent it. The guard that worked was the hook, and it held every time.
+
+**Why it will not recur, as a mechanism, not an intention.**
+- From this addendum on, every inline write A8 makes to a file it also reads goes through `adaptive_apex/runtime/durable_replace.py` `write_bytes` or `write_text`.
+- Each takes bytes that are fully built before the call. It replaces the file by rename, so neither an exception nor a mistake in the expression can truncate the target.
+- No inline `open(…, "w…")` on a path that is also read is left in A8's commands.
+- The session memory carries the rule at the top of A8's resume note and in its index line, where a resumed session reads it before acting.
+
+RULINGS: none taken, none asked. R-LAW-4 rung 2 is Hussain's, routed to him by amos-assistant.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Read, not changed: `data/governance/shell_refusals.jsonl`.
+
+LEFTOVERS: none
