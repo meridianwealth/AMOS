@@ -116953,3 +116953,36 @@ RULINGS: none taken, none asked. R-LAW-4 rung 2 is Hussain's, routed to him by a
 FILES. `MILESTONE_LEDGER.md` (this addendum). Read, not changed: `data/governance/shell_refusals.jsonl`.
 
 LEFTOVERS: none
+
+## Addendum 1542 — TWENTY four-step rulings RATIFIED by Hussain as recommended, "the 20 that have gon through th four stp methods are all ratified" (session amos-assistant; 2026-12-02)
+
+**What was presented.** amos-assistant listed the 28 items in Hussain's queue and ran `tools/ask_readiness.py` on each note in the sitting. 20 read READY: their four steps are complete. 5 do not: R-F28-1 (step 4 not run), R-CL914-2 (results cite no pre-registration), R-CL856-1 (waits on its run 2), R-CL286-3 and R-CL797-1 (no four-step headings). 3 are not four-step items: the CL-789 split, the coordinator Stop-hook switch, and A8's R-LAW-4 rung. The eight are NOT ruled here.
+
+**What is ruled.** Hussain, verbatim: *"the 20 that have gon through th four stp methods are all ratified"*. Each of the twenty is RATIFIED as its READY note recommends (step 3 and the hand-off). Where a note offered a question with no recommendation, that question is NOT ruled and stays open. Each item, with its note:
+
+1. R-CL1017-1 (CL-1017, `research/R-CL1017-waiting-carrier.md`): yes. CL-1017 is DEFERRED to an occasion: the first measurable live or probe execution in the execution record; then E2-4 is re-scored. The occasion reader (fca29cb8) stands, and its wiring onto the DEFERRED list is to be built. The refused claim was a kept kind read from CL-992's text; CL-992 is FIXED and the wiring places no order and moves no money, so this ratification is that wiring's authority.
+2. R-CL790-1 (CL-790, `research/R-F203-arch-ratifications.md`): §28 D5 governs; build D5 as written (the effective ceiling is the lower of stage and environment). The pin that says the gap is open goes with the build.
+3. R-CL794-1 (CL-794, closes CL-793; same note): the five order-only scenarios (A1-3, A5-3, B3-1, J1-1, G2-4) move to BLOCKED under §46.3, each with its own unblocker; G4-3's NOT_APPLICABLE label is dropped; GOV-Q2 and GOV-G5 close together.
+4. R-CL795-1 (CL-795; same note): four id spaces are declared in id_registry; nothing is renamed.
+5. R-CL790-2 (CL-790; same note): §12's silence on how scope and instruments constrain authority is recorded as a §51 gap; authority stays global for now (G1: existing behaviour stands).
+6. R-CL989-1 (CL-989, `research/R-CL989-experiment-exit.md`): EX-FIGURE-CHECK RULED by Hussain: keep the coordinator's figure check only as a new ask with its own window and the two repairs: a verdict resting only on a research note or a memory file reads LEAD, and the coordinator's next turn reads its previous presentation's WRONG and STALE lines. R-CL989-2 (the exit register as built) is ratified with it.
+7. R-CL994-1 (CL-994, `research/R-CL994-1-nested-trial-count-ask.md`): R2 with guard G, as built (9c64a5a5); C1 is not taken.
+8. R-CL516-1 (CL-516, `research/R-F130-f59-gate-registration.md`): F59's gate re-registered as O5, as built (4abfcd5d); the accepted-reds entry, `_f59_print` and test_cl474's GF59 fixtures move with it. O-1 in the same note: option (a), Rule A kept as ruled, with the measured power figure recorded.
+9. R-CL881-1 (CL-881, `research/R-CL881-1-breaktest-lens-record-four-steps.md`): choice (1), J kept with X24's 20% limit as ratified. The separate switch (handoff_check refusing a cluster with no registered break test) had no recommendation and is NOT ruled.
+10. R-CL774-1 (CL-774, `research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md`): (a) Ra-1, the timing permutation is not the leak criterion; (d) Rd-1, a failed cell's retry block is MinTRL at an annual Sharpe of 1.0, adopted together with the change to tests/test_cl140_holdout_discipline.py's pin of addendum 643's bar.
+11. R-CL951-1 (CL-951, `research/R-CL951-1-feasibility-obligation.md`): o4e replaces F2; FEASIBILITY_FROM is the day after the o4e build lands, as the note recommends. F1 stays live.
+12. R-CL816-1 (CL-816, `research/R-F70-CL784-CL816-data-gap-rows.md`): the provisional default stands: buy no feed; the five live series' purchase is not costed now.
+13. R-CL691-1 (CL-691, `research/R-CL691-1-session-routing-four-steps.md`): the reading as built; steps 2 and 4-8 of CL-691's ruling cell resolve as the note states.
+14. R-CL729-1 (CL-729, `research/R-CL729-fresh-four-steps.md`): adopt fh|300; P-R24's depletion scale is 300 for this caller, and 24 stays for every other caller. The live act is a release running it, adopted under the adoption authority.
+15. R-CL1006-1 (CL-1006, `research/R-CL1006-1-calibration-bytes-ask.md`): K, F and C+S as recommended. The quote-sampling day for ATEYY and AIQUY stays his act.
+16. R-CL958-1 (CL-958, `research/R-CL958-1-step4-gates-as-release-gates-four-steps.md`): (e+): a step-4 result gate on a RULED or CLOSED row enters accepted_reds with exactly its recorded run's RED clauses. accepted_reds.CLASS_RULING_ADDENDUM is set to this addendum.
+17. R-CL958-2 (CL-958, `research/R-CL958-2-never-green-timeouts-four-steps.md`): the 984 budgets as recommended per gate (cl616_robust_szz 20912 s, cl894_world_inputs 18436 s; the other seven as routed). release_gates.R_CL958_2_ADDENDUM is set to this addendum.
+18. R-CL979-1 (CL-979, `research/R-CL979-fx-decision-stamp.md`): (o1r) as built; t2_live_run.DECISION_PRICE_TIME turns on. It reaches the live path only through an adopted release. The second question (a 17:00 NY benchmark beside the decision price) had no recommendation and is NOT ruled.
+19. R-CL984-1 (CL-984, `research/R-CL984-daily-field-alternation.md`): (c1) as built; NON_US_ADJUSTED_DEFAULT turns on and its held test retires; (r2), re-checking the three R-CL814-2 HOLDs on adjusted_close, rides the same word.
+20. The four F203 items are counted as four of the twenty above (2-5); with item 8's R-CL516-1 and O-1 counted once, the twenty notes are those listed.
+
+RULINGS: CL-1017, CL-790, CL-793, CL-794, CL-795, CL-989, CL-994, CL-516, CL-881, CL-774, CL-951, CL-816, CL-691, CL-729, CL-1006, CL-958, CL-979 and CL-984 RATIFIED by Hussain as recommended, *"the 20 that have gon through th four stp methods are all ratified"*. CL-1017 is DEFERRED to the first measurable live or probe execution in the execution record. Not ruled here: R-CL881-1's refuse switch; R-CL979-1's 17:00 NY benchmark question; R-F28-1, R-CL914-2, R-CL856-1, R-CL286-3, R-CL797-1; the CL-789 split; the coordinator Stop-hook switch; A8's rung.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: RULING CL-881 (the refuse switch, no recommendation), RULING CL-979 (the 17:00 NY benchmark question, no recommendation)
