@@ -3355,6 +3355,10 @@ CL_DISPOSITION: dict = {
     # (parent, commit) pair contradicts reads UNATTRIBUTED (still blocking) and is labelled UNKNOWN, not OWN
     # (red_cause.contradicted_turns). Build 97ff9599
     "987": FOLDED_DONE,
+    # F233 (session A5, 2026-12-02, ledger addendum 1513; vault 369be44c): CL-1015 an earlier close's turn is not
+    # re-used when the suite record shows the node GREEN after it (red_cause.stale_hint); PROVISIONAL R-CL1015-1
+    # option R. Build c5d305d9
+    "1015": FOLDED_DONE,
     # F153 (session A8, 2026-12-02, ledger addendum 1497; vault 03ca89b0): CL-964 R-CL964-1 PROVISIONAL, IOC stays for
     # live sub-day Kraken orders; the fee-counted gate on 30 unseen days FAILS for every T (results 68806b28)
     "964": FOLDED_DONE,

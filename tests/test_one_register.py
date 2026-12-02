@@ -1516,8 +1516,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "606b9955662b59a8dc2f310ee2ff4f0f69dd9365"~~   # its pin, struck 2026-12-02 by the F153 + F20 fold below
 #: ~~UNFOLDED_CL_BASELINE = 127~~   # struck 2026-12-02 by the F233 / CL-987 fold below; was: 2026-12-02 by the F153 + F20 / CL-964 + CL-1028 fold (A8, ledger addenda 1497 and 1503; left since the pin 606b995: CL-964, CL-1028; arrived: CL-1030, CL-1031) MEASURED with tools/ratchet_pin.py at vault 2e076a8
 #: ~~UNFOLDED_CL_VAULT = "2e076a8df144a756419bdbc15a18baa78a0a64f9"~~   # its pin, struck 2026-12-02 by the F233 / CL-987 fold below
-UNFOLDED_CL_BASELINE = 126   # 2026-12-02 by the F233 / CL-987 fold (A5, ledger addendum 1500; left since the pin 2e076a8: CL-987; arrived: none) MEASURED with tools/ratchet_pin.py at vault 3d8e68f
-UNFOLDED_CL_VAULT = "3d8e68f0a02ace925b1e61704fa4ca11419d90c0"
+#: ~~UNFOLDED_CL_BASELINE = 126~~   # struck 2026-12-02 by the F233 / CL-1015 fold below; was: 2026-12-02 by the F233 / CL-987 fold (A5, ledger addendum 1500; left since the pin 2e076a8: CL-987; arrived: none) MEASURED with tools/ratchet_pin.py at vault 3d8e68f
+#: ~~UNFOLDED_CL_VAULT = "3d8e68f0a02ace925b1e61704fa4ca11419d90c0"~~   # its pin, struck 2026-12-02 by the F233 / CL-1015 fold below
+UNFOLDED_CL_BASELINE = 128   # 2026-12-02 by the F233 / CL-1015 fold (A5, ledger addendum 1513; left since the pin 3d8e68f: CL-1015; arrived: CL-1032, CL-1033, CL-1034) MEASURED with tools/ratchet_pin.py at vault 369be44
+UNFOLDED_CL_VAULT = "369be44c328d4cc2335179fbadea9cfd29927417"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2934,6 +2936,7 @@ FOLDED_CL_IDS = frozenset({
     "784",    # FOLDED_DONE - a holed 24/7 series refused at load; BTC 2025-11 restored; 44 fed trials named (F70, f3db4d16, addendum 1498)
     "816",    # FOLDED_DONE - intraday tier-1 named; R-CL816-1 PROVISIONAL; venue route split to F270 (F70, f3db4d16, addendum 1498)
     "987",    # FOLDED_DONE - a gate turn a later state contradicts reads UNATTRIBUTED and UNKNOWN, not OWN (F233, 97ff9599, addendum 1500)
+    "1015",   # FOLDED_DONE - a stale hint (GREEN since in the suite record) only narrows the search; PROVISIONAL R-CL1015-1 (F233, c5d305d9, addendum 1513)
     "964",    # FOLDED_DONE - R-CL964-1 PROVISIONAL, IOC stays; fresh-window gate FAILS all T (F153, 68806b28, addendum 1497)
     "1028",   # FOLDED_DONE - HC.plants.harness names a dark harness, ages its reading (F20, f2a6c950, addendum 1503)
 })
