@@ -1510,8 +1510,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "657ac0c7f1addef9e3166bab0621b6dc123768dc"~~   # its pin, struck 2026-12-01 by the F265 fold below
 #: ~~UNFOLDED_CL_BASELINE = 121   # 2026-12-01 by the F265 / CL-1001 + CL-1019 fold (A2, ledger addenda 1483 and 1485; left since the pin 657ac0c: CL-1001, CL-1019; arrived: none) MEASURED with tools/ratchet_pin.py at vault 657ac0c~~   # struck 2026-12-01 by the F20 / CL-993 + CL-1018 fold below
 #: ~~UNFOLDED_CL_VAULT = "657ac0c7f1addef9e3166bab0621b6dc123768dc"~~   # its pin, struck 2026-12-01 by the F20 fold below
-UNFOLDED_CL_BASELINE = 120   # 2026-12-01 by the F20 / CL-993 + CL-1018 fold (A8, ledger addendum 1487; left since the pin 657ac0c: CL-993, CL-1018; arrived: CL-1020) MEASURED with tools/ratchet_pin.py at vault 7fa3282
-UNFOLDED_CL_VAULT = "7fa3282dbd792647709ad8acb1b24fd06e37607b"
+#: ~~UNFOLDED_CL_BASELINE = 120~~   # struck 2026-12-02 by the F70 / CL-784 + CL-816 fold below; was: 2026-12-01 by the F20 / CL-993 + CL-1018 fold (A8, ledger addendum 1487; left since the pin 657ac0c: CL-993, CL-1018; arrived: CL-1020) MEASURED with tools/ratchet_pin.py at vault 7fa3282
+#: ~~UNFOLDED_CL_VAULT = "7fa3282dbd792647709ad8acb1b24fd06e37607b"~~   # its pin, struck 2026-12-02 by the F70 / CL-784 + CL-816 fold below
+UNFOLDED_CL_BASELINE = 127   # 2026-12-02 by the F70 / CL-784 + CL-816 fold (A3, ledger addendum 1498; left since the pin 7fa3282: CL-784, CL-816; arrived: CL-1021..CL-1029) MEASURED with tools/ratchet_pin.py at vault 606b995
+UNFOLDED_CL_VAULT = "606b9955662b59a8dc2f310ee2ff4f0f69dd9365"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2925,6 +2927,8 @@ FOLDED_CL_IDS = frozenset({
     "1019",   # FOLDED_DONE - the stale test and REOPENED reading read fold-noted rows as check R does (F265, d0158250, addendum 1485)
     "993",    # FOLDED_DONE - HC.reach raises what joined since the last run, backlog counted; K03 CAUGHT live (F20, eb6ea4bf, addendum 1487)
     "1018",   # FOLDED_DONE - field_reach, blank_fields, structure on the same two tiers (F20, eb6ea4bf, addendum 1487)
+    "784",    # FOLDED_DONE - a holed 24/7 series refused at load; BTC 2025-11 restored; 44 fed trials named (F70, f3db4d16, addendum 1498)
+    "816",    # FOLDED_DONE - intraday tier-1 named; R-CL816-1 PROVISIONAL; venue route split to F270 (F70, f3db4d16, addendum 1498)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

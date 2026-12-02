@@ -3345,6 +3345,12 @@ CL_DISPOSITION: dict = {
     # K03 seed 1 CAUGHT on the live stores (12c5d7e4). Build eb6ea4bf
     "993": FOLDED_DONE,
     "1018": FOLDED_DONE,
+    # F70 (session A3, 2026-12-02, ledger addendum 1498; vault 97f79b2b, 606b9955): CL-784 a holed 24/7 series is
+    # refused at load (provenance.require_continuous), the BTC archive's 2025-11 restored from its own vendor and the
+    # 44 trials the hole fed named; CL-816 (i) an intraday tier-1 cell named, (ii) R-CL816-1 PROVISIONAL (buy no feed,
+    # gate COST-A-FEED 18/178), the venue route split to F270, (iii) calendar. Build f3db4d16
+    "784": FOLDED_DONE,
+    "816": FOLDED_DONE,
 }
 
 
