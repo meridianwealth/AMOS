@@ -116848,6 +116848,8 @@ request (bc769242). The test went from 7 of 8 passing to 8 passed.
 1520's first LEFTOVERS line is struck in place above, because its entry has landed. Its second line, R-CL588-1
 PROVISIONAL, stands.
 
+LEFTOVERS: R-CL588-1 (D') is PROVISIONAL until Hussain confirms or reverts it, through amos-assistant — `CL-588`
+
 RULINGS: none asked by this act; R-CL588-1 (D') stays PROVISIONAL with Hussain through amos-assistant; R-CL467-1 applied as ruled in 1011.
 
 FILES. adaptive_apex/governance/accepted_reds.py, tests/test_cl474_accepted_reds.py (66046776); vault 05-build/open-items.md (e4409f6d); adaptive_apex/governance/id_registry.py, tests/test_one_register.py, config/promotion_carried.json (4ed8585c); tests/test_cl699_hermetic_aux.py (b941de93, bc769242); MILESTONE_LEDGER.md (this addendum, and the strike under 1520).
