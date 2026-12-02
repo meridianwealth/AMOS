@@ -65,29 +65,89 @@ def test_the_targeted_and_registered_universes_are_DISJOINT():
     # live-state lane, so a worktree's focused set deselects it; that is how
     # d6118f40 landed it red.
     assert len(registered) == 50
-    meet = {("SPY.US", "ibkr"), ("EURUSD.FOREX", "ibkr"), ("XAUUSD.FOREX", "ibkr")}
-    assert targeted & registered == (meet & targeted), sorted(targeted & registered)
-    assert (registered - meet) & targeted == set()
+    # ~~meet = {SPY.US, EURUSD.FOREX, XAUUSD.FOREX} at ibkr, and
+    # `targeted & registered == meet & targeted`~~ *(struck 2026-12-02, F128 /
+    # CL-1020, session A4:)* the targeting table is the top 120 in the
+    # allocator's focus order ACROSS PATCHES, and the fabric's
+    # `forex/global/majors` patch looks at 76 fx pairs every day. On a day the
+    # cut admits that patch, registered crosses (CHFSGD, CHFZAR, MXNZAR) are
+    # targeted BY DESIGN, and the by-name pin went red on 2026-12-01 and green
+    # again on 2026-12-02 with no code change (replayed at 925b4dde:
+    # `research/R-CL1020-fx-in-focus-pins.md`). The finding this test holds is
+    # the FABRIC'S OWN prospects meeting the registry, so the non-fx side stays
+    # pinned by name and the fx side is held as a relation.
+    _check_the_meeting_set(_targeting_rows(), build_default_registry())
+
+
+#: The non-fx pairs registered BY RULING that the fabric also targets
+#: (option (D), addendum 767). Named, so a fourth cannot appear unnoticed.
+NON_FX_MEET_BY_RULING = {("SPY.US", "ibkr")}
+
+
+def _is_fx(pair) -> bool:
+    return str(pair[0]).endswith(".FOREX")
+
+
+def _check_the_meeting_set(rows, registry):
+    """The DISJOINT finding as an invariant of ANY focus cut (CL-1020).
+
+    The fabric's own prospects (crypto and equity) meet the registry only at
+    the ruled names; an fx pair the fx patch brings into focus may meet it, and
+    when it does it is an ibkr cross the registry holds, never a guess."""
+    targeted = {(r["instrument"], r["venue"]) for r in rows}
+    registered = {(s.instrument_id, s.venue) for s in registry.schedules}
+    meet = targeted & registered
+    non_fx = {p for p in meet if not _is_fx(p)}
+    assert non_fx == NON_FX_MEET_BY_RULING & targeted, sorted(non_fx)
+    for p in meet - non_fx:
+        assert p[1] == "ibkr", p
+    return meet
 
 
 def test_zero_of_the_targeted_rows_is_priceable_and_the_line_says_so():
     """When this stops being zero, `G09` becomes buildable. Update the numbers
-    with the reason; do not delete the test."""
-    cov = cc.coverage_for(_targeting_rows(), as_of=AS_OF)
+    with the reason; do not delete the test.
+
+    *Dated 2026-12-02 (F128 / CL-1020):* ~~`t[PRICED] == 0` and `"ZERO" in
+    line`~~ held only while the focus cut admitted no fx. The finding is that
+    ZERO of the fabric's OWN crypto and equity prospects is priceable; an fx
+    cross the registry prices is priced on purpose. Held now as that relation,
+    and the line must say ZERO exactly when nothing is costed."""
+    _check_zero_of_the_fabric_prospects_is_priceable(
+        cc.coverage_for(_targeting_rows(), as_of=AS_OF))
+
+
+def _check_zero_of_the_fabric_prospects_is_priceable(cov):
     t = cc.tally(cov)
     assert t["targeted"] == len(cov), "every row must come back"
-    assert t[cc.PRICED] == 0
-    assert t[cc.ABSENT] == t["targeted"]
+    priced = [c for c in cov if c.status == cc.PRICED]
+    assert [c.instrument for c in priced if not c.instrument.endswith(".FOREX")] == []
+    assert t[cc.PRICED] == len(priced)
+    assert t[cc.ABSENT] + t[cc.PRICED] + t[cc.MEASURED] + t[cc.NEEDS_SHARE_PRICE] \
+        == t["targeted"]
     line = cc.report_line(cov)
-    assert "ZERO" in line
-    assert "flat constant" in line
+    if t[cc.PRICED] == 0 and not t[cc.MEASURED]:
+        assert "ZERO" in line and "flat constant" in line, line
+    else:
+        assert "ZERO" not in line, line
+        assert f"{t[cc.PRICED]} of {t['targeted']} priceable" in line, line
 
 
 def test_the_gap_is_reported_by_asset_class_so_it_can_be_ordered():
-    by_class = cc.unpriceable_by_class(cc.coverage_for(_targeting_rows(),
-                                                       as_of=AS_OF))
-    assert set(by_class) == {"crypto", "equity"}
-    assert by_class["crypto"] > by_class["equity"]
+    """*Dated 2026-12-02 (F128 / CL-1020):* ~~`set(by_class) == {"crypto",
+    "equity"}`~~ named the classes of one day's focus cut; a `forex` class
+    appears whenever the fx patch is in it. The report must carry EVERY
+    unpriced class with its count, and the ordering finding stands."""
+    _check_the_gap_by_class(cc.coverage_for(_targeting_rows(), as_of=AS_OF),
+                            cc.unpriceable_by_class)
+
+
+def _check_the_gap_by_class(cov, by_class_fn):
+    by_class = by_class_fn(cov)
+    gap = [c for c in cov if not c.costed]
+    assert set(by_class) == {c.asset_class or "?" for c in gap}, sorted(by_class)
+    assert sum(by_class.values()) == len(gap)
+    assert by_class.get("crypto", 0) > by_class.get("equity", 0)
 
 
 def test_the_crypto_flat_constant_is_the_registrys_own_figure_not_an_invention():
@@ -206,3 +266,57 @@ def test_the_mc_gate_plants_fire(flags, expect_red):
          "--worlds", "200", "--seed", "20260926", *flags],
         capture_output=True, text=True)
     assert (out.returncode != 0) is expect_red, out.stdout[-900:]
+
+
+# ───────────────── CL-1020: the three pins on every focus cut, hermetic
+
+def _row(inst, venue, cls):
+    return {"instrument": inst, "venue": venue, "asset_class": cls}
+
+
+#: Two focus cuts of the SAME fabric: the one 2026-12-02 published (no fx) and
+#: the one 2026-12-01 published (the fx patch in focus, registered crosses in it).
+_CUT_NO_FX = [_row("PAXG-USD", "kraken", "crypto"), _row("AUCTION-USD", "kraken", "crypto"),
+              _row("ACA-USD", "kraken", "crypto"), _row("SONY.US", "ibkr", "equity")]
+_CUT_FX = _CUT_NO_FX + [_row("CHFZAR.FOREX", "ibkr", "forex"),
+                        _row("CHFSGD.FOREX", "ibkr", "forex"),
+                        _row("AUDCAD.FOREX", "ibkr", "forex")]
+
+
+@pytest.mark.parametrize("cut", [_CUT_NO_FX, _CUT_FX], ids=["no_fx", "fx_in_focus"])
+def test_cl1020_green_the_pins_hold_on_either_focus_cut(cut):
+    reg = build_default_registry()
+    meet = _check_the_meeting_set(cut, reg)
+    cov = cc.coverage_for(cut, as_of=AS_OF)
+    _check_zero_of_the_fabric_prospects_is_priceable(cov)
+    _check_the_gap_by_class(cov, cc.unpriceable_by_class)
+    # not vacuous: the fx cut DOES meet the registry and DOES price two rows
+    if cut is _CUT_FX:
+        assert {("CHFZAR.FOREX", "ibkr"), ("CHFSGD.FOREX", "ibkr")} <= meet
+        assert cc.tally(cov)[cc.PRICED] == 2
+        assert "forex" in cc.unpriceable_by_class(cov)
+
+
+def test_cl1020_red_a_fabric_prospect_meeting_the_registry_is_caught():
+    """The finding the DISJOINT test exists for: a crypto prospect the registry
+    holds (here BTC-USD at kraken) must fail by name, fx in focus or not."""
+    with pytest.raises(AssertionError):
+        _check_the_meeting_set(_CUT_FX + [_row("BTC-USD", "kraken", "crypto")],
+                               build_default_registry())
+
+
+def test_cl1020_red_a_priced_crypto_prospect_is_caught():
+    cov = cc.coverage_for(_CUT_FX + [_row("BTC-USD", "kraken", "crypto")], as_of=AS_OF)
+    with pytest.raises(AssertionError):
+        _check_zero_of_the_fabric_prospects_is_priceable(cov)
+
+
+def test_cl1020_red_a_class_dropped_from_the_gap_report_is_caught():
+    cov = cc.coverage_for(_CUT_FX, as_of=AS_OF)
+
+    def drops_forex(c):
+        out = cc.unpriceable_by_class(c)
+        out.pop("forex", None)
+        return out
+    with pytest.raises(AssertionError):
+        _check_the_gap_by_class(cov, drops_forex)
