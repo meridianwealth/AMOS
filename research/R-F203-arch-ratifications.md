@@ -1,0 +1,435 @@
+# R-F203 — six "unratified" architecture rows, read against the architecture that governs them
+
+F203-ARCH-RATIFICATIONS-UNRULED, rows CL-790, CL-791, CL-792, CL-793, CL-794, CL-795
+(register rows X08 `GOV-Q5`, X09 `GOV-G3`, X10 `GOV-G4`, X11 `GOV-G5`, X12 `GOV-Q2`,
+X14 (i) `GOV-Q7`). Session A15, worktree wt-A15, 2026-12-02. Dispatched from batch
+B-2026-12-02, **RESEARCH ONLY to station 3** (ruling-blocked). This note holds no build
+claim: F203 is one of the three kinds Hussain kept for himself after the four steps
+(ledger dated note of 2026-11-20, *"yes for 1"*; `adaptive_apex/governance/provisional_build.py`
+`kept_kinds`).
+
+**Four-step: step 1 of 4**
+
+The four asks this note carries (section 10), each taken through the same four steps:
+**R-CL790-1** (the environment ceiling), **R-CL794-1** (the order-only scenarios, with
+CL-793), **R-CL795-1** (the code namespace), **R-CL790-2** (scope and instruments).
+
+**The finding in one paragraph.** Four of the six rows ask Hussain to ratify something
+that ARCH-06 already states in its own text, in amendments that were in the vault from
+its first snapshot (vault commit 195d53c, 2026-08-05) or landed a week later (5f0bd61,
+2026-08-12). The rows were written from the code's docstrings and the M6-M8 "governance
+table", which predate those amendments (`authority.py` first committed b53f8017,
+2026-07-28). **So the rows are stale documents, not open questions** (addendum 411's
+first named cause). But re-reading them against the architecture turned up two real
+disagreements that ARE his: the code does not apply §28 D5's environment ceiling, and
+two of his own rulings sit on either side of it (CL-790); and the five order-only
+scenarios are routed as §46.3 REMOVALS where §46.3's own words make them BLOCKED
+(CL-794). One row is a genuine open question with options (CL-795).
+
+## 1. Station 1 — RE-VERIFY (R4 steps 1-6, run today)
+
+Each row's claim is quoted from vault `05-build/open-items.md` (the CL table, lines
+1386-1391); each re-verification names its file and quotes it.
+
+### CL-790 (`GOV-Q5`) — "which authority model governs, and whether scope and instruments are one axis"
+
+Row: *"Which authority model governs, and whether scope and instruments are one axis,
+is unruled; the code resolves authority globally."* It carries legacy rows 11, 15, 16,
+35 and 42 (register X08's Source cell).
+
+- **The architecture states an environment ceiling.** Vault
+  `01-architecture/S28-infrastructure-and-deployment.md`: *"[AMENDED v1.3] D5. Authority
+  is capped by ENVIRONMENT as well as by stage. The effective ceiling is the lower of the
+  two. Changing environment lowers held authority to the new ceiling; authority is never
+  stranded above the ceiling of the environment it sits in."* followed by a table
+  (LOCAL/DEVELOPMENT/TEST/REPLAY A1; SHADOW, PAPER A2; MICRO_LIVE A3; CONTROLLED A4;
+  RECOVERY A0). Present since the vault's first snapshot (`git log -S` on the vault:
+  195d53c, 2026-08-05).
+- **The code does not apply it.** `adaptive_apex/governance/authority.py`
+  `AuthorityModel.resolve`, outside recovery: `max_authority` is the stage rule's alone
+  (*"max_authority = RECOVERY_MAX_AUTHORITY"* in recovery, else the rule's). Measured
+  today through the shipped resolver: Stage 1 / LOCAL reports ceiling **A2** (§28 D5:
+  A1); Stage 2 / PAPER reports **A3** (§28 D5: A2). Grep of `adaptive_apex/` for an
+  environment ceiling: only `scenarios/family_f.py:33` `ENV_MAX` (the oracle); the
+  inventory (`--check "environment ceiling"`) matches no module; `runtime/kernel.py:105`
+  delegates ceilings to `authority.py`.
+- **Three records disagree with each other about it** (R4 clause (a): the contradiction
+  IS the finding):
+  1. Ledger, M14 pre-registration (*"Ratified by: Hussain, 2026-08-05"*), *"ITEM #16 —
+     RULED: FIX3 GOVERNS. CLOSED 2026-08-05."* Its decisive basis, point 1: *"`family_f.py:31`
+     reads `# v1.5 ceilings`. ARCH-06 is at v1.6. The suite carries a model superseded by
+     its own annotation."* — but §28 D5 is IN v1.6 and IN v1.7; the suite's model is the
+     architecture's. Its point 3 (family_f's ceiling needs no gates, so F3-4 is decisive)
+     stands, and is not about the environment cap.
+  2. Ledger addendum 256 (2026-09-11, Hussain *"ratified"*), the graduation-ceiling
+     anchor: *"conferral stays gate-only; D5 environment ceilings bind regardless"*.
+  3. Register X16 `M14-38` (RESOLVED 2026-10-03, addendum 531): *"S51 is the only
+     remaining route … the amendment must state each environment's ceiling as its own
+     fact AND say what stages 3 and 4 operate in"* and *"The 2026-09-24 ruling to leave
+     the gap open STANDS"*; pinned by `tests/test_environment_ceiling_table_route_is_refuted.py`
+     `test_the_environment_ceiling_is_NOT_enforced_and_that_is_the_RULING`. **§28 D5
+     already states each environment's ceiling as its own fact**, with CONTROLLED at A4,
+     so Stage 3 operates at A4 in CONTROLLED; addendum 531 refuted a DERIVED table
+     (CONTROLLED -> A3), not D5's stated one.
+- **The scope/instruments half.** Legacy 11 (open-items.md:436): *"`instruments` — same
+  finding, likely the same axis as `scope` rather than a separate one (worth ratifying
+  as one combined axis, using `KillSwitch`'s existing scope model as precedent)"*, and
+  `scope` *"blocked on item #9 (no reliable venue/instrument identity to key it on)"*.
+  §12 lists both as separate Authority Envelope fields: *"Authority Envelope fields:
+  actor, scope, environment, instruments, opportunity classes, …"* (S12 line 25).
+  Unruled; re-checked: no ledger hit for GOV-Q5 beyond the sequencing list (~47077) and
+  the routing map (~73031).
+
+**Verdict: OPEN, and sharper than the row says.** The authority-model half is not
+silent architecture: it is ARCH-06 §28 D5 against two of Hussain's own rulings and the
+code. The scope/instruments half is a genuine open architecture question.
+
+### CL-791 (`GOV-G3`) — "A4 conferred by G6 alone … built and unratified"
+
+- ARCH-06 `S21-decision-architecture.md` line 27: *"Scaled | Increased exposure after
+  repeatability, capacity and governance evidence. | A4 plus scale approval; A4 is
+  conferred by G6 and by no earlier gate [AMENDED v1.1]"*; line 28 (v1.4 D7) keeps it:
+  *"A4 remains the authority to APPLY an adaptive proposal to a live decision and remains
+  behind G…"*. `S01-document-control.md:21`: *"v1.1 amendments (sections 12, 18, 21, 28,
+  29, 30, 31, 39, 43, 46) arise from the Stage-1 gate-achievability analysis."*
+- Code: `authority.py:227` `gates_required=(Gate.G6,),          # D1: G6 alone confers A4`.
+- Why the row reads unratified: the module docstring, written 2026-07-28 against Fix 3
+  as a proposal: *"it is flagged for ratification, not settled here"*. A stale document.
+
+**Verdict: the architecture already states it; code and architecture agree.** R2:
+*"Check the record for an existing disposition before raising a ruling; if one exists,
+do not re-ask."* Proposed close, his to confirm (GOV space: *"engineering may raise but
+never resolve"*).
+
+### CL-792 (`GOV-G4`) — "RECOVERY modelled as an environment that triggers an A0/Observe override"
+
+- ARCH-06 `S28` line 27: *"[AMENDED v1.3] D6. RECOVERY is an environment reachable from
+  every stage, not a stage in its own right. The row above states the ceiling that
+  applies while in it, not a stage that must be entered."*; line 26: *"RECOVERY
+  operates at A0 and action level Observe irrespective of the stage from which recovery
+  was entered."*; §12 line 16 (v1.1): *"No authority class is restored by expiry,
+  renewal, recovery, restart or reconfiguration."*
+- Code: `authority.py:59-64` *"RECOVERY is modelled as an environment, not a
+  pseudo-stage. … it overrides the stage's ceiling rather than replacing the stage."*
+- The row's own Status cell: *"DR04 (2026-08-05) rules the A0 date precondition, not
+  this modelling."* True, and beside the point: §28 D6 rules the modelling.
+
+**Verdict: same as CL-791.** Proposed close on §28 D6.
+
+### CL-793 (`GOV-G5`) and CL-794 (`GOV-Q2`) — scope applicability, and the five order-only scenarios
+
+CL-793: *"`NOT_APPLICABLE_AT_CURRENT_SCOPE`, :69, ten scenarios"* applied without a
+ruling. CL-794: five scenarios (A1-3, A5-3, B3-1, J1-1, G2-4) *"cannot score while Apex
+places no orders, and the scope ruling that would mark them not applicable is unmade"*.
+Addendum 562 §4: *"IT IS THE SAME QUESTION"* — rule them together.
+
+- **The register's count is stale.** `runtime/universe_applicability.py` today: 22
+  entries, **one** NOT_APPLICABLE (G4-3), 21 APPLICABLE (run today). The docstring:
+  *"Eight of its ten declines were released 2026-08-20 and are scored"*; G4-4 was
+  released later (*"SCORED: PASS"*).
+- **G4-3's own entry already says its label is wrong**: *"#54 is a block, not a scope
+  limit, so NOT_APPLICABLE_AT_CURRENT_SCOPE is now arguably the wrong label … adding a
+  third is a §46.3 classification act, not a book-keeping one. Raised rather than
+  resolved."* Its `DeclineEvidence` route is already `Route.BLOCKED` (classify, today).
+- **The five are routed as REMOVALS.** `scenarios/apex_harness_m11.py` `classify`,
+  today: all five `NOT_INJECTABLE`, `Route.SCENARIO_DEFECT`, `defect_case='a'`,
+  `unblocked_by=None`, each *"DEMOTED 2026-08-06"*. Their own words: B3-1 *"The stressor
+  is real and the oracle is correct; what is missing is any decision for it to
+  observe."*; A5-3 *"Revisit when any scenario can produce an order."*
+- **§46.3 decides between those two routes, in words.** `S46` line 67: *"A scenario may
+  be removed from scoring only where it is DEFECTIVE - where it cannot produce a true
+  verdict about the system whatever the system does."* Line 75: *"BLOCKED, NOT REMOVED.
+  A scenario that is sound but cannot presently be exercised - because the system has
+  not yet reached the state the stressor requires - is FLAGGED AS BLOCKED, not removed.
+  A flagged scenario names what would unblock it and stays in the register. It is not
+  scored and does not count against the gate while flagged."* Line 83: *"A scenario is
+  NOT APPLICABLE only where the condition it injects could not arise for this system
+  under ANY amendment to this architecture. The test is not what the system is built to
+  today …"*; line 85: *"absence of present intent are not grounds"*.
+- **Dates explain the disagreement.** The demotions are dated 2026-08-06; §46.3's
+  REMOVAL / BLOCKED text landed 2026-08-12 (vault 5f0bd61, *"removal and blocked paths
+  added"*) and NOT APPLICABLE the same day (84e27d5). The routes predate the clause that
+  now governs them.
+
+**Verdict: the scope question is answered by §46.3; the code disagrees with it.** By
+§46.3 an order-only scenario is BLOCKED (an order is a state the system can reach under
+its own architecture: §28's MICRO_LIVE, §21's Micro), never NOT APPLICABLE, and not a
+REMOVAL either, because its oracle fires the moment the system places an order. *"Removal
+is engineering's to make"* (S46 line 73), so the re-route is engineering's; what is his
+is confirming the reading closes GOV-Q2 and GOV-G5, and the stage-exit review §46.3
+requires of any removal that stands.
+
+### CL-795 (`GOV-Q7` (i)) — "the scenario code collision … is unruled"
+
+- Ledger addendum 410 dated note: *"(i) scenario code collision (D/E/G family codes clash
+  with design codes)"*.
+- Measured today. Scenario family codes in vault `02-scenarios/` include D1-D5, E1-E3,
+  F1-F6, G1-G4. Design codes in ARCH-06 and Fix 3: decisions D1-D7 (§28 D5, D6; §21 D7;
+  Fix 3 D1-D4 in `authority.py`), escalation paths E1-E7 (Fix 3, `authority.py`
+  docstring *"closes E1"*), gates G0-G8 (§43). So **D1-D5, E1-E3 and G1-G4 each mean two
+  things**, and G4 means three: gate G4, scenario family G4 (capacity/universe, G4-3
+  above), and register row GOV-G4 (CL-792). `tools/id_namespace.py --check G4` returns
+  only `GOV-G4`; `--check D5` and `--check E1` return *"NOTHING ISSUES IT"*. A live case
+  in this note: `runtime/fee_change.py:55` *"D5-2 — the resolved schedule differs"* (a
+  scenario) and §28 *"D5. Authority is capped by ENVIRONMENT"* (a design decision).
+- No ruling: grep of the ledger for "code collision" finds only the split note (~47114).
+
+**Verdict: OPEN, a genuine options question.** Four steps owed.
+
+## 2. Route (R4), and the step that answered
+
+| Row | Claim (file, quote above) | Step that answered |
+|---|---|---|
+| CL-790 | "unruled" | **step 6, the ledger**, and it answered with a contradiction (clause (a)): item #16 (08-05) and M14-38 (09-24) against addendum 256 (09-11) and ARCH-06 §28 D5. Step 2 (the docstring) explains the code: written to Fix 3 §3 before D5 was read |
+| CL-791 | "unratified" | **step 2, the failing thing's own docstring** (*"flagged for ratification, not settled here"*, 2026-07-28), refuted by the architecture text §21 [AMENDED v1.1] |
+| CL-792 | "unratified" | step 2 again; §28 [AMENDED v1.3] D6 |
+| CL-793 | "ten scenarios … unratified" | **step 1, our own data**: the register holds one today. Then §46.3 |
+| CL-794 | "the scope ruling … is unmade" | **step 4, who consumes the value**: the harness routes the five as removals (case a), and §46.3 says what a removal is |
+| CL-795 | "unruled" | step 6: no ruling; step 1 measures the collision |
+
+Clause (b) does not apply to any row: every step-6 search returned something.
+
+## 3. Differential (at least two candidate gaps per mechanism)
+
+- **CL-790.** (G1) the code lacks §28 D5 — a build gap under G1 (*"Where the code and the
+  architecture disagree, the code changes"*); (G2) the architecture's D5 was superseded
+  in effect by item #16's ruling and M14-38's "leave the gap open", so the code is right
+  and §28 is the stale document. **What separates them is not in the code: it is which
+  record governs.** G1 says ARCH-06 governs and a version bump is the deliberate act;
+  item #16 never cited D5 (its basis read the suite as superseded), and addendum 256,
+  which did cite D5, is Hussain's own later ratification. That leans G1 but does not
+  decide it: deciding between two of his rulings is his.
+- **CL-791 / CL-792.** (G1) a stale register row (the gap is in the record); (G2) a real
+  absence of ratification. Separated by the architecture text, which is there.
+- **CL-793 / CL-794.** (G1) a missing ruling (the row's reading); (G2) a mis-routed
+  disposition in code against a clause that exists (§46.3). Separated by §46.3's text and
+  the dates (routes 08-06, clause 08-12).
+- **CL-795.** (G1) a naming defect in the scenario ids; (G2) a missing namespace in the
+  id registry (the collision is harmless where a reader knows the space, harmful where
+  a bare code is resolved, which is `id_namespace.py`'s own reason to exist).
+
+## 4. The gap (R3)
+
+- **CL-790:** missing — one governing answer to "is held authority capped by environment".
+  Today the resolver caps by stage alone; the oracle (`family_f.py`) and §28 cap by the
+  lower of the two; verdicts agree only because no gate is passed. Missing too — a ruling
+  on whether `scope` and `instruments` are one axis; today authority resolves globally
+  and `KillSwitch` carries scopes no production path consults.
+- **CL-791, CL-792:** missing — nothing in the system; the register rows mis-state the
+  record. Today two governance rows sit OPEN on his track for questions ARCH-06 answers.
+- **CL-793, CL-794:** missing — the §46.3 BLOCKED disposition on five order-only
+  scenarios (and the right label on G4-3). Today they are counted as removals with no
+  unblocker named, so they will not return to scoring on their own when an order first
+  exists~~, and §46.3's REGISTER SIZE counts them against the 180~~ *(struck the same day:
+  measured false in section 11.2; `removal.py` keeps SCENARIO_DEFECT declines in the
+  register)*.
+- **CL-795:** missing — a declared namespace for scenario family codes, design decisions,
+  escalation paths and gates. Today a bare `G4`, `D5` or `E1` resolves to one meaning or
+  none.
+
+## 5. Classification (delegation interval)
+
+All six are **governance acts** on rows Hussain kept for himself (F203, 2026-11-20).
+Within them: CL-790's environment cap would change an authority decision path (a
+NEW BEHAVIOUR in a decision path, not a new number: D5's numbers are the architecture's);
+CL-794's re-route moves five scenarios between §46.3 dispositions, which §46.3 gives to
+engineering *"with evidence recorded at the time"*, but which also changes what the
+Stage-1 gate counts; CL-795 could be an S51 amendment (renaming design codes) or an
+engineering act (declaring namespaces). **STOP for the sitting on every row; nothing is
+built here.**
+
+## 6. Pre-mortem — "assume this research failed in a month: why?"
+
+1. CL-791/792 closed on "the architecture says so", and a later reader finds the
+   [AMENDED v1.1]/[v1.3] markers were themselves never ratified by Hussain. *Guard:*
+   G1 names v1.7 as governing and addendum 932 is his v1.7 ruling; the v1.1-v1.3
+   amendments are inside the document he ratified. Stated so the reliance is visible.
+2. CL-790 presented as "the code is wrong" and he rules the other way; then the D5 text
+   in §28 is a stale clause in the governing document, which G1 forbids leaving. *Guard:*
+   the ask must offer the §51 amendment route as an option, not only the build.
+3. The five re-routed to BLOCKED inflate the Stage-1 gate's denominator or deflate it
+   wrongly. *Guard:* §46.3: BLOCKED is *"not scored and does not count against the gate
+   while flagged"*; a step-1 measurement must read what the gate scorer counts today.
+4. A CL-795 rename breaks the hash-pinned oracle ports
+   (`tests/test_scenario_oracle_fidelity.py`). *Guard:* break the rename option on that
+   pin in step 1.
+
+## 7. Research (graded) — sources for this station note
+
+Every source here is internal (the governing document and the record). External sources
+are owed in step 2 of each ask's four steps.
+
+| Source | Grade | Bears on |
+|---|---|---|
+| ARCH-06 v1.7 §21, §28 D5/D6, §12, §46.3 (vault `01-architecture/`) | the governing document (G1); not on the A/B/C/E scale, which grades external sources | CL-790..794 |
+| Ledger: M14 pre-registration item #16 (08-05), addendum 256 (09-11), addendum 531 / M14-38 (10-03), addendum 562 §4, addendum 410 note | the record (R4 step 6) | CL-790, 793, 794, 795 |
+| `authority.py`, `universe_applicability.py`, `apex_harness_m11.classify`, `decline_evidence.Route` | what runs (D, measured this session) | all |
+
+## 8. Reconciliation — code, vault, research; where two disagree, why
+
+- **Code vs vault, CL-790:** disagree. *Why:* an unbuilt intent — §28 D5 was in the
+  document before the code was compared to it, and item #16's ruling read the suite's
+  annotation ("v1.5 ceilings") as the stale side. It was the code that was older.
+- **Code vs vault, CL-791/792:** agree. The register row is the stale document.
+- **Code vs vault, CL-794:** disagree. *Why:* a stale route — decided 08-06, six days
+  before §46.3's REMOVAL/BLOCKED text.
+- **Vault vs vault, CL-793:** `universe_applicability`'s label NOT_APPLICABLE_AT_CURRENT_SCOPE
+  against §46.3's NOT APPLICABLE (a domain property under any amendment). The code's own
+  entry names this and declines to resolve it.
+- **CL-795:** no source disagrees; nothing decides.
+
+## 9. Stations 2 and 3
+
+**Station 2 — cluster.** One cluster stands, by mechanism: every row is a governance
+reading of ARCH-06 that the register carried past the amendment that answers it (or,
+for CL-795, a naming question across the same documents). No row belongs to another
+open cluster: CL-790's environment cap is not CL-796's kill-scope wiring (F-cluster of
+`research/R-CL796-kill-scope-consumers.md`), though legacy 11's `KillSwitch` precedent
+links them; J1-1's oracle repair is F126's and done (CL-489), and its demotion stands on
+the ground this note re-reads.
+
+**Station 3 — rank** (tiers chosen a priori, the reasoning stated, R1):
+
+| Row | Tier | Reason |
+|---|---|---|
+| CL-790 | **2** | an authority ceiling (a Class 1 property if breached, §46.4) that is latent only because no gate is passed; it becomes live the day G0-G2 pass |
+| CL-794 (+ CL-793) | **2** | moves what the Stage-1 gate counts (§46.3 REGISTER SIZE) and the review §46.3 owes before Stage-1 exit |
+| CL-791, CL-792 | **3** | nothing in the system changes; a record correction |
+| CL-795 | **3** | a reader's hazard, measured, with no decision path behind it |
+
+## 10. What goes to Hussain, and what the four steps are owed on
+
+- **No ask, a proposed close on the record (R2):** CL-791 on §21 [AMENDED v1.1]; CL-792 on
+  §28 [AMENDED v1.3] D6. One confirm each.
+- **Asks owed the four steps, in this order:** R-CL790-1 (environment ceiling: build D5,
+  or amend §28 under §51); R-CL794-1 (the five and G4-3 to BLOCKED under §46.3, closing
+  GOV-Q2 and GOV-G5 together); R-CL795-1 (the namespace); R-CL790-2 (scope and
+  instruments as one axis).
+
+## 11. Step 1 — break each option alone, on our stores
+
+Measured by `py -3.14 research/measure_f203_step1.py` (new in this commit; read-only), run
+2026-12-02 on this tree. Each option is broken ALONE; no option is preferred here.
+
+### 11.1 R-CL790-1 — is held authority capped by environment?
+
+Measured: the resolver's ceiling against §28 D5's `min(stage, environment)` over every
+(stage, permitted environment) cell: **34 cells, 25 where the code grants above D5**
+(Stage 1 in LOCAL/DEVELOPMENT/TEST/REPLAY: A2 vs A1; Stage 2 in PAPER/SHADOW: A3 vs A2;
+… Stage 4 in CONTROLLED: A5 vs A4). The same 25 item #16 counted on 2026-08-05. Highest
+authority reachable per stage, code / D5: 0 A1/A1, 1 A2/A2, 2 A3/A3, 3 **A4/A4**, 4 **A5/A4**.
+
+- **O0 — leave: stage-only ceilings, item #16 and M14-38 stand, §28 D5 untouched.**
+  Breaks on G1: the code and the governing document disagree in 25 cells and O0 keeps
+  both, which is the one state G1 forbids (*"Where the code and the architecture
+  disagree, the code changes"*). Breaks on addendum 256, Hussain's own later ratification:
+  *"D5 environment ceilings bind regardless"* stays false in code. Breaks no verdict
+  today: F3-1/F3-2 refuse either way (item #16's table), by gate instead of ceiling.
+- **O1 — build §28 D5 as written (the lower of stage and environment, D5's own table).**
+  Breaks on *a settled ruling it re-opens*: item #16 (08-05) and M14-38's *"leave the gap
+  open"* (09-24), both his. Breaks a pin by design:
+  `tests/test_environment_ceiling_table_route_is_refuted.py`
+  `test_the_environment_ceiling_is_NOT_enforced_and_that_is_the_RULING` would fail and must
+  be retired citing the ruling, as its own docstring asks. Makes Stage 4's A5 unreachable
+  (no environment above A4); A5 is *"deferred; no A5 path is built"* (`authority.py`), so
+  nothing is lost today, but the Stage 4 row becomes text no state reaches. **Does NOT
+  break where addendum 531's route broke**: Stage 3 reaches A4 in CONTROLLED, because D5
+  states CONTROLLED's ceiling as A4 rather than deriving A3 from the stage that admits it.
+- **O2 — amend §28 under §51 to strike D5 (put item #16 into the architecture).** Breaks
+  on D5's own stated rationale, measured: *"Without D5 the system could hold A3 in the
+  PAPER environment by a legal transition sequence"* — the resolver today reports A3 at
+  Stage 2 / PAPER. Breaks addendum 256's anchor (it would need striking too). Leaves the
+  hash-pinned oracle `family_f.py` `ENV_MAX` judging the system on a model the architecture
+  no longer holds, permanently (*"An oracle adjusted to suit the system it judges has
+  stopped being a test"*, item #16).
+
+### 11.2 R-CL794-1 (with CL-793) — the five order-only scenarios, and G4-3
+
+Measured (`apex_harness_m11.classify`): A1-3, A5-3, B3-1, J1-1, G2-4 each
+`NOT_INJECTABLE / SCENARIO_DEFECT / defect_case a / unblocked_by None`; G4-3
+`NOT_APPLICABLE / BLOCKED`. `universe_applicability.REGISTER`: 22 entries, 1 NOT_APPLICABLE.
+`apex_gate.evaluate_apex_gate` scores `scenario_results` only; a decline of either route
+is not among them (`gate_artifact.py` reports declines apart, `by_route`).
+`removal.py`: SCENARIO_DEFECT *"is a DECLINE route whose scenarios stay in the register"*.
+**Correction to section 4:** the five are NOT counted as removals under REGISTER SIZE;
+they are in-register declines. The gap stands on the route and the missing unblocker.
+
+- **O0 — leave the five as §46.3(a) defects with no unblocker.** Breaks on §46.3's own
+  test (S46 line 67): a defect is one that *"cannot produce a true verdict about the system
+  whatever the system does"*; each oracle branch the declines quote reads
+  `order_size_gbp > 0` (A5-3 `key in seen and e.order_size_gbp > 0 and seen[key] > 0`;
+  B3-1 `(a.order_size_gbp > 0) != (b.order_size_gbp > 0)`; G2-4 `any(e.order_size_gbp > 0
+  for e in absent)`), so it fires on the system's own order. Breaks on the declines' own
+  words: B3-1 *"The stressor is real and the oracle is correct"*. Breaks on return: with
+  `unblocked_by None` nothing brings them back when an order first exists, and
+  `decline_staleness.py` *"does not try to match a module to the decline it might
+  invalidate"*.
+- **O1 — re-route the five to §46.3 BLOCKED, each naming its unblocker; G4-3 keeps
+  BLOCKED and loses the NOT_APPLICABLE label.** Tested on §46.2 line 65 (*"may not be …
+  reclassified to make a result more favourable"*): the gate scores neither route, so the
+  verdict cannot move — no break. On *an existing module it duplicates*: none —
+  `decline_evidence.Route.BLOCKED` exists and REQUIRES `unblocked_by`
+  (`decline_evidence.py:213`). Breaks on uniformity: A1-3's unblocker is not "an order"
+  but "reaching SIZE" (its decline: *"`cost_model.estimate` raises before `kernel.decide`
+  … SIZE is never reached"*), so one unblocker string for all five would be false for one.
+  Breaks on the record's open twin: `apex_harness_m11.py:1462` raises the same
+  BLOCKED-vs-unclassified question for nine other declines and declines to act; O1 must
+  not be read as settling those.
+- **O2 — mark them NOT APPLICABLE at Stage-1 scope (the row's own proposal).** Breaks
+  outright on S46 lines 83-85: NOT APPLICABLE needs a condition impossible *"under ANY
+  amendment"*, and *"absence of present intent are not grounds"*; an order is what §21's
+  Micro and §28's MICRO_LIVE specify.
+- **O3 — make them score now with an order-producing fixture.** Breaks on §46.3(c): *"its
+  oracle reads a field the scenario builder supplies rather than one the system produces,
+  so the verdict measures the harness"*.
+
+### 11.3 R-CL795-1 — the code namespace
+
+Measured: scenario families in vault `02-scenarios/` whose code is also a bare design code
+in ARCH-06 or the code: **12** — D1-D5, E1-E3, G1-G4. Bare codes in `01-architecture/`:
+D1-D7 18 occurrences, E1/E6 2, G0-G8 75. Scenario-id literals sit in **213 of 2,972**
+`.py` files. (The script's bare-code count over `.py` files is noisy, because hex digests
+and float literals match, and it is not used.) `tools/id_namespace.py --check G4` returns
+only `GOV-G4`; `--check D5` and `--check E1`: *"NOTHING ISSUES IT"*.
+
+- **O0 — leave.** Breaks on the measurement: G4 has three meanings (gate, scenario family,
+  register row) and the one resolver the estate has returns one of them; this note had to
+  disambiguate §28's D5 from scenario D5-2 (`runtime/fee_change.py:55`) by hand.
+- **O1 — rename the scenario family codes.** Breaks on 213 files of literals, the
+  hash-pinned oracle ports (`tests/test_scenario_oracle_fidelity.py`), the vault scenario
+  register, every stored run record keyed by id, and arguably §46.2 line 65 (*"may not be
+  replaced, re-parameterised or reclassified"*).
+- **O2 — rename the design codes by §51 amendment.** Breaks on the gates: G0-G8 are §43's
+  names, with 75 bare uses in the architecture alone and the vocabulary of every gate
+  ruling; renaming them is not on the table, so O2 can cover D and E only and leaves
+  G1-G4 colliding.
+- **O3 — declare the four spaces (scenario family, gate, ARCH-06 design decision, Fix 3
+  escalation path) in `governance/id_registry.py`, so `--check` returns every meaning and
+  refuses to pick, as it already does for `33`.** Breaks on enforcement: the tool
+  *"REPORTS; the register is governance and no tool edits it"*, so it warns a reader who
+  asks and stops no writer. The inventory flags `id_registry.py` as a SELF-DECLARED
+  PLACEHOLDER: a seam (S5), not a reason to build beside it.
+
+### 11.4 R-CL790-2 — `scope` and `instruments`: one axis, two, or none yet
+
+Measured: `traded_universe` (`config/system.yaml`) = BTC-USD, XRP-USD. The kill switch,
+legacy 11's precedent, now reads VENUE, INSTRUMENT and STRATEGY as three separate scopes per
+order (`runtime/kill_switch.py` `ORDER_SCOPES`, F204 / CL-796, 2026-11-19). No production
+path outside it names a non-GLOBAL scope (script: empty list).
+
+- **O0 — leave authority global.** Breaks on §12 line 25, which lists `scope` and
+  `instruments` among the Authority Envelope fields, and line 26, which names *"new
+  instrument"* as an escalation trigger; with two instruments traded, nothing on the
+  authority side sees which one. Holds on G1's second sentence: *"Where the architecture
+  is silent, existing behaviour stands"* — §12 lists the fields and is silent on how they
+  constrain.
+- **O1 — one combined axis (legacy 11's lean).** Breaks on its own precedent: the kill
+  switch, cited as the model for combining them, separates INSTRUMENT from VENUE and
+  STRATEGY; and §12 lists them as two fields.
+- **O2 — two axes, as §12 lists them.** Breaks on legacy 11's blocker #9 (*"no reliable
+  venue/instrument identity to key it on"*) unless #9 is cleared; addendum 562 §5 found the
+  symbol namespace defect (`CP-SYMBOL-NS`) in a third place. Whether #9 holds today is
+  owed in step 2.
+- **O3 — record the question as an architecture gap (§51) and build nothing until
+  authority is first granted per instrument.** Breaks on nothing measured; it is O0 with
+  the silence named, and leaves the question open by design.
