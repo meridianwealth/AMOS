@@ -45,7 +45,21 @@ ARMS, PRE-REGISTERED (written before the first run):
      break-even window in every world (cost margin, never wider); the
      pilot measurement repeated under it.
 GREEN iff 1, 3 and 6 hold and 2 shows the stated shape; 4 and 5 are
-measurements. Artifact: artifacts/mc_size_verdict.json.
+measurements. Artifact: ~~artifacts/mc_size_verdict.json~~ (the RED record of
+2026-09-22, kept as history under S6) artifacts/mc_size_verdict_rcl467.json
+since the arm-2 repair below.
+
+ARCH-06 §46.3 REPAIR OF ARM 2, 2026-12-02 (R-CL467-1, RULED by Hussain,
+"yes", ledger addendum 1011; built by session A2 under F123 / CL-467). Arm 2's
+"fall to zero far from it" was read as the farthest bin's rate being EXACTLY
+0.0, which no finite run delivers (0.001401 over n=19,986 at n=200). It now
+reads: the one-sided 95% Clopper-Pearson UPPER limit of the farthest bin's
+disagreement rate, at the run's own n, is below 0.005 (one in 200, the
+smallest rate a 200-world arm of this gate resolves: chosen a priori in 1011,
+not fitted; any bound above 0.0020 would pass today's run). The shape's other
+two clauses are unchanged, and so are arms 1, 3 and 6. Arm 3's bars STAND:
+its 0.881 at n=200 is the measured conservatism of B', and that one clause is
+an ACCEPTED RED under R-CL474-1, ruled in the same addendum.
 """
 from __future__ import annotations
 
@@ -61,6 +75,40 @@ N_WORLDS = 4000
 Z = 1.645
 SIZES_USD = (33.0, 100.0, 330.0, 1000.0, 3300.0, 10000.0, 33000.0, 100000.0)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+#: R-CL467-1 (addendum 1011): the farthest bin's upper limit must be below this, at this confidence
+ARM2_FAR_UPPER_BOUND = 0.005
+ARM2_CONFIDENCE = 0.95
+#: the gate's record since R-CL467-1; artifacts/ is append-only, so the 2026-09-22 record stays
+RECORD = "mc_size_verdict_rcl467.json"
+
+
+def ucl95(x: int, n: int) -> float:
+    """The one-sided Clopper-Pearson upper limit of a rate of `x` events in `n`, at
+    ARM2_CONFIDENCE: the p at which P(X <= x | n, p) = 1 - ARM2_CONFIDENCE (Clopper & Pearson
+    1934), which is the ARM2_CONFIDENCE quantile of Beta(x + 1, n - x)."""
+    if x >= n:
+        return 1.0
+    from scipy.stats import beta
+    return float(beta.ppf(ARM2_CONFIDENCE, x + 1, n - x))
+
+
+def arm2_shape(arm2: dict):
+    """Arm 2's stated shape, per n: the nearest-breakeven bin has a rate, disagreement falls with
+    distance (nearest above the [1,2) bin), and the FARTHEST bin's upper limit is below
+    ARM2_FAR_UPPER_BOUND (R-CL467-1). Returns (ok, why-lines)."""
+    why = []
+    for name, ser in sorted(arm2.items()):
+        far = ser[-1]
+        if ser[0]["disagree_rate"] is None:
+            why.append(f"arm2 {name}: the nearest-breakeven bin has no disagreement rate")
+        elif not (ser[0]["disagree_rate"] > ser[2]["disagree_rate"]):
+            why.append(f"arm2 {name}: disagreement does not fall with distance from breakeven")
+        elif far["n"] == 0 or ucl95(far["disagree"], far["n"]) >= ARM2_FAR_UPPER_BOUND:
+            lim = ucl95(far["disagree"], far["n"]) if far["n"] else 1.0
+            why.append(f"arm2 {name}: the farthest bin {far['se_from_breakeven']} disagrees "
+                       f"{far['disagree']} of {far['n']:,}, upper 95% limit {lim:.6f} >= "
+                       f"{ARM2_FAR_UPPER_BOUND} (R-CL467-1, addendum 1011)")
+    return (not why), why
 
 
 def cost_curve(k: float, *, rate_bps: float, min_fee_usd: float, spread_bps: float,
@@ -114,8 +162,11 @@ def main() -> int:
         shape = []
         for lo, hi in zip(bins, bins[1:]):
             sel = (dist >= lo) & (dist < hi)
+            k = int(dis[sel].sum())
             shape.append({"se_from_breakeven": f"[{lo},{hi})", "n": int(sel.sum()),
-                          "disagree_rate": float(dis[sel].mean()) if sel.any() else None})
+                          "disagree": k,
+                          "disagree_rate": float(dis[sel].mean()) if sel.any() else None,
+                          "ucl95": ucl95(k, int(sel.sum())) if sel.any() else None})
         arm2[str(n)] = shape
         # window recovery: viable sizes are a suffix of the grid (cost falls with size)
         true_lo = np.array([next((j for j in range(len(costs)) if truth[w, j]), len(costs)) for w in range(N_WORLDS)])
@@ -170,8 +221,9 @@ def main() -> int:
     rep["arm5_cost_ratio_A_over_Bprime"] = len(SIZES_USD)
     ok3 = all(v["window_within_one_step"] >= 0.95 for k, v in arm3.items() if k == "200") and \
         all(v["window_inside_truth"] >= 0.95 for k, v in arm3.items() if k == "30")
-    shape_ok = all(s[0]["disagree_rate"] is not None and s[-1]["disagree_rate"] == 0.0
-                   and s[0]["disagree_rate"] > s[2]["disagree_rate"] for s in arm2.values())
+    # ~~shape_ok = ... s[-1]["disagree_rate"] == 0.0 ...~~ the exact zero, repaired under
+    # R-CL467-1 (addendum 1011): the farthest bin's upper 95% limit below ARM2_FAR_UPPER_BOUND
+    shape_ok, shape_why = arm2_shape(arm2)
     rep["verdict"] = "GREEN" if (arm1_ok and ok3 and shape_ok and arm6_ok) else "RED"
 
     # WHY, named. The verdict was a single word inside a JSON dump, so this
@@ -192,26 +244,9 @@ def main() -> int:
                 why.append(f"arm3 n=30 window_inside_truth "
                            f"{v['window_inside_truth']:.5f} < 0.95 "
                            "(pre-registered)")
-    if not shape_ok:
-        for name, ser in sorted(arm2.items()):
-            if ser[0]["disagree_rate"] is None:
-                why.append(f"arm2 {name}: the nearest-breakeven bin has no "
-                           "disagreement rate")
-            elif ser[-1]["disagree_rate"] != 0.0:
-                why.append(
-                    f"arm2 {name}: the farthest bin "
-                    f"{ser[-1]['se_from_breakeven']} disagrees at "
-                    f"{ser[-1]['disagree_rate']:.6f} over n="
-                    f"{ser[-1]['n']:,}, and the pre-registered shape asks for "
-                    "EXACTLY 0.0 — an exact zero on a Monte Carlo rate, which "
-                    "4,000 worlds cannot deliver. **Reported, not relaxed:** "
-                    "the arm was written before the first run and R3 forbids "
-                    "moving a check to suit a build. It is a candidate for "
-                    "the pre-registration's own repair route (ARCH-06 "
-                    "§46.3), which is a separate act with its own ruling")
-            elif not (ser[0]["disagree_rate"] > ser[2]["disagree_rate"]):
-                why.append(f"arm2 {name}: disagreement does not fall with "
-                           "distance from breakeven")
+    # (the exact-zero WHY line of 2026-10-03, which named the §46.3 repair route, is retired:
+    # that repair is R-CL467-1, addendum 1011; arm2_shape names each clause that fails)
+    why.extend(shape_why)
     if not arm6_ok:
         why.append("arm6 speed limit: the A and B' speed-limit windows "
                    "disagree, or the speed-limit window is not a subset of "
@@ -221,7 +256,7 @@ def main() -> int:
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
     gate_report.write_record(json.dumps(rep, indent=1, default=float),
-                             os.path.join(ROOT, "artifacts", "mc_size_verdict.json"))
+                             os.path.join(ROOT, "artifacts", RECORD))
     print(json.dumps({k: v for k, v in rep.items() if k != "arm2_disagreement_shape"}, indent=1, default=float))
     print(json.dumps(rep["arm2_disagreement_shape"], indent=1))
     print()
