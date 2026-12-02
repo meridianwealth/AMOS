@@ -1,7 +1,9 @@
 {
- "addendum": 1475,
+ "addendum": 1514,
  "cluster": "F119-S28-RELEASE-FLOW",
  "dispositions": {
+  "1027": "DONE",
+  "1031": "DONE",
   "953": "DONE",
   "960": "DONE"
  },
