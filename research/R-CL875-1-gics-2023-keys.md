@@ -188,3 +188,43 @@ Pooling: each criterion is scored per option, per vintage (2023 rows; pre-2023 r
 - Which names a vendor will serve tomorrow. U1 to U3 are plausible shapes, not a forecast.
 - Whether the owner will answer q2 (V and MA) one way or the other. The gate scores parity; S6's reach is o1's, reported but not recommended.
 - Industry-level unknowns: a row whose industry name is unknown but whose sub-industry name is known reads by its sub-industry, as shipped.
+
+## 5. Step 4 — results of the GICS-vintage gate (R-CL875-1)
+
+*Added 2026-12-02 in the same commit as the record `artifacts/cl875_gics_vintage/run1_seeds_875_1875_20261202.json`. The pre-registration is commit ff318f7a. The gate is `scripts/mc_cl875_1_gics_vintage.py`, committed alone at 3ef66a56, after the pre-registration. It was run once as committed, on seeds 875, 1875 and 20261202, over 322 known rows, 300 planted unknown rows per seed, and the live cache's 60 instruments.*
+
+**Simulation leg:** scripts/mc_cl875_1_gics_vintage.py
+
+### The verdict, as pre-registered: r PASSES
+
+| | 875 | 1875 | 20261202 |
+|---|---|---|---|
+| G1 (o0 reproduces the shipped `gic_exclusion` on every known row) | holds | holds | holds |
+| G2 (the three CL-875 misses read False under o0; 2023 "Diversified Financial Services" reads True) | holds | holds | holds |
+| G3 (every cached sub-industry name is on the known list) | holds | holds | holds |
+| G4 (no planted name is on the known list) | holds | holds | holds |
+| r: K1 to K5, every cell | **holds** | **holds** | **holds** |
+
+**Discrimination, as expected on every seed** (seed 875's counts; the other two seeds fail the same cells):
+
+| option | failing cells | counts (seed 875) |
+|---|---|---|
+| o0 (shipped) | K1 2023; K3 U1, U2, U3 | K1: 3 (Multi-Sector Holdings, Specialized Finance, Commercial & Residential Mortgage Finance); K3: 88, 90, 91 of 100 |
+| o1 | K2 2023; K3 U1, U2, U3 | K2: 1 (Transaction & Payment Processing Services); K3: 87, 87, 90 of 100 |
+| o2 | K3 U1, U2, U3 | 88, 90, 91 of 100 |
+| r | none | 0 |
+
+**What the run adds beyond the pre-registration's expectation.**
+- **Vendor drift on an excluded name reads clean today.** Under o0, o1 and o2 the planted U3 row "Movies and Entertainment" (the known name with "&" written "and") reads `excluded: False`, as does "Movies & Entertainment (New Name)" (U1). A spelling change, not only a taxonomy revision, admits an excluded business on the shipped map. r reads both None.
+- **K5:** no cached instrument changes verdict under any option (0 of 60). r costs nothing on today's store.
+
+**The honest limit of K3 for r.** r reads every name off its list as None BY DEFINITION, so K3 cannot fail for r unless a planted row's sub-industry or industry is a key. The gate's evidence for r is therefore K4 (r does not swallow any of the 322 known rows into None) and K5 (no cached report moves), together with the discrimination: K3 is what separates r from o2, not a test r could have failed. Recorded so the PASS is not read as more than it is.
+
+**Agreement:** (results, 2026-12-02) the three legs agree. The research (S1, S4 and the MSCI structure workbook, all B, owners named) settles the 2023 change set and the full name list; the code (`gic_exclusion`, reproduced by G1) and the store (the cache, G3 and K5) agree with it; and the gate confirms parity (o2's keys) closes K1 without opening K2. **They disagree in one place, and it is the second question:** S6, the one source arguing the other way, keys on the whole of group 4020 and so reaches V and MA (o1, which fails K2 here BY DESIGN, because K2 scores parity, not S6's reach). That is a choice between boards, left to Hussain with no engineering recommendation.
+
+### The ask (R-CL875-1)
+
+1. **q1: adopt r** (o2's three keys + the sourced known-name list + an unknown sub-industry name reads UNMEASURED, never clean), built PROVISIONAL now under the standing rule that a ruling never parks a build. **Recommended.** Today it changes no cached verdict (K5); at B1 it keeps a mortgage lender, a specialized-finance company and a multi-sector holding company excluded on the GICS leg, and makes the next rename or misspelling fail closed.
+2. **q2: widen to S6's reach** (exclude all of 2023 group 4020, which takes in Transaction & Payment Processing Services, the 2023 home of V and MA, today LOOK on the TABLE)? **No engineering recommendation.** Under r the answer stays as before 2023: not excluded on this leg.
+
+**What breaks this if wrong (break-test to carry with the ask):** a vendor that serves a third vintage, or its own labels, would turn its rows UNMEASURED under r; the basis names the string, and G3 (every cached name known) is the check to run on any new fundamentals fetch.

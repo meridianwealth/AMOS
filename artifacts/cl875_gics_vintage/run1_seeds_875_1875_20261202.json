@@ -1,0 +1,854 @@
+{
+ "gate": "mc_cl875_1_gics_vintage",
+ "R24": {
+  "red": [
+   "o0 (shipped): a 2023 Financial Services sub-industry the old map excluded reads clean (K1).",
+   "o1: Transaction & Payment Processing Services, clean before 2023, reads excluded (K2).",
+   "o2: a planted unknown sub-industry name reads clean (K3)."
+  ],
+  "green": [
+   "r: every known row reads its parity truth, every unknown name reads excluded or None, and no cached instrument changes verdict (K1-K5)."
+  ],
+  "same_path": "All four readers score the same rows, drawn from one name file and one planted-row generator; r differs from o2 only by the known-name list.",
+  "seeds": {
+   "fixed": [
+    875,
+    1875
+   ],
+   "fresh": [
+    20261202
+   ]
+  }
+ },
+ "names_file": "artifacts\\cl875_gics_vintage\\gics_names_2026-12-02.json",
+ "cache_instruments": 60,
+ "seeds": [
+  875,
+  1875,
+  20261202
+ ],
+ "verdict_r": "PASS",
+ "discrimination_as_expected": {
+  "o0": true,
+  "o1": true,
+  "o2": true
+ },
+ "runs": [
+  {
+   "seed": 875,
+   "plants": {
+    "G1_o0_reproduces_shipped": true,
+    "G2_defect_reproduces": true,
+    "G3_cache_names_known": true,
+    "G4_planted_names_unknown": true
+   },
+   "void": false,
+   "options": {
+    "o0": {
+     "cells": {
+      "K1|2023": {
+       "fails": 3,
+       "examples": [
+        "Multi-Sector Holdings",
+        "Specialized Finance",
+        "Commercial & Residential Mortgage Finance"
+       ]
+      },
+      "K2|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K1|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U1": {
+       "fails": 88,
+       "examples": [
+        "Diversified REITs & Related",
+        "Services Estate Real",
+        "Oil & Gas Storage & Transportation & Related",
+        "Distributors Services",
+        "Movies & Entertainment (New Name)"
+       ]
+      },
+      "K3|U2": {
+       "fails": 90,
+       "examples": [
+        "Personal Steel",
+        "Holdings Telecom",
+        "Thrifts Airlines",
+        "Marine Electronic",
+        "Support Communications"
+       ]
+      },
+      "K3|U3": {
+       "fails": 91,
+       "examples": [
+        "gas utilities",
+        "Movies and Entertainment",
+        "integrated telecommunication services",
+        "commercial printing",
+        "internet services & infrastructure"
+       ]
+      },
+      "K5|cache": {
+       "fails": 0,
+       "examples": []
+      }
+     },
+     "holds": false,
+     "failing": [
+      "K1|2023",
+      "K3|U1",
+      "K3|U2",
+      "K3|U3"
+     ]
+    },
+    "o1": {
+     "cells": {
+      "K1|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|2023": {
+       "fails": 1,
+       "examples": [
+        "Transaction & Payment Processing Services"
+       ]
+      },
+      "K4|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K1|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U1": {
+       "fails": 87,
+       "examples": [
+        "Diversified REITs & Related",
+        "Services Estate Real",
+        "Oil & Gas Storage & Transportation & Related",
+        "Distributors Services",
+        "Movies & Entertainment (New Name)"
+       ]
+      },
+      "K3|U2": {
+       "fails": 87,
+       "examples": [
+        "Personal Steel",
+        "Holdings Telecom",
+        "Thrifts Airlines",
+        "Marine Electronic",
+        "Support Communications"
+       ]
+      },
+      "K3|U3": {
+       "fails": 90,
+       "examples": [
+        "gas utilities",
+        "Movies and Entertainment",
+        "integrated telecommunication services",
+        "commercial printing",
+        "internet services & infrastructure"
+       ]
+      },
+      "K5|cache": {
+       "fails": 0,
+       "examples": []
+      }
+     },
+     "holds": false,
+     "failing": [
+      "K2|2023",
+      "K3|U1",
+      "K3|U2",
+      "K3|U3"
+     ]
+    },
+    "o2": {
+     "cells": {
+      "K1|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K1|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U1": {
+       "fails": 88,
+       "examples": [
+        "Diversified REITs & Related",
+        "Services Estate Real",
+        "Oil & Gas Storage & Transportation & Related",
+        "Distributors Services",
+        "Movies & Entertainment (New Name)"
+       ]
+      },
+      "K3|U2": {
+       "fails": 90,
+       "examples": [
+        "Personal Steel",
+        "Holdings Telecom",
+        "Thrifts Airlines",
+        "Marine Electronic",
+        "Support Communications"
+       ]
+      },
+      "K3|U3": {
+       "fails": 91,
+       "examples": [
+        "gas utilities",
+        "Movies and Entertainment",
+        "integrated telecommunication services",
+        "commercial printing",
+        "internet services & infrastructure"
+       ]
+      },
+      "K5|cache": {
+       "fails": 0,
+       "examples": []
+      }
+     },
+     "holds": false,
+     "failing": [
+      "K3|U1",
+      "K3|U2",
+      "K3|U3"
+     ]
+    },
+    "r": {
+     "cells": {
+      "K1|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K1|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U1": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U2": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U3": {
+       "fails": 0,
+       "examples": []
+      },
+      "K5|cache": {
+       "fails": 0,
+       "examples": []
+      }
+     },
+     "holds": true,
+     "failing": []
+    }
+   },
+   "n_known": 322,
+   "n_unknown": 300
+  },
+  {
+   "seed": 1875,
+   "plants": {
+    "G1_o0_reproduces_shipped": true,
+    "G2_defect_reproduces": true,
+    "G3_cache_names_known": true,
+    "G4_planted_names_unknown": true
+   },
+   "void": false,
+   "options": {
+    "o0": {
+     "cells": {
+      "K1|2023": {
+       "fails": 3,
+       "examples": [
+        "Multi-Sector Holdings",
+        "Specialized Finance",
+        "Commercial & Residential Mortgage Finance"
+       ]
+      },
+      "K2|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K1|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U1": {
+       "fails": 90,
+       "examples": [
+        "Trucking Services",
+        "Products Leisure",
+        "Cable & Satellite (New Name)",
+        "Integrated Oil & Gas (New Name)",
+        "Specialized Finance (New Name)"
+       ]
+      },
+      "K3|U2": {
+       "fails": 89,
+       "examples": [
+        "Fuels Automotive",
+        "Metal Regional",
+        "Luxury Services",
+        "Office Coal",
+        "Education Tower"
+       ]
+      },
+      "K3|U3": {
+       "fails": 94,
+       "examples": [
+        "home improvement retail",
+        "oil & gas drilling",
+        "research & consulting services",
+        "publishing",
+        "consumer electronics"
+       ]
+      },
+      "K5|cache": {
+       "fails": 0,
+       "examples": []
+      }
+     },
+     "holds": false,
+     "failing": [
+      "K1|2023",
+      "K3|U1",
+      "K3|U2",
+      "K3|U3"
+     ]
+    },
+    "o1": {
+     "cells": {
+      "K1|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|2023": {
+       "fails": 1,
+       "examples": [
+        "Transaction & Payment Processing Services"
+       ]
+      },
+      "K4|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K1|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U1": {
+       "fails": 87,
+       "examples": [
+        "Trucking Services",
+        "Products Leisure",
+        "Cable & Satellite (New Name)",
+        "Integrated Oil & Gas (New Name)",
+        "Oil & Gas Storage & Transportation & Related"
+       ]
+      },
+      "K3|U2": {
+       "fails": 88,
+       "examples": [
+        "Fuels Automotive",
+        "Metal Regional",
+        "Luxury Services",
+        "Office Coal",
+        "Education Tower"
+       ]
+      },
+      "K3|U3": {
+       "fails": 93,
+       "examples": [
+        "home improvement retail",
+        "oil & gas drilling",
+        "research & consulting services",
+        "publishing",
+        "consumer electronics"
+       ]
+      },
+      "K5|cache": {
+       "fails": 0,
+       "examples": []
+      }
+     },
+     "holds": false,
+     "failing": [
+      "K2|2023",
+      "K3|U1",
+      "K3|U2",
+      "K3|U3"
+     ]
+    },
+    "o2": {
+     "cells": {
+      "K1|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K1|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U1": {
+       "fails": 90,
+       "examples": [
+        "Trucking Services",
+        "Products Leisure",
+        "Cable & Satellite (New Name)",
+        "Integrated Oil & Gas (New Name)",
+        "Specialized Finance (New Name)"
+       ]
+      },
+      "K3|U2": {
+       "fails": 89,
+       "examples": [
+        "Fuels Automotive",
+        "Metal Regional",
+        "Luxury Services",
+        "Office Coal",
+        "Education Tower"
+       ]
+      },
+      "K3|U3": {
+       "fails": 94,
+       "examples": [
+        "home improvement retail",
+        "oil & gas drilling",
+        "research & consulting services",
+        "publishing",
+        "consumer electronics"
+       ]
+      },
+      "K5|cache": {
+       "fails": 0,
+       "examples": []
+      }
+     },
+     "holds": false,
+     "failing": [
+      "K3|U1",
+      "K3|U2",
+      "K3|U3"
+     ]
+    },
+    "r": {
+     "cells": {
+      "K1|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K1|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U1": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U2": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U3": {
+       "fails": 0,
+       "examples": []
+      },
+      "K5|cache": {
+       "fails": 0,
+       "examples": []
+      }
+     },
+     "holds": true,
+     "failing": []
+    }
+   },
+   "n_known": 322,
+   "n_unknown": 300
+  },
+  {
+   "seed": 20261202,
+   "plants": {
+    "G1_o0_reproduces_shipped": true,
+    "G2_defect_reproduces": true,
+    "G3_cache_names_known": true,
+    "G4_planted_names_unknown": true
+   },
+   "void": false,
+   "options": {
+    "o0": {
+     "cells": {
+      "K1|2023": {
+       "fails": 3,
+       "examples": [
+        "Multi-Sector Holdings",
+        "Specialized Finance",
+        "Commercial & Residential Mortgage Finance"
+       ]
+      },
+      "K2|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K1|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U1": {
+       "fails": 89,
+       "examples": [
+        "Equipment & Parts Auto",
+        "Real Estate Development (New Name)",
+        "Specialized Finance & Related",
+        "Personal Care Products Services",
+        "Department Stores & Related"
+       ]
+      },
+      "K3|U2": {
+       "fails": 84,
+       "examples": [
+        "Drug Capital",
+        "Highways Sciences",
+        "Commercial Trucking",
+        "Carriers Trucks",
+        "Printing Copper"
+       ]
+      },
+      "K3|U3": {
+       "fails": 91,
+       "examples": [
+        "health care services",
+        "restaurants",
+        "hotel & resort reits",
+        "electrical components & equipment",
+        "self-storage reits"
+       ]
+      },
+      "K5|cache": {
+       "fails": 0,
+       "examples": []
+      }
+     },
+     "holds": false,
+     "failing": [
+      "K1|2023",
+      "K3|U1",
+      "K3|U2",
+      "K3|U3"
+     ]
+    },
+    "o1": {
+     "cells": {
+      "K1|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|2023": {
+       "fails": 1,
+       "examples": [
+        "Transaction & Payment Processing Services"
+       ]
+      },
+      "K4|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K1|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U1": {
+       "fails": 86,
+       "examples": [
+        "Equipment & Parts Auto",
+        "Real Estate Development (New Name)",
+        "Personal Care Products Services",
+        "Department Stores & Related",
+        "Companies Operating Estate Real"
+       ]
+      },
+      "K3|U2": {
+       "fails": 84,
+       "examples": [
+        "Drug Capital",
+        "Highways Sciences",
+        "Commercial Trucking",
+        "Carriers Trucks",
+        "Printing Copper"
+       ]
+      },
+      "K3|U3": {
+       "fails": 90,
+       "examples": [
+        "health care services",
+        "restaurants",
+        "hotel & resort reits",
+        "electrical components & equipment",
+        "self-storage reits"
+       ]
+      },
+      "K5|cache": {
+       "fails": 0,
+       "examples": []
+      }
+     },
+     "holds": false,
+     "failing": [
+      "K2|2023",
+      "K3|U1",
+      "K3|U2",
+      "K3|U3"
+     ]
+    },
+    "o2": {
+     "cells": {
+      "K1|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K1|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U1": {
+       "fails": 89,
+       "examples": [
+        "Equipment & Parts Auto",
+        "Real Estate Development (New Name)",
+        "Specialized Finance & Related",
+        "Personal Care Products Services",
+        "Department Stores & Related"
+       ]
+      },
+      "K3|U2": {
+       "fails": 84,
+       "examples": [
+        "Drug Capital",
+        "Highways Sciences",
+        "Commercial Trucking",
+        "Carriers Trucks",
+        "Printing Copper"
+       ]
+      },
+      "K3|U3": {
+       "fails": 91,
+       "examples": [
+        "health care services",
+        "restaurants",
+        "hotel & resort reits",
+        "electrical components & equipment",
+        "self-storage reits"
+       ]
+      },
+      "K5|cache": {
+       "fails": 0,
+       "examples": []
+      }
+     },
+     "holds": false,
+     "failing": [
+      "K3|U1",
+      "K3|U2",
+      "K3|U3"
+     ]
+    },
+    "r": {
+     "cells": {
+      "K1|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K1|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K2|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K4|pre2023": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U1": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U2": {
+       "fails": 0,
+       "examples": []
+      },
+      "K3|U3": {
+       "fails": 0,
+       "examples": []
+      },
+      "K5|cache": {
+       "fails": 0,
+       "examples": []
+      }
+     },
+     "holds": true,
+     "failing": []
+    }
+   },
+   "n_known": 322,
+   "n_unknown": 300
+  }
+ ]
+}
