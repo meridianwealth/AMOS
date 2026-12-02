@@ -350,13 +350,22 @@ def position_path(family: str, params: Mapping,
 
 
 def rebalance(equity: float, holding: float, target: float,
-              cost_side: float) -> Tuple[float, float, Optional[str], float, float]:
+              cost_side: float, *, unpriced: bool = False
+              ) -> Tuple[float, float, Optional[str], float, float]:
     """One order at the close: (equity', holding', side, value, qty).
 
     `equity` and `holding` are marked at this close; `target` is the weight to
     land on. side is "buy", "sell" or None (no order); value is the traded
-    market value; qty is |target − holding/equity|."""
-    if cost_side <= 0:
+    market value; qty is |target − holding/equity|.
+
+    `unpriced` (F95 / CL-801, R-CL801-1 option T-prime, ledger addendum 1538):
+    the one case a zero charge is accepted, an order on a bar whose instrument
+    has no cost schedule known on that date. The paper twin then records the
+    fill UNPRICED, never as a zero cost, and `testing/paper_rate` restates it
+    at the judge day. Any other zero or negative charge is refused as before."""
+    if unpriced and cost_side == 0.0:
+        pass
+    elif cost_side <= 0:
         raise ExecutionMisuse("cost_side must be positive (T-R1)")
     if not 0.0 <= target <= 1.0:
         raise ExecutionMisuse(f"target {target} outside [0, 1]: the families "

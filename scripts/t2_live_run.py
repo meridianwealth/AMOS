@@ -995,7 +995,8 @@ def _parity_streak_unbroken(sid: str) -> bool:
     return bool(mine) and all(r["verdict"] == "PARITY_OK" for r in mine)
 
 
-def _paper_fills_bps(sid: str, since: "str | None" = None) -> list:
+def _paper_fills_bps(sid: str, since: "str | None" = None,
+                     as_of: "str | None" = None) -> list:
     """Per-fill paper shortfall vs decision price, bps, from telemetry
     trade rows (the twin's own record). Paper charges the declared cost
     by construction, so these cluster at the interim — the CI gate is
@@ -1004,7 +1005,15 @@ def _paper_fills_bps(sid: str, since: "str | None" = None) -> list:
     `since` (F50, R-F50-1): after a demotion is lifted the gate's evidence
     clock restarts, so only trades decided on or after the reinstatement
     day count — "promote only on the full gate" (T-R7) on evidence the
-    demoting cause did not touch."""
+    demoting cause did not touch.
+
+    `as_of` (F95 / CL-801, R-CL801-1 option T-prime, ledger addendum 1538):
+    the judge day. A fill recorded UNPRICED (no schedule known on its bar
+    date) is priced here at the registry as of the judge day
+    (`paper_rate.judge_side_rate`), never read as zero. Where the judge day
+    has no rate either, the fill is left out and the strategy has no dial
+    on the judge day, so T2 gives it no verdict (`restate` is None without
+    a deployed dial): it reads UNMEASURED, never at a number."""
     if not TELEMETRY.exists():
         return []
     out = []
@@ -1012,6 +1021,16 @@ def _paper_fills_bps(sid: str, since: "str | None" = None) -> list:
         if row.get("strategy_id") != sid or row.get("shape") != "trade":
             continue
         if since and str(row.get("decided_on") or "")[:10] < since:
+            continue
+        if (row.get("cost") or {}).get("status") == "UNPRICED":
+            from adaptive_apex.testing import paper_rate as _pr
+            if as_of is None or not row.get("fills"):
+                continue
+            _jr = _pr.judge_side_rate(
+                _pr.fill_instrument(row) or "", str(row.get("decided_on"))[:10],
+                as_of, _pr.fill_price(row))
+            if _jr.rate is not None:
+                out.append(_jr.rate * 1e4)
             continue
         # The dial bounds COSTS: explicit + implicit per Perold. Delay
         # (overnight drift) and opportunity are tracked in the same
@@ -1099,7 +1118,24 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
     # CL-244, addendum 717 ruling 3: the window starts at its newest restart
     from adaptive_apex.testing.window_restart import windowed as _windowed
     state_rows = _windowed(REPO, state_rows)
-    path = bar_path(state_rows, sid)
+    # F95 / CL-801 (R-CL801-1 option T-prime item 4, ledger addendum 1538): the
+    # sizer reads the paper path REPLAYED EXACTLY at the judge day, each fill
+    # at its own bar date's registry rate (an UNPRICED or pre-build fill
+    # restated), never an additive per-fill netting, which the gate measured
+    # up to about 2 bps a step off (`scripts/mc_cl801_paper_rate.py`, I1).
+    # A path that cannot be restated is UNMEASURED and sizes nothing.
+    from adaptive_apex.testing.paper_rate import restated_bar_path
+    _trades = ([r for r in _jsonl_rows(TELEMETRY)
+                if r.get("shape") in ("trade", "bucket_fields")]
+               if TELEMETRY.exists() else [])
+    path = restated_bar_path(state_rows, _trades, sid,
+                             judge_day=str(as_of or READING_DAY)[:10],
+                             default_instrument=inst)
+    if not isinstance(path, list):
+        return {"floor_gbp": None, "viable": None,
+                "basis": ("paper path UNMEASURED at the judge day: "
+                          + path.why[:200] + " (F95 / CL-801, ledger addendum "
+                          "1538): no number stands in")}
     eq = [e for _, e in path]
     rets = [b / a - 1 for a, b in zip(eq, eq[1:]) if a > 0]
     # F101 / CL-346 (RULED by Hussain, addendum 837, "yees"): the sizer nets
@@ -1267,7 +1303,8 @@ def main() -> int:
     status.update(refuse_before_pooling(strategies, stages, _view.void_ids))
     fills_by_sid = {s["strategy_id"]: _paper_fills_bps(
         s["strategy_id"],
-        since=getattr(stages.get(s["strategy_id"]), "evidence_since", None))
+        since=getattr(stages.get(s["strategy_id"]), "evidence_since", None),
+        as_of=args.as_of)
         for s in strategies}
     qtys_by_sid = {s["strategy_id"]: _paper_fill_qtys(
         s["strategy_id"],

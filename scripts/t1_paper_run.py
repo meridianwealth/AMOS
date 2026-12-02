@@ -29,6 +29,7 @@ from adaptive_apex.testing.t0_parity import series_spec       # noqa: E402
 from adaptive_apex.testing.t1_paper import (                  # noqa: E402
     running_score_field, running_score_record, step_paper,
     step_paper_averaged)
+from adaptive_apex.testing.paper_rate import registry_side_rate  # noqa: E402
 from adaptive_apex.testing.averaged_position import (         # noqa: E402
     StationUnreproducible, forward_params, is_station, params_hold)
 from adaptive_apex.testing.telemetry_store import (            # noqa: E402
@@ -353,9 +354,17 @@ def main() -> None:
                 print(f"{sid:<14} {inst} BLOCKED: sub-day fill delay unreadable")
                 leg_status.append((key, BLOCKED, "sub-day fill delay unreadable"))
                 continue
+            # F95 / CL-801 (R-CL801-1 option T-prime, RULED by Hussain,
+            # "approved", ledger addendum 1538; ruling 737's condition 2): each
+            # fill is charged the instrument's registry RATE a side on its own
+            # bar date, never the class figure; a bar with no schedule known on
+            # its date fills UNPRICED, never zero (`testing/paper_rate`). The
+            # class figure still gates admission above (a guessed class is a
+            # guessed fee) and is no longer what a fill is charged.
             r = _step(STATE, TELEMETRY, strategy_id=key,
                            family=family, instrument=inst, params=params,
                            series=fs.kept, cost_side=cost_side,
+                           side_rate=registry_side_rate(inst),
                            start_after=s["verified_on"], delay=delay)
             leg_results.append((key, r))
             leg_status.append((key,) + classify_leg_step(

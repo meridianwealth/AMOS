@@ -150,7 +150,14 @@ def bar_path(state_rows: Sequence[Mapping], strategy_id: str
     collapsed to one value per date FIRST. The path starts on the first
     date every leg has a point; after that a leg without a bar on a date
     carries its last equity forward (it held, it did not vanish)."""
-    legs = leg_bar_points(state_rows, strategy_id)
+    return combine_legs(leg_bar_points(state_rows, strategy_id))
+
+
+def combine_legs(legs: Mapping[str, Mapping[str, float]]
+                 ) -> List[Tuple[str, float]]:
+    """`bar_path`'s combination of {leg: {date: equity}}, extracted unchanged
+    (F95 / CL-801) so `paper_rate.restated_bar_path` combines restated legs
+    by the one rule rather than a copy of it."""
     if not legs:
         return []
     if len(legs) == 1:

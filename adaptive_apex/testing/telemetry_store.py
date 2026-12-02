@@ -83,7 +83,8 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
                 regime_at_decision: str, regime_realised: str,
                 venue_fees_bps: float,
                 decision_bar: Optional[str] = None,
-                fill_timing: Optional[Mapping] = None) -> dict:
+                fill_timing: Optional[Mapping] = None,
+                cost: Optional[Mapping] = None) -> dict:
     """One trade's record, shortfall in all four Perold parts.
 
     `shortfall` maps EVERY part in `SHORTFALL_PARTS` to either a number
@@ -105,7 +106,18 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
     basis, and the decision, due and fill instants. Both are optional only
     for the writers that predate them; the paper twin always passes
     `decision_bar`.
+
+    `cost` (F95 / CL-801, R-CL801-1 option T-prime, ruled in ledger addendum
+    1538): the paper twin's record of the rate it charged this fill, from
+    `testing/paper_rate`: its `status` (PRICED or UNPRICED), the instrument,
+    the bar date, the bar close, the side and `equity_charge_bps`, the
+    charge the engine applied to its equity. An UNPRICED fill (no schedule
+    known on its bar date) carries `{"unpriced": "<reason>"}` as its explicit
+    part, never a number, and `venue_fees_bps` None: a reader that sums the
+    numeric parts cannot read it as zero cost by accident, because it is
+    not a number, and `paper_rate` restates it at the judge day.
     """
+    _unpriced = (cost or {}).get("status") == "UNPRICED"
     if stage not in STAGES:
         raise StoreRefused(f"stage {stage!r} is not in {STAGES}")
     if decision_bar is not None and not str(decision_bar) < str(decided_on):
@@ -120,6 +132,9 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
                 f"per-trade: shortfall part {part!r} is absent. The four "
                 "Perold parts are the record; a missing one is a "
                 "measurement read as zero by every consumer.")
+        if (_unpriced and part == "explicit" and isinstance(v, Mapping)
+                and str(v.get("unpriced", "")).strip()):
+            continue
         if isinstance(v, Mapping) and not str(
                 v.get("not_applicable", "")).strip():
             raise StoreRefused(
@@ -140,6 +155,8 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
         row["decision_bar"] = decision_bar
     if fill_timing is not None:
         row["fill_timing"] = dict(fill_timing)
+    if cost is not None:
+        row["cost"] = dict(cost)
     _require(row, ("strategy_id", "decided_on", "order_route",
                    "regime_at_decision", "regime_realised"), "per-trade")
     _append(path, row)

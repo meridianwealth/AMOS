@@ -84,7 +84,7 @@ import datetime as _dt
 import json
 import pathlib
 from dataclasses import dataclass, field
-from typing import Dict, List, Mapping, Optional, Sequence
+from typing import Callable, Dict, List, Mapping, Optional, Sequence
 
 from adaptive_apex.testing.t0_parity import _rule_signals
 from adaptive_apex.testing.telemetry_store import write_trade
@@ -113,6 +113,33 @@ PAPER_WEIGHT = 0.5
 
 class PaperMisuse(Exception):
     pass
+
+
+#: F95 / CL-801 (R-CL801-1 option T-prime, ledger addendum 1538): a per-fill
+#: rate source, (bar date, bar close) -> `paper_rate.SideRate`.
+SideRateFn = Callable[[str, Optional[float]], object]
+
+
+def _charge(side_rate: Optional[SideRateFn], cost_side: float, d: str,
+            px: float, side: Optional[str]):
+    """One fill's charge: (fraction applied to equity, the row's `cost`
+    record or None, the explicit Perold part, `venue_fees_bps`).
+
+    Without `side_rate`, the engine as before: `cost_side` everywhere and no
+    cost record. With it, the registry rate on the bar date `d`; where none
+    is known the fill is UNPRICED: nothing is applied to equity, the
+    explicit part is `{"unpriced": reason}`, never a number, and the record
+    says `equity_charge_bps` 0.0 so a reader restates exactly what was
+    applied (`paper_rate.restate_points`)."""
+    if side_rate is None:
+        return cost_side, None, cost_side * 1e4, cost_side * 1e4
+    r = side_rate(d, px)
+    rec = dict(r.record, price=px, side=side)
+    if r.rate is not None:
+        rec["equity_charge_bps"] = r.rate * 1e4
+        return r.rate, rec, r.rate * 1e4, r.rate * 1e4
+    rec["equity_charge_bps"] = 0.0
+    return 0.0, rec, {"unpriced": str(rec.get("reason") or "UNPRICED")}, None
 
 
 #: The rule a delayed step fills by, as its record names it (CL-523).
@@ -277,8 +304,18 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
                family: str, instrument: str, params: Mapping,
                series: Sequence, cost_side: float,
                start_after: str,
-               delay: Optional[FillDelay] = None) -> dict:
+               delay: Optional[FillDelay] = None,
+               side_rate: Optional[SideRateFn] = None) -> dict:
     """Advance one strategy's paper life over any new bars.
+
+    `side_rate` (F95 / CL-801, R-CL801-1 option T-prime, RULED by Hussain,
+    "approved", ledger addendum 1538; ruling 737's condition 2): where given,
+    each fill is charged the instrument's registry RATE a side on its OWN bar
+    date (`paper_rate.registry_side_rate`), not `cost_side`. A bar with no
+    schedule known on its date fills UNPRICED: no charge to equity, recorded
+    as UNPRICED with the registry's reason, never as zero
+    (`telemetry_store.write_trade`'s `cost`). None is the engine exactly as
+    before, at `cost_side`.
 
     `delay` (F16 / CL-523): given for a SUB-DAY step only. With seconds, the
     step fills each decision at the first close at or after its close instant
@@ -309,7 +346,8 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
         return _step_paper_delayed(
             state_path, telemetry_path, strategy_id=strategy_id,
             family=family, params=params, series=series,
-            cost_side=cost_side, start_after=start_after, delay=delay)
+            cost_side=cost_side, start_after=start_after, delay=delay,
+            side_rate=side_rate)
     signals = _rule_signals(family, params, series)
     dates = [d for d, _ in series]
     closes = dict(series)
@@ -378,7 +416,8 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
         px = closes[d]
         # 1) execute yesterday's decision at TODAY's close, worsened
         if pending == "enter" and not held:
-            fill = px * (1.0 + cost_side)          # buy ABOVE the close
+            _c, _cost, _ex, _vf = _charge(side_rate, cost_side, d, px, "buy")
+            fill = px * (1.0 + _c)                 # buy ABOVE the close
             decision_d = dates[i - 1] if i > 0 else d
             write_trade(
                 telemetry_path, strategy_id=strategy_id, decided_on=d,
@@ -387,7 +426,7 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
                 fills=[{"px": fill, "qty": 1.0, "date": d}],
                 shortfall={
                     "delay": (px / closes.get(decision_d, px) - 1) * 1e4,
-                    "explicit": cost_side * 1e4,
+                    "explicit": _ex,
                     "implicit": {"not_applicable":
                                  "paper: no impact simulated; the "
                                  "pessimistic charge stands in"},
@@ -398,13 +437,14 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
                 execution_delay_bars=1.0,
                 regime_at_decision="unlabelled-T1",
                 regime_realised="unlabelled-T1",
-                venue_fees_bps=cost_side * 1e4,
+                venue_fees_bps=_vf, cost=_cost,
                 decision_bar=dates[i - 1] if i > 0 else None)
             held, hold_px = True, fill
             equity *= px / fill                    # the entry charge
             trades.append({"date": d, "side": "buy", "fill": fill})
         elif pending == "exit" and held:
-            fill = px * (1.0 - cost_side)          # sell BELOW the close
+            _c, _cost, _ex, _vf = _charge(side_rate, cost_side, d, px, "sell")
+            fill = px * (1.0 - _c)                 # sell BELOW the close
             prev_px = closes.get(dates[i - 1], px) if i > 0 else px
             equity *= fill / prev_px               # exit day at the fill
             write_trade(
@@ -414,7 +454,7 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
                 fills=[{"px": fill, "qty": 1.0, "date": d}],
                 shortfall={
                     "delay": (px / prev_px - 1) * 1e4,
-                    "explicit": cost_side * 1e4,
+                    "explicit": _ex,
                     "implicit": {"not_applicable":
                                  "paper: no impact simulated"},
                     "opportunity": {"not_applicable":
@@ -422,7 +462,7 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
                 execution_delay_bars=1.0,
                 regime_at_decision="unlabelled-T1",
                 regime_realised="unlabelled-T1",
-                venue_fees_bps=cost_side * 1e4,
+                venue_fees_bps=_vf, cost=_cost,
                 decision_bar=dates[i - 1] if i > 0 else None)
             held, hold_px = False, None
             trades.append({"date": d, "side": "sell", "fill": fill})
@@ -524,7 +564,8 @@ def _stale_queue(orders, last, closes, dates, i, d) -> Optional[dict]:
 def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                         family: str, params: Mapping, series: Sequence,
                         cost_side: float, start_after: str,
-                        delay: FillDelay) -> dict:
+                        delay: FillDelay,
+                        side_rate: Optional[SideRateFn] = None) -> dict:
     """`step_paper` for a SUB-DAY step with a delay (F16 / CL-523).
 
     The three pessimisms, with the first stated in seconds: a decision on
@@ -581,7 +622,8 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
             timing = _timing(o, d, delay, dates, closes)
             dpx = float(o["decision_price"]) or px
             if o["side"] == "enter" and not held:
-                fill = px * (1.0 + cost_side)      # buy ABOVE the close
+                _c, _cost, _ex, _vf = _charge(side_rate, cost_side, d, px, "buy")
+                fill = px * (1.0 + _c)             # buy ABOVE the close
                 write_trade(
                     telemetry_path, strategy_id=strategy_id, decided_on=d,
                     stage="T1", decision_price=dpx,
@@ -589,7 +631,7 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                     fills=[{"px": fill, "qty": 1.0, "date": d}],
                     shortfall={
                         "delay": (px / dpx - 1) * 1e4,
-                        "explicit": cost_side * 1e4,
+                        "explicit": _ex,
                         "implicit": {"not_applicable":
                                      "paper: no impact simulated; the "
                                      "pessimistic charge stands in"},
@@ -600,14 +642,15 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                     execution_delay_bars=_bars_between(dates, o["decision_bar"], d),
                     regime_at_decision="unlabelled-T1",
                     regime_realised="unlabelled-T1",
-                    venue_fees_bps=cost_side * 1e4,
+                    venue_fees_bps=_vf, cost=_cost,
                     decision_bar=o["decision_bar"], fill_timing=timing)
                 held, hold_px, held_from = True, fill, px
                 equity *= px / fill                # the entry charge
                 moved = True
                 trades.append({"date": d, "side": "buy", "fill": fill})
             elif o["side"] == "exit" and held:
-                fill = px * (1.0 - cost_side)      # sell BELOW the close
+                _c, _cost, _ex, _vf = _charge(side_rate, cost_side, d, px, "sell")
+                fill = px * (1.0 - _c)             # sell BELOW the close
                 equity *= fill / held_from         # held to the fill
                 write_trade(
                     telemetry_path, strategy_id=strategy_id, decided_on=d,
@@ -616,7 +659,7 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                     fills=[{"px": fill, "qty": 1.0, "date": d}],
                     shortfall={
                         "delay": (px / dpx - 1) * 1e4,
-                        "explicit": cost_side * 1e4,
+                        "explicit": _ex,
                         "implicit": {"not_applicable":
                                      "paper: no impact simulated"},
                         "opportunity": {"not_applicable":
@@ -624,7 +667,7 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                     execution_delay_bars=_bars_between(dates, o["decision_bar"], d),
                     regime_at_decision="unlabelled-T1",
                     regime_realised="unlabelled-T1",
-                    venue_fees_bps=cost_side * 1e4,
+                    venue_fees_bps=_vf, cost=_cost,
                     decision_bar=o["decision_bar"], fill_timing=timing)
                 held, hold_px, held_from = False, None, None
                 moved = True
@@ -661,8 +704,13 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
                         family: str, instrument: str, params: Mapping,
                         series: Sequence, cost_side: float,
                         start_after: str,
-                        delay: Optional[FillDelay] = None) -> dict:
+                        delay: Optional[FillDelay] = None,
+                        side_rate: Optional[SideRateFn] = None) -> dict:
     """Advance one strategy's paper life when its position is FRACTIONAL.
+
+    `side_rate` (F95 / CL-801, ledger addendum 1538) as in `step_paper`: each
+    order is charged the registry rate a side on its own bar date, or fills
+    UNPRICED (no charge, recorded so) where no schedule is known then.
 
     `delay` (F16 / CL-523) as in `step_paper`: a sub-day step with seconds
     goes to `_step_averaged_delayed`; None is the engine exactly as before.
@@ -705,7 +753,8 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
         return _step_averaged_delayed(
             state_path, telemetry_path, strategy_id=strategy_id,
             family=family, params=params, series=series,
-            cost_side=cost_side, start_after=start_after, delay=delay)
+            cost_side=cost_side, start_after=start_after, delay=delay,
+            side_rate=side_rate)
     targets = position_path(family, params, series)
     dates = [d for d, _ in series]
     closes = dict(series)
@@ -755,11 +804,15 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
             equity = cash + holding
         # 2) execute yesterday's target at TODAY's close, worsened
         if pending is not None:
+            _c, _cost, _ex, _vf = _charge(side_rate, cost_side, d, px, None)
             equity, holding, side, _value, qty = rebalance(
-                equity, holding, float(pending), cost_side)
+                equity, holding, float(pending), _c,
+                unpriced=_cost is not None and _cost["status"] == "UNPRICED")
             if side is not None:
                 buy = side == "buy"
-                fill = px * (1.0 + cost_side) if buy else px * (1.0 - cost_side)
+                if _cost is not None:
+                    _cost["side"] = side
+                fill = px * (1.0 + _c) if buy else px * (1.0 - _c)
                 write_trade(
                     telemetry_path, strategy_id=strategy_id, decided_on=d,
                     stage="T1", decision_price=prev_px,
@@ -767,7 +820,7 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
                     fills=[{"px": fill, "qty": qty, "date": d}],
                     shortfall={
                         "delay": (px / prev_px - 1) * 1e4,
-                        "explicit": cost_side * 1e4,
+                        "explicit": _ex,
                         "implicit": {"not_applicable":
                                      "paper: no impact simulated; the "
                                      "pessimistic charge stands in"},
@@ -778,7 +831,7 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
                     execution_delay_bars=1.0,
                     regime_at_decision="unlabelled-T1",
                     regime_realised="unlabelled-T1",
-                    venue_fees_bps=cost_side * 1e4,
+                    venue_fees_bps=_vf, cost=_cost,
                     decision_bar=dates[i - 1] if i > 0 else None)
                 trades.append({"date": d, "side": side, "fill": fill,
                                "qty": qty})
@@ -812,7 +865,8 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
 def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
                            family: str, params: Mapping, series: Sequence,
                            cost_side: float, start_after: str,
-                           delay: FillDelay) -> dict:
+                           delay: FillDelay,
+                           side_rate: Optional[SideRateFn] = None) -> dict:
     """`step_paper_averaged` for a SUB-DAY step with a delay (F16 / CL-523):
     the same queue and timing rule as `_step_paper_delayed`, on targets. A
     new target is compared with the target the queue will leave; at its due
@@ -864,11 +918,15 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
         # 2) every order whose due instant this bar's close has reached
         while orders and _from_iso(orders[0]["due_at"]) <= tc:
             o = orders.pop(0)
+            _c, _cost, _ex, _vf = _charge(side_rate, cost_side, d, px, None)
             equity, holding, side, _value, qty = rebalance(
-                equity, holding, float(o["target"]), cost_side)
+                equity, holding, float(o["target"]), _c,
+                unpriced=_cost is not None and _cost["status"] == "UNPRICED")
             if side is not None:
                 buy = side == "buy"
-                fill = px * (1.0 + cost_side) if buy else px * (1.0 - cost_side)
+                if _cost is not None:
+                    _cost["side"] = side
+                fill = px * (1.0 + _c) if buy else px * (1.0 - _c)
                 dpx = float(o["decision_price"]) or px
                 write_trade(
                     telemetry_path, strategy_id=strategy_id, decided_on=d,
@@ -877,7 +935,7 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
                     fills=[{"px": fill, "qty": qty, "date": d}],
                     shortfall={
                         "delay": (px / dpx - 1) * 1e4,
-                        "explicit": cost_side * 1e4,
+                        "explicit": _ex,
                         "implicit": {"not_applicable":
                                      "paper: no impact simulated; the "
                                      "pessimistic charge stands in"},
@@ -888,7 +946,7 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
                     execution_delay_bars=_bars_between(dates, o["decision_bar"], d),
                     regime_at_decision="unlabelled-T1",
                     regime_realised="unlabelled-T1",
-                    venue_fees_bps=cost_side * 1e4,
+                    venue_fees_bps=_vf, cost=_cost,
                     decision_bar=o["decision_bar"],
                     fill_timing=_timing(o, d, delay, dates, closes))
                 trades.append({"date": d, "side": side, "fill": fill,

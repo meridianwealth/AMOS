@@ -72,6 +72,8 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 PASSES_REL = "data/loop_state/bg_passes.jsonl"
 T1_REL = "data/tester/t1_state.jsonl"
+#: The paper twin's trade rows (F95 / CL-801): what each fill was charged.
+TELEMETRY_REL = "data/tester/telemetry.jsonl"
 REGISTRY_REL = "data/tester/registry.jsonl"
 
 #: The weekday the headline is carried on (Monday), for the ISO week just ended.
@@ -105,6 +107,11 @@ class Headline:
     g62_met: int
     floor_bars: int
     g62_window_bars: int
+    #: F95 / CL-801 (R-CL801-1 option T-prime, ledger addendum 1538): legs
+    #: past the floor whose paper path could not be restated at the week's
+    #: end (a fill with no registry rate on its bar date or the judge day).
+    #: They are counted here and in no edge figure: UNMEASURED, never zero.
+    unmeasured_legs: int = 0
 
 
 def week_ended_before(day: str) -> Tuple[str, str, str]:
@@ -220,6 +227,14 @@ def measure(root: str, *, day: str) -> Headline:
     week, start, end = week_ended_before(day)
     passes = [p for p in _passes(root) if _in(p.get("run_on"), start, end)]
     rows = _t1_rows(root)
+    # F95 / CL-801 (ledger addendum 1538): the paper path is read RESTATED at
+    # the week's end (`paper_rate.restated_bar_path`), each fill at its own bar
+    # date's registry rate, an UNPRICED fill at the judge day's, else the leg is
+    # UNMEASURED. The trade rows are read once; an absent store restates none.
+    from adaptive_apex.alerts.activity import _jsonl as _jl
+    from adaptive_apex.testing.paper_rate import restated_bar_path
+    trades = [r for r in (_jl(root, TELEMETRY_REL) or [])
+              if r.get("shape") in ("trade", "bucket_fields")]
     rows_asof = [r for r in rows if not r.get("last_date") or str(r["last_date"])[:10] <= end]
     from adaptive_apex.testing.forward_holds import voided_on
     void_on = voided_on(root)
@@ -235,9 +250,17 @@ def measure(root: str, *, day: str) -> Headline:
     trades_hold = sum(n for (s, _d), n in week_steps.items() if is_hold_leg(s))
     traded = {s for (s, _d) in week_steps if not is_hold_leg(s)} & set(timing)
 
-    past = early = early_hold = g62 = 0
+    past = early = early_hold = g62 = unmeasured = 0
     for s in legs:
-        path = [(d, v) for d, v in bar_path(rows_asof, s) if d[:10] <= end]
+        full = restated_bar_path(rows_asof, [t for t in trades
+                                             if str(t.get("decided_on") or "")[:10] <= end],
+                                 s, judge_day=end)
+        if not isinstance(full, list):
+            if len(_returns([(d, v) for d, v in bar_path(rows_asof, s)
+                             if d[:10] <= end])) >= MIN_FORWARD_OBS:
+                unmeasured += 1
+            continue
+        path = [(d, v) for d, v in full if d[:10] <= end]
         rets = _returns(path)
         if len(rets) < MIN_FORWARD_OBS:
             continue
@@ -256,7 +279,8 @@ def measure(root: str, *, day: str) -> Headline:
                     legs=len(legs), past_floor=past,
                     early_lower95_positive=early, early_lower95_positive_hold=early_hold,
                     g62_met=g62, floor_bars=MIN_FORWARD_OBS,
-                    g62_window_bars=ES.G62_WINDOW_BARS)
+                    g62_window_bars=ES.G62_WINDOW_BARS,
+                    unmeasured_legs=unmeasured)
 
 
 def render(h: Headline) -> str:
