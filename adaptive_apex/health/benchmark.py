@@ -2770,6 +2770,9 @@ FAULT_CLASS: Dict[str, str] = {
     # design: the own-session match keys on session_id, which a resume
     # changes; match on pid or the parent process chain
     "CL-1031": "K00:design",
+    # handoff_check A reads struck hex tokens as cited commits; the ledger's
+    # strike-only correction cannot cure it
+    "CL-1033": "K05",
     # the H37 master says the opportunity list is awaited; addendum 223 landed
     # it under a ruled criterion
     "CL-1032": "K05",

@@ -2337,7 +2337,7 @@ CLUSTERS = (
     Cluster(
         key="F231-BREAKTEST-LENS-UNWRITTEN",
         mechanism="the ratified break-test lens (X24) is measured from a record nothing writes: FIX_DRILL step 14 asks for a break test but not that its prescription, performance and catches be registered through breaktest_record.record, so the lens rates stay UNMEASURED",
-        rows=("881",),
+        rows=("881", "1033"),
         founded_on=("881",),
         files=("FIX_DRILL.md", "adaptive_apex/research/breaktest_record.py"),
         tier=2,
