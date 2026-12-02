@@ -438,3 +438,15 @@ two `R-EST-9` tokens on purpose. **H3 now reads:** with H applied, `misnamed_in`
 files reads **0**, and every `R-EST-9` token left in them is on that one alias line: **2** tokens,
 **1** line. P4's expected count becomes **3** tokens (the alias line's 2 plus the dropped citer's
 1). Nothing else changes; no gate code exists yet.
+
+### Pre-registration amended a second time (2026-12-02, session A1), before the gate is committed
+
+A smoke run of the uncommitted gate on seed 106 (verdict VOID, disclosed here and in the results)
+showed the first amendment was itself wrong: H's alias sentence spans TWO lines, the title line
+ending *"(Titled R-EST-9 in"* and the continuation line. **H3 now reads:** 0 misnamed, and every
+`R-EST-9` token left in the five files is in that alias sentence: **2** tokens on **2** lines (the
+title line and the continuation). P4 still expects **3** tokens. Two gate defects the same run
+showed are fixed in the gate before its commit and change no hypothesis: H4 counted the gate's own
+file (it now excludes itself), and P2's planted clause sat beside W1's "CHOSEN A PRIORI", which the
+detector correctly reads as a stated basis; the plant now goes at the end of the block, more than
+100 characters from it, where only the plant can be read.
