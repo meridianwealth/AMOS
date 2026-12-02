@@ -234,7 +234,11 @@ def judge(seed, families, trap_leak):
                        "candidate": cand, "final": bool(final), "judgement": row.get("judgement"),
                        "g1_state": row.get("g1_state"), "g1_doors": row.get("g1_doors"),
                        "kc4_pass": row.get("kc4_pass"), "kc4_spa_p": row.get("kc4_spa_p"),
-                       "g2": row.get("g2_creation_score"), "effective_trials": row.get("effective_trials")}
+                       "g2": row.get("g2_creation_score"), "effective_trials": row.get("effective_trials"),
+                       # R-CL774-1 (a), Ra-1 PROVISIONAL: the judge's own SHADOW timing block was
+                       # computed and dropped here, so the one reading said to see the leak was never
+                       # stored where the leak is planted (CL-191). Kept, decides nothing.
+                       "timing_dev": (row.get("selection_overfit") or {}).get("timing")}
             except Exception as exc:   # noqa: BLE001 — a raise IS a verdict here
                 rec = {"symbol": sym, "family": fam, "trap": "leak" if trap_leak else "none",
                        "candidate": cand, "final": False, "judgement": f"RAISED {type(exc).__name__}: {str(exc)[:160]}"}
@@ -255,6 +259,36 @@ def judge(seed, families, trap_leak):
         print(f"WRITE FENCE: {leaks} cell(s) NOT hermetic — their verdicts are marked "
               "`hermetic: false` and this run exits 3 (CL-85)", flush=True)
     return leaks
+
+
+def paired_timing(rows):
+    """R-CL774-1 (a), Ra-1 PROVISIONAL: the paired timing reading over one seed's verdict rows.
+
+    RECORDED, NEVER A CRITERION. On the real judge a leaked candidate shows MORE timing skill (seed
+    20261108: leaked p lower on 66 of 82 differing pairs, -0.634 sd; 31 leaked against 10 honest
+    below 0.05), so a per-cell door would admit the leak; paired, it carries the fact g2 already
+    carries (research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md section 1)."""
+    import statistics as st
+    pairs = {}
+    for r in rows:
+        pairs.setdefault((r["symbol"], r["family"]), {})[r["trap"]] = r
+
+    def p(r):
+        b = r.get("timing_dev") or {}
+        return b.get("p_value") if b.get("state") == "MEASURED" else None
+    diff = [v for v in pairs.values() if "none" in v and "leak" in v
+            and v["none"].get("candidate") != v["leak"].get("candidate")]
+    ok = [(p(v["none"]), p(v["leak"])) for v in diff]
+    ok = [(a, b) for a, b in ok if a is not None and b is not None]
+    h = [a for a, _ in ok]
+    lk = [b for _, b in ok]
+    sd = st.pstdev(h + lk) if len(ok) > 1 else 0.0
+    return {"role": "RECORDED: describes the paired leak; gates nothing (R-CL774-1 (a), provisional)",
+            "pairs_candidate_differs": len(diff), "measured_pairs": len(ok),
+            "dev": {"leak_p_lower": sum(b < a for a, b in ok),
+                    "shift_in_sd": round((st.mean(lk) - st.mean(h)) / sd, 3) if sd else None,
+                    "below_005_honest": sum(a < 0.05 for a in h),
+                    "below_005_leak": sum(b < 0.05 for b in lk)}}
 
 
 def score(seed, artifact):

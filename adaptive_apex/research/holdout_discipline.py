@@ -186,6 +186,32 @@ COUNTED_RETRIES = (RETRY_ALLOWED, PRESAMPLE_RETRY, BOUND_REJUDGE)
 CLAMPED_MARK = "CLAMPED to the verdict of record"
 
 
+#: R-CL774-1 (d), PROVISIONAL (F217 / CL-774; research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md,
+#: gate scripts/mc_cl774_retry_window.py 8a815bd2). The annual Sharpe a retry block is sized for.
+#: R1 — BASIS: chosen a priori, the plant harness's strongest planted DRIFT and its TREND
+#: perfect-follower strength (`scripts/plant_strategies.py` PLAN): the edge the judge is TESTED to
+#: find. **RECORDED ONLY (Rd-2): no bar in `decide` reads it.** 643 (2)'s block as built is the
+#: failing read's OWN MinTRL, which Bailey and Lopez de Prado's eq. 13 makes infinite at a holdout
+#: Sharpe <= 0, so no failed cell can ever retry; sizing the block at this target instead (Rd-1) is
+#: the number Hussain rules on, and `tests/test_cl140_holdout_discipline.py` pins the bar as built.
+RETRY_TARGET_SHARPE_ANNUAL = 1.0
+#: MinTRL's 95% (`deflated_sharpe.MINTRL_CONFIDENCE`), cited, not chosen.
+MINTRL_Z = 1.6448536269514722
+
+
+def mintrl_at_target(bars_per_year, skewness, kurtosis_raw,
+                     target_annual: float = RETRY_TARGET_SHARPE_ANNUAL) -> Optional[float]:
+    """Bailey and Lopez de Prado (2012) eq. 13 against SR* = 0, at a TARGET Sharpe.
+
+    The paper's own a priori use (its s5: *"a 2.73 years track record is required for an annualized
+    Sharpe of 2 to be considered greater than 1"*). The moments are the read's own holdout skew and
+    RAW kurtosis. `None` where any input is missing: unknown is not a number."""
+    if bars_per_year is None or skewness is None or kurtosis_raw is None or bars_per_year <= 0:
+        return None
+    sr = target_annual / math.sqrt(float(bars_per_year))
+    return 1 + (1 - skewness * sr + (kurtosis_raw - 1) / 4 * sr ** 2) * (MINTRL_Z / sr) ** 2
+
+
 class HoldoutDisciplineMisuse(Exception):
     """Raised rather than answered, where answering would invent a fact."""
 
@@ -207,6 +233,14 @@ class PriorRead:
     required: Optional[float] = None
     max_hold_bars: Optional[float] = None
     counted_retry: bool = False
+    #: CL-1030: this read was a PRESAMPLE_RETRY. Its `observations` are the pre-sample block's,
+    #: disjoint from the forward holdout (CL-41 (i)), so it is never the read a forward roll is
+    #: measured from.
+    presample: bool = False
+    #: R-CL774-1: the read's own holdout moments (`performance.holdout`), for the target block.
+    bars_per_year: Optional[float] = None
+    skewness: Optional[float] = None
+    kurtosis: Optional[float] = None
 
 
 @dataclass(frozen=True)
@@ -230,6 +264,9 @@ class HoldoutDecision:
     #: that re-reads do not enter `effective_trials`, so an overlapping
     #: re-read contributes zero here by construction.
     counted_retries: int = 0
+    #: R-CL774-1 (d), Rd-2, RECORDED ONLY: the MinTRL block at `RETRY_TARGET_SHARPE_ANNUAL` for the
+    #: most recent forward read's own moments, or `None` where it carries none.
+    required_at_target: Optional[float] = None
 
     @property
     def may_judge(self) -> bool:
@@ -248,7 +285,9 @@ class HoldoutDecision:
             "required_new_observations": self.required_new,
             "embargo_bars": self.embargo_bars,
             "counted_retries": self.counted_retries,
-            "rulings": "CL-140: addendum 642 (a), addendum 643 (b)",
+            "required_at_target": self.required_at_target,
+            "target_sharpe_annual": RETRY_TARGET_SHARPE_ANNUAL,
+            "rulings": "CL-140: addendum 642 (a), addendum 643 (b); R-CL774-1 PROVISIONAL (recorded only)",
         }
 
 
@@ -278,6 +317,10 @@ def _required_from(door: dict) -> Optional[float]:
     return None
 
 
+def _num(v) -> Optional[float]:
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
 def read_prior(rows: Sequence[dict]) -> list:
     """Parse judged rows for ONE cell into `PriorRead`s, OLDEST FIRST.
 
@@ -305,6 +348,7 @@ def read_prior(rows: Sequence[dict]) -> list:
         sel = row.get("selection_overfit") or {}
         hold = sel.get("max_hold_bars_raw")
         disc = row.get("holdout_discipline") or {}
+        mom = ((row.get("performance") or {}).get("holdout") or {})
         out.append(PriorRead(
             run_on=row.get("run_on"),
             passed=(bool(row["final_pass"]) if "final_pass" in row else None),
@@ -314,6 +358,10 @@ def read_prior(rows: Sequence[dict]) -> list:
             max_hold_bars=(float(hold) if isinstance(hold, (int, float))
                            and not isinstance(hold, bool) else None),
             counted_retry=(disc.get("decision") in COUNTED_RETRIES),
+            presample=(disc.get("decision") == PRESAMPLE_RETRY),
+            bars_per_year=_num(mom.get("bars_per_year")),
+            skewness=_num(mom.get("skewness")),
+            kurtosis=_num(mom.get("kurtosis")),
         ))
     return out
 
@@ -364,13 +412,23 @@ def decide(prior: Sequence[PriorRead], *,
     # and the embargo come from that same most recent read, because R-CL-18
     # attaches them to the window being judged rather than to a historical
     # one.
-    latest = prior[-1]
+    #
+    # **CL-1030 (2026-12-02): "the most recent read" is the most recent FORWARD read.** A
+    # PRESAMPLE_RETRY reads a block strictly before every bar the cell's series held (CL-41 (i)),
+    # so its observation count is that block's length and says nothing about how far the forward
+    # holdout has moved. Measured from it, CTAS.US stoch_rsi 1d rolled 2,253 - 335 = 1,918 bars on
+    # 2026-11-06 when 9 were new, and was allowed a counted retry.
+    forward = [p for p in prior if not p.presample]
+    latest = forward[-1] if forward else prior[-1]
     counted = sum(1 for p in prior if p.counted_retry)
     base = dict(verdict_of_record=record.passed,
                 verdict_of_record_on=record.run_on,
                 reads_before=len(prior),
                 new_observations=new_observations,
-                counted_retries=counted)
+                counted_retries=counted,
+                required_at_target=mintrl_at_target(latest.bars_per_year,
+                                                    latest.skewness,
+                                                    latest.kurtosis))
 
     # The order is load-bearing — see `read_prior`. A caller that assembled
     # `prior` itself gets the check rather than a silently inverted record.

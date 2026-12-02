@@ -119,9 +119,19 @@ sample effect: `pbo.compute` re-derives the in-sample winner INSIDE each split,
 so it never reads the caller's selection at all. **PBO measures the
 overfitting of the procedure "pick the in-sample best over this grid" — a
 property of the GRID**, which is Definition 2.1 and exactly what R-CL-23 asks
-be recorded, and it **cannot detect a holdout leak.** The timing permutation
-can: it separated the same pairs by **+1.326 sd**. CL-29 is therefore NOT
+be recorded, and it **cannot detect a holdout leak.** ~~The timing permutation
+can: it separated the same pairs by **+1.326 sd**.~~ CL-29 is therefore NOT
 closed by this wiring.
+
+*Dated correction, 2026-12-02 (F217 / CL-774, R-CL774-1 (a), session A10; struck above, kept):*
+the +1.326 sd was measured on synthetic worlds whose leaked pick was ordinary on the development
+window. On the REAL judge over the sealed plant store (seed 20261108, 192 of 192 rows reproduced;
+research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md section 1) the sign is the reverse:
+the leaked candidate's development p is LOWER on 66 of 82 differing pairs (-0.634 sd), and a 0.05
+door would admit 31 leaked against 10 honest. The timing permutation is therefore NOT a per-cell
+leak detector and is not made a criterion (Ra-1, PROVISIONAL); paired, the plant harness records it
+beside the g2 level (`scripts/plant_strategies.py` `paired_timing`). No source read uses a
+permutation as a leak detector (White 2000; Bailey et al., PBO; Kaufman et al.).
 
 DETERMINISM
 ===========
