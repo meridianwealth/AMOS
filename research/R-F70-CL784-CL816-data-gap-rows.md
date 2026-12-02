@@ -7,7 +7,7 @@ feed**; that question is R-CL816-1, researched below by the four ruled steps, ea
 commit. Every measurement here was read on the LIVE tree
 `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod`, read-only, on 2026-12-02.*
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 0. What the two rows say, and what was found on our stores
 
@@ -64,3 +64,22 @@ degenerate symbols are universe-file defects and their removal is cheap and righ
 crypto instrument the venue still lists, because one vendor is stale, removes a tradeable
 instrument — the universe is in the delegation interval's STOP list (FIX_DRILL step 6). **Breaks:
 only the nine degenerate entries are a defect anyone can remove; the rest is not ours to drop.**
+
+## 2. Step 2 — the sources, graded, quoted from what was read
+
+Gathered 2026-12-02 by a research leg (no web text was read by this session itself; each quote is
+the leg's copy of the page it fetched, with its URL). Sources read as an ABSTRACT only are marked
+so, and are NOT USED to decide.
+
+| Grade | Source | Read | Quoted | Used for |
+|---|---|---|---|---|
+| A | Makarov & Schoar (2020), *Trading and arbitrage in cryptocurrency markets*, JFE 135(2) — the authors' own summary, http://corpgov.law.harvard.edu/2019/09/21/trading-and-arbitrage-in-cryptocurrency-markets/ | authors' summary, full | *"often persist for several hours, and, in some instances, days and weeks."*; *"the price deviations between exchanges in the same country typically do not exceed 1%, on average."* | Two venues' prices are not one quantity: a venue series is kept as its OWN series, never spliced onto the composite (O-B), which our own BTC overlap (median 0.09%, max 10.5%) measures again. |
+| B | CF Benchmarks, *Suitability analysis of the CME CF BRR*, May 2023, https://www.cfbenchmarks.com/blog/suitability-analysis-of-the-cme-cf-brr-as-a-basis-for-regulated-financial-products-may-2023 — **sells** the CME CF reference rates and licenses them | full text (blog) | *"With no pre-set weights, potential manipulators cannot target one platform for the conduct of manipulative trades."*; *"no individual cryptocurrency exchange exhibits a deviation percentage above 4.59% during this period"* | THE SOURCE ARGUING THE OTHER WAY: a paid consolidated reference rate is more robust than one venue. Scope: BTC only, a one-hour London window; a self-assessment. It argues for a consolidated rate as a BENCHMARK, not that a venue's own history is the wrong series for an account that trades on that venue. |
+| A | Alexander & Dakos (2020), *A critical investigation of cryptocurrency data and analysis*, QF 20(2) | ABSTRACT ONLY this run | *"Less than half the crytocurrency papers published since January 2017 employ correct data"* | NOT USED to decide; shapes only (aggregator data is a known hazard). |
+| E | Blanchet, Hernandez, Nguyen, Pelger & Zhang, arXiv 2102.12736 | ABSTRACT ONLY | *"this practice may result in a look-ahead-bias in the future performance on the downstream task."* | NOT USED to decide. For CL-784: imputing missing returns before fitting can leak; read with the next row. |
+| A- | Slipetz, Falk & Henry, arXiv 2301.13144 | ABSTRACT ONLY | *"The Kalman filter excelled at handling missing data under most conditions."* | NOT USED to decide; the other way for CL-784: a missing run can be handled by a model, so a refusal is a choice, not the only honest answer. |
+
+**Searched and not found:** a source arguing for or against splicing two crypto venues, and one on
+gap handling for a daily 24/7 crypto series. Unreadable (403): *Aggregate Confusion in Crypto
+Market Data* (Management Science, doi 10.1287/mnsc.2025.00611) — on point, worth reading by
+another route before any purchase is ever argued.
