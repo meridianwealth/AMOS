@@ -2649,6 +2649,15 @@ CLUSTERS = (
         tier=2,
         note="split on 2026-12-02 by session A4 under the STANDING SPLIT RULE (Hussain, \"yes\", ledger note 2e335c1a; amos-assistant's word to A4 the same day): a ruling-pending row joined by the F202 / CL-771 sweep (door lines aa9e1f0f) left F23-TESTING-ENGINE-LOG ruling-blocked while CL-785, which needs no ruling, waited; re-cluster only, no row, cell or ruling changes; left unheld (pooled). Its ruling (CL-174's exit design; R-F23-1; hand-trading a quarantined book) is on the live order path, which a provisional build may not cover (ledger 0766b79b); F267 is skipped as reserved for A4's held residual draft (CL-915).",
     ),
+    Cluster(
+        key="F267-PRIVILEGED-TEMP-ENTRY",
+        mechanism="a process running with a privilege ordinary sessions lack writes entries into the user's shared temp folders that ordinary sessions cannot read or remove, and nothing names that process",
+        rows=("1041",),
+        founded_on=("1041",),
+        files=("tools/scratch_sweep.py",),
+        tier=3,
+        note="logged by A4 on 2026-12-02 from A15's 2026-11-29 draft (F244 / CL-915); held at the door by OWNER_BUSY until now",
+    ),
 )
 
 

@@ -2797,6 +2797,9 @@ FAULT_CLASS: Dict[str, str] = {
     # done_index reads a failed git call as an empty answer (never held) under
     # load
     "CL-1040": "K04",
+    # an unidentified privileged process leaves unremovable entries in the
+    # shared pytest-of-info folder
+    "CL-1041": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
