@@ -449,3 +449,68 @@ the rate at 1 - 0.05^(1/60) = 0.049; a detector at 1/100 shows a clean first 60 
    has one pre-set schedule already: `phase_calendar`'s phase.
 3. Demotion stays immediate (H10's quarantine, and RED_TRIGGER -> AMBER_ONLY on the first night a
    suite is no longer eligible): the docstring, Argo and the autoscaler agree on the direction.
+
+## 3. Step 1 again — the option step 2 points to, broken alone on the live record (2026-12-02)
+
+Step 2 separates the two decisions and points each a different way, so one option is added that none
+of step 1's seven was:
+
+- **(S7) NEW:** the nightly steps every suite once a night, after tonight's runs are applied and before
+  the authority gate reads the ladder. Within that step: **demotion is immediate** (H10's quarantine,
+  unchanged; RED_TRIGGER -> AMBER_ONLY on the first night a suite is no longer eligible); **quarantine
+  ends** when recall is 1.0 and the suite has a full clean window of **W = 28 runs** since its last
+  false alarm (the window shape CL-270 ruled for the ask tier, addendum 728, reused; the 28 is that
+  tier's ruled window, not ruled for this one); **promotion** AMBER_ONLY -> RED_TRIGGER is looked at
+  only on the first night of a new phase (`phase_calendar.is_boundary`, the estate's one pre-set
+  schedule). `NOT_ELIGIBLE_FOR_RED` is untouched.
+
+**Measured on the live record** (derived from data: `harness_ledger.jsonl` and `false_alarms.jsonl`,
+read 2026-12-02 ~19:00Z; the k = 28 cool-down replayed with the 1.5 script's `cooldown` rule).
+
+| checker | rung tonight (live ladder) | last false alarm | clean run days since | (S7) replayed over the record: nights quarantined, lifts | first lift under (S7) if every night stays clean |
+|---|---|---|---|---|---|
+| ALIVE | QUARANTINED | 2026-11-19 | 13 | 42, 1 (then re-quarantined 2026-11-19) | after 15 more clean runs |
+| ARCHITECTURE (barred) | AMBER_ONLY | 2026-10-10 | 48 | 0, 0 | not quarantined |
+| CORRECT | QUARANTINED | 2026-11-30 | 2 | 41, 0 | after 26 more |
+| DOUBLE_LOOP (barred) | QUARANTINED | 2026-11-01 | 26 | 27, 0 | after 2 more |
+| GROUNDED | AMBER_ONLY | 2026-11-13 | 15 | 0, 0 | not quarantined |
+| PRODUCTIVE | QUARANTINED | 2026-11-26 | 5 | 55, 0 | after 23 more |
+
+Nights at RED_TRIGGER under (S7): 0 for every checker. The next phase boundary is 2027-01-01, and no
+suite on the record is eligible then: every one carries two or more false alarms (1.1).
+
+**Breaks of (S7) alone.**
+
+- *Break S7-1: the window has nothing to count from on the night it ships.* `SuiteRecord` keeps
+  `consecutive_false_alarms`, which one clean run zeroes; it keeps no count of clean runs. A new field
+  defaulting to 0 restarts every window on the night of the build, so DOUBLE_LOOP's 26 clean days and
+  ARCHITECTURE's 48 are not credited, and a lost ladder file restarts them again (A14's K4, the same
+  defect for the carry). **Fix:** the count must be derived from the two ledgers the carry already
+  reads (`false_alarms.carried_record`'s inputs: the checker's own run days and its false alarms by
+  checker), never only from the ladder's state.
+- *Break S7-2: a same-night re-run steps twice* (Break S1-3). **Fix:** the step records the night it
+  ran (`stepped_on`) and does nothing a second time on the same `run_on`.
+- *Break S7-3: a phase boundary can be missed.* `is_boundary(on, previous_on)` is true only when the
+  previous TICK was in an earlier phase. If the previous tick is read from the nightly's calendar, a
+  nightly that does not run on 1 January still finds the boundary on its next run, because the
+  previous recorded step is in Q4. If it were read as "is today the 1st", a missed night would skip
+  the quarter. **Fix:** compare to the suite's own last `stepped_on`.
+- *Break S7-4: promotion stays reachable for a NEW suite with no false alarms* (Break S1-2, reduced,
+  not removed). Such a suite reaches 60 runs and is promoted at the next boundary, so a detector at a
+  true rate of 1/100 is promoted with chance about 0.55 at its first look (2.2's arithmetic) instead of
+  about two in three over a year of nightly looks (A14 STEP 4 RESULTS 2). The pre-set schedule cuts
+  the number of looks from 365 a year to 4; it does not fix the statistic. No such suite exists on the
+  record; the two that could freeze a loop soonest are barred.
+- *Break S7-5: W is a number in a decision path.* 28 is reused from a ruled window of another tier;
+  20 (matured N) and 30 (NIST, by analogy) were measured in 1.2: at 20 three suites lift on the record,
+  at 30 one, at 28 one. Gruber (2.1, the other way) says any of them is weak evidence of repair. The
+  choice moves report lines only (Break S5 "not a break, checked"), because a lifted suite returns to
+  AMBER_ONLY, whose RED is AMBER exactly as QUARANTINED's is, and stays at least 740 runs from
+  eligibility on its record.
+- *Break S7-6: a suite that re-alarms inside the window is not re-quarantined by the window.* It is
+  re-quarantined by H10 only at TWO consecutive false alarms; a single false alarm resets the clean
+  count to zero, so it stays quarantined (the window restarts). Checked on the record: ALIVE is lifted
+  once and re-quarantined on 2026-11-19 by two in one night.
+- *Not a break, checked:* the authority gate, the freeze board and storm mode read the ladder after
+  the step and are unchanged. With every suite at least 740 runs from eligibility and two barred,
+  tonight's effective outcomes are the same under (S7) as under (S0) on every night of the record.
