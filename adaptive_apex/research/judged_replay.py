@@ -98,6 +98,9 @@ EXEMPT = {
     "registered_day": "the run's own day, written to the section 18 registration "
                       "row only (research/registration_record.py, F24 / "
                       "CL-916): no door reads it",
+    "station_strategy": "the frozen SpawnedStrategy for the nested regime-weight "
+                        "station (F11 / CL-782): row regime_weight_station, which "
+                        "gates nothing, so no door reads it",
 }
 
 

@@ -151,6 +151,39 @@ def _ensemble_values(v) -> List[str]:
     return out
 
 
+def _nested(v) -> Tuple[str, str]:
+    """Q29 (F11 / CL-782): RAN stays RAN. REFUSED and NOT_CONSULTED are
+    DECLINED, each with its reason; an all-DECLINED run reads AMBER by the
+    footprint's rule. RAISED is ABSENT, named, because the station did not
+    answer."""
+    if not isinstance(v, dict):
+        return ABSENT, "not a mapping"
+    status = v.get("status")
+    reason = str(v.get("reason") or "")[:120]
+    if status == "RAN":
+        return RAN, ""
+    if status in ("REFUSED", "NOT_CONSULTED"):
+        return DECLINED, f"{status}: {reason}"
+    if status == "RAISED":
+        return ABSENT, f"RAISED: {reason}"
+    return ABSENT, f"unrecognised status {status!r}"
+
+
+def _nested_values(v) -> List[str]:
+    """The spec's checklist for the station: controls used, w cases run, and
+    a result per case on a stated cost basis."""
+    out = []
+    if not v.get("w_cases_run"):
+        out.append("no w case run named")
+    if not v.get("controls_used"):
+        out.append("no controls named")
+    if not str(v.get("cost_basis") or "").strip():
+        out.append("no cost basis stated")
+    if not isinstance(v.get("result"), dict):
+        out.append("no result for the case run")
+    return out
+
+
 STATIONS: Dict[str, Station] = {s.qid: s for s in (
     Station("Q24.C1", "edge map", "adaptive_apex/research/edge_map.py",
             "F20.regime_weight_values (recorded, not acted on), novelty score",
@@ -179,9 +212,14 @@ STATIONS: Dict[str, Station] = {s.qid: s for s in (
     Station("Q29.C1", "nested regime test",
             "adaptive_apex/research/regime_weight_test.py",
             "controls used, w cases run, net-of-cost results per case",
-            None, None, None, r"regime_weight_test",
-            "no caller: `run_station` is unwired (CL-52, register row L21)",
-            "every clause: the station does not run"),
+            "regime_weight_station", _nested, _nested_values,
+            r"[\"']regime_weight_station[\"']\s*:",
+            # ~~"no caller: `run_station` is unwired (CL-52, register row L21)"~~
+            # (struck 2026-12-02, F11 / CL-782: wired, the line below)
+            "scripts/loop_background.py judge_survivor, after KC4, through "
+            "`_regime_weight_station` (F11 / CL-782); gates nothing",
+            "whether its p-value ever SHOULD gate, and whether its trial is "
+            "counted in effective N (CL-994)"),
 )}
 
 

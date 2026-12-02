@@ -57,7 +57,14 @@ def test_the_two_stations_nothing_calls_no_longer_grade_wired(tmp_path):
     import json
     grades = {r["req_id"]: r["grade"] for r in json.loads(
         (tmp_path / "sr.json").read_text(encoding="utf-8"))["requirements"]}
-    assert grades["creation.station.regime_weight_test"] == "TESTED"
+    # ~~assert grades["creation.station.regime_weight_test"] == "TESTED"~~
+    # Dated note, 2026-12-02 (F11 / CL-782, session A1): the nested station
+    # gained its caller (`scripts/loop_background.py` `_regime_weight_station`,
+    # called by `judge_survivor`), so the grader reads it reached, by a
+    # reference, exactly as F12 did for the ensemble below. It is re-scored
+    # under R3 with the grader unchanged; it read TESTED before the wire.
+    assert grades["creation.station.regime_weight_test"] in ("WIRED", "MEASURED")
+    assert "creation.station.regime_weight_test" not in meta["unreached"]
     # F12 (CL-51, ruled in ledger addendum 814; dated 2026-10-20): the creation
     # judge now judges the station, so the grader reads it reached — by a
     # REFERENCE, never a sentence. Re-scored under R3, the grader unchanged;
@@ -84,6 +91,8 @@ def test_the_two_stations_nothing_calls_no_longer_grade_wired(tmp_path):
     assert set(meta["reach_basis_counts"]) <= {"node", "station", "ruling"}
     assert set(meta["reach_basis_counts"].get("ruling", {})) <= {"citation"}
     row = next(r for r in rows if r["req_id"] == "creation.station.regime_weight_test")
-    assert row["declared"] is True and row["reach_basis"] == "none"
+    # ~~assert row["declared"] is True and row["reach_basis"] == "none"~~
+    # (2026-12-02, F11 / CL-782: wired; the dated note above)
+    assert row["declared"] is True and row["reach_basis"] == "reference"
     row = next(r for r in rows if r["req_id"] == "creation.station.spec_ensemble")
     assert row["declared"] is True and row["reach_basis"] == "reference"

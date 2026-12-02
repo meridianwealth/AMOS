@@ -158,7 +158,19 @@ def test_an_unbounded_weight_on_a_ran_row_is_red(tmp_path, bad):
 
 
 def test_a_station_with_no_declared_key_is_not_wired(tmp_path):
-    r = _read(_estate(tmp_path, [_row(0)]), "Q29.C1")
+    # Dated note, 2026-12-02 (F11 / CL-782, session A1): ~~`_read(..., "Q29.C1")`~~.
+    # Q29 is now wired and declares `regime_weight_station`, so it can no
+    # longer stand in for an unwired station. The rule under test is
+    # unchanged: a key-None station whose module the running code does not
+    # reference reads RED NOT_WIRED. It is planted as such a station now.
+    import dataclasses
+    planted = dataclasses.replace(
+        SF.STATIONS["Q29.C1"], qid="Q99.PLANT", key=None, classify=None,
+        validate=None, marker=r"a_planted_station_no_code_references",
+        module="adaptive_apex/research/a_planted_station_no_code_references.py")
+    ctx = _estate(tmp_path, [_row(0)])
+    (tmp_path / planted.module).write_text("# station\n", encoding="utf-8")
+    r = SF.read_station(ctx, planted)
     assert r.outcome == "RED" and r.cause == "NOT_WIRED"
     assert "does not reference it" in r.detail
 

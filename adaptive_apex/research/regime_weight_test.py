@@ -119,6 +119,23 @@ the summary in the same act.
 DETERMINISM
 ===========
 No clock; the SPA seed is threaded; no randomness of this module's own.
+
+WHAT CHANGED 2026-12-02 (F11 / CL-782, session A1; research A5's
+`research/R-CL782-regime-station-wire.md`) — nothing above was deleted
+=====================================================================
+The station is now CALLED, by `scripts/loop_background.py`'s
+`_regime_weight_station` inside `judge_survivor`. Read against that site,
+the promise above (*"Never raises for an envelope refusal"*) was not kept on
+inputs the loop really produces: a strategy judged twice raised
+`TrialRegistryMisuse`; an empty or misaligned pool raised `SPAMisuse` AFTER
+the trial was registered, leaving it unresolved; a hold of zero raised
+`RegimeLagMisuse`; and a benchmark missing a date was read as 0.0.
+`run_station` now pre-checks those four cases and refuses each with a
+record, registering no trial. Any misuse that still escapes is recorded as
+REFUSED with its type. `StationRecord.as_record()` is the JSON form a judged
+row carries; it holds no series. Whether a `-NESTED` trial is COUNTED in
+`pool_deflation`'s effective N is a separate fault (CL-994, F266) and is
+not touched here.
 """
 
 from __future__ import annotations
@@ -127,11 +144,11 @@ import math
 from dataclasses import dataclass
 from typing import Mapping, Optional, Sequence
 
-from adaptive_apex.research.hansen_spa import kc4_verdict, spa_test
-from adaptive_apex.research.regime_lag import LagMeasurement
+from adaptive_apex.research.hansen_spa import SPAMisuse, kc4_verdict, spa_test
+from adaptive_apex.research.regime_lag import LagMeasurement, RegimeLagMisuse
 from adaptive_apex.research.spawn import SpawnedStrategy
 from adaptive_apex.research.trial_registry import (
-    Trial, TrialType, register, resolve)
+    Trial, TrialRegistryMisuse, TrialType, read, register, resolve)
 
 #: R-KILL-4's ruled SPA parameters, cited not re-derived.
 SPA_BLOCK_LENGTH = 5.0
@@ -370,13 +387,76 @@ class StationRecord:
     #: the door reads is 0.0 while this share runs 16-29%).
     lag_evidence: Mapping
 
+    def as_record(self) -> dict:
+        """The JSON a judged row carries (CL-782). It holds the numbers and no
+        series. `gates` is False because nothing reads the station into a
+        verdict: R-CL782 pins that, and Hansen's warning is the reason. A
+        p-value that shapes acceptance is part of the search and would have to
+        be counted."""
+        res = None
+        if self.result is not None:
+            r = self.result
+            res = {"strategy_id": r.strategy_id, "w_form": r.w_form,
+                   "mean_return": r.mean_return,
+                   "benchmark_mean": r.benchmark_mean,
+                   "spa_p_value": r.spa_p_value,
+                   "spa_significant": bool(r.spa_significant),
+                   "placebo_note": r.placebo_note, "trial_id": r.trial_id,
+                   "bars": len(r.weighted_returns)}
+        return {"status": self.status, "reason": self.reason,
+                "w_cases_run": list(self.w_cases_run),
+                "controls_used": list(self.controls_used),
+                "cost_basis": self.cost_basis, "gates": False,
+                "result": res, "lag_evidence": dict(self.lag_evidence or {})}
+
+
+#: Misuse types a pre-check should already have refused. One that escapes is
+#: recorded with its type (CL-782); it never ends a cell.
+_BACKSTOPPED = (TrialRegistryMisuse, SPAMisuse, RegimeLagMisuse)
+
+
+def _envelope_refusal(*, strategy, dated_returns, benchmark_returns,
+                      median_hold_bars, pool_returns, registered_ids,
+                      pool_path) -> Optional[str]:
+    """The four loop inputs that used to raise, each refused BEFORE any trial
+    is registered (CL-782 defects 1-3, and the benchmark read as 0.0)."""
+    dates = sorted(dated_returns)
+    if not pool_returns:
+        return ("an empty pool: SPA has nothing to compare the stream with, "
+                "and no trial is registered for a search that cannot run")
+    short = sorted(k for k, v in pool_returns.items() if len(v) != len(dates))
+    if short:
+        return (f"pool member(s) {short[:5]} do not cover the stream bar for "
+                f"bar ({len(dates)} bars); a misaligned pool is not a control")
+    missing = [d for d in dates if d not in benchmark_returns]
+    if missing:
+        return (f"the benchmark is missing {len(missing)} of the stream's "
+                f"dates (first {missing[0]!r}); a missing date is never read "
+                "as a zero return")
+    try:
+        hold = float(median_hold_bars)
+    except (TypeError, ValueError):
+        hold = float("nan")
+    if not (hold > 0):                      # also refuses NaN
+        return (f"no measured holding period ({median_hold_bars!r}): the lag "
+                "door compares the label's lag with the hold, and has no hold "
+                "to compare it with")
+    trial_id = f"{strategy.strategy_id}-NESTED"
+    known = (set(registered_ids) if registered_ids is not None
+             else {t.trial_id for t in read(pool_path)})
+    if trial_id in known:
+        return (f"{trial_id}: already registered (a strategy judged again); "
+                "R-CL-09 allows one nested trial per strategy")
+    return None
+
 
 def run_station(pool_path, *, strategy: SpawnedStrategy,
                 dated_returns: Mapping, benchmark_returns: Mapping,
                 lag: LagMeasurement, median_hold_bars: float,
                 pool_returns: Mapping, run_on: str, seed: int,
                 cost_basis: str,
-                rejected_placebo_count: int = 0) -> StationRecord:
+                rejected_placebo_count: int = 0,
+                registered_ids=None) -> StationRecord:
     """The nested regime-weight station, as a loop calls it.
 
     * Never raises for an envelope refusal: a refused cell carries a REFUSED
@@ -387,6 +467,11 @@ def run_station(pool_path, *, strategy: SpawnedStrategy,
       target, so a full-sample target cannot be passed in.
     * One trial per run, registered and resolved by `run_nested_test`
       (R-CL-09); a refusal consumes none.
+    * (CL-782) `registered_ids`, when given, is the caller's set of trial ids
+      already in the pool, read instead of re-reading the pool file; else the
+      file is read. The four envelope refusals are checked before
+      `run_nested_test` registers anything; a misuse that escapes them is
+      returned as REFUSED with its type.
     """
     if not str(cost_basis).strip():
         raise RegimeWeightTestRefused(
@@ -415,6 +500,19 @@ def run_station(pool_path, *, strategy: SpawnedStrategy,
         kw = {"realised_sigma": [None if (s is None or t is None) else s / t
                                  for s, t in zip(sig, tgt)],
               "target_sigma": 1.0}
+
+    def _refused(reason):
+        return StationRecord(status="REFUSED", reason=reason, w_cases_run=(),
+                             controls_used=(), cost_basis=cost_basis,
+                             result=None, lag_evidence=lag_evidence)
+
+    why = _envelope_refusal(
+        strategy=strategy, dated_returns=dated_returns,
+        benchmark_returns=benchmark_returns, median_hold_bars=median_hold_bars,
+        pool_returns=pool_returns, registered_ids=registered_ids,
+        pool_path=pool_path)
+    if why is not None:
+        return _refused(why)
     try:
         res = run_nested_test(
             pool_path, strategy=strategy, dated_returns=dated_returns,
@@ -423,10 +521,11 @@ def run_station(pool_path, *, strategy: SpawnedStrategy,
             run_on=run_on, seed=seed,
             rejected_placebo_count=rejected_placebo_count, **kw)
     except RegimeWeightTestRefused as refused:
-        return StationRecord(status="REFUSED", reason=str(refused),
-                             w_cases_run=(), controls_used=(),
-                             cost_basis=cost_basis, result=None,
-                             lag_evidence=lag_evidence)
+        return _refused(str(refused))
+    except _BACKSTOPPED as misuse:
+        return _refused(f"{type(misuse).__name__}: {misuse}")
+    if registered_ids is not None and hasattr(registered_ids, "add"):
+        registered_ids.add(res.trial_id)
     return StationRecord(status="RAN", reason="", w_cases_run=(strategy.w_form,),
                          controls_used=controls, cost_basis=cost_basis,
                          result=res, lag_evidence=lag_evidence)

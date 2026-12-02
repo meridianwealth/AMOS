@@ -1934,15 +1934,89 @@ def stale_share_shadow_for(inst_key, interval, dev_series):
         return _STALE_SHADOW[key]
     basis = (f"{inst_key} {interval}, dev window, {len(dev_series)} bars, "
              "filtered vs smoothed labels at the registered defaults")
-    try:
-        window = [{"ts": d, "close": p} for d, p in dev_series]
-        m = measure_lag(filtered_labels(window), smoothed_labels(window))
+    m, exc = _dev_lag(inst_key, interval, dev_series)
+    if exc is None:
         out = stale_share_shadow(m, basis=basis)
-    except Exception as exc:                        # noqa: BLE001
+    else:
         out = stale_share_shadow(None, basis=basis)
         out["reason"] = f"RAISED {type(exc).__name__}: {str(exc)[:200]}"
     _STALE_SHADOW[key] = out
     return out
+
+
+#: (inst_key, interval, last dev date) -> (LagMeasurement or None, exception
+#: or None). F11 / CL-782: the ONE lag measurement on a cell's development
+#: window, read by the stale-share shadow and by the nested regime-weight
+#: station alike, so the station never measures lag a second way.
+_DEV_LAG = {}
+
+
+def _dev_lag(inst_key, interval, dev_series):
+    """The development window's regime lag (filtered labels against
+    smoothed ones, at the registered defaults), measured once per cell and
+    cached. Never raises: a failure comes back as (None, exc)."""
+    key = (inst_key, interval, dev_series[-1][0] if dev_series else None)
+    if key not in _DEV_LAG:
+        try:
+            window = [{"ts": d, "close": p} for d, p in dev_series]
+            _DEV_LAG[key] = (measure_lag(filtered_labels(window),
+                                         smoothed_labels(window)), None)
+        except Exception as exc:                    # noqa: BLE001
+            _DEV_LAG[key] = (None, exc)
+    return _DEV_LAG[key]
+
+
+from adaptive_apex.research import regime_weight_test as _rwt  # noqa: E402  F11 / CL-782
+
+
+def _regime_weight_station(strategy, *, dev_dated, series, dev_end_i,
+                           inst_key, interval, pool_rets, median_hold,
+                           run_on, cost, cost_basis, pool_ids):
+    """F11 / CL-782 (register row L21, CL-52's call site): the nested
+    regime-weight station on the JUDGED object's own development stream.
+
+    It runs after KC4 on the same stream and the same pool as KC4. The
+    benchmark differs: KC4 tests against cash, and this station tests
+    against buy-and-hold of the same instrument (the spec's E14), as log
+    returns on the development dates only. The lag is `_dev_lag`'s one
+    measurement and the hold is the judge's own gate-1 hold. It GATES
+    NOTHING: the row carries the record and no verdict reads it.
+
+    `strategy` None is every direct caller of the judge (the gates and the
+    re-judge script): the record is NOT_CONSULTED and nothing is written to
+    any pool. The seam never raises. An exception becomes a RAISED record,
+    so a cell is never ended here.
+    """
+    if strategy is None:
+        return {"status": "NOT_CONSULTED", "gates": False,
+                "reason": "no strategy passed (a direct judge caller or a "
+                          "test); no nested trial is registered"}
+    try:
+        ix = {d: i for i, (d, _) in enumerate(series[:dev_end_i])}
+        bench = {}
+        for d, _ in dev_dated:
+            i = ix.get(d)
+            if i is not None and i > 0 and series[i - 1][1] > 0 \
+                    and series[i][1] > 0:
+                bench[d] = math.log(series[i][1] / series[i - 1][1])
+        m, exc = _dev_lag(inst_key, interval, series[:dev_end_i])
+        if m is None:
+            return {"status": "REFUSED", "gates": False,
+                    "reason": "no lag measurement on the development window"
+                              + (f" ({type(exc).__name__}: {str(exc)[:200]})"
+                                 if exc is not None else "")}
+        basis = (f"candidate net of the judge's cost ({cost_basis or 'declared per-class interim'}"
+                 f", rate {cost}); buy-and-hold benchmark gross (one entry, no exits)")
+        rec = _rwt.run_station(
+            POOL, strategy=strategy, dated_returns=dict(dev_dated),
+            benchmark_returns=bench, lag=m, median_hold_bars=median_hold,
+            pool_returns=pool_rets, run_on=run_on, seed=rs.KC4_SEED,
+            cost_basis=basis, registered_ids=pool_ids)
+        return rec.as_record()
+    except Exception as exc:                        # noqa: BLE001
+        log(f"  regime-weight station RAISED {type(exc).__name__}: {exc}")
+        return {"status": "RAISED", "gates": False,
+                "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
 
 
 def class_dial(cls, series, run_on, pool_ids):
@@ -2279,8 +2353,15 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    capture_per_trip_bps=None, cost_basis=None,
                    prior_judgements=None, discipline=None, cross_rule=None,
                    prior_rows=None, judged_object="candidate", fill_plan=None,
-                   fold_select=None, order_charge=None, registered_day=None):
+                   fold_select=None, order_charge=None, registered_day=None,
+                   station_strategy=None):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2.
+
+    `station_strategy` (F11 / CL-782): the frozen `SpawnedStrategy` the cell
+    pipeline judged. With it the nested regime-weight station runs once
+    after KC4 (`_regime_weight_station`) and the row carries
+    `regime_weight_station`. It gates nothing. None, which is every direct
+    caller, records NOT_CONSULTED and writes no `-NESTED` trial.
 
     `registered_day` (F24 / CL-916): the run's own day, for the §18
     registration row only. No verdict reads it. `run_on` may be the cell's
@@ -2809,6 +2890,15 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                       block_length=rs.KC4_BLOCK_LENGTH,
                       resamples=rs.KC4_RESAMPLES, seed=rs.KC4_SEED)
     kc4 = rs.kc4_verdict(spa, alpha=rs.KC4_SIGNIFICANCE_LEVEL)
+    # ---- F11 / CL-782: the nested regime-weight station, on KC4's own stream
+    # and pool, against buy-and-hold. Recorded on the row, gates nothing.
+    _rw_station = _regime_weight_station(
+        station_strategy, dev_dated=dated[:dev_n], series=series,
+        dev_end_i=dev_end_i, inst_key=inst_key, interval=interval,
+        pool_rets=pool_rets,
+        median_hold=(_sd.median_hold(_sb, _dev_raw) if _sb is not None
+                     else (median(episodes) if episodes else None)),
+        run_on=run_on, cost=cost, cost_basis=cost_basis, pool_ids=pool_ids)
     # ---- CL-219 (F08): KC4's bar, counted across the rules on this instrument.
     # The candidate's own studentised mean against the bootstrapped maximum
     # over its grid AND every other admitted rule (`cross_rule_door`), at
@@ -3070,6 +3160,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "batch_id": batch_id, "strategy_id": sid, "family": family,
         "instrument": inst_key, "interval": interval,
         "run_on": run_on,
+        "regime_weight_station": _rw_station,    # F11 / CL-782, gates nothing
         "g1_state": g1.state.value,
         "g1_doors": {d.name: d.state.value for d in g1.doors},
         # C8b (2026-09-19): what each door FACED — value, threshold, reason
@@ -3339,8 +3430,11 @@ def main() -> None:
     _F04_UNIVERSE = universe
     done = progress_done()
     pool_ids = {t.trial_id for t in read(POOL)}
+    # F11 / CL-782: a strategy's nested regime-weight trial is
+    # `<sid>-NESTED`. Like its pilot, it is not another strategy.
     n_next = 1 + sum(1 for t in pool_ids
-                     if t.startswith("S-BG-") and "-PILOT" not in t)
+                     if t.startswith("S-BG-") and "-PILOT" not in t
+                     and not t.endswith("-NESTED"))
 
     # F14 / CL-10, CL-214: the aux feeds the F04 families read had no
     # producer; each is refreshed here when its newest date is a day old,
@@ -4886,6 +4980,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             cost, trips, candidate, use_run_on, pool_ids,
             screening_note, interval=hunt_iv, cross_rule=_xr_pool,
             registered_day=run_on,          # CL-916: the run's day, not the data's
+            station_strategy=strategy,      # F11 / CL-782: the nested station
             fold_select=_fold_select,
             bars_per_year=BARS_PER_YEAR[hunt_iv],
             capture_per_trip_bps=capture_per_trip * 1e4,
