@@ -116986,3 +116986,46 @@ RULINGS: CL-1017, CL-790, CL-793, CL-794, CL-795, CL-989, CL-994, CL-516, CL-881
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: RULING CL-881 (the refuse switch, no recommendation), RULING CL-979 (the 17:00 NY benchmark question, no recommendation)
+
+## Addendum 1543 — F142 / CL-996 FIXED: the CL-577 gate's nightly RED was I5 pinning two states of the rule-programme register that ruled waves moved; I5 now checks the rule on the live register and proves it on a planted one, and an absent world reads ERROR, not RED (session A3, worktree wt-A3; 2026-12-02)
+
+**The hand.** F142-RULE-BREADTH reopened for CL-996 (batch B-2026-12-02b; its earlier close, the one ending -274, stale). The row was logged from A6's census (`research/R-CL958-promotion-reds-owners.md`). Research note: `research/R-CL996-cl577-gate-register-drift.md`; build dc59b782.
+
+**The finding (R4, answered at step 5).** `scripts/mc_cl577_rule_programme.py` I5 says *"an empty cell owes research"*. Its code instead pinned `cells[("1h", "crypto")] == rp.CLOSED` and a RESEARCH owed on ("1d", "fx"). My own F142 wave 3 (111def18, 2026-11-18) admitted abnormal_fall_fx on fx 1d, and wave 4 (016c6e5f) closed the rest. The ruled register now has no short cell, so `owed` is empty and I5 could not read GREEN again: RED from the first promotion after it (seq 15, 2026-11-21). Clause (a): `gate_verdicts.jsonl` holds 30 `attribution` GREENs since 11-21 beside 20 head REDs on the same gate digest. Every GREEN checked (feb4119f, 7b5b0979) replays a 2026-11-13 commit, before wave 3.
+
+**I1 and I4 were not the rule programme.** Measured 2026-12-02, this tree's code on the LIVE stores, read only. That is the world the promotion's estate copy carries, since `make_estate_copy` keeps daily bars and `catalogue_us_listing.json`.
+- I1 OK: 536 decision bars checked, moved 0, leak caught at 43.
+- I4 OK: 18 of 18 cases right.
+- The census's "5 of 8" (I1 checked 0, I4 "no listing record") reproduces exactly in a worktree with no data/cache.
+
+The promotion stores no per-invariant output for this gate (searched `promotion_acts.jsonl` and `close_runs/`), so its "I5 alone" is reproduced, not read off its record.
+
+**Built, at dc59b782.**
+- `scripts/mc_cl577_rule_programme.py` I5 checks the RULE on the live register: every cell is FULL, or CLOSED with its reason and what reopens it, or owed work (`_unaccounted`).
+- It proves the rule on a planted register with 14 empty cells and 1 thin one (`_PLANTED_SHORT`: RESEARCH owed on 1d fx).
+- It keeps CL-577's own pin: 1d equity FULL.
+- New plant `--plant noowe`: `owed` forgets every short cell, and I5 reads RED.
+- `absent_world()`: with no daily bars or listing record under data/cache, the gate prints the cause and exits `release_gates.HARNESS_ERROR_RC` (70). The release reader reads that ERROR, still failing, never a pass and never a RED blamed on I1 and I4.
+- A dated note sits in the gate's docstring.
+- `tests/test_cl996_rule_programme_gate.py`: 9 tests.
+
+**What it does that the check does not require.** It checks every live cell, which the snapshot never did. It keeps the rule tested when the live register has no short cell. It names an absent world instead of blaming the rule programme.
+
+**Never done here.** `config/rule_programme.yaml`, `rule_programme.owed` and `coverage` are unchanged. I7's hashed pre-registration is untouched. No ruling is re-opened: CL-777 waves 3 and 4 stand.
+
+**Proof.**
+- Gate on the live world (`research/cl996/gate_on_live_world.py`, output beside it): GREEN 8 of 8 on seeds 20261106, 577 and fresh 739952.
+- Every plant reads RED on its own invariant, both fixed seeds: leak I1, holiday I2, nocost I3, wide I4, fxback I4, reprop I5, noowe I5, nodoor I6.
+- In the worktree the gate reads `VERDICT ERROR` and exits 70.
+- `tests/test_cl996_rule_programme_gate.py`: on 88437fee 9 collected, 7 failed (the plants), 2 passed (the twins); after the build 9 collected, 9 passed.
+- Focused set (`tools/suite_time.py select --paths` the gate and the test `--run`): 82 collected, 82 passed; live lane 1 collected, 1 passed.
+
+**Pre-adoption checklist (addendum 411).** None of the seven items applies: no fit, no labels, no statistic, no trial, no cost. No ruling is re-opened. Nothing is duplicated: it reads `rp.owed` and `rp.coverage` and uses `HARNESS_ERROR_RC` (S3: capability_inventory --check "rule programme", "owed", "harness error"; the last found by Grep).
+
+**Learn (drill step 23).** I built wave 3 under this cluster and did not re-run the CL-577 gate on the moved register. A register change is a change to every gate that reads it. The census read a worktree run as the promotion's (R4 step 5, the store that records what happened, was the promotion's own world, not a worktree).
+
+RULINGS: none taken, none needed (row `eng | no`).
+
+FILES. `scripts/mc_cl577_rule_programme.py`, `tests/test_cl996_rule_programme_gate.py`, `research/R-CL996-cl577-gate-register-drift.md`, `research/cl996/` (dc59b782); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
