@@ -92,8 +92,10 @@ sqrt(ln N'/ln N), the scale of E[max SR]):
   - Not broken: it is how the parent EPISODE is already counted, so the count stays monotonic and order-free.
 - **(C3) +1 only for a non-flat w.**
   - Broken alone: it leaves the flat look silent (O0's break) and the no-sweep-rows cell uncounted.
-  - Broken: the trial row does not carry w_form as a field; the reader would parse it from `basis` text
-    (`"w=volatility-scaled"`), a free-text contract.
+  - ~~Broken: the trial row does not carry w_form as a field; the reader would parse it from `basis` text
+    (`"w=volatility-scaled"`), a free-text contract.~~ *(Struck 2026-12-02, section 6: the registry has carried a
+    `w_form` field since version 3 (`trial_registry.RECORD_FIELDS_V3`, F12 / CL-783). The `-NESTED` writer does not
+    set it, so the break is in the writer, not in the record.)*
   - Not broken: it counts exactly the case where the look is a new configuration.
 - **(G) Count only once the station gates.**
   - Broken alone: the trial row does not carry `gates`; the reader cannot see it.
@@ -286,5 +288,40 @@ one world of each seed. Anything else is RED, and the RED is kept in the results
 **Materiality.** The count gates nothing (g2 ranks; addendum 621). The gate's job is that R counts what it says it
 counts. A RED on I1 to I5 means the build is wrong; a RED on I7 means R moves the bar and the recommendation is
 restated.
+
+## 6. Step 1 again — the w field the record already has, broken on our records (2026-12-02)
+
+This section was found while the gate was being prepared, before any gate code was written or run. It supersedes the
+pre-registration in section 5, which is kept as written and is never run. A new step 3 and a new pre-registration
+follow, each in its own commit.
+
+**What was missed.**
+- `adaptive_apex/research/trial_registry.py` has carried a `w_form` field since version 3 (`RECORD_FIELDS_V3`, F12 /
+  CL-783, 2026-11-17): *"`w_form`, the weight form the spawned strategy was frozen with (`spawn.W_FORMS`)"*.
+- `run_nested_test`'s `Trial(...)` does not set it, so every `-NESTED` row would read `w_form` None.
+- On the live pool, 2026-12-02, 3,661 EPISODE trials carry `flat`, and 50,002 predate the field (None). Derived from
+  data.
+- So the step-1 clause about a free-text contract is struck in place. The break was in the writer, not in the record.
+
+**R2, the refined reader.** R2 is the same as R in every term except how w is read:
+- R2 reads the look's own `w_form` field.
+- The writer (`run_nested_test`) is changed to set `w_form=strategy.w_form` on the `-NESTED` trial, one keyword.
+- A look whose field is None or is not `flat` adds one. No `-NESTED` row exists yet (0 on the live pool), so there is
+  no older row whose None would mean "predates the field".
+- `basis` text is not read.
+
+**R2 broken alone.**
+- **Not broken: the free-text contract.** It is gone. The field is the registry's own, written and read through
+  `Trial`.
+- **Broken in part: the change touches CL-782's surface.** The `w_form=` keyword lands in `run_nested_test`, which A1
+  wired today (b18de256).
+  - It is the counting gap's own writer, so it is in scope (R3), unlike F's label.
+  - A peer claim on `run_nested_test` would hold the build. The claim decides that at build time.
+- **Broken in part: a None reads +1.** A `-NESTED` row from a writer that predates the change would overcount by one.
+  None exists, so this costs 0 today and errs on the side that cannot understate N.
+- **Not broken: K02's constant-field rule.** It reads `w_form` on EPISODE trials (the field's own docstring). A nested
+  look carries the strategy's frozen form, the same value as its parent, never a default, so K02 sees the true value.
+- **R unchanged in the rest.** The cell term (+4 in 30 days) and the disclosure terms are measured in section 3 and
+  carry over unchanged, because the w term was 0 for flat looks under both readings.
 
 RULINGS: none yet. This note will carry the ask R-CL994-1.
