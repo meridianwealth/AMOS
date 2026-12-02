@@ -7,7 +7,7 @@ ruling with the four steps and build the recommendation PROVISIONAL (memory note
 6d451fde, *"the ones which are ready are ratified"*, R-CL918-1 option (a)) and is built in the same
 hand; it is not part of this ask.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **The row's own words** (`05-build/open-items.md`, CL-106, Blocked-on cell): *"**YES** — per pair,
 which owner is right; for R-EST-9, the haircut's own id (a renumber is the register's act)"*. Its
@@ -190,3 +190,75 @@ Broken alone:
   and by 7 code lines and 4 ledger lines; renumbering it moves a declared plant.
 - **4c. Its own break is smaller in count**: 7 oracle code citers against 18 haircut citers.
   Option 4 edits fewer lines. That is the one point in its favour.
+
+## 2. Step 2 — the sources, graded, read at each of step 1's breaks (2026-12-02, session A1)
+
+A research leg found and graded the sources; I then read each PDF's full text myself (extracted
+locally with pypdf from the leg's saved copies) and every quote below was checked in that second
+read, except Lippert, which a second fetch read in full. Grade per addendum 411: **A** peer-reviewed
+and replicated, **B** practitioner-measured and self-published by a seller (named), **C** marketing
+or anecdote, **E** worth pre-registering. No source sells anything.
+
+| Grade | Source | Read | Bears on |
+|---|---|---|---|
+| A | Bailey, D. H. & López de Prado, M. (2012), "The Sharpe Ratio Efficient Frontier", *Journal of Risk* 15(2); authors' copy, SSRN 1821643 | full text, 46 pp | the 0.95s (3a, 3b, 1a) |
+| A | Tan, L., Yuan, D., Krishna, G. & Zhou, Y. (2007), "/*iComment: Bugs or Bad Comments?*/", SOSP | full text, 14 pp | which side is wrong when code and comment disagree (1, 2) |
+| A | Wen, F., Nagy, C., Bavota, G. & Lanza, M. (2019), "A Large-Scale Empirical Study on Code-Comment Inconsistencies", ICPC | full text, 11 pp | how comments fall out of step (pre-mortem iii) |
+| A, argues the other way | Parnas, D. L. & Clements, P. C. (1986), "A Rational Design Process: How and Why to Fake It", *IEEE TSE* SE-12(2) | full text, 12 pp | amend the governing document, not the code (option 2) |
+| A (measured), argues the other way | Ibrahim, W. M., Bettenburg, N., Adams, B. & Hassan, A. E., "On the Relationship between Comment Update Practices and Software Bugs", *JSS* (2011 manuscript) | read by the research leg only, NOT second-read by me | whether stale comments matter at all |
+| C | Lippert, E. (2004), "Aargh, Part Five: Comment Rot", MSDN blog | full page | anecdote, not leaned on |
+| — | Ratol & Robillard (2017), ASE; Fluri et al. (2007) | leg read Ratol only; Fluri not reached | NOT USED (not second-read) |
+
+### Each step-1 break, read against the sources
+
+**The 0.95s (breaks 1a, 3a, 3b).** Bailey & López de Prado state the level as a parameter of
+their results, not as a rule: *"MinTRL is expressed in years, subject to a confidence level of
+95%. A PSR(0) > 0.95 indicates that a SR is greater than 0 with a confidence level of 0.95."* The
+paper's own definition makes the level the user's input: MinTRL is the length needed *"with a
+given degree of confidence"* (leg's reading; my second read confirmed the two quoted sentences,
+and searched the full text for any sentence calling 95% a convention or justifying it: none).
+So the true basis of all three figures is **the primary source's chosen level, adopted** — an
+A-graded citation, not a ruling. That supports option 1 for these three and breaks option 3
+further: the source itself treats the level as a choice, which no store can derive (3b).
+
+**Which side is wrong (options 1 and 2).** Tan et al. measured both directions in real systems:
+*"60 comment-code inconsistencies, 33 new bugs and 27 bad comments"*, and *"Nineteen of them (12
+bugs and 7 bad comments) have already been confirmed by the corresponding developers"*. Their
+reason to trust code over comment by default: *"code typically has gone through a series of
+testing whereas comments cannot be tested"*. Read at our breaks: the side to correct is decided
+per case, not by rule — which is what step 1 found here (three of eight comments right about the
+figure and wrong about the record; four wrong about both). The scope limit: Tan studied lock and
+call rules in C, not comments citing an external owner; no source measures that case.
+
+**The other way: amend the document (option 2).** Parnas & Clements: *"If a change invalidates a
+design document, it and all subsequent design documents must be faked to look as if the change
+had been the original design."* This is the strongest case for option 2: the governing document
+should say what the code does. It breaks against our owners in a way their process does not
+cover: their documents are engineering's to edit, while R-CL-16's text and the H blocks record
+rulings (2a, 2c); faking a ruling's text is the addendum-61 defect. It does apply, cleanly, to
+one place: the H37 block of the governing master, which is stale against addendum 223 (1e, 2d).
+That edit is G3's derived-file route and is named, not done, in this hand.
+
+**Does a stale citation matter (pre-mortem, and whether to fix at all).** Ibrahim et al. (leg's
+reading only, so weighed lightly) found *"inconsistent changes are not necessarily correlated with
+more bugs"*. Against it, on our own record: addendum 477(a) cited the false R-CL-16 quote as
+authority for a self-resolved ruling. A stale citation here is not a latent bug, it was used to
+decide something. Lippert's *"Wrong comments are usually much worse than no comments at all"* is
+C and only illustrates.
+
+**How a correction fails (pre-mortem iii).** Wen et al. built their taxonomy from *"500 commits"*
+of *"code-comment inconsistencies fixed by developers"*, and quote the commonest failure: *"the
+developer forgets to update the comment, thus referring in it to an identifier that does not
+exist anymore in the code"*. For the haircut this is the risk that one of eighteen citers keeps
+the old id: the gate in step 4 must count every citer, not only the titled line.
+
+### What step 2 leaves for each option
+
+- **Option 1** is supported for the four no-record figures (the 0.95s by an A source's own words)
+  and for the three ruled ones (cite the record that rules them). Its residual risk is a missed
+  citer and the scanner's reading of the new words.
+- **Option 2** has its best source behind it but applies honestly only to the H37 master (and,
+  as a citation, to H33). For R-CL-16, H19 and H37's count it would write ruling text no ruling
+  holds.
+- **Option 3** is broken further by the A source: the level is a choice.
+- **Option 4** has no source for or against; its break is the register's own first-holder rule.
