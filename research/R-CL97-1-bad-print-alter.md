@@ -260,3 +260,54 @@ same rule on the TRUE series, per world.
 **Seeds:** 20261202 (fixed) and 20261203 (fresh). Two runs on one seed must
 be byte-identical. **Adopt A only if C1-C4 hold on both seeds and the plant
 reads RED.** Otherwise A is not built and the finding is recorded.
+
+## 6. Step 4 — results
+
+`scripts/mc_cl97_1_corroborated_repair.py`, 40 series per world, run
+2026-12-02. **Fixed seed 20261202: GREEN. Fresh seed 20261203: GREEN.** Two
+runs on the fixed seed are byte-identical.
+
+| World | A altered / real or replicated / glitches repaired / mean abs Sharpe error | B (watch) | C (every spike) |
+|---|---|---|---|
+| W0 clean | 0 / 0 / - / 0.000 (both seeds) | 0.000 | 0 altered |
+| W1 glitch | 108 / 0 / **90.0%** / 0.058; fresh 114 / 0 / **95.0%** / 0.037 | 0.381; 0.496 | same as A |
+| W2 real | **0** / 0; fresh **0** | 0.000 | **103 real altered**; fresh 102 |
+| W3 replicated | 0 / 0 / - / 0.350; fresh 0.414 | same as A | 103 altered; fresh 100 |
+| W4 uncovered | 53 / 0 / 44.2% / 0.377; fresh 47 / 0 / 39.2% / 0.363 | 0.531; 0.493 | 105, 87.5% / 0.109 |
+| W5 stablecoin | **0** / 0; fresh **0** | 0.000 | **120 real altered**; fresh 119 |
+
+- **C1** holds: A alters no real, replicated or stablecoin move on either seed.
+- **C2** holds, at the bar on the fixed seed (108 of 120 = 90.0%) and 95.0% on
+  the fresh. The glitches missed are the ones the neighbour rule does not
+  flag at all (small ones; the 2026-10-07 note's stated ~40% small-glitch
+  recall), so no second reading reaches them.
+- **C3** holds: A's Sharpe error is about a seventh of B's in W1 and below it
+  in W4.
+- **C4** holds: W0 untouched.
+- **The plant reads RED:** C alters every planted real move and depeg, which
+  is the store's NOK.US case reproduced.
+- **Sensitivity, reported, not chosen:** A at refute 1/3 and 2/3 gives the
+  same counts as at 1/2 on both seeds. In these worlds the 1h reading either
+  shows the whole move or none of it, so the threshold never bites; on the
+  store it may, and the record carries the 1h reading so it can be measured.
+
+**What the worlds do not cover, stated:** a 1h reading that is itself wrong
+in a way that REFUTES a real daily move (it would make A erase a real move).
+W3 covers the 1h file copying a glitch, not inventing a flat day. On the
+store, of the 25 bars A would alter, each carries its 1h reading in its
+Exclusion record, so this can be audited after the fact.
+
+**Scenario coverage against the research:** the 2026-10-07 note's REAL
+one-bar overreaction (a valid move, half retraced) fails A's ≥80% shape
+test before any second reading, so A cannot erase it; real jumps that
+persist fail the same test.
+
+**Agreement:** the three legs agree. The store (step 1) shows single-series
+alteration erasing real moves; the A-grade source (AHM 3(d)) forbids it; the
+simulation shows A erases none while repairing 90-95% of the glitches a
+second reading refutes. They DISAGREE on reach: the worlds give A full 1h
+coverage, while on the store only 28 of 125 daily spikes have a 1h reading
+at all, so A alters 25 bars there. That gap is the stated limit, not a
+reason to widen the rule.
+
+**ADOPTED: A**, built PROVISIONAL (section 7), under R-CL97-1.
