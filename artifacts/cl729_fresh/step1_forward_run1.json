@@ -1,0 +1,474 @@
+{
+ "cut": "2026-11-17T11:25",
+ "F1_forward": {
+  "patches": 36,
+  "attempts": 2109,
+  "passes": 0,
+  "by_class": {
+   "equity": {
+    "n": 1473,
+    "h": 938,
+    "k": 0
+   },
+   "commodity": {
+    "n": 86,
+    "h": 55,
+    "k": 0
+   },
+   "crypto": {
+    "n": 339,
+    "h": 326,
+    "k": 0
+   },
+   "forex": {
+    "n": 211,
+    "h": 129,
+    "k": 0
+   }
+  },
+  "fit_attempts": 17811,
+  "fit_passes": 39
+ },
+ "F2_calibration": {
+  "observed": 0,
+  "options": {
+   "none": {
+    "expected": 4.85,
+    "p_observed": 0.0078009709904822
+   },
+   "D24": {
+    "expected": 1.19,
+    "p_observed": 0.3055075632849082
+   },
+   "D300": {
+    "expected": 2.33,
+    "p_observed": 0.09772409704919201
+   },
+   "D100": {
+    "expected": 1.73,
+    "p_observed": 0.1780246438316915
+   },
+   "D50": {
+    "expected": 1.43,
+    "p_observed": 0.23921811307208038
+   },
+   "class_mean_no_depletion": {
+    "expected": 5.28,
+    "p_observed": 0.005107983284682748
+   }
+  }
+ },
+ "F3_forward_rank": {
+  "patches_ge30_both_sides": 16,
+  "spearman_fit_hit_vs_forward_hit": 0.9,
+  "rows": {
+   "commodity/global/physical-etf": [
+    650,
+    0.663,
+    76,
+    0.605
+   ],
+   "crypto/global/board-admitted": [
+    1390,
+    0.966,
+    154,
+    0.981
+   ],
+   "crypto/global/lookthrough-admitted": [
+    254,
+    0.953,
+    37,
+    0.946
+   ],
+   "crypto/global/research-only": [
+    621,
+    0.913,
+    33,
+    0.879
+   ],
+   "crypto/global/spot-route": [
+    2803,
+    0.827,
+    115,
+    0.965
+   ],
+   "equity/AU/unclassified": [
+    169,
+    0.533,
+    50,
+    0.48
+   ],
+   "equity/CA/unclassified": [
+    473,
+    0.628,
+    124,
+    0.548
+   ],
+   "equity/CH/unclassified": [
+    251,
+    0.673,
+    41,
+    0.707
+   ],
+   "equity/HK/unclassified": [
+    190,
+    0.805,
+    43,
+    0.86
+   ],
+   "equity/US/discretionary": [
+    234,
+    0.479,
+    36,
+    0.5
+   ],
+   "equity/US/health": [
+    354,
+    0.548,
+    47,
+    0.426
+   ],
+   "equity/US/semis": [
+    503,
+    0.716,
+    66,
+    0.636
+   ],
+   "equity/US/staples": [
+    237,
+    0.527,
+    33,
+    0.455
+   ],
+   "equity/US/tech": [
+    617,
+    0.585,
+    103,
+    0.476
+   ],
+   "equity/US/unclassified": [
+    5277,
+    0.608,
+    770,
+    0.705
+   ],
+   "forex/global/majors": [
+    1861,
+    0.744,
+    211,
+    0.611
+   ]
+  }
+ },
+ "F4_judged_break": {
+  "last_pass_line": 453296,
+  "cut": "the a-priori cut above",
+  "judged_before": 6888,
+  "passes_before": 40,
+  "judged_after": 412,
+  "judged_after_in_families_new_since": 9,
+  "passes_expected_after_at_family_rates": 2.74,
+  "p_zero_after": 0.06459
+ },
+ "F5_tilt": {
+  "beta": 11.0,
+  "beta_interval_1_92": [
+   6.25,
+   15.5
+  ],
+  "fh_top8": [
+   [
+    "equity/HK/unclassified",
+    0.0157,
+    0,
+    233
+   ],
+   [
+    "equity/US/semis",
+    0.01167,
+    9,
+    569
+   ],
+   [
+    "equity/KR/unclassified",
+    0.00638,
+    2,
+    226
+   ],
+   [
+    "equity/CH/unclassified",
+    0.00573,
+    2,
+    292
+   ],
+   [
+    "equity/UK/unclassified",
+    0.00445,
+    1,
+    109
+   ],
+   [
+    "forex/global/majors",
+    0.00434,
+    9,
+    2072
+   ],
+   [
+    "equity/US/materials",
+    0.00344,
+    0,
+    109
+   ],
+   [
+    "equity/EU/health",
+    0.0027,
+    0,
+    105
+   ]
+  ],
+  "conflicts": {
+   "equity/HK/unclassified": {
+    "n": 233,
+    "hit": 0.815,
+    "passes": 0,
+    "synthetic": 0.02301,
+    "fh": 0.0157,
+    "class_mean": 0.00247,
+    "expected": 5.36,
+    "p_le_own": 0.0047
+   }
+  },
+  "rows": {
+   "commodity/global/physical-etf": {
+    "n": 726,
+    "hit": 0.657,
+    "passes": 0,
+    "synthetic": 0.0,
+    "fh": 0.0,
+    "class_mean": 0.0,
+    "expected": 0.0,
+    "p_le_own": 1.0
+   },
+   "commodity/global/spot-metals": {
+    "n": 238,
+    "hit": 0.748,
+    "passes": 0,
+    "synthetic": 0.0,
+    "fh": 0.0,
+    "class_mean": 0.0,
+    "expected": 0.0,
+    "p_le_own": 1.0
+   },
+   "crypto/global/board-admitted": {
+    "n": 1544,
+    "hit": 0.968,
+    "passes": 1,
+    "synthetic": 0.0009,
+    "fh": 0.00071,
+    "class_mean": 0.00037,
+    "expected": 1.38,
+    "p_le_own": 0.5976
+   },
+   "crypto/global/lookthrough-admitted": {
+    "n": 291,
+    "hit": 0.952,
+    "passes": 1,
+    "synthetic": 0.00075,
+    "fh": 0.00174,
+    "class_mean": 0.00037,
+    "expected": 0.22,
+    "p_le_own": 0.9792
+   },
+   "crypto/global/research-only": {
+    "n": 654,
+    "hit": 0.911,
+    "passes": 0,
+    "synthetic": 0.00048,
+    "fh": 0.00021,
+    "class_mean": 0.00037,
+    "expected": 0.32,
+    "p_le_own": 0.7295
+   },
+   "crypto/global/spot-route": {
+    "n": 2918,
+    "hit": 0.833,
+    "passes": 0,
+    "synthetic": 0.0002,
+    "fh": 3e-05,
+    "class_mean": 0.00037,
+    "expected": 0.59,
+    "p_le_own": 0.5526
+   },
+   "equity/AU/unclassified": {
+    "n": 219,
+    "hit": 0.521,
+    "passes": 0,
+    "synthetic": 0.0009,
+    "fh": 0.00062,
+    "class_mean": 0.00247,
+    "expected": 0.2,
+    "p_le_own": 0.8215
+   },
+   "equity/CA/unclassified": {
+    "n": 597,
+    "hit": 0.611,
+    "passes": 0,
+    "synthetic": 0.00244,
+    "fh": 0.00111,
+    "class_mean": 0.00247,
+    "expected": 1.46,
+    "p_le_own": 0.2332
+   },
+   "equity/CH/unclassified": {
+    "n": 292,
+    "hit": 0.678,
+    "passes": 2,
+    "synthetic": 0.00508,
+    "fh": 0.00573,
+    "class_mean": 0.00247,
+    "expected": 1.48,
+    "p_le_own": 0.8131
+   },
+   "equity/EU/health": {
+    "n": 105,
+    "hit": 0.638,
+    "passes": 0,
+    "synthetic": 0.00327,
+    "fh": 0.0027,
+    "class_mean": 0.00247,
+    "expected": 0.34,
+    "p_le_own": 0.7093
+   },
+   "equity/HK/unclassified": {
+    "n": 233,
+    "hit": 0.815,
+    "passes": 0,
+    "synthetic": 0.02301,
+    "fh": 0.0157,
+    "class_mean": 0.00247,
+    "expected": 5.36,
+    "p_le_own": 0.0047
+   },
+   "equity/KR/unclassified": {
+    "n": 226,
+    "hit": 0.681,
+    "passes": 2,
+    "synthetic": 0.00527,
+    "fh": 0.00638,
+    "class_mean": 0.00247,
+    "expected": 1.19,
+    "p_le_own": 0.8815
+   },
+   "equity/UK/unclassified": {
+    "n": 109,
+    "hit": 0.642,
+    "passes": 1,
+    "synthetic": 0.00342,
+    "fh": 0.00445,
+    "class_mean": 0.00247,
+    "expected": 0.37,
+    "p_le_own": 0.9455
+   },
+   "equity/US/discretionary": {
+    "n": 270,
+    "hit": 0.481,
+    "passes": 0,
+    "synthetic": 0.00058,
+    "fh": 0.00038,
+    "class_mean": 0.00247,
+    "expected": 0.16,
+    "p_le_own": 0.8541
+   },
+   "equity/US/energy": {
+    "n": 186,
+    "hit": 0.473,
+    "passes": 0,
+    "synthetic": 0.00053,
+    "fh": 0.00039,
+    "class_mean": 0.00247,
+    "expected": 0.1,
+    "p_le_own": 0.9056
+   },
+   "equity/US/health": {
+    "n": 401,
+    "hit": 0.534,
+    "passes": 0,
+    "synthetic": 0.00104,
+    "fh": 0.00058,
+    "class_mean": 0.00247,
+    "expected": 0.42,
+    "p_le_own": 0.6598
+   },
+   "equity/US/industrials": {
+    "n": 183,
+    "hit": 0.492,
+    "passes": 0,
+    "synthetic": 0.00065,
+    "fh": 0.00048,
+    "class_mean": 0.00247,
+    "expected": 0.12,
+    "p_le_own": 0.8871
+   },
+   "equity/US/materials": {
+    "n": 109,
+    "hit": 0.661,
+    "passes": 0,
+    "synthetic": 0.00419,
+    "fh": 0.00344,
+    "class_mean": 0.00247,
+    "expected": 0.46,
+    "p_le_own": 0.6335
+   },
+   "equity/US/semis": {
+    "n": 569,
+    "hit": 0.707,
+    "passes": 9,
+    "synthetic": 0.00694,
+    "fh": 0.01167,
+    "class_mean": 0.00247,
+    "expected": 3.95,
+    "p_le_own": 0.9925
+   },
+   "equity/US/staples": {
+    "n": 270,
+    "hit": 0.519,
+    "passes": 0,
+    "synthetic": 0.00088,
+    "fh": 0.00057,
+    "class_mean": 0.00247,
+    "expected": 0.24,
+    "p_le_own": 0.789
+   },
+   "equity/US/tech": {
+    "n": 720,
+    "hit": 0.569,
+    "passes": 0,
+    "synthetic": 0.00154,
+    "fh": 0.00063,
+    "class_mean": 0.00247,
+    "expected": 1.11,
+    "p_le_own": 0.3306
+   },
+   "equity/US/unclassified": {
+    "n": 6047,
+    "hit": 0.62,
+    "passes": 12,
+    "synthetic": 0.00268,
+    "fh": 0.00204,
+    "class_mean": 0.00247,
+    "expected": 16.21,
+    "p_le_own": 0.1798
+   },
+   "forex/global/majors": {
+    "n": 2072,
+    "hit": 0.73,
+    "passes": 9,
+    "synthetic": 0.00434,
+    "fh": 0.00434,
+    "class_mean": 0.00434,
+    "expected": 9.0,
+    "p_le_own": 0.5874
+   }
+  }
+ }
+}

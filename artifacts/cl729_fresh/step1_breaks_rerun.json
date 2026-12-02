@@ -1,0 +1,206 @@
+{
+ "patches": 39,
+ "attempts": 19920,
+ "passes": 39,
+ "classes": {
+  "crypto": {
+   "n": 5407,
+   "h": 4797,
+   "k": 2,
+   "rate": 0.00037
+  },
+  "commodity": {
+   "n": 964,
+   "h": 655,
+   "k": 0,
+   "rate": 0.0
+  },
+  "forex": {
+   "n": 2072,
+   "h": 1513,
+   "k": 9,
+   "rate": 0.00434
+  },
+  "equity": {
+   "n": 11477,
+   "h": 6995,
+   "k": 28,
+   "rate": 0.00244
+  }
+ },
+ "B1_own_weight": {
+  "patches_ge100": 23,
+  "weight_below_half": 14,
+  "median_weight": 0.368,
+  "patches_with_a_pass": 8
+ },
+ "B2_double_depletion": {
+  "history_over_v0_factor_by_n": {
+   "105": 1.16,
+   "183": 1.28,
+   "226": 1.34,
+   "270": 1.4,
+   "292": 1.43,
+   "597": 1.82,
+   "726": 1.97,
+   "2918": 4.1
+  },
+  "spearman_index_post_vs_normalised": 0.962,
+  "top8_post": [
+   "equity/US/semis",
+   "equity/UK/unclassified",
+   "equity/KR/unclassified",
+   "equity/CH/unclassified",
+   "equity/EU/health",
+   "equity/US/materials",
+   "equity/US/industrials",
+   "equity/US/energy"
+  ],
+  "top8_normalised": [
+   "equity/US/semis",
+   "equity/KR/unclassified",
+   "equity/UK/unclassified",
+   "equity/CH/unclassified",
+   "equity/EU/health",
+   "equity/US/materials",
+   "forex/global/majors",
+   "equity/US/industrials"
+  ]
+ },
+ "B3_class_means": {
+  "global": 0.00196,
+  "tau2": 1.2033918370876899e-06,
+  "by_class": {
+   "crypto": {
+    "raw": 0.00037,
+    "two_level": 0.00074,
+    "rule_of_three_upper": null
+   },
+   "commodity": {
+    "raw": 0.0,
+    "two_level": 0.00123,
+    "rule_of_three_upper": 0.00311
+   },
+   "forex": {
+    "raw": 0.00434,
+    "two_level": 0.00329,
+    "rule_of_three_upper": null
+   },
+   "equity": {
+    "raw": 0.00244,
+    "two_level": 0.00238,
+    "rule_of_three_upper": null
+   }
+  },
+  "zero_pass_classes": [
+   "commodity"
+  ]
+ },
+ "B4_beta": {
+  "pooled": [
+   11.0,
+   [
+    6.25,
+    15.5
+   ],
+   8.41
+  ],
+  "crypto": [
+   31.5,
+   [
+    -1.75,
+    40.0
+   ],
+   1.62,
+   4,
+   2
+  ],
+  "equity": [
+   10.75,
+   [
+    5.5,
+    15.25
+   ],
+   7.27,
+   16,
+   26
+  ],
+  "bootstrap_unique_patches": {
+   "reps": 300,
+   "p05": 6.0,
+   "p50": 10.0,
+   "p95": 40.0,
+   "share_le_0": 0.0
+  }
+ },
+ "B5_tilt": {
+  "beta": 11.0,
+  "min": [
+   0.22,
+   "equity/US/energy"
+  ],
+  "max": [
+   9.33,
+   "equity/HK/unclassified"
+  ],
+  "median": 1.09
+ },
+ "B6_depletion": {
+  "by_class_patch_order": {
+   "commodity": {
+    "24": 0.0,
+    "50": 0.0,
+    "100": 0.0,
+    "300": 0.0,
+    "1000": 0.0,
+    "3000": 0.0,
+    "none": 0.0
+   },
+   "crypto": {
+    "24": -13.94,
+    "50": -13.89,
+    "100": -13.96,
+    "300": -14.23,
+    "1000": -14.59,
+    "3000": -14.83,
+    "none": -15.01
+   },
+   "equity": {
+    "24": -152.35,
+    "50": -151.62,
+    "100": -151.65,
+    "300": -152.94,
+    "1000": -155.42,
+    "3000": -157.95,
+    "none": -162.0
+   },
+   "forex": {
+    "24": -63.68,
+    "50": -62.33,
+    "100": -61.06,
+    "300": -59.26,
+    "1000": -58.09,
+    "3000": -57.82,
+    "none": -57.93
+   }
+  },
+  "within_patch_family": {
+   "24": -176.48,
+   "50": -176.71,
+   "100": -177.56,
+   "300": -179.55,
+   "1000": -181.45,
+   "3000": -182.36,
+   "none": -182.93
+  },
+  "patch_order_all": {
+   "24": -240.98,
+   "50": -238.5,
+   "100": -237.08,
+   "300": -236.62,
+   "1000": -238.2,
+   "3000": -240.66,
+   "none": -244.99
+  }
+ }
+}
