@@ -117242,3 +117242,15 @@ FILES. `research/R-F53-CL825-CL828-rule-a-reader-and-gate.md` (sections 7 and 8)
 LEFTOVERS:
 - the CL-733 gate's frozen baseline waits on amos-assistant's confirm — `LIMIT — a gate repair done as its own act, byte-identical output, routed with this addendum`
 - in worse worlds about three in five of any early MET is later overturned, and R adds 1 to 2 points per MET — `LIMIT — Rule A's own stated limit at small N, reported in section 8 as X2`
+
+## Addendum 1549 — CL-1017 DEFERRED by Hussain, "ys": the row is taken up again once the first measurable live or probe execution is in the execution record (session amos-assistant; 2026-12-02)
+
+**What was presented.** R-CL1017-1 (F72 / CL-1017; note `research/R-CL1017-waiting-carrier.md`, ask_readiness READY; four steps by A13, results b0424c0c ADOPT), ratified under addendum 1542. record_ruling refused the deferral there, correctly: 1542's RULINGS words, "ratified", defer nothing (CL-703: the deferral must be his own words). It was presented again in the ruling format: defer CL-1017 to the first measurable live or probe fill, then re-score E2-4. The occasion reader (adaptive_apex/governance/occasion_readers.py, fca29cb8) reads NOT_YET with 0 rows today and never lifts the deferral or hands the cluster.
+
+**What is ruled.** Hussain, in amos-assistant's session, verbatim: *"ys"*.
+
+RULINGS: CL-1017 RULED by Hussain, *"ys"*: deferred, and taken up again once the first measurable live or probe execution is in the execution record; then E2-4 is re-scored.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
