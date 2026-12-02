@@ -819,3 +819,23 @@ its first false alarm puts the rate over the floor, which `step_night` does ever
 "false promotions" are the documented price of that design, not a defect this note may log. What the
 design does not state is how many freezes a wrongly promoted suite may cause before its first false
 alarm revokes it. That is left as a question for the hand-off, with no fault row.
+
+### Grade index of step 2's sources (one row each; the full rows, quotes and scope are in 2.1 and 2.2)
+
+*Dated addition, 2026-12-02 (session A8):* step 2's tables put a note inside the grade cell ("A
+(peer-reviewed review ...)"), which `tools/r24_conformance.py` does not read as a grade. This index
+restates each grade bare; no grade, quote or finding changes.
+
+| Grade | Source | Section |
+|---|---|---|
+| A | Rasheed, Tahir, Dietrich, Hashemi, Zhang, multivocal review of test flakiness (arXiv 2212.00908) | 2.1 |
+| A | Gruber, Lukasczyk, Kroiß, Fraser, flaky tests in Python, ICST 2021 (single study; the other way) | 2.1 |
+| A | NIST/SEMATECH e-Handbook 6.3.2 | 2.1 |
+| B | Fowler, "Eradicating Non-Determinism in Tests" (Thoughtworks, consultancy) | 2.1 |
+| B | Fowler, "CircuitBreaker" (Thoughtworks, consultancy) | 2.1 |
+| B | OPC UA Part 9, 5.8.17.1 (OPC Foundation, membership and certification) | 2.1 |
+| B | Ignition 7.9 shelving docs (Inductive Automation, SCADA vendor) | 2.1 |
+| A | Johari, Pekelis, Walsh, "Always Valid Inference" | 2.2 |
+| A | Howard, Ramdas, McAuliffe, Sekhon, confidence sequences | 2.2 |
+| A | Ramdas, Grünwald, Vovk, Shafer, safe anytime-valid inference | 2.2 |
+| B | Deng, Lu, Chen, optional stopping in Bayesian testing (Microsoft staff; the other way) | 2.2 |

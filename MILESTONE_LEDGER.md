@@ -116452,3 +116452,43 @@ LEFTOVERS: `execution_record.read_rows` reads a non-file store as absent — `CL
 LEFTOVERS: the claim gate classes F72 by CL-992's row text while CL-992 is FIXED and only its close is pending — `LIMIT — reported to amos-assistant, the override is Hussain's typed claim`
 
 FILES. `adaptive_apex/governance/occasion_readers.py` (new, fca29cb8), `scripts/mc_cl1017_occasion_reader.py` (new, 86d4a5b6), `artifacts/mc_cl1017_occasion_reader/mc_cl1017_1017_2026120219.json` (new), `research/R-CL1017-waiting-carrier.md` (new), `research/measure_cl1017_waiting_carrier.py` (new), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines, cbf5bf19), vault `05-build/open-items.md` (CL-1036, b7043408), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1525 — F245 / CL-914 BUILT PROVISIONAL as R-CL914-1 (S7): the authority ladder steps once a night. Quarantine ends after 28 clean runs (CL-270's ruled window reused, an EXPIRY and not evidence of repair, because the gate's I2 failed for checkers whose alarms cluster); demotion is immediate; promotion is looked at only on the first night of a new phase. NOT_ELIGIBLE_FOR_RED is untouched (R-CL914-2) (session A8, worktree wt-A8; 2026-12-02)
+
+Session A8, worktree wt-A8. Cluster F245-AUTHORITY-LADDER-NEVER-STEPS, row CL-914, dispatched 2026-12-02 from batch B-2026-12-02b (Hussain, 2026-12-02: "all 14 with the four research ones built provisionally"). Research and evidence: `research/R-CL914-authority-ladder-boundary-four-steps.md`. `tools/ask_readiness.py` reads it READY: step 1 6b4ac337, step 2 55ac2773, step 1 again 5baa192b, step 3 bfb37ea2, pre-registration e8424bd1, gate af0a8dfb (committed alone), results 44c45e08. The note carries A14's `research/R-CL114-freeze-board-unread.md` by section. That note named CL-914's first three options and recommended none of them.
+
+**Routed (R4).** `adaptive_apex/health/authority.py` `SuiteRecord.step_at_boundary` (*"One step per phase, at boundaries only ... Demotion is immediate via quarantine; promotion is stepped."*) is the only code that sets RED_TRIGGER or lifts QUARANTINED, and no nightly, loop or tool calls it. On the live `data/health/authority_ladder.json` (2026-12-02), FOUR of six suites sit QUARANTINED, each with recall 1.0 and no consecutive false alarm, which are the repair path's own conditions. On 2026-11-20 there were two. Clause (a) applies: R-7 (addendum 541) rules the board *"inert until a suite earns RED under H12"*, and the code has no path to RED. The cause is an UNBUILT intent, not a stale document.
+
+**The four steps, in brief.**
+- *Step 1.* Seven options were broken alone on the live record. No option reaches RED_TRIGGER for any suite, because each carries at least two false alarms and so sits at least 740 runs from the floor. The options split into two decisions: how quarantine ends, and when promotion is looked at.
+- *Step 2.* Every source was graded, and all 25 quotes were re-checked against raw page bytes. On ending a quarantine: Rasheed et al. (A, exit is an open question), Fowler (B, a quarantine left in place erodes detection), Gruber et al. (A, single study, the other way: a clean streak is weak evidence of repair), OPC UA and Ignition shelving (B). The estate's own ruled precedent is CL-270 (addendum 728): an absorbing stand-down lifts after a clean 28-day window. On how often to look: Johari, Howard and Ramdas (A) say repeated looks at a fixed criterion inflate false passes; Deng (B) argues the other way.
+- *Step 1 again.* (S7) was broken alone. It has six breaks, four of them with the fix the build carries.
+- *Step 3.* (S7) was recommended.
+- *Step 4.* The gate ran on seeds 914, 20261202 and fresh 1369192453. It FAILS on I2 in the clustered arm only: repaired minus unrepaired lift share is -0.008 to 0.012 against a bar of 0.10. I1, I3, I4, I5 and I6 hold, and the three plants are RED. The pre-registered consequence is taken as written: the exit is restated as an EXPIRY, and W = 28 is flagged as unsupported as evidence of repair.
+
+**Built at fce3c8e1.**
+- `adaptive_apex/health/authority.py`: `QUARANTINE_EXPIRY_RUNS = 28` and `QUARANTINE_EXPIRY_BASIS`; `SuiteRecord.clean_runs` and `stepped_on`; and `SuiteRecord.step_night`, the nightly's one step. `step_at_boundary` is unchanged.
+- `adaptive_apex/health/false_alarms.py`: `carried_record` now replays the clean count. `seed_clean_runs` derives the count from the two ledgers wherever the ladder lacks one (the night this ships, a lost file, a new suite). `step_ladder` runs inside `apply_to_ladder`, after tonight's runs and before the authority gate reads the ladder.
+- `scripts/run_health_checker.py` is not edited.
+- What the mechanism does that the check does not require (R3): it keeps the count across a lost ladder file, it reads the phase boundary against the suite's own last step so that a missed night cannot skip a quarter, and it refuses a second move on a re-run night.
+
+**Proof.**
+- `tests/test_cl914_ladder_step.py`: 16 collected. All 16 FAILED on HEAD 3c84a2f0 before the build, and 16 passed after it. The set includes the pre-registered check that the built step and the gate's (S7) wrapper agree on 60 random 400-night sequences.
+- Focused set (`tools/suite_time.py focused`): 138 collected, 138 passed.
+- Live lane: 1 collected, 1 passed.
+- Shipped path, measured on a COPY of the live ladder and its two ledgers over three nights. The seeded counts are the gate's I4 figures plus one. Nothing moves on 12-03. On 12-04 `double_loop.reask` leaves QUARANTINED, and as a barred suite its RED stays AMBER. No suite is promoted.
+- This reaches the standing nightly only through a release built from a commit carrying it (CL-244).
+
+**Raised, not logged as a fault.** Under any stepping rule, H12's 60-run point-rate gate promotes detectors whose true rate is above the floor in 0.24 to 0.65 of new-suite worlds. Routed to `adaptive_apex/health/authority.py`'s own docstring, which accepts this by design and relies on REVOCATION at the first false alarm; `step_night` applies that revocation every night. The open question for Hussain is how many freezes a wrongly promoted suite may cause before that first false alarm revokes it.
+
+RULINGS:
+- R-CL914-1 (S7) is self-resolved PROVISIONAL and built. It is routed to amos-assistant with its break-test: the note's steps 1 and 1 again, gate af0a8dfb, and results 44c45e08.
+- R-CL914-2, whether ruling R-CL914-1 also empties `NOT_ELIGIBLE_FOR_RED` for ARCHITECTURE and DOUBLE_LOOP, is asked with the recommendation "keep the bar". Nothing is built for it.
+- None ruled by Hussain yet.
+
+FILES.
+- `adaptive_apex/health/authority.py`, `adaptive_apex/health/false_alarms.py`, `tests/test_cl914_ladder_step.py` (fce3c8e1).
+- `scripts/mc_cl914_ladder_step.py` (af0a8dfb).
+- `research/R-CL914-authority-ladder-boundary-four-steps.md` (6b4ac337, 55ac2773, 5baa192b, bfb37ea2, e8424bd1, 44c45e08, fce3c8e1).
+
+LEFTOVERS: none
