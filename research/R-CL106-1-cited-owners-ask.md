@@ -39,7 +39,7 @@ is that *"a module may carry a ruling the record never wrote down"*: that readin
 four steps below, and it moves three of the eight. Clause (a) applies to two of them: a ledger
 record and the health-checker master disagree on the same owner.
 
-## What exists (drill step 3)
+## What exists (the drill's capability check)
 
 - The detector: `adaptive_apex/health/cited_values.py` (I51, addendum 594), receipt
   `HC.arch.cited_values`, keyed to CL-106 and CL-868 in `id_registry.CONDITION_FAULTS` (CL-511,
