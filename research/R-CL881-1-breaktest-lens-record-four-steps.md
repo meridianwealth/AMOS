@@ -6,7 +6,7 @@ correction of 2026-12-02 (*"a ruling never parks a build"*) the four steps are
 run here, the recommendation is built PROVISIONAL, and it goes to the
 assistant with its break-test. One commit per step.
 
-**Four-step: step 1 of 4**
+**Four-step: step 3 of 4**
 
 ## The question
 
@@ -344,3 +344,110 @@ the true verdict, per world and seed, never pooled:
 
 The thresholds of the criteria are set in the pre-registration with their
 reasons, before the gate is written.
+
+## 4. Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists and before any code. The gate
+will be `scripts/mc_r_cl881_1_lens_record.py`, committed alone after this
+section. It prints to stdout only and writes no file except a temporary store
+per replication, inside a temporary directory it removes. Nothing in it may
+differ from this section; where it must, the results say so and why.
+
+**THE SHIPPED PATH.** Every reading is made by the shipped code:
+`adaptive_apex/research/breaktest_record.py` `rates` over the rows a policy
+writes, and `adaptive_apex/health/lens_record.py` `reading_for` over a
+temporary store with the ratified thresholds (0.06, 0.20) passed as
+`limits`. The gate does not re-implement either. J's rows carry
+`found: "in_test"` or `found: "later"` on each CAUGHT row; A's rows carry no
+such field. So the gate run on the code as it stands today reads J exactly as
+it reads A, and J can meet V3 only once the build makes `rates` count later
+finds alone. The results are read on the build.
+
+**THE WORLD (grade E: a proxy of the estate's builds, not the estate).**
+One replication is a run of N builds, N in {60, 200} (chosen a priori: 60 is
+about the builds of two months at November's pace, M2 314 break-test notes in
+the month, most not builds; 200 is a long run).
+
+* **Claim type:** uniform over the five types; prescribed items = the
+  shipped `prescribed_items(type)` (4 universal + 1 to 3).
+* **True skim s** in {0.02, 0.10, 0.25}: each prescribed item is truly
+  performed with probability 1 − s (chosen a priori to sit below, near and
+  well above the 6% threshold).
+* **Reporting, policy A (self-report):** a performed item is reported
+  performed; a skipped item is reported performed with probability
+  q = 0.877. Derived from data: Salgado (step 2) measured 96.8%
+  self-completed against 74% performed, so a skipped item was reported
+  done with probability (0.968 − 0.74) / (1 − 0.74) = 0.877.
+* **Reporting, policy J (artefact read):** a skipped item is never counted
+  performed (it has no artefact); a performed item is counted performed
+  when its artefact is written, probability a in {1.0, 0.95} (chosen a
+  priori: 1.0 a perfect note; 0.95 one artefact in twenty omitted).
+* **In-test catches:** Poisson(4.33) a build (derived from data: M1, 13
+  catches over 3 tests), each catcher a uniformly drawn performed item, so
+  inside the prescription. A writes them as CAUGHT; J writes them as CAUGHT
+  with `found: "in_test"`.
+* **Later finds:** Poisson(λ) a build, λ in {0.3, 1.0} (chosen a priori; M4
+  is context only: 274 of 924 door rows name a causing build, which bounds
+  nothing per build). Each later find's catcher is outside the
+  prescription with probability m in {0.05, 0.30} (chosen a priori: well
+  inside and well outside the 20% limit), else a uniformly drawn prescribed
+  item. A writes CAUGHT; J writes CAUGHT with `found: "later"`.
+* **Seq:** threaded, one integer per row in write order (prescribed,
+  performed, then catches), as `record` requires.
+
+Every policy reads the SAME draws per build (common random numbers).
+
+**TRUTH.** skim verdict: "fixed better" when s < 0.06, else "inside".
+misclassification verdict: "worse" when m > 0.20, else "inside".
+
+**THE READING.** From `reading_for`'s detail on the policy's store: the skim
+verdict is "fixed better" when the detail says the fixed list is better,
+UNMEASURED when skim reads UNMEASURED, else "inside"; the same for
+misclassification ("worse" / UNMEASURED / "inside").
+
+**SEEDS.** Fixed 881, 1881 and 20261202, plus one fresh seed through
+`--seed`, which must not be a fixed one. R = 400 replications per world and
+seed (chosen a priori: the standard error of a 90% share at 400 is 1.5
+points; one reading takes about 0.03 s at N = 200, timed on one draw before
+this section, so 1,000 would run about 95 minutes for three seeds).
+
+**CRITERIA, for J, each per world (s, a, λ, m, N) and per seed, never
+pooled:**
+
+* **V1, skim verdict:** the reading matches the truth in at least 90% of
+  replications (chosen a priori: the receipt is read nightly and acted on at
+  the sitting; one wrong verdict in ten is the most a nightly reading should
+  carry).
+* **V2, misclassification verdict:** where the reading is measured, it
+  matches the truth in at least 90% of those replications.
+* **V3, no false GREEN:** in worlds with m = 0.30, the reading says
+  "inside" in at most 5% of replications (chosen a priori: a false
+  all-clear on the limit the lens's adoption rests on is the costly error).
+
+**THE PLANTS (R24).**
+* RED: A fails V3 in every world with m = 0.30 and λ = 0.3 (in-test catches
+  swamp the later finds).
+* RED: A fails V1 in every world with s = 0.25 (self-report reads below 6%).
+* GREEN twin: J in the world s = 0.10, a = 1.0, λ = 1.0, m = 0.05, N = 200
+  meets V1, V2 and V3 on every seed.
+
+**THE DECISION RULE, stated now.** J stays the recommendation if it meets V3
+in every world and seed, and meets V1 in at least every world where A meets
+V1. If J fails V3 anywhere, the recommendation falls back to A's registration
+with PERFORMED artefact-read but no misclassification reading (the limit
+declared UNMEASURED by design), and the results say so. A V1 failure of J
+that A shares is reported, not decisive.
+
+**A PREDICTION, stated before the gate exists.** J meets V3 everywhere. J
+FAILS V1 in the worlds s = 0.02 with a = 0.95: artefact omission adds about
+(1 − s) × 0.05 ≈ 4.9 points to the read skim, so a true 2% reads about 6.9%,
+above 6%, and the reading says "inside" when the truth is "fixed better". A
+fails V1 at s = 0.10 and s = 0.25 (self-report reads about 1.2% and 3.1%).
+J's V2 is UNMEASURED in most replications at λ = 0.3, N = 60 (about 18 later
+finds, under the floor of 30).
+
+**WHAT THIS DOES NOT TEST:** whether builders write artefacts honestly (an
+artefact can be fabricated; a reader can check it, a simulation cannot);
+whether about 6 more items at step 14 degrade the seven (the sources
+disagree; the artefact-read skim is what will measure it); the lens's own
+86.6% against 84.1% (X24's measurement, untouched).
