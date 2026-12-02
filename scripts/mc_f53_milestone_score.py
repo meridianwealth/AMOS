@@ -84,7 +84,7 @@ def _wjson(root, rel, obj):
 M2 = ("absent", "dirty", "clean_waiting", "clean_due_missing", "clean_due_resolved")
 M3 = ("absent", "postdates", "below", "floor_no_promo", "floor_promo")
 M4 = ("absent", "fail", "pass", "stale_fail", "stale_pass")
-M7 = ("absent", "considered", "raised", "scored")
+M7 = ("absent", "considered", "raised", "below", "scored", "failed")
 
 
 def plant(root: str, rng: random.Random) -> dict:
@@ -163,20 +163,73 @@ def plant(root: str, rng: random.Random) -> dict:
     _wjson(root, os.path.join("artifacts", "gate", f"m14_gate_run_{_d(RUN_ON, 9)}.json"),
            {"gate": {"passed": True, "reasons": []}})
 
-    # measure 7 — the shadow proposal record (+ a scored decoy after run_on)
-    from adaptive_apex.research.shadow_proposals import RECORD_REL
-    rows = []
-    if p["m7"] != "absent":
-        rows.append({"kind": "considered", "run_on": _d(RUN_ON, -2),
-                     "declined": [{"why": "planted"}], "raised": []})
-        raised = 0 if p["m7"] == "considered" else 1
-        scored = 1 if p["m7"] == "scored" else 0
-        rows.append({"kind": "campaign", "run_on": _d(RUN_ON, -2),
-                     "totals": {"raised": raised}, "skill": {"n_scored": scored}})
-    rows.append({"kind": "campaign", "run_on": _d(RUN_ON, 4),
-                 "totals": {"raised": 3}, "skill": {"n_scored": 3}})
-    _wj(root, RECORD_REL, rows)
+    # measure 7 — each D7 Stage-1 class's proposal record, in Rule A's shape.
+    # ~~one `campaign` row carrying `skill.n_scored`~~ *(struck 2026-12-02, F53 /
+    # CL-828, session A8: that was the STRUCK reader's input; Rule A (84c4265d,
+    # ledger 03c8f3b0) reads `raised`/`resolved` rows and scores each proposal's
+    # own claim, so every "scored" world read NO_OCCASION and every "raised"
+    # world the same. research/R-F53-CL825-CL828-rule-a-reader-and-gate.md.)*
+    # The same state is planted in BOTH classes, each in its own store, with a
+    # decoy after run_on that flips the reading if seen.
+    for cls in (0, 1):
+        _wj(root, M7_REL[cls], m7_rows(p["m7"], cls, rng))
     return p
+
+
+#: the planted store of each D7 Stage-1 class, in D7_STAGE1_CLASSES order
+M7_REL = ("data/loop_state/bg_regime_proposals.jsonl", "data/loop_state/bg_proposals.jsonl")
+
+
+def _m7_pair(cls: int, pid: str, raised_on: str, resolved_on, outcome):
+    """One proposal: its raised row, and its resolved row when `resolved_on`
+    is given. `outcome` is "win" or "loss" on the class's OWN claim
+    (milestone_score.regime_claim / universe_claim). Horizon = the resolution
+    day (or 3 days before run_on for an open one); the window, 63 bars, is long
+    enough that no open proposal is ever past its S4 bound here."""
+    ht = date.fromisoformat((resolved_on or _d(RUN_ON, -3))[:10]).toordinal()
+    raised = {"kind": "raised", "proposal_id": pid, "run_on": raised_on,
+              "horizon_tick": ht, "horizon_bars": 63}
+    if cls == 0:
+        raised["declared_share"] = 0.10
+        scores = {"no_change": {"actual_share": 0.20},
+                  "if_applied": {"actual_share": 0.12 if outcome == "win" else 0.30}}
+    else:
+        raised["forecasts"] = {"if_applied": {"passes_floor": 3}}
+        scores = {"if_applied": {"class": "AS_EXPECTED" if outcome == "win" else "WORSE",
+                                 "passes_floor": 3}}
+    out = [raised]
+    if resolved_on:
+        out.append({"kind": "resolved", "proposal_id": pid, "run_on": resolved_on,
+                    "scores": scores})
+    return out
+
+
+def m7_rows(state: str, cls: int, rng: random.Random) -> list:
+    """A class record in `state`, every row dated within 60 days of RUN_ON
+    (inside the shelf life), one sweep date per occasion. Truth by
+    construction (oracle): absent NO_RECORD; considered NO_OCCASION; raised
+    (one due, unresolved, inside its bound) AWAITING_HORIZON; below (1-4
+    occasions) BELOW_FLOOR; scored (5-8 occasions, at most one lost: sign test
+    p >= 0.11) MET; failed (5-8 occasions, all lost: p <= 0.031) NOT_MET."""
+    rows = []
+    if state != "absent":
+        rows.append({"kind": "considered", "run_on": _d(RUN_ON, -40), "raised": []})
+    if state == "raised":
+        rows += _m7_pair(cls, f"P{cls}-open", _d(RUN_ON, -10), None, None)
+    elif state in ("below", "scored", "failed"):
+        n = rng.randint(1, 4) if state == "below" else rng.randint(5, 8)
+        lost = n if state == "failed" else (rng.randint(0, 1) if state == "scored" else rng.randint(0, n))
+        for i in range(n):
+            rows += _m7_pair(cls, f"P{cls}-{i}", _d(RUN_ON, -50 + 5 * i), _d(RUN_ON, -45 + 5 * i),
+                             "loss" if i < lost else "win")
+    # decoys after RUN_ON: six lost occasions (NOT_MET if seen), and the open
+    # proposal's resolution (it would stop AWAITING_HORIZON if seen)
+    for i in range(6):
+        rows += _m7_pair(cls, f"D{cls}-{i}", _d(RUN_ON, 1 + i), _d(RUN_ON, 1 + i), "loss")
+    if state == "raised":
+        rows.append({"kind": "resolved", "proposal_id": f"P{cls}-open", "run_on": _d(RUN_ON, 2),
+                     "scores": _m7_pair(cls, "x", RUN_ON, RUN_ON, "win")[1]["scores"]})
+    return rows
 
 
 def oracle(p: dict) -> list:
@@ -194,11 +247,26 @@ def oracle(p: dict) -> list:
           "stale_pass": ("UNMEASURED", "NO_INSTRUMENT")}[p["m4"]]
     # "one": class 1 has no generator (today's estate) and NO_INSTRUMENT
     # outranks the rest; "both": a generator for each class, same record
-    m7 = ("UNMEASURED", "NO_INSTRUMENT") if p["m7_gen"] == "one" else {
+    # a class that FAILS Rule A is a failure observed: NOT_MET whatever the
+    # other class reads, NO_INSTRUMENT included (read_adaptation_record's order)
+    m7 = ("NOT_MET", "FAILED") if p["m7"] == "failed" else \
+        ("UNMEASURED", "NO_INSTRUMENT") if p["m7_gen"] == "one" else {
         "absent": ("UNMEASURED", "NO_RECORD"), "considered": ("UNMEASURED", "NO_OCCASION"),
-        "raised": ("UNMEASURED", "AWAITING_HORIZON"), "scored": ("MET", "MET")}[p["m7"]]
-    ni = ("UNMEASURED", "NO_INSTRUMENT")
-    return [ni, m2, m3, m4, ni, ni, m7]
+        "raised": ("UNMEASURED", "AWAITING_HORIZON"), "below": ("UNMEASURED", "BELOW_FLOOR"),
+        "scored": ("MET", "MET"), "failed": ("NOT_MET", "FAILED")}[p["m7"]]
+    # ~~ni for measures 1, 5 and 6: "no planted estate can make measures 1, 5
+    # and 6 MET while their instrument does not exist"~~ *(struck 2026-12-02,
+    # F53 / CL-828, session A8: CL-746 (7c20d02f) built the three §42
+    # instruments. Each reads its RULED window, the first book date after
+    # s42_instruments.WINDOW_START_AFTER (2026-11-16); RUN_ON precedes it, so
+    # no window can exist and the truth BY CONSTRUCTION is "awaiting the
+    # horizon" for all three (5 and 6 activate only on measure 1's window).
+    # Their MET and NOT_MET paths are mc_cl746.py's to prove; measure 5's
+    # decisions come from the live vault, which no planted root can fix.)*
+    from adaptive_apex.health import s42_instruments as S
+    assert RUN_ON <= S.WINDOW_START_AFTER, "RUN_ON must precede the ruled S1-1 window"
+    aw = ("UNMEASURED", "AWAITING_HORIZON")
+    return [aw, m2, m3, m4, aw, aw, m7]
 
 
 # ---- the plants --------------------------------------------------------------
@@ -264,11 +332,11 @@ def run(seed: int, worlds: int) -> dict:
             saved = M.proposal_generators
             # Both arms PLANTED: until 2026-10-09 the "one" arm read the live
             # map, which F59 (CL-168, addendum 667) changed to two generators.
-            from adaptive_apex.research.shadow_proposals import RECORD_REL
+            # each class on its own planted store (CL-828, 2026-12-02)
             if p["m7_gen"] == "both":
-                M.proposal_generators = lambda: {c: RECORD_REL for c in M.D7_STAGE1_CLASSES}
+                M.proposal_generators = lambda: dict(zip(M.D7_STAGE1_CLASSES, M7_REL))
             else:
-                M.proposal_generators = lambda: {M.D7_STAGE1_CLASSES[1]: RECORD_REL}
+                M.proposal_generators = lambda: {M.D7_STAGE1_CLASSES[1]: M7_REL[1]}
             try:
                 for name, fn in ESTATE_SCORERS.items():
                     got = [(r.state, r.reason) for r in fn(root).readings]
