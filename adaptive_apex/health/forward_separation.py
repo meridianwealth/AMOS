@@ -32,6 +32,19 @@ early; R-L02-2 untouched: these are bars AFTER the selection window and are not 
 never fetches: the series are read from the cache as files. It never alarms: a measurement is information.
 
 DETERMINISM: `run_on` and `as_of` are parameters; no clock is read.
+
+R-CL880-1, BUILT PROVISIONAL (F230, session A9, 2026-12-02; research/R-CL880-1-forward-reading-ask.md,
+READY, ruling not yet given; the live act, the nightly writing the record, is what waits on it):
+  * Part A (A5): every MEASURED reading also states its minimum detectable separation at 80% power
+    (`mds_per_bar`, `mds_clause`), a bound on the reading, never on the door.
+  * Part B (B7): `nightly_step` writes the record inside the nightly, LAST, after every receipt, under
+    a budget capped by the nightly's own remaining time (`nightly_budget`); a cell of a census-adopted
+    family is walked on the 500-bar window, every other on the full walk; a rotating re-check demotes a
+    family on its first difference; a cell not reached tonight keeps its last forward. The record's
+    time and progress ride on every H45.live receipt that reads it (`walk_clause`).
+LIMITS, stated: a demotion is never undone in code (a human re-measures); the window is a property of
+the engine's code as of the census, and the re-check reaches each family one cell a night; carried
+cells stop at their own `walked_as_of`, so a stopped night pools shorter forwards with longer ones.
 """
 from __future__ import annotations
 
@@ -52,6 +65,44 @@ LIVE_GATES = G1_DOORS + ("G1", "final")
 
 #: The level a separation is reported against: section 43 G6-2's 95% (cited, not chosen).
 Z_95 = 1.96
+
+#: R-CL880-1 Part A (A5, PROVISIONAL; research/R-CL880-1-forward-reading-ask.md 3.2 and 3.8): every
+#: MEASURED reading also states the smallest separation its own dates could detect at 80% power,
+#: MDS = (z_0.975 + z_0.80) x se = 2.80 x se. The normal-approximation power formula (cited: Cohen 1988,
+#: the two-sided 5% test at 80% power); calibrated on this reader by the gate's K2
+#: (`scripts/mc_rcl880_1_reading_and_walk.py`, detection 0.785 at the MDS on both seeds, note section 9).
+Z_80_POWER = 1.96 + 0.84
+
+#: R-CL880-1 Part B (B7, PROVISIONAL; note sections 3.5, 7, 9 and 13). The 500-bar window: step 3's
+#: recommendation, a cell walked from 500 bars before its last consumed bar instead of the whole series
+#: (the engine's WARMUP is 252, so 250 never starts; derived from data, note 3.5).
+WINDOW_BARS = 500
+
+#: The families whose EVERY walked cell read the 500-bar walk EQUAL to the full walk in the census
+#: (derived from data: `artifacts/mc_rcl880_1/live_round3_2026-11-29.json` `families_adopting_window`,
+#: 20 of 22, the three aux-fed ones re-measured on live aux in `live_round5_2026-11-29.json`). A family
+#: NOT named here (ma_crossover and rsi_reversion, which differed, and any family the census never saw)
+#: takes the full walk: the window is adopted per family on evidence, never by default.
+WINDOW_FAMILIES = frozenset({
+    "abnormal_drop", "abnormal_fall_fx", "aux_extreme", "bollinger_squeeze", "breakout", "dead_cat",
+    "divergence", "hull_ma", "lead_lag", "ma_cross", "macd", "martingale_dca", "opex_week", "rsi2_trend",
+    "seasonality", "stoch_rsi", "stretch_reversion", "ts_momentum", "vcp", "volume_spike"})
+
+#: The nightly step's own budget, seconds: chosen a priori, 20 minutes, the step-3 prediction for the
+#: whole record's short walks (note 3.8; measured 17.5 to 22.1 minutes projected, rounds 2 and 3) so the
+#: record is covered in one to two nights, and under the 36 minutes the nightly left on 2026-11-30 (note
+#: 1.1). That slack is NOT reliable (the 2026-12-01 run was cut at its PT3H limit), so the budget is also
+#: capped by what the nightly has left (`nightly_budget`), and the step runs LAST, after every receipt.
+NIGHTLY_BUDGET_S = 1200.0
+
+#: Kept clear of the nightly's own limit, seconds: chosen a priori, ten minutes, so the step stops, writes
+#: its record whole and returns well before `nightly_task.arm_bound` ends the run.
+LIMIT_RESERVE_S = 600.0
+
+#: THE LIVE ACT, held for the ruling (R-CL880-1; feedback "a ruling never parks a build", 2026-12-01: the
+#: build lands PROVISIONAL, only the live act waits). While False the nightly prints that the step is
+#: built and held, and writes nothing. Hussain's yes is this one line set True, cited to the ruling.
+NIGHTLY_WRITES = False
 
 STORES = ("data/loop_state/bg_failures.jsonl", "data/loop_state/bg_passes.jsonl")
 RECORD_DIR = os.path.join("data", "health", "forward_follow")
@@ -107,25 +158,53 @@ def separation(cells: Iterable[Mapping], gate: str, *, floor: int = MEASUREMENT_
                            f"floor of {floor} dates ({n_ref} refused / {n_pass} passed cells)")}
     m = sum(diffs) / len(diffs)
     var = sum((x - m) ** 2 for x in diffs) / (len(diffs) - 1)
-    t = m / math.sqrt(var / len(diffs)) if var > 0 else None
+    se = math.sqrt(var / len(diffs))
+    t = m / se if var > 0 else None
     reading = ("no separation at the 95% level" if t is None or abs(t) <= Z_95 else
                "REFUSED cells did WORSE forward than passed ones" if t < 0 else
                "REFUSED cells did BETTER forward than passed ones")
-    return {**base, "state": "MEASURED", "mean_diff_per_bar": m, "t": t, "reading": reading}
+    return {**base, "state": "MEASURED", "mean_diff_per_bar": m, "t": t, "reading": reading,
+            "se_per_bar": se, "mds_per_bar": Z_80_POWER * se if var > 0 else None}
 
 
-def live_receipt(run_on: str, sep: Mapping, *, record: str, depth: Mapping) -> CheckReceipt:
+def mds_clause(sep: Mapping) -> str:
+    """A5: the smallest separation this reading's own dates could detect, worded as a bound on the
+    READING, never on the door (Cohen's caution against a power statement read as a finding)."""
+    mds = sep.get("mds_per_bar")
+    if mds is None:
+        return ""
+    return (f"; the smallest separation these {sep['dates']} dates could detect at 80% power is "
+            f"{mds * 1e4:.1f} bps a bar (a bound on this reading, not a claim about the door)")
+
+
+def walk_clause(walk: Optional[Mapping]) -> str:
+    """B7: the record's own walk, on every receipt that reads it (the 2.1 lesson: a step whose time
+    grows with the record states its time where it is read)."""
+    if not walk:
+        return ""
+    dem = walk.get("window_demoted") or {}
+    return (f"; record written by the nightly on {walk.get('run_on')} (read the night after): walked "
+            f"{walk.get('walked')} ({walk.get('walked_window')} on the {walk.get('window_bars')}-bar "
+            f"window, {walk.get('walked_full')} full), carried {walk.get('carried')}, never walked "
+            f"{walk.get('never_walked')}, re-checked {walk.get('rechecked')}, in {walk.get('seconds')} s "
+            f"of a {walk.get('budget_s')} s budget{'' if walk.get('complete') else ' (STOPPED AT BUDGET)'}"
+            f"; families on the full walk by re-check: {sorted(dem) or 'none'}")
+
+
+def live_receipt(run_on: str, sep: Mapping, *, record: str, depth: Mapping,
+                 walk: Optional[Mapping] = None) -> CheckReceipt:
     if sep["state"] == "UNMEASURED":
         outcome, detail = "SKIPPED", f"gate {sep['gate']} (live): UNMEASURED - {sep['reason']}"
     else:
         t = sep["t"]
         detail = (f"gate {sep['gate']} (live): separation {sep['mean_diff_per_bar'] * 1e4:+.2f} bps a bar"
                   f" (t {t:+.2f}) over {sep['dates']} dates, {sep['refused_cells']} refused / "
-                  f"{sep['passed_cells']} passed cells: {sep['reading']}" if t is not None else
+                  f"{sep['passed_cells']} passed cells: {sep['reading']}{mds_clause(sep)}"
+                  if t is not None else
                   f"gate {sep['gate']} (live): separation with zero variance over {sep['dates']} dates")
         outcome = "GREEN"                                   # information, never an alarm (H45)
     note = (f"{SEPARATION_NOTE}; record {record}; forward depth median {depth.get('median')} bars, "
-            f"max {depth.get('max')}")
+            f"max {depth.get('max')}{walk_clause(walk)}")
     return CheckReceipt(run_on=run_on, checker="CAPABILITY", component_no=30,
                         component_label="Judge gates 1–5", question_id=f"H45.live.{sep['gate']}",
                         outcome=outcome, seed=None, inputs_note=note, detail=detail)
@@ -152,7 +231,7 @@ def live_receipts(run_on: str, repo_root: str = ".") -> List[CheckReceipt]:
         rec = json.loads(path.read_text(encoding="utf-8"))
         cells = rec.get("cells") or []
         return [live_receipt(run_on, separation(cells, g), record=path.name,
-                             depth=rec.get("depth") or {}) for g in LIVE_GATES]
+                             depth=rec.get("depth") or {}, walk=rec.get("walk")) for g in LIVE_GATES]
     except Exception as exc:                                          # noqa: BLE001
         return plain("ERROR", f"could not read the forward record: {type(exc).__name__}: {exc}"[:300])
 
@@ -274,3 +353,205 @@ def write_forward_record(record: Mapping, root: pathlib.Path) -> pathlib.Path:
     from adaptive_apex.governance.gate_report import write_record
     path = root / RECORD_DIR / f"run_{record['as_of']}.json"
     return write_record(json.dumps(record, sort_keys=True) + "\n", path)
+
+
+# ------------------------------------------------------------------ B7: the nightly writer (PROVISIONAL)
+
+def follow_windowed(row: Mapping, series: Sequence, window: int = WINDOW_BARS) -> dict:
+    """`follow` on the series cut to start `window` bars before the row's last consumed bar: the walk
+    the census measured (the gate's `short_walk`, the same three lines). Equal to the full walk for the
+    families in WINDOW_FAMILIES on every cell the census walked; nowhere else is it assumed."""
+    last = ((row.get("data") or {}).get("consumed") or {}).get("last") or str(row.get("run_on"))[:10]
+    idx = [i for i, b in enumerate(series) if b[0] <= last]
+    return follow(row, series[max(0, idx[-1] - window):] if idx else series)
+
+
+def _same_forward(a: Sequence, b: Sequence, tol: float = 1e-12) -> bool:
+    """The census's comparison (gate `compare`): EQUAL, or empty on both walks."""
+    fa, fb = dict((str(d), x) for d, x in a or ()), dict((str(d), x) for d, x in b or ())
+    if set(fa) != set(fb):
+        return False
+    return all(abs(fa[d] - fb[d]) <= tol for d in fa)
+
+
+def _key(c: Mapping) -> Tuple[str, str]:
+    return (str(c.get("strategy_id")), str(c.get("instrument")))
+
+
+def nightly_budget(*, elapsed_s: float, limit_s: Optional[float], budget_s: float = NIGHTLY_BUDGET_S,
+                   reserve_s: float = LIMIT_RESERVE_S) -> float:
+    """The seconds the step may walk tonight: its own budget, capped by what the nightly has left of its
+    task's limit less the reserve. Never negative. No limit (an unbounded run): the budget alone."""
+    if limit_s is None:
+        return max(0.0, float(budget_s))
+    return max(0.0, min(float(budget_s), float(limit_s) - float(elapsed_s) - float(reserve_s)))
+
+
+def build_record_nightly(root: pathlib.Path, *, as_of: str, run_on: str, budget_s: float,
+                         clock, prior: Optional[Mapping] = None) -> dict:
+    """B7 (R-CL880-1 Part B, PROVISIONAL): the forward record, written a slice a night.
+
+    Every verdict of record is a cell, as in `build_record`. Tonight's walk, in this order, until
+    `clock()` (a seconds counter the CALLER owns; no clock is read here) passes `budget_s`:
+      1. THE RE-CHECK: one cell of every window family not yet demoted, rotated by the date, walked
+         BOTH ways; any difference demotes that family to the full walk from tonight on (carried in
+         the record, never undone by this code: the census becomes the guard, note 7's limit);
+      2. the cells never walked, then the stalest (`walked_as_of`, oldest first; key order breaks ties):
+         a window family on the WINDOW_BARS window, every other family on the full walk.
+    A cell not reached tonight keeps the forward of `prior` (the newest record) with its own
+    `walked_as_of`; a cell no record ever walked is kept with an empty forward and its reason, and
+    counted. The record says how far it got (`walk`), and `complete` is False when it stopped."""
+    t0 = clock()
+    rows: List[dict] = []
+    for s in STORES:
+        rows.extend(_rows(root / s))
+    prior = prior or {}
+    prior_as_of = str(prior.get("as_of") or "")
+    prev = {_key(c): c for c in prior.get("cells") or ()}
+    demoted: Dict[str, Mapping] = dict((prior.get("walk") or {}).get("window_demoted") or {})
+    verdicts = sorted(verdicts_of_record(rows), key=_key)
+    cache: Dict[str, Optional[list]] = {}
+    skipped: Dict[str, int] = {}
+    todo: List[Mapping] = []
+    for r in verdicts:
+        sym = str(r.get("instrument"))
+        if sym not in cache:
+            cache[sym] = cached_daily(root, sym, as_of)
+        if not cache[sym]:
+            skipped["no cached daily series"] = skipped.get("no cached daily series", 0) + 1
+            continue
+        todo.append(r)
+
+    def stale(r):
+        p = prev.get(_key(r))
+        return (0, "", _key(r)) if p is None else (1, str(p.get("walked_as_of") or prior_as_of), _key(r))
+
+    done: Dict[Tuple[str, str], dict] = {}
+    stats = {"walked": 0, "walked_window": 0, "walked_full": 0, "rechecked": 0}
+    out_of_time = False
+
+    def over():
+        return clock() - t0 >= budget_s
+
+    # 1. the rotating re-check, one cell per window family still on the window
+    try:
+        day = __import__("datetime").date.fromisoformat(as_of).toordinal()
+    except ValueError:
+        day = 0
+    by_fam: Dict[str, List[Mapping]] = {}
+    for r in todo:
+        by_fam.setdefault(str(r.get("family")), []).append(r)
+    for fam in sorted(WINDOW_FAMILIES & set(by_fam)):
+        if fam in demoted:
+            continue
+        if over():
+            out_of_time = True
+            break
+        # a cell with a forward on the last record, where there is one: an empty pair proves nothing
+        pool = [x for x in by_fam[fam] if (prev.get(_key(x)) or {}).get("forward")] or by_fam[fam]
+        r = pool[day % len(pool)]
+        ser = cache[str(r.get("instrument"))]
+        full, short = follow(r, ser), follow_windowed(r, ser)
+        stats["rechecked"] += 1
+        if not _same_forward(full.get("forward"), short.get("forward")):
+            demoted[fam] = {"on": as_of, "strategy_id": r.get("strategy_id"),
+                            "instrument": r.get("instrument")}
+        done[_key(r)] = dict(full, walked_as_of=as_of, walk="full (re-check)")
+        stats["walked"] += 1
+        stats["walked_full"] += 1
+
+    # 2. the never-walked, then the stalest
+    if not out_of_time:
+        for r in sorted(todo, key=stale):
+            if _key(r) in done:
+                continue
+            if over():
+                out_of_time = True
+                break
+            fam = str(r.get("family"))
+            ser = cache[str(r.get("instrument"))]
+            if fam in WINDOW_FAMILIES and fam not in demoted:
+                c = dict(follow_windowed(r, ser), walk=f"window {WINDOW_BARS}")
+                stats["walked_window"] += 1
+            else:
+                c = dict(follow(r, ser), walk="full")
+                stats["walked_full"] += 1
+            done[_key(r)] = dict(c, walked_as_of=as_of)
+            stats["walked"] += 1
+
+    cells, carried, never = [], 0, 0
+    for r in todo:
+        k = _key(r)
+        if k in done:
+            c = done[k]
+        elif k in prev:
+            c = dict(prev[k])
+            c.setdefault("walked_as_of", prior_as_of or None)
+            carried += 1
+        else:
+            c = {"strategy_id": r.get("strategy_id"), "family": r.get("family"),
+                 "instrument": r.get("instrument"), "verdict_on": str(r.get("run_on"))[:10],
+                 "decides": False, "passed": {g: gate_passed(r, g) for g in LIVE_GATES},
+                 "forward": [], "reason": "not walked yet: the nightly's budget ran out first",
+                 "walked_as_of": None}
+            never += 1
+        if c.get("reason") and not c.get("forward"):
+            skipped[c["reason"][:60]] = skipped.get(c["reason"][:60], 0) + 1
+        cells.append(c)
+    depth = sorted(len(c.get("forward") or ()) for c in cells)
+    walk = {"run_on": run_on, "budget_s": round(float(budget_s), 1),
+            "seconds": round(clock() - t0, 1), "complete": not out_of_time and never == 0,
+            "window_bars": WINDOW_BARS, "carried": carried, "never_walked": never,
+            "window_demoted": demoted, "prior_as_of": prior_as_of or None, **stats}
+    return {"kind": "forward_follow", "decides": False, "run_on": run_on, "as_of": as_of,
+            "note": SEPARATION_NOTE, "cells_total": len(cells), "excluded_and_counted": skipped,
+            "depth": {"median": depth[len(depth) // 2] if depth else None,
+                      "max": depth[-1] if depth else None},
+            "walk": walk, "cells": cells}
+
+
+def write_record_whole(record: Mapping, root: pathlib.Path) -> pathlib.Path:
+    """The nightly's write, through the estate's one record writer (`write_forward_record`,
+    `gate_report.write_record`). One file per `as_of`; a second run the same day replaces its own day's
+    file and no other. A file torn by a run cut mid-write is never trusted as a prior: `readable_prior`
+    passes over it to the newest record that parses."""
+    return write_forward_record(record, root)
+
+
+def readable_prior(root: pathlib.Path) -> Optional[dict]:
+    """The newest forward record that parses, or None. A torn or unreadable file is passed over, so one
+    bad night cannot wedge every later one."""
+    d = pathlib.Path(root) / RECORD_DIR
+    for p in sorted(d.glob("run_*.json"), reverse=True) if d.is_dir() else ():
+        try:
+            rec = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(rec, dict) and isinstance(rec.get("cells"), list):
+            return rec
+    return None
+
+
+def nightly_step(root, *, run_on: str, budget_s: float, clock) -> str:
+    """The nightly's B7 step: read the newest record, walk tonight's slice on `root`'s own aux
+    (`t0_parity.bound_aux`, CL-1016: correct in a release and in a worktree alike), write the record
+    whole, and return the one line the runner prints. Never raises."""
+    root = pathlib.Path(root)
+    try:
+        if budget_s <= 0:
+            return (f"FORWARD RECORD ({run_on}): not walked tonight - no time left before the nightly's "
+                    f"limit less its {LIMIT_RESERVE_S:.0f} s reserve; the newest record stands")
+        from adaptive_apex.testing.t0_parity import bound_aux
+        prior = readable_prior(root)
+        with bound_aux(root):
+            rec = build_record_nightly(root, as_of=run_on, run_on=run_on, budget_s=budget_s,
+                                       clock=clock, prior=prior)
+        out = write_record_whole(rec, root)
+        w = rec["walk"]
+        return (f"FORWARD RECORD ({run_on}): {out.name}, {rec['cells_total']} cells; walked {w['walked']} "
+                f"({w['walked_window']} window, {w['walked_full']} full, {w['rechecked']} re-checked), "
+                f"carried {w['carried']}, never walked {w['never_walked']}; {w['seconds']} s of "
+                f"{w['budget_s']} s{'' if w['complete'] else ', STOPPED AT BUDGET (resumes tomorrow)'}; "
+                f"families on the full walk by re-check: {sorted(w['window_demoted']) or 'none'}")
+    except Exception as exc:                                          # noqa: BLE001
+        return f"FORWARD RECORD ({run_on}): could not run - {type(exc).__name__}: {str(exc)[:200]}"

@@ -114922,3 +114922,23 @@ LEFTOVERS:
 - the 51 historical tools/fold_pending apply scripts remain on disk as records, unrun (L10 (a) closed without deleting them) — `LIMIT — old appliers kept as record`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (L10 Status cell and the derived Order column, d50c9f6b). No code or test file. Tests: the plants above, 170 collected, 170 passed. T runs at the close.
+
+## Addendum 1493 — F230 / R-CL880-1 BUILT PROVISIONAL: A5 (every H45.live reading states its minimum detectable separation) and B7 (the forward record written by the nightly, last, under a budget capped by the run's own remaining time, 500-bar window per census family, rotating re-check that demotes on a difference); the live act held behind `forward_separation.NIGHTLY_WRITES = False` for Hussain's ruling (session A9, worktree wt-A9, 2026-12-02)
+
+Built under the standing rule that a ruling never parks a build: R-CL880-1's recommendation (note `research/R-CL880-1-forward-reading-ask.md` section 7.1, READY on `tools/ask_readiness.py`) is built and lands PROVISIONAL. **Only the live act waits**: while `NIGHTLY_WRITES` is False the nightly prints *"FORWARD RECORD (...): built, HELD - R-CL880-1 awaits Hussain's ruling; nothing written"*. Hussain's yes is that one line set True, cited to the ruling.
+
+**The gap (R3).** H45's live half had a reader and no writer: every `H45.live` receipt from 2026-11-21 reads SKIPPED, no forward record exists; and a MEASURED reading would say "no separation" without what its dates could have seen.
+
+**What landed.** `adaptive_apex/health/forward_separation.py`: A5, `separation` returns `se_per_bar` and `mds_per_bar` (2.80 x se, the gate's K2 calibration) and every MEASURED receipt states it as a bound on the reading, not on the door. B7, `build_record_nightly`, `nightly_budget`, `write_record_whole` (through `gate_report.write_record`), `readable_prior` (passes over a torn newest record), `nightly_step`, `follow_windowed` (constants `WINDOW_BARS` 500 and `WINDOW_FAMILIES`, the 20 census families, derived from data, rounds 3 and 5; `NIGHTLY_BUDGET_S` 1,200 and `LIMIT_RESERVE_S` 600, chosen a priori, note section 14). `scripts/run_health_checker.py`: step 10, the LAST act of the run, after every receipt and the page.
+
+**A break found at build time, and what it changed against 7.1.** The 2026-12-01 nightly was cut at its PT3H limit (`HC.nightly.task_result`, run_on 2026-12-02: *"TERMINATED AT THE LIMIT (0x41306)"*), so 7.1's 36-minute slack is not relied on: the step runs last, its budget is capped by what the run has left less the reserve, and the record is read by the next night's receipts (a one-day lag, stated on each receipt). Note section 14.
+
+**Own measurement, live stores, read-only** (`research/measure_rcl880_1_nightly.py`, as of 2026-12-01, budget 1,200 s): night 1, 3,402 cells walked (2,783 window, 619 full, 20 re-checked), 550.8 s, complete, 0 demoted; night 2 on night 1 as prior, the same counts, 724.4 s. 2,355 cells are excluded and counted as *"PaperMisuse: cost_side must be positive"* (no cost on the row: CL-1003's row, untouched). A5: cost_speed_limit t -0.16, MDS 20.6 bps a bar; kc1 -0.57, 16.5; kc2 -0.70, 17.7; parameter_plateau +0.34, 19.7; five gates UNMEASURED.
+
+**Proof.** `tests/test_rcl880_1_nightly_forward.py` (new, 11 nodes): 9 of the first 10 RED on HEAD 347b573d's module (restored on disk and run), the UNMEASURED twin green on both; the 11th (a torn newest record passed over) added after safe_commit refused a direct write and the writer was routed through `gate_report.write_record`; after the build 11 collected, 11 passed, with `tests/test_cl880_forward_separation.py` 21 of 21. Focused (every test reading the runner or this module): 469 collected, 463 passed, 6 deselected by the lane. Closure set, `tools/suite_time.py select --paths <the 5 changed paths> --run` (selector test-select-4, 41 of 1,145 files): 447 collected, 447 passed. Live lane: 4 collected, 4 passed (sealed, snapshot 35b0a2949cd7).
+
+RULINGS: none new. R-CL880-1 stays with Hussain, READY; this build is PROVISIONAL under it, and its live act (`NIGHTLY_WRITES`) waits on his answer. `tests/test_rcl880_1_nightly_forward.py::test_the_live_act_is_held_until_the_ruling` pins the hold and is to be retired deliberately when he rules.
+
+LEFTOVERS: none
+
+FILES. `adaptive_apex/health/forward_separation.py`, `scripts/run_health_checker.py`, `tests/test_rcl880_1_nightly_forward.py` (new), `research/measure_rcl880_1_nightly.py` (new), `research/R-CL880-1-forward-reading-ask.md` (section 14), `MILESTONE_LEDGER.md` (this addendum).

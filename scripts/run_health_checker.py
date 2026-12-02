@@ -316,8 +316,10 @@ def main() -> int:
     # redirect. The bound names the receipt it had reached, ends the whole
     # tree and exits. research/R-CL726-nightly-orphan-and-silence.md.
     from adaptive_apex.health import nightly_task as _NT
+    _nt_info = None                          # kept for the forward record's budget (R-CL880-1 B7)
     try:
-        _NT.arm_bound(_NT.probe(), lambda: (f"after receipt {receipts[-1].question_id} "
+        _nt_info = _NT.probe()
+        _NT.arm_bound(_nt_info, lambda: (f"after receipt {receipts[-1].question_id} "
                                             f"({len(receipts)} so far)") if receipts
                       else "before the first receipt")
     except Exception as exc:                 # unbounded, as before; said, never fatal
@@ -999,6 +1001,26 @@ def main() -> int:
                   f"CL-372): {dict(sorted(ledger.unknown_keys.items()))}")
     except Exception as exc:                        # pragma: no cover
         print(f"CODE: not read ({type(exc).__name__}: {exc})")
+    # 10. F230 / R-CL880-1 Part B (B7, PROVISIONAL): the forward record H45's
+    # live half reads, written LAST, after every receipt and the page, so a
+    # long walk can cost no receipt. Its budget is the step's own, capped by
+    # what this run has left of its task's limit less a reserve: the
+    # 2026-12-01 nightly was cut at PT3H, so the slack is not assumed. The
+    # record it writes is read by tomorrow night's H45.live receipts. Held
+    # behind forward_separation.NIGHTLY_WRITES until Hussain rules.
+    try:
+        from adaptive_apex.health import forward_separation as _FS
+        if not _FS.NIGHTLY_WRITES:
+            print(f"FORWARD RECORD ({run_on}): built, HELD - R-CL880-1 awaits Hussain's ruling; "
+                  "nothing written")
+        else:
+            _fs_budget = _FS.nightly_budget(
+                elapsed_s=time.time() - now,
+                limit_s=_NT.limit_seconds((_nt_info or {}).get("limit")))
+            print(_FS.nightly_step(".", run_on=run_on, budget_s=_fs_budget,
+                                   clock=time.monotonic), flush=True)
+    except Exception as exc:                        # pragma: no cover
+        print(f"FORWARD RECORD ({run_on}): could not run - {type(exc).__name__}: {exc}")
     return 0
 
 

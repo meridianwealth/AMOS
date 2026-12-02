@@ -692,3 +692,64 @@ changes state, so **the recommendation in 7.1 stands as written: A5 + B7, with B
 families are now measured on live inputs** (19 price families in rounds 2 and 3, 3 aux-fed families here).
 Round 4 (section 11) is kept as read. Its figures are the same as this round's, but this round is the one run
 in the order the rule asks.
+
+## 14. The build, PROVISIONAL — A5 and B7 built under F230, the live act held for the ruling
+
+Built 2026-12-02 by session A9 under the standing rule that a ruling never parks a build (feedback of
+2026-12-01): the recommendation of 7.1 is built and landed PROVISIONAL, and **only the live act, the nightly
+writing the record, waits on Hussain** (`forward_separation.NIGHTLY_WRITES = False`; his yes is that one line
+set True, cited to the ruling). Nothing in this section changes a bar, a seed or a result above.
+
+**The gap (R3).** H45's live half has a reader (`forward_separation.live_receipts`) and no writer on any
+schedule: every `H45.live` receipt since 2026-11-21 reads SKIPPED, no forward record exists. And every
+MEASURED reading, once a record exists, says "no separation" with no statement of what its dates could
+have seen (3.2: 17.7 to 22.1 bps a bar, about 50% a year).
+
+**What was built.** `adaptive_apex/health/forward_separation.py`:
+- **A5**: `separation` returns `se_per_bar` and `mds_per_bar` (2.80 x se, K2-calibrated); every MEASURED
+  receipt says *"the smallest separation these N dates could detect at 80% power is X bps a bar (a bound on
+  this reading, not a claim about the door)"*.
+- **B7**: `build_record_nightly` (the 20 census families on the 500-bar window, every other family on the full
+  walk; first a rotating re-check, one cell per window family a night walked both ways, demoting a family on
+  its first difference and carrying the demotion; then the never-walked cells, then the stalest; stops at its
+  budget, carrying unreached cells' last forward with their `walked_as_of`), `nightly_budget`,
+  `write_record_whole` (through `gate_report.write_record`, the estate's one record writer) with `readable_prior` (a torn newest record is passed over, never trusted) and `nightly_step` (on the root's own aux, `t0_parity.bound_aux`).
+  The record's walk (cells, seconds, budget, demotions) rides on every `H45.live` receipt that reads it.
+- `scripts/run_health_checker.py`: the step is step 10, **the last act of the run**, after every receipt, the
+  fix loop and the page.
+
+**A break found at build time, and what it changed.** 7.1 put B7 "inside the nightly's 36-minute slack". On
+2026-12-01 the nightly was **cut at its PT3H limit** (`HC.nightly.task_result`, run_on 2026-12-02: *"last
+completed run 2026-12-01T02:30:04: TERMINATED AT THE LIMIT (0x41306)"*). The slack is not reliable, so as
+built: (i) the step runs last, so a long walk can cost no receipt; (ii) its budget, 1,200 s (chosen a priori,
+the 3.8 prediction), is capped by what the run has left of its task's limit less a 600 s reserve (chosen a
+priori), and is zero when nothing is left (the record then stands as last written); (iii) the record is read by
+the NEXT night's receipts, a one-day lag stated on every receipt. B4 (a standing task) remains the fallback.
+
+**Own measurement, on the live stores** (`research/measure_rcl880_1_nightly.py`, read-only on the live tree,
+records in the session scratchpad, as of 2026-12-01, budget 1,200 s, two nights; derived from data):
+
+| night | cells | walked (window / full / re-checked) | seconds | complete | demoted |
+|---|---|---|---|---|---|
+| 1 (no prior) | 3,402 | 3,402 (2,783 / 619 / 20) | 550.8 | yes | none |
+| 2 (night 1 as prior) | 3,402 | 3,402 (2,783 / 619 / 20) | 724.4 (load) | yes | none |
+
+The whole record fits one night at 9 to 12 minutes, against the 17.5 to 22.1 projected (rounds 2 and 3): the
+2,355 cells with no cost on their row are refused by the engine at once (*"PaperMisuse: cost_side must be
+positive"*), which is CL-1003's row and is excluded and counted, as before. A5 on night 1: cost_speed_limit t
+-0.16, MDS 20.6 bps a bar (27 dates); kc1 t -0.57, MDS 16.5 (24); kc2 t -0.70, MDS 17.7 (25);
+parameter_plateau t +0.34, MDS 19.7 (30); G1, final, regime_lag, kc3 and sample_sufficiency UNMEASURED. Both
+nights read the same; no state differs from step 1 (section 11, K6).
+
+**Break-test (addendum 411's seven), on the build.** Reused holdout, hindsight labels: none, `decides: False`
+throughout. Small N: A5 states it. Uncounted trials: none; the window list is the census's, not refit.
+Cost: the row's own, as built; CL-1003 untouched. Settled ruling: H45's floor and no-path rule kept; the
+schedule is the ask, so its live act is held. Duplicated module: `follow_windowed` repeats the gate's three-line
+`short_walk` so the library does not import a gate script; the gate is unchanged.
+
+**What the mechanism does that no check requires.** It re-checks its own premise every night and demotes a
+family on the first difference, and it bounds itself by the run's remaining time, not by a slack figure.
+
+**Limits.** A demotion is never undone in code. The re-check reaches each family one cell a night. Carried
+cells stop at their own `walked_as_of`. Plants: `tests/test_rcl880_1_nightly_forward.py` (11; 9 of the first 10 RED on HEAD
+347b573d, the UNMEASURED twin green on both; the 11th, a torn newest record passed over, added with the writer's route).
