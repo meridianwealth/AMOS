@@ -393,3 +393,53 @@ commit 1983e18d)**:
 - **Cost of the trial:** the re-judge writes counted trials. The pool witness
   (`research/pool_witness.py`) must prove the live `kc4_pool.jsonl` untouched, or
   the run is RED (the uncounted-trials and reused-holdout breaks).
+
+## 14. Step 4 — pre-registration (committed alone, before any gate code or run)
+
+**Disclosure, before anything else.** Before writing this, I read the standing weekly
+measurement `artifacts/counterfactual/2026-12-01/` (`scripts/cost_sensitivity_weekly.py`,
+seed 20260916, 20 sampled cells per point). At 80 RT it judged 11 and passed 0,
+status **CENSORED**: *"a sample of 11 judged cell(s) with no pass cannot resolve a pass
+at this cost: at the reference rate 8.06e-03 the rule of three needs 373 judged to
+expect to see one"*. Every point from 20 to 100 RT is censored the same way. Seeing
+it is why this pre-registration exists: the standing leg cannot answer section
+13.3's question, and **the section 13.3 window restriction (since 2026-11-06) is
+withdrawn here**, because the estate's runner (`scripts/counterfactual_cost_rejudge.py`)
+has no window filter and the gate must run on the shipped path, not a new one.
+
+- **Run:** `py -3.14 scripts/counterfactual_cost_rejudge.py --cost-rt-bps 76 --tag f212/rt76 --limit 680 --sample-seed 20261202 --workers 8`.
+  It uses the loop's own gates and judge, cached bars only, and scratch pools under the
+  write fence.
+  680 sampled is chosen a priori: 373 judged by the rule of three (the standing
+  leg's own figure) divided by the judged share observed at 80 RT (11 of 20 = 0.55),
+  rounded up.
+- **Read through the estate's own reader:** `cost_sensitivity.judged_point`, with the
+  candidate population the runner reports and the standing `reference_pass_rate`
+  (8.06e-03, derived from data by the standing measurement).
+- **Comparator, not re-run:** tier 1 (160 RT) is the creation loop's own record. A
+  cell that cleared 160 was judged by the loop, and its passes are in
+  `bg_passes.jsonl`. No counterfactual run at 160 is made.
+- **Decision rule (informs, never reverses addendum 379):**
+  - (a) if 76 RT reads **CENSORED** even at 680 sampled, report the tier's pass gain as
+    UNMEASURED and resolvable only by the act itself;
+  - (b) if 76 RT resolves with 0 passes (not censored), report "no pass gain detectable
+    at n judged", with the score interval scaled to the candidate population;
+  - (c) if it resolves with k >= 1 passes, report k, the interval and the scaled
+    expected passes.
+  13.2's recommendation is restated beside whichever it is; it is not changed by it.
+- **Gate (next commit, alone):** `scripts/mc_cl778_tier_pass_power.py`. It draws
+  binomial worlds through the same `judged_point`, and checks that the design
+  resolves the reference rate:
+  - RED: n judged = 11 at the reference rate must read CENSORED in at least 95% of draws;
+  - GREEN: n judged = 374 at the reference rate must resolve (status not CENSORED) in
+    at least 80% of draws;
+  - a p = 0 world must never report k >= 1.
+  Seeds: fixed [778, 1778, 20261202]; fresh via `--seed N`.
+- **Break-test, carried:**
+  - reused holdout: the runner judges on the loop's own dev/holdout split, and nothing
+    here is tuned on it;
+  - uncounted trials: scratch pools only, the isolation proof must read `proven: true`,
+    else RED;
+  - small N per cell: pooled, one count;
+  - cost differences: an absolute 76 RT ignores each cell's own spread (section 12.1),
+    which is stated in the results as the run's known bias toward MORE passes.
