@@ -285,3 +285,27 @@ source leg: venues stay apart, so the fill is from the SAME vendor and never fro
 disagree only on whether a hole should be refused or modelled. The abstract-only sources say a
 model can carry a gap; the build refuses, because no model of a missing month is registered and a
 fill from the same feed exists.
+
+## 8. Dated addition, 2026-12-02 (A3): most of what the gate read is no longer in the universe
+
+Measured after the verdict, on the live tree, read-only, against
+`data/prospecting/universe_u-2026-12-02.json` (1,187 instruments):
+
+* **The nine UNIVERSE_DEFECT symbols are already out of the universe.** AUD, BRL, MYR, SEK, THB and
+  TWD.US were refused by CL-527 (F133, FIXED 2026-11-11). EUREUR, GBPGBP and USDUSD.FOREX are absent
+  too. The newest park row for any of the nine is dated 2026-11-19 or earlier, while the store holds
+  1,778 rows dated 2026-12-02. They are residue: PARKED rows `data_gaps.current` still returns for
+  instruments the loop no longer reads. The universe door draft is WITHDRAWN.
+* **13 of the 18 PURCHASE_ONLY series are residue in the same way.** Only `JPYSGD.FOREX`,
+  `NZDSEK.FOREX`, `NJDCY.US`, `PHYS.US` and `PSLV.US` are in today's universe.
+
+**What this does to R-CL816-1.** The gate's verdict stands as pre-registered: COST-A-FEED,
+18 of 178. Its input was the park store as `data_gaps.current` returns it, and the
+pre-registration read it that way. Re-scoring it on today's universe would change the check after
+its result (R3), so the verdict is not re-scored here. The ask carries the reading beside the
+verdict: **a purchase today would serve five series, not eighteen.** Whether a park for an
+instrument the universe dropped should still read as an open data gap is a question about
+`data_gaps.current`. It goes to amos-assistant as a CANDIDATE: no fold or count was checked against
+it here, so it is not yet a confirmed defect.
+
+**The step this note skipped (R4, step 5):** I read the park store and not the universe beside it.
