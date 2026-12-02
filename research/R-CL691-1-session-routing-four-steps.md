@@ -7,7 +7,7 @@ build"*) the four steps are run here, the recommendation is built PROVISIONAL
 where it is not an act of Hussain's own, and it goes to the assistant with its
 break-test. One commit per step.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 
 ## The question
@@ -352,3 +352,131 @@ covers and that, measured, it covers only within a window.
 | K0, G0, R0 | hold (no source bears; the breaks were duplication and a settled ruling) |
 | H1 | holds, report-only, as R-LAW-3's "meanwhile" made true against committed bytes |
 | H2 | dropped (blocks the ruled route; R-LAW-3 is the ruled mechanism) |
+
+
+## 3. Step 3 — refine, and the recommendation
+
+### Found while refining (read on this tree, 2026-12-02)
+
+- **The load record has a consumer.** `scripts/measure_cutover.py` (F173,
+  CL-693) cannot read which instruction file a session received, so it
+  INFERS it from the first model call's prompt size (R-F171 section 1: OLD at
+  117,252 tokens or more). L2 replaces that proxy with the record itself. The
+  30-day sweep (step 2) has already deleted part of R-F171's before window
+  (2026-11-06 to 11-12 still stands; the placebo window from 2026-10-23 is
+  going). So a digest kept now is what any later replay (RP-BUILD-1) would
+  stand on.
+- **Where a drift line reaches the session.** `tools/hooks/session_start.py`
+  `compose` already prints, from the system, what a session must know at
+  start, clear and compaction (binding, collisions, progress, the close
+  queue), and its output is recorded in the session's own transcript as a
+  `hook_success` attachment. One line there, printed ONLY when the tree's
+  hook settings or hook files differ from the committed bytes, does two things
+  at once: it TELLS the session, and it RECORDS in that session's transcript
+  which hook state it started under. Nothing else in the estate records that
+  today (step 2, at H).
+- **The peer-message forms are measured, not assumed.** Step 1's transcripts
+  begin non-typed prompts with *"Another Claude session sent a message:"*
+  followed by `<cross-session-message`, or with `<agent-message`,
+  `<task-notification>`, or `<cross-session-message` alone (queued forms,
+  E5). Because step 2 found the hook's input undocumented for these, the
+  skip test reads the prompt's first non-blank line against all of these
+  forms.
+
+No new option arises: each refinement is a part of a surviving option (P1,
+L2, H1), which step 1 broke on the stores.
+
+### Dropped, with the step that dropped them
+
+P2 (step 1: no target) · L0 (step 1: wrong premise) · L1 (steps 1 and 2: it
+duplicates a store, and its extra is lazy-load reasons the estate does not
+have) · S1 (steps 1 and 2: the vendor's 40,000-character cap cuts `scripts`)
+· S2 (steps 1 and 2: five times the prompt hook's volume, and the contrary
+source's step cost) · K1 (step 1: duplicates build-method) · G1 (step 1: the
+close already refuses) · H0 (step 1: drift measured) · H2 (steps 1 and 2:
+blocks the ruled route, and R-LAW-3 is the ruled mechanism) · R1 (step 1:
+re-opens CL-616's ruling).
+
+### Kept, and what each is FOR (R3: what it does that no check requires)
+
+| # | Option | Built here? | What it does that the row's check does not require |
+|---|---|---|---|
+| 1 | **P1**: `prompt_pointers.py` returns before any search when the prompt's first non-blank line is one of the measured non-typed forms | yes, PROVISIONAL | the row asks only whether to skip; this also names the forms in one place and pins that no typed prompt of the 1,055 changes |
+| 2 | **N0**: the note question | nothing to build | answered by 14353a35; recorded so the row's second question is closed with its evidence |
+| 3 | **L2**: `adaptive_apex/governance/instruction_loads.py` reads the transcript `instructions` record per session segment (path, memory type, sha256, characters) and KEEPS a digest row per segment in an estate store, so it outlives the 30-day sweep; `tools/instruction_loads.py` reports and keeps | yes, PROVISIONAL | the row asks for a log of loads; this gives the cut-over measurement a READ in place of its token-size proxy, and keeps the evidence the sweep would delete |
+| 4 | **H1**: `repo_watch.hook_drift(tree)` names each of `.claude/settings.json` and `tools/hooks/*.py` whose working bytes differ from HEAD (or that is untracked); `session_start.py` prints one line when any does | yes, PROVISIONAL, report-only | R-LAW-3's "meanwhile" (repo_watch fingerprints the project file) made true against COMMITTED bytes, and the session's own transcript records the hook state it ran under. It refuses nothing |
+| 5 | **S1b** (with L1): index-only folder files | NO: an experiment, pre-registered as owed | its benefit is grade E; a build would load into every session that touches a folder before anyone knows it helps |
+| 6 | **G2**: act-time shell pointers | NO: an experiment, as R-F164B 8 C already says | unmeasured |
+| 7 | **K0, G0** | nothing to build | the landing route exists (build-method's close-out list, the close's own `handoff_check`) |
+| 8 | **Step 7**: hook trust | nothing to rule | RULED as R-LAW-3 (addendum 942); its open act, installing the managed file, is Hussain's as administrator |
+| 9 | **Step 8 (R0)**: role checklists | nothing here | F149 owns the registry and CL-616 holds it open; step 8 belongs there |
+
+### Pre-adoption checklist (addendum 411) on 1, 3 and 4
+
+- **Reused holdout.** P1's replay set is every prompt since the fix. It was
+  read in step 1 to find the forms, so step 4 must also run on prompts
+  that step 1 did not read: the transcripts written after step 1's run
+  (from 2026-12-02T17:40Z), plus planted forms. **Fixed by adding a fresh
+  window to the gate.**
+- **Hindsight labels.** P1's "typed" label is the transcript's own
+  `origin.kind`, recorded at the time, not chosen after the fact. L2 and H1
+  label nothing. **Holds.**
+- **Small N per cell.** Task-notification and peer cells have 1,322 and
+  2,841 prompts; queued typed prompts are few (15 in E5), so the queued form
+  gets its own plants. **Fixed by plants.**
+- **Uncounted trials.** One replay design, declared in step 1; the 0.2 floor
+  is not touched. **Holds.**
+- **Cost differences.** P1 lowers the hook's run time and changes no text. L2
+  adds a reader and a store, run by hand or by whoever schedules it. H1
+  adds about two `git` reads to every session start (measured in step 4).
+  **To be measured, gate C4.**
+- **A settled ruling it re-opens.** H1 reports and refuses nothing, so it
+  does not touch R-LAW-3 (the managed file stays Hussain's act). L2 does not
+  touch CL-693's ruled reader (R-CL743-1 (A): no second read). It offers a
+  better input for any future one. **Holds.**
+- **An existing module it duplicates.** L2: no module reads the
+  `instructions` record (inventory, "instructions attachment": none;
+  `hook_liveness.py` reads `tool_use`, not loads). H1: `repo_watch.hook_files`
+  hashes the same files between two fingerprints. **H1 is built IN
+  `repo_watch.py` beside it, reusing its file list, not as a new module.**
+
+### The recommendation
+
+**Build 1, 3 and 4 PROVISIONAL. Close the row's two questions with N0 and
+P1. Record S1b (with L1) and G2 as experiments owed, not built. Step 7 is
+R-LAW-3's, already ruled, and its act is Hussain's. Step 8 moves to F149.**
+The reason: steps 1 and 2 show that the routing's remaining GAP is not
+missing hooks. It is that what a session received (instruction files, and
+hook settings) is unread and is lost after 30 days or never recorded. Four
+of the six steps as written either duplicate something the estate already
+has (L1, K1, G1) or a ruling already made (H2 against R-LAW-3), or they fail
+on cost against the vendor's own cap (S1). The one hook change worth making
+(P1) saves run time and changes no output. None of the three builds is a
+`.claude` write, so none waits on a typed act.
+
+**For Hussain, through amos-assistant:** one choice, whether to adopt
+that reading of CL-691's ruling cell. Under it, steps 2 and 4 to 8 are each
+resolved as above, without a separate ruling per step. And one act already
+his: R-LAW-3's managed file.
+
+### The criteria's form, fixed now, before any prediction
+
+The gate will be `scripts/mc_r_cl691_1_routing.py`. It is deterministic, a
+replay with plants rather than a sampled world, and seeded where it samples.
+Its criteria will be:
+
+- **C1 (P1, no typed change):** on every typed (`human`) prompt since the
+  fix AND in the fresh window, the hook with P1 prints byte for byte what it
+  prints without P1.
+- **C2 (P1, every non-typed form skipped):** every planted form (each of the
+  measured leading forms, wrapped and bare, CRLF and LF) returns before any
+  search. A planted typed prompt that QUOTES a tag after its first line is
+  still served.
+- **C3 (L2):** on planted transcripts, the reader recovers each segment's
+  files exactly. Keeping twice writes no duplicate. On the live transcripts,
+  every `instructions` attachment in a readable file yields a digest row,
+  and unreadable files are counted, never dropped silently.
+- **C4 (H1):** on a planted tree, each kind of drift (settings modified, a
+  hook file modified, a new untracked hook file) is named, a clean tree
+  prints nothing, and a tree whose drift is only line endings normalised by
+  git prints nothing. The added session-start time is measured and reported.
