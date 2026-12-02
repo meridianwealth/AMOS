@@ -115920,3 +115920,58 @@ RULINGS: none yet; none owed (the row needs no ruling, and the reading decides n
 LEFTOVERS: none of this row's. The four focused reds above are reported to amos-assistant with their files, not fixed here.
 
 FILES. `scripts/loop_background.py` (`price_cell`, `CellPrice`, `prepare_instrument`), `adaptive_apex/health/forward_separation.py`, `tests/test_cl1003_forward_charge.py` (new), `research/R-CL1003-forward-charge.md` (new), `research/measure_cl1003_charge.py` (new), `research/measure_cl1003_reprice.py` (new), vault `05-build/open-items.md` (CL-1003 Status), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1513 — F233 / CL-1015 BUILT PROVISIONAL at c5d305d9 as R-CL1015-1 option R: an earlier close's located turn is no longer re-used when the suite's own record shows the node GREEN after it; the gate is RED on D2 (R does not reach the probe-based option), and that trade is raised (session A5, worktree wt-A5, 2026-12-02)
+
+Session A5, worktree wt-A5. Cluster F233-CLOSE-LOCALISATION-COST, row CL-1015, the last open row of the cluster; CL-987 was built under addendum 1500. Four-step note `research/R-CL1015-1-hint-four-steps.md`: step 1 11aad86b, step 2 5be7968f, step 3 d6ec71e4, pre-registration 22832726, gate alone bdbcf511, results aba1eb05, gate-naming line 59d7dbf2. `tools/ask_readiness.py` reads it READY.
+
+**The row (R4, file and quote).** `red_cause.find_turn` accepted a hint once `probe(hint - 1) is False and probe(hint) is True` reproduced twice, and probed nothing after it. F122 -264 named vault a2502085 for an I30 red written 2026-11-29..12-01. The suite's own record, `test_durations.RECORD_REL`, shows that node GREEN on 14 runs from 11-20 to 12-01.
+
+**The gap (R3).** A located culprit was treated as valid across a later green. Every culprit finder the sources describe (Ziftci and Reardon 2017; SafeRevert; Chromium Findit) defines a culprit inside one last-pass to first-fail range. LUCI Bisection checks stored verdicts after a culprit before acting on it.
+
+**Built (c5d305d9), PROVISIONAL.**
+- `red_cause.stale_hint` and `hint_is_stale` (pure): a clean, whole-file run after the hint commit's time, with its failed list whole and the node not in it, read the node GREEN. One green is enough (k = 1, chosen a priori: a false green only costs probes, never names a commit).
+- `red_cause.find_turn(..., hint_stale=)`: a stale hint only narrows bisection to the states after it.
+- `locate_test_red` says so in the cause's evidence.
+- `red_cause_probe.close_causes(durations=)` reads the record once, only on the production path.
+- Without a green on record the hint is tried exactly as before.
+
+**What it does that the check does not require:**
+- the cause's evidence names why the hint was passed over;
+- a close's own hints (tests, replays) never read the live record;
+- an over-budget narrowed window reads UNKNOWN, never the old turn.
+
+**Measured on our stores.** `research/measure_rcl1015_1_record_check.py` over the 11 hinted causes on the close record: R drops F122's two (the known re-turn) and F45's one, and keeps 8. That is about 80 probes, against today's 55, S's 140 and bisection's 149.
+
+**The gate, every run counted.** `scripts/mc_rcl1015_1_record_check.py`, seeds 1015, 10151 and 20261202 (one 10-world smoke run, unscored).
+- **RED on D2:** R cuts re-turn blame from 1.0 to between 0.44 and 0.82, but reaches S only on long, busy windows.
+- **D3** fails only in q = 0 cells, where R is today's hint exactly: a CL-878 finding, recorded and not this row's.
+- **D1 and D4 PASS:** R equals T when the record is silent, and CL-878's saving is kept.
+- **D5 (shipped) PASS on all three seeds.**
+
+**Proof.**
+- `tests/test_cl1015_record_stale_hint.py`: 9 collected. 7 were RED before the build; 9 passed after.
+- With the CL-878, CL-987, CL-599, CL-609/610 and CL-611 test files: 82 collected, 82 passed. CL-878's six-probe tests are green, unchanged.
+
+**Break-test, the seven items.**
+- reused holdout, hindsight labels: none; the worlds are drawn per seed, and the record's q is derived from F122's node.
+- small N per cell: 2,000 worlds per cell.
+- uncounted trials: the smoke run is counted.
+- cost differences: stated (80 against 55 probes on the record).
+- a settled ruling it re-opens: none (CL-878's hint is unruled, and its checks stay green).
+- an existing module it duplicates: none; the record is `test_durations`' own.
+
+**Stated limits.**
+- A re-turn the suite never ran (no green on record) is still named the old turn, the gate's q = 0 cells: pinned by `test_twin_a_fresh_hint_on_a_return_history_still_names_the_old_turn`.
+- A green is dated, not placed: the record carries the code commit only, and register tests read the live vault.
+- **The gate reads RED at this head**, so F233's close will read it on check G. An accepted-reds entry needs R-CL1015-1 RULED.
+
+**Learn (step 23).** CL-1015 was found by a session (A2), not a human. The CL-878 build's note cited FACF for a prior FACF does not state: research, step 8, read at abstract depth (recorded in addendum 1500). My first CL-1015 gate's T arm read the shipped function: step 13's plant must be a frozen copy of today's rule.
+
+RULINGS:
+- **R-CL1015-1** (raised; sent to amos-assistant, READY at 59d7dbf2). Option R built PROVISIONAL (ledger 0766b79b). The question: keep R, or go to S (bisection after every hint; about 1.75x the probes; retire CL-878's six-probe checks by a dated note).
+- **R-CL987-1** (provisional, under addendum 1500): unchanged.
+
+LEFTOVERS: mc_rcl1015_1_record_check reads RED at head until R-CL1015-1 is ruled (an accepted_reds entry or S)
+
+FILES. Four steps and gate: `research/R-CL1015-1-hint-four-steps.md`, `research/measure_rcl1015_1_options.py`, `research/measure_rcl1015_1_record_greens.py`, `research/measure_rcl1015_1_record_check.py`, `scripts/mc_rcl1015_1_record_check.py`, `artifacts/mc_rcl1015_1_record_check/` (run1 to run3). Build c5d305d9: `adaptive_apex/governance/red_cause.py`, `adaptive_apex/governance/red_cause_probe.py` (`close_causes`), `tests/test_cl1015_record_stale_hint.py`, `artifacts/mc_rcl1015_1_record_check/run3_shipped.json`.
