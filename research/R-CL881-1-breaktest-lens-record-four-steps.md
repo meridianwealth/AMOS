@@ -6,7 +6,6 @@ correction of 2026-12-02 (*"a ruling never parks a build"*) the four steps are
 run here, the recommendation is built PROVISIONAL, and it goes to the
 assistant with its break-test. One commit per step.
 
-**Four-step: step 3 of 4**
 
 ## The question
 
@@ -451,3 +450,140 @@ artefact can be fabricated; a reader can check it, a simulation cannot);
 whether about 6 more items at step 14 degrade the seven (the sources
 disagree; the artefact-read skim is what will measure it); the lens's own
 86.6% against 84.1% (X24's measurement, untouched).
+
+## 5. Step 4 — results, against the pre-registration 65300e7a
+
+**The run.** `py -3.14 scripts/mc_r_cl881_1_lens_record.py --seed 7741`, the
+gate committed alone at f9531af0, run on the build in the tree (as the
+pre-registration requires: J's in-test mark is counted out only by the build).
+Seeds 881, 1881 and 20261202, plus the fresh seed 7741. 48 worlds a seed, 400
+replications each, 192 world-seeds. Exit 0.
+
+**The plants.** RED: A fails V3 in every world with m = 0.30 and λ = 0.3, at
+a false all-clear of 1.000. RED: A fails V1 in every world with s = 0.25. GREEN
+twin: J meets V1, V2 and V3 at s = 0.10, a = 1.0, λ = 1.0, m = 0.05, N = 200
+on every seed. All three behave.
+
+**A, in full.** It fails V3 in 96 of the 96 world-seeds with m = 0.30, each
+at 1.000: the in-test catches always read the 20% limit as met. It fails V1
+in 128 of 192: at s = 0.10 and s = 0.25 self-report reads the skim below 6%
+in every replication, which says "the fixed list is better" when the truth is
+the reverse.
+
+**J, against the criteria.**
+* **V3 fails in 15 of the 96 world-seeds with m = 0.30**, at false all-clears
+  of 0.052 to 0.072 against the bound of 0.05. Every failure is a world
+  where the measured later finds sit near the floor of 30 (N = 60 with
+  λ = 1.0, or N = 200 with λ = 0.3). A true 30% read over 30 to 60 finds
+  falls to 20% or below about 6% of the time. That is the sampling error of
+  the ruled floor, not a bias: at N = 200 with λ = 1.0 (about 200 finds), J's
+  false all-clear is 0.000 to 0.003 on every seed.
+* **V1 fails in 32 of 192**, exactly the 8 worlds with s = 0.02 and a = 0.95
+  on each of the 4 seeds (v1 0.09 to 0.30), as predicted. Artefact omission
+  adds about 4.9 points to the read skim, so a true 2% reads near 6.9% and
+  the reading says "inside" when the truth is "fixed better". The error
+  leans toward keeping the ratified lens. A's errors lean toward withdrawing
+  it.
+* **V2 fails in 7 world-seeds**, all at N = 60 with λ = 0.3, where it is
+  measured in 1 to 2% of replications (4 to 8 of 400). V2 holds wherever it
+  is measured in more than a handful.
+
+**The prediction.** Right on V1 (J fails at s = 0.02 with a = 0.95; A fails at
+s = 0.10 and 0.25). Wrong on V3: it said J meets V3 everywhere, and it missed
+the floor's sampling error by up to 2.2 points.
+
+**The decision rule, read.** It is NOT met. J fails V3 in 15 world-seeds, and
+fails V1 in 32 where A meets it. By the rule's V3 clause, the recommendation
+falls back to "A's registration with PERFORMED artefact-read but no
+misclassification reading (the limit declared UNMEASURED by design)".
+
+**The fallback, put through the pre-adoption checklist (addendum 411).** It
+fails one item, *a settled ruling it re-opens*. The 20% misclassification
+limit is X24's, RATIFIED in addendum 602 and read nightly by
+`HC.governance.lens_record` (pinned by `tests/test_cl781_lens_record.py`
+`test_misclassification_above_its_threshold_is_amber`). Declaring it
+UNMEASURED by design withdraws a ratified limit, and that is the owner's act,
+not a builder's. The fallback is therefore not built. Building it would also
+mean rewriting a pinned test to fit the build, which S1 and R3 both refuse.
+
+**The pre-registration has no clause** for J failing V1 in worlds A meets. It
+is reported here, not resolved.
+
+### The recommendation after the results
+
+**Built PROVISIONAL: J's registration path as stated in step 3. X24's 20%
+limit is read exactly as ratified, and the miss is put to Hussain.** What was
+built:
+
+* `tools/breaktest_register.py`, the one writer, through
+  `breaktest_record.record`. It runs `prescribe` before the test, `perform`
+  read from the note's artefacts, `caught` with `--found in_test|later`, and
+  `status`.
+* `breaktest_record.performed_from_note`: an item without an artefact on its
+  line is skipped.
+* `breaktest_record.rates` counts a CAUGHT row marked `in_test` out of the
+  misclassification rate, and reports it apart. **Deviation from step 3,
+  stated:** an UNMARKED row is still COUNTED, not read as in-test, because
+  `tests/test_breaktest_record.py` pins unmarked rows as found faults. The
+  record's 13 legacy rows are therefore still counted, and the receipt names
+  them as "may be in-test catches".
+* `HC.governance.lens_record` names both kinds of row.
+* **Deviation from step 3, stated:** the advisory sits in
+  `tools/handoff_check.py`, not in `fix_loop.py prove`. `prove` runs only on
+  health-checker rows; most builds never reach it, while every handed
+  cluster's close passes the hand-off check. It tells and never refuses.
+* A dated addition to `FIX_DRILL.md` at step 14.
+
+**For Hussain, two choices, each with its break-test:**
+1. **Keep J with X24's limit as ratified (as built).** It carries a 5 to 7%
+   false all-clear on a true 30% while the later finds sit within about
+   twice the floor, and none at about 200 finds. Its break-test is this gate:
+   A, the row's own proposal, is at 100%.
+2. **The pre-registered fallback:** declare the misclassification limit
+   UNMEASURED by design. This withdraws X24's ratified 20% limit, so it is
+   his act.
+
+The recommendation is 1. The floor of 30 is ruled, and the miss is that
+floor's sampling error. Raising the floor would be a new number in a
+decision path, and is not proposed.
+
+**Route:** the claim (CL-881, `adaptive_apex/research/breaktest_record.py`
+`record`, "the write door ... called by nothing") was answered at step 4,
+"who CONSUMES the value": the lens's only consumer is
+`HC.governance.lens_record`, and the store it reads has not grown since
+2026-10-06 (M1).
+
+**Differential:** (a) builders skip registering a lens they use; (b) the lens
+is not used at all. M2 separates them: 0 of 487 break tests name 2 lens
+items. So (b).
+
+**Gap:** no drill step runs X24's lens and no tool writes its record. Today
+step 14 runs the seven and the receipt reads UNMEASURED indefinitely.
+
+**Classification:** a drill change (a dated addition, append-only respected),
+a new tool and a counting rule the module's own docstring defines. No money,
+no venue order, no universe, no compliance, no §51 or §46.3 amendment, no new
+number in a decision path. PROVISIONAL under the 2026-12-02 correction.
+
+**Pre-mortem:** a month on, the record is still empty because builders skip
+`prescribe`. The advisory only tells; refusal is one switch on Hussain's
+confirm. Or artefacts are written but false: a reader can check one, and the
+tool cannot.
+
+**Reconciliation:** the code (`breaktest_record`, `lens_record`) carried
+X24's lens and its record. The vault (X24, addendum 602; addendum 411) ruled
+both lists. The research says a self-completed list overstates what was done.
+The three disagreed on one point: the drill never joined the ruled lens to
+the step that runs break tests. That is unbuilt intent, and J builds it.
+
+**Simulation leg:** scripts/mc_r_cl881_1_lens_record.py
+
+**Agreement:** the three legs agree that the record must be written at step
+14, and that PERFORMED must be read from artefacts rather than reported. The
+stores show self-report already reads 0 skipped of 19, the sources measure it
+overstated (96.8% against 74%), and the gate shows it reads the skim wrong at
+100%. They DISAGREE on the misclassification limit. The gate shows the ruled
+floor of 30 still leaves a 5 to 7% false all-clear near the floor, which the
+pre-registration's 5% bound does not admit. The sources say nothing on
+attributing a late find. The ruling (X24) holds the limit as ratified. That
+disagreement goes to Hussain.
