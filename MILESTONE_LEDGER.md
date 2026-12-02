@@ -115876,6 +115876,7 @@ FILES. `MILESTONE_LEDGER.md` (this addendum); `adaptive_apex/governance/fold_not
 
 *Dated note, 2026-12-02, same session (A1, F25), under addendum 1511:*
 LEFTOVERS: none (this addendum's own acts leave nothing; the F25 build's four items are tagged in addendum 1508's block)
+(Correction, same session: the semicolon above split this line, so its second half is read as an item. It is a pointer, not a leftover.) `LIMIT - a pointer to addendum 1508's tagged block, not a leftover`
 
 ## Addendum 1512 — F230 / CL-1003 BUILT at fd2727d2: the forward record charges a verdict of record the cost of ITS OWN DAY when its row carries none, through creation's own pricing, now one function (`loop_background.price_cell`); 2,371 of 2,372 cost-less verdicts are walked instead of refused (session A9, worktree wt-A9, 2026-12-02)
 
