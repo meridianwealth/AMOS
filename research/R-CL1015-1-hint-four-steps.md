@@ -168,3 +168,59 @@ our preliminary data but not yet fully tested").**
   culprit becomes a peer fault draft (F122 -264's), and nothing downstream re-checks it.
 - No source measures how often an old culprit is wrongly re-blamed after a fix and re-break. Unsourced: nothing
   found measures it.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — the options refined from the sources, each broken again on our stores, and the recommendation
+
+### 3.1 The refined option the sources point to
+
+**(R) a stored-record check before the hint is tried.**
+- Read the suite's own record (`test_durations.RECORD_REL`) for the node from the hint commit's time up to this close.
+- If any clean, whole-file run read the node GREEN in that span, the hint is STALE and is not tried. The search falls
+  back to S, bisection over the states after the hint. Otherwise today's hint stands (T).
+- If the record is unreadable, today's hint stands, as now.
+- Its basis: S1, S2 and S6 (a culprit belongs to one last-pass to first-fail range) and S4 (stored verdicts after
+  the culprit, checked before acting).
+
+### 3.2 R broken on the store (`research/measure_rcl1015_1_record_check.py`, the 11 hinted causes)
+
+| close | node | span | GREEN after the hint | R |
+|---|---|---|---|---|
+| F122 -264 | written_column | 12.7 d | 10 runs, 6 days | DROPS the hint (the known re-turn) |
+| F122 -264 | done_ness | 12.7 d | 11 runs, 6 days | DROPS (the known re-turn) |
+| F45 -204 | status_column | 2.3 d | 7 runs, 2 days | DROPS |
+| the other 8 | | 0.7 to 1.9 d | 0 | KEEPS today's hint |
+
+- **Cost on the record:** about 80 probes (8 × 5, plus S's 14, 14 and 12 on the three dropped) against T's 55,
+  S's 140, G's 151 and B's 149.
+- **CL-878's checks stay green:** they pass no record, so T runs exactly as today. No S1 conflict, and no pinned check
+  of another build is changed.
+- **Correctness:** the two causes known to be wrong (F122) are dropped. F45's drop is unverified (its hint may have
+  been right; the drop then costs 7 probes, never a wrong commit).
+
+**Breaks, each stated:**
+- **A single GREEN is weak evidence of a fix** (S3: about 41% of pass-and-fail targets were flakes). Here the
+  asymmetry decides it. A false GREEN drops a right hint and costs probes, never a wrong commit, because S still
+  finds the turn. So the rule takes ANY green (k = 1, chosen a priori on that asymmetry), not S4's segment with a
+  tolerance. S4 guards an ACTION (a revert); this guards only a shortcut.
+- **The record is dated, not placed.** A row carries the code commit only, and these register tests read the LIVE
+  vault working copy, so a green says the node passed at that time on whatever vault was there. A green in a worktree
+  whose base predates the hint commit would also be counted. Each of these can only drop a hint, never name a
+  commit.
+- **A hint with no runs since it** (F58: 0.7 days, 1 red run) is kept, as today. R cannot see a re-turn the suite
+  never ran; that limit is stated, not closed.
+
+### 3.3 S, G, B and T against R
+
+- **T** stays only where the record shows no green. Everywhere else it is the F122 failure.
+- **S alone** gives back CL-878's saving on every hint (140 against R's about 80). Under R it is the fallback only.
+- **G** costs more than plain bisection (151) and fails C3 under flake.
+- **B** throws the saving away (149).
+
+### 3.4 Recommendation
+
+**R, with S as its fallback,** built PROVISIONAL (ledger 0766b79b) as R-CL1015-1's recommendation. The only new number
+is k = 1 GREEN, chosen a priori on the asymmetry above. Arm S's patches (`research/R-CL1015-S-arm-*.patch`) become R's
+fallback branch rather than its whole rule. Step 4 pre-registers a gate extending `scripts/mc_cl1015_hint_persistence.py`'s
+worlds with a sampled record (runs per day, a false-GREEN rate), before any code.
