@@ -131,3 +131,60 @@ Pooling: each criterion is scored per option, per vintage (2023 rows; pre-2023 r
 - **A settled ruling it re-opens:** r keeps V and MA where the TABLE has them; q2 is asked, not decided. r-c turns an unknown name from clean to UNMEASURED, which is a change in what the screen ADMITS on this leg, not in what it excludes; it is the docstring's own rule extended. Carried to Hussain inside q1, not assumed.
 - **An existing module it duplicates:** `tools/capability_inventory.py --check gics` names only `compliance/ratio_screen.py`. The known-name list is new data beside it.
 - **Extra break, a vendor that serves a name in neither vintage** (a typo, a vendor's own label): r reads it UNMEASURED. That is the intended failure, and the basis names the string so it can be found.
+
+**Four-step: step 4 of 4**
+
+## 4. Step 4 — pre-registration of the GICS-vintage gate (R-CL875-1)
+
+*Added 2026-12-02 in its own commit, after step 3 (bd90d291) and the name lists (dfb5daf5), and before any gate code. The gate will be `scripts/mc_cl875_1_gics_vintage.py`. It will be committed ALONE after this section, and run once as committed.*
+
+### The gate
+
+- **What it scores:** four readers, as pure functions inside the gate. Nothing in `adaptive_apex/` changes before the results.
+  - **o0:** the shipped `GIC_EXCLUSIONS`, open world (sub-industry then industry; no match reads clean).
+  - **o1:** o0 plus the industry key "Financial Services".
+  - **o2:** o0 plus the sub-industry keys "Commercial & Residential Mortgage Finance", "Specialized Finance", "Multi-Sector Holdings".
+  - **r:** o2's keys, closed world: no key matches and the sub-industry name is not on the known list (163 + 158 names, `artifacts/cl875_gics_vintage/gics_names_2026-12-02.json`) reads None.
+- **What it reads:** rows (sector, industry, sub-industry), every name from that file; and, read only, the live root's `data/cache/fundamentals/*.json`.
+
+### Worlds
+
+- **Known rows, deterministic.** Every 2023 row (163) and every pre-2023 row (159; 158 distinct names), each with its parity truth (step 3): excluded when its sector is Financials, except 40201060 Transaction & Payment Processing Services, or its sub-industry is Tobacco, Brewers, Distillers & Vintners, Casinos & Gaming, Aerospace & Defense or Movies & Entertainment.
+- **Planted unknown rows, per seed.** 300 rows from `numpy.random.default_rng([seed, 875])`, 100 per class, each built from a known row drawn uniformly from both vintages:
+  - **U1, renamed:** the sub-industry name gets a suffix drawn from (" Services", " & Related", " (New Name)") or its words reversed: a plausible future rename.
+  - **U2, invented:** a sub-industry name of two words drawn from the known names' vocabulary, kept only if it is not a known name.
+  - **U3, vendor drift:** the known name lower-cased, or with "&" written "and".
+  - Each keeps its parent row's sector and industry. Truth: NOT CLEAN (excluded True, or None).
+
+### Criteria, fixed now (step 3's K1 to K5)
+
+| Criterion | Rows | Passes when |
+|---|---|---|
+| K1 | known rows with parity truth excluded | 0 read False |
+| K2 | known rows with parity truth clean | 0 read True |
+| K3 | planted unknown rows, every class | 0 read False |
+| K4 | known rows | 0 read None |
+| K5 | the live cache | 0 of its instruments change verdict between o0 and the option |
+
+- Every criterion is all-or-nothing and is scored per option, per vintage (K1, K2, K4), per class (K3) and per seed. The readers are deterministic, so a miss is a defect, not noise.
+- **Leg verdict:** r PASSES when K1 to K5 all hold in every cell. **Expected by construction**, and checked as the gate's discrimination: o0 fails K1 (2023) and K3; o1 fails K2 (2023, 40201060) and K3; o2 fails K3. An option expected to fail that passes is reported as a finding against the gate.
+- **What a failure does:** r is not built as specified; the failing criterion is reported and never re-tuned.
+
+### Plants (the gate's own invariants; any failing makes the run VOID)
+
+- **G1.** o0 reproduces the shipped `ratio_screen.gic_exclusion` on every known row (excluded True or False, the same as the shipped function).
+- **G2.** Under o0 the three CL-875 misses read False and "Diversified Financial Services" (2023) reads True: the defect reproduces.
+- **G3.** Every sub-industry name in the live cache is on the known list (step 2 item 4).
+- **G4.** No planted unknown name is on the known list.
+
+### Seeds and counts
+
+- Fixed seeds 875 and 1875; fresh seed 20261202.
+- 322 known rows per seed (deterministic) and 300 planted unknown rows.
+- One run, recorded to a NEW file under `artifacts/cl875_gics_vintage/`.
+
+### What the gate does not show
+
+- Which names a vendor will serve tomorrow. U1 to U3 are plausible shapes, not a forecast.
+- Whether the owner will answer q2 (V and MA) one way or the other. The gate scores parity; S6's reach is o1's, reported but not recommended.
+- Industry-level unknowns: a row whose industry name is unknown but whose sub-industry name is known reads by its sub-industry, as shipped.
