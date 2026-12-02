@@ -117199,3 +117199,46 @@ FILES. adaptive_apex/governance/done_index.py, adaptive_apex/governance/gate_rep
 tests/test_cl1024_blame_disk_cache.py, research/R-CL990-1-breach-cures-four-steps.md (37c87ca4, f8731031,
 95f2f123); adaptive_apex/governance/release_gates.py (37276ac3); adaptive_apex/health/benchmark.py and
 tools/fold_clusters.py (f09e0bd5); vault 05-build/open-items.md (f0663ff3).
+
+## Addendum 1548 — F53 / CL-825 BUILT PROVISIONAL at ffa30cea: Rule A's reader no longer holds a class at AWAITING_HORIZON on an open proposal that cannot change the verdict, after the re-registered gate passed on fixed and fresh seeds (session A12, worktree wt-A12, 2026-12-02)
+
+**The hand.** F53-MILESTONE-UNSCORED, row CL-825, handed to A12 by amos-assistant on 2026-12-02 (A8 refused by R-LAW-4 rung 2), on R-CL825-2, RULED by Hussain, *"yes"* (addendum 1540): *"R is built PROVISIONAL only if D1′, D2, D3 and the twin all hold. If D1′ fails, R stays dropped and that is the finding. No other leg, threshold or world changes."*
+
+**The four acts, each committed alone, in order.**
+- Re-registration of D1 as D1′ at bc67dec3 (`research/R-F53-CL825-CL828-rule-a-reader-and-gate.md` section 7), before the gate changed. Stated a priori there: under D3's completion, D1′'s R side equals D3's withdrawn count, so D1′ is not independent of D3.
+- Gate amendment at c91c08d2 (`scripts/mc_cl825_rule_a_open_proposals.py`): D1′ decides; K1 and K2 are gate checks; D1 as first registered, X1 and X2 are reported only. It draws no new random number, so the worlds are section 5's.
+- Scored run, results at 8ba53c0d (section 8, record `artifacts/mc_cl825_rule_a_open_proposals_d1prime_results.json`, sha256 8bdd857c63945ae7). Seeds 20261202, 20261203 and fresh 2026120221: D1′, D2, D3, the twin, K1 and K2 hold on all three, so the verdict is GREEN. D2 margins are 0.26 to 0.67. The plant reads RED on all three.
+- O0 frozen in the gate at bb8bafa2, so that after the build the gate still compares R with today's reader. Re-running the scored seeds reproduced the record byte for byte.
+
+**What is built (ffa30cea).** `milestone_score.rule_a_class` takes `countable`, the class's own rule for whether a due proposal's claim can count whatever its outcome. It reads, in order:
+1. NOT_MET on the observed occasions alone (unchanged).
+2. A due proposal whose claim cannot count is not waited on, and it is NAMED.
+3. BELOW_FLOOR comes before the wait.
+4. MET only if Rule A still holds with every remaining due open proposal, in-wait and stopped, counted a LOSS. Otherwise the reading is AWAITING_HORIZON, or STOPPED_SERIES.
+
+`milestone_score.class_countable()` gives the regime class None and the universe class `shadow_proposals.claim_can_count`. `read_adaptation_record` passes it. `shadow_proposals.applied_in_time` is now the one test that both `resolve_due` and the reader call, so the two cannot drift.
+
+The F53 gate's measure-7 "raised" world (`scripts/mc_f53_milestone_score.py`) is now six observed occasions (one won, five lost) and two in-wait proposals applied in time, which could tip Rule A. Under the old reader and the new one its truth is AWAITING_HORIZON, so that path stays planted. The struck world is kept struck in its docstring.
+
+Three tests pinned the old rule that any in-wait proposal blocks MET, and each was edited by function identity with a dated note. Each world was changed to one where the open proposal could tip, so each test still pins what it was for. The tests are `test_cl733_1_stopped_series.py`'s `test_twin_a_proposal_inside_its_wait_still_reads_awaiting_horizon` and `test_a_proposal_with_no_window_length_is_never_bounded`, and `test_cl740_cl745_rule_a.py`'s `test_a_proposal_past_its_horizon_must_be_resolved`. 19 were collected in those two files before the edits and 19 after.
+
+**A separate act before the build, PROVISIONAL: the CL-733 gate's baseline frozen (b25af4b8).** `scripts/mc_cl733_1_stopped_series.py` read every policy through the SHIPPED reader, so its baseline moved whenever a reader shipped. With R in the tree its I3 read RED, and no policy of its own had changed. It now reads through a frozen copy of the reader as at 8ba53c0d. On the fixed seed, on 20261117 and with the plant, its output is byte for byte what HEAD printed. It was done in its own commit, not in the build's act (R3), and is routed to amos-assistant with this addendum.
+
+**Proof.**
+- Plants RED on HEAD: the three plants of `tests/test_cl825_rule_a_open_proposals.py` read AWAITING_HORIZON there, and the two helper tests fail on missing names. The four twins pass on HEAD.
+- After the build: 9 of 9 pass.
+- Shipped path: `--shipped` on the three seeds shows 0 mismatches between the shipped reader and the gate's R, verdict GREEN. Record `artifacts/mc_cl825_rule_a_open_proposals_d1prime_shipped.json`.
+- `mc_f53_milestone_score.py` is GREEN on 20261008, 20261009 and fresh 2026120222: 0 real disagreements, 5 of 5 plants RED. `mc_cl740_rule_a.py` is GREEN.
+- Focused set (`tools/suite_time.py select --paths ... --run`): 3,345 collected, 3,343 passed, 1 skipped, 1 failed (`tests/test_done_index.py::test_a_misdated_claim_is_refused_with_the_surviving_commit_named`, which reads git state for `scripts/mc_cost_block_symbol_ns.py`, a file not of this build, and passes alone); live lane: 49 collected, 49 passed.
+
+**Stated limit, carried with the build (section 8, X2, reported and deciding nothing).** In worse worlds, about three in five of ANY early MET is overturned once the whole record is in, under today's reader too. Per MET, R adds 1.1 to 2.4 points to that: 57.9% to 61.6% against 55.5% to 60.4%. That is Rule A's own stated limit at small N (*"Rule A proves the loop HONEST, not skilled"*). R reads MET more often, and so says it sooner.
+
+**On the stores.** The 3 blocking nights (2026-11-18, 11-25, 12-02) each held one universe proposal with no `decided` row. R excludes it and names it, and the night reads UNMEASURED BELOW_FLOOR, as the other 13 did. The verdict does not move, but the reason becomes the true one.
+
+RULINGS: CL-825 RULED by Hussain, *"yes"* (R-CL825-2, addendum 1540), and built on that ruling's condition, which was met. Two acts are PROVISIONAL and routed to amos-assistant: the build itself, as the ruling's own word for it, and the CL-733 gate's frozen baseline (b25af4b8), a gate repair done as its own act.
+
+FILES. `research/R-F53-CL825-CL828-rule-a-reader-and-gate.md` (sections 7 and 8), `scripts/mc_cl825_rule_a_open_proposals.py`, `artifacts/mc_cl825_rule_a_open_proposals_d1prime_results.json`, `artifacts/mc_cl825_rule_a_open_proposals_d1prime_shipped.json`, `scripts/mc_cl733_1_stopped_series.py`, `adaptive_apex/health/milestone_score.py`, `adaptive_apex/research/shadow_proposals.py`, `scripts/mc_f53_milestone_score.py`, `tests/test_cl825_rule_a_open_proposals.py`, `tests/test_cl733_1_stopped_series.py`, `tests/test_cl740_cl745_rule_a.py`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- the CL-733 gate's frozen baseline waits on amos-assistant's confirm — `LIMIT — a gate repair done as its own act, byte-identical output, routed with this addendum`
+- in worse worlds about three in five of any early MET is later overturned, and R adds 1 to 2 points per MET — `LIMIT — Rule A's own stated limit at small N, reported in section 8 as X2`
