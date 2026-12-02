@@ -85,3 +85,26 @@ Every option leaves J2, J3, J4, J5 and the plants as they are.
 
 **Not an option: drop the fixed seed 5.** That fits the check to the build, because it removes the draw that fails.
 It is the same move R3 forbids.
+
+## 3. Step 2 — graded sources, full text, at each break
+
+The sources were fetched on 2026-12-02 by a research leg. Gandy and Morris were also read in full in earlier
+notes: `research/R-CL136-shuffle-plant-bar.md` and `research/R-CL888-sim-leg-scope.md` (PMC6492164).
+
+| grade | source, and what was read | quote | the option it breaks or bears on |
+|---|---|---|---|
+| A | Gandy (2009), *JASA* 104(488), arXiv math/0612488, §1 and the abstract, full text of both | *"Two individuals using the same statistical method on the same data should arrive at the same conclusion."* / *"Monte Carlo tests do not satisfy this law."*; resampling risk is *"the probability that p^ and the true p are on different sides of the threshold α"* and, for the naive estimator, *"can be substantial"*; *"Previously suggested sequential or non-sequential algorithms, using a bounded sample size, do not have this property."* | **O0 and D**: a point reading against a bar, at a fixed n, cannot bound its own flip rate near the bar, which is the row's complaint. Gandy's remedy is sequential and unbounded in n, and it is not finite when the true value sits ON the bar. So no fixed-n option, L, D or DU, removes the flip. Each only moves it away from a chosen true rate |
+| A | Morris, White & Crowther (2019), *Stat. Med.* 38(11), full text, PMC6492164 | Table 1: *"Choose a value of n_sim that achieves acceptable Monte Carlo SE for key performance measures."* §5.3: *"the central issue is Monte Carlo error: key performance measures need to be estimated to an acceptable degree of precision."* §4.1: *"set the seed at the beginning, once and only once"* | **U**: the remedy for a bar the run cannot resolve is more simulations, not a bound the run can never meet. At n=200 U is unmeetable (Step 1). **All**: the fixed seed is a reproducibility device, not a validity one. Seed 5's RED is reproducible, which is exactly why it is RED every run |
+| A | Thulin (2013), arXiv 1303.1288, full text (ar5iv). Argues the other way | *"exact intervals have often been deemed to be too conservative"*; *"when shorter intervals are desired, the increase in required sample size can be substantial"*; and for exactness, minimum coverage *"asserts that overcoverage is a less serious problem than undercoverage."* | **U and DU**: an exact (Clopper-Pearson) limit errs toward reading RED. For a gate that is the safe side, but it buys that safety in false REDs: DU reads RED about 26% of the time at a true rate five times under the bar (Step 1) |
+| A | Hanley & Lippman-Hand (1983), *JAMA* 249(13). SECONDARY, via a later JAMA letter summarising it; the original was not reachable. NOT USED for a figure | *"if 0 events are observed in N trials, the upper limit of the 95% confidence interval (CI) for the frequency of events is approximately 3/N."* | **U**: 0 in 200 bounds the rate at about 1.5%, above the 1% bar. Our own exact arithmetic says the same (0.0149) |
+| A | Brown, Cai & DasGupta (2001), *Stat. Sci.* 16(2), ABSTRACT ONLY, NOT USED | (abstract) *"we recommend the Wilson interval or the equal-tailed Jeffreys prior interval for small n"* | would shape the interval if U or DU were chosen; it is not quoted from full text, so nothing rests on it |
+| A | Koehler, Brown & Haneuse (2009), *Am. Stat.* 63(2), ABSTRACT ONLY, NOT USED | (abstract) *"in many settings, Monte Carlo error may be more substantial than traditionally thought."* | context only |
+| A | Clopper & Pearson (1934), *Biometrika* 26(4). Paywalled, title only, NOT USED | — | the limits are computed, not quoted |
+
+**What the sources settle, and what they do not.**
+- They settle that a fixed-n point bar has an irreducible flip rate near its bar (Gandy). They settle that the
+  honest remedy for an unresolvable bar is a larger n (Morris).
+- They say nothing about WHERE this bar applies. That is the domain question Step 1 found, and the adoption ruling
+  R-CL490-2 (addendum 1052) answers it for the shipped verdict.
+- None argues for a fixed seed as a validity device. The research leg searched for one and found none. It recorded
+  that absence, not a quote.
