@@ -116679,3 +116679,79 @@ LEFTOVERS:
 - trade_recorder.UNKEYABLE_DECLARED still names the decisions file's bytes in place and must cite the archive in the removal's own commit — `LIMIT — declaration names the archive only at removal`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Build 6c153f5f: `adaptive_apex/governance/store_archive.py`, `adaptive_apex/governance/gate_report.py` (NON_RECORD_SITES), `tools/store_archive.py`, `tests/test_cl702_store_archive.py`, `artifacts/cl702_paper_test_archive/` (four `.zst` frames, `manifest.json`). Research: `research/R-CL702-paper-test-residue-four-steps.md`, `research/R-CL702-1-gate/`, `research/measure_cl702_paper_test.py`, `research/measure_cl702_runs.json`, `research/measure_cl702_zstd_roundtrip.py`, `research/measure_cl702_zstd_roundtrip.json`, `scripts/mc_cl702_store_archive.py`.
+
+## Addendum 1532 — F118 / CL-990 and CL-1023 (session A7, worktree wt-A7, 2026-12-02): R-CL990-1's four steps finished (READY, provisional (a) recorded), the G-ONCE gates re-measured, and CL-1023 BUILT: mc_hunt_by_shape computes I1's verdicts once
+
+**R-CL990-1 (research/R-CL990-1-breach-cures-four-steps.md), step 4.**
+- **A step-3 claim corrected (R4 step 2 skipped):** a CL-474 carry does NOT stop a gate's burn.
+  `accepted_reds.py` says *"its verdict is RED (a ruling that accepts a criterion says nothing of a TIMEOUT or
+  an ERROR)"*, and an accepted gate is still run.
+- Pre-registered at 7cfa1b41, and re-registered for the R24 `seeds` form only at ddec74fd. The gate is
+  47b0c4b5 and the results are at 31729ef5. All five plants were True; P-RECONCILE read 291.92 gate-h against
+  291.9; round 1 read EQUAL.
+- **VERDICT SPLIT:**
+  - mc_hunt_by_shape: WITHHOLD-CANDIDATE, 32.7 gate-h saved over 12 days, 2 GREENs hidden.
+  - f12: RUN-ON (HIDES RED); its 4 REDs are CL-1021's S1.
+  - f102: RUN-ON (HIDES RED as registered, on a superseded digest).
+  - f100: RUN-ON, with 22 GREENs, so it is not hung.
+- `ask_readiness` READY at caebc587.
+- **PROVISIONAL (a), on amos-assistant's word under addendum 718 (8892629f):** interim (ii), so the four
+  G-GROWN gates run until their growth rows CL-1021..CL-1024 are fixed. Nothing is built.
+  - Break-test: the section 5 replay.
+  - (b), withholding hunt alone, is Hussain's option.
+
+**G-ONCE re-measured (section 6, 37a171f8; derived from data, solo through gate_copy.run).**
+- f109: GREEN in 1,690.2 s; ceil(3x) = 5,071.
+- f36: GREEN in 2,590.8 s; ceil(3x) = 7,773.
+- Both ran at 065d11ec with zero slot waits. Their budget lines land under this session's claim once A6
+  releases `release_gates.py` (F74). NOT YET LANDED.
+- f56: 496.9 s would narrow its budget to 1,491, below its slowest recorded finish of 2,658 s. Reported, not
+  applied.
+- f46: its run was contended, 4,042.7 s with every slot held. Not applied; an uncontended re-measure is owed.
+- f109's round-A RED at caebc587 lost its output at a restart and did not reproduce. It is held as
+  unreproduced, not as a defect claim.
+
+**CL-1023 BUILT (29eb0f39; research/R-CL1023-hunt-by-shape-growth.md).**
+- **Route:** I1 is the gate's whole cost (one pass 1,785.1 s; I2 to I5 under 1 s each). `main` ran I1 twice,
+  once for the twin and once for the plant, on identical per-series verdicts.
+- **Differential:** an interleaved 3-round A/B of four code versions (10-28, 11-17, 11-21, HEAD) on one
+  fixed slice refutes H-CODE. HEAD was fastest in every round, despite going from 22 to 30 effects. The series
+  used went from 85 to 103, and the rest is load.
+- **Gap:** no bound on the gate's input growth, and I1's work done twice.
+- **Built:** `i1_both` derives both readings from one pass. The readings, the plants, the R24 literal and the
+  verdict are unchanged.
+- **What it does that the check does not require:** it removes the duplicated work for every future growth
+  of the cache, instead of widening a budget to one run.
+- **It does NOT bound the growth.** A fixed sample would change what the check measures (§46.3's route), so
+  CL-1023 stays OPEN as that record.
+
+**Proof.**
+- Plant `tests/test_cl1023_hunt_i1_once.py`: 2 FAILED on 8c38c1f1, 2 passed after.
+- Shipped path: the HEAD gate against the new one on 12 real series. The readings are equal, and the time
+  went from 245.6 s to 130.3 s.
+- focused: 16 collected, 16 passed. `test_artifact_records` and `test_r24_two_way`: 28 collected, 28 passed.
+
+**Break-test, the seven items:**
+- No holdout, labels, trials or cost.
+- No small N: the equality is exact, not statistical.
+- A settled ruling it re-opens: none (984's budget is untouched).
+- An existing module it duplicates: none (a split of the gate's own function).
+
+**Learn (step 23):** step 3 of R-CL990-1 claimed what a mechanism does without reading its docstring (R4
+step 2). The four steps caught it before the ask was ruled.
+
+**Also, in this session:**
+- F164 was resubmitted as F164-20261202T183016Z-415, after 242ae9b1 cleared the ruled-seven red. Routed:
+  065d11ec's six allow rules.
+- F151 was released by the assistant.
+
+RULINGS: R-CL990-1 PROVISIONAL (a), with Hussain; none needed for CL-1023 (eng, no) or for G-ONCE (984 as
+written).
+
+LEFTOVERS: G-ONCE budget lines (f109, f36) owed after A6's release of release_gates.py; f46 uncontended
+re-measure owed; f56 narrowing reported
+
+FILES. research/R-CL990-1-breach-cures-four-steps.md (7cfa1b41, ddec74fd, 31729ef5, caebc587, 8892629f,
+37a171f8); scripts/mc_rcl990_1_withhold_replay.py (c3d7e1b3) and scripts/mc_rcl990_1_withhold_replay_r2.py
+(47b0c4b5); research/R-CL1023-hunt-by-shape-growth.md (8c38c1f1, 29eb0f39); scripts/mc_hunt_by_shape.py and
+tests/test_cl1023_hunt_i1_once.py (29eb0f39).
