@@ -839,3 +839,13 @@ restates each grade bare; no grade, quote or finding changes.
 | A | Howard, Ramdas, McAuliffe, Sekhon, confidence sequences | 2.2 |
 | A | Ramdas, Grünwald, Vovk, Shafer, safe anytime-valid inference | 2.2 |
 | B | Deng, Lu, Chen, optional stopping in Bayesian testing (Microsoft staff; the other way) | 2.2 |
+
+### Break test F245-AUTHORITY-LADDER-NEVER-STEPS#1
+*Registered 2026-12-02 after the build (prescribed late: the seven drill-14 items were run in steps 1, 1 again and 4 before the build, and this section maps them to the lens).*
+- attack the check's own claim :: `scripts/mc_cl914_ladder_step.py` I2 (results 44c45e08): the 28-run exit does not tell repair from quiet for a clustered checker, so the exit is restated as an expiry
+- include files I did not write :: `tests/test_health_authority_and_cadence.py`, `tests/test_cl114_1_enrolment.py` and the loop census in the focused set, 138 collected, 138 passed (fce3c8e1)
+- vary the world size :: NOT PERFORMED (2,000 worlds a seed on three seeds; the size was not varied)
+- try the obvious fix and show it is wrong :: (S1), calling `step_at_boundary` nightly: section 1.2 (quarantine 1 to 5 nights on the record) and gate (S1) median 1 night quarantined (44c45e08)
+- run it where I did not write the tests :: the shipped path on a copy of the live `data/health` stores, section 7 (fce3c8e1); live lane 1 collected, 1 passed (sealed snapshot 90a98c825cb1)
+- reproduce on the unchanged code first :: `tests/test_cl914_ladder_step.py` 16 of 16 FAILED on HEAD 3c84a2f0 before the build
+- walk it on the AST, not on a string :: NOT PERFORMED (no string or AST check is part of this build)
