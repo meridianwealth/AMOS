@@ -2761,6 +2761,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-NEW: HC.plants.harness reads GREEN on a 21-day-old plant seed; the
     # launched runs leave a 0-byte log
     "CL-1028": "K04",
+    # the 2026-12-01 nightly cut at its PT3H limit after 280 receipts; same
+    # mechanism as CL-434, measured, no planter class fits a run's total time
+    "CL-1029": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

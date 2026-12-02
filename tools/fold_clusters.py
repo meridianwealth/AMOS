@@ -1554,7 +1554,7 @@ CLUSTERS = (
     Cluster(
         key="F120-NIGHTLY-OVER-ITS-LIMIT",
         mechanism="the nightly health run is longer than the time limit of the scheduled task that starts it, and nothing reads the task's own result",
-        rows=("434", "726"),
+        rows=("434", "726", "1029"),
         founded_on=("434",),
         files=("scripts/run_health_checker.py",),
         tier=2,
