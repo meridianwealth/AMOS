@@ -1,0 +1,192 @@
+# R-CL106-1 — which owner is right, for each figure whose comment cites an owner that does not carry it, and the calibration haircut's own ruling id
+
+Session A1, worktree wt-A1, cluster F25-GOV-CITED-RULINGS, row CL-106 (governance). Started
+2026-12-02. Handed by the dispatcher from batch B-2026-12-02; amos-assistant's order: solve the
+ruling with the four steps and build the recommendation PROVISIONAL (memory note of 2026-12-01,
+"a ruling never parks a build"). CL-918, the other row of this hand, is already RULED (ledger note
+6d451fde, *"the ones which are ready are ratified"*, R-CL918-1 option (a)) and is built in the same
+hand; it is not part of this ask.
+
+**Four-step: step 1 of 4**
+
+**The row's own words** (`05-build/open-items.md`, CL-106, Blocked-on cell): *"**YES** — per pair,
+which owner is right; for R-EST-9, the haircut's own id (a renumber is the register's act)"*. Its
+Status cell: *"Open: each cited pair's owner is unruled; the register backfill and the R-EST-9
+renumber are not done"*.
+
+## Route (R4)
+
+The defect claim, with its file and quote, re-read on this tree at 4ae6c300 by
+`adaptive_apex/health/cited_values.py` `scan` and `scan_misnamed` (the detector the row was found
+by, addendum 594), each read against its owner by hand:
+
+| Site | Constant | The comment's claim (quoted) | The owner, as it stands |
+|---|---|---|---|
+| `adaptive_apex/health/checkers/double_loop.py:36` | `AMBIGUITY_FLOOR = 0.10` | *"H19's threshold, reused: if a weighted-sum goal's ambiguity exceeds 0.10 the checker refuses to optimise and asks). Nothing new is chosen."* | H19 (`amos_health_checker_v10.yaml`): *"basis: 'archsim.py: weighted sums are gameable by re-weighting (ambiguity 0.20); ordered priorities are not'"* — no threshold |
+| `adaptive_apex/health/closure_chain.py:107` | `CHART_WINDOW_DAYS = 28` | *"H33's window: "3 in a 4-week window" (learning_health.RECURRENCE_LIMIT)."* | H33: *"recurrence escalation: recurring finding classes become process fixes"* — no window |
+| `adaptive_apex/health/gap_escalation.py:51` | `WINDOW_DAYS = 28` | *"H33's own window (the class_maturity note: "recurring past 3 in 28 days")."* | as above |
+| `adaptive_apex/research/design_sims/tablesim.py:47` | `MOVER_RATE = 3.0` | *"ruled qualifying moves/day (H37 list rate)"* | H37: *"The qualifying-move definition and the seed list of moves are fix class I (Hussain); until provided this surface reports "unmeasured - awaiting ruled opportunity list""* |
+| `adaptive_apex/research/deflated_sharpe.py:231` | `MINTRL_CONFIDENCE = 0.95` | *"R-CL-16 states in terms that "the 95% confidence is the same level used for MinTRL and PSR; nothing new …"* | R-CL-16 (`ruling_register.py`, LEDGER_FORMULATION): *"The drawdown limit is CALCULATED, never chosen: the strategy own loss quantile plus the triple-penance time quantile, recomputed with every running-score update. Broker margin is a hard floor and a fact, not a rule."* — no level |
+| `adaptive_apex/research/drawdown_limit.py:91` | `DRAWDOWN_CONFIDENCE = 0.95` | *"R-CL-16: "the 95% confidence is the same level used for MinTRL and PSR; nothing new is chosen.""* | as above |
+| `scripts/mc_cl199_forward_stopout.py:86` | `SIZE_MAX = 0.05` | *"criterion S: R-CL-16's ruled 95% confidence"* | as above (CL-868 named it the third instance of this class) |
+| `adaptive_apex/runtime/regime_forecast.py:115` | (title) | *"R-EST-9 — THE CALIBRATION HAIRCUT. Ruled by Hussain, 2026-08-25."* | register R-EST-9 (2026-08-14, OPERATOR_VERBATIM): *"statsmodels becomes a test-side oracle, not production. …"* |
+
+The routing, in order. Step 1 (our cached data) does not apply. Step 2 (each constant's own
+docstring) is the claim itself. **Step 3 (the provenance and its scope) answered**: the owner
+named does not carry the figure in every row above, and the detector's reading reproduces (7
+UNBACKED, 1 misnamed). Step 6 (the ledger) was then read for each, because the row's own caution
+is that *"a module may carry a ruling the record never wrote down"*: that reading is step 1 of the
+four steps below, and it moves three of the eight. Clause (a) applies to two of them: a ledger
+record and the health-checker master disagree on the same owner.
+
+## What exists (drill step 3)
+
+- The detector: `adaptive_apex/health/cited_values.py` (I51, addendum 594), receipt
+  `HC.arch.cited_values`, keyed to CL-106 and CL-868 in `id_registry.CONDITION_FAULTS` (CL-511,
+  95953a0b). The work order WO-2026-10-06-0003 retires only when CL-106 is DONE and the receipt is
+  quiet after it.
+- The reverse lens: `adaptive_apex/health/ruled_figures.py` (CL-92), which binds a ruled figure to
+  its sites. None of these eight is bound there.
+- The register: `adaptive_apex/governance/ruling_register.py`; the alias precedent for a forward
+  re-mapping of an id is R-CL-16 itself (*"Alias: R-EST-3o, which remains valid wherever already
+  cited - the mapping is FORWARD, not a rewrite"*).
+- `tools/capability_inventory.py --check` for "cited value", "ruling register" and "provenance":
+  the three modules above; nothing that resolves a citation to a different owner.
+
+## Differential
+
+1. **The comments are wrong; the owners are right.** Each figure was chosen by its author, and the
+   comment borrowed an owner's authority. Evidence for: H19, H33, H37 and R-CL-16 carry no such
+   figure; the scanner's reading reproduces.
+2. **The comments are right; the owners are stale.** A ruling sets the figure, and the owner the
+   comment names is not where it was written down (a ledger addendum is). Evidence for: the row's
+   own caution; and see step 1, which finds this true for three of the eight.
+3. **Both are partly right: the figure is ruled, the citation names the wrong record.** This is
+   distinguishable from 2 only by reading the ledger near each owner, which step 1 does.
+
+What separates them is the ledger, read per pair (step 1's measurement).
+
+## Gap (R3)
+
+**Missing:** for each of the eight, a citation a reader can follow to the record that actually
+sets the figure, and for the haircut, a register entry under an id of its own. **What the system
+does today in its absence:** the receipt `HC.arch.cited_values` reads AMBER every night on these
+eight, work order WO-2026-10-06-0003 cannot retire, and a reader who follows a citation (as
+addendum 477(a) did, below) lands on an owner that does not say what the comment says it says.
+
+## Classification
+
+Not a new number in a decision path, if the recommendation corrects records only: every option
+that changes a figure (option 3 below) is inside the delegation interval and would STOP. A
+correction of code comments and a register backfill is engineering's (the row's own owner cell:
+*"engineering for the register backfill once the id is ruled"*). Which owner is right is the
+ruling asked here, self-resolved PROVISIONAL by the route of 2026-12-01.
+
+## Pre-mortem
+
+Assume the fix failed in a month. Likeliest causes: (i) a corrected comment still trips the
+detector (a wording the scanner reads as a claim), so the receipt stays AMBER and the order cannot
+retire; (ii) a figure that WAS ruled is relabelled "chosen a priori", erasing a real ruling (the
+row's own caution); (iii) the haircut gets a new id but its eighteen code citers keep "R-EST-9", so
+the collision survives under a quieter title; (iv) a test pins the old words. Step 1 measures
+(ii) and (iv); the gate in step 4 tests (i) and (iii).
+
+## 1. Step 1 — each option broken ALONE on our stores (2026-12-02, session A1)
+
+### The measurement every option is broken against
+
+`research/measure_cl106_owners.py` at 4ae6c300, record `artifacts/cl106_owners/step1_run1.json`.
+For each pair it reads the owner's own text, every ledger line naming the constant, every ledger
+line within 40 lines of a mention of the owner id that states the figure (the window is chosen a
+priori as one addendum section, a limit: a ruling written farther from its id is missed), the
+commit that introduced the claim, the constant's consumers, and any test pinning the claim's words.
+Each "near owner" hit was then read by hand. The result, per pair:
+
+| Constant | Owner states it | Ledger, read by hand | Introduced | Consumers | Tests pinning the words |
+|---|---|---|---|---|---|
+| `AMBIGUITY_FLOOR` 0.10 | no | **no record**: the one hit is CL-106's own description (line 71539) | 9836fa79, 2026-09-09, health checker v8 | `double_loop.py:159` (the checker refuses to optimise and asks the owner) | 3 in `tests/test_cited_values.py`, all as scanner fixtures |
+| `CHART_WINDOW_DAYS` 28 | no | **ruled**: addendum 257, Hussain *"confirm"* on the formulation *"…trips the SAME 3-in-28-day escalation every other class uses; no new numbers anywhere"*; addendum 255's H72 note: *"56d = the ratified 28d phase doubled (A by reuse)"* | c32f8e66, 2026-09-19 | `closure_chain.py:261,264` | 1 scanner fixture |
+| `WINDOW_DAYS` 28 (gap_escalation) | no | as above, same ruling | 5fbb0819, 2026-09-22 | the gap escalation's window | none |
+| `MOVER_RATE` 3/day | no, and the owner says the list is AWAITED | **ruled criterion, ledger's mechanisation**: addendum 223 (2026-09-09), *"RULED CRITERION (Hussain, this conversation): "top gainers of the day for the past week on Kraken spot, as opportunities we should have captured." Mechanised as: top 3 per UTC day"*. The 3 is the ledger's, his words carry no count. The H37 block in the governing master still says the list is awaited, eighty-four days after it landed | 045b74be, 2026-09-09 (the same session) | `tablesim.py` only, a design simulation; no production consumer | none |
+| `MINTRL_CONFIDENCE` 0.95 | no | **primary source, not a ruling**: the 95% is Bailey & López de Prado's; addendum 106 implements R-CL-16 citing their 2014 stop-out paper, *"trace the 95% quantile of cumulative performance"*. No ledger line rules a level under R-CL-16. Addendum 477(a) (2026-10-01, self-resolved) then cites the false quote as authority: *"with PSR's 0.95 and MinTRL's confidence the same level by R-CL-16's own words ("nothing new is chosen")"* | 843ebb17, 2026-08-27 | the MinTRL gate door (`deflated_sharpe.py:236,291`), `plant_weekly.Z95`, two `mc_` scripts | 1: the docstring of `tests/test_minimum_track_record_length.py` near line 148 repeats the quote |
+| `DRAWDOWN_CONFIDENCE` 0.95 | no | as above | a3edc9d7, 2026-08-27 | `drawdown_limit.calculate`, `mc_cl199_forward_stopout` | the same docstring |
+| `SIZE_MAX` 0.05 (mc_cl199) | no | as above; the 0.05 is 1 − 0.95 | 58c5b111, 2026-10-09 | the gate's criterion S only | 1 scanner fixture |
+| R-EST-9 title | the register's R-EST-9 is another ruling | **ruled, unregistered**: addendum 82 (the second of two headings numbered 82, line 20179), *"R-EST-9, the calibration haircut. RULED 2026-08-25 (Hussain)"*, *"Proposed by Hussain during the library re-run"*; the formula is the ledger's: *"p_adj = base + 0.5 * (p_raw - base)"* | — | 37 code lines cite R-EST-9: 18 mean the haircut, 7 the statsmodels oracle; the ledger, 23 lines (5 haircut, 4 oracle) | `tests/test_forecast_haircut.py`, `tests/test_f11_regime_modules.py`, `tests/test_regime_filter.py`, `tests/test_cited_values.py`, `tests/test_cl868_cited_values_precision.py` name the id |
+
+Free ids measured the same way: R-EST-16, R-EST-17 and R-EST-18 appear nowhere in the ledger or
+the tree.
+
+**So the row's premise holds for four of the eight and fails for three.** The 28-day windows are
+ruled (the code is right, it cites the wrong record); the mover rate's criterion is ruled and its
+count is the ledger's mechanisation (the code is half right, and the governing master is stale);
+the floor and the three confidence figures have no ruling (the code's citations are wrong). The
+haircut is ruled and has no register entry.
+
+### Option 1 — correct each citation to the record that actually carries the figure; register the haircut under a fresh id
+
+Each comment names the record that sets its figure, or states that none does and what the figure
+rests on. No figure changes. The haircut is registered as R-EST-16 with a forward alias note
+(addendum 82 titled it R-EST-9; the alias stays valid where already cited, as R-CL-16 and R-EST-3o),
+and its code citers move to the new id.
+
+Broken alone:
+- **1a. It decides "which owner is right" by engineering's reading of the ledger.** For the three
+  no-record figures the decision is a labelling one (a priori, or a primary source), which changes
+  no behaviour; but a ruling that exists only in a chat transcript, never in the ledger, would be
+  erased by "chosen a priori". Measured: none of the four shows any ledger trace beyond its own
+  introducing commit. The limit stands as stated.
+- **1b. The detector may still read a corrected comment as a claim.** `_CLAIM` matches
+  `ruled|named|reused|nothing new` and any `H33's` / `R-…'s` possessive; `_BASIS` exempts
+  `a priori|measured|derived from data|at least|…` within 100 characters. A correction that says
+  "ruled in addendum 257" for a 28 is a ruled claim the scanner checks against the ledger quote,
+  not the H block; whether it then reads AGREE is not known until run. This is what the step-4
+  gate measures.
+- **1c. Thirty-seven code lines cite R-EST-9; moving eighteen is a wide edit.** Missing one leaves
+  the collision under a quieter title (pre-mortem iii). Two runtime strings (`regime_forecast.py`
+  lines 344 and 349) are written into forecast notes; changing them changes new records' text
+  (old records keep the old id, which the alias covers).
+- **1d. Three tests name R-EST-9 as the haircut**; their docstrings move with the code, by function
+  identity (S2).
+- **1e. It leaves the H37 master stale.** The governing master is G3's derived file; correcting
+  it is a separate act. Option 1 names it and does not do it.
+
+### Option 2 — make the owners carry the figures (amend H19, H33, H37 and R-CL-16)
+
+Broken alone:
+- **2a. R-CL-16's text is a LEDGER_FORMULATION.** Adding *"the 95% confidence is the same level
+  used for MinTRL and PSR"* to it writes ruling text no ledger line holds: the addendum-61 defect
+  the register's `text` field exists to prevent (*"a paraphrase recorded here is the defect
+  addendum 61 already produced"*).
+- **2b. H19 measured 0.20 and set no threshold.** Writing 0.10 into H19 adds a number to the
+  governing master with no basis but this comment.
+- **2c. H37's list rate is the owner's input** (fix class I, Hussain's). Writing 3/day into the
+  master as his would put the ledger's mechanisation in his mouth.
+- **2d. H33's window is ratified, but in addendum 257, not in H33's block.** Amending the master
+  to carry it is the one part of this option that is honest; it is option 1's citation fix, done
+  in the master instead of the code, and the master is G3's governed file.
+- **2e. The haircut** cannot be made to fit by amending anything: R-EST-9 already holds another
+  ratified ruling.
+
+### Option 3 — re-derive each figure from data
+
+Broken alone:
+- **3a. Two of the figures are in money-path gates**: `MINTRL_CONFIDENCE` is the MinTRL door
+  (gate 1) and `DRAWDOWN_CONFIDENCE` sets the drawdown limit the forward stop-out reads. A new
+  value is a NEW NUMBER IN A DECISION PATH: the drill's step 6 says STOP.
+- **3b. A confidence level is not estimable from data**: it is a choice of error rate. There is
+  nothing on our stores to derive 0.95 from.
+- **3c. The 28-day windows are ruled** (addendum 257); re-deriving them re-opens a settled ruling,
+  which the seven-item checklist names.
+- **3d. The ambiguity floor has no store.** `double_loop`'s ambiguity score is computed on demand;
+  no record of its distribution exists to derive from.
+
+### Option 4 — the haircut keeps R-EST-9; the 2026-08-14 oracle ruling is renumbered
+
+Broken alone:
+- **4a. The oracle ruling was registered first** (2026-08-14 backfill, OPERATOR_VERBATIM, its
+  words located in the ledger before registration). The haircut's use of the id came eleven days
+  later. Moving the earlier holder rewards the collision.
+- **4b. The oracle ruling is cited by `governance/declared_plants.py:172` with its verbatim text**,
+  and by 7 code lines and 4 ledger lines; renumbering it moves a declared plant.
+- **4c. Its own break is smaller in count**: 7 oracle code citers against 18 haircut citers.
+  Option 4 edits fewer lines. That is the one point in its favour.
