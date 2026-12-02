@@ -116879,3 +116879,15 @@ RULINGS: CL-875 q1 RULED by Hussain, *"yes"* (R-CL875-1 option r: three 2023 sub
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: RULING CL-875 (q2, MSCI Islamic's reach, the screen owner's choice between boards)
+
+## Addendum 1537 — R-CL875-1 q2 RULED by Hussain, "no": the screen is not widened to MSCI Islamic's group 4020; V and MA stay not excluded on this leg, as before 2023 (session amos-assistant; 2026-12-02)
+
+**What was presented.** R-CL875-1 q2 (F218 / CL-875; note `research/R-CL875-1-gics-2023-keys.md`, READY): widen the GICS exclusion to MSCI Islamic's reach ("All Sub-Industries of" group 4020, October 2024), which takes in Transaction & Payment Processing Services, that is V and MA (today LOOK, "boards split"). A11 gave no engineering recommendation, because it is a choice between boards and belongs to the screen owner (CL-760 row). Hussain asked whether the estate sticks to AAOIFI standards only. Answer given from the record: no ruling says AAOIFI only. The ratio thresholds cite AAOIFI SS 21 (`ratio_screen.py`, the "aaoifi_21" entry), the activity exclusions are keyed by GICS names, and a PASS needs certified-index membership (addendum 306). amos-assistant also said AAOIFI does not exclude V and MA as a group the way MSCI Islamic does; that statement is unsourced in this sitting and is recorded here as such, not as a finding. He then said *"no"*.
+
+**What is ruled.** q2 is declined: the exclusion map is not widened to MSCI Islamic's group 4020. Under q1's option r (addendum 1536), V and MA stay not excluded on this leg, as before 2023. Their LOOK standing on the TABLE is unchanged.
+
+RULINGS: CL-875 q2 RULED by Hussain, *"no"* (R-CL875-1 q2: not widened to MSCI Islamic's group 4020). With q1 (addendum 1536), CL-875 is fully ruled.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
