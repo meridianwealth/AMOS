@@ -368,3 +368,84 @@ for c in sorted(SUITE_OF_CHECKER):
         "S5_cooldown30": replay(c, "cooldown", 30)}
 print(json.dumps(out, indent=1))
 ```
+
+## 2. Step 2 — the sources, fetched and quoted from full text, graded (2026-12-02)
+
+**How it was read.** Two research legs, one per decision of 1.4, each briefed to read full text, quote
+verbatim, grade, and bring a source arguing the other way. Both legs said their fetch tool passes a
+page through a summarising extractor. So every quote below was checked a second time, by this
+session, against the RAW page bytes fetched with curl (tags stripped, entities unescaped, whitespace
+and typographic quotes folded): 25 quotes checked, 22 matched outright, and 3 (Gruber, Ramdas, Argo)
+were found word for word on a context read, where MathML or a line break had split them. Nothing is
+carried from `R-CL114-freeze-board-unread.md` unread: NIST, Johari and Howard were re-fetched today.
+
+Grades: **A** peer-reviewed and replicated · **B** practitioner text by someone selling something
+(named) · **C** marketing, anecdote or a product's own specification · **E** not established, worth
+pre-registering.
+
+### 2.1 Decision (a): what ends a quarantine of a check that false-alarmed?
+
+| Grade | Source (read in full) | Verbatim | Scope, and whether it transfers |
+|---|---|---|---|
+| A (peer-reviewed review; a review, so "replicated" is not strictly applicable) | Rasheed, Tahir, Dietrich, Hashemi, Zhang, "Test Flakiness' Causes, Detection, Impact and Responses: A Multivocal Review", J. Systems and Software (arXiv 2212.00908, ar5iv full text) | "The most common strategy that has been discussed is to quarantine and then fix flaky tests."; listed as open: "how to process quarantined flaky tests and remove them from the designated quarantine area"; relayed from Google: "could easily mask a real race condition or some other bug in the code being tested" | Software tests. Exit is tied to a FIX in practice, and HOW to exit is recorded as an open question: the literature has no agreed rule. Transfers as "no standard to copy" |
+| B (Fowler, Thoughtworks, which sells software consultancy) | Fowler, "Eradicating Non-Determinism in Tests" (martinfowler.com/articles/nonDeterminism.html) | "(But fix quarantined tests quickly.)"; "A danger here is that tests keep getting thrown into quarantine and forgotten, which means your bug detection system is eroding."; "Another route is to put a time limit on how long a test may be in quarantine, such as no longer than a week." | CI tests, where quarantine REMOVES the test from gating. The time limit forces a person to fix; it does not re-admit by itself. The danger he names (quarantine forgotten, detection eroding) is the state four of our suites are in. "A week" is illustrative, no basis |
+| A (peer-reviewed, ICST 2021; ONE study, not replicated), THE OTHER WAY | Gruber, Lukasczyk, Kroiß, Fraser, "An Empirical Study of Flaky Tests in Python" (arXiv 2101.09077, ar5iv full text) | "A 95% confidence that a passing test case is not flaky on average would require 170 reruns." | Python test reruns. Argues that a clean streak of 20 or 30 is WEAK evidence that a check has stopped false-alarming. The 170 is theirs, averaged over their tests; it does not transfer as a number |
+| B (OPC Foundation, a consortium that sells membership and certification) | OPC UA Part 9, 5.8.17.1 ShelvedStateMachineType (reference.opcfoundation.org) | "In TimedShelving, a user specifies that an Alarm be shelved for a fixed time period."; "The OneShotShelving will automatically clear when an Alarm returns to an inactive state." | Operator shelving in process control. Exit by a timer, by the condition clearing, or by a person. No figure |
+| B (Inductive Automation, vendor of the Ignition SCADA product, on its own product) | Ignition 7.9 docs, "Alarm Status - Shelving" | "there is no option to set a shelving time indefinitely."; "Shelving times are meant to be temporary, not long term." | Shelving HIDES an alarm from the operator, so a short timer is a safety rule there. Our quarantine hides nothing: a quarantined suite's RED still reads AMBER on the page. The argument for a short timer is weaker for us |
+| B (Fowler, as above) | Fowler, "CircuitBreaker" (martinfowler.com/bliki/CircuitBreaker.html) | the trial call "will either reset the breaker if successful or restart the timeout if not" | Remote calls, where the failure is the protected service's, not the detector's. Re-admission on ONE trial. Transfers poorly: a quarantined suite is itself the suspect |
+| A (NIST/SEMATECH e-Handbook, a government reference; graded as A14 graded it) | NIST 6.3.2 (itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm) | "So, only change your control limits if you have a valid, compelling reason for doing so."; a valid reason: "When you have at least 30 more data points to add to the chart and there have been no known changes to the process" | Recomputing a chart's limits, not re-admitting a detector. By analogy only: a standing changes on a stated condition, and 30 points is a rule of thumb with no derivation shown |
+
+**In-estate precedent, RULED (not a graded source; the ledger is the record).** Addendum 728,
+CL-270, Hussain "yes" (2026-10-15): *"CL-270 — the tier can never re-open once stood down. ... Ruled:
+P2. A stand-down caused by plants lifts by itself after a clean 28-day plant window, with no owner
+act."* `adaptive_apex/alerts/ask.py` carries it: *"As built, the stand-down was absorbing"*. The ask
+tier's stand-down and the ladder's quarantine have the same shape: an automatic demotion earned by the
+detector's own record, with an exit that could never arise. The estate has already ruled once that an
+absorbing stand-down is a defect, and that the exit is a full clean window evaluated at each sweep.
+The 28 was ruled for that tier's window; it is not ruled for this one.
+
+**What it supports.** (1) A quarantine that cannot end is the failure the practice literature names
+("forgotten ... eroding"), and the estate ruled the same about the ask tier. (2) Exit by a repair is
+the practice in CI, where a person fixes the test; nothing here re-admits on a touch. (3) Exit by a
+timer or a clean condition is the practice where the detector is not removed from view. (4) A clean
+streak is weak evidence of repair (Gruber). **What it does not:** no source derives a streak length or
+a timer for re-admitting a detector. Any k is chosen a priori or reused from a ruled window.
+
+### 2.2 Decision (b): how often may the promotion criterion be looked at?
+
+| Grade | Source (read in full) | Verbatim | Scope, and whether it transfers |
+|---|---|---|---|
+| A (arXiv 1512.04922; later Operations Research) | Johari, Pekelis, Walsh, "Always Valid Inference" | "Type I error can easily increase fivefold." (the sentence opens "Even with 10,000 samples") | Continuously monitored A/B tests. Checking a fixed-sample criterion at every look and acting the first time it passes inflates false passes. The mechanism transfers to a 60-run gate looked at nightly; the fivefold figure, at n = 10,000, does not |
+| A (Annals of Statistics 2021; arXiv 1810.08240) | Howard, Ramdas, McAuliffe, Sekhon, "Time-uniform, nonparametric, nonasymptotic confidence sequences" | "such monitoring inflates Type I error substantially" | The same mechanism; the remedy is a bound valid at every look, at the price of a wider bound (later promotion). A Bernoulli false-alarm rate is in scope |
+| A (Statistical Science 2023; arXiv 2210.01948) | Ramdas, Grünwald, Vovk, Shafer, "Game-theoretic statistics and safe anytime-valid inference" | "sampling until a significant result is obtained is an important source of irreproducibility"; "This safety may come with a price, of course; there may (or may not) be tradeoffs between safety and power" | Survey. Supports either a pre-set look schedule or an anytime-valid statistic; no figure |
+| B (Microsoft experimentation-platform staff; Microsoft sells the products the platform serves; self-published preprint), THE OTHER WAY | Deng, Lu, Chen, "Continuous Monitoring of A/B Tests without Pain: Optional Stopping in Bayesian Testing" (arXiv 1602.05549) | "formally prove the validity of Bayesian testing with continuous monitoring when proper stopping rules are used"; "the stopping rule is properly defined to be based on only the present and past events" | Looking every night is valid IF the criterion is Bayesian with a genuine prior. Our H12 gate is a frequentist count rule, so it is not that case. It argues the cadence is not the defect; the statistic is |
+| C (Google, practitioner guidance with no measurement) | *SRE Workbook*, "Canarying Releases" (sre.google/workbook/canarying-releases) | "Terminating a canary deployment after receiving just a handful of queries doesn't provide a useful signal" | A minimum sample before a verdict; says nothing on repeated looks |
+| C (a product's own specification; CNCF open source, nothing sold) | Argo Rollouts, "Analysis" docs | "The failed analysis causes the Rollout to abort, setting the canary weight back to zero" | Canary: a failure demotes at once, success is gated. The shape of immediate demotion and delayed promotion. No calibration |
+| C (product specification) | Kubernetes, "Horizontal Pod Autoscaling" | "The stabilization window is used to restrict the flapping of replica count when the metrics used for scaling keep fluctuating."; "For scaling up there is no stabilization window." | Hysteresis against flapping: the action that ADDS safety is immediate, the one that removes it waits. Our asymmetry has the same direction (demotion immediate, promotion delayed), by analogy |
+
+**NOT USED (not read in full, or not readable):** Armitage, McPherson & Rowe 1969; Pocock 1977; the
+PMC group-sequential review (blocked); Hanley & Lippman-Hand 1983 (paywalled); the BMJ 1995 rule of
+three (HTTP 403); Google Testing Blog 2016 on flaky tests (post body not returned); Lam et al. ICSE
+2020; Parry et al. TOSEM 2022 (PDF did not parse); Luo et al. FSE 2014 (not fetched); ISA-18.2 and
+EEMUA 191 (no public text). Rockwell's default shelve time was seen only in a search snippet: NOT USED.
+
+**What it supports.** (1) Looking at a fixed-sample criterion every night and acting on the first pass
+inflates false promotions; the A sources agree on the mechanism and give no figure for n = 60. (2) Two
+valid remedies: a PRE-SET look schedule, or a statistic valid at every look (which (S6) is, and which
+re-opens H12's working, Break S6-1). (3) The other way: nightly looks are fine with a Bayesian rule,
+which ours is not. (4) Practice (C) demotes at once and promotes after a delay, as the docstring says.
+**What it does not:** no look schedule for a Bernoulli false-alarm count, and no inflation figure at
+60 runs. Our own arithmetic (A14 STEP 2.4, re-derived by the leg): zero false alarms in 60 runs bounds
+the rate at 1 - 0.05^(1/60) = 0.049; a detector at 1/100 shows a clean first 60 with chance
+0.99^60 = 0.547 at a SINGLE look, independent nights assumed.
+
+### 2.3 What step 2 hands to step 3
+
+1. Decision (a): an absorbing quarantine is a defect (practice and the estate's CL-270 ruling). Exit
+   on a touch has no support; exit on a clean window has the estate's own ruled precedent and weak
+   evidential value (Gruber). Because our quarantine hides nothing, the cost of a slower exit is low.
+2. Decision (b): look at the promotion criterion on a pre-set schedule, not every night, unless the
+   statistic is made anytime-valid, which is a change to H12 and not a choice of boundary. The estate
+   has one pre-set schedule already: `phase_calendar`'s phase.
+3. Demotion stays immediate (H10's quarantine, and RED_TRIGGER -> AMBER_ONLY on the first night a
+   suite is no longer eligible): the docstring, Argo and the autoscaler agree on the direction.
