@@ -2785,6 +2785,9 @@ FAULT_CLASS: Dict[str, str] = {
     # execution_record.read_rows: docstring says [] when absent, code returns
     # [] for any non-file
     "CL-1036": "K05",
+    # a plant reads a live register state that rightly went away (no live
+    # one-digit row)
+    "CL-1037": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
