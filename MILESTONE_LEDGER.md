@@ -117322,4 +117322,4 @@ RULINGS: none.
 
 FILES. `tests/test_cost_coverage.py`, `tests/test_fx_per_pair_cost.py`, `research/R-CL1020-fx-in-focus-pins.md` (64ba3626); `adaptive_apex/governance/fold_notes/F128-UNPRICED-T2-REGISTRATIONS.json` (the fold note, CL-1020 DONE); vault `05-build/open-items.md` (CL-1020 Status cell); `MILESTONE_LEDGER.md` (this addendum).
 
-LEFTOVERS: `LIMIT — the G20 comment in scripts/loop_background.py cost_blocks_for still says no fx instrument has ever appeared in the targeting table; stale since the fabric's fx patch, a comment only, left for that function's next claimant`
+LEFTOVERS: ~~`LIMIT — the G20 comment in scripts/loop_background.py cost_blocks_for still says no fx instrument has ever appeared in the targeting table;~~ `LIMIT — the G20 comment in loop_background cost_blocks_for is stale (struck 2026-12-02, A4: a semicolon split this item and the close read it untagged)`; ~~stale since the fabric's fx patch, a comment only, left for that function's next claimant`~~ `LIMIT — a comment only, left for that function's next claimant`
