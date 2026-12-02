@@ -1338,6 +1338,11 @@ def check_addendum(block: Optional[Tuple[int, str, str]], *, is_commit_f, is_anc
     if block is None:
         return False, "no addendum at HEAD names the cluster on or after the hand-out"
     n, _d, text = block
+    # F231 / CL-1033: struck text is retracted. The stager admits a correction only as a strike that keeps its
+    # words, so a reader that counted struck tokens could never be cured of a wrong one (a live-lane snapshot id
+    # in addendum 1506). Read with the citation gate's own reading of a strike (`citation_check.live_text`).
+    from adaptive_apex.governance.citation_check import live_text
+    text = live_text(text)
     # CL-167 requires an addendum citing a dedup or evidence store to carry
     # `evidence@<commit>` - a commit on the evidence/live-stores branch, never
     # an ancestor of HEAD by design. Read by its own form, it is not a cited
