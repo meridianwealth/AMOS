@@ -116853,3 +116853,15 @@ LEFTOVERS: R-CL588-1 (D') is PROVISIONAL until Hussain confirms or reverts it, t
 RULINGS: none asked by this act; R-CL588-1 (D') stays PROVISIONAL with Hussain through amos-assistant; R-CL467-1 applied as ruled in 1011.
 
 FILES. adaptive_apex/governance/accepted_reds.py, tests/test_cl474_accepted_reds.py (66046776); vault 05-build/open-items.md (e4409f6d); adaptive_apex/governance/id_registry.py, tests/test_one_register.py, config/promotion_carried.json (4ed8585c); tests/test_cl699_hermetic_aux.py (b941de93, bc769242); MILESTONE_LEDGER.md (this addendum, and the strike under 1520).
+
+## Addendum 1535 — Nine clusters POOLED by Hussain, "pool them ys": F257, F71, F85, F72, F95, F218, F203, F53, F177 are held from the dispatcher until each is unpooled by a ruling of his (session amos-assistant; 2026-12-02)
+
+**What was presented.** Nine clusters had nothing a builder could do: each had been researched or built provisionally, and every open row waited only on Hussain (a ruling, a kept-kind build, or his own act). Released to the pool, each was re-handed by the dispatcher at the next close submit (logged as CL-1035; F257 alone bounced five times today). The stop is `tools/assignments.py pool`, which needs his word. The nine, with what each waits on: F257-CLOSE-QUEUE-BACKLOG (K1 F118 and K2 F74 to move the close rate); F71-PERMISSION-OWNERS-DISAGREE (CL-221 deferred by R-CL221-1; CL-789 his external act); F85-US-REALTIME-ENTITLEMENT (R-CL286-3, his IBKR account check; R-CL797-1); F72-FILL-CAPTURE-UNSCHEDULED (R-CL1017-1; the CL-992 kept-kind override); F95-PAPER-FX-NOTIONAL-FREE (R-CL801-1, a money kind); F218-GICS-MAP-VINTAGE (R-CL875-1 q1/q2, a compliance kind); F203-ARCH-RATIFICATIONS-UNRULED (R-CL790-1, R-CL794-1, R-CL795-1, R-CL790-2); F53-MILESTONE-UNSCORED (R-CL825-2, a check re-registration); F177-PAPER-TEST-LOG-RESIDUE (R-CL702-1).
+
+**What is ruled.** Hussain, in amos-assistant's session, verbatim: *"pool them ys"*. All nine are pooled. None of their rulings is decided here, and no work is dropped: each is unpooled when he rules on what it waits for.
+
+RULINGS: F257, F71, F85, F72, F95, F218, F203, F53 and F177 POOLED by Hussain, *"pool them ys"*.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only); the assignment board (nine pool events).
+
+LEFTOVERS: none
