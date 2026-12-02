@@ -1,0 +1,126 @@
+# R-F130: F59's gate registered on a retired labeller (CL-516). Research to station 3
+
+Session A4, worktree wt-A4, 2026-12-02. The hand is F130-F59-GATE-REGISTRATION (CL-516), dispatched from batch B-2026-12-02 as **RESEARCH ONLY to station 3 (ruling-blocked)**. The claim was refused as forecast: *"F130-F59-GATE-REGISTRATION is ruling-blocked by CL-516 — a blocked cluster holds no claim; research it to station 3"*. Nothing is built, the gate is not edited, and nothing is asked here. This note informs the ruling CL-516 carries. It does not recommend an act.
+
+Head measured: 01c8b294 (wt-A4 after `tools/worktree.py sync`).
+
+**Four-step: step 1 of 4**
+
+Section 7 is step 1 of the four steps for ruling CL-516: each option broken alone, measured on the stores. Steps 2 to 4 are owed (section 8).
+
+## 0. The row, in its own words
+
+CL-516 (vault `05-build/open-items.md`): *"F59's regime-proposal gate was registered on the unbounded labeller (FILTERED-1) and never re-registered when F60 bounded it (FILTERED-2, 1,008 bars): its size band floor, its power record (65 / 99 / 100%) and its committed GREEN record describe a labeller the live code no longer runs, so on live code it reads RED on four checks and its proof no longer matches the code it gates."* Needs-a-ruling: *"YES — re-registering a gate's worlds, floors and record is a change to a check (R3, the section 46.3 repair route), its own evidence and its own ruling, never taken in the same act as a build; R-CL203-1 (addendum 1046) deferred it to this row"*.
+
+The ruling that put the gate on the accepted list is R-CL203-1 (addendum 1046, Hussain *"yes"*), extended by R-CL203-2 (addendum 1058) to a fourth check. `adaptive_apex/governance/accepted_reds.py` carries the entry: `"scripts/mc_f59_regime_proposals.py": AcceptedRed("R-CL203-2", 1058, "2026-11-03", frozenset({"twin", "plant uncorrected", "discrimination", "plant hindsight"}), "f59_print")`, with the comment *"every check leaves the list only by CL-516's build"*.
+
+## 1. Station 1: the row re-verified (R4 steps 1-6, run today)
+
+**Measurement.** `scripts/measure_f130_gate_labeller.py` (new, read-only). It calls the gate's own `run()`, never `main()`, because `main()` rewrites the tracked record. It runs once on the live labeller and once with `regime_proposals.filtered_labels` bound to `depth=None` (FILTERED-1). Every check reaches the labeller through that one name. Seeds 7 and 11, 200 worlds per rate cell, at 01c8b294.
+
+| Check | FILTERED-2 (live) | FILTERED-1 (retired) | Row's figure (prod-8a, 1b5c2d2a, 2026-11-03) |
+|---|---|---|---|
+| green twin, corrected rate | 0.0% / 0.0% (0/2 quiet); mean share 0.3038 / 0.3061 | 3.5% / 4.5% (2/2 quiet) | 0/2, 0.0% |
+| plant `uncorrected`, raw / corrected | 42.5% / 0.0%; 47.0% / 0.0% (0/2 RED) | 63.5% / 3.5%; 68.5% / 4.5% (2/2) | 0/2, raw 42.5%, corrected 0.0% |
+| plant `hindsight` | **0/2**: seed 7 NO_OCCASION, seed 11 **STALE_EVIDENCE** | 1/2 (seed 11 DECLINE) | 1/2 live; F1 "RED on both seeds" |
+| discrimination: size; power at -0.0001 / -0.0002 / -0.0004 | 0.0%; 10.5 / 76.5 / 100% and 11 / 74 / 100% | 3.5%; 65 / 99 / 100% and 58.5 / 98.5 / 100% | 0.0%; 10 / 76 / 100% |
+| plant `bound-removed` | 2/2 | **0/2** (both UNTESTABLE) | not quoted |
+| degenerate-horizon, silence, untestable | 2/2 each | 2/2 each | not quoted |
+
+**Outcome: LIVE, and RESTATED in two clauses.**
+- LIVE. The four accepted checks are still RED on live code. Twin, uncorrected and discrimination match the row to the tenth of a point.
+- RESTATED (a). On the live labeller the hindsight plant is now **0/2**, not 1/2. Seed 11 reads STALE_EVIDENCE. That status did not exist when the row was measured: F87 / CL-295 (7c543daa, rule E) added it, and an occasion must now also hold on the labeller's own last 1,008 bars.
+- RESTATED (b). **The gate is no longer GREEN on FILTERED-1 either.** `bound-removed` reads 0/2 there and `hindsight` 1/2, because rule E checks the last 1,008 bars and on FILTERED-1's drifted plant world they read UNTESTABLE. The gate has drifted from the code twice: at F60 (labeller) and at F87 (occasion). No combination of code that ever ran reproduces its record.
+- The committed record `artifacts/mc_f59_regime_proposals.json` still reads `GREEN size 3.5% inside (0.01, 0.1); power 65% / 99% / 100%`. That is a FILTERED-1 reading from before F87.
+
+**Plant precondition, measured (one world per seed, six seeds 7..23, live labeller).** The hindsight plant needs a RAISE to score. By drift per bar: -0.00005 and -0.0001: NO_OCCASION 5, STALE 1. -0.00015 (the plant's world): NO_OCCASION 2, STALE 4. -0.0002: RAISE 3, STALE 3. **-0.0003: RAISE 6 of 6.** -0.0004: RAISE 3, DECLINE 3. -0.0006: DECLINE 6. So the plant is RED today because its **world no longer meets its own precondition**, not because the seam scores on fitted bars. This is the same lesson `check_untestable` records: *"the gate went RED over a defect in the plant rather than in the design"*.
+
+**What it does on the live store (R4 step 5, read-only, `data/loop_state/bg_regime_proposals.jsonl` in the live tree, 34 rows).**
+- 4 raised rows, all on 2026-10-09: ATOM, BTC, XLM and XRP.
+- 15 sweeps since then: 2026-10-09 and daily from 2026-11-19 to 2026-12-02. **None has raised a proposal since 2026-10-09.**
+- 2026-12-02 sweep: STALE_EVIDENCE 5 (ADA, AVAX, BTC, ETH, LINK), NO_OCCASION 4 (ATOM, DOT, XLM, XRP; adjusted LR 0.77-2.77 against 3.8415), DECLINE 1 (SOL, the median-floor contradiction).
+- `scripts/score_milestone.py --on 2026-12-02`, S1-7 regime class: *"BELOW_FLOOR — 4 raised, 0 resolved; 0 occasion(s) counted ... 0 of 5 occasions"*.
+
+The under-fire CL-516 says the gate cannot see is therefore **visible in the live record**. It is not attributable to the occasion statistic alone: 5 of 10 instruments are held by rule E, which is a different mechanism. See §2, observation O-1.
+
+## 2. Station 2: cluster by mechanism
+
+**Owner.** `scripts/mc_f59_regime_proposals.py`. The gap is the gate's registration against a labeller version and an occasion version. CL-516 stays alone in F130, and the intake's three declined proposals (F60, F65, F87) stand.
+
+**Attachments.**
+- **F65's gate depends on F59's.** `scripts/mc_f65_occasion_size.py` `closes("MARKOV", ...)` imports `mc_f59_regime_proposals.world`, and it restates `SIZE_BAND = (0.01, 0.10)  # F59's ruled band`. Any re-registration that changes F59's world or band moves F65's MARKOV limit cell. Both are checks, so the §46.3 route covers both in one ruling or names the second.
+- `tests/test_f59_regime_proposals.py` pins the gate's shape: `len(decl["red"]) == 6`, fixed seeds `[7, 11]`, `WORLDS_PER_CELL >= 200`, `SIZE_BAND[0] < alpha < SIZE_BAND[1]`, and at least three negative `POWER_DRIFTS`. A re-registration that keeps that shape leaves these tests standing.
+- F87 / CL-295 (rule E) is the second change the gate was never re-registered against. It is folded and correct, so no new row is needed. It belongs in this row's Evidence as RESTATED (a) and (b).
+
+**Observation O-1. Not logged; routed to amos-assistant as a candidate.** D7 §4's regime class, read by Rule A (*"at least 5 occasions per class"*, `milestone_score.RULE_A_MIN_OCCASIONS = 5`, ruled in ledger note 03c8f3b0), needs proposals raised. The live generator, by its own design (FILTERED-2 plus rule E: *"the whole history deviates ... but the last 1008 labelled bars, the labeller's own depth, do not"*), raises none on a well-calibrated bounded labeller. If the bounded labeller is doing its job, the class may stay BELOW_FLOOR indefinitely. That could be clause (a), a contradiction between two owners, or it could be the truth that nothing needs proposing. The routing did not settle which, so it is not a defect claim yet. CL-733 (the frozen price file) and CL-825 (AWAITING_HORIZON) are adjacent rows and neither is this.
+
+## 3. Station 3: rank
+
+- **Constraint or money path:** no. The regime proposal is a shadow alarm. It proposes and never acts (addendum 1046's LEFTOVERS: *"the alarm proposes and never acts"*). Re-registering the gate changes a check, not the generator, so it frees no S1-7 occasion.
+- **Frees:** the gate's accepted-reds entry (CL-444's STALE naming) and an honest committed record.
+- **Detection.** A real under-fire regression inside the four accepted check names is invisible: the entry matches by check name, and those checks are RED structurally. Nothing in the nightly runs this gate (no `mc_f59` in `scripts/nightly*.py`, `run_full_assurance.py` or `governance/promotion.py`). F65's gate pins only the over-size side. By the a-priori rule (*"2 = ... undetectable by the health estate"*) this reads **tier 2**, not 3.
+- **Recommendation for the fold map, not made here:** re-tier F130 from 3 to 2. That is engineering, as prior re-tiers in `tools/fold_clusters.py` record.
+
+## 4. Route (R4), Differential, Gap, Classification, Pre-mortem
+
+**Route.** Claim: *"on live code it reads RED on four checks and its proof no longer matches the code it gates"* (open-items.md:1112). Step 1, the cached record: `artifacts/mc_f59_regime_proposals.json` GREEN, which is FILTERED-1 and pre-F87. Step 2, the gate's docstring: *"MEASURED 2026-10-09: size 7.0%, power 63% / 99% / 100%"*. Step 3, provenance and scope: `regime_estimator.LABELLER_VERSION = "FILTERED-2"`, and FILTERED-1 is *"kept ... for reproduction only"*. Step 5, the store, as §1. **Answered at step 5. The claim SURVIVES, restated.**
+
+**Differential.**
+- (i) Registration drift: the gate's worlds and thresholds are stale against FILTERED-2 and rule E.
+- (ii) Design regression: the live occasion is wrongly sized and the gate is right to be RED.
+- (iii) Plant-precondition drift: some plants no longer construct their fault.
+
+What separates them:
+- F65's pre-registered run reads A0 at 1.5 / 5.0 / 4.0% on the data-like classes, inside alpha (R-F65 §3.2-3.3). That argues against (ii) on worlds like the estate's.
+- On the gate's MARKOV world the true inflation is over-stated (R-F65 §3.1: *"MARKOV true 8.7 vs Markov 19.8"*), so 0.0% there is conservatism, which is consistent with (i).
+- The hindsight drift sweep is consistent with (iii) for that plant.
+- Verdict: (i) and (iii) both hold. (ii) is not supported on data-like worlds, and on the MARKOV world it is limited to under-size.
+
+**Gap (R3).** Missing: a standing check of the regime-proposal occasion's **under-fire** side on the labeller and occasion versions the live code runs, and a gate record that names which versions it was measured on. What happens today without it: the gate is accepted RED by check name. A real under-fire regression inside those names, or a further code change (as F87 was), passes unseen. The only size gate, F65's, bounds the over-size side.
+
+**Classification.** A §46.3 change to a check: its worlds, floors and record. **STOP, park for the sitting.** That is drill step 6 and the row's own YES. It is not money, a venue order, the universe or Sharia.
+
+**Pre-mortem.** Assume the re-registration failed in a month. Likely reasons:
+- (a) It re-measured on the same MARKOV world, set the floor to 0.0, and the gate then could not see a dead statistic.
+- (b) It re-registered on FILTERED-2 but not on the occasion version, so the next occasion change (another rule E) re-staled it silently.
+- (c) It moved F59's world and broke F65's MARKOV cell unseen.
+- (d) It chose new plant worlds by trying drifts until RED: a forking path (uncounted trials).
+
+## 5. Research, graded (shapes only; see the limits)
+
+| Grade | Source | Depth | What it says | Use |
+|---|---|---|---|---|
+| B | Karimalis, Alexander & Cerezetti, "Testing the test", Bank Underground (Bank of England staff blog), 2016-01-15. Self-published, not peer-reviewed; sells nothing | full text | *"the test will struggle to reject a risk model producing zero breaches even if the test has been designed to do so"*; Kupiec is *"less likely to fail a VaR model which over-estimates volatility"* | An undersized coverage test is a known property, not a recorded defect. It shapes the floor question: a floor exists to catch a DEAD statistic, not to demand nominal size |
+| C | Rainsberger, "How Not To Write Golden Master Tests", 2016. Sells testing training | full text | separating generation from the run means *"there's no risk of accidentally generating a new, possibly wrong, golden master"* | supports §46.3's rule: re-baseline in a separate act from any build |
+| C, the other way | Sampson, "Turnt", Cornell blog, 2022. Open source, sells nothing | full text | *"Manual change review is a small price to pay for the better test coverage that stems from convenience."* | re-approval with review is routine. Argues against treating every re-baseline as heavy governance |
+| NOT USED | SR 26-2 (supersedes SR 11-7, 2026-04-17); Escanciano & Olmo 2010 (JBES); Kaszyński et al. 2020; Olmo & Pouliot WP; ExactVaRTest README; Lis 2026 (arXiv) | abstract or second-hand only | finite-sample Kupiec size departs from nominal; the estimation scheme changes the null | read at abstract depth or through search summaries, so NOT USED per the full-text rule. A future step 2 owes a full-text read of SR 26-2's attachment and Escanciano & Olmo |
+
+**No source states a minimum firing rate (a lower size bound) as a recognised requirement, and none rejects one.** The gate's 0.01 floor is a priori (its docstring: pooled ±4 SE *"widened to the round figures"*), and its stated purpose is to catch a genuine size failure. Whether a slow drift a 1,008-bar window absorbs should still count as power is grade **E**: worth pre-registering.
+
+## 6. Reconciliation (code, vault and ledger, research)
+
+- **Code runs** FILTERED-2 plus rule E. **The vault and ledger ruled** that the gate stays RED by name until this row re-registers it (1046, 1058). **The gate's record describes** FILTERED-1 before rule E. The disagreement is a stale document (the record) plus an **unbuilt intent** (1046 (iv): *"re-registering F59's gate on the bounded labeller is logged as its own row"*).
+- The power alternative is labeller-dependent. A bounded window adapts to slow drift, so realised coverage stays near the declared share (twin mean share 0.304-0.306). The power leg's alternative (slow drift is a fault) is a FILTERED-1 assumption. On FILTERED-2 slow drift is partly absorbed by design. The research does not settle whether that is a lost alarm or a removed need, so it is grade E.
+
+## 7. Step 1: each option for ruling CL-516 broken alone (informs only)
+
+| Option | What it does | Breaks found on the stores or the measurement |
+|---|---|---|
+| O0 status quo | keep the accepted RED | the under-fire side has no check (§3); the record stays FILTERED-1 GREEN; a third code change would re-stale it unseen (this happened at F87) |
+| O1 pin the gate to FILTERED-1 | run the gate on the retired labeller | **measured RED there too** (bound-removed 0/2, hindsight 1/2, §1); gates code no caller runs, which is R3's "the check, not the gap" |
+| O2 re-measure on the same MARKOV world | refit band, raw threshold and power record on FILTERED-2 | twin size 0.0% on both seeds, so the floor must drop to 0 and could no longer see a dead statistic (pre-mortem a); uncorrected raw 42.5-47% < its 0.50 bar; the MARKOV world is the one class the estate's series do NOT resemble (R-F65 §3.3: every series above MARKOV's p90 memory) |
+| O3 re-register size and power on F65's data-like worlds | AR0.97, AR0.985, FD0.35, where A0 reads 1.5 / 5.0 / 4.0% | duplicates F65's J1 (pre-adoption: *"an existing module it duplicates"*); AR0.97's 1.5% is 3 of 200, about 0.6 SE above a 0.01 floor, so it would flap (*"small N per cell"*) |
+| O4 split | F59 keeps its design plants (bound, horizon, silence, untestable, hindsight on a world that meets its precondition) and records `LABELLER_VERSION` plus the occasion version, refusing when they differ; size/power under-fire becomes a pooled floor on F65's data-like cells | two checks change under one ruling (F59 and F65), which must name both; the hindsight world must be chosen by a pre-registered rule, not by sweeping until RED (pre-mortem d); this note's drift sweep is development, not a decision |
+
+**Agreement:** the code, the ledger and the measurement agree that the gate's record describes neither labeller the estate has run since F87. They agree that the four accepted checks are RED on live code. They DISAGREE on what the power leg's slow drift means on a bounded labeller: the ledger records it as lost power, and the measurement shows a window that absorbs it by design. The research does not settle which (grade E).
+
+## 8. Leftovers, for the assistant
+
+- **Ruling CL-516 is still open.** Its four steps (break each option, research at each break, refine with a recommendation, pre-registered simulation) are owed before any provisional build, by FIX_DRILL step 6's park.
+- **Owed by the four steps:**
+  - a full-text read of SR 26-2's attachment and Escanciano & Olmo (2010);
+  - a measured alternative the bounded labeller cannot absorb (a step change inside the last 1,008 bars) to replace slow-drift power;
+  - O4's world-choice rule, pre-registered.
+- **Station 3:** recommend re-tiering F130 from 3 to 2 (undetectable).
+- **O-1:** a candidate for routing (§2). Not logged; it needs a ruling-owner read of whether a correctly quiet regime class may hold S1-7 BELOW_FLOOR.
+- **The row's Evidence cell** is owed the dated RESTATED note (§1 (a), (b)) at the fold. The vault is not written in this research act.
