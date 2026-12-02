@@ -3874,7 +3874,8 @@ def main(argv=None) -> int:
         if not B:
             print("  (no cluster is ready)")
         print()
-        print("RULING-BLOCKED — research to station 3 only, no build claim:")
+        print("RULING-HELD — four steps, then a PROVISIONAL build (fold_claim --provisional); "
+              "a kept kind waits at the ask (CL-1025, ledger 0766b79b):")
         for k in sorted(rblocked):
             print(f"  {k:32s} held by {', '.join(rblocked[k])}{owner_label(k)}")
         if not rblocked:
@@ -4166,8 +4167,8 @@ def main(argv=None) -> int:
             print(f"    {c.key:32s} tier {c.tier}  "
                   f"{rows_label(c, live_now)}{flag}  stations {stations}")
             if hits:
-                print(f"        ruling-blocked by {', '.join(hits)} — stops "
-                      "after station 3")
+                print(f"        ruling-held by {', '.join(hits)} — four steps, "
+                      "then a PROVISIONAL build (CL-1025)")
         print()
         for n, w in enumerate(B, 1):
             rows = sum(len(open_in(c, live_now)) for c in w)
@@ -4190,8 +4191,8 @@ def main(argv=None) -> int:
         if not B:
             print("BUILD LAYER — empty: no cluster is ready.\n")
         print(f"{len(B)} build wave(s) over {sum(len(w) for w in B)} ready "
-              f"cluster(s); {len(blocked)} ruling-blocked cluster(s) research "
-              "to station 3.")
+              f"cluster(s); {len(blocked)} ruling-held cluster(s): four steps, "
+              "then a PROVISIONAL build (CL-1025).")
         print(f"\nDEFERRED to an occasion by his ruling — {len(deferred)} cluster(s), neither researched nor "
               "built until he takes it up again (tools/rulings_tickets.py lists each occasion):")
         for k in sorted(deferred):

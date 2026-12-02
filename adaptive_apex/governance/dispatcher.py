@@ -76,7 +76,16 @@ DISPATCH_TAG = "dispatched from batch"
 #: Who may write a batch (R-CL658-1, PROVISIONAL). Hussain's own terminal (no
 #: Claude Code session in the process chain) is allowed, as `actor_refusal` is.
 BATCH_WRITER = "amos-assistant"
-RESEARCH_ONLY = "RESEARCH ONLY to station 3 (ruling-blocked)"
+#: F160 / CL-1025 (2026-12-02): the words a RULING hold is written with. They said "RESEARCH ONLY to station 3
+#: (ruling-blocked)" until this build, which Hussain had ruled the opposite of: a ruling-held cluster is built on
+#: PROVISIONAL rulings by the four steps (ledger note 0766b79b), "a ruling never parks a build" (addendum 1483);
+#: only a kept kind (`provisional_build.kept_kinds`) waits at the ask. The name is kept for its readers; no ';'
+#: (the hand and start lines split on it).
+RESEARCH_ONLY = ("RULING-HELD: research it by the four steps, then BUILD the recommendation PROVISIONAL "
+                 "(fold_claim --provisional NOTE, READY on ask_readiness), only a kept kind waits at the ask")
+#: CL-1025: the words every ruling hold was written with before, verbatim. READ ONLY: never written again; a
+#: hand row carrying them is read, and printed, as `RESEARCH_ONLY` (the board is append-only, never rewritten).
+LEGACY_RULING_HOLD = "RESEARCH ONLY to station 3 (ruling-blocked)"
 #: CL-681: a hold that is NOT a ruling (ALONE's wave to itself; formerly the tier gate) has its own words, so a
 #: session is never sent looking for a ruling already given (R2). Hand rows written before carry RESEARCH_ONLY.
 ORDER_HOLD = "RESEARCH ONLY to station 3 (held by the build order, not by a ruling)"
@@ -449,13 +458,15 @@ def propose_batch(keys: Sequence[str], waves: Sequence[Sequence[str]], *, blocke
         elif key in parked and key not in held:          # CL-1035
             out.excluded.append((key, parked[key]))
         elif kind == REOPENED:
-            extra = f"; research only, blocked by {', '.join(blocked[key])}" if key in blocked else ""
+            extra = (f"; ruling-held by {', '.join(blocked[key])}: four steps, then a PROVISIONAL build (CL-1025)"
+                     if key in blocked else "")
             avail.append(((0, rank.get(key, (len(waves) + 1, pos))), key, REOPENED, words + extra))
         elif key in blocked and key in researched:
             out.excluded.append((key, f"{RESEARCHED} ({', '.join(researched[key])}): waits only on "
                                       f"{', '.join(blocked[key])}"))
         elif key in blocked:
-            avail.append(((2, (0, pos)), key, "RESEARCH", f"research only, blocked by {', '.join(blocked[key])}"))
+            avail.append(((2, (0, pos)), key, "RESEARCH",       # CL-1025: the kind's name kept for its readers
+                          f"ruling-held by {', '.join(blocked[key])}: four steps, then a PROVISIONAL build"))
         elif key in rank:
             avail.append(((1, rank[key]), key, "BUILD", f"ready, wave {rank[key][0]}"))
         else:
@@ -557,7 +568,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     """Pure. The first cluster of `batch` in build-wave order that is on the
     board, not finished, not OPEN to any session (`held`: key -> session) and
     READY. When no batch cluster is ready, the first ruling-blocked one is
-    offered RESEARCH ONLY (stations 1-3, the research's section 3). Never a
+    offered as a ruling hold (`RESEARCH_ONLY`'s words; until CL-1025 they said research only to station 3, which
+    Hussain had ruled the opposite of: the four steps, then a PROVISIONAL build, ledger 0766b79b). Never a
     cluster outside the batch. `waves` is `build_waves` as lists of keys.
 
     The two gates `--waves` prints (CL-669, CL-670; `research/R-CL667-dispatch-on-submit.md` H10, H11), applied
@@ -837,8 +849,9 @@ def hold_reading(row: dict, state: dict, jobs: dict, ruled: Dict[str, dict]) -> 
             return ORDER_HOLD, f"read now: {', '.join(live)} is ALONE and still building"
         return "", (f"the build-order hold written at the hand NO LONGER STANDS: {', '.join(names)} is not "
                     "building now (released, closed or its close submitted), so this hand may be BUILT")
-    if RESEARCH_ONLY in why:
-        m = re.search(re.escape(RESEARCH_ONLY) + r" by ([^;]+)", why)
+    written = next((w for w in (RESEARCH_ONLY, LEGACY_RULING_HOLD) if w in why), None)   # CL-1025: either words
+    if written is not None:
+        m = re.search(re.escape(written) + r" by ([^;]+)", why)
         by = m.group(1) if m else ""
         if TIER_GATE_WORDS in "by " + by:
             return "", ("the tier-gate hold written at the hand NO LONGER STANDS: the tier order is a priority, "
@@ -921,7 +934,10 @@ def start_lines(events: Iterable[dict], session: Optional[str],
         word = f' (Hussain, {b.on}: "{b.quote}")' if b else ""
         rows, tail = list(row.get("rows") or []), ""
         if jobs is None:
-            hold = next((f"; {w}; {CARRY_WORDS}" for w in (ORDER_HOLD, RESEARCH_ONLY) if w in why), "")
+            hold = next((f"; {said}; {CARRY_WORDS}" for w, said in ((ORDER_HOLD, ORDER_HOLD),
+                                                                     (RESEARCH_ONLY, RESEARCH_ONLY),
+                                                                     (LEGACY_RULING_HOLD, RESEARCH_ONLY))
+                         if w in why), "")    # CL-1025: an old row's ruling hold is printed in the ruled words
         else:
             hist = state.get(row["cluster"]) or []
             j, later, same = close_standing(hist[-1], hist, jobs) if hist else (None, [], [])
