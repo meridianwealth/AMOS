@@ -91,3 +91,35 @@ def test_census_finds_a_planted_undeclared_window(tmp_path):
     (tmp_path / "adaptive_apex" / "governance").mkdir(parents=True)
     (tmp_path / "tools" / "hooks" / "new_trial.py").write_text("WINDOW_DAYS = 7\n", encoding="utf-8")
     assert EE.census(str(tmp_path)) == ["tools/hooks/new_trial.py"]
+
+
+def _hook():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("session_start_cl989", ROOT / "tools" / "hooks" / "session_start.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_session_start_raises_due_exit_to_the_coordinator_only(tmp_path, monkeypatch):
+    """Plant: the CL-989 state reaches amos-assistant's session start as one line; twin: any other session,
+    and a RULED ledger, see none."""
+    from adaptive_apex.governance import live_root
+    _store(tmp_path, "data/governance/figure_checks.jsonl", _fc_rows())
+    (tmp_path / "MILESTONE_LEDGER.md").write_text("## Addendum 1\n\nnothing.\n", encoding="utf-8")
+    monkeypatch.setattr(live_root, "live_root", lambda p: str(tmp_path))
+    hook = _hook()
+    got = hook.experiment_exit_lines("amos-assistant", str(tmp_path), "2026-12-02")
+    assert len(got) == 1 and got[0].startswith("EXPERIMENT EXIT DUE EX-FIGURE-CHECK")
+    assert hook.experiment_exit_lines("A15", str(tmp_path), "2026-12-02") == []
+    (tmp_path / "MILESTONE_LEDGER.md").write_text("## Addendum 1\n\nEX-FIGURE-CHECK RULED by Hussain: drop.\n",
+                                                  encoding="utf-8")
+    assert hook.experiment_exit_lines("amos-assistant", str(tmp_path), "2026-12-02") == []
+
+
+def test_a_note_describing_the_rule_does_not_clear(tmp_path):
+    """Trial 2's plant P4, as it happened: addendum 1526 named both ids and RULED in one paragraph."""
+    _store(tmp_path, "data/governance/figure_checks.jsonl", _fc_rows())
+    ledger = ("## Addendum 1\n\n`EXPERIMENTS` declares `EX-FIGURE-CHECK` and `EX-COORD-STOP-REPORT`; a line "
+              "clears when a ledger paragraph names the id AND says RULED.")
+    assert [x.ex_id for x in EE.due("2026-12-02", tmp_path, ledger)] == ["EX-FIGURE-CHECK"]

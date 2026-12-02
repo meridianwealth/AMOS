@@ -15,8 +15,9 @@ WHAT THIS DOES.
     store, its window (from the store's first row, as both rulings say "from the day it is wired"), and a
     summary computed from that store alone.
   * `due(run_on, live, ledger_text)` returns each experiment whose window has ended and whose exit has no
-    disposition. A DISPOSITION is a ledger paragraph naming the experiment's id AND carrying `RULED`; a session's
-    own mention of the id does not clear it (gate plant P2).
+    disposition. A DISPOSITION is the experiment's id immediately followed by `RULED` ("<id> RULED by Hussain:
+    <verdict>"); a session's own mention of the id, or a note describing this rule, does not clear it (gate
+    plants P2 and P4).
   * `lines(...)` renders ONE line per due experiment, with the summary and the question; nothing when none is due
     (Ancker et al. 2017: reminders are ignored with their number and repetition, not their age).
   * `receipt(...)` is `HC.governance.experiment_exit` for the nightly, AMBER while any exit is due.
@@ -32,7 +33,7 @@ settings write. Both rulings reserved the exit for Hussain; auto-exit would re-o
 
 LIMITS, stated:
   * The census sees only the two markers. A trial with neither (a prose-only window) is invisible to it.
-  * A disposition is read by a token (id + RULED in one paragraph). A ruling written without the id does not
+  * A disposition is read by a token (the id followed by RULED). A ruling written without the id does not
     clear the line; the coordinator then names the id in its dated note. Over-raising is the chosen failure side.
   * The line reaches the coordinator only once `tools/hooks/session_start.py` calls `lines` (held by another
     build at this build's time; the addendum carries it as owed). Until then the nightly receipt is the reader.
@@ -53,11 +54,10 @@ QUESTION = "HC.governance.experiment_exit"
 
 # ---- the candidate, moved verbatim from the gate (scripts/mc_cl989_experiment_exit.py) ---------------------
 def disposed(ledger_text: str, ex_id: str) -> bool:
-    """A disposition is a ledger paragraph naming the id AND carrying RULED."""
-    for para in (ledger_text or "").split("\n\n"):
-        if ex_id in para and "RULED" in para:
-            return True
-    return False
+    """A disposition is the id IMMEDIATELY followed by RULED ("<id> RULED by Hussain: <verdict>"). Amended
+    2026-12-02 (trial 2): the first rule, id and RULED anywhere in one paragraph, was cleared by addendum 1526's
+    own description of the rule (found at the live replay; plant P4)."""
+    return re.search(r"(?<![\w-])" + re.escape(ex_id) + r"\s+RULED\b", ledger_text or "") is not None
 
 
 def end_day(start: str, window_days: int) -> str:
@@ -196,7 +196,7 @@ def lines(dues: Sequence[Due]) -> List[str]:
     """ONE line per due exit; none when nothing is due."""
     return [f"EXPERIMENT EXIT DUE {d.ex_id}: its window ran {d.started} to {d.ended}, {d.days_over} day(s) ago, and "
             f"no ruling names it. Measured: {d.summary}. For Hussain: {d.question}. A ruling clears this line "
-            f"when its ledger note names {d.ex_id} and says RULED." for d in dues]
+            f"when its ledger note writes the id followed by RULED, then the verdict." for d in dues]
 
 
 _MARKERS = (re.compile(r"^WINDOW_DAYS\s*=", re.M), re.compile(r"^REPORT\s*,\s*BLOCK\s*=", re.M))

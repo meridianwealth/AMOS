@@ -283,6 +283,22 @@ def hook_drift_line(tree: str):
             f"records; a settings change is Hussain's typed act, and R-LAW-3's managed file is his to install.")
 
 
+#: F263 / CL-989: the one session the experiment exits are raised to (Hussain's asks go through it).
+EXIT_READER = "amos-assistant"
+
+
+def experiment_exit_lines(session, project: str, on: str) -> list:
+    """F263 / CL-989 (PROVISIONAL R-CL989-2): for amos-assistant only, one line per ruled experiment whose window
+    has ended with no ledger ruling naming it (`experiment_exits.due`), and none when nothing is due. Shown once a
+    session start and never per turn, because reminders are ignored with their number and repetition
+    (research/R-CL989-experiment-exit.md, step 2)."""
+    if session != EXIT_READER:
+        return []
+    from adaptive_apex.governance import experiment_exits as EE, live_root
+    ledger = Path(project, "MILESTONE_LEDGER.md").read_text(encoding="utf-8", errors="replace")
+    return EE.lines(EE.due(on, live_root.live_root(project), ledger))
+
+
 def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=None,
             now=None) -> str:
     from adaptive_apex.governance import shell_law as SL
@@ -307,6 +323,11 @@ def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=Non
             parts.append(line)
     except Exception as e:                  # noqa: BLE001
         unread.append(f"the hook drift ({type(e).__name__}: {e})")
+    if now is not None:
+        try:                                # F263 / CL-989: a ruled experiment's exit, due and undecided
+            parts += experiment_exit_lines(session, project, now.date().isoformat())
+        except Exception as e:              # noqa: BLE001
+            unread.append(f"the experiment exits ({type(e).__name__}: {e})")
     if session:
         try:                                # F148 / CL-615: where each open hand's build WAS
             parts += ["", progress_lines(session, cwd)]
