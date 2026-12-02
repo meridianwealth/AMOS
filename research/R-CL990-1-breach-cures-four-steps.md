@@ -502,3 +502,12 @@ under the kickoff's rule (a self-resolved provisional, addendum 718). It goes on
   commit and a red caused by contention cannot be told apart from one run.
 - The verdict store holds no RED for f109 before this one (its digest is e625f960).
 - If a lane RED of f109 appears on the store, it is routed then, with its output.
+
+*Dated addition, 2026-12-02 20:05Z (session A7): f46 re-measured uncontended, as owed above (derived from data).*
+- **The run:** `gate_copy.run` at b7a5bf7e, alone, with ZERO gate-slot waits (19:46Z to 20:02Z). GREEN in
+  **835.9 s**.
+- **984 would narrow it:** ceil(3x) = 2,508, against the 3,218 budget. That is below lane finishes on record,
+  e.g. 2,825.4 s at base 865bfb67 on 12-01. So, by section 3.3's rule, it is reported and NOT applied. The
+  budget stands.
+- **f46 is NOT G-GROWN.** Solo, it now runs at 0.78x its recorded 1,072.5 s. Its contended 4,042.7 s in
+  round A, and its 12-01 TIMEOUTs, are the pool's load (CL-946's lever), not the gate's growth.
