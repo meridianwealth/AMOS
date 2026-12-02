@@ -2752,6 +2752,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the dispatcher's RESEARCH ONLY label vs Hussain's ruling-never-parks
     # direction (0766b79b, add. 1483)
     "CL-1025": "K05",
+    # zero-volume holiday bars at a level far from both neighbours reach the
+    # judged series (NOVO-B.CO 32 bars, 30 at exactly 2x)
+    "CL-1026": "K04",
     # blob landing's merge-forward doubles a row the working copy already
     # holds at another point
     "CL-1027": "K08",
