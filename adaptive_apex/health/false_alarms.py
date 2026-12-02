@@ -48,7 +48,7 @@ from __future__ import annotations
 import datetime as _dt
 import json
 import os
-from typing import Dict, Iterable, List, Optional, Sequence
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 from . import HEALTH_DATA_DIR
 from .authority import STORM_BUDGET_PER_WEEK, AuthorityLadder, SuiteRecord
@@ -251,7 +251,7 @@ def carried_record(checker: str, suite: str, ledger_rows: Iterable,
         d = str(r.get("recorded_on"))[:10]
         if r.get("checker") == checker and d < before:
             fa[d] = fa.get(d, 0) + 1
-    rec = SuiteRecord(suite=suite)
+    rec = SuiteRecord(suite=suite, clean_runs=0)   # R-CL914-1: the count falls out of the replay
     for d in sorted(days | set(fa)):
         k = fa.get(d, 0)
         if d in days:
@@ -298,8 +298,13 @@ def apply_to_ladder(ladder: AuthorityLadder, run_on: str,
                     health_root: str = HEALTH_DATA_DIR) -> Dict[str, int]:
     """The nightly's step 1, with the measured value: one run per drilled
     suite, false_alarm = charged tonight; the storm counter derived.
-    A CARRIED suite is seeded from its own record first (R-CL114-1 E)."""
+    A CARRIED suite is seeded from its own record first (R-CL114-1 E).
+    R-CL914-1 (S7), PROVISIONAL: a suite whose clean-run count is unknown is
+    seeded from the ledgers before tonight's run, and after tonight's runs
+    are charged every drilled suite is stepped once (`step_ladder`), before
+    the authority gate reads the ladder."""
     seed_carried(ladder, run_on, recalls, health_root)
+    seed_clean_runs(ladder, run_on, recalls, health_root)
     charged = charged_tonight(new_rows)
     for suite, recall in recalls.items():
         rec = ladder.suite(suite)
@@ -307,8 +312,56 @@ def apply_to_ladder(ladder: AuthorityLadder, run_on: str,
         rec.record_run(false_alarm=suite in charged, run_on=run_on)
         for _ in range(charged.get(suite, 0) - 1):     # H10 counts alarms
             rec.record_false_alarm(run_on)
+    step_ladder(ladder, run_on, recalls)
     ladder.week_false_alarms = week_count(run_on, health_root)
     return charged
+
+
+def _checker_of_suite(suite: str) -> Optional[str]:
+    for checker, s in SUITE_OF_CHECKER.items():
+        if s == suite:
+            return checker
+    return None
+
+
+def seed_clean_runs(ladder: AuthorityLadder, run_on: str, drilled: Iterable[str],
+                    health_root: str = HEALTH_DATA_DIR) -> List[str]:
+    """R-CL914-1 (S7): derive each drilled suite's clean-run count, where the
+    ladder does not carry one (the night this shipped, or a lost ladder file),
+    from the two ledgers `carried_record` replays (the checker's own run days
+    before `run_on`, its false alarms by checker). Never started at zero: that
+    would discard every clean night already on record (gate I4). Returns the
+    suites seeded."""
+    todo = [s for s in drilled
+            if _checker_of_suite(s) is not None
+            and ladder.suite(s).clean_runs is None]
+    if not todo:
+        return []
+    from .ledger import LEDGER_BASENAME
+    ledger = _rows(os.path.join(health_root, LEDGER_BASENAME))
+    fa_rows = _rows(os.path.join(health_root, FALSE_ALARMS_BASENAME))
+    for suite in todo:
+        rec = carried_record(_checker_of_suite(suite), suite, ledger, fa_rows,
+                             before=run_on[:10])
+        ladder.suites[suite].clean_runs = rec.clean_runs
+    return todo
+
+
+def step_ladder(ladder: AuthorityLadder, run_on: str,
+                drilled: Iterable[str]) -> Dict[str, Tuple[str, str]]:
+    """R-CL914-1 (S7): step every drilled suite once tonight
+    (`SuiteRecord.step_night`). Returns {suite: (rung before, rung after)}
+    for the suites whose rung moved."""
+    moved: Dict[str, Tuple[str, str]] = {}
+    for suite in drilled:
+        rec = ladder.suites.get(suite)
+        if rec is None:
+            continue
+        before = rec.rung
+        after = rec.step_night(run_on[:10])
+        if after != before:
+            moved[suite] = (before, after)
+    return moved
 
 
 def false_alarm_receipt(run_on: str, new_rows: Sequence[dict],

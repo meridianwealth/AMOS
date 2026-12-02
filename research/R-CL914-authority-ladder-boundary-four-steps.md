@@ -766,3 +766,56 @@ a pre-set schedule (research A; gate I1). They DISAGREE on what the exit means: 
 (CL-270) treats a clean window as enough to re-open, and the research (Gruber) and our own gate (I2
 clustered) say a clean window does not tell repair from quiet for a checker whose alarms cluster. The
 build takes the exit as an expiry and says so; it does not claim the window reads repair.
+
+## 7. BUILT PROVISIONAL — (S7), as the results restate it (session A8, 2026-12-02)
+
+**Authority.** No ruling yet: R-CL914-1 and R-CL914-2 go to amos-assistant with this note as their
+break-test. Built PROVISIONAL under Hussain's batch word of 2026-12-02 ("all 14 with the four research
+ones built provisionally"), claim taken with `--provisional` on this note (READY at 44c45e08).
+
+**What was built.**
+
+- `adaptive_apex/health/authority.py`: `QUARANTINE_EXPIRY_RUNS = 28` with `QUARANTINE_EXPIRY_BASIS`
+  (PROVISIONAL, CL-270's window reused, an expiry not evidence of repair); `SuiteRecord.clean_runs`
+  (kept by `record_run` and `record_false_alarm` once known; None never lifts) and
+  `SuiteRecord.stepped_on`; `SuiteRecord.step_night(run_on)`, the nightly's one step: demotion and the
+  quarantine expiry every night, promotion only when `phase_calendar.is_boundary(run_on, stepped_on)`,
+  one move a night, nothing on a second call for the same night. `step_at_boundary` is unchanged.
+- `adaptive_apex/health/false_alarms.py`: `carried_record` now replays the clean-run count too;
+  `seed_clean_runs` derives the count from the two ledgers for a drilled suite that has none (the
+  night this ships, a lost ladder file, a new suite); `step_ladder` steps every drilled suite once;
+  `apply_to_ladder` (the nightly's step 1) seeds, charges tonight's runs as before, then steps. No
+  edit to `scripts/run_health_checker.py`: the authority gate already reads the ladder after
+  `apply_to_ladder`.
+- `NOT_ELIGIBLE_FOR_RED` untouched (R-CL914-2).
+
+**Plants.** `tests/test_cl914_ladder_step.py`, 16 tests, every one FAILED on HEAD 3c84a2f0 before the
+build (the API did not exist) and passes after. RED plants: the quarantine expires at 28; one step a
+night on a boundary; promotion waits for the boundary; a missed first night still finds it; demotion
+is immediate; the count is derived from the ledgers. GREEN twins on the same paths: one run short
+holds; a first-ever step is no boundary; a barred suite is never promoted; an unknown count never
+lifts; a recent false alarm keeps it quarantined. And the pre-registered equivalence: the built
+`step_night` and the gate's (S7) wrapper give the same rung on 60 random 400-night sequences.
+
+**The shipped path, measured** (derived from data: a COPY of the live `authority_ladder.json`,
+`harness_ledger.jsonl` and `false_alarms.jsonl`, 2026-12-02 ~18:40Z; `apply_to_ladder` run for three
+nights with every drill at 1.0 and no new false alarm). Seeded counts after night 1: ALIVE 14,
+ARCHITECTURE 49, CORRECT 3, DOUBLE_LOOP 27, GROUNDED 16, PRODUCTIVE 6, which is the gate's I4 figures
+plus one clean run, so the build and the gate agree on the live record. Nothing moves on 12-03; on
+12-04 `double_loop.reask` leaves QUARANTINED for AMBER_ONLY (28 clean runs), and as a barred suite its
+RED stays AMBER. No suite is promoted. **Limit:** the standing nightly runs from a release (CL-244),
+so this reaches the live ladder only when a release built from a commit carrying it is adopted.
+
+**What the mechanism does that the check does not require (R3).** The row asks for a boundary. The
+build also keeps the count across a lost ladder file (re-derived, never restarted), reads the phase
+boundary against the suite's own last step so a missed night cannot skip a quarter, and refuses a
+second move on a re-run night. None is in the row; each is a break of step 1 again.
+
+**On the raised H12 finding, routed (R4 step 2) before it is called a defect.** `authority.py`'s own
+docstring accepts it by design: *"1/370 cannot be CERTIFIED from a short history. Authority therefore
+requires zero false alarms over >= MIN_RUNS_FOR_RED recorded runs (the observable), while the floor
+governs REVOCATION as history accumulates."* A suite promoted on a clean stretch is demoted the night
+its first false alarm puts the rate over the floor, which `step_night` does every night. So the gate's
+"false promotions" are the documented price of that design, not a defect this note may log. What the
+design does not state is how many freezes a wrongly promoted suite may cause before its first false
+alarm revokes it. That is left as a question for the hand-off, with no fault row.
