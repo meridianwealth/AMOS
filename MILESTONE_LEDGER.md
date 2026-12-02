@@ -115516,7 +115516,7 @@ Step 3 also struck, in place, step 1's claim about R-CL964-1. A8's gate already 
 RULINGS: none yet. R-CL951-1 (o4e, and the day it is switched on) was sent to amos-assistant READY on 2026-12-02. The build is PROVISIONAL under Hussain's standing rule that a ruling never parks a build, and only the switch-on waits.
 
 LEFTOVERS:
-- the switch-on day for F2 o4e — `RULING — R-CL951-1`
+- ~~the switch-on day for F2 o4e — `RULING — R-CL951-1`~~ *(struck 2026-12-02: the tag form, handoff_check reads RULING CL-n)* the switch-on day for F2 o4e, ask R-CL951-1 — `RULING CL-951`
 
 FILES. Build e0ffbe10: `adaptive_apex/governance/prereg_feasibility.py`, `adaptive_apex/governance/ask_readiness.py` (`_feasibility`, `judge`), `tests/test_cl951_prereg_feasibility.py`. Four steps: `research/R-CL951-1-feasibility-obligation.md`, `research/R-CL951-1-feasibility-obligation.refetch.json`, `research/measure_r_cl951_1_options.py`, `scripts/mc_cl951_1_feasibility_scope.py`, `artifacts/cl951_prereg_feasibility/r_cl951_1_step1_2026-12-02.json`, `artifacts/cl951_prereg_feasibility/run1_seeds_951_1951_20261202.json`. `MILESTONE_LEDGER.md` (this addendum).
 
