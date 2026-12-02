@@ -141,7 +141,7 @@ rule's only instrument is a fresh measurement x3, and the store shows that it br
 
 ### 2.3 NOT USED (not read in full text here)
 
-- **Lam et al., ICSE 2020:** abstract only this time. Its two quotes in R-CL932 are not re-confirmed and are not
+- **Lam et al., ICSE 2020:** abstract only this time, NOT USED. Its two quotes in R-CL932 are not re-confirmed and are not
   relied on.
 - Two sources the research leg read only by machine extraction, never confirmed in full text here:
   - **MongoDB's EC2 variability blog**, on isolation;
