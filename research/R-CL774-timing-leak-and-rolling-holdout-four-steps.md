@@ -175,3 +175,54 @@ Nothing step 1 broke is rescued. A1 breaks on direction, and the sources add tha
 **R-CL774-1 (a): Ra-1.** The timing permutation does not become the gate's criterion. It is recorded on the plant pairs weekly, beside the g2 level, and the refuted claim in `selection_overfit.py` is corrected. Basis: on the real judge the reading points the wrong way for a per-cell criterion (31 leaked against 10 honest at 0.05). Paired, it carries the same fact as g2 (66 against 65 of 82). No source read uses a permutation as a leak detector (White 2000, PBO, Kaufman et al., all A; bioLeak, E, argues against).
 
 **R-CL774-1 (d): Rd-1, PROVISIONAL.** Retry after MinTRL at a target of 1.0 annual Sharpe; first read unchanged. The target is the new number Hussain rules. Fallback if declined: Rd-2. Break-test: as in 3.3, and step 4's replay.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl774_retry_window.py` exists)
+
+Written before any gate code or result. What follows is fixed here, and the results section reports against it as it falls.
+
+### 4.1 The mechanism under test (Rd-1)
+
+- `holdout_discipline.decide`'s retry block becomes **MinTRL at `RETRY_TARGET_SHARPE_ANNUAL = 1.0`** (chosen a priori, section 3.2).
+- It is computed per bar as 1.0 / sqrt(bars_per_year), with the MOST RECENT read's own holdout skew and raw kurtosis (`performance.holdout`), by Bailey and López de Prado (2012) eq. 13 against SR* = 0 and z = 1.6448536269514722 (cited).
+- A read whose most recent row carries no holdout moments or no `bars_per_year` is **UNDECIDABLE**. There is no default, by the module's own rule that unknown is not zero.
+- The embargo (643 (2)), the PASS_STANDS rule (643 (1)), the clamp (642) and the counting (643 (3)) are unchanged.
+- D0 is the module at the commit this pre-registration lands on.
+
+### 4.2 Plants (each must be RED under D0 or Rd-1 as stated), and the twin
+
+Each plant is a synthetic cell: PriorRead rows built in the gate, never written to a store.
+
+- **P-ROLL**, a FAILED record whose holdout Sharpe is <= 0. A new read has rolled forward by MinTRL(1.0) + embargo + 1 bars.
+  - D0: FAIL_OF_RECORD_STANDS (its own MinTRL is inf).
+  - Rd-1: RETRY_ALLOWED.
+  - This is the plant that separates the two.
+- **P-SHORT**, the same cell rolled forward by MinTRL(1.0) + embargo - 1 bars. FAIL_OF_RECORD_STANDS under both.
+- **P-PASS**, a PASSED record, rolled forward by any amount. PASS_STANDS under both.
+- **P-NOMOMENTS**, P-ROLL's cell with the holdout moments removed. UNDECIDABLE under Rd-1.
+- **Twin T-HEALTHY**, P-ROLL's cell rolled forward 0 bars, the same-day re-read the loop makes. FAIL_OF_RECORD_STANDS under both, quiet.
+- The plants' skew and kurtosis are drawn from the live stores' holdout moments under a seed: the FIXED seed 774 and a FRESH seed given on the command line, distinct from 774 (a fresh seed equal to the fixed one is refused). Every plant must behave as stated under both seeds.
+
+### 4.3 Replay over the stores
+
+Every cell's judgements in `data/loop_state/bg_passes.jsonl` and `bg_failures.jsonl`, in `read_prior`'s order. Each read k is decided on reads 0..k-1 and read k's own observation count, under D0 and under Rd-1. Reported per decision class under each, then:
+
+- **R1:** the number of recorded verdicts the clamp changes under Rd-1.
+- **R2:** the set of PASSED cells under Rd-1, against D0's.
+- **R3:** the number of RETRY_ALLOWED decisions under Rd-1, with the cells named.
+- **R4:** for each failed cell, the bars still to roll before a retry under Rd-1, as the median and the minimum, per interval.
+
+### 4.4 The decision rule (fixed now)
+
+- **BUILD Rd-1 PROVISIONAL** if every plant behaves as 4.2 states under both seeds, AND R1 = 0, AND R2 is identical.
+- **If R3 > 0**, the build still lands provisional, but those cells are the first line of the ask. Rd-1 then has a live effect now: a failed cell retries on the next sweep. The gate reports R3 as it falls.
+- **If any plant misbehaves, or R1 > 0, or R2 differs: NO BUILD of Rd-1.** Rd-2 (record only) is built instead, and the result is reported as it fell.
+
+### 4.5 (a), Ra-1's own check, fixed now
+
+Ra-1 builds a tally of the paired timing reading. That tally, run over `research/R-CL774-gate/plant_timing_20261108.jsonl` (committed at 29f6bbf3), must reproduce the step-1 figures:
+
+- 66 of 82 differing pairs with the leaked development p lower;
+- a shift of -0.634 sd;
+- 31 against 10 at 0.05.
+
+It is a test in the build, not a gate, and it moves no state: `HC.plants.leak`'s outcome is still decided by the g2 level.
