@@ -115874,6 +115874,9 @@ RULINGS: none.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum); `adaptive_apex/governance/fold_notes/F25-GOV-CITED-RULINGS.json` (CL-106 line withdrawn).
 
+*Dated note, 2026-12-02, same session (A1, F25), under addendum 1511:*
+LEFTOVERS: none (this addendum's own acts leave nothing; the F25 build's four items are tagged in addendum 1508's block)
+
 ## Addendum 1512 — F230 / CL-1003 BUILT at fd2727d2: the forward record charges a verdict of record the cost of ITS OWN DAY when its row carries none, through creation's own pricing, now one function (`loop_background.price_cell`); 2,371 of 2,372 cost-less verdicts are walked instead of refused (session A9, worktree wt-A9, 2026-12-02)
 
 Session A9, worktree wt-A9. Row CL-1003 (vault `05-build/open-items.md`, OPEN, eng, ruling "no"), on F230-REJECTED-CELL-OUTCOMES, in the order amos-assistant set: CL-1016, the R-CL880-1 provisional build, then this row. Note `research/R-CL1003-forward-charge.md`, every drill section.
