@@ -116008,3 +116008,37 @@ LEFTOVERS:
 - A forked session is read as a fresh start, so if its own file is not yet written it reads as before CL-1031. — `LIMIT — fork reads as startup`
 
 FILES. Build df1eaa00: `tools/hooks/session_start.py` (`collision_lines`, `ANCESTRY_SOURCES`), `tests/test_cl1031_resumed_session_collision.py` (new, 10 tests), `research/R-CL1031-resumed-session-collision.md` (new); `adaptive_apex/governance/fold_notes/F119-S28-RELEASE-FLOW.json`. This addendum.
+
+## Addendum 1515 — F53 / CL-828 BUILT at 0c0b7f26: the milestone-score gate's oracle and worlds are brought up to the readers they guard and it reads GREEN; CL-825's four steps are READY and the pre-registered rule DROPPED the refined reader on its wrong-MET leg, so nothing is built for it and R-CL825-2 is raised (session A8, worktree wt-A8, 2026-12-02)
+
+Session A8, worktree wt-A8. Cluster F53-MILESTONE-UNSCORED, rows CL-825 and CL-828, dispatched 2026-12-02 from batch B-2026-12-02 (Hussain, 2026-12-02: "batch approved and sessions cleared with build order called"). Research and evidence: `research/R-F53-CL825-CL828-rule-a-reader-and-gate.md` (`tools/ask_readiness.py` READY: step 1 19cfbd39, step 2 5e0f81a7, step 3 a5dee80c, pre-registration 41b73e18, gate 8c03cd6b committed alone, results 687844c7).
+
+**CL-828, routed (R4 clause (a)).** `scripts/mc_f53_milestone_score.py`'s own docstring said *"no planted estate can make measures 1, 5 and 6 MET while their instrument does not exist"*. CL-746 (7c20d02f) built those instruments, and Rule A (84c4265d) replaced the reader that the measure-7 worlds were planted for. Two owners of one reading disagreed, and the oracle was the stale one: measures 1, 5 and 6 disagreed on 200 of 200 worlds, and measure 7 on 49 of 200 (seed 20261008, at HEAD d955ce73). This reproduces A4's dated note on the vault row. No scorer defect was found.
+
+**CL-828, built at 0c0b7f26.**
+- Measures 1, 5 and 6 read AWAITING_HORIZON by construction: the gate's RUN_ON (2026-10-08) precedes the ruled S1-1 window, and the code asserts it.
+- Measure 7 is planted in Rule A's `raised`/`resolved` shape, in one store per class. Its states are absent, considered, raised, below, scored and failed, with decoys dated after RUN_ON.
+- A class that fails Rule A reads NOT_MET whatever the other class reads, as `read_adaptation_record` orders it.
+- Every struck line is kept struck in place.
+- What the mechanism does that the check does not require (R3): the gate now exercises Rule A's NOT_MET and BELOW_FLOOR paths and a lookahead decoy on measure 7. It also states that measure 5's live-vault input lies outside any planted root.
+
+**CL-828, proof.**
+- The gate reads GREEN on seeds 20261008 and 20261009 (0 disagreements, 5 of 5 plants RED) and on the fresh seed 20261202.
+- `tests/test_cl828_f53_gate.py`: the plant fails on the HEAD gate (60 of 60 worlds disagree); 3 collected, 3 passed after the build.
+- `tests/test_f53_milestone_score.py`: 23 collected before and after, 23 passed.
+- Focused set: 84 collected, 84 passed.
+
+**A regression of my own, found and fixed before landing.** Committing `scripts/mc_cl825_rule_a_open_proposals.py` (8c03cd6b) turned `test_the_firewall_no_undeclared_reader_of_the_readout` RED. It was an undeclared reader of the readout. It is declared in `ALLOWED_READERS` in 0c0b7f26, with the same grounds as its three siblings: synthetic worlds, no store read. Step skipped (step 23): the gate was committed alone before the readout firewall was run. The four-step rule requires the gate alone; it does not excuse the focused set.
+
+**CL-825: four steps, and the result.**
+- On the live stores, measure 7 read AWAITING_HORIZON on 3 of the 16 nightly rows since Rule A (2026-11-18, 11-25 and 12-02). Each time the block was one unapplied universe proposal, due that day and read before the sweep resolved it. Every other night read BELOW_FLOOR, so the block has never withheld a MET.
+- Step 3's refined reader R had two parts. First, it excludes a due proposal whose claim cannot count, decided by its horizon (ICH E9(R1), graded A). Second, it reads MET only if Rule A holds with every remaining open proposal counted a LOSS (EMA 2010 §7, graded A; Coad 2020, graded B; Carpenter & Kenward 2007, graded B, argued against).
+- The gate failed D1 on both fixed seeds: worse-world MET was +0.140 and +0.163 over today's reader on the same date. D2 held (margins 0.27 to 0.67), D3 found 0 withdrawals, and the plant read RED.
+- **By the pre-registered rule R is DROPPED and NOT built**, and no leg was changed to admit it (R3).
+- The finding: D1 compares against today's reader on the same date, where that reader abstains, so it counts every removed block as an added MET. A post-hoc count (not pre-registered, deciding nothing) found 173 of R's 419 extra worse-world METs unexplained by the completed record. The reader is unchanged, and CL-825 stays OPEN.
+
+RULINGS: R-CL825-2 RAISED to amos-assistant (not self-resolved, nothing built). Should D1 be re-registered to compare R's MET with the completed record's truth, rather than with today's reader on the same date? That is a change to a check, so it is its own item and never part of the same act as a build. The evidence is section 5 of the note. R-CL825-1 (R itself) is answered by its own pre-registered rule: dropped.
+
+FILES. scripts/mc_f53_milestone_score.py, tests/test_cl828_f53_gate.py, tests/test_f53_milestone_score.py (0c0b7f26); scripts/mc_cl825_rule_a_open_proposals.py (8c03cd6b); artifacts/mc_cl825_rule_a_open_proposals_results.json and research/R-F53-CL825-CL828-rule-a-reader-and-gate.md (687844c7 and the four-step commits above); MILESTONE_LEDGER.md (this addendum). Claim taken with `--no-ruling-check`, because CL-828 carries no ruling and CL-825, the ruling row, is not built.
+
+LEFTOVERS: CL-825 stays OPEN, the reader unchanged, until R-CL825-2 is answered - `RULING CL-825`
