@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-F70-CL784-CL816-data-gap-rows.md",
+ "rows": [
+  {
+   "key": "bfb1c9f2b27edcbd",
+   "url": "http://corpgov.law.harvard.edu/2019/09/21/trading-and-arbitrage-in-cryptocurrency-markets/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Seen only via tool summary; first quote's tail unconfirmed verbatim",
+   "run": "4c3bac1d-0d40-476d-9ec8-861131541954"
+  },
+  {
+   "key": "f23b2bae273d182c",
+   "url": "https://www.cfbenchmarks.com/blog/suitability-analysis-of-the-cme-cf-brr-as-a-basis-for-regulated-financial-products-may-2023",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Seen only via tool summary; 4.59% excerpt truncated, window unconfirmed",
+   "run": "4c3bac1d-0d40-476d-9ec8-861131541954"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "4c3bac1d-0d40-476d-9ec8-861131541954",
+   "cost_usd": 0.0992269,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}
