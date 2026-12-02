@@ -7,7 +7,7 @@ money row (parking capital or generating venue volume), so a provisional build i
 not admitted (`tools/fold_claim.py`: "Sharia, live-order-or-money and F203 rows
 still wait for him").
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Station 1 — RE-VERIFY (R4 steps 1–6 run today)
 
@@ -336,3 +336,60 @@ Kraken account's is unknown. **The currency is part of the act, so it is Hussain
 | O1: yield-bearing balance | S4 | stands; P can record the composition only if a balance read reports it, which is unread |
 | O2/O3: organic volume | the fee store: max 30-day volume ever 54.16 | stands: 46x short of 2,500 at the best month on record, 136x today |
 | O2/O3: churn | S7 | stands; a legal and venue question. Even at arm's length the cost, about USD 20 a month for tier 2 and about USD 60-80 for tier 3, is small. The terms, not the price, break it |
+
+## 13. Step 3 — refine, and the recommendation
+
+Step 3 of the four steps, from sections 9 and 12, stated BEFORE any pre-registration.
+
+### 13.1 The refined options
+
+No new route appears. Refining splits O1 by the one parameter step 2 found to matter,
+and **both halves were broken on the stores in step 2 (section 12.2, its own
+commit 1983e18d)**:
+
+- **O1-USD**: USD fiat, held at or above USD 20,000 plus a small operational margin. FX buffer 0.
+  Conversion cost is unmeasured.
+- **O1-GBP**: GBP fiat worth USD 20,000 x (1 + b), with b from section 12.2 for the
+  intended holding period (about 22-25% for a year at q95).
+- O2 and O3 are dropped. They are not reachable organically (section 9: 54.16 max
+  ever), and made by churn they meet Kraken's wash-trading rule (S7). **Dropped
+  because they cannot be made honest, as the build method requires, not because they
+  lost a comparison.**
+
+### 13.2 The recommendation
+
+1. **R2 first: the route is already ruled.** Addendum 379 ruling 4 closed R3 YES on
+   the AoP route: "USD 20,000 OF PLAIN FIAT IS PARKED ON KRAKEN. Taker 0.80% ->
+   0.38%". CL-778's "choice between the assets-on-platform and volume routes" came
+   from addendum 479's comparison, which section 8 shows was of two different tiers.
+   Restated, the volume route reaches only tier 2 and is not available. **Recommend:
+   no new route ruling is asked. CL-778's open question shrinks to the ACT itself:
+   when, and in which currency.**
+2. **The act waits on P, and that is engineering, not his.** P (door row draft,
+   section 11, F269-KRAKEN-AOP-RUNG) is ruled by addendum 369 item 26. Taking the
+   act before P lands halts Kraken pricing (arm C).
+3. **The currency is his, with the measured trade-off:** USD carries no FX buffer
+   and an unmeasured conversion cost; GBP needs about 22-25% headroom for a year.
+   **Recommendation: USD**, because a tier that lapses silently on an FX move
+   re-prices every Kraken decision without a dated act. P would record the lapse, but
+   it would still be a lapse nobody chose.
+4. **A fact he should see, and it is not a re-ask (R2):** the grounds of the 379
+   ruling were 3.3x smaller than stated. 2,512 were refusal rows; the distinct cells
+   are 771, and 172 of 2,356 in the creation loop's current window. **The ruling
+   stands unless he reopens it.** The expected number of PASSES it buys is
+   unmeasured, and step 4 measures it.
+
+### 13.3 What step 4 will pre-register (fixed here, before any code or run)
+
+- **Question:** at 76 RT (tier 3) against 160 RT (tier 1), how many crypto cells from
+  the creation loop's window since 2026-11-06 PASS the judge, not just the toll?
+- **Pooling, fixed now:** pooled across families and intervals, one count per route.
+  No per-family cells, because 172 toll-clearing cells cannot support them (the
+  small-N-per-cell break).
+- **Decision rule, fixed now:** this informs and never reverses 379. If the tier-3
+  pass count's score-interval upper bound is below 1, step 4 reports "no measurable
+  pass gain" and the recommendation in 13.2 is restated with that fact beside it. Any
+  other result is reported as measured.
+- **Cost of the trial:** the re-judge writes counted trials. The pool witness
+  (`research/pool_witness.py`) must prove the live `kc4_pool.jsonl` untouched, or
+  the run is RED (the uncounted-trials and reused-holdout breaks).
