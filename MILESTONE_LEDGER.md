@@ -115454,3 +115454,68 @@ LEFTOVERS: option C, two-level class means, is not built — `LIMIT — below MA
 LEFTOVERS: one depletion scale for all classes — `LIMIT — small N per class (A2 L6), forex alone prefers none`
 
 FILES. Build 5d1055b0: `adaptive_apex/prospecting/pass_yield.py` (new), `adaptive_apex/prospecting/attention_index.py` (`attention_index`), `adaptive_apex/prospecting/focus_allocator.py` (`allocate_attention`), `scripts/run_prospecting.py` (the allocator, `--index-terms`), `.gitignore`, `tests/test_cl729_fh_index.py` (new). Research: `research/R-CL729-fresh-four-steps.md`, `research/measure_cl729_fresh_step1.py`, `scripts/mc_cl729_fresh_step4.py`, records under `artifacts/cl729_fresh/`. `adaptive_apex/governance/fold_notes/F208-ATTENTION-INDEX-SURROGATE.json`. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1505 — F259 / R-CL951-1 four steps READY and o4e BUILT PROVISIONAL at e0ffbe10: a pre-registration that decides on data declares its deciding inputs, and its results carry a count of each, taken from the input's extent before scoring; F2 as built is replaced, and nothing is enforced until Hussain's word (session A11, worktree wt-A11, 2026-12-02)
+
+**What this follows.** Addendum 1499 recorded the F259 / CL-951 build (da97856b): F1 is live, and F2 was HELD OFF on amos-assistant's word until its own four steps read READY. They now do. `tools/ask_readiness.py` reads `research/R-CL951-1-feasibility-obligation.md` READY: prereg 2b1c7349, results 0a05f3bf, gate `scripts/mc_cl951_1_feasibility_scope.py` committed alone at 2a57102c.
+
+**The four steps.**
+
+**Step 1 (5a1066f1)** broke each option alone on the stores. `research/measure_r_cl951_1_options.py` wrote the record `artifacts/cl951_prereg_feasibility/r_cl951_1_step1_2026-12-02.json`.
+* Of 595 `mc_` gates, 291 read no store. Of the 273 first committed since 2026-11-01, 151 read no store.
+* F2 as built (o1), and a census of the gates (o3), both reach gates that decide on no data.
+* Every note (o2) re-opens settled readings.
+* F1 alone (o0) checks only after the run.
+
+**Step 2 (b27611e8)** read the sources in full text, each quote byte-checked against the raw text with `pdftotext`:
+* Eldridge et al. 2016 (A): feasibility is settled before the trial.
+* Center for Open Science (B, the format's advocate): outcome-neutral conditions at Stage 1.
+* Lakens 2024 (A, preprint ha29k): *"Updating the preregistration has no consequences for the severity of a test, as long as the updates are independent of the data that is used to test the hypothesis."*
+* Rubin, *Synthese* 206:111 (A, contrary): sample-based deviations cost severity.
+
+**Step 3 (e98c0c6a)** recommends o4e:
+* scope the obligation by a `Deciding inputs:` line;
+* the block names the same inputs;
+* the count comes from the extent, or from the rule's decision times read with no forward return;
+* the opt-out is closed.
+
+Step 3 also struck, in place, step 1's claim about R-CL964-1. A8's gate already pre-registers a floor of 1,000 decisions per rule (G5, VOID below it), which is the hand-made precedent.
+
+**Step 4** (prereg 2b1c7349, gate 2a57102c, results 0a05f3bf, record `artifacts/cl951_prereg_feasibility/run1_seeds_951_1951_20261202.json`):
+* o4e PASSES K1 to K6 on seeds 951, 1951 and 20261202.
+* 0 of 40 plant-only gates were flagged, where o1 flags 40 of 40.
+* Every empty input was refused before its returns were read.
+* R-CL803-2's R2 counts 0 decisions by extent; R-CL964-1's F counts 43,126.
+* Real data: o4e reaches 35 of the 273 recent gates, and 13 of those already write an extent field.
+
+**The build (e0ffbe10), PROVISIONAL.**
+* `adaptive_apex/governance/prereg_feasibility.py` gains `extent_count`, `declared_inputs`, `extent_entry`, `times_entry`, `require_inputs` and `scope_findings`. `scope_findings` is the gate's `read_o4e`, ported.
+* `adaptive_apex/governance/ask_readiness.py` F2 now reads `scope_findings` on the pre-registration section's text, and the verdict names the declared inputs.
+* `FEASIBILITY_FROM` stays None, so nothing is enforced. Switching it on is Hussain's word, chosen a priori as the day after his word.
+* F1 stays live.
+
+**What the mechanism does that the check does not require.** It refuses a count its own arithmetic does not give. It leaves a plant-only gate alone. It catches a record that carries deciding keys under a pre-registration that declares none.
+
+**Proof.**
+* `tests/test_cl951_prereg_feasibility.py`: 11 collected before, 17 after, 17 passed. Six are new, and `test_f2_a_block_not_read_before_scoring_is_not_accepted` was edited by function to declare its input. The new tests fail on HEAD, where the functions are absent.
+* Focused: 79 collected, 79 passed (`tools/suite_time.py focused`, 5 test files).
+
+**Break-test, the seven items.**
+* Reused holdout: none.
+* Hindsight labels: none. The criteria were fixed at 2b1c7349, before the gate.
+* Small N: 40 per class, with deterministic readers.
+* Uncounted trials: one development run on seed 7, unscored, named in the results.
+* Cost differences: none.
+* Settled ruling re-opened: none. F2 was never ruled.
+* Module duplicated: none. It extends `prereg_feasibility`. A8's G5 is a hand-made instance, not a module.
+
+**The limits, stated.**
+* The planted worlds are the author's own, so they show the reader's logic, not whether builders write the line.
+* The re-fetch checker read all four source rows SUMMARY-ONLY or UNFETCHABLE (`research/R-CL951-1-feasibility-obligation.refetch.json`), because it reads no PDF. Those rows are listed for Hussain, not held.
+
+RULINGS: none yet. R-CL951-1 (o4e, and the day it is switched on) was sent to amos-assistant READY on 2026-12-02. The build is PROVISIONAL under Hussain's standing rule that a ruling never parks a build, and only the switch-on waits.
+
+LEFTOVERS:
+- the switch-on day for F2 o4e — `RULING — R-CL951-1`
+
+FILES. Build e0ffbe10: `adaptive_apex/governance/prereg_feasibility.py`, `adaptive_apex/governance/ask_readiness.py` (`_feasibility`, `judge`), `tests/test_cl951_prereg_feasibility.py`. Four steps: `research/R-CL951-1-feasibility-obligation.md`, `research/R-CL951-1-feasibility-obligation.refetch.json`, `research/measure_r_cl951_1_options.py`, `scripts/mc_cl951_1_feasibility_scope.py`, `artifacts/cl951_prereg_feasibility/r_cl951_1_step1_2026-12-02.json`, `artifacts/cl951_prereg_feasibility/run1_seeds_951_1951_20261202.json`. `MILESTONE_LEDGER.md` (this addendum).
