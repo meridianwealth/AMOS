@@ -288,3 +288,10 @@ RECORDED, not judged:
 **One deviation from O5 (g), stated before the build.** The accepted-reds entry for F59's gate is LEFT in place in the provisional build. `tests/test_cl474_accepted_reds.py` pins it by name (its `GF59` fixtures), and removing a ruling's accepted RED is the ruling's own act. It leaves on Hussain's confirm of R-CL516-1, with those fixtures moved in the same act. A GREEN gate is not affected by an entry that only excuses RED clauses.
 
 **Agreement (step 4):** the deciding run agrees with the development figures (power 88-91% against 88-89%, hindsight -0.0003). It disagrees with nothing pre-registered.
+
+### Break test F130-F59-GATE-REGISTRATION#1
+- attack the check's own claim :: `scripts/measure_f130_gate_labeller.py` (the gate's own run() under both labellers: RED on FILTERED-1 too, so no code that ever ran reproduced its record, section 1)
+- include files I did not write :: `scripts/mc_f65_occasion_size.py` (imports world() and restates SIZE_BAND; both unmoved by 4abfcd5d, tests/test_f65_occasion_size.py 9 of 9 after)
+- vary the world size :: NOT PERFORMED, WORLDS_PER_CELL stays 200 as registered; the deciding run varied seeds (3 rate, 20 plant, 1 fresh) and not the cell size
+- try the obvious fix and show it is wrong :: b4eaf623 (O1, pinning to FILTERED-1, measured RED; O2, flooring size at 0, cannot see a dead statistic, section 7)
+- find the dated entry; never a draft, never chat :: MILESTONE_LEDGER.md:94844 (addendum 1046, R-CL203-1, deferring this re-registration to CL-516)
