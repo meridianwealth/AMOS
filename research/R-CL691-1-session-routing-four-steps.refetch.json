@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL691-1-session-routing-four-steps.md",
+ "rows": [
+  {
+   "key": "927d7eddf0229a65",
+   "url": "https://code.claude.com/docs/en/claude-directory",
+   "verdict": "VERIFIED",
+   "why": "cleanupPeriodDays 30-day default and data-usage retention periods verbatim",
+   "run": "0079e4f3-6a78-4fc8-9fc5-335a9c3c456c"
+  },
+  {
+   "key": "cbcd59866e7580e3",
+   "url": "https://code.claude.com/docs/en/memory",
+   "verdict": "VERIFIED",
+   "why": "Nested lazy-load, per-file character cap, 200-line guidance all verbatim",
+   "run": "0079e4f3-6a78-4fc8-9fc5-335a9c3c456c"
+  },
+  {
+   "key": "dc22c4a2ee63fdc7",
+   "url": "https://code.claude.com/docs/en/hooks",
+   "verdict": "VERIFIED",
+   "why": "Prompt hook sends to Claude model; InstructionsLoaded section found verbatim",
+   "run": "0079e4f3-6a78-4fc8-9fc5-335a9c3c456c"
+  },
+  {
+   "key": "e1f578d880708355",
+   "url": "https://code.claude.com/docs/en/cross-session-messaging",
+   "verdict": "VERIFIED",
+   "why": "Message defined as plain text one Claude writes to another",
+   "run": "0079e4f3-6a78-4fc8-9fc5-335a9c3c456c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "0079e4f3-6a78-4fc8-9fc5-335a9c3c456c",
+   "cost_usd": 0.3776837,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
