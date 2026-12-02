@@ -131,3 +131,103 @@ kind.
 4. Does measuring a miss rate only from faults found later (a lower bound)
    carry a known bias, and how is it handled (capture-recapture,
    escape-rate in software inspection)?
+
+## 2. Step 2 — graded sources, full text, at each break
+
+Fetched 2026-12-02 by a research-leg agent; full text was read through the
+Europe PMC REST API and HTML pages only. Quotes are verbatim fragments (the
+fetch tool caps a quote near 125 characters). Grades are addendum 411's scale;
+a peer-reviewed single study is not graded A, which needs replication.
+
+| Grade | Source | Read | What it bears on |
+|---|---|---|---|
+| A | Treadwell, Lucas & Tsou 2014, "Surgical checklists: a systematic review of impacts and implementation", BMJ Qual Saf 23:299 (PMC3963558) | full text, first ~100k characters | Q1 tailoring; Q2 completion vs performance |
+| A | Hrisos et al. 2009, "Are there valid proxy measures of clinical behaviour? A systematic review", Implement Sci 4:37 (PMC2713194) | full text, first ~100k characters | Q2, both ways |
+| A | Hagel et al. 2015, ICHE 36:957, with Bruchez et al. 2020, Infect Prev Pract (PMC8336140), the same direction replicated | full text | Q2: an observer inflates the rate |
+| E | Salgado, Barber & Danic 2019, "Objective Assessment of Checklist Fidelity Using Digital Audio Recording", J Patient Saf (PMC6727909); peer-reviewed, single site | full text | Q2: self-completed vs artefact audit |
+| E | Fridrich, Imhof & Schwappach 2021, J Patient Saf 17:217 (PMC7984757); peer-reviewed, descriptive | full text | Q1 length |
+| E | Ancker et al. 2017, BMC Med Inform Decis Mak 17:36 (PMC5387195); peer-reviewed single cohort, an analogue (alerts) | full text | Q4 against adding |
+| E | Timm-Holzer et al. 2023, Front Psychol (PMC10338924); peer-reviewed pre-post, unblinded | full text | Q4 for adding (the contrary source) |
+| C | UMD ESEG project page (Shull 1998), second-hand from Porter, Votta & Basili 1995 | full text of the page | Q1 scenario vs checklist reading |
+| C | Bobukh 2014, Microsoft Research blog, "Estimating Hidden Bug Count"; sells nothing, measures nothing | full text | Q3 |
+| C | Datt 2024, letter (PMC10941831) | full text | Q1 fatigue, opinion |
+
+NOT USED, identified but not read in full text (403, PDF unreadable, or
+abstract or snippet only): Haynes 2009 and Urbach 2014 (NEJM); Basili et al.
+1996 (PBR); Regnell, Runeson & Thelin 2000; Lanubile & Visaggio ISERN-00-08;
+Briand et al. ISERN-97-22; Eick et al. 1992; Petersson et al. 2004; Leszak,
+Perry & Stoll; Gonçalves et al. 2022; Levy et al. 2012 and van Klei 2012 as
+primaries (Levy is used only as Treadwell quotes it). Abstract-only, NOT USED.
+
+### At the breaks of A and T: is a builder's own PERFORMED a measurement?
+
+The strongest finding, and it points one way. Salgado (E, single site):
+*"Properly communicated checklists were correctly performed 74% of the time as
+measured by the audio audit."* and *"This was significantly lower than the
+self-completed paper checklist audit of 96.8% (P < 0.001)."* Treadwell (A),
+quoting Levy: *"Although electronic medical record reported 100% compliance,
+only 4/172 cases completed more than 7 out of 13 checkpoints"*; and in its own
+words: *"while compliance with checklist use was high, the checklists were
+often left incomplete."* Hrisos (A): *"clinicians tended to over-report their
+behaviour on some items compared to audio-recording."*
+
+The other way, from the same review: Hrisos reports Gerbert 1988, *"a kappa
+coefficient of 0.67 for the level of concordance between clinician
+self-report during interview and video-recording"*: self-report is not
+worthless, it is biased upward. And Hagel and Bruchez (A, replicated in
+direction) cut against the obvious repair of an overt observer: *"Healthcare
+workers performed 8 HHEs per hour when not under observation compared with 21
+HHEs per hour during observation."* The measured alternatives were an
+ARTEFACT (an audio record) or covert observation, not a watcher.
+
+Bearing: A's skim rate as worded is self-completed, the kind measured at
+96.8% against a performed 74%. Our own store already reads 0 skipped of 19.
+An item counted as performed only where the note carries its artefact (a
+command and its output, a file and line, a commit) is the audio-audit form.
+
+### At the break of W: is a claim-typed list better than a fixed one?
+
+Weak support only. The UMD page (C, second-hand from a peer-reviewed study
+replicated twice on students): *"the defect-based readers performed better
+than ad hoc and checklist readers with an improvement of 35%"*, and
+*"checklist reading was no more effective than ad hoc reading"*. Treadwell (A)
+records tailoring as the WHO's own practice, *"checklists were tailored and
+implemented differently for a wide variety of contexts"*, but compares no
+tailored and fixed arms. The contrary PBR replications (Regnell 2000,
+Lanubile & Visaggio) could not be read: NOT USED. No source here overturns
+X24's own measurement (`scripts/mc_breaktest_lens.py`, 34 real faults,
+grade D), so W has no external ground either.
+
+### At the break of A (two lists for one step): does a second list degrade the first?
+
+Both ways, each grade E. Ancker (analogue): *"With every additional BPA per
+encounter, the likelihood a clinician would accept any BPA dropped by 30%"*.
+Timm-Holzer, the contrary: *"the introduction of the StOP?-protocol did have
+positive effects on the completeness of the TTO"*, with its own limitation,
+*"participants and observers were aware of the intervention"*. Length: the
+only measured lengths are descriptive (Fridrich: *"a median of 34.5 items in
+total (range, 15–76)"*); the fatigue claim is opinion (Datt, C). Nothing
+read settles whether 7 + about 6 items at one step is too many.
+
+### At the break of M1b: is a miss rate over later-found faults a lower bound?
+
+No read source states it; the capture-recapture primaries (Eick, Briand,
+Petersson) were not readable and are NOT USED. Bobukh (C) gives only the
+independence condition: *"If these processes are independent, then it does
+not matter whether External Researchers are looking for already known or yet
+unknown bugs."* The lower-bound statement in `breaktest_record` stays our own
+reasoning, not a sourced one. No source was found on attributing an escaped
+defect to the item that should have caught it.
+
+### After the sources, by option
+
+- K: no source defends a measure nobody records; unchanged.
+- W: no source read shows a fixed list beats a tailored one; W still rests
+  on nothing measured.
+- A as worded: the self-report break is now sourced (A and E, one direction);
+  the two-lists break is unsettled (E both ways).
+- T: inherits A's self-report break, enforced.
+- B: §25 refuses it; no source bears.
+- Open for the recommendation: PERFORMED read from the note's artefacts
+  rather than asserted, and CAUGHT kept to faults found later, as the
+  module's own docstring defines it.
