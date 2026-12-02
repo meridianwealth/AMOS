@@ -96,9 +96,10 @@ _NOT_USED = re.compile(r"not used", re.I)
 _RECOMMEND = re.compile(r"recommend", re.I)
 _SHA = re.compile(r"\b[0-9a-f]{7,40}\b")
 _RECORD = re.compile(r"artifacts/[A-Za-z0-9_./\-]+?\.json")
-# F259 / CL-951, R-CL951-1 PROVISIONAL: chosen a priori, the day after the build (2026-12-02), as
-# refetch_record.OBLIGATION_FROM was, so no pre-registration already committed turns NOT READY on F2
-FEASIBILITY_FROM = "2026-12-03"
+# F259 / CL-951, R-CL951-1: F2's obligation date. HELD OFF (None) until R-CL951-1's four steps read
+# READY (amos-assistant, 2026-12-02): F2 is built and tested, and enforces nothing while None. Built as
+# "2026-12-03" in da97856b, chosen a priori as the day after the build, as refetch_record.OBLIGATION_FROM was
+FEASIBILITY_FROM: Optional[str] = None
 
 
 def classify(heading: str, level: int) -> Optional[str]:
@@ -490,7 +491,7 @@ def _feasibility(v: Verdict, recs: Optional[Dict[str, object]], p_date: str) -> 
             blocks.append(b)
     v.facts["feasibility"] = ("read before scoring" if any(b.get("read_before_scoring") is True for b in blocks)
                               else "not declared")
-    if p_date[:10] >= FEASIBILITY_FROM and not any(b.get("read_before_scoring") is True for b in blocks):
+    if FEASIBILITY_FROM and p_date[:10] >= FEASIBILITY_FROM and not any(b.get("read_before_scoring") is True for b in blocks):
         v.findings.append(f"F2: the pre-registration landed on or after {FEASIBILITY_FROM} and no record of "
                           f"its results carries a `feasibility` block read before scoring "
                           f"(`prereg_feasibility.require`) (R-CL951-1, PROVISIONAL)")

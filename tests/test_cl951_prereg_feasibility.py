@@ -76,7 +76,17 @@ def test_red_plant_on_the_committed_bytes_of_r_cl803_2():
 
 
 # ------------------------------------------------------------------ ask_readiness, F2 (dated obligation)
-def test_f2_a_prereg_from_the_obligation_date_owes_a_feasibility_block():
+F2_DAY = "2026-12-03"     # the date as built in da97856b; the module holds F2 off (None) until R-CL951-1
+
+
+def test_f2_is_held_off_until_r_cl951_1_reads_ready():
+    """amos-assistant, 2026-12-02: F2 enforces nothing until its four steps read READY."""
+    assert AR.FEASIBILITY_FROM is None
+    assert _judge(LEGACY_FULL, pdate=F2_DAY + "T09:00:00+00:00").ready
+
+
+def test_f2_a_prereg_from_the_obligation_date_owes_a_feasibility_block(monkeypatch):
+    monkeypatch.setattr(AR, "FEASIBILITY_FROM", F2_DAY)
     day = AR.FEASIBILITY_FROM + "T09:00:00+00:00"
     v = _judge(LEGACY_FULL, pdate=day)
     assert any(f.startswith("F2:") for f in v.findings), v.findings
@@ -84,11 +94,13 @@ def test_f2_a_prereg_from_the_obligation_date_owes_a_feasibility_block():
     assert _judge(ok, pdate=day).ready
 
 
-def test_f2_does_not_reach_a_prereg_before_the_obligation_date():
+def test_f2_does_not_reach_a_prereg_before_the_obligation_date(monkeypatch):
+    monkeypatch.setattr(AR, "FEASIBILITY_FROM", F2_DAY)
     assert _judge(LEGACY_FULL, pdate="2026-11-20T09:00:00+00:00").ready
 
 
-def test_f2_a_block_not_read_before_scoring_is_not_accepted():
+def test_f2_a_block_not_read_before_scoring_is_not_accepted(monkeypatch):
+    monkeypatch.setattr(AR, "FEASIBILITY_FROM", F2_DAY)
     day = AR.FEASIBILITY_FROM + "T09:00:00+00:00"
     b = PF.require({"R1": 3})
     b["read_before_scoring"] = False
