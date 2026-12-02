@@ -352,7 +352,35 @@ def _cl697_print(out: str) -> Set[str]:
     return _verdict_agrees(rep["verdict"] == "GREEN", red)
 
 
+#: `scripts/mc_size_verdict.py`'s WHY lines, by the clause each names (F123 / CL-467, R-CL467-1)
+_SIZE_VERDICT_CLAUSES = (("arm3 n=200 window_within_one_step", "arm3 n=200 within-one-step"),
+                         ("arm3 n=30 window_inside_truth", "arm3 n=30 inside-truth"),
+                         ("arm1 ", "arm1"), ("arm2 ", "arm2"), ("arm6 ", "arm6"))
+
+
+def _size_verdict_print(out: str) -> Set[str]:
+    """`scripts/mc_size_verdict.py` (F123 / CL-467, R-CL467-1, addendum 1011): `MC GREEN — ...` is no
+    clause; `MC RED — ..., k arm(s):` is followed by k lines `  - <why>`, each read by the clause its
+    words open with (arm 3 at n=200 is `arm3 n=200 within-one-step`, at n=30 `arm3 n=30 inside-truth`;
+    arms 1, 2 and 6 by their arm). A WHY line it does not recognise, a count that disagrees with the
+    lines printed, or no verdict line is a clause no entry accepts."""
+    if re.search(r"^MC GREEN ", out, re.M):
+        return set()
+    m = re.search(r"^MC RED .*?(\d+) arm\(s\):\s*$", out, re.M)
+    if m is None:
+        return {UNREADABLE}
+    lines = [l[4:] for l in out[m.end():].splitlines() if l.startswith("  - ")]
+    if not lines or len(lines) != int(m.group(1)):
+        return {UNREADABLE}
+    red: Set[str] = set()
+    for l in lines:
+        hit = next((c for pre, c in _SIZE_VERDICT_CLAUSES if l.startswith(pre)), None)
+        red.add(hit if hit is not None else UNREADABLE)
+    return red
+
+
 READERS: Dict[str, Callable[[str], Set[str]]] = {
+    "size_verdict_print": _size_verdict_print,
     "cl697_print": _cl697_print,
     "cl742_print": _cl742_print,
     "cl743_print": _cl743_print,
@@ -403,6 +431,11 @@ ACCEPTED: Dict[str, AcceptedRed] = {
     # (amos-assistant: in force as built); the entry goes when a counted re-run reads G1 GREEN
     "scripts/mc_cl721_replay_gate.py": AcceptedRed("R-L02-1", 1222, "2026-11-19",
                                                    frozenset({"G1"}), "cl721_print"),
+    # R-CL467-1, CL-467 RULED in addendum 1011: arm 2's exact zero repaired (built 0df636be, F123, session
+    # A2); arm 3's 0.95 within-one-step bar at n=200 STANDS, its 0.881 the measured conservatism of B',
+    # and that one clause is accepted RED. Arms 1, 2, 6 and arm 3 at n=30 still FAIL
+    "scripts/mc_size_verdict.py": AcceptedRed("R-CL467-1", 1011, "2026-12-02",
+                                              frozenset({"arm3 n=200 within-one-step"}), "size_verdict_print"),
     # mc_cl415_sibling_identity (R-CL415-1, addendum 962, declared 2026-10-28) REMOVED 2026-10-29 by
     # session prod-07, by addendum 979's rule: GREEN again, alone on 77ae5af5's code (2113.5 s); the
     # L1 false alarm it accepted (AHCHY.US) is gone from the live leg, a state change, f1b5f554 the

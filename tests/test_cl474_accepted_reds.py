@@ -77,7 +77,8 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
     R-CL203-2 of addendum 1058, which extends 1046 to the hindsight plant and names all four checks;
     dated 2026-11-18, session A8: five since F87 / CL-295, R-F87-5 of addendum 1320, mc_f183 RED on
     "d aligned" alone; dated 2026-11-19, session A6: six since F74 / CL-855, R-L02-1 of addendum 1222,
-    mc_cl721 RED on G1 alone, a self-resolved PROVISIONAL under addendum 718)"""
+    mc_cl721 RED on G1 alone, a self-resolved PROVISIONAL under addendum 718; dated 2026-12-02, session
+    A2: seven since F123 / CL-467, R-CL467-1 of addendum 1011, mc_size_verdict RED on arm 3 at n=200 alone)"""
     assert {g: (e.ruling, e.addendum, sorted(e.clauses)) for g, e in AR.ACCEPTED.items()} == {
         G245: ("R-CL245-1", 981, ["I3"]),
         G410: ("R-CL410-1", 952, ["I4b"]),
@@ -85,6 +86,7 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
         GF59: ("R-CL203-2", 1058, ["discrimination", "plant hindsight", "plant uncorrected", "twin"]),
         GF183: ("R-F87-5", 1320, ["d aligned"]),
         "scripts/mc_cl721_replay_gate.py": ("R-L02-1", 1222, ["G1"]),
+        GSV: ("R-CL467-1", 1011, ["arm3 n=200 within-one-step"]),
     }
     assert all(e.reader in AR.READERS for e in AR.ACCEPTED.values())
 
@@ -396,3 +398,49 @@ def test_plant_cl721_red_on_g2_or_a_dead_plant_or_an_unreadable_line_fails():
     assert AR.red_clauses(G721, "FAIL: seed 7212: something new\n") == [AR.UNREADABLE]
     assert AR.red_clauses(G721, "Traceback (most recent call last):\n") == [AR.UNREADABLE]
     assert AR.red_clauses(G721, "  PASS\nPASS\n") == []
+
+
+# ------------------------------------------------------------ F123 / CL-467: mc_size_verdict (R-CL467-1, addendum 1011)
+GSV = "scripts/mc_size_verdict.py"
+
+
+def _sv_out(*why, green=False):
+    if green:
+        return "{}\n\nMC GREEN — seed 20260916, 4,000 worlds: arms 1, 3 and 6 hold and arm 2 shows the stated shape\n"
+    return ("{}\n\n" + f"MC RED — seed 20260916, 4,000 worlds, {len(why)} arm(s):\n"
+            + "".join(f"  - {w}\n" for w in why))
+
+
+ARM3 = "arm3 n=200 window_within_one_step 0.881 < 0.95 (pre-registered)"
+
+
+def test_size_verdict_reader_reads_the_gates_own_print_red_on_arm3_alone():
+    """The gate as it stands after 0df636be, run now: one WHY line, arm 3 at n=200."""
+    import subprocess
+    import sys
+    p = subprocess.run([sys.executable, str(REPO / GSV)], cwd=REPO, capture_output=True, text=True,
+                       encoding="utf-8", timeout=600)
+    assert AR.red_clauses(GSV, p.stdout) == ["arm3 n=200 within-one-step"]
+
+
+def test_twin_size_verdict_red_on_arm3_alone_reads_accepted_with_its_ruling():
+    ok, why = AR.judge(GSV, _res(GSV, _sv_out(ARM3)))
+    assert ok and "R-CL467-1" in why and "1011" in why
+
+
+def test_plant_size_verdict_red_on_any_other_arm_fails_naming_it():
+    for line, clause in (("arm2 200: the farthest bin [4,1e9) disagrees 150 of 19,986, upper 95% limit "
+                          "0.008 >= 0.005 (R-CL467-1, addendum 1011)", "arm2"),
+                         ("arm1 B'=A: the size-aware verdict does not reproduce", "arm1"),
+                         ("arm6 speed limit: the A and B' windows disagree", "arm6"),
+                         ("arm3 n=30 window_inside_truth 0.90000 < 0.95 (pre-registered)", "arm3 n=30 inside-truth")):
+        ok, why = AR.judge(GSV, _res(GSV, _sv_out(ARM3, line)))
+        assert not ok and clause in why, why
+
+
+def test_size_verdict_unreadable_or_miscounted_print_is_a_clause_no_entry_accepts():
+    assert AR.red_clauses(GSV, "Traceback (most recent call last):\n") == [AR.UNREADABLE]
+    assert AR.red_clauses(GSV, _sv_out(ARM3).replace("1 arm(s)", "2 arm(s)")) == [AR.UNREADABLE]
+    assert AR.red_clauses(GSV, _sv_out("arm9 something new")) == [AR.UNREADABLE]
+    assert AR.red_clauses(GSV, _sv_out(green=True)) == []
+    assert not AR.judge(GSV, {"verdict": "GREEN"})[0]
