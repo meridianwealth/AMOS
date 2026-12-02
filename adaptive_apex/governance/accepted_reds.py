@@ -379,6 +379,39 @@ def _size_verdict_print(out: str) -> Set[str]:
     return red
 
 
+def _rcl1015_print(out: str) -> Set[str]:
+    """`scripts/mc_rcl1015_1_record_check.py` (F233 / CL-1015, R-CL1015-1): per seed a line
+    `seed N: D1 PASS, D2 FAIL, ...` and up to ten indented reasons `D3 n=.. flake=.. q=.. fg=.. KIND`. A FAILing
+    Dk is its own clause, except that D3 reads `D3 at q=0` when every D3 reason that seed prints is a q = 0 cell
+    (where R is today's hint exactly). A D3 FAIL with no D3 reason printed reads `D3` (fail-closed); no seed line
+    reads UNREADABLE."""
+    red: Set[str] = set()
+    seeds = 0
+    d3_qs: List[List[str]] = []          # one list per seed whose D3 FAILs: the q of each D3 reason it prints
+    in_d3 = False
+    for line in out.splitlines():
+        m = re.match(r"seed -?\d+: ((?:D\d (?:PASS|FAIL)(?:, )?)+)\s*$", line)
+        if m:
+            seeds += 1
+            fails = {k for k, v in re.findall(r"(D\d) (PASS|FAIL)", m.group(1)) if v == "FAIL"}
+            red |= fails - {"D3"}
+            in_d3 = "D3" in fails
+            if in_d3:
+                d3_qs.append([])
+            continue
+        m = re.match(r"\s+D3 .* q=(\S+) ", line)
+        if m and in_d3:
+            d3_qs[-1].append(m.group(1))
+    if not seeds:
+        return {UNREADABLE}
+    if d3_qs:
+        at_q0 = all(qs and all(q == "0.0" for q in qs) for qs in d3_qs)
+        red.add("D3 at q=0" if at_q0 else "D3")
+    if "VERDICT: RED" in out and not red:
+        return {UNREADABLE}
+    return red
+
+
 READERS: Dict[str, Callable[[str], Set[str]]] = {
     "size_verdict_print": _size_verdict_print,
     "cl697_print": _cl697_print,
@@ -387,6 +420,7 @@ READERS: Dict[str, Callable[[str], Set[str]]] = {
     "cl762_print": _cl762_print,
     "cl767_print": _cl767_print,
     "cl917_print": _cl917_print,
+    "rcl1015_print": _rcl1015_print,
     "cl721_print": _cl721_print,
     "f183_print": _f183_print,
     "f59_print": _f59_print,
@@ -436,6 +470,12 @@ ACCEPTED: Dict[str, AcceptedRed] = {
     # and that one clause is accepted RED. Arms 1, 2, 6 and arm 3 at n=30 still FAIL
     "scripts/mc_size_verdict.py": AcceptedRed("R-CL467-1", 1011, "2026-12-02",
                                               frozenset({"arm3 n=200 within-one-step"}), "size_verdict_print"),
+    # R-CL1015-1, CL-1015 RULED by Hussain in addendum 1527 ("recommendation taken"; F233, session A5): option R
+    # kept as built at c5d305d9. Its pre-registered gate reads RED on D2 (R does not reach always-narrowing S on
+    # short or quiet windows: the ruled trade) and on D3 in the q = 0 cells only, where R is today's hint exactly.
+    # D1, D4, or a D3 reason at q > 0 still FAILS
+    "scripts/mc_rcl1015_1_record_check.py": AcceptedRed("R-CL1015-1", 1527, "2026-12-02",
+                                                        frozenset({"D2", "D3 at q=0"}), "rcl1015_print"),
     # mc_cl415_sibling_identity (R-CL415-1, addendum 962, declared 2026-10-28) REMOVED 2026-10-29 by
     # session prod-07, by addendum 979's rule: GREEN again, alone on 77ae5af5's code (2113.5 s); the
     # L1 false alarm it accepted (AHCHY.US) is gone from the live leg, a state change, f1b5f554 the

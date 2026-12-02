@@ -78,7 +78,9 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
     dated 2026-11-18, session A8: five since F87 / CL-295, R-F87-5 of addendum 1320, mc_f183 RED on
     "d aligned" alone; dated 2026-11-19, session A6: six since F74 / CL-855, R-L02-1 of addendum 1222,
     mc_cl721 RED on G1 alone, a self-resolved PROVISIONAL under addendum 718; dated 2026-12-02, session
-    A2: seven since F123 / CL-467, R-CL467-1 of addendum 1011, mc_size_verdict RED on arm 3 at n=200 alone)"""
+    A2: seven since F123 / CL-467, R-CL467-1 of addendum 1011, mc_size_verdict RED on arm 3 at n=200 alone;
+    dated 2026-12-02, session A5: eight since F233 / CL-1015, R-CL1015-1 of addendum 1527, mc_rcl1015_1 RED
+    on D2 and on D3 at q = 0 only)"""
     assert {g: (e.ruling, e.addendum, sorted(e.clauses)) for g, e in AR.ACCEPTED.items()} == {
         G245: ("R-CL245-1", 981, ["I3"]),
         G410: ("R-CL410-1", 952, ["I4b"]),
@@ -87,6 +89,7 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
         GF183: ("R-F87-5", 1320, ["d aligned"]),
         "scripts/mc_cl721_replay_gate.py": ("R-L02-1", 1222, ["G1"]),
         GSV: ("R-CL467-1", 1011, ["arm3 n=200 within-one-step"]),
+        "scripts/mc_rcl1015_1_record_check.py": ("R-CL1015-1", 1527, ["D2", "D3 at q=0"]),
     }
     assert all(e.reader in AR.READERS for e in AR.ACCEPTED.values())
 
@@ -444,3 +447,46 @@ def test_size_verdict_unreadable_or_miscounted_print_is_a_clause_no_entry_accept
     assert AR.red_clauses(GSV, _sv_out("arm9 something new")) == [AR.UNREADABLE]
     assert AR.red_clauses(GSV, _sv_out(green=True)) == []
     assert not AR.judge(GSV, {"verdict": "GREEN"})[0]
+
+
+# ------------------------------------------------------------ mc_rcl1015_1 (F233 / CL-1015, R-CL1015-1, addendum 1527)
+G1015 = "scripts/mc_rcl1015_1_record_check.py"
+
+
+def out_1015(d=("PASS", "FAIL", "FAIL", "PASS"), d3=("q=0.0",), seeds=(1015, 10151), verdict="RED"):
+    lines = []
+    for s in seeds:
+        lines.append(f"seed {s}: " + ", ".join(f"D{i + 1} {v}" for i, v in enumerate(d)))
+        if d[2] == "FAIL":
+            lines += [f"    D3 n=200 flake=0.1 {q} fg=0.02 W1_WRONG" for q in d3]
+        if d[1] == "FAIL":
+            lines.append("    D2b n=200 flake=0.0 q=0.016 fg=0.0")
+    lines.append(f"VERDICT: {verdict}")
+    return "\n".join(lines) + "\n"
+
+
+def test_rcl1015_reader_reads_the_heads_print_red_on_D2_and_D3_at_q0():
+    assert AR.red_clauses(G1015, out_1015()) == ["D2", "D3 at q=0"]
+
+
+def test_plant_rcl1015_a_D3_reason_at_q_above_0_is_plain_D3_and_not_accepted():
+    assert AR.red_clauses(G1015, out_1015(d3=("q=0.0", "q=0.05"))) == ["D2", "D3"]
+    assert AR.judge(G1015, {"verdict": "RED", "red_clauses": ["D2", "D3"]})[0] is False
+
+
+def test_plant_rcl1015_a_D3_fail_with_no_reason_printed_is_plain_D3():
+    assert AR.red_clauses(G1015, out_1015(d3=())) == ["D2", "D3"]
+
+
+def test_plant_rcl1015_D1_or_D4_red_is_named_and_not_accepted():
+    assert AR.red_clauses(G1015, out_1015(d=("FAIL", "FAIL", "PASS", "FAIL"))) == ["D1", "D2", "D4"]
+
+
+def test_rcl1015_an_unreadable_print_or_red_with_nothing_failing_is_unreadable():
+    assert AR.red_clauses(G1015, "Traceback (most recent call last):\n  KeyError: 'x'\n") == [AR.UNREADABLE]
+    assert AR.red_clauses(G1015, out_1015(d=("PASS", "PASS", "PASS", "PASS"))) == [AR.UNREADABLE]
+
+
+def test_twin_rcl1015_the_heads_red_reads_accepted_under_its_ruling():
+    ok, _why = AR.judge(G1015, {"verdict": "RED", "red_clauses": AR.red_clauses(G1015, out_1015())})
+    assert ok
