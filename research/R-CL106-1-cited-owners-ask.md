@@ -7,7 +7,7 @@ ruling with the four steps and build the recommendation PROVISIONAL (memory note
 6d451fde, *"the ones which are ready are ratified"*, R-CL918-1 option (a)) and is built in the same
 hand; it is not part of this ask.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **The row's own words** (`05-build/open-items.md`, CL-106, Blocked-on cell): *"**YES** — per pair,
 which owner is right; for R-EST-9, the haircut's own id (a renumber is the register's act)"*. Its
@@ -262,3 +262,78 @@ the old id: the gate in step 4 must count every citer, not only the titled line.
   holds.
 - **Option 3** is broken further by the A source: the level is a choice.
 - **Option 4** has no source for or against; its break is the register's own first-holder rule.
+
+## 3. Step 3 — refine, then RECOMMEND, before any pre-registration (2026-12-02, session A1)
+
+### Refinement
+
+No new option is added; each is refined against its breaks.
+
+- **Option 1, refined (1′): per pair, cite the record that actually carries the figure.** Steps 1
+  and 2 split the eight into three kinds, and each gets its own correction:
+  - **ruled, wrong record cited** (the two 28-day windows): cite ledger addendum 257, Hussain's
+    *"confirm"* on *"the SAME 3-in-28-day escalation"*, and say H33's own block states no window;
+  - **ruled criterion, ledger's count** (`MOVER_RATE` 3/day): cite addendum 223's ruled words
+    *"top gainers of the day"* and say the 3 is the ledger's mechanisation, *"top 3 per UTC day"*;
+  - **no ruling** (`AMBIGUITY_FLOOR` 0.10, the three 0.95/0.05 figures): state the true basis.
+    For the 0.95s that is an A source's own level, *"subject to a confidence level of 95%"*
+    (Bailey & López de Prado 2012), adopted; for the floor, chosen a priori by the health checker
+    v8 build (9836fa79, 2026-09-09), with H19's measured 0.20 named as what H19 does say.
+
+  For the haircut: register it as **R-EST-16** (free, step 1), `LEDGER_FORMULATION`, its text the
+  ledger's own formula line from addendum 82, its basis carrying the forward alias (*"titled R-EST-9
+  in addendum 82; R-EST-9 remains the 2026-08-14 oracle ruling"*), on R-CL-16 / R-EST-3o's
+  precedent. **Every** haircut citer moves to R-EST-16, not only the titled line (break 1c, Wen's
+  failure). The two runtime note strings move too: new records carry the new id, old records keep
+  the old one, which the alias covers. Test docstrings move by function identity (1d, S2).
+
+  Answers to the breaks: 1a is stated as a limit (no ledger trace of any of the four no-ruling
+  figures; a ruling given only in chat cannot be recovered by anyone); 1b is what the step-4 gate
+  tests on the shipped scanner; 1c and 1d are answered by moving every citer and counting them;
+  1e is answered by logging the stale H37 master through the door as its own row, not edited here.
+
+  **What it also corrects, found in step 1:** addendum 477(a) cited the false R-CL-16 quote as
+  authority. The ledger is append-only, so the build's addendum carries a dated note under 477
+  saying the quoted words are not R-CL-16's and that 477(a)'s 5% stands on R-KILL-4 alone (its
+  first ground, *"The estate's one significance level is hansen_spa.KC4_SIGNIFICANCE_LEVEL = 0.05,
+  ruled by R-KILL-4"*), which the register's R-KILL-4 text does carry (*"Significance level ALPHA =
+  0.05"*, bound in `ruled_figures.py`).
+
+- **Option 2, refined (2′): amend only where the owner is engineering's to amend.** That leaves
+  the H37 block of the master (stale against addendum 223) and a citation of addendum 257 inside
+  H33's block. Both are edits to G3's governing file; neither moves a figure. For R-CL-16, H19 and
+  H37's count, option 2 stays broken (2a-2c). So 2′ is a complement to 1′, not an alternative.
+- **Option 3** stays broken: two of the figures sit in money-path gates (STOP), and the A source
+  treats the level as a choice. Not refinable.
+- **Option 4** stays broken on the first-holder rule (4a) and the declared plant (4b). Its one
+  advantage (7 citers to move against 18) does not outweigh moving an earlier, verbatim-recorded
+  ruling to make room for a later, formulated one.
+
+### RECOMMENDATION: option 1′, with the H37 master logged as its own row
+
+**Per pair, the owner that is right:**
+
+| Constant | Right owner | Correction |
+|---|---|---|
+| `CHART_WINDOW_DAYS`, `WINDOW_DAYS` (28) | ledger addendum 257 (RATIFIED, Hussain "confirm") | cite 257; the code's figure stands |
+| `MOVER_RATE` (3/day) | addendum 223: Hussain's ruled criterion, the ledger's count | cite 223 and say whose the 3 is |
+| `AMBIGUITY_FLOOR` (0.10) | none: chosen a priori (9836fa79) | say so; H19's 0.20 named |
+| `MINTRL_CONFIDENCE`, `DRAWDOWN_CONFIDENCE` (0.95), `SIZE_MAX` (0.05) | Bailey & López de Prado's chosen level, adopted (primary source, A) | cite the source; R-CL-16 named as carrying no level |
+| the haircut | its own id, **R-EST-16**, registered | register; move every citer; alias kept |
+
+**Why, from steps 1 and 2 only.** (1) It changes no figure, so nothing in a decision path moves
+and no settled ruling is re-opened (the 28-day ruling is affirmed, not re-derived). (2) It makes
+every citation followable to a record that holds the figure, which is the gap. (3) It is the only
+option that does not write words into a ruling that no ruling holds. (4) It closes the haircut's
+collision by the register's own forward-alias precedent rather than by moving the first holder.
+
+**What would change the recommendation.** If the shipped scanner still reads any corrected
+comment as UNBACKED, the wording is wrong and is fixed before the build (not the scanner: R3
+forbids changing the check to suit the build). If a haircut citer is left on R-EST-9 after the
+edit, the build is incomplete. If a ledger or chat record turns up ruling 0.10, 0.95 or the count
+3 by those numbers, that pair moves to "ruled, cite the record". Step 4 tests the first two on the
+shipped scanner over copies of the eight shipped files.
+
+**Provisional.** This is self-resolved under the 2026-12-01 route; it goes to amos-assistant with
+its break-test for Hussain's confirm. On a "no" for any pair, that pair's comment is restored and
+the register entry stays; nothing else depends on it.
