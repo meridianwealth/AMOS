@@ -1,0 +1,183 @@
+# R-F53-CL825/CL828 — Rule A's reader blocks MET on any in-wait proposal; the F53 gate is red on every world
+
+Session A8, worktree wt-A8, 2026-12-02. F53-MILESTONE-UNSCORED, rows CL-825 and CL-828,
+dispatched from batch B-2026-12-02 ("RESEARCH ONLY to station 3 (ruling-blocked)"). Under
+Hussain's 2026-12-01 direction (relayed by amos-assistant: a ruling never parks a build), CL-825
+runs the four steps and its recommendation is built PROVISIONAL; CL-828 carries no ruling.
+
+Predecessor notes, read before this one and not repeated: `research/R-CL733-1-defer-four-step.md`
+(A4; S4 ruled 0ba0a135; its section 5 names the CL-825 candidate, *"apply the tipping point to
+EVERY unresolved due proposal ... It re-reads Rule A's ruled clause ... it has NOT been
+break-tested"*), and `research/R-F53-cl740-745-746-747.md` (A10; Rule A built, the three §42
+instruments built).
+
+**Four-step: step 1 of 4**
+
+
+## 1. Step 1 — the claims routed, our stores measured, and every option broken alone
+
+### Route (R4)
+
+**CL-825, the claim with its file and quote.** `adaptive_apex/health/milestone_score.py`
+`rule_a_class`: `if waiting: return {"state": UNMEASURED, "reason": "AWAITING_HORIZON", ...}`,
+reached whenever ANY due proposal is unresolved and inside its S4 bound. Step 2 (its own
+docstring) states the clause as ruled: *"every proposal past its horizon resolved"*, and the S4
+stated limit *"under a steady flow at a 10% stop rate this reads UNMEASURED in about 78% of fair
+worlds"*. Step 3 (provenance and scope): that limit was measured on SIMULATED worlds (weekly
+raises, q 0.50); it says nothing of our cadence. Step 5 (the store that records what happened)
+answered, below. The claim SURVIVES the routing, in a narrower form than the row states.
+
+**CL-828, the claim with its file and quote.** `scripts/mc_f53_milestone_score.py` `judge`
+prints *"RED: real scorer agrees with the oracle on every world (400 disagreements); 5 of 5 plants
+RED"*. Step 2: the gate's own docstring says *"no planted estate can make measures 1, 5 and 6 MET
+while their instrument does not exist"* — a statement made true by CL-746 (7c20d02f) building those
+instruments. That is R4 clause (a): two owners of one reading (the scorer and the gate's oracle)
+disagree, and the disagreement IS the finding: the oracle is the stale owner, a **stale document**
+in addendum 411's three causes.
+
+### Own measurement (measured on this tree's code and the LIVE stores, read-only, 2026-12-02)
+
+**CL-828, the disagreements by measure** (scratchpad replay of the gate's own `plant` and
+`oracle`, seed 20261008, 200 worlds, at HEAD d955ce73):
+
+| measure | oracle | real scorer | worlds |
+|---|---|---|---|
+| 1 value proposition | UNMEASURED NO_INSTRUMENT | UNMEASURED AWAITING_HORIZON | 200 |
+| 5 reliance | UNMEASURED NO_INSTRUMENT | UNMEASURED AWAITING_HORIZON | 200 |
+| 6 continuation | UNMEASURED NO_INSTRUMENT | UNMEASURED AWAITING_HORIZON | 200 |
+| 7 adaptation, m7 "scored", both generators | MET | UNMEASURED NO_OCCASION | 29 |
+| 7 adaptation, m7 "raised", both generators | UNMEASURED AWAITING_HORIZON | UNMEASURED NO_OCCASION | 20 |
+
+This reproduces A4's dated note on the vault row exactly (measures 1, 5, 6 on 200 of 200; measure
+7 on 49 of 200). Measure 7's worlds still plant the STRUCK reader's shape (`campaign` rows with
+`skill.n_scored`), which Rule A (84c4265d) no longer reads: it reads `raised`/`resolved` rows and
+scores each proposal's own claim. No real scorer defect is shown: every disagreement is a world or
+oracle that predates the reader.
+
+A further fact for the build: `read_reliance` takes his decisions from
+`earned_authority.decisions_from_vault()`, which reads the LIVE vault, not the planted root. A
+planted world cannot fix measure 5's input, so the gate can only exercise measure 5 through its
+activation clause (no S1-1 window → AWAITING_HORIZON), and must say so.
+
+**CL-825, the live proposal records** (`data/loop_state/bg_regime_proposals.jsonl`,
+`data/loop_state/bg_proposals.jsonl` in the live tree; `data/health/milestone_scores.jsonl`, the
+nightly's own readings):
+
+- **Universe class:** a steady flow, exactly the row's case. Raised weekly since 2026-11-11 (5
+  raised in all, 70 sweep days 2026-09-19..2026-12-02, gaps 1 day x64, 2 days x5). Horizon 7 days,
+  no `horizon_bars` (never bounded, fail closed). Every one of the 4 resolved rows resolved ON its
+  horizon day (lateness 0). All 4 resolved `UNRESOLVABLE` (never applied), so none counts.
+- **Regime class:** 4 raised, all on 2026-10-09, horizons 2026-12-11 (63 bars) and 2027-02-12
+  (126 bars). None due yet; 0 resolved.
+- **A daily replay after the fact** (`rule_a_class` at each date 2026-10-01..2026-12-02 on today's
+  stores): 0 of 63 dates read AWAITING_HORIZON in either class.
+- **The nightly as it actually read** (16 rows since Rule A shipped, 2026-11-17..2026-12-02):
+  measure 7 read **AWAITING_HORIZON on 3 of 16 nights — 2026-11-18, 11-25 and 12-02**, BELOW_FLOOR
+  on the other 13. Each of the three names one universe proposal due THAT day
+  (AP-2026-11-11-..., AP-2026-11-18-..., AP-2026-11-25-...). The nightly scored before the day's
+  sweep resolved it.
+
+So on our stores the block is real but is not A4's simulated 79%: it is **one night per weekly
+proposal (3/16 ≈ 19%)**, caused by the nightly reading before the sweep on the horizon day, and
+**every blocking proposal was an unapplied universe proposal whose claim could not count whatever
+its outcome**. It has never withheld a MET, because no class has ever reached the floor
+(BELOW_FLOOR on every other night); A10's note already records why the universe class cannot
+(*"if_applied UNRESOLVABLE"*, section on Rule A), so that is not a new defect (R2).
+
+### Differential
+
+- **G1 (the row's reading):** the reader's any-open-blocks clause is the gap: a fair loop under
+  steady raising rarely reads MET. Evidence for: the nightly's three AWAITING nights; A4's sim.
+- **G2 (an ordering defect, not a rule defect):** the nightly reads before the sweep that resolves
+  that day's horizon; with the order reversed, lateness would be 0 and the clause would never bite
+  on our stores. Evidence for: resolved run_on == horizon day on 4 of 4. Evidence against G2 as the
+  whole gap: A4's worlds include genuinely late sweeps (p_late 0.1..0.3) and in-bound stopped
+  series, which no ordering removes; the regime class has 63- and 126-bar windows, where a slow
+  vendor makes lateness real.
+- **G3 (a counting defect):** a due proposal whose claim cannot count whatever happens (an
+  unapplied universe proposal, a floor-0 proposal) blocks MET though its outcome cannot move Rule A.
+  Evidence for: all three live blocking proposals are this case.
+
+The separating evidence is the nightly's own rows: every live block is G2 and G3 at once; G1 is
+established only in simulation. A fix that answers G1 also answers G2 and G3; a fix for G2 or G3
+alone leaves A4's simulated case open.
+
+### Gap (R3)
+
+**What is missing:** a reading of Rule A that a due-but-open proposal cannot block when its outcome
+could not change the verdict. **What the system does today in its absence:** `rule_a_class`
+returns UNMEASURED AWAITING_HORIZON while any due proposal is open, regardless of whether it could
+count or could tip the sign test; on our stores this happens one night in seven, and under a
+steady flow with late or stopping sweeps it happens most nights.
+
+### Classification
+
+Rule A is RULED (ledger note 03c8f3b0, *"every proposal past its horizon resolved"*), and S4 is
+RULED (0ba0a135). Changing which open proposals block MET re-reads a ruled clause in the S1-7
+milestone reading, a Stage-1 exit criterion: a ruling (the row says **YES**). Under the 2026-12-01
+direction it is self-resolved PROVISIONALLY and sent to amos-assistant with its break-test; no live
+act (money, venue, universe, compliance) is touched, because S1-7 is a reading. CL-828 changes a
+gate's oracle and worlds only: no ruling, and the oracle change follows the ruled readers, it
+moves no threshold.
+
+### Pre-mortem
+
+Assume the CL-825 fix failed in a month. Likeliest causes: (1) it read MET while an open proposal,
+had it resolved, would have produced NOT_MET (a wrong MET; the worst case must cover every open
+one); (2) it let a stopped or never-resolving proposal read as harmless, losing the S4 naming;
+(3) it fixed the scheduling symptom (G2) and left A4's lateness case; (4) the F53 gate, fixed for
+CL-828 against the OLD reader, went red again the day CL-825 landed. Each is a test below.
+
+### The options, each broken ALONE on our stores
+
+- **O0 — today's reader (any in-wait due proposal blocks).** On our stores: blocks 3 of 16 nights,
+  each on a proposal that could not count. B1: it withholds a verdict the open proposal could not
+  move (G3), measured. B2: its block depends on the hour the nightly runs relative to the sweep
+  (G2), measured; a reading that changes with scheduler order is not a property of the loop.
+  B3 (A4's sim, carried by section, not re-run): 79% AWAITING at q 0.50, s 0.10. Stands only as the
+  baseline.
+- **O1 — A4's candidate: the tipping point on EVERY unresolved due proposal, no bound for
+  blocking.** NOT_MET on observed alone; MET only if Rule A still holds with each open due proposal
+  counted a LOSS in its sweep date's occasion; otherwise UNMEASURED, each blocker named by its own
+  reason (in-wait AWAITING_HORIZON, past-bound STOPPED_SERIES). On our stores: identical to O0 today
+  (BELOW_FLOOR caps every night; no class has 5 occasions). B1: an UNRESOLVABLE-bound proposal
+  imputed a LOSS is an outcome it cannot have (Rule A: *"only a claim that can fail counts"*) —
+  on our stores all three blockers are such; imputing a LOSS for them is harsher than the rule, so
+  O1 must not impute on a claim that cannot count. B2: it drops the ruled clause's literal reading
+  ("every proposal past its horizon resolved") for MET; the defence is that MET is reached only
+  when the open ones cannot tip it, the clause's purpose. B3: a worst case taken by sweep-date
+  occasion is monotone (an imputed -1 is the minimum value an occasion member can take), so a
+  later real resolution can never turn an O1 MET into NOT_MET on the same proposals; measured as a
+  property of `rule_a_class`'s occasion mean, to be planted.
+- **O2 — cohort reading:** Rule A over the proposals raised before the oldest open due proposal's
+  sweep date, as of that date. On our stores: the universe cohort before 2026-11-25 holds 3
+  resolved, 0 counted — BELOW_FLOOR, same as O0. B1: it discards every later resolved proposal (a
+  loss of information, and a stale `as_of` under a slow series: a 126-bar regime proposal would
+  freeze the cohort for months). B2: it can read MET on an old cohort while newer resolved ones
+  lose (must be guarded by NOT_MET on all observed, which O0 already does). Dominated by O1 on
+  information; kept for step 2 only as the vintage-analysis precedent.
+- **O3 — a grace period:** an open due proposal blocks only for G days past its horizon (G = one
+  sweep interval), then O1's tipping point. On our stores: G = 1 day removes all 3 blocks. B1: G
+  is a NEW NUMBER in a decision path (drill step 6), and it re-opens S4's ruled bound H (0ba0a135)
+  by adding a second, shorter one. B2: inside G it is O0 and outside it is O1, so it is O1 with an
+  extra night of O0; it buys nothing O1 does not, except a shorter detail line.
+- **O4 — skip an open proposal whose claim cannot count whatever its outcome** (a universe
+  proposal not applied by its horizon; any `passes_floor` 0), and keep O0 for the rest. On our
+  stores: removes all 3 blocks, exactly. B1: answers G3 only; a late regime sweep or an in-bound
+  stopped series still blocks (A4's case). B2: "cannot count" must be decided BEFORE the outcome
+  from the raised row and the record of application, or it is a hindsight label: for the universe
+  class, `shadow_proposals` resolves UNRESOLVABLE when not applied before the horizon, so the fact
+  is fixed at the horizon, before resolution — the classifier must read it from the application
+  record (the `decided` rows `scripts/proposal_decide.py` appends, read at
+  `shadow_proposals.py:443`: `if_applied` is scored only for `applied_by_hand` dated on or before
+  the horizon tick), never from the resolved row. The regime class has no such case: both heads
+  are scored on the same bars whatever a human does, so every due regime proposal can count until
+  its own resolution says otherwise.
+- **O5 — reorder the nightly after the sweep** (G2 alone). B1: a scheduling change to a standing
+  loop, outside this cluster's code, and a reading still order-dependent on a late or failed sweep.
+  B2: on our stores removes all 3 blocks, but only while the sweep never fails. Not a reader fix;
+  recorded and not carried.
+
+**What step 1 leaves standing:** O1 and O4, and their composition (O4's "cannot count" exclusion
+before O1's tipping point). O0 is the baseline; O2 is dominated; O3 adds a new number for nothing
+O1 lacks; O5 is outside the reader.
