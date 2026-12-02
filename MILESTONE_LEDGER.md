@@ -115416,3 +115416,41 @@ FILES. adaptive_apex/health/plant_weekly.py, tests/test_cl1028_plant_harness_dar
 
 LEFTOVERS: whether CREATE_BREAKAWAY_FROM_JOB ends the darkness is unproven — `LIMIT — the 2026-12-06 weekly tier reads it through HC.plants.harness, and a second AMBER week means the cause is still open`
 LEFTOVERS: HC.plants.leak and the CAPABILITY items P3.1 and P4.2 still read the newest sound seed as the week's exercise with no age of their own — `LIMIT — the harness receipt now names the age beside them, and each reader's own aging is not built here`
+
+## Addendum 1504 — F208 / CL-729 BUILT PROVISIONAL at 5d1055b0: the attention index's yield becomes `fh|300`, each patch's judged-pass rate shrunk toward a within-class regression on its hit yield, fitted once per phase and frozen, with the measured depletion scale 300 on the live path; R-CL729-1 READY and unruled (session A15, worktree wt-A15, 2026-12-02)
+
+Session A15, worktree wt-A15. Cluster F208-ATTENTION-INDEX-SURROGATE, row CL-729, dispatched 2026-12-02 from batch B-2026-12-02 (Hussain, 2026-12-02: "batch approved and sessions cleared with build order called"). Built PROVISIONAL under Hussain's direction of 2026-11-20 (ledger 0766b79b) at amos-assistant's correction of 2026-12-02 (four steps, solve the ruling, build the recommendation provisional, send it with its break-test).
+
+**The four steps, fresh** (`research/R-CL729-fresh-four-steps.md`, `tools/ask_readiness.py` READY): A2's note `research/R-CL729-index-terms.md` read NOT READY (its step 1 landed after its pre-registration), so its findings were carried by citation and the steps re-run in order: step 1 f674371c, step 2 90861651, step 3 1400efee, pre-registration 76daaf4c, gate committed alone 25a1ad0b (`scripts/mc_cl729_fresh_step4.py`), results 8b3e94c0.
+- Step 1, on copies of the live stores taken 2026-12-02 11:01Z: the live index still ranks least-mined first (Spearman with depletion 0.982 on tick 2026-12-02); the within-class slope holds (beta 11.0, interval 6.25 to 15.5). A forward test at an a-priori cut (2026-11-17T11:25) gave 0 passes in 2,109 later attempts, rejecting no depletion (P 0.008), with depletion 300 at P 0.098.
+- Steps 2 and 3: a prior-data conflict remedy K was proposed for the case where fh ranks equity/HK/unclassified first on 0 passes in 233 (P 0.0047 under its own prior).
+- Step 4 GREEN on seeds 1729, 2208 and 1994043212: the plant read RED, the twin held, `fh|300` was chosen (mean value over oracle 0.7805 against shipped 0.4852), and K was dropped as a finding (it changed nothing material, -0.0008 to +0.0015).
+
+**What was built** (5d1055b0):
+- `adaptive_apex/prospecting/pass_yield.py` (new): `fit_boundary` (beta and class rates by Poisson ML over the measured patches; beta set to 0 and said when its 95% profile interval covers 0), `fh_rate`, `apply` (feeds the fh rate as finds, rescaled so the pool mean equals the pool hit yield, the simulation's feed), and `frozen_fit`/`load_fit`/`store_fit` (one fit per phase in a new append-only E-class store of the prospecting loop (index_boundary_fits, git-ignored); the first row for a phase is the one read). Report (iv): every 0-pass patch whose synthetic rate expects at least 3 passes is named in the fit and printed; nothing acts on it.
+- `adaptive_apex/prospecting/attention_index.py` `attention_index` and `adaptive_apex/prospecting/focus_allocator.py` `allocate_attention`: an optional `depletion_scale` with its required basis. None keeps the a-priori 24 exactly, so `DEPLETION_SCALE`, every gate that reads it, and every existing test are unchanged.
+- `scripts/run_prospecting.py`: `--index-terms fh300` (the default) feeds the fh yield and depletion 300 on the live allocator. `--index-terms shipped` restores the shipped index exactly. A phase with no measured patch falls back to shipped and says so.
+- `.gitignore`: the new store, an E-class live store by `live_stores.classify`.
+- `tests/test_cl729_fh_index.py` (new, 12 tests). The plant: two patches with equal hits and unequal passes read the same index on the shipped path (the fault), and fh ranks the one with passes above. On HEAD the plant fails at import, because the module does not exist. The twin: the fed yield keeps rung-1 units.
+
+**What the mechanism does that no check requires (R3):** the boundary fit is frozen for the phase and recorded as a row a reader can re-derive; beta collapses to the class-shrunk posterior where the data cannot sign it; and the edge conflict is named every phase where a sitting can see it.
+
+**Break-test (seven items), carried from A2 section 11 and the fresh note section 3, with what changed:**
+- Reused holdout: the fit is in-sample, frozen for the phase, and gates nothing.
+- Hindsight labels: none; the fit reads rows written before it.
+- Small N: 37 passes over 16 patches with 100 or more attempts, and 0 passes in the 2,109 attempts since 2026-11-17. The beta interval excludes 0. N0 = 500 keeps a patch's own rate subordinate until about 500 attempts.
+- Uncounted trials: A2's two gates and this gate, all pre-registered. Adoption counts as one KC4 trial if ruled.
+- Cost: none; attention is unmetered.
+- Settled ruling re-opened: P-R24's scale, a priori grade E. The new number is the ruling asked, and the build keeps 24 for every other caller.
+- Duplicated module: none. `capability_inventory --check` for "pass yield" and "boundary fit" found none. CL-718's d reads the same pass counts as its own comparator. The echo between the two is accepted as the slope's standing test (A2's (i)).
+
+**Tests.** `tests/test_cl729_fh_index.py` 12 collected, 12 passed. Focused set (`tools/suite_time.py focused` over the five changed files): 248 collected, 248 passed; live lane 1 collected, 1 passed.
+
+RULINGS: none yet. R-CL729-1 (adopt `fh|300`: the index's yield becomes the judged-pass rate shrunk toward a within-class regression on hit yield, fitted per phase; P-R24's depletion moves 24 -> 300; one KC4 trial; A2's (i) to (v); alternatives `post|300` and status quo) is READY and unruled, with Hussain via amos-assistant. It is built PROVISIONAL here. The live act, standing loops running this code from a release, waits on his word.
+
+LEFTOVERS: report (iv) names equity/HK/unclassified (0 in 233, about 5.4 expected) and acts on nothing — `LIMIT — by design: R-CL729-fresh section 5, the remedy K was immaterial in simulation (fhK minus fh -0.0008 to +0.0015)`
+LEFTOVERS: remedy H, a heavy-tailed prior, is not built — `LIMIT — no Poisson-gamma form was read (O'Hagan and Pericchi 2012), LIMIT L8 of the note`
+LEFTOVERS: option C, two-level class means, is not built — `LIMIT — below MATERIAL (+0.018, A2 section 14), offered to Hussain with R-CL729-1`
+LEFTOVERS: one depletion scale for all classes — `LIMIT — small N per class (A2 L6), forex alone prefers none`
+
+FILES. Build 5d1055b0: `adaptive_apex/prospecting/pass_yield.py` (new), `adaptive_apex/prospecting/attention_index.py` (`attention_index`), `adaptive_apex/prospecting/focus_allocator.py` (`allocate_attention`), `scripts/run_prospecting.py` (the allocator, `--index-terms`), `.gitignore`, `tests/test_cl729_fh_index.py` (new). Research: `research/R-CL729-fresh-four-steps.md`, `research/measure_cl729_fresh_step1.py`, `scripts/mc_cl729_fresh_step4.py`, records under `artifacts/cl729_fresh/`. `adaptive_apex/governance/fold_notes/F208-ATTENTION-INDEX-SURROGATE.json`. `MILESTONE_LEDGER.md` (this addendum).
