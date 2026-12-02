@@ -115256,3 +115256,47 @@ RULINGS:
 LEFTOVERS: CL-1015 waits on R-CL1015-1 (patches research/R-CL1015-S-arm-red_cause.patch and research/R-CL1015-S-arm-tests.patch)
 
 FILES. Pre-registration dcd8b4ce: `research/R-CL987-CL1015-turn-persistence.md`, `research/measure_cl987_cl1015.py`, `scripts/mc_cl1015_hint_persistence.py`. Gate fix 8c55f191: `scripts/mc_cl1015_hint_persistence.py`, `artifacts/mc_cl1015_hint_persistence/` (run1 to run4). Build 97ff9599: `adaptive_apex/governance/red_cause.py`, `adaptive_apex/governance/handoff_check.py` (`attribution_of`, the FOLD note), `tests/test_cl987_gate_turn_persistence.py`, `research/replay_cl987_attribution.py`, `research/R-CL1015-S-arm-red_cause.patch`, `research/R-CL1015-S-arm-tests.patch`, `research/R-CL987-CL1015-turn-persistence.md` (results appended).
+
+## Addendum 1501 — F213 / CL-779 BUILT PROVISIONAL on R-CL779-1: every creation judgement now states its priced span beside its available span and the convention its cost was charged under; the recommendation is no backward registration, and the priced span research needs is the decision date (session A13, worktree wt-A13, 2026-12-02)
+
+**The hand.** F213-PRICEABLE-SPAN, row CL-779 (carrying G39 `CP-PRICEABLE-SPAN`), dispatched to A13 from batch B-2026-12-02 (Hussain, 2026-12-02: "batch approved and sessions cleared with build order called"). The dispatcher labelled it research only to station 3, because the row needs a ruling. Built PROVISIONAL under ledger 0766b79b on a READY four-step note, per amos-assistant's word of 2026-12-01: build the recommendation, send it with its break-test, and stop only at an act of Hussain's own. Nothing here registers a schedule. That act is his, and the recommendation is not to take it.
+
+**The four steps** (`research/R-CL779-priceable-span.md`, `tools/ask_readiness.py` READY):
+- **Step 1, d2ac8fd5.** Measured on the live stores with `research/measure_cl779_priced_span.py`. The registry holds 70 schedules, the earliest still 2026-05-31. Of 1,396 creation-loop judged rows since 2026-10-12, whose series median is 26.7 years, none has more than 2.83% of its span inside any registered schedule. So G39 understates its own gap: it is not only BTC's history that cannot be costed, but every judged series. Two conventions coexist and neither says which it uses. Creation charges the decision-date figure to every bar (`cell_cost.registry_cost(as_of=run_on)`). `price_window` prices each bar at its own date and counts the rest ASSUMED. Each option was broken alone:
+  - O1, register backward: there is no fill to verify against, it changes no creation judgement, and it would loosen `price_window`.
+  - O2, refuse to judge outside the priced span: at most 0.19 years of any series is priced.
+  - O3, truncate to an era: it needs an era cost the stores cannot give.
+  - O4, estimate each era's cost from our own bars: the readings track 2008 and 2020 volatility, and 157 of 370 equity name-years are not identified at all.
+- **Step 2, 53304e6a.** Graded sources, every one used to decide quoted from full text via `research/F10-literature-leg.md`: Patton & Weller 2020 (A), Chen & Velikov 2023 (A, pp.5 and 28), Hasbrouck 2009 (A), Abdi & Ranaldo 2017 (A). The contrary source is Frazzini, Israel & Moskowitz 2018 (B: AQR, which sells factor funds). Six abstract-only finds are marked NOT USED.
+- **Step 3, 214b88e1.** The recommendation, PROVISIONAL R-CL779-1.
+- **Step 4.** Pre-registration 44b542e3, then the gate `scripts/mc_cl779_priced_span.py` committed alone at 70d6331a, then results ba69bc30. Verdict ADOPT: GREEN 0 mismatches of 2,000 worlds on each of seeds 779, 20261202 and the fresh 2026120212; plants P1-P5 caught on 99.80% to 100% of their worlds, against a 99% rule; the structural check that the rule takes and returns no cost passed.
+
+**The gap (R3).** The creation loop charges every bar of a decades-long series one figure, resolved on the judgement day, from schedules that began in 2026. No judged row said so, or said how much of its series any schedule covered. A decision-date figure charged to 1990 therefore read the same as a figure measured in 1990.
+
+**What was built** (commit ba1df8c3; claim F213-PRICEABLE-SPAN, PROVISIONAL, on that note):
+- `adaptive_apex/research/cell_cost.py` gains `priced_span` and `cost_record(span=...)`. The block carries:
+  - `convention` `decision_date` and `charged_as_of`;
+  - `registered_from`: the earliest schedule known by that day, found through T2's own matcher `testing.cost_dial._candidates`, crypto `.CC` alias included;
+  - `series_first`, `series_last` and `available_bars`;
+  - `priced_bars`, counted exactly from the consumed dates, and `priced_share`;
+  - `gates: false`.
+- `scripts/loop_background.py` `run_cell_pipeline` passes the span over the same `series` the judge's `data.consumed` digest covers.
+- The four existing cost fields are unchanged with or without the span.
+- **What it does that the check does not require:** G39 asks for the priced span as a figure. The block also names the convention and counts bars exactly rather than by calendar share.
+
+**Tests.**
+- `tests/test_cl779_priced_span.py`: 6 collected. All 6 are RED on HEAD's code (AttributeError for the five rule tests; the wiring test finds no span) and all 6 GREEN with the build.
+- Focused set (`tools/suite_time.py focused` over the three paths, before the commit): 2,182 collected, 2,180 passed, 1 skipped and 1 failed. The failure was the worker running `tests/test_done_index.py`, killed when the previous session ended ("node down: Not properly terminated"), with no assertion; that test is a slow git-blame build of the live ledger (F22 / CL-698), not a hang, and the faulthandler dump at 240 s shows it inside `done_index._git`.
+- `tests/test_done_index.py` re-run alone: 49 collected, 48 passed, 1 failed. The failure is a PEER red on live state, not this build: `test_no_row_in_the_register_is_a_false_done` reads vault `05-build/open-items.md` line 276, L10 `CR-GOV-READINGS`, whose Status cell begins *"BUILT - ~~OPEN~~ FIXED 2026-12-02"*, and the verifier says *"claims BUILT with no date, so there is nothing to verify the commits against"*. That cell is F140's (A12's close of L10). No register file is in this build. It is routed to amos-assistant for its owner.
+
+RULINGS: R-CL779-1 PROVISIONAL, self-resolved and built, for Hussain's confirm:
+1. No backward registration: the registry stays the record of what this account pays from its first verified fill.
+2. The priced span research needs is the decision date, which T2's oracle prices. `price_window`'s bar-date convention stands for library backtests (CL-222, not re-opened).
+3. The span block, built as above.
+4. The era risk (Chen & Velikov: long-sample net results are sample-period sensitive) is gross-edge stability. It is routed to the existing walk-forward with holdout, `regime_conditional` and `forward_edge_check`, with no new number.
+
+Break-test: step 3's seven items. Each is clean: it changes no figure and re-opens no ruling, and it reuses T2's matcher rather than duplicating resolution. If Hussain says no to 1 or 2, the span block stands either way; only G39's dated route changes.
+
+LEFTOVERS: none
+
+FILES. Built in ba1df8c3: `adaptive_apex/research/cell_cost.py`, `scripts/loop_background.py` (`run_cell_pipeline` only), `tests/test_cl779_priced_span.py`. Landed after this addendum: `adaptive_apex/governance/fold_notes/F213-PRICEABLE-SPAN.json`. This addendum: `MILESTONE_LEDGER.md`. The research was committed earlier: `research/R-CL779-priceable-span.md`, `research/measure_cl779_priced_span.py`, `scripts/mc_cl779_priced_span.py`, `research/R-CL779-gate-run-20261202.json`. Vault: CL-779's Status cell.
