@@ -649,3 +649,120 @@ than dropping at a repair.
   W = 28 is CL-270's window reused, PROVISIONAL.
 - *An existing module it duplicates:* none. The gate imports the shipped record and phase calendar;
   A14's `mc_cl114_1_enrolment.py` simulates enrolment, not stepping, and is not re-run.
+
+## 6. Step 4c — results, against the pre-registration at e8424bd1, gate af0a8dfb (2026-12-02)
+
+Gate `scripts/mc_cl914_ladder_step.py`, blob `073e612b1d63d2a808bef8924baeba9699866526`, unchanged
+since its own commit af0a8dfb, which carried nothing else and landed after the pre-registration
+e8424bd1. It was compiled and not run before that commit. Run by A8 on 2026-12-02 with `--root` the
+live tree, read-only. Fixed seeds 914 and 20261202; fresh seed 1369192453, drawn at run time from the
+operating system and never run before. No bar was changed. Runtime about 12 s a seed.
+
+**Verdict: FAIL, on I2 in the CLUSTERED arm, on all three seeds.** Every other invariant holds on
+every seed and arm.
+
+| | Invariant | Bar | 914 | 20261202 | fresh 1369192453 | Holds |
+|---|---|---|---|---|---|---|
+| I1 independent | NEW suites, false promotions: (S7) vs (S5) | (S7) lower | 0.256 vs 0.344 | 0.244 vs 0.300 | 0.260 vs 0.328 | yes |
+| I1 clustered | same | (S7) lower | 0.570 vs 0.640 | 0.588 vs 0.648 | 0.568 vs 0.612 | yes |
+| I2 independent | (S7) lift share, repaired minus unrepaired | at least 0.10 | 0.958 - 0.819 = 0.140 | 0.985 - 0.808 = 0.177 | 0.988 - 0.813 = 0.175 | yes |
+| I2 clustered | same | at least 0.10 | 0.983 - 0.992 = -0.008 | 1.000 - 0.990 = 0.010 | 0.993 - 0.981 = 0.012 | **NO** |
+| I3 | (S0): lifts and promotions | 0 | 0 | 0 | 0 | yes |
+| I4 | leg L: clean-run counts from the ledgers, twice | ALIVE 13, ARCH 48, CORRECT 2, DL 26, GROUNDED 15, PRODUCTIVE 5 | exact, identical | exact, identical | exact, identical | yes |
+| I5 | leg L: nights at RED_TRIGGER under (S7), every checker | 0 | 0 | 0 | 0 | yes |
+| I6 | planted: two calls on one boundary night | AMBER_ONLY | AMBER_ONLY | AMBER_ONLY | AMBER_ONLY | yes |
+
+(n per arm: 500 NEW worlds; quarantined worlds per arm 257 to 651, repaired and unrepaired about
+evenly split.)
+
+**The plants, each on both fixed seeds, each FAILS as it must.**
+
+- `--plant-nightly-promotion`: I1 fails in both arms; (S7) equals (S5) exactly (0.344 vs 0.344;
+  0.300 vs 0.300).
+- `--plant-no-guard`: I6 fails; the second call on the boundary night promotes the lifted suite.
+- `--plant-window-from-state`: I4 fails; every derived count reads 0 (DOUBLE_LOOP 0, not 26).
+
+**I7, reported, not a bar.**
+
+- *False promotions, NEW suites* (seeds in order): (S1) and (S5) identical, 0.344 / 0.300 / 0.328
+  independent and 0.640 / 0.648 / 0.612 clustered; (S7) 0.256 / 0.244 / 0.260 and 0.570 / 0.588 /
+  0.568. *CARRIED suites:* (S1) 0.262 / 0.308 / 0.300 and 0.600 / 0.600 / 0.596; (S7) 0.152 / 0.170 /
+  0.152 and 0.474 / 0.484 / 0.476.
+- *Median nights quarantined, among quarantined worlds:* (S0) 523 to 608; (S1) 1; (S5) and (S7) 28.
+- *Lift share within 120 nights:* (S1) 1.0 repaired and unrepaired, every arm; (S5) equals (S7).
+
+### What the results say
+
+1. **The pre-registered consequence of I2 failing is taken as written:** the 28-run exit is restated
+   in the ask as an **EXPIRY, not evidence of repair**, and W = 28 is flagged as unsupported as
+   evidence. For a checker whose false alarms come in bursts, a repaired and an unrepaired suite leave
+   quarantine at the same rate (differences of -0.008 to 0.012). For an independent checker the window
+   does read repair (0.14 to 0.18). Our record clusters (PRODUCTIVE: 16 in one night; four of six
+   checkers had two or more alarms on one night, 1.1), so for our checkers the honest description is
+   an expiry. Gruber (2.1, the other way) is borne out. What the exit still does is what the
+   literature and CL-270 asked of it: a quarantine that ends.
+2. **I1 holds, so decision 2 of step 3 stands:** looking at promotion on the phase boundary lowers
+   false promotions against nightly looks on every seed and arm, by 0.04 to 0.09 for new suites and
+   0.11 to 0.15 for carried suites. It is a reduction, not a cure.
+3. **The I7 finding that bears on everything: once ANY rule steps, H12's gate promotes detectors whose
+   true rate is above the floor in a quarter to three fifths of new-suite worlds.** This is A14's STEP 4
+   RESULTS 2 measured under the stepping rules, and it is the H12 statistic, not the boundary (Break
+   S7-4; (S6)). It does not reach our six suites (I5: 0 nights at RED_TRIGGER on the record; each is at
+   least 740 runs from eligibility). It would reach a checker enrolled later with a clean start, which
+   is the case `NOT_ELIGIBLE_FOR_RED` was built to stop and is why R-CL914-2 recommends keeping it.
+4. **I4 and I5 hold on the live record:** the clean-run count is derivable from the two ledgers, exactly
+   and repeatably, and (S7) changes nothing a loop reads on any night of the record.
+
+### Scenarios the research covered, checked against the gate
+
+Covered: repeated looks at a fixed criterion (I1, I7: nightly against a pre-set schedule); a clean
+streak as weak evidence of repair (I2, both arms); an absorbing stand-down (S0's median 523 to 608
+nights against 28); immediate demotion with delayed promotion (the (S7) wrapper; I6). Not covered, as
+pre-registered: whether a lifted quarantine changes what anyone does; H12's statistic itself; a
+checker whose rate drifts slowly.
+
+### The ask as it now stands (for amos-assistant; built PROVISIONAL, see section 7)
+
+**R-CL914-1.** What is a boundary for a nightly suite?
+
+- **(S7), recommended:** every night, once, for demotion and for leaving quarantine; the first night
+  of a new phase (`phase_calendar`) for promotion. Quarantine ends after 28 clean runs since the last
+  false alarm with recall 1.0, counted from the ledgers. **The 28-run exit is an EXPIRY, not evidence
+  of repair** for a checker whose alarms cluster (I2 failed in that arm); W = 28 is CL-270's window
+  reused, PROVISIONAL. Break-test: steps 1 and 1 again on the live record; gate af0a8dfb FAIL on I2
+  clustered only, with the pre-registered consequence taken; three plants RED.
+- **(S0):** never step. Safest for the loops; leaves R-7's "until" false and four quarantines (median
+  523 to 608 simulated nights) without end.
+- **(S1):** nightly as shipped. Quarantine becomes a one-night penalty (median 1 night).
+- **(S5):** as (S7), promotion looked at nightly: more false promotions on every seed and arm (I1).
+
+**R-CL914-2.** Does ruling R-CL914-1 also empty `NOT_ELIGIBLE_FOR_RED` (ARCHITECTURE, DOUBLE_LOOP)?
+Recommended **keep the bar**: under (S7) both are at least 740 runs from eligibility, so lifting it gains
+nothing for two years, and result 3 shows what the gate admits on a clean stretch.
+
+**Raised, not decided:** H12's 60-run point-rate gate admits over-floor detectors in 0.24 to 0.65 of
+new-suite worlds under any stepping rule (result 3). A bound valid under repeated looks ((S6)) is a
+change to H12's settled working and goes by its own row.
+
+## Reconciliation (code, vault, research)
+
+- **Code** (what runs): the step exists (`step_at_boundary`) and nothing calls it; four suites sit in
+  a quarantine whose exit conditions they meet.
+- **Vault and ledger** (what was ruled): R-7 rules the board inert *until* a suite earns RED; CL-270
+  ruled an absorbing stand-down a defect elsewhere in the estate; the CL-914 row asks what a boundary
+  is. The disagreement with the code is an UNBUILT INTENT (the step was written and never wired), not a
+  stale document.
+- **Research** (what is known): no source gives a boundary or a re-admission length; the A sources
+  agree that a fixed criterion looked at repeatedly inflates false passes; a clean streak is weak
+  evidence of repair. The one place the research overturns an assumption is the shipped repair path's
+  *"recall re-measured at 1.0"*: recall is re-measured at 1.0 every night by the drill, so as a repair
+  test it is always passed and tests nothing.
+
+**Simulation leg:** scripts/mc_cl914_ladder_step.py
+
+**Agreement:** the three legs agree that the ladder must step (code: unbuilt intent; vault: R-7 and
+CL-270; research: an absorbing quarantine erodes detection) and that promotion should be looked at on
+a pre-set schedule (research A; gate I1). They DISAGREE on what the exit means: the vault's precedent
+(CL-270) treats a clean window as enough to re-open, and the research (Gruber) and our own gate (I2
+clustered) say a clean window does not tell repair from quiet for a checker whose alarms cluster. The
+build takes the exit as an expiry and says so; it does not claim the window reads repair.
