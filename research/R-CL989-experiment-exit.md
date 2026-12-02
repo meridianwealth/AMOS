@@ -5,7 +5,7 @@ Dispatched from batch B-2026-12-02b (Hussain, 2026-12-02: "all 14 with the four 
 provisionally"). Research to station 3, then the four steps, then a PROVISIONAL build. Keeping or dropping the
 figure check itself is Hussain's: it is a spend (the row's own ruling cell).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Station 1 — RE-VERIFY (R4 steps 1-6, run today)
 
@@ -167,3 +167,40 @@ where the coordinator's next turn reads it, or it is spend with no effect.
 
 **What survives step 1 for R-CL989-2:** E2, with two breaks to repair in step 3 (under-collection; where the DUE
 line lands). E3 is dropped (a settled ruling it re-opens). E1 is a subset of E2.
+
+## 11. Step 2 — research at each break, sources quoted from full text, measured on the stores
+
+A research leg (read-only, 2026-12-02) fetched and graded the sources. Grades on the A/B/C/E scale of addendum
+411. Quotes are verbatim from what the fetch returned; depth is stated, and an abstract-only source is said so.
+
+| Grade | Source | Depth | Quote | Scope (what it does not show) |
+|---|---|---|---|---|
+| A | ICH E9, Statistical Principles for Clinical Trials (FDA notice, 63 FR, 16 Sep 1998), §4.5 and §3.4 | full text | "The stopping guidelines and their properties should be clearly described in the protocol or amendments." ... "Deviations from the planned procedure always bear the potential of invalidating the trial results." | a consensus standard, not a measurement; clinical trials |
+| A | Ancker et al. 2017, BMC Med Inform Decis Mak 17:36, doi 10.1186/s12911-017-0430-8 (ARGUES THE OTHER WAY) | full text | "Likelihood of reminder acceptance dropped by 30% for each additional reminder received per encounter" "and by 10% for each five percentage point increase in proportion of repeated reminders". "The newly deployed reminders did not show a pattern of declining response rates over time" | one clinical network, 112 clinicians; EHR reminders, not software owners |
+| A | Mahdavi-Hezaveh, Dremann & Williams, Empirical Software Engineering, doi 10.1007/s10664-020-09901-z (arXiv:1907.06157) | full text (ar5iv) | §5.1 C1.3, a practitioner: "Our feature flags tend to pile up and we have to occasionally have a 'purge' of flags that no longer seem relevant" ... "but it's always next week." §5.1 C1.1 time bombs: "We did not find any specific examples in company-specific artifacts." | practice frequencies (clean-up the least used: 3% of 38 company artifacts); does not measure whether expiry or reminders work |
+| B | Ramanathan et al., "Piranha: Reducing Feature Flag Debt at Uber", ICSE-SEIP 2020, and the Uber blog of 17 Mar 2020. Uber sells no tool but reports on its own open-source tool | abstract + blog in full | "generated code cleanup diffs for 1381 flags (17% of total flags)" ... "65% of the diffs landed without any changes". Blog: it "periodically (in our case, weekly) generates diffs and tasks to cleanup stale feature flags"; "The diff is assigned to the author of the flag for further inspection." | one company, no control arm; staleness by inactivity, not a declared end |
+| B | Hodgson, "Feature Toggles", martinfowler.com, 9 Oct 2017; an independent consultant selling software-delivery consulting | full text | "Other teams put 'expiration dates' on their toggles." Some create "'time bombs' which will fail a test" if "a feature flag is still around after its expiration date." | lists mechanisms with no evidence any works |
+| C | Berman, "The Paradox of Counterterrorism Sunset Provisions", 81 Fordham L. Rev. 1777 (2013) (ARGUES THE OTHER WAY) | abstract only | "the failure of sunsets to prompt meaningful reevaluation of post-crisis counterterrorism measures" ... "sunsets have the opposite effect." | an argument from US statutes; abstract only, so graded C here and not leaned on |
+
+**At each break of step 1:**
+
+- **E0 (the sentence carries the exit) lapses: SUPPORTED.** Mahdavi-Hezaveh (A) finds clean-up the least
+  practised category and quotes "always next week"; our two of two reserved-exit weeks are the same shape.
+  ICH E9 (A) requires the end and what happens at it to be fixed in the protocol, which our rulings did in words
+  and our code did not carry.
+- **What works (E2's shape): only one measured mechanism exists,** Piranha (B): periodic, generated, and
+  assigned to the OWNER with the work attached (a diff, not a bare nag). Our analogue: the DUE line goes to the
+  owner of the exit (the coordinator, who presents to Hussain) with the measured summary attached, so presenting
+  it needs no new session work.
+- **E2's consumer break (pre-mortem 2 and 3): the other way, measured.** Ancker (A): acceptance falls with the
+  NUMBER of reminders per encounter and with repetition, while a single new reminder did not fade. So: one line per
+  due experiment, shown once per session start and only for the coordinator, never per turn, and none when nothing
+  is due. Berman (C, not leaned on) warns that a forced review becomes a rubber-stamp renewal; the shaping we take
+  is that a disposition must carry Hussain's words and a keep must carry its own next window, never a silent
+  renewal.
+- **E3 (auto-exit) and time-bomb tests:** Hodgson (B) lists time bombs that fail a test; Mahdavi-Hezaveh found
+  none in practice. Here a failing test would break the suite (S1) on a date, and auto-exit re-opens the two
+  rulings (step 1). Both stay dropped.
+- **R-CL989-1 (keep or drop):** no source bears on the figure checker's value. The consumer break stays measured
+  on our stores only (section 1): what is kept must reach the coordinator's next turn.
+- **Not found:** no peer-reviewed comparison of auto-expiry against reminder-and-review for software trials.
