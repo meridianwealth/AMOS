@@ -141,6 +141,13 @@ def binding(session, cwd: str):
     return lines, unread
 
 
+#: F119 / CL-1031: the SessionStart `source` values of a session whose own
+#: process already ran, so its registry entry exists and is its nearest live
+#: ancestor entry. "startup" is left out (see `collision_lines`); an event with
+#: no `source` reads as before.
+ANCESTRY_SOURCES = ("resume", "clear", "compact")
+
+
 def collision_lines(event: dict, session, sessions_dir=None) -> list:
     """F119 / CL-643: one line when ANOTHER live Claude Code session runs under
     this session's declared name (two windows, or two resumes, under one name),
@@ -158,6 +165,19 @@ def collision_lines(event: dict, session, sessions_dir=None) -> list:
     from adaptive_apex.governance import shell_law as SL
     entries, _ = SI.read_registry(SL.SESSIONS_DIR if sessions_dir is None else sessions_dir)
     own = [e for e in entries if e.session_id and e.session_id == event.get("session_id")]
+    if not own and event.get("source") in ANCESTRY_SOURCES:
+        # F119 / CL-1031: a RESUMED session's hook event carries a NEW session
+        # id while its registry entry (one file per claude.exe pid) keeps the
+        # original, so no entry matched and the session counted ITSELF (2026-12-02,
+        # every resumed builder told its own pid was a namesake). Find it as the
+        # commit route does (`session_identity.observed`): the nearest live
+        # registry entry among this hook's process ancestors. Only for a session
+        # that already ran (`ANCESTRY_SOURCES`): at a fresh start its own file may
+        # not be written yet, and the nearest ancestor entry could then be an
+        # OUTER session that launched this one, whose name a real collision has.
+        table = SI.process_table()
+        found = SI.observed(entries, SI.ancestors(os.getpid(), table)) if table else None
+        own = [found] if found is not None else []
     viewers, others = SI.counted_namesakes(session, entries, actor=own[0] if own else None)
     if own:
         viewers = [e for e in viewers if e.session_id != own[0].session_id]
