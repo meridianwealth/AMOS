@@ -117029,3 +117029,29 @@ RULINGS: none taken, none needed (row `eng | no`).
 FILES. `scripts/mc_cl577_rule_programme.py`, `tests/test_cl996_rule_programme_gate.py`, `research/R-CL996-cl577-gate-register-drift.md`, `research/cl996/` (dc59b782); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1544 — F177 / CL-702 after R-CL702-1 was RULED (option (1), addendum 1539): the remote restore proof BUILT and rehearsed on the real archive; the remote does not carry the archive yet, so a push is owed (Hussain's call) before the proof and the 7-day hold; the S6 dated note drafted for his act; nothing removed (session A10, worktree wt-A10; 2026-12-02)
+
+**The hand.** F177-PAPER-TEST-LOG-RESIDUE, row CL-702, handed back to A10 by amos-assistant after Hussain's *"yes for item 8"* (addendum 1539, 5b5e716b): `artifacts/paper_test/` is test output; S6 is carved for that folder alone; the archive is kept; its restore is proven from the remote; the original is removed after a 7-day hold, on his recorded word.
+
+**Built, a44e189a.** `tools/store_archive.py remote-verify URL REF COMMIT REL --source SRC_DIR`: clones REF with the nightly's own drill (`backup.remote_drill`, CL-749: COMMIT present and reachable from the cloned head, `git fsck` over every object), reads the archive at REL out of COMMIT as raw blobs (`git cat-file blob`: no checkout, no line-ending filter), and holds every restored file to the manifest AND to the source re-read (`store_archive.verify(source=...)`). New: `store_archive.from_blobs`. What it does that the check does not require: it reuses the nightly's drill rather than a second clone path, and it can be pointed at any archive, ref and remote.
+
+**Rehearsal, NOT the ruled proof.** From a fresh clone of the LOCAL trunk (head 88437fee), commit 6c153f5f6189d6558968c4193a1a291fc140f4e3, against the live `artifacts/paper_test/`: holds; 4 files; 4,409,192,313 source bytes from 640,203 frame bytes; clone 128.8 s. Recorded in `research/R-CL702-paper-test-residue-four-steps.md` section 6.2.
+
+**The remote.** `git ls-remote origin`, 2026-12-02: `refs/heads/m14/kc4-spa-and-library-backtesting` is a323b93c (2026-11-19), 1,347 commits behind the local trunk; 6c153f5f is not its ancestor. A push of the trunk is needed before the remote proof, and pushing is Hussain's call. The 7-day hold (chosen a priori, note section 3.3) starts on the date of a passing `remote-verify` against `origin`; it has NOT started.
+
+**The S6 dated note.** Drafted verbatim in the note's section 6.5. Not written by this session: S6 lives in `CLAUDE.md`, and a request relayed by a peer session does not authorise an edit to the project instructions. It goes to Hussain through amos-assistant for his own act or his word at this terminal.
+
+**Found on the way.** CL-1038 logged through the door (vault 479e157c, door lines 96af2484; cluster F104-NO-BACKUP, owner A15): `backup.remote_drill`'s clear-before-clone `shutil.rmtree` raises PermissionError on git's read-only objects on Windows; the nightly never reaches it (a fresh `TemporaryDirectory` per run).
+
+**Tests.** `tests/test_cl702_store_archive.py`: 11 collected (8 before), 11 passed; the 3 new (twin + 2 plants: altered bytes on the remote, a commit the remote never received) RED on HEAD 5b5e716b, where the verb does not exist (exit 2). Focused with scanners (`tools/suite_time.py focused --scanners --run`): 873 collected, 873 passed; live lane: 4 collected, 4 passed. Earlier this session, the CL-853 fix to `tools/store_archive.py` (f03ff95e): CL-853 + CL-702 tests 14 collected, 14 passed.
+
+RULINGS: R-CL702-1 RULED (addendum 1539, option (1)). Owed of Hussain, not rulings: the push of the trunk carrying 6c153f5f; the S6 dated note's writing (section 6.5 draft); after the remote proof and a 7-day hold, his recorded word for the removal.
+
+LEFTOVERS:
+- the removal of artifacts/paper_test/ on his recorded word after the remote proof and the 7-day hold — `RULING CL-702`
+- the remote restore proof waits on a push of the trunk carrying 6c153f5f — `LIMIT — remote restore proof owed after the push`
+- the S6 dated note is drafted in the note section 6.5 and waits on Hussain's act — `LIMIT — S6 note drafted not written`
+- trade_recorder.UNKEYABLE_DECLARED must cite the archive in the removal's own commit — `LIMIT — declaration names the archive only at removal`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Build a44e189a: `adaptive_apex/governance/store_archive.py`, `tools/store_archive.py`, `tests/test_cl702_store_archive.py`, `research/R-CL702-paper-test-residue-four-steps.md`. CL-853 fix f03ff95e: `tools/store_archive.py`. CL-1038: vault 479e157c (`05-build/open-items.md`), 96af2484 (`adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`).
