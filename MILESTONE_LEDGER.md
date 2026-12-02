@@ -115300,3 +115300,67 @@ Break-test: step 3's seven items. Each is clean: it changes no figure and re-ope
 LEFTOVERS: none
 
 FILES. Built in ba1df8c3: `adaptive_apex/research/cell_cost.py`, `scripts/loop_background.py` (`run_cell_pipeline` only), `tests/test_cl779_priced_span.py`. Landed after this addendum: `adaptive_apex/governance/fold_notes/F213-PRICEABLE-SPAN.json`. This addendum: `MILESTONE_LEDGER.md`. The research was committed earlier: `research/R-CL779-priceable-span.md`, `research/measure_cl779_priced_span.py`, `scripts/mc_cl779_priced_span.py`, `research/R-CL779-gate-run-20261202.json`. Vault: CL-779's Status cell.
+
+## Addendum 1502 — F23 / CL-785 BUILT at 3a4799cf: a decision row carries its key and its data time, a count over rows without one is refused, and the 1.54 million old id-less rows are declared unkeyable by name (register row D10, HC-DQ-DECISION-KEY) (session A4, worktree wt-A4, 2026-12-02)
+
+**Handed** by the dispatcher at A4's close submit F244-20261202T121950Z-398, from batch B-2026-12-02 (Hussain, 2026-12-02: "batch approved and sessions cleared with build order called"): F23-TESTING-ENGINE-LOG, rows CL-785 and CL-809. CL-785's "Needs a ruling" cell reads no.
+
+**The claim was refused, and the cluster was split first.**
+- `tools/fold_claim.py` refused the claim: "F23-TESTING-ENGINE-LOG is ruling-blocked by CL-809".
+- CL-809 is the live order path, and its ruling reads "CL-174's exit design; R-F23-1; hand-trading a quarantined book". A provisional build cannot cover it (ledger 0766b79b).
+- On amos-assistant's word, under the STANDING SPLIT RULE (Hussain "yes", ledger note 2e335c1a), commit 2ad82033 moved CL-809 into the new pooled cluster F268-LIVE-ORDER-PATH-RESIDUE. CL-809 had joined F23 with the F202 / CL-771 sweep (door lines aa9e1f0f).
+- The number came from `fault_intake.shared_cluster_numbers` inside the door lock. F267 is kept for A4's held CL-915 residual draft.
+- The board move is recorded (`assignments.py move`). `fold_clusters --check` before and after differ only in CLUSTERS 241 -> 242.
+
+**The row (R4, with file and quote).**
+- `adaptive_apex/runtime/trade_recorder.py` at 065d11ec: `def record_decision(self, payload: dict) -> None: self._append(self.decisions_path, payload)`. It appended any payload.
+- Route step 3 answered: provenance and its scope. CL-70 (addendum 615) keyed the LIVE bot's row as `symbol@ts` with `ts_origin`. That scope never reached `paper_bot.py`, nor the recorder's own contract.
+- Step 4, the consumers: no production reader of the stores exists. `reconciler.py` reports UNIDENTIFIABLE for id-less rows. DR03 defers the counterparty-act pointer until a per-record key exists.
+
+**Measured on the live tree, 2026-12-02, read only.**
+- `artifacts/live/decisions.jsonl`: 12,513 rows, 11,704,868 bytes.
+- `artifacts/paper/decisions.jsonl`: 129 rows, 131,145 bytes.
+- `artifacts/paper_test/decisions.jsonl`: 1,529,463 rows, 4,405,447,413 bytes, 48 lines not JSON.
+- None of these rows carries `decision_id` or `ts_origin`, nor any clock field at all. So D10's "back-filled from their own content" is impossible, and its other branch, "declared unkeyable by name", is the one taken.
+- The register row's "12,513" is right for the live store and silent on the other two. That is a stale document, reconciled in the note's section 8.
+
+**The gap, named (R3).** Three parts:
+- G1: a writer (paper) appended rows with no key.
+- G2: the recorder enforced no contract, so any new caller could do the same.
+- G3: no reader refused a count, and nothing declared the old rows.
+Today, in the gap's absence, any count over these files is returned over 1.54 million rows that cannot be told apart.
+
+**The build.** 3a4799cf.
+- `adaptive_apex/runtime/trade_recorder.py`:
+  - `record_decision` REFUSES (`DecisionKeyAbsent`) a row without symbol and `ts_origin`, and a supplied `decision_id` that disagrees with `symbol@ts_origin`. That is the estate's one convention, `pipeline._open_decision`'s. It stamps `v = 1`.
+  - `read_decisions` keys and de-duplicates, with duplicates and unreadable lines counted apart.
+  - `count_decisions` REFUSES while any row past the declared prefix lacks the key.
+  - `UNKEYABLE_DECLARED` names each store by path, rows and byte boundary, derived from the data above. A store shorter than its boundary is refused as rewritten (S6).
+- `adaptive_apex/runtime/paper_bot.py` passes `decision_id` and `ts_origin`.
+- `research/R-CL785-decision-key.md`. Its graded sources are Overeem, Spoor, Jansen & Brinkkemper, JSS 2021 (A), and RTS 6 Art. 28 and Annex II (A, by analogy). Arguing the other way: Overeem §4.2 (11 of 19 systems change events) and Johndrow, Lum & Dunson (E, a preprint: some counts can be estimated without identity). That counter-source is recorded, not adopted, because D10's ruled done-when is refusal.
+
+**What the mechanism does that the check does not require.** The WRITER refuses, so a new caller cannot re-create the defect. A key that disagrees with its own row is refused. A shrunken declared store is refused.
+
+**Proof.**
+- Plants: `tests/test_cl785_decision_key.py`, 11 collected, 11 RED on 065d11ec, 11 passed after.
+- The 18 test files that reach the recorder (every test naming PaperBot(, LiveBot(, TradeRecorder or record_decision): 253 collected, 242 passed before (the 11 plants); 253 collected, 253 passed after.
+- Simulation leg: a planted run, because no figure moves.
+
+**Break-test, the seven items.**
+- Nothing is fitted: no holdout, labels, trials or cost.
+- One design was built.
+- No settled ruling is re-opened: CL-70's live key is byte-identical.
+- No module is duplicated: `order_event_log` is the order-EVENT journal; `capability_inventory --check "decision key"` found nothing relevant.
+
+**Claim.** F23-TESTING-ENGINE-LOG, taken after the split, files only.
+
+**D10.** Its done-when is met in full: a key and the data's own time on every new row, the old rows declared by name, and a count refused. Its Status cell is struck to FIXED with this addendum.
+
+**Learn (step 23).** The fault was found by a sweep (F202), not by a human. My own correction: I first asked the assistant for the split at a session address that had restarted, so the ask was lost for about 45 minutes. The route lesson is to address a peer by name, not by the pipe of an earlier message.
+
+RULINGS: none yet; none needed (engineering, the row's own cell reads no).
+
+LEFTOVERS: two decisions on one symbol at one bar on two venues share the key symbol@ts, the estate's existing convention; they are counted once and reported as duplicates, never hidden — `LIMIT`
+LEFTOVERS: a reader that opens a decisions.jsonl with its own json loop bypasses count_decisions; none exists today — `LIMIT`
+
+FILES. Build 3a4799cf: `adaptive_apex/runtime/trade_recorder.py` (module docstring, `DECISION_SCHEMA_VERSION`, `DecisionKeyAbsent`, `decision_key`, `Unkeyable`, `UNKEYABLE_DECLARED`, `DecisionRead`, `read_decisions`, `count_decisions`, `TradeRecorder.record_decision`), `adaptive_apex/runtime/paper_bot.py` (`PaperBot.on_market_event` decision payload), `tests/test_cl785_decision_key.py` (new), `research/R-CL785-decision-key.md` (new). Split 2ad82033: `tools/fold_clusters.py` (CLUSTERS). Vault `05-build/open-items.md` (the CL-785 and D10 Status cells). `adaptive_apex/governance/fold_notes/F23-TESTING-ENGINE-LOG.json`. `MILESTONE_LEDGER.md` (this addendum).
