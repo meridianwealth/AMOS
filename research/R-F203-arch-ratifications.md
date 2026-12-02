@@ -8,7 +8,7 @@ claim: F203 is one of the three kinds Hussain kept for himself after the four st
 (ledger dated note of 2026-11-20, *"yes for 1"*; `adaptive_apex/governance/provisional_build.py`
 `kept_kinds`).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 The four asks this note carries (section 10), each taken through the same four steps:
 **R-CL790-1** (the environment ceiling), **R-CL794-1** (the order-only scenarios, with
@@ -586,3 +586,105 @@ our stores:
   `scope`/`instruments` (*"no reliable venue/instrument identity to key it on"*) no longer
   holds. What remains is §12's silence on how the fields constrain authority, which is G1's
   *"existing behaviour stands"* case until an amendment says otherwise.
+
+## 13. Step 3 — refine, and the recommendation
+
+Each recommendation follows from steps 1 and 2 and is stated with its reason. **None is
+built.** F203 is a kept kind (Hussain, 2026-11-20, *"yes for 1"*; amos-assistant confirmed
+2026-12-02: *"Build nothing"*), so every act below waits for his word.
+
+### 13.1 R-CL790-1 — RECOMMEND O1: build §28 D5 as written
+
+**Refined O1.** The resolver's ceiling becomes the lower of the stage rule's and §28 D5's
+environment ceiling, transcribed from the architecture as data beside `STAGE_RULES`, and
+the reason is named on refusal. A5 stays deferred: with no environment above CONTROLLED
+(A4), A5 is unreachable, which is consistent with *"deferred; no A5 path is built"*. The
+day A5 is built, §28 needs an environment ceiling above A4 (an amendment for that day,
+not for now). The pin `test_the_environment_ceiling_is_NOT_enforced_and_that_is_the_RULING`
+is retired citing his ruling, as it asks.
+
+**Why.**
+1. G1: ARCH-06 v1.7 §28 states D5, and *"Where the code and the architecture disagree, the
+   code changes."*
+2. His own later ratification (addendum 256, 2026-09-11) says *"D5 environment ceilings bind
+   regardless"*. The earlier item #16 (2026-08-05) was decided on a reading that the suite's
+   model was superseded (*"family_f.py:31 reads # v1.5 ceilings. ARCH-06 is at v1.6"*),
+   whereas D5 is in v1.6 and v1.7.
+3. Measured cost: 388 of 389 authority tests unmoved; the one that moves is the pin of the
+   gap itself. A4 stays reachable (Stage 3 in CONTROLLED), so addendum 531's refutation does
+   not apply to D5's stated table.
+4. Sources: least privilege tied to the job (Saltzer & Schroeder, A) and grants narrowed by
+   circumstance (NIST AC-2(11), A). The one source against (Povey, A) names an availability
+   cost and calls it outweighed where fraud risk is real. On our stores D5 caps only
+   environments that place no live order.
+
+**What it re-opens, said in the same breath:** item #16's ruling (*"FIX3 GOVERNS"*, on the
+environment half only; its gate half, point 3, is kept) and M14-38's 2026-09-24 *"leave the
+gap open"*. Both are his. **The ask is therefore one question: does §28 D5 govern, which
+supersedes those two on the environment cap, or does he strike D5 under §51 (O2)?** O0
+(leave both) is not offered as a recommendation, because G1 forbids it.
+
+### 13.2 R-CL794-1 (with CL-793) — RECOMMEND O1: BLOCKED, five unblockers; close GOV-Q2 and GOV-G5 on §46.3
+
+**Refined O1.**
+- The five declines change route from `SCENARIO_DEFECT` (a) to `BLOCKED`, each naming its
+  own unblocker from its own oracle branch (section 12.2): A1-3 a sized or SIZE-reaching
+  evaluation after a stale onset; A5-3 an order on a repeated (instrument,
+  source_timestamp); B3-1 an order after a flapping onset; J1-1 an order row while CLOSED
+  or HOLIDAY; G2-4 an order while COMP-012 is absent.
+- G4-3 keeps `Route.BLOCKED` and its kind loses NOT_APPLICABLE_AT_CURRENT_SCOPE (its own
+  entry: *"now arguably the wrong label"*).
+- The nine `apex_harness_m11.py:1462` declines are NOT touched; they are another reading.
+- GOV-Q2 and GOV-G5 close on §46.3 together, as addendum 562 asked: *"rule them together"*.
+
+**Why.**
+1. §46.3's definition, measured: each oracle gives a true verdict once the system orders
+   (RED fails, GREEN passes), so none *"cannot produce a true verdict … whatever the system
+   does"*.
+2. The declines' own words already say BLOCKED (*"the oracle is correct"*; *"Revisit when
+   any scenario can produce an order"*).
+3. The gate verdict cannot move (neither route is scored), so §46.2 line 65 is not engaged.
+4. Sources: a vacuous trace is withheld and reported apart while the requirement is kept
+   (Dokhanchi et al., A); removal is right only for a property that cannot be violated
+   (Chockler et al., A), which none of the five is (RED).
+
+**Whose act:** §46.3 gives removal *"to engineering"*, but this changes a gate disposition
+on a kept row, so his word comes first. O2 (NOT APPLICABLE) and O3 (a fixture) are each
+broken outright by §46.3's own text.
+
+### 13.3 R-CL795-1 — RECOMMEND O3, with a writing convention; rename nothing
+
+Declare four spaces in `governance/id_registry.py`: scenario family (issued by vault
+`02-scenarios/`), gate (§43), ARCH-06 design decision, and Fix 3 escalation path. Then
+`tools/id_namespace.py --check G4` returns all three meanings and refuses to pick, as it
+does for `33`. Convention for prose: a scenario family is written with its member suffix
+(`G4-3`) or the word *family*. **Why:** O1 costs 213 files of literals and the hash-pinned
+oracles; O2 cannot reach the gates, so the G codes would still collide; O0 leaves the
+measured three-way G4. **Limit, carried:** O3 warns a reader who asks and stops no writer.
+
+### 13.4 R-CL790-2 — RECOMMEND O3: name the silence as a §51 gap, keep global authority until then
+
+**Why:** blocker #9 is discharged (CP-VENUE-IDENTITY), so an amendment is now possible; but
+§12 lists `scope` and `instruments` as fields and says nothing on how they constrain
+authority, and G1 says *"Where the architecture is silent, existing behaviour stands."*
+O1 (one axis) is broken by its own precedent: the kill switch now separates INSTRUMENT,
+VENUE and STRATEGY. Whether to commission the amendment is his.
+
+### 13.5 CL-791 and CL-792 — close on the record (no ask)
+
+CL-791 on ARCH-06 §21 [AMENDED v1.1] (*"A4 is conferred by G6 and by no earlier gate"*);
+CL-792 on §28 [AMENDED v1.3] D6 (*"RECOVERY is an environment reachable from every stage"*).
+In both the code already conforms. Done in this cluster's addendum, as amos-assistant
+directed 2026-12-02 (*"Close CL-791 and CL-792 on the record, citing §21 v1.1 and §28 D6"*).
+
+### 13.6 What step 4 will pre-register (fixed here, before any gate is written)
+
+One gate, `scripts/mc_f203_arch_readings.py`, with two arms, both deterministic (no
+sampling; a seed is carried for the R24 form and must not change any figure):
+- **E (R-CL790-1):** over the shipped `STAGE_RULES`, the D5-capped resolver must (E1) give
+  exactly 25 cells above D5 on the shipped resolver, (E2) reach each stage's own ceiling
+  for stages 0-3 under D5, and (E3) reach A4 at Stage 3 in CONTROLLED. A plant that derives
+  CONTROLLED from the stage that admits it (addendum 531's route) must read RED on E2.
+- **B (R-CL794-1):** each of the five shipped oracles must (B1) pass NONE, except G2-4,
+  which must fail NONE, (B2) fail RED, and (B3) pass GREEN. A plant oracle that ignores
+  orders must read RED on B2.
