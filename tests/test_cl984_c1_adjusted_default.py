@@ -65,10 +65,14 @@ def test_twin_non_equities_and_us_resolve_as_before(monkeypatch):
             assert md.default_field(sym) == "close", (on, sym)
 
 
-def test_the_live_act_is_held_until_the_ruling():
-    """Retire on Hussain's yes to R-CL984-1, in the same act that flips the constant."""
-    assert md.NON_US_ADJUSTED_DEFAULT is False
-    assert md.default_field("DPLM.LSE") == "close"
+def test_the_ruled_declaration_is_on():
+    """RULED 2026-12-02, ledger addendum 1542 item 19: (c1) turns on and the held
+    test `test_the_live_act_is_held_until_the_ruling` retires (session A9). With
+    nothing patched, a no-field read of a non-US equity resolves adjusted_close."""
+    assert md.NON_US_ADJUSTED_DEFAULT is True
+    for sym in ("DPLM.LSE", "ABBN.SW", "009150.KO"):
+        assert md.default_field(sym) == "adjusted_close", sym
+    assert md.default_field("CHFZAR.FOREX") == "close"
 
 
 def test_field_of_is_the_one_resolution(monkeypatch):
@@ -93,7 +97,8 @@ def test_plant_declared_default_is_protected_like_a_named_field(world, monkeypat
     assert side["field"] == "adjusted_close"
 
 
-def test_twin_held_declaration_leaves_the_no_field_reader_unchanged(world):
+def test_twin_held_declaration_leaves_the_no_field_reader_unchanged(world, monkeypatch):
+    monkeypatch.setattr(md, "NON_US_ADJUSTED_DEFAULT", False)   # the off path, kept as the revert
     tmp_path, calls = world
     _held(tmp_path, "DPLM_LSE", "DPLM.LSE", "close")
     got = md.get_daily({"symbol": "DPLM.LSE"}, fetched_on="2026-11-19")
@@ -155,5 +160,6 @@ def test_r1_the_leg_record_names_the_field_it_stepped_on(tmp_path, monkeypatch):
 
 
 def test_r1_twin_held_and_named(tmp_path, monkeypatch):
+    monkeypatch.setattr(md, "NON_US_ADJUSTED_DEFAULT", False)   # the off path, kept as the revert
     rec = _t1_world(tmp_path, monkeypatch, "DPLM.LSE", {"symbol": "DPLM.LSE"})
     assert (rec["field"], rec["field_from"]) == ("close", "default")

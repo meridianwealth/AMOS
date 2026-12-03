@@ -963,7 +963,10 @@ def binance_minutes(symbol: str, start_ms: int, end_ms: int) -> list:
 #: series. HELD False: flipping it moves what the live forward legs step on, which
 #: waits for Hussain's yes on R-CL984-1. On his yes, set True and retire
 #: `tests/test_cl984_c1_adjusted_default.py::test_the_live_act_is_held_until_the_ruling`.
-NON_US_ADJUSTED_DEFAULT = False
+#: RULED 2026-12-02 (Hussain, ledger addendum 1542 item 19, "(c1) as built;
+#: NON_US_ADJUSTED_DEFAULT turns on and its held test retires"): ON, session A9.
+#: It reaches the standing loops only through an adopted release.
+NON_US_ADJUSTED_DEFAULT = True
 
 
 def _declared_adjusted(symbol: str) -> bool:

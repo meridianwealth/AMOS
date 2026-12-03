@@ -156,6 +156,12 @@ def test_records_apply_oldest_first_and_compose():
 # ------------------------------------------------------------- data layer
 
 def test_the_data_layer_reads_records_from_the_cache_and_never_raises(tmp_path, monkeypatch):
+    # Dated 2026-12-03 (F14 / CL-984 (c1), RULED ledger addendum 1542, session A9):
+    # a non-US daily series is now the vendor's adjusted close and is never touched
+    # (`test_a_non_us_daily_series_is_the_adjusted_close_and_is_never_touched`).
+    # This test keeps the RAW-close path (the revert, and any reader on `close`)
+    # by pinning the declaration off. Its assertions are unchanged.
+    monkeypatch.setattr(md, "NON_US_ADJUSTED_DEFAULT", False)
     monkeypatch.setattr(md, "CACHE", tmp_path)
     monkeypatch.setattr(srec, "SPLITS_DIR", tmp_path / "splits")
     dates, clean = _walk()
@@ -180,8 +186,26 @@ def test_a_us_daily_series_is_the_vendors_adjusted_close_and_is_never_touched(tm
     assert md._split_adjusted("X.US", list(zip(dates, raw))) == list(zip(dates, raw))
 
 
-def test_the_daily_field_has_one_declaration():
+def test_a_non_us_daily_series_is_the_adjusted_close_and_is_never_touched(tmp_path, monkeypatch):
+    """F14 / CL-984 (c1), RULED ledger addendum 1542: the twin of the .US test
+    above, for a non-US equity with the declaration on as committed."""
+    monkeypatch.setattr(md, "CACHE", tmp_path)
+    monkeypatch.setattr(srec, "SPLITS_DIR", tmp_path / "splits")
+    (tmp_path / "splits").mkdir()
+    dates, clean = _walk()
+    raw = [p * 4.0 if i < 500 else p for i, p in enumerate(clean)]
+    md._publish(srec.path_for("X.LSE"), f"date,split\n{dates[500]},4/1", {"fetched_on": "d"})
+    assert md.NON_US_ADJUSTED_DEFAULT is True
+    assert md._split_adjusted("X.LSE", list(zip(dates, raw))) == list(zip(dates, raw))
+
+
+def test_the_daily_field_has_one_declaration(monkeypatch):
+    # Dated 2026-12-03 (F14 / CL-984 (c1), RULED ledger addendum 1542, session A9):
+    # a non-US equity now resolves adjusted_close; close only with the declaration off.
     assert md.default_field("CTAS.US") == "adjusted_close"
+    assert md.default_field("ISUS.LSE") == "adjusted_close"
+    assert md.default_field("CHFZAR.FOREX") == "close"
+    monkeypatch.setattr(md, "NON_US_ADJUSTED_DEFAULT", False)
     assert md.default_field("ISUS.LSE") == "close"
 
 

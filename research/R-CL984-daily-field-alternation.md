@@ -599,3 +599,48 @@ provisionally"). Built PROVISIONAL on section 14's recommendation; R-CL984-1 is 
 **Agreement:** the code (one resolution, `field_of`), the vault row (alternation by last writer) and
 the research (A: price-only understates performance; B contrary: restatement, measured 0.34%) agree
 on (c1). They disagree only on restatement risk, which the vintage store keeps visible.
+
+## 18. RULED and turned on (2026-12-03, session A9, worktree wt-A9)
+
+Hussain ratified R-CL984-1 as recommended in ledger addendum 1542 item 19: *"(c1) as built;
+NON_US_ADJUSTED_DEFAULT turns on and its held test retires; (r2), re-checking the three R-CL814-2 HOLDs
+on adjusted_close, rides the same word."*
+
+- **On.** `market_data.NON_US_ADJUSTED_DEFAULT = True`, with its ruling cited on the constant. The held test
+  `test_the_live_act_is_held_until_the_ruling` is retired by function identity and replaced by
+  `test_the_ruled_declaration_is_on`, which is RED at HEAD. The two off-path twins now set the flag False
+  explicitly and are kept as the revert. It reaches the standing loops only through an adopted release.
+- **(r2), built and OWED on adoption.** The route already exists:
+  - `run_convention_recheck --list` on the live root (read-only, 2026-12-03) shows all three HOLDs owed
+    (`SERIES_MOVED`). Their 2026-11-20 re-checks stood on field `close`.
+  - But `--run` re-checks every owed pass, and 12 were owed, each a COUNTED trial in the live KC4 pool.
+  - `--only SID` (repeatable, `select_only`) is built so the ruling's three are counted and no others. A
+    named pass that is not owed reads NOT_OWED and is never run, recorded or counted.
+  - Under amos-assistant's routing of 2026-12-03 (option (a)), the three run only after the release carrying
+    (c1) is ADOPTED, so the counted re-check reads `adjusted_close` through released code. No live write is
+    made from worktree code.
+  - The command, to be run on adoption from the release:
+    `run_convention_recheck.py --run --as-of <day> --only S-BG-8878 --only S-BG-10385 --only S-BG-12567`.
+- **Tests.** `tests/test_cl984_c1_adjusted_default.py` and `tests/test_cl979_price_from.py`: 24 collected and 24
+  passed before the flips, 25 collected and 25 passed after. `tests/test_cl984_r2_only_filter.py` (new): on
+  HEAD 3 collected, 2 failed (the plants), 1 passed (the twin); after the build 3 passed. With the
+  convention-recheck neighbours, 54 passed.
+- **What the flip moved, found by the focused set, and how each was met.** 1176 collected, 1173 passed,
+  3 failed. All three pinned the pre-ruling default on the split-record path:
+  - `tests/test_f70_data_acts.py::test_the_daily_field_has_one_declaration` asserted `ISUS.LSE` resolves
+    `close`. It now asserts `adjusted_close` and keeps `close` under the declaration off.
+  - `...::test_the_data_layer_reads_records_from_the_cache_and_never_raises` exercised split records on a
+    non-US RAW-close series. That path is now reached only with the declaration off, so the test pins it
+    off with its assertions unchanged. A new twin,
+    `test_a_non_us_daily_series_is_the_adjusted_close_and_is_never_touched`, proves the vendor's adjusted
+    close is never re-adjusted (seed 739539's false jump). That test file went from 19 collected to 20,
+    and all 20 pass.
+  - `tests/test_cl243_split_window.py::test_the_window_gate_is_green_and_its_twin_plant_red`: the gate
+    `scripts/mc_f70_data_acts.py` stayed GREEN, but its `no_hold` plant stopped firing. Its daily
+    raw-close scenarios became unreachable. The gate is PINNED to the raw-close path it was written for,
+    `market_data.NON_US_ADJUSTED_DEFAULT = False` inside its `main`, with a dated comment. No invariant,
+    line, seed or plant changes (R3: the check is not changed to accommodate the build; its subject is
+    stated). It is committed ALONE.
+  - The limit, stated: a caller that NAMES `close` for a non-US equity now gets no split adjustment,
+    because `split_adjustment` reads the declaration, not the named field. No production caller names
+    `close`, since the creation universe names `adjusted_close`. This is recorded rather than built.

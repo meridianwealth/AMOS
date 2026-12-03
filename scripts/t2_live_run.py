@@ -224,7 +224,10 @@ def _decision_bar(instrument: str, on, at_epoch=None) -> tuple:
 #: delay reader measures from `price_from`. HELD False: this is the live order
 #: path's journal, which waits for Hussain's yes on R-CL979-1. On his yes, set
 #: True and retire `tests/test_cl979_price_from.py::test_the_live_act_is_held_until_the_ruling`.
-DECISION_PRICE_TIME = False
+#: RULED 2026-12-02 (Hussain, ledger addendum 1542 item 18, "(o1r) as built;
+#: t2_live_run.DECISION_PRICE_TIME turns on. It reaches the live path only through
+#: an adopted release"): ON, session A9. The 17:00 NY benchmark question is NOT ruled.
+DECISION_PRICE_TIME = True
 
 
 def _decision_price_time(instrument: str, bar_day) -> dict:

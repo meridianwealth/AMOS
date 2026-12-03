@@ -64,10 +64,21 @@ def test_a_non_fx_series_keeps_its_ruled_close():
     assert when == sc.anchor_close_utc("BTC-USD.CC", D) and how == "RULED_CLOSE"
 
 
-def test_the_live_act_is_held_until_the_ruling():
-    """Retire on Hussain's yes to R-CL979-1, in the same act that flips the flag."""
+def test_the_ruled_decision_price_time_is_on(monkeypatch):
+    """RULED 2026-12-02, ledger addendum 1542 item 18: (o1r) turns on and the held
+    test `test_the_live_act_is_held_until_the_ruling` retires (session A9). With
+    the flag as committed, an OFFSET pair's intent carries the 00:00 UTC time."""
     import scripts.t2_live_run as t2
-    assert t2.DECISION_PRICE_TIME is False
+    assert t2.DECISION_PRICE_TIME is True
+    monkeypatch.setattr(sc, "reading_for", lambda s, **k: _reading(sc.OFFSET, -1))
+    got = t2._decision_price_time("CHFZAR.FOREX", "2026-11-20")
+    assert got == {"price_from": dt.datetime(2026, 11, 20, tzinfo=UTC).timestamp(),
+                   "price_clock": sc.OFFSET}
+
+
+def test_twin_the_flag_off_adds_nothing(monkeypatch):
+    import scripts.t2_live_run as t2
+    monkeypatch.setattr(t2, "DECISION_PRICE_TIME", False)   # the off path, kept as the revert
     assert t2._decision_price_time("CHFZAR.FOREX", "2026-11-20") == {}
 
 

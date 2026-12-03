@@ -399,3 +399,15 @@ provisionally"). The row is tagged LIVE PATH, so the wiring is HELD behind a fla
 sources (decision price = the price the decision was made at) agree. The disagreement is the row's
 generality: majors are ALIGNED, so a constant re-stamp would be wrong on them. The per-symbol reading
 is the reconciliation.
+
+## 9. RULED and turned on (2026-12-03, session A9, worktree wt-A9)
+
+Hussain ratified R-CL979-1 as recommended in ledger addendum 1542 item 18: *"(o1r) as built;
+t2_live_run.DECISION_PRICE_TIME turns on. It reaches the live path only through an adopted release. The
+second question (a 17:00 NY benchmark beside the decision price) had no recommendation and is NOT ruled."*
+
+- **On.** `t2_live_run.DECISION_PRICE_TIME = True`, with its ruling cited on the constant.
+- **Tests.** The held test is retired by function identity and replaced by
+  `test_the_ruled_decision_price_time_is_on`, which is RED at HEAD, plus `test_twin_the_flag_off_adds_nothing`,
+  the revert path.
+- **Still open, NOT ruled:** the 17:00 NY benchmark question. It stays open, tagged RULING CL-979.
