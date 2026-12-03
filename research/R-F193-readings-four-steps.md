@@ -4,6 +4,8 @@ Session A11, worktree wt-A11, 2026-12-03. F193-GATE-MEASUREMENT-UNCALLED, rows C
 
 **Four-step: step 3 of 4**
 
+**Simulation leg:** scripts/mc_rf193_readings.py
+
 **Why this note exists.** Ledger addendum 1342 (build 006f0e88, 2026-11-19) built two readings
 provisionally and listed them as self-resolved:
 - **R-F193-1:** H45's plant truth label counts TREND as owed a pass by the trend families only.
@@ -268,3 +270,86 @@ only the receipt's words.
 - **R-F193-2.** On planted worlds where the judge's true FP rate changes between seeds, A's window must
   track the newest rate better than B and must quote FN where C cannot. If B tracks it as well, the reason
   is void. The age stated must equal the planted age in every world.
+
+## 4. Step 4a — pre-registration (committed before the gate script and before any code)
+
+**The gate.** `scripts/mc_rf193_readings.py`, committed alone after this section. It has an R24 literal, a
+fixed seed of 7 and a fresh seed (the run day as an integer). Every arm drives the SHIPPED functions:
+`gate_measurement._owed`, `plant_window`, `measure_gate` and `measurement_receipts`. They run over sealed
+seeds written to a scratch folder in the plant store's own file shapes. Each plant changes one function
+on that path and nothing else.
+
+**Deciding inputs:** mislabel_worlds, drift_worlds, multi_seed_worlds
+
+Each is counted from the world generator BEFORE any outcome is scored, and carried in the record's
+`feasibility` block through `prereg_feasibility.require_inputs` (`times_entry`, minimum 1, the logical
+floor). A count of 0 refuses the run before scoring.
+
+**ARM T: the truth label (R-F193-1).** 400 worlds.
+- Each world has 4 to 6 families with neutral names (`fam_<i>`). Each family is given a shape-map bias,
+  continuation or reversion, at random, and the world's map is installed as `shape_family_map.bias_of`
+  for the drive.
+- In a *mislabel world* (about half), at least one family's NAME says the opposite of its bias: a
+  continuation family named `<x>_reversion`, or a reversion family named without it.
+- One more family is unknown to the map in a third of worlds.
+- TREND cells pass with probability p_c (continuation) or p_r (reversion), and NULL cells with p_n. These
+  are drawn as in the CL-748 gate: p_c in U(0.02, 0.6), p_r and p_n in U(0, 0.1). Each world has 2 seeds
+  of 6 TREND and 6 NULL symbols.
+
+The invariants:
+- **T1, ACCURATE:** where final's FN is quoted, it lies within 3 standard errors of the planted 1 - p_c in
+  at least 95% of worlds, and the mean signed error over them is within 0.02. These are the CL-748 gate's
+  I1 bounds, carried unchanged.
+- **T2, MAP NOT NAME:** in every mislabel world, the set of families whose TREND cells the shipped reader
+  counts as owed equals the map's continuation set exactly.
+- **T3, UNKNOWN NAMED:** in every world with an unknown family, none of its cells is counted, and the
+  family is named in the H45 receipts' basis.
+- **Plant `--plant-name-rule`:** `_owed` uses the name rule (a family is a trend family iff "reversion" is
+  not in its name). T2 goes RED.
+
+**ARM W: the window (R-F193-2).** 400 worlds.
+- Each world has k seeds, k in 1..6. Seed days are a run day minus 7j, and the run day sits 0 to 40 days
+  after the newest seed.
+- In a *drift world* (about half, k >= 3), the judge's true NULL false-pass rate steps from p_old in
+  U(0, 0.05) to p_new = p_old + U(0.15, 0.35) at the newest one or two seeds. Otherwise it stays constant.
+- TREND cells pass at p_c as in arm T, with the real four families and the real map.
+
+The invariants:
+- **W1, TRACKS CHANGE:** over drift worlds, the mean absolute error of the shipped window's final FP
+  against the newest seed's true rate is smaller than the same error of the all-seed pool (option B),
+  computed by the gate over every seed.
+- **W2, QUOTES FN:** FN is quoted in every world with k >= 2 and in no world with k = 1. In every k >= 2
+  world it is quoted where the newest-only option (C) does not quote it. This is the CL-748 gate's I2,
+  restated.
+- **W3, AGE STATED:** every H45 receipt's basis states the window's age in days. It equals the planted run
+  day minus the newest window seed's day, in every world.
+- **Plant `--plant-all-seeds`:** the window takes every sound seed. W1 goes RED.
+- **Plant `--plant-no-age`:** the receipt omits the age. W3 goes RED.
+
+**THE VERDICT.** GREEN iff T1 to T3 and W1 to W3 all hold, on seed 7 and on the fresh seed. Each plant
+must turn its invariant RED.
+
+**PREDICTIONS.**
+- **On HEAD (ebda18d6), before the build:**
+  - T2 RED: the shipped `_owed` reads the hard-coded list, so a neutral-named continuation family is never
+    owed.
+  - T3 RED: no unknown family is named.
+  - W3 RED: no receipt states an age.
+  - T1, W1 and W2 hold, so the verdict is RED.
+- **After the build:** GREEN, with every plant RED on its own invariant.
+
+**What decides.**
+- If T2 or T3 is RED after the build, C' is not what was built, and R-F193-1's recommendation stands
+  unproven.
+- If W1 is RED after the build (the pool tracks change as well as the window), R-F193-2's reason is void.
+  That is recorded, and the recommendation is withdrawn rather than re-argued.
+- A RED on HEAD is the expected reading, not a finding.
+- A plant that does not turn RED means the gate cannot see that break. The gate is then repaired by a new
+  pre-registration, never in place.
+
+**Materiality.**
+- T1's 0.02 and the 3-SE / 95% bounds are the CL-748 gate's (addendum 1342), chosen a priori there and
+  not re-chosen.
+- W1 compares two errors on the same worlds, and the drift step of at least 0.15 is chosen a priori. It
+  is the smallest step step 1 measured on the live store: KC4 FP from 2/48 to 13/48, about 0.23, rounded
+  down to keep the test conservative.
