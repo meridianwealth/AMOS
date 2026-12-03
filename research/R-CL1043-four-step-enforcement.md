@@ -172,3 +172,12 @@ cure is one cited path, is the cost DORA warns about, measured.
 ## Rulings
 
 none yet; none needed (engineering row, no reading self-resolved: the cut-over date was dropped).
+
+### Break test F272-FOUR-STEP-ENFORCEMENT-GAP#1
+- attack the check's own claim :: `scripts/mc_cl1043_four_step_enforcement.py` (plant P3 ANY-MENTION: demanding notes of his own rulings is wrong on 6.67% and 6.17% of worlds, so the exemption is load-bearing)
+- include files I did not write :: `research/cl1043/measure.py` (the shipped reader over 69 live addenda by other sessions: 24 declare, 6 fail)
+- vary the world size :: NOT PERFORMED (600 worlds per seed only; the live 69 is the one other size)
+- try the obvious fix and show it is wrong :: `research/R-CL1043-four-step-enforcement.md` Own measurement (the sitting's `ruling_sentence` read "PROVISIONAL R-CL989-2" SILENT, so reusing it misses every bare declaration)
+- run it where I did not write the tests :: `py -3.14 -m pytest tests/test_f247_claim_route.py` (36 passed with this build's tests, after sync)
+- reproduce on the unchanged code first :: 076131f6 (the plants run on that commit's code: 11 of 13 fail, the P1 plant CLAIMED a NOT READY note, the P2 plants passed check A)
+- walk it on the AST, not on a string :: NOT PERFORMED (the reading is of ledger prose by design; no code is parsed)
