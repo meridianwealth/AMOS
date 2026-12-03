@@ -115,38 +115,6 @@ def _arms_json(out: str) -> Set[str]:
     return red
 
 
-def _f59_print(out: str) -> Set[str]:
-    """`scripts/mc_f59_regime_proposals.py` (F65 / CL-203, R-CL203-1, addendum 1046): the header
-    `F59 REGIME-THRESHOLD PROPOSALS — V`, one `name k/n RED` line per plant (a plant RED on fewer
-    than all its seeds is `plant <name>`), `green twin inside the size band on q/n fixed seeds`
-    (fewer than all is `twin`), the discrimination line (`discrimination` when its printed size is
-    outside its printed band, its power is not rising in drift, or its strongest power is under
-    90%), and `two runs byte-identical: B` (False is `identical`). The gate prints only its first
-    seed's detail, so a clause is the whole check, never one side of it: the over-size side is
-    pinned by `scripts/mc_f65_occasion_size.py`, as the ruling says."""
-    v = re.search(r"^F59 REGIME-THRESHOLD PROPOSALS — (\w+)\s*$", out, re.M)
-    plants = re.findall(r"^ {4}(\S+)\s+(\d+)/(\d+) RED\b", out, re.M)
-    twin = re.search(r"^\s*green twin inside the size band on (\d+)/(\d+) fixed seeds", out, re.M)
-    disc = re.search(r"^\s*discrimination \(power AT a controlled size\): size ([\d.]+)% inside "
-                     r"\(([\d.]+), ([\d.]+)\); power ((?:\d+% / )*\d+%) — (rising in drift|NOT monotone)",
-                     out, re.M)
-    same = re.search(r"^\s*two runs byte-identical: (True|False)\s*$", out, re.M)
-    if v is None or not plants or twin is None or disc is None or same is None:
-        return {UNREADABLE}
-    red = {f"plant {n}" for n, k, of in plants if int(k) != int(of) or int(of) == 0}
-    if int(twin.group(1)) != int(twin.group(2)) or int(twin.group(2)) == 0:
-        red.add("twin")
-    size, lo, hi = float(disc.group(1)) / 100, float(disc.group(2)), float(disc.group(3))
-    power = [float(p) / 100 for p in re.findall(r"(\d+)%", disc.group(4))]
-    if not (lo <= size <= hi) or disc.group(5) != "rising in drift" or power[-1] < 0.90:
-        red.add("discrimination")
-    if same.group(1) != "True":
-        red.add("identical")
-    if v.group(1) == "RED" and not red:
-        red.add(UNREADABLE)
-    return red
-
-
 #: `scripts/mc_f183_shadow_comparator.py`'s pre-registered rule (research/R-F183-shadow-comparator.md
 #: section 7), re-stated so the reader can name WHICH of the ruled comparator's criteria failed
 _F183_MATERIAL, _F183_NO_LOSS = 0.05, 0.02
@@ -443,7 +411,6 @@ READERS: Dict[str, Callable[[str], Set[str]]] = {
     "rcl1015_print": _rcl1015_print,
     "cl721_print": _cl721_print,
     "f183_print": _f183_print,
-    "f59_print": _f59_print,
     "seed_invariants": _seed_invariants,
     "twin_tally": _twin_tally,
     "arms_json": _arms_json,
@@ -461,16 +428,10 @@ ACCEPTED: Dict[str, AcceptedRed] = {
     # R-CL466-1, CL-466 RULED in addendum 1008: arms A and B (ii)/(iii) measure the ruled trade
     "scripts/mc_size_by_evidence.py": AcceptedRed("R-CL466-1", 1008, "2026-10-30",
                                                   frozenset({"A", "B(ii)", "B(iii)"}), "arms_json"),
-    # R-CL203-1, CL-203 RULED in addendum 1046: the occasion under-fires on the bounded labeller since
-    # F60 (twin 0.0% under the 1% floor, the uncorrected plant's corrected arm 0.0%, size 0.0% at the
-    # power leg); F65's gate pins the over-size side; re-registering this gate is its own row (CL-516).
-    # R-CL203-2, RULED in addendum 1058, extends it on the same grounds to the hindsight plant (no
-    # proposal to score on seed 7) and names all four checks, so the entry carries 1058's id; every
-    # check leaves the list only by CL-516's build
-    "scripts/mc_f59_regime_proposals.py": AcceptedRed("R-CL203-2", 1058, "2026-11-03",
-                                                      frozenset({"twin", "plant uncorrected",
-                                                                 "discrimination", "plant hindsight"}),
-                                                      "f59_print"),
+    # (scripts/mc_f59_regime_proposals.py left this list on 2026-12-03, F130 / CL-516, session A4: R-CL516-1
+    # RATIFIED in addendum 1542 item 8 re-registered the gate (build 4abfcd5d, GREEN on the live labeller)
+    # and moved R-CL203-2's entry (addendum 1058) and its reader _f59_print out with it; a RED F59 run
+    # now FAILS as any unlisted gate does)
     # R-F87-5, CL-295 RULED in addendum 1320 ("recommendation taken for f87-1,58,722,737-h1", the
     # assistant's note abc46336, recorded as R-F87-5 because R-F87-1 names rule E in 1209): RED on
     # d's aligned twin alone (loss 0.12-0.15 against NO_LOSS 0.02, the trade CL-718's "adopt d"

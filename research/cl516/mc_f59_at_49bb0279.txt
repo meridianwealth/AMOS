@@ -1,0 +1,20 @@
+F59 REGIME-THRESHOLD PROPOSALS — GREEN
+  registration: matches the live code
+  live regime_estimator.filtered_labels.vol_quantile = 0.7, declared share 0.3000, alpha 0.05, chi2(1) crit 3.8415, median floor 0.5
+  plants: 16 RED of 16 RUN over fixed seeds [7, 11]; 200 worlds per RATE cell
+    uncorrected                2/2 RED  — RED: the uncorrected statistic proposes on 42.5% of healthy worlds and the corrected one on 0.0%
+    bound-removed              2/2 RED  — RED: lifting the floor turns a recorded contradiction into a proposal
+    hindsight                  2/2 RED  — RED: the fitted window yields a scorable verdict and the seam refuses it, reporting INCONCLUSIVE
+    degenerate-horizon         2/2 RED  — RED: the rule does not clear, the LONGEST usable horizon is taken and the basis says so
+    silence-as-a-pass          2/2 RED  — RED: the two records are distinguishable — a sweep that ran carries its reason and a stripped on
+    untestable-as-no-occasion  2/2 RED  — RED: an all-calm world reads UNTESTABLE and says the correction is unmeasurable, never NO_OCCASI
+    dead-statistic             2/2 RED  — RED: a dead statistic fails the power check at the gated level step
+    registration-mismatch      2/2 RED  — RED: every planted field reads STALE REGISTRATION
+  green twin at most the size band top on 2/2 fixed seeds — GREEN: occasion rate 0.0% at most 0.1, mean realised share 0.3038 against a declared 0.3000
+  discrimination (power AT a controlled size): size 0.0% at most 0.1; power at a level step over the last 750 bars x1.5 26% / x2 66% / x3 92% — rising in level
+  two runs byte-identical: True
+  artifact: artifacts\mc_f59_regime_proposals.json
+
+real	5m48.351s
+user	0m0.030s
+sys	0m0.031s

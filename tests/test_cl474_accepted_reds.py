@@ -83,12 +83,13 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
     on D2 and on D3 at q = 0 only; dated 2026-12-03, session A2: nine since F203 / CL-790, R-CL790-1 of
     addendum 1542 item 2, mc_f203_arch_readings RED on E1 alone, the gap the ruled build closed; dated
     2026-12-03, session A6: sixteen since F120, the seven class entries of R-CL958-1 (e+), RATIFIED in
-    addendum 1542 item 16, each on exactly the clauses its recorded results run read RED)"""
+    addendum 1542 item 16, each on exactly the clauses its recorded results run read RED; dated 2026-12-03,
+    session A4: fifteen, F59's gate LEFT under R-CL516-1, RATIFIED in addendum 1542 item 8, re-registered
+    GREEN at 4abfcd5d)"""
     assert {g: (e.ruling, e.addendum, sorted(e.clauses)) for g, e in AR.ACCEPTED.items()} == {
         G245: ("R-CL245-1", 981, ["I3"]),
         G410: ("R-CL410-1", 952, ["I4b"]),
         GSBE: ("R-CL466-1", 1008, ["A", "B(ii)", "B(iii)"]),
-        GF59: ("R-CL203-2", 1058, ["discrimination", "plant hindsight", "plant uncorrected", "twin"]),
         GF183: ("R-F87-5", 1320, ["d aligned"]),
         "scripts/mc_cl721_replay_gate.py": ("R-L02-1", 1222, ["G1"]),
         GSV: ("R-CL467-1", 1011, ["arm3 n=200 within-one-step"]),
@@ -249,85 +250,37 @@ def test_the_gate_record_carries_the_accepted_gates_and_the_list_and_the_verdict
 
 
 # ------------------------------------------------------------ F65 / CL-203: F59's gate (R-CL203-1, addendum 1046)
-#: the gate's own print at HEAD 1b5c2d2a (2026-11-03, session prod-8a), verbatim but for the artifact path
-F59_RED_AT_HEAD = """F59 REGIME-THRESHOLD PROPOSALS — RED
-  live regime_estimator.filtered_labels.vol_quantile = 0.7, declared share 0.3000, alpha 0.05, chi2(1) crit 3.8415, median floor 0.5
-  plants: 9 RED of 12 RUN over fixed seeds [7, 11]; 200 worlds per RATE cell
-    uncorrected                0/2 RED  — raw=42.5% corrected=0.0% outside (0.01, 0.1)
-    bound-removed              2/2 RED  — RED: lifting the floor turns a recorded contradiction into a proposal
-    hindsight                  1/2 RED  — no proposal to score (NO_OCCASION)
-    degenerate-horizon         2/2 RED  — RED: the rule does not clear, the LONGEST usable horizon is taken and the basis says so
-    silence-as-a-pass          2/2 RED  — RED: the two records are distinguishable — a sweep that ran carries its reason and a stripped on
-    untestable-as-no-occasion  2/2 RED  — RED: an all-calm world reads UNTESTABLE and says the correction is unmeasurable, never NO_OCCASI
-  green twin inside the size band on 0/2 fixed seeds — rate=0.0% share=0.303753665 band=(0.01, 0.1)
-  discrimination (power AT a controlled size): size 0.0% inside (0.01, 0.1); power 10% / 76% / 100% — rising in drift
-  two runs byte-identical: True
-  artifact: artifacts/mc_f59_regime_proposals.json
-"""
+# (2026-12-03, F130 / CL-516, session A4: R-CL516-1 RATIFIED, addendum 1542 item 8 - the entry, its reader
+# _f59_print and this section's fixtures moved out; the six reader tests were removed with the reader they
+# tested, each named in this build's ledger addendum, and the plant and twin below pin the move)
+def test_plant_f59_gate_has_left_the_list_on_r_cl516_1_and_a_red_run_now_fails():
+    """RED plant (F130 / CL-516, session A4, 2026-12-03): R-CL516-1 RATIFIED in ledger addendum 1542
+    item 8 re-registered F59's gate (build 4abfcd5d, GREEN) and ruled that its accepted-reds entry,
+    `_f59_print` and these fixtures move with it. The entry was R-CL203-2's (addendum 1058), which said
+    every check leaves the list only by CL-516's build. With it gone, a RED F59 run FAILS the close and
+    the release gate as any unlisted gate does, and the gate's reader goes with its only caller."""
+    assert GF59 not in AR.ACCEPTED
+    assert "f59_print" not in AR.READERS and not hasattr(AR, "_f59_print")
+    assert AR.red_clauses(GF59, "F59 REGIME-THRESHOLD PROPOSALS — RED\n") is None
+    assert AR.judge(GF59, {"verdict": "RED", "red_clauses": ["twin"]}) == (False, "no accepted-RED entry")
+    assert GF59 not in HC.ACCEPTED_REDS
 
 
-def _f59(**sub):
-    out = F59_RED_AT_HEAD
-    for old, new in sub.values():
-        assert out.count(old) == 1, old
-        out = out.replace(old, new)
-    return out
-
-
-def test_f59_reader_reads_the_heads_print_red_on_the_ruled_checks_and_the_hindsight_plant():
-    assert AR.red_clauses(GF59, F59_RED_AT_HEAD) == ["discrimination", "plant hindsight", "plant uncorrected",
-                                                    "twin"]
-
-
-def test_twin_f59_red_on_only_its_ruled_checks_reads_accepted_with_its_ruling():
-    """(dated 2026-11-03: the gate's own print at HEAD, all four RED checks, reads ACCEPTED under
-    R-CL203-2 of addendum 1058; before that ruling it read the hindsight plant outside the set)"""
-    assert AR.red_clauses(GF59, F59_RED_AT_HEAD) == ["discrimination", "plant hindsight", "plant uncorrected",
-                                                    "twin"]
-    ok, why = AR.judge(GF59, {"verdict": "RED", "red_clauses": AR.red_clauses(GF59, F59_RED_AT_HEAD)})
-    assert ok and "R-CL203-2" in why and "1058" in why
-    out = _f59(h=("hindsight                  1/2 RED", "hindsight                  2/2 RED"))
-    assert AR.red_clauses(GF59, out) == ["discrimination", "plant uncorrected", "twin"]
-    assert AR.judge(GF59, {"verdict": "RED", "red_clauses": AR.red_clauses(GF59, out)})[0]
-
-
-def test_plant_f59_red_on_the_unruled_hindsight_plant_fails_naming_it():
-    """(dated 2026-11-03: the hindsight plant is RULED in by R-CL203-2, addendum 1058, so the plant
-    is now a check OUTSIDE the four: the untestable plant, which no ruling accepts)"""
-    out = _f59(un=("untestable-as-no-occasion  2/2 RED", "untestable-as-no-occasion  1/2 RED"))
-    ok, why = AR.judge(GF59, {"verdict": "RED", "red_clauses": AR.red_clauses(GF59, out)})
-    assert not ok and "plant untestable-as-no-occasion" in why and "R-CL203-2" in why
-
-
-def test_plant_f59_red_on_any_other_plant_or_a_broken_determinism_fails_naming_each():
-    out = _f59(h=("hindsight                  1/2 RED", "hindsight                  2/2 RED"),
-               b=("bound-removed              2/2 RED", "bound-removed              1/2 RED"),
-               i=("byte-identical: True", "byte-identical: False"))
-    red = AR.red_clauses(GF59, out)
-    assert {"plant bound-removed", "identical"} <= set(red)
-    assert not AR.judge(GF59, {"verdict": "RED", "red_clauses": red})[0]
-
-
-def test_f59_discrimination_reads_red_on_each_of_its_three_conditions_and_green_inside_them():
-    good = _f59(d=("size 0.0% inside", "size 5.0% inside"))
-    assert "discrimination" not in AR.red_clauses(GF59, good)
-    for old, new in (("size 5.0% inside", "size 12.0% inside"),       # over the band
-                     ("power 10% / 76% / 100%", "power 10% / 76% / 80%"),
-                     ("— rising in drift", "— NOT monotone in drift")):
-        assert good.count(old) == 1, old
-        assert "discrimination" in AR.red_clauses(GF59, good.replace(old, new)), old
-
-
-def test_f59_an_unreadable_print_or_red_with_every_check_true_is_a_clause_no_entry_accepts():
-    assert AR.red_clauses(GF59, "Traceback (most recent call last):\n  KeyError: 'x'\n") == [AR.UNREADABLE]
-    assert AR.red_clauses(GF59, F59_RED_AT_HEAD.replace("discrimination (power", "discrim (power")) == \
-        [AR.UNREADABLE]
-    all_true = _f59(u=("uncorrected                0/2 RED", "uncorrected                2/2 RED"),
-                    h=("hindsight                  1/2 RED", "hindsight                  2/2 RED"),
-                    t=("on 0/2 fixed seeds", "on 2/2 fixed seeds"),
-                    d=("size 0.0% inside", "size 5.0% inside"))
-    assert AR.red_clauses(GF59, all_true) == [AR.UNREADABLE]
-    assert AR.red_clauses(GF59, all_true.replace("PROPOSALS — RED", "PROPOSALS — GREEN")) == []
+def test_twin_f59_gate_is_green_on_its_registration_so_the_entry_excused_nothing():
+    """GREEN twin (F130 / CL-516): the gate the entry excused reads GREEN on its committed record,
+    with its registration matching the live code, so removing the entry removes no excuse in use."""
+    import importlib.util
+    import sys
+    rec = json.loads((REPO / "artifacts" / "mc_f59_regime_proposals.json").read_text(encoding="utf-8"))
+    assert rec["verdict"] == "GREEN" and rec["stale_registration"] == []
+    sys.path.insert(0, str(REPO / "scripts"))
+    try:
+        spec = importlib.util.spec_from_file_location("mc_f59_twin", REPO / "scripts" / GF59.split("/")[-1])
+        g = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(g)
+    finally:
+        sys.path.remove(str(REPO / "scripts"))
+    assert g.registration_mismatches(g.REGISTERED, g.live_registration()) == []
 
 
 # --- F87 / F183: the reader of scripts/mc_f183_shadow_comparator.py (re-pointed 2cb9c7fc) ----------------
