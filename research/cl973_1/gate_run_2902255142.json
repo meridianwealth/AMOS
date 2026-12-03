@@ -1,0 +1,128 @@
+{
+ "r24": "R-CL973-1",
+ "prereg_commit": "43ee9478",
+ "live": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+ "seeds": [
+  973,
+  20261203,
+  2902255142
+ ],
+ "spy_bars": 8519,
+ "spy_first": "1993-01-29",
+ "spy_last": "2026-12-02",
+ "J1": {
+  "holds": true,
+  "complete_rows": 3992,
+  "first_complete": "2011-01-10",
+  "early_rows": 0,
+  "membership_refuses": true,
+  "no_complete_row_before_2011": true,
+  "first_full_window_bar": "2012-03-19",
+  "first_full_window_is_expected": true
+ },
+ "J2": {
+  "labelled": 8247,
+  "first_label": "1994-02-25",
+  "outside_bars": 7253,
+  "outside_volatile_share": 0.2991865434992417,
+  "E1": {
+   "bars": 638,
+   "volatile_share": 0.4278996865203762,
+   "ratio": 1.4302103347153403,
+   "drawdown_ratio_recorded_not_judged": 1.912430785456889
+  },
+  "E2": {
+   "bars": 356,
+   "volatile_share": 0.9719101123595506,
+   "ratio": 3.248508776471807,
+   "drawdown_ratio_recorded_not_judged": 4.493615457313871
+  },
+  "holds": false
+ },
+ "J3": {
+  "compared": 3992,
+  "differ": 0,
+  "first_differ": null,
+  "only_in_truncated": 0,
+  "holds": true
+ },
+ "plants": {
+  "PLANT_SURVIVOR_FLOOR": {
+   "membership_refuses": false,
+   "fails_as_required": true
+  },
+  "PLANT_HINDSIGHT": {
+   "compared": 4244,
+   "differ": 253,
+   "first_differ": "1996-03-08",
+   "only_in_truncated": 0,
+   "holds": false,
+   "fails_as_required": true
+  },
+  "PLANT_SHUFFLED": {
+   "by_seed": {
+    "973": {
+     "labelled": 8247,
+     "first_label": "1994-02-25",
+     "outside_bars": 7253,
+     "outside_volatile_share": 0.3146284296153316,
+     "E1": {
+      "bars": 638,
+      "volatile_share": 0.35266457680250785,
+      "ratio": 1.1208922767522302,
+      "drawdown_ratio_recorded_not_judged": 1.4995669399136113
+     },
+     "E2": {
+      "bars": 356,
+      "volatile_share": 0.23876404494382023,
+      "ratio": 0.75887625678244,
+      "drawdown_ratio_recorded_not_judged": 0.8352810991608084
+     },
+     "holds": false
+    },
+    "20261203": {
+     "labelled": 8247,
+     "first_label": "1994-02-25",
+     "outside_bars": 7253,
+     "outside_volatile_share": 0.30387425892734043,
+     "E1": {
+      "bars": 638,
+      "volatile_share": 0.3275862068965517,
+      "ratio": 1.0780321046373365,
+      "drawdown_ratio_recorded_not_judged": 1.1110418136957223
+     },
+     "E2": {
+      "bars": 356,
+      "volatile_share": 0.11797752808988764,
+      "ratio": 0.3882445604518852,
+      "drawdown_ratio_recorded_not_judged": 0.7466762750750044
+     },
+     "holds": false
+    },
+    "2902255142": {
+     "labelled": 8247,
+     "first_label": "1994-02-25",
+     "outside_bars": 7253,
+     "outside_volatile_share": 0.29036260857576174,
+     "E1": {
+      "bars": 638,
+      "volatile_share": 0.34796238244514105,
+      "ratio": 1.1983718707856639,
+      "drawdown_ratio_recorded_not_judged": 0.7832730872493288
+     },
+     "E2": {
+      "bars": 356,
+      "volatile_share": 0.3398876404494382,
+      "ratio": 1.1705627047387348,
+      "drawdown_ratio_recorded_not_judged": 1.4817160367722164
+     },
+     "holds": false
+    }
+   },
+   "fails_as_required": true
+  }
+ },
+ "real_holds": false,
+ "plants_fail": true,
+ "verdict": "RED"
+}

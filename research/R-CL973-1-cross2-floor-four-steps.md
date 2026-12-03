@@ -309,3 +309,46 @@ Anything else is RED, and the RED is kept in the results.
 **Materiality.** If J2 is RED on the real series, (c) adds nothing, and the recommendation is restated as (a)
 alone. If J1 is RED, the floor is not what A4's note says it is, and (a) is restated with the measured floor. J3
 RED means the record would carry hindsight, and (c) is not built.
+
+## 6. Step 4 results (2026-12-03; these answer the pre-registration committed at 43ee9478, gate alone at eb3f6f8b)
+
+**Simulation leg:** scripts/mc_cl973_1_extent.py (committed alone at eb3f6f8b, unchanged since). It was run once, on
+the live tree's held stores. The run record is `research/cl973_1/gate_run_2902255142.json`, written by the gate and
+committed as it stood. Seeds: 973, 20261203, and the fresh seed 2902255142.
+
+**Verdict: RED.** The RED is J2, and it is kept.
+
+| Invariant | Result | Figures |
+|---|---|---|
+| J1 floor structural | **holds** | membership refuses 2010-12-31; 0 complete I2 rows before 2011 (first 2011-01-10); first full-window bar **2012-03-19** |
+| J2 the record marks the episodes | **RED** | calm VOLATILE share 0.299 (labels from 1994-02-25). **E1 2000-03-24..2002-10-09: 638 bars, share 0.428, ratio 1.43** (below 2.0). E2 2007-10-09..2009-03-09: 356 bars, share 0.972, ratio 3.25. Drawdown ratios, recorded not judged: E1 1.91, E2 4.49 |
+| J3 causal | **holds** | 3,992 bars to 2009-12-31 compared, 0 differ |
+
+| Plant | Fails as required | Figures |
+|---|---|---|
+| PLANT_SURVIVOR_FLOOR | yes | today's roster answers 2010-12-31 |
+| PLANT_HINDSIGHT | yes | `smoothed_labels` differs under truncation |
+| PLANT_SHUFFLED | yes, every seed | (E1, E2) ratios: seed 973 (1.12, 0.76); 20261203 (1.08, 0.39); 2902255142 (1.20, 1.17) |
+
+**What the RED means, by the pre-registered materiality.** *"If J2 is RED on the real series, (c) adds nothing,
+and the recommendation is restated as (a) alone."* So the recommendation, as this section applies the
+pre-registration and not as a new step, reads:
+
+- **(a) alone.** Record CROSS-2's back-label floor at 2012-03-19, as A4 built (f782c9ab), PROVISIONAL until Hussain
+  confirms it. His "from 1993" is marked *unreachable by CROSS-2*, with the reason (sections 1.1 and 3.1), never
+  marked met.
+- **(c) is not built.** The single-asset record marks 2008 strongly (3.25x), but 2000-02 at only 1.43x. A record
+  that cannot tell the 2000-02 bear market from calm years at the bar set before the run does not serve the
+  purpose (c) was for.
+- **(b) stays an option for Hussain**, unbuilt: a PIT membership list for 2007-2010, a spend, reaching about 2008-10.
+
+**What the RED does not show.** A plausible reason for E1's weak mark is the labeller's bounded depth: a 1,008-bar
+rolling threshold adapts during a 2.5-year episode, while the 17-month E2 is too short to be absorbed. That is a
+reading, not a measurement. It is not tested here, and no second run was made with another depth: that would be an
+uncounted trial against a pre-registered bar.
+
+**Agreement:** code, records and research agree that CROSS-2 cannot honestly reach before 2012-03-19 (J1; the
+inputs' depth; Elton, Gruber & Blake and Croushore & Stark against carrying today's roster back). They disagree on
+whether a different model can stand in for the earlier years: Barro argues for a long, imperfect history, and the
+gate found the one free candidate marks 2008 but not 2000-02. The ruling's wording asks for 1993; the reachable
+answer is 2012-03-19, and the gap is Hussain's to accept.
