@@ -128,7 +128,9 @@ def main(argv=None) -> int:
             verified.append(stamp)
             pr = B.prune(a.dest, verified=verified, daily=a.keep_daily, weekly=a.keep_weekly,
                          monthly=a.keep_monthly)
-            row.update(pruned=pr["deleted"], partials_cleared=pr["partials_cleared"])
+            # F104 / CL-1038: a copy or partial the prune could not remove is recorded, never dropped
+            row.update(pruned=pr["deleted"], partials_cleared=pr["partials_cleared"],
+                       not_cleared=pr.get("not_cleared", []))
     else:
         row["copy_ok"] = None
 

@@ -87,6 +87,19 @@ from pathlib import Path
 from typing import Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
 
 from adaptive_apex.governance import git_env
+from adaptive_apex.governance.scratch import remove_tree
+
+
+def _not_cleared(path: str) -> Optional[str]:
+    """F104 / CL-1038: remove `path` the estate's one way (`scratch.remove_tree`: clear the read-only bit
+    git puts on its object files and retry, the recipe in Python's `shutil` documentation). None when it is
+    gone; otherwise the problem line a caller puts in its VERDICT. `shutil.rmtree` raised PermissionError on
+    Windows at every clear of an earlier clone (research/R-CL1038-readonly-clear.md), and with
+    `ignore_errors=True` left the folder while its caller reported it cleared."""
+    left = remove_tree(path)
+    if not left:
+        return None
+    return f"{path} could not be cleared ({len(left)} path(s) left, first {left[0]})"
 
 # ------------------------------------------------------------------ provenance
 #: G5(a)/(b). CHOSEN A PRIORI by prod-18 (§1.4) and then MEASURED here: across
@@ -659,7 +672,9 @@ def copy_estate(live: str, repos: Dict[str, str], dest_root: str, stamp: str, *,
     if free < need + reserve:
         return CopyResult(stamp, None, False, error=f"destination has {free} bytes free, needs {need} + {reserve} reserve")
     if os.path.exists(part):
-        shutil.rmtree(part)
+        stuck = _not_cleared(part)                  # CL-1038: a killed copy's partial holds bundles and stores
+        if stuck:
+            return CopyResult(stamp, None, False, error=f"the partial copy {stuck}")
     man: Dict[str, object] = {"stamp": stamp, "files": {}, "repos": {}, "torn": [], "skipped": [],
                               "deleted_in_working_copy": {}}
     files: Dict[str, dict] = man["files"]          # type: ignore[assignment]
@@ -774,7 +789,10 @@ def restore_drill(copy_dir: str, scratch: str) -> DrillResult:
     for name, info in man.get("repos", {}).items():
         dst = os.path.join(scratch, name)
         if os.path.exists(dst):
-            shutil.rmtree(dst)
+            stuck = _not_cleared(dst)               # CL-1038: an earlier drill's clone is read-only objects
+            if stuck:
+                probs.append(f"{name}: the scratch clone {stuck}")
+                continue
         env = git_env.scratch_env(dst)
         r = subprocess.run(["git", "clone", "-q", "--no-checkout", os.path.join(copy_dir, info["bundle"]), dst],
                            capture_output=True, text=True, env=env)
@@ -936,7 +954,10 @@ def remote_drill(target: Target, expected: str, scratch: str, *, ssh: Optional[s
     branch = target.ref[len("refs/heads/"):]
     dst = os.path.join(scratch, target.name + ".git")
     if os.path.exists(dst):
-        shutil.rmtree(dst)
+        stuck = _not_cleared(dst)                   # CL-1038: never clone into an earlier clone's leftovers
+        if stuck:
+            return RemoteDrillResult(target.name, False, round(time.perf_counter() - t0, 2), None,
+                                     [f"the scratch clone {stuck}"])
     os.makedirs(scratch, exist_ok=True)
     env = git_env.scratch_env(dst, GIT_TERMINAL_PROMPT="0",
                               GIT_SSH_COMMAND=ssh or "ssh -o BatchMode=yes")
@@ -1027,12 +1048,14 @@ def prune(dest_root: str, *, verified: Iterable[str] = (), dry_run: bool = False
     gone = [s for s in done if s not in keep]
     partials = sorted(d for d in (os.listdir(dest_root) if os.path.isdir(dest_root) else [])
                       if d.endswith(PARTIAL) and STAMP.match(d[: -len(PARTIAL)]))
+    not_cleared: List[str] = []
     if not dry_run:
-        for s in gone:
-            shutil.rmtree(os.path.join(dest_root, s))
-        for p in partials:
-            shutil.rmtree(os.path.join(dest_root, p), ignore_errors=True)
-    return {"deleted": gone, "partials_cleared": partials, "kept": sorted(keep)}
+        # CL-1038: each removal clears read-only files, and only what is GONE is reported removed
+        stuck = {s: _not_cleared(os.path.join(dest_root, s)) for s in gone + partials}
+        not_cleared = [v for v in stuck.values() if v]
+        gone = [s for s in gone if not stuck[s]]
+        partials = [p for p in partials if not stuck[p]]
+    return {"deleted": gone, "partials_cleared": partials, "kept": sorted(keep), "not_cleared": not_cleared}
 
 
 # ------------------------------------------------------------------ the record
