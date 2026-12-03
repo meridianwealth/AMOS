@@ -37,6 +37,10 @@ LIMITS, stated:
     clear the line; the coordinator then names the id in its dated note. Over-raising is the chosen failure side.
   * The line reaches the coordinator only once `tools/hooks/session_start.py` calls `lines` (held by another
     build at this build's time; the addendum carries it as owed). Until then the nightly receipt is the reader.
+  * TRIALS (R-CL989-1 RULED, addendum 1542 item 6; session A15, 2026-12-03): an experiment kept "as a new ask
+    with its own window" is declared again with its `trial`, and each entry reads only its own trial's rows
+    (a row without `trial` is trial 1). EX-FIGURE-CHECK is trial 1 (disposed by 1542); EX-FIGURE-CHECK-2 is
+    trial 2, its 7 days PROVISIONAL (the ruling names no length). Its window opens at its own first row.
 
 Pure apart from `read_store`; the run day is passed in (S8).
 """
@@ -118,9 +122,11 @@ def figure_check_summary(rows: Sequence[dict], run_on: str) -> str:
                 if k in counts and isinstance(n, int):
                     counts[k] += n
     closed = sum(1 for r in rows if str(r.get("reason") or "").startswith("window_closed"))
+    lead = sum(int((r.get("read_counts") or {}).get(FC.LEAD) or 0) for r in rows if r.get("act") == "checked")
     return (f"{checked} checked runs, USD {spend(rows, FC.EXPECTED_RUN_USD):.6f}; "
             f"{counts['WRONG']} WRONG, {counts['STALE']} STALE, {counts['VERIFIED']} VERIFIED, "
-            f"{counts['UNVERIFIABLE']} UNVERIFIABLE; {closed} presentation(s) skipped as window_closed since")
+            f"{counts['UNVERIFIABLE']} UNVERIFIABLE as the checker gave them, {lead} of them LEAD as read "
+            f"(R-CL989-1); {closed} presentation(s) skipped as window_closed since")
 
 
 def stop_report_summary(rows: Sequence[dict], run_on: str) -> str:
@@ -144,6 +150,7 @@ class Experiment:
     question: str            #: what Hussain is asked at the exit
     summary: Callable[[Sequence[dict], str], str]
     source: str              #: the module that runs it, for the census
+    trial: Optional[int] = None  #: read only rows of this trial (a row without `trial` is 1); None reads all
 
 
 EXPERIMENTS = (
@@ -152,7 +159,15 @@ EXPERIMENTS = (
         "After the week, its WRONG and STALE count and its cost are presented to him for keep or drop.",
         "data/governance/figure_checks.jsonl", "figure_check", 7,
         "keep or drop the coordinator's figure check (a spend; any wider use is a new ask; R-CL989-1)",
-        figure_check_summary, "tools/hooks/coordinator_figure_check.py"),
+        figure_check_summary, "tools/hooks/coordinator_figure_check.py", trial=1),
+    Experiment(
+        "EX-FIGURE-CHECK-2", "MILESTONE_LEDGER.md addendum 1542 item 6, R-CL989-1 (2026-12-02)",
+        "EX-FIGURE-CHECK RULED by Hussain: keep the coordinator's figure check only as a new ask with its own "
+        "window and the two repairs",
+        "data/governance/figure_checks.jsonl", "figure_check", 7,
+        "keep or drop the coordinator's figure check after trial 2 (a spend), read with its LEAD count and "
+        "whether the coordinator's next turns corrected the WRONG and STALE lines it was shown",
+        figure_check_summary, "tools/hooks/coordinator_figure_check.py", trial=2),
     Experiment(
         "EX-COORD-STOP-REPORT", "dated note under addendum 1182, 2026-11-13 (F149 ROLE 2 HOOKS), ledger c86eda07",
         "After seven days the week's flags are labelled and the switch to blocking is presented to him with the "
@@ -183,6 +198,8 @@ def due(run_on: str, live, ledger_text: str, experiments: Sequence[Experiment] =
     out = []
     for e in experiments:
         rows = read_store(live, e.store, e.kind)
+        if e.trial is not None:
+            rows = [r for r in rows if (r.get("trial") if isinstance(r.get("trial"), int) else 1) == e.trial]
         start = first_day(rows)
         if not is_due(start, e.window_days, run_on, ledger_text, e.ex_id):
             continue

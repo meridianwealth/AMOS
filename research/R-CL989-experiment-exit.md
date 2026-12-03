@@ -355,3 +355,60 @@ priori, half of C4's. Every other bar is unchanged. Bars are not compared across
 
 **GATE GREEN on trial 2**, with `--module`. Live replay with 1526 on the ledger: both exits DUE, 12 days over; the
 census reads empty. Two trials have now been run on this gate, and both are recorded.
+
+## 17. R-CL989-1 RULED — the two repairs and trial 2, BUILT (session A15, 2026-12-03)
+
+**The ruling.** Ledger addendum 1542 item 6: *"EX-FIGURE-CHECK RULED by Hussain: keep the coordinator's figure check
+only as a new ask with its own window and the two repairs: a verdict resting only on a research note or a memory file
+reads LEAD, and the coordinator's next turn reads its previous presentation's WRONG and STALE lines."* Section 12.2's
+recommendation, as ratified. This section records the build of what it ruled; it changes no bar and no earlier trial.
+
+**Built.**
+- (i) `coordinator_figure_check.read_verdicts`: a verdict other than UNVERIFIABLE whose line's source field names
+  only `research/` notes or memory files (`MEMORY.md`, `project_`/`feedback_`/`user_`/`reference_`/`index_*.md`, a
+  "(memory)" mark) reads LEAD. The raw `verdicts` and `counts` stay on the row; `read` and `read_counts` sit beside.
+- (ii) `coordinator_figure_check.next_turn_lines`, called from `tools/hooks/coordinator_stop.py` on the coordinator's
+  UserPromptSubmit, in either mode: every trial-2 check not yet shown, its WRONG and STALE lines as read (a LEAD is
+  counted, not shown), at most 12 lines of at most 300 characters (chosen a priori: under about 4,000 characters of
+  context). Each check is shown once, by run id, so a check finishing out of order is still shown; a fresh session
+  is shown the newest check only. The one-question note of the report-only week is still never returned in report mode.
+- (iii) trial 2: every row carries `trial` (a row without it is trial 1); `run` admits on its own trial's rows, so
+  the window, the day cap and the week cap are trial 2's own. `EX-FIGURE-CHECK-2` is declared in
+  `experiment_exits.EXPERIMENTS` with `trial=2`, and `EX-FIGURE-CHECK` reads trial 1 only.
+  **PROVISIONAL: the 7-day window of trial 2** (chosen a priori: the ruling names "its own window" and no length;
+  seven days at the ruled caps is the USD 3.22 already authorised). Caps, model and run budget are unchanged.
+
+**Two defects found by the live replay and fixed before landing (counted).** (a) The shared verdict regex's leading
+`\s*` starts a match on the blank line before a claim, so the first reading sliced 107 empty lines; `claim_lines`
+now starts past it (plant `test_plant_a_claim_after_a_blank_line_keeps_its_whole_line_and_source`). (b) The row's
+`checker_text` is cut at 4,000 characters, and on trial 1's store 7 WRONG and 1 STALE sat past the cut (stored counts
+96 and 8, re-read 89 and 7); the flagged lines are now kept on the row at run time (`flagged_lines`; plant
+`test_plant_a_wrong_line_past_the_stored_text_cut_still_reaches_the_next_turn`). Both plants were written after the
+defect was seen and were not run on the pre-fix code: their RED on it is reasoned, not observed.
+
+**Measured on our store (derived from data, `data/governance/figure_checks.jsonl`, 146 rows, 44 checked, all trial
+1), the LEAD rule re-read over the stored, cut text:** WRONG 89 -> 49 WRONG + 40 LEAD; STALE 7 -> 6 + 1 LEAD;
+VERIFIED 424 -> 242 + 182 LEAD; UNVERIFIABLE 228 unchanged; 10 lines without a source field, each one the cut
+severed. 41 of 96 WRONG/STALE (43%) rest only on a lead, against 3 of 8 in section 12.2's seeded sample.
+A fresh coordinator session on today's store is shown nothing (no trial-2 row yet).
+
+**Plants.** `tests/test_cl989_figure_check_repairs.py`, 17 tests; on HEAD b3917f88, 13 of the first 15 RED (the two
+silence twins green, as twins should), all 17 GREEN after. Focused 51 collected, 51 passed; every test file naming
+the register, the session-start hook or `detector_changes`, 23 files, 686 collected, 686 passed.
+
+**What it does that the check does not require (R3).** A WRONG reaches the coordinator's own next turn without
+anyone reading the store, which is the consumer trial 1 lacked (section 12.2: 3 reads, all on the wiring day); the
+lead rule is kept beside the raw verdict, so the trial-2 exit can be read either way; and trial 2's exit is raised
+by the same register on its own day.
+
+**Break test (addendum 411).** Reused holdout / hindsight labels: none, the rule is a reading applied to new rows; the
+trial-1 figures above are a description, not a bar. Small N: 44 checked runs; no rate is claimed. Uncounted trials:
+none, the two defects are counted above. Cost differences: the figure check's spend resumes at the ruled caps once
+the release carries this code (that is the ruled keep, not a new spend). Settled ruling re-opened: none; the
+report-only week's own note is unchanged. Duplicated module: none, it extends the two modules that own the check
+and the exit.
+
+**Limits.** The lead rule reads the checker's own source field: a store named in prose with no file token
+("session-start close queue") is not a lead, and a line with no "| claim | source |" shape keeps its verdict. The
+next-turn lines rest on per-session state in the temp folder; a lost state file reads as a fresh session (newest
+check only). Whether the coordinator acts on a line is not measured by this build: that is trial 2's exit question.

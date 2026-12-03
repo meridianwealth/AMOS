@@ -5,7 +5,9 @@ TWO MODES, chosen by the command's own argument and never by editing this file:
   report (the DEFAULT; Hussain ruled "a", ledger c86eda07: report-only for one week, then blocking is
           presented to him with the week's rate). Each would-be block and each would-be grounding note is
           one row of the append-only record `data/governance/coordinator_checks.jsonl`, and the hook
-          returns nothing: no block, no added context.
+          returns nothing of its own: no block, no added context. (Since R-CL989-1, RULED in addendum
+          1542 item 6, the prompt hook adds the figure check's WRONG and STALE lines in either mode; that
+          is the figure check's consumer, not this experiment's act.)
   block   (only with `--mode block` in the settings entry): the Stop hook blocks the end of a turn whose
           reply ends on two or more decision asks, once, and the prompt hook adds one grounding line
           beside a bare "yes" that follows two or more open asks. Each act is recorded the same way.
@@ -77,7 +79,9 @@ def _append(live, row: dict) -> None:
 
 def handle(event: dict, *, session: str, mode: str = REPORT, live=None, at: str = "",
            base=None) -> dict:
-    """The hook's JSON output for one event ({} is silence). In report mode it is ALWAYS {}.
+    """The hook's JSON output for one event ({} is silence). In report mode it never blocks and never
+    returns the one-question note; since R-CL989-1 (addendum 1542 item 6) a UserPromptSubmit in EITHER mode
+    may return the figure check's WRONG and STALE lines (`coordinator_figure_check.next_turn_lines`).
     `live` is where the record lives (None writes no record: the unit-test seam); `at` is the time."""
     from adaptive_apex.governance import coordinator_checks as CC
     if session != COORDINATOR:
@@ -110,9 +114,14 @@ def handle(event: dict, *, session: str, mode: str = REPORT, live=None, at: str 
         prompt = str(event.get("prompt") or "")
         open_asks = st.get("asks") or []
         note = CC.prompt_note(prompt, open_asks, int(st.get("turns") or 0))
-        _save(p, {"asks": [], "turns": 0, "stops": int(st.get("stops") or 0)})
+        figure, seen = _figure_lines(live, st.get("fc_seen"))
+        _save(p, {"asks": [], "turns": 0, "stops": int(st.get("stops") or 0), "fc_seen": seen})
+        # R-CL989-1 repair (ii), RULED (addendum 1542 item 6): the figure check's WRONG and STALE lines reach
+        # the coordinator's next turn in EITHER mode. The report mode governs the one-question experiment
+        # (EX-COORD-STOP-REPORT) only, and its own note below is still never returned in report mode.
+        context = list(figure) + ([note] if note and mode == BLOCK else [])
         if not note:
-            return {}
+            return _context(context)
         if live is not None:
             _append(live, {"kind": "coordinator_check", "check": "bare_yes", "mode": mode,
                            "act": "noted" if mode == BLOCK else "would_note",
@@ -120,9 +129,25 @@ def handle(event: dict, *, session: str, mode: str = REPORT, live=None, at: str 
                            "prompt": prompt.strip()[:40], "n_asks": len(open_asks),
                            "asks": [q[-200:] for q in open_asks][-6:],
                            "replies_since_his_last": int(st.get("turns") or 0)})
-        if mode == BLOCK:
-            return {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": note}}
+        return _context(context)
     return {}
+
+
+def _figure_lines(live, seen):
+    """(lines, seen run ids) from the figure-check store; nothing without a live root (the unit-test seam)."""
+    if live is None:
+        return [], seen
+    try:
+        from adaptive_apex.governance import coordinator_figure_check as FC
+        return FC.next_turn_lines(FC.read_rows(live), seen if isinstance(seen, list) else None)
+    except Exception:                       # noqa: BLE001 - a hook that fails must never hold a turn
+        return [], seen
+
+
+def _context(lines) -> dict:
+    if not lines:
+        return {}
+    return {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "\n".join(lines)}}
 
 
 def main(argv: Optional[list] = None) -> int:
