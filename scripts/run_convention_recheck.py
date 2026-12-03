@@ -2,7 +2,7 @@
 owes at its first tradable price.
 
     py -3.14 scripts/run_convention_recheck.py --list [--root PATH]
-    py -3.14 scripts/run_convention_recheck.py --run --as-of DATE [--limit N]
+    py -3.14 scripts/run_convention_recheck.py --run --as-of DATE [--limit N] [--only SID ...]
 
 F03 / CL-814, R-CL814-1 RULED (A) (ledger note fbdf37fe under addendum 1348;
 reader form 6fa7cedd). The selection and the T2 wait are
@@ -114,8 +114,21 @@ def choose_plan(lb, sym, series, iv, as_of, rule, params, cost, warmup):
     return plans[conv], conv, why, False, {k: v for k, v in got.items()}
 
 
+def select_only(owed, only):
+    """(kept, not_owed): the owed passes named in `only`, in owed order, and the
+    named ids that are not owed. `only` None keeps every owed pass. F14 / CL-984
+    (r2), ledger addendum 1542: each re-check is a COUNTED trial, so a ruling
+    naming some passes must not count the rest."""
+    if only is None:
+        return owed, []
+    want = [str(x) for x in only]
+    kept = [o for o in owed if str(o.get("strategy_id")) in want]
+    have = {str(o.get("strategy_id")) for o in kept}
+    return kept, [x for x in want if x not in have]
+
+
 def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
-        owed=None, pool=None, frozen=None) -> list:
+        owed=None, pool=None, frozen=None, only=None) -> list:
     """Re-check each owed pass once. Every keyword exists so the tests drive
     the SAME path against scratch stores; production passes none but `as_of`."""
     import tempfile
@@ -132,6 +145,7 @@ def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
     root = Path(root or ROOT)
     passes = cr.first_rows(cr._jsonl(root / "data" / "loop_state" / "bg_passes.jsonl"))
     owed = cr.owed_at(root) if owed is None else owed
+    owed, not_owed = select_only(owed, only)
     frozen = frozen_params(root) if frozen is None else frozen
     live_pool = str(pool or lb.POOL)
     scratch = Path(tempfile.mkdtemp(prefix="cl814_recheck_"))
@@ -146,7 +160,8 @@ def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
     universe = universe if universe is not None else prj._universe()
     pool_ids = {t.trial_id for t in read_pool(live_pool)}
     store = root.joinpath(*cr.STORE)
-    out = []
+    # A named pass that is not owed: reported, never run, recorded or counted.
+    out = [{"strategy_id": x, "outcome": "NOT_OWED"} for x in not_owed]
 
     def record(o, outcome, extra):
         row = {"kind": cr.KIND, "strategy_id": o["strategy_id"],
@@ -160,7 +175,7 @@ def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
         return row
 
     for o in owed:
-        if limit and sum(1 for x in out if x["outcome"] != cr.REFUSED) >= limit:
+        if limit and sum(1 for x in out if x["outcome"] not in (cr.REFUSED, "NOT_OWED")) >= limit:
             break
         sid, sym, fam = o["strategy_id"], o["instrument"], o["family"]
         iv = o.get("interval") or "1d"
@@ -287,12 +302,14 @@ def main(argv=None) -> int:
     ap.add_argument("--as-of", default=None)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--root", default=None)
+    ap.add_argument("--only", action="append", default=None, metavar="SID",
+                    help="re-check only this owed pass (repeatable); CL-984 (r2)")
     a = ap.parse_args(argv)
     root = Path(a.root) if a.root else ROOT
     if a.run:
         if not a.as_of:
             ap.error("--run needs --as-of (the re-check's trial date; no clock is read)")
-        res = run(a.as_of, root=root, limit=a.limit)
+        res = run(a.as_of, root=root, limit=a.limit, only=a.only)
         print(json.dumps({"ran": len(res), "results": res}, indent=1, default=str))
         return 0
     print(json.dumps(listing(root), indent=1, default=str)[:20000])
