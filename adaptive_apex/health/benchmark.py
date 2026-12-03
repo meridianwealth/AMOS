@@ -2851,6 +2851,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1058": "K14",
     # a plant that raised, read as caught: --all-plants counts exit codes
     "CL-1059": "K12",
+    # G1 reads a wrapped gate-under-test as the test's own gate
+    "CL-1060": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
