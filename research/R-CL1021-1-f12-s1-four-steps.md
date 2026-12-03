@@ -137,3 +137,42 @@ are as the leg returned them. Where the leg flagged one as a fragment, it is mar
 **The other way, in one line.** No source was found that measures an exact oracle against an inequality. S1
 and S5 say a relation is partial. That argues against an inequality ALONE, and for (a)'s exact form plus a
 plant. None of the sources covers a floating-point identity at 1e-12, or concavity bounds specifically.
+
+## 3. Step 3 — the options refined from the sources and the breaks, and the recommendation
+
+*(2026-12-03, at step 3:)* **Four-step: step 3 of 4**
+
+**Refinement considered, and why no new option enters.**
+- (a-3), the pin, asks for a guard that makes a ruled change of form reach the gate. The estate's mechanism
+  for ruled behaviour, `adaptive_apex/health/ruled_behaviour.py` with `governance/declared_plants.py`, runs a
+  declared break of a ruling against its enforcing TEST nodes. It holds no plant for CL-362, and its nodes
+  are tests, not release gates.
+- Extending it to gates is a change to that mechanism, with its own gap and its own owner (F246 / CL-920). It
+  would not change which S1 this ask chooses.
+- So it is carried as a LEFTOVER (`fix_blast.py` names tests, not gates; addendum 1563), not as an option
+  (d). No option was added, so step 1 needs no further break.
+- An inequality-only S1 (the concavity bound without the form) was also considered. S1 and S5 of step 2 say a
+  relation is a partial oracle, and step 1's plant is exactly a fault such a bound passes: p̄ · r sits ON the
+  bound, never below it. Under the plant, `b_bad` = 0 means the gross EQUALS the weighted sum, so a
+  bound-only check reads GREEN. It is therefore dominated by (a) and is not carried.
+
+**The recommendation: (a), S1 restated as built at 6fcc8534. Reasons, from steps 1 and 2:**
+1. It is the only option that reads the ruled station GREEN (0 of 150 cells) AND kills the revert (124 of 150
+   cells). (b) does the reverse on both counts, and (c) kills nothing (step 1, c-1).
+2. It is the restatement the ruled build itself wrote into `tests/test_f12_station.py` (*"S1 becomes an
+   inequality plus the form"*), carried to the gate. It re-opens no ruling.
+3. It keeps an exact oracle (the form) and adds the partial one (the bound) on top, which is what step 2's A
+   sources support. It does not replace exact with partial.
+4. Its limits are stated and do not change the choice:
+   - (a-1) 21 cells blind to any form check;
+   - (a-3) the pin, a LEFTOVER.
+
+**The pre-registration's form, fixed here before any prediction is made:**
+- S1 is read as the gate reads it: per cell (a cell is bad if ANY bar fails), and the gate is RED if ANY cell
+  is bad. No pooled or averaged form is used.
+- The step-4 gate is the gate itself, `scripts/mc_f12_station.py`, at its committed blob, run with
+  `--all-plants`:
+  - the clean run must be GREEN;
+  - every plant must be RED;
+  - `--plant-linear-mix` must be RED on S1.
+- The counts each run prints are recorded beside the verdict.
