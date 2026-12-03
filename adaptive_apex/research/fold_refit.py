@@ -117,13 +117,48 @@ class ScreenReading:
     m_off: Optional[float]
     #: "" when decided; the reason when one side has no sample
     undecidable: str = ""
+    #: F08 / R-CL22-1: the calibrated reading's result line (its p-value first),
+    #: "" for the coin
+    line: str = ""
+
+
+@dataclass(frozen=True)
+class Calibration:
+    """F08 / CL-22, CL-76, R-CL22-1 (PROVISIONAL, O1): what `screen` needs to
+    ask the per-shape calibrated screen instead of the coin. `trial_id` is the
+    REGISTERED trial's id at both sites: the sweep's own look, and a fold's
+    re-ask inside that same one look (CL-697, *"as one look"*), which opens no
+    trial. `look` only varies the null's seed between a trial's folds
+    ("#fold<k>"); "" is the sweep's own look."""
+    shape: str
+    instrument: str
+    trial_id: str
+    total_bars: int
+    holdout_is_thin: bool = False
+    available_marks: Tuple[str, ...] = ()
+    look: str = ""
 
 
 def screen(series: Sequence, posmap: Mapping[int, object],
            iidx: Mapping[str, int], dates: Sequence[str], *,
-           warmup: int) -> ScreenReading:
+           warmup: int, calibrate: Optional[Calibration] = None) -> ScreenReading:
     """Mean log return on position-on bars against position-off bars over
-    `dates`. ONE copy, as `capture_per_trip`."""
+    `dates`. ONE copy, as `capture_per_trip`.
+
+    F08 / CL-22, CL-76, R-CL22-1 (PROVISIONAL, O1; research/R-CL22-1-fold-refit-
+    screen-four-steps.md): with `calibrate`, the SAME call asks the per-shape
+    calibrated screen (`calibrated_screen` -> `screen_core.run_screen`), so the
+    sweep's registered look and a fold's refit re-ask one copy with one
+    statistic (Varma & Simon 2006: *"all steps ... be repeated in each CV
+    loop"*). Without it, the coin, bit for bit as before (the ruled
+    `test_the_moved_statistics_are_the_old_arithmetic`; the CL-697 gate)."""
+    if calibrate is not None:
+        return calibrated_screen(
+            series, posmap, iidx, dates, warmup=warmup, shape=calibrate.shape,
+            instrument=calibrate.instrument, trial_id=calibrate.trial_id,
+            total_bars=calibrate.total_bars,
+            holdout_is_thin=calibrate.holdout_is_thin,
+            available_marks=calibrate.available_marks, look=calibrate.look)[0]
     on_r, off_r = [], []
     for d in dates:
         i = iidx[d]
@@ -137,6 +172,67 @@ def screen(series: Sequence, posmap: Mapping[int, object],
     m_on = sum(on_r) / len(on_r)
     m_off = sum(off_r) / len(off_r)
     return ScreenReading(m_on > m_off, m_on, m_off)
+
+
+def screen_frame(series: Sequence, posmap: Mapping[int, object],
+                 iidx: Mapping[str, int], dates: Sequence[str], *, warmup: int,
+                 total_bars: int, holdout_is_thin: bool = False):
+    """F08 / CL-22, CL-76: the development span as `screen_core.DevFrame`, read
+    EXACTLY as `screen` reads it: the bar's log return against the position
+    held going into it (`posmap[i - 1]`), over `dates` only, past the warmup.
+    The holdout is not in `dates`, so it cannot reach the frame."""
+    import numpy as np
+    from adaptive_apex.research.screen_core import DevFrame
+    rets, pos = [], []
+    for d in dates:
+        i = iidx[d]
+        if i <= warmup:
+            continue
+        rets.append(math.log(series[i][1] / series[i - 1][1]))
+        pos.append(float(posmap.get(i - 1) or 0))
+    return DevFrame(returns=np.asarray(rets, dtype=float),
+                    positions=np.asarray(pos, dtype=float),
+                    dev_bars=len(dates), total_bars=int(total_bars),
+                    holdout_bars=int(total_bars) - len(dates),
+                    holdout_is_thin=bool(holdout_is_thin))
+
+
+def calibrated_screen(series: Sequence, posmap: Mapping[int, object],
+                      iidx: Mapping[str, int], dates: Sequence[str], *,
+                      warmup: int, shape: str, instrument: str, trial_id: str,
+                      total_bars: int, holdout_is_thin: bool = False,
+                      available_marks: Sequence[str] = (), look: str = ""):
+    """F08 / CL-22, CL-76 (ratified, ledger addendum 1095; recorded 1581): the
+    sweep's REGISTERED screen through `screen_core.run_screen`, the per-shape
+    statistic calibrated against its own null at the ruled 5% false-pass level,
+    in place of `screen`'s bare mean comparison (the coin: 0.750 pass rate on
+    17,165 looks, research/R-F08-screen-wiring-2026-11-20.md).
+
+    Returns (ScreenReading, result line). The reading's `present` is the
+    calibrated verdict; `m_on`/`m_off` are reported beside it, as the coin's
+    were. A refusal by the core (persistence, a thin frame, a level below the
+    calibration's floor) is `present=False` with the refusal as `undecidable`,
+    never a pass. The seed is derived from the trial id, so a re-read of the
+    same trial draws the same null (S8). `screen` itself is unchanged: a fold's
+    refit re-asks it on unregistered training spans, which `run_screen`
+    refuses by design (a look with no trial id)."""
+    import hashlib
+    from adaptive_apex.research import screen_core as sc
+    from adaptive_apex.research.shape_family_map import SpecSilent
+    coin = screen(series, posmap, iidx, dates, warmup=warmup)
+    # R-CL22-1: `look` ("#fold<k>") varies a fold's null seed; the trial id
+    # handed to the core stays the registered one
+    seed = int.from_bytes(hashlib.sha256((trial_id + look).encode("utf-8")).digest()[:8], "big")
+    try:
+        frame = screen_frame(series, posmap, iidx, dates, warmup=warmup,
+                             total_bars=total_bars, holdout_is_thin=holdout_is_thin)
+        out = sc.run_screen(instrument=instrument, shape=shape, trial_id=trial_id,
+                            frame=frame, seed=seed, available_marks=available_marks)
+    except (sc.ScreenRefused, SpecSilent) as exc:
+        why = f"screen refused: {type(exc).__name__}: {exc}"[:300]
+        return ScreenReading(False, coin.m_on, coin.m_off, why, why), why
+    line = out.result_summary()
+    return ScreenReading(bool(out.present), coin.m_on, coin.m_off, "", line), line
 
 
 def max_hold_bars(positions: Mapping[str, Sequence], upto: int) -> int:

@@ -4870,6 +4870,24 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # now this same rule's own earlier screen (same positions, same
         # date), never another rule of the same shape.
         probe = screen_trial_id(srec, date=use_run_on)
+        # F08 / CL-22, CL-76 (ratified 1095, recorded 1581): the per-shape
+        # screen's two refusals that need no data read come BEFORE a trial is
+        # opened, so neither spends one (the core's rule): a shape with no
+        # declared statistic (SPEC SILENT, CL-189: `threshold` today) and a
+        # shape whose required mark the cached files do not hold (addendum
+        # 492: the oscillator's volume, a HARD fail). Marked, not opened; the
+        # cell is asked again on new data, as any refused cell.
+        if probe not in pool_ids:
+            from adaptive_apex.research import screen_core as _sc
+            from adaptive_apex.research.shape_family_map import SpecSilent as _SpecSilent
+            try:
+                _sc.statistic_for(srec.shape)
+                _sc.require_data(srec.shape, _cg.fields_held(str(REPO), sym, hunt_iv))
+            except (_SpecSilent, _sc.ScreenRefused) as exc:
+                mark(cell, f"screen refused before the look: "
+                           f"{type(exc).__name__}: {exc}"[:300],
+                     tier=tier, family=family)
+                continue
         # F06 (CL-55): the regime label JOINS the trial here — the FILTERED
         # composition of `dated[:dev_n]`, the window the screen reads and
         # the in-sample window the spawn is piloted on. Never an input to
@@ -4881,6 +4899,15 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 labels, [d for d, _ in dated[:dev_n]])
         except Exception:                               # noqa: BLE001
             _dev_label = None
+        # F08 / R-CL22-1 (PROVISIONAL, O1): the calibration the sweep's look
+        # and every fold's refit re-ask hand `_fr.screen`: one copy, one
+        # statistic, keyed on the REGISTERED trial (a fold opens none).
+        _screen_cal = _fr.Calibration(
+            shape=srec.shape, instrument=sym, trial_id=probe,
+            total_bars=len(dated),
+            holdout_is_thin=bool(getattr(boundary_for_dated(dated),
+                                         "thin", False)),
+            available_marks=tuple(_cg.fields_held(str(REPO), sym, hunt_iv)))
         if probe in pool_ids:
             row = next(t for t in read(POOL)
                        if t.trial_id == probe)
@@ -4893,17 +4920,21 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # toll gate — one position pass per cell, reused. F176 / CL-697:
             # ~~the inline on/off split~~ moved, same arithmetic, to
             # `fold_refit.screen`, the one copy a fold's refit re-asks.
+            # ~~`_fr.screen(...)`, the bare mean comparison `m_on > m_off`~~
+            # F08 / CL-22, CL-76: the per-shape calibrated screen
+            # (`fold_refit.calibrated_screen` -> `screen_core.run_screen`) at
+            # the ruled 5% false-pass level; the result line carries the look's
+            # p-value first, the input CL-77's phase-end BHY needs.
+            # ~~`_fr.calibrated_screen(...)` called directly~~ R-CL22-1: through
+            # the one copy, `_fr.screen(..., calibrate=...)`, which the fold's
+            # refit re-asks below with the same calibration.
+            import dataclasses as _dc
+            _screen_cal = _dc.replace(_screen_cal, trial_id=trial.trial_id)
             _scr = _fr.screen(series, posmap, iidx,
                               [d for d, _ in dated[:dev_n]],
-                              warmup=rs.WARMUP)
+                              warmup=rs.WARMUP, calibrate=_screen_cal)
+            result = _scr.line
             present = _scr.present
-            if _scr.undecidable:
-                result = _scr.undecidable
-            else:
-                m_on, m_off = _scr.m_on, _scr.m_off
-                result = (f"{'edge present' if present else 'edge absent'}: "
-                          f"on {m_on*1e4:.2f} vs off "
-                          f"{m_off*1e4:.2f} bps/day, dev only")
             resolve(POOL, trial.trial_id, result_summary=result,
                     date=use_run_on)
         if not present:
@@ -5137,9 +5168,18 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # fold's "infeasible window" verdict read the bars it is tested on. The
         # need is now `window_bars_for` at the same minimum trades, on the
         # fold's own completed round trips; a span with none is refused first.
+        # F08 / R-CL22-1 (PROVISIONAL, O1): the fold re-asks the SAME
+        # calibrated screen as the sweep's registered look (`_screen_cal`),
+        # its null seeded per fold ("#fold<k>"); no trial is opened. ~~the
+        # coin, `_fr.screen(series, _pm, _ix, train_dates, warmup=rs.WARMUP)`~~
+        # read a screen that admits 0.478 of null fold spans where the
+        # sweep's admits 0.057-0.062 (the note's step 1, M2). The calibration
+        # and the fold counter are BOUND where the selector is handed to the
+        # judge (`functools.partial` below); unbound, `_cal` is None and the
+        # fold reads the coin, as a direct caller of HEAD's selector did.
         def _fold_select(train_dates, _pm=posmap, _ix=iidx,
                          _mt=min_trades, _band=_cost_band, _mult=toll_multiple,
-                         _cost=cost):
+                         _cost=cost, _cal=None, _k=None):
             _tu = _trade_unit([_pm.get(_ix[d], 0) for d in train_dates],
                               prior=(_pm.get(_ix[train_dates[0]] - 1, 0)
                                      if train_dates else 0))
@@ -5161,12 +5201,22 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             if _cap < _mult * _cost:
                 return False, (f"toll gate: {_cap*1e4:.1f}bps/trip < "
                                f"{_mult:.1f}x cost on the training span")
-            _s = _fr.screen(series, _pm, _ix, train_dates, warmup=rs.WARMUP)
+            _fcal = None
+            if _cal is not None:
+                import dataclasses as _dc
+                _k[0] += 1
+                _fcal = _dc.replace(_cal, look=f"#fold{_k[0]}")
+            _s = _fr.screen(series, _pm, _ix, train_dates, warmup=rs.WARMUP,
+                            calibrate=_fcal)
             if not _s.present:
                 return False, ("screen: " + (_s.undecidable or "absent")
                                + " on the training span")
             return True, ""
 
+        # R-CL22-1 (PROVISIONAL, O1): the fold re-asks the sweep's own
+        # calibration, seeded per fold; no trial is opened
+        _fold_select = __import__("functools").partial(
+            _fold_select, _cal=_screen_cal, _k=[0])
         from adaptive_apex.research import cell_cost as _ccs
         final, row = judge_survivor(
             strategy.strategy_id, family, sym, series, labels,
