@@ -118962,3 +118962,44 @@ LEFTOVERS:
 FILES. Build 8301cb28: `adaptive_apex/research/basket_hold.py` (new), `adaptive_apex/research/premium_stage.py`, `adaptive_apex/testing/multi_slots.py`, `scripts/loop_tester.py`, `scripts/t1_paper_run.py`, `tests/test_cl401_basket_hold.py` (new), `tests/test_cl765_basket_member_cost.py`, `tests/test_cl484_premium_data_block.py`, `tests/test_f15_premium_bucket_route.py`, `research/R-F115-basket-paper-route.md`. Wiring 4d1862cc: `scripts/loop_background.py` (`main`), `tests/test_cl401_basket_hold.py`. CL-1058 door lines 58d0bd18: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`. `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-12-03 (session A1):* two LEFTOVERS tags above carried words inside the backticks, which tools/handoff_check.py reads as untagged; each is struck in place and its bare row tag added after it. Checked by handoff_check F115-BASKET-PAPER-ROUTE --no-tests, check L.
+
+## Addendum 1599 — F263 / CL-989: R-CL989-1 RULED and BUILT at e7ccbaca: the coordinator's figure check runs again as trial 2, with the two ruled repairs (a verdict resting only on a research note or a memory file reads LEAD; the coordinator's next turn reads the WRONG and STALE lines), and R-CL989-2's PROVISIONAL is lifted (session A15, worktree wt-A15, 2026-12-03)
+
+Session A15, worktree wt-A15. Cluster F263-FIGURE-CHECK-WEEK-EXIT, row CL-989, dispatched from batch B-2026-12-02b. Research note `research/R-CL989-experiment-exit.md`, section 17 (new). Built on b3917f88.
+
+**The ruling.** Addendum 1542 item 6: *"EX-FIGURE-CHECK RULED by Hussain: keep the coordinator's figure check only as a new ask with its own window and the two repairs: a verdict resting only on a research note or a memory file reads LEAD, and the coordinator's next turn reads its previous presentation's WRONG and STALE lines. R-CL989-2 (the exit register as built) is ratified with it."*
+
+**The gap (R3).** Missing: a figure check whose result reaches anyone, and a reading that separates a verdict resting on a store from one resting on a lead. What the system did in their absence: from 2026-11-20 the hook skipped every presentation as `window_closed`; in its week, the coordinator read the store 3 times, all on the wiring day, and 0 of 33 RULED notes cited a verdict (section 12.2).
+
+**What was built (e7ccbaca).**
+- (i) `adaptive_apex/governance/coordinator_figure_check.py` `read_verdicts`: a verdict other than UNVERIFIABLE whose source field names only `research/` notes or memory files reads LEAD. The raw `verdicts` and `counts` stay on the row, and `read`, `read_counts` and `flagged_lines` sit beside them.
+- (ii) `next_turn_lines`, called by `tools/hooks/coordinator_stop.py` on the coordinator's UserPromptSubmit in either mode. It returns the WRONG and STALE lines, as read, of every trial-2 check not yet shown: each check once, by run id, and at most 12 lines. The report-only week's own note is still never returned in report mode.
+- (iii) Rows carry `trial`. Trial 2's window, day cap and week cap are its own. `adaptive_apex/governance/experiment_exits.py` declares `EX-FIGURE-CHECK-2` (trial 2), and `EX-FIGURE-CHECK` now reads trial 1 only.
+
+**What it does that the check does not require.** A WRONG reaches the coordinator's own next turn with no one reading the store. The lead reading is kept beside the raw verdict, so trial 2's exit can be read both ways. Trial 2's exit is raised by the same register, on its own day.
+
+**Two defects the live replay found, fixed and planted before landing (counted).**
+- The shared verdict regex's leading `\s*` started a match on the blank line before a claim, which emptied 107 lines.
+- `checker_text` is cut at 4,000 characters, and on trial 1's store 7 WRONG and 1 STALE sat past the cut. The flagged lines are now kept on the row at run time.
+- Both plants were written after the defect was seen. Their RED on the pre-fix code is reasoned, not observed.
+
+**Measured** (derived from data: `data/governance/figure_checks.jsonl`, evidence@9d2266fe4be8:data/governance/figure_checks.jsonl, 146 rows when measured, 44 checked, all trial 1; re-read over the stored, cut text):
+- WRONG 89 -> 49 WRONG + 40 LEAD.
+- STALE 7 -> 6 + 1 LEAD.
+- VERIFIED 424 -> 242 + 182 LEAD.
+- So 41 of 96 WRONG/STALE rest only on a lead.
+
+**Proof.** `tests/test_cl989_figure_check_repairs.py`: 17 collected. On b3917f88, 13 of the first 15 FAILED (the two silence twins pass, as twins should). All 17 pass after. Focused (`tools/suite_time.py focused`, 4 changed paths): 51 collected, 51 passed. Every test file naming the register, `session_start` or `detector_changes` (23 files): 686 collected, 686 passed. `scripts/fix_blast.py --base b3917f88 --run-on 2026-12-03` (the real nightly on two estate copies, about 2 hours a run): 111 moved, 0 appeared, 0 vanished, and none from this build. 110 are `ARCH.append_only.*` SKIPPED -> GREEN, and SKIPPED there reads *"first sight — snapshot taken"* (`scripts/run_health_checker.py`), so the before run took the snapshots and the after runs read them. `WATCH.heartbeat` GREEN -> RED compares the wall clock with the copy's frozen heartbeat file, and the after run started about 2 hours later. The JSON is in the session scratchpad and is not cited as evidence.
+
+**R-CL989-2's PROVISIONAL is lifted.** It was RATIFIED in 1542, so the exit register, the DUE rule ("<id> RULED") and the shadow question `HC.governance.experiment_exit` stand as ruled. With this build the register declares three experiments.
+
+RULINGS: R-CL989-1 and R-CL989-2 RULED by Hussain in addendum 1542, applied here. PROVISIONAL, self-resolved and routed to amos-assistant: trial 2's window of 7 days (chosen a priori: the ruling names "its own window" and no length, and seven days at the unchanged caps is the USD 3.22 already authorised).
+
+LEFTOVERS:
+- the ruled repairs are built and trial 2 is declared — `FIXED CL-989`
+- trial 2's window length is self-resolved — `PROVISIONAL — trial 2 window 7 days`
+- the figure check spends again once a release carries e7ccbaca, at the ruled caps — `LIMIT — spend resumes at adoption`
+- the lead rule reads the checker's own source field only — `LIMIT — lead rule reads the source field`
+- whether the coordinator corrects a shown line is not measured — `LIMIT — correction unmeasured until trial 2 exit`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Build e7ccbaca: `adaptive_apex/governance/coordinator_figure_check.py`, `adaptive_apex/governance/experiment_exits.py`, `tools/hooks/coordinator_stop.py`, `tests/test_cl989_figure_check_repairs.py`, `research/R-CL989-experiment-exit.md`.
