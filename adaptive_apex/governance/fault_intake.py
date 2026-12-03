@@ -99,6 +99,10 @@ WITHDRAWN_FAULT_IDS: Dict[str, str] = {
            "that was issued CL-123 instead (research/R-F11-regime-modules.md)",
     "126": "wave-1 id block residue (addendum 614); never issued to a row",
     "127": "wave-1 id block residue (addendum 614); never issued to a row",
+    "1048": "WITHDRAWN 2026-12-03 (session A2 for A6, F203): a duplicate of CL-1047 "
+            "(A2, F203), the same defect (the ruled-id reader takes an id out of "
+            "addendum 1542's 'Not ruled' sentence), logged the same hour; never "
+            "committed (amos-assistant's word)",
 }
 
 #: The leading Owner tokens the log carries. DERIVED FROM DATA: the leading

@@ -2816,6 +2816,9 @@ FAULT_CLASS: Dict[str, str] = {
     # design: hand_busy trusts the job's queue-time stale snapshot over the
     # hand's current open rows
     "CL-1046": "K00:design",
+    # ruled-id reader indexes an id its own line says is not ruled; row ids
+    # never indexed
+    "CL-1047": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
