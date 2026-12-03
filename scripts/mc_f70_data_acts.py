@@ -913,6 +913,16 @@ def main(argv=None) -> int:
     ap.add_argument("--plant", default=None)
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
+    # F14 / CL-984 (c1), RULED 2026-12-02 (ledger addendum 1542 item 19; session
+    # A9, dated 2026-12-03): with NON_US_ADJUSTED_DEFAULT on, a non-US daily
+    # series is the vendor's ADJUSTED close and split records are never applied
+    # to it, so this gate's daily raw-close scenarios became unreachable and its
+    # no_hold plant stopped firing. The gate is PINNED to the raw-close path it
+    # was written for (the off/revert path, and any reader on `close`); no
+    # invariant, line, seed or plant changes. c1's own "never touched" twin is
+    # tests/test_f70_data_acts.py::test_a_non_us_daily_series_is_the_adjusted_close_and_is_never_touched.
+    from adaptive_apex.data_vendors import market_data as _md
+    _md.NON_US_ADJUSTED_DEFAULT = False
     if a.plant:
         _apply_plant(a.plant)
     res = run(a.seed)
