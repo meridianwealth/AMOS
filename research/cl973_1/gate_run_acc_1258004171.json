@@ -1,0 +1,571 @@
+{
+ "r24": "R-CL973-1",
+ "prereg_commit": "f0282f1c",
+ "live": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+ "seeds": [
+  973,
+  20261203,
+  1258004171
+ ],
+ "panel_rows": 3992,
+ "labelled": 3692,
+ "first_label": "2012-03-19",
+ "last_label": "2026-11-30",
+ "sweep_first_bar": "2021-07-22",
+ "data_gap_bars": 0,
+ "info_sets": {
+  "SMOOTHED": 2052,
+  "HELD-OUT": 1640
+ },
+ "spy_first": "1993-01-29",
+ "spy_last": "2026-12-02",
+ "episodes_in_spy": [
+  [
+   "2015-07-20",
+   "2016-02-11",
+   0.1302
+  ],
+  [
+   "2018-01-26",
+   "2018-02-08",
+   0.101
+  ],
+  [
+   "2018-09-20",
+   "2018-12-24",
+   0.1935
+  ],
+  [
+   "2020-02-19",
+   "2020-03-23",
+   0.3372
+  ],
+  [
+   "2022-01-03",
+   "2022-10-12",
+   0.245
+  ],
+  [
+   "2025-02-19",
+   "2025-04-08",
+   0.1876
+  ],
+  [
+   "2026-10-06",
+   "2026-11-20",
+   0.1146
+  ]
+ ],
+ "L_agreement": {
+  "log_bars": 1342,
+  "both": 1341,
+  "differ": 0,
+  "first_differ": [],
+  "agree_share": 1.0,
+  "holds": true
+ },
+ "scores": {
+  "ALL": {
+   "labelled": 3692,
+   "episodes": 7,
+   "episode_bars": 509,
+   "calm_bars": 1991,
+   "other_bars": 1192,
+   "K1_hit_rate": 0.8571428571428571,
+   "K2_hvd_hit_rate": 1.0,
+   "K3_calm_hvd": 0.0,
+   "S4_calm_stress": 0.09844299347061777,
+   "pooled_episode_stress": 0.8231827111984283,
+   "K4_lift": 8.362024377530973,
+   "per_episode": [
+    {
+     "peak": "2015-07-20",
+     "trough": "2016-02-11",
+     "depth": 0.1302,
+     "bars": 144,
+     "stress_share": 0.7083,
+     "hit": true,
+     "hvd_bars": 11,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 23,
+     "lag_to_first_non_risk_on": 5,
+     "holds_f49_event": true
+    },
+    {
+     "peak": "2018-01-26",
+     "trough": "2018-02-08",
+     "depth": 0.101,
+     "bars": 10,
+     "stress_share": 0.4,
+     "hit": false,
+     "hvd_bars": 4,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 6,
+     "lag_to_first_non_risk_on": 6,
+     "holds_f49_event": true
+    },
+    {
+     "peak": "2018-09-20",
+     "trough": "2018-12-24",
+     "depth": 0.1935,
+     "bars": 66,
+     "stress_share": 0.7727,
+     "hit": true,
+     "hvd_bars": 9,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 15,
+     "lag_to_first_non_risk_on": 14,
+     "holds_f49_event": true
+    },
+    {
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "depth": 0.3372,
+     "bars": 24,
+     "stress_share": 0.875,
+     "hit": true,
+     "hvd_bars": 20,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 4,
+     "lag_to_first_non_risk_on": 3,
+     "holds_f49_event": true
+    },
+    {
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "depth": 0.245,
+     "bars": 196,
+     "stress_share": 0.9541,
+     "hit": true,
+     "hvd_bars": 5,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 38,
+     "lag_to_first_non_risk_on": 8,
+     "holds_f49_event": false
+    },
+    {
+     "peak": "2025-02-19",
+     "trough": "2025-04-08",
+     "depth": 0.1876,
+     "bars": 35,
+     "stress_share": 0.9429,
+     "hit": true,
+     "hvd_bars": 4,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 31,
+     "lag_to_first_non_risk_on": 2,
+     "holds_f49_event": true
+    },
+    {
+     "peak": "2026-10-06",
+     "trough": "2026-11-20",
+     "depth": 0.1146,
+     "bars": 34,
+     "stress_share": 0.6176,
+     "hit": true,
+     "hvd_bars": 1,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 33,
+     "lag_to_first_non_risk_on": 1,
+     "holds_f49_event": false
+    }
+   ],
+   "confusion": {
+    "calm": {
+     "RISK_ON_TREND": 1795,
+     "RISK_OFF_TREND": 196
+    },
+    "other": {
+     "RISK_ON_TREND": 527,
+     "RISK_OFF_TREND": 579,
+     "HIGH_VOLATILITY_DISLOCATION": 86
+    },
+    "episode": {
+     "RISK_ON_TREND": 90,
+     "RISK_OFF_TREND": 365,
+     "HIGH_VOLATILITY_DISLOCATION": 54
+    }
+   },
+   "no_f49_episodes": {
+    "n": 2,
+    "K1": 1.0,
+    "K2": 1.0
+   },
+   "K1": true,
+   "K2": true,
+   "K3": true,
+   "K4": true,
+   "holds": true
+  },
+  "HELD-OUT": {
+   "labelled": 1640,
+   "episodes": 3,
+   "episode_bars": 265,
+   "calm_bars": 781,
+   "other_bars": 594,
+   "K1_hit_rate": 1.0,
+   "K2_hvd_hit_rate": 1.0,
+   "K3_calm_hvd": 0.0,
+   "S4_calm_stress": 0.24583866837387963,
+   "pooled_episode_stress": 0.909433962264151,
+   "K4_lift": 3.699312106918239,
+   "per_episode": [
+    {
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "depth": 0.245,
+     "bars": 196,
+     "stress_share": 0.9541,
+     "hit": true,
+     "hvd_bars": 5,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 38,
+     "lag_to_first_non_risk_on": 8,
+     "holds_f49_event": false
+    },
+    {
+     "peak": "2025-02-19",
+     "trough": "2025-04-08",
+     "depth": 0.1876,
+     "bars": 35,
+     "stress_share": 0.9429,
+     "hit": true,
+     "hvd_bars": 4,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 31,
+     "lag_to_first_non_risk_on": 2,
+     "holds_f49_event": true
+    },
+    {
+     "peak": "2026-10-06",
+     "trough": "2026-11-20",
+     "depth": 0.1146,
+     "bars": 34,
+     "stress_share": 0.6176,
+     "hit": true,
+     "hvd_bars": 1,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 33,
+     "lag_to_first_non_risk_on": 1,
+     "holds_f49_event": false
+    }
+   ],
+   "confusion": {
+    "other": {
+     "RISK_OFF_TREND": 412,
+     "HIGH_VOLATILITY_DISLOCATION": 21,
+     "RISK_ON_TREND": 161
+    },
+    "calm": {
+     "RISK_OFF_TREND": 192,
+     "RISK_ON_TREND": 589
+    },
+    "episode": {
+     "RISK_ON_TREND": 24,
+     "RISK_OFF_TREND": 231,
+     "HIGH_VOLATILITY_DISLOCATION": 10
+    }
+   },
+   "no_f49_episodes": {
+    "n": 2,
+    "K1": 1.0,
+    "K2": 1.0
+   },
+   "K1": true,
+   "K2": true,
+   "K3": true,
+   "K4": true,
+   "holds": true
+  },
+  "SMOOTHED (recorded, not judged)": {
+   "labelled": 2052,
+   "episodes": 4,
+   "episode_bars": 244,
+   "calm_bars": 1210,
+   "other_bars": 598,
+   "K1_hit_rate": 0.75,
+   "K2_hvd_hit_rate": 1.0,
+   "K3_calm_hvd": 0.0,
+   "S4_calm_stress": 0.003305785123966942,
+   "pooled_episode_stress": 0.7295081967213115,
+   "K4_lift": 220.67622950819674,
+   "per_episode": [
+    {
+     "peak": "2015-07-20",
+     "trough": "2016-02-11",
+     "depth": 0.1302,
+     "bars": 144,
+     "stress_share": 0.7083,
+     "hit": true,
+     "hvd_bars": 11,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 23,
+     "lag_to_first_non_risk_on": 5,
+     "holds_f49_event": true
+    },
+    {
+     "peak": "2018-01-26",
+     "trough": "2018-02-08",
+     "depth": 0.101,
+     "bars": 10,
+     "stress_share": 0.4,
+     "hit": false,
+     "hvd_bars": 4,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 6,
+     "lag_to_first_non_risk_on": 6,
+     "holds_f49_event": true
+    },
+    {
+     "peak": "2018-09-20",
+     "trough": "2018-12-24",
+     "depth": 0.1935,
+     "bars": 66,
+     "stress_share": 0.7727,
+     "hit": true,
+     "hvd_bars": 9,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 15,
+     "lag_to_first_non_risk_on": 14,
+     "holds_f49_event": true
+    },
+    {
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "depth": 0.3372,
+     "bars": 24,
+     "stress_share": 0.875,
+     "hit": true,
+     "hvd_bars": 20,
+     "hvd_hit": true,
+     "lag_to_first_hvd": 4,
+     "lag_to_first_non_risk_on": 3,
+     "holds_f49_event": true
+    }
+   ],
+   "confusion": {
+    "calm": {
+     "RISK_ON_TREND": 1206,
+     "RISK_OFF_TREND": 4
+    },
+    "other": {
+     "RISK_ON_TREND": 366,
+     "RISK_OFF_TREND": 167,
+     "HIGH_VOLATILITY_DISLOCATION": 65
+    },
+    "episode": {
+     "RISK_ON_TREND": 66,
+     "RISK_OFF_TREND": 134,
+     "HIGH_VOLATILITY_DISLOCATION": 44
+    }
+   },
+   "no_f49_episodes": {
+    "n": 0,
+    "K1": null,
+    "K2": null
+   },
+   "K1": false,
+   "K2": true,
+   "K3": true,
+   "K4": true,
+   "holds": false
+  }
+ },
+ "sensitivity (recorded, not judged)": {
+  "0.05": {
+   "ALL": {
+    "episodes": 20,
+    "K1_hit_rate": 0.45,
+    "K2_hvd_hit_rate": 0.55,
+    "K3_calm_hvd": 0.0,
+    "K4_lift": 6.787467370332539
+   },
+   "HELD-OUT": {
+    "episodes": 9,
+    "K1_hit_rate": 0.6666666666666666,
+    "K2_hvd_hit_rate": 0.3333333333333333,
+    "K3_calm_hvd": 0.0,
+    "K4_lift": 3.225417146144994
+   },
+   "SMOOTHED (recorded, not judged)": {
+    "episodes": 11,
+    "K1_hit_rate": 0.2727272727272727,
+    "K2_hvd_hit_rate": 0.7272727272727273,
+    "K3_calm_hvd": 0.0,
+    "K4_lift": 292.12594458438286
+   }
+  },
+  "0.15": {
+   "ALL": {
+    "episodes": 4,
+    "K1_hit_rate": 1.0,
+    "K2_hvd_hit_rate": 1.0,
+    "K3_calm_hvd": 0.0,
+    "K4_lift": 8.957295532799714
+   },
+   "HELD-OUT": {
+    "episodes": 2,
+    "K1_hit_rate": 1.0,
+    "K2_hvd_hit_rate": 1.0,
+    "K3_calm_hvd": 0.0,
+    "K4_lift": 3.8383838383838382
+   },
+   "SMOOTHED (recorded, not judged)": {
+    "episodes": 2,
+    "K1_hit_rate": 1.0,
+    "K2_hvd_hit_rate": 1.0,
+    "K3_calm_hvd": 0.0,
+    "K4_lift": 91.63636363636364
+   }
+  }
+ },
+ "f49_dates (recorded, not judged)": {
+  "2011-08-08": {
+   "label_on_or_next": "RISK_ON_TREND",
+   "bar": "2012-03-19",
+   "within_5_bars": [
+    "RISK_ON_TREND",
+    "RISK_ON_TREND",
+    "RISK_ON_TREND",
+    "RISK_ON_TREND",
+    "RISK_ON_TREND",
+    "RISK_ON_TREND"
+   ]
+  },
+  "2015-08-24": {
+   "label_on_or_next": "HIGH_VOLATILITY_DISLOCATION",
+   "bar": "2015-08-24",
+   "within_5_bars": [
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION"
+   ]
+  },
+  "2018-02-05": {
+   "label_on_or_next": "HIGH_VOLATILITY_DISLOCATION",
+   "bar": "2018-02-05",
+   "within_5_bars": [
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION"
+   ]
+  },
+  "2018-12-24": {
+   "label_on_or_next": "HIGH_VOLATILITY_DISLOCATION",
+   "bar": "2018-12-24",
+   "within_5_bars": [
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION"
+   ]
+  },
+  "2020-03-09": {
+   "label_on_or_next": "HIGH_VOLATILITY_DISLOCATION",
+   "bar": "2020-03-09",
+   "within_5_bars": [
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION"
+   ]
+  },
+  "2024-08-05": {
+   "label_on_or_next": "RISK_OFF_TREND",
+   "bar": "2024-08-05",
+   "within_5_bars": [
+    "RISK_OFF_TREND",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "RISK_OFF_TREND",
+    "RISK_OFF_TREND"
+   ]
+  },
+  "2025-04-04": {
+   "label_on_or_next": "HIGH_VOLATILITY_DISLOCATION",
+   "bar": "2025-04-04",
+   "within_5_bars": [
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION",
+    "HIGH_VOLATILITY_DISLOCATION"
+   ]
+  }
+ },
+ "plants": {
+  "PLANT_SHUFFLED_LABELS": {
+   "by_seed": {
+    "973": {
+     "K4_lift": 0.9793380419026014,
+     "K1_hit_rate": 0.0,
+     "K4": false
+    },
+    "20261203": {
+     "K4_lift": 0.9323821425899396,
+     "K1_hit_rate": 0.0,
+     "K4": false
+    },
+    "1258004171": {
+     "K4_lift": 1.1312060236892705,
+     "K1_hit_rate": 0.0,
+     "K4": false
+    }
+   },
+   "fails_as_required": true
+  },
+  "PLANT_ALL_RISK_OFF": {
+   "K4_lift": 1.0,
+   "fails_as_required": true
+  },
+  "PLANT_ALWAYS_HVD": {
+   "K3_calm_hvd": 1.0,
+   "fails_as_required": true
+  },
+  "PLANT_NEVER_HVD": {
+   "K2_hvd_hit_rate": 0.0,
+   "fails_as_required": true
+  },
+  "PLANT_REFERENCE_SHUFFLED": {
+   "by_seed": {
+    "973": {
+     "episodes": 10,
+     "K1_hit_rate": 0.2,
+     "K4_lift": 0.9418032874089048,
+     "K1": false,
+     "K4": false
+    },
+    "20261203": {
+     "episodes": 5,
+     "K1_hit_rate": 0.2,
+     "K4_lift": 0.5482098329804752,
+     "K1": false,
+     "K4": false
+    },
+    "1258004171": {
+     "episodes": 9,
+     "K1_hit_rate": 0.2222222222222222,
+     "K4_lift": 1.471248426150121,
+     "K1": false,
+     "K4": false
+    }
+   },
+   "fails_as_required": true
+  }
+ },
+ "real_holds": true,
+ "plants_fail": true,
+ "verdict": "PASS"
+}

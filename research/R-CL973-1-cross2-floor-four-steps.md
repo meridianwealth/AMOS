@@ -492,3 +492,92 @@ the floor may be called in the ask:
   right, beyond S2.
 - SMOOTHED labels are hindsight. Only the HELD-OUT verdict scores the model as it would have called (Chauvet & Piger,
   step 2 #5).
+
+## 9. Step 4 results, label accuracy (2026-12-03; these answer the pre-registration committed at f0282f1c, gate alone at 445c409d)
+
+**Simulation leg:** scripts/mc_cl973_1_accuracy.py. It was committed alone at 445c409d and has not changed since. It
+was run once, on the live tree's held stores. The run record is `research/cl973_1/gate_run_acc_1258004171.json`,
+written by the gate and committed as it stood. Seeds: 973, 20261203, and the fresh seed 1258004171.
+
+**Verdict: PASS.** All four bars hold on ALL and on HELD-OUT, the recompute is the record, and every plant fails as
+required.
+
+**L, the labels.**
+- 3,692 bars labelled, 2012-03-19 .. 2026-11-30, with 0 DATA_GAP bars.
+- SMOOTHED: 2,052 bars. HELD-OUT: 1,640 bars (FILTERED back-labels, then the sweep from 2021-07-22).
+- The recompute agrees with the call log's last CROSS-2 row on **1,341 of 1,341** bars that both cover.
+
+**R, the episodes.** The rule found seven SPY drawdowns of 10% or more, measured peak to trough:
+
+| Episode | Depth | Bars | Stress share (S1) | Hit | HVD bars | First HVD, bars after the peak | First non-RISK_ON, bars after the peak | Holds an F49 date |
+|---|---|---|---|---|---|---|---|---|
+| 2015-07-20 .. 2016-02-11 | 13.0% | 144 | 0.71 | yes | 11 | 23 | 5 | yes |
+| 2018-01-26 .. 2018-02-08 | 10.1% | 10 | **0.40** | **no** | 4 | 6 | 6 | yes |
+| 2018-09-20 .. 2018-12-24 | 19.4% | 66 | 0.77 | yes | 9 | 15 | 14 | yes |
+| 2020-02-19 .. 2020-03-23 | 33.7% | 24 | 0.88 | yes | 20 | 4 | 3 | yes |
+| 2022-01-03 .. 2022-10-12 | 24.5% | 196 | 0.95 | yes | 5 | 38 | 8 | no |
+| 2025-02-19 .. 2025-04-08 | 18.8% | 35 | 0.94 | yes | 4 | 31 | 2 | yes |
+| 2026-10-06 .. 2026-11-20 | 11.5% | 34 | 0.62 | yes | 1 | 33 | 1 | no |
+
+**The bars.**
+
+| | Episodes | K1 hit rate (at least 0.80) | K2 HVD hit rate (at least 0.80) | K3 calm HVD (at most 0.02) | S4 calm stress | K4 lift (at least 2.0) | Verdict |
+|---|---|---|---|---|---|---|---|
+| ALL | 7 | **0.86** | **1.00** | **0.000** (0 of 1,991) | 0.098 | **8.36** | holds |
+| HELD-OUT | 3 | **1.00** | **1.00** | **0.000** (0 of 781) | 0.246 | **3.70** | holds |
+| SMOOTHED (recorded, not judged) | 4 | 0.75 | 1.00 | 0.000 (0 of 1,210) | 0.003 | 220.7 | — |
+
+**The plants. Every one fails as required.**
+- PLANT_SHUFFLED_LABELS: lift 0.98, 0.93 and 1.13 on the three seeds, and K1 0.00 on each.
+- PLANT_ALL_RISK_OFF: lift 1.00.
+- PLANT_ALWAYS_HVD: calm HVD 1.00.
+- PLANT_NEVER_HVD: K2 0.00.
+- PLANT_REFERENCE_SHUFFLED: (K1, lift) of (0.20, 0.94), (0.20, 0.55) and (0.22, 1.47). The real labels agree with
+  the real stress, not with stress in general.
+
+**Recorded, not judged.**
+- **Two episodes chose nothing.** K1 and K2 on the episodes that hold no F49 date (2022 and 2026-10, so N = 2) are
+  1.00 and 1.00. These are the two scored episodes that never chose `RHO_WINDOW`, and the labels mark both.
+- **The F49 dates.**
+  - HVD on the date itself: 2015-08-24, 2018-02-05, 2018-12-24, 2020-03-09 and 2025-04-04, staying HVD for the next
+    5 bars.
+  - 2024-08-05: RISK_OFF on the day, then HVD for 3 bars. That was an 8.5% dip, not an episode under the rule.
+  - 2011-08-08 lies before the floor and is not labelled.
+- **Sensitivity of the reference.**
+  - At a 0.15 depth: 4 episodes, and K1 to K4 all hold on ALL and on HELD-OUT.
+  - **At a 0.05 depth: 20 episodes, K1 0.45 and K2 0.55 on ALL. Both fail the bars.** CROSS-2 does not mark most
+    5-10% dips as stress. K3 stays 0.000 and the lift is 6.8.
+- **Where the HVD bars fall.** 54 lie inside the 10% episodes, 86 on "other" bars (sub-10% shocks and recoveries),
+  and 0 on calm bars. HVD is a shock alarm, not a correction alarm. It never fired near a market high.
+
+**What the PASS means, by the pre-registered materiality.** *"PASS: the ask says CROSS-2's labels from 2012-03-19
+match the market's dated stress at the measured hit and false-alarm rates, and recommendation (a) stands."*
+- **(a) stands.** Record CROSS-2's back-label floor at 2012-03-19, as A4 built it (f782c9ab), PROVISIONAL until
+  Hussain confirms. The ruling's "1993" is marked unreachable by CROSS-2.
+- The labels from the floor mark 6 of 7 dated corrections of 10% or more as stress. They place a dislocation in all
+  7 and never on a calm bar.
+- Held out, they mark 3 of 3. The SMOOTHED years mark 3 of 4, missing the 10-bar 2018-02 window at 0.40.
+
+**What the PASS does not show. Each point is read off this run, not argued.**
+1. **The held-out labels lean RISK_OFF on calm bars: 24.6%, against 0.3% in the fit span.** K4 still passes (3.70),
+   but the FILTERED model calls RISK_OFF near market highs about one bar in four. This is a held-out drift worth
+   naming. It does not affect the extent, and no bar was set on S4 alone.
+2. **HVD arrives late in slow episodes**: 31 to 38 bars after the peak in 2022, 2025-02 and 2026-10, near the
+   trough, and 4 bars in 2020's crash. RISK_OFF comes first (1 to 14 bars). Read as a record, this is right: HVD
+   marks the dislocation, not the start of a decline.
+3. **Shallow dips are mostly not marked** (the 0.05 sensitivity). A reader must not treat RISK_ON as "no drawdown
+   under way".
+4. **N is small.** There are 7 episodes, 3 held out, and 5 of the 7 hold an F49 date that took part in choosing
+   `RHO_WINDOW`.
+5. SPY's drawdown is not a regime truth, and `participation` moves with it by construction (section 8).
+
+**Agreement:**
+- Code, records and research agree that CROSS-2 cannot honestly reach before 2012-03-19 (J1, section 6).
+- From the floor on, the labels match the market's own dated stress at the pre-registered bars: 6 of 7 episodes
+  hit, all 7 with a dislocation, 0 calm dislocations, a lift of 8.4 (3.7 held out), and 1,341 of 1,341 bars
+  reproducing the record.
+- **They disagree in two places:**
+  - the held-out model calls RISK_OFF on a quarter of calm bars, where the fit span did on almost none;
+  - a 5% reference would fail K1 and K2.
+  Both are stated, and neither moves the extent. The ruling's wording asks for 1993; the reachable answer is
+  2012-03-19, the labels from there have now been measured, and the gap is Hussain's to accept.
