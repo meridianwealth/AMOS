@@ -118529,3 +118529,51 @@ FILES.
 - `research/R-CL975-1-stage-head-ab-grain-horizon-four-steps.md` and `scripts/mc_cl975_queue_ab.py` (A12: 7c0b87c9, 2e376577, 6d229cbb, 09d9a385).
 
 LEFTOVERS: none
+
+## Addendum 1584 — F211 / CL-780: (c) the regime seed gap proven graded; (b) the stalled cross-asset panel found UNALARMED (its only grader runs in shadow) and BUILT at f28b929d into the adopted ALIVE pass; (d) the daemon policy D1 PROVISIONAL (session A6, worktree wt-A6, 2026-12-03)
+
+Session A6, worktree wt-A6, 2026-12-03. F211-REGIME-STALL-UNGRADED was handed in batch B-2026-12-03. The previous hand (A1) stopped at drill step 15 with R-CL780-1's four steps READY (`research/R-CL780-regime-stall-ungraded.md`, results 74aa4ba4). It recommended no new grader for (b) or (c), only proof, and D1 for (d). This hand built the proof and found that (b) does not hold as recorded.
+
+**(c) the seed gap: DONE SINCE CL-739, now proven.** `tests/test_cl780_regime_stall_proof.py` (new, 12 nodes) pins the scored gate's P1, P2, P4 and P5, each beside a twin. P5 gains a twin that the gate did not have. 12 passed on HEAD 861e4949. A one-at-a-time mutation of each grader turned exactly its own plant RED (note section 14.1). `HC.freshness` is raised: AMBER every night 2026-11-29 to 2026-12-03 (`data/health/harness_ledger.jsonl`, evidence@ba426deb581f). Its stated limit is that it names the worst series, not the regime loop. CL-780's *"still reports a 78-day seed gap after CL-739"* was true on 2026-11-17 and is false since 2026-11-19T02:17Z (note section 4.1).
+
+**(b) the panel stall: the recorded recommendation did NOT hold, and the gap is built.**
+- **Missing:** an ALARM. `check_alive` computes the panel's stall correctly (K1), but the only question that looks at `data/loop_state/cross_asset_panel.json` is `HC.store_liveness`, and `adaptive_apex/health/detector_changes.py` `refused_questions()` lists it. Every receipt from 2026-11-25 to 2026-12-03 reads *"SHADOW — not adopted by the detector gate, so not raised"*. The adopted ALIVE pass (`scripts/run_health_checker.py` step 3) read `LOOP_LEDGERS` only.
+- **What the system did in its absence:** a panel that stopped advancing while its loop lived alarmed nowhere. `daemons_down` P0 sees only a dead process.
+- **The step that was skipped (drill step 23):** R4 step 4, who CONSUMES the value. The note named the grader and never followed its verdict to where it is raised, and its gate called `check_alive` directly, so it could not see the shadow cap (note section 14.3).
+- **Built at f28b929d** (option B4 of `research/R-CL780-2-panel-alarm-four-steps.md`; four steps d019bb1b, bf456a07, 95e45fdf, pre-registration ef9213bd, gate 81050ecf alone):
+  - `adaptive_apex/health/store_liveness.py` gains `ADOPTED_STORES` (the panel -> component 19 "Regime detection", chosen a priori, a label only), and `_wired()` leaves those stores to the adopted pass.
+  - `scripts/run_health_checker.py` step 3 is extracted into `alive_step`: the loop ledgers as before, then each adopted store, keyed `store:<path>` so its 37 learned spacings (FIRM, deadline 4.287 d) carry over.
+- **What it does that the check does not require:** it grades the OUTPUT, so it also alarms on a dead loop whose P0 was missed and on a vendor publication stop under a live loop. One table, two readers, so the shadow pass and the adopted pass cannot disagree about who owns a store, and the next store costs one line.
+- **Gate `scripts/mc_cl780_2_panel_alarm.py`**, seeds 7802, 20261203 and 61203, stable. On HEAD: Q1 and Q3 MISSED, and Q2 FAIL (the panel is named only in shadow). Built: Q1 AMBER at day 5 (the first look past the deadline), twin GREEN at all 10 looks; Q3 escalated by `authority_gate.effective_outcomes` from the third consecutive AMBER; Q2 the shadow pass names only the unadopted twin store; Q4 0 of 17 AMBER on the panel's own spacings; Q5 a 4.0-day holiday look GREEN; Q6 the loop ledgers' receipts IDENTICAL. Record `artifacts/mc_cl780_2_panel_alarm.json`. Two HEAD predictions (Q4, Q5) were wrong in form: on HEAD the panel is unjudged, not GREEN.
+- **Disclosed:** the gate's first commit was refused by the write-site census after it had already run once on HEAD from the uncommitted file. I had chained the two with `;`. The committed bytes are the bytes that ran (sha256 83356089b9e246bb). The one fixture site is declared in `gate_report.NON_RECORD_SITES`.
+
+**The Thanksgiving prediction (note section 4.2): FAILED, on a wrong premise.** NYSE traded on Friday 2026-11-27, so there was no 5-day gap. The baseline's spacings read 1.996 and 3.009. K2's calendar-blindness stays a CANDIDATE, not logged (R4 clause (b)). Christmas (Friday 2026-12-25 closed) is the next live instance, and Q5 reads it GREEN with a narrow margin: 4.0 against 4.287.
+
+**(d) the daemon policy: D1 PROVISIONAL.** Both regime loops stay standing processes under `scripts/daemon_manager.py`. That is the step-3 recommendation of R-CL780-1, built under Hussain's standing rule (ledger 0766b79b), and its break-test is note section 8.1: D2 on-demand breaks on CL-123's measured 36-42 days of silence, and D3 cron re-opens R-F72-1 (addendum 752). The LOOPS comment is corrected (comment only, bc671ff3): Gray 1985 struck from grade A to B, with the seller named (Tandem) and Chandra & Chen 2000 (A) cited against it. Registration does not rest on Gray.
+
+**Also landed under this claim:** dd3b2724, `tools/nightly_phases.py` calls `utf8_stdio()` first in main (CL-853 form). My CL-1029 tool had redded `tests/test_cl853_tool_console_utf8.py` at HEAD and A8's F02 close. Asked by amos-assistant.
+
+**A tooling note, not a fault:** a level-2 heading carrying "results" becomes the note's newest RESULTS from the commit that introduced it, and a rename cannot cure that (CL-922's dating). Section 14 of the R-CL780 note therefore cites its pre-registration and gate (8d9a07f7, 5fe5c9dc). `tools/ask_readiness.py` reads it READY.
+
+**Tests.** `tests/test_cl780_regime_stall_proof.py` 12 collected, 12 passed. `tests/test_cl780_panel_alarm_adopted.py` 10 collected, 10 passed; with `ADOPTED_STORES` emptied (the HEAD state), 8 failed. `tests/test_cl853_tool_console_utf8.py` + `tests/test_cl1029_nightly_phases.py` 17 collected, 17 passed (the CL-853 plant failed before). Focused (`tools/suite_time.py focused`, test-select-4, 80 files): 1099 collected, 1099 passed. Live lane: 8 collected, 8 passed. fix_blast 861e4949 -> f28b929d: to be cited under this addendum when it finishes.
+
+RULINGS: none yet. R-CL780-1 (d) D1 PROVISIONAL, self-resolved under ledger 0766b79b and sent to amos-assistant with its break-test. (b) and (c) are engineering.
+
+LEFTOVERS:
+- R-CL780-1 (d) D1 awaits Hussain's confirm or reversal — `RULING — R-CL780-1 (d)`
+- K2 ALIVE calendar-blindness stays a candidate until a live receipt shows it, with Christmas 2026-12-28 the next instance — `LIMIT — a prediction is not a measurement`
+- fix_blast's verdict is cited under this addendum when the run finishes — `LIMIT — a 3-hour run, detached`
+
+FILES:
+- `adaptive_apex/health/store_liveness.py`;
+- `scripts/run_health_checker.py`;
+- `scripts/daemon_manager.py` (comment);
+- `adaptive_apex/governance/gate_report.py` (NON_RECORD_SITES);
+- `tools/nightly_phases.py`;
+- `scripts/mc_cl780_2_panel_alarm.py` (new);
+- `artifacts/mc_cl780_2_panel_alarm.json` (new);
+- `tests/test_cl780_regime_stall_proof.py` (new);
+- `tests/test_cl780_panel_alarm_adopted.py` (new);
+- `research/R-CL780-regime-stall-ungraded.md` (section 14);
+- `research/R-CL780-2-panel-alarm-four-steps.md` (new);
+- `MILESTONE_LEDGER.md` (this addendum).
