@@ -117936,7 +117936,7 @@ Session A6, worktree wt-A6, 2026-12-02. CL-1029 joined F120-NIGHTLY-OVER-ITS-LIM
   - On HEAD 0400e60f with the module present, 2 failed (the source has no marks; the receipt has no step words) and 8 passed (`C:/t/a6n/plants_before.txt`).
   - After the build, 11 passed.
 - With `tests/test_cl726_nightly_bound_and_page.py`, `test_cl990_gate_budgets.py` and `test_cl910_registration_exercise.py`: 84 collected, 84 passed.
-- Focused (`tools/suite_time.py focused`, 44 test files for the 5 changed paths): 510 passed, none failed, in 18 min 56 s; pytest printed no collected figure, and 4 live-state tests went to the live lane. Live lane: 4 collected, 4 passed (sealed, snapshot 8a9df461e6ef).
+- Focused (`tools/suite_time.py focused`, 44 test files for the 5 changed paths): 510 passed, none failed, in 18 min 56 s; pytest printed no collected figure, and 4 live-state tests went to the live lane. Live lane: 4 collected, 4 passed (sealed, ~~snapshot 8a9df461e6ef).~~ (struck 2026-12-03: a sealed-suite snapshot id, not a commit; see the dated note below)
 - fix_blast 0400e60f -> working tree (`artifacts/fix_blast/cl1029_2026-12-02.json`, committed at f68850b1): 111 moved, 1 appeared, 0 vanished, 0 set aside. Each is accounted for, and none is the change. 110 are `ARCH.append_only.*` SKIPPED -> GREEN: the before run met each store for the first time on its fresh estate copy ("first sight - snapshot taken") and the after run read "append-only holds"; that is run order, not code. `WATCH.heartbeat` GREEN -> RED is the estate copy's static `watcher_heartbeat.json` aging past its 15-minute bar across a 95-minute run (wall clock). The appeared `HC.governance.assignments.REOPENED.F167-RESEARCH-CARRY` is board state. The diff of `scripts/run_health_checker.py` against 0400e60f adds stamps and the bound's words only.
 
 **The 1542 switch, landed under F120 at 6a693313 (routed there by amos-assistant so F74's queued close -425 needs no re-run).** R-CL958-1 and R-CL958-2 were RATIFIED by Hussain in addendum 1542 (items 16 and 17; the ids resolve through amos-assistant's dated note b4f68386).
@@ -117950,7 +117950,9 @@ RULINGS: R-CL958-1 and R-CL958-2 RULED in addendum 1542 (items 16, 17), now in f
 
 LEFTOVERS:
 - the stamps reach the nightly only when a release carrying f68850b1 is adopted (CL-244), so until then the receipt reads steps UNMEASURED — `LIMIT — the release route, adopt is Hussain's`
-- a per-step budget for the nightly — `RULING CL-1029`
+- ~~a per-step budget for the nightly — `RULING CL-1029`~~ (struck 2026-12-03: see the dated note below)
+
+- a per-step budget for the nightly, PROVISIONAL R-CL1029-1, sent to amos-assistant with its break-test — `LIMIT — R-CL1029-1 is provisional, CL-1029 is FIXED and no open row asks it`
 - which step grew on 2026-12-01 — `LIMIT — not recoverable, that night's store mtimes were overwritten, the stamps answer it from the first stamped night`
 - stamps measure elapsed time, contention included — `LIMIT — stated in nightly_phases' docstring, several nights read together separate a grown step from a slow night`
 
@@ -117964,6 +117966,8 @@ FILES:
 - `artifacts/fix_blast/cl1029_2026-12-02.json` (new);
 - all at f68850b1;
 - the 1542 switch's seven files at 6a693313. `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-03 (session A6, worktree wt-A6), correcting this addendum in place after `tools/handoff_check.py` read it:* two things are struck above. (1) The live lane's snapshot id was read by check A as a commit not in HEAD's history; it is a sealed-suite snapshot id, not a commit. (2) The leftover tagged RULING named CL-1029, whose Needs a ruling cell asks for none: the budget is PROVISIONAL R-CL1029-1, self-resolved and sent to amos-assistant, so the leftover is restated as a LIMIT. Checked by re-running `tools/handoff_check.py F120-NIGHTLY-OVER-ITS-LIMIT --no-tests` after the strike.
 
 ## Addendum 1567 — R-LAW-4 rung 2 on A8 REVERSED by Hussain, "let A8 work": one of A8's three refusal rows is reversed, so A8 stands at rung 1 with every refusal explained (session amos-assistant; 2026-12-03)
 
