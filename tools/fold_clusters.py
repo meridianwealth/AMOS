@@ -1216,7 +1216,7 @@ CLUSTERS = (
     Cluster(
         key="F85-US-REALTIME-ENTITLEMENT",
         mechanism="the IBKR account carries no US realtime market-data entitlement, so no US quote can ever be COUNTED by the sampler and every quote-measured US figure stands on delayed data",
-        rows=("286", "711", "741", "797"),
+        rows=("286", "711", "741", "797", "1044"),
         founded_on=("286",),
         files=("scripts/ibkr_quote_spread.py", "adaptive_apex/execution/spread_estimate.py"),
         tier=3,

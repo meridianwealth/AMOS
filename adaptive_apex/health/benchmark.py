@@ -2807,6 +2807,9 @@ FAULT_CLASS: Dict[str, str] = {
     # ask_readiness G1 reads the gate name from the prereg body only; the
     # heading that names it is skipped
     "CL-1042": "K05",
+    # E2-3 harness instrument (BTC-USD, UTC hours) against its session words
+    # (491): a 46.3 repair candidate
+    "CL-1044": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
