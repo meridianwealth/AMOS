@@ -1388,6 +1388,72 @@ def check_handoff(records: Iterable[dict], cluster: str, session: str, since: st
     return True, f"report received {ok[-1]['on']}", list(ok[-1].get("tests") or [])
 
 
+def _note_text(repo: Path, note: str) -> Optional[str]:
+    """F272 / CL-1043: a research note's text as committed at `repo`'s HEAD, None when HEAD has none (an
+    uncommitted note is not on the record the close reads)."""
+    r = git("show", f"HEAD:{note}", repo=repo)
+    return r.stdout if r.returncode == 0 else None
+
+
+def _note_ready(repo: Path, note: str) -> Tuple[bool, List[str]]:
+    """F272 / CL-1043: the ask-readiness verdict on `note` at `repo`'s HEAD; unreadable reads NOT READY."""
+    from adaptive_apex.governance import provisional_build as PB
+    return PB.readiness_of(str(repo))(note)
+
+
+def _claim_provisional_notes(cluster: str, session: str, since: str, repo: Path) -> List[str]:
+    """F272 / CL-1043: the notes `session`'s PROVISIONAL claims on `cluster`, made on or after `since`, were
+    admitted on (the live claims ledger, `fold_claims`). Raises when the ledger cannot be read: the caller says so."""
+    from adaptive_apex.governance import fold_claims as FCL
+    from adaptive_apex.governance import live_root as LR
+    rows = FCL.load(os.path.join(str(LR.live_root(str(repo))), FCL.LEDGER_REL))
+    out: List[str] = []
+    for r in rows:
+        p = r.get("provisional") or {}
+        if (r.get("cluster") == cluster and r.get("session") == session and str(r.get("on", "")) >= since
+                and isinstance(p, dict)):
+            out.extend(str(n) for n in (p.get("notes") or []))
+    return list(dict.fromkeys(out))
+
+
+def provisional_readiness(block: Optional[Tuple[int, str, str]], records: Iterable[dict], cluster: str,
+                          session: str, since: str, *, repo: Path = REPO) -> Optional[Tuple[bool, str]]:
+    """F272 / CL-1043: does every self-resolved reading this build declares rest on a READY four-step note, read
+    NOW, at the close's HEAD? None when nothing is owed: no addendum, or no id declared and no provisional claim.
+    The ids are read from the addendum's RULINGS paragraphs and the hand-off's PROVISIONALS
+    (`self_resolved_ids`); the notes from both texts and from the session's PROVISIONAL claim rows, so a note
+    READY at the claim is read again here (CL-914). Fails closed: an unreadable claims ledger fails. `verify`
+    asks it of an OPEN hand only (the pre-check and the close, the act it guards); a CLOSED hand's re-verify
+    does not re-apply it, so no close made before it existed is reopened by it."""
+    from adaptive_apex.governance import ask_readiness as AR
+    from adaptive_apex.governance import provisional_build as PB
+    from adaptive_apex.governance.citation_check import live_text
+    if block is None:
+        return None
+    n, _date, text = block
+    text = live_text(text)
+    mine = [r for r in records if r.get("cluster") == cluster and r.get("session") == session
+            and str(r.get("on", "")) >= since]
+    secs = [(r.get("sections") or {}) for r in mine]
+    prov = " ".join(str(s.get("provisionals") or "") for s in secs)
+    ids = PB.self_resolved_ids(text, prov)
+    notes = AR.cited_notes(text, *[" ".join(str(v) for v in s.values()) for s in secs])
+    try:
+        claimed = _claim_provisional_notes(cluster, session, since, repo)
+    except Exception as exc:                                    # noqa: BLE001 - said, and it fails closed
+        return False, (f"the provisional claims could not be read ({type(exc).__name__}: {exc}), so whether "
+                       "each four-step note still reads READY is unknown (F272 / CL-1043)")
+    if not ids and not claimed:
+        return None
+    ok, bad = PB.readiness_owed(ids, notes, claimed, text_of=lambda p: _note_text(repo, p),
+                                ready=lambda p: _note_ready(repo, p))
+    if ok:
+        return True, (f"{len(ids)} self-resolved reading(s) and {len(claimed)} provisional claim note(s), "
+                      "each on a note READY now")
+    return False, (f"addendum {n} rests on self-resolved readings whose four steps are not shown READY now "
+                   "(F272 / CL-1043): " + "; ".join(bad))
+
+
 def _files_line_tests(block: Optional[Tuple[int, str, str]]) -> List[str]:
     """The test files the addendum's FILES line names. *Dated note, 2026-11-30
     (F91 / CL-1000):* ~~`^FILES:` only~~ - struck: the seam is read through its
@@ -2243,6 +2309,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     block = closing_addendum(ledger, cluster, a.handed_on,
                              landed_f=lambda n: git_landed(n, repo))
     h_ok, h_why, declared = check_handoff(records, cluster, a.session, a.handed_on)
+    p_session, p_since = a.session, a.handed_on            # F272 / CL-1043: whose build check A's readiness reads
     if getattr(a, "close_only", False) and a.built_by:
         # addendum 7: a close-only hand reads the BUILD - the builder's report
         # and the addendum it names - unless the cluster was built again later.
@@ -2270,6 +2337,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
         else:
             out["close_only"] = f"built by {built_by} (handed {built_on}){restamp}"
             block = built
+            p_session, p_since = built_by, built_on or ""
             h_ok, h_why, declared = b_ok, f"close-only hand, the builder's {b_why}" if b_ok else \
                 f"close-only hand: {b_why}", b_decl
             if built is None and b_ok:
@@ -2281,6 +2349,11 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
                                      is_proof_f=is_proof_f or (
                                          (lambda t: is_proof(t, repo)) if _proof_default
                                          else None))
+    if checks["A"][0] and getattr(a, "state", "OPEN") == "OPEN":
+        # F272 / CL-1043: a build resting on a self-resolved reading shows its four steps READY at the close
+        pr = provisional_readiness(block, records, cluster, p_session, p_since, repo=repo)
+        if pr is not None:
+            checks["A"] = (pr[0], f"{checks['A'][1]}; {pr[1]}" if pr[0] else pr[1])
     if legs and block is not None:
         legs["diff_f"] = lambda: build_diff(
             block[2], block[0], is_commit_f=is_commit_f,

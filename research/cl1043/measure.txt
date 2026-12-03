@@ -1,0 +1,25 @@
+1488 2026-12-02 ['R-CL920-1'] FAIL: R-CL920-1: self-resolved, and no note the build cites carries it, so its four steps are not shown (cite its four-step note in the addendum o
+1495 2026-12-02 ['R-CL616-6'] PASS
+1497 2026-12-02 ['R-CL964-1'] PASS
+1498 2026-12-02 ['R-CL816-1'] PASS
+1500 2026-12-02 ['R-CL987-1'] FAIL: R-CL987-1: its note research/R-CL987-CL1015-turn-persistence.md is NOT READY on the ask-readiness check (IN PROGRESS: read so far pre-regist
+1501 2026-12-02 ['R-CL779-1'] PASS
+1506 2026-12-02 ['R-CL881-1'] PASS
+1507 2026-12-02 ['R-CL97-1'] PASS
+1508 2026-12-02 ['R-CL106-1'] PASS
+1509 2026-12-02 ['R-CL774-1'] PASS
+1513 2026-12-02 ['R-CL987-1'] FAIL: R-CL987-1: self-resolved, and no note the build cites carries it, so its four steps are not shown (cite its four-step note in the addendum o
+1515 2026-12-02 ['R-CL825-2'] FAIL: R-CL825-2: its note research/R-F53-CL825-CL828-rule-a-reader-and-gate.md is NOT READY on the ask-readiness check (C1: the results (8ba53c0d)
+1519 2026-12-02 ['R-CL516-1'] PASS
+1520 2026-12-02 ['R-CL588-1'] PASS
+1521 2026-12-02 ['R-CL286-2', 'R-CL797-1'] FAIL: R-CL286-2: its note research/R-CL286-entitlement-reader.md is NOT READY on the ask-readiness check (UNREADABLE: no heading opens any step (a | R-CL797-1: its note research/R-CL286-entitlement-reader.md is NOT READY on the ask-readiness check (UNREADABLE: no heading opens any step (a
+1523 2026-12-02 ['R-CL691-1'] PASS
+1524 2026-12-02 ['R-CL1017-1'] PASS
+1525 2026-12-02 ['R-CL914-1'] PASS
+1526 2026-12-02 ['R-CL989-2'] PASS
+1529 2026-12-02 ['R-CL994-1'] PASS
+1532 2026-12-02 ['R-CL990-1'] PASS
+1533 2026-12-02 ['R-CL958-1', 'R-CL958-2'] PASS
+1534 2026-12-02 ['R-CL588-1'] FAIL: R-CL588-1: self-resolved, and no note the build cites carries it, so its four steps are not shown (cite its four-step note in the addendum o
+1547 2026-12-02 ['R-CL990-1'] PASS
+addenda 69, declaring self-resolved 24, failing 6

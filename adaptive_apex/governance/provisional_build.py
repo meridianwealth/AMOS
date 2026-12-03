@@ -104,11 +104,15 @@ class Admission:
     rows: List[str] = field(default_factory=list)          # the blocking rows built past
     notes: List[str] = field(default_factory=list)         # the READY notes it stands on
     refusals: List[str] = field(default_factory=list)      # why not, one line each
+    kind: str = "held"                                     # F272 / CL-1043: "self-resolved" on a NOT_OWED row
 
     def record(self) -> dict:
         """What the claim row carries (`provisional`)."""
-        return {"rows": list(self.rows), "notes": list(self.notes),
-                "ruling": "0766b79b", "review": "Hussain reviews every provisional build after it lands"}
+        out = {"rows": list(self.rows), "notes": list(self.notes),
+               "ruling": "0766b79b", "review": "Hussain reviews every provisional build after it lands"}
+        if self.kind != "held":
+            out["kind"] = self.kind
+        return out
 
 
 def admit(cluster: str, blocking: Sequence[str], open_rows: Dict[str, Optional[Sequence[str]]],
@@ -145,6 +149,109 @@ def admit(cluster: str, blocking: Sequence[str], open_rows: Dict[str, Optional[S
     if refusals:
         return Admission(False, rows=blocking, notes=notes, refusals=refusals)
     return Admission(True, rows=blocking, notes=notes)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# F272 / CL-1043: SELF-RESOLVED readings. Hussain, 2026-12-03: "How are builders able to solv the rulings and build
+# on it without going throughthe four step method?" Above, readiness is read only where a ruling HOLDS the cluster
+# (its Needs-a-ruling cell asks him), and only once, at the claim. A builder who self-resolves a reading
+# (R-CLn-k, PROVISIONAL) on a row whose cell reads 'no' took an ordinary claim, and a note READY at the claim could
+# fall NOT READY before the close (CL-914). What follows keys the check on what the BUILD CITES, not on the cell,
+# and is read again at the close (`handoff_check.provisional_readiness`, inside check A), at the commit it closes.
+# ----------------------------------------------------------------------------------------------------------------
+
+#: A ruling-ask id: R-CL989-2, R-F256-1 (a trailing letter allowed), never part of a longer token.
+SELF_ID = re.compile(r"(?<![A-Za-z0-9-])R-(?:CL|F)\d+-\d+[a-z]?(?![A-Za-z0-9])")
+
+
+#: A clause that says HE gave the ruling: the id it names is his, not self-resolved.
+HIS_RULING = re.compile(r"\b(?:RULED|RATIFIED|CONFIRMED)\b[^.;]{0,20}\bby (?:Hussain|him)\b", re.I)
+
+
+def self_resolved_ids(addendum_text: str = "", provisionals_text: str = "") -> List[str]:
+    """The ruling-ask ids a build declares SELF-RESOLVED, in first-seen order: each id in a clause of the
+    addendum's RULINGS paragraphs (its own and each dated note's, struck text removed, split by the sitting's
+    own `_clauses`) that carries the sitting's own provisional cue (`alerts.rulings._LEDGER_PROVISIONAL_CUE`:
+    self-resolved, provisional, awaiting his confirm) and does not say he ruled it; and every id the hand-off's
+    PROVISIONALS section names. `ruling_sentence` is NOT used: it reads what is put TO him (a raise) and reads a
+    build's bare declaration "PROVISIONAL R-CL989-2" SILENT (measured on that text, 2026-12-03)."""
+    from adaptive_apex.alerts import rulings as RL
+    out: List[str] = []
+    for para in RL.rulings_paragraphs(addendum_text or ""):
+        for clause, _cont in RL._clauses(para):
+            if RL._LEDGER_PROVISIONAL_CUE.search(clause) and not HIS_RULING.search(clause):
+                out.extend(SELF_ID.findall(clause))
+    out.extend(SELF_ID.findall(provisionals_text or ""))
+    return list(dict.fromkeys(out))
+
+
+def readiness_owed(ids: Sequence[str], notes: Sequence[str], claim_notes: Sequence[str] = (), *,
+                   text_of: Callable[[str], Optional[str]],
+                   ready: Callable[[str], Tuple[bool, List[str]]]) -> Tuple[bool, List[str]]:
+    """Pure given its readers. (holds?, one line per finding) for a build that declares `ids` self-resolved,
+    cites `notes`, and was claimed PROVISIONAL on `claim_notes`:
+      * each id is carried (its own id, in its text) by at least one note offered, and one carrier reads READY;
+      * each claim note reads READY NOW: a note READY at the claim and NOT READY at the close fails (CL-914).
+    No id and no claim note: holds, nothing owed. A note that cannot be read is NOT READY (fail closed)."""
+    every = list(dict.fromkeys(list(notes) + list(claim_notes)))
+    texts: Dict[str, Optional[str]] = {n: text_of(n) for n in every}
+    verdicts: Dict[str, Tuple[bool, List[str]]] = {}
+
+    def v(n: str) -> Tuple[bool, List[str]]:
+        if n not in verdicts:
+            verdicts[n] = (False, ["not found"]) if texts.get(n) is None else ready(n)
+        return verdicts[n]
+    bad: List[str] = []
+    for i in ids:
+        carriers = [n for n in every if texts.get(n) is not None and SELF_ID.search(texts[n] or "")
+                    and i in SELF_ID.findall(texts[n] or "")]
+        if not carriers:
+            bad.append(f"{i}: self-resolved, and no note the build cites carries it, so its four steps are not "
+                       "shown (cite its four-step note in the addendum or the hand-off)")
+        elif not any(v(n)[0] for n in carriers):
+            n = carriers[0]
+            bad.append(f"{i}: its note {n} is NOT READY on the ask-readiness check ("
+                       + ("; ".join(v(n)[1][:3]) or "no reason given") + ")")
+    for n in claim_notes:
+        ok, why = v(n)
+        if not ok:
+            bad.append(f"{n}: READY at the provisional claim, NOT READY now ("
+                       + ("; ".join(why[:3]) or "no reason given") + ")")
+    return (not bad), bad
+
+
+def admit_self_resolved(cluster: str, open_rows: Dict[str, Optional[Sequence[str]]], notes: Iterable[str], *,
+                        text_of: Callable[[str], Optional[str]],
+                        ready: Callable[[str], Tuple[bool, List[str]]]) -> Admission:
+    """F272 / CL-1043: `--provisional NOTE` on a cluster NO ruling holds (every Needs-a-ruling cell reads 'no').
+    It was ignored without a word; now the same three conditions as `admit` hold, with the rows the notes cite
+    in place of the blocking rows: each note READY, each note cites an open row of the cluster, and the cluster
+    is none of the kept kinds (a self-resolved reading on a kept kind is still his)."""
+    notes = sorted(dict.fromkeys(n for n in notes if n))
+    refusals: List[str] = []
+    kinds = kept_kinds(cluster, open_rows)
+    if kinds:
+        refusals.append("one of the three kinds Hussain kept (ledger 0766b79b): a self-resolved reading on it "
+                        "waits for his ruling after its four steps: " + "; ".join(kinds))
+    if not notes:
+        refusals.append("no four-step note offered (--provisional NOTE)")
+    cited: List[str] = []
+    for n in notes:
+        t = text_of(n)
+        if t is None:
+            refusals.append(f"{n}: not found")
+            continue
+        ok, findings = ready(n)
+        if not ok:
+            refusals.append(f"{n}: NOT READY on the ask-readiness check ({'; '.join(findings[:3]) or 'no reason given'})")
+        rows = [r for r in sorted(open_rows) if cites_row(t, r)]
+        if not rows:
+            refusals.append(f"{n}: cites no open row of {cluster}, so it is not this cluster's four steps")
+        cited.extend(rows)
+    cited = sorted(dict.fromkeys(cited))
+    if refusals:
+        return Admission(False, rows=cited, notes=notes, refusals=refusals, kind="self-resolved")
+    return Admission(True, rows=cited, notes=notes, kind="self-resolved")
 
 
 def readiness_of(repo: str, rev: str = "HEAD") -> Callable[[str], Tuple[bool, List[str]]]:

@@ -444,6 +444,37 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
                       "the record must say so: \"<the part> still open, set by him after "
                       "<the measurement>\" — tools/record_ruling.py --still-open)")
                 return 1
+    if a.provisional and provisional is None and c is not None and ruling_check != "record":
+        # F272 / CL-1043: --provisional on a cluster NO ruling holds was ignored without a word, so a build resting
+        # on a SELF-RESOLVED reading (R-CLn-k on a row whose cell reads 'no') took an ordinary claim with no
+        # readiness check. It is now admitted on the same terms, and the close reads the note again
+        from adaptive_apex.governance import provisional_build as PB
+
+        def _ntext(p):
+            try:
+                with open(os.path.join(repo, p), encoding="utf-8", errors="replace") as fh:
+                    return fh.read()
+            except OSError:
+                return None
+        try:
+            srows = _row_cells(_open_of(c))
+        except Exception as exc:                       # noqa: BLE001 - said; an unread row keeps the cluster
+            print(f"  (the cluster's register rows are unreadable: {exc})")
+            srows = {"(unread)": None}
+        adm = PB.admit_self_resolved(c.key, srows, a.provisional, text_of=_ntext, ready=PB.readiness_of(repo))
+        if not adm.admitted:
+            print(f"REFUSED: {c.key} is claimed PROVISIONAL on a self-resolved reading and is not admitted "
+                  "(F272 / CL-1043; Hussain: no ruling-based build without the four steps):")
+            for why in adm.refusals:
+                print(f"  {why}")
+            return 1
+        provisional = adm.record()
+        print(f"  PROVISIONAL BUILD on a self-resolved reading, {', '.join(adm.notes)} READY (F272 / CL-1043): "
+              "the close reads each note again, and the addendum records the reading as PROVISIONAL")
+    elif c is not None and not a.provisional and ruling_check != "record":
+        print("  NOTE if this build rests on a reading you self-resolve (R-CLn-k), claim it with --provisional "
+              "<its four-step note>: the close refuses a declared self-resolved reading whose note is not "
+              "READY (F272 / CL-1043)")
     want = [FCL.norm_unit(u) for u in a.file + a.fn]
     if a.from_forecast:
         if c is None:
