@@ -118308,7 +118308,7 @@ The limit stays with the fix: an id `ruled_index` over-reads as his would be dro
   - The twin is `test_twin_close_still_owes_a_note_for_a_truly_self_resolved_id` (R-CL99991-1). It passes on both.
   - The plant ledger is pinned at 832dbb53.
 - Focused, before landing: `tests/test_cl1051_ratified_not_self_resolved.py`, `tests/test_cl1043_four_step_enforcement.py`, `tests/test_f247_claim_route.py` and `tests/test_cl1052_retired_test_named.py`, 49 collected, 49 passed.
-- Focused (`tools/suite_time.py focused --run` on the three changed paths, 44 test files): 754 collected, 754 passed. The closure set from base 51457564 widened to the whole suite on peers' `adaptive_apex/__init__.py`. It ran to exit 0, but its main count did not print, so it is not cited as a count. Live lane: 186 collected, 186 passed (sealed, snapshot ad993cb03eb7).
+- Focused (`tools/suite_time.py focused --run` on the three changed paths, 44 test files): 754 collected, 754 passed. The closure set from base 51457564 widened to the whole suite on peers' `adaptive_apex/__init__.py`. It ran to exit 0, but its main count did not print, so it is not cited as a count. Live lane: 186 collected, 186 passed (sealed, ~~snapshot ad993cb03eb7).~~ *(Struck 2026-12-03 by A15: that is the live lane's snapshot digest, not a commit, and check A read it as an uncommitted citation.)*
 - Research: `research/R-CL1051-ratified-not-self-resolved.md`. Its simulation leg is the planted run; no figure moves.
 
 **Consequence for 1565's list of queued closes that may come back RED.** 1515's R-CL825-2 is his (ruled at 1548), so it no longer reds. The others (R-CL920-1 at 1488, mine; R-CL987-1; R-CL286-2 and R-CL797-1; R-CL588-1) are not in his index and are unchanged.
