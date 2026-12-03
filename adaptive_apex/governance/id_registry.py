@@ -3429,6 +3429,10 @@ CL_DISPOSITION: dict = {
     # F32 (session A3, 2026-12-03, ledger addendum 1573; vault 9cd13c12, c0e49d0f): CL-973 the CROSS-2 back-label 2012-03-19..
     # 2021-07-21 (A4, f782c9ab, addendum 1447); R-CL973-1 (a) PROVISIONAL: the floor, 1993 unreachable by CROSS-2
     "973": FOLDED_DONE,
+    # F22 (session A5, 2026-12-03, ledger addendum 1574; vault 5da8686f): CL-1040 a git call that did not answer
+    # makes a would-be refusal read GIT-UNANSWERED, never cached; CL-1050 BUILT_DATE reads one status word. Build f793e504
+    "1040": FOLDED_DONE,
+    "1050": FOLDED_DONE,
 }
 
 
