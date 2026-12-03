@@ -124,6 +124,18 @@ def main(argv=None) -> int:
                           else "HEAD LAGS the working copy: the commit lands it" if head_lags else "WILL WRITE"))
         if before != after:
             print(f"    after: {after[-260:]}")
+    # F273 / CL-1045: the ACTS this ruling owes, named at the moment it is recorded, with the row's owner; a held
+    # switch read UNAPPLIED here stays UNAPPLIED on `tools/ruled_acts.py` until its owner sets it.
+    try:
+        from adaptive_apex.governance import ruled_acts as RA
+        owed = RA.owed_by_rows(p.rows, a.repo, _ledger(a.repo), owners=RA.board_owners(a.repo))
+        if owed:
+            print(f"ACTS THIS RULING OWES ({len(owed)}; tools/ruled_acts.py lists them until applied):")
+            for x in owed:
+                print(f"  {x.line()}")
+    except Exception as e:                      # noqa: BLE001 - a reading, never a refusal of the record
+        print(f"ACTS THIS RULING OWES: UNREADABLE ({type(e).__name__}: {e}); run tools/ruled_acts.py --rows "
+              f"{','.join(p.rows)}")
     if not a.write:
         print("DRY RUN: nothing written. Re-run with --write.")
         return 0
