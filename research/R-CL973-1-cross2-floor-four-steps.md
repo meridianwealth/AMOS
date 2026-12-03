@@ -352,3 +352,12 @@ inputs' depth; Elton, Gruber & Blake and Croushore & Stark against carrying toda
 whether a different model can stand in for the earlier years: Barro argues for a long, imperfect history, and the
 gate found the one free candidate marks 2008 but not 2000-02. The ruling's wording asks for 1993; the reachable
 answer is 2012-03-19, and the gap is Hussain's to accept.
+
+## 7. The fold's break test (2026-12-03, after the fold dabde579)
+
+### Break test F32-REGIME-LOOPS-NOT-RUNNING#1
+- attack the check's own claim :: `research/cl973_1/gate_run_2902255142.json` (PLANT_SURVIVOR_FLOOR: a roster that answers any date makes J1's floor claim false, and the gate read it RED; PLANT_SHUFFLED shows J2's 2.0 bar is not met by a series with no episodes)
+- include files I did not write :: `tests/test_cl973_back_label.py` (A4's, 6 collected, 6 passed at f9cf91c2) and `adaptive_apex/data_vendors/index_membership.py:297` (the horizon refusal J1 reads)
+- vary the world size :: `research/cl973_1/measure_survivor_breadth.out.json` (four 4-year spans and six stress windows, 19 to 1,008 bars), and the gate on three seeds (973, 20261203, 2902255142)
+- try the obvious fix and show it is wrong :: `research/cl973_1/measure_survivor_breadth.py` (the obvious fix, today's roster carried back, puts 8.1% of participation bars on the wrong side of the threshold over 2011-2026 and bounds nothing about 2008) and `research/cl973_1/gate_run_2902255142.json` (the free SPY record: J2 RED, E1 at 1.43x)
+- find the dated entry; never a draft, never chat :: `905f4bc5` (the ruling, a ledger note) and `governance/question_register/answers/r20261111-b88fad4-run5.jsonl` line 23 (the 2026-11-18 re-wording to "label with CROSS-2 from 1993")
