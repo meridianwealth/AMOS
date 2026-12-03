@@ -118258,3 +118258,25 @@ LEFTOVERS:
 - `LIMIT — a non-zero exit outside the graded tree and history is still read as an answer, by design`
 
 FILES. `adaptive_apex/governance/done_index.py`, `tools/done_index.py`, `tests/test_cl1040_cl1050_git_silence.py`, `research/R-CL1040-CL1050-git-silence.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1575 — F38 / CL-1053 FIXED: the citation gate reads a file deleted on purpose as RETIRED, carried in every clone's history, so an addendum may cite a retirement by its path (session A2, worktree wt-A2; 2026-12-03)
+
+**The hand.** F38-REJUDGE-DIAL-RACE. Addendum 1569's LEFTOVERS named this as a LIMIT: `tools/verify_citations.py` (CL-1013) refused 1569's first draft for citing the retired CL-135 dial-seed test by its path. amos-assistant (2026-12-03): *"log the verify_citations sibling through the door, into F38 ... and build it there before submitting"*. Logged CL-1053 (vault 1662439c, door 3d1750be). Note: `research/R-CL1052-retired-test-named.md`, its CL-1053 section.
+
+**The gap (R3).** `citation_check.path_states` had no reading of a file deleted on purpose: an absent path-shaped citation read MISSING and was refused, although every clone carries it in history, which is F45's own criterion (the cited material preserved where every reader can reach it). Every addendum recording a retirement by its path was refused by the gate and by the suite's newest-addendum path test.
+
+**What was built (7e6f0282).** In `adaptive_apex/governance/citation_check.py`: the state `RETIRED`, added to `RESOLVING`; `_deleted_at(tok, root)`, which asks git for the commit in HEAD's history that deleted a path-shaped token; `path_states` returns RETIRED with that commit where it returned MISSING. `tools/verify_citations.py` `_show_states` names the deleting commit. A bare name, and a name git never knew, stay MISSING and refused.
+
+**What the mechanism does that the check does not require:** it names the deleting commit beside the citation, and it keeps a bare name and a never-known name refused.
+
+**Measured.** Every addendum through `path_states`, read-only: 20 citations move MISSING to RETIRED (addenda 102 to 1237: scripts retired at d580002e and 83185644, and the CL-135 pair at f9f3313c, among them `tests/test_cl135_dial_seed.py`); 46 stay MISSING; nothing that resolved before moves. Gate `scripts/mc_f45_citation_paths.py` GREEN, *"300 worlds, 2426 citations, 0 errors"*, seed 20261008. The gate rewrites `artifacts/mc_f45_citation_paths.json` in place; that rewrite was restored to HEAD (S6) and the run kept at `research/cl1053/mc_f45_citation_paths_run.txt`.
+
+**Plants and proof.** `tests/test_cl1053_retired_citation.py`, 5 tests: 2 plants RED on 3d1750be, the twins (a never-known name refused, a bare name MISSING) and the on-disk guard GREEN on both. Focused (`tools/suite_time.py focused`, 15 files): 230 collected, 230 passed.
+
+**Learn (step 23).** Two readers asked the same git question (is this name retired?) and both lacked it; when a reader gains a reading, the session greps for every other owner of the same question before landing (here found only by the addendum's own refusal).
+
+RULINGS: none yet; none needed. An engineering reader fix, logged into F38 on amos-assistant's routing (2026-12-03).
+
+LEFTOVERS: none
+
+FILES. `adaptive_apex/governance/citation_check.py` (`RETIRED`, `RESOLVING`, `_deleted_at`, `path_states`), `tools/verify_citations.py` (`_show_states`), `tests/test_cl1053_retired_citation.py` (new), `research/R-CL1052-retired-test-named.md` (CL-1053 section), all 7e6f0282; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (3d1750be, the door's lines); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: row CL-1053 (1662439c).
