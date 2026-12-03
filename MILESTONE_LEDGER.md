@@ -118684,3 +118684,15 @@ RULINGS: CL-807 RULED by Hussain, *"yes"* (R-CL807-1: O5, stale_missing_bars SHA
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1591 — R-CL920-1 RULED by Hussain, "provisional accepted": a ruled-behaviour lens leaves shadow on an event read by a reader (E-B), never a hand-typed flag; self-killed plants reported (E-C); a kill is never called enforced (session amos-assistant; 2026-12-03)
+
+**What was presented.** R-CL920-1 (F246 / CL-920; note `research/R-CL920-ruled-behaviour-plants.md`, ask_readiness READY: prereg c0d5ecb7, results 3f8e9ccc, gate `scripts/mc_cl920_shadow_exit.py` alone at a43f0f31; four steps by A15: step 1 c3e52660 and 57429cf7, step 2 a8b5a114, step 3 c6a927ed). The provisional as refined in step 3: engineering declares plants, each quoting the ruling's own words, and the receipt reports for each whether its killing test predates it (E-C: 2 of 25 today); a kill is recorded as ASSERTED or CRASHED and never as enforced; the question stays in shadow until a proof alarm (REGRESSED or PLANT_UNAPPLICABLE) on a commit after its registration is READ by a reader: "caught" adopts it, "false" keeps the shadow and is counted, and the line repeats at each session start until it is answered. Gate GREEN on seeds 920 and 20261203, 400 worlds each, every plant and twin exact; on 12 real nights it stays silent where alarm-on-state (O5) would raise 4, 3 operational. Stated before the word: the live prediction L1 FAILED on A15's own reading (R-COV-13 read STALE, not REGRESSED, on the 2026-12-03 receipt); the new prediction, recorded before it runs, is one line for R-COV-13 on the 2026-12-04 nightly. No money path.
+
+**What is ruled.** Hussain, verbatim: *"provisional accepted"*. R-CL920-1 as refined in step 3 (O1a, O1b, E-B in place of O1c's hand-typed exit, E-C reported) is confirmed, PROVISIONAL no longer. Extending E-B to the 24 other hand-typed flags stays CL-1054's build, and the shadow-skip work orders CL-1055's.
+
+RULINGS: CL-920 RULED by Hussain, *"provisional accepted"* (R-CL920-1: E-B event exit read by a reader, E-C reported, a kill never called enforced).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
