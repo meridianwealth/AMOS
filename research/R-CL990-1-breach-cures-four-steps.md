@@ -805,3 +805,25 @@ grid member, against a frozen copy of the rule at 355be14d:
   (about 300 to 530 s each per 5 cells, section 10's table). Their rules are not read yet.
 
 **CL-1022 (f102)** uses the same rule. It is re-measured next, before it is routed on its own.
+
+## 12. CL-1021's growth re-scored with nothing else of mine running: CURED (2026-12-03, session A7; derived from data)
+
+amos-assistant held section 11's 9,388.2 s as too thin to call while it overlapped my own runs, and asked for a
+solo re-score with nothing else of mine running. Done:
+
+| Run | Code | When | Result | Budget |
+|---|---|---|---|---|
+| f12 solo, `gate_copy.run`, cap raised in the measuring process only | 0c7b0981 (S1 restated + bollinger memo) | 19:47Z to 22:06Z | **GREEN in 7,822.8 s** (S0-S5, D0, G1 OK; 150 cells) | 9,427 |
+
+- No other process of mine ran during it.
+- It waited 240 s for a gate slot, which other sessions held. Their load is the environment f12 shares in
+  every lane (section 10), and it is not removed.
+- **Margin: 1,604 s (17%).**
+- From 12,717.9 s RED to 7,822.8 s GREEN: **1.63x**, against the 1.35x section 10 said was needed. CL-1021's
+  growth is cured by the build, with no re-budget.
+
+**CL-1059 found on the way and FIXED (65678327).**
+- `--plant-overcharged` had crashed since 2a3f3a9c, and `--all-plants` counted the crash as caught.
+- It now takes CL-361's `charge`, and on the real cells it reads **RED on S2b** (0 of 150 cells strictly
+  cheaper).
+- `--all-plants` now counts a plant as caught only on its RED verdict.
