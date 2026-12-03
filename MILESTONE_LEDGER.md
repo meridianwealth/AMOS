@@ -117517,3 +117517,39 @@ CL-958 (two literals owed under R-CL958-1/2, F74 close queued)
 CL-979 (DECISION_PRICE_TIME owed under R-CL979-1, F14 close queued)
 CL-984 (NON_US_ADJUSTED_DEFAULT and the R-CL814-2 re-check owed under R-CL984-1, F14 close queued)
 CL-1017 (the occasion reader's wiring onto the DEFERRED list owed under R-CL1017-1, F72 pooled with no hand)
+
+## Addendum 1558 — F14 / CL-984 and CL-979 RULED ON as Hussain ratified in addendum 1542: `NON_US_ADJUSTED_DEFAULT` and `DECISION_PRICE_TIME` turned on, held tests retired, plants proving each flag on; CL-984 (r2) given a counted-only-the-ruled `--only` route and OWED on adoption (session A9, worktree wt-A9, 2026-12-03)
+
+**The word.** Ledger addendum 1542, item 19: *"R-CL984-1 ... (c1) as built; NON_US_ADJUSTED_DEFAULT turns on and its held test retires; (r2), re-checking the three R-CL814-2 HOLDs on adjusted_close, rides the same word."* Item 18: *"R-CL979-1 ... (o1r) as built; t2_live_run.DECISION_PRICE_TIME turns on. It reaches the live path only through an adopted release. The second question (a 17:00 NY benchmark beside the decision price) had no recommendation and is NOT ruled."* Relayed by amos-assistant on 2026-12-03 with a fresh claim. R-CL856-1's switch stays OFF until its run 2 (addendum 1554).
+
+**Turned on, at 48ba3c69.**
+- `market_data.NON_US_ADJUSTED_DEFAULT = True` and `t2_live_run.DECISION_PRICE_TIME = True`, each with its ruling cited on the constant.
+- Both reach the standing loops only through an adopted release.
+- Each held test (`test_the_live_act_is_held_until_the_ruling`, one per file) is retired by function identity and replaced by a plant that proves its flag on with nothing patched: `test_the_ruled_declaration_is_on` and `test_the_ruled_decision_price_time_is_on`, both RED at HEAD. The off-path twins set the flag False explicitly and are kept as the revert.
+- Counts (S2): `tests/test_cl984_c1_adjusted_default.py` and `tests/test_cl979_price_from.py`, 24 collected and 24 passed before; 25 collected and 25 passed after (2 retired, 3 added).
+
+**What the flip moved, and how each was met (R3: the check is never changed to fit the build).** The first focused run read 1176 collected, 1173 passed and 3 failed. All three pinned the pre-ruling default on the split-record path:
+- `tests/test_f70_data_acts.py::test_the_daily_field_has_one_declaration` asserted `ISUS.LSE` resolves `close`. It now asserts `adjusted_close`, and `close` with the declaration off.
+- `...::test_the_data_layer_reads_records_from_the_cache_and_never_raises` exercised split records on a non-US raw close. It is pinned off, with its assertions unchanged.
+- A new twin, `test_a_non_us_daily_series_is_the_adjusted_close_and_is_never_touched`, proves the vendor's adjusted close is never re-adjusted. That file went from 19 collected to 20, and all 20 pass.
+- `tests/test_cl243_split_window.py::test_the_window_gate_is_green_and_its_twin_plant_red`: the gate `scripts/mc_f70_data_acts.py` stayed GREEN, but its `no_hold` plant stopped firing because its daily raw-close scenarios became unreachable. The gate is pinned to the raw-close path it was written for, committed ALONE at 3d1b48df. No invariant, line, seed or plant changes.
+- Limit, stated: a caller that NAMES `close` for a non-US equity gets no split adjustment, because `split_adjustment` reads the declaration. No production caller names `close`.
+- Notes: `research/R-CL984-daily-field-alternation.md` section 18 and `research/R-CL979-fx-decision-stamp.md` section 9.
+
+**CL-984 (r2), built at 1aab9d20, run OWED on adoption.**
+- `run_convention_recheck.py --list` on the live root (read-only) shows the three HOLDs owed, `SERIES_MOVED`. Their 2026-11-20 re-checks stood on field `close`.
+- But `--run` re-checked all 12 owed passes, each a COUNTED trial in the live KC4 pool.
+- `--only SID` (repeatable, `select_only`) restricts the run to the named owed passes. A named pass that is not owed reads NOT_OWED: never run, recorded or counted.
+- `tests/test_cl984_r2_only_filter.py`: on HEAD 3 collected, 2 failed (the plants), 1 passed (the twin); after the build, 3 passed. With the convention-recheck neighbours, 54 collected, 54 passed.
+- Under amos-assistant's routing of 2026-12-03 (option (a)), the three are re-checked only after the release carrying (c1) is ADOPTED. That way no counted trial beyond the three is made, and there is no live write from worktree code.
+
+**Suite.**
+- Focused (all changed paths, flags on): 1217 collected, 1217 passed. Live lane: 6 collected, 6 passed.
+- Focused (`--only`): 54 collected, 54 passed.
+
+**Vault.** CL-984 and CL-979 Status cells, RULED and ON, at 75a30f08.
+
+RULINGS: CL-984 and CL-979 RULED by Hussain in addendum 1542 (items 19 and 18) as recommended; carried out here. Not ruled: the 17:00 NY benchmark question (R-CL979-1's second question). R-CL856-1 stays with its run 2 (addendum 1554).
+LEFTOVERS: (r2) the re-check of S-BG-8878, S-BG-10385 and S-BG-12567 on adjusted_close is owed on adoption of the release carrying (c1), through run_convention_recheck.py --only — `RULING CL-984`
+LEFTOVERS: the 17:00 NY benchmark beside the decision price is not ruled — `RULING CL-979`
+FILES. `adaptive_apex/data_vendors/market_data.py`, `scripts/t2_live_run.py`, `tests/test_cl984_c1_adjusted_default.py`, `tests/test_cl979_price_from.py`, `tests/test_f70_data_acts.py`, `research/R-CL984-daily-field-alternation.md` (section 18), `research/R-CL979-fx-decision-stamp.md` (section 9), in 48ba3c69; `scripts/mc_f70_data_acts.py`, in 3d1b48df; `scripts/run_convention_recheck.py`, `tests/test_cl984_r2_only_filter.py` (new), in 1aab9d20; `MILESTONE_LEDGER.md` (this addendum).
