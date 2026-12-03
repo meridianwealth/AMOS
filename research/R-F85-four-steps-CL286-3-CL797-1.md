@@ -201,3 +201,69 @@ exists"* (false for US names, M1/M4), with three absences, each with its owner:
 
 **Fallback:** B1 as provisionally recorded under addendum 1521 (restated absence without absence 3), with the
 contradiction between M7 and 491 carried in its text.
+
+**Four-step: step 4 of 4** (step 3 committed d7ceda56)
+
+## 4. Step 4a: pre-registration (committed before the gate script exists)
+
+**Gate:** `scripts/mc_f85_four_steps.py`, committed ALONE after this section and before any scored run. Seeds: fixed
+**85**, fresh **2026120300**; the fixed seed is run twice and must reproduce byte-identically. Records through
+`gate_report.write_record` under `artifacts/mc_f85_four_steps/`. No wall clock in any verdict. Every prior below is
+**chosen a priori** with its reason; none is fitted.
+
+### 4.1 Part P — R-CL286-3: does the two-check table reach the right conclusion on worlds consistent with our stores?
+
+**World draw (a priori):** `s` (the free feed never reaches the Web API, S2) ~ Bernoulli(0.5): one unreplicated B source,
+so no lean. `held` ~ Bernoulli(0.9): 454 records it held. `ack` ~ Bernoulli(0.5), `pro` ~ Bernoulli(0.5): no record either
+way. `n_letter` ~ Bernoulli(0.5): whether IBKR marks an unmet API condition `N` (S1, S3) or `D` (snippet-only rows unread).
+`fx_blocked` ~ Bernoulli(0.5): whether an unmet condition also blocks FX.
+**Observation:** US grade = `R` iff not `s` and `held` and `ack` and `pro`; else `N` if (not `ack` or not `pro`) and
+`n_letter`; else `D`. FX grade = `N` if (not `ack` or not `pro`) and `fx_blocked`, else `R`. **Kept: only worlds that
+reproduce our stores** (US `D`, FX `R`, section 1.1 M1, M2).
+**Truth:** if not `s`, the correct conclusion is the set of acts {sign if not `ack`, enable if not `held`, plan if not
+`pro`}; if `s`, it is NONE-FREE (no free act gives `R`).
+**Answers:** Hussain's two answers are the truth of `ack` and `pro`, each flipped with probability `e` ∈ {0, 0.05}.
+**Arms**, each followed by the probe's read after its acts (a world reads `R` after the acts iff not `s` and all three
+conditions then hold):
+- **TABLE** (recommended): acts {sign if answer says unsigned, plan if answer says not Pro}; probe `R` → conclusion = the
+  acts taken; probe `D` → NONE-FREE.
+- **TABLE3** (with a third check, "is the feed listed"): as TABLE plus enable if the feed is not held (answered with the
+  same `e`).
+- **ENABLE** (1045 (a) as ruled): act {enable}; `R` → {enable}; `D` → UNRESOLVED.
+- **WAIT**: no act; probe `D` → UNRESOLVED.
+A conclusion is correct iff it equals the truth.
+**Criteria:**
+- **P-C1:** TABLE correct ≥ 0.85 at `e` = 0 and ≥ 0.80 at `e` = 0.05, on every seed.
+- **P-C2:** TABLE beats ENABLE and WAIT by ≥ 0.20, on every seed.
+- **P-C3:** TABLE3 − TABLE ≤ 0.10 on every seed. If it fails, the recommendation is refined to ask the third check;
+  recorded either way.
+- **P-RED (plant):** answers flipped with `e` = 0.5: TABLE must fall below 0.85 (the gate can see bad answers).
+  **P-GREEN (twin):** `e` = 0 on the same worlds meets P-C1.
+- **Reported, no criterion; prediction stated now:** the posterior P(`s` | stores) > 0.5, and P(`ack` unsigned | stores)
+  < 0.5.
+
+### 4.2 Part Q — R-CL797-1: can a delayed record, placed by its delay, detect a time-of-day shape?
+
+**World:** a 390-minute New York session. True spread `base × (1 + (r_o − 1)·exp(−t/15) + (r_c − 1)·exp(−(390 − t)/15))`
+times lognormal noise σ = 0.3 (τ = 15 min and σ = 0.3 chosen a priori: an opening effect of the same length as the
+delay, and noise of the order of the AMD medians' spread in M4's cells). Shapes: FLAT (1, 1); U (r, r) and L (r, 1)
+for r ∈ {1.5, 2, 3} (U from T3's words, L from T2). A quote read before the open (`t` < 0) is the pre-open quote,
+`base × 1.5 × r_o` (chosen a priori: wider than any session quote). 40 samples a day at uniform times, N ∈ {5, 20} days,
+500 worlds per cell.
+**Regimes:** **RT** realtime, phase at the sample time; **DL_STAMP** delayed `d` ~ U[15, 20] min (IBKR's stated band),
+value `s(t − d)`, phase at the stamp; **DL_CORR** the same values, phase at stamp − 15 min (the estate's
+`QUOTE_GRADE_DELAY_MINUTES`); **STORE** our sampling as measured (M4: MID only), delayed.
+**Detector:** one-sided Mann-Whitney, OPEN ∪ CLOSE against MID, α = 0.05 (normal approximation). A regime with no OPEN
+or CLOSE sample does not detect.
+**Criteria:**
+- **Q-C1:** RT power ≥ 0.80 for U with r ≥ 2 at N = 20; size ≤ 0.07 under FLAT, every seed.
+- **Q-C2 (the step-3 question; prediction: MET):** DL_CORR power within 0.10 of RT for U with r ≥ 2 at N = 20, and size
+  ≤ 0.07 under FLAT. Met → absence 1 of section 3.2 is "observations in every phase", and a delayed quote placed by its
+  delay serves DETECTION (never pricing, 562). Not met → absence 1 needs a realtime record.
+- **Q-C3:** STORE power = 0 in every cell (it cannot test).
+- **Q-RED (plant):** DL_STAMP size under FLAT > 0.07 (a delayed quote placed at its stamp reads the pre-open as the
+  open). **Q-GREEN (twin):** DL_CORR size under FLAT ≤ 0.07.
+- **Reported:** L-shape power per regime (T2's shape: CLOSE adds noise, not signal).
+
+**Exit:** 0 iff P-C1, P-C2, P-RED/GREEN, Q-C1, Q-C3, Q-RED/GREEN hold on both seeds and the fixed seed reproduces.
+P-C3 and Q-C2 are decision readings, recorded whichever way they fall, and do not set the exit.
