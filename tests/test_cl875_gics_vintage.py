@@ -105,7 +105,10 @@ def test_the_known_name_sets_are_exactly_the_sourced_artifacts():
     assert G.SUB_INDUSTRIES_PRE2023 == {r["name"] for r in d["pre2023"]}
     assert G.KNOWN_SUB_INDUSTRIES == G.SUB_INDUSTRIES_2023 | G.SUB_INDUSTRIES_PRE2023
     assert (REPO / G.SOURCE) == NAMES
-    assert hashlib.sha256(NAMES.read_bytes()).hexdigest()[:16] == G.SOURCE_SHA256_16
+    # The pin is the COMMITTED blob's hash (LF). A checkout under core.autocrlf=true (the live tree) carries
+    # the same bytes with CRLF, so the line endings are normalised before hashing; any other byte still reds.
+    lf = NAMES.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(lf).hexdigest()[:16] == G.SOURCE_SHA256_16
 
 
 def test_every_exclusion_key_is_a_known_name_or_a_known_industry():
