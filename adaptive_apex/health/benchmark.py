@@ -2849,6 +2849,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a multi-leg leg key `sid::inst` that the T1 path reader's `_belongs`
     # (`sid|`) never matches
     "CL-1058": "K14",
+    # a plant that raised, read as caught: --all-plants counts exit codes
+    "CL-1059": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
