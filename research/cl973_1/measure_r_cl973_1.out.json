@@ -1,0 +1,77 @@
+{
+ "live_root": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+ "panel_i1_live": {
+  "path": "data\\loop_state\\cross_asset_panel.json",
+  "rows": 3996,
+  "first": "2011-01-04",
+  "last": "2026-12-01",
+  "definition": "PANEL-I1",
+  "fit_span_end": "2020-05-13",
+  "effective_from": "2020-05-14"
+ },
+ "panel_i2_live": {
+  "path": "data\\loop_state\\cross_asset_panel_i2.json",
+  "rows": 3992,
+  "first": "2011-01-10",
+  "last": "2026-12-01",
+  "definition": "PANEL-I2",
+  "fit_span_end": "2020-05-13",
+  "effective_from": "2020-05-14"
+ },
+ "panel_frozen_artifact": {
+  "path": "artifacts\\cross_asset_panel.json",
+  "rows": 3926,
+  "first": "2011-01-04",
+  "last": "2026-08-21",
+  "definition": "(bare map)",
+  "fit_span_end": null,
+  "effective_from": null
+ },
+ "cross_asset_calls": {
+  "by_version_state": {
+   "(none: pre-CROSS-2 row)|RISK_ON_TREND": 2103,
+   "(none: pre-CROSS-2 row)|RISK_OFF_TREND": 1064,
+   "(none: pre-CROSS-2 row)|HIGH_VOLATILITY_DISLOCATION": 849,
+   "CROSS-2|RISK_ON_TREND": 1380,
+   "CROSS-2|RISK_OFF_TREND": 1220,
+   "CROSS-2|HIGH_VOLATILITY_DISLOCATION": 45
+  },
+  "first_bar_by_state": {
+   "(none: pre-CROSS-2 row)|RISK_ON_TREND": "2019-11-18",
+   "(none: pre-CROSS-2 row)|RISK_OFF_TREND": "2019-11-22",
+   "(none: pre-CROSS-2 row)|HIGH_VOLATILITY_DISLOCATION": "2020-01-16",
+   "CROSS-2|RISK_ON_TREND": "2021-07-22",
+   "CROSS-2|RISK_OFF_TREND": "2021-08-18",
+   "CROSS-2|HIGH_VOLATILITY_DISLOCATION": "2021-12-01"
+  },
+  "by_definition_infoset_kind": {
+   "(none: pre-CROSS-2 row)|-|historical-sweep": 4016,
+   "CROSS-2|-|historical-sweep": 2609,
+   "CROSS-2|-|live": 36
+  },
+  "distinct_bars_last_row_wins": {
+   "(none: pre-CROSS-2 row)|RISK_ON_TREND": 975,
+   "(none: pre-CROSS-2 row)|RISK_OFF_TREND": 603,
+   "(none: pre-CROSS-2 row)|HIGH_VOLATILITY_DISLOCATION": 150,
+   "CROSS-2|RISK_ON_TREND": 696,
+   "CROSS-2|RISK_OFF_TREND": 621,
+   "CROSS-2|HIGH_VOLATILITY_DISLOCATION": 25
+  }
+ },
+ "spy_daily_cache": {
+  "rows": 8519,
+  "first": "1993-01-29",
+  "last": "2026-12-02"
+ },
+ "single_asset_calls": {
+  "by_state": {
+   "LOW_VOLATILITY_RANGE": 169767,
+   "VOLATILE_ADVANCE": 4217,
+   "VOLATILE_DRAWDOWN": 128,
+   "null": 3
+  },
+  "instruments": 21,
+  "spy_rows": 0,
+  "spy_first_bar": null
+ }
+}
