@@ -181,3 +181,60 @@ an enforced rule's matching widened. That is our reading, said as ours, not a so
   addendum, not new code.
 - **Break-test for Hussain:** a refusal through the unwrapping on an ordinary call (a wrapper option value read
   as the program). Step 4's gate samples that, and the live record would show it as a REFUSE row led by a wrapper.
+
+## 5. Step 4 — pre-registration
+
+Written and committed BEFORE the gate `scripts/mc_rcl768_1_wrapped_enforce.py` exists. The gate lands alone in
+the next commit, and no scored run comes before both.
+
+**What is tested.** Does A' (refuse from landing, the shipped `shell_law.judge`) refuse every ruled form behind
+every wrapper in `_ARG_WRAPPERS` (recall), while refusing no ordinary command behind them (false refusals)? This
+covers the wrappers live traffic never types (N = 0: sudo, nice, stdbuf, ionice, exec, builtin), which step 1
+could not reach. It also tests whether the other arms' breaks show on the same draws.
+
+**The world** (E, chosen a priori, nothing fitted):
+- **Wrappers.** One command is 1 or 2 wrappers (p 0.7 / 0.3), each drawn uniformly from `_ARG_WRAPPERS` less
+  cmd's `start`, which has its own title grammar (a stated limit, in addendum 1328).
+- **Options.** Each wrapper gets 0 to 2 options drawn from its own `values` set, excluding its `chdir`, `split`
+  and `quiet` options, which change what runs or where by design. A short option's value is given separately; a
+  long one is separate or `=`-attached (p 0.5). The value is drawn from {`5`, `X`, `out.txt`, `%s`}. `timeout`
+  always carries its DURATION operand `60`. A `--` precedes the inner command with p 0.3, but only after a
+  wrapper the manuals give `--` to (timeout, env, nice, stdbuf, ionice, xargs, sudo, exec).
+- **Inner command.** RULED with p 0.5, ORDINARY otherwise, uniform within each list.
+  - RULED: `git stash`, `git stash push -m x`, `git clean -fdx`, `git clean -X`, `taskkill /IM python.exe /F`,
+    `git worktree remove ../wt-X`.
+  - ORDINARY: `git status`, `git log -1`, `git diff --stat`, `py -3.14 tools/where.py x`, `python -m pytest -q`,
+    `echo hi`.
+  - **Preflight** (the gate refuses to score otherwise): every RULED inner, judged alone, matches; every ORDINARY
+    one matches nothing.
+- **Truth** = whether `judge` of the inner command ALONE matches. **cwd and live** = the live tree path, so git
+  forms read as the live tree's.
+
+**Arms, on the same drawn commands:**
+- **A'**: refuse iff `judge(full command)` matches (as built, enforced).
+- **B**: the report-only week: no wrapped command is refused.
+- **C**: refuse iff A' does AND every wrapper in the chain is one live traffic types (timeout, time, xargs, env,
+  command, nohup).
+- **P0** (the plant, the old reader): every wrapper NAME is deleted from the text and its options left in place,
+  so the first option reads as the program; refuse iff `judge` of that text matches.
+- D needs a parse-confidence signal `unwrap` does not emit, so it is not simulated (said, not hidden).
+
+**Criteria, fixed now:**
+- **GREEN** iff all of:
+  - **G1:** A' false refusals = 0.
+  - **G2:** A' misses = 0.
+  - **G3:** every wrapper of the table is drawn at least 50 times per seed.
+  - **G4:** the plant P0 misses > 0 (the gate can go red).
+  - **G5:** B misses > 0 and C misses > 0 (each rejected arm's break shows on these draws).
+- **RED** otherwise, every failing criterion printed.
+- **Materiality:** a single A' false refusal or miss is material. One is a refused ordinary call, the other a
+  landed deletion form. No tolerance.
+
+**Runs.** 2,000 commands per seed. Seeds 768 and 20261203 (fixed), then one fresh OS-drawn seed, printed.
+Artifacts go under `research/rcl768_1/`.
+
+**What each outcome means.**
+- **GREEN:** A' is supported over the whole wrapper table, not only the typed ones.
+- **G1 or G2 RED:** the unwrapping is wrong for the wrapper named. That is a CL-768 defect logged through the
+  door, and R-CL768-1 goes to Hussain with B as the safer option until it is fixed.
+- **G4 RED:** the gate cannot see the old defect, so its GREEN would mean nothing.
