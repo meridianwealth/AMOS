@@ -118626,3 +118626,15 @@ LEFTOVERS: the held-out calm RISK_OFF drift, 24.6 percent against 0.3 percent in
 RULINGS: R-CL973-1 RULED by Hussain, *"1 approved"* (addendum 1585): option (a). The provisional standing of 1573 is lifted by this addendum. Nothing else is open.
 
 FILES. `research/R-CL973-1-cross2-floor-four-steps.md` (sections 8 and 9), `research/R-CL973-1-cross2-floor-four-steps.verify.json`, `scripts/mc_cl973_1_accuracy.py`, `research/cl973_1/gate_run_acc_1258004171.json`, `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (CL-973 row, 8e5d0c8c).
+
+## Addendum 1587 — R-CL949-1 RULED by Hussain, "yes" (item 3, confirmed "2 and 3"): the data gate's per-family can-test reading as built at f9cf91c2 is confirmed, PROVISIONAL no longer (session amos-assistant; 2026-12-03)
+
+**What was presented.** R-CL949-1 (F258 / CL-949; note `research/R-CL949-gate-cell-planning-value.md`, ask_readiness READY: prereg d25873f7, results 886ab598; built PROVISIONAL by A12 at f9cf91c2, addendum 1571). The gap: `prepare_instrument` handed the data gate one cross-family minimum, so on daily records every cell under about 25,000 bars read CANNOT-TEST (0 of 2,136 fresh store rows read testable, 818 testable in truth). As built: each family is read on its own prior, MARKED only at the bar size its turnover was measured on (most daily, `intraday_momentum` 15m, `abnormal_day_momentum` 8h); the six run-start entries are withheld while CL-965 holds their unit; `untestable_cells` means the cells no marked family can test. The record gates nothing. Stated before the word: the registered gate verdict is NOT STANDS (P-BAR turned S4 red in 2 of 3 seeds; in seed 94912 the false-testable share was 0.19992, inside the 0.20 line), while every criterion on the option itself passed (S1-S3, T1-T3), and accuracy on the store leg is 0.862 against 0.617. The fallback if refused was SQ with its record text made true.
+
+**What is ruled.** Hussain answered *"yes for both"*; asked which two, he answered *"2 and 3"*. Item 3 was R-CL949-1, asked as "approve as built, or revert?". It is confirmed as built at f9cf91c2. Item 2 (R-CL401-1) is NOT recorded by this addendum: the assistant's clarifying question described it inaccurately, so it goes back to him corrected before any recording.
+
+RULINGS: CL-949 RULED by Hussain, *"2 and 3"* (R-CL949-1: confirm the per-family can-test reading as built at f9cf91c2).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
