@@ -81,7 +81,9 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
     A2: seven since F123 / CL-467, R-CL467-1 of addendum 1011, mc_size_verdict RED on arm 3 at n=200 alone;
     dated 2026-12-02, session A5: eight since F233 / CL-1015, R-CL1015-1 of addendum 1527, mc_rcl1015_1 RED
     on D2 and on D3 at q = 0 only; dated 2026-12-03, session A2: nine since F203 / CL-790, R-CL790-1 of
-    addendum 1542 item 2, mc_f203_arch_readings RED on E1 alone, the gap the ruled build closed)"""
+    addendum 1542 item 2, mc_f203_arch_readings RED on E1 alone, the gap the ruled build closed; dated
+    2026-12-03, session A6: sixteen since F120, the seven class entries of R-CL958-1 (e+), RATIFIED in
+    addendum 1542 item 16, each on exactly the clauses its recorded results run read RED)"""
     assert {g: (e.ruling, e.addendum, sorted(e.clauses)) for g, e in AR.ACCEPTED.items()} == {
         G245: ("R-CL245-1", 981, ["I3"]),
         G410: ("R-CL410-1", 952, ["I4b"]),
@@ -92,6 +94,15 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
         GSV: ("R-CL467-1", 1011, ["arm3 n=200 within-one-step"]),
         "scripts/mc_rcl1015_1_record_check.py": ("R-CL1015-1", 1527, ["D2", "D3 at q=0"]),
         "scripts/mc_f203_arch_readings.py": ("R-CL790-1", 1542, ["E1"]),
+        "scripts/mc_cl742_disk_watch_redo.py": ("R-CL958-1", 1542, ["O4 I5"]),
+        "scripts/mc_cl762_delay_sweep.py": ("R-CL958-1", 1542, ["I2"]),
+        "scripts/mc_cl767.py": ("R-CL958-1", 1542, ["H1b", "H2"]),
+        "scripts/mc_cl743_final_read.py": ("R-CL958-1", 1542, sorted(f"rule 1 {p}" for p in (
+            "build_method P-O3", "build_method P-O4", "build_method P-RB", "handoff_check P-RB",
+            "log_fault P-O3", "log_fault P-O4", "log_fault P-RB", "record_ruling P-RB"))),
+        "scripts/mc_cl917_reused_symbols.py": ("R-CL958-1", 1542, ["S5_plant_red"]),
+        "scripts/mc_cl917_reused_symbols_v2.py": ("R-CL958-1", 1542, ["S5_plant_red"]),
+        "scripts/mc_cl697_fold_refit.py": ("R-CL958-1", 1542, ["G1", "G2"]),
     }
     assert all(e.reader in AR.READERS for e in AR.ACCEPTED.values())
 

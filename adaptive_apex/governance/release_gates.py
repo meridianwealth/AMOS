@@ -249,6 +249,9 @@ GATE_BUDGETS_S = {
     "scripts/mc_f91_session_accountability.py": 2809,  # measured 936.2 s, recorded 2026-11-18
     "scripts/mc_hunt_by_shape.py": 5170,            # measured 1723.3 s, recorded 2026-10-28
     "scripts/mc_uu_finder.py": 3480,                # measured 1160 s, recorded 2026-11-10
+    # R-CL958-2, RATIFIED in addendum 1542 (F120, session A6, 2026-12-03): 984's rule on one SOLO run each
+    "scripts/mc_cl616_robust_szz.py": 20912,     # measured 6970.6 s, recorded 2026-12-01
+    "scripts/mc_cl894_world_inputs.py": 18436,   # measured 6145.3 s, recorded 2026-12-01
 }
 #: F74 / CL-958, R-CL958-2, PROVISIONAL (session A6, 2026-12-02; Hussain's standing rule, ledger 0766b79b:
 #: a ruling never parks a build, only the live act waits). The two never-GREEN default-budget gates that
@@ -259,7 +262,8 @@ GATE_BUDGETS_S = {
 #: slot of five to six hours, and that waits on the ruling: while `R_CL958_2_ADDENDUM` is None they are
 #: NOT in GATE_BUDGETS_S. On the ruling: set it, and move each into GATE_BUDGETS_S in that table's own
 #: "measured ... s, recorded ..." form, which `tests/test_release_gate_budgets.py` reads.
-R_CL958_2_ADDENDUM = None
+#: RATIFIED by Hussain in ledger addendum 1542 (item 17); both budgets are in GATE_BUDGETS_S above.
+R_CL958_2_ADDENDUM = 1542
 PROVISIONAL_BUDGETS_S = {
     "scripts/mc_cl616_robust_szz.py": (20912, 6970.6),      # solo GREEN, "every clause HOLDS"
     "scripts/mc_cl894_world_inputs.py": (18436, 6145.3),    # solo GREEN, "verdict": "PASS"

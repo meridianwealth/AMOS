@@ -522,7 +522,9 @@ ACCEPTED: Dict[str, AcceptedRed] = {
 CLASS_RULING = "R-CL958-1"
 CLASS_DECLARED = "2026-12-02"
 #: the addendum that records R-CL958-1 RULED; set it (one literal) only when that addendum is committed
-CLASS_RULING_ADDENDUM: Optional[int] = None
+#: F120, session A6, 2026-12-03: RATIFIED by Hussain in ledger addendum 1542 (item 16, "the 20 that have
+#: gon through th four stp methods are all ratified"), so the class entries are in force from here.
+CLASS_RULING_ADDENDUM: Optional[int] = 1542
 #: the row states a class entry may stand on (an OPEN row's gate is never eligible)
 CLASS_SETTLED = frozenset({"FIXED", "CLOSED", "RULED", "RATIFIED"})
 
@@ -580,9 +582,13 @@ def class_entries(ruling_addendum: Optional[int] = None) -> Dict[str, AcceptedRe
     if n is None:
         return {}
     return {g: AcceptedRed(CLASS_RULING, n, CLASS_DECLARED, e.clauses, e.reader)
-            for g, e in CLASS_ENTRIES.items() if e.settled in CLASS_SETTLED and g not in ACCEPTED}
+            for g, e in CLASS_ENTRIES.items() if e.settled in CLASS_SETTLED and g not in _HAND}
 
 
+#: the entries written by hand above, each under its own ruling. A class entry never replaces one. Read
+#: BEFORE the class entries join ACCEPTED: filtering on ACCEPTED itself emptied every later call once the
+#: literal was set (F120, 2026-12-03).
+_HAND = frozenset(ACCEPTED)
 ACCEPTED.update(class_entries())
 
 

@@ -22,8 +22,10 @@ def test_the_provisional_budgets_are_984s_rule_on_their_solo_measurements():
 
 
 def test_plant_none_is_in_force_before_the_ruling():
-    assert G.R_CL958_2_ADDENDUM is None
-    assert not set(G.PROVISIONAL_BUDGETS_S) & set(G.GATE_BUDGETS_S)
+    # 2026-12-03 (F120, session A6): R-CL958-2 RATIFIED in addendum 1542, so both budgets are now IN FORCE,
+    # each in GATE_BUDGETS_S at exactly its provisional figure (the name stays: a test is edited, never renamed away)
+    assert G.R_CL958_2_ADDENDUM == 1542
+    assert {g: G.GATE_BUDGETS_S[g] for g in G.PROVISIONAL_BUDGETS_S} ==         {g: b for g, (b, _s) in G.PROVISIONAL_BUDGETS_S.items()}
 
 
 def test_twin_before_the_ruling_each_runs_on_the_default_budget(tmp_path):
@@ -41,4 +43,6 @@ def test_twin_before_the_ruling_each_runs_on_the_default_budget(tmp_path):
         p.write_text("import sys\n\n\ndef main():\n    return 1\n\n\nif __name__ == '__main__':\n"
                      "    sys.exit(main())\n", encoding="utf-8")
     G.run_gates(tmp_path, sel, python="python", on="2026-12-02", runner=runner, slots=None)
-    assert seen == {g: G.TIMEOUT_S for g in G.PROVISIONAL_BUDGETS_S}
+    # 2026-12-03 (F120): in force since addendum 1542, each runs on its own budget, never the default
+    assert seen == {g: b for g, (b, _s) in G.PROVISIONAL_BUDGETS_S.items()}
+    assert all(t > G.TIMEOUT_S for t in seen.values())

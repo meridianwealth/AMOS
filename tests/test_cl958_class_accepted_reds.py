@@ -37,9 +37,11 @@ def _res(gate, out, verdict="RED"):
 
 # ------------------------------------------------------------ nothing in force before the ruling
 def test_no_class_entry_is_in_force_until_r_cl958_1_is_ruled():
-    assert AR.CLASS_RULING_ADDENDUM is None
-    assert AR.class_entries() == {}
-    assert not set(AR.CLASS_ENTRIES) & set(AR.ACCEPTED)
+    # 2026-12-03 (F120, session A6): R-CL958-1 RATIFIED in addendum 1542. The literal is set to it, and
+    # the held-off reading is kept as the twin: without a ruling addendum, nothing would be in force.
+    # The in-force proof is tests/test_cl958_ratified_in_force.py.
+    assert AR.CLASS_RULING_ADDENDUM == 1542
+    assert AR.class_entries(ruling_addendum=None) == AR.class_entries()       # the default is the literal
 
 
 def test_twin_once_ruled_every_class_entry_carries_the_class_ruling_and_its_clauses():

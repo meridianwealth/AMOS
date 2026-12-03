@@ -59,7 +59,9 @@ def test_the_nine_named_gates_get_their_declared_budget_and_every_other_gate_the
     # addendum 984's rule on a run to the end, GREEN, 936.2 s (loaded, not solo); criterion unchanged
     # ~~23~~ -> 26, dated 2026-11-19 (session A6, F74 / CL-855): mc_cl460_label_drift, mc_cl686_vintage_residue and
     # mc_f87_occasion_window budgeted under addendum 984's rule on runs to the end, GREEN (loaded); criterion unchanged
-    assert len(named) == 26
+    # ~~26~~ -> 28, dated 2026-12-03 (session A6, F120): mc_cl616_robust_szz and mc_cl894_world_inputs budgeted under
+    # addendum 984's rule on one SOLO run each, GREEN, R-CL958-2 RATIFIED in addendum 1542; criterion unchanged
+    assert len(named) == 28
     for g in named:
         assert seen[g] == G.GATE_BUDGETS_S[g] == out[g]["budget_s"] > G.TIMEOUT_S
     assert seen[other] == G.TIMEOUT_S == out[other]["budget_s"]
