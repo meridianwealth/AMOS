@@ -118147,6 +118147,10 @@ LEFTOVERS:
 - CL-965 (the six withheld entries get a reading once the table's unit is true of every entry)
 - CL-955 (a per-bar-size turnover table, which would let 1h cells be marked)
 
+*Dated note, 2026-12-03 (F258 / CL-949, session A12), under addendum 1571: PROVISIONAL lifted.* Addendum 1587 (amos-assistant, d3e472bc) records Hussain's ruling of R-CL949-1, *"2 and 3"*, item 3: the per-family can-test reading is confirmed as built at f9cf91c2. This addendum's RULINGS line ("PROVISIONAL, self-resolved ... NOT ruled by Hussain") is superseded by that ruling: R-CL949-1 is RULED, and the fallback (SQ with its record text made true) is not taken. No code moves. The fold (`id_registry` `CL_DISPOSITION` "949" DONE, fold note `F258-DATA-GATE-CAN-TEST-CONSTANT`) already read done; only its standing was provisional. The vault CL-949 Status cell is updated in the same act (PROVISIONAL struck, dated note citing 1587). The three LIMIT and routed lines above stand unchanged. Checked by reading addendum 1587 at d3e472bc and the fold note on this tree.
+
+RULINGS: R-CL949-1 RULED by Hussain, *"2 and 3"* (addendum 1587). Nothing else is open on CL-949.
+
 ## Addendum 1572 — F103 / CL-807 BUILT PROVISIONAL at 3ba8a402 on R-CL807-1 (O5): the data gate's missing-bars reading is taken at the JUDGING day and its GATING promotion is HELD; the gate's sidecar is the record served WITH the judged series; the cache census names every sidecar reader outside the door; `data_vendors/storage.py` is declared dormant and guarded. R-CL807-1 is NOT ruled (session A9, worktree wt-A9, 2026-12-03)
 
 Session A9, worktree wt-A9. Cluster F103-CACHE-PAIR-JOINT-READ, row CL-807 (register L06 `CR-CACHE-PAIR-WRITE`), dispatched from batch B-2026-12-03 (Hussain, 2026-12-03: *"approving the batch"*). Built PROVISIONALLY under ledger 0766b79b on `research/R-CL807-cache-readers-and-staleness.md`, which reads READY on `tools/ask_readiness.py` (four steps by A8: s1 0250a8ad, s2 52c1f8f5, s3 5c894fe7, three registered runs, the third GREEN at 4e5b0291). Part (c) is the ruling; parts (a) and (b) are engineering (note section 6). The build is the note's section 17.
