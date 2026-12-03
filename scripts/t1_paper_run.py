@@ -25,7 +25,7 @@ from adaptive_apex.data_vendors.market_data import get_daily  # noqa: E402
 from adaptive_apex.testing.asset_access import (              # noqa: E402
     SIDE_COST_BY_CLASS, Blocked, asset_class_of, leg_key, legs_of,
     resolve_access)
-from adaptive_apex.testing.t0_parity import series_spec       # noqa: E402
+from adaptive_apex.testing.t0_parity import series_spec, scoring_spec  # noqa: E402
 from adaptive_apex.testing.t1_paper import (                  # noqa: E402
     running_score_field, running_score_record, step_paper,
     step_paper_averaged)
@@ -258,7 +258,13 @@ def main() -> None:
         #: score stands on, so the exclusion is visible rather than silent.
         tail_exclusion = {}
         for inst in legs:
-            spec = series_spec(inst)                           # F47 / CL-186
+            # F57 / CL-813, R-F57-1 option (H), PROVISIONAL: a daily leg SCORES
+            # on its declared scoring series (ISUS: the trade route ISUS.LSE),
+            # tagged so a changed series re-bases the leg from admission
+            # (`testing/series_seam`). Undeclared: `series_spec`, as before.
+            _route, series_tag = (scoring_spec(inst) if interval == "1d"
+                                  else (None, None))
+            spec = _route if series_tag is not None else series_spec(inst)  # F47 / CL-186
             if interval == "1d" and spec:
                 # `G13 CP-ASSET-CLASS` (2026-09-26, addendum 438). This read
                 #     cls = "crypto" if inst.endswith(".CC") else "equity"
@@ -365,6 +371,7 @@ def main() -> None:
                            family=family, instrument=inst, params=params,
                            series=fs.kept, cost_side=cost_side,
                            side_rate=registry_side_rate(inst),
+                           series_tag=series_tag,
                            start_after=s["verified_on"], delay=delay)
             leg_results.append((key, r))
             leg_status.append((key,) + classify_leg_step(

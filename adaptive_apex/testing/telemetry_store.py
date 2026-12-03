@@ -84,8 +84,13 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
                 venue_fees_bps: float,
                 decision_bar: Optional[str] = None,
                 fill_timing: Optional[Mapping] = None,
-                cost: Optional[Mapping] = None) -> dict:
+                cost: Optional[Mapping] = None,
+                scored_series: Optional[str] = None) -> dict:
     """One trade's record, shortfall in all four Perold parts.
+
+    `scored_series` (F57 / CL-813, R-F57-1 option (H), PROVISIONAL): the
+    declared scoring series the paper twin stepped this trade on, written
+    as `series_seam.TAG` only when given; absent = the research series.
 
     `shortfall` maps EVERY part in `SHORTFALL_PARTS` to either a number
     or the pair ``{"not_applicable": "<reason>"}`` — a missing part is
@@ -157,6 +162,8 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
         row["fill_timing"] = dict(fill_timing)
     if cost is not None:
         row["cost"] = dict(cost)
+    if scored_series is not None:
+        row["scored_series"] = str(scored_series)
     _require(row, ("strategy_id", "decided_on", "order_route",
                    "regime_at_decision", "regime_realised"), "per-trade")
     _append(path, row)

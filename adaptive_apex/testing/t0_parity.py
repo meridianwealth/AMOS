@@ -144,6 +144,13 @@ SERIES_SPEC = {"ISUS": {
               "SPY.US in GBP corr 0.82, beta 0.78, tracking error 9.4%/yr; "
               "in USD corr 0.70 - derived from data, research/"
               "R-F57-isus-research-proxy.md"),
+    # F57 / CL-813, R-F57-1 option (H) "split by purpose", built PROVISIONAL
+    # (2026-12-03, session A1; the four steps READY in research/
+    # R-CL813-isus-proxy-experiments.md, step 4 MET at 2b8a7885; awaiting
+    # Hussain's confirm or overturn through amos-assistant). T1's paper twin
+    # SCORES on the trade route; T0 and the held book's co-movement keep
+    # `symbol` above. Read by `scoring_spec`, nowhere else.
+    "score_on": "trade_route",
 }}
 
 
@@ -185,6 +192,30 @@ def trade_route(instrument: str) -> Optional[dict]:
     out["research_field"] = spec.get("field")
     out["research_currency"] = spec.get("currency")
     return out
+
+
+def scoring_spec(instrument: str) -> tuple:
+    """(spec, tag) — the series T1's paper twin SCORES a daily leg on.
+
+    F57 / CL-813, R-F57-1 option (H), built PROVISIONAL 2026-12-03 (research/
+    R-CL813-isus-proxy-experiments.md). Where the declaration says
+    `score_on: "trade_route"`, the spec is the trade route's (symbol, field,
+    currency), handed to `get_daily` as the research spec was, and `tag` is
+    the route's symbol: the engine writes it on every row it steps, so a leg
+    whose tag changes is RE-BASED from admission (`testing/series_seam`).
+    Otherwise `(series_spec(instrument), None)`: exactly what T1 read before.
+
+    Why only T1 moves: the account EARNS the route, so a score is right only
+    on the route (every other series has the wrong sign in one window in
+    eight to one in five, E3); co-movement is right only on a US-close series
+    (the London close biases tail correlation toward zero, E4), so
+    `research_symbol`, which the held book and T0 read, is unchanged."""
+    spec = SERIES_SPEC.get(instrument)
+    if spec and spec.get("score_on") == "trade_route" and spec.get("trade_route"):
+        r = spec["trade_route"]
+        return ({"symbol": r["symbol"], "field": r.get("field"),
+                 "currency": r.get("currency")}, r["symbol"])
+    return series_spec(instrument), None
 
 
 def series_spec(instrument: str) -> Optional[dict]:

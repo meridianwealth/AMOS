@@ -121,7 +121,11 @@ def leg_bar_points(state_rows: Sequence[Mapping], strategy_id: str
     the same equity, because the engine only moves equity on a bar.
     """
     out: Dict[str, Dict[str, float]] = {}
-    for r in state_rows:
+    # F57 / CL-813 (R-F57-1 option (H), PROVISIONAL): a leg re-based onto
+    # another scoring series stands on that series' rows alone; an old-series
+    # bar on a date the new calendar lacks must not survive into the path.
+    from adaptive_apex.testing.series_seam import on_current
+    for r in on_current(state_rows):
         sid = str(r.get("strategy_id", ""))
         if not _belongs(sid, strategy_id):
             continue

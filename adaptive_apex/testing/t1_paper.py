@@ -88,6 +88,7 @@ from typing import Callable, Dict, List, Mapping, Optional, Sequence
 
 from adaptive_apex.testing.t0_parity import _rule_signals
 from adaptive_apex.testing.telemetry_store import write_trade
+from adaptive_apex.testing import series_seam as _seam  # F57 / CL-813
 from adaptive_apex.governance.locked_append import open_append
 
 #: declared per-side costs by instrument class (fraction, not bps).
@@ -268,7 +269,19 @@ def _bars_between(dates: Sequence[str], a: str, b: str) -> Optional[float]:
     return None
 
 
-def _read_state(path, strategy_id) -> Optional[dict]:
+def _read_state(path, strategy_id, series_tag: Optional[str] = None,
+                telemetry_path=None) -> Optional[dict]:
+    """The leg's newest snapshot, or None.
+
+    F57 / CL-813 (R-F57-1 option (H), PROVISIONAL): a snapshot on ANOTHER
+    scoring series than `series_tag` is not this leg's prior. The leg is
+    RE-BASED: it replays from admission on the new series (the caller's
+    `start_after`), and, where `telemetry_path` is given, one
+    `series_seam.REBASE` marker is written so trade readers retire the old
+    series' trades. A snapshot's `hold_px` is a price on ITS series, so
+    resuming it against another series' prices would mark a USD position in
+    pence. Untagged rows and an untagged step (every leg but a declared
+    route) match each other: nothing changes for them."""
     p = pathlib.Path(path)
     latest = None
     if p.exists():
@@ -276,6 +289,13 @@ def _read_state(path, strategy_id) -> Optional[dict]:
         for row in _jr.rows(p):
             if row["strategy_id"] == strategy_id:
                 latest = row      # append-only; last snapshot wins
+    if latest is not None and _seam.tag_of(latest) != series_tag:
+        if telemetry_path is not None:
+            _append(telemetry_path, _seam.rebase_marker(
+                strategy_id, to_series=series_tag,
+                from_series=_seam.tag_of(latest),
+                prior_last_date=latest.get("last_date")))
+        return None
     return latest
 
 
@@ -305,7 +325,8 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
                series: Sequence, cost_side: float,
                start_after: str,
                delay: Optional[FillDelay] = None,
-               side_rate: Optional[SideRateFn] = None) -> dict:
+               side_rate: Optional[SideRateFn] = None,
+               series_tag: Optional[str] = None) -> dict:
     """Advance one strategy's paper life over any new bars.
 
     `side_rate` (F95 / CL-801, R-CL801-1 option T-prime, RULED by Hussain,
@@ -347,11 +368,11 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
             state_path, telemetry_path, strategy_id=strategy_id,
             family=family, params=params, series=series,
             cost_side=cost_side, start_after=start_after, delay=delay,
-            side_rate=side_rate)
+            side_rate=side_rate, series_tag=series_tag)
     signals = _rule_signals(family, params, series)
     dates = [d for d, _ in series]
     closes = dict(series)
-    prior = _read_state(state_path, strategy_id)
+    prior = _read_state(state_path, strategy_id, series_tag, telemetry_path)
     held = bool(prior["held"]) if prior else False
     equity = float(prior["equity"]) if prior else 1.0
     hold_px = prior.get("hold_px") if prior else None
@@ -420,7 +441,7 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
             fill = px * (1.0 + _c)                 # buy ABOVE the close
             decision_d = dates[i - 1] if i > 0 else d
             write_trade(
-                telemetry_path, strategy_id=strategy_id, decided_on=d,
+                telemetry_path, strategy_id=strategy_id, scored_series=series_tag, decided_on=d,
                 stage="T1", decision_price=closes.get(decision_d, px),
                 order_route="paper-pessimistic-v1",
                 fills=[{"px": fill, "qty": 1.0, "date": d}],
@@ -448,7 +469,7 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
             prev_px = closes.get(dates[i - 1], px) if i > 0 else px
             equity *= fill / prev_px               # exit day at the fill
             write_trade(
-                telemetry_path, strategy_id=strategy_id, decided_on=d,
+                telemetry_path, strategy_id=strategy_id, scored_series=series_tag, decided_on=d,
                 stage="T1", decision_price=prev_px,
                 order_route="paper-pessimistic-v1",
                 fills=[{"px": fill, "qty": 1.0, "date": d}],
@@ -498,6 +519,8 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
         snapshot["pending_expired"] = expired
     if delay is not None:
         snapshot["fill_rule"] = delay.record()     # CL-523: a sub-day step is marked
+    if series_tag is not None:      # F57 / CL-813: the leg's scoring series
+        snapshot[_seam.TAG] = series_tag
     if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
         _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}
@@ -565,7 +588,8 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                         family: str, params: Mapping, series: Sequence,
                         cost_side: float, start_after: str,
                         delay: FillDelay,
-                        side_rate: Optional[SideRateFn] = None) -> dict:
+                        side_rate: Optional[SideRateFn] = None,
+                        series_tag: Optional[str] = None) -> dict:
     """`step_paper` for a SUB-DAY step with a delay (F16 / CL-523).
 
     The three pessimisms, with the first stated in seconds: a decision on
@@ -585,7 +609,7 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
     signals = _rule_signals(family, params, series)
     dates = [d for d, _ in series]
     closes = dict(series)
-    prior = _read_state(state_path, strategy_id)
+    prior = _read_state(state_path, strategy_id, series_tag, telemetry_path)
     held = bool(prior["held"]) if prior else False
     equity = float(prior["equity"]) if prior else 1.0
     hold_px = prior.get("hold_px") if prior else None
@@ -625,7 +649,7 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                 _c, _cost, _ex, _vf = _charge(side_rate, cost_side, d, px, "buy")
                 fill = px * (1.0 + _c)             # buy ABOVE the close
                 write_trade(
-                    telemetry_path, strategy_id=strategy_id, decided_on=d,
+                    telemetry_path, strategy_id=strategy_id, scored_series=series_tag, decided_on=d,
                     stage="T1", decision_price=dpx,
                     order_route="paper-pessimistic-v1",
                     fills=[{"px": fill, "qty": 1.0, "date": d}],
@@ -653,7 +677,7 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                 fill = px * (1.0 - _c)             # sell BELOW the close
                 equity *= fill / held_from         # held to the fill
                 write_trade(
-                    telemetry_path, strategy_id=strategy_id, decided_on=d,
+                    telemetry_path, strategy_id=strategy_id, scored_series=series_tag, decided_on=d,
                     stage="T1", decision_price=dpx,
                     order_route="paper-pessimistic-v1",
                     fills=[{"px": fill, "qty": 1.0, "date": d}],
@@ -695,6 +719,8 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                 "fill_rule": delay.record()}
     if expired is not None:
         snapshot["pending_expired"] = expired
+    if series_tag is not None:      # F57 / CL-813: the leg's scoring series
+        snapshot[_seam.TAG] = series_tag
     if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
         _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}
@@ -705,7 +731,8 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
                         series: Sequence, cost_side: float,
                         start_after: str,
                         delay: Optional[FillDelay] = None,
-                        side_rate: Optional[SideRateFn] = None) -> dict:
+                        side_rate: Optional[SideRateFn] = None,
+                        series_tag: Optional[str] = None) -> dict:
     """Advance one strategy's paper life when its position is FRACTIONAL.
 
     `side_rate` (F95 / CL-801, ledger addendum 1538) as in `step_paper`: each
@@ -754,11 +781,11 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
             state_path, telemetry_path, strategy_id=strategy_id,
             family=family, params=params, series=series,
             cost_side=cost_side, start_after=start_after, delay=delay,
-            side_rate=side_rate)
+            side_rate=side_rate, series_tag=series_tag)
     targets = position_path(family, params, series)
     dates = [d for d, _ in series]
     closes = dict(series)
-    prior = _read_state(state_path, strategy_id)
+    prior = _read_state(state_path, strategy_id, series_tag, telemetry_path)
     equity = float(prior["equity"]) if prior else 1.0
     if prior and prior.get("holding") is not None:
         holding = float(prior["holding"])
@@ -814,7 +841,7 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
                     _cost["side"] = side
                 fill = px * (1.0 + _c) if buy else px * (1.0 - _c)
                 write_trade(
-                    telemetry_path, strategy_id=strategy_id, decided_on=d,
+                    telemetry_path, strategy_id=strategy_id, scored_series=series_tag, decided_on=d,
                     stage="T1", decision_price=prev_px,
                     order_route="paper-pessimistic-averaged-v1",
                     fills=[{"px": fill, "qty": qty, "date": d}],
@@ -857,6 +884,8 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
         snapshot["pending_expired"] = expired
     if delay is not None:
         snapshot["fill_rule"] = delay.record()     # CL-523: a sub-day step is marked
+    if series_tag is not None:      # F57 / CL-813: the leg's scoring series
+        snapshot[_seam.TAG] = series_tag
     if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
         _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}
@@ -866,7 +895,8 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
                            family: str, params: Mapping, series: Sequence,
                            cost_side: float, start_after: str,
                            delay: FillDelay,
-                           side_rate: Optional[SideRateFn] = None) -> dict:
+                           side_rate: Optional[SideRateFn] = None,
+                           series_tag: Optional[str] = None) -> dict:
     """`step_paper_averaged` for a SUB-DAY step with a delay (F16 / CL-523):
     the same queue and timing rule as `_step_paper_delayed`, on targets. A
     new target is compared with the target the queue will leave; at its due
@@ -877,7 +907,7 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
     targets = position_path(family, params, series)
     dates = [d for d, _ in series]
     closes = dict(series)
-    prior = _read_state(state_path, strategy_id)
+    prior = _read_state(state_path, strategy_id, series_tag, telemetry_path)
     equity = float(prior["equity"]) if prior else 1.0
     if prior and prior.get("holding") is not None:
         holding = float(prior["holding"])
@@ -929,7 +959,7 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
                 fill = px * (1.0 + _c) if buy else px * (1.0 - _c)
                 dpx = float(o["decision_price"]) or px
                 write_trade(
-                    telemetry_path, strategy_id=strategy_id, decided_on=d,
+                    telemetry_path, strategy_id=strategy_id, scored_series=series_tag, decided_on=d,
                     stage="T1", decision_price=dpx,
                     order_route="paper-pessimistic-averaged-v1",
                     fills=[{"px": fill, "qty": qty, "date": d}],
@@ -973,6 +1003,8 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
                 "object": "station", "fill_rule": delay.record()}
     if expired is not None:
         snapshot["pending_expired"] = expired
+    if series_tag is not None:      # F57 / CL-813: the leg's scoring series
+        snapshot[_seam.TAG] = series_tag
     if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
         _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}

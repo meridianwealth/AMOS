@@ -251,7 +251,10 @@ def restated_bar_path(state_rows: Sequence[Mapping], trade_rows: Sequence[Mappin
     legs = leg_bar_points(state_rows, strategy_id)
     by_leg: Dict[str, List[Mapping]] = {}
     inst_of: Dict[str, str] = {}
-    for r in trade_rows:
+    # F57 / CL-813 (R-F57-1 option (H), PROVISIONAL): a re-based leg's trades
+    # on its superseded series are history, not fills of this path.
+    from adaptive_apex.testing.series_seam import on_current
+    for r in on_current(trade_rows):
         if r.get("shape") == "bucket_fields" and r.get("instrument"):
             inst_of[str(r.get("strategy_id") or "")] = str(r["instrument"])
         if r.get("shape") == "trade" and r.get("stage") == "T1":

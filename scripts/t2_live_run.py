@@ -1020,7 +1020,10 @@ def _paper_fills_bps(sid: str, since: "str | None" = None,
     if not TELEMETRY.exists():
         return []
     out = []
-    for row in _jsonl_rows(TELEMETRY):
+    # F57 / CL-813 (R-F57-1 option (H), PROVISIONAL): a re-based leg's
+    # superseded-series trades are history, not this twin's fills.
+    from adaptive_apex.testing.series_seam import on_current as _on_current
+    for row in _on_current(_jsonl_rows(TELEMETRY)):
         if row.get("strategy_id") != sid or row.get("shape") != "trade":
             continue
         if since and str(row.get("decided_on") or "")[:10] < since:
@@ -1061,7 +1064,10 @@ def _paper_fill_qtys(sid: str, since: "str | None" = None) -> list:
     if not TELEMETRY.exists():
         return []
     out = []
-    for row in _jsonl_rows(TELEMETRY):
+    # F57 / CL-813 (R-F57-1 option (H), PROVISIONAL): a re-based leg's
+    # superseded-series trades are history, not this twin's fills.
+    from adaptive_apex.testing.series_seam import on_current as _on_current
+    for row in _on_current(_jsonl_rows(TELEMETRY)):
         if row.get("strategy_id") != sid or row.get("shape") != "trade":
             continue
         if since and str(row.get("decided_on") or "")[:10] < since:
@@ -1128,8 +1134,9 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
     # up to about 2 bps a step off (`scripts/mc_cl801_paper_rate.py`, I1).
     # A path that cannot be restated is UNMEASURED and sizes nothing.
     from adaptive_apex.testing.paper_rate import restated_bar_path
-    _trades = ([r for r in _jsonl_rows(TELEMETRY)
-                if r.get("shape") in ("trade", "bucket_fields")]
+    from adaptive_apex.testing.series_seam import on_current as _on_current
+    _trades = ([r for r in _on_current(_jsonl_rows(TELEMETRY))
+                if r.get("shape") in ("trade", "bucket_fields", "series_rebase")]
                if TELEMETRY.exists() else [])
     path = restated_bar_path(state_rows, _trades, sid,
                              judge_day=str(as_of or READING_DAY)[:10],
@@ -1156,7 +1163,7 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
         _keys = {leg_key(sid, inst, _legs) for inst in _legs}
         _fills = []
         if TELEMETRY.exists():
-            for _r in _jsonl_rows(TELEMETRY):
+            for _r in _on_current(_jsonl_rows(TELEMETRY)):    # F57 / CL-813
                 if (_r.get("shape") == "trade" and _r.get("stage") == "T1"
                         and _r.get("strategy_id") in _keys and _r.get("fills")):
                     _fills.append(str(_r.get("decided_on") or "")[:10])

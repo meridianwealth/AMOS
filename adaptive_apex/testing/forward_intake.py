@@ -171,6 +171,12 @@ def derive_intake_rows(*, period_rows: Sequence[Mapping],
     out: List[dict] = []
     report = {"emitted": 0, "already_present": 0, "deferred": {},
               "declared_absences_excluded": 0}
+    # F57 / CL-813 (R-F57-1 option (H), PROVISIONAL): only each leg's current
+    # scoring series' trades and snapshots are read; filtered once, here.
+    from adaptive_apex.testing.series_seam import on_current
+    trade_rows = [r for r in on_current(trade_rows)
+                  if r.get("shape") != "series_rebase"]
+    state_rows = on_current(state_rows)
     for sid, end in sorted(latest_end.items()):
         tid = f"T1|{sid}|{end}"
         if tid in existing_ids:
@@ -300,7 +306,9 @@ def sync(repo, *, intake_path=None) -> dict:
     intake = Path(intake_path or repo / "data" / "forward" / "telemetry.jsonl")
     tel = _jsonl(repo / "data" / "tester" / "telemetry.jsonl")
     periods = [r for r in tel if r.get("shape") == "period"]
-    trades = [r for r in tel if r.get("shape") == "trade"]
+    # F57 / CL-813: the re-base markers travel with the trades, so a leg
+    # re-based before its new series trades still retires the old trades.
+    trades = [r for r in tel if r.get("shape") in ("trade", "series_rebase")]
     state = _jsonl(repo / "data" / "tester" / "t1_state.jsonl")
     existing = {r.get("telemetry_id") for r in _jsonl(intake)}
     restate, framework_from = _deployed_restatement(repo)

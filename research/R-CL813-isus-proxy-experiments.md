@@ -819,3 +819,122 @@ world was SEEN before this pre-registration (section 15); the seeds were not.
 11.3 and 14) and the full-text literature all agree, except on tail
 correlation under asynchrony, where the literature is silent and our
 measurement and simulation stand alone.
+
+## 17. BUILT PROVISIONAL — option (H), with its break-test (session A1, worktree wt-A1, 2026-12-03)
+
+*Handed from batch B-2026-12-03 (Hussain, "approving the batch") by
+amos-assistant: "BUILD the recommendation PROVISIONAL with its break-test".
+The claim is `--provisional` on this note (READY on `tools/ask_readiness.py`,
+ledger 0766b79b). R-F57-1 is NOT ruled: this is built for his confirm or
+overturn, and an overturn is one key removed (below).*
+
+**What was built (the gap: T1 had no way to score one leg on another series
+than the one T0 and the held book read, and no seam for a leg whose series
+changes).**
+* `t0_parity.SERIES_SPEC["ISUS"]["score_on"] = "trade_route"` and one reader,
+  `t0_parity.scoring_spec(inst) -> (spec, tag)`. `research_symbol` and
+  `series_spec` are unchanged, so T0 and the held book's co-movement stay on
+  SPY.US (the other half of (H)).
+* `scripts/t1_paper_run.py` loads each daily leg from `scoring_spec` and hands
+  the engine its tag.
+* `adaptive_apex/testing/series_seam.py` (new): a stepped row carries
+  `scored_series` when it stands on a declared scoring series; `on_current`
+  keeps, per leg, only the rows on the series of its newest seam-bearing row.
+* `t1_paper`: a prior snapshot on another series is not the leg's prior. The
+  leg replays from ADMISSION on the new series (the "re-base from admission"
+  of addendum 664's ask) and one `series_rebase` marker goes to telemetry.
+  Snapshots and T1 trades carry the tag (`telemetry_store.write_trade`
+  `scored_series`). No row is rewritten or deleted.
+* Readers on the money and score paths call `on_current`: `forward_exposure.
+  leg_bar_points` (so the running score, the forward judge, T2's sizer and
+  the proxy-fidelity reader), `paper_rate.restated_bar_path`, `t2_live_run`
+  `_paper_fills_bps`, `_paper_fill_qtys` and the fixed-fee fills, and
+  `forward_intake.derive_intake_rows`.
+
+**What the mechanism does that the plants do not require (R3).** It re-bases
+ANY leg whose declared scoring series changes, in either direction: an
+overturn (deleting the `score_on` key) re-bases BH-ISUS-001 back onto SPY.US
+from admission by the same rule, with no code change.
+
+**Plants** (`tests/test_cl813_scoring_series.py`): 6 RED on HEAD 010d9311,
+3 twins GREEN on HEAD; 9 of 9 GREEN built. One fixture was corrected before
+the first green run: the BH-Z case had placed an untagged trade AFTER the
+marker, an order the engine cannot write (after a re-base every trade is
+tagged).
+
+**Measured on copies of the live stores (derived from data, 2026-12-03,
+`data/tester/t1_state.jsonl` and the BH-ISUS-001 telemetry rows copied to the
+scratchpad, cache `ISUS_LSE` via `adjusted_source.resolve`, ADJUSTED_NEWEST,
+newest bar 2026-12-02):** the published score moves from **-0.236 (SPY.US
+USD, 60 points)** to **-0.052 (route, 67 points)** at a flat 25 bps a side
+(the runner charges the registry rate per fill, so its figure will differ by
+the cost; the shadow's route figure on 2026-12-02 is -0.037). Both negative:
+BH-ISUS-001 stays EXCLUDED from the held book, so membership moves nothing
+today. **0 of the other 48 strategies' bar paths move** (`on_current` is the
+identity on an untagged store). One marker; the one current trade is on
+ISUS.LSE.
+
+**Break-test, the seven items.**
+* *Reused holdout.* The forward window's scores were SEEN (the shadow,
+  sections 1 and 8) before (H) was chosen. (H) does not rest on them: it rests
+  on E3's arithmetic (a sign verdict is the sign of total return) and on the
+  stores-matched simulation, MET on seeds never run before (section 16).
+* *Hindsight labels.* None: no label is fitted; the series choice is by the
+  instrument held.
+* *Small N per cell.* 67 points, IID se about 1.0 (the shadow row): the score
+  is noise at this length whichever series it stands on. (H) does not make it
+  less noisy; it makes it noisy about the right thing. Membership flips on
+  sign; today both signs agree.
+* *Uncounted trials.* Five series options (A)-(E), two co-movement options
+  (F), (G), and (H): eight, all in sections 6-10, none dropped.
+* *Cost differences.* The route is charged under the SAME registry key
+  (ISUS/ibkr, GBP) as before; only the price series changes. Cost is not what
+  separates the options.
+* *A settled ruling it re-opens.* Addendum 130 (BH-ISUS-001 judged on SPY.US):
+  NOT re-opened, T0 keeps SPY.US. Addendum 717 ruling 3 (windows restart only
+  on a replay that changes decisions): not used; a series seam is not a
+  release restart, and `window_restart` is untouched. R-CL984-1 (past rows
+  never rewritten): kept.
+* *An existing module it duplicates.* `window_restart` cuts by DATE and cannot
+  express "these rows are on another series" (the old and new rows share
+  dates); `proxy_fidelity.shadow_score` replays the route into SCRATCH and is
+  read by no decision path. Neither is duplicated; the shadow keeps running
+  and now measures the published score against the research object instead.
+
+**Pre-mortem of the build (assume it failed in a month).** (i) The route's
+cache goes stale: the runner's `consumable` holds back unfinished bars, and
+the shadow's `STALE_AFTER_DAYS` names a stale route, but T1 has no staleness
+rule of its own for a route; named, not built. (ii) A reader not wired here
+mixes the two series: named below. (iii) The overturn path: one key removed,
+re-base back by the same rule, covered by the plant's symmetric case.
+
+**Not wired, named (each reads T1 rows or a declared series and is not on the
+score or money path):** `pending_carry` (the decision-bar carry shadow),
+`health/monitors.py` T1 counts, `scripts/measure_strategy_metrics.py` (its
+docstring binds it to the held book's one-series-per-instrument rule, which
+(H) keeps on SPY.US: provisional, part of the ask), `testing/bar_refresh.py`
+(refreshes `series_spec` symbols; the route is kept current by the shadow's
+fetch today), `holder_restatement`, `health/forward_lane.py`,
+`health/watcher.py`.
+
+**Agreement (the build):** code (the seam, plants 9/9), stores (the score
+moves -0.236 to -0.052, 0 other paths move) and the research (sections
+10-16) agree on (H). They disagree on nothing measured; the one open leg is
+the literature's silence on tail correlation under asynchrony (section 16),
+which the build does not touch because co-movement stays on SPY.US.
+
+RULINGS: R-F57-1 BUILT PROVISIONAL as option (H), for Hussain's confirm or
+overturn through amos-assistant. Overturn = delete `score_on` from
+`SERIES_SPEC["ISUS"]`; the next T1 cycle re-bases back.
+
+**Focused set (tools/suite_time.py focused --run, 2026-12-03).** First run:
+1107 collected, 1104 passed, 3 failed, 2 errors. Two causes, both in the
+runner wiring, both fixed in CODE, no test edited: (1) the runner called
+`scoring_spec` for every daily leg, bypassing its own `series_spec` name,
+which `tests/test_cl984_c1_adjusted_default.py` patches; with the patch
+bypassed the leg read the real cache and the suite guard refused a live
+write (`LiveStoreWrite`). Now an undeclared leg reads `series_spec` exactly
+as before and only a declared route takes `scoring_spec`'s spec. (2) the
+added keyword split the call text `tests/test_cl523_cl525_twin_delay.py`
+pins; the keyword now sits before it. Second run: **focused 1107 collected,
+1107 passed; live lane 8 collected, 8 passed.**
