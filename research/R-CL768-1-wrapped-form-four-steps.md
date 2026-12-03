@@ -92,3 +92,42 @@ nothing. Neither leg has a single positive.
 **Summary of Step 1.** The stores separate none of the options by outcome: 0 wrapped refusals, 0 wrapped matches.
 They separate them by what each leaves exposed. B and C leave a ruled form landing behind a wrapper. A and D do
 not, and they differ only on calls never typed.
+
+**Four-step: step 2 of 4**
+
+## 3. Step 2 — graded sources, full text, at each break
+
+Read 2026-12-03 by a research leg (web only; no store of ours). Each quote is verbatim from the page named. Where
+a page could not be read, it is said, and the quote is marked second-hand. Grades follow addendum 411: **A**
+peer-reviewed or a primary standard, **B** a vendor's own documentation of the product it sells (the product
+named), **C** marketing or anecdote, **E** worth pre-registering.
+
+| Grade | Source | Quote (verbatim) | Scope, and the break it bears on |
+|---|---|---|---|
+| B | OPA Gatekeeper docs, "Dry Run enforcement action" (open-policy-agent.github.io/gatekeeper/website/docs/violations/); sells nothing but documents its own dryrun feature | "When rolling out new constraints to running clusters, the dry run functionality can be helpful" ... "This allows constraints to be tested in a running cluster without enforcing them." Also: "By default, `enforcementAction` is set to `deny`" | NEW constraints, "can be helpful", not required. Silent on widening an enforced constraint's matching. Bears on B: dry run is offered for a new rule, and the default is deny. |
+| B | Microsoft, Azure Policy safe deployment practices (learn.microsoft.com, policy-safe-deployment-practices); sells Azure Policy | "Configure the `audit` effect type by using *assignment overrides*." ... "Once you have successfully assigned the policy to all tiers using `audit` mode, the pipeline should trigger a task that changes the policy effect to `deny`". For a definition VERSION update, the same page stages by tier with no audit step: "validate that the compliance result is as expected" | New assignment: audit first. Updating an existing definition, the nearest analogue to widening a rule's matching: staged, NO audit step. Bears on A against B. |
+| B | Microsoft Defender for Endpoint, ASR rules deployment, Step 1 (learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-deployment-test); sells Defender | "Typically, enable all ASR rules in **Audit** mode at the same time so you can determine which rules are triggered by everyday business activities." And: "you can typically enable the standard protection rules in **Block** or **Warn** mode without testing." | States what audit is FOR: false positives on legitimate activity. Some rules may skip it. No minimum period. Bears on B's purpose, and our replay of 646 legitimate wrapped calls is that same evidence. |
+| B | Kyverno docs, "Failure Action" (release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/validate/); documents its own Audit mode | "When the value is set to `Audit`, a policy violation is logged in a `PolicyReport` or `ClusterPolicyReport` but the resource creation or update is allowed." | Defines the mode only. No rollout recommendation found on the page. |
+| A | Kubernetes, ValidatingAdmissionPolicy, "Validation actions" (kubernetes.io; page truncated at fetch) | "`Audit`: Validation failure is included in the audit event for the API request." | Mode definition only. |
+| A | Kubernetes, enforce Pod Security standards with namespace labels, "Dry-run" (kubernetes.io/docs/tasks/configure-pod-container/enforce-standards-namespace-labels/) | "It is helpful to apply the `--dry-run` flag when initially evaluating security profile changes for namespaces." | "Initially evaluating": the first application of a profile. Bears on B only for a NEW profile. |
+| B | AWS Organizations, SCPs, "Testing effects of SCPs" (docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html); sells AWS | "AWS strongly recommends that you don't attach SCPs to the root of your organization without thoroughly testing the impact that the policy has on accounts." | No audit mode exists. Testing means staging by OU against lock-out. Not this case: our guard cannot lock out (it refuses one act and names the clause). |
+| A | Saltzer & Schroeder 1975, "The Protection of Information in Computer Systems", I.A.3(b) Fail-safe defaults (web.mit.edu/Saltzer/www/publications/protection/Basic.html; only partly retrieved) | "Base access decisions on permission rather than exclusion." | **The other way:** fail closed. A design principle, not a rollout rule. A denylist hook is exclusion-based, the weaker form it warns of, which argues against leaving a known bypass open (B, C). |
+| A | NIST SP 800-53 r5 SC-7(5) (second-hand, via csf.tools; the NIST PDF did not read) | "A deny-all, permit-by-exception network communications traffic policy ensures that only those system connections that are essential and approved are allowed." | **The other way**, network traffic only, no rollout sequencing. |
+| B | OWASP Input Validation Cheat Sheet, "Allowlist vs Denylist" (cheatsheetseries.owasp.org); sells nothing | "Do not try to recognize every malicious string." | A denylist's matching is structurally incomplete. Bears on C and D: narrowing the match further adds bypasses. |
+| A | Google SRE Workbook, "Canarying Releases" (sre.google/workbook/canarying-releases/) | "a majority of incidents are triggered by binary or configuration pushes" | Canary config changes in general. Warns that a too-small sample "doesn't provide a useful signal". Bears on B: a week that records 0 rows is such a sample. |
+| A | Tang et al., SOSP 2015, "Holistic Configuration Management at Facebook" (second-hand, via blog.acolyer.org/2015/10/16/; the paper did not read) | "A config is associated with a canary spec that describes how to automate testing the config in production." | Every config change is canaried, automatically, in production. Does not tell a scope widening apart from a new rule. Bears on A's own test leg: our replay plus plants are that automated test. |
+| E | none found | none | No source values an audit period that would record zero events, or fixes its length. Our own figure (0 of 646 wrapped calls matched, 0 wrapped refusals in 14 days) is pre-registered in step 4 as the evidence of record. |
+
+**At each break:**
+- **A** (refuse from landing). Azure's definition-version path stages without audit. Defender lets lower-risk
+  rules go to Block "without testing". Saltzer & Schroeder favour failing closed. Against A: every vendor's
+  first-rollout guidance (but for NEW rules).
+- **B** (a report-only week). Audit exists to surface false positives on legitimate activity (Defender). The
+  replay has already surfaced them over 14 days, a longer window than B's week, and found 0. SRE's small-sample
+  warning applies to a week with 0 rows.
+- **C** (typed wrappers only) and **D** (full parse only). OWASP's denylist incompleteness and Saltzer &
+  Schroeder argue against narrowing the match. No source supports narrowing it by the wrapper's history.
+
+**The sources agree** that audit-first is for a NEW deny rule, and that its product is false-positive evidence.
+**They conflict** in principle (vendors: stage; Saltzer, NIST: fail closed), and no source addresses this case,
+an enforced rule's matching widened. That is our reading, said as ours, not a source's.
