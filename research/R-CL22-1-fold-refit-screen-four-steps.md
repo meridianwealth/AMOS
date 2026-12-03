@@ -7,6 +7,8 @@ wt-A8, uncommitted. The red it leaves is a ruled test, quoted below, which this 
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 ## The question
 
 CL-697 (RULED by Hussain, ledger note f5c169cc under addendum 1231, *"yes with two conditions"*) judges the
@@ -93,3 +95,63 @@ days. The refit's fold re-asks on the record: 1,134 in 15 days, about 2,270 in 3
    door's false pass, because the door also needs a positive Sharpe and MinTRL. The simulation reads it.
 3. Whether conditioning on the dev pass (M2's right column: 0.57-0.80 under the calibrated screen, small N)
    makes O1's fold selection nearly as permissive as the coin's on cells that reach the judge.
+
+## 2. Step 2 — graded sources, full text, at each break
+
+*Read for this note by a research leg on 2026-12-03. Each quote below was fetched from full text, but the
+fetch tool caps a quote at 125 characters, so each is a verbatim FRAGMENT and none is a whole sentence. A
+source that only an abstract could be had for is marked NOT USED and carries no weight here.*
+
+| Grade | Source | Depth | Bears on |
+|---|---|---|---|
+| A | Varma, S. & Simon, R. (2006), "Bias in error estimation when using cross-validation for model selection", *BMC Bioinformatics* 7:91 (full text via Europe PMC, PMC1397873) | full text | O1 against O2 and O3 |
+| A | Wainer, J. & Cawley, G. (2021), "Nested cross-validation when selecting classifiers is overzealous for most practical applications", *Expert Systems with Applications* (arXiv 1809.09446, full text via ar5iv) | full text; **argues the other way** | O3 |
+| — | Cawley, G.C. & Talbot, N.L.C. (2010), *JMLR* 11:2079-2107 | abstract-only, NOT USED (the PDF was not readable) | — |
+| — | Ambroise, C. & McLachlan, G.J. (2002), *PNAS* 99(10):6562-6566 | abstract-only, NOT USED (fetch refused: 403/500/captcha) | — |
+
+### At the breaks of O2 and O3: a refit that does not repeat the selection
+
+Varma & Simon, Conclusion: *"requires that all steps of the algorithm, including classifier parameter tuning, be repeated in each CV loop"*.
+Their abstract's Conclusion: *"A nested CV procedure provides an almost unbiased estimate of the true error."*
+On null data, with the selection left outside the loop: *"less than 30% on 38% of "null" data-sets"* (Abstract, Results).
+The conditions: classes identical (true error 50%), about 1,000 simulated sets of 40 samples, shrunken
+centroids and SVM tuned by 10-fold CV.
+
+**What it settles here:** the rule is that the SAME steps are repeated. O2 repeats a different step, a
+screen eight times looser on our nulls (step 1, M2), and O3 repeats none. **What it does not settle:** the
+paper's selection is a classifier's tuning on iid samples, not a keep/drop significance screen on a
+walk-forward. It never tests a looser rule inside the loop, only none against the same rule. On O2,
+then, it gives a rule and not a measurement.
+
+### At the break of O3: the source that argues the other way
+
+Wainer & Cawley, abstract: *"for all practical purposes, of similar quality to that selected via nested cross-validation"*, *"provided the learning algorithms have relatively few hyperparameters to be optimised."*
+And §1.1: *"Notice that for the purpose of algorithm selection the positive bias of the flat procedure is not itself a problem"*.
+§1.2: *"Essentially nested cross-validation estimates the performance of the full procedure used to generate the final model"*.
+
+**What it settles here:** the counter-argument is about CHOOSING an algorithm, and its own §1.1 says the
+flat procedure's bias survives in the performance estimate. CL-697's door is a performance estimate: it is
+the sample-size door's MinTRL read on the walk-forward plus the holdout. The paper therefore argues for O3
+only where the estimate does not matter, and here the estimate is the thing used. It does not touch O2.
+The figure the leg reported from its Table 2 (a mean gain over the threshold of irrelevance of about
+-0.004, across 115 datasets and 12 classifiers) is a summary, not a quote, and is not relied on.
+
+### At the break of O1: power on short spans
+
+None of the sources read measures a screen's power when it is re-run on nested training spans of a
+walk-forward. That stays step 1's Question 1, for the simulation (step 4) on the shipped path.
+
+### At the break of O4: over-counted looks
+
+The CL-77 ruling (BHY at phase end, built in `look_ledger`) counts registered looks, and step 1's M3 is
+the measurement. No external source is needed: O4 selects exactly as O1 does and adds looks that are not
+hypotheses.
+
+### What the sources give each option
+
+* **O1:** the rule the A source states ("all steps ... repeated"). Its power cost is unmeasured: E, for the
+  simulation.
+* **O2:** against the rule. Untested by any source read. Step 1's M2 measures the gap on our own nulls.
+* **O3:** argued for by the other-way source only for model choice, which is not our use. Against the rule
+  for an estimate.
+* **O4:** no source bears on it. It is dominated by O1 on step 1's own measurement.
