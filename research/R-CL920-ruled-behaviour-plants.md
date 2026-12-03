@@ -569,3 +569,29 @@ the 15 real `HC.arch.ruled_behaviour` receipts in `data/health/harness_ledger.js
 
 **Record:** `artifacts/mc_cl920_shadow_exit/run1.json`, written by the gate, carrying per-seed counts of
 worlds, plants read, twins silent, and the live replay. Trial 1 of this rule; any amendment is counted here.
+
+## Step 4 — results against the pre-registration c0d5ecb7 (A15, 2026-12-03)
+
+Gate `scripts/mc_cl920_shadow_exit.py` as committed alone at a43f0f31, run once; record
+`artifacts/mc_cl920_shadow_exit/run1.json`. **GREEN on both seeds** (920 and 20261203, 400 worlds each):
+C1-C5 and T1-T5 each read exactly on every world (rate 1.0 for all ten, on both seeds).
+
+**Live predictions.** L2 held: E-C counts 2 of 25 declared plants (25 read). **L1 FAILED, and the reason is
+mine:** on the 12 `HC.arch.ruled_behaviour` receipts (the other three rows in the 15 were the work order's
+chain rows) the rule raises nothing. The nightly receipt of 2026-12-03 reads R-COV-13 as STALE, not
+REGRESSED: the renewal's REGRESSED row (781c8397, recorded 03:08:24Z) landed after that night's receipt was
+written. Step 1 read the STORE through `ruled_behaviour_receipt` later the same day, not the receipt, and I
+predicted from that reading. The rule is right to raise nothing on the receipts as they stand: no receipt
+yet carries a proof alarm. Prediction for the next nightly (2026-12-04), recorded here before it runs: it
+reads R-COV-13 REGRESSED and the exit raises one line for `R-COV-13 gut:adaptive_apex/scenarios/apex_harness_m11.py::_applicability_kind`.
+
+**What the result decides.** The exit rule reads its plants and twins exactly; on the real record it would
+have stayed silent through 12 nights of renewal-stopped and STALE states (T1, T2 on live data), which O5's
+alarm-on-state would not. The refined R-CL920-1 of step 3 stands, built PROVISIONAL: the rule as
+`ruled_behaviour.shadow_exit_lines` and `self_killed_count`, proved by `--module` against the same worlds.
+
+**Agreement:** the code (a shadow whose exit is a hand-typed flag), the vault (H68's prospective check; CL-989's
+lapse; CL-1054 and CL-1055 logged today) and the research (A rows: a kill is reach not enforcement, a survivor
+needs a reader; no source sets a shadow exit, so ours is pre-registered E) agree that the exit must be raised
+by an event and judged by a reader. They disagree on one point: our own live prediction said the event had
+already happened, and the receipts say it has not yet; decided on the receipts.
