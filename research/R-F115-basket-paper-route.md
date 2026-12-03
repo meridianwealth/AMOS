@@ -576,3 +576,51 @@ B sources shape the tranching and the leaver; the cadence is decided by step 4's
 21 bars and the 0.9 persistence are chosen a priori; the shares and the materiality are derived from data.
 **Harm if wrong:** a paper slot holding a basket on the wrong cadence. Paper holds no capital; the live order
 stays the operator's act. **The Sharia part (3'') waits for Hussain whatever step 4 shows.**
+
+## Step 4 — pre-registration of the cadence simulation (session A1, 2026-12-03)
+
+Committed before any gate code. The gate is `scripts/mc_cl401_basket_cadence.py`, committed alone after this,
+run once on the seeds below, and not edited before the results.
+
+**World (per class, the step-3 calibration).** 300 worlds a cell, 900 bars (about our development windows).
+Member log return = factor + change in relative log price. Factor: normal, sd 3.75 %/day crypto and 1.07 %
+equity (derived from data, step 3), drift 0.03 %/day (A10's, chosen a priori; the measured crypto drift is
+negative and would make every Sharpe compare losses). Relative log price: a random walk plus an AR(1) part with
+persistence 0.9, total relative sd 2.97 % crypto and 1.53 % equity per day, the AR part's share of it set by the
+cell:
+- **calibrated**: share 0.221 crypto, 0.243 equity (step 3, derived from data);
+- **no-reversion**: share 0 (the twin, the shape Liu-Tsyvinski-Wu would predict at best for crypto);
+- **plant**: share 0.6 (strong reversion, chosen a priori so that rebalancing must pay).
+N = 41 crypto and 70 equity, the step-1 member counts. Side cost 80 bps crypto and 5.51 bps equity, the paper
+engine's flat cost. Policies, all from 1/N, members never replaced: **BH** held; **M21** rebalanced every 21
+bars, run on each of the 21 phases; **TR21** 21 tranches on staggered days; **D1** every bar. The score is each
+world's net annualised Sharpe (365 crypto, 252 equity).
+
+**Seeds.** Fixed 401 and 20261203 (chosen a priori: the row and the day). Fresh: `int` of the first eight hex
+characters of THIS pre-registration's commit, named in the results.
+
+**Deciding inputs:** crypto_calibrated, crypto_no_reversion, equity_calibrated, equity_no_reversion
+
+Each is counted as its number of simulated worlds, one decision each, read before any Sharpe is computed
+(`prereg_feasibility.require_inputs` with `times_entry`, minimum 200 worlds, chosen a priori as half the
+planned 300 so a short run is refused).
+
+**Plants (R-24), on every seed; any failure makes the run VOID, nothing is read from it.**
+- **RED, P1:** in the plant cell of each class, mean over worlds of (TR21 - BH) Sharpe >= +0.02.
+- **GREEN twin, P2, the same path at share 0:** in the no-reversion cell of each class, mean (TR21 - BH) <
+  +0.02 (rebalancing does not appear to pay where nothing reverts).
+- **P3, construction:** in every cell, |mean TR21 - mean over the 21 phases of M21| <= 0.01.
+- **P4, A10's cost plant:** in the crypto no-reversion cell, mean (D1 - BH) <= 0.
+
+**Decision rules, materiality 0.02 Sharpe (step 3, derived from data).**
+- **R1 (TR21 against BH), per class:** TR21 is admissible in a class if mean (TR21 - BH) >= -0.02 in BOTH its
+  calibrated and its no-reversion cell. Not admissible in a class: (c) BH for that class.
+- **R2 (TR21 against M21):** tranching earns its 21 books if, in the calibrated cell of at least one class, the
+  mean over worlds of M21's phase spread (the largest minus the smallest of its 21 phase Sharpes) is >= 0.02.
+  If not: (b-M21).
+- **R3 (seeds):** the verdict of R1 and R2 must be the same on both fixed seeds and the fresh one. If they
+  differ, the result is "seed-dependent" and the recommendation falls back to (b-M21), the simpler.
+- Reported, never deciding: mean largest weight as a multiple of 1/N per policy, mean total cost.
+
+**What would change the recommendation:** R1 failing in a class sends that class to (c); R2 failing sends both
+to (b-M21); a VOID run is reported as VOID and the ask goes to Hussain as NOT READY.
