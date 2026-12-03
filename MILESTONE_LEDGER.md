@@ -118024,3 +118024,29 @@ LEFTOVERS: none
 *Dated note, 2026-12-03, same act:* the vault row's Status was landed at 591b9bbe citing "ledger addendum 1567". amos-assistant took that number first (R-LAW-4 rung 2 on A8). This addendum is 1568, and the row is corrected by a struck cell in the next vault commit.
 
 *Dated note under 1568, 2026-12-03, same session (the fold):* `adaptive_apex/governance/id_registry.py` `CL_DISPOSITION` gains `"875": FOLDED_DONE`, and `tests/test_one_register.py` `FOLDED_CL_IDS` gains "875". `UNFOLDED_CL_BASELINE` is re-measured with `tools/ratchet_pin.py` at vault 86c4d6c: 126. CL-875 left since the pin 16a9a8c; CL-1050, CL-1051 and CL-1052 arrived. The old literal and pin are struck, not deleted. Without the fold, `tools/handoff_check.py` read CL-875 open on check R. Tests: `tests/test_one_register.py` + `tests/test_id_registry.py`: 37 collected; after the disposition alone, 35 passed and 2 failed (the two ratchet probes, as designed); after the fold, 37 passed. FILES (this note): `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`.
+
+## Addendum 1569 — F38 / CL-1052 FIXED: check T reads a test file the record deleted on purpose as RETIRED, named with its deleting commit, never as a wrong name (session A2, worktree wt-A2; 2026-12-03)
+
+**The hand.** F38-REJUDGE-DIAL-RACE, CLOSED 2026-11-22, was REOPENED by the nightly `HC.governance.assignments` on 2026-12-01 on T: *"declared test file(s) that do not exist: [the CL-135 dial-seed test file]"*. A2 routed it, logged CL-1052 through the door (vault 25258015, door lines c6b028d1), and on amos-assistant's word of 2026-12-03 moved it from F91 into F38 (the hand it reopened; joining F91 would stale A14's queued close). Note: `research/R-CL1052-retired-test-named.md`.
+
+**The gap (R3).** Check T had no reading of a test file the record deleted on purpose. Since CL-1000 (c499d622) `_files_line_tests` reads a `FILES.` line too, and addendum 1237's names the CL-135 dial-seed test file, marked (deleted), retired by f9f3313c (CL-724). Every absent name read as a wrong one, so a build that retires a test by identity failed T, a CLOSED hand was reopened, and the append-only addendum could never cure it.
+
+**What was built (33b54f91).** In `adaptive_apex/governance/handoff_check.py`:
+- `_deleted_at(path)`: the commit in HEAD's history that deleted the path (`git log --diff-filter=D`), or None.
+- `retired_tests(sel, exists_f=, deleted_f=)`: splits T's selection into kept and retired; git is asked only for an absent file. A name git never knew stays kept, so `_tests_static` still fails it as a wrong name.
+- `verify`: drops retired files from the selection (pytest cannot run a deleted path), records `out["retired_tests"]`, and appends each to T's detail with its deleting commit, so S2's visibility holds. An empty selection still reads "no test reaches".
+
+**What the mechanism does that the check does not require:** it names the deleting commit; it never hands pytest a deleted path; and it reads git's record, not the word "(deleted)", so any spelling of the FILES line holds.
+
+**Measured.** Over the ledger, read-only: 601 addenda name tests on a FILES line; 3 name a test absent from disk (1214, 1223, 1237, all the same file); only 1237 is a cluster's newest addendum, so F38 is the one live victim. `tools/handoff_check.py F38-REJUDGE-DIAL-RACE --no-tests` with the fix reads T: *"retired on purpose, not run (CL-1052): the CL-135 dial-seed test file (deleted at f9f3313c)"*.
+
+**Plants and proof.** `tests/test_cl1052_retired_test_named.py`, 5 tests: 4 RED on c6b028d1 (plant 1 in the nightly's own words), the twin (a name git never knew still fails T) GREEN on both. Focused (`tools/suite_time.py focused`, test-select-4 direct, 42 files): 723 collected, 723 passed.
+
+**Learn (step 23).** CL-1000 widened what T reads without asking what the newly read lines name; a reader widened to a new seam is replayed over the whole ledger before it lands (here, 3 of 601 addenda would have said so).
+
+RULINGS: none yet; none needed. An engineering reader fix; the move into F38 is amos-assistant's routing (2026-12-03).
+
+LEFTOVERS:
+- tools/verify_citations.py (CL-1013) refuses an addendum citing a test file deleted on purpose, so this addendum names that file by its row rather than its path — `LIMIT — the same retired-name reading, absent from the citation gate, routed to amos-assistant`
+
+FILES. `adaptive_apex/governance/handoff_check.py` (`_deleted_at`, `retired_tests`, `verify`), `tests/test_cl1052_retired_test_named.py` (new), `research/R-CL1052-retired-test-named.md` (new), all 33b54f91; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (c6b028d1, the door's lines); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: row CL-1052 (25258015).
