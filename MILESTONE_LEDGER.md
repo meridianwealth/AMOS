@@ -118963,6 +118963,8 @@ FILES. Build 8301cb28: `adaptive_apex/research/basket_hold.py` (new), `adaptive_
 
 *Dated note, 2026-12-03 (session A1):* two LEFTOVERS tags above carried words inside the backticks, which tools/handoff_check.py reads as untagged; each is struck in place and its bare row tag added after it. Checked by handoff_check F115-BASKET-PAPER-ROUTE --no-tests, check L.
 
+*Dated note, 2026-12-03 (session A1), fix_blast result:* the run cited above as still running (pid 64260, base b3917f88) ended, exit 0. 111 checks moved: 110 append-only store checks SKIPPED to GREEN, and WATCH.heartbeat GREEN to RED, a liveness reading over a run of about four hours, not a code path of this build. 2 board checks vanished (assignments REOPENED for F109 and F138, board state). 0 appeared. The worktree synced onto peers’ commits during the run (33 code files differ from the base), so the set is an upper bound on what this build moved. No check of the basket, premium, tester or intake path moved. The record is a scratchpad file and is not kept.
+
 ## Addendum 1599 — F263 / CL-989: R-CL989-1 RULED and BUILT at e7ccbaca: the coordinator's figure check runs again as trial 2, with the two ruled repairs (a verdict resting only on a research note or a memory file reads LEAD; the coordinator's next turn reads the WRONG and STALE lines), and R-CL989-2's PROVISIONAL is lifted (session A15, worktree wt-A15, 2026-12-03)
 
 Session A15, worktree wt-A15. Cluster F263-FIGURE-CHECK-WEEK-EXIT, row CL-989, dispatched from batch B-2026-12-02b. Research note `research/R-CL989-experiment-exit.md`, section 17 (new). Built on b3917f88.
