@@ -151,3 +151,53 @@ and IBKR's own three pages read in full by someone with a browser. Neither is ru
 - **B4 (a §46.3 route):** the evidence is for a REPAIR of the scenario's wording toward its hazard (time-of-day
   variation on the venue traded, whatever its calendar), not a retirement. That is §46.3's route with its own ruling,
   never taken in this act (R3).
+
+**Four-step: step 3 of 4** (step 2 committed 7891b6a5)
+
+## 3. Step 3: the options refined, and the recommendation
+
+No option is added here that step 1 did not break; the refinements below combine step-1 options into one ask.
+
+### 3.1 R-CL286-3 — recommendation: ask two free account checks, with what each answer decides; on the evidence, expect neither to turn the grade
+
+**RECOMMENDATION.** Ask Hussain to read two facts off his account, both free and neither a spend:
+1. *Settings > Market Data Subscriptions*: is **Market Data API Acknowledgement** signed (A1)?
+2. *Settings > Account*: is the pricing plan **IBKR Pro** (A2; USD 500 above data costs is the stated condition)?
+
+**What each answer decides** (the probe built at a05c017e reads the grade after any act, E pre-registered in
+`research/R-CL286-entitlement-reader.md` s8):
+
+| His answer | Act | What the record then says |
+|---|---|---|
+| acknowledgement NOT signed | sign it (free, his act) | probe's next in-session read decides: `R` → 1045 (ii) is owed; `D` → row below applies |
+| plan is Lite, or the condition unmet | none asked here (a plan change is his, not an engineering ask) | CL-286's trigger cannot fire on this account; recorded |
+| both in order | **none** | **A3 stands**: the free Cboe One / IEX feed does not reach the Web API (S2, B). No free act turns the grade. 1045's trigger is unreachable while X23 (562, *"no spend occurs"*) stands, CL-286 stays OPEN on that stated absence, the US paper strategies stay on the delayed point as today, and the act 1045 (a) asked for (*enable the feed*) is recorded as one that could not produce `R` |
+
+**Reason, from steps 1 and 2.** Our stores never read `N` (M1) while FX reads `RB` on the same endpoint (M2); a source
+read in full puts an unmet acknowledgement at *"not subscribed"* (S3) and the free feed at *"TWS only"* (S2). So A3 is
+the likeliest cause and A1 the least, but both rest on one B source whose seller gains from API data sales, and the two
+checks cost nothing. **Not asked:** re-opening X23 (A4). It is named so the record shows where A3 leads, and it is his
+to raise by its own route.
+
+**Fallback (if he declines the checks):** 1045 stands as ruled, with its text corrected by dated note: the free feed
+was recorded as held on 2026-09-30 (454), so *"enable"* is not an act still owed.
+
+### 3.2 R-CL797-1 — recommendation: E2-3 stays OPEN, restated on three named absences; no build
+
+**RECOMMENDATION.** E2-3 stays OPEN. Its stated absence is restated, replacing *"no matched-venue intraday equity quote
+exists"* (false for US names, M1/M4), with three absences, each with its owner:
+1. **Matched-venue observations in every phase the scenario compares** (OPEN and CLOSE as well as MID). Our stores hold
+   none in OPEN or CLOSE (M4). Whether a DELAYED quote, placed by its delay, can serve as such an observation is the
+   step-4 question; even if it can, 562 bars a delayed quote from pricing (*"a delayed quote may never reach a cost
+   registry at all"*), so it could serve detection only.
+2. **An intraday dimension in the cost registry**: a new number in a decision path (drill step 6), his.
+3. **The scenario's instrument against its words**: the harness drives BTC-USD at UTC hours (M7) while the words say
+   open / mid / close, and 491 reads the words as excluding any 24h venue. T1 shows the hazard on a 24h venue by hour,
+   and T2 contests the close. This is a §46.3 REPAIR candidate, raised as its own row through the fault door; **not
+   taken in this act** (R3).
+
+**Reason.** B0 is false as worded (M1, M4); B1 omits absence 3 (M7, 491, T1); B2 is barred by 562 and spread_monitor's
+`KNOWN_GAPS` and is a new number; B3 has no data; B4 as a retirement has no evidence and would change the check (R3).
+
+**Fallback:** B1 as provisionally recorded under addendum 1521 (restated absence without absence 3), with the
+contradiction between M7 and 491 carried in its text.
