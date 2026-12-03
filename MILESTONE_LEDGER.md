@@ -118783,3 +118783,15 @@ RULINGS: CL-768 RULED by Hussain, *"yes"* (R-CL768-1's v2 gate-world repair unde
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1595 — R-F57-1 RULED by Hussain, "accepted": option (H), split by purpose, as built at e99e9427; BH-ISUS-001's T1 score on the trade route ISUS.LSE, re-based from admission, while T0, the held book's co-movement and the strategy metrics keep SPY.US (session amos-assistant; 2026-12-03)
+
+**What was presented.** R-F57-1 (F57 / CL-813; raised in addendum 664 under HALT class 7; built PROVISIONAL by A1 at e99e9427, addendum 1562, on `research/R-CL813-isus-proxy-experiments.md`, ask_readiness READY: prereg f7bea4e7, results 2b8a7885, gate `scripts/mc_cl813_split_by_purpose_fresh.py`; four steps by A6). Option (H): a score is right only on the route the account holds (any other series has the wrong sign against it in one window in eight to one in five, E3), and co-movement is right only on a US-close series (the London close biases tail correlation toward zero, E4), so BH-ISUS-001's T1 paper score reads ISUS.LSE, re-based from admission, past rows tagged by series and never rewritten, while T0 and the held book keep SPY.US. Measured on copies of the live stores: the published score moves from -0.236 (SPY.US, 60 points) to -0.052 (route, 67 points), both negative, so BH-ISUS-001 stays EXCLUDED and membership moves nothing; 0 of the other 48 strategies' bar paths move; se about 1.0 on 67 points. Presented inside the same ask, as part of (H) as built: `scripts/measure_strategy_metrics.py` stays on SPY.US (one series per instrument), although addendum 664's ask had listed the metrics among what moves. Overturn: delete `score_on` from `SERIES_SPEC["ISUS"]`. Not Sharia (ISUS's CONDITIONAL screening untouched), no live order or money.
+
+**What is ruled.** Hussain, verbatim: *"accepted"*. Option (H) as built at e99e9427, including the strategy metrics staying on SPY.US, is confirmed, PROVISIONAL no longer. The live act is the next T1 cycle stepping it, after the release that carries e99e9427 is adopted.
+
+RULINGS: CL-813 RULED by Hussain, *"accepted"* (R-F57-1: option (H), split by purpose, as built at e99e9427, the strategy metrics kept on SPY.US).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
