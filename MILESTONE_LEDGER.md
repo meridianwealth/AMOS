@@ -118220,3 +118220,41 @@ LEFTOVERS: the release that carries f782c9ab, so the back-labels reach the live 
 RULINGS: one self-resolved and PROVISIONAL, R-CL973-1 option (a), on the four-step note research/R-CL973-1-cross2-floor-four-steps.md (READY), sent to amos-assistant for Hussain's confirmation. Option (b) is his, a spend, and is not built.
 
 FILES. `research/R-CL973-1-cross2-floor-four-steps.md`, `research/R-CL973-1-cross2-floor-four-steps.verify.json`, `research/cl973_1/measure_r_cl973_1.py`, `research/cl973_1/measure_membership_depth.py`, `research/cl973_1/measure_survivor_breadth.py` (each with its `.out.json`), `research/cl973_1/gate_run_2902255142.json`, `scripts/mc_cl973_1_extent.py`, `adaptive_apex/governance/id_registry.py` (CL_DISPOSITION), `tests/test_one_register.py` (the fold lists), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1574 — F22 / CL-1040, CL-1050 BUILT at f793e504: the done index reads git's silence as silence (a sixth state, GIT-UNANSWERED, never a refusal and never cached), and a status word between BUILT and its date is read (session A5, worktree wt-A5, 2026-12-03)
+
+Session A5, worktree wt-A5. Cluster F22-HARNESS-HYGIENE, rows CL-1040 (eng, needs_ruling no; logged by A7) and CL-1050 (eng, needs_ruling no; logged by amos-assistant). Build f793e504. Note `research/R-CL1040-CL1050-git-silence.md`.
+
+**The rows (R4, file and quote).**
+- CL-1040: `adaptive_apex/governance/done_index.py` `_never_held` at faff6188: *"if log is None: return not _git("log", "-1", "--format=%h", rev, "--", rel)"*. `_git` drops the return code, and `_git_rc` returns *"(None, "") when git could not be run or timed out"*. So a timeout read as an empty history: a tracked, clean file graded CLAIMED-UNCOMMITTED (`scripts/mc_cost_block_symbol_ns.py`, A7's measurement in the row). `_held_at`, the blame cache and `_survives`'s full-id cache KEPT the empty answer for every later row. Answered at R4 step 2, clause (a): the module's own CL-101 and CL-160 rules say a refusal rests on what git SAID.
+- CL-1050: `BUILT_DATE = re.compile(r"\bBUILT\s+(\d{4}-\d{2}-\d{2})\b")`. "BUILT PROVISIONAL 2026-12-03" read as an undated claim, so it was a false done, and three shared reds came of it (CL-729, L10, CL-813). Answered at step 5 (the vault's cell rewrites cbd4b4a1, 9bcd079, 7f470d7c).
+
+**The gaps (R3).** The index had no state for "git did not answer", so load became a refusal, and the refusal was cached. It had no reading of a status word before a BUILT date, so a natural phrasing went red for every peer.
+
+**Built (f793e504).**
+- `_git_rc` counts every call that did not answer (a timeout, or git could not run) and records each exit code in `_LAST_RC`. The readers call `_git`, the seam CL-698's cost plants count through, and read the code there.
+- A non-zero exit is read as silence only where the question cannot legitimately fail: the graded revision's `ls-tree` and its one history read. Blame of a deleted path and rev-parse of a vault commit fail by design, so there only a timeout counts.
+- `verify_item` notes the count before a row. A row that would be REFUSED (CLAIMED-NOT-VERIFIED or CLAIMED-UNCOMMITTED) after a call that did not answer reads `GIT_UNANSWERED` ("GIT-UNANSWERED") instead. A BUILT-AND-VERIFIED verdict rests on an answer git gave, and it stands.
+- `claimed()` excludes the new state, as it excludes ROW-UNREADABLE (L08 / CL-107). `unanswered()` lists it. `tools/done_index.py` prints its count and its rows, never omitting them.
+- No failed answer is cached: the tree, the blame, the full id, the subject and the ref.
+- `BUILT_DATE` accepts ONE upper-case status word, with an optional comma, between BUILT and its date. A lower-case prose word ("BUILT by A5 on ...") still dates nothing.
+
+**What it does that the check does not require:**
+- every git read of a row's grading is accounted for, not only `_never_held`;
+- no row inherits another row's silence through a cache;
+- the tool names the ungraded rows, so the state is never a silence of its own.
+
+**Measured on this tree.** Live vault 1662439 carries the form `BUILT <WORD> <date>` three times (`BUILT PROVISIONAL 2026-12-03` x2, `BUILT PROVISIONAL 2026-12-02` x1); all three now date. Whether A7's empty answer was a timeout or a lock error is still not separated (the row's LIMIT). Both are covered for the tree and history reads.
+
+**Proof.**
+- `tests/test_cl1040_cl1050_git_silence.py`: 16 collected, 16 passed. 8 were RED on faff6188: three silence plants, the cache plant, the tool's tally plant, the accessor twin (by import) and the three CL-1050 forms.
+- With `tests/test_cl698_done_index_cost.py`: 26 passed. A first draft read the history through `_git_rc` directly, and CL-698's two cost plants, which count calls through `_git`, read 0. The seam was kept, and no test was edited.
+- Focused (`tools/suite_time.py focused --paths` the three changed paths): 204 collected, 204 passed.
+
+RULINGS: none. Both rows are needs_ruling no, and no reading is self-resolved.
+
+LEFTOVERS:
+- `LIMIT — a timeout and a lock error are not told apart, the row's own stated limit`
+- `LIMIT — a non-zero exit outside the graded tree and history is still read as an answer, by design`
+
+FILES. `adaptive_apex/governance/done_index.py`, `tools/done_index.py`, `tests/test_cl1040_cl1050_git_silence.py`, `research/R-CL1040-CL1050-git-silence.md`, `MILESTONE_LEDGER.md` (this addendum).
