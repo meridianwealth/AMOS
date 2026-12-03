@@ -126,3 +126,49 @@ line, not a note.
 **Not recommended.** B5 bypasses the detector gate's own adoption rule (H68). B6 grades a
 store that restarts refresh. B7 is a new number on an unmeasured lag, and a dead loop
 raises nothing.
+
+**Four-step: step 4 of 4**
+
+## 4. Step 4 — pre-registration (committed before the gate script and before any code)
+
+The gate is `scripts/mc_cl780_2_panel_alarm.py`. It is committed ALONE after this section,
+run on HEAD (before the build), then the build lands and it is run again unchanged. Results
+land in their own commit citing this one. It reads no live store, works in temporary
+roots, and writes only `artifacts/mc_cl780_2_panel_alarm.json` (with `--write`).
+
+**Inputs pinned.** The 37 spacings of `store:data/loop_state/cross_asset_panel.json` in
+`data/health/alive_baselines.json`, read 2026-12-03 (derived from data, the store named;
+sha256 of the 6-place list 90b0a84ee49f), pasted into the gate as a literal.
+
+**The shipped path.** Every look goes through `scripts/run_health_checker.py`'s ALIVE step
+as the nightly calls it (`alive_step`, once the build lands). On HEAD, where there is no
+such function, the gate calls the HEAD step's own body: `LOOP_LEDGERS` through
+`check_alive`, exactly as written at step 3. Shadow exclusion goes through
+`store_liveness.store_liveness_receipt(..., shadow=True)`. Escalation goes through
+`authority_gate.effective_outcomes`.
+
+**Seeds.** Fixed 7802 and 20261203, plus a fresh seed from `--recorded-on`. A seed sets
+each daily look's hour (uniform 0-23 h). A verdict that moves across seeds is reported as a
+non-deterministic gate.
+
+| Id | RED plant | GREEN twin | Criterion (each per seed) |
+|---|---|---|---|
+| Q1 | the panel file unwritten for 10 daily looks, with the pinned baseline | the same looks with the file rewritten before each | the plant yields an ALIVE receipt for the panel stage, AMBER at the first look past the deadline; the twin's is GREEN at every look. Material: no receipt, or no AMBER within one look past the deadline, is a miss. |
+| Q2 | the same world through `store_liveness_receipt(shadow=True)` | an unadopted store with 7 daily spacings, stale 10 days, in the same world | the plant's receipt does NOT name the panel; the twin's DOES name the other store. Material: the panel named by both passes is the double alarm. |
+| Q3 | three consecutive run days of Q1's plant AMBER, through `effective_outcomes` | the twin's three GREEN days | the panel's condition is `escalated` True under the plant, absent under the twin. |
+| Q4 | — (replay) | each pinned spacing i = 20..36 as the age at a look, against the deadline of spacings 0..i-1 | count of AMBER. Material: any AMBER is a false alarm the nightly would have raised on a healthy store. |
+| Q5 | — (holiday) | the full pinned baseline, a look at age 4.0 days (Thursday 2026-12-24 bar to a look before Tuesday's write) | GREEN. Material: AMBER here is a false alarm on 2026-12-28. |
+| Q6 | — (no regression) | a world holding all three `LOOP_LEDGERS` files, each with a planted baseline, looked at by the HEAD body and by the built `alive_step` | identical receipts (stage, component, outcome, detail) for the three loop ledgers. |
+
+**Predictions, written before the gate exists.** On HEAD: Q1 plant MISSED (no receipt names
+the panel), Q2 plant FAILS (the shadow pass names the panel), Q3 MISSED, Q4 0 of 17, Q5
+GREEN, Q6 not applicable. After the build: Q1 AMBER at the first look past 4.287 days on
+every seed, Q2 and Q3 pass, Q4 0 of 17, Q5 GREEN, Q6 identical.
+
+**What would change the recommendation.**
+- Q4 above 0, or Q5 AMBER: B4's false-alarm cost is real on this store. The build stays,
+  because an AMBER only files on persistence, but the finding goes to ALIVE's owner as
+  K2's candidate confirmed, through the door.
+- Q1 or Q3 failing after the build: B4 does not reach the alarm path. The build is
+  reverted and B4 dropped.
+- Q6 not identical: a regression in the loop ledgers. The build is reverted.
