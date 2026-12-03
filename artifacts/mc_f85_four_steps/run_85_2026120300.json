@@ -1,0 +1,271 @@
+{
+ "R24": {
+  "green": [
+   "P-GREEN: answers exact (e = 0) on the same worlds meet P-C1",
+   "Q-GREEN: the same delayed values placed at stamp - 15 min; size under FLAT <= 0.07"
+  ],
+  "red": [
+   "P-RED: Hussain's two answers flipped with probability 0.5; TABLE must fall below 0.85",
+   "Q-RED: a delayed quote placed at its stamp; size under FLAT must exceed 0.07"
+  ],
+  "same_path": "each plant and its twin read the same drawn worlds; only the answer error (P) or the phase placement (Q) differs",
+  "seeds": {
+   "fixed": [
+    85
+   ],
+   "fresh": [
+    2026120300
+   ]
+  }
+ },
+ "exit": 1,
+ "reproduces": true,
+ "runs": {
+  "2026120300": {
+   "P": {
+    "ENABLE@e=0.0": 0.0373,
+    "ENABLE@e=0.05": 0.0373,
+    "P-RED TABLE@e=0.5": 0.7425,
+    "TABLE3@e=0.0": 1.0,
+    "TABLE3@e=0.05": 0.9537,
+    "TABLE@e=0.0": 0.9337,
+    "TABLE@e=0.05": 0.9112,
+    "WAIT@e=0.0": 0.0,
+    "WAIT@e=0.05": 0.0,
+    "criteria": {
+     "P-C1": true,
+     "P-C2": true,
+     "P-C3 (reading)": true,
+     "P-GREEN": true,
+     "P-RED": true,
+     "prediction posterior_ack_unsigned < 0.5": true,
+     "prediction posterior_s > 0.5": true
+    },
+    "drawn_worlds": 20000,
+    "kept_worlds": 6564,
+    "posterior_ack_unsigned": 0.3845,
+    "posterior_not_held": 0.1347,
+    "posterior_not_pro": 0.3768,
+    "posterior_s": 0.6801
+   },
+   "Q": {
+    "FLAT|N=20": {
+     "DL_CORR": 0.156,
+     "DL_STAMP": 0.94,
+     "RT": 0.048,
+     "STORE": 0.0
+    },
+    "FLAT|N=5": {
+     "DL_CORR": 0.082,
+     "DL_STAMP": 0.504,
+     "RT": 0.062,
+     "STORE": 0.0
+    },
+    "L1.5|N=20": {
+     "DL_CORR": 0.99,
+     "DL_STAMP": 1.0,
+     "RT": 0.904,
+     "STORE": 0.0
+    },
+    "L1.5|N=5": {
+     "DL_CORR": 0.662,
+     "DL_STAMP": 0.914,
+     "RT": 0.452,
+     "STORE": 0.0
+    },
+    "L2.0|N=20": {
+     "DL_CORR": 1.0,
+     "DL_STAMP": 1.0,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "L2.0|N=5": {
+     "DL_CORR": 0.904,
+     "DL_STAMP": 0.974,
+     "RT": 0.742,
+     "STORE": 0.0
+    },
+    "L3.0|N=20": {
+     "DL_CORR": 1.0,
+     "DL_STAMP": 1.0,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "L3.0|N=5": {
+     "DL_CORR": 0.984,
+     "DL_STAMP": 0.984,
+     "RT": 0.924,
+     "STORE": 0.0
+    },
+    "U1.5|N=20": {
+     "DL_CORR": 1.0,
+     "DL_STAMP": 1.0,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "U1.5|N=5": {
+     "DL_CORR": 0.784,
+     "DL_STAMP": 0.986,
+     "RT": 0.888,
+     "STORE": 0.0
+    },
+    "U2.0|N=20": {
+     "DL_CORR": 1.0,
+     "DL_STAMP": 1.0,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "U2.0|N=5": {
+     "DL_CORR": 0.988,
+     "DL_STAMP": 0.998,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "U3.0|N=20": {
+     "DL_CORR": 1.0,
+     "DL_STAMP": 1.0,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "U3.0|N=5": {
+     "DL_CORR": 1.0,
+     "DL_STAMP": 1.0,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "criteria": {
+     "Q-C1": true,
+     "Q-C2 (reading)": false,
+     "Q-C3": true,
+     "Q-GREEN": false,
+     "Q-RED": true
+    }
+   },
+   "seed": 2026120300
+  },
+  "85": {
+   "P": {
+    "ENABLE@e=0.0": 0.0394,
+    "ENABLE@e=0.05": 0.0394,
+    "P-RED TABLE@e=0.5": 0.7345,
+    "TABLE3@e=0.0": 1.0,
+    "TABLE3@e=0.05": 0.9519,
+    "TABLE@e=0.0": 0.9314,
+    "TABLE@e=0.05": 0.9036,
+    "WAIT@e=0.0": 0.0,
+    "WAIT@e=0.05": 0.0,
+    "criteria": {
+     "P-C1": true,
+     "P-C2": true,
+     "P-C3 (reading)": true,
+     "P-GREEN": true,
+     "P-RED": true,
+     "prediction posterior_ack_unsigned < 0.5": true,
+     "prediction posterior_s > 0.5": true
+    },
+    "drawn_worlds": 20000,
+    "kept_worlds": 6545,
+    "posterior_ack_unsigned": 0.3988,
+    "posterior_not_held": 0.1381,
+    "posterior_not_pro": 0.393,
+    "posterior_s": 0.6717
+   },
+   "Q": {
+    "FLAT|N=20": {
+     "DL_CORR": 0.128,
+     "DL_STAMP": 0.94,
+     "RT": 0.046,
+     "STORE": 0.0
+    },
+    "FLAT|N=5": {
+     "DL_CORR": 0.09,
+     "DL_STAMP": 0.516,
+     "RT": 0.046,
+     "STORE": 0.0
+    },
+    "L1.5|N=20": {
+     "DL_CORR": 0.996,
+     "DL_STAMP": 1.0,
+     "RT": 0.902,
+     "STORE": 0.0
+    },
+    "L1.5|N=5": {
+     "DL_CORR": 0.654,
+     "DL_STAMP": 0.942,
+     "RT": 0.404,
+     "STORE": 0.0
+    },
+    "L2.0|N=20": {
+     "DL_CORR": 1.0,
+     "DL_STAMP": 1.0,
+     "RT": 0.998,
+     "STORE": 0.0
+    },
+    "L2.0|N=5": {
+     "DL_CORR": 0.924,
+     "DL_STAMP": 0.976,
+     "RT": 0.75,
+     "STORE": 0.0
+    },
+    "L3.0|N=20": {
+     "DL_CORR": 1.0,
+     "DL_STAMP": 1.0,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "L3.0|N=5": {
+     "DL_CORR": 0.992,
+     "DL_STAMP": 0.974,
+     "RT": 0.914,
+     "STORE": 0.0
+    },
+    "U1.5|N=20": {
+     "DL_CORR": 1.0,
+     "DL_STAMP": 1.0,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "U1.5|N=5": {
+     "DL_CORR": 0.766,
+     "DL_STAMP": 0.97,
+     "RT": 0.888,
+     "STORE": 0.0
+    },
+    "U2.0|N=20": {
+     "DL_CORR": 1.0,
+     "DL_STAMP": 1.0,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "U2.0|N=5": {
+     "DL_CORR": 0.986,
+     "DL_STAMP": 0.998,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "U3.0|N=20": {
+     "DL_CORR": 1.0,
+     "DL_STAMP": 1.0,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "U3.0|N=5": {
+     "DL_CORR": 1.0,
+     "DL_STAMP": 1.0,
+     "RT": 1.0,
+     "STORE": 0.0
+    },
+    "criteria": {
+     "Q-C1": true,
+     "Q-C2 (reading)": false,
+     "Q-C3": true,
+     "Q-GREEN": false,
+     "Q-RED": true
+    }
+   },
+   "seed": 85
+  }
+ },
+ "worlds_p": 20000,
+ "worlds_q": 500
+}

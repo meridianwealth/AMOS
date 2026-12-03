@@ -267,3 +267,59 @@ or CLOSE sample does not detect.
 
 **Exit:** 0 iff P-C1, P-C2, P-RED/GREEN, Q-C1, Q-C3, Q-RED/GREEN hold on both seeds and the fixed seed reproduces.
 P-C3 and Q-C2 are decision readings, recorded whichever way they fall, and do not set the exit.
+
+## 4. Step 4b: results, as they fell
+
+Pre-registration **092d78a0**; gate `scripts/mc_f85_four_steps.py` committed alone at **ee70a192**, unedited since.
+Record `artifacts/mc_f85_four_steps/run_85_2026120300.json`. Only a crash smoke ran before the gate's commit (seed 1, 200
+and 3 worlds, its figures not read). Seeds 85 and 2026120300; **the fixed seed reproduces. Gate exit 1**: Q-GREEN fails
+on both seeds (below). Every other exit criterion holds.
+
+### 4.3 Part P (R-CL286-3), worlds kept that reproduce our stores: 6,545 of 20,000 (seed 85), 6,564 (fresh)
+
+| Arm | e = 0 (85 / fresh) | e = 0.05 (85 / fresh) |
+|---|---|---|
+| **TABLE** (recommended) | **0.931 / 0.934** | **0.904 / 0.911** |
+| TABLE3 (a third check: feed listed) | 1.000 / 1.000 | 0.952 / 0.954 |
+| ENABLE (1045 (a) as ruled) | 0.039 / 0.037 | 0.039 / 0.037 |
+| WAIT | 0.000 / 0.000 | 0.000 / 0.000 |
+| P-RED: TABLE with answers flipped at 0.5 | 0.735 / 0.743 | — |
+
+P-C1 MET, P-C2 MET (TABLE beats ENABLE by 0.87), P-RED RED as required and P-GREEN green. **P-C3 MET** (TABLE3 −
+TABLE = 0.069 / 0.066 at e = 0, ≤ 0.10): the third check is not required by the pre-registered bar, but it is worth
+0.07 of correct conclusions at no cost, which the ask states. **Predictions:** posterior P(`s`, the free feed never
+reaches the Web API | stores) = **0.672 / 0.680** (> 0.5, as predicted); P(acknowledgement unsigned | stores) = **0.399 /
+0.385** (< 0.5, as predicted); P(not Pro) 0.393 / 0.377; P(feed not held) 0.138 / 0.135. These rest on the a-priori draw
+of section 4.1 and say only that our stores move the reading toward A3, not that A3 is shown.
+
+### 4.4 Part Q (R-CL797-1), 500 worlds per cell
+
+| Cell | RT | DL_STAMP | DL_CORR | STORE |
+|---|---|---|---|---|
+| FLAT, N = 5 (85 / fresh) | 0.046 / 0.062 | 0.516 / 0.504 | **0.090 / 0.082** | 0 / 0 |
+| FLAT, N = 20 | 0.046 / 0.048 | 0.940 / 0.940 | **0.128 / 0.156** | 0 / 0 |
+| U r = 2, N = 20 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | 0 / 0 |
+| L r = 2, N = 20 | 0.998 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | 0 / 0 |
+| U r = 2, N = 5 | 1.000 / 1.000 | 0.998 / 0.998 | 0.986 / 0.988 | 0 / 0 |
+
+Q-C1 MET, Q-C3 MET (STORE detects nothing in any cell), Q-RED RED as required (a delayed quote placed at its stamp reads
+a flat day as shaped 94% of the time at N = 20). **Q-GREEN FAILS and Q-C2 is NOT MET:** placed by the estate's 15
+minutes, the delayed record still reads a FLAT day as shaped at 0.08 to 0.16, above 0.07, and worse with more days.
+The cause is the pre-registered world itself: IBKR's delay is a band (15 to 20 min) and a constant correction leaves
+quotes stamped in the session's first minutes carrying the pre-open. **My prediction (MET) was wrong.** Power is not the
+problem (every shaped cell detects); size is.
+
+### 4.5 What the results do to the recommendations
+
+- **R-CL286-3: unchanged.** TABLE clears its bars and ENABLE, the act 1045 asked for, reaches the right conclusion in
+  4% of the worlds our stores allow. The ask adds TABLE3's measured 0.07 as an option he may take for free (read whether
+  the feed is listed), not as the recommendation, because P-C3 held.
+- **R-CL797-1: absence 1 is settled as a REALTIME record in every phase.** A delayed record cannot stand in even for
+  detection: its size fails under the stated delay band. So section 3.2's absence 1 reads "a realtime matched-venue
+  record in OPEN, MID and CLOSE", which is CL-286's trigger, itself unreachable while X23 stands if A3 holds. Absences 2
+  and 3 are unchanged. The recommendation stands: E2-3 stays OPEN on the three absences, no build.
+- **The gate's exit 1 is recorded, not repaired:** Q-GREEN was a twin that was predicted green and fell red. Nothing in
+  the gate or the criteria is changed after the results (R3).
+- **Scenario coverage (drill step 13):** step 2's research covered the U shape (T3), the L shape (T2) and hour-of-day
+  variation on a 24h venue (T1). Part Q covers U and L; the 24h-venue case is not simulated, because it bears on absence
+  3, which goes by §46.3's route and not this ask.
