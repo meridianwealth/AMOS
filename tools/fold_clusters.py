@@ -811,7 +811,7 @@ CLUSTERS = (
     Cluster(
         key="F38-REJUDGE-DIAL-RACE",
         mechanism="`scripts/counterfactual_cost_rejudge.py`: the parallel workers share one learned dial store, so a class's dial is measured on the first instrument to arrive; the harness-side repair is to measure each class's dial in the parent, in sorted order, before the pool starts (the loop is not edited)",
-        rows=("135", "724", "1052"),
+        rows=("135", "724", "1052", "1053"),
         founded_on=("135",),
         files=("scripts/counterfactual_cost_rejudge.py",),
         tier=3,

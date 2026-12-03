@@ -2831,6 +2831,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-1052: check T reads a test file the build deleted, as named on its
     # FILES line, as a declared test that does not exist
     "CL-1052": "K05",
+    # CL-1053: the citation gate reads a file deleted on purpose as MISSING,
+    # though every clone carries it in history
+    "CL-1053": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
