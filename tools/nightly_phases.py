@@ -20,6 +20,8 @@ from adaptive_apex.health import nightly_phases as NP          # noqa: E402
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--log", default=None, help="runner.log (default: the live tree's)")
     ap.add_argument("--last", type=int, default=7, help="how many nights (newest last)")
