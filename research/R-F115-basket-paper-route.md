@@ -686,3 +686,95 @@ for Hussain unchanged.
 measured timing luck is weighed over this world's; (c) BH. And **(3''), a kept kind:** the section-8 handling of
 a basket member, with the strict default (a member section 8 does not cover is excluded at nomination, a leaver
 exits at the next bar's close).
+
+## Dated addition, 2026-12-03 — Hussain's condition: one requirement set per basket (session A1)
+
+**The condition, relayed by amos-assistant on 2026-12-03 before he rules R-CL401-1:** at nomination, a basket
+takes only members that share the same bar requirements on one platform: the same bar size, the same venue and
+trading session or calendar, and compatible order rules such as minimum size and lot step. Two instruments with
+different requirements cannot be traded in one basket on one platform. This section measures how often the
+baskets the bucket verdict nominates today break that rule, and what each of his three options would do. It
+changes no cadence finding above.
+
+**Measured on this tree, derived from data:** `research/measure_cl401_requirements.py`, run 2026-12-03, record
+`artifacts/cl401_step1_breaks/requirements_2026-12-03.json`. Each member's requirement key is read from the
+estate's own owners:
+- **bar size:** the bar sizes the loop's data gate holds READY (`bg_data_gate.json`);
+- **venue:** `fill_convention.venue_of_symbol`;
+- **session:** `series_clock.close_rule`;
+- **exchange and quote currency:** the symbol's suffix;
+- **order rules:** for crypto, Kraken's cached asset pairs (`data/cache/kraken_asset_pairs.json`, fetched
+  2026-12-03, 1,437 pairs): an online USD pair, with its `ordermin` and `costmin`. For equity, **no per-instrument
+  lot rule or minimum is stored anywhere in the estate** (`runtime/sizing.py` takes `lot_size` as an input), so
+  one share is taken as the lot. That is chosen a priori, and it is the measurement's largest stated limit.
+
+A first run read 7 crypto members as unlisted, because Kraken's `base` field carries a legacy prefix (LTC is
+`XLTC`). The fixed reader uses the pair's `altname`. The 5 coins still unlisted were checked by hand in the same
+file: CKB, EOS, IOTA and THETA have no Kraken pair at all, and XDC's USD pair is `reduce_only`, so a position can
+be closed there but never opened.
+
+**What the bucket verdict nominates today: one bucket (`ebkt-001`), judged per asset class.**
+
+| group (gate-ready members) | members | requirement keys | how they differ |
+|---|---|---|---|
+| crypto | 41 | 2 | 36 have an online Kraken USD pair; 5 do not (CKB, EOS, IOTA, THETA, XDC). Every member shares the bar size (1d) and the session (the UTC day). |
+| equity | 70 | 2 | 68 trade on the US session in USD; 2 (ISDE.LSE, ISDW.LSE) trade on the LSE session. Every member shares the bar size (1d). |
+| fx (not judged as a basket by the stage today) | 18 | 1 | one key: the 17:00 New York fx day |
+
+**Both live groups mix requirements today.** On the raw cut, before the data gate, the crypto group has 84
+members and 3 keys, and the equity group 82 and 3. The gate already removes the third key's members (no 1d bar
+ready), so the gate-ready groups above are what a nomination would face.
+
+**The three options on the gate-ready groups.** The Sharpe is M21 at phase 0, net, development window only. It
+is read for size and chooses nothing.
+
+| option | crypto | equity |
+|---|---|---|
+| **REFUSE** a mixed basket | refused | refused |
+| **SPLIT** by key, each at least `MIN_BUCKET_MEMBERS` (3) | 2 baskets: 36 Kraken (Sharpe 0.330) and **5 with no venue to open on** (0.054) | 1 basket: 68 US (0.963); the 2 LSE fall below 3 and are dropped |
+| **LARGEST** same-key group | 36 Kraken (0.330); 5 dropped | 68 US (0.963); 2 dropped |
+| whole group, as today, for scale | 41 (0.298); 5 cannot be traded | 70 (0.954) |
+
+**Each option, broken alone.**
+- **REFUSE.** Today it refuses every basket the stage can form, because one unlisted coin or two LSE funds refuse
+  a 41- or 70-member bucket. It is option (a) in practice, decided by the cut's stragglers rather than by the
+  premium.
+- **SPLIT.** On crypto it forms a basket of 5 coins with no venue to open a position on, so split needs a
+  tradeability condition as well. Every extra basket is an extra judged trial on the same holdout: the bucket
+  verdict's trial count rises with the number of keys, which the stage does not count today. And a split
+  fragment of 3 to 5 members is no longer the bucket-wide object the verdict was built to keep (459).
+- **LARGEST.** It drops members, so the basket judged is not the cut's whole bucket. The drop is by a requirement
+  read at nomination, never by a return, so it carries no hindsight. Crypto's Sharpe rises when the 5 untradeable
+  coins leave (0.298 to 0.330), and that rise is a reason NOT to choose by Sharpe, which it is not. Where two keys
+  tie for largest, it needs a rule.
+
+**Recommendation: LARGEST, tightened and placed before the judge**, as (b)(7) of the ask:
+- (7) At nomination, the basket is the bucket's gate-ready members whose requirement key is the bucket's largest
+  that is **tradeable on its platform** (crypto: an online Kraken USD pair, not reduce-only; equity: one session
+  calendar). The other members are excluded and recorded with their key.
+- Fewer than `MIN_BUCKET_MEMBERS` in that group: no basket.
+- A tie for largest is broken by the platform's primary session for the class (for equity, the US session), not
+  by any return. That rule is chosen a priori.
+- **The judge scores the same reduced group** (the F102 principle that underlies (4)), so the filter applies
+  before the verdict, not after it.
+
+Why LARGEST over the other two:
+- REFUSE discards both live buckets on stragglers.
+- SPLIT adds uncounted trials and an untradeable fragment.
+- LARGEST keeps one bucket-wide basket per class (36 of 41 and 68 of 70) on requirements read before any return.
+
+**Cost and limits, stated.**
+- **The equity order rules are unmeasured** (one share assumed). At one whole share per member at 1/N, the US
+  basket needs about USD 95,900 before every slice clears a share. That is the price of its highest-priced member
+  times 68. Crypto needs about USD 187. Paper is unaffected. A live basket would need fractional shares or a
+  per-member minimum rule, which is a live-money question and is not asked here.
+- The quote currency is read from the symbol's suffix, not from a contract record.
+- The requirement key reads today's gate and today's Kraken pairs. A nomination reads its own day's.
+
+**R-CL401-1, the ask with the condition added.**
+- (a) no paper route.
+- **(b-M21) RECOMMENDED, now with (7) LARGEST tradeable same-requirement group at nomination.**
+- (b-TR21) the alternative.
+- (c) BH.
+- Within (7), the alternatives are REFUSE and SPLIT.
+- (3'') stays the kept kind, unchanged.

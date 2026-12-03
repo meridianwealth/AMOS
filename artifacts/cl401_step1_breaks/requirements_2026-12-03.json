@@ -1,0 +1,423 @@
+{
+ "cut_version": "ebkt-2026-10-01",
+ "gate_ready": {
+  "ebkt-001:crypto": {
+   "LARGEST": {
+    "basket": {
+     "M21_sharpe_dev": 0.3303696692840402,
+     "key": [
+      "1d",
+      "kraken",
+      "00:00 UTC of D+1 (the UTC day)",
+      "CC",
+      "USD",
+      "kraken USD pair"
+     ],
+     "members_without_a_venue_rule": 0,
+     "min_notional_all_slices_clear": 187.0829006643,
+     "n": 36
+    },
+    "members_dropped": 5,
+    "members_kept": 36
+   },
+   "REFUSE": {
+    "refused": true
+   },
+   "SPLIT": {
+    "baskets": 2,
+    "each": [
+     {
+      "M21_sharpe_dev": 0.3303696692840402,
+      "key": [
+       "1d",
+       "kraken",
+       "00:00 UTC of D+1 (the UTC day)",
+       "CC",
+       "USD",
+       "kraken USD pair"
+      ],
+      "members_without_a_venue_rule": 0,
+      "min_notional_all_slices_clear": 187.0829006643,
+      "n": 36
+     },
+     {
+      "M21_sharpe_dev": 0.053667309046581346,
+      "key": [
+       "1d",
+       "kraken",
+       "00:00 UTC of D+1 (the UTC day)",
+       "CC",
+       "USD",
+       "NOT ON KRAKEN (USD, online)"
+      ],
+      "members_without_a_venue_rule": 5,
+      "min_notional_all_slices_clear": null,
+      "n": 5
+     }
+    ],
+    "members_dropped": 0,
+    "members_kept": 41
+   },
+   "keys": [
+    {
+     "key": [
+      "1d",
+      "kraken",
+      "00:00 UTC of D+1 (the UTC day)",
+      "CC",
+      "USD",
+      "kraken USD pair"
+     ],
+     "members": [
+      "ADA-USD.CC",
+      "AKT-USD.CC",
+      "ALGO-USD.CC",
+      "AR-USD.CC",
+      "ATOM-USD.CC",
+      "AVAX-USD.CC",
+      "..."
+     ],
+     "n": 36
+    },
+    {
+     "key": [
+      "1d",
+      "kraken",
+      "00:00 UTC of D+1 (the UTC day)",
+      "CC",
+      "USD",
+      "NOT ON KRAKEN (USD, online)"
+     ],
+     "members": [
+      "CKB-USD.CC",
+      "EOS-USD.CC",
+      "IOTA-USD.CC",
+      "THETA-USD.CC",
+      "XDC-USD.CC"
+     ],
+     "n": 5
+    }
+   ],
+   "n_keys": 2,
+   "n_members": 41,
+   "whole": {
+    "M21_sharpe_dev": 0.29833692929006705,
+    "members_without_a_venue_rule": 5,
+    "min_notional_all_slices_clear": null,
+    "n": 41
+   }
+  },
+  "ebkt-001:equity": {
+   "LARGEST": {
+    "basket": {
+     "M21_sharpe_dev": 0.9627531113879239,
+     "key": [
+      "1d",
+      "ibkr",
+      "session_calendar ibkr bar_close_utc",
+      "US",
+      "USD",
+      "one share (no stored lot rule)"
+     ],
+     "members_without_a_venue_rule": 0,
+     "min_notional_all_slices_clear": 95917.4,
+     "n": 68
+    },
+    "members_dropped": 2,
+    "members_kept": 68
+   },
+   "REFUSE": {
+    "refused": true
+   },
+   "SPLIT": {
+    "baskets": 1,
+    "each": [
+     {
+      "M21_sharpe_dev": 0.9627531113879239,
+      "key": [
+       "1d",
+       "ibkr",
+       "session_calendar ibkr bar_close_utc",
+       "US",
+       "USD",
+       "one share (no stored lot rule)"
+      ],
+      "members_without_a_venue_rule": 0,
+      "min_notional_all_slices_clear": 95917.4,
+      "n": 68
+     }
+    ],
+    "members_dropped": 2,
+    "members_kept": 68
+   },
+   "keys": [
+    {
+     "key": [
+      "1d",
+      "ibkr",
+      "session_calendar ibkr bar_close_utc",
+      "US",
+      "USD",
+      "one share (no stored lot rule)"
+     ],
+     "members": [
+      "AAPL.US",
+      "ABBV.US",
+      "ADBE.US",
+      "AMAT.US",
+      "AMD.US",
+      "ASML.US",
+      "..."
+     ],
+     "n": 68
+    },
+    {
+     "key": [
+      "1d",
+      "ibkr",
+      "session_calendar lse bar_close_utc",
+      "LSE",
+      "GBP",
+      "one share (no stored lot rule)"
+     ],
+     "members": [
+      "ISDE.LSE",
+      "ISDW.LSE"
+     ],
+     "n": 2
+    }
+   ],
+   "n_keys": 2,
+   "n_members": 70,
+   "whole": {
+    "M21_sharpe_dev": 0.9537728076062668,
+    "members_without_a_venue_rule": 0,
+    "min_notional_all_slices_clear": 98738.5,
+    "n": 70
+   }
+  }
+ },
+ "kraken_pairs_fetched_on": "2026-12-03",
+ "min_bucket_members": 3,
+ "raw": {
+  "ebkt-000:equity": {
+   "LARGEST": {
+    "members_dropped": 0,
+    "members_kept": 1
+   },
+   "REFUSE": {
+    "refused": false
+   },
+   "SPLIT": {
+    "baskets": 0,
+    "members_dropped": 1,
+    "members_kept": 0
+   },
+   "keys": [
+    {
+     "key": [
+      "1d NOT READY",
+      "ibkr",
+      "session_calendar ibkr bar_close_utc",
+      "US",
+      "USD",
+      "one share (no stored lot rule)"
+     ],
+     "members": [
+      "IEF.US"
+     ],
+     "n": 1
+    }
+   ],
+   "n_keys": 1,
+   "n_members": 1
+  },
+  "ebkt-001:crypto": {
+   "LARGEST": {
+    "members_dropped": 41,
+    "members_kept": 43
+   },
+   "REFUSE": {
+    "refused": true
+   },
+   "SPLIT": {
+    "baskets": 3,
+    "members_dropped": 0,
+    "members_kept": 84
+   },
+   "keys": [
+    {
+     "key": [
+      "1d NOT READY",
+      "kraken",
+      "00:00 UTC of D+1 (the UTC day)",
+      "CC",
+      "USD",
+      "kraken USD pair"
+     ],
+     "members": [
+      "ALLO-USD.CC",
+      "ANKR-USD.CC",
+      "ARPA-USD.CC",
+      "AUDIO-USD.CC",
+      "AVA-USD.CC",
+      "AXS-USD.CC",
+      "..."
+     ],
+     "n": 43
+    },
+    {
+     "key": [
+      "1d",
+      "kraken",
+      "00:00 UTC of D+1 (the UTC day)",
+      "CC",
+      "USD",
+      "kraken USD pair"
+     ],
+     "members": [
+      "ADA-USD.CC",
+      "AKT-USD.CC",
+      "ALGO-USD.CC",
+      "AR-USD.CC",
+      "ATOM-USD.CC",
+      "AVAX-USD.CC",
+      "..."
+     ],
+     "n": 36
+    },
+    {
+     "key": [
+      "1d",
+      "kraken",
+      "00:00 UTC of D+1 (the UTC day)",
+      "CC",
+      "USD",
+      "NOT ON KRAKEN (USD, online)"
+     ],
+     "members": [
+      "CKB-USD.CC",
+      "EOS-USD.CC",
+      "IOTA-USD.CC",
+      "THETA-USD.CC",
+      "XDC-USD.CC"
+     ],
+     "n": 5
+    }
+   ],
+   "n_keys": 3,
+   "n_members": 84
+  },
+  "ebkt-001:equity": {
+   "LARGEST": {
+    "members_dropped": 14,
+    "members_kept": 68
+   },
+   "REFUSE": {
+    "refused": true
+   },
+   "SPLIT": {
+    "baskets": 2,
+    "members_dropped": 2,
+    "members_kept": 80
+   },
+   "keys": [
+    {
+     "key": [
+      "1d",
+      "ibkr",
+      "session_calendar ibkr bar_close_utc",
+      "US",
+      "USD",
+      "one share (no stored lot rule)"
+     ],
+     "members": [
+      "AAPL.US",
+      "ABBV.US",
+      "ADBE.US",
+      "AMAT.US",
+      "AMD.US",
+      "ASML.US",
+      "..."
+     ],
+     "n": 68
+    },
+    {
+     "key": [
+      "1d NOT READY",
+      "ibkr",
+      "session_calendar ibkr bar_close_utc",
+      "US",
+      "USD",
+      "one share (no stored lot rule)"
+     ],
+     "members": [
+      "CANE.US",
+      "CORN.US",
+      "CPER.US",
+      "EEM.US",
+      "EFA.US",
+      "GSG.US",
+      "..."
+     ],
+     "n": 12
+    },
+    {
+     "key": [
+      "1d",
+      "ibkr",
+      "session_calendar lse bar_close_utc",
+      "LSE",
+      "GBP",
+      "one share (no stored lot rule)"
+     ],
+     "members": [
+      "ISDE.LSE",
+      "ISDW.LSE"
+     ],
+     "n": 2
+    }
+   ],
+   "n_keys": 3,
+   "n_members": 82
+  },
+  "ebkt-001:fx": {
+   "LARGEST": {
+    "members_dropped": 0,
+    "members_kept": 18
+   },
+   "REFUSE": {
+    "refused": false
+   },
+   "SPLIT": {
+    "baskets": 1,
+    "members_dropped": 0,
+    "members_kept": 18
+   },
+   "keys": [
+    {
+     "key": [
+      "1d",
+      "ibkr",
+      "fx_day 17:00 America/New_York (addendum 768)",
+      "FOREX",
+      "pair",
+      "unread"
+     ],
+     "members": [
+      "AUDJPY.FOREX",
+      "AUDUSD.FOREX",
+      "CADJPY.FOREX",
+      "CHFJPY.FOREX",
+      "EURAUD.FOREX",
+      "EURGBP.FOREX",
+      "..."
+     ],
+     "n": 18
+    }
+   ],
+   "n_keys": 1,
+   "n_members": 18
+  }
+ }
+}
