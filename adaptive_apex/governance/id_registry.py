@@ -3396,6 +3396,9 @@ CL_DISPOSITION: dict = {
     # F160 (session A5, 2026-12-02, ledger addendum 1553; vault 5af38064): CL-1025 a ruling hold is written and
     # printed as the four steps, then a PROVISIONAL build; the old words are read, never written. Build 4f07718c
     "1025": FOLDED_DONE,
+    # F160 (session A5, 2026-12-03, ledger addendum 1561; vault c96e522e): CL-1046 the one-hand reading reads a held
+    # close's rows open now, the runner's stale snapshot only when unread. Build 3946cd1f
+    "1046": FOLDED_DONE,
 }
 
 
