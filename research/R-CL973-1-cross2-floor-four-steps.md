@@ -105,3 +105,41 @@ produce cross-asset labels. The real choice is between: (a) alone, the floor and
 plus a separately tagged single-asset history to 1993; and (b), a spend for 2008. Step 2 researches what a regime
 history before a model's inputs exist can honestly be, and whether a different-vocabulary series may stand in for
 it. Step 3 recommends.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — research at each break, graded, quoted from full text (2026-12-03)
+
+The leg was run on 2026-12-03 by a research-leg agent. Every source marked "full text" was fetched and read in full
+in that run, and the quotes are verbatim from it. A source read only at its abstract is marked **ABSTRACT ONLY —
+NOT USED**: it shapes nothing below.
+
+| # | Grade | Source | Depth | Quoted (verbatim) | Bears on |
+|---|---|---|---|---|---|
+| 1 | A | Elton, Gruber & Blake, NYU Stern WP FD-94-27 (1995); *RFS* 9(4), 1996 | full text (WP) | p.1: *"to study only funds that survive overstates the measured performance."* p.20: *"the estimate of bias is 0.396% per year in a ten-year study and 0.966% per year in a twenty-year study."* p.19: *"The figures suggest survivorship is not a function of market conditions."* | (e): survivor samples are biased, and the bias grows with how far back they are carried |
+| 2 | A | Brown, Goetzmann, Ibbotson & Ross (1992), *RFS* 5(4) | **ABSTRACT ONLY — NOT USED** | — | — |
+| 3 | C | Ranse, arXiv 2603.19380 (unrefereed; internally inconsistent tables) | full text | §5.4.3: *"The choice of equal-weight vs. value-weight can reverse the sign of survivorship bias."* | (e): the sign of the bias is not even known in advance; never leaned on |
+| 4 | B | Cboe, "VIX: CBOE Volatility Index" white paper (2003). **Seller:** Cboe, announcing its VIX futures and options listing | full text | p.2: *"CBOE has created an identical historical record for the new VIX dating back to 1986 so that investors can gain a better understanding of how the new VIX would have behaved in different markets"*; p.13: *"the New VIX value will be different than the original VIX, although this difference should be small."* Annual highs differ by up to about 5.8 points (2000: 39.33 vs 33.49) | (d) and any splice: even the input's owner backfills, and the gap is largest at stress highs |
+| 5 | A | Chauvet & Piger, St. Louis Fed WP 2005-021A; *JBES* 26 (2008) | full text (WP) | p.2: *"This caution comes at a low cost if the primary objective is to provide a historical record of business cycle phases."* p.4: real-time data *"does not assume knowledge of data revisions that were not available at the time"* | (a), (c): full-sample labels are a historical record; real-time labels are what can be scored |
+| 6 | A | Croushore & Stark, Philadelphia Fed WP 99-4; *J. Econometrics* 105 (2001) | full text (WP) | p.34: *"Using a recent vintage of data to analyze what policymakers should have done in the past is problematic because it suggests that policymakers should have foreseen how data would be revised in the future."* Against, p.33: *"for many of the studies we examine, the results are generally robust, at least qualitatively, for different vintages of the data."* | (e): today's roster is a later "vintage" of the membership (our analogy, not theirs) |
+| 7 | A (argues the other way) | Barro (2006), *QJE* 121(3) | full text | p.831: *"There are 60 events for the 35 countries over 100 years. Thus, the probability of entering into a 15 percent or greater event was 1.7 percent per year."* p.840-841: *"normality does not accord with samples such as 1890–2004 that include occurrences of disasters."* p.840: *"the higher volatility before World War I may reflect poorer data"* | for a longer history: a short calm sample misstates how often rare states occur, and noisier long data is accepted for that purpose |
+| 8 | — | Search for a measured survivorship bias in a BREADTH measure (share below 200-day MA, advance/decline) | not found | Only vendor pages (C), not read in full | (e): the size and direction for breadth is UNSOURCED |
+
+**What the sources settle, and what they do not.**
+
+- **Decided on A (1, 6):** a measure computed on today's survivors and carried back is biased, and the bias grows
+  with the distance carried. Option (e) carries the roster up to 33 years, beyond any horizon measured (1 stops at
+  20). No source measures the bias for breadth (8). So (e)'s error is unbounded on the evidence. That is the
+  R4 clause (c) shape: an unmeasured figure places no bound on the error.
+- **Decided on A (5):** full-sample, hindsight labels are legitimate as a *historical record*. Only real-time labels
+  may score a rule. This supports keeping A4's SMOOTHED/FILTERED tag (A4's note, research table) and supports (c)
+  only as a record, never as a score.
+- **Shaped by B (4):** a backfill of an input under a changed method is accepted practice when the input's owner does
+  it, and the error concentrates at the stress highs, which are the bars an HVD label is about. That warns against
+  (d) and against any home-made splice of VXVCLS before 2007-12.
+- **The other way (7):** a long, imperfect history is the right tool for *how often* a rare state occurs, and a
+  short sample that misses the disasters misstates it. This is the argument for reaching 2000-02 and 2008 at all,
+  and the honest home for it is a frequency description, tagged as such, not a CROSS-2 label.
+- **Worth pre-registering (E, from 3 and 8):** the survivor-versus-PIT comparison can be run on our own panel,
+  2011 onward, where both exist: compute `participation` and `rho_proxy` on the 2026 roster carried back, and
+  compare them with the PIT values. That measures (e)'s error directly instead of leaving it unsourced.
