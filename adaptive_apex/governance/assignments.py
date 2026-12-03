@@ -318,12 +318,12 @@ def close_jobs(root=None) -> dict:
                                 "whether the session is free is unknown, so nothing is handed (CL-730)")
 
 
-def busy_hands(session: str, root=None, jobs: Optional[dict] = None, state=None) -> List[tuple]:
+def busy_hands(session: str, root=None, jobs: Optional[dict] = None, state=None, open_of=None) -> List[tuple]:
     """F191 / CL-730: `dispatcher.busy_hands` over this board: (hand key, why) per OPEN hand of `session`
-    still its work. Empty = the session is free for a hand."""
+    still its work. Empty = the session is free for a hand. `open_of`: the rows open now (CL-1046)."""
     from adaptive_apex.governance import dispatcher as DP
     return DP.busy_hands(session, state if state is not None else load(root),
-                         jobs if jobs is not None else close_jobs(root))
+                         jobs if jobs is not None else close_jobs(root), open_of)
 
 
 def one_hand_words(session: str, busy: List[tuple], cluster: str = "") -> str:
@@ -353,7 +353,7 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
          root=None, why: str = "", close_only: bool = False,
          logged_by: str = "", logger_session_id: str = "",
          tree: str = "", line: Optional[dict] = None, standing=None,
-         jobs: Optional[dict] = None, live_clusters=None) -> dict:
+         jobs: Optional[dict] = None, live_clusters=None, open_of=None) -> dict:
     """Write a `handed` row. Refused while another session holds it OPEN, and
     refused to a session on rung 2 of the sanction ladder (R-LAW-4, ledger
     addendum 943; F121 / CL-448). `standing` is that session's
@@ -368,6 +368,8 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
     dispatcher's check. `jobs` is `close_queue.fold`'s; by default the close
     queue under `root`'s live tree is read, under the board's lock. There is
     no override: release the other hand (`release`) or submit its close.
+    `open_of` (F160 / CL-1046): the clusters' rows open now (`dispatcher.live_open_of`), so a close whose rows
+    folded after the runner's stale snapshot frees its owner; None reads the snapshot, as before.
 
     `close_only` (addendum 7) marks a hand whose only job is to close a build
     another session finished: the row carries the builder (`built_by`,
@@ -406,7 +408,7 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
                                         f"(since {cur.handed_on})")
             raise AssignmentRefused(f"{cluster} is OPEN to {cur.session} (since "
                                     f"{cur.handed_on}); close it first, with a reason")
-        busy = busy_hands(session, root, jobs)
+        busy = busy_hands(session, root, jobs, open_of=open_of)
         if busy:
             raise AssignmentRefused(one_hand_words(session, busy, cluster))
         row = {"event": "handed", "cluster": cluster, "session": session, "by": by,

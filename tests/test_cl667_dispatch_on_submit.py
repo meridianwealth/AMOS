@@ -675,7 +675,8 @@ def test_h10_h11_read_world_always_passes_the_gates(monkeypatch):
     src = inspect.getsource(D.read_world)
     call = src[src.index("pick = pick_next("):]
     call = call[:call.index("\n    out = ")]
-    for kw in ("tiers=", "alone=", "building=building(state, jobs)", "gate="):
+    # F160 / CL-1046: `building` reads the same rows-now reader as the REOPENED readings
+    for kw in ("tiers=", "alone=", "building=building(state, jobs, open_of=open_of)", "gate="):
         assert kw in call, kw
 
 

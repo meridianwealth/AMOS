@@ -285,23 +285,36 @@ def closes_of(a, jobs: dict, hist: Sequence = ()) -> Tuple[list, list]:
     return mine, unplaced
 
 
-def hand_busy(a, hist, jobs: dict) -> Optional[str]:
+def hand_busy(a, hist, jobs: dict, open_of=None) -> Optional[str]:
     """None when OPEN hand `a` has a close of its own QUEUED, RUNNING or CLOSED (handed back), else the words
     saying why it is still the session's work. The one per-hand reading behind `freedom` and `building`.
 
     F265 / CL-1001, R-CL1001-1 option A, R1 (PROVISIONAL, research/R-CL1001-1-stale-close-authority.md): an active
-    close the runner found STALE (its `staled` rows, `Job.stale`) does not hand the work back. Its rows are open,
-    so the close is certain to fail R, and building them is the owner's work: the hand reads busy, so no second
-    hand goes to the owner meanwhile (`freedom`, `assignments.hand`), and an owner who also holds another busy hand
-    shows in `extra_hands`, the case where the stale close is cancelled and its hand released (REOPEN_ROUTE)."""
+    close whose rows are open does not hand the work back. The close is certain to fail R, and building the rows is
+    the owner's work: the hand reads busy, so no second hand goes to the owner meanwhile (`freedom`,
+    `assignments.hand`), and an owner who also holds another busy hand shows in `extra_hands`, the case where the
+    stale close is cancelled and its hand released (REOPEN_ROUTE).
+
+    F160 / CL-1046: WHICH rows are open is read NOW where the caller can read them. `open_of(cluster)` -> the
+    cluster's rows open now (`open_rows_reader`, `live_open_of`), None when unread. `Job.stale` is only the
+    runner's snapshot from the close's last turn, cleared at its next turn, so it named rows folded since: A5's
+    F160 (-269) and A3's F142 (-274) read busy on 2026-12-03 while `close_queue.cancel_refusal` read them "no
+    longer stale". With rows read: busy while a close of its own is active and a row is open (the rows named are
+    the ones open now, a row joined after the snapshot included, `held_reading`'s REOPENED), free once they fold.
+    Without a reader, or an unread one: the snapshot, fail-closed, as before (unread is never read as folded)."""
     from adaptive_apex.governance import close_queue as CQ
     mine, _unplaced = closes_of(a, jobs, hist)
-    stale = sorted((j for j in mine if j.state in CQ.ACTIVE and j.stale), key=lambda j: j.submitted or "")
-    if stale:
-        j = stale[-1]
-        named = ", ".join(f"CL-{r}" for r in sorted(set(j.stale), key=_rowkey))
+    active = sorted((j for j in mine if j.state in CQ.ACTIVE), key=lambda j: j.submitted or "")
+    rows_now = open_of(a.cluster) if (open_of is not None and active) else None
+    if rows_now is not None:
+        j, rows = active[-1], sorted({str(r).replace("CL-", "") for r in rows_now}, key=_rowkey)
+    else:
+        stale = [j for j in active if j.stale]
+        j, rows = (stale[-1], sorted(set(stale[-1].stale), key=_rowkey)) if stale else (None, [])
+    if rows:
+        named = ", ".join(f"CL-{r}" for r in rows)
         return (f" ({REOPENED}: its close {j.id} is {j.state} while {named} "
-                f"{'is' if len(j.stale) == 1 else 'are'} open; the owner builds them and the close keeps its "
+                f"{'is' if len(rows) == 1 else 'are'} open; the owner builds them and the close keeps its "
                 "place, CL-1001)")
     return _hand_busy_by_closes(a, hist, jobs)
 
@@ -324,34 +337,36 @@ def _hand_busy_by_closes(a, hist, jobs: dict) -> Optional[str]:
     return " (no close submitted for this hand)"
 
 
-def building(state: dict, jobs: dict) -> set:
-    """CL-670: the clusters whose OPEN hand is still being built (`hand_busy` is not None), whoever holds it."""
+def building(state: dict, jobs: dict, open_of=None) -> set:
+    """CL-670: the clusters whose OPEN hand is still being built (`hand_busy` is not None), whoever holds it.
+    `open_of`: the rows open now (CL-1046, `hand_busy`)."""
     return {k for k, hist in state.items()
-            if hist and hist[-1].state == "OPEN" and hand_busy(hist[-1], hist, jobs) is not None}
+            if hist and hist[-1].state == "OPEN" and hand_busy(hist[-1], hist, jobs, open_of) is not None}
 
 
-def freedom(session: str, state: dict, jobs: dict) -> Tuple[bool, str]:
+def freedom(session: str, state: dict, jobs: dict, open_of=None) -> Tuple[bool, str]:
     """(free, why) for `session`. `state` is `assignments.fold`'s; `jobs` is
     `close_queue.fold`'s. A session is FREE when every OPEN hand it holds has
     its close submitted and not yet come back red: the queue event is what
     frees a session (the research's design, section 3). A close counts for a
-    hand only by `closes_of` (CL-668), never by cluster key alone."""
-    busy = busy_hands(session, state, jobs)
+    hand only by `closes_of` (CL-668), never by cluster key alone. `open_of`: the rows open now (CL-1046)."""
+    busy = busy_hands(session, state, jobs, open_of)
     if busy:
         return False, f"{session} still holds {', '.join(k + why for k, why in busy)}"
     return True, f"{session} holds no open hand without a submitted close"
 
 
-def busy_hands(session: str, state: dict, jobs: dict) -> List[Tuple[str, str]]:
+def busy_hands(session: str, state: dict, jobs: dict, open_of=None) -> List[Tuple[str, str]]:
     """F191 / CL-730: (hand key, why) for every OPEN hand `session` holds that `hand_busy` reads as still its
     work. Empty = free. The one reading behind `freedom`, `assignments.hand`'s refusal and the nightly's
-    EXTRA_HANDS, so the rule (one cluster per context, CL-692 / R-CL667-1) cannot read two ways."""
+    EXTRA_HANDS, so the rule (one cluster per context, CL-692 / R-CL667-1) cannot read two ways. `open_of`: the
+    cluster's rows open now (CL-1046, `hand_busy`); None reads the runner's stale snapshot, as before."""
     out = []
     for key, hist in sorted(state.items()):
         a = hist[-1] if hist else None
         if a is None or a.state != "OPEN" or a.session != session:
             continue
-        why = hand_busy(a, hist, jobs)
+        why = hand_busy(a, hist, jobs, open_of)
         if why is not None:
             out.append((a.key, why))
     return out
@@ -486,13 +501,14 @@ def proposal_lines(p: Proposal) -> List[str]:
     return out
 
 
-def extra_hands(state: dict, jobs: dict) -> Dict[str, List[str]]:
+def extra_hands(state: dict, jobs: dict, open_of=None) -> Dict[str, List[str]]:
     """F191 / CL-730: session -> its busy hand keys, for every session holding MORE than one. A hand written
-    before the writer refused (2026-11-16: A2, A7 and A10 held three each) or around it shows here."""
+    before the writer refused (2026-11-16: A2, A7 and A10 held three each) or around it shows here. `open_of`: the
+    rows open now (CL-1046)."""
     sessions = {h[-1].session for h in state.values() if h and h[-1].state == "OPEN"}
     out = {}
     for s in sorted(sessions):
-        busy = busy_hands(s, state, jobs)
+        busy = busy_hands(s, state, jobs, open_of)
         if len(busy) > 1:
             out[s] = [k for k, _ in busy]
     return out
@@ -998,6 +1014,9 @@ class Reading:
     disputes: List[str] = field(default_factory=list)
     #: F265 / CL-1001: the draft batch (`propose_batch`) from the same reading, when `read_world` is asked for it
     proposal: Optional[Proposal] = None
+    #: F160 / CL-1046: the rows-open-now reader `free` and the REOPENED readings were made with
+    #: (`open_rows_reader`), so `dispatch`'s one-hand re-check reads the same rows. None: the stale snapshot.
+    open_of: Optional[object] = None
 
 
 #: F238 / CL-890: the words a disputed cluster's skip and the dispatch's own lines carry.
@@ -1072,6 +1091,43 @@ def open_rows_now() -> Optional[set]:
         return None
 
 
+def _register_by_cluster() -> Optional[Dict[str, List[str]]]:
+    """F160 / CL-1046: cluster key -> its rows open now, from `open_rows_now` (both copies), or None unread. IO."""
+    rows = open_rows_now()
+    if rows is None:
+        return None
+    fc = _tools_module("fold_clusters")
+    return {c.key: list(fc.open_in(c, rows)) for c in fc.CLUSTERS}
+
+
+def live_open_of(read=None, noted=None):
+    """F160 / CL-1046: `open_of(cluster)` -> the cluster's rows open now, for `hand_busy`'s callers outside
+    `read_world` (the hand CLI, `assignments.hand`). `read()` -> {cluster: rows} or None (default
+    `_register_by_cluster`, both register copies, CL-890); it is called once, at the first ask, so a hand that reads
+    no active close reads no register. `noted(cluster, rows)`: the rows a committed fold note disposes, subtracted
+    as check R reads them (`handoff_check.noted_reader`, CL-1019); given by the tool routes, because this module is
+    in the loops' import closure (CL-731). A register that cannot be read, a cluster not on the board, or a note
+    that cannot be read answers None: the runner's snapshot then stands (unread is never read as folded)."""
+    memo: Dict[str, object] = {}
+
+    def open_of(cluster):
+        if "by" not in memo:
+            try:
+                memo["by"] = (read or _register_by_cluster)()
+            except Exception:                 # noqa: BLE001 - unread: the snapshot stands
+                memo["by"] = None
+        by = memo["by"]
+        rows = None if by is None else by.get(cluster)
+        if not rows or noted is None:
+            return None if rows is None else list(rows)
+        try:
+            done = set(noted(cluster, set(rows)) or ())
+        except Exception:                     # noqa: BLE001 - an unread note never frees a hand
+            return None
+        return [r for r in rows if r not in done]
+    return open_of
+
+
 def open_rows_reader(table: dict, live_rows, open_in, *, noted=None, unread: Optional[List[str]] = None):
     """Pure but for `noted` (F265 / CL-1001, CL-1019). `open_of(key)` -> the cluster's open rows (`open_in(cluster,
     live_rows)`), None for a key not on the board, less the rows `noted(key, rows)` says its committed fold note
@@ -1128,7 +1184,6 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None, provisi
     except Exception as exc:          # noqa: BLE001 - named: freedom then reads every hand busy
         jobs = {}
         unread.append(f"the close queue ({type(exc).__name__}: {exc})")
-    free, why = freedom(session, state, jobs)
     batch = current_batch(read_rows(batch_path(live)))
     disputes: List[str] = []
     disputed: Dict[str, List[str]] = {}
@@ -1207,6 +1262,8 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None, provisi
     # committed fold note disposes (CL-1019, check R's reading, given by the tool routes as `noted`)
     open_of = open_rows_reader(table, live_rows, fc.open_in, noted=noted, unread=unread)
     held_why = held_readings(state, jobs, open_of)
+    # F160 / CL-1046: free and building read the SAME rows now, never the runner's stale snapshot alone
+    free, why = freedom(session, state, jobs, open_of=open_of)
     # F160 / CL-1035: each release PARKED on what it waits for, standing while the record has not moved; read from
     # the same board rows and register as everything above, so a park and its wake are one reading
     try:
@@ -1221,10 +1278,11 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None, provisi
     pick = pick_next(batch, waves, blocked=blocked, finished=finished, held=held, known=table,
                      tiers={k: c.tier for k, c in table.items()},
                      alone={k for k, c in table.items() if c.alone},
-                     building=building(state, jobs), gate=dict(getattr(fc, "TIER_GATE", {3: (1, 2)})),
+                     building=building(state, jobs, open_of=open_of), gate=dict(getattr(fc, "TIER_GATE", {3: (1, 2)})),
                      deferred=deferred, trading=trading, researched=researched, pooled=pooled,
                      disputed=disputed, provisional=admitted, held_why=held_why, parked=parked)
-    out = Reading(session, free, why, batch, pick, unread=unread, trading=trading, trading_note=trading_note,
+    out = Reading(session, free, why, batch, pick, unread=unread, open_of=open_of, trading=trading,
+                  trading_note=trading_note,
                   disputes=disputes)
     if propose:
         out.proposal = propose_batch(list(table), waves, blocked=blocked, finished=finished, held=held_why,
@@ -1265,7 +1323,7 @@ def dispatch(session: str, *, by: str, on: str, main, live=None, assign_root=Non
     # F191 / CL-730: the writer re-checks one hand per session against the queue this reading used; asked
     # here too, BEFORE a tree is added, so a refusal leaves no bound tree without a hand
     jobs = r.jobs if r.jobs is not None else AS.close_jobs(live)
-    busy = AS.busy_hands(session, assign_root, jobs)
+    busy = AS.busy_hands(session, assign_root, jobs, open_of=r.open_of)          # CL-1046: the reading's rows
     if busy:
         raise DispatchRefused(f"not free: {AS.one_hand_words(session, busy, r.pick.cluster)}")
     done = []
@@ -1288,7 +1346,7 @@ def dispatch(session: str, *, by: str, on: str, main, live=None, assign_root=Non
             raise DispatchRefused(f"no tree for {session}, nothing handed: {exc}") from exc
         done.append(f"tree {tree} ADDED and bound" + (f" ({'; '.join(notes)})" if notes else ""))
     row = AS.hand(r.pick.cluster, session, by=by, on=on, rows=r.rows, root=assign_root,
-                  why=hand_why(r.batch, r.pick), tree=tree, line=line, jobs=jobs)
+                  why=hand_why(r.batch, r.pick), tree=tree, line=line, jobs=jobs, open_of=r.open_of)
     done.append(f"HANDED {r.pick.cluster} -> {session} ({on}, by {by}); rows {row['rows'] or 'none open'}")
     return {"cluster": r.pick.cluster, "tree": tree, "row": row, "done": done, "reading": r}
 

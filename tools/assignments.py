@@ -299,8 +299,13 @@ def main(argv=None) -> int:
         if a.cmd == "hand":
             tree = _toplevel(a.tree) if a.tree else ""
             _refuse_shared_tree(tree, a.close_only)
+            # F160 / CL-1046: one hand per session reads each held close's rows open NOW (both register copies,
+            # less the fold-noted, check R's reading), not the runner's stale snapshot alone
+            from adaptive_apex.governance import dispatcher as _D
+            from adaptive_apex.governance import handoff_check as _HC
             row = AS.hand(a.cluster, a.session, by=a.by, on=on, rows=_open_rows(a.cluster), why=a.why,
-                          close_only=a.close_only, tree=tree, line=_line())
+                          close_only=a.close_only, tree=tree, line=_line(),
+                          open_of=_D.live_open_of(noted=_HC.noted_reader()))
             ln = row.get("line") or {}
             print(f"  line (28.D): HEAD {str(ln.get('head'))[:12]}, live-ready "
                   f"{str(ln.get('live_ready') or 'ABSENT')[:12]}, newest attempt "

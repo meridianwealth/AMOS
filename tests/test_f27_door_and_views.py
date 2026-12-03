@@ -294,7 +294,9 @@ def test_plant_status_packs_no_ruling_blocked_cluster(monkeypatch, capsys):
     out = capsys.readouterr().out
     wave_lines = [l for l in out.splitlines() if l.lstrip().startswith("build wave")]
     assert not any(blocked_key in l for l in wave_lines)
-    assert "RULING-BLOCKED" in out and blocked_key in out
+    # F160 / CL-1025 (4f07718c, ledger 0766b79b): the ruling-held section's heading reads RULING-HELD; this
+    # assertion still read the old RULING-BLOCKED and went red at 4f07718c (corrected under CL-1046)
+    assert "RULING-HELD" in out and blocked_key in out
 
 
 def test_twin_status_and_waves_name_the_same_build_waves(monkeypatch, capsys):

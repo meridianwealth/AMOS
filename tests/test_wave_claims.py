@@ -121,7 +121,9 @@ def test_the_waves_view_prints_both_layers_and_the_legacy_view_survives(monkeypa
     FC.main(["--waves"])
     out = capsys.readouterr().out
     assert "RESEARCH LAYER" in out and "BUILD WAVE 1" in out
-    assert "ruling-blocked by CL-2" in out
+    # F160 / CL-1025 (4f07718c, ledger 0766b79b): a ruling hold prints "ruling-held by", then the ruled route;
+    # this pin still read the old "ruling-blocked by" and went red at 4f07718c (corrected under CL-1046)
+    assert "ruling-held by CL-2" in out
     build = out.split("BUILD WAVE 1", 1)[1]
     assert "A " in build and "\n    B " not in build
     FC.main(["--waves", "--legacy"])
