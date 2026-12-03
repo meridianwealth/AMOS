@@ -3,7 +3,7 @@
 Cluster F13-BREADTH-AND-THEME, row CL-799 (register row Z3 `M14-BREADTH-RESTATED`). Session A10,
 worktree wt-A10, 2026-12-03.
 
-**Four-step: step 1 of 4**
+**Four-step: step 3 of 4**
 
 Why this note exists. Addendum 1327 (2026-11-19) put R-CL799-1 IN FORCE as built, "per amos-assistant
 2026-11-19", owing the four steps before any ask. Its note `research/R-CL799-breadth-restated.md` is not a
@@ -159,3 +159,72 @@ trials; Ledoit-Wolf on stabilising windows.
   actually carries.
 - Window stability (question 2) is unanswered by any source read. It stays a stated limit, carried by the
   measurement, not by the literature.
+
+## 3. Step 3: refined options and the recommendation
+
+Measured by `research/R-CL799-1-gate/step3_measure.py` (read-only, same live root, 2026-12-03); output
+`research/R-CL799-1-gate/step3_run.log`. Derived from data.
+
+### 3.1 What step 2 added, measured
+
+Step 2 left one question open: which WEIGHTING. The held book is weighted by declared running score applied
+to raw returns (`held_book.py`: *"weighted by its latest DECLARED running score"*). With equal per-stream
+Sharpes, a book holding wᵢ of stream i has Sharpe s·Σuᵢ/sqrt(uᵀRu), where uᵢ = wᵢσᵢ. So
+**B_w = (Σu)²/(uᵀRu) is exactly M0's B for the book as weighted.** u = 1 gives step 1's n²/1ᵀR1, and
+optimal u gives Medo's 1ᵀR⁻¹1. Measured on the 24-member book, it equals the realised (S_book / s̄_u)² to
+three decimals in every window, where s̄_u is the risk-weighted mean single Sharpe:
+
+| Window | B_w (book as weighted) | n²/1ᵀR1 (equal risk) | representative rank | years at Sharpe 0.3, two-sided 1.960, at B_w |
+|---|---|---|---|---|
+| common, 2,886 days | **4.043** | 4.295 | 12.805 | **10.6** |
+| first half | 3.634 | 3.671 | 11.079 | 11.7 |
+| second half | 4.630 | 5.323 | 16.348 | — |
+| last 756 | 5.685 | 6.828 | 17.476 | 7.5 |
+
+### 3.2 The refined options
+
+- **R-a (the reading in force):** headline = the held book's representative rank. Dropped. Step 1 broke it
+  at n=24 (3.2x the book-as-weighted B: 12.8 against 4.0), and step 2's one full-text formula source says
+  the variance count *"is different from the inverse participation ratio"*.
+- **R-b:** headline = B_w on the held book's own weights, over the members' common aligned window. Beside it:
+  the window range (first half, second half, last 756), n²/1ᵀR1, D-a (the traded pair, 1.16 to 1.37), and
+  the representative rank labelled as DIMENSIONALITY, not a Sharpe scaling. Dated, with its members named.
+- **R-c:** as R-b, but the headline is the LOWEST window's B_w (3.63), a floor instead of a central figure.
+- **R-d:** headline = n²/1ᵀR1 (equal risk), with B_w beside it. Simpler, but it is the breadth of a book
+  the estate does not hold.
+
+### 3.3 Break-test before adopting (addendum 411's seven items)
+
+- **Reused holdout.** The correlations and the identity check are on the members' admitted history. B_w is
+  a correlation-and-weight quantity; the identity is algebra and holds on any sample. Score weights come from
+  forward telemetry, not this window. The window range is shown. Holds, said.
+- **Hindsight labels.** None assigned.
+- **Small N per cell.** One book of 24; 2,886 common days. The book changed 5 → 24 in two weeks, so any
+  figure is a dated snapshot. The membership is named in step 1's log.
+- **Uncounted trials.** Four windows × four forms are all reported; the headline window (common, all
+  dates) is fixed here, before the gate, not chosen from the results.
+- **Cost differences.** The held book replays net of `SIDE_COST_BY_CLASS`; R5's record is gross. Different
+  objects, stated.
+- **A settled ruling it re-opens.** R5's statistic (addendum 533) rules what ADMITS breadth to the creation
+  loop, and R-F13-2 rules its representatives. Neither rules M0's years-to-evidence. R-b leaves both
+  untouched: the representative rank stays, shown as dimensionality. FIX4's two-sided convention is used as
+  ruled.
+- **An existing module it duplicates.** None. `family_collinearity` and `breadth_admission` compute
+  eigenvalue forms, and `shortlist.effective_count` the uniform-ρ form. B_w is a three-line formula in a
+  record, not a module. Nothing is built.
+
+### 3.4 The recommendation
+
+**R-b.** The measured effective breadth in Z3's done-when is **B_w = (Σu)²/(uᵀRu) on the held book as
+weighted, over its members' common aligned window: 4.04 on 2026-12-03**, with the window range 3.63 to
+5.69, n²/1ᵀR1 4.30, D-a 1.16 to 1.37, and the representative rank 12.8 labelled as dimensionality.
+
+Reason: it is the quantity `years_to_evidence`'s own formula consumes, exactly, for the book the estate
+holds (sections 1.1 and 3.1). The literature's one full-text formula source agrees on the variance-count
+form (2.1). R-c's floor is shown in the range, not used as the headline: the floor is a window choice too.
+
+**What changes against addendum 1327.** The headline STATISTIC changes; the restated years barely do. At
+the ruled two-sided convention and Sharpe 0.3, 11-19's representative rank of 3.97 gave ~10.8 years and
+B_w gives 10.6. That agreement is a coincidence of n=5 (where the two forms were close), not a
+confirmation. The reading in force would today give 3.3 years, which is wrong by 3x. So R-CL799-1 is
+CORRECTED, not confirmed. Step 4 tests the recommendation in simulation before it is put to anyone.

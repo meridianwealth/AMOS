@@ -1,0 +1,4 @@
+common_all: T=2886 B_w=4.043 risk-weight count (1/HHI of u)=15.268 book Sharpe=1.635 risk-weighted mean single=0.813 realised (S_book/s_uw)^2=4.043
+last_756: T=756 B_w=5.685 risk-weight count (1/HHI of u)=14.726 book Sharpe=2.547 risk-weighted mean single=1.068 realised (S_book/s_uw)^2=5.685
+first_half: T=1443 B_w=3.634 risk-weight count (1/HHI of u)=15.306 book Sharpe=1.291 risk-weighted mean single=0.677 realised (S_book/s_uw)^2=3.634
+second_half: T=1443 B_w=4.630 risk-weight count (1/HHI of u)=14.999 book Sharpe=2.097 risk-weighted mean single=0.975 realised (S_book/s_uw)^2=4.630
