@@ -295,6 +295,11 @@ Hussain with R-CL768-1 as its own item.
 **What each outcome means.** It is v1's reading, unchanged. With the truth label now right for every draw, a G2
 RED would be an unwrapping defect, logged through the door.
 
+*Dated note, 2026-12-03 (A5, after the v2 results): this section said "the gate" without its path, and
+`tools/ask_readiness.py` reads a pre-registration's gate by path (G1). The gate is
+`scripts/mc_rcl768_1_wrapped_enforce.py`, the same script section 5 names. Its v2 edit landed alone at 13a39da9.
+No word above this note is changed.*
+
 ## 8. Step 4 — results v2 (registered at 1ee8fd73; gate 13a39da9)
 
 **Verdict: GREEN, every seed.**
