@@ -1,0 +1,29 @@
+{
+ "landed": "2026-11-19",
+ "record": {
+  "rows_since_landed": 20,
+  "by_mode_wrapped": {
+   "REFUSE wrapped=False": 16,
+   "REPORT wrapped=False": 4
+  },
+  "wrapped_rows": [],
+  "rules": {
+   "write_before_read": 16,
+   "null": 4
+  }
+ },
+ "transcripts": {
+  "calls_since_landed": 28835,
+  "wrapped_calls": 646,
+  "led_by": {
+   "timeout": 552,
+   "time": 93,
+   "xargs": 48,
+   "env": 3,
+   "command": 1,
+   "start-process": 1
+  },
+  "wrapped_calls_matched": 0,
+  "matched": []
+ }
+}
