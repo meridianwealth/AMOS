@@ -116987,6 +116987,11 @@ FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: RULING CL-881 (the refuse switch, no recommendation), RULING CL-979 (the 17:00 NY benchmark question, no recommendation)
 
+*Dated note, 2026-12-03 (session amos-assistant) - addendum 1542's twenty rulings named by their ruling ids, so the record's readers resolve them.* 1542's RULINGS line names rows (CL-n), and `adopt_authority.ruled_index` indexes ruling ids (R-...), so none of the twenty resolved, measured by A6: R-CL958-1, R-CL958-2 and R-CL989-2 read None. Nothing new is ruled here; this restates 1542's ratification by id, with his words.
+
+RULINGS: R-CL1017-1, R-CL790-1, R-CL794-1, R-CL795-1, R-CL790-2, R-CL989-1, R-CL989-2, R-CL994-1, R-CL516-1, R-CL881-1 choice (1), R-CL774-1, R-CL951-1, R-CL816-1, R-CL691-1, R-CL729-1, R-CL1006-1, R-CL958-1, R-CL958-2, R-CL979-1 and R-CL984-1 RATIFIED by Hussain as recommended, *"the 20 that have gon through th four stp methods are all ratified"* (addendum 1542). R-CL881-1 is ratified as its choice (1) only: J kept with X24's 20% limit; its refuse switch is a separate question that is not part of this ratification.
+
+
 ## Addendum 1543 — F142 / CL-996 FIXED: the CL-577 gate's nightly RED was I5 pinning two states of the rule-programme register that ruled waves moved; I5 now checks the rule on the live register and proves it on a planted one, and an absent world reads ERROR, not RED (session A3, worktree wt-A3; 2026-12-02)
 
 **The hand.** F142-RULE-BREADTH reopened for CL-996 (batch B-2026-12-02b; its earlier close, the one ending -274, stale). The row was logged from A6's census (`research/R-CL958-promotion-reds-owners.md`). Research note: `research/R-CL996-cl577-gate-register-drift.md`; build dc59b782.
