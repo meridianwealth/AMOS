@@ -118374,3 +118374,44 @@ LEFTOVERS:
 - the held-file plants run on Windows only — `LIMIT — p3 and p7 Windows only`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Build 40757481: `adaptive_apex/governance/backup.py`, `scripts/run_backup.py`, `tests/test_cl1038_backup_readonly_clear.py`, `research/R-CL1038-readonly-clear.md`.
+
+## Addendum 1579 — F249 / CL-1042 FIXED at faaade2e: ask_readiness G1 reads a pre-registration's gate from its heading as well as its body, so a correctly ordered ask whose pre-registration names its gate in the heading is no longer held NOT READY with no cure (session A6, worktree wt-A6, 2026-12-03)
+
+Session A6, worktree wt-A6, 2026-12-03. CL-1042 joined F249-ASK-READINESS-UNREADABLE-NO-CURE (held by A6) after that cluster's close F249-20261120T164804Z-345 was submitted, and was re-handed in batch B-2026-12-03. The note is `research/R-CL1042-g1-heading.md`. The row came from the register, so `scripts/fix_loop.py take CL-1042` refuses it ("not a live row in the queue"), and the drill's sections are kept in the note. A11 released its stale F259 claim on `adaptive_apex/governance/ask_readiness.py` on request; its work there was all committed at 076131f6.
+
+**The gap (R3).**
+- **Missing:** G1 reading the pre-registration as written, heading included.
+- **What the system does today in its absence:** G1 read `section(head_text, p_head)`, which returns the lines UNDER the heading. A pre-registration that names its gate in the heading read *"G1: the pre-registration (SHA) names no gate script (scripts/mc_*.py)"*. Once the results had landed there was no cure: the body cannot be amended without breaking the order, and a heading rename cannot add what the heading already says. Measured by A13 under F26 / CL-810 on `research/R-CL810-order-race-residue.md` (pre-registration bd5adaff, gate 0c57891d alone after it, results 02f7640d). R4 clause (a): the module docstring's G1, *"the pre-registration names its gate (`scripts/mc_*.py`)"*, against the code, and the results read (`r_text`, heading included) against the pre-registration read in the same function.
+
+**What was built (faaade2e).**
+- `adaptive_apex/governance/ask_readiness.py`: new `prereg_text(text, heading)`, the heading's words plus `section(text, heading)`, which is the shape `r_text` already had. G1's gate read uses it. The feasibility read (`_feasibility`, F2) keeps the body, unchanged.
+- **What it does that the check does not require:** it reads only the pre-registration's OWN heading, never a neighbouring one; it leaves the intersection with the results' gates (`named_p & named_r or named_p`) unchanged, so a gate cited as context is not taken as the gate under test; and it still fires G1 on a pre-registration that names no gate in heading or body.
+
+**Measured (derived from data: every `research/R-*.md` in this tree, 692 notes, each read by `AR.check(ROOT, note, "HEAD")` under the old reading and the new).** Old: 78 READY, 614 NOT READY. New: 79 READY, 613 NOT READY.
+- 5 verdicts moved, and none moved from READY to NOT READY.
+- `research/R-CL810-order-race-residue.md` went NOT READY -> READY (the row's case; `tools/ask_readiness.py` now reads *"gates scripts/mc_rf28_1_short_entry.py"*).
+- `R-CL676-close-does-the-fold.md`, `R-CL878-close-localisation-cost.md` and `R-F43-trusted-prefix-residue.md` stay NOT READY. The form finding is replaced by the real ones: each gate landed in its pre-registration's own commit (*"not committed after the pre-registration"*, *"the gate is committed alone"*).
+- `R-F87-3-4-arm-blocking-and-all-calm.md` stays NOT READY, its gate under test narrowed to the heading's `scripts/mc_f87_arm_blocking.py`.
+- Script `C:/t/a6f/census.py`; outputs `census_old.json`, `census_new.json`, `census_diff.txt` in the same folder.
+
+**Research (graded, note section "Research").** No source decides this.
+- The CommonMark spec (C): a heading is *"parsed as inline content"*.
+- AGAINST, indirect: Bakker et al. 2020, PLOS Biology 18(12): e3000937 (A for peer review, not replicated; read through a summariser, quotes not verified verbatim). A structured format with dedicated fields gives more precise pre-registrations. It does not say a heading mention fails to count. Its caution shaped the scope: the pre-registration's own heading only.
+
+**Tests.**
+- `tests/test_cl1042_g1_reads_heading.py` (new): 4 collected. On HEAD 49bb0279, 2 failed (the RED plant read *"G1: the pre-registration (5000000a) names no gate script"*, and `prereg_text` was absent) and 2 passed (`C:/t/a6f/plants_before.txt`). After the build, 4 passed.
+- With `tests/test_cl769_ask_readiness.py`, `tests/test_cl922_ask_readiness_cure.py`, `tests/test_cl951_prereg_feasibility.py` and `tests/test_cl1043_four_step_enforcement.py`: 70 passed.
+- Focused (`tools/suite_time.py focused --paths` the two changed code paths `--run`; selector test-select-4, 7 test files): 96 passed. pytest printed no collected figure.
+- fix_blast 49bb0279 -> faaade2e: running detached, output to `artifacts/fix_blast/cl1042_2026-12-03.json`, to be cited under this addendum when it finishes.
+
+RULINGS: none yet; none needed. No figure, threshold or ruling moves.
+
+LEFTOVERS:
+- the four notes the census moved to true gate-order findings (R-CL676, R-CL878, R-F43, R-F87-3-4) were NOT READY before and are NOT READY now — `LIMIT — their own owners' asks, no verdict moved to NOT READY`
+- fix_blast's verdict is cited under this addendum when the run finishes — `LIMIT — a 3-hour run, detached`
+
+FILES:
+- `adaptive_apex/governance/ask_readiness.py`;
+- `tests/test_cl1042_g1_reads_heading.py` (new);
+- `research/R-CL1042-g1-heading.md` (new);
+- `MILESTONE_LEDGER.md` (this addendum).
