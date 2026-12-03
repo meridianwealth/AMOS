@@ -2217,6 +2217,13 @@ NON_RECORD_SITES = {
         'with open(spell(base), "w") as fh:':
             "one drawn path spelling opened inside a planted estate under the gate's mkdtemp root, once with no guard (Windows' own answer) and once per guard under test in its own child; every folder and junction is removed in run's finally; never under artifacts/ (the record goes through write_record)",
     },
+    # A6's F211 / CL-780 (b) gate (2026-12-03). Read before declaring: the one site is `_touch`, which
+    # plants an empty store file inside a world under the gate's TemporaryDirectory; the record goes
+    # through write_record.
+    'scripts/mc_cl780_2_panel_alarm.py': {
+        'with open(p, "w", encoding="utf-8") as fh:':
+            "`_touch` creates an empty planted store (the panel, or the unadopted twin store) inside a world under the gate's TemporaryDirectory, only so its mtime can be set; never the shared tree, never under artifacts/ (the record goes through write_record)",
+    },
     # prod-f7's F22 / CL-417 gate (2026-10-28). Read before declaring: every site writes inside the
     # mkdtemp root under C:\t that `run` removes in its finally; the record goes through write_record.
     'scripts/mc_cl417_fence_identity.py': {
