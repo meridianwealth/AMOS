@@ -693,3 +693,12 @@ in the build, so no new simulation is owed.
 
 **Agreement:** the build adds no leg. Code, record and research agree as in section 16. The code now reads the
 judging day the research recommended, behind the record's SHADOW state the ruling governs.
+
+### Break test F103-CACHE-PAIR-JOINT-READ#1
+- attack the check's own claim :: `tests/test_cl807_cache_pair_and_staleness.py::test_the_pair_axis_on_plants_and_twins` (a sidecar read beside a CSV with no joint route, its joint twins and a no-sidecar twin); the attack found the census's own under-read, the plain open in `adaptive_apex/series/adjusted_source.py` `_read_sidecar`, closed in 3ba8a402
+- include files I did not write :: the pair axis ran over every standing loop's reach, 11 sidecar readers of which 10 are other sessions' code, each read by hand into `adaptive_apex/governance/cache_reader_census.py` `DECLARED_PAIR_READERS` (3ba8a402)
+- vary the world size :: `scripts/mc_cl807_staleness_sessions_v3.py` (6539a1c9): the census over 4,195 records, and P1-P3 on 50 drawn files per seed at seeds 20261129 and 7
+- try the obvious fix and show it is wrong :: O4, promoting the at-fetch check unchanged, is broken by plant P1 (every never-refetched copy read fresh): `artifacts/mc_cl807_staleness_sessions_v3/run_2026-11-29_seeds_20261129_7.json`, section 16
+- run it where I did not write the tests :: `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded`, another session's census, caught a per-item `json.loads` in the first `_sidecar`; fixed before 3ba8a402
+- reproduce on the unchanged code first :: a `git archive` of 51457564: `tests/test_cl807_cache_pair_and_staleness.py` 15 failed, 1 passed (the twin), section 17
+- walk it on the AST, not on a string :: `adaptive_apex/governance/cache_reader_census.py` `pair_sites` walks `ast.Call` nodes per function; `tests/test_cl807_cache_pair_and_staleness.py::test_the_creation_gate_threads_its_run_day_into_the_gate` reads the `decide` call's keywords on the AST
