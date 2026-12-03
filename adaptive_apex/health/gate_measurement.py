@@ -217,6 +217,11 @@ def recommend(run_on: str, m: GateMeasurement, mode: str,
 
 #: The trend families of the harness (its DEFAULT_FAMILIES minus its two
 #: reversion families); pinned against the script by a test.
+#: R-F193-1 C' (2026-12-03, research/R-F193-readings-four-steps.md): this is no
+#: longer what `_owed` reads. `_owed` reads the RATIFIED shape map through
+#: `plant_weekly.owed_to`; this copy stays because tests and the CL-748 gate read
+#: it, and tests/test_rf193_readings.py pins it EQUAL to the map's continuation
+#: set over the harness's families, so it cannot drift unseen.
 TREND_FAMILIES = ("breakout", "ts_momentum")
 
 #: The seven G1 doors, copied from `research.robustness_gate.GATE_ONE_DOORS`
@@ -231,8 +236,9 @@ PLANT_GATES = G1_DOORS + ("G1", "KC4", "final")
 
 #: Every receipt states where its truth came from.
 TRUTH_NOTE = ("ground truth: the SEALED PLANTS only (TREND owed a pass by the "
-              "trend families, NULL owed a fail); live cells carry no truth, "
-              "so this is not the doors' live false-rejection rate")
+              "families the ratified shape map files as continuation, NULL owed a "
+              "fail; a family the map does not know is left out); live cells carry "
+              "no truth, so this is not the doors' live false-rejection rate")
 
 #: The regime a plant row is measured under: the harness labels none.
 PLANT_REGIME = "unlabelled"
@@ -240,12 +246,49 @@ PLANT_REGIME = "unlabelled"
 
 def _owed(cls: str, family: str) -> Optional[bool]:
     """True when the planted truth owes this candidate a pass, False when it
-    owes a fail, None when the truth says nothing about it."""
+    owes a fail, None when the truth says nothing about it.
+
+    R-F193-1 C' (PROVISIONAL, research/R-F193-readings-four-steps.md section 3):
+    the family's bias is read from the RATIFIED shape map (map version 2) through
+    `plant_weekly.owed_to`, the reading the power line uses (F20 / CL-879), never
+    from a list or a name. TREND is owed a pass by a continuation family; a
+    reversion family's TREND cell carries NO truth (the plant says reversal
+    families "should not own it", which is not a fail). A family the map does not
+    know carries no truth in either class: it is left out, and
+    `unknown_families` names it in every receipt."""
+    from . import plant_weekly as PW
+    trend = PW.owed_to("TREND", family)
+    if trend is None:                         # the map does not know the family
+        return None
     if cls == "NULL":
         return False
     if cls == "TREND":
-        return True if family in TREND_FAMILIES else None
+        return True if trend else None
     return None
+
+
+def unknown_families(rows: Sequence[dict]) -> List[str]:
+    """The families among `rows` the ratified shape map does not know (R-F193-1
+    C'): their cells are left out by `_owed`, and they are named, never guessed."""
+    from . import plant_weekly as PW
+    return sorted({str(r.get("family")) for r in rows
+                   if r.get("family") is not None
+                   and PW.owed_to("TREND", str(r.get("family"))) is None})
+
+
+def window_age(seeds: Sequence[int], run_on: str) -> Optional[int]:
+    """Days from the window's newest seed to the run day (R-F193-2 A'). A seed is
+    its run day (`plant_weekly.fresh_seed`), so the age comes from the record and
+    `run_on`, never a clock. None when either is not a day. No threshold reads it:
+    it is stated, and a stale harness is HC.plants.harness's to alarm (CL-1028)."""
+    import datetime as _dt
+    try:
+        s = str(max(seeds))
+        newest = _dt.date(int(s[:4]), int(s[4:6]), int(s[6:8]))
+        day = _dt.date.fromisoformat(str(run_on)[:10])
+    except (ValueError, TypeError):
+        return None
+    return (day - newest).days
 
 
 def _gate_passed(row: dict, gate: str) -> Optional[bool]:
@@ -334,6 +377,23 @@ def measurement_receipts(run_on: str, repo_root: str = ".") -> List[CheckReceipt
     window = (f"seeds {', '.join(str(s) for s in seeds)} (the newest sound seeds, "
               f"as few as reach the floor of {MEASUREMENT_FLOOR})"
               + (f"; skipped, seal broken: {'; '.join(broken)}" if broken else ""))
+    # R-F193-2 A' (PROVISIONAL): the window states its age and whether it blends weeks
+    age = window_age(seeds, run_on)
+    if age is not None:
+        window += (f"; window age {age} days (newest seed {max(seeds)} against run day "
+                   f"{str(run_on)[:10]}; {len(seeds)} seed(s)"
+                   + (", a blend of weeks" if len(seeds) > 1 else "") + ")")
+    # R-F193-1 C' (PROVISIONAL): a family the shape map does not know is left out, and named
+    from . import plant_weekly as PW
+    unknown: List[str] = []
+    for s in seeds:
+        try:
+            unknown += unknown_families(PW.verdict_rows(s, plants))
+        except (OSError, ValueError):
+            continue
+    if unknown:
+        window += ("; families the shape map does not know, left out: "
+                   + ", ".join(sorted(set(unknown))))
     out: List[CheckReceipt] = []
     for gate in PLANT_GATES:
         r = gate_receipt(run_on, measure_gate(gate, obs))

@@ -2217,6 +2217,17 @@ NON_RECORD_SITES = {
         'with open(spell(base), "w") as fh:':
             "one drawn path spelling opened inside a planted estate under the gate's mkdtemp root, once with no guard (Windows' own answer) and once per guard under test in its own child; every folder and junction is removed in run's finally; never under artifacts/ (the record goes through write_record)",
     },
+    # A11's R-F193-1 / R-F193-2 gates (2026-12-03; v1 superseded by v2, research/R-F193-readings-four-steps.md
+    # section 5). Read before declaring: the one site is `_put`, called only by `_write_seed` with a path under
+    # the world's tempfile.TemporaryDirectory; the record goes through write_record.
+    'scripts/mc_rf193_readings.py': {
+        'with open(path, "w", encoding="utf-8") as fh:':
+            "`_put` writes one world's sealed plant file (truth, manifest or verdicts) under the TemporaryDirectory each world opens and removes; never a live store, never under artifacts/ (the record goes through write_record)",
+    },
+    'scripts/mc_rf193_readings_v2.py': {
+        'with open(path, "w", encoding="utf-8") as fh:':
+            "`_put` writes one world's sealed plant file (truth, manifest or verdicts) under the TemporaryDirectory each world opens and removes; never a live store, never under artifacts/ (the record goes through write_record)",
+    },
     # A6's F211 / CL-780 (b) gate (2026-12-03). Read before declaring: the one site is `_touch`, which
     # plants an empty store file inside a world under the gate's TemporaryDirectory; the record goes
     # through write_record.
