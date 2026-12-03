@@ -258,3 +258,54 @@ materiality bar, and a planted series with no episodes must fail it.
 - A settled ruling it re-opens: none. R-VOC-4's single-asset vocabulary is kept; (c) emits nothing cross-asset.
 - An existing module it duplicates: none. It reuses `filtered_labels` and SPY's cache; it writes a record, not a
   new labeller.
+
+**Four-step: step 4 of 4, pre-registration**
+
+## 5. Step 4 — pre-registration (2026-12-03; committed before any gate code is written or run)
+
+**The gate.** `scripts/mc_cl973_1_extent.py`. It is committed ALONE after this section and before any scored run.
+Its blob is named in the results. It reads the live tree's held stores and writes only its own run records under
+`research/cl973_1/`.
+
+**J1. CROSS-2's floor is structural, not chosen.** All three must hold:
+- `SP500Membership.members_on("2010-12-31")`, built from the held pages, raises `MembershipUnavailable`;
+- the live PANEL-I2 holds no complete row (all four of `REQUIRED`) dated before 2011-01-01;
+- the bar at index `WINDOW - 1` (`scripts/cross_asset_loop.py` `WINDOW` = 300) of PANEL-I2's complete rows, the
+  first bar a full window can label, is **2012-03-19**, as A4's note states.
+
+**J2. The single-asset record marks the episodes (the test of (c)'s worth).**
+- The series: `data/cache/SPY_US_daily.csv`, all rows, through `regime_estimator.filtered_labels` with its own
+  defaults (FILTERED-2).
+- The episode windows, chosen a priori as the S&P 500's peak-to-trough dates: E1 2000-03-24 .. 2002-10-09 and
+  E2 2007-10-09 .. 2009-03-09.
+- The statistic: the share of labelled bars that are VOLATILE (VOLATILE_DRAWDOWN or VOLATILE_ADVANCE) inside each
+  episode, divided by that share on all labelled bars outside both episodes.
+- **J2 holds when the ratio is at least 2.0 for E1 and for E2, each alone.** The 2.0 is chosen a priori: a record
+  that marks a disaster at less than twice its calm rate does not tell the disaster years apart. VOLATILE_DRAWDOWN's
+  own ratio is recorded beside it, not judged.
+
+**J3. The record is causal.** For every bar dated on or before 2009-12-31, the label computed on the series
+truncated at 2009-12-31 equals the label computed on the full series.
+
+**The plants.** Each must turn its named invariant RED.
+
+| Plant | What it is | Must fail |
+|---|---|---|
+| PLANT_SHUFFLED | SPY's daily log returns permuted (seeded), the price path rebuilt from the first close, the same labeller | J2 (no episode survives a shuffle) |
+| PLANT_HINDSIGHT | `smoothed_labels` in place of `filtered_labels` | J3 |
+| PLANT_SURVIVOR_FLOOR | J1 asked of a roster that answers any date (today's roster) | J1's first leg |
+
+**The green twin** is the real series through the real `filtered_labels`: it must pass J2 and J3.
+
+**The seeds.** Fixed: 973 and 20261203. One fresh seed is drawn at run time, recorded, and must be one no earlier
+run used. Only PLANT_SHUFFLED draws on a seed. It must fail J2 on every seed.
+
+**PASS** needs all of:
+- J1, J2 and J3 hold on the real stores;
+- every plant fails its own invariant on every seed.
+
+Anything else is RED, and the RED is kept in the results.
+
+**Materiality.** If J2 is RED on the real series, (c) adds nothing, and the recommendation is restated as (a)
+alone. If J1 is RED, the floor is not what A4's note says it is, and (a) is restated with the measured floor. J3
+RED means the record would carry hindsight, and (c) is not built.
