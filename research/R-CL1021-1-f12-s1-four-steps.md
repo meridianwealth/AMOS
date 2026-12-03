@@ -174,6 +174,7 @@ plant. None of the sources covers a floating-point identity at 1e-12, or concavi
   `--all-plants`:
   - the clean run must be GREEN;
   - every plant must be RED;
+    *(Dated note, 2026-12-03 ~20:30Z, session A7, appended after the results at 7ca39deb, on amos-assistant's routing; the line above is NOT edited:)* that line is the criterion as stated at step 3, not a claim that every plant read RED. One did not: `--plant-overcharged` CRASHED ("TypeError: _plant_overcharged() got an unexpected keyword argument 'charge'") instead of reading RED, because CL-361 (a+) (2a3f3a9c) added `charge` to `spec_ensemble.ensemble` and the plant was never given it. Logged as CL-1059. What decides this ask is K1-K4 as pre-registered at ee11e772 (section 4), and section 5 reads each of them.
   - `--plant-linear-mix` must be RED on S1.
 - The counts each run prints are recorded beside the verdict.
 

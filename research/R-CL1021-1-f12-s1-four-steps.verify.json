@@ -7,9 +7,9 @@
    "claim": "The pre-registration's form, fixed here before any prediction is made:",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "",
-   "why": "Pre-registration text not read; ee11e772 unchecked",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Document-structure statement",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "0a6b2f92e2ce045d",
@@ -17,35 +17,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "gate_blob 16ec6346, K4 true",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "why": "gate_blob 16ec6346f2b8... and gate scripts/mc_f12_station.py recorded",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "0ba82de22216e9d3",
    "claim": "(2026-12-03, at step 3:) Four-step: step 3 of 4",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "",
-   "why": "Describes a note's step position; no primary source readable",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Document-structure statement; no primary source settles it",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "0ccd878b6c44f66f",
    "claim": "(b) does the reverse on both counts, and (c) kills nothing (step 1, c-1).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "",
-   "why": "Option (b)/(c) results only in research note",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Step 1 results not re-derived",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "0ea4ef676cd00914",
    "claim": "(a-3) the pin, a LEFTOVER.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "",
-   "why": "Leftover classification not found in readable record",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Leftover status not found",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "103722dc4f49e2de",
@@ -53,17 +53,27 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fresh.json",
-   "why": "both linear-mix rows RED S1 124",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "why": "K2 true; both linear-mix runs RED with S1 124",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "12cbd3a15e90cb78",
    "claim": "CL-361 (a+) (2a3f3a9c) added charge to spec_ensemble.ensemble, and the gate's plant was not given it.",
-   "verdict": "VERIFIED",
+   "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "scripts/mc_f12_station.py",
-   "why": "plant signature lacks charge; ensemble has charge param",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "file": "adaptive_apex/research/spec_ensemble.py",
+   "why": "ensemble has charge param (CL-361 a+); plant lacks it",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "15d32b6a0cae3999",
+   "claim": "(Dated note, 2026-12-03 ~20:30Z, session A7, appended after the results at 7ca39deb, on amos-assistant's routing; the line above is NOT edited:) that line is the criterion as stated at step 3, not a claim that every plant read RED.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Dated note placement not checkable",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "162342de67e6c827",
@@ -72,16 +82,16 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
    "why": "clean seed 20261020 rc0 GREEN S1 0",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "177204be98b14759",
    "claim": "--plant-linear-mix must be RED on S1.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "linear-mix RED with S1 failed, 124 cells",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "scripts/mc_f12_station.py",
+   "why": "Docstring: linear-mix plant must read S1 RED",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "1d3bf727775014dd",
@@ -90,7 +100,7 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fresh.json",
    "why": "fresh linear-mix rc1 RED S1 124",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "206a931058eaa14e",
@@ -98,17 +108,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "linear-mix rc1 RED failed S1, S1=124",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "why": "linear-mix rc1 RED failed S1 count 124",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "207b64fbd788302e",
    "claim": "Extending it to gates is a change to that mechanism, with its own gap and its own owner (F246 / CL-920).",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "",
-   "why": "Owner F246/CL-920 not checked against ledger",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "adaptive_apex/health/ruled_behaviour.py",
+   "why": "F246 ownership claim not checkable without ledger/git",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "24bc14dcab8a8a29",
@@ -116,8 +126,8 @@
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
    "file": "scripts/mc_f12_station.py",
-   "why": "Per-cell any-bar-fails logic not inspected",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "why": "Per-cell gate reading not read in budget",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "2acedf536fda3a4e",
@@ -125,8 +135,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "tests/test_f12_station.py",
-   "why": "Comment 'S1 becomes an inequality plus the form' present",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "why": "Quoted phrase present at line 84",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "35db03c553829f4a",
@@ -135,25 +145,34 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
    "why": "intake-blind rc1 RED failed G1",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
+  },
+  {
+   "key": "381e8d61f5b4bedd",
+   "claim": "What decides this ask is K1-K4 as pre-registered at ee11e772 (section 4), and section 5 reads each of them.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Prereg commit ee11e772 not readable without git",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "38b771b6062875cf",
    "claim": "It exited 1 with no verdict line.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1021-1-f12-s1-four-steps.md",
-   "why": "rc1 and empty tail confirmed; traceback only in note",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "rc 1, verdict null, empty tail",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "3f2dfdbc27c5974e",
    "claim": "step 1's store measurement (124 cells);",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1021-1-f12-s1-four-steps.md",
-   "why": "124 matches records, step 1 measurement only in note",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "step 1 measurement source not found; only 124 recurs",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "4e4d418807456464",
@@ -161,8 +180,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "overcharged produced no RED verdict, null",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "why": "overcharged row has no verdict, no S2b reading",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "4e91ac636e523238",
@@ -170,44 +189,53 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "drops-exit-cost rc1 RED failed D0 129",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "why": "ledger-drops-exit-cost rc1 RED failed D0 129",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
+  },
+  {
+   "key": "57a6df326ab01578",
+   "claim": "Logged as CL-1059.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1059 not found in ledger or registry grep",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "58236359886afe2a",
    "claim": "That disagreement is CL-1059.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "scripts/mc_f12_station.py",
-   "why": "all-plants counts nonzero exit caught; CL-1059 identity from note",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/benchmark.py",
+   "why": "K12 comment: --all-plants counts exit codes; one plant crashed",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "61b3a6a3187e1c30",
    "claim": "Runs. scripts/mc_r_cl1021_1_s1_break.py at head f745cede (committed alone after ee11e772, not edited since).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "Summary head is f745cede; script exists; commit order unchecked",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1021_1_s1_break.py",
+   "why": "Script exists; head and edit history need git",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "61bb29eea35d6805",
    "claim": "So since 2026-11-17 that plant has been \"caught\" by crashing.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_f12_station.py",
-   "why": "plant lacks charge, ledger dates 2a3f3a9c 2026-11-17",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "2a3f3a9c dated 2026-11-17; plant crash counts as nonzero exit",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "62fafcb89de51eeb",
    "claim": "(a-3), the pin, asks for a guard that makes a ruled change of form reach the gate.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "",
-   "why": "Content of a ruling note, not code or store",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Names a pin option; not found in primary sources",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "6e9116b547e9f57e",
@@ -215,8 +243,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "overcharged rc1, verdict null, empty tail, no record",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "why": "overcharged rc1, verdict null, empty tail, no counts",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "72683a4a1ca3e80a",
@@ -224,17 +252,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "addendum 1563: S1 stale from 2a3f3a9c; plant lacks charge",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "why": "addendum 1563: 2a3f3a9c left S1 stale; plant lacks charge",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "7d75b176db2ffa9a",
    "claim": "the clean run must be GREEN;",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "Clean run GREEN at both seeds",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_f12_station.py",
+   "why": "Criterion statement; blob not checkable without git",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "885b43035384b196",
@@ -242,8 +270,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_f12_station.py",
-   "why": "--all-plants and --plant-linear-mix flags exist in gate",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "why": "Script exists with --all-plants flag",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "8c9ae952b4a6e297",
@@ -252,7 +280,7 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
    "why": "single-linkage rc1 RED failed S4 only",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "9d708a9903192bb0",
@@ -260,8 +288,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/governance/declared_plants.py",
-   "why": "No CL-362 occurrence; nodes are tests/ paths",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "why": "No CL-362 plant present; nodes are tests",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
+  },
+  {
+   "key": "a930ecd833584e6e",
+   "claim": "One did not: --plant-overcharged CRASHED (\"TypeError: _plant_overcharged() got an unexpected keyword argument 'charge'\") instead of reading RED, because CL-361 (a+) (2a3f3a9c) added charge to spec_ensemble.ensemble and the plant was never g",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f12_station.py",
+   "why": "Plant lacks charge param; spec_ensemble has charge",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "ac3993a530a19c2f",
@@ -269,8 +306,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "merge-on-holdout RED, S3 16 and S4 2, S1 0",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "why": "merge-on-holdout rc1 RED failed S3,S4 S1 0",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "b4e55618f1cf33b7",
@@ -278,35 +315,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "run_on 2026-12-03, cache_dir data/cache",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "why": "run_on 2026-12-03, cache_dir data/cache recorded",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "c34fcc295b6575cc",
    "claim": "The estate's mechanism for ruled behaviour, adaptive_apex/health/ruled_behaviour.py with governance/declared_plants.py, runs a declared break of a ruling against its enforcing TEST nodes.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "adaptive_apex/governance/declared_plants.py",
-   "why": "DeclaredPlant/Reading mechanism exists, test-node based",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "adaptive_apex/health/ruled_behaviour.py",
+   "why": "Docstring: plants prove ruling enforcement via test nodes",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "c8c9d64b92764a39",
    "claim": "Started about 16:50Z; the fresh seed finished 18:30Z, the fixed seed 19:39Z.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "",
-   "why": "Run times not readable without timestamps",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fresh.json",
+   "why": "no timestamps readable in records",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "cc24b787ff8fcbca",
    "claim": "It is the only option that reads the ruled station GREEN (0 of 150 cells) AND kills the revert (124 of 150 cells).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "Clean S1 0/150; linear-mix S1 124/150",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03",
+   "why": "Cell counts not recomputed",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "d8a5e717aa39b7e5",
@@ -314,17 +351,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "criteria K1-K4 all true; (a) is judgement",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "why": "K1-K4 all true in the fixed summary",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "df9a8065724ddb07",
    "claim": "Under the plant, b_bad = 0 means the gross EQUALS the weighted sum, so a bound-only check reads GREEN.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "",
-   "why": "Mathematical claim about plant; not checked in code",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "scripts/mc_f12_station.py",
+   "why": "Math claim about plant not re-derived",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "e09567d41d46746e",
@@ -332,8 +369,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "Directory holds both summaries and per-run records",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "why": "both summaries and per-run records exist in that directory",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "e252d8ae16b537e5",
@@ -341,35 +378,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fresh.json",
-   "why": "clean seed 20261203 rc0 GREEN S1 0",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "why": "seed 20261203 clean rc0 GREEN S1 0",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "e9148dc5dae3bbc6",
    "claim": "No pooled or averaged form is used.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "",
-   "why": "Negative design statement, not checked",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "scripts/mc_f12_station.py",
+   "why": "Negative design claim not checked",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "ead1b3e9b50a03de",
    "claim": "The recommendation: (a), S1 restated as built at 6fcc8534.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "",
-   "why": "A recommendation, no primary source settles it",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Recommendation, not a checkable fact",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "f2daf880b7280e33",
    "claim": "(a-1) 21 cells blind to any form check;",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "",
-   "why": "21-cell blindness figure not found in primary source",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Cell count not re-derived",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "f3b01565c88113ba",
@@ -377,8 +414,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/benchmark.py",
-   "why": "CL-1059 mapped to K12; owner and vault unchecked",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "why": "CL-1059 mapped to K12; vault id not checked",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "f3e0885559f49275",
@@ -386,26 +423,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fresh.json",
-   "why": "both clean rows GREEN with S1 0",
-   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+   "why": "K1 true; both clean runs GREEN S1 0",
+   "run": "6aacbe37-96be-46a0-be37-8ea3bae69110"
   },
   {
    "key": "f484031fef7c2969",
    "claim": "every plant must be RED;",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
-   "why": "plant-overcharged crashed rc1, no RED verdict read",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_f12_station.py",
+   "why": "Criterion statement; overcharged plant crashes per code",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   },
   {
    "key": "fc2b304480d81d50",
    "claim": "So it is carried as a LEFTOVER (fix_blast.py names tests, not gates; addendum 1563), not as an option (d).",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "",
-   "why": "fix_blast.py and addendum 1563 not read",
-   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "fix_blast and addendum 1563 not checked; no git",
+   "run": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3"
   }
  ],
  "runs": [
@@ -425,6 +462,24 @@
     "claude-sonnet-5-5"
    ],
    "claims": 20,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "ab82057a-fa4d-4ab9-9a3e-251e3de415f3",
+   "cost_usd": 0.27512190000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "6aacbe37-96be-46a0-be37-8ea3bae69110",
+   "cost_usd": 0.3186176,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 24,
    "as_of": "2026-12-03"
   }
  ]
