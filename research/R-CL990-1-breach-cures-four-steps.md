@@ -767,3 +767,41 @@ The question left open by section 9 was why f12 went from 3,142.1 s (2026-10-28)
     routed on its own.
 - **f102 by inference only:** 4.41x since 10-28 is in line with f12's environment factor. It is NOT measured
   at an old commit, and it is not claimed as measured.
+
+## 11. CL-1021's growth BUILT: bollinger_squeeze reads its year once (2026-12-03, session A7; derived from data)
+
+**Built.** 67bacae0, as section 10 recommended and amos-assistant cleared ("go ahead with the bollinger_squeeze
+speed-up").
+- `run_specifications.r_bollinger_squeeze` takes ONE slice of the stepping view per decision.
+- `_bollinger_window_stats` computes each window's (sample sd, sum) once per distinct window, with the identical
+  expressions, memoised by the window's own values (`_BOLLINGER_WINDOW_STATS`, cleared whole at 65,536).
+- `base_of` is not used: the stepping view's two declared caches stay two. The old loop is kept struck.
+
+**Equal, on the shipped path.** `research/measure_cl1021_bollinger_memo.py`, CL-18's five cached series, every
+grid member, against a frozen copy of the rule at 355be14d:
+- **40 of 40 position paths are bit-for-bit equal.**
+- **744.3 s became 84.8 s (8.78x)** for the family.
+
+**Plant.** `tests/test_cl1021_bollinger_window_memo.py`:
+- 2 failed and 4 passed on HEAD a7890c50: the reads-per-decision plant and the bounded memo;
+- 6 passed after.
+- Focused: 876 collected, 876 passed. Live lane: 2 collected, 2 passed.
+
+**The re-score (R3; this gates the stage, not the build).** f12 run alone through `gate_copy.run` at
+67bacae0, cap raised in the measuring process only:
+
+| Run | Code | Result | Budget |
+|---|---|---|---|
+| f12 solo | e4d853e8 (before) | RED (S1 124) in 12,717.9 s | 9,427 |
+| f12 solo | **67bacae0** (S1 restated + bollinger memo) | **GREEN in 9,388.2 s** (S0-S5, D0, G1 OK; 150 cells) | 9,427 |
+
+- **The build moved the verdict.** f12 finishes GREEN inside its 984 budget with no re-budget, as R-CL990-1's
+  ruling requires.
+- **The margin is thin: 38.8 s (0.4%).** The run waited 1,864 s for a gate slot. It overlapped about 3.3 hours of
+  my own R-CL1021-1 break-test runs (up to six concurrent `mc_f12_station` processes) and other sessions' gates.
+- So 9,388 s is a LOADED measurement, and the next lane run may read either side of the budget. Stated, not
+  claimed as settled.
+- If lane runs keep timing out, the next costs by size are `aux_extreme`, `lead_lag` and `volume_spike`
+  (about 300 to 530 s each per 5 cells, section 10's table). Their rules are not read yet.
+
+**CL-1022 (f102)** uses the same rule. It is re-measured next, before it is routed on its own.
