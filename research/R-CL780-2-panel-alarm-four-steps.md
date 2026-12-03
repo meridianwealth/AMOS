@@ -61,3 +61,28 @@ at, whatever its spacings say.
 `regime_loop_calls.jsonl` (the per-asset loop) is outside CL-780 (b), which names the
 PANEL. Its stall is the process dying, which `daemons_down` P0 catches, or its Kraken feed,
 which is its own row. It is not added here.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — the sources at each break, graded
+
+This note is engineering, not an ask, so it owes no re-fetch record. Every source below was
+read in FULL TEXT for the build note and is quoted and graded in its section 9.1 (S-ids are
+that table's). No new external source bears on a question that differs: which of two
+in-house questions carries an alarm. The deciding evidence is our own measurement (D), in
+1.1.
+
+| Break | Source | Grade | What it says here |
+|---|---|---|---|
+| B4 (i) false alarms on calendar spacings | S8, Human, Kritzinger & Chakraborti 2011 | **A** | XmR-type limits from MR/d2 on skewed data run 27-49% short of nominal in-control run length: *"An excessive number of false alarms will be expected"*. Against B4. |
+| B4 (i), the other way | S9, McNeese 2014 (sells SPC for Excel) | **B** | *"Data do not have to be normally distributed before a control chart can be used"*. For B4. |
+| B4 (i), ours | addendum 501's simulation (`alive.py` docstring), and 1.1's prefix replay | **D** | 0.00 false alarms per 100 healthy nights on a daily writer; 0 of 17 AMBER on the panel's own history as the nightly met it. It decides, and S8 says to watch it. The leave-one-out 2 of 37 is the upper bound. |
+| B4 vs B6/B7: which store, inside or outside | S4, Candea & Fox 2003 | **E** | Counters inside components are *"less trustworthy, because they are inside the components"*. For grading the output store from outside (B4), against B7. |
+| the same, other side | S7, Google SRE, "Monitoring Distributed Systems" | **C** | White-box signals catch *"failures masked by retries"*. For B7, but B7's own break (a dead loop raises nothing) stands. |
+| what to alarm on | S6, Google SRE Workbook | **C** | *"Alerting on the symptom (versus the cause) reduces monitoring gaps."* The panel not advancing is the symptom. Shapes; does not decide. |
+| B5, adopting the refused question | `detector_changes.py` (H68, the house rule) | **D** | Adopted *"the day the record shows it catching one"*. B5 bypasses that gate. B4 does not: it extends an ADOPTED rule (ALIVE step 3, `Registered` with its own prospective record) to one more store. |
+
+**What the sources leave open (E, worth pre-registering).** Whether the panel, judged by
+the adopted pass, AMBERs on a healthy holiday week. The 2026-12-25 closure (Thursday bar to
+Monday bar) is the next live instance. The gate in step 4 replays the panel's own spacings
+through the shipped step, so this is measured before the live instance arrives.
