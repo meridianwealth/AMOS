@@ -107892,6 +107892,30 @@ LEFTOVERS:
 
 RULINGS: none taken by this note. FILES. MILESTONE_LEDGER.md (this note only).
 
+*Dated note, 2026-12-03 (F193 / CL-748, session A11, worktree wt-A11), under addendum 1342: the four steps of R-F193-1 and R-F193-2, as close F193-20261119T145927Z-283 run 1 required (check A, F272 / CL-1043).* This addendum self-resolved both readings and cited no note carrying either id. Their four steps are now `research/R-F193-readings-four-steps.md`, and `tools/ask_readiness.py` reads it READY (58 of 58 claims verified). Its commits:
+- step 1 at 7cd2bf8d;
+- step 2 at 3b9e8db7;
+- step 3 at ebda18d6, with the recommendation;
+- the pre-registration at 973dc2ee, amended at 80caf2bf because the first gate's T3 count was wrong. The amendment is disclosed as made after a scored smoke run;
+- the gate `scripts/mc_rf193_readings_v2.py` alone at 9322c78b;
+- the results at b3917f88;
+- a verify record and one dated citation correction at 0d41bbbb.
+
+The step-3 recommendations, built PROVISIONALLY at fc320f9d:
+- **R-F193-1, C':** H45's TREND truth is read from the RATIFIED shape map through `plant_weekly.owed_to`, never from the hard-coded `TREND_FAMILIES` list. A reversion family's TREND cell carries no truth. A family the map does not know is left out and named in every receipt.
+- **R-F193-2, A':** the fewest-newest-seeds window is unchanged. Every receipt now states the window's age (newest seed day against `run_on`, no clock, no threshold).
+
+Results, on seed 7 and the fresh seed 20261203:
+- Pre-build: RED (T1, T2, T3, W3).
+- Built: GREEN. The window's mean FP error over drift worlds was 0.0964 and 0.0894, against the all-seed pool's 0.1655 and 0.1561.
+- Each plant was RED on its own invariant.
+
+Neither reading moves a live figure: on the live store C' equals the old labels on all 336 cells. Tonight's receipts will state a window 25 days old, which is CL-1028's harness stall made visible.
+
+Tests: `tests/test_rf193_readings.py` 7 collected, 7 passed. Focused: 276 collected, 276 passed.
+
+RULINGS: R-F193-1 (C') and R-F193-2 (A') stay PROVISIONAL, now with their four steps shown, and go to amos-assistant. Nothing is ruled by this note. FILES. MILESTONE_LEDGER.md (this note only).
+
 ## Addendum 1343 — F20 / CL-824 BUILT: the interval receipt (I52 HC-GOV-INTERVAL) reads X24's RATIFIED file instead of printing it "unratified", and its HALT-class leg names the waiting provisionals that hit a never-graduate class, REPORTED NOT GRADED (session A8, worktree wt-A8, 2026-11-19)
 
 **Asked for.** F20-HEALTH-ESTATE (dispatched from batch B-7, Hussain 2026-11-19 "yes"), row CL-824: `HC.governance.interval` printed every night *"HALT-class acts without a ruling: SKIPPED — the HALT list is X24's, unratified || sitting cap K: unruled (X24)"*, six weeks after X24 was ratified (addendum 602, `config/delegation_interval.yaml` header "RATIFIED BY: Hussain Chinikamwala ON: 2026-10-06").
