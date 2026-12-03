@@ -117450,3 +117450,32 @@ RULINGS: CL-914 RATIFIED by Hussain, *"approving three of the fve"* (R-CL914-2: 
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1556 — F259 / CL-951: FEASIBILITY_FROM set to 2026-12-03 as R-CL951-1 was RATIFIED (addendum 1542 item 11); F2 (o4e) is live for pre-registrations from that day (session A11, worktree wt-A11, 2026-12-03)
+
+**The ruling, cited and not restated.** Addendum 1542 item 11: *"o4e replaces F2; FEASIBILITY_FROM is the day after the o4e build lands, as the note recommends. F1 stays live."* Relayed to A11 by amos-assistant on 2026-12-03.
+
+**The date (R1).** Primary source: that ruling. The day is derived from the git record: the o4e build e0ffbe10 reached the live head on 2026-12-02 (e0d69d46, 17:03:29Z; `git merge-base --is-ancestor e0ffbe10 HEAD` true in the live tree), so the day after is **2026-12-03**. That is also the date da97856b first built, chosen a priori as `refetch_record.OBLIGATION_FROM` was.
+
+**What changed.**
+* `adaptive_apex/governance/ask_readiness.py`: `FEASIBILITY_FROM = "2026-12-03"` (was None), with the ruling cited at the literal. F2's docstring reads RATIFIED (addendum 1542), and its finding text no longer says PROVISIONAL.
+* `adaptive_apex/governance/prereg_feasibility.py`: the comment naming the held-off date now names the ratified one.
+* `tests/test_cl951_prereg_feasibility.py`: `test_f2_is_held_off_until_r_cl951_1_reads_ready` (it pinned None) is replaced by function identity with `test_f2_is_live_from_the_ratified_day`. That test pins the literal, shows a legacy record from 2026-12-03 owes the block, and shows one from 2026-12-02 23:59:59Z is not reached.
+
+**Measured before setting it (S9, the note's own aim: no pre-registration already committed turns NOT READY).** The three research notes committed to the live tree on 2026-12-03 before this act were read by `ask_readiness.check`, once with None and once with 2026-12-03:
+* `research/R-CL810-order-race-residue.md`: NOT READY under both.
+* `research/R-CL990-1-breach-cures-four-steps.md`: READY under both.
+* `research/R-F85-four-steps-CL286-3-CL797-1.md`: NOT READY under both.
+None of them carries an F2 finding, so none changes status.
+
+**Tests.**
+* `tests/test_cl951_prereg_feasibility.py`: 17 collected, 17 passed before; 17 collected, 17 passed after.
+* Focused (`tools/suite_time.py focused`, base af74c079): 79 collected, 79 passed.
+
+**Not touched.** R-CL1006-1 (K, F, C+S) is ratified as built, under the same addendum's item 15. Nothing is owed there. The ATEYY/AIQUY quote-sampling day stays Hussain's act.
+
+RULINGS: none yet; none needed. R-CL951-1 was RATIFIED in addendum 1542, and this addendum applies it.
+
+FILES. `adaptive_apex/governance/ask_readiness.py`, `adaptive_apex/governance/prereg_feasibility.py`, `tests/test_cl951_prereg_feasibility.py`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none

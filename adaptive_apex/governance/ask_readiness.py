@@ -98,8 +98,11 @@ _SHA = re.compile(r"\b[0-9a-f]{7,40}\b")
 _RECORD = re.compile(r"artifacts/[A-Za-z0-9_./\-]+?\.json")
 # F259 / CL-951, R-CL951-1: F2's obligation date. HELD OFF (None) until R-CL951-1's four steps read
 # READY (amos-assistant, 2026-12-02): F2 is built and tested, and enforces nothing while None. Built as
-# "2026-12-03" in da97856b, chosen a priori as the day after the build, as refetch_record.OBLIGATION_FROM was
-FEASIBILITY_FROM: Optional[str] = None
+# "2026-12-03" in da97856b, chosen a priori as the day after the build, as refetch_record.OBLIGATION_FROM was.
+# RATIFIED by Hussain, ledger addendum 1542 item 11 (2026-12-02): o4e replaces F2, and FEASIBILITY_FROM is
+# the day after the o4e build lands. e0ffbe10 reached the live head on 2026-12-02 (e0d69d46, 17:03Z), so
+# the date is 2026-12-03 (primary source: that ruling; the day derived from the git record).
+FEASIBILITY_FROM: Optional[str] = "2026-12-03"
 
 
 def classify(heading: str, level: int) -> Optional[str]:
@@ -471,11 +474,11 @@ def _feasibility(v: Verdict, recs: Optional[Dict[str, object]], p_date: str, p_t
       F1  no gate record the results stand on shows a DECIDING input that held no decisions (or fewer
           than its declared floor): such a verdict was foregone, whatever the data said
           (`prereg_feasibility.empty_deciding`; R-CL803-2's R2 is the instance);
-      F2  PROVISIONAL (R-CL951-1, o4e, built 2026-12-02 from the READY four steps, results 0a05f3bf):
+      F2  RATIFIED (R-CL951-1, o4e, built 2026-12-02 from the READY four steps, results 0a05f3bf; addendum 1542):
           for a pre-registration landing on or after FEASIBILITY_FROM, `prereg_feasibility.scope_findings`.
           One that DECLARES its deciding inputs has its results carry a block read before scoring that
           names the same inputs, each counted from its extent or its decision times; one that declares
-          none carries no deciding keys. FEASIBILITY_FROM None enforces nothing.
+          none carries no deciding keys. Live from FEASIBILITY_FROM (2026-12-03); None would enforce nothing.
     Both are read only when the reader is given `records`; this module's docstring lists O1-C1."""
     from adaptive_apex.governance import prereg_feasibility as PF
     if recs is None:
@@ -496,7 +499,7 @@ def _feasibility(v: Verdict, recs: Optional[Dict[str, object]], p_date: str, p_t
     v.facts["deciding inputs"] = ", ".join(PF.declared_inputs(p_text)) or "none declared"
     if FEASIBILITY_FROM and p_date[:10] >= FEASIBILITY_FROM:
         for f in PF.scope_findings(p_text, recs):
-            v.findings.append(f"F2: {f} (R-CL951-1 o4e, PROVISIONAL)")
+            v.findings.append(f"F2: {f} (R-CL951-1 o4e, ratified in addendum 1542)")
 
 
 # ---------------------------------------------------------------------- the git reader

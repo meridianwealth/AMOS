@@ -162,7 +162,7 @@ def empty_deciding(record: Any) -> List[str]:
 # return read (Lakens 2024: an update before the data costs no severity if independent of the test data;
 # Rubin, contrary: a sample-based deviation does). A count that disagrees with its own arithmetic is
 # refused; deciding keys in a record that declares nothing is a finding. Enforced by `ask_readiness` F2
-# only from its FEASIBILITY_FROM, which stays None until Hussain's word.
+# only from its FEASIBILITY_FROM, 2026-12-03 as ratified in ledger addendum 1542 (R-CL951-1).
 _DECLARED = re.compile(r"^\s*\**\s*Deciding inputs\s*:?\**\s*:?\s*(.+?)\s*$", re.M | re.I)
 COUNT_FROM = ("extent", "decision_times")
 

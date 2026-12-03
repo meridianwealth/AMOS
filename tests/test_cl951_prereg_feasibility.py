@@ -79,10 +79,14 @@ def test_red_plant_on_the_committed_bytes_of_r_cl803_2():
 F2_DAY = "2026-12-03"     # the date as built in da97856b; the module holds F2 off (None) until R-CL951-1
 
 
-def test_f2_is_held_off_until_r_cl951_1_reads_ready():
-    """amos-assistant, 2026-12-02: F2 enforces nothing until its four steps read READY."""
-    assert AR.FEASIBILITY_FROM is None
-    assert _judge(LEGACY_FULL, pdate=F2_DAY + "T09:00:00+00:00").ready
+def test_f2_is_live_from_the_ratified_day():
+    """R-CL951-1 RATIFIED, ledger addendum 1542 item 11: FEASIBILITY_FROM is the day after the o4e build
+    (e0ffbe10) landed on the live head, 2026-12-02. Replaces the held-off pin of amos-assistant's 12-02 word.
+    A legacy record from that day now owes the block; one from the day before is not reached."""
+    assert AR.FEASIBILITY_FROM == F2_DAY
+    v = _judge(LEGACY_FULL, pdate=F2_DAY + "T09:00:00+00:00")
+    assert any(f.startswith("F2:") for f in v.findings), v.findings
+    assert _judge(LEGACY_FULL, pdate="2026-12-02T23:59:59+00:00").ready
 
 
 def test_f2_a_prereg_from_the_obligation_date_owes_a_feasibility_block(monkeypatch):
