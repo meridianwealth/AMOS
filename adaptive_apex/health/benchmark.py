@@ -2828,6 +2828,9 @@ FAULT_CLASS: Dict[str, str] = {
     # self-resolved test reads his ruling only in the same clause, never the
     # ruled index
     "CL-1051": "K00:design",
+    # CL-1052: check T reads a test file the build deleted, as named on its
+    # FILES line, as a declared test that does not exist
+    "CL-1052": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
