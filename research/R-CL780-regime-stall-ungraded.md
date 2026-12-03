@@ -472,3 +472,74 @@ DISAGREE on ALIVE's false-alarm behaviour: addendum 501's simulation measured 0.
 alarms per 100 healthy nights on a daily writer, while K2's replay of this store's real
 calendar-shaped spacings raises 2 of 29, and S8 sides with K2. That disagreement belongs
 to ALIVE and is not resolved here.
+
+## 14. After the results: what the build found (dated 2026-12-03, session A6, F211)
+
+Written by the session that took the hand after A1's results (74aa4ba4). Nothing above
+is edited. Each finding below was measured on 2026-12-03, read-only, on the live tree's
+stores.
+
+### 14.1 The proof plants, pinned in the suite
+
+`tests/test_cl780_regime_stall_proof.py` (12 nodes) pins P1 (three seeds, plant and twin),
+P2, P4 and P5, each beside its twin, by calling the scored gate's own functions. P5 gains a
+twin that the gate did not have: an injected loader bypasses `load_series`, so the recorder
+is not called vacuously. All 12 pass on HEAD 861e4949. Each plant was then seen to fail
+against a broken grader, one mutation at a time (scratch script, not committed):
+`check_alive` fed a fresh age turns the 3 P1 plants RED and nothing else; `freshness.assess`
+returning `missing_bars` 0 turns the P4 plant RED and nothing else; `read_daily` defaulting
+to another loader turns the P5 plant RED and nothing else.
+
+### 14.2 The Thanksgiving prediction (section 4.2): FAILED, and its premise was wrong
+
+Predicted: one or two AMBER looks on `cross_asset_panel.json` around 2026-11-30, from a
+Wednesday-to-Monday spacing of about five days. Measured: no receipt from 2026-11-25 to
+2026-12-03 names the panel store (`data/health/harness_ledger.jsonl`, every
+`HC.store_liveness` row; the only receipt ever to name it is 2026-10-20's). The premise
+was wrong: NYSE trades on the Friday after Thanksgiving (an early close), so there was a
+2026-11-27 bar. The baseline's newest spacings read 1.996 and 3.009 days
+(`data/health/alive_baselines.json`, 37 spacings now), Wednesday to Friday and Friday to
+Monday. No 5-day gap existed. So this tested nothing about calendar-blindness. K2's
+finding stays a CANDIDATE (R4 clause (b)): a prediction that did not come about is not a
+measurement either way. The next test is Christmas: Friday 2026-12-25 closed makes
+Thursday to Monday a 4-day spacing, which K2 says reads AMBER only when the baseline holds
+no other 4-day spacing. It holds two.
+
+### 14.3 (b) does NOT hold as recorded: the panel's grader is never raised
+
+Section 13.1 says *"ALIVE catches a stalled panel on the shipped path"*. That is true of
+the COMPUTATION (`check_alive`, K1) and not of the ALARM. The panel store is looked at by
+exactly one question, and that question does not alarm:
+
+- `scripts/run_health_checker.py` step 3 runs the adopted ALIVE pass over `LOOP_LEDGERS`
+  only, which is `prospecting.loop`, `tester.loop` and `creation.loop`. Neither regime
+  store is in it, and neither is an artifact in `adaptive_apex/health/monitors.py`
+  `WIRINGS`.
+- So the panel falls to `adaptive_apex/health/store_liveness.py`, which judges every
+  unwired store. `adaptive_apex/health/detector_changes.py` `refused_questions()` lists
+  `HC.store_liveness` (measured 2026-12-03). Its docstring: *"A REFUSED CHANGE RUNS IN
+  SHADOW ... it may not alarm ... It is adopted the day the record shows it catching
+  one."* Every nightly receipt from 2026-11-25 to 2026-12-03 reads `SKIPPED` with
+  *"SHADOW - not adopted by the detector gate, so not raised; it would read AMBER"*.
+- `daemons_down` (P0) catches a DEAD process. It does not catch a live process whose
+  panel has stopped advancing, which is the stall CL-780 names.
+
+So for a stalled panel under a live loop, CL-780's *"graded or alerted by nothing"* is
+still half true: graded in shadow, alerted by nothing. Section 8.2's break of B3 missed
+the shadow cap, and section 13's gate could not see it, because it called `check_alive`
+directly. That is the "simulate on the shipped path" failure. R4 step that was skipped:
+**step 4, who CONSUMES the value**: the note named the grader and never followed its
+verdict to where it is raised. Section 13's *"What would change the recommendation"*
+expected K1 to fail on the computation, and did not foresee it passing with no consumer.
+R3: *"Where a build does not move the verdict, that is the finding."*
+
+(c) is not affected. `HC.freshness` is raised: AMBER every night from 2026-11-29 to
+2026-12-03, *"121/1781 stale"*. Its limit is the one section 8.3 recorded, that it names
+the worst series, not the regime loop.
+
+### 14.4 What follows
+
+(c) closes DONE-SINCE on P4, P5 and 14.1. (b) stays OPEN with the gap renamed: **no
+adopted question alarms on a regime store that stops advancing while its process
+lives.** A new option, B4, is taken through the four steps below, each its own commit,
+before any code. (d) is unchanged: D1, PROVISIONAL.

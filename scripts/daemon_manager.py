@@ -129,16 +129,33 @@ LOOPS = {
     # `adaptive_apex/alerts/rules.py` `daemons_down` within the alerts poll,
     # and `HC.daemon_code` gains its code-freshness question for each. R1
     # BASIS for restarting rather than only alarming: Gray 1985 (Tandem TR
-    # 85.7, primary, grade A) measured *"one out of 132 software faults was
-    # a Bohrbug, the remainder were Heisenbugs"* — retry cures the great
-    # majority. Gray's own discriminator is also why the cross-asset loop
+    # 85.7, primary, ~~grade A~~) measured *"one out of 132 software faults was
+    # a Bohrbug, the remainder were Heisenbugs"* — ~~retry cures the great
+    # majority~~. Gray's own discriminator is also why the cross-asset loop
     # DECLARES its input rather than only being restarted: a fault that
     # survives retry is solid, and restart will not cure it.
+    # (Dated correction, 2026-12-03, F211 / CL-780, session A6, from
+    # research/R-CL780-regime-stall-ungraded.md section 9: by addendum 411's
+    # scale Gray is grade B, not A — Tandem sold the process-pair (NonStop)
+    # systems the figure was measured on, and Gray calls it "The one
+    # experiment I did", unreplicated. It is contradicted by grade A Chandra
+    # & Chen, DSN 2000: "72-87% of the faults are independent of the
+    # operating environment and are hence deterministic". So restart is NOT
+    # shown to cure most faults. Registration here does not rest on that: it
+    # rests on CL-123's measured 36-42 days of silence above, on the P0
+    # alarm `daemons_down` reads from this table, and on RESTART_RELEASE
+    # bringing in only adopted code.)
     #
     # PROVISIONAL. The CL-123 row says *"whether it belongs under the daemon
     # manager is the runtime owner's"* call. Per CLAUDE.md's governance rule
     # the stated default is implemented, marked provisional and surfaced —
     # not resolved. Neither script takes arguments: each loops on its own.
+    # (Dated note, 2026-12-03, F211 / CL-780, session A6: the default is
+    # option D1 of R-CL780-1, the step-3 recommendation of the note above
+    # (D2 on-demand breaks on CL-123's measured silence; D3 cron re-opens
+    # R-F72-1, addendum 752). Kept PROVISIONAL under Hussain's standing rule
+    # of ledger 0766b79b; his confirm or reversal is asked through
+    # amos-assistant. Nothing here changes behaviour.)
     "regime": (["scripts/regime_loop.py"],
                "data/loop_state/regime_run.log"),
     "cross_asset": (["scripts/cross_asset_loop.py"],
