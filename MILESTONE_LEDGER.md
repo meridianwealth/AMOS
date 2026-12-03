@@ -117518,6 +117518,16 @@ CL-979 (DECISION_PRICE_TIME owed under R-CL979-1, F14 close queued)
 CL-984 (NON_US_ADJUSTED_DEFAULT and the R-CL814-2 re-check owed under R-CL984-1, F14 close queued)
 CL-1017 (the occasion reader's wiring onto the DEFERRED list owed under R-CL1017-1, F72 pooled with no hand)
 
+*Dated note, 2026-12-03 (F273 / CL-1045, session A12):* the LEFTOVERS lines above carry no `- ` bullets, so `handoff_check.leftovers_lines` reads the block as empty (check L). They are restated here as bullets, with the same text. Nothing above is changed.
+
+LEFTOVERS:
+- FIXED CL-1045 (the census reader, its recall guard, and the acts named at record time)
+- LIMIT — tools/handoff_check.py does not yet refuse a close while tools/ruled_acts.py --cluster exits 1, as that file is not in this claim (amos-assistant routes it as a new row)
+- CL-958 (two literals owed under R-CL958-1/2, F74 close queued)
+- CL-979 (DECISION_PRICE_TIME owed under R-CL979-1, F14 close queued)
+- CL-984 (NON_US_ADJUSTED_DEFAULT and the R-CL814-2 re-check owed under R-CL984-1, F14 close queued)
+- CL-1017 (the occasion reader's wiring onto the DEFERRED list owed under R-CL1017-1, F72 pooled with no hand)
+
 ## Addendum 1558 — F14 / CL-984 and CL-979 RULED ON as Hussain ratified in addendum 1542: `NON_US_ADJUSTED_DEFAULT` and `DECISION_PRICE_TIME` turned on, held tests retired, plants proving each flag on; CL-984 (r2) given a counted-only-the-ruled `--only` route and OWED on adoption (session A9, worktree wt-A9, 2026-12-03)
 
 **The word.** Ledger addendum 1542, item 19: *"R-CL984-1 ... (c1) as built; NON_US_ADJUSTED_DEFAULT turns on and its held test retires; (r2), re-checking the three R-CL814-2 HOLDs on adjusted_close, rides the same word."* Item 18: *"R-CL979-1 ... (o1r) as built; t2_live_run.DECISION_PRICE_TIME turns on. It reaches the live path only through an adopted release. The second question (a 17:00 NY benchmark beside the decision price) had no recommendation and is NOT ruled."* Relayed by amos-assistant on 2026-12-03 with a fresh claim. R-CL856-1's switch stays OFF until its run 2 (addendum 1554).
