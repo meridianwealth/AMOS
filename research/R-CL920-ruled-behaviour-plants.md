@@ -309,3 +309,105 @@ CL-934 test named its ruling only in its module docstring, so the lens did not l
 1f8a5816 recorded 18 SURVIVED rows. Each test now names the ruling in its own docstring (4b817d1d), and the re-run on
 that commit recorded the declared plant ASSERTED. The live reading is ASSERTED 27, CRASHED 6, UNREACHED 13, NO_NODE 7,
 NO_SITE 21, UNCITED 35, receipt GREEN, over 333 recorded rows. Ledger addendum 1399.
+
+## Step 1 — R-CL920-1: each option broken ALONE, on our stores (session A15, 2026-12-03)
+
+*Why this section exists.* R-CL920-1 was self-resolved on 2026-11-20 and carried to the sitting as a
+provisional, but this note held only a pre-registration (4b1e4cd8): no step 1, 2 or 3, so no note reads it
+READY and F246's close cannot stand on it (ledger addendum 1565 leg; amos-assistant, 2026-12-03, handed the
+four steps to A15). Nothing above is rewritten. The steps below are new work, measured today.
+
+**The ask, as provisional (section Classification above):** *"engineering declares plants, each quoting
+the ruling's own words; a kill is recorded as ASSERTED or CRASHED and never as enforced; the question stays
+in shadow until the detector gate adopts it"*. Its authority was Hussain's 2026-10-05 word, ledger addendum
+590 section 1: *"dont wait for my rulings on any health checker upgrade that we will do in this session"*.
+
+**The stores read (derived from data, read-only, on the live tree at 2026-12-03 ~12:30Z):**
+`artifacts/ruled_behaviour/history.jsonl` (459 rows, session runs) and
+`data/health/ruled_behaviour/reruns.jsonl` (795 rows, the nightly renewal), merged by
+`ruled_behaviour.records`: 1,254 rows over 8 run days (11-20 459, 11-21 204, 11-27 117, 11-28 204, 11-30 34,
+12-01 23, 12-02 7, 12-03 206). Newest outcome by kind: gut 845 SURVIVED, 200 CRASHED, 146 ASSERTED; declared
+edit 61 ASSERTED, 2 SURVIVED. `ruled_behaviour.ruled_behaviour_receipt("2026-12-03", repo=<live tree>)`
+over 110 binding rulings: ASSERTED 41, CRASHED 0, UNREACHED 1, READ_NO_BEHAVIOUR 2, NO_NODE 7, NO_SITE 22,
+UNCITED 34, REGRESSED 1 (R-COV-13), STALE 2 (R-CL-05, R-CL-23); DUE 24 plants of 14 rulings. The nightly
+receipts in `data/health/harness_ledger.jsonl`: 15 rows for `HC.arch.ruled_behaviour`, 11-21 to 12-03.
+`detector_changes.CHANGES` entry CL-920; `data/health/findings.jsonl` and `work_orders.jsonl`.
+
+The options, each taken ALONE (the provisional is split into its three clauses so each can break alone):
+
+| Option | What it is |
+|---|---|
+| O0 | no lens: `ARCH.gaps`'s citation reading stays the only reading of enforcement (the state before CL-920) |
+| O1a | engineering DECLARES plants, each quoting the ruling's own words (the provisional's first clause) |
+| O1b | a kill is graded ASSERTED or CRASHED and never read as "enforced" (second clause) |
+| O1c | the question stays in SHADOW until the detector gate adopts it (third clause) |
+| O2 | each declared plant counts only once Hussain signs it |
+| O3 | gut-only: no declared plants at all |
+| O4 | any kill reads ENFORCED (ASSERTED and CRASHED collapsed) |
+| O5 | no shadow: the receipt raises AMBER now |
+
+**O0 breaks.** Of 110 binding rulings, 76 are cited by whole id (110 less 34 UNCITED); of those, 41 carry an
+ASSERTED proof today. Citation calls 35 rulings enforced that no recorded plant shows any citing test
+noticing (7 NO_NODE, 22 NO_SITE, 1 UNREACHED, 2 READ_NO_BEHAVIOUR, 3 alarmed). Break stands: a citation is
+not evidence of enforcement (the pilot's finding, re-measured).
+
+**O1a breaks (declared plants).** (i) *Self-grading.* A session that declares a plant could also write the
+test that kills it. Measured: of the 25 entries in `declared_plants.DECLARED` (19 rulings), the newest
+ASSERTED row's killing test file was first committed BEFORE the plant (1f8a5816 and 245af6d6, both
+2026-11-20) for 23; for 2 the killing file landed the same day as the plant: R-ECON-1
+(`tests/test_cl934_econ_four_times_cost.py`, 1f8a5816, the plant's own commit) and one of R-CL-22's two
+(`tests/test_cl937_gate_round_trip_prior.py`, 363ca9e4). So 2 of 25 are open to the circularity; 23 are
+killed by tests 23 to 98 days older than the plant. (ii) *The quote proves the words, not the break.*
+`ruled_behaviour.refused` checks only that the quote is a substring of the register text; whether the edit
+contradicts THOSE words is a reader's judgement, and nothing records that anyone read it. (iii) *Weight
+carried.* 17 of the 41 ASSERTED rulings are ASSERTED only through a declared edit (R-CER-1, R-CL-12, R-CL-15,
+R-CL-17, R-CL-19, R-CL-22, R-CL-30, R-ECON-2, R-EST-1, R-EST-14, R-EST-2, R-EST-5, R-GIT-4, R-KILL-1, R-OM-4,
+R-TB-3, R-VOC-4): the clause carries 41% of the lens's positive evidence, so (i) and (ii) are not marginal.
+
+**O1b breaks (graded, never enforced).** (i) Today it shows CRASHED 0, so the grading looks idle; but
+R-COV-13 is now crash-only (its one ASSERTED gut plant, `apex_harness_m11.py::_applicability_kind`, read
+ASSERTED on 11-20, 11-21 and 11-28 and SURVIVED on 12-03 at 781c8397; its other two plants CRASHED
+throughout). The grading is what keeps that from reading as still enforced. (ii) A reader is still owed:
+the R-COV-13 regression followed a RULED test rewrite (934635d0, CL-794, R-CL794-1 ratified in addendum 1542
+item 3, which replaced the asserting test's J1-1 / A5-3 / B3-1 / G2-4 fixture with C4-1 / C4-2). The lens
+cannot tell a ruled move of the enforcement point from a lost one. No break of the clause itself was found.
+
+**O1c breaks (shadow until the gate adopts).** (i) *No exit.* The entry's fifth check is typed by hand:
+`prospective_by_hand=(False, "every plant was written with the lens: no unseen instance yet — shadow until
+one is caught")`. Nothing raises it when the lens catches one. On 12-03 the lens read REGRESSED on a change
+it was not written with (above): a candidate unseen instance, and the flag is still False. This is CL-989's
+shape (an experiment with no exit step; `research/R-CL989-experiment-exit.md`). (ii) *Shadow misread
+downstream.* The nightly writes a shadowed question as SKIPPED; the findings lens read three SKIPPED days
+(11-21, 11-27, 11-30) as *"a lens that cannot measure is not a pass"* and opened
+WO-2026-11-30-f45fa692 (OPEN, DIAGNOSED, awaiting ROOT_CAUSE_ESTABLISHED via owner_page_D), so the shadow
+produced a work order that names the wrong cause. (iii) *Nobody reads the would-be alarm.* Would-be AMBER on
+4 of 12 run days with a receipt (11-21, 11-27, 11-30: "renewal stopped"; 12-03: 10 proofs no longer standing
+at the nightly, 3 at my read), and no addendum, door row or message reads any of them.
+
+**O2 breaks (Hussain signs each plant).** (i) It re-opens a settled word: addendum 590's *"dont wait for my
+rulings on any health checker upgrade"*, though that word's scope (*"that we will do in this session"*) is
+narrower than the use made of it, and the provisional is exactly a request that he confirm the use. (ii)
+Load: 25 plants on one day (2026-11-20); every declared plant whose site moves is re-run (19 of today's 24
+due plants are due on `site`), so a sign-off pinned to the bytes would be re-asked weekly. (iii) What he
+would sign is (ii) of O1a, a code reading; nothing in the record shows the sitting reads code diffs.
+
+**O3 breaks (gut-only).** The 17 rulings ASSERTED only through a declared edit fall to SURVIVED or CRASHED;
+R-EST-2 is the worked case (a ruled signature, which gutting a body cannot break). ASSERTED would read 24
+instead of 41. Break stands.
+
+**O4 breaks (any kill = enforced).** Over the record, 200 gut rows CRASHED against 146 ASSERTED; at the build,
+6 rulings were crash-only. Today R-COV-13 would read enforced through two CRASHED plants after its asserting
+test stopped asserting on it: the regression the lens exists to show becomes invisible. Break stands.
+
+**O5 breaks (no shadow).** Would-be AMBER on 4 of 12 receipt days. Three were "renewal stopped" (the nightly
+renewal did not run; a true state, but an operational one: `start_due_rerun` held off), one a stale wave after
+a ruled rewrite. Raised, each needs a reader the same day, and the lens has no record of a reader. The
+alarm-cost check in `detector_changes` (*"one receipt a night"*) was argued, not counted; this is the first
+count: 4 in 12.
+
+**What step 1 leaves standing.** O0, O3 and O4 break on the store outright. O2 breaks on authority and load.
+The provisional's three clauses split: O1b holds (no break found; R-COV-13 shows why it is needed); O1a holds
+with two measured weaknesses (2 of 25 circular; the quote-to-break reading is unrecorded); O1c breaks on its
+exit (a hand-typed flag that nothing raises, while the lens has now read a candidate unseen instance) and
+on its downstream reading (a shadow read as an unmeasured lens). Step 2 researches each break; step 3
+refines.
