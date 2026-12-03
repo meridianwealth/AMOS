@@ -117950,7 +117950,7 @@ RULINGS: R-CL958-1 and R-CL958-2 RULED in addendum 1542 (items 16, 17), now in f
 
 LEFTOVERS:
 - the stamps reach the nightly only when a release carrying f68850b1 is adopted (CL-244), so until then the receipt reads steps UNMEASURED — `LIMIT — the release route, adopt is Hussain's`
-- ~~a per-step budget for the nightly — `RULING CL-1029`~~ (struck 2026-12-03: see the dated note below)
+~~- a per-step budget for the nightly — `RULING CL-1029`~~ (struck 2026-12-03: see the dated note below)
 
 - a per-step budget for the nightly, PROVISIONAL R-CL1029-1, sent to amos-assistant with its break-test — `LIMIT — R-CL1029-1 is provisional, CL-1029 is FIXED and no open row asks it`
 - which step grew on 2026-12-01 — `LIMIT — not recoverable, that night's store mtimes were overwritten, the stamps answer it from the first stamped night`
