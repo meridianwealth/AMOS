@@ -118280,3 +118280,44 @@ RULINGS: none yet; none needed. An engineering reader fix, logged into F38 on am
 LEFTOVERS: none
 
 FILES. `adaptive_apex/governance/citation_check.py` (`RETIRED`, `RESOLVING`, `_deleted_at`, `path_states`), `tools/verify_citations.py` (`_show_states`), `tests/test_cl1053_retired_citation.py` (new), `research/R-CL1052-retired-test-named.md` (CL-1053 section), all 7e6f0282; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (3d1750be, the door's lines); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: row CL-1053 (1662439c).
+
+## Addendum 1576 — F272-FOUR-STEP-ENFORCEMENT-GAP / CL-1051 FIXED at 6d660fb0 and 4c0dcb56: a reading Hussain RATIFIED after it was self-resolved no longer owes a four-step note at the close; check A reads "his" from the ruling record, not from the self-resolving clause (session A15, worktree wt-A15, 2026-12-03)
+
+Session A15, worktree wt-A15. Cluster F272-FOUR-STEP-ENFORCEMENT-GAP, row CL-1051. The row was found by A3 and logged by amos-assistant into F272 (vault a4655308, door 911530f1). It was handed to A15 to build first after the clear. This is an engineering row, and no ruling is owed. It is a defect in this cluster's own CL-1043 check (addendum 1565).
+
+**The gap (R3).** `provisional_build.self_resolved_ids` tested for Hussain's ruling only in the clause that self-resolves (`if RL._LEDGER_PROVISIONAL_CUE.search(clause) and not HIS_RULING.search(clause)`). A ruling he gave LATER, in a dated note or another addendum, was never seen. The plant is addendum 1180: its RULINGS say *"one self-resolved and PROVISIONAL, R-CL483-1"*, and the dated note under it records R-CL483-1 RATIFIED on his *"yes"*. Check A (`handoff_check.provisional_readiness`) still asked it for a four-step note, and F96's close came back NOT_CLOSED on it. Measured at 832dbb53 (`research/cl1051/measure.py`): 34 addenda from 1100 read 42 of his ruled ids as self-resolved, which reproduces A3's 34.
+
+**What was built:**
+- 6d660fb0, `adaptive_apex/governance/provisional_build.py`:
+  - `self_resolved_ids(..., his=)` never returns an id in `his`.
+  - `his_ruled_ids(ledger_text)` gives every R- id that `adopt_authority.ruled_index`, the one owner, records as his.
+  - An empty `his` keeps the old reading.
+- 4c0dcb56, `adaptive_apex/governance/handoff_check.py` `provisional_readiness`: passes `his=PB.his_ruled_ids(ledger_at_head(repo))`. An unreadable ledger gives no ids, so every declared id is still owed its note (fails closed).
+
+**What it does that the check does not require.** The hand-off's PROVISIONALS ids are filtered the same way as the addendum's. It reads any later ruling by the record's owner, not only 1180's shape (a dated note under the same addendum). It adds no second ruling reader.
+
+**The index was checked before it was trusted.** Two indexed quotes looked like non-rulings, and both are real rulings:
+- R-CL652-2's quote is *"didnt get it"*. The dated note under 1182 records his answer *"a"* and RATIFIED.
+- R-CL914-1's quote is 1554's *"approving three of the fve"*. 1555 restates *"R-CL914-1 (S7) stands as built"*.
+
+The limit stays with the fix: an id `ruled_index` over-reads as his would be dropped (fails open by exactly that over-read).
+
+**Proof.**
+- `tests/test_cl1051_ratified_not_self_resolved.py` (11edff9d): 8 collected, 8 passed.
+  - The plants are `test_plant_1180_ratified_id_is_not_self_resolved` and `test_plant_close_owes_no_note_for_a_ruling_he_ratified`. The close plant FAILS with the HEAD caller line and passes with the fix.
+  - The twin is `test_twin_close_still_owes_a_note_for_a_truly_self_resolved_id` (R-CL99991-1). It passes on both.
+  - The plant ledger is pinned at 832dbb53.
+- Focused, before landing: `tests/test_cl1051_ratified_not_self_resolved.py`, `tests/test_cl1043_four_step_enforcement.py`, `tests/test_f247_claim_route.py` and `tests/test_cl1052_retired_test_named.py`, 49 collected, 49 passed.
+- Focused (`tools/suite_time.py focused --run` on the three changed paths, 44 test files): 754 collected, 754 passed. The closure set from base 51457564 widened to the whole suite on peers' `adaptive_apex/__init__.py`. It ran to exit 0, but its main count did not print, so it is not cited as a count. Live lane: 186 collected, 186 passed (sealed, snapshot ad993cb03eb7).
+- Research: `research/R-CL1051-ratified-not-self-resolved.md`. Its simulation leg is the planted run; no figure moves.
+
+**Consequence for 1565's list of queued closes that may come back RED.** 1515's R-CL825-2 is his (ruled at 1548), so it no longer reds. The others (R-CL920-1 at 1488, mine; R-CL987-1; R-CL286-2 and R-CL797-1; R-CL588-1) are not in his index and are unchanged.
+
+RULINGS: none yet; none needed. This is an engineering row, and nothing was resolved on Hussain's behalf.
+
+LEFTOVERS:
+- the build closes the row — `FIXED CL-1051`
+- an id ruled_index over-reads as his is dropped, so the fix inherits that owner's over-reads — `LIMIT — inherits ruled_index over-reads`
+- a ruling of his that chose a different option than the one built still reads his, and no note is asked — `LIMIT — option mismatch not compared here`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Build 6d660fb0: `adaptive_apex/governance/provisional_build.py`. Build 4c0dcb56: `adaptive_apex/governance/handoff_check.py`. Plants and note 11edff9d: `tests/test_cl1051_ratified_not_self_resolved.py`, `research/R-CL1051-ratified-not-self-resolved.md`, `research/cl1051/measure.py`.
