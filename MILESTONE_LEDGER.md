@@ -118885,3 +118885,76 @@ FILES.
 - `research/R-CL22-1-fold-refit-screen-four-steps.md` and its `.verify.json`, `scripts/mc_cl22_fold_screen.py`, `artifacts/mc_cl22_fold_screen.json`, `artifacts/mc_cl22_fold_screen_seed20261204.json`, `artifacts/mc_cl22_fold_screen_plant_peek_fold.json` (b4b49b0e, bcc410e4, 44b86bc4, a9eb9043, 5fb5e240, 84d23835, e764f3c6).
 
 LEFTOVERS: RULING CL-22
+
+## Addendum 1598 — F115 / CL-401 BUILT and WIRED on R-CL401-1 as RULED: a bucket-verdict basket's paper route, (b-M21) with (7) the largest tradeable same-requirement group and (3'') strict, daily bars only (session A1, worktree wt-A1; 2026-12-03)
+
+**The ruling built.** R-CL401-1, RULED by Hussain, *"yes to both"*, addendum 1588. Claimed at b3917f88 on the ruling of record. Note `research/R-F115-basket-paper-route.md`, section "Build — R-CL401-1 as RULED". Nothing in any check was changed to fit the build (R3).
+
+**The gap (R3).** A BUCKET_WIDE basket was judged as the mean of its members' log returns, a geometric index no account holds. It was recorded in the bucket record and never reached the pass ledger, so it had no paper route. Nothing read whether its members could trade together on one platform, and nothing said what happens to a member that leaves.
+
+**Built at 8301cb28.**
+- `adaptive_apex/research/basket_hold.py` (new) carries the ruled conventions in one module:
+  - `nominate` applies (3'') and then (7). First, a crypto member outside section 8 group A is excluded. Then the largest TRADEABLE group sharing one requirement key is kept. The key is bar, venue, session, exchange, quote currency and order rule. Kraken's online USD pairs are read by `altname` from the feed's cache, and an unreadable cache makes no crypto member tradeable. A tie goes to the class's primary session. Below 3 members there is no basket. Every excluded member is recorded with its key.
+  - `rebalanced` is the one core. It holds 1/N of simple returns, rebalanced at the close of every 21st bar (phase 0). Turnover is charged at |drift| x each member's side fee. A leaver exits at that bar's close, its value goes pro rata to the rest, and it never re-enters. The basket retires below 3.
+  - `judge_returns` (the judge) and `paper_path` (the paper twin) both run that core.
+- `adaptive_apex/research/premium_stage.py`:
+  - a new `requirements` argument reduces a bucket BEFORE the verdict; `basket_requirements_refused` is recorded below 3, with no look and no trial;
+  - BUCKET_WIDE is judged on `judge_returns`; the old `Rn.mean(0)` is struck in place;
+  - a basket's final pass enters the pass ledger with `instruments` and `judged_object` `basket_m21`;
+  - the docstring's old LIMIT is struck, with the ruling beside it.
+- `scripts/t1_paper_run.py`:
+  - `is_basket_hold` marks a basket hold;
+  - `basket_score_record` scores `paper_path` at each leg's registry rate on the date; an unpriced date is charged the class figure and counted, never zero;
+  - a basket member whose screening no longer allows testing leaves instead of holding the whole basket, while 3 remain.
+- `adaptive_apex/testing/multi_slots.py` `paper_exclusivity_check` and the `scripts/loop_tester.py` intake apply (6): T-R21 on admitted holds. A refused candidate waits and is re-asked every sweep.
+
+**Wired at 4d1862cc.** `scripts/loop_background.py` `main` passes `requirements=basket_hold.Requirements.from_cache(REPO / kraken_listing_feed.CACHE_PATH)`. The claim was taken once A8 narrowed its F08 claim to `run_cell_pipeline`, as relayed by amos-assistant. It landed after a sync over A8's 7b1b7ae4, which is in the same file and touches `run_cell_pipeline` only. The live cache on 2026-12-03 reads 628 online USD pairs: XDC (reduce_only) is out and BTC is in.
+
+**What it does that the check does not require.** On the record:
+- every excluded member, with its key;
+- every leaver, and the retirement;
+- the turnover paid;
+- the count of unpriced fee dates;
+- the store each part of the key was read from.
+
+**Proof.**
+- Plants, `tests/test_cl401_basket_hold.py`:
+  - On b3917f88 the file does not import.
+  - With `basket_hold.py` alone added to a HEAD export, the 9 wiring plants fail: P1 judge object, P2 verdict group, P2 below-three refusal, P3 pass ledger, P5 exclusivity and its twin, the intake call, P6 basket score and its twin.
+  - With the build: 21 collected, 21 passed, counting the wiring guard `test_the_loop_passes_the_live_requirements_to_the_stage`.
+- Pinned tests changed deliberately, by function identity (S2), because each pinned the struck behaviour:
+  - `tests/test_cl765_basket_member_cost.py::test_an_early_member_pays_its_entry_fee_on_the_common_window`;
+  - `tests/test_cl484_premium_data_block.py::test_a_basket_row_carries_every_members_block`;
+  - `tests/test_f15_premium_bucket_route.py::test_sweep_end_reads_a_bucket_per_asset_class_and_never_feeds_a_basket_to_the_tester`.
+  - Those three files: 47 collected before and after, 47 passed.
+- Focused set at the build (base b3917f88, test-select-4 with scanners): 1690 collected, 1690 passed. Live lane: 7 collected, 7 passed.
+- Focused set at the wiring (base d904169a): 2697 collected, 2695 passed, 1 skipped, 1 failed.
+  - The failure is `tests/test_f91_session_accountability.py::test_q9_another_closes_head_copy_is_never_overwritten_or_removed`, a tmp_path git test that imports nothing changed here.
+  - It passes alone, and its file passes 124 of 124 under `-n 8`.
+  - The failure text was not kept, so it is recorded as an unexplained red under load, not as a regression of this build.
+  - Live lane: 43 collected, 43 passed.
+- After the sync onto e0d69b6c: the CL-401 test, the F15 stage test and A8's `tests/test_cl22_cl76_calibrated_sweep_screen.py` give 58 collected, 58 passed.
+- `scripts/fix_blast.py --base b3917f88` (pid 64260) was still running at the time of writing, at 3.5 h with no output, as are peers' blasts started 13:26Z. It is cited as running, not as passed.
+
+**Simulation (step 13).** No new number enters a decision path. The cadence is the pre-registered gate's fallback (b-M21) as ruled: `scripts/mc_cl401_basket_cadence.py`, results 9f82a9f6. 21 bars and phase 0 are ruled. 3 is the stage's existing `MIN_BUCKET_MEMBERS`.
+
+**Measured on the live stores, read-only (derived from data).** `data/tester/registry.jsonl` on 2026-12-03 (evidence@ba426deb581f:data/tester/registry.jsonl):
+- 49 rows, 0 of them multi-leg;
+- 35 single-name holds admitted, among them BTC-USD.CC, AAPL.US, MSFT.US, COST.US and LIN.US.
+
+Under (6) as ruled, a crypto basket holding BTC and the US basket would both wait at paper intake while those holds stand. This was reported to Hussain through amos-assistant as an observation, not an ask.
+
+**Found on the way, logged through the door.** CL-1058 (F16, K14, owner A2): a multi-leg strategy's T1 score reads no legs. `forward_exposure._belongs` matches `sid|...`, but `asset_access.leg_key` writes `sid::inst`. It is latent, with 0 multi-leg rows live. The basket score reads per leg key and does not stand on it. Vault 81ade8c8, door lines 58d0bd18.
+
+**Learn (step 23).** No correction of my own in this build.
+
+RULINGS: CL-401 RULED by Hussain, *"yes to both"*, addendum 1588 (R-CL401-1: (b-M21) with (7) and (3'') strict, daily bars only), built as ruled. None outstanding.
+
+LEFTOVERS:
+- an intraday basket is not covered by R-CL401-1 and the stage observes daily bars only — `CL-1057 under F176 (Hussain, addendum 1588)`
+- the equity requirement key assumes one share because no lot rule is stored in the estate — `LIMIT — named in the note, Build section`
+- a paper leg blocked for one run and back-filled later is no leaver in the recomputed path — `LIMIT — named in basket_hold's docstring`
+- a multi-leg strategy's R-CL-26 aggregate score reads no legs — `CL-1058 under F16`
+- fix_blast on base b3917f88 was still running at landing — `LIMIT — pid 64260 cited, not passed`
+
+FILES. Build 8301cb28: `adaptive_apex/research/basket_hold.py` (new), `adaptive_apex/research/premium_stage.py`, `adaptive_apex/testing/multi_slots.py`, `scripts/loop_tester.py`, `scripts/t1_paper_run.py`, `tests/test_cl401_basket_hold.py` (new), `tests/test_cl765_basket_member_cost.py`, `tests/test_cl484_premium_data_block.py`, `tests/test_f15_premium_bucket_route.py`, `research/R-F115-basket-paper-route.md`. Wiring 4d1862cc: `scripts/loop_background.py` (`main`), `tests/test_cl401_basket_hold.py`. CL-1058 door lines 58d0bd18: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`. `MILESTONE_LEDGER.md` (this addendum).
