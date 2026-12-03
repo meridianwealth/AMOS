@@ -297,3 +297,12 @@ def test_p6_twin_a_single_or_timing_row_is_not_a_basket():
     import scripts.t1_paper_run as t1
     assert not t1.is_basket_hold({"family": "buy_and_hold", "instrument": "BTC-USD.CC"})
     assert not t1.is_basket_hold({"family": "trend", "instruments": ["A.US", "B.US", "C.US"]})
+
+
+def test_the_loop_passes_the_live_requirements_to_the_stage():
+    """BUILT-NOT-WIRED guard: the standing loop constructs the stage with the
+    requirements read from Kraken's cached pairs, so (7) and (3'') run live."""
+    src = (REPO / "scripts" / "loop_background.py").read_text(encoding="utf-8")
+    i = src.index("_PREMIUM = PremiumStage(")
+    j = src.index("except Exception as exc:", i)
+    assert "requirements=_basket_hold.Requirements.from_cache(" in src[i:j]

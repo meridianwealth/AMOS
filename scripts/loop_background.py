@@ -3604,6 +3604,8 @@ def main() -> None:
     try:
         from adaptive_apex.research.premium_stage import PremiumStage
         from adaptive_apex.research import cell_cost as _cc_needs
+        from adaptive_apex.research import basket_hold as _basket_hold
+        from adaptive_apex.prospecting.kraken_listing_feed import CACHE_PATH as _kraken_cache
         try:
             _cutv = json.loads((REPO / "data" / "prospecting" / "bucket_cut_v1.json"
                                 ).read_text(encoding="utf-8")).get("version", "")
@@ -3620,7 +3622,13 @@ def main() -> None:
                                 needs_path=STATE / _cc_needs.REGISTRATION_NEEDS_BASENAME,
                                 # F09 / CL-502: a hold judgement is journaled
                                 # and its row carries `record`, as a timing one
-                                record_fn=_record)
+                                record_fn=_record,
+                                # F115 / CL-401 (R-CL401-1 (7), (3''), addendum
+                                # 1588): a bucket is reduced to its largest
+                                # tradeable same-requirement group before the
+                                # verdict, Kraken's pairs read from the feed's cache
+                                requirements=_basket_hold.Requirements.from_cache(
+                                    REPO / _kraken_cache))
     except Exception as exc:
         _PREMIUM = None
         log(f"premium stage UNAVAILABLE ({type(exc).__name__}: {exc}); this "
