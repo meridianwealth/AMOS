@@ -4,7 +4,7 @@ Session A11, worktree wt-A11, 2026-12-03. F193-GATE-MEASUREMENT-UNCALLED, rows C
 
 **Four-step: step 3 of 4**
 
-**Simulation leg:** scripts/mc_rf193_readings.py
+**Simulation leg:** scripts/mc_rf193_readings_v2.py (section 5; scripts/mc_rf193_readings.py, section 4, is superseded and read by no verdict)
 
 **Why this note exists.** Ledger addendum 1342 (build 006f0e88, 2026-11-19) built two readings
 provisionally and listed them as self-resolved:
@@ -353,3 +353,42 @@ must turn its invariant RED.
 - W1 compares two errors on the same worlds, and the drift step of at least 0.15 is chosen a priori. It
   is the smallest step step 1 measured on the live store: KC4 FP from 2/48 to 13/48, about 0.23, rounded
   down to keep the test conservative.
+
+## 5. Step 4a, amended pre-registration (the committed gate's T3 count is wrong; before the scored record)
+
+*Dated amendment, 2026-12-03, session A11. Section 4 stands as committed (973dc2ee). This section amends ONE
+clause of it and names a NEW gate file, so the gate first committed under section 4 (bef6f39b) is never
+edited in place, as section 4 itself requires.*
+
+**What was found, and how.**
+- Smoke runs of 40 worlds were made: on HEAD after bef6f39b, then after the build in the working tree.
+- After the build, T3 read RED while T1, T2, W1, W2 and W3 held.
+- Traced to the gate, not the build. In a world with 4 or more continuation families, one seed already
+  holds 24 owed TREND cells and at least 20 NULL cells. So the ratified window stops at ONE seed, as R-F193-2
+  says it must. The gate's T3 expected the counts of TWO seeds, `2 * 6 * len(cont)`.
+- Measured on seed-7 world 9 (4 continuation families of 5 known): the shipped window was one seed. Its
+  24 owed and 30 truth-negative cells are exactly one seed's worth, the unknown family was named, and the
+  gate's expectation was 48 and 60.
+
+**Disclosure.** That smoke run was scored, so this amendment is made after seeing outcomes. It changes only
+T3's expected count: from the counts of two seeds to the counts of the seeds the shipped window actually
+read. No threshold, invariant, plant, world generator or deciding input changes. A reader may hold the
+amendment to that.
+
+**The amended clause.**
+- **T3, UNKNOWN NAMED:** in every world with an unknown family, the window's final truth-positives equal
+  `6 * |continuation set| * |window seeds|`, and its truth-negatives equal `6 * |known families| * |window
+  seeds|`, so no unknown cell is counted. The family is also named in every H45 receipt's basis.
+
+**The gate.** `scripts/mc_rf193_readings_v2.py`, committed alone after this section. It is
+`scripts/mc_rf193_readings.py` with T3's two expected counts multiplied by the window's seed count in place of
+2, and its docstring and R24 renamed. Everything else in section 4 governs it unchanged: the arms, the
+other invariants, the plants, the seeds, the deciding inputs (mislabel_worlds, drift_worlds,
+multi_seed_worlds) and the predictions. The superseded gate stays on record and is read by no verdict.
+
+**Predictions for the v2 gate.**
+- **On the pre-build code (bef6f39b, run from an exported copy):** RED. T2, T3 and W3 are RED, and T1 is
+  RED too, which section 4 did NOT predict. With neutral family names the pre-build reader owes nothing on
+  TREND, so FN is never quoted. That is the same fault as T2, seen from T1, and is recorded as a
+  prediction miss of section 4.
+- **After the build:** GREEN on seed 7 and on the fresh seed, with each plant RED on its own invariant.
