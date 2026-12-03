@@ -118999,7 +118999,7 @@ RULINGS: R-CL989-1 and R-CL989-2 RULED by Hussain in addendum 1542, applied here
 
 LEFTOVERS:
 - the ruled repairs are built and trial 2 is declared — `FIXED CL-989`
-- trial 2's window length is self-resolved — `PROVISIONAL — trial 2 window 7 days`
+- trial 2's window length is self-resolved — ~~`PROVISIONAL — trial 2 window 7 days`~~ (struck 2026-12-03 by A15: not a tag the close reads) `LIMIT — trial 2 window 7 days is PROVISIONAL`
 - the figure check spends again once a release carries e7ccbaca, at the ruled caps — `LIMIT — spend resumes at adoption`
 - the lead rule reads the checker's own source field only — `LIMIT — lead rule reads the source field`
 - whether the coordinator corrects a shown line is not measured — `LIMIT — correction unmeasured until trial 2 exit`
