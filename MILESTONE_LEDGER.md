@@ -118560,7 +118560,7 @@ Session A6, worktree wt-A6, 2026-12-03. F211-REGIME-STALL-UNGRADED was handed in
 RULINGS: none yet. R-CL780-1 (d) D1 PROVISIONAL, self-resolved under ledger 0766b79b and sent to amos-assistant with its break-test. (b) and (c) are engineering.
 
 LEFTOVERS:
-- R-CL780-1 (d) D1 awaits Hussain's confirm or reversal — `RULING — R-CL780-1 (d)`
+- R-CL780-1 (d) D1 awaits Hussain's confirm or reversal — ~~`RULING — R-CL780-1 (d)`~~ (tag corrected 2026-12-03 to addendum 700's form, which names the row) — `RULING CL-780`
 - K2 ALIVE calendar-blindness stays a candidate until a live receipt shows it, with Christmas 2026-12-28 the next instance — `LIMIT — a prediction is not a measurement`
 - fix_blast's verdict is cited under this addendum when the run finishes — `LIMIT — a 3-hour run, detached`
 
