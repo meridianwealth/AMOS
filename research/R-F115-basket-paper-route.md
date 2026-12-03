@@ -624,3 +624,65 @@ planned 300 so a short run is refused).
 
 **What would change the recommendation:** R1 failing in a class sends that class to (c); R2 failing sends both
 to (b-M21); a VOID run is reported as VOID and the ask goes to Hussain as NOT READY.
+
+## Step 4 — results against the pre-registration at 861198cb (session A1, 2026-12-03)
+
+Gate `scripts/mc_cl401_basket_cadence.py`, committed alone at 5b85396c and not edited since; run once on the
+pre-registered seeds 401, 20261203 and 2249300171 (`int("861198cb", 16)`). Record:
+`artifacts/mc_cl401_basket_cadence/run1.json`. Feasibility read before scoring: FEASIBLE, 300 worlds in each of
+the four deciding inputs (minimum 200). Before the scored run, one crash-only smoke at 4 worlds x 60 bars on seed
+1, its outcomes not read.
+
+**Plants: all held on every seed, so the run is not VOID.** P1 (plant cell, TR21 - BH): +0.038 to +0.041 in both
+classes. P2 (no-reversion twin): -0.021 to +0.003, below +0.02. P3 (TR21 equals the mean of M21's phases): within
+0.01 in every cell. P4 (crypto, no reversion, D1 - BH): -0.086 to -0.095.
+
+**Mean net Sharpe, three seeds (the range across seeds):**
+
+| cell | BH | TR21 | M21, phase 0 | TR21 - BH | M21 phase spread | largest weight x 1/N, BH / TR21 |
+|---|---|---|---|---|---|---|
+| crypto calibrated | 0.688-0.726 | 0.688-0.730 | 0.688-0.730 | +0.000 to +0.005 | 0.013 | 4.3-4.4 / 1.18 |
+| crypto no reversion | 0.684-0.712 | 0.663-0.700 | 0.663-0.700 | **-0.012 to -0.021** | 0.014 | 5.0-5.1 / 1.19 |
+| equity calibrated | 0.618-0.693 | 0.633-0.709 | 0.633-0.709 | +0.015 to +0.017 | 0.008 | 2.4-2.5 / 1.10 |
+| equity no reversion | 0.677-0.702 | 0.677-0.703 | 0.677-0.704 | -0.000 to +0.003 | 0.008-0.009 | 2.7-2.8 / 1.10 |
+
+**The rules, as pre-registered.**
+- **R1 (TR21 against BH):** equity admissible on every seed. Crypto admissible on 401 (-0.012) and 20261203
+  (-0.018), and **NOT admissible on the fresh seed (-0.021 against the -0.02 bound)**.
+- **R2 (tranching against M21): FAILS on every seed.** The simulated timing-luck spread is 0.013 crypto and 0.008
+  equity, below 0.02, so tranching does not earn its 21 books in this world.
+- **R3 (seeds): the verdicts differ** (fresh seed: crypto BH, equity M21; fixed seeds: both M21). The result is
+  **"seed-dependent", and the pre-registered fallback is (b-M21).**
+
+**So the recommendation of step 3, (b-TR21), is DROPPED by its own condition. The recommendation is now (b-M21):**
+A10's (b) with one rebalance day every 21 bars and clause (3') as sharpened in step 3. The Sharia part (3'') waits
+for Hussain unchanged.
+
+**What the run says beyond the rules (reported, not deciding).**
+- **Crypto with no reversion is a near tie that leans to BH**, by about one materiality unit. That is the case
+  Liu-Tsyvinski-Wu make likely. M21 holds the basket at 1.2x 1/N there, where BH drifts to 5x. M21 costs at most
+  about 0.02 Sharpe to stay the object the verdict judged.
+- **The simulated timing luck (0.013) is a third of the timing luck measured on our crypto stores (0.042, step
+  1).** The world is Gaussian, with no volatility clustering or jumps, so it understates the luck. **R2 failing
+  is a reading of this world, not of our stores.** If Hussain weighs the measured 0.042, TR21 is the alternative,
+  at the price of 21 books.
+- On equity, rebalancing pays a little under the calibrated reversion (+0.015 to +0.017, below materiality).
+
+**Break-test of the recommendation (b-M21).**
+- **Reused holdout:** none. Step 1 and the calibration read the development window only; the simulation is planted.
+- **Hindsight labels:** membership is today's gate (stated in step 1); the convention takes the gate of the
+  nomination day.
+- **Small N per cell:** 300 worlds a cell, three seeds; one real window per class for the calibration (stated).
+- **Uncounted trials:** four policies and three cells were pre-registered, and the decision was taken by the
+  rules written before the run. The recommendation stated in step 3 lost under those rules and is reported as
+  dropped.
+- **Cost differences:** the flat side cost; a build charges the registry's per-member schedule.
+- **A settled ruling it re-opens:** none. R-CL-27's membership clause is kept; its mechanism clause is put to
+  Hussain as before.
+- **An existing module it duplicates:** none if it is built on `averaged_position.rebalance` and the per-leg
+  stepping in `scripts/t1_paper_run.py`, as A10's break-test said.
+
+**Ask R-CL401-1 as it now stands:** (a) no paper route; **(b-M21) recommended**; (b-TR21) the alternative if the
+measured timing luck is weighed over this world's; (c) BH. And **(3''), a kept kind:** the section-8 handling of
+a basket member, with the strict default (a member section 8 does not cover is excluded at nomination, a leaver
+exits at the next bar's close).

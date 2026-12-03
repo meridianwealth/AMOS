@@ -1,0 +1,496 @@
+{
+ "R3_same_on_every_seed": false,
+ "feasibility": {
+  "deciding": {
+   "crypto_calibrated": 300,
+   "crypto_no_reversion": 300,
+   "equity_calibrated": 300,
+   "equity_no_reversion": 300
+  },
+  "infeasible": [],
+  "inputs": {
+   "crypto_calibrated": {
+    "count": 300,
+    "count_from": "decision_times",
+    "minimum": 200
+   },
+   "crypto_no_reversion": {
+    "count": 300,
+    "count_from": "decision_times",
+    "minimum": 200
+   },
+   "equity_calibrated": {
+    "count": 300,
+    "count_from": "decision_times",
+    "minimum": 200
+   },
+   "equity_no_reversion": {
+    "count": 300,
+    "count_from": "decision_times",
+    "minimum": 200
+   }
+  },
+  "minimum": {
+   "crypto_calibrated": 200,
+   "crypto_no_reversion": 200,
+   "equity_calibrated": 200,
+   "equity_no_reversion": 200
+  },
+  "read_before_scoring": true,
+  "verdict": "FEASIBLE"
+ },
+ "final": "seed-dependent: (b-M21)",
+ "gate": "mc_cl401_basket_cadence",
+ "prereg": "861198cb",
+ "runs": [
+  {
+   "R1": {
+    "crypto": true,
+    "equity": true
+   },
+   "R2": false,
+   "cells": {
+    "crypto_calibrated": {
+     "D1_minus_BH": -0.04546378335959469,
+     "M21_phase_spread": 0.01306538643671288,
+     "TR21_minus_BH": 0.0025827115516931704,
+     "TR21_minus_BH_share_positive": 0.5366666666666666,
+     "TR21_minus_M21_phase_mean": 1.172381794789762e-05,
+     "max_weight_x_1_over_N": {
+      "BH": 4.298853844712597,
+      "TR21": 1.1814875721625562
+     },
+     "share": 0.22053006501901223,
+     "sharpe": {
+      "BH": 0.6887915961167989,
+      "D1": 0.6433278127572042,
+      "M21_phase0": 0.6913507488085002,
+      "M21_phase_mean": 0.691362583850544,
+      "TR21": 0.6913743076684921
+     },
+     "worlds": 300
+    },
+    "crypto_no_reversion": {
+     "D1_minus_BH": -0.08622822197663343,
+     "M21_phase_spread": 0.013955434624120657,
+     "TR21_minus_BH": -0.012451726686220571,
+     "TR21_minus_BH_share_positive": 0.44,
+     "TR21_minus_M21_phase_mean": 1.3657049788683437e-05,
+     "max_weight_x_1_over_N": {
+      "BH": 5.047376284871466,
+      "TR21": 1.1923068250066429
+     },
+     "share": 0.0,
+     "sharpe": {
+      "BH": 0.712259219931423,
+      "D1": 0.6260309979547896,
+      "M21_phase0": 0.7000021971968309,
+      "M21_phase_mean": 0.6997938361954137,
+      "TR21": 0.6998074932452024
+     },
+     "worlds": 300
+    },
+    "crypto_plant": {
+     "D1_minus_BH": 0.034867801688389995,
+     "M21_phase_spread": 0.011887143891685178,
+     "TR21_minus_BH": 0.03788754466995531,
+     "TR21_minus_BH_share_positive": 0.9633333333333334,
+     "TR21_minus_M21_phase_mean": 6.324010356041847e-06,
+     "max_weight_x_1_over_N": {
+      "BH": 3.053912445528172,
+      "TR21": 1.1583908661893554
+     },
+     "share": 0.6,
+     "sharpe": {
+      "BH": 0.561911523728753,
+      "D1": 0.5967793254171431,
+      "M21_phase0": 0.599426287740174,
+      "M21_phase_mean": 0.5997927443883524,
+      "TR21": 0.5997990683987083
+     },
+     "worlds": 300
+    },
+    "equity_calibrated": {
+     "D1_minus_BH": 0.03261477674358714,
+     "M21_phase_spread": 0.008226566238299255,
+     "TR21_minus_BH": 0.016396366283025213,
+     "TR21_minus_BH_share_positive": 0.78,
+     "TR21_minus_M21_phase_mean": 7.642726646182653e-06,
+     "max_weight_x_1_over_N": {
+      "BH": 2.42483635888773,
+      "TR21": 1.098781410507813
+     },
+     "share": 0.24310431770242552,
+     "sharpe": {
+      "BH": 0.6928258318088202,
+      "D1": 0.7254406085524073,
+      "M21_phase0": 0.7089867025107612,
+      "M21_phase_mean": 0.7092145553651993,
+      "TR21": 0.7092221980918455
+     },
+     "worlds": 300
+    },
+    "equity_no_reversion": {
+     "D1_minus_BH": -0.007684316991549057,
+     "M21_phase_spread": 0.008399414034835944,
+     "TR21_minus_BH": -1.2764754722651335e-05,
+     "TR21_minus_BH_share_positive": 0.5166666666666667,
+     "TR21_minus_M21_phase_mean": 7.715138640392454e-06,
+     "max_weight_x_1_over_N": {
+      "BH": 2.758941343210122,
+      "TR21": 1.1041423420096326
+     },
+     "share": 0.0,
+     "sharpe": {
+      "BH": 0.6773198100033928,
+      "D1": 0.6696354930118438,
+      "M21_phase0": 0.6770184497236346,
+      "M21_phase_mean": 0.6772993301100297,
+      "TR21": 0.67730704524867
+     },
+     "worlds": 300
+    },
+    "equity_plant": {
+     "D1_minus_BH": 0.0908820167910522,
+     "M21_phase_spread": 0.0072656277017928515,
+     "TR21_minus_BH": 0.040445306574596517,
+     "TR21_minus_BH_share_positive": 1.0,
+     "TR21_minus_M21_phase_mean": 5.98770926300844e-06,
+     "max_weight_x_1_over_N": {
+      "BH": 1.9524667997819285,
+      "TR21": 1.0869615030469875
+     },
+     "share": 0.6,
+     "sharpe": {
+      "BH": 0.5642242055776387,
+      "D1": 0.6551062223686909,
+      "M21_phase0": 0.6043239900105539,
+      "M21_phase_mean": 0.6046635244429722,
+      "TR21": 0.6046695121522352
+     },
+     "worlds": 300
+    }
+   },
+   "plants": {
+    "P1_crypto": true,
+    "P1_equity": true,
+    "P2_crypto": true,
+    "P2_equity": true,
+    "P3_crypto_calibrated": true,
+    "P3_crypto_no_reversion": true,
+    "P3_crypto_plant": true,
+    "P3_equity_calibrated": true,
+    "P3_equity_no_reversion": true,
+    "P3_equity_plant": true,
+    "P4_crypto": true
+   },
+   "seed": 401,
+   "verdict": {
+    "crypto": "M21",
+    "equity": "M21"
+   },
+   "void": false
+  },
+  {
+   "R1": {
+    "crypto": true,
+    "equity": true
+   },
+   "R2": false,
+   "cells": {
+    "crypto_calibrated": {
+     "D1_minus_BH": -0.043328584813492686,
+     "M21_phase_spread": 0.013067661539163684,
+     "TR21_minus_BH": 0.0048060870573485605,
+     "TR21_minus_BH_share_positive": 0.6166666666666667,
+     "TR21_minus_M21_phase_mean": 1.296182900167732e-05,
+     "max_weight_x_1_over_N": {
+      "BH": 4.250998763864735,
+      "TR21": 1.1815806642764524
+     },
+     "share": 0.22053006501901223,
+     "sharpe": {
+      "BH": 0.7255708229546085,
+      "D1": 0.6822422381411158,
+      "M21_phase0": 0.7303038465720201,
+      "M21_phase_mean": 0.7303639481829555,
+      "TR21": 0.730376910011957
+     },
+     "worlds": 300
+    },
+    "crypto_no_reversion": {
+     "D1_minus_BH": -0.09224628941825767,
+     "M21_phase_spread": 0.014288904588592706,
+     "TR21_minus_BH": -0.01782633972049716,
+     "TR21_minus_BH_share_positive": 0.43666666666666665,
+     "TR21_minus_M21_phase_mean": 1.4480891588764363e-05,
+     "max_weight_x_1_over_N": {
+      "BH": 5.061293190454101,
+      "TR21": 1.1922006947062251
+     },
+     "share": 0.0,
+     "sharpe": {
+      "BH": 0.7090736964320721,
+      "D1": 0.6168274070138143,
+      "M21_phase0": 0.6914582822691917,
+      "M21_phase_mean": 0.691232875819986,
+      "TR21": 0.6912473567115749
+     },
+     "worlds": 300
+    },
+    "crypto_plant": {
+     "D1_minus_BH": 0.03641227305515109,
+     "M21_phase_spread": 0.011954798631146775,
+     "TR21_minus_BH": 0.039284216990499526,
+     "TR21_minus_BH_share_positive": 0.97,
+     "TR21_minus_M21_phase_mean": 7.393865060557438e-06,
+     "max_weight_x_1_over_N": {
+      "BH": 2.915834654460192,
+      "TR21": 1.1576841976315815
+     },
+     "share": 0.6,
+     "sharpe": {
+      "BH": 0.5750489674968933,
+      "D1": 0.6114612405520444,
+      "M21_phase0": 0.6141431171406162,
+      "M21_phase_mean": 0.6143257906223322,
+      "TR21": 0.6143331844873928
+     },
+     "worlds": 300
+    },
+    "equity_calibrated": {
+     "D1_minus_BH": 0.03077423849077898,
+     "M21_phase_spread": 0.008190662456941228,
+     "TR21_minus_BH": 0.015018185484023358,
+     "TR21_minus_BH_share_positive": 0.75,
+     "TR21_minus_M21_phase_mean": 6.756347773231942e-06,
+     "max_weight_x_1_over_N": {
+      "BH": 2.4608303543474195,
+      "TR21": 1.097846417847614
+     },
+     "share": 0.24310431770242552,
+     "sharpe": {
+      "BH": 0.6181906261679849,
+      "D1": 0.6489648646587639,
+      "M21_phase0": 0.6329169838222622,
+      "M21_phase_mean": 0.633202055304235,
+      "TR21": 0.6332088116520083
+     },
+     "worlds": 300
+    },
+    "equity_no_reversion": {
+     "D1_minus_BH": -0.005205537331569906,
+     "M21_phase_spread": 0.00871156819426609,
+     "TR21_minus_BH": 0.002765893008205734,
+     "TR21_minus_BH_share_positive": 0.58,
+     "TR21_minus_M21_phase_mean": 8.044163110633572e-06,
+     "max_weight_x_1_over_N": {
+      "BH": 2.7045412951786973,
+      "TR21": 1.1060474472451856
+     },
+     "share": 0.0,
+     "sharpe": {
+      "BH": 0.695469286232319,
+      "D1": 0.690263748900749,
+      "M21_phase0": 0.6982435258802056,
+      "M21_phase_mean": 0.6982271350774141,
+      "TR21": 0.6982351792405246
+     },
+     "worlds": 300
+    },
+    "equity_plant": {
+     "D1_minus_BH": 0.09198105757919313,
+     "M21_phase_spread": 0.007444685466346034,
+     "TR21_minus_BH": 0.04141530922100092,
+     "TR21_minus_BH_share_positive": 0.9966666666666667,
+     "TR21_minus_M21_phase_mean": 6.044658888909705e-06,
+     "max_weight_x_1_over_N": {
+      "BH": 1.954905734726678,
+      "TR21": 1.0873650169305862
+     },
+     "share": 0.6,
+     "sharpe": {
+      "BH": 0.5627151384475526,
+      "D1": 0.6546961960267458,
+      "M21_phase0": 0.6037622147725414,
+      "M21_phase_mean": 0.6041244030096646,
+      "TR21": 0.6041304476685535
+     },
+     "worlds": 300
+    }
+   },
+   "plants": {
+    "P1_crypto": true,
+    "P1_equity": true,
+    "P2_crypto": true,
+    "P2_equity": true,
+    "P3_crypto_calibrated": true,
+    "P3_crypto_no_reversion": true,
+    "P3_crypto_plant": true,
+    "P3_equity_calibrated": true,
+    "P3_equity_no_reversion": true,
+    "P3_equity_plant": true,
+    "P4_crypto": true
+   },
+   "seed": 20261203,
+   "verdict": {
+    "crypto": "M21",
+    "equity": "M21"
+   },
+   "void": false
+  },
+  {
+   "R1": {
+    "crypto": false,
+    "equity": true
+   },
+   "R2": false,
+   "cells": {
+    "crypto_calibrated": {
+     "D1_minus_BH": -0.047913214226302535,
+     "M21_phase_spread": 0.012869211448449895,
+     "TR21_minus_BH": 0.00013000161193014605,
+     "TR21_minus_BH_share_positive": 0.54,
+     "TR21_minus_M21_phase_mean": 1.105515464647999e-05,
+     "max_weight_x_1_over_N": {
+      "BH": 4.4114518940123775,
+      "TR21": 1.1816163217996993
+     },
+     "share": 0.22053006501901223,
+     "sharpe": {
+      "BH": 0.6880419722631614,
+      "D1": 0.640128758036859,
+      "M21_phase0": 0.6881298593203652,
+      "M21_phase_mean": 0.6881609187204452,
+      "TR21": 0.6881719738750914
+     },
+     "worlds": 300
+    },
+    "crypto_no_reversion": {
+     "D1_minus_BH": -0.09510600850595428,
+     "M21_phase_spread": 0.014369751074216657,
+     "TR21_minus_BH": -0.020624617874848265,
+     "TR21_minus_BH_share_positive": 0.39,
+     "TR21_minus_M21_phase_mean": 1.3262521589117408e-05,
+     "max_weight_x_1_over_N": {
+      "BH": 5.0301733652547105,
+      "TR21": 1.191250706467045
+     },
+     "share": 0.0,
+     "sharpe": {
+      "BH": 0.6838920926955433,
+      "D1": 0.5887860841895889,
+      "M21_phase0": 0.6633088685294193,
+      "M21_phase_mean": 0.6632542122991059,
+      "TR21": 0.663267474820695
+     },
+     "worlds": 300
+    },
+    "crypto_plant": {
+     "D1_minus_BH": 0.03674170579994594,
+     "M21_phase_spread": 0.0117602651727642,
+     "TR21_minus_BH": 0.039915652296949024,
+     "TR21_minus_BH_share_positive": 0.9666666666666667,
+     "TR21_minus_M21_phase_mean": 5.188949544897402e-06,
+     "max_weight_x_1_over_N": {
+      "BH": 2.930383730386192,
+      "TR21": 1.1584424915784284
+     },
+     "share": 0.6,
+     "sharpe": {
+      "BH": 0.5215068215664125,
+      "D1": 0.5582485273663585,
+      "M21_phase0": 0.5615972212483366,
+      "M21_phase_mean": 0.5614172849138167,
+      "TR21": 0.5614224738633616
+     },
+     "worlds": 300
+    },
+    "equity_calibrated": {
+     "D1_minus_BH": 0.03297585266336918,
+     "M21_phase_spread": 0.007980856261671457,
+     "TR21_minus_BH": 0.016968011244620645,
+     "TR21_minus_BH_share_positive": 0.8166666666666667,
+     "TR21_minus_M21_phase_mean": 7.345564329569885e-06,
+     "max_weight_x_1_over_N": {
+      "BH": 2.415172429202643,
+      "TR21": 1.0979882430964871
+     },
+     "share": 0.24310431770242552,
+     "sharpe": {
+      "BH": 0.6817165994780786,
+      "D1": 0.7146924521414478,
+      "M21_phase0": 0.6986585899357721,
+      "M21_phase_mean": 0.6986772651583697,
+      "TR21": 0.6986846107226993
+     },
+     "worlds": 300
+    },
+    "equity_no_reversion": {
+     "D1_minus_BH": -0.006501678112574244,
+     "M21_phase_spread": 0.00869600775880851,
+     "TR21_minus_BH": 0.001082422135802859,
+     "TR21_minus_BH_share_positive": 0.5666666666666667,
+     "TR21_minus_M21_phase_mean": 8.12877484422859e-06,
+     "max_weight_x_1_over_N": {
+      "BH": 2.6885215501753446,
+      "TR21": 1.1042583126985048
+     },
+     "share": 0.0,
+     "sharpe": {
+      "BH": 0.7023846604978669,
+      "D1": 0.6958829823852926,
+      "M21_phase0": 0.7035400928662636,
+      "M21_phase_mean": 0.7034589538588254,
+      "TR21": 0.7034670826336696
+     },
+     "worlds": 300
+    },
+    "equity_plant": {
+     "D1_minus_BH": 0.09125297408570127,
+     "M21_phase_spread": 0.00714574977117715,
+     "TR21_minus_BH": 0.04091662592776901,
+     "TR21_minus_BH_share_positive": 1.0,
+     "TR21_minus_M21_phase_mean": 7.099550507060337e-06,
+     "max_weight_x_1_over_N": {
+      "BH": 1.9385959610916592,
+      "TR21": 1.0874548995653468
+     },
+     "share": 0.6,
+     "sharpe": {
+      "BH": 0.6700145226863105,
+      "D1": 0.7612674967720117,
+      "M21_phase0": 0.7106095560631733,
+      "M21_phase_mean": 0.7109240490635723,
+      "TR21": 0.7109311486140794
+     },
+     "worlds": 300
+    }
+   },
+   "plants": {
+    "P1_crypto": true,
+    "P1_equity": true,
+    "P2_crypto": true,
+    "P2_equity": true,
+    "P3_crypto_calibrated": true,
+    "P3_crypto_no_reversion": true,
+    "P3_crypto_plant": true,
+    "P3_equity_calibrated": true,
+    "P3_equity_no_reversion": true,
+    "P3_equity_plant": true,
+    "P4_crypto": true
+   },
+   "seed": 2249300171,
+   "verdict": {
+    "crypto": "BH",
+    "equity": "M21"
+   },
+   "void": false
+  }
+ ],
+ "seeds": [
+  401,
+  20261203,
+  2249300171
+ ]
+}
