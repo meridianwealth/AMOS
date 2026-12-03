@@ -169,6 +169,15 @@ def section(text: str, heading: str) -> str:
     return "\n".join(lines[start + 1:end])
 
 
+def prereg_text(text: str, heading: str) -> str:
+    """The pre-registration as G1 reads it: its HEADING's words and the text under it (F249 /
+    CL-1042). `section` returns the lines under a heading only, so a gate named in the heading
+    (R-CL810's bd5adaff: '## 5. Step 4 — pre-registration of the R-F28-1 gate
+    (`scripts/mc_rf28_1_short_entry.py`)') read as 'names no gate script', with no cure once the
+    results had landed. The results are read the same way (`r_text` in `judge`)."""
+    return "\n".join((heading, section(text, heading)))
+
+
 def near_misses(text: str) -> List[Tuple[str, str]]:
     """(step, heading) for every heading that NAMES a step but is not read as one: the words a
     builder meant as a step heading, which the reader would skip (F249 / CL-938)."""
@@ -436,7 +445,9 @@ def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommi
         v.facts.update(facts)
 
     p_text = section(head_text, p_head)
-    named_p = {"scripts/" + g for g in _GATE.findall(p_text)}
+    # G1 reads the pre-registration WITH its heading (F249 / CL-1042), as the results are read;
+    # the feasibility read below keeps the body, unchanged by this fix
+    named_p = {"scripts/" + g for g in _GATE.findall(prereg_text(head_text, p_head))}
     named_r = {"scripts/" + g for g in _GATE.findall(r_text)}
     # the gate under test is the one the pre-registration AND the results name; a gate the
     # pre-registration cites only as context (F168 names CL-683's) is not this run's
