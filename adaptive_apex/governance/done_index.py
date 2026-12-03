@@ -201,7 +201,13 @@ def declared_state(status: str) -> str:
     return m.group(0).upper() if m else ""
 
 #: `**BUILT 2026-09-25**`, `✅ **BUILT 2026-09-24**`.
-BUILT_DATE = re.compile(r"\bBUILT\s+(\d{4}-\d{2}-\d{2})\b")
+#: *Dated note, 2026-12-03 (F22 / CL-1050, session A5):* ~~a date read only
+#: directly after BUILT~~ - struck: `BUILT PROVISIONAL 2026-12-03` read as an
+#: undated claim, and the shared false-done test went red for every peer three
+#: times in two days (CL-729, L10, CL-813). ONE upper-case status word (an
+#: optional comma after it) may stand between BUILT and its date; a lower-case
+#: prose word ("BUILT by A5 on ...") still dates nothing.
+BUILT_DATE = re.compile(r"\bBUILT\s+(?:[A-Z][A-Z-]+,?\s+)?(\d{4}-\d{2}-\d{2})\b")
 
 #: `(addendum 413)`, `addendum 414`, `addenda 405-412`.
 ADDENDUM_REF = re.compile(r"addend(?:um|a)\s+(\d{2,4})", re.I)
@@ -250,6 +256,37 @@ NOT_CLAIMED = "NOT-CLAIMED"
 #: by name, as a row this tool cannot grade.
 ROW_UNREADABLE = "ROW-UNREADABLE"
 
+#: **A SIXTH STATE: GIT DID NOT ANSWER (F22 / CL-1040, 2026-12-03).** Every
+#: git read here returned "" when git timed out (30 s) or failed, and an empty
+#: answer read as git's answer: "no commit ever held this file", "no commit
+#: touched it since", "no line of that commit survives". Under load a tracked,
+#: clean file graded CLAIMED-UNCOMMITTED (`scripts/mc_cost_block_symbol_ns.py`,
+#: measured by A7 on 2026-12-02), and the empty answer was CACHED for every
+#: later row of the index. CL-101's own rule is that a refusal rests on what
+#: git SAID. So a row whose grading met a git call that did not answer, and
+#: would otherwise be REFUSED (CLAIMED-NOT-VERIFIED or CLAIMED-UNCOMMITTED),
+#: reads GIT-UNANSWERED: not a false done and not a pass, listed by
+#: `unanswered()`, excluded from `claimed()` as ROW-UNREADABLE is. A
+#: BUILT-AND-VERIFIED verdict rests on an answer git gave and stands. A failed
+#: answer is never cached. LIMIT: a non-zero exit is read as silence only where
+#: the question cannot legitimately fail (the graded revision's tree and
+#: history); elsewhere (blame of a deleted path, rev-parse of a vault commit)
+#: only a timeout or a failure to run counts.
+GIT_UNANSWERED = "GIT-UNANSWERED"
+
+#: How many git calls have not answered since import. A row compares it before
+#: and after its own grading; it is never reset, so only its movement is read.
+_UNANSWERED = [0]
+
+#: The return code of the newest `_git_rc` call (None: no answer). The readers
+#: below call `_git`, the one seam CL-698's cost plants count calls through, and
+#: read the code here, so counting a call and reading its answer stay one call.
+_LAST_RC: list = [0]
+
+
+def _not_answered() -> None:
+    _UNANSWERED[0] += 1
+
 
 @dataclass(frozen=True)
 class DoneVerdict:
@@ -291,8 +328,11 @@ def _git_rc(*args: str) -> tuple:
         r = subprocess.run(["git", *args], cwd=REPO_ROOT, text=True,
                            encoding="utf-8", errors="replace",
                            capture_output=True, timeout=30)
+        _LAST_RC[0] = r.returncode
         return r.returncode, r.stdout.strip()
-    except Exception:                                          # pragma: no cover
+    except Exception:                                          # timeout, or git could not run
+        _not_answered()                                        # F22 / CL-1040: said, never read as an answer
+        _LAST_RC[0] = None
         return None, ""
 
 
@@ -411,6 +451,8 @@ def _blamed_commits(rel: str, rev: str) -> frozenset:
             return cached
         rc, out = _git_rc(*BLAME_ARGS, full or rev, "--", rel)
         found, current = set(), None
+        if rc is None:                       # F22 / CL-1040: no answer, so nothing to keep
+            return frozenset()
         for line in out.splitlines():
             if line.startswith("\t"):
                 if current and not _TRIVIAL.match(line[1:]):
@@ -432,8 +474,11 @@ _FULL_CACHE: dict = {}
 
 def _survives(commit: str, rel: str, rev: str) -> bool:
     if commit not in _FULL_CACHE:
-        _FULL_CACHE[commit] = _git("rev-parse", "--verify", "--quiet",
-                                   f"{commit}^{{commit}}")
+        full = _git("rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}")
+        rc = _LAST_RC[0]
+        if rc is None:                       # F22 / CL-1040: never cache silence
+            return False
+        _FULL_CACHE[commit] = full
     full = _FULL_CACHE[commit]
     return bool(full) and full in _blamed_commits(rel, rev)
 
@@ -459,12 +504,15 @@ def resolve_ref(ref: str, repo=None) -> tuple:
     if key in _REF_CACHE:
         return _REF_CACHE[key]
 
+    before = _UNANSWERED[0]
+
     def g(*args):
         try:
             return subprocess.run(["git", "-C", root, *args], text=True, encoding="utf-8",
                                   errors="replace", capture_output=True, timeout=30,
                                   env=git_env.scrubbed()).stdout.strip()
-        except Exception:                                      # pragma: no cover
+        except Exception:                                      # F22 / CL-1040
+            _not_answered()
             return ""
     full = g("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")
     if full:
@@ -479,7 +527,8 @@ def resolve_ref(ref: str, repo=None) -> tuple:
             out = (REF_RESOLVED, cands[0], cands)
         else:
             out = (REF_ABSENT, None, ())
-    _REF_CACHE[key] = out
+    if _UNANSWERED[0] == before:             # F22 / CL-1040: an unanswered reading is not kept
+        _REF_CACHE[key] = out
     return out
 
 
@@ -586,8 +635,13 @@ _SUBJECT_CACHE: dict = {}
 def _held_at(rev: str) -> frozenset:
     if rev not in _TREE_CACHE:
         out = _git("ls-tree", "-r", "--name-only", rev)
-        _TREE_CACHE[rev] = frozenset(ln.strip() for ln in out.splitlines()
-                                     if ln.strip())
+        rc = _LAST_RC[0]
+        held = frozenset(ln.strip() for ln in out.splitlines() if ln.strip())
+        if rc != 0:                          # F22 / CL-1040: the graded tree cannot fail to list
+            if rc is not None:
+                _not_answered()
+            return held
+        _TREE_CACHE[rev] = held
     return _TREE_CACHE[rev]
 
 
@@ -599,7 +653,13 @@ def _never_held(rel: str, rev: str) -> bool:
         return False
     log = _path_log(rev)
     if log is None:                                    # pragma: no cover
-        return not _git("log", "-1", "--format=%h", rev, "--", rel)
+        out = _git("log", "-1", "--format=%h", rev, "--", rel)
+        rc = _LAST_RC[0]
+        if rc != 0:                          # F22 / CL-1040: no answer is not "never held"
+            if rc is not None:
+                _not_answered()
+            return False
+        return not out
     return rel not in log
 
 
@@ -634,7 +694,10 @@ def _path_log(rev: str) -> Optional[dict]:
     if rev not in _PATH_LOG_CACHE:
         out = _git("log", rev, "--no-renames", "--diff-merges=combined",
                    "--name-only", "--format=\x01%h %cs %ct")
-        if not out:
+        rc = _LAST_RC[0]
+        if rc is not None and rc != 0:       # F22 / CL-1040: the graded history cannot fail
+            _not_answered()
+        if rc != 0 or not out:
             return None
         log: dict = {}
         for block in out.split("\x01"):
@@ -685,7 +748,11 @@ def _subject(commit: str) -> str:
     not hold it. The subject is where the estate's convention names the act.
     """
     if commit not in _SUBJECT_CACHE:
-        _SUBJECT_CACHE[commit] = _git("log", "-1", "--format=%s", commit)
+        subject = _git("log", "-1", "--format=%s", commit)
+        rc = _LAST_RC[0]
+        if rc is None:                       # F22 / CL-1040: never cache silence
+            return subject
+        _SUBJECT_CACHE[commit] = subject
     return _SUBJECT_CACHE[commit]
 
 
@@ -777,7 +844,8 @@ def _dirty() -> set:
         out = subprocess.run(["git", "status", "--porcelain"], cwd=REPO_ROOT,
                              text=True, encoding="utf-8", errors="replace",
                              capture_output=True, timeout=30).stdout
-    except Exception:                                          # pragma: no cover
+    except Exception:                                          # F22 / CL-1040
+        _not_answered()
         out = ""
     paths = set()
     for line in out.splitlines():
@@ -825,12 +893,21 @@ def verify_item(issuance, ledger: str, rev: str = "HEAD") -> DoneVerdict:
     status = issuance.cell("Status") or issuance.cell("State")
     row = " ".join(issuance.cells) if issuance.cells else issuance.text
     declared = declared_state(status)
+    asked = _UNANSWERED[0]                   # F22 / CL-1040: git calls not answered before this row
 
     # CL-360: a citation two commits share is NAMED, never read as silence.
     ambiguous = [c for c in dict.fromkeys(COMMIT_REF.findall(row))
                  if resolve_ref(c)[0] == REF_AMBIGUOUS]
 
     def verdict(state, claimed_on, addenda, files, commit, why, basis=""):
+        if state in (CLAIMED_NOT_VERIFIED, CLAIMED_UNCOMMITTED) and _UNANSWERED[0] != asked:
+            # F22 / CL-1040: a refusal must rest on what git said, not on its silence.
+            return DoneVerdict(
+                issuance.qualified, GIT_UNANSWERED, claimed_on, addenda, files, None,
+                f"a git call this row's grading made did not answer (it timed out or failed), "
+                f"so the {state} it would have read rests on git's silence, not on its answer "
+                f"(CL-1040). Re-grade when git answers",
+                issuance.register, issuance.line, declared=declared)
         if ambiguous and basis != BASIS_NAMED:
             why += (f". The row cites {', '.join(ambiguous)}, which is AMBIGUOUS: "
                     f"more than one commit in this repository begins with it, "
@@ -972,8 +1049,15 @@ def claimed(verdicts) -> tuple:
     # ROW_UNREADABLE is excluded for the same reason NOT_CLAIMED is, and NOT by
     # being folded into it: this tool does not know whether such a row claims
     # anything. `unreadable()` below is how it stays visible instead of silent.
+    # F22 / CL-1040: GIT_UNANSWERED likewise - nothing git said grades the row.
     return tuple(v for v in verdicts
-                 if v.state not in (NOT_CLAIMED, ROW_UNREADABLE))
+                 if v.state not in (NOT_CLAIMED, ROW_UNREADABLE, GIT_UNANSWERED))
+
+
+def unanswered(verdicts) -> tuple:
+    """F22 / CL-1040: the rows graded while git did not answer, by name - a
+    condition, not a silence and not a false done. Re-grade them."""
+    return tuple(v for v in verdicts if v.state == GIT_UNANSWERED)
 
 
 def unreadable(verdicts) -> tuple:

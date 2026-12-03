@@ -37,8 +37,9 @@ if str(REPO_ROOT) not in sys.path:                             # pragma: no cove
 
 from adaptive_apex.governance.done_index import (               # noqa: E402
     BASIS_LINKED, BASIS_NAMED, BASIS_TOUCH, BUILT_AND_VERIFIED,
-    CLAIMED_NOT_VERIFIED, CLAIMED_UNCOMMITTED, NOT_CLAIMED, ROW_UNREADABLE,
-    build_done_index, claimed, false_dones, part_built, touch_only,
+    CLAIMED_NOT_VERIFIED, CLAIMED_UNCOMMITTED, GIT_UNANSWERED, NOT_CLAIMED,
+    ROW_UNREADABLE, build_done_index, claimed, false_dones, part_built,
+    touch_only, unanswered,
 )
 
 
@@ -88,8 +89,10 @@ def main(argv=None) -> int:
     # ROW_UNREADABLE last and never omitted: a row the index cannot grade is
     # printed as such (L08 / CL-107), because leaving it out of the listing is
     # the silence the refusal exists to replace.
+    # F22 / CL-1040: GIT_UNANSWERED likewise, never omitted.
     for state in (BUILT_AND_VERIFIED, CLAIMED_UNCOMMITTED,
-                  CLAIMED_NOT_VERIFIED, NOT_CLAIMED, ROW_UNREADABLE):
+                  CLAIMED_NOT_VERIFIED, NOT_CLAIMED, ROW_UNREADABLE,
+                  GIT_UNANSWERED):
         print(f"  {state:22s} {tally.get(state, 0)}")
     # F56 / CL-160: how each verification was earned. TOUCH is the weakest —
     # a commit touched a named file and nothing ties it to the claim.
@@ -104,6 +107,13 @@ def main(argv=None) -> int:
     for v in sorted(claimed(verdicts), key=lambda v: v.item):
         print(f"  {v.state:22s} {v.item:12s} {v.register}:{v.line}")
         print(f"      {v.why}")
+    # F22 / CL-1040: rows graded while git did not answer, named, never folded in.
+    silent = unanswered(verdicts)
+    if silent:
+        print("\nGIT DID NOT ANSWER (re-grade when it does):")
+        for v in sorted(silent, key=lambda v: v.item):
+            print(f"  {v.state:22s} {v.item:12s} {v.register}:{v.line}")
+            print(f"      {v.why}")
     # F21 / CL-111: rows that declare themselves NOT built and say a part is.
     # Graded NOT-CLAIMED, and listed here so the grader's correction does not
     # turn four false DONEs into four silences.
