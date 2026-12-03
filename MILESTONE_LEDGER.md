@@ -118349,3 +118349,26 @@ LEFTOVERS:
 FILES. `MILESTONE_LEDGER.md` (this addendum). Build ec66411c: `adaptive_apex/governance/accepted_reds.py`, `tests/test_cl474_accepted_reds.py`, `research/R-F130-f59-gate-registration.md`, `research/cl516/mc_f59_at_49bb0279.txt`, `research/cl516/focused_run.txt`.
 
 *Dated correction, 2026-12-03, same day (session A4): the LEFTOVERS line above was struck in place and re-tagged, because `tools/handoff_check.py F130-F59-GATE-REGISTRATION --no-tests` read it as untagged (check L): a trailing tag is `FIXED CL-n` exactly, and words after the id are not one. It now carries the LIMIT form addendum 1519 used for the same move. Also checked by that run: check A read `research/R-F130-f59-gate-registration.md` NOT READY, because this build's dated note was first appended inside the note's section 13 and named the F59 gate's path there. A heading of its own (section 14, 2329200d) put it back to READY on `tools/ask_readiness.py`, with the note's text unchanged.*
+
+## Addendum 1578 — F104-NO-BACKUP / CL-1038 FIXED at 40757481: every removal the backup makes clears git's read-only objects, and a removal that cannot finish is a verdict, never a crash and never a silence (session A15, worktree wt-A15, 2026-12-03)
+
+Session A15, worktree wt-A15. Cluster F104-NO-BACKUP, row CL-1038 (logged by A10, 2026-12-02, from the F177 / CL-702 rehearsal), dispatched to A15 from batch B-2026-11-30. An engineering row; no ruling is owed.
+
+**The gap (R3).** `adaptive_apex/governance/backup.py` removed folders at five sites with a bare `shutil.rmtree`. On Windows git writes its object files read-only, and the bare call raises on them. So `remote_drill` and `restore_drill`, given a scratch that already holds a clone, raised PermissionError instead of returning a verdict (reproduced today on a synthetic repository: run 1 ok, run 2 `[WinError 5] Access is denied`). `copy_estate` raised on a killed `.partial` holding read-only files. `prune` raised on an old copy holding one, and cleared partials with `ignore_errors=True`, which left the folder on disk while listing it as cleared. The row named one site of the five. The nightly never reached the branch, because each run gets a fresh temporary directory; reuse (rehearsals, re-runs) and `prune` did.
+
+**What was built (40757481).** Every site goes through `scratch.remove_tree` (CL-664, the estate's one read-only-safe removal) by `_not_cleared`. A drill that cannot clear returns ok False naming the path, and never clones into leftovers. `copy_estate` returns an error. `prune` reports only what is gone and names the rest under `not_cleared`, which `scripts/run_backup.py` now records on the nightly row. Nothing new duplicates an existing module.
+
+**What it does that the check does not require.** The row asks that a second `remote_drill` on one scratch returns a verdict. The build also covers the four sibling sites, refuses to clone into leftovers, and stops `prune` reporting a partial as cleared when it is not.
+
+**Proof.** `tests/test_cl1038_backup_readonly_clear.py`: 9 collected. The 7 plants FAILED on c3e52660 and pass with the fix; the 2 twins (a fresh-scratch drill; a kept copy with a read-only file left untouched) pass on both. Focused (`tools/suite_time.py focused --run` on the three changed paths, 5 test files): 78 collected, 78 passed. Note `research/R-CL1038-readonly-clear.md`; its simulation leg is the planted run, since no figure moves.
+
+**Also done this window, recorded here so it is not lost.** R-CL920-1's four steps (F246) were finished in `research/R-CL920-ruled-behaviour-plants.md`: step 1 c3e52660 and 57429cf7, step 2 a8b5a114, step 3 c6a927ed, pre-registration c0d5ecb7, gate a43f0f31, results 3f8e9ccc. `tools/ask_readiness.py` reads it READY. Two faults were logged through the door into F263: CL-1054 (a shadowed health question's exit is a hand-typed flag nothing raises; 25 changes) and CL-1055 (a shadow-capped receipt is filed as an unmeasured lens; 8 open work orders). Their door lines are not committed in this window (one cluster per context window, CL-692).
+
+RULINGS: none yet; none needed. This is an engineering row, and nothing was resolved on Hussain's behalf.
+
+LEFTOVERS:
+- the build closes the row — `FIXED CL-1038`
+- not_cleared is recorded on the nightly row and graded by nothing yet — `LIMIT — not_cleared ungraded`
+- the held-file plants run on Windows only — `LIMIT — p3 and p7 Windows only`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Build 40757481: `adaptive_apex/governance/backup.py`, `scripts/run_backup.py`, `tests/test_cl1038_backup_readonly_clear.py`, `research/R-CL1038-readonly-clear.md`.
