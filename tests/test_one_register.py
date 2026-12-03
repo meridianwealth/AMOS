@@ -1548,8 +1548,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "3b1774f84b9e2377219b6a811ac23bcf19b7158c"~~   # its pin, struck 2026-12-03 by the F32 / CL-973 fold below
 #: ~~UNFOLDED_CL_BASELINE = 125~~   # struck 2026-12-03 by the F22 / CL-1040, CL-1050 fold below; was: 2026-12-03 by the F32 / CL-973 fold (A3, ledger addendum 1573; left since the pin 3b1774f: CL-973; arrived: CL-1053) MEASURED with tools/ratchet_pin.py at vault c0e49d0
 #: ~~UNFOLDED_CL_VAULT = "c0e49d0f5909cbeb6c2a58fe20fe04bd5cc0a570"~~   # its pin, struck 2026-12-03 by the F22 / CL-1040, CL-1050 fold below
-UNFOLDED_CL_BASELINE = 123   # 2026-12-03 by the F22 / CL-1040, CL-1050 fold (A5, ledger addendum 1574; left since the pin c0e49d0: CL-1040, CL-1050; arrived: none) MEASURED with tools/ratchet_pin.py at vault 5da8686
-UNFOLDED_CL_VAULT = "5da8686f344efc7b06f1bd1d0d35856f5b3ed4eb"
+#: ~~UNFOLDED_CL_BASELINE = 123~~   # struck 2026-12-03 by the F38 / CL-1053 fold below; was: 2026-12-03 by the F22 / CL-1040, CL-1050 fold (A5, ledger addendum 1574; left since the pin c0e49d0: CL-1040, CL-1050; arrived: none) MEASURED with tools/ratchet_pin.py at vault 5da8686
+#: ~~UNFOLDED_CL_VAULT = "5da8686f344efc7b06f1bd1d0d35856f5b3ed4eb"~~   # its pin, struck 2026-12-03 by the F38 / CL-1053 fold below
+UNFOLDED_CL_BASELINE = 122   # 2026-12-03 by the F38 / CL-1053 fold (A2, ledger addendum 1575; left since the pin 5da8686: CL-1053; arrived: none) MEASURED with tools/ratchet_pin.py at vault baf0980
+UNFOLDED_CL_VAULT = "baf09801a604f1876ce19838826c3e333c0b6b2a"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2992,6 +2994,7 @@ FOLDED_CL_IDS = frozenset({
     "973",   # FOLDED_DONE - CROSS-2 back-label from its floor 2012-03-19; R-CL973-1 (a) PROVISIONAL (F32, f782c9ab, addendum 1573)
     "1040",  # FOLDED_DONE - git silence reads GIT-UNANSWERED, never a refusal, never cached (F22, f793e504, addendum 1574)
     "1050",  # FOLDED_DONE - BUILT_DATE reads one status word before the date (F22, f793e504, addendum 1574)
+    "1053",  # FOLDED_DONE - the citation gate reads a deleted file as RETIRED, carried in history (F38, 7e6f0282, addendum 1575)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

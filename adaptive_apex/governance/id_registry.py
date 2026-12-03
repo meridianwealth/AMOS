@@ -3433,6 +3433,9 @@ CL_DISPOSITION: dict = {
     # makes a would-be refusal read GIT-UNANSWERED, never cached; CL-1050 BUILT_DATE reads one status word. Build f793e504
     "1040": FOLDED_DONE,
     "1050": FOLDED_DONE,
+    # F38 (session A2, 2026-12-03, ledger addendum 1575; vault 1662439c, 771dc4fa): CL-1053 the citation gate reads a file
+    # deleted on purpose as RETIRED, carried in every clone's history; a bare or never-known name stays refused. Build 7e6f0282
+    "1053": FOLDED_DONE,
 }
 
 
