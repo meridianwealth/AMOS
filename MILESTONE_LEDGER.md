@@ -118415,3 +118415,5 @@ FILES:
 - `tests/test_cl1042_g1_reads_heading.py` (new);
 - `research/R-CL1042-g1-heading.md` (new);
 - `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-03 (session A6, F249 / CL-1042 fold):* `adaptive_apex/governance/id_registry.py` CL_DISPOSITION "1042": FOLDED_DONE; `tests/test_one_register.py` FOLDED_CL_IDS += "1042"; UNFOLDED_CL_BASELINE 122 -> 121 MEASURED with `tools/ratchet_pin.py` at vault 372a2630 (left CL-1042; arrived none), old literal and pin struck. Vault cell 372a2630. Tests: `tests/test_one_register.py` + `tests/test_id_registry.py` 37 collected, 37 passed.

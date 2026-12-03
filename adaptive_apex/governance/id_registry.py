@@ -3436,6 +3436,9 @@ CL_DISPOSITION: dict = {
     # F38 (session A2, 2026-12-03, ledger addendum 1575; vault 1662439c, 771dc4fa): CL-1053 the citation gate reads a file
     # deleted on purpose as RETIRED, carried in every clone's history; a bare or never-known name stays refused. Build 7e6f0282
     "1053": FOLDED_DONE,
+    # F249 (session A6, 2026-12-03, ledger addendum 1579; vault 372a2630): CL-1042 ask_readiness G1 reads the
+    # pre-registration WITH its heading, so a gate named there is read. Build faaade2e
+    "1042": FOLDED_DONE,
 }
 
 
