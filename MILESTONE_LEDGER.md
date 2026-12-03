@@ -119005,3 +119005,58 @@ LEFTOVERS:
 - whether the coordinator corrects a shown line is not measured — `LIMIT — correction unmeasured until trial 2 exit`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Build e7ccbaca: `adaptive_apex/governance/coordinator_figure_check.py`, `adaptive_apex/governance/experiment_exits.py`, `tools/hooks/coordinator_stop.py`, `tests/test_cl989_figure_check_repairs.py`, `research/R-CL989-experiment-exit.md`.
+
+## Addendum 1600 — F118 / CL-1021 growth CURED (bollinger memo 67bacae0; f12 solo GREEN 7,822.8 s under 9,427), R-CL1021-1 given its own four steps (break-test PASSES; one checker gap left, CL-1060), and CL-1059 FIXED (a crashed plant read as caught) (session A7, worktree wt-A7, 2026-12-03)
+
+**CL-1021's growth: routed, built, re-scored.**
+- **Routed** (research/R-CL990-1-breach-cures-four-steps.md section 10, 355be14d). The 11-10 code (8a6c5729), run alone today, took 10,752.2 s; it took 4,408.9 s on 11-10. HEAD took 12,717.9 s. So the shared machine accounts for about 2.44x and the code for about 1.18x, and the series did not lengthen.
+- R-CL990-1's ruling (*"no withhold mechanism; no re-budget"*) left a speed-up as the only cure, and it needed at least 1.35x.
+- **Built** (67bacae0, section 11). `run_specifications.r_bollinger_squeeze` was 55% of cell time. It now takes ONE stepping-view slice per decision, and computes each window's (sd, sum) once per distinct window (`_bollinger_window_stats`, memoised by the window's own values, cleared at 65,536), with the identical expressions. `base_of` is not used.
+- On CL-18's five cached series and every grid member: **40 of 40 position paths are bit-for-bit equal; 744.3 s became 84.8 s (8.78x)**.
+- Plant `tests/test_cl1021_bollinger_window_memo.py`: 2 failed, 4 passed on HEAD a7890c50; 6 passed after. Focused: 876 collected, 876 passed. Live lane: 2 collected, 2 passed.
+- **Re-scored** (sections 11 and 12). A first solo at 67bacae0 read GREEN in 9,388.2 s, but it overlapped my own runs, and amos-assistant held it as too thin. A solo with nothing else of mine running, at 0c7b0981, read **GREEN in 7,822.8 s against the 9,427 s budget (17% margin; 1.63x)**. The build moved the verdict.
+
+**R-CL1021-1, its own four steps** (research/R-CL1021-1-f12-s1-four-steps.md, at amos-assistant's request). Section 9 of R-CL990-1 had self-resolved it inside another ask's note.
+- Step 1 (028da2da), each option broken alone on 150 real cells, shipped and planted:
+  - (a) restated: 0 / 124 cells;
+  - (b) old identity: 124 / 0 (always RED on the ruled code, and it certifies the revert);
+  - (c) drop S1: nothing catches the revert;
+  - 21 cells are blind to any form check.
+- Step 2 (3f029a9d), sources graded:
+  - Barr et al. 2015 (A, full text);
+  - Jia & Harman 2011 and Papadakis et al. 2019 (A, part-read);
+  - Google SWE ch. 12 (C);
+  - Fu et al. 2024 (E);
+  - unread sources cite nothing.
+- Step 3 (7385aefb): recommendation (a).
+- Pre-registration ee11e772. Gate `scripts/mc_r_cl1021_1_s1_break.py` committed ALONE at f745cede.
+- Results 7ca39deb. K1: clean GREEN, S1 0, at seeds 20261020 and 20261203. K2: linear-mix RED on S1, 124 cells at both. K3 and K4 pass. **The break-test PASSES.**
+- V1 was cleared at 64c5b874 by a dated note under step 3's criterion line (verify 49/49).
+- **ask_readiness still reads NOT READY on G1 alone.** That is a checker gap, logged as CL-1060 (below).
+
+**CL-1059 FIXED** (65678327; vault row f08a7099, door lines 87bdee59; K12, F118, owner A7).
+- `--plant-overcharged` had raised TypeError since 2a3f3a9c, because CL-361 added `charge` to `spec_ensemble.ensemble`. `--all-plants` read the crash as caught.
+- The plant now passes the charge. `--all-plants` counts a plant as caught only on its RED verdict (`_plant_caught`).
+- On the real cells it reads **RED on S2b** (0 of 150 strictly cheaper).
+- Plant `tests/test_cl1059_f12_plants_caught_not_crashed.py`: 4 failed on HEAD f14b12bc; 4 passed after. Focused: 14 collected, 14 passed.
+
+**CL-1060 logged** (vault bdeffa0f, door lines f14b12bc; K05). It joins F249-ASK-READINESS-UNREADABLE-NO-CURE, owned by A6. `ask_readiness`'s G1 reads a pinned gate-under-test that a step-4 wrapper runs as if it were the wrapper itself. amos-assistant routed it to its owner, to be built before F118 closes.
+
+**Learn (step 23).** One ruled build (2a3f3a9c, CL-361 and CL-362) left three things behind in the gate that checks its station: S1's identity (CL-1021), the overcharged plant's signature (CL-1059), and nothing that noticed either. The plant crash hid behind `--all-plants` reading exit codes. It was caught only because a pre-registered break-test recorded each plant's verdict line, not its exit. Drill step 14 (break-test before adopting) found it; step 18's blast check (`fix_blast.py`) names tests, not gates.
+
+RULINGS: R-CL1021-1 is PROVISIONAL (addendum 1563), now with its own four steps. It waits on CL-1060 for ask_readiness READY; amos-assistant presents it then. No new ruling.
+
+LEFTOVERS:
+- CL-1022 (f102): re-measured after the bollinger memo, before it is routed on its own — `OPEN — next in this cluster`
+- a ruled change to a shipped owner is not traced to the release gates that assert its old behaviour (addendum 1563) — `LIMIT — a structural guard, not built here`
+- CL-1060's fix is A6's (F249) — `PEER — owned by A6, asked through amos-assistant`
+
+FILES.
+- Build 67bacae0: `scripts/run_specifications.py` (`_BOLLINGER_WINDOW_STATS`, `_BOLLINGER_WINDOW_CAP`, `_bollinger_window_stats`, `r_bollinger_squeeze`), `tests/test_cl1021_bollinger_window_memo.py` (new), `research/measure_cl1021_bollinger_memo.py` (new).
+- Build 65678327: `scripts/mc_f12_station.py` (`_plant_overcharged`, `_plant_caught`, `main`, header), `tests/test_cl1059_f12_plants_caught_not_crashed.py` (new).
+- `scripts/mc_r_cl1021_1_s1_break.py` (new, f745cede).
+- `research/R-CL1021-1-f12-s1-four-steps.md` (new) and its `.verify.json`; `research/measure_r_cl1021_1_options.py` (new).
+- `artifacts/mc_r_cl1021_1_s1_break_2026-12-03/` (records).
+- `research/R-CL990-1-breach-cures-four-steps.md` (sections 10 to 12).
+- `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (door lines).
+- `MILESTONE_LEDGER.md` (this addendum).
