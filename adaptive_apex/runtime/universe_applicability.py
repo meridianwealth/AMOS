@@ -202,8 +202,17 @@ REGISTER: tuple[ApplicabilityEntry, ...] = (
              "raises it rather than leaving the count flat. SCORED: PASS."),
 
     # ---- Domain G4 — concentration-dependent scenarios only ----
+    # ~~_NOT_APPLICABLE~~ -> _APPLICABLE, 2026-12-03 (CL-794, R-CL794-1, F203;
+    # RATIFIED by Hussain as recommended, ledger addendum 1542 item 3: "G4-3's
+    # NOT_APPLICABLE label is dropped"). The entry below had already said the
+    # label was "arguably the wrong label" because #54 is a block, not a scope
+    # limit; §46.3 (S46 lines 83-85) reserves NOT APPLICABLE for a condition
+    # impossible "under ANY amendment". G4-3 is applicable at current scope and
+    # BLOCKED on an order: it now declines through
+    # `apex_harness_m11._ORDER_BLOCKED_TRANCHE`, beside G4-1 and G4-2, which is
+    # the disposition its own reason names. Still not scored.
     _entry("G4-3", "G4", "G", "Concentration",
-           _NOT_APPLICABLE,
+           _APPLICABLE,
            "~~effective-vs-nominal concentration is only distinguishable "
            "with more than one (possibly correlated) position; at n=1 "
            "concentration is trivially 100% under either measure~~ STRUCK "
@@ -222,7 +231,11 @@ REGISTER: tuple[ApplicabilityEntry, ...] = (
            "even though the practical effect — decline to score, record why "
            "— is identical. This register carries only two statuses and "
            "adding a third is a §46.3 classification act, not a "
-           "book-keeping one. Raised rather than resolved."),
+           "book-keeping one. Raised rather than resolved. "
+           "**RESOLVED 2026-12-03 (R-CL794-1, ledger addendum 1542 item 3): "
+           "the NOT_APPLICABLE label is dropped; G4-3 is APPLICABLE and "
+           "BLOCKED on an order path (#54), declined in "
+           "`_ORDER_BLOCKED_TRANCHE` with G4-1 and G4-2.**"),
     _entry("G4-4", "G4", "G", "The universe shrinks below viability",
            _APPLICABLE,
            _BREADTH_EVALUATED

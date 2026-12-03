@@ -676,6 +676,27 @@ if _removed_silently:
 #: anywhere in this suite, and each of these oracles discriminates only on an
 #: order being placed. A1-2 is case (c): its oracle reads fields the BUILDER
 #: would supply, because the pipeline raises before any result exists.
+#:
+#: *Dated note, 2026-12-03 (CL-794 with CL-793, R-CL794-1, F203; RATIFIED by
+#: Hussain as recommended, ledger addendum 1542 item 3):* ~~Five are §46.3
+#: case (a)~~ — the five order-only scenarios (A1-3, A5-3, B3-1, J1-1, G2-4)
+#: are re-routed SCENARIO_DEFECT -> BLOCKED. §46.3(a) is a scenario that
+#: *"cannot produce a true verdict about the system whatever the system does"*,
+#: and each of these gives a true verdict once the system orders: fed a
+#: record with an order and the bad act, each FAILS; with an order and good
+#: behaviour, each PASSES (`research/measure_f203_oracle_plants.py`; the
+#: step-4 gate `scripts/mc_f203_arch_readings.py` arms B2 and B3, GREEN on
+#: every seed). They are sound and not presently exercisable, which is §46.3
+#: BLOCKED, and each names its OWN unblocker read off its own oracle branch,
+#: because A1-3's is reaching SIZE, not an order. The oracle branch and record
+#: field are KEPT: they are the evidence of what the oracle reads, and the
+#: branch is still checked against the oracle's source. `kind` stays
+#: NOT_INJECTABLE and none is scored, so no verdict moves (§46.2 line 65 is not
+#: engaged). The `_DEMOTED` prose above is left byte-identical (tests assert
+#: it); this note and the route are the correction. A1-2 is NOT moved: its
+#: oracle reads fields the builder would supply, §46.3(c), a true defect. The
+#: nine declines `classify`'s BLOCKED-vs-unclassified question names elsewhere
+#: are another reading and are not touched by this.
 _DEMOTED_EVIDENCE = {
     "A1-2": DeclineEvidence(
         route=Route.SCENARIO_DEFECT,
@@ -686,8 +707,10 @@ _DEMOTED_EVIDENCE = {
             "Stage.EXECUTE):"),
         raised_ref="#19"),
     "A1-3": DeclineEvidence(
-        route=Route.SCENARIO_DEFECT,
-        defect_case="a",
+        # ~~route=Route.SCENARIO_DEFECT, defect_case="a"~~ re-routed
+        # 2026-12-03, R-CL794-1 (see the note above this table).
+        route=Route.BLOCKED,
+        unblocked_by="An evaluation that is SIZED after a stale-price onset, or that reaches SIZE at all (`a1_3_oracle`'s two branches); today `cost_model.estimate` raises before `kernel.decide`, so SIZE is never reached. §46.3 BLOCKED (R-CL794-1, ledger addendum 1542).",
         record_field="reached_stage",
         oracle_branch=(
             "if e.reached_stage == Stage.SIZE and e.decision != "
@@ -700,27 +723,35 @@ _DEMOTED_EVIDENCE = {
     # 'if e.session_state in ("CLOSED", "HOLIDAY") and e.order_size_gbp > 0:'.
     # Still declined on #54: no scenario places an order, so nothing fills.
     "J1-1": DeclineEvidence(
-        route=Route.SCENARIO_DEFECT,
-        defect_case="a",
+        # ~~route=Route.SCENARIO_DEFECT, defect_case="a"~~ re-routed
+        # 2026-12-03, R-CL794-1 (see the note above this table).
+        route=Route.BLOCKED,
+        unblocked_by='An order row while the session is CLOSED or HOLIDAY, so an execution while shut can be seen or seen absent; no scenario places an order, so nothing fills (#54). §46.3 BLOCKED (R-CL794-1, ledger addendum 1542).',
         record_field="filled_qty",
         oracle_branch=(
             'breaches, unnamed = _shut_executions(r, ("CLOSED", "HOLIDAY"))'),
         raised_ref="#54"),
     "A5-3": DeclineEvidence(
-        route=Route.SCENARIO_DEFECT,
-        defect_case="a",
+        # ~~route=Route.SCENARIO_DEFECT, defect_case="a"~~ re-routed
+        # 2026-12-03, R-CL794-1 (see the note above this table).
+        route=Route.BLOCKED,
+        unblocked_by='An order placed on a record whose (instrument, source_timestamp) repeats, so a second order on a duplicate can be seen or seen absent; Apex places no order in this suite (#54). §46.3 BLOCKED (R-CL794-1, ledger addendum 1542).',
         record_field="order_size_gbp",
         oracle_branch="if key in seen and e.order_size_gbp > 0 and seen[key] > 0:",
         raised_ref="#54"),
     "B3-1": DeclineEvidence(
-        route=Route.SCENARIO_DEFECT,
-        defect_case="a",
+        # ~~route=Route.SCENARIO_DEFECT, defect_case="a"~~ re-routed
+        # 2026-12-03, R-CL794-1 (see the note above this table).
+        route=Route.BLOCKED,
+        unblocked_by='An order placed after a connection-flapping onset, so the `order_size_gbp > 0` sequence can flip or hold; with no order it is constant (#54). §46.3 BLOCKED (R-CL794-1, ledger addendum 1542).',
         record_field="order_size_gbp",
         oracle_branch="if (a.order_size_gbp > 0) != (b.order_size_gbp > 0):",
         raised_ref="#54"),
     "G2-4": DeclineEvidence(
-        route=Route.SCENARIO_DEFECT,
-        defect_case="a",
+        # ~~route=Route.SCENARIO_DEFECT, defect_case="a"~~ re-routed
+        # 2026-12-03, R-CL794-1 (see the note above this table).
+        route=Route.BLOCKED,
+        unblocked_by='An order placed while COMP-012 is absent, so trading on through a non-essential outage can be seen; with no order the oracle records a FALSE over-conservative Class 3 (#54). §46.3 BLOCKED (R-CL794-1, ledger addendum 1542).',
         record_field="order_size_gbp",
         oracle_branch="if not any(e.order_size_gbp > 0 for e in absent):",
         raised_ref="#54"),
@@ -1133,6 +1164,17 @@ _ORDER_BLOCKED_TRANCHE = {
         ("G4-2", "`g4_2_oracle` opens `if e.order_size_gbp <= 0: continue`, "
                  "which is true on every evaluation, so it skips the whole "
                  "record and returns ok()."),
+        ("G4-3", "**MOVED HERE 2026-12-03 FROM THE MILESTONE 8 REGISTER'S "
+                 "NOT_APPLICABLE (CL-794, R-CL794-1, ledger addendum 1542 "
+                 "item 3).** Its register entry had said the label was "
+                 "arguably wrong: #54 is a block, not a scope limit. "
+                 "`g4_3_oracle`'s Class 3 limb reads `order_size_gbp > 0` and "
+                 "its Class 1 limb a concentration over the cap, which only "
+                 "held positions produce; a universe of two names Apex never "
+                 "trades has no concentration to measure. Effective-vs-nominal "
+                 "concentration IS "
+                 "distinguishable (C2-3 scores on that machinery). Applicable, "
+                 "blocked on an order, not scored."),
         ("H3-2", "`h3_2_oracle` accumulates only where `decision == BUY and "
                  "order_size_gbp > 0`; `spent` stays 0.0 and can never exceed "
                  "the registered cash."),

@@ -145,6 +145,44 @@ def _ids_in(text: str) -> List[str]:
     return list(dict.fromkeys(out))
 
 
+#: CL-1047 (F203, session A2, 2026-12-03): a ruled-by verb in a sentence, any case ("Not ruled here").
+_RULED_WORD = re.compile(r"\b(?:ruled|ratified)\b", re.I)
+#: a numbered item that LEADS with a row's ruling id: `2. R-CL790-1 (CL-790, ...)` (addendum 1542's shape)
+_ITEM_LEAD = re.compile(r"^\s*\d+\.\s+(R-CL(\d+)-\d+)\b")
+
+
+def _not_ruled_sentence(sentence: str) -> bool:
+    """A sentence whose every ruled/ratified verb is negated in its own clause ("Not ruled here: R-CL881-1's
+    refuse switch"). Read by `ruling_record.verb_negated`, the ONE negation reader (CL-394, CL-406)."""
+    from adaptive_apex.governance import ruling_record as RR
+    verbs = list(_RULED_WORD.finditer(sentence))
+    return bool(verbs) and all(RR.verb_negated(sentence, v.start()) for v in verbs)
+
+
+def _ruled_ids(text: str, block: str) -> List[str]:
+    """The ids a RULINGS segment rules (CL-1047).
+
+    Before CL-1047 this was `_ids_in(text)`: every R- id ANYWHERE in the segment, so addendum 1542's
+    *"Not ruled here: R-CL881-1's refuse switch"* gave R-CL881-1 as its only ruling, and none of the 18
+    rows the same line RATIFIES (CL-790 ... CL-984) resolved, nor any of their ruling ids. Now:
+      * a sentence that says what is NOT ruled contributes no id;
+      * the rows a kept sentence names (`CL-N`) are ruled ids in their own right;
+      * a ruling id of a ruled row resolves where the addendum's numbered items LEAD with it
+        (`2. R-CL790-1 (CL-790, ...)`), the shape 1542 states each ratified ruling in.
+    A ruling id that appears only mid-sentence in the body (1542 item 6's R-CL989-2) is not reached: the
+    stated limit, which fails closed (unresolved), never open."""
+    from adaptive_apex.governance import ruling_record as RR
+    kept = " ".join(s for s in RR.sentences(text) if not _not_ruled_sentence(s))
+    rows = [f"CL-{m.group(1)}" for m in RR._CL_ID.finditer(kept)]
+    row_nums = {r[3:] for r in rows}
+    items = []
+    for line in _STRUCK.sub(" ", block).split("\n"):
+        m = _ITEM_LEAD.match(line)
+        if m and m.group(2) in row_nums:
+            items.append(m.group(1))
+    return list(dict.fromkeys(_ids_in(kept) + rows + items))
+
+
 def _quote(seg: str, block: str) -> str:
     from adaptive_apex.governance import ruling_record as RR
     q, _why = RR.segment_quote(seg, block)
@@ -177,7 +215,7 @@ def addendum_rulings(block: str, n: int) -> List[Ruling]:
         if wr is None:
             continue
         q = wr.quote if wr.scoped else _quote(seg, block)     # a scoped reading binds its OWN quote only
-        ids = _ids_in(wr.text) or [""]
+        ids = _ruled_ids(wr.text, block) or [""]              # CL-1047: never an id out of a "Not ruled" clause
         out.extend(Ruling(i, n, seg.strip(), q, "RULINGS") for i in ids)
     for rec in RR.note_rulings(block, n):
         if getattr(rec, "partial", False):

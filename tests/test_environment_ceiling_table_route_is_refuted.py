@@ -143,23 +143,28 @@ def test_A4_and_A5_exist_in_the_vocabulary_so_killing_them_is_a_real_loss():
 
 # ------------------------------------------- the gap stays open, on purpose
 
-def test_the_environment_ceiling_is_NOT_enforced_and_that_is_the_RULING():
-    """**The 2026-09-24 ruling stands: leave the gap open.** Stage-1-in-LOCAL
-    still resolves the stage's A2, which is the known gap, and closing it needs
-    `S51` rather than a derivation.
+def test_the_environment_ceiling_IS_enforced_and_that_is_the_RULING():
+    """**RETIRED AND REPLACED BY FUNCTION IDENTITY, 2026-12-03 (CL-790 /
+    R-CL790-1, F203; RATIFIED by Hussain as recommended, ledger addendum 1542
+    item 2: "§28 D5 governs; build D5 as written ... The pin that says the gap
+    is open goes with the build.").** The test this replaces was
+    ~~`test_the_environment_ceiling_is_NOT_enforced_and_that_is_the_RULING`~~,
+    which asserted the gap EXISTED under the 2026-09-24 ruling ("leave the gap
+    open") and asked to be retired, with the amendment cited, the day the gap
+    closed. The citation is §28 [AMENDED v1.3] D5 itself, which was already in
+    the architecture: the ruling is that it governs, not a new amendment.
 
-    This asserts the gap EXISTS. If it is ever closed, this test should fail and
-    be retired deliberately — with the amendment cited, which is the thing the
-    derivation could not supply.
+    The proofs above still stand and are why the build reads D5's TABLE rather
+    than the derivation this file refutes: D5 states CONTROLLED as A4, so
+    Stage 3 keeps A4; the derived route gave A3 and killed it.
     """
     import inspect
 
     from adaptive_apex.governance import authority as mod
     src = inspect.getsource(mod.AuthorityModel.resolve)
-    assert "environment_ceiling" not in src, (
-        "an environment ceiling is being enforced in resolve(); if that is "
-        "deliberate it needs the S51 amendment that says what stages 3 and 4 "
-        "operate in, and this test retired with that citation")
+    assert "environment_ceiling" in src, (
+        "resolve() no longer applies §28 D5's environment ceiling; that is "
+        "the gap R-CL790-1 closed (ledger addendum 1542 item 2)")
 
     m = mod.build_default_model()
     r = m.resolve(mod.AuthorityRequest(
@@ -167,6 +172,10 @@ def test_the_environment_ceiling_is_NOT_enforced_and_that_is_the_RULING():
         authority_requested=AuthorityClass.A2,
         gates_passed=(mod.Gate.G0, mod.Gate.G1, mod.Gate.G2),
         action_level=mod.ActionLevel.PAPER_SHADOW))
-    assert r.max_authority is AuthorityClass.A2, (
-        "Stage-1-in-LOCAL no longer reports the stage ceiling, so the gap has "
-        "moved; re-read X16 before changing this")
+    assert r.max_authority is AuthorityClass.A1, (
+        "Stage-1-in-LOCAL must resolve D5's A1, the row's own done-when")
+    # And D5's table, not the refuted derivation: Stage 3 keeps A4.
+    r3 = m.resolve(mod.AuthorityRequest(
+        program_stage=3, environment=Environment.CONTROLLED,
+        authority_requested=AuthorityClass.A4))
+    assert r3.max_authority is AuthorityClass.A4

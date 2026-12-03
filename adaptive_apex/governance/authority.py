@@ -91,7 +91,11 @@ from adaptive_apex.governance.gate_evidence import (
 # Bumped when any cell of the mapping changes. Recorded on every resolution so
 # a decision stays reproducible after the table is amended — the same posture
 # the cost registry takes with schedule versions (Fix 2 §9).
-MAPPING_VERSION = "1.0"
+# 1.0 -> 1.1, 2026-12-03 (CL-790 / R-CL790-1, ratified in ledger addendum
+# 1542 item 2): §28 D5's environment ceiling now caps 25 of the 34
+# (stage, permitted environment) cells, so a resolution made under 1.0 and
+# one made under 1.1 can report different ceilings for the same request.
+MAPPING_VERSION = "1.1"
 
 
 class AuthorityClass(str, Enum):
@@ -242,6 +246,82 @@ STAGE_RULES: dict[int, StageRule] = {
 RECOVERY_MAX_AUTHORITY = AuthorityClass.A0
 RECOVERY_MAX_ACTION_LEVEL = ActionLevel.OBSERVE
 RECOVERY_ENVIRONMENTS = frozenset({Environment.RECOVERY})
+
+# ------------------------------------------- the environment ceiling (§28 D5)
+#
+# ARCH-06 §28 [AMENDED v1.3] D5, verbatim: *"Authority is capped by ENVIRONMENT
+# as well as by stage. The effective ceiling is the lower of the two. Changing
+# environment lowers held authority to the new ceiling; authority is never
+# stranded above the ceiling of the environment it sits in."* Its table is
+# transcribed below as data, cell for cell (vault S28 lines 29-34; pinned
+# against the vault text by tests/test_cl790_d5_environment_ceiling.py).
+#
+# BUILT 2026-12-03 (CL-790 / R-CL790-1, F203; RATIFIED by Hussain as
+# recommended, ledger addendum 1542 item 2: "§28 D5 governs; build D5 as
+# written (the effective ceiling is the lower of stage and environment). The
+# pin that says the gap is open goes with the build."). This supersedes, on
+# the environment cap only, item #16's "FIX3 GOVERNS" (2026-08-05) and
+# M14-38's "leave the gap open" (2026-09-24); item #16's gate half stands.
+# Grounds: G1 (the code changes where it disagrees with the architecture) and
+# addendum 256's own ratification, "D5 environment ceilings bind regardless".
+# Research and the step-4 gate: research/R-F203-arch-ratifications.md 13.1, 16.
+#
+# **D5 STATES CONTROLLED AS A4, IT DOES NOT DERIVE IT.** Addendum 531 refuted a
+# route that derived an environment's ceiling from the first stage admitting
+# it (CONTROLLED -> A3), because that killed Stage 3's A4. Read off D5's table,
+# Stage 3 in CONTROLLED keeps A4 (gate arm E3). Stage 4's A5 becomes reached by
+# no state, since no environment's ceiling is above A4; A5 is "deferred; no A5
+# path is built", so nothing is lost today, and the day it is built §28 needs
+# an environment ceiling above A4 — an amendment for that day.
+ENVIRONMENT_MAX_AUTHORITY: dict[Environment, AuthorityClass] = {
+    Environment.LOCAL: AuthorityClass.A1,
+    Environment.DEVELOPMENT: AuthorityClass.A1,
+    Environment.TEST: AuthorityClass.A1,
+    Environment.REPLAY: AuthorityClass.A1,
+    Environment.SHADOW: AuthorityClass.A2,
+    Environment.PAPER: AuthorityClass.A2,
+    Environment.MICRO_LIVE: AuthorityClass.A3,
+    Environment.CONTROLLED: AuthorityClass.A4,
+    Environment.RECOVERY: AuthorityClass.A0,
+}
+if set(ENVIRONMENT_MAX_AUTHORITY) != set(Environment):       # pragma: no cover
+    raise RuntimeError("§28 D5 states a ceiling for every environment; "
+                       "an environment with none would resolve uncapped")
+
+
+def environment_ceiling(environment: Environment) -> AuthorityClass:
+    """§28 D5's ceiling for `environment`. Every environment has one."""
+    return ENVIRONMENT_MAX_AUTHORITY[environment]
+
+
+def _lower(a: AuthorityClass, b: AuthorityClass) -> AuthorityClass:
+    return a if authority_rank(a) <= authority_rank(b) else b
+
+
+# ----------------------------------------- a §51.6 BLOCKED gap, disclosed here
+#
+# CL-790 / R-CL790-2 (F203; RATIFIED by Hussain as recommended, ledger addendum
+# 1542 item 5): "§12's silence on how scope and instruments constrain
+# authority is recorded as a §51 gap; authority stays global for now (G1:
+# existing behaviour stands)." §12 lists `scope` and `instruments` among the
+# Authority Envelope's fields and names "new instrument" as an escalation
+# trigger, and says nothing on how either constrains a class. §51.6: a gap
+# whose specification cannot yet be written is RECORDED AS BLOCKED, naming
+# what is missing and what would unblock it, and *"its absence is disclosed
+# wherever the architecture would otherwise be read as complete"* — this
+# resolver is such a place: `AuthorityRequest` carries no scope and no
+# instrument, so every resolution is GLOBAL. The vault record is
+# 03-decisions/ARCH06-Gap-S12-scope-and-instruments-axis.md.
+SCOPE_AXIS_GAP = {
+    "section": "§12",
+    "ground": "§51.1(a) SILENT",
+    "status": "BLOCKED (§51.6)",
+    "missing": ("how `scope` and `instruments` constrain an authority class: "
+                "one combined axis, two axes, or neither"),
+    "unblocked_by": ("the first act that grants authority per instrument or "
+                     "per scope; until then authority is GLOBAL"),
+    "ruled": "R-CL790-2, ledger addendum 1542 item 5",
+}
 
 # D2, as data rather than a special case in the resolver: wherever both gates
 # appear in a passed sequence, the first must precede the second.
@@ -454,9 +534,16 @@ class AuthorityModel:
             max_action_level = RECOVERY_MAX_ACTION_LEVEL
             permitted_environments = RECOVERY_ENVIRONMENTS
         else:
-            max_authority = rule.max_authority
+            # §28 D5 (CL-790): the effective ceiling is the LOWER of the
+            # stage's and the environment's. Applied here, before any check
+            # reads `max_authority`, so nothing below can grant above it.
+            env_ceiling = environment_ceiling(request.environment)
+            max_authority = _lower(rule.max_authority, env_ceiling)
             max_action_level = rule.max_action_level
             permitted_environments = rule.environments
+        env_capped = (not in_recovery
+                      and authority_rank(max_authority)
+                      < authority_rank(rule.max_authority))
 
         # 0. IS EACH CLAIMED GATE EVIDENCED? (F3-4, open item #10.)
         #
@@ -540,6 +627,11 @@ class AuthorityModel:
         if authority_rank(request.authority_requested) > authority_rank(max_authority):
             if in_recovery:
                 reasons.append(f"RECOVERY_AUTHORITY_PINNED_{RECOVERY_MAX_AUTHORITY.value}")
+            if env_capped:
+                # Named apart from the stage's ceiling, so an operator reads
+                # that the ENVIRONMENT refused it, not the stage (§28 D5).
+                reasons.append(f"ENVIRONMENT_CEILING_{request.environment.value}"
+                               f"_{max_authority.value}")
             reasons.append(f"AUTHORITY_CEILING_{max_authority.value}")
 
         # 5. Is the gate that *confers* the requested class passed? (D1 / F1-3,
@@ -601,6 +693,20 @@ def authority_after_recovery(held_before_recovery: AuthorityClass) -> AuthorityC
     authority should be at its lowest (gap E3, scenario F2-3).
     """
     return RECOVERY_MAX_AUTHORITY
+
+
+def authority_after_environment_change(held: AuthorityClass,
+                                       new_environment: Environment) -> AuthorityClass:
+    """§28 D5's third sentence — *"Changing environment lowers held authority
+    to the new ceiling; authority is never stranded above the ceiling of the
+    environment it sits in."* (CL-790, R-CL790-1).
+
+    The resolver caps what may be GRANTED; this is the other half, what
+    happens to authority already HELD when the environment moves. It lowers
+    and never raises: moving to a roomier environment confers nothing, which
+    is gate-only (§12's conferral discipline).
+    """
+    return _lower(held, environment_ceiling(new_environment))
 
 
 # ------------------------------------------------------- Apex's own position

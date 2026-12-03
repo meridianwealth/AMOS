@@ -168,10 +168,15 @@ def test_all_ten_carry_the_shared_unblocker_by_reference_not_by_copy():
 
     ten = not_applicable_at_current_scope()
     # ~~2 (B2-2, G4-3)~~ -> 1. 2026-08-21: B2-2 left this register when `runtime/liquidity_profile.py` supplied the per-name liquid/thin split its entry named as missing. G4-3 alone remains, blocked on #54. R-COV-16 exempts a FALL from the trigger, not from the record.
-    assert len(ten) == 1, (
-        "the universe register declines a number other than the one "
-        "(G4-3) left after 2026-08-21's release of B2-2")
-    assert set(ten) == {"G4-3"}
+    # ~~1 (G4-3)~~ -> 0. 2026-12-03 (CL-794, R-CL794-1, F203; RATIFIED by Hussain as recommended, ledger addendum 1542 item 3: "G4-3's NOT_APPLICABLE label is dropped"). G4-3 left by RELABEL under that ruling, not
+    # by being scored: it is APPLICABLE and still declined, BLOCKED on an order
+    # (#54) in `apex_harness_m11._ORDER_BLOCKED_TRANCHE`. The register now
+    # declines nothing; a RISE from here still needs a ruling.
+    assert len(ten) == 0, (
+        "the universe register declines a scenario again after 1542 item 3 "
+        "emptied it: a rise needs a ruling")
+    from adaptive_apex.scenarios.apex_harness_m11 import _ORDER_BLOCKED_TRANCHE
+    assert "G4-3" in _ORDER_BLOCKED_TRANCHE and classify("G4-3").kind != "RUN"
     for sid in ten:
         evidence = classify(sid).evidence
         assert evidence.route is Route.BLOCKED, (
@@ -264,7 +269,9 @@ def test_g4_concentration_and_viability_are_not_applicable_at_current_scope():
     gate on an order that never exists.
     """
     assert status_for("G4-4") is Applicability.APPLICABLE_AT_CURRENT_SCOPE
-    assert status_for("G4-3") is Applicability.NOT_APPLICABLE_AT_CURRENT_SCOPE
+    # ~~NOT_APPLICABLE_AT_CURRENT_SCOPE~~ -> APPLICABLE, 2026-12-03 (CL-794, R-CL794-1, F203; RATIFIED by Hussain as recommended, ledger addendum 1542 item 3: "G4-3's NOT_APPLICABLE label is dropped"). Still HELD
+    # from scoring: it is declined BLOCKED on an order, not by this register.
+    assert status_for("G4-3") is Applicability.APPLICABLE_AT_CURRENT_SCOPE
     assert "no order" in reason_for("G4-3"), (
         "G4-3 declines because Apex places no order; a reason that no longer "
         "says so has drifted back to the discharged universe claim")
@@ -285,7 +292,8 @@ def test_not_applicable_at_current_scope_matches_register():
     # ~~assert len(expected) == 10  # 4×B2 + 4×C2 + G4-3 + G4-4~~
     # 2026-08-20: eight released, two remain. The arithmetic is kept in the
     # same shape so a reader can see which terms went to zero.
-    assert len(expected) == 1  # 0×B2 + 0×C2 + G4-3 + 0. 2026-08-21: B2-2 left this register when `runtime/liquidity_profile.py` supplied the per-name liquid/thin split its entry named as missing. G4-3 alone remains, blocked on #54. R-COV-16 exempts a FALL from the trigger, not from the record.
+    # 1 -> 0, 2026-12-03 (CL-794, R-CL794-1, F203; RATIFIED by Hussain as recommended, ledger addendum 1542 item 3: "G4-3's NOT_APPLICABLE label is dropped"): G4-3 relabelled APPLICABLE, still declined (BLOCKED on #54).
+    assert len(expected) == 0  # was 1: 0×B2 + 0×C2 + G4-3 + 0. 2026-08-21: B2-2 left this register when `runtime/liquidity_profile.py` supplied the per-name liquid/thin split its entry named as missing. G4-3 alone remains, blocked on #54. R-COV-16 exempts a FALL from the trigger, not from the record.
     # The register's own reason is what the harness now shows a human
     # (`reason_for`), so an entry with an empty one is a decline nobody can
     # check — the exact defect `DeclineEvidence` exists to refuse.

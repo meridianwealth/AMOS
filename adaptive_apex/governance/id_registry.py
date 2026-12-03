@@ -3988,3 +3988,164 @@ def measure_pin(vault: Optional[Path], new: str, old: Optional[str],
         out["left"] = sorted(before - set(ids), key=int)
         out["arrived"] = sorted(set(ids) - before, key=int)
     return out
+
+
+
+# =================================================== DESIGN-CODE SPACES (CL-795)
+#
+# CL-795 / R-CL795-1 (F203; RATIFIED by Hussain as recommended, ledger
+# addendum 1542 item 4): "four id spaces are declared in id_registry; nothing
+# is renamed." Research: research/R-F203-arch-ratifications.md 11.3, 13.3.
+#
+# THE GAP (R3). A bare two-character code such as G4 has several meanings in
+# this estate: the §43 gate, the scenario family of vault 02-scenarios/
+# (G4-1..G4-4), and the register row GOV-G4. Measured 2026-12-02: 12 scenario
+# families (D1-D5, E1-E3, G1-G4) share their code with a bare design code, and
+# tools/id_namespace.py --check G4 returned only GOV-G4, while --check D5
+# and --check E1 returned NOTHING ISSUES IT although §28 D5 and Fix 3's E1
+# are both written. The note's own author had to tell §28's D5 from scenario
+# D5-2 by hand.
+#
+# WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE. The ruling asks for the
+# spaces to be DECLARED. Each is also READ from the document that issues it,
+# so a code added there resolves without an edit here, and a source that stops
+# parsing RAISES (RegisterShapeChanged) rather than reading as "no meaning",
+# the silent-empty failure this module's docstring refuses.
+#
+# THE STATED LIMIT (note 13.3): this warns a reader who asks and stops no
+# writer. Nothing is renamed: O1 (rename the families) costs 213 files of
+# literals and the hash-pinned oracles; O2 (rename the design codes) cannot
+# reach §43's gates. The prose convention that goes with it: a scenario family
+# is written with its member suffix (G4-3) or the word "family".
+#
+# PREFIXES (R1: CHOSEN A PRIORI, there being no source that names these
+# spaces). Short, upper-case, and disjoint from every register prefix above,
+# so QUALIFIED never matches one: they qualify a code when a reader needs to,
+# and are never written into a document by this module.
+
+DESIGN_SPACES: tuple[Namespace, ...] = (
+    Namespace(
+        prefix="SCN",
+        title="Scenario families",
+        authority="the scenario register, vault 02-scenarios/ (§46)",
+        status=SpaceStatus.OPEN,
+        note="A family is the part of a scenario id before its member number: "
+             "G4 is the family of G4-1..G4-4. Read off every scenario id "
+             "written in 02-scenarios/.",
+    ),
+    Namespace(
+        prefix="GATE",
+        title="Governance gates",
+        authority="ARCH-06 §43 (amended only under §51)",
+        status=SpaceStatus.OPEN,
+        note="G0-G8, read off §43's gate table. G1-CERT and G6-1..G6-3 are "
+             "sub-clauses of a gate, not gates of their own.",
+    ),
+    Namespace(
+        prefix="DD",
+        title="ARCH-06 design decisions",
+        authority="ARCH-06 (§21, §28) and Fix 3 as ratified into it",
+        status=SpaceStatus.OPEN,
+        note="D1-D4 are Fix 3's decisions; D5 and D6 are §28 [AMENDED v1.3]; "
+             "D7 is §21 [AMENDED v1.4]. One space, because they were numbered "
+             "as one series.",
+    ),
+    Namespace(
+        prefix="ESC",
+        title="Fix 3 escalation paths",
+        authority="03-decisions/FIX3-progression-axis-mapping.md",
+        status=SpaceStatus.CLOSED,
+        note="E1-E7, the seven escalation paths Fix 3 catalogues; each is "
+             "closed by a design decision. CLOSED: a catalogue of found gaps, "
+             "not a series that grows.",
+    ),
+)
+
+DESIGN_SPACE_BY_PREFIX = {n.prefix: n for n in DESIGN_SPACES}
+if set(DESIGN_SPACE_BY_PREFIX) & set(NAMESPACE_BY_PREFIX):     # pragma: no cover
+    raise RuntimeError("a design-code space reuses a register prefix")
+
+#: A bare design code: one letter, one digit, nothing after. G4-3 is a
+#: scenario MEMBER, not a code, and resolves through no design space.
+DESIGN_CODE = re.compile(r"^[A-K][0-9]$")
+
+# Each source: (prefix, vault-relative path or glob, pattern). The pattern's
+# group 1 is the code; group 2, where present, is the text shown beside it.
+_SCENARIO_ID = re.compile(r"(?<![A-Za-z0-9_-])([A-K][0-9])-[0-9]+(?![0-9])")
+DESIGN_SOURCES: tuple = (
+    ("GATE", "01-architecture/S43-governance-gates.md",
+     re.compile(r"^(G[0-9])(?: \(redefined\))? \| (.*)$")),
+    ("DD", "01-architecture/S28-infrastructure-and-deployment.md",
+     re.compile(r"^\[AMENDED v[0-9.]+\] (D[0-9])\. (.*)$")),
+    ("DD", "01-architecture/S21-decision-architecture.md",
+     re.compile(r"^\[AMENDED v[0-9.]+\] (D[0-9])\. (.*)$")),
+    ("DD", "03-decisions/FIX3-progression-axis-mapping.md",
+     re.compile(r"^\*\*(D[0-9]) — (.*?)\*\*")),
+    ("ESC", "03-decisions/FIX3-progression-axis-mapping.md",
+     re.compile(r"^\| \*\*(E[0-9])\*\* \| \*\*(.*?)\*\*")),
+    ("SCN", "02-scenarios/*.md", _SCENARIO_ID),
+)
+
+
+@dataclass(frozen=True)
+class DesignMeaning:
+    """One meaning of a bare design code: which space, and where it is written."""
+
+    space: str
+    code: str
+    source: str
+    line: int
+    text: str
+
+
+def design_index(vault: Optional[Path] = None) -> dict:
+    """Every bare design code each declared source writes, first place first.
+
+    Raises RegisterShapeChanged when a declared source is missing or yields
+    nothing: an empty read would report "no other meaning", which is exactly
+    the confident wrong answer the gap is about.
+    """
+    root = Path(vault or DEFAULT_VAULT)
+    out: dict = {}
+    for prefix, rel, pattern in DESIGN_SOURCES:
+        paths = sorted(root.glob(rel)) if "*" in rel else [root / rel]
+        found = 0
+        for path in paths:
+            if not path.is_file():
+                raise RegisterShapeChanged(
+                    f"design-code source {rel} is not in {root}: the {prefix} "
+                    "space cannot be read, and reading it as empty would "
+                    "report no meaning")
+            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+            for n, line in enumerate(lines, 1):
+                hits = (list(pattern.finditer(line)) if prefix == "SCN"
+                        else [m for m in [pattern.match(line)] if m])
+                for m in hits:
+                    found += 1
+                    code = m.group(1)
+                    if (code, prefix) in out:
+                        continue
+                    text = (m.group(2).strip() if prefix != "SCN"
+                            else f"scenario family {code} (written {m.group(0)} here)")
+                    out[(code, prefix)] = DesignMeaning(
+                        prefix, code, path.relative_to(root).as_posix(), n,
+                        text[:160])
+        if not found:
+            raise RegisterShapeChanged(
+                f"design-code source {rel} yields no {prefix} code: its shape "
+                "changed, and an empty read would report no meaning")
+    return out
+
+
+def design_meanings(token: str, vault: Optional[Path] = None) -> list:
+    """Every design-code meaning of token, one per space, never one picked.
+
+    [] for anything that is not a bare design code (33, G4-3) or that no
+    declared source writes (G9).
+    """
+    code = token.strip().upper()
+    if not DESIGN_CODE.match(code):
+        return []
+    index = design_index(vault)
+    return [index[(code, n.prefix)] for n in DESIGN_SPACES
+            if (code, n.prefix) in index]

@@ -488,7 +488,10 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # already required: NOT APPLICABLE is for conditions impossible under any
     # amendment, and an entry naming its own unblocker was never that.
     # G4-3 alone remains, on #54.
-    assert len(s["not_applicable"]) == 1
+    # 1 -> 0 on 2026-12-03 (CL-794, R-CL794-1, F203; RATIFIED by Hussain as recommended, ledger addendum 1542 item 3: "G4-3's NOT_APPLICABLE label is dropped"). G4-3 moved NOT_APPLICABLE -> NOT_INJECTABLE (BLOCKED on
+    # an order, #54) by relabel, not by scoring, so NOT_INJECTABLE rises by
+    # one below and the balance line still sums.
+    assert len(s["not_applicable"]) == 0
     # 16 -> 12 on 2026-08-14: C5-1..C5-4 left NOT_REGISTRABLE by being
     # SCORED. The family-level claim that declined them ("no trading-halt
     # or session-state concept anywhere in Apex") was refuted in 2026-08
@@ -531,7 +534,8 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # 25 -> 22 on 2026-08-21: A4-2, D2-2 and D5-1 left this bucket by being
     # scored. C4-4 left NOT_REGISTRABLE instead, which is the next pin.
     # 22 -> 21 on 2026-08-21: D2-4 left the declined set by being scored.
-    assert kinds.count("NOT_INJECTABLE") == 20
+    # 20 -> 21 on 2026-12-03 (CL-794, R-CL794-1, F203; RATIFIED by Hussain as recommended, ledger addendum 1542 item 3: "G4-3's NOT_APPLICABLE label is dropped"): G4-3 arrived from NOT_APPLICABLE (see above).
+    assert kinds.count("NOT_INJECTABLE") == 21
   # RE-PINNED +1 on 2026-08-21: RG2-1 scored. `regime_events.detect`
   # gained the persistence count and the refusal below it; the
   # decline entry was deleted, not corrected, on that block's own

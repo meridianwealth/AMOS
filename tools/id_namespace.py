@@ -92,14 +92,41 @@ def _print_ruling(r) -> None:
           "(CLAUDE.md, Sharia rule (b)).")
 
 
-def cmd_check(index, token: str) -> int:
+def _print_design(design) -> None:
+    """CL-795 / R-CL795-1 (ledger addendum 1542 item 4): the design-code
+    spaces declared in id_registry.DESIGN_SPACES, read from the documents
+    that write them. Printed as SPACE CODE so a reader can cite one."""
+    _rule(f"{len(design)} design-code meaning(s) — id_registry.DESIGN_SPACES")
+    for m in design:
+        print(f"\n  {m.space} {m.code}")
+        print(f"      {m.source}:{m.line}   space {m.space}")
+        print(f"      {m.text}")
+
+
+def cmd_check(index, token: str, vault=None) -> int:
     hits = index.resolve(token)
     ruling = _ruling(token)
+    # CL-795: with a vault, a bare design code (G4, D5, E1) also resolves in
+    # every design space that writes it. Without one (the old call shape),
+    # only the register index is read, as before.
+    design = []
+    if vault is not None:
+        from adaptive_apex.governance.id_registry import design_meanings
+        design = design_meanings(token, vault)
     print(f"ID: {token!r}\n" + "=" * 72)
     if ruling is not None:
         _print_ruling(ruling)
-        if not hits:
+        if not hits and not design:
             return 0
+    if design:
+        _print_design(design)
+    if not hits and design:
+        if len(design) > 1:
+            _rule("AMBIGUOUS — and this tool will not pick")
+            print("  More than one design space writes this code. Cite it as")
+            print("  SPACE CODE, or write a scenario family with its member")
+            print("  suffix (G4-3) or the word 'family' (R-CL795-1).")
+        return 0
     if not hits:
         print("\nNOTHING ISSUES IT.")
         print("  A citation of an id no register issues is the failure mode")
@@ -151,7 +178,7 @@ def cmd_check(index, token: str) -> int:
             else:
                 print(f"      REGISTER ROW: {d}"
                       "   <- act on this, not on the build order")
-    if len({i.qualified for i in hits}) > 1:
+    if len({i.qualified for i in hits}) + len(design) > 1:
         _rule("AMBIGUOUS — and this tool will not pick")
         print("  More than one space issues this token. Read the rows above")
         print("  and cite the QUALIFIED form from here on. An earlier draft")
@@ -169,6 +196,15 @@ def cmd_spaces(index) -> int:
         print(f"\n  {n.prefix:5s} {n.status.value:7s} {count:4d} ids"
               f"   {n.title}")
         print(f"        issued by: {n.authority}")
+        for line in _wrap(n.note, 66):
+            print(f"        {line}")
+    # CL-795 / R-CL795-1: the four design-code spaces. They issue no register
+    # row; each is read from the document that writes its codes.
+    from adaptive_apex.governance.id_registry import DESIGN_SPACES
+    _rule("DESIGN-CODE SPACES (read, never issued here; R-CL795-1)")
+    for n in DESIGN_SPACES:
+        print(f"\n  {n.prefix:5s} {n.status.value:7s}   {n.title}")
+        print(f"        written by: {n.authority}")
         for line in _wrap(n.note, 66):
             print(f"        {line}")
     return 0
@@ -245,7 +281,7 @@ def main(argv=None) -> int:
 
     index = build_index(args.vault)
     if args.check:
-        return cmd_check(index, args.check)
+        return cmd_check(index, args.check, vault=args.vault)
     if args.spaces:
         return cmd_spaces(index)
     return cmd_report(index)

@@ -386,7 +386,11 @@ def _out_of_scope_count() -> int:
 #: not from the record. B2-2 left the applicability register because
 #: `runtime/liquidity_profile.py` supplies the per-name liquid/thin split its
 #: entry named as the missing capability. G4-3 remains, blocked on #54.
-OUT_OF_SCOPE_CEILING = 1
+#: ~~1~~ — **LOWERED 1 -> 0 on 2026-12-03 (CL-794, R-CL794-1, F203; RATIFIED by Hussain as recommended, ledger addendum 1542 item 3: "G4-3's NOT_APPLICABLE label is dropped")**, in the same act that relabels G4-3,
+#: as R-COV-16 requires of a FALL. G4-3 is not scored: it left the
+#: applicability register for §46.3 BLOCKED on an order (#54), so it stays
+#: outside the scored population exactly as before. Nothing is out of scope now.
+OUT_OF_SCOPE_CEILING = 0
 
 
 def test_the_registration_decision_is_registered_and_not_yet_triggered():

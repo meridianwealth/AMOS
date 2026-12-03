@@ -782,3 +782,57 @@ keeps all five. The recommendations of section 13 stand unchanged.
 **What the gate does not show.** It reads the resolver and the oracles, not the live loops.
 No standing loop grants above A1 today (Stage 0), so D5 moves no decision the system takes
 now. The arms are deterministic, so the "fresh" seeds test read order, not sampling.
+
+## 17. The build, as ratified (session A2, 2026-12-03)
+
+Hussain ratified all four asks as recommended in ledger addendum 1542, items 2-5,
+verbatim: *"the 20 that have gon through th four stp methods are all ratified"*. The
+cluster was unpooled and handed to A2 on 2026-12-03 to build them. Each piece is below,
+with what it does that its check does not require (R3).
+
+- **R-CL790-1, §28 D5.** `adaptive_apex/governance/authority.py`:
+  - `ENVIRONMENT_MAX_AUTHORITY` is D5's table as data. `resolve()` caps at the lower of the
+    stage's and the environment's ceilings, and names `ENVIRONMENT_CEILING_<env>_<class>` on a
+    refusal.
+  - `MAPPING_VERSION` moves from 1.0 to 1.1.
+  - Beyond the check: `authority_after_environment_change`, D5's third sentence. It lowers held
+    authority to the new environment's ceiling and never raises it.
+  - The gap's pin in `tests/test_environment_ceiling_table_route_is_refuted.py` is replaced by
+    function identity, as its own docstring asked.
+  - Measured: all 34 cells resolve `min(stage, D5)`. Stage 3 in CONTROLLED keeps A4. Stage 4's
+    A5 is reached by no state.
+- **R-CL794-1 (with CL-793).** `adaptive_apex/scenarios/apex_harness_m11.py`:
+  - The five order-only scenarios are re-routed from SCENARIO_DEFECT to BLOCKED, each with its
+    own unblocker taken from section 12.2. Their oracle branch and record field are kept as
+    evidence and are still checked against the oracle's source.
+  - G4-3 is APPLICABLE in `runtime/universe_applicability.py` and is declined in
+    `_ORDER_BLOCKED_TRANCHE` beside G4-1 and G4-2. None of the six is scored.
+  - Consequence: the Milestone 8 register now has no member, so the emitter's case 3 emits no
+    row. Six tests in `tests/test_emit_register_rows.py` are re-pointed by function identity,
+    each with a dated note. Their claims are kept: one runs on a planted one-member register,
+    and the suppression test runs on scenarios that are still defects.
+  - **Finding, not resolved:** the emitter never examines engineering-BLOCKED declines. Its own
+    note of 2026-08-20 says that question is the operator's. That set grows from 7 to 13.
+- **R-CL795-1.** `adaptive_apex/governance/id_registry.py`:
+  - `DESIGN_SPACES` declares SCN, GATE, DD and ESC. The prefixes are chosen a priori and are
+    disjoint from every register prefix.
+  - Beyond the check: `design_index` reads each space from the document that writes it, and
+    raises `RegisterShapeChanged` on a missing or empty source.
+  - `tools/id_namespace.py --check G4` now lists GOV-G4, GATE G4 and SCN G4 and refuses to pick.
+    `--check D5` and `--check E1` no longer read NOTHING ISSUES IT. Nothing is renamed.
+- **R-CL790-2.** A §51.6 BLOCKED record:
+  - In the vault: `03-decisions/ARCH06-Gap-S12-scope-and-instruments-axis.md`.
+  - In the code: `authority.SCOPE_AXIS_GAP`, the disclosure §51.6 asks for. Authority stays
+    GLOBAL.
+- **The step-4 gate after the build.** `scripts/mc_f203_arch_readings.py` now reads RED on E1
+  alone: 0 cells above D5, which is the gap closed. It is entered in
+  `governance/accepted_reds.py` on E1 only, with the reader `f203_print`. **PROVISIONAL as an
+  entry** (R-CL958-1's class rule needs a RED in the recorded run, and that run had none), and
+  routed to amos-assistant with its break-test: E2, E3, B1-B3, X1 or either plant going RED
+  still fails.
+- **Found while building, and logged through the door:** `adopt_authority._ids_in` indexes
+  R-CL881-1 as RULED by 1542, which that line names as *not* ruled. It indexes none of the 20
+  rulings 1542 ratifies.
+
+Plants: `tests/test_cl790_d5_environment_ceiling.py`, `tests/test_cl794_order_only_blocked.py`
+and `tests/test_cl795_design_id_spaces.py`. Each was RED on 076131f6 and is GREEN on the build.

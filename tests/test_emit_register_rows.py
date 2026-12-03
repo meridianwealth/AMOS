@@ -40,6 +40,18 @@ from scripts.emit_register_rows import (
 
 _ARTIFACT = {"run_date": "2026-08-08", "scenarios": [], "declines": {}}
 
+#: A one-member Milestone 8 register, PLANTED (2026-12-03, CL-794). The live
+#: register has been empty since R-CL794-1 dropped G4-3's NOT_APPLICABLE
+#: label, so case 3's grouping can only be exercised on a plant. G4-3 is used
+#: because it is a real BLOCKED decline, which is what case 3 selects from.
+PLANTED_REGISTER = ("G4-3",)
+
+
+def _plant_register(monkeypatch):
+    import adaptive_apex.runtime.universe_applicability as ua
+    monkeypatch.setattr(ua, "not_applicable_at_current_scope",
+                        lambda: PLANTED_REGISTER)
+
 
 def _fixture_rows():
     """Two real-shaped register rows, one of them #54."""
@@ -127,29 +139,39 @@ def test_suppressed_candidates_are_reported_rather_than_dropped(tmp_path):
 def test_the_open_row_54_suppresses_its_four_and_the_closed_47_suppresses_none():
     """**Why suppression is part of step 9, and why only OPEN rows suppress.**
 
-    #54 is open and covers J1-1, A5-3, B3-1 and G2-4 — four of the six
+    ~~#54 is open and covers J1-1, A5-3, B3-1 and G2-4 — four of the six
     demoted. An emitter without suppression re-raises all four on its first
-    run against a register that already has them.
+    run against a register that already has them.~~
+
+    *Dated note, 2026-12-03 (CL-794, R-CL794-1, F203; RATIFIED by Hussain as recommended, ledger addendum 1542 item 3):* J1-1, A5-3, B3-1 and G2-4 (and A1-3) are re-routed SCENARIO_DEFECT
+    -> BLOCKED on their own unblockers, so they are no longer raisable as
+    defects at all and cannot show suppression. The claim this test makes is
+    unchanged and is now shown on two scenarios still raisable as defects:
+    an OPEN row covering C4-1 and C4-2 suppresses them. Kept under its old
+    name so the collected count does not move.
 
     #47 is CLOSED 2026-08-06 and mentions A1-2 and A1-3 as context, 3,800
     characters into its body. It must NOT suppress them: a closed row covering
-    scenarios that still decline is the finding, not a reason to stay quiet."""
+    scenarios that still decline is the finding, not a reason to stay quiet.
+    A1-2 is still a §46.3(c) defect, so it still carries that half."""
     rows = [
         ("47", "| 47 | Apex has no staleness control: A1-2, A1-3 | Arch | x "
                "| ☑ **CLOSED 2026-08-06** |"),
-        ("54", "| 54 | J1-1, A5-3, B3-1, G2-4 discriminate only on an order "
-               "being placed | Eng | x | ☐ Open |"),
+        ("54", "| 54 | C4-1, C4-2 retired under R-CER-1 | Eng | x | ☐ Open |"),
     ]
     result = build_candidates(_ARTIFACT, _ARTIFACT, rows)
 
     suppressed = {sid: c["suppressed_by"]
                   for c in result["suppressed"] for sid in c["scenario_ids"]}
-    assert suppressed == {"J1-1": "54", "A5-3": "54",
-                          "B3-1": "54", "G2-4": "54"}
+    assert suppressed == {"C4-1": "54", "C4-2": "54"}
 
     raised = {sid for c in result["candidates"] for sid in c["scenario_ids"]}
-    assert {"A1-2", "A1-3"} <= raised, (
-        "a CLOSED row silenced two scenarios that still decline")
+    assert "A1-2" in raised, (
+        "a CLOSED row silenced a scenario that still declines")
+    # The re-routed five are BLOCKED on engineering work, which this emitter
+    # does not examine (its own 2026-08-20 note: that question is the
+    # operator's). Recorded so the move is visible here, not inferred.
+    assert not raised & {"A1-3", "A5-3", "B3-1", "J1-1", "G2-4"}
 
 
 def test_a_closed_row_never_suppresses():
@@ -179,30 +201,41 @@ def test_without_suppression_the_same_six_would_all_be_raised():
     reddens a test that does not care about the number. A rise is fine and
     expected as more retirements are recorded; a FALL is what would hollow
     out the suppression test above.
+
+    *Dated note, 2026-12-03 (CL-794, R-CL794-1, F203; RATIFIED by Hussain as recommended, ledger addendum 1542 item 3):* ~~`len(defects) >= 6`~~ — 10 -> 5 by a RULED re-route, not a
+    hollowing: the five order-only scenarios left SCENARIO_DEFECT for BLOCKED.
+    The floor is re-expressed as what the suppression test above actually
+    needs: every scenario it names is raisable with no suppression, so its
+    suppression cannot be passing on an empty set.
     """
     result = build_candidates(_ARTIFACT, _ARTIFACT, [])
     defects = [c for c in result["candidates"]
                if c["route"] == Route.SCENARIO_DEFECT.value]
-    assert len(defects) >= 6, (
-        f"only {len(defects)} defect rows are raisable, below the six this "
-        "control needs. The suppression test above would now pass because "
-        "nothing was raisable rather than because suppression worked.")
+    raisable = {sid for c in defects for sid in c["scenario_ids"]}
+    assert {"A1-2", "C4-1", "C4-2"} <= raisable, (
+        f"only {sorted(raisable)} are raisable as defects; the suppression "
+        "test above would now pass because nothing was raisable rather than "
+        "because suppression worked.")
     assert not result["suppressed"]
 
 
 def test_a_scenario_that_now_scores_is_not_raised_at_all():
     """The cycle completed, so there is nothing to raise — it clears silently
-    and is counted in the silent total rather than dropped."""
+    and is counted in the silent total rather than dropped.
+
+    *Dated note, 2026-12-03 (CL-794, R-CL794-1, F203; RATIFIED by Hussain as recommended, ledger addendum 1542 item 3):* ~~J1-1~~ -> A1-2: J1-1 is BLOCKED now, not a defect, so the
+    defect path this test exercises no longer reaches it. A1-2 is still a
+    §46.3(c) defect and takes the same path."""
     scored = {"run_date": "2026-08-08",
-              "scenarios": [{"scenario_id": "J1-1", "verdict": "PASS"}],
+              "scenarios": [{"scenario_id": "A1-2", "verdict": "PASS"}],
               "declines": {}}
     result = build_candidates(_ARTIFACT, scored, [])
     raised = {sid for c in result["candidates"] for sid in c["scenario_ids"]}
-    assert "J1-1" not in raised
-    assert any("J1-1" in s for s in result["silent"])
+    assert "A1-2" not in raised
+    assert any("A1-2" in s for s in result["silent"])
 
 
-def test_case_3_emits_the_m8_register_as_one_grouped_row():
+def test_case_3_emits_the_m8_register_as_one_grouped_row(monkeypatch):
     """#54's precedent: several scenario ids in a single row.
 
     **RE-ROUTED 2026-08-18 (R-COV-13).** ~~`route == OUT_OF_SCOPE_REGISTER`~~ —
@@ -215,6 +248,20 @@ def test_case_3_emits_the_m8_register_as_one_grouped_row():
     disagrees with what the route derives — which is the whole point of the
     override and the reason it is spelled out here rather than inherited.
     """
+    # *Dated note, 2026-12-03 (CL-794, R-CL794-1, ledger addendum 1542 item
+    # 3):* G4-3, the register's last member, lost its NOT_APPLICABLE label,
+    # so the live register is EMPTY and case 3 rightly emits no row (asserted
+    # first). The grouping and owner claims are then shown on a PLANTED
+    # one-member register, G4-3 itself, which is BLOCKED as case 3 requires.
+    # Planted through `monkeypatch`, because case 3 consults the register
+    # rather than copying it, so the plant is the honest way in.
+    import adaptive_apex.runtime.universe_applicability as _ua
+    assert not _ua.not_applicable_at_current_scope()
+    assert not [c for c in build_candidates(_ARTIFACT, _ARTIFACT, [])["candidates"]
+                if c["route"] == Route.BLOCKED.value and c["unblocked_by"] is None
+                and c["owner"] == "Architecture"], (
+        "an empty register still emitted a grouped row")
+    _plant_register(monkeypatch)
     from adaptive_apex.runtime.universe_applicability import (
         not_applicable_at_current_scope)
 
@@ -248,7 +295,7 @@ def test_case_3_emits_the_m8_register_as_one_grouped_row():
         "point (Engineering cannot trade a second instrument) has been lost")
 
 
-def test_case_3_does_not_sweep_in_the_engineering_blocked_scenarios():
+def test_case_3_does_not_sweep_in_the_engineering_blocked_scenarios(monkeypatch):
     """**THE SELECTOR MOVED FROM ROUTE TO REGISTER MEMBERSHIP, AND THIS IS WHY.**
 
     Before R-COV-13 the ten WERE the whole of `OUT_OF_SCOPE_REGISTER`, so the
@@ -257,6 +304,10 @@ def test_case_3_does_not_sweep_in_the_engineering_blocked_scenarios():
     wiring. Selecting on the route alone would group those into the Milestone 8
     row and hand them an owner who is not waiting on them.
     """
+    # *Dated note, 2026-12-03 (CL-794, R-CL794-1):* the live register is
+    # empty since G4-3 lost its label; the control runs on a planted
+    # one-member register (see `_plant_register`).
+    _plant_register(monkeypatch)
     from adaptive_apex.runtime.universe_applicability import (
         not_applicable_at_current_scope)
     from adaptive_apex.scenarios.apex_harness_m11 import classify, scenario_ids
@@ -270,8 +321,12 @@ def test_case_3_does_not_sweep_in_the_engineering_blocked_scenarios():
         "nothing — it needs at least one BLOCKED decline outside the register")
 
     result = build_candidates(_ARTIFACT, _ARTIFACT, [])
+    # ~~`if c["route"] == Route.BLOCKED.value][0]`~~ 2026-12-03: that took the
+    # FIRST BLOCKED row, which is a data-source row when the register row is
+    # absent; the M8 row is the one carrying the register's members.
     m8 = [c for c in result["candidates"]
-          if c["route"] == Route.BLOCKED.value][0]
+          if c["route"] == Route.BLOCKED.value
+          and set(c["scenario_ids"]) == set(not_applicable_at_current_scope())][0]
     assert not set(m8["scenario_ids"]) & engineering_blocked, (
         f"case 3 swept in {sorted(set(m8['scenario_ids']) & engineering_blocked)}"
         " — these are blocked on work engineering can actually do")
@@ -489,12 +544,16 @@ def test_the_override_refusal_fires_on_a_redundant_one():
                 owner="Architecture")["owner"] == "Architecture"
 
 
-def test_the_m8_row_was_not_touched():
+def test_the_m8_row_was_not_touched(monkeypatch):
     """Its override already stood. This act adds three rows beside it and
-    changes nothing about it."""
+    changes nothing about it.
+
+    *Dated note, 2026-12-03 (CL-794, R-CL794-1):* run on the planted
+    one-member register, the live one being empty since G4-3 lost its label."""
+    _plant_register(monkeypatch)
     result = build_candidates(_ARTIFACT, _ARTIFACT, [])
     m8 = next(c for c in result["candidates"]
-              if set(c["scenario_ids"]) == REGISTER_GATED)
+              if set(c["scenario_ids"]) == set(PLANTED_REGISTER))
     assert m8["owner"] == "Architecture"
     # ~~10~~ 2 from 2026-08-20; see case 3 above. The OWNER is what this test
     # guards and it is unmoved: the row still says Architecture against a

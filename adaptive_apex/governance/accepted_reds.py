@@ -412,7 +412,27 @@ def _rcl1015_print(out: str) -> Set[str]:
     return red
 
 
+def _f203_print(out: str) -> Set[str]:
+    """`scripts/mc_f203_arch_readings.py` (F203 / CL-790, CL-794): one line `criteria {'E1': .., ...}`, a
+    Python dict of every criterion and both plants, each True when it holds. Every False key is its own
+    clause (a plant key is True when the plant read RED as required, so a False there is a plant that stopped
+    firing). No criteria line, or one that does not parse to a dict of booleans, reads UNREADABLE."""
+    import ast
+    for line in out.splitlines():
+        if line.startswith("criteria "):
+            try:
+                crit = ast.literal_eval(line[len("criteria "):].strip())
+            except (ValueError, SyntaxError):
+                return {UNREADABLE}
+            if not isinstance(crit, dict) or not crit or not all(
+                    isinstance(v, bool) for v in crit.values()):
+                return {UNREADABLE}
+            return {k for k, v in crit.items() if not v}
+    return {UNREADABLE}
+
+
 READERS: Dict[str, Callable[[str], Set[str]]] = {
+    "f203_print": _f203_print,
     "size_verdict_print": _size_verdict_print,
     "cl697_print": _cl697_print,
     "cl742_print": _cl742_print,
@@ -476,6 +496,13 @@ ACCEPTED: Dict[str, AcceptedRed] = {
     # D1, D4, or a D3 reason at q > 0 still FAILS
     "scripts/mc_rcl1015_1_record_check.py": AcceptedRed("R-CL1015-1", 1527, "2026-12-02",
                                                         frozenset({"D2", "D3 at q=0"}), "rcl1015_print"),
+    # R-CL790-1, CL-790 RATIFIED in addendum 1542 item 2 (F203, session A2, 2026-12-03; PROVISIONAL as an entry,
+    # self-resolved under addendum 718 and routed to amos-assistant with its break-test). E1 pre-registered
+    # "exactly 25 cells above D5 on the shipped resolver": a measurement of the gap the ruled build CLOSED,
+    # and since that build it reads 0, which is the build's own proof, not a fault. E2, E3, B1-B3, X1 or
+    # either plant going RED still FAILS
+    "scripts/mc_f203_arch_readings.py": AcceptedRed("R-CL790-1", 1542, "2026-12-03",
+                                                    frozenset({"E1"}), "f203_print"),
     # mc_cl415_sibling_identity (R-CL415-1, addendum 962, declared 2026-10-28) REMOVED 2026-10-29 by
     # session prod-07, by addendum 979's rule: GREEN again, alone on 77ae5af5's code (2113.5 s); the
     # L1 false alarm it accepted (AHCHY.US) is gone from the live leg, a state change, f1b5f554 the
