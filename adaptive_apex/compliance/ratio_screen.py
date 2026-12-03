@@ -102,6 +102,16 @@ GIC_EXCLUSIONS: Mapping[str, str] = {
     "Tobacco": "tobacco", "Brewers": "alcohol", "Distillers & Vintners": "alcohol",
     "Casinos & Gaming": "gambling", "Aerospace & Defense": "weapons/defense",
     "Movies & Entertainment": "entertainment production",
+    # F218 / CL-875 (R-CL875-1 option r, RULED by Hussain, ledger addendum
+    # 1536): the 17 March 2023 GICS revision moved these out of names the
+    # keys above match. Parity with the pre-2023 map, name for name (S&P DJI
+    # and MSCI, 31 March 2022 change summary): nothing clean before becomes
+    # excluded. Transaction & Payment Processing Services (V, MA) is NOT
+    # added: q2 RULED "no", addendum 1537. The pre-2023 keys stay, because a
+    # vendor may still serve an old-vintage row.
+    "Commercial & Residential Mortgage Finance": "conventional finance",
+    "Specialized Finance": "conventional finance",
+    "Multi-Sector Holdings": "conventional finance",
 }
 
 
@@ -165,7 +175,18 @@ def latest_balance_sheet(fund: Mapping) -> Tuple[Optional[str], Mapping]:
 
 def gic_exclusion(general: Mapping) -> dict:
     """Leg 2: the exclusion list applied from the vendor's GICS codes.
-    Absent code -> UNMEASURED (None), never clean."""
+    Absent code -> UNMEASURED (None), never clean.
+
+    F218 / CL-875 (R-CL875-1 option r, RULED, ledger addendum 1536): the
+    same rule extended from an ABSENT code to an UNKNOWN one. A row reads
+    clean only when its sub-industry name is one the screen knows
+    (`gics_names.KNOWN_SUB_INDUSTRIES`, either vintage, from the standard's
+    own documents). A sub-industry that is absent, renamed, misspelt or of
+    a vintage the screen has not read, and that no key excludes, reads
+    UNMEASURED: a taxonomy revision or a vendor's spelling must fail
+    closed, never read clean (the shipped map read the 2023 names of three
+    excluded sub-industries, and "Movies and Entertainment", as clean)."""
+    from adaptive_apex.compliance.gics_names import KNOWN_SUB_INDUSTRIES
     ind = (general or {}).get("GicIndustry")
     sub = (general or {}).get("GicSubIndustry")
     sector = (general or {}).get("GicSector")
@@ -179,6 +200,12 @@ def gic_exclusion(general: Mapping) -> dict:
                     "basis": f"GICS {key!r} -> {GIC_EXCLUSIONS[key]} "
                              "(equity_screen.py's exclusion list, applied "
                              "from the vendor's GICS code)"}
+    if sub not in KNOWN_SUB_INDUSTRIES:
+        return {"excluded": None, "category": None,
+                "basis": f"GICS sub-industry {sub!r} (sector {sector!r} / "
+                         f"industry {ind!r}) is not a GICS sub-industry name "
+                         "this screen knows (vintage unknown): UNMEASURED, "
+                         "fail-closed (unknown is not clean)"}
     return {"excluded": False, "category": None,
             "basis": f"GICS sector {sector!r} / industry {ind!r} / "
                      f"sub-industry {sub!r} not on the exclusion list"}

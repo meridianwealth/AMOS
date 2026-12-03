@@ -216,23 +216,21 @@ KNOWN_EXCLUDED = (
               (_FIN, "Insurance", "Property & Casualty Insurance"), True),
     KnownCase("<consumer lender>", "conventional finance", None,
               (_FIN, "Consumer Finance", "Consumer Finance"), True),
-)
-
-#: GICS 2023 known cases the GICS path MISSES today: fault CL-875 (the map
-#: is keyed on pre-2023 names; S&P DJI / MSCI release 2022-03-31, effective
-#: 2023-03-17: "Thrifts & Mortgage Finance" discontinued, "Commercial &
-#: Residential Mortgage Finance" added under the group "to be renamed
-#: Financial Services"). Declared, not hidden: the pin below is EXACT, so the
-#: fix (the screen owner's) turns it red and retires this tuple in the same
-#: act, which is xfail(strict=True)'s contract kept in a green test.
-#: "Transaction & Payment Processing Services" is NOT here: V and MA are
-#: LOOK in the TABLE ("boards split"), so it has no known answer.
-KNOWN_GICS_MISSES = tuple(
+) + tuple(
+    # F218 / CL-875 (R-CL875-1 option r, RULED, ledger addendum 1536): the
+    # three GICS 2023 cases the map missed until the fix, retired here from
+    # the former KNOWN_GICS_MISSES as that tuple's own test asked (S&P DJI /
+    # MSCI release 2022-03-31, effective 2023-03-17). "Transaction & Payment
+    # Processing Services" is NOT here: V and MA are LOOK in the TABLE, and
+    # q2 (MSCI Islamic's group 4020) was RULED "no", addendum 1537.
     KnownCase(f"<{sub}, GICS 2023>", "conventional finance", None,
               (_FIN, "Financial Services", sub), True,
-              "CL-875: no key matches the 2023 name")
+              "CL-875: a 2023 name, keyed since F218")
     for sub in ("Commercial & Residential Mortgage Finance",
                 "Specialized Finance", "Multi-Sector Holdings"))
+
+#: The CL-875 cases, by symbol: KNOWN_GICS_MISSES retired into KNOWN_EXCLUDED.
+CL875_RETIRED = tuple(c.symbol for c in KNOWN_EXCLUDED if "CL-875" in c.why)
 
 #: Categories with NO known case on a path, each with its reason: a declared
 #: gap, never a silent one (R4 clause (b)).
@@ -319,13 +317,15 @@ class TestKnownBusinessCases:
         from adaptive_apex.compliance.ratio_screen import gic_exclusion
         assert gics_path_breaches(KNOWN_EXCLUDED, gic_exclusion) == []
 
-    def test_the_gics_2023_misses_are_exactly_the_declared_cl875_set(self):
-        """CL-875, pinned EXACTLY: a new miss reds this test, and so does the
-        fix. On the fix, retire KNOWN_GICS_MISSES into KNOWN_EXCLUDED."""
+    def test_the_cl875_gics_2023_cases_are_retired_into_the_known_excluded_set(self):
+        """CL-875, fixed by F218 (addendum 1536): the three 2023 names that
+        the map missed are now KNOWN_EXCLUDED cases, each excluded under its
+        own category; the former EXACT pin of the misses is retired with
+        them, as it asked."""
         from adaptive_apex.compliance.ratio_screen import gic_exclusion
-        got = [b[0] for b in gics_path_breaches(KNOWN_GICS_MISSES,
-                                                gic_exclusion)]
-        assert got == [c.symbol for c in KNOWN_GICS_MISSES]
+        assert len(CL875_RETIRED) == 3
+        retired = [c for c in KNOWN_EXCLUDED if c.symbol in CL875_RETIRED]
+        assert gics_path_breaches(retired, gic_exclusion) == []
         assert gic_exclusion(_gics((_FIN, "Financial Services",
                                     "Diversified Financial Services"))
                              )["excluded"] is True   # the twin still caught
