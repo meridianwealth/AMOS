@@ -118755,3 +118755,15 @@ LEFTOVERS: CL-810 (g), the share of our own IOC entries ending short, stays grad
 LEFTOVERS: F23's triangle has no scheduled caller (CL-181) — `CL-181`
 
 FILES. `adaptive_apex/execution/live_kraken_adapter.py`, `adaptive_apex/runtime/live_bot.py`, `adaptive_apex/runtime/order_race_harness.py`, `scripts/postonly_probe_run.py`, `scripts/mc_f28_live_path.py`, `scripts/f23_race_triangle.py`, `tests/test_cl1034_dust_floor_unread.py` (new), `tests/test_cl810_live_path_residue_def.py` (new), `research/R-CL810-order-race-residue.md` (section 7), `artifacts/cl810_build/f28_arena_classes_after.json` (new), all in 94e9845b; `MILESTONE_LEDGER.md` (this addendum, and the dated note under addendum 628).
+
+## Addendum 1593 — R-CL768-1 RULED by Hussain, "recommendation taken for 768-1": A', a ruled git form behind a wrapper refuses from landing, as built at 6b543175, with a transcript replay before any future widening of R-LAW-2's matching (session amos-assistant; 2026-12-03)
+
+**What was presented.** R-CL768-1 (F121 / CL-768; note `research/R-CL768-1-wrapped-form-four-steps.md`, ask_readiness READY at 462296f1: prereg 1ee8fd73, results da2146fb, verify 35/35; four steps by A5, dated note under addendum 1327's neighbour P1 line 107061). The question: does a ruled form behind a wrapper (`timeout`, `env` and the like) refuse from landing, or get its own report-only week? Step 1: since 6b543175, 0 of 20 refusal rows rest on a wrapper, and `judge` matches 0 of 646 wrapped calls in 28,835. Step 3 recommends A': refuse from landing as built, with a transcript replay before any future widening of R-LAW-2's matching. Step 4: gate `scripts/mc_rcl768_1_wrapped_enforce.py` read RED as registered (v1: 110 misses, all a `timeout 60 --` draw that runs a program named `--`, so the world's label was wrong), and GREEN on the repaired world (v2: 0 false refusals and 0 misses over every wrapper, 3 seeds). Nothing that runs changes.
+
+**What is ruled.** Hussain, verbatim: *"recommendation taken for 768-1"*. A' is confirmed, PROVISIONAL no longer. **Not covered by these words:** the v2 world repair, PROVISIONAL under section 46.3's route. The assistant asked for both and his words name the recommendation; by the one-yes-does-not-answer-two rule the repair stays PROVISIONAL and is asked again on its own.
+
+RULINGS: CL-768 RULED by Hussain, *"recommendation taken for 768-1"* (R-CL768-1: A', refuse from landing as built, a transcript replay before any widening). The v2 gate-world repair (section 46.3) stays PROVISIONAL, asked separately.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
