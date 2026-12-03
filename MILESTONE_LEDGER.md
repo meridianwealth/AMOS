@@ -118050,3 +118050,41 @@ LEFTOVERS:
 - tools/verify_citations.py (CL-1013) refuses an addendum citing a test file deleted on purpose, so this addendum names that file by its row rather than its path — `LIMIT — the same retired-name reading, absent from the citation gate, routed to amos-assistant`
 
 FILES. `adaptive_apex/governance/handoff_check.py` (`_deleted_at`, `retired_tests`, `verify`), `tests/test_cl1052_retired_test_named.py` (new), `research/R-CL1052-retired-test-named.md` (new), all 33b54f91; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (c6b028d1, the door's lines); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: row CL-1052 (25258015).
+
+## Addendum 1570 — F274 / CL-1049 BUILT at b1af33d5: every process that imports `adaptive_apex` owns what it makes as its user, not as BUILTIN\Administrators, so what the S4U tasks make is removable by any session of the user (session A4, worktree wt-A4, 2026-12-03)
+
+Session A4, worktree wt-A4. Cluster F274-NIGHTLY-SCRATCH-UNREMOVABLE, row CL-1049 (eng, needs_ruling no; door lines b974d1fa, vault 71315e8d). Build b1af33d5. Note `research/R-CL1049-s4u-default-owner.md`.
+
+**The row (R4, file and quote).** Vault `05-build/open-items.md` CL-1049: *"13,517 harness scratch folders at the top of `%TEMP%` ... are denied to every ordinary session, listing and owner query alike, so neither the run that made them nor `tools/scratch_sweep.py --apply` can remove them, and they grow daily"*. `adaptive_apex/governance/scratch.py` `sweep`: *"A root with no readable owner record ... is kept and listed"*. Answered at R4 step 1, our own store.
+
+**Measured (derived from data, 2026-12-03 ~10:10-10:40Z).**
+- Owners of the newest 3,000 files under the live tree's `data/`: 2,979 `S-1-5-32-544 BUILTIN\Administrators` (the S4U loops' writes, e.g. `data/cache/CRL_US_1h.provenance.json`), 21 `ADAPTIVE_APEX\info` (interactive sessions' notice files). The S4U tasks' default owner is Administrators. This answers the E question CL-1041 carried (addendum 1560) by measurement, with no probe task.
+- This session's token: BUILTIN\Administrators "Group used for deny only". The `mkdtemp` DACL is SYSTEM, Administrators, OWNER RIGHTS (CPython gh-118486, CVE-2024-4030), so an Administrators-owned folder opens for no ordinary session.
+- 29 python processes in session 0 refuse even a limited query from this session (error 5).
+- A changed default token field (`TokenPrimaryGroup`) is read back by a child and by a python->cmd->python grandchild.
+
+**Differential.** (G-a) S4U default owner Administrators: fits the store. (G-b) another user: ruled out (paths and readable siblings answer `info`). (G-c) leaking alone: true but not the gap, since an interactive leak is removable by the next interactive sweep.
+
+**Gap (R3).** The estate's two logon types disagree on who OWNS what they make. Anything an S4U process leaks where the DACL rests on the owner is removable only by a token with Administrators enabled, which no session has.
+
+**Built (b1af33d5).** New `adaptive_apex/token_owner.py`: `own_as_user` sets the process token's default owner to its user SID when it differs, never raises, and records `set`, `unchanged`, `refused`, `unknown` or `unsupported` on `LAST`. Wired once in `adaptive_apex/__init__.py` (`adaptive_apex.TOKEN_OWNER`), so every entry point a task starts, and one written tomorrow, is covered without an edit; children inherit the token copy. Import cost about 3 ms; the governance package is not loaded. What the mechanism does that the check does not require: it changes ownership of EVERY object the S4U processes and their children make (data files, caches, worktrees, pytest bases), not only temp folders, and it re-proves itself every night: the two real-token tests run in the nightly's own S4U suite.
+
+**Classification.** Engineering. No money, order, universe, compliance, amendment, append-only rewrite, external send or new number in a decision path. Nothing in the code grants or checks access by owner (only `low_integrity.py`'s integrity label, untouched).
+
+**Research.** Graded sources in the note. Arguing the other way: Microsoft KB 947721 (UAC makes the user the owner of locally created objects) and Task Scheduler's "Limited" (a least-privileges token); our store contradicts both for S4U on this machine. The disagreement is carried; the mechanism holds under either reading because it sets the owner explicitly.
+
+**Agreement:** store, CPython DACL and the OWNER RIGHTS rule agree on the cause and the cure; inheritance is measured on a sibling default field, and the owner field itself is proved only where the token differs, by the nightly's S4U run.
+
+**Tests.**
+- `tests/test_cl1049_token_owner.py`, new: 7 collected, 7 passed; on HEAD 7 of 7 failed (ImportError, no mechanism).
+- Focused (`tools/suite_time.py focused`, test-select-4, loop census added): 226 collected, 226 passed.
+
+RULINGS: none yet; none needed. Removing the folders already made is the operator's elevated act (CL-664's `--apply`), not a ruling.
+
+FILES. `adaptive_apex/token_owner.py` (new), `adaptive_apex/__init__.py`, `tests/test_cl1049_token_owner.py` (new), `research/R-CL1049-s4u-default-owner.md` (new), all b1af33d5; `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: row CL-1049.
+
+LEFTOVERS:
+- `LIMIT — the 13,521 folders already made stay until the operator runs tools/scratch_sweep.py --apply from an elevated shell, an external act`
+- `LIMIT — the owner change is proved under S4U only when a release carrying b1af33d5 runs the 02:30 nightly; read its two real-token tests`
+- `LIMIT — the Bridge task runs another repository and does not import adaptive_apex`
+- `LIMIT — no health component reads adaptive_apex.TOKEN_OWNER in the standing loops`
