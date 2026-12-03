@@ -36,7 +36,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Callable, Container, Dict, Iterable, List, Optional, Sequence, Tuple
 
 #: The F203 cluster: the ARCH-06 ratifications he kept (0766b79b, the third kind).
 KEPT_CLUSTERS: Tuple[str, ...] = ("F203-",)
@@ -168,13 +168,21 @@ SELF_ID = re.compile(r"(?<![A-Za-z0-9-])R-(?:CL|F)\d+-\d+[a-z]?(?![A-Za-z0-9])")
 HIS_RULING = re.compile(r"\b(?:RULED|RATIFIED|CONFIRMED)\b[^.;]{0,20}\bby (?:Hussain|him)\b", re.I)
 
 
-def self_resolved_ids(addendum_text: str = "", provisionals_text: str = "") -> List[str]:
+def self_resolved_ids(addendum_text: str = "", provisionals_text: str = "", *,
+                      his: Container[str] = ()) -> List[str]:
     """The ruling-ask ids a build declares SELF-RESOLVED, in first-seen order: each id in a clause of the
     addendum's RULINGS paragraphs (its own and each dated note's, struck text removed, split by the sitting's
     own `_clauses`) that carries the sitting's own provisional cue (`alerts.rulings._LEDGER_PROVISIONAL_CUE`:
     self-resolved, provisional, awaiting his confirm) and does not say he ruled it; and every id the hand-off's
     PROVISIONALS section names. `ruling_sentence` is NOT used: it reads what is put TO him (a raise) and reads a
-    build's bare declaration "PROVISIONAL R-CL989-2" SILENT (measured on that text, 2026-12-03)."""
+    build's bare declaration "PROVISIONAL R-CL989-2" SILENT (measured on that text, 2026-12-03).
+
+    F272 / CL-1051 (session A15, 2026-12-03): an id in `his` is never returned. `his` is the set of ids the
+    ledger records as Hussain's ruling (`his_ruled_ids`, read through `adopt_authority.ruled_index`, the one
+    owner). The same-clause test above sees only the clause that self-resolves; a ruling he gave LATER, in a
+    dated note or another addendum (R-CL483-1, self-resolved in 1180's RULINGS and RATIFIED in the note under
+    1180), was read self-resolved, and a close asked a four-step note of a ruling that was his: measured on
+    832dbb53, 34 addenda from 1100 and 42 ids. Empty `his` keeps the old reading, which fails closed."""
     from adaptive_apex.alerts import rulings as RL
     out: List[str] = []
     for para in RL.rulings_paragraphs(addendum_text or ""):
@@ -182,7 +190,15 @@ def self_resolved_ids(addendum_text: str = "", provisionals_text: str = "") -> L
             if RL._LEDGER_PROVISIONAL_CUE.search(clause) and not HIS_RULING.search(clause):
                 out.extend(SELF_ID.findall(clause))
     out.extend(SELF_ID.findall(provisionals_text or ""))
-    return list(dict.fromkeys(out))
+    return [i for i in dict.fromkeys(out) if i not in his]
+
+
+def his_ruled_ids(ledger_text: str) -> frozenset:
+    """F272 / CL-1051: every ruling-ask id the ledger records as Hussain's ruling, read by
+    `adopt_authority.ruled_index` (its RULINGS segments and dated notes, struck text removed). Pure."""
+    from adaptive_apex.governance import adopt_authority as AA
+    _blocks, by_id, _by_add = AA.ruled_index(ledger_text or "")
+    return frozenset(i for i in by_id if i and SELF_ID.fullmatch(i))
 
 
 def readiness_owed(ids: Sequence[str], notes: Sequence[str], claim_notes: Sequence[str] = (), *,
