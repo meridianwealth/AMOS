@@ -1466,6 +1466,32 @@ def _files_line_tests(block: Optional[Tuple[int, str, str]]) -> List[str]:
     return sorted(set(_TESTREF.findall(m.group(1)))) if m else []
 
 
+def _deleted_at(path: str, repo: Path = REPO) -> Optional[str]:
+    """The commit in HEAD's history that deleted `path`, or None when git never recorded a deletion."""
+    p = git("log", "-1", "--format=%H", "--diff-filter=D", "HEAD", "--", path, repo=repo)
+    sha = (p.stdout or "").strip() if p.returncode == 0 else ""
+    return sha or None
+
+
+def retired_tests(sel, *, repo: Path = REPO, exists_f=None, deleted_f=None) -> Tuple[List[str], Dict[str, str]]:
+    """F38 / CL-1052: split T's selection into (kept, {retired file: the commit that deleted it}).
+
+    A selected test file that is absent from disk and whose deletion git records in HEAD's history is RETIRED:
+    a true name (addendum 1237's FILES line names `tests/test_cl135_dial_seed.py` "(deleted)", retired on purpose
+    by f9f3313c), not a wrong one, and pytest cannot run it. It leaves the selection and T names it. A name git
+    never knew is KEPT, so `_tests_static` still fails it as a wrong name. Only an absent file costs a git call."""
+    exists = exists_f or (lambda t: (repo / t).exists())
+    deleted = deleted_f or (lambda t: _deleted_at(t, repo))
+    kept, retired = [], {}
+    for t in sel:
+        sha = None if exists(t) else deleted(t)
+        if sha:
+            retired[t] = sha
+        else:
+            kept.append(t)
+    return kept, retired
+
+
 def _judge_reds(failed, c, a, *, open_rows_f, state, clusters):
     """R-F91-7 (RATIFIED, E0-E6): each red is excused only by an OPEN fault row
     that passes `judge_excuse`; returns (excused, refused, unowned)."""
@@ -2366,6 +2392,9 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     debt = debt_of(cluster, state)                  # E5: reds excused ONTO this cluster
     sel = (select_f or select_tests)(files, extra=_files_line_tests(block) + declared)
     sel = list(dict.fromkeys(list(sel) + [d.split("::")[0] for d in debt]))
+    # F38 / CL-1052: a test file the record deleted on purpose is retired, not a wrong name; it is named in T
+    sel, retired = retired_tests(sel, repo=repo, exists_f=exists_f)
+    out["retired_tests"] = retired
     out["tests"] = sel
     out["debt"] = debt
     excused: Dict[str, dict] = {}
@@ -2397,6 +2426,10 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
                                        work_text_f=work_text_f, head_run_f=head_run_f,
                                        state=state, clusters=clusters, excused_out=excused,
                                        reds_out=reds, phase_f=phase_f)
+    if retired and checks["T"][0] is not None:
+        ok_t, why_t = checks["T"]
+        checks["T"] = (ok_t, f"{why_t}; retired on purpose, not run (CL-1052): "
+                             + ", ".join(f"{t} (deleted at {s[:8]})" for t, s in sorted(retired.items())))
     stores = [f for f in files if (repo / f).exists() and out_of_git_by_ruling(f, repo)]
     if stores and checks["T"][0] is not None:
         ok_t, why_t = checks["T"]
