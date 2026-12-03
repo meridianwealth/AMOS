@@ -210,6 +210,22 @@ def _receipt(run_on: str, outcome: str, note: str, detail: str) -> CheckReceipt:
                         seed=None, inputs_note=note, detail=detail)
 
 
+RUNNER_LOG_REL = os.path.join("data", "health", "runner.log")
+
+
+def _steps_reading(live: str) -> str:
+    """F120 / CL-1029: `nightly_phases.report_line` over runner.log; never raises."""
+    try:
+        from adaptive_apex.health import nightly_phases as _NP
+        path = os.path.join(live, RUNNER_LOG_REL)
+        if not os.path.exists(path):
+            return f"steps UNMEASURED: no runner.log at {path}"
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            return _NP.report_line(fh.read())
+    except Exception as exc:
+        return f"steps unreadable: {type(exc).__name__}: {str(exc)[:160]}"
+
+
 def task_receipt(run_on: str, live: str = ".", shadow: bool = False, *,
                  observed_at: Optional[str] = None, probe_f: Optional[Callable[[], Optional[dict]]] = None,
                  store: Optional[str] = None) -> Tuple[CheckReceipt, str]:
@@ -224,6 +240,9 @@ def task_receipt(run_on: str, live: str = ".", shadow: bool = False, *,
     except Exception as exc:                     # a question never takes the nightly down
         line = f"the scheduler could not be asked: {type(exc).__name__}: {str(exc)[:200]}"
         return _receipt(run_on, "ERROR", note, line), line
+    # F120 / CL-1029: where the last ended night's hours went, from its own
+    # step stamps in runner.log (`nightly_phases`). Words only: no colour.
+    line = f"{line} || {_steps_reading(live)}"
     detail = line
     if shadow and outcome == "AMBER":
         outcome, detail = "SKIPPED", ("SHADOW — not adopted by the detector gate, so not raised; "

@@ -309,6 +309,13 @@ def main() -> int:
     board = HaltBoard()
     receipts = []
 
+    # F120 / CL-1029: every step below is stamped into runner.log when it
+    # starts and when it finishes (`health/nightly_phases.py`), so a night
+    # cut at its limit names the step it was in and where its hours went.
+    from adaptive_apex.health.nightly_phases import Steps as _Steps
+    _steps = _Steps(time.time)
+    _steps.begin()
+    _steps.mark("0")
     # 0. F120 / CL-726 (2026-11-16): the nightly ends ITSELF at its task's own
     # limit, read from the scheduler (no new number). On 2026-11-13 a suite it
     # ran hung; the scheduler cut cmd.exe only, and this process and its pool
@@ -319,12 +326,11 @@ def main() -> int:
     _nt_info = None                          # kept for the forward record's budget (R-CL880-1 B7)
     try:
         _nt_info = _NT.probe()
-        _NT.arm_bound(_nt_info, lambda: (f"after receipt {receipts[-1].question_id} "
-                                            f"({len(receipts)} so far)") if receipts
-                      else "before the first receipt")
+        _NT.arm_bound(_nt_info, lambda: _steps.at_cut(receipts))   # CL-1029: the step, its time, the longest
     except Exception as exc:                 # unbounded, as before; said, never fatal
         print(f"CL-726 bound NOT armed: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
 
+    _steps.mark("1")
     # 1. self-test first: authority rests on tonight's measured recall.
     # I02 HC-BOUNDARY (2026-10-02): the drills run in a TEMPORARY root. They
     # were handed the live health root, so `drill_alive` recorded its twenty
@@ -358,6 +364,7 @@ def main() -> int:
         seed=seed, inputs_note=f"suites={sorted(recalls)}",
         detail=f"self-test recalls: {recalls}"))
 
+    _steps.mark("2")
     # 2. GROUNDED over the real money/ruling stores.
     # I13 HC-GROUNDED-PASS (2026-10-03): this resolved ONE citation written
     # here by hand — Citation("BTC-USD", "bucket", "approved") — and read
@@ -375,6 +382,7 @@ def main() -> int:
     _g_receipts, _g_findings = grounded_step(run_on, board)
     receipts.extend(_g_receipts)
 
+    _steps.mark("3")
     # 3. ALIVE from the loops' own ledgers (age in days via mtime).
     baselines = AliveBaselines()
     for stage, path in LOOP_LEDGERS.items():
@@ -390,6 +398,7 @@ def main() -> int:
                              stage)
         receipts.append(rec)
 
+    _steps.mark("4")
     # 4. PRODUCTIVE: the binding constraint. I15 (2026-10-03, ruling
     # R-14): there is no latency ledger, so days lost stays UNMEASURED and
     # the constraint is reported from the creation funnel in the unit it
@@ -399,6 +408,7 @@ def main() -> int:
     from adaptive_apex.health.funnel_constraint import funnel_constraint_receipt
     receipts.append(funnel_constraint_receipt(run_on))
 
+    _steps.mark("5")
     # 5. CORRECT: fresh-seeded mutation drill on the REAL data gate.
     # I14 HC-DRILL-REAL (2026-10-03): this drilled `_toy_gate`, seven ifs
     # written here that caught the seven planted defects by their planted
@@ -411,6 +421,7 @@ def main() -> int:
     from adaptive_apex.health.drill_real import real_drill_receipt
     receipts.append(real_drill_receipt(run_on, seed))
 
+    _steps.mark("6")
     # 6. THE FULL BANK: every wired monitor, one receipt each (2026-09-05).
     from adaptive_apex.health.monitors import (
         MonitorContext, coverage_of, run_all)
@@ -445,18 +456,21 @@ def main() -> int:
             detail=res.detail))
     mon_cov = coverage_of(results)
 
+    _steps.mark("6b")
     # 6b. I03 HC-STALE-INPUT (2026-10-02): a dated input named in code that
     # has a newer sibling on disk. Three monitors read a September universe
     # snapshot for a month and nothing asked.
     from adaptive_apex.health.stale_inputs import stale_input_receipt
     receipts.append(stale_input_receipt(run_on, ".")[0])
 
+    _steps.mark("6c")
     # 6c. I04 HC-BASELINE-PURGE (2026-10-02): is every liveness sample an
     # observation of the estate? 708 of 1,231 were not — a drill's and a
     # test's — and one deadline read 321 days.
     from adaptive_apex.health.baseline_integrity import integrity_receipt
     receipts.append(integrity_receipt(run_on))
 
+    _steps.mark("6d")
     # 6d. I34 HC-ROW-INTEGRITY (2026-10-02): every row of every store the
     # loops fill parses, a store recorded as never repeating does not
     # repeat, and no date is after the run day. The benchmark planted all
@@ -475,57 +489,67 @@ def main() -> int:
         _row_shadow.append("HC.row.future")
     receipts.extend(row_integrity_receipts(run_on, shadow=tuple(_row_shadow)))
 
+    _steps.mark("6e")
     # 6e. I33 HC-SNAPSHOT-FRESH (2026-10-02): every store no component is
     # wired to, judged on the measured spacing between its own rewrites.
     from adaptive_apex.health.store_liveness import store_liveness_receipt
     receipts.append(store_liveness_receipt(
         run_on, now, shadow="HC.store_liveness" in in_shadow)[0])
 
+    _steps.mark("6f")
     # 6f. I16 HC-DOOR-TALLY and I17 HC-VERDICT-REPLAY (2026-10-02): every
     # door record in the row stores - has it ever rejected, is its value
     # compared with itself, does its verdict follow from what it stored.
     from adaptive_apex.health.door_records import door_receipts
     receipts.extend(door_receipts(run_on))
 
+    _steps.mark("6g")
     # 6g. I05 HC-CLOSURE-SCRIPTS (2026-10-02): is each running loop on the
     # code now on disk? Asked with the daemon manager's own fingerprint.
     from adaptive_apex.health.daemon_code import daemon_code_receipt
     receipts.append(daemon_code_receipt(run_on))
 
+    _steps.mark("6h")
     # 6h. I20 HC-TWO-OWNER (2026-10-02): relations between stores, learned
     # from the stores, named when one breaks - two owners that disagree, an
     # id that joins to nothing, a unit that never came out.
     from adaptive_apex.health.store_invariants import store_relations_receipt
     receipts.append(store_relations_receipt(run_on)[0])
 
+    _steps.mark("6i")
     # 6i. I10 HC-OUTCOME, the repeat-failure half (2026-10-02): a station
     # whose return code is non-zero cycle after cycle.
     from adaptive_apex.health.repeat_failure import repeat_failure_receipt
     receipts.append(repeat_failure_receipt(run_on))
 
+    _steps.mark("6j")
     # 6j. I19 HC-REACH (2026-10-02): a module or a function that has joined
     # what nothing running reaches. The backlog is recorded, not re-alarmed.
     from adaptive_apex.health.reach import reach_receipt
     receipts.append(reach_receipt(
         run_on, shadow="HC.reach" in in_shadow)[0])
 
+    _steps.mark("6k")
     # 6k. I18 HC-BLANK-FIELD (2026-10-02): a slot every row carries and no
     # row fills. The backlog is recorded; what joins it is named.
     from adaptive_apex.health.blank_fields import blank_field_receipt
     receipts.append(blank_field_receipt(
         run_on, shadow="HC.blank_field" in in_shadow)[0])
 
+    _steps.mark("6l")
     # 6l. I36 HC-FIELD-REACH (2026-10-02): a field a store carries that no
     # code and no page reads. The backlog is recorded; what joins it is named.
     from adaptive_apex.health.field_reach import field_reach_receipt
     receipts.append(field_reach_receipt(
         run_on, shadow="HC.field_reach" in in_shadow)[0])
 
+    _steps.mark("6m")
     # 6m. I22 HC-FRESHNESS-WIRE (2026-10-03): the freshness module's answer,
     # per vendor, in missing bars against each venue's calendar.
     from adaptive_apex.health.freshness_wire import freshness_receipt
     receipts.append(freshness_receipt(run_on))
 
+    _steps.mark("6n")
     # 6n. I38b HC-PROTOCOL-LENS (2026-10-04): the estate graded against the
     # EXTERNAL protocol reference, item by item, on reach (6j's census,
     # recomputed above) and exercise (the harness ledger's newest receipts
@@ -535,6 +559,7 @@ def main() -> int:
     receipts.extend(protocol_receipts(
         run_on, shadow="HC.protocol" in in_shadow))
 
+    _steps.mark("6o")
     # 6o. I38c HC-STAGE-PLANTERS (2026-10-04): a planted truth per stage
     # (screen, pilot, intake, allocator) against the REAL stage function in
     # a temporary root, with its honest twin; a probe the stage admits is a
@@ -543,12 +568,14 @@ def main() -> int:
     receipts.extend(stage_plant_receipts(
         run_on, shadow="HC.stage" in in_shadow))
 
+    _steps.mark("6p")
     # 6p. I38d HC-UNVERIFIED-FIGURES (2026-10-04): every published metric
     # block classified by its falsifier — the forward-evidence block the
     # T2 status already carries; a block with none is named.
     from adaptive_apex.health.unverified_figures import unverified_receipt
     receipts.append(unverified_receipt(run_on))
 
+    _steps.mark("6q")
     # 6q. I38e HC-STRUCTURE (2026-10-04): functions longer than any
     # ordinary function here, with stages sharing one frame; the backlog
     # recorded, what joins it named.
@@ -556,6 +583,7 @@ def main() -> int:
     receipts.append(structure_receipt(
         run_on, shadow="HC.structure" in in_shadow)[0])
 
+    _steps.mark("6r")
     # 6r. I56 HC-COMPONENT-VET (2026-10-05, CL-104): the components F17 cannot
     # join are VETTED by reach before any is reported as unimplemented; only a
     # vetted absence or an unwired build is raised. Reads 6j's census.
@@ -563,6 +591,7 @@ def main() -> int:
     receipts.append(vetting_receipt(
         run_on, shadow="HC.components.vetted" in in_shadow)[0])
 
+    _steps.mark("6s")
     # 6s. I52 HC-GOV-INTERVAL (2026-10-05, CL-93): every self-resolved ruling
     # awaiting the owner's confirm, with its age, and AMBER where the sitting
     # cannot see it. In shadow until a sitting has scored a provisional.
@@ -570,6 +599,7 @@ def main() -> int:
     receipts.append(interval_receipt(
         run_on, ".", shadow="HC.governance.interval" in in_shadow))
 
+    _steps.mark("6t")
     # 6t. I51 HC-ARCH-DRIFT (2026-10-05): the reverse lens — a constant whose
     # comment claims its value from a ruling, H-rule or ARCH-06 section is
     # checked against that owner's text; a titled ruling id against the ruling
@@ -578,6 +608,7 @@ def main() -> int:
     receipts.append(cited_values_receipt(
         run_on, ".", shadow="HC.arch.cited_values" in in_shadow)[0])
 
+    _steps.mark("6t-b")
     # 6t-b. F20 / CL-92 (2026-11-20): the same drift read from the RULING. A
     # declared binding from each ruled figure to every site that carries it,
     # both ways: the ruling in force and still saying the quoted words, each
@@ -586,6 +617,7 @@ def main() -> int:
     receipts.append(ruled_figures_receipt(
         run_on, ".", shadow="HC.arch.ruled_figures" in in_shadow)[0])
 
+    _steps.mark("6t-c")
     # 6t-c. F246 / CL-920 (2026-11-20): is a binding ruling's enforcement
     # PROVEN by a recorded plant, or only spelled in a test file? Reads the
     # whole-id links from each ruling to test nodes and code functions and
@@ -597,6 +629,7 @@ def main() -> int:
     receipts.append(ruled_behaviour_receipt(
         run_on, ".", shadow="HC.arch.ruled_behaviour" in in_shadow)[0])
 
+    _steps.mark("6t-d")
     # 6t-d. F263 / CL-989 (2026-12-02, PROVISIONAL R-CL989-2): is a ruled
     # experiment's window over with its reserved exit decision undecided?
     # Reads each declared store under the live root and this tree's ledger;
@@ -622,6 +655,7 @@ def main() -> int:
     except Exception as _rb_exc:
         print(f"RULED-BEHAVIOUR RENEWAL ({run_on}): could not be started — {type(_rb_exc).__name__}: {_rb_exc}")
 
+    _steps.mark("6v")
     # 6v. F24 / CL-99 (2026-10-08): `series/provenance.py` gets its first
     # reader on the creation path. Is each cached series the series its own
     # record describes, and is any of them loaded PAST the prefix R-TB-4
@@ -632,6 +666,7 @@ def main() -> int:
     receipts.append(provenance_receipt(
         run_on, ".", shadow="HC.data.series_provenance" in in_shadow)[0])
 
+    _steps.mark("6v2")
     # 6v2. F43 / CL-873 (2026-11-19): did R-TB-4 REACH the cells the sweep
     # fitted? The loop's own fold (data/loop_state/bg_trusted_prefix.json)
     # named 1,120 of 2,518 cells it could not reach for 15 days and nothing
@@ -642,6 +677,7 @@ def main() -> int:
     receipts.append(trusted_prefix_reach_receipt(
         run_on, ".", shadow="HC.data.trusted_prefix_reach" in in_shadow)[0])
 
+    _steps.mark("6v3")
     # 6v3. F195 / CL-761 (2026-11-19): has the PAPER BOOK gone silent? Two
     # questions over data/tester/telemetry.jsonl. faults: each strategy's
     # LATEST word by cycle, STALE/BLOCKED/STUCK named with the engine's reason
@@ -657,6 +693,7 @@ def main() -> int:
         _pb_shadow.append("HC.paper_book.drought")
     receipts.extend(paper_book_receipts(run_on, ".", shadow=tuple(_pb_shadow)))
 
+    _steps.mark("6u")
     # 6u. CL-20, the general form (2026-10-07, F20 / L14): has each of the
     # checker's OWN questions ever come out the other way — live, or under a
     # benchmark plant? UNPROVEN is named, never called broken; a GREEN streak
@@ -665,6 +702,7 @@ def main() -> int:
     receipts.append(question_proof_receipt(
         run_on, ".", shadow="HC.discrimination.questions" in in_shadow)[0])
 
+    _steps.mark("6w")
     # 6w. F53 / CL-154 (2026-10-08): the CURRENT milestone's done-measures,
     # each read from its own record with its date - MET, NOT_MET, or
     # UNMEASURED with the reason and the distance; rows, never a tally. The
@@ -681,6 +719,7 @@ def main() -> int:
     receipts.append(milestone_receipt(
         run_on, ".", shadow="HC.milestone.stage_exit" in in_shadow)[0])
 
+    _steps.mark("6x")
     # 6x. Ruling 3 under ledger addendum 665 (2026-10-09): did every commit
     # dated run_on come through tools/safe_commit.py? The route stamps the
     # trailer `Commit-Route: safe_commit`; a commit without it after the
@@ -706,6 +745,7 @@ def main() -> int:
             outcome="ERROR", seed=None, inputs_note="gate_budgets raised",
             detail=f"could not run: {type(exc).__name__}: {exc}"))
 
+    _steps.mark("6y")
     # 6y. F66 / CL-205 (2026-10-12): the artifacts folder is append-only by
     # standing rule and nothing watched it - 27 committed records lost a word
     # or were deleted in its history, 12 in one plain commit, each found by
@@ -717,6 +757,7 @@ def main() -> int:
     receipts.append(artifact_records_receipt(
         run_on, ".", shadow="HC.arch.artifact_records" in in_shadow)[0])
 
+    _steps.mark("6z")
     # 6z. F77 / CL-248 (2026-10-14): R5's yearly breadth record (addendum 533,
     # ratified 2026-10-03: "measured yearly ... may never fall") had no
     # scheduler. Due ANCHORED to the first record; on the first night a period
@@ -730,6 +771,7 @@ def main() -> int:
         run_on, ".", live=_LS77.is_live_tree("."),
         shadow="HC.breadth.record" in in_shadow)[0])
 
+    _steps.mark("6zf")
     # 6zf. F101 / CL-346 (RULED addendum 837): do the readers of a per-order
     # fixed fee - the evidence sizer, T2's restatement, creation - carry the
     # SAME flat at each one's size? Paper's share is T2's by ruling 737
@@ -738,6 +780,7 @@ def main() -> int:
     receipts.append(fixed_fee_parity_receipt(
         run_on, ".", shadow="HC.cost.fixed_fee_parity" in in_shadow)[0])
 
+    _steps.mark("6za")
     # 6za. F91 / CL-305 (2026-10-17, addendum 773): is every handed build being
     # FINISHED by its session? STALL (no progress for N run days), ORPHAN (an
     # open row in a closed cluster), RELEASED_OPEN (the claim let go with rows
@@ -749,6 +792,7 @@ def main() -> int:
         run_on, ".", live=_LS77.is_live_tree("."),
         shadow="HC.governance.assignments" in in_shadow))
 
+    _steps.mark("6zg")
     # 6zg. F108 / CL-379 (2026-10-23): is the CURRENT release still on the
     # interpreter and packages it was gated on, and does that interpreter
     # hold the committed requirements.lock? A `pip install -U` between two
@@ -759,6 +803,7 @@ def main() -> int:
     receipts.append(environment_receipt(
         run_on, ".", shadow="HC.release.environment" in in_shadow))
 
+    _steps.mark("6zh")
     # 6zh. F109 / CL-367 (2026-10-26, option A compensation 3 as RULED in
     # addendum 874): every adopt or rollback with no matching ruling, and
     # every place the release state, the release-acts chain, the current
@@ -770,6 +815,7 @@ def main() -> int:
     receipts.append(authority_receipt(
         run_on, ".", shadow="HC.release.authority" in in_shadow))
 
+    _steps.mark("6zi")
     # 6zi. F119 / CL-427 (2026-10-28, ARCH-06 §28.B/C/E v1.7, R-GIT-3 ruled
     # in addendum 931): the live-ready line. FIRST the receipt — the ref, the
     # tags, the promotion chain and the release stamps must agree, and the
@@ -787,6 +833,7 @@ def main() -> int:
     except Exception as _exc:                     # never takes the nightly down
         print(f"PROMOTION ATTEMPT ({run_on}): could not be started — {type(_exc).__name__}: {_exc}")
 
+    _steps.mark("6zj")
     # 6zj. F119 / CL-429 (ARCH-06 §28.F(iii) v1.7, addendum 932): the board's
     # bound trees against the trees git knows — a bound tree removed or moved
     # by hand, a session tree nobody is bound to, a tree holding a junction.
@@ -796,6 +843,7 @@ def main() -> int:
     receipts.append(trees_receipt(
         run_on, ".", shadow="HC.governance.bound_trees" in in_shadow))
 
+    _steps.mark("6zj2")
     # 6zj2. F119 / CL-649 (ARCH-06 §28.F(iii) v1.7, addendum 932): every routed
     # commit's declared session (Commit-Session) against the session the route
     # observed running it (Session-Observed, CL-643), over a week of history.
@@ -804,6 +852,7 @@ def main() -> int:
     receipts.append(identity_receipt(
         run_on, ".", shadow="HC.governance.session_identity" in in_shadow))
 
+    _steps.mark("6zk")
     # 6zk. F120 / CL-434 (C) (RULED, addendum 954): THIS nightly's own
     # scheduled task — its limit, and the result of its last COMPLETED run as
     # the health watcher recorded it between nights (tonight's start has
@@ -815,6 +864,7 @@ def main() -> int:
     receipts.append(task_receipt(
         run_on, ".", shadow="HC.nightly.task_result" in in_shadow)[0])
 
+    _steps.mark("6zl")
     # 6zl. F193 / CL-748 (2026-11-19): H45's gate measurement (ratified,
     # addendum 222) was built and never called. One receipt per gate - the
     # seven G1 doors, G1, KC4 and the final verdict - with its false-
@@ -840,6 +890,7 @@ def main() -> int:
     except Exception as _exc880:                              # noqa: BLE001
         print(f"H45 LIVE SEPARATION ({run_on}): could not run - {type(_exc880).__name__}: {_exc880}")
 
+    _steps.mark("6zl-b")
     # 6zl-b. F14 / CL-787 (G36 HC-DQ-SLO-WIRE, ratified in addendum 570,
     # built 2026-11-20): the vendor SLO COUNTING. `vendor_slo.aggregate` had
     # no caller but a scenario, so the dated counts G04's threshold is to be
@@ -858,6 +909,7 @@ def main() -> int:
     except Exception as _exc787:                              # noqa: BLE001
         print(f"VENDOR SLO COUNT ({run_on}): could not run - {type(_exc787).__name__}: {_exc787}")
 
+    _steps.mark("6zm")
     # 6zm. F193 / CL-781 (I57 HC-LENS-RECORD, 2026-11-19): the break-test
     # lens's skim and misclassification rates, each with its denominator,
     # beside the two thresholds X24 ratified (read from
@@ -868,6 +920,7 @@ def main() -> int:
     receipts.append(lens_receipt(
         run_on, ".", shadow="HC.governance.lens_record" in in_shadow))
 
+    _steps.mark("7")
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (
@@ -914,6 +967,7 @@ def main() -> int:
     if weekly:
         run_weekly_heavy(run_on, receipts, ladder)
 
+    _steps.mark("8")
     # 8. v8 CAPABILITY light pass (2026-09-09, build steps 15-22): the
     # inventory reconciliation, replay surface, shadow-ledger report,
     # predictive signals and necessity lines — one call, its receipts
@@ -960,6 +1014,7 @@ def main() -> int:
         ledger.append(rec)
     ladder.persist()
 
+    _steps.mark("9")
     # 9. THE FAULT-TO-FIX LOOP (2026-10-05, register row I54): the checker's
     # step runs AFTER tonight's work orders and receipts are persisted, since
     # it reads both — it opens a row per firing condition, closes a row whose
@@ -977,6 +1032,7 @@ def main() -> int:
     print(f"fix loop: opened {_fix_rec['opened']}, closed {_fix_rec['closed']}; "
           f"queue {len(_fix_rec['queue'])} live; states {_fix_rec['by_state']}")
 
+    _steps.mark("9-page")
     # I15 (2026-10-03): the page was rendered from the WHOLE ledger — an
     # all-history minimum per component, so one RED in September coloured
     # a component for ever — for four of the eight checkers, with no work
@@ -1014,6 +1070,7 @@ def main() -> int:
                   f"CL-372): {dict(sorted(ledger.unknown_keys.items()))}")
     except Exception as exc:                        # pragma: no cover
         print(f"CODE: not read ({type(exc).__name__}: {exc})")
+    _steps.mark("10")
     # 10. F230 / R-CL880-1 Part B (B7, PROVISIONAL): the forward record H45's
     # live half reads, written LAST, after every receipt and the page, so a
     # long walk can cost no receipt. Its budget is the step's own, capped by
@@ -1034,6 +1091,7 @@ def main() -> int:
                                    clock=time.monotonic), flush=True)
     except Exception as exc:                        # pragma: no cover
         print(f"FORWARD RECORD ({run_on}): could not run - {type(exc).__name__}: {exc}")
+    _steps.end()
     return 0
 
 
