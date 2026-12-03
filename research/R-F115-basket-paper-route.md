@@ -407,3 +407,75 @@ No source is added and none is regraded.
 | A | Bessembinder (2018), *JFE* (already in the estate, addendum 1022) (line 107) |
 | A | Elton, Gruber & Blake (1996), *RFS*, survivorship bias in mutual fund performance (line 108) |
 | B | Chen & Cai (2025), arXiv 2501.12841, 1/N vs optimised in crypto with costs (line 109) |
+
+---
+
+## Step 1 — break each option of R-CL401-1 alone on our stores (session A1, 2026-12-03)
+
+*Why this runs again.* The dated addition of 2026-11-17 above landed its steps 1, 2 and 3 in one commit
+(7516c3fb), and its simulation ran before any pre-registration, so `tools/ask_readiness.py` cannot read it
+READY (O3, G1). Its content stands. These four steps run again, each in its own commit, and add what that
+addition named as untested: *"the real cross-sectional reversion of our buckets"*. The options are A10's:
+**(a)** no paper route; **(b)** the pooled conventions (1)-(6), with (2) as plain M21 or as TR21; **(c)** as (b)
+but held, never rebalanced.
+
+**Measured on this tree, derived from data:** `research/measure_cl401_step1_breaks.py`, run 2026-12-03 on the
+live stores (cut `ebkt-2026-10-01`, the daily cache, `bg_data_gate.json` of 2026-12-03,
+`bg_bucket_verdicts.jsonl`). Record: `artifacts/cl401_step1_breaks/measure_2026-12-03.json`. The groups are
+those of `scripts/measure_cl401_basket_conventions.py` (its loaders are imported, not copied). Development
+window only, so no holdout is read: crypto 41 members, 903 bars (2023-08-16 to 2026-02-03); equity 70
+members, 861 bars (2022-01-10 to 2025-09-23). Cost is the paper engine's flat side cost (crypto 80 bps,
+equity 5.51 bps).
+
+**(a) No paper route, broken alone.**
+- On the store it costs nothing today. `bg_bucket_verdicts.jsonl` holds 100 rows: 98 `domain_wait`, 2
+  `verdict`, and every one UNMEASURED. No basket has ever been judged.
+- **Break: it is not a standing state.** The newest rows (2026-12-02) read 699 development bars against the
+  verdict's 750-bar domain for crypto and 666 for equity. At one bar a calendar day, crypto reaches the domain
+  in about 51 days (late January 2027); at one a trading day, equity in about 84 (April 2027). After that a
+  passing basket is parked, the discard 459 measured (both planted premium buckets passed ONLY as baskets).
+
+**(c) BH, held, broken alone.**
+- **Break: it stops being the object the verdict judged.** The largest member's weight at the window end is
+  **4.5x 1/N on crypto and 4.0x on equity**. The verdict claimed a bucket-wide premium; a held basket becomes
+  a bet on its few winners.
+
+**(b) with M21, broken alone.**
+- **Break: timing luck, now measured on our stores.** M21's net Sharpe across the 21 possible rebalance days:
+  **crypto 0.297 to 0.339 (a spread of 0.042), equity 0.951 to 0.966 (0.015).** On crypto the choice of a day
+  nothing justifies moves the Sharpe by as much as A10's table moved it between cadences.
+
+**(b) with TR21, broken alone.**
+- Net Sharpe crypto 0.316, equity 0.958: inside the M21 range, as the average of the 21 phases must be. Cost
+  over the window crypto 5.07 %, equity 0.24 % (the same turnover as M21, spread across days). Largest weight
+  1.18x and 1.20x 1/N. Tracking error to the judged object J: 3.3 % and 0.45 % a year.
+- **Break: it removes the dispersion, not the cost, and buys no expected Sharpe by itself.** Its case rests
+  on removing luck, and on rebalancing paying at all, which depends on reversion (below). It also carries 21
+  sub-books of state per basket.
+
+**Every rebalanced option, broken on the reversion it assumes.**
+- A10's planted reversion world is slow: idiosyncratic OU with phi 0.995 (half-life about 140 bars).
+- **Measured on our buckets, the slow kind is NOT there.** The AR(1) phi of each member's log price relative
+  to the group mean: median 0.9960 crypto, 0.9937 equity. Against a null with the bars shuffled jointly (200
+  shuffles, seed 20261203, chosen a priori), the null medians are 0.9955 and 0.9946 and their 5 % points
+  0.9943 and 0.9932. **Both observed medians sit inside the null.** A phi near 1 on a demeaned series is
+  biased low in a finite sample, so the null, not 1, is the comparison.
+- **A short-horizon kind IS there.** The variance ratio at 21 bars of that relative series (VR21, below 1 is
+  reversion): median **0.873 crypto, 0.860 equity**, against null medians 0.966 and 0.966 and null 5 % points
+  0.907 and 0.891. **Both observed medians sit below the null's 5 % point.** 61 % of crypto members and 86 %
+  of equity members read below 1.
+- **Break: the simulation's reversion cell does not represent our buckets.** Our relative prices give back a
+  part of a move within about a month, not slowly over 140 bars. A10's ranking of TR21 over BH "in 100 % of
+  worlds" under reversion was measured on a shape we do not have. Its no-reversion cells are not our shape
+  either.
+
+**(b)(3), the membership clause, broken alone.**
+- Today's gate refuses 43 of the cut's 84 crypto members and 12 of its 82 equity members. A basket frozen at
+  nomination must take the gate's members OF THAT DAY, and a member the gate later refuses must leave, or the
+  basket carries the wrong-asset file the 2026-11-16 measurement found (JUP-USD.CC, a 686x jump).
+- **Break: "fails screening" reaches section 8.** Of the 41 crypto members measured, 40 are in section 8's
+  group A and 1 is not covered (`compliance/crypto_screening.py` `group_of`, a count, never a screening act).
+  A member that leaves on a screening change is a Sharia screening event. This is why
+  `provisional_build.kept_kinds` keeps CL-401 (its row reads *"member substitution when one fails
+  screening"*): the clause is a kept kind, and Hussain's word is owed on it before any build, whatever the
+  recommendation.
