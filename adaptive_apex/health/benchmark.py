@@ -2825,6 +2825,9 @@ FAULT_CLASS: Dict[str, str] = {
     # design: BUILT_DATE needs an optional status word between BUILT and its
     # date
     "CL-1050": "K00:design",
+    # self-resolved test reads his ruling only in the same clause, never the
+    # ruled index
+    "CL-1051": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
