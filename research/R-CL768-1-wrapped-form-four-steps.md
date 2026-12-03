@@ -273,3 +273,24 @@ same seeds; output `research/rcl768_1/step4_miss_classes.json`):
 - Nothing in the gate or the world is changed in this commit. A corrected world, if one is run, is a NEW
   pre-registration with its own commit, and v1's RED stays on the record (R3: the check is not changed to
   accommodate the build; here there is no build, only the world's error, said).
+
+## 7. Step 4 — pre-registration v2: the world's one error repaired (PROVISIONAL)
+
+Written and committed BEFORE the gate is edited. v1's RED (section 6) stays on the record and is not re-scored.
+
+**The repair, and only it.** In v1's world, `--` went after timeout's DURATION operand. GNU's synopsis
+(*"timeout [option]... duration command [arg]..."*) puts the end of options before DURATION. v2 draws timeout's
+`--` (p 0.3, unchanged) BEFORE `60`, and nothing else changes: the wrappers, options, values, inner lists,
+truth, arms, criteria G1 to G5, materiality and run sizes are all v1's.
+
+**Why this is not the check changed to fit the build.** There is no build: 6b543175 is unchanged and nothing is
+built in this act. The v1 world mislabelled 110 draws, a program named `--` scored as `git stash`. That
+mislabelling was measured (section 6) against an A-grade source, before this change was written. This is
+§46.3's repair route for a scenario that is wrong, taken PROVISIONALLY (ledger 0766b79b), and it is surfaced to
+Hussain with R-CL768-1 as its own item.
+
+**Runs.** Seeds 768 and 20261203 (fixed, as v1), then one fresh OS-drawn seed, printed. Artifacts:
+`research/rcl768_1/run3_v2_fixed_seeds.json`, `research/rcl768_1/run4_v2_fresh_seed.json`.
+
+**What each outcome means.** It is v1's reading, unchanged. With the truth label now right for every draw, a G2
+RED would be an unwrapping defect, logged through the door.
