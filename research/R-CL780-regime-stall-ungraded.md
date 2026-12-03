@@ -473,7 +473,7 @@ alarms per 100 healthy nights on a daily writer, while K2's replay of this store
 calendar-shaped spacings raises 2 of 29, and S8 sides with K2. That disagreement belongs
 to ALIVE and is not resolved here.
 
-## 14. After the results: what the build found (dated 2026-12-03, session A6, F211)
+## 14. What the build found after the scoring (dated 2026-12-03, session A6, F211)
 
 Written by the session that took the hand after A1's results (74aa4ba4). Nothing above
 is edited. Each finding below was measured on 2026-12-03, read-only, on the live tree's
