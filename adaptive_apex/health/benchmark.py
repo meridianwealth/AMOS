@@ -2840,6 +2840,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a shadow-capped receipt filed as an unmeasured lens (A15, R-CL920-1 step
     # 1)
     "CL-1055": "K07",
+    # CL-1056: a tool added after CL-853 sets no UTF-8 console before its main
+    # prints (nightly_phases.py)
+    "CL-1056": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
