@@ -117848,3 +117848,50 @@ LEFTOVERS:
 - the emitter never examines declines BLOCKED on engineering work, now 13 of them; its 2026-08-20 note gives that question to the operator — `LIMIT — engineering-BLOCKED declines unexamined by the emitter`
 - a ruling id written only mid-sentence in an addendum's body still resolves nowhere (1542 item 6's R-CL989-2) — `LIMIT — mid-sentence ruling ids unreached`
 - A5 is reached by no state under D5; §28 needs a ceiling above A4 the day an A5 path is built — `LIMIT — A5 unreachable until §28 is amended`
+
+## Addendum 1565 — F272-FOUR-STEP-ENFORCEMENT-GAP / CL-1043 BUILT at 175e710a: a build resting on a self-resolved ruling reading needs a READY four-step note whatever the row's ruling cell says, read again at the close (session A15, worktree wt-A15, 2026-12-03)
+
+Session A15, worktree wt-A15. Cluster F272-FOUR-STEP-ENFORCEMENT-GAP, row CL-1043. This is an engineering row, and no ruling is owed. It was handed by amos-assistant at Hussain's *"yes do it now"*, after his question of 2026-12-03, quoted in the row: *"How are builders able to solv the rulings and build on it without going throughthe four step method?"* Research: `research/R-CL1043-four-step-enforcement.md`.
+
+**The gap (R3).** The readiness check existed only where a ruling HOLDS the cluster, meaning its Needs-a-ruling cell asks Hussain. It ran only once, at the claim (`tools/fold_claim.py`: `if blocking and a.provisional:`). `--provisional NOTE` on a 'no' row was ignored without a word. `handoff_check` read no readiness at all, and the report printed it while refusing nothing. A builder who self-resolved a reading under the 2026-12-01 direction therefore landed and closed with no readiness read. A note READY at the claim could also decay before the close (CL-914).
+
+**What was built, 175e710a:**
+- `adaptive_apex/governance/provisional_build.py`:
+  - `self_resolved_ids` reads the ids a build declares self-resolved. It reads the addendum's RULINGS clauses that carry the sitting's own provisional cue (minus clauses saying he ruled, ratified or confirmed it) and every id in the hand-off's PROVISIONALS. `alerts.rulings.ruling_sentence` was tried first and read a bare declaration SILENT, because it reads raises put to him.
+  - `readiness_owed` requires each id to be carried by a cited note, or a provisional claim-row note, that reads READY now, and each claim-row note to read READY now.
+  - `admit_self_resolved` admits `--provisional` on a cluster no ruling holds only when the note is READY, cites an open row and is no kept kind. The claim row records `kind: self-resolved`.
+- `tools/fold_claim.py` `main`: the admission above, and a line telling every ordinary claim the route.
+- `adaptive_apex/governance/handoff_check.py`:
+  - `provisional_readiness` runs inside check A, on an OPEN hand: the pre-check and the close. It fails closed on an unreadable claims ledger. A CLOSED hand's nightly re-verify does not re-apply it, so no past close is reopened.
+  - `_note_text`, `_note_ready` and `_claim_provisional_notes` are its readers. `verify` routes it through the close-only branch, which reads the builder's session.
+- A first draft carried a cut-over date. That was a judgement on which past builds go unjudged, which would itself have needed four steps, so it was dropped: no new number enters.
+
+**What it does that the check does not require.** It re-reads the claim-row notes at the close, which catches a note that decays. It names which id lacks which note. It fails closed. It exempts the rulings Hussain gave.
+
+**Proof.**
+- `tests/test_cl1043_four_step_enforcement.py`: 13 collected, 13 passed. The plants for the claim path (P1) and the close path (P2) fail on the code at 076131f6 for the stated reasons (a NOT READY note CLAIMED; check A passing). The twins pass, including T (his ruling owes nothing) and a CLOSED hand's re-verify.
+- Gate `scripts/mc_cl1043_four_step_enforcement.py`, on the shipped functions: GREEN on fixed seed 1043 and fresh seed 20261203, C1 = 1.0.
+  - CELL-KEYED (the old rule) is wrong on 21.5% and 22% of worlds.
+  - ONCE-AT-CLAIM is wrong on 6% and 7.17%.
+  - ANY-MENTION is wrong on 6.67% and 6.17%.
+  - The first run's C1 0.97 was one class of world. A claim-row note the addendum did not cite counts as on the record, so the planted truth was corrected, and recorded in the note.
+- Live ledger (`research/cl1043/measure.txt`): 24 of 69 addenda since 1480, dated 2026-12-02 or 12-03, declare self-resolved readings, and 6 would fail. 1521 (R-CL286-2 and R-CL797-1, notes with no step headings) reproduces the row's own measurement.
+- Focused (`tools/suite_time.py focused`): 923 collected, 920 passed. The 3 reds (`test_vault_path` twin, `test_cl754_submit_cost` x2) are git object writes refused in the parallel temp folder. They pass alone, 10 of 10, and touch none of these files. Blast (`scripts/fix_blast.py --base 076131f6`): 113 movers, none from this build: 110 append-only checks SKIPPED to GREEN, WATCH.heartbeat (the live clock), and two LEFTOVER_LOST checks APPEARED for peers' addenda 1557 and 1558, which a sync brought in mid-run, so the run is not a clean A/B of this build alone.
+
+**Consequence, said before it arrives.** Closes QUEUED today are judged by this leg, because the close is the act it guards and the row asks for exactly that. The queued closes whose addenda declare a self-resolved reading without a READY carrier may come back RED to their builders:
+- 1488: R-CL920-1, MINE, F246 close -394. `research/R-CL920-ruled-behaviour-plants.md` reads NOT READY, with only a pre-registration.
+- 1500 and 1513: R-CL987-1.
+- 1515: R-CL825-2.
+- 1521: R-CL286-2 and R-CL797-1.
+- 1534: R-CL588-1.
+
+The cure for each is the four-step note made READY, or cited where it already is. A hand-off whose PROVISIONALS cite the note may already pass.
+
+RULINGS: none yet; none needed. This is an engineering row, and nothing was resolved on Hussain's behalf.
+
+LEFTOVERS:
+- the build closes the row — `FIXED CL-1043`
+- a reading nobody declares (no cue, an ordinary claim) is not seen by this gate, and the sitting's RULINGS reader still raises it — `LIMIT — undeclared readings unseen`
+- six queued closes may come back RED by design, F246 mine among them — `LIMIT — queued closes judged now`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Build 175e710a: `adaptive_apex/governance/provisional_build.py`, `adaptive_apex/governance/handoff_check.py`, `tools/fold_claim.py`, `tests/test_cl1043_four_step_enforcement.py`, `scripts/mc_cl1043_four_step_enforcement.py`, `research/R-CL1043-four-step-enforcement.md`, `research/cl1043/measure.py`, `research/cl1043/measure.txt`.
