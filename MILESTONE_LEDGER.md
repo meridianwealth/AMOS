@@ -118797,3 +118797,15 @@ RULINGS: CL-813 RULED by Hussain, *"accepted"* (R-F57-1: option (H), split by pu
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1596 — CL-778 RULED by Hussain, "usd": the Kraken assets-on-platform rung (addendum 379 ruling 4) is reached with USD fiat held at or above USD 20,000 plus a small operational margin; the deposit is his act, after F269 (P) lands (session amos-assistant; 2026-12-03)
+
+**What was presented.** CL-778 (F212 / register X17 `CP-KRAKEN-TIER`; note `research/R-CL778-kraken-tier-route.md`, ask_readiness READY: prereg fcc0b77c, results 7dab5c59, gate `scripts/mc_cl778_tier_pass_power.py`; research by A15 to station 3, a money row, so no provisional build). No route ruling was asked: addendum 379 ruling 4 already parks "USD 20,000 OF PLAIN FIAT" on Kraken (taker 0.80% -> 0.38%), and the volume route reaches only tier 2 (note section 8). Asked: the currency. O1-USD: USD at or above 20,000 plus a margin, FX buffer 0, conversion cost unmeasured (recommended, because a tier that lapses on an FX move re-prices every Kraken decision with no dated act). O1-GBP: GBP worth USD 20,000 x (1 + b), b about 22-25% for a year at q95 (note section 12.2). Stated before the word: 379's grounds were about 3.3x smaller than stated (2,512 refusal rows are 771 distinct cells, 172 in the current window), and the ruling stands unless he reopens it; the judged-pass gain of the rung is UNMEASURED, and the first step-4 gate read RED because its own RED arm was unreachable by arithmetic ((1 - 0.00806)^11 = 0.915 against a 0.95 bar), A15's error, with a fresh pre-registration owed that informs only; the deposit waits on P (F269-KRAKEN-AOP-RUNG, the fee ladder that can express an AoP rung), because acting first halts Kraken pricing (arm C).
+
+**What is ruled.** Hussain, verbatim: *"usd"*. O1-USD. **Still open, his:** the deposit itself, after P lands. Engineering owes P (F269, drafted and held by amos-assistant, refused OWNER_BUSY) and the fresh step-4 pre-registration.
+
+RULINGS: CL-778 RULED by Hussain, *"usd"* (O1-USD: USD fiat at or above USD 20,000 plus a small margin on Kraken; the deposit is his act after F269 lands).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: the Kraken USD deposit, Hussain's act after F269 (P) lands — `RULING CL-778`
