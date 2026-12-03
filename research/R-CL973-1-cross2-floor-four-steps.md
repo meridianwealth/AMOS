@@ -361,3 +361,134 @@ answer is 2012-03-19, and the gap is Hussain's to accept.
 - vary the world size :: `research/cl973_1/measure_survivor_breadth.out.json` (four 4-year spans and six stress windows, 19 to 1,008 bars), and the gate on three seeds (973, 20261203, 2902255142)
 - try the obvious fix and show it is wrong :: `research/cl973_1/measure_survivor_breadth.py` (the obvious fix, today's roster carried back, puts 8.1% of participation bars on the wrong side of the threshold over 2011-2026 and bounds nothing about 2008) and `research/cl973_1/gate_run_2902255142.json` (the free SPY record: J2 RED, E1 at 1.43x)
 - find the dated entry; never a draft, never chat :: `905f4bc5` (the ruling, a ledger note) and `governance/question_register/answers/r20261111-b88fad4-run5.jsonl` line 23 (the 2026-11-18 re-wording to "label with CROSS-2 from 1993")
+
+## 8. Step 4 — pre-registration, label accuracy from the floor (2026-12-03; committed before any gate code is written or run)
+
+**Why this section exists.** Hussain, relayed by amos-assistant on 2026-12-03: *"measure the accuracy aswell"*.
+Sections 5 and 6 proved the floor (J1) and that the free stand-in for earlier years fails (J2). They did not show
+that CROSS-2's labels from 2012-03-19 on are right. The ask R-CL973-1 stays open until this section's results are in.
+
+**Existing validation, searched first.** `tools/capability_inventory.py --check "regime validation"` finds no module.
+`--check "stress episode"` finds `runtime/cross_asset_panel.py`, `scripts/cross_asset_loop.py` and
+`compliance/shortlist.py`. The panel's docstring says the dislocation state *"fires on every named stress episode in
+its span (2011-08, 2015-08, 2018-02, 2018-12, 2020-03, 2024-08)"* (the F33 measurement, `research/R-F33-cross-asset-panel.md`
+section 2). `research/R-F49-windowed-rho.md` P3 and `scripts/mc_f49_windowed_rho.py` `EVENTS` hold seven dates
+(2011-08-08, 2015-08-24, 2018-02-05, 2018-12-24, 2020-03-09, 2024-08-05, 2025-04-04) and test only that DISLOCATION
+reaches 0.5 near each one. **What is missing from all of them:**
+- no false-alarm rate on calm bars;
+- no bar set before the run;
+- no rule for what an episode is; the dates were picked by hand;
+- the seven dates were used to CHOOSE `RHO_WINDOW` (P3 refused any window that lost one), so a check on those dates
+  alone is not independent of the model's selection;
+- none scores the RISK_OFF_TREND state.
+So nothing on the record measures accuracy, and this gate is not a duplicate. The seven F49 dates are reused here
+only as a disclosed split (below), not as the reference.
+
+**The gate.** `scripts/mc_cl973_1_accuracy.py`. It is committed ALONE after this section and before any scored run.
+Its blob is named in the results. It reads the live tree's held stores and writes only its own run record under
+`research/cl973_1/`.
+
+**L. The labels scored.** These are CROSS-2's top-state labels for every bar of the live I2 panel
+(`data/loop_state/cross_asset_panel_i2.json`) from 2012-03-19 to its last bar. They are computed with the fitted set
+exactly as `scripts/cross_asset_loop.py` `main` fits it:
+- bars before the sweep's first bar: `back_label_rows`, A4's build f782c9ab;
+- bars from the sweep's first bar on: `est.estimate` over the trailing `WINDOW`, as the sweep computes them.
+The gate also reads the live call log (`data/loop_state/cross_asset_regime_calls.jsonl`), takes the last CROSS-2
+row per bar, and records how often it agrees with the recompute. **If they disagree on more than 1% of the bars both
+cover, the run is RED**, because the recompute would not be the record. Basis for the 1%: chosen a priori; F49
+reproduced the log on 1,303 of 1,303 bars. DATA_GAP bars are left out and counted.
+
+Each label carries one information set:
+- **SMOOTHED:** on or before 2020-05-13, inside the fit span; hindsight.
+- **HELD-OUT:** on or after 2020-05-14. These are the FILTERED back-labels and the sweep.
+
+**R. The reference: stress episodes defined by a rule fixed here, on a series CROSS-2 does not read.**
+- **The series.** SPY daily values, `data/cache/SPY_US_daily.csv`. Its values are dividend-adjusted: 1993-01-29
+  reads 24.06, against an unadjusted close near 44.
+- **Drawdown.** `d_t = 1 - P_t / max(P_s, s <= t)`, with the running maximum taken from the file's first row.
+- **Episode.** A stretch from a running-maximum bar (the peak) to the lowest close (the trough) before the next new
+  high, in which `d` reaches at least **0.10**. The window is `[peak, trough]` in trading days.
+- **Which episodes are scored.** Any episode window holding at least one labelled bar. Only its labelled bars are
+  scored.
+- **Calm bar.** A labelled bar outside every episode window with `d <= 0.02`: the market within 2% of its high.
+- **Other bars.** Every other labelled bar (dips under 10%, recoveries) is neither stress nor calm. It is not scored,
+  and it is counted.
+
+R1 bases:
+- The 10% is chosen a priori: it is the market's conventional "correction" threshold, a convention and not a fitted
+  figure.
+- Peak-to-trough is the standard way to date a drawdown.
+- The 2% is chosen a priori: it means "at or near the high", and it keeps recoveries out of the calm set.
+
+**The statistics.**
+- **S1, an episode's stress share:** the share of its labelled bars labelled RISK_OFF_TREND or
+  HIGH_VOLATILITY_DISLOCATION. An episode is **hit** when S1 is at least 0.50.
+- **S2, an episode's dislocation hit:** at least one HIGH_VOLATILITY_DISLOCATION bar in its window.
+- **S3, the calm dislocation false-alarm rate:** the share of calm bars labelled HIGH_VOLATILITY_DISLOCATION.
+- **S4, the calm stress false-alarm rate:** the share of calm bars labelled RISK_OFF_TREND or
+  HIGH_VOLATILITY_DISLOCATION.
+- **S5, the lift:** the stress share pooled over all episode bars, divided by S4.
+
+**The bars, each set a priori.**
+- **K1: at least 0.80 of episodes are hit (S1).** An alarm that misses more than one correction in five does not
+  tell stress from calm. With about six episodes, it allows one miss.
+- **K2: at least 0.80 of episodes have a dislocation hit (S2).** This tests the panel docstring's *"fires on every
+  named stress episode"*. It allows one miss in five, because a slow bear market (the 2022 shape) need not dislocate.
+- **K3: S3 is at most 0.02.** F33 measured DISLOCATION as the top state on 1.0% of held-out days. On calm bars it
+  should be lower, and twice that rate is the most it can be and still be called rare.
+- **K4: S5 is at least 2.0.** This is J2's bar (section 5), carried over unchanged: a label must mark stress at
+  twice its calm rate.
+
+**The bars are applied twice: to ALL labelled bars, and to HELD-OUT bars alone.** Each verdict is recorded. On
+HELD-OUT, K1 and K2 count the episodes with at least one held-out bar, and that N is stated. It is small, and that
+is not hidden. **PASS on accuracy needs all four bars to hold on ALL and on HELD-OUT.**
+
+**Recorded, not judged:**
+- a table for each episode: peak, trough, depth, bars, S1, S2, the lag from the peak to the first dislocation bar,
+  and the lag to the first non-RISK_ON bar;
+- the SMOOTHED-only figures;
+- the confusion counts by state;
+- the 0.10 rule run at 0.05 and at 0.15, to show how sensitive the reference is. These do not enter the verdict;
+- K1 and K2 on the episodes that contain no F49 `EVENTS` date, because those episodes never chose `RHO_WINDOW`;
+- each F49 date (2024-08-05 included, which the 0.10 rule may not count as an episode): the label on that date and
+  within 5 bars after it.
+
+**The plants.** Each must turn at least one named bar RED on ALL.
+
+| Plant | What it is | Must fail |
+|---|---|---|
+| PLANT_SHUFFLED_LABELS | the real labels permuted across the labelled bars (seeded) | K4, on every seed |
+| PLANT_ALL_RISK_OFF | every label RISK_OFF_TREND | K4 (the lift is 1.0) |
+| PLANT_ALWAYS_HVD | every label HIGH_VOLATILITY_DISLOCATION | K3 |
+| PLANT_NEVER_HVD | HIGH_VOLATILITY_DISLOCATION relabelled RISK_OFF_TREND | K2 |
+| PLANT_REFERENCE_SHUFFLED | SPY's daily log returns permuted (seeded), the path rebuilt from its first value, episodes and calm re-derived, real labels | K1 or K4, on every seed |
+
+**The green twin** is the real labels against the real reference. That is the scored run itself.
+
+**The seeds.** Fixed: 973 and 20261203. One fresh seed is drawn at run time and recorded, and no earlier run may
+have used it. Only the two shuffle plants draw on a seed.
+
+**PASS** needs all of:
+- the recompute agrees with the record (L);
+- K1 to K4 hold on ALL and on HELD-OUT;
+- every plant fails as stated, on every seed.
+Anything else is RED, and the RED is kept in the results.
+
+**Materiality.** The extent is structural (J1) and accuracy does not move it. Accuracy decides what the labels from
+the floor may be called in the ask:
+- **PASS:** the ask says CROSS-2's labels from 2012-03-19 match the market's dated stress at the measured hit and
+  false-alarm rates, and recommendation (a) stands.
+- **RED on K1, K2 or K4:** the labels do not mark stress reliably. The ask states the measured rates and adds
+  option **(a′)**: keep the floor, but withhold the back-labels from S1-7's readers until a model passes. Hussain
+  chooses between (a) and (a′).
+- **RED on K3:** the labels over-alarm. The same (a′) applies.
+- **RED on L:** the recompute is not the record. The accuracy is unmeasured, and the ask says so.
+
+**What this cannot show.**
+- SPY's drawdown is the market's own price record, not a regime truth.
+- `participation` (the share of S&P 500 members below their 200-day MA) moves mechanically with an index drawdown,
+  so the agreement is partly built in.
+- The gate measures whether the labels track dated stress. It does not show that the HVD-versus-RISK_OFF split is
+  right, beyond S2.
+- SMOOTHED labels are hindsight. Only the HELD-OUT verdict scores the model as it would have called (Chauvet & Piger,
+  step 2 #5).
