@@ -27,6 +27,12 @@ sum of the members' gross streams; the 1e-12 tolerance is 0.2's, carried. A
 plant, `--plant-linear-mix`, reverts the station to ``p * r`` and must read S1
 RED. No other invariant, threshold or plant moved.
 
+AMENDED 2026-12-03 (F118 / CL-1059, session A7, stated, not silent):
+`--plant-overcharged` takes CL-361's `charge` (it raised TypeError from
+2026-11-17 on), and `--all-plants` counts a plant as caught only on its RED
+verdict line (`_plant_caught`), never on a bare non-zero exit. No invariant
+or threshold moved.
+
     py -3.14 scripts/mc_f12_station.py --run-on 2026-10-20            # gate
     py -3.14 scripts/mc_f12_station.py --run-on 2026-10-20 --twice    # determinism
     py -3.14 scripts/mc_f12_station.py --run-on 2026-10-20 --all-plants
@@ -134,17 +140,29 @@ def s1_bad_bars(st, logret, member_gross, tol: float = 1e-12) -> int:
 
 # --------------------------------------------------------------- the plants
 def _plant_overcharged(member_positions, *, dates, logret, cost, bets=None,
-                       weighting=se.WEIGHTING, omitted=()):
+                       weighting=se.WEIGHTING, omitted=(), charge=None):
+    # *(2026-12-03, F118 / CL-1059:)* takes and passes `charge`, which CL-361
+    # (a+) (2a3f3a9c) added to `se.ensemble`; without it the plant raised
+    # TypeError on the first cell and `--all-plants` read the crash as caught.
     st = _ORIG["ensemble"](member_positions, dates=dates, logret=logret,
                            cost=cost, bets=bets, weighting=weighting,
-                           omitted=omitted)
+                           omitted=omitted, charge=charge)
     singles = [_ORIG["ensemble"]({k: v}, dates=dates, logret=logret,
-                                 cost=cost, omitted={"_": "plant"}).net
+                                 cost=cost, omitted={"_": "plant"}, charge=charge).net
                for k, v in member_positions.items()]
     w = [st.weights[k] for k in member_positions]
     net = tuple(sum(wi * s[i] for wi, s in zip(w, singles))
                 for i in range(len(dates)))
     return dataclasses.replace(st, net=net)
+
+
+def _plant_caught(rc: int, stdout: str) -> bool:
+    """F118 / CL-1059: a planted run is CAUGHT only when it exited non-zero AND
+    printed the gate's RED verdict line. A run that died without a verdict (a
+    crash) proves nothing about any invariant, whatever its exit code."""
+    lines = [ln.strip() for ln in (stdout or "").splitlines() if ln.strip()]
+    verdicts = [ln for ln in lines if ln.startswith(("GREEN:", "RED:"))]
+    return rc != 0 and bool(verdicts) and verdicts[-1].startswith("RED:")
 
 
 def _plant_merge_on_holdout(*a, **k):
@@ -469,9 +487,19 @@ def main() -> int:
         base = [sys.executable, os.path.abspath(__file__), "--run-on", a.run_on,
                 "--seed", str(a.seed), "--cache-dir", a.cache_dir]
         results = {"clean": subprocess.run(base, cwd=REPO).returncode}
+        # ~~results[flag] = subprocess.run(base + [flag], cwd=REPO).returncode~~
+        # ~~bad = [k for k, v in results.items() if (v != 0 if k == "clean" else v == 0)]~~
+        # *(struck 2026-12-03, F118 / CL-1059: an exit code cannot tell a caught
+        # plant from a crashed one; a plant is caught only on its RED verdict)*
+        caught = {}
         for flag in PLANTS:
-            results[flag] = subprocess.run(base + [flag], cwd=REPO).returncode
-        bad = [k for k, v in results.items() if (v != 0 if k == "clean" else v == 0)]
+            p = subprocess.run(base + [flag], cwd=REPO, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
+            sys.stdout.write(p.stdout)
+            sys.stderr.write(p.stderr)
+            results[flag] = p.returncode
+            caught[flag] = _plant_caught(p.returncode, p.stdout)
+        bad = [k for k, v in results.items() if (v != 0 if k == "clean" else not caught[k])]
         ran = len(results) - 1
         print(f"\nALL PLANTS ({ran} run) — " + "; ".join(f"{k} exit {v}" for k, v in results.items()))
         if bad:
