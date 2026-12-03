@@ -118142,3 +118142,34 @@ LEFTOVERS:
 - LIMIT — a family's point prior is false-testable on 8% to 15% of truly untestable daily rows, and a per-family lower bound is a new number, not measured
 - CL-965 (the six withheld entries get a reading once the table's unit is true of every entry)
 - CL-955 (a per-bar-size turnover table, which would let 1h cells be marked)
+
+## Addendum 1572 — F103 / CL-807 BUILT PROVISIONAL at 3ba8a402 on R-CL807-1 (O5): the data gate's missing-bars reading is taken at the JUDGING day and its GATING promotion is HELD; the gate's sidecar is the record served WITH the judged series; the cache census names every sidecar reader outside the door; `data_vendors/storage.py` is declared dormant and guarded. R-CL807-1 is NOT ruled (session A9, worktree wt-A9, 2026-12-03)
+
+Session A9, worktree wt-A9. Cluster F103-CACHE-PAIR-JOINT-READ, row CL-807 (register L06 `CR-CACHE-PAIR-WRITE`), dispatched from batch B-2026-12-03 (Hussain, 2026-12-03: *"approving the batch"*). Built PROVISIONALLY under ledger 0766b79b on `research/R-CL807-cache-readers-and-staleness.md`, which reads READY on `tools/ask_readiness.py` (four steps by A8: s1 0250a8ad, s2 52c1f8f5, s3 5c894fe7, three registered runs, the third GREEN at 4e5b0291). Part (c) is the ruling; parts (a) and (b) are engineering (note section 6). The build is the note's section 17.
+
+**(c) The judging-day reading, the promotion HELD.**
+- `research/data_defects.staleness(sidecar, as_of=None)` counts missing bars at the day the caller passes; absent, at the fetch day as before; a day before the fetch reads UNMEASURABLE, never fresh.
+- `research/data_gate.decide(..., as_of=None)` threads it (function-level claim on `decide` only, so A12's F258 landed beside it in the same file); `research/creation_gate._gate_instrument` passes `as_of=run_on`, the loop's own run day (S8).
+- `config/data_gate_checks.yaml` `stale_missing_bars` **stays SHADOW**. Run 3's evidence (plants 50 of 50, clean false alarms 0 of 14 newly refused in 4,195 judged, I4 PASS) is written in a dated comment. The flip to GATING is one word, by its own dated edit, on the ruling. `stale_age_days` (30, GATING) is unchanged, the interval-blind backstop either way.
+- **Live on landing:** only the SHADOW record's day moves, so `would_refuse` shows what O5 would refuse. That is step 3's fallback in every outcome, so landing it pre-empts no ruling and refuses nothing new. No new number (the tolerance is one venue session, unchanged).
+
+**(a) The pair axis.**
+- `governance/cache_reader_census` (CL-351's census, extended rather than duplicated) gains `pair_sites`; `census()` returns `pair_sites`, `pair_findings`, `pair_stale`. Every function in a standing loop's reach that reads a cache sidecar outside the door is named, JOINT when it takes `served_sidecar`, `read_pair` or `pair_lock`, else declared in `DECLARED_PAIR_READERS` with a reason read in its code, or a finding.
+- Measured on this tree: 11 readers; 1 JOINT (`trusted_series._the_record`); 8 declared, each read by hand; **1 fixed, `creation_gate._sidecar`**, the record the staleness check reads. It now takes the record served WITH the judged series (`market_data.served_sidecar`, CL-359), under both path spellings because the door keys by its absolute path and the gate's root is often `.`; not served, it reads under `pair_lock`.
+- **A CL-351 under-read found and closed:** `series/adjusted_source._read_sidecar` opened a sidecar with a plain `open`, invisible to the census because a `resolve_sidecar` path names no cache token. The plain-read rule now also counts a sidecar target; the site reads through `read_shared_text`.
+
+**(b) Dormancy.** `data_vendors/storage.py` is declared DORMANT in its docstring (R-CL61 section 4's 1,302 of 1,315 `os.replace` failures under readers is why its writer is not declared safe). `cache_reader_census.dormant_importers` names any importer under `adaptive_apex/`, `scripts/`, `tools/` (relative imports resolved); none today.
+
+**R3, what the mechanism does that the check does not require:** the reading is threaded through the real gate path and names its day on the record; the census refuses the NEXT unpaired sidecar reader and caught a site CL-351 had not named; the guard fails on the first importer.
+
+**Proved (S2).**
+- `tests/test_cl807_cache_pair_and_staleness.py` (new), 16 collected. Run on a `git archive` of HEAD 51457564: 15 failed, 1 passed (the twin `test_a_series_not_served_here_reads_the_pair_on_disk`, green before and after). On the build: 16 passed.
+- `scripts/fix_loop.py prove` refused: *"CL-807 is not a live row in the queue (state absent); only the checker opens rows"*, the CL-882 / CL-1003 limit; the plants were run by hand and the contract is scored by hand (note section 17).
+- Focused (`tools/suite_time.py focused --paths`, the 8 changed paths): 324 collected, 323 passed. The one red, `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded`, was mine: a `json.loads` inside `_sidecar`'s two-spelling loop read as a per-item parse. The parse was moved out of the loop (nothing declared away); that file with the CL-807 file, 30 collected, 30 passed. Live lane: 5 collected, 5 passed.
+- After sync to 47075c12 (A12's F258 landed `data_gate.py`; my `decide` hunks re-applied cleanly): the CL-807, CL-949, F03, CL-415, CL-544 and CL-351 files, 128 collected, 128 passed.
+
+**Break-test (the seven items):** nothing fitted or priced (holdout, hindsight, small N, cost: not applicable); the three registered runs are counted in note sections 12, 14, 16; F03 sub-ruling 1 is the promotion route and is followed by holding it; no module duplicated (CL-351's census and CL-359's joint read are extended).
+
+RULINGS: R-CL807-1 (part (c), O5: the missing-bars check read at the judging day, promoted SHADOW to GATING, the 30-day line kept as backstop) is NOT ruled; built PROVISIONAL, the promotion held behind `state: SHADOW`. Parts (a) and (b) need no ruling (note section 6).
+LEFTOVERS: the GATING flip of stale_missing_bars waits on R-CL807-1 — `RULING CL-807`
+FILES. `adaptive_apex/research/data_defects.py`, `adaptive_apex/research/data_gate.py` (`decide`), `adaptive_apex/research/creation_gate.py`, `config/data_gate_checks.yaml`, `adaptive_apex/governance/cache_reader_census.py`, `adaptive_apex/series/adjusted_source.py`, `adaptive_apex/data_vendors/storage.py`, `tests/test_cl807_cache_pair_and_staleness.py` (new), `research/R-CL807-cache-readers-and-staleness.md` (section 17), in 3ba8a402; `MILESTONE_LEDGER.md` (this addendum).
