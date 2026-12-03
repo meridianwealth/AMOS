@@ -121,3 +121,41 @@ force, fails at today's n by 3x. The step-2 sources must answer three questions:
    count?
 2. How is a breadth figure stabilised across windows?
 3. Does anything argue that eigenvalue-based effective-bet counts ARE the right scaling?
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+A research leg ran on 2026-12-03 (session A10's research-leg agent). Full text was reached in HTML for two
+sources only. The PDFs (Bailey & López de Prado, the CFA technical appendix, Risk Parity and Beyond)
+came back as binary and could not be read, SSRN refused (403) and JOIM was absent (404). **Grinold 1989 and
+Grinold & Kahn were NOT read in primary text, and nothing here quotes them.**
+
+| Grade | Source | Depth | Quoted (verbatim) | Supports |
+|---|---|---|---|---|
+| A | Medo, Yeung & Zhang 2009, "How to quantify the influence of correlations on investment diversification", Int. Rev. Financial Analysis 18:34-39; https://arxiv.org/html/0805.3397 | FULL TEXT (HTML) | eq. 6, m_ef = Σ_ij (C⁻¹)_ij: "when investing in M correlated assets, the portfolio variance is the same as for m_ef uncorrelated assets"; eq. 8 at uniform correlation, m_ef = M/(1+(M−1)C), "equivalent to investment in only 1/C uncorrelated assets"; "We emphasize that the effective portfolio size m_ef is different from the inverse participation ratio." | (ii), the variance-ratio count, in its OPTIMAL-weight form 1ᵀC⁻¹1 |
+| A | Polakow & Gebbie 2008, "How many independent bets are there?", J. Asset Management 9:278-288; https://arxiv.org/html/physics/0601166v3 | FULL TEXT (HTML) | Lemma 1.1: "The square root of N in mathematical statistics implies 'independence' amongst statistical units (here bets)."; §1.2: "select those eigenvectors with eigenvalues greater than or equal to one" ... "the number of such eigenvalues corresponds to an estimation of the effective dimensions of the subspace"; §1.3: "The effective dimensionality is estimated as no more than 9 dimensions, translating into an effective breadth of 3." | (i), an eigenvalue count. **ARGUES THE OTHER WAY**, and it does not show that its count reproduces the Sharpe scaling |
+| B | Portfolio Optimizer blog, "The Matrix Effective Rank" (sells a portfolio-optimisation web API with an effective-rank endpoint); https://portfoliooptimizer.io/blog/the-matrix-effective-rank-measuring-the-dimensionality-of-a-universe-of-assets/ | FULL TEXT (blog); secondary for Roy & Vetterli | effective rank is "defined as the exponential Shannon entropy of its standardized eigenvalues" | (i) as a DIMENSIONALITY measure. It makes no Sharpe claim |
+| C | CFA Institute refresher, "Analysis of Active Portfolio Management" (2025) | SECONDARY for Grinold | "breadth of the strategy measured by the number of independent decisions per year" | the concept only, with no formula. Shapes nothing |
+
+**NOT USED, abstract only:** Buckle 2004 (J. Asset Mgmt 4(6):393-405, the abstract was summarised and not
+read verbatim, no formula seen); Meucci 2009, "Managing diversification", Risk (paywalled abstract:
+"effective number of bets", "entropy and constrained principal component analysis"); Ding & Martin 2017
+(J. Empirical Finance 43:91-114, abstract summarised: an upper bound on IR as N grows). **NOT REACHED:**
+Grinold 1989; Grinold & Kahn; Clarke, de Silva & Thorley 2006; López de Prado on the effective number of
+trials; Ledoit-Wolf on stabilising windows.
+
+### 2.1 What the sources change against step 1
+
+- The one peer-reviewed full-text source with a formula for the count that scales VARIANCE (Medo et al.)
+  gives (ii). It also says outright that this count is NOT the participation ratio, an eigenvalue count.
+  That is step 1's identity, from the outside: the count the sqrt(B) law needs is a variance ratio. **This
+  confirms break (a)** against the reading in force.
+- The other-way source (Polakow & Gebbie) does treat an eigenvalue count as the law's N. It never tests
+  that count against a book's Sharpe, and its "9 dimensions ... effective breadth of 3" is ambiguous on its
+  own terms. It shapes the record (an eigenvalue rank may be shown as DIMENSIONALITY). It cannot stand as
+  the headline B against a measured identity.
+- **New against step 1:** Medo's form is the OPTIMAL-weight one (1ᵀC⁻¹1). Step 1's n²/1ᵀR1 is the
+  equal-risk form. They agree only under uniform correlation. So the right count depends on how the book
+  is WEIGHTED, which no source settles for a book of strategies. Step 3 must choose the weighting the book
+  actually carries.
+- Window stability (question 2) is unanswered by any source read. It stays a stated limit, carried by the
+  measurement, not by the literature.
