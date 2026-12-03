@@ -2616,7 +2616,7 @@ CLUSTERS = (
     Cluster(
         key="F263-FIGURE-CHECK-WEEK-EXIT",
         mechanism="a time-boxed trial ends by its own window with no keep-or-drop put to Hussain, so the check silently stops and nothing notices",
-        rows=("989",),
+        rows=("989", "1054", "1055"),
         founded_on=("989",),
         files=("adaptive_apex/governance/coordinator_figure_check.py", "tools/hooks/coordinator_figure_check.py"),
         tier=3,

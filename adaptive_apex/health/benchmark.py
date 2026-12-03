@@ -2834,6 +2834,12 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-1053: the citation gate reads a file deleted on purpose as MISSING,
     # though every clone carries it in history
     "CL-1053": "K05",
+    # a shadowed question's exit is a hand-typed flag nothing raises (A15,
+    # R-CL920-1 step 1)
+    "CL-1054": "K07",
+    # a shadow-capped receipt filed as an unmeasured lens (A15, R-CL920-1 step
+    # 1)
+    "CL-1055": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
