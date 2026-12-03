@@ -1,0 +1,371 @@
+{
+ "version": 1,
+ "note": "research/R-CL973-1-cross2-floor-four-steps.md",
+ "claims": [
+  {
+   "key": "033c31113fc07c84",
+   "claim": "His \"from 1993\" is marked unreachable by CROSS-2, with the reason (sections 1.1 and 3.1), never marked met.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1447: 1993 cannot be met, held open S10",
+   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+  },
+  {
+   "key": "08cc48a6727e8c63",
+   "claim": "S10 is honoured: his \"1993\" is not marked met, it is marked unreachable by this model, with the reason.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL973-1-cross2-floor-four-steps.md",
+   "why": "Ledger says held open; 'unreachable' marking only in note",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "09a1ff02ea79024d",
+   "claim": "The floor is PROVISIONAL until Hussain confirms it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Default implemented, ruling routed to Hussain, held open",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "19528b2c3448edb8",
+   "claim": "Verdict: RED. The RED is J2, and it is kept.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_2902255142.json",
+   "why": "verdict RED; J2 holds false",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "1e5ec431c12b960f",
+   "claim": "R-VOC-4's single-asset vocabulary is kept;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-VOC-4 mentioned; keeping it is note-level assertion",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "1fa904ea76b22230",
+   "claim": "No reader joins it with CROSS-2's labels.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL973-1-cross2-floor-four-steps.md",
+   "why": "Design promise; no primary source settles it",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "2253beb88136786f",
+   "claim": "(e′)'s measured 2011-2026 error bounds nothing about 2008 (R4 clause (c), section 3.2).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL973-1-cross2-floor-four-steps.md",
+   "why": "(e') figures and section 3.2 not in primary sources",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "276a03d810929363",
+   "claim": "(c) is not built. The single-asset record marks 2008 strongly (3.25x), but 2000-02 at only 1.43x.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_2902255142.json",
+   "why": "E2 ratio 3.25, E1 1.43, J2 not holding",
+   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "280f9cc9b7fa7f6d",
+   "claim": "Record CROSS-2's back-label floor at 2012-03-19, the panel's first full window, as A4 built (f782c9ab).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum: back-label 2012-03-19..2021-07-21 built at f782c9ab",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "2acaa8f366368a6c",
+   "claim": "Plant: PLANT_SHUFFLED; Fails as required: yes, every seed; Figures: (E1, E2) ratios: seed 973 (1.12, 0.76); 20261203 (1.08, 0.39); 2902255142 (1.20, 1.17)",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_2902255142.json",
+   "why": "all three seeds' E1/E2 ratios match",
+   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "3278157a489eea23",
+   "claim": "The defaults (vol_quantile 0.70, min_history 252, depth 1008) are the labeller's own.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/regime_estimator.py",
+   "why": "Defaults 0.70, 252, THRESHOLD_DEPTH_BARS=1008",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "393a41787659fb67",
+   "claim": "Simulation leg: scripts/mc_cl973_1_extent.py (committed alone at eb3f6f8b, unchanged since).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:eb3f6f8b",
+   "why": "Gate script committed alone; unchanged-since not independently checked",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "49eaa745d01eca88",
+   "claim": "It was run once, on the live tree's held stores.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_2902255142.json",
+   "why": "Record names live tree path; single run",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "5e1e5e22ed6e70c4",
+   "claim": "Chauvet & Piger #5, on a historical record).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL973-1-cross2-floor-four-steps.md",
+   "why": "Chauvet & Piger citation only in research note",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "63bd1e9f6a8af8f6",
+   "claim": "Four-step: step 4 of 4, pre-registration",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Step label, not a checkable fact",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "6852110e92e5809f",
+   "claim": "Back-label SPY from 1993 with the existing single-asset FILTERED labeller (regime_estimator.filtered_labels, FILTERED-2, over data/cache/SPY_US_daily.csv).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl973_1_extent.py",
+   "why": "Reads SPY_US_daily.csv; filtered_labels FILTERED-2 exists",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "6fb2a550a115aa3c",
+   "claim": "This is the honest home for the ruling's intent, a regime history that reaches 2000-02 and 2008 (Barro, step 2 #7, on rare-state frequency;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL973-1-cross2-floor-four-steps.md",
+   "why": "Barro citation and rationale only in research note",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "7148fcb2e1e91874",
+   "claim": "Seeds: 973, 20261203, and the fresh seed 2902255142.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_2902255142.json",
+   "why": "Seeds 973, 20261203, 2902255142 listed",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7227dc9ad092b5f8",
+   "claim": "Invariant: J1 floor structural; Result: holds; Figures: membership refuses 2010-12-31; 0 complete I2 rows before 2011 (first 2011-01-10); first full-window bar 2012-03-19",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_2902255142.json",
+   "why": "J1 holds; first 2011-01-10; floor 2012-03-19",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "77f6d66412d1243e",
+   "claim": "Plant: PLANT_SURVIVOR_FLOOR; Fails as required: yes; Figures: today's roster answers 2010-12-31",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_2902255142.json",
+   "why": "membership_refuses false, fails_as_required true",
+   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7e7a85c2e41e6dac",
+   "claim": "It is put to Hussain as an option, not built.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger routes options to Hussain; nothing built for them",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "81a900a41ec09c24",
+   "claim": "Not (b). A PIT list for 2007-2010 is a spend that buys only about 2008-10 onward.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum: (b) reaches 2008 only, a vendor spend",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "844e565c77614098",
+   "claim": "(a) alone. Record CROSS-2's back-label floor at 2012-03-19, as A4 built (f782c9ab), PROVISIONAL until Hussain confirms it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1447: f782c9ab, 2012-03-19 floor, default provisional",
+   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+  },
+  {
+   "key": "8b78b56fb73fe356",
+   "claim": "(a)'s SMOOTHED back-labels keep A4's tag.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum tags bars inside fit span SMOOTHED",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "9e395cc77591f638",
+   "claim": "Invariant: J3 causal; Result: holds; Figures: 3,992 bars to 2009-12-31 compared, 0 differ",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_2902255142.json",
+   "why": "J3 compared 3992, differ 0",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "a6d4e10b6a2e4885",
+   "claim": "It is b88fad4's original wording, \"use the existing causal labeller over existing caches\", and it costs no data.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "b88fad4 wording quoted in addendum; uses existing caches",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "a8a4c1d0bf0a55cd",
+   "claim": "(b) stays an option for Hussain, unbuilt: a PIT membership list for 2007-2010, a spend, reaching about 2008-10.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1447: (b) reaches 2008 only, vendor spend",
+   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+  },
+  {
+   "key": "b77434d510bf838c",
+   "claim": "What would make (c) worthless, and therefore what the gate must test. A single-asset labeller that does not mark 2000-02 and 2008 as different from calm years adds nothing.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_2902255142.json",
+   "why": "J2 tests episodes against calm years; gate exists",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "bb5f444b3b836859",
+   "claim": "What the RED means, by the pre-registered materiality. \"If J2 is RED on the real series, (c) adds nothing, and the recommendation is restated as (a) alone.\" So the recommendation, as this section applies the pre-registration and not as a ne",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL973-1-cross2-floor-four-steps.md",
+   "why": "prereg quote appears only in the research note",
+   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+  },
+  {
+   "key": "c2acf6164cdd2154",
+   "claim": "The ruling's wording asks for 1993; the reachable answer is 2012-03-19, and the gap is Hussain's to accept.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "1993 ruling versus 2012-03-19 floor; held open S10",
+   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+  },
+  {
+   "key": "c5292dca80eceab8",
+   "claim": "The run record is research/cl973_1/gate_run_2902255142.json, written by the gate and committed as it stood.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_2902255142.json",
+   "why": "Run record exists, written by the gate",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c793034f0e97df25",
+   "claim": "Invariant: J2 the record marks the episodes; Result: RED; Figures: calm VOLATILE share 0.299 (labels from 1994-02-25). E1 2000-03-24..2002-10-09: 638 bars, share 0.428, ratio 1.43 (below 2.0). E2 2007-10-09..2009-03-09: 356 bars, share 0.97",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_2902255142.json",
+   "why": "All J2 figures match record",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "d63c3450c75836f7",
+   "claim": "The ruling's \"from 1993\" is read as not reachable by CROSS-2: its HVD state is term_ratio times rho_proxy, and neither input exists on our record before 2007-12-04 and 2011-01-01 (sections 1.1 and 3.1).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "VXVCLS from 2007-12-04, membership from 2011-01-01; HVD conjunction",
+   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "d9f2faa8dc4f7f5b",
+   "claim": "Agreement: code, records and research agree that CROSS-2 cannot honestly reach before 2012-03-19 (J1; the inputs' depth;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_2902255142.json",
+   "why": "J1 holds; first full window 2012-03-19",
+   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ecf3d0673cb49fd1",
+   "claim": "They disagree on whether a different model can stand in for the earlier years: Barro argues for a long, imperfect history, and the gate found the one free candidate marks 2008 but not 2000-02.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL973-1-cross2-floor-four-steps.md",
+   "why": "literature framing is note-only; J2 record fits",
+   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+  },
+  {
+   "key": "f659fe7dc3a62ed1",
+   "claim": "What the RED does not show. A plausible reason for E1's weak mark is the labeller's bounded depth: a 1,008-bar rolling threshold adapts during a 2.5-year episode, while the 17-month E2 is too short to be absorbed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/runtime/regime_estimator.py",
+   "why": "1008 bars confirmed; the explanation is hypothesis only",
+   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+  },
+  {
+   "key": "f9fc5e488a755bd1",
+   "claim": "A record that cannot tell the 2000-02 bear market from calm years at the bar set before the run does not serve the purpose (c) was for.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL973-1-cross2-floor-four-steps.md",
+   "why": "argument about purpose, only in the research note",
+   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "cost_usd": 0.3601324,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "98c526db-5495-4ffa-9b63-4b5d417b25de",
+   "cost_usd": 0.3143748,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-03"
+  }
+ ]
+}
