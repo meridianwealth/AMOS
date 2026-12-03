@@ -344,5 +344,5 @@ minimum is declared.
 **Recommendation, unchanged: O1**, built PROVISIONAL. Owed:
 * (1) a pre-registered re-run with C1 read with enough nulls to catch the plant (step 3's form, new seeds);
 * (2) the power finding, put to Hussain with its size;
-* (3) the stage re-score of `scripts/mc_cl697_fold_refit.py` once the coin is gone from both sites.
+* (3) the stage re-score of CL-697's own gate once the coin is gone from both sites.
   Re-scoring that gate as committed reads the coin, so the re-score is (1).
