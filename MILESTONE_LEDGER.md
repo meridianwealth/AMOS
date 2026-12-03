@@ -118668,3 +118668,17 @@ RULINGS: CL-799 RULED by Hussain, *"r-b approved"* (R-CL799-1: R-b, B_w = (Σu)�
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1590 — R-CL807-1 RULED by Hussain, "yes": O5, the missing-bars check read at the judging day, is promoted from SHADOW to GATING, with the 30-day line kept as the backstop (session amos-assistant; 2026-12-03)
+
+**What was presented.** R-CL807-1 part (c) (F103 / CL-807; note `research/R-CL807-cache-readers-and-staleness.md`, ask_readiness READY: prereg a561ec08, results 4e5b0291, gate `scripts/mc_cl807_staleness_sessions_v3.py`; four steps by A8; built PROVISIONAL by A9 at 3ba8a402, addendum 1572, with `stale_missing_bars` held at `state: SHADOW`). The ask: flip `config/data_gate_checks.yaml` `stale_missing_bars` to GATING. Evidence: plants 50 of 50; 14 series-intervals newly refused in 4,195 judged; I2, no clean false alarm, PASS; I4, no newly refused series carries a pass, PASS; P2's 3-day intraday line raises 67 holiday-week false alarms on healthy files, O5 none. `stale_age_days` (30, GATING) is unchanged.
+
+**His question, answered before the word.** *"did it block any which shouldngt have been blocked"*. Answered from note section 16, correcting the assistant's earlier "every one a genuine gap", which overstated it. Of the 14: DEFECT_LAG 5 (AHCHY, ANPDY, NCLTY, SHZHY and KVUE at 15m: the 15m feed lags the 1h feed, cured by a refetch); DEFECT_DEAD 4 (VELODROME, four intervals); UNDETERMINED 5 (JUNO, LAYER and MULTI daily, KVUE 4h and 8h, each p = 0 with k = 5 to 16 missing bars, very likely real but not confirmed against the venue). None carried a pass. A wrong refusal routes to DEFECT_REFETCH, whose cost is one fetch.
+
+**What is ruled.** Hussain, verbatim: *"yes"*. `stale_missing_bars` goes from SHADOW to GATING by its own dated edit; the 30-day `stale_age_days` stays GATING as the interval-blind backstop. Parts (a) and (b) needed no ruling (note section 6). The flip is A9's act under this addendum (the LEFTOVER of 1572).
+
+RULINGS: CL-807 RULED by Hussain, *"yes"* (R-CL807-1: O5, stale_missing_bars SHADOW to GATING, the 30-day line kept as backstop).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
