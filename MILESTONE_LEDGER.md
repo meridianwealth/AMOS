@@ -117774,3 +117774,77 @@ LEFTOVERS:
 - CL-1021's growth half: f12 still exceeds its 9,427 s budget when run alone (12,166.6 s, section 3.1) — `OPEN — routed next in R-CL990-1 section 9`
 
 FILES. Build 6fcc8534: `scripts/mc_f12_station.py` (`s1_bad_bars`, `_mix_reference`, `_plant_linear_mix`, `invariants`, `main`, `PLANTS`, `R24`, `_ORIG`, header), `tests/test_cl1021_f12_s1_constant_mix.py` (new), `research/R-CL990-1-breach-cures-four-steps.md` (section 9), `research/measure_cl1021_f12_s1.py` (new). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1564 — F203 / CL-790, CL-793, CL-794, CL-795 BUILT as addendum 1542 items 2-5 ratified them: §28 D5's environment ceiling enforced, the five order-only scenarios §46.3 BLOCKED and G4-3 no longer NOT_APPLICABLE, four design-code id spaces declared, §12's scope axis recorded as a §51.6 BLOCKED gap; and CL-1047 FIXED, the ruled-id reader that took an id out of a "Not ruled" sentence (session A2, worktree wt-A2; 2026-12-03)
+
+**The hand.** F203-ARCH-RATIFICATIONS-UNRULED was unpooled and handed to A2 by amos-assistant on 2026-12-03, *"build the four ratified F203 rulings (addendum 1542)"*. A15's four steps (addendum 1517, `research/R-F203-arch-ratifications.md`) read READY. Addendum 1542 ratified items 2-5 as recommended. The build record is that note's section 17. Build 934635d0. CL-1047's door lines are d874dd3d, and its vault row is vault 8ee1af62.
+
+**What was built, one ruling at a time.**
+
+- **R-CL790-1, §28 D5.** In `adaptive_apex/governance/authority.py`:
+  - `ENVIRONMENT_MAX_AUTHORITY` is D5's table as data.
+  - `resolve()` caps authority at the lower of the stage ceiling and the environment ceiling. A refusal names `ENVIRONMENT_CEILING_<env>_<class>`.
+  - `MAPPING_VERSION` moves from 1.0 to 1.1.
+  - `authority_after_environment_change` carries D5's third sentence: authority already held is lowered to the new environment's ceiling, and never raised.
+
+  Measured: all 34 (stage, environment) cells now resolve `min(stage, D5)`; 25 of them did not before. Stage 3 in CONTROLLED keeps A4. Stage 4's A5 is now reached by no state. A5 is "deferred; no A5 path is built", and the day it is built §28 needs a ceiling above A4.
+
+  The gap's pin, ~~`test_the_environment_ceiling_is_NOT_enforced_and_that_is_the_RULING`~~, is replaced by function identity, as its own docstring asked. On the environment cap only, this supersedes item #16's "FIX3 GOVERNS" and M14-38's "leave the gap open"; 1542 ratified exactly that.
+
+- **R-CL794-1, with CL-793.** In `adaptive_apex/scenarios/apex_harness_m11.py`:
+  - A1-3, A5-3, B3-1, J1-1 and G2-4 move from SCENARIO_DEFECT to §46.3 BLOCKED. Each carries its own unblocker, read off its own oracle branch: A1-3's is reaching SIZE, not an order.
+  - Each keeps its oracle branch as evidence, still checked against the oracle's source.
+  - G4-3 is APPLICABLE in `runtime/universe_applicability.py` and is declined in `_ORDER_BLOCKED_TRANCHE`, beside G4-1 and G4-2.
+  - None of the six is scored, so no verdict moves.
+
+  Consequences:
+  - The Milestone 8 register now has no member.
+  - `OUT_OF_SCOPE_CEILING` is lowered from 1 to 0 in the same act, as R-COV-16 requires of a fall.
+  - NOT_APPLICABLE goes from 1 to 0, and NOT_INJECTABLE from 20 to 21.
+  - Six tests in `tests/test_emit_register_rows.py` and five pins elsewhere are re-pointed by function identity, each with a dated note. The case-3 tests run on a planted one-member register.
+
+- **R-CL795-1.** In `adaptive_apex/governance/id_registry.py`:
+  - `DESIGN_SPACES` declares four spaces: SCN, GATE, DD and ESC. The prefixes are chosen a priori and collide with no register prefix.
+  - Each space is read from the document that writes it. A missing or empty source raises `RegisterShapeChanged`.
+  - `tools/id_namespace.py --check G4` now lists GOV-G4, GATE G4 and SCN G4 and refuses to pick. `--check D5` and `--check E1` no longer say NOTHING ISSUES IT.
+  - Nothing is renamed. The stated limit: this warns a reader who asks, and stops no writer.
+
+- **R-CL790-2.** `authority.SCOPE_AXIS_GAP` discloses the §51.6 BLOCKED gap. Its record is vault `03-decisions/ARCH06-Gap-S12-scope-and-instruments-axis.md`, which engineering raises under §51.3. Authority stays GLOBAL until the first grant per instrument or per scope.
+
+- **CL-1047, found while building.** It was logged through the door into F203 on amos-assistant's word. On 076131f6, `adopt_authority.addendum_rulings` ran its R- id pattern over the whole RULINGS segment. For 1542 it returned one ruling, R-CL881-1, taken out of *"Not ruled here: R-CL881-1's refuse switch"*. None of the 18 ratified rows resolved, and none of their ruling ids did.
+
+  ~~CL-1047's row first said this made R-CL881-1 a false RULED~~ (corrected in the row the same day): 1542 item 9 DOES ratify R-CL881-1's choice (1). The id was right by accident, read out of the wrong sentence.
+
+  Fixed in `_ruled_ids`:
+  - a sentence whose every ruled verb is negated contributes no id. It is read by `ruling_record.sentences` and `verb_negated`, the one negation reader.
+  - the rows a kept sentence names resolve.
+  - a ruled row's ruling ids resolve where the addendum's numbered items lead with them.
+  - Stated limit: a ruling id that appears only mid-sentence is not reached (1542 item 6's R-CL989-2). That case fails closed.
+
+  CL-1048, A6's duplicate logged the same hour, is entered in `fault_intake.WITHDRAWN_FAULT_IDS`. It was never committed.
+
+- **The step-4 gate after the build.** `scripts/mc_f203_arch_readings.py` now reads RED on E1 alone. E1 is "0 cells above D5": the pre-registered measurement of the gap this build closed. It is entered in `accepted_reds.ACCEPTED` on E1 only, under R-CL790-1, with the reader `f203_print`. E2, E3, B1-B3, X1, or either plant going RED, still fails.
+
+**Plants and proof.**
+- Plants: `tests/test_cl790_d5_environment_ceiling.py`, `tests/test_cl794_order_only_blocked.py`, `tests/test_cl795_design_id_spaces.py` and `tests/test_cl1047_ruled_ids.py`. Each read RED on 076131f6 and reads GREEN on 934635d0.
+- Focused set (`tools/suite_time.py focused`, 18 paths) on d874dd3d plus the build: 2620 collected, 2605 passed, 13 failed. Every one of the 13 is accounted for:
+  - 4 were transient while the vault working copy moved mid-run, and pass on re-run;
+  - 5 were the G4-3 relabel, re-pinned above, and now pass (151 of 151);
+  - 2 were the `done_index` plant naming `adaptive_apex/governance/authority.py` while it was uncommitted;
+  - 2 read A6's uncommitted CL-1048 vault row beside its withdrawal.
+  The last 4 pass on 934635d0 (4 of 4).
+
+**Findings, not resolved here.**
+- `scripts/emit_register_rows.py` never examines declines BLOCKED on engineering work. Its own note of 2026-08-20 calls that question the operator's. The re-route grows that unexamined set from 7 to 13.
+- The F169 red that amos-assistant routed to A2 (`tests/test_cl616_robust_szz.py::test_the_gate_holds_on_a_small_world`) passes at 076131f6 (1 passed, 90.6 s). Its owner is not needed.
+
+**Learn (step 23).** CL-1047 was found because an accepted-reds entry citing a ratified ruling did not resolve. The reader was trusted until a citation of a known ruling was tested against it (FIX_DRILL step 2, R4 step 6). My own slip: I logged CL-1047 before the board showed the same defect being logged elsewhere. The door's next-id lock read my uncommitted row, so two ids were issued for one defect, and the second was withdrawn.
+
+RULINGS: none taken in this addendum. Built as addendum 1542 items 2-5 rule them. The `accepted_reds` entry for E1 is an engineering reading of R-CL790-1 and is routed to amos-assistant with its break-test (section 17 of the note).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Build 934635d0: `adaptive_apex/governance/authority.py`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/governance/adopt_authority.py`, `adaptive_apex/governance/accepted_reds.py`, `adaptive_apex/runtime/universe_applicability.py`, `adaptive_apex/scenarios/apex_harness_m11.py`, `tools/id_namespace.py`, `research/R-F203-arch-ratifications.md`, `tests/test_cl790_d5_environment_ceiling.py`, `tests/test_cl794_order_only_blocked.py`, `tests/test_cl795_design_id_spaces.py`, `tests/test_cl1047_ruled_ids.py`, `tests/test_cl474_accepted_reds.py`, `tests/test_emit_register_rows.py`, `tests/test_environment_ceiling_table_route_is_refuted.py`, `tests/test_ruling_register_conformance.py`, `tests/test_scenario_results_m11.py`, `tests/test_universe_applicability.py`. Door lines d874dd3d: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/fault_intake.py`. Vault: 8ee1af62 (the CL-1047 row); the gap note and the Status cells follow.
+
+LEFTOVERS:
+- the emitter never examines declines BLOCKED on engineering work, now 13 of them; its 2026-08-20 note gives that question to the operator — `LIMIT — engineering-BLOCKED declines unexamined by the emitter`
+- a ruling id written only mid-sentence in an addendum's body still resolves nowhere (1542 item 6's R-CL989-2) — `LIMIT — mid-sentence ruling ids unreached`
+- A5 is reached by no state under D5; §28 needs a ceiling above A4 the day an A5 path is built — `LIMIT — A5 unreachable until §28 is amended`
