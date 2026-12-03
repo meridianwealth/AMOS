@@ -3573,6 +3573,15 @@ def main() -> None:
     _tier_caps = ({a: v.get("tier_cells", {}) for a, v in _plan["arms"].items()}
                   if _plan else None)
     _tier_state, _deferred_by_tier = ha.new_tier_state(), {}
+    # F08 / CL-975 (R-CL975-1, PROVISIONAL, no adoption act): the stage-head
+    # queue A/B. Each capped arm's instruments are split for the A/B's life;
+    # each half spends half the cap. The control half runs in the present
+    # order in the walk below; the treatment half is walked after it, cell by
+    # cell, in the stage head's probability-proportional draw.
+    from adaptive_apex.research import queue_ab as _qab
+    _AB = (_qab.SweepAB(_cap_by_arm, _tier_caps)
+           if (_qab.ENABLED and _cap_by_arm) else None)
+    _ab_treatment: list = []          # (spec, cls) of treatment-half instruments
     # F17 / CL-50 (R-CL50-1, addendum 1075): this sweep's share of the yearly
     # check on the conventions, at most one family, a whole-family fade first. It
     # writes its own record and, on a new proposal, one trial; it changes no
@@ -3753,9 +3762,26 @@ def main() -> None:
             idx[cls] += 1
             _iv_s = str(spec.get("_iv", "1d"))
             _arm_s = ha.arm_of(str(spec["symbol"]), _iv_s)
+            # F08 / CL-975: which half's counters this instrument spends.
+            _half = (_AB.half(str(spec["symbol"]), _arm_s)
+                     if _AB is not None else None)
+            if _half == _qab.TREATMENT and _PRED_SEAM is not None:
+                _ab_treatment.append((spec, cls))
+                continue          # walked after this loop, in draw order
+            if _half is not None:
+                _h_run, _h_cap = _AB.run[_half], _AB.cap[_half]
+                _h_def = _AB.deferred[_half]
+                _h_tcaps = (_AB.tier_caps[_half]
+                            if _AB.tier_caps is not None else None)
+                _h_tstate = _AB.tier_state[_half]
+                _h_dtier = _AB.deferred_by_tier[_half]
+            else:
+                _h_run, _h_cap, _h_def = _run_by_arm, _cap_by_arm, _deferred_by_arm
+                _h_tcaps, _h_tstate, _h_dtier = (_tier_caps, _tier_state,
+                                                 _deferred_by_tier)
             _prep, _ = _swp.should_prepare(
-                interval=_iv_s, arm=_arm_s, run_by_arm=_run_by_arm,
-                cap_by_arm=_cap_by_arm,
+                interval=_iv_s, arm=_arm_s, run_by_arm=_h_run,
+                cap_by_arm=_h_cap,
                 quota_ok=_swp.quota_candidate(
                     str(spec["symbol"]), bucket_of=_bucket_of,
                     quota_pending=_quota_pending, quota_member=_QUOTA_MEMBER))
@@ -3766,32 +3792,45 @@ def main() -> None:
                 spec, cls=cls, args=args, run_on=run_on, hunt_ivs=hunt_ivs)
             if cell_ctx is None:
                 continue
-            if _PREMIUM is not None:
-                try:
-                    # CL-484: the served file's identity, so a hold row names
-                    # its bytes as the timing judge's rows do (F29).
-                    _PREMIUM.observe(sym=cell_ctx.sym, interval=cell_ctx.hunt_iv,
-                                     series=cell_ctx.series, labels=cell_ctx.labels,
-                                     cost=cell_ctx.cost,
-                                     source=_SOURCE_READINGS.get(
-                                         (cell_ctx.sym, cell_ctx.hunt_iv)),
-                                     # F10 / CL-503: where the charge came from
-                                     cost_source=cell_ctx.cost_source,
-                                     cost_basis=cell_ctx.cost_basis)
-                except Exception as exc:                    # noqa: BLE001
-                    log(f"premium stage observe {cell_ctx.sym}: "
-                        f"{type(exc).__name__}: {exc}"[:240])
+            _premium_observe(cell_ctx)
             n_next, cells_run = run_cell_pipeline(
                 cell_ctx,
                 args=args, run_on=run_on, done=done, pool_ids=pool_ids,
                 n_next=n_next, cells_run=cells_run, reask_floor=reask_floor,
                 toll_multiple=toll_multiple, max_trips_yr=max_trips_yr,
                 _bucket_of=_bucket_of, _quota_pending=_quota_pending,
-                _quota_spent=_quota_spent, _run_by_arm=_run_by_arm,
-                _cap_by_arm=_cap_by_arm, _deferred_by_arm=_deferred_by_arm,
-                _tier_caps=_tier_caps, _tier_state=_tier_state,
-                _deferred_by_tier=_deferred_by_tier)
+                _quota_spent=_quota_spent, _run_by_arm=_h_run,
+                _cap_by_arm=_h_cap, _deferred_by_arm=_h_def,
+                _tier_caps=_h_tcaps, _tier_state=_h_tstate,
+                _deferred_by_tier=_h_dtier)
             done.add(f"{cell_ctx.sym}|*")
+
+    # F08 / CL-975 (R-CL975-1, PROVISIONAL): the TREATMENT half, cell-major.
+    # Every (instrument, family) cell of the half is keyed by the stage
+    # head's P(judged) with a seeded Gumbel draw (probability-proportional,
+    # without replacement, the gate's draw); the cells are walked high key
+    # first and each runs through the same pipeline, the same gates and the
+    # same tier admission, against the half's own cap. Skipping a cell the
+    # pipeline finds ineligible and taking the next key IS the draw over the
+    # eligible set. An instrument is prepared only when one of its cells is
+    # reached, as before (the preparation-cost rule, sweep_preparation).
+    if _AB is not None and _ab_treatment:
+        try:
+            n_next, cells_run = _ab_treatment_walk(
+                _AB, _ab_treatment, args=args, run_on=run_on,
+                hunt_ivs=hunt_ivs, done=done, pool_ids=pool_ids,
+                n_next=n_next, cells_run=cells_run, reask_floor=reask_floor,
+                toll_multiple=toll_multiple, max_trips_yr=max_trips_yr,
+                _bucket_of=_bucket_of, _quota_pending=_quota_pending,
+                _quota_spent=_quota_spent)
+        except Exception as exc:                            # noqa: BLE001
+            log(f"queue A/B treatment walk FAILED ({type(exc).__name__}: "
+                f"{exc}); the treatment half ran no further cells this sweep"[:300])
+    if _AB is not None:
+        _run_by_arm = _AB.merged_run(_run_by_arm)
+        _deferred_by_arm = _AB.merged_deferred(_deferred_by_arm)
+        _tier_state = _AB.merged_tier_state(_tier_state)
+        _deferred_by_tier = _AB.merged_deferred_by_tier(_deferred_by_tier)
 
     # F15: the bucket verdicts of this pass, and the stage's one line.
     if _PREMIUM is not None:
@@ -3821,6 +3860,9 @@ def main() -> None:
                 "quota_spent": _quota_spent,
                 "not_prepared_by_arm": _skipped_by_arm,
                 "not_prepared_policy": _swp.SKIP_POLICY,
+                # F08 / CL-975: what each half spent (R-CL975-1, provisional)
+                "queue_ab": (_AB.record(predicted=_PRED_SEAM is not None)
+                             if _AB is not None else None),
                 "note": "deferred cells were not marked; they are eligible "
                         "on the next pass"})
             log(f"hunt allocation sweep end: run {_run_by_arm}; deferred "
@@ -4296,6 +4338,117 @@ def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
                          prior_by_family=tuple(by_fam), prior_grids=grids)
 
 
+def _premium_observe(cell_ctx) -> None:
+    """The premium stage's per-instrument observation (F15), one copy for both walks."""
+    if _PREMIUM is None:
+        return
+    try:
+        # CL-484: the served file's identity, so a hold row names
+        # its bytes as the timing judge's rows do (F29).
+        _PREMIUM.observe(sym=cell_ctx.sym, interval=cell_ctx.hunt_iv,
+                         series=cell_ctx.series, labels=cell_ctx.labels,
+                         cost=cell_ctx.cost,
+                         source=_SOURCE_READINGS.get(
+                             (cell_ctx.sym, cell_ctx.hunt_iv)),
+                         # F10 / CL-503: where the charge came from
+                         cost_source=cell_ctx.cost_source,
+                         cost_basis=cell_ctx.cost_basis)
+    except Exception as exc:                    # noqa: BLE001
+        log(f"premium stage observe {cell_ctx.sym}: "
+            f"{type(exc).__name__}: {exc}"[:240])
+
+
+def _ab_treatment_walk(ab, treatment, *, args, run_on: str, hunt_ivs, done: set,
+                       pool_ids: set, n_next: int, cells_run: int,
+                       reask_floor: int, toll_multiple: float, max_trips_yr,
+                       _bucket_of: dict, _quota_pending: set,
+                       _quota_spent: list) -> Tuple[int, int]:
+    """F08 / CL-975 (R-CL975-1, PROVISIONAL): the treatment half, cell-major in
+    the stage head's probability-proportional draw (`queue_ab.pp_keys`).
+
+    Per arm, every (instrument, family) cell of the half gets a seeded Gumbel
+    key on log P(judged); cells are walked high key first. Each runs through
+    `run_cell_pipeline` restricted to its one family, so every gate, the
+    re-ask floor, the tier admission and the cap check are the SAME code the
+    control half meets, on the half's own counters. A cell the pipeline finds
+    ineligible spends nothing and the next key is taken, which is the draw
+    over the eligible set. Once the half cap is spent the walk goes on only
+    for cells that can carry a pending quota look (quota looks are cap-exempt
+    and their member was chosen in the present order, P-R37 untouched).
+    Daily instruments the draw never reached are still prepared and observed
+    by the premium stage, as `sweep_preparation` always prepares them."""
+    from adaptive_apex.research import queue_ab as _qab
+    from adaptive_apex.research import sweep_preparation as _swp
+    T = _qab.TREATMENT
+    cands = {}                     # arm -> [(sym, eff_name), ...]
+    probs = {}                     # arm -> [p, ...]
+    spec_of = {}
+    for spec, cls in treatment:
+        sym = str(spec["symbol"])
+        iv = str(spec.get("_iv", "1d"))
+        arm = ha.arm_of(sym, iv)
+        spec_of[sym] = (spec, cls, iv)
+        # (`_eff`, not `eff_name`: the pipeline's own `for` is the one binding
+        # of that name, tests/test_spawn_provenance.py)
+        for _eff, _fam in EFFECTS:
+            p = _qab.p_judged(_PRED_SEAM.predictor.predict(
+                effect=_eff, family=_fam, sym=sym, iv=iv))
+            cands.setdefault(arm, []).append((sym, _eff))
+            probs.setdefault(arm, []).append(p)
+    ctx_cache = {}                 # one arm's prepared instruments; cleared per arm
+    prepared, usable = set(), set()
+
+    def _ctx(sym):
+        if sym in prepared and sym not in ctx_cache:
+            return None            # prepared under an earlier arm and released
+        if sym not in ctx_cache:
+            spec, cls, _iv = spec_of[sym]
+            ctx_cache[sym] = prepare_instrument(
+                spec, cls=cls, args=args, run_on=run_on, hunt_ivs=hunt_ivs)
+            prepared.add(sym)
+            if ctx_cache[sym] is not None:
+                usable.add(sym)
+                _premium_observe(ctx_cache[sym])
+        return ctx_cache[sym]
+
+    tcaps = ab.tier_caps[T] if ab.tier_caps is not None else None
+    for arm in sorted(cands):
+        keys = _qab.pp_keys(cands[arm], probs[arm], run_on=str(run_on),
+                            arm=arm, tier="*")
+        order = sorted(keys, key=lambda c: (-keys[c], repr(c)))
+        reached = 0
+        for sym, _eff in order:
+            spent = ab.run[T].get(arm, 0) >= ab.cap[T].get(arm, 10 ** 9)
+            if spent and not _swp.quota_candidate(
+                    sym, bucket_of=_bucket_of, quota_pending=_quota_pending,
+                    quota_member=_QUOTA_MEMBER):
+                continue
+            reached += 1
+            cell_ctx = _ctx(sym)
+            if cell_ctx is None:
+                continue
+            n_next, cells_run = run_cell_pipeline(
+                cell_ctx, args=args, run_on=run_on, done=done,
+                pool_ids=pool_ids, n_next=n_next, cells_run=cells_run,
+                reask_floor=reask_floor, toll_multiple=toll_multiple,
+                max_trips_yr=max_trips_yr, _bucket_of=_bucket_of,
+                _quota_pending=_quota_pending, _quota_spent=_quota_spent,
+                _run_by_arm=ab.run[T], _cap_by_arm=ab.cap[T],
+                _deferred_by_arm=ab.deferred[T], _tier_caps=tcaps,
+                _tier_state=ab.tier_state[T],
+                _deferred_by_tier=ab.deferred_by_tier[T],
+                only_effects=frozenset({_eff}))
+        ab.unreached[arm] = len(order) - reached
+        for sym in [s for s, (_sp, _c, iv) in sorted(spec_of.items())
+                    if ha.arm_of(s, iv) == arm]:
+            if sym not in prepared and _swp.ALWAYS_PREPARED_INTERVAL == spec_of[sym][2]:
+                _ctx(sym)
+        ctx_cache.clear()
+    for sym in sorted(usable):
+        done.add(f"{sym}|*")
+    return n_next, cells_run
+
+
 def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                       done: set, pool_ids: set, n_next: int, cells_run: int,
                       reask_floor: int, toll_multiple: float, max_trips_yr,
@@ -4305,6 +4458,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                       _tier_caps: Optional[dict] = None,
                       _tier_state: Optional[dict] = None,
                       _deferred_by_tier: Optional[dict] = None,
+                      only_effects: Optional[frozenset] = None,
                       ) -> Tuple[int, int]:
     """Every cell of ONE prepared instrument: budget, feasibility, toll,
     screen, spawn, pilot, freeze gate, judge.
@@ -4369,6 +4523,11 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         from adaptive_apex.research.spawn_priors import order_effects as _oe
         _effects = _oe(EFFECTS, _EFFECT_ORDER[ha.arm_of(sym, hunt_iv)])
     for eff_name, family in _effects:
+        # F08 / CL-975 (R-CL975-1, PROVISIONAL): the treatment half walks its
+        # cells one at a time in the stage head's draw order, so a call may
+        # name the one family it runs. None = every family, as before.
+        if only_effects is not None and eff_name not in only_effects:
+            continue
         tier = ("known_unknown"
                 if (eff_name == "faber_sma" or eff_name in KU_HYPS)
                 else "known_known")
