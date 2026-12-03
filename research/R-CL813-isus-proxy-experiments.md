@@ -938,3 +938,21 @@ as before and only a declared route takes `scoring_spec`'s spec. (2) the
 added keyword split the call text `tests/test_cl523_cl525_twin_delay.py`
 pins; the keyword now sits before it. Second run: **focused 1107 collected,
 1107 passed; live lane 8 collected, 8 passed.**
+
+### Break test F57-ISUS-RESEARCH-PROXY#1
+*(#1 and #2 were prescribed by one claim, the command run twice by mistake on 2026-12-03; both carry the same artefacts.)*
+- attack the check's own claim :: `tests/test_cl813_scoring_series.py` test_twin_bar_path_untagged_unchanged, plus the live-copy census in section 17 (0 of 48 other strategies' bar paths move; `on_current` is the identity on an untagged store)
+- include files I did not write :: `tests/test_cl984_c1_adjusted_default.py` and `tests/test_cl523_cl525_twin_delay.py` caught two wiring defects in the first focused run (section 17)
+- vary the world size :: the full live `data/tester/t1_state.jsonl` copy, 49 strategies (evidence@88ef054f3e6d), against the 2-row plants
+- try the obvious fix and show it is wrong :: `adaptive_apex/testing/window_restart.py` apply cuts by date; old and re-based rows share dates, so a date cut cannot separate the series (section 17, duplicates)
+- run it where I did not write the tests :: `tools/suite_time.py focused --run`, 1107 collected, 1107 passed; live lane 8 of 8
+- reproduce on the unchanged code first :: 010d9311, the plants 6 RED, the twins 3 GREEN
+- walk it on the AST, not on a string :: NOT PERFORMED
+### Break test F57-ISUS-RESEARCH-PROXY#2
+- attack the check's own claim :: `tests/test_cl813_scoring_series.py` test_twin_bar_path_untagged_unchanged, plus the live-copy census in section 17 (0 of 48 other strategies' bar paths move; `on_current` is the identity on an untagged store)
+- include files I did not write :: `tests/test_cl984_c1_adjusted_default.py` and `tests/test_cl523_cl525_twin_delay.py` caught two wiring defects in the first focused run (section 17)
+- vary the world size :: the full live `data/tester/t1_state.jsonl` copy, 49 strategies (evidence@88ef054f3e6d), against the 2-row plants
+- try the obvious fix and show it is wrong :: `adaptive_apex/testing/window_restart.py` apply cuts by date; old and re-based rows share dates, so a date cut cannot separate the series (section 17, duplicates)
+- run it where I did not write the tests :: `tools/suite_time.py focused --run`, 1107 collected, 1107 passed; live lane 8 of 8
+- reproduce on the unchanged code first :: 010d9311, the plants 6 RED, the twins 3 GREEN
+- walk it on the AST, not on a string :: NOT PERFORMED
