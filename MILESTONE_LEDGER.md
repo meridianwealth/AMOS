@@ -118022,3 +118022,5 @@ FILES. `adaptive_apex/compliance/ratio_screen.py`, `adaptive_apex/compliance/gic
 LEFTOVERS: none
 
 *Dated note, 2026-12-03, same act:* the vault row's Status was landed at 591b9bbe citing "ledger addendum 1567". amos-assistant took that number first (R-LAW-4 rung 2 on A8). This addendum is 1568, and the row is corrected by a struck cell in the next vault commit.
+
+*Dated note under 1568, 2026-12-03, same session (the fold):* `adaptive_apex/governance/id_registry.py` `CL_DISPOSITION` gains `"875": FOLDED_DONE`, and `tests/test_one_register.py` `FOLDED_CL_IDS` gains "875". `UNFOLDED_CL_BASELINE` is re-measured with `tools/ratchet_pin.py` at vault 86c4d6c: 126. CL-875 left since the pin 16a9a8c; CL-1050, CL-1051 and CL-1052 arrived. The old literal and pin are struck, not deleted. Without the fold, `tools/handoff_check.py` read CL-875 open on check R. Tests: `tests/test_one_register.py` + `tests/test_id_registry.py`: 37 collected; after the disposition alone, 35 passed and 2 failed (the two ratchet probes, as designed); after the fold, 37 passed. FILES (this note): `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`.

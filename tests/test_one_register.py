@@ -1540,8 +1540,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "5af380640e0199d8a033c0c56f60d7e9c2da8f3b"~~   # its pin, struck 2026-12-03 by the F160 / CL-1046 fold below
 #: ~~UNFOLDED_CL_BASELINE = 131~~   # struck 2026-12-03 by the F203 fold below; was: 2026-12-03 by the F160 / CL-1046 fold (A5, ledger addendum 1561; left since the pin 5af3806: none, CL-1046 arrived and left; arrived: CL-1042, CL-1043, CL-1044, CL-1045, CL-1047, CL-1049) MEASURED with tools/ratchet_pin.py at vault 73ca393
 #: ~~UNFOLDED_CL_VAULT = "73ca3932b321ea4feb897e9033b43bdc8e8fa23d"~~   # its pin, struck 2026-12-03 by the F203 fold below
-UNFOLDED_CL_BASELINE = 124   # 2026-12-03 by the F203 fold (A2, ledger addendum 1564; left since the pin 73ca393: CL-790, CL-791, CL-792, CL-793, CL-794, CL-795, CL-1047; arrived: none) MEASURED with tools/ratchet_pin.py at vault 16a9a8c
-UNFOLDED_CL_VAULT = "16a9a8c7bf9e5306a0e45bc3243e41f7f64eeb42"
+#: ~~UNFOLDED_CL_BASELINE = 124~~   # struck 2026-12-03 by the F218 / CL-875 fold below; was: 2026-12-03 by the F203 fold (A2, ledger addendum 1564; left since the pin 73ca393: CL-790, CL-791, CL-792, CL-793, CL-794, CL-795, CL-1047; arrived: none) MEASURED with tools/ratchet_pin.py at vault 16a9a8c
+#: ~~UNFOLDED_CL_VAULT = "16a9a8c7bf9e5306a0e45bc3243e41f7f64eeb42"~~   # its pin, struck 2026-12-03 by the F218 / CL-875 fold below
+UNFOLDED_CL_BASELINE = 126   # 2026-12-03 by the F218 / CL-875 fold (A11, ledger addendum 1568; left since the pin 16a9a8c: CL-875; arrived: CL-1050, CL-1051, CL-1052) MEASURED with tools/ratchet_pin.py at vault 86c4d6c
+UNFOLDED_CL_VAULT = "86c4d6c2fe90235253ab527b550ccd9f54b4533f"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2979,6 +2981,7 @@ FOLDED_CL_IDS = frozenset({
     "794",   # FOLDED_DONE - five order-only scenarios §46.3 BLOCKED (F203, 934635d0, addendum 1564)
     "795",   # FOLDED_DONE - four design-code id spaces declared (F203, 934635d0, addendum 1564)
     "1047",  # FOLDED_DONE - ruled-id reader: no id from a 'Not ruled' sentence (F203, 934635d0, addendum 1564)
+    "875",  # FOLDED_DONE - GICS leg keys the 2023 names, an unknown sub-industry reads UNMEASURED (F218, 1c9c9874, addendum 1568)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -3420,6 +3420,9 @@ CL_DISPOSITION: dict = {
     # F203 (session A2, 2026-12-03, ledger addendum 1564; vault 16a9a8c7): CL-1047 the ruled-id reader takes no id from a 'Not
     # ruled' sentence; ratified rows and their item-lead ids resolve. Build 934635d0
     "1047": FOLDED_DONE,
+    # F218 (session A11, 2026-12-03, ledger addendum 1568; vault 591b9bbe, 86c4d6c2): CL-875 the GICS leg keys the three
+    # 2023 Financial Services names and reads an unknown sub-industry UNMEASURED (R-CL875-1 r, RULED 1536/1537). Build 1c9c9874
+    "875": FOLDED_DONE,
 }
 
 
