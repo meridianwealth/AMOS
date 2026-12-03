@@ -2822,6 +2822,9 @@ FAULT_CLASS: Dict[str, str] = {
     # scratch made in the nightly window is owner-only to a token no ordinary
     # session holds, so nothing removes it
     "CL-1049": "K00:design",
+    # design: BUILT_DATE needs an optional status word between BUILT and its
+    # date
+    "CL-1050": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
