@@ -376,11 +376,29 @@ def lock_arena(trials: int, *, plant=None) -> dict:
     return out
 
 
+#: F26 / CL-810 (e): what BUILDS a real venue adapter, and what SENDS an
+#: order through one. The adapter classes are the live ones under
+#: `adaptive_apex/execution/` (`live_*_adapter.py`); the senders are the bot,
+#: the adapter's own submit, and the bar loop's send (`bar_orders`).
+LIVE_ADAPTER_BUILDERS = frozenset({"build_live_adapter", "LiveKrakenAdapter",
+                                   "LiveIBKRAdapter", "LiveBinanceAdapter"})
+ORDER_SENDERS = frozenset({"LiveBot", "submit_order", "send_all_then_poll"})
+
+
 def order_sending_entry_points() -> dict:
-    """L4. Every non-test module that calls BOTH `build_live_adapter(` and
-    `LiveBot(` (an order-sending bot on a real broker) must construct an
-    `AccountLock`. Read from the AST; the order-race harness and the mc
-    gates build fakes and are out of scope by construction."""
+    """L4. Every non-test module that BUILDS a live venue adapter
+    (`LIVE_ADAPTER_BUILDERS`) and SENDS an order (`ORDER_SENDERS`) must
+    construct an `AccountLock`. Read from the AST; the order-race harness and
+    the mc gates build fakes and are out of scope by construction, and the
+    adapter modules themselves are where a send is DEFINED, not an entry.
+
+    [Dated correction, 2026-12-03, F26 / CL-810 (e), research/R-CL810-order-
+    race-residue.md 1.2 and 3.3: the net was "calls BOTH `build_live_adapter(`
+    and `LiveBot(`", which saw 2 of the 6 senders on HEAD; the bar loop, T2,
+    the crypto probe and the post-only probes build an adapter and submit
+    without a `LiveBot`. All held the lock; a seventh would not have been
+    seen. The net is now builder AND sender, so it reads behaviour, not one
+    pairing of names.]"""
     found = {}
     for top in ("adaptive_apex", "scripts", "tools"):
         for root, _dirs, files in os.walk(os.path.join(REPO, top)):
@@ -400,7 +418,7 @@ def order_sending_entry_points() -> dict:
                         f = n.func
                         names.add(f.id if isinstance(f, ast.Name) else
                                   f.attr if isinstance(f, ast.Attribute) else "")
-                if {"build_live_adapter", "LiveBot"} <= names:
+                if names & LIVE_ADAPTER_BUILDERS and names & ORDER_SENDERS:
                     rel = os.path.relpath(p, REPO).replace(os.sep, "/")
                     found[rel] = "AccountLock" in names
     return found

@@ -1,0 +1,14 @@
+{
+ "dust_floor_0.6qty": {
+  "CLEAN": 14746,
+  "DUST": 7873,
+  "IN_FLIGHT": 401
+ },
+ "head": "built on b3917f88",
+ "max_len": 5,
+ "no_floor": {
+  "CLEAN": 20342,
+  "IN_FLIGHT": 2678
+ },
+ "short_orderings": 23020
+}

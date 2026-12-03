@@ -149,13 +149,24 @@ def measure_record() -> dict:
 
 def measure_code() -> dict:
     """Facts read from the code paths a candidate would travel."""
-    bot = _read(_p("adaptive_apex", "runtime", "live_bot.py"))
-    loop = _read(_p("adaptive_apex", "run_live_loop.py"))
+    # [Dated correction, 2026-12-03, F26 / CL-810 (e), research/R-CL810-order-
+    # race-residue.md 1.2 and 3.3: the two probes below read LITERALS and both
+    # answered wrongly on HEAD. "partial_fill_not_supported_yet" in live_bot.py
+    # now serves only a short report for an order that is not the entry, while
+    # the entry path adopts; and run_live_loop.py holds its guard through
+    # `account_lock`, which none of the four grepped words names. Each now
+    # reads the behaviour it is named for: the lifecycle's own policy, and the
+    # F28 gate's L4 net over every module that builds a live adapter and
+    # sends an order.]
+    from adaptive_apex.runtime import live_lifecycle
+    if _p("scripts") not in sys.path:
+        sys.path.insert(0, _p("scripts"))
+    import mc_f28_live_path
+    senders = mc_f28_live_path.order_sending_entry_points()
     krak = _read(_p("adaptive_apex", "execution", "live_kraken_adapter.py"))
     return {
-        "partial_fill_marks_lifecycle_error": "partial_fill_not_supported_yet" in bot,
-        "live_runner_single_instance_guard": any(
-            k in loop for k in ("pid_lock", "single_instance", "already running", "msvcrt.locking")),
+        "partial_fill_marks_lifecycle_error": live_lifecycle.PARTIAL_ENTRY_POLICY == "ERROR",
+        "live_runner_single_instance_guard": bool(senders) and all(senders.values()),
         "kraken_nonce_from_wall_clock_ms": "int(time.time() * 1000)" in krak,
         "kill_switch_cancels_working_orders": "cancel" in _read(
             _p("adaptive_apex", "runtime", "kill_switch.py")).lower(),

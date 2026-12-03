@@ -68,6 +68,11 @@ def plan_acts(*, bid: float, ask: float, notional_gbp: float, price_decimals: in
                         ("touch_timeout_s", touch_timeout_s)):
         if isinstance(value, bool) or int(value) != value or value <= 0:
             raise ProbePlanRefused(f"{name} must be whole positive seconds, got {value!r}")
+    # F26 / CL-1034: an unread floor (the adapter's None) is refused, never planned on as 0.0.
+    if (ordermin is None or isinstance(ordermin, bool) or not isinstance(ordermin, (int, float))
+            or not (0 < ordermin < float("inf"))):
+        raise ProbePlanRefused(
+            f"the venue's minimum order size was not read (got {ordermin!r}): no plan without it")
     quantity = round(notional_gbp / ask, 8)
     if quantity < ordermin:
         raise ProbePlanRefused(

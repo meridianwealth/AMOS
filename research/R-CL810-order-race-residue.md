@@ -461,3 +461,56 @@ sixty cell-seeds). They DISAGREE on how often HOLD hands the position to a perso
 one size; this gate shows it rising toward 0.9 near the minimum. That disagreement changes what the ask must say,
 not the recommendation. **Recommendation unchanged: CONFIRM HOLD (R-F28-1) on 3.1's two conditions**, with this
 section's findings 1 and 3 stated in the ask.
+
+## 7. The build — CL-1034, then CL-810 (d), (e), (f), as R-F28-1's ruling (addendum 1580) ordered (session A13, 2026-12-03)
+
+Built in the order the ruling's condition 1 set: CL-1034 first. Every claim here was run on this tree at
+b3917f88 plus the build; the stores read are the F28 arena's own (derived from data, `scripts/mc_f28_live_path.py`'s
+`short_arena`, 23,020 orderings to length 5).
+
+**CL-1034 (condition 1).** `LiveKrakenAdapter.dust_floor` returns None (UNKNOWN) when the AssetPairs answer has no
+usable `ordermin`: the pair or key absent, empty, null, unparseable, not finite, zero or negative. `LiveBot._dust_floor`
+already recorded None as UNKNOWN; the lifecycle now sees UNKNOWN instead of a measured 0.0, which is the gate's plant P1
+(section 5). `scripts/postonly_probe_run.plan_acts` refuses a floor it was not given (ProbePlanRefused), where a None
+raised a TypeError and a 0.0 planned. Plants: 13 RED on HEAD, twins 2 GREEN on HEAD; 15 of 15 GREEN built
+(`tests/test_cl1034_dust_floor_unread.py`).
+
+**(d) IN_FLIGHT and the liveness leg (3.2).** `order_race_harness._in_flight` grants the grade only on all of 1.1's
+features; it is read in `run_schedule` OUTSIDE `_classify`, whose text is pinned byte-identical
+(`tests/test_order_race_harness.py` `test_the_oracle_is_byte_identical_to_its_text_before_cl465`; CL-465's own
+precedent, `fail_closed_foreign`). The liveness leg ends the entry (the remainder cancelled, executions kept) and runs
+the bot's own K settle again; the grade stands only on CLEAN at the executed quantity or a named DUST with the gate held,
+else the run is DIVERGED with `RunResult.continuation` named. **Measured on the arena after the build**
+(`artifacts/cl810_build/f28_arena_classes_after.json`): no floor, CLEAN 20,342 and IN_FLIGHT 2,678 (HEAD's artifact:
+WORKING:DIVERGED 2,678); dust floor 0.6 x qty, CLEAN 14,746, DUST 7,873, IN_FLIGHT 401, DIVERGED 0 (HEAD: DUST 5,596,
+WORKING:DIVERGED 2,678). The 2,277 that became DUST are exactly 1.1's fills at 0.0005, below the 0.0006 floor; the 401
+are the fills above it (370 + 30 + 1). The prediction of 1.1 held to the ordering.
+
+**(e) the triangle (3.3).** `mc_f28_live_path.order_sending_entry_points` is widened from "calls `build_live_adapter`
+and `LiveBot`" to "builds a live adapter AND sends an order" (`LIVE_ADAPTER_BUILDERS`, `ORDER_SENDERS`). It now sees 7
+senders, all holding `AccountLock`: the 6 of 1.2 and `scripts/postonly_probe_run.py`, the validate-only probe, which is
+gated as a sender by its own docstring (F105; CL-919). `f23_race_triangle.measure_code` reads
+`live_lifecycle.PARTIAL_ENTRY_POLICY` and that net, and on this tree answers
+`partial_fill_marks_lifecycle_error` False and `live_runner_single_instance_guard` True, both now right. The triangle
+still has no scheduled caller (CL-181), as 3.3 stated.
+
+**(f) OVERFILLED (3.4).** `LiveBot._hold_on_overfill`, called on the entry full fill, the OPEN re-read and the exit
+fill: on `FillState.OVERFILLED` the venue's executed quantity stays booked, a `VENUE_GUARD` row `fill_overfilled` is
+journalled, the anomaly is kept on the position's metadata, and the entry gate is held until a reconcile finds book
+and venue agree. **Pre-mortem measured:** `FILL_TOLERANCE` 1e-9 (relative) against Kraken's 8 lot decimals: both
+quantities are the venue's own (`vol`, `vol_exec`, `live_kraken_adapter.get_order_status`), so equal values on one grid
+never read OVERFILLED, and one lot over a 0.001 request does. **Stated limit:** the gate is released by the next
+agreeing reconcile, which reads the venue's position and orders, not its trade ledger (`fill_executions`); the anomaly
+stays on the position's metadata after the release.
+
+**Gates and tests.** `scripts/mc_f28_live_path.py --no-write` on the build: GREEN, 9 of 9 invariants, 6 of 6 plants
+RED. `tests/test_cl810_live_path_residue_def.py`: 12 tests; on HEAD 10 RED and 2 GREEN (the (f) exact-fill and
+tolerance twins); the (d) plants are RED on HEAD only because the grade does not exist there, so their guard value is
+forward: a later change that hides a released gate or a non-converging end under IN_FLIGHT reds them. 12 of 12 GREEN
+built. Focused (`tools/suite_time.py focused --run`, 8 paths): 491 collected, 491 passed.
+
+**Agreement (build):** the three legs agree on what was built: the arena's after-count matches 1.1's prediction to the
+ordering, the sources' heal-then-judge (S1, S3, J3) is the liveness leg, and the code now records an unread floor as
+UNKNOWN as its consumer's docstring said. They DISAGREE on one point left open: 3.4 asked for a reconcile "with the
+trade ledger" to clear an overfill's gate, and the bot's reconcile does not read the ledger. Stated as a limit, not
+built.

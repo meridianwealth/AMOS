@@ -49,7 +49,7 @@ from adaptive_apex.runtime.t2_unknown_orders import LookupUndecidable
 from adaptive_apex.runtime.inflight_poll import is_answer
 # L23 (CL-121): the one judgement of a partial fill (B3-3) and its tolerance
 from adaptive_apex.runtime.partial_position import (
-    FILL_TOLERANCE as _FILL_TOLERANCE, assess_fill)
+    FILL_TOLERANCE as _FILL_TOLERANCE, FillState, assess_fill)
 from adaptive_apex.runtime.venue_guard import ClockCheck, DeadMan, mode_permits
 # F63 (CL-197, 2026-10-09): the venue round trip HANDED to the latency
 # monitor, which judged latencies nothing handed it. SHADOW: it gates nothing.
@@ -1595,6 +1595,41 @@ class LiveBot:
             total += q if q and q > 0 else 1e-12
         return total
 
+    def _hold_on_overfill(self, order_id, path: str, requested_quantity: float,
+                          filled_quantity: float) -> dict | None:
+        """F26 / CL-810 (f), research/R-CL810-order-race-residue.md 1.3 and
+        3.4: a fill ABOVE the request (`partial_position.FillState.OVERFILLED`,
+        "a venue fault, not a partial position") was booked at the venue's
+        quantity and forgotten: no event, no journal kind, no gate, while every
+        size the risk path computed was computed on the request.
+
+        The venue's executed quantity stays BOOKED (it is the venue's truth;
+        booking less is CL-180's stated harm). This journals the anomaly,
+        keeps it on the position's metadata for a person to read, and holds the
+        entry gate, so no new order is sent until a reconcile finds the book
+        and the venue agree. It sends no order and moves no money.
+
+        `FILL_TOLERANCE` (1e-9, relative) against Kraken's 8 lot decimals:
+        both quantities are the venue's own (`vol`, `vol_exec`) on one grid,
+        so a benign rounding cannot read OVERFILLED, and one lot (1e-8) above
+        the request is caught at any size above 10 units."""
+        if requested_quantity <= 0:
+            return None
+        verdict = assess_fill(str(order_id), requested_quantity, filled_quantity)
+        if verdict.state is not FillState.OVERFILLED:
+            return None
+        anomaly = {"kind": "OVERFILLED", "order_id": str(order_id), "path": path,
+                   "requested": float(requested_quantity),
+                   "executed": float(filled_quantity)}
+        self.lifecycle.position.metadata["fill_anomaly"] = dict(anomaly)
+        self.reconciliation_required = True
+        self._journal(oel.VENUE_GUARD, event="fill_overfilled",
+                      venue_order_id=str(order_id), path=path,
+                      requested=float(requested_quantity),
+                      executed=float(filled_quantity),
+                      reason=verdict.summary()[:200])
+        return anomaly
+
     def sync_order_into_lifecycle(self, synced_order: dict) -> dict:
         order_id = synced_order["order_id"]
         status = synced_order["status"]
@@ -1661,6 +1696,9 @@ class LiveBot:
                          < requested_quantity * (1 - _FILL_TOLERANCE)))):
             reread = self.lifecycle.on_entry_reread(
                 order_id, filled_quantity, avg_fill_price)
+            if requested_quantity > 0:
+                self._hold_on_overfill(order_id, "ENTRY", requested_quantity,
+                                       filled_quantity)
             return {
                 "status": ("ENTRY_REREAD_RAISED"
                            if reread == "REREAD_RAISED" else "NO_LIFECYCLE_CHANGE"),
@@ -1753,11 +1791,14 @@ class LiveBot:
             )
             self._journal_fill(order_id, "ENTRY", status, filled_quantity,
                                avg_fill_price)
+            overfilled = self._hold_on_overfill(order_id, "ENTRY", requested_quantity,
+                                                filled_quantity)
 
             return {
                 "status": "ENTRY_FILL_APPLIED",
                 "order_id": order_id,
                 "lifecycle_state": self.lifecycle.position.state,
+                **({"fill_anomaly": overfilled} if overfilled else {}),
             }
 
         if self.lifecycle.position.state == "EXIT_SUBMITTED":
@@ -1771,6 +1812,7 @@ class LiveBot:
             self.lifecycle.on_exit_filled()
             self._journal_fill(order_id, "EXIT", status, filled_quantity,
                                avg_fill_price)
+            self._hold_on_overfill(order_id, "EXIT", requested_quantity, filled_quantity)
 
             return {
                 "status": "EXIT_FILL_APPLIED",

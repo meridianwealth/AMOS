@@ -824,11 +824,23 @@ class LiveKrakenAdapter(LiveAdapterBase):
         return {"current_time": raw.get("currentTime"),
                 "trigger_time": raw.get("triggerTime")}
 
-    def dust_floor(self, symbol: str) -> float:
+    def dust_floor(self, symbol: str) -> float | None:
         """The venue's own minimum order volume for the pair (`AssetPairs`
         `ordermin`) — a residue below it cannot be traded away and is not a
-        mismatch worth acting on."""
+        mismatch worth acting on.
+
+        F26 / CL-1034: None when the answer carries no usable floor (the pair
+        or the key absent, empty, unparseable, not finite, or not positive).
+        It was read as 0.0, which the live lifecycle's DUST arm took as a
+        MEASURED floor of zero and so adopted every short fill as OPEN; its
+        consumer `LiveBot._dust_floor` records None as UNKNOWN, never zero
+        (R-F28-1 condition 1, ledger addendum 1580)."""
         pair = self._to_kraken_pair(symbol)
         raw = self._public_request(f"AssetPairs?pair={pair}")
         info = next(iter(raw.values()), {}) if raw else {}
-        return float(info.get("ordermin", 0.0) or 0.0)
+        value = info.get("ordermin") if isinstance(info, dict) else None
+        try:
+            floor = float(value)
+        except (TypeError, ValueError):
+            return None
+        return floor if floor > 0 and floor != float("inf") else None

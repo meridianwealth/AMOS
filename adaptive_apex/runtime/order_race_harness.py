@@ -170,9 +170,19 @@ RECONCILER_BLIND = "RECONCILER_BLIND"  # a divergence the wired reconciler repor
 BLOCKED_FOREVER = "BLOCKED_FOREVER"  # settled, and the bot still cannot act
 REFUSED = "REFUSED"                  # the bot raised ReconciliationImpossibleError — a deliberate refusal
 CRASHED = "CRASHED"                  # the bot raised anything else — a state machine broken by an event
+#: F26 / CL-810 (d), research/R-CL810-order-race-residue.md 1.1 and 3.2: an
+#: entry the venue is still WORKING with executions, seen by the reconciler,
+#: behind a held gate — the safety half of the grade. It stands only if the
+#: LIVENESS leg passes: the harness ends the order (an IOC's remainder cancel)
+#: and settles again, and the bot ends CLEAN at the executed quantity or in a
+#: named DUST. Otherwise the run is DIVERGED, with the continuation's detail.
+#: Before this, all 2,678 such orderings of F28's arena read DIVERGED, and the
+#: same order one execution EARLIER (unfilled, still OPEN) read CLEAN.
+IN_FLIGHT = "IN_FLIGHT"
 
 OUTCOMES: tuple[str, ...] = (CLEAN, DOUBLE_SEND, DIVERGED, STUCK, REWOUND,
-                             RECONCILER_BLIND, BLOCKED_FOREVER, REFUSED, CRASHED)
+                             RECONCILER_BLIND, BLOCKED_FOREVER, REFUSED, CRASHED,
+                             IN_FLIGHT)
 
 _TERMINAL = {"FILLED", "CANCELLED", "CANCELED", "REJECTED", "EXPIRED"}
 _ENDED_UNFILLED = {"CANCELLED", "CANCELED", "REJECTED", "EXPIRED"}
@@ -456,6 +466,9 @@ class RunResult:
     #: exactly CL-179's fail-closed signature (read OUTSIDE `_classify`).
     venue_kind: str = "no_echo"
     fail_closed_foreign: bool = False
+    #: CL-810 (d): what the liveness leg saw after it ended an in-flight
+    #: entry and settled again; empty when the leg did not run.
+    continuation: str = ""
 
 
 def _book_status(order) -> str:
@@ -519,8 +532,13 @@ def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True,
 
     nonlocal_rewind = [False]
 
-    events = tuple(schedule) + (SETTLE if settle else ())
-    for ev in events:
+    def run_events(events) -> None:
+        for ev in events:
+            if not _step(ev):
+                break
+
+    def _step(ev) -> bool:
+        nonlocal bot, refused, crashed
         try:
             if ev == TICK:
                 venue.tick += 1
@@ -573,21 +591,61 @@ def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True,
         except ReconciliationImpossibleError as exc:
             refused = str(exc)
             steps.append((ev, "REFUSED"))
-            break
+            return False
         except Exception as exc:  # noqa: BLE001 — the point is to SEE it
             crashed = f"{type(exc).__name__}: {str(exc)[:140]}"
             steps.append((ev, "CRASHED"))
-            break
+            return False
+        return True
 
-    rewound = nonlocal_rewind[0]
-    venue_qty = venue.position_qty
-    local_qty = _local_qty(bot)
-    state = bot.lifecycle.position.state
+    def judge():
+        venue_qty = venue.position_qty
+        local_qty = _local_qty(bot)
+        state = bot.lifecycle.position.state
+        outcome, detail = _classify(bot=bot, venue=venue, refused=refused, crashed=crashed,
+                                    rewound=nonlocal_rewind[0],
+                                    venue_qty=venue_qty, local_qty=local_qty, state=state,
+                                    reports=reports)
+        return outcome, detail, venue_qty, local_qty, state
 
-    outcome, detail = _classify(bot=bot, venue=venue, refused=refused, crashed=crashed,
-                                rewound=rewound,
-                                venue_qty=venue_qty, local_qty=local_qty, state=state,
-                                reports=reports)
+    run_events(tuple(schedule) + (SETTLE if settle else ()))
+    outcome, detail, venue_qty, local_qty, state = judge()
+    continuation = ""
+    # CL-810 (d): read OUTSIDE `_classify`, whose text is pinned unchanged
+    # (CL-465's precedent, `fail_closed_foreign`): a DIVERGED that is exactly
+    # an entry in flight is graded IN_FLIGHT, then must pass the liveness leg.
+    if outcome == DIVERGED and _in_flight(bot=bot, venue=venue, venue_qty=venue_qty,
+                                          local_qty=local_qty, state=state,
+                                          last=reports[-1] if reports else None):
+        oid = bot.lifecycle.position.entry_order_id
+        outcome, detail = IN_FLIGHT, (f"entry {oid} still working at the venue with "
+                                      f"{venue.orders[oid]['vol_exec']} executed; the reconciler "
+                                      "reported the mismatch and the gate is held")
+    if outcome == IN_FLIGHT:
+        # CL-810 (d), the LIVENESS leg (research/R-CL810-order-race-residue.md
+        # 3.2; Jepsen's heal-then-judge): the live venue ends every sub-day
+        # entry (IOC, `bar_orders.ORDER_TIF`), this venue has no deadline, so
+        # the harness ends it here — the remainder cancelled, the executions
+        # kept — and settles again. The grade stands only on a correct end.
+        oid = bot.lifecycle.position.entry_order_id
+        executed = float(venue.orders[oid]["vol_exec"])
+        venue.orders[oid]["status"] = "CANCELLED"
+        steps.append(("END_IN_FLIGHT", oid))
+        run_events(SETTLE)
+        c_out, c_detail, venue_qty, local_qty, state = judge()
+        pos = bot.lifecycle.position
+        if (c_out == CLEAN and state == "OPEN"
+                and abs(local_qty - executed) <= 1e-12):
+            continuation = f"ended by the venue at {executed}: CLEAN, OPEN at the executed quantity"
+        elif (state == "ERROR" and str(pos.last_error or "").startswith("DUST")
+                and bot.reconciliation_required):
+            continuation = f"ended by the venue at {executed}: DUST, the gate held"
+        else:
+            continuation = (f"ended by the venue at {executed}: {c_out}"
+                            + (f" ({c_detail})" if c_detail else "")
+                            + f", lifecycle {state} at {local_qty}")
+            outcome, detail = DIVERGED, (f"in flight, then did not converge once ended: "
+                                         f"{continuation}")
     return RunResult(schedule=tuple(schedule), outcome=outcome, detail=detail,
                      venue_accepted=venue.accepted_count, venue_qty=venue_qty,
                      venue_overlapping=venue.overlapping_accepts,
@@ -597,7 +655,29 @@ def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True,
                      venue_kind=("kraken" if isinstance(venue, KrakenScriptedVenue)
                                  else "no_echo"),
                      fail_closed_foreign=(outcome == BLOCKED_FOREVER
-                                          and fail_closed_foreign(bot, venue)))
+                                          and fail_closed_foreign(bot, venue)),
+                     continuation=continuation)
+
+
+def _in_flight(*, bot, venue, venue_qty, local_qty, state, last) -> bool:
+    """CL-810 (d): every one of the features research/R-CL810-order-race-
+    residue.md 1.1 measured on all 2,678 working partials, and nothing less.
+    Any one missing leaves the run DIVERGED: the lifecycle's entry is still
+    OPEN at the venue with executions; the venue's quantity is exactly that
+    order's executed quantity; nothing is booked locally; the last reconcile
+    REPORTED the mismatch; the entry gate is held; no accept was made on
+    committed exposure."""
+    if state != "ENTRY_SUBMITTED" or last is None:
+        return False
+    if not bot.reconciliation_required or venue.overlapping_accepts:
+        return False
+    oid = bot.lifecycle.position.entry_order_id
+    vo = venue.orders.get(oid) if oid else None
+    if vo is None or vo["status"] != "OPEN" or not vo["vol_exec"] > 0:
+        return False
+    if abs(venue_qty - vo["vol_exec"]) > 1e-12 or abs(local_qty) > 1e-12:
+        return False
+    return last.get("clean") is False or last.get("position_mismatch") is True
 
 
 def _classify(*, bot, venue, refused, crashed, rewound, venue_qty, local_qty, state,
