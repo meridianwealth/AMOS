@@ -3423,6 +3423,9 @@ CL_DISPOSITION: dict = {
     # F218 (session A11, 2026-12-03, ledger addendum 1568; vault 591b9bbe, 86c4d6c2): CL-875 the GICS leg keys the three
     # 2023 Financial Services names and reads an unknown sub-industry UNMEASURED (R-CL875-1 r, RULED 1536/1537). Build 1c9c9874
     "875": FOLDED_DONE,
+    # F38 (session A2, 2026-12-03, ledger addendum 1569; vault 25258015, 3b1774f8): CL-1052 check T reads a test file the
+    # record deleted on purpose as RETIRED, named with its deleting commit; a name git never knew still fails. Build 33b54f91
+    "1052": FOLDED_DONE,
 }
 
 
