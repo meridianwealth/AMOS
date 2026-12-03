@@ -117600,3 +117600,79 @@ LEFTOVERS:
 - the weekly paired timing print in plant_weekly still waits on A8's release of that file (CL-1028, F20), as 1509 recorded — `LIMIT — weekly timing print unbuilt`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Build 907e1dab: `adaptive_apex/research/holdout_discipline.py`, `scripts/loop_background.py`, `tests/test_cl140_holdout_discipline.py`, `tests/test_cl774_retry_window.py`.
+
+## Addendum 1560 — F267 / CL-1041 FIXED: the scratch sweep now names every temp entry this account is denied, when it was made, and whether its owner can even be asked; the first run found 13,521, not the two drafted (session A4, worktree wt-A4, 2026-12-03)
+
+**The defect (CL-1041, logged from A15's 2026-11-29 draft, door 9836efdb).** Entries in `%TEMP%\pytest-of-info` that no
+ordinary session can read or remove, and nothing names who made them. The owner module, `tools/scratch_sweep.py`,
+counted unreadable folders only under `--apply`, as a bare number, and never looked inside pytest's per-user folder.
+
+**Routed (R4).** Step 1, our own temp folder probed 2026-12-03, answered it and widened it. Four entries in
+pytest-of-info refuse listing, readlink AND the owner query (`GetNamedSecurityInfoW`, error 5): `pytest-12625`,
+`pytest-12626`, `pytest-12627` and the link `pytest-current`, made 2026-11-29 04:26:28 to 04:27:11. Their readable
+siblings answer owner `ADAPTIVE_APEX\info`. Step 2, the sweep's own docstring, says *"made by an elevated task"*. No
+AMOS task is elevated: all five run `user=info logon=S4U runlevel=Limited`. That docstring was an unchecked
+assumption. Step 5: the health harness ledger (the checker's own record of the nightly task) shows the nightly "Running" from 2026-11-29T02:30 (limit PT3H),
+which covers 04:26.
+
+**Differential.**
+- (G1) An interactive elevated process. It does not fit the scale or the regularity.
+- (G2) The estate's own S4U tasks. It fits the hours, the suite root `as-` (PRIVILEGED only at 02:42-02:45 on nightly
+  days), and about one in ten of every harness prefix being PRIVILEGED.
+- (G3) Another principal. Ruled out, because the folder is `pytest-of-<getuser()>` in this user's %TEMP%.
+
+The mechanism is measured. A folder from `tempfile.mkdtemp` (CPython 3.14.3) carries a DACL of SYSTEM, Administrators
+and OWNER RIGHTS only, with no ACE for the user. So whichever token OWNS a folder decides who can open it. Which token
+the S4U nightly owns its folders as is the one leg not measured. Task Scheduler's "Limited" argues it should match
+ours. That leg is carried as E (an S4U probe task, which is the operator's act), and the build does not depend on it.
+
+**Built (21839407).** `foreign_entries` covers the top of %TEMP% and pytest's `pytest-of-<user>`. It returns each
+folder or link this account is DENIED (access-denied only), with:
+- its kind and its made time;
+- its owner, or the refusal code;
+- its class: LOCKED when the owner answers (this account, as owner, can repair the DACL), PRIVILEGED when the owner
+  query is refused (only the making token can remove it).
+
+`foreign_lines` prints them one per line up to 20. Past that it groups them by class, parent and prefix, with count and
+first/last made, plus an hour-of-day profile. The default report now carries this FOREIGN section. Nothing is removed.
+
+The live store broke the first version twice, and both breaks are pinned:
+- busy `.tmp` files read as LOCKED, a sharing violation taken for a foreign owner, so files are not judged;
+- 13,521 one-line entries, so the report groups past 20.
+
+What the mechanism does that the check does not require:
+- the LOCKED/PRIVILEGED split, which says who CAN remove an entry;
+- the made-time window and hour profile, which say where to look for the maker;
+- coverage of the whole temp folder, not just the two drafted entries.
+
+**Measured with it (2026-12-03 ~00:45Z).** 13,521 PRIVILEGED: 4 in pytest-of-info and 13,517 harness folders across
+more than eighty prefixes, made 2026-03-17 05:22 to 2026-12-02 16:11. By hour made: 02h:622 03h:824 04h:534 05h:493
+06h:1634 07h:4443 08h:3316 09h:865, with 13h-23h near zero.
+
+That is a second, larger defect: litter no session can remove, growing daily, and including CL-664's own `as-` and
+`ag-` roots. It is DRAFTED through the door. The door refused it OWNER_BUSY (one hand per session) until this close is
+submitted, so it waits in `research/cl1041_nightly_scratch_fault_draft.json` (new cluster
+F274-NIGHTLY-SCRATCH-UNREMOVABLE, owner module `adaptive_apex/governance/scratch.py`).
+
+**Tests.**
+- `tests/test_cl1041_privileged_temp_entry.py`, new: 7 collected, 7 passed. The five plants then written were RED on
+  HEAD's sweep (5 failed, no foreign-entry report), in a throwaway copy.
+- The real-ACL plant denies this account listing with `icacls` and reads LOCKED with this owner.
+- Closure set (`tools/suite_time.py select --paths`, test-select-4, 1 of 1189 files): 7 collected, 7 passed.
+  Nothing else imports the sweep.
+
+Research: `research/R-CL1041-privileged-temp-entry.md`, with graded sources, the source arguing the other way (Task
+Scheduler's Limited token), the reconciliation and the break-test.
+
+RULINGS: none yet; none needed. Removing the PRIVILEGED entries is an external act at the maker's privilege (the
+operator, from an elevated shell), not a ruling.
+
+FILES. `tools/scratch_sweep.py`, `tests/test_cl1041_privileged_temp_entry.py`, `research/R-CL1041-privileged-temp-entry.md` (21839407); `research/cl1041_nightly_scratch_fault_draft.json` (the held door draft); `adaptive_apex/governance/fold_notes/F267-PRIVILEGED-TEMP-ENTRY.json` (the fold note, CL-1041 DONE); vault `05-build/open-items.md` (CL-1041 Status cell, bdae8728); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: `LIMIT — the 13,521 PRIVILEGED entries stay until the operator removes them from an elevated shell, an external act`
+
+`LIMIT — the nightly-window scratch leak is drafted for the door as F274 and logged once this close frees the hand`
+
+`LIMIT — which token the S4U nightly owns its folders as is unmeasured (E), and an S4U probe task is the operator's act`
+
+`LIMIT — no health component reads foreign_entries yet, and the health files are not in this claim`

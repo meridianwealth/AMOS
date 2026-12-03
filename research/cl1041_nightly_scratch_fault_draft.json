@@ -1,0 +1,28 @@
+{
+ "fault": "**[GOVERNANCE]** 13,517 harness scratch folders at the top of `%TEMP%` (prefixes mc-hc-, mc-s28f-wt-, mc-git-promotion-, wt_test_ and some eighty more, among them CL-664's own suite and gate roots `as-` and `ag-`) are denied to every ordinary session, listing and owner query alike, so neither the run that made them nor `tools/scratch_sweep.py --apply` can remove them, and they grow daily",
+ "where": "`adaptive_apex/governance/scratch.py` (CL-664's owned roots and `remove_tree`; the only removal path is a process holding the maker's token, which today removes nothing it leaked); `tools/scratch_sweep.py` now names them (CL-1041, 21839407)",
+ "today": "a folder made by Python's `tempfile.mkdtemp` carries a DACL of SYSTEM, Administrators and OWNER RIGHTS only, so it opens only for its owning token; folders made in the 02h-09h window are owned by a token the interactive session's is not, and nothing removes them; `scratch_sweep --apply` counts them UNREADABLE and leaves them",
+ "evidence": "measured session A4 2026-12-03 ~00:45Z with `tools/scratch_sweep.py` at 21839407: 13,521 PRIVILEGED (13,517 at the top of %TEMP%, 4 in pytest-of-info), made 2026-03-17 05:22 to 2026-12-02 16:11, by hour 02h:622 03h:824 04h:534 05h:493 06h:1634 07h:4443 08h:3316 09h:865 against 13h-23h near zero; about one in ten of each prefix (mc-hc- 4,530 of 45,602); `as-` PRIVILEGED only at 02:42-02:45 on 11-30 and 12-02; `icacls` on a mkdtemp folder this session made: SYSTEM, BUILTIN Administrators, OWNER RIGHTS, no user ACE; all five AMOS tasks `user=info logon=S4U runlevel=Limited`. research/R-CL1041-privileged-temp-entry.md sections 2 and 8",
+ "why": "litter no session can remove grows without bound in the shared temp folder (disk and every later scan of it), and CL-664's promise that owned scratch is removed does not hold for the window these are made in; which token makes them is measured only by timing (E: an S4U probe task settles it, the operator's act)",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K00:design",
+ "class_comment": "scratch made in the nightly window is owner-only to a token no ordinary session holds, so nothing removes it",
+ "owner_module": "adaptive_apex/governance/scratch.py",
+ "new_cluster": {
+  "key": "F274-NIGHTLY-SCRATCH-UNREMOVABLE",
+  "mechanism": "scratch made under a token ordinary sessions do not hold (the 02h-09h window) is owner-only by Python's mkdtemp DACL and is never removed by the one token that can remove it",
+  "files": [
+   "adaptive_apex/governance/scratch.py"
+  ],
+  "tier": 3,
+  "note": "logged by A4 on 2026-12-03 while building F267 / CL-1041, whose new report measured 13,521 such entries"
+ },
+ "not_joined": {
+  "F267-PRIVILEGED-TEMP-ENTRY": "F267's gap is that nothing NAMED the entries or their window, closed in tools/scratch_sweep.py at 21839407; this row's gap is that nothing REMOVES them, which only the making token can do, a fix in scratch.py and the run that holds that token"
+ },
+ "assign_to": {
+  "session": "A4",
+  "handed_by": "A4"
+ }
+}
