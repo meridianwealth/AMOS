@@ -117553,3 +117553,35 @@ RULINGS: CL-984 and CL-979 RULED by Hussain in addendum 1542 (items 19 and 18) a
 LEFTOVERS: (r2) the re-check of S-BG-8878, S-BG-10385 and S-BG-12567 on adjusted_close is owed on adoption of the release carrying (c1), through run_convention_recheck.py --only — `RULING CL-984`
 LEFTOVERS: the 17:00 NY benchmark beside the decision price is not ruled — `RULING CL-979`
 FILES. `adaptive_apex/data_vendors/market_data.py`, `scripts/t2_live_run.py`, `tests/test_cl984_c1_adjusted_default.py`, `tests/test_cl979_price_from.py`, `tests/test_f70_data_acts.py`, `research/R-CL984-daily-field-alternation.md` (section 18), `research/R-CL979-fx-decision-stamp.md` (section 9), in 48ba3c69; `scripts/mc_f70_data_acts.py`, in 3d1b48df; `scripts/run_convention_recheck.py`, `tests/test_cl984_r2_only_filter.py` (new), in 1aab9d20; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1559 — F217 / CL-774 Rd-1 BUILT at 907e1dab as Hussain ratified in addendum 1542 item 10: a failed cell's retry block is MinTRL at an annual Sharpe of 1.0 from the latest forward read's own holdout moments, together with the change to tests/test_cl140_holdout_discipline.py's pin of addendum 643's bar; a read without moments is UNDECIDABLE (session A10, worktree wt-A10, 2026-12-03)
+
+Session A10, worktree wt-A10. Cluster F217-TIMING-LEAK-AND-ROLLING-HOLDOUT, row CL-774, register L28 (d) and L32 (c). Addendum 1509 built the rest of this cluster at 4b018cf7 (Ra-1, Rd-2 record only, CL-1030) and held Rd-1 back, because it is the same act as changing the test that pins 643's bar. Addendum 1542 item 10 rules both: *"(d) Rd-1, a failed cell's retry block is MinTRL at an annual Sharpe of 1.0, adopted together with the change to tests/test_cl140_holdout_discipline.py's pin of addendum 643's bar."* Addendum 1557's census names this act as held on F217; this addendum applies it.
+
+**What was built, 907e1dab:**
+- `adaptive_apex/research/holdout_discipline.py` `decide`: the block is `required_at_target`, MinTRL at `RETRY_TARGET_SHARPE_ANNUAL` = 1.0 by Bailey and López de Prado (2012) eq. 13. It uses the latest FORWARD read's holdout skew and raw kurtosis, as the four-step note's pre-registration 4.1 (fe00af58) fixed. It no longer uses that read's own MinTRL (`latest.required`). There is no fallback to the old figure: a read without `performance.holdout` moments reads UNDECIDABLE. The R1 basis of 1.0 stays as recorded in 1509: chosen a priori, the plant harness's strongest planted edge. The old "RECORDED ONLY" comment is struck with a dated note. `as_record`'s rulings text cites 1542.
+- `scripts/loop_background.py` `_prior_cell_rows`: only the comment changes. The moments it keeps are now the gate's bar, so dropping them reads UNDECIDABLE.
+- **The test change, edited by function identity, as ruled.** `tests/test_cl140_holdout_discipline.py`:
+  - `_row` adds holdout moments to every row that states a MinTRL. `MOMENTS` is sized so the target block is exactly 99.5 bars, a test fixture chosen a priori. With the embargo of 10, the file's 109-refuses and 110-allows boundary is kept.
+  - `test_a_failed_cell_retries_only_at_the_minTRL_block_plus_the_embargo` pins the target block. Its "MinTRL 100" sentence is struck with a dated note.
+  - `test_an_infinite_minTRL_can_never_be_cleared_by_any_amount_of_data` is RENAMED `test_an_infinite_own_minTRL_no_longer_bars_a_retry_the_target_block_does`. It pinned D0 and is struck with a dated note. It now proves that an infinite own MinTRL retries at the target block and not one bar sooner, and reads UNDECIDABLE without moments.
+  - `test_every_missing_input_reads_UNDECIDABLE_and_refuses` gains a "no holdout moments" case.
+  - The slim-reducer test carries the moments.
+- `tests/test_cl774_retry_window.py`: the two Rd-2 record-only tests are replaced by `test_rd1_the_retry_block_is_the_target_mintrl_and_not_the_reads_own` (D0's 110 refused; the boundary walked from both sides) and `test_rd1_twin_no_moments_is_UNDECIDABLE_and_never_the_reads_own_figure`. The CL-1030 forward-roll test rolls the target block.
+
+**Measured on the live stores**, read-only, through the built `decide` over `data/loop_state/bg_passes.jsonl` and `bg_failures.jsonl` (4,824 cells, 7,090 rows; the stores as read are evidence@7d1ccb62596a): FIRST_READ 4,824, PASS_STANDS 9, UNDECIDABLE 2,257, RETRY_ALLOWED 0. **Rd-1 opens no read today.** The one RETRY_ALLOWED in the gate's run (CTAS.US stoch_rsi 1d) was CL-1030's, which 4b018cf7 fixed. As step 4's results said, the older failed reads carry no moments and read UNDECIDABLE until they are re-read.
+
+**Stated, not changed: the clamp.** Addendum 642's floor still lowers any pass computed on a RETRY_ALLOWED read of a FAILED cell. So a forward retry is a counted look that can confirm a fail but not grant a pass. The ratified recommendation kept the clamp unchanged (pre-registration 4.1), and nothing here re-opens it. It is recorded so a reader of Rd-1 does not take "may retry" for "may pass".
+
+**Tests.**
+- Own files (`tests/test_cl140_holdout_discipline.py`, `tests/test_cl774_retry_window.py`): 36 collected, 35 passed (1 deselected) before; 37 collected, 36 passed (1 deselected) after.
+- Focused (`tools/suite_time.py focused`): 2,118 collected, 2,116 passed, 1 failed, 1 skipped. The failure is not this build's. It is `tests/test_wave_claims.py::test_the_waves_view_prints_both_layers_and_the_legacy_view_survives`: `tools/fold_clusters.py`'s wave view, which reads none of these files. It fails alone in this tree.
+- Live lane: 41 collected, 41 passed.
+
+RULINGS: R-CL774-1 (d) RATIFIED by Hussain in addendum 1542 item 10 and applied here. Nothing new is asked.
+
+LEFTOVERS:
+- the older failed reads carry no holdout moments, so they read UNDECIDABLE until each cell is re-read — `LIMIT — older rows carry no moments`
+- the weekly paired timing print in plant_weekly still waits on A8's release of that file (CL-1028, F20), as 1509 recorded — `LIMIT — weekly timing print unbuilt`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Build 907e1dab: `adaptive_apex/research/holdout_discipline.py`, `scripts/loop_background.py`, `tests/test_cl140_holdout_discipline.py`, `tests/test_cl774_retry_window.py`.
