@@ -2,7 +2,6 @@
 
 Session A11, worktree wt-A11, 2026-12-03. F193-GATE-MEASUREMENT-UNCALLED, rows CL-748 and CL-781.
 
-**Four-step: step 3 of 4**
 
 **Simulation leg:** scripts/mc_rf193_readings_v2.py (section 5; scripts/mc_rf193_readings.py, section 4, is superseded and read by no verdict)
 
@@ -392,3 +391,86 @@ multi_seed_worlds) and the predictions. The superseded gate stays on record and 
   TREND, so FN is never quoted. That is the same fault as T2, seen from T1, and is recorded as a
   prediction miss of section 4.
 - **After the build:** GREEN on seed 7 and on the fresh seed, with each plant RED on its own invariant.
+
+## 6. Step 4c — results, against the pre-registration 973dc2ee as amended by 80caf2bf
+
+**The gate.** `scripts/mc_rf193_readings_v2.py`, first committed at 9322c78b, alone, after the amendment, and
+not edited since.
+
+**The records.** All under `artifacts/mc_rf193_readings_v2/`. Each carries the o4e `feasibility` block,
+read before scoring:
+
+| Record | Run | Verdict | What read RED |
+|---|---|---|---|
+| `seed7_prebuild_bef6f39b.json` | seed 7 on the pre-build `gate_measurement.py` (bef6f39b, exported copy) | RED | T1, T2, T3, W3 |
+| `seed7_built.json` | seed 7, built | **GREEN** | nothing |
+| `seed20261203_built.json` | fresh seed 20261203, built | **GREEN** | nothing |
+| `seed7_plant_name_rule.json` | `--plant-name-rule` | RED | T1, T2, T3: its own T2, and T1 is biased +0.142 |
+| `seed7_plant_all_seeds.json` | `--plant-all-seeds` | RED | W1 only: window error 0.1655 = pool error 0.1655 |
+| `seed7_plant_no_age.json` | `--plant-no-age` | RED | W3 only |
+
+**Feasibility, read before scoring.** It was counted from the generated worlds, minimum 1 each:
+
+| Seed | mislabel_worlds | drift_worlds | multi_seed_worlds |
+|---|---|---|---|
+| 7 | 198 | 129 | 342 |
+| 20261203 | 212 | 117 | 337 |
+
+No input was infeasible.
+
+**The figures, built.**
+
+| Figure | Seed 7 | Fresh seed 20261203 |
+|---|---|---|
+| T1: final's FN within 3 SE of the planted rate | in 100% of quoted worlds | in 100% of quoted worlds |
+| T1: mean signed error | -0.0025 | +0.0007 |
+| W1: mean absolute FP error, shipped window | 0.0964 | 0.0894 |
+| W1: mean absolute FP error, all-seed pool | 0.1655 | 0.1561 |
+
+The W1 errors are over the drift worlds, 129 and 117 respectively.
+
+The other invariants:
+- T2 held in every mislabel world.
+- T3 held in every unknown-family world, under the amended count.
+- W2 held in all 400 worlds.
+- W3 held in all 400 worlds.
+
+**Against the predictions.**
+- Pre-build: RED as predicted on T2, T3 and W3. T1 was also RED, which section 4 did not predict and
+  section 5 recorded before this run. With neutral names the pre-build reader owed nothing on TREND, so FN
+  was never quoted.
+- Built: GREEN on both seeds, as predicted.
+- Every plant turned its own invariant RED, as predicted.
+- `--plant-name-rule` also turned T1 and T3 RED. That is expected: a name rule mislabels the cells T1 counts,
+  and its unknown family is owed by name. It is not a gate defect.
+
+**What the results decide, by the pre-registration's own words.**
+- **R-F193-1:** T2 and T3 hold after the build, so C' is what was built, and the recommendation's reason
+  stands. The truth is read from the ratified map. A mislabelling name never moves it. A family the map
+  does not know is left out and named.
+- **R-F193-2:** W1 holds. The window tracks a planted judge change with about 58% of the pool's error on
+  both seeds (0.0964 / 0.1655 and 0.0894 / 0.1561), and W3 holds. So the recommendation stands with its
+  reason.
+- Neither result moves a live figure. On the live store C' equals the pre-build labels on all 336 cells
+  (step 1.1). The window is unchanged, and the receipts now carry its age: tonight it would read 25 days
+  (seeds 20261108 and 20261101, a blend of weeks). That is CL-1028's harness stall made visible.
+
+**The proof in code.** Build fc320f9d. `tests/test_rf193_readings.py`: 7 collected, 7 passed.
+- On bef6f39b's `gate_measurement.py`, three plants are RED.
+- The no-age twin errors for want of `window_age`.
+- The map pin and two twins pass.
+- Focused (test-select-4 direct, 17 files for the 5 changed paths): 276 collected, 276 passed.
+
+**Agreement:** the three legs agree.
+- Step 1 (the store) shows that B and D measure truths the plant did not plant, and that the pool hides a
+  real KC4 shift.
+- Step 2 (the literature) grounds both in full text: trend followers are owed a planted drift, no source
+  makes reversion owed a fail, and both too small and too large a window fail.
+- The simulation confirms C' and A' on the shipped path and turns every plant RED.
+
+They disagree in one place, and it is stated rather than resolved. No leg endorses 20 as a floor. That is
+H45's ratified figure (addendum 222) and is not re-opened here. At 20, a Wilson interval is still about
+±0.1 to ±0.2 wide.
+
+RULINGS: R-F193-1 (C') and R-F193-2 (A') stay PROVISIONAL, built, and go to amos-assistant with this note as
+their four steps; nothing is ruled by this note.

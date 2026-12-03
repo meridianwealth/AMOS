@@ -1,0 +1,80 @@
+{
+ "gate": "mc_rf193_readings_v2",
+ "seed": 7,
+ "plants": [],
+ "feasibility": {
+  "read_before_scoring": true,
+  "deciding": {
+   "mislabel_worlds": 198,
+   "drift_worlds": 129,
+   "multi_seed_worlds": 342
+  },
+  "minimum": {
+   "mislabel_worlds": 1,
+   "drift_worlds": 1,
+   "multi_seed_worlds": 1
+  },
+  "infeasible": [],
+  "verdict": "FEASIBLE",
+  "inputs": {
+   "mislabel_worlds": {
+    "count_from": "decision_times",
+    "count": 198,
+    "minimum": 1
+   },
+   "drift_worlds": {
+    "count_from": "decision_times",
+    "count": 129,
+    "minimum": 1
+   },
+   "multi_seed_worlds": {
+    "count_from": "decision_times",
+    "count": 342,
+    "minimum": 1
+   }
+  }
+ },
+ "arm_t": {
+  "worlds": 400,
+  "quoted": 0,
+  "within_3se": 0,
+  "within_share": null,
+  "mean_signed_error": null,
+  "mislabel_worlds": 198,
+  "map_set_held": 0,
+  "unknown_worlds": 127,
+  "unknown_left_out_and_named": 0,
+  "T1": false,
+  "T2": false,
+  "T3": false
+ },
+ "arm_w": {
+  "worlds": 400,
+  "drift_scored": 129,
+  "window_mean_abs_err": 0.0964,
+  "pool_mean_abs_err": 0.1655,
+  "fn_quote_held": 400,
+  "age_held": 0,
+  "W1": true,
+  "W2": true,
+  "W3": false
+ },
+ "verdict": "RED",
+ "R24": {
+  "red": [
+   "--plant-name-rule: _owed owes TREND to a family iff 'reversion' is not in its name; T2 RED",
+   "--plant-all-seeds: the window takes every sound seed; W1 RED (no better than the pool)",
+   "--plant-no-age: the receipts omit the window's age; W3 RED"
+  ],
+  "green": [
+   "the shipped _owed / plant_window / measure_gate / measurement_receipts: T1-T3, W1-W3 hold"
+  ],
+  "same_path": "every arm drives the shipped functions over sealed seeds written to a scratch folder in the plant store's own shapes; each plant changes one function on that path and nothing else",
+  "seeds": {
+   "fixed": [
+    7
+   ],
+   "fresh": "the run day as an integer"
+  }
+ }
+}
