@@ -2810,6 +2810,9 @@ FAULT_CLASS: Dict[str, str] = {
     # E2-3 harness instrument (BTC-USD, UTC hours) against its session words
     # (491): a 46.3 repair candidate
     "CL-1044": "K00:design",
+    # design: record_ruling records the decision, nothing owns the act it
+    # requires; a held-switch census against the ruled record would read it
+    "CL-1045": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

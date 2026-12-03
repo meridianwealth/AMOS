@@ -2667,6 +2667,15 @@ CLUSTERS = (
         tier=1,
         note="logged 2026-12-03 by amos-assistant on Hussain's 'yes do it now' DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: F118 is gate budgets and clearing; this is ruling readiness at claim and close; F119-S28-RELEASE-FLOW: F119 is release flow and session binding; this is provisional-build admission; F91-SESSION-ACCOUNTABILITY: F91 is session identity and accountability; this is the four-step admission gate's scope.",
     ),
+    Cluster(
+        key="F273-RULED-NOT-APPLIED",
+        mechanism="a ruled or ratified option's follow-up act (switch, literal, build) is owned by no one after the ruling is recorded, so the outcome can stay unapplied while the record reads it done",
+        rows=("1045",),
+        founded_on=("1045",),
+        files=("adaptive_apex/governance/ruling_record.py", "tools/record_ruling.py", "tools/rulings_tickets.py"),
+        tier=1,
+        note="logged 2026-12-03 by amos-assistant on Hussain's 'ys' to dispatching addendum 1542's acts and his question whether it happened before; step 1 is the historical audit DECLINED PROPOSALS at intake — F111-RULING-QUOTE-FALLBACK: F111 is the quote binding of a RULINGS line; this is the follow-up act a ruled option owes; F119-S28-RELEASE-FLOW: F119 is release flow and session binding; record_ruling is shared only as a file; F35-SITTING-RULING-ROUTE: F35 routes a ruling to the sitting and its row (asking and recording); this is what happens after: the ruled option's own acts going unapplied.",
+    ),
 )
 
 
