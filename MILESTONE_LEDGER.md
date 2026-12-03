@@ -117479,3 +117479,41 @@ RULINGS: none yet; none needed. R-CL951-1 was RATIFIED in addendum 1542, and thi
 FILES. `adaptive_apex/governance/ask_readiness.py`, `adaptive_apex/governance/prereg_feasibility.py`, `tests/test_cl951_prereg_feasibility.py`, `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1557 — F273 / CL-1045 BUILT at a232bc13: a held switch's ruled act is now read against the ledger and named with its owner; the census finds four of addendum 1542's switches still held, three on clusters whose close is queued (session A12, worktree wt-A12, 2026-12-03)
+
+**The gap (R3).** A ruling's follow-up act had no owner once the ruling was recorded. `ruling_record.record` writes the cell and hands the ROW; `alerts/rulings.ruled_build_audit` lists rulings that name no row. Nothing read the act a ruled option owes: the held switch it turns on, the literal it sets. So four switches built PROVISIONAL and held for addendum 1542 still read their held value on 2026-12-03 while every reader of the ledger and the register read those rulings done (`research/R-CL1045-ruled-not-applied.md`, Route and Differential: a dispatch gap and a test-discipline gap were each refuted on the board and in the held tests' own words).
+
+**What is built.**
+- `adaptive_apex/governance/ruled_acts.py` (new). `HELD_SWITCHES`, the declared registry: nine switches, each with its file, literal, held value, ruled value, ruling id, row, the held test the act retires, and a ratified CONDITION where the ruling took one. `ruled_ids` reads which ids the ledger rules (a ruled `RULINGS:` segment, or a numbered item under a RULED or RATIFIED by Hussain heading; an id the same addendum says is "not ruled" is dropped). `census` reads each switch by `ast`, never by import, as UNAPPLIED, MISSING, ON_CONDITION, HELD or APPLIED, with its row's cluster, the open hand and whether a close is queued. `undeclared` is the recall guard: a held literal citing a ruling id in a held form that nobody declared is listed.
+- `tools/ruled_acts.py` (new): the census, `--rows`, `--cluster`; exit 1 when an act is owed, a switch is missing or a held literal is undeclared.
+- `tools/record_ruling.py` `main`: prints "ACTS THIS RULING OWES" with each switch's state and owner at the moment a ruling is recorded, dry run and write. A reading error prints, never refuses the record.
+
+**What it does that the check does not require.** It reads every declared switch on every run, not only 1542's. The guard catches a held switch nobody registered. It names the owner and a queued close. It keeps a ratified condition (R-CL856-1, "once run 2 reads") out of the owed list.
+
+**Never done here.** No switch is flipped: each act stays with its row's owner, and a live-path switch still reaches the standing loops only through an adopted release. No ruling is re-asked or re-opened.
+
+**The audit (the hand's step 1), measured on this tree at 78c2374d.** Census: UNAPPLIED `market_data.NON_US_ADJUSTED_DEFAULT` (R-CL984-1, F14 / A9, close queued), `accepted_reds.CLASS_RULING_ADDENDUM` and `release_gates.R_CL958_2_ADDENDUM` (R-CL958-1/2, F74 / A6, close queued), `t2_live_run.DECISION_PRICE_TIME` (R-CL979-1, F14 / A9, close queued); ON_CONDITION `run_specifications.AUX_AVAILABILITY` (R-CL856-1, addendum 1554); HELD and unruled, correctly, R-CL742-1, R-CL880-1, R-CL978-1; APPLIED `ask_readiness.FEASIBILITY_FROM` (076131f6, addendum 1556). 1542's non-literal acts, read by hand: item 1 (R-CL1017-1 wiring, F72 POOLED, no hand); items 2-5 (F203, A2, handed 2026-12-03); item 6 (R-CL989-1 repairs, F263, close queued); item 8 (R-CL516-1 movements, F130, close queued); item 10 (R-CL774-1 Rd-1 and the test_cl140 pin, F217, close queued); items 14 and 15 are his acts. The past: of 234 ruling ids ruled since addendum 500, 43 have no commit citing them on or after their ruling day; read by hand, none is a held act left undone (36 ratify builds already in force, R-F97-1 was applied, the rest are deferrals or conditions, and R-CL814-2 is 1542 item 19's). The shape began with the held-switch provisional builds of 2026-12-02. The note's table carries each.
+
+**Research, graded** (note, section Research): Mahdavi-Hezaveh, Dremann and Williams (EMSE 2021), A: owners and expiry dates are the recorded toggle practice. Uber's Piranha post, B (its own tool): stale-flag diffs go to the flag's author. Google SRE Workbook ch. 10, B: *"Actions items without clear owners are less likely to be resolved."* Against: practitioners' *"it's always next week"* (C), and Kästner's group and LaunchDarkly (B, sells flag management) on why removal needs a human who knows the scope. So the census names the act and its owner, and flips nothing.
+
+**Proof.**
+- `tests/test_cl1045_ruled_acts.py`: 14 collected, 14 passed. Before the build the module does not exist and every node fails at import. One plant caught a real defect in the first draft: "Not ruled" with a capital N read as ruled. 1542's own "Not ruled here:" list would have tripped it.
+- `tools/ruled_acts.py` on this tree: 4 of 9 UNAPPLIED, exit 1; undeclared none. The guard reads all nine declared comment blocks and none of the seven non-held literals that cite a ruling id.
+- Focused set (`tools/suite_time.py select --base HEAD --paths` the five files `--run`): 42 collected, 41 passed, 1 failed: `tests/test_cl832_gate_seams.py::test_cl509_register_row_shape_run_bare_as_the_close_runs_it_runs_every_plant`, which reads the live vault register (I5 `CL-1042` present but not excused; I6 a peer row's cells moved), none of this build's files.
+
+**Pre-adoption checklist (addendum 411).** No fit, labels, statistic or cost. Two regex revisions are counted in the note. No ruling is re-opened. Nothing is duplicated: `ruled_build_audit`, `provisionals` and `health/ruled_behaviour` each read something else, and `ruled_acts` reuses `ruling_record.split_top`, `is_ruled_segment` and `cluster_of`, plus `assignments.open_owner` and `close_jobs` (S3: capability_inventory --check "ruled not applied", "held switch", "ruling census", "unapplied ruling", "ruling", "switch").
+
+**Learn (drill step 23).** Hussain found this, by asking whether the builds had been redone. A held PROVISIONAL switch is a ruled act parked in a comment. The route that made it (ledger 0766b79b, "only the live act waits") needed a reader of the waiting acts from its first day.
+
+RULINGS: none taken, none needed (row `eng | no`).
+
+FILES. `adaptive_apex/governance/ruled_acts.py`, `tools/ruled_acts.py`, `tools/record_ruling.py`, `tests/test_cl1045_ruled_acts.py`, `research/R-CL1045-ruled-not-applied.md`, `research/measure_cl1045_census.py` (a232bc13); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+FIXED CL-1045 (the census reader, its recall guard, and the acts named at record time)
+LIMIT — tools/handoff_check.py does not yet refuse a close while tools/ruled_acts.py --cluster exits 1, as that file is not in this claim and amos-assistant routes it
+CL-958 (two literals owed under R-CL958-1/2, F74 close queued)
+CL-979 (DECISION_PRICE_TIME owed under R-CL979-1, F14 close queued)
+CL-984 (NON_US_ADJUSTED_DEFAULT and the R-CL814-2 re-check owed under R-CL984-1, F14 close queued)
+CL-1017 (the occasion reader's wiring onto the DEFERRED list owed under R-CL1017-1, F72 pooled with no hand)
