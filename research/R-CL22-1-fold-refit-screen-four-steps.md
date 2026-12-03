@@ -11,6 +11,8 @@ wt-A8, uncommitted. The red it leaves is a ruled test, quoted below, which this 
 
 **Four-step: step 3 of 4**
 
+**Four-step: step 4 of 4 (pre-registration)**
+
 ## The question
 
 CL-697 (RULED by Hussain, ledger note f5c169cc under addendum 1231, *"yes with two conditions"*) judges the
@@ -216,3 +218,63 @@ Arms on the same worlds:
   judge-reaching counts.
 * **Plant (R24):** `--plant-peek-fold`. O1's fold selector is also handed its own test span, as CL-697's
   gate plants it, and C1 must breach (RED).
+
+## 4. Step 4 — pre-registration
+
+*Committed before any gate code is written or run. The gate, `scripts/mc_cl22_fold_screen.py`, is
+committed ALONE after this section and before any scored run.*
+
+**The gate runs the shipped path:**
+* `fold_refit.screen` (the coin);
+* `fold_refit.calibrated_screen` (the CL-22/76 build in wt-A8, which O1's `screen(calibrate=...)` delegates
+  to);
+* `fold_refit.refit_reading`, `fold_refit.max_hold_bars` and `fold_refit.capture_per_trip`;
+* `station_doors.build`;
+* `deflated_sharpe.minimum_track_record_length`.
+
+**Worlds: CL-697's gate's own, unchanged** (`scripts/mc_cl697_fold_refit.py`, a priori there):
+* T = 4,032 daily bars of Student-t(5) shocks, sigma 0.01, with AR(1) phi = 0 (NULL) or 0.08 (EDGE);
+* labels alternate every 25 bars;
+* the long-only momentum rule over the grid N in {3, 10, 20, 40, 60}, with candidate N = 20;
+* cost 0.001, toll multiple 1.0, window need 100 bars;
+* purge = embargo = `max_hold_bars`.
+
+The calibrated screen reads the rule as shape `trend` (the direction statistic, the rule being a momentum
+sign).
+
+**Counts and seeds:** NULL 6,000 worlds and EDGE 1,500 worlds, CL-697's counts (a priori). The fixed seed is
+20261203 and the fresh seed 20261204.
+
+**Arms** (the same world for all four):
+* **O0**: coin outer, coin folds.
+* **O1**: calibrated outer (trial id `CL22G-<world>`), calibrated folds (trial id `CL22G-<world>#fold<k>`, the
+  seed only).
+* **O2**: calibrated outer, coin folds.
+* **O3**: calibrated outer, no fold screen.
+
+The fold selector is otherwise CL-697's gate's: window, then toll, then screen. A cell reaches the judge
+only where its OWN arm's outer selection passes on the full development span.
+
+**Door:** pass iff the walk-forward-plus-holdout Sharpe is > 0 and MinTRL at 95% is <= the observations, as
+`judge_survivor` computes it.
+
+**Criteria** (step 3's, unchanged):
+* **C1:** O1's null door false pass is at most the upper end of the binomial 99% band of 0.05 at O1's
+  null judge-reaching count.
+* **C2:** on the EDGE cells reaching the judge under the calibrated outer screen (O1 and O2 share them):
+  exact two-sided McNemar on the discordant pairs, p > 0.01, or O1's pass count >= O2's.
+* **C3:** reported only.
+
+GREEN = C1 and C2. A C2 failure alone is the reported power finding: the gate exits 2, not 1.
+**Plant:** `--plant-peek-fold`. O1's fold selector also reads its own test span, and C1 must breach: exit 1.
+
+**Deciding inputs:** null_reach_O1, edge_reach_cal
+Each is counted by its arm's outer selection, with no door scored, and handed to
+`prereg_feasibility.require_inputs` as a `times_entry` BEFORE any door is scored. The floor is 1. No higher
+minimum is declared.
+
+**Prediction, written now:**
+* C1 holds. The calibrated outer screen admits about 5% of nulls, and the door's MinTRL is conservative, as
+  CL-697's 0.028 was.
+* C2 is uncertain. A calibrated fold screen on one sixth of the dev span may drop early folds of a real
+  edge.
