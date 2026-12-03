@@ -2843,6 +2843,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-1056: a tool added after CL-853 sets no UTF-8 console before its main
     # prints (nightly_phases.py)
     "CL-1056": "K09",
+    # a route never studied at sub-day bars: a design gap, not a fault a
+    # planter class names
+    "CL-1057": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
