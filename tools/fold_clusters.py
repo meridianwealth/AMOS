@@ -2676,6 +2676,15 @@ CLUSTERS = (
         tier=1,
         note="logged 2026-12-03 by amos-assistant on Hussain's 'ys' to dispatching addendum 1542's acts and his question whether it happened before; step 1 is the historical audit DECLINED PROPOSALS at intake — F111-RULING-QUOTE-FALLBACK: F111 is the quote binding of a RULINGS line; this is the follow-up act a ruled option owes; F119-S28-RELEASE-FLOW: F119 is release flow and session binding; record_ruling is shared only as a file; F35-SITTING-RULING-ROUTE: F35 routes a ruling to the sitting and its row (asking and recording); this is what happens after: the ruled option's own acts going unapplied.",
     ),
+    Cluster(
+        key="F274-NIGHTLY-SCRATCH-UNREMOVABLE",
+        mechanism="scratch made under a token ordinary sessions do not hold (the 02h-09h window) is owner-only by Python's mkdtemp DACL and is never removed by the one token that can remove it",
+        rows=("1049",),
+        founded_on=("1049",),
+        files=("adaptive_apex/governance/scratch.py",),
+        tier=3,
+        note="logged by A4 on 2026-12-03 while building F267 / CL-1041, whose new report measured 13,521 such entries DECLINED PROPOSALS at intake — F267-PRIVILEGED-TEMP-ENTRY: F267's gap is that nothing NAMED the entries or their window, closed in tools/scratch_sweep.py at 21839407; this row's gap is that nothing REMOVES them, which only the making token can do, a fix in scratch.py and the run that holds that token.",
+    ),
 )
 
 

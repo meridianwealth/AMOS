@@ -2819,6 +2819,9 @@ FAULT_CLASS: Dict[str, str] = {
     # ruled-id reader indexes an id its own line says is not ruled; row ids
     # never indexed
     "CL-1047": "K00:design",
+    # scratch made in the nightly window is owner-only to a token no ordinary
+    # session holds, so nothing removes it
+    "CL-1049": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
