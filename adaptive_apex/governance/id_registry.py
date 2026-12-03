@@ -3439,6 +3439,9 @@ CL_DISPOSITION: dict = {
     # F249 (session A6, 2026-12-03, ledger addendum 1579; vault 372a2630): CL-1042 ask_readiness G1 reads the
     # pre-registration WITH its heading, so a gate named there is read. Build faaade2e
     "1042": FOLDED_DONE,
+    # F252 (session A2, 2026-12-03, ledger addendum 1582; vault f3846bab, c0a6a246): CL-935 the hands-off launcher of
+    # R-CL935-1 (ruled ee2fc766), NOT WIRED; its day-window limit built as none. BUILT PROVISIONAL under ledger 0766b79b. Build a509fbc4
+    "935": FOLDED_DONE,
 }
 
 
