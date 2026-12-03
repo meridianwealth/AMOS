@@ -117725,9 +117725,15 @@ RULINGS: none. CL-1046 is needs_ruling no. CL-1001's R1 (R-CL1001-1 option A) is
 
 FILES. `adaptive_apex/governance/dispatcher.py`, `adaptive_apex/governance/assignments.py`, `tools/assignments.py` (main), `tests/test_cl1046_stale_snapshot_busy.py`, `tests/test_cl667_dispatch_on_submit.py`, `tests/test_f27_door_and_views.py`, `tests/test_wave_claims.py`, `research/R-CL1046-stale-snapshot-busy.md`, `MILESTONE_LEDGER.md` (this addendum).
 
+~~LEFTOVERS:~~
+~~- the nightly EXTRA_HANDS (`assignment_health.extra_hands_findings`) still calls `extra_hands` without a reader, so it reads the snapshot~~
+~~- `close_queue status`'s held_stale count reads the snapshot, and the runner writes unstaled only at a close's turn (G2 in the note)~~ *(struck 2026-12-03 by A5, the same session: neither line carried a tag, which tools/handoff_check.py's check L reads, and the tagged lines below replace them, words unchanged)*
+
+*Dated note, 2026-12-03 (session A5, worktree wt-A5; F160 close F160-20261118T200456Z-269 came back NOT_CLOSED on checks A and L):* **A.** This addendum's RULINGS line names R-CL1001-1, and the F160 hand-offs name R-CL911-1, R-CL911-2 and R-CL897-1 as provisional. The notes the build cited carry those ids but are not four-step notes (`research/R-CL1046-stale-snapshot-busy.md`, `research/R-CL952-joined-rows-read-now.md`), so they read NOT READY, and their headings are NOT renamed (a late rename cannot cure, CL-922). The readings rest on these four-step notes, each read READY by `tools/ask_readiness.py` at 51457564 on 2026-12-03: R-CL1001-1 on `research/R-CL1001-1-stale-close-authority.md` (prereg 7faaf406, results 74f30980), and R-CL911-1, R-CL911-2 and R-CL897-1 on `research/R-CL911-CL897-four-step-redo.md` (prereg c1ef3e0f, results a93cb878). No reading and no status changes: each stays as it was recorded. **L.** The two LEFTOVERS lines above carried no tag, which check L reads. They are struck in place and re-written below with their tags, words unchanged.*
+
 LEFTOVERS:
-- the nightly EXTRA_HANDS (`assignment_health.extra_hands_findings`) still calls `extra_hands` without a reader, so it reads the snapshot
-- `close_queue status`'s held_stale count reads the snapshot, and the runner writes unstaled only at a close's turn (G2 in the note)
+- the nightly EXTRA_HANDS (`assignment_health.extra_hands_findings`) still calls `extra_hands` without a reader, so it reads the snapshot — `LIMIT — the nightly EXTRA_HANDS reads the snapshot`
+- `close_queue status`'s held_stale count reads the snapshot, and the runner writes unstaled only at a close's turn (G2 in the note) — `LIMIT — held_stale and the runner read the snapshot`
 
 ## Addendum 1562 — F57 / CL-813 BUILT PROVISIONAL at e99e9427: R-F57-1 option (H), split by purpose. BH-ISUS-001's T1 paper twin scores on the trade route ISUS.LSE, re-based from admission; T0 and the held book's co-movement keep SPY.US. R-F57-1 is NOT ruled (session A1, worktree wt-A1, 2026-12-03)
 
