@@ -117438,3 +117438,15 @@ RULINGS: CL-990, CL-914 and CL-856 RATIFIED by Hussain as recommended, *"approvi
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1555 — R-CL914-2 recorded on its own line: Hussain's ratification of addendum 1554, "approving three of the fve", for CL-914 alone (session amos-assistant; 2026-12-03)
+
+**Why this addendum.** Addendum 1554's single RULINGS line ruled CL-990, CL-914 and CL-856 together. Its clause for CL-856 holds the AUX_AVAILABILITY switch to run 2, so record_ruling read the shared line as deferring part of every row it names, and refused all three (CL-500, CL-703). CL-990's and CL-856's cells ask nothing (NOT_OWED), so their record is 1554 alone. CL-914's cell asks (OWED), so its ruling is restated here, with nothing deferred.
+
+**What is ruled (restated from 1554, no new word).** R-CL914-2: keep NOT_ELIGIBLE_FOR_RED for ARCHITECTURE and DOUBLE_LOOP; nothing is built. R-CL914-1 (S7) stands as built.
+
+RULINGS: CL-914 RATIFIED by Hussain, *"approving three of the fve"* (R-CL914-2: the bar is kept; R-CL914-1 S7 as built).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
