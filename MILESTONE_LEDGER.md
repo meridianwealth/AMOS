@@ -77120,6 +77120,8 @@ RULINGS: none taken by this note; addendum 628's `R-F28-1` (provisional) stands.
 
 FILES: `CLAUDE.md`; vault `05-build/open-items.md` (the `Order` column).
 
+*Dated note, 2026-12-03 (F26 / CL-810, session A13, worktree wt-A13) — R-F28-1's GROUND RESTATED, as Hussain's ruling of addendum 1580 made condition (2).* (Correction, not a reversal: R-F28-1 stands as CONFIRMED HOLD in addendum 1580.) Section 5 above said that ~~today's ERROR records the held quantity as zero and watches nothing, which is Knight's "33 Account" shape~~ (struck by this note; the line above is left as written because this ledger is append-only). **Half of that is wrong, measured:** under `PARTIAL_ENTRY_POLICY = "ERROR"` the bot DOES record the held quantity as zero, but it does not watch nothing. The entry gate (`LiveBot.reconciliation_required`) is HELD, and the wired reconciler reports the mismatch, in every ERROR ordering of F28's arena (research/R-CL810-order-race-residue.md section 1.5, 23,020 orderings to length 5, derived from data). So the Knight shape, an account nobody watches, is not what ERROR produces. **The ground that survives** is RTS 6 Art. 17's real-time exposure (research note section 2, graded A): under ERROR the bot's book reads zero while the venue holds the fill, so every exposure figure read from the book is wrong until a person acts (6,411 of 23,020 short orderings stop the bot that way, section 1.5). HOLD books what filled, the venue's own executed quantity (FIX CumQty; Kraken `vol_exec`), and the bot's next decision exits it. **Condition (1)** is landed at 94e9845b: an unread Kraken `ordermin` is now UNKNOWN, never a measured 0.0 (CL-1034; addendum 1592). Checked by reading section 5 of this addendum against the note's sections 1.5 and 3.1, and the build's tests.
+
 ## Addendum 629 — F25 `GOV-CITED-RULINGS` (CL-115): R-ECON-1 and R-ECON-2 registered, and the orphan scan widened from 102 files to 883 because registering them closed the instance and left the class (2026-10-07)
 
 **Cluster `F25-GOV-CITED-RULINGS`, fault CL-115, folded.** The row: *"Two rulings cited as
@@ -118722,3 +118724,34 @@ RULINGS: CL-920 RULED by Hussain, *"provisional accepted"* (R-CL920-1: E-B event
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1592 — F26 / CL-1034 and CL-810 (d), (e), (f) BUILT at 94e9845b, in the order R-F28-1's ruling set: an unread Kraken ordermin is UNKNOWN, never 0.0; the order-race harness grades a working entry IN_FLIGHT and proves it converges; the triangle reads behaviour, not literals; an OVERFILLED fill is journalled and holds the gate. Addendum 628's ground restated in a dated note under it (session A13, worktree wt-A13; 2026-12-03)
+
+**Authority.** R-F28-1 RULED by Hussain, *"okay proposal accepted"* (addendum 1580): CONFIRM HOLD, on conditions (1) CL-1034 first and (2) 628's ground restated. CL-1034 and CL-810 (d), (e), (f) are engineering and need no ruling (research/R-CL810-order-race-residue.md section 4, Classification): none sends an order, moves money, or adds a number to a decision path. F26 was claimed normally after the ruling.
+
+**CL-1034 (condition 1), the gap.** `LiveKrakenAdapter.dust_floor` read a missing or empty `ordermin` as 0.0. The lifecycle's DUST arm took that as a MEASURED floor of zero and adopted every short fill as OPEN, while its consumer `LiveBot._dust_floor` says *"None when the adapter cannot say - recorded by the lifecycle as UNKNOWN, never read as zero"* (R4 clause a). **Built:** `dust_floor` returns None for the pair or key absent, empty, null, unparseable, not finite, zero or negative. `scripts/postonly_probe_run.plan_acts` refuses an unread floor with ProbePlanRefused; before, None raised a TypeError and 0.0 planned.
+
+**CL-810 (d), the gap.** The order-race harness graded every working partial DIVERGED: 2,678 of F28's 23,020 short orderings, each an entry in flight behind a held gate with the reconciler reporting it (note 1.1). It had no liveness leg, so it could not prove convergence either. **Built:** `order_race_harness._in_flight` grants IN_FLIGHT only on all seven features of 1.1. It is read in `run_schedule` OUTSIDE `_classify`, whose text is pinned byte-identical (CL-465's precedent). The liveness leg then ends the entry, keeping its executions, and settles again at the bot's K. The grade stands only on CLEAN at the executed quantity, or on a named DUST with the gate held; anything else is DIVERGED, with `RunResult.continuation` named. **What it does that the check does not require (R3):** it fails a working partial whose gate is released, or which never converges once ended. Today's DIVERGED hid both inside one count.
+- Measured on the arena after the build, derived from data (`artifacts/cl810_build/f28_arena_classes_after.json`): no floor, CLEAN 20,342 and IN_FLIGHT 2,678, against HEAD's WORKING:DIVERGED 2,678.
+- At a dust floor of 0.6 x qty: CLEAN 14,746, DUST 7,873, IN_FLIGHT 401, DIVERGED 0. This matches note 1.1's prediction to the ordering: 2,277 fills of 0.0005 below the 0.0006 floor became DUST, and 370 + 30 + 1 above it.
+
+**CL-810 (e), the gap.** F23's triangle answered from two literals, and both were wrong on HEAD (note 1.2). **Built:** `mc_f28_live_path.order_sending_entry_points` now nets "builds a live adapter AND sends an order". It sees 7 senders, all holding `AccountLock`, where the old net saw 2. `f23_race_triangle.measure_code` reads `live_lifecycle.PARTIAL_ENTRY_POLICY` and that net. The triangle still has no scheduled caller (CL-181), as note 3.3 stated.
+
+**CL-810 (f), the gap.** An OVERFILLED report was booked at the venue's quantity with no event, journal row or gate (note 1.3; CL-180's stated harm is refuted there). **Built:** `LiveBot._hold_on_overfill`, on the entry fill, the OPEN re-read and the exit fill. The venue's quantity stays booked. A `VENUE_GUARD` `fill_overfilled` row is journalled, the anomaly is kept on the position's metadata, and the entry gate is held until a reconcile finds book and venue agree. **Pre-mortem measured:** `FILL_TOLERANCE` 1e-9 against Kraken's 8 lot decimals. Both quantities are the venue's own (`vol`, `vol_exec`), so equal values never read OVERFILLED, and one lot over a 0.001 request does.
+
+**Tests.**
+- `tests/test_cl1034_dust_floor_unread.py` (new, 15): 13 plants RED on HEAD, 2 twins GREEN; 15 of 15 GREEN built.
+- `tests/test_cl810_live_path_residue_def.py` (new, 12): on HEAD 10 RED and 2 GREEN (the (f) exact-fill and tolerance twins); 12 of 12 GREEN built. The (d) plants are RED on HEAD only because the grade did not exist there. Their value is forward: they guard IN_FLIGHT against becoming a hiding place (note 4, Pre-mortem).
+- `scripts/mc_f28_live_path.py --no-write` on the build: GREEN, 9 of 9 invariants, 6 of 6 plants RED. The committed artifact `artifacts/mc_f28_live_path.json` was not rewritten.
+- Focused (`tools/suite_time.py focused --run`, 8 paths): 491 collected, 491 passed. No existing test file was edited.
+- These rows are register rows, not `fix_loop` queue rows (`fix_loop.py queue` holds neither), so `fix_loop prove` was not run.
+
+**The 628 ground (condition 2).** A dated note under addendum 628 strikes its *"watches nothing"* half and restates the ground as RTS 6 Art. 17's real-time exposure.
+
+RULINGS: none taken. CL-810 (a) is RULED by Hussain, *"okay proposal accepted"* (addendum 1580, R-F28-1 CONFIRM HOLD); this addendum carries out its two conditions.
+
+LEFTOVERS: an overfill's gate is released by the next agreeing reconcile, which reads the venue's position, not its trade ledger (fill_executions) as note 3.4 asked — `LIMIT — reported to amos-assistant`
+LEFTOVERS: CL-810 (g), the share of our own IOC entries ending short, stays grade E with N = 0 short fills — `LIMIT — reported to amos-assistant`
+LEFTOVERS: F23's triangle has no scheduled caller (CL-181) — `CL-181`
+
+FILES. `adaptive_apex/execution/live_kraken_adapter.py`, `adaptive_apex/runtime/live_bot.py`, `adaptive_apex/runtime/order_race_harness.py`, `scripts/postonly_probe_run.py`, `scripts/mc_f28_live_path.py`, `scripts/f23_race_triangle.py`, `tests/test_cl1034_dust_floor_unread.py` (new), `tests/test_cl810_live_path_residue_def.py` (new), `research/R-CL810-order-race-residue.md` (section 7), `artifacts/cl810_build/f28_arena_classes_after.json` (new), all in 94e9845b; `MILESTONE_LEDGER.md` (this addendum, and the dated note under addendum 628).
