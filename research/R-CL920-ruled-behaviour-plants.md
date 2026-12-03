@@ -486,3 +486,51 @@ before the plant; 2 are not (R-ECON-1, one of R-CL-22's). (i) The reading is by 
 function added to an old file reads as predating the plant, so the count can only under-report. (ii) Step 2
 (Petrović, B) says a test written to a mutant still widens detection, so a same-day kill is a fact to show,
 not a defect to grade. Holds as a reported fact, with (i) stated.
+
+## Step 3 — R-CL920-1 refined, and the recommendation (A15, 2026-12-03)
+
+**RECOMMENDATION: keep O1a and O1b as built; replace O1c's hand-typed exit with E-B; add E-C as a reported
+fact.** Restated, the provisional reads:
+
+> engineering declares plants, each quoting the ruling's own words, and the receipt reports for each
+> whether its killing test predates it; a kill is recorded as ASSERTED or CRASHED and never as enforced; the
+> question stays in shadow until a proof alarm (REGRESSED or PLANT_UNAPPLICABLE) on a commit after its
+> registration is READ by a reader: "caught" adopts it, "false" keeps the shadow and is counted, and the
+> line repeats at each session start until it is answered.
+
+**Why, from steps 1 and 2.**
+- O1b stands on the two A rows (an exception kill is real but trivial detection) and on our store (R-COV-13
+  would read enforced under O4 after losing its only asserting plant). Unchanged.
+- O1a stands: no full-text source shows self-declared plants fail, Petrović (B) argues the other way, and
+  our store shows 23 of 25 killed by older tests. What was missing is VISIBILITY of the 2, which E-C adds
+  without grading them (O2's sign-off breaks on authority and load).
+- O1c breaks on its exit. E-A breaks (a window is a new number, its disposition is a ruling, and a date
+  adopts nothing caught). E-B is the event H68's prospective check already asks for (*"caught on at least
+  one unseen instance"*), raised instead of remembered; its one replayed firing (R-COV-13, 12-03) is exactly
+  the case a reader must judge (a ruled rewrite or a lost enforcement), and no source decides that for us.
+- O5 (raise now) breaks on alarm cost: 4 would-be alarms in 12 nights, 3 of them operational; the A row's
+  70% says survivors and states need a reader, not a page.
+
+**What is NOT recommended here, and where it goes.** The 24 other changes with a hand-typed False flag are
+CL-1054 (logged today, F263); the eight work orders filed on shadow skips are CL-1055. Extending E-B to
+them is that row's build, not this ruling's.
+
+**Pre-adoption checklist (addendum 411) on the refined set.**
+- *Reused holdout:* the replay uses the 15 receipts that showed the break; step 4 therefore scores the
+  mechanism on planted worlds and reports the replay as a prediction, not as the pass.
+- *Hindsight labels:* R-COV-13 is not labelled a true catch; the exit routes it to a reader.
+- *Small N per cell:* one live firing; stated, and the pass rests on the planted worlds.
+- *Uncounted trials:* this is trial 1 of the exit rule; any amendment is counted in the note.
+- *Cost differences:* none (no money path; one line per unanswered alarm).
+- *A settled ruling it re-opens:* none. It keeps addendum 590's word (no sign-off per plant) and H68's
+  prospective check; it changes who RAISES the check, not what passes it.
+- *An existing module it duplicates:* the repeat-until-answered line is `experiment_exits.lines`'s pattern;
+  the build reuses its rendering, not a second register (E-A's breaks are why it is not a declared entry).
+
+**What step 4 will pre-register (fixed here, before any gate code).** A gate
+`scripts/mc_cl920_shadow_exit.py` over planted nightly-receipt worlds on two declared seeds: the exit fires
+exactly on a proof alarm after registration (plant), never on renewal-stopped days, STALE waves, or an
+alarm on the commit the lens was written with (twins); a "false" answer is counted and stops that proof's
+line while a NEW alarm fires again; "caught" adopts; an unanswered line repeats; E-C counts a killing file
+born on or after its plant. Pass: every plant fires and every twin is silent, exact, on both seeds. Live
+prediction: on the 15 real receipts it fires once, on 2026-12-03, for R-COV-13.
