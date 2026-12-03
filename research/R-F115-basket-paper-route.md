@@ -479,3 +479,50 @@ equity 5.51 bps).
   `provisional_build.kept_kinds` keeps CL-401 (its row reads *"member substitution when one fails
   screening"*): the clause is a kept kind, and Hussain's word is owed on it before any build, whatever the
   recommendation.
+
+## Step 2 — research at the breaks step 1 found (session A1, 2026-12-03)
+
+Two research legs searched on 2026-12-03, and I read the full texts they downloaded. A PDF that would not render
+for a leg was text-extracted locally (pypdf) and read there. **Only full texts are used.** Every source read at
+abstract depth is listed at the end and marked NOT USED.
+
+**Break: is our short-horizon reversal real, and does the literature expect it?**
+
+| Grade | Source | Read | Quote | Bears on |
+|---|---|---|---|---|
+| A | Lehmann (1990), "Fads, Martingales, and Market Efficiency", *QJE* 105(1); read as NBER Working Paper 2533 | full text | *"systematic tendencies for current 'winners' and 'losers' in one week to experience sizeable return reversals over the subsequent week"*; and on costs, *"These measured arbitrage profits persist after corrections for the mismeasurement of security returns because of thin trading and bid-ask spreads"* | Equity, for: short-horizon cross-sectional reversal is a published effect that survives spread corrections. Its horizon is a week, not our 21 bars |
+| A, **argues the other way** | Liu, Tsyvinski & Wu (2022), "Common Risk Factors in Cryptocurrency", *Journal of Finance* 77(2); read as the working paper of 2019-04-15 (the published version not checked) | full text | *"2.7 percent for one-week momentum, 3.3 percent for two-week momentum, 4.1 percent for three-week momentum, and 2.5 percent for four-week momentum strategies"* | Crypto, against: at one to four weeks the cross-section shows MOMENTUM, the opposite sign to our crypto VR21 of 0.873. Their universe and period (coins above a size floor, to 2018) are not our 41 liquid coins of 2023-2026 |
+
+*Reconciling the two with step 1:* on equity, our VR21 below the null agrees with Lehmann's direction. On crypto,
+our reading and Liu-Tsyvinski-Wu disagree. Two candidate causes, not separable here: a different era and
+universe (our 41 coins are large and current, theirs span a younger market), or a small sample (41 members, one
+window). **So the crypto reversal is treated as uncertain: a cadence must not be chosen because it wins only
+under reversal.** That is a design requirement for step 3, not a ruling.
+
+**Break: timing luck, and whether tranching is the cure.**
+
+| Grade | Source | Read | Quote | Bears on |
+|---|---|---|---|---|
+| B (Newfound Research sells managed strategies, some tranched) | Newfound Research blog, "The Dumb Timing Luck of Smart Beta" (2019-11), primary page read by the research leg | full text of the blog page | *"This solution is referred to either as "tranching" or "overlapping portfolios.""* | The remedy step 1's TR21 is: overlapping sub-portfolios on staggered days |
+| B, **argues the other way** (same seller) | Newfound Research, "Tranching, Trend, and Mean Reversion" (2020-04-27) | the post's own summary text | *"Portfolio tranching is the optimal choice for avoiding rebalance timing luck but does not consider trading costs."* | Tranching is not free of cost; step 1 measured that it is not dearer than M21 in turnover, but its state is 21 books |
+
+Both are B and only shape: our step 1 measured the timing luck directly (0.042 Sharpe on crypto), so the case
+does not rest on them.
+
+**Break: what happens to a member that fails the Sharia screen (clause (3), the kept kind).**
+
+| Grade | Source | Read | Quote | Bears on |
+|---|---|---|---|---|
+| B (MSCI sells index licences) | MSCI Islamic Index Series Methodology, April 2025 (PDF, section 3) | full text | *"A new security added to the Parent Index (such as IPO and other early inclusions) will not be added to the Index."* And on a deletion by acquisition: *"cash proceeds will be invested across the Index"* | Supports clause (3)'s shape: no re-selection between reviews, and a leaver's value spread over the remaining members |
+| B, **argues the other way** (FTSE Russell / LSEG sells index licences) | FTSE Yasaar Global Equity Shariah Index Series Ground Rules v4.6, February 2026, rule 5.3 | full text | *"A constant number of constituents will be maintained for the FTSE Japan 100 Shariah Index."* | A provider that REPLACES a leaver to keep N constant. R-CL-27 forbids re-selection (survivorship by substitution), so clause (3) keeps MSCI's shape, not FTSE's |
+
+Neither methodology decides the Sharia question itself. Whether a basket member's screening exit is handled at once
+or at the next rebalance, and whether a basket may hold a member section 8 does not cover (step 1: 1 of 41), is
+Hussain's, a kept kind.
+
+**Sources read at abstract depth only: NOT USED.** Jegadeesh (1990), *JF* 45(3), abstract only, NOT USED. de Groot,
+Huij & Zhou (2012), *JBF* 36(2), abstract only, NOT USED. Lo & MacKinlay (1990), *RFS* 3(2), abstract only, NOT
+USED. Zaremba et al. (2021), *IRFA* 78, abstract only, NOT USED. Dobrynskaya (2023), *JAI* 26(1), abstract only,
+NOT USED. Jaapar, Mohd & Rasid (2020), *JMIFR* 17(2), abstract only, NOT USED. Kassim, Ramlee & Kassim (2017),
+*IJEFI* 7(2), abstract only, NOT USED. Hoffstein, Sibears & Faber (2018) and Hoffstein, Faber & Braun (2020),
+abstract only, NOT USED. S&P Shariah Indices Methodology: refused (HTTP 403), NOT USED.
