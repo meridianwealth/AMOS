@@ -1,0 +1,342 @@
+{
+ "version": 1,
+ "note": "research/R-CL768-1-wrapped-form-four-steps.md",
+ "claims": [
+  {
+   "key": "003e6e788bdbfafb",
+   "claim": "The cost compared is exposure: B and C leave a CL-167 deletion form landing behind a launcher.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl768_1/run1_fixed_seeds.json",
+   "why": "B and C miss counts shown; exposure framing is research",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "1f64fc62833a7f86",
+   "claim": "On every draw whose truth label is right (every ruled draw outside that one shape), A' missed 0 and refused 0 ordinary commands, on all three seeds.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl768_1/run1_fixed_seeds.json",
+   "why": "A_false empty, other-miss list empty; run2 not opened",
+   "run": "820ec008-569f-4eea-9e1f-d0ff950c45ca",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "2344861201ed0067",
+   "claim": "R-LAW-2's week was ruled for the hook's landing and was served (2026-10-28 to 11-04).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/shell_law.py",
+   "why": "LANDED_ON 2026-10-28, enforce from +7 days = 11-04",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "235c6ec7736f79ef",
+   "claim": "For all 110 misses it is not, so that consequence does not follow.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "why": "miss shape confirmed; label-wrongness is note's reasoning",
+   "run": "820ec008-569f-4eea-9e1f-d0ff950c45ca"
+  },
+  {
+   "key": "30b931141037d731",
+   "claim": "Recommendation: A' (refuse from landing, as built), PROVISIONAL, with R-CL768-1 to Hussain for his confirm.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "why": "A recommendation, not a checkable fact",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "37ad2f1fac75e41d",
+   "claim": "Every miss, classified (research/measure_rcl768_1_misses.py, the committed gate's own draw re-run on the same seeds; output research/rcl768_1/step4_miss_classes.json):",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl768_1/step4_miss_classes.json",
+   "why": "Script and output file exist, three seeds classified",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "409b924a3ee7fb48",
+   "claim": "Break-test of A' before adopting (the addendum 411 checklist):",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "why": "Heading introducing a checklist, no checkable content",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "52102abbbd08731f",
+   "claim": "Seed: 768 (fixed); ruled / ordinary: 1,014 / 986; A' false refusals (G1): 0; A' misses (G2): 34; P0 misses (G4): 667; B misses: 1,014; C misses: 607; fewest draws per wrapper (G3): 196",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl768_1/run1_fixed_seeds.json",
+   "why": "All seed 768 counts and min draws 196 match",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "552945665ee5c3ca",
+   "claim": "Code (what runs). 6b543175 refuses the wrapped form, through the one unwrapping that judge and write_forms share.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/shell_law.py",
+   "why": "judge and write_forms both call unwrap (lines 634, 866)",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "599f48f7063dafa1",
+   "claim": "Those rest on their manuals and the 337 plants, and step 4 samples them synthetically.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger: rest on manuals and 337 plants; step 4 synthetic",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "618d84a57d5a7f6e",
+   "claim": "A' (A, with a standing condition). A future widening of R-LAW-2's MATCHING (not its forms) lands enforced only if the transcript replay shows 0 new matches on legitimate calls.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "why": "Proposed option definition, not a fact",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "62caa87fb62e4c3a",
+   "claim": "B' (a retrospective week). Count the 14 days since landing as the audit the week was for.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl768_1/step1_measure.json",
+   "why": "Landed 2026-11-19 to 12-03 is 14 days; research artifact",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "65fb876436f2e2be",
+   "claim": "The replay is research/R-CL768-replay.py, reused, not copied.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/measure_rcl768_1_options.py",
+   "why": "Loads R-CL768-replay.py via importlib, not copied",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6fe97aece781bdcc",
+   "claim": "It needs no change to what runs: 6b543175 already does A.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/shell_law.py",
+   "why": "judge uses unwrap and refuses past ENFORCE_FROM already",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "776945c3a846c0cc",
+   "claim": "Vault and ledger (what was ruled). R-LAW-2's week was ruled for the hook's LANDING (addendum 941: \"runs REPORT-ONLY for one week from its landing\").",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 941 reading quotes exact REPORT-ONLY one week phrase",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "7b556b1d5137c88a",
+   "claim": "Seed: 20261203 (fixed); ruled / ordinary: 1,009 / 991; A' false refusals (G1): 0; A' misses (G2): 42; P0 misses (G4): 684; B misses: 1,009; C misses: ~~590~~ 607 (corrected 2026-12-03, A5: tools/verify_claims.py read 590 WRONG against run1;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl768_1/run1_fixed_seeds.json",
+   "why": "Seed 20261203 figures match; C_miss 607, min draws 201",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7cb43fd7a96785c7",
+   "claim": "Artifacts: research/rcl768_1/run1_fixed_seeds.json, research/rcl768_1/run2_fresh_seed.json.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl768_1/run1_fixed_seeds.json",
+   "why": "Both named artifact files exist in the directory",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "9e87c37c5a6f3e9b",
+   "claim": "GNU coreutils' synopsis (grade A, quoted in research/R-CL768-wrapped-forms.md section 3): \"timeout [option]... duration command [arg]...\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL768-wrapped-forms.md",
+   "why": "synopsis quoted only in a research note",
+   "run": "820ec008-569f-4eea-9e1f-d0ff950c45ca"
+  },
+  {
+   "key": "a8d8ec5ba0f22fec",
+   "claim": "No CL-768 defect is logged, and none is hidden: the verdict stays RED as registered, and the decomposition is stated beside it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "why": "no defect logged; fault log not searched",
+   "run": "820ec008-569f-4eea-9e1f-d0ff950c45ca"
+  },
+  {
+   "key": "ab0234d107c7add4",
+   "claim": "Seed: 117834815 (fresh, OS-drawn); ruled / ordinary: 982 / 1,018; A' false refusals (G1): 0; A' misses (G2): 34; P0 misses (G4): 678; B misses: 982; C misses: 590; fewest draws per wrapper (G3): 204",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl768_1/run2_fresh_seed.json",
+   "why": "Seed 117834815 counts match; C_miss 590, min draws 204",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ab730064d28f019b",
+   "claim": "Where they disagree, and why. The vendors' \"audit first\" and the build's \"enforce at once\" disagree only if CL-768 is a new rule.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "why": "Argument about vendor guidance, not a checkable fact",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "b2a38111d6c7ef9a",
+   "claim": "The forms and the clause are unchanged by CL-768.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "why": "Only the research note asserts it; ledger silent",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "bb96ed98e43d8d4c",
+   "claim": "There are 0 other misses.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl768_1/step4_miss_classes.json",
+   "why": "only one miss class on all three seeds; other empty",
+   "run": "820ec008-569f-4eea-9e1f-d0ff950c45ca",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c05783afa028b156",
+   "claim": "The registered consequence for a G2 RED (\"the unwrapping is wrong for the wrapper named\") rests on the truth label being right.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "why": "registered G2 consequence stated only in research note",
+   "run": "820ec008-569f-4eea-9e1f-d0ff950c45ca"
+  },
+  {
+   "key": "c06b0d9004126729",
+   "claim": "A corrected world, if one is run, is a NEW pre-registration with its own commit, and v1's RED stays on the record (R3: the check is not changed to accommodate the build; here there is no build, only the world's error, said).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "why": "statement of intent only in research note",
+   "run": "820ec008-569f-4eea-9e1f-d0ff950c45ca"
+  },
+  {
+   "key": "c7ccf283adecca24",
+   "claim": "Verdict as registered: RED, on G2 alone, every seed.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl768_1/run1_fixed_seeds.json",
+   "why": "GREEN false; only G2 failures listed, A_false empty",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c946aef8cdad33b9",
+   "claim": "Measured in step 1: 0 wrapped refusals and 0 wrapped matches on 646 legitimate wrapped calls.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl768_1/step1_measure.json",
+   "why": "646 wrapped calls, 0 matched; research artifact only",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "ca3e1085f8ae0656",
+   "claim": "A' does not re-open it.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "why": "Judgement that follows from C14, not a fact",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "d574fa0dbdf48265",
+   "claim": "Reused holdout: the 646 post-landing calls were never used to build or tune unwrap; the build's replay (2,101 before 11-19) was.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger confirms 2,101 pre-landing replay; holdout non-use unproven",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "d60ffa7b1f2f2683",
+   "claim": "Small N per cell: N = 0 for sudo, nice, stdbuf, ionice, exec and builtin on live traffic.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger states sudo, nice, stdbuf, ionice, exec have N = 0",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "ec0c10b8fb87be23",
+   "claim": "They narrow a denylist that OWASP and Saltzer & Schroeder say is already incomplete, to cure a false-refusal risk measured at 0.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL768-1-wrapped-form-four-steps.md",
+   "why": "Argument citing external standards; not checkable in estate",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7"
+  },
+  {
+   "key": "fa2bdaa1b27c740a",
+   "claim": "110 of 110 misses (34 + 42 + 34) are one shape: a timeout whose -- comes AFTER its DURATION, e.g. timeout 60 -- git stash.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl768_1/step4_miss_classes.json",
+   "why": "34+42+34 all timeout-dash-after-duration, no other",
+   "run": "7d9f2734-cf61-455d-aef6-f6c041c423b7",
+   "override": "the checker read VERIFIED on a note-only source"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "d55ae079-69ce-46a7-8152-cd9071cba65f",
+   "cost_usd": 0.4290599,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "4bb9794c-225a-4e54-8f90-db1e43539ce4",
+   "cost_usd": 0.260357,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 7,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "7d9f2734-cf61-455d-aef6-f6c041c423b7",
+   "cost_usd": 0.45307539999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "820ec008-569f-4eea-9e1f-d0ff950c45ca",
+   "cost_usd": 0.2715761,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 7,
+   "as_of": "2026-12-03"
+  }
+ ]
+}

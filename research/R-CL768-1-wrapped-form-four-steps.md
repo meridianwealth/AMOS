@@ -246,7 +246,7 @@ Artifacts go under `research/rcl768_1/`.
 | Seed | ruled / ordinary | A' false refusals (G1) | A' misses (G2) | P0 misses (G4) | B misses | C misses | fewest draws per wrapper (G3) |
 |---|---|---|---|---|---|---|---|
 | 768 (fixed) | 1,014 / 986 | **0** | **34** | 667 | 1,014 | 607 | 196 |
-| 20261203 (fixed) | 1,009 / 991 | **0** | **42** | 684 | 1,009 | 590 | 201 |
+| 20261203 (fixed) | 1,009 / 991 | **0** | **42** | 684 | 1,009 | ~~590~~ 607 *(corrected 2026-12-03, A5: `tools/verify_claims.py` read 590 WRONG against run1; 590 is the fresh seed's)* | 201 |
 | 117834815 (fresh, OS-drawn) | 982 / 1,018 | **0** | **34** | 678 | 982 | 590 | 204 |
 
 Artifacts: `research/rcl768_1/run1_fixed_seeds.json`, `research/rcl768_1/run2_fresh_seed.json`. G1, G3, G4 and G5
