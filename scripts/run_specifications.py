@@ -1012,6 +1012,27 @@ def _sd(s, i, n):
     return (sum((x - m) ** 2 for x in w) / (len(w) - 1)) ** 0.5
 
 
+#: F118 / CL-1021: each window's (sample sd, sum) by the window's own VALUES.
+#: A pure function of the key, so it holds across bars, members and series and
+#: can never answer for a window it was not given; never `base_of` (the
+#: stepping view's two declared caches stay two). Cleared whole at the cap.
+_BOLLINGER_WINDOW_STATS: dict = {}
+_BOLLINGER_WINDOW_CAP = 65536
+
+
+def _bollinger_window_stats(w: tuple):
+    """`_sd`'s arithmetic and the moving mean's sum over one window, exactly as
+    `_sd` and `r_bollinger_squeeze` wrote them, memoised by value."""
+    got = _BOLLINGER_WINDOW_STATS.get(w)
+    if got is None:
+        m = sum(w) / len(w)
+        got = ((sum((x - m) ** 2 for x in w) / (len(w) - 1)) ** 0.5, sum(w))
+        if len(_BOLLINGER_WINDOW_STATS) >= _BOLLINGER_WINDOW_CAP:
+            _BOLLINGER_WINDOW_STATS.clear()
+        _BOLLINGER_WINDOW_STATS[w] = got
+    return got
+
+
 def r_bollinger_squeeze(s, i, p, pos):
     """**A SQUEEZE IS THE CONTRACTION, NOT THE BREAKOUT.**
 
@@ -1037,11 +1058,23 @@ def r_bollinger_squeeze(s, i, p, pos):
     if ma <= 0:
         return 0
     width = 2 * k * sd / ma
+    # *(2026-12-03, F118 / CL-1021, session A7:)* the trailing year is read
+    # through the view ONCE per decision, and each window's (sd, sum) once per
+    # distinct window, by `_bollinger_window_stats`: the identical expressions,
+    # so every position is bit for bit the loop's below, kept struck:
+    # ~~for j in range(i - 252, i):~~
+    # ~~    d = _sd(s, j, n)~~
+    # ~~    m2 = sum(v for _, v in s[j - n + 1:j + 1]) / n if j >= n else 0~~
+    # ~~    if d is not None and m2 > 0:~~
+    # ~~        hist.append(2 * k * d / m2)~~
+    # (`i >= n + 252` here, so every j has a full window and `_sd` is never None.)
+    lo = i - 252 - n + 1
+    closes = [v for _, v in s[lo:i]]
     hist = []
     for j in range(i - 252, i):
-        d = _sd(s, j, n)
-        m2 = sum(v for _, v in s[j - n + 1:j + 1]) / n if j >= n else 0
-        if d is not None and m2 > 0:
+        d, total = _bollinger_window_stats(tuple(closes[j - n + 1 - lo:j + 1 - lo]))
+        m2 = total / n
+        if m2 > 0:
             hist.append(2 * k * d / m2)
     if len(hist) < 100:
         return 0
