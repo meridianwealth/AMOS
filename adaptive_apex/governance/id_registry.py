@@ -3426,6 +3426,9 @@ CL_DISPOSITION: dict = {
     # F38 (session A2, 2026-12-03, ledger addendum 1569; vault 25258015, 3b1774f8): CL-1052 check T reads a test file the
     # record deleted on purpose as RETIRED, named with its deleting commit; a name git never knew still fails. Build 33b54f91
     "1052": FOLDED_DONE,
+    # F32 (session A3, 2026-12-03, ledger addendum 1573; vault 9cd13c12, c0e49d0f): CL-973 the CROSS-2 back-label 2012-03-19..
+    # 2021-07-21 (A4, f782c9ab, addendum 1447); R-CL973-1 (a) PROVISIONAL: the floor, 1993 unreachable by CROSS-2
+    "973": FOLDED_DONE,
 }
 
 

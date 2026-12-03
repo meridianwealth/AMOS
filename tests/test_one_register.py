@@ -1544,8 +1544,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "16a9a8c7bf9e5306a0e45bc3243e41f7f64eeb42"~~   # its pin, struck 2026-12-03 by the F218 / CL-875 fold below
 #: ~~UNFOLDED_CL_BASELINE = 126~~   # struck 2026-12-03 by the F38 / CL-1052 fold below; was: 2026-12-03 by the F218 / CL-875 fold (A11, ledger addendum 1568; left since the pin 16a9a8c: CL-875; arrived: CL-1050, CL-1051, CL-1052) MEASURED with tools/ratchet_pin.py at vault 86c4d6c
 #: ~~UNFOLDED_CL_VAULT = "86c4d6c2fe90235253ab527b550ccd9f54b4533f"~~   # its pin, struck 2026-12-03 by the F38 / CL-1052 fold below
-UNFOLDED_CL_BASELINE = 125   # 2026-12-03 by the F38 / CL-1052 fold (A2, ledger addendum 1569; left since the pin 86c4d6c: CL-1052; arrived: none) MEASURED with tools/ratchet_pin.py at vault 3b1774f
-UNFOLDED_CL_VAULT = "3b1774f84b9e2377219b6a811ac23bcf19b7158c"
+#: ~~UNFOLDED_CL_BASELINE = 125~~   # struck 2026-12-03 by the F32 / CL-973 fold below; was: 2026-12-03 by the F38 / CL-1052 fold (A2, ledger addendum 1569; left since the pin 86c4d6c: CL-1052; arrived: none) MEASURED with tools/ratchet_pin.py at vault 3b1774f
+#: ~~UNFOLDED_CL_VAULT = "3b1774f84b9e2377219b6a811ac23bcf19b7158c"~~   # its pin, struck 2026-12-03 by the F32 / CL-973 fold below
+UNFOLDED_CL_BASELINE = 125   # 2026-12-03 by the F32 / CL-973 fold (A3, ledger addendum 1573; left since the pin 3b1774f: CL-973; arrived: CL-1053) MEASURED with tools/ratchet_pin.py at vault c0e49d0
+UNFOLDED_CL_VAULT = "c0e49d0f5909cbeb6c2a58fe20fe04bd5cc0a570"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2985,6 +2987,7 @@ FOLDED_CL_IDS = frozenset({
     "1047",  # FOLDED_DONE - ruled-id reader: no id from a 'Not ruled' sentence (F203, 934635d0, addendum 1564)
     "875",  # FOLDED_DONE - GICS leg keys the 2023 names, an unknown sub-industry reads UNMEASURED (F218, 1c9c9874, addendum 1568)
     "1052",  # FOLDED_DONE - check T reads a deleted test as retired, named with its commit (F38, 33b54f91, addendum 1569)
+    "973",   # FOLDED_DONE - CROSS-2 back-label from its floor 2012-03-19; R-CL973-1 (a) PROVISIONAL (F32, f782c9ab, addendum 1573)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

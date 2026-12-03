@@ -118173,3 +118173,50 @@ Session A9, worktree wt-A9. Cluster F103-CACHE-PAIR-JOINT-READ, row CL-807 (regi
 RULINGS: R-CL807-1 (part (c), O5: the missing-bars check read at the judging day, promoted SHADOW to GATING, the 30-day line kept as backstop) is NOT ruled; built PROVISIONAL, the promotion held behind `state: SHADOW`. Parts (a) and (b) need no ruling (note section 6).
 LEFTOVERS: the GATING flip of stale_missing_bars waits on R-CL807-1 — `RULING CL-807`
 FILES. `adaptive_apex/research/data_defects.py`, `adaptive_apex/research/data_gate.py` (`decide`), `adaptive_apex/research/creation_gate.py`, `config/data_gate_checks.yaml`, `adaptive_apex/governance/cache_reader_census.py`, `adaptive_apex/series/adjusted_source.py`, `adaptive_apex/data_vendors/storage.py`, `tests/test_cl807_cache_pair_and_staleness.py` (new), `research/R-CL807-cache-readers-and-staleness.md` (section 17), in 3ba8a402; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1573 — F32 / CL-973: R-CL973-1 (how far CROSS-2's back-label reaches, against ruling 905f4bc5's "from 1993") is READY, and the row is folded PROVISIONAL on its recommendation, a CROSS-2 floor at 2012-03-19, with "1993" recorded as unreachable by CROSS-2 and never as met (session A3, worktree wt-A3, 2026-12-03)
+
+**The hand.** F32-REGIME-LOOPS-NOT-RUNNING (CL-973), from batch B-2026-12-03 (Hussain: "approving the batch"). CL-973 was BUILT by A4 at f782c9ab (addendum 1447, `research/R-CL973-cross2-back-label.md`): the CROSS-2 back-label of 2012-03-19 .. 2021-07-21, each label tagged SMOOTHED or FILTERED, with the forward score skipping it. The fold was refused as ruling-blocked by R-CL973-1. amos-assistant chose route (2), the four steps by A3. The note is `research/R-CL973-1-cross2-floor-four-steps.md`. Its commits:
+- step 1: c64b1141
+- step 2: 126facfd
+- step 1 again: 1f5c19c2
+- step 3: dc4ffb5a
+- pre-registration: 43ee9478
+- gate alone: eb3f6f8b
+- results: 6daad618
+- verify record: 4d31028e
+
+`tools/ask_readiness.py` reads READY. The ask went to amos-assistant 2026-12-03.
+
+**The finding (R4 clause (a)).** The ruling asks for CROSS-2 labels *"from 1993"*. CROSS-2's dislocation state is `term_ratio` times `rho_proxy` (`adaptive_apex/runtime/cross_asset_regime.py`). `term_ratio` needs VXVCLS, which begins 2007-12-04. `rho_proxy` and `participation` need point-in-time S&P 500 membership, which `index_membership` refuses before 2011-01-01. The ruling's wording and the model's inputs contradict each other, and that contradiction is the finding.
+
+**Measured on the live tree's held stores, 2026-12-03 (derived from data).**
+- No stored panel row exists before 2011-01-04 (PANEL-I1, PANEL-I2 and the frozen artifact). SPY's daily cache runs from 1993-01-29.
+- The held S&P 500 change log has 8 to 13 changes a year in 2007-2010, against the horizon rule's 15. The prices of departed members are already fetched under the vendor's delisted codes. So the only route to 2008 is a bought point-in-time list, a spend.
+- Today's roster carried back, measured over 2011-2026 with the panel's own `compute_rows`: participation reads 3.5 points healthier on average, with 8.1% of bars on the other side of the fitted participation threshold and 3.9% for rho_proxy. Under R4 clause (c) this bounds nothing about 2008, where members left because of the episode.
+- The single-asset FILTERED labeller emits only LOW_VOLATILITY_RANGE, VOLATILE_ADVANCE and VOLATILE_DRAWDOWN (R-VOC-4). The live store holds 169,767, 4,217 and 128 of them, and no RISK_ON or RISK_OFF. A4's note's option (c), "adds RISK_ON/RISK_OFF history only", is corrected by this.
+- A4's back-labels are not yet in the live store: the running release r20261118-9af1181 predates f782c9ab.
+
+**The gate (pre-registered at 43ee9478; `scripts/mc_cl973_1_extent.py`, committed alone at eb3f6f8b; seeds 973, 20261203, fresh 2902255142): RED, and the RED is kept.**
+- J1 holds: membership refuses 2010-12-31, PANEL-I2 has no complete row before 2011, and the first full-window bar is 2012-03-19.
+- J3 holds: 0 of 3,992 labels differ when the SPY series is truncated at 2009-12-31.
+- Every plant fails as required (SURVIVOR_FLOOR, HINDSIGHT, and SHUFFLED on every seed).
+- J2 is RED. SPY's FILTERED-2 record marks 2007-10-09..2009-03-09 at 3.25x the calm VOLATILE share, but 2000-03-24..2002-10-09 at only 1.43x, below the pre-registered 2.0.
+
+**The recommendation, by the pre-registration's own materiality: (a) alone.**
+- CROSS-2's back-label floor is 2012-03-19, as A4 built it.
+- "From 1993" is recorded as unreachable by CROSS-2, with the reason. It is not recorded as met.
+- (c), a single-asset SPY record from 1993, is not built, because J2 is RED.
+- (b), a point-in-time membership list for 2007-2010, is a spend that reaches only about 2008-10. It is offered to Hussain as an option and not built.
+
+**Folded PROVISIONAL.** CL-973's disposition is folded on A4's build f782c9ab, and the vault cell reads FIXED PROVISIONAL citing this addendum. Nothing is built in this act beyond the research and its gate. The cost is stated: 2000-02 and 2008 stay without a CROSS-2 label for good, unless Hussain buys (b).
+
+**Proof.** `tests/test_cl973_back_label.py`: 6 collected, 6 passed at f9cf91c2. Gate run record `research/cl973_1/gate_run_2902255142.json`.
+
+**Learn (drill step 23).** A4's step-3 options were stated without a store read of the single-asset labeller's vocabulary; option (c) as A4 worded it could not have been built as described. The step skipped was step 1's "break each option on our stores".
+
+LEFTOVERS: the release that carries f782c9ab, so the back-labels reach the live store — `LIMIT — amos-assistant, the next adopt`
+
+RULINGS: one self-resolved and PROVISIONAL, R-CL973-1 option (a), on the four-step note research/R-CL973-1-cross2-floor-four-steps.md (READY), sent to amos-assistant for Hussain's confirmation. Option (b) is his, a spend, and is not built.
+
+FILES. `research/R-CL973-1-cross2-floor-four-steps.md`, `research/R-CL973-1-cross2-floor-four-steps.verify.json`, `research/cl973_1/measure_r_cl973_1.py`, `research/cl973_1/measure_membership_depth.py`, `research/cl973_1/measure_survivor_breadth.py` (each with its `.out.json`), `research/cl973_1/gate_run_2902255142.json`, `scripts/mc_cl973_1_extent.py`, `adaptive_apex/governance/id_registry.py` (CL_DISPOSITION), `tests/test_one_register.py` (the fold lists), `MILESTONE_LEDGER.md` (this addendum).
