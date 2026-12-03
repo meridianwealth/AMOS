@@ -320,3 +320,88 @@ below `ordermin`, from the bar loop's journal once it fills. Nothing is measurab
   arena), that an in-flight order is graded only after it ends (S1/S3, J3, the twin in 1.1), and that an
   overfill must be seen (N2, R3, 1.3). They DISAGREE on the remedy for a short entry (Hummingbot unwinds;
   freqtrade and QuantConnect hold), and that is the ruling.
+
+## 5. Step 4 — pre-registration of the R-F28-1 gate (`scripts/mc_rf28_1_short_entry.py`)
+
+Session A13, worktree wt-A13, 2026-12-03, on addendum 1551 (Hussain: *"send all the remaining rulings to finish th
+four step methods"*). Committed ALONE, before the gate exists and before any scored run. The gate is then committed
+alone; the results cite this commit. Nothing below is changed after a scored run.
+
+**What this gate adds beyond step 1's full enumeration.** Step 1 (1.5) enumerated all 23,020 short orderings of
+F28's arena, so ORDERINGS are not sampled here and the gate does not re-run them: the enumeration already answers
+the safety question (no option leaves venue != book with the gate released). The enumeration holds ONE order
+quantity and ONE partial size. What it cannot say, and this gate measures, is the **fill-fraction x order-size
+plane at the venue's real minimum**: for each option, what share of short entries ends in a person's act, leaves
+book and venue apart beyond the reconciler's tolerance, leaves an OPEN position no order can exit, how far the
+held size falls from the intended one, and what it costs. It also measures **CL-1034's interaction with HOLD**
+(an unread floor read as 0.0), which the enumeration ran with the floor read. The question it answers is the
+recommendation's: does any measured cell contradict CONFIRM HOLD (3.1)?
+
+**World (every figure with its basis, R1).**
+* `ordermin` = 0.00006 BTC: Kraken public `AssetPairs`, read 2026-12-02 17:09Z (primary; 1.4).
+* Order sizes q: 0.0001547 BTC (the only real orders, `data/live/postonly_probe/P803A.jsonl`, 1.4); 0.001 BTC
+  (`config/system.yaml` `live.quantity`, read 2026-12-02); and q = k x ordermin for k in {1.25, 5, 50}
+  (chosen a priori: just above the minimum, mid, and far above, so the plane is covered on both sides of the two
+  real sizes). Five sizes.
+* Fill fraction f of a short entry, f in (0, 1) open: four families, **chosen a priori, grade E** because our own
+  stores hold N = 2 fills, 0 short (1.4): Uniform(0,1); Beta(0.5,0.5) (fills cluster near nothing or nearly
+  all); Beta(5,1) (mostly nearly full, a marketable IOC on a thin book); Beta(1,5) (mostly small). No family is
+  fitted and none is weighted; every criterion must hold in EVERY cell.
+* N = 20,000 short entries per (size, family) cell per seed. Twenty cells.
+* Taker fees: read at run time from `execution/cost_registry.py` `build_default_registry().resolve` for
+  BTC-USD / kraken / retail_spot, BUY and SELL_TO_CLOSE, as of the run date (2026-12-03; never copied from this note).
+* The reconciler's tolerance: the venue's `ordermin` (`runtime/account_sync.py` docstring: *"the tolerance is the
+  venue's own dust floor (`ordermin`) when the adapter can say it"*).
+
+**Arms.** HOLD and ERROR run THROUGH THE REAL CODE: a fresh `LiveLifecycleManager` per entry,
+`on_entry_submitted`, then `on_entry_short` twice (the K=2 confirmation) with the arm's floor, under
+`live_lifecycle.PARTIAL_ENTRY_POLICY` patched per arm as `mc_f28_live_path._patched` does. COMPLETE and UNWIND
+have no verb in the code (1.5): they are modelled arithmetically, stated as such.
+* **HOLD-read** (the recommendation): policy "ADOPT", floor = `ordermin`.
+* **ERROR** (R-F16-2's clause): policy "ERROR", floor = `ordermin`.
+* **COMPLETE** (modelled): the remainder (1-f)q is sent if >= `ordermin`, assumed to fill whole (the most
+  favourable reading for COMPLETE); below it the venue refuses it and fq is held as HOLD-read would hold it.
+* **UNWIND** (modelled): fq is sold if >= `ordermin` (extra cost: the BUY and SELL_TO_CLOSE taker bps on fq, for
+  no exposure); below it the sell is refused and fq is DUST, a person's.
+
+**Plants (each changes one rule; each must read RED).**
+* **P1 — CL-1034, the floor read as 0.0:** HOLD with floor 0.0 (`live_kraken_adapter.dust_floor`'s
+  `float(info.get("ordermin", 0.0) or 0.0)` on an answer without `ordermin`). Must show M3 > 0.
+* **P2 — ERROR in HOLD's place:** the recommendation's arm with the policy word set to "ERROR". Must show M2 > 0.
+* **P3 — the floor UNKNOWN (None):** HOLD with floor None, the state CL-1034's fix leads to on an unread answer.
+  Must show M3' > 0 and M3 = 0 (the residue is adopted, but declared UNKNOWN rather than recorded as measured).
+  P3 is a plant of the guard, not of the fix: it states what the fix still leaves to the exit's PERMANENT path (F23).
+
+**Measures, per arm, per cell (fractions of the cell's short entries unless named).**
+* **M1 person-act share:** the entry ends in a state only a person clears (ENDED_ERROR, ENDED_DUST, a refused UNWIND).
+* **M2 book-error share:** |book quantity - venue quantity| > `ordermin` after the entry settles.
+* **M3 unexitable-as-measured share:** OPEN at a quantity in (0, `ordermin`) with the outcome's `dust_floor`
+  recorded as a NUMBER. **M3'**: OPEN in (0, `ordermin`), whatever was recorded.
+* **M4 mean size shortfall:** mean of (q - held)/q, held = the book's quantity after settling (0 when not adopted).
+* **M5 extra cost:** mean bps of the intended notional paid for no exposure (UNWIND only; 0 for the rest).
+* **M6 second-decision share** (COMPLETE only): a second marketable order sent on a price the decision did not see.
+
+**Criteria — the recommendation is SUPPORTED only if all hold on the fixed seeds AND the fresh seed.**
+* **H1** HOLD-read: M2 = 0, M3 = 0 and M3' = 0 in every cell.
+* **H2** HOLD-read M1 <= ERROR M1 and HOLD-read M1 <= UNWIND M1, in every cell.
+* **H3** HOLD-read M5 = 0, and UNWIND M5 > 0 in every cell where UNWIND sells at all.
+* **Plants:** P1 M3 > 0, P2 M2 > 0, P3 M3' > 0 with M3 = 0, each in at least the q = 0.0001547 and q = 0.001
+  cells under Uniform(0,1).
+* **COMPLETE is not a criterion.** It is excluded by CL-521 (settled, ledger note under addendum 1065: *"it
+  fills now or the rest is cancelled"*); re-opening that is not this ask's (R2, break-test item 6). Its M1, M4 and
+  M6 are REPORTED so the ask can state what the exclusion costs.
+* **Reported, never a criterion:** M4 per arm (HOLD's under-sizing, the step-3 "what would overturn it" quantity:
+  its effect on a strategy's evidence is the short-fill RATE times M4, and that rate is grade E, N = 0 short).
+
+**Verdict rule.** SUPPORTED: CONFIRM HOLD goes to amos-assistant as R-F28-1, with condition 1 (CL-1034) still
+stated. NOT SUPPORTED on any criterion or plant: the failure is recorded as it falls, and step 3 is restated in a
+new cycle before any ask. No criterion, family, size or N is changed after a scored run.
+
+**Seeds and records.** Fixed seeds 810 and 20261203 (chosen a priori: the row's number and this pre-registration's date), then
+ONE fresh OS-drawn seed, printed. Records: `artifacts/mc_rf28_1_short_entry/run1_fixed_seeds.json`,
+`artifacts/mc_rf28_1_short_entry/run2_fresh_seed.json`. A smoke run to make the script work, if any, is unscored
+and said so in the results.
+
+**R24 literal** (the gate carries it): red = P1, P2, P3 as above; green = H1, H2, H3; same path = every arm and
+plant runs the same entries (same f and q draws) through the same lifecycle, each plant changing one rule; seeds as
+above.
