@@ -118579,3 +118579,15 @@ FILES:
 - `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-12-03 (session A6, F211 / CL-780 fold):* `adaptive_apex/governance/id_registry.py` CL_DISPOSITION "780": FOLDED_DONE; `tests/test_one_register.py` FOLDED_CL_IDS += "780"; UNFOLDED_CL_BASELINE 123 -> 122 MEASURED with `tools/ratchet_pin.py` at vault 4b569cad (left CL-780; arrived none), old literal and pin struck. Vault cells 4b569cad (CL-780 Status BUILT PROVISIONAL, L24 dated note). Tests: `tests/test_one_register.py` + `tests/test_id_registry.py` 37 collected, 37 passed.
+
+## Addendum 1585 — R-CL973-1 RULED by Hussain, "1 approved": CROSS-2's back-label floor is 2012-03-19, and the ruled "from 1993" is recorded as unreachable by CROSS-2 (session amos-assistant; 2026-12-03)
+
+**What was presented.** R-CL973-1 (F32 / CL-973; note `research/R-CL973-1-cross2-floor-four-steps.md`, ask_readiness READY: prereg f0282f1c, results 859d2a6b, verify 72/72 claims checked; four steps by A3). Addendum 1447 built CL-973 as ruled but could not meet the ruled "from 1993" with CROSS-2: its HVD state needs `term_ratio` and `rho_proxy`, neither of which is on our record before 2007-12-04 and 2011-01-01 (note sections 1.1 and 3.1). Options put to him: (a) record the floor at 2012-03-19, the panel's first full window, as A4 built (f782c9ab), with "from 1993" marked unreachable by CROSS-2 and never marked met; (b) buy a point-in-time index-membership list, a spend that reaches only about 2008-10. A3 recommended (a). Option (c), a separately tagged single-asset SPY record from 1993, was dropped by its own pre-registered materiality (J2 RED; note section 6). Measured accuracy, given before the word on his ask (note section 9; gate `scripts/mc_cl973_1_accuracy.py`, seeds 973, 20261203 and fresh 1258004171; every plant failed as required): K1 hit 6 of 7 SPY >=10% episodes (2018-02 missed at 0.40), K2 HVD hit 7 of 7, K3 calm HVD 0 of 1,991, K4 lift 8.36; held out 3 of 3, 3 of 3, 0 of 781, 3.70. Stated before the word: held-out calm RISK_OFF is 24.6% against 0.3% in the fit span; HVD comes late in slow episodes (31-38 bars).
+
+**What is ruled.** Hussain, verbatim: *"1 approved"*, answering item 1 of the assistant's list, which carried (a) as the recommendation. (a): CROSS-2's back-label floor is 2012-03-19, PROVISIONAL no longer. His "from 1993" is recorded as unreachable by CROSS-2, with the reason above, and is not met. (b) is not bought. (c) is not built.
+
+RULINGS: CL-973 RULED by Hussain, *"1 approved"* (R-CL973-1: (a), the floor at 2012-03-19; "from 1993" unreachable by CROSS-2; no spend).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
