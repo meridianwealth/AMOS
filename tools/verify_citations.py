@@ -67,6 +67,9 @@ def _show_states(addendum) -> None:
             "AMBIGUOUS": "names " + ", ".join(ps.candidates),
             "MISSING": "no such file in this repo",
             "UNJUDGED": "on disk, but git could not judge it",
+            # F38 / CL-1053: resolves; every clone carries it in history
+            "RETIRED": "deleted on purpose at " + (ps.candidates[0][:8] if ps.candidates else "?")
+                       + ", carried in git history",
         }.get(ps.state, ps.state)
         if ps.struck:                  # F45 / CL-581: retracted, named, never refused
             why = f"STRUCK - retracted, not judged; it names: {why}"

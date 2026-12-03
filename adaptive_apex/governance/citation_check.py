@@ -338,11 +338,26 @@ IGNORED = "IGNORED"        # on disk and git-ignored: it can never enter the tre
 AMBIGUOUS = "AMBIGUOUS"    # a bare basename matching two or more code files
 MISSING = "MISSING"        # no such file under this repo
 UNJUDGED = "UNJUDGED"      # on disk, but git could not say whether it is ignored
+#: F38 / CL-1053: absent from disk, and git records the commit that deleted it
+#: in HEAD's history (that commit is the state's one `candidates` entry). Every
+#: clone carries it there, so under F45's criterion it resolves.
+RETIRED = "RETIRED"
 
 #: The states that RESOLVE. UNTRACKED is among them on purpose: the check runs
 #: before the commit, while a new file is untracked by construction, and the
 #: estate's code-root files have always resolved on disk (see `path_states`).
-RESOLVING = frozenset({CODE, EVIDENCE, UNTRACKED})
+#: RETIRED is among them since 2026-12-03 (F38 / CL-1053): a file deleted on
+#: purpose is preserved in git history, where every reader can reach it.
+RESOLVING = frozenset({CODE, EVIDENCE, UNTRACKED, RETIRED})
+
+
+def _deleted_at(tok: str, root: Path) -> Optional[str]:
+    """F38 / CL-1053: the commit in HEAD's history that deleted the repo-relative path `tok`, or None.
+    Only a path with a slash is asked: a bare name names a root file or nothing (CL-397)."""
+    if "/" not in tok or tok.startswith(("/", "../")) or ":" in tok or "\\" in tok:
+        return None
+    lines = _git_lines(root, "log", "-1", "--format=%H", "--diff-filter=D", "HEAD", "--", tok)
+    return lines[0] if lines else None
 
 
 
@@ -480,7 +495,9 @@ def path_states(text: str, repo_root: Optional[Path] = None) -> tuple:
                 continue
         rel = _evidence_rel(tok, root)
         if rel is None:
-            out.append(PathState(tok, MISSING, None))
+            # F38 / CL-1053: a file deleted on purpose is carried in history, not missing
+            sha = _deleted_at(tok, root)
+            out.append(PathState(tok, RETIRED, tok, (sha,)) if sha else PathState(tok, MISSING, None))
             continue
         out.append(PathState(tok, EVIDENCE, rel))
         pending.append((len(out) - 1, rel))

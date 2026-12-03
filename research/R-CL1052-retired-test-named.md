@@ -118,3 +118,77 @@ tests/test_cl135_dial_seed.py (deleted at f9f3313c)"*.
   exist: ['tests/test_cl135_dial_seed.py']"*.
 * The twin (a name git never knew still fails T) is GREEN on both commits.
 * With the fix, 5 passed.
+
+## CL-1053, the sibling: the citation gate (2026-12-03, same session)
+
+Logged through the door into F38 on amos-assistant's word (vault 1662439c, door 3d1750be).
+
+**Route (R4).** `adaptive_apex/governance/citation_check.py`, `path_states`: *"if rel is None:"* is followed by
+*"out.append(PathState(tok, MISSING, None))"*. `tools/verify_citations.py` (CL-1013) refuses MISSING, telling the
+session to *"fix or strike the citation"*. Addendum 1569's first draft cited the retired dial-seed test by its path
+and was refused.
+* **Step 2, the docstring:** the question is *"does this citation name a file a clone of the tree can carry?"*. The
+  criterion is reference rot (F45): the material is preserved where every reader can reach it.
+* **Step 5, the store:** a file deleted at a recorded commit is in every clone's history. By clause (a), the
+  criterion and the reading contradict each other.
+
+**Differential.**
+1. `path_states` has no reading of a retired file. This is separated by git's deletion record.
+2. The addendum should not cite a deleted file. Ruled out: that would make the record less true, because the
+   retirement would no longer be named by its path.
+
+**Gap.** The citation gate has no reading of a file deleted on purpose. In its absence, every addendum that records
+a retirement by its path is refused, both by the gate and by the suite's newest-addendum path test.
+
+**Classification.** A reader fix in governance tooling; no parked class.
+
+**Pre-mortem.**
+1. A citation of a file deleted by MISTAKE resolves. Mitigated: it names a real, recorded file, and
+   `verify_citations` prints the deleting commit beside it.
+2. A slash-less name of a retired file. Not looked up: it stays MISSING (CL-397: a bare name is a root file or
+   nothing). A test pins it.
+3. git fails. `_git_lines` returns None, so the token reads MISSING, failing closed as before.
+
+**Research.** Same sources as above (git-log `--diff-filter`, A). F45's own reconciliation (Klein et al. 2014;
+Zittrain, Albert & Lessig 2014, A) sets the criterion: *preserved where every reader can reach it*. Sadowski et al.
+2018 (B+), F45's opposing source, says a blocking check must refuse no correct work. Refusing a true citation of a
+retired file is such a refusal.
+
+**Simulation leg:** `scripts/mc_f45_citation_paths.py` with the fix reads *"GREEN: rule f45, 300 worlds, 2426
+citations, 0 errors"*, seed 20261008. Its output is kept at `research/cl1053/mc_f45_citation_paths_run.txt`. The
+gate rewrites `artifacts/mc_f45_citation_paths.json` in place. That rewrite was restored to HEAD (S6) and NOT
+committed.
+
+**Reconciliation.**
+* **Code:** absent means MISSING.
+* **Vault (F45):** a citation resolves if a clone carries it.
+* **Research:** git history is that preservation.
+
+**Agreement:** a retired file resolves once the gate reads git's record.
+
+**Measured on this tree's stores** (read-only, 2026-12-03), over every addendum through `path_states`:
+* CODE 9042, EVIDENCE 144, AMBIGUOUS 23, MISSING 46, RETIRED 20;
+* the 20 now RETIRED were MISSING before. They are cited in addenda 102 to 1237: scripts retired at d580002e and
+  83185644, and the CL-135 pair at f9f3313c;
+* nothing that resolved before changes state.
+
+**Break test (step 14).** No figure is fitted, so the first five items do not apply. Settled rulings: F45's
+criterion is kept, and CL-1013's gate still refuses MISSING. Duplicated module: none; `handoff_check._deleted_at`
+(CL-1052) is a separate reader for a separate owner, and both read the same git question.
+
+**Build.**
+* `citation_check.RETIRED` is added to `RESOLVING`.
+* `_deleted_at(tok, root)` handles path-shaped tokens only, through `_git_lines`.
+* `path_states` returns `PathState(tok, RETIRED, tok, (sha,))` where it returned MISSING.
+* `verify_citations._show_states` names the deleting commit.
+
+**What the mechanism does that the check does not require:** it names the deleting commit beside the citation, and
+it keeps a bare name and a never-known name refused.
+
+**Plants:** `tests/test_cl1053_retired_citation.py`, 5 tests.
+* 2 plants are RED on 3d1750be (MISSING, and refused).
+* The twins (a never-known name is refused, a bare name stays MISSING) and the on-disk guard are GREEN on both
+  commits.
+* With the fix, 5 passed.
+
+**Focused** (`tools/suite_time.py focused`, test-select-4 direct, 15 files for 3 paths): 230 collected, 230 passed. The selector notes that `citation_check.py` is in a standing loop's reach (CL-706); the change only adds a resolving state.
