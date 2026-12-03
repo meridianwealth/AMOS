@@ -1,0 +1,243 @@
+r"""THE HANDS-OFF LAUNCHER (F252 / CL-935): a background session that has declared it waits to be cleared, and has
+sat idle an hour, is stopped and started fresh on its next hand, without Hussain.
+
+THE RULING BUILT (R-CL935-1, ledger dated note "R-CL935-1 RULED (CL-935)", ee2fc766, 2026-11-20, verbatim):
+*"the launcher of (GA), at all hours: a session that has DECLARED it waits to be cleared and has been idle 60 minutes
+is stopped with claude stop and started fresh on the next cluster of his approved batch; at most 2 launches per
+session in the night window 21:00Z-10:00Z; a failed start is held for his morning; CL-692's switch stays as the
+fail-safe; never --worktree, never claude rm; built only after R-CL926's declared states have run a week. His
+one-time move of the sessions to background sessions stays his act."* No daily dollar cap (ledger 0766b79b, "no
+cap"). Research, cost and the pre-registered gate: `research/R-F252-handsoff-launcher-cost.md` (prereg 8cc0ce64,
+gate `scripts/mc_f252_launcher.py` 698ea1c3, results 59c48aa9); the build's FIX_DRILL note:
+`research/R-CL935-launcher-build.md`.
+
+THE GAP (R3). Nothing in the estate may end a context and start a fresh one. The dispatcher hands the next cluster
+(at the owner's close submit, CL-667), the start hook prints it, and the session then sits until Hussain types
+`/clear` and `/build-method`: 2 clears against 28 hour-long WAITING-CLEAR idles, 2026-11-20 to 11-29 (the build note,
+"Measured on this tree").
+
+WHAT THIS DOES. `plan` (pure) reads, for each estate session: the live agents (`claude agents --json`), the
+declared-states record (`session_state.STATES_REL`), this module's own launch record (`LAUNCHES_REL`), the session's
+undelivered notices, its bound tree and its hand, and returns per session a LAUNCH or a SKIP with its reason. A
+session is launched only when ALL hold, each a plant of `tests/test_cl935_launcher.py`:
+  * its newest row on the states record is a `declared` WAITING-CLEAR, at least `IDLE_S` old (P1, P2);
+  * exactly one live agent bears its name, and that agent is a BACKGROUND session reading `idle` (P5 namesake, P6
+    interactive; `amos-assistant` and a session with no bound tree are never touched);
+  * no launch of it was made after that declaration (it would be the fresh context, not yet declared);
+  * it is not HELD: a failed launch holds the session until a later declaration of its own shows somebody restarted
+    it (P4; "a failed start is held for his morning");
+  * inside the night window, fewer than `NIGHT_CAP` launches of it this night (P3); by day there is no bound,
+    because none is ruled (the green twin; STILL OPEN under R-CL935-1, carried PROVISIONAL);
+  * no undelivered notice waits for it (P8: a relayed red or a ruling would land in a context about to be ended);
+  * it HAS a hand: the dispatcher's start text names YOUR NEXT CLUSTER for it, or the dispatcher reads it free with
+    a pick, and the hand is then made through `dispatcher.dispatch` before the launch (P7: never into nothing).
+The act (`tools/launcher.py --run`, the edge): the hand if owed, then `claude stop <id>`, then
+`claude --bg -n <name> "/build-method"` in the session's own bound tree; each outcome is a row of `LAUNCHES_REL`
+carrying the OLD session id, so the stopped conversation can be resumed with `claude attach <id>`.
+
+WHAT THE CHECK DOES NOT REQUIRE, and this does. The ruling asks for the stop-and-start on a declared idle; this
+also refuses a namesake, refuses while a notice is undelivered (19 of 21 followed WAITING-CLEAR idles were prompted
+again in the same context: the build note's measurement), records the old id of every stopped session so a launch
+is reversible, and never launches twice into one declaration.
+
+NOT DONE HERE, stated: nothing schedules it (the tick that runs `tools/launcher.py --run` is Hussain's typed act, as
+is his one-time move of the sessions to background sessions; until then every live agent reads `interactive` and
+nothing is launched). It never calls `claude rm` and never passes `--worktree` (`argv_stop`/`argv_start` assert it).
+CL-692's switch is not read or changed: it stays the fail-safe, so a launch that fails leaves the session waiting
+for his clear, as before.
+
+DETERMINISM (S8): no clock is read here; `now` (epoch seconds, UTC) is a parameter, read once at the tool's edge.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence
+
+from adaptive_apex.governance import session_state as SS
+
+LAUNCHES_REL = os.path.join("data", "governance", "launches.jsonl")
+
+#: R-CL935-1 (ruled, ee2fc766): "idle 60 minutes"
+IDLE_S = 60 * 60
+#: R-CL935-1 (ruled, ee2fc766): "at most 2 launches per session in the night window 21:00Z-10:00Z"
+NIGHT_CAP = 2
+NIGHT_START_H, NIGHT_END_H = 21, 10
+#: R-CL935-1 left a launch limit inside the day window UNANSWERED ("and 2 by day?"). None = no bound, the (GA)
+#: option as researched and gated (research/R-F252-handsoff-launcher-cost.md section 3.2). PROVISIONAL.
+DAY_CAP: Optional[int] = None
+
+STARTED, FAILED, SKIPPED = "started", "failed", "skipped"
+LAUNCHER = "launcher"
+START_PROMPT = "/build-method"
+
+# skip reasons, each the words a plant reads
+NOT_WAITING = "newest record is not a declared WAITING-CLEAR"
+NOT_IDLE_LONG = "declared WAITING-CLEAR under 60 minutes ago"
+NO_AGENT = "no live agent bears the name"
+NAMESAKE = "more than one live agent bears the name (namesake)"
+INTERACTIVE = "the live agent is not a background session"
+BUSY = "the live agent is not idle"
+EXCLUDED = "never launched: the assistant, or no bound tree"
+LAUNCHED_ALREADY = "already launched after its newest declaration"
+HELD = "HELD: a failed launch, until a later declaration of its own"
+NIGHT_BOUND = "night bound reached (2 launches this night)"
+DAY_BOUND = "day bound reached"
+NOTICE_PENDING = "an undelivered notice waits for it"
+NO_HAND = "no hand: no YOUR NEXT CLUSTER and not free with a pick"
+
+
+@dataclass(frozen=True)
+class Hand:
+    """What the dispatcher says of a session: `handed` (start text names YOUR NEXT CLUSTER), `pick` (free, with a
+    pick the launcher must hand first), or `none`."""
+    kind: str
+    cluster: str = ""
+    why: str = ""
+
+
+@dataclass
+class Decision:
+    session: str
+    launch: bool
+    reason: str
+    agent_id: str = ""
+    tree: str = ""
+    hand: Optional[Hand] = None
+    detail: Dict[str, object] = field(default_factory=dict)
+
+    def stop_argv(self) -> List[str]:
+        return argv_stop(self.agent_id)
+
+    def start_argv(self) -> List[str]:
+        return argv_start(self.session)
+
+
+def argv_stop(agent_id: str) -> List[str]:
+    out = ["claude", "stop", agent_id]
+    assert "rm" not in out[1:2] and "--worktree" not in out
+    return out
+
+
+def argv_start(session: str) -> List[str]:
+    out = ["claude", "--bg", "-n", session, START_PROMPT]
+    assert "--worktree" not in out and "rm" not in out[1:2]
+    return out
+
+
+def epoch(iso: str) -> float:
+    return _dt.datetime.strptime(iso[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=_dt.timezone.utc).timestamp()
+
+
+def iso(ts: float) -> str:
+    return _dt.datetime.fromtimestamp(ts, _dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def night_of(ts: float) -> Optional[str]:
+    """The night a moment falls in, named by the date it began on (21:00Z), or None by day."""
+    t = _dt.datetime.fromtimestamp(ts, _dt.timezone.utc)
+    if t.hour >= NIGHT_START_H:
+        return t.date().isoformat()
+    if t.hour < NIGHT_END_H:
+        return (t.date() - _dt.timedelta(days=1)).isoformat()
+    return None
+
+
+def day_of(ts: float) -> Optional[str]:
+    t = _dt.datetime.fromtimestamp(ts, _dt.timezone.utc)
+    return None if night_of(ts) is not None else t.date().isoformat()
+
+
+def launches_path(live) -> Path:
+    return Path(live) / LAUNCHES_REL
+
+
+def read_launches(live) -> List[dict]:
+    return SS._rows(launches_path(live))
+
+
+def record(live, row: dict) -> None:
+    SS._append(launches_path(live), row)
+
+
+def _attempts(launches: Iterable[dict], session: str) -> List[dict]:
+    return [r for r in launches if r.get("session") == session and r.get("verb") in (STARTED, FAILED)]
+
+
+def decide(session: str, *, now: float, agents: Sequence[Mapping], states: Sequence[Mapping],
+           launches: Sequence[Mapping], pending: int, tree: str, hand: Hand) -> Decision:
+    """One session's LAUNCH or SKIP, with its reason. Pure: every input is given."""
+    if session == SS.ASSISTANT or not tree:
+        return Decision(session, False, EXCLUDED)
+    mine = [r for r in states if r.get("session") == session]
+    newest = mine[-1] if mine else None
+    if newest is None or newest.get("act") != SS.DECLARED or newest.get("state") != SS.WAITING_CLEAR:
+        return Decision(session, False, NOT_WAITING)
+    since = now - epoch(str(newest.get("at")))
+    if since < IDLE_S:
+        return Decision(session, False, NOT_IDLE_LONG, detail={"idle_s": since})
+    named = [a for a in agents if a.get("name") == session]
+    if not named:
+        return Decision(session, False, NO_AGENT)
+    if len(named) > 1:
+        return Decision(session, False, NAMESAKE)
+    agent = named[0]
+    aid = str(agent.get("sessionId") or agent.get("id") or "")
+    if agent.get("kind") != "background":
+        return Decision(session, False, INTERACTIVE, aid)
+    if agent.get("status") != "idle":
+        return Decision(session, False, BUSY, aid)
+    declared_at = epoch(str(newest.get("at")))
+    tries = _attempts(launches, session)
+    if any(epoch(str(r.get("at"))) >= declared_at for r in tries if r.get("verb") == STARTED):
+        return Decision(session, False, LAUNCHED_ALREADY, aid)
+    fails = [r for r in tries if r.get("verb") == FAILED]
+    if fails:
+        last_fail = epoch(str(fails[-1].get("at")))
+        if not any(r.get("act") == SS.DECLARED and epoch(str(r.get("at"))) > last_fail for r in mine):
+            return Decision(session, False, HELD, aid)
+    night = night_of(now)
+    if night is not None:
+        if sum(1 for r in tries if night_of(epoch(str(r.get("at")))) == night) >= NIGHT_CAP:
+            return Decision(session, False, NIGHT_BOUND, aid)
+    elif DAY_CAP is not None:
+        day = day_of(now)
+        if sum(1 for r in tries if day_of(epoch(str(r.get("at")))) == day) >= DAY_CAP:
+            return Decision(session, False, DAY_BOUND, aid)
+    if pending:
+        return Decision(session, False, NOTICE_PENDING, aid)
+    if hand.kind not in ("handed", "pick") or not hand.cluster:
+        return Decision(session, False, NO_HAND, aid)
+    return Decision(session, True, f"LAUNCH onto {hand.cluster} ({hand.kind})", aid, tree, hand,
+                    detail={"idle_s": since, "night": night})
+
+
+def plan(sessions: Iterable[str], *, now: float, agents: Sequence[Mapping], states: Sequence[Mapping],
+         launches: Sequence[Mapping], pending: Mapping[str, int], trees: Mapping[str, str],
+         hands: Mapping[str, Hand]) -> List[Decision]:
+    return [decide(s, now=now, agents=agents, states=states, launches=launches, pending=int(pending.get(s, 0)),
+                   tree=trees.get(s, ""), hand=hands.get(s, Hand("none"))) for s in sessions]
+
+
+def row_for(d: Decision, *, verb: str, now: float, new_id: str = "", words: str = "") -> dict:
+    return {"at": iso(now), "on": iso(now)[:10], "session": d.session, "verb": verb, "old_id": d.agent_id,
+            "new_id": new_id, "tree": d.tree, "cluster": d.hand.cluster if d.hand else "",
+            "hand": d.hand.kind if d.hand else "", "reason": d.reason, "words": words[-400:],
+            "by": LAUNCHER}
+
+
+def skip_worth_recording(d: Decision, launches: Sequence[Mapping]) -> bool:
+    """A skip of a session past the hour is recorded once per reason, so every hour-long WAITING-CLEAR ends in a
+    launch or a recorded reason without one row per tick."""
+    if d.launch or d.reason in (NOT_WAITING, NOT_IDLE_LONG, EXCLUDED):
+        return False
+    mine = [r for r in launches if r.get("session") == d.session]
+    return not mine or mine[-1].get("reason") != d.reason or mine[-1].get("verb") != SKIPPED
+
+
+def json_agents(text: str) -> List[dict]:
+    got = json.loads(text or "[]")
+    return [a for a in got if isinstance(a, dict)]

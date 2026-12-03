@@ -157,3 +157,35 @@ and that finding goes to Hussain with the build.
 
 RULINGS: none asked by this note. STILL OPEN under R-CL935-1 (not decided here): a launch limit inside the day
 window.
+
+## Built PROVISIONAL (2026-12-03, session A2, worktree wt-A2)
+
+Handed to A2 in batch B-2026-12-03. The claim was taken PROVISIONAL past CL-935 at 861e4949 on
+`research/R-F252-handsoff-launcher-cost.md` (ask_readiness READY: prereg 8cc0ce64, results 59c48aa9), because the
+register cell still LEADS `**YES** —` with the ruling only as a dated note (the Route section's contradiction, which
+`tools/record_ruling.py` from the ledger to the cell would cure; that remains the assistant's act). This note itself
+reads NOT READY (it has no step headings) and was not offered as the provisional basis.
+
+What was built, as the sections above planned it:
+- `adaptive_apex/governance/launcher.py`: the pure planner `decide`/`plan` (LAUNCH or SKIP with a reason) over the
+  live agents, the declared-states record, its own launch record `data/governance/launches.jsonl`, pending notices,
+  the bound tree and the hand; `argv_stop`/`argv_start` assert no `rm` and no `--worktree`; `now` is a parameter.
+- `tools/launcher.py`: the edge. Read-only by default; `--run` hands first when the dispatcher reads the session free
+  with a pick (`dispatcher.dispatch` under `hand_lock`, by `launcher`), then `claude stop <id>`, then
+  `claude --bg -n <name> "/build-method"` in the bound tree; each launch, failed start and new skip reason is a row
+  carrying the old session id. NOT WIRED: no scheduled task runs it.
+- `tests/test_cl935_launcher.py`: P1-P8 and the green twin as written above, plus never-twice-into-one-declaration,
+  a newer non-clear declaration, the night window's edges and the once-per-reason skip record. 15 collected,
+  15 passed; every RED plant fails on HEAD 861e4949 (no module there).
+- Dry run on the live estate, 2026-12-03 ~13:05Z: 15 bound sessions, every one SKIP (11 not declared WAITING-CLEAR,
+  4 under the hour); all live agents are `interactive`, so even past the hour each would read "not a background
+  session" until Hussain's move. The hand reader read A6 `handed` F211-REGIME-STALL-UNGRADED and A2 `none` (its
+  open hand), both as the start hook prints them.
+
+**PROVISIONAL, self-resolved under the standing rule (a ruling never parks a build):** the day-window launch limit
+R-CL935-1 left unanswered is built as NONE (`DAY_CAP = None`, one constant). Basis: the ruled option is (GA), which
+the cost note researched and gated as "the same at all hours" with its bound R per NIGHT only (section 3, results
+59c48aa9), and Hussain asked for the dispatcher "running during the day as well". Break-test: by day his clears come
+at a median 14 minutes (cost note section 3.2), so a day launch at 60 minutes idle is rare and races only an absent
+operator; the failure a day cap would stop, a restart loop, is stopped instead by the HOLD on a failed start and by
+never-twice-into-one-declaration (plants P4 and the twin). If he rules a day cap N, it is `DAY_CAP = N` and a plant.

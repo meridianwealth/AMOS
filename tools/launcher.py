@@ -1,0 +1,136 @@
+r"""The hands-off launcher's edge (F252 / CL-935, R-CL935-1 ruled ee2fc766): read the world, plan, and with --run act.
+
+    py -3.14 tools/launcher.py                 # read-only: every bound session's LAUNCH or SKIP, with its reason
+    py -3.14 tools/launcher.py --run           # act: hand if owed, claude stop <id>, claude --bg -n <name> "/build-method"
+
+The planner is `adaptive_apex/governance/launcher.py`; read its docstring for what launches and why. This edge
+reads the clock ONCE (S8) and the live stores; `--run` writes `data/governance/launches.jsonl` (one row per
+launch, failed start, or new skip reason) and nothing else of its own.
+
+NOT WIRED: no scheduled task runs this. Wiring the tick, and moving the sessions to background sessions, are
+Hussain's typed acts (R-CL935-1). Until the move, every live agent is interactive and nothing is launched.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:                                  # pragma: no cover
+    sys.path.insert(0, str(REPO))
+
+from adaptive_apex.governance import launcher as L             # noqa: E402
+from adaptive_apex.governance import session_state as SS       # noqa: E402
+
+NEXT = "YOUR NEXT CLUSTER: "
+
+
+def _run(argv, cwd=None, timeout=120):
+    p = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       timeout=timeout, shell=False)
+    return p.returncode, (p.stdout or "") + (p.stderr or "")
+
+
+def _trees(live):
+    from adaptive_apex.governance import assignments as AS
+    from adaptive_apex.governance import session_binding as SB
+    out = {}
+    for s, b in SB.bindings(AS._rows(AS.ledger_path()), live).items():
+        if b is not None and b.tree and b.source in ("handed", "bound") and os.path.isdir(b.tree) \
+                and not SB.is_shared_tree(b.tree):
+            out[s] = b.tree
+    return out
+
+
+def _hand(session, live):
+    """The dispatcher's word on `session`: handed (start text), pick (free, with a pick), or none."""
+    from adaptive_apex.governance import assignments as AS
+    from adaptive_apex.governance import close_queue as CQ
+    from adaptive_apex.governance import dispatcher as D
+    jobs = CQ.fold(CQ.read(CQ.record_path(live)))
+    for line in D.start_lines(AS._rows(AS.ledger_path()), session, D.read_rows(D.batch_path(live)), jobs=jobs,
+                              open_rows=D.open_rows_now()):
+        if line.startswith(NEXT):
+            return L.Hand("handed", line[len(NEXT):].split(",", 1)[0].strip(), line)
+    sys.path.insert(0, str(REPO / "tools"))
+    import dispatch as DT                                       # the tool's own readers, one route
+    r = D.read_world(session, live=live, notes=DT._notes(live), provisional=DT._provisional(live),
+                     noted=DT._noted())
+    if r.free and r.batch is not None and r.pick.cluster:
+        return L.Hand("pick", r.pick.cluster, r.pick.why)
+    return L.Hand("none", "", r.free_why if not r.free else r.pick.why)
+
+
+def _dispatch(session, live, on):
+    sys.path.insert(0, str(REPO / "tools"))
+    import dispatch as DT
+    from adaptive_apex.governance import dispatcher as D
+    with D.hand_lock(live):
+        r = D.read_world(session, live=live, notes=DT._notes(live), provisional=DT._provisional(live),
+                         noted=DT._noted())
+        return D.dispatch(session, by=L.LAUNCHER, on=on, main=live, live=live, line=DT._line(live), reading=r)
+
+
+def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio
+    utf8_stdio()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--run", action="store_true", help="act on the plan (default: print it only)")
+    a = ap.parse_args(argv)
+    from adaptive_apex.governance import live_root as LR
+    live = Path(LR.live_root(REPO))
+    now = time.time()                                           # the one clock reading (S8)
+    rc, out = _run(["claude", "agents", "--json"])
+    if rc != 0:
+        print(f"COULD NOT READ the live agents (claude agents --json exit {rc}): {out[-300:]}")
+        return 1
+    agents = L.json_agents(out)
+    trees = _trees(live)
+    states = SS._rows(SS.states_path(live))
+    launches = L.read_launches(live)
+    pending = {s: len(SS.pending(live, s)) for s in trees}
+    probe = {s: L.Hand("handed", "(probe)") for s in trees}    # the hand is read only where all else holds
+    first = L.plan(sorted(trees), now=now, agents=agents, states=states, launches=launches, pending=pending,
+                   trees=trees, hands=probe)
+    acted = 0
+    for d in first:
+        if d.launch:
+            d = L.decide(d.session, now=now, agents=agents, states=states, launches=launches,
+                         pending=pending.get(d.session, 0), tree=trees[d.session], hand=_hand(d.session, live))
+        print(f"{d.session}: {'LAUNCH' if d.launch else 'skip'} - {d.reason}")
+        if not a.run:
+            continue
+        if not d.launch:
+            if L.skip_worth_recording(d, launches):
+                L.record(live, L.row_for(d, verb=L.SKIPPED, now=now))
+            continue
+        on = L.iso(now)[:10]
+        try:
+            if d.hand.kind == "pick":
+                for line in _dispatch(d.session, live, on)["done"]:
+                    print(f"  {line}")
+        except Exception as exc:                                # noqa: BLE001 - a refused hand launches nothing
+            L.record(live, L.row_for(d, verb=L.SKIPPED, now=now, words=f"hand refused: {exc}"))
+            print(f"  hand refused, nothing launched: {exc}")
+            continue
+        rc, words = _run(d.stop_argv())
+        if rc == 0:
+            rc, w2 = _run(d.start_argv(), cwd=d.tree)
+            words += "\n" + w2
+        verb = L.STARTED if rc == 0 else L.FAILED
+        L.record(live, L.row_for(d, verb=verb, now=now, new_id=words.strip().splitlines()[-1] if rc == 0 else "",
+                                 words=words))
+        print(f"  {verb.upper()}: old id {d.agent_id} (claude attach {d.agent_id} resumes it)"
+              + ("" if rc == 0 else f"; HELD for the morning: {words[-200:]}"))
+        acted += 1
+    if not a.run:
+        print("read-only: nothing stopped, started or recorded (--run acts)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
