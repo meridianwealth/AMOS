@@ -118344,6 +118344,8 @@ FILES. `MILESTONE_LEDGER.md` (this addendum). Build 6d660fb0: `adaptive_apex/gov
 RULINGS: R-CL516-1 and O-1 (a) RATIFIED by Hussain in addendum 1542 item 8; this addendum carries out the moves that item named. Nothing new is ruled or resolved on his behalf.
 
 LEFTOVERS:
-- the provisional build's deviation is closed — `FIXED CL-516 accepted-reds move`
+- the provisional build's deviation is closed — ~~FIXED CL-516 accepted-reds move~~ `LIMIT — the move addendum 1519 left to his confirm of R-CL516-1, done at ec66411c`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Build ec66411c: `adaptive_apex/governance/accepted_reds.py`, `tests/test_cl474_accepted_reds.py`, `research/R-F130-f59-gate-registration.md`, `research/cl516/mc_f59_at_49bb0279.txt`, `research/cl516/focused_run.txt`.
+
+*Dated correction, 2026-12-03, same day (session A4): the LEFTOVERS line above was struck in place and re-tagged, because `tools/handoff_check.py F130-F59-GATE-REGISTRATION --no-tests` read it as untagged (check L): a trailing tag is `FIXED CL-n` exactly, and words after the id are not one. It now carries the LIMIT form addendum 1519 used for the same move. Also checked by that run: check A read `research/R-F130-f59-gate-registration.md` NOT READY, because this build's dated note was first appended inside the note's section 13 and named the F59 gate's path there. A heading of its own (section 14, 2329200d) put it back to READY on `tools/ask_readiness.py`, with the note's text unchanged.*
