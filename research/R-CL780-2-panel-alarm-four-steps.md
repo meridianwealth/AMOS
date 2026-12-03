@@ -215,3 +215,12 @@ spacings do not show it at the adopted pass, but the Christmas margin is the pla
 watch.
 
 **Simulation leg:** scripts/mc_cl780_2_panel_alarm.py
+
+### Break test F211-REGIME-STALL-UNGRADED#1
+- attack the check's own claim :: the recorded claim "ALIVE catches a stalled panel" was attacked through its consumer and found false: `research/R-CL780-regime-stall-ungraded.md` section 14.3 (bc671ff3), every HC.store_liveness receipt 2026-11-25..12-03 SHADOW in `data/health/harness_ledger.jsonl` (evidence@ba426deb581f)
+- include files I did not write :: `py -3.14 tools/suite_time.py focused --paths scripts/run_health_checker.py adaptive_apex/health/store_liveness.py adaptive_apex/governance/gate_report.py scripts/daemon_manager.py tools/nightly_phases.py --run`, 80 test files, 1099 collected, 1099 passed (f28b929d message)
+- vary the world size :: `scripts/mc_cl780_2_panel_alarm.py` q4 replays the panel against baselines of 20 to 36 spacings (17 sizes), 0 AMBER (section 5)
+- try the obvious fix and show it is wrong :: the obvious fix, adopting HC.store_liveness (B5), would raise 2 to 18 stores a night as stalled, none of them the panel: section 1.2 of this note, from `data/health/harness_ledger.jsonl`
+- run it where I did not write the tests :: the sealed live lane ran the 8 live-state tests of the focused set read-only on a snapshot of this tree, 8 passed (snapshot 49b5c7bd0a53)
+- reproduce on the unchanged code first :: `py -3.14 scripts/mc_cl780_2_panel_alarm.py --recorded-on 2026-12-03` on HEAD before the build: Q1 and Q3 MISSED, Q2 FAIL (gate 81050ecf, section 5)
+- walk it on the AST, not on a string :: NOT PERFORMED (no string or source matching in this build: the change is a table and a loop)
