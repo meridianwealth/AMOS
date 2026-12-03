@@ -411,3 +411,44 @@ with two measured weaknesses (2 of 25 circular; the quote-to-break reading is un
 exit (a hand-typed flag that nothing raises, while the lens has now read a candidate unseen instance) and
 on its downstream reading (a shadow read as an unmeasured lens). Step 2 researches each break; step 3
 refines.
+
+## Step 2 — R-CL920-1: research at each break, sources quoted from full text (session A15, 2026-12-03)
+
+Every row below was fetched again today by a research leg (none carried over from the table above unread).
+Depth is stated per row. A source not reached in full text is marked NOT USED and nothing leans on it.
+
+| Grade | Source | Depth | Verbatim quote | Bears on |
+|---|---|---|---|---|
+| A | Niedermayr, Juergens & Wagner (2016), "Will my tests tell me if I break this code?", CSED@ICSE, arXiv:1611.07163 (ar5iv HTML) | full text | *"test cases can reveal faults that cause an exception to be thrown, even in pseudo-tested methods"*; *"some methods considered pseudo-tested might actually result in equivalent mutants"* | O1b, O4: an exception kill is real detection of SOMETHING, so CRASHED is kept as a state, not discarded; it argues partly the other way on reading CRASHED as weak |
+| A | Vera-Pérez, Danglot, Monperrus & Baudry (2019), "A comprehensive study of pseudo-tested methods", EMSE, arXiv:1807.05030 (replicates the row above) | full text (~97%) | *"It means that those mutants are trivially detected with an exception, not by an assertion."*; *"In a sample of 101 pseudo-tested methods, systematically analyzed by the lead developers of 3 mature projects, 30 methods (30%) were considered worth of additional testing actions."* | O1b, O4: exception-only kills are trivial detection, so ASSERTED and CRASHED must stay apart; O3, O5: 70% of survivors were not worth acting on, so a survivor is a candidate for a reader, never an alarm |
+| B | Petrović, Ivanković, Fraser & Just (2021), "Does mutation testing improve testing practices?", ICSE, arXiv:2103.07189 (two authors are Google staff evaluating a system they built and run; nothing sold) | full text | *"tests added by developers in response to mutants indeed succeed at killing these mutants"*; *"We found that for 1043 (70%) of the bugs, mutation testing would have reported a fault-coupled mutant in the bug-introducing change."* | O1a(i): tests written to a known mutant also raised detection beyond it, which argues the other way on self-grading being worthless; it does not test author independence |
+| B | Petrović et al. (2021), "Practical Mutation Testing at Scale: A view from Google", arXiv:2102.11378 (same interest) | partial (~76%) | the fetched fragments are under twelve words; support only, no line leans on it | O3, O5: unfiltered survivors are mostly noise to their readers |
+| A for the undecidability statement only | Tian et al. (2024), "Large Language Models for Equivalent Mutant Detection: How Far Are We?", ISSTA, arXiv:2408.01760 | full text (~96%) | *"Detecting equivalent mutants in practice is challenging since in code mutation, program equivalence is undecidable"* | O3, O5: no automatic exit from the reader; its 4% to 39% equivalent-rate figure is second-hand (Madeyski 2013, not fetched) and NOT USED |
+| C | Beyer et al. (2016), Google SRE Book, "Monitoring Distributed Systems" (practitioner text, no measurement) | full chapter | *"I can only react with a sense of urgency a few times a day before I become fatigued."*; *"Pages should be about a novel problem or an event that hasn't been seen before."* | O5: why 4 would-be alarms in 12 nights is a cost; shapes only |
+| C | Google SRE Workbook, "Canarying Releases" (practitioner text) | full chapter | *"We define canarying as a partial and time-limited deployment of a change in a service and its evaluation."* | O1c: the nearest primary text on a staged rollout makes it time-limited and passed on stated metrics; shapes only |
+| C | Shankar, Garcia, Hellerstein & Parameswaran (2022), "Operationalizing Machine Learning: An Interview Study", arXiv:2209.09125 (about 18 interviews) | partial (~80%) | *"some of these alerts have been rather noisy and not necessarily reflective of events that we care about triaging and fixing"* | O1c, O5: shadow is used as a validation stage with no exit rule given; never leaned on |
+| E | Bonafide et al. (2015), "Association between exposure to nonactionable physiologic monitor alarms and response time in a children's hospital", J Hosp Med 10(6):345-351 (single site, not replicated) | full text | *"significant incremental increases in the modeled response time as the number of preceding nonactionable alarms increased."* | O5: response slowed with prior non-actionable alarms (36 nurses, 5,070 alarms); an analogy, worth no more than E |
+| C | Antoniol, Cleland-Huang, Hayes & Vierhauser (eds.) (2017), "Grand Challenges of Traceability", arXiv:1710.03129 (position papers) | partial (~65%) | *"quality of existing trace links in a software-intensive system can dramatically degrade over time as the system evolves."* | O1b(ii), O1c: a ruled test rewrite moving the enforcement point is link decay, a named problem with no rate here |
+| C | NASA SWEHB SWE-141, "Software Independent Verification and Validation" (agency handbook, normative) | full page | *"The key parameters for independence are:  technical independence, managerial independence and financial independence."* | O1a(i), O2: names independence axes; gives no evidence that self-verification fails |
+| NOT USED | Papadakis, Shin, Yoo & Bae (2018), ICSE (argues the other way: mutation score weakly correlated with real faults once suite size is controlled) | not reached (403, empty) | none | not leaned on |
+| NOT USED | Bonafide et al. (2017), JAMA Pediatrics (reported as NOT finding the 2015 link; would argue the other way on O5) | not reached (captcha) | none | not leaned on |
+| NOT USED | Schuler & Zeller (2013), STVR (the 45% equivalent figure in the table above) | not reached; the earlier row was at abstract depth | none | not leaned on |
+
+**What the sources say at each break.**
+- *O1b, O4 (grading):* the two A rows decide it. An exception kill is real but trivial detection; ASSERTED
+  and CRASHED must be kept apart, and neither is "enforced". O4 is refuted; O1b is confirmed.
+- *O3, O5 (survivors and alarms):* the A row's 70% and the undecidability statement say a survivor needs a
+  reader and cannot be an automatic alarm. The SRE text (C) and Bonafide (E) shape the cost of alarming on
+  every night's state; the other-way 2017 result was not reached, so the fatigue reading stays E.
+- *O1a (self-declared plants):* no full-text source on oracle independence was reached (Salman, Turhan &
+  Vegas 2019 and Enoiu et al. not readable). Petrović (B) argues the other way: a test written to a mutant
+  still widens detection. So the 2 of 25 same-day cases are not a defect of the clause; what is missing is a
+  RECORD of who declared a plant and whether its killing test predates it, which our own measurement shows
+  is cheap to read from git.
+- *O1c (shadow exit):* no source found sets exit criteria for a shadow stage or names a shadow with no
+  exit as a known failure; the nearest primary text (the canary chapter, C) makes a staged rollout
+  time-limited by definition. The decisive evidence is our own: CL-989's measured lapse and step 1's hand-typed
+  flag. Grade E: the exit mechanism is our own experiment, to be pre-registered.
+- *O1b(ii) (a ruled rewrite reads REGRESSED):* trace-link decay is named (C, no rate); the lens cannot
+  separate a moved enforcement point from a lost one without a reader, which agrees with the A rows.
+- *O2 (Hussain signs plants):* no source bears; the break was authority and load, measured in step 1.
