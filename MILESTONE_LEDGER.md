@@ -118767,3 +118767,17 @@ RULINGS: CL-768 RULED by Hussain, *"recommendation taken for 768-1"* (R-CL768-1:
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1594 — R-CL768-1's v2 gate-world repair RULED by Hussain, "yes": the one mislabelled draw (`timeout 60 --` runs a program named `--`, not git) corrected under section 46.3, PROVISIONAL no longer; and one citation in addendum 1593 corrected (session amos-assistant; 2026-12-03)
+
+**What was presented.** Asked on its own after addendum 1593, because his "recommendation taken for 768-1" named A' only. In `research/R-CL768-1-wrapped-form-four-steps.md` sections 5-8: the registered gate `scripts/mc_rcl768_1_wrapped_enforce.py` (v1, gate 487db693, registered at 95a09270) read RED with 110 misses, every one a `timeout 60 --` draw that runs a program named `--`, so the world labelled it a git form when it is not one. Pre-registration v2 (1ee8fd73, section 7) repairs that one label under section 46.3's route; gate 13a39da9 reads GREEN on it: 0 false refusals and 0 misses over every wrapper, 3 seeds. Asked as: "Do you accept A5's corrected test?"
+
+**What is ruled.** Hussain, verbatim: *"yes"*. The v2 world repair is confirmed, PROVISIONAL no longer. Together with addendum 1593, R-CL768-1 has nothing left open.
+
+**A citation corrected in addendum 1593 (S6, append, not struck in place).** 1593's "What was presented" reads *"dated note under addendum 1327's neighbour P1 line 107061"*. That is imprecise: P1 (R-CL768-1) and A5's dated note of 2026-12-03 both sit under **addendum 1328**, read by finding the addendum heading above the P1 line. Nothing else in 1593 changes.
+
+RULINGS: CL-768 RULED by Hussain, *"yes"* (R-CL768-1's v2 gate-world repair under section 46.3).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
