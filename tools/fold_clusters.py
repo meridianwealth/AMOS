@@ -2658,6 +2658,15 @@ CLUSTERS = (
         tier=3,
         note="logged by A4 on 2026-12-02 from A15's 2026-11-29 draft (F244 / CL-915); held at the door by OWNER_BUSY until now",
     ),
+    Cluster(
+        key="F272-FOUR-STEP-ENFORCEMENT-GAP",
+        mechanism="a build resting on a self-resolved ruling reading is admitted without a READY four-step note (NOT_OWED rows) or keeps no check after the claim",
+        rows=("1043",),
+        founded_on=("1043",),
+        files=("adaptive_apex/governance/provisional_build.py", "tools/fold_claim.py", "tools/handoff_check.py"),
+        tier=1,
+        note="logged 2026-12-03 by amos-assistant on Hussain's 'yes do it now' DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: F118 is gate budgets and clearing; this is ruling readiness at claim and close; F119-S28-RELEASE-FLOW: F119 is release flow and session binding; this is provisional-build admission; F91-SESSION-ACCOUNTABILITY: F91 is session identity and accountability; this is the four-step admission gate's scope.",
+    ),
 )
 
 
