@@ -1436,7 +1436,9 @@ def provisional_readiness(block: Optional[Tuple[int, str, str]], records: Iterab
             and str(r.get("on", "")) >= since]
     secs = [(r.get("sections") or {}) for r in mine]
     prov = " ".join(str(s.get("provisionals") or "") for s in secs)
-    ids = PB.self_resolved_ids(text, prov)
+    # F272 / CL-1051: an id the ledger at HEAD records as HIS ruling (ratified later) is not self-resolved;
+    # an unreadable ledger gives no ids, so every declared id is still owed its note (fails closed)
+    ids = PB.self_resolved_ids(text, prov, his=PB.his_ruled_ids(ledger_at_head(repo)))
     notes = AR.cited_notes(text, *[" ".join(str(v) for v in s.values()) for s in secs])
     try:
         claimed = _claim_provisional_notes(cluster, session, since, repo)
