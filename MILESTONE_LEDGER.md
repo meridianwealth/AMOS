@@ -117683,3 +117683,42 @@ LEFTOVERS:
 - `LIMIT — the nightly-window scratch leak is drafted for the door as F274 and logged once this close frees the hand`
 - `LIMIT — which token the S4U nightly owns its folders as is unmeasured (E), and an S4U probe task is the operator's act`
 - `LIMIT — no health component reads foreign_entries yet, and the health files are not in this claim`
+
+## Addendum 1561 — F160 / CL-1046 BUILT at 3946cd1f: the one-hand reading reads a held close's rows open NOW, not the runner's stale snapshot; two pins CL-1025 left red are corrected (session A5, worktree wt-A5, 2026-12-03)
+
+Session A5, worktree wt-A5. Cluster F160-LIVE-DISPATCHER, row CL-1046 (eng, needs_ruling no; vault 3c874edf, door 78c2374d, logged and handed by amos-assistant). Build 3946cd1f. Note `research/R-CL1046-stale-snapshot-busy.md`.
+
+**The row (R4, file and quote).**
+- `adaptive_apex/governance/dispatcher.py` `hand_busy` at 78c2374d: *"stale = sorted((j for j in mine if j.state in CQ.ACTIVE and j.stale), ...)"*. It returned REOPENED from `close_queue.Job.stale`, which is the runner's snapshot from the close's last turn and is cleared only at its next turn.
+- On 2026-12-03 A5 (F160, close -269, `staled` rows 1025 and 1035, both folded) and A3 (F142, close -274, `staled` 996, folded) read busy. `assignments.py hand` refused both, while `close_queue.cancel_refusal` read the same closes as *"its rows are folded now, so it is no longer stale"*.
+- Answered at R4 step 5, clause (a): two owners of one fact contradict each other, and the register read now is the owner the CL-1001 R1 ruling speaks of (busy while the rows are open).
+
+**The gap (R3).** The one-hand reading could not see which of a hand's rows are open now. Without that, a free owner was refused every hand until its close's turn came, and batch B-2026-12-03's 11 clusters waited. In the other direction, a row joined after the snapshot read free.
+
+**Built (3946cd1f).**
+- `hand_busy(a, hist, jobs, open_of=None)`. With rows read, the hand is busy while a close of its own is active and a row is open now. The rows named are the ones open now, a row joined after the snapshot included (`held_reading`'s REOPENED). It is free once they fold. Unread, or no reader: the snapshot, fail-closed, as before.
+- `busy_hands`, `freedom`, `building` and `extra_hands` thread `open_of`.
+- `read_world` passes its `open_rows_reader` (both register copies, less the fold-noted, CL-1019) to `freedom` and `building`, and keeps it on `Reading.open_of`. `dispatch`'s one-hand re-check and `assignments.hand` read the same rows.
+- New `dispatcher.live_open_of(read, noted)` and `_register_by_cluster`: the register is read once, lazily, and only when a hand has an active close. `tools/assignments.py hand` passes `live_open_of(noted=handoff_check.noted_reader())`. `assignments.hand` and `busy_hands` take `open_of`.
+
+**What it does that the check does not require:**
+- a row joined AFTER the snapshot reads busy and is named;
+- the dispatcher holds one definition of REOPENED for the free reading, the ALONE hold and the batch proposal;
+- an unread register or fold note never frees a hand.
+
+**Measured on this tree** (read-only, the live board and queue): with the snapshot, A5 read busy on CL-1025 and CL-1035 (folded) and A3 on CL-996 (folded). With rows now, A3's F142 reads free. A5 reads busy on CL-1046 (this row) and on F22#9 with CL-1040 OPEN behind close -420, which the runner never staled. CL-1040 is A5's next build, on amos-assistant's word.
+
+**CL-1025's two pins, corrected here (S1).** 4f07718c reworded the ruling hold in `tools/fold_clusters.py` (RULING-HELD, "ruling-held by"), and two tests still pinned the old words. Both went red at 4f07718c: `tests/test_f27_door_and_views.py::test_plant_status_packs_no_ruling_blocked_cluster` (found in this build's focused set) and `tests/test_wave_claims.py::test_the_waves_view_prints_both_layers_and_the_legacy_view_survives` (found by A10, relayed by amos-assistant). Each is updated by function identity, with a dated note citing CL-1025 and ledger 0766b79b; no other assertion changed. The other "ruling-blocked by" pins (cl639, cl942, f247) read `fold_claim`'s refusal, which is unchanged. LEARN (drill step 18): CL-1025's focused set was chosen by hand and left out the tests that print `fold_clusters` output. `suite_time.py focused --paths` with the changed paths would have selected them.
+
+**Proof.**
+- `tests/test_cl1046_stale_snapshot_busy.py`: 9 collected, 9 passed. 5 plants RED on 78c2374d (the -269 case, a row joined after the snapshot, the hand writer, the reading's wiring, the live reader). 3 twins RED there only by signature (reopened still busy, unread keeps the snapshot, no active close untouched). 1 twin GREEN on both.
+- cl667 + f27 + cl1046: 111 collected before the pin edits (cl667 + f27), 120 collected and 120 passed after (the 9 new). `test_wave_claims`: 28 collected before and after, 28 passed.
+- Focused (`tools/suite_time.py focused --paths` the four changed paths): 1109 collected, 1106 passed, 3 failed before the pin fixes. 2 were the CL-1025 pins above, now passing. 1 is a PEER red on live state: `tests/test_cl832_gate_seams.py::test_cl509_register_row_shape_run_bare_as_the_close_runs_it_runs_every_plant` reads vault row CL-1042 as misshaped (I5, *"present but not excused: ['CL-1042']"*). It fails alone too, and was routed to amos-assistant.
+
+RULINGS: none. CL-1046 is needs_ruling no. CL-1001's R1 (R-CL1001-1 option A) is applied as ruled, and its PROVISIONAL status is untouched.
+
+FILES. `adaptive_apex/governance/dispatcher.py`, `adaptive_apex/governance/assignments.py`, `tools/assignments.py` (main), `tests/test_cl1046_stale_snapshot_busy.py`, `tests/test_cl667_dispatch_on_submit.py`, `tests/test_f27_door_and_views.py`, `tests/test_wave_claims.py`, `research/R-CL1046-stale-snapshot-busy.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- the nightly EXTRA_HANDS (`assignment_health.extra_hands_findings`) still calls `extra_hands` without a reader, so it reads the snapshot
+- `close_queue status`'s held_stale count reads the snapshot, and the runner writes unstaled only at a close's turn (G2 in the note)
