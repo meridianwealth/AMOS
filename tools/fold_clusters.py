@@ -395,7 +395,7 @@ CLUSTERS = (
                   "~47x-oversampled series, and forward evidence cannot tell "
                   "a QUIET strategy from a STUCK engine because the same \"no "
                   "trades\" reaches both",
-        rows=("08", "63", "480", "490", "501", "523", "525", "545", "808"),
+        rows=("08", "63", "480", "490", "501", "523", "525", "545", "808", "1058"),
         founded_on=("08", "63"),
         files=("scripts/t1_paper_run.py",
                "adaptive_apex/runtime/live_lifecycle.py",

@@ -2846,6 +2846,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a route never studied at sub-day bars: a design gap, not a fault a
     # planter class names
     "CL-1057": "K00:design",
+    # a multi-leg leg key `sid::inst` that the T1 path reader's `_belongs`
+    # (`sid|`) never matches
+    "CL-1058": "K14",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
