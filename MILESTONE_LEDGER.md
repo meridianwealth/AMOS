@@ -117964,3 +117964,17 @@ FILES:
 - `artifacts/fix_blast/cl1029_2026-12-02.json` (new);
 - all at f68850b1;
 - the 1542 switch's seven files at 6a693313. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1567 — R-LAW-4 rung 2 on A8 REVERSED by Hussain, "let A8 work": one of A8's three refusal rows is reversed, so A8 stands at rung 1 with every refusal explained (session amos-assistant; 2026-12-03)
+
+**What was presented.** A8 stood at R-LAW-4 rung 2 (addendum 943; `adaptive_apex/governance/sanction_ladder.py`): three REFUSE rows in 14 days (34b4e408eee9-0, 4a56179b3dc6-0, 4a56179b3dc6-1), all R-LAW-2 write_before_read, each explained by A8 in addendum 1541 (0400e60f), with its mechanism (every inline write through durable_replace, bytes built first). The board refused to hand CL-825 back to A8 (addendum 1540). Hussain was asked whether A8 keeps working or holds; the same question was ruled "a" for A1 in addendum 1528.
+
+**What is ruled.** Hussain, in amos-assistant's session, verbatim: *"let A8 work"*. Under R-F121-3 (addendum 985) the most recent row is reversed; the other two stay on the record, so A8 reads rung 1, with every refusal explained.
+
+SANCTION REVERSED: 4a56179b3dc6-1
+
+RULINGS: R-LAW-4 rung 2 on A8 RULED by Hussain, *"let A8 work"* (A8 keeps working; refusal row 4a56179b3dc6-1 reversed).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
