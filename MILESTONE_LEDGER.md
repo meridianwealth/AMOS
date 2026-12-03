@@ -117895,3 +117895,72 @@ LEFTOVERS:
 - six queued closes may come back RED by design, F246 mine among them — `LIMIT — queued closes judged now`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Build 175e710a: `adaptive_apex/governance/provisional_build.py`, `adaptive_apex/governance/handoff_check.py`, `tools/fold_claim.py`, `tests/test_cl1043_four_step_enforcement.py`, `scripts/mc_cl1043_four_step_enforcement.py`, `research/R-CL1043-four-step-enforcement.md`, `research/cl1043/measure.py`, `research/cl1043/measure.txt`.
+
+## Addendum 1566 — F120 / CL-1029 BUILT: the health nightly stamps every step's start and finish into runner.log, a night cut at its limit names the step it was in, and the next night's receipt says where the hours went; the per-step budget is parked as PROVISIONAL R-CL1029-1 (session A6, worktree wt-A6, 2026-12-03); and R-CL958-1 / R-CL958-2 put IN FORCE at 6a693313 under F120
+
+Session A6, worktree wt-A6, 2026-12-02. CL-1029 joined F120-NIGHTLY-OVER-ITS-LIMIT (held by A6), and amos-assistant assigned it on 2026-12-02. The note is `research/R-CL1029-nightly-step-times.md`. The row came from the register, not the checker, so `scripts/fix_loop.py take CL-1029` refuses it ("not a live row in the queue"), and the drill's sections are kept in the note.
+
+**The gap (R3).**
+- **Missing:** a record of each nightly step's time, and a cut that names the step it fell in.
+- **What the system does today in its absence:** the nightly is one block of up to three hours. CL-726's bound ends it at PT3H and names only the last receipt appended. On 2026-12-01 that was *"after receipt HC.cost.fixed_fee_parity (280 so far)"* (`data/health/runner.log` line 360), and which step had grown could not be read from any store.
+
+**What was built (f68850b1).**
+- **`adaptive_apex/health/nightly_phases.py`** (new):
+  - `Steps` is the nightly's step stopwatch. It prints a start and a finish stamp per step in the close's own format, so `close_phases.stamp_line` and `split` (F237 / CL-891) are reused, not copied.
+  - `at_cut` prints a `NIGHTLY CUT AT` line and returns the bound's words: the open step and how long it had run, the receipts so far, and the longest finished steps.
+  - `unmarked_steps` names any numbered step in main without its mark.
+  - `nights` and `report_line` read runner.log back. Finished steps have seconds and a step open at a cut has a FLOOR. A night with no stamp reads UNMEASURED, never 0.
+- **`scripts/run_health_checker.py`:**
+  - 53 `_steps.mark("<label>")` lines, one before each numbered step comment, plus `9-page`.
+  - `_steps.begin()` before the bound, and `_steps.end()` before `return 0`.
+  - The bound now reads `_steps.at_cut(receipts)`. It is still armed before the self-test (CL-726's test), and its exit and tree-kill are unchanged.
+- **`adaptive_apex/health/nightly_task.py`:** `HC.nightly.task_result` appends `report_line` over runner.log to its line. These are words only: the outcome, the SHADOW cap and the colour are unchanged.
+- **`tools/nightly_phases.py`** (new): read-only, it prints each stamped night's steps.
+
+**What it does that the check does not require:**
+- a step added later is stamped, or the source test fails;
+- a cut night names its own grower at the moment it is cut;
+- each following night's receipt names the step that grew most against the previous stamped night.
+
+**Measured (derived from data, the live tree's nightly-task results store, its exact path in the research note section "Measured on this tree").** The watcher's observed_at minus last_run is an upper bound on night length, within 5 min.
+- 11-20 to 11-30 rose 56 -> 76 -> 86 -> 91 -> 96 -> 101 -> 136 -> 116 -> 106 -> 126 -> 146 min.
+- 12-01 was cut at 181 min, and 12-02 took 121 min.
+- On 12-02, store mtimes show no write from 02:44:15 (`ruled_behaviour/rerun.log`, step 6t-c) to 04:23:42 (`assignments_health.json`, step 6za). That is 1 h 39 min across about twelve steps.
+- 6za re-verifies 213 handed clusters with a pytest run each.
+- Which step grew on 12-01 is NOT recovered: that night's mtimes were overwritten.
+
+**Research (graded, note section "Research").** B: AWS Builders' Library (Brooker 2019; AWS sells cloud) and Google SRE Book (Google sells cloud). AGAINST: Pei et al. 2023, arXiv 2305.08592, a preprint graded C pending. All three say budgets come from measured history, and timeouts set without data fail healthy work. No A-grade source covers a sequential batch.
+
+**Tests:**
+- `tests/test_cl1029_nightly_phases.py` (new): 11 collected.
+  - On HEAD 0400e60f with the module present, 2 failed (the source has no marks; the receipt has no step words) and 8 passed (`C:/t/a6n/plants_before.txt`).
+  - After the build, 11 passed.
+- With `tests/test_cl726_nightly_bound_and_page.py`, `test_cl990_gate_budgets.py` and `test_cl910_registration_exercise.py`: 84 collected, 84 passed.
+- Focused (`tools/suite_time.py focused`, 44 test files for the 5 changed paths): 510 passed, none failed, in 18 min 56 s; pytest printed no collected figure, and 4 live-state tests went to the live lane. Live lane: 4 collected, 4 passed (sealed, snapshot 8a9df461e6ef).
+- fix_blast 0400e60f -> working tree (`artifacts/fix_blast/cl1029_2026-12-02.json`, committed at f68850b1): 111 moved, 1 appeared, 0 vanished, 0 set aside. Each is accounted for, and none is the change. 110 are `ARCH.append_only.*` SKIPPED -> GREEN: the before run met each store for the first time on its fresh estate copy ("first sight - snapshot taken") and the after run read "append-only holds"; that is run order, not code. `WATCH.heartbeat` GREEN -> RED is the estate copy's static `watcher_heartbeat.json` aging past its 15-minute bar across a 95-minute run (wall clock). The appeared `HC.governance.assignments.REOPENED.F167-RESEARCH-CARRY` is board state. The diff of `scripts/run_health_checker.py` against 0400e60f adds stamps and the bound's words only.
+
+**The 1542 switch, landed under F120 at 6a693313 (routed there by amos-assistant so F74's queued close -425 needs no re-run).** R-CL958-1 and R-CL958-2 were RATIFIED by Hussain in addendum 1542 (items 16 and 17; the ids resolve through amos-assistant's dated note b4f68386).
+- `adaptive_apex/governance/accepted_reds.py`: `CLASS_RULING_ADDENDUM = 1542`, so the seven step-4 result gates (cl742, cl762, cl767, cl743, cl917 x2, cl697) are accepted under R-CL958-1, each on exactly its recorded run's RED clauses. `class_entries()` now filters on `_HAND`, not on `ACCEPTED` itself: with the literal set, the old filter returned {} after import.
+- `adaptive_apex/governance/release_gates.py`: `R_CL958_2_ADDENDUM = 1542`; `mc_cl616_robust_szz` (20912 s) and `mc_cl894_world_inputs` (18436 s) join `GATE_BUDGETS_S` in addendum 984's dated "measured ... recorded" form.
+- Tests (edited by function identity): `tests/test_cl958_ratified_in_force.py` (new), `tests/test_cl474_accepted_reds.py`, `tests/test_cl958_2_provisional_budgets.py`, `tests/test_cl958_class_accepted_reds.py`, `tests/test_release_gate_budgets.py`: 104 collected, 104 passed (100 before). Focused set for the two files: 455 passed.
+
+**CL-1048, an episode with no residue.** I logged CL-1048 (a "Not ruled here: R-..." sentence read as a ruling) through the door; it was the same defect as A2's CL-1047 in F203. A2 withdraws it, my door lines were dropped (the files equal HEAD), and the vault working-copy row was removed at A2's request because it redded `test_fault_intake` and `test_one_register` for every session. Nothing of it is committed.
+
+RULINGS: R-CL958-1 and R-CL958-2 RULED in addendum 1542 (items 16, 17), now in force at 6a693313. For CL-1029: none yet. PROVISIONAL R-CL1029-1, self-resolved under Hussain's standing rule of 2026-12-01 (ledger 0766b79b): **no per-step budget until at least 7 stamped nights exist, then a budget derived from each step's measured spread, under its own four steps.** The 7 was chosen a priori: one week, so each weekday's load and the Sunday weekly-heavy tier each appear at least once. The break-test is the note's research (#1, #2, #8). Nothing is built for it.
+
+LEFTOVERS:
+- the stamps reach the nightly only when a release carrying f68850b1 is adopted (CL-244), so until then the receipt reads steps UNMEASURED — `LIMIT — the release route, adopt is Hussain's`
+- a per-step budget for the nightly — `RULING CL-1029`
+- which step grew on 2026-12-01 — `LIMIT — not recoverable, that night's store mtimes were overwritten, the stamps answer it from the first stamped night`
+- stamps measure elapsed time, contention included — `LIMIT — stated in nightly_phases' docstring, several nights read together separate a grown step from a slow night`
+
+FILES:
+- `adaptive_apex/health/nightly_phases.py` (new);
+- `scripts/run_health_checker.py`;
+- `adaptive_apex/health/nightly_task.py`;
+- `tools/nightly_phases.py` (new);
+- `tests/test_cl1029_nightly_phases.py` (new);
+- `research/R-CL1029-nightly-step-times.md` (new);
+- `artifacts/fix_blast/cl1029_2026-12-02.json` (new);
+- all at f68850b1;
+- the 1542 switch's seven files at 6a693313. `MILESTONE_LEDGER.md` (this addendum).
