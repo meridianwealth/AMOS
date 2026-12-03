@@ -1554,8 +1554,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "baf09801a604f1876ce19838826c3e333c0b6b2a"~~   # its pin, struck 2026-12-03 by the F249 / CL-1042 fold below
 #: ~~UNFOLDED_CL_BASELINE = 121~~   # struck 2026-12-03 by the F252 / CL-935 fold below; was: 2026-12-03 by the F249 / CL-1042 fold (A6, ledger addendum 1579; left since the pin baf0980: CL-1042; arrived: none) MEASURED with tools/ratchet_pin.py at vault 372a263
 #: ~~UNFOLDED_CL_VAULT = "372a26302ee494849acf4f9a2f8ac789b008fe63"~~   # its pin, struck 2026-12-03 by the F252 / CL-935 fold below
-UNFOLDED_CL_BASELINE = 123   # 2026-12-03 by the F252 / CL-935 fold (A2, ledger addendum 1582; left since the pin 372a263: CL-935; arrived: CL-1054, CL-1055, CL-1056) MEASURED with tools/ratchet_pin.py at vault c0a6a24
-UNFOLDED_CL_VAULT = "c0a6a2463e48fa72c643af7e1cb7a73174c8f396"
+#: ~~UNFOLDED_CL_BASELINE = 123~~   # struck 2026-12-03 by the F211 / CL-780 fold below; was: 2026-12-03 by the F252 / CL-935 fold (A2, ledger addendum 1582; left since the pin 372a263: CL-935; arrived: CL-1054, CL-1055, CL-1056) MEASURED with tools/ratchet_pin.py at vault c0a6a24
+#: ~~UNFOLDED_CL_VAULT = "c0a6a2463e48fa72c643af7e1cb7a73174c8f396"~~   # its pin, struck 2026-12-03 by the F211 / CL-780 fold below
+UNFOLDED_CL_BASELINE = 122   # 2026-12-03 by the F211 / CL-780 fold (A6, ledger addendum 1584; left since the pin c0a6a24: CL-780; arrived: none) MEASURED with tools/ratchet_pin.py at vault 4b569ca
+UNFOLDED_CL_VAULT = "4b569cad124c3189a5e245269866d39fecc61ed1"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -3000,6 +3002,7 @@ FOLDED_CL_IDS = frozenset({
     "1050",  # FOLDED_DONE - BUILT_DATE reads one status word before the date (F22, f793e504, addendum 1574)
     "1053",  # FOLDED_DONE - the citation gate reads a deleted file as RETIRED, carried in history (F38, 7e6f0282, addendum 1575)
     "1042",  # FOLDED_DONE - ask_readiness G1 reads the pre-registration with its heading (F249, faaade2e, addendum 1579)
+    "780",  # FOLDED_DONE - the stalled cross-asset panel judged by the adopted ALIVE pass, the seed gap proven graded (F211, f28b929d, addendum 1584)
     "935",  # FOLDED_DONE - the hands-off launcher of R-CL935-1, NOT WIRED, PROVISIONAL under 0766b79b (F252, a509fbc4, addendum 1582)
 })
 

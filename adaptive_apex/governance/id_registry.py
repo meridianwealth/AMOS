@@ -3442,6 +3442,9 @@ CL_DISPOSITION: dict = {
     # F252 (session A2, 2026-12-03, ledger addendum 1582; vault f3846bab, c0a6a246): CL-935 the hands-off launcher of
     # R-CL935-1 (ruled ee2fc766), NOT WIRED; its day-window limit built as none. BUILT PROVISIONAL under ledger 0766b79b. Build a509fbc4
     "935": FOLDED_DONE,
+    # F211 (session A6, 2026-12-03, ledger addendum 1584; vault 4b569cad): CL-780 (c) the seed gap proven graded;
+    # (b) the stalled cross-asset panel judged by the adopted ALIVE pass; (d) D1 BUILT PROVISIONAL under ledger 0766b79b. Build f28b929d
+    "780": FOLDED_DONE,
 }
 
 

@@ -118577,3 +118577,5 @@ FILES:
 - `research/R-CL780-regime-stall-ungraded.md` (section 14);
 - `research/R-CL780-2-panel-alarm-four-steps.md` (new);
 - `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-03 (session A6, F211 / CL-780 fold):* `adaptive_apex/governance/id_registry.py` CL_DISPOSITION "780": FOLDED_DONE; `tests/test_one_register.py` FOLDED_CL_IDS += "780"; UNFOLDED_CL_BASELINE 123 -> 122 MEASURED with `tools/ratchet_pin.py` at vault 4b569cad (left CL-780; arrived none), old literal and pin struck. Vault cells 4b569cad (CL-780 Status BUILT PROVISIONAL, L24 dated note). Tests: `tests/test_one_register.py` + `tests/test_id_registry.py` 37 collected, 37 passed.
