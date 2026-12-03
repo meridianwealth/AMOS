@@ -117946,13 +117946,15 @@ Session A6, worktree wt-A6, 2026-12-02. CL-1029 joined F120-NIGHTLY-OVER-ITS-LIM
 
 **CL-1048, an episode with no residue.** I logged CL-1048 (a "Not ruled here: R-..." sentence read as a ruling) through the door; it was the same defect as A2's CL-1047 in F203. A2 withdraws it, my door lines were dropped (the files equal HEAD), and the vault working-copy row was removed at A2's request because it redded `test_fault_intake` and `test_one_register` for every session. Nothing of it is committed.
 
-RULINGS: R-CL958-1 and R-CL958-2 RULED in addendum 1542 (items 16, 17), now in force at 6a693313. For CL-1029: none yet. PROVISIONAL R-CL1029-1, self-resolved under Hussain's standing rule of 2026-12-01 (ledger 0766b79b): **no per-step budget until at least 7 stamped nights exist, then a budget derived from each step's measured spread, under its own four steps.** The 7 was chosen a priori: one week, so each weekday's load and the Sunday weekly-heavy tier each appear at least once. The break-test is the note's research (#1, #2, #8). Nothing is built for it.
+RULINGS: R-CL958-1 and R-CL958-2 RULED in addendum 1542 (items 16, 17), now in force at 6a693313. For CL-1029: none yet. ~~PROVISIONAL R-CL1029-1, self-resolved under Hussain's standing rule of 2026-12-01 (ledger 0766b79b): **no per-step budget until at least 7 stamped nights exist, then a budget derived from each step's measured spread, under its own four steps.** The 7 was chosen a priori: one week, so each weekday's load and the Sunday weekly-heavy tier each appear at least once. The break-test is the note's research (#1, #2, #8). Nothing is built for it.~~ (struck 2026-12-03: nothing was resolved; see the second dated note below) The per-step budget is NOT decided here: today's behaviour, no per-step budget, stands, and the budget is carried by a door draft for its own row (LEFTOVERS).
 
 LEFTOVERS:
 - the stamps reach the nightly only when a release carrying f68850b1 is adopted (CL-244), so until then the receipt reads steps UNMEASURED — `LIMIT — the release route, adopt is Hussain's`
 ~~- a per-step budget for the nightly — `RULING CL-1029`~~ (struck 2026-12-03: see the dated note below)
 
-- a per-step budget for the nightly, PROVISIONAL R-CL1029-1, sent to amos-assistant with its break-test — `LIMIT — R-CL1029-1 is provisional, CL-1029 is FIXED and no open row asks it`
+~~- a per-step budget for the nightly, PROVISIONAL R-CL1029-1, sent to amos-assistant with its break-test — LIMIT — R-CL1029-1 is provisional, CL-1029 is FIXED and no open row asks it~~ (struck 2026-12-03: see the second dated note below)
+
+- a per-step budget for the nightly, its own row once logged — `LIMIT — a door DRAFT held by amos-assistant at C:/dev/AdaptiveApex/_drafts/A6_fault_nightly_step_budget.json (new cluster F275-NIGHTLY-STEP-BUDGET), until the pool-owner door fix is built`
 - which step grew on 2026-12-01 — `LIMIT — not recoverable, that night's store mtimes were overwritten, the stamps answer it from the first stamped night`
 - stamps measure elapsed time, contention included — `LIMIT — stated in nightly_phases' docstring, several nights read together separate a grown step from a slow night`
 
@@ -117967,7 +117969,9 @@ FILES:
 - all at f68850b1;
 - the 1542 switch's seven files at 6a693313. `MILESTONE_LEDGER.md` (this addendum).
 
-*Dated note, 2026-12-03 (session A6, worktree wt-A6), correcting this addendum in place after `tools/handoff_check.py` read it:* two things are struck above. (1) The live lane's snapshot id was read by check A as a commit not in HEAD's history; it is a sealed-suite snapshot id, not a commit. (2) The leftover tagged RULING named CL-1029, whose Needs a ruling cell asks for none: the budget is PROVISIONAL R-CL1029-1, self-resolved and sent to amos-assistant, so the leftover is restated as a LIMIT. Checked by re-running `tools/handoff_check.py F120-NIGHTLY-OVER-ITS-LIMIT --no-tests` after the strike.
+*Dated note, 2026-12-03 (session A6, worktree wt-A6), correcting this addendum in place after `tools/handoff_check.py` read it:* two things are struck above. (1) The live lane's snapshot id was read by check A as a commit not in HEAD's history; it is a sealed-suite snapshot id, not a commit. (2) The leftover tagged RULING named CL-1029, whose Needs a ruling cell asks for none: ~~the budget is PROVISIONAL R-CL1029-1, self-resolved and sent to amos-assistant, so the leftover is restated as a LIMIT.~~ (struck 2026-12-03: see the second dated note below) Checked by re-running `tools/handoff_check.py F120-NIGHTLY-OVER-ITS-LIMIT --no-tests` after the strike.
+
+*Second dated note, 2026-12-03 (session A6, worktree wt-A6; route (1) given by amos-assistant):* R-CL1029-1 is withdrawn as a self-resolved reading, because it resolved nothing. No budget was built, today's behaviour (no per-step budget) stands, and its four steps cannot be done honestly until stamped nights exist, which needs a release carrying f68850b1 to be adopted. The budget half is drafted as its own row in a new cluster, F275-NIGHTLY-STEP-BUDGET, needing a ruling, at C:/dev/AdaptiveApex/_drafts/A6_fault_nightly_step_budget.json, held by amos-assistant until the approved pool-owner door fix is built (the door refuses it today for want of an owner). CL-1029 is the record half, FIXED. Checked: `tools/handoff_check.py F120-NIGHTLY-OVER-ITS-LIMIT --no-tests` after this commit.
 
 ## Addendum 1567 — R-LAW-4 rung 2 on A8 REVERSED by Hussain, "let A8 work": one of A8's three refusal rows is reversed, so A8 stands at rung 1 with every refusal explained (session amos-assistant; 2026-12-03)
 
