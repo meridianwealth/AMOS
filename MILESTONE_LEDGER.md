@@ -117978,3 +117978,37 @@ RULINGS: R-LAW-4 rung 2 on A8 RULED by Hussain, *"let A8 work"* (A8 keeps workin
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1568 — F218 / CL-875 BUILT at 1c9c9874: the Sharia screen's GICS leg keys the three 2023 Financial Services sub-industries and reads an unknown sub-industry name UNMEASURED, never clean, as R-CL875-1 option r was RULED (session A11, worktree wt-A11, 2026-12-03)
+
+**The rulings, cited and not restated.** Addendum 1536 (R-CL875-1 q1, Hussain, *"yes"*: option r) and addendum 1537 (q2, *"no"*: not widened to MSCI Islamic's group 4020). The design, the sources (graded B, owners named), the pre-registration ff318f7a, the gate `scripts/mc_cl875_1_gics_vintage.py` (3ef66a56) and its results e25ebbbc are `research/R-CL875-1-gics-2023-keys.md`. That note reads READY on `tools/ask_readiness.py` today.
+
+**The gap (R3).** `ratio_screen.GIC_EXCLUSIONS` was keyed on pre-2023 GICS names, and `gic_exclusion` read any name with no matching key as clean. Since the 17 March 2023 revision, Commercial & Residential Mortgage Finance, Specialized Finance and Multi-Sector Holdings read `excluded: False`. The gate found more: a spelling change admits an excluded business on the shipped map ("Movies and Entertainment" read clean).
+
+**What is built.**
+* `adaptive_apex/compliance/ratio_screen.py`: `GIC_EXCLUSIONS` gains the three 2023 keys as "conventional finance". This is parity with the pre-2023 map; the old keys stay, because a vendor may serve an old-vintage row. `gic_exclusion` keeps its order (an excluded sub-industry or industry key returns True). A row with no matching key whose sub-industry name is absent or not on the known list now returns `excluded: None`, and its basis names the string, UNMEASURED and fail-closed. That is the docstring's own rule for an absent code, extended to an unknown one.
+* `adaptive_apex/compliance/gics_names.py` (new): `SUB_INDUSTRIES_2023` (163) and `SUB_INDUSTRIES_PRE2023` (158 distinct), transcribed from `artifacts/cl875_gics_vintage/gics_names_2026-12-02.json` (sha256_16 23b383f9cd8984b1). Data, not choice; a test pins the sets and the hash to that file.
+* `tests/test_instrument_screening.py`: `KNOWN_GICS_MISSES` is retired into `KNOWN_EXCLUDED`, as its own test asked. `test_the_gics_2023_misses_are_exactly_the_declared_cl875_set` is replaced, by function identity, with `test_the_cl875_gics_2023_cases_are_retired_into_the_known_excluded_set`.
+* `tests/test_cl875_gics_vintage.py` (new). RED plants: the three 2023 names are excluded; renamed, misspelt and invented names read None. GREEN twins: a known clean name reads False; all 322 known rows read True or False, never None (K4); parity holds on every known row (K1, K2). The file also checks that every key is a known name or industry, and that the sets are pinned to the artifact.
+
+**What it does that the check does not require.** The old pin asked for three names. Every name outside the sourced list now fails closed, so the next taxonomy rename or vendor spelling reads UNMEASURED instead of clean.
+
+**What it changes, measured on the live store (K5).** Before and after, the shipped function was read on the live root's `data/cache/fundamentals/*.json`: 60 instruments, all False before and after, so 0 move. Today the screen only reports (`scripts/fetch_fundamentals.py` prints the verdict, and no decision path reads it). The fix changes what the GICS leg would say at B1.
+
+**Tests (S2).**
+* `tests/test_cl875_gics_vintage.py`: 15 collected. On HEAD 076131f6's module, 10 failed (the plants) and 5 passed (the twins). After the change, 15 passed.
+* `tests/test_instrument_screening.py` and `tests/test_ratio_screen.py`: 34 collected, 34 passed, before and after.
+* Focused (`tools/suite_time.py focused`, test-select-4): 49 collected, 49 passed.
+
+**Known and stated.**
+* The gate cannot be re-run as committed. Its G1 plant asserts that o0 (the old map) reproduces the shipped `gic_exclusion`, and the shipped function is now r. The gate is a record of the decision, run once as pre-registered. It is not a standing check; the standing checks are `tests/test_cl875_gics_vintage.py`.
+* Break-test carried from the note. A vendor that serves a third vintage, or its own labels, turns its rows UNMEASURED. The basis names the string. Run G3 (every cached name known) on any new fundamentals fetch.
+* Out of scope, as the note says: S6's further exclusions (hotels, restaurants, broadcasting) stay the screen owner's, under CL-760.
+
+RULINGS: none yet; none needed. R-CL875-1 q1 and q2 were RULED by Hussain (addenda 1536, 1537), and this addendum applies them.
+
+FILES. `adaptive_apex/compliance/ratio_screen.py`, `adaptive_apex/compliance/gics_names.py`, `tests/test_instrument_screening.py`, `tests/test_cl875_gics_vintage.py`, `research/R-CL875-1-gics-2023-keys.md` (section 6, the build), `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (the CL-875 row's Status).
+
+LEFTOVERS: none
+
+*Dated note, 2026-12-03, same act:* the vault row's Status was landed at 591b9bbe citing "ledger addendum 1567". amos-assistant took that number first (R-LAW-4 rung 2 on A8). This addendum is 1568, and the row is corrected by a struck cell in the next vault commit.

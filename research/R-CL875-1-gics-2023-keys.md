@@ -228,3 +228,7 @@ Pooling: each criterion is scored per option, per vintage (2023 rows; pre-2023 r
 2. **q2: widen to S6's reach** (exclude all of 2023 group 4020, which takes in Transaction & Payment Processing Services, the 2023 home of V and MA, today LOOK on the TABLE)? **No engineering recommendation.** Under r the answer stays as before 2023: not excluded on this leg.
 
 **What breaks this if wrong (break-test to carry with the ask):** a vendor that serves a third vintage, or its own labels, would turn its rows UNMEASURED under r; the basis names the string, and G3 (every cached name known) is the check to run on any new fundamentals fetch.
+
+## 6. The build (R-CL875-1 option r, RULED)
+
+*Added 2026-12-03, after the rulings: q1 "yes" (ledger addendum 1536) and q2 "no" (addendum 1537).* Built at 1c9c9874 as specified in section 3 (r-a to r-d), with nothing changed against it. The record is ledger addendum 1568. On the live cache, 0 of 60 instruments change verdict (K5, measured again on the shipped function). The gate's G1 plant no longer holds against the shipped function, because the shipped function is now r. The gate stays a one-time record; the standing checks are `tests/test_cl875_gics_vintage.py`.
