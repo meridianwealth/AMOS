@@ -1,0 +1,638 @@
+{
+ "version": 1,
+ "note": "research/R-F193-readings-four-steps.md",
+ "claims": [
+  {
+   "key": "04c26f8761224818",
+   "claim": "So the recommendation stands with its reason.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "W1 and W3 hold; recommendation is judgement",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "059aade022b9ca81",
+   "claim": "T1 was also RED, which section 4 did not predict and section 5 recorded before this run.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_prebuild_bef6f39b.json",
+   "why": "T1 false pre-build; prediction history unchecked",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "140d4a8637ca3036",
+   "claim": "Record: seed7_built.json; Run: seed 7, built; Verdict: GREEN; What read RED: nothing",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "GREEN; all T and W true",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "1a6a0cc5ee74d311",
+   "claim": "The window tracks a planted judge change with about 58% of the pool's error on both seeds (0.0964 / 0.1655 and 0.0894 / 0.1561), and W3 holds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed20261203_built.json",
+   "why": "ratios 58.2% and 57.3%, W3 true",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "1aba29259007c10c",
+   "claim": "That is ~~H45's ratified figure (addendum 222)~~ the estate's matured-N floor of M-R2/M-R3, reused into the health checker under addendum 199 (struck and corrected 2026-12-03, see the dated correction at the end), and it is not re-opened he",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 199 records floor 20 reused; code comment matches",
+   "run": "7d7467f6-9954-4587-ad78-489fae5264ff"
+  },
+  {
+   "key": "1ad91a59c6cefef9",
+   "claim": "R-F193-2: W1 holds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "W1 true both seeds",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "219ca3cd3f331aae",
+   "claim": "C' equals A on all 336 plant cells today (step 1.1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F193-readings-four-steps.md",
+   "why": "336-cell equality stated only in research note",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "263c1eba226ca968",
+   "claim": "The gate. scripts/mc_rf193_readings_v2.py, first committed at 9322c78b, alone, after the amendment, and not edited since.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_rf193_readings_v2.py",
+   "why": "script exists; commit history unreadable, Bash denied",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "266d9639d0966cf3",
+   "claim": "The refinement makes its one real break visible, the age that CL-1028 has made 25 days, without adding a number.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/gate_measurement.py",
+   "why": "window_age states age, no threshold; newest sound seed 20261108 is 25 days old",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "272e09cb13550eba",
+   "claim": "W2 held in all 400 worlds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "fn_quote_held 400 both seeds",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "29696dfa24e158cb",
+   "claim": "Focused (test-select-4 direct, 17 files for the 5 changed paths): 276 collected, 276 passed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:fc320f9d",
+   "why": "message states 276 collected, 276 passed, 17 files",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "2b70b287b5dcecdc",
+   "claim": "Built: GREEN on both seeds, as predicted.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed20261203_built.json",
+   "why": "verdict GREEN on both seeds",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "2dab9282c2fedaeb",
+   "claim": "R-F193-2: A'. The reason: it is the only option that both quotes FN at the ratified floor and follows a measured change within two seeds (step 1.2: the KC4 shift that B hides).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F193-readings-four-steps.md",
+   "why": "step 1.2 KC4 shift claim only in research note",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "3346046cf3164cf0",
+   "claim": "Dated correction, 2026-12-03 (session A11), found by tools/verify_claims.py on this note (verdict WRONG): this note says three times that the floor of 20 is \"ratified with H45, addendum 222\": in step 1.2, in step 2 and in step 4c. ~~That is",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 222 ratifies H45, never names 20",
+   "run": "7d7467f6-9954-4587-ad78-489fae5264ff"
+  },
+  {
+   "key": "3558bf58dbf3a49f",
+   "claim": "W3 held in all 400 worlds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed20261203_built.json",
+   "why": "age_held 400, W3 true",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "3c74e33aaddd7540",
+   "claim": "Record: seed7_plant_all_seeds.json; Run: --plant-all-seeds; Verdict: RED; What read RED: W1 only: window error 0.1655 = pool error 0.1655",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_plant_all_seeds.json",
+   "why": "only W1 false; window and pool both 0.1655",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "407462d418712665",
+   "claim": "T3 held in every unknown-family world, under the amended count.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed20261203_built.json",
+   "why": "unknown_left_out_and_named equals unknown_worlds",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "431f456e26d48912",
+   "claim": "RULINGS: R-F193-1 (C') and R-F193-2 (A') stay PROVISIONAL, built, and go to amos-assistant with this note as their four steps; nothing is ruled by this note.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F193-readings-four-steps.md",
+   "why": "Only the research note says it",
+   "run": "7d7467f6-9954-4587-ad78-489fae5264ff"
+  },
+  {
+   "key": "48304c2439dc8f27",
+   "claim": "R-F193-2, A refined (A'). The window rule is unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F193-readings-four-steps.md",
+   "why": "no git history to confirm plant_window rule unchanged",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "4e3764d038bcb97c",
+   "claim": "The proof in code. Build fc320f9d. tests/test_rf193_readings.py: 7 collected, 7 passed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:fc320f9d",
+   "why": "commit message states 7 collected, 7 passed",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "50cc50fa701eaa2f",
+   "claim": "The window is unchanged, and the receipts now carry its age: tonight it would read 25 days (seeds 20261108 and 20261101, a blend of weeks).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F193-readings-four-steps.md",
+   "why": "25-day age only in note; window_age exists in code",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "581884d3395a9177",
+   "claim": "Figure: T1: mean signed error; Seed 7: -0.0025; Fresh seed 20261203: +0.0007",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed20261203_built.json",
+   "why": "mean errors -0.0025 and 0.0007 match",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "58d299b6da516f03",
+   "claim": "R-F193-1, C refined (C'). _owed reads the bias through plant_weekly.owed_to, the reading F20 / CL-879 already uses for the power line.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/gate_measurement.py",
+   "why": "_owed calls PW.owed_to; docstring cites F20/CL-879 power line",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "5fbf8954e2af3cf7",
+   "claim": "The simulation confirms C' and A' on the shipped path and turns every plant RED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:b3917f88",
+   "why": "Commit message records pre-build RED, built GREEN, plants RED",
+   "run": "7d7467f6-9954-4587-ad78-489fae5264ff"
+  },
+  {
+   "key": "6183da4d06a4ec4f",
+   "claim": "R-F193-1. On a planted world where the map files a family differently from its name, C' must label every cell by the map, and the name-pinned list must be the one that mislabels.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_plant_name_rule.json",
+   "why": "name-rule plant RED, mislabel_worlds 198, bias +0.1424",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "659b82627ed54cd8",
+   "claim": "Figure: T1: final's FN within 3 SE of the planted rate; Seed 7: in 100% of quoted worlds; Fresh seed 20261203: in 100% of quoted worlds",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "within_share 1.0 on both seeds",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "67bfcfa28b0c840b",
+   "claim": "Record: seed20261203_built.json; Run: fresh seed 20261203, built; Verdict: GREEN; What read RED: nothing",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed20261203_built.json",
+   "why": "GREEN; all T and W true",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "6b78fb26279169b2",
+   "claim": "The alarm on a stale harness is CL-1028's, which is logged and owned elsewhere.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/gate_measurement.py",
+   "why": "window_age docstring: stale harness is HC.plants.harness's, CL-1028; ledger 1503",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "6e52e5816c45d682",
+   "claim": "Figure: W1: mean absolute FP error, all-seed pool; Seed 7: 0.1655; Fresh seed 20261203: 0.1561",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed20261203_built.json",
+   "why": "pool error 0.1655 and 0.1561 match",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "73649058f0e7c955",
+   "claim": "Record: seed7_plant_name_rule.json; Run: --plant-name-rule; Verdict: RED; What read RED: T1, T2, T3: its own T2, and T1 is biased +0.142",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_plant_name_rule.json",
+   "why": "T1-T3 false; mean_signed_error 0.1424",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "73754135c22fadb5",
+   "claim": "The truth is read from the ratified map.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/gate_measurement.py",
+   "why": "_owed reads PW.owed_to ratified map",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "73be93f06d2b55e6",
+   "claim": "T2 held in every mislabel world.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "map_set_held equals mislabel worlds on both seeds",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "7740225274a227dd",
+   "claim": "Figure: W1: mean absolute FP error, shipped window; Seed 7: 0.0964; Fresh seed 20261203: 0.0894",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "window error 0.0964 and 0.0894 match",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "797a83769191422a",
+   "claim": "Record: seed7_prebuild_bef6f39b.json; Run: seed 7 on the pre-build gate_measurement.py (bef6f39b, exported copy); Verdict: RED; What read RED: T1, T2, T3, W3",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_prebuild_bef6f39b.json",
+   "why": "RED; T1,T2,T3,W3 false, W1 and W2 true",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "7b1cb8f7d7268c36",
+   "claim": "This is not a fail; step 2's #2 is why;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/gate_measurement.py",
+   "why": "owed_to False for TREND returns None, no truth, left out",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "7b9baf446fd981e1",
+   "claim": "On bef6f39b's gate_measurement.py, three plants are RED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:fc320f9d",
+   "why": "message says 3 plants RED on bef6f39b",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "8031e7314e05e19d",
+   "claim": "adaptive windowing (ADWIN, step 2 #3): a new mechanism with its own confidence parameter;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F193-readings-four-steps.md",
+   "why": "ADWIN rejection reasoning appears only in research note",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "8208298294ec0189",
+   "claim": "The records. All under artifacts/mc_rf193_readings_v2/.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "six records exist under that directory",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "9612b6765a3d5b34",
+   "claim": "Feasibility, read before scoring. It was counted from the generated worlds, minimum 1 each:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_prebuild_bef6f39b.json",
+   "why": "feasibility read_before_scoring true, minimum 1 each",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "9bdac5cf2b105a0a",
+   "claim": "Every plant turned its own invariant RED, as predicted.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_plant_all_seeds.json",
+   "why": "each plant reds its own invariant",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "a57c005cd3dee1d5",
+   "claim": "On the live store C' equals the pre-build labels on all 336 cells (step 1.1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F193-readings-four-steps.md",
+   "why": "only the research note states 336 cells",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "a9ed9c69dce656c9",
+   "claim": "a fixed K-seed window: a new number that breaks if the harness is resized;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F193-readings-four-steps.md",
+   "why": "fixed K-seed rejection appears only in research note",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "b553ef5d05b31322",
+   "claim": "R-F193-2. On planted worlds where the judge's true FP rate changes between seeds, A's window must track the newest rate better than B and must quote FN where C cannot.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "window beats pool; B comparison and FN quoting not seen",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "b6905cb9c4638bcc",
+   "claim": "No leg endorses 20 as a floor.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F193-readings-four-steps.md",
+   "why": "Only the research note says it",
+   "run": "7d7467f6-9954-4587-ad78-489fae5264ff"
+  },
+  {
+   "key": "bd5e10b1a79517be",
+   "claim": "Its reuse into the health checker was recorded in ledger addendum 199.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 199 states floor 20 reused from M-R2/M-R3",
+   "run": "7d7467f6-9954-4587-ad78-489fae5264ff"
+  },
+  {
+   "key": "bfcf24ac258769cc",
+   "claim": "The figures, built.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "built figures present in records",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "c4571a087cb5e823",
+   "claim": "The floor's own source is adaptive_apex/health/gate_measurement.py MEASUREMENT_FLOOR: \"the estate's matured-N floor (M-R2/M-R3's 20, nothing new chosen)\", the same bar adaptive_apex/health/allocator_learning.py MATURED_FLOOR carries (\"n bel",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/gate_measurement.py",
+   "why": "Comment and MATURED_FLOOR quote both match the code",
+   "run": "7d7467f6-9954-4587-ad78-489fae5264ff"
+  },
+  {
+   "key": "cb2cb1eac3848d3e",
+   "claim": "R-F193-1: C'. The reason: it measures exactly the cells the plant's truth speaks to (A's semantics, grounded in full text by step 2 #1 and #2).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F193-readings-four-steps.md",
+   "why": "recommendation rationale is only in the research note",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "cfb234decd9601fc",
+   "claim": "Seed: 20261203; mislabel_worlds: 212; drift_worlds: 117; multi_seed_worlds: 337",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed20261203_built.json",
+   "why": "212, 117, 337 worlds",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "d31d718a12d49176",
+   "claim": "At 20, a Wilson interval is still about ±0.1 to ±0.2 wide.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/gate_measurement.py",
+   "why": "Wilson half-width at n=20 computes to 0.12-0.19",
+   "run": "7d7467f6-9954-4587-ad78-489fae5264ff"
+  },
+  {
+   "key": "daf302c2f08b9074",
+   "claim": "Record: seed7_plant_no_age.json; Run: --plant-no-age; Verdict: RED; What read RED: W3 only",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_plant_no_age.json",
+   "why": "only W3 false",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "db384df72679b05a",
+   "claim": "That is CL-1028's harness stall made visible.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-F193-readings-four-steps.md",
+   "why": "CL-1028 stall attribution not found in primary source",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "e10582d053fa43ae",
+   "claim": "Pre-build: RED as predicted on T2, T3 and W3.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_prebuild_bef6f39b.json",
+   "why": "T2,T3,W3 false pre-build",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "e1c24d8cea949c89",
+   "claim": "The W1 errors are over the drift worlds, 129 and 117 respectively.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "drift_scored 129 and 117",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "e2954afdc3846e28",
+   "claim": "Seed: 7; mislabel_worlds: 198; drift_worlds: 129; multi_seed_worlds: 342",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "198, 129, 342 worlds",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "ef3c5bc3f6414544",
+   "claim": "R-F193-1: T2 and T3 hold after the build, so C' is what was built, and the recommendation's reason stands.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_built.json",
+   "why": "T2,T3 hold post-build; reason is judgement",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  },
+  {
+   "key": "f9f089f364710034",
+   "claim": "It reads that truth from the one ratified, versioned source the estate already uses for the same question (shape map v2, via plant_weekly.owed_to), and not from a name-pinned copy.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/gate_measurement.py",
+   "why": "_owed reads ratified map via PW.owed_to, not a name list",
+   "run": "d5af8f78-9882-461b-a8c7-bc9f4c506b55"
+  },
+  {
+   "key": "fba172db6d40273c",
+   "claim": "--plant-name-rule also turned T1 and T3 RED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rf193_readings_v2/seed7_plant_name_rule.json",
+   "why": "T1,T2,T3 all false",
+   "run": "f309df9b-b858-4faf-aec3-70c5e42827c2"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c17dfae6-6da9-4706-9fb0-ebfa25fb97a7",
+   "cost_usd": 0.36840039999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "969df015-04b1-461b-9c17-d7fb0851e3bf",
+   "cost_usd": 0.27513709999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "eb62ade1-3619-4aac-a733-e1bb068fa223",
+   "cost_usd": 0.3208293,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 5,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "96fd4637-c4ff-4d92-8f6a-fbe2fbea6a12",
+   "cost_usd": 0.3459641,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "67f9161e-f4bc-440f-9ad5-246e917ed43b",
+   "cost_usd": 0.2934735,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "980d532a-2a8d-4147-b2eb-9613cb80e6a8",
+   "cost_usd": 0.31141659999999993,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 8,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "84ecc12c-ac18-41d8-8a1e-39ac6db1ab6e",
+   "cost_usd": 0.3083979,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "2f3a52e9-a8e4-4dfc-9812-5ec56924cb01",
+   "cost_usd": 0.30134009999999994,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "dbddf17e-b9ef-44af-9811-bf71648c0cb9",
+   "cost_usd": 0.15250470000000002,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 8,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "d5af8f78-9882-461b-a8c7-bc9f4c506b55",
+   "cost_usd": 0.1791586,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "f309df9b-b858-4faf-aec3-70c5e42827c2",
+   "cost_usd": 0.12223020000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "7d7467f6-9954-4587-ad78-489fae5264ff",
+   "cost_usd": 0.2643004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 8,
+   "as_of": "2026-12-03"
+  }
+ ]
+}

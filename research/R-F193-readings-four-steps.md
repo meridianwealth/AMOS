@@ -469,8 +469,19 @@ The other invariants:
 - The simulation confirms C' and A' on the shipped path and turns every plant RED.
 
 They disagree in one place, and it is stated rather than resolved. No leg endorses 20 as a floor. That is
-H45's ratified figure (addendum 222) and is not re-opened here. At 20, a Wilson interval is still about
+~~H45's ratified figure (addendum 222)~~ the estate's matured-N floor of M-R2/M-R3, reused into the health
+checker under addendum 199 (struck and corrected 2026-12-03, see the dated correction at the end), and it is
+not re-opened here. At 20, a Wilson interval is still about
 ±0.1 to ±0.2 wide.
 
 RULINGS: R-F193-1 (C') and R-F193-2 (A') stay PROVISIONAL, built, and go to amos-assistant with this note as
 their four steps; nothing is ruled by this note.
+
+*Dated correction, 2026-12-03 (session A11), found by `tools/verify_claims.py` on this note (verdict WRONG):* this
+note says three times that the floor of 20 is *"ratified with H45, addendum 222"*: in step 1.2, in step 2 and in
+step 4c. ~~That is wrong.~~ Addendum 222 ratifies H45 (measure-and-recommend) and never names 20. The floor's own
+source is `adaptive_apex/health/gate_measurement.py` `MEASUREMENT_FLOOR`: *"the estate's matured-N floor (M-R2/M-R3's
+20, nothing new chosen)"*, the same bar `adaptive_apex/health/allocator_learning.py` `MATURED_FLOOR` carries
+(*"n below 20 is not matured"*). Its reuse into the health checker was recorded in ledger addendum 199. No
+conclusion moves: the floor stays an existing figure that this note neither chose nor re-opened. Only its
+citation is corrected. Nothing above is rewritten.
