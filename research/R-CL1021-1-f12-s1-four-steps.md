@@ -5,6 +5,7 @@ in research/R-CL990-1-breach-cures-four-steps.md section 9 (build 6fcc8534, adde
 four steps answer R-CL990-1, not this id.
 
 **Four-step: step 1 of 4**
+*(2026-12-03, at step 2:)* **Four-step: step 2 of 4**
 
 **The ask.** `scripts/mc_f12_station.py` checks the ensemble station. Its invariant S1 was pre-registered
 (`research/R-F12-station-build.md` 0.2) as *"S1 gross, the station equals `average_streams` of the members'
@@ -76,3 +77,63 @@ agree).
 
 **Carried from earlier notes.** R-CL990-1 section 9 holds the route, the differential (G1 stale check, G2
 station mis-built, G3 data), the gap and the pre-mortem. This step does not repeat them.
+
+## 2. Step 2 — the sources, read in full text and graded
+
+A research leg ran the reading on 2026-12-03. Its fetches went through a text proxy (r.jina.ai) for PDFs. Quotes
+are as the leg returned them. Where the leg flagged one as a fragment, it is marked.
+
+| # | Source | Read | Grade | Bears on |
+|---|---|---|---|---|
+| S1 | Barr, Harman, McMinn, Shahbaz, Yoo (2015), "The Oracle Problem in Software Testing: A Survey", IEEE TSE 41(5):507-525 | FULL body through section 9 (references cut at [67]) | **A** for its definitions (peer-reviewed survey; no measured claim) | (b), (a) |
+| S2 | Jia, Harman (2011), "An Analysis and Survey of the Development of Mutation Testing", IEEE TSE 37(5) | through section IX.C, NOT READ IN FULL (conclusion not reached) | **A** | the plant in (a) |
+| S3 | Papadakis, Kintis, Zhang, Jia, Le Traon, Harman (2019), "Mutation Testing Advances", Advances in Computers 112 | about the first third, NOT READ IN FULL | **A** | the plant's scope |
+| S4 | Winters, Manshreck, Wright (eds.) (2020), *Software Engineering at Google*, ch. 12 "Unit Testing" | FULL chapter | **C** (practitioner experience, no measurement; nothing sold) | (b), (c) |
+| S5 | Fu, Sun, Zhang, Liu (2024), "Test Adequacy for Metamorphic Testing", arXiv:2412.20692 | about 84%, not to the end | **E** (preprint, not replicated) | (a)'s inequality |
+
+**What each says, quoted.**
+- **S1, section 5.3**, on regression oracles: *"It rests on the implicit assumption that the previous version
+  can serve as an oracle for existing functionality."* Of changed requirements: *"the new test oracle cannot
+  simply union the new behavior with the old test oracle"*. Section 2.3: *"test oracles cannot, in general, be
+  both sound and complete"* and *"we can, nevertheless, define and use partially correct test oracles"*.
+  - Against (b): once the specified behaviour changes (CL-362), the old version stops being the oracle.
+  - For (a)'s inequality: it is a partial oracle, which S1 admits as legitimate but partial.
+- **S2, II-B:** *"then the mutant p′ is said to be 'killed', otherwise it is said to have 'survived'."* I:
+  *"The mutation adequacy score can be used to measure the effectiveness of a test set."*
+  - `--plant-linear-mix` is a hand-written mutant, and a check that cannot kill it is not effective against
+    that fault. Step 1 measured (b) and (c) letting it survive on every cell.
+- **S3, section 1:** *"Mutation analysis answers these questions by checking the ability of our tests to
+  reveal some artificial defects."* Section 2: *"the accuracy of the score metric is questionable."*
+  - Scope: a killed plant shows the check can fail on THAT defect, and nothing about others. This is
+    (a-3)'s limit, from the other side.
+- **S4:** *"the ideal test is unchanging: after it's written, it never needs to change unless the requirements
+  of the system under test change."* And: *"Changing a system's existing behavior is the one case when we
+  expect to have to make updates to the system's existing tests."* And, describing what happens rather than
+  advising it: *"In the worst case, these obscure tests just end up getting deleted when engineers can't figure
+  out how to fix them."*
+  - Against (b): a ruled behaviour change is the case where the test changes.
+  - On (c): deletion is named as the failure mode of brittle tests, not as a remedy. Grade C, so it shapes
+    nothing here.
+- **S5, II-A:** *"If some MRs are violated, then the SUT is faulty; otherwise, the SUT passes the test."* V-B:
+  suites *"almost revealed all faulty versions that can be revealed by the set of all identified MRs."*
+  (fragment)
+  - The reading that argues the other way: a relation (here, the concavity inequality) reveals only the
+    faults it can reveal. It is weaker than an exact oracle. That is why (a) keeps the exact form, with the
+    inequality as an addition, not a replacement. Grade E: worth pre-registering, not deciding on.
+
+**Not read, so cited by nothing:**
+- Chen et al. 2018 (ACM CSUR): every copy was blocked.
+- Liu, Kuo, Towey, Chen 2014 (TSE 40(1)): a search snippet only.
+- "Change-Detector Tests Considered Harmful" (Google Testing Blog, 2015): the body did not load.
+
+**The estate's own record.**
+- `research/R-CL585-586-pinned-oracles.md` already cites S1 at grade A.
+- `research/R-CL920-ruled-behaviour-plants.md` (F246 / CL-920) and `research/R-F256-ruled-behaviour-residue.md`
+  carry the estate's mechanism for "a ruling's enforcement is graded by citation, never by a plant":
+  `adaptive_apex/health/ruled_behaviour.py` and its declared plants (`governance/declared_plants.py`).
+- (a-3)'s gap, a ruled change that misses its gate, is the kind of thing that mechanism exists for. Step 3
+  weighs it.
+
+**The other way, in one line.** No source was found that measures an exact oracle against an inequality. S1
+and S5 say a relation is partial. That argues against an inequality ALONE, and for (a)'s exact form plus a
+plant. None of the sources covers a floating-point identity at 1e-12, or concavity bounds specifically.
