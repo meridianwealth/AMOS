@@ -170,6 +170,59 @@ def _record_inputs(family, params, fs, start_after, on, key) -> None:
               f"{type(exc).__name__}: {str(exc)[:100]}")
 
 
+from adaptive_apex.research import basket_hold as _bh                # noqa: E402
+
+#: `hold_route.FAMILY`: a multi-leg row of this family is a bucket-verdict
+#: basket (the only multi-member hold route, CL-401).
+_HOLD_FAMILY = "buy_and_hold"
+
+
+def is_basket_hold(row) -> bool:
+    """F115 / CL-401: a registry row the basket conventions govern."""
+    return row.get("family") == _HOLD_FAMILY and len(legs_of(row)) > 1
+
+
+def basket_score_record(eq_rows, sid, legs) -> dict:
+    """F115 / CL-401 (R-CL401-1, addendum 1588): the running score of a basket
+    hold on `basket_hold.paper_path`, the judge's own convention, scored by
+    the same `score_from_path` every strategy's is. A rebalance's turnover is
+    charged at each leg's registry rate a side on that date
+    (`paper_rate.registry_side_rate`); a date the registry cannot price is
+    charged the leg's class figure and counted in `basket.unpriced_fees`,
+    never zero. Fewer than the minimum legs with points: no score, with why."""
+    from adaptive_apex.testing.forward_exposure import leg_bar_points, score_from_path
+    from adaptive_apex.testing.t1_paper import PAPER_WEIGHT
+    inst_of = {leg_key(sid, i, legs): i for i in legs}
+    # Read per LEG KEY: `leg_bar_points(rows, sid)` matches `sid|...` only, and a
+    # leg is keyed `sid::inst` (`asset_access.leg_key`), so the strategy-level
+    # read returns no legs (logged through the door, found by this build).
+    pts = {k: leg_bar_points(eq_rows, k).get(k) or {} for k in inst_of}
+    pts = {k: v for k, v in pts.items() if v}
+    if len(pts) < _bh.MIN_MEMBERS:
+        return {"score": None, "reason": (f"basket: {len(pts)} leg(s) with points, "
+                                          f"below {_bh.MIN_MEMBERS}"),
+                "n_points": 0, "n_returns": 0, "returns_per_year": None,
+                "se": None, "rho1": None}
+    rate_fn = {k: registry_side_rate(i) for k, i in inst_of.items()}
+    unpriced = []
+
+    def _fee(k, d):
+        got = rate_fn[k](d, None)
+        if got.rate is not None:
+            return float(got.rate)
+        unpriced.append((k, d))
+        return float(SIDE_COST_BY_CLASS.get(asset_class_of(inst_of[k]) or "", 0.0))
+
+    path, info = _bh.paper_path(pts, _fee)
+    rec = dict(score_from_path(path, weight=PAPER_WEIGHT))
+    rec["basket"] = {"convention": _bh.VERSION, "ruling": _bh.RULING,
+                     "every": _bh.EVERY, "phase": _bh.PHASE,
+                     "turnover_cost": info.turnover_cost, "events": info.events,
+                     "retired_at": info.retired_at,
+                     "unpriced_fees": len(unpriced)}
+    return rec
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetched-on", required=True)
@@ -230,6 +283,18 @@ def main() -> None:
     for s in strategies:
         sid, family = s["strategy_id"], s["family"]
         interval = s.get("interval") or "1d"
+        # F115 / CL-401 (R-CL401-1 (3'') strict, RULED, addendum 1588): in a
+        # BASKET hold a member whose screening no longer allows testing LEAVES
+        # (its leg is not stepped, so its bars stop and the basket path exits
+        # it at the next bar's close); the basket is held whole only when
+        # fewer than its minimum would remain.
+        _basket = is_basket_hold(s)
+        _left = {}
+        if sid in _scr_held and _basket:
+            _left = _screening_held([{"strategy_id": m, "instrument": m}
+                                     for m in legs_of(s)], root=str(SCREENING_ROOT))
+            if len(legs_of(s)) - len(_left) >= _bh.MIN_MEMBERS:
+                _scr_held = {k: v for k, v in _scr_held.items() if k != sid}
         if sid in _scr_held:
             blocked[f"{sid}|*|{interval}"] = _scr_held[sid][:300]
             print(f"{sid:<14} BLOCKED: {_scr_held[sid][:100]}")
@@ -258,6 +323,12 @@ def main() -> None:
         #: score stands on, so the exclusion is visible rather than silent.
         tail_exclusion = {}
         for inst in legs:
+            if inst in _left:
+                blocked[f"{sid}|{inst}|{interval}"] = (
+                    f"left the basket: {_left[inst]} (R-CL401-1 (3''))")[:300]
+                leg_status.append((leg_key(sid, inst, legs), BLOCKED,
+                                   "left the basket (R-CL401-1 (3''))"))
+                continue
             # F57 / CL-813, R-F57-1 option (H), PROVISIONAL: a daily leg SCORES
             # on its declared scoring series (ISUS: the trade route ISUS.LSE),
             # tagged so a changed series re-bases the leg from admission
@@ -410,7 +481,12 @@ def main() -> None:
         # and the Sharpe was taken over the zeros between copies (S-BG-0238:
         # 917 rows on 20 bar dates). The score now stands on one point per
         # bar, and the row says how many and with what standard error.
-        score_rec = running_score_record(eq_rows, sid)
+        # F115 / CL-401 (R-CL401-1 (b-M21), RULED, addendum 1588): a basket
+        # hold scores the object its judge scored, 1/N rebalanced every 21
+        # bars with leavers exited (`basket_hold.paper_path`), never R-CL-26's
+        # equal-weight mean of leg equities (a basket held and never rebalanced).
+        score_rec = (basket_score_record(eq_rows, sid, legs) if _basket
+                     else running_score_record(eq_rows, sid))
         score = score_rec["score"]
         period_end = r["last_date"] or args.fetched_on
         # `G13`: the second copy of the same two-way ternary.

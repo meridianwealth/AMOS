@@ -223,6 +223,19 @@ def intake_sweep(on: str) -> dict:
                                      status=_st.status, strategy_id=sid,
                                      on=on, root=str(REPO))
                 continue
+            # CL-401 (R-CL401-1 (6), RULED, addendum 1588): T-R21's exclusivity
+            # reaches PAPER for a basket hold and a single-name hold on the
+            # same instrument. Refused here it WAITS, re-asked every sweep,
+            # so it enters the sweep the overlapping hold leaves.
+            from adaptive_apex.testing.multi_slots import paper_exclusivity_check
+            _ok, _why = paper_exclusivity_check(
+                candidate_id=sid,
+                candidate_instruments=list(strategy.instruments) or [strategy.instrument],
+                candidate_family=strategy.family,
+                admitted_rows=list(_jr.rows(REGISTRY)) if REGISTRY.exists() else [])
+            if not _ok:
+                waiting.append(f"{sid}: {_why}")
+                continue
             key = (strategy.family, strategy.instrument)
             if key in keys:
                 duplicates.append(

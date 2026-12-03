@@ -260,9 +260,14 @@ def test_sweep_end_reads_a_bucket_per_asset_class_and_never_feeds_a_basket_to_th
     assert rec[0]["kind"] == "verdict" and rec[0]["trial_id"].startswith("BUCKET-SCREEN-")
     ids = {t.trial_id for t in read(tmp_path / "pool.jsonl")}
     assert "BUCKET-SCREEN-EBKT-001-CRYPTO-EBKT-TEST-1D" in ids
+    # ~~a BASKET: row never reaches the pass ledger~~ — struck 2026-12-03 by F115 / CL-401
+    # (R-CL401-1, RULED, addendum 1588): a basket's final pass enters it, with its members as
+    # `instruments`, which is how the tester's intake sees it as a basket and not one name.
     if (tmp_path / "passes.jsonl").exists():
         for line in (tmp_path / "passes.jsonl").read_text(encoding="utf-8").splitlines():
-            assert not json.loads(line)["instrument"].startswith("BASKET:")
+            row = json.loads(line)
+            if row["instrument"].startswith("BASKET:"):
+                assert len(row["instruments"]) >= 3 and row["final_pass"]
     assert st.sweep_end() == []                             # one look per cut version
 
 

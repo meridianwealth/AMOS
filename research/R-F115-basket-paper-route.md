@@ -778,3 +778,86 @@ Why LARGEST over the other two:
 - (c) BH.
 - Within (7), the alternatives are REFUSE and SPLIT.
 - (3'') stays the kept kind, unchanged.
+
+## Build — R-CL401-1 as RULED (session A1, 2026-12-03)
+
+**The ruling built.** Hussain, *"yes to both"*, ledger addendum 1588: (b-M21) with (7) the largest tradeable
+same-requirement group at nomination and (3'') strict, for DAILY bars only. Claimed at b3917f88 (the ruling on
+record, a plain claim). Nothing in the check was changed to fit the build (R3).
+
+**The gap (R3), restated for the build.** A BUCKET_WIDE basket was judged as the mean of its members' LOG
+returns (a geometric index no account holds), recorded in the bucket record, and never written to the pass ledger:
+no paper route. Nothing read whether its members could be traded together, and nothing said what a leaver does.
+
+**What was built.**
+- `adaptive_apex/research/basket_hold.py` (new): the ruled conventions in one module. `nominate` is (3'') then
+  (7): a crypto member outside section 8 group A is excluded first; then members are grouped by requirement key
+  (bar, venue, session, exchange, quote currency, order rule; read from `fill_convention.venue_of_symbol`,
+  `series_clock.close_rule`, the suffix, and Kraken's cached pairs, online USD pairs by `altname`); the largest
+  TRADEABLE group is kept; a tie goes to the class's primary session, then the key's own order (chosen a priori);
+  below 3 there is no basket; every excluded member is recorded with its key. `rebalanced` is the one core for
+  (1)-(4) and (3'): 1/N of simple returns, rebalanced at the close of every 21st bar (phase 0), turnover
+  |drift| x each member's side fee; a member whose return is missing leaves at that bar's close at its last value,
+  pays its side fee, its proceeds go pro rata to the rest, and it never re-enters; below 3 the basket retires.
+  `judge_returns` (the judge's object) and `paper_path` (the paper twin's) both run it.
+- `adaptive_apex/research/premium_stage.py`: with `requirements` given, a bucket is reduced BEFORE the verdict
+  (`basket_requirements_refused` recorded where fewer than 3 remain; no look, no trial). The BUCKET_WIDE basket is
+  judged on `basket_hold.judge_returns` (the struck `Rn.mean(0)` kept in place, struck). A basket's FINAL PASS is
+  written to the pass ledger with `instruments` and `judged_object` (`basket_m21`). The struck LIMIT in the
+  docstring is left struck with the ruling beside it.
+- `scripts/t1_paper_run.py`: a multi-leg `buy_and_hold` row is a basket hold (`is_basket_hold`). Its score is
+  `basket_score_record`: `basket_hold.paper_path` over each leg's own points, turnover at each leg's registry rate
+  on the date (`paper_rate.registry_side_rate`; an unpriced date charges the class figure and is counted, never
+  zero), scored by the same `score_from_path`. A basket member whose screening no longer allows testing is not
+  stepped (it leaves, (3'')); the basket is held whole only when fewer than 3 would remain.
+- `adaptive_apex/testing/multi_slots.py` `paper_exclusivity_check` and `scripts/loop_tester.py` intake: (6), T-R21's
+  clause applied to admitted holds; a refused candidate WAITS and is re-asked every sweep.
+
+**What it does that the check does not require.** Every excluded member and its key, every leaver and the
+retirement, the turnover paid and the number of unpriced fee dates are on the record; the requirement key names
+the store each part was read from; an unreadable Kraken cache makes no crypto member tradeable rather than all.
+
+**Plants (step 12), `tests/test_cl401_basket_hold.py`, 20 tests.** On b3917f88 the file does not import (no
+module). With `basket_hold.py` alone added to a HEAD export, the nine wiring plants fail (P1 judge object, P2
+verdict reads the reduced group, P2 below-three refusal, P3 pass ledger, P5 exclusivity and its twin, the intake
+call, P6 basket score and its twin); the module's own tests pass. With the build: 20 of 20.
+
+**Tests changed deliberately, by function identity (S2), each pinned the struck behaviour.**
+`tests/test_cl765_basket_member_cost.py::test_an_early_member_pays_its_entry_fee_on_the_common_window` (the
+first and last bar of the struck geometric object; now the M21 object, the entry and exit halves still on those
+bars), `tests/test_cl484_premium_data_block.py::test_a_basket_row_carries_every_members_block` ("a basket has no
+paper route"), `tests/test_f15_premium_bucket_route.py::test_sweep_end_reads_a_bucket_per_asset_class_and_never_feeds_a_basket_to_the_tester`
+(its pass-ledger clause). Collected before 47, after 47; passed 47.
+
+**Simulation (step 13).** The cadence was decided by the pre-registered gate `scripts/mc_cl401_basket_cadence.py`
+(results 9f82a9f6); the build adopts its fallback (b-M21) as ruled and moves no other figure. 21 and phase 0
+are the ruled cadence; 3 is the stage's existing minimum. No new number enters a decision path.
+
+**Measured on the live stores, 2026-12-03, read-only (derived from data).** `data/tester/registry.jsonl`: 49 rows,
+0 multi-leg, 35 single-name holds admitted, among them BTC-USD.CC and US names (AAPL, MSFT, COST, LIN and others).
+So under (6) as ruled, a crypto basket holding BTC and the US basket would both WAIT at intake while those holds
+are admitted. That is the ruling working as written, reported, not changed.
+
+**Found on the way, logged through the door.** CL-1058 (F16, K14): `forward_exposure._belongs` matches `sid|...`
+but a multi-leg leg is keyed `sid::inst`, so a multi-leg strategy's R-CL-26 score reads no legs. Latent (0
+multi-leg rows live). The basket score reads per leg key and does not stand on it.
+
+**Not yet wired: the live requirements.** `scripts/loop_background.py` constructs the stage and is held whole by
+A8 (F08) at the time of writing; the one argument `requirements=basket_hold.Requirements.from_cache()` is owed
+there under this claim once it is free. Until it lands, the live stage reads no requirement (no basket can reach
+the judge before late January 2027, step 1).
+
+**Limits, stated.** Equity lot rules are not stored (one share assumed). The quote currency is read from the suffix.
+A paper leg blocked for one run and back-filled later is no leaver in the recomputed path. A basket that fails is
+recorded in the bucket record only, as before.
+
+**Break-test (step 14).** Reused holdout: none, the judge's split is unchanged. Hindsight labels: the requirement
+key and section 8 are read at nomination from the stage's own day. Small N: none chosen here. Uncounted trials:
+the filter runs before the one look a cut takes; SPLIT (more trials) was not built. Cost differences: turnover at
+each member's registry fee (judge: CL-765's N/B round trip; paper: the registry rate on the date). Settled ruling
+re-opened: none (R-CL-27's membership clause kept; T-R21 applied as written). Existing module duplicated: none;
+`kraken_listing_feed.parse_usd_spot_bases` reads no pair status, so a reduce-only pair would pass it.
+
+**Agreement:** code, vault and research now agree on the object: the judge and the paper twin run one core, the
+ruled 1/N every 21 bars; the remaining disagreement is (6) against the admitted single-name holds, which the
+ruling resolves for the first admitted and which keeps both live baskets out of paper today.

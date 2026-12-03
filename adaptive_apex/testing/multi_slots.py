@@ -52,3 +52,34 @@ def exclusivity_check(*, candidate_id: str,
                            "never share a live instrument; the same "
                            "exposure twice wearing two ids")
     return True, "no exclusivity conflict"
+
+
+#: The family a basket hold and a single-name hold share (`hold_route.FAMILY`).
+HOLD_FAMILY = "buy_and_hold"
+
+
+def paper_exclusivity_check(*, candidate_id: str,
+                            candidate_instruments: Sequence[str],
+                            candidate_family: str,
+                            admitted_rows: Sequence[Mapping]
+                            ) -> Tuple[bool, str]:
+    """CL-401 (R-CL401-1 (6), RULED, ledger addendum 1588): T-R21's
+    exclusivity extended to PAPER for a basket hold and a single-name hold on
+    the same instrument. `admitted_rows` are the tester registry's rows. The
+    clause is the live one (`exclusivity_check`), applied to the admitted
+    holds: a basket is refused where a single-name hold of one of its members
+    is admitted, and a single-name hold where an admitted basket holds it. The
+    first admitted stands, as `intake.admit` keeps the first admission.
+    Anything that is not a hold is out of this clause and passes."""
+    if candidate_family != HOLD_FAMILY:
+        return True, "not a hold: paper exclusivity reads holds only"
+    held = {}
+    for r in admitted_rows:
+        if r.get("family") != HOLD_FAMILY or r.get("strategy_id") == candidate_id:
+            continue
+        insts = list(r.get("instruments") or []) or [r.get("instrument")]
+        held[str(r.get("strategy_id"))] = [i for i in insts if i]
+    return exclusivity_check(candidate_id=candidate_id,
+                             candidate_instruments=candidate_instruments,
+                             candidate_is_multi=len(set(candidate_instruments)) > 1,
+                             live_slots=held)

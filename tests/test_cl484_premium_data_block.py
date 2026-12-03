@@ -205,7 +205,13 @@ def test_a_basket_row_carries_every_members_block(cache, tmp_path):
     rec = [r for r in _rows(st.bucket_record) if r.get("kind") == "basket_judged"][0]
     assert sorted(rec["data_members"]) == list(members)
     assert all(b["consumed"]["digest"] for b in rec["data_members"].values())
-    assert not _rows(st.passes) and not _rows(st.failures)   # a basket has no paper route
+    # ~~assert not _rows(st.passes) and not _rows(st.failures)   # a basket has no paper route~~
+    # F115 / CL-401 (R-CL401-1, RULED, addendum 1588): a basket's FINAL PASS enters the pass
+    # ledger with its members as `instruments`, carrying every member's block; never failures.
+    assert not _rows(st.failures)
+    for row in _rows(st.passes):
+        assert row["instruments"] == list(members) and sorted(row["data_members"]) == list(members)
+    assert len(_rows(st.passes)) == int(bool(rec["final_pass"]))
 
 
 def test_a_direct_caller_that_never_observed_gets_a_block_that_says_why(tmp_path):

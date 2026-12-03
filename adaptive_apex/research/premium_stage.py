@@ -34,14 +34,34 @@ SAME trial id as the hold route's, so one instrument is never two trials), a
 BUCKET_WIDE verdict the equal-weight basket. Every verdict, and every basket
 judgement, is one row of `BUCKET_RECORD`.
 
-WHY A BASKET PASS DOES NOT ENTER THE TESTER (stated, a LIMIT)
+~~WHY A BASKET PASS DOES NOT ENTER THE TESTER (stated, a LIMIT)
 =============================================================
 A single-instrument hold pass is a row the tester's intake already admits
 (`testing/intake.py` `verify`; `buy_and_hold` runs in `averaged_position`). A
 BASKET has no paper route: R-CL-27 rules pooled conventions for a
 multi-instrument strategy as a separate ruling, and none is given for a
 basket hold. So a basket pass is RECORDED in `BUCKET_RECORD` with
-`final_pass` and never written to the pass ledger.
+`final_pass` and never written to the pass ledger.~~
+
+A BASKET'S PAPER ROUTE — F115 / CL-401, R-CL401-1 RULED (addendum 1588)
+=====================================================================
+*(Dated 2026-12-03, session A1; the section above is struck by this ruling.)*
+Hussain ruled the pooled conventions, *"yes to both"*: (b-M21) with (7) and
+(3'') strict, for DAILY bars only (`basket_hold`, which carries them). So:
+  * with `requirements` given (the loop passes the live one), a bucket's
+    members are reduced BEFORE the verdict to the largest tradeable group
+    sharing one requirement key, crypto members outside section 8 group A
+    excluded first; every excluded member is recorded on the verdict row with
+    its key, and a group below `MIN_BUCKET_MEMBERS` is recorded as
+    `BASKET_REQUIREMENTS_REFUSED` with no look taken. `requirements` None
+    reads no requirement (a direct caller with planted names);
+  * a BUCKET_WIDE basket is judged as 1/N of SIMPLE returns rebalanced every
+    21 bars, each member's turnover charged at its own registry fee
+    (`basket_hold.judge_returns`), no longer the mean of log returns;
+  * a basket's final pass is written to the pass ledger with `instruments`
+    (its members) and `judged_object` (the convention), so the tester's
+    intake admits it and the paper twin steps it leg by leg and scores it
+    with the same convention (`scripts/t1_paper_run.py`).
 
 WHY THE BUCKET IS CUT BY ASSET CLASS — R-F15-3 (self-resolved, PROVISIONAL)
 ===========================================================================
@@ -138,6 +158,7 @@ from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
+from adaptive_apex.research import basket_hold as bh
 from adaptive_apex.research import bucket_verdict as bv
 from adaptive_apex.research import creation_route
 from adaptive_apex.research import hold_route as hr
@@ -156,6 +177,9 @@ CUT_BY_CLASS = True
 #: verdict and carries no trial id: no look was taken.
 DOMAIN_WAIT = "domain_wait"
 BASKET_REFUSED_UNPRICED = "basket_refused_unpriced"   # CL-765
+#: CL-401 (R-CL401-1 (7)): a bucket whose largest tradeable same-requirement
+#: group is below `MIN_BUCKET_MEMBERS`. No look is taken and no trial registered.
+BASKET_REQUIREMENTS_REFUSED = "basket_requirements_refused"
 #: The words `bucket_verdict.read` puts in a below-domain reason, which the
 #: stage resolved into the pool before CL-744 (`f"bucket verdict
 #: {verdict}; {reason}"`). Only such a resolution is a spend without a look.
@@ -178,8 +202,12 @@ class PremiumStage:
                  asset_class_of: Optional[Callable[[str], str]] = None,
                  held_book_fn: Optional[Callable[[], Sequence[tuple]]] = None,
                  g4_clocks_fn: Optional[Callable[[str, dict], tuple]] = None,
-                 needs_path=None, record_fn: Optional[Callable] = None):
+                 needs_path=None, record_fn: Optional[Callable] = None,
+                 requirements: Optional["bh.Requirements"] = None):
         self.pool = Path(pool_path)
+        #: CL-401 (R-CL401-1 (7), (3'')): what a bucket's members are reduced by
+        #: before the verdict (`basket_hold.nominate`). None reads none.
+        self.requirements = requirements
         #: F09 / CL-502: the loop's run record (`loop_background._record`).
         #: Each hold judgement is journaled write-ahead through it and its
         #: row carries `record`, as the timing judge's do; None, or a record
@@ -404,7 +432,7 @@ class PremiumStage:
 
     def _nominate_and_judge(self, *, sym, members, dev, held, held_dates, route,
                             dev_psr, basis, cost, bucket=None,
-                            dev_dates=None) -> Optional[dict]:
+                            dev_dates=None, basket_object=None) -> Optional[dict]:
         # CL-484: a single name carries its own block; a basket every member's.
         if len(members) > 1:
             data_members = {m: self._block_for(m) for m in members}
@@ -435,6 +463,7 @@ class PremiumStage:
                 dev_dates=dev_dates,
                 held_dates=held_dates, route=route, dev_psr=dev_psr,
                 basis=basis, reg_note=reg_note, cost=cost, bucket=bucket,
+                basket_object=basket_object,
                 data_block=None if len(members) > 1 else data_block,
                 data_members=data_members if len(members) > 1 else None)
         except BaseException as exc:
@@ -443,7 +472,7 @@ class PremiumStage:
 
     def _judge_nominated(self, j, *, sym, members, dev, held, held_dates,
                          route, dev_psr, basis, reg_note, cost, bucket,
-                         dev_dates=None,
+                         dev_dates=None, basket_object=None,
                          data_block, data_members) -> Optional[dict]:
         from adaptive_apex.research.trial_registry import resolve
         nom = hr.register_nomination(
@@ -537,7 +566,15 @@ class PremiumStage:
             row.update({"members": list(members), "bucket": bucket,
                         "cut_version": self.cut_version,
                         "data_members": data_members})
+            if basket_object is not None:
+                row["judged_object"] = basket_object
             self._append(self.bucket_record, {"kind": "basket_judged", **row})
+            # CL-401 (R-CL401-1, addendum 1588): a basket's final pass enters
+            # the pass ledger with its members as `instruments`, so the
+            # tester's intake admits it and the paper twin steps it leg by leg.
+            # ~~never written to the pass ledger~~ (the struck LIMIT above).
+            if judged["final_pass"]:
+                self._append(self.passes, {**row, "instruments": list(members)})
         else:
             row["data"] = data_block
             self._append(self.passes if judged["final_pass"] else self.failures, row)
@@ -564,9 +601,11 @@ class PremiumStage:
                                 for m in members},
                     "basis": ("the mean of the members' own registry round trips "
                               "at the member notional (USD 5,000 / B), each charged "
-                              "on the basket's first and last common dates (CL-765); "
-                              "a basket has no paper route (CL-401), so T2 cannot "
-                              "price it"),
+                              "on the basket's first and last common dates (CL-765), "
+                              "and each 21-bar rebalance's turnover at the member's "
+                              "own fee (CL-401, R-CL401-1 (4)); T2's live order "
+                              "edge prices one instrument, not a basket, so T2 "
+                              "cannot price it"),
                     "t2_priceable": False}
         if len(members) > 1:
             return {"round_trip_bps": round(float(cost) * 1e4, 6),
@@ -574,8 +613,9 @@ class PremiumStage:
                     "source": "basket-mean",
                     "members": {m: self._cost_src.get(m, (None, None))[0]
                                 for m in members},
-                    "basis": "the mean of the members' charged costs; a basket "
-                             "has no paper route (CL-401), so T2 cannot price it",
+                    "basis": "the mean of the members' charged costs; T2's live "
+                             "order edge prices one instrument, not a basket "
+                             "(CL-401), so T2 cannot price it",
                     "t2_priceable": False}
         src, basis = self._cost_src.get(members[0], (None, None))
         if src is None:
@@ -656,6 +696,25 @@ class PremiumStage:
                                                            register, resolve)
         rows = []
         for (bucket, cls), members in sorted(self.groups().items()):
+            # CL-401 (R-CL401-1 (3'') and (7)): reduce to the largest tradeable
+            # same-requirement group BEFORE the verdict, so the verdict and the
+            # judge read the group a basket could hold. Below the minimum: no
+            # look, no trial, the refusal recorded with every member's key.
+            req_rec = None
+            if self.requirements is not None:
+                nomination = bh.nominate(members, cls, self.requirements,
+                                         min_members=MIN_BUCKET_MEMBERS)
+                req_rec = nomination.record()
+                if len(nomination.kept) < MIN_BUCKET_MEMBERS:
+                    rec = {"kind": BASKET_REQUIREMENTS_REFUSED, "run_on": self.run_on,
+                           "bucket": bucket, "asset_class": cls,
+                           "cut_version": self.cut_version, "trial_id": None,
+                           "n_members": len(members), "requirements": req_rec,
+                           "reason": nomination.reason, "stage": VERSION}
+                    self._append(self.bucket_record, rec)
+                    rows.append(rec)
+                    continue
+                members = list(nomination.kept)
             common = set.intersection(*(set(d for d, _ in self._dated[m]) for m in members))
             dates = sorted(common)
             if len(dates) < 60:
@@ -715,6 +774,8 @@ class PremiumStage:
                    "equal_means_p": reading.equal_means_p,
                    "basket_psr": reading.basket_psr, "readings": reading.readings,
                    "reason": reading.reason, "stage": VERSION}
+            if req_rec is not None:
+                rec["requirements"] = req_rec
             self._append(self.bucket_record, rec)
             rows.append(rec)
             nom = reading.nomination
@@ -753,10 +814,14 @@ class PremiumStage:
                     continue
                 gmaps = {m: dict(self._gross[m]) for m in members}
                 Rn = np.array([[gmaps[m][d] for d in dates] for m in members])
-                for i, m in enumerate(members):
-                    Rn[i, 0] -= fees[m] / 2
-                    Rn[i, -1] -= fees[m] / 2
-                basket = Rn.mean(0)
+                # CL-401 (R-CL401-1 (4)): the object judged is the object the
+                # paper twin trades, 1/N of simple returns rebalanced every 21
+                # bars, turnover at each member's own fee; CL-765's entry and
+                # exit halves kept. ~~Rn[i, 0] -= fees[m] / 2; Rn[i, -1] -=
+                # fees[m] / 2; basket = Rn.mean(0)~~ (a geometric index no
+                # account holds: the mean of log returns).
+                judged_path = bh.judge_returns(Rn, [fees[m] for m in members])
+                basket = np.array(judged_path.returns)
                 self._member_fees[tuple(members)] = fees
                 self._nominate_and_judge(
                     sym=f"BASKET:{bucket}:{cls}", members=tuple(members),
@@ -766,7 +831,14 @@ class PremiumStage:
                     dev_psr=float(reading.basket_psr or float("nan")),
                     basis=f"bucket verdict BUCKET_WIDE in {bucket}:{cls}",
                     cost=float(np.mean([fees[m] for m in members])),
-                    bucket=bucket)
+                    bucket=bucket,
+                    basket_object={
+                        "kind": "basket_m21", "members": list(members),
+                        "weighting": "1/N, frozen at nomination",
+                        "every": bh.EVERY, "phase": bh.PHASE, "bar": bh.BAR,
+                        "turnover_cost": judged_path.turnover_cost,
+                        "convention": bh.VERSION, "ruling": bh.RULING,
+                        "requirements": req_rec})
         return rows
 
     def line(self) -> str:

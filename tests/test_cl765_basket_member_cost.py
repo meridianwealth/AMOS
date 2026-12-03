@@ -98,11 +98,21 @@ def test_an_early_member_pays_its_entry_fee_on_the_common_window(tmp_path, monke
     k = cap[0]
     d0 = k["dev_dates"][0]
     fees = {m: _n_b_fee(m, 3, st._last_px[m]) for m in MEMBERS}
-    gross0 = sum(dict(st._gross[m])[d0] for m in MEMBERS) / 3
-    assert k["dev"][0] == pytest.approx(gross0 - sum(fees.values()) / 3 / 2)
-    dn = k["held_dates"][-1]
-    grossn = sum(dict(st._gross[m])[dn] for m in MEMBERS) / 3
-    assert k["held"][-1] == pytest.approx(grossn - sum(fees.values()) / 3 / 2)
+    # ~~gross0 = mean of the members' log returns; dev[0] == gross0 - mean fee / 2~~ and the same
+    # on the last bar: the geometric object F115 / CL-401 replaced (R-CL401-1 (4), RULED, addendum
+    # 1588). The basket is now 1/N of SIMPLE returns: on its first common bar each member's own
+    # half fee still sits on that bar, inside the member's return.
+    want0 = math.log(sum(math.exp(dict(st._gross[m])[d0] - fees[m] / 2) for m in MEMBERS) / 3)
+    assert k["dev"][0] == pytest.approx(want0)
+    from adaptive_apex.research import basket_hold as bh
+    import numpy as np
+    dates = k["dev_dates"] + k["held_dates"]
+    G = np.array([[dict(st._gross[m])[d] for d in dates] for m in MEMBERS])
+    want = bh.judge_returns(G, [fees[m] for m in MEMBERS]).returns
+    assert k["held"][-1] == pytest.approx(want[-1])
+    G[:, -1] += np.array([fees[m] for m in MEMBERS]) / 2               # the exit half not charged
+    no_exit = bh.judge_returns(G, [fees[m] for m in MEMBERS]).returns[-1]
+    assert k["held"][-1] < no_exit - min(fees.values()) / 4            # the exit half IS charged
 
 
 def test_the_basket_cost_block_records_each_member_at_n_over_b(tmp_path, monkeypatch):
