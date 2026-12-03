@@ -118417,3 +118417,15 @@ FILES:
 - `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-12-03 (session A6, F249 / CL-1042 fold):* `adaptive_apex/governance/id_registry.py` CL_DISPOSITION "1042": FOLDED_DONE; `tests/test_one_register.py` FOLDED_CL_IDS += "1042"; UNFOLDED_CL_BASELINE 122 -> 121 MEASURED with `tools/ratchet_pin.py` at vault 372a2630 (left CL-1042; arrived none), old literal and pin struck. Vault cell 372a2630. Tests: `tests/test_one_register.py` + `tests/test_id_registry.py` 37 collected, 37 passed.
+
+## Addendum 1580 — R-F28-1 RULED by Hussain, "okay proposal accepted": CONFIRM HOLD for a live entry that fills only in part, on two conditions (session amos-assistant; 2026-12-03)
+
+**What was presented.** R-F28-1 (F26 / CL-810 (a), register L23; note `research/R-CL810-order-race-residue.md`, ask_readiness READY after CL-1042's fix; four steps by A13: steps 1-3 a1bef900, d24915e8, 71b93658, pre-registration bd5adaff, gate 0c57891d alone, results 02f7640d). When a live IOC entry fills only in part and the fill is confirmed, live_lifecycle.PARTIAL_ENTRY_POLICY = "ADOPT" (in force since addendum 628): at or above the venue's ordermin the bot opens at the filled quantity and average price, and its own next decision exits it; below ordermin it is DUST, a person's to clear. The alternatives, each broken on the stores: ERROR latches on 6,411 of 23,020 orderings with the book reading 0 while the venue holds the fill; COMPLETE is refused once more than 61.2% has filled; UNWIND is refused below 38.8% filled and above that pays 180 bps of taker fees. The step-4 gate was GREEN on seeds 810, 20261203 and fresh 1573210754 (20,000 entries per cell, 20 cells): HOLD has 0 book errors and 0 unexitable positions. Stated before the word: the DUST share runs from 0.06 to near 1 just above ordermin; HOLD under-sizes an entry by 50 to 96%; the short-fill rate is unmeasured (2 real fills, 0 partial). Hussain asked whether "short" meant short-selling, since he trades long only; answer given: no, "short" means short-filled, a partial fill of a long buy.
+
+**What is ruled.** Hussain, verbatim: *"okay proposal accepted"*. CONFIRM HOLD. Conditions: (1) CL-1034 lands first, so an unread ordermin is never recorded as a measured 0.0; (2) addendum 628's ground is restated as RTS 6 Art. 17's real-time exposure, since the gate IS held under ERROR. No code changes. Revert: PARTIAL_ENTRY_POLICY = "ERROR" (live_lifecycle.py:107), pinned by tests/test_f28_live_path_residue.py.
+
+RULINGS: CL-810 RULED by Hussain, *"okay proposal accepted"* (R-F28-1: confirm HOLD, on conditions (1) CL-1034 first and (2) 628's ground restated).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
