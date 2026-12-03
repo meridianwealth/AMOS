@@ -534,3 +534,38 @@ alarm on the commit the lens was written with (twins); a "false" answer is count
 line while a NEW alarm fires again; "caught" adopts; an unanswered line repeats; E-C counts a killing file
 born on or after its plant. Pass: every plant fires and every twin is silent, exact, on both seeds. Live
 prediction: on the 15 real receipts it fires once, on 2026-12-03, for R-COV-13.
+
+## Step 4 — pre-registration of the shadow exit (A15, 2026-12-03; committed alone, before any gate code or run)
+
+**Gate:** `scripts/mc_cl920_shadow_exit.py`, committed ALONE after this commit and before any scored run. The
+candidate exit rule lives in the gate as a pure function of a receipt sequence and a reader's answers; the
+build is later proved against the same worlds through `--module`.
+
+**Worlds.** Seeds 920 and 20261203, 400 worlds each. A world is a sequence of 10 to 40 nightly receipts for
+one shadowed lens, each carrying a run day, the commit, and the per-ruling proof states; a registration
+commit; and a reader who answers a raised line "caught", "false" or not at all. Events are drawn at random
+into each world: proof alarms (REGRESSED, PLANT_UNAPPLICABLE) on commits after registration, alarms on the
+registration commit itself, renewal-stopped days, STALE waves, and GREEN days. Planted truth is computed
+from the events as drawn, before the rule runs.
+
+**Plants (each must be read exactly):**
+- C1 a proof alarm on a commit after registration raises exactly one line for that (ruling, plant) proof;
+- C2 an unanswered line is raised again at every later session start until answered;
+- C3 a "false" answer stops that proof's line, is counted, and a NEW alarm on another proof raises again;
+- C4 a "caught" answer marks the change adopted, and no line is raised after it;
+- C5 a declared plant whose killing test file was first committed on or after the plant is counted (E-C).
+
+**Twins (must be silent, exact):** T1 renewal-stopped days raise nothing; T2 STALE-only days raise nothing;
+T3 an alarm on the registration commit itself raises nothing; T4 all-GREEN worlds raise nothing and adopt
+nothing; T5 a killing file older than its plant is not counted.
+
+**Pass, chosen a priori:** every plant and twin read exactly on every world of both seeds (no tolerance: the
+rule is deterministic and the truth is computed from the drawn events). Anything less is a FAIL and the exit
+is not built as specified.
+
+**Live prediction (reported, not the pass; the replay reuses the receipts that showed the break):** L1 on
+the 15 real `HC.arch.ruled_behaviour` receipts in `data/health/harness_ledger.jsonl` the rule raises once, on
+2026-12-03, for R-COV-13; L2 on today's `declared_plants.DECLARED`, E-C counts 2 of 25.
+
+**Record:** `artifacts/mc_cl920_shadow_exit/run1.json`, written by the gate, carrying per-seed counts of
+worlds, plants read, twins silent, and the live replay. Trial 1 of this rule; any amendment is counted here.
