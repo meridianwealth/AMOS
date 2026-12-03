@@ -118123,7 +118123,7 @@ RULINGS: R-CL949-1 — PROVISIONAL, self-resolved on the READY note's recommenda
 FILES. `adaptive_apex/research/data_gate.py`, `scripts/loop_background.py`, `adaptive_apex/health/drill_real.py`, `tests/test_cl949_per_family_cell_reading.py` (f9cf91c2); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS:
-- PROVISIONAL CL-949 (built on R-CL949-1, awaiting Hussain's word, fallback named above)
+- ~~PROVISIONAL CL-949 (built on R-CL949-1, awaiting Hussain's word, fallback named above)~~ (struck 2026-12-03: untagged for check L, restated in the dated note below) `FIXED CL-949`
 - LIMIT — a family's point prior is false-testable on 8% to 15% of truly untestable daily rows, and a per-family lower bound is a new number, not measured
 - CL-965 (the six withheld entries get a reading once the table's unit is true of every entry)
 - CL-955 (a per-bar-size turnover table, which would let 1h cells be marked)
