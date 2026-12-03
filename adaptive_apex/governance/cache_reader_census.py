@@ -168,7 +168,11 @@ def read_sites(source: str, rel: str = "<src>") -> List[dict]:
         fname = fn_node.name if fn_node else "<module>"
         listed = (rel, fname) in CACHE_READER_FUNCTIONS
         if shape is not None:
-            if not (listed or _names_cache(_target_text(node, shape), fn_node)):
+            # CL-807 (a): a SIDECAR target is a cache read too; before it, a plain
+            # open of a sidecar resolved through `resolve_sidecar` named no cache
+            # token and was invisible here (adjusted_source._read_sidecar).
+            tgt = _target_text(node, shape)
+            if not (listed or _names_cache(tgt, fn_node) or _names_sidecar(tgt, fn_node)):
                 continue
             kind = PLAIN
         else:
@@ -183,10 +187,154 @@ def read_sites(source: str, rel: str = "<src>") -> List[dict]:
     return out
 
 
+# --------------------------------------------------------------------------
+# F103 / CL-807 part (a), session A9, 2026-12-03: THE PAIR AXIS.
+#
+# THE GAP (research/R-CL807-cache-readers-and-staleness.md section 5): the
+# census above asks HOW a cache file is opened (plain or share-delete). It
+# never asked whether a reader of a SIDECAR ties it to the CSV it describes.
+# A sidecar read on its own, later than the series it is judged beside, can
+# describe another vintage (CL-359 measured 52 mixed pairs in 12,683 joined
+# reads under a publisher). The door's joint routes are `served_sidecar`
+# (the record served WITH the series in hand), `read_pair` (both under one
+# pair lock, digest checked) and a read under `pair_lock`. Nothing listed the
+# sidecar readers outside them, so nothing kept a new one out.
+#
+# WHAT IT DOES: per function in a standing loop's reach, outside the door's
+# own file, it finds every sidecar read (a read site whose target names a
+# sidecar, one assignment hop, or a call of `provenance.resolve_sidecar` /
+# `load_provenance`) and marks the function JOINT when it also takes one of
+# the joint routes. A sidecar reader that is not JOINT is a PAIR FINDING
+# unless `DECLARED_PAIR_READERS` gives it a checked reason (it reads the
+# sidecar ALONE, with no CSV judged beside it in that call).
+#
+# THE HONEST LIMITS: static, as above. A caller of `fx_candle.read_sidecar`
+# or `market_data.read_sidecar` is not followed (the latter is the door's own
+# single-file read, CL-351 committed-sidecar rule); the census sees the read
+# inside the function that does it.
+_SIDECAR = re.compile(r"provenance\.json|sidecar", re.I)
+_SIDECAR_CALLS = frozenset(("resolve_sidecar", "load_provenance"))
+_JOINT_CALLS = frozenset(("served_sidecar", "read_pair", "pair_lock"))
+_DOOR_FILE = "adaptive_apex/data_vendors/market_data.py"
+
+#: (file, function) -> why its sidecar read needs no joint route, read in code.
+DECLARED_PAIR_READERS: Dict[Tuple[str, str], str] = {
+    ("adaptive_apex/series/fx_candle.py", "read_sidecar"):
+        "SIDECAR ALONE: the fx-candle store's own single-file read; no cache CSV is read in the same call",
+    ("adaptive_apex/series/provenance.py", "load_provenance"):
+        "LIBRARY: the sidecar loader; a caller that judges a CSV beside it is the pair reader, listed by name",
+    ("adaptive_apex/series/provenance.py", "load_and_verify"):
+        "VINTAGE-INVARIANT: checks the CSV's spacing against the sidecar's declared interval, which no republish of a file changes (the interval is in the file name)",
+    ("adaptive_apex/series/cache_provenance.py", "verdict_for"):
+        "SIDECAR + ROW COUNT, A CENSUS: a skew between the count and the sidecar reads as a mismatch for one sweep and is re-read the next; it judges no series",
+    ("adaptive_apex/series/adjusted_source.py", "_read_sidecar"):
+        "CLASSIFIES, NEVER JUDGES: symbol and field pick the candidate's column; a skew reads the newer record's field for one read, the window CL-984 (c1)'s field switch opens once per series",
+    ("adaptive_apex/series/trusted_series.py", "_sidecar_bars"):
+        "FALLBACK, SAID: reached only when the joint record (_the_record, served or under pair_lock) returned none; trusted_series.py:288 names it a separate read",
+    ("adaptive_apex/series/trusted_series.py", "_basis_of"):
+        "NO CALLER: a grep of adaptive_apex/, scripts/, tools/ and tests/ on 2026-12-03 finds none",
+    ("adaptive_apex/data_vendors/split_records.py", "records_for"):
+        "CONSERVATIVE SKEW: a newer sidecar's fetched_on dates the records LATER than the CSV read, never earlier, so no record claims a knowledge date it did not have",
+    ("scripts/measure_proxy_fidelity.py", "_route_series"):
+        "SIDECAR ALONE: fetched_on decides whether to refetch; the series is then read through get_daily_ohlcv, the door",
+}
+
+
+def _names_sidecar(text: str, fn_node, depth: int = 1) -> bool:
+    if _SIDECAR.search(text):
+        return True
+    if fn_node is None or depth == 0:
+        return False
+    names = set(re.findall(r"[A-Za-z_]\w*", text))
+    for n in ast.walk(fn_node):
+        if isinstance(n, ast.Assign) and any(_binds(t, names) for t in n.targets):
+            if _names_sidecar(ast.unparse(n.value), fn_node, depth - 1):
+                return True
+    return False
+
+
+def pair_sites(source: str, rel: str = "<src>") -> List[dict]:
+    """Every function in one file that reads a cache SIDECAR, with whether it
+    takes a joint route. The door's own file is the door, never a site."""
+    if rel == _DOOR_FILE:
+        return []
+    tree = ast.parse(source)
+    out = []
+    for fn in ast.walk(tree):
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        first, joint = None, False
+        for node in ast.walk(fn):
+            if not isinstance(node, ast.Call):
+                continue
+            f = node.func
+            name = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", None)
+            if name in _JOINT_CALLS:
+                joint = True
+                continue
+            hit = name in _SIDECAR_CALLS
+            if not hit:
+                shape = _is_read_open(node)
+                if shape is not None:
+                    hit = _names_sidecar(_target_text(node, shape), fn)
+                elif name in ("open_shared", "read_shared_text", "read_shared_bytes") and node.args:
+                    hit = _names_sidecar(ast.unparse(node.args[0]), fn)
+            if hit and first is None:
+                first = node
+        # a nested function is walked as its own; count the read where it is
+        if first is not None and not any(
+                isinstance(inner, (ast.FunctionDef, ast.AsyncFunctionDef)) and inner is not fn
+                and any(n is first for n in ast.walk(inner)) for inner in ast.walk(fn)):
+            out.append({"file": rel, "fn": fn.name, "line": first.lineno,
+                        "joint": joint,
+                        "text": source.splitlines()[first.lineno - 1].strip()})
+    return out
+
+
+# F103 / CL-807 (b): a module DECLARED dormant, and the importers it may keep.
+# A new importer anywhere under adaptive_apex/, scripts/ or tools/ is a finding.
+DORMANT_MODULES: Dict[str, Tuple[str, ...]] = {
+    "adaptive_apex.data_vendors.storage": (),
+}
+_DORMANT_ROOTS = ("adaptive_apex", "scripts", "tools")
+
+
+def dormant_importers(repo=REPO) -> List[dict]:
+    """Every import of a DORMANT module from the code roots (tests and the
+    archive are outside them), relative imports resolved."""
+    repo = pathlib.Path(repo).resolve()
+    out = []
+    for root in _DORMANT_ROOTS:
+        for path in sorted(pathlib.Path(repo, root).rglob("*.py")):
+            rel = path.relative_to(repo).as_posix()
+            try:
+                tree = ast.parse(path.read_text(encoding="utf-8", errors="replace"))
+            except (OSError, SyntaxError):
+                continue
+            pkg = rel[:-3].replace("/", ".").rsplit(".", 1)[0]
+            for node in ast.walk(tree):
+                names = []
+                if isinstance(node, ast.Import):
+                    names = [a.name for a in node.names]
+                elif isinstance(node, ast.ImportFrom):
+                    base = node.module or ""
+                    if node.level:
+                        parts = pkg.split(".")
+                        parts = parts[:len(parts) - node.level + 1]
+                        base = ".".join(parts + ([base] if base else []))
+                    names = [base] + [f"{base}.{a.name}" for a in node.names]
+                for mod, allowed in DORMANT_MODULES.items():
+                    if mod in names and rel not in allowed and rel != mod.replace(".", "/") + ".py":
+                        out.append({"file": rel, "line": node.lineno, "module": mod})
+    return out
+
+
 def census(repo=REPO, loops: Optional[Dict[str, str]] = None) -> dict:
     """Per standing loop's reach: every cache read site. `findings` are the
     undeclared PLAIN ones; `stale` the declarations or listed reader
-    functions that match nothing."""
+    functions that match nothing. CL-807 (a): `pair_sites` are the sidecar
+    readers outside the door, `pair_findings` the ones neither JOINT nor
+    declared, and `pair_stale` the declarations that match no reader."""
     repo = pathlib.Path(repo).resolve()
     loops = loops if loops is not None else _swc.loop_scripts(repo)
     by_file: Dict[str, Set[str]] = {}
@@ -195,6 +343,7 @@ def census(repo=REPO, loops: Optional[Dict[str, str]] = None) -> dict:
         for f in files:
             by_file.setdefault(f, set()).add(name)
     sites, matched, fns_seen = [], set(), set()
+    pairs, pair_seen = [], set()
     for rel in sorted(by_file):
         if not rel.endswith(".py"):
             continue
@@ -218,10 +367,20 @@ def census(repo=REPO, loops: Optional[Dict[str, str]] = None) -> dict:
                 s["declared"] = DECLARED_SITES[key]
             s["loops"] = sorted(by_file[rel])
             sites.append(s)
+        for s in pair_sites(src, rel):
+            key = (s["file"], s["fn"])
+            if key in DECLARED_PAIR_READERS:
+                pair_seen.add(key)
+                s["declared"] = DECLARED_PAIR_READERS[key]
+            s["loops"] = sorted(by_file[rel])
+            pairs.append(s)
     findings = [s for s in sites if s["kind"] == PLAIN and not s.get("declared")]
     # An OWED declaration is a debt another session's claim holds; paid, its
     # site simply leaves, so it is never stale. Every other one is.
     stale = sorted([list(k) for k in set(DECLARED_SITES) - matched
                     if not DECLARED_SITES[k].startswith("OWED")]
                    + [list(k) for k in set(CACHE_READER_FUNCTIONS) - fns_seen])
-    return {"sites": sites, "findings": findings, "stale": stale}
+    return {"sites": sites, "findings": findings, "stale": stale,
+            "pair_sites": pairs,
+            "pair_findings": [s for s in pairs if not s["joint"] and not s.get("declared")],
+            "pair_stale": sorted(list(k) for k in set(DECLARED_PAIR_READERS) - pair_seen)}

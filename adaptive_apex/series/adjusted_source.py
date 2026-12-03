@@ -192,8 +192,11 @@ def _read_sidecar(path: pathlib.Path) -> Tuple[Optional[dict], str]:
     except (pv.ProvenanceAbsent, pv.ProvenanceAmbiguous) as exc:
         return None, f"{type(exc).__name__}"
     try:
-        with open(side, encoding="utf-8") as fh:
-            rec = json.load(fh)
+        # CL-807 (a): share-delete, as every cache reader (CL-351); a plain
+        # open here held the sidecar against a publish's rename, unseen by
+        # the census until it read sidecar targets.
+        from adaptive_apex.runtime.durable_replace import read_shared_text
+        rec = json.loads(read_shared_text(side, encoding="utf-8"))
     except (OSError, ValueError) as exc:
         return None, f"{type(exc).__name__}"
     if not isinstance(rec, dict):

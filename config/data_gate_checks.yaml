@@ -123,6 +123,25 @@ checks:
       plants: "B_plants.json stale tail 10 days: 19 of 19"
       clean_false_alarms: 0
       registered: "2026-10-12 (this file)"
+  # Dated edit, 2026-12-03 (F103 / CL-807 (c), session A9, PROVISIONAL on
+  # R-CL807 O5, research/R-CL807-cache-readers-and-staleness.md sections
+  # 10-16): the reading is now taken at the JUDGING day (creation_gate
+  # threads run_on as `as_of`), no longer at the sidecar's fetch day. The
+  # line and tolerance are unchanged (one venue session at every interval; no
+  # new number). The evidence below is the judging-day reading's, from the
+  # third registered run (a561ec08, gate 6539a1c9, GREEN; runs 1 and 2 RED
+  # on population defects, sections 12 and 14). PROMOTION IS HELD: `state`
+  # stays SHADOW until Hussain rules R-CL807-1; the flip is this one word,
+  # carried by its own dated edit, and stale_age_days (30) stays GATING as
+  # the interval-blind backstop either way.
+  #   judging_day_plants: >-
+  #     scripts/mc_cl807_staleness_sessions_v3.py, P1 never-refetched 50 of 50
+  #     refused, P2 3-day intraday line 67 false alarms on 3,935 healthy vs 0,
+  #     P3 20-day dead tail 50 of 50 refused, seeds 20261129 and 7
+  #   judging_day_clean_false_alarms: 0 (of 14 newly refused, 4,195 judged)
+  #   judging_day_passes_adjudicated: >-
+  #     I4 PASS: no same-interval pass on or after a refused series' last bar
+  #     (artifacts/mc_cl807_staleness_sessions_v3/run_2026-11-29_seeds_20261129_7.json)
 
   frozen_feed:
     kind: DEFECT

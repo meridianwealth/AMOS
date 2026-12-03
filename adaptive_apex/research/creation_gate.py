@@ -125,12 +125,28 @@ def context(run_on: str, root: str = ".") -> SweepContext:
 def _sidecar(root: str, data_file: Optional[str]) -> Optional[dict]:
     if not data_file:
         return None
+    # CL-807 (a), session A9, 2026-12-03: the JOINT read (CL-359). The gate
+    # judges the series the door served; its staleness check reads `last`
+    # and `fetched_on` from this record, so the record must be the one served
+    # WITH that series. Re-opening the sidecar could read a later publish's.
+    # Not served in this process: read under the pair lock, never torn.
     try:
+        from adaptive_apex.data_vendors import market_data as md
+        from adaptive_apex.governance.locked_append import pair_lock
         from adaptive_apex.series import provenance as pv
-        import pathlib
-        sc, _sp = pv.resolve_sidecar(pathlib.Path(root) / "data" / "cache" / data_file)
         from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
-        return json.loads(read_shared_text(sc, encoding="utf-8-sig"))
+        import pathlib
+        path = pathlib.Path(root) / "data" / "cache" / data_file
+        # the door keys what it served by ITS path (absolute, under REPO);
+        # the gate's root is often ".", so both spellings are asked
+        served_text = next((text for served, text in
+                            (md.served_sidecar(c) for c in (path, path.resolve()))
+                            if served and text is not None), None)
+        if served_text is not None:
+            return json.loads(served_text)
+        with pair_lock(path):
+            sc, _sp = pv.resolve_sidecar(path)
+            return json.loads(read_shared_text(sc, encoding="utf-8-sig"))
     except Exception:
         return None
 
@@ -255,7 +271,8 @@ def _gate_instrument(*, run_on: str, iv_key: str, symbol: str, spec: dict,
         reference_note=reference_note,
         age_days=age_days, screening=scr, repair_result=repair_result,
         policy=ctx.policy,
-        sibling=_sibling(root, symbol, interval, series))
+        sibling=_sibling(root, symbol, interval, series),
+        as_of=run_on)                     # CL-807 (c): the judging day
     span = rdp.span_years([d for d, _ in series]) or 0.0
     depth = rdp.assess(span=span, spent=ctx.spent.get(symbol, 0))
     try:

@@ -191,24 +191,34 @@ def identity(last_close: Optional[float],
                    f"({ratio:.2f}x apart" + (f", {reference_note})" if reference_note else ")"))
 
 
-def staleness(sidecar: Optional[Mapping]) -> Reading:
+def staleness(sidecar: Optional[Mapping], as_of=None) -> Reading:
     """Missing newest bars against the venue's calendar, by
     `data_vendors/freshness.py` — the estate's one staleness rule, which no
     gate read until now (break-test §0). The value is the excess over the
-    rule's own tolerance (0 = fresh); None where freshness cannot measure."""
+    rule's own tolerance (0 = fresh); None where freshness cannot measure.
+
+    `as_of` (F103 / CL-807 (c), session A9, 2026-12-03): the JUDGING day,
+    threaded by the caller (S8, never the wall clock). Without it the count
+    is taken at the sidecar's own `fetched_on`, so a cache that is never
+    refetched reads 0 forever (research/R-CL807-cache-readers-and-staleness.md
+    section 5, O4's break). With it, a series is judged on what is missing
+    on the day it is judged. The tolerance is unchanged: one venue session,
+    the same at every interval (section 10). A judging day before the
+    sidecar's fetch is UNMEASURABLE (freshness.assess), never fresh."""
     if not sidecar:
         return Reading("stale_missing_bars", None, "",
                        why="no provenance sidecar beside the series")
     from adaptive_apex.data_vendors import freshness as _fr
-    f = _fr.assess(dict(sidecar))
+    f = _fr.assess(dict(sidecar), as_of=as_of)
     if f.missing_bars is None:
         return Reading("stale_missing_bars", None, "", why=f.reason)
     secs = _fr.INTERVAL_SECONDS.get(f.interval or "1d", 86400)
     tol = max(_fr.IN_PROGRESS_BARS, max(1, 86400 // secs))
     excess = max(0, int(f.missing_bars) - tol)
     return Reading("stale_missing_bars", float(excess),
-                   f"{f.missing_bars} newest bar(s) missing at fetch "
-                   f"(tolerance {tol}); last {f.last_bar}, fetched {f.fetched_on}")
+                   f"{f.missing_bars} newest bar(s) missing "
+                   + (f"at {as_of} " if as_of is not None else "at fetch ")
+                   + f"(tolerance {tol}); last {f.last_bar}, fetched {f.fetched_on}")
 
 
 def _parse(ts: str):

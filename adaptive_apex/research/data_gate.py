@@ -570,7 +570,7 @@ def decide(*, instrument: str, symbol: str, interval: str,
            registry, sidecar=None, reference_price=None, reference_note="",
            age_days: Optional[int] = None,
            screening=None, repair_result=None,
-           policy=None, sibling=None) -> Decision:
+           policy=None, sibling=None, as_of=None) -> Decision:
     """The instrument-level gate, in a fixed order. The FIRST gating breach
     refuses; every reading, gating or shadow, is on the record either way.
 
@@ -610,7 +610,9 @@ def decide(*, instrument: str, symbol: str, interval: str,
     if sibling is not None:
         found.append(finding(registry, "sibling_identity", sibling.value,
                              sibling.detail or sibling.why, interval))
-    st = dd.staleness(sidecar)
+    # CL-807 (c): read at the judging day the caller threads (S8); absent,
+    # at the sidecar's fetch day, exactly as before.
+    st = dd.staleness(sidecar, as_of=as_of)
     found.append(finding(registry, "stale_missing_bars", st.value,
                          st.detail or st.why, interval))
     fr = dd.frozen(closes, window_bars)

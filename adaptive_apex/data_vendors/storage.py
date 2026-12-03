@@ -26,6 +26,18 @@ close with a wildly different new value is not silent: it raises unless
 the caller explicitly acknowledges it, since a bad partial re-fetch
 silently clobbering verified-good data is exactly the failure mode this
 guards against.
+
+**DORMANT (F103 / CL-807 (b), session A9, 2026-12-03).** Nothing in
+`adaptive_apex/`, `scripts/` or `tools/` imports this module; its one live
+importer is `tests/test_data_vendor_storage.py` (and the archived
+`legacy/one_shot_scripts/eodhd_infra_validation.py`). Its `tmp + os.replace`
+is NOT declared safe here: R-CL61 §4 measured `os.replace` failing 1,302 of
+1,315 times on this machine under concurrent readers, and this writer takes
+no pair lock and no retry. A first caller must not inherit it silently:
+`governance/cache_reader_census.dormant_importers` lists every importer
+outside the allowed ones and `tests/test_cl807_cache_pair_and_staleness.py`
+fails on any. Waking it is a build that routes its writes through
+`runtime/durable_replace` first, never an import.
 """
 
 from __future__ import annotations

@@ -624,3 +624,72 @@ the run day and 0 clean false alarms. The recommendation, O5, stands as step 3 s
   kept where it holds, as the 30-day backstop for a cache no calendar reading can see (P1).
 They disagreed twice on the way. Each time, the disagreement was in our own gate's population (carried
 records, then refetched files), and each is recorded in sections 12 and 14 rather than repaired in place.
+
+## 17. The build (F103, session A9, 2026-12-03), PROVISIONAL on R-CL807-1 (O5)
+
+*Dispatched from batch B-2026-12-03 (Hussain, 2026-12-03: "approving the batch"); built provisionally on this
+note (ask_readiness READY at 4e5b0291) under ledger 0766b79b. Claim: A9 / F103-CACHE-PAIR-JOINT-READ,
+`data_gate.py` at function level (`decide`) so A12's F258 runs beside it.*
+
+**(c) What was built.**
+- `research/data_defects.staleness(sidecar, as_of=None)`: the missing-bars count is taken at the day the caller
+  passes. Absent, at the fetch day, as before. A day before the fetch reads UNMEASURABLE, never fresh.
+- `research/data_gate.decide(..., as_of=None)` threads it; `research/creation_gate._gate_instrument` passes
+  `as_of=run_on` (S8: the loop's own run day, never the wall clock).
+- `config/data_gate_checks.yaml` `stale_missing_bars`: **state stays SHADOW**. A dated comment carries run 3's
+  evidence for the promotion. The flip to GATING is one word, by its own dated edit, on Hussain's ruling.
+- **What is live on landing:** the SHADOW reading changes from the fetch day to the judging day, so
+  `would_refuse` on the gate record now shows what O5 would refuse. That is step 3's fallback in every
+  outcome (section 10), so landing it pre-empts no ruling. Nothing is refused that was not refused before.
+
+**(a) What was built.**
+- `governance/cache_reader_census` gains the PAIR axis (`pair_sites`; `census()` returns `pair_sites`,
+  `pair_findings` and `pair_stale`). Every function in a standing loop's reach that reads a cache sidecar
+  outside the door is named, JOINT when it takes `served_sidecar`, `read_pair` or `pair_lock`. Any other must be
+  declared in `DECLARED_PAIR_READERS` with a reason read in its code, or it is a finding.
+- Measured on this tree (`scratchpad m_pair2.py`, 2026-12-03): 11 sidecar readers outside the door. One was
+  JOINT (`trusted_series._the_record`). Eight are declared, each read by hand. **One was fixed:
+  `creation_gate._sidecar`**, the record the staleness check reads. It now takes the record served WITH the
+  judged series (`market_data.served_sidecar`, CL-359), asking both path spellings because the door keys by its
+  absolute path and the gate's root is often `.`. Not served in this process, it reads under `pair_lock`.
+- **A census under-read found and closed.** `series/adjusted_source._read_sidecar` opened a sidecar with a
+  plain `open`. CL-351's census missed it, because a path from `resolve_sidecar` names no cache token. The
+  plain-read rule now also counts a sidecar target, and the site reads through `read_shared_text`.
+
+**(b) What was built.** `data_vendors/storage.py` is declared DORMANT in its docstring, with R-CL61 section 4's
+measurement as the reason its writer is not declared safe. `cache_reader_census.dormant_importers` names any
+importer under `adaptive_apex/`, `scripts/` or `tools/`. Relative imports are resolved, and tests and the
+archive are outside those roots. Today it finds none.
+
+**What the mechanism does that the check does not require (R3).**
+- (c) The reading is threaded through the real gate path, not only the reader. Its record states the day it
+  was read, so a reader of `would_refuse` can see the basis.
+- (a) The census refuses the NEXT unpaired sidecar reader, not only today's, and its plain-read rule caught a
+  CL-351 site no one named.
+- (b) The guard fails on the first importer, not on a reading of the writer.
+
+**Plants and twins** (`tests/test_cl807_cache_pair_and_staleness.py`, 16 nodes). Run by hand on a `git archive`
+of HEAD 51457564's `adaptive_apex`, `config`, `scripts` and `tools`: **15 failed and 1 passed**. The one that
+passed is the twin `test_a_series_not_served_here_reads_the_pair_on_disk`, green before and after, as a twin
+must be. On the build, 16 passed. `fix_loop.py prove` refused with *"CL-807 is not a live row in the queue
+(state absent); only the checker opens rows"*, the same limit as CL-882 and CL-1003.
+
+**Contract, scored by hand** (`fix_loop.py contract` refuses for the same reason).
+- *Goes quiet:* none at once. The promotion is held.
+- *Changes:* `stale_missing_bars` `would_refuse` entries on the next gate record name the judging day.
+- *Must not move:* `refused_by` on any record, the creation verdicts, and `stale_age_days` (GATING, 30).
+- *By:* the first nightly from a release carrying this commit.
+
+**Break-test of the build itself (the seven items).**
+- *Reused holdout, hindsight labels, small N, cost differences:* not applicable; nothing is fitted or priced.
+- *Uncounted trials:* the three registered runs are carried in sections 12, 14 and 16.
+- *A settled ruling it re-opens:* none. F03 sub-ruling 1 is the promotion route, and it is followed: the
+  promotion is held.
+- *An existing module it duplicates:* none. It extends CL-351's census and CL-359's joint read rather than
+  building beside them.
+
+**Simulation leg:** the gate of section 16 (`scripts/mc_cl807_staleness_sessions_v3.py`, GREEN). No figure moved
+in the build, so no new simulation is owed.
+
+**Agreement:** the build adds no leg. Code, record and research agree as in section 16. The code now reads the
+judging day the research recommended, behind the record's SHADOW state the ruling governs.
