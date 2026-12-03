@@ -118321,3 +118321,29 @@ LEFTOVERS:
 - a ruling of his that chose a different option than the one built still reads his, and no note is asked — `LIMIT — option mismatch not compared here`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Build 6d660fb0: `adaptive_apex/governance/provisional_build.py`. Build 4c0dcb56: `adaptive_apex/governance/handoff_check.py`. Plants and note 11edff9d: `tests/test_cl1051_ratified_not_self_resolved.py`, `research/R-CL1051-ratified-not-self-resolved.md`, `research/cl1051/measure.py`.
+
+## Addendum 1577 — F130 / CL-516: R-CL516-1's three moves, RATIFIED in addendum 1542 item 8, landed at ec66411c. F59's gate leaves the accepted-reds list with its reader and its test_cl474 fixtures, and O-1 (a) is recorded (session A4, worktree wt-A4; 2026-12-03)
+
+**The ruling.** Addendum 1542 item 8, Hussain, *"the 20 that have gon through th four stp methods are all ratified"*: *"R-CL516-1 (CL-516, `research/R-F130-f59-gate-registration.md`): F59's gate re-registered as O5, as built (4abfcd5d); the accepted-reds entry, `_f59_print` and test_cl474's GF59 fixtures move with it. O-1 in the same note: option (a), Rule A kept as ruled, with the measured power figure recorded."* The provisional build (addendum 1519) left the entry in place as a stated deviation from O5 (g), because removing a ruling's accepted RED is that ruling's own act. This addendum is that act.
+
+**Built, at ec66411c.**
+- `adaptive_apex/governance/accepted_reds.py`: the `scripts/mc_f59_regime_proposals.py` entry (R-CL203-2, addendum 1058, *"every check leaves the list only by CL-516's build"*) is removed from `ACCEPTED`. `_f59_print` leaves `READERS` and the module, because the entry was its only caller (`red_clauses` reads by entry). Since 4abfcd5d the reader had no longer parsed the gate's print: the twin line now reads `green twin at most the size band top on` and the discrimination line `size X% at most 0.1; power at a level step ...`. A dated comment sits where the entry was.
+- `tests/test_cl474_accepted_reds.py`, edited by function identity: the fixture `F59_RED_AT_HEAD`, the helper `_f59` and six reader tests leave with the reader they tested. The six are `test_f59_reader_reads_the_heads_print_red_on_the_ruled_checks_and_the_hindsight_plant`, `test_twin_f59_red_on_only_its_ruled_checks_reads_accepted_with_its_ruling`, `test_plant_f59_red_on_the_unruled_hindsight_plant_fails_naming_it`, `test_plant_f59_red_on_any_other_plant_or_a_broken_determinism_fails_naming_each`, `test_f59_discrimination_reads_red_on_each_of_its_three_conditions_and_green_inside_them` and `test_f59_an_unreadable_print_or_red_with_every_check_true_is_a_clause_no_entry_accepts`. The entry-list pin drops GF59, leaving fifteen entries, with a dated note in its docstring.
+- RED plant `test_plant_f59_gate_has_left_the_list_on_r_cl516_1_and_a_red_run_now_fails`: FAILED on 49bb0279, passes after. GREEN twin `test_twin_f59_gate_is_green_on_its_registration_so_the_entry_excused_nothing`: passes before and after. The entry excused nothing in use: the gate at 49bb0279 reads GREEN, 16 of 16 plants RED, registration matching the live code, byte-identical twice (`research/cl516/mc_f59_at_49bb0279.txt`, 5 m 48 s).
+- O-1 (a): Rule A is kept as ruled, and nothing is built. The measured power figure is recorded in the research note's dated note of today: at the level changes the estate shows, the live occasion fires on 2-17% of worlds (section 12).
+
+**What it does that the check does not require (R3).** It removes a reader that could no longer parse its gate. Under the old entry, a future RED from F59 would have read UNREADABLE. Now it reads as any unlisted gate does: FAIL, "no accepted-RED entry".
+
+**Not in this act.** The PROVISIONAL wording in `scripts/mc_f59_regime_proposals.py`'s docstring and in `tests/test_f59_regime_proposals.py` comments is left as written. Both are dated records of the build, not claims about the ruling. F65's gate is unmoved.
+
+**Tests.**
+- test_cl474: 41 collected and 41 passed before, 37 and 37 after (-6 +2, each named above).
+- Focused (`tools/suite_time.py focused --run`, test-select-4, 4 test files): 104 collected, 104 passed (`research/cl516/focused_run.txt`).
+- The closure set was not run (FIX_DRILL's 2026-11-13 rule: the close runs it).
+
+RULINGS: R-CL516-1 and O-1 (a) RATIFIED by Hussain in addendum 1542 item 8; this addendum carries out the moves that item named. Nothing new is ruled or resolved on his behalf.
+
+LEFTOVERS:
+- the provisional build's deviation is closed — `FIXED CL-516 accepted-reds move`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Build ec66411c: `adaptive_apex/governance/accepted_reds.py`, `tests/test_cl474_accepted_reds.py`, `research/R-F130-f59-gate-registration.md`, `research/cl516/mc_f59_at_49bb0279.txt`, `research/cl516/focused_run.txt`.
