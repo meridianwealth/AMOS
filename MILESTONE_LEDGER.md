@@ -118656,3 +118656,15 @@ RULINGS: CL-401 RULED by Hussain, *"yes to both"* (R-CL401-1: (b-M21) with (7) L
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1589 — R-CL799-1 RULED by Hussain, "r-b approved": the measured effective breadth in Z3's done-when is B_w = (Σu)²/(uᵀRu), u = weight × volatility, 4.043 on the stores, not the representative rank (session amos-assistant; 2026-12-03)
+
+**What was presented.** R-CL799-1 (F13 / CL-799; note `research/R-CL799-1-measured-breadth-four-steps.md`, ask_readiness READY: prereg d1180f36, results bae27bdc, verify 53/53 claims checked; four steps by A10, dated note under addendum 1327). The reading as built took the held book's representative rank, 12.805, as "the measured effective breadth". For any weighted book, M0's B in `years_to_evidence` is exactly B_w = (Σu)²/(uᵀRu) with u = weight × volatility; on the stores the held book is 24 members and B_w reads 4.043, equal to the realised scaling, window range 3.63 to 5.69, so the representative rank is 3.2x generous. The gate `scripts/mc_cl799_breadth_form.py` (alone at f3928d3f) recovers B_w to 1-2% on three seeds and misses with the representative rank by 1.3x to 5.4x: ADOPT R-b. The years barely move (23.8 / 10.6 / 3.8 / 1.5 at the ruled two-sided convention, against about 24.2 / 10.8 / 3.9 / 1.5). Stated before the word: no code, constant or decision path changes; the three external sources read SUMMARY-ONLY on re-fetch.
+
+**What is ruled.** Hussain, verbatim: *"r-b approved"*. R-b: Z3's measured effective breadth is B_w, PROVISIONAL no longer. The M00-notes beside-note owed the corrected statistic stays A10's leftover.
+
+RULINGS: CL-799 RULED by Hussain, *"r-b approved"* (R-CL799-1: R-b, B_w = (Σu)²/(uᵀRu), 4.043 on the stores).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
