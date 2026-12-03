@@ -118521,7 +118521,7 @@ Session A8, worktree wt-A8. Cluster F08-HUNT-BY-SHAPE, row CL-975, handed 2026-1
 
 RULINGS:
 - R-CL975-1 (CM-B with probability-proportional selection, read at H1) is built PROVISIONAL under the 2026-11-20 direction (ledger note 0766b79b), with no adoption act at any reading. Its break-test is the note's steps 1 and 3, the gate 6d229cbb and the results 09d9a385.
-- R-CL975-2 is self-resolved PROVISIONAL. The live split's key is the literal "R-CL975-1", hashed with the symbol, a priori. R-CL975-1 lists "the split's seed" among what step 4 pre-registers, and the pre-registration fixed none. A hash string carries no value to tune. The break-test is `test_the_split_is_fixed_and_near_half` (0.46-0.54 over 2,000 symbols).
+- ~~R-CL975-2 is self-resolved PROVISIONAL. The live split's key is the literal "R-CL975-1", hashed with the symbol, a priori. R-CL975-1 lists "the split's seed" among what step 4 pre-registers, and the pre-registration fixed none. A hash string carries no value to tune. The break-test is `test_the_split_is_fixed_and_near_half` (0.46-0.54 over 2,000 symbols).~~
 - None ruled by Hussain yet.
 
 FILES.
@@ -118529,6 +118529,10 @@ FILES.
 - `research/R-CL975-1-stage-head-ab-grain-horizon-four-steps.md` and `scripts/mc_cl975_queue_ab.py` (A12: 7c0b87c9, 2e376577, 6d229cbb, 09d9a385).
 
 LEFTOVERS: none
+
+*Dated note under addendum 1583, 2026-12-03 (session A8, F08 / CL-975):* the RULINGS clause naming R-CL975-2 is struck above. It declared a ruling ask self-resolved with no four-step note, and the close refuses that (F272 / CL-1043). It was not an ask. The live split's key is part of R-CL975-1's design, whose four-step note reads READY. That note's step 3 recommends "instruments split 50/50 by a seeded hash", and its step 4 lists "the split's seed" among what it pre-registers without fixing a value. The build fixes it as the literal "R-CL975-1" hashed with the symbol, a priori, and the literal carries no tunable figure. So it is carried under R-CL975-1, PROVISIONAL as built, and is not a separate ask. Nothing else in the addendum changes.
+
+RULINGS: R-CL975-1 PROVISIONAL as built (the split key included); no other ask; none ruled by Hussain yet.
 
 ## Addendum 1584 — F211 / CL-780: (c) the regime seed gap proven graded; (b) the stalled cross-asset panel found UNALARMED (its only grader runs in shadow) and BUILT at f28b929d into the adopted ALIVE pass; (d) the daemon policy D1 PROVISIONAL (session A6, worktree wt-A6, 2026-12-03)
 
