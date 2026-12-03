@@ -1,0 +1,318 @@
+{
+ "gate": "mc_cl799_breadth_form",
+ "prereg": "d1180f36",
+ "R24": {
+  "plants": [
+   "P-REPRANK-W2"
+  ],
+  "twin": "T-BW-W2",
+  "red": [
+   "P-REPRANK-W2: the representative rank in W2 (n 24, one factor, rho 0.15) must read median |log err| above log 1.5, else the run is VOID"
+  ],
+  "green": [
+   "T-BW-W2: B_w in W2 must read median |log err| at most log 1.10",
+   "decision: B_w median |log err| at most log 1.10 in every world, and below the representative rank's in at least 95% of draws where n >= 12, on every seed"
+  ],
+  "same_path": "plant and twin are the same draws of the same world W2, through the same estimate() call",
+  "seeds": {
+   "fixed": [
+    799,
+    20261203
+   ],
+   "fresh": "passed as --seed, distinct from both (pre-registered at d1180f36)"
+  }
+ },
+ "runs": [
+  {
+   "seed": 799,
+   "worlds": {
+    "W1": {
+     "n": 24,
+     "median_abs_log_err": {
+      "B_w": 0.0188,
+      "count18": 0.3059,
+      "rep_rank": 1.0433
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0371,
+      "count18": 0.4941,
+      "rep_rank": 1.2329
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W2": {
+     "n": 24,
+     "median_abs_log_err": {
+      "B_w": 0.0174,
+      "count18": 0.1483,
+      "rep_rank": 1.4934
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0362,
+      "count18": 0.2607,
+      "rep_rank": 1.589
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W3": {
+     "n": 24,
+     "median_abs_log_err": {
+      "B_w": 0.0146,
+      "count18": 0.0673,
+      "rep_rank": 1.688
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0334,
+      "count18": 0.1149,
+      "rep_rank": 1.7316
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W4": {
+     "n": 12,
+     "median_abs_log_err": {
+      "B_w": 0.0139,
+      "count18": 0.1865,
+      "rep_rank": 1.0714
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0351,
+      "count18": 0.3773,
+      "rep_rank": 1.2679
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W5": {
+     "n": 5,
+     "median_abs_log_err": {
+      "B_w": 0.0104,
+      "count18": 0.2082,
+      "rep_rank": 0.635
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.028,
+      "count18": 0.4315,
+      "rep_rank": 0.8677
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W6": {
+     "n": 24,
+     "median_abs_log_err": {
+      "B_w": 0.0146,
+      "count18": 0.1207,
+      "rep_rank": 0.2597
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.03,
+      "count18": 0.2204,
+      "rep_rank": 0.3501
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    }
+   },
+   "plant_P-REPRANK-W2_red": true,
+   "twin_T-BW-W2_green": true,
+   "rule1": true,
+   "rule2": true,
+   "void": false
+  },
+  {
+   "seed": 20261203,
+   "worlds": {
+    "W1": {
+     "n": 24,
+     "median_abs_log_err": {
+      "B_w": 0.0129,
+      "count18": 0.278,
+      "rep_rank": 1.028
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0373,
+      "count18": 0.4929,
+      "rep_rank": 1.2204
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W2": {
+     "n": 24,
+     "median_abs_log_err": {
+      "B_w": 0.0134,
+      "count18": 0.1419,
+      "rep_rank": 1.4882
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0285,
+      "count18": 0.2597,
+      "rep_rank": 1.6084
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W3": {
+     "n": 24,
+     "median_abs_log_err": {
+      "B_w": 0.0129,
+      "count18": 0.0712,
+      "rep_rank": 1.6924
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0328,
+      "count18": 0.1296,
+      "rep_rank": 1.7464
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W4": {
+     "n": 12,
+     "median_abs_log_err": {
+      "B_w": 0.0133,
+      "count18": 0.1922,
+      "rep_rank": 1.0773
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0339,
+      "count18": 0.4069,
+      "rep_rank": 1.2874
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W5": {
+     "n": 5,
+     "median_abs_log_err": {
+      "B_w": 0.0096,
+      "count18": 0.2016,
+      "rep_rank": 0.6311
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0284,
+      "count18": 0.4133,
+      "rep_rank": 0.8314
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W6": {
+     "n": 24,
+     "median_abs_log_err": {
+      "B_w": 0.0137,
+      "count18": 0.12,
+      "rep_rank": 0.2544
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0359,
+      "count18": 0.243,
+      "rep_rank": 0.3734
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    }
+   },
+   "plant_P-REPRANK-W2_red": true,
+   "twin_T-BW-W2_green": true,
+   "rule1": true,
+   "rule2": true,
+   "void": false
+  },
+  {
+   "seed": 2026120310,
+   "worlds": {
+    "W1": {
+     "n": 24,
+     "median_abs_log_err": {
+      "B_w": 0.0185,
+      "count18": 0.2874,
+      "rep_rank": 1.0296
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.044,
+      "count18": 0.5246,
+      "rep_rank": 1.2538
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W2": {
+     "n": 24,
+     "median_abs_log_err": {
+      "B_w": 0.0132,
+      "count18": 0.1399,
+      "rep_rank": 1.4689
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0326,
+      "count18": 0.2892,
+      "rep_rank": 1.6221
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W3": {
+     "n": 24,
+     "median_abs_log_err": {
+      "B_w": 0.0094,
+      "count18": 0.0668,
+      "rep_rank": 1.6883
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0247,
+      "count18": 0.1222,
+      "rep_rank": 1.7455
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W4": {
+     "n": 12,
+     "median_abs_log_err": {
+      "B_w": 0.0126,
+      "count18": 0.1994,
+      "rep_rank": 1.0749
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0386,
+      "count18": 0.3962,
+      "rep_rank": 1.278
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W5": {
+     "n": 5,
+     "median_abs_log_err": {
+      "B_w": 0.0115,
+      "count18": 0.2038,
+      "rep_rank": 0.6235
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0272,
+      "count18": 0.4828,
+      "rep_rank": 0.9009
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    },
+    "W6": {
+     "n": 24,
+     "median_abs_log_err": {
+      "B_w": 0.0158,
+      "count18": 0.1264,
+      "rep_rank": 0.2582
+     },
+     "p90_abs_log_err": {
+      "B_w": 0.0335,
+      "count18": 0.2036,
+      "rep_rank": 0.3425
+     },
+     "B_w_beats_rep_rank_share": 1.0
+    }
+   },
+   "plant_P-REPRANK-W2_red": true,
+   "twin_T-BW-W2_green": true,
+   "rule1": true,
+   "rule2": true,
+   "void": false
+  }
+ ],
+ "verdict": "ADOPT R-b",
+ "replay": {
+  "members": 24,
+  "common_dates": 2886,
+  "B_w": 4.043,
+  "count18": 4.295,
+  "rep_rank": 12.805,
+  "step3_B_w": 4.043
+ }
+}

@@ -3,7 +3,7 @@
 Cluster F13-BREADTH-AND-THEME, row CL-799 (register row Z3 `M14-BREADTH-RESTATED`). Session A10,
 worktree wt-A10, 2026-12-03.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 Why this note exists. Addendum 1327 (2026-11-19) put R-CL799-1 IN FORCE as built, "per amos-assistant
 2026-11-19", owing the four steps before any ask. Its note `research/R-CL799-breadth-restated.md` is not a
@@ -283,3 +283,58 @@ re-run with changed worlds or bars.
 
 The gate also recomputes B_w on the live held book (common window). It reports the result beside step 3's
 4.043. A difference means the book moved. It is reported and is NOT a criterion.
+
+## 5. Step 4 results, against the pre-registration at d1180f36 (gate committed alone at f3928d3f)
+
+**Simulation leg:** scripts/mc_cl799_breadth_form.py (R24 literal; run at f3928d3f, output
+`research/R-CL799-1-gate/run_f3928d3f.json`, seeds 799, 20261203 and fresh 2026120310).
+
+**Verdict by the pre-registered rule: ADOPT R-b.** Both clauses held on every seed. Neither run was void:
+the RED plant read RED and the GREEN twin read GREEN on all three seeds.
+
+Median |log err| (all three seeds, range):
+
+| World | n | B_w (R-b) | n²/1ᵀR1 | representative rank (reading in force) | B_w beats rep rank |
+|---|---|---|---|---|---|
+| W1 factor ρ 0.05 | 24 | 0.013–0.019 | 0.278–0.306 | 1.028–1.043 (≈2.8x) | 100% |
+| W2 factor ρ 0.15 (RED plant / GREEN twin) | 24 | 0.013–0.017 | 0.140–0.148 | **1.469–1.493 (≈4.4x)** | 100% |
+| W3 factor ρ 0.30 | 24 | 0.009–0.015 | 0.067–0.071 | 1.688–1.692 (≈5.4x) | 100% |
+| W4 factor ρ 0.15 | 12 | 0.013–0.014 | 0.187–0.199 | 1.071–1.077 (≈2.9x) | 100% |
+| W5 factor ρ 0.15 | 5 | 0.010–0.012 | 0.202–0.208 | 0.624–0.635 (≈1.9x) | 100% |
+| W6 clustered | 24 | 0.014–0.016 | 0.120–0.126 | 0.254–0.258 (≈1.3x) | 100% |
+
+The tolerances were log 1.10 = 0.095 (twin and rule 1) and log 1.5 = 0.405 (plant).
+
+**Store replay (reported, not a criterion):** the live held book, 24 members, 2,886 common dates:
+B_w 4.043, equal to step 3's 4.043; n²/1ᵀR1 4.295; representative rank 12.805. The book has not moved since
+step 1.
+
+What the results add:
+- The representative rank's error is not a small-sample effect. It is a different quantity: it grows with
+  n and with a common factor, and it is closest where the structure is CLUSTERED (W6, 1.3x). That
+  explains why it sat near the realised scaling on 11-19's five weakly correlated members. It was right
+  there by structure, not by definition.
+- n²/1ᵀR1 misses by 7–36% because it ignores the book's weights. That confirms step 2's point: the count
+  must be the book AS WEIGHTED, so R-d is rejected on evidence as well as on argument.
+- B_w's error at T = 2,886 is 1–2% (sampling only). Its real uncertainty on our stores is the WINDOW
+  (3.63 to 5.69, section 3.1), which the simulation does not model. That range stays beside the headline.
+
+**Agreement:** the three legs agree. The code's own consumer (`years_to_evidence`) needs the variance
+count, which step 1 proved by identity on our stores. The literature's one full-text formula source
+(Medo et al.) says the variance count *"is different from the inverse participation ratio"*. The
+simulation recovers B_w to 1–2% and misses with the representative rank by 1.3x to 5.4x. **They disagree
+in one place:** Polakow & Gebbie take an eigenvalue count as the law's N. Measured against a book's Sharpe,
+that count fails here. They never tested it against a Sharpe.
+
+### 5.1 What this does to R-CL799-1
+
+R-CL799-1 as put in force (addendum 1327: *"the measured breadth is the held book's representative
+rank"*) is **CORRECTED** by these four steps. The reading becomes: **the measured effective breadth is B_w
+= (Σu)²/(uᵀRu) on the held book as weighted, over its members' common aligned window (4.04 on
+2026-12-03, window range 3.63 to 5.69), with n²/1ᵀR1, D-a (the traded pair) and the representative rank
+(labelled as dimensionality) beside it, dated and with its members named.** At the ruled two-sided
+convention this gives 23.8 / 10.6 / 3.8 / 1.5 years at per-stream Sharpe 0.2 / 0.3 / 0.5 / 0.8.
+
+That is close to addendum 1327's restated table, by the coincidence explained in section 3.4. The record
+needing a correction is the STATISTIC NAMED, not the years. No code, constant or decision path changes
+(R-CL799-3 untouched).
