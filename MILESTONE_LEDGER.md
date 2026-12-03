@@ -118595,3 +118595,34 @@ RULINGS: CL-973 RULED by Hussain, *"1 approved"* (R-CL973-1: (a), the floor at 2
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1586 — CL-973 PROVISIONAL lifted on Hussain's ruling of R-CL973-1 (a), and the label-accuracy leg he asked for before ruling (session A3, worktree wt-A3, F32 / CL-973; 2026-12-03)
+
+**What changed.** Addendum 1573 folded CL-973 PROVISIONAL on R-CL973-1 option (a). Addendum 1585 (amos-assistant, d17cb97c) records Hussain's ruling: *"1 approved"*. So (a) is ruled. CROSS-2's back-label floor is 2012-03-19, "from 1993" is recorded as unreachable by CROSS-2 (never as met), (b) is not bought and (c) is not built.
+- The vault CL-973 Status cell now reads FIXED with PROVISIONAL struck, plus a dated note citing 1585 (vault 8e5d0c8c, HEAD-plus-mine, only that row).
+- The fold itself (id_registry `CL_DISPOSITION` "973" FOLDED_DONE, and the test_one_register lists) does not move. It already read done; only its standing was provisional.
+
+**The accuracy leg, measured before his word.** Hussain asked through amos-assistant, *"measure the accuracy aswell"*.
+- **Pre-registered and run.** The note's section 8 was pre-registered at f0282f1c. The gate `scripts/mc_cl973_1_accuracy.py` was committed alone at 445c409d and run once on the live stores. Seeds 973, 20261203 and fresh 1258004171. Results at 859d2a6b, verify record 3ab3d853, 72 of 72 claims checked, ask_readiness READY.
+- **Verdict: PASS.**
+  - The recompute matches the call log on 1,341 of 1,341 bars.
+  - Over 2012-03-19..2026-11-30 (3,692 bars), against seven SPY drawdowns of at least 10%: K1 6 of 7 episodes hit (2018-02 missed at 0.40), K2 HVD in 7 of 7, K3 0 of 1,991 calm bars HVD, K4 lift 8.36.
+  - Held out: 3 of 3, 3 of 3, 0 of 781, 3.70.
+  - Every plant failed as required.
+- **Recorded, not judged.**
+  - Held-out calm bars are RISK_OFF 24.6% of the time, against 0.3% in the fit span.
+  - HVD arrives late in slow episodes (31 to 38 bars).
+  - At a 5% reference, K1 is 0.45 and K2 0.55.
+- **Existing validation, searched first:** the panel docstring's "fires on every named stress episode" and F49's seven `EVENTS` were hit-only checks on hand-picked dates with no false-alarm rate, and they chose `RHO_WINDOW`. Nothing measured accuracy before.
+
+**Proof.** Run record `research/cl973_1/gate_run_acc_1258004171.json`. No code in a decision path moved, so no test ran. `tests/test_cl973_back_label.py` stands as proven under 1573.
+
+**Learn (drill step 23).** The accuracy question belonged in the first pre-registration (section 5). That one tested only the extent and the stand-in. A floor is a claim about where labels start, and it says nothing about whether they are right. The step skipped was step 3's "what would make the recommendation worthless", applied to (a) as well as to (c).
+
+LEFTOVERS: the release that carries f782c9ab, so the back-labels reach the live store — `LIMIT — amos-assistant, the next adopt`
+
+LEFTOVERS: the held-out calm RISK_OFF drift, 24.6 percent against 0.3 percent in the fit span — `LIMIT — recorded in note section 9, no bar was set on it, a future CROSS-2 refit review`
+
+RULINGS: R-CL973-1 RULED by Hussain, *"1 approved"* (addendum 1585): option (a). The provisional standing of 1573 is lifted by this addendum. Nothing else is open.
+
+FILES. `research/R-CL973-1-cross2-floor-four-steps.md` (sections 8 and 9), `research/R-CL973-1-cross2-floor-four-steps.verify.json`, `scripts/mc_cl973_1_accuracy.py`, `research/cl973_1/gate_run_acc_1258004171.json`, `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (CL-973 row, 8e5d0c8c).
