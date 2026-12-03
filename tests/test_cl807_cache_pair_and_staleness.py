@@ -50,22 +50,45 @@ def test_a_judging_day_before_the_fetch_is_unmeasurable_never_fresh():
     assert got.value is None and "UNMEASURABLE" in got.why
 
 
-def test_the_gate_reads_staleness_at_the_day_it_is_given_and_stays_shadow():
+# Dated edit, 2026-12-03 (session A9): `test_the_gate_reads_staleness_at_the_day_it_is_given_and_stays_shadow`
+# RETIRED by function identity. It pinned the promotion HELD while R-CL807-1 was unruled; Hussain
+# ruled "yes" (ledger addendum 1590) and the config flip landed with this edit. Its successor
+# below proves the same reading GATES.
+_CLOSES = [(f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}", 100.0 + i) for i in range(280)]
+
+
+def _decide(sidecar, as_of=None):
     from adaptive_apex.research import data_gate as dg
     from adaptive_apex.research import gate_authority as ga
+    return dg.decide(instrument="AAA@1d", symbol="AAA.US", interval="1d",
+                     dated_closes=_CLOSES, window_bars=60, interval_seconds=86400,
+                     registry=ga.load("."), sidecar=sidecar, as_of=as_of)
+
+
+def test_the_ruled_staleness_check_gates_at_every_interval_beside_the_30_day_backstop():
+    from adaptive_apex.research import gate_authority as ga
     reg = ga.load(".")
-    assert reg.spec("stale_missing_bars").state_at("1d")[0] == ga.SHADOW, \
-        "the promotion waits on R-CL807-1; flip it only by its own dated edit"
-    closes = [(f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}", 100.0 + i) for i in range(280)]
-    sc = _sidecar("2026-10-16", "2026-10-16")
-    d = dg.decide(instrument="AAA@1d", symbol="AAA.US", interval="1d", dated_closes=closes,
-                  window_bars=60, interval_seconds=86400, registry=reg, sidecar=sc, as_of=J)
+    for iv in ("15m", "1h", "4h", "8h", "1d"):
+        assert reg.spec("stale_missing_bars").state_at(iv)[0] == ga.GATING, iv
+        assert reg.spec("stale_age_days").state_at(iv)[0] == ga.GATING, iv
+
+
+def test_a_never_refetched_series_is_refused_at_the_judging_day():
+    """PLANT (RED before the flip: the reading only recorded): the gate
+    REFUSES on the missing-bars check at J."""
+    d = _decide(_sidecar("2026-10-16", "2026-10-16"), as_of=J)
+    assert d.refused_by is not None, [f.check for f in d.findings if f.breach]
+    assert d.refused_by.check in ("stale_missing_bars", "stale_age_days")
+    assert any(f.check == "stale_missing_bars" and f.breach and f.state == "GATING"
+               for f in d.findings)
+
+
+def test_a_fresh_series_is_not_refused_by_the_staleness_check():
+    """TWIN: fetched on J with the previous session's bar."""
+    d = _decide(_sidecar(J, "2026-11-24"), as_of=J)
     f = next(x for x in d.findings if x.check == "stale_missing_bars")
-    assert f.breach is True and f in d.would_refuse
+    assert f.breach is False
     assert d.refused_by is None or d.refused_by.check != "stale_missing_bars"
-    d0 = dg.decide(instrument="AAA@1d", symbol="AAA.US", interval="1d", dated_closes=closes,
-                   window_bars=60, interval_seconds=86400, registry=reg, sidecar=sc)
-    assert next(x for x in d0.findings if x.check == "stale_missing_bars").breach is False
 
 
 def test_the_creation_gate_threads_its_run_day_into_the_gate():

@@ -108,21 +108,46 @@ checks:
         four seeds; records under artifacts/mc_cl415_sibling_identity/
       registered: "2026-10-28 (this file; pre-registration sha1 in prereg_sha1.txt)"
 
+  # Dated edit, 2026-12-03 (F103 / CL-807 (c), session A9): PROMOTED SHADOW
+  # to GATING, as Hussain RULED R-CL807-1 "yes" (O5), ledger addendum 1590.
+  # The reading is taken at the JUDGING day (creation_gate threads run_on as
+  # `as_of`, built 3ba8a402, addendum 1572). The line and the tolerance are
+  # unchanged (one venue session, the same at every interval: no new number).
+  # The evidence keys below now carry the judging-day reading's evidence, the
+  # third registered run (a561ec08, gate 6539a1c9, GREEN; runs 1 and 2 RED on
+  # population defects); the at-fetch plants of 2026-10-12 are kept in
+  # `plants`. stale_age_days (30) stays GATING as the interval-blind backstop.
+  # The live loop reads this file from releases/current: the flip reaches it
+  # at the next ADOPT of a release carrying this commit, never before.
   stale_missing_bars:
     kind: DEFECT
     line: 0
     compare: above
     intervals: [all]
-    state: SHADOW
+    state: GATING   # PROMOTED 2026-12-03, R-CL807-1 ruled "yes" (addendum 1590)
     gap: DEFECT_REFETCH
     basis: >-
       data_vendors/freshness.py's own rule (missing newest bars against the
-      venue calendar, tolerance one session); the value is the excess over
-      that tolerance
+      venue calendar, tolerance one session), read at the JUDGING day
+      (data_defects.staleness as_of = the loop's run_on); the value is the
+      excess over that tolerance
     evidence:
-      plants: "B_plants.json stale tail 10 days: 19 of 19"
+      plants: >-
+        judging day: scripts/mc_cl807_staleness_sessions_v3.py, P1
+        never-refetched 50 of 50 refused, P2 a 3-day intraday line raises 67
+        false alarms on 3,935 healthy files against 0 here, P3 20-day dead
+        tail 50 of 50 refused, seeds 20261129 and 7; at fetch (2026-10-12):
+        B_plants.json stale tail 10 days: 19 of 19
       clean_false_alarms: 0
-      registered: "2026-10-12 (this file)"
+      passes_adjudicated: >-
+        each of the 14 series-intervals newly refused adjudicated one by one
+        (DEFECT_LAG 5, DEFECT_DEAD 4, UNDETERMINED 5, clean false alarm 0) and
+        I4 PASS, no same-interval pass on or after a refused series' last bar
+        (artifacts/mc_cl807_staleness_sessions_v3/run_2026-11-29_seeds_20261129_7.json;
+        research/R-CL807-cache-readers-and-staleness.md section 16)
+      registered: >-
+        2026-10-12 (this file); the judging-day reading pre-registered
+        2026-11-29 (cb700c59, 87314e39, a561ec08) before its runs
   # Dated edit, 2026-12-03 (F103 / CL-807 (c), session A9, PROVISIONAL on
   # R-CL807 O5, research/R-CL807-cache-readers-and-staleness.md sections
   # 10-16): the reading is now taken at the JUDGING day (creation_gate
@@ -130,10 +155,11 @@ checks:
   # line and tolerance are unchanged (one venue session at every interval; no
   # new number). The evidence below is the judging-day reading's, from the
   # third registered run (a561ec08, gate 6539a1c9, GREEN; runs 1 and 2 RED
-  # on population defects, sections 12 and 14). PROMOTION IS HELD: `state`
-  # stays SHADOW until Hussain rules R-CL807-1; the flip is this one word,
-  # carried by its own dated edit, and stale_age_days (30) stays GATING as
-  # the interval-blind backstop either way.
+  # on population defects, sections 12 and 14). ~~PROMOTION IS HELD: `state`
+  # stays SHADOW until Hussain rules R-CL807-1; the flip is this one word,~~
+  # (struck 2026-12-03: RULED "yes", addendum 1590; flipped by the dated edit
+  # above the check) carried by its own dated edit, and stale_age_days (30)
+  # stays GATING as the interval-blind backstop either way.
   #   judging_day_plants: >-
   #     scripts/mc_cl807_staleness_sessions_v3.py, P1 never-refetched 50 of 50
   #     refused, P2 3-day intraday line 67 false alarms on 3,935 healthy vs 0,
