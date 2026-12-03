@@ -81,9 +81,13 @@ def draw(rng: random.Random) -> dict:
                 break
             o, v = rng.choice(opts), rng.choice(VALUES)
             words += [f"{o}={v}"] if o.startswith("--") and rng.random() < 0.5 else [o, v]
+        dash = name in DASHDASH and rng.random() < 0.3
         if name == "timeout":
-            words.append("60")
-        if name in DASHDASH and rng.random() < 0.3:
+            # v2 (pre-registered 1ee8fd73): GNU's "timeout [option]... duration command [arg]..." ends options
+            # BEFORE the DURATION. v1 drew `timeout 60 -- X`, which runs a program named `--` (110 of 110 v1
+            # misses, research/rcl768_1/step4_miss_classes.json); the draw order is otherwise v1's.
+            words += (["--", "60"] if dash else ["60"])
+        elif dash:
             words.append("--")
         parts.append(words)
         names.append(name)
