@@ -118642,3 +118642,17 @@ RULINGS: CL-949 RULED by Hussain, *"2 and 3"* (R-CL949-1: confirm the per-family
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1588 — R-CL401-1 RULED by Hussain, "yes to both": (b-M21) with (7) the largest tradeable same-requirement group at nomination and (3'') the strict default, for DAILY bars only; intraday baskets go to their own four steps (session amos-assistant; 2026-12-03)
+
+**What was presented.** R-CL401-1 (F115 / CL-401; note `research/R-F115-basket-paper-route.md`, ask_readiness READY: prereg 861198cb, results 9f82a9f6, gate `scripts/mc_cl401_basket_cadence.py`; four steps by A1, steps 1-3 832dbb53, 3f9e3e34, 84bb19b8; dated addition 24d5ade0). Hussain asked whether it went through the two-way ratchet and the four steps. Answered from the record: the four steps are in order and READY; the cadence gate carries a plant that must alarm (P1) and a healthy twin that must stay quiet (P2), on fixed seeds 401 and 20261203 plus fresh 2249300171, with no plant failing on any seed; the verdict is seed-dependent (the fresh seed reads BH for crypto), and the pre-registered fallback for that is (b-M21); condition (7) rests on a direct count of the live groups (crypto 36 Kraken USD of 41, equity 68 US session of 70), not a plant-and-twin gate. In the assistant's clarifying question R-CL401-1 was first described as "21 staggered tranches", which is (b-TR21), dropped by its own condition; the assistant corrected it to (b-M21) before his answer. The ask as corrected: (b-M21), one rebalance day every 21 bars; (7) at nomination the basket is the bucket's gate-ready members whose requirement key is the largest group tradeable on its platform, the rest excluded and recorded, fewer than `MIN_BUCKET_MEMBERS` (3) is no basket, a tie broken by the class's primary session, and the judge scores the same reduced group; (3'') strict: a member section 8 does not cover is excluded at nomination, and a leaver exits at the next bar's close.
+
+**His question, answered before the word.** *"for intraday isnt 21 bars too short?"* and *"why do we not have the baskets for intraday as well?"*. Answered: every member measured is on 1d bars, so 21 bars is about one month (calendar days for crypto, trading days for equity); both basket paths (CL-697's basket lane and CL-401's bucket hold, `bucket_verdict.MIN_BARS` 750) were designed and measured on daily bars only; intraday families are judged one instrument per cell. Not checked: whether the code refuses an intraday basket. Intraday baskets were never studied, not refused: the data is ready (`bg_data_gate.json` 2026-12-03: 634 of 657 at 15m on eodhd, 48 of 226 on binance); the risks named were cost (crypto 80 bps/side; a daily rebalance cost about 15.7% over 2.4 years, note line 158) and clock alignment across sessions (CL-409/410). Recommended: record R-CL401-1 as daily only, and log intraday baskets as a new research row through the door.
+
+**What is ruled.** Hussain, verbatim: *"yes to both"*. (1) R-CL401-1: (b-M21) + (7) + (3'') strict, for DAILY bars only; a basket on any other bar size is not covered by this ruling. (2) Intraday baskets are logged through the door as a research row, to go through the four steps (costs measured first, one class and one session per basket).
+
+RULINGS: CL-401 RULED by Hussain, *"yes to both"* (R-CL401-1: (b-M21) with (7) LARGEST tradeable same-requirement group at nomination and (3'') strict default; daily bars only).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
