@@ -220,3 +220,54 @@ below. It edits nothing in the gate it runs.
 
 **Not counted.** The f12 solo re-score of the bollinger build, started 2026-12-03 15:18Z at 67bacae0 (before
 this pre-registration), is CL-1021's growth re-score, a different question. It is not a run of this test.
+
+## 5. Step 4 — results, against the pre-registration at ee11e772, gate f745cede
+
+**Runs.** `scripts/mc_r_cl1021_1_s1_break.py` at head f745cede (committed alone after ee11e772, not edited
+since). The gate under test was `scripts/mc_f12_station.py` at the pinned blob 16ec6346 (K4 checked by the
+wrapper). Inputs: run-on 2026-12-03, the live cache, read-only. Records:
+`artifacts/mc_r_cl1021_1_s1_break_2026-12-03/` (`summary_fixed.json`, `summary_fresh.json`, and each run's own
+gate record). Started about 16:50Z; the fresh seed finished 18:30Z, the fixed seed 19:39Z.
+
+| Run | Exit | Verdict | Failed | S1 cells | Prediction | Held |
+|---|---|---|---|---|---|---|
+| seed 20261020, clean | 0 | GREEN | none | **0** | GREEN, S1 0 | yes |
+| seed 20261020, `--plant-linear-mix` | 1 | RED | **S1** | **124** | RED, S1 124 | yes |
+| seed 20261020, `--plant-merge-on-holdout` | 1 | RED | S3, S4 | 0 | RED (S3) | yes (S4 also fires) |
+| seed 20261020, `--plant-single-linkage` | 1 | RED | S4 | 0 | RED (S4) | yes |
+| seed 20261020, `--plant-ledger-drops-exit-cost` | 1 | RED | D0 | 0 | RED (D0) | yes |
+| seed 20261020, `--plant-intake-blind` | 1 | RED | G1 | 0 | RED (G1) | yes |
+| seed 20261020, `--plant-overcharged` | 1 | **none: CRASHED** | — | — | RED (S2b) | **NO** |
+| seed 20261203, clean | 0 | GREEN | none | **0** | GREEN, S1 0 | yes |
+| seed 20261203, `--plant-linear-mix` | 1 | RED | **S1** | **124** | RED, S1 124 | yes |
+
+**Criteria, as registered:**
+- K1 PASS: both clean runs are GREEN with S1 0.
+- K2 PASS: both linear-mix runs are RED on S1, at 124 cells each, exactly step 1's count.
+- K3 PASS as registered (each other plant exits non-zero).
+- K4 PASS.
+- **The break-test PASSES, and recommendation (a) stands.**
+
+**The prediction that failed, and what it is.** `--plant-overcharged` did not read RED on S2b. It exited 1 with
+no verdict line. Reproduced the same day, its traceback ends at `station_doors.build`, `se.ensemble(...,
+charge=charge)`:
+
+*"TypeError: _plant_overcharged() got an unexpected keyword argument 'charge'"*
+
+- CL-361 (a+) (2a3f3a9c) added `charge` to `spec_ensemble.ensemble`, and the gate's plant was not given it. So
+  since 2026-11-17 that plant has been "caught" by crashing.
+- K3 counts exit codes, as the gate's own `--all-plants` does, which is why K3 passes. The registered
+  materiality applies: a K3 fault in a plant this ask did not touch is logged through the door, and K1/K2
+  stand on their own.
+- Logged **CL-1059** (K12, F118, owner A7; vault f08a7099, door lines 87bdee59). The same ruled build that left
+  S1 stale left this plant's signature behind.
+
+**Agreement:** the three legs agree:
+- step 1's store measurement (124 cells);
+- the sources (the old version is not the oracle after a specified change; the plant must be killed);
+- this gate (K1, K2 at two seeds).
+
+They disagree in one place: the gate's own `--all-plants` would have reported all plants caught, while the
+records show one crashed. That disagreement is CL-1059.
+
+**Not run, stated.** S2b's own plant could not be read here. S2b is not part of this ask.

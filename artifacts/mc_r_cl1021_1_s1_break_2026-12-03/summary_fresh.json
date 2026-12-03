@@ -1,0 +1,78 @@
+{
+ "R24": {
+  "green": [
+   "the clean run of the gate under test, at the fixed and the fresh seed: exit 0, GREEN, S1 0 (K1)."
+  ],
+  "red": [
+   "--plant-linear-mix (the station earns p * r, the arithmetic CL-362 superseded): the gate under test must exit non-zero with S1 in its failed list (K2). Read at the fixed and the fresh seed.",
+   "each other plant of the gate under test must exit non-zero (K3): its own R24 red list.",
+   "a gate file whose blob is not the pinned one: REFUSED before any run (K4)."
+  ],
+  "same_path": "every run is `scripts/mc_f12_station.py` itself, at the pinned blob, on the identical real cells, run-on and cache; plant and twin differ only by the one plant flag the gate itself defines.",
+  "seeds": {
+   "fixed": [
+    20261020
+   ],
+   "fresh": "--seed, run on the day (registered: 20261203)"
+  }
+ },
+ "cache_dir": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache",
+ "criteria": {
+  "K1": true,
+  "K2": true,
+  "K3": null,
+  "K4": true
+ },
+ "gate": "scripts/mc_f12_station.py",
+ "gate_blob": "16ec6346f2b85645970f3ad6acd7f2cbd3005774",
+ "head": "f745cede22d5041a4d4252c1c4f3cc0f3f0caae4",
+ "rows": [
+  {
+   "cells": 150,
+   "counts": {
+    "D0": "0",
+    "G1": "True",
+    "S0": "0",
+    "S1": "0",
+    "S2": "0",
+    "S2b_strictly_cheaper_cells": "124",
+    "S3": "0",
+    "S4": "0",
+    "S5": "0"
+   },
+   "failed": [],
+   "plant": null,
+   "rc": 0,
+   "seed": 20261203,
+   "tag": "seed20261203-clean",
+   "tail": "cells 150 (skipped 0); S0 0, S1 0, S2 0, S3 0, S4 0, S5 0, D0 0, S2b_strictly_cheaper_cells 124, G1 True\nB1 single linkage differs on 3 cells; S5 merged bets {'merged': 36, 'one_cluster': 30}\nB2 bets - members on VALIDATE: {'n': 145, 'mean': -0.00326, 'se': 0.00182, 't': -1.8, 'rule': 'adopt bets only if mean >= +1 se', 'adopt_bets': False}\n\nGREEN: S0-S5, D0, G1 OK\nrecord artifacts/mc_r_cl1021_1_s1_break_2026-12-03/mc_f12_station_seed20261203-clean.json\n",
+   "verdict": "GREEN"
+  },
+  {
+   "cells": 150,
+   "counts": {
+    "D0": "0",
+    "G1": "True",
+    "S0": "0",
+    "S1": "124",
+    "S2": "0",
+    "S2b_strictly_cheaper_cells": "56",
+    "S3": "0",
+    "S4": "0",
+    "S5": "0"
+   },
+   "failed": [
+    "S1"
+   ],
+   "plant": "--plant-linear-mix",
+   "rc": 1,
+   "seed": 20261203,
+   "tag": "seed20261203-plant-linear-mix",
+   "tail": "cells 150 (skipped 0); S0 0, S1 124, S2 0, S3 0, S4 0, S5 0, D0 0, S2b_strictly_cheaper_cells 56, G1 True\nB1 single linkage differs on 3 cells; S5 merged bets {'merged': 36, 'one_cluster': 30}\nB2 bets - members on VALIDATE: {'n': 145, 'mean': -0.00313, 'se': 0.00181, 't': -1.73, 'rule': 'adopt bets only if mean >= +1 se', 'adopt_bets': False}\n\nRED: S1  [planted: --plant-linear-mix]\nrecord artifacts/mc_r_cl1021_1_s1_break_2026-12-03/mc_f12_station_seed20261203-plant-linear-mix.planted-plant-linear-mix.json\n",
+   "verdict": "RED"
+  }
+ ],
+ "run_on": "2026-12-03",
+ "seed_mode": "fresh",
+ "verdict": "GREEN"
+}
