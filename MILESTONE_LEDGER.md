@@ -118122,3 +118122,11 @@ LEFTOVERS:
 - LIMIT — a family's point prior is false-testable on 8% to 15% of truly untestable daily rows, and a per-family lower bound is a new number, not measured
 - CL-965 (the six withheld entries get a reading once the table's unit is true of every entry)
 - CL-955 (a per-bar-size turnover table, which would let 1h cells be marked)
+
+*Dated note, 2026-12-03 (F258 / CL-949, session A12), under addendum 1571:* the first LEFTOVERS line of addendum 1571 leads with "PROVISIONAL", which is not a tag `handoff_check` reads (check L). The block is restated here with the line tagged FIXED; the other three lines are unchanged. The vault CL-949 row landed at b44688b4. Nothing above is changed.
+
+LEFTOVERS:
+- FIXED CL-949 (PROVISIONAL on R-CL949-1, awaiting Hussain's word, fallback named in addendum 1571)
+- LIMIT — a family's point prior is false-testable on 8% to 15% of truly untestable daily rows, and a per-family lower bound is a new number, not measured
+- CL-965 (the six withheld entries get a reading once the table's unit is true of every entry)
+- CL-955 (a per-bar-size turnover table, which would let 1h cells be marked)
