@@ -89,3 +89,65 @@ must ask what his account shows, and say what each answer decides.
 **What step 1 leaves standing:** B0 is false as worded; B1 is incomplete (M7); B2 is ruled out twice over; B3 has no
 data; B4 as a retirement re-opens nothing but has no evidence, while a §46.3 REPAIR of the scenario's instrument has
 M7 behind it.
+
+**Four-step: step 2 of 4** (step 1 committed dc14cb80)
+
+## 2. Step 2: sources, graded, quoted from full text, at each break of step 1
+
+Two `research-leg` runs, 2026-12-03 ~00:05Z. **Every quote marked FULL TEXT below was re-fetched by this session and
+found verbatim** (scratchpad copies of the pages, 2026-12-03 ~00:10Z). Every interactivebrokers.com host answered HTTP
+403 to the legs, and ibkrcampus.com redirects into it; no IBKR page was read in full. **A row read only as an abstract or
+a search snippet is NOT USED**: it is listed so the next reader knows it was seen, and carries no weight below.
+
+### 2.1 For R-CL286-3 (breaks A1, A2, A3 of section 1.2)
+
+| Grade | # | Finding | Verbatim | Source | Depth |
+|---|---|---|---|---|---|
+| B | S1 | The 6509 legend, as an open-source client copies it (the client sells nothing; the copy is second-hand of IBKR's) | *"First char defines: R = RealTime, D = Delayed, Z = Frozen, Y = Frozen Delayed, N = Not Subscribed. Second char defines: P = Snapshot, p = Consolidated. Third char defines: B = Book"* | `ibind/client/ibkr_definitions.py`, github.com/Voyz/ibind (master) | FULL TEXT |
+| B | S2 | The free Cboe One / IEX quotes are on-platform only. Seller: Limitless Workstation, a desktop app sold on the IB API, which gains if users buy API data | *"IB counts them as on-platform data, which shows in TWS but not in third-party apps, per its note on TWS data vs API data"*; *"IB's free Cboe One and IEX quotes show in TWS only."* | limitlessworkstation.com/blog/ibkr-market-data-subscriptions-explained (dated November 2026) | FULL TEXT |
+| B | S3 | The acknowledgement's failure letter (same seller) | *"Without the acknowledgement, IB answers every request from another app as not subscribed, per its page on the Market Data API Acknowledgement"* | same page | FULL TEXT |
+| B | S4 | **Argues the other way on A3** (same seller, same page): IBKR Pro is the condition for live data to any app | *"IB sends live market data to other apps, Limitless Workstation included, only on the IBKR Pro pricing plan, as of November 2026."* | same page | FULL TEXT |
+| C | S5 | A maintainer: API real-time needs the data *"enabled for API use"*, else delayed | *"the account needs real-time data for both the options (OPRA) and the underlying, enabled for API use"* | github.com/ib-api-reloaded/ib_async/issues/91 | read in full by the leg, NOT re-fetched here; C weight only |
+| A | S6 | IBKR's 6509 page, incl. codes `i` (incomplete) and `v` | — | interactivebrokers.com/docs/web-api ... market-data-availability | SNIPPET-ONLY, **NOT USED** |
+| A | S7 | IBKR's acknowledgement page | — | interactivebrokers.com/docs/general ... market-data-api-acknowledgement | SNIPPET-ONLY, **NOT USED** |
+| A | S8 | **Argues the other way**: real-time lines *"can be displayed in TWS or via the API"* | — | investors.interactivebrokers.com market-data-pricing | SNIPPET-ONLY, **NOT USED** |
+
+**What step 2 does to each break.**
+- **A1 (the acknowledgement):** S3 and S1 put an unmet acknowledgement at `N`, and section 1.1 M1 has never read `N`
+  on 114 graded US samples. With FX at `RB` (M2), A1 is weakened further. B weight only (S3's seller), so it is not
+  refuted: one free check on his account settles it.
+- **A2 (PRO / USD 500):** S4 makes PRO a precondition for any live API data. FX `RB` (M2) suggests the account already
+  meets whatever condition FX needs, which may differ from US equities. Still open, one check on his account.
+- **A3 (the free feed never reaches the API):** S2 says so in terms (*"show in TWS only"*), at B weight; no source read
+  in full says the opposite (S8 is a snippet and speaks of lines in general). **A3 is the reading the most evidence
+  points to**, and it is the one under which no free act turns the grade.
+- **A0 / 1045 (a):** under S2, "enable the free feed" was never an act that could make the API read `R`, whatever 454
+  says about it being held.
+
+**E, worth pre-registering (from the leg):** a US grade read on the TWS API with `reqMarketDataType(1)` and its error code;
+and IBKR's own three pages read in full by someone with a browser. Neither is run by this note.
+
+### 2.2 For R-CL797-1 (breaks B1, B4 of section 1.3)
+
+| Grade | # | Finding | Verbatim | Source | Depth |
+|---|---|---|---|---|---|
+| A | T1 | Crypto liquidity varies materially by UTC hour, on a 24h venue (published per a snippet in J. Financial Econometrics 2024; read as the arXiv text) | *"For Coinbase Pro, we see the opposite distribution with illiquidity peaking at 10:00 UTC, which is early in the morning in the US. The variation in the liquidity measure is a bit larger for Coinbase, ranging from about 80% to nearly 150%."* | Hansen, Kim & Kimbrough, arXiv:2109.12142 | FULL TEXT |
+| A | T1' | Its own limit: Amihud illiquidity, not quoted spread | *"a large value of the relative illiquidity (e.g. the value at 10 UTC for Coinbase Pro) does not imply that trading on Coinbase Pro at this hour is likely to have a larger price impact than other times of the day"* | same | FULL TEXT |
+| E | T2 | **Argues the other way on the U-shape**: NASDAQ 2016 spreads fall all day, no widening at the close (an L) | *"with a slow power law decline of the spread during the whole trading day. This effect emerges robustly after a highly fluctuating opening period"* | arXiv:1812.07369 (preprint, not peer-reviewed as fetched) | FULL TEXT |
+| A | T3 | NYSE spreads higher at the start and end of day (McInish & Wood 1992, JF) | — | digitalcommons.memphis.edu/facpubs/11507 | ABSTRACT-ONLY, **NOT USED** |
+| A | T4 | NASDAQ spreads narrow near the close (Chan, Christie & Schultz 1995) | — | ideas.repec.org | ABSTRACT-ONLY, **NOT USED** |
+| A | T5 | Hour-of-day liquidity patterns across 38 crypto exchanges (Brauneis, Mestel & Theissen 2024) | — | econstor 10419/318572 | ABSTRACT-ONLY, **NOT USED** |
+| A | T6 | Lowest crypto spreads in US hours (Dyhrberg, Foley & Svec 2018) | — | quoted second-hand in T1 | SNIPPET-ONLY, **NOT USED** |
+
+**What step 2 does to each break.**
+- **491's "Kraken crypto can never satisfy E2-3":** T1 (full text) shows material hour-of-day variation on a 24h venue,
+  in a liquidity measure (T1' limits it: not a spread). So the HAZARD E2-3 names (a constant figure mispricing by time
+  of day) is not shown absent on crypto; only the scenario's WORDING ("open and close" against "mid-session") excludes a
+  venue with no session. 491's claim is a reading of the scenario's words, not a finding about markets.
+- **The scenario's own premise:** T2 (full text, E weight) finds no widening at the close on 2016 NASDAQ. The U-shape
+  the scenario asserts is not settled for a modern lit equity market at the depth read here; T3/T4 are unread.
+- **B1 (restated absence):** still incomplete by M7, and now on two counts: the harness drives an instrument the words
+  exclude, and the words assert a shape (wider at the close) T2 does not find.
+- **B4 (a §46.3 route):** the evidence is for a REPAIR of the scenario's wording toward its hazard (time-of-day
+  variation on the venue traded, whatever its calendar), not a retirement. That is §46.3's route with its own ruling,
+  never taken in this act (R3).
