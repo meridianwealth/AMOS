@@ -86,3 +86,43 @@ in-house questions carries an alarm. The deciding evidence is our own measuremen
 the adopted pass, AMBERs on a healthy holiday week. The 2026-12-25 closure (Thursday bar to
 Monday bar) is the next live instance. The gate in step 4 replays the panel's own spacings
 through the shipped step, so this is measured before the live instance arrives.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — the options refined, and the recommendation
+
+No option is added here. B4 is refined against its own three breaks:
+
+- **(ii) the double receipt.** A new module constant
+  `adaptive_apex/health/store_liveness.py` `ADOPTED_STORES` (repo-relative path ->
+  component number and label) is read by `_wired()`, so the shadow pass leaves an adopted
+  store to the adopted pass. That keeps its docstring's promise, *"one stale store does
+  not raise two alarms"*. The nightly's step 3 reads the same constant. One table, two
+  readers, so the two can never disagree about which pass owns a store.
+- **(i) false alarms.** The stage key is the shadow pass's own key,
+  `store:data/loop_state/cross_asset_panel.json`. The 37 spacings it has learned (FIRM)
+  carry over, so the adopted pass starts at the 4.287-day deadline and not at UNMEASURED.
+  `observe` takes one look per stage per day (`on=run_on`), so a store is never sampled
+  twice in one night. An AMBER files only on persistence and escalates only on three
+  consecutive run days (`authority_gate.effective_outcomes`, `AMBER_PERSISTENCE_DAYS` 3).
+  Step 4 measures the false-alarm rate on the store's own history.
+- **(iii) the component.** 19, "Regime detection" (`question_bank.COMPONENTS`), CHOSEN A
+  PRIORI: it is the component whose subject the panel feeds (the cross-asset regime view),
+  and no component owns the regime loops. It is a label for the receipt and the authority
+  pass, not a number in any decision.
+
+**Recommendation: B4, refined as above.** The nightly's ALIVE step is extracted into
+`alive_step(run_on, now, baselines, root)`, which judges `LOOP_LEDGERS` as before and then
+each `ADOPTED_STORES` entry. Behaviour for the three loop ledgers is unchanged.
+
+**What the mechanism does that the check does not require (R3).** The check (CL-780 (b))
+asks for a stalled panel to be alerted. B4 also: (1) alarms when the loop is DEAD and its
+P0 has been silenced or missed, because it grades the output, not the process; (2) alarms
+when the vendor's EOD publication stops while the loop runs, the stall `panel-stalled` rows
+recorded but nothing read; (3) makes adopting any further store a one-line table entry
+that also removes it from the shadow pass, so the next store this happens to costs one
+line, not a note.
+
+**Not recommended.** B5 bypasses the detector gate's own adoption rule (H68). B6 grades a
+store that restarts refresh. B7 is a new number on an unmeasured lag, and a dead loop
+raises nothing.
