@@ -216,3 +216,45 @@ Two measurements step 1 owed and step 2 asked for, both derived from data on the
 **Where step 1 again leaves it.** No option gives honest CROSS-2 labels before 2012-03 without a spend, and the
 spend reaches only 2008. The honest reach is: CROSS-2 from its floor, plus a separately tagged single-asset record
 for the years before it.
+
+**Four-step: step 3 of 4**
+
+## 4. Step 3 — the recommendation, stated before any pre-registration (2026-12-03)
+
+**Recommendation: (a)+(c).**
+
+1. **Record CROSS-2's back-label floor at 2012-03-19**, the panel's first full window, as A4 built (f782c9ab). The
+   ruling's "from 1993" is read as *not reachable by CROSS-2*: its HVD state is `term_ratio` times `rho_proxy`, and
+   neither input exists on our record before 2007-12-04 and 2011-01-01 (sections 1.1 and 3.1). The floor is
+   PROVISIONAL until Hussain confirms it. S10 is honoured: his "1993" is not marked met, it is marked unreachable
+   by this model, with the reason.
+2. **Back-label SPY from 1993 with the existing single-asset FILTERED labeller**
+   (`regime_estimator.filtered_labels`, FILTERED-2, over `data/cache/SPY_US_daily.csv`). It is written as a separate,
+   tagged record: instrument SPY, `labeller_version`, `information_set` FILTERED, in its own vocabulary. No reader
+   joins it with CROSS-2's labels. This is the honest home for the ruling's intent, a regime history that reaches
+   2000-02 and 2008 (Barro, step 2 #7, on rare-state frequency; Chauvet & Piger #5, on a historical record). It is
+   b88fad4's original wording, *"use the existing causal labeller over existing caches"*, and it costs no data.
+3. **Not (b).** A PIT list for 2007-2010 is a spend that buys only about 2008-10 onward. It is put to Hussain as an
+   option, not built.
+4. **Not (d), not (e) or (e′).** (d) cannot label HVD and is a new model. (e′)'s measured 2011-2026 error bounds
+   nothing about 2008 (R4 clause (c), section 3.2).
+
+**Why (a)+(c), and not (a) alone.** (a) alone leaves the ruling's purpose unserved: a history that contains the
+disaster years. (c) serves that purpose with what we hold, and its FILTERED labels are causal, so they may even be
+conditioned on in a backtest (`filtered_labels` docstring: *"the only kind a backtest may condition on"*).
+
+**What would make (c) worthless, and therefore what the gate must test.** A single-asset labeller that does not
+mark 2000-02 and 2008 as different from calm years adds nothing. The pre-registration states that test with its
+materiality bar, and a planted series with no episodes must fail it.
+
+**Break-test of the recommendation (the seven items):**
+
+- Reused holdout: none. The labeller's threshold is causal (fitted on bars strictly before each bar).
+- Hindsight labels: none in (c), which is FILTERED. (a)'s SMOOTHED back-labels keep A4's tag.
+- Small N per cell: two episodes. That is stated, not hidden, and it is a record, not a score.
+- Uncounted trials: one labelling, with no parameter search. The defaults (`vol_quantile` 0.70, `min_history`
+  252, depth 1008) are the labeller's own.
+- Cost differences: none; no trading.
+- A settled ruling it re-opens: none. R-VOC-4's single-asset vocabulary is kept; (c) emits nothing cross-asset.
+- An existing module it duplicates: none. It reuses `filtered_labels` and SPY's cache; it writes a record, not a
+  new labeller.
