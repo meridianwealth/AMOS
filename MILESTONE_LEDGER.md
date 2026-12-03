@@ -118431,3 +118431,15 @@ RULINGS: CL-810 RULED by Hussain, *"okay proposal accepted"* (R-F28-1: confirm H
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: none
+
+## Addendum 1581 — CL-76 and CL-22 recorded as ruled under addendum 1095, on Hussain's "yes" to the recording ask (session amos-assistant; 2026-12-03)
+
+**What was presented.** A recording ask, not a new ruling. Addendum 1095 (2026-11-06) carries Hussain's verbatim *"accepting all the provisionals as built."*, and its RULINGS line ratifies "CL-59, CL-76 and CL-97's built provisionals ... on the same words". CL-22's 2026-10-01 note says its ruling "is CL-76's ruling (a)". record_ruling could not write 1095 onto the CL-76 and CL-22 cells, because that segment does not name "by Hussain" (CL-971, open). F08 (A8) is blocked on those cells. amos-assistant asked Hussain: "may I record CL-76 and CL-22 as ruled under addendum 1095?"
+
+**What is ruled.** Hussain, verbatim: *"yes"*. The cells record addendum 1095's ratification. Nothing new is decided.
+
+RULINGS: CL-76 and CL-22 RULED by Hussain, *"yes"* (recorded as ratified under addendum 1095, "accepting all the provisionals as built."; CL-22 rests on CL-76's ruling (a)).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
