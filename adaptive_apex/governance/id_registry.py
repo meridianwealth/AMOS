@@ -3399,6 +3399,27 @@ CL_DISPOSITION: dict = {
     # F160 (session A5, 2026-12-03, ledger addendum 1561; vault c96e522e): CL-1046 the one-hand reading reads a held
     # close's rows open now, the runner's stale snapshot only when unread. Build 3946cd1f
     "1046": FOLDED_DONE,
+    # F203 (session A2, 2026-12-03, ledger addendum 1564; vault 16a9a8c7): CL-790 §28 D5 enforced (R-CL790-1) and §12's scope axis
+    # recorded §51.6 BLOCKED (R-CL790-2), both RATIFIED in 1542. Build 934635d0
+    "790": FOLDED_DONE,
+    # F203 (session A2, 2026-12-03, ledger addendum 1564; vault 16a9a8c7): CL-791 closed on the record by A15 (addendum 1517):
+    # §21 v1.1 already states it and the code conforms
+    "791": FOLDED_DONE,
+    # F203 (session A2, 2026-12-03, ledger addendum 1564; vault 16a9a8c7): CL-792 closed on the record by A15 (addendum 1517):
+    # §28 D6 already states it and the code conforms
+    "792": FOLDED_DONE,
+    # F203 (session A2, 2026-12-03, ledger addendum 1564; vault 16a9a8c7): CL-793 closed with CL-794 (1542 item 3): G4-3
+    # APPLICABLE, declined BLOCKED on an order. Build 934635d0
+    "793": FOLDED_DONE,
+    # F203 (session A2, 2026-12-03, ledger addendum 1564; vault 16a9a8c7): CL-794 the five order-only scenarios §46.3 BLOCKED,
+    # each with its own unblocker (R-CL794-1, RATIFIED 1542). Build 934635d0
+    "794": FOLDED_DONE,
+    # F203 (session A2, 2026-12-03, ledger addendum 1564; vault 16a9a8c7): CL-795 four design-code id spaces declared and read
+    # from their documents (R-CL795-1, RATIFIED 1542). Build 934635d0
+    "795": FOLDED_DONE,
+    # F203 (session A2, 2026-12-03, ledger addendum 1564; vault 16a9a8c7): CL-1047 the ruled-id reader takes no id from a 'Not
+    # ruled' sentence; ratified rows and their item-lead ids resolve. Build 934635d0
+    "1047": FOLDED_DONE,
 }
 
 
