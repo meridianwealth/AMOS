@@ -1,0 +1,43 @@
+HELD BOOK admitted 49 members 24 excluded 25
+  member S-BG-0238 AMD.US 9072 0.198
+  member S-BG-7669 CHFSGD.FOREX 7397 0.028
+  member S-BG-7685 CHFZAR.FOREX 6380 1.619
+  member S-BG-11265 CHRW.US 7326 0.025
+  member S-BG-14325 MCK.US 9297 2.03
+  member HOLD-AAPL.US-1d AAPL.US 9297 0.845
+  member HOLD-AVGO.US-1d AVGO.US 4357 0.572
+  member HOLD-COST.US-1d COST.US 9297 2.111
+  member HOLD-LIN.US-1d LIN.US 8675 0.217
+  member HOLD-AI.PA-1d AI.PA 8923 2.289
+  member HOLD-BHP.AU-1d BHP.AU 9346 0.246
+  member HOLD-CAH.US-1d CAH.US 9297 1.122
+  member HOLD-COR.US-1d COR.US 7968 0.632
+  member HOLD-DOL.TO-1d DOL.TO 4302 1.178
+  member HOLD-EXPD.US-1d EXPD.US 9072 0.745
+  member HOLD-FAST.US-1d FAST.US 8793 0.351
+  member HOLD-GWW.US-1d GWW.US 9297 0.861
+  member HOLD-ORLY.US-1d ORLY.US 7560 0.792
+  member HOLD-PME.AU-1d PME.AU 3024 1.391
+  member HOLD-RSG.US-1d RSG.US 7149 0.407
+  member HOLD-STN.TO-1d STN.TO 6552 2.114
+  member HOLD-TIH.TO-1d TIH.TO 7560 0.205
+  member HOLD-TT.US-1d TT.US 9297 0.599
+  member HOLD-WM.US-1d WM.US 8064 0.971
+pairwise rho_bar (date-aligned pairs) 0.1577 count18 5.187
+co-active rho_bar 0.1726 count18 4.83
+common dates 2886 2014-12-24 2026-12-02
+==== common_all {"n": 24, "T": 2886, "count18_matrix": 4.295, "equal_sharpe_optimal_1Rinv1": 6.699, "erank": 15.862, "rep_rank": 12.805, "participation_ratio": 9.571, "realised_equal_risk": 4.295, "realised_optimal": 8.794, "s_bar": 0.774, "s_eq_book": 1.604, "s_min": 0.356, "s_max": 1.212}
+==== last_756 {"n": 24, "T": 756, "count18_matrix": 6.828, "equal_sharpe_optimal_1Rinv1": 9.792, "erank": 18.569, "rep_rank": 17.476, "participation_ratio": 14.044, "realised_equal_risk": 6.828, "realised_optimal": 10.91, "s_bar": 1.024, "s_eq_book": 2.675, "s_min": 0.469, "s_max": 1.687}
+==== first_half {"n": 24, "T": 1443, "count18_matrix": 3.671, "equal_sharpe_optimal_1Rinv1": 5.96, "erank": 14.342, "rep_rank": 11.079, "participation_ratio": 7.835, "realised_equal_risk": 3.671, "realised_optimal": 14.093, "s_bar": 0.669, "s_eq_book": 1.283, "s_min": -0.019, "s_max": 1.378}
+==== second_half {"n": 24, "T": 1443, "count18_matrix": 5.323, "equal_sharpe_optimal_1Rinv1": 8.756, "erank": 17.247, "rep_rank": 16.348, "participation_ratio": 11.573, "realised_equal_risk": 5.323, "realised_optimal": 9.527, "s_bar": 0.914, "s_eq_book": 2.109, "s_min": 0.404, "s_max": 1.228}
+==== traded pair (config traded_universe)
+  pair rho full 0.459 count18 1.371 | last 756 0.724 count18 1.16
+==== R5 yearly record (per reference instrument)
+  files ['breadth_2026-10-13.json']
+  top-level keys ['as_of', 'baseline', 'cost', 'due', 'membership', 'never_fall', 'never_fall_rule', 'previous', 'rows', 'statistic', 'version', 'window']
+==== membership drift: the 11-19 restatement's five
+   S-BG-0238 IN
+   S-BG-0239 OUT: negative score is not a weight (judge.py)
+   S-BG-7685 IN
+   S-BG-11265 IN
+   S-BG-14325 IN
