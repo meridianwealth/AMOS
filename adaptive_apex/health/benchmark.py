@@ -2800,6 +2800,9 @@ FAULT_CLASS: Dict[str, str] = {
     # an unidentified privileged process leaves unremovable entries in the
     # shared pytest-of-info folder
     "CL-1041": "K00:design",
+    # ask_readiness G1 reads the gate name from the prereg body only; the
+    # heading that names it is skipped
+    "CL-1042": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
