@@ -131,3 +131,53 @@ named), **C** marketing or anecdote, **E** worth pre-registering.
 **The sources agree** that audit-first is for a NEW deny rule, and that its product is false-positive evidence.
 **They conflict** in principle (vendors: stage; Saltzer, NIST: fail closed), and no source addresses this case,
 an enforced rule's matching widened. That is our reading, said as ours, not a source's.
+
+**Four-step: step 3 of 4**
+
+## 4. Step 3 — refine, and the recommendation
+
+**What the three legs say together.**
+- **Code (what runs).** 6b543175 refuses the wrapped form, through the one unwrapping that `judge` and
+  `write_forms` share.
+- **Vault and ledger (what was ruled).** R-LAW-2's week was ruled for the hook's LANDING (addendum 941: *"runs
+  REPORT-ONLY for one week from its landing"*). The forms and the clause are unchanged by CL-768. Only their
+  recognition is.
+- **Research (what is known).** Audit-first is for a NEW rule, and its product is false-positive evidence on
+  legitimate traffic. The one analogue to widening an existing rule (Azure's definition-version update) stages
+  with no audit step.
+- **Where they disagree, and why.** The vendors' "audit first" and the build's "enforce at once" disagree only if
+  CL-768 is a new rule. It is not: the act refused is the same act, behind a launcher. The disagreement is an
+  unbuilt distinction in the sources, not an overturned assumption.
+
+**Refinements tried.**
+- **B' (a retrospective week).** Count the 14 days since landing as the audit the week was for. Measured in
+  step 1: 0 wrapped refusals and 0 wrapped matches on 646 legitimate wrapped calls. That IS Defender's stated
+  audit product ("which rules are triggered by everyday business activities"), gathered by replay over twice
+  B's window. B' adds nothing to A; it is A's evidence, named.
+- **A' (A, with a standing condition).** A future widening of R-LAW-2's MATCHING (not its forms) lands enforced
+  only if the transcript replay shows 0 new matches on legitimate calls. Where it shows any, those calls are read
+  before landing, and a week of reports runs only if one of them is a false refusal. This is the FB/SOSP canary
+  idea (an automated test in production traffic) applied to our replay, and it keeps the vendors' purpose
+  without a week that records nothing.
+- **C and D** stay dropped. They narrow a denylist that OWASP and Saltzer & Schroeder say is already incomplete,
+  to cure a false-refusal risk measured at 0.
+
+**Break-test of A' before adopting** (the addendum 411 checklist):
+- **Reused holdout:** the 646 post-landing calls were never used to build or tune `unwrap`; the build's replay
+  (2,101 before 11-19) was. Step 4's gate draws FRESH synthetic forms on a seed not used before.
+- **Hindsight labels:** none. A match is `judge`'s verdict, read once.
+- **Small N per cell:** N = 0 for sudo, nice, stdbuf, ionice, exec and builtin on live traffic. Those rest on
+  their manuals and the 337 plants, and step 4 samples them synthetically. The limit is stated.
+- **Uncounted trials:** four options broken, all reported.
+- **Cost differences:** none in money. The cost compared is exposure: B and C leave a CL-167 deletion form
+  landing behind a launcher.
+- **A settled ruling it re-opens:** none. R-LAW-2's week was ruled for the hook's landing and was served
+  (2026-10-28 to 11-04). A' does not re-open it.
+- **An existing module it duplicates:** none. The replay is `research/R-CL768-replay.py`, reused, not copied.
+
+**Recommendation: A' (refuse from landing, as built), PROVISIONAL, with R-CL768-1 to Hussain for his confirm.**
+- It needs no change to what runs: 6b543175 already does A.
+- The standing condition (replay before any future widening of the matching) is a method rule, recorded in the
+  addendum, not new code.
+- **Break-test for Hussain:** a refusal through the unwrapping on an ordinary call (a wrapper option value read
+  as the program). Step 4's gate samples that, and the live record would show it as a REFUSE row led by a wrapper.
