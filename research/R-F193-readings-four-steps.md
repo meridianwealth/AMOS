@@ -2,7 +2,7 @@
 
 Session A11, worktree wt-A11, 2026-12-03. F193-GATE-MEASUREMENT-UNCALLED, rows CL-748 and CL-781.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Why this note exists.** Ledger addendum 1342 (build 006f0e88, 2026-11-19) built two readings
 provisionally and listed them as self-resolved:
@@ -216,3 +216,55 @@ and marked NOT USED.
   denominator, which `gate_receipt` already does.
 - No source endorses 20 as such. The floor is the ratified H45 figure (addendum 222), not this note's choice,
   and it is not re-opened here.
+
+## 3. Step 3 — refine, and the recommendation with its reason (BEFORE any pre-registration)
+
+### 3.1 Refinements considered
+
+- **R-F193-1, C refined (C').** `_owed` reads the bias through `plant_weekly.owed_to`, the reading F20 / CL-879
+  already uses for the power line. It maps:
+  - owed_to True to owed a pass;
+  - owed_to False (a family the map files as not continuation) to NO TRUTH, left out. This is not a fail;
+    step 2's #2 is why;
+  - owed_to None (a family the map does not know) to no truth, left out, and NAMED in the receipt's basis,
+    so a new family can never be silently labelled.
+
+  `TREND_FAMILIES` stays as a name, because its pinned test reads it (S2: no test edited by range). A new
+  test pins it equal to the map's continuation set over the harness's `DEFAULT_FAMILIES`, so the copy can
+  no longer drift unseen.
+- **R-F193-2, A refined (A').** The window rule is unchanged. Each receipt's basis now also states the
+  window's AGE: the newest seed's day against `run_on`, in days. A seed is its run day
+  (`plant_weekly.fresh_seed`: *"the run day as an integer"*), so the age is derived from the record with no
+  clock read (S8). The receipt also states whether the window holds more than one seed, so a reader sees
+  when the rate blends weeks.
+
+  There is no threshold on the age and no alarm. A threshold would be a new number in a decision path, and
+  H45 never alarms. The alarm on a stale harness is CL-1028's, which is logged and owned elsewhere.
+- **Considered and not taken:**
+  - adaptive windowing (ADWIN, step 2 #3): a new mechanism with its own confidence parameter;
+  - a fixed K-seed window: a new number that breaks if the harness is resized;
+  - D's owed-a-fail label: it invents a truth (step 1.1, step 2).
+
+### 3.2 The recommendation, each with its reason
+
+- **R-F193-1: C'.** The reason: it measures exactly the cells the plant's truth speaks to (A's semantics,
+  grounded in full text by step 2 #1 and #2). It reads that truth from the one ratified, versioned source
+  the estate already uses for the same question (shape map v2, via `plant_weekly.owed_to`), and not from a
+  name-pinned copy. Break-test item "an existing module it duplicates" fails A and passes C'. B and D are
+  dropped: each measures a truth the plant did not plant.
+- **R-F193-2: A'.** The reason: it is the only option that both quotes FN at the ratified floor and follows
+  a measured change within two seeds (step 1.2: the KC4 shift that B hides). The refinement makes its one
+  real break visible, the age that CL-1028 has made 25 days, without adding a number. C is dropped
+  because it never quotes FN. B is dropped because it hides the change.
+
+Both recommendations move no figure tonight. C' equals A on all 336 plant cells today (step 1.1). A' changes
+only the receipt's words.
+
+### 3.3 What step 4 must be able to overturn
+
+- **R-F193-1.** On a planted world where the map files a family differently from its name, C' must label
+  every cell by the map, and the name-pinned list must be the one that mislabels. If C' mislabels, or if both
+  agree, the recommendation's reason is void.
+- **R-F193-2.** On planted worlds where the judge's true FP rate changes between seeds, A's window must
+  track the newest rate better than B and must quote FN where C cannot. If B tracks it as well, the reason
+  is void. The age stated must equal the planted age in every world.
