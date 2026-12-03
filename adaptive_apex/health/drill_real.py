@@ -66,6 +66,32 @@ def turnover_floor() -> float:
     import scripts.loop_background as lb
     return lb.GATE_TRIPS_PER_BAR
 
+def family_reading_args() -> dict:
+    """F258 / CL-949: the per-family reading's tables, the loop's OWN
+    (`TURNOVER`, `TURNOVER_MEASURED_ON`, `TURNOVER_UNIT_IN_DISPUTE`), read
+    where they are defined so the drill exercises what the loop records."""
+    import scripts.loop_background as lb
+    return dict(family_turnover=lb.TURNOVER,
+                measured_on=lb.TURNOVER_MEASURED_ON,
+                withheld=lb.TURNOVER_UNIT_IN_DISPUTE,
+                minimum_trades_per_cell=MIN_TRADES)
+
+
+def family_reading_line(frame: Dict[str, np.ndarray], run_on: str) -> str:
+    """The per-family reading on the drill's clean frame, one line: how many
+    families are marked, withheld and estimate-only, and which cells no
+    marked family can test. Raises what the reading raises."""
+    args = frame_to_gate_args(frame, run_on)
+    r = dg.family_cell_reading(args["regime_labels"], bar_size=args["bar_size"],
+                               **family_reading_args())
+    fams = r["families"].values()
+    withheld = sum(1 for f in fams if f["trips_per_bar"] is None)
+    return (f"per-family reading at {args['bar_size']}: {r['families_marked']} "
+            f"marked, {withheld} withheld, "
+            f"{len(r['families']) - r['families_marked'] - withheld} estimate-only; "
+            f"untestable for every marked family: {r['untestable_cells']}")
+
+
 #: Defects the gate's docstring declares it does not infer.
 DECLARED_NOT_INFERRED = ("look_ahead_field", "survivor_only_universe", "smoothed_labels")
 #: The one planted defect inside the gate's own declared scope, and the
@@ -150,6 +176,12 @@ def drill_the_real_gate(run_on: str, seed: int, length: int = 600) -> Tuple[List
     gate = real_gate(run_on, panel)
     results = mutation_drill(gate, frame, seed=seed)
     stations_note = {"_panel_waivers": ", ".join(panel) or "none"}
+    # F258 / CL-949: exercise the per-family reading the loop records
+    try:
+        stations_note["_family_reading"] = family_reading_line(frame, run_on)
+    except Exception as exc:
+        stations_note["_family_reading"] = (
+            f"FAILED: the per-family reading raised {type(exc).__name__}: {str(exc)[:90]}")
     stations: Dict[str, str] = {}
     for r in results:
         if r.defect == "CLEAN_FRAME_REFUSED":
@@ -187,7 +219,12 @@ def real_drill_receipt(run_on: str, seed: int) -> CheckReceipt:
     recall = len(caught) / len(results)
     line = "; ".join(f"{d}: {stations[d]}" for d in PLANTED_DEFECTS if d in stations)
     line += f" || panel waivers on the clean frame: {stations['_panel_waivers']}"
-    if not missed:
+    fam_line = stations.get("_family_reading", "FAILED: not run")
+    line += f" || {fam_line}"
+    if fam_line.startswith("FAILED"):
+        outcome, head = "RED", ("the per-family reading the loop records cannot be "
+                                "computed on the clean frame (F258 / CL-949)")
+    elif not missed:
         outcome, head = "GREEN", "the real data gate refuses every planted defect"
     elif gaps:
         outcome, head = "RED", (f"the real data gate lets {len(gaps)} planted defect(s) "

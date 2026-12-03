@@ -838,6 +838,26 @@ TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
 #: (F198's measured 2.00). Measured on DAILY bars: not conservative intraday
 #: (R-CL895-1 E1), which `data_gate.turnover_basis` writes on the record.
 GATE_TRIPS_PER_BAR = _completed_trips_prior(min(TURNOVER.values()))
+#: F258 / CL-949 (R-CL949-1 PF-S, PROVISIONAL): the bar size each `TURNOVER`
+#: figure was MEASURED on, so the data gate marks a family can-test only at
+#: that bar size (`data_gate.family_cell_reading`). R1 - BASIS: read from the
+#: table's own comments above: every entry daily except `intraday_momentum`
+#: ("PER 15m BAR", CL-517) and `abnormal_day_momentum` ("PER 8h BAR", CL-777
+#: wave 4). No figure is new.
+TURNOVER_MEASURED_ON = {**{_f: "1d" for _f in TURNOVER},
+                        "intraday_momentum": "15m",
+                        "abnormal_day_momentum": "8h"}
+#: F258 / CL-949: the entries that get NO can-test reading while their unit is
+#: in dispute. R1 - BASIS: derived from data, R-CL955 F2 (research/R-CL955-
+#: turnover-table-four-steps.md): these six reproduce to four decimals as
+#: Phase-1 RUN STARTS on the ETFs, not flips, so halving them understates the
+#: family 2x (the CL-949 gate's P-UNIT plant: missed 31% to 38%). Lifted when
+#: CL-965 or CL-955 makes the table's unit true of every entry.
+TURNOVER_UNIT_IN_DISPUTE = {
+    _f: ("turnover unit in dispute (CL-965): a Phase-1 run-start figure "
+         "(R-CL955 F2), not flips, so the halving would understate it")
+    for _f in ("breakout", "ma_cross", "rsi_reversion", "seasonality",
+               "stretch_reversion", "ts_momentum")}
 #: per-class declared cost interims, round-trip fraction
 #: `G09 CP-FABRIC-COST` (2026-10-02) — the published cost blocks, loaded ONCE
 #: per run and keyed by instrument.
@@ -5663,6 +5683,32 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     # can_test is the conservative reading across families"~~, said of
     # every bar size; at 1h it is not (R-CL895-1 E1)
     _GATE_RECORDS[iv_key]["turnover_basis"] = _turnover_basis(hunt_iv)
+    # F258 / CL-949 (R-CL949-1, PROVISIONAL): the per-cell reading PER
+    # FAMILY. `evaluate` above was handed the cross-family minimum
+    # (GATE_TRIPS_PER_BAR) for its instrument checks; its one-figure cells
+    # read every daily cell cannot-test (R-CL949 F2), so `untestable_cells`
+    # is replaced here by the cells NO marked family can test (None where no
+    # family is marked at this bar size) and the detail goes on its own keys.
+    if _GATE_RECORDS[iv_key].get("ready") is not None:
+        from adaptive_apex.research.creation_feedback import marked as _marked
+        from adaptive_apex.research.data_gate import family_cell_reading
+        try:
+            _fam = family_cell_reading(
+                {ts: _marked(lab) for ts, lab in labels.items()},
+                bar_size=hunt_iv, family_turnover=TURNOVER,
+                measured_on=TURNOVER_MEASURED_ON,
+                withheld=TURNOVER_UNIT_IN_DISPUTE,
+                minimum_trades_per_cell=MIN_TRADES)
+            _GATE_RECORDS[iv_key].update(
+                untestable_cells=_fam["untestable_cells"],
+                untestable_cells_meaning=(
+                    "cells no family marked at this bar size can test "
+                    "(F258 / CL-949; before it, cells under the cross-family "
+                    "minimum); None: no family is marked at this bar size"),
+                family_cells=_fam["cells"], family_priors=_fam["families"])
+        except Exception as _exc:   # recorded, never a stopped loop
+            _GATE_RECORDS[iv_key]["family_cells_error"] = (
+                f"{type(_exc).__name__}: {_exc}"[:200])
     # F43 (CL-142): R-TB-4 requires the exclusion be *"visible rather than
     # silent"*, so it goes on its OWN key of the record the loop already
     # writes, and from there onto the fabric's hand-off rows. It says NOT

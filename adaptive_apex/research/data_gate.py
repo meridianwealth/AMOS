@@ -61,6 +61,7 @@ No clock, no randomness, no I/O. Everything arrives as arguments.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Mapping, Optional, Sequence
 
@@ -127,15 +128,100 @@ def turnover_basis(bar_size: str) -> str:
     complete up to 30 times fewer trips per bar at 1h than this figure, on 7
     of 10 instruments. A per-bar-size figure is a new table and is not built
     here (named as the open limit)."""
-    head = ("completed round trips per bar: the most demanding family's "
-            "turnover (flips per bar, measured on daily bars) halved, the "
-            "unit ratio measured at 2.00 on F198's cells")
+    # F258 / CL-949 (R-CL949-1, PROVISIONAL): ~~"the most demanding family's
+    # turnover ... halved"~~ and ~~"; can_test is the conservative reading
+    # across families"~~ described ONE cross-family minimum, which marked every
+    # daily cell under ~25,000 bars cannot-test (R-CL949 F2). The reading is
+    # now per family (`family_cell_reading`); this says what it is.
+    head = ("per family, in completed round trips per bar: each family's own "
+            "a-priori turnover (flips per bar) halved, the unit ratio "
+            "measured at 2.00 on F198's cells; a family is marked can-test "
+            "or cannot-test only at the bar size its turnover was measured "
+            "on (daily for all but intraday_momentum 15m and "
+            "abnormal_day_momentum 8h), the six run-start entries (CL-965) "
+            "get no reading; untestable_cells are the cells no read family "
+            "can test; an a-priori estimate the pilot verifies, it gates "
+            "nothing")
     if bar_size == "1d":
-        return head + "; can_test is the conservative reading across families"
-    return (head + f"; at bar size {bar_size} this is NOT conservative: "
-            "calendar-defined families complete up to 30x fewer trips per "
-            "bar at 1h (R-CL895-1 E1, 7 of 10 instruments), so a cell read "
-            "testable here may not yield the minimum")
+        return head
+    return (head + f"; at bar size {bar_size} a daily-measured figure is NOT "
+            "conservative: calendar-defined families complete up to 30x "
+            "fewer trips per bar at 1h (R-CL895-1 E1, 7 of 10 instruments), "
+            "so a daily family's estimate is written here but marks no cell")
+
+
+#: F258 / CL-949: the reading a family gets when it is marked at all.
+CAN_TEST_READING = "can-test reading"
+
+
+def family_cell_reading(regime_labels: Mapping, *, bar_size: str,
+                        family_turnover: Mapping,
+                        measured_on: Mapping,
+                        withheld: Mapping,
+                        minimum_trades_per_cell: int) -> dict:
+    """The per-cell can-test reading PER FAMILY (F258 / CL-949, R-CL949-1
+    PF-S in PF-D's form, PROVISIONAL).
+
+    `evaluate` reads one instrument against ONE family's turnover; the loop
+    handed it the cross-family minimum, so the reading was constant on daily
+    bars (R-CL949 F2: 0 of 2,136 fresh daily rows read testable). Here each
+    family is read on its own prior, through the one conversion
+    (`completed_trips_prior`), with R-CL-22's arithmetic unchanged (bars x
+    prior >= minimum).
+
+    * `family_turnover`: flips per bar per family (the loop's `TURNOVER`).
+    * `measured_on`: the bar size each figure was measured on. A family is
+      MARKED only at that bar size; elsewhere its estimate and bars needed
+      are written, with no mark (S4 of the note: a planning value comes from
+      evidence about the design planned; F5: daily priors are false-testable
+      on 58% of untestable 1h rows).
+    * `withheld`: {family: reason}: no reading at all, never a guessed
+      conversion (the six run-start entries while CL-965 holds the unit).
+
+    `untestable_cells` is the cells NO marked family can test, and None when
+    no family is marked: "no reading" must not read as "every cell testable".
+    Recorded; it gates nothing.
+    """
+    counts: dict = {}
+    for ts in sorted(regime_labels):
+        value = regime_labels[ts]
+        if not (isinstance(value, tuple) and len(value) == 2
+                and value[1] == "FILTERED"):
+            raise DataGateMisuse(
+                f"label at {ts} is not marked FILTERED. Coverage established "
+                "with hindsight labels claims breadth the live loop will not "
+                "have.")
+        counts[value[0]] = counts.get(value[0], 0) + 1
+    families: dict = {}
+    marked: list = []
+    for fam in sorted(family_turnover):
+        if fam in withheld:
+            families[fam] = {"trips_per_bar": None, "bars_needed": None,
+                             "reading": str(withheld[fam])}
+            continue
+        prior = completed_trips_prior(float(family_turnover[fam]))
+        needed = (math.ceil(minimum_trades_per_cell / prior - 1e-9)
+                  if prior > 0 else None)
+        own = measured_on.get(fam)
+        if own == bar_size:
+            reading = CAN_TEST_READING
+            marked.append((fam, prior))
+        else:
+            reading = (f"measured on {own or 'an unstated'} bars: not a "
+                       "can-test reading at this bar size")
+        families[fam] = {"trips_per_bar": round(prior, 6),
+                         "bars_needed": needed, "reading": reading}
+    cells: dict = {}
+    for label, bars in sorted(counts.items(), key=lambda kv: str(kv[0])):
+        can = [f for f, p in marked if bars * p >= minimum_trades_per_cell]
+        cannot = [f for f, p in marked if bars * p < minimum_trades_per_cell]
+        cells[str(label)] = {"bars": bars, "can_test": can, "cannot_test": cannot}
+    untestable = ([lab for lab, c in cells.items() if not c["can_test"]]
+                  if marked else None)
+    return {"families": families, "cells": cells,
+            "untestable_cells": untestable,
+            "families_marked": len(marked),
+            "basis": turnover_basis(bar_size)}
 
 
 @dataclass(frozen=True)
