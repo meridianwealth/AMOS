@@ -614,3 +614,13 @@ verdict digest identical (57b1053ddf3c891c):
 
 **Not done:** CL-1024's f100 still re-runs `test_register_row_shape` per state and per node. The cache makes
 each re-run cheap after the first. f100's own solo time is to be re-measured.
+
+*Dated addition, 2026-12-03 00:00Z (session A7): f100 re-measured after CL-1024 (derived from data).*
+- **The run:** `gate_copy.run` at 8753a30b, alone, with ZERO gate-slot waits (22:56Z to 23:59Z). GREEN in
+  **3,587.3 s**: 7 of 7 invariants, 3 of 3 plants red as required.
+- **Against the budget:** the budget is 7,230 s. Before CL-1024 the solo run went past 14,548 s (section
+  3.1).
+- **The build moved the verdict:** f100 fits its 984 budget again with no re-budget. Per R3, the re-score
+  that gates the stage is done for this mechanism.
+- **Limit:** the blame cache was warm (content-addressed, shared). A first run on a new commit pays the blame
+  once.
