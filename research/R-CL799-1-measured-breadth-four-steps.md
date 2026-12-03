@@ -228,3 +228,58 @@ the ruled two-sided convention and Sharpe 0.3, 11-19's representative rank of 3.
 B_w gives 10.6. That agreement is a coincidence of n=5 (where the two forms were close), not a
 confirmation. The reading in force would today give 3.3 years, which is wrong by 3x. So R-CL799-1 is
 CORRECTED, not confirmed. Step 4 tests the recommendation in simulation before it is put to anyone.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl799_breadth_form.py` exists)
+
+The gate this governs is `scripts/mc_cl799_breadth_form.py`. It is committed alone after this, and is not
+edited before the results. Everything below is fixed now.
+
+### 4.1 What is under test
+
+Whether R-b's headline, B_w = (Σu)²/(uᵀRu) estimated from a finite sample, recovers the TRUE breadth of a
+weighted book in the sense `years_to_evidence` consumes. And whether the reading in force (the
+representative rank, `breadth_admission.representative_rank`, as ruled) does. Truth is the population
+B_w* = (Σu*)²/(u*ᵀR*u*), from the world's own R* and u* = w·σ*. This is exact by the identity in
+sections 1.1 and 3.1.
+
+### 4.2 Worlds (fixed)
+
+Gaussian daily returns, T = 2,886 bars (the held book's common window). Per world, D = 100 draws. Per
+draw: Sharpes drawn uniform on [0.3, 1.2] annual, daily vols uniform on [0.005, 0.02], weights lognormal
+(μ 0, σ 0.8), all from the draw's seeded RNG.
+- W1 to W3: one factor, n = 24, pairwise ρ = 0.05, 0.15 and 0.30 (loading sqrt(ρ)).
+- W4: one factor, n = 12, ρ = 0.15.
+- W5: one factor, n = 5, ρ = 0.15.
+- W6: clustered, n = 24: six blocks of 4, ρ 0.6 within a block and 0.1 between.
+
+### 4.3 Measures
+
+For each draw: |log(est / truth)| for each of B_w (sample R, sample σ, the world's weights), n²/1ᵀR1
+(sample), and the representative rank (sample, `REP_CUT_RHO` as ruled).
+
+### 4.4 Plants, and the twin
+
+- **RED plant:** the representative rank in W2 (n = 24, ρ 0.15, the regime measured on our book). Its
+  median |log err| must exceed log(1.5). If it does not, the gate cannot see the fault step 1 measured, and
+  the run is VOID.
+- **GREEN twin (same path, same world):** B_w in W2. Its median |log err| must be at most log(1.10).
+
+### 4.5 Seeds
+
+Fixed seeds 799 and 20261203. One fresh seed is passed by `--seed`, and must differ from both fixed seeds:
+the gate refuses with exit 2 if it does not. The decision rule must hold on all three.
+
+### 4.6 The decision rule (fixed now)
+
+**ADOPT R-b** if and only if, on every seed:
+1. B_w's median |log err| ≤ log(1.10) in EVERY world; and
+2. in every world with n ≥ 12, B_w's |log err| is below the representative rank's in at least 95% of draws.
+
+If (1) fails in any world, R-b is NOT adopted as stated. The failing world is named and reported, and the
+ask goes with R-c (the window floor), or with no headline, whichever the failure points to. Nothing is
+re-run with changed worlds or bars.
+
+### 4.7 Replay over the stores
+
+The gate also recomputes B_w on the live held book (common window). It reports the result beside step 3's
+4.043. A difference means the book moved. It is reported and is NOT a criterion.
