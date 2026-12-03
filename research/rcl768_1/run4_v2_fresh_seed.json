@@ -1,0 +1,49 @@
+{
+ "GREEN": true,
+ "examples": {
+  "A_false": [],
+  "A_miss": []
+ },
+ "failing": [],
+ "n_per_seed": 2000,
+ "seeds": {
+  "1699073688": {
+   "counts": {
+    "B_miss": 1015,
+    "C_miss": 568,
+    "P0_miss": 644,
+    "ordinary": 985,
+    "ruled": 1015
+   },
+   "draws_by_wrapper": {
+    "builtin": 213,
+    "command": 227,
+    "env": 215,
+    "exec": 194,
+    "ionice": 235,
+    "nice": 217,
+    "nohup": 228,
+    "stdbuf": 226,
+    "sudo": 205,
+    "time": 236,
+    "timeout": 192,
+    "xargs": 231
+   },
+   "under_drawn": []
+  }
+ },
+ "wrappers": [
+  "builtin",
+  "command",
+  "env",
+  "exec",
+  "ionice",
+  "nice",
+  "nohup",
+  "stdbuf",
+  "sudo",
+  "time",
+  "timeout",
+  "xargs"
+ ]
+}

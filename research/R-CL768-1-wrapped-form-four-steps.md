@@ -294,3 +294,38 @@ Hussain with R-CL768-1 as its own item.
 
 **What each outcome means.** It is v1's reading, unchanged. With the truth label now right for every draw, a G2
 RED would be an unwrapping defect, logged through the door.
+
+## 8. Step 4 — results v2 (registered at 1ee8fd73; gate 13a39da9)
+
+**Verdict: GREEN, every seed.**
+
+| Seed | ruled / ordinary | A' false refusals (G1) | A' misses (G2) | P0 misses (G4) | B misses | C misses | fewest draws per wrapper (G3) |
+|---|---|---|---|---|---|---|---|
+| 768 (fixed) | 1,014 / 986 | **0** | **0** | 667 | 1,014 | 579 | 196 |
+| 20261203 (fixed) | 1,009 / 991 | **0** | **0** | 684 | 1,009 | 577 | 201 |
+| 1699073688 (fresh, OS-drawn) | 1,015 / 985 | **0** | **0** | 644 | 1,015 | 568 | 192 |
+
+Artifacts: `research/rcl768_1/run3_v2_fixed_seeds.json`, `research/rcl768_1/run4_v2_fresh_seed.json`.
+
+**Reading.**
+- A' refuses every ruled form behind every wrapper of the table, including the six live traffic never types,
+  and no ordinary command.
+- The old reader (P0) misses about two in three ruled forms, so the gate sees the defect CL-768 fixed.
+- B, the week, would have let every ruled wrapped form land.
+- C misses the ruled forms behind the untyped wrappers (568 to 579 a seed).
+- The v1 seeds draw the same commands except timeout's `--` placement. v1's 110 misses are gone, and no other
+  count moved for A'.
+
+**Coverage check against the research.**
+- The vendors' audit product, false refusals on legitimate traffic: covered twice, by 646 live calls (step 1,
+  0) and by about 3,000 synthetic ordinary draws (0).
+- Fail closed (Saltzer & Schroeder): covered by G2.
+- The small-sample warning (SRE): the six N = 0 wrappers are drawn 192 or more times each.
+- Not covered: cmd's `start` title grammar, splatted Start-Process, and wrappers outside the table. These are
+  the limits addendum 1328 already states.
+
+**The ask: R-CL768-1 (A') PROVISIONAL, built as 6b543175, for Hussain's confirm**, with one companion item:
+- **R-CL768-1 v2 repair:** v1's world drew `timeout 60 --`. That form runs a program named `--`, so it was
+  mislabelled. v2 repairs only that, taken PROVISIONALLY by §46.3's route.
+- Break-test for him: a REFUSE row in `data/governance/shell_refusals.jsonl` whose segment is led by a wrapper
+  and whose inner command is ordinary. That would be a false refusal, and the record shows none (step 1).
