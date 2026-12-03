@@ -2481,11 +2481,11 @@ CLUSTERS = (
     Cluster(
         key="F246-RULED-BEHAVIOUR-UNPLANTED",
         mechanism="a binding ruling's enforcement is graded by CITATION (its id in a test file), never by a plant on the ruled behaviour: nothing shows the citing test fails when the behaviour is broken",
-        rows=("920", "925", "934"),
+        rows=("920", "925", "934", "1054", "1055"),
         founded_on=("920",),
         files=("adaptive_apex/health/checkers/architecture.py", "adaptive_apex/health/aimed_plants.py"),
         tier=3,
-        note="split from CL-92 (F20) by amos-assistant 2026-11-20 so CL-92 folds on its constant half; sized by the 75 in-force rulings a test cites; the aimed-plant runner of CL-812 is the mechanism to reuse DECLINED PROPOSALS at intake — F107-CODE-IDENTITY: that mechanism is which code wrote a receipt; this is whether a test asserts a ruled behaviour; F20-HEALTH-ESTATE: its hand closes on the built rows; this is a new build sized by 75 rulings, moved out on amos-assistant's word; F66-ARTIFACT-RECORDS-UNGUARDED: that mechanism is unguarded records under artifacts/; this is a ruling's enforcement test.",
+        note="split from CL-92 (F20) by amos-assistant 2026-11-20 so CL-92 folds on its constant half; sized by the 75 in-force rulings a test cites; the aimed-plant runner of CL-812 is the mechanism to reuse DECLINED PROPOSALS at intake — F107-CODE-IDENTITY: that mechanism is which code wrote a receipt; this is whether a test asserts a ruled behaviour; F20-HEALTH-ESTATE: its hand closes on the built rows; this is a new build sized by 75 rulings, moved out on amos-assistant's word; F66-ARTIFACT-RECORDS-UNGUARDED: that mechanism is unguarded records under artifacts/; this is a ruling's enforcement test. 2026-12-03 (A15, amos-assistant's word): CL-1054 and CL-1055 moved in from F263-FIGURE-CHECK-WEEK-EXIT, built with R-CL920-1's E-B/E-C (RULED, ledger addendum 1591).",
     ),
     Cluster(
         key="F247-CLAIM-RULING-CHECK-NEW-CLUSTER",
@@ -2616,11 +2616,11 @@ CLUSTERS = (
     Cluster(
         key="F263-FIGURE-CHECK-WEEK-EXIT",
         mechanism="a time-boxed trial ends by its own window with no keep-or-drop put to Hussain, so the check silently stops and nothing notices",
-        rows=("989", "1054", "1055"),
+        rows=("989",),
         founded_on=("989",),
         files=("adaptive_apex/governance/coordinator_figure_check.py", "tools/hooks/coordinator_figure_check.py"),
         tier=3,
-        note="pooled by amos-assistant on 2026-11-30, kept out of F149 so A10's provisional F149 builds stay claimable (CL-875 -> F218 precedent); logged by A10 through the door, vault row 874ce50c; the keep-or-drop is with Hussain; key F263 because F261 and F262 are unlogged drafts (A15's privileged-temp-entry, A1's stage re-score); placeholder owner amos-assistant",
+        note="pooled by amos-assistant on 2026-11-30, kept out of F149 so A10's provisional F149 builds stay claimable (CL-875 -> F218 precedent); logged by A10 through the door, vault row 874ce50c; the keep-or-drop is with Hussain; key F263 because F261 and F262 are unlogged drafts (A15's privileged-temp-entry, A1's stage re-score); placeholder owner amos-assistant; 2026-12-03 (A15, amos-assistant's word): CL-1054 and CL-1055 moved to F246-RULED-BEHAVIOUR-UNPLANTED, their mechanism being R-CL920-1's E-B extended (RULED, ledger addendum 1591)",
     ),
     Cluster(
         key="F265-QUEUED-CLOSE-REOPEN-ROUTE",
