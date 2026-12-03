@@ -452,3 +452,37 @@ Depth is stated per row. A source not reached in full text is marked NOT USED an
 - *O1b(ii) (a ruled rewrite reads REGRESSED):* trace-link decay is named (C, no rate); the lens cannot
   separate a moved enforcement point from a lost one without a reader, which agrees with the A rows.
 - *O2 (Hussain signs plants):* no source bears; the break was authority and load, measured in step 1.
+
+## Step 1, returned to — the options step 2 added, each broken alone on the stores (A15, 2026-12-03)
+
+Step 2 found no source that sets a shadow exit, and step 1 left O1c broken. Three replacement options
+appeared while refining; each is broken here, alone, before step 3 recommends.
+
+| Option | What it is |
+|---|---|
+| E-A | declare CL-920's shadow in CL-989's experiment-exit register (`governance/experiment_exits.EXPERIMENTS`) with a window, so the exit is raised when the window ends |
+| E-B | an EVENT exit: when the lens records a proof alarm (REGRESSED or PLANT_UNAPPLICABLE) on a commit after its registration, the change's prospective check reads CANDIDATE and one line goes to a reader; a reader's "caught" adopts it, "false" keeps the shadow and is counted |
+| E-C | a declarer record for O1a: for each declared plant, whether its killing test predates it, read from git and reported in the receipt detail, never graded |
+
+**E-A breaks.** (i) The register declares experiments *Hussain rules for a fixed window*; CL-920's shadow
+has no ruled window, so one would be a new number chosen by engineering. (ii) Its exit clears only on
+*"<id> RULED"*, a word of Hussain's, so every shadowed question would become a ruling ask: O2's break
+(addendum 590's word) at 29 questions (`detector_changes.refused_questions()`, measured today). (iii) A
+window says nothing about whether the lens caught anything; adopting on a date is the "adopted for
+catching nothing" H68 forbids. Breaks.
+
+**E-B breaks.** Replayed on the 15 nightly receipts: it fires once, on 2026-12-03 (R-COV-13 REGRESSED at
+781c8397, the first proof alarm on a change the lens was not written with). It would NOT fire on the three
+"renewal stopped" days (those are renewal states, not proof alarms) nor on a STALE wave (bytes moved is not
+a kill lost). (i) The one firing is not yet known to be a real catch: the regression followed a RULED
+rewrite (934635d0); a reader must say whether R-COV-13 lost its enforcement or the enforcement moved. E-B
+does not decide that; it routes it. (ii) A reader who never answers leaves the line standing: the CL-989
+lapse again, unless the line repeats each session start until answered (as `experiment_exits.lines` does).
+(iii) It covers CL-920 only; the 24 other changes with a hand-typed False flag are CL-1054's, logged today.
+No break of the mechanism found on the store.
+
+**E-C breaks.** Measured in step 1: 23 of 25 declared plants are killed by test files first committed
+before the plant; 2 are not (R-ECON-1, one of R-CL-22's). (i) The reading is by FILE: a new killing test
+function added to an old file reads as predating the plant, so the count can only under-report. (ii) Step 2
+(Petrović, B) says a test written to a mutant still widens detection, so a same-day kill is a fact to show,
+not a defect to grade. Holds as a reported fact, with (i) stated.
