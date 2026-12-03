@@ -1,7 +1,8 @@
 {
- "addendum": 1473,
+ "addendum": 1578,
  "cluster": "F104-NO-BACKUP",
  "dispositions": {
+  "1038": "DONE",
   "974": "DONE"
  },
  "schema": "fold-note-1",
