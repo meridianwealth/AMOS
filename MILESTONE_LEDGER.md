@@ -106984,6 +106984,8 @@ RULINGS: R-CL799-1 corrected to R-b, self-resolved PROVISIONAL and awaiting his 
 FILES. research/R-CL799-1-measured-breadth-four-steps.md (with .refetch.json, .verify.json), research/R-CL799-1-gate/ (step1_measure.py, step1_run.log, step3_measure.py, step3_run.log, run_f3928d3f.json), scripts/mc_cl799_breadth_form.py; this note.
 ~~LEFTOVERS: vault M00-notes' 2026-11-19 beside-note names the representative rank as the book's breadth; it is owed a dated note naming B_w (4.04, 2026-12-03) — `CL-799`~~ *(struck 2026-12-03, session A10: the close splits LEFTOVERS at a semicolon, so the line read untagged; restated below without one)*
 LEFTOVERS: vault M00-notes' 2026-11-19 beside-note names the representative rank as the book's breadth, and it is owed a dated note naming B_w (4.04, 2026-12-03) — `CL-799`
+*Dated note, 2026-12-03 (session A10; F13 / CL-799):* R-CL799-1 is RULED by Hussain, *"r-b approved"* (ledger addendum 1589 at 86a8c067), so the PROVISIONAL in this addendum's 2026-12-03 RULINGS line above is lifted. That line stands as written, and this note is its correction. The leftover above is DONE in the vault at b5a583a0: a dated note beside M00-notes' table, and a dated note in CL-799's Status cell in 05-build/open-items.md, both naming B_w 4.043 and its years. Tests: none run, a ledger note.
+RULINGS: R-CL799-1 RULED by Hussain, "r-b approved", ledger addendum 1589; R-b in force, PROVISIONAL no longer.
 
 ## Addendum 1328 — F121 / CL-768 BUILT: the shell law judges a forbidden form behind ANY wrapper that takes options or an operand, as the command the wrapper runs, through one unwrapping shared by the refusal and the role lane (session A5, worktree wt-A5, 2026-11-19)
 
