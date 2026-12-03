@@ -278,3 +278,71 @@ minimum is declared.
   CL-697's 0.028 was.
 * C2 is uncertain. A calibrated fold screen on one sixth of the dev span may drop early folds of a real
   edge.
+
+## 5. Step 4 — results, against the pre-registration a9eb9043
+
+**Runs.**
+* The gate is `scripts/mc_cl22_fold_screen.py` at 5fb5e240, committed alone after a9eb9043 and unedited
+  since.
+* The fixed seed (20261203) is recorded at `artifacts/mc_cl22_fold_screen.json`.
+* The fresh seed (20261204) is at `artifacts/mc_cl22_fold_screen_seed20261204.json`.
+* The plant (`--plant-peek-fold`, seed 20261203) is at `artifacts/mc_cl22_fold_screen_plant_peek_fold.json`.
+* Feasibility was read before scoring in all three: FEASIBLE, with null_reach_O1 at 180 / 164 / 180 and
+  edge_reach_cal at 180 / 165 / 180.
+* The runs imported `fold_refit` as it stood when they started: the CL-22/76 `calibrated_screen`, before the
+  O1 build's `Calibration`. A fold's seed there is the hash of `CL22G-<w>#fold<k>`, which is the hash the
+  build's `trial_id + look` gives, so the fold readings are the build's.
+
+| | Fixed 20261203 | Fresh 20261204 | Plant, peek-fold |
+|---|---|---|---|
+| judge-reaching null cells, coin outer / calibrated outer | 1,190 / 180 | 1,141 / 164 | 1,190 / 180 |
+| **C1**: O1 null door false pass (band upper) | **0.017** (0.094) HOLDS | **0.037** (0.098) HOLDS | 0.072 (0.094) holds: **the plant did NOT breach** |
+| null false pass, O0 / O2 / O3 | 0.033 / 0.022 / 0.022 | 0.035 / 0.049 / 0.049 | 0.033 / 0.022 / 0.022 |
+| judge-reaching edge cells, coin / calibrated outer | 641 / 180 | 613 / 165 | 641 / 180 |
+| **C2**: edge door passes, O1 vs O2 (discordant pairs O1-only / O2-only, exact McNemar p) | 24 vs 32 (5 / 13, p 0.096) HOLDS | 21 vs 32 (6 / 17, p 0.035) HOLDS | 44 vs 32 |
+| edge door passes of 1,500 worlds, O0 / O1 / O2 / O3 | 86 / 24 / 32 / 34 | 96 / 21 / 32 / 34 | — |
+| verdict | GREEN | GREEN | GREEN: **the R24 red leg FAILED** |
+
+### What the results say, in plain terms
+
+1. **C1 holds on both seeds.** O1, the recommendation, passes nulls at the door at 0.017 and 0.037, under
+   the ruled 5%. The selection it reads is the one the pipeline makes.
+2. **C2 holds on both seeds, so O1's power cost is not significant at the pre-registered 1%.** The cost is
+   the same direction on both seeds, though: O1 passes 24 and 21 edge cells where O2 passes 32 and 32.
+   Pooled as a description only (the criterion is per seed), the discordant pairs are 11 against 30.
+   **Reported to Hussain as the finding**, as step 3 committed: re-asking the calibrated screen on a fold's
+   training span drops about a quarter to a third of the edge cells that the coin's folds would have
+   passed. That is the price of re-asking the same selection, and it is not repaired by loosening the
+   fold's screen (O2 is against the rule, step 2).
+3. **THE PLANT DID NOT GO RED. This is a defect of the gate, recorded and not repaired here.** Handing O1's
+   fold its own test span raised O1's null false pass fourfold (0.017 to 0.072, 3 to 13 of 180). That stayed
+   under the one-sided 99% band's upper end at n = 180 (0.094). C1, at this many judge-reaching nulls, cannot
+   tell a peeking fold from an honest one. So C1's GREEN shows O1 is not grossly miscalibrated; it does not
+   show that O1 is free of a 4x leak.
+   * The cause is the calibrated outer screen. It admits about 3% of null worlds (180 of 6,000), where the
+     coin admitted about 20%. CL-697's gate had 1,673 judge-reaching nulls for the same plant, and this one
+     has 180.
+   * **What would make it honest:** about ten times the null worlds, around 60,000 (60 to 90 CPU-minutes at
+     the measured rate). Or a pre-registered C1 read on the FOLD reading's own false-pass rate, which every
+     null world gives whether or not it reaches the judge.
+   * Either is a new pre-registration, never an edit of this gate (G1). It is raised in the addendum as
+     owed, and it does not hold the build. The plant moves the right way and by a large amount, and O1 is
+     the only option that re-asks the ruled selection.
+4. **The larger move is CL-22/76's, not R-CL22-1's.** The calibrated outer screen cuts the edge cells that
+   reach the judge from 641 to 180. End to end, O0 (the coin everywhere) passes 86 edge cells and O1 passes
+   24. Most of that is the outer screen doing its ruled job: the coin's null false pass at the outer step
+   was about 20% of worlds. It is stated here so that a reader does not attribute it to the fold.
+
+**Agreement:**
+* **Agree:** the ledger (CL-697: *"as one look"*, the screen in the refit list), the A source (Varma & Simon:
+  the same steps in each loop), the store measurement (M2: the coin admits 8x the calibrated screen's null
+  fold spans) and the simulation (C1 holds for O1 on both seeds) all point to O1.
+* **Disagree:** the simulation's power reading. O1 is below O2 on both seeds, not significantly at 1%. And
+  the gate's own plant did not breach: the simulation is too small to certify O1 against a 4x leak, which
+  the step 1 breaks did not anticipate.
+
+**Recommendation, unchanged: O1**, built PROVISIONAL. Owed:
+* (1) a pre-registered re-run with C1 read with enough nulls to catch the plant (step 3's form, new seeds);
+* (2) the power finding, put to Hussain with its size;
+* (3) the stage re-score of `scripts/mc_cl697_fold_refit.py` once the coin is gone from both sites.
+  Re-scoring that gate as committed reads the coin, so the re-score is (1).

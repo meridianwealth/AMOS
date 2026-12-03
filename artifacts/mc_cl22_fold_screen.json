@@ -1,0 +1,103 @@
+{
+  "C1": {
+    "O1_null_false_pass": 0.016666666666666666,
+    "band99_upper": 0.09444444444444444,
+    "holds": true,
+    "n": 180
+  },
+  "C2": {
+    "O1_pass": 24,
+    "O2_pass": 32,
+    "discordant_O1_only": 5,
+    "discordant_O2_only": 13,
+    "holds": true,
+    "mcnemar_exact_p": 0.09625244140625
+  },
+  "R24": {
+    "green": [
+      "unplanted: O1's null door false pass within the one-sided 99% band of 0.05 (C1) and O1 not significantly below O2 on edge cells (C2); exit 0"
+    ],
+    "red": [
+      "--plant-peek-fold: O1's fold selector also reads its own test span; O1's null door false pass leaves the one-sided 99% band -> RED (exit 1)"
+    ],
+    "same_path": "fold_refit.screen, fold_refit.calibrated_screen (screen_core.run_screen), fold_refit.refit_reading, station_doors.build, deflated_sharpe.minimum_track_record_length",
+    "seeds": {
+      "fixed": [
+        20261203
+      ],
+      "fresh": [
+        20261204
+      ]
+    }
+  },
+  "edge": {
+    "cells": 1500,
+    "pass_count": {
+      "O0": 86,
+      "O1": 24,
+      "O2": 32,
+      "O3": 34
+    },
+    "pass_rate_among_reached": {
+      "O0": 0.13416536661466458,
+      "O1": 0.13333333333333333,
+      "O2": 0.17777777777777778,
+      "O3": 0.18888888888888888
+    }
+  },
+  "feasibility": {
+    "deciding": {
+      "edge_reach_cal": 180,
+      "null_reach_O1": 180
+    },
+    "infeasible": [],
+    "inputs": {
+      "edge_reach_cal": {
+        "count": 180,
+        "count_from": "decision_times",
+        "minimum": 1
+      },
+      "null_reach_O1": {
+        "count": 180,
+        "count_from": "decision_times",
+        "minimum": 1
+      }
+    },
+    "minimum": {
+      "edge_reach_cal": 1,
+      "null_reach_O1": 1
+    },
+    "read_before_scoring": true,
+    "verdict": "FEASIBLE"
+  },
+  "null": {
+    "cells": 6000,
+    "pass_count": {
+      "O0": 39,
+      "O1": 3,
+      "O2": 4,
+      "O3": 4
+    },
+    "pass_rate_among_reached": {
+      "O0": 0.03277310924369748,
+      "O1": 0.016666666666666666,
+      "O2": 0.022222222222222223,
+      "O3": 0.022222222222222223
+    }
+  },
+  "plant_peek_fold": false,
+  "prereg": "research/R-CL22-1-fold-refit-screen-four-steps.md section 4, a9eb9043",
+  "quick": false,
+  "reached_judge": {
+    "edge": {
+      "cal": 180,
+      "coin": 641
+    },
+    "null": {
+      "cal": 180,
+      "coin": 1190
+    }
+  },
+  "seed": 20261203,
+  "verdict": "GREEN"
+}
