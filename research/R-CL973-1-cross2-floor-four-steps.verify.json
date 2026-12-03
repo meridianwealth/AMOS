@@ -3,13 +3,24 @@
  "note": "research/R-CL973-1-cross2-floor-four-steps.md",
  "claims": [
   {
-   "key": "033c31113fc07c84",
-   "claim": "His \"from 1993\" is marked unreachable by CROSS-2, with the reason (sections 1.1 and 3.1), never marked met.",
-   "verdict": "VERIFIED",
+   "key": "065d8a74d312414c",
+   "claim": "Episode: 2018-01-26 .. 2018-02-08; Depth: 10.1%; Bars: 10; Stress share (S1): 0.40; Hit: no; HVD bars: 4; First HVD, bars after the peak: 6; First non-RISK_ON, bars after the peak: 6; Holds an F49 date: yes",
+   "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1447: 1993 cannot be met, held open S10",
-   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "2018-01 episode fields all match",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "06de1b885ac0f947",
+   "claim": "PLANT_ALL_RISK_OFF: lift 1.00.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "ALL_RISK_OFF K4_lift 1.0",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "08cc48a6727e8c63",
@@ -30,13 +41,32 @@
    "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
   },
   {
-   "key": "19528b2c3448edb8",
-   "claim": "Verdict: RED. The RED is J2, and it is kept.",
+   "key": "0b5bf31b0de563f1",
+   "claim": "The run record is research/cl973_1/gate_run_acc_1258004171.json, written by the gate and committed as it stood.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:859d2a6b",
+   "why": "Commit names record; file present; unmodified not diffed",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a"
+  },
+  {
+   "key": "19dcf96ee436a37b",
+   "claim": "Episode: 2018-09-20 .. 2018-12-24; Depth: 19.4%; Bars: 66; Stress share (S1): 0.77; Hit: yes; HVD bars: 9; First HVD, bars after the peak: 15; First non-RISK_ON, bars after the peak: 14; Holds an F49 date: yes",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/cl973_1/gate_run_2902255142.json",
-   "why": "verdict RED; J2 holds false",
-   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "2018-09 episode fields all match",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "1c2f95740eb264ca",
+   "claim": "N is small. There are 7 episodes, 3 held out, and 5 of the 7 hold an F49 date that took part in choosing RHO_WINDOW.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "7 episodes, 3 held out, 5 holds_f49_event true",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -58,6 +88,16 @@
    "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
   },
   {
+   "key": "223e9fc8e73a9ffd",
+   "claim": "the held-out model calls RISK_OFF on a quarter of calm bars, where the fit span did on almost none;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "Held-out calm stress 0.246 versus 0.003 in SMOOTHED span",
+   "run": "4fc7b935-e51b-4a48-86d4-556888907997",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
    "key": "2253beb88136786f",
    "claim": "(e′)'s measured 2011-2026 error bounds nothing about 2008 (R4 clause (c), section 3.2).",
    "verdict": "UNVERIFIABLE",
@@ -67,14 +107,22 @@
    "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
   },
   {
-   "key": "276a03d810929363",
-   "claim": "(c) is not built. The single-asset record marks 2008 strongly (3.25x), but 2000-02 at only 1.43x.",
-   "verdict": "LEAD",
+   "key": "23db15c07b5e71fe",
+   "claim": "The ruling's \"1993\" is marked unreachable by CROSS-2.",
+   "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/cl973_1/gate_run_2902255142.json",
-   "why": "E2 ratio 3.25, E1 1.43, J2 not holding",
-   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de",
-   "override": "the checker read VERIFIED on a note-only source"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ledger says from 1993 with CROSS-2 cannot be met",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95"
+  },
+  {
+   "key": "262c65121e21ebcf",
+   "claim": "It was committed alone at 445c409d and has not changed since.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "git:445c409d",
+   "why": "No git access; later changes to script not checkable",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a"
   },
   {
    "key": "280f9cc9b7fa7f6d",
@@ -86,13 +134,23 @@
    "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
   },
   {
-   "key": "2acaa8f366368a6c",
-   "claim": "Plant: PLANT_SHUFFLED; Fails as required: yes, every seed; Figures: (E1, E2) ratios: seed 973 (1.12, 0.76); 20261203 (1.08, 0.39); 2902255142 (1.20, 1.17)",
+   "key": "28f38c3e085ffbfa",
+   "claim": "R, the episodes. The rule found seven SPY drawdowns of 10% or more, measured peak to trough:",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/cl973_1/gate_run_2902255142.json",
-   "why": "all three seeds' E1/E2 ratios match",
-   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "seven episodes at >=10% listed",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "2f807dd5c2863c88",
+   "claim": "Episode: 2026-10-06 .. 2026-11-20; Depth: 11.5%; Bars: 34; Stress share (S1): 0.62; Hit: yes; HVD bars: 1; First HVD, bars after the peak: 33; First non-RISK_ON, bars after the peak: 1; Holds an F49 date: no",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "2026 episode fields all match",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -105,23 +163,161 @@
    "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
   },
   {
-   "key": "393a41787659fb67",
-   "claim": "Simulation leg: scripts/mc_cl973_1_extent.py (committed alone at eb3f6f8b, unchanged since).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:eb3f6f8b",
-   "why": "Gate script committed alone; unchanged-since not independently checked",
-   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
-  },
-  {
-   "key": "49eaa745d01eca88",
-   "claim": "It was run once, on the live tree's held stores.",
+   "key": "350c4703d15db394",
+   "claim": "Two episodes chose nothing. K1 and K2 on the episodes that hold no F49 date (2022 and 2026-10, so N = 2) are 1.00 and 1.00.",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/cl973_1/gate_run_2902255142.json",
-   "why": "Record names live tree path; single run",
-   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "no_f49_episodes n=2, K1 1.0, K2 1.0",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
    "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "356a56ac3712d5b1",
+   "claim": "a 5% reference would fail K1 and K2.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "5% sensitivity: K1 0.45, K2 0.55, below 0.80 bar",
+   "run": "4fc7b935-e51b-4a48-86d4-556888907997",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "3d8abc4e342c7ec8",
+   "claim": "Simulation leg: scripts/mc_cl973_1_accuracy.py.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl973_1_accuracy.py",
+   "why": "Script exists and is the gate named in record",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a"
+  },
+  {
+   "key": "40282a21f54b2fc0",
+   "claim": "The recompute agrees with the call log's last CROSS-2 row on 1,341 of 1,341 bars that both cover.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "both 1341, differ 0",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "4182ce8cf041b42f",
+   "claim": "They place a dislocation in all 7 and never on a calm bar.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "K2 1.0 on all 7; K3 calm HVD 0.0",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "43f8227f3ec9b34e",
+   "claim": "PLANT_SHUFFLED_LABELS: lift 0.98, 0.93 and 1.13 on the three seeds, and K1 0.00 on each.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "lifts 0.979, 0.932, 1.131; K1 0.0",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "45342a8a559e321c",
+   "claim": "(a) stands. Record CROSS-2's back-label floor at 2012-03-19, as A4 built it (f782c9ab), PROVISIONAL until Hussain confirms.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum: f782c9ab build, 2012-03-19 floor, R-CL973-1 recommendation (a)",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95"
+  },
+  {
+   "key": "46382e3dee64f652",
+   "claim": "Verdict: PASS. All four bars hold on ALL and on HELD-OUT, the recompute is the record, and every plant fails as required.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "verdict PASS, real_holds and plants_fail true",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "46eec4f07aac08db",
+   "claim": "HVD arrives late in slow episodes: 31 to 38 bars after the peak in 2022, 2025-02 and 2026-10, near the trough, and 4 bars in 2020's crash.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "lag_to_first_hvd 38, 31, 33; 2020 lag 4",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "4953babfe1d22800",
+   "claim": "2011-08-08 lies before the floor and is not labelled.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "first_label 2012-03-19; 2011-08-08 maps to that bar",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "49d5647357fb8b52",
+   "claim": "PLANT_NEVER_HVD: K2 0.00.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "PLANT_NEVER_HVD K2_hvd_hit_rate 0.0",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "4ac3dddf87807d6b",
+   "claim": "The F49 dates.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "f49_dates block records the seven dates",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "4b4cf2f58f32ed9b",
+   "claim": "The SMOOTHED years mark 3 of 4, missing the 10-bar 2018-02 window at 0.40.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "SMOOTHED K1 0.75; 2018-02 stress_share 0.4, 10 bars",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "52eb8d0b538b6d96",
+   "claim": "Episode: 2020-02-19 .. 2020-03-23; Depth: 33.7%; Bars: 24; Stress share (S1): 0.88; Hit: yes; HVD bars: 20; First HVD, bars after the peak: 4; First non-RISK_ON, bars after the peak: 3; Holds an F49 date: yes",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "2020 episode fields all match",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "5b334bbdfe0f4075",
+   "claim": "PLANT_ALWAYS_HVD: calm HVD 1.00.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "ALWAYS_HVD K3_calm_hvd 1.0",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "5d9c6cc972eb3b0f",
+   "claim": "Code, records and research agree that CROSS-2 cannot honestly reach before 2012-03-19 (J1, section 6).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1573: J1 holds, membership refuses before 2011, floor 2012-03-19",
+   "run": "4fc7b935-e51b-4a48-86d4-556888907997"
   },
   {
    "key": "5e1e5e22ed6e70c4",
@@ -142,6 +338,36 @@
    "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
   },
   {
+   "key": "63c6609e5f9fd9ac",
+   "claim": "Episode: 2025-02-19 .. 2025-04-08; Depth: 18.8%; Bars: 35; Stress share (S1): 0.94; Hit: yes; HVD bars: 4; First HVD, bars after the peak: 31; First non-RISK_ON, bars after the peak: 2; Holds an F49 date: yes",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "2025 episode fields all match",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6644166aec4f2559",
+   "claim": "At a 0.15 depth: 4 episodes, and K1 to K4 all hold on ALL and on HELD-OUT.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "0.15: 4 episodes, K1-K4 hold ALL and HELD-OUT",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "66d925b942f00df7",
+   "claim": "HELD-OUT; Episodes: 3; K1 hit rate (at least 0.80): 1.00; K2 HVD hit rate (at least 0.80): 1.00; K3 calm HVD (at most 0.02): 0.000 (0 of 781); S4 calm stress: 0.246; K4 lift (at least 2.0): 3.70; Verdict: holds",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "HELD-OUT scores match, holds true",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
    "key": "6852110e92e5809f",
    "claim": "Back-label SPY from 1993 with the existing single-asset FILTERED labeller (regime_estimator.filtered_labels, FILTERED-2, over data/cache/SPY_US_daily.csv).",
    "verdict": "VERIFIED",
@@ -149,6 +375,46 @@
    "file": "scripts/mc_cl973_1_extent.py",
    "why": "Reads SPY_US_daily.csv; filtered_labels FILTERED-2 exists",
    "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
+  },
+  {
+   "key": "69ec546d5ba7693b",
+   "claim": "Shallow dips are mostly not marked (the 0.05 sensitivity).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "0.05 sensitivity K1 0.45, K2 0.55",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6aaed4e8bf689a95",
+   "claim": "HELD-OUT: 1,640 bars (FILTERED back-labels, then the sweep from 2021-07-22).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "HELD-OUT 1640, sweep_first_bar 2021-07-22",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6b430c4b97dbe8f0",
+   "claim": "Where the HVD bars fall. 54 lie inside the 10% episodes, 86 on \"other\" bars (sub-10% shocks and recoveries), and 0 on calm bars.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "confusion HVD: episode 54, other 86, calm 0",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6d98df9062410b1d",
+   "claim": "Both fail the bars. CROSS-2 does not mark most 5-10% dips as stress.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "0.45 and 0.55 are below the 0.80 bars",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "6fb2a550a115aa3c",
@@ -160,33 +426,42 @@
    "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
   },
   {
-   "key": "7148fcb2e1e91874",
-   "claim": "Seeds: 973, 20261203, and the fresh seed 2902255142.",
+   "key": "72becc217e5550d8",
+   "claim": "What the PASS means, by the pre-registered materiality. \"PASS: the ask says CROSS-2's labels from 2012-03-19 match the market's dated stress at the measured hit and false-alarm rates, and recommendation (a) stands.\"",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "quoted materiality text only in research prereg note",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95"
+  },
+  {
+   "key": "773eb9e7892f5262",
+   "claim": "The labels from the floor mark 6 of 7 dated corrections of 10% or more as stress.",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/cl973_1/gate_run_2902255142.json",
-   "why": "Seeds 973, 20261203, 2902255142 listed",
-   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "ALL K1_hit_rate 0.857 equals 6 of 7",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "7227dc9ad092b5f8",
-   "claim": "Invariant: J1 floor structural; Result: holds; Figures: membership refuses 2010-12-31; 0 complete I2 rows before 2011 (first 2011-01-10); first full-window bar 2012-03-19",
+   "key": "7828e9ae650829d2",
+   "claim": "HVD on the date itself: 2015-08-24, 2018-02-05, 2018-12-24, 2020-03-09 and 2025-04-04, staying HVD for the next 5 bars.",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/cl973_1/gate_run_2902255142.json",
-   "why": "J1 holds; first 2011-01-10; floor 2012-03-19",
-   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "five dates HVD on day and next five bars",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "77f6d66412d1243e",
-   "claim": "Plant: PLANT_SURVIVOR_FLOOR; Fails as required: yes; Figures: today's roster answers 2010-12-31",
+   "key": "7880e2336f842f41",
+   "claim": "ALL; Episodes: 7; K1 hit rate (at least 0.80): 0.86; K2 HVD hit rate (at least 0.80): 1.00; K3 calm HVD (at most 0.02): 0.000 (0 of 1,991); S4 calm stress: 0.098; K4 lift (at least 2.0): 8.36; Verdict: holds",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/cl973_1/gate_run_2902255142.json",
-   "why": "membership_refuses false, fails_as_required true",
-   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "ALL scores match, holds true",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -208,13 +483,14 @@
    "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
   },
   {
-   "key": "844e565c77614098",
-   "claim": "(a) alone. Record CROSS-2's back-label floor at 2012-03-19, as A4 built (f782c9ab), PROVISIONAL until Hussain confirms it.",
-   "verdict": "VERIFIED",
+   "key": "878ba6f590b0ea27",
+   "claim": "Held out, they mark 3 of 3.",
+   "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1447: f782c9ab, 2012-03-19 floor, default provisional",
-   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "HELD-OUT K1 1.0 on 3 episodes",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "8b78b56fb73fe356",
@@ -226,13 +502,52 @@
    "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
   },
   {
-   "key": "9e395cc77591f638",
-   "claim": "Invariant: J3 causal; Result: holds; Figures: 3,992 bars to 2009-12-31 compared, 0 differ",
+   "key": "8c4f375cf2e86a33",
+   "claim": "The ruling's wording asks for 1993; the reachable answer is 2012-03-19, the labels from there have now been measured, and the gap is Hussain's to accept.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1573: ruling says 1993, floor 2012-03-19, awaiting Hussain",
+   "run": "4fc7b935-e51b-4a48-86d4-556888907997"
+  },
+  {
+   "key": "8eb4150149f53eef",
+   "claim": "The held-out labels lean RISK_OFF on calm bars: 24.6%, against 0.3% in the fit span. K4 still passes (3.70), but the FILTERED model calls RISK_OFF near market highs about one bar in four.",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/cl973_1/gate_run_2902255142.json",
-   "why": "J3 compared 3992, differ 0",
-   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "S4_calm_stress 0.2458 vs 0.0033; held-out K4 3.70",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "976745f433359a10",
+   "claim": "SMOOTHED (recorded, not judged); Episodes: 4; K1 hit rate (at least 0.80): 0.75; K2 HVD hit rate (at least 0.80): 1.00; K3 calm HVD (at most 0.02): 0.000 (0 of 1,210); S4 calm stress: 0.003; K4 lift (at least 2.0): 220.7; Verdict: —",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "SMOOTHED scores match, recorded not judged",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "99c58c9854bcb611",
+   "claim": "2026-11-30, with 0 DATA_GAP bars.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "last_label 2026-11-30, data_gap_bars 0",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "9bed71c0615d92c0",
+   "claim": "Episode: 2022-01-03 .. 2022-10-12; Depth: 24.5%; Bars: 196; Stress share (S1): 0.95; Hit: yes; HVD bars: 5; First HVD, bars after the peak: 38; First non-RISK_ON, bars after the peak: 8; Holds an F49 date: no",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "2022 episode fields all match",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -245,13 +560,24 @@
    "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
   },
   {
-   "key": "a8a4c1d0bf0a55cd",
-   "claim": "(b) stays an option for Hussain, unbuilt: a PIT membership list for 2007-2010, a spend, reaching about 2008-10.",
-   "verdict": "VERIFIED",
+   "key": "a90723c13468549b",
+   "claim": "3,692 bars labelled, 2012-03-19 ..",
+   "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1447: (b) reaches 2008 only, vendor spend",
-   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "labelled 3692, first_label 2012-03-19",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "afcb4266ab92bc67",
+   "claim": "Episode: 2015-07-20 .. 2016-02-11; Depth: 13.0%; Bars: 144; Stress share (S1): 0.71; Hit: yes; HVD bars: 11; First HVD, bars after the peak: 23; First non-RISK_ON, bars after the peak: 5; Holds an F49 date: yes",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "2015 episode fields all match",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "b77434d510bf838c",
@@ -264,41 +590,23 @@
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "bb5f444b3b836859",
-   "claim": "What the RED means, by the pre-registered materiality. \"If J2 is RED on the real series, (c) adds nothing, and the recommendation is restated as (a) alone.\" So the recommendation, as this section applies the pre-registration and not as a ne",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL973-1-cross2-floor-four-steps.md",
-   "why": "prereg quote appears only in the research note",
-   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
-  },
-  {
-   "key": "c2acf6164cdd2154",
-   "claim": "The ruling's wording asks for 1993; the reachable answer is 2012-03-19, and the gap is Hussain's to accept.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "1993 ruling versus 2012-03-19 floor; held open S10",
-   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
-  },
-  {
-   "key": "c5292dca80eceab8",
-   "claim": "The run record is research/cl973_1/gate_run_2902255142.json, written by the gate and committed as it stood.",
+   "key": "c2b521a282a370aa",
+   "claim": "At a 0.05 depth: 20 episodes, K1 0.45 and K2 0.55 on ALL.",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/cl973_1/gate_run_2902255142.json",
-   "why": "Run record exists, written by the gate",
-   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "0.05 ALL: 20 episodes, K1 0.45, K2 0.55",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "c793034f0e97df25",
-   "claim": "Invariant: J2 the record marks the episodes; Result: RED; Figures: calm VOLATILE share 0.299 (labels from 1994-02-25). E1 2000-03-24..2002-10-09: 638 bars, share 0.428, ratio 1.43 (below 2.0). E2 2007-10-09..2009-03-09: 356 bars, share 0.97",
+   "key": "d491c9c14b7825ed",
+   "claim": "K3 stays 0.000 and the lift is 6.8.",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/cl973_1/gate_run_2902255142.json",
-   "why": "All J2 figures match record",
-   "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "0.05 ALL K3 0.0, K4 lift 6.787",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -311,41 +619,83 @@
    "run": "fc209c40-8218-4fb3-b9f7-bb21198a20a6"
   },
   {
-   "key": "d9f2faa8dc4f7f5b",
-   "claim": "Agreement: code, records and research agree that CROSS-2 cannot honestly reach before 2012-03-19 (J1; the inputs' depth;",
+   "key": "d9696e55dab7c898",
+   "claim": "RISK_OFF comes first (1 to 14 bars).",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/cl973_1/gate_run_2902255142.json",
-   "why": "J1 holds; first full window 2012-03-19",
-   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "lag_to_first_non_risk_on ranges 1 to 14",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "ecf3d0673cb49fd1",
-   "claim": "They disagree on whether a different model can stand in for the earlier years: Barro argues for a long, imperfect history, and the gate found the one free candidate marks 2008 but not 2000-02.",
+   "key": "db56da1492d9c9a4",
+   "claim": "Seeds: 973, 20261203, and the fresh seed 1258004171.",
    "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL973-1-cross2-floor-four-steps.md",
-   "why": "literature framing is note-only; J2 record fits",
-   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "seeds list matches exactly",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "f659fe7dc3a62ed1",
-   "claim": "What the RED does not show. A plausible reason for E1's weak mark is the labeller's bounded depth: a 1,008-bar rolling threshold adapts during a 2.5-year episode, while the 17-month E2 is too short to be absorbed.",
+   "key": "e2ed4fa032aa68dd",
+   "claim": "SMOOTHED: 2,052 bars.",
    "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "adaptive_apex/runtime/regime_estimator.py",
-   "why": "1008 bars confirmed; the explanation is hypothesis only",
-   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "info_sets SMOOTHED 2052",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "f9fc5e488a755bd1",
-   "claim": "A record that cannot tell the 2000-02 bear market from calm years at the bar set before the run does not serve the purpose (c) was for.",
+   "key": "e6adf87dae0a29ec",
+   "claim": "It was run once, on the live tree's held stores.",
    "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL973-1-cross2-floor-four-steps.md",
-   "why": "argument about purpose, only in the research note",
-   "run": "98c526db-5495-4ffa-9b63-4b5d417b25de"
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "Single run record, live path recorded",
+   "run": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ee386e53c9b007f5",
+   "claim": "From the floor on, the labels match the market's own dated stress at the pre-registered bars: 6 of 7 episodes hit, all 7 with a dislocation, 0 calm dislocations, a lift of 8.4 (3.7 held out), and 1,341 of 1,341 bars reproducing the record.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "K1 6/7, K2 1.0, K3 0, lift 8.36/3.70, 1341 agree",
+   "run": "4fc7b935-e51b-4a48-86d4-556888907997",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f18f60b2885bb68b",
+   "claim": "2024-08-05: RISK_OFF on the day, then HVD for 3 bars.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "2024-08-05 RISK_OFF, three HVD bars, then RISK_OFF",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "fd06daa9abbfbe72",
+   "claim": "That was an 8.5% dip, not an episode under the rule.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "absent from episodes; 8.5% depth not recorded",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95"
+  },
+  {
+   "key": "fde4ac0fd4fcd940",
+   "claim": "This is a held-out drift worth naming.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl973_1/gate_run_acc_1258004171.json",
+   "why": "same held-out vs smoothed calm RISK_OFF figures",
+   "run": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "override": "the checker read VERIFIED on a note-only source"
   }
  ],
  "runs": [
@@ -365,6 +715,33 @@
     "claude-sonnet-5-5"
    ],
    "claims": 12,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "dbb6c2f6-c089-4ca9-a720-6fd86a8dc47a",
+   "cost_usd": 0.3187108,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "13d7932f-c456-431a-94dd-82fa192b6a95",
+   "cost_usd": 0.3084464,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "4fc7b935-e51b-4a48-86d4-556888907997",
+   "cost_usd": 0.2617582,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 5,
    "as_of": "2026-12-03"
   }
  ]
