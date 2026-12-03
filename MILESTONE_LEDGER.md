@@ -118809,3 +118809,79 @@ RULINGS: CL-778 RULED by Hussain, *"usd"* (O1-USD: USD fiat at or above USD 20,0
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: the Kraken USD deposit, Hussain's act after F269 (P) lands — `RULING CL-778`
+
+## Addendum 1597 — F08 / CL-22, CL-76 BUILT as RULED and R-CL22-1 BUILT PROVISIONAL: the creation sweep's registered screen is now the per-shape calibrated screen instead of the coin `m_on > m_off`, and a fold's refit re-asks the same calibration through one copy, opening no trial. The gate is GREEN on two seeds; its own plant did not breach, which is recorded and owed (session A8; 2026-12-03)
+
+Session A8, worktree wt-A8. Cluster F08-HUNT-BY-SHAPE, rows CL-22 and CL-76. Hussain ratified both in addendum 1095 (*"accepting all the provisionals as built"*), and they were recorded on their cells by addendum 1581 (vault 71eaa168, abbb1a71). F08 was claimed plain. Partway through, the claim was narrowed to `scripts/loop_background.py::run_cell_pipeline` at amos-assistant's request, so A1 can edit `main` for F115.
+
+**Routed (R4).** CL-22's status cell reads *"the creation loop still screens on `m_on > m_off` (`research/fold_refit.py` `screen`); the ratified `screen_core` is not called on the sweep path"*. At c62bb50b, `scripts/loop_background.py` resolved every registered screen trial with `_fr.screen(...)`, which ends `return ScreenReading(m_on > m_off, m_on, m_off)`. Step 6 answered it: 1095 ratifies the core as built, and the sweep never calls it.
+
+**The gap (R3).** The call from the sweep's registered screen to the ratified, calibrated per-shape screen was missing. Without it, every family was screened by the coin. The coin passes about 75% of looks (R-F08, 2026-11-20, `research/R-F08-screen-wiring-2026-11-20.md` section 3) and records no p-value, so CL-77's phase-end BHY has no input.
+
+**R-CL22-1, raised by this build and answered by four steps.** The ruled refit (CL-697, f5c169cc) re-asks the screen on each fold's training span. Once the sweep's look is calibrated, the fold still re-asked the coin, and the ruled `tests/test_cl697_fold_refit.py::test_the_pipeline_keeps_one_copy_of_each_statistic` (*"`live.count("_fr.screen(") == 2`"*) went red. The note is `research/R-CL22-1-fold-refit-screen-four-steps.md`, and it reads READY on `tools/ask_readiness.py` (verify 51/51):
+- step 1, b4b49b0e;
+- step 2, bcc410e4;
+- step 3, 44b86bc4;
+- pre-registration, a9eb9043;
+- gate `scripts/mc_cl22_fold_screen.py`, committed alone, 5fb5e240;
+- results, 84d23835;
+- verify record, e764f3c6.
+
+What the four steps found:
+- **Step 1, on the stores.** 233 judged cells (2026-11-18 to 12-02) carry 1,134 folds. On the 113 daily cells' real closes, with positions independent of returns, the coin admits 0.478 of null fold spans and the calibrated screen admits 0.057-0.062.
+- **Step 2.** Varma & Simon 2006 (A, full text): *"all steps of the algorithm ... be repeated in each CV loop"*. The other way, Wainer & Cawley 2021 (A) argues for flat CV, but only for choosing a model.
+- **Recommendation, O1.** One function, `fold_refit.screen(..., calibrate=Calibration(...))`, at both sites. The fold is keyed on the parent's registered trial, its null seeded `#fold<k>`, and no trial is opened, by CL-697's *"as one look"*.
+- **Dropped:** O2 (the coin in the folds) is against the rule. O3 (no fold screen) reopens CL-697. O4 (a registered trial per fold) adds about 33% to the pool's monthly look count.
+
+**Built at 7b1b7ae4.**
+- `adaptive_apex/research/fold_refit.py`:
+  - `screen_frame`: the dev span as `screen_core.DevFrame`, read exactly as the coin reads it;
+  - `calibrated_screen`: runs `run_screen`, seeded from the trial id plus `look`. A refusal is `present=False` with the refusal as its line, never a pass;
+  - `Calibration` and `screen(..., calibrate=)`. Without `calibrate`, `screen` is the coin, bit for bit, so the ruled `test_the_moved_statistics_are_the_old_arithmetic` and CL-697's gate are unchanged;
+  - `ScreenReading.line`: the result line, p-value first.
+- `scripts/loop_background.py` `run_cell_pipeline`:
+  - a shape with no declared statistic (SPEC SILENT, `threshold` today) and a missing required mark (addendum 492) are marked "screen refused before the look" BEFORE a trial is opened, so neither spends one;
+  - the registered look calls `_fr.screen(..., calibrate=_screen_cal)`, and the trial's result line begins with its p;
+  - `_fold_select` re-asks `_fr.screen(..., calibrate=<the same, look #fold<k>>)`, bound with `functools.partial` before the judge is handed it. The ruled `fold_select=_fold_select` call site and the CL-976 harness's names are unchanged.
+- What the mechanism does that the check does not require (R3):
+  - it records a calibrated p on every registered look, which CL-77's BHY needs;
+  - it refuses the two data-free failures before spending a trial;
+  - it seeds each fold deterministically from the registered id (S8);
+  - it reads the fold's refusals as drops, never as passes.
+
+**Proof.**
+- `tests/test_cl22_cl76_calibrated_sweep_screen.py`: 10 collected, 10 passed.
+  - Plants: the sweep's null false pass is at most 0.10, where the coin's is above 0.35, on 120 worlds. The fold re-asks the calibrated screen through one copy. `screen(calibrate=)` holds the ruled level on nulls.
+  - Twins: a planted edge passes at least 0.8 of worlds, and `screen` bare is the coin.
+  - The plants FAILED on HEAD 3ab3d853 and 5fb5e240: no `calibrated_screen`, no `Calibration`, and the fold called the coin.
+- The ruled CL-697 one-copy test is green, unedited.
+- Focused (`tools/suite_time.py focused`, 118 files): 2085 collected, 2084 passed, 1 skipped. Live lane: 41 collected, 41 passed.
+- The first focused run of this build had 2 red in `tests/test_cl976_fold_window_need.py`, the build's own: new default arguments the harness does not hold. They were fixed in the build, not the test.
+- Gate 5fb5e240 against pre-registration a9eb9043:
+
+  | | Fixed 20261203 | Fresh 20261204 |
+  |---|---|---|
+  | C1: O1 null door false pass | 0.017 (band 0.094) | 0.037 (band 0.098) |
+  | C2: edge passes, O1 vs O2 | 24 vs 32 (p 0.096) | 21 vs 32 (p 0.035) |
+  | Verdict | GREEN | GREEN |
+
+  Records: `artifacts/mc_cl22_fold_screen.json`, `_seed20261204.json`, `_plant_peek_fold.json`.
+- This reaches the standing creation loop only through a release built from a commit carrying it (CL-244).
+
+**Limits, stated.**
+- **The gate's plant did NOT go red.** A peeking fold raised O1's null false pass fourfold, from 0.017 to 0.072, which is under the band at n = 180. C1 at this many nulls cannot certify O1 against a 4x leak. The calibrated outer screen admits about 3% of null worlds, against the coin's 20%. A re-run with about 60,000 null worlds, or a pre-registered C1 on the fold reading's own rate, is OWED. It is a new pre-registration, never an edit of the gate.
+- **The power finding.** O1 passes about a quarter to a third fewer edge cells than coin folds would, on both seeds. That is not significant at the pre-registered 1%, and it is the price of re-asking the same selection.
+- **The pipeline's edge reach falls 641 to 180 end to end.** That is CL-22/76's ruled outer screen doing its job, not the fold's work.
+- Owed after a release carries this: re-measure R-F08's table, the pass rate by shape and the share of looks with a p (the stage re-score, R3), and re-score CL-697's sample-size door on the calibrated path.
+- `threshold` waits on CL-189's spec answer, refused by name meanwhile.
+
+RULINGS:
+- CL-22 and CL-76: built as RULED (1095, recorded 1581). Nothing new is asked.
+- R-CL22-1 (O1: the fold refit re-asks the same calibrated screen through one copy, keyed on the parent trial, no new trial) is built PROVISIONAL under the 2026-11-20 direction (ledger note 0766b79b). Its break-test is the note's step 1, the gate 5fb5e240 and the results 84d23835. Owed with it: the plant re-run with enough nulls, and the power finding for Hussain.
+- None ruled by Hussain yet.
+
+FILES.
+- `adaptive_apex/research/fold_refit.py`, `scripts/loop_background.py`, `tests/test_cl22_cl76_calibrated_sweep_screen.py`, `research/R-CL22-CL76-calibrated-sweep-screen.md` (7b1b7ae4).
+- `research/R-CL22-1-fold-refit-screen-four-steps.md` and its `.verify.json`, `scripts/mc_cl22_fold_screen.py`, `artifacts/mc_cl22_fold_screen.json`, `artifacts/mc_cl22_fold_screen_seed20261204.json`, `artifacts/mc_cl22_fold_screen_plant_peek_fold.json` (b4b49b0e, bcc410e4, 44b86bc4, a9eb9043, 5fb5e240, 84d23835, e764f3c6).
+
+LEFTOVERS: RULING CL-22
