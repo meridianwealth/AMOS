@@ -118088,3 +118088,37 @@ LEFTOVERS:
 - `LIMIT — the owner change is proved under S4U only when a release carrying b1af33d5 runs the 02:30 nightly; read its two real-token tests`
 - `LIMIT — the Bridge task runs another repository and does not import adaptive_apex`
 - `LIMIT — no health component reads adaptive_apex.TOKEN_OWNER in the standing loops`
+
+## Addendum 1571 — F258 / CL-949 BUILT PROVISIONAL at f9cf91c2 on R-CL949-1 (PF-S in PF-D's form): the data gate's per-cell can-test reading is per family, marked only at the bar size each family's turnover was measured on, with the six run-start entries withheld while CL-965 holds their unit; `untestable_cells` now means the cells no marked family can test. R-CL949-1 is NOT ruled (session A12, worktree wt-A12, 2026-12-03)
+
+**The gap (R3).** `prepare_instrument` handed `data_gate.evaluate` one cross-family minimum (`GATE_TRIPS_PER_BAR`, `log_corridor`'s 0.0024 flips halved), although `evaluate` is *"for one instrument against one family's turnover"* and addendum 99 meant the families to be marked one by one. On daily records the reading was constant: every cell under about 25,000 bars read CANNOT-TEST, and in the fresh store sample 0 of 2,136 rows read testable while 818 were testable in truth (`research/R-CL949-gate-cell-planning-value.md` F2 and 4b, A14's four steps, READY: prereg d25873f7, gate a4a525bc, results 886ab598).
+
+**What is built.**
+- `adaptive_apex/research/data_gate.py`: `family_cell_reading` (new). Each family is read on its own prior through the one conversion, `completed_trips_prior`, with R-CL-22's arithmetic unchanged (bars x prior >= minimum). It writes each family's trips per bar and the bars it needs (PF-D's form) and each cell's can-test and cannot-test families. A family is MARKED only at the bar size its figure was measured on; elsewhere its estimate is written with no mark. A withheld family gets no reading and no conversion. `untestable_cells` is the cells no marked family can test, and None where no family is marked, so "no reading" cannot read as "every cell testable". `turnover_basis` now says what the reading is; ~~"can_test is the conservative reading across families"~~ is struck in place, and the 1h text keeps its NOT-conservative limit.
+- `scripts/loop_background.py`: `TURNOVER_MEASURED_ON` (every entry daily except `intraday_momentum` 15m and `abnormal_day_momentum` 8h, read from the table's own comments, no new figure) and `TURNOVER_UNIT_IN_DISPUTE` (R-CL955 F2's six run-start entries: `breakout`, `ma_cross`, `rsi_reversion`, `seasonality`, `stretch_reversion`, `ts_momentum`, each with the reason "turnover unit in dispute (CL-965)"). `prepare_instrument` writes the reading onto the gate record: `untestable_cells` with `untestable_cells_meaning`, plus `family_cells` and `family_priors`. A reading error is recorded on `family_cells_error` and never stops the loop. `evaluate` still takes `GATE_TRIPS_PER_BAR` for its instrument checks, which this build does not move.
+- `adaptive_apex/health/drill_real.py`: `family_reading_args` hands the loop's own three tables and `family_reading_line` runs the reading on the drill's clean frame; the Q17 receipt carries the line and reads RED if the reading cannot be computed (part 3: the drill exercises what the loop records).
+
+**What it does that the check does not require.** It writes bars needed per family, so a reader can see how short a cell is for each family, not only whether. It names the basis of each figure's bar size on the table itself, so a family added at a new bar size is marked only there. The withheld set lifts by deleting an entry when CL-965 or CL-955 settles the unit, with no other change.
+
+**What it moves.** No verdict, no `ready` and no refusal: the record gates nothing (F7). On daily records rows read testable go from 0 to about 30% (step 1 F4; 4b T1: PF 0.862 accuracy against 0.617). At 1h no family is marked, so `untestable_cells` reads None where the minimum read 18 of 306 rows falsely testable (F3). `handoff.gate_finding` and `failure_learning.data_gate_line` read the field unchanged (a list, or None counted as 0).
+
+**The gate's verdict, stated as registered: NOT STANDS.** P-BAR turned S4 red in 2 of 3 seeds; in seed 94912 PF's false-testable share was 0.19992, inside the 0.20 line. Every criterion on the option itself passed (S1, S2, S3, T1, T2, T3), and P-HOMOG and P-UNIT turned red in all three seeds. The 1h guard rests on the store measurement F5 (0.578 false-testable), which is direct; the simulated 1h harm (0.20 to 0.25) is milder. Built as recommended, unchanged, per the note's 4b.
+
+**Proof.**
+- `tests/test_cl949_per_family_cell_reading.py`: 14 collected. On f68850b1 before the build: 13 failed (9 plants, 4 contract tests on the new function), the twin `test_green_twin_evaluate_reads_one_family_as_before` passed. After: 14 passed. P-UNIT is planted as `test_red_plant_a_run_start_entry_is_withheld_not_halved`.
+- Owning neighbours: `tests/test_cl937_gate_round_trip_prior.py`, `tests/test_cl970_data_gate_line.py`, `tests/test_learning_wires_fabric.py` with mine: 36 collected, 36 passed.
+- Focused set (`tools/suite_time.py focused --paths` the four files `--run`): focused: 2,141 collected, 2,140 passed, 1 skipped; live lane: 41 collected, 41 passed (selector test-select-4).
+
+**Pre-adoption checklist (addendum 411), on the build.** Reused holdout, hindsight labels: none (FILTERED labels only, refused otherwise, as `evaluate`). Small N: the store leg is two samples of 30 records. Uncounted trials: none; one build of the note's one recommendation. Cost: none. A settled ruling re-opened: none; it implements R-CL-22's *"bars x family a-priori turnover"* per family and addendum 665's *"per strategy"* key, and leaves R-CL895-1 option C's conversion as the one conversion. An existing module duplicated: none (S3: capability_inventory --check completed_trips_prior, can_test, turnover; `loop_kk_queue` and `loop_first_pass` already read one family each and are not changed).
+
+**Routed, not built.** The note's 3.3 first item is already fixed: `failure_learning.data_gate_line` no longer says the gate refuses the cell (F03 / CL-970). CL-949's vault row cites Brinton 2015 for conservatism; the note's step 2 scopes that quote to the Type I error rate, so the row gets a dated note. A per-bar-size turnover table stays CL-955's. How conservative a family's own prior should be stays open as the recommendation's limit (a lower bound is a new number).
+
+RULINGS: R-CL949-1 — PROVISIONAL, self-resolved on the READY note's recommendation (PF-S in PF-D's form, four parts) and routed to amos-assistant with its break-test; NOT ruled by Hussain. Fallback if refused: SQ with its record text made true (revert `prepare_instrument`'s block and `turnover_basis`).
+
+FILES. `adaptive_apex/research/data_gate.py`, `scripts/loop_background.py`, `adaptive_apex/health/drill_real.py`, `tests/test_cl949_per_family_cell_reading.py` (f9cf91c2); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- PROVISIONAL CL-949 (built on R-CL949-1, awaiting Hussain's word, fallback named above)
+- LIMIT — a family's point prior is false-testable on 8% to 15% of truly untestable daily rows, and a per-family lower bound is a new number, not measured
+- CL-965 (the six withheld entries get a reading once the table's unit is true of every entry)
+- CL-955 (a per-bar-size turnover table, which would let 1h cells be marked)
