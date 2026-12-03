@@ -1,0 +1,25 @@
+{
+  "classes": {
+    "crypto": {
+      "dev_bars": 903,
+      "factor_mean_daily": -0.0005645038384665966,
+      "factor_sd_daily": 0.03752111940130974,
+      "group": "ebkt-001:crypto",
+      "n_members": 41,
+      "relative_sd_daily_median": 0.02974042495301564,
+      "transitory_share_at_phi_u": 0.22053006501901223,
+      "vr21_median": 0.872993691281714
+    },
+    "equity": {
+      "dev_bars": 861,
+      "factor_mean_daily": 0.0004475177019894831,
+      "factor_sd_daily": 0.010694200155517995,
+      "group": "ebkt-001:equity",
+      "n_members": 70,
+      "relative_sd_daily_median": 0.015347371513073901,
+      "transitory_share_at_phi_u": 0.24310431770242552,
+      "vr21_median": 0.8599928675384887
+    }
+  },
+  "phi_u": 0.9
+}

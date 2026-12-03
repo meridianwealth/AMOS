@@ -147,23 +147,19 @@ def _null(S):
             "vr21_median_null_q05": float(np.quantile(vr, 0.05)), "vr21_median_null_q50": float(np.median(vr))}
 
 
-def measure(live_root: pathlib.Path) -> dict:
+def groups_for(live_root: pathlib.Path) -> dict:
+    """The measured groups, {(bucket, class): {syms, refused, mem, dates, dev_n, S}}: the cut's members of a
+    class that today's gate reads ready, current and 3 years deep, on their common dates, dev window only.
+    Hoisted out of `measure` (step 3 reads the same groups); the rule is unchanged."""
     cut = json.loads((live_root / "data/prospecting/bucket_cut_v1.json").read_text(encoding="utf-8"))
     cache = live_root / "data/cache"
-    gate_doc = json.loads((live_root / "data/loop_state/bg_data_gate.json").read_text(encoding="utf-8"))
-    gate = gate_doc["records"]
-    verdicts = collections.Counter()
-    for ln in (live_root / "data/loop_state/bg_bucket_verdicts.jsonl").read_text(encoding="utf-8").splitlines():
-        if ln.strip():
-            r = json.loads(ln)
-            verdicts[f"{r.get('kind')}:{r.get('verdict')}"] += 1
+    gate = json.loads((live_root / "data/loop_state/bg_data_gate.json").read_text(encoding="utf-8"))["records"]
     groups = {}
     for sym, b in sorted(cut["bucket_of"].items()):
         cls = asset_class_of(sym)
         if cls in M.ANNUAL:
             groups.setdefault((b, cls), []).append(sym)
-    rec = {"cut_version": cut.get("version"), "data_gate_run_on": gate_doc.get("run_on"),
-           "bucket_verdicts_by_kind": dict(verdicts), "groups": {}}
+    out = {}
     for (b, cls), syms in sorted(groups.items()):
         refused = sorted(s for s in syms if not any(
             v.get("ready") for k, v in gate.items() if k.startswith(f"{s}@1d@")))
@@ -184,6 +180,24 @@ def measure(live_root: pathlib.Path) -> dict:
         S = P[:, 1:] / P[:, :-1] - 1.0
         dev_n = boundary_for_dated([(d, 0.0) for d in dates[1:]]).index
         S = S[:, :dev_n]
+        out[(b, cls)] = {"syms": syms, "refused": refused, "mem": mem, "dates": dates, "dev_n": dev_n, "S": S}
+    return out
+
+
+def measure(live_root: pathlib.Path) -> dict:
+    cut = json.loads((live_root / "data/prospecting/bucket_cut_v1.json").read_text(encoding="utf-8"))
+    cache = live_root / "data/cache"
+    gate_doc = json.loads((live_root / "data/loop_state/bg_data_gate.json").read_text(encoding="utf-8"))
+    gate = gate_doc["records"]
+    verdicts = collections.Counter()
+    for ln in (live_root / "data/loop_state/bg_bucket_verdicts.jsonl").read_text(encoding="utf-8").splitlines():
+        if ln.strip():
+            r = json.loads(ln)
+            verdicts[f"{r.get('kind')}:{r.get('verdict')}"] += 1
+    rec = {"cut_version": cut.get("version"), "data_gate_run_on": gate_doc.get("run_on"),
+           "bucket_verdicts_by_kind": dict(verdicts), "groups": {}}
+    for (b, cls), g in groups_for(live_root).items():
+        syms, refused, mem, dates, dev_n, S = (g["syms"], g["refused"], g["mem"], g["dates"], g["dev_n"], g["S"])
         side, ann = SIDE_COST_BY_CLASS[cls], M.ANNUAL[cls]
         L = np.log1p(S)
         j = np.expm1(L.mean(0))

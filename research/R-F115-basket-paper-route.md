@@ -526,3 +526,53 @@ USED. Zaremba et al. (2021), *IRFA* 78, abstract only, NOT USED. Dobrynskaya (20
 NOT USED. Jaapar, Mohd & Rasid (2020), *JMIFR* 17(2), abstract only, NOT USED. Kassim, Ramlee & Kassim (2017),
 *IJEFI* 7(2), abstract only, NOT USED. Hoffstein, Sibears & Faber (2018) and Hoffstein, Faber & Braun (2020),
 abstract only, NOT USED. S&P Shariah Indices Methodology: refused (HTTP 403), NOT USED.
+
+## Step 3 — refine the options and recommend (session A1, 2026-12-03)
+
+**What steps 1 and 2 change.**
+- The cadence can no longer be chosen because it wins under reversion. Equity's short-horizon reversal agrees with
+  the literature (Lehmann). Crypto's does not (Liu-Tsyvinski-Wu find momentum at one to four weeks). A cadence is
+  therefore acceptable only if it is **not materially worse than BH where there is NO reversion**, and it is
+  preferred where it removes a cost that exists whatever the reversion: timing luck, and drift away from the
+  judged object.
+- The simulation world must carry OUR shape, not A10's slow OU. **Derived from data:**
+  `research/calibrate_cl401_world.py` (it reads the same groups as step 1, through `groups_for`, now hoisted
+  out of `measure` with an unchanged result: the step-1 record was reproduced value for value), record
+  `artifacts/cl401_step1_breaks/calibrate_2026-12-03.json`. Each member's relative log price is a random walk plus
+  an AR(1) transitory part with persistence 0.9 (half-life about 6.6 bars, **chosen a priori** to sit inside the
+  21-bar horizon where step 1 found the reversal and outside the level persistence it did not find). Its share of
+  the relative variance is solved from the measured VR21:
+
+  | class | factor sd/day | relative sd/day (median member) | VR21 measured | transitory share |
+  |---|---|---|---|---|
+  | crypto | 3.75 % | 2.97 % | 0.873 | 0.221 |
+  | equity | 1.07 % | 1.53 % | 0.860 | 0.243 |
+
+- **Materiality, derived from data: 0.02 Sharpe**, half the timing-luck spread step 1 measured on crypto
+  (0.042). A difference smaller than that is smaller than the luck of picking a rebalance day, so it decides
+  nothing.
+
+**The refined options.**
+- **(a) no paper route.** Unchanged. Step 1: a basket can reach the judge from late January 2027.
+- **(b-TR21) RECOMMENDED.** A10's (b) (1)-(6) with (2) as 21 staggered tranches, and (3) sharpened:
+  - (3') membership is the data gate's ready members **on the day of nomination**, frozen. A member the gate
+    later refuses, or that is delisted, leaves at the next bar's close; its value is spread pro rata over the
+    remaining members (MSCI's shape for a leaver's proceeds), and it is never replaced (R-CL-27; FTSE's
+    constant-N replacement is refused as survivorship by substitution). The basket retires below
+    `MIN_BUCKET_MEMBERS`.
+  - (3'') **the section-8 part is a kept kind and is NOT recommended by me:** whether a crypto member section 8
+    does not cover may be a member at nomination (step 1: 1 of 41), and whether a member that leaves group A
+    exits at once or at the next tranche, are Hussain's. The default I would build is the strict one: excluded
+    at nomination, and out at the next bar's close.
+- **(b-M21)** as (b-TR21) with one rebalance day: simpler (one book), carries the measured timing luck.
+- **(c) BH** held: cheapest, drifts to 4x concentration.
+
+**Recommendation: (b-TR21)**, on two grounds that do not depend on reversion: it removes timing luck (measured
+0.042 on crypto) and it holds the basket near the object the verdict judged (largest weight 1.2x 1/N against
+BH's 4x). It is **conditional on step 4**: it is dropped for (b-M21) if tranching does not buy a material
+reduction in timing luck on our shape, and for (c) in any class where it is materially worse than BH with no
+reversion. Basis: A sources for 1/N (DeMiguel-Garlappi-Uppal) and for never re-selecting (Elton-Gruber-Blake);
+B sources shape the tranching and the leaver; the cadence is decided by step 4's pre-registered simulation;
+21 bars and the 0.9 persistence are chosen a priori; the shares and the materiality are derived from data.
+**Harm if wrong:** a paper slot holding a basket on the wrong cadence. Paper holds no capital; the live order
+stays the operator's act. **The Sharia part (3'') waits for Hussain whatever step 4 shows.**
