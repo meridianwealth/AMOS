@@ -624,3 +624,93 @@ each re-run cheap after the first. f100's own solo time is to be re-measured.
   that gates the stage is done for this mechanism.
 - **Limit:** the blame cache was warm (content-addressed, shared). A first run on a new commit pays the blame
   once.
+
+## 9. CL-1021 (mc_f12_station) routed and its S1 RED built: the gate asserted an identity a ruling superseded (2026-12-03, session A7)
+
+**Route (R4).** The claim: `scripts/mc_f12_station.py` reads RED on S1 when it finishes. Its own last words in the
+solo run (section 3.1) were *"RED: S1"*. The gate's line, as it stood: *"if max(abs(x - y) for x, y in
+zip(st.gross, g_avg)) > 1e-12: s1_bad += 1"*. Its pre-registration (`research/R-F12-station-build.md` 0.2):
+*"S1 gross, the station equals `average_streams` of the members' gross streams exactly (the identity 803 relied
+on)."*
+- Step 5, the store that records what happened, answered: `data/governance/gate_verdicts.jsonl`, every finished f12
+  verdict since 2026-11-06 (34 GREEN, 13 RED). For each commit with a finished verdict from 2026-11-17 on, I asked
+  `git merge-base --is-ancestor 2a3f3a9c <commit>`. **All 7 RED commits contain 2a3f3a9c, and none of the 12
+  GREEN commits do (19 of 19).** The 6 earlier REDs (11-06 to 11-10, 700 to 1,150 s each, on the gate's
+  previous digest ec5a21c6) fit the `EnsembleMisuse` raise that F147 / CL-584 fixed on 2026-11-10.
+- Step 6, the ledger: 2a3f3a9c is A8's F12 build (addendum 1291), CL-362 RATIFIED (ledger 8e7c4dc9). The station
+  now earns the constant mix *"ln(1 + p̄ · (e^r − 1)) on the bar, not p̄ · r"* (`spec_ensemble.py`, the re-ruled
+  section). That build restated S1 in `tests/test_f12_station.py` and struck the old assert: *"S1 becomes an
+  inequality plus the form"*. It did not restate S1 in the gate.
+- Clause (a): two owners contradict. The ruled code and its unit test say one thing, and the gate's S1 says
+  another. That contradiction is the finding.
+
+**Differential.**
+- (G1) the gate asserts a superseded identity (a stale check).
+- (G2) the station is wrong: the constant mix is mis-built.
+- (G3) the data moved: a series change breaks the identity on some days.
+- What separates them: G3 predicts REDs that do not follow 2a3f3a9c and do follow cache dates. The 19-of-19
+  separation by ancestry refutes it. G2 predicts that the ruled form, checked directly, fails. On all 150 real
+  cells it holds exactly (below). G1 predicts that the old identity fails on exactly the cells whose p̄ leaves
+  {0, 1}, and never on one-member cells. Measured: **124 of the 145 multi-member cells, and 0 of the 5
+  one-member cells.** G1 stands.
+
+**Gap (R3).** No mechanism carried a ruled change of the station's return form into the gate that checks the
+station. Without one, the gate kept the old identity. So every close, promotion and attribution that
+selected it and let it finish read RED on S1, and a red caused by the check alone counted against code that was
+right.
+
+**What the build does that the check does not require.** S1 now reads the form from the gate's OWN formula
+(`_mix_reference`), never through `spec_ensemble.constant_mix`. So a station that reverts to the old form is caught,
+by a new plant, `--plant-linear-mix`. Before this build S1 had no plant, and the old S1 would have read that
+reverted station GREEN.
+
+**Classification.** A check repair under a ratified ruling. It moves no number in a decision path, no money, no
+venue order, no universe and no compliance. The restatement is A8's from 2a3f3a9c, carried word for word in
+meaning ("an inequality plus the form"). The 1e-12 tolerance is 0.2's own, carried; A8's toy test used 1e-15.
+**PROVISIONAL R-CL1021-1** (self-resolved, routed to amos-assistant): R3 sends a wrong-looking check to its own
+repair route. The ground is that the check was already repaired by the ruled build's own restatement, and this
+carries that repair to the gate it missed.
+
+**Pre-mortem.** This fix failed in a month because:
+- (i) the next ruled change to the station's form misses the gate again. The plant is pinned to this form only,
+  so a structural guard is a LEFTOVER;
+- (ii) the 1e-12 form tolerance is too tight on some cell. Measured: 0 bad bars on 150 cells;
+- (iii) f12 still times out under its budget (the other half of CL-1021, open below), so S1 is right but seldom
+  read.
+
+**Reconciliation.** Code: the constant mix runs (2a3f3a9c). Vault: CL-362 ratified the form. The gate's
+pre-registration stated the old identity. The two disagree because a ruling overturned the assumption the
+pre-registration was written on, and the gate was never re-read. That is the "overturned assumption" cause.
+Research: Booth & Fama 1992 and Merton 1969 (cited by A8 at 2a3f3a9c) give the concavity bound S1 now checks.
+
+**Measured on this tree (derived from data).** `research/measure_cl1021_f12_s1.py`: `real_cells` at run-on 2026-12-03,
+on the live cache, 150 cells (110 on 2026-10-20). Per cell, the old identity and the new `s1_bad_bars` were each
+scored:
+
+| | cells | old identity broken | new S1 bad cells |
+|---|---|---|---|
+| multi-member | 145 | 124 | 0 |
+| one-member | 5 | 0 | 0 |
+
+The old break is about 1e-2 per bar at its largest (AMD ts_momentum 0.0282). That is the size of the form
+difference, not rounding.
+
+**Plant.** `tests/test_cl1021_f12_s1_constant_mix.py`:
+- on HEAD 076131f6: 9 failed, 1 passed (the passing node is the fact that the old identity does not hold on the
+  shipped station);
+- after the change: 10 passed.
+
+`tests/test_f12_station.py` stays green (33 passed with the plant). The gate-shape and census sets passed:
+299 passed, and `test_artifact_records` + `test_cl255_census_reach` 63 passed.
+
+**Agreement:** all three legs agree on G1: the store's ancestry split, the ruled code with its own test, and the
+150-cell re-score. Where they disagree is on WHEN f12 last read S1 correctly. The gate never did after 11-17,
+and the closes read its TIMEOUTs as ENV, so the stale S1 hid behind the timeouts for 16 days.
+
+**Still open on CL-1021: the growth.** Per-cell cost of build plus S1 alone is 4,396 s on 150 cells. One family,
+`bollinger_squeeze`, takes **2,432 s (55%)**: about 110 to 194 s to build each cell, and 335 to 604 s per cell.
+Its rule (`run_specifications.r_bollinger_squeeze`) recomputes a 252-bar trailing percentile of N-bar sd on
+every bar, so its cost scales with series length. The rule has not changed since b0bfc7fa (2026-08-27). The
+cached series now run back to 1990 (AMD_US_ohlcv: 9,297 bars). Whether they were shorter on 2026-10-28 is not
+yet established: the gate's first record kept no bar counts. That is the next leg, after the solo re-measure
+(f12 and f102 at e4d853e8) reports.

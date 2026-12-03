@@ -13,6 +13,20 @@ station's own one-point statement, and a one-member station contributes no
 B2 row: the two weightings are one object there, so its difference is zero
 by construction and is not evidence. No invariant, threshold or plant moved.
 
+AMENDED 2026-12-03 (F118 / CL-1021, session A7, stated, not silent): S1
+reads the station's RULED return form. CL-362 (RATIFIED, ledger 8e7c4dc9;
+built 2a3f3a9c, addendum 1291) made the station earn the constant mix
+``ln(1 + p(e^r - 1))``, and that build restated S1 in
+`tests/test_f12_station.py` as "an inequality plus the form" but left this
+gate asserting the superseded identity, so every finished run on a commit
+carrying 2a3f3a9c read RED on S1 (research/R-CL990-1-breach-cures-four-steps.md
+section 9). S1 is now that same restatement: on every bar the station's gross
+is the constant mix of the previous p-bar, computed here from its own formula
+(never through `spec_ensemble.constant_mix`), and is never below the weighted
+sum of the members' gross streams; the 1e-12 tolerance is 0.2's, carried. A
+plant, `--plant-linear-mix`, reverts the station to ``p * r`` and must read S1
+RED. No other invariant, threshold or plant moved.
+
     py -3.14 scripts/mc_f12_station.py --run-on 2026-10-20            # gate
     py -3.14 scripts/mc_f12_station.py --run-on 2026-10-20 --twice    # determinism
     py -3.14 scripts/mc_f12_station.py --run-on 2026-10-20 --all-plants
@@ -70,6 +84,9 @@ R24 = {
         "decrease. D0 RED: the curve leaves the ledger's on a 0/1 path.",
         "--plant-intake-blind: the forward hold ignores the judged object. G1 "
         "RED: a station pass is not held.",
+        "--plant-linear-mix: the station earns p * r, the arithmetic CL-362 "
+        "superseded (F118 / CL-1021). S1 RED: its gross leaves the constant "
+        "mix on every bar where 0 < p < 1.",
     ],
     "green": ["the same cells, the same seed, no flag: S0-S5, D0, G1 OK, exit 0."],
     "same_path": (
@@ -86,7 +103,33 @@ PERIODS = 252
 
 _ORIG = {"ensemble": se.ensemble, "build": sd.build,
          "merge": se.merge_members, "expo": kc.build_exposure_curve,
-         "hold": fh.hold_reason}
+         "hold": fh.hold_reason, "mix": se.constant_mix}
+
+
+def _mix_reference(p: float, r: float) -> float:
+    """S1's own statement of CL-362's constant mix, exact at 0 and 1. Written
+    here, not read from `spec_ensemble`, so a plant on the shipped function
+    cannot move the reference it is checked against (F118 / CL-1021)."""
+    if p == 0:
+        return 0.0
+    if p == 1:
+        return r
+    return math.log1p(p * math.expm1(r))
+
+
+def s1_bad_bars(st, logret, member_gross, tol: float = 1e-12) -> int:
+    """S1, as restated under CL-362 (F118 / CL-1021): the bars on which the
+    station's gross is not the constant mix of the previous p-bar, or falls
+    below the weighted sum of its members' gross streams (concavity of the
+    log). `member_gross[k][i]` is member k's gross log return on bar i, in
+    `single_returns`' alignment; `st.weights` weighs them."""
+    bad, prev = 0, 0.0
+    for i, g in enumerate(st.gross):
+        avg = sum(st.weights[k] * member_gross[k][i] for k in st.members)
+        if abs(g - _mix_reference(prev, logret[i])) > tol or g < avg - tol:
+            bad += 1
+        prev = st.positions[i]
+    return bad
 
 
 # --------------------------------------------------------------- the plants
@@ -128,6 +171,10 @@ def _plant_drops_exit_cost(exposure, closes, cost, force_long_bars=None):
     return curve, n
 
 
+def _plant_linear_mix(p, r):
+    return p * r
+
+
 def _plant_intake_blind(row, **k):
     row = {x: y for x, y in row.items() if x != "judged_object"}
     return _ORIG["hold"](row, **k)
@@ -139,6 +186,7 @@ PLANTS = {
     "--plant-single-linkage": (se, "merge_members", _plant_single_linkage),
     "--plant-ledger-drops-exit-cost": (kc, "build_exposure_curve", _plant_drops_exit_cost),
     "--plant-intake-blind": (fh, "hold_reason", _plant_intake_blind),
+    "--plant-linear-mix": (se, "constant_mix", _plant_linear_mix),
 }
 
 
@@ -217,16 +265,18 @@ def invariants(run_on: str, cache_dir: str, seed: int) -> dict:
         if len(ref) != len(one.net) or max(abs(x - y) for x, y in zip(ref, one.net)) > 1e-12:
             s0_bad += 1
         # S1 / S2 / S2b
-        g_avg = [0.0] * len(dates)
         n_avg = [0.0] * len(dates)
+        member_gross = {}
         for k in st.members:
-            gk = rs.single_returns({label: series}, rule, _params(grid, k), 0.0)
+            member_gross[k] = rs.single_returns({label: series}, rule, _params(grid, k), 0.0)
             nk = rs.single_returns({label: series}, rule, _params(grid, k), cost)
             w = st.weights[k]
             for i in range(len(dates)):
-                g_avg[i] += w * gk[i]
                 n_avg[i] += w * nk[i]
-        if max(abs(x - y) for x, y in zip(st.gross, g_avg)) > 1e-12:
+        # ~~if max(abs(x - y) for x, y in zip(st.gross, g_avg)) > 1e-12:~~
+        # *(struck 2026-12-03, F118 / CL-1021: the identity CL-362 superseded;
+        # S1 is the ruled form plus the concavity bound, `s1_bad_bars`)*
+        if s1_bad_bars(st, lr, member_gross):
             s1_bad += 1
         if any(x < y - 1e-12 for x, y in zip(st.net, n_avg)):
             s2_bad += 1
@@ -449,7 +499,8 @@ def main() -> int:
             setattr(mod, name, _ORIG[{"ensemble": "ensemble", "build": "build",
                                       "merge_members": "merge",
                                       "build_exposure_curve": "expo",
-                                      "hold_reason": "hold"}[name]])
+                                      "hold_reason": "hold",
+                                      "constant_mix": "mix"}[name]])
     ok = not rec["failed"]
     payload = {"run_on": a.run_on, "seed": a.seed, "planted": planted,
                "invariants": rec, "replay": rep, "R24": R24,
