@@ -118472,3 +118472,60 @@ LEFTOVERS:
 - CL-1056 was fixed by its owner without a row and is OPEN in the register — `CL-1056`
 
 FILES. `adaptive_apex/governance/launcher.py` (new), `tools/launcher.py` (new), `tests/test_cl935_launcher.py` (new), `research/R-CL935-launcher-build.md` ("Built PROVISIONAL" section), all a509fbc4; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (172d8a43, CL-1056's door lines); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: row CL-1056 (f3846bab).
+
+## Addendum 1583 — F08 / CL-975 BUILT PROVISIONAL as R-CL975-1: the stage-head queue A/B. Each capped arm's instruments are split in two for the A/B's life. The treatment half spends its half cap in the stage head's probability-proportional draw, the control half keeps the present order, and the readout reads once at 146,552 looks per half. No reading adopts anything (session A8; 2026-12-03)
+
+Session A8, worktree wt-A8. Cluster F08-HUNT-BY-SHAPE, row CL-975, handed 2026-12-03 from batch B-2026-12-03. The design is R-CL975-1 (`research/R-CL975-1-stage-head-ab-grain-horizon-four-steps.md`, session A12, READY on `tools/ask_readiness.py`: pre-registration 7c0b87c9 with C1 amended 2e376577, gate `scripts/mc_cl975_queue_ab.py` 6d229cbb, results 09d9a385, C1-C5 met on three seeds). The build's stations are in `research/R-CL975-build-stage-head-queue-ab.md`. F08's claim waited on CL-22 and CL-76 until addendum 1581 recorded them ruled. A `--provisional` claim is still refused, because `provisional_build.kept_kinds` reads the edge screen's word "screening" as Sharia in those two rows (a false hit, stated here, not logged). F08 was claimed plain.
+
+**Routed (R4).** The register row reads *"No decision consumes any forecast today: the loop registers and resolves cell predictions and orders nothing by them."* Step 4, who consumes the value, answered it. `scripts/loop_background.py` at 1f5c19c2 reads `_PRED_SEAM` only to fit, register, resolve and write the campaign row. Its cell walk charges `_run_by_arm` against `_cap_by_arm` in queue order. Neither `spawn_priors.order_effects` nor the hunt bandit reads `cell_prediction`.
+
+**The gap (R3).** No decision read the stage head, so the ruled A/B (ledger note 905f4bc5, run-5 decision 7) had no treatment arm and no readout. The head's measured skill was recorded and wasted.
+
+**Built at 2a2191a7.**
+- `adaptive_apex/research/queue_ab.py`:
+  - `half_of`: a 50/50 split by a hash of the literal "R-CL975-1" with the symbol, fixed for the A/B's life.
+  - `half_caps`: each capped arm's cap halved, and each tier cap halved the same way, with the odd slot to the control.
+  - `p_judged`: the stage head's P(judged). It refuses a zero, which the head's Dirichlet(1) pool never gives.
+  - `pp_keys` / `pp_select`: Gumbel-top-k on log p, the gate's draw, seeded on (run_on, arm).
+  - `SweepAB`: per-half counters, caps and tier states, folded back so the sweep_end row keeps its shape.
+  - `tally`: reads looks from sweep_end rows whose A/B was predicted, and FINAL PASS rows by `half_of(instrument)`.
+  - `readout`: NOT_YET until both halves hold 146,552 looks, then ONE exact conditional test, two-sided, at alpha 0.05.
+  - `ENABLED`: the switch a HARMS reading turns off.
+- `scripts/loop_background.py`:
+  - when the head is fitted, the main walk leaves out the treatment half of capped arms;
+  - `_ab_treatment_walk` walks that half's (instrument, family) cells in draw order through `run_cell_pipeline(..., only_effects=...)`. The gates, re-ask floor, tier admission and cap check are unchanged code, run on the half's own counters;
+  - P-R37's quota member is untouched, and quota looks stay cap-exempt;
+  - an unpredicted sweep runs the treatment half in the present order and counts toward neither half;
+  - `_premium_observe` is now one helper for both walks;
+  - the sweep_end row carries `queue_ab`.
+- `tools/queue_ab_readout.py` (read-only). On the live tree on 2026-12-03 it read NOT_YET, with 0 looks per half and 23 passes left out as "before the A/B, or undated". That is R-CL975-1 step 1 S4's all-time count.
+- What the mechanism does that the check does not require (R3):
+  - it refuses to read before the horizon;
+  - it conditions the exact test on each half's own look count, so unequal halves cannot bias the share;
+  - it excludes sweeps run without the head;
+  - it records the judged counts and the left-out passes beside the endpoint, read for nothing.
+
+**Proof.**
+- `tests/test_cl975_queue_ab.py`: 14 collected.
+  - The plant (`test_plant_the_treatment_walk_spends_its_cells_in_the_heads_order`) and the twin (`test_twin_a_flat_head_spends_the_same_half_cap_over_many_families`) FAILED on HEAD 1f5c19c2 (AttributeError: no `_ab_treatment_walk`) and pass after the build.
+  - The readout agrees with the gate's `rejects` at equal looks.
+- Focused set (`tools/suite_time.py focused`, pre-sync tree): 2052 collected, 2051 passed, 1 skipped, 1 failed. The failure was this build's own: `tests/test_spawn_provenance.py::test_the_tier_rule_has_one_derivation_in_the_sweep` found `eff_name` bound in the walk. It was fixed by renaming the walk's names, and the test is unchanged.
+- Live lane: 41 collected, 41 passed.
+- After the sync to 3ab3d853: `tests/test_cl975_queue_ab.py`, `tests/test_spawn_provenance.py` and `tests/test_cl949_per_family_cell_reading.py`, 69 collected, 69 passed.
+- This reaches the standing creation loop only through a release built from a commit carrying it (CL-244).
+
+**Limits, stated.**
+- The gate modelled no tier split and no per-sweep refit of the head. Both are live now.
+- The gate's skilled worlds lifted the expected pass rate about 6%. INCONCLUSIVE at the horizon is the most likely reading unless the lift reaches about 2x where ordering can act. The horizon is about 349 days at the measured rate.
+- A pass is dated by its row's `t`, so a sweep that crosses midnight UTC credits a pass to the day it was written.
+
+RULINGS:
+- R-CL975-1 (CM-B with probability-proportional selection, read at H1) is built PROVISIONAL under the 2026-11-20 direction (ledger note 0766b79b), with no adoption act at any reading. Its break-test is the note's steps 1 and 3, the gate 6d229cbb and the results 09d9a385.
+- R-CL975-2 is self-resolved PROVISIONAL. The live split's key is the literal "R-CL975-1", hashed with the symbol, a priori. R-CL975-1 lists "the split's seed" among what step 4 pre-registers, and the pre-registration fixed none. A hash string carries no value to tune. The break-test is `test_the_split_is_fixed_and_near_half` (0.46-0.54 over 2,000 symbols).
+- None ruled by Hussain yet.
+
+FILES.
+- `adaptive_apex/research/queue_ab.py`, `scripts/loop_background.py`, `tools/queue_ab_readout.py`, `tests/test_cl975_queue_ab.py`, `research/R-CL975-build-stage-head-queue-ab.md` (2a2191a7).
+- `research/R-CL975-1-stage-head-ab-grain-horizon-four-steps.md` and `scripts/mc_cl975_queue_ab.py` (A12: 7c0b87c9, 2e376577, 6d229cbb, 09d9a385).
+
+LEFTOVERS: none
