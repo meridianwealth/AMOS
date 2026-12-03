@@ -9,6 +9,8 @@ wt-A8, uncommitted. The red it leaves is a ruled test, quoted below, which this 
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 ## The question
 
 CL-697 (RULED by Hussain, ledger note f5c169cc under addendum 1231, *"yes with two conditions"*) judges the
@@ -155,3 +157,62 @@ hypotheses.
 * **O3:** argued for by the other-way source only for model choice, which is not our use. Against the rule
   for an estimate.
 * **O4:** no source bears on it. It is dominated by O1 on step 1's own measurement.
+
+## 3. Step 3 — refine, and the recommendation
+
+### Dropped, with the step that dropped them
+
+* **O4** is dropped at step 1. Its selection is O1's (same statistic, same span, same level). Its only
+  difference is about 2,270 extra registered looks a month (+33% to m, M3), and those looks are not
+  hypotheses. It costs CL-77 power and buys nothing.
+* **O3** is not dropped from the simulation, because only the simulation measures its estimate. It is
+  dropped as a CANDIDATE at step 2: it reopens CL-697's ruled refit list, and the one source arguing for it
+  argues about model choice, which is not our use.
+
+### Kept, refined
+
+* **O1, refined to one function.** `fold_refit.screen` stays the coin for a caller that hands it nothing
+  more. That keeps the ruled bit-for-bit test (`test_the_moved_statistics_are_the_old_arithmetic`), the
+  CL-697 gate (`scripts/mc_cl697_fold_refit.py`, which calls `fr.screen` bare) and every committed record
+  reproducible. It gains a keyword `calibrate`, a small frozen record of the shape, the instrument, the
+  parent trial id, the total bars, the holdout's thinness, the marks held and a `look` suffix. When it is
+  given, `screen` returns the calibrated reading through `calibrated_screen`. Both sites in
+  `run_cell_pipeline` call `_fr.screen(..., calibrate=...)`: the sweep with the trial's own id, and the
+  fold with the same parent id plus `#fold<k>` for the seed only. **No new trial is opened** for a fold
+  (CL-697: *"as one look"*). The ruled test's `live.count("_fr.screen(") == 2` then holds BECAUSE both sites
+  call one copy with one statistic, which is the test's own sentence. No literal is satisfied while the
+  meaning fails.
+* **The refine adds no option.** O1-as-one-function selects exactly as O1 does, so step 1's breaks carry
+  over to it unchanged. It is a placement of O1, not a new arm.
+
+### The recommendation
+
+**O1, as one function.** Reason, from steps 1 and 2: it is the only option that re-asks the SAME selection
+(Varma & Simon: *"all steps ... be repeated in each CV loop"*). O2 re-asks a screen that admits 0.478 of our
+null fold spans where the pipeline's screen admits 0.057-0.062 (M2). O3 reopens a ruling, and its one
+supporter is out of scope. O4 over-counts. **Its open cost is power** (step 1, Question 1): the simulation
+measures it, and a significant loss is reported to Hussain as the finding, never fixed by loosening the
+fold's screen.
+
+### The criteria's form, fixed now, before any prediction
+
+Arms on the same worlds:
+* **O0**, coin outer and coin folds: CL-697 as ruled, the reference.
+* **O1**, calibrated outer and calibrated folds keyed on the parent plus the fold.
+* **O2**, calibrated outer and coin folds.
+* **O3**, calibrated outer and no fold screen.
+
+* **C1, deciding, O1's honesty:** O1's door false pass among judge-reaching NULL cells is at or below the
+  upper end of the binomial 99% band of 0.05 at its judge-reaching count. It is ONE-sided, chosen a priori
+  and stated now: a door that passes nulls less often than 5% is conservative, not dishonest. CL-697's
+  two-sided form read RED on conservatism (WFR 0.028, `artifacts/mc_cl697_fold_refit.json`) and the ruling
+  stood. Pooled over all null worlds, one cell per world.
+* **C2, deciding whether O1's power cost goes to Hussain as a loss:** on the EDGE cells that reach the judge
+  (the same cells for O1 and O2, whose outer screens are identical), O1's door pass is not significantly
+  below O2's: an exact two-sided McNemar test on the discordant pairs, p > 0.01, or O1 >= O2. A C2 failure
+  does NOT change the recommendation (O2 is against the rule). It is reported with its size, as the
+  finding. Pooled.
+* **C3, reported, never graded:** the null false pass and the edge pass of O0, O2 and O3, and every arm's
+  judge-reaching counts.
+* **Plant (R24):** `--plant-peek-fold`. O1's fold selector is also handed its own test span, as CL-697's
+  gate plants it, and C1 must breach (RED).
