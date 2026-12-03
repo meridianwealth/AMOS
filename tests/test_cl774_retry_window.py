@@ -1,12 +1,14 @@
-"""F217 / CL-774 (R-CL774-1, PROVISIONAL) and CL-1030.
+"""F217 / CL-774 (R-CL774-1, RATIFIED in ledger addendum 1542 item 10) and CL-1030.
 
 research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md; gate scripts/mc_cl774_retry_window.py
 (8a815bd2), run research/R-CL774-gate/run_8a815bd2.json.
 
 * CL-1030: `decide` measured the forward roll against a PRESAMPLE_RETRY read's block length. The
   plant is the live cell CTAS.US stoch_rsi 1d's shape, and must read FAIL_OF_RECORD_STANDS.
-* Rd-2 (the record-only fallback of R-CL774-1 (d)): every decision on a failed cell carries the
-  MinTRL block at the target Sharpe and the bars still to roll, and changes no bar.
+* ~~Rd-2 (the record-only fallback of R-CL774-1 (d)): every decision on a failed cell carries the
+  MinTRL block at the target Sharpe and the bars still to roll, and changes no bar.~~ *(struck
+  2026-12-03, session A10: Rd-1 RATIFIED, ledger addendum 1542 item 10; the target block IS the
+  bar now, and a read without moments is UNDECIDABLE.)*
 * Ra-1 (R-CL774-1 (a)): the paired timing reading over the sealed plant store reproduces step 1.
 """
 from __future__ import annotations
@@ -48,31 +50,50 @@ def test_cl1030_twin_the_same_cell_without_the_presample_read_reads_the_same():
 
 
 def test_cl1030_a_genuine_forward_roll_after_a_presample_read_still_retries():
-    """The fix must not close the forward route: the roll is measured from the last FORWARD read."""
+    """The fix must not close the forward route: the roll is measured from the last FORWARD read.
+    Since Rd-1 (ledger addendum 1542) the block is MinTRL at the target Sharpe from that read's
+    moments (daily, normal: ~684 bars), plus the embargo of 10."""
     rows = [_row("2026-09-18", False, 2244.0, 100.0),
             _row("2026-10-13", False, 335.0, 471.90, decision=hd.PRESAMPLE_RETRY)]
-    d = hd.decide(hd.read_prior(rows), new_observations=2244.0 + 110.0)
+    bar = math.ceil(hd.mintrl_at_target(252, 0.0, 3.0) + 10.0)
+    d = hd.decide(hd.read_prior(rows), new_observations=2244.0 + bar)
     assert d.decision == hd.RETRY_ALLOWED, d.reason
 
 
-# ---------------------------------------------------------------- Rd-2, record only
-def test_rd2_a_failed_decision_records_the_target_block_and_moves_no_bar():
+# ---------------------------------------------------------------- Rd-1, ratified (addendum 1542)
+def test_rd1_the_retry_block_is_the_target_mintrl_and_not_the_reads_own():
+    """R-CL774-1 (d), Rd-1, RATIFIED (ledger addendum 1542 item 10). The read's OWN MinTRL (100
+    here) no longer sizes the block: a roll of 110 that cleared D0's bar is refused, and the
+    boundary sits at the target block plus the embargo, walked from both sides."""
     rows = [_row("2026-09-18", False, 800.0, 100.0)]
-    d = hd.decide(hd.read_prior(rows), new_observations=800.0 + 110.0)
-    assert d.decision == hd.RETRY_ALLOWED            # D0's bar, unchanged (643 as built)
     want = hd.mintrl_at_target(252, 0.0, 3.0)
-    assert math.isclose(d.required_at_target, want)
     assert 680 < want < 690                          # Sharpe 1.0 daily, normal moments
+    bar = math.ceil(want + 10.0)
+    d0 = hd.decide(hd.read_prior(rows), new_observations=800.0 + 110.0)
+    assert d0.decision == hd.FAIL_OF_RECORD_STANDS, d0.reason   # D0's bar no longer opens it
+    below = hd.decide(hd.read_prior(rows), new_observations=800.0 + bar - 1)
+    assert below.decision == hd.FAIL_OF_RECORD_STANDS, below.reason
+    d = hd.decide(hd.read_prior(rows), new_observations=800.0 + bar)
+    assert d.decision == hd.RETRY_ALLOWED, d.reason
+    assert math.isclose(d.required_at_target, want)
+    assert d.required_new == d.required_at_target
     rec = d.as_record()
     assert rec["required_at_target"] == d.required_at_target
+    assert rec["required_new_observations"] == d.required_at_target
     assert rec["target_sharpe_annual"] == hd.RETRY_TARGET_SHARPE_ANNUAL == 1.0
+    assert "1542" in rec["rulings"]
 
 
-def test_rd2_twin_no_moments_records_none_and_never_a_number():
+def test_rd1_twin_no_moments_is_UNDECIDABLE_and_never_the_reads_own_figure():
+    """Unknown is not a number: a read without holdout moments does not fall back to its own
+    MinTRL (that is the bar Rd-1 replaced), however much data has rolled."""
     rows = [_row("2026-09-18", False, 800.0, 100.0, moments=False)]
-    d = hd.decide(hd.read_prior(rows), new_observations=800.0)
-    assert d.decision == hd.FAIL_OF_RECORD_STANDS
+    d = hd.decide(hd.read_prior(rows), new_observations=800.0 + 10 ** 6)
+    assert d.decision == hd.UNDECIDABLE, d.reason
+    assert d.may_judge is False
     assert d.required_at_target is None
+    assert d.required_new is None
+    assert "moments" in d.reason
 
 
 def test_rd2_mintrl_at_target_is_the_papers_eq13_and_inf_never_appears():

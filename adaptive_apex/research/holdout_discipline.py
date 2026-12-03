@@ -186,14 +186,16 @@ COUNTED_RETRIES = (RETRY_ALLOWED, PRESAMPLE_RETRY, BOUND_REJUDGE)
 CLAMPED_MARK = "CLAMPED to the verdict of record"
 
 
-#: R-CL774-1 (d), PROVISIONAL (F217 / CL-774; research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md,
+#: R-CL774-1 (d) (F217 / CL-774; research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md,
 #: gate scripts/mc_cl774_retry_window.py 8a815bd2). The annual Sharpe a retry block is sized for.
 #: R1 — BASIS: chosen a priori, the plant harness's strongest planted DRIFT and its TREND
 #: perfect-follower strength (`scripts/plant_strategies.py` PLAN): the edge the judge is TESTED to
-#: find. **RECORDED ONLY (Rd-2): no bar in `decide` reads it.** 643 (2)'s block as built is the
+#: find. ~~**RECORDED ONLY (Rd-2): no bar in `decide` reads it.**~~ *(struck 2026-12-03: Rd-1
+#: RATIFIED by Hussain, ledger addendum 1542 item 10, "adopted together with the change to
+#: tests/test_cl140_holdout_discipline.py's pin of addendum 643's bar"; `decide` now sizes the
+#: retry block by this target, built F217 by session A10.)* 643 (2)'s block as first built was the
 #: failing read's OWN MinTRL, which Bailey and Lopez de Prado's eq. 13 makes infinite at a holdout
-#: Sharpe <= 0, so no failed cell can ever retry; sizing the block at this target instead (Rd-1) is
-#: the number Hussain rules on, and `tests/test_cl140_holdout_discipline.py` pins the bar as built.
+#: Sharpe <= 0, so no failed cell could ever retry; the block is now MinTRL at this target.
 RETRY_TARGET_SHARPE_ANNUAL = 1.0
 #: MinTRL's 95% (`deflated_sharpe.MINTRL_CONFIDENCE`), cited, not chosen.
 MINTRL_Z = 1.6448536269514722
@@ -264,8 +266,9 @@ class HoldoutDecision:
     #: that re-reads do not enter `effective_trials`, so an overlapping
     #: re-read contributes zero here by construction.
     counted_retries: int = 0
-    #: R-CL774-1 (d), Rd-2, RECORDED ONLY: the MinTRL block at `RETRY_TARGET_SHARPE_ANNUAL` for the
-    #: most recent forward read's own moments, or `None` where it carries none.
+    #: R-CL774-1 (d): the MinTRL block at `RETRY_TARGET_SHARPE_ANNUAL` for the most recent forward
+    #: read's own moments, or `None` where it carries none. Recorded only under Rd-2 (2026-12-02);
+    #: since Rd-1's ratification (ledger addendum 1542, 2026-12-02) it IS `required_new`'s source.
     required_at_target: Optional[float] = None
 
     @property
@@ -287,7 +290,7 @@ class HoldoutDecision:
             "counted_retries": self.counted_retries,
             "required_at_target": self.required_at_target,
             "target_sharpe_annual": RETRY_TARGET_SHARPE_ANNUAL,
-            "rulings": "CL-140: addendum 642 (a), addendum 643 (b); R-CL774-1 PROVISIONAL (recorded only)",
+            "rulings": "CL-140: addendum 642 (a), addendum 643 (b); R-CL774-1 (d) Rd-1, addendum 1542",
         }
 
 
@@ -480,12 +483,23 @@ def decide(prior: Sequence[PriorRead], *,
                     "count"),
             **base)
 
-    required = latest.required
+    # **R-CL774-1 (d), Rd-1, RATIFIED (ledger addendum 1542 item 10, 2026-12-02).** The block a
+    # failed cell must roll is MinTRL at `RETRY_TARGET_SHARPE_ANNUAL`, from the most recent
+    # FORWARD read's own holdout moments, and no longer that read's OWN MinTRL (`latest.required`,
+    # D0 as built 2026-10-08). D0 sized the block by the very Sharpe that failed: eq. 13 makes it
+    # infinite at a holdout Sharpe <= 0 and enormous near it, so no failed cell could ever retry
+    # (0 of 537 decidable pairs, measured 2026-10-08). The target asks the question 643 (2) means:
+    # enough new bars that an edge the judge is tested to find would show. No moments on the read
+    # is UNDECIDABLE, never D0's figure: falling back would re-open the bar just ruled out.
+    required = base["required_at_target"]
     if required is None:
         return HoldoutDecision(
             decision=UNDECIDABLE,
-            reason=("the most recent read states no MinTRL, so the size of "
-                    "the new block R-CL-18 requires is unknown"),
+            reason=("the most recent forward read carries no holdout moments "
+                    "(`performance.holdout` bars_per_year, skewness, kurtosis), "
+                    "so the MinTRL block at the target annual Sharpe of "
+                    f"{RETRY_TARGET_SHARPE_ANNUAL:g} that R-CL774-1 (d) sizes a "
+                    "retry by (ledger addendum 1542) is unknown"),
             **base)
 
     rolled = float(new_observations) - float(latest.observations)
@@ -528,7 +542,9 @@ def decide(prior: Sequence[PriorRead], *,
                     f"since the most recent read ({latest.run_on}) "
                     f"against the MinTRL-sized block of "
                     f"{'inf' if required == math.inf else format(required, '.0f')} "
-                    "that R-CL-18 requires between reads. A re-read could "
+                    "that R-CL-18 requires between reads (MinTRL at an "
+                    f"annual Sharpe of {RETRY_TARGET_SHARPE_ANNUAL:g}, "
+                    "R-CL774-1 (d), addendum 1542). A re-read could "
                     "not have granted a pass in any case (CL-140 (a), "
                     "addendum 642), so nothing the estate may act on is "
                     "lost by not taking it"),

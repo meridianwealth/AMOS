@@ -28,9 +28,27 @@ from adaptive_apex.research import holdout_discipline as hd
 SEED = 20261008
 
 
-def _row(run_on, passed, obs=None, mintrl=None, hold=None, decision=None):
-    """A judged row in the shape the live stores actually carry."""
+#: R-CL774-1 (d), Rd-1, RATIFIED (ledger addendum 1542 item 10, 2026-12-02): the retry block is
+#: MinTRL at an annual Sharpe of 1.0 from the read's own holdout moments, no longer the read's own
+#: MinTRL. These moments are CHOSEN so that block is exactly 99.5 bars (skew 0, raw kurtosis 3:
+#: eq. 13 is 1 + z^2 * bars_per_year + z^2 / 2), which keeps the boundary this file has always
+#: walked: with an embargo of 10, 109 new bars refuse and 110 allow. Basis: chosen a priori, a test
+#: fixture, not a figure from the stores.
+TARGET_BLOCK = 99.5
+_Z = hd.MINTRL_Z
+MOMENTS = {"bars_per_year": (TARGET_BLOCK - 1 - _Z ** 2 / 2) / _Z ** 2,
+           "skewness": 0.0, "kurtosis": 3.0}
+
+
+def _row(run_on, passed, obs=None, mintrl=None, hold=None, decision=None,
+         moments=MOMENTS):
+    """A judged row in the shape the live stores actually carry.
+
+    A row that states a MinTRL also carries `performance.holdout` moments here (the loop's slim
+    reducer keeps them, F217 4b018cf7); `moments=None` removes them (Rd-1's UNDECIDABLE case)."""
     r = {"run_on": run_on, "final_pass": passed}
+    if mintrl is not None and moments is not None:
+        r["performance"] = {"holdout": dict(moments)}
     if obs is not None or mintrl is not None:
         door = {"value": obs}
         if mintrl == math.inf:
@@ -97,15 +115,22 @@ def test_a_failed_cell_retries_only_at_the_minTRL_block_plus_the_embargo(
     window has rolled forward by a MinTRL-sized block of new bars, with one
     maximum holding period of embargo at the seam"*.
 
-    The record here states MinTRL 100 and a maximum hold of 10, so the bar is
-    110 and the cases walk it from both sides. **The two boundary rows are
-    the point**: 109 refuses and 110 allows, and a build that used `>` or
-    that forgot to add the embargo would pass every other row in this list.
+    ~~The record here states MinTRL 100 and a maximum hold of 10, so the bar is
+    110 and the cases walk it from both sides.~~ *(struck 2026-12-03, session
+    A10: R-CL774-1 (d) Rd-1, RATIFIED in ledger addendum 1542 item 10,
+    "adopted together with the change to this file's pin of addendum 643's
+    bar". The block is no longer the read's own MinTRL (100 here, now inert)
+    but MinTRL at an annual Sharpe of 1.0 from the read's moments, which
+    `MOMENTS` sizes at 99.5; with the hold of 10 the bar is 109.5.)* **The two
+    boundary rows are the point**: 109 refuses and 110 allows, and a build
+    that used `>` or that forgot to add the embargo would pass every other row
+    in this list.
     """
     d = hd.decide(hd.read_prior(FAIL_RECORD), new_observations=new_obs)
     assert d.decision == want, d.reason
     assert d.may_judge is (want == hd.RETRY_ALLOWED)
-    assert d.required_new == 100.0
+    assert d.required_new == pytest.approx(TARGET_BLOCK)
+    assert d.required_new == d.required_at_target
 
 
 def test_a_shrinking_holdout_is_a_named_state_and_not_a_shortfall():
@@ -131,17 +156,32 @@ def test_a_shrinking_holdout_is_a_named_state_and_not_a_shortfall():
     assert hd.retry_trials(d) == 0
 
 
-def test_an_infinite_minTRL_can_never_be_cleared_by_any_amount_of_data():
-    """A holdout Sharpe at or below zero gives MinTRL `inf` — 923 of the
+def test_an_infinite_own_minTRL_no_longer_bars_a_retry_the_target_block_does():
+    """~~A holdout Sharpe at or below zero gives MinTRL `inf` — 923 of the
     5,461 rows on the stores at 2026-10-08. `sufficiency_attribution`
     already classes that door record NEVER rather than SHORT, so no block of
     new data is a retry, and the gate must agree with it rather than treat a
-    missing threshold as no requirement."""
+    missing threshold as no requirement.~~ *(struck 2026-12-03, session A10:
+    this test was `test_an_infinite_minTRL_can_never_be_cleared_by_any_amount_of_data`
+    and pinned D0, the bar R-CL774-1 (d) Rd-1 replaced, RATIFIED in ledger
+    addendum 1542 item 10. Sizing the block by the Sharpe that FAILED made it
+    infinite for exactly the cells that most need a fresh look, so no failed
+    cell could ever retry. The door's own NEVER class is untouched: it says the
+    read could not establish its edge, not how long the next window must be.)*
+
+    Now: a read whose own MinTRL is `inf` still retries, at the target block
+    plus the embargo, and not one bar sooner. Its door threshold is never read
+    as a number, and without moments it is UNDECIDABLE, never a retry."""
     rec = [_row("2026-01-01", False, 800, math.inf, 10)]
-    d = hd.decide(hd.read_prior(rec), new_observations=10 ** 9)
-    assert d.decision == hd.FAIL_OF_RECORD_STANDS
-    assert d.required_new == math.inf
-    assert "inf" in d.reason
+    below = hd.decide(hd.read_prior(rec), new_observations=800 + 109)
+    assert below.decision == hd.FAIL_OF_RECORD_STANDS, below.reason
+    d = hd.decide(hd.read_prior(rec), new_observations=800 + 110)
+    assert d.decision == hd.RETRY_ALLOWED, d.reason
+    assert d.required_new == pytest.approx(TARGET_BLOCK)
+    assert math.isfinite(d.required_new)
+    bare = [_row("2026-01-01", False, 800, math.inf, 10, moments=None)]
+    d = hd.decide(hd.read_prior(bare), new_observations=10 ** 9)
+    assert d.decision == hd.UNDECIDABLE, d.reason
 
 
 # ------------------------------------------------------- unknown is not zero
@@ -153,6 +193,10 @@ def test_an_infinite_minTRL_can_never_be_cleared_by_any_amount_of_data():
     ([{"run_on": "2026-01-01", "final_pass": False,
        "g1_door_values": {"sample_sufficiency": {"value": 800}}}], 900,
      "no MinTRL"),
+    # R-CL774-1 (d) Rd-1 (addendum 1542): the block is sized from the read's holdout moments, so
+    # a read that states its own MinTRL but no moments is UNDECIDABLE, never D0's figure.
+    ([_row("2026-01-01", False, 800, 100.0, 10, moments=None)], 10 ** 9,
+     "no holdout moments"),
     ([_row("2026-01-01", False, 800, 100.0, None)], 10 ** 9,
      "no maximum holding period"),
 ])
@@ -398,6 +442,11 @@ def test_the_loops_slim_reducer_keeps_every_field_the_gate_reads():
         "max_hold_bars_raw": full["selection_overfit"]["max_hold_bars_raw"]}
     slim["holdout_discipline"] = {
         "decision": full["holdout_discipline"]["decision"]}
+    # R-CL774-1 (d) Rd-1 (addendum 1542): the moments the retry block is sized from, as the
+    # reducer keeps them (`_prior_cell_rows`, `performance.holdout`).
+    slim["performance"] = {"holdout": {
+        k: full["performance"]["holdout"][k]
+        for k in ("bars_per_year", "skewness", "kurtosis")}}
     a = hd.read_prior([full])[0]
     b = hd.read_prior([slim])[0]
     assert a == b, (a, b)

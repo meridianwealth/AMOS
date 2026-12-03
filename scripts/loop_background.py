@@ -2223,8 +2223,9 @@ def _prior_cell_rows():
                     # count the prior reads that stood on another vintage.
                     # Absent on rows written before F29; they count as
                     # unrecorded, never as the same vintage.
-                    # R-CL774-1 (d), PROVISIONAL, recorded only: the holdout moments the target
-                    # retry block is sized with (`holdout_discipline.mintrl_at_target`).
+                    # R-CL774-1 (d) Rd-1, RATIFIED (ledger addendum 1542 item 10): the holdout moments the
+                    # retry block is sized with (`holdout_discipline.mintrl_at_target`); `decide`
+                    # reads them as its bar, so dropping them here reads UNDECIDABLE.
                     _mh = ((r.get("performance") or {}).get("holdout") or {})
                     if _mh.get("bars_per_year"):
                         slim["performance"] = {"holdout": {
