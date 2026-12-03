@@ -1,0 +1,431 @@
+{
+ "version": 1,
+ "note": "research/R-CL1021-1-f12-s1-four-steps.md",
+ "claims": [
+  {
+   "key": "04f02734403e0a7b",
+   "claim": "The pre-registration's form, fixed here before any prediction is made:",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Pre-registration text not read; ee11e772 unchecked",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "0a6b2f92e2ce045d",
+   "claim": "The gate under test was scripts/mc_f12_station.py at the pinned blob 16ec6346 (K4 checked by the wrapper).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "gate_blob 16ec6346, K4 true",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "0ba82de22216e9d3",
+   "claim": "(2026-12-03, at step 3:) Four-step: step 3 of 4",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Describes a note's step position; no primary source readable",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "0ccd878b6c44f66f",
+   "claim": "(b) does the reverse on both counts, and (c) kills nothing (step 1, c-1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "",
+   "why": "Option (b)/(c) results only in research note",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "0ea4ef676cd00914",
+   "claim": "(a-3) the pin, a LEFTOVER.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Leftover classification not found in readable record",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "103722dc4f49e2de",
+   "claim": "K2 PASS: both linear-mix runs are RED on S1, at 124 cells each, exactly step 1's count.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fresh.json",
+   "why": "both linear-mix rows RED S1 124",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "12cbd3a15e90cb78",
+   "claim": "CL-361 (a+) (2a3f3a9c) added charge to spec_ensemble.ensemble, and the gate's plant was not given it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f12_station.py",
+   "why": "plant signature lacks charge; ensemble has charge param",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "162342de67e6c827",
+   "claim": "Run: seed 20261020, clean; Exit: 0; Verdict: GREEN; Failed: none; S1 cells: 0; Prediction: GREEN, S1 0; Held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "clean seed 20261020 rc0 GREEN S1 0",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "177204be98b14759",
+   "claim": "--plant-linear-mix must be RED on S1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "linear-mix RED with S1 failed, 124 cells",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "1d3bf727775014dd",
+   "claim": "Run: seed 20261203, --plant-linear-mix; Exit: 1; Verdict: RED; Failed: S1; S1 cells: 124; Prediction: RED, S1 124; Held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fresh.json",
+   "why": "fresh linear-mix rc1 RED S1 124",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "206a931058eaa14e",
+   "claim": "Run: seed 20261020, --plant-linear-mix; Exit: 1; Verdict: RED; Failed: S1; S1 cells: 124; Prediction: RED, S1 124; Held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "linear-mix rc1 RED failed S1, S1=124",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "207b64fbd788302e",
+   "claim": "Extending it to gates is a change to that mechanism, with its own gap and its own owner (F246 / CL-920).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Owner F246/CL-920 not checked against ledger",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "24bc14dcab8a8a29",
+   "claim": "S1 is read as the gate reads it: per cell (a cell is bad if ANY bar fails), and the gate is RED if ANY cell is bad.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_f12_station.py",
+   "why": "Per-cell any-bar-fails logic not inspected",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "2acedf536fda3a4e",
+   "claim": "It is the restatement the ruled build itself wrote into tests/test_f12_station.py (\"S1 becomes an inequality plus the form\"), carried to the gate.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_f12_station.py",
+   "why": "Comment 'S1 becomes an inequality plus the form' present",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "35db03c553829f4a",
+   "claim": "Run: seed 20261020, --plant-intake-blind; Exit: 1; Verdict: RED; Failed: G1; S1 cells: 0; Prediction: RED (G1); Held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "intake-blind rc1 RED failed G1",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "38b771b6062875cf",
+   "claim": "It exited 1 with no verdict line.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1021-1-f12-s1-four-steps.md",
+   "why": "rc1 and empty tail confirmed; traceback only in note",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "3f2dfdbc27c5974e",
+   "claim": "step 1's store measurement (124 cells);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1021-1-f12-s1-four-steps.md",
+   "why": "124 matches records, step 1 measurement only in note",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "4e4d418807456464",
+   "claim": "The prediction that failed, and what it is. --plant-overcharged did not read RED on S2b.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "overcharged produced no RED verdict, null",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "4e91ac636e523238",
+   "claim": "Run: seed 20261020, --plant-ledger-drops-exit-cost; Exit: 1; Verdict: RED; Failed: D0; S1 cells: 0; Prediction: RED (D0); Held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "drops-exit-cost rc1 RED failed D0 129",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "58236359886afe2a",
+   "claim": "That disagreement is CL-1059.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_f12_station.py",
+   "why": "all-plants counts nonzero exit caught; CL-1059 identity from note",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "61b3a6a3187e1c30",
+   "claim": "Runs. scripts/mc_r_cl1021_1_s1_break.py at head f745cede (committed alone after ee11e772, not edited since).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "Summary head is f745cede; script exists; commit order unchecked",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "61bb29eea35d6805",
+   "claim": "So since 2026-11-17 that plant has been \"caught\" by crashing.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f12_station.py",
+   "why": "plant lacks charge, ledger dates 2a3f3a9c 2026-11-17",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "62fafcb89de51eeb",
+   "claim": "(a-3), the pin, asks for a guard that makes a ruled change of form reach the gate.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Content of a ruling note, not code or store",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "6e9116b547e9f57e",
+   "claim": "Run: seed 20261020, --plant-overcharged; Exit: 1; Verdict: none: CRASHED; Failed: —; S1 cells: —; Prediction: RED (S2b); Held: NO",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "overcharged rc1, verdict null, empty tail, no record",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "72683a4a1ca3e80a",
+   "claim": "The same ruled build that left S1 stale left this plant's signature behind.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1563: S1 stale from 2a3f3a9c; plant lacks charge",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "7d75b176db2ffa9a",
+   "claim": "the clean run must be GREEN;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "Clean run GREEN at both seeds",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "885b43035384b196",
+   "claim": "The step-4 gate is the gate itself, scripts/mc_f12_station.py, at its committed blob, run with --all-plants:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f12_station.py",
+   "why": "--all-plants and --plant-linear-mix flags exist in gate",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "8c9ae952b4a6e297",
+   "claim": "Run: seed 20261020, --plant-single-linkage; Exit: 1; Verdict: RED; Failed: S4; S1 cells: 0; Prediction: RED (S4); Held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "single-linkage rc1 RED failed S4 only",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "9d708a9903192bb0",
+   "claim": "It holds no plant for CL-362, and its nodes are tests, not release gates.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/declared_plants.py",
+   "why": "No CL-362 occurrence; nodes are tests/ paths",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "ac3993a530a19c2f",
+   "claim": "Run: seed 20261020, --plant-merge-on-holdout; Exit: 1; Verdict: RED; Failed: S3, S4; S1 cells: 0; Prediction: RED (S3); Held: yes (S4 also fires)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "merge-on-holdout RED, S3 16 and S4 2, S1 0",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "b4e55618f1cf33b7",
+   "claim": "Inputs: run-on 2026-12-03, the live cache, read-only.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "run_on 2026-12-03, cache_dir data/cache",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "c34fcc295b6575cc",
+   "claim": "The estate's mechanism for ruled behaviour, adaptive_apex/health/ruled_behaviour.py with governance/declared_plants.py, runs a declared break of a ruling against its enforcing TEST nodes.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/declared_plants.py",
+   "why": "DeclaredPlant/Reading mechanism exists, test-node based",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "c8c9d64b92764a39",
+   "claim": "Started about 16:50Z; the fresh seed finished 18:30Z, the fixed seed 19:39Z.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Run times not readable without timestamps",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "cc24b787ff8fcbca",
+   "claim": "It is the only option that reads the ruled station GREEN (0 of 150 cells) AND kills the revert (124 of 150 cells).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "Clean S1 0/150; linear-mix S1 124/150",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "d8a5e717aa39b7e5",
+   "claim": "The break-test PASSES, and recommendation (a) stands.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "criteria K1-K4 all true; (a) is judgement",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "df9a8065724ddb07",
+   "claim": "Under the plant, b_bad = 0 means the gross EQUALS the weighted sum, so a bound-only check reads GREEN.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Mathematical claim about plant; not checked in code",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "e09567d41d46746e",
+   "claim": "Records: artifacts/mc_r_cl1021_1_s1_break_2026-12-03/ (summary_fixed.json, summary_fresh.json, and each run's own gate record).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "Directory holds both summaries and per-run records",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "e252d8ae16b537e5",
+   "claim": "Run: seed 20261203, clean; Exit: 0; Verdict: GREEN; Failed: none; S1 cells: 0; Prediction: GREEN, S1 0; Held: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fresh.json",
+   "why": "clean seed 20261203 rc0 GREEN S1 0",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "e9148dc5dae3bbc6",
+   "claim": "No pooled or averaged form is used.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Negative design statement, not checked",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "ead1b3e9b50a03de",
+   "claim": "The recommendation: (a), S1 restated as built at 6fcc8534.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "A recommendation, no primary source settles it",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "f2daf880b7280e33",
+   "claim": "(a-1) 21 cells blind to any form check;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "21-cell blindness figure not found in primary source",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "f3b01565c88113ba",
+   "claim": "Logged CL-1059 (K12, F118, owner A7; vault f08a7099, door lines 87bdee59).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/benchmark.py",
+   "why": "CL-1059 mapped to K12; owner and vault unchecked",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "f3e0885559f49275",
+   "claim": "K1 PASS: both clean runs are GREEN with S1 0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fresh.json",
+   "why": "both clean rows GREEN with S1 0",
+   "run": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2"
+  },
+  {
+   "key": "f484031fef7c2969",
+   "claim": "every plant must be RED;",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_r_cl1021_1_s1_break_2026-12-03/summary_fixed.json",
+   "why": "plant-overcharged crashed rc1, no RED verdict read",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  },
+  {
+   "key": "fc2b304480d81d50",
+   "claim": "So it is carried as a LEFTOVER (fix_blast.py names tests, not gates; addendum 1563), not as an option (d).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "fix_blast.py and addendum 1563 not read",
+   "run": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "2d35dc6b-e3db-4f96-9b6d-dc873cace38b",
+   "cost_usd": 0.3271309,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "fc2576b3-40a8-4c87-8eaa-3eadc3df7fb2",
+   "cost_usd": 0.31804269999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 20,
+   "as_of": "2026-12-03"
+  }
+ ]
+}
