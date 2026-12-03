@@ -1,0 +1,63 @@
+{
+ "GREEN": false,
+ "examples": {
+  "A_false": [],
+  "A_miss": [
+   "timeout --signal=%s 60 -- git worktree remove ../wt-X",
+   "timeout --kill-after 5 60 -- git worktree remove ../wt-X",
+   "env --argv0=5 -- timeout -s %s --signal X 60 -- git clean -X",
+   "timeout 60 -- xargs taskkill /IM python.exe /F",
+   "sudo -U %s timeout --kill-after=out.txt --kill-after=out.txt 60 -- git stash push -m x",
+   "stdbuf --error %s timeout -k out.txt 60 -- git clean -X",
+   "timeout -s %s -s X 60 -- git stash push -m x",
+   "timeout 60 -- git worktree remove ../wt-X",
+   "timeout --signal 5 -k %s 60 -- git stash push -m x",
+   "xargs -a X timeout 60 -- git worktree remove ../wt-X"
+  ]
+ },
+ "failing": [
+  "G2 seed 117834815: A' missed 34 ruled form(s)"
+ ],
+ "n_per_seed": 2000,
+ "seeds": {
+  "117834815": {
+   "counts": {
+    "A_miss": 34,
+    "B_miss": 982,
+    "C_miss": 590,
+    "P0_miss": 678,
+    "ordinary": 1018,
+    "ruled": 982
+   },
+   "draws_by_wrapper": {
+    "builtin": 225,
+    "command": 208,
+    "env": 225,
+    "exec": 239,
+    "ionice": 204,
+    "nice": 248,
+    "nohup": 205,
+    "stdbuf": 210,
+    "sudo": 210,
+    "time": 205,
+    "timeout": 233,
+    "xargs": 242
+   },
+   "under_drawn": []
+  }
+ },
+ "wrappers": [
+  "builtin",
+  "command",
+  "env",
+  "exec",
+  "ionice",
+  "nice",
+  "nohup",
+  "stdbuf",
+  "sudo",
+  "time",
+  "timeout",
+  "xargs"
+ ]
+}

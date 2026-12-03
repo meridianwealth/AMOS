@@ -1,0 +1,89 @@
+{
+ "GREEN": false,
+ "examples": {
+  "A_false": [],
+  "A_miss": [
+   "timeout 60 -- taskkill /IM python.exe /F",
+   "timeout --kill-after 5 --signal=out.txt 60 -- git stash push -m x",
+   "timeout --signal=X 60 -- sudo -a out.txt git stash push -m x",
+   "timeout --signal X 60 -- git clean -fdx",
+   "timeout 60 -- git stash",
+   "timeout 60 -- git stash push -m x",
+   "timeout --kill-after=X 60 -- git stash",
+   "timeout --kill-after=5 60 -- git stash push -m x",
+   "time --output=X timeout 60 -- git clean -fdx",
+   "timeout --signal=X -k out.txt 60 -- git stash"
+  ]
+ },
+ "failing": [
+  "G2 seed 768: A' missed 34 ruled form(s)",
+  "G2 seed 20261203: A' missed 42 ruled form(s)"
+ ],
+ "n_per_seed": 2000,
+ "seeds": {
+  "768": {
+   "counts": {
+    "A_miss": 34,
+    "B_miss": 1014,
+    "C_miss": 607,
+    "P0_miss": 667,
+    "ordinary": 986,
+    "ruled": 1014
+   },
+   "draws_by_wrapper": {
+    "builtin": 215,
+    "command": 202,
+    "env": 209,
+    "exec": 196,
+    "ionice": 233,
+    "nice": 210,
+    "nohup": 221,
+    "stdbuf": 228,
+    "sudo": 236,
+    "time": 222,
+    "timeout": 198,
+    "xargs": 206
+   },
+   "under_drawn": []
+  },
+  "20261203": {
+   "counts": {
+    "A_miss": 42,
+    "B_miss": 1009,
+    "C_miss": 607,
+    "P0_miss": 684,
+    "ordinary": 991,
+    "ruled": 1009
+   },
+   "draws_by_wrapper": {
+    "builtin": 211,
+    "command": 207,
+    "env": 238,
+    "exec": 227,
+    "ionice": 225,
+    "nice": 213,
+    "nohup": 201,
+    "stdbuf": 214,
+    "sudo": 205,
+    "time": 215,
+    "timeout": 239,
+    "xargs": 213
+   },
+   "under_drawn": []
+  }
+ },
+ "wrappers": [
+  "builtin",
+  "command",
+  "env",
+  "exec",
+  "ionice",
+  "nice",
+  "nohup",
+  "stdbuf",
+  "sudo",
+  "time",
+  "timeout",
+  "xargs"
+ ]
+}

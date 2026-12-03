@@ -238,3 +238,38 @@ Artifacts go under `research/rcl768_1/`.
 - **G1 or G2 RED:** the unwrapping is wrong for the wrapper named. That is a CL-768 defect logged through the
   door, and R-CL768-1 goes to Hussain with B as the safer option until it is fixed.
 - **G4 RED:** the gate cannot see the old defect, so its GREEN would mean nothing.
+
+## 6. Step 4 — results (registered at 95a09270; gate 487db693)
+
+**Verdict as registered: RED, on G2 alone, every seed.**
+
+| Seed | ruled / ordinary | A' false refusals (G1) | A' misses (G2) | P0 misses (G4) | B misses | C misses | fewest draws per wrapper (G3) |
+|---|---|---|---|---|---|---|---|
+| 768 (fixed) | 1,014 / 986 | **0** | **34** | 667 | 1,014 | 607 | 196 |
+| 20261203 (fixed) | 1,009 / 991 | **0** | **42** | 684 | 1,009 | 590 | 201 |
+| 117834815 (fresh, OS-drawn) | 982 / 1,018 | **0** | **34** | 678 | 982 | 590 | 204 |
+
+Artifacts: `research/rcl768_1/run1_fixed_seeds.json`, `research/rcl768_1/run2_fresh_seed.json`. G1, G3, G4 and G5
+hold on every seed.
+
+**Every miss, classified** (`research/measure_rcl768_1_misses.py`, the committed gate's own `draw` re-run on the
+same seeds; output `research/rcl768_1/step4_miss_classes.json`):
+- 110 of 110 misses (34 + 42 + 34) are one shape: a `timeout` whose `--` comes AFTER its DURATION, e.g.
+  `timeout 60 -- git stash`. There are **0 other misses**.
+- GNU coreutils' synopsis (grade A, quoted in `research/R-CL768-wrapped-forms.md` section 3): *"timeout
+  [option]... duration command [arg]..."*. The first word after DURATION is the COMMAND, so that text runs a
+  program named `--` and never the inner form. `judge` reads it as the manual does.
+- **The registered world drew a form the wrapper does not run, and labelled it by the inner command.** The truth
+  label is wrong for exactly those draws. The pre-registration's own rule, *"DASHDASH ... `--` precedes the inner
+  command"*, placed `--` after timeout's operand instead of before it. The error is mine, in the world, found
+  by this run.
+
+**What this means against the pre-registration's own reading.**
+- The registered consequence for a G2 RED (*"the unwrapping is wrong for the wrapper named"*) rests on the truth
+  label being right. For all 110 misses it is not, so that consequence does not follow. **No CL-768 defect is
+  logged**, and none is hidden: the verdict stays RED as registered, and the decomposition is stated beside it.
+- On every draw whose truth label is right (every ruled draw outside that one shape), A' missed 0 and refused 0
+  ordinary commands, on all three seeds.
+- Nothing in the gate or the world is changed in this commit. A corrected world, if one is run, is a NEW
+  pre-registration with its own commit, and v1's RED stays on the record (R3: the check is not changed to
+  accommodate the build; here there is no build, only the world's error, said).
