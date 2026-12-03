@@ -346,3 +346,5 @@ minimum is declared.
 * (2) the power finding, put to Hussain with its size;
 * (3) the stage re-score of CL-697's own gate once the coin is gone from both sites.
   Re-scoring that gate as committed reads the coin, so the re-score is (1).
+
+**Simulation leg:** scripts/mc_cl22_fold_screen.py
