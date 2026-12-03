@@ -117423,3 +117423,18 @@ RULINGS: none. CL-1025 is needs_ruling no, and the ruling it follows is 0766b79b
 FILES. `adaptive_apex/governance/dispatcher.py`, `tools/fold_clusters.py` (main), `tests/test_cl1025_ruling_hold_words.py`, `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1554 — Three four-step rulings RATIFIED by Hussain as recommended, "approving three of the fve": R-CL990-1, R-CL914-2, R-CL856-1 (session amos-assistant; 2026-12-03)
+
+**What was presented.** Of the five rulings sent back to finish their four steps under addendum 1551, three read READY on ask_readiness: R-CL990-1 (`research/R-CL990-1-breach-cures-four-steps.md`, prereg ddec74fd, results 31729ef5; A7), R-CL914-2 (`research/R-CL914-authority-ladder-boundary-four-steps.md`, prereg e8424bd1, results fce3c8e1, cured at 97aebbd9; A8) and R-CL856-1 (`research/R-CL856-aux-availability-four-steps.md`, prereg 6cef2510, results 50841d7c, cured at c77c5d9e; A9). R-F28-1 (A13), R-CL286-3 and R-CL797-1 (A14) are still being finished and are NOT ruled here.
+
+**What is ruled.** Hussain, verbatim: *"approving three of the fve"*. Each is RATIFIED as its note recommends:
+1. R-CL990-1 (CL-990): the recast recommendation. Interim (ii) for the four G-GROWN gates: they run, and fail, until their growth rows (CL-1021..CL-1024) are fixed. No withhold mechanism; no re-budget. G-ONCE re-measures apply addendum 984 only where a solo run keeps or widens the budget; G-SPREAD has no budget change. (i') for mc_hunt_by_shape is not taken.
+2. R-CL914-2 (CL-914): keep NOT_ELIGIBLE_FOR_RED for ARCHITECTURE and DOUBLE_LOOP; nothing is built.
+3. R-CL856-1 (CL-856): run_specifications.AUX_AVAILABILITY stays False until the pre-registered run 2 (35f2b871, about 2026-12-31) adopts it by its registered rule. R-c stays built PROVISIONAL, and R-b stays live.
+
+RULINGS: CL-990, CL-914 and CL-856 RATIFIED by Hussain as recommended, *"approving three of the fve"* (R-CL990-1 interim (ii); R-CL914-2 keep the bar; R-CL856-1 the switch is taken up again once run 2 reads). R-F28-1, R-CL286-3 and R-CL797-1 are not ruled.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
