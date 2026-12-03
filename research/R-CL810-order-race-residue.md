@@ -405,3 +405,59 @@ and said so in the results.
 **R24 literal** (the gate carries it): red = P1, P2, P3 as above; green = H1, H2, H3; same path = every arm and
 plant runs the same entries (same f and q draws) through the same lifecycle, each plant changing one rule; seeds as
 above.
+
+## 6. Step 4 — results of the R-F28-1 gate (scored after the pre-registration bd5adaff; gate 0c57891d, unchanged since)
+
+Run 2026-12-03, session A13. Records: `artifacts/mc_rf28_1_short_entry/run1_fixed_seeds.json` (seeds 810 and
+20261203) and `artifacts/mc_rf28_1_short_entry/run2_fresh_seed.json` (fresh OS-drawn seed 1573210754), 20,000 short
+entries per cell, twenty cells per seed. One unscored smoke run (seed 1, n 50) preceded the gate commit, to make the
+script work. Fees read from the registry at run time: `KRAKEN_BTC_USD_SPOT_TAKER v2`, BUY 100.0 bps total,
+SELL_TO_CLOSE 80.0 bps (the registry's figures as of 2026-12-03, not this note's).
+
+**GATE GREEN on all three seeds**: H1, H2, H3 hold in all twenty cells; P1, P2, P3 each fire in every required cell
+and in all twenty. **By the pre-registered rule, CONFIRM HOLD is SUPPORTED.**
+
+Selected cells, seed 810 (the other two seeds agree to within 0.01 in every figure shown; all cells in the records):
+
+| cell (q, f family) | HOLD M1 person | HOLD M4 short | ERROR M2 book-error | UNWIND M5 bps | COMPLETE M1 / M6 | P1 M3 (floor 0.0) | P3 M3' (UNKNOWN) |
+|---|---|---|---|---|---|---|---|
+| 0.0001547, uniform | 0.387 | 0.575 | 0.613 | 76.4 | 0.000 / 0.613 | 0.387 | 0.387 |
+| 0.001, uniform | 0.060 | 0.502 | 0.940 | 89.6 | 0.000 / 0.941 | 0.060 | 0.060 |
+| 0.001, Beta(1,5) | 0.267 | 0.842 | 0.733 | 28.5 | 0.000 / 1.000 | 0.267 | 0.267 |
+| 0.0001547, Beta(1,5) | 0.915 | 0.958 | 0.085 | 7.5 | 0.000 / 0.992 | 0.915 | 0.915 |
+| 1.25 x ordermin, Beta(.5,.5) | 0.702 | 0.723 | 0.298 | 49.9 | 0.407 / 0.295 | 0.702 | 0.702 |
+
+In every cell HOLD-read leaves M2, M3 and M3' at exactly 0. HOLD's M1 equals UNWIND's M1 in every cell (both are
+the DUST share, f q < ordermin), and both are below ERROR's 1.0. HOLD's M5 is 0, UNWIND's is positive wherever it sells.
+
+**What the simulation adds beyond the full enumeration** (step 1 held one size and one partial):
+1. **HOLD's person-act share is a function of size, and at small sizes it is large.** Step 1's enumeration had
+   DUST in 44 of 23,020 orderings. At the two real sizes the DUST share runs from 0.06 (live size, uniform fills)
+   to 0.92 (probe size, mostly-small fills), and it reaches 0.9999 at 1.25 x ordermin with mostly-small fills. At the probe's size, most short entries under HOLD are a person's act.
+   It is still never MORE than UNWIND's and always less than ERROR's, so it does not move the recommendation, but
+   the ask must say that HOLD's "a person's to clear" is common near the minimum, not rare.
+2. **The cost of excluding COMPLETE, measured:** COMPLETE ends with no person act at both real sizes and
+   under-sizes by at most 0.08, against HOLD's 0.50 to 0.96. It buys that with a second marketable order on an
+   unseen price in 61 to 100 per cent of short entries. CL-521 (settled) excludes it; this is what that exclusion
+   costs, stated, not a criterion.
+3. **CL-1034's fix makes the record honest, not the position exitable.** P1 (floor 0.0) and P3 (floor UNKNOWN)
+   adopt the same share of unexitable positions (M3' equal in every cell); the fix moves them from "recorded as
+   measured" (M3) to "declared UNKNOWN" (M3 = 0). Below the minimum, an UNKNOWN floor still opens a position the
+   exit will be refused for, and the PERMANENT path (F23) is then what stops it. So condition 1 of 3.1 is
+   necessary but not sufficient: HOLD's DUST arm protects only when the floor is actually READ. Stated for the
+   ask; changing the UNKNOWN branch is not this cycle's recommendation (no option was broken for it in step 1)
+   and would be a new step 1 if raised.
+4. **HOLD's under-sizing (M4) is 0.50 to 0.96 of the intended size per short entry.** Its effect on a strategy's
+   evidence is that times the short-fill RATE, which is still grade E (N = 0 short fills on our stores, 1.4).
+   No overturn reading is possible today, as 3.1 said.
+
+**Limits, stated.** The f families are chosen a priori (grade E); COMPLETE and UNWIND are modelled, not run through
+code; COMPLETE is credited a whole fill on its remainder (its most favourable reading); person latency is counted in
+entries, not hours.
+
+**Agreement (final):** all three legs agree that HOLD books what filled and never leaves book and venue apart: the
+enumeration (step 1, 0 of 23,020), the graded sources (FIX F5, Kraken K3) and this gate (M2 = M3 = M3' = 0 in all
+sixty cell-seeds). They DISAGREE on how often HOLD hands the position to a person: step 1's arena (44 of 23,020) is
+one size; this gate shows it rising toward 0.9 near the minimum. That disagreement changes what the ask must say,
+not the recommendation. **Recommendation unchanged: CONFIRM HOLD (R-F28-1) on 3.1's two conditions**, with this
+section's findings 1 and 3 stated in the ask.
