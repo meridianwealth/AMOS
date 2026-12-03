@@ -2,7 +2,7 @@
 
 Session A11, worktree wt-A11, 2026-12-03. F193-GATE-MEASUREMENT-UNCALLED, rows CL-748 and CL-781.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **Why this note exists.** Ledger addendum 1342 (build 006f0e88, 2026-11-19) built two readings
 provisionally and listed them as self-resolved:
@@ -153,3 +153,66 @@ A, slid back over history, takes each pair of adjacent seeds as if it were the n
   in source: a copy pinned by name, against the ratified map.
 - **R-F193-2:** B hides a measured KC4 change. C never quotes FN. A follows change but carries no age
   and may straddle a change.
+
+## 2. Step 2 — the sources, fetched, quoted from full text, and graded
+
+Gathered 2026-12-03 by a research leg. Every quote below was then re-checked against the page itself, not
+against the fetch tool's summary, which twice wrongly reported a present sentence as absent. Grades are on
+addendum 411's scale: A peer-reviewed and replicated, B practitioner self-published, C marketing or
+anecdote, E worth pre-registering. A source read as abstract only cannot carry a quote here; it is listed
+and marked NOT USED.
+
+| # | Source | Read | Grade | Used |
+|---|---|---|---|---|
+| 1 | Sepp & Lucic (2026), "The Science and Practice of Trend-Following Systems", arXiv:2607.19497v1 | full text (HTML), sections 1-6 | E-shaping: unrefereed preprint by practitioners; what they sell not verified, so not graded B | USED |
+| 2 | Bouchaud et al. (2017), "Black was right: Price is within a factor 2 of Value", arXiv:1711.04717 | full text (ar5iv) | unrefereed preprint; authors' employer not verified, so not graded B | USED (argues the other way, by horizon) |
+| 3 | Hornung et al. (2023), "Evaluating machine learning models in non-standard settings", arXiv:2310.15108v1 | full text, section 3.4.2 | unrefereed preprint, academic authors | USED (argues against both ends of the window) |
+| 4 | Thulin (2013), "The cost of using exact confidence intervals for a binomial proportion", arXiv:1303.1288 | full text (ar5iv), section 2.3 | preprint (journal version not verified) | USED |
+| 5 | Moskowitz, Ooi & Pedersen (2012), "Time series momentum", JFE 104(2) | abstract-only (PDF unreadable in this run) | A by venue | NOT USED |
+| 6 | Lo & MacKinlay (1990), "When are contrarian profits due to stock market overreaction?", RFS 3(2) | abstract-only (scanned PDF) | A by venue | NOT USED |
+| 7 | Brown, Cai & DasGupta (2001), "Interval estimation for a binomial proportion", Stat. Sci. 16(2) | abstract-only (full text empty) | A by venue | NOT USED (its recommendation reaches us second-hand through #4's citation) |
+| 8 | Gama et al. (2014), "A survey on concept drift adaptation", ACM CSUR 46(4) | not read (403) | A by venue | NOT USED |
+
+**The quotes (full text, verified verbatim).**
+
+- **#1, abstract:** *"We analyze the expected return under fractional ARFIMA processes and show that TF systems are
+  profitable when the long-term autocorrelation is positive, even under short-term mean reversion."*
+- **#1, section 6.1 "White Noise":** *"Thus, a TF system under white noise can be profitable only if the mean μ
+  is not zero."*
+- **#2, abstract:** *"We provide further evidence that markets trend on the medium term (months) and
+  mean-revert on the long term (several years)."*
+- **#3, section 3.4.2, "(Adaptive) windowing":** *"If the window size is too small, the training data will have
+  too few observations, resulting in unstable ML models."* and *"In contrast, if the window size is too large,
+  the training data will include observations too disparate in distribution from the current
+  observations."*
+- **#4, section 2.3:** *"The Wilson score interval has favourable coverage and length properties and is often
+  recommended for general use (Brown et al., 2001; Newcombe, 2012)."*
+
+### What the full texts change against step 1
+
+**R-F193-1.**
+- #1 says a trend follower's edge on a planted trend is the plant's drift or long-lag positive
+  autocorrelation. Our TREND plant is *"a block drift that flips sign with persistence ~120 bars"*
+  (`scripts/plant_strategies.py`), so it is exactly what a continuation family is FOR. That supports owing it
+  a pass. It confirms A and C's semantics and is the full-text ground under the plant author's sentence.
+- #2 argues the other way, by horizon: trend and reversion coexist at different horizons. So nothing in
+  the literature makes a reversion rule's TREND cell a FAIL. A reversion rule whose horizon is longer than the
+  planted persistence could still earn something. That is the full-text reason D (owed a fail) has no truth
+  to stand on: the honest label for a reversion family on TREND is "no truth", left out. This is
+  A's and C's treatment.
+- No source bears on A against C. They differ in where the bias is read, not in what it is. That is the
+  estate's own rule (one copy; the ratified map, version 2), and step 3 decides it on that ground.
+
+**R-F193-2.**
+- #3 states both breaks step 1 measured, in general form. Too small a window is unstable (option C: here, not
+  even quotable under the floor). Too large mixes in a distribution that no longer applies (option B: the
+  KC4 shift hidden by the 7-seed pool). The trade-off it names is the one A strikes.
+- #3 cites adaptive windowing (ADWIN, Bifet & Gavaldà 2007, not fetched) as a way to choose the size from the
+  data. That would be a new mechanism with its own threshold, a new number in a decision path, so it is
+  recorded and not proposed.
+- #4 grounds the intervals step 1 printed (Wilson) and notes that no interval reaches nominal coverage
+  everywhere. At the floor of 20 a Wilson interval is still about ±0.1 to ±0.2 wide (derived, Wilson
+  formula, z = 1.96). So the floor makes a rate quotable, not precise. Every receipt should carry its
+  denominator, which `gate_receipt` already does.
+- No source endorses 20 as such. The floor is the ratified H45 figure (addendum 222), not this note's choice,
+  and it is not re-opened here.
