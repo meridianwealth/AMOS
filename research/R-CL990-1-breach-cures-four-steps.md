@@ -714,3 +714,56 @@ every bar, so its cost scales with series length. The rule has not changed since
 cached series now run back to 1990 (AMD_US_ohlcv: 9,297 bars). Whether they were shorter on 2026-10-28 is not
 yet established: the gate's first record kept no bar counts. That is the next leg, after the solo re-measure
 (f12 and f102 at e4d853e8) reports.
+
+## 10. CL-1021's growth: the code, or where the code now runs? (2026-12-03, session A7; derived from data)
+
+The question left open by section 9 was why f12 went from 3,142.1 s (2026-10-28) to 12,166.6 s run alone
+(section 3.1).
+
+**Differential.**
+- (D1) the gate's own code grew: more cells, or a slower shared path;
+- (D2) the series grew longer;
+- (D3) the conditions the gate runs under changed: machine load from concurrent sessions and gates.
+
+**Measured, in order. Every run used `gate_copy.run`, alone, with the cap raised in the measuring process only.**
+
+| Run | Code | When | Cells | Result |
+|---|---|---|---|---|
+| f12 solo | e4d853e8 (HEAD before 6fcc8534) | 12-03 00:40Z | 150 | RED (S1 124) in **12,717.9 s** |
+| f102 solo | e4d853e8 | right after the f12 solo, same process | — | GREEN in **19,124.6 s** (budget 13,005; 4,334.8 s on 10-28) |
+| f12 solo | **8a6c5729** (the 11-10 code, 4,408.9 s in the lane that day) | 12-03 11:37Z | 135 | GREEN in **10,752.2 s** |
+| per-cell build, same 135 cells, same cache | 8a6c5729 vs HEAD | 12-03, idle from my side | 135 | build 1,207.4 s vs 1,582.3 s (**1.31x**) |
+
+- The f12 solo's 124 S1 cells are exactly section 9's 124. Two independent measurements agree.
+- The f102 and f12 solos at e4d853e8 ran serially, with nothing else of mine running.
+- The old-commit solo waited 180 s for a gate slot. Its own log names a concurrent `mc_f12_station.py` held by
+  another pid, and other gates in the remaining slots.
+
+**Reading.**
+- D2 is refuted: the 11-10 code reads the same series today at 9,045 bars for AMD, and AMD started in 1990 by
+  2026-10-26 (`research/R-CL308-held-book-data-verdict.md`).
+- **The code explains about 1.18x** (12,717.9 / 10,752.2: 15 more cells plus the CL-362 constant mix and charge,
+  matching the build's 1.31x).
+- **The same 11-10 code took 2.44x longer today than on 11-10** (10,752.2 / 4,408.9). Same gate file and same
+  series length: that is D3, the machine the gate now shares.
+- **Limit:** D3 is not measured directly. No per-run load record exists, and the 11-10 cache bytes are not kept,
+  so a vendor restatement could only change values, never bar counts.
+
+**What this means for the cure.**
+- R-CL990-1 is ruled: interim (ii), *"no withhold mechanism; no re-budget"*, and the growth rows CL-1021..CL-1024
+  are the cure (ledger, the R-CL990-1 ruling at line 117445). A budget raised to 3x a loaded-machine
+  measurement would re-open that ruling. It is not proposed.
+- So the cure must make the gate cheaper under today's load. To fit 9,427 s from 12,717.9 s it needs at least
+  **1.35x**.
+- The largest single cost is `bollinger_squeeze`: 55% of cell time (section 9). Its rule
+  (`run_specifications.r_bollinger_squeeze`) recomputes `_sd` and the moving mean for each of the 252 trailing
+  bars on every bar, so it repeats about 252x the same arithmetic.
+- **Recommendation (for the next build, under CL-1021):** compute each bar's band width once per series and
+  window, and read the trailing year from it. Use the IDENTICAL expression, so every value is bit-for-bit the
+  value the rule computes today: no new rounding.
+  - A plant: the memoized rule's positions equal today's rule on every real cell, bit for bit.
+  - The re-score: f12 solo under its budget.
+  - The same rule runs in the creation loop and in f102, so CL-1022 is re-measured after it before f102 is
+    routed on its own.
+- **f102 by inference only:** 4.41x since 10-28 is in line with f12's environment factor. It is NOT measured
+  at an old commit, and it is not claimed as measured.
