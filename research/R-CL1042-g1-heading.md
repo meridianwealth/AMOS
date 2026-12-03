@@ -166,6 +166,15 @@ is not read).
 - **An existing module it duplicates:** none. `section` is reused, not copied; the results read's own
   pattern is followed.
 
+### Break test F249-ASK-READINESS-UNREADABLE-NO-CURE#1
+- attack the check's own claim :: `tests/test_cl1042_g1_reads_heading.py::test_a_prereg_naming_no_gate_anywhere_still_reads_g1_cl1042`: G1 still fires on a pre-registration that names no gate in its heading or its body
+- include files I did not write :: `C:/t/a6f/census.py` over all 692 `research/R-*.md` notes in this tree, under the old and the new reading; diff in `C:/t/a6f/census_diff.txt`: 5 verdicts moved, none READY -> NOT READY
+- vary the world size :: NOT PERFORMED: no simulated world; the census reads every real note, from the smallest to the largest
+- try the obvious fix and show it is wrong :: `C:/t/a6f/obvious_fix.txt`: widening `section()` itself to carry its heading fails 4 tests I did not write (`tests/test_cl922_ask_readiness_cure.py::test_twin_title_and_code_are_not_steps` and three in `tests/test_cl951_prereg_feasibility.py`: the F2 feasibility read and the step-body reads must stay on the body), so the heading is added for G1's gate read only
+- run it where I did not write the tests :: `C:/t/a6f/focused.txt`: the focused set, 7 test files selected by `tools/suite_time.py focused` (test-select-4), 96 passed
+- reproduce on the unchanged code first :: `C:/t/a6f/plants_before.txt` at 49bb0279: the RED plant read *"G1: the pre-registration (5000000a) names no gate script"*; and R-CL810 read the same G1 at HEAD before the build (the row's own measurement)
+- walk it on the AST, not on a string :: NOT PERFORMED: the reader reads Markdown headings by `_heading_lines`, not Python source; no AST applies
+
 **Agreement:** the code (`r_text` reads its heading, the pre-registration read did not), the
 docstring (*"the pre-registration names its gate"*) and the record (R-CL810's heading names its gate,
 ordered gate-alone after the pre-registration) agree that the heading is part of what the
