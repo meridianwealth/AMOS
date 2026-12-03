@@ -176,3 +176,47 @@ plant. None of the sources covers a floating-point identity at 1e-12, or concavi
   - every plant must be RED;
   - `--plant-linear-mix` must be RED on S1.
 - The counts each run prints are recorded beside the verdict.
+
+## 4. Step 4 — pre-registration of the R-CL1021-1 break-test (committed before the gate script exists)
+
+**Simulation leg (planted run):** scripts/mc_r_cl1021_1_s1_break.py
+
+**Gate.** `scripts/mc_r_cl1021_1_s1_break.py`. It does not exist at this commit. It is committed ALONE, in a
+commit carrying nothing but itself, after this pre-registration and before any scored run, and it is not
+edited again before the results. It runs `scripts/mc_f12_station.py` as subprocesses and judges the criteria
+below. It edits nothing in the gate it runs.
+
+**What it runs, fixed now:**
+- **The gate under test:** `scripts/mc_f12_station.py` at blob `16ec6346f2b85645970f3ad6acd7f2cbd3005774` (as of
+  6fcc8534, unchanged at 7385aefb). The wrapper REFUSES to score if the file's blob is anything else.
+- **Inputs:** `--run-on 2026-12-03`, the live cache `C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache`
+  (read-only), the code at the commit HEAD names at run time, recorded in the result.
+- **Runs:**
+  - at the FIXED seed 20261020 (the gate's R24 fixed seed): the clean run and each of the gate's six plants,
+    alone (`--plant-overcharged`, `--plant-merge-on-holdout`, `--plant-single-linkage`,
+    `--plant-ledger-drops-exit-cost`, `--plant-intake-blind`, `--plant-linear-mix`);
+  - at the FRESH seed 20261203 (chosen a priori: the run date): the clean run and `--plant-linear-mix`.
+  - 9 runs in all. They may run concurrently. A run's verdict and counts do not depend on concurrency; only
+    its time does.
+- **Read per run:** the exit code, the final verdict line (`GREEN: ...` or `RED: <failed invariants>`), and the
+  printed counts line (`cells N ...; S0 n, S1 n, ...`).
+
+**Criteria. Each is a pass or fail; the break-test PASSES only if all hold:**
+- **K1:** both clean runs exit 0 and read GREEN, with S1 = 0.
+- **K2:** both `--plant-linear-mix` runs exit non-zero, and their failed list includes **S1**.
+- **K3:** each of the other five plants exits non-zero (the gate's own R24 red list), at the fixed seed.
+- **K4:** the wrapper's blob check passes (the gate scored is the gate the ask is about).
+- **Materiality:** K1 and K2 are the ask. A failure of either withdraws recommendation (a), and the ask goes
+  back to step 1. A K3 failure is a fault in a plant this ask did not touch: it is logged through the door,
+  and K1/K2 stand on their own.
+
+**Predictions, written before any run, from step 1's measurement on the same cells:**
+- Clean: GREEN, cells 150, **S1 0**.
+- `--plant-linear-mix`: RED, **S1 124** (step 1: 124 cells fail (a) under the plant). S0 and S2 0, S2b not
+  failed (56 cells strictly cheaper).
+- The five other plants: RED on their own invariants, as the gate's R24 states (S2b, S3, S4, D0, G1
+  respectively).
+- The fresh seed changes nothing in S1 or S2: the seed feeds only S3's holdout noise.
+
+**Not counted.** The f12 solo re-score of the bollinger build, started 2026-12-03 15:18Z at 67bacae0 (before
+this pre-registration), is CL-1021's growth re-score, a different question. It is not a run of this test.
