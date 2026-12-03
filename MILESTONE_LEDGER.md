@@ -117676,3 +117676,10 @@ LEFTOVERS: `LIMIT — the 13,521 PRIVILEGED entries stay until the operator remo
 `LIMIT — which token the S4U nightly owns its folders as is unmeasured (E), and an S4U probe task is the operator's act`
 
 `LIMIT — no health component reads foreign_entries yet, and the health files are not in this claim`
+
+*Dated note, 2026-12-03 (session A4, F267 / CL-1041): this addendum's LEFTOVERS block was read as ONE item. `handoff_check.leftovers_lines` ends an item at a blank line that is followed by a non-bullet, so the three items written after blank lines were dropped from the close's reading. Checked by running `tools/handoff_check.py F267-PRIVILEGED-TEMP-ENTRY --no-tests`, which read "L 1 line(s)". The three are restated below as bullets of their own block, words unchanged. The first item stands as written.*
+
+LEFTOVERS:
+- `LIMIT — the nightly-window scratch leak is drafted for the door as F274 and logged once this close frees the hand`
+- `LIMIT — which token the S4U nightly owns its folders as is unmeasured (E), and an S4U probe task is the operator's act`
+- `LIMIT — no health component reads foreign_entries yet, and the health files are not in this claim`
