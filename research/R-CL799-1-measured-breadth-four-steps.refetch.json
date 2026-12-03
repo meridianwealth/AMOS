@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL799-1-measured-breadth-four-steps.md",
+ "rows": [
+  {
+   "key": "1984cd01af76c6f6",
+   "url": "https://arxiv.org/html/0805.3397",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes and equations seen only via WebFetch model summary",
+   "run": "233ff6b1-b002-4108-897e-d49bc882bf7b"
+  },
+  {
+   "key": "938683fcc30e44ce",
+   "url": "https://portfoliooptimizer.io/blog/the-matrix-effective-rank-measuring-the-dimensionality-of-a-universe-of-assets/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Definition fragment and no-Sharpe claim from summary only",
+   "run": "233ff6b1-b002-4108-897e-d49bc882bf7b"
+  },
+  {
+   "key": "fd1fc68288414aa6",
+   "url": "https://arxiv.org/html/physics/0601166v3",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote fragments only through summarizer; no verbatim context seen",
+   "run": "233ff6b1-b002-4108-897e-d49bc882bf7b"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "233ff6b1-b002-4108-897e-d49bc882bf7b",
+   "cost_usd": 0.1078127,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}

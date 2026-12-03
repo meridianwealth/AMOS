@@ -1,0 +1,542 @@
+{
+ "version": 1,
+ "note": "research/R-CL799-1-measured-breadth-four-steps.md",
+ "claims": [
+  {
+   "key": "07f001a7a91beed8",
+   "claim": "That is close to addendum 1327's restated table, by the coincidence explained in section 3.4.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Addendum 1327 table not found in ledger",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2"
+  },
+  {
+   "key": "1144ce500945cdb9",
+   "claim": "Store replay (reported, not a criterion): the live held book, 24 members, 2,886 common dates: B_w 4.043, equal to step 3's 4.043; n²/1ᵀR1 4.295; representative rank 12.805.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "replay block matches 4.043, 4.295, 12.805, 2886",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "14f49cbc726736ae",
+   "claim": "So R-CL799-1 is CORRECTED, not confirmed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Conclusion stated only in note; ledger lacks correction",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2"
+  },
+  {
+   "key": "152b5b90c3c772c7",
+   "claim": "R-b: headline = B_w on the held book's own weights, over the members' common aligned window.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Option definition appears only in research note",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "19986b8145f11253",
+   "claim": "World: W3 factor ρ 0.30; n: 24; B_w (R-b): 0.009–0.015; n²/1ᵀR1: 0.067–0.071; representative rank (reading in force): 1.688–1.692 (≈5.4x); B_w beats rep rank: 100%",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "W3 ranges and 5.4x match",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "289d77e6de243f68",
+   "claim": "A settled ruling it re-opens. R5's statistic (addendum 533) rules what ADMITS breadth to the creation loop, and R-F13-2 rules its representatives.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Ledger shows rulings; admits-breadth scope only in note",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "2aa1c5f161481ea2",
+   "claim": "R-a (the reading in force): headline = the held book's representative rank.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL799-1 in force: held book's representative rank",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "34ef3cb8b7be5c00",
+   "claim": "Window: first half; B_w (book as weighted): 3.634; n²/1ᵀR1 (equal risk): 3.671; representative rank: 11.079; years at Sharpe 0.3, two-sided 1.960, at B_w: 11.7",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/step1_run.log",
+   "why": "3.634, 3.671, 11.079 match; 42.69/3.634=11.7",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "364b9e51e46d2fac",
+   "claim": "Uncounted trials. Four windows × four forms are all reported; the headline window (common, all dates) is fixed here, before the gate, not chosen from the results.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Pre-registration statement only in note",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "418bf78c1d0055d2",
+   "claim": "The book changed 5 → 24 in two weeks, so any figure is a dated snapshot.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "5 members 11-19 versus 24 members 12-03",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "49064ecdf71db8be",
+   "claim": "The simulation recovers B_w to 1–2% and misses with the representative rank by 1.3x to 5.4x.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "B_w 1-2% error; rep rank 1.3x-5.4x",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "4a5a0b57e525c7a9",
+   "claim": "R-b. The measured effective breadth in Z3's done-when is B_w = (Σu)²/(uᵀRu) on the held book as weighted, over its members' common aligned window: 4.04 on 2026-12-03, with the window range 3.63 to 5.69, n²/1ᵀR1 4.30, D-a 1.16 to 1.37, and t",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/step3_run.log",
+   "why": "4.04, 3.63-5.69, 4.30, 1.16-1.37, 12.8 all match",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6884907151293173",
+   "claim": "That agreement is a coincidence of n=5 (where the two forms were close), not a confirmation.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Only the research note states it; no ledger record",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2"
+  },
+  {
+   "key": "6be7bde9ab8a6100",
+   "claim": "Window: last 756; B_w (book as weighted): 5.685; n²/1ᵀR1 (equal risk): 6.828; representative rank: 17.476; years at Sharpe 0.3, two-sided 1.960, at B_w: 7.5",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/step1_run.log",
+   "why": "5.685, 6.828, 17.476 match; 42.69/5.685=7.5",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6fd98e8b6df095c4",
+   "claim": "Neither run was void: the RED plant read RED and the GREEN twin read GREEN on all three seeds.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "plant red, twin green, void false on all seeds",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "72a8b94068ff7afb",
+   "claim": "n²/1ᵀR1 misses by 7–36% because it ignores the book's weights.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "count18 errors 0.067-0.306 log equal 7-36%",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7a81fcb8c08e08a5",
+   "claim": "Beside it: the window range (first half, second half, last 756), n²/1ᵀR1, D-a (the traded pair, 1.16 to 1.37), and the representative rank labelled as DIMENSIONALITY, not a Sharpe scaling.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Figures match logs; presentation spec only in note",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "7a95c8434bd15a9e",
+   "claim": "Nothing in the recommendation leans on those quotes: R-b stands on our own measurement (grade D: the identity of sections 1.1 and 3.1, checked on the stores to three decimals, and the simulation of section 5).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Identity verified in step3 log; no-reliance claim is only note's",
+   "run": "1ac53774-03c7-481d-9f6b-c721951a5209"
+  },
+  {
+   "key": "7be66715c154d6d9",
+   "claim": "World: W4 factor ρ 0.15; n: 12; B_w (R-b): 0.013–0.014; n²/1ᵀR1: 0.187–0.199; representative rank (reading in force): 1.071–1.077 (≈2.9x); B_w beats rep rank: 100%",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "W4 ranges and 2.9x match",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7cca2cf82f2f6942",
+   "claim": "World: W1 factor ρ 0.05; n: 24; B_w (R-b): 0.013–0.019; n²/1ᵀR1: 0.278–0.306; representative rank (reading in force): 1.028–1.043 (≈2.8x); B_w beats rep rank: 100%",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "W1 ranges and multiplier match across seeds",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7d93ad3b163cf4e3",
+   "claim": "R-d: headline = n²/1ᵀR1 (equal risk), with B_w beside it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "R-d option defined only in research note",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "80ada4e72bffea26",
+   "claim": "No code, constant or decision path changes (R-CL799-3 untouched).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "No-code-change claim unchecked; git unavailable",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2"
+  },
+  {
+   "key": "8765121b0ff381a9",
+   "claim": "Cost differences. The held book replays net of SIDE_COST_BY_CLASS;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/held_book.py",
+   "why": "cost_of uses SIDE_COST_BY_CLASS",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "877aca5c19b23ccc",
+   "claim": "At the ruled two-sided convention and Sharpe 0.3, 11-19's representative rank of 3.97 gave ~10.8 years and B_w gives 10.6.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "3.97 gives 10.8 two-sided at 0.3; B_w gives 10.6",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "882f79aa1fad60c7",
+   "claim": "The reading becomes: the measured effective breadth is B_w = (Σu)²/(uᵀRu) on the held book as weighted, over its members' common aligned window (4.04 on 2026-12-03, window range 3.63 to 5.69), with n²/1ᵀR1, D-a (the traded pair) and the rep",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "4.043 and years arithmetic fit; range and note-only",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2"
+  },
+  {
+   "key": "8965ebcaa0359053",
+   "claim": "Step 1 broke it at n=24 (3.2x the book-as-weighted B: 12.8 against 4.0), and step 2's one full-text formula source says the variance count \"is different from the inverse participation ratio\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "3.17x ratio checks; quote only in note",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "89abeb8ca354e306",
+   "claim": "FIX4's two-sided convention is used as ruled.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Two-sided 1.960 labelled FIX4, ruled",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "8ede8518ca72c88d",
+   "claim": "B_w's error at T = 2,886 is 1–2% (sampling only).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "B_w median errors 0.009-0.019 across worlds and seeds",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "919790ef3a53dfa9",
+   "claim": "Verdict by the pre-registered rule: ADOPT R-b. Both clauses held on every seed.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "verdict ADOPT R-b; rule1 and rule2 true all seeds",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "93df1b347a397287",
+   "claim": "Small N per cell. One book of 24;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/step1_run.log",
+   "why": "Admitted 49, 24 members in held book",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "9bcc2a681fb93932",
+   "claim": "The reading in force would today give 3.3 years, which is wrong by 3x.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Arithmetic consistent with 12.805; 3.97 baseline only in note",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2"
+  },
+  {
+   "key": "9c08b23ef9a2e39b",
+   "claim": "World: W5 factor ρ 0.15; n: 5; B_w (R-b): 0.010–0.012; n²/1ᵀR1: 0.202–0.208; representative rank (reading in force): 0.624–0.635 (≈1.9x); B_w beats rep rank: 100%",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "W5 ranges and 1.9x match",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "a1b995d4ed966021",
+   "claim": "Nothing is built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Could not run git; only note says nothing built",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "a30f8a2bfe6591d8",
+   "claim": "Step 2 left one question open: which WEIGHTING.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Only the research note records step 2's open question",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "ae85c7773eafa499",
+   "claim": "The tolerances were log 1.10 = 0.095 (twin and rule 1) and log 1.5 = 0.405 (plant).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "log1.10 and log1.5 tolerances appear in R24 rules",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b1e29e1529684764",
+   "claim": "Dated note, 2026-12-03 (session A10), after tools/refetch_check.py's independent run (R-CL799-1-measured-breadth-four-steps.refetch.json): all three external rows of section 2 (Medo et al., Polakow & Gebbie, the Portfolio Optimizer blog) re",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "C:/dev/AdaptiveApex/wt-A10/research/R-CL799-1-measured-breadth-four-steps.refetch.json",
+   "why": "All three external rows read SUMMARY-ONLY in the refetch record",
+   "run": "1ac53774-03c7-481d-9f6b-c721951a5209",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b5fa4a78bd4dc6ab",
+   "claim": "The held book is weighted by declared running score applied to raw returns (held_book.py: \"weighted by its latest DECLARED running score\").",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/held_book.py",
+   "why": "Docstring quote exact; step3 weights raw returns",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b7dfbd57f22bc2a7",
+   "claim": "Measured by research/R-CL799-1-gate/step3_measure.py (read-only, same live root, 2026-12-03); output research/R-CL799-1-gate/step3_run.log.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/step3_measure.py",
+   "why": "Read-only script, LIVE root, log exists",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ba161e85cced8735",
+   "claim": "Measured on the 24-member book, it equals the realised (S_book / s̄_u)² to three decimals in every window, where s̄_u is the risk-weighted mean single Sharpe:",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/step3_run.log",
+   "why": "B_w equals realised ratio squared in all four windows",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "be1b2a434af56efd",
+   "claim": "So B_w = (Σu)²/(uᵀRu) is exactly M0's B for the book as weighted. u = 1 gives step 1's n²/1ᵀR1, and optimal u gives Medo's 1ᵀR⁻¹1.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/step3_measure.py",
+   "why": "Code computes (Σu)²/uRu; u=1 gives equal-risk form",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "bf83b4423414ab08",
+   "claim": "Dated correction, 2026-12-03 (session A10): W6's representative-rank range in section 5's table read 0.254–0.258.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "Run's W6 values 0.2544-0.2597, so 0.258 max was wrong",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c26c0f8b0977089a",
+   "claim": "Found by tools/verify_claims.py, which read the row WRONG against research/R-CL799-1-gate/run_f3928d3f.json.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "W6 rep_rank max 0.2597 contradicts the original 0.258 ceiling",
+   "run": "1ac53774-03c7-481d-9f6b-c721951a5209",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c47d758a55c3a225",
+   "claim": "R-CL799-1 as put in force (addendum 1327: \"the measured breadth is the held book's representative rank\") is CORRECTED by these four steps.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Correction stated only in note; no ledger addendum found",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2"
+  },
+  {
+   "key": "c8cbba282e8bcf41",
+   "claim": "The run's highest seed value is 0.2597 (seed 799), which rounds to 0.260.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "seed 799 W6 rep_rank 0.2597 rounds to 0.260",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "d9632c474705705f",
+   "claim": "It is a different quantity: it grows with n and with a common factor, and it is closest where the structure is CLUSTERED (W6, 1.3x).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "rep rank grows with n and rho; W6 closest at 1.3x",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "df98707998b30ee0",
+   "claim": "Window: second half; B_w (book as weighted): 4.630; n²/1ᵀR1 (equal risk): 5.323; representative rank: 16.348; years at Sharpe 0.3, two-sided 1.960, at B_w: —",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL799-1-gate/step1_run.log",
+   "why": "Numbers match; years dash unexplained, formula gives 9.2",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "e17faba7699b6d44",
+   "claim": "What changes against addendum 1327. The headline STATISTIC changes; the restated years barely do.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Years 10.8 to 10.6; statistic changed",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227"
+  },
+  {
+   "key": "e7ff71e5ae0cf21d",
+   "claim": "2,886 common days.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/step1_run.log",
+   "why": "common dates 2886",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "eddeac57010ff054",
+   "claim": "Simulation leg: scripts/mc_cl799_breadth_form.py (R24 literal; run at f3928d3f, output research/R-CL799-1-gate/run_f3928d3f.json, seeds 799, 20261203 and fresh 2026120310).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "Gate file, R24 and three seeds match",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f8e3cfaceac5c7f5",
+   "claim": "World: W2 factor ρ 0.15 (RED plant / GREEN twin); n: 24; B_w (R-b): 0.013–0.017; n²/1ᵀR1: 0.140–0.148; representative rank (reading in force): 1.469–1.493 (≈4.4x); B_w beats rep rank: 100%",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "W2 ranges and 4.4x match",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "fa8fcdb6bca3df8f",
+   "claim": "World: W6 clustered; n: 24; B_w (R-b): 0.014–0.016; n²/1ᵀR1: 0.120–0.126; representative rank (reading in force): ~~0.254–0.258~~ 0.254–0.260 (≈1.3x); B_w beats rep rank: 100%",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/run_f3928d3f.json",
+   "why": "W6 0.2544-0.2597 matches corrected 0.254-0.260",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "fc7cee5201c5da0a",
+   "claim": "Window: common, 2,886 days; B_w (book as weighted): 4.043; n²/1ᵀR1 (equal risk): 4.295; representative rank: 12.805; years at Sharpe 0.3, two-sided 1.960, at B_w: 10.6",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL799-1-gate/step1_run.log",
+   "why": "4.295, 12.805, 2886 match; 4.043 in step3 log; 10.6y",
+   "run": "6eb96c74-3cb6-46dd-a47b-01415f485227",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ffa0173cddabdb15",
+   "claim": "That explains why it sat near the realised scaling on 11-19's five weakly correlated members.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL799-1-measured-breadth-four-steps.md",
+   "why": "Explanation of 11-19 agreement is note's inference",
+   "run": "6691da90-a8c8-49aa-98b1-289f6fc24eb2"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6eb96c74-3cb6-46dd-a47b-01415f485227",
+   "cost_usd": 0.3635062,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "6691da90-a8c8-49aa-98b1-289f6fc24eb2",
+   "cost_usd": 0.2977746,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "1ac53774-03c7-481d-9f6b-c721951a5209",
+   "cost_usd": 0.3526889000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 3,
+   "as_of": "2026-12-03"
+  }
+ ]
+}

@@ -301,7 +301,7 @@ Median |log err| (all three seeds, range):
 | W3 factor ρ 0.30 | 24 | 0.009–0.015 | 0.067–0.071 | 1.688–1.692 (≈5.4x) | 100% |
 | W4 factor ρ 0.15 | 12 | 0.013–0.014 | 0.187–0.199 | 1.071–1.077 (≈2.9x) | 100% |
 | W5 factor ρ 0.15 | 5 | 0.010–0.012 | 0.202–0.208 | 0.624–0.635 (≈1.9x) | 100% |
-| W6 clustered | 24 | 0.014–0.016 | 0.120–0.126 | 0.254–0.258 (≈1.3x) | 100% |
+| W6 clustered | 24 | 0.014–0.016 | 0.120–0.126 | ~~0.254–0.258~~ 0.254–0.260 (≈1.3x) | 100% |
 
 The tolerances were log 1.10 = 0.095 (twin and rule 1) and log 1.5 = 0.405 (plant).
 
@@ -338,3 +338,18 @@ convention this gives 23.8 / 10.6 / 3.8 / 1.5 years at per-stream Sharpe 0.2 / 0
 That is close to addendum 1327's restated table, by the coincidence explained in section 3.4. The record
 needing a correction is the STATISTIC NAMED, not the years. No code, constant or decision path changes
 (R-CL799-3 untouched).
+
+*Dated correction, 2026-12-03 (session A10): W6's representative-rank range in section 5's table read
+0.254–0.258. The run's highest seed value is 0.2597 (seed 799), which rounds to 0.260. Found by
+`tools/verify_claims.py`, which read the row WRONG against `research/R-CL799-1-gate/run_f3928d3f.json`.
+Struck and corrected in place. No verdict, rule or other figure moves.*
+
+*Dated note, 2026-12-03 (session A10), after `tools/refetch_check.py`'s independent run
+(`R-CL799-1-measured-breadth-four-steps.refetch.json`):* all three external rows of section 2 (Medo et al.,
+Polakow & Gebbie, the Portfolio Optimizer blog) read **SUMMARY-ONLY**. The checker saw their quotes only
+through a fetch tool's summary, never in verbatim page text. Section 2's "FULL TEXT (HTML)" depth was the
+research leg's own report, and an independent check does not confirm it. It is read from here on as
+SUMMARY depth, unconfirmed verbatim. Nothing in the recommendation leans on those quotes: R-b stands on our
+own measurement (grade D: the identity of sections 1.1 and 3.1, checked on the stores to three decimals,
+and the simulation of section 5). The sources shape it and do not decide it. These rows are listed for
+Hussain by the re-fetch record's own rule.
