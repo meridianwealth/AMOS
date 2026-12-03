@@ -2813,6 +2813,9 @@ FAULT_CLASS: Dict[str, str] = {
     # design: record_ruling records the decision, nothing owns the act it
     # requires; a held-switch census against the ruled record would read it
     "CL-1045": "K00:design",
+    # design: hand_busy trusts the job's queue-time stale snapshot over the
+    # hand's current open rows
+    "CL-1046": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
