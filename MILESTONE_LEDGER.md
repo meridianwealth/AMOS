@@ -118951,10 +118951,12 @@ Under (6) as ruled, a crypto basket holding BTC and the US basket would both wai
 RULINGS: CL-401 RULED by Hussain, *"yes to both"*, addendum 1588 (R-CL401-1: (b-M21) with (7) and (3'') strict, daily bars only), built as ruled. None outstanding.
 
 LEFTOVERS:
-- an intraday basket is not covered by R-CL401-1 and the stage observes daily bars only — `CL-1057 under F176 (Hussain, addendum 1588)`
+- an intraday basket is not covered by R-CL401-1 and the stage observes daily bars only — ~~CL-1057 under F176 (Hussain, addendum 1588)~~ (F176, addendum 1588) — `CL-1057`
 - the equity requirement key assumes one share because no lot rule is stored in the estate — `LIMIT — named in the note, Build section`
 - a paper leg blocked for one run and back-filled later is no leaver in the recomputed path — `LIMIT — named in basket_hold's docstring`
-- a multi-leg strategy's R-CL-26 aggregate score reads no legs — `CL-1058 under F16`
+- a multi-leg strategy's R-CL-26 aggregate score reads no legs — ~~CL-1058 under F16~~ (F16) — `CL-1058`
 - fix_blast on base b3917f88 was still running at landing — `LIMIT — pid 64260 cited, not passed`
 
 FILES. Build 8301cb28: `adaptive_apex/research/basket_hold.py` (new), `adaptive_apex/research/premium_stage.py`, `adaptive_apex/testing/multi_slots.py`, `scripts/loop_tester.py`, `scripts/t1_paper_run.py`, `tests/test_cl401_basket_hold.py` (new), `tests/test_cl765_basket_member_cost.py`, `tests/test_cl484_premium_data_block.py`, `tests/test_f15_premium_bucket_route.py`, `research/R-F115-basket-paper-route.md`. Wiring 4d1862cc: `scripts/loop_background.py` (`main`), `tests/test_cl401_basket_hold.py`. CL-1058 door lines 58d0bd18: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`. `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-03 (session A1):* two LEFTOVERS tags above carried words inside the backticks, which tools/handoff_check.py reads as untagged; each is struck in place and its bare row tag added after it. Checked by handoff_check F115-BASKET-PAPER-ROUTE --no-tests, check L.
