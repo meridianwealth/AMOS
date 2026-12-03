@@ -1,0 +1,88 @@
+{
+ "authenticated_spans": [
+  [
+   "2026-11-30T15:17:20Z",
+   "2026-12-01T00:20:26Z"
+  ],
+  [
+   "2026-12-02T13:14:34Z",
+   "2026-12-02T13:14:34Z"
+  ]
+ ],
+ "e2_3": {
+  "failure_class": 3,
+  "instruments": [
+   "BTC-USD"
+  ],
+  "mechanism": "REAL RuntimePipeline priced at two UTC hours against a 9x quoted-spread step. Both hours resolve the SAME 80bp schedule, and Kraken's spread_cost component is 0.0 at both \u2014 the cost path does not read",
+  "oracle": "OracleResult(passed=False, failure_class=3, detail='one spread figure (80bp) applied across all time buckets \u2014 mid-session looks expensive and the open looks cheap, biasing execution toward the worst moments')",
+  "passed": false
+ },
+ "letters_6509": {
+  "FX": {
+   "<absent>": 33,
+   "RB": 196
+  },
+  "OTHER_EQUITY": {
+   "<absent>": 1,
+   "DB": 3,
+   "DPB": 6
+  },
+  "US_EQUITY": {
+   "<absent>": 8,
+   "DB": 30,
+   "DP": 29,
+   "DPB": 55
+  }
+ },
+ "us_by_symbol_day_phase": {
+  "AIQUY.US|2026-09-30|OUTSIDE": {
+   "max_bps": 7.765,
+   "median_bps": 5.176,
+   "min_bps": 5.172,
+   "n": 15
+  },
+  "AMD.US|2026-09-30|MID": {
+   "max_bps": 9.614,
+   "median_bps": 7.31,
+   "min_bps": 3.651,
+   "n": 17
+  },
+  "AMD.US|2026-09-30|OUTSIDE": {
+   "max_bps": 19.319,
+   "median_bps": 7.871,
+   "min_bps": 3.114,
+   "n": 15
+  },
+  "AMD.US|2026-10-20|OUTSIDE": {
+   "max_bps": 20.942,
+   "median_bps": 19.246,
+   "min_bps": 19.246,
+   "n": 3
+  },
+  "CHRW.US|2026-09-30|MID": {
+   "max_bps": 16.114,
+   "median_bps": 16.114,
+   "min_bps": 11.431,
+   "n": 5
+  },
+  "CHRW.US|2026-09-30|OUTSIDE": {
+   "max_bps": 404.155,
+   "median_bps": 404.155,
+   "min_bps": 404.155,
+   "n": 15
+  },
+  "SPY.US|2026-10-20|OUTSIDE": {
+   "max_bps": 0.784,
+   "median_bps": 0.653,
+   "min_bps": 0.261,
+   "n": 29
+  }
+ },
+ "us_phase_shift_by_delay": 45,
+ "us_stamps_first_last": [
+  "2026-09-30 13:31:50",
+  "2026-10-20 11:44:23"
+ ],
+ "us_two_sided": 99
+}
