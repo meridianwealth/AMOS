@@ -1,0 +1,204 @@
+{
+ "horizon": "2011-01-01",
+ "price_series": 802,
+ "current_roster": 502,
+ "comparable_bars": 3926,
+ "first": "2011-01-04",
+ "last": "2026-08-21",
+ "thresholds_fitted_on_pit_to": "2020-05-13",
+ "thresholds": {
+  "participation": 0.375,
+  "rho_proxy": 0.3704367884165244
+ },
+ "all": {
+  "bars": 3926,
+  "participation": {
+   "mean_diff_surv_minus_pit": -0.03495,
+   "max_abs_diff": 0.09934,
+   "threshold_side_flips": 318
+  },
+  "rho_proxy": {
+   "mean_diff_surv_minus_pit": -0.00064,
+   "max_abs_diff": 0.59552,
+   "threshold_side_flips": 154
+  },
+  "names_mean": {
+   "pit": 488.3,
+   "survivor": 470.1
+  }
+ },
+ "by_distance_back": {
+  "2011-2014": {
+   "bars": 1005,
+   "participation": {
+    "mean_diff_surv_minus_pit": -0.02939,
+    "max_abs_diff": 0.09588,
+    "threshold_side_flips": 55
+   },
+   "rho_proxy": {
+    "mean_diff_surv_minus_pit": 0.00363,
+    "max_abs_diff": 0.59552,
+    "threshold_side_flips": 63
+   },
+   "names_mean": {
+    "pit": 465.8,
+    "survivor": 440.7
+   }
+  },
+  "2015-2018": {
+   "bars": 1006,
+   "participation": {
+    "mean_diff_surv_minus_pit": -0.05552,
+    "max_abs_diff": 0.09637,
+    "threshold_side_flips": 94
+   },
+   "rho_proxy": {
+    "mean_diff_surv_minus_pit": 0.00341,
+    "max_abs_diff": 0.21873,
+    "threshold_side_flips": 35
+   },
+   "names_mean": {
+    "pit": 488.1,
+    "survivor": 464.0
+   }
+  },
+  "2019-2022": {
+   "bars": 1008,
+   "participation": {
+    "mean_diff_surv_minus_pit": -0.02932,
+    "max_abs_diff": 0.09934,
+    "threshold_side_flips": 103
+   },
+   "rho_proxy": {
+    "mean_diff_surv_minus_pit": -0.00814,
+    "max_abs_diff": 0.28232,
+    "threshold_side_flips": 38
+   },
+   "names_mean": {
+    "pit": 500.2,
+    "survivor": 483.1
+   }
+  },
+  "2023-2026": {
+   "bars": 907,
+   "participation": {
+    "mean_diff_surv_minus_pit": -0.02454,
+    "max_abs_diff": 0.06777,
+    "threshold_side_flips": 66
+   },
+   "rho_proxy": {
+    "mean_diff_surv_minus_pit": -0.00154,
+    "max_abs_diff": 0.39985,
+    "threshold_side_flips": 18
+   },
+   "names_mean": {
+    "pit": 500.2,
+    "survivor": 495.1
+   }
+  }
+ },
+ "stress_windows": {
+  "2011-08 debt ceiling": {
+   "bars": 70,
+   "participation": {
+    "mean_diff_surv_minus_pit": -0.02368,
+    "max_abs_diff": 0.05359,
+    "threshold_side_flips": 0
+   },
+   "rho_proxy": {
+    "mean_diff_surv_minus_pit": 0.01708,
+    "max_abs_diff": 0.59552,
+    "threshold_side_flips": 5
+   },
+   "names_mean": {
+    "pit": 458.4,
+    "survivor": 430.2
+   }
+  },
+  "2015-08 China": {
+   "bars": 32,
+   "participation": {
+    "mean_diff_surv_minus_pit": -0.03746,
+    "max_abs_diff": 0.07759,
+    "threshold_side_flips": 3
+   },
+   "rho_proxy": {
+    "mean_diff_surv_minus_pit": -0.00051,
+    "max_abs_diff": 0.10206,
+    "threshold_side_flips": 0
+   },
+   "names_mean": {
+    "pit": 478.3,
+    "survivor": 458.1
+   }
+  },
+  "2018-02 Volmageddon": {
+   "bars": 19,
+   "participation": {
+    "mean_diff_surv_minus_pit": -0.04981,
+    "max_abs_diff": 0.0647,
+    "threshold_side_flips": 1
+   },
+   "rho_proxy": {
+    "mean_diff_surv_minus_pit": -0.01143,
+    "max_abs_diff": 0.17068,
+    "threshold_side_flips": 2
+   },
+   "names_mean": {
+    "pit": 494.5,
+    "survivor": 469.6
+   }
+  },
+  "2018-12 selloff": {
+   "bars": 22,
+   "participation": {
+    "mean_diff_surv_minus_pit": -0.02739,
+    "max_abs_diff": 0.04483,
+    "threshold_side_flips": 0
+   },
+   "rho_proxy": {
+    "mean_diff_surv_minus_pit": 0.00317,
+    "max_abs_diff": 0.09864,
+    "threshold_side_flips": 0
+   },
+   "names_mean": {
+    "pit": 496.2,
+    "survivor": 471.3
+   }
+  },
+  "2020-03 COVID": {
+   "bars": 50,
+   "participation": {
+    "mean_diff_surv_minus_pit": -0.0286,
+    "max_abs_diff": 0.07017,
+    "threshold_side_flips": 0
+   },
+   "rho_proxy": {
+    "mean_diff_surv_minus_pit": -0.0063,
+    "max_abs_diff": 0.10819,
+    "threshold_side_flips": 4
+   },
+   "names_mean": {
+    "pit": 501.2,
+    "survivor": 479.5
+   }
+  },
+  "2022 bear": {
+   "bars": 209,
+   "participation": {
+    "mean_diff_surv_minus_pit": -0.01059,
+    "max_abs_diff": 0.03486,
+    "threshold_side_flips": 1
+   },
+   "rho_proxy": {
+    "mean_diff_surv_minus_pit": -0.00326,
+    "max_abs_diff": 0.1985,
+    "threshold_side_flips": 3
+   },
+   "names_mean": {
+    "pit": 499.9,
+    "survivor": 489.2
+   }
+  }
+ }
+}

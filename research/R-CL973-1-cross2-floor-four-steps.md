@@ -143,3 +143,76 @@ NOT USED**: it shapes nothing below.
 - **Worth pre-registering (E, from 3 and 8):** the survivor-versus-PIT comparison can be run on our own panel,
   2011 onward, where both exist: compute `participation` and `rho_proxy` on the 2026 roster carried back, and
   compare them with the PIT values. That measures (e)'s error directly instead of leaving it unsourced.
+
+**Four-step: step 1 again**
+
+## 3. Step 1 again — the refined options, broken on our records (2026-12-03)
+
+Two measurements step 1 owed and step 2 asked for, both derived from data on the live tree's held stores:
+
+- `research/cl973_1/measure_membership_depth.py`: the held change log, read through `index_membership`'s own
+  parser and horizon rule.
+- `research/cl973_1/measure_survivor_breadth.py`: option (e)'s error. The panel's own `compute_rows` is run twice over
+  the held price cache (`artifacts/breadth_pit_cache`, 802 series): once on the PIT roster, once on today's roster
+  (502 names) carried back. The thresholds are refitted the CROSS-2 way (`participation` 0.70 quantile, `rho_proxy`
+  0.80 quantile, PIT rows to `FIT_SPAN_END` 2020-05-13).
+
+### 3.1 What the records add
+
+- **The membership limit is the log, not the prices.** The held change log has 407 changes, the oldest dated
+  1976-07-01. Per year: 2007 11, 2008 8, 2009 13, 2010 11, against the horizon rule's floor of 15
+  (`MIN_CHANGES_PER_COVERED_YEAR`). Before 2007 it holds 0 to 7 a year. Delisted names' prices are already fetched
+  under the vendor's delisted codes (`breadth_pit_feed`, the R-CL917 rule, ledger 6d451fde). So option (b)'s spend is
+  a point-in-time membership list for 2007-2010, not prices. Step 1's open question about delisted prices is
+  answered.
+- **Option (e)'s error, where it can be measured (3,926 bars, 2011-01-04 .. 2026-08-21):**
+
+| | participation: survivor minus PIT, mean | bars on the other side of its threshold | rho_proxy: bars on the other side |
+|---|---|---|---|
+| all | -0.035 (max 0.099) | 318 (8.1%) | 154 (3.9%) |
+| 2011-2014 | -0.029 | 55 | 63 |
+| 2015-2018 | -0.056 | 94 | 35 |
+| 2019-2022 | -0.029 | 103 | 38 |
+| 2023-2026 | -0.025 | 66 | 18 |
+| 2011-08 (70 bars) | -0.024 | 0 | 5 |
+| 2015-08 (32) | -0.037 | 3 | 0 |
+| 2018-02 (19) | -0.050 | 1 | 2 |
+| 2018-12 (22) | -0.027 | 0 | 0 |
+| 2020-03 (50) | -0.029 | 0 | 4 |
+| 2022 (209) | -0.011 | 1 | 3 |
+
+  The survivor roster reads breadth as healthier than it was, in every period. That is the sign the mechanism
+  predicts (names that later left are missing), and it is what step 2 could not source for breadth. The threshold
+  flips cluster in calm bars near the line. In the six stress windows, where participation is far past its
+  threshold, they are 0 to 5.
+
+### 3.2 The options, refined and broken again
+
+- **(a) Floor at 2012-03-19.** Unchanged from step 1. Its break stands: the ruling's 1993 is not met, and that is
+  Hussain's to accept (S10). A new point: A4's back-labels are not yet live (1.2), so a close on (a) must cite the
+  build, not the store.
+- **(a)+(c) The floor, plus SPY's single-asset record from 1993, tagged apart.**
+  - Broken: it answers b88fad4's original wording, not 905f4bc5's re-wording, so it does not by itself satisfy the
+    ruling as written.
+  - Broken: its vocabulary (LOW_VOLATILITY_RANGE, VOLATILE_ADVANCE, VOLATILE_DRAWDOWN) is not CROSS-2's. A reader
+    who counts "regime history" across both would mix two models. It needs its own tag, and no reader may join the
+    two.
+  - Not broken: Chauvet & Piger (step 2, #5) make a full-sample label a legitimate *historical record*, and Barro (#7)
+    is the case for reaching the disaster years for frequency. SPY's cache covers 1993-01-29 onward at no cost.
+- **(b) A bought PIT list for 2007-2010.** Refined: it is a list, not prices. It still reaches only about 2008-10 for
+  HVD (VXVCLS from 2007-12-04, then 200 bars for the moving average). It is still a spend, Hussain's kept kind. It
+  stays out of a provisional build.
+- **(e′) Today's roster for 2007-12 .. 2010 only, tagged "survivor breadth".** This is new: a free reach to 2008.
+  - Not broken on 2011-2026: in stress windows the measured error flips 0 to 5 bars.
+  - **Broken, and decisively: R4 clause (c).** The 2011-2026 measurement holds no mass failure of index members.
+    In 2008 the names that left the index (Lehman, Bear Stearns, Washington Mutual, among others) left *because of*
+    the episode. A survivor roster drops exactly those names, in exactly that episode. The measured 0 to 5 flips
+    bound nothing about 2008, and Elton, Gruber & Blake (#1) find that the bias grows with the distance carried.
+  - Broken: prices for today's members before 2010 are not held (the cache starts 2010-01-04), so it also needs a
+    fetch.
+- **(d) and (e) as first stated:** step 1's breaks stand. (d) cannot label HVD and is a new model. (e) is (e′)'s
+  break, carried further.
+
+**Where step 1 again leaves it.** No option gives honest CROSS-2 labels before 2012-03 without a spend, and the
+spend reaches only 2008. The honest reach is: CROSS-2 from its floor, plus a separately tagged single-asset record
+for the years before it.

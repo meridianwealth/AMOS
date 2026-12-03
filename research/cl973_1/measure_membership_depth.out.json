@@ -1,0 +1,42 @@
+{
+ "held_pages": {
+  "Historical_components_of_the_S&P_500": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\artifacts\\breadth_pit_cache\\_wikitext\\Historical_components_of_the_SandP_500.wikitext",
+  "List_of_S&P_500_companies": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\artifacts\\breadth_pit_cache\\_wikitext\\List_of_SandP_500_companies.wikitext"
+ },
+ "changes": 407,
+ "oldest": "1976-07-01",
+ "newest": "2026-08-18",
+ "min_changes_per_covered_year": 15,
+ "horizon": "2011-01-01",
+ "per_year": {
+  "1976": 2,
+  "1994": 1,
+  "1997": 1,
+  "1998": 3,
+  "1999": 3,
+  "2000": 7,
+  "2003": 1,
+  "2005": 2,
+  "2006": 1,
+  "2007": 11,
+  "2008": 8,
+  "2009": 13,
+  "2010": 11,
+  "2011": 19,
+  "2012": 18,
+  "2013": 19,
+  "2014": 16,
+  "2015": 29,
+  "2016": 30,
+  "2017": 29,
+  "2018": 23,
+  "2019": 24,
+  "2020": 20,
+  "2021": 20,
+  "2022": 22,
+  "2023": 17,
+  "2024": 21,
+  "2025": 21,
+  "2026": 15
+ }
+}
