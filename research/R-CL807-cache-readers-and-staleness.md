@@ -702,3 +702,10 @@ judging day the research recommended, behind the record's SHADOW state the rulin
 - run it where I did not write the tests :: `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded`, another session's census, caught a per-item `json.loads` in the first `_sidecar`; fixed before 3ba8a402
 - reproduce on the unchanged code first :: a `git archive` of 51457564: `tests/test_cl807_cache_pair_and_staleness.py` 15 failed, 1 passed (the twin), section 17
 - walk it on the AST, not on a string :: `adaptive_apex/governance/cache_reader_census.py` `pair_sites` walks `ast.Call` nodes per function; `tests/test_cl807_cache_pair_and_staleness.py::test_the_creation_gate_threads_its_run_day_into_the_gate` reads the `decide` call's keywords on the AST
+
+## 18. RULED (dated 2026-12-03, session A9)
+
+R-CL807-1 is RULED by Hussain, *"yes"*: O5 (ledger addendum 1590, a7890c50). `stale_missing_bars` is GATING at 36de8e2d,
+with its four evidence keys carrying section 16's run, and `stale_age_days` (30) stays GATING as the backstop. Section 17's
+"PROMOTION IS HELD" is superseded, and no other line of this note changes. Both 3ba8a402 and 36de8e2d reach the standing loop only at
+the next adopt (`releases/current` is 9af1181e). They reach it together, because the flip descends from the build.
