@@ -140,3 +140,12 @@ sibling field, and the owner field itself is proved only where the token differs
 - The Bridge task (another repository) does not import `adaptive_apex`.
 - A health consumer for `adaptive_apex.TOKEN_OWNER` in the S4U loops (a `refused` there would otherwise be read
   only by the nightly suite).
+
+### Break test F274-NIGHTLY-SCRATCH-UNREMOVABLE#1
+- attack the check's own claim :: `tests/test_cl1049_token_owner.py` (an Administrators-owned token planted, a refused set, an unreadable token; a planted call must not overwrite the real record)
+- include files I did not write :: `C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache\CRL_US_1h.provenance.json` (owner scan of the newest 3,000 files the S4U loops wrote, section 8)
+- vary the world size :: NOT PERFORMED
+- try the obvious fix and show it is wrong :: `C:\Users\info\AppData\Local\Programs\Python\Python313\Lib\test\test_os.py` (the SDDL `D:P(...)` is PROTECTED, so a user ACE on a scratch root does not reach a nested mkdtemp folder; granting the root is the obvious fix and does not hold)
+- run it where I did not write the tests :: `py -3.14 tools/suite_time.py focused --paths adaptive_apex/__init__.py adaptive_apex/token_owner.py tests/test_cl1049_token_owner.py --run` (226 collected, 226 passed)
+- reproduce on the unchanged code first :: b974d1fa (7 of 7 failed, ImportError)
+- walk it on the AST, not on a string :: NOT PERFORMED
