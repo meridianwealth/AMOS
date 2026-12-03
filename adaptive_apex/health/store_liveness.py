@@ -167,14 +167,31 @@ def stores(root: str = ".") -> Dict[str, List[str]]:
     return out
 
 
+#: F211 / CL-780 (b), session A6, 2026-12-03 (research/R-CL780-2-panel-alarm-four-steps.md,
+#: B4): stores judged by the ADOPTED ALIVE pass (`scripts/run_health_checker.py`
+#: `alive_step`), not by this shadow pass. repo-relative path -> (component number, label).
+#: THE GAP: the cross-asset panel was looked at only here, and this question is refused by
+#: the detector gate (SHADOW, never raised), so a panel that stopped advancing under a live
+#: loop alarmed nowhere. The stage key stays `store:<path>`, so the spacings this pass
+#: learned carry over to the adopted one. One table, two readers: a store listed here is
+#: left out below and judged there, so it never raises two alarms. Component 19 is CHOSEN A
+#: PRIORI (the component the panel feeds; no component owns the regime loops); it labels
+#: the receipt and decides nothing.
+ADOPTED_STORES: Dict[str, Tuple[int, str]] = {
+    "data/loop_state/cross_asset_panel.json": (19, "Regime detection"),
+}
+
+
 def _wired(root: str) -> set:
-    """Stores a component's own liveness question already covers."""
+    """Stores a component's own liveness question already covers, and the
+    stores the adopted ALIVE pass judges (`ADOPTED_STORES`)."""
     from .monitors import WIRINGS
 
     out = set()
     for w in WIRINGS.values():
         if w.artifact:
             out.add(STAGE_PREFIX + w.artifact.replace("\\", "/"))
+    out.update(STAGE_PREFIX + rel for rel in ADOPTED_STORES)
     return out
 
 

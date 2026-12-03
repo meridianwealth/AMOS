@@ -172,3 +172,44 @@ every seed, Q2 and Q3 pass, Q4 0 of 17, Q5 GREEN, Q6 identical.
 - Q1 or Q3 failing after the build: B4 does not reach the alarm path. The build is
   reverted and B4 dropped.
 - Q6 not identical: a regression in the loop ledgers. The build is reverted.
+
+## 5. Step 4c — results, against the pre-registration at ef9213bd
+
+Gate `scripts/mc_cl780_2_panel_alarm.py`, committed at 81050ecf (sha256 83356089b9e246bb),
+`--recorded-on 2026-12-03`, seeds 7802, 20261203 and 61203 (the fresh seed). Verdicts were
+stable across seeds in both runs. Record `artifacts/mc_cl780_2_panel_alarm.json` (the run
+after the build).
+
+**Disclosed.** The HEAD run was made from the gate file before it was committed: its first
+commit was refused by the write-site census, and the run had been chained with `;`. The
+committed bytes are the bytes that ran (same sha256). Nothing in the gate was changed after
+either run. The census refusal was cured by declaring the one fixture site in
+`gate_report.NON_RECORD_SITES`, in the same commit as the gate.
+
+| Criterion | HEAD (before the build) | Predicted on HEAD | After the build | Predicted after | Scored |
+|---|---|---|---|---|---|
+| Q1 stalled panel | MISSED on every seed: no receipt names the panel; the twin has no receipt either | MISSED | AMBER at day 5, the first look past 4.287 d, on every seed; the twin is GREEN at all 10 looks | AMBER at the first look past the deadline | **PASS** |
+| Q2 shadow pass | names the panel AND the other store | FAILS | names only the other store | pass | **PASS** |
+| Q3 escalation | MISSED | MISSED | escalated on days 7-10 (the third consecutive AMBER on), on every seed; the twin never | pass | **PASS** |
+| Q4 replay of 17 spacings | 17 unjudged (no adopted receipt) | 0 of 17 | 0 of 17 AMBER, 0 unjudged | 0 of 17 | **PASS**. The HEAD prediction was WRONG in form: on HEAD the panel is not judged at all, so the count is not 0 AMBER but 17 unjudged. |
+| Q5 holiday look at 4.0 d | unjudged | GREEN | GREEN (deadline 4.287) | GREEN | **PASS**. The HEAD prediction was wrong in the same way as Q4. |
+| Q6 loop ledgers | not applicable | not applicable | IDENTICAL (3 receipts, stage, component, outcome, detail) | identical | **PASS** |
+
+**What the results say.** B4 closes the renamed gap: a panel that stops advancing raises
+an adopted ALIVE AMBER at the first nightly look past its learned deadline, escalates on
+the third consecutive night through `authority_gate`, and is no longer double-named by the
+shadow pass. The loop ledgers are judged byte-for-byte as before. On the panel's own
+history the adopted pass raises no false AMBER, and the Christmas shape (4.0 days) reads
+GREEN. The margin is narrow: 4.0 against 4.287. If the deadline narrows, or a longer
+closure falls on a long weekend, a single AMBER is possible. It files only on persistence.
+
+Tests: `tests/test_cl780_panel_alarm_adopted.py`, 10 collected, 10 passed. With
+`ADOPTED_STORES` emptied (the HEAD state), 8 fail, every plant among them.
+
+**Agreement:** the code (the adopted pass now reaches the panel), the stores (37 learned
+spacings carry over, and the prefix replay is clean) and the gate (Q1-Q6 as predicted after
+the build) agree. Two disagreements. The HEAD predictions for Q4 and Q5 assumed a judged
+store that HEAD does not judge, which is the same blind spot section 14.3 of the build note
+names. And S8 (A) still says XmR limits run short on skewed spacings. This store's 37
+spacings do not show it at the adopted pass, but the Christmas margin is the place to
+watch.

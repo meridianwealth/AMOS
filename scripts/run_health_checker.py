@@ -59,6 +59,44 @@ LOOP_LEDGERS = {
 GRADED_CHECKERS = ("GROUNDED", "ALIVE", "PRODUCTIVE", "CORRECT")
 
 
+#: The loop ledgers' components, as step 3 has always named them.
+LOOP_COMPONENTS = {"prospecting.loop": 16, "tester.loop": 38, "creation.loop": 32}
+
+
+def alive_step(run_on: str, now: float, baselines, root: str = ".") -> list:
+    """Step 3, the ADOPTED ALIVE pass: each loop ledger in LOOP_LEDGERS, then
+    each store in `store_liveness.ADOPTED_STORES`, judged by `check_alive` on
+    the spacing between its own writes (age in days via mtime).
+
+    F211 / CL-780 (b), session A6, 2026-12-03
+    (research/R-CL780-2-panel-alarm-four-steps.md, B4; gate
+    scripts/mc_cl780_2_panel_alarm.py). THE GAP: the cross-asset panel was
+    graded only by HC.store_liveness, which the detector gate refuses (SHADOW,
+    never raised), so a panel that stopped advancing while its loop lived
+    alarmed nowhere. An adopted store keeps its stage key `store:<path>`, so
+    the spacings the shadow pass learned carry over, and the shadow pass
+    leaves it out (`store_liveness._wired`). The loop ledgers are judged
+    exactly as before. `root` joins each path, for the gate and the tests;
+    the nightly runs from the repository root and passes none."""
+    from adaptive_apex.health.store_liveness import ADOPTED_STORES, STAGE_PREFIX
+    looks = [(stage, path, LOOP_COMPONENTS[stage], stage)
+             for stage, path in LOOP_LEDGERS.items()]
+    looks += [(STAGE_PREFIX + rel, rel, comp, label)
+              for rel, (comp, label) in ADOPTED_STORES.items()]
+    out = []
+    for stage, path, comp, label in looks:
+        full = os.path.join(root, path)
+        if not os.path.exists(full):
+            continue
+        age_days = (now - os.path.getmtime(full)) / 86400.0
+        obs = StageObservation(run_on, stage, age_ticks=age_days,
+                               queue_len=0, heartbeat_age=age_days,
+                               observed_at=now)
+        rec, _ = check_alive(obs, baselines, comp, label)
+        out.append(rec)
+    return out
+
+
 def run_weekly_heavy(run_on: str, receipts: list, ladder) -> None:
     """The heavy-weekly tier: the harmony direction re-run (20-seed means,
     the provenance's own bases — single seeds are noisy by measurement),
@@ -383,20 +421,9 @@ def main() -> int:
     receipts.extend(_g_receipts)
 
     _steps.mark("3")
-    # 3. ALIVE from the loops' own ledgers (age in days via mtime).
-    baselines = AliveBaselines()
-    for stage, path in LOOP_LEDGERS.items():
-        if not os.path.exists(path):
-            continue
-        age_days = (now - os.path.getmtime(path)) / 86400.0
-        obs = StageObservation(run_on, stage, age_ticks=age_days,
-                               queue_len=0, heartbeat_age=age_days,
-                               observed_at=now)
-        rec, _ = check_alive(obs, baselines,
-                             {"prospecting.loop": 16, "tester.loop": 38,
-                              "creation.loop": 32}[stage],
-                             stage)
-        receipts.append(rec)
+    # 3. ALIVE from the loops' own ledgers (age in days via mtime), and the
+    # adopted stores (F211 / CL-780 (b)): see alive_step.
+    receipts.extend(alive_step(run_on, now, AliveBaselines()))
 
     _steps.mark("4")
     # 4. PRODUCTIVE: the binding constraint. I15 (2026-10-03, ruling
