@@ -213,3 +213,5 @@ store that HEAD does not judge, which is the same blind spot section 14.3 of the
 names. And S8 (A) still says XmR limits run short on skewed spacings. This store's 37
 spacings do not show it at the adopted pass, but the Christmas margin is the place to
 watch.
+
+**Simulation leg:** scripts/mc_cl780_2_panel_alarm.py

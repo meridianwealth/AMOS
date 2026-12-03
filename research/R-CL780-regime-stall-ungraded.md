@@ -549,3 +549,5 @@ the worst series, not the regime loop.
 adopted question alarms on a regime store that stops advancing while its process
 lives.** A new option, B4, is taken through the four steps below, each its own commit,
 before any code. (d) is unchanged: D1, PROVISIONAL.
+
+**Simulation leg:** scripts/mc_cl780_regime_stall_r2.py
