@@ -119709,3 +119709,44 @@ LEFTOVERS: an unreadable execution record stops the whole scenario run because `
 LEFTOVERS: an ARRIVED occasion reading is printed on the DEFERRED list and pushed to nobody — `LIMIT — R-CL1017-1's words owe the list only`
 
 FILES. `adaptive_apex/runtime/execution_record.py`, `adaptive_apex/governance/occasion_readers.py`, `tools/rulings_tickets.py`, `tests/test_cl1036_read_rows_unreadable.py` (new), `tests/test_cl1017_occasion_wiring.py` (new), `research/R-CL1036-read-rows-unreadable.md` (new), all 2ced40e9; vault `05-build/open-items.md` (CL-1036 Status cell); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1620 — F149 / CL-616: the DEFERRED-ASK TRACKER, R-CL616-7's fix, BUILT PROVISIONAL at 9cfb1f04: a blocked two-ask turn's second ask becomes a keyed item on the record and comes back NEXT, before any third, through a clear; the switch to blocking stays Hussain's act (session A3, worktree wt-A3, 2026-12-04)
+
+**The hand.** F149-AGENT-ROLE-REGISTRY, dispatched to A3 from batch B-2026-12-04c. Hussain ruled CL-616 (dated note under addendum 1609, 675ca109): *"D with a fix so you can ask one at a time but the queue should update with the second one right after than jumping onto the third"*. Its LEFTOVERS put *"the deferred-ask tracker before R-CL616-7's switch"*. R-CL616-4, -5 and -6 stay open and were not touched.
+
+**The gap (R3).** Under D's block the follow-up asks only the first ask and *"says the other waits"* (`coordinator_checks.stop_reason`). Nothing recorded which ask waited. The hook's state was a temp file keyed by the Claude session id and emptied at every message. Measured (step 1, 5103c8ba): where the coordinator chose its own next ask, it jumped the deferred one 3 times in 8 (Q100: R-F14L-1 never asked after his "yes"). In 2 of 30 episodes the next ask came after a clear.
+
+**Research, four steps, READY** (`research/R-CL616-7-deferred-ask-tracker.md`; verify 0573af7f):
+- Steps 1, 2 and 3: 5103c8ba, 11dcc6b2, 9db14cab. Five options were broken. A jump-BLOCK on a text matcher read 3 true of 12, under CL-616's ruled 0.60 bar, so it was dropped. The one full-text source, Ancker et al. 2017, argues against a reminder that repeats: *"if the first instance was overridden, the chance of subsequent instances being overridden was 87.9%."*
+- **Three gates, three design trials counted:**
+  - 4af9dde8 (head-only clears): RED on K5, results 9f5aaefc.
+  - 5bfffd59 (all-items clears, no double deferral; step 1 again 778fbb48, step 3 again d37521aa): RED on K1, K4 and K5, results 99200eb9. 140 of its 146 clears came before any message from Hussain, on the unblocked history's re-send of the pair.
+  - 91fdac67, run on a BLOCKED replay (route given by amos-assistant, prereg 4895e761): **GREEN**, results dd3c26e5. The session-state, lifo, no-pass and dup plants are RED on their criteria. The loose-match and head-only plants are GREEN, so K3 and K5 are UNTESTED on the stores and are pinned on synthetic turns instead.
+
+**Built, 9cfb1f04** (`adaptive_apex/governance/coordinator_checks.py` `tracker_*`, `same_ask`, `MATCH_BAR`; `tools/hooks/coordinator_stop.py`), in block mode only:
+- A blocked turn's later asks become keyed items D1, D2 and so on, appended to a NEW record, `coordinator_deferred.jsonl` beside the coordinator's check record (not yet written: nothing is deferred until the switch), and the block's reason names the key.
+  - The record is keyed by the role and read back oldest first, so a clear loses nothing.
+  - An ask already waiting is not deferred twice.
+- ONE reminder line at his next message names the oldest waiting item. It is not repeated for two messages in a row.
+- Any later reply clears every item it asks (MATCH_BAR 0.5 or a shared record id), names by key, or names on its `STATE: WAITING-HUSSAIN` line. An item deferred since his last message cannot clear yet.
+- A reminded item passed over once is recorded `passed` and not reminded again. His own question is not a pass-over.
+- Report mode is unchanged.
+- **Deviation from the note's step 3, stated:** the rows live in a sibling record, not in `coordinator_checks.jsonl`, so that record's rows, pinned by `tests/test_coordinator_checks.py`, are unchanged. No existing test was edited.
+- **What it does that the check does not require:** it keeps the queue through a clear; it records every deferral, reminder, clear and pass-over for the one-week review (R-CL616-7 step 3); it leaves his own questions first; and the key route clears an ask the matcher cannot see rephrased.
+
+**Tests.** `tests/test_cl616_deferred_ask_tracker.py` is new, with 11 tests: 11 FAIL on 0573af7f code and pass with the build. Focused set (`tools/suite_time.py focused --paths` on the three files, `--run`): focused: 32 collected, 32 passed. fix_blast `--base 0573af7f`: RUNNING at this writing; not waited on (Hussain, 2026-12-04, CL-1068).
+
+**Stated limits.**
+- The matcher cannot see a rephrase, so it only CLEARS. It never blocks.
+- K3 and K5 rest on synthetic turns.
+- The gates replay history: the reminder's effect on the coordinator is measured only by the forward week.
+
+RULINGS: none given in this addendum. PROVISIONAL (self-resolved, F272 / CL-1043): the tracker's design, R-CL616-7's fix, on a READY note, routed to amos-assistant with its break-test. CL-616's switch to `--mode block` on both `coordinator_stop.py` entries stays Hussain's typed settings act, after this lands.
+
+LEFTOVERS: the settings switch of both coordinator_stop.py entries to --mode block — `R-CL616-7`
+
+LEFTOVERS: the one-week review after his switch, which reads coordinator_deferred.jsonl for passes after a reminder — `CL-616`
+
+LEFTOVERS: K3 and K5 untested on the stores and pinned on synthetic turns only — `LIMIT — measured, gate v3 91fdac67`
+
+FILES. `adaptive_apex/governance/coordinator_checks.py`, `tools/hooks/coordinator_stop.py`, `tests/test_cl616_deferred_ask_tracker.py` (new), all 9cfb1f04; `research/R-CL616-7-deferred-ask-tracker.md` (new) and `research/rcl616_7_tracker/` (new); `scripts/mc_rcl616_7_tracker.py`, `scripts/mc_rcl616_7_tracker_v2.py`, `scripts/mc_rcl616_7_tracker_v3.py` (new); `MILESTONE_LEDGER.md` (this addendum).
