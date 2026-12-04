@@ -137,24 +137,31 @@ class PerIdentityReconciler:
 
     # -------------------------------------------------- cash
     def reconcile_cash(self, venue_cash: Optional[float],
-                       ledger_cash: Optional[float]) -> Verdict:
+                       ledger_cash: Optional[float],
+                       tolerance: Optional[float] = None) -> Verdict:
+        """F268 / CL-809 (b): `tolerance`, when given, is the cash ledger's
+        own rounding bound for this comparison (`runtime/cash_ledger.py`,
+        which grows with the fills it booked); None keeps the constructor's
+        `cash_tolerance`, unchanged for every other caller."""
+        tol = self.cash_tolerance if tolerance is None else float(tolerance)
         if venue_cash is None or ledger_cash is None:
             return Verdict(CASH_UNOBSERVED, "cash",
                            "a side is unobserved — unchecked is not "
                            "matched")
-        if abs(venue_cash - ledger_cash) > self.cash_tolerance:
+        if abs(venue_cash - ledger_cash) > tol:
             return Verdict(CASH_MISMATCH, "cash",
                            f"venue {venue_cash} vs ledger {ledger_cash} "
-                           f"(tol {self.cash_tolerance})")
+                           f"(tol {tol})")
         return Verdict(CASH_MATCHED, "cash", f"{venue_cash}")
 
     # -------------------------------------------------- report
     def reconcile(self, *, venue_positions, local_positions,
                   venue_orders, local_orders,
-                  venue_cash=None, ledger_cash=None) -> dict:
+                  venue_cash=None, ledger_cash=None,
+                  cash_tolerance=None) -> dict:
         pos = self.reconcile_positions(venue_positions, local_positions)
         orders = self.reconcile_orders(venue_orders, local_orders)
-        cash = self.reconcile_cash(venue_cash, ledger_cash)
+        cash = self.reconcile_cash(venue_cash, ledger_cash, cash_tolerance)
         rows = pos + orders + [cash]
         clean = all(r.kind in (MATCHED, CASH_MATCHED) for r in rows)
         return {"clean": clean,

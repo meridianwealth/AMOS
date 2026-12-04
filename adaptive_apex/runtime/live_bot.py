@@ -51,6 +51,8 @@ from adaptive_apex.runtime.inflight_poll import is_answer
 from adaptive_apex.runtime.partial_position import (
     FILL_TOLERANCE as _FILL_TOLERANCE, FillState, assess_fill)
 from adaptive_apex.runtime.venue_guard import ClockCheck, DeadMan, mode_permits
+from adaptive_apex.runtime.venue_guard import HOLDS_FOR_RECONCILE, classify_outage
+from adaptive_apex.runtime.cash_ledger import CashLedger
 # F63 (CL-197, 2026-10-09): the venue round trip HANDED to the latency
 # monitor, which judged latencies nothing handed it. SHADOW: it gates nothing.
 from adaptive_apex.runtime.latency_monitor import LatencyMonitor, LatencyPath
@@ -103,8 +105,18 @@ class LiveBot:
         account_sync=None,
         order_poll=None,
         execution_record=None,
+        neutral_probe=None,
+        cash_ledger=None,
     ):
         self.adapter = adapter
+        # F268 / CL-809 (d), CL-175, 2026-12-04: the neutral endpoint
+        # `classify_outage` needs (`venue_guard.tcp_neutral_probe`), passed by
+        # the entry points that run. None by default, so no test or harness
+        # touches the network; with none, an outage is UNDETERMINED, stated.
+        self.neutral_probe = neutral_probe
+        # F268 / CL-809 (b), CL-176: the local side of the reconciler's cash
+        # leg (`runtime/cash_ledger.py`). Reported and recorded; gates nothing.
+        self.cash_ledger = cash_ledger if cash_ledger is not None else CashLedger()
         # F72 / CL-992, 2026-11-29: the store of executions WITH their quote
         # (`runtime/execution_record.py`, the one E2-4 reads). Each journaled
         # fill is appended there with the quote its order was placed against.
@@ -227,6 +239,10 @@ class LiveBot:
         self.clock_check = ClockCheck()
         self.dead_man = DeadMan()
         self.last_venue_mode: str | None = None
+        # F268 / CL-809 (d): the last outage class `classify_outage` gave, and
+        # the reason the bot is held for a reconcile after a THEIRS outage.
+        self.last_outage_class: str | None = None
+        self.outage_hold: str | None = None
         # ---- F63, 2026-10-09 (CL-197) ----------------------------------
         # How long the estate takes to trade, put on the journal so that
         # `runtime/execution_delay.py` can read it: the intent names the bar
@@ -282,6 +298,7 @@ class LiveBot:
                 "reason": ("unknown order(s) pending venue lookup: "
                            f"{sorted(self.pending_unknown)}"
                            if self.pending_unknown else
+                           self.outage_hold if self.outage_hold else
                            "in_flight_order_marked_unknown_at_restart_pending_reconciliation"),
                 "symbol": instrument.symbol,
             }
@@ -938,11 +955,15 @@ class LiveBot:
         # reconciler wired at every production entry point (H01 CP-RECON)
         # raised TypeError on the first reconcile it was ever asked for.
         if getattr(self.reconciler, "resolves_individual_orders", False):
+            # F268 / CL-809 (b), CL-176: BOTH sides of the cash leg. Before
+            # this neither was passed, so every reconcile read CASH_UNOBSERVED.
+            cash_kw = self._cash_sides()
             result = self.reconciler.reconcile(
                 venue_positions=venue_positions,
                 local_positions=local_positions,
                 venue_orders=venue_orders,
                 local_orders=local_orders,
+                **cash_kw["kw"],
             )
         else:
             result = self.reconciler.reconcile(
@@ -966,8 +987,17 @@ class LiveBot:
         if getattr(self.reconciler, "resolves_individual_orders", False) \
                 and isinstance(result, dict) and "verdicts" in result:
             self._last_venue_positions = list(venue_positions or [])
+            # F268 / CL-809 (b): the cash verdict is REPORTED, not gated, here.
+            # `account_sync.DISAGREE` lists CASH_MISMATCH while its docstring
+            # says "the gate is this subset" (positions and orders); the line
+            # was unreachable while cash was never observed. Gating on it now
+            # would hold the bot, exits included, on any fill this ledger
+            # cannot see (an account shared with the T2 station), with nothing
+            # that releases it. Cash has never gated (it was never observed),
+            # so this keeps existing behaviour; the contradiction is the
+            # finding (R4 (a)), research/R-F268-legs-b-d-e.md section 11.
             sync = self.account_sync.assess(
-                result, venue_positions=venue_positions,
+                self._picture_only(result), venue_positions=venue_positions,
                 local_positions=local_positions, venue_orders=venue_orders,
                 local_order_ids={str(o.get("order_id")) for o in local_orders})
             repaired = self._apply_repairs(sync.repairs)
@@ -986,9 +1016,11 @@ class LiveBot:
                     venue_positions=venue_positions, local_positions=local_positions,
                     venue_orders=venue_orders,
                     local_orders=[vars(o) if not isinstance(o, dict) else o
-                                  for o in self.order_book.open_orders()])
-                picture_agrees = not any(v.get("kind") in DISAGREE
-                                         for v in again.get("verdicts", []))
+                                  for o in self.order_book.open_orders()],
+                    **cash_kw["kw"])
+                picture_agrees = not any(
+                    v.get("kind") in DISAGREE
+                    for v in self._picture_only(again).get("verdicts", []))
                 if picture_agrees:
                     self.account_sync.runs.clear()
             self.quarantined = [] if picture_agrees else [
@@ -1016,12 +1048,19 @@ class LiveBot:
                 self._resolve_open_ambiguities("venue consulted and the picture agrees")
             self.reconciliation_required = not (
                 agrees and not self.pending_unknown and not self.ambiguity.blocking)
+            if not self.reconciliation_required:
+                self.outage_hold = None
+            cash_report = self._settle_cash_ledger(
+                cash_kw, repaired=repaired, agrees=agrees)
             result = dict(result)
             result.update({"picture_agrees": sync.agrees,
+                           "cash": cash_report,
                            "quarantined": list(self.quarantined),
                            "repairs": [vars(r) for r in repaired],
                            "book_error": book_error,
-                           "cash_observed": sync.cash_observed,
+                           "cash_observed": any(
+                               v.get("identity") == "cash" and v.get("kind") != "CASH_UNOBSERVED"
+                               for v in result.get("verdicts") or []),
                            "gate_held": self.reconciliation_required})
         else:
             # The count-only reconciler is LEFT AS IT WAS, deliberately: it
@@ -1034,7 +1073,8 @@ class LiveBot:
             self.reconciliation_required = False
         self._journal(oel.RECONCILE, agrees=not self.reconciliation_required,
                       detail=str({k: result.get(k) for k in ("counts", "quarantined",
-                                                               "repairs", "book_error")}
+                                                               "repairs", "book_error",
+                                                               "cash")}
                                  if isinstance(result, dict) else result)[:400])
         return result
 
@@ -1213,6 +1253,11 @@ class LiveBot:
                           quote_bid=q_bid, quote_ask=q_ask, quote_ts=q_ts)
             self._record_execution(order_id, _of, filled_quantity,
                                    avg_fill_price, when, q_bid, q_ask, q_ts)
+            # F268 / CL-809 (b): the same once-per-(order, leg) booking moves
+            # the local cash figure; an unpriceable fill makes it UNPRICED.
+            self.cash_ledger.book_fill(
+                side=status.get("side") or _of("side"), quantity=filled_quantity,
+                price=avg_fill_price, status=dict(status, order_id=str(order_id)))
         else:
             self._journal(oel.ORDER_STATUS, ts_origin=when,
                           venue_order_id=str(order_id), venue=venue, path=path,
@@ -1455,6 +1500,12 @@ class LiveBot:
         except Exception as exc:  # noqa: BLE001
             self._unhealthy_ticks = 0
             self._journal(oel.VENUE_GUARD, event="probe_failed", reason=str(exc)[:160])
+            self._classify_outage(public_ok=False)
+            return False
+        if self._classify_outage(public_ok=True) in HOLDS_FOR_RECONCILE:
+            # The venue answers and says it is not online: the breaker stays
+            # open, and the THEIRS hold waits for a reconcile that agrees.
+            self._unhealthy_ticks = 0
             return False
         if hasattr(self.adapter, "is_healthy"):
             setattr(self.adapter, "is_healthy", True)
@@ -1463,6 +1514,92 @@ class LiveBot:
         self._unhealthy_ticks = 0
         self._journal(oel.VENUE_GUARD, event="probe_ok")
         return True
+
+    def _classify_outage(self, *, public_ok: bool) -> str:
+        """F268 / CL-809 (d), CL-175: the caller `classify_outage` never had.
+        Reads the venue's status (when it answers) and the neutral probe (when
+        one is wired), journals the class when it changes, and after a THEIRS
+        outage holds the bot for a reconcile: the venue cancels every order when
+        its engine returns from downtime (Kraken SystemStatus, A), so our order
+        picture is stale until a reconcile agrees. Sends no order."""
+        status = None
+        status_of = getattr(self.adapter, "system_status", None)
+        if public_ok and status_of is not None:
+            try:
+                status = (status_of() or {}).get("status")
+            except Exception:  # noqa: BLE001 - an unread status is not "online"
+                status = None
+        neutral_ok = None
+        if not public_ok and self.neutral_probe is not None:
+            try:
+                neutral_ok = bool(self.neutral_probe())
+            except Exception:  # noqa: BLE001 - a probe that raised did not answer
+                neutral_ok = None
+        cls = classify_outage(public_ok=public_ok, private_ok=None,
+                              status=status, neutral_ok=neutral_ok)
+        if cls != self.last_outage_class:
+            self._journal(oel.VENUE_GUARD, event="outage", side=cls, mode=status,
+                          neutral_ok=neutral_ok, public_ok=public_ok)
+            self.last_outage_class = cls
+        if cls in HOLDS_FOR_RECONCILE:
+            self.outage_hold = (f"outage classified {cls} (venue mode {status!r}): "
+                                "the venue cancels orders when its engine returns, "
+                                "so the order picture waits for a reconcile that agrees")
+            self.reconciliation_required = True
+        return cls
+
+    @staticmethod
+    def _picture_only(report: dict) -> dict:
+        """The reconciler's report without its cash verdict: the picture the
+        gate reads (positions and orders), per `account_sync`'s docstring."""
+        return dict(report, verdicts=[v for v in report.get("verdicts") or []
+                                      if v.get("identity") != "cash"])
+
+    def _cash_sides(self) -> dict:
+        """F268 / CL-809 (b): the venue's cash in ONE quote currency and the
+        ledger's, as reconcile keywords; the reason when a side is unobserved."""
+        led = self.cash_ledger
+        fn = getattr(self.adapter, "get_cash", None)
+        venue_cash, currency, why = None, None, None
+        if not callable(fn):
+            why = "the adapter reads no cash"
+        else:
+            try:
+                cash = fn() or {}
+            except Exception as exc:  # noqa: BLE001 - an unread side is unobserved
+                cash, why = {}, f"cash read failed: {type(exc).__name__}: {exc}"[:200]
+            if why is None:
+                if len(cash) == 1:
+                    currency, venue_cash = next(iter(cash.items()))
+                    venue_cash = float(venue_cash)
+                else:
+                    why = (f"{len(cash)} quote currencies answered; the ledger "
+                           "tracks one")
+        ledger_cash = led.ledger_cash()
+        if ledger_cash is not None and currency is not None and led.currency != currency:
+            ledger_cash, why = None, f"ledger in {led.currency}, venue in {currency}"
+        return {"venue_cash": venue_cash, "currency": currency, "why": why,
+                "kw": {"venue_cash": venue_cash, "ledger_cash": ledger_cash,
+                       "cash_tolerance": led.tolerance()}}
+
+    def _settle_cash_ledger(self, cash_kw: dict, *, repaired, agrees: bool) -> dict:
+        """After the verdicts: a repair moved the picture without a priced
+        fill, so the ledger cannot follow it; at a quiet, agreed moment an
+        unseeded or unpriced ledger takes the venue's figure. Never over a
+        PRICED figure: a mismatch persists."""
+        led = self.cash_ledger
+        if repaired:
+            led.mark_unpriced("the picture was repaired toward the venue "
+                              f"({len(repaired)} repair(s)) without a priced fill")
+        seed = None
+        quiet = (agrees and not self.pending_unknown
+                 and not self.order_book.open_orders()
+                 and self.lifecycle.position.state not in ("ENTRY_SUBMITTED",
+                                                           "EXIT_SUBMITTED"))
+        if led.wants_seed and quiet and cash_kw["venue_cash"] is not None:
+            seed = led.seed(cash_kw["venue_cash"], currency=cash_kw["currency"])
+        return dict(led.summary(), venue_cash=cash_kw["venue_cash"],
+                    unobserved_why=cash_kw["why"], seed=seed)
 
     def _venue_mode_blocks(self, order_request: dict):
         """None when the venue's mode permits this order; else the reason.
@@ -1694,6 +1831,12 @@ class LiveBot:
                      # short of its request, and would fall to the refusal
                      or (requested_quantity > 0 and filled_quantity
                          < requested_quantity * (1 - _FILL_TOLERANCE)))):
+            if (str(order_id), "ENTRY") in self._fills_journaled:
+                # F268 / CL-809 (b): the quantity booked once has moved; the
+                # journal books a fill once, so the cash figure cannot follow.
+                self.cash_ledger.mark_unpriced(
+                    f"entry {order_id} re-read after its fill was booked "
+                    f"({filled_quantity}): the booked cash no longer matches it")
             reread = self.lifecycle.on_entry_reread(
                 order_id, filled_quantity, avg_fill_price)
             if requested_quantity > 0:

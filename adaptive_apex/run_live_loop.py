@@ -3,6 +3,7 @@ from __future__ import annotations
 import time
 
 from config.config_loader import load_config
+from adaptive_apex.runtime import venue_guard
 from adaptive_apex.execution.live_factory import build_live_adapter
 from adaptive_apex.runtime.live_bot import LiveBot
 from adaptive_apex.runtime.reconciler import (
@@ -112,6 +113,10 @@ def _run(cfg, mp):
         # still raises on `max_open_orders > 1`. This wires the capable
         # reconciler at the two entry points that actually run.
         reconciler=PerIdentityReconciler(),
+        # F268 / CL-809 (d), CL-175: the neutral endpoint the outage
+        # classifier needs, so an outage reads OURS or THEIRS, not
+        # UNDETERMINED. A TCP connect that sends nothing (`venue_guard`).
+        neutral_probe=venue_guard.tcp_neutral_probe(),
         quantity=cfg["live"]["quantity"],
         validate_only=True,  # hard safety
         # F23 (2026-10-07; CL-70, CL-67, CL-73). The order-event journal —

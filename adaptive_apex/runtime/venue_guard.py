@@ -132,3 +132,49 @@ def classify_outage(*, public_ok: bool, private_ok: Optional[bool],
     if neutral_ok is None:
         return UNDETERMINED
     return THEIRS if neutral_ok else OURS
+
+
+# ---- F268 / CL-809 (d), CL-175, 2026-12-04: the neutral probe ---------------
+#: Two anycast resolvers run by two different operators, outside both venues'
+#: domains: chosen a priori (addendum 452's two-endpoint probe, "remove the
+#: shared failure domain", B). ANY one answering is a working link: Kraken's API
+#: is fronted by Cloudflare, so Cloudflare's 1.1.1.1 alone would share a failure
+#: domain with the venue; Google's 8.8.8.8 does not.
+NEUTRAL_HOSTS = (("1.1.1.1", 443), ("8.8.8.8", 443))
+#: Chosen a priori: under the bot's 5 s poll, so one probe never costs a cycle.
+NEUTRAL_TIMEOUT_S = 3.0
+
+
+def tcp_neutral_probe(hosts=NEUTRAL_HOSTS, timeout_s: float = NEUTRAL_TIMEOUT_S,
+                      connect=None):
+    """A neutral endpoint probe for `classify_outage`: a callable returning True
+    when ANY host accepts a TCP connection, else False. It opens and closes a
+    connection and SENDS NOTHING. `connect` is injectable (tests never touch the
+    network); the default is `socket.create_connection`. The entry points that
+    run pass this to `LiveBot(neutral_probe=...)`; with none, the classifier
+    answers UNDETERMINED, as before."""
+    import socket
+    dial = connect or socket.create_connection
+
+    def probe() -> bool:
+        for host, port in hosts:
+            try:
+                conn = dial((host, port), timeout_s)
+            except OSError:
+                continue
+            try:
+                conn.close()
+            except Exception:  # noqa: BLE001 - closing is not the answer
+                pass
+            return True
+        return False
+
+    return probe
+
+
+#: The one class with an action of its own: the venue says "all orders will be
+#: cancelled when the trading engine comes back from downtime" (Kraken
+#: SystemStatus, A), so after THEIRS our order picture is stale until a
+#: reconcile agrees. OURS: the dead-man and the reconcile cadence already cover
+#: it; ORDERS and UNDETERMINED are recorded only.
+HOLDS_FOR_RECONCILE = frozenset({THEIRS})
