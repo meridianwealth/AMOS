@@ -209,3 +209,45 @@ finding holds at function level: no G1 path.
 pre-registers R-1's gate: a held-out read planted in a rule-choosing module must be FORBIDDEN, the same plant
 reading a development-side field must be silent (the twin), an undeclared reader planted elsewhere must be
 named, and the tree as it stands must read clean.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl1065_readback_census.py` exists)
+
+The gate is `scripts/mc_cl1065_readback_census.py`, committed alone after this section and not edited before
+its results. It carries the census mechanism itself (the terms, the scope, the declarations and `check`), so
+the build can move that mechanism into `adaptive_apex/research/readback_census.py` unchanged. Everything
+below is fixed now.
+
+### 4.1 The world
+
+The census reads SOURCES IN MEMORY: a mapping {path: text} of every file in the scope (section 3.1) at the
+gate's commit. Plants edit the mapping, never a file. Nothing is written.
+
+### 4.2 The arms
+
+- **HEAD:** the tree as committed. Required: no undeclared reader, no forbidden reader, no stale declaration.
+- **P-FORBID (red):** a new top-level function appended to one rule-choosing module (chosen by the seed among
+  `screen_core`, `shape_prior`, `parameter_plateau`, `pilot_test`), whose body reads `row.get("final_pass")`.
+  Required: FORBIDDEN, naming that module and function.
+- **T-TWIN (green, the same path):** the same function in the same module, reading `row.get("stage")`.
+  Required: silent (no undeclared, no forbidden).
+- **P-UNDECLARED (red):** the same function body reading `g1_state`, appended to one research module that
+  declares no reader today (chosen by the seed). Required: UNDECLARED, naming it.
+- **P-STALE (red):** one declared reader's held-out term removed from its definition (chosen by the seed).
+  Required: STALE, naming it.
+
+### 4.3 Seeds
+
+Fixed seeds 1065 and 20261204, and one fresh seed by `--seed`, refused (exit 2) if it equals a fixed seed or
+either earlier fresh seed of R-CL1065-1 (2026120414, 2026120416). Each seed draws the plant module, the
+plant's function name and the stale declaration.
+
+### 4.4 The decision rule (fixed now)
+
+**ADOPT R-1** if and only if, on every seed, all five arms read as required in 4.2. Any one arm reading
+otherwise on any seed is NOT ADOPTED, reported as found, and no second gate is tried in this note. R-2 is a
+record field and moves no figure; it is not gated here and is pinned by its own tests at the build.
+
+### 4.5 What is NOT claimed
+
+The gate proves the census sees what its terms name, in the scope it reads. It does not prove that no
+held-out answer reaches a rule chooser under another name or through a derived store (section 3.3's limit).
