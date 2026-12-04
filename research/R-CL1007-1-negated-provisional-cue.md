@@ -83,7 +83,7 @@ reader.
 1. **The cue.** `rulings._LEDGER_PROVISIONAL_CUE` is matched on the sentence with `(not|never|nor)
    [been|was|were] self-resolved|self-ruled` set aside first. A sentence whose only provisional cue is negated is
    OWED, as its words say. Nothing else in `ruling_sentence` moves.
-2. **The record.** A dated note under 1636 per restored raise the record shows answered, in the one form
+2. **The record.** ~~A dated note under 1636 per restored raise the record shows answered~~ *(struck 2026-12-04, A2: proposed, never written; D' was not built, section 6)* A dated note, to be written per restored raise the record shows answered, in the one form
    `_item_retired` already reads (*"a dated note that names ONE item ... followed on the same line by a
    disposition in capitals"*):
    - `ADD-766 RATIFIED`, citing 804's "accept";
