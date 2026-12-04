@@ -13,6 +13,14 @@ TWO MODES, chosen by the command's own argument and never by editing this file:
           beside a bare "yes" that follows two or more open asks. Each act is recorded the same way.
 An unknown mode reads as report: a typo can never start blocking.
 
+THE DEFERRED-ASK TRACKER (F149 / CL-616, R-CL616-7's fix, ledger 675ca109; PROVISIONAL on
+research/R-CL616-7-deferred-ask-tracker.md), block mode only: a blocked turn's later asks are appended to
+`data/governance/coordinator_deferred.jsonl` as keyed items (D1, D2, ...) and the block's reason names the key; at his
+next message ONE line names the oldest waiting item; each later reply clears what it asks or names, and a reminded
+item passed over once is recorded and not reminded again (`coordinator_checks.tracker_*`). The queue is read from the
+record, keyed by the role, so a clear loses nothing. Its own record, beside the one-question record, so that
+record's rows are unchanged.
+
 The asks come from adaptive_apex/governance/coordinator_checks.py. Silent for every other session and on
 every error: a hook that fails must never hold a turn. The clock is read once, in `main`.
 """
@@ -32,6 +40,7 @@ COORDINATOR = "amos-assistant"
 REPORT, BLOCK = "report", "block"
 MODES = (REPORT, BLOCK)
 RECORD_REL = os.path.join("data", "governance", "coordinator_checks.jsonl")
+DEFERRED_REL = os.path.join("data", "governance", "coordinator_deferred.jsonl")
 #: How much of a flagged reply's decision end a row keeps, so the week can be labelled from the record
 #: alone. The decision end is the coordinator's own words to Hussain, never a tool output.
 TAIL_CHARS = 1500
@@ -70,11 +79,39 @@ def _save(p: Path, state: dict) -> None:
     os.replace(tmp, p)
 
 
-def _append(live, row: dict) -> None:
+def _append(live, row: dict, rel: str = RECORD_REL) -> None:
     from adaptive_apex.governance import locked_append
-    p = record_path(live)
+    p = Path(live) / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     locked_append.append_line(p, json.dumps(row, sort_keys=True, ensure_ascii=False))
+
+
+def _deferred_rows(live) -> list:
+    """The tracker's record; absent or torn lines read as nothing (a hook that fails must never hold a turn)."""
+    out = []
+    try:
+        for line in (Path(live) / DEFERRED_REL).read_text(encoding="utf-8").splitlines():
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                continue
+    except OSError:
+        pass
+    return out
+
+
+def _tracker_stop(live, st: dict, msg: str, at: str) -> None:
+    """Rule 4 and 5 on one reply: clears and the pass-over, appended; the reminded item forgotten once settled."""
+    from adaptive_apex.governance import coordinator_checks as CC
+    rows = _deferred_rows(live)
+    rem = st.get("reminded")
+    new = CC.tracker_on_reply(rows, msg, reminded_key=rem, his_question=bool(st.get("his_q")),
+                              fresh=st.get("fresh") or [], at=at)
+    for r in new:
+        _append(live, dict(r, kind="coordinator_check", check="deferred_ask", session=COORDINATOR), DEFERRED_REL)
+    if rem and any(r["key"] == rem for r in new):
+        st["reminded"] = None
+    st["replied"] = True
 
 
 def handle(event: dict, *, session: str, mode: str = REPORT, live=None, at: str = "",
@@ -99,6 +136,18 @@ def handle(event: dict, *, session: str, mode: str = REPORT, live=None, at: str 
         st["stops"] = int(st.get("stops") or 0) + 1
         _save(p, st)
         reason = CC.stop_reason(msg, stop_hook_active=bool(event.get("stop_hook_active")))
+        if mode == BLOCK and live is not None:
+            _tracker_stop(live, st, msg, at)
+            if reason:
+                new, keys = CC.tracker_defer(_deferred_rows(live), found[1:], at=at, session_id=str(sid or ""))
+                for r in new:
+                    _append(live, dict(r, kind="coordinator_check", check="deferred_ask", session=COORDINATOR),
+                            DEFERRED_REL)
+                st["fresh"] = list(st.get("fresh") or []) + [r["key"] for r in new]
+                waits = ", ".join(dict.fromkeys(keys))
+                reason += (f" The other ask waits as {waits} (CL-616 queue) and comes back NEXT, after his answer, "
+                           "before any new ask of yours.")
+            _save(p, st)
         if not reason:
             return {}
         if live is not None:
@@ -115,7 +164,11 @@ def handle(event: dict, *, session: str, mode: str = REPORT, live=None, at: str 
         open_asks = st.get("asks") or []
         note = CC.prompt_note(prompt, open_asks, int(st.get("turns") or 0))
         figure, seen = _figure_lines(live, st.get("fc_seen"))
-        _save(p, {"asks": [], "turns": 0, "stops": int(st.get("stops") or 0), "fc_seen": seen})
+        reminder = _tracker_prompt(live, st, prompt, at, sid) if mode == BLOCK and live is not None else None
+        _save(p, {"asks": [], "turns": 0, "stops": int(st.get("stops") or 0), "fc_seen": seen,
+                  "reminded": st.get("reminded"), "his_q": st.get("his_q"), "fresh": [],
+                  "replied": st.get("replied", True)})
+        figure = list(figure) + ([reminder] if reminder else [])
         # R-CL989-1 repair (ii), RULED (addendum 1542 item 6): the figure check's WRONG and STALE lines reach
         # the coordinator's next turn in EITHER mode. The report mode governs the one-question experiment
         # (EX-COORD-STOP-REPORT) only, and its own note below is still never returned in report mode.
@@ -131,6 +184,24 @@ def handle(event: dict, *, session: str, mode: str = REPORT, live=None, at: str 
                            "replies_since_his_last": int(st.get("turns") or 0)})
         return _context(context)
     return {}
+
+
+def _tracker_prompt(live, st: dict, prompt: str, at: str, sid) -> Optional[str]:
+    """Rule 3: one line naming the oldest waiting item, at his message; not again for the same item when no reply
+    came between (two messages in a row). Updates `st` in place; returns the line or None."""
+    from adaptive_apex.governance import coordinator_checks as CC
+    waiting = CC.tracker_waiting(_deferred_rows(live))
+    st["his_q"] = "?" in (prompt or "")
+    if not waiting:
+        st["reminded"] = None
+        return None
+    head = waiting[0]
+    if st.get("reminded") == head["key"] and not st.get("replied", True):
+        return None
+    st["reminded"], st["replied"] = head["key"], False
+    _append(live, {"kind": "coordinator_check", "check": "deferred_ask", "act": CC.REMINDED, "key": head["key"],
+                   "at": at, "session_id": sid, "session": COORDINATOR, "his_question": st["his_q"]}, DEFERRED_REL)
+    return CC.tracker_reminder(head)
 
 
 def _figure_lines(live, seen):
