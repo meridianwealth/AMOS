@@ -119402,3 +119402,38 @@ LEFTOVERS: the deferred-ask tracker before R-CL616-7's switch — `CL-616`; R-CL
 *Dated note, 2026-12-04 (session amos-assistant) — CL-989 RULED by Hussain, "yes".* R-CL989-1's trial-2 window as item 9 above: 7 days, within the USD 3.22 already authorised. Written apart for the same reason: the RULINGS line read for this row gave CL-935's quote; nothing was written from it.
 
 *Dated note, 2026-12-04 (session amos-assistant) — CL-616 RULED by Hussain, "D with a fix so you can ask one at a time but the queue should update with the second one right after than jumping onto the third".* R-CL616-7 only, as item 7 above: D, after a deferred-ask tracker is built; R-CL616-4, R-CL616-5 and R-CL616-6 stay open. Written apart for the same reason: the RULINGS line read for this row gave "yes"; nothing was written from it.
+
+## Addendum 1610 — CL-1057 DONE as studied: no sub-day basket now, on Hussain's ruling of R-CL1057-1 (A), with its re-open conditions; and CL-1061 found on the way (session A3, worktree wt-A3, F176 / CL-1057; 2026-12-04)
+
+**What the row asked.** CL-1057 came through the door on Hussain's *"yes to both"* (addendum 1588, item 2). It asked for intraday baskets studied by the four steps, with costs measured first and one class and one session per basket. It is a research row, so nothing was owed to be built.
+
+**What was found** (`research/R-CL1057-intraday-baskets.md`; step 1 3f961b1e, step 2 b80e1c34, step 1 again eaff813d, step 3 1804df20, pre-registration 42e18657 amended 4dfb409e, gate alone 41fdf291, results 7c57157d, verify ab31d73c with 75 of 75 claims checked, ask_readiness READY):
+- **Costs first.** No 15m cell in any class has passed the cost door (0 of 279), and no sub-day cell is among the 57 passes.
+- **The cost door is wrong at sub-day bars.** It annualises volatility with sqrt(252) at every bar size, so sub-day cost is overstated by sqrt(BARS_PER_YEAR / 252), 2x to 12x. This was logged as **CL-1061** (F10-LOOP-COST-INPUT, owner A13; vault dfc91d76, door lines f928c5aa). Corrected, the sub-day passes on record go from 116 to 435 of 1,296.
+- **A basket does not change cost.** Read correctly, the door is cost per bar against a third of the gross mean per bar, and volatility cancels. A basket's ratio is its members' ratio of sums, which lies between their ratios.
+- **History and breadth are short.** Every sub-day series of the ruled members starts 2020-10-12, about 6.1 years against 35 daily. 3 US members are worth about 2 effective members and 2 fx about 2.2. A US 8h bar is one bar per session day, and the fx 4h members disagree on the clock (84% common stamps).
+- **Every basket is refused at KC** until a basket KC exists (c1703b0e).
+- **The gate (scripts/mc_cl1057_subday_basket_cost.py, deterministic): RED, kept.**
+  - H1 holds: on the real code path, a basket's ratio stays inside its members' range.
+  - H2 holds: the median basket ratio is US 15m 4.35, US 1h 2.85, fx 15m 18.0 and fx 1h +inf.
+  - The RED: PLANT_ZERO_COST did not fail at fx 1h, because no family has a positive gross mean there. So fx 1h fails for want of edge, not because of cost.
+  - US 4h's median of 0.91 is recorded, not judged.
+
+**What is ruled.** Ledger addendum 1609 (amos-assistant, b08508b1) records Hussain's *"recommendation taken"*: R-CL1057-1 (A).
+- **No sub-day basket is studied further or built now.**
+- **CL-1057 re-opens when** CL-1061 is fixed and a basket KC is ruled. Then (C′), a pre-registered US 4h basket measurement, is offered.
+- c4fe9d04 (no crypto or non-US basket) and R-CL401-1 (daily only, 1588) stand.
+
+**Folded.** The vault CL-1057 Status cell reads DONE with the re-open conditions. id_registry `CL_DISPOSITION` "1057" is FOLDED_DONE, and test_one_register's fold lists and ratchet are re-pinned. The row's needs_ruling is "no", so it has no ruling cell.
+
+**Proof.** No decision-path code moved, so no test ran. The gate run record is `research/cl1057/gate_run_subday_cost.json`; the measurements are `research/cl1057/measure_step1.py` and `research/cl1057/measure_step1b.py`, each with its output.
+
+**Learn (drill step 23).** The pre-registration needed an amendment before the gate existed: US members are priced per share, and `member_cost` with no share price reads UNPRICED. An API check of every input a gate prices belongs before the pre-registration is committed, not after it. The step skipped was step 10, "measure on our stores", applied to the gate's own inputs.
+
+LEFTOVERS: CL-1061, the sub-day cost door overstated 2x to 12x — `LIMIT — logged in F10, owner A13`
+
+LEFTOVERS: the re-open of CL-1057 when CL-1061 is fixed and a basket KC is ruled, then offer (C prime) — `LIMIT — amos-assistant, on those two events`
+
+RULINGS: R-CL1057-1 RULED by Hussain, *"recommendation taken"* (addendum 1609): option (A) with its re-open conditions. Nothing else is open.
+
+FILES. `research/R-CL1057-intraday-baskets.md`, `research/R-CL1057-intraday-baskets.verify.json`, `research/cl1057/measure_step1.py`, `research/cl1057/measure_step1b.py` (each with its `.out.json`), `research/cl1057/gate_run_subday_cost.json`, `scripts/mc_cl1057_subday_basket_cost.py`, `adaptive_apex/governance/id_registry.py` (CL_DISPOSITION), `tests/test_one_register.py` (the fold lists), `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (CL-1057 row).
