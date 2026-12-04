@@ -2580,7 +2580,7 @@ CLUSTERS = (
     Cluster(
         key="F257-CLOSE-QUEUE-BACKLOG",
         mechanism="the close queue's service rate (two slots, runs of hours) is below its arrival rate and nothing measures, bounds or reports the lag, so the backlog and each verdict's delay grow without limit",
-        rows=("946", "1081"),
+        rows=("946", "1081", "1087"),
         founded_on=("946",),
         files=("adaptive_apex/governance/close_queue.py", "tools/close_queue.py"),
         tier=1,

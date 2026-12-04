@@ -2923,6 +2923,9 @@ FAULT_CLASS: Dict[str, str] = {
     # (d)'s Z3 stopping interval uncalibrated on our skewed shortfalls
     # (R-F23-1 send-back)
     "CL-1086": "K00:measured",
+    # measured: the machine runs gates about 2x slower per unit of work than
+    # when their budgets were set, on unchanged code, and nothing watches it
+    "CL-1087": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
