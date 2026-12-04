@@ -1,0 +1,183 @@
+snapshots: 117
+per snapshot: commit, taken_on, reason, areas changed, which
+   4d8fd25975 2026-10-12 manual 10 alerts,compliance,forward,governance,health,loop_state,prospecting,runs,tester,trials
+   4b0b5af7b8 2026-10-12 addendum 685 2 loop_state,trials
+   47411f75b4 2026-10-12 addendum 687 3 governance,health,loop_state
+   9d0df0ba42 2026-10-12 addendum 690 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   d0d8bc90d1 2026-10-13 addendum 693 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   ce8317afba 2026-10-13 addendum 694 7 alerts,governance,health,loop_state,prospecting,tester,trials
+   21adcf014c 2026-10-13 addendum 695 6 governance,health,loop_state,prospecting,tester,trials
+   e6a7a39950 2026-10-13 addendum 698 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   a1a739f8c0 2026-10-13 addendum 699 5 governance,health,loop_state,prospecting,tester
+   497e58c175 2026-10-14 addendum 706 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   db78ddb575 2026-10-14 addendum 712 7 alerts,governance,health,loop_state,prospecting,tester,trials
+   a100b44e3f 2026-10-15 addendum 720 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   ce2c85bfe0 2026-10-15 addendum 726 7 alerts,governance,health,loop_state,prospecting,tester,trials
+   97fb86d574 2026-10-15 addendum 736 7 alerts,governance,health,loop_state,prospecting,tester,trials
+   a5629bf4dc 2026-10-16 addendum 751 9 alerts,compliance,forward,governance,health,loop_state,prospecting,tester,trials
+   3dec3c6517 2026-10-16 addendum 754 3 forward,health,loop_state
+   d41250b3db 2026-10-16 addendum 753 2 health,loop_state
+   35d6e6c5b4 2026-10-16 addendum 761 1 health
+   3fcd587a55 2026-10-16 addendum 771 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   713d9561e3 2026-10-16 addendum 772 4 alerts,governance,health,loop_state
+   2ab90cf576 2026-10-17 addendum 773 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   8a02460c69 2026-10-17 addendum 777 1 tester
+   c28c9f271f 2026-10-17 addendum 778 7 alerts,forward,governance,health,loop_state,prospecting,tester
+   7f6b45f398 2026-10-17 addendum 777 1 tester
+   85de6554dd 2026-10-17 addendum 784 7 alerts,forward,governance,health,loop_state,prospecting,tester
+   a64d6ac4ff 2026-10-17 addendum 786 7 alerts,forward,governance,health,loop_state,prospecting,tester
+   be3902c306 2026-10-17 addendum 789 7 alerts,forward,governance,health,loop_state,prospecting,tester
+   b9e4ab3a4d 2026-10-17 addendum 789 3 health,loop_state,tester
+   6d3c29eed8 2026-10-19 addendum 801 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   1e03c3f29a 2026-10-19 addendum 807 7 forward,governance,health,loop_state,prospecting,tester,trials
+   0183c5b605 2026-10-19 addendum 810 6 forward,governance,health,loop_state,prospecting,tester
+   3a999fae9c 2026-10-19 addendum 810 4 governance,health,loop_state,tester
+   3308f7f94b 2026-10-19 addendum 813 6 alerts,forward,governance,health,loop_state,prospecting
+   f275dad252 2026-10-19 addendum 817 6 forward,governance,health,loop_state,prospecting,tester
+   a0aa73c677 2026-10-20 addendum 831 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   66500c5fe3 2026-10-20 addendum 831 3 alerts,health,loop_state
+   646e527193 2026-10-20 addendum 834 6 forward,governance,health,loop_state,prospecting,tester
+   c5ff36d6d8 2026-10-20 addendum 835 3 governance,health,loop_state
+   e892609bf4 2026-10-22 addendum 848 9 alerts,compliance,forward,governance,health,loop_state,prospecting,tester,trials
+   11f66c7140 2026-10-26 addendum 887 9 alerts,compliance,forward,governance,health,loop_state,prospecting,tester,trials
+   e5c408ef80 2026-10-26 addendum 892 4 governance,health,loop_state,tester
+   6d08dc7175 2026-10-26 addendum 917 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   fca0980a5d 2026-10-27 addendum 924 9 alerts,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   4a9892de6f 2026-10-27 addendum 925 7 alerts,forward,governance,health,loop_state,prospecting,tester
+   0883d58a40 2026-10-28 addendum 971 9 alerts,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   efd8085b6b 2026-10-28 addendum 974 6 forward,governance,health,loop_state,prospecting,tester
+   be136b91bd 2026-10-29 addendum 1000 10 alerts,aux,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   8e19c10e18 2026-10-29 addendum 1002 6 forward,governance,health,loop_state,prospecting,trials
+   3ea0a51a08 2026-11-02 addendum 1017 10 alerts,aux,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   8d108afcc3 2026-11-02 addendum 1018 5 alerts,governance,health,loop_state,prospecting
+   fb1e86e89f 2026-11-02 addendum 1020 7 alerts,forward,governance,health,loop_state,prospecting,tester
+   b1157d19d6 2026-11-02 addendum 1025 7 alerts,forward,governance,health,loop_state,prospecting,tester
+   c87552318d 2026-11-02 addendum 1027 5 alerts,governance,health,loop_state,prospecting
+   c27e83443a 2026-11-03 addendum 1032 11 alerts,aux,compliance,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   10059231cd 2026-11-04 addendum 1062 2 loop_state,trials
+   d98ce5a7d2 2026-11-04 addendum 1062 2 loop_state,trials
+   b82935eec9 2026-11-04 addendum 1068 11 alerts,aux,compliance,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   63199e03e9 2026-11-04 addendum 1069 1 governance
+   eb62c28e6d 2026-11-04 addendum 1069 1 cache
+   0d0a640fe5 2026-11-04 addendum 1076 6 forward,governance,health,loop_state,prospecting,tester
+   ff8c16789e 2026-11-04 addendum 1077 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   2bc07a135e 2026-11-04 addendum 1079 1 governance
+   4c575d0d3d 2026-11-04 addendum 1081 9 alerts,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   68cfaca50f 2026-11-06 addendum 1069 10 alerts,aux,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   a26df89bf9 2026-11-06 addendum 1082 7 forward,governance,health,loop_state,prospecting,tester,trials
+   29e7583a50 2026-11-06 addendum 1084 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   d02ff83d6c 2026-11-11 addendum 1139 10 alerts,aux,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   0d604851ff 2026-11-11 addendum 1140 7 forward,governance,health,loop_state,prospecting,tester,trials
+   51254b3774 2026-11-11 addendum 1157 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   9b096e23f3 2026-11-12 addendum 1173 10 alerts,aux,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   87d33e7945 2026-11-12 addendum 1177 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   9f21e3971a 2026-11-13 addendum 1183 11 alerts,aux,compliance,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   c0acf1f2e1 2026-11-13 addendum 1191 8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   665340b25f 2026-11-13 addendum 1192 2 governance,health
+   1fd30fa3e4 2026-11-16 addendum 1222 1 governance
+   0b7e55636a 2026-11-16 manual 1 governance
+   3bf6c6c984 2026-11-16 addendum 1238 11 alerts,aux,compliance,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   23ff4e3527 2026-11-17 addendum 1274 1 governance
+   18d045ac70 2026-11-18 addendum 1304 1 loop_state
+   0ad8f00462 2026-11-18 manual 1 health
+   6fb4aa857c 2026-11-19 addendum 1327 1 health
+   e820f472c2 2026-11-19 manual 1 loop_state
+   19870c4792 2026-11-19 addendum 1353 12 alerts,aux,compliance,forward,gate,governance,health,loop_state,prospecting,receipts,tester,trials
+   9af5f5045c 2026-11-20 addendum 1380 2 gate,loop_state
+   6d39d018dd 2026-11-20 manual 1 governance
+   e9da3722df 2026-11-20 manual 1 governance
+   8d753b66c8 2026-11-24 manual 1 governance
+   631eb633c6 2026-11-29 manual 1 trials
+   6707512024 2026-11-29 manual 1 trials
+   df8b962c27 2026-11-30 addendum 1449 1 governance
+   8b512deeb7 2026-11-30 addendum 1452 1 tester
+   fa3c5282af 2026-11-30 addendum 1463 1 governance
+   0ad78d7747 2026-11-30 manual 1 health
+   eebb0aeb2a 2026-12-01 addendum 1466 1 health
+   ccca0b4782 2026-12-01 addendum 1470 1 governance
+   33ac76ccd2 2026-12-01 manual 1 governance
+   8fdb400118 2026-12-01 addendum 1475 2 loop_state,tester
+   9ec0be9d20 2026-12-01 addendum 1479 1 governance
+   4bbda0e245 2026-12-02 addendum 1493 1 tester
+   b9c960798f 2026-12-02 addendum 1503 1 health
+   398dd4e064 2026-12-02 manual 1 forward
+   5b861e584c 2026-12-02 addendum 1526 1 governance
+   32ef171d1d 2026-12-02 addendum 1529 2 loop_state,trials
+   2e173af50d 2026-12-02 addendum 1541 1 governance
+   f60c467686 2026-12-02 manual 1 tester
+   7d1ccb6259 2026-12-03 addendum 1559 1 loop_state
+   88ef054f3e 2026-12-03 addendum 1562 1 tester
+   2eac34d0d3 2026-12-03 addendum 1563 1 governance
+   ba426deb58 2026-12-03 addendum 1584 1 health
+   9d2266fe4b 2026-12-03 addendum 1599 1 governance
+   2596cb719d 2026-12-04 addendum 1603 1 trials
+   731e55f35a 2026-12-04 addendum 1605 1 health
+   3fa5e2fde7 2026-12-04 addendum 1606 1 governance
+   f8159e161c 2026-12-04 manual 1 tester
+   9c9404035f 2026-12-04 addendum 1615 1 loop_state
+   d901d6325c 2026-12-04 addendum 1623 1 governance
+   429fb57e35 2026-12-04 addendum 1624 1 trials
+per day: snapshots, distinct areas changed
+   2026-10-12   4  10 alerts,compliance,forward,governance,health,loop_state,prospecting,runs,tester,trials
+   2026-10-13   5   8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   2026-10-14   2   8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   2026-10-15   3   8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   2026-10-16   6   9 alerts,compliance,forward,governance,health,loop_state,prospecting,tester,trials
+   2026-10-17   8   8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   2026-10-19   6   8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   2026-10-20   4   8 alerts,forward,governance,health,loop_state,prospecting,tester,trials
+   2026-10-22   1   9 alerts,compliance,forward,governance,health,loop_state,prospecting,tester,trials
+   2026-10-26   3   9 alerts,compliance,forward,governance,health,loop_state,prospecting,tester,trials
+   2026-10-27   2   9 alerts,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   2026-10-28   2   9 alerts,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   2026-10-29   2  10 alerts,aux,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   2026-11-02   5  10 alerts,aux,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   2026-11-03   1  11 alerts,aux,compliance,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   2026-11-04   9  12 alerts,aux,cache,compliance,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   2026-11-06   3  10 alerts,aux,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   2026-11-11   3  10 alerts,aux,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   2026-11-12   2  10 alerts,aux,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   2026-11-13   3  11 alerts,aux,compliance,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   2026-11-16   3  11 alerts,aux,compliance,forward,governance,health,loop_state,prospecting,receipts,tester,trials
+   2026-11-17   1   1 governance
+   2026-11-18   2   2 health,loop_state
+   2026-11-19   3  12 alerts,aux,compliance,forward,gate,governance,health,loop_state,prospecting,receipts,tester,trials
+   2026-11-20   3   3 gate,governance,loop_state
+   2026-11-24   1   1 governance
+   2026-11-29   2   1 trials
+   2026-11-30   4   3 governance,health,tester
+   2026-12-01   5   4 governance,health,loop_state,tester
+   2026-12-02   7   6 forward,governance,health,loop_state,tester,trials
+   2026-12-03   5   4 governance,health,loop_state,tester
+   2026-12-04   7   5 governance,health,loop_state,tester,trials
+area: snapshots in which it changed
+   governance     82
+   loop_state     76
+   health         75
+   tester         64
+   prospecting    57
+   forward        51
+   trials         49
+   alerts         48
+   receipts       13
+   aux            10
+   compliance     9
+   gate           2
+   runs           1
+   cache          1
+tip 429fb57e355b (2026-12-04): area, stores, bytes
+   loop_state       15    709,593,707
+   health           36    238,092,318
+   trials            4    181,912,297
+   prospecting      82    114,816,063
+   governance       22     82,602,866
+   tester           16     81,158,905
+   forward           8      1,842,311
+   compliance        3        798,349
+   alerts            3        372,414
+   cache             2        110,504
+   receipts          1         86,771
+   aux               2         24,879
+   runs              1          2,951
+   gate              1            453
+   total 196 stores 1,411,414,788 bytes
