@@ -120530,3 +120530,48 @@ LEFTOVERS:
 - CL-1076 (the K1 band test needs a new pre-registration of its own, then a read on about 60 unseen ADMISSIBLE replays, about 10 days of the creation loop)
 - LIMIT — 25 of 243 windows do not reproduce (lead_lag and volume_spike rebuilds come back flat); the decomposition leaves them out and does not explain them
 - LIMIT — the replay ledger still records no gross, cost or drawdown per row; the measurement script works around it, and recording them would be a change to `pit_replay.record_replay`, not made here (research only)
+
+## Addendum 1636 — F35 / CL-1066, CL-945, CL-968, CL-971 and CL-876 BUILT, CL-999 folded as built (A9, 309bbb00, addendum 1448); CL-995 and CL-1007 routed and each asks a ruling (session A2, worktree wt-A2, 2026-12-04)
+
+Handed by amos-assistant on Hussain's word *"yes for f35 to A2"* (batch B-2026-12-04d), CL-1066 first. Four commits.
+
+**CL-1066 (bc581667, `research/R-CL1066-clause-quote-pairing.md`).** A many-row RULINGS line now pairs each row with the quote of ITS OWN ruled sentence (`ruling_record.row_clause`). It is refused, never guessed, when the sentence carries no quote or two of them. Segments with one quote read as before (CL-382).
+- On 1609 as it stood, **six** rows read a neighbour's quote, not the three the row names: CL-695, CL-1057, CL-616, CL-781, CL-989 and CL-1021.
+- R-CL22-1 (*"HELD ... NOT ruled"*) was read as ruled.
+- The writer would have closed CL-616 WHOLE from the one-row note under 1609 ("stay open" read nowhere).
+- Ledger-wide, 421 pairs: 26 readings change, every one a correction or a fail-closed refusal.
+- **No register cell was wrong.** Vault HEAD, read 2026-12-04: CL-695 and CL-989 carry their own quotes, and the rest were never written.
+
+**CL-945, CL-968, CL-971 and the writer's per-row quote (f6fbd2ca, `research/R-CL945-note-citation.md`, `research/R-CL971-by-reference.md`).**
+- `plan` carried one quote across its row loop, so `--rows A,B` wrote B's words into A's cell (reproduced). Each row now takes its own quote, date and source.
+- A ruling held in a dated note is cited `ledger addendum N, its note k of <date>`. The first form, "dated note k", split the cell at `rulings._DISPOSITION` and made a still-open cell read RULED. That was found and pinned.
+- `newest_part` takes a later part under one addendum (1422's CL-910) from his MARKED words only. `build_cell` appends it only under `adds_part`, so CL-638's frozen twin holds.
+- `reference_segments` reads "RULED/RATIFIED on the same words" (1095, 1116). It is kept apart from `ruled_segments`, whose CL-394 invariant went RED when the first build read it inside.
+
+**CL-876 (ba34170a, `research/R-CL876-no-row-ruling.md`).** A row logged `no` and ruled later keeps its lead and carries the RULED note citing N. The sitting reads NOT_OWED before and after. Dry run on the live record: 1609's CL-1057 and CL-1021 WILL WRITE with their own quotes. CL-748 and CL-781 refuse (two quotes in one sentence).
+
+**CL-995 and CL-1007 (1aea57af).** Research only: each red routed, each a contradiction between two owners (R4 (a)), each a check or a sitting change that is his.
+- `mc_cl132` reads RED on LS1:CL-76 alone. Since CL-788 the reader asks a misshaped row as a repair item. The live register has none.
+- `mc_cl242`'s lost items come from `_LEDGER_PROVISIONAL_CUE` matching "not self-resolved". A negation-aware cue adds ADD-664, ADD-766, ADD-945 and ADD-1515 to the live sitting (175 to 179). 945 (CL-416, ruled at 972) and 766 were answered, so the cue alone would re-ask them (R2).
+
+**Tests.** Focused set, the ruling readers' 47 test files plus the new ones:
+- before (890d20ab): 693 collected, 690 passed, 3 ENV fixture git errors;
+- after f6fbd2ca: 728 collected, 728 passed;
+- after ba34170a: 736 collected, 727 passed, 9 fixture git exit-128 errors under `-n 6`. `tests/test_cl999_history_walk.py` (9 of 9) and `tests/test_adopt_authority.py` (54 of 54) pass alone.
+
+Ruling gates: cl382, cl394, cl498_500 and cl703 GREEN; cl307, cl313, cl406, cl413 and cl132 RED, every exit code as at 890d20ab.
+
+RULINGS: none yet. Two raised for Hussain through amos-assistant, not self-resolved, each with its recommendation and break-test:
+- R-CL995-1 (option A: list a labelled row the shipped reader names misshaped as MISSHAPED-AT-PIN, never scored, plus a `misshape_everything` plant);
+- R-CL1007-1 (option A: the negation-aware cue together with retiring a raise whose question is ruled later).
+
+Each provisional build is owed under the standing rule and not yet done.
+
+FILES. `adaptive_apex/governance/ruling_record.py`, `tools/record_ruling.py`, `tests/test_cl1066_clause_quote_pairing.py`, `tests/test_cl945_note_citation_and_row_quotes.py`, `tests/test_cl968_later_part_under_one_addendum.py`, `tests/test_cl971_by_reference_ratification.py`, `tests/test_cl876_ruling_on_a_no_row.py`, `research/R-CL1066-clause-quote-pairing.md`, `research/R-CL945-note-citation.md`, `research/R-CL971-by-reference.md`, `research/R-CL876-no-row-ruling.md`, `research/R-CL995-cl132-gate-red.md`, `research/R-CL1007-negated-self-resolved.md`, `research/measure_cl1066_pairing.py`, `research/f35_runs/` (builds bc581667, f6fbd2ca, 1aea57af, ba34170a); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- R-CL995-1 and its provisional gate repair — `RULING CL-995`
+- R-CL1007-1 and its provisional sitting build — `RULING CL-1007`
+- adopt_authority.addendum_rulings still gives each id of a many-quote segment the segment's first quote, and reads no by-reference ratification — `LIMIT — adopt authority keeps the segment quote`
+- 1422's notes `CL-910 R-CL99-3 RULED` read as ruling CL-910 whole, so a run without --still-open would close it on one part — `LIMIT — a note naming a ruling id rules the row whole`
+- 1609's CL-748 and CL-781 need one-row notes before record_ruling can write them — `LIMIT — two quotes in one sentence refuse`
