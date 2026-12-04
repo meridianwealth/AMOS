@@ -2853,6 +2853,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1059": "K12",
     # G1 reads a wrapped gate-under-test as the test's own gate
     "CL-1060": "K05",
+    # sub-day cost SR annualised with sqrt(252) volatility against
+    # BARS_PER_YEAR cost
+    "CL-1061": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
