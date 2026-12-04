@@ -168,3 +168,70 @@ Lesmond et al. and Frazzini et al. are quoted only second-hand inside #1 and are
   1h, and much less at 4h and 8h. No source measures the bias of a basket that crosses sessions.
 - **Unsourced:** a cost-to-gross ratio for 15m-8h rules on 3 stocks or 2 FX pairs at our sizes. Our own section 1.2
   is the only measurement.
+
+**Four-step: step 1 again**
+
+## 3. Step 1 again — the refined options, broken on our records (2026-12-04)
+
+`research/cl1057/measure_step1b.py` reads the held caches for the ruled members, with output beside it. It is
+derived from data. The 4h and 8h series are cut from the 1h cache by `clock_bars.cut_for`, the path
+`market_data._clock_cut_hours` takes (CL-518).
+
+### 3.1 What the records add
+
+| Lane | Bar | Span held | Bars per session day (mode) | Common stamps | Mean pairwise rho | Effective members B/(1+(B-1)rho) |
+|---|---|---|---|---|---|---|
+| US (AMD, LIN, COST) | 15m | 2020-10-12 .. 2026-12-02 | 26 | 99.8% | 0.229 | 2.06 of 3 |
+| US | 1h | 2020-10-12 .. 2026-12-03 | 8 (7 on 348 days) | 99.7% | 0.235 | 2.04 |
+| US | 4h | same | **2** | 99.6% | 0.251 | 2.00 |
+| US | 8h | same | **1** | 99.5% | 0.278 | 1.93 |
+| US | 1d | from 1990 (LIN 1992) | 1 | 93.3% | 0.249 | 2.00 |
+| fx (EURUSD, CHFZAR) | 15m | 2020-10-11 .. 2026-12 | 96 | 97.0% | -0.090 | 2.20 of 2 |
+| fx | 1h | same | 23-25 | 92.7% | -0.090 | 2.20 |
+| fx | 4h | same | **6 or 7, by member** | **84.4%** | -0.092 | 2.20 |
+| fx | 8h | same | 3 | 96.8% | -0.087 | 2.19 |
+| fx | 1d | from 1990 (CHFZAR 2003) | 1 | 60.4% (vendor stamps; CL-962) | -0.004 | 2.01 |
+
+- **Every sub-day series starts on 2020-10-12**, about 6.1 years, against 35 years of daily bars for the same
+  members. The vendor's own intraday start explains it (`market_data._EODHD_INTRADAY_START`, *"2020-10-01"*). A
+  sub-day basket therefore has fewer years than a daily single cell. The lane's basis is that sufficiency comes
+  *"by years or by BREADTH"*, and the breadth on offer is about 2 effective members. Lo (#3) says the extra bars do
+  not make up the years.
+- **A US 8h bar is one bar per session day**: a daily bar under another name, on 6 years instead of 35. A US 4h bar
+  is two bars a day, the 6.5-hour session cut 4 + 2.5.
+- **The fx 4h clock differs by member**: EURUSD's mode is 6 bars a day, CHFZAR's 7, and only 84% of their stamps
+  coincide. That is the "one session per basket" risk the ruling names, measured. `basket_lane.align` would drop
+  16% of bars. A fix would need the own-candle calendar CL-962 built for daily FX.
+- **Correlation does not fall at short bars here.** US rho is 0.23 at 15m and 0.25 daily. The Epps depression (#5)
+  is not visible at 15m for these names. So breadth is about 2 effective members at every bar size.
+
+### 3.2 The options, refined and broken again
+
+- **(A) No sub-day basket now. Record why, and when to re-open.**
+  - Not broken on the records: cost fails at the median at 15m and 1h in every class, even corrected (1.2), and a
+    basket keeps that ratio. The sub-day span is 6 years with about 2 effective members, so the breadth bought is
+    smaller than the years lost. Every basket is refused at KC anyway (c1703b0e).
+  - Broken: it rests on cost readings CL-1061 shows are wrong. The corrected readings (1.2) carry the argument, so
+    it must not be re-stated on the recorded ones.
+- **(C′) A US 4h basket of the ruled 3, as a pre-registered measurement only**, once CL-1061 is fixed and a basket KC
+  exists.
+  - Not broken on cost: US 4h corrected median is 0.59.
+  - Broken on sufficiency: 6 years and about 2 effective members against a daily cell's holdout of about 9 years.
+    Whether a 4h rule gains sufficiency from 2 effective members over 6 years is untested, and nothing argues it
+    would.
+  - Broken on overlap with the daily lane: at 4h a US member has 2 bars a day, so the study is close to a daily
+    basket on a shorter span.
+- **(C) as first stated, fx 4h and 8h**: broken. Fx corrected cost medians are 1.66 and 1.35, and the 4h clocks
+  disagree by member.
+- **(B) 15m and 1h**: step 1's breaks stand, on cost.
+- **(E) crypto or non-US**: step 1's break stands. It re-opens c4fe9d04.
+
+**Where step 1 again leaves it.** On our records no sub-day basket clears all of cost, sufficiency and clock today:
+- 15m and 1h fail cost;
+- fx 4h fails cost and clock;
+- US 8h is a daily bar on 6 years;
+- US 4h clears cost, but buys about 2 effective members over 6 years.
+
+The honest answer is (A), with re-open conditions that name a measurement. The step 4 gate must test that the
+load-bearing claim of (A) holds on real rule runs, not only on the recorded door: no ruled-member sub-day basket
+clears the corrected cost door at 15m or 1h for the intraday families on record.
