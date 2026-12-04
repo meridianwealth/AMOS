@@ -53,8 +53,8 @@ labels, and C on a false verdict line.
 
 | Grade | Source | At which break, and what it says |
 |---|---|---|
-| A | Barr, Harman, McMinn, Shahbaz, Yoo, *The Oracle Problem in Software Testing: A Survey*, IEEE TSE 41(5), 2015, s5.3 (this gate's own basis for append-only label sets, CL-460) | **B's break.** A labelled oracle judges one input, and grows by adding labelled inputs, D(i+1) = D(i) + delta-D, never by editing old labels. So B cannot repair LS1, as measured. **A's break**: an oracle that defers to the system under test for which outputs to score is a "pseudo-oracle" in name only. Its verdicts are no longer independent of the system. |
-| A | Weyuker, *On Testing Non-Testable Programs*, The Computer Journal 25(4), 1982 | **A's break, the other way.** When an exact oracle is unavailable, partial oracles are legitimate if what they leave unscored is stated and bounded. Listing an excused row by name, with a reason, is such a statement. |
+| A | Barr, Harman, McMinn, Shahbaz, Yoo, *The Oracle Problem in Software Testing: A Survey*, IEEE TSE 41(5), 2015, s5.3 (this gate's own basis for append-only label sets, CL-460) | **B's break.** A labelled oracle judges one input, and grows by adding labelled inputs, D(i+1) = D(i) + delta-D, never by editing old labels. So B cannot repair LS1, as measured. ~~**A's break**: an oracle that defers to the system under test for which outputs to score is a "pseudo-oracle" in name only. Its verdicts are no longer independent of the system.~~ *(struck 2026-12-04, A2: not in the source; see the verbatim quotes below.)* |
+| A | Weyuker, *On Testing Non-Testable Programs*, The Computer Journal 25(4), 1982 | ~~**A's break, the other way.** When an exact oracle is unavailable, partial oracles are legitimate if what they leave unscored is stated and bounded. Listing an excused row by name, with a reason, is such a statement.~~ *(struck 2026-12-04, A2: only the abstract was readable; that claim about the body is unverified. Graded on venue only.)* |
 | A | Jia & Harman, *An Analysis and Survey of the Development of Mutation Testing*, IEEE TSE 37(5), 2011 | **The repair of A.** A change to a check is honest only if a mutant of the system that the change would excuse is still killed. Here that mutant is a reader that names a row misshaped and asks nothing about it. |
 | B | `adaptive_apex/governance/accepted_reds.py` (R-CL474, this estate; practitioner record, nothing sold) | **C's break.** An accepted red is matched on the gate's printed clause. That shaped the judgement that C is fragile on a one-row set, and decides nothing. |
 
@@ -62,6 +62,26 @@ labels, and C on a false verdict line.
 DISAGREE on whether a partial oracle is acceptable: Weyuker says yes, if it is stated, and Barr warns about
 dependence on the system under test. The refinement in step 3 takes both: the excusal is stated, and it is
 bound to an act of the reader that a mutant must reproduce.
+
+**Verbatim, read 2026-12-04** by a research leg from the full text where it could, with locations. Barr et al. and
+Jia & Harman are author preprints: their pages are the preprint's, 1 to 31. Weyuker was readable only as an
+abstract.
+
+- Barr et al. 2015, s5.1, p.13: *"A pseudo-oracle is an alternative version of the program produced
+  independently, e.g. by a different programming team or written in an entirely different programming
+  language."* This is the INDEPENDENCE that A's break rests on: the reader under test is not an independent
+  version.
+- Barr et al. 2015, s2.3, p.5: *"While test oracles cannot, in general, be both sound and complete, we can,
+  nevertheless, define and use partially correct test oracles."* That supports a stated partial oracle (A').
+- Barr et al. 2015, s5.3, p.15, **arguing the other way**: *"It rests on the implicit assumption that the previous
+  version can serve as an oracle for existing functionality."* Self-derived oracles are accepted practice, which
+  weakens A's break as a matter of principle. It does not weaken it as measured: the mutants in step 4 are the
+  test.
+- Weyuker 1982, abstract (the fetch tool returned it in fragments, so check before relying on it): *"A program is
+  non-testable if either an oracle does not exist"*.
+- Jia & Harman 2011, s II.B, p.4: *"If the result of running p′ is different from the result of running p for
+  any test case in T, then the mutant p′ is said to be 'killed', otherwise it is said to have 'survived'."*
+  M1 and M2 are such mutants of the reader.
 
 ## 4. Step 3 — refine, and the recommendation
 
