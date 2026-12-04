@@ -364,3 +364,82 @@ Anything else is RED, and the RED is kept in the results.
   2026-12-04 (`data/cache/<SYM>_US_daily.csv`), the price it would trade at. The cost at R-a's fixed USD 100
   (`RANK_SHARE_PRICE_USD`) is recorded beside it, not judged. FX members are unchanged.
 - **Unchanged:** the invariants, the bars, the plants and the materiality.
+
+## 6. Step 4 results (2026-12-04; these answer the pre-registration committed at 42e18657, amended at 4dfb409e, gate alone at 41fdf291)
+
+**Simulation leg:** scripts/mc_cl1057_subday_basket_cost.py. It was committed alone at 41fdf291 and has not changed
+since. It was run once, on the live tree's held caches and stores, and is deterministic, with no seed drawn. The
+run record is `research/cl1057/gate_run_subday_cost.json`, written by the gate and committed as it stood.
+
+**Verdict: RED.** The RED is one plant, and it is kept. H1 and H2 hold on the real run, and every member is priced.
+
+**Member costs at N/B** (amended pricing; R-a's USD 100 figure recorded beside it):
+- AMD 0.167% round trip (at USD 490.43; 0.172% at USD 100);
+- LIN 0.182% (USD 528.14; 0.187%);
+- COST 0.191% (USD 1,095.26; 0.197%);
+- EURUSD 0.204%;
+- CHFZAR 0.203%.
+
+| Lane, bar | Families | Median basket ratio R_B | Families clearing (R_B <= 1) | H2 (median > 1.0) |
+|---|---|---|---|---|
+| US 15m | 13 | **4.35** | 1 of 13 (log_corridor 0.38) | holds |
+| US 1h | 13 | **2.85** | 2 of 13 (ma_crossover 0.18, ma_cross 0.97) | holds |
+| fx 15m | 5 | **18.0** | 0 of 5 | holds |
+| fx 1h | 5 | **+inf**: no family has a positive gross mean | 0 of 5 | holds |
+| US 4h (recorded, not judged) | 10 | 0.91 | 6 of 10 | — |
+| fx 4h (recorded, not judged) | 13 | +inf (9 of 13 have no gross edge) | 0 of 13 | — |
+
+- **H1 holds.** In every lane, bar and family where every member's gross mean is positive, the basket's ratio lies
+  within its members' range. No break.
+- **H2 holds** at all four judged lane-and-bar pairs.
+
+| Plant | Fails as required | Figures |
+|---|---|---|
+| PLANT_DIVERSIFIED | **yes** | H1 breaks at us 15m ma_crossover, us 15m macd and fx 4h divergence: the "diversification divides cost" reading puts a basket below its cheapest member |
+| PLANT_ZERO_COST | **no, at fx 1h** | H2 goes RED at us 15m, us 1h and fx 15m, as required. At fx 1h it stays "holds": every family's basket has a non-positive gross mean, so even at zero cost its ratio is +inf |
+
+**What the RED means.** The pre-registration set no materiality for a plant that does not fail, so none is invented
+here. The plant shows what H2 at fx 1h actually measured: **fx 1h baskets fail for want of a gross edge, not
+because of cost.** At fx 1h, H2 cannot tell cost from no edge. Read honestly, that splits (A)'s reason 1 by lane:
+- **US 15m and 1h, and fx 15m:** the cost reason stands. Zero cost would clear them, the real cost does not, and
+  the medians are 2.85 to 18.0.
+- **fx 1h:** the reason is no gross edge in any of the 5 families. A basket would fail there at any cost. (A)'s
+  conclusion stands; its reason for fx 1h is replaced by this one.
+
+**What the run adds beyond the bars (recorded, not judged).**
+- **US 4h clears at the median (0.91, 6 of 10 families).** This is the measured basis for offering (C′) once a
+  basket KC exists and CL-1061 is fixed. It is a full-span gross reading, not a judgement, and it is not a reason
+  to build now.
+- **A few sub-day US families do clear** (log_corridor 15m 0.38, ma_crossover 1h 0.18). (A) does not say no sub-day
+  rule can pay its cost. It says a basket does not change whether it does: each of those clears in its members too
+  (log_corridor 0.24 to 0.53; ma_crossover 0.10 to 0.77). Those are single-cell findings for the creation loop,
+  not basket findings, and the loop already judges single cells at those bars.
+- **The basket keeps its members' cost-to-gross.** The PLANT_DIVERSIFIED breaks confirm that the arithmetic
+  that would have made a basket look cheaper is false on the real code path.
+
+**What this does not show.**
+1. **Full-span gross means are in-sample.** No family here is judged. A family clearing here has not passed
+   anything.
+2. **Each family ran at its default only.** Other grid points were not measured, so the distribution is across
+   families, not across candidates.
+3. **N is small:** 3 and 2 members, 6.1 years.
+4. **fx at 15m and 1h** had only 5 judged families each.
+
+**The recommendation, after the results: (A), unchanged in conclusion.**
+- No sub-day basket is studied further or built now.
+- For US 15m and 1h and fx 15m the reason is cost, which a basket does not change.
+- For fx 1h and fx 4h the reason is no gross edge.
+- US 8h is a daily bar on 6 years.
+- Every basket is refused at KC (c1703b0e).
+- **Re-open conditions:** CL-1061 fixed and a basket KC ruled. Then (C′), a pre-registered US 4h measurement, is
+  offered to Hussain. Its full-span median of 0.91 is the reason to offer it.
+
+**Agreement:**
+- Code, records and research agree that a basket does not change the cost door: the arithmetic (1.2), the real
+  code path (H1, and PLANT_DIVERSIFIED's breaks) and Novy-Marx & Velikov (#1, A) on high-turnover costs.
+- They agree that 15m and 1h fail cost on our members (H2; the corrected door, 1.2).
+- **They disagree in two places, and both are stated:**
+  - Baltussen et al. (#2, A) find a net-positive intraday edge in S&P 500 futures at one tick. Our members are
+    single stocks and FX crosses at 0.17-0.20% a round trip, not a future at a tick.
+  - At fx 1h, the gate's own plant shows the failure is no gross edge, not cost.
+- The re-open conditions are measurements, and the gap is Hussain's to rule.
