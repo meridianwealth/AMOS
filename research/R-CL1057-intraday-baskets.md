@@ -235,3 +235,51 @@ derived from data. The 4h and 8h series are cut from the 1h cache by `clock_bars
 The honest answer is (A), with re-open conditions that name a measurement. The step 4 gate must test that the
 load-bearing claim of (A) holds on real rule runs, not only on the recorded door: no ruled-member sub-day basket
 clears the corrected cost door at 15m or 1h for the intraday families on record.
+
+**Four-step: step 3 of 4**
+
+## 4. Step 3 — the recommendation, stated before any pre-registration (2026-12-04)
+
+**Recommendation: (A). No sub-day basket is studied further or built now.** The row closes as studied, with its
+reasons and its re-open conditions on record.
+
+1. **Why not 15m or 1h.** Cost decides it, and a basket does not change cost. Once the door is read honestly
+   (CL-1061 corrected), its ratio is cost per bar over a third of the gross mean per bar, so volatility, and with
+   it diversification, drops out. A basket's ratio is its members' ratio of sums, which lies between their ratios,
+   and is worse where a flat fee meets the smaller notional N/B. The corrected medians at 15m and 1h are 1.1 to 3.7
+   in every class (1.2). Novy-Marx & Velikov (#1, A) find the same shape in US equities at monthly turnover. The
+   counter-case (#2, A) is a cost-aware design in S&P 500 futures at one tick, which is not our instrument set.
+2. **Why not 4h or 8h.**
+   - US 8h is one bar per session day (3.1): a daily basket on 6 years instead of 35, which the daily lane already
+     covers better.
+   - Fx 4h and 8h fail cost (1.66, 1.35), and fx 4h's members disagree on the clock (84% common stamps).
+   - US 4h clears cost (0.59), but buys about 2 effective members over 6.1 years. The daily lane's premise, *"years
+     or BREADTH"*, is met worse by that than by the daily basket the lane already defines (Lo #3: the bars of one
+     span do not stand in for years).
+3. **Why not now, whatever the bar size.** Every basket, daily included, is refused at KC until a basket KC is
+   designed (c1703b0e). A studied sub-day basket could not be judged either.
+4. **The re-open conditions, each a measurement, never a date:**
+   - CL-1061 is fixed, so the cost door reads sub-day cells honestly;
+   - a basket KC is designed and ruled (c1703b0e's own route);
+   - at that point a US 4h basket of the ruled 3 may be pre-registered as a measurement. That is (C′), offered to
+     Hussain as the one sub-day study worth its cost, and not built here.
+   - Crypto and non-US baskets stay out, as ruled (c4fe9d04). This recommendation re-opens nothing.
+
+**What would make (A) wrong, and therefore what the gate must test.**
+- (A)'s load-bearing claim is that no sub-day basket of the ruled members clears the corrected cost door at 15m or
+  1h. The recorded door was wrong, so the gate cannot read it. It must recompute the ratio from real rule runs on
+  the ruled members, through `basket_lane.basket_returns`, at each member's own cost at N/B.
+- If the median basket clears at 15m or 1h for either lane, (A) is wrong and (B) becomes the study.
+
+**Break-test of the recommendation (the seven items):**
+- **Reused holdout:** none. The gate reads cost and gross on the members' full held sub-day span as a measurement.
+  It judges nothing and selects nothing.
+- **Hindsight labels:** none. No label is read.
+- **Small N per cell:** 3 US and 2 fx members, 6.1 years. That is stated; it is the reason (C′) is not built.
+- **Uncounted trials:** the gate runs every family and every grid candidate the record judged at sub-day, all of
+  them, and reports the distribution. Nothing is picked from it, and no candidate becomes a trial of a strategy.
+- **Cost differences:** the point of the row. Each member pays its own all-in cost at N/B (`member_cost`).
+- **A settled ruling it re-opens:** none. c4fe9d04 (no crypto or non-US basket) and c1703b0e (refused at KC) are
+  kept, and R-CL401-1 stays daily (1588).
+- **An existing module it duplicates:** none. The gate calls `basket_lane.basket_returns`, `member_cost` and
+  `run_specifications.single_returns`, and writes no new judge.
