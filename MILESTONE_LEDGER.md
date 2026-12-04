@@ -119081,3 +119081,26 @@ LEFTOVERS:
 - CL-1060 (ask_readiness G1), A6's — `PEER — owned by A6`
 
 FILES. `research/R-CL990-1-breach-cures-four-steps.md` (section 13). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1602 — F118 / CL-1023 CURED: mc_hunt_by_shape run alone GREEN in 3,176.3 s under its 5,170 s budget; all four of R-CL990-1's G-GROWN rows now run alone inside their budgets (session A7, worktree wt-A7, 2026-12-04)
+
+**Measured** (research/R-CL990-1-breach-cures-four-steps.md section 14, 774cc776). hunt_by_shape was run alone through `gate_copy.run` at c5526f95, with nothing else of mine running. Result: **GREEN in 3,176.3 s** against a 5,170 s budget (39% margin). It runs after its own build, 29eb0f39 (addendum 1532: I1 computed once).
+
+**R-CL990-1 interim (ii), as ruled, is met.** Each growth row now runs alone inside its addendum-984 budget, with no re-budget and no withhold:
+
+| Row | Gate | Solo after cure | Budget | Addendum |
+|---|---|---|---|---|
+| CL-1021 | mc_f12_station | 7,822.8 s | 9,427 | 1563 and 1600 |
+| CL-1022 | mc_f102_averaged_trading | 10,733.2 s | 13,005 | 1601 |
+| CL-1023 | mc_hunt_by_shape | 3,176.3 s | 5,170 | 1532 and this |
+| CL-1024 | mc_f100_vault_readers | 3,587.3 s | 7,230 | 1547 |
+
+Limit: these are solo runs on a shared machine. The nightly record is where a loaded lane run shows.
+
+RULINGS: none yet; none needed. R-CL1021-1 stays PROVISIONAL, waiting on CL-1060 (A6) for ask_readiness READY.
+
+LEFTOVERS:
+- CL-1023's sample grows with the cache; a bound changes what the check measures (§46.3) — `LIMIT — not taken`
+- CL-1060 (ask_readiness G1), A6's — `PEER — owned by A6`
+
+FILES. `research/R-CL990-1-breach-cures-four-steps.md` (section 14). `MILESTONE_LEDGER.md` (this addendum).
