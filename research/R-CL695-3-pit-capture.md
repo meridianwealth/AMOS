@@ -237,3 +237,63 @@ Step 2 added two options:
 - **O8d. REUSED HOLDOUT: this look is now taken.** The pooled p on these 115 rules has been read here, so a step 4 "scored run" on the same 115 is not a fresh test, whatever it pre-registers. It can only re-read this figure with more replicates. **Fix:** the 115 are frozen as the look already taken (ledger rows with replay_on up to 2026-12-04). The confirmatory test is the ADMISSIBLE replays the creation judge appends AFTER this note's pre-registration commit, and nobody can have seen those. The store grows by about 11 a day (244 rows in 17 days, 2026-11-18 to 2026-12-04; 130 of 244 ADMISSIBLE).
 - **O8e. Power is unknown.** A null at 115 rules is "not detected at power P" (2.3). Step 4 owes P at the observed effect (+0.0065 at exposure 0.28) and at multiples of it.
 - **O9. Power, per rule.** 0 of 115 survive BH, BY or Romano-Wolf on either seed. The smallest joint p is 0.002-0.003, which BH at m = 115 needs to be 0.05/115 = 0.00043 to pass. No rule's timing is distinguishable from an exposure cut. The finding is identical to O1's: the joint null changes the pooled answer, not the per-rule one.
+
+## 4. Step 3: the options refined, and the recommendation
+
+**Four-step: step 3 of 4**
+
+### 4.1 The options refined, each against its break
+
+| Option | Kept as | Why |
+|---|---|---|
+| O1 / O9 per rule, joint replicates, one-sided BH (BY and Romano-Wolf beside) | **the per-strategy answer** | Its break is power, measured: 0 of 115 under every control. That IS the answer per strategy, stated with its power (step 4). |
+| O2 pooled mean, independent rules | dropped | O8a measured that its null is too narrow (sd ratio 1.26-1.31). |
+| O3 Henriksson-Merton | dropped | Same information as S, no power gained (step 1: 9 vs 5 at abs t > 1.96). Kept only as a column in the record. |
+| O4 pi0 | reported, not decided on | Unstable at n 115 (0.80-1.10 across lambda and lag). Its consistency on our dependence is unshown (2.1). |
+| O5 development span, O7 contaminated windows | **the selection measure**, never the answer | Each reads about 2x the admissible window (+0.0132, +0.0132 against +0.0065). |
+| O6 the 14 paper strategies by name | **unanswerable on long history**, said so | They have no held-out history: they were chosen on all of it before CL-721's replays existed. |
+| O8 pooled mean S, joint calendar-time circular-shift null | **the pooled answer, in two parts** | Exploratory on the 115 whose look is taken (O8d). Confirmatory on the ADMISSIBLE replays appended after step 4's pre-registration commit, at a size step 4's power fixes, with 9,999 replicates and two seeds (O8b). |
+
+**Pooling fixed here, before any prediction** (the CL-922 lesson):
+
+- Equal weight per RULE, over ADMISSIBLE windows of rules that held at least one bar.
+- Lag 2 (the paper engine), the window only.
+- No averaging per instrument first. The joint null already carries the shared-instrument dependence, which is what averaging was standing in for.
+- One-sided (S > 0), at 0.05, cited not chosen: KC4's ruled level, which `pit_replay.PERMUTATION_LEVEL` carries.
+
+### 4.2 What goes to Hussain, as the answer to CL-695
+
+1. **Per strategy: no.** On held-out, uncontaminated windows (median 1,145 bars, about 4.5 years on daily bars), no single strategy's up-share can be told from its down-share once the 115 tests are corrected (0 of 115 under BH, BY or Romano-Wolf; the smallest p is 0.002). Even on long history, one strategy's timing cannot be separated from an exposure cut. This is R-F174-2's paper-record finding, at 20x the window.
+2. **Pooled, on the look already taken: on the line.** Across the 115, a selected rule catches 29.0% of the rises and takes 28.3% of the falls, at 27.9% time in market: S = +0.0065, up/down 1.023. Against the joint null, p = 0.049 / 0.059 on two seeds. That is exploratory: this note has looked at it.
+3. **Selection is the larger effect, and it is measured.** The same rules read +0.0132 on the development span they were chosen on (t 6.83), and +0.0132 on contaminated windows. Half of what the screen sees does not survive into a window it did not see. Development and window S correlate +0.24 on the admissible set, so the half that survives is not all luck.
+4. **The confirmation is pre-registered on replays nobody has seen.** The creation judge appends about 11 replays a day, about half of them ADMISSIBLE. Step 4 fixes the number to wait for, from the power the simulation measures, and the test is read once.
+5. **The 14 paper strategies cannot be answered by name on long history** (O6). Only their paper record exists for them, and it is too short (R-F174-2).
+6. **Size, for the decision R-CL695-1 already took.** If the pooled effect is real it is 0.65 points of share at 28% exposure. That does not change "do not adopt the overlay". Nothing here touches sizing, money or a venue.
+
+### 4.3 The reason, from steps 1 and 2
+
+- The held-out window is the test, and only where nothing about it fed selection: 2.4, 2.8, and our own O7 measurement (contaminated windows read 2x).
+- The pooled null must be joint in calendar time and keep autocorrelation: 2.2 and 2.6, and our own O8a measurement (the independent null is 1.26-1.31x too narrow).
+- A null result is "not detected at power P" (2.3), so P is owed.
+- The look on the 115 is spent (O8d, the reused-holdout break), so a confirmatory reading needs fresh windows, and the store supplies them at a known rate.
+
+### 4.4 What the mechanism does that the check does not require (R3)
+
+- CL-695's check asked whether the strategies catch more rises than falls. The mechanism answers it on every future ADMISSIBLE replay, not only on the 115.
+- It reads the selection effect (development and contaminated S) beside the answer every time, so a later "pooled S is positive" cannot hide the half that selection explains.
+- It says per strategy, with the power, why "no" is the answer rather than "not yet".
+- The one change it asks of the system is recorded as CL-1070, logged 2026-12-04 into F199: the replay ledger never writes the timing p its docstring promises. Fixed so the row carries the window's U, D, S and its shift p, the confirmation accrues without rebuilding positions. That fix is F199's (owner A1) and is not built here.
+
+### 4.5 Seven-item break of the recommendation (FIX_DRILL step 14)
+
+| Item | Reading |
+|---|---|
+| Reused holdout | The 115 are spent (O8d). Confirmation uses only replays appended after the step 4 pre-registration commit, by `replay_on` after that commit's date and look_number 1. |
+| Hindsight labels | ADMISSIBLE is `pit_replay.admissibility`'s label, written at replay time from the reservation and first-look records, not chosen here. |
+| Small N per cell | Per rule: the reason the per-rule answer is "no". Pooled: step 4 sets N from power. |
+| Uncounted trials | Counted, all of them: S at two lags, the development span, two null designs, four controls, the HM t and pi0, each on the record in sections 1 and 3. The confirmatory test is one, pre-registered. |
+| Cost differences | S is a share of gross bar returns and does not move with cost. Edge after cost is R-F174-2's statistic and is not re-asked. |
+| A settled ruling it re-opens | None. R-CL695-1's "dont adopt it" stands. This note answers its "that is clear yes" (the point-in-time question) and adopts nothing. |
+| An existing module it duplicates | `pit_replay.timing_skill` / `monte_carlo.signal_permutation` test realised return against iid-permuted positions. S's circular-shift null keeps autocorrelation, and the joint null keeps cross-rule dependence, which neither does. The measurement script uses `judged_positions` and the cache door rather than re-implementing either. |
+
+**Prediction, declared before step 4** (the confirmatory data does not exist yet): selection explains half of the development S, and the contaminated windows read 2x. I predict the confirmatory pooled S comes in below the exploratory +0.0065, and that at the N step 4 fixes it does NOT reject. Probability about 0.6 (chosen a priori from the shrinkage pattern; not a measured figure).
