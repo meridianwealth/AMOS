@@ -1,0 +1,178 @@
+{
+ "version": 1,
+ "note": "research/R-CL1076-swing-heldout-lessons.md",
+ "rows": [
+  {
+   "key": "07ccc3888e593a71",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v34y2021i6p2689-2727..html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote starts 'Moreover,'; matched via summary only",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "205b5bc5fc290e39",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:138:y:2020:i:1:p:95-117",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quotes matched; wording 'certainty equivalent returns and Sharpe ratios'",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "27b87c0fcbd413ef",
+   "url": "https://www.cxoadvisory.com/technical-trading/stop-losses-to-avoid-stock-momentum-crashes/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "gross-not-net and -49.8/-17.4 matched via summary",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "285bfeca3e163bbd",
+   "url": "https://econpapers.repec.org/RePEc:eee:finmar:v:18:y:2014:i:c:p:234-254",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote and longer-frequency condition matched via summary",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "2b7b2acacd232074",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v29y2016i1p104-147..html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "only the opening clause was returned, via summary",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "409700f9c356d669",
+   "url": "https://ideas.repec.org/a/eee/finlet/v32y2020ics1544612319308852.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote and 11 coins 2016-2018 matched via summary",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "550e87296bf6b293",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v33y2020i5p2134-2179..html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "3.8/3.4 and about 45% returned via summary",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "59393aa50616ceec",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v135y2020i3p774-794.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote matched via summary only",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "5ba94502ceab5508",
+   "url": "https://ideas.repec.org/a/pal/assmgt/v15y2014i4d10.1057_jam.2014.25.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote matched via summary only",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "65a596be497704d7",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v116y2015i1p111-120.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote matched via summary only",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "6b47301f218dccc5",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250",
+   "verdict": "SUMMARY-ONLY",
+   "why": "58 instruments quote matched via summary only",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "84bf4b91e7b9183f",
+   "url": "https://archive-ouverte.unige.ch/unige:79889",
+   "verdict": "SUMMARY-ONLY",
+   "why": "both quote clauses returned by extractor, matching row",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "a022580a1c5af989",
+   "url": "https://ideas.repec.org/a/eee/inecon/v102y2016icp188-208.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote matched via summary only",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "a3cb4247950248a6",
+   "url": "https://econpapers.repec.org/RePEc:nbr:nberwo:28432",
+   "verdict": "SUMMARY-ONLY",
+   "why": "three quoted phrases matched via summary; 13 themes confirmed",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "a7a1e0f30620f325",
+   "url": "https://www.man.com/maninstitute/the-impact-of-volatility-targeting",
+   "verdict": "SUMMARY-ONLY",
+   "why": "equities/credit, negligible, extreme-returns lines matched via summary",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "aa7bd21f74700ce5",
+   "url": "https://www.nber.org/papers/w22208",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote clause matched via summary only",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "bed2ad91c4a9a000",
+   "url": "https://ideas.repec.org/p/ehl/lserod/119144.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "extract matches quote and claim; no raw text seen",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "c2456e77c19acd3e",
+   "url": "https://ideas.repec.org/a/ids/ijcome/v3y2013i1-2p91-101.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote matched; refers to Faber efficiency conclusion, via summary",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "d82a46a1676cb8f8",
+   "url": "https://doi.org/10.1016/j.finmar.2017.02.003",
+   "verdict": "UNFETCHABLE",
+   "why": "DOI redirect page returned only 'Redirecting'; no abstract",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "e62e76fa23b2907b",
+   "url": "https://ideas.repec.org/a/spr/annopr/v297y2021i1d10.1007_s10479-019-03357-1.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote split in two fragments; ~15,000 rules, five coins",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "e925d06621f3ad9e",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v140y2021i3p744-767.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "all three quoted fragments matched via summary only",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "fc108f5d56665c13",
+   "url": "https://econpapers.repec.org/RePEc:inm:ormnsc:v:60:y:2014:i:7:p:1772-1791",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote matched via summary only",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  },
+  {
+   "key": "fca8c5526006cd91",
+   "url": "https://papers.ssrn.com/abstract=2460551",
+   "verdict": "UNFETCHABLE",
+   "why": "SSRN returned HTTP 403 Forbidden",
+   "run": "2bf3c323-48ae-4196-a4cc-90186949f7c2"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "2bf3c323-48ae-4196-a4cc-90186949f7c2",
+   "cost_usd": 0.2132837,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 23
+  }
+ ]
+}
