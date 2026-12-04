@@ -1,0 +1,290 @@
+{
+ "plant": "dup",
+ "prereg": "c1c81ef4",
+ "criteria": {
+  "K1": {
+   "episodes": [
+    {
+     "src": "Q042",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q043",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q044",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q045",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q046",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q047",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q048",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q049",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q050",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q051",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q052",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q053",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q054",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q055",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q056",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q057",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q058",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q059",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q060",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q061",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q062",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q063",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q064",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q065",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q066",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q067",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q068",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q069",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q070",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q071",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q072",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": false,
+     "reminded": true
+    },
+    {
+     "src": "Q073",
+     "first_prompt_new_session": "2026-11-18T14:02:35",
+     "own_item_waits": true,
+     "reminded": true
+    }
+   ],
+   "pass": false
+  },
+  "K2": {
+   "newer_named_first": 0,
+   "pass": true
+  },
+  "K3": {
+   "episodes": [
+    {
+     "src": "Q091",
+     "reply_at": "2026-11-19T13:03:13",
+     "false_clears": 0
+    },
+    {
+     "src": "Q100",
+     "reply_at": "2026-11-19T17:02:26",
+     "false_clears": 0
+    },
+    {
+     "src": "Q141",
+     "reply_at": "2026-12-02T18:55:27",
+     "false_clears": 0
+    }
+   ],
+   "pass": true
+  },
+  "K4": {
+   "reminded_after_pass": 0,
+   "read_jumped_passed": [],
+   "reminded_after_asked_over": 0,
+   "pass": false
+  },
+  "K5": {
+   "episodes": [
+    {
+     "src": "Q030",
+     "reply_at": "2026-11-17T13:25:14",
+     "cleared": true,
+     "how": "match",
+     "head_then": "D12",
+     "own_keys": [
+      "D12"
+     ]
+    },
+    {
+     "src": "Q088",
+     "reply_at": "2026-11-19T12:02:13",
+     "cleared": false,
+     "how": null,
+     "head_then": "D113",
+     "own_keys": [
+      "D112"
+     ]
+    },
+    {
+     "src": "Q173",
+     "reply_at": "2026-12-03T13:11:52",
+     "cleared": false,
+     "how": null,
+     "head_then": "D166",
+     "own_keys": [
+      "D167"
+     ]
+    }
+   ],
+   "pass": false
+  },
+  "K6": {
+   "passed_on_his_question": 0,
+   "pass": true
+  },
+  "K7": {
+   "deferred_while_matching_a_waiting_item": 10,
+   "pass": false
+  }
+ },
+ "totals": {
+  "deferred": 171,
+  "reminded": 54,
+  "cleared": {
+   "key": 0,
+   "state_id": 10,
+   "match": 146
+  },
+  "passed": 15,
+  "waiting_at_end": 0,
+  "his_messages": 694,
+  "already_waiting": 0
+ },
+ "verdict": "RED"
+}

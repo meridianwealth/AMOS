@@ -327,3 +327,36 @@ waiting at the end than section 6's 41; each plant RED on its named criterion.
 **Reading, registered:** as section 5's: all as predicted, the provisional build proceeds and its tests carry the
 same plants on the shipped code; the clean run RED, the recommendation is withdrawn again and the ask goes to
 amos-assistant as NOT BUILDABLE with both runs; a plant GREEN on its named criterion is reported, not repaired.
+
+## 10. Step 4 again: results (registered at c1c81ef4; gate 5bfffd59)
+
+Run 2026-12-04 at 5bfffd59, each run's JSON in `research/rcl616_7_tracker/gate_v2/`.
+
+| Run | Criteria failed | Verdict | Predicted |
+|---|---|---|---|
+| clean | K1, K4, K5 | RED, exit 1 | GREEN |
+| `--plant-session-state` | K1, K2, K4, K5 | RED | RED on K1 |
+| `--plant-lifo` | K1, K2, K4, K5 | RED | RED on K2 |
+| `--plant-loose-match` | K1, K4, K5 (**not K3**) | RED, GREEN on its named K3 | RED on K3 |
+| `--plant-no-pass` | K1, K4, K5 | RED | RED on K4 |
+| `--plant-head-only` | none | **GREEN, exit 0** | RED on K5 |
+| `--plant-dup` | K1, K4, K5, K7 | RED | RED on K7 |
+
+Clean totals: 161 deferred (10 already waiting), 54 reminders, 146 clears (136 `match`, 10 `state_id`), 15 passes,
+0 waiting at the end.
+
+**Against the registered reading: the clean run is RED, so the recommendation is withdrawn again, and the ask goes
+to amos-assistant as NOT BUILDABLE on this evidence, with both runs.** Two plants are GREEN on their named
+criteria (loose-match on K3, head-only on K5): reported, not repaired.
+
+**Why, measured** (`research/rcl616_7_tracker/measure_v2_resend_clears.py`, output `.out.txt`): **140 of the 146
+clears happen before any message from Hussain after the deferral.** The history's coordinator was never blocked,
+so it re-sent the pair, and section 8's all-items clear correctly read the re-sent deferred ask as asked. Under a
+real block that re-send cannot happen. So the episodes K1, K4 and K5 pin (the item waiting at a new session's
+first message, a jumped item passed, an asked item clearing at the asking reply) are resolved earlier by events
+the switch removes. **The replay of an unblocked history cannot test rules that run in a blocked world**; section
+6's RED had the same root (the backlog was re-sends too).
+
+**What a third pass would need, stated and not run (a new pre-registration, never a repair in place):** a
+BLOCKED replay, the history with every re-send of a deferred ask between its flag and his next message removed,
+as D would remove it; then K1 to K7 as registered. That is a third design trial, counted.
