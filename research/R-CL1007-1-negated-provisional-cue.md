@@ -3,7 +3,7 @@
 Session A2, worktree wt-A2, 2026-12-04. The route is `research/R-CL1007-negated-self-resolved.md`. This note runs
 the four steps for the ruling it asks.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -77,3 +77,37 @@ NegEx join and did not confirm the ConText one):
 **Agreement:** the abstracts and step 1 agree on two points. A narrow negation phrase is readable from the
 surface. Whether a question was answered is not. That favours D, whose retirement is a written act, over A's
 reader.
+
+## 4. Step 3 — refine, and the recommendation
+
+**D' (refined D), recommended.** Two acts, neither of them a reader inference:
+1. **The cue.** `rulings._LEDGER_PROVISIONAL_CUE` is matched on the sentence with `(not|never|nor)
+   [been|was|were] self-resolved|self-ruled` set aside first. A sentence whose only provisional cue is negated is
+   OWED, as its words say. Nothing else in `ruling_sentence` moves.
+2. **The record.** A dated note under 1636 per restored raise the record shows answered, in the one form
+   `_item_retired` already reads (*"a dated note that names ONE item ... followed on the same line by a
+   disposition in capitals"*):
+   - `ADD-766 RATIFIED`, citing 804's "accept";
+   - `ADD-945 RULED`, citing CL-416 at 972;
+   - `ADD-1515 RULED`, citing R-CL825-2 at 1540, "yes";
+   - and `ADD-664 CARRIED BY ADD-1562`, where 1562's re-raise of R-F57-1 is itself on the sitting, so the
+     question is asked once.
+
+   Each disposition is a session's reading of two records, written and dated. That is how `_item_retired`
+   says an item is retired: *"nothing is inferred"*.
+
+**What D' does that the gate does not require.** It writes WHY each restored item leaves the queue, so a reader
+of the sitting can follow it. The gate's L3 (a) asks only that no item be lost. D' does not make `mc_cl242`
+GREEN by itself: ADD-612's loss has another cause (not restored by the cue, step 1), and that stays named, not
+hidden.
+
+**Break-test, to pre-register:**
+- the six restored items each end queued or disposed by name, never silently dropped;
+- no item queued today leaves;
+- B (the cue alone) re-queues 766, 945 and 1515, which shows the R2 break D' closes;
+- a negated cue inside his QUOTED words is his, never the record's: the cue reads the record's own words, as
+  CL-313 rules.
+
+**Recommendation: D'.** A is not taken (step 1: 89 of 183 retired by co-occurrence). B breaks R2. C hides 664.
+The cue half is a reader change on his sitting, so it is built PROVISIONAL under the standing rule, with
+overturn = revert. The dispositions are records of rulings he already gave; none is a new ruling.
