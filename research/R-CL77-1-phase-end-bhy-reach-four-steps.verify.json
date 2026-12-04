@@ -1,0 +1,750 @@
+{
+ "version": 1,
+ "note": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+ "claims": [
+  {
+   "key": "0ae8cb0e3b408ee0",
+   "claim": "All three plants turned their own criterion RED (exit 1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Plant run outputs not stored; artifact only describes them",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "0d6d152d98965a7c",
+   "claim": "The exceedance count equals a straight 3,000-draw run (489 and 489).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "489 and 489, identical true",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "0d926d08a54a5919",
+   "claim": "The reason in one line: it is the only option that makes the ruled control able to discover anything at the sweep's real m (O1 needs 24 CPU-hours a day, O5 cuts coverage to 8%).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "24 CPU-hours and 8% figures only in note",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "0e5e71d2d83dff13",
+   "claim": "Otherwise the stream continues until the h-th exceedance at draw L, reporting h/L, or to the cap, reporting (g+1)/(cap+1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "only the research note says it",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "1109e29b5b591446",
+   "claim": "Compute at the real m stays the step 3 bound (about 52 CPU-hours a quarter, an upper bound from E1), not a gate figure.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "52 CPU-hours bound stated only in the note",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "11b9b8d2b46f63a7",
+   "claim": "O1 would cost 2,250 CPU-hours a quarter.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Arithmetic holds; 2,250 hours only in note",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26"
+  },
+  {
+   "key": "13d6426e7d32146e",
+   "claim": "Feasibility was read before scoring on every run: null_looks_I1 20,000 and edge_looks_I3 600, each at or above its floor of 1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_bhy_reach.json",
+   "why": "Feasibility 20000 and 600, minimum 1, read before scoring",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "1d55ad056256615a",
+   "claim": "Shape: breakout; looks: 252; mean draws: 40.6; unstopped at 20,000 (p below about 5e-4): 0",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "252, 40.6, 0 match",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "1ed3cdb091df6da7",
+   "claim": "BHY's bar sits below 1e-6, far inside that range.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "note's table gives bar 3.17e-7",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "21eb67eabe0b24c9",
+   "claim": "Check: uncounted trials; Reading: none added. The continuation and the top-up are the same look under the same trial id. A failed top-up still counts in m.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "only the research note says it",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "2538a1a87ef87098",
+   "claim": "Shape: oscillator_extreme; looks: 180; mean draws: 293.6; unstopped at 20,000 (p below about 5e-4): 1",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "180, 293.6, 1 match",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "2a3d9a8c4f14192d",
+   "claim": "m = 100, not the sweep's 15,448.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "m=100 in artifact; 15,448 sweep figure only in note",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "37ee7d948267ec04",
+   "claim": "O2b, a phase-end top-up that re-reads the cache. This breaks on the vendor. adaptive_apex/series/fingerprint.py records it, measured 2026-10-16: \"40 of 74 .US pairs fetched on two days differ on their shared history, 22 by a back-adjustment",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/series/fingerprint.py",
+   "why": "Quoted 40 of 74 sentence present, dated 2026-10-16",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26"
+  },
+  {
+   "key": "3a89be17f49dc01d",
+   "claim": "The core refused 170 more looks (persistence, or no sample on a side), and each is counted, never given a p.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "170 refused confirmed; reasons unchecked",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26"
+  },
+  {
+   "key": "3b0797152556d039",
+   "claim": "Gate scripts/mc_cl77_bhy_reach.py at 11353cf7, committed alone after both pre-registration commits and not edited since.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Commit ordering unreadable without git; only note names it",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "404cef4d54c2b358",
+   "claim": "Shape: all; looks: 1,390; mean draws: 700.0 (median 21); unstopped at 20,000 (p below about 5e-4): 32 (2.3%)",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "1390, 700.0, median 21, 32, 2.3% match",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "42936dcde5103618",
+   "claim": "C3 held.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_bhy_reach.json",
+   "why": "C3 holds, FDR in band, power equals oracle",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "4db816c726fe42fb",
+   "claim": "2.3% of 15,448 is about 17 MB a quarter.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "about 355 looks x 48 KB is 17 MB; only note records it",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "535f693ca89f40a5",
+   "claim": "Check: small N per cell; Reading: the BHY p rests on h = 10 exceedances or the full cap. Its relative error at stopping is about 1/√10. Near the bar a look runs to the cap, where the estimator is Phipson & Smyth's exact one.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "only the research note says it",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "589a353b6319601b",
+   "claim": "Whether the sweep's own dev-fit selection raises the 2.3% (E1 understates it, so the cost bound is a floor).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Open question in note; no primary source settles it",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "59d738e9c2e61381",
+   "claim": "Run: fresh 20261205; C1 share p ≤ 0.01 / ≤ 0.001 (99% upper band 0.01185 / 0.0016): 0.00975 / 0.00085; C2 mismatches: 0 of 6,000; C3 FDR O2c (oracle), half-width: 0.0111 (0.0111), 0.0146; C3 power O2c / oracle, McNemar: 0.488 / 0.488, disco",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Fresh-seed results not stored in any artifact",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "5ee2e14971366af8",
+   "claim": "The first candidate understates the sweep's dev-fitted selection, so 2.3% is a floor on the share of real looks heading for a small p, not a ceiling.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Interpretive claim only in research note",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26"
+  },
+  {
+   "key": "63baa29ce8bf8f39",
+   "claim": "Shape: trend; looks: 186; mean draws: 1,214.6; unstopped at 20,000 (p below about 5e-4): 7",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "186, 1214.6, 7 match",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "69aab9cdedcd5343",
+   "claim": "Broken on validity: a look whose first 999 draws already hold h = 10 exceedances keeps its fixed p, which is valid (Phipson & Smyth).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "only the research note says it",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "727b6459f522728e",
+   "claim": "Run: fixed 20261204; C1 share p ≤ 0.01 / ≤ 0.001 (99% upper band 0.01185 / 0.0016): 0.0091 / 0.0006; C2 mismatches: 0 of 6,000; C3 FDR O2c (oracle), half-width: 0.0052 (0.0052), 0.0093; C3 power O2c / oracle, McNemar: 0.470 / 0.470, discord",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_bhy_reach.json",
+   "why": "All fixed-seed figures match the record exactly",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "7899876f8bd0cc54",
+   "claim": "One more break comes from step 1's own M3: started from draw 1, the sequential p moved the per-look 5% verdict on 3 to 4 looks in 300.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step1-measure.json",
+   "why": "M3 agree 297 and 296 of 300",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "78f7d0e84e3ce679",
+   "claim": "The no-continue plant shows the defect this note exists to cure, at the gate's own scale: stopping at 999 draws discovers nothing (power 0.000 against 0.470), the addendum 627 reading reproduced.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "0.470 verified; 0.000 plant power unstored",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "79e898874cba347e",
+   "claim": "Shape: ma_cross; looks: 240; mean draws: 43.3; unstopped at 20,000 (p below about 5e-4): 0",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "240, 43.3, 0 match",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7a5ccf0f4e354be0",
+   "claim": "For any t below h/999 (about 0.01), the event {p ≤ t} is \"fewer than h exceedances in the first ⌈h/t⌉−1 draws\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "arithmetic sound but only the research note records it",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "7e2a14640e36fe80",
+   "claim": "The data are the same 60 judged daily cells' real closes and every sweep family whose shape has a declared statistic.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "60 cells confirmed; family selection unchecked",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26"
+  },
+  {
+   "key": "7f7acd413a852163",
+   "claim": "O2a, Besag & Clifford from draw 1, cap at the forecast m. This breaks on the held thing: it replaces the 999-draw p that the sweep's 5% verdict reads (M3, 3 to 4 flips in 300).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Flips confirmed; replacement claim only in note",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26"
+  },
+  {
+   "key": "8626dce23b631ef8",
+   "claim": "Its fold half, R-CL22-1, is HELD by Hussain until its leak check runs (addendum 1609).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1609 item 11 holds R-CL22-1 pending check",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26"
+  },
+  {
+   "key": "8d0356baac3a4926",
+   "claim": "The worlds are synthetic (Student-t, AR(1) 0.05, block null).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "World description only in note; script not checked",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "8e41af432b227468",
+   "claim": "Shape: calendar; looks: 120; mean draws: 754.2; unstopped at 20,000 (p below about 5e-4): 3",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "120, 754.2, 3 match",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "9a2419fb8116a241",
+   "claim": "Recommendation stands: O2c, to be built PROVISIONAL. The build is tested for identity against this gate's o2c_live and top_up on shared seeds, as the pre-registration requires.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Recommendation exists only in note, no ruling found",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "9a5d9125e923739e",
+   "claim": "Continue the same seeded stream sequentially (Besag & Clifford, h = 10) for the phase-end p only.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:604fe51d",
+   "why": "commit says same stream continued sequentially, h=10, phase-end p",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "9b7cb62a3623c58a",
+   "claim": "Each look ran Besag & Clifford with h = 10 to a diagnostic cap of 20,000 draws:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "h and cap confirmed; first-candidate positions unchecked",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26"
+  },
+  {
+   "key": "9bfdcecd64cc47d6",
+   "claim": "It costs at most about 34 minutes a day, and it moves nothing that is ruled or held.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "34 minutes a day only in note; 52 hours over 92 days fits",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "9cfd75c1b5e125a5",
+   "claim": "Shape: stretch; looks: 412; mean draws: 1,415.3; unstopped at 20,000 (p below about 5e-4): 21",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "412, 1415.3, 21 match",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "9db26555e828405a",
+   "claim": "Broken on cost: each look costs 999 draws as today, plus a continuation only where the first 999 draws held fewer than 10 exceedances.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "only the research note says it",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "a4c0df1c4147d8ec",
+   "claim": "Cost, as an upper bound. Count every unstopped look as running to the projected quarter's full cap, 3,158,338 draws at 166 µs, about 525 s.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step1-measure.json",
+   "why": "3,158,338 draws times about 166 µs is about 525 s",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "aa9cd9e66d3a8cb8",
+   "claim": "Against the prediction. Every prediction held:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Aggregate; plant parts unsourced outside note",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "aca23d78f46aa80f",
+   "claim": "Recommend O2c. Keep the 999-draw calibrated p and its 5% verdict exactly as built.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:604fe51d",
+   "why": "commit recommends O2c with the 999-draw 5% verdict untouched",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "ace08695646d20d5",
+   "claim": "C1 held.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_bhy_reach.json",
+   "why": "C1 holds true, shares within 99% bands",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "b1f6f53bff2fc4d2",
+   "claim": "E1 (derived from data: research/measure_cl77_edge_side.py, record research/R-CL77-1-step3-measure.json).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "Script and record both exist",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b2419b6edbff433e",
+   "claim": "That verdict is the CL-22/76 screen built at 7b1b7ae4.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1597 builds CL-22/76 screen at 7b1b7ae4",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26"
+  },
+  {
+   "key": "b4bbb2665a4c89c5",
+   "claim": "It does not measure BHY's power at the real m, which falls with m: the bar is 3.2e-7 there against 9.6e-5 here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Bar figures stated only in the note",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "b80648bafe36d3ed",
+   "claim": "Check: a settled ruling it re-opens; Reading: none. It keeps CL-77 (a)'s full coverage, the per-look calibrated p and BHY at phase end. CL-76's 5% verdict is untouched, and R-CL22-1 stays held. h = 10 has a cited basis (Sandve et al.: \"sugg",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Sandve quote is at line 162 of the note only",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "b8f35441bdd6e0de",
+   "claim": "Feed BHY the continued p, with a failed top-up counted at its capped p.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "capped-p treatment of failed top-up only in note",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "b9d499e0a5ea49d5",
+   "claim": "O2c, the recommendation, set out below. The 999 draws are kept exactly as they run today, the same seeded stream is continued sequentially for the phase-end p only, the frame is snapshotted for any look that continues, the look is capped at",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:604fe51d",
+   "why": "commit message states the O2c recommendation as described",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "bcffce6cecfe3c4d",
+   "claim": "Broken on storage: the snapshot is the dev frame's returns and positions as float arrays, taken only for looks that continue past 999.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "commit confirms snapshot; storage detail only in note",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "bd055c65b6a63f71",
+   "claim": "Check: reused holdout; Reading: none. The continuation reads the same DevFrame, which dev_frame builds from dev rows only. CL-1065's held-out wear is untouched: no look reads a held-out bar.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "only the research note says it",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "bd6681d450a5def2",
+   "claim": "A refinement that moves the sweep's 5% verdict would move a held thing, so it is out.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Reasoning stated only in research note",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26"
+  },
+  {
+   "key": "c14513c1ec609b50",
+   "claim": "That gives 2.3% × 15,448 ≈ 355 looks × 525 s ≈ 52 CPU-hours a quarter, about 34 minutes a day.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Arithmetic holds; 355 and 52 hours only in note",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26"
+  },
+  {
+   "key": "c9e22865f0a9aefd",
+   "claim": "That is BHY's own price, ruled, and not O2c's.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Interpretive statement only in the note",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "cbc3ad04233dead8",
+   "claim": "Step 1 left O2 standing with two named breaks: the edge-side cost was unmeasured, and the cap was fixed before m was known.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Break wording only in research note; JSON shows cap basis",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26"
+  },
+  {
+   "key": "cdd3b4e30b610724",
+   "claim": "At full scale it also moved 7 discovery sets, which the original C4 would have seen here but did not see in the 4-world smoke run that prompted the amendment.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Plant result and smoke-run history only in note",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "d041a5bd4b34958b",
+   "claim": "Run: --plant-from-draw-1; C1 share p ≤ 0.01 / ≤ 0.001 (99% upper band 0.01185 / 0.0016): 0.0091 / 0.0006; C2 mismatches: 5,995 of 6,000; C3 FDR O2c (oracle), half-width: as fixed; C3 power O2c / oracle, McNemar: as fixed; C4 mismatched p / ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Plant run results not stored in artifacts",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "db4ebcf0626973f7",
+   "claim": "At about 3,000 bars that is about 48 KB each.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "3000 bars x 2 float arrays is 48 KB; only note records it",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "e3a6a49dd5a895b5",
+   "claim": "The restated plant was caught by the amended C4 at 82 mismatched p.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Restated plant result not stored in artifacts",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "e6007fffedc6eb2e",
+   "claim": "A stream resumed on restated bytes is a different test, not a continuation.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "principle stated only in research note",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "e6e75a6e8bd5157c",
+   "claim": "E2, a resumed stream equals an uninterrupted one. Save a numpy generator's bit_generator.state (175 bytes of JSON) at draw 1,000 and resume it to 3,000.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "State 175 bytes; resumed 1000+2000",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "e7c30fb4f2dfd544",
+   "claim": "Run: --plant-no-continue; C1 share p ≤ 0.01 / ≤ 0.001 (99% upper band 0.01185 / 0.0016): 0.0091 / 0.00105; C2 mismatches: 0; C3 FDR O2c (oracle), half-width: 0.0 (0.0052); C3 power O2c / oracle, McNemar: 0.000 / 0.470, discordant 0-282, p 2",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Plant run results not stored in artifacts",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "ed1483caabc87661",
+   "claim": "Valid inputs under arbitrary dependence keep BY Theorem 1.3's level.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "literature claim not checked against source",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "edc4b398bc976604",
+   "claim": "Verdict: GREEN on both seeds.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Artifact shows fixed-seed GREEN only; fresh seed not stored",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "efbacc7c5809c259",
+   "claim": "The upper bound is the E1 figure above, about 52 CPU-hours a quarter.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:604fe51d",
+   "why": "commit states upper bound about 52 CPU-hours a quarter",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "eff0661d5e0c09e2",
+   "claim": "C4 held at 0 mismatched p.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_bhy_reach.json",
+   "why": "C4 mismatched_p 0, holds true",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "eff33c731bb98f21",
+   "claim": "Record of the fixed seed: artifacts/mc_cl77_bhy_reach.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_bhy_reach.json",
+   "why": "Record exists with seed 20261204",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "f03ec281e2006fcb",
+   "claim": "C2 held by construction: the first 999 draws equal the shipped screen_core.calibrated_p on all 6,000 looks per seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_bhy_reach.json",
+   "why": "C2 0 mismatches of 6000 looks, holds",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "f19aa596f1f7c3dc",
+   "claim": "Broken on the cap: the cap is draws_needed(m̂), where m̂ is the larger of the last complete phase's m and the current phase's pro-rata m, times 1.5.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "commit says capped at forecast m; formula only in note",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "f283864ae5487042",
+   "claim": "Run: --plant-restated; C1 share p ≤ 0.01 / ≤ 0.001 (99% upper band 0.01185 / 0.0016): 0.0091 / 0.0006; C2 mismatches: 0; C3 FDR O2c (oracle), half-width: as fixed; C3 power O2c / oracle, McNemar: as fixed; C4 mismatched p / looks (capped lo",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "Plant run results not stored in artifacts",
+   "run": "471a5f06-8f6c-402c-bbf4-bff5e58717d0"
+  },
+  {
+   "key": "f491ddd47059df35",
+   "claim": "The first 999 draws, their stream and their (b+1)/(999+1) p are untouched, so the CL-22/76 screen and the held R-CL22-1 read what they read today, bit for bit.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:fd1e66d8",
+   "why": "gate C4 shows 0 mismatched p against the straight O2c p",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "f592a8196d3b057b",
+   "claim": "Broken on the 5% verdict: it cannot move.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "only the research note says it",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  },
+  {
+   "key": "f8304d70063f0b25",
+   "claim": "Reading, not decided here: stretch at 21 of 412 below about 5e-4 is roughly a hundred times the null rate.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL77-1-step3-measure.json",
+   "why": "21/412 about 5% versus 5e-4 is about 100x",
+   "run": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "fbdca0601c15290c",
+   "claim": "The 1.5 is chosen a priori: Q3 to Q4 grew 1.77× on the pro-rata projection, so 1.5 on the larger of the two already covers Q4.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "why": "1.77x growth figure only in research note",
+   "run": "471c80b8-2553-4b8b-8004-70392bbe1c6b"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "83af1382-1aca-4728-b91e-d0e330ca2d33",
+   "cost_usd": 0.326785,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "9efb9c17-1fd0-4d86-b934-ba1b293e37ad",
+   "cost_usd": 0.33157159999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "bc7bf356-8517-4574-92bd-f85dcccbabc3",
+   "cost_usd": 0.2821197,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "db2d8c8c-292d-4027-bd50-461cb8cbbe26",
+   "cost_usd": 0.3211938,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "471c80b8-2553-4b8b-8004-70392bbe1c6b",
+   "cost_usd": 0.23754140000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "471a5f06-8f6c-402c-bbf4-bff5e58717d0",
+   "cost_usd": 0.26057340000000007,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  }
+ ]
+}
