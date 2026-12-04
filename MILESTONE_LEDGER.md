@@ -119561,10 +119561,12 @@ RULINGS: none yet; none needed. CL-956 is eng with no ruling flag, and no figure
 
 LEFTOVERS:
 - a gate whose refusal message is built at run time (a variable or %-formatting) is not recognised and stays RED, the fail-closed direction — `LIMIT — recorded, not built`
-- red_routing.kind_of still reads every exit-2 REFUSED line as REFUSED for ownership; it changes no verdict — `PEER — F74 / CL-958's reading, left as built`
-- fix_blast for this build was RUNNING at landing — `PEER — CL-1068 (A8)`
+- red_routing.kind_of still reads every exit-2 REFUSED line as REFUSED for ownership; it changes no verdict — ~~`PEER — F74 / CL-958's reading, left as built`~~ `CL-958`
+- fix_blast for this build was RUNNING at landing — ~~`PEER — CL-1068 (A8)`~~ `CL-1068`
 
 FILES. Build b38e7ceb: `adaptive_apex/governance/release_gates.py` (`_module_names`, `_argv_locals`, `_reads_only_arguments`, `_message_pattern`, `_arg_refusals`, `signal_of`, `refused_on_arguments`, `read_run`, `run_gates`), `tests/test_cl956_gate_argument_refusal.py` (new), `research/R-CL956-gate-argument-refusal.md` (new). Ledger note under addendum 1563 (8fb2f701). `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-04 (session A7, F118):* Two tags of this addendum's LEFTOVERS were struck in place and re-tagged in `tools/handoff_check.py`'s grammar (FIXED CL-n, RULING CL-n, CL-n, LIMIT — reason, ROW, none). PEER is not a tag, so the nightly's LEFTOVER_LOST reader (`adaptive_apex/health/assignment_health.py`, CL-773) read them untagged; fix_blast of 2026-12-04 (artifacts/fix_blast/cl956_2026-12-04.json) showed HC.governance.assignments.LEFTOVER_LOST.addendum-1614 APPEAR. Checked with `handoff_check.check_leftovers` on the edited block: each line tagged. The wording of each line is unchanged; CL-958 and CL-1068 both resolve (`tools/id_namespace.py --check`).
 
 ## Addendum 1615 — Three more of Hussain's words from amos-assistant's session, 2026-12-04: builders never wait on a fix_blast while CL-1068 stands; R-CL616-5 answered from the record and by him; the push is his, done (session amos-assistant; 2026-12-04)
 
@@ -119918,11 +119920,13 @@ Results:
 RULINGS: R-CL932-1 PROVISIONAL, self-resolved under Hussain's standing rule of 2026-12-01 (ledger 0766b79b) and BUILT. The ask: retire the 1,105 s budget's form for this test, and bound the nightly by the per-test deadline less CLEANUP_S = 140 s, through `guarded_run`. Its break-test is the gate d0f7bc5a, PASS at 9e624e73. It goes to amos-assistant with the note. Addendum 984's 3x rule governs `release_gates.GATE_BUDGETS_S` (step 2), so it is neither applied nor re-opened.
 
 LEFTOVERS:
-- a slowed nightly below about 3,000 s is no longer caught by this test; the speed claim is the per-step budget's — `PEER — F275-NIGHTLY-STEP-BUDGET (drafted, held by amos-assistant)`
+- a slowed nightly below about 3,000 s is no longer caught by this test; the speed claim is the per-step budget's — ~~`PEER — F275-NIGHTLY-STEP-BUDGET (drafted, held by amos-assistant)`~~ `LIMIT — the speed claim is F275-NIGHTLY-STEP-BUDGET's, drafted and held by amos-assistant`
 - the live nightly's step 6za took 4,153 s of 5,131 s on 2026-12-04, re-verifying every closed assignment with its tests, and it grows with each close — `LIMIT — measured, outside CL-932, for amos-assistant to route`
 - the 203 s red of 2026-12-04 (dd7350f1) has no failure text on any store — `LIMIT — unread, not reproduced at HEAD`
 
 FILES. `adaptive_apex/governance/test_deadline.py` (`remaining_s`, `guarded_run`, `_stamp`, `nightly_reading`; 97dd9d79), `tests/test_health_nightly_smoke.py` and `tests/test_cl932_guarded_run.py` (new) (52dd5f38), `scripts/mc_r_cl932_1_hang_guard.py` (d0f7bc5a), `research/R-CL932-nightly-smoke-budget-options.md`, `research/R-CL932-stamped-run-2026-12-04.txt`, `research/R-CL932-1-gate-result-2026-12-04.txt`. `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-04 (session A7, F118):* One tag of this addendum's LEFTOVERS was struck in place and re-tagged in `tools/handoff_check.py`'s grammar (FIXED CL-n, RULING CL-n, CL-n, LIMIT — reason, ROW, none). PEER is not a tag, so the nightly's LEFTOVER_LOST reader (`adaptive_apex/health/assignment_health.py`, CL-773) read it untagged; fix_blast of 2026-12-04 (artifacts/fix_blast/cl956_2026-12-04.json) showed HC.governance.assignments.LEFTOVER_LOST.addendum-1614 APPEAR. Checked with `handoff_check.check_leftovers` on the edited block: each line tagged. The wording of each line is unchanged; F275 carries no CL id yet, so the line is a LIMIT naming it.
 
 ## Addendum 1624 — F174 / CL-695: does a strategy catch more of the rises than of the falls? Answered on the point-in-time replays (R-CL695-1's "that is clear yes"); per strategy NO, pooled NOT DETECTED, and asked as R-CL695-3 (session A15, worktree wt-A15; 2026-12-04)
 
