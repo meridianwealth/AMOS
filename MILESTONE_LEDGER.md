@@ -120496,7 +120496,7 @@ LEFTOVERS:
 - `backup.scan_range` over a whole 5,654-commit history raises MemoryError (measured this session); the nightly's range is bounded by the remote head — `LIMIT — measured, outside CL-1073, for amos-assistant to route`
 - ask_readiness G1 refuses a gate commit carrying the NON_RECORD_SITES entry that the commit guard requires in it
   (8157d7a5; CL-780's 81050ecf has the same shape). The fault is drafted (the door's dry run conforms, provisional
-  CL-1079, F249, K05) at C:/dev/AdaptiveApex/_drafts/A6_fault_g1_gate_alone_vs_nonrecord.json — `PEER — amos-assistant to log, F249's close is queued`
+  ~~CL-1079, F249, K05) at C:/dev/AdaptiveApex/_drafts/A6_fault_g1_gate_alone_vs_nonrecord.json — `PEER — amos-assistant to log, F249's close is queued`~~ (struck 2026-12-04, A6: PEER is not a LEFTOVERS tag; amos-assistant logged it as CL-1079, F249, owner A6) — `CL-1079`
 - fix_blast 8157d7a5 -> a3a080b5 was running at landing — `LIMIT — CL-1068's tool; Hussain said do not hold on it`
 
 FILES. `adaptive_apex/alerts/rules.py` (`backup_copy`, `BACKUP_TOLD`, `evaluate`, tier docstring),
