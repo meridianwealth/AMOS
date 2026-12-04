@@ -119604,3 +119604,45 @@ RULINGS: none. No figure in a decision path moves. Whether a hand-off waits on a
 FILES. `scripts/fix_blast.py`, `tests/test_cl1068_fix_blast_copies.py`, `research/R-CL1068-fix-blast-noise-floor.md`, `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: the no-op blast's record, cited when it lands
+
+## Addendum 1617 — F260 / CL-965 and CL-955 BUILT at 42b32490 on R-CL955-1 (RULED, addendum 1609, "yes"): the six Phase-1 run-start `TURNOVER` entries re-measured in position flips per bar on their own ETF basket, every entry labelled as data with its unit, basket, bar size, date and script, and a sealed trace test; found on the way, CL-1067 (session A5, worktree wt-A5, 2026-12-04)
+
+**The hand.** F260-TURNOVER-TABLE-STALE (CL-955, CL-965), handed by amos-assistant in batch B-2026-12-04b on Hussain's ruling R-CL955-1 (addendum 1609): *"re-measure the six run-start TURNOVER entries in flips per bar on their own basket; each entry labelled with unit, basket, bar size, date and script; the sealed trace test; no schedule. CL-965 closes by the re-measure."* The four steps are `research/R-CL955-turnover-table-four-steps.md` (prereg e98f37b2, results 01849034); the build note is `research/R-CL965-turnover-remeasure-build.md` (Route, Differential, Gap, Classification, Pre-mortem, Research, Reconciliation, own measurement, Simulation leg, Agreement).
+
+**The gap (R3).** Six `TURNOVER` entries were addendum 99's Phase-1 RUN STARTS on the ETF basket while the table's only label, a comment, said position flips. F254's halving converted them a second time (CL-965), and halving them is not conservative beyond the two baskets measured (R-CL955 E1: 12-16% of 200 cached series per seed, up to 6.4x). Nothing a converter read carried the unit, and nothing checked that a figure still described the code that runs.
+
+**The six, re-measured** (derived from data: `scripts/measure_turnover_table.py` on `artifacts/gtaa5_basket_prices_raw.csv`, EFA/GSG/IEF/SPY/VNQ aligned, 4,800 bars per name after warm-up, pooled; record `artifacts/cl965_turnover/remeasure_2026-12-04.json`):
+- `breakout` 0.0271 -> **0.0478**; `ma_cross` 0.0221 -> **0.0339**; `rsi_reversion` 0.0125 -> **0.0205**.
+- `seasonality` 0.0483 -> **0.0954**; `stretch_reversion` 0.0207 -> **0.0383**; `ts_momentum` 0.0176 -> **0.0250**.
+- Each equals R-CL955 step 1's "flips, ETFs" column to six decimals and reproduces in the sealed suite from the tracked file alone.
+
+**What was built.**
+- `adaptive_apex/research/turnover_basis.py` (new): `TurnoverBasis` (unit, basket, source, bar size, window, aggregate, measured date, script, note); `flips_per_bar`; `rule_trace`, R-CL955 E2's trace TF (the rule's AST, its transitive own-module helpers, the candidate); `stale_traces`; `withheld`; `trips_prior`, which refuses any unit but flips and never halves it.
+- `scripts/loop_background.py`: the six figures; `TURNOVER_BASIS` for all 24 entries, each label read from the measurement that made it; `TURNOVER_TRACE` pinned for all 24; `TURNOVER_MEASURED_ON` and `TURNOVER_UNIT_IN_DISPUTE` READ from the labels (the same bar sizes; the withheld set is now empty, the lift addendum 1571 named). `GATE_TRIPS_PER_BAR` is unchanged (`log_corridor`, 0.0012).
+- `scripts/loop_kk_queue.py`, `scripts/loop_first_pass.py`, `scripts/loop_open_universe.py`: the dormant copies carry the re-measured flips, struck notes beside them.
+- `adaptive_apex/research/data_gate.py`: the record's basis text says what is withheld now.
+- No schedule and no date-only re-measure, as ruled.
+
+**What it does that the check does not require.** It withholds and refuses ANY future entry not in flips, read from its label, so CL-965 cannot recur through a hand-kept list; it derives the bar-size map from the same labels; it re-runs every entry it can from its label in one script, which found CL-1067; and its tests hold the dormant copies equal to the table.
+
+**CL-1067 (K05), logged through the door (vault 4a21771c, door lines 6f9280f4), needs a ruling.** Two entries already in flips do not reproduce on their own stated basis: `dead_cat` records 0.0084 and measures 0.0073 (0.873x); `martingale_dca` records 0.6464 and measures 0.6272 (0.970x). R-CL955 step 1's own record already read 0.0073 and 0.6278 on the series cut at 2026-09-01, so neither the period nor the rule explains it. Both overstate, the side that reads a cell can-test too readily. Of the other 13 cache entries the script runs, all are within 2% (largest `log_corridor` 1.019x on a four-decimal figure). Not re-measured: only the six were ruled. It joins F260.
+
+**Tests.**
+- `tests/test_cl965_turnover_remeasure.py` (new): 14 collected. On HEAD dd7350f1's bytes, 11 RED plants failed and 3 twins passed; after the build, 14 passed.
+- `tests/test_cl949_per_family_cell_reading.py`: 14 collected before and after; `test_red_plant_the_loop_tables_name_each_prior_basis` edited by function identity (it asserted the six stay withheld, the state R-CL955-1 lifts; it now asserts the set equals `withheld(TURNOVER_BASIS)`).
+- Focused (`tools/suite_time.py focused --run`): 3043 collected, 3038 passed, 4 failed, 1 skipped; live lane: 41 collected, 41 passed. The 4 are not this change's: `test_spawn_provenance_gate` fails on HEAD's bytes too (CL-80's SpawnRefused text); `test_health_benchmark` read peers' unclassed CL-1063 and CL-1065 (classed since); `test_cl577_rule_programme` read a stale `getsource` after my mid-run edit and passes on rerun; `test_health_nightly_smoke` died in `copytree` while a fix_blast copied the same estate (ENV).
+- After syncing onto A13's CL-1061 (8423e0af) and re-merging: own and adjacent (test_cl965, test_cl949, test_cl937, test_cl1061, test_health_benchmark) 174 collected, 174 passed.
+- fix_blast: RUNNING (artifacts/fix_blast/cl965_2026-12-04.json when it ends); no step waits on it (CL-1068, Hussain's word in addendum 1615).
+- CL-965 and CL-955 are door rows, not `fix_loop` queue rows (`fix_loop take CL-965` refuses), so `fix_loop prove` was not run.
+
+**Learn (step 23).** R-CL955 step 1 F2 wrote that the ten 2026-09-01 entries reproduce as flips; its own record showed `dead_cat` at 0.0073 against 0.0084. The step skipped was R4 step 5: the record that showed what happened was read for the six and not for the ten. The script now prints SAME or DIFF per entry against the table.
+
+RULINGS: none taken (R-CL955-1 was ruled in addendum 1609). ASKED through amos-assistant: **CL-1067** (re-measure `dead_cat` and `martingale_dca` on their stated basis: two new numbers in a decision path).
+
+FILES. `adaptive_apex/research/turnover_basis.py`, `adaptive_apex/research/data_gate.py`, `scripts/loop_background.py`, `scripts/loop_kk_queue.py`, `scripts/loop_first_pass.py`, `scripts/loop_open_universe.py`, `scripts/measure_turnover_table.py`, `tests/test_cl965_turnover_remeasure.py`, `tests/test_cl949_per_family_cell_reading.py`, `artifacts/cl965_turnover/remeasure_2026-12-04.json`, `research/R-CL965-turnover-remeasure-build.md` (build 42b32490); `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (door lines 6f9280f4); vault `05-build/open-items.md` (CL-1067 row 4a21771c); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- dead_cat and martingale_dca do not reproduce on their own stated basis — `RULING CL-1067`
+- the trace is ast.dump, which an interpreter upgrade moves for every entry — `LIMIT — by design: a trace is of the code on the release's pinned interpreter; an upgrade re-pins with the script`
+- cache-measured entries move with the vendor's data and nothing re-measures them on a calendar — `LIMIT — a ruled id: R-CL955-1, no schedule (E3 D1: at most 2.64% a year)`
+- intraday_momentum (15m), abnormal_day_momentum (8h) and nr7_close (reads each bar's range) are not re-run by measure_turnover_table — `LIMIT — by design: each is labelled with the script and record that measured it; extending the script to sub-day and range bars is not ruled`
