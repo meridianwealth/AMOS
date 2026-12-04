@@ -122,3 +122,63 @@ was looked for.
   measure (precision 0.25 against the ruled 0.60).
 
 **Four-step: step 2 of 4**
+
+## 4. Step 3: refine, and the recommendation
+
+**Each option, refined against its break:**
+* **O0** has nothing to refine: it is the ruled-against defect.
+* **O1's** two breaks are both its store: a temp file keyed by the Claude session id. Moving the queue onto the
+  record turns O1 into O2.
+* **O3's** block rests on a text matcher that saw 3 true of 12 (step 1). No refinement of the threshold mends a
+  rephrase; the block is dropped. What survives of it is a record of each pass-over, for the review to count.
+* **O4** stays out: the sitting's queue holds record rows, not chat asks.
+* **O2**, refined on Ancker's two findings (step 2) and on step 1's split of his messages:
+  * **Not a reminder that never clears.** An item reminded once and then passed over is not reminded again
+    (Ancker: 87.9% of second instances are overridden once the first is). The pass-over is recorded.
+  * **His redirect is not a pass-over.** When his message carries a question of its own (12 of 30 episodes, step
+    1), the coordinator serves him first, and the item stays at the head.
+  * **Clearing does not lean on the matcher alone.** The item gets a short key (`D<n>`), named in the block's
+    reason and in the reminder. The item clears when a later reply names the key, or its `STATE: WAITING-HUSSAIN`
+    line names one of the item's record ids (1,082 of 1,088 coordinator ends since 2026-11-21 carry a STATE line,
+    measured on the same transcripts), or the matcher sees it asked.
+
+### Recommendation: O2 as refined, built PROVISIONAL, before the settings switch
+
+1. **Deferral.** On a Stop block (block mode only), every ask after the first is appended to
+   `data/governance/coordinator_checks.jsonl` as a `deferred` row with key `D<n>` (n is one more than the record's
+   deferred rows). The block's reason names the key: the other ask waits as `D<n>` and comes back next.
+2. **The queue** is read from the record, not from the hook's temp state: deferred rows with no later `cleared`
+   or `passed` row, oldest first. It is keyed by the role, so a clear loses nothing.
+3. **The reminder.** At his next message (block mode), while the queue is non-empty, the prompt hook adds ONE line
+   naming the head: its key, when it was deferred and its text. It is the coordinator's next ask of its own, before
+   any new one; if his message answered it or set it aside, the coordinator says so in one line naming the key.
+   Each reminder is a `reminded` row.
+4. **Clearing, at each Stop:** the head clears (`cleared`, with how: `key`, `state_id` or `match`) when the reply
+   names its key, or the reply's STATE line names one of its record ids, or the matcher sees it among the reply's
+   asks (content-word Jaccard at least 0.5, or a shared record id; chosen a priori, a CLEAR only, never a block).
+5. **Pass-over:** if the head was reminded at this message, his message carried no question mark, and the reply
+   ends on an ask that does not clear it, the item is `passed` with that ask recorded, and not reminded again.
+6. **Report mode is unchanged:** nothing is deferred, because nothing is blocked.
+
+**What the mechanism does that the check does not require (R3):** the ruling asks that the second ask comes next.
+This also keeps the queue through a clear, records every deferral, reminder, clear and pass-over so A5's one-week
+review can count jumps after a reminder, and leaves his own questions first.
+
+**What would change it.** If the review finds passes after a reminder above A5's registered miss bound (0.318),
+a reminder is not enough, and a block on the key (not on the matcher) is the next candidate, with its own steps.
+
+**Break of the recommendation, the seven items:**
+* **Reused holdout:** the 30 episodes shaped the design (the redirect rule, the pass-over). The gate replays the
+  same 30, so it tests the mechanism's rules, not a forecast; the forward week is the review's. Stated.
+* **Hindsight labels:** the 15 read episodes were read by A3 alone, not blind. The gate's criteria use only three
+  of those readings (the JUMPED ones, which must not clear) and the matcher's own NEXT calls.
+* **Small N per cell:** 3 JUMPED, 2 cross-clear episodes. The gate tests that the rules hold on each, not a rate.
+* **Uncounted trials:** one design, one matcher threshold (0.5), fixed before the gate.
+* **Cost differences:** one reminder line (about 60 tokens) per message while an item waits; no extra turn. The
+  block's own cost is D's, unchanged.
+* **A settled ruling it re-opens:** none. It builds the fix 675ca109 asks for; R-CL616-4, -5 and -6 are not
+  touched; the switch stays his typed act.
+* **A module it duplicates:** none. It extends `coordinator_stop.py` and its record; the rulings sitting
+  (`adaptive_apex/alerts/rulings.py`) holds a different object (step 1, O4).
+
+**Four-step: step 3 of 4**
