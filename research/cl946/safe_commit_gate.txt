@@ -1,0 +1,8 @@
+base: 52ccee968 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 20197701c
+  scripts/mc_cl946_batched_close.py  +213 -0  from worktree  touches <docstring>, <imports>, _git, _write, build, claims, main, module::<if>, module::CLOSURE, module::CORE, module::DATA, module::DOC, module::GATE, module::GATE_SRC, module::R24, module::REPO, module::__main__, plant, run_gate, run_seed  [new: <docstring>, <imports>, _git, _write, build, claims, main, module::<if>, module::CLOSURE, module::CORE, module::DATA, module::DOC, module::GATE, module::GATE_SRC, module::R24, module::REPO, module::__main__, plant, run_gate, run_seed]
+    bytes 0 -> 10,643, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 29.3 s
+COMMITTED df520e273ae33207f4650ea5ae787241e383ce7b on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to df520e273
+  shared tree scripts/mc_cl946_batched_close.py: CREATED

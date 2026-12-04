@@ -1,0 +1,16 @@
+base: 52ccee968 (the HEAD your claim recorded)
+  landing turn WAIT A9 safe_commit: 30 s; held by pid 63084 A2 safe_commit since 2026-12-04T20:09:48Z
+  landing turn TAKEN after 37 s
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 18f98bb21
+  adaptive_apex/governance/batch_close.py  +189 -0  from worktree  touches <docstring>, <imports>, Commit, Finding, attribute, baseline, bisect, cluster_of, impact, module::<assign>, module::BISECT_CAP_MULTIPLE, module::CHEAP, new_failures, night_record, solo_reading, verdicts  [new: <docstring>, <imports>, Commit, Finding, attribute, baseline, bisect, cluster_of, impact, module::<assign>, module::BISECT_CAP_MULTIPLE, module::CHEAP, new_failures, night_record, solo_reading, verdicts]
+    bytes 0 -> 10,795, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl946_batched_close.py  +139 -0  from worktree  touches <docstring>, <imports>, _changed_touching, _claims, _naive_blames, _red_from, _window, module::ALL_OK, module::CLOSURE, module::GATE, test_cluster_of_takes_the_newest_claim_on_or_before_the_day, test_live_state_gate_is_never_bisected, test_owned_baseline_red_and_cheap_checks_block_only_their_cluster, test_p1_planted_culprit_names_only_its_cluster, test_p2_red_at_both_ends_is_env_never_attributed, test_p2b_red_at_culprit_and_parent_on_the_rerun_is_env, test_p3_green_alone_is_load_and_timeout_alone_is_growth, test_p4_empty_window_attributes_nothing, test_p5_impact_miss_is_unattributed, test_p6_commit_outside_any_cluster_is_named_and_blocks_no_one, test_twin_all_green_window_every_cluster_closable  [new: <docstring>, <imports>, _changed_touching, _claims, _naive_blames, _red_from, _window, module::ALL_OK, module::CLOSURE, module::GATE, test_cluster_of_takes_the_newest_claim_on_or_before_the_day, test_live_state_gate_is_never_bisected, test_owned_baseline_red_and_cheap_checks_block_only_their_cluster, test_p1_planted_culprit_names_only_its_cluster, test_p2_red_at_both_ends_is_env_never_attributed, test_p2b_red_at_culprit_and_parent_on_the_rerun_is_env, test_p3_green_alone_is_load_and_timeout_alone_is_growth, test_p4_empty_window_attributes_nothing, test_p5_impact_miss_is_unattributed, test_p6_commit_outside_any_cluster_is_named_and_blocks_no_one, test_twin_all_green_window_every_cluster_closable]
+    bytes 0 -> 6,752, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/batch_close.py  +206 -0  from worktree  touches <docstring>, <imports>, _git, _jsonl, cap_multiple, cheap_checks, main, module::<if>, module::RECORD, module::REPO, module::__main__, nights, owned_baseline, run_one, verdicts_at, window  [new: <docstring>, <imports>, _git, _jsonl, cap_multiple, cheap_checks, main, module::<if>, module::RECORD, module::REPO, module::__main__, nights, owned_baseline, run_one, verdicts_at, window]
+    bytes 0 -> 9,740, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 2 module(s), 28.6 s
+COMMITTED 28dcb78faf3fdfb788151c59b03ef9d1dfbe36ed on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to 28dcb78fa
+  shared tree adaptive_apex/governance/batch_close.py: CREATED
+  shared tree tests/test_cl946_batched_close.py: CREATED
+  shared tree tools/batch_close.py: CREATED
