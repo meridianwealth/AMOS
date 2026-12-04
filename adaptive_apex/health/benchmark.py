@@ -2909,6 +2909,12 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-946 shadow H1: a refutation clause that fires on a correct culprit
     # cannot reject a wrong one
     "CL-1081": "K01",
+    # the sitting re-asks a raise whose own ruling id a later addendum
+    # ratified (ADD-1529 / R-CL994-1 at 1542)
+    "CL-1082": "K05",
+    # kept_kinds reads a kept kind from a word a row only mentions (CL-876
+    # compliance, CL-918 Sharia)
+    "CL-1083": "K05",
     # CL-990 residue: cl242 gate RED nightly by MemoryError on the
     # whole-ledger split, not by its check
     "CL-1084": "K12",

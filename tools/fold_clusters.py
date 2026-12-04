@@ -784,7 +784,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105", "876", "945", "968", "971", "995", "999", "1007", "1066"),
+        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105", "876", "945", "968", "971", "995", "999", "1007", "1066", "1082"),
         founded_on=("132",),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
@@ -2661,7 +2661,7 @@ CLUSTERS = (
     Cluster(
         key="F272-FOUR-STEP-ENFORCEMENT-GAP",
         mechanism="a build resting on a self-resolved ruling reading is admitted without a READY four-step note (NOT_OWED rows) or keeps no check after the claim",
-        rows=("1043", "1051"),
+        rows=("1043", "1051", "1083"),
         founded_on=("1043",),
         files=("adaptive_apex/governance/provisional_build.py", "tools/fold_claim.py", "tools/handoff_check.py"),
         tier=1,
