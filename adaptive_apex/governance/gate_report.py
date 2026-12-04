@@ -2235,6 +2235,15 @@ NON_RECORD_SITES = {
         'with open(p, "w", encoding="utf-8") as fh:':
             "`_touch` creates an empty planted store (the panel, or the unadopted twin store) inside a world under the gate's TemporaryDirectory, only so its mtime can be set; never the shared tree, never under artifacts/ (the record goes through write_record)",
     },
+    # A6's F104 / CL-1073 gate (2026-12-04). Read before declaring: both sites write inside the gate's
+    # TemporaryDirectory (`j4`'s own, and the per-run base `run` opens and removes); the record goes
+    # through write_record.
+    'scripts/mc_cl1073_backup_told.py': {
+        'with open(out, "wb") as fh:':
+            "`j4` streams `git log -p -G...` of the branch history into a patch file inside its own TemporaryDirectory, read back and removed; never the shared tree, never under artifacts/ (the record goes through write_record)",
+        'with open(p, "wb") as fh:':
+            "`_root` plants one world's backup run record (data/governance/backup/runs.jsonl) under a world folder inside the TemporaryDirectory `run` opens and removes; never the live store, never under artifacts/ (the record goes through write_record)",
+    },
     # prod-f7's F22 / CL-417 gate (2026-10-28). Read before declaring: every site writes inside the
     # mkdtemp root under C:\t that `run` removes in its finally; the record goes through write_record.
     'scripts/mc_cl417_fence_identity.py': {
