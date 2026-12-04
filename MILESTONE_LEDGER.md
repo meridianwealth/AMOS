@@ -120314,3 +120314,33 @@ LEFTOVERS:
 * BHY's own power at the real m — `LIMIT — the ruled control's own price, measured at m = 100 only by the gate`
 
 FILES. `adaptive_apex/research/screen_core.py`, `adaptive_apex/research/look_ledger.py`, `adaptive_apex/research/shape_hunt.py`, `tests/test_cl77_o2c_continuation.py` (new); this addendum.
+
+## Addendum 1632 — F118 / CL-1078 FIXED: a process this session may not open no longer reads as gone; a pid created after its record reads as reused. And the register cells of CL-1021, CL-1022, CL-1023, CL-1024 and CL-1059, built under addenda 1547, 1563, 1600, 1601 and 1602, now read FIXED (session A7, worktree wt-A7, 2026-12-04)
+
+**The hand.** amos-assistant, 2026-12-04: F118's open rows. CL-1021 (RULED (a), addendum 1609 item 10), CL-1022 to CL-1024 and CL-1059 were already built and re-scored. Their builds and evidence are in addenda 1547, 1563, 1600, 1601 and 1602, but their register Status cells still read OPEN. Landed at vault a058cc94. CL-1024 reads FIXED PROVISIONAL, because the blame cache's location is still provisional (addendum 1547). CL-1078 was logged by A9 (F257).
+
+**Route (R4).** Step 1, our own data. A9's wait line printed *"slot-0 pid 54228 scripts/mc_f21_commit_route.py since 2026-12-04T15:59:15Z (PID gone)"* of a live python.exe. Re-measured on this machine at a3a080b5: of 694 live pids, **200 refuse OpenProcess with error 5 (ACCESS_DENIED), and `promotion._pid_alive` reads every one of them as dead** (34 python.exe). A pid naming no process fails with 87. The cause is `adaptive_apex/governance/promotion.py` `_pid_alive`: *"if not h: return False"*. Its consumers read "dead" as licence to act. `attempt_lock` records a running attempt LOST and removes its marker, and `gate_slots.wait_line` says "(PID gone)".
+
+**Gap (R3).** Missing: a reading that tells "cannot open" apart from "gone", and "the writer" apart from "a process now holding its pid". **What it does that the check does not require:** given the record's mtime (`written_at`), a pid created more than 2 s after it reads as a reused pid. The 2 s is chosen a priori: it is the slack the estate's other create-time readers use. This closes the reuse limit `lost_attempt` declared (LWN 794707) wherever a record time is known. It also fixes the same fold on POSIX, where EPERM means the process exists.
+
+**Built.** a72eb59a:
+- `adaptive_apex/governance/promotion.py`:
+  - `_open_state` returns the OpenProcess answer with its error code;
+  - `_created_at` reads the creation time through psutil, which also reads a refused pid;
+  - `_pid_alive(pid, *, written_at=None)` reads a process as gone only on error 87 or an exit code other than STILL_ACTIVE;
+  - `_written_at` gives the record's mtime;
+  - `running_attempt` and `lost_attempt` pass the marker's mtime.
+- `adaptive_apex/governance/gate_slots.py`: `_pid_alive` and `holders` pass the holder record's mtime.
+- After the fix: all 199 refused live pids read alive. The 11 that read dead had exited between the listing and the open (error 87).
+
+**Tests.** `tests/test_cl1078_refused_open_is_alive.py` (new): 5 plants, all RED on a3a080b5. They are an injected refused open, a REAL refused live pid on this machine, the lock under a refused holder, the wait line, and a reused pid newer than its record. 4 twins, GREEN before and after. After the build: 9 collected, 9 passed. Focused (`tools/suite_time.py focused`): 195 collected, 193 passed, 2 errors. The errors are `tests/test_promotion.py::test_the_digest_moves_with_any_field` and `::test_mc_gates_must_read_pass_or_none[UNGATED]`: git could not write inside pytest's temp repositories under workers (*"unable to write file .git/objects/... Permission denied"*). That is ENV: both pass alone, 5 collected, 5 passed.
+
+**Disclosed.** While mirroring the five cells into the shared vault working copy of `05-build/open-items.md`, my CL-1024 cell carried two raw control bytes (0x07, 0x08), from a backslash path in an inline script, for about a minute. `safe_commit` refused them, and I repaired the working copy as bytes before anything was committed. amos-assistant was told. The skipped step: the cell text should have been checked for control bytes before the mirror, as the commit route checks it.
+
+RULINGS: none outstanding. CL-1078 is engineering, inside the delegation interval: no ruling is owed, and the one new constant is a clock slack chosen a priori. CL-1024's cache location stays PROVISIONAL with amos-assistant (addendum 1547).
+
+LEFTOVERS:
+- `health/ruled_behaviour.running_rerun`, `tools/hooks/close_rearm` and `tools/hooks/notice_wait` now read a refused open as alive, but they pass no record time, so their pid-reuse limit stands — `LIMIT — they wait, they reap no shared lock`
+- CL-1078's register row is in the vault working copy, not yet committed by its logger, so its Status cell is not written here — `PEER — A9 (F257) commits the row; A7 writes FIXED after`
+
+FILES. `adaptive_apex/governance/promotion.py`, `adaptive_apex/governance/gate_slots.py`, `tests/test_cl1078_refused_open_is_alive.py` (new), `research/R-CL1078-refused-open-reads-dead.md` (new) (a72eb59a). Vault `05-build/open-items.md` (a058cc94). `MILESTONE_LEDGER.md` (this addendum).
