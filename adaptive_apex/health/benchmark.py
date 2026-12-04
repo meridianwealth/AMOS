@@ -2895,6 +2895,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a record field promised by its writer's docstring is never passed by the
     # only caller
     "CL-1070": "K10",
+    # a gate whose record shows it never comes out the other way on
+    # scheme-less sources
+    "CL-1077": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
