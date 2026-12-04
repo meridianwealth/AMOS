@@ -3,13 +3,31 @@
  "note": "research/R-CL616-7-deferred-ask-tracker.md",
  "claims": [
   {
-   "key": "0d13fc5255e6f49e",
-   "claim": "Clean totals: 161 deferred (10 already waiting), 54 reminders, 146 clears (136 match, 10 state_id), 15 passes, 0 waiting at the end.",
+   "key": "08e356aea715943d",
+   "claim": "Run: --plant-no-pass; Criteria failed: K4; Verdict: RED; Predicted: RED on K4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl616_7_tracker/gate_v3/plant_no-pass.json",
+   "why": "K4 RED verified; prediction only in research note",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
+  },
+  {
+   "key": "0fd536c55a478939",
+   "claim": "Run: --plant-loose-match; Criteria failed: none; Verdict: GREEN on its named K3; Predicted: RED on K3 (not predicted with confidence)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl616_7_tracker/gate_v3/plant_loose-match.json",
+   "why": "GREEN verified; prediction only in research note",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
+  },
+  {
+   "key": "1c39202bf0acb58f",
+   "claim": "Clean totals: 46 items deferred (125 asks already waiting, not deferred again), 87 reminders over 694 messages from him, 12 clears (10 match, 2 state_id), 32 passes, 2 waiting at the end.",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/rcl616_7_tracker/gate_v2/clean.json",
-   "why": "Totals match: 161,10,54,146(136+10),15,0",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078",
+   "file": "research/rcl616_7_tracker/gate_v3/clean.json",
+   "why": "totals block matches every figure",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -22,42 +40,50 @@
    "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078"
   },
   {
-   "key": "255e14c582417a3c",
-   "claim": "Run: --plant-no-pass; Criteria failed: K1, K4, K5; Verdict: RED; Predicted: RED on K4",
-   "verdict": "LEAD",
-   "said": "VERIFIED",
-   "file": "research/rcl616_7_tracker/gate_v2/plant_no-pass.json",
-   "why": "K1,K4,K5 fail, RED; predicted not checked",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078",
-   "override": "the checker read VERIFIED on a note-only source"
-  },
-  {
-   "key": "324cc78d18a6bbdc",
-   "claim": "Against the registered reading: the clean run is RED, so the recommendation is withdrawn again, and the ask goes to amos-assistant as NOT BUILDABLE on this evidence, with both runs. Two plants are GREEN on their named criteria (loose-match ",
+   "key": "5e526cc93bd2378b",
+   "claim": "Run 2026-12-04 at 91fdac67, each run's JSON in research/rcl616_7_tracker/gate_v3/.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL616-7-deferred-ask-tracker.md",
-   "why": "Withdrawal decision only in note; RED and GREEN plants match",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078"
+   "why": "JSONs exist; run date and commit 91fdac67 not recorded in them",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
   },
   {
-   "key": "3c997e103ae33abc",
-   "claim": "Run: --plant-loose-match; Criteria failed: K1, K4, K5 (not K3); Verdict: RED, GREEN on its named K3; Predicted: RED on K3",
+   "key": "5e685b6cd6f9114c",
+   "claim": "K5 Q030 and Q088 cleared by match, Q173 by state_id;",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/rcl616_7_tracker/gate_v2/plant_loose-match.json",
-   "why": "K1,K4,K5 fail, K3 passes, RED",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078",
+   "file": "research/rcl616_7_tracker/gate_v3/clean.json",
+   "why": "K5 Q030,Q088 match; Q173 state_id",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "79aae3b228919244",
-   "claim": "Why, measured (research/rcl616_7_tracker/measure_v2_resend_clears.py, output .out.txt): 140 of the 146 clears happen before any message from Hussain after the deferral. The history's coordinator was never blocked, so it re-sent the pair, an",
+   "key": "64667b8b826ed773",
+   "claim": "Run: --plant-session-state; Criteria failed: K1, K2; Verdict: RED; Predicted: RED on K1",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/rcl616_7_tracker/measure_v2_resend_clears.out.txt",
-   "why": "140/146 only in research script output",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078"
+   "file": "research/rcl616_7_tracker/gate_v3/plant_session-state.json",
+   "why": "K1,K2 RED verified; prediction only in research note",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
+  },
+  {
+   "key": "7ce1278183bbdab0",
+   "claim": "Simulation leg: three pre-registered gates on our stores (4af9dde8 RED, 5bfffd59 RED, 91fdac67 GREEN), three design trials counted; plants RED where stated; the healthy run GREEN on the blocked replay only.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-deferred-ask-tracker.md",
+   "why": "prior gate verdicts 4af9dde8, 5bfffd59 not checked",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
+  },
+  {
+   "key": "7da4fe0986943b1a",
+   "claim": "Run: --plant-lifo; Criteria failed: K2; Verdict: RED; Predicted: RED on K2",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl616_7_tracker/gate_v3/plant_lifo.json",
+   "why": "K2 RED verified; prediction only in research note",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
   },
   {
    "key": "81cb29f9cd8aca7a",
@@ -69,52 +95,97 @@
    "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078"
   },
   {
-   "key": "ab9cb79940b431e4",
-   "claim": "Run: clean; Criteria failed: K1, K4, K5; Verdict: RED, exit 1; Predicted: GREEN",
+   "key": "8316b74477c8496c",
+   "claim": "K1 held on all 32 cross-clear rows;",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/rcl616_7_tracker/gate_v2/clean.json",
-   "why": "K1,K4,K5 fail, verdict RED; predicted not checked",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078",
+   "file": "research/rcl616_7_tracker/gate_v3/clean.json",
+   "why": "K1 has 32 episodes, pass true",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
-   "key": "b46eeae4c8ac84f2",
-   "claim": "Run: --plant-head-only; Criteria failed: none; Verdict: GREEN, exit 0; Predicted: RED on K5",
-   "verdict": "LEAD",
-   "said": "VERIFIED",
-   "file": "research/rcl616_7_tracker/gate_v2/plant_head-only.json",
-   "why": "All K pass, verdict GREEN; predicted not checked",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078",
-   "override": "the checker read VERIFIED on a note-only source"
-  },
-  {
-   "key": "c21c1d1072063feb",
-   "claim": "The replay of an unblocked history cannot test rules that run in a blocked world; section 6's RED had the same root (the backlog was re-sends too).",
+   "key": "847ca5451dd97b91",
+   "claim": "Agreement: the store (step 1: jumps 3 of 8 where the coordinator chose;",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL616-7-deferred-ask-tracker.md",
-   "why": "Interpretation only in the note",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078"
+   "why": "only the research note carries it",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
   },
   {
-   "key": "c6fa91d18b3a6a0d",
-   "claim": "So the episodes K1, K4 and K5 pin (the item waiting at a new session's first message, a jumped item passed, an asked item clearing at the asking reply) are resolved earlier by events the switch removes.",
+   "key": "956ad8a0b00f111e",
+   "claim": "Run: clean; Criteria failed: none; Verdict: GREEN, exit 0; Predicted: GREEN",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl616_7_tracker/gate_v3/clean.json",
+   "why": "clean GREEN verified; Predicted column only in research note",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
+  },
+  {
+   "key": "a197db7484bb0cd5",
+   "claim": "They DISAGREE with a hard block: the source's hard-stop literature was abstract-only and NOT USED, and our matcher could not support one (3 of 12).",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL616-7-deferred-ask-tracker.md",
-   "why": "Causal interpretation stated only in the note",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078"
+   "why": "3 of 12 and abstract-only appear in the note only",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
   },
   {
-   "key": "e69e95d5df90065d",
-   "claim": "Run: --plant-dup; Criteria failed: K1, K4, K5, K7; Verdict: RED; Predicted: RED on K7",
+   "key": "b2af7955ef95b2a6",
+   "claim": "K4 all three read-JUMPED items passed and none reminded after;",
    "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "research/rcl616_7_tracker/gate_v2/plant_dup.json",
-   "why": "K1,K4,K5,K7 fail, RED; predicted not checked",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078",
+   "file": "research/rcl616_7_tracker/gate_v3/clean.json",
+   "why": "K4 read_jumped_passed three items, zero reminded",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395",
    "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c545f9c5528066e3",
+   "claim": "K3 no false clear at Q091, Q100 or Q141;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7_tracker/gate_v3/clean.json",
+   "why": "K3 false_clears 0 for Q091,Q100,Q141",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c6e202c594ca18bb",
+   "claim": "Run: --plant-head-only; Criteria failed: none; Verdict: GREEN on its named K5; Predicted: RED on K5 (not predicted with confidence)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl616_7_tracker/gate_v3/plant_head-only.json",
+   "why": "GREEN verified; prediction only in research note",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
+  },
+  {
+   "key": "dda3f04dae40bb1d",
+   "claim": "2 of 30 episodes across a clear) and the one full-text source (Ancker: a reminder passed over once is passed over again) agree on the shape: a queue that survives a clear, one reminder, no repeat after a pass.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-deferred-ask-tracker.md",
+   "why": "only the research note carries it",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
+  },
+  {
+   "key": "e36dabe579a3496e",
+   "claim": "Run: --plant-dup; Criteria failed: K7; Verdict: RED; Predicted: RED on K7",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl616_7_tracker/gate_v3/plant_dup.json",
+   "why": "K7 RED verified; prediction only in research note",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
+  },
+  {
+   "key": "ecc762c26d1ca488",
+   "claim": "Against the registered reading: clean GREEN with two plants GREEN on their named criteria. So the provisional build proceeds on the criteria that discriminate (K1, K2, K4, K7).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-deferred-ask-tracker.md",
+   "why": "GREEN plants confirmed in JSON; build decision only in note",
+   "run": "5091f330-fe51-4d2b-ac12-26b11abb9395"
   },
   {
    "key": "edf55108d2e690db",
@@ -133,36 +204,6 @@
    "file": "research/R-CL616-7-deferred-ask-tracker.md",
    "why": "Break-test text only in the research note",
    "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078"
-  },
-  {
-   "key": "f88ca7e78927eb03",
-   "claim": "Run 2026-12-04 at 5bfffd59, each run's JSON in research/rcl616_7_tracker/gate_v2/.",
-   "verdict": "LEAD",
-   "said": "VERIFIED",
-   "file": "research/rcl616_7_tracker/gate_v2/clean.json",
-   "why": "JSONs exist with prereg c1c81ef4; commit msg names gate 5bfffd59",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078",
-   "override": "the checker read VERIFIED on a note-only source"
-  },
-  {
-   "key": "fb490a8cac7071e7",
-   "claim": "Run: --plant-session-state; Criteria failed: K1, K2, K4, K5; Verdict: RED; Predicted: RED on K1",
-   "verdict": "LEAD",
-   "said": "VERIFIED",
-   "file": "research/rcl616_7_tracker/gate_v2/plant_session-state.json",
-   "why": "K1,K2,K4,K5 false, RED; predicted not checked",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078",
-   "override": "the checker read VERIFIED on a note-only source"
-  },
-  {
-   "key": "fc6c0babdf445d3c",
-   "claim": "Run: --plant-lifo; Criteria failed: K1, K2, K4, K5; Verdict: RED; Predicted: RED on K2",
-   "verdict": "LEAD",
-   "said": "VERIFIED",
-   "file": "research/rcl616_7_tracker/gate_v2/plant_lifo.json",
-   "why": "K1,K2,K4,K5 false, RED; predicted not checked",
-   "run": "7bf6ca3f-ff88-414f-b532-f544b4b4e078",
-   "override": "the checker read VERIFIED on a note-only source"
   }
  ],
  "runs": [
@@ -173,6 +214,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 17,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "5091f330-fe51-4d2b-ac12-26b11abb9395",
+   "cost_usd": 0.28963920000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 18,
    "as_of": "2026-12-04"
   }
  ]
