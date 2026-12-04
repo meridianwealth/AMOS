@@ -8,7 +8,7 @@
 
 ~~Four-step: step 2 of 4~~ (the note has since reached step 3)
 
-**Four-step: step 3 of 4** (step 4's pre-registration is section 4; the marker is struck when its results land)
+~~Four-step: step 3 of 4~~ (the note has since reached step 4: pre-registration 553ecab1, gate 8b1508b2, results section 5)
 
 ## 0. Frame
 
@@ -176,7 +176,9 @@ CL-1076's check is "can the record say whether cost or the signal loses the mone
 
 ## 4. Step 4: pre-registration (committed alone, before any gate code is written or run)
 
-**Simulation leg:** `scripts/mc_r_cl1076_heldout.py` (a gate with an R24 literal; committed alone after this section, run after its own commit).
+~~Simulation leg: scripts/mc_r_cl1076_heldout.py (a gate with an R24 literal; committed alone after this section, run after its own commit).~~ *(struck at the results landing, 2026-12-04: that gate, 8b1508b2, ran as registered but its R24 literal lacked the declaration keys `tools/r24_conformance.py` reads; the same gate with those keys added and nothing else changed is the leg now, re-run on the same seeds, section 5.)*
+
+**Simulation leg:** `scripts/mc_r_cl1076_heldout_v2.py`
 
 Every number below is **chosen a priori** with its reason (R1); none is derived from the spent windows except where it says so.
 
@@ -225,3 +227,34 @@ Fixed seeds 1076 and 20261204; one fresh seed reported, not judged. 1,000 worlds
 - Read once, by one script committed before the read, after N rows exist (step 1's rate: about 14 replays a day, about half ADMISSIBLE, about 85% reproduced, so about 6 a day: 5 to 15 days).
 - **Predictions on the read** (section 3.5, unchanged): K1 helps the high-turnover half and not the low, about 0.6; K2 no better than raw, about 0.6; K3 about one half, about 0.7.
 - **What each outcome means.** K1 reject and material: a buy/hold band is put to Hussain as a creation-loop form (a decision-path change, his). K1 not reject: the band is dropped and the cost lever is the toll multiple (K3). K2 reject and material: DSR ranking is put to Hussain. K3: its median sizes the toll-multiple question for Hussain whichever way K1 and K2 go.
+
+## 5. Step 4: results, against the pre-registration 553ecab1
+
+**Gate.** `scripts/mc_r_cl1076_heldout.py`, committed alone at 8b1508b2 and run after that commit (re-run as v2 0ffd20da, below), 1,000 worlds a cell, fixed seeds 1076 and 20261204, fresh seed 20261205 reported. Before the scored run, a 3-world smoke run checked only that it executes (it first stopped on `deflated_sharpe`'s refusal to deflate one trial, and the gate scores a one-trial rule by its PSR, as the module requires; that change is in the committed gate). Nothing was scored before 8b1508b2.
+
+**Gate v2.** The results landing was refused because 8b1508b2's R24 literal did not declare its RED plants, GREEN twins, shared path and seeds in the keys `tools/r24_conformance.py` reads. `scripts/mc_r_cl1076_heldout_v2.py` is that gate with those keys added and no logic, world, criterion or figure changed (its own commit, 0ffd20da). It was re-run after that commit on the same seeds: every rejection rate, every median difference and the verdict equal the 8b1508b2 run on both fixed seeds and the fresh one. The old gate is not edited.
+
+### 5.1 The criteria
+
+Rejection rates (the share of worlds the test rejects at 0.025), at N = 30 / 45 / 60 / 90:
+
+| World | seed 1076 | seed 20261204 | fresh 20261205 | Criterion |
+|---|---|---|---|---|
+| W0 K1 size | 0.028 / 0.026 / 0.028 / 0.036 | 0.027 / 0.021 / 0.020 / 0.022 | 0.024 / 0.029 / 0.024 / 0.031 | C1 <= 0.07: **PASS** |
+| W1 K1 power | 0.534 / 0.716 / **0.833** / 0.947 | 0.503 / 0.676 / **0.810** / 0.934 | 0.533 / 0.710 / 0.817 / 0.943 | C4 >= 0.80 from N = 60 |
+| W2 K1 harm | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | C2 <= 0.07: **PASS** |
+| W3 K2 size | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | C3 <= 0.07: **PASS** |
+| W4 K2 power | 0.040 / 0.052 / 0.084 / 0.116 | 0.052 / 0.059 / 0.095 / 0.139 | 0.038 / 0.062 / 0.093 / 0.139 | C5 >= 0.80: **FAIL at every N** |
+
+Median paired difference net(K1) - net(twin) per window: W0 -0.07 / -0.17 points (no effect, as planted), W1 +9.5 / +9.2 points (the turnover saving at 14 bps), W2 -264 / -263 points (the band destroys a fast signal, as planted; the test never calls it better).
+
+**Verdict, as section 4.4 wrote it:** C1, C2 and C3 pass; **no N in the grid satisfies C4 and C5 together, so the confirmatory read is NOT run, and that is the result.** Nothing about the gate or the criteria is changed to accommodate it (R3).
+
+### 5.2 What the result means
+
+1. **K2 (deflated-Sharpe ranking) cannot be tested at any feasible size.** Even where its advantage is planted (trials 1-200, expected-max inflation), the ranking difference is detected in 4-14% of worlds at 30-90 windows. A real advantage of this size would never be seen at the replay rate (about 6 usable windows a day). K2 is **dropped as untestable on this record**, not as wrong. Its size is clean (W3: 0 of 1,000; with equal trials the deflation is a monotone of the raw Sharpe, so the ranks are identical).
+2. **K1 (buy/hold band) is testable**: size 0.020-0.036, never fooled by the harm plant, power 0.81-0.83 at 60 windows on both fixed seeds and the fresh one. Section 4.4 tied it to K2's N, so it does not run under this pre-registration. **Running K1 alone needs a NEW pre-registration**, committed alone and disclosed as made after this gate: its own N (60, from this gate's W1, derived from the simulation), level 0.05 (no second test to split with), same arms, guard, materiality and read window. That is the next act, not taken here (R3: a pre-registration is not edited after its gate reads).
+3. **K3 is unaffected** (descriptive, no criterion): it reads on the same unseen windows whenever they are read, and its median sizes the toll-multiple question for Hussain.
+4. **Prediction misses and hits (3.5).** K2: predicted "no better than raw", but the gate shows it would not be measurable either way. K1 and K3: not yet read.
+
+**Agreement:** the three legs agree that **the swing book's held-out loss has two different causes**: the code (step 1: crypto loses before cost at 220 bps; equity rules are positive after cost but trail buy-and-hold at 21% exposure), the vault (R-CL695-3: the strategies are exposure cuts with no detectable timing; R-CL695-1 declined the overlay), and the research (section 2: selection decays in-sample winners; cost erases technical-rule profits at far lower cost than ours). They agree that **turnover is the cost lever** (step 1's +0.62; Novy-Marx and Velikov; the gate's W1). They **DISAGREE on the toll gate**: the code's 1.0 floor was chosen a priori as "the arithmetic floor", but the store shows that 1.0 on the selection span lands held-out capture at 0.96x cost, and the research (selection decay) says why. **Why they disagree: an assumption the store has since overturned** (the multiple does not account for the selection span's inflation). Resolving it changes a number in a decision path, so it is Hussain's.
