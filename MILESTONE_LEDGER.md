@@ -119387,3 +119387,8 @@ RULINGS: CL-955 RULED by Hussain, *"yes"* (R-CL955-1: re-measure the six run-sta
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: the deferred-ask tracker before R-CL616-7's switch — `CL-616`; R-CL22-1's larger leak check before it is asked again — `CL-22`; the six shadow-exit lines' checks before they are presented — `R-CL920-1`
+*Dated note, 2026-12-04 (session amos-assistant) — CL-695 RULED by Hussain, "dont adopt it, so your recommendation basically".* R-CL695-1 as item 5 above: no core-plus-overlay form; the question answered on point-in-time replay in a new four-step note (his "that is clear yes"). One row per note, because `tools/record_ruling.py` read the wrong quote for this row off the many-row RULINGS line above (it read "yes"); nothing was written from that reading.
+
+*Dated note, 2026-12-04 (session amos-assistant) — CL-989 RULED by Hussain, "yes".* R-CL989-1's trial-2 window as item 9 above: 7 days, within the USD 3.22 already authorised. Written apart for the same reason: the RULINGS line read for this row gave CL-935's quote; nothing was written from it.
+
+*Dated note, 2026-12-04 (session amos-assistant) — CL-616 RULED by Hussain, "D with a fix so you can ask one at a time but the queue should update with the second one right after than jumping onto the third".* R-CL616-7 only, as item 7 above: D, after a deferred-ask tracker is built; R-CL616-4, R-CL616-5 and R-CL616-6 stay open. Written apart for the same reason: the RULINGS line read for this row gave "yes"; nothing was written from it.
