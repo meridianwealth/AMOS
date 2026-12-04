@@ -133,13 +133,16 @@ def turnover_basis(bar_size: str) -> str:
     # across families"~~ described ONE cross-family minimum, which marked every
     # daily cell under ~25,000 bars cannot-test (R-CL949 F2). The reading is
     # now per family (`family_cell_reading`); this says what it is.
+    # F260 / CL-965 (2026-12-04): ~~"the six run-start entries (CL-965) get
+    # no reading"~~, true until R-CL955-1 re-measured the six in flips.
     head = ("per family, in completed round trips per bar: each family's own "
             "a-priori turnover (flips per bar) halved, the unit ratio "
             "measured at 2.00 on F198's cells; a family is marked can-test "
             "or cannot-test only at the bar size its turnover was measured "
             "on (daily for all but intraday_momentum 15m and "
-            "abnormal_day_momentum 8h), the six run-start entries (CL-965) "
-            "get no reading; untestable_cells are the cells no read family "
+            "abnormal_day_momentum 8h), an entry whose stated unit is not "
+            "flips gets no reading (CL-965; every entry is flips since "
+            "R-CL955-1); untestable_cells are the cells no read family "
             "can test; an a-priori estimate the pilot verifies, it gates "
             "nothing")
     if bar_size == "1d":
@@ -176,7 +179,9 @@ def family_cell_reading(regime_labels: Mapping, *, bar_size: str,
       evidence about the design planned; F5: daily priors are false-testable
       on 58% of untestable 1h rows).
     * `withheld`: {family: reason}: no reading at all, never a guessed
-      conversion (the six run-start entries while CL-965 holds the unit).
+      conversion (~~the six run-start entries while CL-965 holds the unit~~;
+      F260 / CL-965, 2026-12-04: any entry whose `TurnoverBasis.unit` is not
+      flips, `turnover_basis.withheld`; none since R-CL955-1).
 
     `untestable_cells` is the cells NO marked family can test, and None when
     no family is marked: "no reading" must not read as "every cell testable".

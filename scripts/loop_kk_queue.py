@@ -88,13 +88,22 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
 OUT = REPO / "data" / "forward" / "loop_kk_queue.json"
 
-TURNOVER = {  # Phase 1 measurement, addendum 99; a-priori for BTC, declared
-    "stretch_reversion": 0.0207, "seasonality": 0.0483,
-    "rsi_reversion": 0.0125, "breakout": 0.0271,
+# ~~`{"stretch_reversion": 0.0207, "seasonality": 0.0483, "rsi_reversion":
+# 0.0125, "breakout": 0.0271}`~~ *(F260 / CL-965, R-CL955-1 RULED, ledger
+# addendum 1609, 2026-12-04:)* those were Phase-1 RUN STARTS, which the
+# `completed_trips_prior` call below halved a second time. Re-measured in
+# position FLIPS per bar on the same ETF basket; the same figures as
+# `loop_background.TURNOVER`, which tests/test_cl965_turnover_remeasure.py
+# holds this copy to.
+TURNOVER = {  # flips per bar, addendum 99's ETF basket; a-priori for BTC, declared
+    "stretch_reversion": 0.0383, "seasonality": 0.0954,
+    "rsi_reversion": 0.0205, "breakout": 0.0478,
 }
-TURNOVER_BASIS = ("derived from data: Phase 1 per-family turnover "
-                  "(addendum 99; scripts/phase1_measurements.py); an "
-                  "a-priori estimate for BTC-USD, verified by the pilot")
+TURNOVER_BASIS = ("derived from data: position flips per bar of each "
+                  "family's GRID candidate on addendum 99's ETF basket, "
+                  "re-measured 2026-12-04 by scripts/measure_turnover_table.py "
+                  "(R-CL955-1); an a-priori estimate for BTC-USD, verified by "
+                  "the pilot")
 
 #: Per-family E-field text, each line the E15a convention's own words.
 E_FIELDS = {

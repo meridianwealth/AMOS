@@ -140,7 +140,14 @@ def test_red_plant_the_loop_tables_name_each_prior_basis():
     assert on["abnormal_day_momentum"] == "8h"
     assert {f for f, b in on.items() if b != "1d"} == {
         "intraday_momentum", "abnormal_day_momentum"}
-    assert tuple(sorted(held)) == RUN_START_SIX
+    # ~~`assert tuple(sorted(held)) == RUN_START_SIX`~~ and ~~`assert all(
+    # "CL-965" in why for why in held.values())`~~ *(F260 / CL-965, 2026-12-04,
+    # session A5: R-CL955-1 RULED, ledger addendum 1609, re-measured the six
+    # in flips, which addendum 1571 named as this set's lift. The set is now
+    # READ from each entry's stated unit, so it is asserted against that.)*
+    from adaptive_apex.research.turnover_basis import withheld
+    assert held == withheld(lb.TURNOVER_BASIS)
+    assert all(lb.TURNOVER_BASIS[f].unit == "flips" for f in RUN_START_SIX)
     assert all("CL-965" in why for why in held.values())
 
 

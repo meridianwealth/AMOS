@@ -21,7 +21,10 @@ EVERY NUMBER'S BASIS
   return > 0, exit <= 0, candidate N=252 (cutoff 2026-08-25). The sweep
   {63,126,189,252} is pre-registered and NOT run: every swept variant would
   be its own counted trial.
-* Family turnover 0.0176 trips/bar: the Phase 1 measurement (addendum 99),
+* Family turnover ~~0.0176 trips/bar: the Phase 1 measurement (addendum 99),~~
+  *(F260 / CL-965, 2026-12-04: 0.0176 was a Phase-1 run-start figure;
+  re-measured as 0.0250 position flips per bar on addendum 99's ETF basket,
+  R-CL955-1)*
   measured on the session-market universe; for BTC-USD it is the same
   A-PRIORI estimate, declared as such — the pilot verifies the ACTUAL count,
   which is R-CL-22's division of labour.
@@ -90,7 +93,11 @@ OUT = REPO / "data" / "forward" / "loop_first_pass.json"
 FAMILY = "ts_momentum"
 CANDIDATE = {"N": 252}
 CONVENTION_CUTOFF = "2026-08-25"
-TRIPS_PER_BAR = 0.0176          # ts_momentum's position FLIPS per bar (Phase 1)
+#: ~~`0.0176  # ts_momentum's position FLIPS per bar (Phase 1)`~~ was Phase-1
+#: run starts, halved a second time below (CL-965). F260 / R-CL955-1: re-measured
+#: in flips on the ETF basket (scripts/measure_turnover_table.py, 2026-12-04),
+#: equal to loop_background.TURNOVER["ts_momentum"] (held by test_cl965).
+TRIPS_PER_BAR = 0.0250          # ts_momentum's position FLIPS per bar, ETF basket
 #: F254 / CL-937: the data gate's prior in COMPLETED round trips per bar, the
 #: flips figure above through the gate's one conversion (two flips per trip).
 GATE_TRIPS_PER_BAR = completed_trips_prior(TRIPS_PER_BAR)

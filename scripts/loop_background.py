@@ -794,14 +794,23 @@ EFFECTS = (("trend", "ts_momentum"), ("value", "stretch_reversion"),
            # CL-777 wave 4 (2026-11-20, R-CL577-1): fx 1d and 8h, and fx 8h (`rule_library.ADMITTED_SCOPE`).
            ("abnormal_rise_fx", "abnormal_rise_fx"),
            ("abnormal_day_momentum", "abnormal_day_momentum"))
-# R1 — BASIS for every figure: derived from data. Trips/bar measured
+# R1 — BASIS for every figure: derived from data. ~~Trips/bar measured
 # 2026-09-01 as position flips per bar of each family's GRID candidate
 # over six cached series (AMD, AAPL, MSFT, XOM, BTC, ETH), the same
 # definition as addendum 99's Phase-1 measurement (validated: ma_cross
-# re-measures 0.0246 on this basket vs the 0.0221 recorded then).
-TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
-            "seasonality": 0.0483, "rsi_reversion": 0.0125,
-            "breakout": 0.0271, "ma_cross": 0.0221,
+# re-measures 0.0246 on this basket vs the 0.0221 recorded then).~~
+# *(Struck 2026-12-04, F260 / CL-965, R-CL955-1 RULED by Hussain, ledger
+# addendum 1609, "yes":)* six entries were addendum 99's Phase-1 RUN STARTS
+# on the ETF basket, not flips (R-CL955 F2), and the validation compared the
+# two units. Every entry is now in position FLIPS per bar of its GRID
+# candidate, and its basket, bar size, date and reproducing script are DATA
+# in `TURNOVER_BASIS` below, which a converter reads; `TURNOVER_TRACE` pins
+# the code each figure was measured on. The six ~~0.0176, 0.0207, 0.0483,
+# 0.0125, 0.0271, 0.0221~~ (run starts) are re-measured in flips on their OWN
+# basket, the ETFs (`scripts/measure_turnover_table.py`).
+TURNOVER = {"ts_momentum": 0.0250, "stretch_reversion": 0.0383,
+            "seasonality": 0.0954, "rsi_reversion": 0.0205,
+            "breakout": 0.0478, "ma_cross": 0.0339,
             "ma_crossover": 0.0054, "stoch_rsi": 0.0743,
             "bollinger_squeeze": 0.0153, "macd": 0.0827,
             "hull_ma": 0.1079, "log_corridor": 0.0024,
@@ -829,6 +838,109 @@ TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
             # bars: 0.0487, 0.0525, 0.0501, 0.0708, the median (8h reads 0.0522). abnormal_day_momentum, PER 8h
             # BAR, its only cell: 0.0124, 0.0084, 0.0058, 0.0128, the median.
             "abnormal_rise_fx": 0.0513, "abnormal_day_momentum": 0.0104}
+#: F260 / CL-955, CL-965 (R-CL955-1 RULED, ledger addendum 1609): what each
+#: `TURNOVER` figure IS, as data a converter reads (VIM 1.19: a number and its
+#: reference together), never a comment alone. R1 - BASIS: each label is read
+#: from the measurement that made the figure (the comments above, the commits
+#: they cite); `scripts/measure_turnover_table.py` re-ran every entry it can
+#: on 2026-12-04 (artifacts/cl965_turnover/remeasure_2026-12-04.json).
+from adaptive_apex.research.turnover_basis import (  # noqa: E402
+    TurnoverBasis as _TB, withheld as _turnover_withheld)
+_SIX_NAMES = ("AMD.US", "AAPL.US", "MSFT.US", "XOM.US", "BTC-USD.CC", "ETH-USD.CC")
+_ETF5 = ("EFA", "GSG", "IEF", "SPY", "VNQ")
+_FX4 = ("EURUSD.FOREX", "USDJPY.FOREX", "GBPUSD.FOREX", "CHFZAR.FOREX")
+_MEASURE = "scripts/measure_turnover_table.py"
+_ETF_FILE = "artifacts/gtaa5_basket_prices_raw.csv"
+_SIX_0901 = ("measured 2026-09-01 with no script committed (8529976b); reproduced on this basis by "
+             "research/measure_cl955_turnover_staleness.py (R-CL955 F1) and by " + _MEASURE)
+TURNOVER_BASIS = {
+    # R-CL955-1: re-measured 2026-12-04 in flips on addendum 99's own basket,
+    # the frozen ETF prices, aligned (`run_specifications.series_for`), 4,800
+    # bars per name after warm-up. Replaces Phase-1 run starts (CL-965).
+    **{_f: _TB(unit="flips", basket=_ETF5, source="frozen", bar_size="1d", window=None,
+               aggregate="pooled", measured="2026-12-04", script=_MEASURE,
+               note=("re-measured in flips on addendum 99's ETF basket (" + _ETF_FILE + "), R-CL955-1; "
+                     "the Phase-1 run-start figure it replaces is not a fixed fraction of a trip (R-CL955 E1)"))
+       for _f in ("breakout", "ma_cross", "rsi_reversion", "seasonality", "stretch_reversion",
+                  "ts_momentum")},
+    **{_f: _TB(unit="flips", basket=_SIX_NAMES, source="cache", bar_size="1d", window=None,
+               aggregate="pooled", measured="2026-09-01", script=_MEASURE, note=_SIX_0901)
+       for _f in ("ma_crossover", "stoch_rsi", "bollinger_squeeze", "macd", "hull_ma", "log_corridor",
+                  "vcp", "divergence")},
+    # dead_cat and martingale_dca: the same basis does NOT reproduce the
+    # recorded figure (2026-12-04: 0.0073 against 0.0084, 0.6272 against
+    # 0.6464; R-CL955 step 1's own record read 0.0073 and 0.6278). Not
+    # re-measured here: only the six were ruled; logged through the door as
+    # CL-1067 (F260, needs a ruling).
+    **{_f: _TB(unit="flips", basket=_SIX_NAMES, source="cache", bar_size="1d", window=None,
+               aggregate="pooled", measured="2026-09-01", script=_MEASURE,
+               note=_SIX_0901 + ("; NOT reproduced on this basis 2026-12-04 (CL-1067): see "
+                                     "artifacts/cl965_turnover/remeasure_2026-12-04.json"))
+       for _f in ("dead_cat", "martingale_dca")},
+    "rsi2_trend": _TB(unit="flips", basket=_SIX_NAMES, source="cache", bar_size="1d", window=None,
+                      aggregate="pooled", measured="2026-11-02", script=_MEASURE,
+                      note="CL-473 (0e1ead1f), measured the same way on the six names"),
+    "intraday_momentum": _TB(unit="flips", basket=_SIX_NAMES, source="cache", bar_size="15m",
+                             window=20000, aggregate="median", measured="2026-11-03",
+                             script="scripts/measure_cl517_mechanics.py",
+                             note=("CL-517; artifacts/cl517_intraday_2026-11-03/mechanics.json; not re-run "
+                                   "by " + _MEASURE + ", which reads daily closes only")),
+    "opex_week": _TB(unit="flips", basket=_SIX_NAMES[:4], source="cache", bar_size="1d", window=6000,
+                     aggregate="median", measured="2026-11-06", script=_MEASURE,
+                     note="CL-577 (cee38277), the names it is hunted on among the six"),
+    "nr7_close": _TB(unit="flips", basket=_SIX_NAMES[:4], source="cache", bar_size="1d", window=6000,
+                     aggregate="median", measured="2026-11-06", script="scripts/run_rule_bench.py",
+                     note=("CL-577 (cee38277): the bench's position paths over its last 6,000 bars (TAIL); "
+                           "the bench records trades per year, not this figure, and the rule reads each bar's "
+                           "range, so " + _MEASURE + " (closes only) cannot reproduce it: it reads 0 flips")),
+    "abnormal_drop": _TB(unit="flips", basket=_SIX_NAMES[4:], source="cache", bar_size="1d", window=6000,
+                         aggregate="median", measured="2026-11-06", script=_MEASURE,
+                         note="CL-577 (cee38277), the names it is hunted on among the six"),
+    "abnormal_fall_fx": _TB(unit="flips", basket=_FX4, source="cache", bar_size="1d", window=6000,
+                            aggregate="median", measured="2026-11-18", script=_MEASURE,
+                            note="CL-777 wave 3 (111def18); 8h reads 0.0492, not this entry"),
+    "abnormal_rise_fx": _TB(unit="flips", basket=_FX4, source="cache", bar_size="1d", window=6000,
+                            aggregate="median", measured="2026-11-20", script=_MEASURE,
+                            note="CL-777 wave 4 (016c6e5f); 8h reads 0.0522, not this entry"),
+    "abnormal_day_momentum": _TB(unit="flips", basket=_FX4, source="cache", bar_size="8h", window=None,
+                                 aggregate="median", measured="2026-11-20",
+                                 script="scripts/run_rule_bench.py",
+                                 note=("CL-777 wave 4 (016c6e5f), from the bench records under artifacts/"
+                                       "rule_programme_wave4_2026-11-20/bench (the bench records trades per "
+                                       "year, not this figure); not re-run by " + _MEASURE + ", which reads "
+                                       "daily closes only")),
+}
+#: F260 / CL-965 (R-CL955-1, "the sealed trace test"): R-CL955 E2's trace TF
+#: (`turnover_basis.rule_trace`) of the code each figure describes, pinned
+#: 2026-12-04 when every reproducible entry was re-run on it. A rule, helper
+#: or candidate edit moves it and `tests/test_cl965_turnover_remeasure.py`
+#: fails until the entry is re-measured with its script and re-pinned.
+TURNOVER_TRACE = {
+    "abnormal_day_momentum": "655b43e83f9df86d73a6bb7df3a028e8b05808bcf15787473a8a7656470e2c14",
+    "abnormal_drop": "76ba75534359c5131fe26cceb7524079c10e59ae8645d787cad68cdc9d379d1c",
+    "abnormal_fall_fx": "7b20cdb4dd13d7509f515f989877fa0398943c11675893690b480558dff96667",
+    "abnormal_rise_fx": "5d7cd18d7ee63b8ef27687f0be1760945374f632ab337e28848649a4d24720cb",
+    "bollinger_squeeze": "96a96ef6a8f586fc79b971a0b992783526b7f1cd2755da816a1a995505415863",
+    "breakout": "b56189bfb7adfe4e2495cb6b5e248e255209be0897c772f7f5273fb5096e4212",
+    "dead_cat": "6f3a375392e269af04ad9043a4dc242c7c1aed5f03dfe41ae9972a4f4b0e9068",
+    "divergence": "ba560e52abe8793e7bf5aa83501ebe169cc018d0f3139350417b7b8a5fab5200",
+    "hull_ma": "a79b230836b28f68c22d1fceb386ee66b89e6f129144860955519f7bfe44b4b1",
+    "intraday_momentum": "efdbb0652949060a9e208810d096752c54d905957c5fd2c16cfde47d3f0b2798",
+    "log_corridor": "406f43964ba3c7501e1879da5a0e4cd2cd341f63b0b1a7a237254329a695c3b2",
+    "ma_cross": "130505edc66a570a0007c1a787ea04e127ada032906faa447a7d098e60991d76",
+    "ma_crossover": "735b64115a4e231c14a28ed5ef5095899b959dc7f835c9a2610a5f2b30e0104a",
+    "macd": "7bd150518c149e4d9be3f20a17752d77405dae4d3d063197f74c685b6974864f",
+    "martingale_dca": "0ae1fac89893a78dd3acdca9c50e1e5ee5181e2b5191111b679fa805ceeca23f",
+    "nr7_close": "4c13f3aa01cb6357f69cbbecdf6852976245eddca200130b8dcba5b841901259",
+    "opex_week": "e62a00c0155cb9c38d63343c0e1d107696e6804ac12ab36e5840835f492996ca",
+    "rsi2_trend": "caa9e6113f4f1cb23670fd8e9dd2e1aeaecf864caa36d9aff7bfcc1d167620e3",
+    "rsi_reversion": "c2f9926b8bfffada8d98c525c3854082db33642e6b81e1441dda898bb680ab50",
+    "seasonality": "0b14415f49586362ec2c91e88cf1a1d96502e6b7d33a6c6c43c1c7df96498f09",
+    "stoch_rsi": "4fdec743e532025e67d58a783d3d21fad5167f37db2747544188a73695bf3a1a",
+    "stretch_reversion": "a294a2bca83d06bb131aad0cf8c44c0171af4d11060762089a61aa8100b0556c",
+    "ts_momentum": "7b08ffdee1e331c705fa00e81c1ce1bf9f3e460c7e7e5c0aa7ce6f47508248f0",
+    "vcp": "69c77d71f2e505c144fc7cc5417a1991ceb24f945c82e5c9987b5f5cbc09402e",
+}
 #: F254 / CL-937 (R-CL895-1 option C, PROVISIONAL, ledger 0766b79b): the data
 #: gate's a-priori prior in COMPLETED round trips per bar, the ONE figure the
 #: loop and `health/drill_real` hand `data_gate.evaluate`. ~~`min(TURNOVER.
@@ -844,20 +956,23 @@ GATE_TRIPS_PER_BAR = _completed_trips_prior(min(TURNOVER.values()))
 #: table's own comments above: every entry daily except `intraday_momentum`
 #: ("PER 15m BAR", CL-517) and `abnormal_day_momentum` ("PER 8h BAR", CL-777
 #: wave 4). No figure is new.
-TURNOVER_MEASURED_ON = {**{_f: "1d" for _f in TURNOVER},
-                        "intraday_momentum": "15m",
-                        "abnormal_day_momentum": "8h"}
+#: ~~`{**{_f: "1d" for _f in TURNOVER}, "intraday_momentum": "15m",
+#: "abnormal_day_momentum": "8h"}`~~ *(F260 / CL-965, 2026-12-04: the same
+#: values, read now from each entry's basis, so the two cannot disagree)*
+TURNOVER_MEASURED_ON = {_f: _b.bar_size for _f, _b in TURNOVER_BASIS.items()}
 #: F258 / CL-949: the entries that get NO can-test reading while their unit is
 #: in dispute. R1 - BASIS: derived from data, R-CL955 F2 (research/R-CL955-
 #: turnover-table-four-steps.md): these six reproduce to four decimals as
 #: Phase-1 RUN STARTS on the ETFs, not flips, so halving them understates the
 #: family 2x (the CL-949 gate's P-UNIT plant: missed 31% to 38%). Lifted when
 #: CL-965 or CL-955 makes the table's unit true of every entry.
-TURNOVER_UNIT_IN_DISPUTE = {
-    _f: ("turnover unit in dispute (CL-965): a Phase-1 run-start figure "
-         "(R-CL955 F2), not flips, so the halving would understate it")
-    for _f in ("breakout", "ma_cross", "rsi_reversion", "seasonality",
-               "stretch_reversion", "ts_momentum")}
+#: ~~`{_f: "turnover unit in dispute (CL-965): ..." for _f in ("breakout",
+#: "ma_cross", "rsi_reversion", "seasonality", "stretch_reversion",
+#: "ts_momentum")}`~~ *(lifted 2026-12-04, F260 / CL-965: the six are
+#: re-measured in flips, R-CL955-1. The set is now READ from the bases: any
+#: entry whose unit is not flips is withheld, so a future one cannot be
+#: halved silently.)*
+TURNOVER_UNIT_IN_DISPUTE = _turnover_withheld(TURNOVER_BASIS)
 #: per-class declared cost interims, round-trip fraction
 #: `G09 CP-FABRIC-COST` (2026-10-02) — the published cost blocks, loaded ONCE
 #: per run and keyed by instrument.

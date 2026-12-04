@@ -94,10 +94,13 @@ def _mk_cfg(ticker):
 
 INSTRUMENTS = tuple(_mk_cfg(t) for t in ("EFA", "GSG", "IEF", "VNQ"))
 
-# The two families the KK-queue table lacks, added with their Phase 1
+# The two families the KK-queue table lacks, added with their ~~Phase 1~~
 # turnovers and convention E-fields so kq._screen_single can run them.
-kq.TURNOVER.setdefault("ts_momentum", 0.0176)
-kq.TURNOVER.setdefault("ma_cross", 0.0221)
+# ~~0.0176, 0.0221~~ (Phase-1 run starts; F260 / CL-965, R-CL955-1,
+# 2026-12-04): re-measured in flips per bar on the ETF basket, equal to
+# loop_background.TURNOVER (held by tests/test_cl965_turnover_remeasure.py).
+kq.TURNOVER.setdefault("ts_momentum", 0.0250)
+kq.TURNOVER.setdefault("ma_cross", 0.0339)
 kq.E_FIELDS.setdefault("ts_momentum", {
     "E9_entry": "trailing 252-bar return > 0 (E15a ts_momentum convention)",
     "E10_exit": "trailing 252-bar return <= 0 (same convention, same line)",
