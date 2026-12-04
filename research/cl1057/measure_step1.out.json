@@ -1,0 +1,1066 @@
+{
+ "live_root": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+ "source": "bg_failures.jsonl + bg_passes.jsonl",
+ "failures_by_class_interval": {
+  "commodity|1d": {
+   "cells": 37,
+   "instruments": 4,
+   "cost_read": 28,
+   "cost_pass": 21,
+   "cost_pass_share": 0.75,
+   "median_cost_sr_per_year": 0.0413,
+   "median_ceiling": 0.0727,
+   "median_cost_over_ceiling": 0.596,
+   "suff_read": 28,
+   "suff_pass": 2,
+   "suff_branch": {
+    "null": 23,
+    "mintrl": 3,
+    "never": 2
+   },
+   "top_families": [
+    [
+     "breakout",
+     5
+    ],
+    [
+     "ma_crossover",
+     5
+    ],
+    [
+     "ts_momentum",
+     5
+    ],
+    [
+     "bollinger_squeeze",
+     4
+    ],
+    [
+     "vcp",
+     4
+    ]
+   ]
+  },
+  "crypto|15m": {
+   "cells": 114,
+   "instruments": 16,
+   "cost_read": 70,
+   "cost_pass": 0,
+   "cost_pass_share": 0.0,
+   "median_cost_sr_per_year": 3.8813,
+   "median_ceiling": 0.2726,
+   "median_cost_over_ceiling": 15.8905,
+   "suff_read": 70,
+   "suff_pass": 0,
+   "suff_branch": {
+    "null": 64,
+    "mintrl": 6
+   },
+   "top_families": [
+    [
+     "log_corridor",
+     45
+    ],
+    [
+     "seasonality",
+     34
+    ],
+    [
+     "ma_crossover",
+     21
+    ],
+    [
+     "divergence",
+     8
+    ],
+    [
+     "stretch_reversion",
+     4
+    ]
+   ]
+  },
+  "crypto|1d": {
+   "cells": 228,
+   "instruments": 114,
+   "cost_read": 72,
+   "cost_pass": 12,
+   "cost_pass_share": 0.1667,
+   "median_cost_sr_per_year": 0.2664,
+   "median_ceiling": 0.1734,
+   "median_cost_over_ceiling": 1.8094,
+   "suff_read": 72,
+   "suff_pass": 0,
+   "suff_branch": {
+    "null": 21,
+    "never": 45,
+    "mintrl": 6
+   },
+   "top_families": [
+    [
+     "hull_ma",
+     45
+    ],
+    [
+     "breakout",
+     36
+    ],
+    [
+     "macd",
+     34
+    ],
+    [
+     "stoch_rsi",
+     29
+    ],
+    [
+     "seasonality",
+     27
+    ]
+   ]
+  },
+  "crypto|1h": {
+   "cells": 561,
+   "instruments": 60,
+   "cost_read": 109,
+   "cost_pass": 10,
+   "cost_pass_share": 0.0917,
+   "median_cost_sr_per_year": 0.6467,
+   "median_ceiling": 0.1927,
+   "median_cost_over_ceiling": 6.2721,
+   "suff_read": 109,
+   "suff_pass": 0,
+   "suff_branch": {
+    "null": 103,
+    "mintrl": 6
+   },
+   "top_families": [
+    [
+     "ma_crossover",
+     256
+    ],
+    [
+     "log_corridor",
+     224
+    ],
+    [
+     "ts_momentum",
+     25
+    ],
+    [
+     "bollinger_squeeze",
+     21
+    ],
+    [
+     "vcp",
+     16
+    ]
+   ]
+  },
+  "crypto|4h": {
+   "cells": 691,
+   "instruments": 91,
+   "cost_read": 66,
+   "cost_pass": 15,
+   "cost_pass_share": 0.2273,
+   "median_cost_sr_per_year": 0.2325,
+   "median_ceiling": 0.1153,
+   "median_cost_over_ceiling": 1.4789,
+   "suff_read": 66,
+   "suff_pass": 0,
+   "suff_branch": {
+    "null": 60,
+    "mintrl": 4,
+    "never": 2
+   },
+   "top_families": [
+    [
+     "ma_crossover",
+     309
+    ],
+    [
+     "ts_momentum",
+     114
+    ],
+    [
+     "ma_cross",
+     102
+    ],
+    [
+     "bollinger_squeeze",
+     42
+    ],
+    [
+     "log_corridor",
+     37
+    ]
+   ]
+  },
+  "crypto|8h": {
+   "cells": 553,
+   "instruments": 77,
+   "cost_read": 61,
+   "cost_pass": 19,
+   "cost_pass_share": 0.3115,
+   "median_cost_sr_per_year": 0.4575,
+   "median_ceiling": 0.2366,
+   "median_cost_over_ceiling": 2.6089,
+   "suff_read": 61,
+   "suff_pass": 3,
+   "suff_branch": {
+    "null": 37,
+    "mintrl": 6,
+    "never": 18
+   },
+   "top_families": [
+    [
+     "breakout",
+     131
+    ],
+    [
+     "ts_momentum",
+     119
+    ],
+    [
+     "ma_cross",
+     91
+    ],
+    [
+     "bollinger_squeeze",
+     67
+    ],
+    [
+     "ma_crossover",
+     43
+    ]
+   ]
+  },
+  "fx|15m": {
+   "cells": 23,
+   "instruments": 8,
+   "cost_read": 23,
+   "cost_pass": 0,
+   "cost_pass_share": 0.0,
+   "median_cost_sr_per_year": 13.7834,
+   "median_ceiling": 0.2996,
+   "median_cost_over_ceiling": 43.3811,
+   "suff_read": 23,
+   "suff_pass": 2,
+   "suff_branch": {
+    "null": 22,
+    "never": 1
+   },
+   "top_families": [
+    [
+     "ma_crossover",
+     10
+    ],
+    [
+     "log_corridor",
+     9
+    ],
+    [
+     "divergence",
+     2
+    ],
+    [
+     "rsi_reversion",
+     1
+    ],
+    [
+     "stretch_reversion",
+     1
+    ]
+   ]
+  },
+  "fx|1d": {
+   "cells": 620,
+   "instruments": 125,
+   "cost_read": 298,
+   "cost_pass": 66,
+   "cost_pass_share": 0.2215,
+   "median_cost_sr_per_year": 0.122,
+   "median_ceiling": 0.0688,
+   "median_cost_over_ceiling": 1.8941,
+   "suff_read": 298,
+   "suff_pass": 9,
+   "suff_branch": {
+    "null": 138,
+    "mintrl": 106,
+    "never": 54
+   },
+   "top_families": [
+    [
+     "stretch_reversion",
+     89
+    ],
+    [
+     "rsi_reversion",
+     89
+    ],
+    [
+     "divergence",
+     66
+    ],
+    [
+     "ma_crossover",
+     59
+    ],
+    [
+     "vcp",
+     56
+    ]
+   ]
+  },
+  "fx|1h": {
+   "cells": 54,
+   "instruments": 7,
+   "cost_read": 54,
+   "cost_pass": 0,
+   "cost_pass_share": 0.0,
+   "median_cost_sr_per_year": 2.4652,
+   "median_ceiling": 0.2335,
+   "median_cost_over_ceiling": 12.9746,
+   "suff_read": 54,
+   "suff_pass": 0,
+   "suff_branch": {
+    "null": 52,
+    "mintrl": 2
+   },
+   "top_families": [
+    [
+     "ma_crossover",
+     18
+    ],
+    [
+     "log_corridor",
+     12
+    ],
+    [
+     "ts_momentum",
+     9
+    ],
+    [
+     "ma_cross",
+     8
+    ],
+    [
+     "bollinger_squeeze",
+     7
+    ]
+   ]
+  },
+  "fx|4h": {
+   "cells": 143,
+   "instruments": 32,
+   "cost_read": 142,
+   "cost_pass": 2,
+   "cost_pass_share": 0.0141,
+   "median_cost_sr_per_year": 0.9646,
+   "median_ceiling": 0.2037,
+   "median_cost_over_ceiling": 4.9023,
+   "suff_read": 142,
+   "suff_pass": 4,
+   "suff_branch": {
+    "null": 121,
+    "mintrl": 8,
+    "never": 13
+   },
+   "top_families": [
+    [
+     "rsi_reversion",
+     26
+    ],
+    [
+     "stretch_reversion",
+     18
+    ],
+    [
+     "divergence",
+     18
+    ],
+    [
+     "ma_crossover",
+     13
+    ],
+    [
+     "bollinger_squeeze",
+     12
+    ]
+   ]
+  },
+  "fx|8h": {
+   "cells": 124,
+   "instruments": 59,
+   "cost_read": 120,
+   "cost_pass": 12,
+   "cost_pass_share": 0.1,
+   "median_cost_sr_per_year": 0.5424,
+   "median_ceiling": 0.2065,
+   "median_cost_over_ceiling": 2.8156,
+   "suff_read": 120,
+   "suff_pass": 11,
+   "suff_branch": {
+    "null": 64,
+    "mintrl": 30,
+    "never": 26
+   },
+   "top_families": [
+    [
+     "stretch_reversion",
+     36
+    ],
+    [
+     "rsi_reversion",
+     30
+    ],
+    [
+     "divergence",
+     19
+    ],
+    [
+     "stoch_rsi",
+     11
+    ],
+    [
+     "seasonality",
+     9
+    ]
+   ]
+  },
+  "non_us_equity|15m": {
+   "cells": 13,
+   "instruments": 3,
+   "cost_read": 13,
+   "cost_pass": 0,
+   "cost_pass_share": 0.0,
+   "median_cost_sr_per_year": 29.7231,
+   "median_ceiling": 0.8154,
+   "median_cost_over_ceiling": 37.5009,
+   "suff_read": 13,
+   "suff_pass": 0,
+   "suff_branch": {
+    "null": 12,
+    "never": 1
+   },
+   "top_families": [
+    [
+     "rsi_reversion",
+     5
+    ],
+    [
+     "stretch_reversion",
+     3
+    ],
+    [
+     "log_corridor",
+     2
+    ],
+    [
+     "divergence",
+     2
+    ],
+    [
+     "stoch_rsi",
+     1
+    ]
+   ]
+  },
+  "non_us_equity|1d": {
+   "cells": 500,
+   "instruments": 87,
+   "cost_read": 312,
+   "cost_pass": 230,
+   "cost_pass_share": 0.7372,
+   "median_cost_sr_per_year": 0.0505,
+   "median_ceiling": 0.1176,
+   "median_cost_over_ceiling": 0.4824,
+   "suff_read": 312,
+   "suff_pass": 37,
+   "suff_branch": {
+    "null": 187,
+    "mintrl": 80,
+    "never": 45
+   },
+   "top_families": [
+    [
+     "seasonality",
+     50
+    ],
+    [
+     "divergence",
+     39
+    ],
+    [
+     "stretch_reversion",
+     38
+    ],
+    [
+     "ts_momentum",
+     36
+    ],
+    [
+     "stoch_rsi",
+     36
+    ]
+   ]
+  },
+  "non_us_equity|1h": {
+   "cells": 34,
+   "instruments": 11,
+   "cost_read": 34,
+   "cost_pass": 0,
+   "cost_pass_share": 0.0,
+   "median_cost_sr_per_year": 4.351,
+   "median_ceiling": 0.3652,
+   "median_cost_over_ceiling": 15.4931,
+   "suff_read": 34,
+   "suff_pass": 2,
+   "suff_branch": {
+    "null": 19,
+    "mintrl": 8,
+    "never": 7
+   },
+   "top_families": [
+    [
+     "rsi_reversion",
+     15
+    ],
+    [
+     "stretch_reversion",
+     10
+    ],
+    [
+     "seasonality",
+     4
+    ],
+    [
+     "stoch_rsi",
+     1
+    ],
+    [
+     "martingale_dca",
+     1
+    ]
+   ]
+  },
+  "non_us_equity|4h": {
+   "cells": 62,
+   "instruments": 26,
+   "cost_read": 62,
+   "cost_pass": 6,
+   "cost_pass_share": 0.0968,
+   "median_cost_sr_per_year": 0.9267,
+   "median_ceiling": 0.3598,
+   "median_cost_over_ceiling": 2.1619,
+   "suff_read": 62,
+   "suff_pass": 8,
+   "suff_branch": {
+    "null": 12,
+    "mintrl": 32,
+    "never": 18
+   },
+   "top_families": [
+    [
+     "rsi_reversion",
+     15
+    ],
+    [
+     "stretch_reversion",
+     14
+    ],
+    [
+     "divergence",
+     8
+    ],
+    [
+     "stoch_rsi",
+     6
+    ],
+    [
+     "ts_momentum",
+     4
+    ]
+   ]
+  },
+  "non_us_equity|8h": {
+   "cells": 38,
+   "instruments": 23,
+   "cost_read": 24,
+   "cost_pass": 5,
+   "cost_pass_share": 0.2083,
+   "median_cost_sr_per_year": 0.3435,
+   "median_ceiling": 0.1627,
+   "median_cost_over_ceiling": 1.8463,
+   "suff_read": 38,
+   "suff_pass": 3,
+   "suff_branch": {
+    "mintrl": 14,
+    "never": 24
+   },
+   "top_families": [
+    [
+     "stretch_reversion",
+     8
+    ],
+    [
+     "hull_ma",
+     7
+    ],
+    [
+     "stoch_rsi",
+     6
+    ],
+    [
+     "breakout",
+     5
+    ],
+    [
+     "rsi_reversion",
+     5
+    ]
+   ]
+  },
+  "us_equity|15m": {
+   "cells": 181,
+   "instruments": 19,
+   "cost_read": 173,
+   "cost_pass": 0,
+   "cost_pass_share": 0.0,
+   "median_cost_sr_per_year": 23.2705,
+   "median_ceiling": 0.5755,
+   "median_cost_over_ceiling": 36.0698,
+   "suff_read": 173,
+   "suff_pass": 19,
+   "suff_branch": {
+    "null": 162,
+    "never": 10,
+    "mintrl": 1
+   },
+   "top_families": [
+    [
+     "ma_crossover",
+     37
+    ],
+    [
+     "log_corridor",
+     35
+    ],
+    [
+     "rsi_reversion",
+     25
+    ],
+    [
+     "ma_cross",
+     25
+    ],
+    [
+     "breakout",
+     13
+    ]
+   ]
+  },
+  "us_equity|1d": {
+   "cells": 2213,
+   "instruments": 408,
+   "cost_read": 1673,
+   "cost_pass": 1236,
+   "cost_pass_share": 0.7388,
+   "median_cost_sr_per_year": 0.0492,
+   "median_ceiling": 0.1129,
+   "median_cost_over_ceiling": 0.4824,
+   "suff_read": 1673,
+   "suff_pass": 111,
+   "suff_branch": {
+    "null": 836,
+    "mintrl": 496,
+    "never": 341
+   },
+   "top_families": [
+    [
+     "seasonality",
+     250
+    ],
+    [
+     "stoch_rsi",
+     232
+    ],
+    [
+     "divergence",
+     220
+    ],
+    [
+     "stretch_reversion",
+     185
+    ],
+    [
+     "rsi_reversion",
+     166
+    ]
+   ]
+  },
+  "us_equity|1h": {
+   "cells": 186,
+   "instruments": 37,
+   "cost_read": 177,
+   "cost_pass": 0,
+   "cost_pass_share": 0.0,
+   "median_cost_sr_per_year": 4.115,
+   "median_ceiling": 0.3919,
+   "median_cost_over_ceiling": 11.5657,
+   "suff_read": 177,
+   "suff_pass": 20,
+   "suff_branch": {
+    "null": 141,
+    "mintrl": 21,
+    "never": 15
+   },
+   "top_families": [
+    [
+     "rsi_reversion",
+     35
+    ],
+    [
+     "ma_crossover",
+     25
+    ],
+    [
+     "stretch_reversion",
+     22
+    ],
+    [
+     "martingale_dca",
+     19
+    ],
+    [
+     "macd",
+     17
+    ]
+   ]
+  },
+  "us_equity|4h": {
+   "cells": 161,
+   "instruments": 70,
+   "cost_read": 155,
+   "cost_pass": 32,
+   "cost_pass_share": 0.2065,
+   "median_cost_sr_per_year": 0.5775,
+   "median_ceiling": 0.3321,
+   "median_cost_over_ceiling": 1.7388,
+   "suff_read": 155,
+   "suff_pass": 10,
+   "suff_branch": {
+    "null": 77,
+    "mintrl": 52,
+    "never": 26
+   },
+   "top_families": [
+    [
+     "stretch_reversion",
+     30
+    ],
+    [
+     "breakout",
+     21
+    ],
+    [
+     "stoch_rsi",
+     20
+    ],
+    [
+     "divergence",
+     19
+    ],
+    [
+     "rsi_reversion",
+     19
+    ]
+   ]
+  },
+  "us_equity|8h": {
+   "cells": 67,
+   "instruments": 48,
+   "cost_read": 34,
+   "cost_pass": 15,
+   "cost_pass_share": 0.4412,
+   "median_cost_sr_per_year": 0.3432,
+   "median_ceiling": 0.3162,
+   "median_cost_over_ceiling": 1.0216,
+   "suff_read": 64,
+   "suff_pass": 2,
+   "suff_branch": {
+    "null": 34,
+    "never": 30
+   },
+   "top_families": [
+    [
+     "stoch_rsi",
+     26
+    ],
+    [
+     "seasonality",
+     14
+    ],
+    [
+     "hull_ma",
+     14
+    ],
+    [
+     "macd",
+     13
+    ]
+   ]
+  }
+ },
+ "passes_by_class_interval": {
+  "crypto|1d": {
+   "cells": 1,
+   "instruments": 1,
+   "cost_read": 0,
+   "cost_pass": 0,
+   "cost_pass_share": null,
+   "median_cost_sr_per_year": null,
+   "median_ceiling": null,
+   "median_cost_over_ceiling": null,
+   "suff_read": 0,
+   "suff_pass": 0,
+   "suff_branch": {},
+   "top_families": [
+    [
+     "buy_and_hold",
+     1
+    ]
+   ]
+  },
+  "fx|1d": {
+   "cells": 7,
+   "instruments": 3,
+   "cost_read": 3,
+   "cost_pass": 3,
+   "cost_pass_share": 1.0,
+   "median_cost_sr_per_year": 0.0455,
+   "median_ceiling": 0.2852,
+   "median_cost_over_ceiling": 0.2611,
+   "suff_read": 3,
+   "suff_pass": 3,
+   "suff_branch": {
+    "null": 3
+   },
+   "top_families": [
+    [
+     "stretch_reversion",
+     5
+    ],
+    [
+     "stoch_rsi",
+     2
+    ]
+   ]
+  },
+  "non_us_equity|1d": {
+   "cells": 15,
+   "instruments": 13,
+   "cost_read": 2,
+   "cost_pass": 2,
+   "cost_pass_share": 1.0,
+   "median_cost_sr_per_year": 0.0711,
+   "median_ceiling": 0.1973,
+   "median_cost_over_ceiling": 0.3427,
+   "suff_read": 2,
+   "suff_pass": 2,
+   "suff_branch": {
+    "null": 2
+   },
+   "top_families": [
+    [
+     "buy_and_hold",
+     11
+    ],
+    [
+     "ma_cross",
+     2
+    ],
+    [
+     "breakout",
+     1
+    ],
+    [
+     "ma_crossover",
+     1
+    ]
+   ]
+  },
+  "us_equity|1d": {
+   "cells": 28,
+   "instruments": 28,
+   "cost_read": 2,
+   "cost_pass": 2,
+   "cost_pass_share": 1.0,
+   "median_cost_sr_per_year": 0.0432,
+   "median_ceiling": 0.1419,
+   "median_cost_over_ceiling": 0.3046,
+   "suff_read": 2,
+   "suff_pass": 2,
+   "suff_branch": {
+    "null": 2
+   },
+   "top_families": [
+    [
+     "buy_and_hold",
+     22
+    ],
+    [
+     "ma_cross",
+     1
+    ],
+    [
+     "divergence",
+     1
+    ],
+    [
+     "macd",
+     1
+    ],
+    [
+     "rsi_reversion",
+     1
+    ]
+   ]
+  }
+ },
+ "totals": {
+  "failures": 7049,
+  "passes": 57,
+  "sub_day_failures": 3005,
+  "sub_day_passes": 0
+ },
+ "basket_lane_refusals": [],
+ "basket_lane_refusal_rows_raw_keys": [],
+ "cost_door_cl1061_corrected": {
+  "commodity|1d": {
+   "read": 28,
+   "pass_recorded": 21,
+   "pass_corrected": 21,
+   "median_corrected_ratio": 0.596
+  },
+  "crypto|15m": {
+   "read": 70,
+   "pass_recorded": 0,
+   "pass_corrected": 18,
+   "median_corrected_ratio": 1.3476
+  },
+  "crypto|1d": {
+   "read": 71,
+   "pass_recorded": 12,
+   "pass_corrected": 12,
+   "median_corrected_ratio": 1.8094
+  },
+  "crypto|1h": {
+   "read": 109,
+   "pass_recorded": 10,
+   "pass_corrected": 44,
+   "median_corrected_ratio": 1.0638
+  },
+  "crypto|4h": {
+   "read": 66,
+   "pass_recorded": 15,
+   "pass_corrected": 37,
+   "median_corrected_ratio": 0.5017
+  },
+  "crypto|8h": {
+   "read": 60,
+   "pass_recorded": 19,
+   "pass_corrected": 27,
+   "median_corrected_ratio": 1.2516
+  },
+  "fx|15m": {
+   "read": 23,
+   "pass_recorded": 0,
+   "pass_corrected": 0,
+   "median_corrected_ratio": 3.6789
+  },
+  "fx|1d": {
+   "read": 292,
+   "pass_recorded": 66,
+   "pass_corrected": 66,
+   "median_corrected_ratio": 1.8941
+  },
+  "fx|1h": {
+   "read": 54,
+   "pass_recorded": 0,
+   "pass_corrected": 8,
+   "median_corrected_ratio": 2.2006
+  },
+  "fx|4h": {
+   "read": 141,
+   "pass_recorded": 2,
+   "pass_corrected": 35,
+   "median_corrected_ratio": 1.663
+  },
+  "fx|8h": {
+   "read": 115,
+   "pass_recorded": 12,
+   "pass_corrected": 40,
+   "median_corrected_ratio": 1.3507
+  },
+  "non_us_equity|15m": {
+   "read": 13,
+   "pass_recorded": 0,
+   "pass_corrected": 0,
+   "median_corrected_ratio": 3.1802
+  },
+  "non_us_equity|1d": {
+   "read": 311,
+   "pass_recorded": 230,
+   "pass_corrected": 230,
+   "median_corrected_ratio": 0.4824
+  },
+  "non_us_equity|1h": {
+   "read": 34,
+   "pass_recorded": 0,
+   "pass_corrected": 5,
+   "median_corrected_ratio": 2.6278
+  },
+  "non_us_equity|4h": {
+   "read": 61,
+   "pass_recorded": 6,
+   "pass_corrected": 37,
+   "median_corrected_ratio": 0.7334
+  },
+  "non_us_equity|8h": {
+   "read": 22,
+   "pass_recorded": 5,
+   "pass_corrected": 12,
+   "median_corrected_ratio": 0.8857
+  },
+  "us_equity|15m": {
+   "read": 172,
+   "pass_recorded": 0,
+   "pass_corrected": 14,
+   "median_corrected_ratio": 3.0589
+  },
+  "us_equity|1d": {
+   "read": 1656,
+   "pass_recorded": 1236,
+   "pass_corrected": 1236,
+   "median_corrected_ratio": 0.4824
+  },
+  "us_equity|1h": {
+   "read": 172,
+   "pass_recorded": 0,
+   "pass_corrected": 26,
+   "median_corrected_ratio": 1.9616
+  },
+  "us_equity|4h": {
+   "read": 150,
+   "pass_recorded": 32,
+   "pass_corrected": 107,
+   "median_corrected_ratio": 0.5898
+  },
+  "us_equity|8h": {
+   "read": 34,
+   "pass_recorded": 15,
+   "pass_corrected": 25,
+   "median_corrected_ratio": 0.4901
+  }
+ }
+}
