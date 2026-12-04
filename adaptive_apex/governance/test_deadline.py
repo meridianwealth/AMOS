@@ -48,3 +48,82 @@ def with_plugin_path(env: Dict[str, str]) -> Dict[str, str]:
         parts.append(str(PLUGIN_DIR))
     out["PYTHONPATH"] = os.pathsep.join(parts)
     return out
+
+
+# ---------------------------------------------------------------------------
+# A child run that ENDS inside the deadline (F118 / CL-932, session A7, 2026-12-04; PROVISIONAL R-CL932-1,
+# research/R-CL932-nightly-smoke-budget-options.md sections 4-6).
+#
+# THE GAP. A test that runs a long child with `subprocess.run(capture_output=True, timeout=T)` has a bound
+# that may not end anything: the timeout kills only the direct child, then waits on the pipes, and a
+# grandchild still holding them keeps it waiting (measured in `release_gates._default_runner`, 2026-10-20:
+# three days). And if the deadline above fires first, its `_exit` runs no `finally`, so the child and the
+# test's scratch are left behind. `guarded_run` is the gate runner's cure, for a test: output to a FILE,
+# a new process group, and the whole tree killed at the bound. `nightly_reading` says where a cut run's
+# time went, from its own step stamps (`health/nightly_phases`).
+# ---------------------------------------------------------------------------
+
+def remaining_s(used_s: float, cleanup_s: float) -> int:
+    """Seconds a child may run inside this test's deadline: the deadline in force (`deadline_s()`, or
+    DEADLINE_S where it is disabled, so a plain run is bounded too) less what the test has used and less
+    the time its cleanup needs. Never below 1."""
+    limit = deadline_s() or DEADLINE_S
+    return max(1, int(limit - used_s - cleanup_s))
+
+
+def guarded_run(argv, *, cwd, env, bound_s: float, wait_after_kill_s: float = 30.0, wall=None) -> dict:
+    """Run `argv` with its output to a temporary FILE, in its own process group; at `bound_s` kill its
+    whole tree by PID (`release_gates.kill_tree`). Returns {rc, timed_out, seconds, out}; `out` is the
+    whole output, stdout and stderr together, decoded as UTF-8 with replacement. `rc` is None on a
+    timeout. The clock is the monotonic interval of this call; it decides nothing but the kill. `wall`, the
+    caller's clock (S8), stamps the cut as `cut_at` for `nightly_reading`; without it there is none."""
+    import subprocess
+    import tempfile
+    import time
+    from adaptive_apex.governance.release_gates import kill_tree
+    t0 = time.monotonic()
+    with tempfile.TemporaryFile() as out:
+        kw = ({"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt"
+              else {"start_new_session": True})
+        p = subprocess.Popen(list(argv), cwd=cwd, env=env, stdout=out, stderr=subprocess.STDOUT,
+                             stdin=subprocess.DEVNULL, **kw)
+        timed_out, cut_at = False, ""
+        try:
+            rc = p.wait(timeout=bound_s)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            cut_at = _stamp(wall) if wall is not None else ""
+            kill_tree(p.pid)
+            try:
+                p.wait(timeout=wait_after_kill_s)
+            except subprocess.TimeoutExpired:
+                pass
+            rc = None
+        out.seek(0)
+        text = out.read().decode("utf-8", errors="replace")
+    return {"rc": rc, "timed_out": timed_out, "seconds": round(time.monotonic() - t0, 1), "out": text,
+            "cut_at": cut_at}
+
+
+def _stamp(wall) -> str:
+    import datetime as _dt
+    from adaptive_apex.governance import close_phases as CP
+    return _dt.datetime.fromtimestamp(wall(), _dt.timezone.utc).strftime(CP.STAMP_FORMAT)
+
+
+def nightly_reading(result: dict, cut_at: str = "") -> str:
+    """Where a nightly run's time went, from the step stamps in its output: for a run cut at the bound,
+    the step open at the cut (a FLOOR) and the longest finished steps; otherwise the finished run's
+    longest steps. `cut_at` is the cut's stamp; by default the last stamp the run printed, so the open
+    step's floor is a LOWER bound. Says UNMEASURED when the output carries no stamps."""
+    from adaptive_apex.health import nightly_phases as NP
+    text = result.get("out") or ""
+    if result.get("timed_out"):
+        stamp = cut_at or result.get("cut_at") or ""
+        if not stamp:
+            import re
+            found = re.findall(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", text)
+            stamp = found[-1] if found else ""
+        if stamp:
+            text = text.rstrip("\n") + "\n" + NP.CUT + stamp + "\n"
+    return NP.report_line(text)
