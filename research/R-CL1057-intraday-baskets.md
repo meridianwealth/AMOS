@@ -129,3 +129,42 @@ running release carries part 2b.
   - the US 4h bar's session cut;
   - the ruled US members' sub-day correlation;
   - whether the 4h US cells that pass sufficiency differ from those that fail it.
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — research at each break, graded, quoted from full text (2026-12-04)
+
+The leg was run on 2026-12-04 by a research-leg agent. Every source marked "full text" was fetched and read in full
+in that run, and the quotes are verbatim from it. A source read only at its abstract is marked **ABSTRACT ONLY —
+NOT USED** and shapes nothing below. Already on our record: `research/R-CL697-sample-size-and-basket.md` section 6
+cites Grinold (1989) for sqrt(B / (1 + (B - 1) rho)), cited there but not quoted.
+
+| # | Grade | Source | Depth | Quoted (verbatim) | Bears on |
+|---|---|---|---|---|---|
+| 1 | A | Novy-Marx & Velikov, "A Taxonomy of Anomalies and their Trading Costs", *RFS* 2016 (read as NBER WP 20721, 2014; Novy-Marx discloses consulting for Dimensional Fund Advisors) | full text (WP) | p.20: *"The cost of trading the high-turnover strategies, at least when designed with complete disregard for trading costs, always exceeds 1% per month."* p.3: *"only two of the strategies that have more than 50% one-sided monthly turnover have significant net spreads"*. Table 3C, short-run reversals: gross 0.37, costs 1.65, net -1.28 (% a month). p.5: the spread *"does not account for the price impact of large trades"* | costs: high turnover turns a gross spread into a net loss |
+| 2 | A (argues the other way, narrowly) | Baltussen, Da, Lammers & Martens, "Hedging demand and market intraday momentum", *JFE* 142 (2021); replicates Gao et al. 2018 across 60+ futures | full text | p.386: *"Note that we do not consider transaction costs. Given that trading on market intraday momentum requires frequent rebalancing, the strategy as presented might not be exploitable to many investors"*; same page: *"exploiting the effect in the S&P 500 futures yields a positive net Sharpe ratio when we assume transaction cost equal to a tick"*; p.395: *"Sharpe ratios between 0.87 and 1.73"* | costs (an intraday edge can survive, in the most liquid futures at a tick); sessions (each class has its own common hours) |
+| 3 | A | Lo, "The Statistics of Sharpe Ratios", *FAJ* 58(4) (2002); Lo discloses AlphaSimplex | full text | p.40: *"in some cases, it is possible to derive a more precise estimator of an annual quantity by using monthly or daily data"*. p.42: *"Even with a monthly Sharpe ratio of only 1.00, the annualized (q = 12) robust Sharpe ratio estimator has an asymptotic variance that is 334 percent of VIID(q)."* Abstract: the Sharpe ratio *"can be overstated by as much as 65 percent because of the presence of serial correlation"* | breadth versus bars: sampling one span more often does not buy precision when returns are serially correlated |
+| 4 | B (seller: the CFA Institute, which sells the curriculum and exam; a derivation, not a measurement) | CFA Institute, "Technical Appendix to Analysis of Active Portfolio Management" | full text | p.3, eq. A14: *"BR = N / (1+(N−1)ρ) … so that for positive values of ρ, breadth is lower than the number of assets"*. Eq. A15: *"for positive values of ρ, the IC is adjusted upward."* | breadth: correlated members buy less than their count (A15 partly argues the other way) |
+| 5 | E (arXiv preprint v2, 2008; journal publication not verified) | Tóth & Kertész, "The Epps effect revisited", arXiv:0704.1099 | full text | Fig. 1, p.5: *"Several hours are needed for the correlation to reach its asymptotic value."* p.7: *"explaining the Epps effect merely as a result of the asynchronicity of ticks is not satisfactory."* Table 1: characteristic times of 420-1,320 s for NYSE pairs, 1993-2003 | sessions: intraday correlation is depressed below about 1.5-2.5 hours |
+| — | ABSTRACT ONLY — NOT USED | Polakow & Gebbie 2006; Sneddon 2020 (*JAM*); Buckle 2004 (*JAM*); Bailey & López de Prado 2012 (*J. Risk*) | abstract | — | — |
+| — | Not read | Gao et al. 2018; Lesmond, Schill & Zhou 2004; Frazzini, Israel & Moskowitz 2018; Epps 1979; Clarke et al. 2002 | — | — | — |
+
+Lesmond et al. and Frazzini et al. are quoted only second-hand inside #1 and are not used here.
+
+**What the sources settle, and what they do not.**
+
+- **Decided on A (#1).** In US equities, high-turnover rules usually turn a gross spread into a net loss. The
+  conditions were monthly rebalancing, 1963-2013, value-weighted deciles, and spread only, with no impact cost. A
+  sub-day rule turns over far more often. Applying the result to it is our extrapolation, not the source's. Our own
+  stores say the same at sub-day (section 1.2: corrected median cost ratios of 1.1 to 3.7 at 15m and 1h).
+- **The other way (#2, and #1 p.34).** Costs do not always win. An intraday momentum edge in S&P 500 futures keeps a
+  positive net Sharpe at a one-tick cost, and #1 reports net Sharpes of 0.74 and 0.58 for two high-turnover designs
+  after cost mitigation. The survivors are cost-aware designs in the most liquid instruments. Neither describes 3
+  single stocks or 2 FX crosses at our notionals.
+- **Decided on A (#3), shaped by B (#4).** More bars of the same span do not buy the precision of more years when
+  returns are serially correlated, which is the basket lane's own basis. Breadth from N correlated members is
+  N / (1 + (N - 1) rho). At our measured rho, that makes 3 US members worth about 2 (section 3).
+- **E (#5).** Intraday correlation is depressed at short bars and needs hours to settle. That matters at 15m and
+  1h, and much less at 4h and 8h. No source measures the bias of a basket that crosses sessions.
+- **Unsourced:** a cost-to-gross ratio for 15m-8h rules on 3 stocks or 2 FX pairs at our sizes. Our own section 1.2
+  is the only measurement.
