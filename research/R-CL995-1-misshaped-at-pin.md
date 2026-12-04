@@ -4,6 +4,9 @@ Session A2, worktree wt-A2, 2026-12-04. Base `29d9bce9`.
 
 **Four-step: step 3 of 4**
 
+(Declared, not hidden: the step-4 run is recorded in section 6. R-24 (c) does not admit the gate as a simulation leg, because it is deterministic on two pinned label sets and carries no fixed seed. It is not amended after its run, so this note stays LISTED until a run 2 conforms.)
+
+
 The route and the cause are in `research/R-CL995-cl132-gate-red.md`. This note runs the four steps for the ruling it asks.
 
 ## 1. The question
@@ -123,3 +126,35 @@ file. It is deterministic: no seed, because the inputs are the two pinned label 
 
 Materiality: the decision is binary (a row is excused or scored), so no effect size applies. Any miss of
 G1-G4 is RED, and A' is then not built. One run, no re-runs, no amendments.
+
+## 6. Step 4 — results
+
+The gate is `scripts/mc_r_cl995_1_misshape_excusal.py` (da93b901), committed alone after the pre-registration
+(72fb9cda). It was compiled, never run, before commit. Run once, output kept verbatim in
+`research/f35_runs/mc_r_cl995_1_run.txt`: **RED, on G1 alone.**
+
+- **G1 False.** The shipped reader under A' still hides LS1:CL-76, and nothing is listed. The pre-registered
+  independent oracle, the gate's own `ln.split(" | ")`, reads CL-76's pinned line as **10 cells**. Its
+  misshape is a BARE `|` with no surrounding spaces, which only the register's own parser
+  (`id_registry._cells`, 14 cells) splits. The oracle chosen at step 3 cannot see the defect it was to
+  confirm. **That is the finding.**
+- **G2 True.** M1 (`name_everything`) under A' hides rows on both sets. The recorded side-check did NOT show
+  as expected: naive A under M1 still hides LS1:CL-76 (n 3). M1 builds its names from `_fault_rows`, which
+  never yields the misshaped rows, so it cannot name CL-76. The mutant is weaker than intended.
+- **G3 True.** M2 (`misshape_silently`) under A' hides LS1:CL-76.
+- **G4 True.** S reproduces today's RED: LS1 hidden exactly [CL-76].
+
+**By the pre-registration, A' is NOT built.** Nothing was re-run or amended.
+
+**What a second run would need** (a new pre-registration, never an amendment of this one):
+- an independent misshape oracle that counts cells as the register's table grammar does (a `|` outside a code
+  span or an escape), written in the gate and not imported from the reader under test;
+- an M1 that names rows from the raw lines, not from `_fault_rows`.
+
+Recommendation stands as A' in principle, with the oracle replaced. **Until a run 2 is GREEN, C (an
+`accepted_reds` entry for the LS1:CL-76 clause) is the honest interim.** Both are for Hussain to rule
+(R-CL995-1). CL-995 stays OPEN.
+
+**Agreement:** the sources (Barr, independence of the oracle) and the measurement agree that the excusal must
+rest on an oracle the reader under test does not supply. They DISAGREE with step 3's choice of that oracle,
+which the run refuted. Recorded, not smoothed over.
