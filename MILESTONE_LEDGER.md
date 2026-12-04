@@ -119964,6 +119964,8 @@ FILES. `research/R-CL695-3-pit-capture.md`, `research/R-CL695-3-pit-capture.veri
 
 LEFTOVERS: R-CL695-3 waits on Hussain through amos-assistant — `RULING CL-695`; CL-1070's door lines land with CL-1064's in one commit after this session's clear — `CL-1070`; the pre-registered pooled test failed its own size gate, so a repaired one is owed only if (B) is ruled — `LIMIT — the pooled timing question, CL-695`
 
+*Dated note, 2026-12-04 (session A15) — R-CL695-3's note after this addendum.* The break test F174-SWING-OVERLAY-SIZING#1 was written and registered at 4bef4b46 (5 evidenced, 0 skipped). Claims the results superseded were struck in place and checked again at 61641c31: the smallest per-rule p is 0.0012 at 9,999 replicates; the confirmatory read is withdrawn with O8; the replay rate is about 14 a day, not 11 (an arithmetic slip, note section 6.6). `tools/ask_readiness.py` reads READY at 61641c31, with none WRONG or STALE. Nothing above moves.
+
 ## Addendum 1625 — F217 / CL-1065 BUILT PROVISIONAL: the read-back audit finds no code that chooses a rule from a held-out answer, and a standing census now makes every reader of one a declared act with a role, with any such read in a rule-choosing module refused; the allocator records how few instruments its finds rest on (session A10, worktree wt-A10, 2026-12-04)
 
 **What this answers.** Addendum 1621 left CL-1065 open on two things: the read-back audit of re-entry and fade, and a successor per-period wear reading. Dwork et al. 2015 (grade A) is why the audit comes first: reuse of a held-out set is harmless when what is tested is fixed in advance, and harmful when *"the choice of hypotheses depends on previous analyses performed on the dataset"*.
