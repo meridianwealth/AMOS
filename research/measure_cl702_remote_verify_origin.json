@@ -1,0 +1,23 @@
+{
+ "verb": "remote-verify",
+ "url": "git@gitlab.com:meridian-wealth-group/amos.git",
+ "ref": "refs/heads/m14/kc4-spa-and-library-backtesting",
+ "commit": "6c153f5f6189d6558968c4193a1a291fc140f4e3",
+ "rel": "artifacts/cl702_paper_test_archive",
+ "clone_ok": true,
+ "clone_head": "afd9a63a503f35b8167af8c5f18a79271a41021e",
+ "clone_problems": [],
+ "clone_seconds": 78.59,
+ "files": 4,
+ "source_bytes": 4409192313,
+ "frame_bytes": 640203,
+ "sha256_src": {
+  "decisions.jsonl": "eca41a8e4b1b8435cf5f2ff1edb92b1a10377efe6c4e2f56ae39e682333dbf80",
+  "entries.jsonl": "f0842851fd220f3f89daf4ef5958a4938150a47af865ad747e12c9d3d24b38b1",
+  "exits.jsonl": "2c36f5552dbc482a8ca22a7d64529854d554ddc07e332400b3774d22de1542e0",
+  "realized_trades.jsonl": "c6f8e963bceb79faa238d45b196460d585415b9d56a33dad2d1a25135c288f96"
+ },
+ "holds": true,
+ "why": [],
+ "against_source": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/artifacts/paper_test"
+}
