@@ -2165,6 +2165,87 @@ able to check exactly which cluster is failing as im sure it is possible we just
 **What it does not claim:** the throughput gain is not measured. The 146-deep queue draining in one night is the
 design's intent, and the shadow trial measures it.
 
+## 35. Step 4 (cycle 6) — pre-registration of the batched close in SHADOW (committed alone, before any build or gate code) (session A9, F257, 2026-12-04)
+
+**Four-step: step 4 of 4 (cycle 6), the pre-registration.** It fixes, before any code exists:
+- what the shadow batch computes;
+- what the gate `scripts/mc_cl946_batched_close.py` plants;
+- what the shadow trial reads, and what decides it.
+
+amos-assistant, 2026-12-04: *"Go to step 4 and the shadow build. I'll carry the four rulings it touches (937, 990, 1110,
+773/CL-572) to Hussain with the shadow result, not before."*
+
+**What the shadow batch computes, for each nightly promotion run P_n after the build lands** (it writes a record, and
+closes nothing):
+1. The window is the first-parent commits P_(n-1).commit..P_n.commit.
+2. NEW failures: gates (and, where the nightly records them, tests) non-GREEN at P_n and GREEN at P_(n-1).
+3. Each NEW failure is re-run ALONE at P_n's commit through `gate_copy.run`, at its own budget:
+   - GREEN alone means LOAD: counted, never attributed.
+   - TIMEOUT alone means GROWTH: routed to CL-990, never attributed to a cluster.
+   - RED alone is bisected.
+4. The bisection runs over the window's commits, only that gate, at twice its cap. It yields the first bad commit C:
+   - Its parent C^ must read GREEN.
+   - A RED at both C and C^ (a re-run disagreeing with the window's ends) is ENV.
+   - A gate that declares live state (1113) is never bisected.
+5. Impact: C's changed paths must intersect the gate's closure (`release_gates.gate_index`). Otherwise the culprit is
+   UNATTRIBUTED.
+6. The culprit's cluster comes from C's `Commit-Session` trailer and the claim ledger (`fold_claims`). A commit with no
+   cluster is NAMED.
+7. The masked-second-culprit check: the gate is run at C's next first-parent commit. RED there with C's fix absent is
+   inconclusive and is recorded, never re-bisected the same night.
+8. For every cluster whose close is QUEUED (`close_queue.jsonl`) and whose commits all lie at or before P_n, the batch
+   writes:
+   - CLOSABLE: no culprit, no owned baseline red (`red_routing`'s owner is the cluster's row), and its cheap checks R,
+     B, A, L and H passing;
+   - or BLOCKED, with the culprit node and commit, or the owned baseline red, or the failing cheap check.
+
+**The gate, `scripts/mc_cl946_batched_close.py`.** It is committed ALONE after this section and before any scored read.
+It runs the batch's pure functions on synthetic windows: a planted repository of 16 commits, with gates as small
+scripts. Plants (each must read RED on a naive reader and be handled right by the batch):
+- **P1, a planted culprit:** a gate turns RED at commit k of 16. The bisection must name k, and only k's cluster
+  BLOCKED.
+- **P2, ENV:** a gate RED at both ends with no change. Never attributed.
+- **P3, LOAD:** a gate that is non-GREEN in the lane and GREEN alone. Never attributed.
+- **P4, an empty window:** zero commits and a new failure. No attribution.
+- **P5, an impact miss:** the first bad commit touches no path in the gate's closure. UNATTRIBUTED.
+- **P6, a commit outside any cluster:** NAMED, and no cluster BLOCKED.
+- **Twin:** an all-GREEN window, where every enrolled cluster is CLOSABLE.
+- Seeds 946 and 20261204 (fixed), and the run day (fresh). Each draws the planted k and the cluster assignment.
+- **VOID** if any plant reads wrong or the twin reads red. Repaired under a new pre-registration, never in place.
+
+**The shadow trial: what it reads and what decides it.**
+- **Floor:** at least 10 promotion nights with a batch record, and at least 10 NEW REDs bisected in all. Below either,
+  the trial is VOID by count and runs on. It does not decide.
+- **H1, attribution holds:** of the bisected REDs, the share whose culprit is refuted is at most **20%**. A refutation is
+  the impact check failing, the masked-second check RED, or a later re-run of the gate at C^ reading RED.
+  - Basis, chosen a priori: Machalica 2019 (section 32) targets 95% individual recall with a full net behind it. A 20%
+    refutation ceiling on a nightly net is looser by design and stated so; it is not that paper's figure.
+- **H2, materiality:** over the same nights, the share of enrolled queued clusters the batch reads CLOSABLE is at least
+  **3x** the share of today's finished close runs that CLOSED.
+  - Today's share: 3 of 41 since 11-24 (section 30, M1).
+  - Basis, a priori: under 3x the queue is not materially faster, given the cheap checks' own failures (A, B and R,
+    9 of 34 NOT_CLOSED runs, section 30, M2).
+- **H3, cost:** the batch's solo re-runs plus bisection are at most **10%** of the same nights' promotion gate-hours.
+  - Basis, a priori: the promotion is 1079's one full proof, and a tenth of it is the most a shadow may borrow.
+- **HARM STOP (its own, read nightly):** if the nightly promotion is cut (PT3H) on a night the batch ran inside its
+  window, or the promotion's summed gate-slot waits rise above 1.25x their median over the 7 nights before the build,
+  the shadow STOPS.
+  - The bisection is then moved outside the promotion's window, and the move is recorded and never folded into H1-H3.
+- **Reading:**
+  - H1 and H2 pass, and H3 holds or is stopped: R-CL946-5 goes to Hussain with the record (amos-assistant carries it).
+  - H1 fails: no ask, and the bisection's design goes back to step 3.
+  - H2 fails: the batch is not material, and that is the finding (R3).
+- **Uncounted trials:** this is cycle 6 of CL-946 (cycles 1 to 5 failed their rules, on record). This pre-registration
+  is the cycle's one scored trial.
+
+**What the build is (stated so the shadow cannot exceed it):**
+- a pure batch reader and bisector in `adaptive_apex/governance/batch_close.py`;
+- a CLI `tools/batch_close.py` that writes `data/governance/batch_close.jsonl` through the estate's locked append;
+- tests with plants and twins.
+
+It closes nothing, edits no close record, and runs only when called (by hand or by the nightly in a later act). Wiring
+it into the nightly is a separate act, carried with the shadow's first run.
+
 ## Sources
 
 | Grade | Source | Used for |
