@@ -1,0 +1,521 @@
+{
+ "version": 1,
+ "note": "research/R-CL1076-swing-heldout-lessons.md",
+ "claims": [
+  {
+   "key": "00980094a39559f9",
+   "claim": "Item: A settled ruling it re-opens; Reading: None. K1 trades full position (not R-CL695-1's overlay); K6 is dropped partly for that reason; nothing reads a replay as sizing evidence (R-L02-2). K3's number is put to Hussain, not changed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Reading of rulings appears only in research note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "044f8b67eada7af9",
+   "claim": "Prediction, declared before step 4 (chosen a priori from section 2's contrary weight and step 1's +0.62): K1 raises median paired net on the high-turnover half of windows and leaves the low-turnover half unchanged, about 0.6 probability;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Prediction text only in research note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "0910a86af3e5e878",
+   "claim": "K2 (deflated-Sharpe ranking) cannot be tested at any feasible size. Even where its advantage is planted (trials 1-200, expected-max inflation), the ranking difference is detected in 4-14% of worlds at 30-90 windows.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "W4 design matches; detection rates only in note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "0b765419662111a2",
+   "claim": "The vault (what was ruled). R-CL695-1: no core-plus-overlay (no partial exit).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "2026-12-04 note records R-CL695-1 no core-plus-overlay",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "0cac771e232c6822",
+   "claim": "Pre-register K1 and K2 together (step 4), each paired on the SAME unseen ADMISSIBLE windows as its unchanged twin, judged once, at registry cost on the shipped engine; and pre-register K3's measurement (development against held-out capture ",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "recommendation text; no ledger or code record read",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "0cfeda407258791d",
+   "claim": "They agree that turnover is the cost lever (step 1's +0.62;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1076-swing-heldout-lessons.md",
+   "why": "+0.62 Spearman appears only in research note",
+   "run": "bb0f2868-0ce7-49c9-a8dc-7a1090a892be"
+  },
+  {
+   "key": "14fd867ea1d9e79f",
+   "claim": "Option: K7 regime gating / raising exposure; Kept as: dropped; Why: Step 1's H-X: the equity rules trail buy-and-hold by being out of the market; raising exposure buys the drift, which is beta, not an edge (R-CL695-3: equal shares of rises ",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "option text from note; no primary record read",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "190bcd43bd7c529c",
+   "claim": "Option: K4 family-level judging; Kept as: dropped: exists; Why: The station is the family's averaged grid (F12). Extending it is not shown to help by any source (Bajgrowicz & Scaillet's rule portfolio still failed after cost).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/testing/averaged_position.py",
+   "why": "station exists; the 'dropped' disposition is the note's own",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "1cfa04e994921ae7",
+   "claim": "K3 reads held-out capture at about half of development capture, about 0.7.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Prediction text only in research note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "1cff1d1f80a51d22",
+   "claim": "What the recommendation adds: it names the mechanism in the code (the toll floor read on the selection span) that produces break-even held-out results, and it pre-registers the two changes and the one measurement with the best support, on w",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "self-description of the note's recommendation, not a checkable fact",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "2197da3551cb0fd8",
+   "claim": "Item: Small N per cell; Reading: Per family the cells are 2-18 windows: no per-family claim is pre-registered. K1 and K2 are pooled and paired; step 4 fixes N from simulated power.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "N_GRID exists; cell sizes only in note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "22427eca1b0a8cfb",
+   "claim": "Item: Uncounted trials; Reading: Counted: the decomposition, the per-family contrast (10 families read), the capture ratio, the 8 options. The confirmatory tests are three, named in step 4, with one family-wise correction.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Three tests in code; trial counts only in note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "32201afdc110df64",
+   "claim": "R-CL695-1 declined the overlay), and the research (section 2: selection decays in-sample winners; cost erases technical-rule profits at far lower cost than ours).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1624 quotes R-CL695-1 'dont adopt it', no overlay",
+   "run": "bb0f2868-0ce7-49c9-a8dc-7a1090a892be"
+  },
+  {
+   "key": "3f6a77f7c95142a9",
+   "claim": "World: W1 K1 power; seed 1076: 0.534 / 0.716 / 0.833 / 0.947; seed 20261204: 0.503 / 0.676 / 0.810 / 0.934; fresh 20261205: 0.533 / 0.710 / 0.817 / 0.943; Criterion: C4 >= 0.80 from N = 60",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "POWER 0.80 matches; rates only in note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "46053676a1b0627e",
+   "claim": "Item: Reused holdout; Reading: The 130 ADMISSIBLE windows are spent. K1, K2 and K3 are judged only on replays whose replay_on is after the step-4 pre-registration commit's date and whose look_number is 1. Nothing in step 1 or 2 selected the",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "CONFIRM_FROM exists; holdout reading only in note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "470630508b9731d9",
+   "claim": "Nothing was scored before 8b1508b2.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_r_cl1076_heldout.py",
+   "why": "Needs git history; Bash denied",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "4b333fe803e95b8a",
+   "claim": "CL-1076's check is \"can the record say whether cost or the signal loses the money\".",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1076 check wording not found in a primary source",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "4c349267666a63b1",
+   "claim": "A real advantage of this size would never be seen at the replay rate (about 6 usable windows a day).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Replay-rate figure only in research note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "4c81f7d7420e404b",
+   "claim": "World: W2 K1 harm; seed 1076: 0 / 0 / 0 / 0; seed 20261204: 0 / 0 / 0 / 0; fresh 20261205: 0 / 0 / 0 / 0; Criterion: C2 <= 0.07: PASS",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Criterion bound matches; rates only in note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "5275a183ed3e0c54",
+   "claim": "World: W4 K2 power; seed 1076: 0.040 / 0.052 / 0.084 / 0.116; seed 20261204: 0.052 / 0.059 / 0.095 / 0.139; fresh 20261205: 0.038 / 0.062 / 0.093 / 0.139; Criterion: C5 >= 0.80: FAIL at every N",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Criterion matches; rates only in note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "5adf02c3950c8fe3",
+   "claim": "They DISAGREE on the toll gate: the code's 1.0 floor was chosen a priori as \"the arithmetic floor\", but the store shows that 1.0 on the selection span lands held-out capture at 0.96x cost, and the research (selection decay) says why.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "config/hunt_config.yaml",
+   "why": "A priori 1.0 floor verified; 0.96x capture only in research note",
+   "run": "bb0f2868-0ce7-49c9-a8dc-7a1090a892be"
+  },
+  {
+   "key": "5f0341634f195963",
+   "claim": "World: W0 K1 size; seed 1076: 0.028 / 0.026 / 0.028 / 0.036; seed 20261204: 0.027 / 0.021 / 0.020 / 0.022; fresh 20261205: 0.024 / 0.029 / 0.024 / 0.031; Criterion: C1 <= 0.07: PASS",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "SIZE_BOUND 0.07 matches; rates only in note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "602a1b1b363140e2",
+   "claim": "Option: K5 asymmetric exits (stops, targets); Kept as: dropped; Why: A theory (Kaminski & Lo; Lo & Remorov) and our own D (R-F175-reversion-exits.md: exits lowered Sharpe on our reversion rules) agree against stops where serial correlation ",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "option text from note; no primary record read",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "60323b7a7e2ecdcd",
+   "claim": "Tell Hussain the answer to his question plainly, as the step-1 decomposition reads it (amos-assistant's to route): the swing book loses for two different reasons.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "conclusion of the note, not a checkable fact",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "66bed297c01c7029",
+   "claim": "The replay ledger's lack of gross, cost and drawdown columns is a record gap that the measurement script works around; recording them per row is pit_replay.record_replay's change and is listed as a LEFTOVER for F199's owner, not built here ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/research/pit_replay.py",
+   "why": "Code lacks columns; LEFTOVER/F199 routing only in research note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "673dec99ad07a991",
+   "claim": "And the loop's own toll gate admits cells at break-even on the span that flatters them by about 2x, so the held-out median lands at break-even.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/loop_background.py",
+   "why": "gate exists; the 2x flattering span is unmeasured here",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "81c46510c28ff783",
+   "claim": "A floor of 1.0 on an inflated span lands the held-out median exactly at break-even, which is what the net median (-0.3%) shows.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "net median -0.3% not found in a primary source",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "83a737d4912a475d",
+   "claim": "Option: K3 toll multiple read against selection decay; Kept as: a finding for Hussain, and a pre-registered measurement; Why: The 1.0 floor on an inflated span is the measured mechanism of break-even held-out results (3.1). Changing the mul",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "option text from note; no primary record read",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "83bc5471565134ce",
+   "claim": "The step-1 decomposition answers it once.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "conclusion of the note, not independently checkable",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "8404a2017dd3a3ea",
+   "claim": "Its size is clean (W3: 0 of 1,000; with equal trials the deflation is a monotone of the raw Sharpe, so the ranks are identical).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "W3 equal trials in code; result only in note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "99ff2636934a2e00",
+   "claim": "Agreement: the three legs agree that the swing book's held-out loss has two different causes: the code (step 1: crypto loses before cost at 220 bps; equity rules are positive after cost but trail buy-and-hold at 21% exposure), the vault (R-",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1076-swing-heldout-lessons.md",
+   "why": "Ledger covers only the R-CL695-3 half; 220bps and 21% unsourced",
+   "run": "bb0f2868-0ce7-49c9-a8dc-7a1090a892be"
+  },
+  {
+   "key": "a32566dc6d49c520",
+   "claim": "Option: K1 buy/hold band: enter on a stricter signal than the one that keeps a position, plus a minimum hold, on the SAME judged rules; Kept as: pre-register (E); Why: Aims at G1 where it bites: turnover and cost drag rank-correlate +0.62; ",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "option text from note; no primary record read",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "a412fd54bf9bc324",
+   "claim": "K2's rank predicts held-out net no better than the raw development Sharpe, about 0.6;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Prediction text only in research note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "a4fa50672c4e7ab4",
+   "claim": "It was re-run after that commit on the same seeds: every rejection rate, every median difference and the verdict equal the 8b1508b2 run on both fixed seeds and the fresh one.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "No run record on disk; only research note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "a79e92e63aea7f6d",
+   "claim": "Nothing is built, traded or re-ruled here.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "statement of intent; no ledger or code record read",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "ac291a2a43866900",
+   "claim": "Gate v2. The results landing was refused because 8b1508b2's R24 literal did not declare its RED plants, GREEN twins, shared path and seeds in the keys tools/r24_conformance.py reads. scripts/mc_r_cl1076_heldout_v2.py is that gate with those",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Header and SUPERSEDES key state only R24 keys added",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "b7cda39cbeff4b4c",
+   "claim": "Running K1 alone needs a NEW pre-registration, committed alone and disclosed as made after this gate: its own N (60, from this gate's W1, derived from the simulation), level 0.05 (no second test to split with), same arms, guard, materiality",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Planned pre-registration only in research note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "baea5f662ff7affa",
+   "claim": "Option: K2 selection-aware ranking: rank on the deflated Sharpe (existing module) rather than the raw development Sharpe; Kept as: pre-register (E); Why: Aims at G2's selection half. Break: Bajgrowicz & Scaillet (A) found correction does no",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "option text from note; no primary record read",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "bd65b09b0b2aa0d8",
+   "claim": "K1 (buy/hold band) is testable: size 0.020-0.036, never fooled by the harm plant, power 0.81-0.83 at 60 windows on both fixed seeds and the fresh one.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Results only in research note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "c1d471418b17e8d8",
+   "claim": "World: W3 K2 size; seed 1076: 0 / 0 / 0 / 0; seed 20261204: 0 / 0 / 0 / 0; fresh 20261205: 0 / 0 / 0 / 0; Criterion: C3 <= 0.07: PASS",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Criterion bound matches; rates only in note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "c413e72fbda3582c",
+   "claim": "a toll gate: a cell is spawned only if its measured capture per trip on the TRAINING span is at least min_capture_toll_multiple x the registry round trip (scripts/loop_background.py:5392; config/hunt_config.yaml:62, 1.0, \"chosen a priori at",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/loop_background.py",
+   "why": "toll gate at line 5010; config 1.0 a priori; line number drifted",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "c8882fc0b145516d",
+   "claim": "Rejection rates (the share of worlds the test rejects at 0.025), at N = 30 / 45 / 60 / 90:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "N_GRID matches; rates only in note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "ca1111c0b4ed1b18",
+   "claim": "Before the scored run, a 3-world smoke run checked only that it executes (it first stopped on deflated_sharpe's refusal to deflate one trial, and the gate scores a one-trial rule by its PSR, as the module requires; that change is in the com",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/research/deflated_sharpe.py",
+   "why": "One-trial refusal and PSR use confirmed; smoke run unverifiable",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "cf253602fcd55555",
+   "claim": "0 of 15 at 1x), equity 1.62 (22.5 bps against 14 bps;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "replay measurements not readable; no primary source examined",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "d7e59771beb58090",
+   "claim": "a buy-and-hold benchmark in KC1 (kc1_ratio, kc1_benchmark_met on every judged row);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/strategy_testing/kill_criteria.py",
+   "why": "kc1_ratio/kc1_benchmark_met present; every-row coverage unchecked",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "d86400a2b6927850",
+   "claim": "Measured now on the 107 reproduced ADMISSIBLE windows (derived from data, step 1's output): held-out GROSS capture per completed round trip against the charged round trip has a median ratio of 0.96: crypto -0.34 (median capture -74 bps agai",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "replay measurements not readable; no primary source examined",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "e13f7ba7013eec1b",
+   "claim": "Option: K8 crypto cost; Kept as: a finding, no option; Why: 0 of 31 crypto windows positive after cost; the gross is negative too (step 1). Nothing to build: the honest statement is that daily crypto swing rules at ~220 bps round trip are u",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "0 of 31 crypto windows not readable in a primary source",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "e20229cda736100b",
+   "claim": "52 of 92 at 1x, 38 at 2x).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "replay measurements not readable; no primary source examined",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "e9790b1e311e41d5",
+   "claim": "Where they disagree, and why. The toll gate's 1.0 is an assumption the store has since overturned: it is read on the span the rule was selected on, where rules read about twice their held-out figure (R-CL695-3: development S +0.0132 against",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "0.0132/0.0065 appear in ledger; interpretation unconfirmed",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "ef723e0a9d39f738",
+   "claim": "family-level judging: the judge judges the station, the averaged position over the family's pre-registered grid (F12, addendum 814; testing/averaged_position.py);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/testing/averaged_position.py",
+   "why": "module exists; family-judging role and addendum 814 unchecked",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "f040d9770d7b9910",
+   "claim": "Median paired difference net(K1) - net(twin) per window: W0 -0.07 / -0.17 points (no effect, as planted), W1 +9.5 / +9.2 points (the turnover saving at 14 bps), W2 -264 / -263 points (the band destroys a fast signal, as planted; the test ne",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "World design matches; medians only in note",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  },
+  {
+   "key": "fb1d27a15c3b3160",
+   "claim": "CL-1076: research only, nothing built until it reads.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "no ledger or code source on CL-1076 research-only scope",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "fb9183b4a94c8555",
+   "claim": "Option: K6 volatility or conviction sizing; Kept as: dropped; Why: A contrary on the nearest object (Cederburg et al.; Barroso & Detzel after cost). Sizing evidence must be forward (R-L02-2), so a replay could not support it anyway, and a c",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "option text from note; no primary record read",
+   "run": "69ff70dc-43ae-4327-b88b-cff929b9522f"
+  },
+  {
+   "key": "fd1373b40aeefd82",
+   "claim": "Gate. scripts/mc_r_cl1076_heldout.py, committed alone at 8b1508b2 and run after that commit (re-run as v2 0ffd20da, below), 1,000 worlds a cell, fixed seeds 1076 and 20261204, fresh seed 20261205 reported.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_cl1076_heldout_v2.py",
+   "why": "Seeds and worlds match; commit hashes unreadable without git",
+   "run": "090f15ff-b7a4-45a5-9376-4a4fd116cebc"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "69ff70dc-43ae-4327-b88b-cff929b9522f",
+   "cost_usd": 0.2560464,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "090f15ff-b7a4-45a5-9376-4a4fd116cebc",
+   "cost_usd": 0.29384190000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "bb0f2868-0ce7-49c9-a8dc-7a1090a892be",
+   "cost_usd": 0.2647218,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 4,
+   "as_of": "2026-12-04"
+  }
+ ]
+}
