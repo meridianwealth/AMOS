@@ -1,5 +1,6 @@
 """The run-of-record wrapper for F268 / CL-809 (session A11), pre-registered in
-research/R-F268-live-order-path-four-steps.md section 7 (e91d586d).
+research/R-F268-live-order-path-four-steps.md section 7 (e91d586d), and named as the test's own
+gate by its section 10 (0bc6bfed).
 
     py -3.14 scripts/mc_f268_record_run.py
 
