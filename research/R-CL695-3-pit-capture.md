@@ -297,3 +297,67 @@ Step 2 added two options:
 | An existing module it duplicates | `pit_replay.timing_skill` / `monte_carlo.signal_permutation` test realised return against iid-permuted positions. S's circular-shift null keeps autocorrelation, and the joint null keeps cross-rule dependence, which neither does. The measurement script uses `judged_positions` and the cache door rather than re-implementing either. |
 
 **Prediction, declared before step 4** (the confirmatory data does not exist yet): selection explains half of the development S, and the contaminated windows read 2x. I predict the confirmatory pooled S comes in below the exploratory +0.0065, and that at the N step 4 fixes it does NOT reject. Probability about 0.6 (chosen a priori from the shrinkage pattern; not a measured figure).
+
+## 5. Step 4: pre-registration (committed alone, before any gate code is written or run)
+
+**Four-step: step 4 of 4** (pre-registration; results follow in their own commit)
+
+**Simulation leg:** `scripts/mc_cl695_pit_capture.py`
+
+The gate is committed ALONE after this commit and before any scored run. Its blob is pinned in the results.
+
+### 5.1 The worlds (all synthetic; the R24 literal carries every number)
+
+**Panel.**
+- K = 86 instruments and M = 115 rules. Rule i sits on instrument i mod 86, so 29 instruments carry two rules: the measured 115 on 86.
+- Returns: r_kt = 0.5 f_t + sqrt(1 - 0.25) e_kt, scaled to daily sd 0.02, with f and e Student-t on 4 degrees of freedom. The factor loading 0.5 is chosen a priori, a cross-correlation of 0.25.
+- Every window ends on the same last bar (measured: calendar overlap 1.000). Its length is drawn uniformly from 300 to 2,900 bars (the measured span: 298 to 2,899).
+
+**Positions.** A two-state Markov chain, long (1) or flat (0), with stationary exposure 0.28 (measured 0.279) and mean long spell 10 bars (chosen a priori: the same order as the replays' median position changes per bar).
+
+**The worlds:**
+- **W0, no skill.** Positions independent of returns.
+- **W1, no skill, strong dependence.** Factor loading 0.8 (correlation 0.64), and the two rules on a shared instrument share one Markov path, plus 10% independent flips.
+- **W2, convexity with no forecast** (Jagannathan & Korajczyk's concern, 2.9). The position is 1 when the instrument's price is above its 50-bar moving average, on returns with no predictability.
+- **W3(q), skill.** On each bar, with probability q, the position is 1 if that bar's return is positive and 0 otherwise (foresight); else the W0 chain. q = 0.009, 0.018 and 0.027. The first is chosen so that E[S] ≈ q (1 - 0.28) ≈ +0.0065, the measured exploratory effect; the others are 2x and 3x. Each world reports its realised mean S.
+- **W4, selection.** For each rule, 10 W0 candidates are drawn over the whole series. The one with the highest S on a development span of 1,500 bars before the window is kept, and only its window is tested.
+
+**Test,** identical to section 4.1's fixed form:
+- the mean S over rules with exposure > 0;
+- a joint calendar-time circular shift (one offset per replicate for every rule, wrapped within each window);
+- one-sided p at 0.05;
+- per rule, the joint replicates' p with BH at 0.05.
+
+The independent-shift null runs beside it on W0 and W1 only.
+
+**Sizes.**
+- N = 200 worlds per world and seed. B = 199 replicates inside the simulation (computational; the confirmatory read uses 9,999).
+- Fixed seeds 695 and 20261204, and one fresh seed drawn at run time and recorded.
+- Monte Carlo se of a rejection rate at 0.05 with N = 200 is 0.0154, so the size bound is 0.05 + 2 x 0.0154 = 0.081 (derived).
+
+### 5.2 The criteria (every fixed seed must meet every one; the fresh seed is reported)
+
+| # | Criterion | Bound | If it fails |
+|---|---|---|---|
+| C1 | W0: joint test rejection rate | at most 0.081 | the joint null over-rejects; O8 withdrawn |
+| C2 | W1: joint rejection rate at most 0.081, AND the independent null's rate above the joint's | both | dependence breaks the joint null, or the independent null is not shown to fail where the joint holds, and O8's reason (O8a) falls |
+| C3 | W2 convexity: joint rejection rate | at most 0.081 | a forecast-free trend exposure reads as timing; the answer cannot be read as skill |
+| C4 | W4 selection: window rejection rate at most 0.081, AND development mean S above window mean S on at least 0.9 of worlds | both | holding the window out does not cure selection; ADMISSIBLE-only is not enough |
+| C5 | W3(0.027) power at M = 115 | at least 0.80 | the test is dead at the sizes we have; the per-rule and pooled "no" become uninformative |
+| C6 | W0: share of worlds with ANY BH discovery among the 115 | at most 0.10 | the per-rule answer (0 discoveries) cannot be read as "none survives" |
+
+**Reported, not criteria:** power at M = 115, 230, 345 and 460 for each q. **N\*** is the smallest M where W3(0.009) power reaches 0.80, or "above 460" if none does.
+
+### 5.3 The confirmatory read (declared now, run later, once)
+
+- **Data:**
+  - `data/trials/pit_replays.jsonl` rows with replay_on on or after 2026-12-05 (the day after this commit), look_number 1, `ADMISSIBLE`;
+  - measured by `research/measure_cl695_pit_capture.py` at lag 2, `MEASURED`, exposure > 0;
+  - rules are dropped only by those filters.
+- **When:** once, on the first day their count reaches N\* (from C5's report). If N\* is "above 460", on the day it reaches 460, and the read is then labelled under-powered before it is made.
+- **Test:** section 4.1's form, B = 9,999, seeds 695 and 20261205. It REJECTS only if both seeds give p ≤ 0.05.
+- **Mapping:**
+  - Rejects: "the selected rules, pooled, catch more rises than falls on windows nobody had seen: S = x".
+  - Does not reject: "not detected; power 0.80 at S = +0.0065 (or the power C5 measured at that N)".
+  - Per rule: the BH count, whatever it is.
+- **The 115** (look taken, replay_on up to 2026-12-04) are re-read by the gate at B = 9,999 with both seeds and reported as EXPLORATORY. Nothing is decided on them.
