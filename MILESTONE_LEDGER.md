@@ -119678,3 +119678,34 @@ LEFTOVERS: scripts/mc_judge_fill_cost_configs.py's source assert now refuses on 
 LEFTOVERS: the recorded SR-a-year figures at sub-day keep the iid sqrt(q) scaling (Lo 2002); the door's ratio is immune, the figures are not — `LIMIT — reported to amos-assistant`
 
 FILES. `scripts/loop_background.py` (`cost_door_reading` new, `judge_survivor`), `tests/test_cl1061_cost_door_one_annualisation.py` (new), `research/R-CL1061-cost-door-one-annualisation.md` (new), `research/cl1061/measure_verdict_reach.py` and `.out.json` (new), all in 8423e0af; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines, 57e3336c); vault `05-build/open-items.md` (CL-1063, 808a77ad); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1619 — F72 / CL-1036 FIXED and CL-1017's occasion reader WIRED onto the DEFERRED list (R-CL1017-1): the execution record reads [] only for an ABSENT store, and `tools/rulings_tickets.py` prints each deferred row's occasion reading from the live tree (session A1, worktree wt-A1, 2026-12-04)
+
+**The hand.** F72-FILL-CAPTURE-UNSCHEDULED, unpooled by Hussain under addendum 1612 (*"recommendation taken"*), handed to A1 by amos-assistant the same day with two jobs: CL-1036, and the wiring owed under R-CL1017-1. CL-1017 is DEFERRED by addendum 1549 (Hussain, *"ys"*); it was not re-asked. The claim was GRANTED at 914ee1c8: the kept-kind refusal addendum 1524 met did not recur, because CL-1017 now reads DEFERRED and F72 is not ruling-blocked. So no gate fault was logged: none was met.
+
+**CL-1036, the defect** (R4 step 2, the owner's own docstring): `adaptive_apex/runtime/execution_record.py` `read_rows` promised *"[] when the store is absent"* and ran `if not p.is_file(): return []`, so a store that EXISTS and cannot be read read as empty. E2-4 then scored section 32's two legs alone, and the live bot's journal named the next layer's error.
+
+**Built, 2ced40e9:**
+- `ExecutionRecordUnreadable`, a subclass of `ExecutionRecordInvalid`, so every caller that stops on an invalid row stops on it;
+- `read_rows` stats the path: only `FileNotFoundError` reads `[]`; any other `OSError`, a non-regular file, or bytes that are not UTF-8 raise;
+- `adaptive_apex/governance/occasion_readers.py` drops the private directory guard it carried because the owner could not say it (addendum 1524);
+- `tools/rulings_tickets.py`: `_occasion_root` (`live_root`, never the code root, because a worktree holds no stores) and `_print_occasion_readings` under the DEFERRED list: ARRIVED, NOT_YET, UNREADABLE, NO_READER, and any reader whose row is not deferred.
+- What it does that the check does not require: the refused stat and undecodable read; the one owner in place of a guard per caller; the live-tree read; the reader-without-a-deferral line; an unresolvable live tree said.
+
+**Live, measured 2026-12-04:** the execution record's live store (under the live tree's `data/forward`) is ABSENT. The list prints `CL-221 occasion NO_READER` and `CL-1017 occasion NOT_YET ... (absent)`. No `execution_record_write_failed` event exists under the live `data/`, so the defect was latent.
+
+**Tests.**
+- `tests/test_cl1036_read_rows_unreadable.py` (9) and `tests/test_cl1017_occasion_wiring.py` (9), new. On 914ee1c8 the 14 plants FAIL and the 4 twins pass; with the build 18 collected, 18 passed. No existing test file was edited.
+- Focused set (`tools/suite_time.py focused --paths ... --scanners --run`): 930 collected, 928 passed, 1 failed, 1 error. The failure is `tests/test_cl853_tool_console_utf8.py` on `tools/queue_ab_readout.py`, PEER (2a2191a7, already logged as CL-1064). The error is `tests/test_cl907_import_check_blind_spot.py` at fixture setup, ENV: `git add` in a pytest temp repo, *"unable to write file .git/objects/... Permission denied"*. Live lane: 4 collected, 4 passed.
+- The R-CL1017-1 gate `scripts/mc_cl1017_occasion_reader.py`, re-run on the build to the scratchpad (not a run of record): ADOPT, C1-C3 true, C4 NOT_YET 0. The guard's removal did not move it.
+- fix_blast `--base 914ee1c8`: RUNNING at this writing; not waited on (Hussain, 2026-12-04, CL-1068).
+
+**Stated limits.** E2-4 now raises on an unreadable store, and `scenarios/apex_harness.py` `run_scenario` calls `builder()` uncontained (line 2347), so the whole run stops loudly; no current store reaches it, and containment is the harness owner's. The wiring prints; it alerts nobody on ARRIVED. `READERS` holds CL-1017 alone.
+
+RULINGS: none given in this addendum. CL-1017 stands RULED DEFERRED by addendum 1549 (*"ys"*); this builds its owed wiring.
+
+LEFTOVERS: an unreadable execution record stops the whole scenario run because `run_scenario` does not contain one scenario's raise — `LIMIT — the harness owner's design, unreachable on today's stores`
+
+LEFTOVERS: an ARRIVED occasion reading is printed on the DEFERRED list and pushed to nobody — `LIMIT — R-CL1017-1's words owe the list only`
+
+FILES. `adaptive_apex/runtime/execution_record.py`, `adaptive_apex/governance/occasion_readers.py`, `tools/rulings_tickets.py`, `tests/test_cl1036_read_rows_unreadable.py` (new), `tests/test_cl1017_occasion_wiring.py` (new), `research/R-CL1036-read-rows-unreadable.md` (new), all 2ced40e9; vault `05-build/open-items.md` (CL-1036 Status cell); `MILESTONE_LEDGER.md` (this addendum).
