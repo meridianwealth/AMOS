@@ -119532,3 +119532,28 @@ LEFTOVERS: the averaged engine's partial-order flat stays out of the replay, whi
 LEFTOVERS: impact is still not netted by the sizer, as R-F101 section 5 stated — `LIMIT — reported to amos-assistant`
 
 FILES. Build 15173e80: `adaptive_apex/testing/paper_rate.py`, `adaptive_apex/testing/evidence_sizing.py`, `adaptive_apex/testing/budget_estimator.py`, `scripts/t2_live_run.py`, `tests/test_cl1039_sizer_flat_exact.py` (new), `scripts/mc_cl1039_flat_replay.py` (new), `research/R-CL1039-sizer-flat-cross-term.md` (new), `research/cl1039/` (gate records r1 VOID and r2, `research/cl1039/focused_after_fix.txt`, `research/cl1039/measure_live_2026-12-04.py`). The vault's `05-build/open-items.md` (the CL-1039 Status cell). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1614 — F118 / CL-956 FIXED: a gate that refuses on its own arguments reads NEEDS_ARGS at the release gate, never RED; the five CL-697 basket gates stop counting as code reds, and every integrity refusal stays RED (session A7, worktree wt-A7, 2026-12-04)
+
+**Route (R4).** Step 1 answered it: our own store. `data/governance/promotion_runs/2026-12-04.log` lines 197-205 read *"gate scripts/mc_cl697_basket_selection.py: RED rc 2 in 2.0 s"*, and the same for `_r_legs`, `_selection_b3`, `_size_decide` and `_us_basket_size`. Each one refuses a bare run with *"REFUSED: a full run names its pre-registration commit with --prereg"* and `return 2`. `release_gates.read_run` read an exit 2 as NEEDS_ARGS only when its tail had *"usage:"* (CL-543). CL-543's own comment names this shape as invisible: *"A gate that checks its own arguments after parsing ... is invisible to `signal_of`"*.
+
+**Measured (derived from data, all 32 `promotion_runs/*.log`, read-only):** **74 false reds** from the five basket gates. That is 15 promotions for four of them and 14 for `_r_legs`, from 2026-11-18 to 2026-12-04, each under 12 s. The other exit-2 reds on the record are real and still read RED: f14 `I2 RED: blob pins differ` (13) and cl106 `GATE ERROR` (2 each for two gates).
+
+**Differential.** Three candidates. **G3**, read every REFUSED line as "not run", is rejected: of the 13 gates that print `REFUSED:`, most refuse on an integrity check (a pre-registration sha1 that differs, a labeller, a missing store), and CL-997 pins that those stay RED. **G2**, make the gates pass a bare run, is rejected: that records a GREEN for a study that never ran, and it changes the bytes the gates' artifacts hash. **G1**, narrowed, is the gap: the release gate cannot tell a refusal decided by argv alone from one the run computed.
+
+**Built (b38e7ceb), `adaptive_apex/governance/release_gates.py`.** `signal_of` now returns `arg_refusals`. These are the messages of each branch of `main` whose condition reads only the parsed arguments, module constants and locals fixed by argv (bound once, from arguments only), and whose body is print calls and then `return 2`. Each message is a whole-line regex; an f-string's formatted parts match any text. `read_run(r, arg_refusals=())` reads an exit 2 as NEEDS_ARGS when a line of its tail IS one of those messages. `run_gates` passes them on and records *"why: refused on its own arguments: <line>"*. **What it does that the check does not require:** it reads every gate in the tree, not only the five. It recognises argv-fixed locals, f-strings and stderr. It keeps every integrity refusal RED by construction, because any call or computed local in the condition disqualifies the branch. And it names the refusing line on the result. Census at b38e7ceb: 12 gates list argument refusals (the five basket gates, `--out` without `--evidence`, four `--worlds` floors, two fresh-seed-equals-fixed refusals). Every one is decided by argv, and none is an integrity refusal.
+
+**Tests.** `tests/test_cl956_gate_argument_refusal.py`: 7 plants were RED on d14956c1 (each basket gate from its real source, an f-string seed refusal, and `run_gates` end to end). The 9 twins and the census hold on both. After the build: 17 collected, 17 passed. Focused (`tools/suite_time.py focused --paths adaptive_apex/governance/release_gates.py tests/test_cl956_gate_argument_refusal.py --run`): 449 collected, 449 passed. fix_blast (`scripts/fix_blast.py --base 8fb2f701 --run-on 2026-12-04`): RUNNING. Under Hussain's word of 2026-12-04, relayed by amos-assistant, nothing waits on it (CL-1068).
+
+**Also landed: R-CL1021-1's provisional is LIFTED.** It was ruled (a), *"yes"*, in addendum 1609 item 10. The dated note sits under addendum 1563 (8fb2f701), and 6fcc8534 stands.
+
+**Learn (step 23).** CL-543 was fixed on the shape it was found on: argparse's `ap.error`. Its own comment named the wider shape, a post-parse check, and that shape went unbuilt for a month. The drill step that was skipped is 17: build the gap, not the check.
+
+RULINGS: none yet; none needed. CL-956 is eng with no ruling flag, and no figure, threshold or criterion moves.
+
+LEFTOVERS:
+- a gate whose refusal message is built at run time (a variable or %-formatting) is not recognised and stays RED, the fail-closed direction — `LIMIT — recorded, not built`
+- red_routing.kind_of still reads every exit-2 REFUSED line as REFUSED for ownership; it changes no verdict — `PEER — F74 / CL-958's reading, left as built`
+- fix_blast for this build was RUNNING at landing — `PEER — CL-1068 (A8)`
+
+FILES. Build b38e7ceb: `adaptive_apex/governance/release_gates.py` (`_module_names`, `_argv_locals`, `_reads_only_arguments`, `_message_pattern`, `_arg_refusals`, `signal_of`, `refused_on_arguments`, `read_run`, `run_gates`), `tests/test_cl956_gate_argument_refusal.py` (new), `research/R-CL956-gate-argument-refusal.md` (new). Ledger note under addendum 1563 (8fb2f701). `MILESTONE_LEDGER.md` (this addendum).
