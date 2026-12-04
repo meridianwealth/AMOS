@@ -588,3 +588,20 @@ The sources that carry weight, grade first (the same rows as §2, restated so th
 | A | S4 Johari, Pekelis & Walsh | peeking inflates error (significance setting) |
 | B | K5 / K7 Kraken Support (Kraken sells exchange services) | a stop is a taker market order; a resting stop can block the client's exit sell |
 | B | Q4 IBKR TWS API (IBKR sells brokerage) | a hand order is visible to client 0 only |
+
+## 7. Step 4a, amended pre-registration (2): the gate pinned by blob, nothing else changes
+
+**Why this exists.** `tools/ask_readiness.py` reads, as the gate of an ask, the gate that both
+the newest pre-registration and the results name. §5, the newest pre-registration, quoted
+another script's docstring as context and **did not name this ask's gate**. So the reader took
+the quoted script as the gate (G1). That was my form error in §5, not a fault of the reader.
+§6's figures are not withdrawn. Its run stands as evidence. The run of record is re-taken after
+this section, so the order reads true.
+
+**The pin.** The gate under test is scripts/mc_f268_live_order_path.py at blob 4f1e57a1, as
+committed alone at b14b1212.
+
+**What is unchanged:** every arm, criterion, seed and amendment of §4 and §5. The fixed seeds are
+20261204 and 20261205. The fresh seed is again the run day's ordinal, and if the run falls on
+2026-12-04 it equals §6's 739954. The gate is deterministic in its seeds, so §6's figures are
+predicted to repeat exactly. Any difference is reported, not reconciled.
