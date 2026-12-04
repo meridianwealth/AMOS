@@ -869,3 +869,54 @@ growth rows now runs alone inside its addendum-984 budget, with no re-budget and
   nightly record is where that shows.
 - CL-1023's sample still grows with the cache (section 2 of R-CL1023). A bound would change what the check
   measures, which is §46.3's route, not taken.
+
+## 15. CL-990 residue: mc_cl404_receipt_chain_anchor re-measured alone: GREEN under budget, no cure owed; and mc_cl242's MemoryError (CL-1084) (2026-12-04, session A7; derived from data)
+
+A9 (F257) measured cl404 through `gate_copy.run` at 46d3b25 with its budget doubled: TIMEOUT after
+6,067.9 s, slot 2. Three other gates held slots during the run. Its budget is 3,032 s (three times
+1,010.5 s, recorded 2026-10-29).
+
+**Code against environment.** The same few worlds, timed in one process per arm on this machine today,
+at four code points (`research/measure_cl404_world_profile.py`):
+
+| Code | T s/world | U | R | H |
+|---|---|---|---|---|
+| 7615048e (the budget's day, 2026-10-29) | 10.3 | 13.8 | 1.5 | 12.1 |
+| afb6ac14~1 (before every append went through the estate lock) | 12.5 | 14.7 | 1.2 | 11.6 |
+| afb6ac14 | 10.2 | 11.4 | 1.2 | 12.4 |
+| HEAD ad2a5ab2 | 11.1 | 9.8 | 1.0 | 11.2 |
+
+They are equal within noise, so **the code has not grown**. The profile (HEAD, 16 worlds) is file I/O:
+`receipts.append_once` takes 158 of 181 s, called about 2,900 times per world by the per-step backfill.
+Inside that, `pair_lock`'s opens take 57 s, `makedirs` 30 s, the chain re-read and verify about 90 s, and
+fsync 12 s.
+
+**Pool scaling** (`research/measure_cl404_pool_scaling.py`, 28 H worlds):
+
+| Pool | Wall | Mean world | Throughput |
+|---|---|---|---|
+| 1 | 319.9 s | 11.42 s | 0.088 /s |
+| 4 | 89.0 s | 11.9 s | 0.314 /s |
+| 14 | 37.6 s | 16.43 s | 0.744 /s |
+
+At the gate's 14 workers, a world costs 1.4x what it costs alone (I/O contention).
+
+**The whole gate, alone, at ad2a5ab2:** run directly, 23:00:42-23:35:38Z, with two of the four gate slots
+held by other gates (mc_f56_done_credit, mc_f21_commit_route). **GREEN in 2,095.4 s** against 3,032 (69%):
+H1-H5 ok, D1 adopt H.
+
+**Reading.** 2,095 s against 1,010.5 s on 2026-10-29 is 2.07x on unchanged code. That is the same
+environment factor section 10 found for f12 (2.44x on unchanged code). A9's 6,068 s TIMEOUT was the run
+under load: three other budgeted gates held slots. The gate fits its budget alone. **No cure is owed, and
+no re-budget** (R-CL990-1 ruled). Its exposure is the lane's load, which is CL-946's question.
+
+**Limits, stated:**
+- One solo run, directly in the worktree, not through `gate_copy` (whose estate copy adds about
+  200 s): about 2,300 s, still inside 3,032.
+- The machine's per-world cost today is about 2x what the 10-29 record implies. That is the machine, not
+  this gate, and it is not explained here.
+
+**mc_cl242 (CL-1084, CLOSED as measured; `research/R-CL1084-cl242-memory.md`):**
+- Alone, the gate peaks at 233 MB and runs 2,433.1 s against its 3,065 s budget (79%).
+- Its MemoryError was a machine-wide commit exhaustion, cause unread.
+- It stays RED on its own check, which is CL-1007's (F35).

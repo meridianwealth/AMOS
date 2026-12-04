@@ -1,0 +1,8 @@
+23:00:42Z
+
+real	34m55.366s
+user	0m0.062s
+sys	0m0.016s
+rc=0
+23:35:38Z
+VERDICT GREEN (as built; H1 ok, H2 ok, H3 ok, H4 ok, H5 ok; D1 adopt H over R True, anchor over U True; 3 seeds x 200 worlds)
