@@ -654,7 +654,8 @@ def main() -> int:
     # runs no test and breaks no code. Born in shadow.
     from adaptive_apex.health.ruled_behaviour import ruled_behaviour_receipt
     receipts.append(ruled_behaviour_receipt(
-        run_on, ".", shadow="HC.arch.ruled_behaviour" in in_shadow)[0])
+        run_on, ".", shadow="HC.arch.ruled_behaviour" in in_shadow,
+        self_killed=True)[0])               # F246 / CL-920 E-C (addendum 1591): reported, never graded
 
     _steps.mark("6t-d")
     # 6t-d. F263 / CL-989 (2026-12-02, PROVISIONAL R-CL989-2): is a ruled

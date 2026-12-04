@@ -67,6 +67,16 @@ _RUNBOOK_SKIP = ("a lens that cannot measure is not a pass — the input it "
                  "waits on is named in its own detail; supply it or retire "
                  "the question (H27: an unmeasured question is a work order, "
                  "not a silence)")
+#: F246 / CL-1055 (2026-12-04, session A15): a SKIPPED receipt the detector gate CAPPED is not a lens that
+#: cannot measure. It measured, and would have alarmed; the gate holds it in shadow (H68). Filing it under
+#: `_RUNBOOK_SKIP` sent its reader to supply an input that exists, while the open act (judge the would-be
+#: alarm, which adopts or keeps the question) was named nowhere: eight orders OPEN so on 2026-12-03.
+_SHADOW_HEAD = "SHADOW"
+_RUNBOOK_SHADOW = ("in SHADOW, not unmeasured: the lens measured and would have alarmed, and the detector gate "
+                   "holds it (H68, adaptive_apex/health/detector_changes.py); the open act is the shadow exit "
+                   "(R-CL920-1, addendum 1591; CL-1054): a would-be alarm on an unseen instance raises a line, "
+                   "answered at py -3.14 tools/shadow_exit.py answer - caught adopts the question, false keeps "
+                   "it in shadow and is counted - or the question is retired")
 
 #: Runbook entry 11, verbatim from runbooks.RUNBOOK: "Harness red
 #: overnight" — likely cause "Real break or flaky suite", fix "R
@@ -121,7 +131,11 @@ def finding_from_receipts(group: Sequence[CheckReceipt], days: Sequence[str]
         cause = (f"{_RUNBOOK_11}; AMBER persisted {n} run day(s) "
                  f"({days[0]} → {days[-1]}) ≥ {AMBER_PERSISTENCE_DAYS}, "
                  "so this is a condition, not a chart point")
-    if worst == "SKIPPED":
+    if worst == "SKIPPED" and all((r.detail or "").startswith(_SHADOW_HEAD) for r in group):
+        fix_class = "G"       # CL-1055: a gate decision is owed, not data
+        cause = (f"{_RUNBOOK_SHADOW}; SKIPPED in shadow on {n} run day(s) "
+                 f"({days[0]} → {days[-1]}) ≥ {SKIP_PERSISTENCE_DAYS}")
+    elif worst == "SKIPPED":
         fix_class = "D"       # the DATA the question waits on is what is owed
         cause = (f"{_RUNBOOK_SKIP}; SKIPPED on {n} run day(s) "
                  f"({days[0]} → {days[-1]}) ≥ {SKIP_PERSISTENCE_DAYS}")

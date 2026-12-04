@@ -595,3 +595,73 @@ lapse; CL-1054 and CL-1055 logged today) and the research (A rows: a kill is rea
 needs a reader; no source sets a shadow exit, so ours is pre-registered E) agree that the exit must be raised
 by an event and judged by a reader. They disagree on one point: our own live prediction said the event had
 already happened, and the receipts say it has not yet; decided on the receipts.
+
+## Build — R-CL920-1 E-B and E-C as RULED (addendum 1591), extended to CL-1054 and CL-1055 (A15, 2026-12-04; base 1eb1feb7)
+
+**The live prediction of step 4 HELD.** Recorded before it ran: the 2026-12-04 nightly reads R-COV-13
+REGRESSED and the exit raises one line for `R-COV-13 gut:adaptive_apex/scenarios/apex_harness_m11.py::_applicability_kind`.
+Measured on the live store (`data/health/harness_ledger.jsonl`, 13 `HC.arch.ruled_behaviour` receipts):
+`scripts/mc_cl920_shadow_exit.py --live` raises exactly that key, first on 2026-12-04, and nothing else.
+
+**Built.**
+- `ruled_behaviour.shadow_exit_lines` and `self_killed_count`: the gate's candidate, copied. Proof:
+  `py -3.14 scripts/mc_cl920_shadow_exit.py --module adaptive_apex.health.ruled_behaviour` GREEN, C1-C5 and
+  T1-T5 at rate 1.0 on seeds 920 and 20261203. `alarms` is a widening parameter that defaults to the gate's.
+- E-C on the receipt: `self_killed_pairs` reads the two days from git (read-only `log`, scrubbed env), the
+  nightly passes `self_killed=True`, and the receipt tail reads "E-C: k of n declared plant(s) killed only by a
+  test file born on or after the plant (keys)". Reported, never graded.
+- `health/shadow_exit.py` (new): the live layer. Receipts per run day; today's empty receipt appended so an
+  answer given today is read; the answer store `data/health/shadow_exit_answers.jsonl` (E, registered in
+  `governance/live_stores.py`); the door `tools/shadow_exit.py answer`, which refuses a key not raised.
+- `detector_changes.by_exit` / `gate_all(answers=)`: a "caught" on a raised key PASSES a hand-typed False
+  prospective check, quoting who read it, when, and why. Nothing sets a flag False. Answers are read under
+  the root the gate runs from (the live tree for the nightly; none in a worktree).
+- `tools/hooks/session_start.shadow_exit_lines`: for `EXIT_READER` (amos-assistant) only, each session start.
+- CL-1055: `receipt_findings` files a SKIPPED group whose every receipt the gate capped (`SHADOW` head) with fix
+  class G and a cause naming the exit as the open act; a plain SKIPPED keeps `_RUNBOOK_SKIP` and class D.
+
+**CL-1054's extension, and three refinements measured on the live store before landing.** For the 24 other
+hand-flagged shadows an event is a would-be-alarm EPISODE per question id (sub-questions their own), keyed
+"<id> since <day>". The first reading raised **574 lines on 2026-12-04, 559 of them `HC.governance.assignments`
+sub-questions** — the alarm cost step 1 broke O5 on. Three causes, each fixed and each pinned by a test:
+1. a sub-question's receipt exists only while it alarms, so its episode never ended: an episode now ends on a
+   run day its id does not would-alarm;
+2. an episode on the lens's own first nights is the standing condition it was written against, first
+   measured: an episode is UNSEEN only when the family ran on an earlier day on or after registration without
+   that id alarming (the live analogue of the gate's T3);
+3. one line per KEY floods the reader, while one "caught" adopts the whole question (C4): the reader sees one
+   line per QUESTION, its oldest open key and how many more wait.
+Measured after (live store, `tools/shadow_exit.py lines --on 2026-12-04`): **6 lines**: `HC.arch.ruled_behaviour`
+(R-COV-13, 2026-12-04), `HC.arch.artifact_records` (since 2026-10-23), `HC.governance.assignments` (an ORPHAN
+since 2026-10-20, 701 more keys), `HC.nightly.task_result` (since 2026-11-17, 1 more), `HC.release.authority`
+(since 2026-11-20), `HC.release.promotion` (since 2026-10-30). Registration days are derived from data: the
+first commit of `detector_changes.py` carrying each change's `_c("<id>"` (`git log --reverse -S`, at 1eb1feb7),
+held in `shadow_exit.REGISTERED_ON` and pinned to the gate's own list by a test.
+
+**What the mechanism does that the check does not require (R3).** The gate scores a pure rule on worlds; the
+build reads the real receipts (two shapes, proof alarms and episodes), refuses an answer on a key not raised,
+makes "caught" pass H68's prospective check at the gate with its reader and reason quoted, puts the line in
+front of the reader until answered, and stops eight work orders (CL-1055) naming a missing input that exists.
+
+**Pre-adoption checklist on the extension.** *Reused holdout:* the rule's pass is the gate's worlds; the live
+counts are reported, not the pass. *Hindsight labels:* none of the 6 is labelled a catch; each goes to the
+reader. *Small N:* one ruled-behaviour firing, stated. *Uncounted trials:* the extension's three refinements
+are counted here (trial 1 of the episode reading: 574; trial 2: 13 lines with first-night episodes; trial 3:
+6); none touches the gate's rule. *Cost:* none (no money path). *A settled ruling it re-opens:* none; 1591
+named CL-1054 as the place this extension is built. *An existing module it duplicates:* the reader and the
+repeat-at-start pattern are `experiment_exits`'s; the rule is the gate's; no second register.
+
+**Limits.** An episode sees a NEW condition only after a night its id read healthy: a new instance inside a
+standing would-be alarm is invisible (`LIMIT`). A family with many sub-questions offers one key at a time: 702
+wait on `HC.governance.assignments`, so a run of "false" answers there is long (`LIMIT`). The door trusts its
+own refusal: the gate reads "caught" from the store and does not re-read the receipts.
+
+**Simulation leg (planted run):** `tests/test_cl1054_shadow_exit.py` (20 tests; 17 RED on HEAD 1eb1feb7 where
+the module or names were absent, the 2 twins on the gate's candidate and a plain skip GREEN; 20 of 20 built),
+and the gate's `--module` run above.
+
+**Agreement:** the code (a hand-typed flag the only exit; a shadow skip filed as an unmeasured lens), the vault
+(1591's ruling, CL-1054 and CL-1055 as logged) and the research (a survivor or an alarm needs a reader, not a
+page; reminders fail with their number) agree on an event-raised, reader-judged exit. They DISAGREED once, on
+the live store: the extension as first read raised 574 lines, which the research says a reader ignores; decided
+on the research and the store (one line per question, unseen episodes only), the gate's rule untouched.

@@ -260,6 +260,12 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
     # F149 / CL-616 role 2 (Hussain ruled "a", 2026-11-13): the one-week
     # figure-check experiment on the coordinator's presentations — its
     # verdicts and its spend, which the daily and week caps are read from.
+    # F246 / CL-920 R-CL920-1 E-B (RULED, addendum 1591) and CL-1054: the reader's answers to the shadow
+    # exit's lines - what adopts a shadowed question, so it is evidence, and cited by the gate's verdict.
+    "data/health/shadow_exit_answers.jsonl": (E, (
+        "appended under its lock by `tools/shadow_exit.py answer` (`health/shadow_exit.answer`, which refuses "
+        "a key not raised); read by `health/detector_changes.gate_all` (a \"caught\" passes a hand-typed "
+        "prospective check), by `health/shadow_exit.state` and by the reader's session start (F246, CL-1054)")),
     "data/governance/figure_checks.jsonl": (E, (
         "appended under its lock by `tools/hooks/coordinator_figure_check.py` (the coordinator session's "
         "async Stop hook); read by `governance/coordinator_figure_check.py` admit for the caps before each "

@@ -299,6 +299,20 @@ def experiment_exit_lines(session, project: str, on: str) -> list:
     return EE.lines(EE.due(on, live_root.live_root(project), ledger))
 
 
+def shadow_exit_lines(session, project: str, on: str) -> list:
+    """F246 / CL-920 R-CL920-1 E-B (RULED, addendum 1591) and CL-1054: for the exit's reader only, one line per
+    shadowed question's would-be alarm raised on an unseen instance and not yet answered
+    (`health/shadow_exit`). The line repeats at each session start until `tools/shadow_exit.py answer` reads
+    "caught" (the question is adopted) or "false" (it stays in shadow, counted)."""
+    if session != EXIT_READER:
+        return []
+    from adaptive_apex.governance import live_root
+    from adaptive_apex.health import shadow_exit as SX
+    live = live_root.live_root(project)
+    reg = SX.hand_shadowed()
+    return SX.lines(SX.state(SX.read_rows(live, reg), SX.read_answers(live), on, reg))
+
+
 def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=None,
             now=None) -> str:
     from adaptive_apex.governance import shell_law as SL
@@ -328,6 +342,10 @@ def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=Non
             parts += experiment_exit_lines(session, project, now.date().isoformat())
         except Exception as e:              # noqa: BLE001
             unread.append(f"the experiment exits ({type(e).__name__}: {e})")
+        try:                                # F246 / CL-920 E-B, CL-1054: a shadowed question's would-be catch
+            parts += shadow_exit_lines(session, project, now.date().isoformat())
+        except Exception as e:              # noqa: BLE001
+            unread.append(f"the shadow exits ({type(e).__name__}: {e})")
     if session:
         try:                                # F148 / CL-615: where each open hand's build WAS
             parts += ["", progress_lines(session, cwd)]

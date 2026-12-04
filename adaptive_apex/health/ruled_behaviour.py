@@ -52,6 +52,20 @@ invisible. So:
 PROVISIONAL R-F256-1 (self-resolved, the same 2026-10-05 word): the due rule, the 7-day age and the nightly
 start, each chosen a priori in the note.
 
+R-CL920-1 RULED (Hussain, "provisional accepted", ledger addendum 1591; four steps in
+research/R-CL920-ruled-behaviour-plants.md, prereg c0d5ecb7, gate `scripts/mc_cl920_shadow_exit.py` at a43f0f31):
+  * E-B, THE SHADOW EXIT. `shadow_exit_lines` is the gate's candidate rule, copied, and proved against the same
+    worlds by `--module`: a proof alarm (REGRESSED or PLANT_UNAPPLICABLE) on a receipt after the lens's
+    registration raises one line per (ruling, plant) proof; the line repeats until a reader answers; "false"
+    stops that proof's line and is counted, a NEW alarm on another proof raises again; "caught" adopts the
+    change and nothing is raised after. STALE and a stopped renewal raise nothing. The live layer (the
+    receipts, the answer store, the door, the reader's line, the gate reading "caught") is
+    `health/shadow_exit.py`; the hand-typed `prospective_by_hand` flag is no longer the only way out of shadow.
+  * E-C, REPORTED. `self_killed_count` counts the declared plants whose killing test file was first committed
+    on or after the plant; `self_killed_pairs` reads those dates from git, and the nightly puts the count and
+    the keys on the receipt. Reported, never graded.
+  * A kill stays ASSERTED or CRASHED and is never called enforced (O1b, unchanged).
+
 DETERMINISM: no clock, no randomness; `run_on` is threaded in.
 """
 from __future__ import annotations
@@ -570,8 +584,79 @@ def renewal_stopped(run_on: str, due_now: Sequence[Due], last_renewal: Optional[
     return gap is None or gap >= RENEWAL_WINDOW_DAYS
 
 
+#: E-B's proof alarms: the states that say a recorded kill no longer holds on bytes after the proof. STALE is not
+#: one (the site moved; the renewal re-runs it), nor is a stopped renewal (step 1 of the four steps, 12 nights).
+PROOF_ALARMS = (REGRESSED, PLANT_UNAPPLICABLE)
+
+
+def shadow_exit_lines(receipts: Sequence[Mapping], registered_at, answers: Mapping[Tuple[str, str], Tuple[int, str]],
+                      alarms: Sequence[str] = PROOF_ALARMS):
+    """E-B (R-CL920-1, RULED addendum 1591): the lines raised on each receipt, the adoption index (or None) and
+    the count of "false" answers. `receipts[d] = {"commit": c, "alarms": [(ruling, plant, state), ...]}`, where
+    `c` orders like `registered_at` (an int, or an ISO day); `answers[(ruling, plant)] = (index, "caught" |
+    "false")`, read on the first receipt at or after its index. The gate's candidate, copied; `alarms` widens
+    the alarm states for `health/shadow_exit`'s would-be-alarm episodes (CL-1054) and defaults to the gate's."""
+    open_: Dict[Tuple[str, str], int] = {}
+    closed: set = set()
+    adopted: Optional[int] = None
+    false_n = 0
+    lines: List[List[Tuple[str, str]]] = []
+    for d, r in enumerate(receipts):
+        if adopted is not None:
+            lines.append([])
+            continue
+        if r["commit"] > registered_at:
+            for ruling, plant, state in r["alarms"]:
+                k = (ruling, plant)
+                if state in alarms and k not in closed and k not in open_:
+                    open_[k] = d
+        lines.append(sorted(open_))
+        for k in sorted(open_):
+            a = answers.get(k)
+            if a and a[0] <= d:
+                del open_[k]
+                closed.add(k)
+                if a[1] == "caught":
+                    adopted = d
+                else:
+                    false_n += 1
+    return lines, adopted, false_n
+
+
+def self_killed_count(declared: Sequence[Tuple]) -> int:
+    """E-C: of (plant_day, killing_file_born_day) pairs, those whose killing file was born on or after the plant."""
+    return sum(1 for plant_day, born in declared if born >= plant_day)
+
+
+def self_killed_pairs(repo: str, rows: Sequence[Mapping]) -> List[Tuple[str, str, str]]:
+    """E-C's inputs, read from git (read-only `log`, scrubbed environment): per declared plant whose newest
+    ASSERTED row names failing nodes, (key, the day the plant's quote entered the declaration, the newest birth
+    day among the killing test files). A plant with either day unreadable is left out, never defaulted."""
+    import subprocess
+    from adaptive_apex.governance.git_env import scrubbed
+    env = scrubbed()
+
+    def log(*a: str) -> List[str]:
+        r = subprocess.run(["git", "log", *a], cwd=repo, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", env=env)
+        return r.stdout.split() if r.returncode == 0 else []
+    out = []
+    for d in DECLARED:
+        key = declared_key(d)
+        hit = [r for r in rows if r.get("plant") == key and r.get("outcome") == ASSERTED]
+        files = sorted({n.split("::")[0] for n in (hit[-1].get("failed") or [])}) if hit else []
+        added = log("--reverse", "--format=%ad", "--date=short", "-S", d.quote[:40], "--",
+                    "adaptive_apex/governance/declared_plants.py", "adaptive_apex/health/ruled_behaviour.py")
+        born = [b for b in (log("--diff-filter=A", "--format=%ad", "--date=short", "--", f)[-1:] for f in files) if b]
+        if added and born:
+            out.append((key, added[0], max(b[0] for b in born)))
+    return out
+
+
 def receipt_from(run_on: str, statuses: Sequence[Status], refusals: Sequence[str] = (),
-                 shadow: bool = False, due: Sequence[Due] = (), last_renewal: Optional[str] = None) -> CheckReceipt:
+                 shadow: bool = False, due: Sequence[Due] = (), last_renewal: Optional[str] = None,
+                 self_killed: Optional[Tuple[int, int, Sequence[str]]] = None) -> CheckReceipt:
+    """`self_killed` is E-C, (count, declared plants read, keys), reported on the tail and never graded."""
     by: Dict[str, List[Status]] = {}
     for s in statuses:
         by.setdefault(s.state, []).append(s)
@@ -595,6 +680,9 @@ def receipt_from(run_on: str, statuses: Sequence[Status], refusals: Sequence[str
             + " (reported, not graded; ASSERTED means a citing test fails by assertion under a recorded plant, "
               "never that the ruling is enforced)"
             + due_note
+            + (f"; E-C: {self_killed[0]} of {self_killed[1]} declared plant(s) killed only by a test file born "
+               f"on or after the plant" + (f" ({', '.join(self_killed[2])})" if self_killed[2] else "")
+               if self_killed is not None else "")
             + (f"; {len(refusals)} declared plant(s) REFUSED: " + " | ".join(refusals[:4]) if refusals else ""))
     if alarms or refusals or stopped:
         heads = []
@@ -644,13 +732,20 @@ def due_now(repo: str, run_on: str) -> List[Due]:
 
 
 def ruled_behaviour_receipt(run_on: str, repo: str = ".", shadow: bool = False,
-                            history: Optional[str] = None) -> Tuple[CheckReceipt, List[Status]]:
+                            history: Optional[str] = None, self_killed: bool = False
+                            ) -> Tuple[CheckReceipt, List[Status]]:
+    """`self_killed=True` (the nightly) reads E-C from git and reports it on the receipt."""
     texts = binding_texts()
     rows = records(repo, history)
     st = status(repo, texts, rows, readings=READINGS)
     dn = due(repo, texts, rows, run_on)
+    ec = None
+    if self_killed:
+        pairs = self_killed_pairs(repo, rows)
+        hit = sorted(k for k, plant_day, born in pairs if born >= plant_day)
+        ec = (self_killed_count([(p, b) for _k, p, b in pairs]), len(pairs), hit)
     return receipt_from(run_on, st, refused(DECLARED, texts, READINGS), shadow, due=dn,
-                        last_renewal=last_renewal(repo)), st
+                        last_renewal=last_renewal(repo), self_killed=ec), st
 
 
 # ------------------------------------------------------------------ the nightly start (CL-944)

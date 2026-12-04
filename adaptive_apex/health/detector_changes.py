@@ -1477,15 +1477,41 @@ def gate(reg: Registered, history: Sequence[dict]) -> GateVerdict:
         prospective_pass=prospective, alarm_cost_fits=reg.alarm_cost_fits))
 
 
-def gate_all(repo_root=".") -> List[Tuple[Registered, GateVerdict]]:
+#: The shadow exit's answer store, under the root the gate is run from (the live tree for the nightly).
+SHADOW_EXIT_ANSWERS = "data/health/shadow_exit_answers.jsonl"
+
+
+def by_exit(reg: Registered, caught: Dict[str, dict]) -> Registered:
+    """F246 / CL-920 R-CL920-1 E-B (RULED, addendum 1591) and CL-1054: a hand-typed False prospective check
+    is PASSED by a reader's "caught" on a raised shadow-exit line of one of the change's questions
+    (`health/shadow_exit`, whose door writes "caught" only on a key raised after registration: the unseen
+    instance H68 asks for). Any other change is returned unchanged; nothing here sets a flag False."""
+    if reg.classes or not reg.prospective_by_hand or reg.prospective_by_hand[0] is not False:
+        return reg
+    hit = [caught[q] for q in reg.questions if q in caught]
+    if not hit:
+        return reg
+    from dataclasses import replace
+    a = hit[0]
+    return replace(reg, prospective_by_hand=(True, (
+        f"caught on an unseen instance, read by {a.get('by')} on {a.get('on')}: {a.get('question')} "
+        f"{a.get('key')} (raised {a.get('raised_on')}; shadow exit, {SHADOW_EXIT_ANSWERS}): {a.get('why')}")))
+
+
+def gate_all(repo_root=".", answers: Optional[Sequence[dict]] = None
+             ) -> List[Tuple[Registered, GateVerdict]]:
+    """`answers` defaults to the shadow exit's store under `repo_root` (none in a worktree or a release with
+    no store: every hand-typed flag then reads as typed)."""
+    from .shadow_exit import caught_by_question, read_answers
     history = load_history(repo_root)
-    return [(reg, gate(reg, history)) for reg in CHANGES]
+    caught = caught_by_question(read_answers(repo_root) if answers is None else answers)
+    return [(r, gate(r, history)) for r in (by_exit(reg, caught) for reg in CHANGES)]
 
 
-def refused_questions(repo_root=".") -> List[str]:
+def refused_questions(repo_root=".", answers: Optional[Sequence[dict]] = None) -> List[str]:
     """Questions whose change the gate refuses on the record as it stands.
     They are asked in shadow: measured, never alarmed."""
-    return sorted(q for reg, v in gate_all(repo_root) if not v.adopted
+    return sorted(q for reg, v in gate_all(repo_root, answers) if not v.adopted
                   for q in reg.questions)
 
 
