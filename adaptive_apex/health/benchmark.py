@@ -2903,6 +2903,9 @@ FAULT_CLASS: Dict[str, str] = {
     # ask_readiness G1 and the commit guard's NON_RECORD_SITES rule contradict
     # on a gate's commit
     "CL-1079": "K05",
+    # measured: the toll multiple's calibration is a research result, not a
+    # defect in a record
+    "CL-1080": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
