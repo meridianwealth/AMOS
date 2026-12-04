@@ -5,7 +5,7 @@ successor to `research/R-CL1065-holdout-wear-four-steps.md` (R-CL1065-1), whose 
 open: the read-back audit of re-entry and fade, and a successor per-period wear reading. Research first; no
 claim held.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -251,3 +251,36 @@ record field and moves no figure; it is not gated here and is pinned by its own 
 
 The gate proves the census sees what its terms name, in the scope it reads. It does not prove that no
 held-out answer reaches a rule chooser under another name or through a derived store (section 3.3's limit).
+
+## 5. Step 4 results, against the pre-registration at 8ec7b91b (gate committed alone at e3fb4532)
+
+**Simulation leg:** scripts/mc_cl1065_readback_census.py (R24 literal; run at e3fb4532, output
+`research/R-CL1065-2-gate/run_e3fb4532.json`, seeds 1065, 20261204 and fresh 2026120417).
+
+**Verdict by the pre-registered rule: ADOPT R-1.** Every arm read as required on every seed.
+
+| Seed | HEAD (55 readers in 187 files) | P-FORBID | T-TWIN | P-UNDECLARED | P-STALE |
+|---|---|---|---|---|---|
+| 1065 | clean | FORBIDDEN in `parameter_plateau.py` | silent | UNDECLARED in `trial_registry.py` | STALE `hold_route.judge_hold` |
+| 20261204 | clean | FORBIDDEN in `shape_prior.py` | silent | UNDECLARED in `arrival_record.py` | STALE `hold_route.judge_hold` |
+| 2026120417 | clean | FORBIDDEN in `pilot_test.py` | silent | UNDECLARED in `cs_momentum.py` | STALE `creation_gate.context` |
+
+**Stated in full:** before the gate was committed, one unscored dry run on seed 99 checked that it ran (all
+arms read as required); it chose nothing in the gate and is not a result. Reading by bound name (section 4's
+`store_names`) found five readers the literal-term census of section 3.1 missed (`forward_expectation.judged_rows`,
+`presample_rejudge._rows`, `sufficiency_attribution.load_rows`, and `loop_background._intraday_order` and `main`);
+each was classified in its own code and declared before the gate was committed. None is in a rule-choosing
+module.
+
+**Agreement:** the three legs agree. The code (step 1, section 3.1) has no rule-level read-back; the sources
+(step 2) say that is the case that matters; the gate shows the census sees a new reader of either kind and stays
+silent on a development-side read on the same path. They DISAGREE only on what remains unmeasured: no source and
+no gate measures the allocation-level read-back's effect at our n (R-3, owed on its two triggers).
+
+### 5.1 What this does to R-CL1065-2
+
+- R-1 is built PROVISIONAL: the gate's mechanism moves unchanged into `adaptive_apex/research/readback_census.py`
+  and a test pins the tree clean.
+- R-2 is built as a record field, pinned by its own tests.
+- R-3 is recorded as owed: when `hunt_allocation`'s focus moves, or `spawn_priors.family_prior_reading` reads
+  ADOPTED.

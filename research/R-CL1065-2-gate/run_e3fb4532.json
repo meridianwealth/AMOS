@@ -1,0 +1,258 @@
+{
+ "gate": "mc_cl1065_readback_census",
+ "prereg": "8ec7b91b",
+ "R24": {
+  "plants": [
+   "P-FORBID",
+   "P-UNDECLARED",
+   "P-STALE"
+  ],
+  "twin": "T-TWIN",
+  "red": [
+   "P-FORBID: a final_pass read planted in a rule-choosing module must read FORBIDDEN, naming it",
+   "P-UNDECLARED: a g1_state read planted in a research module with no declared reader must read UNDECLARED, naming it",
+   "P-STALE: a declared reader with its held-out term removed must read STALE, naming it"
+  ],
+  "green": [
+   "T-TWIN: the same planted function in the same module reading a development-side field (stage) must be silent",
+   "HEAD: the tree as committed must read clean (no undeclared, no forbidden, no stale)"
+  ],
+  "same_path": "every arm goes through the same check() over the same in-memory sources, differing only in the planted text",
+  "seeds": {
+   "fixed": [
+    1065,
+    20261204
+   ],
+   "fresh": "passed as --seed, distinct from 1065, 20261204, 2026120414 and 2026120416 (pre-registered at 8ec7b91b)"
+  }
+ },
+ "scope_files": 187,
+ "runs": [
+  {
+   "seed": 1065,
+   "arms": {
+    "HEAD": {
+     "want": "clean",
+     "got": {
+      "undeclared": [],
+      "forbidden": [],
+      "stale": [],
+      "readers": 55
+     },
+     "ok": true
+    },
+    "P-FORBID": {
+     "module": "adaptive_apex/research/parameter_plateau.py",
+     "fn": "planted_936785",
+     "got": {
+      "undeclared": [],
+      "forbidden": [
+       [
+        "adaptive_apex/research/parameter_plateau.py",
+        "planted_936785"
+       ]
+      ],
+      "stale": [],
+      "readers": 56
+     },
+     "ok": true
+    },
+    "T-TWIN": {
+     "module": "adaptive_apex/research/parameter_plateau.py",
+     "fn": "planted_936785",
+     "got": {
+      "undeclared": [],
+      "forbidden": [],
+      "stale": [],
+      "readers": 55
+     },
+     "ok": true
+    },
+    "P-UNDECLARED": {
+     "module": "adaptive_apex/research/trial_registry.py",
+     "fn": "planted_936785",
+     "got": {
+      "undeclared": [
+       [
+        "adaptive_apex/research/trial_registry.py",
+        "planted_936785"
+       ]
+      ],
+      "forbidden": [],
+      "stale": [],
+      "readers": 56
+     },
+     "ok": true
+    },
+    "P-STALE": {
+     "module": "adaptive_apex/research/hold_route.py",
+     "def": "judge_hold",
+     "got": {
+      "undeclared": [],
+      "forbidden": [],
+      "stale": [
+       [
+        "adaptive_apex/research/hold_route.py",
+        "judge_hold"
+       ]
+      ],
+      "readers": 54
+     },
+     "ok": true
+    }
+   },
+   "all_ok": true
+  },
+  {
+   "seed": 20261204,
+   "arms": {
+    "HEAD": {
+     "want": "clean",
+     "got": {
+      "undeclared": [],
+      "forbidden": [],
+      "stale": [],
+      "readers": 55
+     },
+     "ok": true
+    },
+    "P-FORBID": {
+     "module": "adaptive_apex/research/shape_prior.py",
+     "fn": "planted_766093",
+     "got": {
+      "undeclared": [],
+      "forbidden": [
+       [
+        "adaptive_apex/research/shape_prior.py",
+        "planted_766093"
+       ]
+      ],
+      "stale": [],
+      "readers": 56
+     },
+     "ok": true
+    },
+    "T-TWIN": {
+     "module": "adaptive_apex/research/shape_prior.py",
+     "fn": "planted_766093",
+     "got": {
+      "undeclared": [],
+      "forbidden": [],
+      "stale": [],
+      "readers": 55
+     },
+     "ok": true
+    },
+    "P-UNDECLARED": {
+     "module": "adaptive_apex/research/arrival_record.py",
+     "fn": "planted_766093",
+     "got": {
+      "undeclared": [
+       [
+        "adaptive_apex/research/arrival_record.py",
+        "planted_766093"
+       ]
+      ],
+      "forbidden": [],
+      "stale": [],
+      "readers": 56
+     },
+     "ok": true
+    },
+    "P-STALE": {
+     "module": "adaptive_apex/research/hold_route.py",
+     "def": "judge_hold",
+     "got": {
+      "undeclared": [],
+      "forbidden": [],
+      "stale": [
+       [
+        "adaptive_apex/research/hold_route.py",
+        "judge_hold"
+       ]
+      ],
+      "readers": 54
+     },
+     "ok": true
+    }
+   },
+   "all_ok": true
+  },
+  {
+   "seed": 2026120417,
+   "arms": {
+    "HEAD": {
+     "want": "clean",
+     "got": {
+      "undeclared": [],
+      "forbidden": [],
+      "stale": [],
+      "readers": 55
+     },
+     "ok": true
+    },
+    "P-FORBID": {
+     "module": "adaptive_apex/research/pilot_test.py",
+     "fn": "planted_553038",
+     "got": {
+      "undeclared": [],
+      "forbidden": [
+       [
+        "adaptive_apex/research/pilot_test.py",
+        "planted_553038"
+       ]
+      ],
+      "stale": [],
+      "readers": 56
+     },
+     "ok": true
+    },
+    "T-TWIN": {
+     "module": "adaptive_apex/research/pilot_test.py",
+     "fn": "planted_553038",
+     "got": {
+      "undeclared": [],
+      "forbidden": [],
+      "stale": [],
+      "readers": 55
+     },
+     "ok": true
+    },
+    "P-UNDECLARED": {
+     "module": "adaptive_apex/research/cs_momentum.py",
+     "fn": "planted_553038",
+     "got": {
+      "undeclared": [
+       [
+        "adaptive_apex/research/cs_momentum.py",
+        "planted_553038"
+       ]
+      ],
+      "forbidden": [],
+      "stale": [],
+      "readers": 56
+     },
+     "ok": true
+    },
+    "P-STALE": {
+     "module": "adaptive_apex/research/creation_gate.py",
+     "def": "context",
+     "got": {
+      "undeclared": [],
+      "forbidden": [],
+      "stale": [
+       [
+        "adaptive_apex/research/creation_gate.py",
+        "context"
+       ]
+      ],
+      "readers": 54
+     },
+     "ok": true
+    }
+   },
+   "all_ok": true
+  }
+ ],
+ "verdict": "ADOPT R-1"
+}
