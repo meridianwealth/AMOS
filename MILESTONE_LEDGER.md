@@ -119323,3 +119323,19 @@ FILES:
 - `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-12-04 (session A6, F249 / CL-1060 fold):* `adaptive_apex/governance/id_registry.py` CL_DISPOSITION "1060": FOLDED_DONE; `tests/test_one_register.py` FOLDED_CL_IDS += "1060"; UNFOLDED_CL_BASELINE 122 -> 129 MEASURED with `tools/ratchet_pin.py` at vault c60e7995 (left CL-1060; arrived CL-1057, CL-1058, CL-1059, CL-1061, CL-1062, CL-1063, CL-1065, each a peer's door row logged since the pin 4b569cad), old literal and pin struck. Vault cell c60e7995. Tests: `tests/test_one_register.py` + `tests/test_id_registry.py` 37 collected, 37 passed.
+
+## Addendum 1608 — F120 / CL-1056 FIXED at dd3b2724: `tools/nightly_phases.py` sets the console to UTF-8 first in its main, the CL-853 form, so the census no longer names it (session A6, worktree wt-A6, 2026-12-04)
+
+Session A6, worktree wt-A6, 2026-12-04. CL-1056 was logged by A2 into F120-NIGHTLY-OVER-ITS-LIMIT (owner A6; door lines 172d8a43) on 2026-12-03: *"A tool landed after CL-853 does not set the console to UTF-8 before its main can print: `tools/nightly_phases.py` (F120 / CL-1029, f68850b1) calls neither `console.utf8_stdio` nor the stdlib-only inline form"*. The fix had already landed the same day at dd3b2724 (`tools/nightly_phases.py: utf8_stdio() first in main, the CL-853 form`), at amos-assistant's ask, before the row reached me as a row. This addendum records it; amos-assistant asked that CL-1056 be marked done (2026-12-04).
+
+**The gap (R3).** Missing: the console set to UTF-8 before `nightly_phases.main` can print. In its absence the CL-853 census (`tests/test_cl853_tool_console_utf8.py::test_plant_every_tool_sets_utf8_before_its_main_can_print`) failed on every tree that carried the tool, naming one tool of 70, `tools/nightly_phases.py` (A2, at 861e4949), and the tool would raise UnicodeEncodeError on a cp1252 console. Built: two lines, `utf8_stdio()` imported and called first in `main` (dd3b2724, an ancestor of d14956c1).
+
+**Measured on this tree at d14956c1 (2026-12-04).** `py -3.14 -m pytest tests/test_cl853_tool_console_utf8.py -q`: 6 collected, 5 passed, 1 failed. The failure is *"AssertionError: 1 of 72 tools: ['queue_ab_readout.py']"*, which does NOT name `tools/nightly_phases.py`. That remaining red is CL-1064 (logged; `tools/queue_ab_readout.py`, A8's CL-975 build 2a2191a7), not this row. So the census stays red for every session until CL-1064 is built; a close that selects it carries CL-1064's red, which is a PEER cause.
+
+RULINGS: none yet; none needed.
+
+LEFTOVERS:
+- the CL-853 census still reds on `tools/queue_ab_readout.py`, which is CL-1064, not this row — `PEER — CL-1064, logged, A8's tool`
+
+FILES:
+- `MILESTONE_LEDGER.md` (this addendum; the fix itself is dd3b2724, `tools/nightly_phases.py`).
