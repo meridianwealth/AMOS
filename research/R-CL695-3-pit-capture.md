@@ -252,7 +252,7 @@ Step 2 added two options:
 | O4 pi0 | reported, not decided on | Unstable at n 115 (0.80-1.10 across lambda and lag). Its consistency on our dependence is unshown (2.1). |
 | O5 development span, O7 contaminated windows | **the selection measure**, never the answer | Each reads about 2x the admissible window (+0.0132, +0.0132 against +0.0065). |
 | O6 the 14 paper strategies by name | **unanswerable on long history**, said so | They have no held-out history: they were chosen on all of it before CL-721's replays existed. |
-| O8 pooled mean S, joint calendar-time circular-shift null | **the pooled answer, in two parts** | Exploratory on the 115 whose look is taken (O8d). Confirmatory on the ADMISSIBLE replays appended after step 4's pre-registration commit, at a size step 4's power fixes, with 9,999 replicates and two seeds (O8b). |
+| O8 pooled mean S, joint calendar-time circular-shift null | ~~the pooled answer, in two parts~~ WITHDRAWN by the gate (6.3, item 1) | Exploratory on the 115 whose look is taken (O8d). Confirmatory on the ADMISSIBLE replays appended after step 4's pre-registration commit, at a size step 4's power fixes, with 9,999 replicates and two seeds (O8b). |
 
 **Pooling fixed here, before any prediction** (the CL-922 lesson):
 
@@ -264,7 +264,7 @@ Step 2 added two options:
 ### 4.2 What goes to Hussain, as the answer to CL-695
 
 1. **Per strategy: no.** On held-out, uncontaminated windows (median 1,145 bars, about 4.5 years on daily bars), no single strategy's up-share can be told from its down-share once the 115 tests are corrected (0 of 115 under BH, BY or Romano-Wolf; the smallest p is 0.002). Even on long history, one strategy's timing cannot be separated from an exposure cut. This is R-F174-2's paper-record finding, at 20x the window.
-2. **Pooled, on the look already taken: on the line.** Across the 115, a selected rule catches 29.0% of the rises and takes 28.3% of the falls, at 27.9% time in market: S = +0.0065, up/down 1.023. Against the joint null, p = 0.049 / 0.059 on two seeds. That is exploratory: this note has looked at it.
+2. **Pooled, on the look already taken: on the line.** Across the 115, a selected rule catches 29.0% of the rises and takes 28.3% of the falls, at 27.9% time in market: S = +0.0065, up/down 1.023. ~~Against the joint null, p = 0.049 / 0.059 on two seeds.~~ Superseded: 0.054 / 0.055 at B = 9,999 (6.2). That is exploratory: this note has looked at it.
 3. **Selection is the larger effect, and it is measured.** The same rules read +0.0132 on the development span they were chosen on (t 6.83), and +0.0132 on contaminated windows. Half of what the screen sees does not survive into a window it did not see. Development and window S correlate +0.24 on the admissible set, so the half that survives is not all luck.
 4. **The confirmation is pre-registered on replays nobody has seen.** The creation judge appends about 11 replays a day, about half of them ADMISSIBLE. Step 4 fixes the number to wait for, from the power the simulation measures, and the test is read once.
 5. **The 14 paper strategies cannot be answered by name on long history** (O6). Only their paper record exists for them, and it is too short (R-F174-2).
@@ -375,7 +375,7 @@ The independent-shift null runs beside it on W0 and W1 only.
 | # | Bound | seed 695 | seed 20261204 | fresh 641794957 | Verdict |
 |---|---|---|---|---|---|
 | C1 W0 joint rejection | at most 0.081 | 0.050 | **0.085** | 0.030 | **FAIL** (one fixed seed, 2.3 se above 0.05) |
-| C2 W1 joint at most 0.081, AND independent above joint | both | 0.080; 0.070 | 0.065; 0.065 | **0.105**; 0.110 | **FAIL on every seed** (second half) |
+| C2 W1 joint at most 0.081, AND independent above joint | both | 0.080; 0.070 | 0.065; 0.065 | **0.105**; 0.110 | ~~FAIL on every seed (second half)~~ **FAIL on every seed**: the fixed seeds fail the second half, the fresh seed the first (6.5, item 1) |
 | C3 W2 convexity joint rejection | at most 0.081 | 0.040 | 0.040 | 0.045 | pass |
 | C4 W4 selection: window rejection at most 0.081; development S above window S on at least 0.9 | both | 0.050; 1.00 | 0.070; 1.00 | 0.030; 1.00 | pass (the record prints C4 as the string "True": a numpy bool serialised by `default=str`; the value is true) |
 | C5 W3(0.027) power at M = 115 | at least 0.80 | 1.00 | 1.00 | 1.00 | pass |
@@ -454,7 +454,7 @@ They **DISAGREE on the pooled question.**
 
 **R-CL695-3**, answering R-CL695-1's *"that is clear yes"* on point-in-time replay:
 
-- **Per strategy: no.** On held-out windows nobody had looked at (115 strategies, median 4.5 years each), not one strategy catches a share of rises that can be told from its share of falls (0 of 115 after correction).
+- **Per strategy: no.** On held-out windows ~~nobody had looked at~~ reserved before the family touched them (115 strategies, median 4.5 years each; 6.5, item 2), not one strategy catches a share of rises that can be told from its share of falls (0 of 115 after correction).
 - **Pooled: not detected.** Selected rules catch 29.0% of rises and 28.3% of falls. The difference, 0.7 points, is not significant (p 0.054). It sits below the +0.009 the test can see reliably, and the pooled test itself failed one of its size checks.
 - **What the screen sees is about half selection:** the same rules read twice the spread on the history they were chosen on.
 - **The 14 paper strategies cannot be checked by name on long history:** they were chosen on all of it.
