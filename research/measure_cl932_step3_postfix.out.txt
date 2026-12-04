@@ -1,0 +1,22 @@
+store C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\governance\test_durations.jsonl
+rows: pre-fix 478, post-fix 82; failed: pre 12, post 3
+post-fix, whole test, by day: n, min / median / max, over the budget, failed
+  2026-11-20: n 14, 455 / 580 / 1122, over 1, failed 0
+  2026-11-21: n 4, 672 / 755 / 898, over 0, failed 0
+  2026-11-22: n 1, 1025 / 1025 / 1025, over 0, failed 0
+  2026-11-23: n 4, 900 / 1027 / 1147, over 1, failed 0
+  2026-11-24: n 3, 915 / 1068 / 1070, over 0, failed 0
+  2026-11-26: n 5, 1014 / 1020 / 1168, over 1, failed 0
+  2026-11-27: n 1, 1064 / 1064 / 1064, over 0, failed 0
+  2026-11-28: n 1, 985 / 985 / 985, over 0, failed 0
+  2026-11-29: n 3, 529 / 767 / 1067, over 0, failed 0
+  2026-11-30: n 7, 483 / 1024 / 1136, over 1, failed 0
+  2026-12-01: n 7, 774 / 895 / 1240, over 1, failed 0
+  2026-12-02: n 17, 706 / 883 / 1335, over 3, failed 1
+  2026-12-03: n 13, 949 / 1158 / 1332, over 10, failed 1
+  2026-12-04: n 2, 203 / 512 / 821, over 0, failed 1
+post-fix all: n 82, min 203, median 968, p90 1168, max 1335; over 1105: 18; nightly part (minus 90 s) max 1245
+  lane hermetic: n 82, median 968, max 1335
+  FAILED post-fix: 2026-12-02 22:41Z 1335 s at 9e60409e lane hermetic
+  FAILED post-fix: 2026-12-03 05:03Z 1308 s at 1a251a24 lane hermetic
+  FAILED post-fix: 2026-12-04 13:29Z 203 s at dd7350f1 lane hermetic
