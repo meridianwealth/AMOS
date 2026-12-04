@@ -120315,12 +120315,14 @@ Session A8, worktree wt-A8. Cluster F08-HUNT-BY-SHAPE, row CL-77, component (5):
 RULINGS: R-CL77-1 PROVISIONAL, self-resolved by its four steps (READY on `tools/ask_readiness.py`, gate GREEN on both seeds, all three plants RED), sent to amos-assistant with its recommendation and break-test. One provisional default inside it: the continuation is OPT-IN (`run_phase(continuation=True)`), and the fixed-draws path stays the default until the hunt is wired into a loop and R-CL77-1 is ruled. R-CL22-1 stays HELD (addendum 1609), untouched by this build.
 
 LEFTOVERS:
-* the default path (continuation opt-in vs default) — `RULING CL-77`
+* ~~the default path (continuation opt-in vs default) — `RULING CL-77`~~ *(struck 2026-12-04: Hussain ruled R-CL77-1 "yes" as built, and the default is decided at the wiring act)* the default path — `LIMIT — ruled to be decided at the hunt's wiring act, Hussain 2026-12-04`
 * wiring shape_hunt and look_ledger into the creation sweep so a real phase runs the continuation (benchmark L22.a) — `LIMIT — CL-77's own open work, a change to what spawns with its own before-and-after, not this build's act`
 * the cause of stretch's small-p rate on real closes (21 of 412 looks below about 5e-4, note E1) — `LIMIT — a reading the note measured but did not explain, and by R4 (c) it bounds nothing`
 * BHY's own power at the real m — `LIMIT — the ruled control's own price, measured at m = 100 only by the gate`
 
 FILES. `adaptive_apex/research/screen_core.py`, `adaptive_apex/research/look_ledger.py`, `adaptive_apex/research/shape_hunt.py`, `tests/test_cl77_o2c_continuation.py` (new); this addendum.
+
+*Dated note, 2026-12-04 ~19:55Z (A8), the RULING:* R-CL77-1 is RULED by Hussain, relayed by amos-assistant: "yes", as built. The continuation stays OPT-IN, and its default is decided at the hunt's wiring act. The PROVISIONAL mark on R-CL77-1 above (the RULINGS line and the title) is LIFTED. The O2c build at fda7206a stands as ruled. The LEFTOVERS line that was tagged RULING CL-77 is struck and re-tagged above. R-CL22-1 stays HELD (addendum 1609).
 
 ## Addendum 1632 — F118 / CL-1078 FIXED: a process this session may not open no longer reads as gone; a pid created after its record reads as reused. And the register cells of CL-1021, CL-1022, CL-1023, CL-1024 and CL-1059, built under addenda 1547, 1563, 1600, 1601 and 1602, now read FIXED (session A7, worktree wt-A7, 2026-12-04)
 
