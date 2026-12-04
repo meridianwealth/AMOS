@@ -2246,6 +2246,65 @@ scripts. Plants (each must read RED on a naive reader and be handled right by th
 It closes nothing, edits no close record, and runs only when called (by hand or by the nightly in a later act). Wiring
 it into the nightly is a separate act, carried with the shadow's first run.
 
+## 36. The shadow BUILD and its gate (cycle 6, R-CL946-5 PROVISIONAL) (session A9, F257, 2026-12-04)
+
+Hussain said "yes" to the shadow build (amos-assistant, 2026-12-04: *"Nothing changes how clusters actually close until
+he rules on the shadow result together with 937, 990, 1110 and 773/CL-572"*). Built exactly to section 35.
+
+**What landed.**
+- 28dcb78f: `adaptive_apex/governance/batch_close.py`, the pure reader and bisector. It reuses `red_cause.find_turn`
+  for the bisection and adds no second search. A red at the window's start, or at the located commit's parent on the
+  confirming re-run, reads ENV. Impact is checked against `release_gates.gate_index`. The cluster comes from
+  `Commit-Session` plus the newest claim on or before the commit's day.
+- 28dcb78f: `tools/batch_close.py`, the CLI. It reads `promotion_acts`, `gate_verdicts` (source `release_gate`),
+  `close_queue` and the claim ledger. Solo runs and 2x-cap probes go through `gate_copy.run`. It writes one line to
+  `data/governance/batch_close.jsonl` by locked append. It closes nothing and writes no gate verdict.
+- 28dcb78f: `tests/test_cl946_batched_close.py`, the plants P1-P6, P2b, live state and the twin. They fail on HEAD
+  (module absent): 11 collected, 11 passed on the build. Focused (`suite_time.py focused`, 4 paths): 11 collected,
+  11 passed; no changed path is in a standing loop's reach.
+- df520e27: `scripts/mc_cl946_batched_close.py`, committed ALONE. Before that commit it was smoke-run on UNSCORED seeds
+  1 and 2 only. The first smoke found a bug in the gate's own set-up: P4's empty window must carry a failure that
+  reproduces at the tip, or it reads LOAD. It was fixed before the commit; no scored seed had run.
+
+**The gate's scored run** (after df520e27, `--run-on 2026-12-04`): **GREEN.**
+
+| Seed | P1 (k, named, blocked) | P2 | P3 | P4 | P5 | P6 | Twin |
+|---|---|---|---|---|---|---|---|
+| 946 | k=12, 12, F0 only | ENV | LOAD | UNKNOWN | UNATTRIBUTED at 6 | NAMED at 7 | all CLOSABLE |
+| 20261204 | k=12, 12, F3 only | ENV | LOAD | UNKNOWN | UNATTRIBUTED at 6 | NAMED at 4 | all CLOSABLE |
+
+- A P1 bisection took 8 probes in a 16-commit window. The naive reader (blame the newest commit) is wrong on every plant.
+- **The fresh leg collapsed:** the run day 20261204 IS a fixed seed, so the fresh leg repeated it. CL-1004 names this
+  collapse; it is not a pass. The fresh leg is owed on a run day after 2026-12-04, and it is recorded with the
+  shadow's first night.
+
+**The first read of the record** (`tools/batch_close.py --dry-run --no-runs --no-cheap`, no gate run):
+- Night 2026-12-03 (1a251a24) against 2026-11-30 (a2ccc15f): 688 first-parent commits, 23 new failures, 145
+  baseline reds, 120 queued closes enrolled.
+- The 12-02 night carries no gate record in `promotion_acts`, so the window spans two nights. A 688-commit window is
+  14 probes, `red_cause.MAX_PROBES` exactly. A longer gap reads UNKNOWN by budget.
+
+**Two findings for the trial, stated before it starts (R3: the check is not changed in the build's act).**
+1. **H1's masked-second clause cannot discriminate.** Section 35 step 7 and H1 count "the masked-second check RED"
+   as a refutation. But the gate reads RED at the culprit's next commit whenever the window did not revert the
+   culprit, which is the normal case. Read literally, H1 refutes nearly every true culprit. The build records that
+   reading as `masked_next: "RED (inconclusive)"` and decides nothing on it. **The clause needs a repair
+   pre-registration before H1 is scored** (section 35's own rule: never in place). The other two refutations, the
+   impact miss and a later RED at C^, stand.
+2. **The cost of a probe is an estate copy.** Each solo run and each bisection probe goes through `gate_copy.run`,
+   minutes of copying before the gate runs (`research/R-CL594-CL605-tree-lifecycle-and-gate-copy.md`). Take
+   12-03's 23 new failures: if most reproduce alone at up to 14 probes each, that is hundreds of copies.
+   - **H3 (at most 10% of the promotion's gate-hours) is at real risk.** That is the trial's to measure, not
+     assumed away.
+   - A cheaper probe (one copy per commit, every failing gate run in it) is E, and would be its own pre-registration.
+
+**Not done here (each a separate act, as section 35 says):** wiring the CLI into the nightly, and the first scored
+shadow night. Until then the trial has 0 of its 10-night floor.
+
+RULINGS: R-CL946-5 (the batched close, shadow first; touches 937, 990, 1110, 773/CL-572) stays PROVISIONAL. Hussain
+said "yes" to the shadow BUILD only; the ruling is asked with the shadow result. The H1 repair is a new
+pre-registration, not a ruling.
+
 ## Sources
 
 | Grade | Source | Used for |
