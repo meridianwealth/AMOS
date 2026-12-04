@@ -2375,6 +2375,37 @@ def _arrival_block(inst_key, interval, fill_block):
                 "reason": f"{type(exc).__name__}: {str(exc)[:200]}"}
 
 
+def cost_door_reading(dev, gdev, *, trips, cost, bars_per_year):
+    """The cost door's three annualised terms, at ONE ``bars_per_year``.
+
+    F10 / CL-1061 (session A13, 2026-12-04): `judge_survivor` annualised the
+    net development volatility with ``math.sqrt(252)`` at every bar size while
+    the cost it divides and the gross Sharpe whose third is the ceiling used
+    ``bars_per_year``, so a sub-day cell's cost in SR a year read
+    sqrt(bars_per_year / 252) times its value (5.9x at 1h, 11.8x at 15m).
+    Every term here takes the one basis it is handed, so the door's ratio is
+    cost_sr / ceiling = 3 * trips * cost * sd(gdev) / (sd(dev) * mean(gdev)):
+    the basis cancels, and no annualisation figure (a literal, or a
+    ``BARS_PER_YEAR`` entry: crypto 1d's 252 convention, the 24/7 count the
+    table carries for every class at sub-day) can move the verdict. The
+    recorded figures stay in SR a year at the basis handed. sqrt(q) scaling
+    is the iid one (Lo 2002); it scales both vol terms alike.
+
+    `dev` is the per-bar NET development returns, `gdev` the per-bar GROSS
+    ones, `trips` completed round trips per bar, `cost` one round trip.
+    Unchanged from the judge's own lines: ``cost_sr`` is None at zero
+    volatility (robustness_gate reads CANNOT_EVALUATE), the ceiling is 0.0
+    at a non-positive gross Sharpe."""
+    m_dev = sum(dev) / len(dev)
+    v_dev = sum((x - m_dev) ** 2 for x in dev) / (len(dev) - 1)
+    vol_ann = math.sqrt(v_dev) * math.sqrt(bars_per_year)
+    sr_g = sharpe(gdev) * math.sqrt(bars_per_year)
+    cost_sr = (trips * bars_per_year * cost) / vol_ann if vol_ann > 0 else None
+    ceiling = sr_g / 3.0 if sr_g > 0 else 0.0
+    return {"vol_ann": vol_ann, "sr_g": sr_g, "cost_sr": cost_sr,
+            "ceiling": ceiling}
+
+
 @_lr.journaled_judge(lambda: _record())
 def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
@@ -2751,9 +2782,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         dd_why = f"{type(exc).__name__}: {exc}"
 
     m_dev = sum(dev) / len(dev)
-    v_dev = sum((x - m_dev) ** 2 for x in dev) / (len(dev) - 1)
-    vol_ann = math.sqrt(v_dev) * math.sqrt(252)
-    gross = rs.single_returns({inst_key: series}, family, candidate, 0.0,
+    # F10 / CL-1061: ~~`v_dev = ...`; `vol_ann = math.sqrt(v_dev) * math.sqrt(252)`~~
+    # struck: the volatility read a daily basis at every bar size. The door's
+    # terms are `cost_door_reading`'s, at the one `bars_per_year` (below).
+    gross =rs.single_returns({inst_key: series}, family, candidate, 0.0,
                               fills=_fills)
     gdated = [(series[i][0], gross[i - rs.WARMUP])
               for i in range(rs.WARMUP, len(series))]
@@ -2774,9 +2806,12 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         trips = _cdu(series, rs.SINGLE[family], candidate,
                      [d for d, _ in dated[:dev_n]],
                      warmup=rs.WARMUP)[1].trips_per_bar
-    sr_g = sharpe(gdev) * math.sqrt(bars_per_year)
-    cost_sr = (trips * bars_per_year * cost) / vol_ann if vol_ann > 0 else None
-    ceiling = sr_g / 3.0 if sr_g > 0 else 0.0
+    # F10 / CL-1061: ~~`sr_g = sharpe(gdev) * math.sqrt(bars_per_year)`;
+    # `cost_sr = (trips * bars_per_year * cost) / vol_ann ...`; `ceiling = ...`~~
+    # moved, the same arithmetic but the volatility's basis, into one reader.
+    _door = cost_door_reading(dev, gdev, trips=trips, cost=cost,
+                              bars_per_year=bars_per_year)
+    sr_g, cost_sr, ceiling = _door["sr_g"], _door["cost_sr"], _door["ceiling"]
 
     dev_end_i = next(i for i, (d, _) in enumerate(series)
                      if d == dev_end) + 1
