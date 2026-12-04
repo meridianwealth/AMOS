@@ -14,7 +14,7 @@ Session A4, worktree wt-A4, 2026-12-04.
 - **Two choices are left to this note:** the trigger and the retention. They are built PROVISIONAL as
   R-CL1072-1.
 
-**Four-step: step 3 of 4** (step 4 pre-registered in section 4; the line moves when the results land)
+**Four-step: all four steps done; step 4 results in section 5**
 
 ## 1. Step 1 — each option, broken alone on our stores
 
@@ -255,3 +255,82 @@ row gives no cadence. The draws use fixed seeds and a fresh one.
 - I2 matters at one day or more, the export cadence.
 - I3 is reported only. N = 7 is not re-decided by this gate unless I1 fails, because under the by-date reading
   no upload needs an old export (step 3).
+
+## 5. Step 4 — results, against the pre-registration at d54a2b9b, gate 41d79e70
+
+**Simulation leg:** scripts/mc_cl1072_export_policy.py
+
+Each run's whole output was committed under `research/cl1072/`. All three were run once, at the pinned tip
+429fb57e (117 snapshots, 2026-10-12 .. 2026-12-04).
+
+| Run | Seeds (fresh) | Result |
+|---|---|---|
+| unplanted (`run_none.txt`) | 1072, 20261204, 1550180635 | **I1 held in all 15 seed×k cells.** I2 median lag 0 days in every cell. I3 pruned share 0 to 0.667 (k = 7 on seed 20261204, 3 uploads) |
+| `--plant previous` (`run_previous.txt`) | 1072, 20261204, 2033980510 | **I1 failed in 11 of 15 cells, with 1 to 5 missed uploads a cell.** It failed at every k >= 2 on at least one seed, and never at k = 1 |
+| `--plant weekly` (`run_weekly.txt`) | 1072, 20261204, 1763180847 | **T-C's median lag exceeded T-A's in every cell** (T-C at least 2 days, T-A 0) |
+
+**Verdict, by the pre-registered rule: PASS.** The GREEN twin held everywhere, and both RED plants failed as
+registered. R-CL1072-1 stands as recommended in step 3 (T-A plus the tool, N = 7, CHANGED by last-changed
+date), PROVISIONAL.
+
+**What the results add.**
+
+- **I3 is material for the plant and not for the recommendation.** Under the previous-export reading, an
+  upload a week or more apart would need an export N = 7 has already pruned (up to two thirds of uploads at
+  k = 7). Under the by-date reading no upload reads an old export, so N = 7 is a convenience, not a
+  dependency.
+- **The `previous` plant never failed at k = 1.** Daily uploads skip nothing, which is why the ask's own
+  wording ("changed since the last export") would have looked right in a test with daily uploads.
+
+## 6. The drill's sections for the build (FIX_DRILL steps 2-15)
+
+**Route.**
+- The claim, with its file and quote. Vault `05-build/open-items.md` CL-1072: *"nothing refreshes the
+  hand-made archive Hussain uploads, so his copy goes stale at the next snapshot"*.
+- Step 5 (the store that records what happened) answered: the branch's tip moved from d901d632 (the hand
+  archive's SOURCE.txt) to 429fb57e within the same afternoon.
+- Clause (b) holds: nothing in the code repeats the hand archive. `tools/capability_inventory.py --check
+  export` and `--check "evidence snapshot"` find no exporter.
+
+**Differential.**
+- **(a) No exporter exists (an unbuilt intent).**
+- **(b) An exporter exists but is not scheduled.** Refuted by the inventory and by a Glob for
+  `*export*` under `adaptive_apex/governance` and `tools/` (2026-12-04).
+- **(c) The need is the off-machine backup only (F104's mechanism).** Separated in step 2: the ask is an
+  UPLOAD carrier per area. The bundle backup is routed to F104.
+
+**Gap.**
+- **Missing:** a scheduled, idempotent export of the branch tip, per data area, readable by a chat, with what
+  changed since any earlier upload.
+- **Today:** a one-off hand archive that is stale at the next snapshot, and silently short an area (aux,
+  CL-1074).
+
+**Classification.**
+- A governance tool that reads the evidence branch and writes outside the repo and the vault.
+- No money, order, universe, compliance, amendment or ruled number.
+- Its two design choices are self-resolved as R-CL1072-1 PROVISIONAL, under the provisional-build rule (only
+  a live act would wait; there is none).
+
+**Pre-mortem.**
+- **A disk filling.** Bounded by N = 7 at about 78 MB, and growing slowly.
+- **An export written half.** Written into a temp folder beside the final one and renamed whole.
+- **The nightly running from a release outside the live tree.** The export refuses unless the repo is the live
+  tree, and the nightly already gates its snapshot on `is_live_tree`.
+- **Pruning a person's folder.** Only marked folders are pruned.
+
+**Reconciliation.**
+- **The code:** no exporter.
+- **The vault and the ask:** an export kept current.
+- **The research:** carriers by need. Zips for reading, bundles for backup.
+- **Why they disagree:** an unbuilt intent.
+- **The reconciled picture:** zips here, the bundle for F104.
+
+**Agreement:** The three legs agree on the trigger and on the CHANGED reading:
+- the measured history moves almost daily and in shifting subsets;
+- the sources say a carrier for reading is not the backup;
+- the replay shows the by-date reading complete at every upload cadence and the ask's literal reading
+  incomplete whenever an upload is skipped.
+
+They disagree on retention. Step 2's rolling-backup source argues for a longer window, and the replay shows
+the window is not load-bearing under the by-date reading. N = 7 is kept a priori, and the branch, not the
+exports, is the history.

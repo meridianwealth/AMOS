@@ -1,0 +1,17 @@
+tip 429fb57e355b: 117 snapshots, 2026-10-12 .. 2026-12-04; plant previous; seeds [1072, 20261204, 2033980510] (fresh 2033980510)
+{"seed": 1072, "k": 1, "uploads": 31, "I1_misses": 0, "I2_median_lag": 0, "I3_pruned_share": 0.0}
+{"seed": 1072, "k": 2, "uploads": 22, "I1_misses": 0, "I2_median_lag": 0.0, "I3_pruned_share": 0.0}
+{"seed": 1072, "k": 3, "uploads": 15, "I1_misses": 3, "I2_median_lag": 0.0, "I3_pruned_share": 0.0}
+{"seed": 1072, "k": 5, "uploads": 6, "I1_misses": 3, "I2_median_lag": 0, "I3_pruned_share": 0.167}
+{"seed": 1072, "k": 7, "uploads": 10, "I1_misses": 4, "I2_median_lag": 0.0, "I3_pruned_share": 0.1}
+{"seed": 20261204, "k": 1, "uploads": 31, "I1_misses": 0, "I2_median_lag": 0, "I3_pruned_share": 0.0}
+{"seed": 20261204, "k": 2, "uploads": 15, "I1_misses": 3, "I2_median_lag": 0, "I3_pruned_share": 0.0}
+{"seed": 20261204, "k": 3, "uploads": 18, "I1_misses": 5, "I2_median_lag": 0.0, "I3_pruned_share": 0.0}
+{"seed": 20261204, "k": 5, "uploads": 13, "I1_misses": 5, "I2_median_lag": 0.0, "I3_pruned_share": 0.0}
+{"seed": 20261204, "k": 7, "uploads": 3, "I1_misses": 2, "I2_median_lag": 0, "I3_pruned_share": 0.667}
+{"seed": 2033980510, "k": 1, "uploads": 31, "I1_misses": 0, "I2_median_lag": 0, "I3_pruned_share": 0.0}
+{"seed": 2033980510, "k": 2, "uploads": 22, "I1_misses": 3, "I2_median_lag": 0.0, "I3_pruned_share": 0.0}
+{"seed": 2033980510, "k": 3, "uploads": 14, "I1_misses": 2, "I2_median_lag": 0.0, "I3_pruned_share": 0.0}
+{"seed": 2033980510, "k": 5, "uploads": 13, "I1_misses": 5, "I2_median_lag": 0, "I3_pruned_share": 0.0}
+{"seed": 2033980510, "k": 7, "uploads": 6, "I1_misses": 1, "I2_median_lag": 0, "I3_pruned_share": 0.167}
+I1 FAILED on this run
