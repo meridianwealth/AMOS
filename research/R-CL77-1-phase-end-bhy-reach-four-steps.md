@@ -362,7 +362,7 @@ Each is counted from the worlds as generated, before any p is scored, and handed
 * C4 holds exactly (E2).
 * A wrong prediction is recorded as the finding. The criteria are not changed to meet it.
 
-## 5. Step 4 — pre-registration, amended before the gate is committed: C4 reads each topped-up p
+### 4.1 The amendment to C4, committed before the gate: C4 reads each topped-up p
 
 *Committed before the gate. No run of record exists. The section above (a0d6fa32) stands as written, and this
 section supersedes its C4 only.*
