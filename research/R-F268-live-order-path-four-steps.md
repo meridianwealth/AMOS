@@ -651,3 +651,65 @@ Run on 2026-12-04, seeds 20261204, 20261205 and 739954: exit 1, **VERDICT RED, o
 byte-identical to §6**. The results of record are §6.1-§6.4, and so is the `**Agreement:**`
 line. **E3 sequenced (R-CL809-1) and H3 (R-CL809-3) stand. R-F23-1's Z2 is overturned and the
 recommendation falls to Z3, held for the ruling.**
+
+## 12. Step 2, second leg — R-CL809-1 sent back for A-grade sources on stop-loss design and stop cascades (2026-12-04)
+
+**Why this exists.** Hussain sent R-CL809-1 back ("yes", relayed by amos-assistant, 2026-12-04)
+for an A-grade research step before he rules: full-text, peer-reviewed sources on stop-loss
+design and stop cascades (Kaminski & Lo 2014, Osler 2002/2005 and newer), each quote checked
+against the original, not the summariser's 125-character cut, with full https:// URLs (CL-1077).
+R-F23-1 and R-CL809-3 are not touched here.
+
+**How the quotes were taken this time.** Two research legs located the copies. The fetch tool
+could not read PDF text, so I extracted every PDF myself with `pypdf` 6.16.1 and took each quote
+below from that extracted text, by page. These are verbatim, whole sentences unless marked. HTML
+pages were fetched and their markup stripped. Grades follow addendum 411.
+
+### 12.1 Sources read in FULL TEXT this leg
+
+| # | Source | Grade | Quote (verbatim, from the full text) | Bears on |
+|---|---|---|---|---|
+| O1 | Osler, C. L., "Stop-Loss Orders and Price Cascades in Currency Markets", FRBNY Staff Report 150 (2002); published J. International Money and Finance 24 (2005). Landing page https://www.newyorkfed.org/research/staff_reports/sr150.html; the PDF the research leg saved from that series was the copy read | A (peer-reviewed in its JIMF form; the text read is the staff-report version) | p1: *"In this paper, I provide evidence that currency stop-loss orders contribute to rapid, self- reinforcing price movements, which I call "price cascades.""*; p1: *"Most results are statistically significant for hours, although not for days."*; p6: *"While arguing that stop-loss orders may contribute to price cascades, this paper does not intend to suggest that these orders are the only cause, or even the primary cause, of large, rapid exchange rate moves."*; p10: *"Instead, stop-loss propagated cascades, of varying sizes, might happen as frequently as once per week if rates are particularly volatile."*; p17: *"For example, dollar-yen moves by 0.0130 percent more after crossing a round number than after reversing course at a round number."* | Stops DO propagate moves, but the measured average is about 1 bp at 15 minutes and fades within days. A cascade is a tail, not the median |
+| O2 | Osler, C. L., "Currency Orders and Exchange-Rate Dynamics: Explaining the Success of Technical Analysis", FRBNY Staff Report 125 (2001); published J. Finance 58(5) (2003). Read: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf | A (J. Finance form; staff-report text read) | p5: *"I note that stop-loss orders have a pronounced tendency to be placed at rates just beyond the round numbers."*; p5: *"In particular, stop-loss buy orders tend to be clustered just above round numbers (for example, a stop-loss buy order might be placed at 1.6605, rather than 1.6600 or 1.6595), and stop-loss sell orders tend to be clustered just below round ..."* (cut at the page edge) | **New against step 1:** where OTHER people's stops cluster, just below a round number, is where a sell stop is most likely to fill inside an acceleration |
+| A1 | Arratia, A. & Dorador, A., "On the efficacy of stop-loss rules in the presence of overnight gaps", Quantitative Finance 19(11) (2019). Accepted manuscript read: https://upcommons.upc.edu/bitstream/handle/2117/169672/stop-loss%20rules.pdf?sequence=3 | A (peer-reviewed; replication not checked) | p2: *"As a general conclusion we find that, even when includ- ing overnight gaps and flash crashes in our price models, in rising markets stop-loss rules improve the expected risk-adjusted return according to most metrics, while improving absolute expected return in falling markets."*; p2: *"Furthermore, we find that in general the simple fixed percentage stop-loss rule may be, in risk-adjusted terms, the most powerful among the popular rules that this work considers."*; p3, of Lo & Remorov: *"They conclude that the stop-loss strategy may outperform buy-and-hold, provided there is suﬃcient serial correlation in returns with some impact on downside risk, although this can be overturned due to the high trading costs that a stop-loss-re-entry strategy (unlike ours) entails."* | **For E3's stop-market:** a stop that executes through gaps and flash crashes still helps, and a fixed level (the strategy's own) ranks first. **Against, via Lo & Remorov:** costs can overturn it for a re-entering strategy |
+| K10 | Kirilenko, A., Kyle, A. S., Samadi, M. & Tuzun, T., "The Flash Crash: High-Frequency Trading in an Electronic Market", J. Finance 72(3) (2017). Accepted manuscript read: https://api.repository.cam.ac.uk/server/api/core/bitstreams/c867f7d2-73c9-40d6-a2b3-554bea7af718/content | A (peer-reviewed). The p2-p3 passage QUOTES the CFTC-SEC joint report, an official record | p2-3: *"Even though after 2:45 p.m. prices in the E-mini and SPY were recovering from their severe declines, sell orders placed for some individual securities and ETFs (including many retail stop-loss orders, triggered by declines in prices of those securities) found reduced buying interest, which led to further price declines in those securities."*; p3: *"[B]etween 2:40 p.m. and 3:00 p.m., over 20,000 trades (many based on retail-customer orders) across more than 300 separate securities, including many ETFs, were executed at prices 60% or more away from their 2:40 p.m. prices."*; p2, note 1: *"The CME's Globex Stop Logic Functionality is an automated pre-trade safeguard procedure de- signed to prevent the execution of cascading stop orders that would cause "excessive" declines or in- creases in prices due to lack of suﬃcient depth in the central limit order book."* | **The tail against E2/E3's stop-market:** a triggered market stop can fill 60%+ from fair value in a transient crash that reverted within about 20 minutes. Some venues guard stops (CME Stop Logic); Kraken's text names no such guard (K1-K9) |
+| D1' | Donier, J. & Bouchaud, J.-P., "Why Do Markets Crash? Bitcoin Data Offers Unprecedented Insights", PLoS ONE 10(10): e0139356 (2015). Read: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0139356 | A (peer-reviewed). **Corrects §2.1 D1**, graded C there as a preprint whose review was not verified | *"We find that what caused the crash was not the selling pressure per se, but rather the dearth of buyers that stoked the panic."*; *"Therefore, the liquidity cannot in principle be directly inferred from the information on the publicly available order book."* | A crypto spot crash is a buyer shortage: a market stop fills into whatever buy side remains. The paper never mentions stop orders (searched "stop-loss", "stop loss": absent) |
+
+### 12.2 Read at ABSTRACT depth only, so NOT USED to decide
+
+* **Kaminski, K. & Lo, A. W. (2014)**, "When do stop-loss rules stop losses?", J. Financial
+  Markets 18:234-254. https://econpapers.repec.org/RePEc:eee:finmar:v:18:y:2014:i:c:p:234-254 (abstract).
+  The full text at https://dspace.mit.edu/bitstream/handle/1721.1/114876/Lo_When%20Do%20Stop-Loss.pdf
+  answered HTTP 429 on every try on 2026-12-04 (twice from this session, once from the research leg). Abstract fragments only: *"At longer sampling
+  frequencies, certain stop-loss policies can increase expected return"*. Its random-walk result
+  (a stop lowers expected return) reached us only second-hand. **It remains owed in full text;**
+  `research/R-RISKFIT-per-strategy-throttles.md`:15 claims a full-text read, and that claim is
+  unchecked here.
+* **Lo, A. W. & Remorov, A. (2017)**, J. Financial Markets 34. Not reached; carried only through
+  A1's p3 sentence above, which is A1's reading of it.
+* **Białkowski (2020)**, Economics Letters 191,
+  https://ideas.repec.org/a/eee/ecolet/v191y2020ics0165176519304227.html, and **Sadaqat & Butt
+  (2023)**, J. Behavioral and Experimental Finance 39,
+  https://ideas.repec.org/a/eee/beexfi/v39y2023ics2214635023000473.html: crypto stop rules, abstracts
+  only. No figures are carried.
+* **Garcia Seuma (2026)**, arXiv:2608.03616, https://arxiv.org/html/2608.03616: a preprint (E) on
+  crypto perpetual liquidation cascades. Its leg's quotes were not checked by me, and perps are
+  not spot. Listed, not used.
+
+### 12.3 What the full texts change against step 1 and step 3
+
+* **For a stop at all (A1, A-grade, full text):** stops help in risk-adjusted terms even with
+  gaps and flash crashes modelled, and a FIXED level ranks first. This supports E3's stop at the
+  strategy's own fixed level. It is simulated equity-style data, so the transfer to 24/7 crypto
+  is unshown.
+* **Against the stop-market's tail (K10, D1', N1):** a triggered market stop fills into a thin
+  book. The worst case is fills 60% or more away in a crash that reverts within minutes (K10;
+  GDAX ETH to $0.10, N1). This is the cascade break §3.2 already kept. It is now A-graded, not C.
+* **A placement rule that step 3 lacked (O2, O1):** others' sell stops cluster just below round
+  numbers, and crossing those levels accelerates moves for hours (O1, about 1 bp average). A stop
+  placed there fills inside the acceleration.
+* **Magnitude (O1):** the average cascade effect is basis points over hours, against M3's p95
+  overshoot of 25-31 bps for E3 (§6.1). The cascade matters in the TAIL, not the median.
+* **No source addresses venue-held against client-side execution**, or the cancel-confirm-sell
+  race. Both legs searched. That stays our own measurement (§6.1) plus Kraken's own pages
+  (K1-K9).
