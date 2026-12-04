@@ -201,3 +201,28 @@ The GFM oracle is written in the gate. It imports nothing from the reader under 
 - **G4.** SHIPPED under S: LS1 hidden exactly [CL-76].
 
 One run, no re-runs, no amendments. On any miss, A'' is not built.
+
+## 8. Step 4 — results, run 2
+
+The gate is `scripts/mc_r_cl995_1_run2.py` (c292bf8e), committed alone after the run-2 pre-registration
+(9419a383). It was compiled, never run, before commit. Run once, with the output kept verbatim in
+`research/f35_runs/mc_r_cl995_1_run2.txt`: **GREEN**.
+
+| criterion | result |
+|---|---|
+| G1 | True: SHIPPED under A'' scores LS1 at n 89, hidden 0, asked-wrongly 0, listed CL-15, CL-76, CL-77; LS2 is identical to S |
+| G2 | True: M1 under A'' hides rows on both sets, while naive A under M1 excuses every row and hides nothing (LS1 n 0). That is the break A'' closes |
+| G3 | True: M2 under A'' still hides LS1:CL-76 |
+| G4 | True: S reproduces today's RED on LS1:CL-76 |
+
+Nothing was re-run or amended. **A'' is adopted as the build, PROVISIONAL**, pending Hussain's ruling on
+R-CL995-1. It goes in `scripts/mc_cl132_sitting_route.py`'s L2 score:
+- the GFM oracle and the reader's named repair item together excuse a row, listed as `MISSHAPED-AT-PIN`;
+- the plants `name_everything` and `misshape_silently` are added, each of which must read RED.
+
+Overturn = revert that commit.
+
+**Agreement:** the measurement (`research/measure_cl995_run2.py`), the sources (an independent oracle; a mutant must
+be killed) and the run agree. The GFM oracle finds exactly the rows the reader names, and the two mutants are killed.
+Run 1's disagreement (the " | " split could not see a bare pipe) is resolved by the oracle choice, not by moving the
+criteria.
