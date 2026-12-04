@@ -284,3 +284,7 @@ no gate measures the allocation-level read-back's effect at our n (R-3, owed on 
 - R-2 is built as a record field, pinned by its own tests.
 - R-3 is recorded as owed: when `hunt_allocation`'s focus moves, or `spawn_priors.family_prior_reading` reads
   ADOPTED.
+
+*Dated note, 2026-12-04 (records):* the re-fetch record reads all 7 external rows of step 2 SUMMARY-ONLY (the
+fetch tool returns extractor summaries, not page text), listed for Hussain; no source decides R-1, which rests
+on the code census and the gate. The verify record reads 4 VERIFIED, 14 LEAD, 12 UNVERIFIABLE, 0 WRONG.

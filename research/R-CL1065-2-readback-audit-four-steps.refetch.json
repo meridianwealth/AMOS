@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "note": "research/R-CL1065-2-readback-audit-four-steps.md",
+ "rows": [
+  {
+   "key": "15af1e4f0f563ca7",
+   "url": "https://arxiv.org/abs/1902.10811",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote reported by extractor only",
+   "run": "79c9f732-2f50-4aa3-b703-56253d0b9492"
+  },
+  {
+   "key": "164545a3cec57fd9",
+   "url": "https://arxiv.org/html/1506.02629",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes seen only via extractor; read stopped at 100k",
+   "run": "79c9f732-2f50-4aa3-b703-56253d0b9492"
+  },
+  {
+   "key": "1d9924ef89187547",
+   "url": "https://proceedings.neurips.cc/paper/2019/hash/ee39e503b6bedf0c98c388b7e8589aca-Abstract.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract fragments reported by extractor only",
+   "run": "79c9f732-2f50-4aa3-b703-56253d0b9492"
+  },
+  {
+   "key": "46b6bef5a896f2ef",
+   "url": "https://arxiv.org/abs/1905.12580",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote reported by extractor only",
+   "run": "79c9f732-2f50-4aa3-b703-56253d0b9492"
+  },
+  {
+   "key": "9e166e77e47afbd6",
+   "url": "https://arxiv.org/html/1502.04585",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote truncated in extractor output; tail unseen verbatim",
+   "run": "79c9f732-2f50-4aa3-b703-56253d0b9492"
+  },
+  {
+   "key": "cf2e6f98bde8b66e",
+   "url": "https://arxiv.org/html/1905.10360",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Sentence reported by extractor only; no verbatim page text",
+   "run": "79c9f732-2f50-4aa3-b703-56253d0b9492"
+  },
+  {
+   "key": "fb39b6a89e494c4a",
+   "url": "https://www.nber.org/papers/w3001",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote via extractor only; it dated paper 1989",
+   "run": "79c9f732-2f50-4aa3-b703-56253d0b9492"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "79c9f732-2f50-4aa3-b703-56253d0b9492",
+   "cost_usd": 0.13832280000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 7
+  }
+ ]
+}
