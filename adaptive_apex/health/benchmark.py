@@ -2920,6 +2920,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1084": "K12",
     # E3/H3 planners ruled and built, not wired into LiveBot (L19 (c) residue)
     "CL-1085": "K00:design",
+    # (d)'s Z3 stopping interval uncalibrated on our skewed shortfalls
+    # (R-F23-1 send-back)
+    "CL-1086": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

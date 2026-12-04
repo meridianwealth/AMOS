@@ -2694,6 +2694,15 @@ CLUSTERS = (
         tier=3,
         note="research cluster opened at Hussain's word 2026-12-04; S9: no strategy is built ahead of its own evidence DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: validates the judge's own statistics; this designs and tests new swing candidates from held-out evidence; F04-SHAPE-MAP-COVERAGE: covers the shape map's reach; this is a performance-driven redesign; F118-RELEASE-GATE-CLEARING: clears promotion release gates; unrelated mechanism.",
     ),
+    Cluster(
+        key="F277-D-GATE-CALIBRATION",
+        mechanism="the coverage of promotion_judge condition (d)'s sequential stopping interval on our own shortfall distributions at the station's look counts",
+        rows=("1086",),
+        founded_on=("1086",),
+        files=("adaptive_apex/testing/promotion_judge.py", "adaptive_apex/testing/containment.py"),
+        tier=3,
+        note="Split from F268 at Hussain's send-back of R-F23-1 (2026-12-04), so F268 closes on its rows; research by the four steps DECLINED PROPOSALS at intake — F03-DATA-GATE-GATES-NOTHING: its mechanism is a data gate that refuses nothing; condition (d) does gate, and the question is whether its interval covers at the station's look counts; F181-G62-GATES-NOTHING: its mechanism is the G6-2 edge gate deciding nothing; this row is the calibration of T-R3's cost-precision interval, a different gate and quantity; F68-FORWARD-COST-BASIS: its mechanism is units and naming in the forward stage's cost comparisons; this row is the coverage of a sequential stopping interval, a statistical calibration.",
+    ),
 )
 
 
