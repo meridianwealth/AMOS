@@ -2872,6 +2872,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1067": "K05",
     # a precision reading whose noise floor swamps its signal
     "CL-1068": "K05",
+    # design: no reservation mechanism for the next ledger addendum number exists to plant against
+    "CL-1069": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
