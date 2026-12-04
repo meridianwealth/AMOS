@@ -119673,7 +119673,7 @@ LEFTOVERS:
 
 RULINGS: none taken. CL-1061 is engineering (`eng | no`); no ruling owed.
 
-LEFTOVERS: BARS_PER_YEAR's 24/7 count for session-hours classes reaches the retry gate's MinTRL — `CL-1063`
+~~LEFTOVERS: BARS_PER_YEAR's 24/7 count for session-hours classes reaches the retry gate's MinTRL — `CL-1063`~~
 ~~LEFTOVERS: scripts/mc_judge_fill_cost_configs.py's source assert now refuses on the moved vol line, by design; it is a 2026-10-08 record nothing runs — `LIMIT — reported to amos-assistant`~~
 ~~LEFTOVERS: the recorded SR-a-year figures at sub-day keep the iid sqrt(q) scaling (Lo 2002); the door's ratio is immune, the figures are not — `LIMIT — reported to amos-assistant`~~
 
@@ -119683,6 +119683,7 @@ FILES. `scripts/loop_background.py` (`cost_door_reading` new, `judge_survivor`),
 
 LEFTOVERS: scripts/mc_judge_fill_cost_configs.py's source assert now refuses on the moved vol line by design, and it is a 2026-10-08 record nothing runs — `LIMIT — reported to amos-assistant`
 LEFTOVERS: the recorded SR-a-year figures at sub-day keep the iid sqrt(q) scaling (Lo 2002), and the door's ratio is immune while the figures are not — `LIMIT — reported to amos-assistant`
+LEFTOVERS: BARS_PER_YEAR's 24/7 count for session-hours classes reaches the retry gate's MinTRL — `CL-1063`
 
 ## Addendum 1619 — F72 / CL-1036 FIXED and CL-1017's occasion reader WIRED onto the DEFERRED list (R-CL1017-1): the execution record reads [] only for an ABSENT store, and `tools/rulings_tickets.py` prints each deferred row's occasion reading from the live tree (session A1, worktree wt-A1, 2026-12-04)
 
