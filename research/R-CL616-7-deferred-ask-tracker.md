@@ -279,3 +279,27 @@ The history's re-sends are the source; step 1 already counted 101 pairs as 30 ep
 again; Q091 and Q100 passed) and K6 (his question is no pass-over) held on the clean run.
 
 **Four-step: step 1 again**
+
+## 8. Step 3 again: refined on the backlog, and the restated recommendation
+
+**The two breaks of section 7, each refined:**
+* **Clear every waiting item, not only the head.** At each Stop the three clears (key, STATE id, matcher) are
+  tried against every waiting item. The pass-over stays on the reminded head only: only the head was put to him
+  as next, so only the head can be passed over.
+* **Never defer the same ask twice.** An ask after the first that matches an item already waiting (the same
+  matcher) is not added again; the block's reason names the waiting item's key instead.
+
+**What stays as section 4 states it:** the queue on the record keyed by the role (K1 held), oldest first (K2
+held), one reminder line at his message naming the head, the pass-over once and no reminder after it (K4 held),
+his own questions first (K6 held), report mode unchanged, no jump block.
+
+### Recommendation, restated: O2 with all-items clearing and no duplicate deferral, built PROVISIONAL
+
+Rules 1 to 5 of section 4, with rule 1 adding *"an ask that matches a waiting item is not deferred again"* and rule
+4 reading *"every waiting item"* for *"the head"*. Everything else in section 4's recommendation, its R3 statement,
+its "what would change it" and its seven-item break stands, with these two changes to the break:
+* **Reused holdout:** the redo was shaped by the first gate's rows on the same 30 episodes; the second gate replays
+  them again. Stated: it tests rules, not a forecast.
+* **Uncounted trials:** two designs are now counted (head-only, then all-items), one matcher bar (0.5), unchanged.
+
+**Four-step: step 3 again**
