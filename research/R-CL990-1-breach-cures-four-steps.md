@@ -842,3 +842,30 @@ Section 11 said f102 uses the same rule, so it is re-measured after the memo bef
   memo's share by an unmeasured amount. The verdict that matters, under budget alone, does not depend on it.
 - R-CL990-1's interim (ii) named four G-GROWN rows. With CL-1021 (section 12), CL-1022 (here) and CL-1024
   (section 8) each back under budget alone, **CL-1023 (mc_hunt_by_shape)** is the one left.
+
+## 14. CL-1023 (mc_hunt_by_shape) re-scored after its own build: CURED; all four G-GROWN rows back under budget (2026-12-04, session A7; derived from data)
+
+CL-1023's build (29eb0f39, addendum 1532) computes I1 once and derives both readings. It was measured at
+0.53x on 12 series, and never re-scored on the whole gate alone. Done now:
+
+| Run | Code | Result | Budget |
+|---|---|---|---|
+| hunt_by_shape solo, `gate_copy.run`, nothing else of mine running | c5526f95 | **GREEN in 3,176.3 s** | 5,170 |
+
+**Margin: 1,994 s (39%).**
+
+**R-CL990-1's interim (ii), as ruled: "they run, and fail, until their growth rows are fixed".** Each of the four
+growth rows now runs alone inside its addendum-984 budget, with no re-budget and no withhold:
+
+| Row | Gate | Solo, after its cure | Budget | Cured by |
+|---|---|---|---|---|
+| CL-1021 | mc_f12_station | 7,822.8 s GREEN | 9,427 | S1 restated (6fcc8534) + bollinger memo (67bacae0) |
+| CL-1022 | mc_f102_averaged_trading | 10,733.2 s GREEN | 13,005 | the bollinger memo (67bacae0) |
+| CL-1023 | mc_hunt_by_shape | 3,176.3 s GREEN | 5,170 | I1 once (29eb0f39) |
+| CL-1024 | mc_f100_vault_readers | 3,587.3 s GREEN | 7,230 | done_index blame cache (37c87ca4) |
+
+**Limits, stated:**
+- Every figure is a solo run on a shared machine. A lane run under heavier load may still time out, and the
+  nightly record is where that shows.
+- CL-1023's sample still grows with the cache (section 2 of R-CL1023). A bound would change what the check
+  measures, which is §46.3's route, not taken.
