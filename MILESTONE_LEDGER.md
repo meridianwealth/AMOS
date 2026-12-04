@@ -120380,3 +120380,122 @@ LEFTOVERS: refetch_record.py's module docstring still reads D2-g PROVISIONAL, al
 LEFTOVERS: the 48 bound notes whose sources the CL-1077 reader finds unread, shown not held until WIDEN_FROM — `CL-1077`
 
 FILES. `adaptive_apex/governance/refetch_record.py`, `adaptive_apex/governance/ask_readiness.py`, `tools/refetch_check.py`, `tests/test_cl1077_refetch_scheme_less.py` (new), `research/R-CL1077-refetch-scheme-less.md` (new), `research/cl1077/` (new), all 5bb6783a; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines, 94af45bb); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1634 — F104 / CL-1073 BUILT PROVISIONAL: a failed or refused backup is now TOLD, once per episode (R-CL1073-1), and G4 skips a registered estate id and nothing else (R-CL1073-2) (session A6, worktree wt-A6, 2026-12-04)
+
+**The row.** CL-1073: the nightly backup's G4 refused the trunk push on 14 nights (2026-11-21 to 2026-12-04) on a
+false positive, the test line in be4a4175e9 that assigns `ALONE_KEY` the cluster key F21-GOVERNANCE-TOOLING, and
+nothing told anyone. Handed by amos-assistant (batch B-2026-12-04e, Hussain "give it to a free builder now"). The
+cluster's other rows, CL-974 and CL-1038, were already FIXED (addenda 1473, 1578).
+
+**Route, clause (a), measured.** "The refusal alarmed nowhere" is half wrong.
+- The watcher graded it: `health/watcher.py` wrote a `WATCH.backup` RED receipt into
+  `data/health/harness_ledger.jsonl` every day from 11-21 to 12-04, and on 11-12 to 11-17 before that.
+- Nothing SENT it: `alerts/rules.py` had no backup rule, and `data/alerts/outbox.jsonl` (2,241 rows) never
+  mentions a backup.
+- So the gap is graded, never told.
+- The stores as read are held at evidence@8bb4d7150a56 (`data/alerts/outbox.jsonl`,
+  `data/health/harness_ledger.jsonl`, `data/governance/backup/runs.jsonl`). The first try at the snapshot, at
+  about 19:15Z, was refused with "Permission denied" on .git/objects/7e. Probes and the folders' ACLs showed nothing
+  that blocks this session's token, and the retry at 19:46Z passed with the sandbox ON, under amos-assistant's word.
+- Tonight was never at risk once amos-assistant's 16:24Z manual push put be4a4175e9 on origin: `scan_range` over
+  63eb0bf7..HEAD finds 0 unacknowledged hits.
+
+**The gap (R3).** Missing: a route from the backup's own verdict to a human, and a way for a registered public id
+not to refuse. In its absence, a RED receipt went unsent for 20 days, and any `*_KEY =` line naming a cluster key
+blocked the off-site code copy until someone noticed by other means. 32 of 38 nights had no off-site code copy.
+
+**Four steps, one commit each**, in `research/R-CL1073-g4-refusal-silent.md`:
+- step 1, options broken alone on the stores: 4258af05;
+- step 2, graded sources, quotes checked verbatim against the full text (Basak et al. ESEM 2023 A, Meli et al.
+  NDSS 2019 A, detect-secrets B arguing the other way, the SRE book B): 601860c1;
+- step 3, the recommendation: ca9d73b7;
+- step 4, the pre-registration: c4fe085f.
+
+Then the gate `scripts/mc_cl1073_backup_told.py` (8157d7a5, with the NON_RECORD_SITES entry the commit guard
+requires in the same commit). `ask_readiness` G1 read that commit as not alone, so the gate was re-committed ALONE
+at 5aeeae78 (docstring only) and re-run there as the run of record (results 87a1a5a9, verify record 038e45e2). The
+note reads READY. Its R1 rows read SUMMARY-ONLY or UNFETCHABLE through the checker's summarising fetch, and they are
+listed in the ask. This session matched every quote verbatim against the raw bytes. Every G4 hit in the branch's history, 5,654 commits, shapes only:
+- be4a4175e9 is the only registered cluster key;
+- the 3 real `.env` hits of 8e81ea73 (addendum 863's accepted exposure) are not cluster-shaped;
+- ALONE_KEY's value scores 3.75 bits per character, above STAMP_KEY's 3.50, so no entropy floor separates them.
+
+**What was built (a3a080b5).**
+- `alerts/rules.py` `backup_copy`, joined into `evaluate()`: one P1 per EPISODE.
+  - The key is `backup:<state>:<12 hex>` over the verdict text with its stamp and hour count removed, plus the
+    refusal's own text. One refusal over 14 nights is one page; a refusal naming a new commit or path is a new page.
+  - It tells REFUSED, REMOTE_MISMATCH, REMOTE_DRILL_FAILED, FAILED, STALE, DRILL_FAILED and STORE_DRILL_FAILED.
+  - The OVERDUE states and NEVER_RUN stay the watcher's grade.
+  - The record is read through `jsonl_rows.read_rows`, and an unreadable piece is a named diagnostic.
+- `governance/backup.py` `registered_ids` and `registered_by`, wired into `guard` and `guard_range`.
+  - The cluster table is read at the head BEING PUSHED, and an unreadable table is the empty set (fails closed).
+  - Only an `assignment` hit whose value hash is a registered key is skipped.
+  - It is recorded on the run row beside the acknowledged hits as `by: registered_id`.
+  - Never a shape or entropy test: CL-727's option 3 stays rejected.
+- `governance/backup_verdict.py` (new, writer-free): `reading` and its three constants, moved whole and
+  re-exported by `backup.py`. The first focused run caught my first wiring importing `backup.py`'s copy and prune
+  writers into the alerts loop's reach (`test_f98_store_writes`, `test_cl731_loop_reach`,
+  `test_cl544_nul_tail_readers`); this module is the repair.
+
+**What it does that the check does not require (R3).**
+- It tells every copy-off-disk failure, not only a refusal.
+- It keys on the episode, so a persisting fault is one page and a new cause is a new page.
+- A skipped id stays visible on the run row.
+- The table is read where the push publishes it, and fails closed.
+
+**Proof.**
+- Plants `tests/test_cl1073_backup_refusal_told.py`: 9 of 10 RED on c4fe085f (the one passing is the twin that
+  must refuse); 10 of 10 after.
+- Gate GREEN 19 of 19 on seeds 20261204 and 1073 and fresh 41207, at the gate's alone commit 5aeeae78 on the
+  final code. Record
+  `artifacts/mc_cl1073_backup_told/run_2026-12-04.json`.
+  - J2: a grammar-only matcher and an entropy matcher each turn J1 RED.
+  - J4: the real history skips exactly be4a4175e9 `tests/test_cl986_record_claim_not_alone.py:26`, and the 3 real
+    hits still refuse.
+  - K4: the real record (38 runs) gives exactly 3 REFUSED episodes (10-29, 11-11, 11-21) and nothing on an OK
+    night. Both were predicted in the pre-registration.
+- Focused set (`tools/suite_time.py focused`, 40 files, loop census added): 834 collected, 833 passed, 1 skipped.
+  Live lane: 3 collected, 3 passed.
+- In the first focused run, `test_backup.py::test_a_flipped_byte_fails_the_drill` and
+  `test_commit_guard.py::test_a_new_edit_and_a_move_are_not_reverts` failed under load and pass alone (2 of 2).
+  Neither is a path this build changed.
+- `scripts/fix_blast.py` (8157d7a5 -> a3a080b5) is RUNNING at landing, into
+  `artifacts/fix_blast/cl1073_2026-12-04.json`. It is CL-1068's tool, with a 111-move noise floor; Hussain said
+  not to hold on it.
+
+**What goes live when.** The alerts loop runs the ADOPTED release (CL-244), so nothing pages until a release
+carrying a3a080b5 is adopted. The last run row (12-04) reads REFUSED, so the first adopted poll pages that episode
+once, unless tonight's 05:31Z run reads OK first.
+
+RULINGS: R-CL1073-1 PROVISIONAL, self-resolved under Hussain's standing rule of 2026-12-01 (ledger 0766b79b) and
+BUILT: a failed or refused backup is a P1, keyed on the episode (option T4); the tier is chosen a priori, by analogy
+with rules.py's ruled P1 entries for a refusal with a human act owed. R-CL1073-2 PROVISIONAL, self-resolved and
+BUILT: G4 skips an assignment whose value is a registered cluster key in the pushed head (option G-B). It ADDS to
+CL-727's ruled option 1 (Hussain "1", ledger note e0247061), which it keeps, and does not adopt the rejected option
+3. Each is its own ask, and one yes does not answer two. The four steps are READY in
+`research/R-CL1073-g4-refusal-silent.md`; the break test is the gate's J2 and J4.
+
+LEFTOVERS:
+- a persisting episode is told once and never re-told; one page among about 16 P1 keys a day can be read past — `LIMIT — R-CL1073-1 option T4, stated in the note section 7`
+- the alerts loop pages only once a release carrying a3a080b5 is adopted — `LIMIT — the release is Hussain's act (CL-244)`
+- a false positive that is a label, not a registered id (STAMP_KEY's class), still refuses until its own ruled ACKNOWLEDGED entry; it now pages — `LIMIT — R-CL1073-2 covers the registered-id class only`
+- `backup.scan_range` over a whole 5,654-commit history raises MemoryError (measured this session); the nightly's range is bounded by the remote head — `LIMIT — measured, outside CL-1073, for amos-assistant to route`
+- ask_readiness G1 refuses a gate commit carrying the NON_RECORD_SITES entry that the commit guard requires in it
+  (8157d7a5; CL-780's 81050ecf has the same shape). The fault is drafted (the door's dry run conforms, provisional
+  CL-1079, F249, K05) at C:/dev/AdaptiveApex/_drafts/A6_fault_g1_gate_alone_vs_nonrecord.json — `PEER — amos-assistant to log, F249's close is queued`
+- fix_blast 8157d7a5 -> a3a080b5 was running at landing — `LIMIT — CL-1068's tool; Hussain said do not hold on it`
+
+FILES. `adaptive_apex/alerts/rules.py` (`backup_copy`, `BACKUP_TOLD`, `evaluate`, tier docstring),
+`adaptive_apex/governance/backup.py` (`registered_ids`, `registered_by`, `_range_findings`, `guard`,
+`guard_range`, the re-export), `adaptive_apex/governance/backup_verdict.py` (new),
+`tests/test_cl1073_backup_refusal_told.py` (new), `artifacts/mc_cl1073_backup_told/run_2026-12-04.json` (new): all
+a3a080b5. `scripts/mc_cl1073_backup_told.py` and `adaptive_apex/governance/gate_report.py` (NON_RECORD_SITES):
+8157d7a5; the gate alone 5aeeae78. `research/R-CL1073-g4-refusal-silent.md` (4258af05, 601860c1, ca9d73b7,
+c4fe085f, a3a080b5, 87a1a5a9) with its `.refetch.json` (87a1a5a9) and `.verify.json` (038e45e2).
+`MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-04 ~19:55Z (session A6): R-CL1073-1 (T4) and R-CL1073-2 (G-B) are both RULED by Hussain, "yes"
+each, as relayed to this session by amos-assistant before this addendum landed. Both are BUILT as ruled
+(a3a080b5), so the PROVISIONAL marks above are lifted, and the provisional LEFTOVER is discharged. The record of
+his words is amos-assistant's ruling entry; it is not restated here.*
