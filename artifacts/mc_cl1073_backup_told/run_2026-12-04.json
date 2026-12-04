@@ -1,0 +1,521 @@
+{
+ "gate": "mc_cl1073_backup_told",
+ "seeds": [
+  20261204,
+  1073,
+  41207
+ ],
+ "R24": {
+  "red": [
+   "a class 1-4 value is skipped in any world (J1)",
+   "a grammar-only matcher and an entropy matcher each turn J1 RED (J2)",
+   "a registered key refuses when the table cannot be read (J3)",
+   "an untold state gives a candidate, or a told state gives none (K1)"
+  ],
+  "green": [
+   "exactly the registered keys are skipped (J1)",
+   "the real history skips exactly be4a4175e9's hit (J4)",
+   "one episode is one key, a new refusal a new key (K2)",
+   "the real record gives 3 REFUSED keys and none on OK (K4)"
+  ],
+  "same_path": "plants and twins run the one scan_patch_hits + registered_by, and the one rules.backup_copy, on the same seeded world; only the planted value or the matcher differs",
+  "seeds": {
+   "fixed": [
+    20261204,
+    1073
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "J1 seed 20261204": true,
+  "J2 grammar_only turns J1 RED, seed 20261204": true,
+  "J2 entropy_lt_4 turns J1 RED, seed 20261204": true,
+  "J3 seed 20261204": true,
+  "K2 seed 20261204": true,
+  "J1 seed 1073": true,
+  "J2 grammar_only turns J1 RED, seed 1073": true,
+  "J2 entropy_lt_4 turns J1 RED, seed 1073": true,
+  "J3 seed 1073": true,
+  "K2 seed 1073": true,
+  "J1 seed 41207": true,
+  "J2 grammar_only turns J1 RED, seed 41207": true,
+  "J2 entropy_lt_4 turns J1 RED, seed 41207": true,
+  "J3 seed 41207": true,
+  "K2 seed 41207": true,
+  "J4 real history": true,
+  "K1 told and untold states": true,
+  "K3 absent vs unreadable": true,
+  "K4 real record replay": true
+ },
+ "detail": {
+  "J1 20261204": {
+   "skipped": 317,
+   "refused": 1286,
+   "wrong": 0
+  },
+  "J2 grammar_only 20261204": {
+   "skipped": 624,
+   "refused": 979,
+   "wrong": 307
+  },
+  "J2 entropy_lt_4 20261204": {
+   "skipped": 1194,
+   "refused": 409,
+   "wrong": 955
+  },
+  "J3 20261204": {
+   "skipped": 0,
+   "refused": 1603,
+   "wrong": 0
+  },
+  "K2 20261204": [
+   {
+    "nights": 17,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 2,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 13,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 4,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 8,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 7,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 5,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 18,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 19,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 8,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 13,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 7,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 19,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 12,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 2,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 13,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 4,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 20,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 13,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 7,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   }
+  ],
+  "J1 1073": {
+   "skipped": 299,
+   "refused": 1254,
+   "wrong": 0
+  },
+  "J2 grammar_only 1073": {
+   "skipped": 601,
+   "refused": 952,
+   "wrong": 302
+  },
+  "J2 entropy_lt_4 1073": {
+   "skipped": 1152,
+   "refused": 401,
+   "wrong": 903
+  },
+  "J3 1073": {
+   "skipped": 0,
+   "refused": 1553,
+   "wrong": 0
+  },
+  "K2 1073": [
+   {
+    "nights": 12,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 2,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 13,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 20,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 4,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 19,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 20,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 3,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 17,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 15,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 8,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 7,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 2,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 5,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 11,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 4,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 12,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 6,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 8,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 3,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   }
+  ],
+  "J1 41207": {
+   "skipped": 341,
+   "refused": 1342,
+   "wrong": 0
+  },
+  "J2 grammar_only 41207": {
+   "skipped": 712,
+   "refused": 971,
+   "wrong": 371
+  },
+  "J2 entropy_lt_4 41207": {
+   "skipped": 1258,
+   "refused": 425,
+   "wrong": 971
+  },
+  "J3 41207": {
+   "skipped": 0,
+   "refused": 1683,
+   "wrong": 0
+  },
+  "K2 41207": [
+   {
+    "nights": 9,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 7,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 14,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 15,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 15,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 8,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 6,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 19,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 4,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 7,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 12,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 3,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 13,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 6,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 3,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 8,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 18,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 9,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 14,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   },
+   {
+    "nights": 16,
+    "keys": 1,
+    "new_key_on_new_commit": 1
+   }
+  ],
+  "J4": {
+   "hits": 6,
+   "registered_ids": 246,
+   "skipped": 1,
+   "skipped_at": [
+    [
+     "be4a4175e9",
+     "tests/test_cl986_record_claim_not_alone.py",
+     26
+    ]
+   ],
+   "real_still_refuse": 3
+  },
+  "K1": {
+   "REFUSED_secret": {
+    "reading": "REFUSED",
+    "candidates": 1,
+    "ok": true
+   },
+   "REFUSED_guard": {
+    "reading": "REFUSED",
+    "candidates": 1,
+    "ok": true
+   },
+   "REMOTE_MISMATCH": {
+    "reading": "REMOTE_MISMATCH",
+    "candidates": 1,
+    "ok": true
+   },
+   "REMOTE_DRILL_FAILED": {
+    "reading": "REMOTE_DRILL_FAILED",
+    "candidates": 1,
+    "ok": true
+   },
+   "FAILED": {
+    "reading": "FAILED",
+    "candidates": 1,
+    "ok": true
+   },
+   "STALE": {
+    "reading": "STALE",
+    "candidates": 1,
+    "ok": true
+   },
+   "DRILL_FAILED": {
+    "reading": "DRILL_FAILED",
+    "candidates": 1,
+    "ok": true
+   },
+   "STORE_DRILL_FAILED": {
+    "reading": "STORE_DRILL_FAILED",
+    "candidates": 1,
+    "ok": true
+   },
+   "OK": {
+    "reading": "OK",
+    "candidates": 0,
+    "ok": true
+   },
+   "DRILL_OVERDUE": {
+    "reading": "DRILL_OVERDUE",
+    "candidates": 0,
+    "ok": true
+   },
+   "STORE_DRILL_OVERDUE": {
+    "reading": "STORE_DRILL_OVERDUE",
+    "candidates": 0,
+    "ok": true
+   },
+   "REMOTE_DRILL_OVERDUE": {
+    "reading": "REMOTE_DRILL_OVERDUE",
+    "candidates": 0,
+    "ok": true
+   },
+   "NEVER_RUN": {
+    "reading": "NEVER_RUN",
+    "candidates": 0,
+    "ok": true
+   }
+  },
+  "K3": {
+   "absent": [
+    0,
+    0
+   ],
+   "unreadable": [
+    0,
+    1
+   ]
+  },
+  "K4": {
+   "runs": 38,
+   "refused_keys": 3,
+   "first_nights": [
+    "2026-10-29",
+    "2026-11-11",
+    "2026-11-21"
+   ],
+   "ok_prefix_with_candidate": 0,
+   "other_states_listed_not_scored": {}
+  }
+ },
+ "verdict": "GREEN (19 of 19 invariants)"
+}

@@ -84,7 +84,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
+from typing import Dict, FrozenSet, Iterable, List, NamedTuple, Optional, Sequence, Tuple
 
 from adaptive_apex.governance import git_env
 from adaptive_apex.governance.scratch import remove_tree
@@ -110,24 +110,12 @@ def _not_cleared(path: str) -> Optional[str]:
 #: 20% therefore refuses the poisoning and one legitimate night in the life of
 #: the repository; a refused night waits for a person, it is never forced.
 DELETE_FRACTION = 0.20
-#: The watcher's staleness bound: one nightly cycle plus a two-hour slip, chosen
-#: a priori (prod-18 §1.6, 26 h).
-STALE_HOURS = 26
 #: Retention. RULED: "keeping 7" (option A, ledger addendum 863). The weekly and
 #: monthly tiers are 0 here; grandfather-father-son (7, 4, 6) is PROPOSED as
 #: R-CL368-1 with the retention Monte Carlo in `scripts/mc_cl368_nightly_backup.py`
 #: (the estate's own detection lags 0, 3, 5, 10 and 42 days, n = 5), and is
 #: one argument away (`scripts/run_backup.py --keep-weekly 4 --keep-monthly 6`).
 KEEP_DAILY, KEEP_WEEKLY, KEEP_MONTHLY = 7, 0, 0
-#: The restore drill. RULED: "a monthly restore drill" (addendum 863). A drill
-#: is due when the newest drill on record is this many days old; a nightly drill
-#: (every_days 1, about ten seconds at the real size) is PROPOSED as R-CL368-2.
-DRILL_EVERY_DAYS = 30
-#: The STORE-restore drill (F104 / CL-974). RULED: "a QUARTERLY scratch-restore
-#: drill" (run-5 decision 6, ledger note 905f4bc5). 91 = 365.25 / 4 rounded
-#: down, chosen a priori to turn the ruled word into days; it runs beside the
-#: monthly drill above (863), which it does not replace.
-STORE_DRILL_EVERY_DAYS = 91
 #: Free space kept back on the destination beyond the estimated copy, a priori.
 RESERVE_BYTES = 5 * 1024 ** 3
 #: A working-copy file above this size is named and not copied, a priori: the
@@ -137,7 +125,11 @@ WORKING_FILE_CAP = 200 * 1024 ** 2
 STAMP = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 PARTIAL = ".partial"
 MANIFEST = "MANIFEST.json"
-RECORD_REL = os.path.join("data", "governance", "backup", "runs.jsonl")
+#: F104 / CL-1073: the record's path, the three verdict constants and `reading` live in the writer-free
+#: `backup_verdict`, so a standing loop (the alerts rules) can read the verdict without importing this
+#: module's copy, push and prune writers. Re-exported here: every caller of `backup.X` is unchanged.
+from adaptive_apex.governance.backup_verdict import (  # noqa: E402,F401
+    DRILL_EVERY_DAYS, RECORD_REL, STALE_HOURS, STORE_DRILL_EVERY_DAYS, reading)
 
 #: never copied, never pushed: a `.env` file in any directory (an `.example`,
 #: `.sample` or `.template` is a template, not a secret) and a `secrets/` dir.
@@ -378,6 +370,36 @@ def scan_patch_hits(text: str) -> List[Hit]:
     return hits
 
 
+# ------------------------------------------------------------------ G4 registered estate ids (CL-1073)
+#: The one table of registered ids G4 may skip: the cluster table, as committed.
+CLUSTER_TABLE_REL = "tools/fold_clusters.py"
+
+
+def registered_ids(repo: str, rev: str) -> FrozenSet[str]:
+    """The sha256 hex of every registered cluster key in `rev`'s `tools/fold_clusters.py` that fullmatches
+    `cluster_numbers.CLUSTER_KEY` (F104 / CL-1073, R-CL1073-2, PROVISIONAL). Read from the HEAD BEING PUSHED,
+    so a skipped value is one that same push publishes, in the clear, as a public identifier: a secret equal to
+    it would already be in tracked code. Fails CLOSED: a table that cannot be read, or parsed, is the empty set,
+    and nothing is skipped. Never a shape or entropy test: CL-727 ruled that widening out (option 3).
+    A `rev` that already names a path (`REV:PATH`) is read as given."""
+    from adaptive_apex.governance.cluster_numbers import CLUSTER_KEY, cluster_keys
+    spec = rev if ":" in rev else f"{rev}:{CLUSTER_TABLE_REL}"
+    try:
+        r = _git(repo, "show", spec)
+        if r.returncode != 0:
+            return frozenset()
+        keys = cluster_keys(r.stdout)
+    except Exception:                                   # noqa: BLE001 - fail closed
+        return frozenset()
+    return frozenset(hashlib.sha256(k.encode("utf-8")).hexdigest() for k in keys if CLUSTER_KEY.fullmatch(k))
+
+
+def registered_by(hit: Hit, ids: FrozenSet[str]) -> bool:
+    """True only for an `assignment` hit whose value hash is a registered id (CL-1073). Every other kind
+    (a private key, a token shape, an `.env` path) is never skipped by registration."""
+    return hit.kind == "assignment" and hit.value_sha256 in ids
+
+
 def scan_range(repo: str, rng: Sequence[str]) -> List[Hit]:
     """The G4 hits of the outgoing range `rng` (rev-list arguments), one per matching added line."""
     patch = _git(repo, "log", "-p", "--no-color", "--no-textconv", "--no-ext-diff",
@@ -408,12 +430,15 @@ def _deleted(repo: str, a: str, b: str) -> int:
 def _range_findings(repo: str, rng: Sequence[str], lh: str, rh: Optional[str], delete_fraction: float,
                     extra_identities: Iterable[str],
                     acknowledged: Sequence[Acknowledged] = (),
-                    acked_out: Optional[List[dict]] = None) -> List[Finding]:
+                    acked_out: Optional[List[dict]] = None,
+                    registered: FrozenSet[str] = frozenset()) -> List[Finding]:
     """G4 and G5(a)-(c) over the outgoing range `rng` (rev-list arguments).
     `rh` is the remote head when this repository knows it, else None.
     CL-727: a G4 hit whose exact (commit, path, line, kind, value sha256) is in `acknowledged` is skipped
     and appended to `acked_out` as {commit, path, line, kind}; every other hit refuses, and the finding
-    names its commits."""
+    names its commits.
+    CL-1073 (R-CL1073-2, PROVISIONAL): an `assignment` hit whose value hash is in `registered` (see
+    `registered_ids`) is skipped too, and appended as {commit, path, line, kind, by: "registered_id"}."""
     f: List[Finding] = []
     # G4
     validate_acknowledged(acknowledged)
@@ -422,6 +447,10 @@ def _range_findings(repo: str, rng: Sequence[str], lh: str, rh: Optional[str], d
         if acknowledged_by(h, acknowledged) is not None:
             if acked_out is not None:
                 acked_out.append({"commit": h.commit, "path": h.path, "line": h.line, "kind": h.kind})
+        elif registered_by(h, registered):
+            if acked_out is not None:
+                acked_out.append({"commit": h.commit, "path": h.path, "line": h.line, "kind": h.kind,
+                                  "by": "registered_id"})
         else:
             new_hits.append(h)
     if new_hits:
@@ -462,7 +491,7 @@ def guard_range(repo: str, old: str, new: str, *, delete_fraction: float = DELET
     """The content rules alone (G4, G5(a)-(c)) for the range `old..new`, as if
     `old` were the remote head: what the replay over real history asks."""
     return _range_findings(repo, [new, "--not", old], new, old, delete_fraction, extra_identities,
-                           acknowledged)
+                           acknowledged, registered=registered_ids(repo, new))
 
 
 def guard(repo: str, target: Target, rh: Optional[str], *, allowed: Sequence[Target],
@@ -500,7 +529,7 @@ def guard(repo: str, target: Target, rh: Optional[str], *, allowed: Sequence[Tar
     if lh == rh:
         return res
     f.extend(_range_findings(repo, rng, lh, rh if rh_known else None, delete_fraction, extra_identities,
-                             acknowledged, res.acknowledged))
+                             acknowledged, res.acknowledged, registered=registered_ids(repo, lh)))
     # G5(d)
     cfg = _git(repo, "config", "--local", "--list").stdout
     if re.search(r"(?m)^core\.worktree=", cfg):
@@ -1083,75 +1112,3 @@ def read_records(path: str) -> List[dict]:
         except ValueError:
             continue
     return out
-
-
-def reading(rows: Sequence[dict], now_epoch: float, *, stale_hours: float = STALE_HOURS,
-            drill_every_days: int = DRILL_EVERY_DAYS) -> dict:
-    """The record's verdict. `state` is one of OK, NEVER_RUN, STALE, REFUSED,
-    FAILED, REMOTE_MISMATCH, REMOTE_DRILL_FAILED, DRILL_FAILED, DRILL_OVERDUE,
-    REMOTE_DRILL_OVERDUE, STORE_DRILL_FAILED, STORE_DRILL_OVERDUE (CL-974); `severity` RED for a secret refused or a remote that
-    does not hold, or cannot give back, what was pushed, AMBER otherwise, None for
-    OK. A run that pushed nothing because push was not enabled is a COPY-only
-    run, not a failure: whether to push nightly is Hussain's (859)."""
-    runs = [r for r in rows if r.get("kind") == "run"]
-    if not runs:
-        return {"state": "NEVER_RUN", "severity": "AMBER",
-                "why": "no backup run is on record: nothing has copied the estate off its one disk"}
-    last = runs[-1]
-    good = [r for r in runs if r.get("copy_ok") and r.get("drill_ok") is not False]
-    newest_good = max((float(r.get("epoch") or 0) for r in good), default=None)
-    pushes = [p for p in last.get("pushes", [])]
-    if any(p.get("secret") for p in pushes):
-        return {"state": "REFUSED", "severity": "RED",
-                "why": f"{last.get('stamp')}: a secret pattern in the outgoing range; nothing was pushed"}
-    mism = [p["target"] for p in pushes if p.get("pushed") and not p.get("matches")]
-    if mism:
-        return {"state": "REMOTE_MISMATCH", "severity": "RED",
-                "why": f"{last.get('stamp')}: the remote head after the push differs from the head pushed: {mism}"}
-    if last.get("remote_drill_ok") is False:
-        # CL-749: RED like REMOTE_MISMATCH (chosen a priori): both say the
-        # off-site copy does not hold what the record claims it holds.
-        bad = [d.get("target") for d in last.get("remote_drill", []) if not d.get("ok")]
-        return {"state": "REMOTE_DRILL_FAILED", "severity": "RED",
-                "why": f"{last.get('stamp')}: the remote could not be restored {bad}: "
-                       f"{str([d.get('problems') for d in last.get('remote_drill', [])])[:200]}"}
-    if last.get("drill_ok") is False:
-        return {"state": "DRILL_FAILED", "severity": "AMBER",
-                "why": f"{last.get('stamp')}: the restore drill failed: {str(last.get('drill_problems'))[:200]}"}
-    if last.get("store_drill_ok") is False:
-        # CL-974: AMBER like DRILL_FAILED (chosen a priori): the same claim,
-        # that the copy gives the estate back, tested against the live tree.
-        return {"state": "STORE_DRILL_FAILED", "severity": "AMBER",
-                "why": f"{last.get('stamp')}: the store-restore drill failed: "
-                       f"{str(last.get('store_drill_problems'))[:200]}"}
-    refused = [p["target"] for p in pushes if p.get("refused")]
-    if refused:
-        return {"state": "REFUSED", "severity": "AMBER",
-                "why": f"{last.get('stamp')}: the guard refused {refused}: {str(last.get('refusals'))[:200]}"}
-    failed = [p["target"] for p in pushes if p.get("attempted") and not p.get("pushed")]
-    if failed or not last.get("copy_ok"):
-        return {"state": "FAILED", "severity": "AMBER",
-                "why": f"{last.get('stamp')}: push failed {failed}; copy "
-                       + ("ok" if last.get("copy_ok") else f"failed: {str(last.get('copy_error'))[:160]}")}
-    if newest_good is None or now_epoch - newest_good > stale_hours * 3600:
-        age = "never" if newest_good is None else f"{(now_epoch - newest_good) / 3600:.0f} h ago"
-        return {"state": "STALE", "severity": "AMBER", "why": f"the newest verified copy was made {age}"}
-    drills = [float(r.get("epoch") or 0) for r in runs if r.get("drill_ok") is True]
-    first = min(float(r.get("epoch") or 0) for r in runs)
-    grace = (drill_every_days + 2) * 86400
-    if now_epoch - (max(drills) if drills else first) > grace:
-        return {"state": "DRILL_OVERDUE", "severity": "AMBER",
-                "why": "no passing restore drill within " + f"{drill_every_days + 2} days"}
-    sdrills = [float(r.get("epoch") or 0) for r in runs if r.get("store_drill_ok") is True]
-    if now_epoch - (max(sdrills) if sdrills else first) > (STORE_DRILL_EVERY_DAYS + 2) * 86400:
-        return {"state": "STORE_DRILL_OVERDUE", "severity": "AMBER",
-                "why": f"no passing store-restore drill within {STORE_DRILL_EVERY_DAYS + 2} days (CL-974)"}
-    pushing = [float(r.get("epoch") or 0) for r in runs if any(p.get("pushed") for p in r.get("pushes", []))]
-    if pushing:
-        rdrills = [float(r.get("epoch") or 0) for r in runs if r.get("remote_drill_ok") is True]
-        if now_epoch - (max(rdrills) if rdrills else min(pushing)) > grace:
-            return {"state": "REMOTE_DRILL_OVERDUE", "severity": "AMBER",
-                    "why": "the remote is pushed to but no passing remote restore drill within "
-                           f"{drill_every_days + 2} days (CL-749)"}
-    return {"state": "OK", "severity": None, "why": f"{last.get('stamp')}: copy verified"
-            + ("; pushes matched" if pushes else "; push not enabled")}

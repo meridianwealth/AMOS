@@ -218,3 +218,131 @@ the build. No test line may itself be a G4 hit: planted values are built at runt
 - P2: a registered key's assignment is skipped and recorded as registered_id. TWIN: an unregistered,
   cluster-shaped value still refuses.
 - P3: `evaluate()` carries the backup candidate.
+
+## 5. Step 4c — results, against the pre-registration at c4fe085f
+
+Gate `scripts/mc_cl1073_backup_told.py`, committed alone at 8157d7a5 (blob 3e120aaa), run after the build on the
+fixed seeds 20261204 and 1073 and the fresh seed 41207. **GREEN, 19 of 19 invariants.** Record:
+`artifacts/mc_cl1073_backup_told/run_2026-12-04.json`.
+
+- **J1** (each seed): every class 1-4 value refuses, exactly the registered keys are skipped, 0 wrong.
+- **J2** (each seed): the grammar-only matcher and the entropy-below-4.0 matcher each turn J1 RED. The gate tells
+  G-B from option 3.
+- **J3** (each seed): with no table, every registered key refuses (fails closed).
+- **J4, the real history, AS PREDICTED.** 6 hits; 246 registered ids at HEAD; exactly 1 skipped, be4a4175e9
+  `tests/test_cl986_record_claim_not_alone.py:26`; the 3 hits of 8e81ea73 still refuse.
+- **K1**: the 8 told states give exactly one P1 each. OK, the three OVERDUE states and NEVER_RUN give none.
+- **K2** (each seed, 20 episodes of 2 to 20 nights): one key per episode, and a new key when the refusal names
+  another commit.
+- **K3**: no record folder gives nothing; an unreadable record gives a diagnostic.
+- **K4, the real record (38 runs), AS PREDICTED.** 3 REFUSED keys, first nights 2026-10-29, 2026-11-11 and
+  2026-11-21. No candidate on an OK prefix. No other state occurs in the record.
+
+**One deviation from section 4, stated.** The pre-registration named `backup_copy(root)`. It is built as
+`backup_copy(root, *, now)`: `reading` needs the time, and S8 forbids reading the wall clock in a decision path.
+The gate and the tests were written against the built signature.
+
+**Plants** (`tests/test_cl1073_backup_refusal_told.py`): 9 of 10 RED on HEAD c4fe085f, where the one passing was
+the twin that must refuse; 10 of 10 pass after the build.
+
+**A correction during the build: the loop census.** The first focused run (51 files: 1019 passed, 5 failed) caught
+my first wiring. `rules.backup_copy` imported `governance/backup.py`, which put that module's in-place writers into
+the reach of the alerts and executor loops:
+- `_put` and `store_restore_drill` (`tests/test_f98_store_writes.py`);
+- `scratch.py`, part of the close machinery (`tests/test_cl731_loop_reach.py`);
+- `read_records`, an unguarded JSONL reader (`tests/test_cl544_nul_tail_readers.py`).
+
+The repair:
+- `reading` and its three constants moved, whole and unchanged, into the new writer-free
+  `adaptive_apex/governance/backup_verdict.py`, and `backup.py` re-exports them (`backup.reading is
+  backup_verdict.reading`).
+- The rule reads the record through `jsonl_rows.read_rows`. It judges the rows that parsed and names any
+  unreadable piece as a diagnostic: a torn line is never silence. The plant for the unreadable record caught the
+  silent version.
+
+After the repair, the three census tests pass, and so do backup, watcher and alerts (119 of 119). The other two
+failures of the first run (`test_backup.py::test_a_flipped_byte_fails_the_drill` and
+`test_commit_guard.py::test_a_new_edit_and_a_move_are_not_reverts`) pass when run alone, 2 of 2. They are in no
+path this build changed; their failure under the 12-minute loaded run is recorded, not explained. The gate was
+re-run on the final code: GREEN 19 of 19, record unchanged.
+
+## 6. The fix drill's sections
+
+**Differential.**
+- (i) The detector is wrong: the rule is too broad. Against it: the rule matched its documented pattern exactly,
+  and S1, S2 and S3 say a generic keyword rule has false positives by design.
+- (ii) The ACKNOWLEDGED route is too slow. Against it alone: it was never started for be4a4175e9, because no one
+  knew.
+- (iii) Graded but not told. For it: 20 RED receipts and 0 outbox sends.
+
+(iii) is the gap that let 14 nights pass. (i) is a real sub-class, a registered id read as a value, and is
+narrowed by G-B.
+
+**Gap (R3).** Missing: a route from the backup's own verdict to a human, and a way for a registered public id not
+to refuse. Today, in its absence, the watcher writes a RED receipt that nothing sends, and any `*_KEY =` line naming
+a cluster key refuses the off-site push until someone notices by other means.
+
+**What it does that the check does not require (R3).**
+- The rule tells every copy-off-disk failure state, not only REFUSED.
+- It keys on the episode so a persisting fault is one page, not a nightly one.
+- A skipped id is recorded on the run row (`by: registered_id`), not silently passed.
+- The table is read at the pushed head and fails closed.
+
+**Classification.** Not money, a venue order, the universe or compliance. No §51 or §46.3 amendment. No append-only
+rewrite. No external send by this build: the rule feeds the existing notifier. Two new choices in a decision path,
+both PROVISIONAL and routed: the tier (R-CL1073-1) and the exemption (R-CL1073-2, which adds to CL-727's ruled
+option 1).
+
+**Pre-mortem: assume it failed in a month; why?**
+- (a) The release the alerts loop runs does not carry the rule yet. The alerts loop reads the adopted release
+  (CL-244), so nothing pages until a release with this commit is adopted.
+- (b) The one page is read past among about 16 P1 keys a day (S5). It is not re-told.
+- (c) A future false positive is a label, not a registered id (STAMP_KEY's class). It still refuses; it now pages,
+  and needs its own ruled entry.
+- (d) The cluster table moves, so `cluster_keys` cannot parse it. Then it fails closed: the refusal returns and
+  pages.
+
+**Reconciliation.**
+- Code: the watcher grades, `rules.py` never reads it.
+- Vault: CL-1073 said "alarmed nowhere", which is half wrong. Addendum 863's ruled option (A) asked for "two watcher
+  alarms", built as receipts; telling Hussain was an unbuilt intent.
+- Research: S4, an actionable failure is paged.
+- They disagree on "nothing alarmed": the cause is a stale document (the row), measured against the receipts.
+- On the exemption, the ruling (CL-727 option 1 over option 3) and the research (S1, S2, S3: shape and entropy
+  filters lose recall) agree. G-B is not a shape filter, so it re-opens option 1 only as an addition.
+
+**Own measurement:** measured on this tree and the live stores (section 1.1). Derived from
+`data/governance/backup/runs.jsonl`, `data/health/harness_ledger.jsonl`, `data/alerts/outbox.jsonl` and the
+branch history.
+
+**Simulation leg:** scripts/mc_cl1073_backup_told.py
+
+**Break test (the seven items).**
+- **Reused holdout.** K4 and J4 replay the same record and history the options were broken on. They confirm the
+  predictions; they are not out-of-sample evidence. The seeded J1 and K1 to K3 worlds are the out-of-sample leg.
+- **Hindsight labels.** The episode boundaries in K4 were predicted from the refusal texts before the run.
+- **Small N per cell.** 3 real false positives and 3 real hits. The recall argument for G-B does not rest on them;
+  it rests on the construction: a registered key is public in the same push.
+- **Uncounted trials.** One gate, one fresh seed (41207), run twice after the build: once without `--record`
+  and once to its record. Both GREEN 19 of 19, with the same verdict. No other scored run.
+- **Cost differences.** None: no figure moves.
+- **A settled ruling it re-opens.** CL-727 option 1. G-B adds to it and keeps the per-finding list; it is routed as
+  R-CL1073-2, not resolved here.
+- **An existing module it duplicates.** None: it reads `backup.reading` and `cluster_numbers.cluster_keys`, and
+  adds no second verdict or table reader.
+
+**Agreement:** the three legs agree that the failure was the untold verdict: code (20 RED receipts, 0 sends), vault
+(863's watcher alarms meant to reach him) and research (S4). They also agree that no shape or entropy filter may
+widen G4 (CL-727 option 3 rejected; S1, S2, S3). They DISAGREE on one point: no source measures a registry-exact
+exemption (G-B). That rests on our own construction and on J1 to J4, and is why R-CL1073-2 is an ask, not a
+settled build.
+
+## 7. Limits
+
+- R-CL1073-1 does not re-tell a persisting episode, and it pages only once the release the alerts loop runs
+  carries it.
+- R-CL1073-2 cures 1 of the 3 recorded false positives (the registered-id class). A label like STAMP_KEY still
+  needs its own ruled entry.
+- `scan_range` over the WHOLE history raises MemoryError (measured this session: a `git log -p` of 5,654 commits
+  read into one buffer). The nightly's range is bounded by the remote head, so only an unbounded first push would
+  meet it. That is not this row's; it is named for the register.

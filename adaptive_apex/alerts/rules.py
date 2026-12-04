@@ -40,6 +40,12 @@ Tiers (addendum 536, rulings resolved 2026-10-03):
              volume the estate writes is under 5 % free or fills within 7
              days while under 40 %, P0 under 3 % or within 24 h while under
              20 % (the thresholds' provenance is that module's).
+             THE BACKUP NOT COPYING OFF THE DISK (F104 / CL-1073, added
+             2026-12-04, R-CL1073-1 provisional): `governance/backup.py`'s own
+             `reading`, told once per episode when the copy or push was refused
+             or failed, went stale, or a drill failed; the OVERDUE states and
+             NEVER_RUN are not told. Before, the watcher graded it RED 20 days
+             running and nothing sent it.
   P2 DIGEST  `digest()` — one message a day, from the nightly report's own words.
   P3 RECORD  everything else: never a candidate.
 
@@ -1183,6 +1189,68 @@ def clear_rule(root: str, *, now: float, registry=None) -> Tuple[List[Candidate]
     return out, diags
 
 
+#: F104 / CL-1073 (R-CL1073-1, PROVISIONAL): the backup states that are TOLD. Derived from `backup.reading`'s
+#: own docstring states: each is a copy off the disk that was refused, failed, went stale or does not hold.
+#: The three OVERDUE states (a drill not yet run) and NEVER_RUN are not told: they stay the watcher's grade.
+BACKUP_TOLD = frozenset({"REFUSED", "REMOTE_MISMATCH", "REMOTE_DRILL_FAILED", "FAILED", "STALE",
+                         "DRILL_FAILED", "STORE_DRILL_FAILED"})
+_HOURS_AGO = re.compile(r"\d+ h ago")
+
+
+def backup_copy(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    """F104 / CL-1073: the nightly backup did not copy the estate off its disk, as `governance/backup.py`'s
+    own `reading` decided it over its own record (this rule decides nothing; the watcher grades the same
+    verdict). Read only once INSTALLED, when the record's folder exists, exactly as the watcher. An
+    unreadable record is a diagnostic, never "nothing wrong".
+
+    Keyed on the EPISODE, not the night: `backup:<state>:<12 hex>` over the verdict's text with its leading
+    stamp and its hour count removed, plus the run's `refusals` for a refusal. So one refusal over 14 nights
+    is one page, and a refusal naming a new commit or path is a new page (R-CL1073-1: T4)."""
+    import hashlib
+    # the writer-free verdict module, never governance/backup.py: that module's copy, push and prune
+    # writers must stay out of a standing loop's reach (CL-1073; tests/test_f98_store_writes.py)
+    from adaptive_apex.governance import backup_verdict as BV
+    rel = BV.RECORD_REL.replace(os.sep, "/")
+    path = os.path.join(root, BV.RECORD_REL)
+    if not os.path.isdir(os.path.dirname(path)):
+        return [], []
+    diags: List[str] = []
+    try:
+        got = _jsonl_rows.read_rows(path)
+        rows = list(got.rows)
+        if got.unreadable:                  # judged on what parsed, and the rest NAMED, never silent
+            diags.append(f"backup record: {got.describe()}"[:200])
+        r = BV.reading(rows, now)
+    except Exception as e:                                  # noqa: BLE001
+        return [], [f"backup record unreadable: {e!r}"[:200]]
+    if r.get("state") not in BACKUP_TOLD:
+        return [], diags
+    runs = [x for x in rows if x.get("kind") == "run"]
+    last = runs[-1] if runs else {}
+    why = str(r.get("why") or "")
+    stamp = str(last.get("stamp") or "")
+    body = why[len(stamp) + 2:] if stamp and why.startswith(stamp + ": ") else why
+    ident = _HOURS_AGO.sub("N h ago", body)
+    refusals = last.get("refusals") or {}
+    if r["state"] == "REFUSED":
+        ident += "|" + json.dumps(refusals, sort_keys=True)
+    key = f"backup:{r['state']}:{hashlib.sha256(ident.encode('utf-8')).hexdigest()[:12]}"
+    first = stamp
+    if r["state"] == "REFUSED" and refusals:
+        for x in reversed(runs):                # the first night of this refusal, read back while it holds
+            if x.get("refusals") != refusals:
+                break
+            first = str(x.get("stamp") or x.get("copy_path") or first)
+    lines = [f"backup {r['state']} ({r.get('severity')}): {why}"[:400]]
+    for tgt, texts in sorted(refusals.items()):
+        for txt in texts or []:
+            lines.append(f"{tgt}: {txt}"[:300])
+    if r["state"] == "REFUSED":
+        lines.append(f"refused since {first}: the off-site copy of that target is not being made")
+        lines.append("cure: fix the commit, or a backup.ACKNOWLEDGED entry under its own ruling (CL-727)")
+    return [Candidate(P1, key, r["state"], "BACKUP NOT COPYING OFF THE DISK", tuple(lines), rel, 50)], diags
+
+
 def evaluate(root: str = ".", *, now: float, day: str,
              daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
     """Every P0/P1 candidate on the record right now, plus the diagnostics —
@@ -1207,7 +1275,8 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  executor_faults(root, now=now), register_shape(root, daemon_alive=daemon_alive), shared_file_loss(root),
                  assignment_conditions(root), receipt_chain(root),
                  convention_proposals(root), close_results(root, now=now), clear_rule(root, now=now),
-                 ibkr_session(root, now=now), ibkr_entitlement(root), disk_space(root, now=now)):
+                 ibkr_session(root, now=now), ibkr_entitlement(root), disk_space(root, now=now),
+                 backup_copy(root, now=now)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []
     for c in cands:                      # one candidate per key, first wins
