@@ -4,6 +4,8 @@ Session A15, worktree wt-A15, F174-SWING-OVERLAY-SIZING / CL-695. This is a four
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 **Why this note exists.** Hussain ruled R-CL695-1 in ledger addendum 1609, item 5: *"dont adopt it, so your recommendation basically"*, then *"that is clear yes and thats why we created point in time(relay testing to answer questions like these and test tests like these)"*. The question is now answered on the long history through point-in-time replay, in a new four-step note: *"the up-share against the down-share, with held-out and multiple-testing corrections, pooled across strategies where single ones fall short. This replaces the note's ask (c)."* The earlier notes are `research/R-F174-swing-overlay-sizing.md` and `research/R-F174-2-excess-measure.md`. Their findings are carried here by section, not repeated.
 
 **The statistic.** This is the shape CL-695 read on the paper record, made exact. For a long/flat position p (0 to 1) and the instrument's bar returns r, over one window:
@@ -103,3 +105,106 @@ The correlation of +0.24 between a rule's development S and its window S is the 
 - Per rule, held out: no rule's timing can be told from an exposure cut after any multiple-testing control.
 - Pooled, held out and admissible: a small positive spread of +0.4 to +0.65 points of share, on exposure about 28% (U/D 1.014 to 1.023). Its significance depends on the convention and on dependence: t 0.77 to 2.02.
 - Contaminated windows read 2-3x larger, which is the selection leak sized on our own stores.
+
+## 2. Step 2: sources read in full, graded, at each break
+
+**How the sources were read.** The research leg ran 2026-12-04 in session A15. Each PDF was read in full text through a PDF-to-text proxy (r.jina.ai). The quotes are what that extraction returned, and page numbers come from its page markers, so they may be off by one. A source reached only at abstract or snippet depth is listed in 2.9 as NOT USED and carries no weight here.
+
+| # | Source | Grade | Bears on |
+|---|---|---|---|
+| 2.1 | Barras, Scaillet & Wermers (2010), "False Discoveries in Mutual Fund Performance", J. Finance 65(1) | A | O4 (pi0), O1 (FDR) |
+| 2.2 | Fama & French (2010), "Luck versus Skill in the Cross-Section of Mutual Fund Returns", J. Finance 65(5) | A | O2 (pooled, dependence) |
+| 2.3 | Harvey & Liu (2022), "Luck versus Skill in the Cross Section of Mutual Fund Returns: Reexamining the Evidence", J. Finance 77(3). DISSENT on 2.2 | A | O2 (power) |
+| 2.4 | Harvey, Liu & Zhu (2016), "... and the Cross-Section of Expected Returns", RFS 29(1) | A | O1 (BHY), O5 (out of sample) |
+| 2.5 | Benjamini & Yekutieli (2001), "The control of the false discovery rate in multiple testing under dependency", Ann. Statist. 29(4) | A | O1 (BH under dependence) |
+| 2.6 | Romano & Wolf (2005), "Stepwise Multiple Testing as Formalized Data Snooping", Econometrica 73(4) | A | O1 (stepdown FWE with a time-series bootstrap) |
+| 2.7 | Goetzmann, Ingersoll & Ivkovic (2000), "Monthly Measurement of Daily Timers", JFQA 35(3) | A | O3, the bar frequency of S |
+| 2.8 | Harvey & Liu (2015), "Backtesting", J. Portfolio Management | B. Peer-reviewed, but in a practitioner journal; the authors sell nothing in it | O5, O7 (what out of sample means) |
+
+### 2.1 Barras, Scaillet & Wermers (2010), grade A
+
+- *"we use a bootstrap procedure (instead of asymptotic theory) to compute fund p-values"* (section II.A, p. 194)
+- *"high cross-sectional dependencies could potentially bias our estimators."* (section I.C, p. 192)
+- *"we believe that cross-sectional dependencies are sufficiently low to allow consistent estimators."* (p. 193)
+
+**Scope.** 2,076 funds, monthly alphas, 1975-2006. Their low-dependence claim is a finding about their own funds.
+
+**What it says to O4.** It is a finding about their funds, not a property of ours: 115 rules on 86 instruments, with overlapping windows. pi0 here is an estimate whose consistency on our book is unshown, and it cannot be the answer alone.
+
+### 2.2 Fama & French (2010), grade A
+
+- *"Because a simulation run is the same random sample of months for all funds, the simulations capture the cross-correlation of fund returns"* (section III.A, p. 1925)
+- *"we lose any effects of autocorrelation."* (p. 1925)
+- *"our tests are a bit biased toward finding false evidence of performance in the tails"* (p. 1925)
+
+**What it says to O2.** The pooled null must resample calendar time JOINTLY across rules, so rules on the same instrument and dates stay correlated. Their own caveat is that iid months lose autocorrelation. A long/flat position path is strongly autocorrelated, so the joint resample must move blocks or shift circularly, not draw iid dates.
+
+**Scope.** Funds over a common span. Our windows overlap only partly, and none of the sources read here covers that case.
+
+### 2.3 Harvey & Liu (2022), grade A, the dissent on 2.2
+
+- *"the Fama-French method suffers from an undersampling problem"* (abstract, p. 1921)
+- *"the FF technique has little or no power to detect the truly outperforming funds in our simulation."* (conclusion, p. 1946)
+
+**What it says.** A joint-date resample that fails to reject is weak evidence of "no skill". A null result from O2 must be stated as "not detected at this power", with the power computed in step 4. It is never "no timing".
+
+### 2.4 Harvey, Liu & Zhu (2016), grade A
+
+- *"With our choice of c(M), BHY is valid under any form of dependence among the p-values."* (section 4.4.3, p. 17)
+- *"When feasible, out-of-sample testing is the cleanest way to rule out spurious factors."* (section 4.1, p. 5)
+
+**What it says to O1.** BHY is the dependence-free control, at a cost in power. To O5: the held-out window, not the development span, is the test.
+
+**Scope.** Their t > 3.0 is calibrated to the factor literature's count and does not transfer as a number.
+
+### 2.5 Benjamini & Yekutieli (2001), grade A
+
+- BH *"controls the FDR at level less than or equal to m0/m q"* under positive regression dependence (Theorem 1.2, section 1.4, p. 1168).
+- *"The situation with two-sided tests is more complicated, as Case 3 requires a stronger assumption."* (section 3.2, p. 1176)
+
+**What it says to O1.** Plain BH stays valid for ONE-SIDED tests (S > 0) on statistics that are non-negatively correlated, which is plausible for rules sharing an instrument. Under arbitrary dependence the level shrinks by sum 1/i, about 5.3 at m = 115 (derived: sum to 115 of 1/i = 5.33).
+
+**Scope.** Exact for normal statistics. S is a ratio, so PRDS is an assumption here.
+
+### 2.6 Romano & Wolf (2005), grade A
+
+- The stepdown *"implicitly captures the joint dependence structure of the test statistics"* (abstract, p. 1237).
+- For time series it *"requires a time series bootstrap"* (Scenario 3.2, p. 1250); the simulations use the circular block bootstrap (section 8.2).
+
+**What it says to O1.** A joint circular resample plus a stepdown is the direct template for asking WHICH rules time.
+
+**Scope.** It assumes the statistics are observed over a common stationary sample, which ours are not (partly overlapping windows).
+
+### 2.7 Goetzmann, Ingersoll & Ivkovic (2000), grade A
+
+- *"the HM test for daily timers using monthly data is extraordinarily weak."* (section I.2)
+- *"test results based on monthly sampled data exhibit a strong downward bias in the timing coefficient."* (section III.3.A)
+
+**What it says.** Measure S at the bar the rule trades: our measurement does, per replay's own interval. Never aggregate to a coarser bar to pool, since that biases S toward 0. To O3: HM at the rule's own bar carries no power advantage over S, as step 1 measured.
+
+### 2.8 Harvey & Liu (2015), grade B
+
+- *"given that the researcher has experienced the data, there is no true OOS that uses historical data."* (p. 17)
+- *"Correlation affects multiple testing, in that it effectively reduces the number of independent tests."* (p. 16)
+
+**What it says to O5 and O7.** A held-out window is out of sample only if nothing about it fed the selection. That is exactly the ADMISSIBLE / WINDOW-CONTAMINATED line, and our store measures it: S doubles on contaminated windows (step 1, O7).
+
+### 2.9 NOT USED (abstract or snippet depth only, or not reached)
+
+- **Jagannathan & Korajczyk (1986), J. Business 59(2), the main dissent.** Abstract only: option-like payoffs show *"spurious market timing"*. The concern is carried into step 3 as a plant (a convex exposure with no forecast), not as a source.
+- **Bollen & Busse (2001), J. Finance 56(3).** Abstract only.
+- **Henriksson & Merton (1981); Treynor & Mazuy (1966).** Not retrieved.
+- **Politis & Romano (1994).** Not retrieved: the report returned a 404.
+- **Andrikogiannopoulou & Papakonstantinou (2019), J. Finance 74(5)** (dissent on 2.1). Snippet only.
+- **Masters, *Testing and Tuning Market Trading Systems* (2018).** Not read. If read it would be grade B: he sells the books and their software.
+- **Sullivan, Timmermann & White (1999).** Not fetched in this leg. R-F174-2 section 2.1 read it, but it is not carried over unread.
+
+### 2.10 What step 2 changes
+
+1. **O2's null must be joint, in calendar time, and keep autocorrelation** (2.2, 2.6). One shift per calendar date, applied to every rule's position path at once, keeps both the cross-rule correlation and each path's autocorrelation. Step 1's independent per-rule shifts do neither jointly.
+2. **A null result is "not detected at power P"** (2.3), so power at the effect sizes we care about is owed in step 4.
+3. **The control for "which rules" is one-sided BH**, valid under positive dependence (2.5). BY and a Romano-Wolf stepdown (2.6) are reported beside it.
+4. **Only ADMISSIBLE windows count** (2.8, 2.4). O5 and O7 are kept only as measures of selection.
+5. **A convexity plant** stands in for the unread dissent (2.9).
+
+**Agreement (so far):** the code (`pit_replay` records admissibility; no up-share and down-share measure exists), the vault (R-CL695-1 asks for held-out, multiple-tested and pooled) and the research (2.4, 2.8: out of sample is the test; 2.2, 2.6: a joint, dependence-keeping null) agree on the shape of the test. They disagree on one thing: the research's pooled methods assume a common sample span, and ours is ragged. Step 3 has to say how the joint null handles windows that do not overlap.
