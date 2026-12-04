@@ -111,3 +111,36 @@ hidden.
 **Recommendation: D'.** A is not taken (step 1: 89 of 183 retired by co-occurrence). B breaks R2. C hides 664.
 The cue half is a reader change on his sitting, so it is built PROVISIONAL under the standing rule, with
 overturn = revert. The dispositions are records of rulings he already gave; none is a new ruling.
+
+## 5. Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists. The gate will be `scripts/mc_r_cl1007_1_cue_and_dispositions.py`,
+committed alone after this section. It reads the live `MILESTONE_LEDGER.md`, writes a COPY into a temporary
+directory, and prints to stdout. It writes nothing in the tree. Its R24 literal carries seed 1007, fixed, which
+is declared and unused: nothing is sampled.
+
+**Simulation leg:** scripts/mc_r_cl1007_1_cue_and_dispositions.py
+
+**Arms**, each the shipped `rulings._ledger_items` on a ledger copy:
+- **T**, today;
+- **B**, the cue alone;
+- **D'**, the cue plus the four dispositions of step 3, appended as dated notes under a fixture heading at the
+  end of the copy.
+
+**The cue, exactly.** Before `_LEDGER_PROVISIONAL_CUE` is matched, the sentence has its quotations (`*"..."*`,
+`"..."`, `“...”`) replaced by a placeholder. Then `b(?:not|never|nor)\s+(?:been\s+|was\s+|were\s+)?self[- ](?:resolved|ruled)b`
+is set aside. The cue matches what remains, or, where the sentence carries a quotation, the cue's match on the
+full sentence is kept only if it survives outside the quotes.
+
+**Criteria, fixed now.** GREEN iff all of these hold:
+- **C1.** Every item in T is in D', except the four disposed (no live item lost).
+- **C2.** ADD-766, ADD-945 and ADD-1515 are not in D'. ADD-664 is not in D' if ADD-1562 is, and is in D' if
+  not. ADD-1636 and ADD-1636.s2 are in D'.
+- **C3.** ADD-766, ADD-945 and ADD-1515 are all in B (the R2 break D' closes).
+- **C4, plant.** A fixture raise `One self-resolved PROVISIONAL, R-ZZ-1, his words *"not self-resolved yet,
+  hold it"*, sent for his confirm` reads PROVISIONAL under the new cue. His quote is not the record's claim.
+- **C5, plant.** A fixture raise `One raised for Hussain, not self-resolved: R-ZZ-2` reads OWED under the new
+  cue, and PROVISIONAL under today's.
+
+ADD-612 is reported as is and not scored (step 1: another cause). One run, no re-runs, no amendments. On any
+miss, D' is not built.
