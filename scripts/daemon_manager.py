@@ -156,6 +156,10 @@ LOOPS = {
     # R-F72-1, addendum 752). Kept PROVISIONAL under Hussain's standing rule
     # of ledger 0766b79b; his confirm or reversal is asked through
     # amos-assistant. Nothing here changes behaviour.)
+    # (Dated note, 2026-12-04, F211 / CL-780, session A6: RULED. Hussain
+    # ruled R-CL780-1 (d) D1, verbatim "yes.", ledger addendum 1609 item 2
+    # (b08508b1). D1 stands; the PROVISIONAL above is lifted, D2 and D3 are
+    # not taken. Comment only, nothing here changes behaviour.)
     "regime": (["scripts/regime_loop.py"],
                "data/loop_state/regime_run.log"),
     "cross_asset": (["scripts/cross_asset_loop.py"],
