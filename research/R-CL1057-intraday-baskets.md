@@ -283,3 +283,75 @@ reasons and its re-open conditions on record.
   kept, and R-CL401-1 stays daily (1588).
 - **An existing module it duplicates:** none. The gate calls `basket_lane.basket_returns`, `member_cost` and
   `run_specifications.single_returns`, and writes no new judge.
+
+**Four-step: step 4 of 4, pre-registration**
+
+## 5. Step 4 — pre-registration (2026-12-04; committed before any gate code is written or run)
+
+**The gate.** `scripts/mc_cl1057_subday_basket_cost.py`. It is committed ALONE after this section and before any
+scored run, and its blob is named in the results. It reads the live tree's held caches and stores, and writes only
+its own run record under `research/cl1057/`.
+
+**What it computes, for each lane, bar and family.**
+- **Lanes.** US: AMD.US, LIN.US, COST.US (the ruled R-a basket, c4fe9d04). fx: EURUSD.FOREX, CHFZAR.FOREX (ruled
+  fixed).
+- **Bars.** 15m, 1h and 4h. The 15m and 1h series are read from the held cache. The 4h series is cut from 1h by
+  `clock_bars.cut_for`, the path `market_data._clock_cut_hours` takes (CL-518).
+- **Families.** Every family that `bg_failures.jsonl` holds at least one judged cell of, in that lane's class and
+  at that bar, and that `run_specifications.SINGLE` and `GRIDS` both carry. Each runs at its GRIDS default
+  candidate. The default alone, not the grid, keeps the run bounded (15m series hold about 40,000 bars). The object
+  measured is the distribution across families. No candidate is picked from it.
+- **Member cost.** Each member's `basket_lane.member_cost(symbol, basket_size=B, on=2026-12-04)` round trip, at N/B.
+  A member the registry cannot price stops that lane, and the gate records it UNPRICED, never a default.
+- **Per member `i`.** `gross_i = single_returns({i: series}, family, params, 0.0)` and `net_i` the same at its cost.
+  `cost_i` is the mean of `gross_i - net_i` per bar, and `mu_i` the mean of `gross_i`. The member ratio is
+  `R_i = 3 * cost_i / mu_i` (the corrected door, section 1.2). It is +inf when `mu_i <= 0`: no gross edge cannot
+  clear cost.
+- **The basket.** Members on their common stamps (`basket_lane.align`). The US basket runs through
+  `basket_lane.basket_returns`. The fx basket runs through the same arithmetic, align and then the mean of each
+  member's `single_returns`, because `basket_returns` refuses a plain FX mapping by design (CL-962: its own candle
+  is daily). `R_B = 3 * mean_i(cost_i) / mean_i(mu_i)`, +inf when the mean gross is at most 0.
+- **Span.** Each member's full held sub-day span. This is a measurement of cost against gross, not a judgement, and
+  section 4's break-test states why that is no reused holdout.
+
+**The invariants.**
+- **H1, the mediant.** For every lane, bar and family where every member's `mu_i > 0`,
+  `min_i R_i - 1e-9 <= R_B <= max_i R_i + 1e-9`. This tests step 3's reason 1, *"a basket's ratio is its members'
+  ratio of sums, which lies between their ratios"*, on the code path a basket would take.
+- **H2, (A)'s load-bearing claim.** At 15m and at 1h, for each lane, the median `R_B` across families is
+  **greater than 1.0**. 1.0 is the door's own line, not a new number: cost equal to a third of the gross mean. A
+  family whose basket has no gross edge counts as +inf, not clearing.
+
+**Recorded, not judged:**
+- the 4h figures (they bear on (C′));
+- the share of families clearing (`R_B <= 1`) per lane and bar;
+- each member's `R_i`;
+- each member's cost at N/B;
+- how many families ran at each lane and bar.
+
+**The plants.** Each must turn its invariant RED.
+
+| Plant | What it is | Must fail |
+|---|---|---|
+| PLANT_ZERO_COST | every member cost set to 0 | H2, at every lane and bar (every ratio is 0) |
+| PLANT_DIVERSIFIED | `R_B` replaced by the mean member ratio divided by sqrt(B / (1 + (B - 1) rho)), with rho each lane's measured mean (section 3.1): the "a basket diversifies its cost away" fallacy | H1, on at least one family |
+
+**The green twin** is the real costs through the real code path. That is the scored run.
+
+**The seeds.** None. The gate draws no random number: every figure is a deterministic function of the held caches.
+This is stated rather than hidden. The drill's fixed-and-fresh-seed rule applies where a simulation draws.
+
+**PASS** needs all of:
+- H1 and H2 hold on the real run;
+- each plant fails its invariant;
+- every member is priced.
+
+Anything else is RED, and the RED is kept in the results.
+
+**Materiality.**
+- **H2 RED in a lane at 15m or 1h:** the median basket clears the corrected cost door there. (A)'s first reason is
+  then false for that lane and bar, and the recommendation is restated: (B) becomes the study for that lane and bar,
+  offered to Hussain, while every basket stays refused at KC.
+- **H1 RED:** a basket's ratio can leave its members' range on the real code path. Step 3's reason 1 is then false
+  as stated, and (A) is restated on the measured ratios alone.
+- **A member UNPRICED:** that lane's figures are UNMEASURED, and the ask says so.
