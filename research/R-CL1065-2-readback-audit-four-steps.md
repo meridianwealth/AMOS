@@ -5,7 +5,7 @@ successor to `research/R-CL1065-holdout-wear-four-steps.md` (R-CL1065-1), whose 
 open: the read-back audit of re-entry and fade, and a successor per-period wear reading. Research first; no
 claim held.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -116,3 +116,36 @@ code today.
   count. Changing the yield the index uses would be a new number in a decision path, Hussain's.
 - **O5, close CL-1065 on the audit alone.** Broken: the guard (O3) is what stops a future G1 path, and the
   dormant family prior is registered to start acting on its own reading, so a one-time audit ages.
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+A research leg ran on 2026-12-04 on one question: how much does COARSE, aggregate feedback of held-out answers
+(where to spend tries, never which rule) inflate false passes. Its fetch tool cuts quotes to about 125
+characters and every PDF failed, so depth is marked per row. R-CL1065-1 section 2's sources stand and are not
+repeated except where read further.
+
+| Grade | Source | Depth | Quoted (verbatim) | Bears on |
+|---|---|---|---|---|
+| A | Dwork, Feldman, Hardt, Pitassi, Reingold, Roth 2015; https://arxiv.org/html/1506.02629 | PRIMARY, partial (100k of 159k characters) | "Taking a union bound over failure probabilities implies generalization with probability at least 1−2^k·β_i."; Theorem 9: "ℙ[𝐒∈R(𝒜(𝐒))]≤\|𝒴\|⋅β" | leakage is set by how many distinct outputs the feedback can take, not by how many tests sit behind it: G2's focus has taken ONE output in 413 plans |
+| A | Blum & Hardt 2015, "The Ladder"; https://arxiv.org/html/1502.04585 | PRIMARY for Thm 3.1, Cor 5.2 | "Existing approaches therefore often resort to poorly understood heuristics such as limiting the bit precision of answers and the rate of re-submission." | coarse feedback is the practised defence, and called poorly understood |
+| A | Feldman, Frostig & Hardt 2019; https://arxiv.org/html/1905.10360 | PRIMARY, partial | "achieving the same bias requires O(m) more queries than in the binary case." | ARGUES THE OTHER WAY for us: a binary pass/fail is the least protected case |
+| A | Roelofs et al. 2019, NeurIPS (Kaggle meta-analysis); https://proceedings.neurips.cc/paper/2019/hash/ee39e503b6bedf0c98c388b7e8589aca-Abstract.html | ABSTRACT | "over one hundred machine learning competitions hosted on the Kaggle platform"; "little evidence of substantial overfitting." | measured reuse with leaderboard feedback did little harm, at large test n |
+| A | Recht et al. 2019; https://arxiv.org/abs/1902.10811 | ABSTRACT | "Our results suggest that the accuracy drops are not caused by adaptivity" | the larger risk measured was a shifted test period, not wear |
+| A | Mania et al. 2019; https://arxiv.org/abs/1905.12580 | ABSTRACT | "Many proposed models are similar in their predictions and we prove that this similarity mitigates overfitting." | correlated candidates leak less; ours are unmeasured for similarity |
+| A | Lo & MacKinlay 1990, RFS (NBER w3001); https://www.nber.org/papers/w3001 | ABSTRACT | "5 percent tests based on sorted portfolio returns may reject with probability one under the null hypothesis." | ARGUES THE OTHER WAY: an aggregate choice made on shared data (which characteristic to sort on) produced false rejections in finance |
+
+**NOT USED:** Gossmann, Pezeshk & Sahiner 2018 (SPIE 10577), not fetched; the leg's search-summary wording is
+not verbatim, so it carries nothing here. Allouah & Duchi 2026 (arXiv 2609.32109) and Feng et al. 2022 (arXiv
+2203.11377), unrefereed preprints read at abstract depth, fit no grade on the scale and shape nothing.
+Sullivan, Timmermann & White 1999: its abstract states an aim and no result.
+
+**The scope gap every source shares:** each bound or measurement is on i.i.d. test sets with n in the
+thousands. None covers one small-N, autocorrelated period per instrument; the bounds grow as n shrinks, so
+they can be read for direction only. No source counts the bits carried by a pass count per arm or by a venue
+order, and none is counted here.
+
+**What step 2 settles for the options:** G1 (rule-level read-back) is the case every source warns of, and step
+1 found no path for it, so the protection that matters is that none is ever added (O3). G2's live path has
+taken one output in its history, which Dwork's Theorem 9 reads as near-zero leakage today, but the output range
+it COULD take is every subset of 15 arms, and Lo & MacKinlay is the finance case where such aggregate choices
+on shared data did harm. Nothing found measures O2's effect at our n; that is an experiment (E), not a source.
