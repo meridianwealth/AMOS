@@ -9,6 +9,8 @@ are recorded here. CL-974 and CL-1038, the cluster's other rows, are FIXED in th
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 Two asks, one note, each with its own options and recommendation:
 - **R-CL1073-1**: at what tier, and keyed on what, a failed or refused backup is TOLD.
 - **R-CL1073-2**: whether G4 may skip a hit whose value is a registered estate identifier. This re-opens CL-727's
@@ -111,3 +113,49 @@ exemption against a project's own registry (G-B): **E**, worth testing on our ow
   read the value, or low-entropy passwords escape).
 - G-B: no source; S3's allowlist is the nearest form, and it is per-finding, like G-A. G-B's argument is ours: an
   exact match on an id the estate itself publishes in tracked code cannot hide a secret that is not already public.
+
+## 3. Step 3 — the options refined, and the recommendation
+
+### 3.1 R-CL1073-1: RECOMMEND T4, a P1 keyed on the episode (PROVISIONAL, self-resolved)
+
+A new rule `backup_copy` in `adaptive_apex/alerts/rules.py`, joined into `evaluate()`. It reads
+`governance/backup.py`'s own `reading()` over its own record, and decides nothing new.
+- **Read only when installed.** It reads only when the record's folder exists, the same gate as the watcher.
+- **When it tells.** A P1 when the copy off the disk did not happen or does not hold: the states REFUSED (RED or
+  AMBER), REMOTE_MISMATCH, REMOTE_DRILL_FAILED, FAILED, STALE, DRILL_FAILED and STORE_DRILL_FAILED.
+- **When it does not.** The three OVERDUE states and NEVER_RUN are not told: a drill not yet due-run is not a copy
+  failing. They stay P3, graded by the watcher as today.
+- **The key.** `backup:<state>:<12 hex of sha256 over the refusal or problem text, its stamp removed>`. One episode
+  is one key. A refusal naming a new commit or path is a new key, so it is a new page.
+- **The page.** It names the refusal text (kinds, paths and commits; never a value) and the first night of the
+  episode. It also names the cure route: `backup.ACKNOWLEDGED` under its own ruling (CL-727), or the commit fixed.
+- **Why, from steps 1 and 2.** T0 is broken by the record (20 RED grades, 0 sends) and by S4. T1 re-tiers a ruled P0
+  list. T2 needs a second source and is the channel least read. T3 is S5's fatigue: 32 pages for 3 causes. T4's
+  remaining break, one page read past among about 16 P1 keys a day, is stated as a limit, not cured here.
+- **Provenance (R1).** The tier is chosen a priori, by analogy with rules.py's ruled P1 entries that report a
+  refusal or failure with a human act owed (the receipt chain refusing its next append, the disk filling). The
+  state list is derived from `backup.reading`'s own docstring states.
+
+### 3.2 R-CL1073-2: RECOMMEND G-B, a narrowing of CL-727's option 3 that keeps its recall (PROVISIONAL, re-opens the ruled option 1 only as an addition)
+
+G4 keeps every rule and the ACKNOWLEDGED list unchanged. It adds one skip, for an `assignment` hit whose value's
+sha256 equals the sha256 of a REGISTERED cluster key.
+- **The registered keys.** Read from `tools/fold_clusters.py` AS IT STANDS IN THE HEAD BEING PUSHED (`git show
+  <local head>:tools/fold_clusters.py`, by `cluster_numbers.cluster_keys`), filtered to `CLUSTER_KEY`'s grammar.
+- **Fails closed.** A table that cannot be read gives an empty set: no skip.
+- **What is skipped is still recorded.** A skipped hit is recorded next to the acknowledged ones, as {commit, path,
+  line, kind, by: "registered_id"}. A skip is visible on the run row; it is not silent.
+- **No value needed.** The comparison is by hash, so the value is never held beyond what G4 already holds.
+- **Why, from steps 1 and 2.** G-C and G-D are CL-727's rejected option 3, broken by S1, S2 and S3 (a keyword rule
+  must not trust a value's shape; a passphrase is low-entropy and upper-case). G-A alone is what failed: the
+  per-finding ruling was never asked for be4a4175e9, and nothing told anyone to ask (which R-CL1073-1 closes).
+- **The recall argument.** G-B skips only a value the estate itself publishes as a public identifier in tracked
+  code, in the same push. A secret equal to a registered key is already in the clear in `tools/fold_clusters.py`,
+  where G4's `NAME_KEY =` rule would not see it (a cluster entry is lower-case `key=`). So the exemption opens no
+  hole that the table has not already opened. Of the 6 history hits, G-B skips exactly 1 (be4a4175e9). It skips
+  none of the 3 real ones, and not STAMP_KEY.
+- **The limit.** It cures only the registered-id sub-class: 1 of the 3 false positives on record. STAMP_KEY's
+  class, a label that is not a registered id, still needs its own ruled entry, and now it pages.
+
+**Recommendation.** Both, together: R-CL1073-1 (T4) and R-CL1073-2 (G-B), each built PROVISIONAL, each its own ask.
+One yes does not answer two.
