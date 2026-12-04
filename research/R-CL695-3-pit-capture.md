@@ -1,0 +1,105 @@
+# R-CL695-3 (2026-12-04): does a strategy catch more of the rises than of the falls? Answered on the point-in-time replays
+
+Session A15, worktree wt-A15, F174-SWING-OVERLAY-SIZING / CL-695. This is a four-step note.
+
+**Four-step: step 1 of 4**
+
+**Why this note exists.** Hussain ruled R-CL695-1 in ledger addendum 1609, item 5: *"dont adopt it, so your recommendation basically"*, then *"that is clear yes and thats why we created point in time(relay testing to answer questions like these and test tests like these)"*. The question is now answered on the long history through point-in-time replay, in a new four-step note: *"the up-share against the down-share, with held-out and multiple-testing corrections, pooled across strategies where single ones fall short. This replaces the note's ask (c)."* The earlier notes are `research/R-F174-swing-overlay-sizing.md` and `research/R-F174-2-excess-measure.md`. Their findings are carried here by section, not repeated.
+
+**The statistic.** This is the shape CL-695 read on the paper record, made exact. For a long/flat position p (0 to 1) and the instrument's bar returns r, over one window:
+
+- U = sum(p r : r > 0) / sum(r : r > 0), the share of the rises caught;
+- D = sum(p r : r < 0) / sum(r : r < 0), the share of the falls taken;
+- S = U - D.
+
+An exposure cut with no timing has E[U] = E[D] = its mean exposure, so S = 0. Timing skill is S > 0. CL-695's own shape on paper was 0.55 and 0.55 (R-F174 section 1.5), on 45-67 days, which cannot tell the two apart.
+
+## 1. Step 1: each option broken alone, on our stores
+
+### 1.1 What exists (S3), and the stores read first (R4 step 1)
+
+- `adaptive_apex/research/pit_replay.py` (CL-57/58/59, CL-721) is the point-in-time replay. The creation judge runs the SHIPPED paper engine over each judged cell's held-out window in the same act as it reads the holdout. It records one row per look in `data/trials/pit_replays.jsonl`, labelled `ADMISSIBLE` (the window was reserved before the family's first look) or `WINDOW-CONTAMINATED`. The candidate basis is always `pre-registered`; `full-series` is refused.
+- `pit_replay.timing_skill` already reports Masters' signal permutation p on the replayed positions, record-only. Every one of the 244 rows has `timing: null`, so no p has ever been recorded.
+- `pit_replay.judged_positions` rebuilds a judged object's position at every bar: the station's p-bar, or the point's 0/1 walk.
+- `capability_inventory.py --check up_capture`: no module. `--check capture` returns only fill capture (`connectors/fill_capture.py`). No module computes the up-share against the down-share.
+
+**Measured on this tree's live stores, 2026-12-04** (derived from data). `research/measure_cl695_pit_capture.py`, read-only:
+
+- It reads each series through the cache door, `market_data.get_bars` (the only sanctioned reader, POINTERS.md 2026-10-22), with every vendor fetch patched to raise.
+- It rebuilds positions with `judged_positions` from each row's own candidate.
+- It measures U, D and S over the row's window only.
+- Null: 999 circular shifts of the window's position path (seed 695 with the strategy id's crc32), which keeps exposure and the path's autocorrelation.
+- It also reports a Henriksson-Merton gamma with a Newey-West t.
+
+Inputs: `data/trials/pit_replays.jsonl` (244 rows, replay_on 2026-11-18 to 2026-12-04), `data/trials/kc4_pool.jsonl` (`instrument_bar_size`), `data/cache/`.
+
+**Reconstruction fidelity.**
+- 243 of 244 measured. One, S-BG-30939, was not served from the cache, and it was not fetched.
+- The rebuilt window's bar count equals the recorded `window_bars` on all 243.
+- The rebuilt position changes equal the engine's recorded `paper_trades` on 124 rows and fall within ±1 on 218. The ±1 is the opening or closing trade at the window's edge. 9 rows are off by 2 or more, and 3 by 72-200: averaged-engine rebalances that a 0/1 count does not see.
+- **Repeat runs.**
+  - The figures above are from the door-read run, which is the version committed here.
+  - An earlier run of the same script read a scratch copy of the cache, and a second copy-read run reproduced it exactly (S identical on 244 of 244).
+  - The door run agrees with the copy runs on 242 of 244 rows (S, p and state).
+  - The two that differ are both WINDOW-CONTAMINATED rsi_reversion stations on 1h bars: S-BG-29955 (PPLT.US, copy -0.0370 against door +0.0253) and S-BG-30087 (KLAC.US, +0.0283 against -0.0039).
+  - Both cache files' bytes are unchanged since 12:13Z and 12:19Z.
+  - Read through the door again in two separate processes, S-BG-29955 gives +0.0253 every time, and the series the door serves from the live cache and from the copy are identical, bar for bar, today.
+  - **The cause is NOT established.** The hypothesis: a publish was still pending when the copy was taken at 14:44Z. The pending pair was copied, and the copy's first read was served the other vintage.
+  - The ADMISSIBLE set is unaffected (115 of 115 identical). The contaminated means move by +0.0003.
+
+**The book, measured.** Lag 2 is the paper engine's convention (decide at t-1, fill at t's close). Lag 1 is the judge's same-bar convention. 16 rows never held a position (volume_spike 9, lead_lag 7), so their S is 0 by construction and they are left out.
+
+| Set | n | mean exposure | mean U | mean D | mean S | t (rules independent) | t (per instrument) | S > 0 |
+|---|---|---|---|---|---|---|---|---|
+| ADMISSIBLE, lag 2 | 115 (86 instruments) | 0.279 | 0.290 | 0.283 | +0.0065 | 2.02 | 1.59 | 66 |
+| ADMISSIBLE, lag 1 | 115 | 0.279 | 0.289 | 0.285 | +0.0039 | 1.15 | 0.77 | 69 |
+| WINDOW-CONTAMINATED, lag 2 | 112 (92 instruments) | 0.368 | 0.380 | 0.367 | +0.0132 | 3.27 | 3.92 | 71 |
+| WINDOW-CONTAMINATED, lag 1 | 112 | 0.368 | 0.380 | 0.369 | +0.0115 | 2.92 | 3.42 | 75 |
+
+The per-instrument t averages S within each instrument first.
+
+**The shape, in CL-695's words.** On held-out, uncontaminated windows (median 1,145 bars, up to 2,899), a selected rule catches on average 29.0% of the rises and takes 28.3% of the falls, at 27.9% time in market. A pure exposure cut would catch the same share of both.
+
+### 1.2 The options
+
+- **O1 Per strategy:** each rule's S against its own circular-shift null, then a multiple-testing control across the rules: BH (FDR), BY (FDR under any dependence), Holm, or Romano-Wolf (FWE).
+- **O2 Pooled mean:** the mean S over the rules, tested against zero.
+- **O3 Henriksson-Merton:** each rule's gamma in y = a + b r + g max(r, 0), y = p r.
+- **O4 pi0:** the share of rules with no timing (Barras, Scaillet & Wermers' estimator over the p-values), read as the pooled answer.
+- **O5 The whole history:** S over development span plus window ("decades"), not the window alone.
+- **O6 The 14 paper strategies themselves,** replayed over their own history.
+- **O7 Every replay pooled,** contaminated windows included, for n.
+
+### 1.3 Each option broken alone (measured where a store can say it)
+
+| Option | Break | Measured |
+|---|---|---|
+| O1 | **Power.** No single rule's S survives any control. | ADMISSIBLE lag 2: 8 of 115 p < 0.05 against 5.75 expected under no skill; minimum p 0.002; BH q 0.05 finds 0, Holm 0. Lag 1: 12 of 115, still 0 and 0. The answer per rule is "cannot tell", which is what R-F174-2 found on paper, now on windows 20x longer. |
+| O1 | **The null keeps exposure but assumes the shift is exchangeable.** A rule whose position tracks a trend in r gets a shifted null that is not a no-skill world. | Not measured here. Step 4 owes a plant: an exposure cut built from a trend filter, which must read S about 0. |
+| O2 | **Dependence.** Rules share instruments (115 rules on 86 instruments) and calendar time, so a t that treats them as independent overstates. | t falls from 2.02 to 1.59 when S is averaged per instrument first. Calendar overlap is not yet corrected. |
+| O2 | **Convention sensitivity.** | Lag 2 gives +0.0065 (t 2.02), lag 1 gives +0.0039 (t 1.15). The answer moves with a convention choice, so the convention must be fixed before the scored run: lag 2, the engine the money would trade. |
+| O2 | **Selection.** The 244 are cells the screen PASSED on their development span, so the pooled mean is over survivors. | Held-out windows are the cure only where the window took no part in selection (ADMISSIBLE). See O7. |
+| O3 | **Same information, a different parameterisation.** For y = p r with p in [0, 1], gamma is close to the slope gap U - D. It adds an intercept that a long/flat rule's p r does not need. Jagannathan & Korajczyk (1986, abstract only) warn that option-like payoffs give spurious timing. | ADMISSIBLE lag 2: HM t > 1.96 on 9, t < -1.96 on 5, of 115. That is the O1 picture, not more power. |
+| O4 | **pi0 is an estimate over p-values, and its consistency rests on low cross-dependence.** Its power is disputed (A&P 2019, abstract depth). | ADMISSIBLE lag 2: pi0 = 0.89 / 0.85 / 0.84 at lambda 0.3 / 0.5 / 0.7. Lag 1: 0.89 / 0.80 / 1.10, so lambda 0.7 is unstable at n 115. "About 85% have no timing" is a soft number with a wide error. |
+| O5 | **In-sample.** The development span is where the screen chose the rule, so S there is selected upward. "Decades" exist only as development history: the median window is 4.5 years. | See section 1.4 (the development-span run). |
+| O6 | **No held-out history exists for them.** | The 14 paper strategies (`data/tester/telemetry.jsonl` bucket_fields) have 0 rows in `pit_replays.jsonl`. They were registered 2026-08-30 to 2026-09-24 (`kc4_pool.jsonl` REGISTERED), before CL-721's replay began (first replay_on 2026-11-18). Their screen read their whole history up to registration, so the only bars they were not chosen on are the paper bars. By name, they cannot be answered on long history. The population the creation loop selects can be. |
+| O7 | **Contaminated windows inflate S.** | Lag 2: contaminated +0.0132 against admissible +0.0065, about 2x. Lag 1: +0.0115 against +0.0039, about 3x. A window the family had already looked at carries the look. Pooling them would make a selection effect read as timing. |
+
+### 1.4 O5 measured: the development span
+
+`research/measure_cl695_pit_capture.py --span dev`, lag 2, same seed and the same rows (derived from data). This run read the scratch copy of the cache. Window columns are from the door run. Rules that held in both spans:
+
+| Set | n | development bars, median | development mean S (t) | window mean S | corr(development S, window S) | development p < 0.05 |
+|---|---|---|---|---|---|---|
+| ADMISSIBLE | 115 | 3,504 (about 14 years daily) | +0.0132 (6.83) | +0.0065 | +0.243 | 24 |
+| WINDOW-CONTAMINATED | 112 | 2,117 | +0.0161 (7.90) | +0.0132 | -0.195 | 19 |
+
+**The break, sized.** On the span the screen chose them on, the admissible rules read twice the held-out spread, at a t that would pass any hurdle (Harvey, Liu & Zhu's 3.0 included). Half of it does not survive out of the window.
+
+The correlation of +0.24 between a rule's development S and its window S is the part that persists. It is positive, so not all of it is luck. O5 reads "decades" and would report the in-sample +0.0132 as the answer. It is refused as the answer, and kept only as the measure of the selection effect.
+
+### 1.5 What step 1 says before any research
+
+- Per rule, held out: no rule's timing can be told from an exposure cut after any multiple-testing control.
+- Pooled, held out and admissible: a small positive spread of +0.4 to +0.65 points of share, on exposure about 28% (U/D 1.014 to 1.023). Its significance depends on the convention and on dependence: t 0.77 to 2.02.
+- Contaminated windows read 2-3x larger, which is the selection leak sized on our own stores.
