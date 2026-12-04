@@ -43,7 +43,7 @@ from adaptive_apex.research.pilot_test import (              # noqa: E402
     PilotRefused, cell_dev_unit, run_pilot)
 from adaptive_apex.research.shape_family_map import bind     # noqa: E402
 from adaptive_apex.research.spawn import (                   # noqa: E402
-    SpawnedStrategy, respawn)
+    SpawnedStrategy, origin_for, respawn)
 from adaptive_apex.research.trial_registry import read, resolve  # noqa: E402
 from adaptive_apex.runtime.regime_estimator import filtered_labels  # noqa: E402
 from adaptive_apex.research.holdout import boundary_for_dated   # noqa: E402
@@ -172,7 +172,8 @@ def main() -> None:
     pred = SpawnedStrategy(
         strategy_id="S-CL-014", spawned_on=run_on,
         binding=bind("ma_cross", convention_cutoff=fp.CONVENTION_CUTOFF),
-        instrument="ISUS", bar_size="1d", origin="mechanism-cited",
+        instrument="ISUS", bar_size="1d",
+        origin=origin_for("ma_cross"),     # F05 / CL-80: Faber is known-unknown
         origin_reference="see the S-CL-014 row in the pool",
         tier="known_unknown", w_form="flat",
         e_fields=ku.MA_E_FIELDS, has_silent_e_field=False,
@@ -247,7 +248,7 @@ def main() -> None:
         sb = spawn(
             POOL, strategy_id=sid, spawned_on=run_on, shape="ma_cross",
             convention_cutoff=fp.CONVENTION_CUTOFF, instrument="BTC-USD",
-            bar_size="1d", origin="mechanism-cited",
+            bar_size="1d", origin=origin_for("ma_cross"),     # F05 / CL-80
             origin_reference=("Faber (2007), KU tier (grade B); screen "
                               + rec["screen"]["trial_id"]),
             mechanism_stated=True, route="sweep",     # F05 (creation_route)

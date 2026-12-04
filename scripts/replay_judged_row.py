@@ -123,7 +123,8 @@ def child(root: str, arm: str, spec: dict) -> dict:
     try:
         lb.spawn(lb.POOL, strategy_id=sid, spawned_on=run_on, shape=shape,
                  convention_cutoff="2026-08-25", instrument=sym, bar_size=iv,
-                 origin="mechanism-cited",
+                 origin=__import__("adaptive_apex.research.spawn", fromlist=["origin_for"]
+                                   ).origin_for(shape, family),     # F05 / CL-80
                  origin_reference=f"CL-827 replay arm {arm} of "
                                   f"{spec['strategy_id']} (scratch, never counted)",
                  mechanism_stated=True, route="harness",

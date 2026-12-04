@@ -51,7 +51,7 @@ from adaptive_apex.research.edge_screen import (             # noqa: E402
     ScreenRecord, open_screen)
 from adaptive_apex.research.pilot_test import (              # noqa: E402
     PilotRefused, cell_dev_unit, run_pilot)
-from adaptive_apex.research.spawn import respawn, spawn      # noqa: E402
+from adaptive_apex.research.spawn import origin_for, respawn, spawn  # noqa: E402
 from adaptive_apex.research.trial_registry import read, resolve  # noqa: E402
 from adaptive_apex.runtime.regime_estimator import filtered_labels  # noqa: E402
 import math                                                  # noqa: E402
@@ -148,7 +148,10 @@ def _measured_respawns(record, run_on, pool_ids):
                                   if e.name == eff)
                              if eff in KK_EFFECTS else "ma_cross",
                              convention_cutoff=fp.CONVENTION_CUTOFF),
-                instrument=inst, bar_size="1d", origin="mechanism-cited",
+                instrument=inst, bar_size="1d",
+                origin=origin_for(next(e.shape for e in known_knowns.INVENTORY
+                                       if e.name == eff)
+                                  if eff in KK_EFFECTS else "ma_cross"),  # CL-80
                 origin_reference=f"see the {sid} row in the pool",
                 tier="known_known" if eff in KK_EFFECTS
                 else "known_unknown",
@@ -278,7 +281,8 @@ def main() -> None:
         sid = kq._next_id(pool_ids)
         s = spawn(POOL, strategy_id=sid, spawned_on=args.run_on,
                   shape="ma_cross", convention_cutoff=fp.CONVENTION_CUTOFF,
-                  instrument=inst, bar_size="1d", origin="mechanism-cited",
+                  instrument=inst, bar_size="1d",
+                  origin=origin_for("ma_cross"),     # F05 / CL-80
                   origin_reference=("Faber (2007), KU tier (grade B); "
                                     f"screen {rec['screen']['trial_id']}"),
                   mechanism_stated=True, route="sweep",   # F05 (creation_route)

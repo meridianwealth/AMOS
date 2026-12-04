@@ -53,7 +53,7 @@ import scripts.loop_kk_queue as kq                           # noqa: E402
 from adaptive_apex.research.edge_screen import (             # noqa: E402
     ScreenRecord, open_screen)
 from adaptive_apex.research.pilot_test import run_pilot      # noqa: E402
-from adaptive_apex.research.spawn import spawn, respawn      # noqa: E402
+from adaptive_apex.research.spawn import origin_for, spawn, respawn  # noqa: E402
 from adaptive_apex.research.trial_registry import read, resolve  # noqa: E402
 from adaptive_apex.runtime.regime_estimator import filtered_labels  # noqa: E402
 from adaptive_apex.research.holdout import boundary_for_dated   # noqa: E402
@@ -155,7 +155,7 @@ def main() -> None:
         strategy = spawn(
             POOL, strategy_id=sid, spawned_on=run_on, shape="ma_cross",
             convention_cutoff=fp.CONVENTION_CUTOFF, instrument=inst,
-            bar_size="1d", origin="mechanism-cited",
+            bar_size="1d", origin=origin_for("ma_cross"),     # F05 / CL-80
             origin_reference=("Faber (2007), 'A Quantitative Approach to "
                               "Tactical Asset Allocation', Journal of "
                               "Wealth Management (grade B, practitioner-"

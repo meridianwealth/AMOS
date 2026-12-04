@@ -253,7 +253,9 @@ def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
         strategy = lb.spawn(
             live_pool, strategy_id=sid, spawned_on=as_of, shape=ident[0],
             convention_cutoff="2026-08-25", instrument=sym, bar_size=iv,
-            origin=ident[1],
+            # F05 / CL-80: derived, never lifted from the original's pre-L07 record
+            origin=__import__("adaptive_apex.research.spawn", fromlist=["origin_for"]
+                              ).origin_for(ident[0], family),
             origin_reference=(f"CL-520 {t['kind']} re-run of {t['strategy_id']} on "
                               "its consumed window, only the delay changed ("
                               + str(t["figure"].get("basis"))[:120] + ")"),

@@ -317,7 +317,8 @@ def _one_cell_judged(cell):
         strategy = lb.spawn(
             lb.POOL, strategy_id=sid, spawned_on=run_on, shape=shape,
             convention_cutoff="2026-08-25", instrument=sym, bar_size=iv,
-            origin="mechanism-cited",
+            origin=__import__("adaptive_apex.research.spawn", fromlist=["origin_for"]
+                              ).origin_for(shape, family),     # F05 / CL-80
             origin_reference=(f"COUNTERFACTUAL re-judge at {_W['cost_bps']} bps rt "
                               f"(scratch pool, never counted); {cite}"),
             mechanism_stated=True, route="harness",   # F05: a scratch re-judge

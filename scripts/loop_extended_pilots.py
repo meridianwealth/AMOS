@@ -39,7 +39,7 @@ from adaptive_apex.research.pilot_test import (              # noqa: E402
     PilotRefused, run_pilot)
 from adaptive_apex.research.shape_family_map import bind     # noqa: E402
 from adaptive_apex.research.spawn import (                   # noqa: E402
-    SpawnedStrategy, respawn)
+    SpawnedStrategy, origin_for, respawn)
 from adaptive_apex.research.trial_registry import read, resolve  # noqa: E402
 from adaptive_apex.runtime.regime_estimator import filtered_labels  # noqa: E402
 from adaptive_apex.research.holdout import boundary_for_dated   # noqa: E402
@@ -124,11 +124,13 @@ def main() -> None:
         dev_n = boundary_for_dated(dated).index
         in_sample = dated[:dev_n]
         plabels = {d: labels[d] for d, _ in in_sample}
-        tier = ("known_unknown" if family == "ma_cross" else "known_known")
+        # F05 / CL-80: the origin is derived from the inventory, the tier from it.
+        _origin = origin_for(shape)
+        tier = ("known_known" if _origin == "mechanism-cited" else "known_unknown")
         pred = SpawnedStrategy(
             strategy_id=pred_id, spawned_on=run_on,
             binding=bind(shape, convention_cutoff=fp.CONVENTION_CUTOFF),
-            instrument=inst, bar_size="1d", origin="mechanism-cited",
+            instrument=inst, bar_size="1d", origin=_origin,
             origin_reference=f"see the {pred_id} row in the pool",
             tier=tier, w_form="flat",
             e_fields={**kq.E_COMMON, **kq.E_FIELDS[family]},

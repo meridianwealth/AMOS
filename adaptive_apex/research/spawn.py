@@ -179,6 +179,16 @@ class SpawnedStrategy:
     #: (`research/creation_form.digest`); None = no form was supplied.
     form_digest: Optional[str] = None
 
+    def __post_init__(self):
+        # F05 / CL-80: one record, one answer. `mechanism-cited` derives
+        # known_known and nothing else does; a record built directly with the
+        # two disagreeing (the side loops' pilot predecessors) is refused.
+        if (self.origin == "mechanism-cited") != (self.tier == "known_known"):
+            raise SpawnRefused(
+                f"origin {self.origin!r} contradicts tier {self.tier!r}: the "
+                "tier is derived from the origin (R-CL-05), so a record "
+                "carrying both cannot say two things (CL-80)")
+
 
 def _form_note(form: Mapping) -> str:
     """F88 (CL-298): the basis suffix naming the §E form, its digest and
@@ -191,6 +201,33 @@ def _derive_tier(origin: str, mechanism_stated: bool) -> str:
     if origin == "mechanism-cited":
         return "known_known"
     return "known_unknown" if mechanism_stated else "unknown_unknown"
+
+
+def cites_inventory(shape: str, family: Optional[str] = None) -> bool:
+    """F05 / CL-80: can a strategy of this SHAPE, filed under this FAMILY, cite
+    a published effect from the known-knowns inventory?
+
+    `ORIGINS` defines `mechanism-cited` as exactly that citation, so this is the
+    claim's own test: an inventory entry of the same shape whose family is this
+    family (an entry that names no family, `carry`, binds by shape alone).
+    `family=None` reads the shape's canonical family, as `bind()` files it.
+    The edge screen's known_known contract (`edge_screen.ScreenRecord`) checks
+    the same pair; this is that check at the spawn, where the origin is frozen.
+    """
+    from adaptive_apex.research import known_knowns
+    from adaptive_apex.research.shape_family_map import SHAPE_TO_FAMILY
+    fam = family if family is not None else SHAPE_TO_FAMILY.get(shape)
+    return any(e.shape == shape and (e.family is None or e.family == fam)
+               for e in known_knowns.INVENTORY)
+
+
+def origin_for(shape: str, family: Optional[str] = None) -> str:
+    """F05 / CL-80: the TRUTHFUL origin for a strategy of this shape and
+    family — `mechanism-cited` only where it can cite an inventory effect,
+    else `lab-found`. The one derivation callers use instead of a literal or
+    an origin lifted from an older record (which, before L07, carried the
+    `mechanism-cited` literal on every spawn)."""
+    return "mechanism-cited" if cites_inventory(shape, family) else "lab-found"
 
 
 def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
@@ -262,6 +299,16 @@ def spawn(pool_path, *, strategy_id: str, spawned_on: str, shape: str,
                if family is None else
                bind_rule(shape, family=family,
                          convention_cutoff=convention_cutoff))
+    # F05 / CL-80: the origin is CHECKED here, at its one owner, not trusted
+    # from each caller. Refusing (rather than correcting) is deliberate: a
+    # silent correction would hide which caller claimed what it cannot cite.
+    if origin == "mechanism-cited" and not cites_inventory(binding.shape,
+                                                           binding.family):
+        raise SpawnRefused(
+            f"origin 'mechanism-cited' on shape {binding.shape!r} filed as "
+            f"{binding.family!r}: no known-knowns inventory effect has that "
+            "shape and family, so there is no published effect to cite "
+            "(CL-80). Derive the origin with spawn.origin_for(shape, family).")
     tier = _derive_tier(origin, mechanism_stated)
     silent = any(str(e_fields[f]).strip() == SPEC_SILENT
                  for f in REQUIRED_E_FIELDS)

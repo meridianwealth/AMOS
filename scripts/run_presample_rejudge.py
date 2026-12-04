@@ -213,7 +213,8 @@ def _run(as_of, lb, *, limit, targets, pool, passes, failures, state_dir,
         strategy = lb.spawn(
             live_pool, strategy_id=sid, spawned_on=as_of, shape=shape,
             convention_cutoff="2026-08-25", instrument=sym, bar_size="1d",
-            origin="mechanism-cited",
+            origin=__import__("adaptive_apex.research.spawn", fromlist=["origin_for"]
+                              ).origin_for(shape, family),     # F05 / CL-80
             origin_reference=(f"CL-41 (i) frozen pre-sample re-judgement of "
                               f"{t['strategy_id']} on {blk.first}..{blk.last} "
                               f"(boundary {blk.boundary}); {cite}"),

@@ -233,7 +233,9 @@ def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
             strategy = lb.spawn(
                 live_pool, strategy_id=rid, spawned_on=as_of, shape=ident[0],
                 convention_cutoff="2026-08-25", instrument=sym, bar_size=iv,
-                origin=ident[1],
+                # F05 / CL-80: derived, never lifted from the original's pre-L07 record
+                origin=__import__("adaptive_apex.research.spawn", fromlist=["origin_for"]
+                                  ).origin_for(ident[0], fam),
                 origin_reference=(f"CL-814 re-check of {sid} at {at}, "
                                   f"R-CL814-1 and R-CL814-2 (A)"),
                 mechanism_stated=True, e_fields={**lb.E_COMMON, **lb.E_FIELDS.get(fam, {})},
