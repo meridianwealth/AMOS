@@ -2867,6 +2867,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1065": "K00:design",
     # a recording tool pairs a ruling's words with the wrong row
     "CL-1066": "K05",
+    # a TURNOVER figure and its own stated basis disagree (dead_cat 0.0084 vs
+    # 0.0073, martingale_dca 0.6464 vs 0.6272)
+    "CL-1067": "K05",
     # a precision reading whose noise floor swamps its signal
     "CL-1068": "K05",
 }
