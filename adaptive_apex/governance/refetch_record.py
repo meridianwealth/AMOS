@@ -1,6 +1,8 @@
 r"""THE RE-FETCH RECORD: was every external source an ask rests on re-read by a checker's own run?
-F149 / CL-616 role 4 decision 2, option D2-g (session A10, 2026-11-29). PROVISIONAL under Hussain's
-direction 0766b79b: R-CL616-4 is asked, not ruled. Research note
+F149 / CL-616 role 4 decision 2, option D2-g (session A10, 2026-11-29). RULED: R-CL616-4 D2, Hussain
+*"yes"*, ledger addendum 1630 item 1 (2026-12-04). It was built PROVISIONAL under his direction 0766b79b
+while R-CL616-4 was asked and not yet ruled; that mark is lifted by the ruling (dated 2026-12-04, session A3,
+F149 / CL-1077). WIDEN_FROM below is a separate, PROVISIONAL default (addendum 1633). Research note
 `research/R-CL616-4-research-leg-four-steps.md` (sections 1 to 5; pilot STANDS, c52f8295).
 
 THE GAP, NAMED (R3). Before an ask reaches Hussain, nothing re-reads the external sources its step 2 cites.
