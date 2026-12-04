@@ -392,3 +392,37 @@ its tests carrying the plants on the shipped code. Clean GREEN with a plant GREE
 proceeds on the criteria that discriminate, and the blind criterion is stated as untested, its plant carried as a
 unit test on synthetic turns instead. **Clean RED: recorded as the finding; no fourth trial on this reading (R3);
 the tracker goes back to amos-assistant as not buildable.**
+
+## 12. Step 4, third pass: results (registered at 4895e761; gate 91fdac67)
+
+Run 2026-12-04 at 91fdac67, each run's JSON in `research/rcl616_7_tracker/gate_v3/`.
+
+| Run | Criteria failed | Verdict | Predicted |
+|---|---|---|---|
+| clean | none | **GREEN, exit 0** | GREEN |
+| `--plant-session-state` | K1, K2 | RED | RED on K1 |
+| `--plant-lifo` | K2 | RED | RED on K2 |
+| `--plant-loose-match` | none | **GREEN on its named K3** | RED on K3 (not predicted with confidence) |
+| `--plant-no-pass` | K4 | RED | RED on K4 |
+| `--plant-head-only` | none | **GREEN on its named K5** | RED on K5 (not predicted with confidence) |
+| `--plant-dup` | K7 | RED | RED on K7 |
+
+Clean totals: 46 items deferred (125 asks already waiting, not deferred again), 87 reminders over 694 messages from
+him, 12 clears (10 `match`, 2 `state_id`), 32 passes, 2 waiting at the end. K1 held on all 32 cross-clear rows; K3
+no false clear at Q091, Q100 or Q141; K4 all three read-JUMPED items passed and none reminded after; K5 Q030 and
+Q088 cleared by `match`, Q173 by `state_id`; K6 and K7 zero.
+
+**Against the registered reading: clean GREEN with two plants GREEN on their named criteria.** So the provisional
+build proceeds on the criteria that discriminate (K1, K2, K4, K7). **K3 and K5 are stated UNTESTED on these
+episodes:** on the blocked replay the jumped items were never matched loosely enough to clear, and the asked items
+were at the head when asked, so neither plant could move them. Both plants are carried as unit tests on synthetic
+turns in the build (a loose matcher clearing a jumped item; an asked item behind an older head).
+
+**Simulation leg:** three pre-registered gates on our stores (4af9dde8 RED, 5bfffd59 RED, 91fdac67 GREEN), three
+design trials counted; plants RED where stated; the healthy run GREEN on the blocked replay only.
+
+**Agreement:** the store (step 1: jumps 3 of 8 where the coordinator chose; 2 of 30 episodes across a clear) and the
+one full-text source (Ancker: a reminder passed over once is passed over again) agree on the shape: a queue that
+survives a clear, one reminder, no repeat after a pass. They DISAGREE with a hard block: the source's hard-stop
+literature was abstract-only and NOT USED, and our matcher could not support one (3 of 12). The gates agree only
+on the blocked replay; on unblocked history they cannot speak (section 10).
