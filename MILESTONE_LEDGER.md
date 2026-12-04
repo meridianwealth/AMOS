@@ -120640,3 +120640,50 @@ LEFTOVERS:
 FILES. `adaptive_apex/governance/batch_close.py` (new), `tools/batch_close.py` (new), `tests/test_cl946_batched_close.py` (new), in 28dcb78f; `scripts/mc_cl946_batched_close.py` (new), in df520e27; `research/R-CL946-close-queue-backlog.md` (section 36 in 480226b6, section 37 in b705a4d4); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1081 door lines), in b2c8a5ba; vault `05-build/open-items.md` (CL-1081 row c9108e04; CL-1081 and CL-946 Status cells, with this addendum); `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-12-04 (F257 / CL-946, session A9), under addendum 1637: the shadow is WIRED, not yet live.* At 867cf91e (agreed with amos-assistant), `scripts/run_health_checker.py` step 6zi launches `tools/batch_close.py --nightly` DETACHED before tonight's promotion attempt, on the live tree only, and never takes the nightly down. `batch_close.nightly_owed` DEFERS the batch while any promotion attempt runs, because the batch's probes take the same 4 shared gate slots. Measured 2026-12-04 about 21:00Z: the 12-04 attempt (pid 54228, commit 1eb1feb7) was still waiting on those slots about 17 h after its 03:50Z start. A deferral is recorded, and a night is batched at most once. **Reach, stated:** the nightly runs from the current release (9af1181e). The hook acts only after a release built from a commit at or after 867cf91e is adopted, which is Hussain's act, carried by amos-assistant. Until then A9 runs the shadow by hand. Night 1 is the first promotion night recorded after 52ccee96, and the gate's fresh-seed leg runs that night. Proof: `tests/test_cl946_batched_close.py` 12 collected, 12 passed (`test_nightly_defers_while_a_promotion_runs_and_never_batches_a_night_twice` added). Focused (4 paths, 40 files): 444 passed, 0 failed, re-run after a missing-`Path` fix in the hook. Live lane: 4 collected, 4 passed. `--nightly --dry-run` read now: deferred, the 12-04 attempt running. Nothing else above changes.
+
+## Addendum 1638 — F192 / CL-1069 BUILT: a ledger addendum's number is now ISSUED (`tools/addendum_number.py take`), a landing whose new addendum carries another session's number is refused, and a ledger built on an older line is REBASED inside the landing turn instead of refused (session A5, worktree wt-A5, 2026-12-04)
+
+**Handed:** CL-1069 moved from F21-GOVERNANCE-TOOLING to F192-LEDGER-NUL-BYTE on Hussain's "yes" (board commit 21a7feae, batch B-2026-12-04f). The row reads `eng | no`. This addendum's own number, 1638, was issued by the new door at 2026-12-04T22:00:59Z, before it was written or cited.
+
+**Gap (R3), named before the build (`research/R-CL1069-addendum-number-race.md`):** nothing reserved an addendum number, and a ledger built on line L0 was refused once the line moved to L1. The builder then synced, renumbered by hand and landed again, while the number already cited in commit messages and vault cells stayed wrong. A13 measured 5 landings lost in one day (CL-1061). The Differential separates two gaps: the number collisions (G1) and the stale bytes of dated notes, which carry no number (G2). Both are real.
+
+**Built** (commit dd8145ab; the module and the gate came first, in 2f50427f with the pre-registration):
+* `adaptive_apex/governance/addendum_number.py` (2f50427f) does three things.
+  * It issues one more than the highest number the working line carries or the store ever issued, under one lock. A number is never reissued: it may already be cited.
+  * Its landing check refuses a NEW addendum whose number another session holds.
+  * Its `rebase` re-applies the caller's own ledger change onto the line on BYTES: a pure append, a clean `git merge-file`, or two pure insertions at one point, ordered the line's lines first. It never uses `--union`. The result must equal, as a multiset of byte lines, HEAD's lines plus exactly the caller's delta.
+* `tools/safe_commit.py`:
+  * `ledger_rebase` runs that rebase inside the landing turn, before the plan. The caller's change starts from `--base` or the claim's head for a `--blob`, and from the tree's HEAD for a linked worktree's own file.
+  * The dry-run pin binds the caller's OWN bytes, so a peer landing in between neither refuses the landing nor re-asks the review.
+  * `ledger_reasons` adds the issuer's refusal and prints a hint for a number nobody was issued, so addenda already in flight are not broken.
+  * `_ledger_forward` brings a linked tree's ledger to the landed bytes only when it held exactly the caller's change.
+* `adaptive_apex/governance/safe_commit.py` `plan(bases=)`: a per-path base. `worktree_landing_reasons` skips a path rebuilt on the line's own head.
+* `tools/addendum_number.py`: the door for `take`, `release` and `status`. The clock is read at the door (S8).
+* `gate_report.NON_RECORD_SITES` declares the route's two write sites: a temp file, and the tree's own ledger.
+* **What it does that the check does not require:** the number is fixed BEFORE it is first cited, and a dated note survives a moving line as well. `status` explains every gap.
+* **What it does not do:** it never renumbers, sets no expiry on a reservation, and does not stop a commit made outside the route.
+
+**Proof.**
+* **Simulation**, `scripts/mc_cl1069_addendum_race.py`, scored run on the pre-registration 2f50427f, 300 worlds per seed: **GREEN** on seeds 1069 and 20261204 and on fresh seed 1147018773.
+  * Every RED criterion fired. S (today) lost 42,385-50,327 attempts and left 3,999-4,192 stale citations per seed.
+  * The build (RB) had 0 lost, 0 stale, 0 duplicates and 0 byte failures.
+  * Reserve alone saves no landing: its landed and lost counts equal S's. Rebase alone leaves 3,913-4,105 stale citations. Only the two together reach zero.
+  * Stated limit: 183-212 gaps from drawn abandonments, listed by `status` and never reissued.
+  * Outputs are kept whole in `research/cl1069/`; Results are in the note.
+  * **Declared:** a duplicate run that I started at 18:25Z, misreading the scored run's empty output, was stopped unread and wrote nothing.
+* **Tests**, `tests/test_cl1069_addendum_number.py`: 33 collected, 33 passed (22 before). 11 new route tests drive `tools/safe_commit.py`'s own `main` in throwaway repositories. Against HEAD 73484955's `tools/safe_commit.py` (a scratch overlay), 7 of them are RED: the peer landing after the build, the peer landing between the dry run and the commit, the overlap reason, the held number, the unissued-number hint, the worktree plan and the tree copy. Their twins are green there.
+* **Focused** (the route's neighbours, 15 files): 183 collected, 182 passed.
+  * The one failure, `tests/test_cl1009_register_schema_route.py::test_a_named_row_is_allowed_and_only_that_row`, is an ENVIRONMENT flake. Windows refused git's write of a temp object in a throwaway repository: *"unable to unlink '.git/objects/1d/tmp_obj_…': Invalid argument"*, then *"Permission denied"*.
+  * Its file passes 15 of 15 alone.
+  * The same flake hit this file once, and it then passed 33 of 33.
+* **Census files** (cl255, cl303, cl390, f66b, commit_guard): 113 collected, 113 passed.
+* **This addendum itself lands through the rebuilt route**, under its issued number.
+
+RULINGS: none yet. None is asked: the row is `needs_ruling: no`, and the build sets no number in a decision path (the reservation has no expiry, deliberately).
+
+LEFTOVERS:
+* `LIMIT` — an abandoned reservation is a gap, never reissued; `tools/addendum_number.py status` lists it
+* `LIMIT` — a hand-picked number nobody was issued still lands, with a hint; only another session's held number is refused
+* `ENV` — Windows refuses git's temp-object write in throwaway test repositories now and then; a rerun passes
+
+FILES. `adaptive_apex/governance/addendum_number.py`, `scripts/mc_cl1069_addendum_race.py` (2f50427f); `tools/safe_commit.py`, `adaptive_apex/governance/safe_commit.py`, `adaptive_apex/governance/gate_report.py`, `tools/addendum_number.py` (new), `tests/test_cl1069_addendum_number.py`, `research/R-CL1069-addendum-number-race.md`, `research/cl1069/mc_fixed.out`, `research/cl1069/mc_fixed.json`, `research/cl1069/mc_fresh.out`, `research/cl1069/mc_fresh.json` (dd8145ab); `MILESTONE_LEDGER.md` (this addendum).
