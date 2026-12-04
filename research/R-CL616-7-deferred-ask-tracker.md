@@ -261,3 +261,21 @@ blind for the same reason K5 failed.
 so it re-sent the same pair (the 101 pairs were 30 episodes, step 1): each re-send deferred the same ask again.
 Under the real switch the record starts empty and a block stops a re-send, so the backlog is smaller; it is not
 zero (any ask never returned to stays), and a rule that only clears the head fails wherever one does.
+
+## 7. Step 1 again: the backlog, measured, and O2 broken on it
+
+**Measured** (`research/rcl616_7_tracker/measure_step1b.py`, output `measure_step1b.out.json`, the gate's own
+loader and matcher at 4af9dde8): of the 171 deferred asks, **135 repeat an ask already deferred** (Jaccard at
+least 0.5 or a shared record id; the shared-id test is loose, so this is an upper bound) and **36 are distinct**.
+The history's re-sends are the source; step 1 already counted 101 pairs as 30 episodes.
+
+**O2 as registered breaks twice on it,** both read from the gate's rows (section 6):
+* **Head-only clearing.** An asked item that is not first never clears (Q088, Q173), so the reminder keeps naming
+  an older item while the asked one waits. The queue holds asks Hussain has already answered.
+* **Deferring the same ask again.** Each re-send adds a second item for one ask; the queue grows with copies, and
+  each copy must be cleared or passed on its own.
+
+**What is NOT broken by the re-run:** K1 (a clear loses nothing), K2 (oldest first), K4 (passed once, not reminded
+again; Q091 and Q100 passed) and K6 (his question is no pass-over) held on the clean run.
+
+**Four-step: step 1 again**
