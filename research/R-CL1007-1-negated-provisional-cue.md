@@ -80,7 +80,7 @@ reader.
 ## 4. Step 3 — refine, and the recommendation
 
 **D' (refined D), recommended.** Two acts, neither of them a reader inference:
-1. **The cue.** `rulings._LEDGER_PROVISIONAL_CUE` is matched on the sentence with `(not|never|nor)
+1. **The cue.** ~~`rulings._LEDGER_PROVISIONAL_CUE` is matched~~ *(struck 2026-12-04, A2: a proposal, not built, section 6)* The proposal: `rulings._LEDGER_PROVISIONAL_CUE` would be matched on the sentence with `(not|never|nor)
    [been|was|were] self-resolved|self-ruled` set aside first. A sentence whose only provisional cue is negated is
    OWED, as its words say. Nothing else in `ruling_sentence` moves.
 2. **The record.** ~~A dated note under 1636 per restored raise the record shows answered~~ *(struck 2026-12-04, A2: proposed, never written; D' was not built, section 6)* A dated note, to be written per restored raise the record shows answered, in the one form
@@ -108,7 +108,7 @@ hidden.
   CL-313 rules.
 
 **Recommendation: D'.** A is not taken (step 1: 89 of 183 retired by co-occurrence). B breaks R2. C hides 664.
-The cue half is a reader change on his sitting, so it is built PROVISIONAL under the standing rule, with
+The cue half is a reader change on his sitting, so it ~~is built~~ *(struck 2026-12-04, A2: not built, section 6)* would be built PROVISIONAL under the standing rule, with
 overturn = revert. The dispositions are records of rulings he already gave; none is a new ruling.
 
 ## 5. Step 4 — pre-registration
