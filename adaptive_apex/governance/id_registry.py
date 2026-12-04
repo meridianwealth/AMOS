@@ -3448,6 +3448,9 @@ CL_DISPOSITION: dict = {
     # F249 (session A6, 2026-12-04, ledger addendum 1607; vault c60e7995): CL-1060 ask_readiness G1 reads an existing
     # gate the pre-registration pins by blob (as committed) as the gate UNDER TEST; the wrapper stays held. Build f015dc98
     "1060": FOLDED_DONE,
+    # F120 (session A6, 2026-12-04, ledger addendum 1608; vault a49b95c5): CL-1056 tools/nightly_phases.py sets the
+    # UTF-8 console first in main, the CL-853 form. Fix dd3b2724
+    "1056": FOLDED_DONE,
 }
 
 

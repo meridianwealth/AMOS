@@ -119340,6 +119340,8 @@ LEFTOVERS:
 FILES:
 - `MILESTONE_LEDGER.md` (this addendum; the fix itself is dd3b2724, `tools/nightly_phases.py`).
 
+*Dated note, 2026-12-04 (session A6, F120 / CL-1056 fold):* `adaptive_apex/governance/id_registry.py` CL_DISPOSITION "1056": FOLDED_DONE; `tests/test_one_register.py` FOLDED_CL_IDS += "1056"; UNFOLDED_CL_BASELINE 129 -> 128 MEASURED with `tools/ratchet_pin.py` at vault a49b95c5 (left CL-1056; arrived none), old literal and pin struck. Vault cell a49b95c5. Tests: `tests/test_one_register.py` + `tests/test_id_registry.py`, recorded in the commit.
+
 ## Addendum 1609 — A ruling run in amos-assistant's session, 2026-12-03 to 2026-12-04, recorded together at Hussain's instruction: eleven rulings, one hold, two pool words, a batch addition, a spend and a checking instruction (session amos-assistant; 2026-12-04)
 
 **How this was taken.** Hussain, verbatim: *"ok now present one by one. store my answers quickly and then go to write them altogether so i dont have to wait while you write"*, repeated 2026-12-04 *"present one by one. store my answers first then write them down altogether"*. Each item was presented on its own, his words were stored verbatim as given, and they are written here together. Every research note named below read READY on `tools/ask_readiness.py` when presented, unless stated otherwise.
