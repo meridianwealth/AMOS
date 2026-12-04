@@ -107920,6 +107920,14 @@ Tests: `tests/test_rf193_readings.py` 7 collected, 7 passed. Focused: 276 collec
 
 RULINGS: R-F193-1 (C') and R-F193-2 (A') stay PROVISIONAL, now with their four steps shown, and go to amos-assistant. Nothing is ruled by this note. FILES. MILESTONE_LEDGER.md (this note only).
 
+*Dated note, 2026-12-04 (F193 / CL-748, CL-781, session A11, worktree wt-A11), under addendum 1342: PROVISIONALS lifted.* Addendum 1609 (amos-assistant, b08508b1) records Hussain's rulings on both readings this addendum self-resolved:
+- **R-F193-1:** *"yes"*. That is C': H45's TREND truth is read from the ratified shape map through `plant_weekly.owed_to`, a reversion family's TREND cell carries no truth, and a family the map does not know is left out and named.
+- **R-F193-2:** *"recommendation taken"*. That is A': the fewest-newest-seeds window is unchanged, and each receipt states its age.
+
+Both are as built at fc320f9d, from the four steps in `research/R-F193-readings-four-steps.md` (the dated note above, 0802b2c9). The code is unchanged by this note. CL-748 and CL-781 carry needs_ruling "no", so no register cell is written. The close F193-20261119T145927Z-283 stays queued and repins to the tip (amos-assistant).
+
+RULINGS: R-F193-1 RULED (*"yes"*) and R-F193-2 RULED (*"recommendation taken"*), both in addendum 1609. Nothing else is open on F193. FILES. MILESTONE_LEDGER.md (this note only).
+
 ## Addendum 1343 — F20 / CL-824 BUILT: the interval receipt (I52 HC-GOV-INTERVAL) reads X24's RATIFIED file instead of printing it "unratified", and its HALT-class leg names the waiting provisionals that hit a never-graduate class, REPORTED NOT GRADED (session A8, worktree wt-A8, 2026-11-19)
 
 **Asked for.** F20-HEALTH-ESTATE (dispatched from batch B-7, Hussain 2026-11-19 "yes"), row CL-824: `HC.governance.interval` printed every night *"HALT-class acts without a ruling: SKIPPED — the HALT list is X24's, unratified || sitting cap K: unruled (X24)"*, six weeks after X24 was ratified (addendum 602, `config/delegation_interval.yaml` header "RATIFIED BY: Hussain Chinikamwala ON: 2026-10-06").
