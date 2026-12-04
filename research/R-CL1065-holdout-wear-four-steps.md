@@ -75,3 +75,44 @@ Hussain, never built.
 2. What does it say about the fraction and about a single cut?
 3. At least one source arguing that reuse is harmless when every use is counted (e.g. a multiple-testing
    view in which the per-test correction suffices).
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+A research leg ran on 2026-12-04. Its fetch tool truncates quotes to about 125 characters, and every PDF
+failed, so the depth is marked per row.
+
+| Grade | Source | Depth | Quoted (verbatim) | Bears on |
+|---|---|---|---|---|
+| A | Dwork, Feldman, Hardt, Pitassi, Reingold, Roth, "Generalization in adaptive data analysis and holdout reuse", NeurIPS 2015; https://arxiv.org/html/1506.02629 | PRIMARY, partial (100k of 159k characters) | "Reusing a holdout set adaptively multiple times can easily lead to overfitting to the holdout set itself"; §1: for a set fixed in advance "it is easy to account for such multiple testing" ... "However such static approaches do not apply if the estimates or hypotheses tested on the holdout are chosen adaptively"; adaptive means "the choice of hypotheses depends on previous analyses performed on the dataset"; §1.1.1: "The number of queries that Thresholdout can answer is exponential in n as long as the number of times that the analyst overfits is at most quadratic in n." | THE CRUX: reuse matters only when candidates are chosen using earlier held-out answers |
+| A | Blum & Hardt, "The Ladder", arXiv 1502.04585; https://arxiv.org/html/1502.04585 | PRIMARY for Thm 3.1 | participants "may begin to overfit to the holdout data that supports the leaderboard"; the difficulty is "its sequential and adaptive nature"; Thm 3.1 error O(log^(1/3)(kn)/n^(1/3)) | adaptive reuse again; a ranking, not a pass/fail gate |
+| B | Harvey, "Backtesting", Man Institute (Man Group, an investment manager, sells funds); https://www.man.com/maninstitute/backtesting | SECONDARY (the author's summary of Harvey & Liu 2015) | "Our results show that the multiple testing haircut is nonlinear." "Finally, some judgment is needed specifying the number of tests." | counting every test is the correction; in-sample only |
+| C | Hyndman & Athanasopoulos, FPP 3e §5.8; https://otexts.com/fpp3/accuracy.html | PRIMARY (a convention, unmeasured) | "The size of the test set is typically about 20% of the total sample, although this value depends on how long the sample is and how far ahead you want to forecast." | the fraction is a convention everywhere read; nothing measured grounds 20-30% |
+
+**NOT USED, abstract only:** Dwork et al. arXiv 1411.2664 ("assumes a fixed collection of hypotheses to be
+tested"); Bailey, Borwein, López de Prado & Zhu 2017, PBO (hold-out techniques "tend to be unreliable"; the
+reason was not read); Bergmeir, Hyndman & Koo 2018 (K-fold valid for purely autoregressive models: **argues
+against a single last cut**, stationary case only); Cerqueira, Torgo & Mozetič 2020 ("out-of-sample methods
+that preserve the temporal order" are most accurate on non-stationary data: **argues for a single
+most-recent cut**). **NOT REACHED:** the False Strategy Theorem. **No source was found arguing outright that
+reuse is harmless.** The nearest is Dwork et al.'s own concession above (static testing is "easy to account
+for"). That stands in as the other-way reading.
+
+### 2.1 What the sources change against step 1
+
+- **The crux moves from the literature to our code.** By Dwork et al.'s own definition, reusing one held-out
+  period is harmless if no candidate is chosen using an earlier held-out answer. It is then static multiple
+  testing, and counting every test against the noise rate, as step 1's reading (c) does, is the adequate
+  accounting. Wear in the dangerous sense needs a READ-BACK: a held-out outcome that steers what is tried
+  next on the same period.
+- **A first read of the code (2026-12-04, at 4cde567a), recorded and not yet complete:**
+  - The spawner's try order, `research/creation_feedback.prior_order`, reads instrument targeting stamps
+    (P-R38), not held-out outcomes, and says of itself *"never visible to the judge"*.
+  - `min_trades_for` refuses to move a threshold on the sweep's own results: *"a threshold that moved on the
+    sweep's own results would be an adaptive trial"*.
+  - Outcome readers DO exist: CL-774's retry after a failed held-out read, `family_fade_report` (forward
+    telemetry, not held-out), `testing/reentry.py` (reads `bg_failures`).
+  - Whether any of them steers a NEW candidate onto the SAME period is step 3's first check.
+- Step 1's (b) rise (2.28% to 7.7%) is therefore read in two ways that step 3 must separate. Under adaptive
+  read-back it would be wear; with no read-back it is code age or family mix.
+- The fraction: no source measures one. Two abstract-only sources disagree on a single most-recent cut, each
+  in its own setting. §46.9's 0.25 stands, and any change remains §51's.
