@@ -120230,3 +120230,39 @@ LEFTOVERS:
 * ~~`LIMIT` — R-F23-1 calibration send-back owed (Singham & Schruben full text; skewed shortfalls at realistic looks)~~ *(struck 2026-12-04: the tag form)* R-F23-1's calibration send-back — `LIMIT — Singham and Schruben in full and a calibration of (d) on our skewed shortfalls at realistic look counts, owed by four steps; the Z3 switch stands meanwhile`
 
 FILES. `adaptive_apex/testing/promotion_judge.py`, `tests/test_r_f23_1_switch.py` (new), `tests/test_f268_live_order_path.py` (docstring note only); this addendum.
+
+## Addendum 1630 — Hussain's third ruling run of 2026-12-04 in amos-assistant's session: R-CL616-4 and R-CL616-6 RULED (all six decisions), the deferred-ask tracker kept and the coordinator Stop hook switched to block, R-CL695-3 RULED (A), CL-1069 moved out of ALONE F21, two hands dispatched, a research cluster opened, the GitLab trunk and master pushed after a two-week backup stall, the evidence branch archived and kept unpushed, and the audit pack built (session amos-assistant; 2026-12-04)
+
+Presented one by one in amos-assistant's session; his answers are quoted verbatim. Where a ruling's text is long, the research note named carries it whole.
+
+**1. R-CL616-4 (F149 / CL-616, role 4, the research leg; `research/R-CL616-4-research-leg-four-steps.md`, READY, prereg 8b0a14fc, results c52f8295).** D2, the re-fetch obligation in `ask_readiness`, written by the checker's own run (D2-g, built PROVISIONAL under addendum 1442): Hussain, *"yes"*. D3, the leg runs `in_session` only through the placed `research-leg.md`, tier `review`, each note naming its fetching agent: Hussain, *"yes"* (the presentation said "web reading only"; corrected before his next answer: the file also allows repository read, search and list, and no write, edit or shell). D4, RP-RFC-1 qualifies the re-fetch checker on a planted key before RP-RES-1 grades the leg, the bars his: Hussain, *"yes"*.
+
+**2. R-CL616-6 (F149 / CL-616, role 6, the verifier; `research/R-CL616-6-verifier-four-steps.md`, READY, prereg 22b7c905, results 11e1b99f).** D1, V3'' with (a) the LEAD rule enforced by code on the verifier's cited file and (b) each claim carrying its referent: Hussain, *"yes"*. D3, tier `review`, a separate read-only session; corrected after his answer: the run is made by `tools/verify_claims.py`, and `ask_readiness` holds the ask until a run is on record (it does not start the run): Hussain, *"yes"*. D4, RP-VER-1 with typed plants, a seeded draw, an outside key, two runs, a LEAD plant with no primary source, grammatical plants, a 5-case pilot, the bar his: Hussain, *"yes"*. Note: V1 is already live for notes first committed from 2026-12-03 (`OBLIGATION_FROM`); the presentation's "the only check today is the figure check" was wrong on that and was corrected to him.
+
+**3. R-CL616-7's fix (F149 / CL-616; A3, build 9cfb1f04, addendum 1620).** The deferred-ask tracker kept as built, then the switch: Hussain, *"yes"*, and then *"mode changed to block"*. Read back at 2026-12-04T16:20Z: both `coordinator_stop.py` entries in `.claude/settings.json` (lines 92 and 128) carry `--mode block`. The one-week review runs from that time to 2026-12-11.
+
+**4. R-CL695-3 (F174 / CL-695; A15, `research/R-CL695-3-pit-capture.md`, READY at 61641c31).** Option (A): close CL-695 as studied, re-opening when CL-1070 is fixed AND a repaired pooled test is pre-registered. Before answering he asked about overfitting, what CL-695 is, the Sharpe and drawdown, and the history behind it; answered from `data/trials/pit_replays.jsonl` (130 ADMISSIBLE windows on 94 instruments, median 1,127 bars, annualised Sharpe median 0.07, net return median -2.5%; drawdown is not recorded). Hussain, *"yes"*.
+
+**5. CL-809 (F268; A11, addendum 1629).** For the register: R-CL809-3, H3 the operator door, Hussain *"yes"*; R-CL809-1 sent back for an A-grade research leg, *"yes"*, then, after the leg (READY, verify 21/21), E3 sequenced, *"yes for e3"*; R-F23-1, condition (d) switched to the uniform half-width, *"switch condition accepted (d)"*, and its coefficient sent back for research, *"yes"*. Asked first whether R-CL809-1 had been through extensive graded research and the four steps, he was told the steps were READY but the research held no grade-A source; that is why it went back. His own claim commands admitted the F268 builds (`--no-ruling-check`, run by him in wt-A11 four times: decline_staleness, legs b/d, CL-1075, the Z3 switch; *"thats done"*, *"done now. check"*, *"yes"*, *"A11 done"*, *"ive run it"*).
+
+**6. CL-1069 moved out of ALONE F21 into F192.** So its commit-route fix queues only on what it touches: Hussain, *"yes"*. Board moved at 21a7feae (A13); assignment moved; F192 handed to A5 (batch B-2026-12-04f).
+
+**7. Dispatch.** F35 to A2: Hussain, *"yes for f35 to A2"* (batch B-2026-12-04d; released from amos-assistant). F104 to a free builder: *"give it to a free builder now"* (batch B-2026-12-04e; handed to A6; CL-1073 first).
+
+**8. A research cluster.** Asked how the swing finding becomes better strategies, he said: *"log this as a research cluster and hand it to a free builder and present the next one"*. Logged CL-1076, new cluster F276-SWING-HELDOUT-LESSONS, owned by A12. Research only (S9).
+
+**9. The pushes.** The nightly backup's G4 secret check had refused the trunk push on every night from 2026-11-21 on a false positive (`ALONE_KEY = "F21-GOVERNANCE-TOOLING"`, be4a4175e9), so GitLab sat at a323b93c; logged CL-1073 (F104). Hussain, *"push it to gitlab github mirrors from that"* and *"push it to master as well"*. Pushed by the assistant, fast-forward only, each read back by `git ls-remote`: `m14/kc4-spa-and-library-backtesting` a323b93c..91e52fc3..890d20ab..63eb0bf7..afd9a63a, and `master` 275c8f4e..afd9a63a. 8e81ea73 (committed credentials) was already on the remote before.
+
+**10. The evidence branch.** It holds three stores over GitHub's 100 MB limit. Hussain: archive it, *"the whole evidence branch"*; the place `exports/`, *"yes"*; an export that keeps it current, *"okay do it"* (CL-1072, built by A4 under addendum 1628); and D2, *"d2 should stay unpushed"*. The hand archive is `C:/dev/AdaptiveApex/exports/evidence-live-stores_2026-12-04/`.
+
+**11. The audit pack (his pasted task).** `audit/2026-12` = d47addac (`audit_pack/`); vault `audit-open` = 015632d7 (04-findings and 05-build removed); vault `master` pushed 7efedde..8679ed37. `audit_pack/research_method.md` is a DRAFT awaiting his approval. A second revision (byte-for-byte store export, suite run, method decision page) follows on the same branch.
+
+**12. Visibility.** All four repositories (GitHub AMOS and AMOS-vault, GitLab amos and amos-vault) read anonymously, so all are public, and 8e81ea73's credentials are readable. Asked to rotate them and make the repositories private: Hussain, *"i'll do it myself dont worry"*. His act; the assistant ran none.
+
+RULINGS: CL-616 RULED in part by Hussain, *"yes"* (R-CL616-4 D2, D3, D4 and R-CL616-6 D1, D3, D4) and *"mode changed to block"* (R-CL616-7's switch). CL-695 RULED by Hussain, *"yes"* (R-CL695-3 option A). CL-809 RULED by Hussain, *"yes for e3"* (R-CL809-1), *"yes"* (R-CL809-3) and *"switch condition accepted (d)"* (R-F23-1). CL-1069 MOVED by Hussain, *"yes"*.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS:
+- the register cells for CL-616, CL-695 and CL-809 are written from per-row dated notes after F35's writer fixes land (A2, CL-1066 and CL-968) `LIMIT — record_ruling pairs quotes wrongly on a many-row line until F35 lands`
+- R-F23-1's coefficient research and R-CL809-1's wiring are later work in F268 or its own row `LIMIT — owed by A11`
