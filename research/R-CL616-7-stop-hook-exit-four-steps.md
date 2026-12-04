@@ -218,3 +218,33 @@ It imports the counter under test: HEAD's, or a plant's. It writes nothing; the 
 **Not tested by this gate, stated:**
 * the forward week's blocks;
 * the workaround measure. Both are the review's, after his act.
+
+## 6. Step 4: results (registered at cb779174; gate 0b228558)
+
+Run 2026-12-04 at 0b228558, each run's JSON in `research/rcl616_7/gate/` (stdout redirected; the gate writes
+nothing).
+
+| Run | Week (true of flagged, lower bound) | After the week | K2 double blocks | K3 p5 | Verdict | Predicted |
+|---|---|---|---|---|---|---|
+| clean, seed 20261204 | 83 of 101, 0.736 | 28 of 31, 0.751 | 0 | 0.752 | GREEN, exit 0 | GREEN |
+| clean, seed 20261205 (fresh) | 83 of 101, 0.736 | 28 of 31, 0.751 | 0 | 0.762 | GREEN, exit 0 | GREEN |
+| `--plant-prefix-counter` | 83 of 101, 0.736 | 26 of 67, 0.280 | 0 | 0.752 | RED on K1, exit 1 | RED on K1, about 0.28 |
+| `--plant-double-block` | as clean | as clean | 127 | 0.752 | RED on K2, exit 1 | RED on K2 |
+| `--plant-flip-labels` | 18 of 101, 0.116 | 3 of 31, 0.033 | 0 | 0.119 | RED on K1 and K3, exit 1 | RED on K1 and K3, 18 of 101 |
+
+**Against the pre-registration's own reading.** All five runs came out as predicted. By the registered reading,
+**D's evidence stands as step 3 states it.**
+
+**One deviation, recorded and not repaired (R3).** The clean run counted 5 of the 7 transcript-only flags, where 7
+were registered (`new_flags_counted` 5).
+* The cause: the gate keys transcript turn ends by minute (`ts[:16]`), so two ends in the same minute overwrite
+  each other and one of each pair is never looked up.
+* The effect: the after-week cell reads 28 of 31 (lower bound 0.751) where 29 of 33 (0.727) was predicted.
+* Both clear 0.60, and no criterion's verdict turns on it. The minute-keyed lookup is a fault in this gate only.
+  A repair would be a new pre-registration, and none is owed while the verdict cannot move: even if both missing
+  flags counted as false, 28 of 33 has a lower bound of 0.691.
+
+**So the ask is R-CL616-7, recommendation D:**
+* both `coordinator_stop.py` settings entries go to `--mode block` (his typed act);
+* a one-week review follows, registered in step 3, with its two revert conditions;
+* the fallback is C, the bare-yes note only.

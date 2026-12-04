@@ -1,0 +1,41 @@
+{
+ "plant": "flip-labels",
+ "seed": 20261204,
+ "week": [
+  18,
+  101
+ ],
+ "week_lower": 0.116,
+ "after": [
+  3,
+  31
+ ],
+ "after_lower": 0.033,
+ "new_flags_counted": 5,
+ "k2_double_blocks": 0,
+ "k3_p5": 0.119,
+ "failed": [
+  "K1",
+  "K3"
+ ],
+ "verdict": "RED",
+ "R24": {
+  "red": [
+   "--plant-prefix-counter (the counter at 1eb1feb7, before CL-1062): K1 must fail after the week.",
+   "--plant-double-block (a counter that ignores stop_hook_active): K2 must fail.",
+   "--plant-flip-labels (every TRUE label read FALSE and the reverse): K1 and K3 must fail.",
+   "a record whose first 177 rows do not hash to a9913363e980515e: REFUSED before any reading."
+  ],
+  "green": [
+   "the clean run (HEAD's counter, true labels) at the fixed and the fresh seed: exit 0, GREEN."
+  ],
+  "same_path": "every run reads the same 177 rows, the same labels and the same transcripts through the same criteria; plant and clean differ only by the one plant flag.",
+  "seeds": {
+   "fixed": [
+    20261204
+   ],
+   "fresh": "--seed, run on the day (registered: 20261205)"
+  }
+ }
+}
+RED: failed ['K1', 'K3'] [planted: flip-labels]
