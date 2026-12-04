@@ -191,8 +191,8 @@ The correlation of +0.24 between a rule's development S and its window S is the 
 
 ### 2.9 NOT USED (abstract or snippet depth only, or not reached)
 
-- **Jagannathan & Korajczyk (1986), J. Business 59(2), the main dissent.** Abstract only: option-like payoffs show *"spurious market timing"*. The concern is carried into step 3 as a plant (a convex exposure with no forecast), not as a source.
-- **Bollen & Busse (2001), J. Finance 56(3).** Abstract only.
+- **Jagannathan & Korajczyk (1986), J. Business 59(2), the main dissent.** NOT USED: abstract only: option-like payoffs show *"spurious market timing"*. The concern is carried into step 3 as a plant (a convex exposure with no forecast), not as a source.
+- **Bollen & Busse (2001), J. Finance 56(3).** NOT USED: abstract only.
 - **Henriksson & Merton (1981); Treynor & Mazuy (1966).** Not retrieved.
 - **Politis & Romano (1994).** Not retrieved: the report returned a 404.
 - **Andrikogiannopoulou & Papakonstantinou (2019), J. Finance 74(5)** (dissent on 2.1). Snippet only.
