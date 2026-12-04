@@ -2906,6 +2906,9 @@ FAULT_CLASS: Dict[str, str] = {
     # measured: the toll multiple's calibration is a research result, not a
     # defect in a record
     "CL-1080": "K00:measured",
+    # CL-946 shadow H1: a refutation clause that fires on a correct culprit
+    # cannot reject a wrong one
+    "CL-1081": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
