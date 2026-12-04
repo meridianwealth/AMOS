@@ -120499,3 +120499,27 @@ c4fe085f, a3a080b5, 87a1a5a9) with its `.refetch.json` (87a1a5a9) and `.verify.j
 each, as relayed to this session by amos-assistant before this addendum landed. Both are BUILT as ruled
 (a3a080b5), so the PROVISIONAL marks above are lifted, and the provisional LEFTOVER is discharged. The record of
 his words is amos-assistant's ruling entry; it is not restated here.*
+
+## Addendum 1635 — F276 / CL-1076 RESEARCH DONE: why the swing strategies lose held out (crypto loses before cost and after; equity rules are cheap exposure cuts that trail buy-and-hold), the toll floor read on the selection span as the mechanism of break-even held-out results, and a pre-registered band test whose joint gate did not pass (session A12, worktree wt-A12; 2026-12-04)
+
+Hussain, 2026-12-04: *"how do we use that to our advantage and create a better performing swing strategies than the ones we have created already?"* Research only (S9). The note is `research/R-CL1076-swing-heldout-lessons.md`, four steps: step 1 1413da61, step 2 84518ea4, step 3 0b5d7314, pre-registration 553ecab1, gate 8b1508b2 and v2 0ffd20da, results cd11325f. Door lines 0483f08f; vault row af1696de.
+
+**What was measured** (derived from data; `research/measure_r_cl1076.py`, read-only, re-running the shipped `pit_replay.replay_window` in scratch at the judge's charged cost and at a numerically zero cost; 218 of 243 served windows reproduce the recorded net within 1e-6):
+
+- On 107 reproduced ADMISSIBLE held-out windows (median about 4.5 years each), the median window earns +6.5% gross and -0.3% net; cost takes a median 8.6 points and flips 18 gross winners to losers. Turnover and cost drag rank-correlate +0.62.
+- **Crypto** (15 windows, median 220 bps round trip, 78 trades a year): gross -24%, net -59%, 0 of 15 positive after cost. The signal loses before cost.
+- **Equities** (92 windows, 14 bps): net +2.3% (52 of 92 positive), Sharpe 0.18, but trailing buy-and-hold (+30.9%) on 64 of 92 at 21% time in market; drawdown shallower than buy-and-hold on 85 of 92. Mostly exposure cuts with little timing (R-CL695-3's finding, in return terms).
+- **The mechanism in the code:** the creation loop's toll gate admits a cell at `min_capture_toll_multiple: 1.0` (`config/hunt_config.yaml`, *"chosen a priori at 1.0, the arithmetic floor"*) on the TRAINING span, where rules read about 2x their held-out figure. Held out, gross capture per round trip over cost has a median of 0.96 (crypto -0.34, equity 1.62).
+
+**What was tested.** Pre-registered at 553ecab1: K1 a buy/hold band (5-bar minimum dwell, 0.25 no-trade band), K2 deflated- against raw-Sharpe ranking, K3 capture decay (descriptive), on unseen ADMISSIBLE replays. Gate: C1-C3 (size, harm) PASS on both fixed seeds and the fresh one; K1 power 0.81-0.83 at 60 windows; K2 power 0.04-0.14 at every N, so C5 FAILS and, as pre-registered, the confirmatory read is NOT run. K2 is dropped as untestable on this record. Exits, volatility or conviction sizing and regime gating were dropped at step 3 with their breaks (A contrary sources and our own `R-F175` measurement; R-L02-2; R-CL695-1's declined overlay); family-level judging already exists as the station (F12).
+
+**For Hussain (amos-assistant's to route), as a finding with one number that is his:** the swing book loses for two different reasons, and the toll floor of 1.0 on the selection span is why held-out results land at break-even. Raising the multiple is a new number in a decision path (S10) and is NOT changed here. A K1-only pre-registration (its own N 60, level 0.05) is the next research act, disclosed as made after this gate.
+
+RULINGS: none yet. No ruling was self-resolved and nothing was built in a decision path; the toll multiple is raised as a finding for Hussain, not decided.
+
+FILES. `research/R-CL1076-swing-heldout-lessons.md`, `research/measure_r_cl1076.py`, `scripts/mc_r_cl1076_heldout.py` (8b1508b2), `scripts/mc_r_cl1076_heldout_v2.py`; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines, 0483f08f); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- CL-1076 (the K1 band test needs a new pre-registration of its own, then a read on about 60 unseen ADMISSIBLE replays, about 10 days of the creation loop)
+- LIMIT — 25 of 243 windows do not reproduce (lead_lag and volume_spike rebuilds come back flat); the decomposition leaves them out and does not explain them
+- LIMIT — the replay ledger still records no gross, cost or drawdown per row; the measurement script works around it, and recording them would be a change to `pit_replay.record_replay`, not made here (research only)
