@@ -120694,3 +120694,39 @@ LEFTOVERS:
 * LIMIT — an abandoned reservation is a gap and is never reissued, and tools/addendum_number.py status lists it
 * LIMIT — a hand-picked number nobody was issued still lands with a hint, and only another session's held number is refused
 * LIMIT — an environment flake: Windows now and then refuses git's temp-object write in throwaway test repositories, and a rerun passes
+
+## Addendum 1639 — F118 / CL-1084 CLOSED as measured: mc_cl242's MemoryError was the machine's, not the gate's; mc_cl404 re-measured alone, GREEN under its budget, so no cure is owed; LEFTOVERS tags of 1614 and 1623 re-tagged (session A7, worktree wt-A7, 2026-12-04)
+
+**The hand.** amos-assistant, 2026-12-04: land CL-1084 (logged by A9, F257), build its fix, then the cl404 growth cure. A9 handed over its measurements.
+
+**CL-1084, landed.** Vault row 1aba7f35 (mine). Door lines 61d926c0 (A9: `"CL-1084": "K12"`, and F118's rows += "1084").
+
+**CL-1084, routed (R4 step 1, our own data; `research/R-CL1084-cl242-memory.md`, a869559a, efdfc477).** Both of the row's candidates are measured:
+- (a) the split alone, `re.split` over the 11.3 MB ledger: about 22 MB in 0.1 s;
+- (b) accumulation: the whole gate under a per-leg memory harness (`research/measure_cl1084_cl242_memory.py`) peaks at **233 MB**, with RSS 64-72 MB at all 12 leg ends, and no MemoryError.
+
+The machine's commit limit is 138.2 GB, and no code sets a job or process memory limit. A9's MemoryError was therefore a machine-wide commit exhaustion. Its cause is UNREAD: A9's run (about 15:15-16:05Z) predates the 18:13Z audit sealed-suite runs amos-assistant offered as a lead.
+
+The gate stays RED on its own check, `no_item_lost` (it loses ADD-612, 664, 766, 945 and 1515). That is **CL-1007** (F35, A2, R-CL1007-1), not re-opened. The row is **CLOSED as measured** (vault c5415ead), agreed by amos-assistant: *"Close CL-1084 as measured. Don't take the read_run design question now; take it only if MemoryError reds recur."*
+
+**cl404 (`research/R-CL990-1-breach-cures-four-steps.md` section 15, 77e78d6f).**
+- **Code:** per-world cost, timed in one process, is equal within noise at four code points: 7615048e (2026-10-29), afb6ac14~1, afb6ac14 and HEAD. The code has not grown.
+- **Profile:** file I/O. `receipts.append_once` takes 158 of 181 s, from the per-step backfill.
+- **Pool:** 14 workers cost 1.4x per world.
+- **The whole gate alone at ad2a5ab2: GREEN in 2,095.4 s** against its 3,032 s budget (69%). That is 2.07x the 2026-10-29 record on unchanged code: the machine, as section 10's 2.44x for f12 was.
+- A9's 6,067.9 s TIMEOUT was the gate under load. **No cure and no re-budget** (R-CL990-1 ruled).
+
+**Also landed.**
+- Addenda 1614 and 1623 carried three LEFTOVERS tags written "PEER", which is not in `tools/handoff_check.py`'s grammar; the nightly's LEFTOVER_LOST named addendum 1614. They are struck in place, re-tagged (CL-958, CL-1068, a LIMIT naming F275), and given dated notes (f9aea181).
+- fix_blast records: CL-956 (000e07a6; 10 moved, CL-1068's pattern; WATCH.heartbeat GREEN -> RED, not routed) and CL-932 (c4b97175; 0 moved).
+
+**Learn (step 23).** CL-1084 was logged with a mechanism (the gate holds what free memory falls under) before anyone measured the gate's memory. The step skipped was 10 (measure on our stores), which took 4 minutes for (a) and one gate run for (b). The defect claim did not survive it.
+
+RULINGS: none outstanding. CL-1084 is closed as measured, by amos-assistant's agreement. The read_run question (a MemoryError death read as a non-verdict) is deferred until such reds recur.
+
+LEFTOVERS:
+- mc_cl242 stays RED on its own L3 check whatever its memory — `CL-1007`
+- the machine runs gates about 2x slower per unit of work than on 2026-10-28/29 on unchanged code (f12 2.44x, cl404 2.07x), and no row owns why — `LIMIT — measured in R-CL990-1 sections 10 and 15, unexplained`
+- a gate death on an exhausted machine reads RED, not as a non-verdict — `LIMIT — deferred by amos-assistant until it recurs`
+
+FILES. `research/R-CL1084-cl242-memory.md`, `research/measure_cl1084_cl242_memory.py`, `research/measure_cl1084_cl242_memory.out.txt` (a869559a, efdfc477). `research/R-CL990-1-breach-cures-four-steps.md` (section 15), `research/measure_cl404_world_profile.py`, `research/measure_cl404_pool_scaling.py`, `research/measure_cl404_whole_gate_2026-12-04.out.txt` (77e78d6f). `artifacts/fix_blast/cl956_2026-12-04.json` (000e07a6), `artifacts/fix_blast/2026-12-04.json` (c4b97175). Vault `05-build/open-items.md` (1aba7f35, c5415ead). `MILESTONE_LEDGER.md` (this addendum, and the notes under 1614 and 1623 at f9aea181).
