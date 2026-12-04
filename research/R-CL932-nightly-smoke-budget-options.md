@@ -447,3 +447,53 @@ Step 4 commits its pre-registration before any gate script or test. It must cont
 - **Replay on the 82 post-fix rows:** with each row's nightly estimate taken as whole − 205 s, the count
   that would have hit O5's bound. Expected 0. It is reported whatever it is.
 - **Not reached by step 4:** the real nightly hanging. No hang has been observed; the plants stand in.
+
+## 6. Step 4 — pre-registration of the R-CL932-1 break-test (committed before the gate script and before any build)
+
+*(2026-12-04, at step 4:)* **Four-step: step 4 of 4**
+
+**Simulation leg (planted run):** scripts/mc_r_cl932_1_hang_guard.py
+
+**Gate.** `scripts/mc_r_cl932_1_hang_guard.py`. It does not exist at this commit. It is committed ALONE, in a
+commit carrying nothing but itself, after this pre-registration, and it is not edited before the results.
+- It judges the PROVISIONAL build of O5': a function `guarded_run` in
+  `adaptive_apex/governance/test_deadline.py`, built after the gate is committed. The gate imports it, and
+  the build's commit is recorded in the result.
+- The "as built" shape is the test's call as it stands at 579d8b7f: `subprocess.run(..., capture_output=True,
+  text=True, timeout=T)`. The gate carries it literally.
+- **No randomness and no seed.** The plants are deterministic processes. The R24 literal's seeds field
+  records "none" with that reason. There is no fixed/fresh pair because nothing is drawn.
+
+**The stand-ins, written by the gate into its own scratch:** one Python script with three modes.
+- `hang`: start a child (`sleep 600` in Python) that INHERITS stdout and stderr, then sleep 600 s itself.
+- `slow`: stamp steps `s1`, `s2`, `s3` with `nightly_phases.Steps` on the real clock (sleeping 1 s in each
+  of s1 and s2), then sleep 600 s inside s3.
+- `ok`: print one line and exit 0.
+
+**Criteria. Each passes or fails; the break-test PASSES only if H2, H3, H4 and C1 all hold:**
+- **H1 (the hazard, expected RED):** with the `hang` stand-in and T = 20 s, the as-built call has NOT
+  returned by T + 60 s (the gate gives up on it at 80 s, from a watcher thread, and then kills the tree by
+  PID). Reported either way.
+  - *Materiality:* H1 holding is the evidence for O5' item 2.
+  - If H1 fails (the call returns), item 2 stays as defence, with that reason struck, and the ask says so.
+- **H2:** `guarded_run` with the `hang` stand-in and bound 20 s returns by 80 s with a timeout reading.
+  Afterwards, NO process of the tree is alive: the stand-in's PID and the child's PID, which it prints
+  first, are each checked with `tasklist /FI "PID eq n"`.
+- **H3:** `guarded_run` with the `slow` stand-in and bound 20 s returns a timeout reading. The message built
+  from its output names `s3` as the step open at the cut, and `s1` and `s2` as finished.
+- **H4 (the twin):** `guarded_run` with `ok` returns rc 0, no timeout, within 30 s, and its output holds the
+  line.
+- **C1, CLEANUP_S, derived from data:** three times, on this tree, the gate:
+  - makes a real estate copy with `benchmark.make_estate_copy` and `git_env.private_clone`, exactly as the
+    test does;
+  - times (i) `kill_tree` on an exited `ok` stand-in, (ii) reading a 1 MB output file, and (iii) the test's
+    own `_remove` of the copy, summed.
+  - CLEANUP_S = 2 × the largest of the three sums, rounded up to 10 s. The factor is a priori, from Berndt's
+    cap (section 5).
+  - The bound today = 3,600 − 205 − CLEANUP_S, with 205 s the copy and clone measured in section 4.
+  - **C1 passes if that bound is ≥ 1,200 s.** If it does not, O5' is DROPPED, not tuned (section 5).
+- **R1 (replay, reported, not a pass/fail):** over the 82 post-fix rows, the count with
+  (whole − 205 s) > the bound. Expected 0.
+
+**What would withdraw the recommendation:** H2, H3, H4 or C1 failing. The ask then goes back to step 3, with
+the failure as its first line. Nothing is re-run to change a reading.
