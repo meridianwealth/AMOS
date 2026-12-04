@@ -120681,9 +120681,16 @@ FILES. `adaptive_apex/governance/batch_close.py` (new), `tools/batch_close.py` (
 
 RULINGS: none yet. None is asked: the row is `needs_ruling: no`, and the build sets no number in a decision path (the reservation has no expiry, deliberately).
 
-LEFTOVERS:
-* `LIMIT` — an abandoned reservation is a gap, never reissued; `tools/addendum_number.py status` lists it
-* `LIMIT` — a hand-picked number nobody was issued still lands, with a hint; only another session's held number is refused
-* `ENV` — Windows refuses git's temp-object write in throwaway test repositories now and then; a rerun passes
+~~LEFTOVERS:~~
+* ~~`LIMIT` — an abandoned reservation is a gap, never reissued; `tools/addendum_number.py status` lists it~~
+* ~~`LIMIT` — a hand-picked number nobody was issued still lands, with a hint; only another session's held number is refused~~
+* ~~`ENV` — Windows refuses git's temp-object write in throwaway test repositories now and then; a rerun passes~~
 
 FILES. `adaptive_apex/governance/addendum_number.py`, `scripts/mc_cl1069_addendum_race.py` (2f50427f); `tools/safe_commit.py`, `adaptive_apex/governance/safe_commit.py`, `adaptive_apex/governance/gate_report.py`, `tools/addendum_number.py` (new), `tests/test_cl1069_addendum_number.py`, `research/R-CL1069-addendum-number-race.md`, `research/cl1069/mc_fixed.out`, `research/cl1069/mc_fixed.json`, `research/cl1069/mc_fresh.out`, `research/cl1069/mc_fresh.json` (dd8145ab); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-04 ~22:15Z (A5, the same session):* the LEFTOVERS block above is STRUCK, not deleted. `tools/handoff_check.py` check L read all three lines as untagged, for two reasons. A tag in backticks at the start of a line is not read: the leading form is bare, as in LIMIT — text. And `ENV` is not a tag. Two lines also held semicolons, which the reader splits on. The same three, re-tagged, follow, with nothing added or dropped:
+
+LEFTOVERS:
+* LIMIT — an abandoned reservation is a gap and is never reissued, and tools/addendum_number.py status lists it
+* LIMIT — a hand-picked number nobody was issued still lands with a hint, and only another session's held number is refused
+* LIMIT — an environment flake: Windows now and then refuses git's temp-object write in throwaway test repositories, and a rerun passes
