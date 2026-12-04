@@ -1,0 +1,23 @@
+judged rows 7108 passes 57
+held-out door (sample_sufficiency): {'FAILED': 6657, 'PASSED': 451}
+windows (instrument, interval) 1448 | uses: max 64 median 4 | windows with >=10 uses 143 >=50 2
+  use #1-1: n 1448 held-out door PASSED 33 (2.279%) final passes 6
+  use #2-5: n 3402 held-out door PASSED 264 (7.760%) final passes 28
+  use #6-20: n 1980 held-out door PASSED 153 (7.727%) final passes 23
+  use #21-100: n 278 held-out door PASSED 1 (0.360%) final passes 0
+  use #101-1000000000: none 
+NULL plants (honest): 192 final passes 2 | held-out door PASSED 16 of 168
+top windows by uses: (instrument, interval) uses | held-out door passes | final passes | expected false finals at NULL rate
+  ('DOGE-USD.CC', '1h') 64 0 0 0.67
+  ('SPUS.US', '15m') 51 0 0 0.53
+  ('DOGE-USD.CC', '15m') 48 0 0 0.5
+  ('LINK-USD.CC', '1h') 38 0 0 0.4
+  ('AVAX-USD.CC', '4h') 36 0 0 0.38
+  ('HBAR-USD.CC', '8h') 36 0 0 0.38
+  ('DOGE-USD.CC', '4h') 36 0 0 0.38
+  ('HBAR-USD.CC', '1h') 34 0 0 0.35
+  ('SOL-USD.CC', '4h') 33 0 0 0.34
+  ('EGLD-USD.CC', '8h') 32 0 0 0.33
+  ('DOT-USD.CC', '4h') 30 0 0 0.31
+  ('VET-USD.CC', '8h') 28 0 0 0.29
+all windows: observed finals 57 expected false finals at NULL rate 74.0 (rate 0.010416666666666666 )
