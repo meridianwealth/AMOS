@@ -120585,3 +120585,56 @@ LEFTOVERS:
 - adopt_authority.addendum_rulings still gives each id of a many-quote segment the segment's first quote, and reads no by-reference ratification — `LIMIT — adopt authority keeps the segment quote`
 - 1422's notes `CL-910 R-CL99-3 RULED` read as ruling CL-910 whole, so a run without --still-open would close it on one part — `LIMIT — a note naming a ruling id rules the row whole`
 - 1609's CL-748 and CL-781 need one-row notes before record_ruling can write them — `LIMIT — two quotes in one sentence refuse`
+
+## Addendum 1637 — F257 / CL-946 BUILT PROVISIONAL (R-CL946-5): the batched close in SHADOW, a batch reader and bisector that reads the nightly promotion's run and says which queued closes it WOULD close; it closes nothing. Gate GREEN on both fixed seeds; two findings carried before the trial (session A9, worktree wt-A9, 2026-12-04)
+
+Session A9, worktree wt-A9. Cluster F257-CLOSE-QUEUE-BACKLOG, row CL-946, dispatched from batch B-2026-12-04b (Hussain, 2026-12-04: *"unpool 1 (F257, hand it out)"*). Built PROVISIONALLY under ledger 0766b79b on `research/R-CL946-close-queue-backlog.md`, which reads READY on `tools/ask_readiness.py`. The cycle 6 four steps: step 1 part M 2a87a086, step 2 e8d4a06a, step 1 part N and step 3 d8dc9c44, step 4 pre-registration 52ccee96, committed alone. amos-assistant, 2026-12-04: *"Hussain said "yes" to R-CL946-5's shadow build ... Nothing changes how clusters actually close until he rules on the shadow result together with 937, 990, 1110 and 773/CL-572."*
+
+**The gap (R3).** Every close re-runs its own selection and attributes its reds by linear pairs. Of the finished close runs since 11-24, 3 of 41 CLOSED (note section 30). Nothing reads the nightly promotion's one full run (1079) as a verdict on every queued cluster, and nothing names the commit, and so the cluster, behind a night's NEW red.
+
+**What landed.**
+- 28dcb78f, `adaptive_apex/governance/batch_close.py` (pure):
+  - `new_failures` and `baseline` against the previous promotion night;
+  - `solo_reading`: GREEN alone is LOAD, TIMEOUT alone is GROWTH, RED alone is bisected;
+  - `bisect`: `red_cause.find_turn` reused, with red at the window's start or at the culprit's parent read ENV;
+  - `impact` against `release_gates.gate_index`, failing which the culprit is UNATTRIBUTED;
+  - `cluster_of`: `Commit-Session` plus the claim ledger, failing which the culprit is NAMED;
+  - the masked-next reading, recorded only;
+  - `verdicts`: CLOSABLE or BLOCKED per queued close.
+- 28dcb78f, `tools/batch_close.py`:
+  - reads `promotion_acts`, `gate_verdicts`, `close_queue` and `fold_claims`;
+  - runs solo runs and 2x-cap probes through `gate_copy.run`, and the cheap checks through `handoff_check --no-tests --json`;
+  - appends one line per night to `data/governance/batch_close.jsonl` (absent today, recorded absent at evidence@37f1b4595da2:data/governance/batch_close.jsonl).
+
+  It closes nothing and writes no verdict.
+- df520e27, `scripts/mc_cl946_batched_close.py`, committed alone (a planted 16-commit repository).
+
+**R3: what the mechanism does that the check does not require.** It names the culprit's commit, session and cluster, with its probe log, and the owner of every baseline red. A live-state gate is never bisected.
+
+**Proved (S2).**
+- `tests/test_cl946_batched_close.py` (new): 11 collected. Red on HEAD (the module was absent); on the build 11 passed.
+- Focused (`tools/suite_time.py focused`, 4 paths): 11 collected, 11 passed. No changed path is in a standing loop's reach.
+- Door lines: `tests/test_health_benchmark.py`, `tests/test_cl678_fault_class_order.py`, `tests/test_fold_clusters_open_work.py`: 146 collected, 146 passed.
+- The gate, run after its commit on seeds 946 and 20261204: **GREEN**. P1 is named at k with only k's cluster BLOCKED, P2 reads ENV, P3 LOAD, P4 UNKNOWN, P5 UNATTRIBUTED, P6 NAMED, and the twin all CLOSABLE (note section 36).
+- **The fresh leg collapsed:** the run day equals the fixed 20261204. It is owed on the shadow's first night.
+- Smoke runs before the commit were on unscored seeds 1 and 2 only. One fixed a P4 set-up bug in the gate.
+- First dry read of the record: night 12-03 against 11-30. 688 commits, 23 new failures, 145 baseline reds, 120 closes enrolled.
+
+**Two findings, carried before the trial, not acted on in the build (R3).**
+1. **H1's masked-second clause cannot discriminate.** The gate reads RED at the culprit's next commit whenever the culprit was not reverted. Read literally, H1 refutes nearly every true culprit. Logged through the door as CL-1081 (K01, joined to F257; vault c9108e04, door lines b2c8a5ba). It was repaired by a pre-registration, note section 37 (b705a4d4), committed alone before any scored night (0 read). The masked-next reading is recorded and never refutes. A new refutation (iii) reads whether the named cluster had any commit touching the gate's closure before the gate went GREEN again. The 20% ceiling, H2, H3, the floor and the harm stop are unchanged.
+2. **Every probe is an estate copy** (`gate_copy.run`). H3, the 10% cost bound, is at real risk. A one-copy-per-commit probe is E.
+
+**Break-test (the seven items).**
+- Holdout and hindsight: the trial reads only nights after 52ccee96.
+- Small N: the floor is 10 nights and 10 REDs. Today 0.
+- Uncounted trials: cycle 6, with cycles 1 to 5 on record.
+- Cost: H3, at risk, stated.
+- Settled rulings: 937, 990, 1110 and 773 are each asked in R-CL946-5, and none is moved by the shadow.
+- Duplicates: none. `red_cause.find_turn` and `gate_copy.run` are reused, and cycle 4's `scripts/mc_cl946_batch_close.py` is a record analysis, not this bisector.
+
+RULINGS: R-CL946-5 (the batched close, shadow first; touches 937, 990, 1110, 773/CL-572) is NOT ruled. Built PROVISIONAL with Hussain's "yes" to the shadow build only. It is asked with the shadow result.
+LEFTOVERS:
+- H1's masked-second clause, repaired by the pre-registration of note section 37 (b705a4d4) before any scored night; door row CL-1081, vault c9108e04, door lines b2c8a5ba — `FIXED CL-1081`
+- wiring tools/batch_close.py into the nightly, and the shadow's first scored night — `LIMIT — by design, note section 35: a separate act carried with the shadow's first run`
+- the gate's fresh leg on a run day after 2026-12-04 — `LIMIT — the run day equals the fixed seed 20261204 (the CL-1004 collapse), owed on the first shadow night`
+FILES. `adaptive_apex/governance/batch_close.py` (new), `tools/batch_close.py` (new), `tests/test_cl946_batched_close.py` (new), in 28dcb78f; `scripts/mc_cl946_batched_close.py` (new), in df520e27; `research/R-CL946-close-queue-backlog.md` (section 36 in 480226b6, section 37 in b705a4d4); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1081 door lines), in b2c8a5ba; vault `05-build/open-items.md` (CL-1081 row c9108e04; CL-1081 and CL-946 Status cells, with this addendum); `MILESTONE_LEDGER.md` (this addendum).
