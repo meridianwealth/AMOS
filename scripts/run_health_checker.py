@@ -264,6 +264,29 @@ def run_arch_light(run_on: str, receipts: list) -> None:
         component_label="Shared truth layer", question_id="ARCH.evidence_snapshot",
         outcome=outcome, seed=None, inputs_note=f"ref={'refs/heads/evidence/live-stores'}",
         detail=detail))
+    # F58 / CL-1072 (R-CL1072-1 PROVISIONAL): export the branch per data area for
+    # upload, when its tip moved since the newest export; the newest 7 kept.
+    # Written outside the repository; a refusal is a receipt, never a crash.
+    try:
+        from adaptive_apex.governance import evidence_export as _EX
+        if not _LS.is_live_tree("."):
+            outcome, detail = "SKIPPED", "not the live tree: no export is written here"
+        else:
+            ex = _EX.export(".", run_on)
+            if ex.folder is None:
+                outcome, detail = "GREEN", f"unchanged: tip {(ex.tip or 'none')[:12]} already exported"
+            else:
+                outcome = "AMBER" if ex.not_exported else "GREEN"
+                detail = (f"exported {ex.folder}: changed {ex.changed or 'none'}"
+                          + (f"; NOT EXPORTED {sorted(ex.not_exported)}" if ex.not_exported else "")
+                          + (f"; pruned {len(ex.pruned)}" if ex.pruned else ""))
+    except Exception as exc:                                  # said, never silent
+        outcome, detail = "ERROR", f"could not run: {type(exc).__name__}: {exc}"
+    receipts.append(CheckReceipt(
+        run_on=run_on, checker="ARCHITECTURE", component_no=48,
+        component_label="Shared truth layer", question_id="ARCH.evidence_export",
+        outcome=outcome, seed=None, inputs_note="root=<parent of the live tree>/exports",
+        detail=detail))
     # CL-237 (2026-10-14): has the class table come apart from the tree? The
     # table and the ignore block were set once at the untrack act and nothing
     # re-read them: a write-once store was being appended under git, stores

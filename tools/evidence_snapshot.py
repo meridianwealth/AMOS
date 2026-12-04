@@ -4,7 +4,11 @@
     take      snapshot the D and E stores onto evidence/live-stores
               --addendum N   at an addendum: the ruled cadence; prints the
                              evidence@<commit> token to put in it
-              --path P       only these stores (repeatable); the rest carried
+              --path P       only these stores (repeatable); the rest carried.
+                             A named store that does not exist is RECORDED
+                             absent with the date, so an addendum whose
+                             evidence is the absence cites the printed token
+                             (CL-1071)
               --on DATE      the snapshot's date (default: today, read HERE,
                              at the edge — never inside the library)
     list      the snapshots, newest first
@@ -94,8 +98,14 @@ def main(argv=None, repo: str = None) -> int:
         tip = snap.commit or ES.newest(repo)
         print(f"{'SNAPSHOT ' + snap.commit[:12] if snap.commit else 'UNCHANGED — newest is ' + (tip or '')[:12]}"
               f" on {ES.BRANCH}: {len(snap.captured)} captured, {len(snap.carried)} carried")
+        for p in sorted(snap.absent):
+            # CL-1071: the absence is recorded, so the token below cites it
+            print(f"  ABSENT {p}: looked for on {on} and not there; recorded")
         for p, why in sorted(snap.not_captured.items()):
-            print(f"  NOT captured {p}: {why}")
+            if p not in snap.absent:
+                print(f"  NOT captured {p}: {why}")
+            else:
+                print(f"  LOST {p}: the branch held it and it is gone; the held copy is carried")
         for p, why in sorted(snap.notes.items()):
             print(f"  note {p}: {why}")
         if tip:
@@ -114,9 +124,11 @@ def main(argv=None, repo: str = None) -> int:
         if not meta:
             print(f"{a_.commit}: no manifest — not an evidence snapshot")
             return 1
-        print(json.dumps({k: v for k, v in meta.items() if k != "stores"}, indent=1))
+        print(json.dumps({k: v for k, v in meta.items() if k not in ("stores", "absent")}, indent=1))
         for p, e in sorted(meta["stores"].items()):
             print(f"  {p}: {e['rows']} rows, {e['bytes']} bytes, captured {e['captured_on']}")
+        for p, e in sorted((meta.get("absent") or {}).items()):
+            print(f"  {p}: ABSENT, checked {e['checked_on']} (first {e['first_checked_on']})")
         print(f"reachable from {ES.BRANCH}: {ES.reachable(repo, a_.commit)}")
         return 0
     if a_.cmd == "restore":

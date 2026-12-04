@@ -44,6 +44,22 @@ pass as evidence. (3) The manifest's row counts are the floor the restart
 guard (`store_floor`) and the append-only monitor read, so the record that
 preserves evidence is also the record that detects its loss.
 
+AN ABSENCE IS EVIDENCE TOO (F58 / CL-1071, 2026-12-04). A store that does not
+exist cannot be held. Before this, an addendum whose evidence WAS the absence
+("no live order has ever been sent: the store does not exist") was refused
+whatever token it carried, and two addenda (744 and 1622) landed only by
+rewording the path out of the line. Now, when a `take` names a path and finds
+it absent, it RECORDS that under the manifest's `absent` key (path ->
+first_checked_on, checked_on, class). The record is carried from snapshot to
+snapshot like a store and dropped the moment the store is captured. `absence`
+reads it. A citation of a snapshot that records the path absent is ABSENT,
+which the stager admits. The record is kept apart from `stores` on purpose:
+`manifest()` feeds the restart floor and the drift receipt, and an absent path
+has no rows to floor. Only a path that was LOOKED FOR is recorded; the nightly
+walks what is on disk, so an absence enters only when someone names the path.
+A store the branch already held that has vanished is recorded absent AND still
+named `not_captured`, so the nightly's AMBER on a lost store does not go quiet.
+
 WHAT IT DOES NOT DO. Push. The branch lives in this clone until a person
 pushes it; publishing is an outward act and not this module's. Prune: a
 snapshot is never rewritten or dropped, by the same append-only rule as the
@@ -69,6 +85,29 @@ from adaptive_apex.governance import live_stores as LS
 # receipt chain's anchor can read the branch without importing the store table.
 from adaptive_apex.governance.live_tree import BRANCH, REF  # noqa: E402,F401
 PREFIX = "live-stores/"
+
+#: F58 / CL-1074: Windows device names. Git for Windows (core.protectNTFS, on
+#: by default) prints "Ignoring path" and EXITS 0 for any path with such a
+#: component, so `data/aux/...` never reached a snapshot tree while the
+#: manifest listed it (measured 2026-12-04, git 2.53.0.windows.1). A Windows
+#: unzip cannot make such a folder either. Such a component is stored under
+#: RESERVED_MARK + its name, and the manifest entry records the tree path.
+#: The list is Microsoft's own ("Naming Files, Paths, and Namespaces": CON,
+#: PRN, AUX, NUL, COM0-COM9, LPT0-LPT9 and the superscript-digit forms), a
+#: superset of the names git refuses, so a name git admits today and Windows
+#: forbids is still marked.
+RESERVED_NAMES = frozenset({"con", "prn", "aux", "nul",
+                            *(f"{d}{i}" for d in ("com", "lpt")
+                              for i in (*"0123456789", "¹", "²", "³"))})
+RESERVED_MARK = "_rn_"
+
+
+def tree_path(rel: str) -> str:
+    """Where store `rel` sits in a snapshot tree: PREFIX + its path, with a
+    Windows-reserved component (its name before the first dot) marked."""
+    parts = [RESERVED_MARK + c if c.split(".")[0].lower() in RESERVED_NAMES else c
+             for c in rel.split("/")]
+    return PREFIX + "/".join(parts)
 from adaptive_apex.governance.live_tree import MANIFEST  # noqa: E402,F401
 #: ruled cadence: "weekly and at each addendum"
 WEEKLY_DAYS = 7
@@ -156,12 +195,31 @@ def reachable(repo: str, commit: str) -> bool:
     return _git(repo, "merge-base", "--is-ancestor", full, tip, check=False).returncode == 0
 
 
-def holds(repo: str, commit: str, path: str) -> Optional[dict]:
-    """The manifest entry for `path` in snapshot `commit`, or None when the
-    commit is not on the evidence branch or does not hold that store."""
+def absence(repo: str, commit: str, path: str) -> Optional[dict]:
+    """CL-1071: the record that snapshot `commit` LOOKED FOR `path` and found
+    no file ({first_checked_on, checked_on, class}). None when the commit is
+    not on the evidence branch, or never recorded that path absent."""
     if not reachable(repo, commit):
         return None
-    return manifest(repo, commit).get(path)
+    return (manifest_meta(repo, commit).get("absent") or {}).get(path)
+
+
+def holds(repo: str, commit: str, path: str) -> Optional[dict]:
+    """The manifest entry for `path` in snapshot `commit`, or None when the
+    commit is not on the evidence branch or does not hold that store.
+
+    CL-1074: HOLDS means the snapshot's TREE has the store, not only its
+    manifest. A manifest entry whose bytes never reached the tree (the
+    `data/aux/` hole) is not evidence, and reads None."""
+    if not reachable(repo, commit):
+        return None
+    entry = manifest(repo, commit).get(path)
+    if entry is None:
+        return None
+    where = entry.get("tree") or PREFIX + path
+    if _git(repo, "cat-file", "-e", f"{commit}:{where}", check=False).returncode != 0:
+        return None
+    return entry
 
 
 @dataclass
@@ -173,6 +231,7 @@ class Snapshot:
     not_captured: Dict[str, str] = field(default_factory=dict)
     notes: Dict[str, str] = field(default_factory=dict)
     parent: Optional[str] = None
+    absent: List[str] = field(default_factory=list)     # CL-1071: looked for, not there
 
 
 def take(repo: str, taken_on: str, *, paths: Optional[Iterable[str]] = None,
@@ -205,39 +264,63 @@ class _Moved(Exception):
 def _take_once(repo: str, taken_on: str, want: List[str], reason: str) -> Snapshot:
     parent = newest(repo)
     prev = manifest(repo, parent) if parent else {}
-    last_on = manifest_meta(repo, parent).get("taken_on") if parent else None
+    prev_meta = manifest_meta(repo, parent) if parent else {}
+    last_on = prev_meta.get("taken_on")
     if last_on and taken_on < last_on:
         # a snapshot dated before its parent is a record that lies about when
         # its content was seen (the copy-run defect, 2026-10-12): refused
         raise SnapshotError(f"taken_on {taken_on} is earlier than the newest snapshot's "
                             f"{last_on}: a snapshot's date never goes backwards")
     snap = Snapshot(None, taken_on, parent=parent)
+    # CL-1074: what the parent's TREE really holds. A manifest entry whose
+    # path is not in it was never kept; it is re-captured whenever the store
+    # is on disk, whether or not this take named it, so the hole heals.
+    in_tree = set(_out(_git(repo, "ls-tree", "-r", "--name-only", parent)).splitlines()) \
+        if parent else set()
+    unkept = sorted(p for p, e in prev.items() if (e.get("tree") or PREFIX + p) not in in_tree)
+    want = sorted(set(want) | {p for p in unkept if os.path.exists(os.path.join(repo, p))})
     stores = dict(prev)
     blobs: Dict[str, str] = {}
+    prev_absent: Dict[str, dict] = dict(prev_meta.get("absent") or {})
+    absent = dict(prev_absent)
     for rel in want:
         data, note = read_consistent(os.path.join(repo, rel))
         if data is None:
-            snap.not_captured[rel] = note
+            if note == "absent":
+                # CL-1071: looked for and not there is a fact with a date
+                first = (prev_absent.get(rel) or {}).get("first_checked_on", taken_on)
+                absent[rel] = {"class": LS.classify(rel), "checked_on": taken_on,
+                               "first_checked_on": first}
+                snap.absent.append(rel)
+                if rel in prev:
+                    snap.not_captured[rel] = note      # a held store vanished: still said
+            else:
+                snap.not_captured[rel] = note
             continue
+        absent.pop(rel, None)                          # it exists now
         if note:
             snap.notes[rel] = note
         blob = _out(_git(repo, "hash-object", "-w", "--stdin", inp=data))
         old = prev.get(rel)
-        if old and old.get("blob") == blob:
+        if old and old.get("blob") == blob and rel not in unkept:
             continue                                   # unchanged: carried
         blobs[rel] = blob
         stores[rel] = {"class": LS.classify(rel), "captured_on": taken_on,
                        "bytes": len(data), "rows": data.count(b"\n"),
                        "sha256": hashlib.sha256(data).hexdigest(), "blob": blob}
+        if tree_path(rel) != PREFIX + rel:
+            stores[rel]["tree"] = tree_path(rel)       # CL-1074: a reserved name, marked
         snap.captured.append(rel)
     snap.carried = sorted(p for p in stores if p not in blobs)
-    if not blobs:
+    if not blobs and absent == prev_absent:
         return snap                                    # nothing new to record
     meta = {"format": 1, "taken_on": taken_on, "reason": reason, "parent": parent,
             "ruling": "CL-167, ledger addendum 665 note of 2026-10-12",
             "layout": f"each store at {PREFIX}<its path>; never at its live path",
             "captured": sorted(blobs), "not_captured": snap.not_captured,
             "stores": stores}
+    if absent:
+        meta["absent"] = absent                        # CL-1071; key omitted when empty
     man_blob = _out(_git(repo, "hash-object", "-w", "--stdin",
                          inp=(json.dumps(meta, indent=1, sort_keys=True) + "\n").encode()))
     tmp = tempfile.mkdtemp(prefix="evsnap_")
@@ -247,13 +330,23 @@ def _take_once(repo: str, taken_on: str, want: List[str], reason: str) -> Snapsh
             _git(repo, "read-tree", parent, env=env)
         else:
             _git(repo, "read-tree", "--empty", env=env)
-        lines = [f"100644 {blob}\t{PREFIX}{rel}" for rel, blob in sorted(blobs.items())]
+        lines = [f"100644 {blob}\t{tree_path(rel)}" for rel, blob in sorted(blobs.items())]
         lines.append(f"100644 {man_blob}\t{MANIFEST}")
         _git(repo, "update-index", "--add", "--index-info", env=env,
              inp=("\n".join(lines) + "\n").encode())
         tree = _out(_git(repo, "write-tree", env=env))
+        # CL-1074: git can drop a path and exit 0. Prove the tree holds every
+        # blob this snapshot wrote, at its path, before the ref moves.
+        got = dict(ln.split(" ", 2)[2].split("\t", 1)[::-1]
+                   for ln in _out(_git(repo, "ls-tree", "-r", tree)).splitlines())
+        lost = [rel for rel, blob in blobs.items() if got.get(tree_path(rel)) != blob]
+        if got.get(MANIFEST) != man_blob or lost:
+            raise SnapshotError(f"the written tree does not hold what the manifest claims "
+                                f"({lost or MANIFEST}); nothing landed")
         msg = (f"evidence snapshot {taken_on}: {len(blobs)} store(s) captured, "
-               f"{len(snap.carried)} carried ({reason})\n\n"
+               f"{len(snap.carried)} carried"
+               + (f", {len(snap.absent)} recorded absent" if snap.absent else "")
+               + f" ({reason})\n\n"
                f"CL-167 (F58): live stores leave git; their history is kept here.\n"
                f"Evidence-Snapshot: {taken_on}\n")
         args = ["commit-tree", tree] + (["-p", parent] if parent else [])
@@ -302,7 +395,7 @@ class SnapshotCitation:
     number: int                       # the addendum (0 = head of file)
     rel: str                          # the live store cited
     mine: bool
-    state: str                        # HELD | UNHELD | NO_TOKEN | NOT_EVIDENCE
+    state: str                        # HELD | ABSENT | UNHELD | NO_TOKEN | NOT_EVIDENCE
     detail: str = ""
 
 
@@ -312,8 +405,10 @@ def citations(blocks: Iterable[Tuple[int, str]], repo: str, mine: Iterable[int] 
 
     A block that cites a D/E store must carry an `evidence@<commit>` token
     (or a per-store `evidence@<commit>:<path>`) naming a snapshot on the
-    evidence branch that HOLDS that store: HELD. A token whose commit holds
-    no such store: UNHELD. No token at all: NO_TOKEN. A store of a class the
+    evidence branch that HOLDS that store: HELD. A token naming a snapshot
+    that LOOKED FOR the store and recorded it absent: ABSENT, admitted like
+    HELD, with its date in the detail (CL-1071). A token whose commit does
+    neither: UNHELD. No token at all: NO_TOKEN. A store of a class the
     ruling does not snapshot (R, M, L, S, K) cited as if it were evidence:
     NOT_EVIDENCE — advisory only; a log travels as an excerpt under
     `artifacts/`, by the same ruling."""
@@ -339,6 +434,15 @@ def citations(blocks: Iterable[Tuple[int, str]], repo: str, mine: Iterable[int] 
                                                 "cites a live store and no evidence snapshot"))
                     continue
                 hit = next((c for c in cands if holds(repo, c, rel)), None)
+                if not hit:
+                    gone = next(((c, a) for c in cands
+                                 for a in [absence(repo, c, rel)] if a), None)
+                    if gone:
+                        out.append(SnapshotCitation(
+                            number, rel, number in mine, "ABSENT",
+                            f"evidence@{gone[0][:12]} recorded it absent, checked "
+                            f"{gone[1]['checked_on']}"))
+                        continue
                 out.append(SnapshotCitation(
                     number, rel, number in mine, "HELD" if hit else "UNHELD",
                     f"evidence@{hit[:12]}" if hit else

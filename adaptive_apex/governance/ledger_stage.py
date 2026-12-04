@@ -745,5 +745,7 @@ def snapshot_citations(head_text: str, wt_text: str, root,
             f"{len(files)} live store(s) the CL-167 ruling takes out of git "
             f"without an evidence snapshot that holds them ({' '.join(files)}) "
             f"— run `py -3.14 tools/evidence_snapshot.py take --addendum {nums[0]}` "
-            f"and put the evidence@<commit> token it prints in the addendum")
+            f"and put the evidence@<commit> token it prints in the addendum "
+            f"(a store that does not exist: name it with --path, and the "
+            f"snapshot records its absence for the token to cite, CL-1071)")
     return tuple(reasons), tuple(cites)
