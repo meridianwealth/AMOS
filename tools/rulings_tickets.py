@@ -114,6 +114,36 @@ def _print_deferred() -> None:
           f"occasion comes:")
     for r in rows:
         print(f"  {r['id']}: {r['occasion'][:180]}")
+    _print_occasion_readings([r["id"] for r in rows])
+
+
+def _occasion_root():
+    """The tree whose stores an occasion is read from: the LIVE tree (`live_root`), never the tree this tool
+    runs from. In a worktree the stores are absent by design, so a code-root read would say NOT_YET forever."""
+    from adaptive_apex.governance.live_root import live_root
+    return live_root(ROOT)
+
+
+def _print_occasion_readings(deferred_ids) -> None:
+    """F72 / CL-1017 (R-CL1017-1, ruled addendum 1549): under the DEFERRED list, each deferred row's occasion
+    READING from the store that records it (`governance/occasion_readers.py`): ARRIVED (raise it now, with the
+    count and the newest day), NOT_YET, UNREADABLE (said, never folded into NOT_YET) or NO_READER (a free-text
+    occasion). A reader whose row is not on the list is printed too, so a reader that outlives its deferral,
+    or a deferral recorded without its reader, is seen. It lifts nothing and hands nothing: lifting a
+    deferral is his act, and the assistant raises it (CL-703)."""
+    from adaptive_apex.governance import occasion_readers as OR
+    try:
+        root = _occasion_root()
+    except Exception as exc:                       # an unresolved live tree is said, never silent
+        print(f"  occasion readings could not be taken: the live tree could not be resolved "
+              f"({type(exc).__name__}: {exc})")
+        return
+    ids = list(deferred_ids)
+    print(f"  occasion readings, from {root}:")
+    for rid in ids:
+        print(f"    {OR.line(rid, OR.reading(rid, root=root), deferred=True)}")
+    for rid in sorted(set(OR.READERS) - set(ids)):
+        print(f"    {OR.line(rid, OR.reading(rid, root=root), deferred=False)}")
 
 
 def _print_record_gaps() -> None:

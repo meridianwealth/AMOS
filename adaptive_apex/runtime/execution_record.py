@@ -61,6 +61,8 @@ only.
 from __future__ import annotations
 
 import json
+import os
+import stat
 from pathlib import Path
 from typing import Iterable, List, Optional, Sequence
 
@@ -90,6 +92,14 @@ HISTORICAL_SOURCE = "STRATEGY_HISTORY.md §32 — ISUS 2026-08-05, both legs"
 
 class ExecutionRecordInvalid(ValueError):
     """A row that cannot be written or read as an execution."""
+
+
+class ExecutionRecordUnreadable(ExecutionRecordInvalid):
+    """The store EXISTS and cannot be read: a directory or other non-file at
+    its path, a refused stat or read, bytes that are not UTF-8 (F72 / CL-1036,
+    2026-12-04). Never read as an empty store: an absent store is the only
+    store that reads `[]`. A subclass of `ExecutionRecordInvalid`, so a caller
+    that already stops on an invalid row stops on this too."""
 
 
 def code_root() -> Path:
@@ -147,12 +157,30 @@ def read_rows(path) -> List[dict]:
     A line that is not a JSON object RAISES: a measurement silently skipped is
     a fill that never reaches the scenario, which is the defect this module
     exists to close.
+
+    ABSENT means the path does not exist (`FileNotFoundError` on stat), and
+    nothing else does (F72 / CL-1036, 2026-12-04). A store that exists and is
+    not a regular file, or whose stat or read is refused, or whose bytes are
+    not UTF-8, RAISES `ExecutionRecordUnreadable`. Until then every non-file
+    read as `[]` (`if not p.is_file(): return []`), so E2-4 scored §32's two
+    legs as if no fill had been recorded, and the live bot's journal named
+    the next layer's error instead of this one.
     """
     p = Path(path)
-    if not p.is_file():
+    try:
+        st = os.stat(p)
+    except FileNotFoundError:
         return []
+    except OSError as e:
+        raise ExecutionRecordUnreadable(f"{p}: {type(e).__name__}: {e}") from e
+    if not stat.S_ISREG(st.st_mode):
+        raise ExecutionRecordUnreadable(f"{p}: exists and is not a regular file")
+    try:
+        text = p.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        raise ExecutionRecordUnreadable(f"{p}: {type(e).__name__}: {e}") from e
     out = []
-    for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+    for n, line in enumerate(text.splitlines(), 1):
         if not line.strip():
             continue
         try:

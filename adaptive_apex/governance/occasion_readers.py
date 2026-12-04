@@ -53,9 +53,8 @@ def read_execution_record(path=None) -> Reading:
     from adaptive_apex.runtime import execution_record as ER
     p = Path(path) if path is not None else ER.default_path()
     try:
-        if p.exists() and not p.is_file():
-            # `read_rows` reads any non-file as an absent store; one that exists and is not a file is unreadable
-            raise IsADirectoryError(f"{p} exists and is not a file")
+        # `read_rows` raises `ExecutionRecordUnreadable` for a store that exists and cannot be read (F72 /
+        # CL-1036, 2026-12-04); the guard this reader carried for it until then is the owner's now
         rows = ER.read_rows(p)
         held = {ER._key(e.venue, e.order_id, e.side) for e in ER.HISTORICAL}
         hits, newest = 0, ""
