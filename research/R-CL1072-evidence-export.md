@@ -366,3 +366,21 @@ tip 429fb57e.
 | `--plant weekly` | 3413877612 | **T-C's median lag exceeded T-A's in every cell** |
 
 **Verdict: PASS, on the fresh seeds as on section 5's.** R-CL1072-1 stands PROVISIONAL as step 3 recommends.
+
+## 9. Step 4 — pre-registration of record, with a gate committed alone after it
+
+**Why a third time:** `tools/ask_readiness.py` read G1 on section 7: *"the test has no gate of its own
+committed alone after it"*. Section 7 pinned the gate committed at 41d79e70, which came BEFORE it. Sections 4,
+5, 7 and 8 stand as written.
+
+- **The gate of record:** scripts/mc_cl1072_export_policy.py, committed ALONE in the commit that follows this
+  one. Its only change from blob b7b43be5 is its `PREREG` line, which will name this section. Its logic,
+  `R24`, `PINNED_TIP`, `KS` and `RETAIN` are unchanged.
+- **Read:** evidence/live-stores pinned at 429fb57e355b7b3842fd479a702e10d89173bd5f.
+- **Seeds:** 1072 and 20261204 fixed, plus one fresh, drawn and recorded.
+- **Invariants:** I1, I2 and I3 as section 4 states them.
+- **Plants:** `--plant previous` and `--plant weekly`.
+- **Verdicts:** PASS, FAIL and VOID as section 4 states them.
+- **The run of record** is the next run after the gate's commit, written whole to
+  `research/cl1072/record_*.txt`. A fresh-seed I1 failure in the unplanted run is a FAIL, whatever sections 5
+  and 8 read.
