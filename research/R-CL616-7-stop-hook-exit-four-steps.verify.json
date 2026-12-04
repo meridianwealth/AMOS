@@ -1,0 +1,399 @@
+{
+ "version": 1,
+ "note": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+ "claims": [
+  {
+   "key": "0160819cd1032041",
+   "claim": "The after-week rows shaped CL-1062's fix; that fix has no free parameter.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Only research note states it",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "05c84a8d2816ccf0",
+   "claim": "re-sample 60 unflagged ends.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Planned future step",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "09c8a78c330faecf",
+   "claim": "Small N per cell: the bare-yes note rests on 9 rows.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "9 rows only in note",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "0dbaab3e0a3a9717",
+   "claim": "The pilot's figure of about 556k a call is the coordinator's measured context, not re-measured today.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "556k appears only in research notes",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4"
+  },
+  {
+   "key": "18c5d1166b3b5199",
+   "claim": "The cause: the gate keys transcript turn ends by minute (ts[:16]), so two ends in the same minute overwrite each other and one of each pair is never looked up.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_rcl616_7_stop_switch.py",
+   "why": "line 129 keys ends by ts[:16]",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4"
+  },
+  {
+   "key": "19a6829aac0663ec",
+   "claim": "By the registered reading, D's evidence stands as step 3 states it.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "interpretive claim about step 3 text",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4"
+  },
+  {
+   "key": "1eedfb6658fdb557",
+   "claim": "Run 2026-12-04 at 0b228558, each run's JSON in research/rcl616_7/gate/ (stdout redirected; the gate writes nothing).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7/gate/clean_20261204.json",
+   "why": "run JSONs exist; commit pin not checkable here",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "21997333905e1aa8",
+   "claim": "It completes c86eda07's exit and uses CL-616's ruled bar.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "c86eda07 and CL-616 bar unreadable without git",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4"
+  },
+  {
+   "key": "3558a7e25b7554a9",
+   "claim": "So the ask is R-CL616-7, recommendation D:",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "recommendation statement, no primary source",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4"
+  },
+  {
+   "key": "3cb4bc3490a4073d",
+   "claim": "Four-step: step 4 of 4",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "document structure claim, no primary source",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4"
+  },
+  {
+   "key": "3ea96b66e622c9fd",
+   "claim": "Declared in experiment_exits as a new trial window, the way R-CL989-1's trial 2 was, so the review cannot lapse silently the way this exit did.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Proposed declaration, not yet built",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "571f297c142781c7",
+   "claim": "The review, seven days after his act, owed by whoever holds F149:",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Future review obligation, no record yet",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "5a48c05363ab078e",
+   "claim": "At the after-week rate (fixed counter: 39 flags over 943 ends in about 13 days) it is about 3 a day.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "39 flags over 943 only in note",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "5d129e574a8a7017",
+   "claim": "Both clear 0.60.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7/gate/clean_20261204.json",
+   "why": "Both measured lower bounds 0.736 and 0.751 exceed 0.60",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "631abebaec508eef",
+   "claim": "A repair would be a new pre-registration, and none is owed while the verdict cannot move: even if both missing flags counted as false, 28 of 33 has a lower bound of 0.691.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7/new_flag_labels.json",
+   "why": "Wilson lower of 28/33 computes to 0.691",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6dafa3e32d5e554d",
+   "claim": "E is the same data a second time. The fixed counter's after-week rows are already a second window.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Argument only in research note",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "6f1ccf3931c3e315",
+   "claim": "Run: clean, seed 20261205 (fresh); Week (true of flagged, lower bound): 83 of 101, 0.736; After the week: 28 of 31, 0.751; K2 double blocks: 0; K3 p5: 0.762; Verdict: GREEN, exit 0; Predicted: GREEN",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7/gate/clean_20261205.json",
+   "why": "all figures match JSON",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7313bd5af40eda13",
+   "claim": "The pilot's 0.90 is inside the week's error (step 1, p 0.155).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "p 0.155 only in research note",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "7376ab28fa4a9082",
+   "claim": "Run: --plant-flip-labels; Week (true of flagged, lower bound): 18 of 101, 0.116; After the week: 3 of 31, 0.033; K2 double blocks: 0; K3 p5: 0.119; Verdict: RED on K1 and K3, exit 1; Predicted: RED on K1 and K3, 18 of 101",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7/gate/plant_flip-labels.json",
+   "why": "18/101, 3/31, RED K1 K3",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7d5855133c50490a",
+   "claim": "That is code, built at the review's landing, not before his word.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Future build statement",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "8866bc885bd0c240",
+   "claim": "The 13 adjudications and the 7 new flags were read by A5 alone, stated.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Only research note states it",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "8a1f2523adc30dbf",
+   "claim": "Why D over C. Powers (A, the opposing source) found hard stops beat soft notes in 3 of 4 trials.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Powers finding cited only in note",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "8d9d7a0cbf688e98",
+   "claim": "the miss rate's point estimate is over 0.318.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Planned revert condition",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "909691817eeda1a5",
+   "claim": "One counter (with CL-1062's one fix) was read on one record.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Only research note states it",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "913adb78e4eb45fd",
+   "claim": "One deviation, recorded and not repaired (R3). The clean run counted 5 of the 7 transcript-only flags, where 7 were registered (new_flags_counted 5).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7/gate/clean_20261204.json",
+   "why": "new_flags_counted 5; labels file lists 7",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "9a646934def3863a",
+   "claim": "The effect: the after-week cell reads 28 of 31 (lower bound 0.751) where 29 of 33 (0.727) was predicted.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7/new_flag_labels.json",
+   "why": "23/26 plus 6/7 gives 29/33; bounds recomputed",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "9f2bd20faeaffcc9",
+   "claim": "C is kept inside D: the bare-yes note is the only check that fires at the moment of harm, and costs about 45 tokens.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "45-token cost only in note",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "ab167e43b5d10a9a",
+   "claim": "The workaround risk (Powers, E) needs a measure, or blocking could look like a success while it hides asks. Registered in step 4: re-sample 60 unflagged ends after one week of blocking, on the same pool rule.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Re-sample registration stated only in note",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "b4ab806c0f5afd82",
+   "claim": "The week reads 83 of 101, lower bound 0.736.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7/gate/clean_20261204.json",
+   "why": "week [83,101], week_lower 0.736 recorded",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b55c65506220dd2b",
+   "claim": "On the ruled reading, the rate holds.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7/gate/clean_20261204.json",
+   "why": "Both lower bounds meet the ruled 0.60 bar",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c65e0fcf44e3cc31",
+   "claim": "Run: clean, seed 20261204; Week (true of flagged, lower bound): 83 of 101, 0.736; After the week: 28 of 31, 0.751; K2 double blocks: 0; K3 p5: 0.752; Verdict: GREEN, exit 0; Predicted: GREEN",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7/gate/clean_20261204.json",
+   "why": "all figures match JSON",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c7686b79ac49bad9",
+   "claim": "No code changes: the block mode is built, and CL-1062's fix (bea114e9) is on HEAD.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "bea114e9 not found in ledger; git unavailable",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "dfd8017f7786bece",
+   "claim": "The fixed counter after the week reads 29 of 33, lower bound 0.727.",
+   "verdict": "LEAD",
+   "said": "WRONG",
+   "file": "research/rcl616_7/gate/clean_20261204.json",
+   "why": "Measured after-week is 28 of 31, 0.751, not 29/33",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03",
+   "override": "the checker read WRONG on a note-only source"
+  },
+  {
+   "key": "e4c7598ad4dddcac",
+   "claim": "the blocks' Wilson lower bound is under 0.60 (the ruled bar);",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Planned revert condition",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "e679367dec1640b6",
+   "claim": "About 14 blocks a day at the week's rate is about 8M mostly cached tokens a day, 1.4M of them on false blocks.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Token estimates appear only in research note",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "ea08bcdf87b02626",
+   "claim": "Run: --plant-double-block; Week (true of flagged, lower bound): as clean; After the week: as clean; K2 double blocks: 127; K3 p5: 0.752; Verdict: RED on K2, exit 1; Predicted: RED on K2",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7/gate/plant_double-block.json",
+   "why": "127 double blocks, RED K2, rest as clean",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ecf1d0ac305e2eff",
+   "claim": "What would change it. If Hussain weighs about 8M cached tokens a day as too dear, C alone is the fallback.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Conditional fallback, a judgement",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "ee069d157e3a9d23",
+   "claim": "Run: --plant-prefix-counter; Week (true of flagged, lower bound): 83 of 101, 0.736; After the week: 26 of 67, 0.280; K2 double blocks: 0; K3 p5: 0.752; Verdict: RED on K1, exit 1; Predicted: RED on K1, about 0.28",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/rcl616_7/gate/plant_prefix-counter.json",
+   "why": "26 of 67, 0.28, RED K1",
+   "run": "0525bef7-6079-4c9d-8ee9-37409d71dcd4",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f0dd6fb101ca7aca",
+   "claim": "It is a settings write, so it is his to type, as the wiring was (679fd0bb).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL616-7-stop-hook-exit-four-steps.md",
+   "why": "Recommendation; 679fd0bb commit not confirmed",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  },
+  {
+   "key": "f4d5afe059e5c757",
+   "claim": "The ledger already carries one he ruled for this same row (CL-616): \"a model holds a judgement role only when the Wilson 95% lower bound of its pass rate on the drawn history cases is at least 0.60\" (dated note, 2026-11-10, ledger line 9705",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Line 97059 dated note carries quoted Wilson 0.60 bar",
+   "run": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a3c9b9a5-3ba0-40c1-9c3b-8606410f8c03",
+   "cost_usd": 0.32792920000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "0525bef7-6079-4c9d-8ee9-37409d71dcd4",
+   "cost_usd": 0.2654642,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-04"
+  }
+ ]
+}
