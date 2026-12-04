@@ -1,0 +1,323 @@
+{
+ "version": 1,
+ "note": "research/R-CL1072-evidence-export.md",
+ "claims": [
+  {
+   "key": "0610f318b7759787",
+   "claim": "T-A stands: the nightly, when the tip differs from the newest export's.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:ffadb58f",
+   "why": "commit states R-CL1072-1 nightly-on-tip-move stands provisional",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "1040742085782832",
+   "claim": "Run: --plant weekly (run_weekly.txt); Seeds (fresh): 1072, 20261204, 1763180847; Result: T-C's median lag exceeded T-A's in every cell (T-C at least 2 days, T-A 0)",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1072/run_weekly.txt",
+   "why": "I2 lag 2-3 versus T-A 0 in all 15 cells",
+   "run": "b91ab409-aab7-4718-9e95-79fce5b57b35",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "162f8594f26268a6",
+   "claim": "GREEN, no plant: I1 holds on every seed at every k.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1072_export_policy.py",
+   "why": "R24 green: no plant, I1 holds every seed, every k",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "16642a0169b62bf1",
+   "claim": "The gate is scripts/mc_cl1072_export_policy.py.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1072_export_policy.py",
+   "why": "script exists and is the CL-1072 gate",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "1c670bf8834cbf89",
+   "claim": "The draws use fixed seeds and a fresh one.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1072_export_policy.py",
+   "why": "fixed seeds 1072, 20261204 plus os.urandom fresh seed",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "2164b1a276511e14",
+   "claim": "CHANGED.txt reads by date, not against the previous export. Each export records, per area, a digest of its stores' sha256 values (from the manifest, not the zip bytes) and the date of the export in which that digest last changed, carried fr",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1072-evidence-export.md",
+   "why": "no CHANGED.txt code exists; gate simulates last_changed only",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "2803d40778fa8373",
+   "claim": "N = 7, chosen a priori. One export a snapshot day keeps about a week.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_cl1072_export_policy.py",
+   "why": "RETAIN=7 matches; a-priori rationale only in note",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "3122c6d4d623c9b7",
+   "claim": "2026-12-04).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1072/run_none.txt",
+   "why": "header range ends 2026-12-04",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "32c63ba4567017b5",
+   "claim": "Simulation leg: scripts/mc_cl1072_export_policy.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1072_export_policy.py",
+   "why": "script is the simulation leg and exists",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "3a80b3fd83a5053f",
+   "claim": "I3 is material for the plant and not for the recommendation. Under the previous-export reading, an upload a week or more apart would need an export N = 7 has already pruned (up to two thirds of uploads at k = 7).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1072/run_previous.txt",
+   "why": "pruned share 0.667 at k=7; pruning logic matches",
+   "run": "b91ab409-aab7-4718-9e95-79fce5b57b35",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "3e86696421990154",
+   "claim": "That matches the ruled weekly snapshot cadence (addendum 665), so a week's exports are always on disk beside the branch.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-167 ruled weekly snapshots; addendum label 665 looks off",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "4a723e078abd6a0f",
+   "claim": "RED, --plant weekly: the T-C trigger.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1072_export_policy.py",
+   "why": "plant weekly uses exports_weekly, the T-C trigger",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "594ccc15478c4992",
+   "claim": "Run: --plant previous (run_previous.txt); Seeds (fresh): 1072, 20261204, 2033980510; Result: I1 failed in 11 of 15 cells, with 1 to 5 missed uploads a cell. It failed at every k >= 2 on at least one seed, and never at k = 1",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1072/run_previous.txt",
+   "why": "11 of 15 cells miss; k>=2 fails; k=1 never",
+   "run": "b91ab409-aab7-4718-9e95-79fce5b57b35",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "5e11df6392df695e",
+   "claim": "T-B is out. It couples the ledger's commit route to a 21 s zip and a disk, against addendum 411's \"modular\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1072-evidence-export.md",
+   "why": "21 s zip unverified; 411 says modular; design note only",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "7fae874e03abd28c",
+   "claim": "T-C is out. It runs up to 7 days stale against a branch that moves almost daily.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1072/run_weekly.txt",
+   "why": "weekly plant lags 2-3 days versus 0 for daily",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "81e86eef9c69c109",
+   "claim": "Not more than 7: the branch, not the exports, is the history (step 2).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1072-evidence-export.md",
+   "why": "design rationale, no primary source",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "88713bf13d12c913",
+   "claim": "CL-167 (addendum 665): the snapshot route, the evidence branch and \"ledger citations point at the snapshot\" are unchanged.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-167 ruling text matches; addendum number label suspect",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "8aa1a770a6db76c7",
+   "claim": "Not N = 3: after step 2 nothing NEEDS an old export, but a person comparing two exports by hand (the way the hand archive was made and read) has a week, not three days.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1072-evidence-export.md",
+   "why": "design rationale, no primary source",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "9476e41fb81d338b",
+   "claim": "Run: unplanted (run_none.txt); Seeds (fresh): 1072, 20261204, 1550180635; Result: I1 held in all 15 seed×k cells. I2 median lag 0 days in every cell. I3 pruned share 0 to 0.667 (k = 7 on seed 20261204, 3 uploads)",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1072/run_none.txt",
+   "why": "seeds, I1 held, lag 0, pruned 0 to 0.667 match",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "96f374a00220ce83",
+   "claim": "RED, --plant previous: CHANGED read against the previous export only.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1072_export_policy.py",
+   "why": "plant previous compares against ex[i-1] only",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "9a9e104548f05a9d",
+   "claim": "\"Never write into the repo or the vault\" (the ask) is held by the export root, which sits outside both.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1072-evidence-export.md",
+   "why": "export root unbuilt; design intent only",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "a4b9c2850a7010fc",
+   "claim": "The previous plant never failed at k = 1. Daily uploads skip nothing, which is why the ask's own wording (\"changed since the last export\") would have looked right in a test with daily uploads.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1072/run_previous.txt",
+   "why": "k=1 shows 0 misses on all seeds, daily uploads",
+   "run": "b91ab409-aab7-4718-9e95-79fce5b57b35",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "a7587da09075141a",
+   "claim": "The hand archive (evidence-live-stores_2026-12-04/, unmarked) is never touched.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1072-evidence-export.md",
+   "why": "no archive dir found; intent only in note",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "ae0dc8a9807813e4",
+   "claim": "Hussain's uploads are drawn per day with probability 1/k, for k in {1, 2, 3, 5, 7}. That is a priori: the row gives no cadence.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1072_export_policy.py",
+   "why": "rng.random()<1/k, KS=(1,2,3,5,7), a priori comment",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "aebb397efa869ff5",
+   "claim": "All three were run once, at the pinned tip 429fb57e (117 snapshots, 2026-10-12 ..",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1072/run_none.txt",
+   "why": "header: tip 429fb57e355b, 117 snapshots, all three runs",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c6a8c39adf3afede",
+   "claim": "I1 must fail at some k >= 2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1072_export_policy.py",
+   "why": "R24 red criterion: I1 must fail at some k>=2",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "c762b6195f1584c3",
+   "claim": "At 78 MB each that is about 550 MB against 1.7 TB free.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1072-evidence-export.md",
+   "why": "78 MB and 1.7 TB free not checkable here",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "cd9bdb6a0f042d5d",
+   "claim": "Each run's whole output was committed under research/cl1072/.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:ffadb58f",
+   "why": "commit says outputs kept under research/cl1072; files present",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13"
+  },
+  {
+   "key": "d3467ec34e466867",
+   "claim": "Verdict, by the pre-registered rule: PASS. The GREEN twin held everywhere, and both RED plants failed as registered.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1072_export_policy.py",
+   "why": "registered rules match green held, both plants failing",
+   "run": "b91ab409-aab7-4718-9e95-79fce5b57b35"
+  },
+  {
+   "key": "e560a538ad5fa7e9",
+   "claim": "R-CL1072-1 stands as recommended in step 3 (T-A plus the tool, N = 7, CHANGED by last-changed date), PROVISIONAL.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1072-evidence-export.md",
+   "why": "recommendation and PROVISIONAL status only in research note",
+   "run": "b91ab409-aab7-4718-9e95-79fce5b57b35"
+  },
+  {
+   "key": "f42b32190e4c1fb5",
+   "claim": "From step 1: 32 snapshot days in 54, and one export each.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1072/run_none.txt",
+   "why": "31 uploads at k=1 gives 32 days; span 54 days",
+   "run": "c6855d7f-7ec2-41c7-b335-ac699184be13",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "fddb5e6a6d215960",
+   "claim": "Under the by-date reading no upload reads an old export, so N = 7 is a convenience, not a dependency.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1072_export_policy.py",
+   "why": "by-date U uses current export's last-changed map",
+   "run": "b91ab409-aab7-4718-9e95-79fce5b57b35"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c6855d7f-7ec2-41c7-b335-ac699184be13",
+   "cost_usd": 0.4005634,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "b91ab409-aab7-4718-9e95-79fce5b57b35",
+   "cost_usd": 0.2985994,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 7,
+   "as_of": "2026-12-04"
+  }
+ ]
+}

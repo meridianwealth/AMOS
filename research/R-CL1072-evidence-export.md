@@ -334,3 +334,22 @@ date), PROVISIONAL.
 They disagree on retention. Step 2's rolling-backup source argues for a longer window, and the replay shows
 the window is not load-bearing under the by-date reading. N = 7 is kept a priori, and the branch, not the
 exports, is the history.
+
+## 7. Step 4 — pre-registration again, naming its gate (written after section 5's run, before any re-run)
+
+**Why again:** `tools/ask_readiness.py` read G1: *"the pre-registration (d54a2b9b) names no gate script"*.
+That is true. Section 4 fixed every invariant, plant and verdict, but named the gate only in step 3's form.
+Section 4 and section 5 stand as written, and are not repaired in place. This section re-registers the same
+test with its gate pinned. The run under it is the run of record.
+
+- **Gate:** scripts/mc_cl1072_export_policy.py, at blob b7b43be5c43156b2c3c047cfdc9b9f1850568dbf (committed alone at 41d79e70, after d54a2b9b). It
+  is unchanged since.
+- **Read:** the live tree's evidence/live-stores, pinned at 429fb57e355b7b3842fd479a702e10d89173bd5f, the
+  gate's PINNED_TIP.
+- **Seeds:** 1072 and 20261204 fixed, plus a fresh one drawn by the gate and recorded.
+- **Invariants:** I1, I2 and I3 exactly as section 4 states them.
+- **Plants:** `--plant previous` and `--plant weekly`, exactly as section 4 states them.
+- **Verdicts:** PASS, FAIL and VOID exactly as section 4 states them.
+- **What the run of section 5 tells this one:** that run is known, so this re-run cannot be blind to its
+  result. What it can still show is that the verdict holds on a FRESH seed. A fresh-seed failure of I1 in the
+  unplanted run is a FAIL, whatever section 5 read.
