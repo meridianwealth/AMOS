@@ -1,0 +1,557 @@
+{
+ "version": 1,
+ "note": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+ "claims": [
+  {
+   "key": "08d935d23c0f2e51",
+   "claim": "His answer: acknowledgement NOT signed; Act: sign it (free, his act); What the record then says: probe's next in-session read decides: R → 1045 (ii) is owed; D → row below applies",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Hypothetical answer table row; no source settles it",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "0b620442fb35cb1b",
+   "claim": "Only a crash smoke ran before the gate's commit (seed 1, 200 and 3 worlds, its figures not read).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "why": "Only the research note states the smoke run; git unavailable",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "0b74cf92ad88b68c",
+   "claim": "So section 3.2's absence 1 reads \"a realtime matched-venue record in OPEN, MID and CLOSE\", which is CL-286's trigger, itself unreachable while X23 stands if A3 holds.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "why": "Section 3.2 wording appears only in the note",
+   "run": "bb87031f-f8cd-4c95-8a3d-743567bf01fb"
+  },
+  {
+   "key": "0e05b5e4d18d6717",
+   "claim": "Scenario coverage (drill step 13): step 2's research covered the U shape (T3), the L shape (T2) and hour-of-day variation on a 24h venue (T1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "why": "Scenario-coverage statement is only in the note",
+   "run": "bb87031f-f8cd-4c95-8a3d-743567bf01fb"
+  },
+  {
+   "key": "0e272b4da485751c",
+   "claim": "Fallback (if he declines the checks): 1045 stands as ruled, with its text corrected by dated note: the free feed was recorded as held on 2026-09-30 (454), so \"enable\" is not an act still owed.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger shows the ruling on enabling the feed; 454 not read",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "11c07e26809871e8",
+   "claim": "Pre-registration 092d78a0; gate scripts/mc_f85_four_steps.py committed alone at ee70a192, unedited since.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_f85_four_steps.py",
+   "why": "Script exists; commit hashes and edit history unchecked",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "14c4028086ddef90",
+   "claim": "Absences 2 and 3 are unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "why": "Only the note says absences 2 and 3 are unchanged",
+   "run": "bb87031f-f8cd-4c95-8a3d-743567bf01fb"
+  },
+  {
+   "key": "1d16393e17b19fd4",
+   "claim": "Cell: U r = 2, N = 20; RT: 1.000 / 1.000; DL_STAMP: 1.000 / 1.000; DL_CORR: 1.000 / 1.000; STORE: 0 / 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "U2.0 N=20 all 1.0, STORE 0",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "214fa3aedb72cc77",
+   "claim": "The gate's exit 1 is recorded, not repaired: Q-GREEN was a twin that was predicted green and fell red.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "Record shows exit 1 and Q-GREEN false on both seeds",
+   "run": "bb87031f-f8cd-4c95-8a3d-743567bf01fb"
+  },
+  {
+   "key": "23bea31c27f98b1a",
+   "claim": "Arm: TABLE (recommended); e = 0 (85 / fresh): 0.931 / 0.934; e = 0.05 (85 / fresh): 0.904 / 0.911",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "TABLE figures match all four values",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "247c7f2dd06124fe",
+   "claim": "Q-GREEN FAILS and Q-C2 is NOT MET: placed by the estate's 15 minutes, the delayed record still reads a FLAT day as shaped at 0.08 to 0.16, above 0.07, and worse with more days.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "FLAT DL_CORR 0.082-0.156, rises with N, Q-C2 false",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "257841db26aa2838",
+   "claim": "So A3 is the likeliest cause and A1 the least, but both rest on one B source whose seller gains from API data sales, and the two checks cost nothing.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Relies on unread stores and a single B source",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "2b3f92302419f1c3",
+   "claim": "P(not Pro) 0.393 / 0.377;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "not_pro 0.393/0.3768 match",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "36289cc0659b430a",
+   "claim": "R-CL797-1: absence 1 is settled as a REALTIME record in every phase. A delayed record cannot stand in even for detection: its size fails under the stated delay band.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "why": "Only the note states this; the ledger has it provisional, not ruled",
+   "run": "bb87031f-f8cd-4c95-8a3d-743567bf01fb"
+  },
+  {
+   "key": "375a80b8765e6ba5",
+   "claim": "Arm: P-RED: TABLE with answers flipped at 0.5; e = 0 (85 / fresh): 0.735 / 0.743; e = 0.05 (85 / fresh): —",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "P-RED TABLE 0.7345/0.7425 rounds to claim",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "3ac668540b4912fd",
+   "claim": "Gate exit 1: Q-GREEN fails on both seeds (below).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "exit 1; Q-GREEN false both seeds",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "3c593c23d3b0f384",
+   "claim": "The scenario's instrument against its words: the harness drives BTC-USD at UTC hours (M7) while the words say open / mid / close, and 491 reads the words as excluding any 24h venue.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Harness and addendum 491 not read",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "44486541d5d483ab",
+   "claim": "Settings > Market Data Subscriptions: is Market Data API Acknowledgement signed (A1)?",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "A question asked; ledger records it as ASKED R-CL286-3",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "4bdefc473c8648e2",
+   "claim": "Cell: FLAT, N = 5 (85 / fresh); RT: 0.046 / 0.062; DL_STAMP: 0.516 / 0.504; DL_CORR: 0.090 / 0.082; STORE: 0 / 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "FLAT N=5 values all match",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "4c6fc06ac035a388",
+   "claim": "Arm: ENABLE (1045 (a) as ruled); e = 0 (85 / fresh): 0.039 / 0.037; e = 0.05 (85 / fresh): 0.039 / 0.037",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "ENABLE 0.039/0.037 at both e",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "529c54a18e5e0ba4",
+   "claim": "Predictions: posterior P(s, the free feed never reaches the Web API | stores) = 0.672 / 0.680 (> 0.5, as predicted);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "posterior_s 0.6717/0.6801; prediction true",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "565f012519dcec48",
+   "claim": "It is named so the record shows where A3 leads, and it is his to raise by its own route.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Rationale wording; no primary source",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "585921a53ac02ade",
+   "claim": "The recommendation stands: E2-3 stays OPEN on the three absences, no build.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "why": "Recommendation stated only in the note; ledger says not ruled",
+   "run": "bb87031f-f8cd-4c95-8a3d-743567bf01fb"
+  },
+  {
+   "key": "5dc9ddc2d65a198b",
+   "claim": "Cell: L r = 2, N = 20; RT: 0.998 / 1.000; DL_STAMP: 1.000 / 1.000; DL_CORR: 1.000 / 1.000; STORE: 0 / 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "L2.0 N=20 RT 0.998/1.0, others 1.0",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "5eee54be3964a83c",
+   "claim": "His answer: both in order; Act: none; What the record then says: A3 stands: the free Cboe One / IEX feed does not reach the Web API (S2, B). No free act turns the grade. 1045's trigger is unreachable while X23 (562, \"no spend occurs\") stand",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger confirms no-spend ruling; Web API claim unconfirmed",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "61babfa4221c4cfa",
+   "claim": "Fallback: B1 as provisionally recorded under addendum 1521 (restated absence without absence 3), with the contradiction between M7 and 491 carried in its text.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1521 not read",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "668ddb996918d29a",
+   "claim": "Arm: WAIT; e = 0 (85 / fresh): 0.000 / 0.000; e = 0.05 (85 / fresh): 0.000 / 0.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "WAIT zero throughout",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "67f4661a12728740",
+   "claim": "The cause is the pre-registered world itself: IBKR's delay is a band (15 to 20 min) and a constant correction leaves quotes stamped in the session's first minutes carrying the pre-open.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "why": "Causal explanation appears only in research note",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "692854828dcac88c",
+   "claim": "the fixed seed reproduces.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "reproduces true",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "6b727de7f9f5bd9f",
+   "claim": "Four-step: step 4 of 4 (step 3 committed d7ceda56)",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Git denied; commit d7ceda56 unchecked",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "710549e3fc833876",
+   "claim": "B2 is barred by 562 and spread_monitor's KNOWN_GAPS and is a new number;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "spread_monitor KNOWN_GAPS not read",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "71696c5548a6fae8",
+   "claim": "Cell: U r = 2, N = 5; RT: 1.000 / 1.000; DL_STAMP: 0.998 / 0.998; DL_CORR: 0.986 / 0.988; STORE: 0 / 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "U2.0 N=5 values all match",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "795e8348be5917f6",
+   "claim": "Part Q covers U and L; the 24h-venue case is not simulated, because it bears on absence 3, which goes by §46.3's route and not this ask.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "why": "Only the note says the 24h-venue case was not simulated",
+   "run": "bb87031f-f8cd-4c95-8a3d-743567bf01fb"
+  },
+  {
+   "key": "843830b26ca01449",
+   "claim": "The ask adds TABLE3's measured 0.07 as an option he may take for free (read whether the feed is listed), not as the recommendation, because P-C3 held.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "why": "Artifact confirms P-C3 true; ask wording only in note",
+   "run": "bb87031f-f8cd-4c95-8a3d-743567bf01fb"
+  },
+  {
+   "key": "8de25a1770389976",
+   "claim": "Not asked: re-opening X23 (A4).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Statement of what is not asked; no source",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "9685614fc62521fb",
+   "claim": "These rest on the a-priori draw of section 4.1 and say only that our stores move the reading toward A3, not that A3 is shown.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "why": "Interpretive caveat only stated in research note",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "9d59b60a630586ea",
+   "claim": "What each answer decides (the probe built at a05c017e reads the grade after any act, E pre-registered in research/R-CL286-entitlement-reader.md s8):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger 116344 records probe built at a05c017e",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "9db312804db527b3",
+   "claim": "Matched-venue observations in every phase the scenario compares (OPEN and CLOSE as well as MID).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Scenario requirement wording; no source read",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "aeb18a728e804a8f",
+   "claim": "No option is added here that step 1 did not break; the refinements below combine step-1 options into one ask.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Proposal wording about option structure; no primary source",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "b26ed989fca7140f",
+   "claim": "P-C1 MET, P-C2 MET (TABLE beats ENABLE by 0.87), P-RED RED as required and P-GREEN green.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "P-C1, P-C2, P-RED, P-GREEN true; gap ~0.87",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "c1aefa8c1f13b800",
+   "claim": "Cell: FLAT, N = 20; RT: 0.046 / 0.048; DL_STAMP: 0.940 / 0.940; DL_CORR: 0.128 / 0.156; STORE: 0 / 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "FLAT N=20 values all match",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "c2476c348a91bdcc",
+   "claim": "Arm: TABLE3 (a third check: feed listed); e = 0 (85 / fresh): 1.000 / 1.000; e = 0.05 (85 / fresh): 0.952 / 0.954",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "TABLE3 1.0/1.0 and 0.952/0.954 match",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "cae587cae877d5a8",
+   "claim": "Our stores hold none in OPEN or CLOSE (M4).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Store contents (M4) not examined",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "ccc858ec0abd98e2",
+   "claim": "P(feed not held) 0.138 / 0.135.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "not_held 0.1381/0.1347 match",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "cd572cd9c58330df",
+   "claim": "Record artifacts/mc_f85_four_steps/run_85_2026120300.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "Record file exists with seed 2026120300",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "d0378abe50be013a",
+   "claim": "Q-C1 MET, Q-C3 MET (STORE detects nothing in any cell), Q-RED RED as required (a delayed quote placed at its stamp reads a flat day as shaped 94% of the time at N = 20).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "Q-C1,Q-C3,Q-RED true; DL_STAMP 0.94",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "d0d1b6746e602ea2",
+   "claim": "P(acknowledgement unsigned | stores) = 0.399 / 0.385 (< 0.5, as predicted);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "ack_unsigned 0.3988/0.3845; below 0.5",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "d7f50d7093b241a0",
+   "claim": "Whether a DELAYED quote, placed by its delay, can serve as such an observation is the step-4 question; even if it can, 562 bars a delayed quote from pricing (\"a delayed quote may never reach a cost registry at all\"), so it could serve detec",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Quote at 67372 matches; step-4 and 562 number unconfirmed",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "dba115cec7f1ff0e",
+   "claim": "His answer: plan is Lite, or the condition unmet; Act: none asked here (a plan change is his, not an engineering ask); What the record then says: CL-286's trigger cannot fire on this account; recorded",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Hypothetical answer table row; no source settles it",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "e243c4d6d017a043",
+   "claim": "Its stated absence is restated, replacing \"no matched-venue intraday equity quote exists\" (false for US names, M1/M4), with three absences, each with its owner:",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Restated absence is a proposal; M1/M4 not read",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "e68448f21be15d63",
+   "claim": "T1 shows the hazard on a 24h venue by hour, and T2 contests the close.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "T1/T2 results not read",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "e9e1722ed7a5072c",
+   "claim": "R-CL286-3: unchanged. TABLE clears its bars and ENABLE, the act 1045 asked for, reaches the right conclusion in 4% of the worlds our stores allow.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F85-four-steps-CL286-3-CL797-1.md",
+   "why": "ENABLE 4% matches record; unchanged disposition only in note",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "eef3e77f19acf93d",
+   "claim": "Settings > Account: is the pricing plan IBKR Pro (A2;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "A question, answer not recorded in readable source",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "f29499524df2dc8b",
+   "claim": "B1 omits absence 3 (M7, 491, T1);",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Option description, no source",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "f558de24df74a53e",
+   "claim": "USD 500 above data costs is the stated condition)?",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Question fragment; condition stated only via ledger ask",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "fa0f798052723308",
+   "claim": "Seeds 85 and 2026120300;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "Seeds fixed 85 and fresh 2026120300 recorded",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  },
+  {
+   "key": "fe68a455be933a7d",
+   "claim": "RECOMMENDATION. E2-3 stays OPEN.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Recommendation, not a checkable fact",
+   "run": "089f4ba7-8378-4b45-8d1b-1a782eba476a"
+  },
+  {
+   "key": "ff17983f2afb32ba",
+   "claim": "P-C3 MET (TABLE3 − TABLE = 0.069 / 0.066 at e = 0, ≤ 0.10): the third check is not required by the pre-registered bar, but it is worth 0.07 of correct conclusions at no cost, which the ask states.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f85_four_steps/run_85_2026120300.json",
+   "why": "Differences 0.069/0.066; P-C3 true",
+   "run": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "089f4ba7-8378-4b45-8d1b-1a782eba476a",
+   "cost_usd": 0.3077288,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "3cf6ad17-c49d-4576-80ee-6b4cd61765f9",
+   "cost_usd": 0.3025552,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "session_id": "bb87031f-f8cd-4c95-8a3d-743567bf01fb",
+   "cost_usd": 0.29261509999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 8,
+   "as_of": "2026-12-03"
+  }
+ ]
+}
