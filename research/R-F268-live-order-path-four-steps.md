@@ -454,3 +454,37 @@ Inputs are read-only from the live tree: `data/cache/BTC-USD_CC_1h.csv`,
 **GREEN** only if CX1-CX3, CZ1-CZ2 and CH1-CH2 hold for both fixed seeds **and** the fresh seed.
 Any failure is reported with the arm, seed and cell that failed. A failed CX1 or CZ1 turns that
 recommendation over as §3.3 states; it is not re-tuned.
+
+## 5. Step 4a, amended pre-registration (before the gate is committed; after a smoke run)
+
+**Disclosure.** A `--quick` smoke of the uncommitted gate was run. It is not a run of record. At
+4,000 worlds, seed 20261204, arm Z read as follows:
+* **Z2** covered the mean **0.858** (normal) and **0.787** (skew) at 10 looks, and **0.94** (normal)
+  and **0.896** (skew) by 1,000 looks.
+* **Z3 (the shipped sequence)** covered **0.787** on skew at 10 looks, though only 370 worlds had
+  stopped by then, and **0.966-0.980** from 50 looks on.
+* **Z1** covered **0.880-0.900** on skew.
+
+Arms X and H read as pre-registered. **The smoke shows that §4's arm Z metric is not the gate's
+own claim.** `promotion_judge.shortfall_ci_gate` is a PRECISION criterion (`scripts/mc_anytime_valid_gate.py`,
+docstring: *"not a significance test but a PRECISION criterion"*). It certifies that the 95%
+half-width is within 0.25 of the dial, and 615 §5's 0.990 measured that claim. Mean coverage at
+a data-dependent stop is a different claim: the one T-R3 REPORTS.
+
+**What changes, and what does not.**
+* **CZ1 and CZ2 stand exactly as registered**, are judged, and enter the verdict. Nothing about
+  them is relaxed.
+* **One criterion is ADDED, and it was added after the smoke:**
+  * **CZ3 (the gate's own claim):** for each arm, the share of stopped worlds whose **true**
+    95% half-width at the stop (1.96 times sigma over root n, sigma = 1 known) is at or below the
+    limit. For Z2 it must be **>= 0.95** at every horizon, for every distribution and seed. It is
+    reported for all three arms.
+* **Z1 under CZ3 is reported, not judged as a plant.** Its role as the plant stays with CZ2.
+* The verdict line reports CZ1, CZ2 and CZ3 each on its own. **Where CZ1 fails and CZ3 holds,
+  that is reported as the finding: the stopping rule certifies precision, and the interval it
+  reports does not cover the mean at 95% at a data-dependent stop.** It is not resolved by
+  choosing the passing metric.
+* The overall GREEN still needs CZ1 and CZ2, as registered. CZ3 is added to that requirement, and
+  removes nothing from it.
+* A numerical fix with no effect on any figure: n = 1's sequence width is set to infinity before
+  it is multiplied by a zero sd. Under the n >= 30 floor no world could stop there.
