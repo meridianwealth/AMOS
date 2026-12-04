@@ -119060,3 +119060,24 @@ FILES.
 - `research/R-CL990-1-breach-cures-four-steps.md` (sections 10 to 12).
 - `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (door lines).
 - `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1601 — F118 / CL-1022 CURED by the bollinger memo: mc_f102_averaged_trading run alone GREEN in 10,733.2 s under its 13,005 s budget, with no build of its own (session A7, worktree wt-A7, 2026-12-04)
+
+**Measured** (research/R-CL990-1-breach-cures-four-steps.md section 13, 38b4f598). f102 was run alone through `gate_copy.run` at f8c6f5ea, which carries 67bacae0's `r_bollinger_squeeze` memo, with nothing else of mine running. Result: **GREEN in 10,733.2 s** (I1-I7 OK). Before the memo it took 19,124.6 s at e4d853e8. The budget is 13,005 s, so the margin is 17%.
+
+- The build of addendum 1600 moved this verdict too, as section 11 predicted: f102 uses the same rule. CL-1022 needs no build of its own.
+- Limit: the earlier run partly overlapped my own diagnostic, so the 1.78x is an upper bound on the memo's share. The under-budget verdict does not depend on it.
+
+**R-CL990-1's G-GROWN rows now:**
+- CL-1021 cured (addendum 1600);
+- CL-1022 cured (here);
+- CL-1024 cured (addendum 1547, re-scored at e4d853e8);
+- **CL-1023 (mc_hunt_by_shape) is the one left.**
+
+RULINGS: none yet; none needed. R-CL1021-1 stays PROVISIONAL, waiting on CL-1060 (A6) for ask_readiness READY.
+
+LEFTOVERS:
+- CL-1023 (mc_hunt_by_shape), the last G-GROWN row — `OPEN — in this cluster`
+- CL-1060 (ask_readiness G1), A6's — `PEER — owned by A6`
+
+FILES. `research/R-CL990-1-breach-cures-four-steps.md` (section 13). `MILESTONE_LEDGER.md` (this addendum).
