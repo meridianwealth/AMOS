@@ -1,0 +1,515 @@
+{
+ "after_run": {
+  "rc": 0,
+  "seconds": 7154.8,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 7186.6,
+  "stderr_tail": ""
+ },
+ "appeared": [
+  "HC.governance.assignments.REOPENED.F34-LIVENESS-SCOPE",
+  "HC.governance.assignments.UNOWNED_ITEM.CR-SCREEN-CORE"
+ ],
+ "base": "49bb0279",
+ "base_sha": "49bb0279",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the working tree",
+ "before_run": {
+  "rc": 0,
+  "seconds": 6576.9,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/governance/accepted_reds.py",
+  "adaptive_apex/governance/ask_readiness.py",
+  "adaptive_apex/governance/backup.py",
+  "adaptive_apex/governance/fold_notes/F104-NO-BACKUP.json",
+  "adaptive_apex/governance/gate_report.py",
+  "adaptive_apex/governance/id_registry.py",
+  "adaptive_apex/governance/launcher.py",
+  "adaptive_apex/health/benchmark.py",
+  "adaptive_apex/health/store_liveness.py",
+  "adaptive_apex/research/queue_ab.py",
+  "scripts/daemon_manager.py",
+  "scripts/loop_background.py",
+  "scripts/mc_cl780_2_panel_alarm.py",
+  "scripts/mc_cl920_shadow_exit.py",
+  "scripts/mc_cl973_1_accuracy.py",
+  "scripts/mc_rcl768_1_wrapped_enforce.py",
+  "scripts/run_backup.py",
+  "scripts/run_health_checker.py",
+  "tests/test_cl1038_backup_readonly_clear.py",
+  "tests/test_cl1042_g1_reads_heading.py",
+  "tests/test_cl474_accepted_reds.py",
+  "tests/test_cl780_panel_alarm_adopted.py",
+  "tests/test_cl780_regime_stall_proof.py",
+  "tests/test_cl875_gics_vintage.py",
+  "tests/test_cl935_launcher.py",
+  "tests/test_cl975_queue_ab.py",
+  "tests/test_one_register.py",
+  "tools/fold_clusters.py",
+  "tools/launcher.py",
+  "tools/nightly_phases.py",
+  "tools/queue_ab_readout.py"
+ ],
+ "moved": {
+  "ARCH.append_only.P803A.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.activity_stamps.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.adversarial_runs.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.agent_events.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.append_only_changes.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.ask_plants.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.asks.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.assignments.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.attempts.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bar_refresh.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bar_ticks.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.batches.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bg_bucket_verdicts.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bg_convention_revalidation.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bg_events.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bg_failures.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bg_hunt_allocation.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bg_parked.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bg_passes.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bg_predictions.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bg_progress.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bg_proposals.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.bg_regime_proposals.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.blind_reads.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.chain.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.checker_events.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.claims.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.close_queue.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.closure_acts.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.closure_chain.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.closure_lessons.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.consumed_bars.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.convention_recheck.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.coordinator_checks.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.cross_asset_regime_calls.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.disk_free.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.drift_surveys.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.external_discoveries.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.false_alarms.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.fetch_memory.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.figure_checks.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.fill_capture_runs.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.fill_capture_voids.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.fills_unattributed.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.findings.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.forward/telemetry.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.freeze_board_history.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.funnel_history.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.g3_resolutions.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.gate_verdicts.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.governance/backup/runs.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.handoffs.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.harness_runs.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.harness_runs_sources.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.holder_restatements.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.holdout_reservations.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.ibkr_cost_previews.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.ibkr_quote_spreads.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.ibkr_session.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.impact_measurements.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.kraken_kappa_samples.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.kraken_kappa_summaries.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.kraken_listing_queue.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.lesson_resolutions.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.lessons.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.lineage.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.loop_stage_snapshots.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.maker_fill_windows.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.milestone_scores.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.opportunity_traces.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.outbox.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.per_instrument_cost.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.pit_replays.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.probe_runs.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.processed.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.promotion_acts.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.prospecting/loop_progress.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.proxy_fidelity.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.reader_events.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.refresh_log.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.refusals.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.regime_loop_calls.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.regime_sizing_shadow.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.registration_record.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.registry.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.release_acts.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.repo_watch.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.reruns.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.review_queue.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.runs/runs.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.runtime_reach.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.screening_register.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.session_notices.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.session_states.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.settled_parks.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.shell_refusals.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.stage_events.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.t0_frozen.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.t0_parity.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.t1_state.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.task_results.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.test_durations.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.tester/loop_progress.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.vendor_slo_counts.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.venue_fee_measurements.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.vintages.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.watcher_cadence.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.weeks.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.window_restarts.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "ARCH.append_only.work_orders.jsonl": {
+   "after": "GREEN",
+   "before": "SKIPPED"
+  },
+  "WATCH.heartbeat": {
+   "after": "RED",
+   "before": "GREEN"
+  }
+ },
+ "noise": [
+  "ARCH.append_only.bg_cost_relook.jsonl"
+ ],
+ "questions_after": 605,
+ "questions_before": 605,
+ "run_on": "2026-12-03",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": [
+  "HC.governance.assignments.RELEASED_OPEN.F38-REJUDGE-DIAL-RACE",
+  "HC.governance.assignments.REOPENED.F112-RELEASE-INTERPRETER-ISOLATION"
+ ]
+}
