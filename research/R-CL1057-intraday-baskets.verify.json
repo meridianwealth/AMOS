@@ -1,0 +1,747 @@
+{
+ "version": 1,
+ "note": "research/R-CL1057-intraday-baskets.md",
+ "claims": [
+  {
+   "key": "00fe0adf5dd18a40",
+   "claim": "Read honestly, that splits (A)'s reason 1 by lane:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "interpretive framing, only research note",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b"
+  },
+  {
+   "key": "015d44dc4eea2ca4",
+   "claim": "No sub-day basket is studied further or built now. The row closes as studied, with its reasons and its re-open conditions on record.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:7c57157d",
+   "why": "only a research recommendation; no recorded close found",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "03b2ee71ea7ad15d",
+   "claim": "That is (C′), offered to Hussain as the one sub-day study worth its cost, and not built here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "offer to Hussain only in research note",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "04202f060366d1d3",
+   "claim": "Its full-span median of 0.91 is the reason to offer it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "rationale for offer, only research note",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b"
+  },
+  {
+   "key": "0477f70c732b1c0b",
+   "claim": "Why not now, whatever the bar size. Every basket, daily included, is refused at KC until a basket KC is designed (c1703b0e).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1344: both baskets refused at KC (c1703b0e)",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "07635b925bf942c5",
+   "claim": "Plant: PLANT_DIVERSIFIED; Fails as required: yes; Figures: H1 breaks at us 15m ma_crossover, us 15m macd and fx 4h divergence: the \"diversification divides cost\" reading puts a basket below its cheapest member",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "H1_breaks lists the three named; fails_as_required true",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "0879c325eb16aa83",
+   "claim": "It was committed alone at 41fdf291 and has not changed since.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:41fdf291",
+   "why": "reflog says committed ALONE; no later edits seen",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95"
+  },
+  {
+   "key": "09b15192921ad9bd",
+   "claim": "Why not 15m or 1h. Cost decides it, and a basket does not change cost.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "basket within member range; medians >1 at 15m/1h",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "0e31c8eb86d785a3",
+   "claim": "(A)'s load-bearing claim is that no sub-day basket of the ruled members clears the corrected cost door at 15m or 1h.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "median basket ratio above 1 at 15m and 1h",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "11435d2774c5d79e",
+   "claim": "They agree that 15m and 1h fail cost on our members (H2; the corrected door, 1.2).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "H2 true for all four sub-day cells",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "150b4f0df527e8a4",
+   "claim": "Then (C′), a pre-registered US 4h measurement, is offered to Hussain.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "offer recommendation, only research note",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b"
+  },
+  {
+   "key": "17eaef11a5ee94ee",
+   "claim": "fx 1h: the reason is no gross edge in any of the 5 families.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "all five fx 1h R_B Infinity; plant H2 stays true",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "18e35318f0ce79e8",
+   "claim": "at that point a US 4h basket of the ruled 3 may be pre-registered as a measurement.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "proposal only in research note",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "1b75f77b2ebfbf2a",
+   "claim": "Lane, bar: US 1h; Families: 13; Median basket ratio R_B: 2.85; Families clearing (R_B <= 1): 2 of 13 (ma_crossover 0.18, ma_cross 0.97); H2 (median > 1.0): holds",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "median 2.85; ma_crossover 0.18, ma_cross 0.97 clear",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "218b79b522f05be0",
+   "claim": "Crypto and non-US baskets stay out, as ruled (c4fe9d04).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "c4fe9d04 note: no non-US basket, no crypto lane",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "22340cb6f75f64c0",
+   "claim": "US 8h is one bar per session day (3.1): a daily basket on 6 years instead of 35, which the daily lane already covers better.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "8h bar count claim only in research note",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "23930332f7a309b5",
+   "claim": "a basket KC is designed and ruled (c1703b0e's own route);",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "no basket KC design or ruling found",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "2e1c8a7f072f6f1d",
+   "claim": "US 15m and 1h, and fx 15m: the cost reason stands.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "zero-cost plant fails H2 in those three cells",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "2e6a78dbd47873ca",
+   "claim": "Why not 4h or 8h.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "section header only in research note",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "37d671abca8c196f",
+   "claim": "It was run once, on the live tree's held caches and stores, and is deterministic, with no seed drawn.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "seeds is empty list; live path recorded",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "3dbadfa76afee33d",
+   "claim": "fx at 15m and 1h had only 5 judged families each.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "fx 15m and 1h each have families: 5",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "477f4d931ab3c2ad",
+   "claim": "The corrected medians at 15m and 1h are 1.1 to 3.7 in every class (1.2).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "gate medians 4.35, 18, inf outside 1.1-3.7",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "4af04d610ad312ed",
+   "claim": "A settled ruling it re-opens: none. c4fe9d04 (no crypto or non-US basket) and c1703b0e (refused at KC) are kept, and R-CL401-1 stays daily (1588).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "c4fe9d04, c1703b0e kept; addendum 1588 daily only",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "4deb9f8d70d9ba0b",
+   "claim": "Lane, bar: US 15m; Families: 13; Median basket ratio R_B: 4.35; Families clearing (R_B <= 1): 1 of 13 (log_corridor 0.38); H2 (median > 1.0): holds",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "13 families, median 4.35, only log_corridor 0.38 clears",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "4eeec02b3e6d102a",
+   "claim": "Re-open conditions: CL-1061 fixed and a basket KC ruled.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "CL-1061 only in research note; no ledger entry",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b"
+  },
+  {
+   "key": "52fea751a1fd1d08",
+   "claim": "US 8h is a daily bar on 6 years.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "8h not in gate record",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b"
+  },
+  {
+   "key": "5cc1ec444c864914",
+   "claim": "0.197%);",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "COST at USD100 0.001968",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "5da0312ddf4deff9",
+   "claim": "What the RED means. The pre-registration set no materiality for a plant that does not fail, so none is invented here.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "pre-registration text on plant materiality not read",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95"
+  },
+  {
+   "key": "5e910eaac69c9184",
+   "claim": "No sub-day basket is studied further or built now.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "recommendation, no ruling in ledger",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b"
+  },
+  {
+   "key": "63bd1e9f6a8af8f6",
+   "claim": "Four-step: step 4 of 4, pre-registration",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:42e18657",
+   "why": "prereg commit exists; 'step 4 of 4' labelling not confirmed",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95"
+  },
+  {
+   "key": "67af072f6acf31f6",
+   "claim": "For US 15m and 1h and fx 15m the reason is cost, which a basket does not change.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "cost is the reason; basket H1 holds",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6c17763e2e0e7ed8",
+   "claim": "The daily lane's premise, \"years or BREADTH\", is met worse by that than by the daily basket the lane already defines (Lo #3: the bars of one span do not stand in for years).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Lo citation and premise not in primary source",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "718c4cb218796750",
+   "claim": "It must recompute the ratio from real rule runs on the ruled members, through basket_lane.basket_returns, at each member's own cost at N/B.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_cl1057_subday_basket_cost.py",
+   "why": "gate script exists; basket_returns use unconfirmed",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "7290e3b1a37d7dda",
+   "claim": "If the median basket clears at 15m or 1h for either lane, (A) is wrong and (B) becomes the study.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "conditional design statement, nothing to check",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "789d171c31d6382e",
+   "claim": "Zero cost would clear them, the real cost does not, and the medians are 2.85 to 18.0.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "medians 4.35, 2.85, 18.0; zero-cost plant clears",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7b0bb9c980a795e6",
+   "claim": "The run record is research/cl1057/gate_run_subday_cost.json, written by the gate and committed as it stood.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "record exists, verdict RED, committed in 7c57157d",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7c59653b01b61020",
+   "claim": "Our members are single stocks and FX crosses at 0.17-0.20% a round trip, not a future at a tick.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "US round trips 0.167-0.191%; fx cost unchecked",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7ec3f35c31911334",
+   "claim": "Code, records and research agree that a basket does not change the cost door: the arithmetic (1.2), the real code path (H1, and PLANT_DIVERSIFIED's breaks) and Novy-Marx & Velikov (#1, A) on high-turnover costs.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "literature claims, only research note",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b"
+  },
+  {
+   "key": "7fa8960dc6cc72a5",
+   "claim": "The counter-case (#2, A) is a cost-aware design in S&P 500 futures at one tick, which is not our instrument set.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "literature citation, no primary source in repo",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "8287558e7ccf3012",
+   "claim": "(#2, A) find a net-positive intraday edge in S&P 500 futures at one tick.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "external literature, only research note",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b"
+  },
+  {
+   "key": "850e8d6f9e0e294f",
+   "claim": "US 4h clears cost (0.59), but buys about 2 effective members over 6.1 years.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "US 4h gate median is 0.91, not 0.59",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "8dec3b6b7f17379e",
+   "claim": "It says a basket does not change whether it does: each of those clears in its members too (log_corridor 0.24 to 0.53; ma_crossover 0.10 to 0.77).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "member R ranges 0.24-0.53 and 0.096-0.77",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "904a7b8f189a15cd",
+   "claim": "CHFZAR 0.203%.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "CHFZAR round_trip 0.0020309",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "98080ea542032355",
+   "claim": "CL-1061 is fixed, so the cost door reads sub-day cells honestly;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/health/benchmark.py",
+   "why": "CL-1061 mapped to K05; fix status not shown",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "99d994dadc5abf5a",
+   "claim": "0.187%);",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "LIN at USD100 0.001871",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "9b9c8e7289f9923b",
+   "claim": "The plant shows what H2 at fx 1h actually measured: fx 1h baskets fail for want of a gross edge, not because of cost. At fx 1h, H2 cannot tell cost from no edge.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "all fx 1h basket_mu negative, so ratio infinite regardless",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "a514dca9a7dd57db",
+   "claim": "COST 0.191% (USD 1,095.26;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "COST 0.001908 at 1095.26",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "a7362c066acd1823",
+   "claim": "Lane, bar: fx 4h (recorded, not judged); Families: 13; Median basket ratio R_B: +inf (9 of 13 have no gross edge); Families clearing (R_B <= 1): 0 of 13; H2 (median > 1.0): —",
+   "verdict": "LEAD",
+   "said": "WRONG",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "8 of 13 fx 4h families infinite, not 9",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read WRONG on a note-only source"
+  },
+  {
+   "key": "b6aac8a7ba5220e4",
+   "claim": "LIN 0.182% (USD 528.14;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "LIN 0.001817 at 528.14",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b6ec16b83d1dfb1d",
+   "claim": "Once the door is read honestly (CL-1061 corrected), its ratio is cost per bar over a third of the gross mean per bar, so volatility, and with it diversification, drops out.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1057_subday_basket_cost.py",
+   "why": "docstring defines R=3*cost/gross mean, no volatility",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "bb649143d042c7e0",
+   "claim": "For fx 1h and fx 4h the reason is no gross edge.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "fx 1h and 4h medians Infinity, gross mean nonpositive",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "bcb98a1abb1589b6",
+   "claim": "N is small: 3 and 2 members, 6.1 years.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "3 US and 2 fx members; 6.1 years unchecked",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "bdcdef5dca2f80d8",
+   "claim": "A family clearing here has not passed anything.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "interpretive caution, no primary record",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b"
+  },
+  {
+   "key": "c08cc49ce74f50c5",
+   "claim": "Small N per cell: 3 US and 2 fx members, 6.1 years.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "member counts confirmed; 6.1 years not",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "c27a1bd820b4448f",
+   "claim": "EURUSD 0.204%;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "EURUSD round_trip 0.00204",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "c768f2086cda7943",
+   "claim": "Novy-Marx & Velikov (#1, A) find the same shape in US equities at monthly turnover.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "literature citation, no primary source in repo",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "ca3db38875da5507",
+   "claim": "(A)'s conclusion stands; its reason for fx 1h is replaced by this one.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "conclusion framing, only research note",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b"
+  },
+  {
+   "key": "cec92242e38b8c89",
+   "claim": "That is stated; it is the reason (C′) is not built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "rationale only in research note",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "d1eb8ab8d179551b",
+   "claim": "0.172% at USD 100);",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "AMD at USD100 0.00172",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "d3bfa1e0d5025e2f",
+   "claim": "The re-open conditions are measurements, and the gap is Hussain's to rule.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "governance framing, no ledger ruling found",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b"
+  },
+  {
+   "key": "d3dbd285fe0fde3a",
+   "claim": "At fx 1h, the gate's own plant shows the failure is no gross edge, not cost.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "PLANT_ZERO_COST fx 1h H2 stays true",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "dbf83f7d1e4a7515",
+   "claim": "Lane, bar: fx 15m; Families: 5; Median basket ratio R_B: 18.0; Families clearing (R_B <= 1): 0 of 5; H2 (median > 1.0): holds",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "5 families, median 18.02, clearing 0",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "dea008e60a55650e",
+   "claim": "The re-open conditions, each a measurement, never a date:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "proposed conditions only in research note",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "e053cb28f1e86177",
+   "claim": "Lane, bar: US 4h (recorded, not judged); Families: 10; Median basket ratio R_B: 0.91; Families clearing (R_B <= 1): 6 of 10; H2 (median > 1.0): —",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "10 families, median 0.906, clearing 0.6",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "e1f22eebdb289779",
+   "claim": "Every basket is refused at KC (c1703b0e).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1344: both baskets refused at KC, c1703b0e",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b"
+  },
+  {
+   "key": "e2e357af70817cee",
+   "claim": "A few sub-day US families do clear (log_corridor 15m 0.38, ma_crossover 1h 0.18).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "log_corridor 15m 0.38; ma_crossover 1h 0.18",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "e84ee7c7fa5cb8e4",
+   "claim": "Lane, bar: fx 1h; Families: 5; Median basket ratio R_B: +inf: no family has a positive gross mean; Families clearing (R_B <= 1): 0 of 5; H2 (median > 1.0): holds",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "5 families all non-positive mu, median Infinity",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ea45e8bce2616d91",
+   "claim": "Plant: PLANT_ZERO_COST; Fails as required: no, at fx 1h; Figures: H2 goes RED at us 15m, us 1h and fx 15m, as required. At fx 1h it stays \"holds\": every family's basket has a non-positive gross mean, so even at zero cost its ratio is +inf",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "fx|1h H2 true under plant; others false; mu nonpositive",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ed07109bf73167ad",
+   "claim": "Simulation leg: scripts/mc_cl1057_subday_basket_cost.py.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "record names gate; commit 41fdf291 message cites R-CL1057 gate",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ee60b6e55db4d834",
+   "claim": "Verdict: RED. The RED is one plant, and it is kept.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "verdict RED; only PLANT_ZERO_COST fails_as_required false",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "eed3d8775e8fab03",
+   "claim": "AMD 0.167% round trip (at USD 490.43;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "AMD 0.001668 at 490.43",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f3f5ffbdee311c62",
+   "claim": "R-a's USD 100 figure recorded beside it):",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "round_trip_at_usd100 recorded beside each member",
+   "run": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f65fbf388ae39015",
+   "claim": "Fx 4h and 8h fail cost (1.66, 1.35), and fx 4h's members disagree on the clock (84% common stamps).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1057-intraday-baskets.md",
+   "why": "1.66, 1.35, 84% not in gate record",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  },
+  {
+   "key": "f7331e79865db74c",
+   "claim": "US 4h clears at the median (0.91, 6 of 10 families). This is the measured basis for offering (C′) once a basket KC exists and CL-1061 is fixed.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/cl1057/gate_run_subday_cost.json",
+   "why": "US 4h median 0.906, clearing share 0.6, 10 families",
+   "run": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "fcad037a4b1553a3",
+   "claim": "The gate reads cost and gross on the members' full held sub-day span as a measurement.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_cl1057_subday_basket_cost.py",
+   "why": "span use not confirmed",
+   "run": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c9d8d82e-62b4-4937-a05a-15bc29e9bc58",
+   "cost_usd": 0.35524039999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "d0c96863-b959-49f4-a70f-8d9cb9fbab95",
+   "cost_usd": 0.3179312,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "cf194cfe-8fa8-4f49-98f3-9f9dbcaddb8b",
+   "cost_usd": 0.3186251,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  }
+ ]
+}
