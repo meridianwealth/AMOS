@@ -385,6 +385,110 @@ def _required_flags(tree: ast.AST) -> List[str]:
     return [f for f, req in _declared_flags(tree).items() if req]
 
 
+def _module_names(tree: ast.AST) -> Set[str]:
+    """Names bound at module level by a plain assignment (constants such as `FIXED`, `R24`)."""
+    out: Set[str] = set()
+    for node in getattr(tree, "body", ()):
+        targets = node.targets if isinstance(node, ast.Assign) else (
+            [node.target] if isinstance(node, ast.AnnAssign) else [])
+        for t in targets:
+            for n in ast.walk(t):
+                if isinstance(n, ast.Name):
+                    out.add(n.id)
+    return out
+
+
+def _argv_locals(fn: ast.FunctionDef, args: str, consts: Set[str]) -> Set[str]:
+    """Locals of `main` fixed by argv alone: bound EXACTLY ONCE in `main`, by a plain `name = expr` whose expr
+    reads only the arguments, module constants and other such locals (`planted = a.plant_x or a.plant_y`)."""
+    stores: Dict[str, int] = {}
+    for n in ast.walk(fn):
+        if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del)):
+            stores[n.id] = stores.get(n.id, 0) + 1
+    single = {n.targets[0].id: n.value for n in ast.walk(fn)
+              if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name)
+              and stores.get(n.targets[0].id) == 1 and n.targets[0].id != args}
+    out: Set[str] = set()
+    grew = True
+    while grew:
+        grew = False
+        for name, value in single.items():
+            if name not in out and _reads_only_arguments(value, args, consts, out):
+                out.add(name)
+                grew = True
+    return out
+
+
+def _reads_only_arguments(test: ast.AST, args: str, consts: Set[str], argv_locals: Set[str] = frozenset()) -> bool:
+    """True when `test` reads nothing but the parsed-arguments namespace `args`, locals fixed by argv alone,
+    module constants and literals, and reads at least one argument: its value is fixed by argv. A call, any other
+    local, or anything the run computed makes it False."""
+    for n in ast.walk(test):
+        if isinstance(n, ast.Name):
+            if n.id != args and n.id not in consts and n.id not in argv_locals:
+                return False
+        elif not isinstance(n, (ast.BoolOp, ast.UnaryOp, ast.Compare, ast.Attribute, ast.Constant,
+                                ast.Subscript, ast.Tuple, ast.List, ast.Set, ast.Load, ast.boolop, ast.unaryop,
+                                ast.cmpop, ast.expr_context, ast.Slice)):
+            return False
+    return any(isinstance(n, ast.Name) and (n.id == args or n.id in argv_locals) for n in ast.walk(test))
+
+
+def _message_pattern(arg: ast.AST) -> Optional[str]:
+    """A whole-line regex for what `print(arg)` writes: a literal exactly, an f-string with each formatted part
+    matching any text on the line. Anything else gives no pattern (the refusal is then not recognised)."""
+    if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+        return re.escape(arg.value)
+    if isinstance(arg, ast.JoinedStr):
+        parts = []
+        for v in arg.values:
+            if isinstance(v, ast.Constant) and isinstance(v.value, str):
+                parts.append(re.escape(v.value))
+            elif isinstance(v, ast.FormattedValue):
+                parts.append(r"[^\n]*?")
+            else:
+                return None
+        return "".join(parts)
+    return None
+
+
+def _arg_refusals(tree: ast.AST) -> List[str]:
+    """F118 / CL-956: the messages `main` prints when it REFUSES ON ITS OWN ARGUMENTS, as whole-line regexes.
+
+    A branch counts only when (1) its condition reads nothing but the parsed arguments (and module constants), so
+    argv alone decides it, and (2) its body is print calls and then `return 2`. A refusal on a value the run
+    computed (a pre-registration hash, a blob pin, a missing store) has a condition reading a local and is never
+    listed: it stays a failing RED (CL-997). Only the first line of each printed message is kept."""
+    consts = _module_names(tree)
+    out: List[str] = []
+    for fn in ast.walk(tree):
+        if not (isinstance(fn, ast.FunctionDef) and fn.name == "main"):
+            continue
+        args = None
+        for node in ast.walk(fn):
+            if (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                    and isinstance(node.value, ast.Call) and getattr(node.value.func, "attr", "") == "parse_args"):
+                args = node.targets[0].id
+        if args is None:
+            continue
+        derived = _argv_locals(fn, args, consts)
+        for node in ast.walk(fn):
+            if not (isinstance(node, ast.If) and node.body
+                    and _reads_only_arguments(node.test, args, consts, derived)):
+                continue
+            *prints, last = node.body
+            if not (isinstance(last, ast.Return) and isinstance(last.value, ast.Constant) and last.value.value == 2):
+                continue
+            if not prints or not all(isinstance(s, ast.Expr) and isinstance(s.value, ast.Call)
+                                     and getattr(s.value.func, "id", "") == "print" and s.value.args
+                                     for s in prints):
+                continue
+            pat = _message_pattern(prints[0].value.args[0])
+            if pat is not None:
+                out.append(pat.split(re.escape("\n"))[0])
+    return out
+
+
 def signal_of(src: str) -> dict:
     """Static: can this gate's exit code carry a verdict, and with what argv?"""
     try:
@@ -403,7 +507,7 @@ def signal_of(src: str) -> dict:
     # argparse error, which is not their verdict).
     declared = _declared_flags(tree)
     dates = [f for f in DATE_FLAGS if f in declared]
-    return {"kind": "RUN", "date_flags": dates}
+    return {"kind": "RUN", "date_flags": dates, "arg_refusals": _arg_refusals(tree)}
 
 
 # ------------------------------------------------------------ running
@@ -463,13 +567,30 @@ def _default_runner(argv: Sequence[str], cwd: str, timeout: int) -> dict:
             "tail": "TIMEOUT; " + tail[-500:] if rc is None else tail[-600:], "out": whole}
 
 
-def read_run(r: dict) -> str:
+def refused_on_arguments(r: dict, arg_refusals: Sequence[str] = ()) -> Optional[str]:
+    """F118 / CL-956: the line of an exit-2 tail that IS one of the gate's own argument refusals (`signal_of`'s
+    `arg_refusals`, whole-line match), else None."""
+    if r.get("rc") != 2 or not arg_refusals:
+        return None
+    for line in str(r.get("tail") or "").splitlines():
+        s = line.strip()
+        if any(re.fullmatch(p, s) for p in arg_refusals):
+            return s
+    return None
+
+
+def read_run(r: dict, arg_refusals: Sequence[str] = ()) -> str:
     if r.get("rc") is None:
         return TIMEOUT
     # F118 / CL-543: an argparse usage exit gave no verdict, so it is NEEDS_ARGS and never a RED. A gate
     # that checks its own arguments after parsing (`ap.error`) is invisible to `signal_of`, which reads
     # only `required=True`: mc_cl172_frozen_stop and mc_cl199_forward_stopout read RED that way.
     if r.get("rc") == 2 and "usage:" in str(r.get("tail") or ""):
+        return NEEDS_ARGS
+    # F118 / CL-956: a gate that refuses on its OWN ARGUMENTS after parsing (a branch of main reading only the
+    # parsed arguments, printing, then `return 2`) gave no verdict either. Only a line that IS one of those
+    # messages counts; a refusal on anything the run computed has no such branch and stays RED (CL-997).
+    if refused_on_arguments(r, arg_refusals) is not None:
         return NEEDS_ARGS
     if r.get("rc") == "error" or r.get("rc") == HARNESS_ERROR_RC:
         return ERROR
@@ -504,6 +625,7 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
         slots = slot_dir()
     results: Dict[str, dict] = {}
     collapsed: Dict[str, str] = {}                      # F236 / CL-1004: gate -> why its fresh leg collapsed
+    refusals: Dict[str, tuple] = {}                     # F118 / CL-956: gate -> its argument-refusal patterns
 
     def tell(gate: str, result: dict) -> None:
         if on_result is not None:
@@ -534,6 +656,7 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
             _col = _rs.collision_on(_rs.r24_of_source(src_path.read_text(encoding="utf-8", errors="replace")), on)
             if _col:
                 collapsed[g] = _col
+        refusals[g] = tuple(sig.get("arg_refusals") or ())     # F118 / CL-956
         todo.append((g, argv, why))
 
     def one(item):
@@ -569,7 +692,10 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
             r = run(argv, str(release_root), budget)
         r = dict(r)
         out = r.pop("out", None)
-        verdict = read_run(r)
+        verdict = read_run(r, refusals.get(g, ()))
+        refused = refused_on_arguments(r, refusals.get(g, ()))
+        if verdict == NEEDS_ARGS and refused is not None:
+            extra["why"] = f"refused on its own arguments: {refused}"
         if g in AR.ACCEPTED and verdict == RED:
             # CL-474: which clauses an accepted gate's RED is on, by its entry's own reader;
             # a runner that kept no output reads no clause, so the gate is not accepted
