@@ -26,7 +26,7 @@ provisional (addenda 615, 718's backlog, 83583's "None is RATIFIED by this act")
 disposition of CL-174's exit design or CL-71's hand-trading cell exists on the ledger or the
 vault rows. None of the three is a re-ask.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Measurements: `research/measure_f268_exit_options.py`, read-only over the live tree
 `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod` on 2026-12-04 (output quoted below).
@@ -186,3 +186,102 @@ stop-level provenance and the book; E3 adds the double sell. Z2's open break is 
 looks; Z3's is fills. H1 freezes the BLOCKED_FOREVER class forever; H2 races and is
 unattributed; H3 is a new order path; H4 sells on a suspect picture. No option of any of the
 three questions is free of a break.
+
+## 2. Step 2 — the sources, fetched, quoted from full text, and graded
+
+Three research legs ran on 2026-12-04, one for each ask. **How the quotes were taken:** PDFs
+and some pages were read through a text proxy (`r.jina.ai`) or an ar5iv rendering, and the
+fetch tool's summariser returned each quote cut to about 125 characters. Each quote is the
+verbatim fragment it returned. **Before a passage carries a ruling, check it against the
+original.** Grades follow addendum 411: A peer-reviewed and replicated; B practitioner or
+vendor, self-published by someone selling something (the seller named); C marketing or
+anecdote; E worth pre-registering. Law text carries no grade, because it governs and does not
+measure.
+
+### 2.1 R-CL809-1 — the exit design
+
+| # | Source | Grade | Quote (full text) | Bears on |
+|---|---|---|---|---|
+| K1 | Kraken REST `CancelAllOrdersAfter`, docs.kraken.com/api/docs/rest-api/cancel-all-orders-after | B (Kraken sells exchange services) | *"which will cancel \*all\* client orders when the timer expires"*; *"(if the timer is enabled, all orders will be cancelled when the trading engine comes back from downtime - planned or otherwise)"* | E2, E3: whether a resting stop survives the switch. The text never names stop or trigger orders |
+| K4 | Kraken WS v2 `add_order`, docs.kraken.com/api/docs/websocket-v2/add_order | B (Kraken) | stop-loss: *"A market order is triggered when the reference price reaches the stop price (from an unfavourable direction)."*; reduce_only: *"Reduces an existing margin position without opening an opposite long or short position"* | A triggered stop is a market (taker) order. reduce_only is written for margin |
+| K5 | Kraken Support, "Stop loss orders", support.kraken.com/articles/7699391647892 | B (Kraken) | *"will execute immediately as a market order and will incur taker fees upon execution"*; *"your fill price will be significantly lower or higher than your stop price"*; *"is an independent order and if you exit a position in an alternate way the stop loss must also be manually cancelled"* | E2: gap-through, stated by the venue. E3: an orphaned stop |
+| K6 | Kraken Support, "Conditional Close", support.kraken.com/articles/360038640052 | B (Kraken) | *"Conditional Close orders must be programmed at the same time as their primary order."*; *"The Conditional Close cannot be used to set both a profit target and stop loss target at the same time."* | OTO, not OCO: no linked stop-plus-exit at Kraken |
+| K7 | Kraken Support, "Insufficient Funds error", support.kraken.com/gb/articles/115006599467 | B (Kraken) | *"Open orders may prevent more orders from being placed."*; *"Cancel open orders (even stop orders) and try again."* | E3: a resting stop can **block the client's own exit sell** |
+| K9 | Kraken Support, "What are the possible trading modes?", support.kraken.com/ms/articles/360055614211 | B (Kraken) | Maintenance: *"New orders cannot be placed and existing orders cannot be cancelled. No order matching (trades) will occur."* | No stop of any kind executes during maintenance |
+| N1 | GDAX ETH-USD flash crash, 2017-06-21, GDAX's statement quoted by Finance Magnates | C (one event, second-hand) | *"This slippage started a cascade of approximately 800 stop loss orders and margin funding liquidations,"*; *"causing ETH to temporarily trade as low as $0.10."* | **Argues against E2**: resting market stops cascade on a thin book |
+| D1 | Donier & Bouchaud, arXiv 1503.06704 (ar5iv) | C (preprint; peer review not verified this run) | *"what caused the crash was not the selling pressure per se, but rather the dearth of buyers that stoked the panic."* | A market stop fills into whatever buy side is left. Does not discuss stops |
+| X1 | Cboe CFE FIX specification, "Automatic Cancel on Disconnect" | B (Cboe sells exchange access) | GTC and GTD are included only when *"the Cancel On Disconnect port setting is configured to include GTC and GTD orders"* | A contrast: a venue CAN exempt long-lived orders. No such setting is found in Kraken's text |
+
+NOT USED (abstract depth only): Kaminski & Lo 2014, J. Financial Markets 18 (full text refused
+by MIT DSpace with HTTP 429 and by core.ac.uk with 403); Osler 2002/2005 (stop-loss cascades in
+FX); FIA 2024 for this ask (read in full by the R-CL809-3 leg, §2.3); CME Cancel on Disconnect.
+
+**What the full texts change against step 1.**
+* **E3's double sell is worse than step 1 said.** K7: a resting stop can make the client's own
+  exit sell fail with "Insufficient funds", so it does not merely race. A second sell is refused,
+  and on our classifier three refusals in a row halt the bot.
+* **E2's dead-man break stands, and the vendor is silent on it.** K1 says *"all client orders"*
+  and names no exception. Under R4 clause (b), silence is not an answer. Whether a stop survives
+  the switch is E-grade: worth pre-registering. That test would be a venue order, a live act, and
+  is not taken here.
+* **The cascade source (N1) argues against E2's tail, not its median.** M3's minute overshoot of
+  at most 37 bps was one calm week.
+* **Grading contradiction (R4 clause (a)).** Our own notes grade Kraken's CancelAllOrdersAfter page
+  A (`research/R-F23-testing-engine-log.md`:128) and B (`research/R-CL803-1-probe-options.md`:164).
+  Under 411's scale a vendor's page on its own service is B, with the seller named. This note
+  grades it B. The contradiction is named, not settled here.
+
+### 2.2 R-F23-1 — the stopping coefficient
+
+| # | Source | Grade | Quote (full text) | Bears on |
+|---|---|---|---|---|
+| S1 | Howard, Ramdas, McAuliffe & Sekhon, "Time-uniform, nonparametric, nonasymptotic confidence sequences", arXiv 1810.08240 (ar5iv; Ann. Statist. 2021) | A | *"these four properties come at a numerical cost of less than doubling the fixed-sample, asymptotic interval width"*; Fig. 5: *"about twice as wide as the fixed-sample CLT bound"* | Z3's price: about 2x the width, which agrees with 615's measured 2.1–2.4x fills |
+| S2 | Demortier & Lyons, "Testing Hypotheses in Particle Physics: Plots of p0 Versus p1", arXiv 1408.6123, §6.1 | C (venue not confirmed this run; the law of the iterated logarithm it rests on is standard probability) | procedure: *"If p₀≤α₀, reject H₀, claim discovery, and stop; otherwise go back to step 2."*; *"The answer, perhaps surprisingly, is 100%"* | **Argues against Z2 (and Z1) under unbounded looks**: any constant threshold is crossed with probability 1 if looking never stops |
+| S3 | Waudby-Smith, Arbour, Sinha, Kennedy & Ramdas, "Time-uniform central limit theory and asymptotic confidence sequences", arXiv 2103.06476 | A (as fetched a preprint: treat as unreplicated) | *"Nonasymptotic inference for means of random variables requires strong assumptions on the distribution of the data."*; *"AsympCSs trade finite sample validity for versatility."* | **Argues against Z3** as a nonasymptotic sequence on unbounded per-fill returns |
+| S4 | Johari, Pekelis & Walsh, "Always Valid Inference", arXiv 1512.04922 | A | *"Type I error can easily increase fivefold"* | Z1 inflation, in a significance-stopping setting, not precision stopping |
+| S5 | Lakens, *Improving Your Statistical Inferences*, ch. 10 | C (secondary, repeats Armitage 1969 and Pocock 1977) | *"the alpha level inflates to 0.142 after 5 looks, 0.374 after 100 looks, and 0.530 after 1000 looks."*; Pocock boundaries *"require a pre-specified number of looks"* | Z1 inflation (second-hand). A fixed boundary assumes a fixed number of looks |
+| S6 | Micheloud, *Clinical Biostatistics* ch. 11 | C (secondary) | for 10 interim analyses α̃ = 0.0106, *"which corresponds to a z-value of 2.56"* | **z = 2.576 is about Pocock's constant for ten planned, equally spaced looks** (second-hand) |
+
+NOT USED, full text not reached this run: **Singham & Schruben 2012 (INFORMS J. Computing)**, the
+source R-F23-1 rests on (core.ac.uk and the publisher returned 403; the WSC 2009 PDF and the 2010
+thesis were unreadable); Armitage, McPherson & Rowe 1969; McPherson 1974; Pocock 1977; O'Brien &
+Fleming 1979; Lan & DeMets 1983; Robbins 1970.
+
+**What the full texts change against step 1.**
+* **R-F23-1's own grade-A basis could not be re-read in full text.** The Singham quote at
+  `promotion_judge.py:136-139` comes from an earlier session (`R-F23-testing-engine-log.md`) and is
+  not re-verified here. What 2.576 rests on today is our own simulation (615 §5, a D-grade figure)
+  and the second-hand Pocock reading (S6): 2.576 is calibrated for about ten looks.
+* **Z2's unbounded-looks break is confirmed in principle (S2).** The T2 station re-reads hourly
+  for as long as a strategy holds, so the looks do not stop at ten. How much coverage is lost over
+  a realistic number of looks is not in any source: it is step 4's to measure.
+* **Z3 is about 2x the width (S1) and is valid only under assumptions (S3).** The estate already
+  ships a normal-mixture sequence for condition (c) (`testing/containment.py`), so Z3 would
+  duplicate nothing new; it would put (d) on the same interval as (c).
+
+### 2.3 R-CL809-3 — trading a quarantined book by hand
+
+| # | Source | Grade | Quote (full text) | Bears on |
+|---|---|---|---|---|
+| Q1 | SEC Release No. 34-70694, In re Knight Capital Americas LLC, 2013 (sec.gov PDF via proxy) | C (one incident; settled order, findings neither admitted nor denied) | ¶27: *"Knight did not have supervisory procedures to guide its relevant personnel when significant issues developed."*; *"This action worsened the problem, causing additional incoming parent orders to activate the Power Peg code..."*; ¶21: *"Knight also did not have procedures in place to halt SMARS's operations in response to its own aberrant activity."* | **Argues against H2**: improvised human action in an incident made it worse. Supports a scripted, halt-first door |
+| Q2 | Commission Delegated Regulation (EU) 2017/589 (RTS 6), eur-lex | law, ungraded | Art 12(1): *"An investment firm shall be able to cancel immediately, as an emergency measure, any or all of its unexecuted orders"*; Art 12(3): *"...shall be able to identify which trading algorithm and which trader, trading desk or, where applicable, which client is responsible for each order"*; Art 15(6): *"subject to verification by the risk management function and authorisation by a designated individual"*; Art 17(1): *"or an orderly withdrawal from the market."* | The kill only cancels. Every order must be attributable (against H2). A blocked order may be released by a designated individual (the H3 shape). Scope: EU investment firms, which we are not shown to be |
+| Q3 | FIA, "Best Practices for Automated Trading Risk Controls and System Safeguards", July 2024 | C (industry-association consensus, nothing measured; FIA's members sell brokerage, clearing and exchange services) | §1.5: *"It also may allow for risk-reducing orders while preventing risk-increasing orders."*; p.8: *"only invoked based on a qualitative decision taken as a last resort"*; p.9: *"requires market participants and brokers to specify which staff have authorization to use the functionality."*; §3.2: *"the strategy should be disabled until an authorized person re-enables it"* | H3's shape: halted, risk-reducing orders only, named staff. *"Last resort"* argues against H4 |
+| Q4 | Interactive Brokers TWS API, "Open Orders", interactivebrokers.github.io/tws-api/open_orders.html | B (IBKR sells brokerage) | *"only those applications connecting with client Id 0 will be able to take over manually submitted orders"*; *"manually placed orders can be given a negative order Id which can serve to easily tell manual from API submitted orders."* | H2 on IBKR: a hand order is visible to the bot only as client 0. A negative id could attribute it |
+| Q5 | Kraken WS v2 `executions`, docs.kraken.com/api/docs/websocket-v2/executions | B (Kraken) | *"The `executions` channel streams order status and execution events for this account."* | Account scope suggests a UI trade is visible to the API. Not stated outright, and no field names an order's origin (E) |
+| Q6 | Bainbridge, "Ironies of Automation", Automatica 19(6), 1983 | A by venue (an argument paper: nothing measured, nothing replicated) | *"When manual take-over is needed there is likely to be something wrong with the process."*; *"The straightforward solution when shut-down is simple and low-cost is to shut down automatically."* | **Argues the other way**, against hand takeover (H2, H3). Its "shut down" means stopping a plant, not selling at 80 bps taker into a suspect picture |
+| Q7 | Freqtrade docs, FAQ and Telegram usage | C (open-source project documentation; nothing measured) | *"Freqtrade assumes that the trades it opens are managed only though the bot."*; its recovery after outside trades *"will not work in all cases"*; `/stopentry`: *"Do not enter new positions."*; `/forceexit`: *"Instantly exits the given trade"* | Against H2. Its operator door (pause entries, then a bot-issued exit) is H3's shape |
+
+NOT USED (snippet or abstract only): the SEC press release 2013-222; the FIA 2010 and 2012
+papers; the CME Globex Kill Switch page (timed out); Cboe CFE kill switch.
+
+**What the full texts change against step 1.**
+* **No source asks for an automatic flatten on a kill or a mismatch** (Q2, Q3; FCA 2018 says the
+  same). H4 is unsupported, and FIA's *"last resort"* and *"judgment"* argue against it.
+* **H3 has a regulatory shape** (Q2 Art 15(6), Q3 §1.5 and p.9): a designated, authorised person,
+  risk-reducing orders only, the strategy disabled until an authorised re-enable.
+* **H2's attribution break is a requirement elsewhere** (Q2 Art 12(3)), and the visibility it
+  needs is venue-dependent: IBKR shows a hand order to client 0 only (Q4), and Kraken's docs imply
+  but do not state it (Q5, E).
+* **Bainbridge (Q6) is the honest opposite**: a person takes over at the worst moment, with
+  degraded skill. That argues for H3's narrow, scripted door over H2's open one. It does not
+  argue for H4, because selling on a suspect picture is neither simple nor cheap.
