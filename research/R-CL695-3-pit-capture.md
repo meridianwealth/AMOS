@@ -474,3 +474,17 @@ They **DISAGREE on the pooled question.**
 - CL-1070 has to land before a confirmatory read can come from the ledger without rebuilding positions.
 
 **Break-test of the recommendation:** section 4.5's seven items, unchanged. The settled-ruling item is the one to watch, and (A) re-opens nothing.
+
+### 6.5 Corrections after the verify record (2026-12-04, `tools/verify_claims.py run`, record `research/R-CL695-3-pit-capture.verify.json`)
+
+The checker read 109 claims: 43 VERIFIED, the rest LEAD or UNVERIFIABLE, plus two WRONG and two STALE. Each is corrected here, and the lines above stand as written.
+
+1. **WRONG, the C2 row in 6.1** ("FAIL on every seed (second half)"). Read against `sim.json`:
+   - **Fixed seeds:** fail C2's SECOND half. The independent null is not above the joint: 0.070 against 0.080 on seed 695, and 0.065 against 0.065 on seed 20261204. Both pass its first half.
+   - **Fresh seed:** fails C2's FIRST half (joint 0.105 against the 0.081 bound). Its second half passes (0.110 against 0.105).
+   - C2 still fails on all three seeds and the verdict does not move. The reason differs by seed.
+2. **WRONG, 6.4's "On held-out windows nobody had looked at".** The windows are ADMISSIBLE: each was reserved before its family's first registered look (`pit_replay.admissibility`). This note has since looked at them (section 3, O8d), which is why 6.2 is labelled EXPLORATORY. Read it as: *"on held-out windows reserved before the family touched them (115 strategies, median 4.5 years each)"*.
+3. **STALE, 4.1's O8 row and 4.2's "p = 0.049 / 0.059".** Both were step 3's, before the gate:
+   - O8 is withdrawn (6.3, 1).
+   - The pooled p on the 115 is 0.054 / 0.055 at B = 9,999 (6.2).
+   - The 0.049 / 0.059 were 999-replicate readings of the date-by-date scratch mapping (section 3).
