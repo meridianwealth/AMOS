@@ -1,0 +1,118 @@
+# R-CL1065-2: which held-out answers does the creation loop read back, and what do they steer, the four steps
+
+Cluster F217-TIMING-LEAK-AND-ROLLING-HOLDOUT, row CL-1065. Session A10, worktree wt-A10, 2026-12-04. The
+successor to `research/R-CL1065-holdout-wear-four-steps.md` (R-CL1065-1), whose section 7.1 left two things
+open: the read-back audit of re-entry and fade, and a successor per-period wear reading. Research first; no
+claim held.
+
+**Four-step: step 1 of 4**
+
+## Route (R4, with file and quote)
+
+The claim stands from R-CL1065-1: vault `05-build/open-items.md`, CL-1065, *"the SHARED use of one held-out
+period by every candidate across sweeps, families and re-runs is not counted or measured anywhere"*. What this
+note adds is the question R-CL1065-1 section 3.3 left unsettled: *"`testing/reentry.py` reads `bg_failures`,
+and `family_fade_report` reads forward telemetry. Whether either steers a new candidate onto the same period is
+not settled here."* Step 2 of the routing (each reader's own docstring) and step 5 (the stores) answer it,
+below. Dwork et al. 2015 (A, R-CL1065-1 section 2) is the reason it matters: reuse is harmless when *"a set
+fixed in advance"* is tested and harmful when *"the choice of hypotheses depends on previous analyses performed
+on the dataset"*.
+
+## Differential
+
+- **G1, rule-level read-back:** some path chooses a rule's parameters, or which rule to try next on an
+  instrument, from that instrument's earlier held-out answers. This is the case R-CL1065-1's plants simulated.
+- **G2, allocation-level read-back:** held-out answers, aggregated over many instruments, steer WHERE tries
+  are spent (arm, venue class, family order), and so how often a period is used, but never which rule.
+- **G3, no read-back:** held-out answers are recorded and counted and read by nothing that chooses tries.
+
+What separates them is each reader's role in code, and whether that role acts today on the stores. Section 1
+settles it: G1 has no path, G2 has one live path and two dormant ones, G3 holds for the rest.
+
+## Gap
+
+What is missing: nothing in the estate states which code may read a held-out answer, or for what. Today the
+one-way rule exists only per module (`spawn_priors`: *"sets what is TRIED, never what PASSES"*) and per
+judge (R-CL1065-1's count). What the system does in its absence: every new reader of `final_pass`,
+`g1_state`, `FINAL PASS` or `performance.holdout` is admitted silently, so a G1 path could be added by any
+build and nothing would say so.
+
+## Classification
+
+Research and a record. A change to the allocator's yield or focus would change a decision path's number
+(HALT, Hussain's); a change to §46.9's cut is §51 (R-d, already with Hussain). A guard that only names readers
+moves no decision.
+
+## Pre-mortem
+
+Assume in a month this audit is wrong. The likeliest reasons: (1) a reader was missed because it reads the
+held-out through a field name the census did not search (for example a log line or a derived store); (2) a
+dormant path (the family prior, the intraday order) began to act after the audit and nobody re-read it; (3) a
+re-ask of a passing cell counts its repeat pass as new evidence somewhere that decides. Each is answered below
+where the stores allow it, and (2) is the case for a guard rather than a one-time reading.
+
+## 1. Step 1: break each option alone, on our stores
+
+Measured by `research/R-CL1065-2-gate/step1_measure.py` (read-only, live root, 2026-12-04); output
+`research/R-CL1065-2-gate/step1_run.log`. Derived from data. The census of readers is by search: every file under
+`adaptive_apex/research`, `adaptive_apex/prospecting` and `scripts/loop_background.py` naming `FINAL PASS`,
+`final_pass`, `g1_state` or a `holdout` key (31 files, of which 18 are source), then each reader's role read
+in its own code; plus the readers of `bg_passes.jsonl` and `bg_failures.jsonl` by path, which adds
+`convention_recheck`, `presample_rejudge`, `creation_gate`, `testing/reentry.py` and `cost_relook`.
+
+### 1.1 The readers, by role (file and quote)
+
+| Reader | What it reads | What it steers | Role |
+|---|---|---|---|
+| `scripts/loop_background.py` `run_cell_pipeline` | the screen chooses on `dated[:dev_n]` (lines 2745, 2805) | the rule | **no held-out read** |
+| `research/hunt_allocation.py` `fold_arms` | *"finds = FINAL PASS rows; looks = spend = ALL rows"* (line 22) | the arm budget and focus (asset class x bar) | **G2, LIVE** |
+| `research/spawn_priors.py` `pooled_family_prior` | (arm, family) FINAL PASS rate | family order inside a cell | **G2, DORMANT**: *"COMPUTED every sweep and acts on nothing until"* its registered reading (line 34); live state `acts=False`, `SHADOW` |
+| `research/intraday_scope.py` `look_order` | mean `performance.holdout.sharpe_annualised` per venue class | which class OPENS first to a sub-day family; *"Re-read every sweep"* (line 27) | **G2, transient**: `MIN_LOOKS_TO_OPEN = 1` (line 70), so every admitted class opens after one look ahead of it |
+| `research/convention_recheck.py` `worst_convention` | holdout bar Sharpe per fill convention | *"The executable convention with the LOWEST holdout Sharpe"* (line 160) | **adversarial**: can only make a pass harder; counted (`-CR`, `-CC`) |
+| `research/holdout_discipline.py` (CL-774 retry) | a FAILED held-out answer | a retry of the SAME cell after a MinTRL block of new bars | **counted, bounded** (R-CL774-1, addendum 1542) |
+| `research/presample_rejudge.py` | sample-sufficiency failures | a retry on a longer series | **counted, bounded** (`holdout_discipline.PRESAMPLE_RETRY`) |
+| `testing/reentry.py` | a failed row and its counted `BOUND_REJUDGE` re-run | admission to FORWARD paper; *"The verdict of record never moves."* (line 23) | **counted; no creation pass**: the evidence is forward, not the held-out |
+| `research/cost_relook.py` (CL-802) | a parked cell | the SAME window at a new cost; a relook *"increments a RELOOK counter, never the arm's looks or finds"* (`hunt_allocation`) | **counted apart** |
+| `research/premium_stage.py` | the hold screen reads the development window only | a hold nomination, *"ONCE PER INSTRUMENT, EVER"* (line 19) | **no read-back** |
+| `research/creation_feedback.py` `family_fade_report` | FORWARD telemetry (`data/tester/telemetry.jsonl`) | which family the yearly convention check looks at first; a proposal only, *"every later version exists only by Hussain's ruling"* (`loop_background._conventions`) | **forward, not held-out; human-gated** |
+| `research/creation_feedback.py` `tier_rerule`, `research/creation_route.py` `fold_judged`, `research/cost_sensitivity.py`, `research/cell_prediction.py` (g1 and kc4 heads), `research/queue_ab.py` | FINAL PASS or `final_pass` counts | *"RECORDED"*; *"counts, never a budget key"*; queue_ab uses the STAGE head only (P(judged), a development-side outcome) | **record only** |
+| `research/hold_route.py`, `batch_control.py`, `loop_record.py`, `judgement_record.py`, `judged_replay.py`, `fill_convention.py`, `forward_expectation.py` | write, close, journal, replay or count judged rows; `forward_expectation` serves the forward judge | nothing that is tried in creation | **writers and records** |
+| `research/creation_gate.py` | failure rows folded into data-gap parks | a cell PARKED until its missing input arrives | **steers away only**: a park reduces uses |
+
+**No G1 path exists.** No code that chooses a rule, its parameters, or the next rule on an instrument reads that
+instrument's held-out answer. R-CL1065-1's worn plant (a hill-climb on held-out answers) has no route in the
+code today.
+
+### 1.2 The one live G2 path, on the stores
+
+- The allocator has written 413 plans from 2026-09-18 to 2026-12-04. **Its focus changed once, at its first
+  plan, to `equity@1d` and `forex@1d`, and has not moved since.** Those are the only two arms with any find.
+- Since R-CL475-1 the budget is DAILY at the daily arms' capacity under the 21-bar re-ask floor (plan
+  `budget_day` basis), so a focus arm's cells are re-asked at the floor. Focus therefore sets how often an
+  arm's periods are used, which is the G2 effect, and it is set by held-out answers.
+- **The finds it rests on are re-reads of a few periods.** `equity@1d`: 16 finds on 9 distinct instruments,
+  AMD.US 7 of them. `forex@1d`: 7 finds on 3 instruments, MXNZAR.FOREX 4.
+- On the pass ledger: 57 judged passes, 34 of them hold-premium (one judgement per instrument ever) and 23
+  timing passes; 48 distinct cells, 6 of them passing more than once on an overlapping held-out (AMD.US
+  breakout and ma_cross on 2026-08-28, 08-30, 08-31 and 09-01; MXNZAR.FOREX stretch_reversion and stoch_rsi on
+  09-09 and again 10-01; CHFZAR.FOREX 09-09 and 10-02; ABBN.SW 09-01 and 09-30).
+
+### 1.3 The options, each broken alone
+
+- **O1, the handed successor: a per-PERIOD wear reading on run 2's calibrated null.** Broken: it reads for a
+  G1 mechanism that section 1.1 finds no path for, and at our largest use count (64) run 2 caught only 49-66%
+  of worn plants. A median period has 4 uses (R-CL1065-1 step 1). It would be a calibrated instrument pointed
+  at nothing the code can do.
+- **O2, a per-ARM pooled reading**, where the one live read-back acts. Held: it pools every period of an arm,
+  so its use count is the arm's (thousands), not a period's. Not yet broken by a store: whether arm-level
+  steering inflates the per-try pass rate at all is a simulation question (step 4), because the rule is still
+  chosen on development data only.
+- **O3, a structural guard:** a census of every creation-path reader of a held-out answer, each declared with
+  its role, failing when an undeclared reader appears or when a rule-choosing module reads one. Held on the
+  stores: 18 source readers today, each classifiable from its own code (table 1.1). It answers the
+  pre-mortem's (1) and (2). It cannot see a reader outside its search terms, stated as its limit.
+- **O4, finds counted per distinct period beside the allocator's finds** (record only). Held: 16 against 9
+  and 7 against 3. It moves no focus today, because the two focus arms are the only arms with a find on any
+  count. Changing the yield the index uses would be a new number in a decision path, Hussain's.
+- **O5, close CL-1065 on the audit alone.** Broken: the guard (O3) is what stops a future G1 path, and the
+  dormant family prior is registered to start acting on its own reading, so a one-time audit ages.

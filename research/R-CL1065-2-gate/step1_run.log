@@ -1,0 +1,40 @@
+allocator plans: 413; first 2026-09-18, last 2026-12-04
+focus changes over the history: 1
+   ('2026-09-18', 0, ('equity@1d', 'forex@1d'))
+family prior (spawn_priors): acts=False state=SHADOW
+  crypto@15m: looks 31129 finds 0 index 0.00979
+  crypto@1d: looks 7488 finds 0 index 0.01995
+  crypto@1h: looks 30807 finds 0 index 0.00984
+  crypto@4h: looks 16815 finds 0 index 0.01332
+  crypto@8h: looks 14062 finds 0 index 0.01456
+  equity@15m: looks 2793 finds 0 index 0.03267
+  equity@1d: looks 21819 finds 16 index 0.01169
+  equity@1h: looks 2761 finds 0 index 0.03286
+  equity@4h: looks 2326 finds 0 index 0.0358
+  equity@8h: looks 2162 finds 0 index 0.03714
+  forex@15m: looks 2812 finds 0 index 0.03256
+  forex@1d: looks 8551 finds 7 index 0.01868
+  forex@1h: looks 2881 finds 0 index 0.03217
+  forex@4h: looks 2557 finds 0 index 0.03415
+  forex@8h: looks 2291 finds 0 index 0.03608
+allocator finds against distinct instruments:
+  equity@1d: finds 16, distinct instruments 9, top [('AMD.US', 7), ('ABBN.SW', 2), ('009150.KO', 1)]
+  forex@1d: finds 7, distinct instruments 3, top [('MXNZAR.FOREX', 4), ('CHFZAR.FOREX', 2), ('CHFSGD.FOREX', 1)]
+judged passes 57 by route {'None': 23, 'hold-premium': 34}
+distinct cells 48; cells passing more than once 6
+distinct periods (instrument, interval) 45; top [(('AMD.US', '1d'), 7), (('MXNZAR.FOREX', '1d'), 4), (('CHFZAR.FOREX', '1d'), 2), (('ABBN.SW', '1d'), 2)]
+  repeat: 2026-08-30 ('AMD.US', 'breakout', '1d') S-BG-0238
+  repeat: 2026-08-30 ('AMD.US', 'ma_cross', '1d') S-BG-0239
+  repeat: 2026-08-28 ('AMD.US', 'breakout', '1d') S-BG-0835
+  repeat: 2026-08-28 ('AMD.US', 'ma_cross', '1d') S-BG-0836
+  repeat: 2026-08-31 ('AMD.US', 'breakout', '1d') S-BG-1673
+  repeat: 2026-08-31 ('AMD.US', 'ma_cross', '1d') S-BG-1674
+  repeat: 2026-09-01 ('AMD.US', 'ma_cross', '1d') S-BG-3634
+  repeat: 2026-09-09 ('CHFZAR.FOREX', 'stretch_reversion', '1d') S-BG-7685
+  repeat: 2026-09-09 ('MXNZAR.FOREX', 'stretch_reversion', '1d') S-BG-7900
+  repeat: 2026-09-09 ('MXNZAR.FOREX', 'stoch_rsi', '1d') S-BG-7903
+  repeat: 2026-09-01 ('ABBN.SW', 'ma_cross', '1d') S-BG-8878
+  repeat: 2026-09-30 ('ABBN.SW', 'ma_cross', '1d') S-BG-17626
+  repeat: 2026-10-01 ('MXNZAR.FOREX', 'stretch_reversion', '1d') S-BG-17968
+  repeat: 2026-10-01 ('MXNZAR.FOREX', 'stoch_rsi', '1d') S-BG-17971
+  repeat: 2026-10-02 ('CHFZAR.FOREX', 'stretch_reversion', '1d') S-BG-18767
