@@ -234,13 +234,13 @@ Step 2 added two options:
 - **O8a. The dependence is real, and the independent null understates it.** Holding the joint null fixed, the null sd of the pooled mean is 1.26-1.31x the independent one (1.63x on contaminated). Every rule pair's windows overlap in calendar time: 1.000 of pairs, because the windows all end at their replay date, 2026-11-18 to 2026-12-04. Step 1's O2 t of 2.02 is therefore too large, and the joint p of about 0.05 is the honest one. **O8 survives this break. It is the reason O8 exists.**
 - **O8b. The answer is ON the line, so Monte Carlo error decides it at 999 replicates.** p = 0.049 on one seed and 0.059 on another. The binomial sd at p 0.05 with 999 replicates is about 0.007. **Fix:** the scored run uses 9,999 replicates, two pre-declared seeds, and a pre-declared reading of a split (both seeds must agree).
 - **O8c. Unequal windows wrap at different points.** A common D wrapped modulo each window's own span is a near-identity shift (under 2% of the window) for 3.7% of (offset, rule) pairs (measured over 5,000 offsets on the 115 spans). A near-identity shift returns the observed S, so the null's right tail is pushed up: conservative, by an amount the step 4 plant must size.
-- **O8d. REUSED HOLDOUT: this look is now taken.** The pooled p on these 115 rules has been read here, so a step 4 "scored run" on the same 115 is not a fresh test, whatever it pre-registers. It can only re-read this figure with more replicates. **Fix:** the 115 are frozen as the look already taken (ledger rows with replay_on up to 2026-12-04). The confirmatory test is the ADMISSIBLE replays the creation judge appends AFTER this note's pre-registration commit, and nobody can have seen those. The store grows by about 11 a day (244 rows in 17 days, 2026-11-18 to 2026-12-04; 130 of 244 ADMISSIBLE).
+- **O8d. REUSED HOLDOUT: this look is now taken.** The pooled p on these 115 rules has been read here, so a step 4 "scored run" on the same 115 is not a fresh test, whatever it pre-registers. It can only re-read this figure with more replicates. **Fix:** the 115 are frozen as the look already taken (ledger rows with replay_on up to 2026-12-04). The confirmatory test is the ADMISSIBLE replays the creation judge appends AFTER this note's pre-registration commit, and nobody can have seen those. ~~The store grows by about 11 a day (244 rows in 17 days, 2026-11-18 to 2026-12-04; 130 of 244 ADMISSIBLE)~~ (about 14 a day, 6.6).
 - **O8e. Power is unknown.** A null at 115 rules is "not detected at power P" (2.3). Step 4 owes P at the observed effect (+0.0065 at exposure 0.28) and at multiples of it.
 - **O9. Power, per rule.** 0 of 115 survive BH, BY or Romano-Wolf on either seed. The smallest joint p is 0.002-0.003, which BH at m = 115 needs to be 0.05/115 = 0.00043 to pass. No rule's timing is distinguishable from an exposure cut. The finding is identical to O1's: the joint null changes the pooled answer, not the per-rule one.
 
 ## 4. Step 3: the options refined, and the recommendation
 
-**Four-step: step 3 of 4**
+~~Four-step: step 3 of 4~~ (the note has since reached step 4: pre-registration 248826e2, results 7c634f3d)
 
 ### 4.1 The options refined, each against its break
 
@@ -263,10 +263,10 @@ Step 2 added two options:
 
 ### 4.2 What goes to Hussain, as the answer to CL-695
 
-1. **Per strategy: no.** On held-out, uncontaminated windows (median 1,145 bars, about 4.5 years on daily bars), no single strategy's up-share can be told from its down-share once the 115 tests are corrected (0 of 115 under BH, BY or Romano-Wolf; the smallest p is 0.002). Even on long history, one strategy's timing cannot be separated from an exposure cut. This is R-F174-2's paper-record finding, at 20x the window.
+1. **Per strategy: no.** On held-out, uncontaminated windows (median 1,145 bars, about 4.5 years on daily bars), no single strategy's up-share can be told from its down-share once the 115 tests are corrected (0 of 115 under BH, BY or Romano-Wolf; ~~the smallest p is 0.002~~ the smallest p is 0.0012 at B = 9,999, 6.2). Even on long history, one strategy's timing cannot be separated from an exposure cut. This is R-F174-2's paper-record finding, at 20x the window.
 2. **Pooled, on the look already taken: on the line.** Across the 115, a selected rule catches 29.0% of the rises and takes 28.3% of the falls, at 27.9% time in market: S = +0.0065, up/down 1.023. ~~Against the joint null, p = 0.049 / 0.059 on two seeds.~~ Superseded: 0.054 / 0.055 at B = 9,999 (6.2). That is exploratory: this note has looked at it.
 3. **Selection is the larger effect, and it is measured.** The same rules read +0.0132 on the development span they were chosen on (t 6.83), and +0.0132 on contaminated windows. Half of what the screen sees does not survive into a window it did not see. Development and window S correlate +0.24 on the admissible set, so the half that survives is not all luck.
-4. **The confirmation is pre-registered on replays nobody has seen.** The creation judge appends about 11 replays a day, about half of them ADMISSIBLE. Step 4 fixes the number to wait for, from the power the simulation measures, and the test is read once.
+4. **The confirmation is pre-registered on replays nobody has seen.** The creation judge appends ~~about 11 replays a day~~ about 14 replays a day (244 over the 17 days 2026-11-18 to 2026-12-04; 6.6), about half of them ADMISSIBLE. Step 4 fixes the number to wait for, from the power the simulation measures, and the test is read once.
 5. **The 14 paper strategies cannot be answered by name on long history** (O6). Only their paper record exists for them, and it is too short (R-F174-2).
 6. **Size, for the decision R-CL695-1 already took.** If the pooled effect is real it is 0.65 points of share at 28% exposure. That does not change "do not adopt the overlay". Nothing here touches sizing, money or a venue.
 
@@ -279,8 +279,8 @@ Step 2 added two options:
 
 ### 4.4 What the mechanism does that the check does not require (R3)
 
-- CL-695's check asked whether the strategies catch more rises than falls. The mechanism answers it on every future ADMISSIBLE replay, not only on the 115.
-- It reads the selection effect (development and contaminated S) beside the answer every time, so a later "pooled S is positive" cannot hide the half that selection explains.
+- CL-695's check asked whether the strategies catch more rises than falls. ~~The mechanism answers it on every future ADMISSIBLE replay, not only on the 115.~~ (Superseded by 6.3: the confirmatory read on future replays is withdrawn with O8. It is owed only under a new pre-registration, R-CL695-3 (B).)
+- ~~It reads the selection effect (development and contaminated S) beside the answer every time, so a later "pooled S is positive" cannot hide the half that selection explains.~~ (Superseded by 6.3: no standing reading exists. The selection effect is measured once, in 1.3, 1.4 and W4.)
 - It says per strategy, with the power, why "no" is the answer rather than "not yet".
 - The one change it asks of the system is recorded as CL-1070, logged 2026-12-04 into F199: the replay ledger never writes the timing p its docstring promises. Fixed so the row carries the window's U, D, S and its shift p, the confirmation accrues without rebuilding positions. That fix is F199's (owner A1) and is not built here.
 
@@ -288,7 +288,7 @@ Step 2 added two options:
 
 | Item | Reading |
 |---|---|
-| Reused holdout | The 115 are spent (O8d). Confirmation uses only replays appended after the step 4 pre-registration commit, by `replay_on` after that commit's date and look_number 1. |
+| Reused holdout | The 115 are spent (O8d). ~~Confirmation uses only replays appended after the step 4 pre-registration commit, by `replay_on` after that commit's date and look_number 1.~~ (Superseded by 6.3: that confirmation is withdrawn with O8. A new pre-registration would use replays from its own commit date.) |
 | Hindsight labels | ADMISSIBLE is `pit_replay.admissibility`'s label, written at replay time from the reservation and first-look records, not chosen here. |
 | Small N per cell | Per rule: the reason the per-rule answer is "no". Pooled: step 4 sets N from power. |
 | Uncounted trials | Counted, all of them: S at two lags, the development span, two null designs, four controls, the HM t and pi0, each on the record in sections 1 and 3. The confirmatory test is one, pre-registered. |
@@ -466,7 +466,7 @@ They **DISAGREE on the pooled question.**
 - the skill plant calibrated to S +0.0065;
 - the confirmatory read on ADMISSIBLE replays from its own commit date.
 
-**(B), the alternative:** pre-register the repaired pooled test now, under F174, and read it on fresh replays. About 11 replays a day arrive, half of them ADMISSIBLE.
+**(B), the alternative:** pre-register the repaired pooled test now, under F174, and read it on fresh replays. ~~About 11 replays a day arrive~~ About 14 replays a day arrive (6.6), half of them ADMISSIBLE.
 
 **(A) is recommended because:**
 - nothing about sizing, overlays or money waits on the pooled answer (R-CL695-1 already took *"dont adopt it"*);
@@ -495,3 +495,7 @@ The checker read 109 claims: 43 VERIFIED, the rest LEAD or UNVERIFIABLE, plus tw
 - vary the world size :: power at M = 115, 230, 345 and 460 for q = 0.009, 0.018 and 0.027, in `artifacts/cl695_pit_capture/sim.json` (W3 block); window length varied 300 to 2,900 bars inside every world
 - try the obvious fix and show it is wrong :: the obvious way to get n and power is to pool contaminated windows (O7) or read the whole history (O5). Measured at commit `dcac4642` (sections 1.3 and 1.4): both read about 2x the admissible window (+0.0132 against +0.0065), which is selection, not timing
 - find the dated entry; never a draft, never chat :: `MILESTONE_LEDGER.md:119377` (addendum 1609 item 5, R-CL695-1 as ruled, "dont adopt it" and "that is clear yes")
+
+### 6.6 Correction, the replay rate (2026-12-04, third verify run)
+
+The checker read *"About 11 replays a day"* WRONG against `data/trials/pit_replays.jsonl`. 244 rows over the 17 days 2026-11-18 to 2026-12-04 is 14.4 a day (derived from data). "11" was an arithmetic slip of mine, carried into sections 3, 4.2 and 6.4. Each is struck with the figure beside it. The ADMISSIBLE share (130 of 244, 0.53) stands. No verdict moves.

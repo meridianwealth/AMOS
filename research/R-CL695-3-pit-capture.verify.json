@@ -7,9 +7,9 @@
    "claim": "Option: O2 pooled mean, independent rules; Kept as: dropped; Why: O8a measured that its null is too narrow (sd ratio 1.26-1.31).",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "no O8a sd-ratio record found",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "The 1.26-1.31 sd ratio appears in no primary source I read",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "0d7d1b3d74346dee",
@@ -17,17 +17,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "seeds 695, 20261204, 641794957 all present",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "why": "Seeds 695, 20261204, 641794957 recorded; secrets use unchecked",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "0e7c8c581ad0ad88",
    "claim": "The 14 paper strategies cannot be answered by name on long history (O6, unchanged).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "O6 appears only in the research note",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "14 paper strategies lack replay rows, chosen on all",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "167d9634bc640338",
@@ -35,44 +35,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "power 0.82-0.875 at realised S about 0.009",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "C5 cell power 0.82-0.875 at +0.009",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
+  },
+  {
+   "key": "177c469aa3c8d332",
+   "claim": "The confirmation is pre-registered on replays nobody has seen. The creation judge appends ~~about 11 replays a day~~ about 14 replays a day (244 over the 17 days 2026-11-18 to 2026-12-04;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/trials/pit_replays.jsonl",
+   "why": "244 rows, first dated 2026-11-18; last date not read",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "1786f86ac59c86ab",
    "claim": "The one change it asks of the system is recorded as CL-1070, logged 2026-12-04 into F199: the replay ledger never writes the timing p its docstring promises.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "data/governance/repo_watch.jsonl",
-   "why": "CL-1070 named in commit message; no ledger or fault-log entry",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1070 logged into F199, timing null on 244 of 244",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "19ffbd5cc203207a",
    "claim": "An effect of +0.0065 could be there, undetected: about 0.6 power, derived.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "normal approximation from 0.85 power gives about 0.62",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "About 0.6 power, derived not simulated",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "1ac6cf4a27922a38",
    "claim": "Option: O3 Henriksson-Merton; Kept as: dropped; Why: Same information as S, no power gained (step 1: 9 vs 5 at abs t > 1.96). Kept only as a column in the record.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "no HM comparison store found",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
-  },
-  {
-   "key": "1ad09a107e5f5a0b",
-   "claim": "The confirmation is pre-registered on replays nobody has seen. The creation judge appends about 11 replays a day, about half of them ADMISSIBLE.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "confirm date set; replay rate unsourced",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "The 9 vs 5 count at abs t 1.96 is not in ledger or artifacts",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "1b5c03843349eb7d",
@@ -80,17 +80,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "selection-on-history claim appears only in research note",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "why": "only the note asserts chosen-on-all-history",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "1db140bb526faeef",
    "claim": "Per-strategy timing on held-out windows is not detectable.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "no rule survives BH; smallest p 0.0012-0.0015",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No strategy survives BH, BY or Romano-Wolf",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "1e474d9e6c1d122e",
@@ -98,17 +98,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "z 2.68 times 0.722 equals 1.94",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
-  },
-  {
-   "key": "1ebf065023da85ce",
-   "claim": "Item: Reused holdout; Reading: The 115 are spent (O8d). Confirmation uses only replays appended after the step 4 pre-registration commit, by replay_on after that commit's date and look_number 1.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "plan statement; no primary record settles it",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "why": "power 0.85 gives z 2.68, times 0.722 gives 1.94",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "1fcd93aaa124fe15",
@@ -116,8 +107,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "R-CL695-1 no core-plus-overlay; PIT question answered separately",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "why": "Ledger: dont adopt it stands; (A) re-opens no ruling",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "2358381bd67bee05",
@@ -125,8 +116,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "115 strategies, 4.5-year median unsourced elsewhere",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "why": "median 4.5 years only in note",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
+  },
+  {
+   "key": "24607feae90cc775",
+   "claim": "\"11\" was an arithmetic slip of mine, carried into sections 3, 4.2 and 6.4.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL695-3-pit-capture.md",
+   "why": "11 appears in note; data says 14.4; slip claim unsourced",
+   "run": "c3b3559d-6a2b-4f93-a73a-b06a4756d4c9"
   },
   {
    "key": "286beff417124fd5",
@@ -134,8 +134,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "n_star 115 on all seeds",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "n_star 115 on all three seeds",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "28d52714a114ead5",
@@ -143,17 +143,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "all_pass false on every seed",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "fixed_seeds_all_pass false; criteria C1/C2 failed",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "2aa1c65d8a91ae77",
    "claim": "The difference, 0.7 points, is not significant (p 0.054).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "p 0.054 verified; 0.7-point gap rests on unverified shares",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
+   "why": "p 0.0541/0.0547, rejects false",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "2c1aa4e6b3deb63d",
@@ -161,8 +161,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "staleness of step-3 figures only in research note",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "why": "staleness of O8 row only in note",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "2c974236c1e8e05f",
@@ -170,17 +170,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "fixed seeds 695 and 20261204 in R24",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
-  },
-  {
-   "key": "2cd85008eb2fb570",
-   "claim": "The mechanism answers it on every future ADMISSIBLE replay, not only on the 115.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "future mechanism claim; no primary record exists",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "why": "W3 power cells recorded per seed",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "32cc2c9551af62dd",
@@ -188,8 +179,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "bh 0 of 115 on both seeds",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "bh 0 on real replays",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "36ca85d329e44baa",
@@ -197,8 +188,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "approximation from measured 0.82-0.875 power gives ~0.6",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "normal approximation from measured power gives about 0.6",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "37508f94da53e0d8",
@@ -206,35 +197,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "LAG is 2 in the pre-registered config",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "why": "LAG 2 recorded in the pre-registered parameters",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
-   "key": "3bb1167c37d2293a",
-   "claim": "It reads the selection effect (development and contaminated S) beside the answer every time, so a later \"pooled S is positive\" cannot hide the half that selection explains.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "design intent of unbuilt mechanism; nothing settles it",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "key": "3c1b945c4923b6cd",
+   "claim": "vary the world size :: power at M = 115, 230, 345 and 460 for q = 0.009, 0.018 and 0.027, in artifacts/cl695_pit_capture/sim.json (W3 block); window length varied 300 to 2,900 bars inside every world",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl695_pit_capture/sim.json",
+   "why": "M_POWER, Q, LEN match; W3 blocks present",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "3c8205a151a0a27f",
    "claim": "O8 is withdrawn as pre-registered, and the confirmatory read declared in 5.3 is NOT run on this design.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "withdrawal declared only in research note",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1624: O8 withdrawn, confirmatory read not run",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "3ea6ced6875497fd",
    "claim": "Pooled, on the look already taken: on the line. Across the 115, a selected rule catches 29.0% of the rises and takes 28.3% of the falls, at 27.9% time in market: S = +0.0065, up/down 1.023. ~~Against the joint null, p = 0.049 / 0.059 on two",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "S and p match; shares not stored",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "why": "S 0.0065, p 0.0541 and 0.0547, shares match the ledger",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "3f3165f98ed11156",
@@ -242,26 +233,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "W0 reject 0.05/0.085/0.03; C1 false on 20261204",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "why": "W0 rejects 0.05, 0.085, 0.03; C1 fails seed 20261204",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "3f9a8b4f0cb3c3e1",
    "claim": "Option: O8 pooled mean S, joint calendar-time circular-shift null; Kept as: ~~the pooled answer, in two parts~~ WITHDRAWN by the gate (6.3, item 1); Why: Exploratory on the 115 whose look is taken (O8d). Confirmatory on the ADMISSIBLE repla",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "labelled exploratory; confirm from 2026-12-05",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "why": "O8 withdrawn; exploratory label, B 9999, two seeds recorded",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "43b11a73d9e3098d",
    "claim": "Size, for the decision R-CL695-1 already took. If the pooled effect is real it is 0.65 points of share at 28% exposure.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "S of +0.0065 is 0.65 share points at 27.9% exposure",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
+  },
+  {
+   "key": "4a14b7bff8ed03de",
+   "claim": "The checker read \"About 11 replays a day\" WRONG against data/trials/pit_replays.jsonl.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "0.65 points not derivable here",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "file": "research/R-CL695-3-pit-capture.verify.json",
+   "why": "Only LEAD/UNVERIFIABLE verdicts on record, no WRONG found",
+   "run": "c3b3559d-6a2b-4f93-a73a-b06a4756d4c9"
   },
   {
    "key": "4bce87dd8f9f1661",
@@ -269,8 +269,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "bh 0 on seeds 695 and 20261205",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "bh 0 on both seeds",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "4c8a807d6814dea4",
@@ -278,26 +278,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "W0 pairs match all three seeds",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "W0 reject pairs match stored values",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "4de2ed20789bad45",
    "claim": "The pooled answer is: not detected, on the one look there is.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "rejects false; pooled p 0.0541/0.0547",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
-  },
-  {
-   "key": "4e48dadc60fa891a",
-   "claim": "Four-step: step 3 of 4",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
    "file": "MILESTONE_LEDGER.md",
-   "why": "ledger shows ruling, not note's step",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "why": "Pooled not detected, p 0.054/0.055",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "521bf0ed7678fa91",
@@ -305,8 +296,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "M=115 worlds 200, larger M worlds 100",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "M=115 on 200 worlds, larger M on 100",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "53218ea5d400384e",
@@ -314,8 +305,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl695_pit_capture.py",
-   "why": "shift_index uses per-rule span and n",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "shift_index maps D mod span to per-rule bars",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "53f8029194e77d49",
@@ -323,8 +314,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "999-replicate scratch readings only in research note",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "why": "999-replicate scratch readings only in note",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "571d26ecb7a30bae",
@@ -332,17 +323,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "0.7-point effect claim only in research note",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "why": "0.7-point share figure only in note",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "5af3cf77e7b2c4ff",
    "claim": "Selection is the larger effect, and it is measured. The same rules read +0.0132 on the development span they were chosen on (t 6.83), and +0.0132 on contaminated windows.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "dev-span S 0.0132 not found",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Dev +0.0132 (t 6.83) and contaminated +0.0132 stated",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "5d9f99a72c926c58",
@@ -350,35 +341,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "dev_above_window_share 1.0; W4 reject 0.05/0.07/0.03",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "dev_above_window_share 1.0; size within 0.03-0.07",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
+  },
+  {
+   "key": "5efab7f28859d51e",
+   "claim": "~~Four-step: step 3 of 4~~ (the note has since reached step 4: pre-registration 248826e2, results 7c634f3d)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1624 lists prereg 248826e2 and results 7c634f3d",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "5f37ef0bd2192089",
    "claim": "Item: Cost differences; Reading: S is a share of gross bar returns and does not move with cost. Edge after cost is R-F174-2's statistic and is not re-asked.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "analytic assertion; no primary record settles it",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Risk-table reading appears only in research note",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "60ec5dc8754949b4",
    "claim": "The per-strategy answer STANDS: no.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "0 BH survivors on both seeds, no per-rule discovery",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1624 per strategy: no",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "62e94e054344f6fb",
    "claim": "The independent null is not above the joint: 0.070 against 0.080 on seed 695, and 0.065 against 0.065 on seed 20261204.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "scripts/mc_cl695_pit_capture.py",
-   "why": "null-size figures have no saved gate output",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl695_pit_capture/sim.json",
+   "why": "0.07 v 0.08; 0.065 v 0.065",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "63b7271cb8b964a8",
@@ -386,26 +386,26 @@
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
    "file": "MILESTONE_LEDGER.md",
-   "why": "R-F174-2 not found in primary sources",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "why": "Paper record being too short rests on R-F174-2, not read",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "640b35589154d3fc",
    "claim": "70 GB was free minutes later.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "only the research note states 70 GB free",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/cl695_pit_capture/sim.json",
+   "why": "Free memory figure recorded nowhere readable",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "64799eb79534da22",
    "claim": "Fixed seeds: fail C2's SECOND half.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "scripts/mc_cl695_pit_capture.py",
-   "why": "seeds exist in code; results not saved",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl695_pit_capture/sim.json",
+   "why": "fixed seeds: independent not above joint",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "65fed1106a5c2445",
@@ -413,36 +413,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "W0 any_bh 0.0 on all three seeds",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "why": "W0 any_bh 0.0 on all three seeds; bound 0.10",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "67fb1a853a2595c7",
    "claim": "The held-out window is the test, and only where nothing about it fed selection: 2.4, 2.8, and our own O7 measurement (contaminated windows read 2x).",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "design principle, not checkable",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Design rationale citing sections that I could not locate",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "69230045535f8234",
    "claim": "Probability about 0.6 (chosen a priori from the shrinkage pattern; not a measured figure).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "a priori probability; not a measurable record",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Probability recorded only in research note",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "6bd3df7aea4d7ea5",
    "claim": "WRONG, 6.4's \"On held-out windows nobody had looked at\". The windows are ADMISSIBLE: each was reserved before its family's first registered look (pit_replay.admissibility).",
    "verdict": "LEAD",
-   "said": "VERIFIED",
-   "file": "adaptive_apex/research/pit_replay.py",
-   "why": "ADMISSIBLE means reserved before family's first look",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8",
-   "override": "the checker read VERIFIED on a note-only source"
+   "said": "LEAD",
+   "file": "research/R-CL695-3-pit-capture.md",
+   "why": "admissibility code not checked; only note says",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "6c678b4b4c37ebe9",
@@ -450,8 +449,8 @@
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
    "file": "MILESTONE_LEDGER.md",
-   "why": "R-F174-2 finding and 20x not found",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "why": "R-F174-2's finding and the 20x window are not in the ledger",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "6e5ca940078ebe80",
@@ -459,8 +458,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "power 0.875/0.82 at q=0.009; 1.0 at 0.018",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "power 0.875/0.82 at 0.009; 1.0 at 0.018",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
+  },
+  {
+   "key": "7035b9d7c8417924",
+   "claim": "The selection effect is measured once, in 1.3, 1.4 and W4.)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger gives selection effect (+0.0132 vs +0.0065) but not section numbers",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "77d43895e3d515a4",
@@ -468,17 +476,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "W1 reject/independent per seed match exactly",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "W1 reject/independent match all three seeds",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "7a6d68504d261608",
    "claim": "Recommendation (A): close CL-695 as studied, on the per-strategy \"no\". Re-open it when CL-1070 (the replay ledger records its timing) is fixed AND a new pre-registration of a repaired pooled test is wanted.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "recommendation text lives only in research note",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum recommends (A), reopen on CL-1070 plus new prereg",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "7d15897dc56bc9a6",
@@ -486,80 +494,71 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "interpretive reading found only in the research note",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "Disagreement framing exists only in the note",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "7db5a4a0bb5e8874",
    "claim": "The first simulation run died on a 5.8 MiB allocation (numpy._ArrayMemoryError in panel, seed 695's W3 block) while the machine was under memory pressure.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "only the research note describes the memory error",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/cl695_pit_capture/sim.json",
+   "why": "No readable source records the memory error",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
+  },
+  {
+   "key": "7e194ac1be8a19f3",
+   "claim": "Per strategy: no. On held-out, uncontaminated windows (median 1,145 bars, about 4.5 years on daily bars), no single strategy's up-share can be told from its down-share once the 115 tests are corrected (0 of 115 under BH, BY or Romano-Wolf; ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "0 of 115, smallest p 0.0012, median 1,145 bars per ledger",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "813b016c348f3086",
    "claim": "R-CL695-3, answering R-CL695-1's \"that is clear yes\" on point-in-time replay:",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "ledger has R-CL695-1 only; R-CL695-3 not in ledger",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL695-3 answers R-CL695-1's 'that is clear yes'",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "8168ba8914a24af2",
    "claim": "Fixed so the row carries the window's U, D, S and its shift p, the confirmation accrues without rebuilding positions.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "describes a desired fix, not built; no record",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
-  },
-  {
-   "key": "819f95bab7f54ede",
-   "claim": "CL-695's check asked whether the strategies catch more rises than falls.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "ledger lines omitted; check wording unseen",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
-  },
-  {
-   "key": "81ab6b74c9c2760f",
-   "claim": "About 11 replays a day arrive, half of them ADMISSIBLE.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "data/trials/pit_replays.jsonl",
-   "why": "244 rows, about half admissible; daily rate not checkable",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Describes intended fix design; only the research note states it",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "81c8cac43df47ba3",
    "claim": "That fix is F199's (owner A1) and is not built here.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "owner A1 and not-built-here: no primary source",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "F199 owner A1, CL-1070 not built in this note",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "87c6b97222f121e4",
    "claim": "Item: Small N per cell; Reading: Per rule: the reason the per-rule answer is \"no\". Pooled: step 4 sets N from power.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "plan statement about step 4; not yet existing",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Risk-table reading appears only in research note",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "89e41c4a0beb3495",
    "claim": "Option: O4 pi0; Kept as: reported, not decided on; Why: Unstable at n 115 (0.80-1.10 across lambda and lag). Its consistency on our dependence is unshown (2.1).",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "no pi0 measurement found",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "The pi0 range of 0.80-1.10 is not in any primary source",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "8a6a4ed854755fd5",
@@ -568,7 +567,7 @@
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
    "why": "C2 false on all three seeds",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "8b3cc98f08423445",
@@ -576,8 +575,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "O8 withdrawal recorded only in research note",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "why": "O8 withdrawal stated only in note",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "8db43022bf4c9b31",
@@ -585,17 +584,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "sections 2.3 and 2.5 exist only in the note",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "Section numbers 2.3, 2.5 only in the note",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "9096fc03b6e93822",
    "claim": "The 14 paper strategies cannot be answered by name on long history (O6).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "restates O6; no primary source",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "why": "Ledger states the 14 cannot be answered by name on long history",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "926ce593bc5af903",
@@ -603,8 +602,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "B_REAL 9999, REAL_SEEDS 695 and 20261205, M 115",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "why": "B_REAL 9999, seeds 695 and 20261205",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "967098898b5cd225",
@@ -612,8 +611,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "record exists with the stated runs",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "why": "File exists with gate record",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "96a5bfe3cbacc55c",
@@ -621,8 +620,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "adaptive_apex/research/pit_replay.py",
-   "why": "PERMUTATION_LEVEL = 0.05 at line 107",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1",
+   "why": "PERMUTATION_LEVEL = 0.05; ALPHA 0.05 in the prereg record",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -631,8 +630,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "0.049 section-3 figure only in research note",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "0.049 at 999 replicates only in research note",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "97672cd62a751750",
@@ -640,26 +639,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "W4 100% verified; store 2x only in note",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "W4 100% in sim; section 2.8 only in note",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "99ce27807c07a0a3",
    "claim": "The checker read 109 claims: 43 VERIFIED, the rest LEAD or UNVERIFIABLE, plus two WRONG and two STALE.",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "research/R-CL695-3-pit-capture.verify.json",
-   "why": "verifier tally only in research artifacts",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "why": "record rerun later; original counts not recoverable",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "9a54bdb4d0bea20b",
    "claim": "Pooling fixed here, before any prediction (the CL-922 lesson):",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "design statement, no checkable record",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "A lead-in sentence with no checkable content",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "9ab15f97e0ab79d3",
@@ -667,17 +666,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "P(Z>-0.295) is 0.616",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "P(Z>-0.295) is 0.62",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "a067442941679e9a",
    "claim": "CL-1070 has to land before a confirmatory read can come from the ledger without rebuilding positions.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "CL-1070 absent from ledger; no timing-defect source",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1070: ledger timing p null 244 of 244 rows",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "a0fcd01749293c34",
@@ -685,26 +684,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "W2 reject 0.04/0.04/0.045; C3 true",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "why": "W2 rejects 0.04, 0.04, 0.045; C3 true",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "a226f1cdbb6b2334",
    "claim": "I predict the confirmatory pooled S comes in below the exploratory +0.0065, and that at the N step 4 fixes it does NOT reject.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "prediction declared before data exists",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Prediction recorded only in research note",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "a39559179a5526d6",
    "claim": "It also failed size once in W0 (0.085).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "W0 reject 0.085 on one fixed seed, C1 false",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "C1 fails seed 20261204 at 0.085 against 0.081",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
+  },
+  {
+   "key": "a4856a93574b6255",
+   "claim": "(B), the alternative: pre-register the repaired pooled test now, under F174, and read it on fresh replays. ~~About 11 replays a day arrive~~ About 14 replays a day arrive (6.6), half of them ADMISSIBLE.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL695-3-pit-capture.md",
+   "why": "no primary replay-rate record found; 11 vs 14 unsettled",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
+  },
+  {
+   "key": "a69ec5e3cce37ead",
+   "claim": "~~It reads the selection effect (development and contaminated S) beside the answer every time, so a later \"pooled S is positive\" cannot hide the half that selection explains.~~ (Superseded by 6.3: no standing reading exists.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Struck design text; only the research note carries it",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "a9ee08358e02bad1",
@@ -712,53 +729,71 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "realised S 0.0089 at q 0.009, exposure 0.28",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "realised S ~0.009 at q=0.009; exposure 0.28",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "ab9a15ebe2c774d7",
    "claim": "the skill plant calibrated to S +0.0065;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "calibration value has no saved gate artifact",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ledger lists plant calibrated to +0.0065 in repaired test",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "ad4a2be66cad41e6",
    "claim": "WRONG, the C2 row in 6.1 (\"FAIL on every seed (second half)\").",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "correction row only in research note",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl695_pit_capture/sim.json",
+   "why": "fresh seed fails first half, so row was wrong",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "ae020a03c4898227",
    "claim": "Option: O6 the 14 paper strategies by name; Kept as: unanswerable on long history, said so; Why: They have no held-out history: they were chosen on all of it before CL-721's replays existed.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "no source on 14 paper strategies' history",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "why": "Ledger says the 14 have no replay rows, chosen on all history",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
-   "key": "af6d5c19a3061d95",
-   "claim": "Per strategy: no. On held-out, uncontaminated windows (median 1,145 bars, about 4.5 years on daily bars), no single strategy's up-share can be told from its down-share once the 115 tests are corrected (0 of 115 under BH, BY or Romano-Wolf; ",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "115 held, 0 BH; min p 0.0012-0.0015",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "key": "b0f8c0ddbd72e6af",
+   "claim": "It is owed only under a new pre-registration, R-CL695-3 (B).)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger: repaired test owed only if (B) ruled",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "b23348a07a8c6dd4",
    "claim": "Development and window S correlate +0.24 on the admissible set, so the half that survives is not all luck.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "correlation +0.24 not stored",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "The +0.24 correlation is not in any primary source I read",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
+  },
+  {
+   "key": "b482027b23f0a177",
+   "claim": "Item: Reused holdout; Reading: The 115 are spent (O8d). ~~Confirmation uses only replays appended after the step 4 pre-registration commit, by replay_on after that commit's date and look_number 1.~~ (Superseded by 6.3: that confirmation is ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "O8 withdrawn, confirmatory read not run, prereg 248826e2",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
+  },
+  {
+   "key": "b5f56cce6d1a6586",
+   "claim": "Measured at commit dcac4642 (sections 1.3 and 1.4): both read about 2x the admissible window (+0.0132 against +0.0065), which is selection, not timing",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL695-3-pit-capture.md",
+   "why": "commit dcac4642 unchecked; figures only in note",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "b5fa16f398f7035e",
@@ -767,16 +802,16 @@
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
    "why": "W4 values match; C4 stored as string True",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "b666972bbf85e116",
    "claim": "It sits below the +0.009 the test can see reliably, and the pooled test itself failed one of its size checks.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "only the research note holds p and size-check results",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl695_pit_capture/sim.json",
+   "why": "power 0.82-0.875 at 0.009; size bound missed; C1 and C2 failed",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "b6c7bfdc3a2a5260",
@@ -784,8 +819,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "q=0.018 power 1.0, mean S in range",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "all power 1.0; M=115 mean S 0.0178-0.0183",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "b923788219d7fc53",
@@ -793,44 +828,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "C1 false only on seed 20261204",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "C1 false only seed 20261204, 0.085>0.081",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "b9c4a1791133ef04",
    "claim": "Pooled: not detected. Selected rules catch 29.0% of rises and 28.3% of falls.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "29.0%/28.3% shares not in any artifact",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Pooled not detected; 29.0% rises, 28.3% falls",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "ba418bf9a6038d73",
    "claim": "The selected rules catch 29.0% of the rises and take 28.3% of the falls at 27.9% exposure (S = +0.0065, p 0.054 / 0.055).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "S and p in artifact; share percentages only in note",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "29.0/28.3/27.9%, S +0.0065 stated; p matches json",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "bb55973bfb6cbcc3",
    "claim": "The pooled p on the 115 is 0.054 / 0.055 at B = 9,999 (6.2).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "scripts/mc_cl695_pit_capture.py",
-   "why": "B_REAL 9999 matches; p values unsaved",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
+   "why": "B_REAL 9999; p 0.0541 and 0.0547",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "c0ff5c0eb770dc65",
    "claim": "Option: O5 development span, O7 contaminated windows; Kept as: the selection measure, never the answer; Why: Each reads about 2x the admissible window (+0.0132, +0.0132 against +0.0065).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "dev-span and contaminated S not stored",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Dev +0.0132 and contaminated +0.0132 against +0.0065, per ledger",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "c3022da7fdb7dfbe",
@@ -839,7 +874,7 @@
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/real_exploratory.json",
    "why": "p 0.0541 and 0.0547",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "c33943bf06330779",
@@ -848,7 +883,7 @@
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/real_exploratory.json",
    "why": "mean_S 0.006546 both seeds",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "c8085635c47203af",
@@ -856,8 +891,18 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "record exists at stated path",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "why": "Record file exists",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
+  },
+  {
+   "key": "c82ed8284703add9",
+   "claim": "include files I did not write :: adaptive_apex/research/pit_replay.py:829 and adaptive_apex/research/pit_replay.py:863 (the ledger never receives the timing p: CL-1070, logged); positions rebuilt with pit_replay.judged_positions, not a copy",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/pit_replay.py",
+   "why": "record_replay called at 863 without timing",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "cacdea28825ccbf9",
@@ -865,8 +910,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "1.26-1.31x dependence only in research note",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "1.26-1.31x store dependence only in research note",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "cafc09575ab7a60f",
@@ -875,16 +920,16 @@
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/real_exploratory.json",
    "why": "census 115/130/130 both seeds",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "ccf63f5d9a1c45c8",
    "claim": "This note has since looked at them (section 3, O8d), which is why 6.2 is labelled EXPLORATORY.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "note's own prior look at windows only in note",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
+   "why": "kind EXPLORATORY, look already taken",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "d1da7897888f61f5",
@@ -892,26 +937,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "ledger records CL-695 ruled 'dont adopt it'",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "Addendum 1624 quotes R-CL695-1 dont adopt it",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
+  },
+  {
+   "key": "d23e84530bfcf1c2",
+   "claim": "attack the check's own claim :: the pre-registered pooled test was run against its own criteria and FAILED C1 and C2, recorded in artifacts/cl695_pit_capture/sim.json (fixed_seeds_all_pass false); the note's claims were re-derived by a chec",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl695_pit_capture/sim.json",
+   "why": "fixed_seeds_all_pass false; C1 and C2 false",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "d2a310a7137b70c8",
    "claim": "Equal weight per RULE, over ADMISSIBLE windows of rules that held at least one bar.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "weighting rule not evidenced",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
-  },
-  {
-   "key": "d4d1beb0f2fc583f",
-   "claim": "(B), the alternative: pre-register the repaired pooled test now, under F174, and read it on fresh replays.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "alternative option only in research note",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "The 115 held rules are recorded, but equal weighting is not shown",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "d5ee36fca0c7000c",
@@ -919,8 +964,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "powers and mean S ranges match",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "power and M=115 mean S ranges match",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
+  },
+  {
+   "key": "d775e2bf67361766",
+   "claim": "CL-695's check asked whether the strategies catch more rises than falls. ~~The mechanism answers it on every future ADMISSIBLE replay, not only on the 115.~~ (Superseded by 6.3: the confirmatory read on future replays is withdrawn with O8.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger says O8 withdrawn and the confirmatory read is not run",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "dc23da7c823c87aa",
@@ -928,8 +982,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "q=0.027 power 1.0, mean S in range",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "all power 1.0; M=115 mean S 0.0266-0.0271",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "dc96d483b3131d59",
@@ -937,35 +991,53 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "qualitative reading of worlds, only in note",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "world-reading finding documented only in research note",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
+  },
+  {
+   "key": "ddb4d2d65bc0dc17",
+   "claim": "244 rows over the 17 days 2026-11-18 to 2026-12-04 is 14.4 a day (derived from data).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/trials/pit_replays.jsonl",
+   "why": "244 rows over 17 days gives 14.35 per day",
+   "run": "c3b3559d-6a2b-4f93-a73a-b06a4756d4c9"
+  },
+  {
+   "key": "de4e374be4483e9a",
+   "claim": "The ADMISSIBLE share (130 of 244, 0.53) stands.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/trials/pit_replays.jsonl",
+   "why": "130 ADMISSIBLE of 244 rows, 0.533",
+   "run": "c3b3559d-6a2b-4f93-a73a-b06a4756d4c9"
   },
   {
    "key": "de80f4573c6468a2",
    "claim": "Gate. scripts/mc_cl695_pit_capture.py, committed alone at d0753c3f (blob df5204de208e), and run after that commit:",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "data/governance/repo_watch.jsonl",
-   "why": "commit d0753c3f routed, gate alone; blob hash unchecked",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger: gate alone d0753c3f; blob hash unchecked",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "e23114255dd30c20",
    "claim": "Fresh seed: fails C2's FIRST half (joint 0.105 against the 0.081 bound).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "scripts/mc_cl695_pit_capture.py",
-   "why": "0.081 bound in code; joint 0.105 unsaved",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl695_pit_capture/sim.json",
+   "why": "fresh W1 joint reject 0.105 over 0.081",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
   },
   {
    "key": "e65e84c4e34ad274",
    "claim": "Option: O1 / O9 per rule, joint replicates, one-sided BH (BY and Romano-Wolf beside); Kept as: the per-strategy answer; Why: Its break is power, measured: 0 of 115 under every control. That IS the answer per strategy, stated with its power ",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "0 BH rejections at M=115 only",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "0 of 115 under BH, BY and Romano-Wolf per addendum 1624",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "e66c90785c467f09",
@@ -973,35 +1045,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "interpretive caveat found only in the research note",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "Wording of the pooled conclusion is in the note only",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "e7d2cee58e5a66d4",
    "claim": "6.5, item 2), not one strategy catches a share of rises that can be told from its share of falls (0 of 115 after correction).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "0 BH survivors of 115 on both seeds",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Not one of 115 survives correction",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "e9399377dd2ecc1c",
    "claim": "Prediction, declared before step 4 (the confirmatory data does not exist yet): selection explains half of the development S, and the contaminated windows read 2x.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "prediction declared before data exists",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Prediction recorded only in research note",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "ebe3935099697473",
    "claim": "Per strategy: no. On held-out windows ~~nobody had looked at~~ reserved before the family touched them (115 strategies, median 4.5 years each;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL695-3-pit-capture.md",
-   "why": "window reservation wording only in the research note",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "115 windows, median 1,145 bars, per strategy no",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "ecec202fe30448ac",
@@ -1009,8 +1081,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "W1 values match; C2 false on all three seeds",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "why": "W1 values match; fixed seeds fail second half, fresh first",
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "ee431b96d894019e",
@@ -1018,8 +1090,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "sd ratio 1.26-1.31 not in committed artifact",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "sd ratio 1.26-1.31 found only in the note",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "f32378552823668f",
@@ -1027,8 +1099,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "no q=0.0065 cell simulated",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "grid has no q=0.0065 cell",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   },
   {
    "key": "f64ac997fd8d709a",
@@ -1037,7 +1109,7 @@
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
    "why": "q=0.027 M=115 power 1.0 on all seeds",
-   "run": "54104945-0d46-412a-8909-2e47e83adbbb"
+   "run": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524"
   },
   {
    "key": "f6d1a2e564699e95",
@@ -1045,8 +1117,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/sim.json",
-   "why": "C6 true, C5 true on all seeds",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "C5 and C6 true on all seeds, any_bh 0.0",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "f8faeec3fd2f6c2c",
@@ -1054,17 +1126,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL695-3-pit-capture.md",
-   "why": "C2 failure real; cause is the note's reading",
-   "run": "e78747d8-b311-402f-8bc3-0240509b17ae"
+   "why": "Cause is the note's own reading; gate failure verified",
+   "run": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3"
   },
   {
    "key": "f9246f8990cd44fb",
    "claim": "The pooled null must be joint in calendar time and keep autocorrelation: 2.2 and 2.6, and our own O8a measurement (the independent null is 1.26-1.31x too narrow).",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "1.26-1.31x measurement not found",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "The null-width ratio is not in any primary source I read",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "f92c4bc8c928bc28",
@@ -1072,17 +1144,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "ledger records R-CL695-1 ruling: dont adopt it",
-   "run": "c72c5756-a5b5-44e8-88a9-1f722d7165d8"
+   "why": "dated note: Hussain ruled dont adopt it",
+   "run": "c7ad9c60-d29a-4460-a130-593236709a1f"
+  },
+  {
+   "key": "fa4d968c1ab16a67",
+   "claim": "find the dated entry; never a draft, never chat :: MILESTONE_LEDGER.md:119377 (addendum 1609 item 5, R-CL695-1 as ruled, \"dont adopt it\" and \"that is clear yes\")",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1609 item 5 carries both quotes; line is 119380",
+   "run": "c3b3559d-6a2b-4f93-a73a-b06a4756d4c9"
   },
   {
    "key": "fad090aab0692da0",
    "claim": "The look on the 115 is spent (O8d, the reused-holdout break), so a confirmatory reading needs fresh windows, and the store supplies them at a known rate.",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "labelled look already taken",
-   "run": "b832c688-71b6-444c-960f-5ecd5153f0b1"
+   "why": "Real read labelled EXPLORATORY, look taken through 2026-12-04",
+   "run": "77f3df48-77d6-421f-b05c-3e20f910c009"
   },
   {
    "key": "fdb6af65fac7ff8e",
@@ -1090,8 +1171,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl695_pit_capture/real_exploratory.json",
-   "why": "bh 0; min p 0.0012, 0.0015",
-   "run": "a40be1ee-0568-45da-bd8d-920286bd9f68"
+   "why": "bh 0; min p 0.0012 and 0.0015",
+   "run": "786bc9cc-5933-4dcc-8981-72f73dbbec84"
   }
  ],
  "runs": [
@@ -1183,6 +1264,222 @@
     "claude-sonnet-5-5"
    ],
    "claims": 21,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "2c163458-f8d7-4208-bec6-c07863465548",
+   "cost_usd": 0.2917154,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "22a470d5-a5db-4716-8d57-1a0a2f551ad5",
+   "cost_usd": 0.33149130000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "5d1edcac-deba-481a-afd0-7c3fe5755ffd",
+   "cost_usd": 0.3294135,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "0e376b9a-67cc-4cf0-bcfc-827796e59f99",
+   "cost_usd": 0.3260904,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "e621069f-7594-468e-b494-d46a1604e1a3",
+   "cost_usd": 0.4343533,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "b49d4215-ea04-476d-8d8f-b5fe3dd6408d",
+   "cost_usd": 0.2107924,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "98d6e27b-e8a1-4769-b042-8a01e67a1e3f",
+   "cost_usd": 0.3040853,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "2438e47e-e62f-441a-ae82-311f0acabcda",
+   "cost_usd": 0.36244209999999993,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "a0d52743-cd8c-416f-9fd9-a20ac141f61a",
+   "cost_usd": 0.38157969999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "fab4b661-aedc-4770-a415-fdbd6f408bd2",
+   "cost_usd": 0.3244826,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "dd0d3b7a-f5f5-4782-95b7-6b66f07aa840",
+   "cost_usd": 0.5273078999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "5cb6f0b7-61d7-40ce-b27f-a10bad7126e5",
+   "cost_usd": 0.2322444,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "06b1e762-b166-4668-9e2e-2c3d065c24ff",
+   "cost_usd": 0.3237809,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "be726f1a-c7bc-440e-8191-85cfc8e579db",
+   "cost_usd": 0.2941199,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "33ddbe6c-423d-4277-9410-79a9ad83e07b",
+   "cost_usd": 0.3290716,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "e68d6688-143a-446a-a501-0f99cab1d7cf",
+   "cost_usd": 0.34930150000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "dd774a04-bd6c-413a-a244-33b650ab83cf",
+   "cost_usd": 0.30651779999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "884c6005-b309-4b3f-a369-adb1afc5fcb0",
+   "cost_usd": 0.2625763,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 5,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "77f3df48-77d6-421f-b05c-3e20f910c009",
+   "cost_usd": 0.322418,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "3b61ddaf-27a3-4a5d-8d4d-6f73fedee524",
+   "cost_usd": 0.31629750000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "786bc9cc-5933-4dcc-8981-72f73dbbec84",
+   "cost_usd": 0.35711129999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "2e8da9f6-f1de-4ac0-8b16-513daeb93ce3",
+   "cost_usd": 0.3167381,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "c7ad9c60-d29a-4460-a130-593236709a1f",
+   "cost_usd": 0.4141852000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "c3b3559d-6a2b-4f93-a73a-b06a4756d4c9",
+   "cost_usd": 0.30645449999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 5,
    "as_of": "2026-12-04"
   }
  ]
