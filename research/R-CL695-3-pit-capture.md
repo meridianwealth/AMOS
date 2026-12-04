@@ -361,3 +361,116 @@ The independent-shift null runs beside it on W0 and W1 only.
   - Does not reject: "not detected; power 0.80 at S = +0.0065 (or the power C5 measured at that N)".
   - Per rule: the BH count, whatever it is.
 - **The 115** (look taken, replay_on up to 2026-12-04) are re-read by the gate at B = 9,999 with both seeds and reported as EXPLORATORY. Nothing is decided on them.
+
+## 6. Step 4: results, against the pre-registration 248826e2
+
+**Gate.** `scripts/mc_cl695_pit_capture.py`, committed alone at d0753c3f (blob df5204de208e), and run after that commit:
+
+- **Simulation:** fixed seeds 695 and 20261204, plus fresh seed 641794957 (drawn at run time with `secrets.randbelow`, recorded). Record: `artifacts/cl695_pit_capture/sim.json`.
+- **Real re-read:** the 115 at B = 9,999, seeds 695 and 20261205. Record: `artifacts/cl695_pit_capture/real_exploratory.json`.
+- **The first simulation run died** on a 5.8 MiB allocation (`numpy._ArrayMemoryError` in `panel`, seed 695's W3 block) while the machine was under memory pressure. 70 GB was free minutes later. It wrote no record. It was re-run unchanged with the same three seeds; the run is deterministic per seed, so this is the same look, not a second one.
+
+### 6.1 The criteria
+
+| # | Bound | seed 695 | seed 20261204 | fresh 641794957 | Verdict |
+|---|---|---|---|---|---|
+| C1 W0 joint rejection | at most 0.081 | 0.050 | **0.085** | 0.030 | **FAIL** (one fixed seed, 2.3 se above 0.05) |
+| C2 W1 joint at most 0.081, AND independent above joint | both | 0.080; 0.070 | 0.065; 0.065 | **0.105**; 0.110 | **FAIL on every seed** (second half) |
+| C3 W2 convexity joint rejection | at most 0.081 | 0.040 | 0.040 | 0.045 | pass |
+| C4 W4 selection: window rejection at most 0.081; development S above window S on at least 0.9 | both | 0.050; 1.00 | 0.070; 1.00 | 0.030; 1.00 | pass (the record prints C4 as the string "True": a numpy bool serialised by `default=str`; the value is true) |
+| C5 W3(0.027) power at M = 115 | at least 0.80 | 1.00 | 1.00 | 1.00 | pass |
+| C6 W0 any BH discovery | at most 0.10 | 0.00 | 0.00 | 0.00 | pass |
+
+**C2 in full** (joint against independent rejection in W1): seed 695 0.080 against 0.070; seed 20261204 0.065 against 0.065; fresh 0.105 against 0.110. On W0 they read 0.050 / 0.055, 0.085 / 0.085 and 0.030 / 0.050.
+
+**fixed_seeds_all_pass: false.**
+
+**Power (W3), reported** (fixed seeds; M = 115 on 200 worlds, larger M on 100):
+
+| q | realised mean S | power at M = 115 | 230 | 345 | 460 |
+|---|---|---|---|---|---|
+| 0.009 | +0.0089 to +0.0094 | 0.875 / 0.820 | 0.99 / 0.99 | 1.00 / 0.99 | 1.00 / 1.00 |
+| 0.018 | +0.0178 to +0.0183 | 1.00 | 1.00 | 1.00 | 1.00 |
+| 0.027 | +0.0266 to +0.0271 | 1.00 | 1.00 | 1.00 | 1.00 |
+
+**N\* = 115 on every seed**, by the pre-registered rule. **But the plant did not hit its target.** The pre-registration's E[S] ≈ q (1 - 0.28) was wrong: the realised S is about q (+0.009 at q = 0.009), so N\* is measured at S ≈ +0.009, not at the exploratory +0.0065. At +0.0065 and M = 115 the power is NOT measured.
+
+A normal approximation from the measured cell puts it near 0.6. The basis: power 0.85 means z about 2.68; times 0.0065 / 0.009 gives 1.94; P(Z > 1.645 - 1.94) is about 0.62. That figure is derived, not simulated.
+
+### 6.2 The real re-read (EXPLORATORY: the look was taken in section 3)
+
+| | seed 695 | seed 20261205 |
+|---|---|---|
+| held rules / measured / rows | 115 / 130 / 130 | same |
+| mean S | +0.00655 | +0.00655 |
+| pooled joint p (B = 9,999) | 0.0541 | 0.0547 |
+| per rule: BH survivors; smallest p | 0; 0.0012 | 0; 0.0015 |
+
+It does not reject on either seed. Section 3's 0.049, at 999 replicates and with D mapped date by date, was Monte Carlo noise on the line (O8b).
+
+### 6.3 What the result means
+
+1. **The pooled test FAILED its own gate**, on the consequences the pre-registration wrote:
+   - C1 failed on one fixed seed: *"the joint null over-rejects; O8 withdrawn"*.
+   - C2 failed on all three: the simulation did not show the independent null failing where the joint one holds, so O8a's reason is not shown by the simulation.
+   - **Why C2 failed, read from the worlds rather than argued** (a finding for any new pre-registration):
+     - W1 planted correlation in RETURNS and in a shared position path per instrument. With positions independent ACROSS instruments, S is nearly independent across instruments under the null, so the two nulls read alike.
+     - Rules sharing an instrument have different window lengths, so the gate's proportional mapping (k_i = (D mod span_i) / span_i x n_i) shifts them by different bars. That breaks the pairing the joint null was built to keep. It is also how W1's fresh seed over-rejects (0.105).
+     - The store's measured dependence (joint sd 1.26-1.31x independent, section 3) comes from positions that co-move across instruments, which no world planted.
+   - **O8 is withdrawn as pre-registered**, and the confirmatory read declared in 5.3 is NOT run on this design. A repaired design is:
+     - one bar offset shared by rules on the same instrument;
+     - a world with positions correlated across instruments;
+     - the skill plant calibrated to the realised S.
+
+     That is a NEW pre-registration, not an edit of this one (R3: nothing about the check changes to accommodate a result).
+2. **The per-strategy answer STANDS: no.**
+   - C6 passes (no false BH discovery among 115 in any null world), and C5 shows the test is not dead.
+   - At 115 rules it detects a pooled S of about +0.009 with power 0.82-0.875 and +0.018 with power 1.00.
+   - On the real 115, no single strategy survives BH (0 of 115, both seeds). Per-strategy timing on held-out windows is not detectable.
+3. **The pooled answer is: not detected, on the one look there is.**
+   - The selected rules catch 29.0% of the rises and take 28.3% of the falls at 27.9% exposure (S = +0.0065, p 0.054 / 0.055).
+   - The test that read it did not pass its own size gate, so the p carries that caveat as well.
+   - A pooled S of +0.009 or more would have been detected with power above 0.8 (C5's measured cell). An effect of +0.0065 could be there, undetected: about 0.6 power, derived.
+4. **Selection is measured, and it is the larger effect.** In W4 the development S exceeded the window S on 100% of worlds, and the window test kept its size (0.03-0.07): holding the window out cures selection in the test. On our stores the development S (+0.0132) is twice the window's.
+5. **The 14 paper strategies cannot be answered by name on long history** (O6, unchanged).
+
+**Agreement:** the three legs agree that **no single strategy's timing can be told from an exposure cut**:
+
+- the code: 0 of 115 BH survivors on the real replays;
+- the vault: R-CL695-1, *"dont adopt it"*, and the question it left;
+- the research: power at the per-rule level, 2.3; the BH control, 2.5.
+
+They agree that **selection inflates what the screen sees**: the store reads 2x, W4 reads development above window on 100% of worlds, and 2.8 says the same.
+
+They **DISAGREE on the pooled question.**
+
+- The store shows cross-rule dependence (sd ratio 1.26-1.31).
+- The research says a joint null is the cure (2.2, 2.6).
+- The gate's simulation planted the wrong dependence, and its proportional offset broke same-instrument pairing, so it could not show the joint null's advantage. It also failed size once in W0 (0.085).
+
+**Why they disagree: an assumption in my world design, not the literature.** The pooled answer therefore stands as "not detected, on a test that did not pass its own gate". It is not "no pooled timing".
+
+### 6.4 What goes to Hussain (amos-assistant's to route, as one ask)
+
+**R-CL695-3**, answering R-CL695-1's *"that is clear yes"* on point-in-time replay:
+
+- **Per strategy: no.** On held-out windows nobody had looked at (115 strategies, median 4.5 years each), not one strategy catches a share of rises that can be told from its share of falls (0 of 115 after correction).
+- **Pooled: not detected.** Selected rules catch 29.0% of rises and 28.3% of falls. The difference, 0.7 points, is not significant (p 0.054). It sits below the +0.009 the test can see reliably, and the pooled test itself failed one of its size checks.
+- **What the screen sees is about half selection:** the same rules read twice the spread on the history they were chosen on.
+- **The 14 paper strategies cannot be checked by name on long history:** they were chosen on all of it.
+
+**Recommendation (A): close CL-695 as studied, on the per-strategy "no".** Re-open it when CL-1070 (the replay ledger records its timing) is fixed AND a new pre-registration of a repaired pooled test is wanted. That new pre-registration would be:
+
+- a joint null sharing bar offsets per instrument;
+- a world with cross-instrument position dependence;
+- the skill plant calibrated to S +0.0065;
+- the confirmatory read on ADMISSIBLE replays from its own commit date.
+
+**(B), the alternative:** pre-register the repaired pooled test now, under F174, and read it on fresh replays. About 11 replays a day arrive, half of them ADMISSIBLE.
+
+**(A) is recommended because:**
+- nothing about sizing, overlays or money waits on the pooled answer (R-CL695-1 already took *"dont adopt it"*);
+- the largest effect a pooled reading could find is 0.7 points of share;
+- CL-1070 has to land before a confirmatory read can come from the ledger without rebuilding positions.
+
+**Break-test of the recommendation:** section 4.5's seven items, unchanged. The settled-ruling item is the one to watch, and (A) re-opens nothing.
