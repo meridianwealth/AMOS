@@ -3457,6 +3457,9 @@ CL_DISPOSITION: dict = {
     # F16 (session A2, 2026-12-04, ledger addendum 1604; vault 95e86a7): CL-1058 the leg key gets one grammar,
     # testing/leg_keys.py owns build and parse, every reader reads through it. Build bf664a6b
     "1058": FOLDED_DONE,
+    # F20 (session A8, 2026-12-04, ledger addendum 1616; vault fe3cc223): CL-1068 fix_blast's before-copy is built
+    # by the after-copy's builder, the heartbeat is set aside, an empty blast says NOT A READING. Build 3cef024a
+    "1068": FOLDED_DONE,
 }
 
 

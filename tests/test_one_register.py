@@ -1564,8 +1564,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a49b95c5abd87a4c740813f7ae724473655e5786"~~   # its pin, struck 2026-12-04 by the F176 / CL-1057 fold below
 #: ~~UNFOLDED_CL_BASELINE = 128~~   # struck 2026-12-04 by the F16 / CL-1058 fold below; was: 2026-12-04 by the F176 / CL-1057 fold (A3, ledger addendum 1610; left since the pin a49b95c: CL-1057; arrived: CL-1066) MEASURED with tools/ratchet_pin.py at vault 48753d1
 #: ~~UNFOLDED_CL_VAULT = "48753d1ade0936850be903d4bc0d6945aba82b66"~~   # its pin, struck 2026-12-04 by the F16 / CL-1058 fold below
-UNFOLDED_CL_BASELINE = 129   # 2026-12-04 by the F16 / CL-1058 fold (A2, ledger addendum 1604; left since the pin 48753d1: CL-1058; arrived: CL-1067, CL-1068) MEASURED with tools/ratchet_pin.py at vault 7a586a0
-UNFOLDED_CL_VAULT = "7a586a0511f2bfbd00c3958a0625afbce6b7e2d5"
+#: ~~UNFOLDED_CL_BASELINE = 129~~   # struck 2026-12-04 by the F20 / CL-1068 fold below; was: 2026-12-04 by the F16 / CL-1058 fold (A2, ledger addendum 1604; left since the pin 48753d1: CL-1058; arrived: CL-1067, CL-1068) MEASURED with tools/ratchet_pin.py at vault 7a586a0
+#: ~~UNFOLDED_CL_VAULT = "7a586a0511f2bfbd00c3958a0625afbce6b7e2d5"~~   # its pin, struck 2026-12-04 by the F20 / CL-1068 fold below
+UNFOLDED_CL_BASELINE = 128   # 2026-12-04 by the F20 / CL-1068 fold (A8, ledger addendum 1616; left since the pin 7a586a0: CL-1068; arrived: none) MEASURED with tools/ratchet_pin.py at vault fe3cc22
+UNFOLDED_CL_VAULT = "fe3cc223f7be323a6b587378aa222f6fea7f6967"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -3016,6 +3018,7 @@ FOLDED_CL_IDS = frozenset({
     "1056",  # FOLDED_DONE - tools/nightly_phases.py sets the UTF-8 console first in main (F120, dd3b2724, addendum 1608)
     "1057",  # FOLDED_DONE - sub-day baskets studied, none built; R-CL1057-1 (A) ruled 1609 (F176, research only, addendum 1610)
     "1058",  # FOLDED_DONE - the leg key gets one grammar, testing/leg_keys.py owns build and parse (F16, bf664a6b, addendum 1604)
+    "1068",  # FOLDED_DONE - fix_blast's before-copy built by the after-copy's builder; empty blast NOT A READING (F20, 3cef024a, addendum 1616)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
