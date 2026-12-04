@@ -175,3 +175,46 @@ It costs almost nothing, and it guards the harm itself (a bare yes after two ask
 * **A settled ruling it re-opens:** none. It completes c86eda07's exit and uses CL-616's ruled bar.
 * **A module it duplicates:** none. The switch is a settings word, and the review reuses
   `experiment_exits`.
+
+**Four-step: step 4 of 4**
+
+## 5. Step 4: pre-registration
+
+**The gate:** `scripts/mc_rcl616_7_stop_switch.py`, committed ALONE after this section and before any run. It
+breaks the recommendation (D) on the stores. It reads only:
+* the live record's first 177 rows, refusing other bytes (sha256 prefix a9913363e980515e);
+* `research/rcl616_7/labels.json` (step 1);
+* `research/rcl616_7/new_flag_labels.json`: the 7 flags the fixed counter adds after the week, read by A5 alone.
+
+It imports the counter under test: HEAD's, or a plant's. It writes nothing; the caller redirects its JSON.
+
+**The criteria, all registered here:**
+* **K1.** The counter under test, run on every labelled one-question row's `decision_end`. Its flags' precision
+  (true over flagged) has a Wilson 95% lower bound of at least **0.60** (CL-616's ruled bar, step 3):
+  * in the week (11-13T18:43 to 11-20T18:44);
+  * and after it. After the week, the flags also include the 7 transcript-only flags of `new_flag_labels.json`,
+    counted only when the counter under test flags them on the transcript text.
+* **K2.** Never twice in a row: `stop_reason(msg, stop_hook_active=True)` is None for every flagged row.
+* **K3.** A seeded bootstrap (2,000 resamples) of the week's flagged rows puts the 5th percentile of precision at
+  or above 0.60, at the fixed seed 20261204 and at a fresh seed given on the day (registered: 20261205).
+* **Plants, each must exit RED with the named criterion failed:**
+  * `--plant-prefix-counter`: the counter at 1eb1feb7, before CL-1062. Fails K1 after the week.
+  * `--plant-double-block`: a counter that ignores `stop_hook_active`. Fails K2.
+  * `--plant-flip-labels`: every TRUE label read FALSE and the reverse. Fails K1 and K3.
+* **Healthy:** the clean run at both seeds exits 0, GREEN.
+
+**Predictions** (from step 1's figures, before the gate exists):
+* clean: K1 week lower bound 0.736, after 0.727; K3 5th percentile about 0.76; GREEN;
+* prefix counter: after-week precision 26 of 67, lower bound about 0.28, RED on K1;
+* double-block: RED on K2;
+* flip-labels: week 18 of 101, RED on K1 and K3.
+
+**Reading, registered:**
+* all as predicted → D's evidence stands as step 3 states it;
+* the clean run RED → D is withdrawn, and the ask goes as C;
+* a plant GREEN → the gate cannot reject. The result is reported and NOT repaired in place (R3); a repair is a
+  new pre-registration.
+
+**Not tested by this gate, stated:**
+* the forward week's blocks;
+* the workaround measure. Both are the review's, after his act.

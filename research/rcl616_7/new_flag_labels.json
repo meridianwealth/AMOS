@@ -1,0 +1,40 @@
+{
+ "what": "the 7 transcript turn ends after 2026-11-20T18:44 that the CL-1062-fixed counter flags and the 1eb1feb7 counter did not; read by A5 alone (one reader, stated)",
+ "labels": [
+  {
+   "at": "2026-12-01T11:19",
+   "label": "TRUE",
+   "why": "two different closes, each its own routing call"
+  },
+  {
+   "at": "2026-12-02T18:56",
+   "label": "FALSE",
+   "why": "one title question and its options R or S"
+  },
+  {
+   "at": "2026-12-03T13:15",
+   "label": "TRUE",
+   "why": "record CL-76/CL-22, then R-CL401-1: two asks"
+  },
+  {
+   "at": "2026-11-20T22:08",
+   "label": "TRUE",
+   "why": "split CL-962, the HOLDs, cancel three closes: three asks"
+  },
+  {
+   "at": "2026-11-20T22:38",
+   "label": "TRUE",
+   "why": "four asks incl. B-10 shape"
+  },
+  {
+   "at": "2026-11-21T16:15",
+   "label": "TRUE",
+   "why": "four asks incl. B-10 shape"
+  },
+  {
+   "at": "2026-11-28T13:53",
+   "label": "TRUE",
+   "why": "private or public, history, who, prepare: four asks"
+  }
+ ]
+}
