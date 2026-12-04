@@ -156,7 +156,7 @@ on shared data did harm. Nothing found measures O2's effect at our n; that is an
 
 Read with `ast` over every top-level definition in `adaptive_apex/research/*.py`, `adaptive_apex/prospecting/*.py`
 and `scripts/loop_background.py` that names a held-out term (`FINAL PASS`, `final_pass`, `g1_state`, a
-`"holdout"` key, `bg_passes`, `bg_failures`): 56 definitions in 28 files. Four readers step 1's table did not
+`"holdout"` key, `bg_passes`, `bg_failures`): ~~56 definitions in 28 files~~ *(corrected 2026-12-04: that probe counted module docstrings; the gate's census, which skips them and adds reads by a bound name, reads 55 readers in 28 files, section 5)*. Four readers step 1's table did not
 name, each classified in its own docstring: `fit_arms.ArmScore` (CL-45's measurement on one reserved holdout,
 not imported by the loop), `forward_edge_check` (the forward edge lab, *"is a passed strategy's edge still
 there on FRESH data?"*), `sufficiency_attribution` (*"WHY the sample-sufficiency door failed"*, a record) and
@@ -279,12 +279,12 @@ no gate measures the allocation-level read-back's effect at our n (R-3, owed on 
 
 ### 5.1 What this does to R-CL1065-2
 
-- R-1 is built PROVISIONAL: the gate's mechanism moves unchanged into `adaptive_apex/research/readback_census.py`
+- R-1 ~~is built~~ *(corrected 2026-12-04: is to be built; written before the build)* PROVISIONAL: the gate's mechanism moves unchanged into `adaptive_apex/research/readback_census.py`
   and a test pins the tree clean.
-- R-2 is built as a record field, pinned by its own tests.
+- R-2 ~~is built~~ *(corrected 2026-12-04: is to be built)* as a record field, pinned by its own tests.
 - R-3 is recorded as owed: when `hunt_allocation`'s focus moves, or `spawn_priors.family_prior_reading` reads
   ADOPTED.
 
 *Dated note, 2026-12-04 (records):* the re-fetch record reads all 7 external rows of step 2 SUMMARY-ONLY (the
 fetch tool returns extractor summaries, not page text), listed for Hussain; no source decides R-1, which rests
-on the code census and the gate. The verify record reads 4 VERIFIED, 14 LEAD, 12 UNVERIFIABLE, 0 WRONG.
+on the code census and the gate. The verify record reads 4 VERIFIED, 14 LEAD, 12 UNVERIFIABLE, 0 WRONG. *(Corrected 2026-12-04: the re-run over this note read 2 WRONG, both corrected in place by strike above: the 3.1 count, and a future build written as done.)*

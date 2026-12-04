@@ -5,47 +5,48 @@
   {
    "key": "10213aab3164f2fc",
    "claim": "R-A's yield definition (addendum 289) is untouched by R-2;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-readback-audit-four-steps.md",
-   "why": "Addendum 289 non-conflict asserted only in the note",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/hunt_allocation.py",
+   "why": "addendum 289 not examined",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "150e10198d7a9f07",
    "claim": "R-1 (recommended, build PROVISIONAL): the read-back census as a standing guard. A module adaptive_apex/research/readback_census.py holding (a) the search terms and scope above, (b) every current reader declared by (file, definition) with it",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-readback-audit-four-steps.md",
-   "why": "Proposal only; readback_census.py not built yet",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1065_readback_census.py",
+   "why": "readback_census.py module not present; recommendation only",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "1810539fae365ae6",
    "claim": "R-3 recorded as the owed experiment with its two triggers. Step 4 pre-registers R-1's gate: a held-out read planted in a rule-choosing module must be FORBIDDEN, the same plant reading a development-side field must be silent (the twin), an u",
-   "verdict": "VERIFIED",
+   "verdict": "LEAD",
    "said": "VERIFIED",
-   "file": "scripts/mc_cl1065_readback_census.py",
-   "why": "Script arms match the described gate plants and twin",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "file": "research/R-CL1065-2-gate/run_e3fb4532.json",
+   "why": "gate arms match the pre-registered plants and twin",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "3211b7dee8f19890",
    "claim": "R-CL-30's valve is mirrored, not changed;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-readback-audit-four-steps.md",
-   "why": "Valve-mirroring claim is only in the note",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1065_readback_census.py",
+   "why": "design statement, valve unchanged unprovable",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "322f50f31f15bf67",
    "claim": "They DISAGREE only on what remains unmeasured: no source and no gate measures the allocation-level read-back's effect at our n (R-3, owed on its two triggers).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-readback-audit-four-steps.md",
-   "why": "Only the research note states it; no gate measures",
-   "run": "197673a6-eae7-4605-8172-9cc1a9f4d026"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1065_readback_census.py",
+   "why": "Absence of measurement not settled by readable primary source",
+   "run": "1d93bfa9-c36c-478c-922f-e0fce47459f8"
   },
   {
    "key": "341cd878697071e8",
@@ -53,17 +54,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1065_readback_census.py",
-   "why": "run_cell_pipeline declared JUDGE with the dated[:dev_n] comment",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "why": "script comment says run_cell_pipeline cannot be split",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "386de5d423f174d8",
    "claim": "Dated note, 2026-12-04 (records): the re-fetch record reads all 7 external rows of step 2 SUMMARY-ONLY (the fetch tool returns extractor summaries, not page text), listed for Hussain; no source decides R-1, which rests on the code census an",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:b4538d16",
-   "why": "Commit message states 7 external rows, all SUMMARY-ONLY",
-   "run": "197673a6-eae7-4605-8172-9cc1a9f4d026"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-2-readback-audit-four-steps.refetch.json",
+   "why": "Seven SUMMARY-ONLY entries match; research note only",
+   "run": "1d93bfa9-c36c-478c-922f-e0fce47459f8"
   },
   {
    "key": "49bfed5af1c87438",
@@ -71,54 +72,45 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/R-CL1065-2-gate/run_e3fb4532.json",
-   "why": "Seed 1065 arms match exactly",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b",
+   "why": "seed 1065 arms match exactly",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c",
    "override": "the checker read VERIFIED on a note-only source"
-  },
-  {
-   "key": "54369168dbdc490b",
-   "claim": "R-1 is built PROVISIONAL: the gate's mechanism moves unchanged into adaptive_apex/research/readback_census.py and a test pins the tree clean.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "git:b4538d16",
-   "why": "readback_census.py absent; latest commit is records only",
-   "run": "197673a6-eae7-4605-8172-9cc1a9f4d026"
   },
   {
    "key": "54eef15608f8ddaa",
    "claim": "R-1's census names both paths, so the event is visible.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "scripts/mc_cl1065_readback_census.py",
-   "why": "hunt_allocation and spawn_priors both declared ALLOCATION readers",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "why": "design statement; both paths not checkable",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "589cdf7da5839839",
    "claim": "R-1 extends that pattern rather than duplicating it.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-readback-audit-four-steps.md",
-   "why": "A judgment stated only in the note",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1065_readback_census.py",
+   "why": "design claim",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "63e9b40339945bd8",
    "claim": "O1 (per-period reading) dropped: no G1 path to read for (sections 1.1, 3.1), and under-powered where it was tested (R-CL1065-1 section 7).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-readback-audit-four-steps.md",
-   "why": "Dropping O1 is a note-only decision",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1065_readback_census.py",
+   "why": "decision rationale cites research notes only",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "65c16031bebd31ce",
    "claim": "R-2 (recommended, record only): finds per distinct instrument beside the allocator's finds. In hunt_allocation.fold_arms, each arm also records how many distinct instruments its finds rest on (equity@1d 16 on 9, forex@1d 7 on 3 today).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-gate/step1_run.log",
-   "why": "Figures 16 on 9, 7 on 3 only in research log",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/hunt_allocation.py",
+   "why": "no per-instrument count found in fold_arms",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "671c6204a0bc92aa",
@@ -126,9 +118,18 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/R-CL1065-2-gate/run_e3fb4532.json",
-   "why": "Seed 20261204 arms match exactly",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b",
+   "why": "seed 20261204 arms match exactly",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c",
    "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "6f21dd90e299964b",
+   "claim": "R-1 ~~is built~~ (corrected 2026-12-04: is to be built; written before the build) PROVISIONAL: the gate's mechanism moves unchanged into adaptive_apex/research/readback_census.py and a test pins the tree clean.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1065_readback_census.py",
+   "why": "readback_census.py absent; to-be-built wording; provisional status unrecordable",
+   "run": "1d93bfa9-c36c-478c-922f-e0fce47459f8"
   },
   {
    "key": "700ea8ee45591f73",
@@ -136,18 +137,27 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/R-CL1065-2-gate/run_e3fb4532.json",
-   "why": "HEAD arm shows zero forbidden reads in the four rule-choosing modules",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b",
+   "why": "HEAD arm: forbidden empty; choosers declared forbidden",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c",
    "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "7254c04ea4099d57",
+   "claim": "(Corrected 2026-12-04: the re-run over this note read 2 WRONG, both corrected in place by strike above: the 3.1 count, and a future build written as done.)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-2-readback-audit-four-steps.verify.json",
+   "why": "Two WRONG verdicts present; research file only",
+   "run": "1d93bfa9-c36c-478c-922f-e0fce47459f8"
   },
   {
    "key": "727a4cad21f0c1ac",
    "claim": "The verify record reads 4 VERIFIED, 14 LEAD, 12 UNVERIFIABLE, 0 WRONG.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:b4538d16",
-   "why": "Commit message and verify file give 4/14/12/0",
-   "run": "197673a6-eae7-4605-8172-9cc1a9f4d026"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-2-readback-audit-four-steps.verify.json",
+   "why": "File shows later re-run 7/21/2 WRONG; not original",
+   "run": "1d93bfa9-c36c-478c-922f-e0fce47459f8"
   },
   {
    "key": "728dad96e6c1a9e0",
@@ -155,27 +165,27 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/R-CL1065-2-gate/run_e3fb4532.json",
-   "why": "Output file exists with the three seeds named",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b",
+   "why": "script, output and three seeds exist; commit unchecked",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "869695b49d95300f",
    "claim": "R-1 and R-2, built PROVISIONAL;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-readback-audit-four-steps.md",
-   "why": "Recommendation in the note; R-1 and R-2 not yet built",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1065_readback_census.py",
+   "why": "R-1 module not built; R-2 absent",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "95255f0488838668",
    "claim": "Reused holdout: R-1 is the mechanism that keeps reuse non-adaptive;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-readback-audit-four-steps.md",
-   "why": "Break-test reasoning appears only in the note",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1065_readback_census.py",
+   "why": "design rationale, no primary source",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "95d5a20e5ee11022",
@@ -183,8 +193,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "adaptive_apex/research/forward_edge_check.py",
-   "why": "Docstrings of the readers carry the quoted classifications",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b",
+   "why": "docstrings of named readers match quotes",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -192,9 +202,9 @@
    "claim": "Stated in full: before the gate was committed, one unscored dry run on seed 99 checked that it ran (all arms read as required); it chose nothing in the gate and is not a result.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "research/R-CL1065-2-gate/run_e3fb4532.json",
-   "why": "No readable record of the seed-99 dry run",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "file": "scripts/mc_cl1065_readback_census.py",
+   "why": "seed 99 dry run leaves no record",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "9b97dfa11ba9fb9c",
@@ -202,8 +212,8 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/R-CL1065-2-gate/run_e3fb4532.json",
-   "why": "Verdict ADOPT R-1; all_ok true on every seed",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b",
+   "why": "verdict ADOPT R-1, all_ok true every seed",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
@@ -212,45 +222,36 @@
    "verdict": "LEAD",
    "said": "VERIFIED",
    "file": "research/R-CL1065-2-gate/run_e3fb4532.json",
-   "why": "Seed 2026120417 arms match exactly",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b",
+   "why": "seed 2026120417 arms match exactly",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c",
    "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "a37d5785863ebc05",
    "claim": "R-3, the one statistical reading, is deferred for exactly this reason.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-readback-audit-four-steps.md",
-   "why": "Deferral rationale appears only in the note",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
-  },
-  {
-   "key": "a74accbb1ab52b63",
-   "claim": "R-2 is built as a record field, pinned by its own tests.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "git:b4538d16",
-   "why": "No record field or tests found in code",
-   "run": "197673a6-eae7-4605-8172-9cc1a9f4d026"
+   "file": "scripts/mc_cl1065_readback_census.py",
+   "why": "design rationale, no primary source",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "a8d7e3d737ef4a8e",
    "claim": "R-2 reads existing rows only.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-readback-audit-four-steps.md",
-   "why": "R-2 is unbuilt; the claim is a note proposal",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/hunt_allocation.py",
+   "why": "R-2 not built here; design statement",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "b253670d8d7e2b1c",
    "claim": "It is the reverse of the valve spawn_priors already has (tests/test_overlay_adoption_2026_09_03.py::test_the_judge_has_no_access_to_stamps, the judge may not read the spawner's stamps); this one says the rule-chooser may not read the judge'",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "tests/test_overlay_adoption_2026_09_03.py",
-   "why": "The cited judge-has-no-access-to-stamps test exists",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1065_readback_census.py",
+   "why": "design claim; test existence not checked",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "b684d942cca51017",
@@ -258,44 +259,54 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1065_readback_census.py",
-   "why": "All five readers declared with classifications in gate script",
-   "run": "197673a6-eae7-4605-8172-9cc1a9f4d026"
+   "why": "All five readers declared in DECLARED map; commit order unchecked",
+   "run": "1d93bfa9-c36c-478c-922f-e0fce47459f8"
+  },
+  {
+   "key": "b775f7ae2d838196",
+   "claim": "R-2 ~~is built~~ (corrected 2026-12-04: is to be built) as a record field, pinned by its own tests.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1065_readback_census.py",
+   "why": "No record field or pinning tests found",
+   "run": "1d93bfa9-c36c-478c-922f-e0fce47459f8"
   },
   {
    "key": "b9696477d0473a2d",
    "claim": "R-3 is recorded as owed: when hunt_allocation's focus moves, or spawn_priors.family_prior_reading reads ADOPTED.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/hunt_allocation.py",
+   "why": "No ledger record of owed triggers found",
+   "run": "1d93bfa9-c36c-478c-922f-e0fce47459f8"
+  },
+  {
+   "key": "baf0a64efb64f390",
+   "claim": "Read with ast over every top-level definition in adaptive_apex/research/.py, adaptive_apex/prospecting/.py and scripts/loop_background.py that names a held-out term (FINAL PASS, final_pass, g1_state, a \"holdout\" key, bg_passes, bg_failures)",
    "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-readback-audit-four-steps.md",
-   "why": "Owed triggers appear only in note; no ledger entry",
-   "run": "197673a6-eae7-4605-8172-9cc1a9f4d026"
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-2-gate/run_e3fb4532.json",
+   "why": "HEAD readers=55 in gate run; 28-file figure unchecked",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c",
+   "override": "the checker read VERIFIED on a note-only source"
   },
   {
    "key": "bc78be5df2f238a7",
    "claim": "An existing module it duplicates: capability_inventory --check for 'readback', 'one-way valve', 'holdout reader', 'held-out read' finds only spawn_priors (R-CL-30), the opposite direction.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-readback-audit-four-steps.md",
-   "why": "Inventory output cannot be rerun; only the note reports it",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
-  },
-  {
-   "key": "bfc3ec731cbc6fc6",
-   "claim": "Read with ast over every top-level definition in adaptive_apex/research/.py, adaptive_apex/prospecting/.py and scripts/loop_background.py that names a held-out term (FINAL PASS, final_pass, g1_state, a \"holdout\" key, bg_passes, bg_failures)",
-   "verdict": "WRONG",
-   "said": "WRONG",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "scripts/mc_cl1065_readback_census.py",
-   "why": "Declared census table is 55 definitions in 26 files, not 56/28",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "why": "inventory output not reproducible without shell",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   },
   {
    "key": "f3bb80bb80548cae",
    "claim": "R-3, the per-ARM pooled wear reading (O2): an experiment, not built. No source measures it at our n (step 2), and the one live path has taken one output in its history.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1065-2-gate/step1_run.log",
-   "why": "One focus change in history appears only in the research log",
-   "run": "c28d2c9c-a924-4ebf-b7d4-619ea1a0212b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/hunt_allocation.py",
+   "why": "experiment claim; no primary source readable",
+   "run": "3b7d1162-504c-4c38-854f-b396daf3f38c"
   }
  ],
  "runs": [
@@ -333,6 +344,24 @@
     "claude-sonnet-5-5"
    ],
    "claims": 7,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "3b7d1162-504c-4c38-854f-b396daf3f38c",
+   "cost_usd": 0.3202599,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "1d93bfa9-c36c-478c-922f-e0fce47459f8",
+   "cost_usd": 0.2678868,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 8,
    "as_of": "2026-12-04"
   }
  ]
