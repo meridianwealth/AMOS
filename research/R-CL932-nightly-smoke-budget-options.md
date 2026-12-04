@@ -497,3 +497,42 @@ commit carrying nothing but itself, after this pre-registration, and it is not e
 
 **What would withdraw the recommendation:** H2, H3, H4 or C1 failing. The ask then goes back to step 3, with
 the failure as its first line. Nothing is re-run to change a reading.
+
+## 7. Step 4 — results, against the pre-registration at 158137c0, gate d0f7bc5a
+
+*(2026-12-04.)* One run of record: `py -3.14 scripts/mc_r_cl932_1_hang_guard.py --copies 3`, at HEAD
+97dd9d79 (the PROVISIONAL `guarded_run` build, committed before the run). Its whole output:
+`research/R-CL932-1-gate-result-2026-12-04.txt`. **Verdict: PASS** (H2, H3, H4, C1 all hold).
+
+- **H1, the hazard: REPRODUCED.** The as-built call (`subprocess.run`, `capture_output`, timeout 20 s), on
+  a stand-in whose child holds stdout, had NOT returned at 80 s. It returned only after the gate killed the
+  tree by PID; what it then raised was the `TimeoutExpired` it owed 60 s earlier. So the test's bound as
+  built does not end what it bounds when a child holds the pipe. O5' item 2 stands on evidence, not as
+  defence only.
+- **H2: PASS.** `guarded_run`, same stand-in, bound 20 s: returned at 21.6 s with a timeout reading. Both
+  PIDs (2620, 69388) were dead afterwards.
+- **H3: PASS.** The cut run's reading: *"last stamped night 2026-12-04T15:35:11Z CUT after 0 min; longest
+  steps: s1 1 s, s2 1 s; open at the cut: s3 at least 0 s"*. It names s3 open, s1 and s2 finished.
+  - Disclosed: the gate calls `guarded_run` without `wall`, so the cut is stamped at the last stamp the
+    run printed. The floor therefore reads 0 s, a LOWER bound as the docstring says.
+  - The test passes `wall=time.time`, and `tests/test_cl932_guarded_run.py` plant 3 checks the reading
+    with a real cut stamp.
+- **H4: PASS.** The `ok` stand-in: rc 0, no timeout, 0.7 s, its line read.
+- **C1: PASS.** Three real estate copies of this tree. Kill + read + remove took 69.9 s, 58.6 s and 59.3 s;
+  removal is almost all of it (57.5-68.8 s), and nothing was left behind.
+  - CLEANUP_S = 2 × 69.9, rounded up to 10 s = **140 s**.
+  - Bound today = 3,600 − 205 − 140 = **3,255 s**, which is ≥ 1,200 s.
+- **R1 (replay, reported):** 82 post-fix rows, **0** over the bound. The two timeouts under 1,105 s would
+  not have timed out.
+
+**Agreement:** the gate, the store and the code agree.
+- The hazard is real (H1), and the built guard ends it (H2).
+- The cleanup allowance is small beside the deadline (C1).
+- None of the 82 recorded post-fix runs comes near the new bound (R1).
+
+The one disagreement is disclosed, not resolved by the gate: the new bound no longer detects a slowed
+nightly. That stays a LIMIT carried to F275-NIGHTLY-STEP-BUDGET (section 5).
+
+**What the ask is.** R-CL932-1, PROVISIONAL and built: retire the 1,105 s budget's form (3x a solo run) for
+this test. In its place, a hang guard read from the per-test deadline less CLEANUP_S = 140 s (derived from
+data). The run goes through `guarded_run`, and a red names the step the nightly was in.

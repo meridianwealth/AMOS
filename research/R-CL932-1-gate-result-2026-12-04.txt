@@ -1,0 +1,81 @@
+{
+ "head": "97dd9d790ce889cc97d670c3ed74912fab439687",
+ "R24": {
+  "red": [
+   "H1: the as-built call (subprocess.run, capture_output, timeout 20 s) on a stand-in whose child holds stdout has NOT returned by 80 s (the hazard; reported either way).",
+   "H3: guarded_run on a stand-in cut inside step s3 returns a timeout reading whose message names s3 open."
+  ],
+  "green": [
+   "H2: guarded_run on the hanging stand-in returns by 80 s and no PID of its tree is alive afterwards.",
+   "H4: guarded_run on a stand-in that exits at once returns rc 0, no timeout, within 30 s, with its line.",
+   "C1: 3600 - 205 - CLEANUP_S >= 1200, CLEANUP_S = 2x the worst of N measured cleanups, rounded up to 10 s."
+  ],
+  "same_path": "H1 and H2 run the same stand-in in the same mode; only the runner differs (as built vs guarded_run).",
+  "seeds": {
+   "fixed": [],
+   "fresh": "none: the plants are deterministic processes and nothing is drawn"
+  }
+ },
+ "H1": {
+  "returned_by_80s": false,
+  "seconds": 80.0,
+  "what": "TimeoutExpired(['C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Python\\\\pythoncore-3.14-64\\\\python.exe', 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\cl932_gate_d1ja8801\\\\stand_in.py', 'hang', 'C:\\\\Users\\\\info\\\\AppData\\",
+  "hazard_reproduced": true
+ },
+ "H2": {
+  "timed_out": true,
+  "seconds": 21.6,
+  "pids": [
+   2620,
+   69388
+  ],
+  "alive_after": [],
+  "pass": true
+ },
+ "H3": {
+  "timed_out": true,
+  "message": "last stamped night 2026-12-04T15:35:11Z CUT after 0 min; longest steps: s1 1 s, s2 1 s; open at the cut: s3 at least 0 s",
+  "pass": true
+ },
+ "H4": {
+  "rc": 0,
+  "timed_out": false,
+  "seconds": 0.7,
+  "pass": true
+ },
+ "C1": {
+  "runs": [
+   {
+    "kill": 1.11,
+    "read": 0.002,
+    "remove": 68.8,
+    "sum": 69.9,
+    "left_behind": false
+   },
+   {
+    "kill": 1.09,
+    "read": 0.001,
+    "remove": 57.5,
+    "sum": 58.6,
+    "left_behind": false
+   },
+   {
+    "kill": 1.03,
+    "read": 0.001,
+    "remove": 58.3,
+    "sum": 59.3,
+    "left_behind": false
+   }
+  ],
+  "worst": 69.9,
+  "CLEANUP_S": 140,
+  "bound_today": 3255,
+  "pass": true
+ },
+ "R1": {
+  "post_fix_rows": 82,
+  "over_bound": 0
+ },
+ "verdict": "PASS"
+}
+PASS
