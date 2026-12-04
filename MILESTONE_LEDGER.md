@@ -119557,3 +119557,17 @@ LEFTOVERS:
 - fix_blast for this build was RUNNING at landing — `PEER — CL-1068 (A8)`
 
 FILES. Build b38e7ceb: `adaptive_apex/governance/release_gates.py` (`_module_names`, `_argv_locals`, `_reads_only_arguments`, `_message_pattern`, `_arg_refusals`, `signal_of`, `refused_on_arguments`, `read_run`, `run_gates`), `tests/test_cl956_gate_argument_refusal.py` (new), `research/R-CL956-gate-argument-refusal.md` (new). Ledger note under addendum 1563 (8fb2f701). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1615 — Three more of Hussain's words from amos-assistant's session, 2026-12-04: builders never wait on a fix_blast while CL-1068 stands; R-CL616-5 answered from the record and by him; the push is his, done (session amos-assistant; 2026-12-04)
+
+**1. Builders do not wait on fix_blast (CL-1068).** CL-1068 (F20, A8, vault 7a586a05) was logged 2026-12-04: since 2026-12-02 every blast reports the same 111 moves (ARCH.append_only 110, WATCH.heartbeat 1), and the earlier "0 moved" blasts answered only part of the nightly; A8 measured the cause (`fix_blast.make_before` builds the BEFORE copy without the AFTER copy's append-only baseline, births and scope; the heartbeat reads the wall clock against a frozen file). Hussain, verbatim: *"and also if the fix blast is an error message each builder to continue their work i dont want them sitting idle while we fix the fix_blast"*. Relayed to A1-A15: no hand-off, close or next step is held on a fix_blast; a blast is started where the drill asks and cited as RUNNING, or as NOT ISOLATING under CL-1068 when it shows the 111-move floor. This stands until CL-1068 is FIXED.
+
+**2. R-CL616-5 (F149 / CL-616, role 5 decision 1, a fact only he holds).** Asked whether he reaches the estate from his phone through amos-assistant. Hussain, verbatim: *"i rule here in this session. the bot currently is just write only with certain preset commands like /status. besides, why are you asking me this? check it yourself?"*. So: he rules only in the assistant session; the Telegram bot is write-only with preset commands such as /status and takes no rulings. The record had already shown this (the last real phone ask was 2026-10-08); the assistant should have stated it from the record rather than asked, and has recorded that as its own working rule. R-CL616-4 and R-CL616-6 stay open.
+
+**3. The push.** On the assistant's caution (the branch was 1,712 commits ahead of GitLab by `git ls-remote` at 2026-12-04, no GitHub remote is configured in this repository, and the history holds committed credentials in 8e81ea73), Hussain: *"dont worry about the push ive taken care of it"*. The push is his act and the assistant ran none. F177 (A10), which waited on the push, may proceed.
+
+RULINGS: CL-616 RULED in part by Hussain, *"i rule here in this session"* (R-CL616-5: he rules only in the assistant session; the bot is write-only with preset commands); R-CL616-4 and R-CL616-6 still open. CL-1068's interim: builders do not wait on a fix_blast, by Hussain, *"i dont want them sitting idle while we fix the fix_blast"*.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum only).
+
+LEFTOVERS: none
