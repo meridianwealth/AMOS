@@ -367,3 +367,90 @@ broken in step 1: E3's cancel-then-sell window is in §1.1 (vi), H3's sizing fro
 
 **Pooling, fixed here before any prediction:** each criterion is judged per distribution and per
 seed, never pooled across them.
+
+## 4. Step 4a — pre-registration (committed before the gate script and before any code)
+
+**Simulation leg:** scripts/mc_f268_live_order_path.py (a gate with an R24 literal). It is
+committed ALONE after this section and before any run of record. Seeds: fixed **20261204** and
+**20261205**; fresh, **the run day's ordinal** (`date.toordinal()`), printed in the results. Every
+criterion is judged **per seed and per distribution or stop distance**, never pooled (§3.3).
+Inputs are read-only from the live tree: `data/cache/BTC-USD_CC_1h.csv`,
+`data/cache/minutes/BTC-USD_CC_1m.csv` and `data/loop_state/bar_ticks.jsonl`.
+
+### Arm X — the exit design (R-CL809-1)
+
+* **Worlds:** 2,000 per seed. Each is a 720-hour path, block-bootstrapped in 24-hour blocks from
+  the hourly BTC log returns. There is a long entry at hour 0 and a stop at d = 2% and 5%
+  (step 1's distances, chosen a priori). The strategy's own exit is at hour 240 if not stopped
+  (a priori; it only needs to exist).
+* **Our watch:** hourly, with blind windows drawn from the gaps measured in `bar_ticks.jsonl` (M1),
+  resampled with replacement.
+* **Quarantine episodes:** cover 1.6% of hours and last 3 hours each, at a constant rate. This is
+  the "proposed" picture-error rate of `scripts/mc_position_sync.py` (addendum 451: 1.6% / 1.9% of
+  ticks, median 3 ticks), taken as a floor. While a world is in quarantine, client orders are
+  blocked.
+* **Venue-stop fill:** the stop level less a minute overshoot, drawn from M3's empirical minute
+  overshoots at the same d. Where M3 has none at that d, the d = 2% draws are used. The cascade
+  tail (N1) is **not modelled**, and that is stated as a kept break.
+* **Client-stop fill (E1):** the close at the first watched, unquarantined hour at or after the
+  path crosses the stop.
+* **Arms:** E0 (no exit: the loss to hour 720), E1, E3 sequenced (the stop rests; the strategy exit
+  cancels, confirms, then sells).
+* **Plants, each changing one thing on E3's path:**
+  * **P-unseq:** the sell is sent while the stop rests. Every such sell is refused (K7), so
+    refusals must be **> 0**.
+  * **P-book:** the stop is not entered in the book. Every reconcile while it rests reads a FOREIGN
+    order, so self-quarantines must be **> 0**.
+  * **P-deadman:** the switch is armed over the stop. Every blind window cancels the stop (K1), so
+    from then on the world is protected by E1 only, and its p95 loss beyond the stop must be
+    **> E3's**.
+* **Metric:** loss beyond the stop, in bps of entry, over the worlds that triggered.
+* **Criteria:**
+  * **CX1:** E3 sequenced's p95 loss beyond the stop is **< E1's**, for each seed and each d.
+  * **CX2:** E3 sequenced has **0** refused exit sells and **0** self-quarantines.
+  * **CX3:** each plant reads RED as stated. The healthy E3 twin reads quiet, i.e. CX2 holds on it.
+
+### Arm Z — the stopping coefficient (R-F23-1)
+
+* **Worlds:** 20,000 per seed per distribution. Shortfall distributions: normal, t with 3 degrees
+  of freedom, and a skewed one (lognormal with sigma 0.75, centred). Each has unit standard
+  deviation and a known mean of 0. The limit is set so that the expected fixed-n stop falls at
+  n* = 60 (`limit = 2.576 / sqrt(60)`, a priori).
+* **Looks:** one per fill, from n = 30 up to a horizon H of 40, 80, 230 or 1,030 fills (10, 50,
+  200 and 1,000 distinct looks; looks between fills are the same look, §3.1). A world stops the
+  first time its stopping half-width is at or below the limit.
+* **Coverage:** the share of stopped worlds whose **reported** 95% interval (1.96, as T-R3 reports)
+  contains the true mean.
+* **Arms:** Z1 (stop at 1.96), Z2 (stop at 2.576, the shipped `STOP_Z`), and Z3 (stop on
+  `containment.uniform_half_width`, the shipped sequence, with its own interval reported).
+* **Criteria:**
+  * **CZ1:** Z2's coverage is **>= 0.95** at every horizon, for every distribution and seed. If
+    it fails anywhere, the recommendation falls to Z3 (§3.3).
+  * **CZ2 (plant):** Z1's coverage is **< 0.95** on at least one distribution at H = 40 for each
+    seed. The healthy twin is Z3, and its coverage must be **>= 0.95** at every horizon.
+* **Also reported, not judged:** the stopping n distribution, and the fills each arm needs, as
+  ratios to Z1.
+
+### Arm H — the quarantined book (R-CL809-3)
+
+**This arm checks policy logic on stated episode rates, not the market.**
+
+* **Episodes:** 5,000 per seed. Each holds a venue quantity of 1.0. Half are true divergences
+  (the picture's quantity is drawn uniformly from 0.5 to 1.5 times the venue's) and half are
+  false alarms (the picture equals the venue; fee residue). The half-and-half split is a priori.
+  30% are BLOCKED_FOREVER (no echo, a priori), and the rest self-resolve after a reconcile.
+* **Policies:** H1 (frozen), H2 (a person sells the picture's quantity at the UI, with no journal
+  row), H3 (the bot is halted, the operator is named, the reason journaled, and a sell of
+  min(venue quantity) is made only on a BLOCKED_FOREVER episode), and H4 (the bot sells the
+  picture's quantity on every quarantine).
+* **Counts:** frozen at the end; sells larger than the venue quantity; unattributed fills; sells
+  made on false alarms.
+* **Criteria:**
+  * **CH1:** H3 has frozen = 0, oversell = 0 and unattributed = 0.
+  * **CH2 (plants):** H1 frozen > 0; H2 unattributed > 0 and oversell > 0; H4 false-alarm sells > 0.
+
+### Overall verdict
+
+**GREEN** only if CX1-CX3, CZ1-CZ2 and CH1-CH2 hold for both fixed seeds **and** the fresh seed.
+Any failure is reported with the arm, seed and cell that failed. A failed CX1 or CZ1 turns that
+recommendation over as §3.3 states; it is not re-tuned.
