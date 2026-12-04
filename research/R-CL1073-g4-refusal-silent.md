@@ -11,6 +11,8 @@ are recorded here. CL-974 and CL-1038, the cluster's other rows, are FIXED in th
 
 **Four-step: step 3 of 4**
 
+**Four-step: step 4 of 4**
+
 Two asks, one note, each with its own options and recommendation:
 - **R-CL1073-1**: at what tier, and keyed on what, a failed or refused backup is TOLD.
 - **R-CL1073-2**: whether G4 may skip a hit whose value is a registered estate identifier. This re-opens CL-727's
@@ -159,3 +161,60 @@ sha256 equals the sha256 of a REGISTERED cluster key.
 
 **Recommendation.** Both, together: R-CL1073-1 (T4) and R-CL1073-2 (G-B), each built PROVISIONAL, each its own ask.
 One yes does not answer two.
+
+## 4. Step 4 — pre-registration (committed before the gate script and before any code)
+
+**Simulation leg:** scripts/mc_cl1073_backup_told.py
+
+The gate is committed ALONE after this section and before any build code or scored run. Fixed seeds 20261204 and
+1073; one fresh seed at run time, named in the results. Every invariant is exact: one miss is RED (materiality: a
+single secret skipped, or a single episode untold, is the defect itself, so no tolerance is meaningful).
+
+**The interfaces the build will expose, named now so the gate is written against them:**
+- `backup.registered_ids(repo, rev) -> frozenset`: the sha256 hex of every registered cluster key in `rev`'s
+  `tools/fold_clusters.py` that fullmatches `cluster_numbers.CLUSTER_KEY`. An empty set when it cannot be read.
+- `backup.registered_by(hit, ids) -> bool`: true only for an `assignment` hit whose `value_sha256` is in `ids`.
+- `alerts.rules.backup_copy(root) -> (candidates, diagnostics)`.
+
+**R-CL1073-2 (G-B) invariants:**
+- **J1 recall and precision, seeded worlds.** 60 worlds per seed. Each world plants assignment hits of five
+  classes:
+  1. random mixed-case base64 values;
+  2. hex values;
+  3. upper-case passphrases (4 to 6 English words joined by `-`);
+  4. values shaped like a cluster key but NOT registered;
+  5. registered keys.
+
+  Every hit of classes 1-4 refuses. Exactly the class-5 hits are skipped.
+- **J2 the gate's own plants.** Two looser matchers run through J1, and each must turn it RED: (a) skip any value
+  shaped like a cluster key (the grammar alone); (b) skip any value under 4.0 bits/char (G-C). If either passes J1,
+  the gate cannot tell G-B from option 3.
+- **J3 fails closed.** With the table unreadable (`registered_ids` given a rev without the file), the class-5 hits
+  refuse.
+- **J4 the real history.** Over `git log -p -U0 -G<the assignment name pattern> HEAD`, with `registered_ids` at
+  HEAD:
+  - PREDICTED: exactly 1 hit is skipped (be4a4175e9, tests/test_cl986_record_claim_not_alone.py:26);
+  - the 3 hits of 8e81ea73 still refuse;
+  - the 2 acknowledged hits are unchanged.
+
+**R-CL1073-1 (T4) invariants:**
+- **K1 told when it failed.** A seeded run record per state. Each of REFUSED (secret), REFUSED (guard),
+  REMOTE_MISMATCH, REMOTE_DRILL_FAILED, FAILED, STALE, DRILL_FAILED and STORE_DRILL_FAILED gives exactly one P1
+  candidate. OK, DRILL_OVERDUE, STORE_DRILL_OVERDUE, REMOTE_DRILL_OVERDUE and NEVER_RUN give none.
+- **K2 one episode, one key.** The same refusal on N nights (N from 2 to 20, seeded) is ONE distinct key. A refusal
+  naming a different commit is a NEW key.
+- **K3 silence is not an answer.** No record folder: no candidate and no diagnostic (not installed, as the watcher).
+  A folder holding an unreadable record: a diagnostic, never an empty "nothing wrong".
+- **K4 the real record, replayed.** `data/governance/backup/runs.jsonl` cut after each of its 38 runs, the rule run
+  on each prefix:
+  - PREDICTED: 3 distinct REFUSED keys (from 10-29 on test_backup.py; from 11-11 with role_adapters.py added; from
+    11-21 on be4a4175e9);
+  - PREDICTED: no candidate on a prefix whose reading is OK;
+  - any other state's keys are LISTED in the results, not scored (their nights were not routed here).
+
+**Plants and twins in the test file** (`tests/test_cl1073_backup_refusal_told.py`). Each is RED on HEAD before
+the build. No test line may itself be a G4 hit: planted values are built at runtime.
+- P1: a refused run row gives a backup P1. TWIN: an OK row gives none.
+- P2: a registered key's assignment is skipped and recorded as registered_id. TWIN: an unregistered,
+  cluster-shaped value still refuses.
+- P3: `evaluate()` carries the backup candidate.
