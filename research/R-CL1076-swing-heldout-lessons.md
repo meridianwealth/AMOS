@@ -8,7 +8,7 @@
 
 ~~Four-step: step 2 of 4~~ (the note has since reached step 3)
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** (step 4's pre-registration is section 4; the marker is struck when its results land)
 
 ## 0. Frame
 
@@ -173,3 +173,55 @@ CL-1076's check is "can the record say whether cost or the signal loses the mone
 | An existing module it duplicates | K2 uses `research/deflated_sharpe.py`; K4 is dropped because stations exist; the measurement reuses `pit_replay.replay_window` and `judged_positions`. A band (K1) has no module: `capability_inventory --check hysteresis` finds only scheduler and telemetry uses, `no_trade` nothing. |
 
 **Prediction, declared before step 4** (chosen a priori from section 2's contrary weight and step 1's +0.62): K1 raises median paired net on the high-turnover half of windows and leaves the low-turnover half unchanged, about 0.6 probability; K2's rank predicts held-out net no better than the raw development Sharpe, about 0.6; K3 reads held-out capture at about half of development capture, about 0.7.
+
+## 4. Step 4: pre-registration (committed alone, before any gate code is written or run)
+
+**Simulation leg:** `scripts/mc_r_cl1076_heldout.py` (a gate with an R24 literal; committed alone after this section, run after its own commit).
+
+Every number below is **chosen a priori** with its reason (R1); none is derived from the spent windows except where it says so.
+
+### 4.1 The arms
+
+- **Twin (T):** the judged rule's own positions (`pit_replay.judged_positions`), unchanged.
+- **K1, buy/hold band:** the same positions with two changes, applied causally bar by bar: (a) a **minimum dwell of h = 5 bars** in any state: after a position change no further change for 5 bars (one trading week on daily bars; chosen a priori as the shortest hold that halves the turnover of a rule whose mean dwell is under 5, our high-turnover families' 101-135 trades a year); (b) for a station's fractional position, a **no-trade band of delta = 0.25**: the held position moves to the target only when they differ by at least 0.25 (a quarter of full notional, chosen a priori as one member in four of a typical station). Full position in or out for point rules: not R-CL695-1's overlay.
+- **K2, ranking:** each window's rule is scored by (i) its raw development Sharpe (the judge's per-bar estimator on the development span, net of cost) and (ii) its deflated Sharpe, `research/deflated_sharpe.deflate`, with the judged row's `effective_trials` and the development span's skewness and kurtosis.
+- **K3, capture decay:** gross capture per completed round trip on the development span and on the held-out window, for the same rule.
+
+### 4.2 How a real window is scored
+
+- Net return of T and K1 is computed by one position-based calculator: decide at t-1, fill at t's close (lag 2, the paper engine's convention), cost per side x |change in position|, at the judge's charged round trip (`cost.round_trip_bps` / 2 per side).
+- **Fidelity guard:** the calculator's T net must equal the shipped engine's net for that window (`measure_r_cl1076.py`'s rebuild, itself within 1e-6 of the recorded figure) within **0.005** (half a return point over the window, chosen a priori as an order below the materiality bar below). A window that fails either guard is excluded and counted.
+
+### 4.3 The worlds (all synthetic; the R24 literal carries every number)
+
+Returns are iid Student-t with 4 degrees of freedom scaled to 2% daily volatility (chosen a priori: a fat-tailed daily equity-like series), 1,100 bars per window (step 1's median window, derived from data). A rule is a two-state 0/1 Markov position with mean dwell L bars. Skill is planted as: the position held over bar t+2 is 1 with probability q when r(t+2) > 0, decided at t.
+
+| World | Plants | What it checks |
+|---|---|---|
+| W0 size | q = 0.5 (no skill), cost 0, L = 3 | K1's paired test rejects at its level or below |
+| W1 cost power | q = 0.5, cost 14 bps round trip (step 1's equity median, derived), L = 3 | K1 detects the turnover saving it exists to buy |
+| W2 harm | q = 0.6 with skill only at the next bar, cost 0, L = 2 | K1's test must NOT call K1 better where the band destroys a fast signal |
+| W3 K2 size | rules whose development Sharpe = true + noise, trials equal for all | the DSR-vs-raw correlation test rejects at its level or below |
+| W4 K2 power | as W3 but trials vary 1-200 and the noise of the max grows with trials (expected-max inflation, Bailey and Lopez de Prado) | the test detects the deflation's advantage where it should exist |
+
+Fixed seeds 1076 and 20261204; one fresh seed reported, not judged. 1,000 worlds per cell; 999 bootstrap replicates inside each.
+
+### 4.4 The tests, the criteria, and N
+
+- **K1 test:** one-sided Wilcoxon signed-rank on the paired differences d = net(K1) - net(T), H1: median d > 0, at **0.025** (KC4's 0.05 split over the two confirmatory tests, Bonferroni).
+- **K2 test:** one-sided paired bootstrap (B = 9,999 in the confirmatory read) of Spearman(DSR, held-out net) - Spearman(raw, held-out net), H1: > 0, at **0.025**.
+- **K3:** descriptive only: the median of held-out over development capture per round trip, with a 95% bootstrap interval. No test.
+- **Criteria, on every fixed seed:** C1 W0 rejection rate <= 0.07; C2 W2 rejection rate <= 0.07; C3 W3 rejection rate <= 0.07 (0.025 plus Monte Carlo and small-sample slack, chosen a priori); C4 W1 power >= 0.80 and C5 W4 power >= 0.80 at the N chosen.
+- **N** is the smallest of {30, 45, 60, 90} windows at which C4 and C5 both hold on both fixed seeds. If none does, the confirmatory read is NOT run and that is the result.
+
+### 4.5 Materiality (what a pass would have to mean)
+
+- K1 is worth putting to Hussain only if, besides rejecting, the median paired gain is at least **+1.0 return point over a window** (chosen a priori: a seventh of step 1's 7.2-point median equity cost drag) AND the median paired change in net Sharpe is not negative.
+- K2 is worth putting to Hussain only if the Spearman difference is at least **+0.10** (chosen a priori: the smallest difference a ranking change would visibly reorder in a 30-90 window set).
+
+### 4.6 The confirmatory read (declared now, run later, once)
+
+- Rows: `data/trials/pit_replays.jsonl` rows with `admissibility.state` ADMISSIBLE, `look_number` 1, `replay_on` on or after **2026-12-05** (strictly after this commit's date), reproduced by `research/measure_r_cl1076.py` and passing 4.2's guard; the first N in ledger order. lead_lag and volume_spike are excluded in advance (step 1: their rebuild does not reproduce).
+- Read once, by one script committed before the read, after N rows exist (step 1's rate: about 14 replays a day, about half ADMISSIBLE, about 85% reproduced, so about 6 a day: 5 to 15 days).
+- **Predictions on the read** (section 3.5, unchanged): K1 helps the high-turnover half and not the low, about 0.6; K2 no better than raw, about 0.6; K3 about one half, about 0.7.
+- **What each outcome means.** K1 reject and material: a buy/hold band is put to Hussain as a creation-loop form (a decision-path change, his). K1 not reject: the band is dropped and the cost lever is the toll multiple (K3). K2 reject and material: DSR ranking is put to Hussain. K3: its median sizes the toll-multiple question for Hussain whichever way K1 and K2 go.
