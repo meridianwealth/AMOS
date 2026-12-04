@@ -2898,6 +2898,11 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate whose record shows it never comes out the other way on
     # scheme-less sources
     "CL-1077": "K01",
+    # a liveness test that reads a refused OpenProcess as a dead process
+    "CL-1078": "K05",
+    # ask_readiness G1 and the commit guard's NON_RECORD_SITES rule contradict
+    # on a gate's commit
+    "CL-1079": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
