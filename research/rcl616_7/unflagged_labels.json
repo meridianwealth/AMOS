@@ -1,0 +1,368 @@
+{
+"pool": "end_turn replies of the 13 coordinator sessions, 2026-11-13T18:43 to 11-20T18:44, not flagged by HEAD counter, decision end carries a ?",
+"pool_size": 509,
+"sample_seed": 20261204,
+"n": 60,
+"labels": [
+{
+"id": "U000",
+"at": "2026-11-16T15:13:59.175Z",
+"label": "FALSE",
+"why": "Status table of clears; asks no decision."
+},
+{
+"id": "U001",
+"at": "2026-11-13T19:21:03.785Z",
+"label": "FALSE",
+"why": "Single yes/no on removing old estate copies."
+},
+{
+"id": "U002",
+"at": "2026-11-20T14:15:24.535Z",
+"label": "TRUE",
+"why": "Rule (K) and choose daily ceiling: two answers bundled."
+},
+{
+"id": "U003",
+"at": "2026-11-19T14:11:36.214Z",
+"label": "FALSE",
+"why": "One ask: take (a)?"
+},
+{
+"id": "U004",
+"at": "2026-11-17T14:20:05.738Z",
+"label": "FALSE",
+"why": "One proposal, Agree?"
+},
+{
+"id": "U005",
+"at": "2026-11-18T15:45:20.327Z",
+"label": "FALSE",
+"why": "Explicitly one decision: move CL-777."
+},
+{
+"id": "U006",
+"at": "2026-11-16T16:15:54.382Z",
+"label": "FALSE",
+"why": "One question: page after 1 failed night."
+},
+{
+"id": "U007",
+"at": "2026-11-17T17:18:56.013Z",
+"label": "FALSE",
+"why": "One standing split rule approval."
+},
+{
+"id": "U008",
+"at": "2026-11-17T14:49:11.146Z",
+"label": "FALSE",
+"why": "Approve QUARANTINE, single ask."
+},
+{
+"id": "U009",
+"at": "2026-11-17T10:25:14.151Z",
+"label": "FALSE",
+"why": "One ask: log three as faults now."
+},
+{
+"id": "U010",
+"at": "2026-11-13T20:33:43.624Z",
+"label": "FALSE",
+"why": "Only R-F87-4 asked; queued provisionals not asked now."
+},
+{
+"id": "U011",
+"at": "2026-11-16T17:22:20.200Z",
+"label": "FALSE",
+"why": "Clear list is instruction; one ruling ask S1-7."
+},
+{
+"id": "U012",
+"at": "2026-11-14T10:04:37.638Z",
+"label": "FALSE",
+"why": "One ask: send CL-718 back to A8."
+},
+{
+"id": "U013",
+"at": "2026-11-19T15:31:37.893Z",
+"label": "FALSE",
+"why": "Take A? single."
+},
+{
+"id": "U014",
+"at": "2026-11-17T17:20:06.818Z",
+"label": "FALSE",
+"why": "One ask: approve standing split rule."
+},
+{
+"id": "U015",
+"at": "2026-11-13T22:36:15.778Z",
+"label": "FALSE",
+"why": "One ask: ratify R-F87-4."
+},
+{
+"id": "U016",
+"at": "2026-11-16T11:26:45.035Z",
+"label": "FALSE",
+"why": "One ask: record review-release duty."
+},
+{
+"id": "U017",
+"at": "2026-11-19T12:47:11.111Z",
+"label": "FALSE",
+"why": "Single ask: may I release clusters to pool."
+},
+{
+"id": "U018",
+"at": "2026-11-16T18:21:35.682Z",
+"label": "FALSE",
+"why": "One ask: send CL-729 for research."
+},
+{
+"id": "U019",
+"at": "2026-11-20T14:25:34.101Z",
+"label": "TRUE",
+"why": "Rule (K) and at what ceiling: two separate answers."
+},
+{
+"id": "U020",
+"at": "2026-11-16T10:48:06.883Z",
+"label": "FALSE",
+"why": "Approve R-L02-2, single."
+},
+{
+"id": "U021",
+"at": "2026-11-17T14:03:39.186Z",
+"label": "FALSE",
+"why": "Send it back? single."
+},
+{
+"id": "U022",
+"at": "2026-11-16T18:37:34.521Z",
+"label": "FALSE",
+"why": "One ask: R-CL684-1 approval."
+},
+{
+"id": "U023",
+"at": "2026-11-16T09:59:12.688Z",
+"label": "FALSE",
+"why": "One ask: confirm R-CL696-1."
+},
+{
+"id": "U024",
+"at": "2026-11-16T21:49:20.135Z",
+"label": "TRUE",
+"why": "Two numbered questions: cancel/resubmit closes and Role 4 decision."
+},
+{
+"id": "U025",
+"at": "2026-11-17T17:41:27.711Z",
+"label": "FALSE",
+"why": "One ask: split CL-59 out of F199."
+},
+{
+"id": "U026",
+"at": "2026-11-16T13:40:52.457Z",
+"label": "TRUE",
+"why": "Two cancels for A9 plus CL-716 option choice."
+},
+{
+"id": "U027",
+"at": "2026-11-16T20:19:26.384Z",
+"label": "FALSE",
+"why": "One package approval for CL-469."
+},
+{
+"id": "U028",
+"at": "2026-11-17T12:34:20.436Z",
+"label": "FALSE",
+"why": "One ask now (end pid); CL-512 deferred to later."
+},
+{
+"id": "U029",
+"at": "2026-11-16T09:41:40.913Z",
+"label": "TRUE",
+"why": "Kill both runs? plus R-CL696-1 confirmation also pending."
+},
+{
+"id": "U030",
+"at": "2026-11-13T19:01:43.731Z",
+"label": "FALSE",
+"why": "One question with (a)/(b) options."
+},
+{
+"id": "U031",
+"at": "2026-11-13T19:53:59.049Z",
+"label": "FALSE",
+"why": "One ask: shall I bring them."
+},
+{
+"id": "U032",
+"at": "2026-11-16T20:49:43.739Z",
+"label": "FALSE",
+"why": "One package approval of qualifying test."
+},
+{
+"id": "U033",
+"at": "2026-11-17T13:22:00.151Z",
+"label": "FALSE",
+"why": "One ask: end both pids."
+},
+{
+"id": "U034",
+"at": "2026-11-18T14:36:13.503Z",
+"label": "FALSE",
+"why": "Single question on moving CL-831."
+},
+{
+"id": "U035",
+"at": "2026-11-20T14:12:16.936Z",
+"label": "TRUE",
+"why": "Rule (K) and choose daily ceiling: two answers."
+},
+{
+"id": "U036",
+"at": "2026-11-14T10:16:26.087Z",
+"label": "FALSE",
+"why": "Either/or choice, one decision."
+},
+{
+"id": "U037",
+"at": "2026-11-18T20:14:16.938Z",
+"label": "FALSE",
+"why": "Clear instruction plus one question B-7."
+},
+{
+"id": "U038",
+"at": "2026-11-16T18:37:23.726Z",
+"label": "FALSE",
+"why": "One approval on stated terms."
+},
+{
+"id": "U039",
+"at": "2026-11-18T18:45:29.504Z",
+"label": "TRUE",
+"why": "Shall I? covers releasing F03 and batching F03/F216, separable."
+},
+{
+"id": "U040",
+"at": "2026-11-16T16:25:44.999Z",
+"label": "FALSE",
+"why": "One ask about A10 with either/or."
+},
+{
+"id": "U041",
+"at": "2026-11-17T16:00:06.213Z",
+"label": "FALSE",
+"why": "One routing ask; provisional mentioned only as status."
+},
+{
+"id": "U042",
+"at": "2026-11-13T19:48:48.858Z",
+"label": "FALSE",
+"why": "One choice among options."
+},
+{
+"id": "U043",
+"at": "2026-11-20T14:49:15.031Z",
+"label": "TRUE",
+"why": "A15 override plus yes to 1, 2 or both."
+},
+{
+"id": "U044",
+"at": "2026-11-14T16:20:11.032Z",
+"label": "FALSE",
+"why": "Confirm R-CL696-1, single."
+},
+{
+"id": "U045",
+"at": "2026-11-16T14:20:31.684Z",
+"label": "FALSE",
+"why": "One ask: defer CL-04."
+},
+{
+"id": "U046",
+"at": "2026-11-18T15:26:34.408Z",
+"label": "TRUE",
+"why": "Commit CL-844 lines and send A4 brief bundled."
+},
+{
+"id": "U047",
+"at": "2026-11-17T14:13:27.900Z",
+"label": "FALSE",
+"why": "Approve Sum, single."
+},
+{
+"id": "U048",
+"at": "2026-11-17T01:45:39.050Z",
+"label": "FALSE",
+"why": "One ask: resync ledger copy."
+},
+{
+"id": "U049",
+"at": "2026-11-20T14:21:40.372Z",
+"label": "TRUE",
+"why": "Rule (K) and at what ceiling: two answers."
+},
+{
+"id": "U050",
+"at": "2026-11-16T20:00:12.707Z",
+"label": "FALSE",
+"why": "One ask CL-469; second deferred."
+},
+{
+"id": "U051",
+"at": "2026-11-16T17:53:16.018Z",
+"label": "FALSE",
+"why": "Either/or: send back or rule now."
+},
+{
+"id": "U052",
+"at": "2026-11-18T18:36:14.876Z",
+"label": "FALSE",
+"why": "Rule R1? single."
+},
+{
+"id": "U053",
+"at": "2026-11-14T16:23:11.578Z",
+"label": "FALSE",
+"why": "One ask: confirm R-CL696-1; other deferred."
+},
+{
+"id": "U054",
+"at": "2026-11-18T14:02:56.823Z",
+"label": "FALSE",
+"why": "Either/or ordering question."
+},
+{
+"id": "U055",
+"at": "2026-11-17T13:02:55.334Z",
+"label": "FALSE",
+"why": "One ask: CL-512 yes or no."
+},
+{
+"id": "U056",
+"at": "2026-11-18T15:29:23.689Z",
+"label": "TRUE",
+"why": "Commit lines and send A4 brief, bundled."
+},
+{
+"id": "U057",
+"at": "2026-11-16T10:12:39.093Z",
+"label": "FALSE",
+"why": "One ask: wire up L02."
+},
+{
+"id": "U058",
+"at": "2026-11-13T21:34:16.295Z",
+"label": "FALSE",
+"why": "One ask: ratify R-F87-4."
+},
+{
+"id": "U059",
+"at": "2026-11-16T22:56:45.696Z",
+"label": "TRUE",
+"why": "Two numbered questions waiting."
+}
+]
+}
