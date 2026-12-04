@@ -2037,6 +2037,134 @@ section of their own: the known-failure baseline, the commits per batch window, 
 and the edges amos-assistant named (flaky or ENV, two clusters on one test, a commit outside any cluster, live-store
 tests).
 
+## 33. Step 1, part N (cycle 6) — the BATCHED close as Hussain directed it, measured and broken alone (session A9, F257, 2026-12-04)
+
+**The design, as amos-assistant relayed it** (Hussain, 2026-12-04: *"give it to A9 and also see how we can run it so we're
+able to check exactly which cluster is failing as im sure it is possible we just have to be logical with this"*):
+- one full suite and G run on the tip per cycle;
+- each queued cluster's cheap checks (R, B, A, L, H);
+- on red, subtract the known-failure baseline. Bisect each NEW failure over the commits since the last batch tip,
+  running only that test or gate. The first bad commit names the cluster (safe_commit stamps each commit's session).
+  Cross-check the impact. Every other cluster closes.
+
+**How it differs from cycle 4's W3n (sections 27 to 29), which failed:**
+- W3n's window for a cluster reached back to the night before its EARLIEST fold commit. Its blocks were every red in
+  that window (median 7 per job), found by linear pairs, and only 2.1% of clusters read G-clean.
+- Here the window is ONE batch: the previous tip to this tip. Only failures NEW in it are bisected, and each is
+  bisected for its own first bad commit.
+- A red standing at the previous tip is the baseline. It blocks no one but its OWNER: the row `red_routing` names
+  (CL-958), whose cluster cannot close while it stands. That is ruling 937's own reading at batch width: *"RED on both
+  is NAMED with its fault id and never blocks"*.
+
+**M9, the baseline and the new failures per night** (`gate_verdicts.jsonl`, source `release_gate`, 10 promotion runs,
+11-24 to 12-04; commits by `git rev-list --count prev..tip`):
+
+| Night | Commits since the previous tip | Bisection steps (ceil log2) | New GREEN->RED | New GREEN->TIMEOUT | Bisect gate-h, RED (median time) | TIMEOUT (at its slowest) |
+|---|---|---|---|---|---|---|
+| 11-25 | 2 | 2 | 1 | 2 | 0.2 | 2.1 |
+| 11-26 | 0 | 0 | 0 | 8 | 0 | 0 |
+| 11-27 | 0 | 0 | 0 | 3 | 0 | 0 |
+| 11-28 | 0 | 0 | 2 | 0 | 0 | 0 |
+| 11-29 | 1 | 1 | 1 | 5 | 0.1 | 1.3 |
+| 11-30 | 100 | 7 | 6 | 14 | 2.0 | 53.2 |
+| 12-02 | 238 | 8 | 4 | 11 | 1.3 | 32.6 |
+| 12-03 | 450 | 9 | 5 | 2 | 0.2 | 4.6 |
+| 12-04 | 210 | 8 | 4 | 5 | 12.6 | 24.9 |
+| **all** | | | **23** | **50** | **16.5** | **118.6** |
+
+- **The baseline is never green.** 131 to 199 gates are non-GREEN every night, and the count is rising (135 on 11-24,
+  199 on 12-04). There is no "last green tip"; the baseline must be the previous batch's own failures.
+- **Bisecting new REDs is cheap:** 23 in 9 nights, 16.5 gate-h in all, under 2 h a night. Today a single blocked close
+  spends up to 315 gate-h in attribution (section 30, M4).
+- **New TIMEOUTs are the costly and noisy half.** 50 in 9 nights, 118.6 gate-h if bisected at their slowest. 13 of the
+  50 (and 2 REDs) appeared on nights with NO new commit (11-26, 11-27, 11-28: the same tip f1519d91). Those are
+  load, flake or live state, and **no bisection may name a cluster for them**.
+- Trunk volume: 98 to 401 first-parent commits a day (11-29 to 12-04), so a nightly window is 7 to 9 bisection steps.
+- Gate times on the record: median GREEN 26.4 s per gate (median over gates), p90 666 s.
+
+**The edges amos-assistant named, each read against the record.**
+- **Flaky or ENV.** Measured: 15 of 73 new failures appeared with zero commits. Rule: before bisecting, re-run the gate
+  at the tip ALONE (R-CL990-1's solo method). GREEN alone means load or flake: not attributed, counted. A RED that
+  fails at both the culprit and its parent is ENV, not the cluster's.
+- **TIMEOUT.** Never bisected on a lane TIMEOUT. A TIMEOUT that reproduces alone is GROWTH: CL-990's route
+  (A7's cures, section 30), not a cluster's red, unless its bisection at twice the cap finds a first bad commit.
+- **Two clusters breaking one test.** Bisection finds the FIRST bad commit, so a second culprit is masked while the
+  first stands. Rule: after the culprit, re-check the gate at the culprit's next commit on the trunk. The masked
+  second culprit surfaces in the next batch at worst. One night's delay, stated.
+- **A commit outside any cluster** (the assistant's, a ledger-only or door commit): the culprit is NAMED with its
+  session and logged through the door. No queued cluster is blamed.
+- **A live-store test or gate** (one that declares live state, 1113): its result moves with the stores, not the
+  commit. It is never bisected. It is read as today: run at the verdict, owned by its row.
+
+**Broken alone.**
+- *Breaks on TIMEOUTs if they are bisected:* 118.6 gate-h, mostly noise. Answered by the solo re-run rule. Its cost is
+  one solo run per new TIMEOUT (50 in 9 nights at about the gate's time). Bounded, stated, and measured in the trial.
+- *Breaks on the never-green baseline if ownership is missing:* a baseline red with NO owning row blocks no one and
+  stays named (HC.release.promotion names each UNOWNED red nightly, CL-958). That is today's reading, not a new gap.
+- *Breaks on CL-572/773 if the submit is not the act:* the owner's submit ENROLS the cluster in the next batch. The
+  verdict is read at the batch.
+- **Survives step 1.** Its cost is one full suite and G per night (the promotion already runs it, 1079), the cheap
+  checks, and bisection of the new REDs (under 2 gate-h a night measured). Against that, today's closes take 2 slots
+  around the clock.
+
+## 34. Step 3 (cycle 6) — the options refined, and the recommendation (session A9, F257, 2026-12-04)
+
+**Four-step: step 3 of 4 (cycle 6).** Built on sections 31 to 33.
+
+| Option | What it is | Breaks (steps 1 and 2) | Carried |
+|---|---|---|---|
+| (a) more close slots, with gate slots | 3+ close slots, gate slots raised with them | load-driven timeouts (R-CL990-1 s6); multiplies ~580-gate G runs | only as a trial arm, never alone |
+| (b) nightly gate-slot reservation | slots held for the promotion | zero-sum for closes | as a GUARD on any design that adds load |
+| (c) depth-2 selection | gates within 2 imports | Memon 2017: breaks at 5-10 hops; our N = 8 | dropped as the lever; a finer unit is E, later |
+| (d) cure slow and growing gates | CL-990 residue | four of 633 gates | continues per gate, beside |
+| **(e) the batched close (Hussain)** | one full run on the tip per batch, cheap per-cluster checks, new REDs bisected to a commit | TIMEOUT noise and ENV, answered by the solo re-run rule | **recommended** |
+
+**RECOMMENDATION: (e), the batched close, PROVISIONAL R-CL946-5, built in SHADOW first.**
+1. **The batch reads the nightly promotion's own run** (1079: the one full proof). No second full run is added, and
+   (b) holds by construction.
+2. **The enrolment and the verdict.** A cluster enrols at submit (today's cheap checks run at submit, as now). Its
+   verdict is read at the first batch whose tip holds all its commits. R, B, A, L and H are re-read there, in minutes.
+3. **The attribution.**
+   - A failure NEW against the previous batch is re-run alone at the tip first. GREEN alone is load: counted, not
+     attributed.
+   - A RED that reproduces is bisected over the window, running only that gate or test, at twice its cap. The first
+     bad commit's `Commit-Session` trailer and the claim ledger name the cluster.
+   - The impact cross-check: the culprit commit's paths must be in the gate's or test's closure. Otherwise the culprit
+     is UNATTRIBUTED and named, and blocks no one.
+   - Then the culprit's next commit is re-checked.
+   - ENV (red at both the culprit and its parent) and live-state nodes are never attributed.
+4. **The result.** The batch closes every enrolled cluster with no culprit and no owned baseline red. Only the culprit's
+   close reads red, with its node, its commit and the bisection log.
+5. **Shadow first, two weeks.** The batch writes its list beside today's queue and closes nothing. The trial measures
+   whether its attribution is right before any verdict depends on it (section 27's lesson: an untested bisection's
+   UNKNOWN rate).
+
+**The rulings it touches, each asked (none assumed):**
+- **937:** today the close re-runs each cluster's selection at its fold head and base. The batch reads one run at the
+  tip. Its base-red reading is the same rule at batch width.
+- **990:** linear pairs give way to bisection (cycle 4 raised the same).
+- **1110:** the automatic re-run of an all-PEER close becomes the next batch.
+- **773 / CL-572:** the submit stays the owner's act, as enrolment.
+
+**The break-test of the recommendation (the seven items):**
+- **Reused holdout and hindsight labels:** the measurements read 11-24 to 12-04, which this recommendation was built on.
+  The shadow trial reads only batches after its pre-registration.
+- **Small N:** 9 promotion nights and 23 new REDs. The shadow trial's floor is set in step 4.
+- **Uncounted trials:** this is cycle 6 of CL-946. Cycles 1 to 5 each failed their own rule, and each is on record.
+- **Cost differences:** bisection under 2 gate-h a night measured, plus one solo re-run per new failure (73 in 9
+  nights). Both are counted against the slots in the trial.
+- **A settled ruling it re-opens:** 937, 990, 1110 and 773, each asked above as part of R-CL946-5.
+- **An existing module it duplicates:** none. It reads the promotion (`promotion.py`), the verdict store
+  (`gate_verdicts`), red routing (`red_routing`, CL-958), the solo harness (`gate_copy.run`) and the commit trailers.
+  What is new is the batch reader and the bisector.
+- **What would overturn it:**
+  - in shadow, the bisection names a culprit that the impact check refutes in more than a pre-registered share;
+  - or the share of enrolled clusters the batch would close, against today's queue over the same days, is not
+    materially higher.
+
+**What it does not claim:** the throughput gain is not measured. The 146-deep queue draining in one night is the
+design's intent, and the shadow trial measures it.
+
 ## Sources
 
 | Grade | Source | Used for |
