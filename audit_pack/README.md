@@ -57,3 +57,29 @@ named.
   the four steps on 2026-11-17 and 2026-11-18 are taken from the `ask_readiness.py` docstring; their own ledger
   entries were not located in this pass.
 - No item of the task is NOT FOUND, apart from the interpretation of "the strategy registry" above.
+
+## Revision 2 (2026-12-04, after the external health check)
+
+What changed in this revision, and why. All files are ADDED; nothing in revision 1 was edited or removed.
+
+- **Outcome stores re-exported byte for byte.** Revision 1 parsed and re-serialised each row (text mode), so 18 of
+  19 decompressed exports did not hash to their source: 12 had CRLF line endings turned into LF, and 6 differed in
+  other ways (mixed endings or re-dumped JSON). The 19 new files, `outcome_stores/*.2026-12-04.r2.gz`, are each one
+  read of the source: the bytes are hashed and those same bytes gzipped, with no text handling, no JSON parse and no
+  redaction (revision 1's scan made 0 redactions). The revision-1 `.gz` files and `MANIFEST.2026-12-04.json` are
+  KEPT and superseded; use `MANIFEST.2026-12-04.r2.json` (git blob b70f5f7bb89cda225d843d88f69459e955d5f69f). It records per store `read_at_utc`,
+  `source_bytes`, `source_sha256`, `export_file`, `export_gz_bytes`, `export_gz_sha256`,
+  `decompressed_sha256` (equal to `source_sha256` for all 19), row count, first and last date with their basis,
+  line endings (CRLF 16, LF 1, MIXED 2) and redactions. The auditor's own check prints `19 of 19`. The stores
+  were read between 18:12Z and 18:13Z on 2026-12-04, later than revision 1, so row counts are slightly higher for
+  stores that grew. `harness_ledger`'s last date, 2026-12-05, is the nightly task's scheduled next run, read from
+  the free-text field `detail`, not a write time.
+- **Suite run:** `suite_run_2026-12-04.txt`, run on Windows with `py -3.14` through `tools/sealed_suite.py`,
+  never the live tree. The result: 18,303 collected, 18,203 passed, 23 failed, 17 errors, 60 skipped; every
+  failing test is listed by id with its message. Nothing was fixed or marked expected.
+- **Research method decision page:** `research_method_decision.md`, the three options for Hussain and a blank
+  line for his ruling. `research_method.md` is unchanged and remains a DRAFT.
+- **The vault:** `master` was pushed to GitLab, fast-forward to the cited `8679ed37` (it had stood at
+  `7efedde`). The audit should use `8679ed37` for session 3.
+- **Repository visibility:** all four repositories, on GitHub and GitLab, read anonymously on 2026-12-04, so they
+  are public. Hussain is handling visibility and credential rotation himself.

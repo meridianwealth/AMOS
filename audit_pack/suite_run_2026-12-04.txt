@@ -1,0 +1,221 @@
+AMOS audit suite run, 2026-12-04
+
+commit: d47addac103c047ab192c90e121612f621f163c1 (audit/2026-12)
+python: Python 3.14.3 (py -3.14 --version)
+os: Windows-11-10.0.26300-SP0
+method: tools/sealed_suite.py, the estate's isolated suite run (CL-378): the commit is exported (never the live tree) and run in two lanes that partition the suite by declaration: HERMETIC (18,117 tests, the commit's own fixtures, every write outside the work folder refused) and LIVE (186 tests declared to read live store content, read-only on junctions onto the live stores). The partition check reads OK: 18,303 collected = 18,117 + 186, no overlap, none uncovered.
+
+RUN 1 (both lanes; the hermetic lane hit the tool's default 3,600 s timeout and is INCOMPLETE, so only its LIVE lane is used):
+commit: d47addac103c047ab192c90e121612f621f163c1 (audit/2026-12)
+python: Python 3.14.3
+os: Windows-11-10.0.26300-SP0
+start_utc: 2026-12-04T18:13:49Z
+command: py -3.14 tools/sealed_suite.py --commit d47addac103c047ab192c90e121612f621f163c1 --out <work>/sealed_suite.json -- -q   (the estate's isolated suite run, CL-378: the commit exported twice, hermetic lane + live lane, never the live tree)
+end_utc: 2026-12-04T19:28:14Z exit=0
+commit d47addac103c  vault f268ea5d1f46
+  hermetic  INCOMPLETE collected -  passed -  failed -  errors -  skipped -  deselected by declaration 186
+  live      RAN        collected 186  passed 183  failed 3  errors 0  skipped 0  deselected by declaration 18117
+  partition OK: {'ok': True, 'collected': 18303, 'hermetic': 18117, 'live': 186, 'overlap': [], 'uncovered': []}
+  fence refusals: 8
+  hermetic history: carried at d47addac103c, status DIRTY
+record: C:\Users\info\AppData\Local\Temp\claude\fb32c72b1cb7758c\56df2f64-22c9-4548-bbbd-2136cb426777\scratchpad\audit\suite\sealed_suite.json
+
+RUN 2 (hermetic lane only, timeout 28,800 s):
+commit: d47addac103c047ab192c90e121612f621f163c1 (audit/2026-12)
+python: Python 3.14.3
+os: Windows-11-10.0.26300-SP0
+start_utc: 2026-12-04T19:29:00Z
+command: py -3.14 tools/sealed_suite.py --commit d47addac103c047ab192c90e121612f621f163c1 --lanes hermetic --timeout 28800 --work <work> --out <work>/sealed_suite.json
+end_utc: 2026-12-04T20:30:31Z exit=0
+commit d47addac103c  vault 1e434043d702
+  hermetic  RAN        collected 18117  passed 18020  failed 20  errors 17  skipped 60  deselected by declaration 186
+  fence refusals: 4
+  hermetic history: carried at d47addac103c, status DIRTY
+  HERMETIC FAILURES: 37 — each a code red or an undeclared dependency; read each:
+    tests/test_cl1041_privileged_temp_entry.py::test_owner_of_answers_for_an_entry_this_account_made
+    tests/test_cl1041_privileged_temp_entry.py::test_real_acl_plant_is_named_locked_with_this_owner
+    tests/test_cl267_cl268_bom_and_reread.py::test_the_gate_holds_on_a_small_run
+    tests/test_cl431_proof_pins.py::test_git_gc_deletes_an_unpinned_proof_and_keeps_a_pinned_one
+    tests/test_cl467_size_verdict_arm2.py::test_the_gate_reads_red_on_arm3_alone_and_never_on_arm2
+    tests/test_cl474_accepted_reds.py::test_size_verdict_reader_reads_the_gates_own_print_red_on_arm3_alone
+    tests/test_cl611_rerun.py::test_plant_the_runner_reads_one_clock_whatever_the_wall_clock_says
+    tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C10+C2]
+    tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C10]
+    tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C11]
+    tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C15]
+    tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C1]
+    tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C4+C5]
+    tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C5]
+    tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C6+C5]
+    tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C6]
+    tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C12]
+    tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C13]
+    tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C14]
+    tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C17]
+    tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C7]
+    tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C8]
+    tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C9]
+    tests/test_cl699_hermetic_aux.py::test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only
+    tests/test_cl702_store_archive.py::test_plant_remote_restore_a_commit_the_remote_never_received_is_caught
+    tests/test_cl702_store_archive.py::test_plant_remote_restore_altered_bytes_on_the_remote_are_caught
+    tests/test_cl702_store_archive.py::test_twin_remote_restore_a_pushed_archive_restores_byte_exact_from_a_fresh_clone
+    tests/test_cl853_tool_console_utf8.py::test_plant_every_tool_sets_utf8_before_its_main_can_print
+    tests/test_cl890_register_copies.py::test_the_committed_copy_is_read_through_git_at_the_vault_head
+    tests/test_commit_guard.py::test_a_new_undeclared_writer_is_refused_before_it_lands
+    tests/test_commit_route.py::test_nothing_is_graded_before_the_route_exists_and_merges_are_named_not_graded
+    tests/test_f58_live_stores.py::test_a_snapshot_cuts_at_the_last_complete_row_and_never_touches_the_tree
+    tests/test_f91_session_accountability.py::test_q12_twin_with_no_peer_row_both_readings_agree
+    tests/test_gate_state_manifest.py::test_the_copier_carries_every_declared_file_of_the_commit_and_names_the_absent
+    tests/test_session_start_hook.py::test_what_it_cannot_read_is_named_in_one_line
+    tests/test_shell_law.py::test_a_row_keeps_the_segment_and_a_digest_never_the_whole_command
+    tests/test_spawn_provenance_gate.py::test_plant_a_shape_only_drive_refuses_the_rule_convention_families
+record: C:\Users\info\AppData\Local\Temp\claude\fb32c72b1cb7758c\56df2f64-22c9-4548-bbbd-2136cb426777\scratchpad\audit\suite2\sealed_suite.json
+
+Note: each run reads a committed copy of the vault at its start (run 1 vault f268ea5d, run 2 vault 1e434043).
+
+SUMMARY: collected=18303 passed=18203 failed=23 errors=17 skipped=60  (hermetic {'collected': 18117, 'error': 17, 'failed': 20, 'passed': 18020, 'skipped': 60} + live {'collected': 186, 'error': 0, 'failed': 3, 'passed': 183, 'skipped': 0})
+
+EVERY TEST THAT DID NOT PASS, with its recorded message (first 300 characters). Nothing is fixed and nothing is marked expected.
+
+LIVE  FAILED  tests/test_cl279_money_path_source.py::test_the_live_cache_reads_one_series_per_instrument_and_the_kept_stems_are_byte_identical
+      AssertionError: [('kept_on_ohlcv', 'SGLN_LSE')] assert 'FAIL' == 'PASS' #x1B[0m#x1B[91m- PASS#x1B[39;49;00m#x1B[90m#x1B[39;49;00m #x1B[92m+ FAIL#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+LIVE  FAILED  tests/test_f43_trusted_prefix.py::test_the_resolver_names_the_file_get_bars_actually_reads
+      MemoryError
+LIVE  FAILED  tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other
+      assert ["adaptive_ap...ndex.jsonl']"] == [] Left contains 2 more items, first extra item: #x1B[0m#x1B[33m"#x1B[39;49;00m#x1B[33madaptive_apex/governance/register_shape.py: index.jsonl -> [#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[33mdata/governance/register_snapshots/cost-and-paper-build-...anc
+HERMETIC  FAILED  tests/test_cl1041_privileged_temp_entry.py::test_owner_of_answers_for_an_entry_this_account_made
+      OSError: No username set in the environment
+HERMETIC  FAILED  tests/test_cl1041_privileged_temp_entry.py::test_real_acl_plant_is_named_locked_with_this_owner
+      OSError: No username set in the environment
+HERMETIC  FAILED  tests/test_cl267_cl268_bom_and_reread.py::test_the_gate_holds_on_a_small_run
+      AssertionError: {'B1': {'ok': True, 'per_seed': {20261015: {'examples': [], 'n_wrong': 0, 'ok': True, 'states': 144}}}, 'B2': {'ok': T...'rows': 8, 'wrong': []}, 'B3': {'latched': {'check': 20, 'settled': 1}, 'ok': False, 'trials': 20}, 'plant': None, ...} assert False + where False = all(<generat
+HERMETIC  FAILED  tests/test_cl431_proof_pins.py::test_git_gc_deletes_an_unpinned_proof_and_keeps_a_pinned_one
+      subprocess.CalledProcessError: Command '['git', '-c', 'gc.reflogExpireUnreachable=now', 'gc', '-q', '--prune=now']' returned non-zero exit status 128.
+HERMETIC  FAILED  tests/test_cl467_size_verdict_arm2.py::test_the_gate_reads_red_on_arm3_alone_and_never_on_arm2
+      AssertionError: [] assert (0 == 1) + where 0 = len([])
+HERMETIC  FAILED  tests/test_cl474_accepted_reds.py::test_size_verdict_reader_reads_the_gates_own_print_red_on_arm3_alone
+      AssertionError: assert ['(output unreadable)'] == ['arm3 n=200 within-one-step'] At index 0 diff: #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33m(output unreadable)#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m != #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33marm3 n=200 within-one-step#x1B[39;49;00
+HERMETIC  FAILED  tests/test_cl611_rerun.py::test_plant_the_runner_reads_one_clock_whatever_the_wall_clock_says
+      AssertionError: the runner is still looping after 200 passes: two clocks disagree
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C10+C2]
+      failed on setup with "AssertionError: fix CL-9006"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C10]
+      failed on setup with "AssertionError: (('merge', '-q', '--no-ff', 'b16', '-m', 'merge b16'), '')"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C11]
+      failed on setup with "AssertionError: (('merge', '-q', '--no-ff', 'b16', '-m', 'merge b16'), '')"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C15]
+      failed on setup with "AssertionError: (('merge', '-q', '--no-ff', 'b16', '-m', 'merge b16'), '')"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C1]
+      failed on setup with "AssertionError: fix CL-9006"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C4+C5]
+      failed on setup with "AssertionError: (('merge', '-q', '--no-ff', 'b16', '-m', 'merge b16'), '')"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C5]
+      failed on setup with "AssertionError: setup g 21"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C6+C5]
+      failed on setup with "AssertionError: (('merge', '-q', '--no-ff', 'b16', '-m', 'merge b16'), '')"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_the_planted_introducer_is_named[C6]
+      failed on setup with "AssertionError: setup g 21"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C12]
+      failed on setup with "AssertionError: (('merge', '-q', '--no-ff', 'b16', '-m', 'merge b16'), '')"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C13]
+      failed on setup with "AssertionError: (('merge', '-q', '--no-ff', 'b16', '-m', 'merge b16'), '')"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C14]
+      failed on setup with "AssertionError: (('merge', '-q', '--no-ff', 'b16', '-m', 'merge b16'), '')"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C17]
+      failed on setup with "AssertionError: (('merge', '-q', '--no-ff', 'b16', '-m', 'merge b16'), '')"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C7]
+      failed on setup with "AssertionError: (('merge', '-q', '--no-ff', 'b16', '-m', 'merge b16'), '')"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C8]
+      failed on setup with "AssertionError: (('merge', '-q', '--no-ff', 'b16', '-m', 'merge b16'), '')"
+HERMETIC  ERROR   tests/test_cl616_szz_challenges.py::test_where_the_data_cannot_tell_the_case_is_held[C9]
+      failed on setup with "AssertionError: (('merge', '-q', '--no-ff', 'b16', '-m', 'merge b16'), '')"
+HERMETIC  FAILED  tests/test_cl699_hermetic_aux.py::test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only
+      AssertionError: these gates reach the forward leg without t0_parity.hermetic_aux and are not declared price-only: ['mc_cl1039_flat_replay'] assert ['mc_cl1039_flat_replay'] == [] Left contains one more item: #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mmc_cl1039_flat_replay#x1B[39;49;00m#x1B[33m'#x1B[
+HERMETIC  FAILED  tests/test_cl702_store_archive.py::test_plant_remote_restore_a_commit_the_remote_never_received_is_caught
+      AssertionError: remote: error: unable to write file C:/Users/info/AppData/Local/Temp/claude/fb32c72b1cb7758c/56df2f64-22c9-4548-bbbd-2136cb426777/scratchpad/audit/suite2/work/tmp/hermetic/bt/popen-gw4/test_plant_remote_restore_a_co0/remote.git/./objects/tmp_objdir-incoming-7nLps8/57/738828a2268fb2f2
+HERMETIC  FAILED  tests/test_cl702_store_archive.py::test_plant_remote_restore_altered_bytes_on_the_remote_are_caught
+      AssertionError: remote: error: unable to write file C:/Users/info/AppData/Local/Temp/claude/fb32c72b1cb7758c/56df2f64-22c9-4548-bbbd-2136cb426777/scratchpad/audit/suite2/work/tmp/hermetic/bt/popen-gw4/test_plant_remote_restore_alte0/remote.git/./objects/tmp_objdir-incoming-n2McC1/4a/45fcbe9aeadad347
+HERMETIC  FAILED  tests/test_cl702_store_archive.py::test_twin_remote_restore_a_pushed_archive_restores_byte_exact_from_a_fresh_clone
+      AssertionError: remote: error: unable to write file C:/Users/info/AppData/Local/Temp/claude/fb32c72b1cb7758c/56df2f64-22c9-4548-bbbd-2136cb426777/scratchpad/audit/suite2/work/tmp/hermetic/bt/popen-gw4/test_twin_remote_restore_a_pus0/remote.git/./objects/tmp_objdir-incoming-zdTdDk/9b/552c3af65acbb288
+HERMETIC  FAILED  tests/test_cl853_tool_console_utf8.py::test_plant_every_tool_sets_utf8_before_its_main_can_print
+      AssertionError: 1 of 72 tools: ['queue_ab_readout.py'] assert not ['queue_ab_readout.py']
+HERMETIC  FAILED  tests/test_cl890_register_copies.py::test_the_committed_copy_is_read_through_git_at_the_vault_head
+      AssertionError: assert ('the committe...4548-bbbd-21)' == '' #x1B[0m#x1B[92m+ the committed register (RegisterShapeChanged: 05-build/cost-and-paper-build-order.md is not readable at vault commit '602adc622fec787e4baaddb47eaa91fbaf6547a8' in C:\Users\info\AppData\Local\Temp\claude\fb32c72b1cb775
+HERMETIC  FAILED  tests/test_commit_guard.py::test_a_new_undeclared_writer_is_refused_before_it_lands
+      assert (0 == 1)
+HERMETIC  FAILED  tests/test_commit_route.py::test_nothing_is_graded_before_the_route_exists_and_merges_are_named_not_graded
+      subprocess.CalledProcessError: Command '['git', 'merge', '-q', '--no-ff', '-m', 'merge side', 'side']' returned non-zero exit status 128.
+HERMETIC  FAILED  tests/test_f58_live_stores.py::test_a_snapshot_cuts_at_the_last_complete_row_and_never_touches_the_tree
+      AssertionError: assert (False) + where False = <built-in method endswith of str object at 0x00007FFFD674A790>('\n') + where <built-in method endswith of str object at 0x00007FFFD674A790> = ''.endswith
+HERMETIC  FAILED  tests/test_f91_session_accountability.py::test_q12_twin_with_no_peer_row_both_readings_agree
+      AssertionError: error: unable to write file .git/objects/d1/40ecaf024ff732db5e277ecdd2aa274927124a: Permission denied fatal: failed to write commit object assert 128 == 0 + where 128 = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\claude\\fb32c72b1cb7758c\\56df2f
+HERMETIC  FAILED  tests/test_gate_state_manifest.py::test_the_copier_carries_every_declared_file_of_the_commit_and_names_the_absent
+      AssertionError: assert ([] == ['data/cache/have.csv'] Right contains one more item: #x1B[0m#x1B[33m'#x1B[39;49;00m#x1B[33mdata/cache/have.csv#x1B[39;49;00m#x1B[33m'#x1B[39;49;00m#x1B[90m#x1B[39;49;00m Use -v to get more diff)
+HERMETIC  FAILED  tests/test_session_start_hook.py::test_what_it_cannot_read_is_named_in_one_line
+      assert (1 == 1 and 'CLAUDE.md' in "COULD NOT READ: CLAUDE.md's standing rules (FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\i...777\\\\scratchpad\\\\audit\\\\suite2\\\\work\\\\tmp\\\\hermetic\\\\bt\\\\popen-gw12\\\\test_what_it_cannot_read_is_na0" and 'section 28' in "COUL
+HERMETIC  ERROR   tests/test_shell_law.py::test_a_row_keeps_the_segment_and_a_digest_never_the_whole_command
+      failed on setup with "AssertionError: warning: unable to unlink 'C:/Users/info/AppData/Local/Temp/claude/fb32c72b1cb7758c/56df2f64-22c9-4548-bbbd-2136cb426777/scratchpad/audit/suite2/work/tmp/hermetic/as-77s50zfc/shl__kgglk04/live/.git/config.lock': Invalid argument error: could not write config f
+HERMETIC  FAILED  tests/test_spawn_provenance_gate.py::test_plant_a_shape_only_drive_refuses_the_rule_convention_families
+      assert 'SpecSilent' in "low_volatility: spawn raised SpawnRefused: origin 'mechanism-cited' on shape 'cross_sectional' filed as 'xs_momentum'...e and family, so there is no published effect to cite (CL-80). Derive the origin with spawn.origin_for(shape, family)."
+
+SKIPPED (by id, message):
+HERMETIC  tests/test_c3_reclassification.py::test_the_order_book_unblocker_is_carried_by_identity[NOTSET]  :: got empty parameter set for (sid)
+HERMETIC  tests/test_charter_bridge_input_ids.py::test_bridge_assigns_ledger_ids_and_echoes_the_client_id  :: charter repo not beside this one
+HERMETIC  tests/test_charter_bridge_input_ids.py::test_concurrent_posts_get_distinct_consecutive_ids  :: charter repo not beside this one
+HERMETIC  tests/test_charter_bridge_input_ids.py::test_the_page_rcp_row_is_refused_and_the_schema_record_accepted  :: charter repo not beside this one
+HERMETIC  tests/test_charter_bridge_input_ids.py::test_torn_tail_still_refuses_before_assigning  :: charter repo not beside this one
+HERMETIC  tests/test_cl463_f109_pinned_real.py::test_twin_the_live_root_is_read_through_the_one_resolver  :: no live release state on this machine
+HERMETIC  tests/test_cl915_pytest_temproot.py::test_twin_this_runs_tmp_path_is_inside_this_sessions_root  :: this run named its own --basetemp
+HERMETIC  tests/test_claude_md_makes_no_stale_claims.py::test_a_bis_the_external_grants_are_present_so_nothing_was_skipped  :: external grant(s) not present here: meridian-reference, charter
+HERMETIC  tests/test_conviction_calibration.py::test_the_committed_register_covers_the_whole_library  :: the library is retired (R-CL575-1): nothing to compare against
+HERMETIC  tests/test_counterparty_column_excluded.py::test_mutating_the_column_changes_no_derived_value  :: strategy scorecard workbook not present
+HERMETIC  tests/test_counterparty_column_excluded.py::test_t_and_u_derive_from_the_judgments_log_which_has_no_such_column  :: strategy scorecard workbook not present
+HERMETIC  tests/test_counterparty_column_excluded.py::test_the_column_exists_and_is_populated  :: strategy scorecard workbook not present
+HERMETIC  tests/test_counterparty_column_excluded.py::test_the_post_test_outcomes_log_is_keyed_by_run_not_by_trade  :: strategy scorecard workbook not present
+HERMETIC  tests/test_counterparty_column_excluded.py::test_the_recompute_never_reads_the_column  :: strategy scorecard workbook not present
+HERMETIC  tests/test_dissent_shadow_excluded.py::test_abstaining_judges_count_toward_u_verdict_but_not_toward_t  :: strategy scorecard workbook not present
+HERMETIC  tests/test_dissent_shadow_excluded.py::test_mutating_the_shadow_column_changes_no_derived_value  :: strategy scorecard workbook not present
+HERMETIC  tests/test_dissent_shadow_excluded.py::test_no_derivation_reads_the_shadow_column  :: strategy scorecard workbook not present
+HERMETIC  tests/test_dissent_shadow_excluded.py::test_the_shadow_column_exists_and_is_populated  :: strategy scorecard workbook not present
+HERMETIC  tests/test_dissent_shadow_excluded.py::test_u_verdict_is_entropy_not_the_dissent_fraction  :: strategy scorecard workbook not present
+HERMETIC  tests/test_f46_register_shape.py::test_the_real_damage_is_reproduced_by_the_port_and_undone_by_restore  :: the 2026-10-08 forensic copy is not on this machine
+HERMETIC  tests/test_f91_session_accountability.py::test_cl388_the_live_f35_shape_on_a_copy_of_the_ledger  :: no live assignments ledger in this tree
+HERMETIC  tests/test_fx_per_pair_cost.py::test_the_notional_grid_shows_the_flat_fee_dominates_the_placeholder  :: no cached EURUSD series
+HERMETIC  tests/test_measurements_reach_the_record.py::test_the_unreserved_measures_still_reach_the_record  :: MEASURED_BUT_UNRESERVED is empty — nothing to check
+HERMETIC  tests/test_reference_pack_is_present.py::test_the_env_var_and_the_fidelity_module_do_not_disagree  :: MERIDIAN_REFERENCE_PATH not set; the fidelity module's own root governs
+HERMETIC  tests/test_regime_filter.py::test_the_filter_matches_the_statsmodels_oracle_to_floating_point  :: statsmodels not installed; the filter is still pinned by the analytic and invariance tests above, which need no library
+HERMETIC  tests/test_regime_filter.py::test_the_oracle_disagrees_with_a_deliberately_wrong_filter  :: statsmodels not installed; the filter is still pinned by the analytic and invariance tests above, which need no library
+HERMETIC  tests/test_regime_fit.py::test_the_multivariate_fit_reproduces_the_recorded_parameters  :: hmmlearn requires Python <=3.13
+HERMETIC  tests/test_regime_fit.py::test_the_recorded_fit_reproduces  :: statsmodels is not installed in this environment; the recorded fit is still audited by the tests above
+HERMETIC  tests/test_register_order_is_derived.py::test_a_row_held_by_a_LIVE_blocker_is_NOT_treated_as_ready  :: no live row is held by a live blocker in this register
+HERMETIC  tests/test_scorecard_ranking.py::test_every_row_is_ranked  :: strategy scorecard workbook not present
+HERMETIC  tests/test_scorecard_ranking.py::test_r_is_the_averaged_rank_percentile_of_its_arena  :: strategy scorecard workbook not present
+HERMETIC  tests/test_scorecard_ranking.py::test_r_raw_reproduces_from_the_judgments_log  :: strategy scorecard workbook not present
+HERMETIC  tests/test_scorecard_ranking.py::test_rows_rank_in_the_arena_they_actually_belong_to  :: strategy scorecard workbook not present
+HERMETIC  tests/test_scorecard_ranking.py::test_the_workbook_on_disk_satisfies_the_pre_registered_rules  :: strategy scorecard workbook not present
+HERMETIC  tests/test_scorecard_ranking.py::test_tied_raw_scores_share_one_averaged_r  :: strategy scorecard workbook not present
+HERMETIC  tests/test_scorecard_ranking.py::test_v_is_verdict_tiered_then_ranked_by_conviction_times_disagreement  :: strategy scorecard workbook not present
+HERMETIC  tests/test_scorecard_ranking.py::test_wave_one_is_the_top_k_of_the_queue  :: strategy scorecard workbook not present
+HERMETIC  tests/test_scorecard_traceability.py::test_a_declared_id_exists_in_the_scorecard_and_matches_its_mechanism  :: strategy scorecard workbook not present
+HERMETIC  tests/test_secret_env.py::test_this_repo_resolves_both_kraken_credentials  :: no Kraken credentials on this machine; skipped by absence
+HERMETIC  tests/test_strategy_library.py::test_a_missing_workbook_answers_nothing_rather_than_guessing  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_a_record_must_state_its_gaps  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_a_typo_in_a_measured_field_is_an_error_not_a_dropped_measurement  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_an_unmeasured_field_is_present_as_none_not_omitted  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_backtested_is_not_one_thing  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_every_strategy_carries_a_full_blind_panel  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_in_sample_only_is_derived_not_asserted  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_judgments_carry_a_reason_not_just_a_verdict  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_s023_is_seventeenth_and_that_is_the_finding  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_s023s_backfilled_record_carries_its_measured_figures_and_its_absences  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_s023s_two_superseded_rows_are_marked_as_superseded  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_the_column_map_still_matches_the_workbook  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_the_id_join_drops_the_version_stamp  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_the_library_holds_the_whole_screened_book  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_the_library_is_read_and_never_transcribed  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_the_n_trials_column_exists_and_is_the_k_kc4_needs  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_the_queue_is_ordered_by_evoi_not_by_conviction  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_the_record_reads_no_clock  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_the_repo_and_the_library_disagree_about_what_has_been_tested  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_the_test_queue_is_the_slotted_and_costed_subset  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
+HERMETIC  tests/test_strategy_library.py::test_unranked_strategies_sort_last_not_first  :: the library is retired (R-CL575-1, ledger addendum 1089): its readers refuse by name, pinned in tests/test_cl575_library_retired.py
