@@ -3478,6 +3478,9 @@ CL_DISPOSITION: dict = {
     "918": FOLDED_DONE,
     "1032": FOLDED_DONE,
     "813": FOLDED_DONE,
+    # F192 / CL-1069 (session A5, 2026-12-04, ledger addendum 1638; vault 906d964d): the addendum number is issued
+    # before it is cited and the ledger is rebased inside the landing turn. Build dd8145ab
+    "1069": FOLDED_DONE,
 }
 
 
