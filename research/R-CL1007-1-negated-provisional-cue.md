@@ -3,7 +3,7 @@
 Session A2, worktree wt-A2, 2026-12-04. The route is `research/R-CL1007-negated-self-resolved.md`. This note runs
 the four steps for the ruling it asks.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. The question
 
@@ -55,3 +55,25 @@ matching. The sitting's ledger items go from 177 to 183, and **six are restored*
 
 **Agreement:** A, B and C each break on the record. D survives step 1 with a cost (three written dispositions)
 and no silent retirement.
+
+## 3. Step 2 — graded sources, full text, at each break
+
+The full text of both papers was out of reach. A research leg (2026-12-04) was refused by PMC, ScienceDirect,
+Europe PMC and core.ac.uk, and read each ABSTRACT only, from the Europe PMC REST record. Both are therefore
+marked abstract-only and NOT USED for the decision. The decision rests on step 1's own measurement of the
+ledger (grade D: our own), which is how the CL-394 note used them too.
+
+| Grade | Source | Depth, and use |
+|---|---|---|
+| A | Chapman, Bridewell, Hanbury, Cooper, Buchanan, *A simple algorithm for identifying negated findings and diseases in discharge summaries*, J Biomed Inform 34(5):301-310, 2001 (NegEx) | abstract-only, NOT USED: the trigger list and its window are in the body, unread |
+| A | Harkema, Dowling, Thornblade, Chapman, *ConText*, J Biomed Inform 42(5):839-851, 2009 (PMC2757457) | abstract-only, NOT USED: the scope and pseudo-trigger rules are in the body, unread |
+
+Verbatim, from the abstracts (some sentences were joined from the fetch tool's fragments; the leg confirmed the
+NegEx join and did not confirm the ConText one):
+- NegEx abstract: *"We developed a simple regular expression algorithm called NegEx that implements several phrases indicating negation, filters out sentences containing phrases that falsely appear to be negation phrases, and limits the scope of the negation phrases."* At B's and D's shared cue: a negation phrase before the term ("not self-resolved") is the case the cue missed.
+- NegEx abstract, **arguing the other way**: *"NegEx had a specificity of 94.5% (versus 85.3% for the baseline), a positive predictive value of 84.5% (versus 68.4% for the baseline) while maintaining a reasonable sensitivity of 77.8% (versus 88.3% for the baseline)."* Trigger rules miss about a fifth of true negations. That is why the cue here is kept narrow and tested on the record, not trusted from the literature.
+- ConText abstract, **arguing the other way**: *"A comprehensive solution to the problem of determining whether a clinical condition is historical or recent requires knowledge above and beyond the surface clues picked up by ConText."* Surface cues do not settle status. That is A's break: whether a raise was ANSWERED is not readable from id co-occurrence (step 1's 89 matches).
+
+**Agreement:** the abstracts and step 1 agree on two points. A narrow negation phrase is readable from the
+surface. Whether a question was answered is not. That favours D, whose retirement is a written act, over A's
+reader.
