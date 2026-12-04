@@ -119917,3 +119917,47 @@ LEFTOVERS:
 - the 203 s red of 2026-12-04 (dd7350f1) has no failure text on any store — `LIMIT — unread, not reproduced at HEAD`
 
 FILES. `adaptive_apex/governance/test_deadline.py` (`remaining_s`, `guarded_run`, `_stamp`, `nightly_reading`; 97dd9d79), `tests/test_health_nightly_smoke.py` and `tests/test_cl932_guarded_run.py` (new) (52dd5f38), `scripts/mc_r_cl932_1_hang_guard.py` (d0f7bc5a), `research/R-CL932-nightly-smoke-budget-options.md`, `research/R-CL932-stamped-run-2026-12-04.txt`, `research/R-CL932-1-gate-result-2026-12-04.txt`. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1624 — F174 / CL-695: does a strategy catch more of the rises than of the falls? Answered on the point-in-time replays (R-CL695-1's "that is clear yes"); per strategy NO, pooled NOT DETECTED, and asked as R-CL695-3 (session A15, worktree wt-A15; 2026-12-04)
+
+**What was asked.** Addendum 1609, item 5: R-CL695-1 RULED by Hussain, *"dont adopt it, so your recommendation basically"*, then *"that is clear yes and thats why we created point in time(relay testing to answer questions like these and test tests like these)"*. The question goes to the long history through point-in-time replay, in a new four-step note: up-share against down-share, held out, multiple-tested, and pooled where single strategies fall short.
+
+**The note.** `research/R-CL695-3-pit-capture.md`, READY on `tools/ask_readiness.py` (verify 121 of 121 claims checked, none WRONG or STALE). Its commits:
+- step 1: dcac4642;
+- step 2: 1710b51f (8 sources read in full: 7 graded A, 1 graded B; abstract-depth sources marked NOT USED);
+- step 1 returned to: 53cb0d02;
+- step 3: 63d4f71f (heading fix 373b7d34);
+- pre-registration: 248826e2;
+- gate alone: d0753c3f (`scripts/mc_cl695_pit_capture.py`);
+- results: 7c634f3d;
+- verify records and corrections: e07dec73, 890d20ab, 6f32247c.
+
+The measurement is `research/measure_cl695_pit_capture.py`. It is read-only: the cache is read through the door with fetches refused, and positions are rebuilt by `pit_replay.judged_positions`.
+
+**What was found.** 243 of the 244 judged holdout replays in `data/trials/pit_replays.jsonl` (evidence@429fb57e355b:data/trials/pit_replays.jsonl) were rebuilt, with bar counts matching on 243 of 243.
+
+- **Per strategy: no.** The 115 ADMISSIBLE windows of strategies that held a position run to a median of 1,145 bars. Up-share is 29.0% against down-share 28.3%, at 27.9% exposure (S = +0.0065). Not one strategy survives BH, BY or Romano-Wolf; the smallest p is 0.0012.
+- **Pooled: not detected.** The joint calendar-time null gives p 0.054 / 0.055 at 9,999 replicates. The pooled test FAILED its own pre-registered gate:
+  - C2 fails on every seed (the simulated dependence did not show the joint null's advantage);
+  - C1 fails on seed 20261204 (0.085 against 0.081).
+
+  O8 is withdrawn as pre-registered, and the confirmatory read declared in the pre-registration is not run.
+- **The test is not dead.** C5 and C6 pass: a pooled S of about +0.009 is detected at power 0.82-0.875 with 115 rules. At +0.0065 the power is about 0.6 (derived, not simulated).
+- **Selection is about half of what the screen sees.** On the development span the same rules read +0.0132 (t 6.83). Contaminated windows read +0.0132.
+- **The 14 paper strategies cannot be answered by name on long history.** They have no replay rows, and they were chosen on all of it.
+
+**Found on the way: CL-1070,** logged through the door into F199-PIT-REPLAY-PROOFS (owner A1, K10, OPEN). `pit_replay.replay_judged` calls `record_replay` without `timing=`, so the replay ledger's timing permutation p is null on 244 of 244 rows, though its docstring promises it. Its vault row is written but uncommitted. Its door lines are parked and land with CL-1064's in one commit after this session's clear (amos-assistant, 2026-12-04).
+
+**R-CL695-3, asked through amos-assistant:**
+- **(A), recommended:** close CL-695 as studied on the per-strategy "no". It re-opens when CL-1070 is fixed AND a repaired pooled test is pre-registered. The repaired test shares bar offsets per instrument, plants cross-instrument position dependence, calibrates the skill plant to +0.0065, and reads once on ADMISSIBLE replays from its own commit date.
+- **(B):** pre-register that repaired test now.
+
+(A) re-opens no settled ruling: R-CL695-1's "dont adopt it" stands, and nothing about sizing, overlays or money waits on the pooled answer.
+
+**Proof.** Research only, so no code path changed. The gate record is `artifacts/cl695_pit_capture/sim.json` (fixed seeds 695 and 20261204, fresh 641794957). The real re-read is `artifacts/cl695_pit_capture/real_exploratory.json`. Tests: none run (no test file and no module under `adaptive_apex/` changed).
+
+RULINGS: R-CL695-3 asked through amos-assistant ((A) recommended), not yet ruled.
+
+FILES. `research/R-CL695-3-pit-capture.md`, `research/R-CL695-3-pit-capture.verify.json`, `research/measure_cl695_pit_capture.py`, `scripts/mc_cl695_pit_capture.py`, `artifacts/cl695_pit_capture/sim.json`, `artifacts/cl695_pit_capture/real_exploratory.json`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: R-CL695-3 waits on Hussain through amos-assistant — `RULING CL-695`; CL-1070's door lines land with CL-1064's in one commit after this session's clear — `CL-1070`; the pre-registered pooled test failed its own size gate, so a repaired one is owed only if (B) is ruled — `LIMIT — the pooled timing question, CL-695`
