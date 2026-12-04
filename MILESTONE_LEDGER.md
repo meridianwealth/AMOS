@@ -120186,3 +120186,47 @@ off-machine copy" half is F104's mechanism.
 FILES. `adaptive_apex/governance/evidence_snapshot.py`; `adaptive_apex/governance/ledger_stage.py`; `adaptive_apex/governance/evidence_export.py`; `tools/evidence_snapshot.py`; `tools/evidence_export.py`; `scripts/run_health_checker.py`; `scripts/mc_cl1072_export_policy.py`; `tests/test_cl1071_absent_store_evidence.py`; `tests/test_cl1074_reserved_name_snapshot.py`; `tests/test_cl1072_evidence_export.py`; `research/R-CL1071-absent-store-evidence.md`; `research/R-CL1074-reserved-name-snapshot.md`; `research/R-CL1072-evidence-export.md`; `research/R-CL1072-evidence-export.verify.json`; `research/measure_cl1072_export_options.py`; `research/R-CL1072-measure-2026-12-04.txt`; `research/cl1072/`; `adaptive_apex/health/benchmark.py` (door lines, 607f40dd); `tools/fold_clusters.py` (door lines, 607f40dd); `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1629 — F268 / CL-809: R-F23-1 RULED and BUILT, promotion_judge condition (d) now stops on the anytime-valid half-width (Z3), the same interval as (c); R-CL809-3 and R-CL809-1 RULED, the provisional marks on H3 and E3 lifted; CL-809's three asks are all answered (session A11, worktree wt-A11; 2026-12-04)
+
+*Dated note, 2026-12-04 (R-F23-1 RULED).* Hussain, relayed by amos-assistant, verbatim: **"switch condition accepted (d)"**. The claim was refused because CL-809's remaining row was still held. Hussain ran it with `--no-ruling-check`. The skip is honest: R-F23-1 is ruled.
+
+*Dated note, 2026-12-04 (R-CL809-3 RULED).* Hussain, relayed by amos-assistant: **"yes"** to H3, the operator door, as built: the planner only, with the operator command a later build. **H3's PROVISIONAL mark in addendum 1622 is lifted.** `adaptive_apex/runtime/operator_flatten.py` stays a pure planner, unwired. The operator command that would use it is a later build, as ruled.
+
+*Dated note, 2026-12-04 (R-CL809-1 RULED).* Hussain, relayed by amos-assistant, verbatim: **"yes for e3"**: E3 sequenced as built, the planner only, with wiring into LiveBot a later build. He ruled after the sent-back A-grade leg below. **E3's PROVISIONAL mark in addendum 1622 is lifted.** `adaptive_apex/runtime/exit_plan.py` stays a pure planner, `ENABLED_ON_LIVE_BOT` False.
+
+**R-F23-1, built (build 103a0de8).**
+* `shortfall_ci_gate` (T-R3, condition (d)) STOPS on `containment.uniform_half_width(var, n)`. That is Z3, the interval condition (c) already reads. It no longer stops on `STOP_Z` = 2.576 (Z2).
+* The 95% interval is still what is reported. The 30 floor is unchanged.
+* `STOP_Z` stays as the dated record of what (d) stopped on, because `scripts/mc_f268_live_order_path.py` and other gates import it.
+* Why: Z2 covered the mean at only 0.78-0.94 on skewed shortfalls, results 683db9e5 §6.2. At n = 100, Z3's stopping half-width is about 3.11 standard errors, against 2.58.
+* **Cost:** more fills before (d) passes. Nothing has yet reached the 30 floor, so no promotion moves today.
+
+**Proof.**
+* `tests/test_r_f23_1_switch.py`, 4 tests.
+  * The plant `test_plant_the_gate_no_longer_stops_on_stop_z` and `test_the_stopping_half_width_is_containments_uniform_half_width` are RED on HEAD ef6aeb19's code.
+  * The twin and the floor test are green on both.
+* `test_finding_r_f23_1_stop_z_under_covers_on_skewed_shortfalls` is pinned with a dated note. It does not start failing, because it computes STOP_Z's stop itself. It stays as the finding about STOP_Z.
+* `tests/test_f23_testing_engine.py` passes unchanged.
+* Focused: 324 collected, 324 passed.
+* Gates that call `shortfall_ci_gate`, re-run against their HEAD outputs: `scripts/mc_pooled_floor.py` and `scripts/mc_f68_forward_cost_basis.py` exit 0, with output identical to HEAD's.
+* `scripts/mc_cl65_sesoi_v2.py` could not run in the worktree: it reads the live tree's `data/cache` and `data/tester` stores. This is ENV, not a verdict. Its fills-to-pass figure is expected to rise, and it is owed a re-run where the stores are.
+
+**R-CL809-1's sent-back leg, the basis of his ruling** (research/R-F268-live-order-path-four-steps.md).
+* §12, step 2 second leg (efa4d7e6). Full text extracted with pypdf and quoted by page; the hash of each copy is in `research/R-F268-step2b-sources.json`:
+  * Osler, FRBNY SR150 / JIMF 2005;
+  * Osler, FRBNY SR125 / J. Finance 2003;
+  * Arratia & Dorador, Quantitative Finance 2019;
+  * Kirilenko, Kyle, Samadi & Tuzun, J. Finance 2017;
+  * Donier & Bouchaud, PLoS ONE 2015, whose grade rises from C to A.
+  * Kaminski & Lo 2014 stays abstract-only: MIT DSpace answered HTTP 429 on every try.
+* §13, step 3 restated (11f0ff9f). The recommendation is UNCHANGED: E3 sequenced. The cascade tail is now an A-graded kept break. Step 4 is not re-run.
+* Records: re-fetch 3a18ffee, verify ef6aeb19 (21/21 checked, none WRONG or STALE).
+
+RULINGS: R-F23-1 RULED by Hussain 2026-12-04, "switch condition accepted (d)"; built here. R-CL809-3 RULED by Hussain 2026-12-04, "yes" (H3 as built, the planner only). R-CL809-1 RULED by Hussain 2026-12-04, "yes for e3" (E3 sequenced as built, the planner only). R-F23-1's own send-back (Singham & Schruben in full, and a calibration of (d) on our skewed shortfalls at realistic look counts) is open, by four steps, with the switch standing meanwhile.
+
+LEFTOVERS:
+* `LIMIT` — mc_cl65_sesoi_v2 was not re-run after the switch (it needs the live stores)
+* `LIMIT` — R-F23-1 calibration send-back owed (Singham & Schruben full text; skewed shortfalls at realistic looks)
+
+FILES. `adaptive_apex/testing/promotion_judge.py`, `tests/test_r_f23_1_switch.py` (new), `tests/test_f268_live_order_path.py` (docstring note only); this addendum.
