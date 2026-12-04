@@ -332,3 +332,41 @@ If either fails, R-b2 is NOT adopted and is reported as found. No third reading 
 The gate's null re-draws rules from the gate's own generator. In production the null would need rules from
 the creation loop's own family generators on the instrument's own features. Whether that generator's
 fresh rules are as correlated as a period's real uses is not tested here, and is stated as a limit.
+
+## 7. Step 4 results, run 2, against the pre-registration at 2ec8c6d7 (gate committed alone at 60a789c6)
+
+**Simulation leg:** scripts/mc_cl1065_period_null.py (R24 literal; run at 60a789c6, output
+`research/R-CL1065-gate/run_60a789c6.json`, seeds 1065, 20261204 and fresh 2026120416).
+
+**Verdict by the pre-registered rule: NOT ADOPTED.** Clause 1 held on every seed; clause 2 failed on every seed.
+
+| U | T-FRESH flagged (≤ 5% required) | P-WORN flagged (≥ 90% required at 64, 200) | mean passes fresh / worn |
+|---|---|---|---|
+| 20 | 0–2% | 15–29% (not a criterion) | ~1.1 / ~2.5 |
+| 64 | **0–2%** | **49–66%** | ~3.2 / ~17.3 |
+| 200 | **1–3%** | **75–88%** | ~10.6 / ~95 |
+
+**What the run adds:**
+- **The per-period null fixes run 1's false alarm.** Drawing the null on the period's own bars puts the
+  correlation of shared uses into it, and fresh reuse is flagged in at most 3% of draws (run 1: up to 13.5%).
+  That is the calibration a wear reading needs, and it now exists in simulation.
+- **It does not see every adaptive period.** At our largest observed use count (64), a hill-climb that reads
+  earlier held-out answers is flagged in about half of draws. The plant is bimodal: where the climb stalls,
+  its pass count stays inside the null. Whether a stalled climb has WORN the period in any sense that matters
+  is not settled by this gate, and the rule was fixed before the run. So it is a failure, recorded as one.
+- Per section 6.3, no third reading is tried in this note.
+
+**Agreement:** the three legs agree that reuse matters only with read-back, and the gate now shows a
+calibrated per-period null that reads fresh reuse as fresh. They still DISAGREE on detection: the
+simulation shows adaptive wear at a 6–10x mean, which the per-period reading catches in only 49–88% of
+periods.
+
+### 7.1 What this does to R-CL1065-1
+
+- Nothing is built.
+- The calibrated half (R-b2's null) is recorded for a successor: a wear reading built on it would have few
+  false alarms but would miss up to half of adaptively worn periods at U ≈ 64.
+- Step 3.3's read-back audit stays the stronger lever. Where no path steers a new candidate by an earlier
+  held-out answer on the same period, wear in the dangerous sense cannot arise at all.
+- R-d (the cut) stays with Hussain as §51, presented as: keep the cut unchanged; no source measures a
+  fraction; revisit when a per-period reading passes its gate.

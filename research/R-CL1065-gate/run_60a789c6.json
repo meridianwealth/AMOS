@@ -1,0 +1,144 @@
+{
+ "gate": "mc_cl1065_period_null",
+ "prereg": "2ec8c6d7",
+ "R24": {
+  "plants": [
+   "P-WORN"
+  ],
+  "twin": "T-FRESH",
+  "red": [
+   "P-WORN: candidates steered by earlier held-out answers (best-so-far plus noise) must be flagged WORN by the per-period null in at least 90% of draws at U = 64 and U = 200"
+  ],
+  "green": [
+   "T-FRESH: the same number of non-adaptive uses must be flagged WORN in at most 5% of draws at every U"
+  ],
+  "same_path": "both arms go through the same reading() call, against a null drawn on the same period",
+  "seeds": {
+   "fixed": [
+    1065,
+    20261204
+   ],
+   "fresh": "passed as --seed, distinct from 1065, 20261204 and run 1's 2026120414 (pre-registered at 2ec8c6d7)"
+  }
+ },
+ "runs": [
+  {
+   "seed": 1065,
+   "uses": {
+    "20": {
+     "flag_share": {
+      "T-FRESH": 0.0,
+      "P-WORN": 0.21
+     },
+     "mean_passes": {
+      "T-FRESH": 1.05,
+      "P-WORN": 2.34
+     }
+    },
+    "64": {
+     "flag_share": {
+      "T-FRESH": 0.0,
+      "P-WORN": 0.66
+     },
+     "mean_passes": {
+      "T-FRESH": 3.07,
+      "P-WORN": 19.83
+     }
+    },
+    "200": {
+     "flag_share": {
+      "T-FRESH": 0.03,
+      "P-WORN": 0.75
+     },
+     "mean_passes": {
+      "T-FRESH": 9.83,
+      "P-WORN": 91.15
+     }
+    }
+   },
+   "twin_T-FRESH_green": true,
+   "plant_P-WORN_red": false,
+   "rule1": true,
+   "rule2": false
+  },
+  {
+   "seed": 20261204,
+   "uses": {
+    "20": {
+     "flag_share": {
+      "T-FRESH": 0.0,
+      "P-WORN": 0.15
+     },
+     "mean_passes": {
+      "T-FRESH": 1.12,
+      "P-WORN": 1.87
+     }
+    },
+    "64": {
+     "flag_share": {
+      "T-FRESH": 0.02,
+      "P-WORN": 0.56
+     },
+     "mean_passes": {
+      "T-FRESH": 3.03,
+      "P-WORN": 18.04
+     }
+    },
+    "200": {
+     "flag_share": {
+      "T-FRESH": 0.01,
+      "P-WORN": 0.82
+     },
+     "mean_passes": {
+      "T-FRESH": 11.12,
+      "P-WORN": 94.02
+     }
+    }
+   },
+   "twin_T-FRESH_green": true,
+   "plant_P-WORN_red": false,
+   "rule1": true,
+   "rule2": false
+  },
+  {
+   "seed": 2026120416,
+   "uses": {
+    "20": {
+     "flag_share": {
+      "T-FRESH": 0.02,
+      "P-WORN": 0.29
+     },
+     "mean_passes": {
+      "T-FRESH": 1.03,
+      "P-WORN": 3.22
+     }
+    },
+    "64": {
+     "flag_share": {
+      "T-FRESH": 0.02,
+      "P-WORN": 0.49
+     },
+     "mean_passes": {
+      "T-FRESH": 3.4,
+      "P-WORN": 14.17
+     }
+    },
+    "200": {
+     "flag_share": {
+      "T-FRESH": 0.01,
+      "P-WORN": 0.88
+     },
+     "mean_passes": {
+      "T-FRESH": 10.75,
+      "P-WORN": 100.42
+     }
+    }
+   },
+   "twin_T-FRESH_green": true,
+   "plant_P-WORN_red": false,
+   "rule1": true,
+   "rule2": false
+  }
+ ],
+ "verdict": "NOT ADOPTED"
+}
