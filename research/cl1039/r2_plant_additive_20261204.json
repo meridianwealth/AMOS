@@ -1,0 +1,16 @@
+{
+  "i1_bad": 998,
+  "i1_holds": false,
+  "i1_max": 0.0006922455962856885,
+  "i2_max_bps": 6.922455962856885,
+  "i2_over_tol": 381,
+  "i3_bad": 0,
+  "i3_holds": true,
+  "i4_status_moves": 0,
+  "plant": "additive",
+  "prereg": "research/R-CL1039-sizer-flat-cross-term.md section 10 (sha1 87e2a9d3), amended 10.1 after void run 1",
+  "seed": 20261204,
+  "verdict": "RED (plant caught)",
+  "with_fill": 998,
+  "worlds": 1000
+}

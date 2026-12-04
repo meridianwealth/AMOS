@@ -1,0 +1,16 @@
+{
+  "i1_bad": 0,
+  "i1_holds": true,
+  "i1_max": 0.0,
+  "i2_max_bps": 0.0,
+  "i2_over_tol": 0,
+  "i3_bad": 0,
+  "i3_holds": true,
+  "i4_status_moves": 0,
+  "plant": null,
+  "prereg": "research/R-CL1039-sizer-flat-cross-term.md section 10, sha1 87e2a9d3",
+  "seed": 20261204,
+  "verdict": "PASS",
+  "with_fill": 0,
+  "worlds": 1000
+}

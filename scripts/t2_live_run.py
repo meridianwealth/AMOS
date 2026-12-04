@@ -1138,9 +1138,16 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
     _trades = ([r for r in _on_current(_jsonl_rows(TELEMETRY))
                 if r.get("shape") in ("trade", "bucket_fields", "series_rebase")]
                if TELEMETRY.exists() else [])
+    # F101 / CL-1039: the deployed flat is replayed INTO each fill's charge
+    # (rate + flat a side), the path the engine makes charging both; it is
+    # not subtracted from a step afterwards, which is first order only and
+    # measured up to 4.80 bps a step off at the live flats of 2026-12-04.
+    _dial = (deployment or {}).get("dial_at_deployed") or {}
+    _flat = (float(_dial["flat_round_trip_bps"]) / 2.0 / 1e4
+             if _dial.get("flat_round_trip_bps") is not None else 0.0)
     path = restated_bar_path(state_rows, _trades, sid,
                              judge_day=str(as_of or READING_DAY)[:10],
-                             default_instrument=inst)
+                             default_instrument=inst, flat_per_side=_flat)
     if not isinstance(path, list):
         return {"floor_gbp": None, "viable": None,
                 "basis": ("paper path UNMEASURED at the judge day: "
@@ -1155,8 +1162,9 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
     # framework in force and a deployed dial), so the two readers of one fill
     # carry the same fixed fee or neither does. Built over the SAME steps as
     # `rets` (the a > 0 filter), so a dropped step cannot shift a fee.
+    # F101 / CL-1039: the per-step series is now the RECORD of the flat the
+    # path already carries (`fees_in_path=True`), never netted a second time.
     fixed_fees, fee_basis = None, None
-    _dial = (deployment or {}).get("dial_at_deployed") or {}
     if _dial.get("flat_round_trip_bps") is not None:
         from adaptive_apex.testing.evidence_sizing import fixed_fee_series
         _legs = legs_of(s)
@@ -1167,13 +1175,13 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
                 if (_r.get("shape") == "trade" and _r.get("stage") == "T1"
                         and _r.get("strategy_id") in _keys and _r.get("fills")):
                     _fills.append(str(_r.get("decided_on") or "")[:10])
-        _flat = float(_dial["flat_round_trip_bps"]) / 2.0 / 1e4
         _dates = [d for d, _ in path]
         _all = fixed_fee_series(_dates, _fills, flat_per_side=_flat,
                                 n_legs=len(_legs))
         fixed_fees = [f for (a, _b), f in zip(zip(eq, eq[1:]), _all) if a > 0]
         fee_basis = (f"flat {_flat * 1e4:.4f} bps a side at the deployed USD "
-                     f"{_dial.get('notional_usd')} on {len(_fills)} paper fill(s)")
+                     f"{_dial.get('notional_usd')} on {len(_fills)} paper fill(s), "
+                     "replayed into each fill's charge (CL-1039)")
     peak = max(eq) if eq else 1.0
     dd = (peak - eq[-1]) / peak if eq else 0.0
     tel_rows = []
@@ -1217,6 +1225,7 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
         forward_returns=rets, current_drawdown=dd,
         exposure_now=exposure_now,
         fixed_fees=fixed_fees,
+        fees_in_path=fixed_fees is not None,
         # R-CL-16's calculated limit needs forward history this book
         # does not have yet; path_risk's stated 30% ruin floor stands
         # in, declared provisional. This is addendum 151's LAYER-2 melt,

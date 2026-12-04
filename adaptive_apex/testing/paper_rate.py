@@ -54,6 +54,7 @@ DETERMINISM: no clock. Every date is a parameter.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
@@ -188,15 +189,27 @@ class Restated:
 
 
 def restate_points(points: Mapping[str, float], trade_rows: Sequence[Mapping],
-                   *, instrument: str, judge_day: str, registry=None
-                   ) -> Restated:
+                   *, instrument: str, judge_day: str, registry=None,
+                   flat_per_side: float = 0.0) -> Restated:
     """Item 4: replay one leg's equity points EXACTLY with judge-time charges.
+
+    `flat_per_side` (F101 / CL-1039): the deployed size's fixed fee a side, a
+    fraction, added to EVERY replayed fill's charge, so the leg's path is the
+    one the engine makes charging rate + flat (entry x 1/(1+t), exit x
+    (1-t)). Subtracting the flat from a step's return afterwards misses that
+    path by g x flat on an exit and flat^2 on an entry: measured up to 4.80
+    bps a step on the live stores 2026-12-04
+    (research/R-CL1039-sizer-flat-cross-term.md). 0.0 is the replay as before.
 
     `trade_rows` are that leg's T1 trade rows. A row's side is read from
     `cost.side` (written by this build) or, for a row before it, from the
     order of the rows: a 0/1 leg alternates buy, sell, buy from flat. A row of
     the AVERAGED engine (a fractional `qty`) is not a 0/1 fill, and this
     replay does not claim it: the leg reads UNMEASURED with that reason."""
+    flat = float(flat_per_side)
+    if not math.isfinite(flat) or flat < 0.0:
+        raise ValueError(f"flat_per_side must be a finite non-negative fraction, "
+                         f"got {flat_per_side!r}")
     rows = sorted((r for r in trade_rows if r.get("fills")),
                   key=lambda r: (str(r.get("decided_on") or "")[:10]))
     factors: List[Tuple[str, float]] = []
@@ -220,11 +233,12 @@ def restate_points(points: Mapping[str, float], trade_rows: Sequence[Mapping],
             return Restated(None, why=(f"fill on {day}: {UNMEASURED} at the "
                                        f"judge day {judge_day}: "
                                        + str(jr.record.get("reason", ""))[:200]))
-        t = jr.rate
+        t = jr.rate + flat
         f = (1.0 + s) / (1.0 + t) if side == "buy" else (1.0 - t) / (1.0 - s)
         factors.append((day, f))
         out_fills.append({"date": day, "side": side, "stored_side_bps": s * 1e4,
                           "judge_side_bps": t * 1e4,
+                          "flat_side_bps": flat * 1e4,
                           "priced_at": jr.record.get("priced_at")})
     restated: Dict[str, float] = {}
     for d in sorted(points):
@@ -238,10 +252,14 @@ def restate_points(points: Mapping[str, float], trade_rows: Sequence[Mapping],
 
 def restated_bar_path(state_rows: Sequence[Mapping], trade_rows: Sequence[Mapping],
                       strategy_id: str, *, judge_day: str,
-                      default_instrument: Optional[str] = None, registry=None):
+                      default_instrument: Optional[str] = None, registry=None,
+                      flat_per_side: float = 0.0):
     """The strategy's bar path (`forward_exposure.bar_path`'s shape) with every
     leg restated at the judge day: a list of (date, equity), or a `Restated`
     whose `points` is None (UNMEASURED) with the reason.
+
+    `flat_per_side` (F101 / CL-1039) is replayed into every leg's fills by
+    `restate_points`, each on its own leg's equity before the legs combine.
 
     `trade_rows` may be the whole telemetry store: only T1 trade rows are
     restated, and a leg's instrument is read from its key (`sid|inst`), else
@@ -274,7 +292,7 @@ def restated_bar_path(state_rows: Sequence[Mapping], trade_rows: Sequence[Mappin
             out[k] = pts
             continue
         res = restate_points(pts, rows, instrument=inst, judge_day=judge_day,
-                             registry=registry)
+                             registry=registry, flat_per_side=flat_per_side)
         if res.points is None:
             return Restated(None, why=f"leg {k}: {res.why}")
         out[k] = res.points

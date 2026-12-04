@@ -226,6 +226,14 @@ def net_of_fixed_fees(returns: Sequence[float],
                       fixed_fees: Sequence[float]) -> list:
     """`returns` with each step's fixed fee subtracted (F101 / CL-346).
 
+    FIRST ORDER ONLY (F101 / CL-1039): a fill's charge multiplies equity, so
+    subtracting its fee from the step misses the exact path by g x fee on an
+    exit held over a bar that moved g, and fee^2 on an entry (up to 4.80 bps
+    a step at the live flats of 2026-12-04). A caller holding the fills
+    replays the fee instead (`paper_rate.restated_bar_path`'s
+    `flat_per_side`, then `evidence_sizing(..., fees_in_path=True)`), as T2
+    does.
+
     Each fee is a non-negative fraction of equity charged on that step (the
     deployed size's flat per side, times the fills on the step's bar). Refuses
     a series of another length, or a negative or non-finite fee: a fee that
@@ -275,7 +283,8 @@ def fixed_fee_series(bar_dates: Sequence[str], fill_dates: Sequence[str], *,
 def evidence_sizing(returns: Sequence[float], *,
                     floor: int = MIN_FORWARD_OBS,
                     exposure_now: Optional[str] = None,
-                    fixed_fees: Optional[Sequence[float]] = None
+                    fixed_fees: Optional[Sequence[float]] = None,
+                    fees_in_path: bool = False
                     ) -> EvidenceSizing:
     """The sizing record for one forward series. Never raises on data
     (a partial or flat series is a STATUS, not a crash); raises only on
@@ -296,10 +305,29 @@ def evidence_sizing(returns: Sequence[float], *,
     positive before the fee and negative after is NON_POSITIVE and sized
     zero, exactly as T2's restatement charges the same fee to each paper
     fill (`framework_deployment.restate`). Omitted, the record is what it
-    was before the ruling, field for field."""
+    was before the ruling, field for field.
+
+    `fees_in_path` (F101 / CL-1039): the returns ALREADY carry the fee,
+    replayed into each fill's charge (`paper_rate.restated_bar_path`'s
+    `flat_per_side`), which is exact where subtracting it is first order
+    only. The fee series is then checked and RECORDED, never subtracted a
+    second time; every statistic is the returns' own."""
     from dataclasses import replace
+    if fees_in_path and fixed_fees is None:
+        raise EnvelopeMisuse("fees_in_path names a fee series the path carries: "
+                             "pass that series as fixed_fees, to be recorded")
     if fixed_fees is None:
         out = _evidence_sizing(returns, floor=floor)
+    elif fees_in_path:
+        fees = [float(f) for f in fixed_fees]
+        net_of_fixed_fees(returns, fees)          # the same refusals; result unused
+        out = _evidence_sizing(returns, floor=floor)
+        total, steps = sum(fees), sum(1 for f in fees if f > 0.0)
+        note = (f"the deployed size's fixed fee is IN the path: {total * 1e4:.4f} "
+                f"bps over {steps} fill step(s), replayed into each fill's charge, "
+                "not subtracted again (F101 / CL-1039; netting RULED addendum 837)")
+        out = replace(out, netted_total=total, netted_steps=steps,
+                      netted_basis=note, basis=note + "; " + out.basis)
     else:
         fees = [float(f) for f in fixed_fees]
         out = _evidence_sizing(net_of_fixed_fees(returns, fees), floor=floor)
