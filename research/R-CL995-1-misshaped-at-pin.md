@@ -168,3 +168,36 @@ Recommendation stands as A' in principle, with the oracle replaced. **Until a ru
 **Agreement:** the sources (Barr, independence of the oracle) and the measurement agree that the excusal must
 rest on an oracle the reader under test does not supply. They DISAGREE with step 3's choice of that oracle,
 which the run refuted. Recorded, not smoothed over.
+
+## 7. Step 4 — pre-registration, run 2
+
+**Simulation leg:** scripts/mc_r_cl995_1_run2.py
+
+Written and committed BEFORE its gate, `scripts/mc_r_cl995_1_run2.py`, which is committed alone after this section.
+Run 1's gate and record are kept exactly as they are.
+
+**Measured before writing this** (`research/measure_cl995_run2.py`, each label set's pinned fault log):
+
+| label set | rows | GFM table-grammar oracle (split on every pipe not escaped by a backslash) | the gate's own " \| " split |
+|---|---|---|---|
+| LS1 | 140 | CL-15, CL-76, CL-77 misshaped | none misshaped |
+| LS2 | 493 | none | none |
+
+The GFM oracle is written in the gate. It imports nothing from the reader under test.
+
+**Changes from run 1, and only these:**
+- (i) A'' replaces A': a labelled row is excused only when the GFM oracle finds it at a width other than 10 AND the
+  shipped reader's `UNREADABLE-fault-log` item names it.
+- (ii) M1 (`name_everything`) names every row id read from the RAW lines, including misshaped ones, not from
+  `_fault_rows`.
+- (iii) R24 declares fixed seed 995, unused, because nothing is sampled.
+
+**Criteria, fixed now.** GREEN iff all four hold:
+- **G1.** SHIPPED under A'': LS1 hidden 0 and asked-wrongly 0, listed exactly {CL-15, CL-76, CL-77}; LS2 identical
+  to S.
+- **G2.** M1 under A'' hides rows on BOTH sets. M1 under naive A hides nothing on LS1, the break A'' closes. This
+  side condition is now part of G2.
+- **G3.** M2 (`misshape_silently`) under A'': LS1 hidden includes CL-76.
+- **G4.** SHIPPED under S: LS1 hidden exactly [CL-76].
+
+One run, no re-runs, no amendments. On any miss, A'' is not built.
