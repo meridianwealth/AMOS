@@ -355,3 +355,12 @@ Anything else is RED, and the RED is kept in the results.
 - **H1 RED:** a basket's ratio can leave its members' range on the real code path. Step 3's reason 1 is then false
   as stated, and (A) is restated on the measured ratios alone.
 - **A member UNPRICED:** that lane's figures are UNMEASURED, and the ask says so.
+
+**Amendment to section 5 (2026-12-04, before any gate code is written or run).**
+- **What was found.** An API check of `member_cost` (no scored run) found that US members are priced per share
+  (IBKR tiered). With no share price, the registry answers *"a per-share fee at an unknown price is not a number"*,
+  so the US lane would read UNPRICED.
+- **Amended.** Each US member is priced with `share_price_usd` set to its last held daily close on or before
+  2026-12-04 (`data/cache/<SYM>_US_daily.csv`), the price it would trade at. The cost at R-a's fixed USD 100
+  (`RANK_SHARE_PRICE_USD`) is recorded beside it, not judged. FX members are unchanged.
+- **Unchanged:** the invariants, the bars, the plants and the materiality.
