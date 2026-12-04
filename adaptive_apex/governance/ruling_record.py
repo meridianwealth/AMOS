@@ -1009,6 +1009,12 @@ def _lead_ok(cell: str) -> bool:
     return yes_lead(cell)
 
 
+def no_lead(cell: str) -> bool:
+    """CL-876: the cell's LIVE lead reads `no`, as the sitting reads it (struck text and markup set aside)."""
+    from adaptive_apex.alerts.rulings import _lead_parts
+    return bool(re.match(r"no\b", _lead_parts(cell)[0], re.I))
+
+
 def _cited(cell: str, n: int) -> bool:
     for seg in re.split(r"\bDated (?:disposition|note|correction)\b", cell)[1:]:
         if re.search(r"\bRULED\b", seg) and re.search(rf"\baddendum\s+{int(n)}\b", seg):
@@ -1073,7 +1079,9 @@ def build_cell(cell: str, *, addendum: int, quote: str, on: str, by: str,
                 return cell
         elif not closes_open or ruling_cell(cell)[0] != OWED or carries_quote(cell, quote):
             return cell
-    base = recover_lead(cell, history).rstrip()
+    # CL-876: a row logged `no` and ruled later (FIX_DRILL step 6 parks it: compliance, money, an amendment) has
+    # no `**YES**` lead to recover and needs none; its own lead is kept and the ruling is appended to it
+    base = (cell if no_lead(cell) else recover_lead(cell, history)).rstrip()
     k = source[4:] if source.startswith("NOTE") and source[4:].isdigit() else ""
     where = f"ledger addendum {int(addendum)}" + (f", its note {k} of {on}" if k else "")     # CL-945
     note = (f' *Dated note {on} (Hussain, via {by}):* RULED ({where}): '
@@ -1201,7 +1209,7 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
 
     `deferred_to` (CL-703) records a ruling that holds the row's question to a named later occasion: the cell
     reads DEFERRED, so the sitting does not ask it (R2) and the dispatcher does not hand its cluster."""
-    from adaptive_apex.alerts.rulings import DEFERRED, OWED, RULED, ruling_cell
+    from adaptive_apex.alerts.rulings import DEFERRED, NOT_OWED, OWED, RULED, ruling_cell
     from adaptive_apex.governance import register_shape as RS
 
     if still_open and deferred_to:
@@ -1305,6 +1313,13 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
         hl[hi] = set_cell(hline, after)
         cls, clause = ruling_cell(after)
         want = OWED if still_open else DEFERRED if deferred_to else RULED
+        if no_lead(before) and not still_open and not deferred_to and "requeue_check" not in _skip:
+            # CL-876: the sitting never asked a `no` row and reads it NOT_OWED after the write too; what the
+            # write must prove is that the cell now CITES N, so the ledger route can read the ruling there
+            if cls != NOT_OWED or not _cited(after, addendum):
+                raise RulingRefused(f"{r}: a `no` row would read {cls} after the write, or not cite addendum "
+                                    f"{addendum}: {clause}")
+            continue
         if cls != want and "requeue_check" not in _skip:
             raise RulingRefused(f"{r}: the cell would read {cls}, not {want}: {clause}")
         if not still_open and not re.search(rf"\baddendum\s+{int(addendum)}\b", clause) \

@@ -1,0 +1,40 @@
+  landing turn WAIT A2 safe_commit: 30 s; held by pid 31436 A8 safe_commit since 2026-12-04T19:02:46Z
+  landing turn WAIT A2 safe_commit: 60 s; held by pid 31436 A8 safe_commit since 2026-12-04T19:02:46Z
+  landing turn WAIT A2 safe_commit: 91 s; held by pid 73396 A7 safe_commit since 2026-12-04T19:04:18Z
+  landing turn WAIT A2 safe_commit: 121 s; held by pid 68788 amos-assistant safe_commit since 2026-12-04T19:04:50Z
+  landing turn WAIT A2 safe_commit: 151 s; held by pid 54036 A6 safe_commit since 2026-12-04T19:05:13Z
+  landing turn WAIT A2 safe_commit: 181 s; held by pid 79800 A7 safe_commit since 2026-12-04T19:05:46Z
+  landing turn WAIT A2 safe_commit: 211 s; held by pid 79800 A7 safe_commit since 2026-12-04T19:05:46Z
+  landing turn WAIT A2 safe_commit: 241 s; held by pid 66404 A3 safe_commit since 2026-12-04T19:07:05Z
+  landing turn WAIT A2 safe_commit: 271 s; held by pid 66404 A3 safe_commit since 2026-12-04T19:07:05Z
+  landing turn WAIT A2 safe_commit: 301 s; held by pid 66404 A3 safe_commit since 2026-12-04T19:07:05Z
+  landing turn WAIT A2 safe_commit: 331 s; held by pid 34512 A6 safe_commit since 2026-12-04T19:08:31Z
+  landing turn TAKEN after 354 s
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 038e45e27
+  adaptive_apex/governance/ruling_record.py  +100 -13  from worktree  touches Plan, build_cell, by_reference, ledger_rules, module::_BY_REFERENCE, newest_part, plan, reference_segments, ruled_rows, ruled_segments  [new: by_reference, module::_BY_REFERENCE, newest_part, reference_segments]
+    bytes 76,427 -> 82,529, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL945-note-citation.md  +166 -0  from worktree
+    bytes 0 -> 11,128, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL971-by-reference.md  +125 -0  from worktree
+    bytes 0 -> 7,799, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/measure_cl1066_pairing.py  +2 -1  from worktree  touches main
+    bytes 3,802 -> 3,882, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl945_note_citation_and_row_quotes.py  +113 -0  from worktree  touches <docstring>, <imports>, _real_register, module::LEAD, module::N, module::REPO, test_break_a_note_cited_still_open_cell_still_reads_owed, test_plant_a_note_ruling_is_cited_as_its_note_not_as_the_addendum, test_plant_the_note_citation_still_reads_ruled_with_its_addendum_number, test_plant_the_writer_cites_the_note_that_rules_the_row, test_plant_the_writer_writes_each_row_its_own_quote, test_twin_a_rulings_line_ruling_is_cited_as_before, test_twin_one_row_plan_keeps_its_single_quote, world  [new: <docstring>, <imports>, _real_register, module::LEAD, module::N, module::REPO, test_break_a_note_cited_still_open_cell_still_reads_owed, test_plant_a_note_ruling_is_cited_as_its_note_not_as_the_addendum, test_plant_the_note_citation_still_reads_ruled_with_its_addendum_number, test_plant_the_writer_cites_the_note_that_rules_the_row, test_plant_the_writer_writes_each_row_its_own_quote, test_twin_a_rulings_line_ruling_is_cited_as_before, test_twin_one_row_plan_keeps_its_single_quote, world]
+    bytes 0 -> 5,787, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl968_later_part_under_one_addendum.py  +64 -0  from worktree  touches <docstring>, <imports>, module::BLOCK, module::FIRST, module::LEAD, module::N, test_break_a_later_note_quoting_only_prose_is_never_written_as_his_part, test_plant_a_later_part_is_appended_to_a_still_open_cell_citing_the_same_addendum, test_plant_the_newest_part_under_one_addendum_is_the_later_note, test_twin_a_cell_the_addendum_already_closed_is_not_reopened_by_a_part, test_twin_the_first_part_reading_is_unchanged, test_twin_the_same_part_again_leaves_the_cell_unchanged  [new: <docstring>, <imports>, module::BLOCK, module::FIRST, module::LEAD, module::N, test_break_a_later_note_quoting_only_prose_is_never_written_as_his_part, test_plant_a_later_part_is_appended_to_a_still_open_cell_citing_the_same_addendum, test_plant_the_newest_part_under_one_addendum_is_the_later_note, test_twin_a_cell_the_addendum_already_closed_is_not_reopened_by_a_part, test_twin_the_first_part_reading_is_unchanged, test_twin_the_same_part_again_leaves_the_cell_unchanged]
+    bytes 0 -> 3,736, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl971_by_reference_ratification.py  +64 -0  from worktree  touches <docstring>, <imports>, _block, _q, module::L1095, module::L1116, module::N, test_plant_rows_ratified_on_the_same_words_read_ruled_with_those_words, test_plant_ruled_by_the_same_words_reads_ruled, test_plant_the_sitting_retires_rows_ratified_by_reference, test_twin_a_negated_by_reference_is_not_read, test_twin_by_reference_after_an_unruled_segment_is_not_read, test_twin_by_reference_to_a_segment_with_two_quotes_is_not_read, test_twin_the_referenced_segment_reads_as_before  [new: <docstring>, <imports>, _block, _q, module::L1095, module::L1116, module::N, test_plant_rows_ratified_on_the_same_words_read_ruled_with_those_words, test_plant_ruled_by_the_same_words_reads_ruled, test_plant_the_sitting_retires_rows_ratified_by_reference, test_twin_a_negated_by_reference_is_not_read, test_twin_by_reference_after_an_unruled_segment_is_not_read, test_twin_by_reference_to_a_segment_with_two_quotes_is_not_read, test_twin_the_referenced_segment_reads_as_before]
+    bytes 0 -> 2,892, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/record_ruling.py  +3 -0  from worktree  touches main
+    bytes 9,593 -> 9,789, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 24 module(s), 30.3 s
+COMMITTED f6fbd2ca55890dd3b93ae5eb6fe69ffbe627f327 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A2)
+  this tree: fast-forwarded to f6fbd2ca5
+  shared tree adaptive_apex/governance/ruling_record.py: MERGED
+  shared tree research/R-CL945-note-citation.md: CREATED
+  shared tree research/R-CL971-by-reference.md: CREATED
+  shared tree research/measure_cl1066_pairing.py: MERGED
+  shared tree tests/test_cl945_note_citation_and_row_quotes.py: CREATED
+  shared tree tests/test_cl968_later_part_under_one_addendum.py: CREATED
+  shared tree tests/test_cl971_by_reference_ratification.py: CREATED
+  shared tree tools/record_ruling.py: MERGED
