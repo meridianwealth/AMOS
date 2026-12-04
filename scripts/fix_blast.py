@@ -82,7 +82,9 @@ def tracked_at(rev: str, dest: str, include_config: bool) -> List[str]:
     stamps every file with the commit time; the caller restores the live
     tree's mtimes so age-based readings do not differ by construction."""
     roots = list(CODE_DIRS) + (["config"] if include_config else [])
-    tracked_root = subprocess.run(["git", "ls-files", "-z", "--", "*.py", "*.yaml", "*.yml", "*.md", "*.txt"],
+    # F20 / CL-1068: root *.md files are RECORDS (the ledger, CLAUDE.md, POINTERS.md: append-only stores the
+    # nightly watches), not code; both copies take them from the working tree, as `make_estate_copy` does
+    tracked_root = subprocess.run(["git", "ls-files", "-z", "--", "*.py", "*.yaml", "*.yml", "*.txt"],
                                   cwd=REPO, capture_output=True, text=True).stdout.split(chr(0))
     roots += [n for n in tracked_root if n and "/" not in n and not n.startswith(("~$", ".env"))]
     tar = os.path.join(dest, "_rev.tar")
@@ -102,31 +104,36 @@ def make_before(live: str, dest: str, rev: str, include_config: bool = False,
     """A copy whose code is the revision's and whose stores — and config,
     unless asked — are tonight's, with the live tree's file times.
 
+    F20 / CL-1068 (2026-12-04; research/R-CL1068-fix-blast-noise-floor.md):
+    the before-copy IS the after-copy's builder, `benchmark.make_estate_copy`,
+    with the revision's code laid over it. Until now this function rebuilt the
+    copy by hand and missed what the builder learned later: the live
+    append-only baseline (CL-896), the stores' births and the copy scope
+    (CL-931). From CL-993 (both copies on the live stores) every blast moved
+    the same 110 `ARCH.append_only` stores SKIPPED -> GREEN, whatever the
+    change. One builder makes the two copies differ in code only.
+
     F20 / CL-993 (2026-11-30): ``data/`` comes from ``stores`` (default
-    `benchmark.stores_root(live)`, the §28.F live tree), the same root the
-    after-copy's `make_estate_copy` takes it from, so a blast run from a
-    session's worktree compares two copies of the LIVE stores, not two copies
-    of the worktree's store-less residue."""
-    stores = stores or bm.stores_root(live)
-    os.makedirs(dest)
+    `benchmark.stores_root(live)`, the §28.F live tree)."""
+    bm.make_estate_copy(live, dest, stores=stores)
+    # the code is the revision's: the working tree's code goes, the revision's comes in
+    for d in CODE_DIRS + (("config",) if include_config else ()):
+        p = os.path.join(dest, d)
+        if os.path.isdir(p):
+            _remove(p)
+    for n in os.listdir(dest):
+        p = os.path.join(dest, n)
+        if os.path.isfile(p) and n.lower().endswith((".py", ".yaml", ".yml", ".txt")):
+            os.remove(p)
     names = tracked_at(rev, dest, include_config)
     for rel in names:
         src = os.path.join(live, rel)
         if os.path.exists(src):
             st = os.stat(src)
             os.utime(os.path.join(dest, rel), (st.st_atime, st.st_mtime))
-    for d in ("data",) + (() if include_config else ("config",)) + bm.EXTRA_DIRS:
-        src = os.path.join(stores if d in bm.STORE_DIRS else live, d)
-        if os.path.isdir(src):
-            shutil.copytree(src, os.path.join(dest, d), ignore=bm._ignore, dirs_exist_ok=True)
-    # data-like root files (the scorecard workbook, pages) are the live tree's
-    for n in os.listdir(live):
-        p = os.path.join(live, n)
-        if (os.path.isfile(p) and n.lower().endswith((".xlsx", ".html", ".js"))
-                and not n.startswith(("~$", ".env"))):
-            shutil.copy2(p, os.path.join(dest, n))
     # F105 (CL-375): the before-copy carries tonight's stores but never their
-    # authority: arm files and lock-holder records are removed.
+    # authority. `make_estate_copy` scrubs already; this runs again AFTER the
+    # revision's overlay, so nothing the overlay lays down can carry it either.
     from adaptive_apex.runtime.money_path import scrub_copy
     scrub_copy(dest)
 
@@ -178,7 +185,11 @@ def receipts_for(work: str, run_on: str) -> Dict[str, str]:
 #: copy's code with the daemons actually running, so a copy at an older
 #: revision always differs; a liveness age crosses a day boundary between
 #: runs a minute apart. Listed apart, never counted as the change's.
-STATE_COUPLED = ("HC.daemon_code",)
+#: F20 / CL-1068: `WATCH.heartbeat` reads the copy's FROZEN watcher heartbeat
+#: against the run's wall clock (GREEN within 15 minutes); the after-copy's
+#: nightly starts about 1.9 hours after the before-copy's, so it crossed the
+#: line on every blast since the copies carried the live stores (2026-12-02).
+STATE_COUPLED = ("HC.daemon_code", "WATCH.heartbeat")
 
 
 def blast(before: Dict[str, str], after: Dict[str, str],
@@ -199,7 +210,23 @@ def blast(before: Dict[str, str], after: Dict[str, str],
     vanished = sorted(q for q in set(before) - set(after) if q not in noise)
     return {"moved": moved, "set_aside": set_aside, "noise": sorted(noise),
             "appeared": appeared, "vanished": vanished,
-            "questions_before": len(before), "questions_after": len(after)}
+            "questions_before": len(before), "questions_after": len(after),
+            "reading": reading(before, after)}
+
+
+def reading(before: Dict[str, str], after: Dict[str, str], rcs=(0, 0)) -> str:
+    """F20 / CL-1068: is this blast a READING at all? A side that answered no
+    question, or a nightly that failed, compares nothing: cl1001_2026-11-30
+    answered 0 questions with both nightlies at rc 1 and was cited as "moved
+    0". Such a blast says NOT A READING, never an empty move list."""
+    why = []
+    if any(rc != 0 for rc in rcs):
+        why.append(f"a nightly failed (rc before {rcs[0]}, after {rcs[1]})")
+    if not before:
+        why.append("the before-copy answered 0 questions")
+    if not after:
+        why.append("the after-copy answered 0 questions")
+    return ("NOT A READING: " + "; ".join(why)) if why else "READING"
 
 
 def main() -> int:
@@ -231,12 +258,15 @@ def main() -> int:
         result = {"run_on": args.run_on, "seed": args.seed, "base": args.base, "base_sha": base_sha,
                   "code_files_differing": changed_files(args.base),
                   "before_run": rb, "after_run": ra, "after_run_2": ra2, **blast(b, a, a2),
+                  "reading": reading(b, a, (rb["rc"], ra["rc"])),
                   "basis": "the real nightly on two estate copies with tonight's stores: "
                            "code at the base revision vs the working tree"}
         out = args.out or os.path.join(REPO, "artifacts", "fix_blast", f"{args.run_on}.json")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "w", encoding="utf-8") as fh:
             json.dump(result, fh, indent=1, sort_keys=True)
+        if result["reading"] != "READING":
+            print(f"FIX BLAST {base_sha}: {result['reading']}")
         print(f"FIX BLAST {base_sha} -> working tree, run day {args.run_on}: "
               f"{len(result['moved'])} moved beyond noise, {len(result['appeared'])} appeared, "
               f"{len(result['vanished'])} vanished, {len(result['set_aside'])} set aside "
@@ -254,7 +284,7 @@ def main() -> int:
         print(f"  code differing from {base_sha}: {', '.join(result['code_files_differing'][:12])}"
               + (" …" if len(result["code_files_differing"]) > 12 else ""))
         print("written:", out)
-        return 0 if rb["rc"] == 0 and ra["rc"] == 0 else 1
+        return 0 if result["reading"] == "READING" else 1
     finally:
         if not args.keep:
             _remove(scratch)
