@@ -119963,3 +119963,42 @@ RULINGS: R-CL695-3 asked through amos-assistant ((A) recommended), not yet ruled
 FILES. `research/R-CL695-3-pit-capture.md`, `research/R-CL695-3-pit-capture.verify.json`, `research/measure_cl695_pit_capture.py`, `scripts/mc_cl695_pit_capture.py`, `artifacts/cl695_pit_capture/sim.json`, `artifacts/cl695_pit_capture/real_exploratory.json`, `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: R-CL695-3 waits on Hussain through amos-assistant — `RULING CL-695`; CL-1070's door lines land with CL-1064's in one commit after this session's clear — `CL-1070`; the pre-registered pooled test failed its own size gate, so a repaired one is owed only if (B) is ruled — `LIMIT — the pooled timing question, CL-695`
+
+## Addendum 1625 — F217 / CL-1065 BUILT PROVISIONAL: the read-back audit finds no code that chooses a rule from a held-out answer, and a standing census now makes every reader of one a declared act with a role, with any such read in a rule-choosing module refused; the allocator records how few instruments its finds rest on (session A10, worktree wt-A10, 2026-12-04)
+
+**What this answers.** Addendum 1621 left CL-1065 open on two things: the read-back audit of re-entry and fade, and a successor per-period wear reading. Dwork et al. 2015 (grade A) is why the audit comes first: reuse of a held-out set is harmless when what is tested is fixed in advance, and harmful when *"the choice of hypotheses depends on previous analyses performed on the dataset"*.
+
+**The four steps are READY** in `research/R-CL1065-2-readback-audit-four-steps.md`: step 1 1ceb90a1, step 2 17f3bfb5, step 3 41fa3419, pre-registration 8ec7b91b, gate `scripts/mc_cl1065_readback_census.py` alone e3fb4532, results 63eb0bf7, records b4538d16, b687a5dc and b153b886. The last of these corrects two claims the verifier read WRONG, struck in place: the 3.1 count, and a build written as done before it was built.
+
+**What the audit found:**
+- **No rule-level read-back.** The screen chooses on the development window only (`dated[:dev_n]`). The four rule-choosing modules name no held-out term: `screen_core`, `shape_prior`, `parameter_plateau` and `pilot_test`. R-CL1065-1's worn plant, a hill-climb on held-out answers, has no route in the code.
+- **Re-entry is counted and claims nothing.** CL-520's re-entry is a counted `BOUND_REJUDGE` whose evidence is forward paper, and *"The verdict of record never moves."*
+- **Fade reads forward telemetry, not held-out answers.** It only chooses which family the yearly convention check looks at, and every change to a convention is Hussain's.
+- **Three bounded re-asks are counted.** The CL-774 retry, the presample retry and the CL-802 relook are each counted and bounded.
+- **One live allocation-level read-back.** `hunt_allocation`'s focus is chosen by FINAL PASS finds. It was set to `equity@1d` and `forex@1d` at its first plan, 2026-09-18, and has not moved in 413 plans.
+- **The focus rests on repeat passes.** Its finds re-read a few periods: `equity@1d` has 16 finds on 9 instruments, 7 of them AMD.US; `forex@1d` has 7 on 3. Six cells passed more than once on an overlapping held-out period.
+- **Two read-backs are dormant.** The family prior in `spawn_priors` is SHADOW. `intraday_scope`'s look order opens every class after one look.
+- **Sources.** Step 2 graded them; all 7 external rows are SUMMARY-ONLY on the re-fetch record. Dwork's Theorem 9 bounds leakage by the number of distinct outputs the feedback can take. Feldman, Frostig and Hardt 2019 argue the other way for a binary pass/fail, and Lo and MacKinlay 1990 is the finance case where an aggregate choice made on shared data produced false rejections.
+
+**The gate: ADOPT R-1 on seeds 1065, 20261204 and fresh 2026120417.** HEAD read clean. On every seed:
+- a `final_pass` read planted in a rule-choosing module read FORBIDDEN;
+- its twin, the same function on the same path reading `stage`, was silent;
+- an undeclared `g1_state` reader was named;
+- a declared reader with its term removed read STALE.
+
+**BUILT PROVISIONAL at e4000067:**
+- **R-1, the census.** New module `adaptive_apex/research/readback_census.py`, the gate's mechanism moved there unchanged; the gate now imports it and replays ADOPT.
+  - It declares 56 creation-path readers by file and definition, each with a role: ALLOCATION, ADVERSARIAL, COUNTED_RETRY, FORWARD, JUDGE, RECORD, STEERS_AWAY or WRITER.
+  - It finds readers by the terms (FINAL PASS, `final_pass`, `g1_state`, a holdout key, the judged stores) and by names bound to them, imports included.
+  - It is the reverse of R-CL-30's valve, `test_the_judge_has_no_access_to_stamps`.
+  - **Its limit:** a held-out answer read under another name or through a derived store is invisible to it. `run_cell_pipeline` and `main` both screen and judge, so they are declared JUDGE as whole functions.
+- **R-2, a record of distinct instruments.** `hunt_allocation.find_instruments` writes the number of distinct instruments behind an arm's finds onto the plan, beside `finds`. Nothing that decides reads it, and `fold_arms` and the index are untouched.
+
+**Tests.** `tests/test_cl1065_readback_census.py` has 16 collected. At HEAD the module is absent, so all 16 fail; with only `hunt_allocation` at HEAD, 7 fail; the build passes 16. The focused set (the 7 test files naming the allocator, R-CL-30's valve test and the new file) went from 114 collected, 107 passed, 7 failed to 114 collected, 114 passed, with 1 deselected both times. fix_blast was not run (CL-1068).
+
+RULINGS: none yet for R-CL1065-2. It is engineering, a guard and a record field that move no decision, and was self-resolved with its break-test in the note's section 3.3. R-d, the §46.9 cut, stays with Hussain as a §51 question (addendum 1621).
+
+FILES. adaptive_apex/research/readback_census.py, adaptive_apex/research/hunt_allocation.py, scripts/mc_cl1065_readback_census.py, tests/test_cl1065_readback_census.py (e4000067); research/R-CL1065-2-readback-audit-four-steps.md with its .refetch.json and .verify.json, research/R-CL1065-2-gate/; this addendum.
+
+LEFTOVERS: R-3, a per-arm pooled wear reading, is owed when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED, and no source measures allocation-level read-back at our n — `CL-1065`
+LEFTOVERS: R-d, the §46.9 cut, is with Hussain as a §51 question, never taken in a build — `LIMIT — §51, Hussain's`
