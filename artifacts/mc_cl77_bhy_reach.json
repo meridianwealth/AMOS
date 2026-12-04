@@ -1,0 +1,99 @@
+{
+  "C1": {
+    "by_t": {
+      "0.001": {
+        "band99_upper": 0.0016,
+        "count": 12,
+        "holds": true,
+        "share": 0.0006
+      },
+      "0.01": {
+        "band99_upper": 0.01185,
+        "count": 182,
+        "holds": true,
+        "share": 0.0091
+      }
+    },
+    "holds": true,
+    "looks": 20000
+  },
+  "C2": {
+    "holds": true,
+    "looks": 6000,
+    "mismatches": 0
+  },
+  "C3": {
+    "discordant_o2c_only": 0,
+    "discordant_oracle_only": 0,
+    "fdr_o2c": 0.005158730158730159,
+    "fdr_oracle": 0.005158730158730159,
+    "half_width99": 0.00934516154813521,
+    "holds": true,
+    "mcnemar_exact_p": 1.0,
+    "power_o2c": 0.47,
+    "power_oracle": 0.47
+  },
+  "C4": {
+    "holds": true,
+    "looks_capped_at_under_forecast": 450,
+    "mismatched_looks": 0,
+    "mismatched_p": 0
+  },
+  "R24": {
+    "green": [
+      "unplanted: I1 valid at t = 0.01 and 0.001 (C1), the 999-draw p identical (C2), BHY FDR within band and power not below the oracle (C3), top-up identical (C4); exit 0"
+    ],
+    "red": [
+      "--plant-no-continue: O2c stops at 999 draws (the core today); BHY discovers nothing, C3's power fails -> RED (exit 1)",
+      "--plant-restated: I4's top-up resumes on a back-adjusted frame (x1.01, +1e-5); C4's discovery sets differ -> RED (exit 1)",
+      "--plant-from-draw-1: Besag & Clifford from draw 1 (O2a) replaces the 999-draw p; C2's identity fails -> RED (exit 1)"
+    ],
+    "same_path": "screen_core.resample_indices, screen_core.direction_statistic, screen_core.on_off, screen_core.calibrated_p, look_ledger.phase_end_control, look_ledger.draws_needed",
+    "seeds": {
+      "fixed": [
+        20261204
+      ],
+      "fresh": [
+        20261205
+      ]
+    }
+  },
+  "draws_full": 10374,
+  "draws_under": 2698,
+  "feasibility": {
+    "deciding": {
+      "edge_looks_I3": 600,
+      "null_looks_I1": 20000
+    },
+    "infeasible": [],
+    "inputs": {
+      "edge_looks_I3": {
+        "count": 600,
+        "count_from": "decision_times",
+        "minimum": 1
+      },
+      "null_looks_I1": {
+        "count": 20000,
+        "count_from": "decision_times",
+        "minimum": 1
+      }
+    },
+    "minimum": {
+      "edge_looks_I3": 1,
+      "null_looks_I1": 1
+    },
+    "read_before_scoring": true,
+    "verdict": "FEASIBLE"
+  },
+  "m": 100,
+  "plants": {
+    "from_draw_1": false,
+    "no_continue": false,
+    "restated": false
+  },
+  "prereg": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md section 4, a0d6fa32",
+  "quick": false,
+  "seed": 20261204,
+  "verdict": "GREEN",
+  "worlds": 60
+}

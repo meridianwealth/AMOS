@@ -386,3 +386,44 @@ changes: worlds, counts, seeds, C1 to C3, the other two plants, the deciding inp
 
 **Prediction for C4, written now:** 0 mismatched p unplanted. `--plant-restated` gives a positive count of
 mismatched p and turns C4 RED.
+
+## 6. Step 4 — results, against the pre-registration a0d6fa32 (C4 amended a5079526)
+
+*Gate `scripts/mc_cl77_bhy_reach.py` at 11353cf7, committed alone after both pre-registration commits and not
+edited since. Record of the fixed seed: `artifacts/mc_cl77_bhy_reach.json`. Feasibility was read before scoring
+on every run: null_looks_I1 20,000 and edge_looks_I3 600, each at or above its floor of 1.*
+
+**Verdict: GREEN on both seeds. All three plants turned their own criterion RED (exit 1).**
+
+| Run | C1 share p ≤ 0.01 / ≤ 0.001 (99% upper band 0.01185 / 0.0016) | C2 mismatches | C3 FDR O2c (oracle), half-width | C3 power O2c / oracle, McNemar | C4 mismatched p / looks (capped looks) | verdict |
+|---|---|---|---|---|---|---|
+| fixed 20261204 | 0.0091 / 0.0006 | 0 of 6,000 | 0.0052 (0.0052), 0.0093 | 0.470 / 0.470, discordant 0-0 | 0 / 0 (450) | **GREEN** |
+| fresh 20261205 | 0.00975 / 0.00085 | 0 of 6,000 | 0.0111 (0.0111), 0.0146 | 0.488 / 0.488, discordant 0-0 | 0 / 0 (459) | **GREEN** |
+| `--plant-no-continue` | 0.0091 / 0.00105 | 0 | 0.0 (0.0052) | **0.000** / 0.470, discordant 0-282, p 2.6e-85 | 0 / **284** | **RED** (C3, C4) |
+| `--plant-restated` | 0.0091 / 0.0006 | 0 | as fixed | as fixed | **82 / 7** | **RED** (C4) |
+| `--plant-from-draw-1` | 0.0091 / 0.0006 | **5,995 of 6,000** | as fixed | as fixed | 0 / 0 | **RED** (C2) |
+
+**Against the prediction.** Every prediction held:
+* C1 held. O2c's phase p sat inside the band at both levels on both seeds.
+* C2 held by construction: the first 999 draws equal the shipped `screen_core.calibrated_p` on all 6,000 looks
+  per seed.
+* C3 held. O2c's power equals the oracle's EXACTLY on both seeds, because every edge near the bar runs to the
+  cap, where the two estimators are one.
+* C4 held at 0 mismatched p.
+
+The no-continue plant shows the defect this note exists to cure, at the gate's own scale: stopping at 999 draws
+discovers **nothing** (power 0.000 against 0.470), the addendum 627 reading reproduced. The restated plant was
+caught by the amended C4 at 82 mismatched p. At full scale it also moved 7 discovery sets, which the original
+C4 would have seen here but did not see in the 4-world smoke run that prompted the amendment.
+
+**What the gate does NOT show, stated.**
+* m = 100, not the sweep's 15,448. The gate shows O2c is valid and loses no power against an exact oracle **at
+  the same cap**. It does not measure BHY's power at the real m, which falls with m: the bar is 3.2e-7 there
+  against 9.6e-5 here. That is BHY's own price, ruled, and not O2c's.
+* The worlds are synthetic (Student-t, AR(1) 0.05, block null). The real-close legs are step 1's M3 and step 3's
+  E1, both D.
+* Compute at the real m stays the step 3 bound (about 52 CPU-hours a quarter, an upper bound from E1), not a
+  gate figure.
+
+**Recommendation stands: O2c, to be built PROVISIONAL.** The build is tested for identity against this gate's
+`o2c_live` and `top_up` on shared seeds, as the pre-registration requires.
