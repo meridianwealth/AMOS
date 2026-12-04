@@ -2909,6 +2909,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-946 shadow H1: a refutation clause that fires on a correct culprit
     # cannot reject a wrong one
     "CL-1081": "K01",
+    # CL-990 residue: cl242 gate RED nightly by MemoryError on the
+    # whole-ledger split, not by its check
+    "CL-1084": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
