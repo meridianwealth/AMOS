@@ -2856,6 +2856,9 @@ FAULT_CLASS: Dict[str, str] = {
     # sub-day cost SR annualised with sqrt(252) volatility against
     # BARS_PER_YEAR cost
     "CL-1061": "K05",
+    # coordinator one-question check counts the CL-926 STATE declaration as a
+    # second ask
+    "CL-1062": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
