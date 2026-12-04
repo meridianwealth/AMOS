@@ -605,3 +605,16 @@ committed alone at b14b1212.
 20261204 and 20261205. The fresh seed is again the run day's ordinal, and if the run falls on
 2026-12-04 it equals §6's 739954. The gate is deterministic in its seeds, so §6's figures are
 predicted to repeat exactly. Any difference is reported, not reconciled.
+
+## 8. Step 4c — results of record, against the pre-registration e91d586d (amending c1d71a18 and f7a442bd)
+
+The gate is scripts/mc_f268_live_order_path.py at blob 4f1e57a1, as pinned by e91d586d. It was
+run on 2026-12-04 with seeds 20261204, 20261205 and 739954. **Its output is byte-identical to §6's
+run** (a diff of the two outputs is empty). §6.1-§6.4 are therefore the results of record,
+unchanged, and so is the `**Agreement:**` line. **VERDICT RED, from arm Z alone.**
+
+* **R-CL809-1:** E3 sequenced STANDS. CX1-CX3 hold on every seed.
+* **R-F23-1:** Z2 is OVERTURNED by CZ1 and CZ3. The recommendation falls to Z3, which itself fails
+  at 10 looks on skewed shortfalls. The contradiction with addendum 615's measurement is named.
+  `promotion_judge` is not changed, and the switch waits on the ruling.
+* **R-CL809-3:** H3 STANDS. CH1 and CH2 hold on every seed.
