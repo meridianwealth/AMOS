@@ -1,0 +1,60 @@
+R-CL932: the nightly in an estate copy of wt-A7 at 05c166c0, stdout kept (scratchpad harness mirroring test_the_real_nightly_runs_clean_in_an_estate_copy, timeout 3600 s), 2026-12-04 ~14:39-14:54Z; other sessions running.
+run at HEAD: copy 182.6 clone 22.9 nightly 930.7 rc 0
+last stamped night 2026-12-04T14:54:32Z FINISHED after 15 min; longest steps: 8 221 s, 6j 179 s, 6t-c 94 s
+steps, seconds, longest first:
+  8 221.0
+  6j 179.0
+  6t-c 94.0
+  6s 70.0
+  6v 47.0
+  6w 35.0
+  6 25.0
+  6d 23.0
+  6l 23.0
+  9 23.0
+  6k 19.0
+  6t-d 19.0
+  6zj 19.0
+  6za 18.0
+  6b 14.0
+  6r 14.0
+  6h 13.0
+  7 10.0
+  6q 9.0
+  6y 9.0
+  6t 8.0
+  6m 6.0
+  1 4.0
+  2 3.0
+  6zk 3.0
+  0 2.0
+  6f 2.0
+  6i 2.0
+  6n 2.0
+  6v3 2.0
+  6x 2.0
+  9-page 2.0
+  4 1.0
+  5 1.0
+  6e 1.0
+  6zg 1.0
+  6zh 1.0
+  6zi 1.0
+  6zj2 1.0
+  3 0.0
+  6c 0.0
+  6g 0.0
+  6o 0.0
+  6p 0.0
+  6t-b 0.0
+  6v2 0.0
+  6u 0.0
+  6z 0.0
+  6zf 0.0
+  6zl 0.0
+  6zl-b 0.0
+  6zm 0.0
+  10 0.0
+
+run with the copy checked out to 27ace47f (adaptive_apex scripts tools config tests): copy 162.9 clone 53.9 nightly 0.3 rc 1
+  last stderr line: TypeError: SuiteRecord.__init__() got an unexpected keyword argument 'carried_from'

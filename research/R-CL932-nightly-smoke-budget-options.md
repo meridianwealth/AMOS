@@ -283,3 +283,79 @@ The post-fix rows still decide the layout question.
 methods' i.i.d. assumption (lag-1 0.665; day medians 366-904 s). The sources disagree with each other
 on tight against generous. The store shows a quiet-day fit failing 22 of 48 the next day, which is
 evidence against tight fitted bounds here.
+
+## 4. Step 1, returned to again — the post-fix rows, what grew, and the 203 s failure
+
+*Added 2026-12-04, its own commit, before step 3, because step 1 said the leaning could not be made on
+pre-fix rows. Measured on this tree (05c166c0); the stores named per line. Read-only on every live store.*
+
+### The post-fix rows (derived from data: `data/governance/test_durations.jsonl`, live tree; `research/measure_cl932_step3_postfix.py`, its output committed at 05c166c0)
+
+- 82 post-fix rows (commit contains 27ace47f). Whole test: median 968 s, p90 1,168 s, max 1,335 s.
+  **18 of 82 over 1,105 s.** Day medians rose from 580 s (11-20) to 1,158 s (12-03).
+- 3 post-fix FAILED rows: 1,335 s and 1,308 s (whole test over the bound by the copy and clone time,
+  consistent with a timeout of the nightly), and 203 s (below).
+- **Solo rows** (a session that ran this one test, `tests` 1): day medians 749 s (12-02) and 985 s
+  (12-03). The growth is not only suite load.
+
+### What grew (measured: `research/R-CL932-stamped-run-2026-12-04.txt`)
+
+The test throws the nightly's stdout away, so its step stamps (F120 / CL-1029, `health/nightly_phases.py`)
+were never kept. A scratchpad harness that mirrors the test and keeps stdout ran once at 05c166c0:
+- **copy 182.6 s, clone 22.9 s, nightly 930.7 s, rc 0: whole 1,136 s, over 1,105 s.** The nightly's
+  930.7 s is under the bound alone (the bound is on the subprocess), with 16% left.
+- Step 1 took 90 s a priori for copy and clone; measured 205.5 s here (and 216.8 s in the second run).
+  So step 1's nightly estimates (whole minus 90 s) were HIGH, not low, by about 115 s on today's stores.
+  Its exceedance counts are corrected in that direction, not the other.
+- Longest steps: **8 (the capability light pass) 221 s**, 6j (HC-REACH) 179 s, **6t-c 94 s**, 6s 70 s,
+  6v 47 s. Step 8 was about 110 s in R-CL909's profile (1,092.5 s run, pre-fix): about 2x.
+- **Steps added since 27ace47f:** 6t-c, 6t-d and 10, together 113 s (6t-c 94, 6t-d 19, 10 0).
+- **Not separable on one day's stores.** The same copy with 27ace47f's code checked out stops at start:
+  `TypeError: SuiteRecord.__init__() got an unexpected keyword argument 'carried_from'`. The old code
+  cannot read today's stores. So "code grew" and "stores grew" are not split by experiment; the 113 s of
+  added steps is code, step 8's doubling is UNATTRIBUTED between the two.
+- **Ruled out: step 6za.** In the LIVE nightly of 12-04 (the one stamped night, `data/health/runner.log`)
+  6za took 4,153 s of 5,131 s: it re-verifies every CLOSED assignment with its tests (59 today, 45 on
+  11-20). In the estate copy it is not among the ten longest steps. It is the live nightly's grower,
+  not this test's, and it is outside this row (it bears on the live nightly's PT3H, CL-726).
+
+### The 203 s failure (the row: 2026-12-04 13:29Z, commit dd7350f1, lane hermetic, 12 workers)
+
+- The row failed FOUR tests together: this one, `test_health_benchmark.py::test_every_logged_fault_has_a_class_and_no_class_is_invented`,
+  `test_cl577_rule_programme.py::test_the_bound_holds_when_the_f04_state_could_not_be_built` and
+  `test_spawn_provenance_gate.py::test_plant_a_shape_only_drive_refuses_the_rule_convention_families`.
+- The store keeps no failure text, so its cause is **UNREAD** (R4 (b): silence is not an explanation).
+- What is measured: HEAD contains dd7350f1, and the run at HEAD above was rc 0. It does not reproduce on
+  the code. At 203 s it is no timeout. A failure that fast, beside three unrelated reds in one run, reads
+  as the state of that tree at that moment, not as this bound; that is an inference, not a finding.
+- What it shows for this row: **a red of this test carries no reason anyone can read later.** The
+  assertion message holds the nightly's last 1,500 characters of stderr, and the durations row holds
+  none of it.
+
+### A mechanism finding the bound depends on (read in code; `governance/release_gates.py` `_default_runner`)
+
+- The test runs the nightly with `subprocess.run(..., capture_output=True, timeout=NIGHTLY_BUDGET_S)`.
+- `release_gates._default_runner` records, measured 2026-10-20: *"a gate that leaves a child holding its
+  output pipe hung `subprocess.run(timeout=...)` for three days, because the timeout kills only the direct
+  child and then waits on the pipe."* Its cure: output to a FILE, a new process group, and `kill_tree`.
+- So this test's bound is a hang guard that may not end a hang: if the nightly leaves a child holding the
+  pipe, the timeout fires and the test still waits. Whether the nightly does so in an estate copy is
+  UNMEASURED; step 4 must plant it.
+- The per-test deadline (`pytest_plugins/amos_test_deadline.py`, 3,600 s) ends the whole pytest process
+  with `faulthandler` `exit=True`. If it fires here, the nightly child and the estate copy are left behind
+  (nothing in the test's `finally` runs).
+
+### What this return changes for step 3
+
+1. O1 (keep 1,105 s) is refuted on post-fix data: 2 timeouts in 82 runs, and the nightly alone at 931 s
+   today, 84% of the bound, while its steps keep being added (113 s since the fix).
+2. O4 (cut until 3x fits) is infeasible: 3x within 1,105 s needs 368 s; the nightly is 931 s.
+3. The growth is real, in this test's own nightly, and partly added code. Detecting it is a per-step
+   budget on the nightly's stamps. That is drafted as its own row, F275-NIGHTLY-STEP-BUDGET (ledger,
+   addendum 1566's second dated note), held by amos-assistant. This row must not build a second one.
+4. Any bound must end what it bounds: the pipe-holding hazard above applies to the bound as written.
+
+**Agreement:** the store (post-fix rows) and the stamped run agree that the nightly grew and that 1,105 s
+no longer holds it under load. They disagree with step 1 on the copy time (205-217 s measured against
+90 s assumed), and step 1 is corrected here. The code reading (release_gates' measured three-day hang)
+adds what neither store shows: the bound as built may not end a hang.
