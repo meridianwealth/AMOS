@@ -1,0 +1,251 @@
+{
+ "version": 1,
+ "note": "research/R-CL1073-g4-refusal-silent.md",
+ "claims": [
+  {
+   "key": "03d4d03d0cd0851e",
+   "claim": "When it tells. A P1 when the copy off the disk did not happen or does not hold: the states REFUSED (RED or AMBER), REMOTE_MISMATCH, REMOTE_DRILL_FAILED, FAILED, STALE, DRILL_FAILED and STORE_DRILL_FAILED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "BACKUP_TOLD frozenset equals the seven listed states, P1",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "131cb51ef7c5968c",
+   "claim": "T3 is S5's fatigue: 32 pages for 3 causes.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "32 pages for 3 causes not checkable here",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "14db93156bf7606d",
+   "claim": "It also names the cure route: backup.ACKNOWLEDGED under its own ruling (CL-727), or the commit fixed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "REFUSED page carries cure line naming backup.ACKNOWLEDGED CL-727",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "21742dd107f0373e",
+   "claim": "Fails closed. A table that cannot be read gives an empty set: no skip.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "errors return empty frozenset, fails closed",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "2279ff6703fa4d63",
+   "claim": "The run of record. The gate at 5aeeae78, seeds 20261204, 1073 and fresh 41207: GREEN, 19 of 19.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1073_backup_told/run_2026-12-04.json",
+   "why": "three seeds, 19 invariants all true; gate commit unconfirmed",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "239bedaec3c821a2",
+   "claim": "It adds one skip, for an assignment hit whose value's sha256 equals the sha256 of a REGISTERED cluster key.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "registered_by skips only assignment hits matching registered key hash",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "2ec4f6f1ac601a1a",
+   "claim": "Recommendation. Both, together: R-CL1073-1 (T4) and R-CL1073-2 (G-B), each built PROVISIONAL, each its own ask.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "recommendation, no ledger record of the asks found",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "31e922418a3d5c09",
+   "claim": "Of the 6 history hits, G-B skips exactly 1 (be4a4175e9).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1073_backup_told/run_2026-12-04.json",
+   "why": "J4 real history skips exactly be4a4175e9's hit; the 6-hit total is not shown",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "353c6f55fbff0d48",
+   "claim": "The gate was re-committed ALONE at 5aeeae78, with a docstring line and no code change (git show 5aeeae78 --stat: the gate only, +4 lines of docstring).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/governance/gate_report.py",
+   "why": "git show of 5aeeae78 not runnable, Bash denied",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "41a31d0e43237cca",
+   "claim": "The registered keys. Read from tools/fold_clusters.py AS IT STANDS IN THE HEAD BEING PUSHED (git show <local head>:tools/fold_clusters.py, by cluster_numbers.cluster_keys), filtered to CLUSTER_KEY's grammar.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "git show rev:table, cluster_keys, filtered by CLUSTER_KEY.fullmatch",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "4d036e5526ca033f",
+   "claim": "It skips none of the 3 real ones, and not STAMP_KEY.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1073_backup_told/run_2026-12-04.json",
+   "why": "J4 true implies this but the 3 real ones aren't enumerated",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "616ed4681dd96f30",
+   "claim": "T4's remaining break, one page read past among about 16 P1 keys a day, is stated as a limit, not cured here.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "16 P1 keys a day figure not checkable",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "67cbbc520a198290",
+   "claim": "STAMP_KEY's class, a label that is not a registered id, still needs its own ruled entry, and now it pages.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "STAMP_KEY class behaviour not confirmed from sources read",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "71694f0e942679b7",
+   "claim": "The record is committed as the checker wrote it, with no verdict changed, so R1 stays NOT READY on the checker's fetch path.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1073_backup_told/run_2026-12-04.json",
+   "why": "checker fetch-path readiness not checkable here",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "751ee0fbebd9db1a",
+   "claim": "Provenance (R1). The tier is chosen a priori, by analogy with rules.py's ruled P1 entries that report a refusal or failure with a human act owed (the receipt chain refusing its next append, the disk filling).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "provenance statement is reasoning, no primary source settles it",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "799a1dffe34489e0",
+   "claim": "The limit. It cures only the registered-id sub-class: 1 of the 3 false positives on record.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "1 of 3 false positives on record not derivable",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "80d7e06c6fb32443",
+   "claim": "No value needed. The comparison is by hash, so the value is never held beyond what G4 already holds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "compares sha256 of value against hashed keys",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "8cd4d6443956dfb7",
+   "claim": "The key. backup:<state>:<12 hex of sha256 over the refusal or problem text, its stamp removed>.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "key is sha256[:12] of stamp-stripped text; also strips hours-ago",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "a65c9caba20c87aa",
+   "claim": "Its record, artifacts/mc_cl1073_backup_told/run_2026-12-04.json, is byte-identical to the run in section 5: gate_report.write_record accepted the same text and did not rewrite it.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1073_backup_told/run_2026-12-04.json",
+   "why": "byte-identity to section 5 cannot be compared",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "cbf9ff123fc6247b",
+   "claim": "ask_readiness G1 read the gate's first commit, 8157d7a5, as not alone: it also carried the gate's NON_RECORD_SITES entry in adaptive_apex/governance/gate_report.py, which the commit guard REQUIRES in the same commit as the gate.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/governance/gate_report.py",
+   "why": "NON_RECORD_SITES entry exists; commit contents not readable",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "d0c225e571656c93",
+   "claim": "Why, from steps 1 and 2. T0 is broken by the record (20 RED grades, 0 sends) and by S4.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "20 RED grades, 0 sends not readable without git or stores",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "d272ece69f72851f",
+   "claim": "G-A alone is what failed: the per-finding ruling was never asked for be4a4175e9, and nothing told anyone to ask (which R-CL1073-1 closes).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "no ledger entry found for the unasked per-finding ruling",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "f5f81742c4393da7",
+   "claim": "T1 re-tiers a ruled P0 list.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/alerts/rules.py",
+   "why": "T1 re-tier argument lives only in a research note",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  },
+  {
+   "key": "ff72f3bf9a2afa78",
+   "claim": "Why, from steps 1 and 2. G-C and G-D are CL-727's rejected option 3, broken by S1, S2 and S3 (a keyword rule must not trust a value's shape; a passphrase is low-entropy and upper-case).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1073_backup_told/run_2026-12-04.json",
+   "why": "grammar and entropy matchers wrongly skip hundreds, turn J1 RED",
+   "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "71a7d741-7453-4a5c-b9bb-355fff794972",
+   "cost_usd": 0.3168555,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "0b7ffa62-f94a-44b4-a10c-3af66c1d1e26",
+   "cost_usd": 0.3267637,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "e8cfe2d8-6620-4a30-9f76-f25473849766",
+   "cost_usd": 0.294384,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 24,
+   "as_of": "2026-12-04"
+  }
+ ]
+}

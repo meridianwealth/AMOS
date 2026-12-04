@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1073-g4-refusal-silent.md",
+ "rows": [
+  {
+   "key": "7fd1677864a0e924",
+   "url": "https://arxiv.org/html/2307.00714v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via tool summary, second one truncated",
+   "run": "6ff6e3b6-ad13-46c9-b6d4-4573bcd0e0a8"
+  },
+  {
+   "key": "8bdf5bba6fe47ae1",
+   "url": "https://ndss-symposium.org/wp-content/uploads/2019/02/ndss2019_04B-3_Meli_paper.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF undecodable binary; no verbatim text readable",
+   "run": "6ff6e3b6-ad13-46c9-b6d4-4573bcd0e0a8"
+  },
+  {
+   "key": "9554a367830dcfc4",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes seen only in tool summary",
+   "run": "6ff6e3b6-ad13-46c9-b6d4-4573bcd0e0a8"
+  },
+  {
+   "key": "dbbcdd89a3cda4a1",
+   "url": "https://github.com/Yelp/detect-secrets",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Phrases appeared only in summary, caveat truncated",
+   "run": "6ff6e3b6-ad13-46c9-b6d4-4573bcd0e0a8"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6ff6e3b6-ad13-46c9-b6d4-4573bcd0e0a8",
+   "cost_usd": 0.11367350000000001,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}

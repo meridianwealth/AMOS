@@ -346,3 +346,23 @@ settled build.
 - `scan_range` over the WHOLE history raises MemoryError (measured this session: a `git log -p` of 5,654 commits
   read into one buffer). The nightly's range is bounded by the remote head, so only an unbounded first push would
   meet it. That is not this row's; it is named for the register.
+
+## 8. Step 4c — results of record, at the gate committed alone (pre-registration c4fe085f)
+
+`ask_readiness` G1 read the gate's first commit, 8157d7a5, as not alone: it also carried the gate's
+NON_RECORD_SITES entry in `adaptive_apex/governance/gate_report.py`, which the commit guard REQUIRES in the same
+commit as the gate. Two owners contradict. The contradiction is DRAFTED as its own fault (the door's dry run conforms, provisional id CL-1079, F249, K05; draft at C:/dev/AdaptiveApex/_drafts/A6_fault_g1_gate_alone_vs_nonrecord.json) and handed to amos-assistant to log, because F249's close is queued. The gate was
+re-committed ALONE at 5aeeae78, with a docstring line and no code change (`git show 5aeeae78 --stat`: the gate
+only, +4 lines of docstring).
+
+**The run of record.** The gate at 5aeeae78, seeds 20261204, 1073 and fresh 41207: **GREEN, 19 of 19**. Its
+record, `artifacts/mc_cl1073_backup_told/run_2026-12-04.json`, is byte-identical to the run in section 5:
+`gate_report.write_record` accepted the same text and did not rewrite it. Every invariant and both real-data
+predictions are as in section 5.
+
+**R1, the re-fetch record.** `tools/refetch_check.py run` reads S1, S3 and S4 as SUMMARY-ONLY and S2 as
+UNFETCHABLE: its checker fetches only through a summarising web tool, and could not decode the PDF. This session
+read all four from raw bytes (`curl` for the three web pages, `pypdf` for the PDF). Each quote in section 2 was
+matched verbatim against that text, and the matched context is in the session's transcript. The record is
+committed as the checker wrote it, with no verdict changed, so R1 stays NOT READY on the checker's fetch path.
+That is stated here, not cured.
