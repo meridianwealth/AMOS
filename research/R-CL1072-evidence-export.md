@@ -14,7 +14,7 @@ Session A4, worktree wt-A4, 2026-12-04.
 - **Two choices are left to this note:** the trigger and the retention. They are built PROVISIONAL as
   R-CL1072-1.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — each option, broken alone on our stores
 
@@ -103,3 +103,23 @@ Measured on the live tree's `evidence/live-stores`, read-only:
 - **The export directory is outside the repo** (the ask: never the repo or the vault). Its root must come
   from the caller, so tests and copies write to a temp root. A run outside the live tree must refuse, as
   `take` does.
+
+## 2. Step 2 — every source in full text, graded
+
+### Sources used (each read in full text on 2026-12-04)
+
+| Grade | Source | Quoted | What it bears on |
+|---|---|---|---|
+| A | git-archive documentation, git-scm.com/docs/git-archive (the tool's owner) | *"when a commit ID or tag ID is provided, the commit time as recorded in the referenced commit object is used"* as each file's modification time; *"If one or more paths are specified, only these are included."* It says nothing on reproducibility and nothing on a pathspec matching no file | the zip of a commit carries no wall-clock time. That two runs of the same tip are byte-identical is OUR measurement (step 1), not the page's. That a missing pathspec is an error is also ours (the aux case) |
+| A | git-bundle documentation, git-scm.com/docs/git-bundle (the tool's owner). **Argues the other way on the carrier** | *"They can be used to create both incremental and full backups of a repository"*; *"A revision range such as old..new will produce a bundle file that will require the revision old ... to exist for the bundle to be unbundle-able"*; *"it is recommended to use Git tooling for making repository backups"* | a bundle keeps all 117 snapshots' history in one file, which a zip of the tip does not. But the ask is per-area files Hussain UPLOADS TO CHATS, and a chat cannot read a pack. The bundle is the right carrier for an off-machine BACKUP of the branch, which is F104's mechanism (the nightly backup), not this export's |
+| B | Ruggiero & Heckathorn, *Data Backup Options*, US-CERT (now CISA), 2012. A government guidance paper: practitioner guidance, not peer-reviewed; sells nothing | *"Keep 3 copies of any important file: 1 primary and 2 backups ... Store 1 copy offsite"* (the 3-2-1 rule, which it cites from Krogh's *The DAM Book*, a practitioner's book sold by its author); *"Rolling backups can silently propagate any corruption or malware in the primary files to the backup files"* | retention. A rolling export that keeps only the newest copies propagates a corrupted store into every kept export within N nights. A longer retention gives a window to notice. The exports are a carrier for upload, not the backup: they sit on the same disk as the branch, so they are not the 3-2-1 offsite copy |
+
+### NOT USED
+
+- The "grandfather-father-son" rotation. It appears only in vendor material (C), and no primary text was read.
+
+### What step 2 changes in step 1
+
+1. **The carrier stays zips.** The bundle is the better BACKUP carrier, which is F104's (CL-1072's row names the off-machine copy as missing, but the ask built is the upload export). It goes in the hand-off as a note for F104, not built here.
+2. **Retention gains a reason beyond disk.** The rolling-backup hazard (B) argues for a window longer than the time to notice a corrupted store. Our own record of noticing: the aux hole went unnoticed from 2026-10-29 to 2026-12-04, 36 days. Store-level corruption is watched nightly by the append-only monitor and `store_floor`, which read the live store, not the export. So the export's retention is not the detection window; the branch is the history. That weakens the reason for a long retention: every snapshot stays on the branch, and an export is regenerable from any snapshot commit. **This is the step 1 finding R-A broke on, now with a source.**
+3. **Determinism and the missing pathspec are our own measurements (D), not documented.** The tool must check them, not assume them: the export verifies each zip against the manifest's stores, and names an area that yields nothing.
