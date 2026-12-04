@@ -120098,3 +120098,91 @@ LEFTOVERS:
 * `RULING CL-809` — R-CL809-1, R-F23-1, R-CL809-3 wait on Hussain
 
 FILES. `adaptive_apex/runtime/account_sync.py`, `adaptive_apex/runtime/live_bot.py`, `tests/test_f268_cash_and_outage.py`, `research/R-F268-legs-b-d-e.md`; this addendum.
+
+
+## Addendum 1628 — F58 / CL-1071, CL-1074, CL-1072 BUILT: an evidence snapshot records a store's dated ABSENCE; a reserved-name store (data/aux) now reaches the snapshot TREE, proved before the ref moves; and the branch is EXPORTED per data area for upload, nightly, R-CL1072-1 PROVISIONAL (session A4, worktree wt-A4, 2026-12-04)
+
+**Dispatched.** The F58 hand, by the dispatcher and by amos-assistant's relay of Hussain's "okay do it"
+(2026-12-04). CL-1074 was found while measuring for CL-1072, and was logged through the door into F58 the same
+turn.
+
+**CL-1071 — an absence is citable.**
+- **The gap:** a snapshot could hold only files that exist. An addendum whose evidence WAS a store's absence
+  was refused whatever token it carried. Addendum 744 and addendum 1622 each landed only by rewording the
+  path out of their lines.
+- **Built in `adaptive_apex/governance/evidence_snapshot.py`:**
+  - `take` with a named path that is not there now records it under the manifest's `absent` key, with
+    `first_checked_on` and `checked_on`. The record is carried across snapshots and dropped the moment the
+    store is captured.
+  - `absence` reads the record.
+  - A citation of a snapshot that recorded the path absent reads `ABSENT`, which the stager admits like
+    `HELD`.
+  - Kept apart from `stores`, so the restart floor and the drift receipt never read an absent path.
+  - A held store that vanishes is still named `not_captured`, so the nightly's lost-store AMBER does not go
+    quiet.
+- **The tool:** `tools/evidence_snapshot.py` prints `ABSENT`/`LOST` lines, and `show` lists absences.
+- **Research:** `research/R-CL1071-absent-store-evidence.md`.
+- **Plant and twin:** `tests/test_cl1071_absent_store_evidence.py`. 8 of 12 tests were RED on 890d20ab; after
+  the build, 12 of 12 pass.
+
+**CL-1074 — the data/aux hole.**
+- **Measured:** git for Windows prints "Ignoring path" and exits 0 for a path component named `aux`. So every
+  snapshot since 2026-10-29 listed the two aux stores in its manifest while its tree held neither. Their
+  blobs are pruned, and `holds` said HELD. The aux stores' branch history before this build is unrecoverable;
+  the live files remain.
+- **Built:**
+  - A component that is a Windows reserved name (Microsoft's list: CON, PRN, AUX, NUL, COM0-9, LPT0-9 and the
+    superscript forms) is stored under `_rn_<name>`, recorded per entry as `tree`.
+  - Every snapshot proves its tree holds every blob it wrote, and the manifest, before the ref moves.
+  - `holds` reads the tree, not only the manifest.
+  - Any carried entry the parent tree does not hold is re-captured at the next take, so the hole heals at
+    the first take after this lands.
+- **Research:** `research/R-CL1074-reserved-name-snapshot.md`.
+- **Plant and twin:** `tests/test_cl1074_reserved_name_snapshot.py`. RED on HEAD's code, run against a copy:
+  the tree held only MANIFEST.json while holds said True.
+
+**CL-1072 — the export.**
+- **Built:**
+  - `adaptive_apex/governance/evidence_export.py` and `tools/evidence_export.py`.
+  - The nightly's `ARCH.evidence_export` receipt, in `scripts/run_health_checker.py`.
+- **When the tip moved since the newest export,** it writes a dated folder under
+  `C:/dev/AdaptiveApex/exports/` (beside the live tree, never in the repo or the vault) containing:
+  - one zip per data area;
+  - MANIFEST.json;
+  - SOURCE.txt;
+  - CHANGED.txt;
+  - EXPORT.json, the tool's marker.
+- **Each zip is checked against the manifest.** An area the tree lacks is named NOT EXPORTED. The folder is
+  built under a partial name and renamed whole.
+- **Tests:** `tests/test_cl1072_evidence_export.py`, 11 of 11.
+
+RULINGS: R-CL1072-1 PROVISIONAL, self-resolved under the provisional-build rule and sent to amos-assistant
+with its break-test.
+- **What it decides:**
+  - the trigger: the nightly when the tip moved, plus the same function on demand;
+  - retention: the newest 7 tool-marked exports, never the newest, never an unmarked folder (the hand archive
+    stays);
+  - CHANGED.txt is read by each area's LAST-CHANGED date, not against the previous export.
+- **The four steps:** `research/R-CL1072-evidence-export.md`:
+  - step 1 at a22dcae9;
+  - step 2 at fb80d17e;
+  - step 3 at d3ba3151;
+  - pre-registration of record at aad3cea4;
+  - gate `scripts/mc_cl1072_export_policy.py` committed alone at 9b85ac48;
+  - results of record at 7b5340ba: PASS.
+- **What the gate showed:** replayed on the real branch history (117 snapshots), the by-date reading held I1
+  (completeness) in 15 of 15 seed×cadence cells. The ask's literal "changed since the last export" failed in
+  11 of 15, whenever an upload is skipped.
+- **The verify record** is 27 of 27 claims checked, with no WRONG and no STALE. `ask_readiness` reads READY.
+- **Earlier registrations, kept:** sections 4/5 and 7/8 are earlier registrations kept as written. G1 found
+  their gate unnamed, then committed before them.
+
+**For F104 (not built here).** The git-bundle documentation (A) makes a bundle the carrier for an OFF-MACHINE
+backup of the branch. It carries history, where the export carries only the tip, readable. The row's "no
+off-machine copy" half is F104's mechanism.
+
+**SUITE.** Build 567f5098. The plants: tests/test_cl1071_absent_store_evidence.py 12/12 (8 RED on 890d20ab), tests/test_cl1074_reserved_name_snapshot.py 9/9 (RED on HEAD code), tests/test_cl1072_evidence_export.py 11/11 (a first run read one git-object Permission denied in a temp repo; rerun 11/11). Focused set (tools/suite_time.py select) for CL-1071/1074: 6413 passed, 5 failed, 5 errors of 6423; the ten rerun: 9 green (7 git-object Permission denied in temp repos, ENV; test_cl678 e5 cured by the door lines 607f40dd); the tenth, test_cl853 on tools/queue_ab_readout.py, is CL-1064, a peer row (PEER). Live lane 14 collected, 13 passed; the red one was red before this change too (test_health_loop_stages live). Focused set for CL-1072: 453 collected, 453 passed; live lane 4 collected, 4 passed.
+
+FILES. `adaptive_apex/governance/evidence_snapshot.py`; `adaptive_apex/governance/ledger_stage.py`; `adaptive_apex/governance/evidence_export.py`; `tools/evidence_snapshot.py`; `tools/evidence_export.py`; `scripts/run_health_checker.py`; `scripts/mc_cl1072_export_policy.py`; `tests/test_cl1071_absent_store_evidence.py`; `tests/test_cl1074_reserved_name_snapshot.py`; `tests/test_cl1072_evidence_export.py`; `research/R-CL1071-absent-store-evidence.md`; `research/R-CL1074-reserved-name-snapshot.md`; `research/R-CL1072-evidence-export.md`; `research/R-CL1072-evidence-export.verify.json`; `research/measure_cl1072_export_options.py`; `research/R-CL1072-measure-2026-12-04.txt`; `research/cl1072/`; `adaptive_apex/health/benchmark.py` (door lines, 607f40dd); `tools/fold_clusters.py` (door lines, 607f40dd); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
