@@ -21,7 +21,9 @@ Cost: ~~one estate copy (~5 s) and one nightly (~50 s measured 2026-10-03).~~ *(
 nightly 783 s, 351 s once `artifact_records` read its blobs through one git process; against the
 live stores, as a close's linked tree runs it, the copy took 77 s and the nightly 606 s.
 research/R-CL909-nightly-smoke-budget.md.)* Deliberate;
-the subprocess carries its own ~~14-minute~~ timeout, NIGHTLY_BUDGET_S (CL-597).
+the subprocess carries its own ~~14-minute~~ timeout, ~~NIGHTLY_BUDGET_S (CL-597)~~ *(struck
+2026-12-04, CL-932: the nightly runs through `test_deadline.guarded_run` inside the per-test deadline
+less CLEANUP_S, and a cut names the step it was in; see CLEANUP_S below).*
 """
 
 from __future__ import annotations
@@ -29,12 +31,13 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from adaptive_apex.governance import git_env
+from adaptive_apex.governance import test_deadline
 from adaptive_apex.health import benchmark as bm
 
 REPO = Path(__file__).resolve().parents[1]
@@ -50,7 +53,16 @@ NIGHTLY = REPO / "scripts" / "run_health_checker.py"
 #: data/governance/test_durations.jsonl (that day 368 / 531 / 771 s), so 1,105 s was never 3x a typical
 #: run (CL-932). Not changed by CL-909: against the live stores the nightly now takes 606 s, so 1,105 s
 #: is 1.8x there, and any new figure goes through the four steps (research/R-CL909-nightly-smoke-budget.md).
-NIGHTLY_BUDGET_S = 1105
+#: ~~NIGHTLY_BUDGET_S = 1105~~ *(struck 2026-12-04, F118 / CL-932, session A7, PROVISIONAL R-CL932-1,
+#: research/R-CL932-nightly-smoke-budget-options.md sections 4-7; gate d0f7bc5a PASSED at 97dd9d79:)* the
+#: bound is no longer a speed budget. 82 post-fix runs: 18 whole-test runs over 1,105 s and 2 timeouts, the
+#: nightly alone 931 s on 2026-12-04 with 113 s of steps added since the fix. And the piped
+#: `subprocess.run(timeout=)` did not end a child that held its pipe (the gate's H1). The nightly now runs
+#: through `test_deadline.guarded_run` inside what is left of the per-test deadline, less CLEANUP_S. A slowed
+#: nightly is the per-step budget's to catch (F275-NIGHTLY-STEP-BUDGET, drafted, not built), not this test's.
+#: CLEANUP_S: derived from data, 2x the worst of three measured cleanups (kill, read, remove a real estate
+#: copy: 69.9 s, 58.6 s, 59.3 s), rounded up to 10 s; the factor 2 is a priori (Berndt's cap, the note §5).
+CLEANUP_S = 140
 
 def _remove(path: str) -> None:
     def retry(func, target, _exc):
@@ -63,6 +75,7 @@ def _remove(path: str) -> None:
 
 
 def test_the_real_nightly_runs_clean_in_an_estate_copy():
+    t0 = time.monotonic()
     scratch = tempfile.mkdtemp(prefix="hc_smoke_")
     work = os.path.join(scratch, "estate")
     try:
@@ -75,10 +88,13 @@ def test_the_real_nightly_runs_clean_in_an_estate_copy():
         run_on = "2026-10-03"
         env = git_env.scrubbed(GIT_OPTIONAL_LOCKS="0", PYTHONIOENCODING="utf-8",
                                PYTHONDONTWRITEBYTECODE="1")
-        r = subprocess.run([sys.executable, str(NIGHTLY), "--run-on", run_on, "--seed", "7"],
-                           cwd=work, env=env, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", timeout=NIGHTLY_BUDGET_S)
-        assert r.returncode == 0, f"the nightly did not run cleanly:\n{r.stderr[-1500:]}"
+        bound = test_deadline.remaining_s(time.monotonic() - t0, CLEANUP_S)
+        r = test_deadline.guarded_run([sys.executable, str(NIGHTLY), "--run-on", run_on, "--seed", "7"],
+                                      cwd=work, env=env, bound_s=bound, wall=time.time)
+        assert r["rc"] == 0, (f"the nightly did not run cleanly (rc {r['rc']}, "
+                              f"{'CUT at its bound of ' + str(bound) + ' s' if r['timed_out'] else 'exited'} "
+                              f"after {r['seconds']} s); where its time went: {test_deadline.nightly_reading(r)}\n"
+                              f"{r['out'][-1500:]}")
         ledger = os.path.join(work, "data", "health", "harness_ledger.jsonl")
         tonight = [json.loads(l) for l in open(ledger, encoding="utf-8") if l.strip()]
         tonight = [x for x in tonight if x.get("run_on") == run_on]
