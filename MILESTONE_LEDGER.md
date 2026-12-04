@@ -119478,3 +119478,57 @@ RULINGS: CL-797 RULED by Hussain, *"recommendation taken for 1"* (R-CL797-1: E2-
 FILES. `MILESTONE_LEDGER.md` (this addendum only).
 
 LEFTOVERS: the IBKR support reply, read before R-CL286-3 is recorded further — `RULING CL-286`
+
+---
+
+## Addendum 1613 — F101 / CL-1039 BUILT: the T2 sizer's deployed flat is replayed INTO each fill's charge, so the sizer sizes the path a fill paying rate + flat makes, not that path less an additive approximation (session A4, worktree wt-A4, 2026-12-04)
+
+**Authority.** Dispatched from batch B-2026-12-04 (Hussain, 2026-12-04: *"thats okay create a new batch with those 8"*). The netting itself is RULED (addendum 837, *"yees"*, option a). This build changes its arithmetic, not whether it happens. The row's own cells read `eng | no`.
+
+**The gap (R3).** `evidence_sizing.net_of_fixed_fees` reads *"`returns` with each step's fixed fee subtracted"*, line `out.append(float(r) - f)`. T2's `_budget_for` fed it the paper path replayed exactly at the judge day (`paper_rate.restated_bar_path`, CL-801 T′), then subtracted the deployed flat from the step each fill is on. A fill's charge multiplies equity, so the netted series missed the exact path by g x flat on an exit held over a moving bar, and by flat^2 + 2 x flat x rate on an entry. Two routes charged one fill.
+
+**Measured on the live stores** (derived from data, read only: `data/tester/t2_status.json` as_of 2026-12-04, `t1_state.jsonl` windowed, `telemetry.jsonl` on the current series, judge day 2026-12-04; method `research/cl1039/measure_live_2026-12-04.py`). The three stores are held at snapshot **evidence@f8159e161cab**, taken at 14:26Z the same day, after the 11:00Z measurement (`tools/evidence_snapshot.py take`, run in the live tree because a worktree may not snapshot).
+- 44 T2 rows carry a deployed flat, from 0.0 to 165.05 bps a side.
+- HEAD's additive netting missed the exact path by up to **4.80 bps a step** (S-BG-0239, flat 43.45 bps, 7 fills). On a single entry fill it missed by 3.65 bps (HOLD-PME.AU-1d, flat 165.05 bps).
+- No status moves. S-BG-0238, the one SIZED row, moves its fraction from 0.002116 to 0.002053 (3.0%).
+- **The row's figure was stale (R4 clause c).** It quoted *"about 0.015 bps at the live flats of 8.4 to 10.0 bps"*, which holds for the two fx rows of 2026-10-20 only. The flats have risen as deployed sizes fell to USD 80 to 375.
+
+**Built at 15173e80.**
+- `paper_rate.restate_points` and `restated_bar_path` take `flat_per_side`. Each replayed fill is charged its judge-day rate plus the flat, on its own leg before the legs combine. A value of 0.0 is the replay as before, and a negative or non-finite flat is refused.
+- `evidence_sizing` and `budget_estimator.estimate_budget` take `fees_in_path`. The fee series is checked and RECORDED (`netted_total`, `netted_steps`, and a `netted_basis` saying the fee is IN the path), and never subtracted a second time.
+- `t2_live_run._budget_for` hands the dial's flat to the replay and passes `fees_in_path`. It still writes `fixed_fee_per_side_bps` for `HC.cost.fixed_fee_parity`.
+- `net_of_fixed_fees` is documented as first order only.
+
+**What it does that the check does not require:**
+- entries are exact too (the flat^2 term);
+- a multi-leg strategy is exact per leg, where a 1/n_legs share of the aggregate cannot be once the legs' equities part;
+- one route charges a fill, not two.
+
+**Simulation leg:** `scripts/mc_cl1039_flat_replay.py`, pre-registered in the note's section 10 (sha1 87e2a9d3, recorded before any gate or build code).
+- **Run 1 is VOID.** Its 160-bar worlds sat inside the rules' 252-bar warm-up and never traded. The amendment (section 10.1) was made before run 2, and a PASS now requires worlds with a fill.
+- **Run 2 is a PASS** on seeds 1039, 20261204 and fresh 2381534656. I1 is exact against the REAL engine at rate + flat to 7e-16 in 999, 998 and 999 trading worlds of 1,000. HEAD's route misses by up to 7.36, 6.92 and 7.10 bps a step, and by more than 0.5 bps in 368, 381 and 383 worlds. I3 holds (the twin at flat 0 is bit for bit the rate replay). I4: 0, 0 and 1 status moves.
+- **Plants:** `additive`, `buys_only` and `double` are each RED on both fixed seeds, in 996 to 999 worlds.
+- Records: `research/cl1039/`.
+
+**Research.** `research/R-CL1039-sizer-flat-cross-term.md`, graded.
+- **Morton & Pliska (1995), A:** a fee multiplies wealth at the trade. The decision rests on it.
+- **Arguing the other way:** Novy-Marx & Velikov (2016), A, cited and the formula not read; and arXiv 2101.04113, C. Both use additive netting, a first-order convention that the live flats no longer satisfy.
+- **Agreement and its cause:** the three legs agree. The code and addendum 1538 disagreed because of an unbuilt intent: CL-801 scoped itself to the rate.
+
+**Tests.**
+- `tests/test_cl1039_sizer_flat_exact.py`, new, 10 collected. On HEAD 1eb1feb7, 8 plants were RED (each a missing `flat_per_side` or `fees_in_path`, or the wiring absent) and 2 tests were GREEN (the twin, and the fault stated as a fact about HEAD). After the build, 10 passed.
+- Focused on the synced head f388d76e (`tools/suite_time.py focused --run`, 46 files for 6 paths): focused: 723 collected, 723 passed. Live lane: 2 collected, 2 passed (sealed). Recorded in `research/cl1039/focused_after_fix.txt`.
+- No existing test file edited.
+
+**Drill notes.**
+- `fix_loop.py take` REFUSED CL-1039, *"not a live row in the queue (state absent); only the checker opens rows"*: a door-logged row. The note therefore carries the route, the differential (G1 additive, G2 fill-set mismatch refuted on the store, G3 multi-leg weighting latent and closed by the same build), the gap, the classification and the pre-mortem.
+- `scripts/fix_blast.py --base HEAD` was started at 11:33Z and is RUNNING. It is cited so under amos-assistant's relay of Hussain, 2026-12-04, *"i dont want them sitting idle while we fix the fix_blast"* (CL-1068).
+- The claim waited on A2 / F16 (`paper_rate.py`) and was taken on A2's release. A2's change at bf664a6b touches `fill_instrument` only, and the build re-applied cleanly on it.
+- Classification: inside the delegation interval and no new number.
+
+RULINGS: none yet; none needed. No reading was self-resolved: the flat is 837's, read from the same dial, and the exact replay is 1538's mechanism carrying one more term.
+
+LEFTOVERS: the averaged engine's partial-order flat stays out of the replay, which reads an averaged leg UNMEASURED as before — `LIMIT — reported to amos-assistant`
+LEFTOVERS: impact is still not netted by the sizer, as R-F101 section 5 stated — `LIMIT — reported to amos-assistant`
+
+FILES. Build 15173e80: `adaptive_apex/testing/paper_rate.py`, `adaptive_apex/testing/evidence_sizing.py`, `adaptive_apex/testing/budget_estimator.py`, `scripts/t2_live_run.py`, `tests/test_cl1039_sizer_flat_exact.py` (new), `scripts/mc_cl1039_flat_replay.py` (new), `research/R-CL1039-sizer-flat-cross-term.md` (new), `research/cl1039/` (gate records r1 VOID and r2, `research/cl1039/focused_after_fix.txt`, `research/cl1039/measure_live_2026-12-04.py`). The vault's `05-build/open-items.md` (the CL-1039 Status cell). `MILESTONE_LEDGER.md` (this addendum).
