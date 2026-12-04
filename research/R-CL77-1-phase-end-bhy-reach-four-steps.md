@@ -1,0 +1,139 @@
+# R-CL77-1: how is the ruled phase-end BHY made able to discover anything at the sweep's real m? Four steps (F08 / CL-77, session A8, 2026-12-04)
+
+*Session A8, worktree wt-A8, base e0d69b6c. The build this question gates is CL-77 component (5): every look's
+p-value logged and BHY over the vector at phase end, in `adaptive_apex/research/look_ledger.py` and
+`adaptive_apex/research/shape_hunt.py`. Both are built and not wired (CL-190). R-CL22-1, the fold refit's screen,
+is HELD by Hussain (ledger addendum 1609) and is not touched here. CL-1065 (F217, A10: the shared held-out
+period's wear is unmeasured) is kept in view; this note changes nothing about the holdout.*
+
+**Four-step: step 1 of 4**
+
+## The question
+
+CL-77 (a) was RULED by Hussain on 2026-10-07 (note under ledger addendum 481). Put to him: *"set the budget as
+FULL COVERAGE per phase — every shape on every instrument that passes the cost gate — rather than a fixed count,
+with every look's p-value logged and BHY over the vector at phase end."* His answer: **"yes"**. The same note
+carries the ruling's own reversal condition: *"full coverage costs more trials than BHY carries at useful
+power"*.
+
+Addendum 627 found that the control cannot work as specified at the screen core's default calibration. A
+calibrated p cannot fall below 1/(draws+1), and BHY's bar for a lone discovery among m looks is q/(m·c(m)).
+`shape_hunt.plan_phase` therefore sizes its draws to `look_ledger.draws_needed(m)`. It reports COMPUTE-BOUND
+above `MAX_DRAWS_PER_LOOK = 200_000` and refuses to run with fewer draws. Addendum 627 measured m at 165 to 330
+looks per phase. The sweep's real m is now about fifty times that, as M1 below shows. **R-CL77-1: at that m,
+how is phase-end BHY made reachable without breaking the ruling or the compute?**
+
+## 1. Step 1 — each option broken alone on the stores
+
+### The options
+
+* **O1, raise the draws to `draws_needed(m)` with a fixed count per look.** This is the planner as built, run
+  past its own cap.
+* **O2, sequential Monte Carlo p-values** (Besag & Clifford 1991). Draw until h exceedances or the cap, with
+  h = 10. Report h/L if stopped at draw L, else (g+1)/(cap+1). The cap is `draws_needed(m)` for the phase's
+  forecast m. A null look stops early, and only a look heading for a small p pays the cap. It uses the same
+  null, the same seeded stream and the same statistic as `screen_core.calibrated_p`.
+* **O3, an analytic p for the tail.** The Pesaran-Timmermann normal z for `direction`, already computed as
+  `asymptotic_p` on every direction look. The calibrated p would be kept for the 5% per-look verdict.
+* **O4, a shorter family.** BHY over a month, a week or a day of looks instead of the calendar-quarter phase
+  (`prospecting/phase_calendar.py`, *"phase = calendar quarter; chosen a priori, UNRULED"*).
+* **O5, the ruling's own reversal.** Replace full coverage with a fixed look budget small enough for the
+  planner's 200,000-draw cap.
+
+### The measurement
+
+All on the live tree's stores (`C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod`), read 2026-12-04, by
+`research/measure_cl77_bhy_reach.py` (seed 77, 60 judged daily cells, 5 null position paths each). The record is
+`research/R-CL77-1-step1-measure.json`.
+
+**M1, the sweep's m** (derived from data: `data/trials/kc4_pool.jsonl`, every `SCREEN-` id by its REGISTERED
+date, the phase by `phase_calendar.phase_of`):
+
+| Family | m | c(m) | lone-discovery bar q/(m·c(m)) | draws a fixed count needs |
+|---|---|---|---|---|
+| 2026-Q3 (one phase) | 8,724 | 9.65 | 5.94e-7 | 1,683,924 |
+| 2026-Q4 to date (65 days) | 10,914 | 9.88 | 4.64e-7 | 2,155,528 |
+| 2026-Q4 projected pro rata (92 days) | 15,448 | 10.22 | 3.17e-7 | **3,158,338** |
+| last 30 days | 8,026 | 9.57 | 6.51e-7 | 1,535,810 |
+| busiest calendar month (2026-09) | 7,391 | 9.49 | 7.13e-7 | 1,402,117 |
+
+Screen resolutions in the pool that carry a measured p: **0 of 19,791**. The calibrated sweep (CL-22/76,
+7b1b7ae4) is not yet on the live release, so the vector BHY would read does not exist yet. The pool also
+carries 153 back-dated SCREEN looks dated 2022 to 2026-Q2. Those are replays, and they do not change the
+phase figures above.
+
+From `look_ledger` on the same arithmetic: at the core's 999 draws a lone discovery is reachable only up to
+**m = 15**. Within the planner's 200,000-draw cap it is reachable up to **m = 1,291**.
+
+**M2, the price of a draw** (measured on this tree: `screen_core.calibrated_p` at 999 draws on the 60 cells'
+real dev frames, 600 looks). The figures are **169 µs per draw for `direction` and 163 µs for
+`on_off_calibrated`**. The resample alone (`resample_indices`) is 145 µs, so about 86% of the cost is the
+block index build, not the statistic. A 3-cell smoke run on shorter series read 65 to 76 µs. The cost scales
+with the dev frame's length.
+
+**M3, O2 on null looks** (the same 600 looks, positions independent of returns, so every look is null; cap
+3,158,338):
+
+| Statistic | looks | mean draws | median | p90 | max | ran to cap | sequential p ≤ 0.05 | fixed-999 p ≤ 0.05 | same 5% verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| direction | 300 | **42.4** | 19 | 81 | 1,957 | 0 | 4 | 5 | 297 / 300 |
+| on_off_calibrated | 300 | **41.4** | 18 | 93 | 969 | 0 | 9 | 11 | 296 / 300 |
+
+**M4, O3's tail on real closes** (the 300 direction looks: the spread of the PT z under the estate's own block
+null, 999 draws each):
+
+| Read | Value |
+|---|---|
+| null z standard deviation, p10 / p50 / p90 across cells | 0.923 / 0.975 / 1.027 |
+| the z a lone discovery needs at the projected quarter bar | 4.98 |
+| implied true tail ÷ nominal at that z, p10 / p50 / p90 | 0.11 / 0.51 / 1.94 |
+| analytic p ≤ 0.01 / ≤ 0.001 among 300 null looks | 1 / 0 |
+
+### Each option, broken alone
+
+**O1 breaks on compute.** At the projected quarter m it needs 3,158,338 draws × 166 µs ≈ **525 s per look**.
+Over 15,448 looks that is about **2,250 CPU-hours a quarter, about 24 CPU-hours a day**. That is more than the
+machine has. Even at the smoke run's 70 µs it is about 10 CPU-hours a day. The planner's own cap refuses it:
+`run_phase` raises unless `draws=` is passed, and passing fewer draws makes the control empty (addendum 627's
+"power 0.00 in every world"). Vectorising the resample would cut the 86% index build. It would not cut it by
+the 50× needed, and it changes the seeded stream that the existing CL-22/76 tests pin.
+
+**O2 survives the compute and leaves three breaks.**
+- *The cost is in the edges, not the nulls.* Null looks cost about 42 draws, which is cheaper than today's
+  fixed 999. A look whose true p sits below about h/cap runs to the cap at about 525 s. The real look
+  distribution is UNMEASURED: no look carries a p (M1). R4 (c) applies: that gap explains the absence of a
+  figure and places no bound on it. If 1% of a quarter's looks run to the cap, that is about 22 CPU-hours a
+  quarter, about 15 minutes a day. If 10% do, it is 225 CPU-hours a quarter. The figure must come from the
+  first calibrated week, not from this note.
+- *The cap is fixed before the look; m is known only at phase end.* A look early in a phase is capped at the
+  forecast m. If the phase runs larger, its floor sits above the final bar. The planner already reports this
+  (`reversal_reading`), but O2 alone cannot cure it.
+- *The verdict at 5% moved on 3 to 4 looks in 300 per statistic* against the fixed-999 p. Both are Monte Carlo
+  estimates of one p, so neither is "right"; the disagreement is the resampling risk at the 5% line. It does
+  not touch BHY's decision, which sits five orders of magnitude lower.
+
+**O3 breaks on what it cannot see.** Only `direction` has an analytic p. `on_off_calibrated` has none, and it
+is the statistic of `stretch` and `oscillator_extreme`, 2,900 of the last 30 days' 6,983 looks
+(`research/R-F08-screen-wiring-2026-11-20.md` §3). The tail error at the bar cannot be measured from the null
+without the very draws O3 avoids. 300 null looks and 999 draws each resolve p to 1e-3; the bar is 3e-7. The
+spread that M4 does resolve, a null z standard deviation of 0.92 to 1.03, moves the true tail at z = 4.98 by a
+factor of 0.11 to 1.94. Some of that spread is sampling noise in a 999-draw standard deviation, and none of it
+is a bound. A p whose relative error at the bar is unknown, fed to a step-up procedure, is the failure Phipson
+& Smyth name (step 2).
+
+**O4 breaks on the arithmetic and on the ruling's words.** A month (busiest 7,391) still needs 1.4 million
+draws a look, so a shorter family cures nothing until it is about a week long (about 1,873 looks at the last 30 days' rate, 303,904
+draws, still over the cap) or a day (about 267 looks, 32,928 draws, about 5.5 s a look). The ruling says
+*"BHY over the vector at phase end"*, and the phase is the calendar quarter. The quarter is UNRULED, but five
+ruled mechanisms and 495 (d)'s ratchet read the same boundary, and `phase_calendar` exists so they cannot
+disagree. Redefining the phase for BHY alone gives the estate two phases. Redefining it for everything moves
+the prior ratchet's cadence (ten-phase window, two consecutive phase ends) by a factor of about 90.
+
+**O5 breaks on the ruling.** Fitting the 200,000 cap needs m ≤ 1,291, which is **8% of the projected quarter's
+looks**. Addendum 481 measured that *"budget dominates method — 33% at 240 looks, 55–62% at 640"*. O5 is
+CL-77 (a)'s own reversal condition firing. It re-opens a settled ruling, so it is Hussain's to rule and not a
+build.
+
+**What step 1 leaves standing.** Only O2 keeps the ruling's words, the exact p (no tail model) and a compute
+the machine has. It leaves two things open, both named: the edge-side cost, which is unmeasured until a
+calibrated week exists, and the gap between the cap and the final m.
