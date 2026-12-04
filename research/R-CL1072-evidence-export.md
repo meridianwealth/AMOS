@@ -14,7 +14,7 @@ Session A4, worktree wt-A4, 2026-12-04.
 - **Two choices are left to this note:** the trigger and the retention. They are built PROVISIONAL as
   R-CL1072-1.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — each option, broken alone on our stores
 
@@ -123,3 +123,77 @@ Measured on the live tree's `evidence/live-stores`, read-only:
 1. **The carrier stays zips.** The bundle is the better BACKUP carrier, which is F104's (CL-1072's row names the off-machine copy as missing, but the ask built is the upload export). It goes in the hand-off as a note for F104, not built here.
 2. **Retention gains a reason beyond disk.** The rolling-backup hazard (B) argues for a window longer than the time to notice a corrupted store. Our own record of noticing: the aux hole went unnoticed from 2026-10-29 to 2026-12-04, 36 days. Store-level corruption is watched nightly by the append-only monitor and `store_floor`, which read the live store, not the export. So the export's retention is not the detection window; the branch is the history. That weakens the reason for a long retention: every snapshot stays on the branch, and an export is regenerable from any snapshot commit. **This is the step 1 finding R-A broke on, now with a source.**
 3. **Determinism and the missing pathspec are our own measurements (D), not documented.** The tool must check them, not assume them: the export verifies each zip against the manifest's stores, and names an area that yields nothing.
+
+## 3. Step 3 — the options refined, and the recommendation
+
+### Where each option stands after steps 1 and 2
+
+- **Trigger:**
+  - **T-B is out.** It couples the ledger's commit route to a 21 s zip and a disk, against addendum 411's
+    "modular".
+  - **T-C is out.** It runs up to 7 days stale against a branch that moves almost daily.
+  - **T-D alone is today's gap.**
+  - **T-A stands:** the nightly, when the tip differs from the newest export's.
+- **Retention:**
+  - **R-A is out.** Step 2: the branch is the history, and an export is regenerable from any snapshot commit,
+    so keeping every export buys nothing.
+  - **R-D is out.** It is unbounded on a busy fortnight and empty after a quiet one.
+  - **R-B and R-C stand,** and differ only in N.
+
+### Refinements (no new option: each repairs a break step 1 found in every option)
+
+- **T-A + the tool.** The same function runs from `tools/evidence_export.py` on demand, so an upload after a
+  mid-day addendum need not wait for the nightly. That is T-D's tool joined to T-A's schedule, both already
+  broken alone above; together they leave neither break.
+- **Prune only the tool's own exports.** Every export carries `EXPORT.json` (the tool's marker). Pruning
+  removes only marked folders, oldest first, never the newest. The hand archive
+  (`evidence-live-stores_2026-12-04/`, unmarked) is never touched.
+- **CHANGED.txt reads by date, not against the previous export.** Each export records, per area, a digest of
+  its stores' sha256 values (from the manifest, not the zip bytes) and the date of the export in which that
+  digest last changed, carried from the previous export's `EXPORT.json`. CHANGED.txt lists every area with
+  its last-changed date, the areas that changed since the previous export first. Hussain uploads every area
+  whose date is after his last upload, whatever exports he skipped. This repairs the skipped-upload break.
+- **An area with no tree path in the snapshot is named NOT EXPORTED** in CHANGED.txt and SOURCE.txt, never
+  dropped.
+- **The export root is a parameter.** The tool and the nightly pass
+  `<parent of the live tree>/exports`, refusing outside the live tree, as `take` does.
+
+### The recommendation: T-A + the tool, and R-C with N = 7 (R-CL1072-1, PROVISIONAL)
+
+1. **The trigger, T-A.** It is the only one that keeps the copy current in days without touching the commit
+   route. The tool covers the hour-scale case. From step 1: 32 snapshot days in 54, and one export each.
+2. **N = 7, chosen a priori.** One export a snapshot day keeps about a week. That matches the ruled weekly
+   snapshot cadence (addendum 665), so a week's exports are always on disk beside the branch. At 78 MB each
+   that is about 550 MB against 1.7 TB free.
+   - **Not N = 3:** after step 2 nothing NEEDS an old export, but a person comparing two exports by hand (the
+     way the hand archive was made and read) has a week, not three days.
+   - **Not more than 7:** the branch, not the exports, is the history (step 2). Step 4 tests the choice.
+3. **CHANGED.txt by last-changed date.** This is what makes the export usable when uploads are skipped, which
+   is the case the ask did not state but the measurement shows matters (step 1).
+
+### Settled rulings it touches (checklist item 6)
+
+- **CL-167 (addendum 665):** the snapshot route, the evidence branch and *"ledger citations point at the
+  snapshot"* are unchanged. The export reads the branch and never writes it.
+- **"Never write into the repo or the vault"** (the ask) is held by the export root, which sits outside both.
+
+### The pre-registration's form, fixed here before step 4 runs anything
+
+**The gate** is `scripts/mc_cl1072_export_policy.py`. It replays the REAL branch history, read-only and
+pinned to a tip named in the pre-registration: per-area digests and dates of all snapshots, the nightly export
+at each snapshot day's last snapshot (T-A), and the alternatives T-C (weekly) for staleness.
+
+**Hussain's uploads are drawn per day with probability 1/k, for k in {1, 2, 3, 5, 7}.** That is a priori: the
+row gives no cadence. The draws use fixed seeds and a fresh one.
+
+**The invariants:**
+- **I1, completeness:** at every upload, the areas the policy's CHANGED reading tells him to upload include
+  every area whose digest differs between the export he uploaded last and the one he uploads now.
+- **I2, staleness:** the days the export he uploads lags the branch tip. Reported, for T-A against T-C.
+- **I3, retention:** under N, the share of uploads at which the export he uploaded last is already pruned.
+  Reported, and decisive only if the by-date CHANGED were not adopted.
+
+**The plants:**
+- **RED, `--plant previous`:** CHANGED read against the previous export only. I1 must fail at some k >= 2.
+- **RED, `--plant weekly`:** the T-C trigger. I2's median lag must exceed T-A's.
+- **GREEN, no plant:** I1 holds on every seed at every k.
