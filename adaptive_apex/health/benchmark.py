@@ -2877,8 +2877,13 @@ FAULT_CLASS: Dict[str, str] = {
     # evidence-snapshot citation check cannot evidence an absent store (A11,
     # 2026-12-04, F268)
     "CL-1071": "K05",
+    # design: no export of the evidence branch exists to plant against
+    "CL-1072": "K00:design",
     # the same refusal recorded night after night and escalated by nothing
     "CL-1073": "K12",
+    # a snapshot writer whose git call silently drops a reserved-name path
+    # while the manifest claims it held
+    "CL-1074": "K05",
     # account_sync.DISAGREE holds CASH_MISMATCH against its docstring (cash
     # would gate)
     "CL-1075": "K05",
