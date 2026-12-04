@@ -93,6 +93,15 @@
    "run": "e8cfe2d8-6620-4a30-9f76-f25473849766"
   },
   {
+   "key": "432c53be067f4608",
+   "claim": "The contradiction is DRAFTED as its own fault (the door's dry run conforms, provisional id CL-1079, F249, K05; draft at C:/dev/AdaptiveApex/_drafts/A6_fault_g1_gate_alone_vs_nonrecord.json) and handed to amos-assistant to log, because F249'",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:87a1a5a9",
+   "why": "Commit confirms fault drafted for amos-assistant; draft file exists; id/queue details unchecked",
+   "run": "d80e1420-d83f-4120-90dc-4704b06823b9"
+  },
+  {
    "key": "4d036e5526ca033f",
    "claim": "It skips none of the 3 real ones, and not STAMP_KEY.",
    "verdict": "UNVERIFIABLE",
@@ -245,6 +254,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 24,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "d80e1420-d83f-4120-90dc-4704b06823b9",
+   "cost_usd": 0.19698890000000002,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
    "as_of": "2026-12-04"
   }
  ]
