@@ -119,12 +119,19 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
     var = sum((x - m) ** 2 for x in shortfalls_bps) / (n - 1)
     hw = 1.96 * math.sqrt(var / n)
     # F23 (CL-68, 2026-10-07): the gate is MET on the stopping half-width,
-    # REPORTED at 95%. See `STOP_Z` for why the two differ.
-    stop_hw = STOP_Z * math.sqrt(var / n)
+    # REPORTED at 95%. ~~`stop_hw = STOP_Z * math.sqrt(var / n)`~~ (struck
+    # 2026-12-04, R-F23-1 RULED by Hussain, "switch condition accepted (d)",
+    # F268, session A11): the gate STOPS on the anytime-valid half-width
+    # `containment.uniform_half_width`, the same interval condition (c)
+    # reads. STOP_Z covered the mean at only 0.78-0.94 on skewed shortfalls
+    # (research/R-F268-live-order-path-four-steps.md section 6.2).
+    from adaptive_apex.testing.containment import uniform_half_width
+    stop_hw = uniform_half_width(var, n)
     return PrecisionResult(stop_hw <= limit, n, hw, limit,
                            f"half-width {hw:.3f}bps vs limit "
                            f"{limit:.3f}bps at n={n} (stopping half-width "
-                           f"{stop_hw:.3f}bps at z={STOP_Z:.3f}, re-read "
+                           f"{stop_hw:.3f}bps, anytime-valid "
+                           f"(containment.uniform_half_width), re-read "
                            f"every cycle)")
 
 
@@ -146,6 +153,11 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
 #: gate STOPS on moved. 22.8% (CL-68's own figure) does NOT transfer to
 #: this gate — that measured significance-stopping (addendum 496's
 #: correction holds; Johari et al. 2022 is about stopping on p < alpha).
+#: *Dated note 2026-12-04 (R-F23-1 RULED, Hussain, "switch condition accepted
+#: (d)"; F268, session A11):* `shortfall_ci_gate` no longer stops on this. It
+#: stops on `containment.uniform_half_width`. The constant stays, as the
+#: record of what (d) stopped on until then; the gates that import it
+#: (`scripts/mc_f268_live_order_path.py` and others) read it as that history.
 STOP_Z = 2.5758293035489004
 
 

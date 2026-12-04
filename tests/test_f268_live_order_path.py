@@ -178,9 +178,14 @@ def test_neither_planner_is_enabled_or_imported_by_any_order_path():
 def test_finding_r_f23_1_stop_z_under_covers_on_skewed_shortfalls():
     """FINDING, not a fix (results 683db9e5 §6.2): stopping at the shipped STOP_Z the first time the
     half-width meets a limit set for n* = 60 reports a 95% interval that covers the mean well below
-    0.95 on skewed shortfalls (gate: 0.90 at 1,000 looks). The switch to the sequence width is
+    0.95 on skewed shortfalls (gate: 0.90 at 1,000 looks). ~~The switch to the sequence width is
     Hussain's ruling on R-F23-1; this test should start FAILING, and be retired deliberately, when
-    it is made."""
+    it is made.~~
+
+    *Dated note 2026-12-04 (R-F23-1 RULED, Hussain: "switch condition accepted (d)"; F268, session
+    A11):* the switch is made, and this test does NOT start failing, because it computes STOP_Z's
+    stop itself and never calls the gate. It is kept as the pinned FINDING about STOP_Z, still true.
+    That the gate no longer stops on STOP_Z is pinned by tests/test_r_f23_1_switch.py."""
     from adaptive_apex.testing.promotion_judge import STOP_Z
     rng = random.Random(20261204)
     s = 0.75
