@@ -1,0 +1,269 @@
+{
+ "version": 1,
+ "note": "research/R-F268-live-order-path-four-steps.md",
+ "claims": [
+  {
+   "key": "055d25f9c3f35dff",
+   "claim": "The contradiction with addendum 615's measurement is named. promotion_judge is not changed, and the switch waits on the ruling.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:3e9243ab",
+   "why": "Commit names contradiction with 615, no promotion_judge change, held for ruling",
+   "run": "e046d70f-8290-4855-8abc-53e38281105e"
+  },
+  {
+   "key": "09106b7aa781c617",
+   "claim": "Pooling, fixed here before any prediction: each criterion is judged per distribution and per seed, never pooled across them.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f268_live_order_path.py",
+   "why": "Docstring: judged per seed and per cell, never pooled",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "0e34acceb8cba868",
+   "claim": "E2/E3 and the dead-man switch. The switch stays armed only while an entry rests, as 615 built it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "Dead-man switch behaviour only in note",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "2470479fa5240e30",
+   "claim": "H3 is the shape both RTS 6 (Art 15(6)) and FIA (§1.5, p.9) describe.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "RTS 6 and FIA citations only in note",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "24cab17b6e6c66cc",
+   "claim": "Reason: H1 freezes the BLOCKED_FOREVER class for good (17,849 harness schedules).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "H1 frozen ~1500 in gate; 17,849 unverified",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "3ce432189b9b1323",
+   "claim": "The recommendation falls to Z3, which itself fails at 10 looks on skewed shortfalls.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f268_live_order_path_2026-12-04.txt",
+   "why": "Z3 skew coverage 0.81-0.83 at 10 looks",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "491b5c3e4eb692d4",
+   "claim": "It was run on 2026-12-04 with seeds 20261204, 20261205 and 739954.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f268_live_order_path_2026-12-04.txt",
+   "why": "Record lists the three seeds; 739954 is the 12-04 ordinal",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "4eb4bd53545540ef",
+   "claim": "So the number of distinct looks is the number of fills between the 30 floor and the stop, not the number of hours.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f268_live_order_path.py",
+   "why": "Horizons defined as distinct looks from n=30 floor",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "50a5924c99b83706",
+   "claim": "R-CL809-3 — H3: trade out of a quarantined book only through the bot's operator door. The bot must be halted, an operator named, the reason journaled write-ahead, the order a sell only, sized at no more than the venue's own quantity.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "H3 results clean in gate; door rules note-only",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "5d5a365801ade1f8",
+   "claim": "What overturns it: if step 4 finds Z2's coverage below 0.95 at the look counts the station reaches, the recommendation falls to Z3, which is already shipped as testing/containment.py.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/containment.py",
+   "why": "uniform_half_width ships there; fall-back rule per gate",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "66b82f7f85e25f46",
+   "claim": "R-F23-1 — Z2 stands (z = 2.576 to stop, 95% reported), confirmed only if step 4 shows it holds coverage over the distinct looks the station actually makes. Reason: Z1 is broken on our own figures (0.912 under skew).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "Gate Z1 skew 0.88-0.91, not 0.912; source elsewhere",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "6a9bda685c6e3910",
+   "claim": "Z2: coverage of 0.95 or more at every distinct-look horizon the station reaches, on normal, t3 and skewed shortfalls.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f268_live_order_path.py",
+   "why": "CZ1 requires Z2 coverage >=0.95 at every horizon, cell",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "6c8aba9a03e3f007",
+   "claim": "Z3 costs about 2x the width (S1), which is 2.1–2.4x the fills (615), at a fill rate where nothing has yet reached 30.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "Gate median-n ratio ~1.5x, not 2.1-2.4x",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "7b682ca335b5a380",
+   "claim": "That is fail-closed, and it creates no new number.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "Fail-closed design claim appears only in note",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "7c5044e1047659d8",
+   "claim": "R-F23-1: Z2 is OVERTURNED by CZ1 and CZ3.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f268_live_order_path_2026-12-04.txt",
+   "why": "CZ1 and CZ3 false on all three seeds",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "84cd0730578da598",
+   "claim": "H2 is the Knight pattern (Q1 ¶27) and leaves the order unattributed (Q2 Art 12(3)).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "H2 unattributed in gate; regulatory citations external",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "86c58d725933e099",
+   "claim": "The gate is scripts/mc_f268_live_order_path.py at blob 4f1e57a1, as pinned by e91d586d.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_f268_live_order_path.py",
+   "why": "Bash denied; blob hash and pin commit unchecked",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "8b7f446909831239",
+   "claim": "R-CL809-1 — E3 sequenced. A venue-held stop on every live position, at the level of the strategy's own stop rule, entered in the book before it is sent.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "Recommendation text only in note",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "9517acd4139a1311",
+   "claim": "R-CL809-1: E3 sequenced STANDS.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f268_live_order_path_2026-12-04.txt",
+   "why": "E3 refused 0, quarantines 0, p95 ~30 vs E1 ~250+",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "a0232662224613aa",
+   "claim": "Whether that number stays near the ten that 2.576 roughly covers (S6) is measurable, and step 4 measures it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f268_live_order_path_2026-12-04.txt",
+   "why": "Gate measures coverage at 10/50/200/1000 looks",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "a9cd60ba5d9ac523",
+   "claim": "VERDICT RED, from arm Z alone.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f268_live_order_path_2026-12-04.txt",
+   "why": "Verdict RED; arms X and H criteria true, arm Z false",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "b9c2493de9b4f2a0",
+   "claim": "Z2's one open break, unbounded looks, applies to fills, not hours (§3.1), and is measurable.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f268_live_order_path.py",
+   "why": "Looks measured by fills, coverage reported per horizon",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "ba08334231c14344",
+   "claim": "E1 overshoots by p95 241–366 bps on an hourly read, is blind for hours when our host is (M1, M4), and is blocked while the book is quarantined.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "E1 p95 247-352 within range; blindness claim note-only",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "cef8c33e79698b84",
+   "claim": "That window is open only while the bot is up and acting, so it lasts seconds;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "Only the research note states the window lasts seconds",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "d9d8b6119d594895",
+   "claim": "R-CL809-3: H3 STANDS.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:6b2e27ef",
+   "why": "Commit states E3 sequenced and H3 stand; arm H green",
+   "run": "e046d70f-8290-4855-8abc-53e38281105e"
+  },
+  {
+   "key": "dce43de38251a3cd",
+   "claim": "H4 sells on a suspect picture, against the bot's own rule (live_bot.py:965), and fires about 19.6 times a world on false alarms (451).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "live_bot rule comment found; 19.6 figure not derivable",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  },
+  {
+   "key": "dd5a704f43985a10",
+   "claim": "E2/E3 and the book. The stop is entered into the order book before it is sent, as any order is (write-ahead journal, 615), so account_sync sees it as ours and never as FOREIGN.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "Book-entry design claim only in note; addendum 615 unchecked",
+   "run": "df60b064-d1fb-4736-883b-602638b8f10c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "df60b064-d1fb-4736-883b-602638b8f10c",
+   "cost_usd": 0.36560709999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "e046d70f-8290-4855-8abc-53e38281105e",
+   "cost_usd": 0.21095819999999998,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
+   "as_of": "2026-12-04"
+  }
+ ]
+}
