@@ -1326,6 +1326,37 @@ def session_floor_bars(series, interval: str) -> int:
 
 BARS_PER_YEAR = {"15m": 4 * 24 * 365, "1h": 24 * 365,
                  "4h": 6 * 365, "8h": 3 * 365, "1d": 252}
+#: *Dated note, 2026-12-04 (F217 / CL-1063, session A10):* the sub-day entries
+#: above are the 24/7 count, true of crypto only (the comment this table carried
+#: said so) and read for every class. A session venue's own count is measured by
+#: `series_bars_per_year`, which the cell pipeline now hands the judge; this
+#: table stays as its 24/7 CAP and as the 1d convention.
+
+
+def series_bars_per_year(series, interval: str) -> int:
+    """Bars a year for `series` at `interval`, measured on the series itself.
+
+    F217 / CL-1063. Sub-day: the median bar count over the series' FULL calendar
+    years (its first and last calendar years are partial by construction and are
+    not read), capped at the 24/7 count in `BARS_PER_YEAR`, so a continuous
+    venue reads exactly what it always read. Measured on the live cache
+    2026-12-04: AMD.US 1h 1,994 / 2,004 / 1,950 a year, EURUSD 1h ~6,200,
+    BTC-USD 1h 8,760. A series with no full calendar year reads the table,
+    never a guess; 1d (and any interval without a sub-day count) reads the
+    table's own convention. The same data-derived pattern as
+    `session_floor_bars` (F14 / CL-16)."""
+    table = BARS_PER_YEAR.get(str(interval), BARS_PER_YEAR["1d"])
+    per_day = HUNT_BARS_PER_DAY.get(str(interval))
+    if per_day is None or per_day <= 1.0:
+        return table
+    from collections import Counter
+    per_year = Counter(str(d)[:4] for d, _ in series)
+    years = sorted(per_year)
+    full = [per_year[y] for y in years[1:-1]]
+    if not full:
+        return table
+    full.sort()
+    return min(table, int(full[len(full) // 2]))
 #: The hunt configuration — WHAT to search (intervals per class, the
 #: toll gate multiple, the frequency cap). Research-lane file the
 #: future UI writes; read once per sweep (operator directive
@@ -4896,7 +4927,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         if need > dev_n:
             mark(cell, "infeasible window ex ante", tier=tier, family=family)
             continue
-        bpy = BARS_PER_YEAR[hunt_iv]
+        # F217 / CL-1063: the series' OWN bars a year (a session venue is not 24/7)
+        bpy = series_bars_per_year(series, hunt_iv)
         # ~~`trips_yr = trips_bar / 2 * bpy`~~: the halving converted flips
         trips_yr = trips_bar * bpy
         if max_trips_yr and trips_yr > float(max_trips_yr):
@@ -5384,7 +5416,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             registered_day=run_on,          # CL-916: the run's day, not the data's
             station_strategy=strategy,      # F11 / CL-782: the nested station
             fold_select=_fold_select,
-            bars_per_year=BARS_PER_YEAR[hunt_iv],
+            bars_per_year=bpy,
             capture_per_trip_bps=capture_per_trip * 1e4,
             cost_basis=cost_basis,
             # F01: judgements of THIS cell already on the stores, for the
