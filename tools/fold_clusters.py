@@ -469,7 +469,7 @@ CLUSTERS = (
                   "nothing, the cost-sensitivity pool check cannot tell its "
                   "own writes from the loop's, and the checker reads "
                   "architecture-to-code gaps and never the reverse",
-        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824", "879", "896", "993", "1011", "1018", "1028"),
+        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824", "879", "896", "993", "1011", "1018", "1028", "1068"),
         founded_on=("20", "84", "88", "90", "91", "92"),
         files=("adaptive_apex/health/monitors.py",
                "adaptive_apex/health/plant_weekly.py",
@@ -784,7 +784,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105", "876", "945", "968", "971", "995", "999", "1007"),
+        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105", "876", "945", "968", "971", "995", "999", "1007", "1066"),
         founded_on=("132",),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
@@ -2310,7 +2310,7 @@ CLUSTERS = (
     Cluster(
         key="F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
         mechanism="the judge's overfitting shadow (`research/selection_overfit.py`) has never run the timing-permutation leak reading on the sealed plant store's real pairs, and judging still uses a fixed 25% holdout where R-CL-18's MinTRL-sized rolling window is ruled (register row L28 (a), (d), CR-SELECTION-SHADOW)",
-        rows=("774", "1030"),
+        rows=("774", "1030", "1063", "1065"),
         founded_on=("774",),
         files=("adaptive_apex/research/selection_overfit.py", "adaptive_apex/research/holdout_discipline.py"),
         tier=1,

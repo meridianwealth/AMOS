@@ -2859,6 +2859,16 @@ FAULT_CLASS: Dict[str, str] = {
     # coordinator one-question check counts the CL-926 STATE declaration as a
     # second ask
     "CL-1062": "K05",
+    # a per-interval annualisation table counting 24/7 hours for session-hours
+    # classes, against the data-derived bars per date
+    "CL-1063": "K05",
+    # an unmeasured wear of a shared held-out period: a design gap, not a
+    # fault a planter class names
+    "CL-1065": "K00:design",
+    # a recording tool pairs a ruling's words with the wrong row
+    "CL-1066": "K05",
+    # a precision reading whose noise floor swamps its signal
+    "CL-1068": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
