@@ -119453,3 +119453,6 @@ The launcher stays NOT WIRED: the tick and the move to background sessions are H
 RULINGS: none yet; none needed. R-CL935-1's day window is RULED (addendum 1609, b08508b1); this addendum builds it and lifts the PROVISIONAL of addendum 1582.
 
 FILES. `adaptive_apex/governance/launcher.py`, `tests/test_cl935_launcher.py`, `research/R-CL935-launcher-build.md` (build dd7350f1); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- the launcher is built and NOT WIRED, its tick and the move to background sessions are his acts under R-CL935-1 — `LIMIT — his acts under R-CL935-1`
