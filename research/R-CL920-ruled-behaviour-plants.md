@@ -665,3 +665,12 @@ and the gate's `--module` run above.
 page; reminders fail with their number) agree on an event-raised, reader-judged exit. They DISAGREED once, on
 the live store: the extension as first read raised 574 lines, which the research says a reader ignores; decided
 on the research and the store (one line per question, unseen episodes only), the gate's rule untouched.
+
+### Break test F246-RULED-BEHAVIOUR-UNPLANTED#1
+- attack the check's own claim :: `py -3.14 tools/shadow_exit.py lines --on 2026-12-04` on the live store: the extension as first built raised 574 lines, then 6 after the three refinements in section Build (faf8cb11)
+- include files I did not write :: the nightly's own receipts, `data/health/harness_ledger.jsonl` (evidence@731e55f35aaf), read by `adaptive_apex/health/shadow_exit.py` in both shapes
+- vary the world size :: `py -3.14 scripts/mc_cl920_shadow_exit.py --module adaptive_apex.health.ruled_behaviour`, seeds 920 and 20261203, 400 worlds of 10 to 40 receipts each, GREEN
+- try the obvious fix and show it is wrong :: one line per key, with an episode from a question's first receipt, raised 574 lines on 2026-12-04 (section Build, refinements 1-3, faf8cb11)
+- run it where I did not write the tests :: `tools/suite_time.py focused --run` at base 1eb1feb7: 2,123 collected over 128 files of others' tests, 2,121 passed, the one failure CL-1064 red on the base
+- reproduce on the unchanged code first :: `tests/test_cl1054_shadow_exit.py` on 1eb1feb7: 17 RED where the module or names were absent
+- walk it on the AST, not on a string :: NOT PERFORMED (the rule reads the receipts' recorded text, which is the receipt's own format, not code)
