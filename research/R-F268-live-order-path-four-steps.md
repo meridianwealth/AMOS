@@ -618,3 +618,12 @@ unchanged, and so is the `**Agreement:**` line. **VERDICT RED, from arm Z alone.
   at 10 looks on skewed shortfalls. The contradiction with addendum 615's measurement is named.
   `promotion_judge` is not changed, and the switch waits on the ruling.
 * **R-CL809-3:** H3 STANDS. CH1 and CH2 hold on every seed.
+
+## 9. Step 4c — results of record through the test's own gate, against the pre-registration e91d586d
+
+The run was made through scripts/mc_f268_record_run.py, committed alone at cfc3ae7f after
+e91d586d. It runs the gate under test, scripts/mc_f268_live_order_path.py, only at its pinned
+blob 4f1e57a1. Run on 2026-12-04, seeds 20261204, 20261205 and 739954: exit 1, **VERDICT RED,
+output byte-identical to §6 and §8**. The results of record are §6.1-§6.4 unchanged, and so is
+the `**Agreement:**` line. **E3 sequenced and H3 stand. R-F23-1's Z2 is overturned, and the
+recommendation falls to Z3, held for the ruling.**
