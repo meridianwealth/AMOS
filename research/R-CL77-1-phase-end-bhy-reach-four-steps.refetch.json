@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL77-1-phase-end-bhy-reach-four-steps.md",
+ "rows": [
+  {
+   "key": "69c82d831352da31",
+   "url": "https://arxiv.org/abs/2404.15586v4",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes reported only through tool summary, no verbatim text seen",
+   "run": "4db47897-4fe7-4616-b9f7-42c9bc9268e7"
+  },
+  {
+   "key": "95f459183d53bbcc",
+   "url": "https://arxiv.org/abs/2409.18908v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Seen only via tool summary; third quote may differ ('Note only')",
+   "run": "4db47897-4fe7-4616-b9f7-42c9bc9268e7"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "4db47897-4fe7-4616-b9f7-42c9bc9268e7",
+   "cost_usd": 0.10195399999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}

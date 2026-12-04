@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL1072-evidence-export.md",
+ "rows": [
+  {
+   "key": "1ee2d959051f59c1",
+   "url": "https://git-scm.com/docs/git-bundle",
+   "verdict": "VERIFIED",
+   "why": "All three quotes found; ellipsis elides only a parenthetical",
+   "run": "81c4f643-3df7-436c-9c25-b4a58fb1bedf"
+  },
+  {
+   "key": "75d7dde72d704625",
+   "url": "https://git-scm.com/docs/git-archive",
+   "verdict": "VERIFIED",
+   "why": "Both quotes on page; no reproducibility claim made by page",
+   "run": "81c4f643-3df7-436c-9c25-b4a58fb1bedf"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "81c4f643-3df7-436c-9c25-b4a58fb1bedf",
+   "cost_usd": 0.10062589999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}
