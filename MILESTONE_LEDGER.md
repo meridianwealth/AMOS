@@ -119787,3 +119787,82 @@ FILES. scripts/loop_background.py, tests/test_cl1063_bars_per_year.py, research/
 LEFTOVERS: CL-1065 has no calibrated per-period wear reading with the power the pre-registration asked: run 2's null is recorded for a successor, a fresh pre-registration in its own note — `CL-1065`
 LEFTOVERS: R-d, the §46.9 cut, is with Hussain as a §51 question, never taken in a build — `LIMIT — §51, Hussain's`
 LEFTOVERS: the read-back audit of testing/reentry.py and family_fade_report onto the same held-out period is not finished (step 3.3) — `CL-1065`
+
+## Addendum 1622 — F268 / CL-809: the live order path's three open questions taken through the four steps; E3 SEQUENCED (exit design) and H3 (the operator door) BUILT PROVISIONAL at 0622fb46 as pure planners NOT wired into the live bot; R-F23-1's STOP_Z 2.576 OVERTURNED by its own gate and held, not changed (session A11, worktree wt-A11; 2026-12-04)
+
+**Handed** by amos-assistant from batch B-2026-12-04c. Hussain, addendum 1612 item 5, verbatim: *"build it provisionally as well but make sure it goes through the two way ratchet and the four step method. unpool it"*. CL-809's ruling cell reads *"CL-174's exit design; R-F23-1; hand-trading a quarantined book"*. The R2 check found no disposition of any of the three on the ledger or the vault rows, so none of them is a re-ask.
+
+**The four steps.** All three are in one note, `research/R-F268-live-order-path-four-steps.md`, which reads READY on `tools/ask_readiness.py` (verify 24/24).
+
+| Step | Commit | What it holds |
+|---|---|---|
+| 1 | 8c4f1b3d | Every option broken alone, measured on the live tree's stores by `research/measure_f268_exit_options.py` (below) |
+| 2 | c79ec25a | Sources quoted from full text and graded |
+| 3 | 8c90b846 | The recommendation |
+| 4, pre-registration | c1d71a18 | The first pre-registration |
+| amended | f7a442bd | CZ3, the gate's own precision claim, ADDED after a disclosed smoke run |
+| amended | e91d586d | Pins the gate blob 4f1e57a1 |
+| amended | 0bc6bfed | Names the wrapper gate. The second and third amendments cure my own form errors, which the readiness reader caught |
+| gate | b14b1212 | `scripts/mc_f268_live_order_path.py`, committed alone |
+| wrapper | cfc3ae7f, b21ed873 | `scripts/mc_f268_record_run.py`, committed alone |
+| results of record | 683db9e5 | Seeds 20261204, 20261205, 739954. Every re-run was byte-identical. The raw run is in `artifacts/mc_f268_live_order_path_2026-12-04.txt` |
+
+**Step 1's measurements:**
+* No live order has ever been sent: the T2 station's live-order store does not exist. This was measured 2026-12-04 by `research/measure_f268_exit_options.py` (M5) and recorded in the note's §1.0. A snapshot taken today, evidence@9c9404035f09, reports it absent, and a snapshot cannot hold an absent file.
+* The best strategy holds 7 of the 30 fills it needs.
+* LiveBot has not decided since 2026-05-01.
+* A stop read once an hour overshoots by p95 241-366 bps. The minute series overshoots by p95 21-29 bps, but that is five days of data.
+* The heartbeat had one blind gap of 7.59 h.
+
+**THE THREE RECOMMENDATIONS, with their break-tests.**
+
+* **R-CL809-1 (CL-174's exit design): E3 SEQUENCED.**
+  * The design:
+    * A venue-held stop at the level of the strategy's own stop rule, BOOKED before it is sent.
+    * The strategy exits by CANCEL, CONFIRM, then SELL.
+    * No stop rule means no live entry.
+    * The dead-man switch is never armed over a stop.
+  * Gate arm X, GREEN on every seed and both distances: p95 loss beyond the stop is **25-31 bps for E3 against 247-352 bps for an hourly client stop**. E3 had 0 refused sells and 0 self-quarantines.
+  * The plants read RED: sell over a resting stop (430-931 refusals), stop not booked (self-quarantines), dead-man switch over the stop (p95 55-136 bps).
+  * Sources: Kraken's own pages (B, Kraken sells exchange services): a triggered stop is a taker market order; a resting stop can block the client's exit sell; the switch cancels *"all client orders"*.
+  * Kept breaks:
+    * The cascade tail (GDAX 2017, C) is not modelled.
+    * No stop executes in maintenance.
+    * Whether the switch spares a trigger order is untested. Testing it would be a live order.
+* **R-F23-1 (the precision gate's stopping coefficient): Z2 OVERTURNED; the recommendation falls to Z3.**
+  * Gate arm Z, RED. The shipped `STOP_Z` 2.576 covers the mean at only 0.78-0.94 (CZ1).
+  * It holds its own precision claim at only 0.63-0.69 on t3 and skewed shortfalls (CZ3).
+  * Z3, the shipped `containment.uniform_half_width`, is not clean either: 0.81-0.83 at 10 looks on skew.
+  * **This contradicts addendum 615 §5's 0.98-0.99. The contradiction is named, not resolved** (R4 clause (a)).
+  * Singham & Schruben, 2.576's grade-A basis, could NOT be re-read in full text this run.
+  * **Nothing is changed in `promotion_judge`.** Z3 would move a figure in a promotion decision path (drill step 6), so the switch is his ruling. No strategy has reached the 30 floor, so no promotion has rested on 2.576. The finding is pinned by `test_finding_r_f23_1_stop_z_under_covers_on_skewed_shortfalls`.
+* **R-CL809-3 (hand-trading a quarantined book): H3, the operator door.**
+  * The design:
+    * The bot is HALTED.
+    * The operator is named, and the reason is journaled first.
+    * SELL only, sized from the VENUE's position, never more than it holds.
+    * A hand trade at the venue's website is named UNATTRIBUTED, never silently adopted.
+  * H1 (frozen) and H4 (auto-flatten) are refused.
+  * Gate arm H (policy logic on a priori rates), GREEN: H3 0 frozen, 0 oversell, 0 unattributed. The plants read RED: H1 1,487-1,515 frozen; H4 2,501-2,524 sells on false alarms; H2 unattributed and oversold.
+  * Sources: Knight 2013 (C); RTS 6 Art 12(3), 15(6) and 17 (law); FIA 2024 (C); IBKR client-0 visibility (B). Bainbridge 1983 argues the other way.
+
+**THE BUILD (0622fb46), PROVISIONAL and NOT ENABLED.**
+* `adaptive_apex/runtime/exit_plan.py` and `adaptive_apex/runtime/operator_flatten.py` are PURE planners. They return actions and send nothing.
+* No module of `adaptive_apex/` or `scripts/` imports either one, and that is pinned by a test. Each carries `ENABLED_ON_LIVE_BOT = False`.
+* What each mechanism does that the gate did not require: it is the scored policy as code, with its own reader (`violations`), so the wiring, once ruled, carries the rules rather than re-deriving them.
+* `tests/test_f268_live_order_path.py`, 21 tests: each plant alarms and each healthy twin stays quiet, on seeds 20261204, 20261205 and the run day's ordinal. On HEAD without the modules the file errors at collection (RED).
+* `adaptive_apex/scenarios/decline_staleness.py`: the declines were re-read for the two modules. HARVEST NIL: no DeclineEvidence of either harness names an exit, stop, quarantine or operator act. C3-4, D4-3, D4-1 and D1-4 stay blocked or order-gated. VERIFIED_ON moves to 2026-12-04, with the old value struck.
+* **The claim's ruling check was OVERRIDDEN, and here is why.** The claim gate does not admit a provisional build on a live-order row (ledger 0766b79b). Hussain's word in addendum 1612 admits this one. My own attempt to override it was refused by the session's permission classifier. **Hussain ran both claim commands himself** (three files, then `decline_staleness.py`).
+
+**SUITE.**
+* Focused set (`tools/suite_time.py focused --scanners --run`, three changed paths): **897 collected, 893 passed, 1 failed, 3 errors.**
+  * The 3 errors (`test_cl397_cl581_citation_reading` twice, `test_cl907_import_check_blind_spot` once) do not reproduce: 16 of 16 pass on the same tree, with and without my files.
+  * The 1 failure was mine (`test_decline_staleness`) and is cured above.
+* After the cure, `tests/test_f268_live_order_path.py` and `tests/test_decline_staleness.py` read **29 collected, 29 passed**.
+* fix_blast was not run. It is broken (CL-1068), and Hussain's word says not to hold on it.
+
+RULINGS: none taken. Three provisionals go to Hussain through amos-assistant, each with its break-test: R-CL809-1 (E3 sequenced), R-F23-1 (Z2 overturned, Z3 recommended, nothing built), R-CL809-3 (H3). Enabling any of it on the live bot is his ruling on each.
+
+FILES. `research/R-F268-live-order-path-four-steps.md` (new, with its `.verify.json`); `research/measure_f268_exit_options.py` (new); `scripts/mc_f268_live_order_path.py` (new); `scripts/mc_f268_record_run.py` (new); `artifacts/mc_f268_live_order_path_2026-12-04.txt` (new); `adaptive_apex/runtime/exit_plan.py` (new); `adaptive_apex/runtime/operator_flatten.py` (new); `adaptive_apex/scenarios/decline_staleness.py` (dated note and two surface entries); `tests/test_f268_live_order_path.py` (new, 21); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: R-CL809-1 enabling and wiring wait on his ruling — `RULING CL-809`; R-F23-1 switch of condition (d) to the sequence width waits on his ruling — `RULING CL-809`; R-CL809-3 enabling and an operator command wait on his ruling — `RULING CL-809`; CL-809 (b) the cash ledger leg, (d) classify_outage's caller and a neutral probe, (e) IBKR's resting-order echo, none built — `CL-809`
