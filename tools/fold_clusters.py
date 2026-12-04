@@ -991,7 +991,7 @@ CLUSTERS = (
     Cluster(
         key="F58-TRACKED-LIVE-STORES",
         mechanism="live daemon stores tracked by git are rewound by whole-tree git operations in a shared tree",
-        rows=("167", "237", "240", "253", "264", "265", "404", "636", "637"),
+        rows=("167", "237", "240", "253", "264", "265", "404", "636", "637", "1071"),
         founded_on=("167",),
         files=("scripts/daemon_manager.py", ".gitignore"),
         tier=2,

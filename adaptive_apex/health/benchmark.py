@@ -2874,6 +2874,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1068": "K05",
     # design: no reservation mechanism for the next ledger addendum number exists to plant against
     "CL-1069": "K00:design",
+    # evidence-snapshot citation check cannot evidence an absent store (A11,
+    # 2026-12-04, F268)
+    "CL-1071": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
