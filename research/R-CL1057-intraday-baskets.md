@@ -443,3 +443,12 @@ because of cost.** At fx 1h, H2 cannot tell cost from no edge. Read honestly, th
     single stocks and FX crosses at 0.17-0.20% a round trip, not a future at a tick.
   - At fx 1h, the gate's own plant shows the failure is no gross edge, not cost.
 - The re-open conditions are measurements, and the gap is Hussain's to rule.
+
+## 7. The fold's break test (2026-12-04, after the fold 03d4e808)
+
+### Break test F176-MULTI-INSTRUMENT-LANE#1
+- attack the check's own claim :: `research/cl1057/gate_run_subday_cost.json` (PLANT_ZERO_COST did NOT fail at fx 1h: the gate's H2 there reads "no gross edge", not cost, and the RED is kept in section 6; PLANT_DIVERSIFIED broke H1 at three families, so H1 can fail)
+- include files I did not write :: `adaptive_apex/research/basket_lane.py` (A3's CL-697 lane, its `basket_returns` and `member_cost` run unchanged by the gate) and `scripts/loop_background.py:2755` (the judge's cost door, whose sqrt(252) annualisation is CL-1061)
+- vary the world size :: `research/cl1057/measure_step1.out.json` (all 7,049 judged cells across four classes and five bar sizes) and `research/cl1057/gate_run_subday_cost.json` (two lanes of 3 and 2 members, three bar sizes, 5 to 13 families each)
+- try the obvious fix and show it is wrong :: `research/cl1057/gate_run_subday_cost.json` (the obvious fix, "a basket diversifies its cost away", is PLANT_DIVERSIFIED, and it puts a basket below its cheapest member on the real code path)
+- find the dated entry; never a draft, never chat :: `b08508b1` (ledger addendum 1609, the ruling "recommendation taken") and `619f427f` (ledger addendum 1610)
