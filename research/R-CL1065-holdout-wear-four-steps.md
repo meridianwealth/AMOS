@@ -291,3 +291,9 @@ again on the same reading. What the evidence points to, for a FRESH pre-registra
 a per-period null drawn on the period ITSELF (fresh random rules re-scored on that period's own held-out
 bars, so the correlation is in the null), in place of a per-use rate. R-d (the cut itself) is raised to
 Hussain as a §51 question, with this note as evidence. The reading is not one to rest a "not worn" on today.
+
+*Dated note, 2026-12-04 (session A10), after `tools/refetch_check.py`'s independent run
+(`R-CL1065-holdout-wear-four-steps.refetch.json`):* all four external rows of section 2 read **SUMMARY-ONLY**.
+The checker saw their quotes only through a fetch tool's summary, so section 2's PRIMARY depth is
+unconfirmed verbatim, and the rows are listed for Hussain by the record's own rule. The verdict does not lean
+on them: NOT ADOPTED rests on the pre-registered simulation (section 5) and the store measurements, grade D.

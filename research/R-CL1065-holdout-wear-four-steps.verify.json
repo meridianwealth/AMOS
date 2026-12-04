@@ -1,0 +1,411 @@
+{
+ "version": 1,
+ "note": "research/R-CL1065-holdout-wear-four-steps.md",
+ "claims": [
+  {
+   "key": "069691f7a71a9af7",
+   "claim": "Simulation leg: scripts/mc_cl1065_holdout_wear.py (R24 literal; run at 4d5aba11, output research/R-CL1065-gate/run_4d5aba11.json, seeds 1065, 20261204 and fresh 2026120414).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/run_4d5aba11.json",
+   "why": "seeds 1065, 20261204, 2026120414 present; script exists",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "083cc1ce3c27ccfe",
+   "claim": "Small N per cell: a median of 4 uses per period, so a per-period reading is mostly UNREADABLE.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step1_run.log",
+   "why": "windows median 4 uses",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "0ad188d407042282",
+   "claim": "Agreement: the legs agree that reuse is harmless only without read-back, and that per-cell counting cannot see a period's uses: the literature (Dwork et al.) by definition, the code by the per-cell keys, and the simulation by P-WORN's 6–10x",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-holdout-wear-four-steps.md",
+   "why": "legs-agreement claim is interpretive, note-only",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba"
+  },
+  {
+   "key": "0d3e30ae194c9e9f",
+   "claim": "What failed, and why (the finding, R3):",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-holdout-wear-four-steps.md",
+   "why": "heading only; finding is note's own",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba"
+  },
+  {
+   "key": "1c436debf4a4ef85",
+   "claim": "Verdict by the pre-registered rule: NOT ADOPTED. Both clauses failed on every seed. p0 (T-FRESH's single use pass rate, measured in the gate) = 0.045.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/run_4d5aba11.json",
+   "why": "verdict NOT ADOPTED, all rules false, p0 0.045",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "1f58c5cf5936c155",
+   "claim": "The count of passes is therefore overdispersed against Binomial(U, p0), and a non-adaptive period crosses the bound in up to 13.5% of draws.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/run_4d5aba11.json",
+   "why": "max T-FRESH flag share 0.135 at U=200",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "202245436b7032a3",
+   "claim": "Dropped here: it changes what the judge reports, which is a new number in a decision path (HALT), and §46.9's held-out is §51's.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-holdout-wear-four-steps.md",
+   "why": "only the research note states it",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21"
+  },
+  {
+   "key": "20df5e22c0e978a4",
+   "claim": "U: 200; bound (passes reading WORN): 17; T-FRESH flagged (≤ 5% required): 11.5–13.5%; P-WORN flagged (≥ 90% required at 64, 200): 78.0–78.5%; mean passes fresh / worn: ~9.9 / ~96",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/run_4d5aba11.json",
+   "why": "U=200 ranges, bound 17, means match record",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "22687c091e937244",
+   "claim": "Measured by research/R-CL1065-gate/step3_measure.py (read-only, live root, 2026-12-04); output research/R-CL1065-gate/step3_run.log.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step3_measure.py",
+   "why": "read-only script on live root; log exists",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "2691607106f6dd77",
+   "claim": "The boundary is int(total * (1 - 0.25)), so as a series grows the held-out period moves forward and overlaps, but is not identical to, the one that failed.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/holdout.py",
+   "why": "index = int(total * (1.0 - fraction)), fraction 0.25",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "28a3052a292c8dd5",
+   "claim": "R-a (as built): per-cell read counts only.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-holdout-wear-four-steps.md",
+   "why": "only the research note states it",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21"
+  },
+  {
+   "key": "2c6e204a5c51d0ea",
+   "claim": "NULL-plant final rate 2 of 192 (0.0104), so 74.0 false finals expected and the bound is 96.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/run_4d5aba11.json",
+   "why": "2/192, 0.0104, expected 74.0, bound 96",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "3b20cbe4665027a0",
+   "claim": "Not built; a §51 amendment, raised to Hussain with this note as its evidence, never taken with a build (R3).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-holdout-wear-four-steps.md",
+   "why": "only the research note states it",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21"
+  },
+  {
+   "key": "3f1700c55adfa1a4",
+   "claim": "By run month (the largest): September 5.7% / 6.9% / 3.5% / 0.5%;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step3_run.log",
+   "why": "2026-09 row matches",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "445ce14421df2e95",
+   "claim": "U: 20; bound (passes reading WORN): 5; T-FRESH flagged (≤ 5% required): 0.5–2.0%; P-WORN flagged (≥ 90% required at 64, 200): 19–24.5% (not a criterion); mean passes fresh / worn: ~1.0 / ~2.8",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/run_4d5aba11.json",
+   "why": "U=20 ranges, bound 5, means match record",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "630ca54f0b9e1557",
+   "claim": "CL-774's retry reads a held-out FAILURE back, then requires a block of NEW bars before a counted retry.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/loop_background.py",
+   "why": "FAILED cell retries only behind MinTRL-sized block",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21"
+  },
+  {
+   "key": "6cbcba8b628ac7b4",
+   "claim": "The binomial count is the wrong null for reuse of ONE period. Uses of one held-out period share its single noise path, so their passes are CORRELATED.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-holdout-wear-four-steps.md",
+   "why": "interpretive claim, only research note supports",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba"
+  },
+  {
+   "key": "79d86a17ed034256",
+   "claim": "A settled ruling it re-opens: none. §46.9's fraction is untouched, and R-CL774-1 (d)'s retry is counted, not changed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-holdout-wear-four-steps.md",
+   "why": "only the research note states it",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21"
+  },
+  {
+   "key": "820289328cf83c34",
+   "claim": "Store replay (reported, not a criterion): 7,108 judged, 57 final passes;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/run_4d5aba11.json",
+   "why": "replay judged 7108, final_passes 57",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "885854f5f77e2737",
+   "claim": "uses, held-out door passes and judged final passes, against the expected false finals at the judge's own NULL-plant rate with a binomial upper bound;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-holdout-wear-four-steps.md",
+   "why": "only the research note states it",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21"
+  },
+  {
+   "key": "88d8c6bf6ca29bd1",
+   "claim": "Today it reads NOT WORN in aggregate: 57 judged passes against ~74 expected from noise.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step1_run.log",
+   "why": "57 observed vs 74.0 expected",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "8b34b7abf4ab8554",
+   "claim": "Per held-out period (instrument, interval, boundary as derived from data.consumed and performance.holdout.n):",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-holdout-wear-four-steps.md",
+   "why": "only the research note states it",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21"
+  },
+  {
+   "key": "8e2d71c72fbb250e",
+   "claim": "Cost differences: none; the held-out door is cost-free (sample sufficiency).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-holdout-wear-four-steps.md",
+   "why": "only the research note states it",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21"
+  },
+  {
+   "key": "961f26719d80df25",
+   "claim": "November 1.0% / 5.8% / 5.2% / 0%;",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step3_run.log",
+   "why": "2026-11 row matches",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "9f1df1aa1759034a",
+   "claim": "Step 1's 1st-use rate of 2.28% is an artefact of my own measurement. step1_measure.py sorted each period's rows as tuples (run_on, door, final), so rows sharing a run_on (one sweep writes many) were tie-broken by the door's STRING, and \"FAI",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step1_measure.py",
+   "why": "tuple sort puts FAILED first; 33/1448 = 2.28%",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "a3c84a8fedb4314e",
+   "claim": "This IS a read-back onto an overlapping period, bounded by the MinTRL block (R-CL774-1 (d)).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/loop_background.py",
+   "why": "retry blocked by MinTRL-sized block; boundary overlaps",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21"
+  },
+  {
+   "key": "a57540d255cd0bf9",
+   "claim": "Dated note, 2026-12-04 (session A10), after tools/refetch_check.py's independent run (R-CL1065-holdout-wear-four-steps.refetch.json): all four external rows of section 2 read SUMMARY-ONLY.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1065-holdout-wear-four-steps.md",
+   "why": "refetch json not found; SUMMARY-ONLY absent",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba"
+  },
+  {
+   "key": "a9c8880a60977273",
+   "claim": "A failed row was therefore always counted first.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step1_measure.py",
+   "why": "sorted tuples with door string; FAILED < PASSED",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b3e283093924a18d",
+   "claim": "By family it is mixed: some rise (divergence 0% → 14% → 17%, stoch_rsi 4.8% → 9.2% → 14.9%), others fall (ts_momentum 8.1% → 5.2% → 1.5%, ma_crossover 3.8% → 5.0% → 2.0%).",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step3_run.log",
+   "why": "all four family trajectories match log",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "b62d199c713e5213",
+   "claim": "U: 64; bound (passes reading WORN): 8; T-FRESH flagged (≤ 5% required): 5.5–8.0%; P-WORN flagged (≥ 90% required at 64, 200): 55.5–61.5%; mean passes fresh / worn: ~3.3 / ~19.4",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/run_4d5aba11.json",
+   "why": "U=64 ranges, bound 8, means match record",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "bb6a72aada4e191e",
+   "claim": "With step 1's aggregate (0.80% judged final passes against 1.04% on NULL plants), no wear in the dangerous sense is visible today. That is a reading of what has happened.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step1_run.log",
+   "why": "57/7108=0.80%; NULL plants 2/192=1.04%",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "df530f15013a6b59",
+   "claim": "What the evidence points to, for a FRESH pre-registration and never in this act: a per-period null drawn on the period ITSELF (fresh random rules re-scored on that period's own held-out bars, so the correlation is in the null), in place of ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-holdout-wear-four-steps.md",
+   "why": "recommendation text, no primary source",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba"
+  },
+  {
+   "key": "e4a67f648578967c",
+   "claim": "There is no consistent rise with order of use within a stratum. The 21+ band is about 0% everywhere, and those are a few periods (DOGE-USD.CC sub-day and similar), so an instrument effect is not separable from an order effect.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step3_run.log",
+   "why": "21+ near 0; mixed trends; Aug rises, caveat",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "e7b492ee0919e62a",
+   "claim": "October 13.0% / 8.5% / 11.8% / 0%.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step3_run.log",
+   "why": "2026-10 row matches",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "ee5f89437f00dc73",
+   "claim": "By convention version: version None 6.2% / 7.8% / 6.3% / 0.4% (1st / 2–5 / 6–20 / 21+); version 1 1.0% / 5.0% / 5.3% / 0%.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step3_run.log",
+   "why": "version None and 1 rows match exactly",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "efcef66b79aa89f9",
+   "claim": "This applies equally to step 1's aggregate comparison (57 against ~74), which therefore stands as a description and NOT as evidence of \"no wear\".",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/run_4d5aba11.json",
+   "why": "57 vs 74.0 expected in replay block",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f42e780d8d975ac6",
+   "claim": "Sorted by run_on alone (stable, in store order), the 1st-use rate is 79 of 1,448 (5.5%), against 7.3% for the 2nd–5th and 6.1% for the 6th–20th uses.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/step3_run.log",
+   "why": "79/1448=5.5%; 2-5 is 7.38%, 6-20 6.1%",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f7b228f53f1403e4",
+   "claim": "R-b is NOT adopted and nothing is built.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/run_4d5aba11.json",
+   "why": "verdict NOT ADOPTED recorded; nothing-built unchecked",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "f959ab1db3ad3293",
+   "claim": "Step 4 pre-registers the gate: a planted WORN period (candidates steered by earlier held-out answers) must read worn, and a FRESH twin (the same number of non-adaptive uses) must read fresh.",
+   "verdict": "LEAD",
+   "said": "VERIFIED",
+   "file": "research/R-CL1065-gate/run_4d5aba11.json",
+   "why": "R24 P-WORN and T-FRESH, prereg e098dabb",
+   "run": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "override": "the checker read VERIFIED on a note-only source"
+  },
+  {
+   "key": "fe52e20938c8590c",
+   "claim": "Adaptive wear is visible in the MEAN (6–10x more passes) but bimodal per period. The hill-climb either takes off or stalls, so a per-period count misses up to 44% of worn periods at U = 64.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1065-gate/run_4d5aba11.json",
+   "why": "ratios fit, bimodality and 44% not recorded",
+   "run": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "1612554d-5822-420e-9f0f-c2913cf7ad21",
+   "cost_usd": 0.3464967000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "2360fa2a-2694-4bf5-a3f7-12de073eb7ba",
+   "cost_usd": 0.3041594,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-04"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1065-holdout-wear-four-steps.md",
+ "rows": [
+  {
+   "key": "46fb37e1cffc20d9",
+   "url": "https://otexts.com/fpp3/accuracy.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote reported in two segments by summarizer only",
+   "run": "7fbb7f5e-ca8e-41de-8208-8e603be47b4b"
+  },
+  {
+   "key": "5d345043d28bd706",
+   "url": "https://arxiv.org/html/1506.02629",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via summarizer; Thresholdout sentence truncated, paraphrased",
+   "run": "7fbb7f5e-ca8e-41de-8208-8e603be47b4b"
+  },
+  {
+   "key": "61d6877e2a9bd4d4",
+   "url": "https://www.man.com/maninstitute/backtesting",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported by summarizer; no raw page text seen",
+   "run": "7fbb7f5e-ca8e-41de-8208-8e603be47b4b"
+  },
+  {
+   "key": "8e3f48089e567f61",
+   "url": "https://arxiv.org/html/1502.04585",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes via summarizer only; theorem bound paraphrased, not verbatim",
+   "run": "7fbb7f5e-ca8e-41de-8208-8e603be47b4b"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "7fbb7f5e-ca8e-41de-8208-8e603be47b4b",
+   "cost_usd": 0.1320687,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
