@@ -10,6 +10,8 @@ period's wear is unmeasured) is kept in view; this note changes nothing about th
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 ## The question
 
 CL-77 (a) was RULED by Hussain on 2026-10-07 (note under ledger addendum 481). Put to him: *"set the budget as
@@ -189,3 +191,105 @@ below the bar silently empties the control.
 * **O4's online form breaks on dependence.** SAFFRON and LORD are not guaranteed under positive dependence, and
   the store already simulated LORD on CL-697's worlds and found it dominated (`research/R-CL697-sample-size-and-basket.md`).
   `trend` and `stretch` on one instrument are not even PRDS (look_ledger's docstring). O4 stays broken.
+
+## 3. Step 3 — refine, and the recommendation
+
+### What the refinements had to cure
+
+Step 1 left O2 standing with two named breaks: the edge-side cost was unmeasured, and the cap was fixed before
+m was known. Step 2 added a third: Fischer et al.'s point that the saving reaches nulls only, and Sandve et al.'s
+measured case that a cap below the bar *"missed all significant results"*. One more break comes from step 1's own
+M3: started from draw 1, the sequential p moved the per-look 5% verdict on 3 to 4 looks in 300. That verdict is
+the CL-22/76 screen built at 7b1b7ae4. Its fold half, R-CL22-1, is HELD by Hussain until its leak check runs
+(addendum 1609). **A refinement that moves the sweep's 5% verdict would move a held thing, so it is out.**
+
+### The edge side, measured
+
+**E1** (derived from data: `research/measure_cl77_edge_side.py`, record `research/R-CL77-1-step3-measure.json`).
+The data are the same 60 judged daily cells' real closes and every sweep family whose shape has a declared
+statistic. Positions come from the sweep's own `rs.SINGLE` at each family's first grid candidate, on dev rows
+only. Each look ran Besag & Clifford with h = 10 to a diagnostic cap of 20,000 draws:
+
+| Shape | looks | mean draws | unstopped at 20,000 (p below about 5e-4) |
+|---|---|---|---|
+| breakout | 252 | 40.6 | 0 |
+| ma_cross | 240 | 43.3 | 0 |
+| oscillator_extreme | 180 | 293.6 | 1 |
+| calendar | 120 | 754.2 | 3 |
+| trend | 186 | 1,214.6 | 7 |
+| stretch | 412 | 1,415.3 | 21 |
+| **all** | **1,390** | 700.0 (median 21) | **32 (2.3%)** |
+
+The core refused 170 more looks (persistence, or no sample on a side), and each is counted, never given a p.
+The first candidate understates the sweep's dev-fitted selection, so 2.3% is a floor on the share of real
+looks heading for a small p, not a ceiling. *Reading, not decided here:* `stretch` at 21 of 412 below about
+5e-4 is roughly a hundred times the null rate. That is either real reversal edges or a block null that misses
+something on that shape. R4 (c) applies: this note measured the count, not its cause.
+
+**Cost, as an upper bound.** Count every unstopped look as running to the projected quarter's full cap,
+3,158,338 draws at 166 µs, about 525 s. That gives 2.3% × 15,448 ≈ 355 looks × 525 s ≈ **52 CPU-hours a
+quarter, about 34 minutes a day**. O1 would cost 2,250 CPU-hours a quarter.
+
+**E2, a resumed stream equals an uninterrupted one.** Save a `numpy` generator's `bit_generator.state` (175
+bytes of JSON) at draw 1,000 and resume it to 3,000. The exceedance count equals a straight 3,000-draw run
+(489 and 489).
+
+### The refined options, each broken on the stores
+
+* **O2a, Besag & Clifford from draw 1, cap at the forecast m.** This breaks on the held thing: it replaces the
+  999-draw p that the sweep's 5% verdict reads (M3, 3 to 4 flips in 300). Out.
+* **O2b, a phase-end top-up that re-reads the cache.** This breaks on the vendor. `adaptive_apex/series/fingerprint.py`
+  records it, measured 2026-10-16: *"40 of 74 `.US` pairs fetched on two days differ on their shared history,
+  22 by a back-adjustment"*. A stream resumed on restated bytes is a different test, not a continuation. Out.
+* **O2c, the recommendation, set out below.** The 999 draws are kept exactly as they run today, the same seeded
+  stream is continued sequentially for the phase-end p only, the frame is snapshotted for any look that
+  continues, the look is capped at the forecast m, and it is topped up at phase end from the snapshot.
+  - *Broken on the 5% verdict:* it cannot move. The first 999 draws, their stream and their `(b+1)/(999+1)`
+    p are untouched, so the CL-22/76 screen and the held R-CL22-1 read what they read today, bit for bit.
+  - *Broken on validity:* a look whose first 999 draws already hold h = 10 exceedances keeps its fixed p,
+    which is valid (Phipson & Smyth). Otherwise the stream continues until the h-th exceedance at draw L,
+    reporting h/L, or to the cap, reporting (g+1)/(cap+1). For any t below h/999 (about 0.01), the event
+    {p ≤ t} is "fewer than h exceedances in the first ⌈h/t⌉−1 draws". That is exactly plain Besag &
+    Clifford's event, whose estimate *"is unconditionally valid"* (Stoepker & Castro §3.3). BHY's bar sits
+    below 1e-6, far inside that range. Valid inputs under arbitrary dependence keep BY Theorem 1.3's level.
+    This is an argument, not a measurement: the gate must test it.
+  - *Broken on the cap:* the cap is `draws_needed(m̂)`, where m̂ is the larger of the last complete phase's m
+    and the current phase's pro-rata m, times 1.5. The 1.5 is chosen a priori: Q3 to Q4 grew 1.77× on the
+    pro-rata projection, so 1.5 on the larger of the two already covers Q4. **The cap decides nothing.** At
+    phase end, every look still unstopped at its cap is resumed from its saved generator state and its
+    snapshot to `draws_needed(m_final)`. By E2 that equals Besag & Clifford run straight to the final cap. The
+    cap only spreads the compute across the quarter. A top-up that cannot run (a lost snapshot) keeps its
+    capped p, counts in m, and is named in the phase control. It is never dropped.
+  - *Broken on storage:* the snapshot is the dev frame's returns and positions as float arrays, taken only
+    for looks that continue past 999. At about 3,000 bars that is about 48 KB each. 2.3% of 15,448 is about
+    17 MB a quarter.
+  - *Broken on cost:* each look costs 999 draws as today, plus a continuation only where the first 999 draws
+    held fewer than 10 exceedances. The upper bound is the E1 figure above, about 52 CPU-hours a quarter.
+
+### The seven pre-adoption checks, on O2c
+
+| Check | Reading |
+|---|---|
+| reused holdout | none. The continuation reads the same `DevFrame`, which `dev_frame` builds from dev rows only. CL-1065's held-out wear is untouched: no look reads a held-out bar. |
+| hindsight labels | none. The phase-end top-up reads the look's own saved frame and stream, not anything later. |
+| small N per cell | the BHY p rests on h = 10 exceedances or the full cap. Its relative error at stopping is about 1/√10. Near the bar a look runs to the cap, where the estimator is Phipson & Smyth's exact one. |
+| uncounted trials | none added. The continuation and the top-up are the same look under the same trial id. A failed top-up still counts in m. |
+| cost differences | none. This is compute, not trading cost. |
+| a settled ruling it re-opens | none. It keeps CL-77 (a)'s full coverage, the per-look calibrated p and BHY at phase end. CL-76's 5% verdict is untouched, and R-CL22-1 stays held. h = 10 has a cited basis (Sandve et al.: *"suggest setting h=10 or 20"*). The ×1.5 headroom decides no verdict. |
+| an existing module it duplicates | none. It extends `screen_core.calibrated_p`'s own loop and `shape_hunt`'s draw sizing, and adds no second calibration. |
+
+### The recommendation
+
+**Recommend O2c.** Keep the 999-draw calibrated p and its 5% verdict exactly as built. Continue the same seeded
+stream sequentially (Besag & Clifford, h = 10) for the phase-end p only. Cap it at `draws_needed(1.5 × m̂)`,
+snapshot the frame of any look that continues, and at phase end resume every capped look to
+`draws_needed(m_final)` from its saved state. Feed BHY the continued p, with a failed top-up counted at its
+capped p.
+
+The reason in one line: it is the only option that makes the ruled control able to discover anything at the
+sweep's real m (O1 needs 24 CPU-hours a day, O5 cuts coverage to 8%). It costs at most about 34 minutes a day,
+and it moves nothing that is ruled or held.
+
+What it does NOT settle, stated: the cause of `stretch`'s small-p rate (a reading). Whether the sweep's own
+dev-fit selection raises the 2.3% (E1 understates it, so the cost bound is a floor). And BHY's own power at the
+real m, which no figure here measures.

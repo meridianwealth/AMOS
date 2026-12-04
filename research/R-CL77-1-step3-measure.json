@@ -1,0 +1,83 @@
+{
+ "as_of": "2026-12-04",
+ "h": 10,
+ "diagnostic_cap": 20000,
+ "families": [
+  "abnormal_day_momentum",
+  "abnormal_drop",
+  "abnormal_fall_fx",
+  "abnormal_rise_fx",
+  "aux_trend",
+  "bollinger_squeeze",
+  "breakout",
+  "dead_cat",
+  "divergence",
+  "hull_ma",
+  "intraday_momentum",
+  "lead_lag",
+  "log_corridor",
+  "ma_cross",
+  "ma_crossover",
+  "macd",
+  "martingale_dca",
+  "nr7_close",
+  "opex_week",
+  "rsi2_trend",
+  "rsi_reversion",
+  "seasonality",
+  "stoch_rsi",
+  "stretch_reversion",
+  "ts_momentum",
+  "vcp"
+ ],
+ "cells": 60,
+ "E1": {
+  "looks": 1390,
+  "refused": {
+   "ScreenRefused": 170
+  },
+  "mean_draws": 700.0,
+  "median_draws": 21.0,
+  "unstopped_at_diagnostic_cap": 32,
+  "unstopped_fraction": 0.023,
+  "by_shape_looks_meandraws_unstopped": {
+   "breakout": [
+    252,
+    40.6,
+    0
+   ],
+   "calendar": [
+    120,
+    754.2,
+    3
+   ],
+   "ma_cross": [
+    240,
+    43.3,
+    0
+   ],
+   "oscillator_extreme": [
+    180,
+    293.6,
+    1
+   ],
+   "stretch": [
+    412,
+    1415.3,
+    21
+   ],
+   "trend": [
+    186,
+    1214.6,
+    7
+   ]
+  }
+ },
+ "E2": {
+  "straight_3000": 489,
+  "resumed_1000_plus_2000": 489,
+  "identical": true,
+  "state_json_bytes": 175
+ },
+ "seconds": 664.2
+}
