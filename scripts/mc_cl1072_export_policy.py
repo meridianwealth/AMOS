@@ -29,7 +29,7 @@ R24 = {
     "same_path": "the same pinned branch history and the same drawn upload days under every plant",
     "seeds": {"fixed": [1072, 20261204], "fresh": "drawn from os.urandom at run time and recorded"},
 }
-PREREG = "research/R-CL1072-evidence-export.md section 4 (committed d54a2b9b)"
+PREREG = "research/R-CL1072-evidence-export.md section 9 (committed aad3cea4); first registered in section 4 (d54a2b9b)"
 PINNED_TIP = "429fb57e355b7b3842fd479a702e10d89173bd5f"   # the pre-registration's pin
 KS = (1, 2, 3, 5, 7)                                      # a priori: no cadence is on record
 RETAIN = 7                                                # R-CL1072-1's N, under test only as I3
