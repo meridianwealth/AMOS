@@ -126,3 +126,12 @@ Scenario coverage: the plants cover the four shapes of the defect, which are a l
   - `SpawnedStrategy.__post_init__`, which checks that origin and tier agree.
 - 11 scripts move from a literal or `ident[1]` to `origin_for`: `loop_extended_pilots`, `loop_first_pass`, `loop_kk_queue` (2), `loop_ku_continue` (2), `loop_ku_pass`, `loop_open_universe` (2), `counterfactual_cost_rejudge`, `replay_judged_row`, `run_presample_rejudge`, `run_convention_recheck`, `run_bound_rejudge`.
 - `tests/test_cl80_spawn_origin_truth.py`: 9 tests. On HEAD 1eb1feb7 the 5 plants FAIL and the 4 twins pass. With the build, all 9 pass.
+
+### Break test F05-SPAWN-ROUTE-AND-EDGE-MAP#1
+- attack the check's own claim :: the new refusal run over every post-L07 creation-loop row of the live pool (29,006 rows, 0 refused, so the loop is not stopped by it): `research/R-CL80-spawn-origin-owner.md` section 8, evidence@2596cb719d3a
+- include files I did not write :: the AST plant walks every production script under `scripts/`, not only the sites I edited: `tests/test_cl80_spawn_origin_truth.py`
+- vary the world size :: the whole pool (67,846 spawn rows, 9,507 untruthful) against the post-L07 slice (29,006 rows, 15 untruthful, all re-checks): `research/R-CL80-spawn-origin-owner.md` section 8
+- try the obvious fix and show it is wrong :: O1, fix each call site with no owner check (L07's shape), broken by the re-checks written after L07 that re-imported the literal: `research/R-CL80-spawn-origin-owner.md` section 9
+- run it where I did not write the tests :: the focused set over the changed files' consumers, 652 collected, 652 passed: `py -3.14 tools/suite_time.py focused --base 1eb1feb7 --run`
+- reproduce on the unchanged code first :: 5 plants RED on 1eb1feb7, before any fix
+- walk it on the AST, not on a string :: `_origin_args` in `tests/test_cl80_spawn_origin_truth.py` reads `origin=` keywords by `ast.walk`, so a comment or a string mentioning the literal is never counted
