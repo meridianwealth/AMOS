@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-F268-live-order-path-four-steps.md",
+ "rows": [
+  {
+   "key": "2bf70116945e8f2b",
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable binary; no verbatim text",
+   "run": "84e1bc14-2749-4f4f-85df-b2a756ad9334"
+  },
+  {
+   "key": "5be924939daf0b8d",
+   "url": "https://www.newyorkfed.org/research/staff_reports/sr150.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Landing page via summary only; PDF quotes unseen",
+   "run": "84e1bc14-2749-4f4f-85df-b2a756ad9334"
+  },
+  {
+   "key": "60eab57cede2149e",
+   "url": "https://arxiv.org/html/2608.03616:",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Row truncated, no quote; arXiv page live, seen via summary",
+   "run": "84e1bc14-2749-4f4f-85df-b2a756ad9334"
+  },
+  {
+   "key": "a236cbfc32d0f0d6",
+   "url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/c867f7d2-73c9-40d6-a2b3-554bea7af718/content",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable binary; no verbatim text",
+   "run": "84e1bc14-2749-4f4f-85df-b2a756ad9334"
+  },
+  {
+   "key": "c325e6bc3259dbfb",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0139356",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool summary confirmed quotes; no verbatim text seen",
+   "run": "84e1bc14-2749-4f4f-85df-b2a756ad9334"
+  },
+  {
+   "key": "d02c7eb6d1b59660",
+   "url": "https://upcommons.upc.edu/bitstream/handle/2117/169672/stop-loss%20rules.pdf?sequence=3",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable binary; no verbatim text",
+   "run": "84e1bc14-2749-4f4f-85df-b2a756ad9334"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "84e1bc14-2749-4f4f-85df-b2a756ad9334",
+   "cost_usd": 0.15345319999999998,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}

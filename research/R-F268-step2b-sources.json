@@ -1,0 +1,26 @@
+{
+  "how": "each quote in section 12.1 was taken from the text pypdf 6.16.1 extracts from these exact bytes (HTML: markup stripped); re-check by hashing a fresh copy and extracting the cited page",
+  "extracted_on": "2026-12-04",
+  "files": {
+    "O1 Osler SR150": {
+      "sha256": "0132a12fe1116a4608e437bb36212e21589fec22e925a04edb903d0f0e601904",
+      "bytes": 131865
+    },
+    "O2 Osler SR125": {
+      "sha256": "d72bc0a020d04f0b7dd423c0f4f2dcebc83b34ebd160ca8eca75b52d69e1341d",
+      "bytes": 136350
+    },
+    "A1 Arratia & Dorador AM": {
+      "sha256": "b721f1d1d11b1620bad8b2314c92c9d5f62bf78fd2fb3daa65e2d44dce4eb762",
+      "bytes": 429206
+    },
+    "K10 Kirilenko et al AM": {
+      "sha256": "e3b02d963cea61b3025af11026dd90580c251a2112f26b0690f26b563bd54cdb",
+      "bytes": 1274035
+    },
+    "D1' Donier & Bouchaud PLoS ONE (HTML)": {
+      "sha256": "c3114e4a3ead006c13f9ec161372bd13e2221e79be1296ae1c41fd407ab47f78",
+      "bytes": 168384
+    }
+  }
+}
