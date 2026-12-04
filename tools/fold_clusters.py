@@ -2685,6 +2685,15 @@ CLUSTERS = (
         tier=3,
         note="logged by A4 on 2026-12-03 while building F267 / CL-1041, whose new report measured 13,521 such entries DECLINED PROPOSALS at intake — F267-PRIVILEGED-TEMP-ENTRY: F267's gap is that nothing NAMED the entries or their window, closed in tools/scratch_sweep.py at 21839407; this row's gap is that nothing REMOVES them, which only the making token can do, a fix in scratch.py and the run that holds that token.",
     ),
+    Cluster(
+        key="F276-SWING-HELDOUT-LESSONS",
+        mechanism="turning the held-out point-in-time evidence on swing strategies into better-designed candidates: return decomposition, selection-aware ranking, family judging, asymmetric exits and sizing, judged only on unseen replays",
+        rows=("1076",),
+        founded_on=("1076",),
+        files=("adaptive_apex/research/pit_replay.py", "adaptive_apex/research/family_scope.py"),
+        tier=3,
+        note="research cluster opened at Hussain's word 2026-12-04; S9: no strategy is built ahead of its own evidence DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: validates the judge's own statistics; this designs and tests new swing candidates from held-out evidence; F04-SHAPE-MAP-COVERAGE: covers the shape map's reach; this is a performance-driven redesign; F118-RELEASE-GATE-CLEARING: clears promotion release gates; unrelated mechanism.",
+    ),
 )
 
 

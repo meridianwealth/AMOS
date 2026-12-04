@@ -2887,6 +2887,9 @@ FAULT_CLASS: Dict[str, str] = {
     # account_sync.DISAGREE holds CASH_MISMATCH against its docstring (cash
     # would gate)
     "CL-1075": "K05",
+    # measured: a research result on held-out performance, not a defect in a
+    # record
+    "CL-1076": "K00:measured",
     # a tool landed without the console guard its pin requires
     "CL-1064": "K10",
     # a record field promised by its writer's docstring is never passed by the
