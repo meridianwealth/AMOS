@@ -1,0 +1,8 @@
+  landing turn WAIT A4 safe_commit: 30 s; held by pid 52596 A5 safe_commit since 2026-12-04T14:30:21Z
+  landing turn TAKEN after 41 s
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over c84db7b93
+  MILESTONE_LEDGER.md  +54 -0  from blob:C:/Users/info/AppData/Local/Temp/claude/ef71b8efe736ab08/9bae9519-bc93-4f55-ba0c-3e05bfa1c135/scratchpad/ledger_blob.bin
+    bytes 11,316,961 -> 11,323,907, CR 104,722 -> 104,722, 0 unchanged line(s) re-terminated
+COMMITTED f51d969fd9581b02a784de890ee13cacf84703c2 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to f51d969fd
+  shared tree MILESTONE_LEDGER.md: MERGED

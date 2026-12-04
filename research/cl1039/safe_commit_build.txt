@@ -1,0 +1,69 @@
+base: 1eb1feb71 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 568deb8a1
+  adaptive_apex/testing/budget_estimator.py  +6 -3  from worktree  touches estimate_budget
+    bytes 17,237 -> 17,468, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/evidence_sizing.py  +30 -2  from worktree  touches evidence_sizing, net_of_fixed_fees
+    bytes 23,612 -> 25,328, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/paper_rate.py  +23 -5  from worktree  touches <imports>, restate_points, restated_bar_path
+    bytes 13,808 -> 14,857, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1039-sizer-flat-cross-term.md  +244 -0  from worktree
+    bytes 0 -> 18,188, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/focused_after_fix.txt  +21 -0  from worktree
+    bytes 0 -> 1,741, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/measure_live_2026-12-04.py  +55 -0  from worktree  touches <docstring>, <imports>, module::<for>, module::LIVE, module::judge, module::orig, module::res, module::st, module::state, module::tel, module::trades, rows  [new: <docstring>, <imports>, module::<for>, module::LIVE, module::judge, module::orig, module::res, module::st, module::state, module::tel, module::trades, rows]
+    bytes 0 -> 3,238, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/r1_seed1039_VOID.json  +16 -0  from worktree
+    bytes 0 -> 329, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/r1_seed20261204_VOID.json  +16 -0  from worktree
+    bytes 0 -> 333, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/r2_fresh_seed.txt  +1 -0  from worktree
+    bytes 0 -> 11, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/r2_plant_additive_1039.json  +16 -0  from worktree
+    bytes 0 -> 420, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/r2_plant_additive_20261204.json  +16 -0  from worktree
+    bytes 0 -> 424, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/r2_plant_buys_only_1039.json  +16 -0  from worktree
+    bytes 0 -> 420, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/r2_plant_buys_only_20261204.json  +16 -0  from worktree
+    bytes 0 -> 423, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/r2_plant_double_1039.json  +16 -0  from worktree
+    bytes 0 -> 417, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/r2_plant_double_20261204.json  +16 -0  from worktree
+    bytes 0 -> 419, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/r2_seed1039.json  +16 -0  from worktree
+    bytes 0 -> 397, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/r2_seed20261204.json  +16 -0  from worktree
+    bytes 0 -> 401, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1039/r2_seed2381534656.json  +16 -0  from worktree
+    bytes 0 -> 403, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl1039_flat_replay.py  +174 -0  from worktree  touches <docstring>, <imports>, _additive, _rets, _rows, _run, _world, main, module::<assign>, module::BARS, module::JUDGE, module::KEY, module::PREREG, module::R24, module::RATES, module::REPO, module::SID, module::SIGMA, module::TOL_EXACT, module::TOL_SIZER, module::__main__, run_seed  [new: <docstring>, <imports>, _additive, _rets, _rows, _run, _world, main, module::<assign>, module::BARS, module::JUDGE, module::KEY, module::PREREG, module::R24, module::RATES, module::REPO, module::SID, module::SIGMA, module::TOL_EXACT, module::TOL_SIZER, module::__main__, run_seed]
+    bytes 0 -> 8,026, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/t2_live_run.py  +13 -4  from worktree  touches _budget_for
+    bytes 90,548 -> 91,204, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1039_sizer_flat_exact.py  +185 -0  from worktree  touches <docstring>, <imports>, _cycles, _engine_path, _priced, _registry_model, _rets, _rows, _run, _series, module::FLAT, module::JUDGE, module::RATE, test_a_negative_or_non_finite_flat_is_refused, test_a_two_leg_strategy_is_exact_per_leg_before_the_legs_combine, test_a_zero_flat_is_bit_for_bit_the_path_without_one, test_fees_already_in_the_path_are_recorded_and_not_netted_again, test_t2_replays_the_flat_and_does_not_net_it_again, test_the_additive_netting_it_replaces_misses_that_engine_path, test_the_restated_path_with_the_flat_is_the_engine_at_rate_plus_flat, test_the_twin_without_a_flat_is_the_rate_replay_unchanged  [new: <docstring>, <imports>, _cycles, _engine_path, _priced, _registry_model, _rets, _rows, _run, _series, module::FLAT, module::JUDGE, module::RATE, test_a_negative_or_non_finite_flat_is_refused, test_a_two_leg_strategy_is_exact_per_leg_before_the_legs_combine, test_a_zero_flat_is_bit_for_bit_the_path_without_one, test_fees_already_in_the_path_are_recorded_and_not_netted_again, test_t2_replays_the_flat_and_does_not_net_it_again, test_the_additive_netting_it_replaces_misses_that_engine_path, test_the_restated_path_with_the_flat_is_the_engine_at_rate_plus_flat, test_the_twin_without_a_flat_is_the_rate_replay_unchanged]
+    bytes 0 -> 8,402, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 17 module(s), 15.6 s
+    not measured (the check cannot see it, not refused): scripts/mc_cl65_sesoi_v2.py (reads data/cache/GBPUSD_FOREX_daily.csv at import, which no commit carries)
+COMMITTED 15173e8071719857f0906ac0a01640a5f19f10e8 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 15173e807
+  shared tree adaptive_apex/testing/budget_estimator.py: MERGED
+  shared tree adaptive_apex/testing/evidence_sizing.py: MERGED
+  shared tree adaptive_apex/testing/paper_rate.py: MERGED
+  shared tree research/R-CL1039-sizer-flat-cross-term.md: CREATED
+  shared tree research/cl1039/focused_after_fix.txt: CREATED
+  shared tree research/cl1039/measure_live_2026-12-04.py: CREATED
+  shared tree research/cl1039/r1_seed1039_VOID.json: CREATED
+  shared tree research/cl1039/r1_seed20261204_VOID.json: CREATED
+  shared tree research/cl1039/r2_fresh_seed.txt: CREATED
+  shared tree research/cl1039/r2_plant_additive_1039.json: CREATED
+  shared tree research/cl1039/r2_plant_additive_20261204.json: CREATED
+  shared tree research/cl1039/r2_plant_buys_only_1039.json: CREATED
+  shared tree research/cl1039/r2_plant_buys_only_20261204.json: CREATED
+  shared tree research/cl1039/r2_plant_double_1039.json: CREATED
+  shared tree research/cl1039/r2_plant_double_20261204.json: CREATED
+  shared tree research/cl1039/r2_seed1039.json: CREATED
+  shared tree research/cl1039/r2_seed20261204.json: CREATED
+  shared tree research/cl1039/r2_seed2381534656.json: CREATED
+  shared tree scripts/mc_cl1039_flat_replay.py: CREATED
+  shared tree scripts/t2_live_run.py: MERGED
+  shared tree tests/test_cl1039_sizer_flat_exact.py: CREATED
