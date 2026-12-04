@@ -120009,6 +120009,10 @@ FILES. adaptive_apex/research/readback_census.py, adaptive_apex/research/hunt_al
 LEFTOVERS: R-3, a per-arm pooled wear reading, is owed when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED, and no source measures allocation-level read-back at our n — `CL-1065`
 LEFTOVERS: R-d, the §46.9 cut, is with Hussain as a §51 question, never taken in a build — `LIMIT — §51, Hussain's`
 
+*Dated note, 2026-12-04 (A10), the RULING:* R-CL1065-2 is RULED by Hussain, relayed by amos-assistant: "yes", as built. The PROVISIONAL mark on R-CL1065-2 above (the title and the RULINGS line) is LIFTED. The build at e4000067 stands as ruled: R-1, the read-back census `adaptive_apex/research/readback_census.py`, and R-2, `hunt_allocation.find_instruments`. CL-1065 stays OPEN on its two LEFTOVERS, unchanged: R-3 is owed on its triggers, and R-d, the §46.9 cut, stays with Hussain as a §51 question.
+
+RULINGS: R-CL1065-2 RULED by Hussain, "yes", as built (relayed by amos-assistant, 2026-12-04). R-d stays with Hussain.
+
 ## Addendum 1626 — F268 / CL-809 legs (b) and (d) BUILT: the reconciler's cash leg gets BOTH sides from a fill-based cash ledger that says UNPRICED when it cannot know, and the outage classifier gets its caller and a neutral probe; leg (e) was already built (CL-536); the cash gate's two owners disagree, logged CL-1075, cash still gates nothing (session A11, worktree wt-A11; 2026-12-04)
 
 **Handed** by amos-assistant after the F268 hand-off (addendum 1622): build legs (b), (d), (e), no ruling needed. Their rows read `eng | no` (vault `05-build/open-items.md`: CL-176, CL-175, CL-179). The claim was refused at first because CL-809's three rulings are open. Hussain ran it with `--no-ruling-check`. The skip is honest: none of R-CL809-1, R-F23-1 or R-CL809-3 covers these legs, and nothing here sends an order. The research note is `research/R-F268-legs-b-d-e.md`.
