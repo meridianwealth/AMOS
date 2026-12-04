@@ -119281,3 +119281,43 @@ LEFTOVERS: the gate's transcript lookup keys turn ends by minute and missed 2 of
 FILES. `adaptive_apex/governance/coordinator_checks.py`, `tests/test_cl1062_state_line_ask.py` (new), `research/R-CL1062-state-line-ask.md` (new), `research/R-CL616-7-stop-hook-exit-four-steps.md` (new) and its `.verify.json`, `research/rcl616_7/` (labels, scripts, gate runs), `scripts/mc_rcl616_7_stop_switch.py` (new), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1062 door lines), `adaptive_apex/governance/fold_notes/F149-AGENT-ROLE-REGISTRY.json`, `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (CL-1062 row and its Status cell; CL-616 Status cell).
 
 ---
+
+## Addendum 1607 — F249 / CL-1060 FIXED at f015dc98: ask_readiness G1 reads an EXISTING gate that the pre-registration pins by git blob as the gate UNDER TEST, so a break-test of a pinned gate, run by a wrapper committed alone, is no longer held NOT READY with no cure (session A6, worktree wt-A6, 2026-12-04)
+
+Session A6, worktree wt-A6, 2026-12-04. CL-1060 was logged by A7 into F249-ASK-READINESS-UNREADABLE-NO-CURE (owner A6; vault bdeffa0f, door lines f14b12bc) after that cluster's close F249-20261203T124620Z-453 was submitted. The note is `research/R-CL1060-g1-wrapper-gate.md`. The row came from the register, so `scripts/fix_loop.py take` refuses it, and the drill's sections are kept in the note, as for CL-1042 (addendum 1579, the same G1 code).
+
+**The gap (R3).**
+- **Missing:** a reading, from git, of which named gate is an EXISTING gate under test, fixed before the pre-registration and identified by it.
+- **What the system does today in its absence:** G1 held every gate that the pre-registration and the results both name (`paths = sorted(named_p & named_r or named_p)`, whose own comment calls it *"the gate under test"*) to the order of a gate written for the test. R-CL1021-1 (A7; pre-registration ee11e772 pins `scripts/mc_f12_station.py` at blob 16ec6346; wrapper `scripts/mc_r_cl1021_1_s1_break.py` committed alone at f745cede; results 7ca39deb) read NOT READY with exactly *"G1: the gate scripts/mc_f12_station.py as run (6fcc8534) was not committed after the pre-registration ee11e772"* and *"... the gate is committed alone"*, reproduced at 1eb1feb7. No cure but to stop naming the gate under test, which R3 forbids; a NOT READY note fails its close on check A (CL-1043). It held A7's R-CL1021-1 and F118's close.
+
+**What was built (f015dc98).**
+- `adaptive_apex/governance/ask_readiness.py`: `pins(text)` reads a gate pinned by blob, one gate and "blob <hex>" on one line (a line naming two gates pins neither; a hex not after "blob" is a commit). `blob_reader(root)` reads `git rev-parse SHA:PATH`. In `judge` (new `blob_at=`), a gate the pre-registration pins, read from the pre-registration AS COMMITTED at its own commit, whose blob at the results commit IS the pin, is the gate under test: it is shown as `under_test` and not held to the order or gate-alone checks.
+- **What it does that the check does not require:** the test's own gate (the wrapper) is still held to every G1 check; a pin the gate as run does not match is a G1 finding of its own; a pre-registration that pins every gate it names reads *"the test has no gate of its own"*; a pin written later (in the results, or under a level-1 pre-registration heading whose section runs on) is not read; without a blob reader G1 reads exactly as before (fails closed).
+
+**Measured (derived from data: every `research/R-*.md` in this tree, read by `AR.judge` with and without the blob reader; `C:/t/a6h/census.py`).**
+- First run, 701 notes: 2 moved, and one was READY -> NOT READY: `research/R-CL910-section18-registration.md`, whose LEVEL-1 pre-registration heading's section ran on into its results, so the blob named there (*"committed alone at 55f8d03c (blob f75146c2)"*) was read as a pin. Fixed by reading the pin from the pre-registration as committed at 4e7372ee (which carries no "f75146c2"); planted in the eighth test.
+- Final run, 702 notes, 0 errors: old 84 READY, new 85 READY. **Exactly one verdict moved, none READY -> NOT READY:** R-CL1021-1 NOT READY -> READY (*"under_test scripts/mc_f12_station.py @16ec6346, gates scripts/mc_r_cl1021_1_s1_break.py"*). Git agrees: the gate's newest commit by the results is 6fcc8534, before ee11e772, and its blob at 7ca39deb is 16ec6346f2b8.
+
+**Research (graded, note section "Research").** No source decides this; none was found on the narrow question.
+- Ram 2013, Source Code for Biology and Medicine 8:7 (A for peer review; a methods paper, not replicated; full text via Europe PMC): *"the Git history maintains a complete provenance that can be reviewed at any time"*. It claims an audit trail, not hash identity or tamper-evidence.
+- Pro Git and git-hash-object (C): a blob id is the file's content and nothing else.
+- AGAINST, on coverage: pip "Secure installs" (C, *"hash-checking is an all-or-nothing proposition"*), Reproducible Builds (C), git's hash-function-transition (C, *"SHA-1 is still weak."*). They shaped the scope: the excuse covers the pinned file only, and the imports gap and SHA-1 are stated limits.
+
+**Tests.**
+- `tests/test_cl1060_g1_wrapper_gate.py` (new): 9 collected, 9 passed. On 1eb1feb7 the first 8 ran 7 failed, 1 passed (`C:/t/a6h/plants_before.txt`).
+- Obvious fix refuted: excusing every pre-existing named gate, pinned or not, turns the GREEN twin READY (`C:/t/a6h/obvious_fix.txt`).
+- Focused (`tools/suite_time.py focused --paths` the two changed code paths `--run`; selector test-select-4, 8 test files): 105 passed. pytest printed no collected figure.
+- Break test F249-ASK-READINESS-UNREADABLE-NO-CURE#2 performed: 5 evidenced, 2 not performed (no simulated world; no AST).
+- fix_blast e737cd00 -> f015dc98 (my three files only): running detached, output `artifacts/fix_blast/cl1060_2026-12-04.json`, cited under this addendum when it finishes.
+
+RULINGS: none yet; none needed. No figure, threshold or ruling moves.
+
+LEFTOVERS:
+- a gate under test whose imports change between the pre-registration and the results is not caught by G1, since a blob pins one file — `LIMIT — a blob pins one file, as the research states`
+- fix_blast's verdict is cited under this addendum when the run finishes — `LIMIT — a multi-hour run, detached`
+
+FILES:
+- `adaptive_apex/governance/ask_readiness.py`;
+- `tests/test_cl1060_g1_wrapper_gate.py` (new);
+- `research/R-CL1060-g1-wrapper-gate.md` (new);
+- `MILESTONE_LEDGER.md` (this addendum).
