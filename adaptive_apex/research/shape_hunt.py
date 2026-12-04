@@ -60,6 +60,7 @@ by a stable hash, never Python's per-process `hash()`.
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 from dataclasses import dataclass, field
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
@@ -132,6 +133,11 @@ class PhasePlan:
     draws: int
     compute_bound: bool
     priors: Tuple = field(default_factory=tuple)
+    #: R-CL77-1 O2c (PROVISIONAL): the draws a look's continuation may run
+    #: before phase end, `look_ledger.continuation_cap` of the forecast m.
+    #: 0 when the phase has no looks. Read only by `run_phase(continuation=True)`.
+    cap: int = 0
+    forecast_m: int = 0
 
     @property
     def m(self) -> int:
@@ -154,6 +160,9 @@ class PhasePlan:
             "draws": self.draws, "p_floor": 1.0 / (self.draws + 1),
             "reachable": LL.calibration_can_reach(self.m, self.draws, q=q),
             "compute_bound": self.compute_bound,
+            "continuation_cap": self.cap,
+            "continuation_reaches": (LL.calibration_can_reach(self.m, self.cap, q=q)
+                                     if self.cap else False),
             "verdict": ("BHY can discover a lone edge at these draws"
                         if LL.calibration_can_reach(self.m, self.draws, q=q)
                         else "BHY CANNOT discover a lone edge: the reversal "
@@ -172,8 +181,15 @@ class PhasePlan:
 
 def plan_phase(cells: Iterable[HuntCell], *, registry, as_of, size_usd: float,
                phase: str, q: float = LL.PHASE_FDR_LEVEL,
-               min_draws: int = SC.CALIBRATION_DRAWS) -> PhasePlan:
+               min_draws: int = SC.CALIBRATION_DRAWS,
+               last_phase_m: int = 0,
+               pro_rata_m: Optional[int] = None) -> PhasePlan:
     """Full coverage: every rule of every shape on every cell its cost gate admits.
+
+    `last_phase_m` and `pro_rata_m` size the continuation cap (R-CL77-1 O2c):
+    the cap is `continuation_cap(last_phase_m, pro_rata_m)`, with `pro_rata_m`
+    defaulting to this plan's own m. A plan of PART of a phase passes the
+    phase's pro-rata m; a look capped short is topped up at `close_phase`.
 
     `size_usd` is REQUIRED and has no default: the gate's verdict moves with
     the clip (measured 2026-10-07: the fx crosses fail at $1,000 and pass at
@@ -213,10 +229,13 @@ def plan_phase(cells: Iterable[HuntCell], *, registry, as_of, size_usd: float,
     needed = LL.draws_needed(m, q=q) if m else 0
     draws = max(min_draws, needed)
     compute_bound = draws > MAX_DRAWS_PER_LOOK
+    forecast_m = max(int(last_phase_m or 0), int(m if pro_rata_m is None else pro_rata_m))
+    cap = (max(min_draws, LL.continuation_cap(last_phase_m, forecast_m, q=q))
+           if forecast_m else 0)
     priors = tuple(sorted({(lk.cell.asset_class, lk.shape) for lk in looks}))
     return PhasePlan(phase=phase, as_of=str(as_of), size_usd=float(size_usd),
                      looks=tuple(looks), refusals=tuple(refusals), draws=draws,
-                     compute_bound=compute_bound,
+                     compute_bound=compute_bound, cap=cap, forecast_m=forecast_m,
                      priors=tuple((ac, sh, published_prior(ac, sh).direction)
                                   for ac, sh in priors))
 
@@ -236,14 +255,28 @@ class LookResult:
     p_value: Optional[float]
     summary: str
     refused: Optional[str] = None
+    #: R-CL77-1 O2c: the phase-end p and its continuation, when the phase ran
+    #: with `continuation=True`. `p_value` stays the 999-draw p the 5% reads.
+    phase_p: Optional[float] = None
+    phase: Optional[SC.PhaseP] = field(default=None, compare=False)
 
 
 def run_phase(plan: PhasePlan, *, pool_path, date: str, phase_seed: int,
               frame_for: Callable[[HuntCell, str], SC.DevFrame],
               record_for: Callable[[PlannedLook], ScreenRecord],
               available_marks_for: Callable[[HuntCell], Sequence[str]] = lambda c: (),
-              draws: Optional[int] = None) -> Tuple[LookResult, ...]:
+              draws: Optional[int] = None,
+              continuation: bool = False) -> Tuple[LookResult, ...]:
     """Register, then compute, every planned look. Resolves each trial.
+
+    `continuation=True` (F08 / CL-77, R-CL77-1 O2c, PROVISIONAL): each look
+    takes `screen_core.CALIBRATION_DRAWS` draws for its own p, exactly as the
+    sweep's screen does, and the SAME stream continues sequentially to
+    `plan.cap` for the phase-end p only; `close_phase` tops capped looks up to
+    the phase's final m. It does not run fewer draws than the control can use,
+    so the compute-bound refusal (which guards the fixed-draws path) does not
+    apply to it. The default stays the fixed-draws path until the hunt is wired
+    into a loop and R-CL77-1 is ruled.
 
     `frame_for` and `record_for` are the caller's — the hunt owns no position
     rule and no hypothesis text. A look the core REFUSES (persistence,
@@ -253,8 +286,16 @@ def run_phase(plan: PhasePlan, *, pool_path, date: str, phase_seed: int,
     """
     from adaptive_apex.research.trial_registry import resolve
 
-    use_draws = int(draws or plan.draws)
-    if plan.compute_bound and draws is None:
+    if continuation:
+        if draws is not None:
+            raise HuntMisuse(
+                "continuation=True fixes the per-look draws at "
+                f"{SC.CALIBRATION_DRAWS} (the screen's own p) and continues to "
+                "plan.cap; an explicit draws= would mix the two paths")
+        if plan.m and plan.cap < SC.CALIBRATION_DRAWS:
+            raise HuntMisuse(f"phase {plan.phase}: no continuation cap planned")
+    use_draws = SC.CALIBRATION_DRAWS if continuation else int(draws or plan.draws)
+    if plan.compute_bound and draws is None and not continuation:
         raise HuntMisuse(
             f"phase {plan.phase} needs {plan.draws} draws per look, above the "
             f"{MAX_DRAWS_PER_LOOK} a priori cap: refused rather than run with "
@@ -273,10 +314,13 @@ def run_phase(plan: PhasePlan, *, pool_path, date: str, phase_seed: int,
                                 trial_id=trial.trial_id, frame=frame,
                                 seed=look_seed(phase_seed, trial.trial_id),
                                 draws=use_draws, cost=lk.cost,
-                                available_marks=available_marks_for(lk.cell))
+                                available_marks=available_marks_for(lk.cell),
+                                phase_cap=plan.cap if continuation else None)
             summary = res.result_summary()
             out.append(LookResult(trial.trial_id, lk.shape, lk.rule, rec.instrument,
-                                  res.p_value, summary))
+                                  res.p_value, summary,
+                                  phase_p=res.phase.p_value if res.phase else None,
+                                  phase=res.phase))
         except SC.ScreenRefused as exc:
             summary = f"refused: {type(exc).__name__}: {str(exc)[:200]}"
             out.append(LookResult(trial.trial_id, lk.shape, lk.rule, rec.instrument,
@@ -292,9 +336,35 @@ def close_phase(plan: PhasePlan, results: Sequence[LookResult], *,
         raise HuntMisuse(
             f"phase {plan.phase}: {len(results)} results for {plan.m} planned "
             "looks — a phase closed on a subset hides the looks it dropped")
-    looks = [LL.Look(trial_id=r.trial_id, p_value=r.p_value, shape=r.shape,
-                     instrument=r.instrument, rule=r.rule) for r in results]
-    return LL.phase_end_control(looks, phase=plan.phase, q=q)
+    # R-CL77-1 O2c: a look that ran a continuation enters BHY at its phase p.
+    # One still capped below the final m's draws is TOPPED UP from its own
+    # snapshot; one that cannot be (snapshot lost) keeps its capped p, still
+    # counts in m, and is named in the control's notes. Never dropped.
+    target = max(SC.CALIBRATION_DRAWS, LL.draws_needed(len(results), q=q))
+    looks, topped, failed = [], 0, []
+    for r in results:
+        p = r.p_value
+        if r.phase is not None:
+            ph = r.phase
+            if ph.capped and ph.cap < target:
+                try:
+                    ph = SC.top_up(ph, to_cap=target)
+                    topped += 1
+                except SC.ScreenRefused as exc:
+                    failed.append(f"{r.trial_id} ({str(exc)[:80]})")
+            p = ph.p_value
+        elif r.phase_p is not None:
+            p = r.phase_p
+        looks.append(LL.Look(trial_id=r.trial_id, p_value=p, shape=r.shape,
+                             instrument=r.instrument, rule=r.rule))
+    ctl = LL.phase_end_control(looks, phase=plan.phase, q=q)
+    extra = []
+    if topped:
+        extra.append(f"{topped} capped looks topped up to {target} draws at phase end")
+    if failed:
+        extra.append(f"{len(failed)} capped looks could not be topped up and enter at "
+                     f"their capped p: {'; '.join(failed[:10])}")
+    return dataclasses.replace(ctl, notes=ctl.notes + tuple(extra)) if extra else ctl
 
 
 def shape_pass_counts(results: Sequence[LookResult], plan: PhasePlan, *,

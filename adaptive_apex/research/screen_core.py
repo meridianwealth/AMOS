@@ -114,6 +114,8 @@ result, so a p-value can be recomputed from its own record.
 
 from __future__ import annotations
 
+import dataclasses
+import json
 import math
 from dataclasses import dataclass, field
 from typing import Callable, Optional, Sequence
@@ -651,21 +653,204 @@ def calibrated_p(statistic_of: Callable[[np.ndarray], float],
     rng = np.random.default_rng(seed)
     exceed = 0
     for _ in range(draws):
-        idx = resample_indices(rng, len(r), model=model, block=block)
-        try:
-            if float(statistic_of(r[idx])) >= observed:
-                exceed += 1
-        except ScreenRefused:
-            # A refused draw is not evidence FOR the alternative. Counting it
-            # as an exceedance would make a fragile statistic look
-            # significant; counting it as a non-exceedance would do the
-            # reverse. It is counted as an exceedance, the conservative side,
-            # and the choice is stated rather than silent.
-            exceed += 1
+        exceed += _null_exceeds(rng, statistic_of, r, observed, model, block)
     return CalibratedResult(
         statistic=observed, p_value=(exceed + 1) / (draws + 1), draws=draws,
         floor=1.0 / (draws + 1), null_model=model, seed=seed,
         asymptotic_p=asymptotic_p)
+
+
+def _null_exceeds(rng: np.random.Generator, statistic_of: Callable[[np.ndarray], float],
+                  r: np.ndarray, observed: float, model: str, block: int) -> bool:
+    """One null draw: does the resampled statistic reach the observed one?
+
+    The ONE draw both `calibrated_p` and `continued_p` take, so the continued
+    stream's first draws are the calibrated p's draws by construction.
+    """
+    idx = resample_indices(rng, len(r), model=model, block=block)
+    try:
+        return float(statistic_of(r[idx])) >= observed
+    except ScreenRefused:
+        # A refused draw is not evidence FOR the alternative. Counting it
+        # as an exceedance would make a fragile statistic look
+        # significant; counting it as a non-exceedance would do the
+        # reverse. It is counted as an exceedance, the conservative side,
+        # and the choice is stated rather than silent.
+        return True
+
+
+# --------------------------------------------------------------------------
+# The phase-end continuation — F08 / CL-77, R-CL77-1 O2c (PROVISIONAL).
+# --------------------------------------------------------------------------
+
+#: The sequential stopping count h of Besag & Clifford (1991, Biometrika 78(2),
+#: "Sequential Monte Carlo p-values"): stop at the h-th exceedance at draw L and
+#: report h/L. R1 — BASIS: **primary source cited**, Sandve et al. (2011,
+#: Bioinformatics 27(23)): *"suggest setting h=10 or 20"*; the lower end is
+#: taken because the gate (research/R-CL77-1-phase-end-bhy-reach-four-steps.md
+#: section 6, scripts/mc_cl77_bhy_reach.py) measured it valid (C1) and loses no
+#: power against an exact oracle (C3) at h = 10.
+CONTINUATION_EXCEEDANCES = 10
+
+
+@dataclass(frozen=True, eq=False)
+class PhaseP:
+    """A look's phase-end p: the 999-draw stream CONTINUED, never restarted.
+
+    THE GAP (R3, CL-77 component (5), note R-CL77-1): a calibrated p cannot fall
+    below 1/(draws+1), and BHY's lone-discovery bar at a phase's m sits far
+    below 1/1000, so the ruled phase-end control could discover nothing at 999
+    draws, and running every look to `draws_needed(m)` costs about 24 CPU-hours
+    a day at the sweep's m (note, step 1, O1). This continues the SAME seeded
+    stream past the draws the 5% verdict reads, sequentially (Besag & Clifford,
+    h = `CONTINUATION_EXCEEDANCES`), to a cap sized to the FORECAST m:
+
+    * g at `first` draws >= h: the phase p is the fixed (g+1)/(first+1), the
+      very p the verdict reads (Phipson & Smyth 2010's exact estimator);
+    * else the stream continues to the h-th exceedance at draw L: p = h/L;
+    * else, at the cap: p = (g+1)/(cap+1), `capped`, and the generator state and
+      the frame are SNAPSHOT so `top_up` can resume it at phase end, when m is
+      known. A resumed stream equals an uninterrupted one (note E2; the gate's
+      amended C4 measured 0 mismatched p).
+
+    The frame is snapshot, not re-read: a top-up that re-read the cache would
+    resume on restated bytes (`series/fingerprint.py`: 40 of 74 `.US` pairs
+    differ between two fetch days), which is a different test, not a
+    continuation (note step 3, O2b; the gate's `--plant-restated`).
+    """
+
+    p_value: float
+    draws: int
+    exceedances: int
+    cap: int
+    capped: bool
+    first: int
+    h: int
+    statistic: str
+    seed: int
+    null_model: str
+    block: int
+    observed: float
+    #: The generator's `bit_generator.state` at the cap, as JSON-safe data.
+    state: Optional[dict] = None
+    #: The frame snapshot: the dev returns and positions the stream ran on.
+    returns: Optional[np.ndarray] = None
+    positions: Optional[np.ndarray] = None
+    topped_up_from: Optional[int] = None
+
+    def summary(self) -> str:
+        how = (f"capped at {self.cap}" if self.capped
+               else f"stopped at {self.draws} draws, h={self.h}"
+               if self.draws > self.first else f"fixed at {self.first} draws")
+        top = f", topped up from {self.topped_up_from}" if self.topped_up_from else ""
+        return f"phase_p={self.p_value:.3e} ({how}{top})"
+
+
+def statistic_callable(statistic: str, positions) -> Callable[[np.ndarray], float]:
+    """The null-draw callable for a declared statistic, given the positions.
+
+    `run_screen` builds its statistic here, and `top_up` rebuilds a capped
+    look's from its snapshot here, so the two cannot drift.
+    """
+    p = positions
+    if statistic == "direction":
+        def stat_of(rr):
+            return direction_statistic(rr, p)
+    elif statistic == "on_off_calibrated":
+        def stat_of(rr):
+            o = on_off(rr, p)
+            if not o.sufficient:
+                raise ScreenRefused("a side has no sample in this draw")
+            return o.difference
+    elif statistic == "hold":
+        def stat_of(rr):
+            return hold_screen_psr(rr)
+    elif statistic == "hac_slope":
+        def stat_of(rr):
+            return hac_t(rr, p).t
+    else:
+        raise ScreenRefused(f"statistic {statistic!r} is not in {STATISTICS}")
+    return stat_of
+
+
+def continued_p(statistic_of: Callable[[np.ndarray], float],
+                returns: Sequence[float], *, seed: int, cap: int,
+                statistic: str, positions=None,
+                first: int = CALIBRATION_DRAWS,
+                h: int = CONTINUATION_EXCEEDANCES,
+                model: str = NULL_BLOCK, block: int = NULL_BLOCK_BARS,
+                asymptotic_p: Optional[float] = None):
+    """`(CalibratedResult, PhaseP)`: the first `first` draws exactly as
+    `calibrated_p` takes them, then the same stream continued to the cap.
+
+    The CalibratedResult equals `calibrated_p(..., draws=first)` bit for bit,
+    so a caller's 5% verdict reads what it read before (the gate's C2: 0 of
+    6,000 mismatches per seed).
+    """
+    if cap < first:
+        raise ScreenRefused(
+            f"a continuation cap of {cap} is below the {first} draws the "
+            "verdict reads: the phase p would be coarser than the per-look p")
+    if h < 1 or first < 1:
+        raise ScreenRefused("a continuation needs h >= 1 and first >= 1")
+    r = np.asarray(returns, dtype=float)
+    observed = float(statistic_of(r))
+    rng = np.random.default_rng(seed)
+    g = 0
+    for _ in range(first):
+        g += _null_exceeds(rng, statistic_of, r, observed, model, block)
+    calibration = CalibratedResult(
+        statistic=observed, p_value=(g + 1) / (first + 1), draws=first,
+        floor=1.0 / (first + 1), null_model=model, seed=seed,
+        asymptotic_p=asymptotic_p)
+    common = dict(cap=cap, first=first, h=h, statistic=statistic, seed=seed,
+                  null_model=model, block=block, observed=observed)
+    if g >= h:
+        return calibration, PhaseP(p_value=calibration.p_value, draws=first,
+                                   exceedances=g, capped=False, **common)
+    for i in range(first + 1, cap + 1):
+        g += _null_exceeds(rng, statistic_of, r, observed, model, block)
+        if g >= h:
+            return calibration, PhaseP(p_value=h / i, draws=i, exceedances=g,
+                                       capped=False, **common)
+    state = json.loads(json.dumps(rng.bit_generator.state))
+    pos = None if positions is None else np.asarray(positions, dtype=float).copy()
+    return calibration, PhaseP(p_value=(g + 1) / (cap + 1), draws=cap,
+                               exceedances=g, capped=True, state=state,
+                               returns=r.copy(), positions=pos, **common)
+
+
+def top_up(phase: PhaseP, *, to_cap: int) -> PhaseP:
+    """Resume a capped look's stream from its snapshot to `to_cap` draws.
+
+    A look not capped, or a target at or below its cap, is returned unchanged:
+    its p already rests on at least the draws the phase needs. A look whose
+    snapshot is lost is REFUSED here, and the caller keeps its capped p and
+    counts it (it is never dropped from m).
+    """
+    if not phase.capped or to_cap <= phase.cap:
+        return phase
+    if phase.state is None or phase.returns is None:
+        raise ScreenRefused(
+            f"the look's snapshot is lost (state {'kept' if phase.state else 'lost'}, "
+            f"frame {'kept' if phase.returns is not None else 'lost'}): it cannot be "
+            "resumed, and re-reading the series would be a different test")
+    statistic_of = statistic_callable(phase.statistic, phase.positions)
+    rng = np.random.default_rng()
+    rng.bit_generator.state = phase.state
+    r, g = phase.returns, phase.exceedances
+    for i in range(phase.cap + 1, to_cap + 1):
+        g += _null_exceeds(rng, statistic_of, r, phase.observed,
+                           phase.null_model, phase.block)
+        if g >= phase.h:
+            return dataclasses.replace(
+                phase, p_value=phase.h / i, draws=i, exceedances=g, cap=to_cap,
+                capped=False, state=None, returns=None, positions=None,
+                topped_up_from=phase.cap)
+    return dataclasses.replace(
+        phase, p_value=(g + 1) / (to_cap + 1), draws=to_cap, exceedances=g,
+        cap=to_cap, capped=True, state=json.loads(json.dumps(rng.bit_generator.state)),
+        topped_up_from=phase.cap)
 
 
 # --------------------------------------------------------------------------
@@ -945,6 +1130,9 @@ class ScreenOutcome:
     #: the verdict was computed at rather than having to re-derive it.
     persistence: Optional[dict] = None
     notes: tuple = field(default_factory=tuple)
+    #: The phase-end p (R-CL77-1 O2c), when `run_screen` was given a cap. A
+    #: READING for the phase-end control; the verdict never reads it.
+    phase: Optional[PhaseP] = None
 
     @property
     def p_value(self) -> float:
@@ -974,14 +1162,16 @@ class ScreenOutcome:
             f"statistic {self.calibration.statistic:.4f}, "
             f"{self.observations} dev observations of {self.dev_bars} bars; "
             f"on-off {self.on_off_reported.difference * 1e4:.2f} bps/day "
-            f"(reported, not the verdict)")
+            f"(reported, not the verdict)"
+            + (f"; {self.phase.summary()}" if self.phase is not None else ""))
 
 
 def run_screen(*, instrument: str, shape: str, trial_id: str,
                frame: DevFrame, seed: int, level: float = FALSE_PASS_LEVEL,
                draws: int = CALIBRATION_DRAWS, null_model: str = NULL_BLOCK,
                cost: Optional[CostVerdict] = None,
-               available_marks: Sequence[str] = ()) -> ScreenOutcome:
+               available_marks: Sequence[str] = (),
+               phase_cap: Optional[int] = None) -> ScreenOutcome:
     """Screen one cell: route by shape, calibrate, and return a p-value.
 
     `trial_id` is REQUIRED and non-empty. There is no path to a computed
@@ -992,6 +1182,11 @@ def run_screen(*, instrument: str, shape: str, trial_id: str,
     The holdout is structurally unreachable: this function takes a `DevFrame`
     and never the series, and `dev_frame` hands the position rule the dev rows
     only.
+
+    `phase_cap` (F08 / CL-77, R-CL77-1 O2c, PROVISIONAL): when given, the same
+    seeded stream continues past `draws` for the PHASE-END p only
+    (`continued_p`), and the outcome carries it as `phase`. The verdict and
+    `p_value` still read the `draws`-draw p, bit for bit.
     """
     if not (trial_id or "").strip():
         raise ScreenUnregistered(
@@ -1022,31 +1217,17 @@ def run_screen(*, instrument: str, shape: str, trial_id: str,
 
     reported = on_off(r, p)
 
+    # The statistic is built by the ONE builder `top_up` also uses, so a
+    # capped look resumed at phase end runs the statistic its stream began on.
+    stat_of = statistic_callable(statistic, p)
+    asym = None
     if statistic == "direction":
-        def stat_of(rr):
-            return direction_statistic(rr, p)
-        asym = None
         try:
             asym = normal_upper_tail(direction_statistic(r, p))
         except ScreenRefused:
             asym = None
-    elif statistic == "on_off_calibrated":
-        def stat_of(rr):
-            o = on_off(rr, p)
-            if not o.sufficient:
-                raise ScreenRefused("a side has no sample in this draw")
-            return o.difference
-        asym = None
-    elif statistic == "hold":
-        def stat_of(rr):
-            return hold_screen_psr(rr)
-        asym = None
     elif statistic == "hac_slope":
-        def stat_of(rr):
-            return hac_t(rr, p).t
         asym = normal_upper_tail(hac_t(r, p).t)
-    else:   # pragma: no cover — STATISTICS is closed and statistic_for routes
-        raise ScreenRefused(f"statistic {statistic!r} is not in {STATISTICS}")
 
     if not reported.sufficient and statistic == "on_off_calibrated":
         raise ScreenRefused(
@@ -1055,12 +1236,19 @@ def run_screen(*, instrument: str, shape: str, trial_id: str,
             "ledger can tell this from a measured absence — which the live "
             "loop's shared `present = False` cannot.")
 
-    calibration = calibrated_p(stat_of, r, seed=seed, draws=draws,
-                               model=null_model, asymptotic_p=asym)
+    phase = None
+    if phase_cap is None:
+        calibration = calibrated_p(stat_of, r, seed=seed, draws=draws,
+                                   model=null_model, asymptotic_p=asym)
+    else:
+        calibration, phase = continued_p(
+            stat_of, r, seed=seed, cap=phase_cap, statistic=statistic,
+            positions=p, first=draws, model=null_model, asymptotic_p=asym)
     return ScreenOutcome(
         instrument=instrument, shape=shape, statistic=statistic,
         trial_id=trial_id, calibration=calibration, level=level,
         dev_bars=frame.dev_bars, observations=len(r),
         on_off_reported=reported, cost=cost, persistence=persistence,
+        phase=phase,
         notes=(("holdout is THIN and was reported, never resized",)
                if frame.holdout_is_thin else ()))

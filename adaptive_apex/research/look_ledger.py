@@ -242,3 +242,31 @@ def calibration_can_reach(m: int, draws: int, *, q: float = PHASE_FDR_LEVEL) -> 
 def draws_needed(m: int, *, q: float = PHASE_FDR_LEVEL) -> int:
     """The fewest calibration draws whose floor reaches a lone BHY discovery."""
     return int(math.ceil(1.0 / bhy_power_floor(m, q=q))) - 1
+
+
+#: Headroom on the forecast m when a look's continuation is CAPPED before the
+#: phase's m is known (F08 / CL-77, R-CL77-1 O2c, PROVISIONAL).
+#: R1 — BASIS: **chosen a priori** (research/R-CL77-1-phase-end-bhy-reach-four-steps.md,
+#: step 3, "Broken on the cap"): Q3 to Q4 grew 1.77x on the pro-rata projection,
+#: so 1.5 on the LARGER of the last phase's m and the current pro-rata m already
+#: covers it. **The cap decides nothing**: every look still capped at phase end
+#: is topped up to `draws_needed(m_final)` from its snapshot
+#: (`screen_core.top_up`); the headroom only spreads the compute across the
+#: phase. A different figure moves cost, never a verdict.
+CONTINUATION_HEADROOM = 1.5
+
+
+def continuation_cap(last_phase_m: int, pro_rata_m: int, *,
+                     headroom: float = CONTINUATION_HEADROOM,
+                     q: float = PHASE_FDR_LEVEL) -> int:
+    """The draws a look's continuation may run before phase end.
+
+    `draws_needed(ceil(headroom * max(last_phase_m, pro_rata_m)))`. Refuses
+    when neither forecast is positive: a cap sized to no m is a guess.
+    """
+    m_hat = max(int(last_phase_m or 0), int(pro_rata_m or 0))
+    if m_hat < 1:
+        raise LookLedgerMisuse(
+            "no forecast m (last phase and pro-rata both empty): a continuation "
+            "cap sized to nothing would be a guess")
+    return draws_needed(int(math.ceil(headroom * m_hat)), q=q)
