@@ -119321,3 +119321,5 @@ FILES:
 - `tests/test_cl1060_g1_wrapper_gate.py` (new);
 - `research/R-CL1060-g1-wrapper-gate.md` (new);
 - `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-04 (session A6, F249 / CL-1060 fold):* `adaptive_apex/governance/id_registry.py` CL_DISPOSITION "1060": FOLDED_DONE; `tests/test_one_register.py` FOLDED_CL_IDS += "1060"; UNFOLDED_CL_BASELINE 122 -> 129 MEASURED with `tools/ratchet_pin.py` at vault c60e7995 (left CL-1060; arrived CL-1057, CL-1058, CL-1059, CL-1061, CL-1062, CL-1063, CL-1065, each a peer's door row logged since the pin 4b569cad), old literal and pin struck. Vault cell c60e7995. Tests: `tests/test_one_register.py` + `tests/test_id_registry.py` 37 collected, 37 passed.

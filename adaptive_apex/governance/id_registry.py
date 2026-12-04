@@ -3445,6 +3445,9 @@ CL_DISPOSITION: dict = {
     # F211 (session A6, 2026-12-03, ledger addendum 1584; vault 4b569cad): CL-780 (c) the seed gap proven graded;
     # (b) the stalled cross-asset panel judged by the adopted ALIVE pass; (d) D1 BUILT PROVISIONAL under ledger 0766b79b. Build f28b929d
     "780": FOLDED_DONE,
+    # F249 (session A6, 2026-12-04, ledger addendum 1607; vault c60e7995): CL-1060 ask_readiness G1 reads an existing
+    # gate the pre-registration pins by blob (as committed) as the gate UNDER TEST; the wrapper stays held. Build f015dc98
+    "1060": FOLDED_DONE,
 }
 
 
