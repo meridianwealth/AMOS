@@ -87,3 +87,16 @@ Research and measurement only. No code changed. Nothing in a decision path moves
 CL-1084: **close as measured, not a gate defect** (dated disposition 2026-12-04). The gate's memory is
 bounded at 233 MB peak. The MemoryError was a machine-wide exhaustion, cause unread. The gate's standing
 red is CL-1007's. The harness-reading candidate goes to amos-assistant.
+
+*Dated note, 2026-12-04 (session A7):* **CLOSED as measured**, on amos-assistant's agreement ("Close
+CL-1084 as measured. Don't take the read_run design question now; take it only if MemoryError reds
+recur"). amos-assistant offered a lead for the record: its audit sealed-suite runs (the full hermetic lane,
+parallel workers) ran 18:13-19:28Z and 19:29-20:30Z today, and A15 saw a numpy MemoryError under machine
+memory pressure earlier. **Matched against A9's record** (`C:/Users/info/a9_f257_handover/solo_990.out`):
+- the cl242 slot-wait lines name holders from 15:02:39Z at the latest, so its wait began after then;
+- the next gate in the same serial run (cl404) waited on holders from 16:02:08Z;
+- cl242 therefore ran about 15:15-16:05Z (a slot wait of about 1,674 s, then 2,888 s of run), and its
+  MemoryError came near 16:00Z.
+
+That is **before the audit runs, so they do not explain it**. A15's numpy MemoryError is not dated here.
+The cause of the exhaustion stays UNREAD (R4 (b)).
