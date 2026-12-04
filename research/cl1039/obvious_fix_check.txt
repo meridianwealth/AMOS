@@ -1,0 +1,3 @@
+additive (HEAD): max error 2.5682 bps a step
+multiplicative per step (the obvious fix): max error 2.3884 bps a step
+replay (the build): max error 0.0000 bps a step

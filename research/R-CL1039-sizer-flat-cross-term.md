@@ -242,3 +242,12 @@ set traded, and every plant is RED on both fixed seeds.
 They disagree with the additive convention of the other-way sources. That convention is a first-order
 approximation, and at today's 14 to 165 bps flats the measurement refutes it. The row's own 0.015 bps figure
 is stale (section 1, clause c).
+
+### Break test F101-SIZER-OMITS-DEPLOYED-FLAT#1
+- attack the check's own claim :: the gate's plants `double` and `buys_only` attack I1 from inside, each RED in 996 to 999 worlds, `research/cl1039/r2_plant_double_1039.json`
+- include files I did not write :: `tests/test_cl801_paper_rate.py` (A13) and `tests/test_cl1058_leg_key_owner.py` (A2) pass on the build, inside `research/cl1039/focused_after_fix.txt`
+- vary the world size :: 44 real T2 rows (`research/cl1039/measure_live_2026-12-04.py`) and 1,000 drawn worlds a seed over flats of 1 to 200 bps (`research/cl1039/r2_seed2381534656.json`)
+- try the obvious fix and show it is wrong :: netting each step multiplicatively, (1+r)(1-f)-1, still misses the engine by 2.39 bps a step against 2.57 for HEAD and 0.0000 for the replay, `research/cl1039/obvious_fix_check.txt`, because an entry's charge divides and the stored rate is already in the step
+- run it where I did not write the tests :: the focused set's 45 other test files, 723 collected, 723 passed, `research/cl1039/focused_after_fix.txt`
+- reproduce on the unchanged code first :: the live measurement ran on HEAD 1eb1feb7 before any edit, `research/cl1039/measure_live_2026-12-04.py`; the plants were RED on 1eb1feb7 (commit `15173e80`'s message)
+- walk it on the AST, not on a string :: NOT PERFORMED. The wiring test reads `_budget_for`'s source text, not its AST; the behaviour is pinned by the replay tests instead
