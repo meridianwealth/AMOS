@@ -140,3 +140,22 @@ So the guard removal did not move the reader's verdict, and its plant P2 (unread
 - `tests/test_cl1036_read_rows_unreadable.py`, 9 tests. On HEAD 914ee1c8, 6 plants FAIL and 3 twins pass.
 - `tests/test_cl1017_occasion_wiring.py`, 9 tests. On HEAD 914ee1c8, 8 plants FAIL and 1 twin passes.
 - With the build, all 18 pass.
+
+## 13. Dated correction, 2026-12-04 (session A1, after the landing)
+
+§8 says the execution record has **3** consumers. That is wrong. It counted text hits from `grep`. An AST walk over `adaptive_apex/`, `scripts/` and `tools/` (`scratchpad/f72/ast_walk.py`, kept outside the repo) finds **4**:
+- `adaptive_apex/governance/occasion_readers.py:58` `read_rows`;
+- `adaptive_apex/runtime/live_bot.py:1249` `append_executions`;
+- `adaptive_apex/scenarios/apex_harness.py:1264` `read_executions`;
+- `scripts/run_execution_probe.py:45` `append_executions`, missed by the grep. It is called at `scripts/run_execution_probe.py:120` inside `try: ... except Exception`, which prints `*** NOT RECORDED: ... Record it by hand. ***`.
+
+So the fourth consumer also contains the new raise and says it loudly. The build is unchanged by the correction. The skipped step was R4 step 4 (who consumes the value), which was answered by text search alone.
+
+### Break test F72-FILL-CAPTURE-UNSCHEDULED#1
+- attack the check's own claim :: `py -3.14 tools/rulings_tickets.py` on the live tree prints `CL-1017 occasion NOT_YET ... (absent)` and `CL-221 occasion NO_READER`, the real list over the real vault: `research/R-CL1036-read-rows-unreadable.md` section 8
+- include files I did not write :: the shipped E2-4 run through the real harness, `py -3.14 -c "from adaptive_apex.scenarios.apex_harness import run_scenario; run_scenario('E2-4')"`, returns its ScenarioOutcome on the absent store unchanged; the AST walk found the probe consumer I had not read: `scripts/run_execution_probe.py:120`
+- vary the world size :: the R-CL1017-1 gate rerun on the build, 2,000 worlds by 2 seeds, ADOPT: `scripts/mc_cl1017_occasion_reader.py`
+- try the obvious fix and show it is wrong :: the obvious fix is the reader's own guard (`p.exists() and not p.is_file()`), copied per caller; it reads undecodable bytes past the owner and leaves three callers unguarded, caught by `tests/test_cl1036_read_rows_unreadable.py` (`test_plant_undecodable_bytes_read_unreadable`)
+- run it where I did not write the tests :: the focused set over the changed files' consumers, 930 collected, 928 passed (cl853 PEER CL-1064, cl907 ENV): `py -3.14 tools/suite_time.py focused --paths adaptive_apex/runtime/execution_record.py adaptive_apex/governance/occasion_readers.py tools/rulings_tickets.py --scanners --run`
+- reproduce on the unchanged code first :: the 14 plants run on 914ee1c8 FAIL and the 4 twins pass, before the build: `914ee1c8`
+- walk it on the AST, not on a string :: every attribute call to `read_rows`, `read_executions` or `append_executions` on an imported `execution_record`, over three trees, 4 found where the grep found 3: section 13 above
