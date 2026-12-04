@@ -1,0 +1,49 @@
+base: 1eb1feb71 (the HEAD your claim recorded)
+  landing turn WAIT A2 safe_commit: 30 s; held by pid 71036 A1 safe_commit since 2026-12-04T11:14:36Z
+  landing turn WAIT A2 safe_commit: 60 s; held by pid 71036 A1 safe_commit since 2026-12-04T11:14:36Z
+  landing turn WAIT A2 safe_commit: 90 s; held by pid 71036 A1 safe_commit since 2026-12-04T11:14:36Z
+  landing turn WAIT A2 safe_commit: 120 s; held by pid 71036 A1 safe_commit since 2026-12-04T11:14:36Z
+  landing turn TAKEN after 124 s
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 77daa03be
+  adaptive_apex/testing/asset_access.py  +7 -4  from worktree  touches leg_key
+    bytes 15,368 -> 15,576, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/forward_exposure.py  +6 -1  from worktree  touches <imports>, _belongs
+    bytes 19,543 -> 19,803, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/forward_intake.py  +18 -5  from worktree  touches <imports>, derive_intake_rows
+    bytes 17,283 -> 18,113, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/leg_keys.py  +92 -0  from worktree  touches <docstring>, <imports>, belongs, instrument_of, is_leg, leg_key, module::LEGACY_LEG_SEP, module::LEG_SEP, module::_SEPS, owner_of, strategy_of  [new: <docstring>, <imports>, belongs, instrument_of, is_leg, leg_key, module::LEGACY_LEG_SEP, module::LEG_SEP, module::_SEPS, owner_of, strategy_of]
+    bytes 0 -> 3,875, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/paper_rate.py  +5 -4  from worktree  touches fill_instrument
+    bytes 13,607 -> 13,808, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/window_restart.py  +10 -7  from worktree  touches _owner, strategies_to_restart
+    bytes 8,310 -> 8,582, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1058-leg-key-owner.md  +202 -0  from worktree
+    bytes 0 -> 14,724, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1058_runs/focused_after_fix.txt  +19 -0  from worktree
+    bytes 0 -> 1,697, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1058_runs/plants_after_fix.txt  +15 -0  from worktree
+    bytes 0 -> 1,339, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1058_runs/plants_on_head_1eb1feb7.txt  +15 -0  from worktree
+    bytes 0 -> 1,348, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1058_runs/store_unmoved.txt  +7 -0  from worktree
+    bytes 0 -> 311, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/t1_paper_run.py  +3 -0  from worktree  touches basket_score_record
+    bytes 32,029 -> 32,237, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1058_leg_key_owner.py  +179 -0  from worktree  touches <docstring>, <imports>, _d, _intake, _multi, _period, _single, module::LEGS, module::N_PERIODS, module::READERS, module::ROOT, test_no_forward_reader_hand_rolls_a_leg_separator, test_p1_plant_a_multi_leg_strategy_s_legs_reach_its_bar_path, test_p1_plant_r_cl_26_aggregate_score_is_scored_not_refused, test_p1_twin_a_single_leg_bare_key_scores_as_before, test_p2_plant_a_window_restart_reaches_every_leg, test_p2_twin_a_restart_on_a_single_leg_strategy, test_p3_plant_a_leg_key_names_its_instrument, test_p3_twin_a_bare_key_falls_back_and_cost_wins, test_p4_plant_a_multi_leg_drawdown_is_read_from_the_combined_path, test_p4_twin_single_leg_drawdown_reads_its_rows, test_p5_plant_a_changed_leg_restarts_its_strategy_not_the_leg_key, test_p5_twin_a_bare_key_restarts_itself, test_the_separator_guards_the_prefix, test_the_writer_and_the_reader_are_one_grammar  [new: <docstring>, <imports>, _d, _intake, _multi, _period, _single, module::LEGS, module::N_PERIODS, module::READERS, module::ROOT, test_no_forward_reader_hand_rolls_a_leg_separator, test_p1_plant_a_multi_leg_strategy_s_legs_reach_its_bar_path, test_p1_plant_r_cl_26_aggregate_score_is_scored_not_refused, test_p1_twin_a_single_leg_bare_key_scores_as_before, test_p2_plant_a_window_restart_reaches_every_leg, test_p2_twin_a_restart_on_a_single_leg_strategy, test_p3_plant_a_leg_key_names_its_instrument, test_p3_twin_a_bare_key_falls_back_and_cost_wins, test_p4_plant_a_multi_leg_drawdown_is_read_from_the_combined_path, test_p4_twin_single_leg_drawdown_reads_its_rows, test_p5_plant_a_changed_leg_restarts_its_strategy_not_the_leg_key, test_p5_twin_a_bare_key_restarts_itself, test_the_separator_guards_the_prefix, test_the_writer_and_the_reader_are_one_grammar]
+    bytes 0 -> 7,000, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 23 module(s), 19.3 s
+COMMITTED bf664a6bffccc627ad4bde185f229f648e2f63f9 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A2)
+  this tree: fast-forwarded to bf664a6bf
+  shared tree adaptive_apex/testing/asset_access.py: MERGED
+  shared tree adaptive_apex/testing/forward_exposure.py: MERGED
+  shared tree adaptive_apex/testing/forward_intake.py: MERGED
+  shared tree adaptive_apex/testing/leg_keys.py: CREATED
+  shared tree adaptive_apex/testing/paper_rate.py: MERGED
+  shared tree adaptive_apex/testing/window_restart.py: MERGED
+  shared tree research/R-CL1058-leg-key-owner.md: CREATED
+  shared tree research/cl1058_runs/focused_after_fix.txt: CREATED
+  shared tree research/cl1058_runs/plants_after_fix.txt: CREATED
+  shared tree research/cl1058_runs/plants_on_head_1eb1feb7.txt: CREATED
+  shared tree research/cl1058_runs/store_unmoved.txt: CREATED
+  shared tree scripts/t1_paper_run.py: MERGED
+  shared tree tests/test_cl1058_leg_key_owner.py: CREATED
