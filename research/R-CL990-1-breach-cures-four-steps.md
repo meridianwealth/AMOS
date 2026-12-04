@@ -827,3 +827,18 @@ solo re-score with nothing else of mine running. Done:
 - It now takes CL-361's `charge`, and on the real cells it reads **RED on S2b** (0 of 150 cells strictly
   cheaper).
 - `--all-plants` now counts a plant as caught only on its RED verdict.
+
+## 13. CL-1022 (mc_f102_averaged_trading) re-measured after the bollinger memo: CURED by it (2026-12-04, session A7; derived from data)
+
+Section 11 said f102 uses the same rule, so it is re-measured after the memo before it is routed on its own:
+
+| Run | Code | Result | Budget |
+|---|---|---|---|
+| f102 solo | e4d853e8 (before) | GREEN in 19,124.6 s | 13,005 |
+| f102 solo, `gate_copy.run`, nothing else of mine running | **f8c6f5ea** (with 67bacae0) | **GREEN in 10,733.2 s** (I1-I7 OK) | 13,005 |
+
+- f102 is within its 984 budget again: **margin 2,272 s (17%)**, **1.78x**. No re-budget, and no build of its own.
+- **Limit:** the e4d853e8 run partly overlapped my own S1 diagnostic (section 9), so the 1.78x overstates the
+  memo's share by an unmeasured amount. The verdict that matters, under budget alone, does not depend on it.
+- R-CL990-1's interim (ii) named four G-GROWN rows. With CL-1021 (section 12), CL-1022 (here) and CL-1024
+  (section 8) each back under budget alone, **CL-1023 (mc_hunt_by_shape)** is the one left.
