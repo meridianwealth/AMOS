@@ -93,3 +93,33 @@ cover today's log, and it is not needed for this repair. C is the interim if A' 
 
 **Classification:** a change to a check (R3), so it is his. It is built PROVISIONAL under the standing rule (a
 ruling never parks a build), with overturn = revert the gate commit.
+
+## 5. Step 4 — pre-registration
+
+Written and committed BEFORE the gate exists. The gate will be `scripts/mc_r_cl995_1_misshape_excusal.py`,
+committed alone after this section. It reads the label sets' pinned inputs through
+`mc_cl132_sitting_route.pinned_sets` (the vault's own git and the ledger cut), prints to stdout, and writes no
+file. It is deterministic: no seed, because the inputs are the two pinned label sets. L1 is not touched by A'.
+
+**Simulation leg:** scripts/mc_r_cl995_1_misshape_excusal.py
+
+**Scorers** (on each set's pinned inputs):
+- S, today's `score`;
+- A, naive: excuse every row the reader names misshaped;
+- A', as step 3.
+
+**Readers:**
+- the SHIPPED `rulings._fault_log_items`;
+- M1 `name_everything`: one `UNREADABLE-fault-log` item naming every row, nothing else;
+- M2 `misshape_silently`: the shipped items with the `UNREADABLE-fault-log` item removed.
+
+**Criteria, fixed now.** GREEN iff all four hold:
+- **G1.** SHIPPED under A': LS1 hidden 0 and asked-wrongly 0, listed exactly {CL-15, CL-76, CL-77}. LS2
+  identical to S (n 102, hidden 0, asked-wrongly 0).
+- **G2.** M1 under A': hidden > 0 on BOTH sets. And M1 under naive A: hidden 0 on LS1. That shows the break A'
+  closes, and is recorded either way.
+- **G3.** M2 under A': LS1 hidden includes CL-76.
+- **G4.** SHIPPED under S: LS1 hidden exactly [CL-76], reproducing today's RED.
+
+Materiality: the decision is binary (a row is excused or scored), so no effect size applies. Any miss of
+G1-G4 is RED, and A' is then not built. One run, no re-runs, no amendments.
