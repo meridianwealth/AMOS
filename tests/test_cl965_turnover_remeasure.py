@@ -203,3 +203,44 @@ def test_green_twin_the_other_entries_keep_their_figures():
     assert lb.TURNOVER["intraday_momentum"] == 0.0399 and lb.TURNOVER["abnormal_day_momentum"] == 0.0104
     assert lb.TURNOVER_MEASURED_ON["intraday_momentum"] == "15m"
     assert lb.TURNOVER_MEASURED_ON["abnormal_day_momentum"] == "8h"
+
+
+# ---- CL-1067 (2026-12-04): the 2026-09-01 entries' own aggregate and series cut ------------------------
+
+SEPT_TEN = ("ma_crossover", "stoch_rsi", "bollinger_squeeze", "macd", "hull_ma", "log_corridor", "vcp",
+            "divergence", "dead_cat", "martingale_dca")
+
+
+def test_red_plant_the_september_entries_are_labelled_mean_through_their_cut():
+    """CL-1067: labelled `pooled` over the whole series, dead_cat and martingale_dca read 0.0073 and 0.6272
+    against 0.0084 and 0.6464, and were logged as figures that do not reproduce. Measured: they are the MEAN
+    of the six names' rates on the series cut at 2026-09-01 (artifacts/cl965_turnover/
+    remeasure_2026-12-04_r2.json), so the label must say so."""
+    lb = _lb()
+    for fam in SEPT_TEN:
+        b = lb.TURNOVER_BASIS[fam]
+        assert (b.aggregate, b.through, b.measured) == ("mean", "2026-09-01", "2026-09-01"), fam
+
+
+def test_red_plant_mean_and_cut_are_counted_as_labelled():
+    """The two basis fields the label now carries change the count exactly as they say (planted series)."""
+    from adaptive_apex.research.turnover_basis import flips_per_bar
+
+    def rule(s, i, cand, pos):
+        return 1 if (i // cand["k"]) % 2 else 0
+    days = [f"2026-01-{d:02d}" for d in range(1, 31)]
+    a = [(d, 1.0) for d in days]                      # 30 bars
+    b = [(d, 1.0) for d in days[:10]]                 # 10 bars
+    m = flips_per_bar(rule, {"k": 2}, {"a": a, "b": b}, warmup=0, aggregate="mean")
+    rates = [v["flips"] / v["bars"] for v in m["per_name"].values()]
+    assert m["value"] == sum(rates) / 2 != m["flips"] / m["bars"]
+    cut = flips_per_bar(rule, {"k": 2}, {"a": a}, warmup=0, through="2026-01-11")
+    assert cut["bars"] == 10
+
+
+def test_green_twin_pooled_over_the_whole_series_is_unchanged():
+    """The label the six ETF entries and rsi2_trend carry counts as it did before CL-1067's fix."""
+    from adaptive_apex.research.turnover_basis import flips_per_bar
+    s = [(f"2026-01-{d:02d}", 1.0) for d in range(1, 11)]
+    m = flips_per_bar(lambda v, i, c, p: i % 2, {}, {"x": s, "y": s[:4]}, warmup=0)
+    assert (m["flips"], m["bars"], m["value"]) == (9 + 3, 14, 12 / 14)

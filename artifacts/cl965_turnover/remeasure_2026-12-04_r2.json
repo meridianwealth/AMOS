@@ -1,0 +1,1088 @@
+{
+ "as_of": "2026-12-04",
+ "cache": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/cache",
+ "measured_by": "scripts/measure_turnover_table.py",
+ "not_run": {
+  "abnormal_day_momentum": "its script is scripts/run_rule_bench.py",
+  "intraday_momentum": "its script is scripts/measure_cl517_mechanics.py",
+  "nr7_close": "its script is scripts/run_rule_bench.py"
+ },
+ "rows": {
+  "abnormal_drop": {
+   "bars": 9623,
+   "basis": {
+    "aggregate": "median",
+    "bar_size": "1d",
+    "basket": [
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-11-06",
+    "note": "CL-577 (cee38277), the names it is hunted on among the six",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": null,
+    "unit": "flips",
+    "window": 6000
+   },
+   "flips": 873,
+   "measured": 0.09102990215027534,
+   "per_name": {
+    "BTC-USD.CC": {
+     "bars": 5737,
+     "flips": 513
+    },
+    "ETH-USD.CC": {
+     "bars": 3886,
+     "flips": 360
+    }
+   },
+   "ratio_to_recorded": 1.0036372894186918,
+   "recorded": 0.0907,
+   "reproduced": false,
+   "rounded": 0.091,
+   "trace": "76ba75534359c5131fe26cceb7524079c10e59ae8645d787cad68cdc9d379d1c"
+  },
+  "abnormal_fall_fx": {
+   "bars": 24000,
+   "basis": {
+    "aggregate": "median",
+    "bar_size": "1d",
+    "basket": [
+     "EURUSD.FOREX",
+     "USDJPY.FOREX",
+     "GBPUSD.FOREX",
+     "CHFZAR.FOREX"
+    ],
+    "measured": "2026-11-18",
+    "note": "CL-777 wave 3 (111def18); 8h reads 0.0492, not this entry",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": null,
+    "unit": "flips",
+    "window": 6000
+   },
+   "flips": 1344,
+   "measured": 0.05666666666666667,
+   "per_name": {
+    "CHFZAR.FOREX": {
+     "bars": 6000,
+     "flips": 266
+    },
+    "EURUSD.FOREX": {
+     "bars": 6000,
+     "flips": 324
+    },
+    "GBPUSD.FOREX": {
+     "bars": 6000,
+     "flips": 356
+    },
+    "USDJPY.FOREX": {
+     "bars": 6000,
+     "flips": 398
+    }
+   },
+   "ratio_to_recorded": 0.9924109748978401,
+   "recorded": 0.0571,
+   "reproduced": false,
+   "rounded": 0.0567,
+   "trace": "7b20cdb4dd13d7509f515f989877fa0398943c11675893690b480558dff96667"
+  },
+  "abnormal_rise_fx": {
+   "bars": 24000,
+   "basis": {
+    "aggregate": "median",
+    "bar_size": "1d",
+    "basket": [
+     "EURUSD.FOREX",
+     "USDJPY.FOREX",
+     "GBPUSD.FOREX",
+     "CHFZAR.FOREX"
+    ],
+    "measured": "2026-11-20",
+    "note": "CL-777 wave 4 (016c6e5f); 8h reads 0.0522, not this entry",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": null,
+    "unit": "flips",
+    "window": 6000
+   },
+   "flips": 1330,
+   "measured": 0.051000000000000004,
+   "per_name": {
+    "CHFZAR.FOREX": {
+     "bars": 6000,
+     "flips": 424
+    },
+    "EURUSD.FOREX": {
+     "bars": 6000,
+     "flips": 294
+    },
+    "GBPUSD.FOREX": {
+     "bars": 6000,
+     "flips": 296
+    },
+    "USDJPY.FOREX": {
+     "bars": 6000,
+     "flips": 316
+    }
+   },
+   "ratio_to_recorded": 0.9941520467836258,
+   "recorded": 0.0513,
+   "reproduced": false,
+   "rounded": 0.051,
+   "trace": "5d7cd18d7ee63b8ef27687f0be1760945374f632ab337e28848649a4d24720cb"
+  },
+  "bollinger_squeeze": {
+   "bars": 45356,
+   "basis": {
+    "aggregate": "mean",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-09-01",
+    "note": "measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on the series cut at 2026-09-01; reproduced on this basis by scripts/measure_turnover_table.py (2026-12-04, artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": "2026-09-01",
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 695,
+   "measured": 0.015293967066907374,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 8981,
+     "flips": 145
+    },
+    "AMD.US": {
+     "bars": 8980,
+     "flips": 132
+    },
+    "BTC-USD.CC": {
+     "bars": 5642,
+     "flips": 84
+    },
+    "ETH-USD.CC": {
+     "bars": 3791,
+     "flips": 58
+    },
+    "MSFT.US": {
+     "bars": 8981,
+     "flips": 148
+    },
+    "XOM.US": {
+     "bars": 8981,
+     "flips": 128
+    }
+   },
+   "ratio_to_recorded": 0.9996056906475408,
+   "recorded": 0.0153,
+   "reproduced": true,
+   "rounded": 0.0153,
+   "trace": "96a96ef6a8f586fc79b971a0b992783526b7f1cd2755da816a1a995505415863"
+  },
+  "breakout": {
+   "bars": 24000,
+   "basis": {
+    "aggregate": "pooled",
+    "bar_size": "1d",
+    "basket": [
+     "EFA",
+     "GSG",
+     "IEF",
+     "SPY",
+     "VNQ"
+    ],
+    "measured": "2026-12-04",
+    "note": "re-measured in flips on addendum 99's ETF basket (artifacts/gtaa5_basket_prices_raw.csv), R-CL955-1; the Phase-1 run-start figure it replaces is not a fixed fraction of a trip (R-CL955 E1)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "frozen",
+    "through": null,
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 1148,
+   "measured": 0.04783333333333333,
+   "per_name": {
+    "EFA": {
+     "bars": 4800,
+     "flips": 246
+    },
+    "GSG": {
+     "bars": 4800,
+     "flips": 211
+    },
+    "IEF": {
+     "bars": 4800,
+     "flips": 219
+    },
+    "SPY": {
+     "bars": 4800,
+     "flips": 226
+    },
+    "VNQ": {
+     "bars": 4800,
+     "flips": 246
+    }
+   },
+   "ratio_to_recorded": 1.000697350069735,
+   "recorded": 0.0478,
+   "reproduced": true,
+   "rounded": 0.0478,
+   "trace": "b56189bfb7adfe4e2495cb6b5e248e255209be0897c772f7f5273fb5096e4212"
+  },
+  "dead_cat": {
+   "bars": 45356,
+   "basis": {
+    "aggregate": "mean",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-09-01",
+    "note": "measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on the series cut at 2026-09-01; reproduced on this basis by scripts/measure_turnover_table.py (2026-12-04, artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": "2026-09-01",
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 334,
+   "measured": 0.008352995619415994,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 8981,
+     "flips": 58
+    },
+    "AMD.US": {
+     "bars": 8980,
+     "flips": 120
+    },
+    "BTC-USD.CC": {
+     "bars": 5642,
+     "flips": 62
+    },
+    "ETH-USD.CC": {
+     "bars": 3791,
+     "flips": 58
+    },
+    "MSFT.US": {
+     "bars": 8981,
+     "flips": 28
+    },
+    "XOM.US": {
+     "bars": 8981,
+     "flips": 8
+    }
+   },
+   "ratio_to_recorded": 0.9944042404066661,
+   "recorded": 0.0084,
+   "reproduced": true,
+   "rounded": 0.0084,
+   "trace": "6f3a375392e269af04ad9043a4dc242c7c1aed5f03dfe41ae9972a4f4b0e9068"
+  },
+  "divergence": {
+   "bars": 45356,
+   "basis": {
+    "aggregate": "mean",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-09-01",
+    "note": "measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on the series cut at 2026-09-01; reproduced on this basis by scripts/measure_turnover_table.py (2026-12-04, artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": "2026-09-01",
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 1532,
+   "measured": 0.03348555117013103,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 8981,
+     "flips": 288
+    },
+    "AMD.US": {
+     "bars": 8980,
+     "flips": 342
+    },
+    "BTC-USD.CC": {
+     "bars": 5642,
+     "flips": 178
+    },
+    "ETH-USD.CC": {
+     "bars": 3791,
+     "flips": 122
+    },
+    "MSFT.US": {
+     "bars": 8981,
+     "flips": 290
+    },
+    "XOM.US": {
+     "bars": 8981,
+     "flips": 312
+    }
+   },
+   "ratio_to_recorded": 1.0025614122793722,
+   "recorded": 0.0334,
+   "reproduced": false,
+   "rounded": 0.0335,
+   "trace": "ba560e52abe8793e7bf5aa83501ebe169cc018d0f3139350417b7b8a5fab5200"
+  },
+  "hull_ma": {
+   "bars": 45356,
+   "basis": {
+    "aggregate": "mean",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-09-01",
+    "note": "measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on the series cut at 2026-09-01; reproduced on this basis by scripts/measure_turnover_table.py (2026-12-04, artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": "2026-09-01",
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 4920,
+   "measured": 0.10786442895728261,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 8981,
+     "flips": 927
+    },
+    "AMD.US": {
+     "bars": 8980,
+     "flips": 962
+    },
+    "BTC-USD.CC": {
+     "bars": 5642,
+     "flips": 550
+    },
+    "ETH-USD.CC": {
+     "bars": 3791,
+     "flips": 414
+    },
+    "MSFT.US": {
+     "bars": 8981,
+     "flips": 1009
+    },
+    "XOM.US": {
+     "bars": 8981,
+     "flips": 1058
+    }
+   },
+   "ratio_to_recorded": 0.9996703332463635,
+   "recorded": 0.1079,
+   "reproduced": true,
+   "rounded": 0.1079,
+   "trace": "a79b230836b28f68c22d1fceb386ee66b89e6f129144860955519f7bfe44b4b1"
+  },
+  "log_corridor": {
+   "bars": 45356,
+   "basis": {
+    "aggregate": "mean",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-09-01",
+    "note": "measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on the series cut at 2026-09-01; reproduced on this basis by scripts/measure_turnover_table.py (2026-12-04, artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": "2026-09-01",
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 111,
+   "measured": 0.0024094136270321124,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 8981,
+     "flips": 20
+    },
+    "AMD.US": {
+     "bars": 8980,
+     "flips": 22
+    },
+    "BTC-USD.CC": {
+     "bars": 5642,
+     "flips": 11
+    },
+    "ETH-USD.CC": {
+     "bars": 3791,
+     "flips": 9
+    },
+    "MSFT.US": {
+     "bars": 8981,
+     "flips": 21
+    },
+    "XOM.US": {
+     "bars": 8981,
+     "flips": 28
+    }
+   },
+   "ratio_to_recorded": 1.0039223445967136,
+   "recorded": 0.0024,
+   "reproduced": true,
+   "rounded": 0.0024,
+   "trace": "406f43964ba3c7501e1879da5a0e4cd2cd341f63b0b1a7a237254329a695c3b2"
+  },
+  "ma_cross": {
+   "bars": 24000,
+   "basis": {
+    "aggregate": "pooled",
+    "bar_size": "1d",
+    "basket": [
+     "EFA",
+     "GSG",
+     "IEF",
+     "SPY",
+     "VNQ"
+    ],
+    "measured": "2026-12-04",
+    "note": "re-measured in flips on addendum 99's ETF basket (artifacts/gtaa5_basket_prices_raw.csv), R-CL955-1; the Phase-1 run-start figure it replaces is not a fixed fraction of a trip (R-CL955 E1)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "frozen",
+    "through": null,
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 814,
+   "measured": 0.033916666666666664,
+   "per_name": {
+    "EFA": {
+     "bars": 4800,
+     "flips": 149
+    },
+    "GSG": {
+     "bars": 4800,
+     "flips": 171
+    },
+    "IEF": {
+     "bars": 4800,
+     "flips": 180
+    },
+    "SPY": {
+     "bars": 4800,
+     "flips": 111
+    },
+    "VNQ": {
+     "bars": 4800,
+     "flips": 203
+    }
+   },
+   "ratio_to_recorded": 1.0004916420845624,
+   "recorded": 0.0339,
+   "reproduced": true,
+   "rounded": 0.0339,
+   "trace": "130505edc66a570a0007c1a787ea04e127ada032906faa447a7d098e60991d76"
+  },
+  "ma_crossover": {
+   "bars": 45356,
+   "basis": {
+    "aggregate": "mean",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-09-01",
+    "note": "measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on the series cut at 2026-09-01; reproduced on this basis by scripts/measure_turnover_table.py (2026-12-04, artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": "2026-09-01",
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 248,
+   "measured": 0.005446892616519047,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 8981,
+     "flips": 45
+    },
+    "AMD.US": {
+     "bars": 8980,
+     "flips": 49
+    },
+    "BTC-USD.CC": {
+     "bars": 5642,
+     "flips": 26
+    },
+    "ETH-USD.CC": {
+     "bars": 3791,
+     "flips": 22
+    },
+    "MSFT.US": {
+     "bars": 8981,
+     "flips": 49
+    },
+    "XOM.US": {
+     "bars": 8981,
+     "flips": 57
+    }
+   },
+   "ratio_to_recorded": 1.0086838178738975,
+   "recorded": 0.0054,
+   "reproduced": true,
+   "rounded": 0.0054,
+   "trace": "735b64115a4e231c14a28ed5ef5095899b959dc7f835c9a2610a5f2b30e0104a"
+  },
+  "macd": {
+   "bars": 45356,
+   "basis": {
+    "aggregate": "mean",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-09-01",
+    "note": "measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on the series cut at 2026-09-01; reproduced on this basis by scripts/measure_turnover_table.py (2026-12-04, artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": "2026-09-01",
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 3794,
+   "measured": 0.08269068985358179,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 8981,
+     "flips": 713
+    },
+    "AMD.US": {
+     "bars": 8980,
+     "flips": 746
+    },
+    "BTC-USD.CC": {
+     "bars": 5642,
+     "flips": 415
+    },
+    "ETH-USD.CC": {
+     "bars": 3791,
+     "flips": 304
+    },
+    "MSFT.US": {
+     "bars": 8981,
+     "flips": 790
+    },
+    "XOM.US": {
+     "bars": 8981,
+     "flips": 826
+    }
+   },
+   "ratio_to_recorded": 0.9998874226551607,
+   "recorded": 0.0827,
+   "reproduced": true,
+   "rounded": 0.0827,
+   "trace": "7bd150518c149e4d9be3f20a17752d77405dae4d3d063197f74c685b6974864f"
+  },
+  "martingale_dca": {
+   "bars": 45356,
+   "basis": {
+    "aggregate": "mean",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-09-01",
+    "note": "measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on the series cut at 2026-09-01; reproduced on this basis by scripts/measure_turnover_table.py (2026-12-04, artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": "2026-09-01",
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 28418,
+   "measured": 0.6463195303616383,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 8981,
+     "flips": 6192
+    },
+    "AMD.US": {
+     "bars": 8980,
+     "flips": 6463
+    },
+    "BTC-USD.CC": {
+     "bars": 5642,
+     "flips": 4160
+    },
+    "ETH-USD.CC": {
+     "bars": 3791,
+     "flips": 2883
+    },
+    "MSFT.US": {
+     "bars": 8981,
+     "flips": 5201
+    },
+    "XOM.US": {
+     "bars": 8981,
+     "flips": 3519
+    }
+   },
+   "ratio_to_recorded": 0.9998755110792671,
+   "recorded": 0.6464,
+   "reproduced": false,
+   "rounded": 0.6463,
+   "trace": "0ae1fac89893a78dd3acdca9c50e1e5ee5181e2b5191111b679fa805ceeca23f"
+  },
+  "opex_week": {
+   "bars": 24000,
+   "basis": {
+    "aggregate": "median",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US"
+    ],
+    "measured": "2026-11-06",
+    "note": "CL-577 (cee38277), the names it is hunted on among the six",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": null,
+    "unit": "flips",
+    "window": 6000
+   },
+   "flips": 2288,
+   "measured": 0.09533333333333334,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 6000,
+     "flips": 572
+    },
+    "AMD.US": {
+     "bars": 6000,
+     "flips": 572
+    },
+    "MSFT.US": {
+     "bars": 6000,
+     "flips": 572
+    },
+    "XOM.US": {
+     "bars": 6000,
+     "flips": 572
+    }
+   },
+   "ratio_to_recorded": 1.000349772647779,
+   "recorded": 0.0953,
+   "reproduced": true,
+   "rounded": 0.0953,
+   "trace": "e62a00c0155cb9c38d63343c0e1d107696e6804ac12ab36e5840835f492996ca"
+  },
+  "rsi2_trend": {
+   "bars": 45810,
+   "basis": {
+    "aggregate": "pooled",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-11-02",
+    "note": "CL-473 (0e1ead1f), measured the same way on the six names",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": null,
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 2568,
+   "measured": 0.05605762933857236,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 9047,
+     "flips": 571
+    },
+    "AMD.US": {
+     "bars": 9046,
+     "flips": 458
+    },
+    "BTC-USD.CC": {
+     "bars": 5737,
+     "flips": 312
+    },
+    "ETH-USD.CC": {
+     "bars": 3886,
+     "flips": 182
+    },
+    "MSFT.US": {
+     "bars": 9047,
+     "flips": 545
+    },
+    "XOM.US": {
+     "bars": 9047,
+     "flips": 500
+    }
+   },
+   "ratio_to_recorded": 1.0010290953316494,
+   "recorded": 0.056,
+   "reproduced": false,
+   "rounded": 0.0561,
+   "trace": "caa9e6113f4f1cb23670fd8e9dd2e1aeaecf864caa36d9aff7bfcc1d167620e3"
+  },
+  "rsi_reversion": {
+   "bars": 24000,
+   "basis": {
+    "aggregate": "pooled",
+    "bar_size": "1d",
+    "basket": [
+     "EFA",
+     "GSG",
+     "IEF",
+     "SPY",
+     "VNQ"
+    ],
+    "measured": "2026-12-04",
+    "note": "re-measured in flips on addendum 99's ETF basket (artifacts/gtaa5_basket_prices_raw.csv), R-CL955-1; the Phase-1 run-start figure it replaces is not a fixed fraction of a trip (R-CL955 E1)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "frozen",
+    "through": null,
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 491,
+   "measured": 0.020458333333333332,
+   "per_name": {
+    "EFA": {
+     "bars": 4800,
+     "flips": 108
+    },
+    "GSG": {
+     "bars": 4800,
+     "flips": 94
+    },
+    "IEF": {
+     "bars": 4800,
+     "flips": 101
+    },
+    "SPY": {
+     "bars": 4800,
+     "flips": 96
+    },
+    "VNQ": {
+     "bars": 4800,
+     "flips": 92
+    }
+   },
+   "ratio_to_recorded": 0.9979674796747966,
+   "recorded": 0.0205,
+   "reproduced": true,
+   "rounded": 0.0205,
+   "trace": "c2f9926b8bfffada8d98c525c3854082db33642e6b81e1441dda898bb680ab50"
+  },
+  "seasonality": {
+   "bars": 24000,
+   "basis": {
+    "aggregate": "pooled",
+    "bar_size": "1d",
+    "basket": [
+     "EFA",
+     "GSG",
+     "IEF",
+     "SPY",
+     "VNQ"
+    ],
+    "measured": "2026-12-04",
+    "note": "re-measured in flips on addendum 99's ETF basket (artifacts/gtaa5_basket_prices_raw.csv), R-CL955-1; the Phase-1 run-start figure it replaces is not a fixed fraction of a trip (R-CL955 E1)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "frozen",
+    "through": null,
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 2290,
+   "measured": 0.09541666666666666,
+   "per_name": {
+    "EFA": {
+     "bars": 4800,
+     "flips": 458
+    },
+    "GSG": {
+     "bars": 4800,
+     "flips": 458
+    },
+    "IEF": {
+     "bars": 4800,
+     "flips": 458
+    },
+    "SPY": {
+     "bars": 4800,
+     "flips": 458
+    },
+    "VNQ": {
+     "bars": 4800,
+     "flips": 458
+    }
+   },
+   "ratio_to_recorded": 1.0001747030048918,
+   "recorded": 0.0954,
+   "reproduced": true,
+   "rounded": 0.0954,
+   "trace": "0b14415f49586362ec2c91e88cf1a1d96502e6b7d33a6c6c43c1c7df96498f09"
+  },
+  "stoch_rsi": {
+   "bars": 45356,
+   "basis": {
+    "aggregate": "mean",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-09-01",
+    "note": "measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on the series cut at 2026-09-01; reproduced on this basis by scripts/measure_turnover_table.py (2026-12-04, artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": "2026-09-01",
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 3367,
+   "measured": 0.0742912292648061,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 8981,
+     "flips": 614
+    },
+    "AMD.US": {
+     "bars": 8980,
+     "flips": 673
+    },
+    "BTC-USD.CC": {
+     "bars": 5642,
+     "flips": 418
+    },
+    "ETH-USD.CC": {
+     "bars": 3791,
+     "flips": 284
+    },
+    "MSFT.US": {
+     "bars": 8981,
+     "flips": 689
+    },
+    "XOM.US": {
+     "bars": 8981,
+     "flips": 689
+    }
+   },
+   "ratio_to_recorded": 0.9998819551117912,
+   "recorded": 0.0743,
+   "reproduced": true,
+   "rounded": 0.0743,
+   "trace": "4fdec743e532025e67d58a783d3d21fad5167f37db2747544188a73695bf3a1a"
+  },
+  "stretch_reversion": {
+   "bars": 24000,
+   "basis": {
+    "aggregate": "pooled",
+    "bar_size": "1d",
+    "basket": [
+     "EFA",
+     "GSG",
+     "IEF",
+     "SPY",
+     "VNQ"
+    ],
+    "measured": "2026-12-04",
+    "note": "re-measured in flips on addendum 99's ETF basket (artifacts/gtaa5_basket_prices_raw.csv), R-CL955-1; the Phase-1 run-start figure it replaces is not a fixed fraction of a trip (R-CL955 E1)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "frozen",
+    "through": null,
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 919,
+   "measured": 0.03829166666666667,
+   "per_name": {
+    "EFA": {
+     "bars": 4800,
+     "flips": 198
+    },
+    "GSG": {
+     "bars": 4800,
+     "flips": 178
+    },
+    "IEF": {
+     "bars": 4800,
+     "flips": 162
+    },
+    "SPY": {
+     "bars": 4800,
+     "flips": 188
+    },
+    "VNQ": {
+     "bars": 4800,
+     "flips": 193
+    }
+   },
+   "ratio_to_recorded": 0.9997824194952133,
+   "recorded": 0.0383,
+   "reproduced": true,
+   "rounded": 0.0383,
+   "trace": "a294a2bca83d06bb131aad0cf8c44c0171af4d11060762089a61aa8100b0556c"
+  },
+  "ts_momentum": {
+   "bars": 24000,
+   "basis": {
+    "aggregate": "pooled",
+    "bar_size": "1d",
+    "basket": [
+     "EFA",
+     "GSG",
+     "IEF",
+     "SPY",
+     "VNQ"
+    ],
+    "measured": "2026-12-04",
+    "note": "re-measured in flips on addendum 99's ETF basket (artifacts/gtaa5_basket_prices_raw.csv), R-CL955-1; the Phase-1 run-start figure it replaces is not a fixed fraction of a trip (R-CL955 E1)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "frozen",
+    "through": null,
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 599,
+   "measured": 0.024958333333333332,
+   "per_name": {
+    "EFA": {
+     "bars": 4800,
+     "flips": 141
+    },
+    "GSG": {
+     "bars": 4800,
+     "flips": 167
+    },
+    "IEF": {
+     "bars": 4800,
+     "flips": 67
+    },
+    "SPY": {
+     "bars": 4800,
+     "flips": 71
+    },
+    "VNQ": {
+     "bars": 4800,
+     "flips": 153
+    }
+   },
+   "ratio_to_recorded": 0.9983333333333333,
+   "recorded": 0.025,
+   "reproduced": true,
+   "rounded": 0.025,
+   "trace": "7b08ffdee1e331c705fa00e81c1ce1bf9f3e460c7e7e5c0aa7ce6f47508248f0"
+  },
+  "vcp": {
+   "bars": 45356,
+   "basis": {
+    "aggregate": "mean",
+    "bar_size": "1d",
+    "basket": [
+     "AMD.US",
+     "AAPL.US",
+     "MSFT.US",
+     "XOM.US",
+     "BTC-USD.CC",
+     "ETH-USD.CC"
+    ],
+    "measured": "2026-09-01",
+    "note": "measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on the series cut at 2026-09-01; reproduced on this basis by scripts/measure_turnover_table.py (2026-12-04, artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)",
+    "script": "scripts/measure_turnover_table.py",
+    "source": "cache",
+    "through": "2026-09-01",
+    "unit": "flips",
+    "window": null
+   },
+   "flips": 995,
+   "measured": 0.021459970341436,
+   "per_name": {
+    "AAPL.US": {
+     "bars": 8981,
+     "flips": 229
+    },
+    "AMD.US": {
+     "bars": 8980,
+     "flips": 166
+    },
+    "BTC-USD.CC": {
+     "bars": 5642,
+     "flips": 120
+    },
+    "ETH-USD.CC": {
+     "bars": 3791,
+     "flips": 66
+    },
+    "MSFT.US": {
+     "bars": 8981,
+     "flips": 212
+    },
+    "XOM.US": {
+     "bars": 8981,
+     "flips": 202
+    }
+   },
+   "ratio_to_recorded": 0.998138155415628,
+   "recorded": 0.0215,
+   "reproduced": true,
+   "rounded": 0.0215,
+   "trace": "69c77d71f2e505c144fc7cc5417a1991ceb24f945c82e5c9987b5f5cbc09402e"
+  }
+ },
+ "warmup": 252
+}

@@ -48,7 +48,9 @@ UNITS = {
                           "fixed fraction of a completed trip (R-CL955 E1: up to 6.4x flips)"),
 }
 
-AGGREGATES = ("pooled", "median")
+#: F260 / CL-1067 (2026-12-04): `mean` added; the ten 2026-09-01 entries are the MEAN of the per-name rates
+#: (measured: 8 of 10 equal to four decimals on the series cut at 2026-09-01), which a `pooled` label misread.
+AGGREGATES = ("pooled", "median", "mean")
 
 
 @dataclass(frozen=True)
@@ -60,7 +62,9 @@ class TurnoverBasis:
       artefacts tracked in git, reproducible in the sealed suite) or `cache` (the live data cache).
     * `bar_size` — the bar the figure is PER.
     * `window` — the last N bars of each name, or None for the whole series.
-    * `aggregate` — `pooled` (all flips over all bars) or `median` (of the per-name rates).
+    * `aggregate` — `pooled` (all flips over all bars), `median` or `mean` (of the per-name rates).
+    * `through` — the series cut the figure was measured on (bars dated BEFORE it), or None for whatever the
+      series holds when it is re-run.
     * `measured` — the date the figure in the table was measured (ISO).
     * `script` — the committed script that reproduces it.
     * `note` — where the record of the measurement is, and anything a reader must know.
@@ -75,6 +79,7 @@ class TurnoverBasis:
     script: str
     note: str = ""
     reproduced: tuple = field(default=())
+    through: Optional[str] = None
 
     def __post_init__(self):
         if self.unit not in UNITS:
@@ -89,7 +94,7 @@ class TurnoverBasis:
     def as_record(self) -> dict:
         return {"unit": self.unit, "basket": list(self.basket), "source": self.source,
                 "bar_size": self.bar_size, "window": self.window, "aggregate": self.aggregate,
-                "measured": self.measured, "script": self.script, "note": self.note}
+                "measured": self.measured, "script": self.script, "note": self.note, "through": self.through}
 
 
 # ---------------------------------------------------------------- the count
@@ -105,14 +110,17 @@ def flips_of_series(fn: Callable, series: Sequence, cand, warmup: int) -> tuple:
 
 
 def flips_per_bar(fn: Callable, cand, series_by_name: Mapping, *, warmup: int,
-                  window: Optional[int] = None, aggregate: str = "pooled") -> dict:
+                  window: Optional[int] = None, aggregate: str = "pooled",
+                  through: Optional[str] = None) -> dict:
     """The figure, aggregated over the basket as the basis says, with each name's count beside it.
 
     `window` keeps the last `window` bars of each name AFTER the warm-up is prepended, so every counted bar
-    has its full look-back."""
+    has its full look-back. `through` drops every bar dated on or after it (rows are (date, ...) tuples)."""
     per = {}
     for name in sorted(series_by_name):
         s = list(series_by_name[name])
+        if through is not None:
+            s = [r for r in s if r[0] < through]
         if window is not None:
             s = s[-(window + warmup):]
         per[name] = flips_of_series(fn, s, cand, warmup)
@@ -122,6 +130,8 @@ def flips_per_bar(fn: Callable, cand, series_by_name: Mapping, *, warmup: int,
         value = tf / tn if tn else None
     elif aggregate == "median":
         value = statistics.median(rates) if rates else None
+    elif aggregate == "mean":
+        value = statistics.fmean(rates) if rates else None
     else:
         raise ValueError(f"unknown aggregate {aggregate!r}")
     return {"value": value, "flips": tf, "bars": tn,

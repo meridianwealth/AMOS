@@ -73,7 +73,8 @@ def runnable(basis) -> str | None:
 def measure(family: str, basis, cache) -> dict:
     series = load_frozen(basis.basket) if basis.source == "frozen" else load_cache(basis.basket, cache)
     fn, cand = rs.SINGLE[family], rs.GRIDS[family][1]
-    m = flips_per_bar(fn, cand, series, warmup=rs.WARMUP, window=basis.window, aggregate=basis.aggregate)
+    m = flips_per_bar(fn, cand, series, warmup=rs.WARMUP, window=basis.window, aggregate=basis.aggregate,
+                      through=basis.through)
     return {**m, "trace": rule_trace(fn, cand)}
 
 

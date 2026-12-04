@@ -851,8 +851,9 @@ _ETF5 = ("EFA", "GSG", "IEF", "SPY", "VNQ")
 _FX4 = ("EURUSD.FOREX", "USDJPY.FOREX", "GBPUSD.FOREX", "CHFZAR.FOREX")
 _MEASURE = "scripts/measure_turnover_table.py"
 _ETF_FILE = "artifacts/gtaa5_basket_prices_raw.csv"
-_SIX_0901 = ("measured 2026-09-01 with no script committed (8529976b); reproduced on this basis by "
-             "research/measure_cl955_turnover_staleness.py (R-CL955 F1) and by " + _MEASURE)
+_SIX_0901 = ("measured 2026-09-01 with no script committed (8529976b): the mean of the six names' rates on "
+             "the series cut at 2026-09-01; reproduced on this basis by " + _MEASURE + " (2026-12-04, "
+             "artifacts/cl965_turnover/remeasure_2026-12-04_r2.json, CL-1067)")
 TURNOVER_BASIS = {
     # R-CL955-1: re-measured 2026-12-04 in flips on addendum 99's own basket,
     # the frozen ETF prices, aligned (`run_specifications.series_for`), 4,800
@@ -863,20 +864,20 @@ TURNOVER_BASIS = {
                      "the Phase-1 run-start figure it replaces is not a fixed fraction of a trip (R-CL955 E1)"))
        for _f in ("breakout", "ma_cross", "rsi_reversion", "seasonality", "stretch_reversion",
                   "ts_momentum")},
+    # F260 / CL-1067 (2026-12-04): ~~`aggregate="pooled"` over the whole
+    # series~~ for these ten, which read dead_cat 0.0073 and martingale_dca
+    # 0.6272 against 0.0084 and 0.6464 and was logged as two figures that do
+    # not reproduce. They do: the 2026-09-01 figures are the MEAN of the six
+    # names' rates on the series cut at 2026-09-01 (8 of 10 equal to four
+    # decimals, divergence and martingale_dca 0.0001 off), so the defect was
+    # this label, not the table. ~~dead_cat and martingale_dca: the same basis
+    # does NOT reproduce the recorded figure ... logged through the door as
+    # CL-1067 (F260, needs a ruling).~~
     **{_f: _TB(unit="flips", basket=_SIX_NAMES, source="cache", bar_size="1d", window=None,
-               aggregate="pooled", measured="2026-09-01", script=_MEASURE, note=_SIX_0901)
+               aggregate="mean", measured="2026-09-01", script=_MEASURE, note=_SIX_0901,
+               through="2026-09-01")
        for _f in ("ma_crossover", "stoch_rsi", "bollinger_squeeze", "macd", "hull_ma", "log_corridor",
-                  "vcp", "divergence")},
-    # dead_cat and martingale_dca: the same basis does NOT reproduce the
-    # recorded figure (2026-12-04: 0.0073 against 0.0084, 0.6272 against
-    # 0.6464; R-CL955 step 1's own record read 0.0073 and 0.6278). Not
-    # re-measured here: only the six were ruled; logged through the door as
-    # CL-1067 (F260, needs a ruling).
-    **{_f: _TB(unit="flips", basket=_SIX_NAMES, source="cache", bar_size="1d", window=None,
-               aggregate="pooled", measured="2026-09-01", script=_MEASURE,
-               note=_SIX_0901 + ("; NOT reproduced on this basis 2026-12-04 (CL-1067): see "
-                                     "artifacts/cl965_turnover/remeasure_2026-12-04.json"))
-       for _f in ("dead_cat", "martingale_dca")},
+                  "vcp", "divergence", "dead_cat", "martingale_dca")},
     "rsi2_trend": _TB(unit="flips", basket=_SIX_NAMES, source="cache", bar_size="1d", window=None,
                       aggregate="pooled", measured="2026-11-02", script=_MEASURE,
                       note="CL-473 (0e1ead1f), measured the same way on the six names"),
