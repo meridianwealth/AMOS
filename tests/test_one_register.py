@@ -1562,8 +1562,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "c60e7995a689bd93a5eb93cd02657bc55cff933d"~~   # its pin, struck 2026-12-04 by the F120 / CL-1056 fold below
 #: ~~UNFOLDED_CL_BASELINE = 128~~   # struck 2026-12-04 by the F176 / CL-1057 fold below; was: 2026-12-04 by the F120 / CL-1056 fold (A6, ledger addendum 1608; left since the pin c60e799: CL-1056; arrived: none) MEASURED with tools/ratchet_pin.py at vault a49b95c
 #: ~~UNFOLDED_CL_VAULT = "a49b95c5abd87a4c740813f7ae724473655e5786"~~   # its pin, struck 2026-12-04 by the F176 / CL-1057 fold below
-UNFOLDED_CL_BASELINE = 128   # 2026-12-04 by the F176 / CL-1057 fold (A3, ledger addendum 1610; left since the pin a49b95c: CL-1057; arrived: CL-1066) MEASURED with tools/ratchet_pin.py at vault 48753d1
-UNFOLDED_CL_VAULT = "48753d1ade0936850be903d4bc0d6945aba82b66"
+#: ~~UNFOLDED_CL_BASELINE = 128~~   # struck 2026-12-04 by the F16 / CL-1058 fold below; was: 2026-12-04 by the F176 / CL-1057 fold (A3, ledger addendum 1610; left since the pin a49b95c: CL-1057; arrived: CL-1066) MEASURED with tools/ratchet_pin.py at vault 48753d1
+#: ~~UNFOLDED_CL_VAULT = "48753d1ade0936850be903d4bc0d6945aba82b66"~~   # its pin, struck 2026-12-04 by the F16 / CL-1058 fold below
+UNFOLDED_CL_BASELINE = 129   # 2026-12-04 by the F16 / CL-1058 fold (A2, ledger addendum 1604; left since the pin 48753d1: CL-1058; arrived: CL-1067, CL-1068) MEASURED with tools/ratchet_pin.py at vault 7a586a0
+UNFOLDED_CL_VAULT = "7a586a0511f2bfbd00c3958a0625afbce6b7e2d5"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -3013,6 +3015,7 @@ FOLDED_CL_IDS = frozenset({
     "1060",  # FOLDED_DONE - ask_readiness G1 reads a blob-pinned existing gate as the gate under test (F249, f015dc98, addendum 1607)
     "1056",  # FOLDED_DONE - tools/nightly_phases.py sets the UTF-8 console first in main (F120, dd3b2724, addendum 1608)
     "1057",  # FOLDED_DONE - sub-day baskets studied, none built; R-CL1057-1 (A) ruled 1609 (F176, research only, addendum 1610)
+    "1058",  # FOLDED_DONE - the leg key gets one grammar, testing/leg_keys.py owns build and parse (F16, bf664a6b, addendum 1604)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
