@@ -22,6 +22,8 @@ from __future__ import annotations
 import re
 from typing import List, Optional
 
+from adaptive_apex.governance.session_state import _LINE as _DECLARATION  # CL-1062: the declaration's one owner
+
 _CODE = re.compile(r"```.*?```", re.S)
 _INLINE = re.compile(r"`[^`\n]*`")
 _QUOTE = re.compile(r"\*?[\"“][^\"”\n]{0,400}[\"”]\*?")
@@ -40,7 +42,13 @@ ECHO_WORDS = 3
 
 
 def strip(text: str) -> str:
-    t = _CODE.sub(" ", text or "")
+    """The reply with what is not the coordinator's own ask removed: code, inline code, blockquotes, quotes,
+    and (F149 / CL-1062) every turn-state declaration line. The declaration (F250 / CL-926) is a machine-read
+    state that restates the waiting ask or lists every wait; counted, it made a one-ask turn read as two
+    (26 of 67 flags true after 2026-11-20, against 83 of 101 in the ruled week). The line is the one its
+    owner's parser reads, `session_state._LINE`, so the two can never disagree on what a declaration is."""
+    t = _DECLARATION.sub("", text or "")
+    t = _CODE.sub(" ", t)
     t = _INLINE.sub(" ", t)
     t = _BLOCKQUOTE.sub(" ", t)
     return _QUOTE.sub(" ", t)
