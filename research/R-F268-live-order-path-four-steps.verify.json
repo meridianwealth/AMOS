@@ -3,220 +3,193 @@
  "note": "research/R-F268-live-order-path-four-steps.md",
  "claims": [
   {
-   "key": "09106b7aa781c617",
-   "claim": "Pooling, fixed here before any prediction: each criterion is judged per distribution and per seed, never pooled across them.",
+   "key": "02368b722c417696",
+   "claim": "Stop cascades are real (O1, A) and average basis points over hours, while the worst cases fill 60% or more away (K10, A, quoting the CFTC-SEC record) and into buyer shortages (D1', A).",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Pooling rule only in note",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "why": "O1/K10/D1' literature claims only in note",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
-   "key": "0e34acceb8cba868",
-   "claim": "E2/E3 and the dead-man switch. The switch stays armed only while an entry rests, as 615 built it.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Dead-man claim only in research note",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
-  },
-  {
-   "key": "2470479fa5240e30",
-   "claim": "H3 is the shape both RTS 6 (Art 15(6)) and FIA (§1.5, p.9) describe.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "External RTS 6 and FIA sources",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
-  },
-  {
-   "key": "24cab17b6e6c66cc",
-   "claim": "Reason: H1 freezes the BLOCKED_FOREVER class for good (17,849 harness schedules).",
+   "key": "0af800c942651596",
+   "claim": "A venue-held stop-market at the strategy's own stop level, booked before it is sent.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_f23_testing_engine.json",
-   "why": "BLOCKED_FOREVER count 17849 recorded",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1622 design: venue-held stop booked before sent",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
+  },
+  {
+   "key": "1f84b800ce743d92",
+   "claim": "Kept breaks, restated:",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "A heading, not a checkable claim",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
+  },
+  {
+   "key": "2f5b6e32a44e66d6",
+   "claim": "The planner stays PROVISIONAL and unwired (adaptive_apex/runtime/exit_plan.py, ENABLED_ON_LIVE_BOT False).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/exit_plan.py",
+   "why": "ENABLED_ON_LIVE_BOT = False at line 46",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
    "key": "36bab628a2f1ead9",
    "claim": "The test's own gate is scripts/mc_f268_record_run.py, re-committed alone at b21ed873 after 0bc6bfed.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "git:b21ed873",
-   "why": "Commit re-committed wrapper alone after 0bc6bfed",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Wrapper cfc3ae7f, b21ed873 listed after 0bc6bfed",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
-   "key": "4eb4bd53545540ef",
-   "claim": "So the number of distinct looks is the number of fills between the 30 floor and the stop, not the number of hours.",
+   "key": "3ea6e0be6bf12fa1",
+   "claim": "R1: keep a sell stop out of the zone just below a round number (O2). Breaks: (i) it moves the stop off the strategy's own rule level, which is the rule E3 rests on, and which A1 finds is the strongest form (a fixed level);",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Reasoning stated only in note",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
-  },
-  {
-   "key": "50a5924c99b83706",
-   "claim": "R-CL809-3 — H3: trade out of a quarantined book only through the bot's operator door. The bot must be halted, an operator named, the reason journaled write-ahead, the order a sell only, sized at no more than the venue's own quantity.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Recommendation only in note",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "why": "Only the research note states R1 round-number break",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
    "key": "5147a3a95f65ebf5",
    "claim": "R-F23-1's Z2 is overturned and the recommendation falls to Z3, held for the ruling.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_f268_live_order_path_2026-12-04.txt",
-   "why": "CZ1 false; Z2 coverage below 0.95",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1622: Z2 overturned, falls to Z3, ruling held",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
-   "key": "5d5a365801ade1f8",
-   "claim": "What overturns it: if step 4 finds Z2's coverage below 0.95 at the look counts the station reaches, the recommendation falls to Z3, which is already shipped as testing/containment.py.",
+   "key": "5d9473a7fe30b48f",
+   "claim": "(iii) K10's 60% fills reverted within about 20 minutes, which is a loss for a stop-market but nothing a stop-limit can tell apart from a real move at trigger time.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Overturn rule only in note",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "why": "K10 60% fills reverting claim only in note",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
-   "key": "66b82f7f85e25f46",
-   "claim": "R-F23-1 — Z2 stands (z = 2.576 to stop, 95% reported), confirmed only if step 4 shows it holds coverage over the distinct looks the station actually makes. Reason: Z1 is broken on our own figures (0.912 under skew).",
+   "key": "5da52902a247ec30",
+   "claim": "Kaminski & Lo 2014's random-walk result, which is still unread in full text.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Recommendation text only in note",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "why": "Note lists Kaminski & Lo as not used",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
-   "key": "6a9bda685c6e3910",
-   "claim": "Z2: coverage of 0.95 or more at every distinct-look horizon the station reaches, on normal, t3 and skewed shortfalls.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Pre-registered criterion only in note",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "key": "73ee33be9dcc91ae",
+   "claim": "The results of record stay §11 (pre-registration 0bc6bfed).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1622 table: 0bc6bfed prereg, 683db9e5 results",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
-   "key": "6c8aba9a03e3f007",
-   "claim": "Z3 costs about 2x the width (S1), which is 2.1–2.4x the fills (615), at a fill rate where nothing has yet reached 30.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Cites external and ledger figures via note",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
-  },
-  {
-   "key": "7b682ca335b5a380",
-   "claim": "That is fail-closed, and it creates no new number.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Proposed design, no code or ledger source found",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "key": "774cd75dc3dd9a73",
+   "claim": "The recommendation is UNCHANGED: R-CL809-1 — E3 sequenced (§3.2, as written).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1622: R-CL809-1 E3 sequenced recommendation",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
    "key": "7e44988f84636083",
    "claim": "It runs the gate under test, scripts/mc_f268_live_order_path.py, at its pinned blob.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_f268_record_run.py",
-   "why": "Runs gate script at pinned blob 4f1e57a1",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Amendment e91d586d pins gate blob; wrapper runs gate",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
-   "key": "84cd0730578da598",
-   "claim": "H2 is the Knight pattern (Q1 ¶27) and leaves the order unattributed (Q2 Art 12(3)).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "External regulatory sources, not readable here",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
-  },
-  {
-   "key": "8b7f446909831239",
-   "claim": "R-CL809-1 — E3 sequenced. A venue-held stop on every live position, at the level of the strategy's own stop rule, entered in the book before it is sent.",
+   "key": "80d4e0962043edd0",
+   "claim": "(ii) materiality: O1's measured effect of crossing a round number is about 1 bp at 15 minutes (\"0.0130 percent\", dollar-yen), against E3's p95 overshoot of 25-31 bps (§6.1).",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Recommendation in note; ledger row not found",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "why": "0.0130 percent quote only in note; p95 25-31 in ledger",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
-   "key": "a0232662224613aa",
-   "claim": "Whether that number stays near the ten that 2.576 roughly covers (S6) is measurable, and step 4 measures it.",
+   "key": "82e7e51c21737a4e",
+   "claim": "R3: a venue-side cascade guard, CME Stop Logic style (K10 note 1). Kraken's own pages (K1-K9) name none, and building one is the venue's act, not ours.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Only in note",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "why": "Kraken pages naming no cascade guard only in note",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
+  },
+  {
+   "key": "8c501d5173e5c1e5",
+   "claim": "A stop at a fixed level helps in risk-adjusted terms even through gaps and flash crashes (A1, A-grade, full text).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "A1 literature finding only in note",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
+  },
+  {
+   "key": "a04e6d08ce2871e4",
+   "claim": "It would add a rule to buy roughly 1 bp, on FX evidence that has not been shown to transfer.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "Transfer-of-FX-evidence judgement only in the note",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
+  },
+  {
+   "key": "a66b075df6d29f6c",
+   "claim": "(ii) A1, the one A-grade full-text study that models flash crashes explicitly, finds the stop still helps with gap-through execution;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F268-live-order-path-four-steps.md",
+   "why": "A1 study finding only in research note",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
    "key": "ae3d2819b6ace257",
    "claim": "Run on 2026-12-04, seeds 20261204, 20261205 and 739954: exit 1, VERDICT RED, output byte-identical to §6.",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "artifacts/mc_f268_live_order_path_2026-12-04.txt",
-   "why": "Seeds match, green false; exit and identity unseen",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "why": "Three seeds present, VERDICT RED; reruns byte-identical",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
-   "key": "b9c2493de9b4f2a0",
-   "claim": "Z2's one open break, unbounded looks, applies to fills, not hours (§3.1), and is measurable.",
+   "key": "bc0a3145cd13afe2",
+   "claim": "No A-grade source compares a venue-held stop with a client-side one.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Only in note",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "why": "Source-survey absence claim only in note",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
-   "key": "ba08334231c14344",
-   "claim": "E1 overshoots by p95 241–366 bps on an hourly read, is blind for hours when our host is (M1, M4), and is blocked while the book is quarantined.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Gate p95 values near range but bounds unconfirmed",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
-  },
-  {
-   "key": "cef8c33e79698b84",
-   "claim": "That window is open only while the bot is up and acting, so it lasts seconds;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Design statement only in research note",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "key": "cbc7e116a250b63e",
+   "claim": "That leg stays our own measurement: §6.1, an hourly client stop p95 247-352 bps against E3's 25-31.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1622 gives 247-352 hourly versus 25-31 E3",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   },
   {
    "key": "d99b709b836d7e6a",
    "claim": "E3 sequenced (R-CL809-1) and H3 (R-CL809-3) stand.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "Stand decision only in note",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
-  },
-  {
-   "key": "dce43de38251a3cd",
-   "claim": "H4 sells on a suspect picture, against the bot's own rule (live_bot.py:965), and fires about 19.6 times a world on false alarms (451).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 451 records 19.6 false alarms per world",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
-  },
-  {
-   "key": "dd5a704f43985a10",
-   "claim": "E2/E3 and the book. The stop is entered into the order book before it is sent, as any order is (write-ahead journal, 615), so account_sync sees it as ours and never as FOREIGN.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "E3 design proposal; no stop-order code to check",
-   "run": "fce07b04-f0f6-4e08-a573-f8d0bfb22fc1"
+   "why": "Addendum 1622 holds E3 sequenced and H3 as recommended",
+   "run": "eb9b3014-3934-4fc2-a36e-940bc0acba2a"
   }
  ],
  "runs": [
@@ -254,6 +227,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 24,
+   "as_of": "2026-12-04"
+  },
+  {
+   "session_id": "eb9b3014-3934-4fc2-a36e-940bc0acba2a",
+   "cost_usd": 0.2804845,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
    "as_of": "2026-12-04"
   }
  ]
