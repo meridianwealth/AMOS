@@ -12,6 +12,8 @@ period's wear is unmeasured) is kept in view; this note changes nothing about th
 
 **Four-step: step 3 of 4**
 
+**Four-step: step 4 of 4 (pre-registration)**
+
 ## The question
 
 CL-77 (a) was RULED by Hussain on 2026-10-07 (note under ledger addendum 481). Put to him: *"set the budget as
@@ -293,3 +295,69 @@ and it moves nothing that is ruled or held.
 What it does NOT settle, stated: the cause of `stretch`'s small-p rate (a reading). Whether the sweep's own
 dev-fit selection raises the 2.3% (E1 understates it, so the cost bound is a floor). And BHY's own power at the
 real m, which no figure here measures.
+
+## 4. Step 4 — pre-registration
+
+*Committed before any gate or build code is written. The gate, `scripts/mc_cl77_bhy_reach.py`, is committed
+ALONE after this section and before any scored run. The build follows the results and is tested for IDENTITY
+against the gate's reference implementation on shared seeds.*
+
+**What the gate runs.** O2c's reference implementation is written inside the gate on `screen_core`'s shipped
+primitives: `resample_indices` (block null, 20 bars), `direction_statistic` and `on_off`. The control is
+`look_ledger.phase_end_control` (BHY at q = 0.05), and the draw sizing is `look_ledger.draws_needed`. The 999-draw
+p for each look is ALSO computed by the shipped `screen_core.calibrated_p` on the same seed.
+
+**O2c, as the gate implements it.** Draws 1 to 999 use the seeded stream exactly as `calibrated_p` draws them.
+If the exceedances g999 ≥ h = 10, the phase p is (g999 + 1)/1000. Otherwise the same stream continues until the
+h-th exceedance at draw L (p = h/L) or the cap N (p = (g + 1)/(N + 1)). A look stopped at its cap saves its
+generator state and its frame. At phase end it is resumed to `draws_needed(m_final)` from that state and frame.
+
+**Worlds** (a priori, chosen so a phase's draws fit a gate run):
+* a world is one phase of m = 100 looks: 50 `on_off_calibrated` and 50 `direction`;
+* each look has n = 500 bars of Student-t(5) returns, sigma 0.01, AR(1) phi = 0.05;
+* positions are a Markov on/off chain with mean run 20 bars, taking values +1 and −1;
+* 10 looks of the 100 are EDGES, 5 of each statistic. An `on_off` edge adds 0.3 sigma to the return on +1
+  bars. A `direction` edge sets the position's sign equal to the next return's sign with probability 0.58;
+* the rest are NULL, with positions independent of returns.
+
+**Counts and seeds:** I3 and I4 run 60 worlds per seed (6,000 looks, 600 of them edges). I1 runs 20,000 null
+looks. The fixed seed is 20261204 and the fresh seed 20261205.
+
+**Invariants:**
+* **I1, validity.** On the 20,000 null looks, the share of O2c phase p ≤ t, at t = 0.01 and t = 0.001.
+* **I2, the 5% verdict untouched.** On every I3 look, O2c's first-999 p equals `screen_core.calibrated_p`'s p
+  on the same seed, bit for bit.
+* **I3, the control.** In each world, BHY over the 100 O2c phase p-values, with the cap at `draws_needed(100)`
+  = 10,374, against the ORACLE: a fixed `draws_needed(100)` draws on every look, p = (g+1)/(N+1).
+  The readings are FDR (the mean false-discovery proportion over worlds) and power (edges discovered ÷ edges).
+* **I4, the top-up.** The same worlds with the cap fixed at an UNDER-forecast, `draws_needed(33)` = 2,698,
+  then every capped look resumed to `draws_needed(100)` at phase end. Its discoveries are compared with I3's
+  O2c run straight to the full cap.
+
+**Criteria:**
+* **C1:** at each t, the I1 share is at most the upper end of the binomial 99% band of t at 20,000 looks.
+* **C2:** I2 has 0 mismatches.
+* **C3:** I3's O2c FDR is at most 0.05 plus the upper 99% Monte Carlo half-width of the mean FDP, AND either
+  the exact two-sided McNemar test on the edge looks discordant between O2c and the oracle gives p > 0.01, or
+  O2c discovers at least as many edges.
+* **C4:** I4's discovery set equals I3's O2c set in every world: 0 mismatched looks.
+
+GREEN = C1, C2, C3 and C4, on both seeds.
+
+**Plants** (each must turn its own criterion RED, exit 1):
+* `--plant-no-continue` stops at 999 draws (today's core), so C3's power must fail.
+* `--plant-restated` resumes I4's top-up on a frame whose returns are multiplied by 1.01 and shifted by 1e-5
+  (a back-adjustment), so C4 must fail.
+* `--plant-from-draw-1` runs Besag & Clifford from draw 1 (O2a), so C2 must fail.
+
+**Deciding inputs:** null_looks_I1, edge_looks_I3
+Each is counted from the worlds as generated, before any p is scored, and handed to
+`prereg_feasibility.require_inputs` as a `times_entry`. The floor is 1. No higher minimum is declared.
+
+**Prediction, written now:**
+* C1 holds. O2c's phase p is Besag & Clifford's below 0.01 and fixed-n above it.
+* C2 holds by construction.
+* C3 holds, with O2c's power equal to the oracle's to within a few edges. An edge's p near the bar runs to the
+  cap, where O2c's estimator is the oracle's.
+* C4 holds exactly (E2).
+* A wrong prediction is recorded as the finding. The criteria are not changed to meet it.
