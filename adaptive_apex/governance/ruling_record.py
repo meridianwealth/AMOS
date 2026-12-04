@@ -243,6 +243,25 @@ def split_top(text: str, sep: str = ";") -> List[str]:
     return out
 
 
+#: CL-971: a segment that rules BY REFERENCE to the segment before it ("CL-59, CL-76 and CL-97's built provisionals
+#: RATIFIED on the same words", 1095; "CL-560 RULED by the same words", 1116 — the only two on the ledger, measured)
+_BY_REFERENCE = re.compile(r"\b(?:ruled|ratified)\s+(?:on|by|with)\s+the\s+same\s+(?:words?|answer|reply)\b", re.I)
+
+
+def by_reference(seg: str, prev: str) -> Optional[str]:
+    """CL-971 (F35, session A2; `research/R-CL971-by-reference.md`): `seg` made explicit when it rules by reference
+    to `prev`, the ruled segment just before it on the same RULINGS line: Hussain's attribution and `prev`'s ONE
+    quote are written into it, so every reader binds it as it binds `prev`. None when `seg` is not such a segment,
+    its verb is negated, or `prev` carries no quote or more than one (which words are "the same" cannot be read)."""
+    m = _BY_REFERENCE.search(seg)
+    if not m or verb_negated(seg, m.start()) or not is_ruled_segment(prev):
+        return None
+    qs = _distinct_quotes(prev)
+    if len(qs) != 1:
+        return None
+    return f'{seg.strip()} [ruled by Hussain by reference to the segment before: *"{qs[0]}"*]'
+
+
 def ruled_segments(block: str) -> List[str]:
     """The `RULINGS:` segments of one addendum that say Hussain RULED something."""
     segs = []
@@ -252,6 +271,21 @@ def ruled_segments(block: str) -> List[str]:
         for seg in split_top(rulings_body(line)):
             if is_ruled_segment(seg):
                 segs.append(seg.strip())
+    return segs
+
+
+def reference_segments(block: str) -> List[str]:
+    """CL-971: the segments that rule BY REFERENCE to the ruled segment before them, made explicit (`by_reference`).
+    Kept apart from `ruled_segments`, whose contract CL-394 pins (`tests/test_ruled_negation.py`: the negation
+    reader only ever REMOVES acceptances from the older reader); `ledger_rules` and `ruled_rows` read both."""
+    segs = []
+    for line in block.split("\n"):
+        if not line.startswith("RULINGS"):
+            continue
+        parts = split_top(rulings_body(line))
+        for i, seg in enumerate(parts):
+            if i and not is_ruled_segment(seg) and (ref := by_reference(seg, parts[i - 1])):
+                segs.append(ref)
     return segs
 
 
@@ -592,7 +626,7 @@ def ledger_rules(ledger_text: str, row: str, *, addendum: Optional[int] = None,
         hit = None
         fallback = False
         if q:
-            for seg in ruled_segments(block):
+            for seg in ruled_segments(block) + reference_segments(block):     # CL-971: and by reference
                 if allow_partial:
                     if names_row(seg, row, ruling_ids=True):
                         rc = row_clause(seg, row, ruling_ids=True)        # CL-1066: the row's own clause
@@ -675,6 +709,33 @@ def newest_ruling(block: str, n: int, row: str) -> Optional[LedgerRuling]:
     return max(cands, key=lambda c: c[0])[1]
 
 
+def newest_part(block: str, n: int, row: str) -> Optional[LedgerRuling]:
+    """CL-968 (F35, session A2; `research/R-CL945-note-citation.md`): the NEWEST record in addendum `n`'s block
+    that rules `row` or a PART of it, with a quote, by position (the CL-638 total order). `ledger_rules` with
+    `allow_partial` binds the FIRST, so a second part ruled in a later note under the same N (1422's two
+    notes for CL-910, R-CL99-3 then R-CL99-1) was never written. Read only for a `--still-open` write."""
+    starts = [m.start() for m in _NOTE_START.finditer(block)]
+    cands: List[Tuple[int, LedgerRuling]] = []
+    first = ledger_rules(block, row, addendum=n, allow_partial=True)
+    if first and first[0].quote and not first[0].quote_refused:
+        h = first[0]
+        k = int(h.source[4:]) if h.source.startswith("NOTE") and h.source[4:].isdigit() else 0
+        cands.append((starts[k - 1] if 0 < k <= len(starts) else block.find(h.segment), h))
+    notes = _notes(block)
+    for rec in note_rulings(block, n):
+        if row.upper() in rec.ids and rec.quote:                                 # type: ignore[attr-defined]
+            k = int(rec.source[4:])
+            seg, head, _k = notes[k - 1]
+            # only his words as the record MARKS them: an italic *"..."* or a quote in the note's own head. The
+            # note reader's fallback (the first plain "..." anywhere) took prose on 7 of the 16 pairs where this
+            # differs from the first binding ("didnt get it" at 1182, "pending CL-403" at 1162), measured
+            if not (_QUOTE.search(seg) or _PLAIN_QUOTE.search(head)):
+                continue
+            cands.append((starts[k - 1], LedgerRuling(n, row.upper(), rec.segment, rec.quote, date=rec.date,
+                                                      source=rec.source)))
+    return max(cands, key=lambda c: c[0])[1] if cands else None
+
+
 def _segment_date(seg: str) -> str:
     m = re.search(r"\b(?:ruled|ratified)\s+by\s+Hussain\s+(?:in session\s+)?(\d{4}-\d{2}-\d{2})", seg, re.I)
     return m.group(1) if m else ""
@@ -688,7 +749,7 @@ def ruled_rows(ledger_text: str) -> Dict[str, LedgerRuling]:
     for m in _ADDENDUM.finditer(ledger_text):
         n, block = int(m.group(1)), m.group(0)
         fell = set()                                  #: rows THIS addendum bound by the fallback (CL-384)
-        segs = ruled_segments(block)
+        segs = ruled_segments(block) + reference_segments(block)          # CL-971: and by reference
         q = verbatim_quote(block) if segs else None
         if q:
             for seg in segs:
@@ -986,7 +1047,10 @@ def carries_quote(cell: str, quote: str) -> bool:
 
 def build_cell(cell: str, *, addendum: int, quote: str, on: str, by: str,
                still_open: str = "", history: Callable[[], Sequence[str]] = lambda: (),
-               closes_open: bool = False, deferred_to: str = "") -> str:
+               closes_open: bool = False, deferred_to: str = "", source: str = "", adds_part: bool = False) -> str:
+    """`source` (CL-945) is the binding record's own: `NOTEk` names the dated note that holds the ruling, which
+    the citation then carries (`ledger addendum N, its note k of <on>`; never the words "dated note", which `rulings._DISPOSITION` splits a cell at), so a reader following it lands on the
+    note and not on addendum N's own build. The number still reads `addendum N` (the sitting's ledger check)."""
     if deferred_to and _cited(cell, addendum):
         # CL-703: a cell recorded RULED whole from N before the DEFERRED state existed takes N's deferral as a
         # newer disposition (the newest that speaks governs, `rulings.ruling_cell`); a cell already DEFERRED
@@ -1001,10 +1065,18 @@ def build_cell(cell: str, *, addendum: int, quote: str, on: str, by: str,
         # the note is appended and the newest disposition governs (`rulings.ruling_cell`). Anything
         # else citing N is left exactly as before, which keeps every re-run a no-op.
         from adaptive_apex.alerts.rulings import OWED, ruling_cell
-        if not closes_open or still_open or ruling_cell(cell)[0] != OWED or carries_quote(cell, quote):
+        if still_open:
+            # CL-968: a LATER part ruled under the same N is appended with what is still open now, only where
+            # `plan` passes `adds_part` (it found that part by `newest_part`), the CL-638 pattern; any other
+            # still-open write citing N, the same quote again, or a cell N already closed is left as it is
+            if not adds_part or carries_quote(cell, quote) or ruling_cell(cell)[0] != OWED:
+                return cell
+        elif not closes_open or ruling_cell(cell)[0] != OWED or carries_quote(cell, quote):
             return cell
     base = recover_lead(cell, history).rstrip()
-    note = (f' *Dated note {on} (Hussain, via {by}):* RULED (ledger addendum {int(addendum)}): '
+    k = source[4:] if source.startswith("NOTE") and source[4:].isdigit() else ""
+    where = f"ledger addendum {int(addendum)}" + (f", its note {k} of {on}" if k else "")     # CL-945
+    note = (f' *Dated note {on} (Hussain, via {by}):* RULED ({where}): '
             f'"{_short(quote)}"')
     if still_open:
         note += f"; {still_open.strip().rstrip('.')}"
@@ -1108,6 +1180,7 @@ class Plan:
     head_cells: Dict[str, str] = field(default_factory=dict)          #: row -> the cell at vault HEAD before
     on: str = ""                                                      #: the date the note carries
     deferred_to: str = ""                                             #: CL-703: the occasion the question waits on
+    quotes: Dict[str, str] = field(default_factory=dict)              #: CL-1066: row -> the quote ITS record binds
 
     @property
     def changed(self) -> List[str]:
@@ -1149,6 +1222,8 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
     quote = verbatim_quote(block)
     dated = on
     closers: set = set()                         #: rows whose newest ruling in N closes in its own words (CL-638)
+    parts: set = set()                           #: rows whose NEWEST part under N `newest_part` found (CL-968)
+    per_row: Dict[str, Tuple[str, str, str]] = {}  #: row -> (quote, date, source) of the record ruling IT (CL-1066)
     if "rulings_check" not in _skip:
         for r in rows:
             hits = ledger_rules(ledger_text, r, addendum=addendum, allow_partial=bool(still_open))
@@ -1171,14 +1246,22 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
             if deferred_to and r not in deferred_rulings(block):            # CL-703: the deferral is HIS
                 raise RulingRefused(f"--deferred-to: addendum {addendum}'s RULINGS line defers nothing of {r}; "
                                     "a row is held from the dispatcher only on his ruling's own words")
-            # the record that rules THIS row supplies the quote and the date: a note's own (CL-313)
-            quote = hits[0].quote or quote
-            dated = hits[0].date or dated
+            # the record that rules THIS row supplies the quote and the date: a note's own (CL-313). Kept PER ROW
+            # (CL-1066): one `quote` carried across the loop wrote the LAST row's words into every row's cell
+            rq, rd, rs = hits[0].quote or quote, hits[0].date or on, hits[0].source
             if not still_open and not deferred_to:   # CL-638: the NEWEST whole ruling of the row in N
                 nw = newest_ruling(block, int(addendum), r)
                 if nw is not None and nw.quote:
-                    quote, dated = nw.quote, nw.date or dated
+                    rq, rd, rs = nw.quote, nw.date or rd, nw.source
                     closers.add(r)
+            elif still_open:                         # CL-968: the NEWEST part ruled under N, not the first
+                np_ = newest_part(block, int(addendum), r)
+                if np_ is not None:
+                    rq, rd, rs = np_.quote, np_.date or rd, np_.source
+                    parts.add(r)
+            per_row[r] = (rq, rd, rs)
+            if len(per_row) == 1:
+                quote, dated = rq, rd
     if not quote:
         raise RulingRefused(f"addendum {addendum} quotes no ruling verbatim (*\"...\"*)")
     head, htext = head_text(vault)
@@ -1199,20 +1282,24 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
     on = dated
     p = Plan(addendum=int(addendum), rows=rows, quote=quote, head=head, still_open=still_open,
              skip=frozenset(_skip), on=on, deferred_to=deferred_to)
+    p.quotes = {r: (per_row[r][0] or quote) for r in rows if r in per_row}
     wl, hl = wc_text.split("\n"), htext.split("\n")
     for r in rows:
         wi, wline = find_row(wc_text, r)
         hi, hline = find_row(htext, r)
         before = row_cells(wline)[NEEDS_COL]
         p.head_cells[r] = row_cells(hline)[NEEDS_COL]
+        rq, ron, rs = per_row.get(r, (quote, on, ""))
+        rq, ron = rq or quote, ron or on
         if "keep_lead" in _skip:
             after = before if _cited(before, addendum) else before + (
-                f' *Dated note {on} (Hussain, via {by}):* RULED (ledger addendum {int(addendum)}): '
-                f'"{_short(quote)}".')
+                f' *Dated note {ron} (Hussain, via {by}):* RULED (ledger addendum {int(addendum)}): '
+                f'"{_short(rq)}".')
         else:
-            after = build_cell(before, addendum=addendum, quote=quote, on=on, by=by,
+            after = build_cell(before, addendum=addendum, quote=rq, on=ron, by=by,
                                still_open=still_open, history=history_cells(vault, r),
-                               closes_open=r in closers, deferred_to=deferred_to)
+                               closes_open=r in closers, deferred_to=deferred_to, source=rs,
+                               adds_part=r in parts)
         p.cells[r] = (before, after)
         wl[wi] = set_cell(wline, after)
         hl[hi] = set_cell(hline, after)

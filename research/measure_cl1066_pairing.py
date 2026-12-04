@@ -57,7 +57,8 @@ def main() -> int:
         if n < a.frm:
             continue
         rows = set()
-        for seg in OLD.ruled_segments(block) + NEW.ruled_segments(block):
+        for seg in (OLD.ruled_segments(block) + NEW.ruled_segments(block)
+                    + getattr(NEW, "reference_segments", lambda b: [])(block)):
             rows |= {f"CL-{x}" for x in re.findall(r"(?<![\w-])CL-(\d+)\b", seg)}
             rows |= {f"CL-{x}" for x in re.findall(r"\bR-CL(\d+)-\d+\b", seg)}
         for rec in OLD.note_rulings(block, n) + NEW.note_rulings(block, n):

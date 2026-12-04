@@ -118,6 +118,9 @@ def main(argv=None) -> int:
         print(f"REFUSED: {e}")
         return 2
     print(f"addendum {p.addendum}: \"{p.quote[:120]}\" (dated {p.on})")
+    if len(set(p.quotes.values())) > 1:                     # CL-1066: each row is written with ITS own quote
+        for r, q in p.quotes.items():
+            print(f"  {r} binds \"{q[:120]}\"")
     for r, (before, after) in p.cells.items():
         head_lags = before == after and p.head_cells.get(r, after) != after
         print(f"  {r}: " + ("UNCHANGED (already carries it)" if before == after and not head_lags
