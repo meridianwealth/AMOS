@@ -2877,6 +2877,8 @@ FAULT_CLASS: Dict[str, str] = {
     # evidence-snapshot citation check cannot evidence an absent store (A11,
     # 2026-12-04, F268)
     "CL-1071": "K05",
+    # the same refusal recorded night after night and escalated by nothing
+    "CL-1073": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
