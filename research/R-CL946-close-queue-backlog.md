@@ -1888,6 +1888,116 @@ when another check failed). Its ceiling on M4 is the head side after the first b
 **Scripts (inline, read-only, as run 2026-12-04):** M2 to M4 and the J reading parse the close-run outputs with the
 regular expressions quoted above. M1 is `research/measure_cl946_close_backlog.py` unchanged.
 
+## 31. Step 1, part M (cycle 6: throughput) — where a close's hours go, how many gates it needs, and four options broken alone (session A9, F257, 2026-12-04)
+
+**Four-step: step 1 of 4 (cycle 6).** Asked by amos-assistant for Hussain, 2026-12-04: *"let's consider more slots"*.
+The ask: measure where a close's hours go (T, G and waits) and how many of G's gates each close needs. Then break
+the options: (a) more close slots with gate slots raised together, (b) a gate-slot reservation for the nightly, (c) a
+lighter G, (d) cure the slow and growing gates. A fresh trial follows in step 4, with gate-slot waits counted as a harm
+with its own stop. Every reading below is read-only, on the live stores, 2026-12-04.
+
+**The queue** (amos-assistant, 2026-12-04): 146 queued, 4.0 ended a day against 15.9 submitted, a median wait of 325 h,
+and the oldest waiting 15.2 days.
+
+**M5, where a close's hours go since 11-29** (`tools/close_phases.py --since 2026-11-29 --json`, 31 runs, plus each
+run output's `gate-slot WAIT` lines, the largest wait per gate):
+
+| Phase | Hours |
+|---|---|
+| verify, in all | 105.1 |
+| T | 38.9 |
+| G head | 50.9 |
+| G base | 28.1 |
+| G attribution | 48.2 |
+| gate-slot waits (the largest wait per gate, summed) | 31.5 |
+
+- 2,208 gate runs, of which 300 were TIMEOUT (14%), for 365.6 summed gate-hours.
+- 25 of the 31 runs ended at T within about 1 h. The other 6 ran G, each with **141 to 575 gate runs**: F202, F183,
+  F164 twice, F87, F125 and F100.
+
+**M6, how many gates a close needs: selection breadth on the import graph** (`release_gates.gate_index` today, 633 gates,
+against each gate's DIRECT imports, `release_gates.gate_modules`, and those plus one hop of `module_graph`):
+- **160 of the 838 reached modules each select 400 or more gates transitively.** They are a densely connected core,
+  held together by package `__init__` imports. Examples (transitive / direct importers):
+  - `research/__init__.py`: 584 / 192
+  - `research/holdout_discipline.py`: 583 / 4
+  - `contracts/regime.py`: 582 / 0
+  - `runtime/session_calendar.py`: 582 / 13
+- A close touching any core module selects about 580 gates. That is the 500-gate closes.
+
+| Selection rule | Median gates for a core module | Mean gates, all 838 modules |
+|---|---|---|
+| transitive closure (today) | 581 | 143.6 |
+| depth at most 2 (direct import, or one hop further) | 19 | 13.1 |
+
+**M7, how far a real regression sits from the gate that caught it** (`data/governance/gate_verdicts.jsonl`, source
+`attribution`, side head: 1,254 rows over 299 commits). A regression is a gate GREEN at a commit's parent and RED at the
+commit (TIMEOUT excluded). Distance is from the commit's changed files to the gate over `module_graph`:
+- **8 regressions on the record:** distance 1 in 5, distance 2 in 2.
+- 1 could not be placed (`mc_f52_executor_writes`, commit da3d8f64, changing `health/benchmark.py` and
+  `tools/fold_clusters.py`). `module_graph` omits `tools/`, which the selector's closure reads.
+- None was observed at distance 3 or more. **N = 8 is small.** It supports a pre-registration (E), not a decision.
+
+**M8, the machine:** 32 cores and 64 logical processors, at about 45% CPU busy with 148 python processes (one sample).
+60.1 GB of 127.4 GB memory free.
+
+**The options, each broken alone.**
+
+**(a) More close slots, with gate slots raised together.**
+- *For:* the CPU has headroom (M8).
+- *Breaks:*
+  - Some timeouts are load, measured. R-CL990-1 section 6 found f46, f56 and f21 GREEN under budget alone and TIMEOUT in
+    the lanes. More concurrent gates raise exactly those.
+  - Trial E (section 15) stopped at 3 slots, and its measure was confounded (outcome mix; slot waits on the nightly).
+  - It multiplies whatever G costs: at about 580 gates per core-touching close, a third close slot is about 580 more
+    gate runs competing for the same pool.
+- **Breakable, not broken:** only a trial that counts timeouts and slot waits per gate-hour, alone against loaded,
+  can say whether the added slots produce verdicts or timeouts.
+
+**(b) A gate-slot reservation for the nightly.**
+- *What it does:* protects the promotion (1079's one full proof), which was cut at PT3H on 12-01 (CL-1029).
+- *Breaks:* it adds no close throughput. Every slot reserved for the nightly is one the closes lose at night, so it is
+  zero-sum for the queue.
+- **Broken as a throughput lever.** It is kept as a guard any slot increase must carry, so that (a) cannot starve the
+  promotion.
+
+**(c) A lighter G: only gates whose code or stores the cluster touched, read as import depth at most 2.**
+- *For:* about 11x fewer gate runs (M6). It also shrinks G base and G attribution, which run only on the head's
+  failing gates.
+- *Breaks:*
+  - Safety: a regression three or more imports away is not selected (M7: none observed, N = 8, one unplaced).
+  - Stores: a gate that reads a store the cluster's code writes, with no import edge, is missed. The unplaced regression
+    may be that case.
+  - Rulings: the selection is CL-591's rule (`gate_closure`, the import closure), and 937 has the close re-run
+    `release_gates.select`'s selection. A narrower selection is a ruling question, so it is PROVISIONAL.
+  - Its safety net is 1116: the nightly promotion runs every gate, so a deeper regression surfaces within a night. Its
+    culprit is then found by the existing red-cause route, not by the close.
+- **Survives step 1, conditional on a safety measure the trial must make:** the share of nightly-caught regressions
+  that a depth-2 close would have missed.
+
+**(d) Cure the slow and growing gates.**
+- *Measured alone* (this cycle's solo runs, `gate_copy.run`, cap 2x in-process):
+  - `mc_cl404_receipt_chain_anchor`: TIMEOUT even at 2x (over 6,064 s, budget 3,032).
+  - `mc_cl242_sitting_reach`: RED by a MemoryError in its own process (`run_l3`, `re.split` over the 11.3 MB ledger),
+    with 60 GB free.
+  - `mc_cl460_label_drift` and `mc_executor`: running.
+- *Breaks:* materiality. These gates are four of 633. Each cure saves its own budget in every close that selects it,
+  but it does not change the selection breadth that makes a close run about 580 gates.
+- **Survives as a per-gate build (CL-990's residue), not as the throughput lever.**
+
+**What step 1 of cycle 6 leaves.**
+- (c) is the one option that cuts G's work by an order, and its safety rests on the nightly.
+- (a) may add throughput, but only a trial with a timeout-and-wait stop can tell.
+- (b) is a guard, not a lever.
+- (d) continues as CL-990's residue.
+- Step 2 grades the sources on shallow versus transitive selection. A research leg is running.
+
+**Scripts (inline, read-only, as run 2026-12-04):**
+- M5: `tools/close_phases.py --json`, then the `gate-slot WAIT` and `gate ...: VERDICT rc .. in .. s` lines of each run
+  output.
+- M6: `release_gates.gate_index`, `gate_modules` and `module_graph`.
+- M7: the attribution rows paired by `git rev-parse <c>^`, and `git show --name-only`, as distance over `module_graph`.
+
 ## Sources
 
 | Grade | Source | Used for |
