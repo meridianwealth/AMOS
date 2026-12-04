@@ -189,3 +189,12 @@ the cost note researched and gated as "the same at all hours" with its bound R p
 at a median 14 minutes (cost note section 3.2), so a day launch at 60 minutes idle is rare and races only an absent
 operator; the failure a day cap would stop, a restart loop, is stopped instead by the HOLD on a failed start and by
 never-twice-into-one-declaration (plants P4 and the twin). If he rules a day cap N, it is `DAY_CAP = N` and a plant.
+
+*Dated note, 2026-12-04 (session A2, worktree wt-A2; F252 / CL-935):* the PROVISIONAL above is OVERTURNED. Hussain
+ruled R-CL935-1's day window *"keep it same as night"* (ledger addendum 1609, b08508b1, item 8): at most 2 launches
+per session in the day window 10:00Z-21:00Z as well. Built as the note said it would be: `DAY_CAP = 2` in
+`adaptive_apex/governance/launcher.py`, with plant P9 (`test_p9_day_two_launches_already_today_third_refused`: two
+day launches today, the third refused with DAY_BOUND), which failed on 8228fd62 and passes after. The no-cap twin
+(three launches today still launched) is replaced by function identity with
+`test_green_twin_by_day_one_launch_today_or_two_yesterday_still_launches` (one today, two yesterday, or two
+tonight: each still launches, so the bound counts this day only). The launcher stays NOT WIRED.

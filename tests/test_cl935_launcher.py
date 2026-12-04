@@ -99,10 +99,25 @@ def test_a_newer_non_clear_declaration_is_not_a_trigger():
     assert not d.launch and d.reason == L.NOT_WAITING
 
 
-def test_green_twin_by_day_three_launches_already_today_still_launches():
-    launches = [{"session": "A7", "verb": "started", "at": f"2026-12-03T1{h}:00:00Z"} for h in (1, 2, 3)]
+def test_p9_day_two_launches_already_today_third_refused():
+    # R-CL935-1's day window RULED (addendum 1609, "keep it same as night"): at most 2 launches per session by day.
+    # Replaces the PROVISIONAL no-cap twin (three launches today still launched), which the ruling overturns.
+    launches = [{"session": "A7", "verb": "started", "at": f"2026-12-03T1{h}:00:00Z"} for h in (1, 2)]
     d = go("2026-12-03T15:30:00Z", states=[declared("A7", "2026-12-03T14:00:00Z")], launches=launches)
-    assert d.launch, d.reason          # no day bound is ruled (R-CL935-1, STILL OPEN; PROVISIONAL none)
+    assert not d.launch and d.reason == L.DAY_BOUND
+    assert L.DAY_CAP == L.NIGHT_CAP == 2
+
+
+def test_green_twin_by_day_one_launch_today_or_two_yesterday_still_launches():
+    one = [{"session": "A7", "verb": "started", "at": "2026-12-03T11:00:00Z"}]
+    d = go("2026-12-03T15:30:00Z", states=[declared("A7", "2026-12-03T14:00:00Z")], launches=one)
+    assert d.launch, d.reason
+    yesterday = [{"session": "A7", "verb": "started", "at": f"2026-12-02T1{h}:00:00Z"} for h in (1, 2)]
+    d = go("2026-12-03T15:30:00Z", states=[declared("A7", "2026-12-03T14:00:00Z")], launches=yesterday)
+    assert d.launch, d.reason
+    tonight = [{"session": "A7", "verb": "started", "at": f"2026-12-03T0{h}:00:00Z"} for h in (1, 2)]
+    d = go("2026-12-03T15:30:00Z", states=[declared("A7", "2026-12-03T14:00:00Z")], launches=tonight)
+    assert d.launch, d.reason          # the night's two do not count against the day
 
 
 def test_night_window_edges():

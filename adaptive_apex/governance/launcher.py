@@ -26,8 +26,8 @@ session is launched only when ALL hold, each a plant of `tests/test_cl935_launch
   * no launch of it was made after that declaration (it would be the fresh context, not yet declared);
   * it is not HELD: a failed launch holds the session until a later declaration of its own shows somebody restarted
     it (P4; "a failed start is held for his morning");
-  * inside the night window, fewer than `NIGHT_CAP` launches of it this night (P3); by day there is no bound,
-    because none is ruled (the green twin; STILL OPEN under R-CL935-1, carried PROVISIONAL);
+  * inside the night window, fewer than `NIGHT_CAP` launches of it this night (P3); by day, fewer than `DAY_CAP`
+    launches of it this day (P9; R-CL935-1's day window RULED "keep it same as night", addendum 1609);
   * no undelivered notice waits for it (P8: a relayed red or a ruling would land in a context about to be ended);
   * it HAS a hand: the dispatcher's start text names YOUR NEXT CLUSTER for it, or the dispatcher reads it free with
     a pick, and the hand is then made through `dispatcher.dispatch` before the launch (P7: never into nothing).
@@ -66,9 +66,9 @@ IDLE_S = 60 * 60
 #: R-CL935-1 (ruled, ee2fc766): "at most 2 launches per session in the night window 21:00Z-10:00Z"
 NIGHT_CAP = 2
 NIGHT_START_H, NIGHT_END_H = 21, 10
-#: R-CL935-1 left a launch limit inside the day window UNANSWERED ("and 2 by day?"). None = no bound, the (GA)
-#: option as researched and gated (research/R-F252-handsoff-launcher-cost.md section 3.2). PROVISIONAL.
-DAY_CAP: Optional[int] = None
+#: R-CL935-1's day window, RULED (ledger addendum 1609, b08508b1): "keep it same as night", at most 2 launches
+#: per session in the day window 10:00Z-21:00Z. Overturns the PROVISIONAL None of addendum 1582.
+DAY_CAP: Optional[int] = 2
 
 STARTED, FAILED, SKIPPED = "started", "failed", "skipped"
 LAUNCHER = "launcher"
@@ -85,7 +85,7 @@ EXCLUDED = "never launched: the assistant, or no bound tree"
 LAUNCHED_ALREADY = "already launched after its newest declaration"
 HELD = "HELD: a failed launch, until a later declaration of its own"
 NIGHT_BOUND = "night bound reached (2 launches this night)"
-DAY_BOUND = "day bound reached"
+DAY_BOUND = "day bound reached (2 launches this day)"
 NOTICE_PENDING = "an undelivered notice waits for it"
 NO_HAND = "no hand: no YOUR NEXT CLUSTER and not free with a pick"
 
