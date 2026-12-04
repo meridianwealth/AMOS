@@ -119104,3 +119104,59 @@ LEFTOVERS:
 - CL-1060 (ask_readiness G1), A6's — `PEER — owned by A6`
 
 FILES. `research/R-CL990-1-breach-cures-four-steps.md` (section 14). `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1603 — F05 / CL-80 FIXED: a spawn's origin is checked at its one owner. `spawn()` refuses `mechanism-cited` where no known-knowns inventory effect has the strategy's shape and family, `spawn.origin_for` derives the truthful origin, and every production caller uses it; the live re-checks had written 15 untruthful rows after L07 (session A1, worktree wt-A1, 2026-12-04)
+
+**Asked for.** Cluster F05-SPAWN-ROUTE-AND-EDGE-MAP, row CL-80, from batch B-2026-12-04 (Hussain, 2026-12-04: *"thats okay create a new batch with those 8"*). CL-770 re-opened the row (addendum 1288, under Hussain's "yes", ledger note f33d2db7) with this residue: *"fixed in the creation loop; `loop_ku_pass.py`, `loop_ku_continue.py`, `loop_open_universe.py` and other side loops still pass the literal `mechanism-cited`"*. The note is `research/R-CL80-spawn-origin-owner.md`. It cites L07's `research/R-CL80-81-spawn-provenance.md` and does not redo it.
+
+**Route (R4).** Step 5 (the store) answered it, under clause (a). `spawn.ORIGINS` defines `mechanism-cited` as *"the strategy cites a PUBLISHED EFFECT from the known-knowns inventory"*, but `spawn()` never checked that. The live pool contradicts the inventory: on `data/trials/kc4_pool.jsonl` (evidence@2596cb719d3a), 15 rows dated after L07 read `mechanism-cited` (so `tier known_known`) on families no inventory effect carries: stoch_rsi, macd, ma_cross, ma_crossover, divergence and others.
+- **Writers:** all 15 come from re-checks. `run_presample_rejudge` (`-PRE`) wrote 3, last on 2026-10-13. `run_convention_recheck` (`-CC`, `-CR`) wrote 12, last on 2026-11-20.
+- **Mechanism:** they took `origin=ident[1]` from the ORIGINAL's pre-L07 basis prose (`run_bound_rejudge.spawn_identity`).
+- **The creation loop is clean:** it wrote 0 of 29,006 such rows after L07.
+- **The side loops the register names are dormant:** the last `S-CL-` spawn is dated 2026-08-28.
+- **Step 4 (consumer):** nothing that decides reads the frozen tier or origin, so this is a provenance defect, as L07 found.
+
+**The gap (R3).** What was missing: a check at the owner, and one derivation of the truthful origin. Without them, 14 `origin=` sites in 11 scripts each stated a literal or lifted an older record's origin. Three pilot predecessors were also built directly as `origin="mechanism-cited"` with `tier="known_unknown"`, so one record gave two answers. L07 fixed one call site, so a later consumer of an old record re-imported the defect. The cause is an unbuilt intent.
+
+**Built (77daa03b).**
+- `adaptive_apex/research/spawn.py`:
+  - `cites_inventory(shape, family)`: true when an inventory effect has the same shape and family. An entry that names no family (`carry`) binds by shape alone. `family=None` reads `SHAPE_TO_FAMILY`.
+  - `origin_for(shape, family)`: the derivation callers use.
+  - `spawn()` now REFUSES `mechanism-cited` that fails the check, and names `origin_for` as the remedy. It refuses rather than corrects, so a caller's untruthful claim is never hidden.
+  - `SpawnedStrategy.__post_init__` refuses an origin its tier contradicts.
+- **Callers moved to `origin_for`:** `loop_extended_pilots`, `loop_first_pass`, `loop_kk_queue` (2), `loop_ku_continue` (2), `loop_ku_pass`, `loop_open_universe` (2), `counterfactual_cost_rejudge`, `replay_judged_row`, `run_presample_rejudge`, `run_convention_recheck`, `run_bound_rejudge`.
+- The creation loop's L07 call is unchanged: its origin is a Name bound from `srec.tier`, and a twin pins that.
+
+**What the mechanism does that the check does not require (R3):**
+- It refuses at the owner for ANY future caller, not only the 14 sites the plant lists.
+- It refuses a directly built record whose origin and tier disagree.
+- It replaces the inventory rule each caller wrote out with one derivation.
+
+**R-CL-05 is obeyed, not re-opened.** The tier stays derived and unsuppliable. What is now checked is its INPUT. The correction is self-penalising (known_known carries 0.50 of the budget against 0.35), the opposite of the gaming that ruling guards against.
+
+**Research.** It is graded in the note. RFC 9413 (B) favours one strict check at the boundary: *"Tolerating unexpected input instead conceals problems"*. RFC 1122 §1.2.2 (B) ARGUES THE OTHER WAY (*"Be liberal in what you accept"*), but its scope is peers you do not control. King 2019 is B as argument. Kudrjavets et al. 2006 (A-, abstract only) is about assertion density, not placement. Meyer 1992 was not read and is not leaned on. Nothing graded A settles where the check goes, so the decision rests on our own store.
+
+**No Monte Carlo.** No figure, threshold or policy moves. The simulation leg is the planted run.
+
+**Break-test.**
+- No statistic is computed, so held-out data, labels, sample size, trial count and cost do not apply.
+- The ruling it touches is R-CL-05, obeyed as above.
+- It duplicates nothing: it reuses `known_knowns.INVENTORY` and `SHAPE_TO_FAMILY`, and mirrors `edge_screen.ScreenRecord`'s known_known contract at the spawn.
+
+**Proof.**
+- `tests/test_cl80_spawn_origin_truth.py`, 9 tests. On 1eb1feb7 the **5 plants FAIL** and the 4 twins pass. With the build, **9 pass**.
+- Focused (`tools/suite_time.py focused --base 1eb1feb7 --run`): **652 collected, 652 passed**.
+- Live lane: **2 collected, 2 passed** (sealed, snapshot 825021466557).
+- The loop census names `spawn.py` and `counterfactual_cost_rejudge.py` as in a standing loop's reach. The creation loop already passes `family=` with a truthful origin, and its 29,006 post-L07 rows all pass the new check, so the loop is not expected to refuse.
+
+**Contract.**
+- Goes quiet: no `kc4_pool.jsonl` row dated after this landing reads `mechanism-cited` without an inventory effect of its shape and family.
+- Must not move: the creation loop's spawn count and tiers.
+- By: the next re-check run.
+
+**Learn (step 23).** L07 fixed the call site it was handed and not the owner of the claim. The drill step that would have caught it is step 3 applied to consumers: every reader of an OLD record that re-states a field the fix corrected. The re-checks lifted the field from history.
+
+RULINGS: none asked, none outstanding. The row is engineering's (L07's direction argument, addendum 595); R-CL-05 is obeyed as ruled.
+LEFTOVERS: the 9,507 historic pool rows keep their basis prose, forward-only as L07 ruled `CL-80`
+LEFTOVERS: a rule sharing an inventory shape and spawned WITHOUT family= would pass under its canonical family; every current caller passes family= or spawns the effect itself `CL-80`
+FILES. Build 77daa03b: `adaptive_apex/research/spawn.py`, `scripts/loop_extended_pilots.py`, `scripts/loop_first_pass.py`, `scripts/loop_kk_queue.py`, `scripts/loop_ku_continue.py`, `scripts/loop_ku_pass.py`, `scripts/loop_open_universe.py`, `scripts/counterfactual_cost_rejudge.py`, `scripts/replay_judged_row.py`, `scripts/run_presample_rejudge.py`, `scripts/run_convention_recheck.py`, `scripts/run_bound_rejudge.py`, `tests/test_cl80_spawn_origin_truth.py` (new), `research/R-CL80-spawn-origin-owner.md` (new). `MILESTONE_LEDGER.md` (this addendum).
