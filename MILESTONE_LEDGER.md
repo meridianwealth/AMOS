@@ -119603,7 +119603,7 @@ RULINGS: none. No figure in a decision path moves. Whether a hand-off waits on a
 
 FILES. `scripts/fix_blast.py`, `tests/test_cl1068_fix_blast_copies.py`, `research/R-CL1068-fix-blast-noise-floor.md`, `MILESTONE_LEDGER.md` (this addendum only).
 
-LEFTOVERS: LIMIT — the no-op blast's record is cited when it lands, and nothing waits on it *(dated 2026-12-04, A8: the tag added after handoff_check read this line untagged; it read ~~the no-op blast's record, cited when it lands~~)*
+LEFTOVERS: LIMIT — the no-op blast's record is cited when it lands, and nothing waits on it *(dated 2026-12-04, A8: the tag added after handoff_check read this line untagged; it read ~~the no-op blast's record, cited when it lands~~)* `LIMIT — the no-op blast, cited when it lands`
 
 ## Addendum 1617 — F260 / CL-965 and CL-955 BUILT at 42b32490 on R-CL955-1 (RULED, addendum 1609, "yes"): the six Phase-1 run-start `TURNOVER` entries re-measured in position flips per bar on their own ETF basket, every entry labelled as data with its unit, basket, bar size, date and script, and a sealed trace test; found on the way, CL-1067 (session A5, worktree wt-A5, 2026-12-04)
 
