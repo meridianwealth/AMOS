@@ -1818,6 +1818,76 @@ pre-registration, and is not applied to this one.
   - The routings stand: K1 (CL-990, F118 / A7) and K2 (the standing default-budget timeouts, F74 / A6).
 - **CL-946 stays OPEN.**
 
+## 30. Step 1, part L (cycle 5) — where a blocked close's hours go now, and cycle 3's open question on J read (session A9, F257, 2026-12-04)
+
+**Four-step: step 1 of 4 (cycle 5).** F257 was handed to A9 on 2026-12-04 (batch B-2026-12-04b, Hussain *"unpool 1"*,
+ledger addendum 1609 item 12). Everything here is read-only, on the live record, measured on this tree's scripts.
+
+**The queue today** (`tools/close_queue.py status`, 2026-12-04): 143 ahead of a new submit, 4.0 closes ended a day
+against 15.3 submitted over 7 days, a median wait of 325 h, and the oldest waiting 15.0 days. That is worse than section
+29's figures.
+
+**M1, the runs since 2026-11-24** (`research/measure_cl946_close_backlog.py --since 2026-11-24 --json`, record 1,754
+rows, newest 2026-12-04T11:33:20Z):
+- 41 runs: 3 CLOSED (67.5 slot-h), 34 NOT_CLOSED (372.3 slot-h), 4 DIED (54.8 slot-h). The median run is 2.95 h.
+- 329.8 slot-h were spent on NOT_CLOSED runs whose every red cause is someone else's (PEER, ENV, UNKNOWN), and 39.2 on
+  runs with an OWN red.
+- **The reds are diffuse, not concentrated.** 146 distinct red nodes across the 34 NOT_CLOSED runs. No node blocks more
+  than 8 runs. The 40 most frequent reds fully explain only 7 of the 28 runs with reds. **Fixing a few shared reds cannot
+  clear the queue**, which section 1's O7 could not yet show.
+
+**M2, which check failed** (each NOT_CLOSED run's output under `data/governance/close_runs/`, its `BAD` lines, NOT RUN
+lines excluded):
+
+| Failing checks | Runs | Slot-h |
+|---|---|---|
+| G alone | 8 | 303.4 |
+| T alone | 17 | 56.8 |
+| A alone | 5 | 7.7 |
+| B and R | 3 | 4.3 |
+| A, L and T | 1 | 0.0 |
+
+**G is 81% of the NOT_CLOSED hours in 8 runs**, each 16.6 to 63.7 h long over 111 to 509 selected gates. T fails
+twice as often, and cheaply.
+
+**M3, what blocked G** (the 8 runs' `BAD G` lines): 28 blocking gates, **23 TIMEOUT (82%)** and 5 RED. Attribution read
+18 of them UNATTRIBUTED and 10 FOLD. 15 were GREEN at base, and 13 were new in the fold.
+
+**M4, where a blocked G run's gate-hours go** (the per-gate lines `gate <path>: <verdict> rc <n> in <s> s`, the head
+side being the lines before the first `base:` marker). These are summed gate-seconds, not wall-clock: gates share slots.
+- The head side: 152.0 gate-h. The first gate that ends up blocking finishes after 29.8 gate-h.
+- **After the head (the base side for the failing gates, and attribution's pairs): 314.6 gate-h, twice the head.**
+- So the dominant cost of a blocked close is attributing its failing gates, which are mostly TIMEOUTs, pair by pair (990).
+
+**Cycle 3's open question on J, read.** Section 22 held J (*"990 does not apply to a TIMEOUT, so a head TIMEOUT green
+at base FAILS without attribution"*). Its stated reason was *"whether attribution of a TIMEOUT is what lets some closes
+close ... was not read"*. Read now, over all 190 close-run outputs (51 CLOSED):
+- In CLOSED runs, attribution cleared **20 TIMEOUT gates as NOT_FOLD in 10 runs** (16 GREEN at base, 4 absent at base).
+- In NOT_CLOSED runs it cleared 35 more.
+- **J is BROKEN on the record.** It would have turned up to 10 of the 51 closes that closed into NOT_CLOSED runs, and
+  then into 1110 re-runs. J is dropped, not asked.
+
+**A within-G stop, broken alone.** No option on record stops G at its first unexcused block (`FAIL_FAST` stops G only
+when another check failed). Its ceiling on M4 is the head side after the first blocker (122.2 gate-h of 152.0).
+- But the after-head phase (314.6) runs only for the gates that fail at the head. A stop at the first block would still
+  have to attribute that one gate, and the others would surface on the next run, each paying its own close.
+- A cluster with 2 to 6 blockers (M3) would need 2 to 6 runs to learn what one run tells it today.
+- At a 325 h median wait a run, that multiplies the lag. **Broken on the round trips**, so it is not carried.
+
+**What step 1 of cycle 5 leaves.**
+- Every queue-side lever now on record is broken: sections 1, 7, 15, 24 and 29, and J and the within-G stop here.
+- **The hours are TIMEOUTs and their attribution.** That is K1 (CL-990, F118 / A7: `health/gate_budgets.py` built in
+  shadow 2026-12-01, 10 of 26 budgeted gates BREACHED on 2026-11-30, 212 timeouts, 363.2 gate-h) and K2 (the
+  default-budget gates that never finish, the standing-reds route under F74).
+- A budget is a ruled number (984), so re-budgeting is a ruling question. Measuring a breaching gate alone needs none
+  (section 22).
+- **No option for step 2 is carried from the queue side.** The route out is K1's measurement-alone of the breaching
+  gates, which is CL-990's open residue. It goes to amos-assistant as a routing (who measures, under which cluster),
+  not as a CL-946 build.
+
+**Scripts (inline, read-only, as run 2026-12-04):** M2 to M4 and the J reading parse the close-run outputs with the
+regular expressions quoted above. M1 is `research/measure_cl946_close_backlog.py` unchanged.
+
 ## Sources
 
 | Grade | Source | Used for |
