@@ -14,7 +14,7 @@ Session A4, worktree wt-A4, 2026-12-04.
 - **Two choices are left to this note:** the trigger and the retention. They are built PROVISIONAL as
   R-CL1072-1.
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** (step 4 pre-registered in section 4; the line moves when the results land)
 
 ## 1. Step 1 — each option, broken alone on our stores
 
@@ -197,3 +197,61 @@ row gives no cadence. The draws use fixed seeds and a fresh one.
 - **RED, `--plant previous`:** CHANGED read against the previous export only. I1 must fail at some k >= 2.
 - **RED, `--plant weekly`:** the T-C trigger. I2's median lag must exceed T-A's.
 - **GREEN, no plant:** I1 holds on every seed at every k.
+
+## 4. Step 4 — pre-registration of the R-CL1072-1 gate (committed before the gate script and before any build)
+
+### What is read
+
+- The live tree's `evidence/live-stores`, read-only, **pinned at 429fb57e355b7b3842fd479a702e10d89173bd5f**
+  (117 snapshots; 2026-12-04). The script refuses any other tip unless one is given by name.
+- Per snapshot: its `taken_on` date, and per data area (the folder under `data/`) a digest. The digest is the
+  sha256 of the sorted `path:sha256` lines of that area's manifest stores.
+
+### Exports under each trigger
+
+- **T-A:** one export at the last snapshot of each snapshot day.
+- **T-C:** one export at the last snapshot on or before each 7th day from the first snapshot's date.
+
+### Uploads
+
+- Each calendar day from the first export's date to the pinned tip's date, Hussain uploads with probability
+  1/k, for k in {1, 2, 3, 5, 7}. The first export is always uploaded whole, which is his starting copy.
+- On an upload day he uploads from the newest export on or before that day.
+
+### Seeds
+
+- Fixed: **1072** and **20261204**.
+- Fresh: drawn at run time by the script from `os.urandom`, and recorded in its output.
+
+### Invariants (each per seed and per k)
+
+- **I1, completeness (decides).** At every upload after the first, let U be the areas the CHANGED reading
+  names. Let D be the areas whose digest differs between the export of his previous upload and the export
+  he uploads now. I1 holds when D ⊆ U at every upload.
+  - **By-date reading (GREEN):** U = the areas whose last-changed export date is after his previous upload's
+    export date.
+  - **Previous-export reading (plant `previous`):** U = the areas whose digest differs between this export
+    and the export immediately before it.
+- **I2, staleness (decides between T-A and T-C).** The median, over upload days, of the days between the
+  export he uploads and the newest snapshot on or before that day. With `--plant weekly`, T-C's median must
+  exceed T-A's.
+- **I3, retention (reported).** With N = 7 marked exports kept, the share of uploads after the first at which
+  his previous upload's export has already been pruned.
+
+### Verdicts, fixed now
+
+- **PASS:**
+  - the unplanted run holds I1 on every seed at every k;
+  - `--plant previous` fails I1 on at least one seed at some k >= 2;
+  - `--plant weekly` shows T-C's median lag above T-A's on every seed.
+- **FAIL:** the unplanted run breaks I1 anywhere. Then the by-date reading is withdrawn and step 3 is redone,
+  not repaired in place.
+- **VOID:** a plant does not fail, which means the gate cannot see the fault. The gate is then rebuilt and
+  re-registered.
+
+### Materiality
+
+- I1 is all-or-nothing: one missed area means a chat works from a stale store.
+- I2 matters at one day or more, the export cadence.
+- I3 is reported only. N = 7 is not re-decided by this gate unless I1 fails, because under the by-date reading
+  no upload needs an old export (step 3).
